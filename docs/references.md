@@ -305,6 +305,7 @@ Checked: Read 28 Nov 2026: the layer's description (survey dates, method, datums
 
 Used in:
 
+- `tools/validation/solver/bathymetry.py:2`: (ref:dwr2018franks): the soundings averaged in square bins on DWR's server,
 
 ## ccr14_581
 
