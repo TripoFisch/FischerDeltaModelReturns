@@ -225,6 +225,7 @@ Checked: Release notes and the barrier's and the Suisun gates' series read from 
 
 Used in:
 
+- `docs/contract.md:25`: basin = { file = "basins/franks_tract.csv", source = "ref:dwr2026dsm2input" }
 - `python/fdmr_plugins/registry.py:116`: "DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily "
 - `regions/sf-bay-delta/experiments.toml:2`: Delta, each run on DWR's historical inputs (ref:dwr2026dsm2input) once as it
 

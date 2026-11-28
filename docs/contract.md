@@ -1,0 +1,161 @@
+# The block contract, version 0.1 (draft)
+
+The model is built from blocks, one for each kind of water: a mountain stream, a winding river, a single bend, rapids, a tidal channel network, a flooded island, a gate or weir, a bay, the continental shelf. Each block holds its own physics. Blocks are joined at **ports**, and this contract fixes what crosses a port, so that any two blocks can be joined without either knowing how the other works inside. Someone can then replace one block, or one law inside a block, with their own, and the rest still fits.
+
+The contract will be incomplete: we will meet water this draft does not describe. So it is written to be extended (section 8). The quantities that may cross a port are listed in a machine-readable registry, [`contract/quantities.toml`](../contract/quantities.toml), and this document says what the fields mean.
+
+## 1. Blocks
+
+A block is described by a **block descriptor**:
+
+```toml
+[block]
+id = "franks_tract"                # unique in the region
+type = "pool"                      # a block type (section 6)
+contract = "0.1"                   # the contract version it speaks
+dims = 0                           # 0 (well mixed), 1 (along a line), 2 (a surface), 3
+
+[block.laws]                       # one named law per process; each in the maths register
+storage = "basin-volume-curve"
+opening = "orifice-in-out"
+mixing = "well-mixed"
+vertical = "well-mixed"            # the profile it assumes over depth (section 3)
+
+[block.values]                     # per-instance values, each with its source
+basin = { file = "basins/franks_tract.csv", source = "ref:dwr2026dsm2input" }
+
+[[block.port]]
+id = "false_river"
+joins = "delta:node:103"           # the other side: block:kind:id
+role = "takes-level"               # section 4
+normal = 230.0                     # degrees from north: the direction counted positive (into this block)
+layers = { scheme = "single" }     # section 3
+quantities = ["discharge", "level", "salinity", "temperature", "ssc", "parcels"]
+```
+
+- **Laws.** A law is named, sourced and tested once, in the maths register (`docs/maths.md`), and used by name. A block type lists the processes it needs a law for. An instance may choose another law for a process, as long as that law is in the register, or is an extension (section 8).
+- **Values.** Every number an instance uses is given with its source (`ref:` key) or its record as an empirical value. That is the rule the rest of the model already follows.
+- **The assumptions page** is generated from descriptors. It shows, place by place, which blocks are used, which law each uses for each process, and every value with its source.
+
+## 2. Ports
+
+A port is where a block meets another block, or meets the outside world (a tide, a river's inflow, the atmosphere). Each port declares:
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique within the block. |
+| `joins` | The other side: another block's port, or a boundary (`boundary:tide:<site>`, `boundary:inflow:<site>`, `boundary:atmosphere`). |
+| `where` | Its place: a point (lon, lat), a line (lon, lat pairs: a cut across a channel or a mesh's edge), or an area (a polygon: the surface, for the atmosphere). |
+| `normal` | The direction counted positive, as degrees from north, into this block. A flow or flux into the block is positive. |
+| `role` | Which side sets what (section 4). |
+| `layers` | The vertical structure of what crosses (section 3). |
+| `time` | Its time axis (section 5). |
+| `quantities` | What it carries: names from the registry, each with optional per-quantity settings (`representation`, `classes`). |
+
+Two joined ports must agree on `where` (to a tolerance in metres), have opposite `normal`s, take complementary `role`s, and share their quantities. A quantity only one side has is either supplied by a stated default, which is an assumption and listed, or the join is refused.
+
+## 3. Depth: the vertical structure
+
+Water at one place often moves differently at different depths. In a salt wedge, such as the Rhine's Nieuwe Waterweg, fresh water flows out over salt water flowing in. In a stratified bay, the surface and the bed exchange differently, and sediment travels mostly near the bed. So **every port carries a vertical profile, never one number per quantity.**
+
+```toml
+layers = { scheme = "sigma", n = 10 }                  # fractions of the local depth, surface to bed
+layers = { scheme = "z", levels = [0, -2, -5, -10, -20] }   # fixed levels, m on the block's datum
+layers = { scheme = "two-layer" }                      # an upper and a lower layer, with the interface's level a quantity
+layers = { scheme = "single" }                         # depth-averaged: one layer, the whole depth
+```
+
+- **Values per layer.** A quantity is given per layer, surface first, with each layer's thickness (`layer_thickness`, a quantity like any other). Velocity in a layer is that layer's mean; concentration is the layer's flux-weighted mean (flux ÷ discharge), so that flux = discharge × concentration holds per layer.
+- **A depth-averaged block** (`single`) must declare in `laws.vertical` the profile it assumes. A joined block that resolves depth then knows how to spread the averaged values, and the assumption is listed. Profiles include:
+  - `well-mixed`: uniform;
+  - `logarithmic`: the velocity profile over a rough bed, needing a roughness length;
+  - `power-law`;
+  - `two-layer-exchange`: estuarine circulation from a density difference, needing the salinity difference;
+  - `rouse`: suspended sediment concentrated toward the bed, needing settling velocity and shear velocity.
+- **Mismatched schemes** are joined by conservative remapping. Each layer's flux is redistributed by overlap of depth, so the total over depth is kept exactly. The remapping is a named law too.
+- **The free surface and the bed** are quantities at every port: `level` (water surface) and `bed_level`. So depth, and the layers' positions, are always known.
+
+## 4. Who sets what: roles
+
+Joined blocks must not both set the same thing. As in every coupled hydraulic model, one side gives the water level and the other answers with the flow (or one gives the flow and the other answers with the level):
+
+| Role | The block | Example |
+|---|---|---|
+| `takes-level` | is given the level at the port and returns the flow through it | a pool's opening; a channel end at a tide |
+| `takes-flow` | is given the flow and returns the level | a channel end fed by a river gauge |
+| `shares` | solves the port together with the other side in one system | channels joined at a junction inside one network solver |
+
+What the water carries crosses with it:
+- **Upwind.** A tracer's concentration on inflow is the upstream side's.
+- **Fluxes are the exchange.** Mass crosses as a flux, not as a concentration copied across, so mass is conserved whichever side's time step is longer.
+- **Dispersive exchange** across a port (a tracer moving against the net flow by mixing) is a flux of its own, given by a named law.
+
+## 5. Time
+
+- **Times** are UTC, in seconds since 1970.
+- **Representation.** Each quantity on a port's time axis says how it is represented:
+  - `instant`: a level at a moment;
+  - `interval-mean`: a flow's mean over the step;
+  - `interval-total`: the volume or mass that crossed in the step.
+- **Fluxes between blocks are exchanged as interval totals.** A block stepping every 5 minutes joined to one stepping hourly then conserves mass exactly. The finer block sums its twelve steps; the coarser one hands its total out over them by a stated law.
+- **Each port's values carry a certainty** (0 to 1), as the published format does (specification 8.2), so certainty follows the water from block to block.
+
+## 6. Block types
+
+A block type is a kind of water with a fixed set of processes it needs laws for. The starting list follows; it will grow.
+
+| Type | Dims | Processes needing a law | Notes |
+|---|---|---|---|
+| `stream` | 1 | routing, friction, dispersion, heat exchange, aeration, sediment, storage | steep, shallow; pools and riffles; the gauge network is sparse |
+| `river-reach` | 1 | routing or dynamic flow, friction, dispersion, lateral mixing, heat, sediment, dead-zone storage | subtypes by form (#27): `winding` (high sinuosity), `bend` (one strong bend: secondary flow), `rapids` (steep: aeration, energy loss), `groyne-field` (dead zones) |
+| `tidal-network` | 1 | dynamic flow (Saint-Venant), friction, junctions, dispersion, salt intrusion | DSM2 today; our solver (#118) |
+| `pool` | 0 | storage, openings (in and out), mixing, wind stirring, settling | flooded islands, forebays, polders (#115) |
+| `structure` | 0 | its own flow law | gates, weirs, barriers, pumps, culverts: operated by rules or measured settings |
+| `estuary-1d-layered` | 1 | two-layer flow, interfacial friction, entrainment | a salt wedge in a narrow channel (the Rhine's Nieuwe Waterweg) |
+| `bay` | 2 or 3 | currents, tides, wind, stratification, waves | the Bay today (NOAA's model, corrected) |
+| `shelf` | 3 | currents, upwelling, the coast's own tide | outside the Golden Gate (#104 to #114) |
+| `floodplain` | 2 | inundation, storage, infiltration | 2.0 (#48) |
+| `atmosphere` | 2 | wind stress, heat, rain, evaporation | a boundary block |
+| `bed` | 2 | settled sediment, erosion, consolidation, pollutants bound to it | under any water block |
+| `biota` | 0 or 1 | uptake, loss, growth | bioaccumulation, blooms (#32) |
+
+## 7. Quantities
+
+The registry, [`contract/quantities.toml`](../contract/quantities.toml), lists every quantity that may cross a port. For each it gives:
+- its SI unit;
+- what it means;
+- its sign convention;
+- whether it is a `state` (a level, a concentration) or a `flux` (a discharge, a mass flux);
+- whether it is given per layer;
+- for families, how members are named: `source:<group>` for water-source shares, `substance:<id>` for a released pollutant, `sediment:<class>` for a sediment class.
+
+Units are always SI, and a block converts at its own edge (DSM2's feet stay inside the DSM2 block).
+
+## 8. Extending the contract
+
+- **Never redefined.** A quantity, field or role, once released, keeps its meaning for good. New things are added.
+- **Versions.** The contract carries a version: `major.minor`.
+  - A minor version adds quantities, fields, roles, block types or profiles. A reader ignores what it does not know, as the published format's readers do.
+  - A major version changes what an existing thing means, and is avoided.
+- **Extensions.** Anyone may add their own quantity, law or field under a namespace: `x-<name>.<thing>`, such as `x-tudelft.bed_ripple_height`. They must say its unit and meaning in their own registry file, in the same format. An extension that proves useful is adopted into the registry under a plain name, in a minor version. Its old name is kept as an alias.
+- **Machine-checked.** A checker (to come, with the first block descriptors) validates every descriptor against the registry. It checks:
+  - every quantity is known;
+  - every unit is SI and matches;
+  - every law named is in the maths register;
+  - every value has a source;
+  - joined ports agree (place, normal, roles, layers).
+- **Gaps are listed, not hidden.** Where a join needs something one side cannot give, the default used is an assumption on the assumptions page, with what would replace it.
+
+## 9. How it maps to what runs today
+
+- The published format ([format.md](format.md)) is the contract's first concrete port: between the model runner's blocks and the compute engine. Its field files already have a depth axis (`layers`), with one layer everywhere so far. Its handoffs (cuts, junctions, outlets) are ports.
+- **The solver's `Element` interface** (`fdmr_math::saint_venant`) is the contract inside one solver, a `shares` port: an element declares the nodes it joins, its own unknowns and equations, and the flows it exchanges.
+- **The maths register** (`python/fdmr_plugins/registry.py`, `docs/maths.md`) is where laws are named, sourced and tested.
+- **The assumptions page** (`assumptions.html`) is where an instance's choices and gaps are shown, place by place.
+
+What does not exist yet:
+- block descriptors as files;
+- the registry's checker;
+- more than one layer anywhere;
+- conservative remapping between layer schemes;
+- interval totals at the joins between our blocks (the Delta-to-Bay join corrects flows hour by hour instead).

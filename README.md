@@ -17,6 +17,7 @@ Then, as needed:
 
 - [Parameters](docs/parameters.md): every number the model is set with, where it is set, and its source.
 - [References](docs/references.md): every source, in full, and where it is used.
+- [The block contract](docs/contract.md) (draft): what crosses between the model's blocks, depth included, and how it is extended; its registry of quantities is `contract/quantities.toml`.
 - [Run times](docs/run-times.md): what each part costs on the model runner.
 - [History](docs/history.md): the build plan of 24 November 2026, and notes on how each piece was built.
 - [runner/README.md](runner/README.md): setting up and updating the model runner. [runner/dsm2/README.md](runner/dsm2/README.md): building DWR's DSM2 on Linux.
@@ -43,6 +44,7 @@ The code is built from separate modules with explicit seams (specification secti
 | `runner/schedule` | The model runner's cycles (systemd timers): rivers hourly, Delta and Bay every 6 hours, a nightly hindcast | Shell |
 | `runner/web` | The viewer's web server (Caddy) on the model runner, behind tripofisch.com/sturgeon/; `deploy_app.sh` puts a new viewer build live | Caddyfile, shell |
 | `tools/` | Documentation generators, the seam check, a development server, and validation studies (`tools/validation`) | Python |
+| `contract/` | The block contract's registry of quantities ([docs/contract.md](docs/contract.md)) | TOML |
 | `references.toml` | Every source, once, in full; cited in the code by its key (`ref:<key>`) | TOML |
 | `seams.toml` | What each module may depend on | TOML |
 

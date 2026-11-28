@@ -1,0 +1,367 @@
+# The block contract's registry of quantities (docs/contract.md, section 7).
+# Everything that may cross a port between blocks, or between a block and the
+# outside world. Never redefine an entry; add new ones (a minor version), or
+# extensions under x-<name>. Units are SI.
+#
+# Fields:
+#   unit         SI unit ("1" for a ratio; "psu" for practical salinity, dimensionless)
+#   kind         state (a value at a place: a level, a concentration) or
+#                flux (something crossing the port: a discharge, a mass flux)
+#   per_layer    true: given for each layer of the port's vertical structure
+#   sign         for fluxes and vectors: what is counted positive
+#   family       for a family of quantities: the pattern of member names
+#   meaning      what it is
+#   since        the contract version that added it
+
+contract = "0.1"
+
+# --- Water: where it stands and how it moves -----------------------------------
+
+[quantity.level]
+unit = "m"
+kind = "state"
+per_layer = false
+meaning = "Water surface elevation, on the datum the port declares (its datum field)."
+since = "0.1"
+
+[quantity.bed_level]
+unit = "m"
+kind = "state"
+per_layer = false
+meaning = "Bed elevation at the port, same datum."
+since = "0.1"
+
+[quantity.layer_thickness]
+unit = "m"
+kind = "state"
+per_layer = true
+meaning = "Each layer's thickness, surface first; they sum to the depth."
+since = "0.1"
+
+[quantity.interface_level]
+unit = "m"
+kind = "state"
+per_layer = false
+meaning = "For a two-layer port: the level of the interface between the upper and lower layer (a salt wedge's top)."
+since = "0.1"
+
+[quantity.discharge]
+unit = "m3/s"
+kind = "flux"
+per_layer = true
+sign = "into the block, along the port's normal"
+meaning = "Volume flow through the port, per layer; the total is their sum."
+since = "0.1"
+
+[quantity.velocity]
+unit = "m/s"
+kind = "state"
+per_layer = true
+sign = "components east, north and up"
+meaning = "Layer-mean velocity vector (u, v, w)."
+since = "0.1"
+
+[quantity.flow_area]
+unit = "m2"
+kind = "state"
+per_layer = true
+meaning = "Cross-sectional area of flow through the port, per layer."
+since = "0.1"
+
+[quantity.width]
+unit = "m"
+kind = "state"
+per_layer = false
+meaning = "Water-surface width across the port."
+since = "0.1"
+
+[quantity.energy_head]
+unit = "m"
+kind = "state"
+per_layer = false
+meaning = "Total head at the port: level plus velocity head (alpha u^2 / 2g), for laws that use energy rather than level (openings facing a current, #115)."
+since = "0.1"
+
+[quantity.bed_shear_stress]
+unit = "Pa"
+kind = "state"
+per_layer = false
+meaning = "Shear stress the water exerts on the bed."
+since = "0.1"
+
+# --- Mixing --------------------------------------------------------------------
+
+[quantity.dispersion_longitudinal]
+unit = "m2/s"
+kind = "state"
+per_layer = false
+meaning = "Longitudinal dispersion coefficient across the port (for a 1D block's dispersive exchange)."
+since = "0.1"
+
+[quantity.diffusivity_horizontal]
+unit = "m2/s"
+kind = "state"
+per_layer = true
+meaning = "Horizontal eddy diffusivity."
+since = "0.1"
+
+[quantity.diffusivity_vertical]
+unit = "m2/s"
+kind = "state"
+per_layer = true
+meaning = "Vertical eddy diffusivity at each layer's lower face."
+since = "0.1"
+
+[quantity.viscosity_vertical]
+unit = "m2/s"
+kind = "state"
+per_layer = true
+meaning = "Vertical eddy viscosity at each layer's lower face."
+since = "0.1"
+
+# --- What the water carries: states ----------------------------------------------
+
+[quantity.salinity]
+unit = "psu"
+kind = "state"
+per_layer = true
+meaning = "Practical salinity (PSS-78), written as psu; layer flux-weighted mean."
+since = "0.1"
+
+[quantity.conductance]
+unit = "uS/cm"
+kind = "state"
+per_layer = true
+meaning = "Specific conductance at 25 degC (EC); kept beside salinity because the Delta's standards are written in it."
+since = "0.1"
+
+[quantity.temperature]
+unit = "degC"
+kind = "state"
+per_layer = true
+meaning = "Water temperature."
+since = "0.1"
+
+[quantity.density]
+unit = "kg/m3"
+kind = "state"
+per_layer = true
+meaning = "Water density, from salinity, temperature and pressure by the block's stated equation of state."
+since = "0.1"
+
+[quantity.ssc]
+unit = "mg/L"
+kind = "state"
+per_layer = true
+family = "sediment:<class>"
+meaning = "Suspended sediment concentration, per sediment class (mud, sand ...); plain ssc is the total."
+since = "0.1"
+
+[quantity.turbidity]
+unit = "FNU"
+kind = "state"
+per_layer = true
+meaning = "Turbidity, as sensors report it (NTU and FNU are taken as equal unless a source says otherwise)."
+since = "0.1"
+
+[quantity.dissolved_oxygen]
+unit = "mg/L"
+kind = "state"
+per_layer = true
+meaning = "Dissolved oxygen."
+since = "0.1"
+
+[quantity.chlorophyll]
+unit = "ug/L"
+kind = "state"
+per_layer = true
+meaning = "Chlorophyll-a."
+since = "0.1"
+
+[quantity.nutrient]
+unit = "mg/L"
+kind = "state"
+per_layer = true
+family = "nutrient:<species>"
+meaning = "A nutrient's concentration, by species (nitrate-N, ammonium-N, phosphate-P ...), as the element."
+since = "0.1"
+
+[quantity.substance]
+unit = "kg/m3"
+kind = "state"
+per_layer = true
+family = "substance:<id>:<phase>"
+meaning = "A released pollutant's concentration, by its id and phase (dissolved, bound to sediment class, floating)."
+since = "0.1"
+
+[quantity.source_share]
+unit = "1"
+kind = "state"
+per_layer = true
+family = "source:<group>"
+meaning = "Share (0 to 1) of the water that came from a named source (a river, the sea); the shares sum to 1."
+since = "0.1"
+
+[quantity.water_age]
+unit = "s"
+kind = "state"
+per_layer = true
+meaning = "Mean age of the water since it entered the model's domain."
+since = "0.1"
+
+# --- What the water carries: fluxes ----------------------------------------------
+
+[quantity.mass_flux]
+unit = "kg/s"
+kind = "flux"
+per_layer = true
+sign = "into the block, along the port's normal"
+family = "mass_flux:<carried quantity>"
+meaning = "Advective plus dispersive flux of a carried quantity (salt, heat as energy flux in W, sediment, a substance); exchanged as interval totals (docs/contract.md, section 5)."
+since = "0.1"
+
+[quantity.heat_flux]
+unit = "W"
+kind = "flux"
+per_layer = true
+sign = "into the block"
+meaning = "Heat carried through the port, relative to 0 degC."
+since = "0.1"
+
+[quantity.parcels]
+unit = "1"
+kind = "flux"
+per_layer = true
+meaning = "Lagrangian parcels handed through the port: each with its place, mass, substance, phase and age (as the compute engine hands them between reaches)."
+since = "0.1"
+
+# --- The bed under the water ------------------------------------------------------
+
+[quantity.bed_mass]
+unit = "kg/m2"
+kind = "state"
+per_layer = false
+family = "bed:<class>"
+meaning = "Settled sediment on the bed, per class."
+since = "0.1"
+
+[quantity.erosion_rate]
+unit = "kg/m2/s"
+kind = "flux"
+per_layer = false
+sign = "from the bed into the water"
+meaning = "Rate settled sediment is scoured back into the water."
+since = "0.1"
+
+[quantity.deposition_rate]
+unit = "kg/m2/s"
+kind = "flux"
+per_layer = false
+sign = "from the water onto the bed"
+meaning = "Rate sediment settles onto the bed."
+since = "0.1"
+
+# --- The surface: the atmosphere's port -------------------------------------------
+
+[quantity.wind_velocity]
+unit = "m/s"
+kind = "state"
+per_layer = false
+sign = "the direction the wind blows toward, east and north components, at 10 m"
+meaning = "Wind over the water at 10 m."
+since = "0.1"
+
+[quantity.wind_stress]
+unit = "Pa"
+kind = "flux"
+per_layer = false
+sign = "east and north components"
+meaning = "Momentum the wind puts into the water's surface."
+since = "0.1"
+
+[quantity.air_temperature]
+unit = "degC"
+kind = "state"
+per_layer = false
+meaning = "Air temperature at 2 m."
+since = "0.1"
+
+[quantity.air_pressure]
+unit = "Pa"
+kind = "state"
+per_layer = false
+meaning = "Air pressure at the surface."
+since = "0.1"
+
+[quantity.surface_heat_flux]
+unit = "W/m2"
+kind = "flux"
+per_layer = false
+sign = "into the water"
+meaning = "Net heat into the water through its surface (radiation, evaporation, conduction)."
+since = "0.1"
+
+[quantity.precipitation]
+unit = "m/s"
+kind = "flux"
+per_layer = false
+sign = "onto the water"
+meaning = "Rain and snow falling on the water, as depth per time."
+since = "0.1"
+
+[quantity.evaporation]
+unit = "m/s"
+kind = "flux"
+per_layer = false
+sign = "out of the water"
+meaning = "Evaporation from the water, as depth per time."
+since = "0.1"
+
+[quantity.solar_radiation]
+unit = "W/m2"
+kind = "flux"
+per_layer = false
+sign = "downward"
+meaning = "Shortwave radiation reaching the surface."
+since = "0.1"
+
+[quantity.wave_height]
+unit = "m"
+kind = "state"
+per_layer = false
+meaning = "Significant wave height."
+since = "0.1"
+
+[quantity.wave_period]
+unit = "s"
+kind = "state"
+per_layer = false
+meaning = "Peak wave period."
+since = "0.1"
+
+[quantity.wave_direction]
+unit = "deg"
+kind = "state"
+per_layer = false
+sign = "the direction waves come from, clockwise from north"
+meaning = "Mean wave direction."
+since = "0.1"
+
+# --- The land beside the water ------------------------------------------------------
+
+[quantity.lateral_inflow]
+unit = "m3/s"
+kind = "flux"
+per_layer = false
+sign = "into the water"
+meaning = "Water entering along a reach from the land (runoff, drains, groundwater); negative takes water (diversions, seepage out)."
+since = "0.1"
+
+# --- Every value ---------------------------------------------------------------------
+
+[quantity.certainty]
+unit = "1"
+kind = "state"
+per_layer = false
+meaning = "How certain the port's values are, 1 down toward 0 (specification 8.2); carried from block to block."
+since = "0.1"
