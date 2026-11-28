@@ -2,6 +2,8 @@
 
 import math
 
+import pytest
+
 from fdmr_runner import pool_water
 
 
@@ -48,3 +50,21 @@ def test_an_outline_is_simplified_within_its_tolerance():
     assert len(out) == 5 and out[0] == out[-1] == [round(ring[0][0], 5), round(ring[0][1], 5)]
     bump = side[:5] + [(-121.6 + 50 * m, 38.0 + 50 * m)] + side[5:] + ring[11:]
     assert [round(bump[5][0], 5), round(bump[5][1], 5)] in simplify(bump)
+
+
+def test_beds_from_soundings():
+    """Measured soundings set each wet cell's bed: a cell's bins weighted
+    by their soundings, an unsounded wet cell its nearest sounded one's."""
+    from fdmr_plugins import flooded
+
+    dx = 100.0
+    nx, ny, lon0, lat0 = 3, 1, -121.6, 38.0
+    wet = [True, True, True]
+    at = lambda i: lon0 + (i + 0.5) * dx / flooded.KX  # noqa: E731
+    lat = lat0 + 0.5 * dx / flooded.KY
+    bins = [(at(0), lat, -2.0, 1), (at(0), lat, -1.0, 3), (at(1), lat, -3.0, 2)]
+    bed, filled = flooded.beds_from_soundings(nx, ny, dx, lon0, lat0, wet, bins)
+    assert bed[0] == pytest.approx(-1.25)
+    assert bed[1] == pytest.approx(-3.0)
+    assert bed[2] == pytest.approx(-3.0)  # unsounded: its nearest sounded cell's
+    assert filled == 1

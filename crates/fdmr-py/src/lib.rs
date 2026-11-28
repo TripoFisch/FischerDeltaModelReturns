@@ -255,7 +255,15 @@ type PoolSpec = ((Vec<f64>, Vec<f64>), Vec<OpeningSpec>, i64);
 /// bed (m; NaN for land), each cell's Manning's n, its breaches (node, and
 /// faces: cell and side, 0 west, 1 east, 2 south, 3 north), and the
 /// parameters giving the wind east and north (-1 for none).
-type FloodedSpec = (usize, usize, f64, Vec<f64>, Vec<f64>, Vec<(usize, Vec<(usize, u8)>)>, (i64, i64));
+type FloodedSpec = (
+    usize,
+    usize,
+    f64,
+    Vec<f64>,
+    Vec<f64>,
+    Vec<(usize, Vec<(usize, u8)>)>,
+    (i64, i64),
+);
 /// The start: node levels, each channel's point levels and flows, each element's unknowns.
 type Initial = (Vec<f64>, Vec<(Vec<f64>, Vec<f64>)>, Vec<Vec<f64>>);
 /// A node and its series, one value per step.
@@ -337,7 +345,9 @@ fn saint_venant_run(
     for (nx, ny, dx, bed, manning, breaches, (wx, wy)) in flooded {
         let cells = nx * ny;
         if bed.len() != cells || manning.len() != cells {
-            return Err(err("a flooded area needs a bed and a Manning's n per cell".to_string()));
+            return Err(err(
+                "a flooded area needs a bed and a Manning's n per cell".to_string()
+            ));
         }
         let side = |s: u8| match s {
             0 => Side::West,
@@ -349,7 +359,10 @@ fn saint_venant_run(
             nx,
             ny,
             dx,
-            bed: bed.into_iter().map(|b| b.is_finite().then_some(b)).collect(),
+            bed: bed
+                .into_iter()
+                .map(|b| b.is_finite().then_some(b))
+                .collect(),
             manning,
             kind: vec![None; cells],
             cover: vec![0.0; cells],
@@ -357,13 +370,20 @@ fn saint_venant_run(
         };
         let breaches = breaches
             .into_iter()
-            .map(|(node, faces)| Breach { node, faces: faces.into_iter().map(|(c, s)| (c, side(s))).collect() })
+            .map(|(node, faces)| Breach {
+                node,
+                faces: faces.into_iter().map(|(c, s)| (c, side(s))).collect(),
+            })
             .collect();
         let wind = match (usize::try_from(wx), usize::try_from(wy)) {
             (Ok(a), Ok(b)) => Some((a, b)),
             _ => None,
         };
-        elements.push(Box::new(Flooded { grid, breaches, wind }));
+        elements.push(Box::new(Flooded {
+            grid,
+            breaches,
+            wind,
+        }));
     }
     let n_el = elements.len();
     let net = Network::new(nodes, chans, elements).map_err(|e| err(e.to_string()))?;

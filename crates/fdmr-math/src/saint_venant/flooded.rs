@@ -134,8 +134,13 @@ impl Element for Flooded {
         let levels: Vec<f64> = self.breaches.iter().map(|b| z(b.node)).collect();
         let run = |rise: f64| {
             let mut w = self.water(own);
-            let inflows: Vec<Inflow> = levels.iter().map(|&l| Inflow::Level(l + rise, l + rise)).collect();
-            self.grid.advance(&mut w, dt, &self.breaches, &inflows, self.wind(params)).mean
+            let inflows: Vec<Inflow> = levels
+                .iter()
+                .map(|&l| Inflow::Level(l + rise, l + rise))
+                .collect();
+            self.grid
+                .advance(&mut w, dt, &self.breaches, &inflows, self.wind(params))
+                .mean
         };
         let (base, raised) = (run(0.0), run(PROBE_M));
         for i in 0..k {

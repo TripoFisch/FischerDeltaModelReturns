@@ -316,12 +316,15 @@ def add_facing(net: Network, geometry: dict, pool_water: dict) -> list:
     return set_
 
 
-def use_flooded(net: Network, run: Run, name: str, geometry: dict, pool_water: dict, dx: float = 100.0) -> list:
+def use_flooded(net: Network, run: Run, name: str, geometry: dict, pool_water: dict, dx: float = 100.0,
+                bathymetry: dict | None = None) -> list:
     """Put a 2D flooded-area block (fdmr_plugins.flooded) in place of DWR's
-    reservoir `name`: its water from the mapped water, its beds from DWR's
-    own area against level, a breach at each of the reservoir's openings, as
-    wide as DWR's coefficient over the basin's mean depth, Manning's n the
-    mean of DWR's channels at its breaches. Returns what was assumed."""
+    reservoir `name`: its water from the mapped water, its beds from measured
+    soundings where `bathymetry` (tools/validation/solver/bathymetry.py) is
+    given, else from DWR's own area against level, a breach at each of the
+    reservoir's openings, as wide as DWR's coefficient over the basin's mean
+    depth, Manning's n the mean of DWR's channels at its breaches. Returns
+    what was assumed."""
     from fdmr_plugins import flooded
 
     p = net.pool_names.index(name)
@@ -329,7 +332,13 @@ def use_flooded(net: Network, run: Run, name: str, geometry: dict, pool_water: d
     if any(o[3] >= 0 for o in openings):
         raise ValueError(f"{name} has a gated opening: not yet a flooded block")
     nx, ny, lon0, lat0, wet = flooded.water_cells([tuple(x) for x in pool_water[name]["points"]], dx)
-    bed = flooded.beds_from_hypsometry(nx, ny, dx, wet, levels, areas)
+    if bathymetry:
+        bed, filled = flooded.beds_from_soundings(nx, ny, dx, lon0, lat0, wet, bathymetry["bins"])
+        bed_note = (f"{name}: beds from {bathymetry['source']} ({bathymetry['soundings']} soundings, "
+                    f"{bathymetry['bin_m']:g} m bins); {filled} unsounded cells take their nearest sounded cell's")
+    else:
+        bed = flooded.beds_from_hypsometry(nx, ny, dx, wet, levels, areas)
+        bed_note = f"{name}: beds laid out from DWR's area against level, deepest farthest from shore"
     # The basin's mean depth at a typical level, from DWR's table: volume over area at 0.5 m.
     z_mid = 0.5
     vol = sum(0.5 * (areas[k] + areas[k + 1]) * (min(levels[k + 1], z_mid) - levels[k])
@@ -346,7 +355,7 @@ def use_flooded(net: Network, run: Run, name: str, geometry: dict, pool_water: d
     ns = [c[3] for c in net.channels if c[0] in at or c[1] in at]
     n = sum(ns) / len(ns) if ns else 0.03
     block = flooded.Block(nx, ny, dx, bed, [n] * (nx * ny), br, lon0, lat0, [
-        f"{name}: beds laid out from DWR's area against level, deepest farthest from shore",
+        bed_note,
         f"{name}: breaches {', '.join(str(len(f)) for _, f in br)} cells wide ({dx:g} m cells), from DWR's coefficients over a mean depth of {depth:.1f} m",
         f"{name}: Manning's n {n:.3f}, DWR's channels at its breaches",
     ])

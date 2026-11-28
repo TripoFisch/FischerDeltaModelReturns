@@ -137,6 +137,31 @@ def beds_from_hypsometry(nx: int, ny: int, dx: float, wet: list, levels: list, a
     return bed
 
 
+def beds_from_soundings(nx: int, ny: int, dx: float, lon0: float, lat0: float, wet: list, bins: list) -> tuple:
+    """Beds from measured soundings binned as (lon, lat, bed m, count): each
+    wet cell the soundings-weighted mean of the bins whose centres lie in
+    it; a wet cell with none takes its nearest sounded cell's. Returns the
+    beds and how many cells were filled so."""
+    total, weight = [0.0] * (nx * ny), [0] * (nx * ny)
+    for lon, lat, z, n in bins:
+        i, j = int((lon - lon0) * KX / dx), int((lat - lat0) * KY / dx)
+        if 0 <= i < nx and 0 <= j < ny and wet[j * nx + i]:
+            total[j * nx + i] += z * n
+            weight[j * nx + i] += n
+    bed = [total[c] / weight[c] if weight[c] else float("nan") for c in range(nx * ny)]
+    sounded = [c for c in range(nx * ny) if weight[c]]
+    if not sounded:
+        raise ValueError("no soundings fall in the basin's water")
+    filled = 0
+    for c, w in enumerate(wet):
+        if w and not weight[c]:
+            i, j = c % nx, c // nx
+            near = min(sounded, key=lambda s: (s % nx - i) ** 2 + (s // nx - j) ** 2)
+            bed[c] = bed[near]
+            filled += 1
+    return bed, filled
+
+
 def breaches(nx: int, ny: int, dx: float, lon0: float, lat0: float, wet: list, openings: list) -> list:
     """A breach per opening (node, lon, lat, width m): the wet cells on the
     basin's edge nearest the opening's node, as many as its width takes,

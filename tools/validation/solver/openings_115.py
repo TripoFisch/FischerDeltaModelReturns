@@ -67,6 +67,7 @@ def main() -> None:
     ap.add_argument("--json", type=Path)
     ap.add_argument("--flooded", help="reservoirs to run as 2D flooded blocks, comma separated (instead of facing openings)")
     ap.add_argument("--dx", type=float, default=100.0, help="the 2D blocks' cell size, m")
+    ap.add_argument("--bathymetry", type=Path, help="a folder of measured beds, NAME.json each (bathymetry.py)")
     a = ap.parse_args()
     exp = next(e for e in tomllib.loads((REGION / "experiments.toml").read_text())["experiment"] if e["name"] == a.experiment)
     tf = output.tidefile(a.run_dir)
@@ -93,7 +94,9 @@ def main() -> None:
     pw = json.loads(a.pool_water.read_text())["pools"]
     if a.flooded:
         for name in a.flooded.split(","):
-            for line in network.use_flooded(net, run, name, geo, pw, a.dx):
+            bed = a.bathymetry / f"{name}.json" if a.bathymetry else None
+            bathy = json.loads(bed.read_text()) if bed and bed.exists() else None
+            for line in network.use_flooded(net, run, name, geo, pw, a.dx, bathy):
                 print("  ", line)
         facing = []
         label = "ours, 2D"

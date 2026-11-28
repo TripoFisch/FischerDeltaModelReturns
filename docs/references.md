@@ -297,6 +297,15 @@ Used in:
 - `tools/validation/experiments/results.md:20`: Data.** Measured salinity and flow come from edi.1162.2 (ref:hartman2024edb). Its Bay-Delta SCHISM runs, with and without the barrier, are compared beside ours.
 - `tools/validation/experiments/results.md:62`: Net flow comes from edi.1162.2 (ref:hartman2024edb).
 
+## dwr2018franks
+
+California Department of Water Resources, North Central Region Office (2018). Bathymetric survey of Franks Tract, 2-18 April 2018 (i06_Bathy_NCRO_20180420_FranksTract). DWR GIS, i06 Single Beam Bathymetry feature service, layer 27; single-beam echo sounder, IAPPK-corrected; NAD83 California State Plane zone III and NAVD88, US feet. https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/27
+
+Checked: Read 28 Nov 2026: the layer's description (survey dates, method, datums, units); 714,639 soundings
+
+Used in:
+
+
 ## ccr14_581
 
 California Fish and Game Commission (2026). California Code of Regulations, Title 14, section 5.81: Green Sturgeon. https://www.law.cornell.edu/regulations/california/14-CCR-5.81

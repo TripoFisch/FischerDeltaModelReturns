@@ -587,7 +587,12 @@ impl Network {
         self.elements
             .iter()
             .zip(&s.elements)
-            .flat_map(|(el, own)| own[..el.size()].iter().copied().chain(std::iter::once(el.volume(own))))
+            .flat_map(|(el, own)| {
+                own[..el.size()]
+                    .iter()
+                    .copied()
+                    .chain(std::iter::once(el.volume(own)))
+            })
             .collect()
     }
 
