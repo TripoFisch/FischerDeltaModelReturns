@@ -1,0 +1,83 @@
+# San Joaquin River, above the Merced to Vernalis: a river reach (region.toml, reach san_joaquin).
+# Block descriptor (docs/contract.md, section 1). Its numbers stay in the region files; each value points at them.
+
+[block]
+id = "san_joaquin"
+type = "river-reach"
+contract = "0.1"
+dims = 1
+reach = "san_joaquin"
+
+[block.laws]
+flow = "gauge-blend-lag-route"
+channel = "power-law-hydraulic-geometry"
+"travel-time" = "measured-release-waves"
+temperature = "surface-heat-budget"
+dispersion = "cross-channel-shear"
+release = "held-or-rule"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+line = { file = "san_joaquin.json", source = ["ref:nldi", "ref:nhdplus"] }
+bed_slope = { file = "region.toml", at = "reaches[id=san_joaquin].bed_slope", unit = "1", source = "ref:nhdplus" }
+gauges = { file = "region.toml", at = "gauges[reach=san_joaquin]", source = ["ref:usgs_waterdata", "ref:cnrfc"] }
+release_temperature = { file = "region.toml", at = "reaches[id=san_joaquin].release_temperature", source = "ref:usgs_waterdata" }
+weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+temperature_stations = { file = "region.toml", at = "stations[reach=san_joaquin]", source = ["ref:cdec", "ref:usgs_waterdata"] }
+certainty = { file = "region.toml", at = "reaches[id=san_joaquin].certainty", source = "docs/specification.md", note = "set by hand (specification 8.2)" }
+
+# Ports. Every join is one-way today: the side the water leaves takes-level, the side
+# it enters takes-flow, and no level is handed back (docs/contract.md, section 9).
+
+[[block.port]]
+id = "release"
+joins = "boundary:inflow:usgs-11273400"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "temperature"]
+
+[[block.port]]
+id = "tuolumne"
+kind = "join"
+joins = "tuolumne:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "temperature", "parcels"]
+supplied = { discharge = "boundary:inflow:usgs-11290000" }
+note = "The flow is the gauged tributary's; the tributary's own flow mixes its temperature in."
+
+[[block.port]]
+id = "stanislaus"
+kind = "join"
+joins = "stanislaus:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "temperature", "parcels"]
+supplied = { discharge = "boundary:inflow:usgs-11303000" }
+note = "The flow is the gauged tributary's; the tributary's own flow mixes its temperature in."
+
+[[block.port]]
+id = "merced"
+kind = "join"
+joins = "merced:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:usgs-11272500" }
+note = "The flow is the gauged tributary's."
+
+[[block.port]]
+id = "mouth"
+joins = "delta:node:17"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["parcels"]
+
+[[block.port]]
+id = "surface"
+joins = "boundary:atmosphere"
+layers = { scheme = "single" }
+quantities = ["air_temperature", "x-fdmr.dew_point", "wind_velocity", "x-fdmr.cloud_cover"]
+note = "Wind speed only, no direction."

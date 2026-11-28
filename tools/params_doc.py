@@ -52,6 +52,13 @@ def tracked(pattern: str) -> list[Path]:
         return sorted(ROOT.glob(pattern))
 
 
+def settings(pattern: str) -> list[Path]:
+    """A region's settings files, regions/<id>/*.toml: not the files in folders
+    under it (git's `*` also matches a `/`), such as the block descriptors in
+    regions/<id>/blocks, which hold no numbers of their own but point at these."""
+    return [p for p in tracked(pattern) if p.parent.parent == ROOT / "regions"]
+
+
 def is_number(x) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool)
 
@@ -218,7 +225,7 @@ def missing(regions: list[Path]) -> list[str]:
     page does not list: "file: key = value"."""
     out = []
     for region in regions:
-        for f in tracked(f"regions/{region.name}/*.toml"):
+        for f in settings(f"regions/{region.name}/*.toml"):
             listed = {(r["key"].split(".")[-1], r["value"]) for r in toml_rows(f)}
             data = tomllib.loads(f.read_text(encoding="utf-8"))
 
@@ -249,10 +256,10 @@ def build() -> str:
            "is given; `ref:` keys link to [references.md](references.md). When a number was set, and why it "
            "changed, is in the file's history (click its line, then *History*). Places, names and station codes "
            "are left out. Do not edit by hand.", ""]
-    regions = sorted({p.parent for p in tracked("regions/*/*.toml")})
+    regions = sorted({p.parent for p in settings("regions/*/*.toml")})
     for region in regions:
         out += [f"## Region {region.name}", ""]
-        for f in [p for p in tracked(f"regions/{region.name}/*.toml")]:
+        for f in settings(f"regions/{region.name}/*.toml"):
             rows = toml_rows(f)
             if not rows:
                 continue
@@ -278,7 +285,7 @@ def build() -> str:
 
 def main(argv: list[str]) -> int:
     text, path = build(), ROOT / "docs" / "parameters.md"
-    gaps = missing(sorted({p.parent for p in tracked("regions/*/*.toml")}))
+    gaps = missing(sorted({p.parent for p in settings("regions/*/*.toml")}))
     for g in gaps:
         print(f"not listed: {g}")
     if "--check" in argv:

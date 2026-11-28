@@ -18,6 +18,8 @@ Used in:
 - `python/fdmr_plugins/registry.py:125`: "Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 "
 - `python/fdmr_plugins/registry.py:133`: "(ref:achete2015, runner/dsm2/gtm-sediment.patch)",
 - `python/fdmr_runner/delta.py:170`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
+- `regions/sf-bay-delta/blocks/delta.toml:38`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
+- `regions/sf-bay-delta/blocks/delta.toml:40`: turbidity_to_ssc = { file = "dsm2.toml", at = "sediment.water", source = "ref:achete2015" }
 - `regions/sf-bay-delta/dsm2.toml:681`: Jaffe (2015, ref:achete2015, section 3.1 and table 1),
 - `runner/dsm2/gtm-sediment.patch:26`: the set-up of Achete, van der Wegen, Roelvink and Jaffe (2015, ref:achete2015),
 
@@ -100,6 +102,7 @@ Checked: EPA NEPIS record and document; title page read, 26 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/delta.toml:36`: heat_constants = { file = "dsm2.toml", at = "temperature.scalars", source = "ref:brown1987qual2e" }
 - `regions/sf-bay-delta/dsm2.toml:555`: ref:brown1987qual2e).
 
 ## brownlie1981
@@ -134,6 +137,8 @@ Checked: The scan's title page and foreword, 26 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/canals.toml:20`: swp_sections = { file = "canals.toml", at = "canal[id=swp].section", source = ["ref:dwr2017b132", "ref:dwr1974b200v2", "ref:dwr2017cass"] }
+- `regions/sf-bay-delta/blocks/canals.toml:23`: north_bay_sections = { file = "canals.toml", at = "canal[id=north_bay].section", source = ["ref:dwr2017b132", "ref:scwa_nba", "ref:dwr1974b200v2"] }
 - `regions/sf-bay-delta/canals.toml:44`: 1974, ref:dwr1974b200v2, p. 117 and Table 7). Middle values taken.
 - `regions/sf-bay-delta/canals.toml:52`: (Bulletin 200, Vol. II, p. 132, ref:dwr1974b200v2). Twelve radial-gate checks keep each pool
 - `regions/sf-bay-delta/canals.toml:140`: cylinder pipe" (DWR Bulletin 200, Vol. II, p. 24, ref:dwr1974b200v2).
@@ -148,6 +153,8 @@ Checked: DWR's PDF, cover and title page read, Table 1-5 found, 26 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/canals.toml:20`: swp_sections = { file = "canals.toml", at = "canal[id=swp].section", source = ["ref:dwr2017b132", "ref:dwr1974b200v2", "ref:dwr2017cass"] }
+- `regions/sf-bay-delta/blocks/canals.toml:23`: north_bay_sections = { file = "canals.toml", at = "canal[id=north_bay].section", source = ["ref:dwr2017b132", "ref:scwa_nba", "ref:dwr1974b200v2"] }
 - `regions/sf-bay-delta/canals.toml:39`: DWR Bulletin 132-16 (2017, ref:dwr2017b132), Table 1-5: 66.7 miles (107.3 km) from Clifton
 - `regions/sf-bay-delta/canals.toml:131`: 27.6 miles of pipeline (DWR Bulletin 132-16, Table 1-5, ref:dwr2017b132); the line built is 44.4 km.
 
@@ -159,6 +166,7 @@ Checked: DWR's PDF, cover and title pages read, 26 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/canals.toml:20`: swp_sections = { file = "canals.toml", at = "canal[id=swp].section", source = ["ref:dwr2017b132", "ref:dwr1974b200v2", "ref:dwr2017cass"] }
 - `regions/sf-bay-delta/canals.toml:54`: Subsidence Study, 2017, p. 5-4, ref:dwr2017cass), so speed is flow over this section: 4 ft/s
 
 ## dwr2019ar
@@ -171,6 +179,7 @@ Checked: The report read (chapter 4, the erosion-coefficient calibration), 27 No
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/delta.toml:39`: sediment_inflows = { file = "dsm2.toml", at = "sediment.inflows", source = ["ref:wright2005", "ref:dwr2019ar"] }
 - `regions/sf-bay-delta/dsm2.toml:722`: DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov
 - `regions/sf-bay-delta/dsm2.toml:734`: DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above).
 
@@ -182,6 +191,7 @@ Checked: The portal's item metadata and record, 26 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/canals.toml:19`: lines = { file = "canals.json", source = ["ref:dwr_i17_swp", "ref:nhd"] }
 - `regions/sf-bay-delta/canals.toml:11`: dwr-swp: DWR, "i17 StateWaterProject Centerline" (ref:dwr_i17_swp; Creative Commons Attribution; current
 
 ## cdec
@@ -194,6 +204,30 @@ Used in:
 
 - `python/fdmr_adapters/cdec.py:13`: References: ref:cdec (references.toml).
 - `python/fdmr_adapters/cdec_reports.py:23`: References: ref:cdec (references.toml).
+- `regions/sf-bay-delta/blocks/american.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=american,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
+- `regions/sf-bay-delta/blocks/bay.toml:24`: extension = { file = "bay.toml", at = "extension", source = ["ref:noaa_ofs", "ref:cdec"] }
+- `regions/sf-bay-delta/blocks/bay.toml:25`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
+- `regions/sf-bay-delta/blocks/calaveras.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=calaveras]", source = "ref:cdec" }
+- `regions/sf-bay-delta/blocks/calaveras.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=calaveras,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
+- `regions/sf-bay-delta/blocks/calaveras.toml:27`: release_temperature = { file = "region.toml", at = "reaches[id=calaveras].release_temperature", source = "ref:cdec" }
+- `regions/sf-bay-delta/blocks/calaveras.toml:29`: temperature_stations = { file = "region.toml", at = "stations[reach=calaveras]", source = "ref:cdec" }
+- `regions/sf-bay-delta/blocks/cosumnes.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=cosumnes]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/delta.toml:29`: live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
+- `regions/sf-bay-delta/blocks/delta.toml:30`: gate_rule = { file = "dsm2.toml", at = "live_gate", source = ["ref:cdec", "dsm2.toml"], note = "the Delta Cross Channel's gates, from the flow measured through them" }
+- `regions/sf-bay-delta/blocks/delta.toml:37`: inflow_temperature = { file = "dsm2.toml", at = "temperature.water", source = "ref:cdec" }
+- `regions/sf-bay-delta/blocks/feather.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=feather]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/feather.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=feather,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
+- `regions/sf-bay-delta/blocks/feather.toml:27`: release_temperature = { file = "region.toml", at = "reaches[id=feather].release_temperature", source = "ref:cdec" }
+- `regions/sf-bay-delta/blocks/feather.toml:29`: temperature_stations = { file = "region.toml", at = "stations[reach=feather]", source = "ref:cdec" }
+- `regions/sf-bay-delta/blocks/merced.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=merced]", source = ["ref:cdec", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/mokelumne.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=mokelumne]", source = "ref:cdec" }
+- `regions/sf-bay-delta/blocks/putah.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=putah]", source = "ref:cdec" }
+- `regions/sf-bay-delta/blocks/river.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=river,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
+- `regions/sf-bay-delta/blocks/river.toml:27`: release_temperature = { file = "region.toml", at = "reaches[id=river].release_temperature", source = "ref:cdec" }
+- `regions/sf-bay-delta/blocks/river.toml:29`: temperature_stations = { file = "region.toml", at = "stations[reach=river]", source = ["ref:cdec", "ref:usgs_waterdata"] }
+- `regions/sf-bay-delta/blocks/san_joaquin.toml:28`: temperature_stations = { file = "region.toml", at = "stations[reach=san_joaquin]", source = ["ref:cdec", "ref:usgs_waterdata"] }
+- `regions/sf-bay-delta/blocks/stanislaus.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=stanislaus]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
 
 ## dsm2
 
@@ -227,6 +261,16 @@ Used in:
 
 - `docs/contract.md:25`: basin = { file = "basins/franks_tract.csv", source = "ref:dwr2026dsm2input" }
 - `python/fdmr_plugins/registry.py:116`: "DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily "
+- `regions/sf-bay-delta/blocks/delta.toml:25`: inputs = { file = "dsm2.toml", at = "inputs", source = "ref:dwr2026dsm2input" }
+- `regions/sf-bay-delta/blocks/delta.toml:27`: reference_year = { file = "dsm2.toml", at = "reference_year", source = "ref:dwr2026dsm2input", note = "every input with no live feed takes DWR's values for the same day of this year" }
+- `regions/sf-bay-delta/blocks/delta.toml:32`: island_water_use = { file = "dsm2.toml", at = "depletion", source = ["ref:usbr_cvo", "ref:dwr2026dsm2input"] }
+- `regions/sf-bay-delta/blocks/delta.toml:81`: supplied = { discharge = "boundary:inflow:cdec-LIS", conductance = "ref:dwr2026dsm2input", temperature = "boundary:inflow:cdec-LIS", ssc = "boundary:inflow:usgs-11447650" }
+- `regions/sf-bay-delta/blocks/delta.toml:91`: supplied = { discharge = "boundary:inflow:usgs-11335000", conductance = "ref:dwr2026dsm2input", temperature = "boundary:inflow:cdec-MOK" }
+- `regions/sf-bay-delta/blocks/delta.toml:101`: supplied = { discharge = "boundary:inflow:cdec-CMN", conductance = "ref:dwr2026dsm2input", temperature = "boundary:inflow:cdec-MOK" }
+- `regions/sf-bay-delta/blocks/delta.toml:111`: supplied = { discharge = "boundary:inflow:cdec-NHG", conductance = "ref:dwr2026dsm2input", temperature = "boundary:inflow:cdec-RRI" }
+- `regions/sf-bay-delta/blocks/delta.toml:121`: supplied = { conductance = "ref:dwr2026dsm2input", temperature = "boundary:inflow:cdec-LIS", ssc = "boundary:inflow:usgs-11447650" }
+- `regions/sf-bay-delta/blocks/delta.toml:163`: supplied = { discharge = "ref:dwr2026dsm2input" }
+- `regions/sf-bay-delta/blocks/delta.toml:173`: supplied = { discharge = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/experiments.toml:2`: Delta, each run on DWR's historical inputs (ref:dwr2026dsm2input) once as it
 
 ## hartman2024edb
@@ -263,6 +307,7 @@ Checked: The PDF's cover and executive summary, 26 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/canals.toml:22`: ccc_sections = { file = "canals.toml", at = "canal[id=ccc].section", source = ["ref:ccwd2014", "ref:usbr2007ea1589", "ref:cvrwqcb_r5_2022_0006_009", "ref:usbr_ccc_projectdata"] }
 - `regions/sf-bay-delta/canals.toml:100`: Feasibility Studies, 2014, p. ES-1, ref:ccwd2014); Pumping Plant No. 1 stands at milepost
 
 ## cencoos
@@ -274,6 +319,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/erddap.py:13`: References: ref:cencoos, ref:coastwatch_ssh (references.toml).
+- `regions/sf-bay-delta/blocks/bay.toml:25`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
 
 ## cvrwqcb_r5_2022_0006_009
 
@@ -285,6 +331,7 @@ Checked: The Board's PDF, first pages and signature read, 26 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/canals.toml:22`: ccc_sections = { file = "canals.toml", at = "canal[id=ccc].section", source = ["ref:ccwd2014", "ref:usbr2007ea1589", "ref:cvrwqcb_r5_2022_0006_009", "ref:usbr_ccc_projectdata"] }
 - `regions/sf-bay-delta/canals.toml:109`: ref:cvrwqcb_r5_2022_0006_009). The stretch
 
 ## chapman2019
@@ -351,6 +398,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:154`: "Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)", "fdmr_plugins.canal, fdmr_runner.canals")],
 - `python/fdmr_plugins/river_routing/channel.py:147`: (wide channel: hydraulic radius taken as depth; Chow 1959, ref:chow1959,
 - `python/fdmr_plugins/river_routing/model.py:26`: WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment
+- `regions/sf-bay-delta/blocks/canals.toml:21`: cvp_sections = { file = "canals.toml", at = "canal[id=cvp].section", source = ["ref:jrp2022dmc", "ref:chow1959"] }
 - `regions/sf-bay-delta/canals.toml:80`: 1959, Open-Channel Hydraulics, Table 5-6, ref:chow1959), and the canal's grade of 3 inches
 
 ## chow1988
@@ -592,6 +640,9 @@ Checked: The report read: pp. 3-1 to 3-10 and tables 3.6, 3.13, 3.18, 3.22, 26 N
 
 Used in:
 
+- `regions/rhine-meuse/blocks/ijssel.toml:25`: channel = { file = "region.toml", at = "gauges[reach=ijssel].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
+- `regions/rhine-meuse/blocks/nederrijn.toml:25`: channel = { file = "region.toml", at = "gauges[reach=nederrijn].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
+- `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/region.toml:59`: Huyskens and Barneveld's 1994 calibration (ref:huyskens1994), before Room
 
 ## jassby1995
@@ -755,6 +806,7 @@ Checked: The dissertation read (pp. 24 and 31), 27 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/putah.toml:25`: channel = { file = "region.toml", at = "gauges[reach=putah].channel", source = "ref:mcconnell2023" }
 - `regions/sf-bay-delta/region.toml:662`: Lower Putah Creek's channel (McConnell 2023, ref:mcconnell2023, UC Davis):
 
 ## mcenroe1985
@@ -778,6 +830,34 @@ Used in:
 - `python/fdmr_adapters/nhdplus.py:6`: References: ref:nhdplus (references.toml).
 - `python/fdmr_runner/reach_slope.py:1`: """A river reach's bed slope from NHDPlus Version 2 (ref:nhdplus): the
 - `python/fdmr_runner/reach_slope.py:74`: f"{s['km']:.1f} km down from COMID {s['top_comid']} (reach {s['length_km']:.1f} km; ref:nhdplus), read {date.today()}")
+- `regions/sf-bay-delta/blocks/american.toml:23`: line = { file = "american.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/american.toml:24`: bed_slope = { file = "region.toml", at = "reaches[id=american].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/bear.toml:22`: line = { file = "bear.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/bear.toml:23`: bed_slope = { file = "region.toml", at = "reaches[id=bear].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/cache.toml:22`: line = { file = "cache.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/cache.toml:23`: bed_slope = { file = "region.toml", at = "reaches[id=cache].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/calaveras.toml:23`: line = { file = "calaveras.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/calaveras.toml:24`: bed_slope = { file = "region.toml", at = "reaches[id=calaveras].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/cosumnes.toml:22`: line = { file = "cosumnes.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/cosumnes.toml:23`: bed_slope = { file = "region.toml", at = "reaches[id=cosumnes].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/feather.toml:23`: line = { file = "feather.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/feather.toml:24`: bed_slope = { file = "region.toml", at = "reaches[id=feather].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/merced.toml:22`: line = { file = "merced.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/merced.toml:23`: bed_slope = { file = "region.toml", at = "reaches[id=merced].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/mokelumne.toml:22`: line = { file = "mokelumne.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/mokelumne.toml:23`: bed_slope = { file = "region.toml", at = "reaches[id=mokelumne].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/putah.toml:22`: line = { file = "putah.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/putah.toml:23`: bed_slope = { file = "region.toml", at = "reaches[id=putah].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/river.toml:23`: line = { file = "river.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/river.toml:24`: bed_slope = { file = "region.toml", at = "reaches[id=river].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/san_joaquin.toml:23`: line = { file = "san_joaquin.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/san_joaquin.toml:24`: bed_slope = { file = "region.toml", at = "reaches[id=san_joaquin].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/stanislaus.toml:23`: line = { file = "stanislaus.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/stanislaus.toml:24`: bed_slope = { file = "region.toml", at = "reaches[id=stanislaus].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/tuolumne.toml:23`: line = { file = "tuolumne.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/tuolumne.toml:24`: bed_slope = { file = "region.toml", at = "reaches[id=tuolumne].bed_slope", unit = "1", source = "ref:nhdplus" }
+- `regions/sf-bay-delta/blocks/yuba.toml:22`: line = { file = "yuba.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/yuba.toml:23`: bed_slope = { file = "region.toml", at = "reaches[id=yuba].bed_slope", unit = "1", source = "ref:nhdplus" }
 - `regions/sf-bay-delta/region.toml:13`: bed_slope = 3.56e-4   # NHDPlus V2 slope, length-weighted over 257 flowlines, 411.5 km down from COMID 2495224 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
 - `regions/sf-bay-delta/region.toml:42`: bed_slope = 7.70e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 36.5 km down from COMID 948021150 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
 - `regions/sf-bay-delta/region.toml:52`: bed_slope = 2.66e-4   # NHDPlus V2 slope, length-weighted over 98 flowlines, 95.3 km down from COMID 7972411 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
@@ -804,6 +884,7 @@ Checked: The report's title page, in the CEQAnet attachment, 26 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/canals.toml:21`: cvp_sections = { file = "canals.toml", at = "canal[id=cvp].section", source = ["ref:jrp2022dmc", "ref:chow1959"] }
 - `regions/sf-bay-delta/canals.toml:73`: ref:jrp2022dmc).
 
 ## melton2022openet
@@ -923,6 +1004,14 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/noaa_weather.py:20`: References: ref:nws_api, ref:ghcnh (references.toml).
+- `regions/sf-bay-delta/blocks/american.toml:28`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+- `regions/sf-bay-delta/blocks/calaveras.toml:28`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+- `regions/sf-bay-delta/blocks/delta.toml:35`: weather = { file = "dsm2.toml", at = "temperature.stations", source = ["ref:ghcnh", "ref:nws_api", "ref:ndbc"] }
+- `regions/sf-bay-delta/blocks/feather.toml:28`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+- `regions/sf-bay-delta/blocks/river.toml:28`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+- `regions/sf-bay-delta/blocks/san_joaquin.toml:27`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+- `regions/sf-bay-delta/blocks/stanislaus.toml:27`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+- `regions/sf-bay-delta/blocks/tuolumne.toml:27`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
 
 ## ndbc
 
@@ -933,6 +1022,8 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/ndbc.py:15`: References: ref:ndbc (references.toml).
+- `regions/sf-bay-delta/blocks/bay.toml:25`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
+- `regions/sf-bay-delta/blocks/delta.toml:35`: weather = { file = "dsm2.toml", at = "temperature.stations", source = ["ref:ghcnh", "ref:nws_api", "ref:ndbc"] }
 
 ## noaa_coops
 
@@ -943,6 +1034,8 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/noaa_tides.py:15`: References: ref:noaa_coops (references.toml).
+- `regions/sf-bay-delta/blocks/bay.toml:25`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
+- `regions/sf-bay-delta/blocks/delta.toml:29`: live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
 
 ## noaa_ofs
 
@@ -954,6 +1047,8 @@ Used in:
 
 - `python/fdmr_adapters/noaa_ofs.py:17`: References: ref:noaa_ofs (references.toml).
 - `python/fdmr_plugins/registry.py:138`: "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)", "fdmr_plugins.fvcom")],
+- `regions/sf-bay-delta/blocks/bay.toml:22`: forecast_hours = { file = "bay.toml", at = "forecast_hours", unit = "h", source = "ref:noaa_ofs" }
+- `regions/sf-bay-delta/blocks/bay.toml:24`: extension = { file = "bay.toml", at = "extension", source = ["ref:noaa_ofs", "ref:cdec"] }
 
 ## nws_api
 
@@ -964,6 +1059,14 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/noaa_weather.py:20`: References: ref:nws_api, ref:ghcnh (references.toml).
+- `regions/sf-bay-delta/blocks/american.toml:28`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+- `regions/sf-bay-delta/blocks/calaveras.toml:28`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+- `regions/sf-bay-delta/blocks/delta.toml:35`: weather = { file = "dsm2.toml", at = "temperature.stations", source = ["ref:ghcnh", "ref:nws_api", "ref:ndbc"] }
+- `regions/sf-bay-delta/blocks/feather.toml:28`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+- `regions/sf-bay-delta/blocks/river.toml:28`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+- `regions/sf-bay-delta/blocks/san_joaquin.toml:27`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+- `regions/sf-bay-delta/blocks/stanislaus.toml:27`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+- `regions/sf-bay-delta/blocks/tuolumne.toml:27`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
 
 ## nws_precip
 
@@ -986,6 +1089,21 @@ Used in:
 - `python/fdmr_adapters/cnrfc.py:11`: References: ref:cnrfc (references.toml).
 - `python/fdmr_plugins/registry.py:103`: "US Army Corps of Engineers daily Flood Control Requirements (ref:usace_fcr); NOAA CNRFC (ref:cnrfc)", "fdmr_runner.releases")],
 - `python/fdmr_runner/releases.py:6`: `release_forecast`: the River Forecast Center (ref:cnrfc) publishes a release forecast
+- `regions/sf-bay-delta/blocks/american.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=american,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
+- `regions/sf-bay-delta/blocks/cache.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=cache]", source = ["ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/calaveras.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=calaveras,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
+- `regions/sf-bay-delta/blocks/cosumnes.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=cosumnes]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/delta.toml:29`: live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
+- `regions/sf-bay-delta/blocks/feather.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=feather]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/feather.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=feather,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
+- `regions/sf-bay-delta/blocks/merced.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=merced]", source = ["ref:cdec", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/river.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=river]", source = ["ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/river.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=river,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
+- `regions/sf-bay-delta/blocks/san_joaquin.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=san_joaquin]", source = ["ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/stanislaus.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=stanislaus]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/tuolumne.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=tuolumne]", source = ["ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/yuba.toml:25`: release_rule = { file = "region.toml", at = "gauges[reach=yuba,role=release].release_rule", source = "ref:cnrfc" }
 
 ## okubo1971
 
@@ -1020,6 +1138,7 @@ Used in:
 - `python/fdmr_adapters/osm.py:12`: References: ref:osm (references.toml).
 - `python/fdmr_runner/water_audit.py:7`: The map is OpenStreetMap's (ref:osm), through the Overpass API, in the
 - `python/fdmr_runner/water_audit.py:281`: f"(ref:osm; {a['attribution']}), in the box {', '.join(f'{x:.3f}' for x in a['bbox'])} (west, south, east, north).",
+- `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/region.toml:82`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
 - `regions/sf-bay-delta/dsm2.toml:472`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 
@@ -1088,6 +1207,9 @@ Checked: Read by the model runner (vaarwegvakken, kmmarkeringen), 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/pdok.py:11`: References: ref:pdok_nwb_vaarwegen (references.toml).
+- `regions/rhine-meuse/blocks/ijssel.toml:23`: line = { file = "ijssel.json", source = "ref:pdok_nwb_vaarwegen" }
+- `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
+- `regions/rhine-meuse/blocks/waal.toml:23`: line = { file = "waal.json", source = "ref:pdok_nwb_vaarwegen" }
 - `regions/rhine-meuse/region.toml:45`: national waterway network (NWB Vaarwegen on PDOK, CC0; ref:pdok_nwb_vaarwegen;
 
 ## rws_ddapi
@@ -1099,6 +1221,9 @@ Checked: The API's OpenAPI description read and live requests made, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/rws.py:30`: References: ref:rws_ddapi (references.toml).
+- `regions/rhine-meuse/blocks/ijssel.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=ijssel]", source = "ref:rws_ddapi" }
+- `regions/rhine-meuse/blocks/nederrijn.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=nederrijn]", source = "ref:rws_ddapi" }
+- `regions/rhine-meuse/blocks/waal.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=waal]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/region.toml:5`: from Rijkswaterstaat's open data (ref:rws_ddapi; fdmr_adapters.rws).
 
 ## schaffter1997
@@ -1125,6 +1250,7 @@ Checked: Crossref record of the DOI; the paper read (Table 3, sections 2.1 and 5
 Used in:
 
 - `python/fdmr_plugins/registry.py:359`: "critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)",
+- `regions/sf-bay-delta/blocks/delta.toml:38`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
 - `regions/sf-bay-delta/dsm2.toml:704`: (ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa
 
 ## schureman1958
@@ -1191,6 +1317,7 @@ Checked: The Agency's page read, 26 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/canals.toml:23`: north_bay_sections = { file = "canals.toml", at = "canal[id=north_bay].section", source = ["ref:dwr2017b132", "ref:scwa_nba", "ref:dwr1974b200v2"] }
 - `regions/sf-bay-delta/canals.toml:135`: Aqueduct, ref:scwa_nba). Full, so speed is flow over its area.
 
 ## swrcb_d1641
@@ -1263,6 +1390,10 @@ Used in:
 - `python/fdmr_adapters/usace_spk.py:17`: References: ref:usace_fcr (references.toml).
 - `python/fdmr_plugins/registry.py:103`: "US Army Corps of Engineers daily Flood Control Requirements (ref:usace_fcr); NOAA CNRFC (ref:cnrfc)", "fdmr_runner.releases")],
 - `python/fdmr_runner/releases.py:11`: reservoir's storage now (CDEC), its top of conservation (ref:usace_fcr; the US Army Corps
+- `regions/sf-bay-delta/blocks/american.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=american,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
+- `regions/sf-bay-delta/blocks/calaveras.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=calaveras,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
+- `regions/sf-bay-delta/blocks/feather.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=feather,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
+- `regions/sf-bay-delta/blocks/river.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=river,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
 
 ## usbr2007ea1589
 
@@ -1272,6 +1403,7 @@ Checked: The PDF's cover; DOE's NEPA page for DOE/EA-1589, 26 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/canals.toml:22`: ccc_sections = { file = "canals.toml", at = "canal[id=ccc].section", source = ["ref:ccwd2014", "ref:usbr2007ea1589", "ref:cvrwqcb_r5_2022_0006_009", "ref:usbr_ccc_projectdata"] }
 - `regions/sf-bay-delta/canals.toml:101`: 3.97 (DOE/USBR EA-1589, 2007, p. 1, ref:usbr2007ea1589). The canal is drawn 4.96 km past the
 
 ## usbr_ccc_projectdata
@@ -1284,6 +1416,7 @@ Checked: The archived page read, 26 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/canals.toml:22`: ccc_sections = { file = "canals.toml", at = "canal[id=ccc].section", source = ["ref:ccwd2014", "ref:usbr2007ea1589", "ref:cvrwqcb_r5_2022_0006_009", "ref:usbr_ccc_projectdata"] }
 - `regions/sf-bay-delta/canals.toml:117`: Engineering Data", archived 2009, ref:usbr_ccc_projectdata). The only published section.
 
 ## usbr_cvo
@@ -1296,6 +1429,7 @@ Used in:
 
 - `python/fdmr_adapters/usbr_cvo.py:17`: References: ref:usbr_cvo (references.toml).
 - `python/fdmr_plugins/registry.py:117`: "net channel depletion (ref:usbr_cvo)",
+- `regions/sf-bay-delta/blocks/delta.toml:32`: island_water_use = { file = "dsm2.toml", at = "depletion", source = ["ref:usbr_cvo", "ref:dwr2026dsm2input"] }
 
 ## nhd
 
@@ -1306,6 +1440,8 @@ Checked: Read 26 Nov 2026 for the pool centres (dsm2.toml [pool_centres])
 Used in:
 
 - `python/fdmr_adapters/nhd.py:12`: References: ref:nhd (references.toml).
+- `regions/sf-bay-delta/blocks/canals.toml:19`: lines = { file = "canals.json", source = ["ref:dwr_i17_swp", "ref:nhd"] }
+- `regions/sf-bay-delta/blocks/yolo.toml:22`: line = { file = "yolo.json", source = "ref:nhd" }
 - `regions/sf-bay-delta/canals.toml:13`: nhd: USGS National Hydrography Dataset, flowlines (ref:nhd; public domain),
 - `regions/sf-bay-delta/dsm2.toml:465`: 2026; ref:nhd).
 - `regions/sf-bay-delta/dsm2.toml:473`: or the NHD waterbody holding a point (ref:nhd). The tool prints each one's
@@ -1320,6 +1456,20 @@ Used in:
 
 - `python/fdmr_adapters/nldi.py:5`: References: ref:nldi (references.toml).
 - `python/fdmr_runner/reach_slope.py:3`: reach's top down its length (NLDI's downstream navigation, ref:nldi). A reach
+- `regions/sf-bay-delta/blocks/american.toml:23`: line = { file = "american.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/bear.toml:22`: line = { file = "bear.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/cache.toml:22`: line = { file = "cache.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/calaveras.toml:23`: line = { file = "calaveras.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/cosumnes.toml:22`: line = { file = "cosumnes.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/feather.toml:23`: line = { file = "feather.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/merced.toml:22`: line = { file = "merced.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/mokelumne.toml:22`: line = { file = "mokelumne.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/putah.toml:22`: line = { file = "putah.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/river.toml:23`: line = { file = "river.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/san_joaquin.toml:23`: line = { file = "san_joaquin.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/stanislaus.toml:23`: line = { file = "stanislaus.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/tuolumne.toml:23`: line = { file = "tuolumne.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/sf-bay-delta/blocks/yuba.toml:22`: line = { file = "yuba.json", source = ["ref:nldi", "ref:nhdplus"] }
 
 ## usgs3dep
 
@@ -1329,6 +1479,7 @@ Checked: Read by the model runner along the Yolo reach's line, 28 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/yolo.toml:23`: bed_slope = { file = "region.toml", at = "reaches[id=yolo].bed_slope", unit = "1", source = "ref:usgs3dep" }
 - `regions/sf-bay-delta/region.toml:157`: bed_slope = 1.1e-4   # the Toe Drain's water surface from 3.89 m at its top to 1.23 m at its foot over 23.4 km, USGS 3DEP elevations along the reach's line (ref:usgs3dep, read 28 Nov 2026). The DEM is
 
 ## usgs_waterdata
@@ -1340,6 +1491,28 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
+- `regions/sf-bay-delta/blocks/american.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=american]", source = "ref:usgs_waterdata" }
+- `regions/sf-bay-delta/blocks/american.toml:27`: release_temperature = { file = "region.toml", at = "reaches[id=american].release_temperature", source = "ref:usgs_waterdata" }
+- `regions/sf-bay-delta/blocks/american.toml:29`: temperature_stations = { file = "region.toml", at = "stations[reach=american]", source = "ref:usgs_waterdata" }
+- `regions/sf-bay-delta/blocks/bay.toml:25`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
+- `regions/sf-bay-delta/blocks/bear.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=bear]", source = "ref:usgs_waterdata" }
+- `regions/sf-bay-delta/blocks/cache.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=cache]", source = ["ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/cosumnes.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=cosumnes]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/delta.toml:29`: live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
+- `regions/sf-bay-delta/blocks/feather.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=feather]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/river.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=river]", source = ["ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/river.toml:29`: temperature_stations = { file = "region.toml", at = "stations[reach=river]", source = ["ref:cdec", "ref:usgs_waterdata"] }
+- `regions/sf-bay-delta/blocks/san_joaquin.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=san_joaquin]", source = ["ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/san_joaquin.toml:26`: release_temperature = { file = "region.toml", at = "reaches[id=san_joaquin].release_temperature", source = "ref:usgs_waterdata" }
+- `regions/sf-bay-delta/blocks/san_joaquin.toml:28`: temperature_stations = { file = "region.toml", at = "stations[reach=san_joaquin]", source = ["ref:cdec", "ref:usgs_waterdata"] }
+- `regions/sf-bay-delta/blocks/stanislaus.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=stanislaus]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/stanislaus.toml:26`: release_temperature = { file = "region.toml", at = "reaches[id=stanislaus].release_temperature", source = "ref:usgs_waterdata" }
+- `regions/sf-bay-delta/blocks/stanislaus.toml:28`: temperature_stations = { file = "region.toml", at = "stations[reach=stanislaus]", source = "ref:usgs_waterdata" }
+- `regions/sf-bay-delta/blocks/tuolumne.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=tuolumne]", source = ["ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/blocks/tuolumne.toml:26`: release_temperature = { file = "region.toml", at = "reaches[id=tuolumne].release_temperature", source = "ref:usgs_waterdata" }
+- `regions/sf-bay-delta/blocks/tuolumne.toml:28`: temperature_stations = { file = "region.toml", at = "stations[reach=tuolumne]", source = "ref:usgs_waterdata" }
+- `regions/sf-bay-delta/blocks/yolo.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yolo]", source = "ref:usgs_waterdata" }
+- `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
 
 ## hfradar
 
@@ -1379,6 +1552,9 @@ Used in:
 - `python/fdmr_plugins/registry.py:97`: "van Mazijk 1996, section 4.4, Figs 4.4.10-4.4.15, p. 217 (ref:vanmazijk1996); the exchange rate "
 - `python/fdmr_plugins/river_routing/storage.py:6`: groyne fields' share of the cross-section (van Mazijk 1996, ref:vanmazijk1996,
 - `python/tests/test_storage.py:28`: assert "ref:vanmazijk1996" in text
+- `regions/rhine-meuse/blocks/ijssel.toml:26`: groyne_fields = { file = "region.toml", at = "reaches[id=ijssel].groyne_fields", source = "ref:vanmazijk1996" }
+- `regions/rhine-meuse/blocks/nederrijn.toml:26`: groyne_fields = { file = "region.toml", at = "reaches[id=nederrijn].groyne_fields", source = "ref:vanmazijk1996" }
+- `regions/rhine-meuse/blocks/waal.toml:26`: groyne_fields = { file = "region.toml", at = "reaches[id=waal].groyne_fields", source = "ref:vanmazijk1996" }
 - `regions/rhine-meuse/region.toml:71`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
 - `regions/rhine-meuse/region.toml:89`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
 - `regions/rhine-meuse/region.toml:102`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
@@ -1418,6 +1594,9 @@ Checked: The report read: table 2.1 and pp. 42-51, 26 Nov 2026
 
 Used in:
 
+- `regions/rhine-meuse/blocks/ijssel.toml:25`: channel = { file = "region.toml", at = "gauges[reach=ijssel].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
+- `regions/rhine-meuse/blocks/nederrijn.toml:25`: channel = { file = "region.toml", at = "gauges[reach=nederrijn].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
+- `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/region.toml:115`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
 
 ## wright2005
@@ -1430,4 +1609,5 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/blocks/delta.toml:39`: sediment_inflows = { file = "dsm2.toml", at = "sediment.inflows", source = ["ref:wright2005", "ref:dwr2019ar"] }
 - `regions/sf-bay-delta/dsm2.toml:717`: Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section

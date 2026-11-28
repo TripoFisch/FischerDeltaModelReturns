@@ -1,0 +1,94 @@
+# Export canals, from the Delta's pumps (region.toml, reach canals; canals.toml).
+# Block descriptor (docs/contract.md, section 1).
+
+[block]
+id = "canals"
+type = "canal"
+contract = "0.1"
+dims = 1
+reach = "canals"
+
+[block.laws]
+flow = "export-carried"
+quality = "intake-lagged"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+lines = { file = "canals.json", source = ["ref:dwr_i17_swp", "ref:nhd"] }
+swp_sections = { file = "canals.toml", at = "canal[id=swp].section", source = ["ref:dwr2017b132", "ref:dwr1974b200v2", "ref:dwr2017cass"] }
+cvp_sections = { file = "canals.toml", at = "canal[id=cvp].section", source = ["ref:jrp2022dmc", "ref:chow1959"] }
+ccc_sections = { file = "canals.toml", at = "canal[id=ccc].section", source = ["ref:ccwd2014", "ref:usbr2007ea1589", "ref:cvrwqcb_r5_2022_0006_009", "ref:usbr_ccc_projectdata"] }
+north_bay_sections = { file = "canals.toml", at = "canal[id=north_bay].section", source = ["ref:dwr2017b132", "ref:scwa_nba", "ref:dwr1974b200v2"] }
+
+# Ports. Every join is one-way today: the side the water leaves takes-level, the side
+# it enters takes-flow, and no level is handed back (docs/contract.md, section 9).
+
+[[block.port]]
+id = "swp"
+kind = "intake"
+joins = "delta:export:swp"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+note = "California Aqueduct (State Water Project)"
+
+[[block.port]]
+id = "cvp"
+kind = "intake"
+joins = "delta:export:cvp"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+note = "Delta-Mendota Canal (Central Valley Project)"
+
+[[block.port]]
+id = "ccc"
+kind = "intake"
+joins = "delta:export:ccc"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+note = "Contra Costa Canal"
+
+[[block.port]]
+id = "north_bay"
+kind = "intake"
+joins = "delta:export:north_bay"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+note = "North Bay Aqueduct"
+
+[[block.port]]
+id = "swp_end"
+joins = "boundary:outflow:oneill-forebay"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Carried on into o'neill forebay and san luis reservoir."
+
+[[block.port]]
+id = "cvp_end"
+joins = "boundary:outflow:oneill-forebay"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Carried on into o'neill forebay and san luis reservoir."
+
+[[block.port]]
+id = "ccc_end"
+joins = "boundary:outflow:neroly"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Carried on past the neroly blending facility."
+
+[[block.port]]
+id = "north_bay_end"
+joins = "boundary:outflow:napa-turnout"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Carried on into napa and solano counties' supplies."

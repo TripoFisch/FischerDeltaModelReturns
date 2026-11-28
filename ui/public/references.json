@@ -33,6 +33,16 @@
      "text": "how += f\"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)\""
     },
     {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 38,
+     "text": "sediment = { file = \"dsm2.toml\", at = \"sediment.scalars\", source = [\"ref:achete2015\", \"ref:schoellhamer2017\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 40,
+     "text": "turbidity_to_ssc = { file = \"dsm2.toml\", at = \"sediment.water\", source = \"ref:achete2015\" }"
+    },
+    {
      "file": "regions/sf-bay-delta/dsm2.toml",
      "line": 681,
      "text": "Jaffe (2015, ref:achete2015, section 3.1 and table 1),"
@@ -184,6 +194,11 @@
    "citation": "Brown, L. C., and Barnwell, T. O., Jr. (1987). The Enhanced Stream Water Quality Models QUAL2E and QUAL2E-UNCAS: Documentation and User Manual. EPA/600/3-87/007, Environmental Research Laboratory, U.S. Environmental Protection Agency, Athens, Georgia; May 1987. https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30000KGT.TXT",
    "used": [
     {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 36,
+     "text": "heat_constants = { file = \"dsm2.toml\", at = \"temperature.scalars\", source = \"ref:brown1987qual2e\" }"
+    },
+    {
      "file": "regions/sf-bay-delta/dsm2.toml",
      "line": 555,
      "text": "ref:brown1987qual2e)."
@@ -239,6 +254,16 @@
    "citation": "California Department of Water Resources (1974). California State Water Project, Volume II: Conveyance Facilities. Bulletin No. 200, The Resources Agency, Department of Water Resources, Sacramento; November 1974. https://archive.org/details/zh8californiastatew2002calirich",
    "used": [
     {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 20,
+     "text": "swp_sections = { file = \"canals.toml\", at = \"canal[id=swp].section\", source = [\"ref:dwr2017b132\", \"ref:dwr1974b200v2\", \"ref:dwr2017cass\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 23,
+     "text": "north_bay_sections = { file = \"canals.toml\", at = \"canal[id=north_bay].section\", source = [\"ref:dwr2017b132\", \"ref:scwa_nba\", \"ref:dwr1974b200v2\"] }"
+    },
+    {
      "file": "regions/sf-bay-delta/canals.toml",
      "line": 44,
      "text": "1974, ref:dwr1974b200v2, p. 117 and Table 7). Middle values taken."
@@ -268,6 +293,16 @@
    "citation": "California Department of Water Resources (2017). Management of the California State Water Project. Bulletin 132-16 (calendar year 2015), California Natural Resources Agency, Department of Water Resources, Sacramento; June 2017. https://water.ca.gov/-/media/DWR-Website/Web-Pages/Programs/State-Water-Project/Management/Bulletin-132/Bulletin-132/Files/Bulletin-132-16-r.pdf",
    "used": [
     {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 20,
+     "text": "swp_sections = { file = \"canals.toml\", at = \"canal[id=swp].section\", source = [\"ref:dwr2017b132\", \"ref:dwr1974b200v2\", \"ref:dwr2017cass\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 23,
+     "text": "north_bay_sections = { file = \"canals.toml\", at = \"canal[id=north_bay].section\", source = [\"ref:dwr2017b132\", \"ref:scwa_nba\", \"ref:dwr1974b200v2\"] }"
+    },
+    {
      "file": "regions/sf-bay-delta/canals.toml",
      "line": 39,
      "text": "DWR Bulletin 132-16 (2017, ref:dwr2017b132), Table 1-5: 66.7 miles (107.3 km) from Clifton"
@@ -291,6 +326,11 @@
    "citation": "California Department of Water Resources (2017). California Aqueduct Subsidence Study: San Luis Field Division, San Joaquin Field Division. Division of Engineering, California Department of Water Resources, Sacramento; June 2017. https://water.ca.gov/-/media/DWR-Website/Web-Pages/Programs/Engineering-And-Construction/Files/Subsidence/Aqueduct_Subsidence_Study-Accessibility_Compatibility.pdf",
    "used": [
     {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 20,
+     "text": "swp_sections = { file = \"canals.toml\", at = \"canal[id=swp].section\", source = [\"ref:dwr2017b132\", \"ref:dwr1974b200v2\", \"ref:dwr2017cass\"] }"
+    },
+    {
      "file": "regions/sf-bay-delta/canals.toml",
      "line": 54,
      "text": "Subsidence Study, 2017, p. 5-4, ref:dwr2017cass), so speed is flow over this section: 4 ft/s"
@@ -309,6 +349,11 @@
    "checked": "The report read (chapter 4, the erosion-coefficient calibration), 27 Nov 2026",
    "citation": "California Department of Water Resources (2019). Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh: 40th Annual Progress Report to the State Water Resources Control Board in Accordance with Water Right Decisions 1485 and 1641. California Department of Water Resources, Sacramento; December 2019. https://water.ca.gov/-/media/DWR-Website/Web-Pages/Library/Modeling-And-Analysis/Files/Modeling-and-Analysis-PDFs/2019-Annual-Report_a_y19.pdf",
    "used": [
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 39,
+     "text": "sediment_inflows = { file = \"dsm2.toml\", at = \"sediment.inflows\", source = [\"ref:wright2005\", \"ref:dwr2019ar\"] }"
+    },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
      "line": 722,
@@ -332,6 +377,11 @@
    "checked": "The portal's item metadata and record, 26 Nov 2026",
    "citation": "California Department of Water Resources (2025). i17_StateWaterProject_Centerline. California Natural Resources Agency Open Data portal; current as of 20 May 2025; licence Creative Commons Attribution. https://gis.data.cnra.ca.gov/datasets/0c1e0a5ca1ba488ea740fa0d654df4c8_0",
    "used": [
+    {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 19,
+     "text": "lines = { file = \"canals.json\", source = [\"ref:dwr_i17_swp\", \"ref:nhd\"] }"
+    },
     {
      "file": "regions/sf-bay-delta/canals.toml",
      "line": 11,
@@ -358,6 +408,126 @@
      "file": "python/fdmr_adapters/cdec_reports.py",
      "line": 23,
      "text": "References: ref:cdec (references.toml)."
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/american.toml",
+     "line": 26,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=american,role=release].release_rule\", source = [\"ref:usace_fcr\", \"ref:cnrfc\", \"ref:cdec\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/bay.toml",
+     "line": 24,
+     "text": "extension = { file = \"bay.toml\", at = \"extension\", source = [\"ref:noaa_ofs\", \"ref:cdec\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/bay.toml",
+     "line": 25,
+     "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/calaveras.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=calaveras]\", source = \"ref:cdec\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/calaveras.toml",
+     "line": 26,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=calaveras,role=release].release_rule\", source = [\"ref:usace_fcr\", \"ref:cnrfc\", \"ref:cdec\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/calaveras.toml",
+     "line": 27,
+     "text": "release_temperature = { file = \"region.toml\", at = \"reaches[id=calaveras].release_temperature\", source = \"ref:cdec\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/calaveras.toml",
+     "line": 29,
+     "text": "temperature_stations = { file = \"region.toml\", at = \"stations[reach=calaveras]\", source = \"ref:cdec\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/cosumnes.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=cosumnes]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 29,
+     "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 30,
+     "text": "gate_rule = { file = \"dsm2.toml\", at = \"live_gate\", source = [\"ref:cdec\", \"dsm2.toml\"], note = \"the Delta Cross Channel's gates, from the flow measured through them\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 37,
+     "text": "inflow_temperature = { file = \"dsm2.toml\", at = \"temperature.water\", source = \"ref:cdec\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=feather]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 26,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=feather,role=release].release_rule\", source = [\"ref:usace_fcr\", \"ref:cnrfc\", \"ref:cdec\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 27,
+     "text": "release_temperature = { file = \"region.toml\", at = \"reaches[id=feather].release_temperature\", source = \"ref:cdec\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 29,
+     "text": "temperature_stations = { file = \"region.toml\", at = \"stations[reach=feather]\", source = \"ref:cdec\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/merced.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=merced]\", source = [\"ref:cdec\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/mokelumne.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=mokelumne]\", source = \"ref:cdec\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/putah.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=putah]\", source = \"ref:cdec\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 26,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=river,role=release].release_rule\", source = [\"ref:usace_fcr\", \"ref:cnrfc\", \"ref:cdec\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 27,
+     "text": "release_temperature = { file = \"region.toml\", at = \"reaches[id=river].release_temperature\", source = \"ref:cdec\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 29,
+     "text": "temperature_stations = { file = \"region.toml\", at = \"stations[reach=river]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/san_joaquin.toml",
+     "line": 28,
+     "text": "temperature_stations = { file = \"region.toml\", at = \"stations[reach=san_joaquin]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/stanislaus.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=stanislaus]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/yuba.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=yuba]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
     }
    ]
   },
@@ -442,6 +612,56 @@
      "text": "\"DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily \""
     },
     {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 25,
+     "text": "inputs = { file = \"dsm2.toml\", at = \"inputs\", source = \"ref:dwr2026dsm2input\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 27,
+     "text": "reference_year = { file = \"dsm2.toml\", at = \"reference_year\", source = \"ref:dwr2026dsm2input\", note = \"every input with no live feed takes DWR's values for the same day of this year\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 32,
+     "text": "island_water_use = { file = \"dsm2.toml\", at = \"depletion\", source = [\"ref:usbr_cvo\", \"ref:dwr2026dsm2input\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 81,
+     "text": "supplied = { discharge = \"boundary:inflow:cdec-LIS\", conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-LIS\", ssc = \"boundary:inflow:usgs-11447650\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 91,
+     "text": "supplied = { discharge = \"boundary:inflow:usgs-11335000\", conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-MOK\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 101,
+     "text": "supplied = { discharge = \"boundary:inflow:cdec-CMN\", conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-MOK\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 111,
+     "text": "supplied = { discharge = \"boundary:inflow:cdec-NHG\", conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-RRI\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 121,
+     "text": "supplied = { conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-LIS\", ssc = \"boundary:inflow:usgs-11447650\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 163,
+     "text": "supplied = { discharge = \"ref:dwr2026dsm2input\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 173,
+     "text": "supplied = { discharge = \"ref:dwr2026dsm2input\" }"
+    },
+    {
      "file": "regions/sf-bay-delta/experiments.toml",
      "line": 2,
      "text": "Delta, each run on DWR's historical inputs (ref:dwr2026dsm2input) once as it"
@@ -507,6 +727,11 @@
    "citation": "Carollo Engineers (2014). Canal Rehabilitation Feasibility Studies: Final Report. Prepared for Contra Costa Water District; Carollo Engineers, Walnut Creek, California; June 2014. https://www.energy.senate.gov/services/files/BD6E1711-8BFF-44BB-A3A3-EDE5A5B8AE56",
    "used": [
     {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 22,
+     "text": "ccc_sections = { file = \"canals.toml\", at = \"canal[id=ccc].section\", source = [\"ref:ccwd2014\", \"ref:usbr2007ea1589\", \"ref:cvrwqcb_r5_2022_0006_009\", \"ref:usbr_ccc_projectdata\"] }"
+    },
+    {
      "file": "regions/sf-bay-delta/canals.toml",
      "line": 100,
      "text": "Feasibility Studies, 2014, p. ES-1, ref:ccwd2014); Pumping Plant No. 1 stands at milepost"
@@ -527,6 +752,11 @@
      "file": "python/fdmr_adapters/erddap.py",
      "line": 13,
      "text": "References: ref:cencoos, ref:coastwatch_ssh (references.toml)."
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/bay.toml",
+     "line": 25,
+     "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
     }
    ]
   },
@@ -542,6 +772,11 @@
    "checked": "The Board's PDF, first pages and signature read, 26 Nov 2026",
    "citation": "Central Valley Regional Water Quality Control Board (2024). Amended Notice of Applicability; General Waste Discharge Requirements Order R5-2022-0006-03 for Limited Threat Discharges to Surface Water; Contra Costa Water District, Contra Costa Canal Replacement Project Segment 5, Contra Costa County. Notice of Applicability R5-2022-0006-009 (amended), 28 October 2024. https://www.waterboards.ca.gov/rwqcb5/board_decisions/adopted_orders/general_orders/r5-2016-0076-01/r5-2022-0006_noas/r5-2022-0006-009_amend.pdf",
    "used": [
+    {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 22,
+     "text": "ccc_sections = { file = \"canals.toml\", at = \"canal[id=ccc].section\", source = [\"ref:ccwd2014\", \"ref:usbr2007ea1589\", \"ref:cvrwqcb_r5_2022_0006_009\", \"ref:usbr_ccc_projectdata\"] }"
+    },
     {
      "file": "regions/sf-bay-delta/canals.toml",
      "line": 109,
@@ -703,6 +938,11 @@
      "file": "python/fdmr_plugins/river_routing/model.py",
      "line": 26,
      "text": "WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 21,
+     "text": "cvp_sections = { file = \"canals.toml\", at = \"canal[id=cvp].section\", source = [\"ref:jrp2022dmc\", \"ref:chow1959\"] }"
     },
     {
      "file": "regions/sf-bay-delta/canals.toml",
@@ -1235,6 +1475,21 @@
    "citation": "Huyskens, R. B. H., and Barneveld, H. J. (1994). Sobek-model voor de Nederlandse Rijntakken. Waterloopkundig Laboratorium, report Q1895, for RIZA; September 1994. https://open.rijkswaterstaat.nl/publish/pages/111343/112892.pdf",
    "used": [
     {
+     "file": "regions/rhine-meuse/blocks/ijssel.toml",
+     "line": 25,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=ijssel].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/nederrijn.toml",
+     "line": 25,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=nederrijn].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/waal.toml",
+     "line": 25,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=waal].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
+    },
+    {
      "file": "regions/rhine-meuse/region.toml",
      "line": 59,
      "text": "Huyskens and Barneveld's 1994 calibration (ref:huyskens1994), before Room"
@@ -1557,6 +1812,11 @@
    "citation": "McConnell, C. (2023). Modeling riparian geomorphology and vegetation on a regulated river to assess change, prioritize ecological restoration areas, and inform restoration design. PhD dissertation, University of California, Davis. https://escholarship.org/uc/item/29g03887",
    "used": [
     {
+     "file": "regions/sf-bay-delta/blocks/putah.toml",
+     "line": 25,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=putah].channel\", source = \"ref:mcconnell2023\" }"
+    },
+    {
      "file": "regions/sf-bay-delta/region.toml",
      "line": 662,
      "text": "Lower Putah Creek's channel (McConnell 2023, ref:mcconnell2023, UC Davis):"
@@ -1606,6 +1866,146 @@
      "file": "python/fdmr_runner/reach_slope.py",
      "line": 74,
      "text": "f\"{s['km']:.1f} km down from COMID {s['top_comid']} (reach {s['length_km']:.1f} km; ref:nhdplus), read {date.today()}\")"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/american.toml",
+     "line": 23,
+     "text": "line = { file = \"american.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/american.toml",
+     "line": 24,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=american].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/bear.toml",
+     "line": 22,
+     "text": "line = { file = \"bear.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/bear.toml",
+     "line": 23,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=bear].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/cache.toml",
+     "line": 22,
+     "text": "line = { file = \"cache.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/cache.toml",
+     "line": 23,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=cache].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/calaveras.toml",
+     "line": 23,
+     "text": "line = { file = \"calaveras.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/calaveras.toml",
+     "line": 24,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=calaveras].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/cosumnes.toml",
+     "line": 22,
+     "text": "line = { file = \"cosumnes.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/cosumnes.toml",
+     "line": 23,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=cosumnes].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 23,
+     "text": "line = { file = \"feather.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 24,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=feather].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/merced.toml",
+     "line": 22,
+     "text": "line = { file = \"merced.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/merced.toml",
+     "line": 23,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=merced].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/mokelumne.toml",
+     "line": 22,
+     "text": "line = { file = \"mokelumne.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/mokelumne.toml",
+     "line": 23,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=mokelumne].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/putah.toml",
+     "line": 22,
+     "text": "line = { file = \"putah.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/putah.toml",
+     "line": 23,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=putah].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 23,
+     "text": "line = { file = \"river.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 24,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=river].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/san_joaquin.toml",
+     "line": 23,
+     "text": "line = { file = \"san_joaquin.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/san_joaquin.toml",
+     "line": 24,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=san_joaquin].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/stanislaus.toml",
+     "line": 23,
+     "text": "line = { file = \"stanislaus.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/stanislaus.toml",
+     "line": 24,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=stanislaus].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/tuolumne.toml",
+     "line": 23,
+     "text": "line = { file = \"tuolumne.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/tuolumne.toml",
+     "line": 24,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=tuolumne].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/yuba.toml",
+     "line": 22,
+     "text": "line = { file = \"yuba.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/yuba.toml",
+     "line": 23,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=yuba].bed_slope\", unit = \"1\", source = \"ref:nhdplus\" }"
     },
     {
      "file": "regions/sf-bay-delta/region.toml",
@@ -1696,6 +2096,11 @@
    "checked": "The report's title page, in the CEQAnet attachment, 26 Nov 2026",
    "citation": "McMorris, C., and Norby, H. (2022). Draft Historic Resources Inventory and Effects Analysis Report for the Delta-Mendota Canal Subsidence Correction Project. JRP Historical Consulting, LLC, Davis, California, for the U.S. Bureau of Reclamation and the San Luis & Delta-Mendota Water Authority; August 2022. https://ceqanet.lci.ca.gov/2023020323",
    "used": [
+    {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 21,
+     "text": "cvp_sections = { file = \"canals.toml\", at = \"canal[id=cvp].section\", source = [\"ref:jrp2022dmc\", \"ref:chow1959\"] }"
+    },
     {
      "file": "regions/sf-bay-delta/canals.toml",
      "line": 73,
@@ -1922,6 +2327,46 @@
      "file": "python/fdmr_adapters/noaa_weather.py",
      "line": 20,
      "text": "References: ref:nws_api, ref:ghcnh (references.toml)."
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/american.toml",
+     "line": 28,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/calaveras.toml",
+     "line": 28,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 35,
+     "text": "weather = { file = \"dsm2.toml\", at = \"temperature.stations\", source = [\"ref:ghcnh\", \"ref:nws_api\", \"ref:ndbc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 28,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 28,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/san_joaquin.toml",
+     "line": 27,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/stanislaus.toml",
+     "line": 27,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/tuolumne.toml",
+     "line": 27,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
     }
    ]
   },
@@ -1939,6 +2384,16 @@
      "file": "python/fdmr_adapters/ndbc.py",
      "line": 15,
      "text": "References: ref:ndbc (references.toml)."
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/bay.toml",
+     "line": 25,
+     "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 35,
+     "text": "weather = { file = \"dsm2.toml\", at = \"temperature.stations\", source = [\"ref:ghcnh\", \"ref:nws_api\", \"ref:ndbc\"] }"
     }
    ]
   },
@@ -1956,6 +2411,16 @@
      "file": "python/fdmr_adapters/noaa_tides.py",
      "line": 15,
      "text": "References: ref:noaa_coops (references.toml)."
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/bay.toml",
+     "line": 25,
+     "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 29,
+     "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
     }
    ]
   },
@@ -1978,6 +2443,16 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 138,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/bay.toml",
+     "line": 22,
+     "text": "forecast_hours = { file = \"bay.toml\", at = \"forecast_hours\", unit = \"h\", source = \"ref:noaa_ofs\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/bay.toml",
+     "line": 24,
+     "text": "extension = { file = \"bay.toml\", at = \"extension\", source = [\"ref:noaa_ofs\", \"ref:cdec\"] }"
     }
    ]
   },
@@ -1995,6 +2470,46 @@
      "file": "python/fdmr_adapters/noaa_weather.py",
      "line": 20,
      "text": "References: ref:nws_api, ref:ghcnh (references.toml)."
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/american.toml",
+     "line": 28,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/calaveras.toml",
+     "line": 28,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 35,
+     "text": "weather = { file = \"dsm2.toml\", at = \"temperature.stations\", source = [\"ref:ghcnh\", \"ref:nws_api\", \"ref:ndbc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 28,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 28,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/san_joaquin.toml",
+     "line": 27,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/stanislaus.toml",
+     "line": 27,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/tuolumne.toml",
+     "line": 27,
+     "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
     }
    ]
   },
@@ -2039,6 +2554,81 @@
      "file": "python/fdmr_runner/releases.py",
      "line": 6,
      "text": "`release_forecast`: the River Forecast Center (ref:cnrfc) publishes a release forecast"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/american.toml",
+     "line": 26,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=american,role=release].release_rule\", source = [\"ref:usace_fcr\", \"ref:cnrfc\", \"ref:cdec\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/cache.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=cache]\", source = [\"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/calaveras.toml",
+     "line": 26,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=calaveras,role=release].release_rule\", source = [\"ref:usace_fcr\", \"ref:cnrfc\", \"ref:cdec\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/cosumnes.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=cosumnes]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 29,
+     "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=feather]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 26,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=feather,role=release].release_rule\", source = [\"ref:usace_fcr\", \"ref:cnrfc\", \"ref:cdec\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/merced.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=merced]\", source = [\"ref:cdec\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=river]\", source = [\"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 26,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=river,role=release].release_rule\", source = [\"ref:usace_fcr\", \"ref:cnrfc\", \"ref:cdec\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/san_joaquin.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=san_joaquin]\", source = [\"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/stanislaus.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=stanislaus]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/tuolumne.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=tuolumne]\", source = [\"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/yuba.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=yuba]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/yuba.toml",
+     "line": 25,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=yuba,role=release].release_rule\", source = \"ref:cnrfc\" }"
     }
    ]
   },
@@ -2112,6 +2702,11 @@
      "file": "python/fdmr_runner/water_audit.py",
      "line": 281,
      "text": "f\"(ref:osm; {a['attribution']}), in the box {', '.join(f'{x:.3f}' for x in a['bbox'])} (west, south, east, north).\","
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/nederrijn.toml",
+     "line": 23,
+     "text": "line = { file = \"nederrijn.json\", source = [\"ref:osm\", \"ref:pdok_nwb_vaarwegen\"] }"
     },
     {
      "file": "regions/rhine-meuse/region.toml",
@@ -2262,6 +2857,21 @@
      "text": "References: ref:pdok_nwb_vaarwegen (references.toml)."
     },
     {
+     "file": "regions/rhine-meuse/blocks/ijssel.toml",
+     "line": 23,
+     "text": "line = { file = \"ijssel.json\", source = \"ref:pdok_nwb_vaarwegen\" }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/nederrijn.toml",
+     "line": 23,
+     "text": "line = { file = \"nederrijn.json\", source = [\"ref:osm\", \"ref:pdok_nwb_vaarwegen\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/waal.toml",
+     "line": 23,
+     "text": "line = { file = \"waal.json\", source = \"ref:pdok_nwb_vaarwegen\" }"
+    },
+    {
      "file": "regions/rhine-meuse/region.toml",
      "line": 45,
      "text": "national waterway network (NWB Vaarwegen on PDOK, CC0; ref:pdok_nwb_vaarwegen;"
@@ -2283,6 +2893,21 @@
      "file": "python/fdmr_adapters/rws.py",
      "line": 30,
      "text": "References: ref:rws_ddapi (references.toml)."
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/ijssel.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=ijssel]\", source = \"ref:rws_ddapi\" }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/nederrijn.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=nederrijn]\", source = \"ref:rws_ddapi\" }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/waal.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=waal]\", source = \"ref:rws_ddapi\" }"
     },
     {
      "file": "regions/rhine-meuse/region.toml",
@@ -2331,6 +2956,11 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 359,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 38,
+     "text": "sediment = { file = \"dsm2.toml\", at = \"sediment.scalars\", source = [\"ref:achete2015\", \"ref:schoellhamer2017\"] }"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
@@ -2452,6 +3082,11 @@
    "checked": "The Agency's page read, 26 Nov 2026",
    "citation": "Solano County Water Agency (2026). North Bay Aqueduct. https://www.scwa2.com/north-bay-aqueduct/",
    "used": [
+    {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 23,
+     "text": "north_bay_sections = { file = \"canals.toml\", at = \"canal[id=north_bay].section\", source = [\"ref:dwr2017b132\", \"ref:scwa_nba\", \"ref:dwr1974b200v2\"] }"
+    },
     {
      "file": "regions/sf-bay-delta/canals.toml",
      "line": 135,
@@ -2600,6 +3235,26 @@
      "file": "python/fdmr_runner/releases.py",
      "line": 11,
      "text": "reservoir's storage now (CDEC), its top of conservation (ref:usace_fcr; the US Army Corps"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/american.toml",
+     "line": 26,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=american,role=release].release_rule\", source = [\"ref:usace_fcr\", \"ref:cnrfc\", \"ref:cdec\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/calaveras.toml",
+     "line": 26,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=calaveras,role=release].release_rule\", source = [\"ref:usace_fcr\", \"ref:cnrfc\", \"ref:cdec\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 26,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=feather,role=release].release_rule\", source = [\"ref:usace_fcr\", \"ref:cnrfc\", \"ref:cdec\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 26,
+     "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=river,role=release].release_rule\", source = [\"ref:usace_fcr\", \"ref:cnrfc\", \"ref:cdec\"] }"
     }
    ]
   },
@@ -2614,6 +3269,11 @@
    "checked": "The PDF's cover; DOE's NEPA page for DOE/EA-1589, 26 Nov 2026",
    "citation": "U.S. Bureau of Reclamation (2007). Final Environmental Assessment: Contra Costa Canal Replacement Project, Contra Costa County, California. DOE/EA-1589; U.S. Department of the Interior, Bureau of Reclamation, Mid-Pacific Region; June 2007. https://www.energy.gov/sites/default/files/2019/07/f65/final-ea-1589-contra-costa-canal-replacement-project-2007-06.pdf",
    "used": [
+    {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 22,
+     "text": "ccc_sections = { file = \"canals.toml\", at = \"canal[id=ccc].section\", source = [\"ref:ccwd2014\", \"ref:usbr2007ea1589\", \"ref:cvrwqcb_r5_2022_0006_009\", \"ref:usbr_ccc_projectdata\"] }"
+    },
     {
      "file": "regions/sf-bay-delta/canals.toml",
      "line": 101,
@@ -2633,6 +3293,11 @@
    "checked": "The archived page read, 26 Nov 2026",
    "citation": "U.S. Bureau of Reclamation (2009). CVP - Delta Division Engineering Data. Reclamation Dataweb, Central Valley Project, Delta Division: Contra Costa Canal, typical section of the initial reach. http://web.archive.org/web/20090514214310/http://www.usbr.gov/dataweb/html/mpdelengdata.html",
    "used": [
+    {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 22,
+     "text": "ccc_sections = { file = \"canals.toml\", at = \"canal[id=ccc].section\", source = [\"ref:ccwd2014\", \"ref:usbr2007ea1589\", \"ref:cvrwqcb_r5_2022_0006_009\", \"ref:usbr_ccc_projectdata\"] }"
+    },
     {
      "file": "regions/sf-bay-delta/canals.toml",
      "line": 117,
@@ -2659,6 +3324,11 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 117,
      "text": "\"net channel depletion (ref:usbr_cvo)\","
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 32,
+     "text": "island_water_use = { file = \"dsm2.toml\", at = \"depletion\", source = [\"ref:usbr_cvo\", \"ref:dwr2026dsm2input\"] }"
     }
    ]
   },
@@ -2676,6 +3346,16 @@
      "file": "python/fdmr_adapters/nhd.py",
      "line": 12,
      "text": "References: ref:nhd (references.toml)."
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "line": 19,
+     "text": "lines = { file = \"canals.json\", source = [\"ref:dwr_i17_swp\", \"ref:nhd\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/yolo.toml",
+     "line": 22,
+     "text": "line = { file = \"yolo.json\", source = \"ref:nhd\" }"
     },
     {
      "file": "regions/sf-bay-delta/canals.toml",
@@ -2713,6 +3393,76 @@
      "file": "python/fdmr_runner/reach_slope.py",
      "line": 3,
      "text": "reach's top down its length (NLDI's downstream navigation, ref:nldi). A reach"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/american.toml",
+     "line": 23,
+     "text": "line = { file = \"american.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/bear.toml",
+     "line": 22,
+     "text": "line = { file = \"bear.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/cache.toml",
+     "line": 22,
+     "text": "line = { file = \"cache.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/calaveras.toml",
+     "line": 23,
+     "text": "line = { file = \"calaveras.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/cosumnes.toml",
+     "line": 22,
+     "text": "line = { file = \"cosumnes.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 23,
+     "text": "line = { file = \"feather.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/merced.toml",
+     "line": 22,
+     "text": "line = { file = \"merced.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/mokelumne.toml",
+     "line": 22,
+     "text": "line = { file = \"mokelumne.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/putah.toml",
+     "line": 22,
+     "text": "line = { file = \"putah.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 23,
+     "text": "line = { file = \"river.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/san_joaquin.toml",
+     "line": 23,
+     "text": "line = { file = \"san_joaquin.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/stanislaus.toml",
+     "line": 23,
+     "text": "line = { file = \"stanislaus.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/tuolumne.toml",
+     "line": 23,
+     "text": "line = { file = \"tuolumne.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/yuba.toml",
+     "line": 22,
+     "text": "line = { file = \"yuba.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
     }
    ]
   },
@@ -2726,6 +3476,11 @@
    "checked": "Read by the model runner along the Yolo reach's line, 28 Nov 2026",
    "citation": "U.S. Geological Survey (2026). 3D Elevation Program (3DEP), Elevation Point Query Service. https://epqs.nationalmap.gov/v1/docs",
    "used": [
+    {
+     "file": "regions/sf-bay-delta/blocks/yolo.toml",
+     "line": 23,
+     "text": "bed_slope = { file = \"region.toml\", at = \"reaches[id=yolo].bed_slope\", unit = \"1\", source = \"ref:usgs3dep\" }"
+    },
     {
      "file": "regions/sf-bay-delta/region.toml",
      "line": 157,
@@ -2748,6 +3503,116 @@
      "file": "python/fdmr_adapters/usgs.py",
      "line": 9,
      "text": "References: ref:usgs_waterdata (references.toml)."
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/american.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=american]\", source = \"ref:usgs_waterdata\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/american.toml",
+     "line": 27,
+     "text": "release_temperature = { file = \"region.toml\", at = \"reaches[id=american].release_temperature\", source = \"ref:usgs_waterdata\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/american.toml",
+     "line": 29,
+     "text": "temperature_stations = { file = \"region.toml\", at = \"stations[reach=american]\", source = \"ref:usgs_waterdata\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/bay.toml",
+     "line": 25,
+     "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/bear.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=bear]\", source = \"ref:usgs_waterdata\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/cache.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=cache]\", source = [\"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/cosumnes.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=cosumnes]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 29,
+     "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=feather]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=river]\", source = [\"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "line": 29,
+     "text": "temperature_stations = { file = \"region.toml\", at = \"stations[reach=river]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/san_joaquin.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=san_joaquin]\", source = [\"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/san_joaquin.toml",
+     "line": 26,
+     "text": "release_temperature = { file = \"region.toml\", at = \"reaches[id=san_joaquin].release_temperature\", source = \"ref:usgs_waterdata\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/san_joaquin.toml",
+     "line": 28,
+     "text": "temperature_stations = { file = \"region.toml\", at = \"stations[reach=san_joaquin]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/stanislaus.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=stanislaus]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/stanislaus.toml",
+     "line": 26,
+     "text": "release_temperature = { file = \"region.toml\", at = \"reaches[id=stanislaus].release_temperature\", source = \"ref:usgs_waterdata\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/stanislaus.toml",
+     "line": 28,
+     "text": "temperature_stations = { file = \"region.toml\", at = \"stations[reach=stanislaus]\", source = \"ref:usgs_waterdata\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/tuolumne.toml",
+     "line": 25,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=tuolumne]\", source = [\"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/tuolumne.toml",
+     "line": 26,
+     "text": "release_temperature = { file = \"region.toml\", at = \"reaches[id=tuolumne].release_temperature\", source = \"ref:usgs_waterdata\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/tuolumne.toml",
+     "line": 28,
+     "text": "temperature_stations = { file = \"region.toml\", at = \"stations[reach=tuolumne]\", source = \"ref:usgs_waterdata\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/yolo.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=yolo]\", source = \"ref:usgs_waterdata\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/blocks/yuba.toml",
+     "line": 24,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=yuba]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
     }
    ]
   },
@@ -2837,6 +3702,21 @@
      "file": "python/tests/test_storage.py",
      "line": 28,
      "text": "assert \"ref:vanmazijk1996\" in text"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/ijssel.toml",
+     "line": 26,
+     "text": "groyne_fields = { file = \"region.toml\", at = \"reaches[id=ijssel].groyne_fields\", source = \"ref:vanmazijk1996\" }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/nederrijn.toml",
+     "line": 26,
+     "text": "groyne_fields = { file = \"region.toml\", at = \"reaches[id=nederrijn].groyne_fields\", source = \"ref:vanmazijk1996\" }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/waal.toml",
+     "line": 26,
+     "text": "groyne_fields = { file = \"region.toml\", at = \"reaches[id=waal].groyne_fields\", source = \"ref:vanmazijk1996\" }"
     },
     {
      "file": "regions/rhine-meuse/region.toml",
@@ -2929,6 +3809,21 @@
    "citation": "Visser, P. J. (2000). Bodemontwikkeling Rijnsysteem: een verkenning van omvang, oorzaken, toekomstige ontwikkelingen en mogelijke maatregelen. Delft University of Technology, for Rijkswaterstaat Directie Oost-Nederland; October 2000. https://repository.tudelft.nl/file/File_4c8c86eb-947e-4ae3-aad8-e7e8567aeb11",
    "used": [
     {
+     "file": "regions/rhine-meuse/blocks/ijssel.toml",
+     "line": 25,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=ijssel].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/nederrijn.toml",
+     "line": 25,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=nederrijn].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/waal.toml",
+     "line": 25,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=waal].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
+    },
+    {
      "file": "regions/rhine-meuse/region.toml",
      "line": 115,
      "text": "with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),"
@@ -2947,6 +3842,11 @@
    "checked": "Crossref record of the DOI, 26 Nov 2026",
    "citation": "Wright, S. A., and Schoellhamer, D. H. (2005). Estimating sediment budgets at the interface between rivers and estuaries with application to the Sacramento-San Joaquin River Delta. Water Resources Research 41(9), W09428. https://doi.org/10.1029/2004WR003753",
    "used": [
+    {
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "line": 39,
+     "text": "sediment_inflows = { file = \"dsm2.toml\", at = \"sediment.inflows\", source = [\"ref:wright2005\", \"ref:dwr2019ar\"] }"
+    },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
      "line": 717,

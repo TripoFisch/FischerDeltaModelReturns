@@ -1,0 +1,46 @@
+# Nederrijn and Lek, Arnhem to Hagestein: a river reach (region.toml, reach nederrijn).
+# Block descriptor (docs/contract.md, section 1). Its numbers stay in the region file; each value points at them.
+
+[block]
+id = "nederrijn"
+type = "river-reach"
+contract = "0.1"
+dims = 1
+reach = "nederrijn"
+
+[block.laws]
+flow = "gauge-blend-lag-route"
+channel = "wide-channel-uniform-flow"
+"travel-time" = "measured-release-waves"
+dispersion = "cross-channel-shear"
+"dead-zone-storage" = "groyne-field-storage"
+release = "held-or-rule"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
+gauges = { file = "region.toml", at = "gauges[reach=nederrijn]", source = "ref:rws_ddapi" }
+channel = { file = "region.toml", at = "gauges[reach=nederrijn].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
+groyne_fields = { file = "region.toml", at = "reaches[id=nederrijn].groyne_fields", source = "ref:vanmazijk1996" }
+certainty = { file = "region.toml", at = "reaches[id=nederrijn].certainty", source = "docs/specification.md", note = "set by hand (specification 8.2)" }
+
+# Ports. Every join is one-way today: the side the water leaves takes-level, the side
+# it enters takes-flow, and no level is handed back (docs/contract.md, section 9).
+
+[[block.port]]
+id = "release"
+joins = "boundary:inflow:rws-arnhem.nederrijn"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Nederrijn at Arnhem"
+
+[[block.port]]
+id = "mouth"
+joins = "boundary:outflow:lek-below-hagestein"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "The Hagestein weir: tidal below, not yet modelled."

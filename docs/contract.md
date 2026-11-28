@@ -44,7 +44,7 @@ A port is where a block meets another block, or meets the outside world (a tide,
 | Field | Meaning |
 |---|---|
 | `id` | Unique within the block. |
-| `joins` | The other side: another block's port, or a boundary (`boundary:tide:<site>`, `boundary:inflow:<site>`, `boundary:atmosphere`). |
+| `joins` | The other side: another block's port, or a boundary (`boundary:tide:<site>`, `boundary:inflow:<site>`, `boundary:outflow:<site>` where water leaves the model, `boundary:atmosphere`). |
 | `where` | Its place: a point (lon, lat), a line (lon, lat pairs: a cut across a channel or a mesh's edge), or an area (a polygon: the surface, for the atmosphere). |
 | `normal` | The direction counted positive, as degrees from north, into this block. A flow or flux into the block is positive. |
 | `role` | Which side sets what (section 4). |
@@ -111,6 +111,7 @@ A block type is a kind of water with a fixed set of processes it needs laws for.
 | `tidal-network` | 1 | dynamic flow (Saint-Venant), friction, junctions, dispersion, salt intrusion | DSM2 today; our solver (#118) |
 | `pool` | 0 | storage, openings (in and out), mixing, wind stirring, settling | flooded islands, forebays, polders (#115) |
 | `structure` | 0 | its own flow law | gates, weirs, barriers, pumps, culverts: operated by rules or measured settings |
+| `canal` | 1 | flow, quality | an export canal: carries what its intake takes, with no gains or losses |
 | `estuary-1d-layered` | 1 | two-layer flow, interfacial friction, entrainment | a salt wedge in a narrow channel (the Rhine's Nieuwe Waterweg) |
 | `bay` | 2 or 3 | currents, tides, wind, stratification, waves | the Bay today (NOAA's model, corrected) |
 | `shelf` | 3 | currents, upwelling, the coast's own tide | outside the Golden Gate (#104 to #114) |
@@ -138,7 +139,7 @@ Units are always SI, and a block converts at its own edge (DSM2's feet stay insi
   - A minor version adds quantities, fields, roles, block types or profiles. A reader ignores what it does not know, as the published format's readers do.
   - A major version changes what an existing thing means, and is avoided.
 - **Extensions.** Anyone may add their own quantity, law or field under a namespace: `x-<name>.<thing>`, such as `x-tudelft.bed_ripple_height`. They must say its unit and meaning in their own registry file, in the same format. An extension that proves useful is adopted into the registry under a plain name, in a minor version. Its old name is kept as an alias.
-- **Machine-checked.** A checker (to come, with the first block descriptors) validates every descriptor against the registry. It checks:
+- **Machine-checked.** A checker (`tools/check_contract.py`, section 9) validates every descriptor against the registry. It checks:
   - every quantity is known;
   - every unit is SI and matches;
   - every law named is in the maths register;
@@ -153,9 +154,17 @@ Units are always SI, and a block converts at its own edge (DSM2's feet stay insi
 - **The maths register** (`python/fdmr_plugins/registry.py`, `docs/maths.md`) is where laws are named, sourced and tested.
 - **The assumptions page** (`assumptions.html`) is where an instance's choices and gaps are shown, place by place.
 
+Block descriptors and their checker (#119):
+- **Descriptors** are files, one per block running today: `regions/<region>/blocks/<block id>.toml`. Each names its reach in `region.toml` (`block.reach`). Its values point at the region files that hold the numbers (`file`, and `at` for a place in a TOML file), so a number is written once.
+- **A port's `joins`** names the other side as `<block>:<kind>:<id>`: the port of that block with that `id`, and that `kind` (`port` when it gives none). The two ports must point at each other.
+- **`supplied`** on a port names where a quantity comes from when it is not the other side: a boundary, or a source. Many of the Delta's inflows are like this: DSM2 takes its flow from the gauge, and the river hands on only its parcels.
+- **Every join is one-way so far.** The side the water leaves declares `takes-level` and the side it enters `takes-flow`, but no level is handed back to a river, the Delta or a canal.
+- **The checker**, `tools/check_contract.py`, validates every descriptor against this document, the registry, the maths register and `references.toml`, and writes `ui/public/blocks.json` for the blocks page (`blocks.html`). It runs in CI.
+- **Quantities the registry lacks** are FDMR's extensions, `contract/x-fdmr.toml`: the dew point and cloud cover the heat budgets take from the weather.
+
 What does not exist yet:
-- block descriptors as files;
-- the registry's checker;
+- ports' `where`, `normal` and `time` in the descriptors (the joins' places are worked out from the geometry at run time);
+- units on ports: a port's quantities take the registry's units, so the checker has none to compare;
 - more than one layer anywhere;
 - conservative remapping between layer schemes;
 - interval totals at the joins between our blocks (the Delta-to-Bay join corrects flows hour by hour instead).

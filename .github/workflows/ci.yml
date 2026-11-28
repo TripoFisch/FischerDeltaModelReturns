@@ -22,6 +22,8 @@ jobs:
       - run: python -I tools/references.py --check
       - run: python tools/maths_doc.py --check
       - run: python tools/params_doc.py --check
+      # Every block descriptor against the block contract, and the blocks page's data.
+      - run: python -I tools/check_contract.py --check
       # The runner's shell scripts (ShellCheck comes with the runner image).
       - run: find runner -name '*.sh' -exec shellcheck -S warning {} +
 

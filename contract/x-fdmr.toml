@@ -1,0 +1,18 @@
+# FDMR's own extension quantities (docs/contract.md, section 8), named
+# x-fdmr.<name> on a port. Same fields as contract/quantities.toml. Each is
+# here because a block needs it and the registry has no entry yet; one that
+# proves useful is adopted there under a plain name, in a minor version.
+
+[quantity.dew_point]
+unit = "degC"
+kind = "state"
+per_layer = false
+meaning = "Dew point of the air at 2 m: the humidity the surface heat budgets use (vapour pressure of the air)."
+since = "0.1"
+
+[quantity.cloud_cover]
+unit = "1"
+kind = "state"
+per_layer = false
+meaning = "Fraction of the sky covered by cloud, 0 to 1, for the sky's long-wave radiation and the sunlight's cut."
+since = "0.1"

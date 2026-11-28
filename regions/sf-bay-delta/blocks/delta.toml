@@ -1,0 +1,190 @@
+# Sacramento-San Joaquin Delta, to Chipps Island, with Suisun Marsh: a tidal network (region.toml, reach delta).
+# DWR's DSM2 run on live inputs (dsm2.toml). Block descriptor (docs/contract.md, section 1).
+
+[block]
+id = "delta"
+type = "tidal-network"
+contract = "0.1"
+dims = 1
+reach = "delta"
+
+[block.laws]
+flow = "dsm2-hydro"
+salinity = "dsm2-qual-ec"
+temperature = "dsm2-qual-heat"
+"island-water-use" = "live-ndcu-follow"
+"water-sources" = "qual-fingerprint"
+sediment = "gtm-cohesive-settled-bed"
+"bound-pollutant" = "partition-settle-scour"
+particles = "advection-random-walk"
+"salinity-from-conductance" = "pss-78"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+inputs = { file = "dsm2.toml", at = "inputs", source = "ref:dwr2026dsm2input" }
+grid = { file = "dsm2.toml", at = "grid", source = "dsm2.toml", note = "DWR's channel and junction shapefiles, for the map" }
+reference_year = { file = "dsm2.toml", at = "reference_year", source = "ref:dwr2026dsm2input", note = "every input with no live feed takes DWR's values for the same day of this year" }
+days_back = { file = "dsm2.toml", at = "days_back", unit = "d", source = "dsm2.toml", note = "spin-up, checked against the salinity stations" }
+live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
+gate_rule = { file = "dsm2.toml", at = "live_gate", source = ["ref:cdec", "dsm2.toml"], note = "the Delta Cross Channel's gates, from the flow measured through them" }
+fixed_gates = { file = "dsm2.toml", at = "fixed", source = "dsm2.toml", note = "Clifton Court Forebay's gates, held open" }
+island_water_use = { file = "dsm2.toml", at = "depletion", source = ["ref:usbr_cvo", "ref:dwr2026dsm2input"] }
+exports = { file = "dsm2.toml", at = "exports", source = "dsm2.toml" }
+water_sources = { file = "dsm2.toml", at = "fingerprint", source = "dsm2.toml" }
+weather = { file = "dsm2.toml", at = "temperature.stations", source = ["ref:ghcnh", "ref:nws_api", "ref:ndbc"] }
+heat_constants = { file = "dsm2.toml", at = "temperature.scalars", source = "ref:brown1987qual2e" }
+inflow_temperature = { file = "dsm2.toml", at = "temperature.water", source = "ref:cdec" }
+sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
+sediment_inflows = { file = "dsm2.toml", at = "sediment.inflows", source = ["ref:wright2005", "ref:dwr2019ar"] }
+turbidity_to_ssc = { file = "dsm2.toml", at = "sediment.water", source = "ref:achete2015" }
+
+# Ports. Every join is one-way today: the side the water leaves takes-level, the side
+# it enters takes-flow, and no level is handed back (docs/contract.md, section 9).
+
+[[block.port]]
+id = "mtz"
+joins = "boundary:tide:cdec-MRZ"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "conductance", "temperature", "ssc"]
+supplied = { ssc = "boundary:tide:usgs-11455780" }
+note = "DSM2's boundary at Martinez. Past now, NOAA's tide predictions for Martinez-Amorco Pier (9415102), fitted to the gauge."
+
+[[block.port]]
+id = "330"
+kind = "node"
+joins = "river:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "temperature", "ssc", "parcels"]
+supplied = { discharge = "boundary:inflow:usgs-11447650", conductance = "boundary:inflow:usgs-11447650", temperature = "boundary:inflow:cdec-FPT", ssc = "boundary:inflow:usgs-11447650" }
+note = "DSM2's inflow sac. Its flow, salinity, temperature and sediment are the Freeport gauges' (dsm2.toml); the river hands on its parcels."
+
+[[block.port]]
+id = "17"
+kind = "node"
+joins = "san_joaquin:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "temperature", "ssc", "parcels"]
+supplied = { discharge = "boundary:inflow:usgs-11303500", conductance = "boundary:inflow:cdec-VER", temperature = "boundary:inflow:cdec-VER", ssc = "boundary:inflow:cdec-MSD" }
+note = "DSM2's inflow vernalis."
+
+[[block.port]]
+id = "710"
+kind = "node"
+joins = "yolo:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "temperature", "ssc", "parcels"]
+supplied = { discharge = "boundary:inflow:cdec-LIS", conductance = "ref:dwr2026dsm2input", temperature = "boundary:inflow:cdec-LIS", ssc = "boundary:inflow:usgs-11447650" }
+note = "DSM2's inflow yolo_toe, the toe drain at Lisbon."
+
+[[block.port]]
+id = "446"
+kind = "node"
+joins = "cosumnes:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "temperature", "parcels"]
+supplied = { discharge = "boundary:inflow:usgs-11335000", conductance = "ref:dwr2026dsm2input", temperature = "boundary:inflow:cdec-MOK" }
+note = "DSM2's inflow cosumnes. No sediment comes in here (dsm2.toml [sediment.inflows])."
+
+[[block.port]]
+id = "447"
+kind = "node"
+joins = "mokelumne:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "temperature", "parcels"]
+supplied = { discharge = "boundary:inflow:cdec-CMN", conductance = "ref:dwr2026dsm2input", temperature = "boundary:inflow:cdec-MOK" }
+note = "DSM2's inflow moke: Camanche's release, a rough stand-in for the flow reaching the Delta (dsm2.toml). No sediment comes in here."
+
+[[block.port]]
+id = "21"
+kind = "node"
+joins = "calaveras:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "temperature", "parcels"]
+supplied = { discharge = "boundary:inflow:cdec-NHG", conductance = "ref:dwr2026dsm2input", temperature = "boundary:inflow:cdec-RRI" }
+note = "DSM2's inflow calaveras: New Hogan's release. No sediment comes in here."
+
+[[block.port]]
+id = "316"
+kind = "node"
+joins = "boundary:inflow:usgs-11453000"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "temperature", "ssc"]
+supplied = { conductance = "ref:dwr2026dsm2input", temperature = "boundary:inflow:cdec-LIS", ssc = "boundary:inflow:usgs-11447650" }
+note = "DSM2's inflow yolo, at Liberty Island: the Yolo Bypass's flow at Woodland."
+
+[[block.port]]
+id = "swp"
+kind = "export"
+joins = "canals:intake:swp"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+
+[[block.port]]
+id = "cvp"
+kind = "export"
+joins = "canals:intake:cvp"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+
+[[block.port]]
+id = "ccc"
+kind = "export"
+joins = "canals:intake:ccc"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+
+[[block.port]]
+id = "north_bay"
+kind = "export"
+joins = "canals:intake:north_bay"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+
+[[block.port]]
+id = "cccoldr"
+kind = "export"
+joins = "boundary:outflow:cccoldr"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+supplied = { discharge = "ref:dwr2026dsm2input" }
+note = "Contra Costa Water District, Old River: no live feed, so DWR's values for the same day of the reference year."
+
+[[block.port]]
+id = "ccw"
+kind = "export"
+joins = "boundary:outflow:ccw"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+supplied = { discharge = "ref:dwr2026dsm2input" }
+note = "Contra Costa Water District, Victoria Canal: no live feed, so DWR's values for the same day of the reference year."
+
+[[block.port]]
+id = "bay"
+kind = "cut"
+joins = "bay:edge:delta"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "salinity", "temperature", "parcels"]
+note = "Where DSM2's channels run into the Bay's mesh, east of Chipps Island (bay.toml [mesh])."
+
+[[block.port]]
+id = "surface"
+joins = "boundary:atmosphere"
+layers = { scheme = "single" }
+quantities = ["air_temperature", "x-fdmr.dew_point", "wind_velocity", "x-fdmr.cloud_cover", "air_pressure"]
+note = "One weather for the whole Delta: the mean of four stations (dsm2.toml [temperature])."

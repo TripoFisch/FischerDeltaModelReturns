@@ -13,7 +13,7 @@ read, its virtual cross-sections, and what it applied at every step:
   its own, and the node, carrying the flow HYDRO computed through it; a gate
   into a reservoir becomes an opening carrying HYDRO's flow. So gates are
   replayed, not operated: DWR's operating rules are not yet our own (#118);
-- forcing: Martinez's level, every external flow as HYDRO applied it (after
+- forcing: the stage boundary's level, every external flow as HYDRO applied it (after
   its operating rules), each at its node or reservoir;
 - the start: HYDRO's levels and flows at the first step.
 
@@ -202,7 +202,7 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
             gate_names.append(name)
             params.append((elements_base + len(links) - 1, 0, q.tolist()))
 
-        # Martinez: the level HYDRO held at the stage boundary.
+        # The level HYDRO held at the stage boundary.
         # HYDRO's "channel stage" is the depth above the bed at each end
         # (fields.py, checked 25 Nov 2026): the level is the bed plus it.
         stage_ds = data["channel stage"]

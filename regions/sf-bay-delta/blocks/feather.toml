@@ -1,0 +1,75 @@
+# Feather River, Thermalito to the Sacramento: a river reach (region.toml, reach feather).
+# Block descriptor (docs/contract.md, section 1). Its numbers stay in the region files; each value points at them.
+
+[block]
+id = "feather"
+type = "river-reach"
+contract = "0.1"
+dims = 1
+reach = "feather"
+
+[block.laws]
+flow = "gauge-blend-lag-route"
+channel = "power-law-hydraulic-geometry"
+"travel-time" = "measured-release-waves"
+temperature = "surface-heat-budget"
+dispersion = "cross-channel-shear"
+release = "held-or-rule"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+line = { file = "feather.json", source = ["ref:nldi", "ref:nhdplus"] }
+bed_slope = { file = "region.toml", at = "reaches[id=feather].bed_slope", unit = "1", source = "ref:nhdplus" }
+gauges = { file = "region.toml", at = "gauges[reach=feather]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+release_rule = { file = "region.toml", at = "gauges[reach=feather,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
+release_temperature = { file = "region.toml", at = "reaches[id=feather].release_temperature", source = "ref:cdec" }
+weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
+temperature_stations = { file = "region.toml", at = "stations[reach=feather]", source = "ref:cdec" }
+certainty = { file = "region.toml", at = "reaches[id=feather].certainty", source = "docs/specification.md", note = "set by hand (specification 8.2)" }
+
+# Ports. Every join is one-way today: the side the water leaves takes-level, the side
+# it enters takes-flow, and no level is handed back (docs/contract.md, section 9).
+
+[[block.port]]
+id = "release"
+joins = "boundary:inflow:cdec-THA"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "temperature"]
+supplied = { temperature = "boundary:inflow:cdec-FTA" }
+
+[[block.port]]
+id = "yuba"
+kind = "join"
+joins = "yuba:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:usgs-11421000" }
+note = "The flow is the gauged tributary's."
+
+[[block.port]]
+id = "bear"
+kind = "join"
+joins = "bear:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:usgs-11424000" }
+note = "The flow is the gauged tributary's."
+
+[[block.port]]
+id = "mouth"
+joins = "river:join:feather"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "temperature", "parcels"]
+
+[[block.port]]
+id = "surface"
+joins = "boundary:atmosphere"
+layers = { scheme = "single" }
+quantities = ["air_temperature", "x-fdmr.dew_point", "wind_velocity", "x-fdmr.cloud_cover"]
+note = "Wind speed only, no direction."

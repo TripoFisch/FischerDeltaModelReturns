@@ -1,0 +1,446 @@
+"""Check the block descriptors against the block contract (docs/contract.md,
+issue #119), and write the blocks page's data from them.
+
+Every block that runs has a descriptor, regions/<region>/blocks/<block id>.toml
+(docs/contract.md, section 1). This tool fails if:
+  - a descriptor's contract version, block type, dims, layer scheme, role or
+    vertical profile is not one docs/contract.md defines;
+  - a port carries a quantity that is not in contract/quantities.toml (or in
+    an extension's own registry, contract/x-<name>.toml);
+  - a law is in neither the maths register (python/fdmr_plugins/registry.py)
+    nor this tool's short list of external models, or is not registered for
+    the process it is named for, or differs from the region's own choice;
+  - a value has no source, or its source is neither a `ref:` key in
+    references.toml nor a file that exists, or it points at a file or a place
+    in a file that does not exist;
+  - a joined port's other side is missing or does not point back, or the two
+    disagree: normals not opposite, roles not complementary (takes-level with
+    takes-flow, or both shares), layer schemes not the same, or a quantity
+    only one side has without the source that supplies it (`supplied`);
+  - a region with descriptors has a reach (region.toml [[reaches]]) with no
+    block, or a handoff (region.toml [[handoffs]]) no port carries.
+
+It writes ui/public/blocks.json, which blocks.html shows.
+
+Usage:
+  python tools/check_contract.py           check every descriptor
+  python tools/check_contract.py --check   also fail if ui/public/blocks.json is out of date
+  python tools/check_contract.py --write   check, and write ui/public/blocks.json
+
+Standard library only.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import math
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "ui" / "public" / "blocks.json"
+
+# Laws that are another party's model, run as it is. Accepted beside the maths
+# register; each is in the register too where we wrap it, and the blocks page
+# marks them as external models.
+EXTERNAL_MODELS = {
+    "dsm2-hydro": "California DWR's DSM2 HYDRO",
+    "dsm2-qual-ec": "California DWR's DSM2 QUAL",
+    "dsm2-qual-heat": "California DWR's DSM2 QUAL",
+    "gtm-cohesive-settled-bed": "California DWR's DSM2 GTM, with FDMR's sediment patch",
+    "noaa-fvcom-forecast": "NOAA's SFBOFS (FVCOM)",
+}
+
+# A reach's kind (region.toml) and the block type it is (docs/contract.md, section 6).
+KIND_TYPE = {
+    "river-routing": "river-reach",
+    "1d-tidal-network": "tidal-network",
+    "2d-field": "bay",
+    "canal-network": "canal",
+}
+
+# Which role a boundary's port takes: a tide gives the level, a gauge the flow;
+# where water leaves the model nothing is handed back.
+BOUNDARY_ROLE = {"tide": "takes-level", "inflow": "takes-flow", "outflow": "takes-level"}
+
+WHERE_TOLERANCE_M = 1000.0
+
+
+def section(md: str, n: int) -> str:
+    """The text of docs/contract.md's section n."""
+    m = re.search(rf"(?ms)^## {n}\. .*?(?=^## \d+\. |\Z)", md)
+    return m.group(0) if m else ""
+
+
+def dims_of(cell: str) -> set[int]:
+    return {int(d) for d in re.findall(r"\d", cell)}
+
+
+class Contract:
+    """What docs/contract.md and contract/*.toml define."""
+
+    def __init__(self, root: Path):
+        md = (root / "docs" / "contract.md").read_text(encoding="utf-8")
+        reg = tomllib.loads((root / "contract" / "quantities.toml").read_text(encoding="utf-8"))
+        head = re.search(r"(?m)^# .*version (\d+\.\d+)", md)
+        self.versions = {reg["contract"]} | ({head.group(1)} if head else set())
+        self.quantities: dict[str, dict] = dict(reg["quantity"])
+        self.families = {q["family"].split(":")[0]: name for name, q in self.quantities.items() if "family" in q}
+        for f in sorted((root / "contract").glob("x-*.toml")):
+            for name, q in tomllib.loads(f.read_text(encoding="utf-8")).get("quantity", {}).items():
+                self.quantities[f"{f.stem}.{name}"] = q
+        self.types = {m.group(1): dims_of(m.group(2))
+                      for m in re.finditer(r"(?m)^\| `([a-z0-9-]+)` \| ([^|]+) \|", section(md, 6))}
+        self.roles = set(re.findall(r"(?m)^\| `([a-z-]+)` \|", section(md, 4)))
+        s3 = section(md, 3)
+        self.schemes = set(re.findall(r'scheme = "([a-z-]+)"', s3))
+        self.profiles = set(re.findall(r"(?m)^\s+- `([a-z-]+)`:", s3))
+        self.boundaries = set(re.findall(r"`boundary:([a-z]+)", section(md, 2)))
+
+    def known_quantity(self, q: str) -> bool:
+        return q in self.quantities or q.split(":")[0] in self.families
+
+
+def load_register(root: Path):
+    """The maths register, loaded from its file alone (it needs only the standard library)."""
+    path = root / "python" / "fdmr_plugins" / "registry.py"
+    spec = importlib.util.spec_from_file_location("fdmr_maths_register", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod  # dataclasses looks its module up while building the classes
+    spec.loader.exec_module(mod)
+    return mod.REGISTER
+
+
+def resolve(data, at: str):
+    """A place in a parsed TOML file: dotted keys, where `name[k=v,k2=v2]`
+    picks the tables of an array whose fields match (one match gives that
+    table, several a list). Raises KeyError if nothing is there."""
+    cur = data
+    for part in at.split("."):
+        m = re.fullmatch(r"([A-Za-z0-9_-]+)(?:\[(.*)\])?", part)
+        if not m:
+            raise KeyError(part)
+        key, sel = m.groups()
+        items = cur if isinstance(cur, list) else [cur]
+        nxt = []
+        for item in items:
+            if not isinstance(item, dict) or key not in item:
+                raise KeyError(part)
+            nxt.append(item[key])
+        cur = nxt[0] if len(nxt) == 1 else nxt
+        if sel:
+            want = dict(kv.split("=", 1) for kv in sel.split(","))
+            rows = [r for r in (cur if isinstance(cur, list) else [cur])
+                    if isinstance(r, dict) and all(str(r.get(k)) == v for k, v in want.items())]
+            if not rows:
+                raise KeyError(part)
+            cur = rows[0] if len(rows) == 1 else rows
+    return cur
+
+
+def distance_m(a, b) -> float:
+    k = math.cos(math.radians((a[1] + b[1]) / 2))
+    return math.hypot((a[0] - b[0]) * k, a[1] - b[1]) * 111_195.0
+
+
+def as_list(x) -> list:
+    return x if isinstance(x, list) else [x]
+
+
+SHOWN_CHARS = 240  # a value longer than this, written out, is shown as a summary and its place in the file
+
+
+def shown_value(v) -> dict:
+    """A value as the page shows it: itself if short, else how many entries and their names."""
+    if len(json.dumps(v, ensure_ascii=False)) <= SHOWN_CHARS:
+        return {"value": v}
+    if isinstance(v, list):
+        names = [str(e.get("name") or e.get("id") or e.get("site") or "") for e in v if isinstance(e, dict)]
+        named = ", ".join(n for n in names if n)
+        return {"summary": f"{len(v)} entries" + (f": {named}" if named else "")}
+    if isinstance(v, dict):
+        return {"summary": f"{len(v)} entries: " + ", ".join(v)}
+    return {"summary": str(v)[:SHOWN_CHARS] + " ..."}
+
+
+class Checker:
+    def __init__(self, root: Path = ROOT):
+        self.root = root
+        self.c = Contract(root)
+        self.register = load_register(root)
+        self.refs = tomllib.loads((root / "references.toml").read_text(encoding="utf-8"))
+        self.problems: list[str] = []
+        self.names = {m.name: (kind, part, m) for kind, parts in self.register.items() for part, impls in parts.items() for m in impls}
+        self.parts = {part for parts in self.register.values() for part in parts}
+        self.used_laws: dict[str, dict] = {}  # each law a descriptor names, once, for the page
+
+    def bad(self, where: str, what: str) -> None:
+        self.problems.append(f"{where}: {what}")
+
+    # --- sources and values -------------------------------------------------
+
+    def path(self, region_dir: Path, p: str) -> Path | None:
+        for base in (region_dir, self.root):
+            if (base / p).exists():
+                return base / p
+        return None
+
+    def shown(self, region_dir: Path, s):
+        """A source as the page shows it: a ref: key as it is, a file by its path in the repository."""
+        p = self.path(region_dir, s) if isinstance(s, str) and not s.startswith(("ref:", "boundary:")) else None
+        return p.relative_to(self.root).as_posix() if p else s
+
+    def source_ok(self, where: str, region_dir: Path, s) -> None:
+        if not isinstance(s, str) or not s:
+            self.bad(where, f"source {s!r} is not a ref: key or a file")
+        elif s.startswith("ref:"):
+            if s[4:] not in self.refs:
+                self.bad(where, f"{s} is not in references.toml")
+        elif self.path(region_dir, s) is None:
+            self.bad(where, f"source {s!r} is not a ref: key or a file that exists")
+
+    def value(self, where: str, region_dir: Path, name: str, v) -> dict:
+        out = {"name": name}
+        if not isinstance(v, dict):
+            self.bad(where, f"value {name} is not a table with its source")
+            return out
+        if "source" not in v:
+            self.bad(where, f"value {name} has no source")
+        for s in as_list(v.get("source", [])):
+            self.source_ok(f"{where} value {name}", region_dir, s)
+        out["sources"] = [self.shown(region_dir, s) for s in as_list(v.get("source", []))]
+        for k in ("unit", "note"):
+            if k in v:
+                out[k] = v[k]
+        if "value" in v:
+            out.update(shown_value(v["value"]))
+        elif "file" in v:
+            p = self.path(region_dir, v["file"])
+            out["file"] = (p.relative_to(self.root).as_posix() if p else v["file"])
+            if p is None:
+                self.bad(where, f"value {name}: file {v['file']} does not exist")
+            elif "at" in v:
+                out["at"] = v["at"]
+                try:
+                    out.update(shown_value(resolve(tomllib.loads(p.read_text(encoding="utf-8")), v["at"])))
+                except (KeyError, tomllib.TOMLDecodeError):
+                    self.bad(where, f"value {name}: {v['at']} is not in {v['file']}")
+        else:
+            self.bad(where, f"value {name} gives neither a value nor a file")
+        return out
+
+    # --- laws ----------------------------------------------------------------
+
+    def laws(self, where: str, laws: dict, kind: str | None, chosen: dict) -> list[dict]:
+        out = []
+        for process, name in laws.items():
+            row = {"process": process, "name": name}
+            if process == "vertical":
+                row["profile"] = True
+                if name not in self.c.profiles:
+                    self.bad(where, f"laws.vertical {name!r} is not a profile docs/contract.md section 3 lists")
+            elif process.startswith("x-") or str(name).startswith("x-"):
+                if not re.fullmatch(r"x-[a-z0-9]+\.[a-z0-9_-]+", process if process.startswith("x-") else name):
+                    self.bad(where, f"law {process} = {name!r}: an extension is named x-<name>.<thing>")
+                row["extension"] = True
+            elif name in self.names:
+                k, part, m = self.names[name]
+                self.used_laws[name] = {"kind": k, "what": m.what, "source": m.source,
+                                        "refs": re.findall(r"\bref:([a-z][a-z0-9_]*)", m.source)}
+                if part != process:
+                    self.bad(where, f"law {name!r} is registered for {part!r}, not {process!r}")
+                elif kind and k not in (kind, "all"):
+                    self.bad(where, f"law {name!r} is registered for {k!r} water, not this block's {kind!r}")
+            elif name not in EXTERNAL_MODELS:
+                self.bad(where, f"law {process} = {name!r} is in neither the maths register nor the external models")
+            if name in EXTERNAL_MODELS:
+                self.used_laws.setdefault(name, {})["external"] = EXTERNAL_MODELS[name]
+            if process not in self.parts and process != "vertical" and not process.startswith("x-"):
+                self.bad(where, f"process {process!r} is no part in the maths register")
+            out.append(row)
+        for part, name in (chosen or {}).items():
+            if laws.get(part) != name:
+                self.bad(where, f"region.toml chooses {part} = {name!r}; the descriptor says {laws.get(part)!r}")
+        return out
+
+    # --- ports ---------------------------------------------------------------
+
+    def boundary(self, where: str, ref: str) -> bool:
+        """A well-formed boundary reference (boundary:<kind>:<site>, or boundary:atmosphere)."""
+        parts = ref.split(":", 2)
+        if parts[0] != "boundary":
+            return False
+        if len(parts) < 2 or parts[1] not in self.c.boundaries:
+            self.bad(where, f"{ref}: not a boundary kind docs/contract.md section 2 names ({sorted(self.c.boundaries)})")
+        elif parts[1] != "atmosphere" and (len(parts) < 3 or not parts[2]):
+            self.bad(where, f"{ref}: a boundary names its site, boundary:{parts[1]}:<site>")
+        return True
+
+    def port(self, where: str, region_dir: Path, p: dict) -> dict:
+        w = f"{where} port {p.get('id')}"
+        for k in ("id", "joins", "quantities", "layers"):
+            if k not in p:
+                self.bad(w, f"has no {k}")
+        joins = p.get("joins", "")
+        to_boundary = self.boundary(w, joins)
+        kind = joins.split(":")[1] if to_boundary and ":" in joins else None
+        role = p.get("role")
+        if role is None and kind != "atmosphere":
+            self.bad(w, "has no role")
+        elif role is not None and role not in self.c.roles:
+            self.bad(w, f"role {role!r} is not one of {sorted(self.c.roles)}")
+        if kind in BOUNDARY_ROLE and role != BOUNDARY_ROLE[kind]:
+            self.bad(w, f"a port at a boundary:{kind} {BOUNDARY_ROLE[kind]}, not {role}")
+        if not to_boundary and len(joins.split(":")) != 3:
+            self.bad(w, f"joins {joins!r} is neither a boundary nor <block>:<kind>:<id>")
+        scheme = (p.get("layers") or {}).get("scheme")
+        if scheme not in self.c.schemes:
+            self.bad(w, f"layers scheme {scheme!r} is not one of {sorted(self.c.schemes)}")
+        qs = p.get("quantities", [])
+        for q in qs:
+            if not self.c.known_quantity(q):
+                self.bad(w, f"quantity {q!r} is in neither contract/quantities.toml nor an extension's registry")
+        supplied = p.get("supplied", {})
+        for q, by in supplied.items():
+            if q not in qs:
+                self.bad(w, f"supplied {q} is not among its quantities")
+            for b in as_list(by):
+                if not self.boundary(w, b):
+                    self.source_ok(f"{w} supplied {q}", region_dir, b)
+        if "normal" in p and not (isinstance(p["normal"], (int, float)) and 0 <= p["normal"] < 360):
+            self.bad(w, f"normal {p['normal']!r} is not degrees from north, 0 to 360")
+        out = {k: p[k] for k in ("id", "kind", "joins", "role", "normal", "where", "layers", "quantities", "note") if k in p}
+        if supplied:
+            out["supplied"] = {q: [self.shown(region_dir, b) for b in as_list(by)] for q, by in supplied.items()}
+        return out
+
+    def join(self, region: str, blocks: dict[str, dict]) -> None:
+        """Both sides of every join between two blocks agree."""
+        for bid, b in blocks.items():
+            for p in b["ports"]:
+                parts = p.get("joins", "").split(":")
+                if parts[0] == "boundary" or len(parts) != 3:
+                    continue
+                w = f"{region}/{bid} port {p.get('id')}"
+                other_id, kind, pid = parts
+                other = blocks.get(other_id)
+                q = next((o for o in other["ports"] if o.get("id") == pid and o.get("kind", "port") == kind), None) if other else None
+                if q is None:
+                    self.bad(w, f"joins {p['joins']}, which is not there")
+                    continue
+                p["other"] = {"block": other_id, "port": pid}
+                back = f"{bid}:{p.get('kind', 'port')}:{p.get('id')}"
+                if q.get("joins") != back:
+                    self.bad(w, f"{other_id}'s port {pid} joins {q.get('joins')!r}, not back here ({back})")
+                if "normal" in p and "normal" in q and abs(((p["normal"] - q["normal"]) % 360) - 180) > 1:
+                    self.bad(w, f"normal {p['normal']} is not opposite {other_id}'s {q['normal']}")
+                roles = {p.get("role"), q.get("role")}
+                if roles not in ({"takes-level", "takes-flow"}, {"shares"}):
+                    self.bad(w, f"roles {p.get('role')} and {q.get('role')} are not complementary")
+                if (p.get("layers") or {}).get("scheme") != (q.get("layers") or {}).get("scheme"):
+                    self.bad(w, f"layer scheme differs from {other_id}'s")
+                for q_ in sorted(set(p.get("quantities", [])) - set(q.get("quantities", []))):
+                    if q_ not in p.get("supplied", {}):
+                        self.bad(w, f"carries {q_}, which {other_id} does not give, and says nothing supplies it")
+                a, c = p.get("where"), q.get("where")
+                if (isinstance(a, list) and len(a) == 2 and all(isinstance(x, (int, float)) for x in a)
+                        and isinstance(c, list) and len(c) == 2 and all(isinstance(x, (int, float)) for x in c)
+                        and distance_m(a, c) > WHERE_TOLERANCE_M):
+                    self.bad(w, f"where is {distance_m(a, c):.0f} m from {other_id}'s")
+
+    # --- a region ------------------------------------------------------------
+
+    def region(self, region_dir: Path) -> dict | None:
+        files = sorted((region_dir / "blocks").glob("*.toml"))
+        if not files:
+            return None
+        rname = region_dir.name
+        rt = tomllib.loads((region_dir / "region.toml").read_text(encoding="utf-8"))
+        reaches = {r["id"]: r for r in rt.get("reaches", [])}
+        blocks: dict[str, dict] = {}
+        for f in files:
+            where = f"{rname}/blocks/{f.name}"
+            try:
+                d = tomllib.loads(f.read_text(encoding="utf-8"))
+            except tomllib.TOMLDecodeError as e:
+                self.bad(where, f"not TOML: {e}")
+                continue
+            b = d.get("block", {})
+            for k in ("id", "type", "contract", "dims", "laws"):
+                if k not in b:
+                    self.bad(where, f"has no block.{k}")
+            if b.get("id") != f.stem:
+                self.bad(where, f"block.id {b.get('id')!r} is not the file's name")
+            if b.get("contract") not in self.c.versions:
+                self.bad(where, f"contract {b.get('contract')!r} is not a known version ({sorted(self.c.versions)})")
+            t = b.get("type")
+            if t not in self.c.types:
+                self.bad(where, f"type {t!r} is not a block type docs/contract.md section 6 lists")
+            elif b.get("dims") not in self.c.types[t]:
+                self.bad(where, f"dims {b.get('dims')!r}: a {t} has {sorted(self.c.types[t])}")
+            reach = reaches.get(b.get("reach")) if "reach" in b else None
+            if "reach" in b and reach is None:
+                self.bad(where, f"reach {b['reach']!r} is not in region.toml")
+            kind = reach.get("kind") if reach else None
+            if kind and KIND_TYPE.get(kind) != t:
+                self.bad(where, f"a {kind} reach is a {KIND_TYPE.get(kind)} block, not {t}")
+            laws = self.laws(where, b.get("laws", {}), kind, reach.get("maths") if reach else None)
+            values = [self.value(where, region_dir, n, v) for n, v in b.get("values", {}).items()]
+            ports = [self.port(where, region_dir, p) for p in b.get("port", [])]
+            ids = [p.get("id") for p in ports]
+            for dup in sorted({i for i in ids if ids.count(i) > 1}):
+                self.bad(where, f"port id {dup!r} is used twice")
+            if any((p.get("layers") or {}).get("scheme") == "single" for p in ports) and "vertical" not in b.get("laws", {}):
+                self.bad(where, "a depth-averaged port (single) needs laws.vertical, the profile it assumes")
+            blocks[f.stem] = {"id": f.stem, "type": t, "dims": b.get("dims"), "contract": b.get("contract"),
+                              **({"reach": b["reach"], "name": reach.get("name", "")} if reach else {}),
+                              **({"note": b["note"]} if "note" in b else {}),
+                              "file": f.relative_to(self.root).as_posix(), "laws": laws, "values": values, "ports": ports}
+        self.join(rname, blocks)
+        by_reach = {b["reach"]: bid for bid, b in blocks.items() if "reach" in b}
+        for r in reaches:
+            if r not in by_reach:
+                self.bad(f"{rname}/region.toml", f"reach {r} has no block descriptor")
+        for h in rt.get("handoffs", []):
+            a, z = by_reach.get(h["from"]), by_reach.get(h["to"])
+            if a and z and not any(p.get("joins", "").startswith(f"{z}:") for p in blocks[a]["ports"]):
+                self.bad(f"{rname}/region.toml", f"handoff {h['from']} to {h['to']} has no port in {a} joining {z}")
+        return {"name": rt.get("name", rname), "blocks": [blocks[k] for k in sorted(blocks)]}
+
+    def run(self) -> dict:
+        regions = {}
+        for d in sorted(p.parent for p in (self.root / "regions").glob("*/region.toml")):
+            r = self.region(d)
+            if r:
+                regions[d.name] = r
+        used = sorted({q for r in regions.values() for b in r["blocks"] for p in b["ports"] for q in p.get("quantities", [])})
+        quantities = {}
+        for q in used:
+            entry = self.c.quantities.get(q) or self.c.quantities.get(self.c.families.get(q.split(":")[0], ""), {})
+            quantities[q] = {k: entry[k] for k in ("unit", "kind", "meaning") if k in entry}
+        return {"contract": sorted(self.c.versions)[-1], "regions": regions,
+                "laws": {k: self.used_laws[k] for k in sorted(self.used_laws)}, "quantities": quantities}
+
+
+def main(argv: list[str]) -> int:
+    ch = Checker()
+    data = ch.run()
+    text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+    if "--check" in argv and (not OUT.exists() or OUT.read_text(encoding="utf-8") != text):
+        ch.problems.append("ui/public/blocks.json is out of date: run python tools/check_contract.py --write")
+    if "--write" in argv:
+        OUT.write_text(text, encoding="utf-8", newline="\n")
+    for p in ch.problems:
+        print(p)
+    blocks = [b for r in data["regions"].values() for b in r["blocks"]]
+    ports = sum(len(b["ports"]) for b in blocks)
+    print(f"contract: {len(blocks)} blocks, {ports} ports, {len(ch.problems)} problems"
+          + (f"; wrote {OUT.relative_to(ROOT).as_posix()}" if "--write" in argv else ""))
+    return 1 if ch.problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

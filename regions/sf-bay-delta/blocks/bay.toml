@@ -1,0 +1,45 @@
+# Suisun Bay to the Golden Gate: the Bay (region.toml, reach bay).
+# NOAA's SFBOFS forecast, coarsened and corrected (bay.toml). Block descriptor (docs/contract.md, section 1).
+
+[block]
+id = "bay"
+type = "bay"
+contract = "0.1"
+dims = 2
+reach = "bay"
+
+[block.laws]
+flow = "noaa-fvcom-forecast"
+"outflow-correction" = "network-outflow-match"
+extension = "tides-plus-outflow-fit"
+"quality-correction" = "station-misfit-spread"
+particles = "advection-random-walk"
+"salinity-from-conductance" = "pss-78"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+forecast_hours = { file = "bay.toml", at = "forecast_hours", unit = "h", source = "ref:noaa_ofs" }
+mesh = { file = "bay.toml", at = "mesh", source = "bay.toml", note = "the cut and the coarse spacing, checked against NOAA's mesh" }
+extension = { file = "bay.toml", at = "extension", source = ["ref:noaa_ofs", "ref:cdec"] }
+quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
+
+# Ports. Every join is one-way today: the side the water leaves takes-level, the side
+# it enters takes-flow, and no level is handed back (docs/contract.md, section 9).
+
+[[block.port]]
+id = "delta"
+kind = "edge"
+joins = "delta:cut:bay"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "salinity", "temperature", "parcels"]
+note = "The mesh's flow across the join is made DSM2's, hour by hour (bay.toml)."
+
+[[block.port]]
+id = "open_sea"
+joins = "boundary:tide:noaa-sfbofs"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity", "temperature", "parcels"]
+note = "West of the Golden Gate (bay.toml [mesh.open_sea]): NOAA's own model sets the water here; parcels that cross leave the model."

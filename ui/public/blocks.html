@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sturgeon: blocks</title>
+<!--
+  The blocks the region's model is built from (the block contract,
+  docs/contract.md; issue #119): each block's type, its law for each process,
+  every value with its source, and what crosses each port. Reads blocks.json,
+  written by tools/check_contract.py from regions/<id>/blocks/*.toml, which it
+  checks first. Computes nothing.
+-->
+<style>
+  body { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; margin: 12px; color: #111; background: #fff; }
+  h1 { font-size: 16px; } h2 { font-size: 14px; margin-top: 26px; border-top: 2px solid #000; padding-top: 6px; }
+  h3 { font-size: 13px; margin: 12px 0 2px; }
+  table { border-collapse: collapse; margin: 4px 0 10px; } td, th { border: 1px solid #999; padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: #eee; } p { max-width: 1000px; } code { background: #f3f3f3; } .note { color: #555; } :target { background: #ffd; }
+  td.w { max-width: 520px; } abbr { text-decoration: underline dotted; cursor: help; }
+</style>
+</head>
+<body>
+<h1>Sturgeon: the blocks the model is built from</h1>
+<p class="note" id="about">The model is built from blocks, one for each kind of water, joined at ports, as <a href="https://github.com/gavinfischer-keenan/FischerDeltaModelReturns/blob/main/docs/contract.md">the block contract</a> sets out. Each block below is read from its descriptor in <a href="https://github.com/gavinfischer-keenan/FischerDeltaModelReturns/tree/main/regions/{region}/blocks">the region's blocks folder</a>: its type, the law it uses for each process (each from <a href="https://github.com/gavinfischer-keenan/FischerDeltaModelReturns/blob/main/docs/maths.md">the maths register</a>), every value with its source, and what crosses each port. A port names the other side, which side sets what (<b>takes-level</b>: given the level, returns the flow; <b>takes-flow</b>: given the flow), and where a quantity comes from when it is not the other side (<b>supplied by</b>). Every join is one-way so far: no level is handed back. Every descriptor is checked by <code>tools/check_contract.py</code> against the contract and the register before this page's data is written. See also <a href="check.html">every check</a>, <a href="assumptions.html">every assumption</a> and <a href="references.html">every source</a>.</p>
+<div id="out">Loading…</div>
+<script src="pages.js"></script>
+<script>
+const { esc, fmt, region } = pages;
+const repo = "https://github.com/gavinfischer-keenan/FischerDeltaModelReturns/blob/main/";
+const VERTICAL = repo + "docs/contract.md#3-depth-the-vertical-structure";
+/** Text with each ref:<key> linked to its entry on the references page. */
+const refs = (s) => esc(s).replace(/\bref:([a-z][a-z0-9_]*)/g, (_, k) => `<a href="references.html#${k}">${k}</a>`);
+/** A source: a reference, a file in the repository, or a boundary. */
+const source = (s) => s.startsWith("ref:") ? refs(s) : s.startsWith("boundary:") ? `<code>${esc(s)}</code>` : `<a href="${repo}${esc(s)}">${esc(s)}</a>`;
+(async () => {
+  const d = await (await fetch("blocks.json", { cache: "no-store" })).json().catch(() => null);
+  const out = document.getElementById("out");
+  if (!d) { out.textContent = "Could not read blocks.json."; return; }
+  const r = d.regions[region];
+  if (!r) { out.innerHTML = pages.none("block descriptors"); return; }
+  const q = (name) => { const e = d.quantities[name] || {}; return `<abbr title="${esc(`${e.unit || ""}: ${e.meaning || ""}`)}">${esc(name)}</abbr>`; };
+  const law = (l) => {
+    if (l.profile) return `<a href="${VERTICAL}">${esc(l.name)}</a>`;
+    const m = d.laws[l.name];
+    if (!m || !m.kind) return esc(l.name) + (m && m.external ? ` <span class="note">(external model: ${esc(m.external)})</span>` : "");
+    return `<a href="${repo}docs/maths.md#${esc(m.kind)}">${esc(l.name)}</a>` + (m.external ? `<br><span class="note">external model: ${esc(m.external)}</span>` : "");
+  };
+  const blockIds = new Set(r.blocks.map((b) => b.id));
+  const joins = (p) => p.other && blockIds.has(p.other.block)
+    ? `<a href="#${esc(p.other.block)}">${esc(p.other.block)}</a>, port ${esc(p.other.port)}` : `<code>${esc(p.joins)}</code>`;
+  let h = `<p>${esc(r.name)}: ${r.blocks.length} blocks, ${r.blocks.reduce((n, b) => n + b.ports.length, 0)} ports (contract ${esc(d.contract)}).</p><p>` +
+    r.blocks.map((b) => `<a href="#${esc(b.id)}">${esc(b.id)}</a> (${esc(b.type)})`).join(", ") + "</p>";
+  for (const b of r.blocks) {
+    h += `<h2 id="${esc(b.id)}">${esc(b.id)}: ${esc(b.type)}, ${b.dims === 0 ? "well mixed" : esc(b.dims) + "D"}</h2>` +
+      `<p>${b.name ? esc(b.name) + ". " : ""}${b.note ? esc(b.note) + " " : ""}<span class="note">Descriptor: <a href="${repo}${esc(b.file)}">${esc(b.file)}</a></span></p>`;
+    h += "<h3>Laws</h3><table><tr><th>process</th><th>law</th><th>what it does</th><th>source</th></tr>" + b.laws.map((l) => {
+      const m = d.laws[l.name] || {};
+      const what = l.profile ? "The profile assumed over depth (contract, section 3)." : esc(m.what || "");
+      return `<tr><td>${esc(l.process)}</td><td>${law(l)}</td><td class="w">${what}</td><td class="w">${refs(m.source || "")}</td></tr>`;
+    }).join("") + "</table>";
+    h += "<h3>Values</h3><table><tr><th>value</th><th>is</th><th>where</th><th>source</th></tr>" + b.values.map((v) => {
+      const is = "value" in v ? esc(fmt(v.value)) + (v.unit && v.unit !== "1" ? " " + esc(v.unit) : "") : v.summary ? esc(v.summary) : "";
+      const where = v.file ? `<a href="${repo}${esc(v.file)}">${esc(v.file)}</a>${v.at ? ` <code>${esc(v.at)}</code>` : ""}` : "";
+      return `<tr><td>${esc(v.name)}${v.note ? `<br><span class="note">${esc(v.note)}</span>` : ""}</td><td class="w">${is}</td><td>${where}</td><td>${(v.sources || []).map(source).join("<br>")}</td></tr>`;
+    }).join("") + "</table>";
+    h += "<h3>Ports</h3><table><tr><th>port</th><th>joins</th><th>role</th><th>layers</th><th>carries</th><th>supplied by</th></tr>" + b.ports.map((p) => {
+      const sup = Object.entries(p.supplied || {}).map(([k, by]) => `${q(k)}: ${by.map(source).join(", ")}`).join("<br>");
+      return `<tr><td>${esc(p.kind && p.kind !== "port" ? p.kind + " " : "")}${esc(p.id)}${p.note ? `<br><span class="note">${esc(p.note)}</span>` : ""}</td>` +
+        `<td>${joins(p)}</td><td>${esc(p.role || "")}</td><td>${esc((p.layers || {}).scheme || "")}</td><td>${(p.quantities || []).map(q).join(", ")}</td><td>${sup}</td></tr>`;
+    }).join("") + "</table>";
+  }
+  out.innerHTML = h;
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+})();
+</script>
+</body>
+</html>

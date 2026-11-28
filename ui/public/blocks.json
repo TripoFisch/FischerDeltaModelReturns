@@ -1,0 +1,4357 @@
+{
+ "contract": "0.1",
+ "regions": {
+  "rhine-meuse": {
+   "name": "Rhine-Meuse delta, Lobith and Eijsden to the North Sea",
+   "blocks": [
+    {
+     "id": "ijssel",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "ijssel",
+     "name": "IJssel, Westervoort to the Ketelmeer",
+     "file": "regions/rhine-meuse/blocks/ijssel.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "dead-zone-storage",
+       "name": "groyne-field-storage"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:pdok_nwb_vaarwegen"
+       ],
+       "file": "regions/rhine-meuse/ijssel.json"
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:rws_ddapi"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=ijssel]",
+       "summary": "2 entries: IJssel at Westervoort, IJssel at Olst"
+      },
+      {
+       "name": "channel",
+       "sources": [
+        "ref:visser2000",
+        "ref:huyskens1994"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=ijssel].channel",
+       "value": [
+        {
+         "width_m": 80,
+         "slope": 0.0001,
+         "chezy": 41
+        },
+        {
+         "width_m": 110,
+         "slope": 0.0001,
+         "chezy": 41
+        }
+       ]
+      },
+      {
+       "name": "groyne_fields",
+       "sources": [
+        "ref:vanmazijk1996"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=ijssel].groyne_fields",
+       "summary": "4 entries: source, site, beta, velocity_head_m"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=ijssel].certainty",
+       "value": {
+        "solid_days": 1,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:rws-westervoort.1",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "IJssel at Westervoort"
+      },
+      {
+       "id": "mouth",
+       "joins": "boundary:outflow:ketelmeer",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The Ketelmeer."
+      }
+     ]
+    },
+    {
+     "id": "nederrijn",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "nederrijn",
+     "name": "Nederrijn and Lek, Arnhem to Hagestein",
+     "file": "regions/rhine-meuse/blocks/nederrijn.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "dead-zone-storage",
+       "name": "groyne-field-storage"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:osm",
+        "ref:pdok_nwb_vaarwegen"
+       ],
+       "file": "regions/rhine-meuse/nederrijn.json"
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:rws_ddapi"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=nederrijn]",
+       "summary": "3 entries: Nederrijn at Arnhem, Nederrijn at Driel (above the weir), Lek at Hagestein (above the weir)"
+      },
+      {
+       "name": "channel",
+       "sources": [
+        "ref:visser2000",
+        "ref:huyskens1994"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=nederrijn].channel",
+       "value": [
+        {
+         "width_m": 130,
+         "slope": 0.000126,
+         "chezy": 42
+        },
+        {
+         "width_m": 130,
+         "slope": 0.000126,
+         "chezy": 42
+        },
+        {
+         "width_m": 130,
+         "slope": 0.000126,
+         "chezy": 42
+        }
+       ]
+      },
+      {
+       "name": "groyne_fields",
+       "sources": [
+        "ref:vanmazijk1996"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=nederrijn].groyne_fields",
+       "summary": "4 entries: source, site, beta, velocity_head_m"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=nederrijn].certainty",
+       "value": {
+        "solid_days": 1,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:rws-arnhem.nederrijn",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Nederrijn at Arnhem"
+      },
+      {
+       "id": "mouth",
+       "joins": "boundary:outflow:lek-below-hagestein",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The Hagestein weir: tidal below, not yet modelled."
+      }
+     ]
+    },
+    {
+     "id": "waal",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "waal",
+     "name": "Waal, Millingen to Gorinchem",
+     "file": "regions/rhine-meuse/blocks/waal.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "dead-zone-storage",
+       "name": "groyne-field-storage"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:pdok_nwb_vaarwegen"
+       ],
+       "file": "regions/rhine-meuse/waal.json"
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:rws_ddapi"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=waal]",
+       "summary": "2 entries: Waal at Millingen aan de Rijn, Waal at Tiel"
+      },
+      {
+       "name": "channel",
+       "sources": [
+        "ref:visser2000",
+        "ref:huyskens1994"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=waal].channel",
+       "value": [
+        {
+         "width_m": 260,
+         "slope": 0.00011,
+         "chezy": 45
+        },
+        {
+         "width_m": 260,
+         "slope": 0.00011,
+         "chezy": 45
+        }
+       ]
+      },
+      {
+       "name": "groyne_fields",
+       "sources": [
+        "ref:vanmazijk1996"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=waal].groyne_fields",
+       "summary": "4 entries: source, site, beta, velocity_head_m"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=waal].certainty",
+       "value": {
+        "solid_days": 1,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:rws-millingenaanderijn",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Waal at Millingen aan de Rijn"
+      },
+      {
+       "id": "mouth",
+       "joins": "boundary:outflow:boven-merwede",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Where the Waal becomes the Boven-Merwede, at Gorinchem: tidal below, not yet modelled."
+      }
+     ]
+    }
+   ]
+  },
+  "sf-bay-delta": {
+   "name": "San Francisco Bay-Delta, Shasta Dam to the Golden Gate",
+   "blocks": [
+    {
+     "id": "american",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "american",
+     "name": "American River, Nimbus Dam to the Sacramento",
+     "file": "regions/sf-bay-delta/blocks/american.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "temperature",
+       "name": "surface-heat-budget"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/american.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=american].bed_slope",
+       "value": 0.00077
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=american]",
+       "summary": "5 entries: reach, site, name, role, release_rule"
+      },
+      {
+       "name": "release_rule",
+       "sources": [
+        "ref:usace_fcr",
+        "ref:cnrfc",
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=american,role=release].release_rule",
+       "value": {
+        "reservoir_source": "cdec",
+        "flood_pool_source": "usace-spk",
+        "reservoir": "FOL",
+        "report": "Folsom",
+        "inflow": {
+         "group": "american",
+         "point": "FOLC1"
+        }
+       }
+      },
+      {
+       "name": "release_temperature",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=american].release_temperature",
+       "value": {
+        "source": "usgs",
+        "site": "11446500"
+       }
+      },
+      {
+       "name": "weather",
+       "sources": [
+        "ref:ghcnh",
+        "ref:nws_api"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "river_temperature.weather",
+       "summary": "8 entries: Redding, Red Bluff, Oroville, Marysville, Sacramento, Stockton, Modesto, Merced"
+      },
+      {
+       "name": "temperature_stations",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "stations[reach=american]",
+       "summary": "3 entries: American R at Fair Oaks, American R at William B Pond Park, American R below Watt Ave Bridge"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=american].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-11446500",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature"
+       ]
+      },
+      {
+       "id": "mouth",
+       "joins": "river:join:american",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature",
+        "parcels"
+       ],
+       "other": {
+        "block": "river",
+        "port": "american"
+       }
+      },
+      {
+       "id": "surface",
+       "joins": "boundary:atmosphere",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "air_temperature",
+        "x-fdmr.dew_point",
+        "wind_velocity",
+        "x-fdmr.cloud_cover"
+       ],
+       "note": "Wind speed only, no direction."
+      }
+     ]
+    },
+    {
+     "id": "bay",
+     "type": "bay",
+     "dims": 2,
+     "contract": "0.1",
+     "reach": "bay",
+     "name": "Suisun Bay to the Golden Gate",
+     "file": "regions/sf-bay-delta/blocks/bay.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "noaa-fvcom-forecast"
+      },
+      {
+       "process": "outflow-correction",
+       "name": "network-outflow-match"
+      },
+      {
+       "process": "extension",
+       "name": "tides-plus-outflow-fit"
+      },
+      {
+       "process": "quality-correction",
+       "name": "station-misfit-spread"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "salinity-from-conductance",
+       "name": "pss-78"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "forecast_hours",
+       "sources": [
+        "ref:noaa_ofs"
+       ],
+       "unit": "h",
+       "file": "regions/sf-bay-delta/bay.toml",
+       "at": "forecast_hours",
+       "value": 48
+      },
+      {
+       "name": "mesh",
+       "sources": [
+        "regions/sf-bay-delta/bay.toml"
+       ],
+       "note": "the cut and the coarse spacing, checked against NOAA's mesh",
+       "file": "regions/sf-bay-delta/bay.toml",
+       "at": "mesh",
+       "value": {
+        "east_of": -121.79,
+        "west_of": -122.75,
+        "k": 2.0,
+        "min_m": 80.0,
+        "max_m": 2500.0,
+        "open_sea": {
+         "west_of": -122.52,
+         "deeper_than_m": 15.0
+        },
+        "handoffs": [
+         {
+          "id": "delta",
+          "east_of": -121.802
+         }
+        ]
+       }
+      },
+      {
+       "name": "extension",
+       "sources": [
+        "ref:noaa_ofs",
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/bay.toml",
+       "at": "extension",
+       "value": {
+        "fit_days": 365,
+        "fit_every_h": 2,
+        "outflow": {
+         "source": "cdec",
+         "site": "DTO",
+         "duration": "D",
+         "parameter": "net_outflow"
+        }
+       }
+      },
+      {
+       "name": "quality_stations",
+       "sources": [
+        "ref:cdec",
+        "ref:cencoos",
+        "ref:ndbc",
+        "ref:noaa_coops",
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/bay.toml",
+       "at": "quality.stations",
+       "summary": "20 entries: China Camp (SF Bay NERR), San Francisco Bar buoy (NDBC 46237), Exploratorium, Pier 15 (CeNCOOS), Tiburon, Romberg Tiburon Center pier (CeNCOOS), Alameda (NOAA), Richmond (NOAA), Port Chicago (NOAA), Suisun Bay at Benicia Bridge, Carquinez Strait at Carquinez Bridge, San Francisco Bay at Richmond-San Rafael Bridge, San Francisco Bay at Alcatraz Island, San Francisco Bay at Pier 17, San Francisco Bay at San Mateo Bridge, South San Francisco Bay at Dumbarton Bridge, Martinez, Port Chicago, Grizzly Bay, Mallard Island, Collinsville, Antioch"
+      }
+     ],
+     "ports": [
+      {
+       "id": "delta",
+       "kind": "edge",
+       "joins": "delta:cut:bay",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "salinity",
+        "temperature",
+        "parcels"
+       ],
+       "note": "The mesh's flow across the join is made DSM2's, hour by hour (bay.toml).",
+       "other": {
+        "block": "delta",
+        "port": "bay"
+       }
+      },
+      {
+       "id": "open_sea",
+       "joins": "boundary:tide:noaa-sfbofs",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity",
+        "temperature",
+        "parcels"
+       ],
+       "note": "West of the Golden Gate (bay.toml [mesh.open_sea]): NOAA's own model sets the water here; parcels that cross leave the model."
+      }
+     ]
+    },
+    {
+     "id": "bear",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "bear",
+     "name": "Bear River, below Camp Far West Dam to the Feather",
+     "file": "regions/sf-bay-delta/blocks/bear.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/bear.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=bear].bed_slope",
+       "value": 0.000929
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=bear]",
+       "value": {
+        "reach": "bear",
+        "site": "11424000",
+        "name": "Bear R near Wheatland (below Camp Far West Dam)",
+        "role": "release"
+       }
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=bear].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-11424000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ]
+      },
+      {
+       "id": "mouth",
+       "joins": "feather:join:bear",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "feather",
+        "port": "bear"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cache",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "cache",
+     "name": "Cache Creek, Clear Lake to Yolo",
+     "file": "regions/sf-bay-delta/blocks/cache.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/cache.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=cache].bed_slope",
+       "value": 0.00315
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:usgs_waterdata",
+        "ref:cnrfc"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=cache]",
+       "summary": "4 entries: Cache C near Lower Lake (Clear Lake's release), NF Cache C near Clearlake Oaks (Indian Valley's release), Cache C at Rumsey, Cache C at Yolo"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=cache].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-11451000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ]
+      },
+      {
+       "id": "gauge-11451300",
+       "joins": "boundary:inflow:usgs-11451300",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "NF Cache C near Clearlake Oaks (Indian Valley's release)"
+      },
+      {
+       "id": "mouth",
+       "joins": "yolo:join:cache",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "yolo",
+        "port": "cache"
+       }
+      }
+     ]
+    },
+    {
+     "id": "calaveras",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "calaveras",
+     "name": "Calaveras River, New Hogan Dam to the Delta",
+     "file": "regions/sf-bay-delta/blocks/calaveras.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "temperature",
+       "name": "surface-heat-budget"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/calaveras.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=calaveras].bed_slope",
+       "value": 0.00228
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=calaveras]",
+       "summary": "9 entries: reach, site, name, role, source, parameter, duration, usgs_site, release_rule"
+      },
+      {
+       "name": "release_rule",
+       "sources": [
+        "ref:usace_fcr",
+        "ref:cnrfc",
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=calaveras,role=release].release_rule",
+       "value": {
+        "reservoir_source": "cdec",
+        "flood_pool_source": "usace-spk",
+        "reservoir": "NHG",
+        "report": "New Hogan",
+        "inflow": {
+         "group": "N_SanJoaquin",
+         "point": "NHGC1"
+        }
+       }
+      },
+      {
+       "name": "release_temperature",
+       "sources": [
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=calaveras].release_temperature",
+       "value": {
+        "source": "cdec",
+        "site": "NGQ",
+        "duration": "E"
+       }
+      },
+      {
+       "name": "weather",
+       "sources": [
+        "ref:ghcnh",
+        "ref:nws_api"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "river_temperature.weather",
+       "summary": "8 entries: Redding, Red Bluff, Oroville, Marysville, Sacramento, Stockton, Modesto, Merced"
+      },
+      {
+       "name": "temperature_stations",
+       "sources": [
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "stations[reach=calaveras]",
+       "value": {
+        "reach": "calaveras",
+        "source": "cdec",
+        "site": "NGQ",
+        "name": "Calaveras R below New Hogan Dam",
+        "lat": 38.1481,
+        "lon": -120.8239,
+        "quantities": [
+         "water_temperature"
+        ],
+        "duration": "E"
+       }
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=calaveras].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:cdec-NHG",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature"
+       ],
+       "supplied": {
+        "temperature": [
+         "boundary:inflow:cdec-NGQ"
+        ]
+       }
+      },
+      {
+       "id": "mouth",
+       "joins": "delta:node:21",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "delta",
+        "port": "21"
+       }
+      },
+      {
+       "id": "surface",
+       "joins": "boundary:atmosphere",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "air_temperature",
+        "x-fdmr.dew_point",
+        "wind_velocity",
+        "x-fdmr.cloud_cover"
+       ],
+       "note": "Wind speed only, no direction."
+      }
+     ]
+    },
+    {
+     "id": "canals",
+     "type": "canal",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "canals",
+     "name": "Export canals, from the Delta's pumps",
+     "file": "regions/sf-bay-delta/blocks/canals.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "export-carried"
+      },
+      {
+       "process": "quality",
+       "name": "intake-lagged"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "lines",
+       "sources": [
+        "ref:dwr_i17_swp",
+        "ref:nhd"
+       ],
+       "file": "regions/sf-bay-delta/canals.json"
+      },
+      {
+       "name": "swp_sections",
+       "sources": [
+        "ref:dwr2017b132",
+        "ref:dwr1974b200v2",
+        "ref:dwr2017cass"
+       ],
+       "file": "regions/sf-bay-delta/canals.toml",
+       "at": "canal[id=swp].section",
+       "value": [
+        {
+         "to_km": 4.3,
+         "bottom_ft": 70,
+         "depth_ft": 32.5,
+         "side": 3.0
+        },
+        {
+         "bottom_ft": 40,
+         "depth_ft": 30,
+         "side": 1.5
+        }
+       ]
+      },
+      {
+       "name": "cvp_sections",
+       "sources": [
+        "ref:jrp2022dmc",
+        "ref:chow1959"
+       ],
+       "file": "regions/sf-bay-delta/canals.toml",
+       "at": "canal[id=cvp].section",
+       "value": [
+        {
+         "bottom_ft": 48,
+         "depth_ft": 17,
+         "side": 1.5
+        }
+       ]
+      },
+      {
+       "name": "ccc_sections",
+       "sources": [
+        "ref:ccwd2014",
+        "ref:usbr2007ea1589",
+        "ref:cvrwqcb_r5_2022_0006_009",
+        "ref:usbr_ccc_projectdata"
+       ],
+       "file": "regions/sf-bay-delta/canals.toml",
+       "at": "canal[id=ccc].section",
+       "value": [
+        {
+         "to_via": true,
+         "diameter_in": 120
+        },
+        {
+         "bottom_ft": 24,
+         "depth_ft": 6.5,
+         "side": 3.0
+        }
+       ]
+      },
+      {
+       "name": "north_bay_sections",
+       "sources": [
+        "ref:dwr2017b132",
+        "ref:scwa_nba",
+        "ref:dwr1974b200v2"
+       ],
+       "file": "regions/sf-bay-delta/canals.toml",
+       "at": "canal[id=north_bay].section",
+       "value": [
+        {
+         "to_km": 34.1,
+         "diameter_in": [
+          72,
+          54
+         ]
+        },
+        {
+         "diameter_in": 36
+        }
+       ]
+      }
+     ],
+     "ports": [
+      {
+       "id": "swp",
+       "kind": "intake",
+       "joins": "delta:export:swp",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "salinity",
+        "temperature",
+        "ssc",
+        "source_share",
+        "parcels"
+       ],
+       "note": "California Aqueduct (State Water Project)",
+       "other": {
+        "block": "delta",
+        "port": "swp"
+       }
+      },
+      {
+       "id": "cvp",
+       "kind": "intake",
+       "joins": "delta:export:cvp",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "salinity",
+        "temperature",
+        "ssc",
+        "source_share",
+        "parcels"
+       ],
+       "note": "Delta-Mendota Canal (Central Valley Project)",
+       "other": {
+        "block": "delta",
+        "port": "cvp"
+       }
+      },
+      {
+       "id": "ccc",
+       "kind": "intake",
+       "joins": "delta:export:ccc",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "salinity",
+        "temperature",
+        "ssc",
+        "source_share",
+        "parcels"
+       ],
+       "note": "Contra Costa Canal",
+       "other": {
+        "block": "delta",
+        "port": "ccc"
+       }
+      },
+      {
+       "id": "north_bay",
+       "kind": "intake",
+       "joins": "delta:export:north_bay",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "salinity",
+        "temperature",
+        "ssc",
+        "source_share",
+        "parcels"
+       ],
+       "note": "North Bay Aqueduct",
+       "other": {
+        "block": "delta",
+        "port": "north_bay"
+       }
+      },
+      {
+       "id": "swp_end",
+       "joins": "boundary:outflow:oneill-forebay",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Carried on into o'neill forebay and san luis reservoir."
+      },
+      {
+       "id": "cvp_end",
+       "joins": "boundary:outflow:oneill-forebay",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Carried on into o'neill forebay and san luis reservoir."
+      },
+      {
+       "id": "ccc_end",
+       "joins": "boundary:outflow:neroly",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Carried on past the neroly blending facility."
+      },
+      {
+       "id": "north_bay_end",
+       "joins": "boundary:outflow:napa-turnout",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Carried on into napa and solano counties' supplies."
+      }
+     ]
+    },
+    {
+     "id": "cosumnes",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "cosumnes",
+     "name": "Cosumnes River, Michigan Bar to the Delta",
+     "file": "regions/sf-bay-delta/blocks/cosumnes.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/cosumnes.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=cosumnes].bed_slope",
+       "value": 0.000995
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:cdec",
+        "ref:usgs_waterdata",
+        "ref:cnrfc"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=cosumnes]",
+       "summary": "2 entries: Cosumnes R at Michigan Bar, Cosumnes R at McConnell (DWR)"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=cosumnes].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-11335000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ]
+      },
+      {
+       "id": "mouth",
+       "joins": "delta:node:446",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "delta",
+        "port": "446"
+       }
+      }
+     ]
+    },
+    {
+     "id": "delta",
+     "type": "tidal-network",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "delta",
+     "name": "Sacramento-San Joaquin Delta, to Chipps Island, with Suisun Marsh",
+     "file": "regions/sf-bay-delta/blocks/delta.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "dsm2-hydro"
+      },
+      {
+       "process": "salinity",
+       "name": "dsm2-qual-ec"
+      },
+      {
+       "process": "temperature",
+       "name": "dsm2-qual-heat"
+      },
+      {
+       "process": "island-water-use",
+       "name": "live-ndcu-follow"
+      },
+      {
+       "process": "water-sources",
+       "name": "qual-fingerprint"
+      },
+      {
+       "process": "sediment",
+       "name": "gtm-cohesive-settled-bed"
+      },
+      {
+       "process": "bound-pollutant",
+       "name": "partition-settle-scour"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "salinity-from-conductance",
+       "name": "pss-78"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "inputs",
+       "sources": [
+        "ref:dwr2026dsm2input"
+       ],
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "inputs",
+       "value": "input-2026-04-16"
+      },
+      {
+       "name": "grid",
+       "sources": [
+        "regions/sf-bay-delta/dsm2.toml"
+       ],
+       "note": "DWR's channel and junction shapefiles, for the map",
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "grid",
+       "value": "grid-2026-04-16/shapefiles/i12_DSM2_Grid_V2020-04-16_Hist_"
+      },
+      {
+       "name": "reference_year",
+       "sources": [
+        "ref:dwr2026dsm2input"
+       ],
+       "note": "every input with no live feed takes DWR's values for the same day of this year",
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "reference_year",
+       "value": 2024
+      },
+      {
+       "name": "days_back",
+       "sources": [
+        "regions/sf-bay-delta/dsm2.toml"
+       ],
+       "unit": "d",
+       "note": "spin-up, checked against the salinity stations",
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "days_back",
+       "value": 120
+      },
+      {
+       "name": "live_inputs",
+       "sources": [
+        "ref:usgs_waterdata",
+        "ref:cdec",
+        "ref:cnrfc",
+        "ref:noaa_coops"
+       ],
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "live",
+       "summary": "15 entries: 11447650, 11303500, 11453000, LIS, 11335000, CMN, NHG, HRO, TRP, BKS, INB, MRZ, MRZ, 11447650, VER"
+      },
+      {
+       "name": "gate_rule",
+       "sources": [
+        "ref:cdec",
+        "regions/sf-bay-delta/dsm2.toml"
+       ],
+       "note": "the Delta Cross Channel's gates, from the flow measured through them",
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "live_gate",
+       "value": [
+        {
+         "path": "/HIST+GATE/RSAC128/POS//IR-YEAR/",
+         "source": "cdec",
+         "site": "DLC",
+         "duration": "H",
+         "parameter": "discharge",
+         "open_above": 30.0,
+         "max_gap_h": 8,
+         "open": 2.0,
+         "closed": 0.0
+        }
+       ]
+      },
+      {
+       "name": "fixed_gates",
+       "sources": [
+        "regions/sf-bay-delta/dsm2.toml"
+       ],
+       "note": "Clifton Court Forebay's gates, held open",
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "fixed",
+       "value": [
+        {
+         "path": "/HIST+GATE/CHWST000/NDUPLICATE//IR-MONTH/",
+         "value": 5.0
+        },
+        {
+         "path": "/HIST+GATE/CHWST000/WEIRELEVATION//IR-MONTH/",
+         "value": 7.02
+        }
+       ]
+      },
+      {
+       "name": "island_water_use",
+       "sources": [
+        "ref:usbr_cvo",
+        "ref:dwr2026dsm2input"
+       ],
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "depletion",
+       "value": {
+        "file": "DICUFILE",
+        "use": [
+         "DIV-FLOW",
+         "SEEP-FLOW"
+        ],
+        "returns": [
+         "DRAIN-FLOW"
+        ],
+        "source": "usbr-cvo",
+        "site": "DOUT",
+        "parameter": "ndcu",
+        "wetter": false
+       }
+      },
+      {
+       "name": "exports",
+       "sources": [
+        "regions/sf-bay-delta/dsm2.toml"
+       ],
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "exports",
+       "summary": "6 entries: swp, cvp, ccc, cccoldr, ccw, north_bay"
+      },
+      {
+       "name": "water_sources",
+       "sources": [
+        "regions/sf-bay-delta/dsm2.toml"
+       ],
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "fingerprint",
+       "value": {
+        "sac": [
+         "sac",
+         "yolo",
+         "yolo_toe"
+        ],
+        "sjr": [
+         "vernalis"
+        ],
+        "east": [
+         "calaveras",
+         "cosumnes",
+         "moke"
+        ],
+        "sea": [
+         "mtz"
+        ],
+        "ag": [
+         "dicu_drain_.*",
+         "bc_150",
+         "bc_151"
+        ]
+       }
+      },
+      {
+       "name": "weather",
+       "sources": [
+        "ref:ghcnh",
+        "ref:nws_api",
+        "ref:ndbc"
+       ],
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "temperature.stations",
+       "summary": "4 entries: Sacramento Executive Airport, Stockton Metropolitan Airport, Travis Air Force Base, Rush Ranch (SF Bay NERR)"
+      },
+      {
+       "name": "heat_constants",
+       "sources": [
+        "ref:brown1987qual2e"
+       ],
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "temperature.scalars",
+       "value": {
+        "lat": 38.05,
+        "long": 121.6,
+        "long_std_merid": 120.0,
+        "elev": 5.0,
+        "dust_attcoeff": 0.06,
+        "evapcoeff_a": 0.00068,
+        "evapcoeff_b": 0.00027
+       }
+      },
+      {
+       "name": "inflow_temperature",
+       "sources": [
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "temperature.water",
+       "summary": "6 entries: sac, yolo, sjr, sea, east, calaveras"
+      },
+      {
+       "name": "sediment",
+       "sources": [
+        "ref:achete2015",
+        "ref:schoellhamer2017"
+       ],
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "sediment.scalars",
+       "value": {
+        "ero_coef": 0.0001,
+        "sed_settling": 0.00025,
+        "sed_tau_erosion": 0.13,
+        "sed_deposit_always": true,
+        "sed_bed_initial": 0.0
+       }
+      },
+      {
+       "name": "sediment_inflows",
+       "sources": [
+        "ref:wright2005",
+        "ref:dwr2019ar"
+       ],
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "sediment.inflows",
+       "value": {
+        "sac": [
+         "sac",
+         "yolo",
+         "yolo_toe"
+        ],
+        "sjr": [
+         "vernalis"
+        ],
+        "sea": [
+         "mtz"
+        ],
+        "drainage": [
+         "dicu_drain_.*",
+         "bc_150",
+         "bc_151"
+        ],
+        "none": [
+         "*"
+        ]
+       }
+      },
+      {
+       "name": "turbidity_to_ssc",
+       "sources": [
+        "ref:achete2015"
+       ],
+       "file": "regions/sf-bay-delta/dsm2.toml",
+       "at": "sediment.water",
+       "summary": "3 entries: sac, sjr, sea"
+      }
+     ],
+     "ports": [
+      {
+       "id": "mtz",
+       "joins": "boundary:tide:cdec-MRZ",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "conductance",
+        "temperature",
+        "ssc"
+       ],
+       "note": "DSM2's boundary at Martinez. Past now, NOAA's tide predictions for Martinez-Amorco Pier (9415102), fitted to the gauge.",
+       "supplied": {
+        "ssc": [
+         "boundary:tide:usgs-11455780"
+        ]
+       }
+      },
+      {
+       "id": "330",
+       "kind": "node",
+       "joins": "river:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "temperature",
+        "ssc",
+        "parcels"
+       ],
+       "note": "DSM2's inflow sac. Its flow, salinity, temperature and sediment are the Freeport gauges' (dsm2.toml); the river hands on its parcels.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-11447650"
+        ],
+        "conductance": [
+         "boundary:inflow:usgs-11447650"
+        ],
+        "temperature": [
+         "boundary:inflow:cdec-FPT"
+        ],
+        "ssc": [
+         "boundary:inflow:usgs-11447650"
+        ]
+       },
+       "other": {
+        "block": "river",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "17",
+       "kind": "node",
+       "joins": "san_joaquin:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "temperature",
+        "ssc",
+        "parcels"
+       ],
+       "note": "DSM2's inflow vernalis.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-11303500"
+        ],
+        "conductance": [
+         "boundary:inflow:cdec-VER"
+        ],
+        "temperature": [
+         "boundary:inflow:cdec-VER"
+        ],
+        "ssc": [
+         "boundary:inflow:cdec-MSD"
+        ]
+       },
+       "other": {
+        "block": "san_joaquin",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "710",
+       "kind": "node",
+       "joins": "yolo:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "temperature",
+        "ssc",
+        "parcels"
+       ],
+       "note": "DSM2's inflow yolo_toe, the toe drain at Lisbon.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:cdec-LIS"
+        ],
+        "conductance": [
+         "ref:dwr2026dsm2input"
+        ],
+        "temperature": [
+         "boundary:inflow:cdec-LIS"
+        ],
+        "ssc": [
+         "boundary:inflow:usgs-11447650"
+        ]
+       },
+       "other": {
+        "block": "yolo",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "446",
+       "kind": "node",
+       "joins": "cosumnes:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "temperature",
+        "parcels"
+       ],
+       "note": "DSM2's inflow cosumnes. No sediment comes in here (dsm2.toml [sediment.inflows]).",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-11335000"
+        ],
+        "conductance": [
+         "ref:dwr2026dsm2input"
+        ],
+        "temperature": [
+         "boundary:inflow:cdec-MOK"
+        ]
+       },
+       "other": {
+        "block": "cosumnes",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "447",
+       "kind": "node",
+       "joins": "mokelumne:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "temperature",
+        "parcels"
+       ],
+       "note": "DSM2's inflow moke: Camanche's release, a rough stand-in for the flow reaching the Delta (dsm2.toml). No sediment comes in here.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:cdec-CMN"
+        ],
+        "conductance": [
+         "ref:dwr2026dsm2input"
+        ],
+        "temperature": [
+         "boundary:inflow:cdec-MOK"
+        ]
+       },
+       "other": {
+        "block": "mokelumne",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "21",
+       "kind": "node",
+       "joins": "calaveras:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "temperature",
+        "parcels"
+       ],
+       "note": "DSM2's inflow calaveras: New Hogan's release. No sediment comes in here.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:cdec-NHG"
+        ],
+        "conductance": [
+         "ref:dwr2026dsm2input"
+        ],
+        "temperature": [
+         "boundary:inflow:cdec-RRI"
+        ]
+       },
+       "other": {
+        "block": "calaveras",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "316",
+       "kind": "node",
+       "joins": "boundary:inflow:usgs-11453000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "temperature",
+        "ssc"
+       ],
+       "note": "DSM2's inflow yolo, at Liberty Island: the Yolo Bypass's flow at Woodland.",
+       "supplied": {
+        "conductance": [
+         "ref:dwr2026dsm2input"
+        ],
+        "temperature": [
+         "boundary:inflow:cdec-LIS"
+        ],
+        "ssc": [
+         "boundary:inflow:usgs-11447650"
+        ]
+       }
+      },
+      {
+       "id": "swp",
+       "kind": "export",
+       "joins": "canals:intake:swp",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "salinity",
+        "temperature",
+        "ssc",
+        "source_share",
+        "parcels"
+       ],
+       "other": {
+        "block": "canals",
+        "port": "swp"
+       }
+      },
+      {
+       "id": "cvp",
+       "kind": "export",
+       "joins": "canals:intake:cvp",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "salinity",
+        "temperature",
+        "ssc",
+        "source_share",
+        "parcels"
+       ],
+       "other": {
+        "block": "canals",
+        "port": "cvp"
+       }
+      },
+      {
+       "id": "ccc",
+       "kind": "export",
+       "joins": "canals:intake:ccc",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "salinity",
+        "temperature",
+        "ssc",
+        "source_share",
+        "parcels"
+       ],
+       "other": {
+        "block": "canals",
+        "port": "ccc"
+       }
+      },
+      {
+       "id": "north_bay",
+       "kind": "export",
+       "joins": "canals:intake:north_bay",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "conductance",
+        "salinity",
+        "temperature",
+        "ssc",
+        "source_share",
+        "parcels"
+       ],
+       "other": {
+        "block": "canals",
+        "port": "north_bay"
+       }
+      },
+      {
+       "id": "cccoldr",
+       "kind": "export",
+       "joins": "boundary:outflow:cccoldr",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Contra Costa Water District, Old River: no live feed, so DWR's values for the same day of the reference year.",
+       "supplied": {
+        "discharge": [
+         "ref:dwr2026dsm2input"
+        ]
+       }
+      },
+      {
+       "id": "ccw",
+       "kind": "export",
+       "joins": "boundary:outflow:ccw",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Contra Costa Water District, Victoria Canal: no live feed, so DWR's values for the same day of the reference year.",
+       "supplied": {
+        "discharge": [
+         "ref:dwr2026dsm2input"
+        ]
+       }
+      },
+      {
+       "id": "bay",
+       "kind": "cut",
+       "joins": "bay:edge:delta",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "salinity",
+        "temperature",
+        "parcels"
+       ],
+       "note": "Where DSM2's channels run into the Bay's mesh, east of Chipps Island (bay.toml [mesh]).",
+       "other": {
+        "block": "bay",
+        "port": "delta"
+       }
+      },
+      {
+       "id": "surface",
+       "joins": "boundary:atmosphere",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "air_temperature",
+        "x-fdmr.dew_point",
+        "wind_velocity",
+        "x-fdmr.cloud_cover",
+        "air_pressure"
+       ],
+       "note": "One weather for the whole Delta: the mean of four stations (dsm2.toml [temperature])."
+      }
+     ]
+    },
+    {
+     "id": "feather",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "feather",
+     "name": "Feather River, Thermalito to the Sacramento",
+     "file": "regions/sf-bay-delta/blocks/feather.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "temperature",
+       "name": "surface-heat-budget"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/feather.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=feather].bed_slope",
+       "value": 0.000266
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:cdec",
+        "ref:usgs_waterdata",
+        "ref:cnrfc"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=feather]",
+       "summary": "5 entries: Feather R, total release below Thermalito (DWR), Feather R near Gridley (DWR), Yuba R near Marysville, Bear R near Wheatland, Feather R at Boyd's Landing above Star Bend (DWR)"
+      },
+      {
+       "name": "release_rule",
+       "sources": [
+        "ref:usace_fcr",
+        "ref:cnrfc",
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=feather,role=release].release_rule",
+       "value": {
+        "reservoir_source": "cdec",
+        "flood_pool_source": "usace-spk",
+        "reservoir": "ORO",
+        "report": "Oroville",
+        "inflow": {
+         "group": "FeatherYuba",
+         "point": "ORDC1"
+        }
+       }
+      },
+      {
+       "name": "release_temperature",
+       "sources": [
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=feather].release_temperature",
+       "value": {
+        "source": "cdec",
+        "site": "FTA",
+        "duration": "E"
+       }
+      },
+      {
+       "name": "weather",
+       "sources": [
+        "ref:ghcnh",
+        "ref:nws_api"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "river_temperature.weather",
+       "summary": "8 entries: Redding, Red Bluff, Oroville, Marysville, Sacramento, Stockton, Modesto, Merced"
+      },
+      {
+       "name": "temperature_stations",
+       "sources": [
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "stations[reach=feather]",
+       "summary": "3 entries: Feather R below Thermalito Afterbay, Feather R (CDEC FOW), Feather R near Gridley"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=feather].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:cdec-THA",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature"
+       ],
+       "supplied": {
+        "temperature": [
+         "boundary:inflow:cdec-FTA"
+        ]
+       }
+      },
+      {
+       "id": "yuba",
+       "kind": "join",
+       "joins": "yuba:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The flow is the gauged tributary's.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-11421000"
+        ]
+       },
+       "other": {
+        "block": "yuba",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "bear",
+       "kind": "join",
+       "joins": "bear:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The flow is the gauged tributary's.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-11424000"
+        ]
+       },
+       "other": {
+        "block": "bear",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "mouth",
+       "joins": "river:join:feather",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature",
+        "parcels"
+       ],
+       "other": {
+        "block": "river",
+        "port": "feather"
+       }
+      },
+      {
+       "id": "surface",
+       "joins": "boundary:atmosphere",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "air_temperature",
+        "x-fdmr.dew_point",
+        "wind_velocity",
+        "x-fdmr.cloud_cover"
+       ],
+       "note": "Wind speed only, no direction."
+      }
+     ]
+    },
+    {
+     "id": "merced",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "merced",
+     "name": "Merced River, Crocker-Huffman Dam to the San Joaquin",
+     "file": "regions/sf-bay-delta/blocks/merced.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/merced.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=merced].bed_slope",
+       "value": 0.000896
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:cdec",
+        "ref:cnrfc"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=merced]",
+       "summary": "2 entries: Merced R near Snelling (DWR), Merced R near Stevinson (DWR)"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=merced].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:cdec-MSN",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ]
+      },
+      {
+       "id": "mouth",
+       "joins": "san_joaquin:join:merced",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "san_joaquin",
+        "port": "merced"
+       }
+      }
+     ]
+    },
+    {
+     "id": "mokelumne",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "mokelumne",
+     "name": "Mokelumne River, Camanche Dam to the Delta",
+     "file": "regions/sf-bay-delta/blocks/mokelumne.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/mokelumne.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=mokelumne].bed_slope",
+       "value": 0.000504
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=mokelumne]",
+       "value": {
+        "reach": "mokelumne",
+        "site": "CMN",
+        "name": "Camanche Reservoir outflow (EBMUD)",
+        "role": "release",
+        "source": "cdec",
+        "parameter": "reservoir_outflow",
+        "duration": "E",
+        "usgs_site": "11323500"
+       }
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=mokelumne].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:cdec-CMN",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ]
+      },
+      {
+       "id": "mouth",
+       "joins": "delta:node:447",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "delta",
+        "port": "447"
+       }
+      }
+     ]
+    },
+    {
+     "id": "putah",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "putah",
+     "name": "Putah Creek, Putah Diversion Dam to the Yolo Bypass",
+     "file": "regions/sf-bay-delta/blocks/putah.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/putah.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=putah].bed_slope",
+       "value": 0.000834
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=putah]",
+       "summary": "9 entries: reach, site, name, role, source, duration, lon, lat, channel"
+      },
+      {
+       "name": "channel",
+       "sources": [
+        "ref:mcconnell2023"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=putah].channel",
+       "value": {
+        "width_m": 16.7,
+        "slope": 0.00083,
+        "manning_n": 0.035
+       }
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=putah].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:cdec-PTF",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ]
+      },
+      {
+       "id": "mouth",
+       "joins": "yolo:join:putah",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "yolo",
+        "port": "putah"
+       }
+      }
+     ]
+    },
+    {
+     "id": "river",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "river",
+     "name": "Sacramento River, Keswick Dam to Sacramento",
+     "file": "regions/sf-bay-delta/blocks/river.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "temperature",
+       "name": "surface-heat-budget"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/river.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=river].bed_slope",
+       "value": 0.000356
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:usgs_waterdata",
+        "ref:cnrfc"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=river]",
+       "summary": "14 entries: Sacramento R at Keswick, Clear Creek near Igo, Cow Creek near Millville, Cottonwood Creek near Cottonwood, Battle Creek below Coleman Fish Hatchery, Sacramento R above Bend Bridge near Red Bluff, Deer Creek near Vina, Sacramento R at Colusa, Sacramento R below Wilkins Slough near Grimes, Feather R at Oroville, Yuba R near Marysville, Sacramento R at Verona, American R at Fair Oaks, Sacramento R at Freeport"
+      },
+      {
+       "name": "release_rule",
+       "sources": [
+        "ref:usace_fcr",
+        "ref:cnrfc",
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=river,role=release].release_rule",
+       "value": {
+        "reservoir_source": "cdec",
+        "flood_pool_source": "usace-spk",
+        "reservoir": "SHA",
+        "report": "Shasta",
+        "inflow": {
+         "group": "UpperSacramento",
+         "point": "SHDC1"
+        }
+       }
+      },
+      {
+       "name": "release_temperature",
+       "sources": [
+        "ref:cdec"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=river].release_temperature",
+       "value": {
+        "source": "cdec",
+        "site": "KWK",
+        "duration": "H"
+       }
+      },
+      {
+       "name": "weather",
+       "sources": [
+        "ref:ghcnh",
+        "ref:nws_api"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "river_temperature.weather",
+       "summary": "8 entries: Redding, Red Bluff, Oroville, Marysville, Sacramento, Stockton, Modesto, Merced"
+      },
+      {
+       "name": "temperature_stations",
+       "sources": [
+        "ref:cdec",
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "stations[reach=river]",
+       "summary": "8 entries: Sacramento R at Keswick, Sacramento R above Clear Creek, Sacramento R at Balls Ferry Bridge, Sacramento R at Bend Bridge, Sacramento R at Red Bluff Diversion Dam, Sacramento R upstream of Hwy 44, Sacramento R below Wilkins Slough, Sacramento R at Freeport"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=river].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-11370500",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature"
+       ],
+       "supplied": {
+        "temperature": [
+         "boundary:inflow:cdec-KWK"
+        ]
+       }
+      },
+      {
+       "id": "gauge-11372000",
+       "joins": "boundary:inflow:usgs-11372000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Clear Creek near Igo"
+      },
+      {
+       "id": "gauge-11374000",
+       "joins": "boundary:inflow:usgs-11374000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Cow Creek near Millville"
+      },
+      {
+       "id": "gauge-11376000",
+       "joins": "boundary:inflow:usgs-11376000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Cottonwood Creek near Cottonwood"
+      },
+      {
+       "id": "gauge-11376550",
+       "joins": "boundary:inflow:usgs-11376550",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Battle Creek below Coleman Fish Hatchery"
+      },
+      {
+       "id": "gauge-11383500",
+       "joins": "boundary:inflow:usgs-11383500",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Deer Creek near Vina"
+      },
+      {
+       "id": "american",
+       "kind": "join",
+       "joins": "american:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature",
+        "parcels"
+       ],
+       "note": "The flow is the gauged tributary's; the tributary's own flow mixes its temperature in.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-11446500"
+        ]
+       },
+       "other": {
+        "block": "american",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "feather",
+       "kind": "join",
+       "joins": "feather:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature",
+        "parcels"
+       ],
+       "note": "The flow is the gauged tributary's; the tributary's own flow mixes its temperature in.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-11407000",
+         "boundary:inflow:usgs-11421000"
+        ]
+       },
+       "other": {
+        "block": "feather",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "mouth",
+       "joins": "delta:node:330",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "delta",
+        "port": "330"
+       }
+      },
+      {
+       "id": "surface",
+       "joins": "boundary:atmosphere",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "air_temperature",
+        "x-fdmr.dew_point",
+        "wind_velocity",
+        "x-fdmr.cloud_cover"
+       ],
+       "note": "Wind speed only, no direction."
+      }
+     ]
+    },
+    {
+     "id": "san_joaquin",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "san_joaquin",
+     "name": "San Joaquin River, above the Merced to Vernalis",
+     "file": "regions/sf-bay-delta/blocks/san_joaquin.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "temperature",
+       "name": "surface-heat-budget"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/san_joaquin.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=san_joaquin].bed_slope",
+       "value": 0.000149
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:usgs_waterdata",
+        "ref:cnrfc"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=san_joaquin]",
+       "summary": "7 entries: San Joaquin R above Merced R near Newman, Merced R near Stevinson, San Joaquin R near Newman, San Joaquin R near Crows Landing, Tuolumne R at Modesto, Stanislaus R at Ripon, San Joaquin R near Vernalis"
+      },
+      {
+       "name": "release_temperature",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=san_joaquin].release_temperature",
+       "value": {
+        "source": "usgs",
+        "site": "11273400"
+       }
+      },
+      {
+       "name": "weather",
+       "sources": [
+        "ref:ghcnh",
+        "ref:nws_api"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "river_temperature.weather",
+       "summary": "8 entries: Redding, Red Bluff, Oroville, Marysville, Sacramento, Stockton, Modesto, Merced"
+      },
+      {
+       "name": "temperature_stations",
+       "sources": [
+        "ref:cdec",
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "stations[reach=san_joaquin]",
+       "summary": "5 entries: San Joaquin R above Merced R, San Joaquin R near Crows Landing, San Joaquin R at Patterson, San Joaquin R at Maze Rd, San Joaquin R at Vernalis (USBR)"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=san_joaquin].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-11273400",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature"
+       ]
+      },
+      {
+       "id": "tuolumne",
+       "kind": "join",
+       "joins": "tuolumne:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature",
+        "parcels"
+       ],
+       "note": "The flow is the gauged tributary's; the tributary's own flow mixes its temperature in.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-11290000"
+        ]
+       },
+       "other": {
+        "block": "tuolumne",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "stanislaus",
+       "kind": "join",
+       "joins": "stanislaus:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature",
+        "parcels"
+       ],
+       "note": "The flow is the gauged tributary's; the tributary's own flow mixes its temperature in.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-11303000"
+        ]
+       },
+       "other": {
+        "block": "stanislaus",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "merced",
+       "kind": "join",
+       "joins": "merced:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The flow is the gauged tributary's.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-11272500"
+        ]
+       },
+       "other": {
+        "block": "merced",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "mouth",
+       "joins": "delta:node:17",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "delta",
+        "port": "17"
+       }
+      },
+      {
+       "id": "surface",
+       "joins": "boundary:atmosphere",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "air_temperature",
+        "x-fdmr.dew_point",
+        "wind_velocity",
+        "x-fdmr.cloud_cover"
+       ],
+       "note": "Wind speed only, no direction."
+      }
+     ]
+    },
+    {
+     "id": "stanislaus",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "stanislaus",
+     "name": "Stanislaus River, Goodwin Dam to the San Joaquin",
+     "file": "regions/sf-bay-delta/blocks/stanislaus.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "temperature",
+       "name": "surface-heat-budget"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/stanislaus.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=stanislaus].bed_slope",
+       "value": 0.000799
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:cdec",
+        "ref:usgs_waterdata",
+        "ref:cnrfc"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=stanislaus]",
+       "summary": "2 entries: Stanislaus R at Orange Blossom Bridge (DWR), Stanislaus R at Ripon"
+      },
+      {
+       "name": "release_temperature",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=stanislaus].release_temperature",
+       "value": {
+        "source": "usgs",
+        "site": "11302000"
+       }
+      },
+      {
+       "name": "weather",
+       "sources": [
+        "ref:ghcnh",
+        "ref:nws_api"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "river_temperature.weather",
+       "summary": "8 entries: Redding, Red Bluff, Oroville, Marysville, Sacramento, Stockton, Modesto, Merced"
+      },
+      {
+       "name": "temperature_stations",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "stations[reach=stanislaus]",
+       "summary": "3 entries: Stanislaus R below Goodwin Dam, Stanislaus R at Oakdale, Stanislaus R at Ripon"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=stanislaus].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:cdec-OBB",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature"
+       ],
+       "supplied": {
+        "temperature": [
+         "boundary:inflow:usgs-11302000"
+        ]
+       }
+      },
+      {
+       "id": "mouth",
+       "joins": "san_joaquin:join:stanislaus",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature",
+        "parcels"
+       ],
+       "other": {
+        "block": "san_joaquin",
+        "port": "stanislaus"
+       }
+      },
+      {
+       "id": "surface",
+       "joins": "boundary:atmosphere",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "air_temperature",
+        "x-fdmr.dew_point",
+        "wind_velocity",
+        "x-fdmr.cloud_cover"
+       ],
+       "note": "Wind speed only, no direction."
+      }
+     ]
+    },
+    {
+     "id": "tuolumne",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "tuolumne",
+     "name": "Tuolumne River, La Grange Dam to the San Joaquin",
+     "file": "regions/sf-bay-delta/blocks/tuolumne.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "temperature",
+       "name": "surface-heat-budget"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/tuolumne.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=tuolumne].bed_slope",
+       "value": 0.00086
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:usgs_waterdata",
+        "ref:cnrfc"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=tuolumne]",
+       "summary": "2 entries: Tuolumne R below La Grange Dam, Tuolumne R at Modesto"
+      },
+      {
+       "name": "release_temperature",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=tuolumne].release_temperature",
+       "value": {
+        "source": "usgs",
+        "site": "11289650"
+       }
+      },
+      {
+       "name": "weather",
+       "sources": [
+        "ref:ghcnh",
+        "ref:nws_api"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "river_temperature.weather",
+       "summary": "8 entries: Redding, Red Bluff, Oroville, Marysville, Sacramento, Stockton, Modesto, Merced"
+      },
+      {
+       "name": "temperature_stations",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "stations[reach=tuolumne]",
+       "summary": "2 entries: Tuolumne R below La Grange Dam, Tuolumne R at Modesto"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=tuolumne].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-11289650",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature"
+       ]
+      },
+      {
+       "id": "mouth",
+       "joins": "san_joaquin:join:tuolumne",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "temperature",
+        "parcels"
+       ],
+       "other": {
+        "block": "san_joaquin",
+        "port": "tuolumne"
+       }
+      },
+      {
+       "id": "surface",
+       "joins": "boundary:atmosphere",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "air_temperature",
+        "x-fdmr.dew_point",
+        "wind_velocity",
+        "x-fdmr.cloud_cover"
+       ],
+       "note": "Wind speed only, no direction."
+      }
+     ]
+    },
+    {
+     "id": "yolo",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "yolo",
+     "name": "Yolo Bypass, Woodland to Lisbon",
+     "file": "regions/sf-bay-delta/blocks/yolo.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nhd"
+       ],
+       "file": "regions/sf-bay-delta/yolo.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:usgs3dep"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=yolo].bed_slope",
+       "value": 0.00011
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=yolo]",
+       "value": {
+        "reach": "yolo",
+        "site": "11453000",
+        "name": "Yolo Bypass near Woodland",
+        "role": "release",
+        "lon": -121.6440924,
+        "lat": 38.6776572
+       }
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=yolo].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-11453000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ]
+      },
+      {
+       "id": "putah",
+       "kind": "join",
+       "joins": "putah:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "putah",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "cache",
+       "kind": "join",
+       "joins": "cache:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "cache",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "mouth",
+       "joins": "delta:node:710",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "delta",
+        "port": "710"
+       }
+      }
+     ]
+    },
+    {
+     "id": "yuba",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "yuba",
+     "name": "Yuba River, Englebright Dam to the Feather",
+     "file": "regions/sf-bay-delta/blocks/yuba.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/sf-bay-delta/yuba.json"
+      },
+      {
+       "name": "bed_slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "unit": "1",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=yuba].bed_slope",
+       "value": 0.00197
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:cdec",
+        "ref:usgs_waterdata",
+        "ref:cnrfc"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=yuba]",
+       "summary": "2 entries: Yuba R below Englebright Dam (Yuba Water Agency), Yuba R near Marysville"
+      },
+      {
+       "name": "release_rule",
+       "sources": [
+        "ref:cnrfc"
+       ],
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "gauges[reach=yuba,role=release].release_rule",
+       "value": {
+        "release_forecast": {
+         "group": "FeatherYuba",
+         "point": "NBBC1R"
+        }
+       }
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/sf-bay-delta/region.toml",
+       "at": "reaches[id=yuba].certainty",
+       "value": {
+        "solid_days": 5,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:cdec-YRE",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ]
+      },
+      {
+       "id": "mouth",
+       "joins": "feather:join:yuba",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "other": {
+        "block": "feather",
+        "port": "yuba"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "laws": {
+  "advection-random-walk": {
+   "kind": "all",
+   "what": "Parcels carried by the local velocity plus a random step for dispersion",
+   "source": "Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term (Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)",
+   "refs": [
+    "fischer1979",
+    "dimou1993",
+    "visser1997"
+   ]
+  },
+  "cross-channel-shear": {
+   "kind": "river-routing",
+   "what": "Parcels spread by the mechanism behind the dispersion coefficient: each has a place across the channel, moves downstream at the speed there (a parabolic profile, U (1 + c (1/3 - eta^2)), c set so that Taylor's long-time K is Fischer's), and wanders across at Elder's lateral mixing 0.23 d u*, reflected at the banks; far from a release it spreads at Fischer's K, near it as lopsided as the shear makes it",
+   "source": "Fischer 1966, Longitudinal Dispersion in Laboratory and Natural Streams, sections II-F and III-F, eqs. 23, 40 and 57 (ref:fischer1966); Taylor's integral for the profile (FDMR, crates/fdmr-math dispersion.rs)",
+   "refs": [
+    "fischer1966"
+   ]
+  },
+  "dsm2-hydro": {
+   "kind": "1d-tidal-network",
+   "what": "One-dimensional unsteady flow in a channel network (St Venant equations, four-point implicit scheme)",
+   "source": "California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs",
+   "refs": [
+    "dsm2"
+   ],
+   "external": "California DWR's DSM2 HYDRO"
+  },
+  "dsm2-qual-ec": {
+   "kind": "1d-tidal-network",
+   "what": "Advection-dispersion of conductance (EC) along the channels and through junctions and reservoirs",
+   "source": "California DWR, DSM2 QUAL (ref:dsm2)",
+   "refs": [
+    "dsm2"
+   ],
+   "external": "California DWR's DSM2 QUAL"
+  },
+  "dsm2-qual-heat": {
+   "kind": "1d-tidal-network",
+   "what": "QUAL's surface heat budget for every channel under the region's weather",
+   "source": "California DWR, DSM2 QUAL (heat; ref:dsm2)",
+   "refs": [
+    "dsm2"
+   ],
+   "external": "California DWR's DSM2 QUAL"
+  },
+  "export-carried": {
+   "kind": "canal-network",
+   "what": "The network's own export at the intake, the same all along the canal",
+   "source": "Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)",
+   "refs": [
+    "chow1959"
+   ]
+  },
+  "first-order": {
+   "kind": "all",
+   "what": "First-order decay by half-life",
+   "source": "First-order reaction kinetics (Chapra 1997, ref:chapra1997)",
+   "refs": [
+    "chapra1997"
+   ]
+  },
+  "gauge-blend-lag-route": {
+   "kind": "river-routing",
+   "what": "Flow between two gauges as a blend of their records, each shifted by the flood wave's travel time; beyond the last gauge, variable-parameter lag-and-route (a delay set by flow, then a linear reservoir)",
+   "source": "Lag-and-route as in standard hydrological routing texts (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988)",
+   "refs": [
+    "chow1988"
+   ]
+  },
+  "groyne-field-storage": {
+   "kind": "river-routing",
+   "what": "Where the region gives a reach groyne fields: parcels are held in the water between the groynes, into it at a fixed exchange rate and out at that rate over the dead-zone ratio beta, so a cloud lags the water by beta; beta and the velocity head follow the discharge at the place's gauge, and the exchange is switched off below a velocity head of 0.01 m, fully on above 0.02 m. Does nothing elsewhere",
+   "source": "van Mazijk 1996, section 4.4, Figs 4.4.10-4.4.15, p. 217 (ref:vanmazijk1996); the exchange rate 1e-5/s empirical, FDMR (fitted on one measured cloud, judged on another branch's: tools/validation/rhine_dye)",
+   "refs": [
+    "vanmazijk1996"
+   ]
+  },
+  "gtm-cohesive-settled-bed": {
+   "kind": "1d-tidal-network",
+   "what": "Suspended mud carried on HYDRO's flows by DSM2's General Transport Model; deposition ws*c, erosion M(tau_b/tau_ce - 1) (Partheniades) from a bed that holds only what has settled on it; bed shear from Manning's n; inflow SSC from gauges, turbidity through published Delta relations",
+   "source": "Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 (ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
+   "refs": [
+    "achete2015",
+    "partheniades1965",
+    "dsm2"
+   ],
+   "external": "California DWR's DSM2 GTM, with FDMR's sediment patch"
+  },
+  "held-or-rule": {
+   "kind": "river-routing",
+   "what": "A dam's release ahead: the River Forecast Center's forecast where given; else following its release forecast upstream; else the flood-control rule (storage against the Corps' top of conservation); else held",
+   "source": "US Army Corps of Engineers daily Flood Control Requirements (ref:usace_fcr); NOAA CNRFC (ref:cnrfc)",
+   "refs": [
+    "usace_fcr",
+    "cnrfc"
+   ]
+  },
+  "intake-lagged": {
+   "kind": "canal-network",
+   "what": "The intake's water quality carried down at the water's travel time, otherwise unchanged",
+   "source": "Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)",
+   "refs": [
+    "chapra1997"
+   ]
+  },
+  "live-ndcu-follow": {
+   "kind": "1d-tidal-network",
+   "what": "DWR's per-node island water use for the same days of a reference year, each day's net (diversion and seepage less drainage) moved to the live Delta net channel depletion by adding to the uses in proportion to each node's; a day using less than DWR's is kept as DWR's",
+   "source": "DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily net channel depletion (ref:usbr_cvo)",
+   "refs": [
+    "dwr2026dsm2input",
+    "usbr_cvo"
+   ]
+  },
+  "measured-release-waves": {
+   "kind": "river-routing",
+   "what": "Wave scale and water factor per segment, from release changes measured arriving at the next gauge, refitted nightly",
+   "source": "Empirical, FDMR: refitted nightly to the release changes measured arriving downstream, and judged on the days after each fit, which it never saw (fdmr_runner.ledger); the travel-time law as lag-and-route (ref:chow1988)",
+   "refs": [
+    "chow1988"
+   ]
+  },
+  "network-outflow-match": {
+   "kind": "2d-field",
+   "what": "The mesh's net flow across its join made to carry the network's",
+   "source": "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential (zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
+   "refs": [
+    "chow1959",
+    "sherman1978"
+   ]
+  },
+  "noaa-fvcom-forecast": {
+   "kind": "2d-field",
+   "what": "NOAA's operational FVCOM forecast for the bay, depth-averaged and coarsened",
+   "source": "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)",
+   "refs": [
+    "noaa_ofs",
+    "chen2003fvcom"
+   ],
+   "external": "NOAA's SFBOFS (FVCOM)"
+  },
+  "partition-settle-scour": {
+   "kind": "1d-tidal-network",
+   "what": "A release that sticks to sediment splits at release by its partition coefficient, Kd c / (1 + Kd c) bound (c the local suspended sediment); bound parcels settle at the mud's ws / depth and are scoured back up at the sediment run's erosion over its settled mass; no exchange after release",
+   "source": "Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run (ref:achete2015, runner/dsm2/gtm-sediment.patch)",
+   "refs": [
+    "chapra1997",
+    "achete2015"
+   ]
+  },
+  "power-law-hydraulic-geometry": {
+   "kind": "river-routing",
+   "what": "Cross-section area and top width as power laws of flow, fitted to each gauge's recent USGS channel measurements; a hinged power law (two regimes joined at a break flow) where the measurements show one by more than 10 in BIC",
+   "source": "Leopold and Maddock 1953, USGS Professional Paper 252 (hydraulic geometry; ref:leopold1953); the hinge's evidence threshold Kass and Raftery 1995 (ref:kassraftery1995), adopted on held-out measurements (empirical, FDMR: tools/validation/channel_hinge)",
+   "refs": [
+    "leopold1953",
+    "kassraftery1995"
+   ]
+  },
+  "pss-78": {
+   "kind": "all",
+   "what": "Practical salinity from specific conductance",
+   "source": "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
+   "refs": [
+    "unesco1981"
+   ]
+  },
+  "qual-fingerprint": {
+   "kind": "1d-tidal-network",
+   "what": "Each inflow group a conservative tracer: its share of the water everywhere",
+   "source": "DWR's fingerprinting method, with DSM2 QUAL (ref:dsm2)",
+   "refs": [
+    "dsm2"
+   ]
+  },
+  "station-misfit-spread": {
+   "kind": "2d-field",
+   "what": "Each station's daily misfit spread along the water by inverse distance squared; left-out checks",
+   "source": "Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m softening empirical, FDMR: judged every cycle on stations left out of the spread (fdmr_runner.bay)",
+   "refs": [
+    "shepard1968"
+   ]
+  },
+  "surface-heat-budget": {
+   "kind": "river-routing",
+   "what": "The release's measured temperature carried down at the water's speed, with the surface heat budget (sunlight, sky and water long-wave, evaporation, conduction) under each element's nearest airport's weather, corrected toward temperature stations",
+   "source": "Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); FAO-56 clear-sky sunlight (ref:allen1998fao56)",
+   "refs": [
+    "chapra1997",
+    "chapra2008qual2k",
+    "allen1998fao56"
+   ]
+  },
+  "tides-plus-outflow-fit": {
+   "kind": "2d-field",
+   "what": "Past NOAA's 48 hours: at each node a least-squares fit of tidal constituents plus river outflow",
+   "source": "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; constituent speeds from Schureman 1958 (ref:schureman1958)",
+   "refs": [
+    "pawlowicz2002",
+    "schureman1958"
+   ]
+  },
+  "wide-channel-uniform-flow": {
+   "kind": "river-routing",
+   "what": "Where no field measurements are published: a main channel of sourced width, water-surface slope and roughness, depth from flow by uniform flow (Chezy or Manning, hydraulic radius as depth); width held, so valid below bankfull",
+   "source": "Chow 1959, Open-Channel Hydraulics, chapters 5-6 (ref:chow1959); each region's width, slope and roughness with their own sources",
+   "refs": [
+    "chow1959"
+   ]
+  }
+ },
+ "quantities": {
+  "air_pressure": {
+   "unit": "Pa",
+   "kind": "state",
+   "meaning": "Air pressure at the surface."
+  },
+  "air_temperature": {
+   "unit": "degC",
+   "kind": "state",
+   "meaning": "Air temperature at 2 m."
+  },
+  "conductance": {
+   "unit": "uS/cm",
+   "kind": "state",
+   "meaning": "Specific conductance at 25 degC (EC); kept beside salinity because the Delta's standards are written in it."
+  },
+  "discharge": {
+   "unit": "m3/s",
+   "kind": "flux",
+   "meaning": "Volume flow through the port, per layer; the total is their sum."
+  },
+  "level": {
+   "unit": "m",
+   "kind": "state",
+   "meaning": "Water surface elevation, on the datum the port declares (its datum field)."
+  },
+  "parcels": {
+   "unit": "1",
+   "kind": "flux",
+   "meaning": "Lagrangian parcels handed through the port: each with its place, mass, substance, phase and age (as the compute engine hands them between reaches)."
+  },
+  "salinity": {
+   "unit": "psu",
+   "kind": "state",
+   "meaning": "Practical salinity (PSS-78), written as psu; layer flux-weighted mean."
+  },
+  "source_share": {
+   "unit": "1",
+   "kind": "state",
+   "meaning": "Share (0 to 1) of the water that came from a named source (a river, the sea); the shares sum to 1."
+  },
+  "ssc": {
+   "unit": "mg/L",
+   "kind": "state",
+   "meaning": "Suspended sediment concentration, per sediment class (mud, sand ...); plain ssc is the total."
+  },
+  "temperature": {
+   "unit": "degC",
+   "kind": "state",
+   "meaning": "Water temperature."
+  },
+  "wind_velocity": {
+   "unit": "m/s",
+   "kind": "state",
+   "meaning": "Wind over the water at 10 m."
+  },
+  "x-fdmr.cloud_cover": {
+   "unit": "1",
+   "kind": "state",
+   "meaning": "Fraction of the sky covered by cloud, 0 to 1, for the sky's long-wave radiation and the sunlight's cut."
+  },
+  "x-fdmr.dew_point": {
+   "unit": "degC",
+   "kind": "state",
+   "meaning": "Dew point of the air at 2 m: the humidity the surface heat budgets use (vapour pressure of the air)."
+  }
+ }
+}
