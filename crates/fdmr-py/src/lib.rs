@@ -12,6 +12,9 @@ use std::fs::File;
 use std::io::{BufReader, BufWriter};
 
 use fdmr_format::{Encoding, Field, FieldFile};
+use fdmr_math::saint_venant::{
+    Basin, Channel, Element, Forcing, Link, Network, Opening, Pool, Section, Settings,
+};
 use fdmr_math::{certainty, decay, dispersion, geometry, routing, salinity, signal};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -236,6 +239,159 @@ fn practical_salinity(specific_conductance: Vec<f64>) -> Vec<f64> {
         .collect()
 }
 
+/// A cross-section: levels, top widths and wetted perimeters (m).
+type SectionSpec = (Vec<f64>, Vec<f64>, Vec<f64>);
+/// A channel: up node, down node, length (m), Manning's n, its sections.
+type ChannelSpec = (usize, usize, f64, f64, Vec<SectionSpec>);
+/// An opening: node, `coef_in`, `coef_out` (m²), and its prescribed parameter (-1 for the orifice law).
+type OpeningSpec = (usize, f64, f64, i64);
+/// A pool: its basin (levels, areas), its openings, and the parameter giving
+/// a flow straight into it (-1 for none).
+type PoolSpec = ((Vec<f64>, Vec<f64>), Vec<OpeningSpec>, i64);
+/// The start: node levels, each channel's point levels and flows, each element's unknowns.
+type Initial = (Vec<f64>, Vec<(Vec<f64>, Vec<f64>)>, Vec<Vec<f64>>);
+/// A node and its series, one value per step.
+type NodeSeries = Vec<(usize, Vec<f64>)>;
+/// Every `every` steps: node levels, each channel's end flows (up, down), the elements' unknowns.
+type RunOutput = (Vec<Vec<f64>>, Vec<Vec<f64>>, Vec<Vec<f64>>);
+
+/// Run a channel network (`fdmr_math::saint_venant`) for `steps` steps of `dt`
+/// s. Elements are the pools, then one link per `links` entry (from node, to
+/// node; its flow is its parameter 0). `stage` sets nodes' levels, `inflow`
+/// brings flow to nodes (several entries for one node add), `params` gives
+/// (element, parameter, series). All series hold a value per step.
+#[pyfunction]
+#[allow(
+    clippy::too_many_arguments,
+    clippy::type_complexity,
+    clippy::too_many_lines
+)]
+fn saint_venant_run(
+    nodes: usize,
+    channels: Vec<ChannelSpec>,
+    pools: Vec<PoolSpec>,
+    links: Vec<(usize, usize)>,
+    initial: Initial,
+    dt: f64,
+    steps: usize,
+    every: usize,
+    theta: f64,
+    tolerance: f64,
+    stage: NodeSeries,
+    inflow: NodeSeries,
+    params: Vec<(usize, usize, Vec<f64>)>,
+) -> PyResult<RunOutput> {
+    let err = PyValueError::new_err;
+    let mut chans = Vec::with_capacity(channels.len());
+    for (i, (up, down, length, manning, secs)) in channels.into_iter().enumerate() {
+        let sections = secs
+            .into_iter()
+            .map(|(z, w, p)| Section::new(z, w, p))
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|e| err(format!("channel {i}: {e}")))?;
+        chans.push(Channel {
+            up,
+            down,
+            length,
+            manning,
+            sections,
+        });
+    }
+    let mut elements: Vec<Box<dyn Element>> = Vec::new();
+    for (i, ((z, a), ops, inflow)) in pools.into_iter().enumerate() {
+        let basin = Basin::new(z, a).map_err(|e| err(format!("pool {i}: {e}")))?;
+        let openings = ops
+            .into_iter()
+            .map(|(node, cin, cout, p)| match usize::try_from(p) {
+                Ok(k) => Opening::prescribed(node, k),
+                Err(_) => Opening::orifice(node, cin, cout),
+            })
+            .collect();
+        elements.push(Box::new(Pool {
+            basin,
+            openings,
+            inflow: usize::try_from(inflow).ok(),
+        }));
+    }
+    for (from, to) in links {
+        elements.push(Box::new(Link { from, to, param: 0 }));
+    }
+    let n_el = elements.len();
+    let net = Network::new(nodes, chans, elements).map_err(|e| err(e.to_string()))?;
+    let mut s = net.at_rest(0.0);
+    let (node_z, chan, el) = initial;
+    if node_z.len() != nodes || chan.len() != s.z.len() || el.len() != n_el {
+        return Err(err(
+            "the initial state does not match the network".to_string()
+        ));
+    }
+    s.node_z = node_z;
+    for (c, (z, q)) in chan.into_iter().enumerate() {
+        if z.len() != s.z[c].len() || q.len() != s.q[c].len() {
+            return Err(err(format!(
+                "channel {c}: initial levels and flows need one per point"
+            )));
+        }
+        s.z[c] = z;
+        s.q[c] = q;
+    }
+    for (e, u) in el.into_iter().enumerate() {
+        if u.len() != s.elements[e].len() {
+            return Err(err(format!(
+                "element {e}: initial unknowns of the wrong length"
+            )));
+        }
+        s.elements[e] = u;
+    }
+    let short = |v: &Vec<f64>| v.len() < steps;
+    if stage
+        .iter()
+        .chain(&inflow)
+        .any(|(n, v)| *n >= nodes || short(v))
+        || params.iter().any(|(e, _, v)| *e >= n_el || short(v))
+    {
+        return Err(err(
+            "a series names a node or element that is not there, or is shorter than the run"
+                .to_string(),
+        ));
+    }
+    let mut f = Forcing::none(nodes);
+    f.params = vec![Vec::new(); n_el];
+    for (e, k, _) in &params {
+        if f.params[*e].len() <= *k {
+            f.params[*e].resize(k + 1, 0.0);
+        }
+    }
+    let set = Settings {
+        theta,
+        tolerance,
+        max_iterations: 40,
+    };
+    let every = every.max(1);
+    let (mut out_z, mut out_q, mut out_e) = (Vec::new(), Vec::new(), Vec::new());
+    for i in 0..steps {
+        f.stage.iter_mut().for_each(|x| *x = None);
+        for (n, v) in &stage {
+            f.stage[*n] = Some(v[i]);
+        }
+        f.inflow.iter_mut().for_each(|x| *x = 0.0);
+        for (n, v) in &inflow {
+            f.inflow[*n] += v[i];
+        }
+        for (e, k, v) in &params {
+            f.params[*e][*k] = v[i];
+        }
+        net.step(&mut s, dt, &f, &set)
+            .map_err(|e| err(format!("step {i}: {e}")))?;
+        if (i + 1) % every == 0 {
+            out_z.push(s.node_z.clone());
+            out_q.push(s.q.iter().flat_map(|q| [q[0], q[q.len() - 1]]).collect());
+            out_e.push(s.elements.iter().flatten().copied().collect());
+        }
+    }
+    Ok((out_z, out_q, out_e))
+}
+
 #[pymodule]
 fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(shear_velocity, m)?)?;
@@ -258,5 +414,6 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(practical_salinity, m)?)?;
     m.add_function(wrap_pyfunction!(write_field_file, m)?)?;
     m.add_function(wrap_pyfunction!(read_field_file, m)?)?;
+    m.add_function(wrap_pyfunction!(saint_venant_run, m)?)?;
     Ok(())
 }

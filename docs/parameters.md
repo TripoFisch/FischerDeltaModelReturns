@@ -409,6 +409,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/fields.py:41](../python/fdmr_plugins/dsm2/fields.py#L41) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/dsm2/fields.py:43](../python/fdmr_plugins/dsm2/fields.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/grid.py:17](../python/fdmr_plugins/dsm2/grid.py#L17) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
+| [python/fdmr_plugins/dsm2/network.py:33](../python/fdmr_plugins/dsm2/network.py#L33) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
+| [python/fdmr_plugins/dsm2/network.py:35](../python/fdmr_plugins/dsm2/network.py#L35) | `ACRE` | `4046.8564224` |  |
+| [python/fdmr_plugins/dsm2/network.py:36](../python/fdmr_plugins/dsm2/network.py#L36) | `MIN_BASIN_AREA` | `1.0` | m2: a basin's table may start at no area; the solver needs some |
 | [python/fdmr_plugins/dsm2/output.py:24](../python/fdmr_plugins/dsm2/output.py#L24) | `TO_CFS` | `1 / 0.3048**3` | cfs per m3/s (an international foot is 0.3048 m, exact) |
 | [python/fdmr_plugins/dsm2/study.py:42](../python/fdmr_plugins/dsm2/study.py#L42) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/temperature.py:38](../python/fdmr_plugins/dsm2/temperature.py#L38) | `MPH` | `3600 / 1609.344` | m/s to mph |
@@ -485,7 +488,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-format/src/lib.rs:12](../crates/fdmr-format/src/lib.rs#L12) | `VERSION_MINOR` | `0` |  |
 | [crates/fdmr-math/src/dispersion.rs:50](../crates/fdmr-math/src/dispersion.rs#L50) | `ELDER_LATERAL` | `0.23` | Elder's lateral mixing coefficient as Fischer adopts it for rivers, ε = 0.23 d u* (Fischer 1966, [fischer1966](references.md#fischer1966), section II-F, eq. 23). |
 | [crates/fdmr-math/src/dispersion.rs:77](../crates/fdmr-math/src/dispersion.rs#L77) | `DEAD_ZONE_EXCHANGE` | `1.0e-5` | [vanmazijk1996](references.md#vanmazijk1996), section 4.4). The rate sets only the cloud's shape (how long its tail is), not its lag. Empirical (FDMR): fitted on one measured cloud and judged on another branch's, held out (`tools/validation/rhine_dye/simulate.py`). |
-| [crates/fdmr-math/src/saint_venant/mod.rs:121](../crates/fdmr-math/src/saint_venant/mod.rs#L121) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
+| [crates/fdmr-math/src/saint_venant/mod.rs:161](../crates/fdmr-math/src/saint_venant/mod.rs#L161) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
 | [crates/fdmr-math/src/saint_venant/tests.rs:10](../crates/fdmr-math/src/saint_venant/tests.rs#L10) | `WIDTH` | `50.0` |  |
 | [crates/fdmr-math/src/saint_venant/tests.rs:12](../crates/fdmr-math/src/saint_venant/tests.rs#L12) | `S0` | `1e-4` |  |
 | [crates/fdmr-math/src/saint_venant/tests.rs:13](../crates/fdmr-math/src/saint_venant/tests.rs#L13) | `LEN` | `10_000.0` |  |

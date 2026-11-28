@@ -70,6 +70,16 @@ pub struct Linear {
     pub d_node: Vec<(usize, usize, f64)>,
 }
 
+/// What an element is given each step: the step's length, the time
+/// weighting, and its own parameters at the step's new time (such as a
+/// gate's flow when it is replayed, or a gate's opening when it is operated).
+#[derive(Debug, Clone, Copy)]
+pub struct Context<'a> {
+    pub dt: f64,
+    pub theta: f64,
+    pub params: &'a [f64],
+}
+
 /// A block joined to the network's nodes (a pool, a gate, a weir, a pump):
 /// its own unknowns, as many equations, and the flows it exchanges with
 /// nodes. The solver adds its equations to the node system as they are.
@@ -89,8 +99,7 @@ pub trait Element: fmt::Debug {
         own: &[f64],
         old: &[f64],
         z: &dyn Fn(usize) -> f64,
-        dt: f64,
-        theta: f64,
+        ctx: &Context,
         out: &mut Linear,
     );
     /// Water it holds, m³.
@@ -100,12 +109,39 @@ pub trait Element: fmt::Debug {
 /// An opening between a node and a pool: flow `C sqrt(2 g |dh|)` driven by
 /// the difference of water levels, with `C` (m²: the opening's area times
 /// its discharge coefficient) taken as `coef_in` for flow into the pool and
-/// `coef_out` for flow out. 0 closes that direction.
+/// `coef_out` for flow out. 0 closes that direction. Or, with `prescribed`,
+/// its flow into the pool is the element's parameter of that index (a gate
+/// whose flow is given, such as one replayed from another model).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Opening {
     pub node: usize,
     pub coef_in: f64,
     pub coef_out: f64,
+    pub prescribed: Option<usize>,
+}
+
+impl Opening {
+    /// An opening passing flow by the orifice law.
+    #[must_use]
+    pub fn orifice(node: usize, coef_in: f64, coef_out: f64) -> Self {
+        Self {
+            node,
+            coef_in,
+            coef_out,
+            prescribed: None,
+        }
+    }
+
+    /// An opening whose flow into the pool is the element's parameter `param`.
+    #[must_use]
+    pub fn prescribed(node: usize, param: usize) -> Self {
+        Self {
+            node,
+            coef_in: 0.0,
+            coef_out: 0.0,
+            prescribed: Some(param),
+        }
+    }
 }
 
 /// A pool: a well-mixed basin joined to nodes through openings. Its
@@ -114,6 +150,10 @@ pub struct Opening {
 pub struct Pool {
     pub basin: Basin,
     pub openings: Vec<Opening>,
+    /// A flow brought straight into the basin from outside (pumped out,
+    /// negative; rain, island drainage): the element's parameter of this
+    /// index, m³/s.
+    pub inflow: Option<usize>,
 }
 
 /// The least flow, m³/s, at which an opening's law is linearised: the law's
@@ -148,17 +188,24 @@ impl Element for Pool {
         own: &[f64],
         old: &[f64],
         z: &dyn Fn(usize) -> f64,
-        dt: f64,
-        theta: f64,
+        ctx: &Context,
         out: &mut Linear,
     ) {
+        let (dt, theta) = (ctx.dt, ctx.theta);
         let zp = own[0];
         let (inflow, inflow_old): (f64, f64) = (own[1..].iter().sum(), old[1..].iter().sum());
-        // Storage: the basin's change in volume is what the openings bring.
+        // Storage: the basin's change in volume is what the openings bring,
+        // and any flow brought straight in (at the step's new time).
+        let outside = self
+            .inflow
+            .and_then(|k| ctx.params.get(k))
+            .copied()
+            .unwrap_or(0.0);
         out.residual.push(
             (self.basin.volume(zp) - self.basin.volume(old[0])) / dt
                 - theta * inflow
-                - (1.0 - theta) * inflow_old,
+                - (1.0 - theta) * inflow_old
+                - outside,
         );
         out.d_own.push((0, 0, self.basin.surface(zp) / dt));
         for k in 0..self.openings.len() {
@@ -167,6 +214,12 @@ impl Element for Pool {
         for (k, o) in self.openings.iter().enumerate() {
             let e = 1 + k;
             let q = own[e];
+            if let Some(p) = o.prescribed {
+                out.residual
+                    .push(q - ctx.params.get(p).copied().unwrap_or(0.0));
+                out.d_own.push((e, e, 1.0));
+                continue;
+            }
             let dh = z(o.node) - zp;
             let into = if q == 0.0 { dh > 0.0 } else { q > 0.0 };
             let c = if into { o.coef_in } else { o.coef_out };
@@ -187,6 +240,51 @@ impl Element for Pool {
 
     fn volume(&self, own: &[f64]) -> f64 {
         self.basin.volume(own[0])
+    }
+}
+
+/// A link carrying a given flow from one node to another: a gate whose flow
+/// is known (replayed from another model, or set by an operator), a pump,
+/// a transfer. Its one unknown is the flow; its parameter `param` gives it.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Link {
+    pub from: usize,
+    pub to: usize,
+    pub param: usize,
+}
+
+impl Element for Link {
+    fn nodes(&self) -> Vec<usize> {
+        vec![self.from, self.to]
+    }
+
+    fn size(&self) -> usize {
+        1
+    }
+
+    fn node_flows(&self) -> Vec<(usize, usize, f64)> {
+        vec![(self.from, 0, 1.0), (self.to, 0, -1.0)]
+    }
+
+    fn at_rest(&self, _level: f64) -> Vec<f64> {
+        vec![0.0]
+    }
+
+    fn linearize(
+        &self,
+        own: &[f64],
+        _old: &[f64],
+        _z: &dyn Fn(usize) -> f64,
+        ctx: &Context,
+        out: &mut Linear,
+    ) {
+        out.residual
+            .push(own[0] - ctx.params.get(self.param).copied().unwrap_or(0.0));
+        out.d_own.push((0, 0, 1.0));
+    }
+
+    fn volume(&self, _own: &[f64]) -> f64 {
+        0.0
     }
 }
 
@@ -257,6 +355,9 @@ impl Default for Settings {
 pub struct Forcing {
     pub stage: Vec<Option<f64>>,
     pub inflow: Vec<f64>,
+    /// Each element's parameters (`Context::params`); an element without
+    /// an entry has none.
+    pub params: Vec<Vec<f64>>,
 }
 
 impl Forcing {
@@ -266,6 +367,7 @@ impl Forcing {
         Self {
             stage: vec![None; nodes],
             inflow: vec![0.0; nodes],
+            params: Vec::new(),
         }
     }
 }
@@ -569,12 +671,16 @@ impl Network {
                 lin.d_own.clear();
                 lin.d_node.clear();
                 let nz = &state.node_z;
+                let ctx = Context {
+                    dt,
+                    theta,
+                    params: forcing.params.get(e).map_or(&[][..], Vec::as_slice),
+                };
                 el.linearize(
                     &state.elements[e],
                     &old.elements[e],
                     &|n| nz[n],
-                    dt,
-                    theta,
+                    &ctx,
                     &mut lin,
                 );
                 let off = self.offset[e];

@@ -171,11 +171,8 @@ fn a_tide_in_a_closed_channel_stands_as_linear_theory_says() {
 fn pool(node: usize, area: f64, coef_in: f64, coef_out: f64) -> Box<dyn Element> {
     Box::new(Pool {
         basin: Basin::uniform(area),
-        openings: vec![Opening {
-            node,
-            coef_in,
-            coef_out,
-        }],
+        openings: vec![Opening::orifice(node, coef_in, coef_out)],
+        inflow: None,
     })
 }
 
@@ -282,4 +279,55 @@ fn an_opening_that_passes_the_flood_more_easily_than_the_ebb_lifts_its_pool() {
         lopsided > even + 0.03,
         "lopsided openings: mean {lopsided} against {even}"
     );
+}
+
+#[test]
+fn a_prescribed_opening_fills_its_pool_by_exactly_what_it_is_given() {
+    // 5 m³/s into a 1e5 m² pool for 1000 s: 5 cm, less the first step's
+    // share from before the flow began (storage weights flow by theta in
+    // time, and the opening starts at no flow): 5 (1000 - 0.4 x 10) / 1e5.
+    let pool = Pool {
+        basin: Basin::uniform(1e5),
+        openings: vec![Opening::prescribed(0, 0)],
+        inflow: None,
+    };
+    let net = Network::new(1, vec![], vec![Box::new(pool)]).unwrap();
+    let mut s = net.at_rest(0.0);
+    let mut f = Forcing::none(1);
+    f.stage[0] = Some(0.0);
+    f.params = vec![vec![5.0]];
+    for _ in 0..100 {
+        net.step(&mut s, 10.0, &f, &Settings::default()).unwrap();
+    }
+    assert!(
+        (s.elements[0][0] - 5.0 * (1000.0 - 0.4 * 10.0) / 1e5).abs() < 1e-9,
+        "{}",
+        s.elements[0][0]
+    );
+}
+
+#[test]
+fn a_link_carries_its_given_flow_between_two_channels() {
+    // A tide-free pair of channels joined by a link carrying 10 m³/s: once
+    // steady, both channels carry it.
+    let channels = vec![sloping(0, 1, 11), sloping(2, 3, 11)];
+    let link: Box<dyn Element> = Box::new(Link {
+        from: 1,
+        to: 2,
+        param: 0,
+    });
+    let net = Network::new(4, channels, vec![link]).unwrap();
+    let mut s = net.at_rest(2.0);
+    let mut f = Forcing::none(4);
+    f.stage[0] = Some(2.0);
+    f.stage[3] = Some(2.0 - S0 * LEN);
+    f.params = vec![vec![10.0]];
+    for _ in 0..2 * 288 {
+        net.step(&mut s, 300.0, &f, &Settings::default()).unwrap();
+    }
+    for (c, qs) in s.q.iter().enumerate() {
+        for q in qs {
+            assert!((q - 10.0).abs() < 1e-3, "channel {c}: {q}");
+        }
+    }
 }

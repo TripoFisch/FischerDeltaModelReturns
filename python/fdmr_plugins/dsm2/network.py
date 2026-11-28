@@ -1,0 +1,264 @@
+"""DWR's Delta as a network for our own solver (fdmr_math::saint_venant, #118).
+
+Read from a finished HYDRO run's tidefile, which holds every input table HYDRO
+read, its virtual cross-sections, and what it applied at every step:
+
+- channels: DWR's lengths and Manning's n, with a section at each of HYDRO's
+  virtual cross-sections, evenly spaced along the channel (the points HYDRO
+  computes at, and between them);
+- pools: DWR's reservoirs, each basin's area against level (RESERVOIR_VOL,
+  acres against feet), joined to nodes through openings with DWR's
+  coefficients (COEF_IN into the pool, COEF_OUT out of it);
+- gates: a gate on a channel end becomes a link between that end, on a node of
+  its own, and the node, carrying the flow HYDRO computed through it; a gate
+  into a reservoir becomes an opening carrying HYDRO's flow. So gates are
+  replayed, not operated: DWR's operating rules are not yet our own (#118);
+- forcing: Martinez's level, every external flow as HYDRO applied it (after
+  its operating rules), each at its node or reservoir;
+- the start: HYDRO's levels and flows at the first step.
+
+Everything is converted to SI at this edge (DSM2 works in feet).
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+from .fields import interval_s, tidefile_start
+
+FT = 0.3048
+CFS = FT**3
+ACRE = 4046.8564224
+MIN_BASIN_AREA = 1.0  # m2: a basin's table may start at no area; the solver needs some
+
+
+def _s(b) -> str:
+    return (b.decode() if isinstance(b, bytes) else str(b)).strip()
+
+
+@dataclass
+class Network:
+    """The network as the binding takes it, with names for its parts."""
+
+    nodes: int
+    channels: list  # (up, down, length m, manning, [(z, width, perim)])
+    pools: list  # ((z, area), [(node, coef_in, coef_out, param or -1)], inflow param or -1)
+    links: list  # (from node, to node)
+    node_ids: list  # external node number, or ("gate", name) for a gate's own node
+    channel_ids: list
+    pool_names: list
+    gate_names: list  # one per link, in order
+
+
+@dataclass
+class Run:
+    """Forcing, start and HYDRO's own answer over a window of steps."""
+
+    t0: int  # UTC time of the start
+    dt: float
+    steps: int
+    theta: float
+    stage: list = field(default_factory=list)  # (node, series)
+    inflow: list = field(default_factory=list)  # (node, series)
+    params: list = field(default_factory=list)  # (element, param, series)
+    initial: tuple = ()
+    truth_flow: np.ndarray | None = None  # (steps, channels, 2) m3/s, HYDRO's end flows
+    truth_stage: np.ndarray | None = None  # (steps, channels, 2) m
+    truth_pool: np.ndarray | None = None  # (steps, pools) m
+
+
+def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
+    """The network, and a run of `steps` steps from HYDRO's record `first`."""
+    import h5py
+
+    with h5py.File(tidefile, "r") as f:
+        inp, geo, data = f["hydro/input"], f["hydro/geometry"], f["hydro/data"]
+        scal = {_s(r["name"]): _s(r["value"]) for r in inp["scalar"][:]}
+        flow_ds = data["channel flow"]
+        dt = float(interval_s(flow_ds.attrs["interval"][0]))
+        t_first = tidefile_start(flow_ds.attrs["start_time"][0]) + int(first * dt)
+        win = slice(first + 1, first + 1 + steps)
+
+        chans = inp["channel"][:]
+        ch_ids = [int(c) for c in chans["chan_no"]]
+        ch_index = {c: k for k, c in enumerate(ch_ids)}  # the tidefile's channel order
+        ends = {c: [int(u), int(d)] for c, u, d in zip(ch_ids, chans["upnode"], chans["downnode"])}
+
+        # Gates on channel ends: the end moves to a node of the gate's own.
+        gates = inp["gate"][:]
+        gate_links = []  # (name, channel, which end 0/1, the junction node)
+        for g in gates:
+            if _s(g["from_obj"]).lower() == "channel":
+                c, node = int(_s(g["from_identifier"])), int(g["to_node"])
+                end = 1 if ends[c][1] == node else 0
+                ends[c][end] = ("gate", _s(g["name"]))
+                gate_links.append((_s(g["name"]), c, end, node))
+
+        node_ids: list = []
+        index: dict = {}
+
+        def node(n) -> int:
+            if n not in index:
+                index[n] = len(node_ids)
+                node_ids.append(n)
+            return index[n]
+
+        # Sections at the virtual cross-sections.
+        vx = geo["virtual_xsect"][:]
+        by: dict = defaultdict(lambda: defaultdict(list))
+        for r in vx:
+            by[int(r["chan_no"])][int(r["vsecno"])].append((float(r["elevation"]), float(r["width"]), float(r["wet_p"])))
+        channels = []
+        for k, (c, length, n) in enumerate(zip(ch_ids, chans["length"], chans["manning"])):
+            # The table is keyed by HYDRO's internal channel index (1-based,
+            # in the tidefile's channel order), not DWR's channel number.
+            secs = []
+            for v in sorted(by[k + 1]):
+                rows = sorted(by[k + 1][v])
+                z, w, p = [], [], []
+                for e, wi, pe in rows:
+                    if z and e * FT <= z[-1] + 1e-6:
+                        continue
+                    z.append(e * FT)
+                    w.append(max(wi, 0.0) * FT)
+                    p.append(max(pe, 0.0) * FT)
+                secs.append((z, w, p))
+            channels.append((node(ends[c][0]), node(ends[c][1]), float(length) * FT, float(n), secs))
+
+        # Pools: basins, openings, and flows straight in.
+        res_names = [_s(x) for x in geo["reservoir_names"][:]]
+        vol = inp["reservoir_vol"][:]
+        conn = {(_s(r["res_name"]).lower(), int(r["node"])): (float(r["coef_in"]), float(r["coef_out"])) for r in inp["reservoir_connection"][:]}
+        rnc = geo["reservoir_node_connect"][:]  # one per column of "reservoir flow"
+        res_flow = data["reservoir flow"]
+        qext_geo = geo["qext"][:]
+        qext = data["qext flow"]
+        params: list = []
+        pools = []
+        pool_of = {}
+        pool_open_cols: list = []  # per pool: (opening index, reservoir flow column, prescribed?)
+        for name in res_names:
+            rows = sorted((float(r["elev"]), float(r["area"])) for r in vol if _s(r["res_name"]).lower() == name.lower())
+            z, a = [], []
+            for e, ar in rows:
+                if z and e * FT <= z[-1] + 1e-6:
+                    continue
+                z.append(e * FT)
+                a.append(max(ar * ACRE, MIN_BASIN_AREA))
+            pool_of[name.lower()] = len(pools)
+            pools.append([(z, a), [], -1])
+            pool_open_cols.append([])
+        for col, r in enumerate(rnc):
+            name = _s(r["res_name"]).lower()
+            p = pool_of[name]
+            n_ext = int(r["ext_node_no"])
+            kind = _s(r["connection_type"]).lower()
+            k = len(pools[p][1])
+            if kind == "gate":
+                pools[p][1].append((node(n_ext), 0.0, 0.0, len([x for x in pool_open_cols[p] if x[2]])))
+                pool_open_cols[p].append((k, col, True))
+            else:
+                cin, cout = conn[(name, n_ext)]
+                pools[p][1].append((node(n_ext), cin * FT * FT, cout * FT * FT, -1))
+                pool_open_cols[p].append((k, col, False))
+        elements_base = len(pools)
+        rf = res_flow[win, :].astype(float) * CFS  # HYDRO: positive out of the reservoir
+        for p, cols in enumerate(pool_open_cols):
+            gate_k = 0
+            for _, col, prescribed in cols:
+                if prescribed:
+                    params.append((p, gate_k, (-rf[:, col]).tolist()))
+                    gate_k += 1
+        q_all = qext[win, :].astype(float) * CFS
+        into_pool = defaultdict(lambda: np.zeros(steps))
+        for j, r in enumerate(qext_geo):
+            if int(r["attached_obj_type"]) == 3:
+                into_pool[_s(r["attach_obj_name"]).lower()] += q_all[:, j]
+        for name, series in into_pool.items():
+            p = pool_of[name]
+            k = len([x for x in pool_open_cols[p] if x[2]])
+            pools[p][2] = k
+            params.append((p, k, series.tolist()))
+
+        # External flows at nodes.
+        inflow_by_node = defaultdict(lambda: np.zeros(steps))
+        for r in geo["node_flow_connections"][:]:
+            if _s(r["flow_type"]).lower() == "qext":
+                inflow_by_node[int(r["ext_node_no"])] += q_all[:, int(r["flow_index"]) - 1]
+        inflow = [(node(n), s.tolist()) for n, s in inflow_by_node.items()]
+
+        # Gate links: HYDRO's flow through the gated channel end.
+        q_end = flow_ds[win, :, :].astype(float) * CFS
+        links = []
+        gate_names = []
+        for name, c, end, junction in gate_links:
+            q = q_end[:, ch_index[c], end]
+            own, j = node(("gate", name)), node(junction)
+            links.append((own, j) if end == 1 else (j, own))
+            gate_names.append(name)
+            params.append((elements_base + len(links) - 1, 0, q.tolist()))
+
+        # Martinez: the level HYDRO held at the stage boundary.
+        # HYDRO's "channel stage" is the depth above the bed at each end
+        # (fields.py, checked 25 Nov 2026): the level is the bed plus it.
+        stage_ds = data["channel stage"]
+        bottom = geo["channel_bottom"][:].astype(float).T * FT  # (channels, 2)
+        z_end = stage_ds[win, :, :].astype(float) * FT + bottom[None, :, :]
+        sb = geo["stage_boundaries"][:]
+        stage = []
+        for b in sb:
+            n_ext = int(b[2])
+            for c in ch_ids:
+                e = 1 if ends[c][1] == n_ext else 0 if ends[c][0] == n_ext else None
+                if e is not None:
+                    stage.append((node(n_ext), z_end[:, ch_index[c], e].tolist()))
+                    break
+
+        # The start: HYDRO's state at record `first`.
+        z0 = stage_ds[first, :, :].astype(float) * FT + bottom
+        q0 = flow_ds[first, :, :].astype(float) * CFS
+        nz = np.full(len(node_ids), np.nan)
+        chan_init = []
+        for k, (up, down, _, _, secs) in enumerate(channels):
+            m = len(secs)
+            f_ = np.linspace(0.0, 1.0, m)
+            zs = z0[k, 0] + f_ * (z0[k, 1] - z0[k, 0])
+            qs = q0[k, 0] + f_ * (q0[k, 1] - q0[k, 0])
+            nz[up], nz[down] = z0[k, 0], z0[k, 1]
+            chan_init.append((zs.tolist(), qs.tolist()))
+        for i in np.where(np.isnan(nz))[0]:
+            nz[i] = np.nanmean(nz)  # a node joined only to pools: start level from its neighbours
+        rh0 = data["reservoir height"][first, :].astype(float) * FT
+        rf0 = res_flow[first, :].astype(float) * CFS
+        el_init = []
+        for p, cols in enumerate(pool_open_cols):
+            u = [float(rh0[p])] + [0.0] * len(cols)
+            for k, col, _ in cols:
+                u[1 + k] = float(-rf0[col])
+            el_init.append(u)
+        for _, c, end, _ in gate_links:
+            el_init.append([float(q0[ch_index[c], end])])
+        truth_pool = data["reservoir height"][win, :].astype(float) * FT
+
+    net = Network(len(node_ids), channels, [tuple(p) for p in pools], links, node_ids, ch_ids, res_names, gate_names)
+    run = Run(
+        t_first, dt, steps, float(scal.get("theta", 0.6)), stage, inflow, params,
+        (nz.tolist(), chan_init, el_init), q_end, z_end, truth_pool,
+    )
+    return net, run
+
+
+def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Run our solver over the window: node levels (outputs, nodes), channel
+    end flows (outputs, channels, 2) and element unknowns, every `every` steps."""
+    import fdmr_py
+
+    z, q, e = fdmr_py.saint_venant_run(
+        net.nodes, net.channels, net.pools, net.links, run.initial, run.dt, run.steps, every,
+        run.theta, tolerance, run.stage, run.inflow, run.params,
+    )
+    return np.array(z), np.array(q).reshape(len(q), -1, 2), np.array(e)
