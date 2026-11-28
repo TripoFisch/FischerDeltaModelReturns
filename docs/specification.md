@@ -927,12 +927,12 @@ The river model has three sets of parameters, each calibrated from a different k
 - **DSM2 is built natively on Linux** in the model runner, by `runner/dsm2/build_dsm2.sh`. There is no Windows and no emulation.
   - DSM2's Linux build needs HEClib v6, its DSS file library, which DWR does not publish on its own. Its source is, however, in DWR's public DSM2 8.1.2 source package, in a Windows edition.
   - That edition compiles on Linux once its Windows file layer and seven Windows-only routines are replaced by standard POSIX and Fortran versions (`runner/dsm2/heclib-linux/`).
-  - DSM2 itself is built from DWR's GitHub release, with Intel's oneAPI 2023.2 compilers, and one published patch to GTM's sediment code (`runner/dsm2/gtm-sediment.patch`, issue #16).
+  - DSM2 itself is built from DWR's GitHub release, with Intel's oneAPI 2023.2 compilers, and two published patches to GTM: its sediment code (`runner/dsm2/gtm-sediment.patch`, issue #16) and a speed-up that changes no result (`runner/dsm2/gtm-speed.patch`, issue #38).
 
 ### 9.4 Licensing and credit
 
 - **Our code**: PolyForm Noncommercial 1.0.0 for the software, and Creative Commons BY-NC 4.0 for the written content. None of the data sources requires GPL for our code, because DSM2 runs as a separate program, not linked into it. The software's licence is in `LICENSE`.
-- **DSM2**: GNU GPL version 3 or later. We run it as a separate program and do not redistribute it. Our one change to its source, `runner/dsm2/gtm-sediment.patch`, is therefore GPL version 3 or later (`runner/dsm2/COPYING`), and is not covered by the PolyForm licence. Any other code of ours that copied or modified DSM2 source would have to be GPL too, and GPL cannot carry a non-commercial restriction, so everything else is kept strictly apart from it.
+- **DSM2**: GNU GPL version 3 or later. We run it as a separate program and do not redistribute it. Our two changes to its source, `runner/dsm2/gtm-sediment.patch` and `runner/dsm2/gtm-speed.patch`, are therefore GPL version 3 or later (`runner/dsm2/COPYING`), and is not covered by the PolyForm licence. Any other code of ours that copied or modified DSM2 source would have to be GPL too, and GPL cannot carry a non-commercial restriction, so everything else is kept strictly apart from it.
 - **DWR data**: credited as the source; DWR's terms bar commercial redistribution.
 - **USGS and NOAA data**: US government public data, credited.
 - **Map**: OpenStreetMap data under the Open Database License, with the required attribution on the map.

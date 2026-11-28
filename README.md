@@ -39,7 +39,7 @@ The code is built from separate modules with explicit seams (specification secti
 | `ui/public` | The reading pages beside the map: assumptions, checks, references, the sturgeon forecast, experiments, nightly runs | HTML, JavaScript |
 | `regions/` | Region packages: data only | TOML, JSON |
 | `text/` | On-screen words: data only | JSON |
-| `runner/dsm2` | Builds DWR's DSM2 natively on Linux, with the one published GTM patch | Shell, Fortran |
+| `runner/dsm2` | Builds DWR's DSM2 natively on Linux, with our two published GTM patches | Shell, Fortran |
 | `runner/schedule` | The model runner's cycles (systemd timers): rivers hourly, Delta and Bay every 6 hours, a nightly hindcast | Shell |
 | `runner/web` | The viewer's web server (Caddy) on the model runner, behind tripofisch.com/sturgeon/; `deploy_app.sh` puts a new viewer build live | Caddyfile, shell |
 | `tools/` | Documentation generators, the seam check, a development server, and validation studies (`tools/validation`) | Python |
@@ -87,5 +87,5 @@ cd ui && npx svelte-check --tsconfig ./tsconfig.json && npx vite build
 
 - **The software** (everything here unless said otherwise): PolyForm Noncommercial 1.0.0, in `LICENSE`.
 - **The written content** (the documents and the site's text): Creative Commons BY-NC 4.0.
-- **`runner/dsm2/gtm-sediment.patch`**: GNU GPL version 3 or later, as DSM2 itself, in `runner/dsm2/COPYING`. It changes DWR's DSM2 source, and it is not covered by the PolyForm licence. DSM2 runs as a separate program, not linked into any of the code here (specification 9.4).
+- **`runner/dsm2/gtm-sediment.patch` and `gtm-speed.patch`**: GNU GPL version 3 or later, as DSM2 itself, in `runner/dsm2/COPYING`. They change DWR's DSM2 source, and are not covered by the PolyForm licence. DSM2 runs as a separate program, not linked into any of the code here (specification 9.4).
 - **Data** keep their own terms, credited where they are used: `docs/references.md` lists every source and its licence.

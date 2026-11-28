@@ -213,6 +213,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:126`: "(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
 - `regions/sf-bay-delta/dsm2.toml:1`: DSM2 for the Delta reach (specification 7.2; ref:dsm2): DWR's own historical study, run
 - `runner/dsm2/gtm-sediment.patch:7`: FDMR's change to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2), for suspended
+- `runner/dsm2/gtm-speed.patch:7`: FDMR's speed-up to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2),
 
 ## dwr2026dsm2input
 

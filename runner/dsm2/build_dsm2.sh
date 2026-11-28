@@ -2,8 +2,8 @@
 # Build DWR's DSM2 natively on Linux (Debian 13) with Intel oneAPI 2023.2.
 #
 # DSM2 is run as a separate GPL program (specification section 9.4): DWR's
-# release, with one published patch to GTM (gtm-sediment.patch, GPL as DSM2 is;
-# issue #16).
+# release, with two published patches to GTM, GPL as DSM2 is: gtm-sediment.patch
+# (issue #16) and gtm-speed.patch (issue #38).
 # This script only fetches public sources, builds DSM2's dependencies and runs
 # DWR's own build. HEClib v6, which DWR does not publish on its own, comes from
 # the HEClib source DWR includes in its public DSM2 8.1.2 source package.
@@ -168,13 +168,18 @@ stage_dsm2() {
   rm -f "$d/deps/deps"   # left by an earlier version of this script
   cd "$d"
   # GTM's suspended sediment set by settling velocity and critical shear stress,
-  # with a bed of settled sediment only (issue #16; the patch says what and why).
-  if git apply --check "$HERE/gtm-sediment.patch" 2>/dev/null; then
-    git apply "$HERE/gtm-sediment.patch" && log "applied gtm-sediment.patch"
-  else
-    git apply --reverse --check "$HERE/gtm-sediment.patch" 2>/dev/null && log "gtm-sediment.patch already applied" \
-      || { echo "gtm-sediment.patch does not apply to DSM2 $DSM2_TAG"; return 1; }
-  fi
+  # with a bed of settled sediment only (issue #16), and a cross-section lookup
+  # that stops at its first match (issue #38; it changes no result). Each patch
+  # says what and why.
+  local p
+  for p in gtm-sediment.patch gtm-speed.patch; do
+    if git apply --check "$HERE/$p" 2>/dev/null; then
+      git apply "$HERE/$p" && log "applied $p"
+    else
+      git apply --reverse --check "$HERE/$p" 2>/dev/null && log "$p already applied" \
+        || { echo "$p does not apply to DSM2 $DSM2_TAG"; return 1; }
+    fi
+  done
   cmake -E remove_directory build && cmake -E make_directory build && cd build
   # DSM2's own deps/ folder holds DWR's scripts, so every library's location is
   # passed explicitly. CMake 3.27+ also ignores the upper-case BOOST_ROOT that

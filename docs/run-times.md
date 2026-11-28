@@ -84,11 +84,44 @@ Each optimisation has its own issue:
 | #39 | The experiments' hold on the cycle lock |
 | #40 | The Bay step and the nightly hindcast |
 
+## GTM sediment (#38, 28 Nov 2026)
+
+GTM's sediment run in each Delta cycle runs 133 days (1 August to 12 December for the 28 Nov 12:22 cycle): the four months the run starts back for QUAL's salt, plus the forecast. Each change was timed on a copy of that cycle's run folder, one setting at a time, holding the cycle lock so nothing else ran beside it:
+
+| Run | Time | What it changes |
+|---|---|---|
+| As in the cycle | 203 s | |
+| HDF5 output daily, not every 15 minutes | 197 s | Output only (and the map needs 15-minute steps) |
+| 15-minute time step | Refused | GTM's step may not be longer than HYDRO's tidefile interval (5 minutes) |
+| 2,000 ft cells, not 1,000 | 127 s | The maths: SSC 5.7% different on average |
+| No longitudinal dispersion | 178 s | The maths: SSC 25% different |
+| The last 45 days only | 71 s | The maths: SSC 5.6% different, the bed about a quarter as full (it starts bare) |
+
+The 1,000 ft cells and the 5-minute step are DWR's own settings (its historical study's `gtm.inp`). The time goes with the number of cells, so it is spent computing, not writing output.
+
+**Where it goes.** GTM's call stack was sampled every 2 s through one run (93 samples, `gdb`):
+
+| Share | Where |
+|---|---|
+| 54% | Interpolating HYDRO's flow and area onto GTM's cells (`interp_network_linear`). Within it, 48% is the cross-section lookup `CxInfo` |
+| 25% | Advection |
+| 14% | The sediment's sources: erosion and deposition, 9% of it in `pow` for the shear velocity |
+| 7% | Allocating temporary arrays each step |
+| 6% | Dispersion |
+
+**What changed.** `CxInfo` finds the band of a cross-section's elevation table that holds the water level. Its loop then carried on over every remaining level after the match. `runner/dsm2/gtm-speed.patch` stops it at the first match, the only one it uses. The patch gives the same numbers: every output dataset in `gtm_sed.h5` and the 437 MB bed file came out identical. CPU time fell from 197 s to 170 s (14%). The rest of the lookup's time is the lookups themselves: one per cell, and per quadrature point, at every time point.
+
+**Not adopted.** The 2,000 ft cells and the 45-day run are faster but change the maths, so they would need validating against every SSC check (the issue's rule). Against the cycle's five SSC checks:
+- the 45-day run is a little worse at all five;
+- the 2,000 ft cells are mixed (better at Mallard Island and Old River, worse at Rio Vista and Holland Cut).
+
+Neither is taken.
+
 ## What this says
 
 - **Fetching is the largest cost.** Its requests run one after another, and in the hourly cycle that is about 160 minutes a day of waiting. Running requests side by side, within each source's published rate limits, is the largest single saving, and it changes no maths.
 - **Publishing costs about an hour a day.** It runs in every cycle, so it is the second target.
-- **GTM sediment, at 197 s, is the slowest single computation.** It takes longer than HYDRO in the Delta cycle.
+- **GTM sediment, at 197 s, is the slowest single computation.** It takes longer than HYDRO in the Delta cycle. Section "GTM sediment" above has where its time goes; a patch that changes no result took it to 170 s.
 - **Memory.** The Delta cycle peaks at 6.0 GB of the container's 8 GB, and `/tmp` is in RAM as well. Speeding things up must not raise that peak, for example by running DSM2 modules side by side.
 
 ## Experiments
