@@ -39,6 +39,8 @@ from pathlib import Path
 
 from . import dss, inp
 
+DAY = 86_400
+
 
 @dataclass(frozen=True)
 class LiveSeries:
@@ -196,10 +198,10 @@ def reference_days(points: Sequence[tuple[int, float]], year: int, t0: int, days
     if before:
         out.append((t0, before[-1]))
     for k in range(days):
-        day = t0 + k * 86_400
+        day = t0 + k * DAY
         ref = same_day_in(year, day)
         for t, v in points:
-            if ref < t < ref + 86_400 or (k > 0 and t == ref):
+            if ref < t < ref + DAY or (k > 0 and t == ref):
                 if not out or out[-1][1] != v:
                     out.append((day + (t - ref), v))
     return out
@@ -254,22 +256,122 @@ def dsm2_date(t: int) -> tuple[str, str]:
     return d.strftime("%d%b%Y").upper(), d.strftime("%H%M")
 
 
-def build(settings: RunSettings, run_dir: Path, start: int, end: int, live: Sequence[LiveSeries | LiveSetting]) -> dict:
-    """Write a run folder for [start, end] (UTC, whole days in PST) and return a
-    summary of what each replaced file holds."""
+@dataclass(frozen=True)
+class RunConfig:
+    """A run folder's settings (`rewrite_config`)."""
+
+    env_dwr: dict[str, str]  # DWR's settings, its input folders made absolute
+    env_run: dict[str, str]  # with the run's own written over them
+    files: dict[str, str]  # each replaced setting -> the run's own DSS file for it
+    reservoirs: list[dict]  # reservoir connections changed (`with_reservoir_ratio`)
+
+
+@dataclass(frozen=True)
+class SeriesRef:
+    """A series the run reads from a replaced file."""
+
+    setting: str  # the replaced setting naming the file, such as BNDRYINPUT
+    dwr_path: str  # its path under DWR's settings (DWR's version as F part)
+    run_path: str  # under the run's (the run's version)
+
+
+@dataclass(frozen=True)
+class Regular:
+    """A regular series from DWR's file for the reference year."""
+
+    values: list[float | None]
+    units: str
+    kind: str
+    t0: int  # UTC time of values[0]: the end of the year's first step
+    step: int  # s
+
+
+@dataclass(frozen=True)
+class Irregular:
+    """An irregular series from DWR's file: the reference year, and back to
+    the value in force before it."""
+
+    points: list[tuple[int, float]]
+    units: str
+    kind: str
+
+
+@dataclass(frozen=True)
+class HeldSeries:
+    """An island water-use series, written once moved to the live daily totals (`apply_depletion`)."""
+
+    out_file: str
+    part: str  # its C part, such as DIV-FLOW
+    values: list[float | None]  # the reference year's, on the run's days
+    units: str
+    kind: str
+    rain_mean: float  # its mean over the reference year's rain season
+
+
+def _year_start(year: int) -> int:
+    """The UTC time of 1 January's midnight, PST."""
+    return int(datetime(year, 1, 1, tzinfo=timezone.utc).timestamp()) + dss.PST
+
+
+class ReferenceYear:
+    """DWR's series for the reference year, each read once from DWR's file."""
+
+    def __init__(self, d: dss.Dss, year: int) -> None:
+        self.d, self.year = d, year
+        self._irregular: dict[tuple[str, str], Irregular] = {}
+        self._regular: dict[tuple[str, str], Regular] = {}
+
+    def irregular(self, src: str, path: str) -> Irregular:
+        """A setting that changes now and then: from the year before the
+        reference year, or from 1980 for one changed more rarely than that."""
+        key = (src, path)
+        if key not in self._irregular:
+            y1 = int(datetime(self.year, 12, 31, tzinfo=timezone.utc).timestamp()) + dss.PST
+            y0 = _year_start(self.year - 1)
+            pts, units, kind = self.d.read_irregular(src, path, y0, y1)
+            if not pts or pts[0][0] > y0 + 366 * DAY:  # a rarely changed setting: look further back
+                pts, units, kind = self.d.read_irregular(src, path, int(datetime(1980, 1, 1, tzinfo=timezone.utc).timestamp()), y1)
+            self._irregular[key] = Irregular(pts, units, kind)
+        return self._irregular[key]
+
+    def regular(self, src: str, path: str, step: int) -> Regular:
+        """A regular series over the whole reference year."""
+        key = (src, path)
+        if key not in self._regular:
+            t0 = _year_start(self.year) + step
+            vals, units, kind = self.d.read(src, path, t0, (366 * DAY) // step)
+            self._regular[key] = Regular(vals, units, kind, t0, step)
+        return self._regular[key]
+
+    def same_days(self, s: Regular, t0: int, n: int) -> list[float | None]:
+        """`n` steps from t0, copied from the same calendar times in the reference year."""
+        out = []
+        for i in range(n):
+            j = (same_day_in(self.year, t0 + i * s.step) - s.t0) // s.step
+            out.append(s.values[j] if 0 <= j < len(s.values) else None)
+        return out
+
+
+def rewrite_config(settings: RunSettings, run_dir: Path, start: int, end: int) -> RunConfig:
+    """The run folder's config.inp (the run's dates, folders and version, and
+    a fresh file for each replaced setting) and its copies of the study's main
+    files: QUAL's with HDF5 output for every channel and, with
+    `reservoir_out_ratio`, including the run's own reservoir grid file."""
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "output").mkdir(exist_ok=True)
     config_text = (settings.study / "config.inp").read_text(encoding="utf-8", errors="replace")
     env_dwr = inp.envvars(config_text)
-    env_dwr = {k: str((settings.study / inp.expand(v, env_dwr)).resolve()) if k in ("DSM2INPUTDIR", "TSINPUTDIR", "STUDYDIR") else v for k, v in env_dwr.items()}
+    env_dwr = {k: str((settings.study / inp.expand(v, env_dwr)).resolve()) if k in ("DSM2INPUTDIR", "TSINPUTDIR", "STUDYDIR") else v
+               for k, v in env_dwr.items()}
     sd, st = dsm2_date(start)
     ed, et = dsm2_date(end)
+    files = {name: str(run_dir / f"{name.lower()}.dss") for name in settings.replace}
     new = {
         "START_DATE": sd, "START_TIME": st, "END_DATE": ed, "END_TIME": et,
-        "QUAL_START_DATE": dsm2_date(start + 86_400)[0], "GTM_START_DATE": dsm2_date(start + 86_400)[0], "GTM_END_DATE": ed,
+        "QUAL_START_DATE": dsm2_date(start + DAY)[0], "GTM_START_DATE": dsm2_date(start + DAY)[0], "GTM_END_DATE": ed,
         "DSM2INPUTDIR": env_dwr["DSM2INPUTDIR"], "TSINPUTDIR": env_dwr["TSINPUTDIR"],
         "STUDYDIR": str(run_dir), "TEMPDIR": settings.temp_dir,
-        **{name: str(run_dir / f"{name.lower()}.dss") for name in settings.replace},
+        **files,
         **{name: settings.version for name in settings.version_settings},
     }
     (run_dir / "config.inp").write_text(inp.set_envvars(config_text, new), encoding="utf-8")
@@ -278,125 +380,144 @@ def build(settings: RunSettings, run_dir: Path, start: int, end: int, live: Sequ
         if main.startswith("qual"):
             text = with_hdf5_output(text, f"${{DSM2OUTPUTDIR}}/{Path(main).stem}.h5")
         (run_dir / main).write_text(text, encoding="utf-8")
-    reservoirs: list[dict] = []
-    if settings.reservoir_out_ratio:
-        # The run's own copy of the grid file holding the reservoir connections.
-        for main in settings.mains:
-            text = (run_dir / main).read_text(encoding="utf-8")
-            for key, _, rows in inp.blocks(text):
-                if key != "GRID":
-                    continue
-                for (token,) in (r for r in rows if len(r) == 1):
-                    src = Path(inp.expand(token, env_dwr))
-                    src = src if src.is_absolute() else (settings.study / src).resolve()
-                    if "RESERVOIR_CONNECTION" not in src.read_text(encoding="utf-8", errors="replace").upper():
-                        continue
-                    new_text, reservoirs = with_reservoir_ratio(src.read_text(encoding="utf-8", errors="replace"),
-                                                                settings.reservoir_out_ratio)
-                    copy = run_dir / src.name
-                    copy.write_text(new_text, encoding="utf-8")
-                    text = text.replace(token, str(copy), 1)
-            (run_dir / main).write_text(text, encoding="utf-8")
-        if not reservoirs:
-            raise ValueError("reservoir_out_ratio is set but no main file includes a reservoir grid file")
-    env_run = {**env_dwr, **{k: v for k, v in inp.envvars((run_dir / "config.inp").read_text(encoding="utf-8")).items()}}
+    reservoirs = _own_reservoir_grid(settings, run_dir, env_dwr) if settings.reservoir_out_ratio else []
+    env_run = {**env_dwr, **inp.envvars((run_dir / "config.inp").read_text(encoding="utf-8"))}
+    return RunConfig(env_dwr, env_run, files, reservoirs)
 
-    # Every series the run reads from a replaced file.
-    refs = []
-    included = [f for main in settings.mains for f in inp.included(run_dir / main, env_dwr)]
+
+def _own_reservoir_grid(settings: RunSettings, run_dir: Path, env_dwr: dict[str, str]) -> list[dict]:
+    """The run's own copy of the grid file holding the reservoir connections,
+    with `reservoir_out_ratio` applied, included by the run's main files in
+    place of DWR's; returns the connections changed."""
+    reservoirs: list[dict] = []
+    for main in settings.mains:
+        text = (run_dir / main).read_text(encoding="utf-8")
+        for key, _, rows in inp.blocks(text):
+            if key != "GRID":
+                continue
+            for (token,) in (r for r in rows if len(r) == 1):
+                src = Path(inp.expand(token, env_dwr))
+                src = src if src.is_absolute() else (settings.study / src).resolve()
+                if "RESERVOIR_CONNECTION" not in src.read_text(encoding="utf-8", errors="replace").upper():
+                    continue
+                new_text, reservoirs = with_reservoir_ratio(src.read_text(encoding="utf-8", errors="replace"),
+                                                            settings.reservoir_out_ratio)
+                copy = run_dir / src.name
+                copy.write_text(new_text, encoding="utf-8")
+                text = text.replace(token, str(copy), 1)
+        (run_dir / main).write_text(text, encoding="utf-8")
+    if not reservoirs:
+        raise ValueError("reservoir_out_ratio is set but no main file includes a reservoir grid file")
+    return reservoirs
+
+
+def series_refs(settings: RunSettings, run_dir: Path, cfg: RunConfig) -> list[SeriesRef]:
+    """Every series the run's main files (and the files they include) read
+    from a replaced file, each once."""
+    refs, seen = [], set()
+    included = [f for main in settings.mains for f in inp.included(run_dir / main, cfg.env_dwr)]
     for f in dict.fromkeys(included):
         for file_token, path in inp.series(f.read_text(encoding="utf-8", errors="replace")):
-            name = replaced_name(file_token, env_dwr, settings.replace)
-            if name:
-                refs.append((name, inp.expand(path, env_dwr), inp.expand(path, env_run)))
+            name = replaced_name(file_token, cfg.env_dwr, settings.replace)
+            if not name:
+                continue
+            ref = SeriesRef(name, inp.expand(path, cfg.env_dwr), inp.expand(path, cfg.env_run))
+            if (cfg.files[name], ref.run_path) not in seen:
+                seen.add((cfg.files[name], ref.run_path))
+                refs.append(ref)
+    return refs
 
+
+def write_live(d: dss.Dss, out_file: str, run_path: str, live: LiveSeries | LiveSetting | None, t0: int, t1: int) -> bool:
+    """Write our live series for `run_path` over [t0, t1], where we have one;
+    whether it was written. A live setting is written as an irregular series
+    whatever DWR's path; a live series only in place of a regular one."""
+    if isinstance(live, LiveSetting):
+        d.write_irregular(out_file, run_path, monthly(list(live.points), t1), live.units, "INST-VAL")
+        return True
+    if isinstance(live, LiveSeries) and not dss.is_irregular(run_path):
+        n = (t1 - t0) // dss.interval(run_path) + 1
+        if live.start != t0 or len(live.values) < n:
+            raise ValueError(f"live series {live.path} does not cover the run")
+        d.write(out_file, run_path, t0, list(live.values[:n]), live.units, "INST-VAL")
+        return True
+    return False
+
+
+def fill_reference(d: dss.Dss, year: ReferenceYear, ref: SeriesRef, src: str, out_file: str, t0: int, t1: int,
+                   dep: Depletion | None) -> HeldSeries | None:
+    """Write `ref` over [t0, t1] from the same calendar days of the reference
+    year in DWR's file `src`. An island water-use series that is to follow a
+    live total is returned instead, for `apply_depletion` to write."""
+    if dss.is_irregular(ref.run_path):
+        # Settings that change now and then, such as gates, some many times a
+        # day with the tide: each run day gets the matching reference day's
+        # changes at the same times of day, after the value in force at the
+        # run's start.
+        s = year.irregular(src, ref.dwr_path)
+        pts = reference_days(s.points, year.year, t0, (t1 - t0) // DAY + 1)
+        if not pts:
+            raise ValueError(f"{ref.dwr_path} in {src} has no value in force in {year.year}")
+        d.write_irregular(out_file, ref.run_path, monthly(pts, t1), s.units or "UNDEF", s.kind or "INST-VAL")
+        return None
+    step = dss.interval(ref.run_path)
+    s = year.regular(src, ref.dwr_path, step)
+    out = year.same_days(s, t0, (t1 - t0) // step + 1)
+    part = dss.parts(ref.run_path)[2].upper()
+    if dep and ref.setting == dep.file and step == DAY and part in (*dep.use, *dep.returns):
+        # The reference year's rain-season mean (value j is the day ending s.t0 + (j - 1) steps).
+        wet = [v for j, v in enumerate(s.values) if v is not None
+               and datetime.fromtimestamp(s.t0 + (j - 1) * step - dss.PST, timezone.utc).month in dep.rain_months]
+        return HeldSeries(out_file, part, out, s.units or "UNDEF", s.kind or "INST-VAL", sum(wet) / len(wet) if wet else 0.0)
+    d.write(out_file, ref.run_path, t0, out, s.units or "UNDEF", s.kind or "INST-VAL")
+    return None
+
+
+def apply_depletion(d: dss.Dss, dep: Depletion | None, held: dict[str, HeldSeries], t0: int) -> list[float]:
+    """Write the island water-use series moved to the live daily totals
+    (`adjust_depletion`); returns each day's change to the net depletion."""
+    if not held or dep is None:
+        return []
+    # A daily value is stamped at its day's end: value i is the day from t0 + (i - 1) days.
+    n_days = len(next(iter(held.values())).values)
+    targets = [dep.days.get(t0 + (i - 1) * DAY) for i in range(n_days)]
+    new_vals, change = adjust_depletion({p: h.values for p, h in held.items()}, {p: h.part for p, h in held.items()},
+                                        dep.use, dep.returns, targets, dep.add_use,
+                                        {p: h.rain_mean for p, h in held.items()}, dep.wetter)
+    for p, h in held.items():
+        d.write(h.out_file, p, t0, new_vals[p], h.units, h.kind)
+    return change
+
+
+def build(settings: RunSettings, run_dir: Path, start: int, end: int, live: Sequence[LiveSeries | LiveSetting]) -> dict:
+    """Write a run folder for [start, end] (UTC, whole days in PST) and return a
+    summary of what each replaced file holds. Every series covers a day
+    either side of the run: our live one where we have it, otherwise DWR's
+    for the same days of the reference year."""
+    cfg = rewrite_config(settings, run_dir, start, end)
     d = dss.Dss(settings.tool)
+    year = ReferenceYear(d, settings.reference_year)
     by_ae = {ae(s.path): s for s in live}
-    used, filled = set(), []
-    written = set()
-    cache: dict[tuple[str, str], tuple[list, str, str, int]] = {}
-    t0, t1 = start - 86_400, end + 86_400  # a day either side of the run
-    dep = settings.depletion
-    held: dict[str, tuple[str, str, list, str, str]] = {}  # island water use, written once adjusted
-    rain_mean: dict[str, float] = {}
-    for name, dwr_path, run_path in refs:
-        out_file = new[name]
-        if (out_file, run_path) in written:
+    t0, t1 = start - DAY, end + DAY
+    used, filled, held = set(), [], {}
+    for ref in series_refs(settings, run_dir, cfg):
+        out_file = cfg.files[ref.setting]
+        if write_live(d, out_file, ref.run_path, by_ae.get(ae(ref.run_path)), t0, t1):
+            used.add(ae(ref.run_path))
             continue
-        written.add((out_file, run_path))
-        src = inp.expand(f"${{{name}}}", env_dwr)
-        live_setting = by_ae.get(ae(run_path))
-        if isinstance(live_setting, LiveSetting):
-            d.write_irregular(out_file, run_path, monthly(list(live_setting.points), t1), live_setting.units, "INST-VAL")
-            used.add(ae(run_path))
-            continue
-        if dss.is_irregular(run_path):
-            # Settings that change now and then, such as gates, some many times a
-            # day with the tide: each run day gets the matching reference day's
-            # changes at the same times of day, after the value in force at the
-            # run's start.
-            key = (src, dwr_path)
-            if key not in cache:
-                y1 = int(datetime(settings.reference_year, 12, 31, tzinfo=timezone.utc).timestamp()) + dss.PST
-                y0 = int(datetime(settings.reference_year - 1, 1, 1, tzinfo=timezone.utc).timestamp()) + dss.PST
-                pts, units, kind = d.read_irregular(src, dwr_path, y0, y1)
-                if not pts or pts[0][0] > y0 + 366 * 86_400:  # a rarely changed setting: look further back
-                    pts, units, kind = d.read_irregular(src, dwr_path, int(datetime(1980, 1, 1, tzinfo=timezone.utc).timestamp()), y1)
-                cache[key] = (pts, units, kind, 0)
-            pts, units, kind, _ = cache[key]
-            out_pts = reference_days(pts, settings.reference_year, t0, (t1 - t0) // 86_400 + 1)
-            if not out_pts:
-                raise ValueError(f"{dwr_path} in {src} has no value in force in {settings.reference_year}")
-            d.write_irregular(out_file, run_path, monthly(out_pts, t1), units or "UNDEF", kind or "INST-VAL")
-            filled.append(run_path)
-            continue
-        step = dss.interval(run_path)
-        n = (t1 - t0) // step + 1
-        s = by_ae.get(ae(run_path))
-        s = s if isinstance(s, LiveSeries) else None
-        if s is not None:
-            if s.start != t0 or len(s.values) < n:
-                raise ValueError(f"live series {s.path} does not cover the run")
-            d.write(out_file, run_path, t0, list(s.values[:n]), s.units, "INST-VAL")
-            used.add(ae(run_path))
-            continue
-        # Reference year: read the whole year once, then pick the same calendar days.
-        key = (src, dwr_path)
-        if key not in cache:
-            y0 = int(datetime(settings.reference_year, 1, 1, tzinfo=timezone.utc).timestamp()) + dss.PST + step
-            ny = (366 * 86_400) // step
-            vals, units, kind = d.read(src, dwr_path, y0, ny)
-            cache[key] = (vals, units, kind, y0)
-        vals, units, kind, y0 = cache[key]
-        out = []
-        for i in range(n):
-            j = (same_day_in(settings.reference_year, t0 + i * step) - y0) // step
-            out.append(vals[j] if 0 <= j < len(vals) else None)
-        if dep and name == dep.file and step == 86_400 and dss.parts(run_path)[2].upper() in (*dep.use, *dep.returns):
-            held[run_path] = (out_file, dss.parts(run_path)[2].upper(), out, units or "UNDEF", kind or "INST-VAL")
-            # The reference year's rain-season mean (value j is the day ending y0 + j steps).
-            wet = [v for j, v in enumerate(vals) if v is not None
-                   and datetime.fromtimestamp(y0 + (j - 1) * step - dss.PST, timezone.utc).month in dep.rain_months]
-            rain_mean[run_path] = sum(wet) / len(wet) if wet else 0.0
-        else:
-            d.write(out_file, run_path, t0, out, units or "UNDEF", kind or "INST-VAL")
-        filled.append(run_path)
-    depletion_change: list[float] = []
-    if held:
-        # A daily value is stamped at its day's end: value i is the day from t0 + (i - 1) days.
-        n_days = len(next(iter(held.values()))[2])
-        targets = [dep.days.get(t0 + (i - 1) * 86_400) for i in range(n_days)]
-        new_vals, depletion_change = adjust_depletion({p: h[2] for p, h in held.items()}, {p: h[1] for p, h in held.items()},
-                                                      dep.use, dep.returns, targets, dep.add_use, rain_mean, dep.wetter)
-        for p, (out_file, _, _, units, kind) in held.items():
-            d.write(out_file, p, t0, new_vals[p], units, kind)
+        src = inp.expand(f"${{{ref.setting}}}", cfg.env_dwr)
+        h = fill_reference(d, year, ref, src, out_file, t0, t1, settings.depletion)
+        if h is not None:
+            held[ref.run_path] = h
+        filled.append(ref.run_path)
+    change = apply_depletion(d, settings.depletion, held, t0)
     missing = sorted(set(by_ae) - used)
     if missing:
         raise ValueError(f"live series not used by the study: {missing}")
-    return {"live": sorted(used), "reference_year": len(filled), "files": {k: new[k] for k in settings.replace}, "env": env_dwr,
-            "reservoirs": reservoirs,
-            "depletion": {"series": len(held), "days": sum(1 for c in depletion_change if c != 0.0),
-                          "change": depletion_change, "start": t0 - 86_400}}
+    return {"live": sorted(used), "reference_year": len(filled), "files": cfg.files, "env": cfg.env_dwr,
+            "reservoirs": cfg.reservoirs,
+            "depletion": {"series": len(held), "days": sum(1 for c in change if c != 0.0),
+                          "change": change, "start": t0 - DAY}}
 
 
 def with_hdf5_output(text: str, path: str, interval: str = "15min") -> str:

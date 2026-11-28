@@ -27,10 +27,14 @@ A reader works out velocity (flow / area) and volume (area x length) itself.
 from __future__ import annotations
 
 import re
+from contextlib import ExitStack
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 import fdmr_py
+import numpy as np
 
 from .dss import PST
 
@@ -58,6 +62,160 @@ def interval_s(attr: bytes | str) -> int:
     return int(m.group(1)) * _UNIT_S[m.group(2)]
 
 
+@dataclass(frozen=True)
+class Constituents:
+    """Concentrations in a QUAL or GTM HDF5 output, indexed (record,
+    constituent, element), or (record, constituent, channel, end) for GTM's
+    channel ends, which are averaged."""
+
+    names: list[str]
+    data: Any  # an h5py dataset, or an array indexed the same way
+    t0: int  # UTC time of the first record
+    rec_s: int  # the file's own step, s
+
+    @classmethod
+    def open(cls, stack: ExitStack, path: Path, dataset: str) -> tuple[Any, Constituents]:
+        """An output file, closed with `stack`, and its `dataset`."""
+        import h5py
+
+        h = stack.enter_context(h5py.File(path, "r"))
+        data = h[dataset]
+        names = [x.decode().strip() for x in h["output/constituent_names"][:]]
+        return h, cls(names, data, tidefile_start(data.attrs["start_time"][0]), interval_s(data.attrs["interval"][0]))
+
+    def get(self, k: int, a: int, steps: int, step: int, width: int) -> np.ndarray:
+        """Constituent k at `steps` published steps of `step` s from UTC time a,
+        as (steps, width); missing (NaN) where the file holds no record."""
+        if step % self.rec_s:
+            raise ValueError(f"a {step} s published step is not a whole number of the output's {self.rec_s} s")
+        every = step // self.rec_s
+        out = np.full((steps, width), np.nan)
+        j0 = (a - self.t0) // self.rec_s
+        if j0 >= 0:
+            have = np.asarray(self.data[j0 : j0 + steps * every : every, k])
+            if have.ndim == 3:  # a channel's two ends
+                have = have.mean(axis=2)
+            out[: have.shape[0]] = have
+        return out
+
+
+def _bed(sediment_file: Path, gtm: Any, ssc: Constituents) -> Constituents | None:
+    """The settled bed and its erosion, cell by cell (gtm-sediment.patch,
+    <output>_bed.bin, written with GTM's output), averaged over each channel's
+    cells; none without the file."""
+    bed_file = sediment_file.with_name(sediment_file.stem + "_bed.bin")
+    if not bed_file.exists():
+        return None
+    ch = gtm["geometry/channel"][:]
+    n_cell = int(ch["end_cell"].max())
+    raw = np.fromfile(bed_file, dtype="<f4")
+    raw = raw[: raw.size // (2 * n_cell) * 2 * n_cell].reshape(-1, 2, n_cell)
+    members = [np.arange(s - 1, e) for s, e in zip(ch["start_cell"], ch["end_cell"])]
+    bed = np.stack([np.stack([raw[:, k, m].mean(axis=1) for m in members], axis=1) for k in (0, 1)], axis=1)
+    return Constituents(["bed_mud", "erosion"], bed, ssc.t0, ssc.rec_s)
+
+
+@dataclass(frozen=True)
+class _Quality:
+    """The water-quality outputs a run has (`write_days`)."""
+
+    ec: Constituents | None = None  # QUAL's channels
+    pool_ec: Constituents | None = None  # QUAL's reservoirs
+    temperature: Constituents | None = None
+    ssc: Constituents | None = None  # GTM's channel ends
+    bed: Constituents | None = None
+    sources: Constituents | None = None  # the fingerprint study's
+
+    def fields(self, a: int, steps: int, step: int, n: int) -> list[tuple]:
+        """The day's quality fields for `n` channels."""
+        out: list[tuple] = []
+        if self.ec is not None:
+            flat = self.ec.get(self.ec.names.index("ec"), a, steps, step, n).ravel().tolist()
+            out += [("ec", "uS/cm", True, flat), ("salinity", "psu", True, fdmr_py.practical_salinity(flat))]
+        if self.temperature is not None:
+            t = self.temperature.get(self.temperature.names.index("temp"), a, steps, step, n)
+            out.append(("temperature", "degC", True, t.ravel().tolist()))
+        if self.ssc is not None:
+            out.append(("ssc", "mg/L", True, self.ssc.get(self.ssc.names.index("ssc"), a, steps, step, n).ravel().tolist()))
+            if self.bed is not None:
+                for k, (name, unit) in enumerate((("bed_mud", "kg/m2"), ("erosion", "kg/m2/s"))):
+                    out.append((name, unit, True, self.bed.get(k, a, steps, step, n).ravel().tolist()))
+        if self.sources is not None:
+            for k, g in enumerate(self.sources.names):
+                share = np.clip(self.sources.get(k, a, steps, step, n) / 100.0, 0.0, 1.0)
+                out.append((f"source:{g}", "1", True, share.ravel().tolist()))
+        return out
+
+
+def _open_quality(stack: ExitStack, qual_file: Path | None, sources_file: Path | None, temp_file: Path | None,
+                  sediment_file: Path | None) -> _Quality:
+    ec = pool_ec = temperature = ssc = bed = sources = None
+    if qual_file:
+        h, chan = Constituents.open(stack, qual_file, "output/channel avg concentration")
+        if "ec" in chan.names:
+            # The reservoirs' records are on the channels' clock (study.with_hdf5_output).
+            ec, pool_ec = chan, Constituents(chan.names, h["output/reservoir concentration"], chan.t0, chan.rec_s)
+    if sources_file:
+        _, sources = Constituents.open(stack, sources_file, "output/channel avg concentration")
+    if sediment_file:
+        h, ssc = Constituents.open(stack, sediment_file, "output/channel concentration")
+        bed = _bed(Path(sediment_file), h, ssc)
+    if temp_file:
+        _, temperature = Constituents.open(stack, temp_file, "output/channel avg concentration")
+    return _Quality(ec, pool_ec, temperature, ssc, bed, sources)
+
+
+@dataclass(frozen=True)
+class _Junctions:
+    """Where each external flow joins the network (`write_days`): one element
+    per junction (in `node_ids` order), then one per pool."""
+
+    node_ids: list[int]
+    extras: Any  # grid.Extras
+    target: np.ndarray  # each external flow's element, -1 where it is none of them
+    is_export: np.ndarray  # whether each is one of the named exports
+
+    @classmethod
+    def of(cls, node_ids: list[int], extras: Any, exports: set[str] | None) -> _Junctions:
+        k_of = {n: i for i, n in enumerate(node_ids)}
+        k_of.update({("pool", p["id"]): len(node_ids) + j for j, p in enumerate(extras.pools)})
+        target = np.array([k_of.get(e["node"], -1) if "node" in e else k_of[("pool", e["pool"])] for e in extras.external])
+        is_export = np.array([e["name"] in (exports or set()) for e in extras.external])
+        return cls(node_ids, extras, target, is_export)
+
+    @property
+    def size(self) -> int:
+        return len(self.node_ids) + len(self.extras.pools)
+
+    def fields(self, qx: np.ndarray, height: np.ndarray, pool_ec: np.ndarray | None) -> list[tuple]:
+        """The day's node fields from HYDRO's external flows `qx` (m3/s,
+        positive into the system), its pools' water surface `height` (m) and,
+        with QUAL's output, the pools' ec."""
+        steps, n_aux, n_j = qx.shape[0], self.size, len(self.node_ids)
+        inflow = np.zeros((steps, n_aux))
+        export = np.zeros((steps, n_aux))
+        withdrawal = np.zeros((steps, n_aux))
+        ok = self.target >= 0
+        np.add.at(inflow.T, self.target[ok], np.clip(qx[:, ok], 0, None).T)
+        taken = np.clip(-qx, 0, None)
+        np.add.at(export.T, self.target[ok & self.is_export], taken[:, ok & self.is_export].T)
+        np.add.at(withdrawal.T, self.target[ok & ~self.is_export], taken[:, ok & ~self.is_export].T)
+        volume = np.full((steps, n_aux), np.nan)
+        for j, p in enumerate(self.extras.pools):
+            volume[:, n_j + j] = np.clip(height[:, j] - p["bottom_m"], 0, None) * p["area_m2"]
+        out = [
+            ("inflow", "m3/s", True, inflow.ravel().tolist()),
+            ("export", "m3/s", True, export.ravel().tolist()),
+            ("withdrawal", "m3/s", True, withdrawal.ravel().tolist()),
+            ("volume", "m3", False, volume.ravel().tolist()),
+        ]
+        if pool_ec is not None:
+            ec_nodes = np.full((steps, n_aux), np.nan)
+            ec_nodes[:, n_j:] = pool_ec
+            out.append(("ec", "uS/cm", True, ec_nodes.ravel().tolist()))
+            # Each pool's salinity, by the channels' own conversion (PSS-78), for the map's salinity layer.
+            out.append(("salinity", "psu", True, fdmr_py.practical_salinity(ec_nodes.ravel().tolist())))
+        return out
 
 
 def write_days(
@@ -82,53 +240,13 @@ def write_days(
       against each pool's water budget).
     """
     import h5py
-    import numpy as np
 
     out_dir.mkdir(parents=True, exist_ok=True)
     days = []
-    qh = h5py.File(qual_file, "r") if qual_file else None
-    k_ec = None
-    if qh is not None:
-        names = [x.decode().strip() for x in qh["output/constituent_names"][:]]
-        q_chan, q_pool = qh["output/channel avg concentration"], qh["output/reservoir concentration"]
-        q_t0 = tidefile_start(q_chan.attrs["start_time"][0])
-        q_step = interval_s(q_chan.attrs["interval"][0])  # QUAL's HDF5 output interval (study.with_hdf5_output: 15 minutes)
-        k_ec = names.index("ec") if "ec" in names else None
-    sh = h5py.File(sources_file, "r") if sources_file else None
-    if sh is not None:
-        s_names = [x.decode().strip() for x in sh["output/constituent_names"][:]]
-        s_chan = sh["output/channel avg concentration"]
-        s_t0 = tidefile_start(s_chan.attrs["start_time"][0])
-    gh = h5py.File(sediment_file, "r") if sediment_file else None
-    if gh is not None:  # GTM: concentration at each channel's two ends
-        g_names = [x.decode().strip() for x in gh["output/constituent_names"][:]]
-        g_chan = gh["output/channel concentration"]
-        g_t0 = tidefile_start(g_chan.attrs["start_time"][0])
-        k_ssc = g_names.index("ssc")
-        # The settled bed and its erosion, cell by cell (gtm-sediment.patch,
-        # <output>_bed.bin), averaged over each channel's cells.
-        bed_file = Path(sediment_file).with_name(Path(sediment_file).stem + "_bed.bin")
-        bed = None
-        if bed_file.exists():
-            ch = gh["geometry/channel"][:]
-            n_cell = int(ch["end_cell"].max())
-            raw = np.fromfile(bed_file, dtype="<f4")
-            raw = raw[: raw.size // (2 * n_cell) * 2 * n_cell].reshape(-1, 2, n_cell)
-            members = [np.arange(s - 1, e) for s, e in zip(ch["start_cell"], ch["end_cell"])]
-            bed = np.stack([np.stack([raw[:, k, m].mean(axis=1) for m in members], axis=1) for k in (0, 1)], axis=1)
-    th = h5py.File(temp_file, "r") if temp_file else None
-    if th is not None:
-        t_names = [x.decode().strip() for x in th["output/constituent_names"][:]]
-        t_chan = th["output/channel avg concentration"]
-        t_t0 = tidefile_start(t_chan.attrs["start_time"][0])
-        k_temp = t_names.index("temp")
-    with h5py.File(tidefile, "r") as f:
-        if node_ids is not None and extras is not None:
-            k_of = {n: i for i, n in enumerate(node_ids)}
-            k_of.update({("pool", p["id"]): len(node_ids) + j for j, p in enumerate(extras.pools)})
-            target = np.array([k_of.get(e["node"], -1) if "node" in e else k_of[("pool", e["pool"])] for e in extras.external])
-            is_export = np.array([e["name"] in (exports or set()) for e in extras.external])
-            n_aux = len(node_ids) + len(extras.pools)
+    with ExitStack() as stack:
+        quality = _open_quality(stack, qual_file, sources_file, temp_file, sediment_file)
+        f = stack.enter_context(h5py.File(tidefile, "r"))
+        junctions = _Junctions.of(node_ids, extras, exports) if node_ids is not None and extras is not None else None
         flow, area, stage = f["hydro/data/channel flow"], f["hydro/data/channel avg area"], f["hydro/data/channel stage"]
         # The tidefile's "channel stage" is depth above the channel bed at each end
         # (checked 25 Nov 2026: 59.9 ft over a bed at -54.5 ft at a main river
@@ -157,83 +275,18 @@ def write_days(
                 ("area", "m2", True, ar.ravel().tolist()),
                 ("level", "m", True, lv.ravel().tolist()),
             ]
-            quality = []
-            pool_ec = None
-            if k_ec is not None:
-                j0 = (a - q_t0) // q_step
-                ec = np.full((steps, n), np.nan)
-                pool_ec = np.full((steps, len(extras.pools) if extras else 0), np.nan)
-                if j0 >= 0:
-                    have = q_chan[j0 : j0 + steps, k_ec, :]
-                    ec[: have.shape[0]] = have
-                    if extras is not None:
-                        hp = q_pool[j0 : j0 + steps, k_ec, :]
-                        pool_ec[: hp.shape[0]] = hp
-                flat = ec.ravel().tolist()
-                quality += [
-                    ("ec", "uS/cm", True, flat),
-                    ("salinity", "psu", True, fdmr_py.practical_salinity(flat)),
-                ]
-            if th is not None:
-                j0 = (a - t_t0) // 900
-                temp = np.full((steps, n), np.nan)
-                if j0 >= 0:
-                    have = t_chan[j0 : j0 + steps, k_temp, :]
-                    temp[: have.shape[0]] = have
-                quality.append(("temperature", "degC", True, temp.ravel().tolist()))
-            if gh is not None:
-                j0 = (a - g_t0) // 900
-                ssc = np.full((steps, n), np.nan)
-                if j0 >= 0:
-                    have = g_chan[j0 : j0 + steps, k_ssc, :, :].mean(axis=2)
-                    ssc[: have.shape[0]] = have
-                quality.append(("ssc", "mg/L", True, ssc.ravel().tolist()))
-                if bed is not None:
-                    for k, (fname, unit) in enumerate((("bed_mud", "kg/m2"), ("erosion", "kg/m2/s"))):
-                        v = np.full((steps, n), np.nan)
-                        if j0 >= 0:
-                            have = bed[j0 : j0 + steps, k, :]
-                            v[: have.shape[0]] = have
-                        quality.append((fname, unit, True, v.ravel().tolist()))
-            if sh is not None:
-                j0 = (a - s_t0) // 900
-                for k, g in enumerate(s_names):
-                    share = np.full((steps, n), np.nan)
-                    if j0 >= 0:
-                        have = s_chan[j0 : j0 + steps, k, :]
-                        share[: have.shape[0]] = np.clip(have / 100.0, 0.0, 1.0)
-                    quality.append((f"source:{g}", "1", True, share.ravel().tolist()))
             fdmr_py.write_field_file(str(out_dir / f"{name}.fdf"), reach, 1, n, 1, steps, a, step, fields)
-            if quality:
-                fdmr_py.write_field_file(str(out_dir / f"{name}.quality.fdf"), f"{reach}:quality", 1, n, 1, steps, a, step, quality)
-            if node_ids is not None and extras is not None:
-                qx = f["hydro/data/qext flow"][i0:i1:every, :] * CFS  # positive into the system
-                inflow = np.zeros((steps, n_aux))
-                export = np.zeros((steps, n_aux))
-                withdrawal = np.zeros((steps, n_aux))
-                ok = target >= 0
-                np.add.at(inflow.T, target[ok], np.clip(qx[:, ok], 0, None).T)
-                taken = np.clip(-qx, 0, None)
-                np.add.at(export.T, target[ok & is_export], taken[:, ok & is_export].T)
-                np.add.at(withdrawal.T, target[ok & ~is_export], taken[:, ok & ~is_export].T)
-                volume = np.full((steps, n_aux), np.nan)
-                h = f["hydro/data/reservoir height"][i0:i1:every, :] * FT
-                for j, p in enumerate(extras.pools):
-                    volume[:, len(node_ids) + j] = np.clip(h[:, j] - p["bottom_m"], 0, None) * p["area_m2"]
-                node_fields = [
-                    ("inflow", "m3/s", True, inflow.ravel().tolist()),
-                    ("export", "m3/s", True, export.ravel().tolist()),
-                    ("withdrawal", "m3/s", True, withdrawal.ravel().tolist()),
-                    ("volume", "m3", False, volume.ravel().tolist()),
-                ]
-                if pool_ec is not None:
-                    ec_nodes = np.full((steps, n_aux), np.nan)
-                    ec_nodes[:, len(node_ids):] = pool_ec
-                    node_fields.append(("ec", "uS/cm", True, ec_nodes.ravel().tolist()))
-                    # Each pool's salinity, by the channels' own conversion (PSS-78), for the map's salinity layer.
-                    node_fields.append(("salinity", "psu", True, fdmr_py.practical_salinity(ec_nodes.ravel().tolist())))
+            q_fields = quality.fields(a, steps, step, n)
+            if q_fields:
+                fdmr_py.write_field_file(str(out_dir / f"{name}.quality.fdf"), f"{reach}:quality", 1, n, 1, steps, a, step, q_fields)
+            if junctions is not None:
+                pool_ec = None
+                if quality.pool_ec is not None:
+                    pool_ec = quality.pool_ec.get(quality.pool_ec.names.index("ec"), a, steps, step, len(extras.pools))
+                node_fields = junctions.fields(f["hydro/data/qext flow"][i0:i1:every, :] * CFS,
+                                               f["hydro/data/reservoir height"][i0:i1:every, :] * FT, pool_ec)
                 fdmr_py.write_field_file(
-                    str(out_dir / f"{name}.nodes.fdf"), f"{reach}:nodes", 1, n_aux, 1, steps, a, step, node_fields
+                    str(out_dir / f"{name}.nodes.fdf"), f"{reach}:nodes", 1, junctions.size, 1, steps, a, step, node_fields
                 )
                 links = f["hydro/data/reservoir flow"][i0:i1:every, :] * CFS
                 fdmr_py.write_field_file(
@@ -241,7 +294,4 @@ def write_days(
                     [("flow", "m3/s", False, links.ravel().tolist())],
                 )
             days.append(name)
-    for h in (qh, sh, th, gh):
-        if h is not None:
-            h.close()
     return days

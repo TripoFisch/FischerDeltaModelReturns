@@ -93,3 +93,20 @@ def test_every_day_is_written_with_its_junctions_and_pools(tmp_path):
         assert steps == 96
         assert got["export"][:, 1] == pytest.approx(50 * 0.3048**3, rel=1e-6)  # at the pumps' junction
         assert got["volume"][:, 3] == pytest.approx(3 * 0.3048 * 1e6, rel=1e-6)  # the pool, after the junctions
+
+
+def test_an_output_is_read_at_its_own_step():
+    """A quality output is read at the step its file states (#95): 5-minute
+    records give every third one at a 15-minute published step; GTM's two
+    channel ends are averaged; before the file's first record is missing."""
+    rec = np.arange(40, dtype=float)
+    data = np.stack([rec, 10 * rec], axis=1)[:, None, :]  # (record, constituent, channel)
+    c = fields.Constituents(["ec"], data, T0, 300)
+    got = c.get(0, T0 + 600, 4, 900, 2)
+    assert got[:, 0].tolist() == [2.0, 5.0, 8.0, 11.0]
+    assert got[:, 1].tolist() == [20.0, 50.0, 80.0, 110.0]
+    ends = fields.Constituents(["ssc"], np.stack([data, data + 2.0], axis=3), T0, 300)
+    assert ends.get(0, T0, 2, 900, 2)[:, 0].tolist() == [1.0, 4.0]
+    assert np.isnan(c.get(0, T0 - 900, 2, 900, 2)).all()
+    with pytest.raises(ValueError):
+        fields.Constituents(["ec"], data, T0, 3600).get(0, T0, 2, 900, 2)
