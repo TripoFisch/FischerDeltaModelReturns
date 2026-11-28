@@ -13,75 +13,9 @@
 // parcel belongs to one reach at a time, with its mass, so the total balances.
 
 import init, { Engine, MeshEngine, NetworkEngine, Region } from "./pkg/fdmr_wasm.js";
-import type { Frame, Layer, LineFrame, MeshFrame, NetworkFrame, Reply, Request, Words } from "../compute-interface/messages";
+import { formatProblem, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry } from "../compute-interface/format";
+import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Reply, Request, Words } from "../compute-interface/messages";
 
-interface ReachEntry {
-  source_groups?: { id: string; label?: string; colour?: string }[];
-  id: string;
-  kind?: string;
-  certainty: number[];
-  network?: boolean;
-  dims?: number;
-  time?: { days: string[]; start?: string; step_s?: number };
-  quality_fields?: string[];
-  /** A network reach with a sediment run: the mud's settling velocity (#16). */
-  sediment?: { settling_velocity_m_s: number };
-}
-interface Junction {
-  node: number;
-  element: number;
-  fraction: number;
-  x: number;
-  y: number;
-}
-interface Handoff {
-  from: string;
-  to: string;
-  node?: number;
-  /** A river reach ending on another: where along it, m. */
-  at_m?: number;
-  /** The water-source group the giving reach's water belongs to. */
-  source?: string;
-  owned?: number[];
-  /** Where the join's line crosses a channel (docs/format.md, handoffs). */
-  cuts?: Cut[];
-  junctions?: Junction[];
-  /** A network's exports that carry on into the canals: each enters this junction of the `to` network. */
-  outlets?: { export: string; node: number }[];
-}
-interface Cut {
-  element: number;
-  at: number;
-  inside: "up" | "down";
-  x: number;
-  y: number;
-}
-interface Index {
-  timezone?: string;
-  time: { start: string; step_s: number; days: string[] };
-  now: string;
-  reaches: ReachEntry[];
-  handoffs?: Handoff[];
-}
-interface LineGeometry {
-  elements: { start_m: number; end_m: number; width_m?: number; fickian_m?: number }[];
-}
-interface NetworkGeometry {
-  elements: { id: number; up: number; down: number; end_m: number; width_m?: number }[];
-  nodes: { id: number; kind?: string }[];
-  pools?: { id: string; area_m2?: number; points?: [number, number][] }[];
-  exports?: { name: string; node?: number; pool?: string }[];
-  links?: { pool: string; node: number }[];
-}
-interface MeshGeometry {
-  x: number[];
-  y: number[];
-  depth_m: number[];
-  triangles: [number, number, number][];
-  edges: Record<string, [number, number][]>;
-  /** Each node's horizontal diffusivity, m²/s, where published (#10). */
-  diffusivity_m2s?: number[];
-}
 interface MeshRelease {
   triangle: number;
   w1: number;
@@ -277,6 +211,8 @@ async function open(cycle: string, reach: string, n: number): Promise<void> {
     fetch(`${cycle}/index.json`).then((r) => r.json()),
     fetch(`${cycle}/geometry/${reach}.json`).then((r) => r.json()),
   ])) as [Index, LineGeometry];
+  const problem = formatProblem(ix);
+  if (problem) throw new Error(`This cycle cannot be read: ${problem}.`);
   index = ix;
   riverId = reach;
   cycleUrl = cycle;
@@ -756,6 +692,27 @@ function meshLayer(e: MeshEngine): { particleValue?: Float32Array; particleShare
   return { particleValue: layer === "level" ? centred(v) : v };
 }
 
+/** The region's mass balance, copied out of the engine for posting. */
+function massBalance(r: Region): MassBalance {
+  const b = r.mass_balance();
+  const out = {
+    released: b.released,
+    inWater: b.in_water,
+    pastEnd: b.past_end,
+    decayed: b.decayed,
+    pumped: b.exported,
+    diverted: b.diverted,
+    toSea: b.to_sea,
+    toOcean: b.mesh_to_sea,
+    inCanals: b.canal_in_water,
+    downCanals: b.canal_exported,
+    onBed: b.on_bed,
+    lostAtJoin: b.lost_at_join,
+  };
+  b.free();
+  return out;
+}
+
 function frame(seq?: number): void {
   if (!engine) return;
   const t = engine.time();
@@ -774,7 +731,6 @@ function frame(seq?: number): void {
         parcelElement: e.parcel_element(),
         parcelFraction: e.parcel_fraction(),
         parcelConcentration: e.parcel_concentration(),
-        massBalance: e.mass_balance(),
         ...networkLayer(e),
       };
     });
@@ -791,7 +747,6 @@ function frame(seq?: number): void {
         parcelTriangle: e.parcel_triangle(),
         parcelWeights: e.parcel_weights(),
         parcelConcentration: e.parcel_concentration(),
-        massBalance: e.mass_balance(),
         ...meshLayer(e),
       };
     });
@@ -820,7 +775,7 @@ function frame(seq?: number): void {
     particleSpeed: engine.particle_speed(),
     parcelX: engine.parcel_x(),
     parcelConcentration: engine.parcel_concentration(),
-    massBalance: region!.mass_balance(), // every reach together (see Frame.massBalance)
+    massBalance: massBalance(region!),
     certainty: c,
     words: words(c, t),
     lines: lineFrames,

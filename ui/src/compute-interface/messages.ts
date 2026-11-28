@@ -66,8 +66,6 @@ export interface NetworkFrame {
   parcelFraction: Float32Array;
   /** Concentration where each parcel is, kg/m3. */
   parcelConcentration: Float64Array;
-  /** [released, in water, taken by the pumps, taken by other diversions, out to sea, broken down], kg. */
-  massBalance: Float64Array;
   /** The layer's value where each flow particle is (NaN where there is none). */
   particleValue?: Float32Array;
   /** For the water-source layer: each particle's shares, `sources` of them per particle. */
@@ -88,10 +86,36 @@ export interface MeshFrame {
   parcelWeights: Float32Array;
   /** Depth-averaged concentration where each parcel is, kg/m3. */
   parcelConcentration: Float64Array;
-  /** [released, in water, out to sea, handed on, broken down], kg. */
-  massBalance: Float64Array;
   particleValue?: Float32Array;
   particleShares?: Float32Array;
+}
+
+/** Where the released mass is, every reach together, kg. Mass handed from one
+ * reach to the next is counted once; the rest add up to `released`. */
+export interface MassBalance {
+  released: number;
+  /** In the water of the rivers, networks and meshes (not the canals). */
+  inWater: number;
+  /** Past the end of a river that hands on to nothing. */
+  pastEnd: number;
+  /** Broken down (decay). */
+  decayed: number;
+  /** Taken by the pumps (a network's named exports), not carried on into a canal. */
+  pumped: number;
+  /** Taken by a network's other diversions, such as farm intakes. */
+  diverted: number;
+  /** Out of a network at its sea boundary. */
+  toSea: number;
+  /** Out of a mesh to the open ocean. */
+  toOcean: number;
+  /** In the export canals. */
+  inCanals: number;
+  /** Carried on down the canals beyond the map. */
+  downCanals: number;
+  /** Bound to sediment and settled on a network's bed. */
+  onBed: number;
+  /** Lost at a join between reaches: handed on where no reach could take it. */
+  lostAtJoin: number;
 }
 
 /** A snapshot of the water at one moment. */
@@ -108,14 +132,8 @@ export interface Frame {
   /** Parcels in the water: chainage (m) and concentration where each is (kg/m3). */
   parcelX: Float64Array;
   parcelConcentration: Float64Array;
-  /** Every reach together, kg: [released so far, in the water, past the end of
-   * the last reach, broken down, taken by the pumps, taken by other diversions,
-   * out of a network at its sea boundary, out of a mesh to the open ocean,
-   * in the export canals so far, carried on down the canals beyond the map,
-   * bound to sediment and settled on a network's bed, lost at a join between
-   * reaches (handed on where no reach could take it)]: 12 slots.
-   * Mass handed from one reach to the next is counted once. */
-  massBalance: Float64Array;
+  /** Every reach together. */
+  massBalance: MassBalance;
   /** Certainty of the flow at this moment, 1 down toward 0 (specification 8.2). */
   certainty: number;
   /** The same in words, for the timeline. */

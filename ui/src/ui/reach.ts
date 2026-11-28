@@ -2,11 +2,7 @@
 // The compute engine answers in chainage (m along the reach); this turns
 // chainage into longitude and latitude using the published element lines.
 
-export interface ReachGeometry {
-  /** `width_m`: the water's width there (docs/format.md). */
-  elements: { start_m: number; end_m: number; width_m?: number }[];
-  lines: [number, number][][];
-}
+import type { LineGeometry } from "../compute-interface/format";
 
 const M_PER_DEG_LAT = 111_195;
 
@@ -14,7 +10,7 @@ export class Reach {
   private starts: Float64Array;
   private cum: Float64Array[]; // cumulative length along each element's line, 0..1
 
-  constructor(readonly geometry: ReachGeometry) {
+  constructor(readonly geometry: LineGeometry) {
     this.starts = Float64Array.from(geometry.elements.map((e) => e.start_m));
     this.cum = geometry.lines.map(cumulative);
   }

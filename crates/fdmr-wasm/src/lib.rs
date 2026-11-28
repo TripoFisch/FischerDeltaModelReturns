@@ -156,13 +156,6 @@ impl Engine {
     pub fn concentration(&self) -> Vec<f64> {
         self.core.borrow().concentration()
     }
-
-    /// [released, in water, past the end, decayed], kg.
-    #[must_use]
-    pub fn mass_balance(&self) -> Vec<f64> {
-        let b = self.core.borrow().mass_balance();
-        vec![b.released, b.in_water, b.past_end, b.decayed]
-    }
 }
 
 /// Parcels and flow particles moving through a channel network (a network reach).
@@ -465,22 +458,6 @@ impl NetworkEngine {
         self.core.borrow().parcel_concentration()
     }
 
-    /// [released, in water, exported, diverted, out to sea, broken down, handed on], kg.
-    #[must_use]
-    pub fn mass_balance(&self) -> Vec<f64> {
-        let b = self.core.borrow().balance();
-        vec![
-            b.released,
-            b.in_water,
-            b.exported,
-            b.diverted,
-            b.to_sea,
-            b.decayed,
-            b.handed_on,
-            b.on_bed,
-        ]
-    }
-
     /// Each channel's mean velocity now, m/s, positive downstream.
     #[must_use]
     pub fn velocities(&self) -> Vec<f32> {
@@ -687,13 +664,6 @@ impl MeshEngine {
     pub fn parcel_concentration(&self) -> Vec<f64> {
         self.core.borrow().parcel_concentration()
     }
-
-    /// [released, in water, out to sea, handed on, broken down], kg.
-    #[must_use]
-    pub fn mass_balance(&self) -> Vec<f64> {
-        let b = self.core.borrow().balance();
-        vec![b.released, b.in_water, b.to_sea, b.handed_on, b.decayed]
-    }
 }
 
 /// A region's reaches run together (`fdmr_compute::region`): the region steps
@@ -811,28 +781,68 @@ impl Region {
         self.core.time()
     }
 
-    /// Every reach's mass together, kg: [released, in water, past the end of
-    /// a river that hands on to nothing, broken down, exported, diverted, to
-    /// sea from a network, to sea from a mesh, in a canal, carried on down a
-    /// canal, on the bed, lost at a join].
+    /// Every reach's mass together, kg (`RegionBalance`).
     #[must_use]
-    pub fn mass_balance(&self) -> Vec<f64> {
+    pub fn mass_balance(&self) -> RegionBalance {
         let b = self.core.balance();
-        vec![
-            b.released,
-            b.in_water,
-            b.past_end,
-            b.decayed,
-            b.exported,
-            b.diverted,
-            b.to_sea,
-            b.mesh_to_sea,
-            b.canal_in_water,
-            b.canal_exported,
-            b.on_bed,
-            b.lost_at_join,
-        ]
+        RegionBalance {
+            released: b.released,
+            in_water: b.in_water,
+            past_end: b.past_end,
+            decayed: b.decayed,
+            exported: b.exported,
+            diverted: b.diverted,
+            to_sea: b.to_sea,
+            mesh_to_sea: b.mesh_to_sea,
+            canal_in_water: b.canal_in_water,
+            canal_exported: b.canal_exported,
+            on_bed: b.on_bed,
+            lost_at_join: b.lost_at_join,
+        }
     }
+}
+
+/// Every reach's mass together, kg. Mass handed from one reach to the next is
+/// counted once.
+#[wasm_bindgen]
+#[derive(Debug, Clone, Copy)]
+pub struct RegionBalance {
+    /// Released so far.
+    #[wasm_bindgen(readonly)]
+    pub released: f64,
+    /// In the water, every reach but the canals.
+    #[wasm_bindgen(readonly)]
+    pub in_water: f64,
+    /// Past the end of a river that hands on to nothing.
+    #[wasm_bindgen(readonly)]
+    pub past_end: f64,
+    /// Broken down (decay).
+    #[wasm_bindgen(readonly)]
+    pub decayed: f64,
+    /// Taken by a network's named exports (the pumps), not carried on into a canal.
+    #[wasm_bindgen(readonly)]
+    pub exported: f64,
+    /// Taken by a network's other diversions.
+    #[wasm_bindgen(readonly)]
+    pub diverted: f64,
+    /// Out of a network at its sea boundary.
+    #[wasm_bindgen(readonly)]
+    pub to_sea: f64,
+    /// Out of a mesh to the open ocean.
+    #[wasm_bindgen(readonly)]
+    pub mesh_to_sea: f64,
+    /// In the export canals.
+    #[wasm_bindgen(readonly)]
+    pub canal_in_water: f64,
+    /// Carried on down the canals beyond the map.
+    #[wasm_bindgen(readonly)]
+    pub canal_exported: f64,
+    /// Bound to sediment and settled on a network's bed.
+    #[wasm_bindgen(readonly)]
+    pub on_bed: f64,
+    /// Lost at a join: handed on where no reach could take it.
+    #[wasm_bindgen(readonly)]
+    pub lost_at_join: f64,
 }
 
 impl Default for Region {

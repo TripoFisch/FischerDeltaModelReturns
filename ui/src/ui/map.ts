@@ -22,7 +22,8 @@ setWorkerUrl(mapWorkerUrl);
 addProtocol("pmtiles", new Protocol().tile);
 import type { Frame } from "../compute-interface/messages";
 import { blend, colour, fade } from "./layers";
-import type { MeshGeometry, MeshPlace } from "./mesh";
+import type { MeshGeometry, NetworkGeometry } from "../compute-interface/format";
+import type { MeshPlace } from "./mesh";
 import type { NetworkPlace } from "./network";
 import type { Reach } from "./reach";
 
@@ -122,11 +123,6 @@ export function createMap(container: HTMLElement, reach: Reach, region: string):
     });
   });
   return map;
-}
-
-interface NetworkGeometry {
-  elements: { id: number }[];
-  lines: [number, number][][];
 }
 
 /** Draw a channel network's channels (docs/format.md, network reaches), each

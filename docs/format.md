@@ -2,7 +2,7 @@
 
 The model runner writes this format and the compute engine reads it (specification sections 4.2 and 8.3). It names no place: every region and every model kind uses it unchanged.
 
-Only this format carries a version number (specification section 4.3). A reader refuses a file whose major version it does not know, rather than misreading it.
+Only this format carries a version number (specification section 4.3). A reader refuses a file whose major version it does not know, rather than misreading it. The viewer's reader declares the JSON half in `ui/src/compute-interface/format.ts` and checks index.json's `format` and `format_version` there before reading anything else.
 
 ## Files
 
@@ -195,7 +195,7 @@ Where a network reach meets a mesh reach that covers some of its water (the Delt
 
 - `owned`: the network's channels lying in the mesh's water from end to end. The network still publishes their flow; nothing is tracked in them, and a reader does not draw them.
 - `cuts`: every channel with one end in the mesh's water, cut where it enters (`at`, 0 to 1 along the channel from its upstream end; `inside`, which end is the mesh's). The network draws and tracks only its own part. A parcel or flow particle carried past the cut toward the mesh passes to the mesh at `x`, `y` (the cut's place in the mesh's coordinates, just inside it). One crossing the mesh's handoff edges (named after the network, in its geometry's `edges`) comes back at the nearest cut, into that channel's own part, moving out. Cuts are numbered in the order listed, across all of a network's joins.
-- `junctions`: any junction inside the mesh where one of the network's own channels, wholly outside, meets an owned one: it serves as that channel's cut, at its end (`element`, entered at its upstream end for `fraction` 0, downstream for 1).
+- `junctions`: any junction inside the mesh where one of the network's own channels, wholly outside, meets an owned one: it serves as that channel's cut, at its end (`element`, entered at its upstream end for `fraction` 0, downstream for 1). Here `node` is the junction's index in the network geometry's `nodes` list and `id` its id; everywhere else in the format (a handoff's `node`, `outlets`, `links`, `exports`, a pool's `nodes`, an element's `up` and `down`) a junction is named by its id.
 
 The model runner makes the mesh's flow through its edges by each cut equal the network's flow in that channel at the cut, hour by hour, and the mesh's water quality meet the network's there (specification 7.4; published as the mesh reach's `outflow_correction` and `quality_seam`).
 
@@ -257,6 +257,7 @@ The fields follow in descriptor order. Each field is `steps x layers x elements`
 | `area` | m2 | Cross-section area (1D) |
 | `dispersion` | m2/s | Longitudinal dispersion coefficient (1D) |
 | `lateral_mixing` | m2/s | Lateral mixing across the channel, ε = 0.23 d u* (optional; with the geometry's `width_m`, a reader spreads parcels by the cross-channel shear, issue #29) |
+| `storage_ratio` | 1 | Dead-zone ratio β, the groyne fields' share of the cross-section (optional; a river reach with groyne fields, issue #27; `fdmr_plugins.river_routing.storage`): a reader holds a share β/(1 + β) of the parcels in storage, so a cloud lags the water by about β (van Mazijk 1996) |
 | `level` | m | Water surface elevation against the region's datum |
 | `temperature` | degC | Water temperature |
 | `salinity` | psu | Salinity |

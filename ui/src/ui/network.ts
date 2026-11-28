@@ -3,30 +3,13 @@
 // channels) and a fraction along it; this turns those into longitude and
 // latitude using the published channel lines and junction positions.
 
+import type { Cut, NetworkGeometry } from "../compute-interface/format";
 import { cumulative, metres, pointOnLine } from "./reach";
 
-/** Where the join's line crosses a channel: the part beyond `at` on the
- * `inside` side is another reach's (docs/format.md, handoffs). */
-export interface ChannelCut {
-  element: number;
-  at: number;
-  inside: "up" | "down";
-}
-
 /** The network's own part of a channel: (from, to) as fractions along it. */
-export function ownPart(cut: ChannelCut | undefined): [number, number] {
+export function ownPart(cut: Cut | undefined): [number, number] {
   if (!cut) return [0, 1];
   return cut.inside === "down" ? [0, cut.at] : [cut.at, 1];
-}
-
-export interface NetworkGeometry {
-  /** `width_m`: the channel's mean water-surface width (docs/format.md). */
-  elements: { id: number; up: number; down: number; end_m: number; width_m?: number }[];
-  nodes: { id: number; lon: number; lat: number; kind?: string }[];
-  lines: [number, number][][];
-  /** `lon`, `lat`: where the pool lies, if published. `points`: places spread
-   * evenly over its mapped water, if published, to draw what is in it on the water. */
-  pools?: { id: string; nodes: number[]; area_m2: number; lon?: number; lat?: number; points?: [number, number][] }[];
 }
 
 export class NetworkPlace {
@@ -38,9 +21,9 @@ export class NetworkPlace {
   readonly hidden: Set<number>;
 
   /** Channels cut by the join: shown and offered only on the network's side. */
-  readonly cut: Map<number, ChannelCut>;
+  readonly cut: Map<number, Cut>;
 
-  constructor(readonly id: string, readonly geometry: NetworkGeometry, hidden: number[] = [], cuts: ChannelCut[] = []) {
+  constructor(readonly id: string, readonly geometry: NetworkGeometry, hidden: number[] = [], cuts: Cut[] = []) {
     this.hidden = new Set(hidden);
     this.cut = new Map(cuts.map((c) => [c.element, c]));
     this.cum = geometry.lines.map(cumulative);

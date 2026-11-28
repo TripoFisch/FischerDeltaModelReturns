@@ -4,16 +4,15 @@
   import { onMount } from "svelte";
   import type { Map } from "maplibre-gl";
   import { connect } from "../compute-interface/connect";
-  import type { Frame, Layer, Ready, Words } from "../compute-interface/messages";
+  import type { Frame, Layer, MassBalance, Ready, Words } from "../compute-interface/messages";
   import text from "../../../text/en.json";
-  import { Reach, type ReachGeometry } from "./reach";
+  import type { Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry } from "../compute-interface/format";
+  import { Reach } from "./reach";
   import { addMesh, createMap, drawFrame, widenView } from "./map";
-  import { MeshPlace, type MeshGeometry } from "./mesh";
+  import { MeshPlace } from "./mesh";
   import { legend } from "./layers";
-  import { NetworkPlace, type ChannelCut, type NetworkGeometry } from "./network";
+  import { NetworkPlace } from "./network";
   import { addOverlays, drawIsohaline, isohalineAt, showOverlay, STRUCTURE_COLOUR, type Overlays, type Station, type Structure } from "./overlays";
-  /** A join between reaches, as index.json gives it (docs/format.md, handoffs). */
-  type Join = { from: string; to?: string; owned?: number[]; cuts?: ChannelCut[] };
 
   const params = new URLSearchParams(location.search);
   const region = params.get("region") ?? "sf-bay-delta";
@@ -35,7 +34,7 @@
   let playing = $state(false);
   let hoursPerSecond = $state(2);
   let t = $state(0);
-  let balance = $state<number[]>(new Array(12).fill(0)); // the slots of Frame.massBalance
+  let balance = $state<MassBalance | null>(null);
   let fickianM = $state<number | null>(null);
   const LAYERS: Layer[] = ["plain", "contaminant", "speed", "temperature", "salinity", "sediment", "level", "source"];
   let layer = $state<Layer>("plain");
@@ -142,7 +141,7 @@
     } else if (f.seq === undefined && !busy) {
       t = f.t;
     }
-    balance = Array.from(f.massBalance);
+    balance = f.massBalance;
     fickianM = f.fickianM;
     sources = f.sourceLabels.map((label, j) => ({ label, colour: f.sourceColours[j] }));
     words = f.words;
@@ -243,10 +242,10 @@
     engine.onReply((r) => {
       if (r.type === "ready") {
         // Channels a mesh reach tracks (index.json handoffs) are left to it.
-        const ix = fetch(`${cycle}/index.json`).then((x) => x.json());
-        const joins = ix.then((x: { handoffs?: Join[] }) => x.handoffs ?? []);
+        const ix = fetch(`${cycle}/index.json`).then((x) => x.json() as Promise<Index>);
+        const joins = ix.then((x) => x.handoffs ?? []);
         // What is drawn over the water: X2 and the stations (overlays.json).
-        ix.then((x: { overlays?: string }) => (x.overlays ? fetch(`${cycle}/${x.overlays}`).then((o) => o.json()) : null))
+        ix.then((x) => (x.overlays ? fetch(`${cycle}/${x.overlays}`).then((o) => o.json()) : null))
           .then((o: Overlays | null) => {
             if (!o) return;
             overlays = o;
@@ -263,10 +262,10 @@
         for (const id of r.lines) {
           fetch(`${cycle}/geometry/${id}.json`)
             .then((x) => x.json())
-            .then((g: ReachGeometry) => lineReaches.set(id, new Reach(g)));
+            .then((g: LineGeometry) => lineReaches.set(id, new Reach(g)));
         }
         for (const id of r.networks) {
-          Promise.all([fetch(`${cycle}/geometry/${id}.json`).then((x) => x.json()), joins]).then(([g, hs]: [NetworkGeometry, Join[]]) => {
+          Promise.all([fetch(`${cycle}/geometry/${id}.json`).then((x) => x.json()), joins]).then(([g, hs]: [NetworkGeometry, Handoff[]]) => {
             const mine = hs.filter((h) => h.from === id && r.meshes.length);
             const place = new NetworkPlace(id, g, mine.flatMap((h) => h.owned ?? []), mine.flatMap((h) => h.cuts ?? []));
             nets.push(place);
@@ -288,9 +287,9 @@
     });
     try {
       // The main reach: the cycle's first river-routing reach (the publisher's own choice).
-      const index = (await fetch(`${cycle}/index.json`, { cache: "no-store" }).then((r) => r.json())) as { reaches: { id: string; kind: string }[] };
+      const index = (await fetch(`${cycle}/index.json`, { cache: "no-store" }).then((r) => r.json())) as Index;
       const main = (index.reaches.find((x) => x.kind === "river-routing") ?? index.reaches[0]).id;
-      const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as ReachGeometry;
+      const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
       reach = new Reach(geometry);
       map = createMap(mapEl, reach, region);
       map.on("click", (e) => {
@@ -395,24 +394,25 @@
           <span>{text.click_the_river}</span> <button onclick={() => (placing = false)}>{text.cancel}</button>
         {:else}
           <button onclick={() => (placing = true)}>{text.add_pollutant}</button>
-          {#if balance[0] > 0}
+          {#if balance && balance.released > 0}
             <button onclick={() => request({ type: "clear" })}>{text.clear}</button>
           {/if}
         {/if}
       </div>
-      {#if balance[0] > 0}
+      {#if balance && balance.released > 0}
+        {@const b = balance}
         <div class="balance">
-          {text.mass_in_water}: {balance[1].toFixed(1)} kg
-          {#if balance[8] > 0} · {text.mass_in_canals}: {balance[8].toFixed(1)} kg{/if}
-          {#if balance[9] > 0} · {text.mass_down_canals}: {balance[9].toFixed(1)} kg{/if}
-          {#if balance[4] > 0} · {text.mass_pumped}: {balance[4].toFixed(1)} kg{/if}
-          {#if balance[5] > 0} · {text.mass_diverted}: {balance[5].toFixed(1)} kg{/if}
-          {#if balance[6] > 0} · {text.mass_to_sea}: {balance[6].toFixed(1)} kg{/if}
-          {#if balance[7] > 0} · {text.mass_to_ocean}: {balance[7].toFixed(1)} kg{/if}
-          {#if balance[10] > 0} · {text.mass_on_bed}: {balance[10].toFixed(1)} kg{/if}
-          {#if balance[11] > 0} · {text.mass_lost_at_join}: {balance[11].toFixed(1)} kg{/if}
-          {#if balance[2] > 0} · {text.mass_past_end}: {balance[2].toFixed(1)} kg{/if}
-          · {text.mass_decayed}: {balance[3].toFixed(1)} kg
+          {text.mass_in_water}: {b.inWater.toFixed(1)} kg
+          {#if b.inCanals > 0} · {text.mass_in_canals}: {b.inCanals.toFixed(1)} kg{/if}
+          {#if b.downCanals > 0} · {text.mass_down_canals}: {b.downCanals.toFixed(1)} kg{/if}
+          {#if b.pumped > 0} · {text.mass_pumped}: {b.pumped.toFixed(1)} kg{/if}
+          {#if b.diverted > 0} · {text.mass_diverted}: {b.diverted.toFixed(1)} kg{/if}
+          {#if b.toSea > 0} · {text.mass_to_sea}: {b.toSea.toFixed(1)} kg{/if}
+          {#if b.toOcean > 0} · {text.mass_to_ocean}: {b.toOcean.toFixed(1)} kg{/if}
+          {#if b.onBed > 0} · {text.mass_on_bed}: {b.onBed.toFixed(1)} kg{/if}
+          {#if b.lostAtJoin > 0} · {text.mass_lost_at_join}: {b.lostAtJoin.toFixed(1)} kg{/if}
+          {#if b.pastEnd > 0} · {text.mass_past_end}: {b.pastEnd.toFixed(1)} kg{/if}
+          · {text.mass_decayed}: {b.decayed.toFixed(1)} kg
         </div>
         {#if fickianM !== null}
           <div class="balance">{text.fickian_note.replace("{km}", fickianM >= 10_000 ? (fickianM / 1000).toFixed(0) : (fickianM / 1000).toFixed(1))}</div>

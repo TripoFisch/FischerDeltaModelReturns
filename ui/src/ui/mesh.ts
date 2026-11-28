@@ -3,14 +3,8 @@
 // its second and third nodes); this turns those into longitude and latitude
 // using the published node positions, and finds the triangle under a click.
 
+import type { MeshGeometry } from "../compute-interface/format";
 import { metres } from "./reach";
-
-export interface MeshGeometry {
-  lon: number[];
-  lat: number[];
-  triangles: [number, number, number][];
-  edges: Record<string, [number, number][]>;
-}
 
 export class MeshPlace {
   constructor(readonly id: string, readonly geometry: MeshGeometry) {}
