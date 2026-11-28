@@ -1,8 +1,18 @@
-# Fischer Delta Model Returns: Build Plan
+# History: the build plan, and what became of it
 
-Draft for discussion · 24 November 2026 · Builds the [specification, version 1.0](specification.md)
+The build plan was written on 24 November 2026, before any code, to build the [specification](specification.md). Notes were added to it as each piece was built. It is kept here as the record of how the build went, and it is no longer updated. Where it disagrees with the specification or the code, they are right. The remaining work is tracked in the repository's issues, by milestone (1.0, then 2.0).
 
-Nothing has been built yet. This plan says what will be built, in what order, how we will know each step is done, and what has to be decided or done by people before code starts.
+Since it was written:
+
+- **Nothing had been built** when it was drafted. Its phase tables now hold dated notes on what was built.
+- **Decision 6 was changed.** Finished files are not pushed to the web edge over rsync. Instead the model runner serves the viewer and its files with its own Caddy (`runner/web`), and the web edge (container 703) forwards `tripofisch.com/sturgeon/bay-delta/` to it. This was approved on 25 November 2026; see specification 9.3.
+- **No letter to DWR was needed** (section 3). HEClib v6 is built from DWR's public source, so question 2 in section 7, which speaks of "the one DWR letter", is out of date.
+- **Several "After launch" items were built before launch:**
+  - every river from its dam (spec 3.13, issue #4);
+  - sediment transport in the Delta (spec 3.12, issue #16);
+  - the second region, the Rhine-Meuse delta (issue #23).
+
+  Of the rest, bioaccumulation (with #32) and river levels and floods (#48) are in the 2.0 milestone.
 
 ## 1. How the build runs
 

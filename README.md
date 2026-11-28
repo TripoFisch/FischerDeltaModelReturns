@@ -2,15 +2,26 @@
 
 Where water goes from Shasta Dam to the Golden Gate: now, over the last 14 days and over the next 14, shown as moving particles on a map. A free, non-commercial visualization, called **Sturgeon** on TripoFisch.
 
-**Live site: [tripofisch.com/sturgeon](https://tripofisch.com/sturgeon/)** (the project's page; the interactive viewer launches from it).
+**Live site: [tripofisch.com/sturgeon](https://tripofisch.com/sturgeon/)** (the project's page; the interactive viewer launches from it). The engine serves any geography: a second region, the Rhine-Meuse delta, runs at [tripofisch.com/sturgeon/rhine-meuse/](https://tripofisch.com/sturgeon/rhine-meuse/).
 
-- [Specification](docs/specification.md), version 1.0
-- [Build plan](docs/build-plan.md)
-- [Published flow-field format](docs/format.md)
-- [How it works](docs/how-it-works.md): block diagrams of the data flow, a cycle and the validation
-- [The maths](docs/maths.md), kind of water by kind, with sources
-- [Parameters](docs/parameters.md): every number the model is set with, where, and its source
-- [References](docs/references.md): every source, in full, and where it is used
+## Start here
+
+Read these in order:
+
+1. [How it works](docs/how-it-works.md): block diagrams of the data flow, one cycle, the validation and where it runs, each box naming its code.
+2. [Specification](docs/specification.md), section 4: the architecture and the seams between modules. The rest of the specification says what the app does and why.
+3. [The maths](docs/maths.md), kind of water by kind, each with its sources and the tests that check it.
+4. [Published flow-field format](docs/format.md): what the model runner writes and the viewer reads.
+
+Then, as needed:
+
+- [Parameters](docs/parameters.md): every number the model is set with, where it is set, and its source.
+- [References](docs/references.md): every source, in full, and where it is used.
+- [Run times](docs/run-times.md): what each part costs on the model runner.
+- [History](docs/history.md): the build plan of 24 November 2026, and notes on how each piece was built.
+- [runner/README.md](runner/README.md): setting up and updating the model runner. [runner/dsm2/README.md](runner/dsm2/README.md): building DWR's DSM2 on Linux.
+
+The remaining work is in the repository's issues, by milestone (1.0, then 2.0).
 
 ## Layout
 
@@ -19,25 +30,58 @@ The code is built from separate modules with explicit seams (specification secti
 | Folder | Module | Language |
 | --- | --- | --- |
 | `crates/fdmr-math` | Math library: pure calculation, nothing about any place | Rust |
-| `crates/fdmr-format` | Published flow-field format: reader and writer | Rust |
-| `python/` | Model runner, model-kind plug-ins, data adapters, local data store | Python |
-| `ui/` | The UI: display only | TypeScript |
-| `regions/` | Region packages: data only | TOML |
-| `text/` | On-screen words: data only | |
-| `runner/dsm2` | Builds DWR's DSM2 natively on Linux | Shell |
-| `runner/schedule` | The model runner's cycles (systemd timers): river hourly, Delta and Bay every 6 hours | Shell |
-| `runner/web` | The viewer's web server (Caddy) on the model runner, behind tripofisch.com/sturgeon/bay-delta/; `deploy_app.sh` puts a new UI build live | Caddyfile, shell |
+| `crates/fdmr-format` | Published flow-field format: binary field files, reader and writer | Rust |
+| `crates/fdmr-compute` | Compute engine: parcels and flow particles through rivers, networks and meshes | Rust |
+| `crates/fdmr-wasm` | The compute engine compiled to WebAssembly, for the viewer's web worker | Rust |
+| `crates/fdmr-py` | Python bindings to the math library and the format (`fdmr_py`) | Rust |
+| `python/` | Model runner (`fdmr_runner`), model-kind plug-ins (`fdmr_plugins`), data adapters (`fdmr_adapters`), local data store (`fdmr_store`), geography helpers (`fdmr_geo`) | Python |
+| `ui/src` | The viewer: the compute interface and format types (`compute-interface`), the engine's web worker (`compute`), and the display only (`ui`) | TypeScript, Svelte |
+| `ui/public` | The reading pages beside the map: assumptions, checks, references, the sturgeon forecast, experiments, nightly runs | HTML, JavaScript |
+| `regions/` | Region packages: data only | TOML, JSON |
+| `text/` | On-screen words: data only | JSON |
+| `runner/dsm2` | Builds DWR's DSM2 natively on Linux, with the one published GTM patch | Shell, Fortran |
+| `runner/schedule` | The model runner's cycles (systemd timers): rivers hourly, Delta and Bay every 6 hours, a nightly hindcast | Shell |
+| `runner/web` | The viewer's web server (Caddy) on the model runner, behind tripofisch.com/sturgeon/; `deploy_app.sh` puts a new viewer build live | Caddyfile, shell |
+| `tools/` | Documentation generators, the seam check, a development server, and validation studies (`tools/validation`) | Python |
+| `references.toml` | Every source, once, in full; cited in the code by its key (`ref:<key>`) | TOML |
+| `seams.toml` | What each module may depend on | TOML |
 
-Folders appear as each module is built.
+## Local quickstart
+
+With Python 3.11 or later, Rust (with the `wasm32-unknown-unknown` target and `wasm-pack`) and Node 20 or later:
+
+```sh
+python -m venv .venv && . .venv/bin/activate
+pip install -e 'python[test]' ./crates/fdmr-py
+cd python && python -m pytest -q && cd ..
+wasm-pack build crates/fdmr-wasm --target web --release --out-dir ../../ui/src/compute/pkg
+cd ui && npm ci && npm run build && cd ..
+```
+
+The viewer reads a published cycle from `data/<region>/current` beside it. To serve a build with the model runner's published files (or a copy of them): `python tools/dev_server.py ui/dist --mount data=/srv/fdmr-data/publish`. Fetching live data and running the models (DSM2 among them) needs the model runner's set-up, in `runner/README.md`.
 
 ## Checks
 
-```sh
-python tools/check_seams.py
-cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --release
-```
+CI (`.github/workflows/ci.yml`) runs these on every push:
 
-CI runs the same checks on every push.
+```sh
+# Module seams and documents
+python -I tools/check_seams.py
+python -I tools/references.py --check   # every ref:<key> names a reference, every reference is cited, the lists are current
+python tools/maths_doc.py --check       # docs/maths.md matches the register of maths
+python tools/params_doc.py --check      # docs/parameters.md matches the code and regions
+find runner -name '*.sh' -exec shellcheck -S warning {} +
+
+# Python
+cd python && ruff check --select F,E9 . ../tools && python -m pytest -q -rs && cd ..
+
+# Rust
+cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --release
+
+# Viewer
+wasm-pack build crates/fdmr-wasm --target web --release --out-dir ../../ui/src/compute/pkg
+cd ui && npx svelte-check --tsconfig ./tsconfig.json && npx vite build
+```
 
 ## Licence
 

@@ -1,4 +1,4 @@
-"""Check the network tracer's spreading against DSM2's QUAL (build plan,
+"""Check the network tracer's spreading against DSM2's QUAL (docs/history.md, the build plan,
 network tracer): one pulse, released at the Sacramento's inflow for an hour,
 in both, watched at channels downstream.
 

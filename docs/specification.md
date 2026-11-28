@@ -44,7 +44,7 @@ On tripofisch.com it is called **Sturgeon**. It will live at [tripofisch.com/stu
 - How long one DSM2 run takes, which sets how long a visitor waits for a what-if.
 - A public source for levee locations and island floor elevations in the Delta.
 
-This is version 1.0, the agreed specification for the build. Everything in it is decided unless marked *to confirm*; those items are checked in Phase 0. The decisions log in section 10 records what was decided and when. The build plan is in [build-plan.md](build-plan.md).
+This is version 1.0, the agreed specification for the build. Everything in it is decided unless marked *to confirm*; those items are checked in Phase 0. The decisions log in section 10 records what was decided and when. The build plan, with notes on how each piece was built, is kept as a record in [history.md](history.md); the remaining work is in the repository's issues, by milestone.
 
 ## 2. Method lineage
 
@@ -270,7 +270,7 @@ The flood map and the floodplain model are checked against FEMA flood zones, the
 - Weir connections, pools and what-ifs exist from version 1 (section 7.6), so floodplain spills reuse them.
 - The floodplain is a model kind, like any other, so the tracer engine and display need no changes to draw water on land.
 
-### 3.12 Planned after launch: sediment transport
+### 3.12 Sediment transport
 
 *A placeholder, to be filled in much more.* Rivers move sand, silt and clay as well as water. Sediment clouds the water, settles in quiet places, is scoured out again in floods, and builds or starves the Delta's marshes and the Bay's mudflats. Much of a pollutant can ride on it instead of dissolving.
 
@@ -292,7 +292,19 @@ The flood map and the floodplain model are checked against FEMA flood zones, the
 - Measured turbidity is already a station overlay in version 1 (section 3.5).
 - Sediment would be a plug-in, like the other model kinds (section 4.1).
 
-### 3.13 Planned after launch: the Feather and the American from their dams
+**Built 26 November 2026 in the Delta (issue #16).** DSM2's General Transport Model (GTM) carries one class of mud through the Delta's channels on HYDRO's flows (`fdmr_plugins.dsm2.sediment`). The erosion and deposition are those of Achete et al.'s calibrated Delta model (2015), which needs a patch to GTM (`runner/dsm2/gtm-sediment.patch`).
+
+- Sediment enters at the boundary inflows. Each inflow's concentration is a gauge's own SSC where it measures one; otherwise it comes from the gauge's turbidity, through a published relation for that part of the Delta.
+- The Delta reach publishes:
+  - `ssc` (suspended sediment);
+  - the bed's settled mud and its erosion rate.
+- Each cycle checks the modelled SSC against the stations (`sediment_checks`) and against satellite turbidity.
+- A release may stick to sediment, set by its partition coefficient. Its bound part settles and is scoured back up with the mud (docs/maths.md, partition-settle-scour).
+- Not yet built:
+  - the rivers and the Bay carry no sediment;
+  - Cathy Van Ingen's published work is still to be found.
+
+### 3.13 The rivers from their dams
 
 At launch the river reach runs from Keswick, below Shasta, to Freeport. The Feather and the American join it only as measured inflows at their gauges. After launch, each becomes a river reach of its own, starting at its dam's release, the same way the Sacramento starts at Keswick:
 
@@ -520,17 +532,25 @@ The code is built from small, separate modules, with every seam between them exp
 
 **The seams.** Each of these is its own module, or set of modules, with its own interface:
 
-| Module | Depends only on |
-| --- | --- |
-| Math library | Nothing else in the project |
-| Published format: reading and writing | Nothing else in the project |
-| Model-kind plug-ins | Math library, published format, plug-in interface |
-| Data adapters | Local data store interface |
-| Model runner: scheduling and publishing | Plug-in and adapter interfaces |
-| Region packages | Data only; no code beyond what the plug-ins already provide |
-| Compute engine | Math library, published format |
-| UI | The compute engine's interface, the what-if request interface, and text and style files |
-| Text and style files | Nothing; data only |
+| Module | Code | Depends only on |
+| --- | --- | --- |
+| Math library | `crates/fdmr-math` | Nothing else in the project |
+| Published format: reading and writing | `crates/fdmr-format` | Nothing else in the project |
+| Local data store | `python/fdmr_store` | Nothing else in the project |
+| Geography helpers | `python/fdmr_geo` | Nothing else in the project |
+| Data adapters | `python/fdmr_adapters` | Geography helpers, local data store |
+| Python bindings to the maths and format | `crates/fdmr-py` | Math library, published format |
+| Model-kind plug-ins | `python/fdmr_plugins` | Geography helpers, Python bindings, local data store |
+| Model runner: scheduling and publishing | `python/fdmr_runner` | Geography helpers, local data store, data adapters, Python bindings, plug-ins |
+| Region packages | `regions/` | Data only; no code beyond what the plug-ins already provide |
+| Compute engine | `crates/fdmr-compute` | Math library, published format |
+| Compute engine for the browser | `crates/fdmr-wasm` | Compute engine |
+| Compute interface: requests, replies and the published format's JSON | `ui/src/compute-interface` | Nothing else in the project |
+| Compute host: the engine's web worker | `ui/src/compute` | Compute interface (and the browser build of the engine) |
+| UI | `ui/src/ui` | Compute interface, text files |
+| Text and style files | `text/` | Nothing; data only |
+
+`seams.toml` holds this table for the build's check, with the folders the check leaves out and why (the reading pages, the runner's own deployment, the tools).
 
 **Rules**
 
@@ -899,8 +919,8 @@ The river model has three sets of parameters, each calibrated from a different k
   - it runs at lower CPU and disk priority than every Electric Eel container;
   - it is pinned to the processor's efficiency cores, leaving the performance cores to Electric Eel.
 - **Model runner**: its own Debian container on that host, holding the data fetchers, DSM2, the compilers and the scheduled jobs. Starting size: 8 efficiency cores, 8 GB of memory (12 at most), and its own 1 TB disk from the host's storage. Modelling and serving stay separate: the web edge serves pages and files and passes what-if requests through to the model runner, and no model code is installed on it.
-- **Web**: served at `tripofisch.com/sturgeon/`, from the app's own folder, `/srv/fdmr`, on the existing web edge (container 703). It is reached through a Caddy route, the way Lux is served at `/play/`, so no new hostname or Cloudflare tunnel change is needed.
-  - The model runner pushes each finished set of files over rsync and SSH, with a key that can write only into that folder. Each cycle goes into a new folder, and one link switch makes it live. The web edge never reaches into the model runner.
+- **Web**: served at `tripofisch.com/sturgeon/`. Each region's viewer is at `tripofisch.com/sturgeon/<region>/`, such as `bay-delta/` and `rhine-meuse/`. The model runner serves the viewer and the published files itself, with its own Caddy (`runner/web`). The existing web edge (container 703) forwards those paths to it through a Caddy route, the way Lux is served at `/play/`, so no new hostname or Cloudflare tunnel change is needed. This was approved on 25 November 2026.
+  - Each cycle is published into a new folder, and one link switch makes it live. Files already published are never rewritten in place. A new viewer build goes live the same way (`runner/web/deploy_app.sh`).
   - The web edge also carries Electric Eel's traffic. Any change to it is checked before Caddy reloads, made through the Caddyfile's master copy, and made only with the owner's OK.
 - **Cadence**: gauges hourly; river model hourly; DSM2 every 6 hours, matching NOAA's four Bay cycles a day. What-ifs run when asked for, one at a time, and in spare time when the whole host has been quiet for a sustained stretch (section 7.6).
 - **Failure behaviour**: if a run fails, the last good flow field stays published and the status file says how old it is.
@@ -922,7 +942,7 @@ This section is not legal advice; the license choice deserves a second look befo
 
 ## 10. Build phases and open questions
 
-The build runs in six phases, each ending in something that can be seen working; Phase 0 retires the risks before any map is drawn. The detailed plan, with workstreams, exit tests and risks, is in [build-plan.md](build-plan.md).
+The build runs in six phases, each ending in something that can be seen working; Phase 0 retires the risks before any map is drawn. The detailed plan, with workstreams, exit tests and risks, is kept as a record in [history.md](history.md).
 
 1. **Phase 0, proof.** Build DSM2 natively in the model runner (section 9.3). Feed it today's conditions and get a forecast flow field out, with QUAL salinity. Time one run, to set the wait quoted for a what-if, and confirm the model runner can read the whole host's load from inside its container. Confirm every data feed in section 6.
 2. **Phase 1, foundations and the river.** The module structure and its build checks (section 4.3); the published format, with its depth axis; the compute engine and UI kept apart from the first line (section 4.2). River routing model with automated calibration of both speeds, wave and water, shown on the map from Shasta Dam to Sacramento. First working pollutant movie. This phase is entirely our own code and Fischer's method. The math library, the model kinds and the region package (section 4.1) are set up here, with the small test region beside the real one.
@@ -958,12 +978,12 @@ The build runs in six phases, each ending in something that can be seen working;
 - Sediment transport is planned for after launch: carried, settled and scoured sediment, turbidity, and particle-bound pollutants. It is to include Cathy Van Ingen's work, as described in section 3.12.
 - River levels and floods are planned for after launch, not version 1. That means level against flood stage, flood maps, and water on the floodplain, for snowmelt, extreme rain, big dam releases and dam or levee failures, and their effect on flow and Delta salinity. See section 3.11.
 - The UI only displays and the compute only computes, through one interface, so they can run on separate machines. In version 1 the compute engine runs in the visitor's browser. All on-screen text is kept out of code; English only at launch. See section 4.2.
-- The specification is agreed as version 1.0. The build follows the plan in build-plan.md.
+- The specification is agreed as version 1.0. The build follows the build plan (now [history.md](history.md)).
 - Address: `tripofisch.com/sturgeon/`, the model's launch page, listed under Utilities (changed from `/fischer-delta/` on 25 Nov 2026). See section 9.3.
 - Public name on tripofisch.com: **Sturgeon**, with the sturgeon logo (a sturgeon in a ring marked salinity, flow rate, temperature and depth). Fischer Delta Model Returns stays the project and repository name.
 - Hardware: the `webserver` host only. No other machine is touched by this app, for any reason; they run Electric Eel. On that host the app gives way to Electric Eel: capped, lower priority, pinned to the efficiency cores. See section 9.3.
 - DSM2 is built natively on Linux, with HEClib v6 compiled from the source in DWR's public DSM2 8.1.2 package. No Windows, no Wine, no request to DWR. NOAA's public Bay archive is continuous since August 2024, so nothing is saved ahead. See sections 7.3 and 9.3.
-- Languages: Rust for the math library and compute engine; Python for the model runner, data adapters and publisher, calling the Rust math. See section 4.2 and build-plan.md.
+- Languages: Rust for the math library and compute engine; Python for the model runner, data adapters and publisher, calling the Rust math. See section 4.2 and the build plan ([history.md](history.md)).
 - Code is built from small modules with explicit seams; compute and UI are never mixed, and the build enforces the allowed dependencies. See section 4.3.
 - Swept all remaining proposals into decisions:
   - up to five releases at once;
@@ -993,10 +1013,10 @@ The build runs in six phases, each ending in something that can be seen working;
 - How does DSM2's forecast mode set salinity at Martinez, and what weather inputs does QUAL need for temperature?
 - Where are public levee locations and island floor elevations for the Delta, and how has DSM2 represented past breaches?
 
-### After launch: before the second region
+### Before the next region
 
-- A general 1D tidal model: DSM2 or another open model set up on the new network, or our own solver in the math library (section 4.1)?
-- Which region comes second, judged by how much public data it has and whether a 2D forecast already covers its estuary?
+- A general 1D tidal model: DSM2 or another open model set up on the new network, or our own solver in the math library (section 4.1)? Still open. The Rhine-Meuse delta's tidal branches need one (issue #23).
+- Answered 26-27 November 2026: the second region is the Rhine-Meuse delta (issue #23), live with three river reaches. The next is to be the river with the richest measured dye studies (issue #31).
 
 ## Sources
 

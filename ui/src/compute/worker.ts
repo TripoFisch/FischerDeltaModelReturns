@@ -59,7 +59,7 @@ const MIN_COUNTED_WIDTH_M = 100;
 const NETWORK_PARTICLES = 6_000;
 // Spreading in the network's channels, m²/s. Checked 25 Nov 2026 against DSM2's
 // own transport (QUAL) with a pulse released at the network's main inflow
-// (tools/pulse_check.py; build plan, network tracer): at 50 the tracer matches
+// (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches
 // QUAL's arrival, spread and peak at five channels across the network; 10 and
 // 200 are clearly worse, 30 and 80 about as good.
 const NETWORK_DISPERSION = 50;
