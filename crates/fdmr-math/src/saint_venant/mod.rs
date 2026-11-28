@@ -1,0 +1,716 @@
+//! Unsteady flow in a network of channels: the one-dimensional Saint-Venant
+//! equations by Preissmann's four-point implicit scheme, as set out by Cunge,
+//! Holly and Verwey (1980, ref:cunge1980) and in the USGS's FOURPT
+//! (DeLong, Thompson and Lee 1997, ref:delong1997fourpt).
+//!
+//! In each channel, for flow `Q` (m³/s, positive from its upstream node to
+//! its downstream one) and water level `Z` (m), with area `A`, top width `B`
+//! and conveyance `K = A R^(2/3) / n` (Manning's n, hydraulic radius R):
+//!
+//! ```text
+//! ∂A/∂t + ∂Q/∂x = 0
+//! ∂Q/∂t + ∂(Q²/A)/∂x + g A ∂Z/∂x + g A Q|Q|/K² = 0
+//! ```
+//!
+//! Between two neighbouring points the derivatives are taken as the scheme
+//! does: in time, the change at both points averaged; in space, the
+//! difference of the two points, weighted `theta` at the new time and
+//! `1 - theta` at the old (theta from 0.5 to 1; above 0.5 damps the shortest
+//! waves). Each time step is solved by Newton's method. Every channel's
+//! linearised equations are solved first, so that the flows at its two ends
+//! are linear in the water levels at its two ends; what remains is a system
+//! in the network's node levels and the elements' own unknowns, solved as a
+//! banded system in reverse Cuthill-McKee order.
+//!
+//! Nodes join channels at one water level, and the flows into a node sum to
+//! nothing. A node may instead have its level set (a tide), and take a flow
+//! from outside (a river, a diversion).
+//!
+//! Anything else that joins nodes is an [`Element`]: a block with its own
+//! unknowns and equations, exchanging flow with the nodes it joins. The
+//! solver knows nothing more about it. A [`Pool`] (a flooded island, a
+//! forebay) is the first: a basin joined to nodes through openings.
+
+// Authors' names in the documentation (DeLong) are not code.
+#![allow(clippy::doc_markdown)]
+
+mod banded;
+mod section;
+
+pub use banded::Singular;
+pub use section::{Basin, Props, Section, TableError};
+
+use crate::G;
+use banded::{bandwidth, rcm, Banded};
+use std::fmt;
+
+/// A channel between two nodes, with a cross-section at each of its
+/// computational points, evenly spaced from the upstream end.
+#[derive(Debug, Clone)]
+pub struct Channel {
+    pub up: usize,
+    pub down: usize,
+    /// m
+    pub length: f64,
+    /// Manning's n, s/m^(1/3)
+    pub manning: f64,
+    /// At least two: the first at the upstream end, the last at the downstream end.
+    pub sections: Vec<Section>,
+}
+
+/// An element's equations, linearised at the iterate: each equation's
+/// residual, and its derivatives with respect to the element's own unknowns
+/// and to node levels.
+#[derive(Debug, Clone, Default)]
+pub struct Linear {
+    pub residual: Vec<f64>,
+    /// (equation, own unknown, derivative)
+    pub d_own: Vec<(usize, usize, f64)>,
+    /// (equation, node, derivative)
+    pub d_node: Vec<(usize, usize, f64)>,
+}
+
+/// A block joined to the network's nodes (a pool, a gate, a weir, a pump):
+/// its own unknowns, as many equations, and the flows it exchanges with
+/// nodes. The solver adds its equations to the node system as they are.
+pub trait Element: fmt::Debug {
+    /// The nodes it joins.
+    fn nodes(&self) -> Vec<usize>;
+    /// How many unknowns (and equations) of its own.
+    fn size(&self) -> usize;
+    /// The flow from each node into the element, as a linear sum of its
+    /// unknowns: (node, own unknown, coefficient).
+    fn node_flows(&self) -> Vec<(usize, usize, f64)>;
+    /// Its unknowns with still water at `level` everywhere.
+    fn at_rest(&self, level: f64) -> Vec<f64>;
+    /// Its equations at `own` (old values `old`), with node levels `z`.
+    fn linearize(
+        &self,
+        own: &[f64],
+        old: &[f64],
+        z: &dyn Fn(usize) -> f64,
+        dt: f64,
+        theta: f64,
+        out: &mut Linear,
+    );
+    /// Water it holds, m³.
+    fn volume(&self, own: &[f64]) -> f64;
+}
+
+/// An opening between a node and a pool: flow `C sqrt(2 g |dh|)` driven by
+/// the difference of water levels, with `C` (m²: the opening's area times
+/// its discharge coefficient) taken as `coef_in` for flow into the pool and
+/// `coef_out` for flow out. 0 closes that direction.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Opening {
+    pub node: usize,
+    pub coef_in: f64,
+    pub coef_out: f64,
+}
+
+/// A pool: a well-mixed basin joined to nodes through openings. Its
+/// unknowns are its level, then each opening's flow into it.
+#[derive(Debug, Clone)]
+pub struct Pool {
+    pub basin: Basin,
+    pub openings: Vec<Opening>,
+}
+
+/// The least flow, m³/s, at which an opening's law is linearised: the law's
+/// slope is 0 at no flow, which would stall Newton's method there.
+const OPENING_Q_FLOOR: f64 = 1e-3;
+
+impl Element for Pool {
+    fn nodes(&self) -> Vec<usize> {
+        self.openings.iter().map(|o| o.node).collect()
+    }
+
+    fn size(&self) -> usize {
+        1 + self.openings.len()
+    }
+
+    fn node_flows(&self) -> Vec<(usize, usize, f64)> {
+        self.openings
+            .iter()
+            .enumerate()
+            .map(|(k, o)| (o.node, 1 + k, 1.0))
+            .collect()
+    }
+
+    fn at_rest(&self, level: f64) -> Vec<f64> {
+        let mut u = vec![0.0; self.size()];
+        u[0] = level;
+        u
+    }
+
+    fn linearize(
+        &self,
+        own: &[f64],
+        old: &[f64],
+        z: &dyn Fn(usize) -> f64,
+        dt: f64,
+        theta: f64,
+        out: &mut Linear,
+    ) {
+        let zp = own[0];
+        let (inflow, inflow_old): (f64, f64) = (own[1..].iter().sum(), old[1..].iter().sum());
+        // Storage: the basin's change in volume is what the openings bring.
+        out.residual.push(
+            (self.basin.volume(zp) - self.basin.volume(old[0])) / dt
+                - theta * inflow
+                - (1.0 - theta) * inflow_old,
+        );
+        out.d_own.push((0, 0, self.basin.surface(zp) / dt));
+        for k in 0..self.openings.len() {
+            out.d_own.push((0, 1 + k, -theta));
+        }
+        for (k, o) in self.openings.iter().enumerate() {
+            let e = 1 + k;
+            let q = own[e];
+            let dh = z(o.node) - zp;
+            let into = if q == 0.0 { dh > 0.0 } else { q > 0.0 };
+            let c = if into { o.coef_in } else { o.coef_out };
+            if c <= 0.0 {
+                out.residual.push(q);
+                out.d_own.push((e, e, 1.0));
+                continue;
+            }
+            // q |q| / C² = 2 g dh
+            let c2 = c * c * 2.0 * G;
+            out.residual.push(q * q.abs() / c2 - dh);
+            out.d_own
+                .push((e, e, 2.0 * q.abs().max(OPENING_Q_FLOOR) / c2));
+            out.d_own.push((e, 0, 1.0));
+            out.d_node.push((e, o.node, -1.0));
+        }
+    }
+
+    fn volume(&self, own: &[f64]) -> f64 {
+        self.basin.volume(own[0])
+    }
+}
+
+/// A network that cannot be solved as given.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NetworkError(pub String);
+
+impl fmt::Display for NetworkError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+impl std::error::Error for NetworkError {}
+
+/// A time step that could not be taken.
+#[derive(Debug, Clone, PartialEq)]
+pub enum StepError {
+    /// A channel point ran dry (no area).
+    Dry { channel: usize, point: usize },
+    /// Newton's method did not settle within the allowed iterations.
+    NoConvergence { iterations: usize, change: f64 },
+    /// A linear system had no unique solution (in a channel, or the network's).
+    Singular,
+}
+
+impl fmt::Display for StepError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Dry { channel, point } => write!(f, "channel {channel} ran dry at point {point}"),
+            Self::NoConvergence { iterations, change } => {
+                write!(
+                    f,
+                    "no convergence in {iterations} iterations (last change {change:.3e})"
+                )
+            }
+            Self::Singular => f.write_str("a singular system"),
+        }
+    }
+}
+
+impl std::error::Error for StepError {}
+
+/// How a step is solved.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Settings {
+    /// Time weighting, 0.5 to 1.
+    pub theta: f64,
+    /// Newton has converged when no level changes by more than this, m, and
+    /// no flow by more than this times the largest flow (at least 1 m³/s).
+    pub tolerance: f64,
+    pub max_iterations: usize,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            theta: 0.6,
+            tolerance: 1e-6,
+            max_iterations: 30,
+        }
+    }
+}
+
+/// What drives a step, at its new time: each node's set level, if any, and
+/// the flow brought to it from outside, m³/s (negative takes water out).
+#[derive(Debug, Clone, PartialEq)]
+pub struct Forcing {
+    pub stage: Vec<Option<f64>>,
+    pub inflow: Vec<f64>,
+}
+
+impl Forcing {
+    /// No set levels and no flows from outside, for `nodes` nodes.
+    #[must_use]
+    pub fn none(nodes: usize) -> Self {
+        Self {
+            stage: vec![None; nodes],
+            inflow: vec![0.0; nodes],
+        }
+    }
+}
+
+/// The water at one moment: each channel point's level and flow, each
+/// node's level, and each element's own unknowns.
+#[derive(Debug, Clone, PartialEq)]
+pub struct State {
+    pub z: Vec<Vec<f64>>,
+    pub q: Vec<Vec<f64>>,
+    pub node_z: Vec<f64>,
+    pub elements: Vec<Vec<f64>>,
+}
+
+/// A channel network with its elements, ready to step.
+#[derive(Debug)]
+pub struct Network {
+    channels: Vec<Channel>,
+    nodes: usize,
+    elements: Vec<Box<dyn Element>>,
+    /// Global unknown index of each element's first unknown.
+    offset: Vec<usize>,
+    /// Global unknown -> place in the banded system.
+    pos: Vec<usize>,
+    band: usize,
+    size: usize,
+}
+
+/// Point properties used by the scheme: area, width, conveyance and its slope.
+#[derive(Debug, Clone, Copy)]
+struct Hyd {
+    area: f64,
+    width: f64,
+    k: f64,
+    dk: f64,
+}
+
+fn hyd(s: &Section, z: f64, n: f64) -> Hyd {
+    let p = s.props(z);
+    if p.area <= 0.0 || p.perim <= 0.0 {
+        return Hyd {
+            area: p.area,
+            width: p.width,
+            k: 0.0,
+            dk: 0.0,
+        };
+    }
+    let k = p.area.powf(5.0 / 3.0) * p.perim.powf(-2.0 / 3.0) / n;
+    let dk = k * (5.0 * p.width / (3.0 * p.area) - 2.0 * p.dperim / (3.0 * p.perim));
+    Hyd {
+        area: p.area,
+        width: p.width,
+        k,
+        dk,
+    }
+}
+
+/// A segment's momentum terms other than the time derivative (the part
+/// weighted by theta): advection, the level gradient and friction.
+fn momentum(a: Hyd, b: Hyd, qa: f64, qb: f64, za: f64, zb: f64, dx: f64) -> f64 {
+    let fa = a.area * qa * qa.abs() / (a.k * a.k);
+    let fb = b.area * qb * qb.abs() / (b.k * b.k);
+    (qb * qb / b.area - qa * qa / a.area) / dx
+        + G * f64::midpoint(a.area, b.area) * (zb - za) / dx
+        + 0.5 * G * (fa + fb)
+}
+
+impl Network {
+    /// A network of `nodes` nodes, the channels between them and the elements joined to them.
+    ///
+    /// # Errors
+    /// A channel or element naming a node that is not there, a channel from
+    /// a node to itself, a channel without two sections, a positive length
+    /// and a positive Manning's n.
+    pub fn new(
+        nodes: usize,
+        channels: Vec<Channel>,
+        elements: Vec<Box<dyn Element>>,
+    ) -> Result<Self, NetworkError> {
+        for (i, c) in channels.iter().enumerate() {
+            if c.up >= nodes || c.down >= nodes || c.up == c.down {
+                return Err(NetworkError(format!(
+                    "channel {i}: its nodes must be two different nodes of the network"
+                )));
+            }
+            if c.sections.len() < 2
+                || !c.length.is_finite()
+                || c.length <= 0.0
+                || !c.manning.is_finite()
+                || c.manning <= 0.0
+            {
+                return Err(NetworkError(format!(
+                    "channel {i}: needs two sections, a length and a Manning's n"
+                )));
+            }
+        }
+        let mut offset = Vec::with_capacity(elements.len());
+        let mut size = nodes;
+        for (i, e) in elements.iter().enumerate() {
+            if e.nodes().iter().any(|&n| n >= nodes)
+                || e.node_flows()
+                    .iter()
+                    .any(|&(n, k, _)| n >= nodes || k >= e.size())
+            {
+                return Err(NetworkError(format!(
+                    "element {i}: names a node or unknown that is not there"
+                )));
+            }
+            offset.push(size);
+            size += e.size();
+        }
+        // The node system's structure: nodes joined by channels; an element's
+        // unknowns joined to each other and to its nodes.
+        let mut adj = vec![Vec::new(); size];
+        for c in &channels {
+            adj[c.up].push(c.down);
+            adj[c.down].push(c.up);
+        }
+        for (e, off) in elements.iter().zip(&offset) {
+            let own: Vec<usize> = (0..e.size()).map(|k| off + k).collect();
+            for &u in &own {
+                for &v in own.iter().chain(&e.nodes()) {
+                    if u != v {
+                        adj[u].push(v);
+                        adj[v].push(u);
+                    }
+                }
+            }
+        }
+        for a in &mut adj {
+            a.sort_unstable();
+            a.dedup();
+        }
+        let order = rcm(&adj);
+        let mut pos = vec![0; size];
+        for (new, &old) in order.iter().enumerate() {
+            pos[old] = new;
+        }
+        let band = bandwidth(&adj, &pos);
+        Ok(Self {
+            channels,
+            nodes,
+            elements,
+            offset,
+            pos,
+            band,
+            size,
+        })
+    }
+
+    #[must_use]
+    pub fn nodes(&self) -> usize {
+        self.nodes
+    }
+
+    #[must_use]
+    pub fn channels(&self) -> &[Channel] {
+        &self.channels
+    }
+
+    /// Still water at `level` everywhere, at rest.
+    #[must_use]
+    pub fn at_rest(&self, level: f64) -> State {
+        State {
+            z: self
+                .channels
+                .iter()
+                .map(|c| vec![level; c.sections.len()])
+                .collect(),
+            q: self
+                .channels
+                .iter()
+                .map(|c| vec![0.0; c.sections.len()])
+                .collect(),
+            node_z: vec![level; self.nodes],
+            elements: self.elements.iter().map(|e| e.at_rest(level)).collect(),
+        }
+    }
+
+    /// Water held in the channels (as the scheme counts it: each segment's
+    /// length times the mean of its two areas) and the elements, m³.
+    #[must_use]
+    pub fn volume(&self, s: &State) -> f64 {
+        let channels: f64 = self
+            .channels
+            .iter()
+            .zip(&s.z)
+            .map(|(c, z)| {
+                let dx = c.length / (c.sections.len() - 1) as f64;
+                (0..z.len() - 1)
+                    .map(|j| {
+                        0.5 * dx
+                            * (c.sections[j].props(z[j]).area
+                                + c.sections[j + 1].props(z[j + 1]).area)
+                    })
+                    .sum::<f64>()
+            })
+            .sum();
+        channels
+            + self
+                .elements
+                .iter()
+                .zip(&s.elements)
+                .map(|(e, u)| e.volume(u))
+                .sum::<f64>()
+    }
+
+    /// Advance `state` by `dt` seconds under `forcing` (its values at the new
+    /// time). Returns the Newton iterations taken.
+    ///
+    /// # Errors
+    /// A channel running dry, a singular system, or no convergence.
+    #[allow(clippy::too_many_lines)]
+    pub fn step(
+        &self,
+        state: &mut State,
+        dt: f64,
+        forcing: &Forcing,
+        set: &Settings,
+    ) -> Result<usize, StepError> {
+        let theta = set.theta;
+        let old = state.clone();
+        // The old time's momentum terms, per channel segment.
+        let mut m_old: Vec<Vec<f64>> = Vec::with_capacity(self.channels.len());
+        for (ci, c) in self.channels.iter().enumerate() {
+            let dx = c.length / (c.sections.len() - 1) as f64;
+            let h: Vec<Hyd> = (0..c.sections.len())
+                .map(|j| hyd(&c.sections[j], old.z[ci][j], c.manning))
+                .collect();
+            if let Some(j) = h.iter().position(|p| p.area <= 0.0) {
+                return Err(StepError::Dry {
+                    channel: ci,
+                    point: j,
+                });
+            }
+            m_old.push(
+                (0..h.len() - 1)
+                    .map(|j| {
+                        momentum(
+                            h[j],
+                            h[j + 1],
+                            old.q[ci][j],
+                            old.q[ci][j + 1],
+                            old.z[ci][j],
+                            old.z[ci][j + 1],
+                            dx,
+                        )
+                    })
+                    .collect(),
+            );
+        }
+        let mut change = f64::INFINITY;
+        for iteration in 1..=set.max_iterations {
+            // 1. Each channel: every point's change as x0 + xu dZ_up + xd dZ_down.
+            let mut sweeps: Vec<[Vec<f64>; 3]> = Vec::with_capacity(self.channels.len());
+            for (ci, c) in self.channels.iter().enumerate() {
+                sweeps.push(Self::channel_sweep(
+                    ci, c, state, &old, &m_old[ci], dt, theta,
+                )?);
+            }
+            // 2. The node system: node levels, then the elements' unknowns.
+            let mut mat = Banded::new(self.size, self.band, self.band);
+            let mut rhs = vec![0.0; self.size];
+            let at = |g: usize| self.pos[g];
+            for n in 0..self.nodes {
+                if let Some(level) = forcing.stage[n] {
+                    mat.add(at(n), at(n), 1.0);
+                    rhs[at(n)] = level - state.node_z[n];
+                    continue;
+                }
+                let mut residual = forcing.inflow[n];
+                let mut constant = 0.0;
+                for (ci, c) in self.channels.iter().enumerate() {
+                    let m = c.sections.len();
+                    let [x0, xu, xd] = &sweeps[ci];
+                    let (sign, i) = if c.down == n {
+                        (1.0, 2 * (m - 1))
+                    } else if c.up == n {
+                        (-1.0, 0)
+                    } else {
+                        continue;
+                    };
+                    residual += sign * state.q[ci][i / 2];
+                    constant += sign * x0[i];
+                    mat.add(at(n), at(c.up), sign * xu[i]);
+                    mat.add(at(n), at(c.down), sign * xd[i]);
+                }
+                for (e, el) in self.elements.iter().enumerate() {
+                    for (node, k, coef) in el.node_flows() {
+                        if node == n {
+                            residual -= coef * state.elements[e][k];
+                            mat.add(at(n), at(self.offset[e] + k), -coef);
+                        }
+                    }
+                }
+                rhs[at(n)] = -residual - constant;
+            }
+            let mut lin = Linear::default();
+            for (e, el) in self.elements.iter().enumerate() {
+                lin.residual.clear();
+                lin.d_own.clear();
+                lin.d_node.clear();
+                let nz = &state.node_z;
+                el.linearize(
+                    &state.elements[e],
+                    &old.elements[e],
+                    &|n| nz[n],
+                    dt,
+                    theta,
+                    &mut lin,
+                );
+                let off = self.offset[e];
+                for (k, r) in lin.residual.iter().enumerate() {
+                    rhs[at(off + k)] = -r;
+                }
+                for &(eq, k, v) in &lin.d_own {
+                    mat.add(at(off + eq), at(off + k), v);
+                }
+                for &(eq, n, v) in &lin.d_node {
+                    mat.add(at(off + eq), at(n), v);
+                }
+            }
+            let mut sol = vec![rhs];
+            mat.solve(&mut sol).map_err(|_| StepError::Singular)?;
+            let d = |g: usize| sol[0][at(g)];
+            // 3. Update, and measure the change.
+            let mut dz_max: f64 = 0.0;
+            let mut dq_max: f64 = 0.0;
+            let mut q_max: f64 = 1.0;
+            for (n, z) in state.node_z.iter_mut().enumerate() {
+                *z += d(n);
+                dz_max = dz_max.max(d(n).abs());
+            }
+            for (e, el) in self.elements.iter().enumerate() {
+                for (k, u) in state.elements[e].iter_mut().enumerate().take(el.size()) {
+                    let v = d(self.offset[e] + k);
+                    *u += v;
+                    dq_max = dq_max.max(v.abs());
+                }
+            }
+            for (ci, c) in self.channels.iter().enumerate() {
+                let (du, dd) = (d(c.up), d(c.down));
+                let [x0, xu, xd] = &sweeps[ci];
+                for j in 0..c.sections.len() {
+                    let dq = x0[2 * j] + xu[2 * j] * du + xd[2 * j] * dd;
+                    let dz = x0[2 * j + 1] + xu[2 * j + 1] * du + xd[2 * j + 1] * dd;
+                    state.q[ci][j] += dq;
+                    state.z[ci][j] += dz;
+                    dq_max = dq_max.max(dq.abs());
+                    dz_max = dz_max.max(dz.abs());
+                    q_max = q_max.max(state.q[ci][j].abs());
+                }
+                // The ends stand at their nodes' levels exactly.
+                let m = c.sections.len();
+                state.z[ci][0] = state.node_z[c.up];
+                state.z[ci][m - 1] = state.node_z[c.down];
+            }
+            change = dz_max.max(dq_max / q_max);
+            if dz_max < set.tolerance && dq_max < set.tolerance * q_max {
+                return Ok(iteration);
+            }
+        }
+        Err(StepError::NoConvergence {
+            iterations: set.max_iterations,
+            change,
+        })
+    }
+
+    /// One channel's linearised equations, solved for its points' changes
+    /// as linear functions of its two end levels' changes: `[x0, xu, xd]`,
+    /// each laid out `(dQ_0, dZ_0, dQ_1, dZ_1, ...)`.
+    #[allow(clippy::too_many_arguments)]
+    fn channel_sweep(
+        ci: usize,
+        c: &Channel,
+        s: &State,
+        old: &State,
+        m_old: &[f64],
+        dt: f64,
+        theta: f64,
+    ) -> Result<[Vec<f64>; 3], StepError> {
+        let m = c.sections.len();
+        let dx = c.length / (m - 1) as f64;
+        let (z, q, zo, qo) = (&s.z[ci], &s.q[ci], &old.z[ci], &old.q[ci]);
+        let h: Vec<Hyd> = (0..m)
+            .map(|j| hyd(&c.sections[j], z[j], c.manning))
+            .collect();
+        if let Some(j) = h.iter().position(|p| p.area <= 0.0 || p.k <= 0.0) {
+            return Err(StepError::Dry {
+                channel: ci,
+                point: j,
+            });
+        }
+        let area_old: Vec<f64> = (0..m).map(|j| c.sections[j].props(zo[j]).area).collect();
+        let n = 2 * m;
+        let mut mat = Banded::new(n, 2, 2);
+        let (mut r0, mut ru, mut rd) = (vec![0.0; n], vec![0.0; n], vec![0.0; n]);
+        // The end levels' changes are the parameters.
+        mat.add(0, 1, 1.0);
+        ru[0] = 1.0;
+        mat.add(n - 1, n - 1, 1.0);
+        rd[n - 1] = 1.0;
+        for j in 0..m - 1 {
+            let (a, b) = (h[j], h[j + 1]);
+            let (qa, qb, za, zb) = (q[j], q[j + 1], z[j], z[j + 1]);
+            let (row1, row2) = (2 * j + 1, 2 * j + 2);
+            let (cqa, cza, cqb, czb) = (2 * j, 2 * j + 1, 2 * j + 2, 2 * j + 3);
+            // Continuity.
+            let f1 = (a.area + b.area - area_old[j] - area_old[j + 1]) / (2.0 * dt)
+                + (theta * (qb - qa) + (1.0 - theta) * (qo[j + 1] - qo[j])) / dx;
+            mat.add(row1, cqa, -theta / dx);
+            mat.add(row1, cza, a.width / (2.0 * dt));
+            mat.add(row1, cqb, theta / dx);
+            mat.add(row1, czb, b.width / (2.0 * dt));
+            r0[row1] = -f1;
+            // Momentum.
+            let f2 = (qa + qb - qo[j] - qo[j + 1]) / (2.0 * dt)
+                + theta * momentum(a, b, qa, qb, za, zb, dx)
+                + (1.0 - theta) * m_old[j];
+            let a_mean = f64::midpoint(a.area, b.area);
+            let df_dz = |p: Hyd, qq: f64| {
+                qq * qq.abs() * (p.width / (p.k * p.k) - 2.0 * p.area * p.dk / (p.k * p.k * p.k))
+            };
+            let dm_dqa = -2.0 * qa / (a.area * dx) + G * a.area * qa.abs() / (a.k * a.k);
+            let dm_dqb = 2.0 * qb / (b.area * dx) + G * b.area * qb.abs() / (b.k * b.k);
+            let dm_dza = qa * qa * a.width / (a.area * a.area * dx)
+                + G * 0.5 * a.width * (zb - za) / dx
+                - G * a_mean / dx
+                + 0.5 * G * df_dz(a, qa);
+            let dm_dzb = -qb * qb * b.width / (b.area * b.area * dx)
+                + G * 0.5 * b.width * (zb - za) / dx
+                + G * a_mean / dx
+                + 0.5 * G * df_dz(b, qb);
+            mat.add(row2, cqa, 1.0 / (2.0 * dt) + theta * dm_dqa);
+            mat.add(row2, cza, theta * dm_dza);
+            mat.add(row2, cqb, 1.0 / (2.0 * dt) + theta * dm_dqb);
+            mat.add(row2, czb, theta * dm_dzb);
+            r0[row2] = -f2;
+        }
+        let mut rhs = vec![r0, ru, rd];
+        mat.solve(&mut rhs).map_err(|_| StepError::Singular)?;
+        let [x0, xu, xd]: [Vec<f64>; 3] = rhs.try_into().expect("three right-hand sides");
+        Ok([x0, xu, xd])
+    }
+}
+
+#[cfg(test)]
+mod tests;

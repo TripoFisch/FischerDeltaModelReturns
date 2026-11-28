@@ -199,7 +199,7 @@ Used in:
 
 California Department of Water Resources (2026). Delta Simulation Model II (DSM2), version 8.5.1: HYDRO, QUAL and the General Transport Model (GTM). https://github.com/CADWRDeltaModeling/dsm2/tree/v8.5.1
 
-*Built from the v8.5.1 sources by runner/dsm2/build_dsm2.sh; GTM's sediment changed by runner/dsm2/gtm-sediment.patch.*
+*Built from the v8.5.1 sources by runner/dsm2/build_dsm2.sh; GTM's sediment changed by runner/dsm2/gtm-sediment.patch, and its cross-section lookup sped up by runner/dsm2/gtm-speed.patch (no result changed).*
 
 Checked: GitHub release DSM2 v8.5.1, published 2 Jun 2026; built from its tag 26 Nov 2026
 
@@ -362,6 +362,36 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:51`: "Lag-and-route as in standard hydrological routing texts (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988)",
 - `python/fdmr_plugins/registry.py:69`: "days after each fit, which it never saw (fdmr_runner.ledger); the travel-time law as lag-and-route (ref:chow1988)",
+
+## cunge1980
+
+Cunge, J. A., Holly, F. M., Jr. and Verwey, A. (1980). Practical Aspects of Computational River Hydraulics. Pitman Advanced Publishing Program, Boston; xvi + 420 pp. (Monographs and Surveys in Water Resources Engineering 3). ISBN 0-273-08442-9. https://openlibrary.org/isbn/0273084429
+
+Checked: Open Library edition record OL4421427M (authors, publisher, year, pages, ISBN), 28 Nov 2026
+
+Used in:
+
+- `crates/fdmr-math/src/saint_venant/mod.rs:3`: Holly and Verwey (1980, ref:cunge1980) and in the USGS's FOURPT
+
+## cuthill1969
+
+Cuthill, E. and McKee, J. (1969). Reducing the bandwidth of sparse symmetric matrices. Proceedings of the 24th ACM National Conference, 157-172. https://doi.org/10.1145/800195.805928
+
+Checked: Crossref record of the DOI, 28 Nov 2026
+
+Used in:
+
+- `crates/fdmr-math/src/saint_venant/banded.rs:4`: ref:cuthill1969). Row interchanges widen the upper band by the lower
+
+## delong1997fourpt
+
+DeLong, L. L., Thompson, D. B. and Lee, J. K. (1997). The computer program FourPt (Version 95.01), a model for simulating one-dimensional, unsteady, open-channel flow. U.S. Geological Survey Water-Resources Investigations Report 97-4016. https://doi.org/10.3133/wri974016
+
+Checked: USGS Publications Warehouse record wri974016 (authors, title, year, series, DOI, report PDF), 28 Nov 2026
+
+Used in:
+
+- `crates/fdmr-math/src/saint_venant/mod.rs:4`: (DeLong, Thompson and Lee 1997, ref:delong1997fourpt).
 
 ## dijkstra1959
 

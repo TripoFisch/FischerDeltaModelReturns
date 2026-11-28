@@ -1,0 +1,285 @@
+//! The solver against cases with known answers: uniform flow (Manning's
+//! normal depth), a backwater profile (the gradually varied flow equation,
+//! integrated finely), a tidal standing wave in a closed channel (linear
+//! theory), the water budget of a network with a pool, and a pool draining
+//! through an opening (the orifice law, integrated exactly).
+
+use super::*;
+use std::f64::consts::PI;
+
+const WIDTH: f64 = 50.0;
+const N: f64 = 0.03;
+const S0: f64 = 1e-4;
+const LEN: f64 = 10_000.0;
+
+/// A rectangular channel of `m` points falling at `S0` from bed 0 at its upstream end.
+fn sloping(up: usize, down: usize, m: usize) -> Channel {
+    let dx = LEN / (m - 1) as f64;
+    Channel {
+        up,
+        down,
+        length: LEN,
+        manning: N,
+        sections: (0..m)
+            .map(|j| Section::rectangular(-S0 * dx * j as f64, WIDTH, 20.0))
+            .collect(),
+    }
+}
+
+/// Flow at depth `y` in the rectangular channel by Manning's formula.
+fn manning_q(y: f64, slope: f64) -> f64 {
+    let a = WIDTH * y;
+    let r = a / (WIDTH + 2.0 * y);
+    a * r.powf(2.0 / 3.0) * slope.sqrt() / N
+}
+
+/// Manning's normal depth for flow `q`, by bisection.
+fn normal_depth(q: f64) -> f64 {
+    let (mut lo, mut hi) = (1e-3, 20.0);
+    for _ in 0..200 {
+        let mid = f64::midpoint(lo, hi);
+        if manning_q(mid, S0) < q {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    f64::midpoint(lo, hi)
+}
+
+/// Run a sloping channel with flow `q` brought in upstream and the level
+/// held at `stage` downstream until it is steady; the depths.
+fn steady(q: f64, stage: f64, m: usize) -> Vec<f64> {
+    let net = Network::new(2, vec![sloping(0, 1, m)], vec![]).unwrap();
+    let mut s = net.at_rest(stage);
+    let mut f = Forcing::none(2);
+    f.inflow[0] = q;
+    f.stage[1] = Some(stage);
+    let set = Settings::default();
+    for _ in 0..3 * 288 {
+        net.step(&mut s, 300.0, &f, &set).unwrap();
+    }
+    let c = &net.channels()[0];
+    (0..m).map(|j| s.z[0][j] - c.sections[j].bed()).collect()
+}
+
+#[test]
+fn uniform_flow_settles_at_mannings_normal_depth() {
+    let q = 100.0;
+    let yn = normal_depth(q);
+    let depths = steady(q, -S0 * LEN + yn, 21);
+    for (j, y) in depths.iter().enumerate() {
+        assert!(
+            (y - yn).abs() < 1e-3,
+            "point {j}: {y} against normal depth {yn}"
+        );
+    }
+}
+
+#[test]
+fn a_backwater_profile_matches_the_gradually_varied_flow_equation() {
+    // Held 1 m above normal depth at the downstream end: the M1 curve,
+    // dy/dx = (S0 - Sf) / (1 - Fr²), integrated upstream by fourth-order
+    // Runge-Kutta in 1 m steps.
+    let q = 100.0;
+    let yn = normal_depth(q);
+    let m = 41;
+    let depths = steady(q, -S0 * LEN + yn + 1.0, m);
+    let slope = |y: f64| {
+        let a = WIDTH * y;
+        let p = WIDTH + 2.0 * y;
+        let sf = q * q * N * N * p.powf(4.0 / 3.0) / a.powf(10.0 / 3.0);
+        let fr2 = q * q * WIDTH / (G * a * a * a);
+        (S0 - sf) / (1.0 - fr2)
+    };
+    let dx = LEN / (m - 1) as f64;
+    let mut y = yn + 1.0;
+    let mut x = LEN;
+    let h = -1.0;
+    for j in (0..m).rev() {
+        let target = dx * j as f64;
+        while x > target + 1e-9 {
+            let k1 = slope(y);
+            let k2 = slope(y + 0.5 * h * k1);
+            let k3 = slope(y + 0.5 * h * k2);
+            let k4 = slope(y + h * k3);
+            y += h * (k1 + 2.0 * k2 + 2.0 * k3 + k4) / 6.0;
+            x += h;
+        }
+        assert!(
+            (depths[j] - y).abs() < 0.01,
+            "point {j}: {} against {y}",
+            depths[j]
+        );
+    }
+    // And it is a backwater: deeper than normal everywhere, rising downstream.
+    assert!(depths.windows(2).all(|w| w[1] > w[0]) && depths[0] > yn);
+}
+
+#[test]
+fn a_tide_in_a_closed_channel_stands_as_linear_theory_says() {
+    // 80 km of 10 m deep water, closed at the far end, a 5 cm M2 tide at the
+    // open end: the closed end's amplitude is a / cos(kL), k = w / sqrt(g h).
+    let (len, depth, a) = (80_000.0, 10.0, 0.05);
+    let m = 81;
+    let c = Channel {
+        up: 0,
+        down: 1,
+        length: len,
+        manning: 0.005,
+        sections: vec![Section::rectangular(-depth, 100.0, 30.0); m],
+    };
+    let net = Network::new(2, vec![c], vec![]).unwrap();
+    let mut s = net.at_rest(0.0);
+    let period = 12.42 * 3600.0;
+    let w = 2.0 * PI / period;
+    let dt = 300.0;
+    let set = Settings {
+        theta: 0.55,
+        ..Settings::default()
+    };
+    let mut f = Forcing::none(2);
+    // The closed end's tide at the forcing's own frequency, fitted over the
+    // last 8 of 14 periods: the channel's free oscillation (near its quarter
+    // wave, 9 h here, and barely damped) is a different frequency, so it
+    // leaves the fit, where the range from high to low water would not.
+    let (mut sc, mut ss, mut count) = (0.0, 0.0, 0.0);
+    let steps = (14.0 * period / dt) as usize;
+    let fit_from = steps - (8.0 * period / dt) as usize;
+    for i in 1..=steps {
+        let t = dt * i as f64;
+        // Ramped in over a period, so the free oscillation is set going little.
+        let ramp = 1.0 - (-t / period).exp();
+        f.stage[0] = Some(a * ramp * (w * t).sin());
+        net.step(&mut s, dt, &f, &set).unwrap();
+        if i > fit_from {
+            sc += s.node_z[1] * (w * t).cos();
+            ss += s.node_z[1] * (w * t).sin();
+            count += 1.0;
+        }
+    }
+    let k = w / (G * depth).sqrt();
+    let want = a / (k * len).cos();
+    let got = 2.0 / count * sc.hypot(ss);
+    assert!(
+        (got - want).abs() < 0.05 * want,
+        "closed-end amplitude {got} against {want}"
+    );
+}
+
+/// A pool joined to node `node` through one opening.
+fn pool(node: usize, area: f64, coef_in: f64, coef_out: f64) -> Box<dyn Element> {
+    Box::new(Pool {
+        basin: Basin::uniform(area),
+        openings: vec![Opening {
+            node,
+            coef_in,
+            coef_out,
+        }],
+    })
+}
+
+#[test]
+fn a_network_with_a_pool_keeps_its_water_budget() {
+    // Two rivers join and flow to a tidal outlet; a pool hangs off the
+    // junction. What came in less what left is what is held, to the solver's
+    // tolerance, as the scheme counts it (flows weighted theta in time).
+    let channels = vec![sloping(0, 2, 11), sloping(1, 2, 11), sloping(2, 3, 11)];
+    let net = Network::new(4, channels, vec![pool(2, 2e6, 200.0, 200.0)]).unwrap();
+    let mut s = net.at_rest(1.0);
+    let set = Settings {
+        theta: 0.6,
+        tolerance: 1e-9,
+        max_iterations: 40,
+    };
+    let dt = 300.0;
+    let mut f = Forcing::none(4);
+    f.inflow[0] = 50.0;
+    f.inflow[1] = 30.0;
+    let v0 = net.volume(&s);
+    let (mut balance, mut prev_net) = (0.0, 0.0);
+    let period = 12.42 * 3600.0;
+    for i in 1..=576 {
+        let t = dt * f64::from(i);
+        f.stage[3] = Some(1.0 + 0.5 * (2.0 * PI * t / period).sin());
+        net.step(&mut s, dt, &f, &set).unwrap();
+        let outflow = s.q[2][10];
+        let now_net = f.inflow[0] + f.inflow[1] - outflow;
+        balance += dt * (set.theta * now_net + (1.0 - set.theta) * prev_net);
+        prev_net = now_net;
+    }
+    let held = net.volume(&s) - v0;
+    let through = dt * 576.0 * 80.0;
+    assert!(
+        (held - balance).abs() < 1e-6 * through,
+        "held {held}, came in less went out {balance}"
+    );
+    // The pool rose and fell with the tide.
+    assert!((s.elements[0][0] - 1.0).abs() > 1e-3);
+}
+
+#[test]
+fn a_pool_drains_through_its_opening_as_the_orifice_law_says() {
+    // dV/dt = -C sqrt(2 g dh), V = A dh: sqrt(dh) falls at C sqrt(2g) / (2A).
+    let (area, coef) = (1e6, 50.0);
+    let net = Network::new(1, vec![], vec![pool(0, area, coef, coef)]).unwrap();
+    let mut s = net.at_rest(0.0);
+    s.elements[0][0] = 1.0;
+    let mut f = Forcing::none(1);
+    f.stage[0] = Some(0.0);
+    let set = Settings {
+        theta: 0.5,
+        tolerance: 1e-10,
+        max_iterations: 40,
+    };
+    let dt = 5.0;
+    for _ in 0..600 {
+        net.step(&mut s, dt, &f, &set).unwrap();
+    }
+    let t = 600.0 * dt;
+    let root = 1.0 - coef * (2.0 * G).sqrt() * t / (2.0 * area);
+    let want = root * root;
+    assert!(
+        (s.elements[0][0] - want).abs() < 1e-3,
+        "pool at {} against {want}",
+        s.elements[0][0]
+    );
+}
+
+#[test]
+fn an_opening_that_passes_the_flood_more_easily_than_the_ebb_lifts_its_pool() {
+    // Tidal rectification: equal openings leave the pool's mean level at the
+    // tide's mean; an opening that lets water in more easily than out holds
+    // the pool higher. The mechanism the flooded-island element rests on (#115).
+    let mean_level = |coef_in: f64, coef_out: f64| {
+        let net = Network::new(1, vec![], vec![pool(0, 1e6, coef_in, coef_out)]).unwrap();
+        let mut s = net.at_rest(0.0);
+        let mut f = Forcing::none(1);
+        let set = Settings {
+            theta: 0.5,
+            tolerance: 1e-9,
+            max_iterations: 40,
+        };
+        let period = 12.42 * 3600.0;
+        let dt = 60.0;
+        let steps = (6.0 * period / dt) as usize;
+        let (mut sum, mut count) = (0.0, 0.0);
+        for i in 1..=steps {
+            let t = dt * i as f64;
+            f.stage[0] = Some(0.5 * (2.0 * PI * t / period).sin());
+            net.step(&mut s, dt, &f, &set).unwrap();
+            if t > 5.0 * period {
+                sum += s.elements[0][0];
+                count += 1.0;
+            }
+        }
+        sum / count
+    };
+    let even = mean_level(20.0, 20.0);
+    let lopsided = mean_level(30.0, 15.0);
+    assert!(even.abs() < 0.01, "equal openings: mean {even}");
+    assert!(
+        lopsided > even + 0.03,
+        "lopsided openings: mean {lopsided} against {even}"
+    );
+}

@@ -368,7 +368,7 @@
    "title": "Delta Simulation Model II (DSM2), version 8.5.1: HYDRO, QUAL and the General Transport Model (GTM)",
    "kind": "software",
    "url": "https://github.com/CADWRDeltaModeling/dsm2/tree/v8.5.1",
-   "note": "Built from the v8.5.1 sources by runner/dsm2/build_dsm2.sh; GTM's sediment changed by runner/dsm2/gtm-sediment.patch.",
+   "note": "Built from the v8.5.1 sources by runner/dsm2/build_dsm2.sh; GTM's sediment changed by runner/dsm2/gtm-sediment.patch, and its cross-section lookup sped up by runner/dsm2/gtm-speed.patch (no result changed).",
    "checked": "GitHub release DSM2 v8.5.1, published 2 Jun 2026; built from its tag 26 Nov 2026",
    "citation": "California Department of Water Resources (2026). Delta Simulation Model II (DSM2), version 8.5.1: HYDRO, QUAL and the General Transport Model (GTM). https://github.com/CADWRDeltaModeling/dsm2/tree/v8.5.1",
    "used": [
@@ -727,6 +727,62 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 69,
      "text": "\"days after each fit, which it never saw (fdmr_runner.ledger); the travel-time law as lag-and-route (ref:chow1988)\","
+    }
+   ]
+  },
+  {
+   "key": "cunge1980",
+   "authors": "Cunge, J. A., Holly, F. M., Jr. and Verwey, A.",
+   "year": 1980,
+   "title": "Practical Aspects of Computational River Hydraulics",
+   "kind": "book",
+   "in": "Pitman Advanced Publishing Program, Boston; xvi + 420 pp. (Monographs and Surveys in Water Resources Engineering 3)",
+   "isbn": "0-273-08442-9",
+   "url": "https://openlibrary.org/isbn/0273084429",
+   "checked": "Open Library edition record OL4421427M (authors, publisher, year, pages, ISBN), 28 Nov 2026",
+   "citation": "Cunge, J. A., Holly, F. M., Jr. and Verwey, A. (1980). Practical Aspects of Computational River Hydraulics. Pitman Advanced Publishing Program, Boston; xvi + 420 pp. (Monographs and Surveys in Water Resources Engineering 3). ISBN 0-273-08442-9. https://openlibrary.org/isbn/0273084429",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/saint_venant/mod.rs",
+     "line": 3,
+     "text": "Holly and Verwey (1980, ref:cunge1980) and in the USGS's FOURPT"
+    }
+   ]
+  },
+  {
+   "key": "cuthill1969",
+   "authors": "Cuthill, E. and McKee, J.",
+   "year": 1969,
+   "title": "Reducing the bandwidth of sparse symmetric matrices",
+   "kind": "paper",
+   "in": "Proceedings of the 24th ACM National Conference, 157-172",
+   "doi": "10.1145/800195.805928",
+   "checked": "Crossref record of the DOI, 28 Nov 2026",
+   "citation": "Cuthill, E. and McKee, J. (1969). Reducing the bandwidth of sparse symmetric matrices. Proceedings of the 24th ACM National Conference, 157-172. https://doi.org/10.1145/800195.805928",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/saint_venant/banded.rs",
+     "line": 4,
+     "text": "ref:cuthill1969). Row interchanges widen the upper band by the lower"
+    }
+   ]
+  },
+  {
+   "key": "delong1997fourpt",
+   "authors": "DeLong, L. L., Thompson, D. B. and Lee, J. K.",
+   "year": 1997,
+   "title": "The computer program FourPt (Version 95.01), a model for simulating one-dimensional, unsteady, open-channel flow",
+   "kind": "report",
+   "in": "U.S. Geological Survey Water-Resources Investigations Report 97-4016",
+   "doi": "10.3133/wri974016",
+   "url": "https://pubs.usgs.gov/wri/1997/4016/report.pdf",
+   "checked": "USGS Publications Warehouse record wri974016 (authors, title, year, series, DOI, report PDF), 28 Nov 2026",
+   "citation": "DeLong, L. L., Thompson, D. B. and Lee, J. K. (1997). The computer program FourPt (Version 95.01), a model for simulating one-dimensional, unsteady, open-channel flow. U.S. Geological Survey Water-Resources Investigations Report 97-4016. https://doi.org/10.3133/wri974016",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/saint_venant/mod.rs",
+     "line": 4,
+     "text": "(DeLong, Thompson and Lee 1997, ref:delong1997fourpt)."
     }
    ]
   },
