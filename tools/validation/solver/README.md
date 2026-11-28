@@ -41,3 +41,27 @@ Net flow over the 14 days at the gauged channels, ours against HYDRO's, m³/s:
 - **Gates and DWR's operating rules as our own.** Today they are replayed.
 - **Speed.** About 2.5 times HYDRO's time.
 - **The worst channels.** Explain the Suisun Marsh channels' 8 cm and the 16% at channels 271 and 272.
+
+## 28 November 2026: #115, openings that face the current (`openings_115.py`)
+
+**The test.** Does the velocity head of channel flow aimed into a flooded island's openings make the islands pass the flood and the ebb unequally, enough to reverse the circulation round Franks Tract (#41)?
+- **The law.** `fdmr_math::saint_venant::Facing` adds that head to the node's level in the orifice law.
+- **The geometry.** Each opening's facing channels are measured from the published network geometry: the direction into the pool's mapped water against each channel's arriving direction. Nothing is fitted.
+- **13 facings set,** at Franks Tract, Liberty, Discovery Bay and Clifton Court. Mildred and Little Franks Tract have no mapped water, so they get none.
+- **The window.** The 2021 barrier experiment's run, 1 July for 80 days, with the barrier closed. Our solver ran with DWR's symmetric openings, and again with facing openings. Measured flows are edi.1162.2.
+
+**Mean daily net flow, m³/s:**
+
+| Station | Days | Measured | HYDRO | Ours, DWR's openings | Ours, facing |
+|---|---|---|---|---|---|
+| Old River at the San Joaquin | 69 | −13.2 | −59.3 | −57.8 | −57.9 |
+| Old River at Quimby Island | 73 | −6.6 | −31.1 | −29.9 | −29.9 |
+| Holland Cut | 73 | 8.9 | −11.9 | −11.4 | −11.4 |
+| Fisherman's Cut | 76 | −16.5 | −10.9 | −11.0 | −11.1 |
+| Dutch Slough | 67 | −5.5 | 1.3 | 1.3 | 1.4 |
+
+**What it says.**
+- **The openings' velocity head is not the cause.** It moves the net flows by at most 0.1 m³/s. The channels at the openings run at velocity heads of a centimetre or two, which is small beside the tide's level differences across them.
+- **Our solver agrees with HYDRO.** With DWR's own openings it reproduces HYDRO within about 1.5 m³/s at every station, standing misfits included.
+- **What is left for #41.** The circulation inside the tract: a jet entering, a sink drawing out. A well-mixed pool cannot represent that, so the tract needs to be a 2D block (2.0).
+- **Not converged after 80 days.** The run failed to converge 83 days in (#120).
