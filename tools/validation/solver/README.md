@@ -65,3 +65,36 @@ Net flow over the 14 days at the gauged channels, ours against HYDRO's, m³/s:
 - **Our solver agrees with HYDRO.** With DWR's own openings it reproduces HYDRO within about 1.5 m³/s at every station, standing misfits included.
 - **What is left for #41.** The circulation inside the tract: a jet entering, a sink drawing out. A well-mixed pool cannot represent that, so the tract needs to be a 2D block (2.0).
 - **Not converged after 80 days.** The run failed to converge 83 days in (#120).
+
+## 28 November 2026: #121, Franks Tract as a 2D flooded block (`openings_115.py --flooded`)
+
+**The test.** Is the circulation inside Franks Tract the cause of #41: a jet entering through one opening, a sink drawing out at the others? A fully mixed pool cannot make that. A 2D block can.
+- **The block.** `fdmr_math::shallow2d`, depth-averaged shallow water on a C-grid (ref:arakawa1977), joined to the network at DWR's seven openings (`fdmr_math::saint_venant::Flooded`). The network sees only the breaches' flows. The water it passes is the water the basin receives, exactly.
+- **Its bed.** DWR NCRO's 2018 single-beam survey of the tract (ref:dwr2018franks), 714,639 soundings in 50 m bins (`bathymetry.py`). A cell is water where it was sounded: 1,359 cells of 100 m, 13.6 km², against 12.9 in DWR's table.
+- **Its openings.** Each is one 100 m cell wide on the tract's edge nearest its node, from DWR's coefficient over a mean depth. Manning's n is 0.025, from DWR's channels at the openings. No wind. Nothing is fitted.
+- **The window.** As for #115: the 2021 barrier run, 1 July for 80 days.
+
+**Mean daily net flow, m³/s:**
+
+| Station | Measured | HYDRO | Ours, DWR's pool | Ours, 2D (DWR's area table) | Ours, 2D (2018 soundings) |
+|---|---|---|---|---|---|
+| Old River at the San Joaquin | −13.2 | −59.3 | −57.8 | −60.4 | −60.9 |
+| Old River at Quimby Island | −6.6 | −31.1 | −29.9 | −30.8 | −31.0 |
+| Holland Cut | 8.9 | −11.9 | −11.4 | −14.0 | −13.4 |
+| Fisherman's Cut | −16.5 | −10.9 | −11.0 | −10.1 | −10.5 |
+| Dutch Slough | −5.5 | 1.3 | 1.3 | 1.3 | 1.8 |
+
+The middle 2D run laid its bed out from DWR's area table, deepest farthest from shore, over the mapped water (18.6 km²: the map's outline widened by a cell's reach).
+
+**What it says.**
+- **The circulation inside the tract is not the cause either.** The tract in 2D moves the net flows by 1–3 m³/s against gaps of 20–47, and at Holland Cut the wrong way. That holds whether its bed is measured or laid out, and with its area right or 40% too large.
+- **#41 is not in Franks Tract.** Its openings (#115), its internal currents and its depths have all now been tested. The misfit is the same in HYDRO and in our solver. It sits in what they share: the channel network and DWR's inputs.
+
+**Also found: DWR's tract holds twice the water that was measured.**
+- **The numbers.** Integrated as DSM2 does, DWR's area-against-level table holds 35.7 Mm³ at 0 m NAVD88. The survey holds 18.5 Mm³ (1.9 times less), and 24.8 against 42.0 at +0.5 m.
+- **Why.** The areas agree at every tidal level, within 2%. But the table has no point between −5 m (15 acres) and −1 m (2,864 acres), and a straight line across that gap fills in water that isn't there. The survey has only 0.5 km² of the tract below −2 m.
+- **What it touches.** It does not change the tidal prism, so it does not change the net flows. It does change how much water a fully mixed tract mixes salt into, which bears on #42. Filed as #123.
+
+**Caveats.**
+- **The openings' widths** use the mean depth from DWR's table (3.3 m). The survey's mean depth is about 2 m, which would make the openings 1.6 times wider.
+- **The advection** is first-order upwind at 100 m, which damps a jet. A 50 m run is going to check that.

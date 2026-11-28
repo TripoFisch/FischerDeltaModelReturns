@@ -54,9 +54,10 @@ class Block:
 
 def water_cells(points: list, dx: float, reach: float | None = None) -> tuple:
     """A grid over mapped water: (nx, ny, lon0, lat0, wet), a cell wet if a
-    water point lies within `reach` m of its centre (1.2 dx by default), and
-    any dry cell enclosed by wet ones filled in."""
-    reach = reach or 1.2 * dx
+    water point lies within `reach` m of its centre (1.2 dx by default; 0:
+    only the cell a point lies in, for points that tile the water, such as
+    binned soundings), and any dry cell enclosed by wet ones filled in."""
+    reach = 1.2 * dx if reach is None else reach
     lons, lats = [p[0] for p in points], [p[1] for p in points]
     lon0, lat0 = min(lons) - 2 * dx / KX, min(lats) - 2 * dx / KY
     nx = int(math.ceil((max(lons) - lon0) * KX / dx)) + 2
@@ -65,6 +66,9 @@ def water_cells(points: list, dx: float, reach: float | None = None) -> tuple:
     r = int(math.ceil(reach / dx))
     for lon, lat in points:
         ci, cj = int((lon - lon0) * KX / dx), int((lat - lat0) * KY / dx)
+        if reach == 0:
+            wet[cj * nx + ci] = True
+            continue
         for j in range(max(0, cj - r), min(ny, cj + r + 1)):
             for i in range(max(0, ci - r), min(nx, ci + r + 1)):
                 x, y = (i + 0.5) * dx / KX + lon0, (j + 0.5) * dx / KY + lat0

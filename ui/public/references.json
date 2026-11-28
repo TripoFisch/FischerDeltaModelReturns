@@ -93,6 +93,11 @@
      "file": "crates/fdmr-math/src/shallow2d.rs",
      "line": 22,
      "text": "faces between cells (Arakawa's C grid, ref:arakawa1977), stepped"
+    },
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 72,
+     "text": "The block.** `fdmr_math::shallow2d`, depth-averaged shallow water on a C-grid (ref:arakawa1977), joined to the network at DWR's seven openings (`fdmr_math::saint_venant::Flooded`). The network sees on"
     }
    ]
   },
@@ -726,6 +731,11 @@
    "checked": "Read 28 Nov 2026: the layer's description (survey dates, method, datums, units); 714,639 soundings",
    "citation": "California Department of Water Resources, North Central Region Office (2018). Bathymetric survey of Franks Tract, 2-18 April 2018 (i06_Bathy_NCRO_20180420_FranksTract). DWR GIS, i06 Single Beam Bathymetry feature service, layer 27; single-beam echo sounder, IAPPK-corrected; NAD83 California State Plane zone III and NAVD88, US feet. https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/27",
    "used": [
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 73,
+     "text": "Its bed.** DWR NCRO's 2018 single-beam survey of the tract (ref:dwr2018franks), 714,639 soundings in 50 m bins (`bathymetry.py`). A cell is water where it was sounded: 1,359 cells of 100 m, 13.6 km², "
+    },
     {
      "file": "tools/validation/solver/bathymetry.py",
      "line": 2,

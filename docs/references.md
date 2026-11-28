@@ -43,6 +43,7 @@ Checked: Crossref record of the DOI, 28 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/shallow2d.rs:22`: faces between cells (Arakawa's C grid, ref:arakawa1977), stepped
+- `tools/validation/solver/README.md:72`: The block.** `fdmr_math::shallow2d`, depth-averaged shallow water on a C-grid (ref:arakawa1977), joined to the network at DWR's seven openings (`fdmr_math::saint_venant::Flooded`). The network sees on
 
 ## baeklee2023
 
@@ -305,6 +306,7 @@ Checked: Read 28 Nov 2026: the layer's description (survey dates, method, datums
 
 Used in:
 
+- `tools/validation/solver/README.md:73`: Its bed.** DWR NCRO's 2018 single-beam survey of the tract (ref:dwr2018franks), 714,639 soundings in 50 m bins (`bathymetry.py`). A cell is water where it was sounded: 1,359 cells of 100 m, 13.6 km², 
 - `tools/validation/solver/bathymetry.py:2`: (ref:dwr2018franks): the soundings averaged in square bins on DWR's server,
 
 ## ccr14_581

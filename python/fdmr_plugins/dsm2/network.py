@@ -331,7 +331,13 @@ def use_flooded(net: Network, run: Run, name: str, geometry: dict, pool_water: d
     (levels, areas), openings, _ = net.pools[p]
     if any(o[3] >= 0 for o in openings):
         raise ValueError(f"{name} has a gated opening: not yet a flooded block")
-    nx, ny, lon0, lat0, wet = flooded.water_cells([tuple(x) for x in pool_water[name]["points"]], dx)
+    if bathymetry:
+        # The water is where it was sounded: the bins tile it, so a cell is
+        # wet if a bin's centre lies in it (the mapped water's outline would
+        # widen it by the reach).
+        nx, ny, lon0, lat0, wet = flooded.water_cells([(b[0], b[1]) for b in bathymetry["bins"]], dx, reach=0)
+    else:
+        nx, ny, lon0, lat0, wet = flooded.water_cells([tuple(x) for x in pool_water[name]["points"]], dx)
     if bathymetry:
         bed, filled = flooded.beds_from_soundings(nx, ny, dx, lon0, lat0, wet, bathymetry["bins"])
         bed_note = (f"{name}: beds from {bathymetry['source']} ({bathymetry['soundings']} soundings, "
@@ -370,4 +376,5 @@ def use_flooded(net: Network, run: Run, name: str, geometry: dict, pool_water: d
     net.flooded_names.append(name)
     if run.truth_pool is not None:
         run.truth_pool = np.delete(run.truth_pool, p, axis=1)
-    return block.assumptions + [f"{name}: {sum(1 for b in bed if b == b)} wet cells"]
+    wet_n = sum(1 for b in bed if b == b)
+    return block.assumptions + [f"{name}: {wet_n} wet cells, {wet_n * dx * dx / 1e6:.2f} km2 (DWR's table: {max(areas) / 1e6:.2f} km2)"]
