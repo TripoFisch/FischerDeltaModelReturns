@@ -331,3 +331,43 @@ fn a_link_carries_its_given_flow_between_two_channels() {
         }
     }
 }
+
+#[test]
+fn a_pool_whose_opening_faces_the_current_stands_one_velocity_head_above_the_node() {
+    // 100 m³/s runs down a channel straight into a pool's opening at its end
+    // (and on, out at a held level). With no net flow into the pool once
+    // steady, the orifice law's head is nothing: the pool stands above the
+    // node by the arriving water's velocity head, u² / 2g, u = Q / A.
+    let channel = sloping(0, 1, 11);
+    let mut opening = Opening::orifice(1, 50.0, 50.0);
+    opening.facing = vec![Facing {
+        channel: 0,
+        end: 1,
+        cos: 1.0,
+    }];
+    let pool: Box<dyn Element> = Box::new(Pool {
+        basin: Basin::uniform(1e5),
+        openings: vec![opening],
+        inflow: None,
+    });
+    let out = sloping(1, 2, 11);
+    let net = Network::new(3, vec![channel, out], vec![pool]).unwrap();
+    let stage = -2.0 * S0 * LEN + normal_depth(100.0);
+    let mut s = net.at_rest(stage);
+    let mut f = Forcing::none(3);
+    f.inflow[0] = 100.0;
+    f.stage[2] = Some(stage);
+    for _ in 0..4 * 288 {
+        net.step(&mut s, 300.0, &f, &Settings::default()).unwrap();
+    }
+    let c = &net.channels()[0];
+    let area = c.sections[10].props(s.z[0][10]).area;
+    let u = s.q[0][10] / area;
+    let lift = s.elements[0][0] - s.node_z[1];
+    assert!(
+        (lift - u * u / (2.0 * G)).abs() < 1e-4,
+        "pool {lift} m above the node; u²/2g = {}",
+        u * u / (2.0 * G)
+    );
+    assert!(lift > 1e-3);
+}

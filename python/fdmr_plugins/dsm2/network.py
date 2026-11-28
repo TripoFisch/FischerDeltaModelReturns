@@ -46,7 +46,7 @@ class Network:
 
     nodes: int
     channels: list  # (up, down, length m, manning, [(z, width, perim)])
-    pools: list  # ((z, area), [(node, coef_in, coef_out, param or -1)], inflow param or -1)
+    pools: list  # ((z, area), [(node, coef_in, coef_out, param or -1, [(channel, end, cos)])], inflow param or -1)
     links: list  # (from node, to node)
     node_ids: list  # external node number, or ("gate", name) for a gate's own node
     channel_ids: list
@@ -159,11 +159,11 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
             kind = _s(r["connection_type"]).lower()
             k = len(pools[p][1])
             if kind == "gate":
-                pools[p][1].append((node(n_ext), 0.0, 0.0, len([x for x in pool_open_cols[p] if x[2]])))
+                pools[p][1].append((node(n_ext), 0.0, 0.0, len([x for x in pool_open_cols[p] if x[2]]), []))
                 pool_open_cols[p].append((k, col, True))
             else:
                 cin, cout = conn[(name, n_ext)]
-                pools[p][1].append((node(n_ext), cin * FT * FT, cout * FT * FT, -1))
+                pools[p][1].append((node(n_ext), cin * FT * FT, cout * FT * FT, -1, []))
                 pool_open_cols[p].append((k, col, False))
         elements_base = len(pools)
         rf = res_flow[win, :].astype(float) * CFS  # HYDRO: positive out of the reservoir
@@ -262,3 +262,52 @@ def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4) ->
         run.theta, tolerance, run.stage, run.inflow, run.params,
     )
     return np.array(z), np.array(q).reshape(len(q), -1, 2), np.array(e)
+
+
+def add_facing(net: Network, geometry: dict, pool_water: dict) -> list:
+    """Give each pool opening the channel ends facing it (#115), from the
+    published network geometry (its channels' lines, by DWR's channel number)
+    and each pool's mapped water (pool_water.json): the opening's direction
+    is from its node to the middle of the pool's water within 1.5 km of it,
+    and each channel's arriving direction is its line's last (or first)
+    stretch toward the node. Openings of pools without mapped water are left
+    as they are. Returns what it set: (pool, node, channel, end, cosine)."""
+    import math
+
+    kx, ky = 87_700.0, 111_000.0  # m per degree at 38 N
+    lines = {e["id"]: (e, line) for e, line in zip(geometry["elements"], geometry["lines"])}
+    where = {n["id"]: (n["lon"], n["lat"]) for n in geometry["nodes"]}
+    index = {c: k for k, c in enumerate(net.channel_ids)}
+    set_ = []
+    for p, (name, pool) in enumerate(zip(net.pool_names, net.pools)):
+        pts = [tuple(x) for x in pool_water.get(name, {}).get("points", [])]
+        if not pts:
+            continue
+        for o, (node_i, cin, cout, prm, _) in enumerate(pool[1]):
+            ext = net.node_ids[node_i]
+            if prm >= 0 or ext not in where:
+                continue
+            at = where[ext]
+            near = [q for q in pts if math.hypot((q[0] - at[0]) * kx, (q[1] - at[1]) * ky) < 1500.0]
+            if not near:
+                continue
+            tx = sum(q[0] for q in near) / len(near)
+            ty = sum(q[1] for q in near) / len(near)
+            nx, ny = (tx - at[0]) * kx, (ty - at[1]) * ky
+            nn = math.hypot(nx, ny)
+            facing = []
+            for cid, (e, line) in lines.items():
+                if cid not in index or len(line) < 2 or ext not in (e["up"], e["down"]):
+                    continue
+                end = 1 if e["down"] == ext else 0
+                a, b = (line[-2], line[-1]) if end == 1 else (line[1], line[0])
+                vx, vy = (b[0] - a[0]) * kx, (b[1] - a[1]) * ky
+                vn = math.hypot(vx, vy)
+                if vn == 0 or nn == 0:
+                    continue
+                cos = (vx * nx + vy * ny) / (vn * nn)
+                if cos > 0:
+                    facing.append((index[cid], end, round(cos, 3)))
+                    set_.append((name, ext, cid, end, round(cos, 3)))
+            pool[1][o] = (node_i, cin, cout, prm, facing)
+    return set_

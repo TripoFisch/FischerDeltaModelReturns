@@ -13,7 +13,7 @@ use std::io::{BufReader, BufWriter};
 
 use fdmr_format::{Encoding, Field, FieldFile};
 use fdmr_math::saint_venant::{
-    Basin, Channel, Element, Forcing, Link, Network, Opening, Pool, Section, Settings,
+    Basin, Channel, Element, Facing, Forcing, Link, Network, Opening, Pool, Section, Settings,
 };
 use fdmr_math::{certainty, decay, dispersion, geometry, routing, salinity, signal};
 use pyo3::exceptions::PyValueError;
@@ -243,8 +243,9 @@ fn practical_salinity(specific_conductance: Vec<f64>) -> Vec<f64> {
 type SectionSpec = (Vec<f64>, Vec<f64>, Vec<f64>);
 /// A channel: up node, down node, length (m), Manning's n, its sections.
 type ChannelSpec = (usize, usize, f64, f64, Vec<SectionSpec>);
-/// An opening: node, `coef_in`, `coef_out` (m²), and its prescribed parameter (-1 for the orifice law).
-type OpeningSpec = (usize, f64, f64, i64);
+/// An opening: node, `coef_in`, `coef_out` (m²), its prescribed parameter (-1
+/// for the orifice law), and the channel ends facing it: (channel, end 0/1, cosine).
+type OpeningSpec = (usize, f64, f64, i64, Vec<(usize, usize, f64)>);
 /// A pool: its basin (levels, areas), its openings, and the parameter giving
 /// a flow straight into it (-1 for none).
 type PoolSpec = ((Vec<f64>, Vec<f64>), Vec<OpeningSpec>, i64);
@@ -302,9 +303,16 @@ fn saint_venant_run(
         let basin = Basin::new(z, a).map_err(|e| err(format!("pool {i}: {e}")))?;
         let openings = ops
             .into_iter()
-            .map(|(node, cin, cout, p)| match usize::try_from(p) {
-                Ok(k) => Opening::prescribed(node, k),
-                Err(_) => Opening::orifice(node, cin, cout),
+            .map(|(node, cin, cout, p, facing)| {
+                let mut o = match usize::try_from(p) {
+                    Ok(k) => Opening::prescribed(node, k),
+                    Err(_) => Opening::orifice(node, cin, cout),
+                };
+                o.facing = facing
+                    .into_iter()
+                    .map(|(channel, end, cos)| Facing { channel, end, cos })
+                    .collect();
+                o
             })
             .collect();
         elements.push(Box::new(Pool {

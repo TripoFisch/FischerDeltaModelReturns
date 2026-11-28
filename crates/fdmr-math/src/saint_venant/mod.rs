@@ -73,11 +73,14 @@ pub struct Linear {
 /// What an element is given each step: the step's length, the time
 /// weighting, and its own parameters at the step's new time (such as a
 /// gate's flow when it is replayed, or a gate's opening when it is operated).
-#[derive(Debug, Clone, Copy)]
+#[derive(Clone, Copy)]
 pub struct Context<'a> {
     pub dt: f64,
     pub theta: f64,
     pub params: &'a [f64],
+    /// A channel end's flow (m³/s, positive downstream) and area (m²) at
+    /// the iterate: (channel, end: 0 upstream, 1 downstream).
+    pub ends: &'a dyn Fn(usize, usize) -> (f64, f64),
 }
 
 /// A block joined to the network's nodes (a pool, a gate, a weir, a pump):
@@ -112,12 +115,28 @@ pub trait Element: fmt::Debug {
 /// `coef_out` for flow out. 0 closes that direction. Or, with `prescribed`,
 /// its flow into the pool is the element's parameter of that index (a gate
 /// whose flow is given, such as one replayed from another model).
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Opening {
     pub node: usize,
     pub coef_in: f64,
     pub coef_out: f64,
     pub prescribed: Option<usize>,
+    /// The channels whose flow arrives at the opening's node facing it. The
+    /// part of their velocity aimed into the opening adds its velocity head
+    /// to the node's level in the orifice law: the energy of water that runs
+    /// into an opening, rather than past it (#115).
+    pub facing: Vec<Facing>,
+}
+
+/// A channel end at an opening's node, and how squarely flow arriving there
+/// runs into the opening: the cosine of the angle between them (1 head on,
+/// 0 or less side on or away).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Facing {
+    pub channel: usize,
+    /// 0 the channel's upstream end, 1 its downstream end.
+    pub end: usize,
+    pub cos: f64,
 }
 
 impl Opening {
@@ -129,6 +148,7 @@ impl Opening {
             coef_in,
             coef_out,
             prescribed: None,
+            facing: Vec::new(),
         }
     }
 
@@ -140,6 +160,7 @@ impl Opening {
             coef_in: 0.0,
             coef_out: 0.0,
             prescribed: Some(param),
+            facing: Vec::new(),
         }
     }
 }
@@ -220,7 +241,21 @@ impl Element for Pool {
                 out.d_own.push((e, e, 1.0));
                 continue;
             }
-            let dh = z(o.node) - zp;
+            // The velocity head of flow arriving into the opening, at the iterate.
+            let head = o
+                .facing
+                .iter()
+                .map(|f| {
+                    let (q, area) = (ctx.ends)(f.channel, f.end);
+                    if area <= 0.0 {
+                        return 0.0;
+                    }
+                    let arriving = if f.end == 1 { q } else { -q } / area;
+                    let aimed = (arriving * f.cos).max(0.0);
+                    aimed * aimed / (2.0 * G)
+                })
+                .fold(0.0, f64::max);
+            let dh = z(o.node) + head - zp;
             let into = if q == 0.0 { dh > 0.0 } else { q > 0.0 };
             let c = if into { o.coef_in } else { o.coef_out };
             if c <= 0.0 {
@@ -671,10 +706,16 @@ impl Network {
                 lin.d_own.clear();
                 lin.d_node.clear();
                 let nz = &state.node_z;
+                let ends = |c: usize, end: usize| {
+                    let ch = &self.channels[c];
+                    let j = if end == 0 { 0 } else { ch.sections.len() - 1 };
+                    (state.q[c][j], ch.sections[j].props(state.z[c][j]).area)
+                };
                 let ctx = Context {
                     dt,
                     theta,
                     params: forcing.params.get(e).map_or(&[][..], Vec::as_slice),
+                    ends: &ends,
                 };
                 el.linearize(
                     &state.elements[e],

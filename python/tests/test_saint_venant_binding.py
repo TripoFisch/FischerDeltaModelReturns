@@ -21,7 +21,7 @@ def run_pool(opening, params, steps, dt=5.0, level=1.0):
 
 
 def test_a_pool_drains_by_the_orifice_law_through_the_binding():
-    level = run_pool((0, 50.0, 50.0, -1), [], 600)
+    level = run_pool((0, 50.0, 50.0, -1, []), [], 600)
     root = 1.0 - 50.0 * math.sqrt(2 * G) * 3000.0 / (2 * 1e6)
     assert abs(level - root * root) < 1e-3
 
@@ -29,7 +29,7 @@ def test_a_pool_drains_by_the_orifice_law_through_the_binding():
 def test_a_prescribed_opening_brings_exactly_its_flow():
     # 100 m3/s into a 1e6 m2 pool for 600 steps of 5 s, theta 0.5: the first
     # step brings half (the opening starts at no flow).
-    level = run_pool((0, 0.0, 0.0, 0), [(0, 0, [100.0] * 600)], 600, level=0.0)
+    level = run_pool((0, 0.0, 0.0, 0, []), [(0, 0, [100.0] * 600)], 600, level=0.0)
     assert abs(level - 100.0 * (3000.0 - 0.5 * 5.0) / 1e6) < 1e-9
 
 
