@@ -34,6 +34,16 @@ Used in:
 - `python/fdmr_plugins/registry.py:76`: "FAO-56 clear-sky sunlight (ref:allen1998fao56)",
 - `python/fdmr_plugins/river_routing/heat.py:18`: the surface is FAO-56's clear-sky radiation (Allen et al. 1998, ref:allen1998fao56, Crop
 
+## arakawa1977
+
+Arakawa, A. and Lamb, V. R. (1977). Computational design of the basic dynamical processes of the UCLA general circulation model. Methods in Computational Physics 17 (General Circulation Models of the Atmosphere), Academic Press, 173-265. https://doi.org/10.1016/B978-0-12-460817-7.50009-4
+
+Checked: Crossref record of the DOI, 28 Nov 2026
+
+Used in:
+
+- `crates/fdmr-math/src/shallow2d.rs:22`: faces between cells (Arakawa's C grid, ref:arakawa1977), stepped
+
 ## baeklee2023
 
 Baek, K. O., and Lee, D. Y. (2023). Development of simple formula for transverse dispersion coefficient in meandering rivers. Water 15(17), 3120. https://doi.org/10.3390/w15173120
@@ -479,6 +489,16 @@ Used in:
 - `tools/validation/satellite_turbidity/README.md:7`: Turbidity from reflectance.** Dogliotti et al. 2015 (ref:dogliotti2015), with the coefficients ACOLITE uses.
 - `tools/validation/satellite_turbidity/hls_check.py:7`: Turbidity, FNU, by Dogliotti et al. (2015, ref:dogliotti2015):
 
+## douglas1973
+
+Douglas, D. H. and Peucker, T. K. (1973). Algorithms for the reduction of the number of points required to represent a digitized line or its caricature. Cartographica 10(2), 112-122. https://doi.org/10.3138/FM57-6770-U75U-7727
+
+Checked: Crossref record of the DOI, 28 Nov 2026
+
+Used in:
+
+- `python/fdmr_runner/pool_water.py:15`: (Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's
+
 ## elder1959
 
 Elder, J. W. (1959). The dispersion of marked fluid in turbulent shear flow. Journal of Fluid Mechanics 5(4), 544-560. https://doi.org/10.1017/S0022112059000374
@@ -572,7 +592,7 @@ Used in:
 - `crates/fdmr-compute/src/series.rs:82`: A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
-- `crates/fdmr-py/src/lib.rs:107`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
+- `crates/fdmr-py/src/lib.rs:109`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
 - `python/fdmr_plugins/fvcom/correct.py:128`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `python/fdmr_plugins/registry.py:166`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
 - `python/fdmr_runner/delta.py:308`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
@@ -1599,6 +1619,16 @@ Used in:
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/region.toml:115`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
 
+## vreugdenhil1994
+
+Vreugdenhil, C. B. (1994). Numerical Methods for Shallow-Water Flow. Kluwer Academic Publishers, Dordrecht (Water Science and Technology Library 13). ISBN 978-90-481-4472-3. https://doi.org/10.1007/978-94-015-8354-1
+
+Checked: Crossref record of the DOI (title, author, series, year, ISBNs), 28 Nov 2026
+
+Used in:
+
+- `crates/fdmr-math/src/shallow2d.rs:6`: ref:vreugdenhil1994), for the water level `eta` and velocity `(u, v)` over
+
 ## wright2005
 
 Wright, S. A., and Schoellhamer, D. H. (2005). Estimating sediment budgets at the interface between rivers and estuaries with application to the Sacramento-San Joaquin River Delta. Water Resources Research 41(9), W09428. https://doi.org/10.1029/2004WR003753
@@ -1611,3 +1641,13 @@ Used in:
 
 - `regions/sf-bay-delta/blocks/delta.toml:39`: sediment_inflows = { file = "dsm2.toml", at = "sediment.inflows", source = ["ref:wright2005", "ref:dwr2019ar"] }
 - `regions/sf-bay-delta/dsm2.toml:717`: Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section
+
+## wu1982wind
+
+Wu, J. (1982). Wind-stress coefficients over sea surface from breeze to hurricane. Journal of Geophysical Research: Oceans 87(C12), 9704-9706. https://doi.org/10.1029/JC087iC12p09704
+
+Checked: Crossref record of the DOI; the abstract gives C10 = (0.8 + 0.065 U10) x 10^-3, the formula used, 28 Nov 2026
+
+Used in:
+
+- `crates/fdmr-math/src/shallow2d.rs:19`: drag coefficient of Wu (1982, ref:wu1982wind).

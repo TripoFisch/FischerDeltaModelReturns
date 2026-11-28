@@ -110,6 +110,7 @@ A block type is a kind of water with a fixed set of processes it needs laws for.
 | `river-reach` | 1 | routing or dynamic flow, friction, dispersion, lateral mixing, heat, sediment, dead-zone storage | subtypes by form (#27): `winding` (high sinuosity), `bend` (one strong bend: secondary flow), `rapids` (steep: aeration, energy loss), `groyne-field` (dead zones) |
 | `tidal-network` | 1 | dynamic flow (Saint-Venant), friction, junctions, dispersion, salt intrusion | DSM2 today; our solver (#118) |
 | `pool` | 0 | storage, openings (in and out), mixing, wind stirring, settling | flooded islands, forebays, polders (#115) |
+| `flooded-area` | 2 | shallow flow (with momentum: jets in, sinks out), bed friction, vegetation drag, wind stress and set-up, wind-wave stirring, settling, uptake by what lives there | flooded islands, marshes, polders (#121): slow, shallow, weedy water that holds water long, so it is very sensitive to weather and a hotbed of uptake. Per instance: its outline, bed, breaches, and a vegetation type and cover per cell (see below) |
 | `structure` | 0 | its own flow law | gates, weirs, barriers, pumps, culverts: operated by rules or measured settings |
 | `canal` | 1 | flow, quality | an export canal: carries what its intake takes, with no gains or losses |
 | `estuary-1d-layered` | 1 | two-layer flow, interfacial friction, entrainment | a salt wedge in a narrow channel (the Rhine's Nieuwe Waterweg) |
@@ -119,6 +120,21 @@ A block type is a kind of water with a fixed set of processes it needs laws for.
 | `atmosphere` | 2 | wind stress, heat, rain, evaporation | a boundary block |
 | `bed` | 2 | settled sediment, erosion, consolidation, pollutants bound to it | under any water block |
 | `biota` | 0 or 1 | uptake, loss, growth | bioaccumulation, blooms (#32) |
+
+### Vegetation and uptake
+
+A block whose water holds vegetation (a flooded area, a marsh, a weedy channel) gives, per cell or element, a vegetation **type** and its **cover** (0 to 1). Each type is described once, in a table its block names:
+
+```toml
+[[block.vegetation]]
+type = "egeria-densa"                          # a submerged weed
+drag = { value = 0.5, unit = "1/m", source = "ref:..." }   # per unit depth, at full cover
+[block.vegetation.uptake]                      # by substance (the registry's substance:<id>), each with its law and source
+"substance:copper" = { law = "first-order-uptake", rate = 1e-6, unit = "1/s", source = "ref:..." }
+"substance:nitrate-n" = { law = "first-order-uptake", rate = 5e-6, unit = "1/s", source = "ref:..." }
+```
+
+Uptake depends on the pair, the plant and the pollutant, so it belongs in that table and not in the solver. New types and new substances are added rows. A type with no entry for a substance takes none of it: no uptake is assumed. The 2D block (`fdmr_math::shallow2d::Grid`) already carries a type and a cover per cell, which drive its drag. Uptake laws come with the pollution work (#32).
 
 ## 7. Quantities
 

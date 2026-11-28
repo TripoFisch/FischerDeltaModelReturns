@@ -169,6 +169,36 @@ export function addMesh(map: Map, id: string, g: MeshGeometry): void {
   whenLoaded(map, add);
 }
 
+/** Draw each pool's mapped water (docs/format.md, pools' `outline`) as water,
+ * under the particles: a flooded island the basemap predates shows as land
+ * there, and the particles that drift over its water would seem to be on it. */
+export function addPoolWater(map: Map, id: string, g: NetworkGeometry): void {
+  const rings = (g.pools ?? []).filter((p) => p.outline?.length);
+  if (!rings.length) return;
+  const add = () => {
+    const src = `pools-${id}`;
+    if (map.getSource(src)) return;
+    map.addSource(src, {
+      type: "geojson",
+      data: {
+        type: "FeatureCollection",
+        features: rings.map((p) => ({
+          type: "Feature",
+          properties: { id: p.id },
+          // Outlines are rings of a pool's water; even-odd filling of several rings is not
+          // needed here, since each source outline is drawn as its own polygon.
+          geometry: { type: "MultiPolygon", coordinates: p.outline!.map((r) => [[...r, r[0]]]) },
+        })),
+      },
+    });
+    map.addLayer(
+      { id: src, type: "fill", source: src, paint: { "fill-color": "#1f3b5c", "fill-opacity": 0.45, "fill-antialias": false } },
+      map.getLayer("flow") ? "flow" : undefined,
+    );
+  };
+  whenLoaded(map, add);
+}
+
 /** Draw a frame from the compute engine. Drawing only: placing positions on the lines. */
 export function drawFrame(
   map: Map, reach: Reach, f: Frame, nets: NetworkPlace[] = [], meshes: MeshPlace[] = [],

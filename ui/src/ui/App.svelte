@@ -8,7 +8,7 @@
   import text from "../../../text/en.json";
   import type { Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry } from "../compute-interface/format";
   import { Reach } from "./reach";
-  import { addMesh, createMap, drawFrame, widenView } from "./map";
+  import { addMesh, addPoolWater, createMap, drawFrame, widenView } from "./map";
   import { MeshPlace } from "./mesh";
   import { legend } from "./layers";
   import { NetworkPlace } from "./network";
@@ -268,6 +268,7 @@
           Promise.all([fetch(`${cycle}/geometry/${id}.json`).then((x) => x.json()), joins]).then(([g, hs]: [NetworkGeometry, Handoff[]]) => {
             const mine = hs.filter((h) => h.from === id && r.meshes.length);
             const place = new NetworkPlace(id, g, mine.flatMap((h) => h.owned ?? []), mine.flatMap((h) => h.cuts ?? []));
+            addPoolWater(map, id, g);
             nets.push(place);
           });
         }

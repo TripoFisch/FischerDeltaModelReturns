@@ -33,3 +33,18 @@ def test_many_points_are_thinned_evenly_to_the_limit():
     assert len(pts) == 500
     xs = sorted(x for x, _ in pts)
     assert xs[0] < 0.002 and xs[-1] > 0.018  # spread over the whole lake, not one corner
+
+
+def test_an_outline_is_simplified_within_its_tolerance():
+    # A square's sides wobble by 1 m; simplified at 15 m only its four corners
+    # stay (and the first again, closing the ring),
+    # and a point 50 m off a side is kept.
+    from fdmr_runner.pool_water import simplify
+
+    m = 1 / 111_000  # about a metre in degrees
+    side = [(-121.6 + i * 10 * m, 38.0 + (0.5 if i % 2 else 0) * m) for i in range(11)]
+    ring = side + [(-121.6 + 100 * m, 38.0 + 100 * m), (-121.6, 38.0 + 100 * m), side[0]]
+    out = simplify(ring)
+    assert len(out) == 5 and out[0] == out[-1] == [round(ring[0][0], 5), round(ring[0][1], 5)]
+    bump = side[:5] + [(-121.6 + 50 * m, 38.0 + 50 * m)] + side[5:] + ring[11:]
+    assert [round(bump[5][0], 5), round(bump[5][1], 5)] in simplify(bump)

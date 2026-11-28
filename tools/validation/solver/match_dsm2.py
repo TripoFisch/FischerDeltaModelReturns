@@ -87,7 +87,7 @@ def main() -> None:
     off = 0
     for p, (name, pool) in enumerate(zip(net.pool_names, net.pools)):
         ours = e[:, off]
-        off += 1 + len(pool[1])
+        off += 1 + len(pool[1]) + 1  # its unknowns, then the water it holds
         diff = np.sqrt(np.mean((ours - run.truth_pool[:, p]) ** 2))
         res["pools"][name] = round(float(diff), 3)
         print(f"  pool {name:16s} level RMS difference {diff*100:.1f} cm (range {np.ptp(run.truth_pool[:, p])*100:.0f} cm)")

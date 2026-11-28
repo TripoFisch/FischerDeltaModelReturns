@@ -374,8 +374,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/overlays.py:263](../python/fdmr_runner/overlays.py#L263) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
 | [python/fdmr_runner/overlays.py:264](../python/fdmr_runner/overlays.py#L264) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
 | [python/fdmr_runner/overlays.py:265](../python/fdmr_runner/overlays.py#L265) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
-| [python/fdmr_runner/pool_water.py:32](../python/fdmr_runner/pool_water.py#L32) | `POINT_SPACING_M` | `60.0` | one point per 60 m x 60 m: dots on water, never more than the eye resolves |
-| [python/fdmr_runner/pool_water.py:33](../python/fdmr_runner/pool_water.py#L33) | `MAX_POINTS` | `1500` | per pool: plenty for the particles a pool holds (8 per km2, worker.ts) |
+| [python/fdmr_runner/pool_water.py:36](../python/fdmr_runner/pool_water.py#L36) | `POINT_SPACING_M` | `60.0` | one point per 60 m x 60 m: dots on water, never more than the eye resolves |
+| [python/fdmr_runner/pool_water.py:37](../python/fdmr_runner/pool_water.py#L37) | `MAX_POINTS` | `1500` | per pool: plenty for the particles a pool holds (8 per km2, worker.ts) |
+| [python/fdmr_runner/pool_water.py:39](../python/fdmr_runner/pool_water.py#L39) | `OUTLINE_TOLERANCE_M` | `15.0` | an outline's simplified line keeps within this of the source's |
 | [python/fdmr_runner/publish.py:49](../python/fdmr_runner/publish.py#L49) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/publish.py:50](../python/fdmr_runner/publish.py#L50) | `STALE_REACH_S` | `13 * 3600` | a linked reach (the Delta, the Bay) older than this, two missed 6-hourly runs, is reported (FDMR's choice) |
 | [python/fdmr_runner/publish.py:51](../python/fdmr_runner/publish.py#L51) | `DAY` | `86_400` | unit: seconds in a day |
@@ -488,11 +489,16 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-format/src/lib.rs:12](../crates/fdmr-format/src/lib.rs#L12) | `VERSION_MINOR` | `0` |  |
 | [crates/fdmr-math/src/dispersion.rs:50](../crates/fdmr-math/src/dispersion.rs#L50) | `ELDER_LATERAL` | `0.23` | Elder's lateral mixing coefficient as Fischer adopts it for rivers, ε = 0.23 d u* (Fischer 1966, [fischer1966](references.md#fischer1966), section II-F, eq. 23). |
 | [crates/fdmr-math/src/dispersion.rs:77](../crates/fdmr-math/src/dispersion.rs#L77) | `DEAD_ZONE_EXCHANGE` | `1.0e-5` | [vanmazijk1996](references.md#vanmazijk1996), section 4.4). The rate sets only the cloud's shape (how long its tail is), not its lag. Empirical (FDMR): fitted on one measured cloud and judged on another branch's, held out (`tools/validation/rhine_dye/simulate.py`). |
-| [crates/fdmr-math/src/saint_venant/mod.rs:182](../crates/fdmr-math/src/saint_venant/mod.rs#L182) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
+| [crates/fdmr-math/src/saint_venant/flooded.rs:26](../crates/fdmr-math/src/saint_venant/flooded.rs#L26) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
+| [crates/fdmr-math/src/saint_venant/mod.rs:194](../crates/fdmr-math/src/saint_venant/mod.rs#L194) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
 | [crates/fdmr-math/src/saint_venant/tests.rs:10](../crates/fdmr-math/src/saint_venant/tests.rs#L10) | `WIDTH` | `50.0` |  |
 | [crates/fdmr-math/src/saint_venant/tests.rs:12](../crates/fdmr-math/src/saint_venant/tests.rs#L12) | `S0` | `1e-4` |  |
 | [crates/fdmr-math/src/saint_venant/tests.rs:13](../crates/fdmr-math/src/saint_venant/tests.rs#L13) | `LEN` | `10_000.0` |  |
 | [crates/fdmr-math/src/salinity.rs:10](../crates/fdmr-math/src/salinity.rs#L10) | `SEAWATER_SC` | `53_087.0` | Conductivity of standard seawater (salinity 35) at 25 °C, µS/cm. |
+| [crates/fdmr-math/src/shallow2d.rs:38](../crates/fdmr-math/src/shallow2d.rs#L38) | `RHO_AIR` | `1.2` | Air density, kg/m³, and water's, for the wind's stress. |
+| [crates/fdmr-math/src/shallow2d.rs:39](../crates/fdmr-math/src/shallow2d.rs#L39) | `RHO_WATER` | `1000.0` |  |
+| [crates/fdmr-math/src/shallow2d.rs:41](../crates/fdmr-math/src/shallow2d.rs#L41) | `H_MIN` | `0.01` | The least depth, m, at which a face carries flow. |
+| [crates/fdmr-math/src/shallow2d.rs:42](../crates/fdmr-math/src/shallow2d.rs#L42) | `COURANT` | `0.5` |  |
 | [crates/fdmr-math/src/signal.rs:150](../crates/fdmr-math/src/signal.rs#L150) | `GODIN_HOURS` | `[24.0, 24.0, 25.0]` | Godin's three running means, h (Godin 1972, [godin1972](references.md#godin1972)). |
 | [ui/src/compute/worker.ts:48](../ui/src/compute/worker.ts#L48) | `PARCELS_PER_RELEASE` | `20_000` |  |
 | [ui/src/compute/worker.ts:53](../ui/src/compute/worker.ts#L53) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |

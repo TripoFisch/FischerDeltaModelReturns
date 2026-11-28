@@ -13,8 +13,10 @@ use std::io::{BufReader, BufWriter};
 
 use fdmr_format::{Encoding, Field, FieldFile};
 use fdmr_math::saint_venant::{
-    Basin, Channel, Element, Facing, Forcing, Link, Network, Opening, Pool, Section, Settings,
+    Basin, Channel, Element, Facing, Flooded, Forcing, Link, Network, Opening, Pool, Section,
+    Settings,
 };
+use fdmr_math::shallow2d::{Breach, Grid, Side};
 use fdmr_math::{certainty, decay, dispersion, geometry, routing, salinity, signal};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -249,11 +251,17 @@ type OpeningSpec = (usize, f64, f64, i64, Vec<(usize, usize, f64)>);
 /// A pool: its basin (levels, areas), its openings, and the parameter giving
 /// a flow straight into it (-1 for none).
 type PoolSpec = ((Vec<f64>, Vec<f64>), Vec<OpeningSpec>, i64);
+/// A flooded area (`fdmr_math::shallow2d`): nx, ny, cell size (m), each cell's
+/// bed (m; NaN for land), each cell's Manning's n, its breaches (node, and
+/// faces: cell and side, 0 west, 1 east, 2 south, 3 north), and the
+/// parameters giving the wind east and north (-1 for none).
+type FloodedSpec = (usize, usize, f64, Vec<f64>, Vec<f64>, Vec<(usize, Vec<(usize, u8)>)>, (i64, i64));
 /// The start: node levels, each channel's point levels and flows, each element's unknowns.
 type Initial = (Vec<f64>, Vec<(Vec<f64>, Vec<f64>)>, Vec<Vec<f64>>);
 /// A node and its series, one value per step.
 type NodeSeries = Vec<(usize, Vec<f64>)>;
-/// Every `every` steps: node levels, each channel's end flows (up, down), the elements' unknowns.
+/// Every `every` steps: node levels, each channel's end flows (up, down), and
+/// each element's unknowns followed by the water it holds (m³).
 type RunOutput = (Vec<Vec<f64>>, Vec<Vec<f64>>, Vec<Vec<f64>>);
 
 /// Run a channel network (`fdmr_math::saint_venant`) for `steps` steps of `dt`
@@ -272,6 +280,7 @@ fn saint_venant_run(
     channels: Vec<ChannelSpec>,
     pools: Vec<PoolSpec>,
     links: Vec<(usize, usize)>,
+    flooded: Vec<FloodedSpec>,
     initial: Initial,
     dt: f64,
     steps: usize,
@@ -324,6 +333,38 @@ fn saint_venant_run(
     for (from, to) in links {
         elements.push(Box::new(Link { from, to, param: 0 }));
     }
+    let first_flooded = elements.len();
+    for (nx, ny, dx, bed, manning, breaches, (wx, wy)) in flooded {
+        let cells = nx * ny;
+        if bed.len() != cells || manning.len() != cells {
+            return Err(err("a flooded area needs a bed and a Manning's n per cell".to_string()));
+        }
+        let side = |s: u8| match s {
+            0 => Side::West,
+            1 => Side::East,
+            2 => Side::South,
+            _ => Side::North,
+        };
+        let grid = Grid {
+            nx,
+            ny,
+            dx,
+            bed: bed.into_iter().map(|b| b.is_finite().then_some(b)).collect(),
+            manning,
+            kind: vec![None; cells],
+            cover: vec![0.0; cells],
+            vegetation: Vec::new(),
+        };
+        let breaches = breaches
+            .into_iter()
+            .map(|(node, faces)| Breach { node, faces: faces.into_iter().map(|(c, s)| (c, side(s))).collect() })
+            .collect();
+        let wind = match (usize::try_from(wx), usize::try_from(wy)) {
+            (Ok(a), Ok(b)) => Some((a, b)),
+            _ => None,
+        };
+        elements.push(Box::new(Flooded { grid, breaches, wind }));
+    }
     let n_el = elements.len();
     let net = Network::new(nodes, chans, elements).map_err(|e| err(e.to_string()))?;
     let mut s = net.at_rest(0.0);
@@ -344,6 +385,11 @@ fn saint_venant_run(
         s.q[c] = q;
     }
     for (e, u) in el.into_iter().enumerate() {
+        if e >= first_flooded && u.len() == 1 {
+            // A flooded area starts from still water at the level given.
+            s.elements[e] = net.element_at_rest(e, u[0]);
+            continue;
+        }
         if u.len() != s.elements[e].len() {
             return Err(err(format!(
                 "element {e}: initial unknowns of the wrong length"
@@ -394,7 +440,7 @@ fn saint_venant_run(
         if (i + 1) % every == 0 {
             out_z.push(s.node_z.clone());
             out_q.push(s.q.iter().flat_map(|q| [q[0], q[q.len() - 1]]).collect());
-            out_e.push(s.elements.iter().flatten().copied().collect());
+            out_e.push(net.element_summary(&s));
         }
     }
     Ok((out_z, out_q, out_e))

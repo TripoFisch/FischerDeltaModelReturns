@@ -99,7 +99,16 @@ export interface NetworkGeometry {
   lines: [number, number][][];
   /** `lon`, `lat`: where the pool lies, if published. `points`: places spread
    * evenly over its mapped water, if published. */
-  pools?: { id: string; nodes: number[]; area_m2: number; lon?: number; lat?: number; points?: [number, number][] }[];
+  pools?: {
+    id: string;
+    nodes: number[];
+    area_m2: number;
+    lon?: number;
+    lat?: number;
+    points?: [number, number][];
+    /** Its mapped water's outline, rings of (lon, lat), where the map should draw it as water. */
+    outline?: [number, number][][];
+  }[];
   links?: { pool: string; node: number }[];
   exports?: { name: string; node?: number; pool?: string }[];
 }

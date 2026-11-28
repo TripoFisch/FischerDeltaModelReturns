@@ -65,6 +65,8 @@ def main() -> None:
     ap.add_argument("geometry", type=Path)
     ap.add_argument("pool_water", type=Path)
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--flooded", help="reservoirs to run as 2D flooded blocks, comma separated (instead of facing openings)")
+    ap.add_argument("--dx", type=float, default=100.0, help="the 2D blocks' cell size, m")
     a = ap.parse_args()
     exp = next(e for e in tomllib.loads((REGION / "experiments.toml").read_text())["experiment"] if e["name"] == a.experiment)
     tf = output.tidefile(a.run_dir)
@@ -89,14 +91,24 @@ def main() -> None:
     _, q_base, _ = network.simulate(net, run)
     geo = json.loads(a.geometry.read_text())
     pw = json.loads(a.pool_water.read_text())["pools"]
-    facing = network.add_facing(net, geo, pw)
-    print(f"facing channels set: {len(facing)}")
-    for f in facing:
-        print("  ", f)
+    if a.flooded:
+        for name in a.flooded.split(","):
+            for line in network.use_flooded(net, run, name, geo, pw, a.dx):
+                print("  ", line)
+        facing = []
+        label = "ours, 2D"
+    else:
+        facing = network.add_facing(net, geo, pw)
+        print(f"facing channels set: {len(facing)}")
+        label = "ours, facing"
+    import time
+
+    t_ = time.time()
     _, q_face, _ = network.simulate(net, run)
+    print(f"second run: {time.time() - t_:.0f} s")
     t_run = run.t0
     res = {}
-    print(f"{'station':32s} {'days':>4s} {'measured':>9s} {'HYDRO':>8s} {'ours, DWR':>10s} {'ours, facing':>13s}")
+    print(f"{'station':32s} {'days':>4s} {'measured':>9s} {'HYDRO':>8s} {'ours, DWR':>10s} {label:>13s}")
     for name, (ch, place) in stations.items():
         k = ids.get(ch)
         if k is None:

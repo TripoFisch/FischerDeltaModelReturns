@@ -371,3 +371,88 @@ fn a_pool_whose_opening_faces_the_current_stands_one_velocity_head_above_the_nod
     );
     assert!(lift > 1e-3);
 }
+
+/// A square 2D basin of `n` x `n` cells of `dx` m, `depth` deep, with a
+/// breach along its west side's middle cells, joined to `node`.
+fn flooded(node: usize, n: usize, dx: f64, depth: f64, breach_cells: usize) -> Box<dyn Element> {
+    use crate::shallow2d::{Breach, Grid, Side};
+    let grid = Grid {
+        nx: n,
+        ny: n,
+        dx,
+        bed: vec![Some(-depth); n * n],
+        manning: vec![0.025; n * n],
+        kind: vec![None; n * n],
+        cover: vec![0.0; n * n],
+        vegetation: Vec::new(),
+    };
+    let first = (n - breach_cells) / 2;
+    let faces = (first..first + breach_cells)
+        .map(|j| (j * n, Side::West))
+        .collect();
+    Box::new(Flooded {
+        grid,
+        breaches: vec![Breach { node, faces }],
+        wind: None,
+    })
+}
+
+#[test]
+fn a_network_with_a_flooded_basin_keeps_its_water_budget() {
+    // A river and a tidal outlet, with a 2D basin hung off their junction:
+    // what came in less what left is what is held, channels and basin.
+    let channels = vec![sloping(0, 1, 11), sloping(1, 2, 11)];
+    let net = Network::new(3, channels, vec![flooded(1, 20, 100.0, 3.0, 4)]).unwrap();
+    let mut s = net.at_rest(2.0);
+    let set = Settings {
+        theta: 0.6,
+        tolerance: 1e-9,
+        max_iterations: 40,
+    };
+    let dt = 300.0;
+    let mut f = Forcing::none(3);
+    f.inflow[0] = 40.0;
+    let v0 = net.volume(&s);
+    let (mut balance, mut prev) = (0.0, 0.0);
+    let period = 12.42 * 3600.0;
+    for i in 1..=288 {
+        let t = dt * f64::from(i);
+        f.stage[2] = Some(2.0 + 0.3 * (2.0 * PI * t / period).sin());
+        net.step(&mut s, dt, &f, &set).unwrap();
+        let now = f.inflow[0] - s.q[1][10];
+        balance += dt * (set.theta * now + (1.0 - set.theta) * prev);
+        prev = now;
+    }
+    let held = net.volume(&s) - v0;
+    assert!(
+        (held - balance).abs() < 1e-6 * dt * 288.0 * 40.0,
+        "held {held}, came in less went out {balance}"
+    );
+}
+
+#[test]
+fn a_basin_behind_a_wide_breach_follows_a_slow_tide() {
+    // A deep basin, 1 km square, open along most of one side, on a node whose
+    // level rises and falls 0.5 m over 12.42 h: its water stays within about
+    // half a step's change of the node's level (the join is first-order in
+    // time: 2 cm a step at most here, so a lag of 1 cm, 2.5 minutes).
+    let net = Network::new(1, vec![], vec![flooded(0, 10, 100.0, 5.0, 8)]).unwrap();
+    let mut s = net.at_rest(0.0);
+    let mut f = Forcing::none(1);
+    let period = 12.42 * 3600.0;
+    let dt = 300.0;
+    let mut worst: f64 = 0.0;
+    for i in 1..=300 {
+        let t = dt * f64::from(i);
+        let level = 0.5 * (2.0 * PI * t / period).sin();
+        f.stage[0] = Some(level);
+        net.step(&mut s, dt, &f, &Settings::default()).unwrap();
+        let k = 1; // one breach
+        let eta = &s.elements[0][5 * k..5 * k + 100];
+        let mean = eta.iter().sum::<f64>() / 100.0;
+        if i > 50 {
+            worst = worst.max((mean - level).abs());
+        }
+    }
+    assert!(worst < 0.015, "basin off the tide by {worst} m");
+}

@@ -1,0 +1,164 @@
+"""Flooded areas: a block type of their own (docs/contract.md, `flooded-area`).
+
+A flooded area is a shallow basin joined to channels through breaches: a
+flooded island, a marsh, a forebay. Its water spreads, circulates and is
+stirred by the wind, so it is solved in two dimensions
+(`fdmr_math::shallow2d`), on a square grid, as a block in the 1D network
+(`fdmr_math::saint_venant::Flooded`). This module builds that grid from a
+place's data:
+
+- the water: the cells holding the place's mapped water (points spread over
+  it, `pool_water.json`), with any enclosed gaps filled;
+- the bed: from a bathymetry source where one is given. Otherwise from the
+  basin's own area against level (such as DWR's RESERVOIR_VOL table), laid
+  out so the deepest water lies farthest from the shore. That keeps the
+  basin's volume and area at every level, and assumes only where the depth
+  lies, which is listed as an assumption;
+- the breaches: at the nodes the basin joins, along its edge nearest each
+  node, as wide as its opening's area (DWR's coefficient, m²) over its depth;
+- the vegetation: a type and a cover per cell (none until sourced). Uptake by
+  each type of each substance goes with the type, for the laws to come.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+KX, KY = 87_700.0, 111_000.0  # m per degree of longitude and latitude at 38 N
+WEST, EAST, SOUTH, NORTH = 0, 1, 2, 3
+
+
+@dataclass
+class Block:
+    """A flooded area's grid, as `fdmr_py.saint_venant_run` takes it."""
+
+    nx: int
+    ny: int
+    dx: float
+    bed: list  # m per cell, NaN for land
+    manning: list
+    breaches: list  # (node, [(cell, side)])
+    lon0: float
+    lat0: float
+    assumptions: list
+
+    def spec(self, wind: tuple = (-1, -1)) -> tuple:
+        return (self.nx, self.ny, self.dx, self.bed, self.manning, self.breaches, wind)
+
+    def where(self, c: int) -> tuple:
+        """A cell's centre, (lon, lat)."""
+        i, j = c % self.nx, c // self.nx
+        return (self.lon0 + (i + 0.5) * self.dx / KX, self.lat0 + (j + 0.5) * self.dx / KY)
+
+
+def water_cells(points: list, dx: float, reach: float | None = None) -> tuple:
+    """A grid over mapped water: (nx, ny, lon0, lat0, wet), a cell wet if a
+    water point lies within `reach` m of its centre (1.2 dx by default), and
+    any dry cell enclosed by wet ones filled in."""
+    reach = reach or 1.2 * dx
+    lons, lats = [p[0] for p in points], [p[1] for p in points]
+    lon0, lat0 = min(lons) - 2 * dx / KX, min(lats) - 2 * dx / KY
+    nx = int(math.ceil((max(lons) - lon0) * KX / dx)) + 2
+    ny = int(math.ceil((max(lats) - lat0) * KY / dx)) + 2
+    wet = [False] * (nx * ny)
+    r = int(math.ceil(reach / dx))
+    for lon, lat in points:
+        ci, cj = int((lon - lon0) * KX / dx), int((lat - lat0) * KY / dx)
+        for j in range(max(0, cj - r), min(ny, cj + r + 1)):
+            for i in range(max(0, ci - r), min(nx, ci + r + 1)):
+                x, y = (i + 0.5) * dx / KX + lon0, (j + 0.5) * dx / KY + lat0
+                if math.hypot((x - lon) * KX, (y - lat) * KY) <= reach:
+                    wet[j * nx + i] = True
+    # Fill enclosed gaps: dry cells not reachable from the grid's edge through dry cells.
+    outside = [False] * (nx * ny)
+    stack = [j * nx + i for j in range(ny) for i in range(nx) if (i in (0, nx - 1) or j in (0, ny - 1)) and not wet[j * nx + i]]
+    for c in stack:
+        outside[c] = True
+    while stack:
+        c = stack.pop()
+        i, j = c % nx, c // nx
+        for a, b in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)):
+            if 0 <= a < nx and 0 <= b < ny:
+                k = b * nx + a
+                if not wet[k] and not outside[k]:
+                    outside[k] = True
+                    stack.append(k)
+    wet = [w or not o for w, o in zip(wet, outside)]
+    return nx, ny, lon0, lat0, wet
+
+
+def shore_distance(nx: int, ny: int, wet: list) -> list:
+    """Each wet cell's distance from the nearest dry cell or the grid's edge, in cells."""
+    inf = 10**9
+    d = [0 if not w else inf for w in wet]
+    frontier = [c for c, w in enumerate(wet) if not w]
+    for c, w in enumerate(wet):
+        i, j = c % nx, c // nx
+        if w and (i in (0, nx - 1) or j in (0, ny - 1)):
+            d[c] = 1
+            frontier.append(c)
+    while frontier:
+        nxt = []
+        for c in frontier:
+            i, j = c % nx, c // nx
+            for a, b in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)):
+                if 0 <= a < nx and 0 <= b < ny:
+                    k = b * nx + a
+                    if d[k] > d[c] + 1:
+                        d[k] = d[c] + 1
+                        nxt.append(k)
+        frontier = nxt
+    return d
+
+
+def beds_from_hypsometry(nx: int, ny: int, dx: float, wet: list, levels: list, areas: list) -> list:
+    """Beds laying out a basin's area against level: the wet cells, farthest
+    from shore first, take the levels at which the basin's area reaches
+    their running total. Volume and area at every level are the table's (to
+    a cell); only where the depth lies is assumed."""
+    dist = shore_distance(nx, ny, wet)
+    order = sorted((c for c, w in enumerate(wet) if w), key=lambda c: -dist[c])
+    cell_area = dx * dx
+    total = len(order) * cell_area
+    scale = total / max(areas)  # the grid's water against the table's largest area
+    bed = [float("nan")] * (nx * ny)
+    for n, c in enumerate(order):
+        target = (n + 0.5) * cell_area / scale
+        # the lowest level at which the table's area reaches the target
+        z = levels[-1]
+        for k in range(1, len(levels)):
+            if areas[k] >= target:
+                a0, a1 = areas[k - 1], areas[k]
+                f = 0.0 if a1 == a0 else (target - a0) / (a1 - a0)
+                z = levels[k - 1] + f * (levels[k] - levels[k - 1])
+                break
+        bed[c] = z
+    return bed
+
+
+def breaches(nx: int, ny: int, dx: float, lon0: float, lat0: float, wet: list, openings: list) -> list:
+    """A breach per opening (node, lon, lat, width m): the wet cells on the
+    basin's edge nearest the opening's node, as many as its width takes,
+    each opening on the side facing out toward the node."""
+    edge = []
+    for c, w in enumerate(wet):
+        if not w:
+            continue
+        i, j = c % nx, c // nx
+        for side, (a, b) in ((WEST, (i - 1, j)), (EAST, (i + 1, j)), (SOUTH, (i, j - 1)), (NORTH, (i, j + 1))):
+            if not (0 <= a < nx and 0 <= b < ny) or not wet[b * nx + a]:
+                edge.append((c, side))
+    out, used = [], set()
+    for node, lon, lat, width in openings:
+        def dist(face):
+            c, side = face
+            i, j = c % nx, c // nx
+            fx = (i + 0.5 + {WEST: -0.5, EAST: 0.5}.get(side, 0.0)) * dx
+            fy = (j + 0.5 + {SOUTH: -0.5, NORTH: 0.5}.get(side, 0.0)) * dx
+            return math.hypot(fx - (lon - lon0) * KX, fy - (lat - lat0) * KY)
+        n = max(1, round(width / dx))
+        faces = [f for f in sorted(edge, key=dist) if f not in used][:n]
+        used.update(faces)
+        out.append((node, faces))
+    return out

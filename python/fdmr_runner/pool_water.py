@@ -11,6 +11,10 @@ lie on a regular grid over the outline (inside: an odd number of edge
 crossings), about one per POINT_SPACING_M, at most MAX_POINTS, thinned
 evenly. Pools with no mapped outline of their own keep the disc.
 
+The outline itself is kept too, simplified to OUTLINE_TOLERANCE_M
+(Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's
+water where its basemap shows land (a flooded island the basemap predates).
+
 Run once, and again when a source changes:
     python -m fdmr_runner.pool_water ../regions/sf-bay-delta
 It writes regions/<id>/pool_water.json, which the Delta's publish reads.
@@ -32,6 +36,35 @@ from fdmr_adapters import nhd, osm
 POINT_SPACING_M = 60.0  # one point per 60 m x 60 m: dots on water, never more than the eye resolves
 MAX_POINTS = 1500  # per pool: plenty for the particles a pool holds (8 per km2, worker.ts)
 M_PER_DEG = fdmr_geo.M_PER_DEG  # m per degree of latitude (fdmr_geo)
+OUTLINE_TOLERANCE_M = 15.0  # an outline's simplified line keeps within this of the source's
+
+
+def simplify(ring: list, tolerance_m: float = OUTLINE_TOLERANCE_M) -> list:
+    """A ring of (lon, lat) thinned by Douglas and Peucker's method: every
+    dropped point lies within `tolerance_m` of the line kept."""
+    if len(ring) < 4:
+        return [list(p) for p in ring]
+    lat0 = sum(p[1] for p in ring) / len(ring)
+    kx = M_PER_DEG * math.cos(math.radians(lat0))
+    xy = [((p[0]) * kx, p[1] * M_PER_DEG) for p in ring]
+    keep = [False] * len(ring)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(ring) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (ax, ay), (bx, by) = xy[a], xy[b]
+        dx, dy = bx - ax, by - ay
+        norm = math.hypot(dx, dy)
+        best, k = -1.0, -1
+        for i in range(a + 1, b):
+            px, py = xy[i]
+            d = abs(dy * (px - ax) - dx * (py - ay)) / norm if norm > 0 else math.hypot(px - ax, py - ay)
+            if d > best:
+                best, k = d, i
+        if best > tolerance_m:
+            keep[k] = True
+            stack += [(a, k), (k, b)]
+    return [[round(p[0], 5), round(p[1], 5)] for p, kept in zip(ring, keep) if kept]
 
 
 def inside(x: float, y: float, edges: list[list[tuple[float, float]]]) -> bool:
@@ -83,7 +116,8 @@ def build(region_dir: Path, osm_get=osm.query, nhd_get=nhd.get_json) -> dict:
         else:
             raise ValueError(f"[pool_water] {pool}: give osm or nhd_at")
         pts, area = points(edges)
-        out["pools"][pool] = {"source": source, "area_m2": round(area), "points": pts}
+        outline = [r for r in (simplify(list(e)) for e in edges) if len(r) >= 3]
+        out["pools"][pool] = {"source": source, "area_m2": round(area), "points": pts, "outline": outline}
     return out
 
 

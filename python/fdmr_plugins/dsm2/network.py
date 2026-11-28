@@ -52,6 +52,8 @@ class Network:
     channel_ids: list
     pool_names: list
     gate_names: list  # one per link, in order
+    flooded: list = field(default_factory=list)  # 2D blocks (fdmr_plugins.flooded.Block.spec())
+    flooded_names: list = field(default_factory=list)
 
 
 @dataclass
@@ -254,11 +256,12 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
 
 def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Run our solver over the window: node levels (outputs, nodes), channel
-    end flows (outputs, channels, 2) and element unknowns, every `every` steps."""
+    end flows (outputs, channels, 2), and each element's unknowns followed by
+    the water it holds, every `every` steps."""
     import fdmr_py
 
     z, q, e = fdmr_py.saint_venant_run(
-        net.nodes, net.channels, net.pools, net.links, run.initial, run.dt, run.steps, every,
+        net.nodes, net.channels, net.pools, net.links, net.flooded, run.initial, run.dt, run.steps, every,
         run.theta, tolerance, run.stage, run.inflow, run.params,
     )
     return np.array(z), np.array(q).reshape(len(q), -1, 2), np.array(e)
@@ -311,3 +314,51 @@ def add_facing(net: Network, geometry: dict, pool_water: dict) -> list:
                     set_.append((name, ext, cid, end, round(cos, 3)))
             pool[1][o] = (node_i, cin, cout, prm, facing)
     return set_
+
+
+def use_flooded(net: Network, run: Run, name: str, geometry: dict, pool_water: dict, dx: float = 100.0) -> list:
+    """Put a 2D flooded-area block (fdmr_plugins.flooded) in place of DWR's
+    reservoir `name`: its water from the mapped water, its beds from DWR's
+    own area against level, a breach at each of the reservoir's openings, as
+    wide as DWR's coefficient over the basin's mean depth, Manning's n the
+    mean of DWR's channels at its breaches. Returns what was assumed."""
+    from fdmr_plugins import flooded
+
+    p = net.pool_names.index(name)
+    (levels, areas), openings, _ = net.pools[p]
+    if any(o[3] >= 0 for o in openings):
+        raise ValueError(f"{name} has a gated opening: not yet a flooded block")
+    nx, ny, lon0, lat0, wet = flooded.water_cells([tuple(x) for x in pool_water[name]["points"]], dx)
+    bed = flooded.beds_from_hypsometry(nx, ny, dx, wet, levels, areas)
+    # The basin's mean depth at a typical level, from DWR's table: volume over area at 0.5 m.
+    z_mid = 0.5
+    vol = sum(0.5 * (areas[k] + areas[k + 1]) * (min(levels[k + 1], z_mid) - levels[k])
+              for k in range(len(levels) - 1) if levels[k] < z_mid)
+    area_mid = next((areas[k] for k in range(len(levels)) if levels[k] >= z_mid), areas[-1])
+    depth = max(vol / area_mid, 0.5)
+    where = {n["id"]: (n["lon"], n["lat"]) for n in geometry["nodes"]}
+    ops = []
+    for node_i, cin, cout, _, _ in openings:
+        lon, lat = where[net.node_ids[node_i]]
+        ops.append((node_i, lon, lat, max(cin, cout) / depth))
+    br = flooded.breaches(nx, ny, dx, lon0, lat0, wet, ops)
+    at = {node_i for node_i, *_ in openings}
+    ns = [c[3] for c in net.channels if c[0] in at or c[1] in at]
+    n = sum(ns) / len(ns) if ns else 0.03
+    block = flooded.Block(nx, ny, dx, bed, [n] * (nx * ny), br, lon0, lat0, [
+        f"{name}: beds laid out from DWR's area against level, deepest farthest from shore",
+        f"{name}: breaches {', '.join(str(len(f)) for _, f in br)} cells wide ({dx:g} m cells), from DWR's coefficients over a mean depth of {depth:.1f} m",
+        f"{name}: Manning's n {n:.3f}, DWR's channels at its breaches",
+    ])
+    # Out of the pools: its element goes, the elements after it move up.
+    net.pools.pop(p)
+    net.pool_names.pop(p)
+    nz, chans, els = run.initial
+    level = els.pop(p)[0]
+    run.params = [(e - (e > p), k, s) for e, k, s in run.params if e != p]
+    els.append([level])
+    net.flooded.append(block.spec())
+    net.flooded_names.append(name)
+    if run.truth_pool is not None:
+        run.truth_pool = np.delete(run.truth_pool, p, axis=1)
+    return block.assumptions + [f"{name}: {sum(1 for b in bed if b == b)} wet cells"]

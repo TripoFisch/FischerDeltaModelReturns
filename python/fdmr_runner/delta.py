@@ -384,9 +384,11 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
     exports = cfg.get("exports", {})
     # Points over each pool's mapped water (fdmr_runner.pool_water), where the region has them.
     pw = region_dir / "pool_water.json"
-    water = {k: v["points"] for k, v in json.loads(pw.read_text(encoding="utf-8"))["pools"].items()} if pw.exists() else None
+    mapped = json.loads(pw.read_text(encoding="utf-8"))["pools"] if pw.exists() else {}
+    water = {k: v["points"] for k, v in mapped.items()} or None
+    outlines = {k: v["outline"] for k, v in mapped.items() if v.get("outline")}
     geo = grid.add_extras(grid.geometry(reach, channels, nodes, widths=grid.read_widths(tidefile)), extras, nodes, exports,
-                          centres=cfg.get("pool_centres"), water=water)
+                          centres=cfg.get("pool_centres"), water=water, outlines=outlines)
     (pub / "geometry" / f"{reach}.json").write_text(json.dumps(geo, separators=(",", ":")), encoding="utf-8")
     start = (now - 14 * DAY) // DAY * DAY
     qual_file, fp_file, temp_file, sed_file = (out_files[k] for k in ("ec", "fingerprint", "temperature", "sediment"))

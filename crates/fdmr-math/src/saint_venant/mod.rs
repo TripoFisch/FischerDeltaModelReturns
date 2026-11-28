@@ -35,9 +35,11 @@
 #![allow(clippy::doc_markdown)]
 
 mod banded;
+mod flooded;
 mod section;
 
 pub use banded::Singular;
+pub use flooded::Flooded;
 pub use section::{Basin, Props, Section, TableError};
 
 use crate::G;
@@ -107,6 +109,16 @@ pub trait Element: fmt::Debug {
     );
     /// Water it holds, m³.
     fn volume(&self, own: &[f64]) -> f64;
+    /// Once a step, before Newton's iterations, with the node levels at the
+    /// step's start and its parameters: work out what the iterations will
+    /// need. `own` holds the element's unknowns, then any internal state of
+    /// its own (a 2D block's grid), which the solver carries but never
+    /// changes. Nothing, unless an element needs it.
+    fn predict(&self, _own: &mut [f64], _z: &dyn Fn(usize) -> f64, _dt: f64, _params: &[f64]) {}
+    /// Once a step, after the iterations have converged: advance internal
+    /// state with the converged unknowns (`own`) and the step's old values
+    /// (`old`). Nothing, unless an element needs it.
+    fn advance(&self, _own: &mut [f64], _old: &[f64], _dt: f64, _theta: f64, _params: &[f64]) {}
 }
 
 /// An opening between a node and a pool: flow `C sqrt(2 g |dh|)` driven by
@@ -563,6 +575,22 @@ impl Network {
         &self.channels
     }
 
+    /// Element `e`'s unknowns and internal state with still water at `level`.
+    #[must_use]
+    pub fn element_at_rest(&self, e: usize, level: f64) -> Vec<f64> {
+        self.elements[e].at_rest(level)
+    }
+
+    /// Each element's unknowns, followed by the water it holds (m³), flattened.
+    #[must_use]
+    pub fn element_summary(&self, s: &State) -> Vec<f64> {
+        self.elements
+            .iter()
+            .zip(&s.elements)
+            .flat_map(|(el, own)| own[..el.size()].iter().copied().chain(std::iter::once(el.volume(own))))
+            .collect()
+    }
+
     /// Still water at `level` everywhere, at rest.
     #[must_use]
     pub fn at_rest(&self, level: f64) -> State {
@@ -653,6 +681,11 @@ impl Network {
                     })
                     .collect(),
             );
+        }
+        for (e, el) in self.elements.iter().enumerate() {
+            let params = forcing.params.get(e).map_or(&[][..], Vec::as_slice);
+            let nz = &old.node_z;
+            el.predict(&mut state.elements[e], &|n| nz[n], dt, params);
         }
         let mut change = f64::INFINITY;
         for iteration in 1..=set.max_iterations {
@@ -772,6 +805,10 @@ impl Network {
             }
             change = dz_max.max(dq_max / q_max);
             if dz_max < set.tolerance && dq_max < set.tolerance * q_max {
+                for (e, el) in self.elements.iter().enumerate() {
+                    let params = forcing.params.get(e).map_or(&[][..], Vec::as_slice);
+                    el.advance(&mut state.elements[e], &old.elements[e], dt, theta, params);
+                }
                 return Ok(iteration);
             }
         }
