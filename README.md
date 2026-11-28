@@ -1,6 +1,6 @@
 # Fischer Delta Model Returns
 
-Where water goes from Shasta Dam to the Golden Gate: now, over the last 14 days and over the next 14, shown as moving particles on a map. A free, non-commercial visualization, called **Sturgeon** on TripoFisch.
+Where water goes from Shasta Dam to the Golden Gate: now, over the last 14 days and over the next 14, shown as moving particles on a map. A free visualization, called **Sturgeon** on TripoFisch.
 
 **Live site: [tripofisch.com/sturgeon](https://tripofisch.com/sturgeon/)** (the project's page; the interactive viewer launches from it). The engine serves any geography: a second region, the Rhine-Meuse delta, runs at [tripofisch.com/sturgeon/rhine-meuse/](https://tripofisch.com/sturgeon/rhine-meuse/).
 
@@ -85,7 +85,6 @@ cd ui && npx svelte-check --tsconfig ./tsconfig.json && npx vite build
 
 ## Licence
 
-- **The software** (everything here unless said otherwise): PolyForm Noncommercial 1.0.0, in `LICENSE`.
-- **The written content** (the documents and the site's text): Creative Commons BY-NC 4.0.
-- **`runner/dsm2/gtm-sediment.patch` and `gtm-speed.patch`**: GNU GPL version 3 or later, as DSM2 itself, in `runner/dsm2/COPYING`. They change DWR's DSM2 source, and are not covered by the PolyForm licence. DSM2 runs as a separate program, not linked into any of the code here (specification 9.4).
-- **Data** keep their own terms, credited where they are used: `docs/references.md` lists every source and its licence.
+- **The software**, everything here including the two patches to DWR's DSM2 (`runner/dsm2/gtm-sediment.patch`, `gtm-speed.patch`): the GNU General Public License, version 3 or (at your option) any later version, in `LICENSE`. DSM2 itself is GPL too and runs as a separate program (specification 9.4).
+- **The written content** (the documents and the site's text): Creative Commons Attribution 4.0 (CC BY 4.0).
+- **Data** keep their own terms, credited where they are used: `docs/references.md` lists every source and its licence. The published model output is made from those data, so it carries their terms; no licence of ours loosens them.

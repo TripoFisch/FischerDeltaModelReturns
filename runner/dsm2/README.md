@@ -23,7 +23,7 @@ DSM2 itself is changed only in GTM, by two patches, each saying what and why:
 
  HYDRO, QUAL and GTM are built, the three programs the app uses, and `dsstool`, a small DSS reader and writer of our own.
 
-**Licence.** DSM2 is GPL version 3 or later. The two patches modify its source, so they are GPL too (`COPYING` here), and not covered by the repository's PolyForm Noncommercial licence. The patched programs run as separate processes and are not linked into any FDMR code, and they are not redistributed.
+**Licence.** DSM2 is GPL version 3 or later. The two patches modify its source, so they are GPL too (`COPYING` here), as is the rest of the repository since 28 November 2026 (`LICENSE`). The patched programs run as separate processes and are not linked into any FDMR code, and they are not redistributed.
 
 ## Compiler workaround
 

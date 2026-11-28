@@ -6,7 +6,7 @@ Version 1.0 · 24 November 2026
 
 Fischer Delta Model Returns is a free web app that shows how water is moving between Shasta Dam and the Golden Gate, now, over the last 14 days and over the next 14. It shows the water's temperature and salinity, where a pollutant or a new outfall released anywhere in it will travel, and what a levee breach or a change in dam release would do. Everything plays as a movie of moving particles on a zoomable map.
 
-On tripofisch.com it is called **Sturgeon**. It will live at [tripofisch.com/sturgeon/](https://tripofisch.com/sturgeon/), listed under Utilities, run entirely on hardware we own, and carry a non-commercial license. The code lives in the FischerDeltaModelReturns repository.
+On tripofisch.com it is called **Sturgeon**. It will live at [tripofisch.com/sturgeon/](https://tripofisch.com/sturgeon/), listed under Utilities, run entirely on hardware we own, and be free software under the GNU General Public License. The code lives in the FischerDeltaModelReturns repository.
 
 **Key decisions**
 
@@ -32,7 +32,7 @@ On tripofisch.com it is called **Sturgeon**. It will live at [tripofisch.com/stu
 | Release locations | Anywhere in the modelled network, including the San Joaquin side of the Delta up to Vernalis |
 | History | A simple text History page, written by the owner and added to over time. No historic layers and no outside sources. This is a visualization project |
 | Original FORTRAN | Not used; ownership not pursued |
-| License | PolyForm Noncommercial 1.0.0 for code, CC BY-NC 4.0 for content |
+| License | GNU GPL version 3 or later for code (since 28 Nov 2026; PolyForm Noncommercial 1.0.0 before), CC BY 4.0 for written content |
 | Commercial use | None |
 
 **Not yet verified.** Each item below is a Phase 0 task in section 10.
@@ -931,8 +931,10 @@ The river model has three sets of parameters, each calibrated from a different k
 
 ### 9.4 Licensing and credit
 
-- **Our code**: PolyForm Noncommercial 1.0.0 for the software, and Creative Commons BY-NC 4.0 for the written content. None of the data sources requires GPL for our code, because DSM2 runs as a separate program, not linked into it. The software's licence is in `LICENSE`.
-- **DSM2**: GNU GPL version 3 or later. We run it as a separate program and do not redistribute it. Our two changes to its source, `runner/dsm2/gtm-sediment.patch` and `runner/dsm2/gtm-speed.patch`, are therefore GPL version 3 or later (`runner/dsm2/COPYING`), and is not covered by the PolyForm licence. Any other code of ours that copied or modified DSM2 source would have to be GPL too, and GPL cannot carry a non-commercial restriction, so everything else is kept strictly apart from it.
+- **Our code**: the GNU General Public License, version 3 or later, for all the software, in `LICENSE` (decided 28 Nov 2026, in place of PolyForm Noncommercial 1.0.0). It is the most widely understood free licence, and it can take in code under GPL, LGPL, Apache, MIT and BSD licences alike. Anyone may use, change and sell it, provided they pass on the same freedoms.
+- **Written content** (the documents and the site's text): Creative Commons Attribution 4.0.
+- **DSM2**: GNU GPL version 3 or later, as our code now is. We run it as a separate program and do not redistribute it. Our two changes to its source, `runner/dsm2/gtm-sediment.patch` and `runner/dsm2/gtm-speed.patch`, are GPL like the rest. Our own 1D solver (#118) is still written from the published method, not from DSM2's code, so that it is ours to shape into the model's blocks.
+- **Published model output** is made from the data below, so it carries their terms; no licence of ours loosens them.
 - **DWR data**: credited as the source; DWR's terms bar commercial redistribution.
 - **USGS and NOAA data**: US government public data, credited.
 - **Map**: OpenStreetMap data under the Open Database License, with the required attribution on the map.
@@ -1002,6 +1004,11 @@ The build runs in six phases, each ending in something that can be seen working;
 - The Bay's salinity and temperature are NOAA's, corrected each day by the misfit measured at thirteen stations (USGS's Bay network and CDEC), spread over the mesh along the water. NOAA's salinity reads up to 16 psu too salty from Richmond into Suisun Bay (issue #6); its temperature is within half a degree.
 - The Bay extension past NOAA's 48 hours is fitted to a year of NOAA's archive every 2 hours (73 GB fetched once), with the recent non-tidal offset carried on, so the Bay runs the Delta's 14 days.
 - The viewer is served from the model runner by its own Caddy at `tripofisch.com/sturgeon/bay-delta/`, behind the web edge, which forwards that path to it (approved 25 Nov 2026).
+
+### Decisions log, 28 November 2026
+
+- License: the GNU General Public License, version 3 or later, for all the code, in place of PolyForm Noncommercial 1.0.0; Creative Commons Attribution 4.0 for written content, in place of BY-NC 4.0. The owner's decision, irrevocable for what is released under it. Data keep their own terms, and the published output carries them. See section 9.4.
+- Our own 1D tidal network solver in the math library, in place of DSM2's HYDRO over time (#118), built as blocks behind one interface (the flooded-island element, #115, the first). See section 10, before the next region.
 
 ### Open technical questions, answered in Phase 0
 
