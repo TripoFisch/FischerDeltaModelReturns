@@ -6,10 +6,11 @@
 - Martinez's level and every external flow, as HYDRO applied them;
 - HYDRO's state at the window's start.
 
-Gates are replayed, not operated. Each carries the flow HYDRO computed through it, because DWR's operating rules (87 of them, in DSM2's own rule language) are not yet our own. The comparison then tests our channels, junctions and pools against HYDRO's, like for like.
+By default gates are replayed: each carries the flow HYDRO computed through it, so the comparison tests our channels, junctions and pools against HYDRO's, like for like. With `--operate-gates` (#120) our solver operates DWR's gates itself, by DSM2's device laws and DWR's 87 operating rules on its own water (see 29 November 2026, below).
 
 ```sh
 cd python && python ../tools/validation/solver/match_dsm2.py RUN_DIR 2023-08-01 14 --json out.json
+cd python && python ../tools/validation/solver/match_dsm2.py RUN_DIR 2023-08-15 14 --operate-gates --json out.json
 ```
 
 ## 28 November 2026: the Suisun gates experiment's run, 1 to 15 August 2023
@@ -217,3 +218,97 @@ Over all 179 stations:
 cd python && flock -w 3000 /srv/fdmr-data/.experiment.lock nice -n 15 \
   python ../tools/validation/solver/qual_on_ours.py RUN_DIR 2023-08-01 14 --work WORK --json out.json
 ```
+
+## 29 November 2026: #120, DWR's gates operated by our solver (`match_dsm2.py --operate-gates`)
+
+**What changed.** Our solver no longer replays HYDRO's gate flows. It operates DWR's 26 gates itself, on its own water.
+- **The laws.** `fdmr_math::saint_venant::Gate` (and a pool's gated `Opening`) passes each device's flow by DSM2's own laws (v8.5.1 `hydrolib/gate_calc.f90`, ref:dsm2). The flow is `C n f sqrt(2g) A sqrt(h)`:
+  - a weir's area is its width times the depth over its crest, up to its height;
+  - a pipe's area is the wetted part of its circle;
+  - the head is the levels' difference when drowned, the depth over the crest in free fall;
+  - each direction has its own coefficient `C` and operating fraction `f`; `n` is the number of duplicates.
+  The values are DWR's GATE_WEIR_DEVICE and GATE_PIPE_DEVICE tables, read from the tidefile. A gate taken out joins its two nodes at one level.
+- **The rules.** `fdmr_plugins.dsm2.oprule` reads DSM2's rule language and runs it as DSM2's oprule library does:
+  - a rule starts when its trigger turns true;
+  - one that conflicts with a running rule on the same device is put off;
+  - ramps are linear;
+  - when done, a gate's operation, width, crest, height and count, and a flow, keep following the target expression; a coefficient and an installation keep the value last set;
+  - triggers are tested after each step, on the new water, and act from the next step.
+- **The rules' series.** The 33 OPRULE_TIME_SERIES are read from DWR's DSS files as HYDRO reads them: a gate series holds its last value; a period average holds over its period.
+- **All 87 rules are interpreted**, none rewritten. They are:
+  - the False River (6), Grant Line (5), Middle River (4), Old River at Tracy (5) and head of Old River (11) barriers' installs, crests, widths and culverts;
+  - Clifton Court's gates (5), its coefficient formula among them;
+  - the Delta Cross Channel (1);
+  - the Montezuma Slough gates (10), with 5 named expressions for their tidal operation;
+  - island water use at nodes 151 and 152, switched by stage (8);
+  - the dated restoration-area weirs at Decker Island, Lindsey Slough, Tule Red and Yolo Flyway (28, ramped over 2 hours);
+  - Sandmound, Tom Paine and Morrow (4).
+  Language no DWR rule uses (PREDICT, ACCUMULATE, PID, LOOKUP, lagged values) is refused, not guessed.
+- **The start.** The rules carry state, so they are run from HYDRO's own start to the window's on HYDRO's own water (its instantaneous record at every computational point). At the window's start they stand as HYDRO's did.
+
+**Check 1: the laws and rules alone, on HYDRO's water.** At every step each device's settings, as our rules made them, and HYDRO's two levels go into our law. RMS difference against the device flow HYDRO recorded, % of its RMS flow (cfs):
+
+| Device | 15–29 Aug 2023 | 25 May–15 Jun 2021 |
+|---|---|---|
+| False River barrier (built 1 June 2021, crest rising by the hour) | – | 0.03% of 18,348 |
+| Clifton Court gates | 0.02% of 7,880 | 0.02% of 1,221 |
+| Delta Cross Channel | 0.07% of 5,098 | 0.21% of 1,134 |
+| Montezuma Slough radial gates (tidal) | 0.83% of 3,240 | 0.17% of 3,240 |
+| Montezuma Slough boat lock | 0.60% of 887 | 0.60% of 568 |
+| Middle River barrier | 0.90% of 647 | 0.93% of 609 |
+| Grant Line barrier | – | 0.53% of 899 |
+| Old River at Tracy barrier | 0.61% of 288 | 0.52% of 287 |
+| Tule Red weirs (berm, channel) | 0.28%, 0.54% of 1,448, 1,218 | 1.22%, 0.78% of 1,230, 1,237 |
+| Every other device | 0.02–4.98% of 27–428 | 0.03–3.24% of 25–1,612 |
+
+The largest shares are small culverts near slack water, where HYDRO's own iteration tolerance (0.0008 ft) is a sizeable part of the head.
+
+**Check 2: our solver operating the gates, against HYDRO.** Our own water drives the rules, from HYDRO's state at the window's start; everything else as before. Operated, against replayed on the same window:
+
+| Measure | 15–29 Aug 2023, operated | replayed | 25 May–15 Jun 2021, operated | replayed |
+|---|---|---|---|---|
+| Level, RMS at every channel end: median, 90th pct | 1 mm, 2 mm | 1 mm, 4 mm | 1 mm, 2 mm | 1 mm, 3 mm |
+| Flow, RMS over tidal spread: median, 90th pct | 1.8%, 3.3% | 1.6%, 2.9% | 1.8%, 2.8% | 1.6%, 2.7% |
+| Worst channel, flow | 185 (83%) | 271, 272 (15%) | 185 (89%) | 146 (15%) |
+| Run time | 52 s | 32 s | 71 s | 59 s |
+
+Net flow over the window, ours against HYDRO's, m³/s:
+
+| Channel | 2023, ours | HYDRO | 2021, ours | HYDRO |
+|---|---|---|---|---|
+| Sacramento R at Rio Vista (430) | 269.8 | 269.5 | 101.8 | 101.7 |
+| San Joaquin R at Jersey Point (83) | 34.5 | 35.0 | 35.6 | 35.9 |
+| Threemile Slough (310) | −72.2 | −72.4 | −37.4 | −37.6 |
+| Dutch Slough (274) | −2.7 | −2.7 | −1.5 | −1.6 |
+| Old R at Bacon Island (106) | −122.5 | −123.9 | −26.4 | −27.7 |
+| Middle R (144) | −93.8 | −90.7 | −28.3 | −25.8 |
+| Old R near Byron (90) | −150.1 | −150.2 | −19.4 | −19.5 |
+| Grant Line Canal (213) | 56.8 | 56.8 | 2.0 | 2.0 |
+| Sacramento R below Walnut Grove (422) | 182.4 | 182.3 | 111.3 | 111.4 |
+| Sacramento R below Georgiana Sl (423) | 109.3 | 109.2 | 60.0 | 60.0 |
+| False River, at its barrier (279) | 30.4 | 29.4 | 33.7 | 33.2 |
+| Montezuma Slough, at its gates (512) | 55.3 | 55.3 | 18.8 | 18.8 |
+| Delta Cross Channel (365) | 123.2 | 123.4 | | |
+
+At every gated channel the flow's RMS difference is 0.4–6.4% of its tidal spread (the most at Goodyear Slough and the Roaring River intake, 4–8%), its level is within 5 mm, and its net flow within 1.0 m³/s of HYDRO's.
+
+**The Montezuma Slough gates' tidal operation.** The rules open the radial gates on the head across them and shut them when the flow turns. Run on our water and on HYDRO's:
+
+| | Openings, ours | HYDRO | Share of time open, ours | HYDRO | Steps set differently |
+|---|---|---|---|---|---|
+| 15–29 Aug 2023 (tidal from 15 Aug) | 27 | 27 | 53.4% | 53.3% | 5 of 4,032 |
+| 25 May–15 Jun 2021 | 15 | 15 | 83.9% | 84.0% | 3 of 6,048 |
+
+**What it shows.**
+- **DWR's gates can be ours.** Operated by DWR's own laws and rules on our own water, the Delta matches HYDRO as closely as with HYDRO's gate flows replayed. The gauged net flows are the replayed run's within 0.2 m³/s.
+- **Channel 185 is the one exception, and it is DWR's rule, not the solver.** Island water use at nodes 151 and 152 switches off when channel 185 falls to 2.0 ft and on above 2.2 ft. Switching on 73 cfs draws the channel below 2.0 ft within a step, which switches it off again. In HYDRO itself it flips 1,379 times in 14 days, every 5 to 15 minutes. On either model's water that limit cycle cannot be matched step for step. Its mean can: −37.7 cfs ours against −37.9 HYDRO (2023), and −37.6 against −37.8 (2021).
+- **Clifton Court's coefficient formula is set once.** DSM2 does not take a gate's coefficient from a data source, and a TRUE trigger fires once. So DWR's formula, which reads the stage, is evaluated at the first step of a run and held. That is what HYDRO does, and so do we. A live run would take it from its own start.
+- **Flows from outside are weighted in time.** HYDRO weights them as its scheme does (theta at the new time). Its `qext flow` record is that weighted flow; `inst qext flow` is the instantaneous one. A rule's flow is handed to our solver weighted the same way.
+- **Gate laws in Newton's method.** With the law in its squared form, a gate reopened from no flow against a head stepped far past its flow. This happened at Clifton Court's reopening at 00:15 on 25 Aug 2023, after the pumps had drawn the forebay down. A channel went dry in the iteration. The law's slope is now taken at the larger of the device's flow and its law's flow. The converged flow is unchanged.
+- **Speed.** Rules and settings cost about 5 ms a step, in Python.
+
+**The Suisun gates' 2018 run, 6–16 August 2018 (tidal operation).** Operated, the median level is within 1 mm and the median flow within 1.9% of its tidal spread (replayed: 1.6%). The gauged net flows are the replayed run's within 0.1 m³/s. The Montezuma Slough gates open 19 times in both, 56% of the time in both, with 1 step of 2,880 set differently. Their flow is within 2.9% of its spread, and their net flow is 58.5 m³/s in both. The worst channel is 185 again (island water use: −32.3 cfs mean, against −32.5).
+
+**Not converging, either way (for #120's convergence work).**
+- **1 July 2021, 85 days.** Operated, our solver stops at step 24,009, the step where the replayed run stopped (Newton's last change 1.4 cm after 40 iterations). A sharp step in a replayed gate's flow is not the cause.
+- **The 2018 run** stops at step 887 of a window from 2 August (5 August, 01:55) and at step 3,170 of one from 6 August (17 August, 00:10). It stops at the same step whether gates are operated or replayed.

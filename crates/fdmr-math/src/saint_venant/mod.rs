@@ -29,17 +29,21 @@
 //! Anything else that joins nodes is an [`Element`]: a block with its own
 //! unknowns and equations, exchanging flow with the nodes it joins. The
 //! solver knows nothing more about it. A [`Pool`] (a flooded island, a
-//! forebay) is the first: a basin joined to nodes through openings.
+//! forebay) is the first: a basin joined to nodes through openings. A
+//! [`Gate`] (a structure of weirs and pipes, as DSM2's gates) is another,
+//! and a pool's opening may be one too.
 
 // Authors' names in the documentation (DeLong) are not code.
 #![allow(clippy::doc_markdown)]
 
 mod banded;
 mod flooded;
+mod gate;
 mod section;
 
 pub use banded::Singular;
 pub use flooded::Flooded;
+pub use gate::{Device, Gate, Law, Shape, Structure, DEVICE_SETTINGS};
 pub use section::{Basin, Props, Section, TableError};
 
 use crate::G;
@@ -126,7 +130,8 @@ pub trait Element: fmt::Debug {
 /// its discharge coefficient) taken as `coef_in` for flow into the pool and
 /// `coef_out` for flow out. 0 closes that direction. Or, with `prescribed`,
 /// its flow into the pool is the element's parameter of that index (a gate
-/// whose flow is given, such as one replayed from another model).
+/// whose flow is given, such as one replayed from another model). Or, with
+/// `structure`, it is a gate: its devices' laws, from the pool to the node.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Opening {
     pub node: usize,
@@ -138,6 +143,11 @@ pub struct Opening {
     /// to the node's level in the orifice law: the energy of water that runs
     /// into an opening, rather than past it (#115).
     pub facing: Vec<Facing>,
+    /// A gate's devices in place of the orifice law. Each device's flow,
+    /// out of the pool, is one more of the pool's unknowns, after all the
+    /// openings' flows. A pool's gate always stands (DSM2 refuses to take
+    /// one out, too).
+    pub structure: Option<Structure>,
 }
 
 /// A channel end at an opening's node, and how squarely flow arriving there
@@ -161,6 +171,7 @@ impl Opening {
             coef_out,
             prescribed: None,
             facing: Vec::new(),
+            structure: None,
         }
     }
 
@@ -173,12 +184,27 @@ impl Opening {
             coef_out: 0.0,
             prescribed: Some(param),
             facing: Vec::new(),
+            structure: None,
+        }
+    }
+
+    /// An opening that is a gate: its devices' laws, from the pool to the node.
+    #[must_use]
+    pub fn gated(node: usize, structure: Structure) -> Self {
+        Self {
+            node,
+            coef_in: 0.0,
+            coef_out: 0.0,
+            prescribed: None,
+            facing: Vec::new(),
+            structure: Some(structure),
         }
     }
 }
 
 /// A pool: a well-mixed basin joined to nodes through openings. Its
-/// unknowns are its level, then each opening's flow into it.
+/// unknowns are its level, then each opening's flow into it, then each
+/// gated opening's devices' flows out of it.
 #[derive(Debug, Clone)]
 pub struct Pool {
     pub basin: Basin,
@@ -200,6 +226,12 @@ impl Element for Pool {
 
     fn size(&self) -> usize {
         1 + self.openings.len()
+            + self
+                .openings
+                .iter()
+                .filter_map(|o| o.structure.as_ref())
+                .map(|s| s.devices.len())
+                .sum::<usize>()
     }
 
     fn node_flows(&self) -> Vec<(usize, usize, f64)> {
@@ -226,7 +258,9 @@ impl Element for Pool {
     ) {
         let (dt, theta) = (ctx.dt, ctx.theta);
         let zp = own[0];
-        let (inflow, inflow_old): (f64, f64) = (own[1..].iter().sum(), old[1..].iter().sum());
+        let n_open = self.openings.len();
+        let (inflow, inflow_old): (f64, f64) =
+            (own[1..=n_open].iter().sum(), old[1..=n_open].iter().sum());
         // Storage: the basin's change in volume is what the openings bring,
         // and any flow brought straight in (at the step's new time).
         let outside = self
@@ -241,12 +275,36 @@ impl Element for Pool {
                 - outside,
         );
         out.d_own.push((0, 0, self.basin.surface(zp) / dt));
-        for k in 0..self.openings.len() {
+        for k in 0..n_open {
             out.d_own.push((0, 1 + k, -theta));
         }
+        // Where each gated opening's device flows begin among the unknowns,
+        // and their equations' residuals, which follow all the openings'.
+        let mut device_at = 1 + n_open;
+        let mut device_residuals = Vec::new();
         for (k, o) in self.openings.iter().enumerate() {
             let e = 1 + k;
             let q = own[e];
+            if let Some(s) = &o.structure {
+                // Its flow into the pool is less what its devices pass out.
+                let n = s.devices.len();
+                let qd = &own[device_at..device_at + n];
+                out.residual.push(q + qd.iter().sum::<f64>());
+                out.d_own.push((e, e, 1.0));
+                for d in 0..n {
+                    out.d_own.push((e, device_at + d, 1.0));
+                }
+                let eqs = s.device_equations(qd, zp, z(o.node), ctx.params);
+                for (d, [r, dq, dfrom, dto]) in eqs.into_iter().enumerate() {
+                    let row = device_at + d;
+                    device_residuals.push(r);
+                    out.d_own.push((row, row, dq));
+                    out.d_own.push((row, 0, dfrom));
+                    out.d_node.push((row, o.node, dto));
+                }
+                device_at += n;
+                continue;
+            }
             if let Some(p) = o.prescribed {
                 out.residual
                     .push(q - ctx.params.get(p).copied().unwrap_or(0.0));
@@ -283,6 +341,7 @@ impl Element for Pool {
             out.d_own.push((e, 0, 1.0));
             out.d_node.push((e, o.node, -1.0));
         }
+        out.residual.extend(device_residuals);
     }
 
     fn volume(&self, own: &[f64]) -> f64 {

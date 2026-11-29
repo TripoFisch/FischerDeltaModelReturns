@@ -33,6 +33,24 @@ def test_a_prescribed_opening_brings_exactly_its_flow():
     assert abs(level - 100.0 * (3000.0 - 0.5 * 5.0) / 1e6) < 1e-9
 
 
+def test_a_gate_stepped_from_python_passes_its_law_and_takes_its_settings_each_step():
+    # A weir between two held levels (#120): its flow is DSM2's law; shut by
+    # the step's parameters, it passes nothing.
+    weir = (0, 10.0, 0.0, 9999.0, 1.0, 0.6, 0.6, 1.0, 1.0)
+    held = [(0, [1.0, 1.0]), (1, [0.2, 0.2])]
+    sv = fdmr_py.SaintVenant(2, [], [], [], [], ([1.0, 0.2], [], [[0.0, 0.0]]), 300.0, 2, 0.6, 1e-8,
+                             held, [], [], [(0, 1, [weir], 0)])
+    sv.step([], [])
+    want = 0.6 * math.sqrt(2 * G) * 10.0 * 1.0 * math.sqrt(0.8)
+    assert abs(sv.elements()[0] - want) < 1e-6 * want
+    assert abs(fdmr_py.gate_device_flow(weir, 1.0, 0.2) - want) < 1e-9 * want
+    shut = [1.0, 10.0, 0.0, 9999.0, 1.0, 0.6, 0.6, 0.0, 0.0]
+    sv.step([(0, k, v) for k, v in enumerate(shut)], [])
+    assert abs(sv.elements()[0]) < 1e-9
+    with pytest.raises(ValueError):
+        sv.step([], [])  # the run had two steps
+
+
 def test_a_mismatched_start_is_refused():
     with pytest.raises(ValueError):
         fdmr_py.saint_venant_run(1, [], [], [], [], ([0.0, 1.0], [], []), 5.0, 1, 1, 0.5, 1e-6, [], [], [])

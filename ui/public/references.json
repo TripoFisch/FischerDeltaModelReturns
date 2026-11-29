@@ -19,12 +19,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 123,
+     "line": 125,
      "text": "\"Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 131,
+     "line": 133,
      "text": "\"(ref:achete2015, runner/dsm2/gtm-sediment.patch)\","
     },
     {
@@ -34,17 +34,17 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 36,
+     "line": 38,
      "text": "sediment = { file = \"dsm2.toml\", at = \"sediment.scalars\", source = [\"ref:achete2015\", \"ref:schoellhamer2017\"] }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 38,
+     "line": 40,
      "text": "turbidity_to_ssc = { file = \"dsm2.toml\", at = \"sediment.water\", source = \"ref:achete2015\" }"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 666,
+     "line": 687,
      "text": "Jaffe (2015, ref:achete2015, section 3.1 and table 1),"
     },
     {
@@ -96,7 +96,7 @@
     },
     {
      "file": "tools/validation/solver/README.md",
-     "line": 72,
+     "line": 73,
      "text": "The block.** `fdmr_math::shallow2d`, depth-averaged shallow water on a C-grid (ref:arakawa1977), joined to the network at DWR's seven openings (`fdmr_math::saint_venant::Flooded`). The network sees on"
     }
    ]
@@ -114,7 +114,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 381,
+     "line": 366,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -162,7 +162,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 180,
+     "line": 181,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -204,7 +204,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 365,
+     "line": 350,
      "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
     }
    ]
@@ -223,12 +223,12 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 34,
+     "line": 36,
      "text": "heat_constants = { file = \"dsm2.toml\", at = \"temperature.scalars\", source = \"ref:brown1987qual2e\" }"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 540,
+     "line": 561,
      "text": "ref:brown1987qual2e)."
     }
    ]
@@ -366,30 +366,6 @@
    ]
   },
   {
-   "key": "dwr_csdp_navd88",
-   "authors": "California Department of Water Resources",
-   "year": 2018,
-   "title": "Cross Section Development Program NAVD88 Update",
-   "kind": "data",
-   "in": "California Department of Water Resources, on data.gov (last updated 9 Sep 2022)",
-   "url": "https://catalog.data.gov/dataset/cross-section-development-program-navd88-update",
-   "note": "States that DSM2 has adopted NAVD88 as its datum: the datum of the Delta's published level.",
-   "checked": "Record read 29 Nov 2026",
-   "citation": "California Department of Water Resources (2018). Cross Section Development Program NAVD88 Update. California Department of Water Resources, on data.gov (last updated 9 Sep 2022). https://catalog.data.gov/dataset/cross-section-development-program-navd88-update",
-   "used": [
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 16,
-     "text": "on NAVD88 (DWR, ref:dwr_csdp_navd88); the model's level checks against"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 21,
-     "text": "delta = { datum = \"NAVD88\", source = \"ref:dwr_csdp_navd88\" }"
-    }
-   ]
-  },
-  {
    "key": "dwr2019ar",
    "authors": "California Department of Water Resources",
    "year": 2019,
@@ -403,17 +379,17 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 37,
+     "line": 39,
      "text": "sediment_inflows = { file = \"dsm2.toml\", at = \"sediment.inflows\", source = [\"ref:wright2005\", \"ref:dwr2019ar\"] }"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 707,
+     "line": 728,
      "text": "DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 719,
+     "line": 740,
      "text": "DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above)."
     }
    ]
@@ -468,12 +444,12 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 25,
+     "line": 24,
      "text": "extension = { file = \"bay.toml\", at = \"extension\", source = [\"ref:noaa_ofs\", \"ref:cdec\"] }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 26,
+     "line": 25,
      "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
     },
     {
@@ -503,17 +479,17 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 28,
+     "line": 29,
      "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 29,
+     "line": 30,
      "text": "gate_rule = { file = \"dsm2.toml\", at = \"live_gate\", source = [\"ref:cdec\", \"dsm2.toml\"], note = \"the Delta Cross Channel's gates, from the flow measured through them\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 35,
+     "line": 37,
      "text": "inflow_temperature = { file = \"dsm2.toml\", at = \"temperature.water\", source = \"ref:cdec\" }"
     },
     {
@@ -595,14 +571,14 @@
    "citation": "California Department of Water Resources (2026). Delta Simulation Model II (DSM2), version 8.5.1: HYDRO, QUAL and the General Transport Model (GTM). https://github.com/CADWRDeltaModeling/dsm2/tree/v8.5.1",
    "used": [
     {
+     "file": "crates/fdmr-math/src/saint_venant/tests.rs",
+     "line": 460,
+     "text": "Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2)."
+    },
+    {
      "file": "python/fdmr_plugins/dsm2/sediment.py",
      "line": 1,
      "text": "\"\"\"Suspended sediment with DSM2's General Transport Model (issue #16; ref:dsm2)."
-    },
-    {
-     "file": "python/fdmr_plugins/dsm2/tidefile.py",
-     "line": 4,
-     "text": "What they read, from DSM2 v8.5.1's source (ref:dsm2, the build the runner"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
@@ -621,7 +597,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 124,
+     "line": 120,
+     "text": "\"DWR's fingerprinting method, with DSM2 QUAL (ref:dsm2)\", \"fdmr_plugins.dsm2.fingerprint\")],"
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 126,
      "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
     },
     {
@@ -641,8 +622,8 @@
     },
     {
      "file": "tools/validation/solver/README.md",
-     "line": 156,
-     "text": "What was built.** `fdmr_plugins.dsm2.tidefile` writes a tidefile in DSM2's format from our solver, so that DWR's QUAL (and GTM) run on our flows. Its docstring says what QUAL and GTM read, from DSM2 v"
+     "line": 158,
+     "text": "The laws.** `fdmr_math::saint_venant::Gate` (and a pool's gated `Opening`) passes each device's flow by DSM2's own laws (v8.5.1 `hydrolib/gate_calc.f90`, ref:dsm2). The flow is `C n f sqrt(2g) A sqrt("
     }
    ]
   },
@@ -670,52 +651,52 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 24,
+     "line": 25,
      "text": "inputs = { file = \"dsm2.toml\", at = \"inputs\", source = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 26,
+     "line": 27,
      "text": "reference_year = { file = \"dsm2.toml\", at = \"reference_year\", source = \"ref:dwr2026dsm2input\", note = \"every input with no live feed takes DWR's values for the same day of this year\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 31,
+     "line": 32,
      "text": "island_water_use = { file = \"dsm2.toml\", at = \"depletion\", source = [\"ref:usbr_cvo\", \"ref:dwr2026dsm2input\"] }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 79,
+     "line": 81,
      "text": "supplied = { discharge = \"boundary:inflow:cdec-LIS\", conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-LIS\", ssc = \"boundary:inflow:usgs-11447650\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 89,
+     "line": 91,
      "text": "supplied = { discharge = \"boundary:inflow:usgs-11335000\", conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-MOK\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 99,
+     "line": 101,
      "text": "supplied = { discharge = \"boundary:inflow:cdec-CMN\", conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-MOK\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 109,
+     "line": 111,
      "text": "supplied = { discharge = \"boundary:inflow:cdec-NHG\", conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-RRI\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 119,
+     "line": 121,
      "text": "supplied = { conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-LIS\", ssc = \"boundary:inflow:usgs-11447650\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 161,
+     "line": 163,
      "text": "supplied = { discharge = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 171,
+     "line": 173,
      "text": "supplied = { discharge = \"ref:dwr2026dsm2input\" }"
     },
     {
@@ -790,7 +771,7 @@
     },
     {
      "file": "tools/validation/solver/README.md",
-     "line": 73,
+     "line": 74,
      "text": "Its bed.** DWR NCRO's 2018 single-beam survey of the tract (ref:dwr2018franks), 714,639 soundings in 50 m bins (`bathymetry.py`). A cell is water where it was sounded: 1,359 cells of 100 m, 13.6 km², "
     },
     {
@@ -876,7 +857,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 26,
+     "line": 25,
      "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
     }
    ]
@@ -947,17 +928,17 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 130,
+     "line": 132,
      "text": "\"Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 155,
+     "line": 156,
      "text": "\"Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)\", \"fdmr_plugins.canal carried\")],"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 190,
+     "line": 191,
      "text": "\"decay\": [Maths(\"first-order\", \"First-order decay by half-life\", \"First-order reaction kinetics (Chapra 1997, ref:chapra1997)\","
     },
     {
@@ -1019,7 +1000,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 137,
+     "line": 138,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     }
    ]
@@ -1042,12 +1023,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 139,
+     "line": 140,
      "text": "\"Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 153,
+     "line": 154,
      "text": "\"Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)\", \"fdmr_plugins.canal, fdmr_runner.canals\")],"
     },
     {
@@ -1198,7 +1179,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 187,
+     "line": 188,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -1217,7 +1198,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 386,
+     "line": 371,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -1355,7 +1336,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 381,
+     "line": 366,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -1394,7 +1375,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 186,
+     "line": 187,
      "text": "\"Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term \""
     },
     {
@@ -1466,7 +1447,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/series.rs",
-     "line": 130,
+     "line": 88,
      "text": "A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by"
     },
     {
@@ -1491,7 +1472,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 165,
+     "line": 166,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -1578,7 +1559,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 172,
+     "line": 173,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -1658,7 +1639,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 164,
+     "line": 165,
      "text": "\"Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm \""
     },
     {
@@ -1686,66 +1667,8 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 370,
+     "line": 355,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
-    }
-   ]
-  },
-  {
-   "key": "scrip_guide",
-   "authors": "Jones, P. W.",
-   "year": 1998,
-   "title": "A user's guide for SCRIP: a spherical coordinate remapping and interpolation package, version 1.5",
-   "kind": "report",
-   "in": "Los Alamos National Laboratory; distributed with SCRIP's source",
-   "url": "https://github.com/SCRIP-Project/SCRIP/blob/master/SCRIP/doc/SCRIPusers.pdf",
-   "note": "Chapter \"Conservative Remapping\": the destination flux as the area integral of the source over the destination cell, divided by its area (\"destarea\"), or by the part of it the source covers (\"fracarea\"); first order when the source is constant across a cell. The guide is undated; its copyright runs 1997-1998.",
-   "checked": "The guide's LaTeX source in the SCRIP repository read, chapter Conservative Remapping, 28 Nov 2026",
-   "citation": "Jones, P. W. (1998). A user's guide for SCRIP: a spherical coordinate remapping and interpolation package, version 1.5. Los Alamos National Laboratory; distributed with SCRIP's source. https://github.com/SCRIP-Project/SCRIP/blob/master/SCRIP/doc/SCRIPusers.pdf",
-   "used": [
-    {
-     "file": "python/fdmr_plugins/layers.py",
-     "line": 11,
-     "text": "(1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter"
-    },
-    {
-     "file": "python/fdmr_plugins/registry.py",
-     "line": 198,
-     "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
-    },
-    {
-     "file": "tools/validation/bay_layers/README.md",
-     "line": 9,
-     "text": "The cast is put into the same thirds by the same law**, against the depth at the station: NOAA's still depth at its nearest node plus that hour's water level (median 14.0 m). A cast runs from 0.5 m be"
-    }
-   ]
-  },
-  {
-   "key": "jones1999",
-   "authors": "Jones, P. W.",
-   "year": 1999,
-   "title": "First- and second-order conservative remapping schemes for grids in spherical coordinates",
-   "kind": "paper",
-   "in": "Monthly Weather Review 127(9), 2204-2210",
-   "doi": "10.1175/1520-0493(1999)127<2204:FASOCR>2.0.CO;2",
-   "note": "The first-order conservative remapping the layer remapping uses, over depth instead of area: a destination cell's value is the source values weighted by their overlap with it, over its own size. The journal's page refuses automated reading; the method was read in the author's SCRIP user's guide (scrip_guide), which summarises the paper.",
-   "checked": "Crossref record of the DOI, 28 Nov 2026",
-   "citation": "Jones, P. W. (1999). First- and second-order conservative remapping schemes for grids in spherical coordinates. Monthly Weather Review 127(9), 2204-2210. https://doi.org/10.1175/1520-0493(1999)127<2204:FASOCR>2.0.CO;2",
-   "used": [
-    {
-     "file": "python/fdmr_plugins/layers.py",
-     "line": 11,
-     "text": "(1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter"
-    },
-    {
-     "file": "python/fdmr_plugins/registry.py",
-     "line": 198,
-     "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
-    },
-    {
-     "file": "tools/validation/bay_layers/README.md",
-     "line": 3,
-     "text": "The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel"
     }
    ]
   },
@@ -1824,7 +1747,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 172,
+     "line": 173,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -1848,12 +1771,12 @@
    "used": [
     {
      "file": "python/fdmr_plugins/fvcom/correct.py",
-     "line": 329,
+     "line": 297,
      "text": "the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to"
     },
     {
      "file": "python/fdmr_runner/bay.py",
-     "line": 560,
+     "line": 511,
      "text": "correlation (Kundu 1976, ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's"
     }
    ]
@@ -1872,7 +1795,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 180,
+     "line": 181,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -1905,7 +1828,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 370,
+     "line": 355,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -1924,7 +1847,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 180,
+     "line": 181,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -1988,7 +1911,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 364,
+     "line": 349,
      "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
     }
    ]
@@ -2006,7 +1929,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 378,
+     "line": 363,
      "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
     }
    ]
@@ -2030,7 +1953,7 @@
     },
     {
      "file": "regions/sf-bay-delta/region.toml",
-     "line": 656,
+     "line": 662,
      "text": "Lower Putah Creek's channel (McConnell 2023, ref:mcconnell2023, UC Davis):"
     }
    ]
@@ -2437,7 +2360,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 386,
+     "line": 371,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -2552,7 +2475,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 33,
+     "line": 35,
      "text": "weather = { file = \"dsm2.toml\", at = \"temperature.stations\", source = [\"ref:ghcnh\", \"ref:nws_api\", \"ref:ndbc\"] }"
     },
     {
@@ -2599,41 +2522,13 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 26,
+     "line": 25,
      "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 33,
+     "line": 35,
      "text": "weather = { file = \"dsm2.toml\", at = \"temperature.stations\", source = [\"ref:ghcnh\", \"ref:nws_api\", \"ref:ndbc\"] }"
-    }
-   ]
-  },
-  {
-   "key": "ngs_ncat",
-   "authors": "NOAA National Geodetic Survey",
-   "year": 2026,
-   "title": "NGS Coordinate Conversion and Transformation Tool (NCAT) API: NGVD29 to NAVD88 by VERTCON",
-   "kind": "data",
-   "url": "https://geodesy.noaa.gov/api/ncat/llh",
-   "note": "The shift from NGVD29 to NAVD88 at a gauge stated on NGVD29 (issue #48): for example 0.778 m near Vernalis.",
-   "checked": "Read live by fdmr_runner.flood_build, 29 Nov 2026 (VERTCON 3.0, NADCON 5.0, as the reply states)",
-   "citation": "NOAA National Geodetic Survey (2026). NGS Coordinate Conversion and Transformation Tool (NCAT) API: NGVD29 to NAVD88 by VERTCON. https://geodesy.noaa.gov/api/ncat/llh",
-   "used": [
-    {
-     "file": "python/fdmr_adapters/ncat.py",
-     "line": 5,
-     "text": "References: ref:ngs_ncat (references.toml). Public domain (NOAA)."
-    },
-    {
-     "file": "python/fdmr_runner/flood_build.py",
-     "line": 13,
-     "text": "NOAA's NCAT (VERTCON; ref:ngs_ncat). On a network reach, the gauge's"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 10,
-     "text": "gauge stated on NGVD29, NOAA's NCAT shift (VERTCON, ref:ngs_ncat) at the"
     }
    ]
   },
@@ -2654,31 +2549,13 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 26,
+     "line": 25,
      "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 28,
+     "line": 29,
      "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
-    }
-   ]
-  },
-  {
-   "key": "noaa_coops_mdapi",
-   "authors": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)",
-   "year": 2026,
-   "title": "CO-OPS Metadata API: station flood levels and tidal datums",
-   "kind": "data",
-   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/",
-   "note": "San Francisco (9414290): floodlevels.json nws_minor 13.02 ft above the station datum, no moderate or major; datums.json MLLW 1.822 m and NAVD88 1.804 m above the station datum (1983-2001 epoch).",
-   "checked": "floodlevels.json and datums.json for 9414290 read 29 Nov 2026",
-   "citation": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). CO-OPS Metadata API: station flood levels and tidal datums. https://api.tidesandcurrents.noaa.gov/mdapi/prod/",
-   "used": [
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 33,
-     "text": "(ref:noaa_coops_mdapi): nws_minor 13.02 ft above the station datum; MLLW"
     }
    ]
   },
@@ -2699,251 +2576,18 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 137,
+     "line": 138,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 23,
+     "line": 22,
      "text": "forecast_hours = { file = \"bay.toml\", at = \"forecast_hours\", unit = \"h\", source = \"ref:noaa_ofs\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 25,
+     "line": 24,
      "text": "extension = { file = \"bay.toml\", at = \"extension\", source = [\"ref:noaa_ofs\", \"ref:cdec\"] }"
-    }
-   ]
-  },
-  {
-   "key": "nwps",
-   "authors": "NOAA National Weather Service",
-   "year": 2026,
-   "title": "National Water Prediction Service (NWPS) API: gauge metadata (flood categories, datums, historic crests), ratings and observed stage",
-   "kind": "data",
-   "url": "https://api.water.noaa.gov/nwps/v1/docs/",
-   "note": "Each river forecast point's action stage and minor (flood stage), moderate and major flood categories, read per gauge at https://api.water.noaa.gov/nwps/v1/gauges/{LID} (regions/<id>/flood_stages.toml, each gauge's url; issue #48).",
-   "checked": "Read by fdmr_runner.flood_build for every gauge on the Bay-Delta's model water, 29 Nov 2026 (for example RVBC1, Rio Vista: action 7.4, minor 11.9, moderate 20.4, major 21.4 ft, NAVD88)",
-   "citation": "NOAA National Weather Service (2026). National Water Prediction Service (NWPS) API: gauge metadata (flood categories, datums, historic crests), ratings and observed stage. https://api.water.noaa.gov/nwps/v1/docs/",
-   "used": [
-    {
-     "file": "python/fdmr_adapters/nwps.py",
-     "line": 13,
-     "text": "References: ref:nwps (references.toml). Public domain (NOAA)."
-    },
-    {
-     "file": "python/fdmr_runner/flood_build.py",
-     "line": 8,
-     "text": "`stages` asks the Weather Service (NWPS, ref:nwps) for every gauge in the box,"
-    },
-    {
-     "file": "python/fdmr_runner/flood_build.py",
-     "line": 172,
-     "text": "+ (\", and its rating (stage ft, flow cfs)\" if \"rating\" in g else \"\") + f\", from NWPS (ref:nwps; `url`), read {g['read']}.\""
-    },
-    {
-     "file": "python/fdmr_runner/flood_build.py",
-     "line": 232,
-     "text": "f.write(head + BUILT + \"\\n# Read from the Weather Service's NWPS API (ref:nwps) on \" + TODAY + \"; each gauge's `url` is where.\\n\\n\" + body)"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 6,
-     "text": "(ref:nwps), by fdmr_runner.flood_build stages; their categories are its"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 52,
-     "text": "Read from the Weather Service's NWPS API (ref:nwps) on 2026-11-29; each gauge's `url` is where."
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 54,
-     "text": "Sacramento River above Bend Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-2"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 72,
-     "text": "Bear River near Wheatland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 90,
-     "text": "Sacramento River at Butte City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 108,
-     "text": "Sacramento River at Colusa Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. "
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 126,
-     "text": "Sacramento River at Moulton Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29."
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 144,
-     "text": "Sacramento River at Colusa Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 159,
-     "text": "Feather River at Boyd's Landing: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. "
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 177,
-     "text": "Sacramento River at Fremont Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29."
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 195,
-     "text": "Feather River at Gridley: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The che"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 213,
-     "text": "Sacramento River at Hamilton City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 231,
-     "text": "Yolo Bypass at Lisbon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 250,
-     "text": "Cosumnes River at McConnell: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The "
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 268,
-     "text": "Tuolumne River at Modesto: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 286,
-     "text": "Cosumnes River at Michigan Bar: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 304,
-     "text": "San Joaquin River at Mossdale Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: fl"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 321,
-     "text": "Yuba River above Marysville: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The "
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 339,
-     "text": "Mormon Slough at Bellota: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The che"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 357,
-     "text": "Feather River at Nicolaus: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 375,
-     "text": "San Joaquin River at Newman: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The "
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 393,
-     "text": "Stanislaus River at Orange Blossom Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 20"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 408,
-     "text": "Sacramento River at Ord Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. Th"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 426,
-     "text": "San Joaquin River at Patterson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 444,
-     "text": "Sacramento River at Red Bluff Diversion Dam: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read "
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 462,
-     "text": "Stanislaus River at Ripon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 479,
-     "text": "Cache Creek at Rumsey Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 497,
-     "text": "Sacramento River at Rio Vista Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: fl"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 514,
-     "text": "Sacramento River at I Street Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 533,
-     "text": "American River at H Street: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The c"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 551,
-     "text": "Merced River at Stevinson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 569,
-     "text": "Sacramento River at Tehama Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 587,
-     "text": "Mokelumne River at Benson's Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 606,
-     "text": "Sacramento River at Tisdale Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29."
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 624,
-     "text": "San Joaquin River at Vernalis: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_bui"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 641,
-     "text": "Sacramento River at Verona: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The c"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 659,
-     "text": "Sacramento River at Vina-Woodson Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 677,
-     "text": "Sacramento River below Wilkins Slough: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-1"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 694,
-     "text": "Cache Creek at Yolo: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks a"
-    },
-    {
-     "file": "regions/sf-bay-delta/flood_stages.toml",
-     "line": 712,
-     "text": "Feather River at Yuba City Water Treatment Plant: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29."
     }
    ]
   },
@@ -2974,7 +2618,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 33,
+     "line": 35,
      "text": "weather = { file = \"dsm2.toml\", at = \"temperature.stations\", source = [\"ref:ghcnh\", \"ref:nws_api\", \"ref:ndbc\"] }"
     },
     {
@@ -3068,7 +2712,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 28,
+     "line": 29,
      "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
     },
     {
@@ -3252,12 +2896,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 124,
+     "line": 126,
      "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 673,
+     "line": 694,
      "text": "in Partheniades' form (ref:partheniades1965)"
     },
     {
@@ -3280,7 +2924,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 173,
+     "line": 174,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -3303,7 +2947,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 143,
+     "line": 144,
      "text": "\"Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; \""
     }
    ]
@@ -3347,29 +2991,6 @@
      "file": "python/fdmr_runner/soil.py",
      "line": 131,
      "text": "return {\"source\": \"NASA SMAP Level 4 SPL4SMGP v008 (NSIDC DAAC)\",  # ref:smap_l4 \"corridor_m\": float(load(region_dir).get(\"corridor_m\", 10_000.0)),"
-    }
-   ]
-  },
-  {
-   "key": "rws2024rijn",
-   "authors": "Rijkswaterstaat",
-   "year": 2024,
-   "title": "Rijn: verhoogde afvoeren",
-   "kind": "web",
-   "url": "https://www.rijkswaterstaat.nl/nieuws/archief/2024/06/rijn-verhoogde-afvoeren",
-   "note": "The floodplains (uiterwaarden) begin to flood from 12 m above NAP at Lobith; at 13 m side channels such as Lent's flow too (published 3 Jun 2024, updated 7 Jun 2024).",
-   "checked": "Page read 29 Nov 2026",
-   "citation": "Rijkswaterstaat (2024). Rijn: verhoogde afvoeren. https://www.rijkswaterstaat.nl/nieuws/archief/2024/06/rijn-verhoogde-afvoeren",
-   "used": [
-    {
-     "file": "regions/rhine-meuse/flood_stages.toml",
-     "line": 9,
-     "text": "from 12 m above NAP at Lobith; ref:rws2024rijn), with side channels such as"
-    },
-    {
-     "file": "regions/rhine-meuse/flood_stages.toml",
-     "line": 18,
-     "text": "Lobith: 12 m above NAP, the floodplains begin to flood (ref:rws2024rijn), set"
     }
    ]
   },
@@ -3463,7 +3084,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 172,
+     "line": 173,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -3487,43 +3108,18 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 374,
+     "line": 359,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 36,
+     "line": 38,
      "text": "sediment = { file = \"dsm2.toml\", at = \"sediment.scalars\", source = [\"ref:achete2015\", \"ref:schoellhamer2017\"] }"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 689,
+     "line": 710,
      "text": "(ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa"
-    }
-   ]
-  },
-  {
-   "key": "usgs_sfbay_wq",
-   "authors": "Schraga, T. S., Nejad, E. S., Martin, C. A., and Cloern, J. E.",
-   "year": 2018,
-   "title": "USGS measurements of water quality in San Francisco Bay (CA), 2016-2021 (ver. 4.0, March 2023)",
-   "kind": "data",
-   "in": "U.S. Geological Survey data release",
-   "doi": "10.5066/F7D21WGF",
-   "url": "https://sfbay.wr.usgs.gov/water-quality-database",
-   "note": "USGS's water-quality cruises from the South Bay to Rio Vista: CTD profiles in 1 m bins (each the mean of 0.5 m above and below the depth given), local time (PST or PDT). The data release holds 2016-2021; the cruises since are served by the project's own database (the url), year by year, which is where the 2025-2026 casts compared here come from.",
-   "checked": "DataCite record of the DOI (first published 2018; this version 4.0, March 2023); the database's page and glossary read, and its 2024-2026 cruise data fetched, 28 Nov 2026",
-   "citation": "Schraga, T. S., Nejad, E. S., Martin, C. A., and Cloern, J. E. (2018). USGS measurements of water quality in San Francisco Bay (CA), 2016-2021 (ver. 4.0, March 2023). U.S. Geological Survey data release. https://doi.org/10.5066/F7D21WGF",
-   "used": [
-    {
-     "file": "tools/validation/bay_layers/README.md",
-     "line": 3,
-     "text": "The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel"
-    },
-    {
-     "file": "tools/validation/bay_layers/compare.py",
-     "line": 3,
-     "text": "For every USGS water-quality cruise cast (ref:usgs_sfbay_wq; CTD profiles in"
     }
    ]
   },
@@ -3546,7 +3142,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 144,
+     "line": 145,
      "text": "\"constituent speeds from Schureman 1958 (ref:schureman1958)\","
     }
    ]
@@ -3564,7 +3160,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 173,
+     "line": 174,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -3587,7 +3183,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 147,
+     "line": 148,
      "text": "\"Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m \""
     }
    ]
@@ -3605,7 +3201,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 140,
+     "line": 141,
      "text": "\"(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)\","
     }
    ]
@@ -3666,12 +3262,12 @@
    "used": [
     {
      "file": "python/fdmr_plugins/dsm2/network.py",
-     "line": 298,
+     "line": 289,
      "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
     },
     {
      "file": "tools/validation/solver/README.md",
-     "line": 104,
+     "line": 105,
      "text": "Why.** Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) found two things about DSM2's grid:"
     },
     {
@@ -3699,7 +3295,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 165,
+     "line": 166,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -3827,7 +3423,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/bay.toml",
-     "line": 348,
+     "line": 328,
      "text": "ref:terrill2006). It covers the"
     }
    ]
@@ -3846,7 +3442,7 @@
    "used": [
     {
      "file": "tools/validation/solver/README.md",
-     "line": 133,
+     "line": 134,
      "text": "The geometry.** DWR's input set already carries DSM2 v8.3's rebuilt cross-sections: the channel table's DX column, made with CSDP from the 2 m DEM and post-2009 surveys (Tom et al. 2023, ref:tom2023cs"
     }
    ]
@@ -3967,26 +3563,8 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 31,
+     "line": 32,
      "text": "island_water_use = { file = \"dsm2.toml\", at = \"depletion\", source = [\"ref:usbr_cvo\", \"ref:dwr2026dsm2input\"] }"
-    }
-   ]
-  },
-  {
-   "key": "usgs_sfbay_stations",
-   "authors": "U.S. Geological Survey",
-   "year": 2022,
-   "title": "Sampling locations: Water Quality of San Francisco Bay project",
-   "kind": "web",
-   "url": "http://web.archive.org/web/20220626082059/https://www.usgs.gov/mission-areas/water-resources/science/sampling-locations-water-quality-san-francisco-bay-project",
-   "note": "The cruise stations' latitude and longitude. The live page (usgs.gov) timed out on 28 Nov 2026; this is the Internet Archive's copy of 26 Jun 2022.",
-   "checked": "The archived page's table read, 28 Nov 2026",
-   "citation": "U.S. Geological Survey (2022). Sampling locations: Water Quality of San Francisco Bay project. http://web.archive.org/web/20220626082059/https://www.usgs.gov/mission-areas/water-resources/science/sampling-locations-water-quality-san-francisco-bay-project",
-   "used": [
-    {
-     "file": "tools/validation/bay_layers/README.md",
-     "line": 3,
-     "text": "The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel"
     }
    ]
   },
@@ -4147,34 +3725,6 @@
    ]
   },
   {
-   "key": "usgs3dep_image",
-   "authors": "U.S. Geological Survey",
-   "year": 2026,
-   "title": "3D Elevation Program (3DEP) Bare Earth DEM Dynamic service (ImageServer, exportImage)",
-   "kind": "data",
-   "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
-   "note": "The ground beside each flood-stage stretch (fdmr_runner.flood_build land; issue #48). 3DEP's bare-earth DEMs over the conterminous United States are in metres on NAVD88 (USGS 1/3 arc-second and 1 m DEM records on catalog.data.gov). Water surfaces are hydro-flattened.",
-   "checked": "Service description read (its data as published to 23 Nov 2026) and images fetched at one arc-second, 29 Nov 2026; the NAVD88 datum read in the data.gov records of the USGS 1/3 arc-second and 1 m DEMs, 29 Nov 2026",
-   "citation": "U.S. Geological Survey (2026). 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service (ImageServer, exportImage). https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
-   "used": [
-    {
-     "file": "python/fdmr_adapters/usgs3dep.py",
-     "line": 9,
-     "text": "References: ref:usgs3dep_image (references.toml). Public domain (USGS)."
-    },
-    {
-     "file": "python/fdmr_runner/flood_build.py",
-     "line": 19,
-     "text": "`land` fetches 3DEP's ground (ref:usgs3dep_image) round each stretch whose"
-    },
-    {
-     "file": "python/fdmr_runner/flood_build.py",
-     "line": 353,
-     "text": "\"about\": \"Land beside each stretch with a flood stage, from USGS 3DEP (ref:usgs3dep_image; m, NAVD88), built by \""
-    }
-   ]
-  },
-  {
    "key": "usgs_waterdata",
    "authors": "U.S. Geological Survey",
    "year": 2026,
@@ -4207,7 +3757,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 26,
+     "line": 25,
      "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
     },
     {
@@ -4227,7 +3777,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 28,
+     "line": 29,
      "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
     },
     {
@@ -4319,7 +3869,7 @@
     },
     {
      "file": "regions/sf-bay-delta/bay.toml",
-     "line": 347,
+     "line": 327,
      "text": "for legal use\"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,"
     }
    ]
@@ -4342,7 +3892,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 188,
+     "line": 189,
      "text": "\"salinity-from-conductance\": [Maths(\"pss-78\", \"Practical salinity from specific conductance\", \"UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)\","
     }
    ]
@@ -4477,7 +4027,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 187,
+     "line": 188,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -4549,12 +4099,12 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 37,
+     "line": 39,
      "text": "sediment_inflows = { file = \"dsm2.toml\", at = \"sediment.inflows\", source = [\"ref:wright2005\", \"ref:dwr2019ar\"] }"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 702,
+     "line": 723,
      "text": "Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section"
     }
    ]
@@ -4574,31 +4124,6 @@
      "file": "crates/fdmr-math/src/shallow2d.rs",
      "line": 19,
      "text": "drag coefficient of Wu (1982, ref:wu1982wind)."
-    }
-   ]
-  },
-  {
-   "key": "zhangshu2010",
-   "authors": "Zhang, X., and Shu, C.-W.",
-   "year": 2010,
-   "title": "On maximum-principle-satisfying high order schemes for scalar conservation laws",
-   "kind": "paper",
-   "in": "Journal of Computational Physics 229(9), 3091-3120",
-   "doi": "10.1016/j.jcp.2009.12.030",
-   "url": "https://www.math.purdue.edu/~zhan1966/research/paper/maximum_principle.pdf",
-   "note": "The limiter of eq. 1.4 (and 2.8): a cell's values scaled about the cell average, by the largest factor up to 1 that keeps them within the bounds, so the average is kept. Used for the Bay's layers with zero salinity as the only bound.",
-   "checked": "Crossref record of the DOI; the authors' PDF read, eq. 1.4 and 2.8, 29 Nov 2026",
-   "citation": "Zhang, X., and Shu, C.-W. (2010). On maximum-principle-satisfying high order schemes for scalar conservation laws. Journal of Computational Physics 229(9), 3091-3120. https://doi.org/10.1016/j.jcp.2009.12.030",
-   "used": [
-    {
-     "file": "python/fdmr_plugins/layers.py",
-     "line": 105,
-     "text": "ref:zhangshu2010, eq. 1.4, here over depth with only a lower bound)."
-    },
-    {
-     "file": "python/fdmr_plugins/registry.py",
-     "line": 199,
-     "text": "\"over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)\","
     }
    ]
   }

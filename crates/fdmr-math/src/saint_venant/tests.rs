@@ -533,4 +533,239 @@ fn a_step_taken_in_parts_matches_its_halves_and_a_whole_step_that_works() {
     assert!(err.to_string().contains("largest at"));
     let mid = Forcing::between(&before, &after, 0.5);
     assert_eq!(mid.stage[0], Some(0.15));
+
+// Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
+
+fn weir(width: f64, base: f64, height: f64) -> Device {
+    Device {
+        shape: Shape::Weir,
+        width,
+        base,
+        height,
+        count: 2.0,
+        coef: [0.8, 0.6],
+        op: [1.0, 1.0],
+    }
+}
+
+fn pipe(radius: f64, invert: f64) -> Device {
+    Device {
+        shape: Shape::Pipe,
+        width: radius,
+        base: invert,
+        height: 0.0,
+        count: 3.0,
+        coef: [0.5, 0.5],
+        op: [1.0, 0.5],
+    }
+}
+
+#[test]
+fn a_weir_passes_its_law_in_free_fall_drowned_and_under_its_gate() {
+    let c = |coef: f64| coef * 2.0 * (2.0 * G).sqrt();
+    let w = weir(10.0, 0.0, 1.5);
+    // Free fall: the low side below the crest, head the depth over it.
+    let free = c(0.8) * 10.0 * 1.0 * 1.0;
+    assert!((w.flow(1.0, -1.0) - free).abs() < 1e-12);
+    // Drowned: head the levels' difference, area still the high side's depth.
+    let drowned = c(0.8) * 10.0 * 1.0 * 0.5_f64.sqrt();
+    assert!((w.flow(1.0, 0.5) - drowned).abs() < 1e-12);
+    // Back the other way, with the other coefficient.
+    assert!((w.flow(0.5, 1.0) + c(0.6) * 10.0 * 0.5_f64.sqrt()).abs() < 1e-12);
+    // Above its gate's height the area stops growing.
+    let under = c(0.8) * 10.0 * 1.5 * 1.0;
+    assert!((w.flow(3.0, 2.0) - under).abs() < 1e-12);
+    // Dry, or shut one way.
+    assert!(w.flow(-0.5, -1.0).abs() < 1e-300);
+    let mut one_way = w;
+    one_way.op = [1.0, 0.0];
+    assert!(one_way.flow(0.0, 1.0).abs() < 1e-300);
+    assert!(one_way.flow(1.0, 0.0) > 0.0);
+}
+
+#[test]
+fn a_pipe_runs_half_full_and_full_by_the_circle_it_is() {
+    let p = pipe(0.5, -1.0);
+    let c = 0.5 * 3.0 * (2.0 * G).sqrt();
+    // Half full, free fall: area half the circle, head its depth.
+    let half = c * PI * 0.25 / 2.0 * 0.5_f64.sqrt();
+    assert!((p.flow(-0.5, -2.0) - half).abs() < 1e-9);
+    // Full and drowned: the whole circle, the levels' difference.
+    let full = c * PI * 0.25 * 0.3_f64.sqrt();
+    assert!((p.flow(1.0, 0.7) - full).abs() < 1e-9);
+    // Back the other way at half its opening.
+    assert!((p.flow(0.7, 1.0) + 0.5 * full).abs() < 1e-9);
+}
+
+#[test]
+fn the_device_laws_slopes_are_their_derivatives() {
+    // Every regime: free and drowned, both ways, below and above a gate's
+    // height, a pipe part full and full.
+    let devices = [weir(10.0, 0.0, 1.5), pipe(0.5, -1.0)];
+    let levels = [
+        (1.0, -1.3),
+        (1.0, 0.5),
+        (0.5, 1.0),
+        (3.0, 2.0),
+        (-0.5, -0.8),
+        (-0.8, -0.2),
+        (2.0, 1.2),
+    ];
+    let h = 1e-6;
+    for d in devices {
+        for (zf, zt) in levels {
+            let l = d.law(zf, zt);
+            let df = (d.law(zf + h, zt).qq - d.law(zf - h, zt).qq) / (2.0 * h);
+            let dt = (d.law(zf, zt + h).qq - d.law(zf, zt - h).qq) / (2.0 * h);
+            let scale = 1.0 + l.d_from.abs() + l.d_to.abs();
+            assert!(
+                (l.d_from - df).abs() < 1e-5 * scale,
+                "{d:?} at {zf}, {zt}: {} against {df}",
+                l.d_from
+            );
+            assert!(
+                (l.d_to - dt).abs() < 1e-5 * scale,
+                "{d:?} at {zf}, {zt}: {} against {dt}",
+                l.d_to
+            );
+        }
+    }
+}
+
+#[test]
+fn a_gate_between_two_held_levels_carries_its_devices_flows() {
+    let structure = Structure {
+        devices: vec![weir(10.0, 0.0, 9999.0), pipe(0.5, -1.0)],
+        settings: None,
+    };
+    let gate: Box<dyn Element> = Box::new(Gate {
+        from: 0,
+        to: 1,
+        structure: structure.clone(),
+    });
+    let net = Network::new(2, vec![], vec![gate]).unwrap();
+    let mut s = net.at_rest(0.0);
+    let mut f = Forcing::none(2);
+    f.stage = vec![Some(1.0), Some(0.2)];
+    net.step(&mut s, 300.0, &f, &Settings::default()).unwrap();
+    let want = structure.devices[0].flow(1.0, 0.2) + structure.devices[1].flow(1.0, 0.2);
+    assert!(
+        (s.elements[0][0] - want).abs() < 1e-6 * want,
+        "{} against {want}",
+        s.elements[0][0]
+    );
+}
+
+#[test]
+fn a_wide_gate_opened_from_no_flow_settles_in_a_few_iterations() {
+    // Five 60 m gates opened with 1 m of head already across them
+    // (thousands of m³/s), as when a forebay's gates reopen: from no flow,
+    // Newton's method must not leap far past the law.
+    let mut w = weir(60.0, -4.0, 9999.0);
+    w.count = 5.0;
+    let gate: Box<dyn Element> = Box::new(Gate {
+        from: 0,
+        to: 1,
+        structure: Structure {
+            devices: vec![w],
+            settings: None,
+        },
+    });
+    let net = Network::new(2, vec![], vec![gate]).unwrap();
+    let mut s = net.at_rest(0.0);
+    s.node_z = vec![1.0, 0.0];
+    let mut f = Forcing::none(2);
+    f.stage = vec![Some(1.0), Some(0.0)];
+    let iterations = net.step(&mut s, 300.0, &f, &Settings::default()).unwrap();
+    assert!(iterations <= 8, "{iterations} iterations");
+    assert!((s.elements[0][0] - w.flow(1.0, 0.0)).abs() < 1e-6 * w.flow(1.0, 0.0));
+}
+
+#[test]
+fn a_gates_settings_come_from_its_parameters_and_taken_out_it_joins_its_nodes_at_one_level() {
+    // A river of 20 m³/s runs through a gate at node 1 into a channel held
+    // downstream. Shut both ways, the gate passes nothing; taken out, nodes
+    // 1 and 2 stand at one level and the gate carries the river.
+    let channels = vec![sloping(0, 1, 11), sloping(2, 3, 11)];
+    let w = weir(30.0, -5.0, 9999.0);
+    let gate: Box<dyn Element> = Box::new(Gate {
+        from: 1,
+        to: 2,
+        structure: Structure {
+            devices: vec![w],
+            settings: Some(0),
+        },
+    });
+    let net = Network::new(4, channels, vec![gate]).unwrap();
+    let mut s = net.at_rest(2.0);
+    let mut f = Forcing::none(4);
+    f.inflow[0] = 20.0;
+    f.stage[3] = Some(2.0 - S0 * LEN);
+    let mut shut = w;
+    shut.op = [0.0, 0.0];
+    f.params = vec![std::iter::once(1.0).chain(shut.settings()).collect()];
+    for _ in 0..12 {
+        net.step(&mut s, 300.0, &f, &Settings::default()).unwrap();
+    }
+    assert!(
+        s.elements[0][0].abs() < 1e-9,
+        "shut, it passed {}",
+        s.elements[0][0]
+    );
+    f.params[0][0] = 0.0;
+    for _ in 0..3 * 288 {
+        net.step(&mut s, 300.0, &f, &Settings::default()).unwrap();
+    }
+    assert!((s.node_z[1] - s.node_z[2]).abs() < 1e-9);
+    assert!(
+        (s.elements[0][0] - 20.0).abs() < 1e-3,
+        "{}",
+        s.elements[0][0]
+    );
+}
+
+#[test]
+fn a_pool_drains_through_its_gate_by_the_devices_law_and_keeps_its_water() {
+    // A 1e6 m² pool 1 m above a held node, draining through a weir: at every
+    // step the device's flow is its law at the step's levels, the opening
+    // carries it into the node, and the basin loses what flowed out
+    // (weighted in time as the scheme weights it).
+    let w = weir(5.0, -2.0, 9999.0);
+    let pool: Box<dyn Element> = Box::new(Pool {
+        basin: Basin::uniform(1e6),
+        openings: vec![Opening::gated(
+            0,
+            Structure {
+                devices: vec![w],
+                settings: None,
+            },
+        )],
+        inflow: None,
+    });
+    let net = Network::new(1, vec![], vec![pool]).unwrap();
+    let mut s = net.at_rest(0.0);
+    s.elements[0][0] = 1.0;
+    let mut f = Forcing::none(1);
+    f.stage[0] = Some(0.0);
+    let set = Settings {
+        theta: 0.6,
+        tolerance: 1e-10,
+        max_iterations: 30,
+    };
+    let (mut lost, mut q_old) = (0.0, 0.0);
+    for _ in 0..200 {
+        net.step(&mut s, 60.0, &f, &set).unwrap();
+        let (zp, q_in, q_dev) = (s.elements[0][0], s.elements[0][1], s.elements[0][2]);
+        assert!((q_in + q_dev).abs() < 1e-9);
+        assert!(
+            (q_dev - w.flow(zp, 0.0)).abs() < 1e-6 * (1.0 + q_dev.abs()),
+            "{q_dev} against {}",
+            w.flow(zp, 0.0)
+        );
+        lost += 60.0 * (0.6 * q_dev + 0.4 * q_old);
+        q_old = q_dev;
+    }
+    let level = s.elements[0][0];
+    assert!(level > 0.0 && level < 1.0);
+    assert!(((1.0 - level) * 1e6 - lost).abs() < 1e-6 * lost);
 }
