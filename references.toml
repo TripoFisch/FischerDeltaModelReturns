@@ -502,6 +502,16 @@ url = "https://doi.org/10.6084/m9.figshare.7756202.v1"
 note = "Curve numbers at about 250 m for dry, average and wet antecedent runoff conditions (GCN250_ARCI, ARCII, ARCIII), from the ESA CCI 2015 land cover and the HYSOGs250m hydrologic soil groups; CC BY 4.0, read from figshare (files 15377357, 15377363, 15377342)."
 checked = "figshare record 7756202 and its files, 29 Nov 2026"
 
+[nwm]
+authors = "NOAA Office of Water Prediction"
+year = 2026
+title = "National Water Model, operational (version 3.0): hourly analysis and forecasts of flow for every NHDPlus V2 flowline"
+kind = "data"
+in = "NOAA, through the National Water Prediction Service API (ref:nwps), reaches/{COMID}/streamflow"
+url = "https://water.noaa.gov/about/nwm"
+note = "The analysis (analysis_assimilation, the last 48 hours) and the short-range forecast (short_range, 18 hours ahead), hourly, ft3/s, by NHDPlus V2 COMID; the medium-range series came back empty for the region's virtual-gauge flowlines, 29 Nov 2026."
+checked = "Read for the five virtual-gauge outlets, 29 Nov 2026 (for example COMID 3953331, Dry Creek: analysis 18.4 ft3/s, issued 17:00 UTC)"
+
 [nwm_retro3]
 authors = "NOAA Office of Water Prediction"
 year = 2023

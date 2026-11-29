@@ -32,6 +32,11 @@ The NRCS curve-number method, as the National Engineering Handbook gives it:
   Tp = D/2 + L, falling to zero at 2.67 Tp, D the hour.
 
 Storm runoff only: a creek's flow between storms (its base flow) is not given.
+
+`storm_part` takes the storm part of a modelled flow, its flow above the
+least of the hours before (FDMR's rule, judged on held-out storms in
+tools/validation/virtual_gauges): how the National Water Model's flow, which
+the region's virtual gauges take first (#151), is added without its base flow.
 """
 
 from __future__ import annotations
@@ -138,4 +143,18 @@ def flow_m3s(runoff_mm: Sequence[float], area_km2: float, lag_h: float, step_h: 
         for j, w in enumerate(uh):
             if i + j < len(out):
                 out[i + j] += q * w * k
+    return out
+
+
+def storm_part(flow: Sequence[float | None], window: int) -> list[float | None]:
+    """Each step's flow above the least of the `window` steps up to it: the
+    storm part of a modelled flow whose own base flow cannot be trusted (#151;
+    the National Water Model's at a small creek). None where there is no flow."""
+    out: list[float | None] = []
+    for i, q in enumerate(flow):
+        if q is None:
+            out.append(None)
+            continue
+        past = [v for v in flow[max(0, i - window):i + 1] if v is not None]
+        out.append(max(0.0, q - min(past)))
     return out

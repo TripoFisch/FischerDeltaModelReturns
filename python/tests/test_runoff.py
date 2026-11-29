@@ -117,3 +117,45 @@ def test_a_virtual_gauge_from_the_store_rain_then_forecast_then_none():
     # A hindcast reads no forecast rain.
     _, h = virtual.series(st, g, day0 - 2 * 86_400, 900, 6 * 96, now, hindcast=True)
     assert "no rain forecast" in h["how"]
+
+
+def test_the_storm_part_leaves_out_a_steady_base():
+    q = [5.0] * 10 + [5.0, 20.0, 40.0, 20.0, 10.0] + [5.0] * 5
+    part = runoff.storm_part(q, 72)
+    assert part[:10] == [0.0] * 10
+    assert part[12] == pytest.approx(35.0)
+    assert runoff.storm_part([None, 3.0, None], 72) == [None, 0.0, None]
+
+
+def test_the_water_models_reach_flow_is_read_in_si():
+    from fdmr_adapters import nwps
+
+    page = {"analysisAssimilation": {"series": {"referenceTime": "2026-11-29T17:00:00Z", "units": "ft³/s",
+                                                "data": [{"validTime": "2026-11-29T16:00:00Z", "flow": 100.0}]}}}
+    issue, vals = nwps.reach_flow(3953331, "analysis_assimilation", get=lambda url: page)
+    assert issue.startswith("2026-11-29T17") and vals == [(timegm((2026, 11, 29, 16, 0, 0)), pytest.approx(100.0 * nwps.CFS))]
+    with pytest.raises(ValueError):
+        nwps.reach_flow(1, "analysis_assimilation", get=lambda url: {"analysisAssimilation": {"series": {"units": "m3/s", "data": [{"validTime": "2026-11-29T16:00:00Z", "flow": 1.0}]}}})
+
+
+def test_a_virtual_gauge_takes_the_water_models_storm_part_first():
+    from pathlib import Path
+
+    from fdmr_adapters import nwps
+    from fdmr_runner import virtual
+    from fdmr_store import Store, Value
+
+    region = Path(__file__).resolve().parents[2] / "regions" / "sf-bay-delta"
+    g = next(x for x in virtual.load(region) if x["id"] == "laguna-creek")
+    st = Store()
+    t0 = timegm((2026, 1, 10, 0, 0, 0))
+    now = t0 + 2 * 86_400
+    site = str(g["catchment"]["outlet_comid"])
+    # Its own base of 0.5 m3/s, a storm of 10 on top on the second day, a forecast falling back.
+    analysis = [Value(t0 - 3 * 86_400 + h * 3600, 0.5 + (10.0 if 24 <= h - 72 < 36 else 0.0)) for h in range(72 + 48 + 1)]
+    st.put_values(nwps.NWM, site, "discharge", "m3/s", analysis)
+    st.put_values(nwps.NWM, site, "discharge_forecast", "m3/s", [Value(now + h * 3600, 0.5) for h in range(1, 19)])
+    q, entry = virtual.series(st, g, t0, 900, 4 * 96, now)
+    assert max(q) == pytest.approx(10.0) and q[0] == 0.0
+    assert all(v == pytest.approx(0.0) for v in q[3 * 96:])  # no rain in the store: the curve number after it adds nothing
+    assert "National Water Model" in entry["how"]
