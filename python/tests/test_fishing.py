@@ -51,3 +51,29 @@ def test_green_sturgeon_flags_its_observed_ranges(tmp_path):
     index = _cycle(tmp_path, "2026-06-10", [5.0, 12.0, 12.0], [15.0, 15.0, 23.0])
     d = fishing.forecast(REGION, tmp_path, index)["species"]["green_sturgeon"]["days"][0]
     assert d["in_season"] and d["reaches"]["delta"] == [1]  # salinity >= 8.8 and 11.9-21.9 degC
+
+
+def test_a_rise_on_the_first_forecast_day_is_flagged(tmp_path):
+    index = _cycle(tmp_path, "2026-03-10", [6.0], [12.0])
+    (tmp_path / "river").mkdir()
+    days = {"2026-03-09": 100.0, "2026-03-10": 150.0}  # the day before is the cycle's hindcast
+    for day, q in days.items():
+        t0 = int(datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+        fdmr_py.write_field_file(str(tmp_path / "river" / f"{day}.fdf"), "river", 1, 2, 1, 4, t0, 900,
+                                 [("flow", "m3/s", True, [q] * 8)])
+    index["reaches"].append({"id": "river", "time": {"days": list(days)}})
+    d = fishing.forecast(REGION, tmp_path, index)["species"]["white_sturgeon"]["days"]
+    assert [x["date"] for x in d] == ["2026-03-10"]
+    assert d[0]["migration"] == [{"reach": "river", "flow_m3s": 150.0, "rise_m3s": 50.0}]
+
+
+def test_species_come_from_their_kind_and_bands_must_rise(tmp_path, monkeypatch):
+    import pytest
+
+    rules = fishing.load(REGION)
+    monkeypatch.setattr(fishing, "load", lambda _: {"another": rules["white_sturgeon"], "note": "not a species"})
+    index = _cycle(tmp_path, "2026-03-10", [6.0], [12.0])
+    fx = fishing.forecast(REGION, tmp_path, index)
+    assert list(fx["species"]) == ["another"] and fx["species"]["another"]["days"][0]["reaches"]["delta"] == [100]
+    with pytest.raises(ValueError, match="rising order"):
+        fishing.salinity_score(np.array([1.0]), [{"below": 10.0, "score": 1.0}, {"below": 0.5, "score": 0.4}], migrating=False)

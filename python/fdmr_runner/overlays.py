@@ -165,13 +165,13 @@ def isohalines(cfg: dict, cdir: Path, index: dict, store: Store, now: int) -> li
             "axis": line, **s,
         }
         chk = h.get("check")
-        if chk:
+        if chk and s["t0"] is not None:  # with no day files there is no model to check
             sites = {a["site"]: float(a["km"]) for a in axis.anchors}
             for site in chk.get("also", []):
                 st = next((x for x in cfg.get("stations", []) if x["site"] == site), None)
                 if st:
                     sites[site] = round(axis_km(axis, st["lon"], st["lat"]), 2)
-            start = int(s["t0"]) if s["t0"] is not None else now - 14 * 86_400
+            start = int(s["t0"])
             measured = measured_crossings(store, chk["source"], sites, chk["parameter"], h["threshold"], start, min(now, start + len(s["km"]) * s["step_s"]))
             # The model's daily mean over the same days, beside each.
             km = np.array([np.nan if v is None else v for v in s["km"]])
@@ -539,60 +539,42 @@ def landmarks(cfg: dict, cdir: Path, index: dict) -> list[dict]:
     return out
 
 
+def _optional(name: str, fn):
+    """What `fn` gives, or None if it fails, said in the log: a check or a
+    record beside the overlays, which are published whatever it says."""
+    try:
+        return fn()
+    except Exception as e:
+        print(f"{name} FAILED {e}", flush=True)
+        return None
+
+
 def build(region_dir: Path, cdir: Path, index: dict, store: Store, now: int) -> dict | None:
+    from importlib import import_module
+
     cfg = load(region_dir)
     if cfg is None:
         return None
+    # Imported inside the guard, as each was: one that fails to load is one
+    # check missing (and levels imports this module).
+    mod = lambda name: import_module(f".{name}", __package__)  # noqa: E731
     lookups = model_lookups(cdir, index)
     st, units = stations(cfg, cdir, index, store, now, lookups)
     sat = None
     if cfg.get("satellite_temperature") and store.path.name != ":memory:":
-        try:  # a check; the overlays are published whatever it says
-            sat = satellite_temperature(cfg, store.path.parent / cfg["satellite_temperature"]["cache"], lookups, store, now)
-        except Exception as e:
-            print(f"satellite temperature check FAILED {e}", flush=True)
-    lt = None
-    try:  # a check; the overlays are published whatever it says
-        from . import land
-
-        lt = land.contrast(region_dir, store, now)
-    except Exception as e:
-        print(f"land temperature check FAILED {e}", flush=True)
-    sm = None
-    try:  # a record; the overlays are published whatever it says
-        from . import soil
-
-        sm = soil.summary(region_dir, store, now)
-    except Exception as e:
-        print(f"soil moisture FAILED {e}", flush=True)
-    tr = None
-    try:  # a record; the overlays are published whatever it says
-        tr = tide_residual(cfg, store, now)
-    except Exception as e:
-        print(f"tide residual FAILED {e}", flush=True)
-    lc = None
-    try:  # a check; the overlays are published whatever it says
-        from . import levels
-
-        lc = levels.level_checks(cfg, cdir, index, store, now)
-    except Exception as e:
-        print(f"level checks FAILED {e}", flush=True)
+        sat = _optional("satellite temperature check", lambda: satellite_temperature(
+            cfg, store.path.parent / cfg["satellite_temperature"]["cache"], lookups, store, now))
+    lt = _optional("land temperature check", lambda: mod("land").contrast(region_dir, store, now))
+    sm = _optional("soil moisture", lambda: mod("soil").summary(region_dir, store, now))
+    tr = _optional("tide residual", lambda: tide_residual(cfg, store, now))
+    lc = _optional("level checks", lambda: mod("levels").level_checks(cfg, cdir, index, store, now))
     wx = None
     if cfg.get("water_extent") and store.path.name != ":memory:":
-        try:  # a sign to look at; the overlays are published whatever it says
-            from . import water_extent
-
-            wx = water_extent.summary(cfg, store.path.parent / cfg["water_extent"].get("cache", "opera"), now)
-        except Exception as e:
-            print(f"water extent FAILED {e}", flush=True)
-    oc = None
-    try:  # a record; the overlays are published whatever it says
-        from . import ocean
-
-        oc = ocean.summary(cfg, store, now)
-    except Exception as e:
-        print(f"ocean state FAILED {e}", flush=True)
-    return {"generated": now, "isohalines": isohalines(cfg, cdir, index, store, now), "stations": st,
+        wx = _optional("water extent", lambda: mod("water_extent").summary(
+            cfg, store.path.parent / cfg["water_extent"].get("cache", "opera"), now))
+    oc = _optional("ocean state", lambda: mod("ocean").summary(cfg, store, now))
+    iso = _optional("isohalines", lambda: isohalines(cfg, cdir, index, store, now))
+    return {"generated": now, "isohalines": iso or [], "stations": st,
             **({"ocean_state": oc} if oc else {}),
             **({"water_extent": wx} if wx else {}),
             **({"tide_residual": tr} if tr else {}),

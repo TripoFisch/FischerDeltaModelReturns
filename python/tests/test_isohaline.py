@@ -148,6 +148,26 @@ def test_landmarks_take_their_place_and_the_nearest_model_element(tmp_path):
     assert "model" not in got["d"]
 
 
+def test_a_check_with_no_day_files_is_left_out_and_a_failing_part_is_named(tmp_path, capsys):
+    import json
+
+    from fdmr_runner import overlays
+    from fdmr_store import Store
+
+    (tmp_path / "geometry").mkdir()
+    (tmp_path / "geometry" / "net.json").write_text(json.dumps(straight_net()))
+    index = {"reaches": [{"id": "net", "time": {"days": ["2026-11-20"]}}]}  # its day file is not there
+    anchors = [{**a, "name": a["site"]} for a in ANCHORS]
+    cfg = {"isohalines": [{"id": "x2", "reach": "net", "field": "ec", "threshold": 2640.0, "anchors": anchors,
+                           "check": {"source": "cdec", "parameter": "specific_conductance"}}]}
+    got = overlays.isohalines(cfg, tmp_path, index, Store(), 1_794_400_000)
+    assert got[0]["t0"] is None and got[0]["km"] == [] and "check" not in got[0]
+    # One part failing is named in the log and leaves the rest to be published (#97).
+    assert overlays._optional("isohalines", lambda: 1 / 0) is None
+    assert "isohalines FAILED" in capsys.readouterr().out
+    assert overlays._optional("tide residual", lambda: [1]) == [1]
+
+
 def test_outflow_is_compared_day_by_day_and_split_dry_and_wet():
     from fdmr_runner.bay import compare_days
 
