@@ -1,0 +1,44 @@
+# Tools
+
+Scripts that check the repository, write its generated documents, serve the viewer in development, and test the model against measurements. None of them is part of a cycle: the model runner's code is in `python/` and `runner/`.
+
+**Dependencies.**
+- **Standard library:** the checks CI runs need nothing else.
+- **The model's package** (`python/`, installed with `pip install ./python ./crates/fdmr-py`, as in the runner's `~fdmr/venv`): scripts that import `fdmr_plugins`, `fdmr_runner`, `fdmr_store`, `fdmr_adapters` or `fdmr_py`. This also brings h5py and scipy.
+- **Third-party packages** the package does not bring: `pip install -r tools/requirements.txt`.
+
+The validation scripts are run by hand. CI does not run them, and most need data that are not in the repository (each folder's README says where to get it).
+
+## Checks and generated documents
+
+| Script | Purpose | When it runs | Dependencies |
+|---|---|---|---|
+| `check_seams.py` | Fails if a module uses another its `seams.toml` entry does not allow, a data-only module holds code, or engine code names a place | CI; before each commit | standard library |
+| `references.py` | Every `ref:<key>` names an entry in `references.toml` and every entry is cited; writes `docs/references.md` and `ui/public/references.json`. `--crossref` checks each DOI's record | CI (`--check`); rerun without `--check` after changing a citation | standard library, git; `--crossref` needs the network |
+| `maths_doc.py` | Writes `docs/maths.md` from the register of maths (`python/fdmr_plugins/registry.py`) | CI (`--check`); rerun after changing the register | standard library |
+| `params_doc.py` | Writes `docs/parameters.md`: every number the model is set with, where, and its comment | CI (`--check`); rerun after changing a constant or a region setting | standard library, git |
+| `check_contract.py` | Checks the block descriptors (`regions/*/blocks/`) against the block contract (`docs/contract.md`); writes `ui/public/blocks.json` | CI (`--check`); rerun after changing a descriptor | standard library |
+
+## Development
+
+| Script | Purpose | When it runs | Dependencies |
+|---|---|---|---|
+| `dev_server.py` | Static file server with HTTP Range support (the PMTiles basemap needs it), with `--mount` for the published data | On the runner as `fdmr-dev-server.service` (port 8090); locally by hand | standard library |
+| `mesh_text.py` | A mesh reach's layout as plain text, for `crates/fdmr-compute/examples/bay_release.rs` | By hand | standard library |
+| `network_topology.py` | A network reach's layout as plain text, for `crates/fdmr-compute/examples/delta_release.rs` | By hand; called by `pulse_check.py` | standard library |
+
+## Checks against other models and measurements
+
+| Script | Purpose | When it runs | Dependencies |
+|---|---|---|---|
+| `bay_extension_check.py` | The Bay's extension past NOAA's forecast, fitted with the last days left out and scored against NOAA's own nowcasts for them | By hand, on the runner | numpy, the model's package |
+| `pulse_check.py` | The network tracer's spreading against DSM2's QUAL: one pulse released in both | By hand, on the runner | numpy, h5py, the model's package, the DSM2 build (`runner/dsm2`), the compute engine's `delta_pulse` example built (`cargo build --release --examples`) |
+| `validation/blooms/` | The bloom forecast's rules against two surveys' measured *Microcystis* (#28). [README](validation/blooms/README.md) | By hand | numpy, pandas |
+| `validation/cdfw_sturgeon/` | The fishing forecast's salinity and temperature rules against CDFW's trammel-net sets (#25). [README](validation/cdfw_sturgeon/README.md) | By hand | `fetch_edi.py`: standard library; `build_sets.py`: numpy, pandas, gsw; `analyze.py`: numpy, pandas, statsmodels, patsy |
+| `validation/channel_hinge/` | Held-out test of the hinged channel shape fit against a single power law. [README](validation/channel_hinge/README.md) | By hand, on the runner (needs its store) | numpy, the model's package, `fdmr_py` |
+| `validation/experiments/` | Past interventions run with and without, scored against the measurements (#33). [README](validation/experiments/README.md) | By hand, after a trial | standard library |
+| `validation/rhine_dye/` | Measured dye clouds on the Waal and the Lek: digitized from van Mazijk (1996), a parcel simulation with groyne-field storage, and the lag rule (#27). [README](validation/rhine_dye/README.md) | By hand | `digitize.py`: numpy, Pillow, scipy; `simulate.py`: numpy 2; `lag_rule.py`: numpy |
+| `validation/satellite_turbidity/` | Satellite turbidity (HLS) against the turbidity stations (#16). [README](validation/satellite_turbidity/README.md) | By hand, on the runner | numpy, scipy, the model's package, a NASA Earthdata token |
+| `validation/solver/` | Our own 1D solver against DWR's HYDRO (#118), flooded islands' openings (#115), and a flooded island's measured bed. [README](validation/solver/README.md) | By hand, on the runner (needs a kept HYDRO run) | numpy, h5py, the model's package with `fdmr_py`; `bathymetry.py`: numpy and the network |
+
+`validation/rhine_dye/simulate.py` is a stand-alone numpy copy of the engine's parcel physics, not the engine itself: the Python bindings do not yet expose the engine's parcel steps (#99).

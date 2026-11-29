@@ -25,7 +25,7 @@ The JSON files hold the points as (day after release, µg/l).
 
 This is the signature of storage in the groyne fields (van Mazijk Table 4.4.10, dead-zone ratio β: 0.2756 on the Waal, 0.1715 on the Lek).
 
-**Simulated** with `simulate.py`, the engine's physics (#29) plus transient storage:
+**Simulated** with `simulate.py`, the engine's physics (#29) plus transient storage. It is a stand-alone numpy copy of that physics, not the engine itself: the Python bindings do not yet expose the engine's parcel steps (#99).
 - The measured Bimmen curve is sent downstream.
 - A parcel in the flow enters storage at rate a and leaves at a/β, coming back anywhere across the flow.
 - a = 1e-5 s⁻¹ is fitted on the Waal and judged on the Lek, which is held out.
