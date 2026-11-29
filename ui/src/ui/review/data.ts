@@ -188,6 +188,76 @@ export function versionsSeen(f: Forecasts, kind: string): { v: ModelVersion; fro
   return out;
 }
 
+// Each scored station hour by hour (validation/series.json, fdmr_runner.ledger.station_series, #146).
+interface SeriesForecastFile {
+  kind: string;
+  issue_day: string;
+  cycle: number;
+  persistence: number | null;
+  values: (number | null)[];
+  /** The source model less our forecast. */
+  source_less_forecast?: (number | null)[];
+}
+export interface SeriesFile {
+  format: string;
+  generated: number;
+  window_days: number;
+  start: number;
+  step: number;
+  hours: number;
+  leads_h: number[];
+  points: (Point & { q: number; measured: (number | null)[]; forecasts: SeriesForecastFile[] })[];
+}
+/** A time (UTC seconds) and its value, or null where there is none. */
+export type Sample = [number, number | null];
+export interface SeriesForecast {
+  kind: string;
+  issue_day: string;
+  cycle: number;
+  persistence: number | null;
+  values: Sample[];
+  source: Sample[] | null;
+}
+export interface StationSeries {
+  /** The step its values were kept to, in its units. */
+  q: number;
+  measured: Sample[];
+  forecasts: SeriesForecast[];
+}
+
+const samePoint = (a: Point, b: Point) => a.reach === b.reach && a.source === b.source && a.site === b.site && a.parameter === b.parameter;
+
+/** One station's series from the file, in its own units: each list is whole numbers of `q`, given as changes. */
+export function stationSeries(f: SeriesFile, p: Point): StationSeries | null {
+  const raw = f.points.find((x) => samePoint(x, p));
+  if (!raw) return null;
+  const added = (xs: (number | null)[]) => {
+    let acc = 0;
+    return xs.map((d) => (d === null ? null : (acc += d)));
+  };
+  // Twelve significant digits: no float noise from the multiplication (10.15, not 10.150000000000002).
+  const units = (n: number | null) => (n === null ? null : Number((n * raw.q).toPrecision(12)));
+  const whole = (xs: (number | null)[]) => added(xs).map(units);
+  const at = (cycle: number, vs: (number | null)[]): Sample[] => vs.map((v, i) => [cycle + f.leads_h[i] * 3600, v]);
+  const theirs = (x: SeriesForecastFile) => {
+    if (!x.source_less_forecast) return null;
+    const ours = added(x.values), diff = added(x.source_less_forecast);
+    return diff.map((d, i) => (d === null || ours[i] === null ? null : units(ours[i]! + d)));
+  };
+  return {
+    q: raw.q,
+    measured: whole(raw.measured).map((v, i) => [f.start + i * f.step, v]),
+    forecasts: raw.forecasts.map((x) => ({
+      kind: x.kind,
+      issue_day: x.issue_day,
+      cycle: x.cycle,
+      persistence: x.persistence === null ? null : Number((x.persistence * raw.q).toPrecision(12)),
+      values: at(x.cycle, whole(x.values)),
+      source: x.source_less_forecast ? at(x.cycle, theirs(x)!) : null,
+    })),
+  };
+}
+
 // The experiments (fdmr_runner.experiment): past interventions run with and without.
 export interface ExpMeasures { n: number; bias: number; rmse: number; nse: number; correlation: number }
 export interface ExpPeriod { days: number; measured_mean: number; model_mean: number; measures?: ExpMeasures }

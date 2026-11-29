@@ -8,13 +8,14 @@
   import { onMount } from "svelte";
   import { data, json, own, page, region, regionLink, settleRegion, t, type ModelVersion } from "../site";
   import {
-    byLead, cells, colour, dayAxis, isSkill, legendStops, MEASURES, rows, span, versionsSeen,
-    type Cell, type Experiment, type Forecasts, type Measure, type Point, type RegionChecks, type Row,
+    byLead, cells, colour, dayAxis, isSkill, legendStops, MEASURES, rows, span, stationSeries, versionsSeen,
+    type Cell, type Experiment, type Forecasts, type Measure, type Point, type RegionChecks, type Row, type SeriesFile,
   } from "./data";
   import Matrix from "./Matrix.svelte";
   import LeadCurve from "./LeadCurve.svelte";
   import Experiments from "./Experiments.svelte";
   import Checks from "./Checks.svelte";
+  import Series from "./Series.svelte";
 
   let forecasts = $state<Forecasts | null>(null);
   let all = $state<Row[]>([]);
@@ -30,6 +31,9 @@
   let point = $state<number | null>(null);
   let target = $state<string | null>(null);
   let hovered = $state<Cell | null>(null);
+  // Each station hour by hour (validation/series.json, #146): read when a station is first picked.
+  let seriesFile = $state<SeriesFile | null | "loading" | "none">(null);
+  let issue = $state<string | null>(null);
 
   // A turbidity gauge scored as sediment is "ssc (from turbidity_ntu)": one quantity, ssc.
   const quantityOf = (p: Point) => p.parameter.replace(/ \(from .*\)$/, "");
@@ -106,7 +110,20 @@
   function pick(p: number | null) {
     point = point === p ? null : p;
     hovered = null;
+    if (point !== null && seriesFile === null) {
+      seriesFile = "loading";
+      json<SeriesFile>(data("validation/series.json")).then((f) => (seriesFile = f && Array.isArray(f.points) ? f : "none"));
+    }
   }
+  const hourly = $derived(point !== null && forecasts && typeof seriesFile === "object" && seriesFile ? stationSeries(seriesFile, forecasts.points[point]) : null);
+  // The forecast drawn: the one pointed at in the matrix, else the one picked, else the day before the chosen day's.
+  const issueShown = $derived.by(() => {
+    const have = new Set(hourly?.forecasts.filter((f) => f.kind === kind).map((f) => f.issue_day) ?? []);
+    if (hovered && have.has(hovered.issue)) return hovered.issue;
+    if (issue && have.has(issue)) return issue;
+    const before = column.filter((c) => c.lead >= 1 && have.has(c.issue));
+    return before[0]?.issue ?? [...have].sort().pop() ?? null;
+  });
   function spark(p: number): string {
     const ls = perPoint.get(p) ?? [];
     const max = Math.max(1, ...ls.map((l) => l.lead));
@@ -197,7 +214,9 @@
         <p class="sub">{t("review_column_sub")}</p>
         <ol class="column">
           {#each column as c (c.issue)}
-            <li>
+            <li class:sel={point !== null && issueShown === c.issue}>
+              <button class="row" disabled={point === null} onclick={() => (issue = c.issue)}
+                title={point === null ? undefined : t("review_series_show", { day: c.issue })}>
               <span class="lead">{c.lead === 0 ? t("review_same_day") : c.lead === 1 ? t("review_day_ahead") : t("review_days_ahead", { n: c.lead })}</span>
               <i style:background={colour(c.value, measure, sp)}></i>
               <span class="v">{valueText(c.value)}</span>
@@ -205,6 +224,7 @@
                 <b style:width={`${Math.min(100, ((c.model_rmse ?? 0) / Math.max(c.model_rmse ?? 0, c.persistence_rmse ?? 0, 1e-9)) * 100)}%`}></b>
                 <s style:width={`${Math.min(100, ((c.persistence_rmse ?? 0) / Math.max(c.model_rmse ?? 0, c.persistence_rmse ?? 0, 1e-9)) * 100)}%`}></s>
               </span>
+              </button>
             </li>
           {:else}
             <li class="note">{t("review_column_none")}</li>
@@ -225,6 +245,20 @@
         <p class="sub">{point === null ? t("review_lead_sub_all") : t("review_lead_sub_point")}</p>
       </div>
     </section>
+
+    {#if point !== null}
+      <section class="hourly">
+        <h2>{t("review_series_title", { name: forecasts.points[point].name })}</h2>
+        <p class="sub wide">{t("review_series_sub")}</p>
+        {#if seriesFile === "loading"}
+          <p class="note">{t("review_series_loading")}</p>
+        {:else if !hourly}
+          <p class="note">{t("review_series_none")}</p>
+        {:else}
+          <Series series={hourly} {kind} issue={issueShown} target={chosenTarget} {unit} onissue={(d) => (issue = d)} />
+        {/if}
+      </section>
+    {/if}
 
     <section class="points">
       <h2>{t("review_points", { q: qName(quantity ?? "") })}</h2>
@@ -301,7 +335,12 @@
   .readout { min-height: 2.8em; font-size: 0.85rem; line-height: 1.4; margin: 0.3rem 0 0; }
   .link { font: inherit; background: none; border: 0; color: var(--page-link); cursor: pointer; padding: 0 0 0 0.4rem; text-decoration: underline; }
   ol.column { list-style: none; padding: 0; margin: 0 0 0.5rem; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
-  ol.column li { display: grid; grid-template-columns: 7.5em 14px 6.5em 1fr; gap: 0.5rem; align-items: center; padding: 0.18rem 0; border-bottom: 1px solid var(--dolphin-100); }
+  ol.column li { border-bottom: 1px solid var(--dolphin-100); }
+  ol.column .row { width: 100%; display: grid; grid-template-columns: 7.5em 14px 6.5em 1fr; gap: 0.5rem; align-items: center; padding: 0.18rem 0.2rem; font: inherit; color: inherit; text-align: left; background: transparent; border: 0; }
+  ol.column .row:not(:disabled) { cursor: pointer; }
+  ol.column .row:not(:disabled):hover { background: var(--dolphin-100); }
+  ol.column li.sel .row { background: var(--page-mark); box-shadow: inset 3px 0 0 #1f6a73; }
+  .hourly { margin-top: 2.2rem; }
   ol.column i { width: 14px; height: 14px; border-radius: 2px; }
   .bars { display: grid; gap: 2px; }
   .bars b, .barkey b { display: block; height: 4px; background: var(--page-ink); border-radius: 2px; }
