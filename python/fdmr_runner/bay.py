@@ -57,7 +57,7 @@ DAY = 86_400
 # Hours before the forecast's end over which the extension's non-tidal offset is taken.
 ANOMALY_H = 72
 # Raised whenever the coarsening changes, so meshes and hours made the old way are made again.
-MESH_VERSION = 2
+MESH_VERSION = 3  # 3: islands kept as holes, narrow water on NOAA's own nodes, the wind kept (#106, #117, #47)
 
 
 def stamp(t: int) -> str:
@@ -76,18 +76,16 @@ def prepare(cfg: dict, work: Path, cycle: int) -> tuple[Layout, mesh.Coarse, dic
     if not template.exists():
         noaa_ofs.download(noaa_ofs.file_url(cfg["ofs"], cycle, "f", 0), template)
     lay_file = work / "layout.json"
-    if not lay_file.exists():
-        lay_file.write_text(read_layout(template).to_json(), encoding="utf-8")
-    layout = Layout.from_json(lay_file.read_text(encoding="utf-8"))
+    layout = Layout.from_json(lay_file.read_text(encoding="utf-8")) if lay_file.exists() else None
+    if layout is None or not all(n in layout.vars for n in fields.ALL_VARS):  # made before the wind was read
+        layout = read_layout(template, fields.ALL_VARS)
+        lay_file.write_text(layout.to_json(), encoding="utf-8")
     settings = json.dumps({"mesh": cfg["mesh"], "version": MESH_VERSION}, sort_keys=True)
     mesh_file, made_with = work / "mesh.npz", work / "mesh.settings.json"
     if mesh_file.exists() and made_with.exists() and made_with.read_text(encoding="utf-8") == settings:
         coarse = mesh.Coarse.load(mesh_file)
     else:
-        m = cfg["mesh"]
-        fine = mesh.read_fine(template)
-        keep = np.all((fine.lon[fine.tri] < m["east_of"]) & (fine.lon[fine.tri] > m["west_of"]), axis=1)
-        coarse = mesh.coarsen(fine, keep, m["k"], m["min_m"], m["max_m"])
+        coarse = build_mesh(cfg, template)
         coarse.save(mesh_file)
         made_with.write_text(settings, encoding="utf-8")
         # Everything held at the old mesh's nodes: hours, forecasts, the archive
@@ -98,6 +96,25 @@ def prepare(cfg: dict, work: Path, cycle: int) -> tuple[Layout, mesh.Coarse, dic
             old.unlink()
     edges = mesh.classify(coarse, cfg["mesh"]["open_sea"], cfg["mesh"].get("handoffs", []))
     return layout, coarse, edges
+
+
+def build_mesh(cfg: dict, template: Path) -> mesh.Coarse:
+    """The coarse mesh from NOAA's (bay.toml [mesh]): its triangles east of
+    `west_of` (if set) and west of `east_of`, less the region's `land`, with
+    narrow water of `native_m2` or more kept on NOAA's own nodes."""
+    m = cfg["mesh"]
+    fine = mesh.read_fine(template)
+    keep = np.all(fine.lon[fine.tri] < m["east_of"], axis=1)
+    if "west_of" in m:
+        keep &= np.all(fine.lon[fine.tri] > m["west_of"], axis=1)
+    land = mesh.on_land(fine, [x["outline"] for x in m.get("land", [])])
+    keep &= ~land
+    report: list = []
+    coarse = mesh.coarsen(fine, keep, m["k"], m["min_m"], m["max_m"], m.get("native_m2"), report)
+    print(f"mesh made: {len(coarse.x)} nodes, {len(coarse.tri)} triangles; {land.sum()} of NOAA's triangles cut out as land; "
+          f"{len(report)} pieces of narrow water kept on NOAA's own nodes ({sum(r[3] for r in report)} nodes, "
+          f"{sum(r[2] for r in report) / 1e6:.1f} km2)", flush=True)
+    return coarse
 
 
 def layer_scheme(cfg: dict, work: Path) -> tuple[np.ndarray, np.ndarray] | None:
@@ -125,6 +142,9 @@ def fetch_hour(cfg: dict, layout: Layout, coarse: mesh.Coarse, t: int, source: t
     when, f = fields.hour(layout, noaa_ofs.fetch_range(url, lo, hi), lo, coarse, quality, layers if quality else None)
     if when != t:
         raise ValueError(f"{url} holds {stamp(when)}, not {stamp(t)}: the file layout may have changed")
+    if all(n in layout.vars for n in fields.WIND_VARS):
+        wlo, whi = layout.span(fields.WIND_VARS)
+        f.update(fields.wind_of(layout, noaa_ofs.fetch_range(url, wlo, whi), wlo, coarse))
     save_hour(path, f)
     return url.rsplit("/", 1)[1]
 

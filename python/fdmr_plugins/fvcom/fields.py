@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from .. import layers as vertical
-from .layout import Layout
+from .layout import HOURLY, Layout
 from .mesh import Coarse, element_mean, node_mean
 
 FVCOM_EPOCH = datetime(2013, 1, 1, tzinfo=timezone.utc)  # NOAA's "seconds since 2013-01-01"
@@ -31,6 +31,12 @@ def layered_key(field: str) -> str:
 
 FLOW_VARS = ("time", "zeta", "u", "v")  # what the flow alone needs, as for the archive
 QUALITY_VARS = ("time", "temp", "salinity")  # what the layers alone need
+# NOAA's wind at 10 m (m/s, at its triangles), the wind its forecast was driven
+# by: kept with every hour, the archive's too, for the extension's wind term
+# (fdmr_plugins.fvcom.extend). It lies apart from the rest in the file, so it
+# is fetched as a second byte range (0.8 MB an hour for San Francisco Bay).
+WIND_VARS = ("uwind_speed", "vwind_speed")
+ALL_VARS = (*HOURLY, *WIND_VARS)
 
 
 def sigma_interfaces(path: Path) -> np.ndarray:
@@ -64,6 +70,13 @@ def layers_of(layout: Layout, block: bytes, block_start: int, c: Coarse, sigma: 
         fine = vertical.remap(layout.decode(var, block, block_start)[0], sigma, bounds)
         out[layered_key(name)] = np.stack([node_mean(c, row) for row in fine]).astype(np.float32)
     return out
+
+
+def wind_of(layout: Layout, block: bytes, block_start: int, c: Coarse) -> dict[str, np.ndarray]:
+    """NOAA's wind at 10 m on the coarse mesh (m/s, eastward and northward),
+    from a byte block holding WIND_VARS."""
+    return {"wind_u": element_mean(c, layout.decode("uwind_speed", block, block_start)[0]).astype(np.float32),
+            "wind_v": element_mean(c, layout.decode("vwind_speed", block, block_start)[0]).astype(np.float32)}
 
 
 def hour(layout: Layout, block: bytes, block_start: int, c: Coarse, quality: bool = True,

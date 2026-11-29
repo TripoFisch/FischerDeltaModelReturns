@@ -319,3 +319,43 @@ def test_the_corrections_move_every_layer_and_keep_the_depth_mean():
     assert np.allclose(h["salinity_layers"].mean(axis=0), h["salinity"], atol=1e-4)
     far = n - 1
     assert np.allclose(h["salinity_layers"][:, far], layered[:, far] + 2.0, atol=1e-4)
+
+
+def test_an_island_stays_out_of_the_coarse_water():
+    fine = grid_mesh(30, 30)
+    # A hole in the water, 3 x 3 cells in the middle: an island in NOAA's mesh.
+    cx, cy = fine.x[fine.tri].mean(axis=1), fine.y[fine.tri].mean(axis=1)
+    island = (cx > 1300) & (cx < 1600) & (cy > 1300) & (cy < 1600)
+    fine = mesh.Fine(fine.x, fine.y, fine.lon, fine.lat, fine.tri[~island], fine.depth, fine.node_area)
+    c = mesh.coarsen(fine, np.ones(len(fine.tri), bool), k=4.0, min_m=300.0, max_m=1000.0)
+    inside = mesh.Locator(c.x, c.y, c.tri).find(np.array([1450.0]), np.array([1450.0]))
+    assert inside[0] < 0
+    # The island's shore keeps nodes all round it.
+    assert len(mesh.boundary_pieces(c.tri, c.x, c.y)) == 2
+
+
+def test_land_the_region_names_is_cut_out():
+    fine = grid_mesh(30, 30)
+    ring = [[fine.lon.min() + 0.013, fine.lat.min() + 0.013], [fine.lon.min() + 0.016, fine.lat.min() + 0.013],
+            [fine.lon.min() + 0.016, fine.lat.min() + 0.016], [fine.lon.min() + 0.013, fine.lat.min() + 0.016]]
+    land = mesh.on_land(fine, [ring])
+    assert 0 < land.sum() < 30
+    c = mesh.coarsen(fine, ~land, k=4.0, min_m=300.0, max_m=1000.0)
+    assert mesh.Locator(c.x, c.y, c.tri).find(np.array([1450.0]), np.array([1450.0]))[0] < 0
+
+
+def test_narrow_water_keeps_noaas_own_nodes():
+    # A wide basin with a channel two cells wide winding off it: coarse
+    # spacing far wider than the channel would break it off.
+    fine = grid_mesh(40, 40, 50.0)
+    cx, cy = fine.x[fine.tri].mean(axis=1), fine.y[fine.tri].mean(axis=1)
+    basin = cy < 800
+    channel = (np.abs(cx - (1000 + 300 * np.sin(cy / 300))) < 50) & (cy >= 800)
+    keep = basin | channel
+    c0 = mesh.coarsen(fine, keep, k=8.0, min_m=300.0, max_m=1000.0)
+    lost0 = sum(a for _, a in mesh.missed_pieces(fine, keep, c0.x, c0.y, c0.tri))
+    report: list = []
+    c = mesh.coarsen(fine, keep, k=8.0, min_m=300.0, max_m=1000.0, native_m2=10_000.0, report=report)
+    lost = sum(a for _, a in mesh.missed_pieces(fine, keep, c.x, c.y, c.tri))
+    assert lost0 > 50_000 and lost < 0.2 * lost0
+    assert report and c.lat.max() > fine.lat[fine.tri[channel]].max() - 0.002  # it reaches the channel's head

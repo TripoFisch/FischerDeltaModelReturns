@@ -9,6 +9,16 @@ across while open water thins out. The kept nodes are triangulated, triangles
 whose centre falls on land are dropped, and only the one connected body of
 water is kept (creeks too narrow to keep break off and go).
 
+Two things keep the coarse mesh true to NOAA's water (issues #117, #47):
+- islands: every hole in NOAA's mesh (an island, or land the region cuts out)
+  keeps `HOLE_NODES` nodes spread round its shore (all of them if it has
+  fewer), and no coarse triangle may hold a point inside it, so the coarse
+  triangles close round it instead of running over it;
+- narrow water: where the coarse triangles miss a piece of NOAA's water of
+  `native_m2` or more (a tidal river, a slough, a harbour channel too narrow
+  for the spacing), that piece keeps NOAA's own nodes, and the mesh is made
+  again, up to `REPAIR_ROUNDS` times.
+
 Each coarse node stands for the water nearest to it: values move to the coarse
 mesh as area-weighted means of NOAA's triangles (currents) and nodes (level,
 temperature, salinity) in that patch.
@@ -50,6 +60,7 @@ class Coarse:
     node_owner: np.ndarray  # coarse node of each fine node, -1 outside
     el_area: np.ndarray  # m2 of each fine triangle
     node_area: np.ndarray  # m2 of each fine node's control area
+    node_depth: np.ndarray | None = None  # m, NOAA's own depth at each coarse node's fine node (not the patch mean)
 
     def save(self, path: Path) -> None:
         np.savez_compressed(path, **self.__dict__)
@@ -57,7 +68,10 @@ class Coarse:
     @staticmethod
     def load(path: Path) -> Coarse:
         d = np.load(path)
-        return Coarse(**{k: d[k] for k in d.files})
+        c = Coarse(**{k: d[k] for k in d.files})
+        if c.node_depth is None:  # made before it was kept
+            c.node_depth = c.depth
+        return c
 
 
 def read_fine(path: Path) -> Fine:
@@ -84,6 +98,46 @@ def edges_of(t: np.ndarray) -> np.ndarray:
 def boundary_edges(t: np.ndarray) -> np.ndarray:
     e, n = np.unique(edges_of(t), axis=0, return_counts=True)
     return e[n == 1]
+
+
+def boundary_pieces(t: np.ndarray, x: np.ndarray, y: np.ndarray) -> list[tuple[np.ndarray, float]]:
+    """The mesh's boundary as connected pieces of boundary edges, each with its
+    nodes and length (m), longest first: the outer shore first, then each hole
+    (an island) in the water."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+
+    be = boundary_edges(t)
+    if not len(be):
+        return []
+    n = int(be.max()) + 1
+    _, label = connected_components(coo_matrix((np.ones(len(be)), (be[:, 0], be[:, 1])), shape=(n, n)), directed=False)
+    lab = label[be[:, 0]]
+    length = np.hypot(x[be[:, 0]] - x[be[:, 1]], y[be[:, 0]] - y[be[:, 1]])
+    out = [(np.unique(be[lab == k]), float(length[lab == k].sum())) for k in np.unique(lab)]
+    return sorted(out, key=lambda p: -p[1])
+
+
+def missed_pieces(fine: Fine, keep: np.ndarray, c_x: np.ndarray, c_y: np.ndarray, c_tri: np.ndarray) -> list[tuple[np.ndarray, float]]:
+    """The fine triangles in `keep` that no coarse triangle covers (by their
+    centres), as pieces joined at shared nodes: (fine triangles, area m2),
+    largest first."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+
+    idx = np.flatnonzero(keep)
+    cx, cy = fine.x[fine.tri[idx]].mean(axis=1), fine.y[fine.tri[idx]].mean(axis=1)
+    idx = idx[Locator(c_x, c_y, c_tri).find(cx, cy) < 0]
+    if not len(idx):
+        return []
+    m = len(idx)
+    rows = np.repeat(np.arange(m), 3)
+    a = coo_matrix((np.ones(3 * m), (rows, fine.tri[idx].ravel() + m)), shape=(m + len(fine.x),) * 2)
+    _, label = connected_components(a, directed=False)
+    label = label[:m]
+    area = tri_area(fine.x, fine.y, fine.tri[idx])
+    out = [(idx[label == k], float(area[label == k].sum())) for k in np.unique(label)]
+    return sorted(out, key=lambda p: -p[1])
 
 
 def poisson_pick(x: np.ndarray, y: np.ndarray, order: np.ndarray, spacing: np.ndarray, cell: float) -> np.ndarray:
@@ -152,22 +206,111 @@ def largest_piece(tri: np.ndarray) -> np.ndarray:
     return tri[label == np.bincount(label).argmax()]
 
 
-def coarsen(fine: Fine, keep: np.ndarray, k: float, min_m: float, max_m: float) -> Coarse:
-    """A coarse mesh of the fine triangles flagged in `keep`."""
-    from scipy.spatial import Delaunay, cKDTree
+HOLE_NODES = 5  # nodes kept round each island's shore (FDMR's choice: the fewest that close a ring of triangles round it)
+REPAIR_ROUNDS = 4  # times the mesh is made again with missed narrow water given NOAA's own nodes
+
+
+def inside_ring(px: np.ndarray, py: np.ndarray, ring: np.ndarray) -> np.ndarray:
+    """Whether each point is inside a closed ring of (x, y) corners (odd crossings of a ray east)."""
+    r = np.asarray(ring, dtype=float)
+    x0, y0 = r[:, 0], r[:, 1]
+    x1, y1 = np.roll(x0, -1), np.roll(y0, -1)
+    X, Y = np.asarray(px, dtype=float)[:, None], np.asarray(py, dtype=float)[:, None]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        cross = ((y0 > Y) != (y1 > Y)) & (X < x0 + (Y - y0) * (x1 - x0) / (y1 - y0))
+    return cross.sum(axis=1) % 2 == 1
+
+
+def on_land(fine: Fine, outlines: list) -> np.ndarray:
+    """Fine triangles whose centre lies inside any of the outlines (rings of
+    [lon, lat]): land the region cuts out of NOAA's water."""
+    out = np.zeros(len(fine.tri), dtype=bool)
+    clon, clat = fine.lon[fine.tri].mean(axis=1), fine.lat[fine.tri].mean(axis=1)
+    for ring in outlines:
+        r = np.asarray(ring, dtype=float)
+        near = (clon >= r[:, 0].min()) & (clon <= r[:, 0].max()) & (clat >= r[:, 1].min()) & (clat <= r[:, 1].max())
+        idx = np.flatnonzero(near)
+        out[idx[inside_ring(clon[idx], clat[idx], r)]] = True
+    return out
+
+
+def spread_out(x: np.ndarray, y: np.ndarray, ids: np.ndarray, n: int) -> np.ndarray:
+    """n of the points (all if fewer), each the farthest from those chosen before."""
+    if len(ids) <= n:
+        return ids
+    chosen = [0]
+    d = np.hypot(x - x[0], y - y[0])
+    while len(chosen) < n:
+        j = int(np.argmax(d))
+        chosen.append(j)
+        d = np.minimum(d, np.hypot(x - x[j], y - y[j]))
+    return ids[chosen]
+
+
+def triangulate(fine: Fine, el: np.ndarray, order: np.ndarray, spacing: np.ndarray, min_m: float,
+                land: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """The picked nodes and their triangles over the water `el`: Delaunay's,
+    less those whose centre is on land or that hold a point of `land` (x, y:
+    one inside each island), keeping the largest connected piece."""
+    from scipy.spatial import Delaunay
+
+    pick = poisson_pick(fine.x, fine.y, order, spacing, min_m)
+    tri = Delaunay(np.c_[fine.x[pick], fine.y[pick]]).simplices
+    p = pick[tri]
+    tri = tri[Locator(fine.x, fine.y, el).find(fine.x[p].mean(axis=1), fine.y[p].mean(axis=1)) >= 0]
+    if land is not None and len(land):
+        hit = Locator(fine.x[pick], fine.y[pick], tri).find(land[:, 0], land[:, 1])
+        tri = np.delete(tri, np.unique(hit[hit >= 0]), axis=0)
+    return pick, largest_piece(tri)
+
+
+def island_points(fine: Fine, el: np.ndarray, pieces: list[tuple[np.ndarray, float]]) -> np.ndarray:
+    """A point inside each hole in the water (x, y): the mean of its shore
+    nodes, where that is not itself water (a hole too bent for it is left to
+    its shore nodes alone)."""
+    pts = np.array([[fine.x[n].mean(), fine.y[n].mean()] for n, _ in pieces[1:]]).reshape(-1, 2)
+    if not len(pts):
+        return pts
+    return pts[Locator(fine.x, fine.y, el).find(pts[:, 0], pts[:, 1]) < 0]
+
+
+def coarsen(fine: Fine, keep: np.ndarray, k: float, min_m: float, max_m: float, native_m2: float | None = None,
+            report: list | None = None) -> Coarse:
+    """A coarse mesh of the fine triangles flagged in `keep`. With `native_m2`,
+    each piece of that water of at least this area (m2) that the coarse
+    triangles miss keeps NOAA's own nodes (the module's docstring); `report`,
+    if given, gets one (centre lon, lat, area m2, nodes added) per piece."""
+    from scipy.spatial import cKDTree
 
     el = fine.tri[keep]
     used = np.unique(el)
-    border = np.unique(boundary_edges(el))
+    pieces = boundary_pieces(el, fine.x, fine.y)
+    border = np.unique(np.concatenate([p for p, _ in pieces])) if pieces else np.zeros(0, np.int64)
     spacing = np.clip(k * np.sqrt(2 * fine.node_area), min_m, max_m)
+    for nodes, _ in pieces[1:]:  # the holes: islands in the water
+        spacing[spread_out(fine.x[nodes], fine.y[nodes], nodes, HOLE_NODES)] = 0.0  # always kept
     inner = np.setdiff1d(used, border)
     order = np.concatenate([border[np.argsort(spacing[border], kind="stable")], inner[np.argsort(spacing[inner], kind="stable")]])
-    pick = poisson_pick(fine.x, fine.y, order, spacing, min_m)
-    tri = Delaunay(np.c_[fine.x[pick], fine.y[pick]]).simplices
-    loc = Locator(fine.x, fine.y, el)
-    p = pick[tri]
-    tri = tri[loc.find(fine.x[p].mean(axis=1), fine.y[p].mean(axis=1)) >= 0]
-    tri = largest_piece(tri)
+    land = island_points(fine, el, pieces)
+    pick, tri = triangulate(fine, el, order, spacing, min_m, land)
+    tried: set[int] = set()
+    for _ in range(REPAIR_ROUNDS if native_m2 is not None else 0):
+        add = []
+        for tris, area in missed_pieces(fine, keep, fine.x[pick], fine.y[pick], tri):
+            if area < native_m2:
+                break
+            nodes = np.unique(fine.tri[tris])
+            if set(nodes.tolist()) <= tried:  # given its nodes before and still cut off: not part of the body of water
+                continue
+            add.append(nodes)
+            if report is not None:
+                report.append((float(fine.lon[nodes].mean()), float(fine.lat[nodes].mean()), area, len(nodes)))
+        if not add:
+            break
+        native = np.unique(np.concatenate(add))
+        tried |= set(native.tolist())
+        spacing[native] = 0.0  # always kept, and never in another's way
+        pick, tri = triangulate(fine, el, order, spacing, min_m, land)
     used_c = np.unique(tri)
     remap = np.full(len(pick), -1)
     remap[used_c] = np.arange(len(used_c))
@@ -198,7 +341,7 @@ def coarsen(fine: Fine, keep: np.ndarray, k: float, min_m: float, max_m: float) 
         el_owner[kept[j]] = empty
     c = Coarse(fine_node=pick, lon=fine.lon[pick], lat=fine.lat[pick], x=x, y=y, tri=tri,
                depth=np.zeros(len(pick)), el_owner=el_owner, node_owner=node_owner,
-               el_area=tri_area(fine.x, fine.y, fine.tri), node_area=fine.node_area)
+               el_area=tri_area(fine.x, fine.y, fine.tri), node_area=fine.node_area, node_depth=fine.depth[pick])
     c.depth = node_mean(c, fine.depth)
     return c
 
@@ -223,11 +366,14 @@ def classify(c: Coarse, open_sea: dict, handoffs: list[dict]) -> dict[str, list[
     """Boundary edges that are not land: {"open": [[a, b], ...], <handoff id>: [...]}.
 
     `open_sea`: an edge is open sea if both its nodes lie west of `west_of`
-    (degrees) and deeper than `deeper_than_m`; the coast is shallow there.
+    (degrees) and deeper than `deeper_than_m` in NOAA's own depth at the node
+    (not the patch mean, which takes in deeper water offshore): the coast is
+    shallow there, the open boundary of NOAA's mesh is not.
     Each handoff: an edge is that handoff's if both nodes lie east of its
     `east_of` (degrees), that is, on the cut the reach ends at.
     """
     out: dict[str, list[list[int]]] = {"open": []}
+    depth = c.node_depth if c.node_depth is not None else c.depth
     for a, b in boundary_edges(c.tri).tolist():
         for h in handoffs:
             if c.lon[a] > h["east_of"] and c.lon[b] > h["east_of"]:
@@ -235,7 +381,7 @@ def classify(c: Coarse, open_sea: dict, handoffs: list[dict]) -> dict[str, list[
                 break
         else:
             if (c.lon[a] < open_sea["west_of"] and c.lon[b] < open_sea["west_of"]
-                    and c.depth[a] > open_sea["deeper_than_m"] and c.depth[b] > open_sea["deeper_than_m"]):
+                    and depth[a] > open_sea["deeper_than_m"] and depth[b] > open_sea["deeper_than_m"]):
                 out["open"].append([a, b])
     return out
 
