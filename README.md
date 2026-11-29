@@ -19,7 +19,7 @@ Then, as needed:
 
 - [Parameters](docs/parameters.md): every number the model is set with, where it is set, and its source.
 - [References](docs/references.md): every source, in full, and where it is used.
-- Validation, one report per region ([Bay-Delta](docs/validation/sf-bay-delta.md), [Rhine-Meuse](docs/validation/rhine-meuse.md)): every check against measurements, whether its data were held out, and its numbers in the standard measures, beside published skill.
+- Validation, one report per region ([Bay-Delta](docs/validation/sf-bay-delta.md), [Rhine-Meuse](docs/validation/rhine-meuse.md), and [validation rivers](docs/validation/validation-rivers.md) with measured dye studies but no published map): every check against measurements, whether its data were held out, and its numbers in the standard measures, beside published skill.
 - [The block contract](docs/contract.md) (draft): what crosses between the model's blocks, depth included, and how it is extended; its registry of quantities is `contract/quantities.toml`.
 - [Run times](docs/run-times.md): what each part costs on the model runner.
 - [History](docs/history.md): the build plan of 24 November 2026, and notes on how each piece was built.

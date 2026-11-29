@@ -57,6 +57,10 @@ jobs:
       # The Rhine dye clouds through the engine's own parcel steps (#127):
       # results.json must be what the engine gives now.
       - run: python ../tools/validation/rhine_dye/simulate.py --check
+      # The Maryland dye clouds (#31): the reading checked against the report's own
+      # moments, and the engine's results against results.json.
+      - run: python ../tools/validation/maryland_dye/check_curves.py
+      - run: python ../tools/validation/maryland_dye/simulate.py --check
       # The validation reports (docs/validation/) match their checks' files (#103).
       - run: python ../tools/validation_doc.py --check
 

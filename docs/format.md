@@ -247,7 +247,11 @@ Each parcel belongs to one reach at a time, with its mass, so the reaches togeth
 
 ## Model edits (a what-if specification, #131)
 
-The model editor (`editor.html`) saves a region's edits as a JSON file, the specification of a what-if for the runner to run on request. Running one is not built yet (#130); until it is, the file is the editor's output and nothing reads it.
+The model editor (`/sturgeon/<region>/editor/`) keeps a region's edits as a what-if specification. This schema is the contract between the editor and the runner's run-on-request side, which #130 builds. A visitor can do two things with it:
+- **Save it** as a JSON file.
+- **Propose it as a change:** download a patch to the region's data (below).
+
+Only the owner can send it to the runner. The owner's key is entered once in the editor and kept in that browser's localStorage; it is never in the repository. The runner runs the what-if as its own file set beside the live forecast. The public puts no load on the runner.
 
 ```
 {"format": "fdmr-model-edit", "version": [0, 1], "region": "sf-bay-delta", "title": "...", "created": "2026-11-29T19:36Z",
@@ -255,12 +259,54 @@ The model editor (`editor.html`) saves a region's edits as a JSON file, the spec
  "edits": [...], "run": "Not run: ..."}
 ```
 
-`base` is the published model the edits start from: the cycle the editor drew, its `model_version`, and the block contract's version. Each of `edits` names its `block` (the descriptor's id), `descriptor` (its file), `change`, and `departs` (true where the edit leaves its sources: a law chosen from the maths register keeps the register's source; a changed value or boundary departs).
-- `change: "law"`: `process`, `published` (the law the published model uses) and `to`, another law the maths register allows for the block's kind of water (`ui/public/blocks.json` `register`, from `python/fdmr_plugins/registry.py`; for `vertical`, a profile docs/contract.md section 3 lists).
-- `change: "value"`: `name` (the descriptor's value), `file` and `at` (where the value is set, as the descriptor names it), `sources`, `published` (its value, or its summary where the descriptor gives only that) and `to`, the new value (a number, a string, or JSON for a table or a list).
-- `change: "port"`: `port`, `quantity`, `published` (where the port's quantity is supplied from: a `boundary:<kind>:<site>`, another block, or a source) and `to`.
+**`base`** is the published model the edits start from: the cycle the editor drew, its `model_version`, and the block contract's version.
 
-The review page (`review.html`) reads the region's `validation/forecasts.json`, its current `index.json`, its experiments (`experiments/index.json` and each `<name>.json`) and `ui/public/validation.json`, the catalogue of its checks written by `tools/review_data.py` from `tools/validation/checks.toml`.
+**`edits`.** Each names:
+- its `block` (the descriptor's id);
+- its `descriptor` (the descriptor's file);
+- its `change`;
+- `departs`: true where the edit leaves its sources. A law chosen from the maths register keeps the register's source; a changed value or boundary departs.
+
+**The three kinds of change:**
+- **`change: "law"`:**
+  - `process`;
+  - `published`: the law the published model uses;
+  - `to`: another law the maths register allows for the block's kind of water. These come from `ui/public/blocks.json` `register`, built from `python/fdmr_plugins/registry.py`; for `vertical`, a profile listed in docs/contract.md section 3.
+- **`change: "value"`:**
+  - `name`: the descriptor's value;
+  - `file` and `at`: where the value is set, as the descriptor names it;
+  - `sources`;
+  - `published`: its value, or its summary where the descriptor gives only that;
+  - `to`: the new value, which is a number, a string, or JSON for a table or a list.
+- **`change: "port"`:**
+  - `port`;
+  - `quantity`;
+  - `published`: where the port's quantity is supplied from. That is a `boundary:<kind>:<site>`, another block, or a source;
+  - `to`.
+
+**Sending to the runner.** The editor POSTs the specification to `runner/whatif`, relative to the app's root: `/sturgeon/<region>/runner/whatif`. It sends `Content-Type: application/json` and `Authorization: Bearer <owner's key>`. #130 defines the runner's side.
+
+| The runner answers | Meaning | What the editor shows |
+|---|---|---|
+| `202` with `{"id", "status"}` | Queued | That id and status |
+| `401` or `403` | The key is refused | That the key is refused |
+| `404` or `405` | No such endpoint yet | That the runner does not take what-ifs yet |
+
+**Proposing as a change.** The editor turns the edits into a patch to the region's own data files, ready for `git apply` in a checkout and a pull request.
+- **What it reads:** the files under `region-data/<region>/`, the build's copy of `regions/<region>/**/*.toml` (ui/vite.config.ts).
+- **Where each value goes:** found from `file` and `at`. A law goes to its descriptor's `[block.laws]`; a port's input goes to its `supplied` table.
+- **The note:** each changed line gets a comment above it naming the what-if, the old value and the sources it departs from.
+- **What it leaves out:** an edit it cannot place exactly, such as a value set as a whole table or one only a JSON file holds. It lists these at the top of the patch for doing by hand.
+
+## The validation page (#131)
+
+The validation page (`/sturgeon/<region>/validation/`) reads:
+- the region's `validation/forecasts.json`;
+- its current `index.json`;
+- its experiments: `experiments/index.json` and each `<name>.json`;
+- `ui/public/validation.json`, the catalogue of its checks, written by `tools/review_data.py` from `tools/validation/checks.toml`.
+
+Both pages find their region from `?region=`, or from the segment of the address before the page: `rhine-meuse` in `/sturgeon/rhine-meuse/editor/`, or the end of an id, `bay-delta` for `sf-bay-delta`. Each loads only its own region's files.
 
 ## Field files (`.fdf`)
 
