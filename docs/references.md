@@ -1117,7 +1117,7 @@ Checked: The package's EML read (times PST); tables read from the zip as downloa
 Used in:
 
 - `regions/sf-bay-delta/experiments.toml:68`: 121.5981 W; edi.1177.9 StationMetadata, ref:nelson2026cemp), which DSM2
-- `regions/sf-bay-delta/experiments.toml:284`: 121.5981 W; edi.1177.9 StationMetadata, ref:nelson2026cemp), which DSM2
+- `regions/sf-bay-delta/experiments.toml:286`: 121.5981 W; edi.1177.9 StationMetadata, ref:nelson2026cemp), which DSM2
 - `tools/validation/experiments/prepare_edi.py:18`: edi.1177.9 (ref:nelson2026cemp, CC BY 4.0): 15-minute specific conductance
 - `tools/validation/experiments/results.md:61`: Salinity comes from DWR's continuous stations, edi.2385.1 (ref:frantzich2026ncro), and from the CEMP stations at Franks Tract and Threemile Slough, edi.1177.9 (ref:nelson2026cemp).
 - `tools/validation/solver/README.md:399`: Its anemometer's height is published neither on CDEC's station page nor in CEMP's data package (ref:nelson2026cemp), so its speed cannot be brought to 10 m. It is run as measured, as a check on what a
@@ -1443,6 +1443,7 @@ Checked: Read on mdpi.com, 29 Nov 2026: abstract, sections 3.1-3.3
 Used in:
 
 - `python/fdmr_plugins/dsm2/drains.py:11`: Rath, Hutton and Roy (2025, section 3.3, ref:rath2025salt) set the drains'
+- `tools/validation/experiments/results.md:257`: What was tried.** Rath, Hutton and Roy's method (2025, section 3.3, ref:rath2025salt), in `fdmr_plugins.dsm2.drains`:
 
 ## smap_l4
 
@@ -1653,9 +1654,9 @@ Checked: PDF read, 29 Nov 2026 (one page; file created 19 Feb 2016)
 
 Used in:
 
-- `regions/sf-bay-delta/experiments.toml:243`: what = "In the 2015 drought DWR first closed West False River with a rock barrier, in May 2015, and took it out that autumn, to keep salt water from being drawn up the San Joaquin side into Franks Tra
-- `regions/sf-bay-delta/experiments.toml:248`: effect_from = "2015-05-28"  # closed (ref:swrcb2016edb); DWR's input has it in from 14 May
-- `regions/sf-bay-delta/experiments.toml:249`: effect_to = "2015-10-01"  # the breach (ref:swrcb2016edb), not DWR's 1 November (#46)
+- `regions/sf-bay-delta/experiments.toml:245`: what = "In the 2015 drought DWR first closed West False River with a rock barrier, in May 2015, and took it out that autumn, to keep salt water from being drawn up the San Joaquin side into Franks Tra
+- `regions/sf-bay-delta/experiments.toml:250`: effect_from = "2015-05-28"  # closed (ref:swrcb2016edb); DWR's input has it in from 14 May
+- `regions/sf-bay-delta/experiments.toml:251`: effect_to = "2015-10-01"  # the breach (ref:swrcb2016edb), not DWR's 1 November (#46)
 - `tools/validation/experiments/results.md:58`: What was done.** In the 2015 drought DWR first closed West False River with a rock barrier, and took it out that autumn. DWR's input set has it in from 14 May to 1 November 2015. In fact it closed on 
 
 ## stompe2024
