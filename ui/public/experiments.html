@@ -47,6 +47,8 @@ function experiment(x) {
       + (x.other_model ? `<td>${o ? sign(o.effect.mean) : ""}</td><td>${o ? n(o.with.mean_abs_difference) : ""}</td><td>${o ? n(o.without.mean_abs_difference) : ""}</td>` : "") + "</tr>";
   }
   h += "</table>";
+  const known = x.stations.filter((s) => s.known);
+  if (known.length) h += "<p><b>Known misfits</b> (recorded, not tuned away):</p><ul>" + known.map((s) => `<li><b>${esc(s.station)}</b> ${esc(s.place)}, ${esc(s.quantity)}: ${esc(s.known)}</li>`).join("") + "</ul>";
   const closer = x.stations.filter((s) => s.closer);
   h += `<p>As built closer to the measurements at <b>${closer.filter((s) => s.closer === a).length} of ${closer.length}</b> station series over the days the intervention was in place.</p>`;
   h += "<details><summary>Monthly means, every station</summary>";

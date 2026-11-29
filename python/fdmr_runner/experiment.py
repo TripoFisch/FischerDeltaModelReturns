@@ -278,6 +278,8 @@ def score(exp: dict, series: dict[str, dict[str, dict[str, float]]], measured, o
         meas = measured.get((st["name"], st["quantity"]), {})
         row = {"station": st["name"], "place": st["place"], "quantity": st["quantity"],
                "unit": "uS/cm" if st["quantity"] == "ec" else "m3/s", "scenarios": {}}
+        if st.get("known"):  # a known misfit: its cause as far as it is known, and its issue
+            row["known"] = st["known"]
         for sc in exp["scenario"]:
             m = series.get(sc["name"], {}).get(key)
             if m is None:

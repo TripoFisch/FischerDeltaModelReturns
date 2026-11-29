@@ -260,6 +260,10 @@ This net flow is driven by the tides, through the tract's openings, with no rive
 - Old River at the San Joaquin's net flow: −60 to −66 m³/s modelled against −16 to −28 measured, in 2015 and 2021, with or without the barrier (#41). Its cause is in the next section.
 - Franks Tract to Bethel Island reading fresh with the barrier in, in 2015 and 2021. The model overstates the barrier's protection by about 200 µS/cm at Bethel Island (#42). The tract's overstated volume is not the cause (#123).
 - The western marsh (Suisun Slough) reading 1.9–2.5 mS/cm fresh with the gates operating, in 2018 and 2023 (#43).
-- The Sacramento River below Rio Vista reading 400–700 µS/cm salty, and Ryer Island about 1 mS/cm fresh, in 2018 and 2023 (#44, #45).
+- The Sacramento River below Rio Vista reading 400–700 µS/cm salty, in 2018 and 2023 (#44).
+- Ryer Island reading about 1 mS/cm fresh, in 2018 and 2023 (#45, closed as a known misfit on 29 Nov 2026).
+  - **The station is compared in the right place.** DWR's output point (channel 447 at node 238) is 126 m from it.
+  - **The error is local.** Measured, Ryer Island's water lies 70–77% of the way from Honker Bay's salinity to Grizzly Bay's; in the model, 51–52%. Both bays are within 0.8 mS/cm of measured.
+  - **So it lies in the mixing.** It is how DSM2's channels, a one-dimensional stand-in for open bay, mix the two bays' water at that junction. It is shown on the experiments page as a known misfit.
 - In October 2015 False River's flow gauge reads large flows while DWR's inputs have the barrier closed. This is not yet explained (#46).
 - All are recorded here, not tuned away: DWR's own inputs and grid are used unchanged.
