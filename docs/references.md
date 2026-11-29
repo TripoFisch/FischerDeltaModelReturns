@@ -65,8 +65,8 @@ Checked: Publication page read, 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/seabed.toml:58`: datum offset, and about the height of the sand waves at the Gate (ref:barnard2006).
-- `regions/sf-bay-delta/seabed.toml:151`: The Golden Gate sand waves (ref:barnard2006): the CSUMB survey is merged
+- `regions/sf-bay-delta/seabed.toml:57`: datum offset, and about the height of the sand waves at the Gate (ref:barnard2006).
+- `regions/sf-bay-delta/seabed.toml:150`: The Golden Gate sand waves (ref:barnard2006): the CSUMB survey is merged
 
 ## bashevkin2023
 
@@ -327,7 +327,7 @@ Checked: CNRA CKAN record (package_search) and resource sizes, 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/seabed.toml:122`: ref = "dwr_baydelta_dem"  # ref:dwr_baydelta_dem
+- `regions/sf-bay-delta/seabed.toml:121`: ref = "dwr_baydelta_dem"  # ref:dwr_baydelta_dem
 
 ## dwr_bdschism_vegetation
 
@@ -409,7 +409,7 @@ Checked: Report and both files (HTTP 200, size), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/seabed.toml:146`: NCEI San Francisco Bay 1/3 arc-second (ref:ncei_sfbay_dem): 10 m, 2010;
+- `regions/sf-bay-delta/seabed.toml:145`: NCEI San Francisco Bay 1/3 arc-second (ref:ncei_sfbay_dem): 10 m, 2010;
 
 ## ccwd2014
 
@@ -548,7 +548,7 @@ Checked: Open Library edition record OL4421427M (authors, publisher, year, pages
 Used in:
 
 - `crates/fdmr-math/src/saint_venant/mod.rs:3`: Holly and Verwey (1980, ref:cunge1980) and in the USGS's FOURPT
-- `docs/specification.md:489`: Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi
+- `docs/specification.md:491`: Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi
 
 ## cuthill1969
 
@@ -570,8 +570,8 @@ Checked: Data catalog and metadata read; zips HTTP 200, 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/seabed.toml:91`: ref = "dartnell2014"  # ref:dartnell2014
-- `regions/sf-bay-delta/seabed.toml:101`: ref = "dartnell2014"  # ref:dartnell2014
+- `regions/sf-bay-delta/seabed.toml:90`: ref = "dartnell2014"  # ref:dartnell2014
+- `regions/sf-bay-delta/seabed.toml:100`: ref = "dartnell2014"  # ref:dartnell2014
 
 ## delong1997fourpt
 
@@ -712,7 +712,7 @@ Checked: USGS CMGDS metadata page read; ScienceBase download refused (403) to cu
 
 Used in:
 
-- `regions/sf-bay-delta/seabed.toml:148`: USGS Bay-Delta 10 m DEM (Fregoso et al. 2017, ref:fregoso2017) and the
+- `regions/sf-bay-delta/seabed.toml:147`: USGS Bay-Delta 10 m DEM (Fregoso et al. 2017, ref:fregoso2017) and the
 
 ## gensen2022
 
@@ -757,7 +757,7 @@ Checked: Each block's data catalog page and zip (HTTP 200, size), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/seabed.toml:73`: ref = "csmp_ds781"  # ref:csmp_ds781
+- `regions/sf-bay-delta/seabed.toml:72`: ref = "csmp_ds781"  # ref:csmp_ds781
 
 ## hartman2026smscg
 
@@ -1261,7 +1261,7 @@ Checked: Tile index and URL list on the NOAA coastal lidar bucket, metadata XML,
 
 Used in:
 
-- `regions/sf-bay-delta/seabed.toml:141`: NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a
+- `regions/sf-bay-delta/seabed.toml:140`: NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a
 
 ## ndbc
 
@@ -1299,7 +1299,7 @@ Checked: NCEI metadata (the MHW twin, gov.noaa.ngdc.mgg.dem:739) and file (HTTP 
 
 Used in:
 
-- `regions/sf-bay-delta/seabed.toml:132`: ref = "ncei_central_california_dem"  # ref:ncei_central_california_dem
+- `regions/sf-bay-delta/seabed.toml:131`: ref = "ncei_central_california_dem"  # ref:ncei_central_california_dem
 
 ## noaa_coops
 
@@ -1324,7 +1324,7 @@ Checked: Read from the API, 29 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/seabed.toml:14`: (ref:noaa_coops_datums); in the Delta the tidal datums stand well apart
-- `regions/sf-bay-delta/seabed.toml:55`: above NAVD88 at the Gate (ref:noaa_coops_datums), so the survey's depth
+- `regions/sf-bay-delta/seabed.toml:54`: above NAVD88 at the Gate (ref:noaa_coops_datums), so the survey's depth
 
 ## noaa_coops_mdapi
 
@@ -1474,7 +1474,7 @@ Checked: Specification page, tile scheme BlueTopo_Tile_Scheme_20261127_165118.gp
 
 Used in:
 
-- `regions/sf-bay-delta/seabed.toml:111`: ref = "noaa_bluetopo"  # ref:noaa_bluetopo
+- `regions/sf-bay-delta/seabed.toml:110`: ref = "noaa_bluetopo"  # ref:noaa_bluetopo
 
 ## noaa_enc
 
@@ -1858,7 +1858,7 @@ Checked: PDF read 29 Nov 2026: title page, authors, and the derived-threshold re
 
 Used in:
 
-- `docs/specification.md:247`: The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N
+- `docs/specification.md:249`: The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N
 - `regions/sf-bay-delta/flood_stages.toml:54`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
 - `regions/sf-bay-delta/flood_stages.toml:75`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
 - `regions/sf-bay-delta/flood_stages.toml:96`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
@@ -2080,7 +2080,7 @@ Checked: Programme page, FGDC metadata and the zip's size (HTTP HEAD), 29 Nov 20
 
 Used in:
 
-- `regions/sf-bay-delta/seabed.toml:144`: USGS CoNED San Francisco Bay topobathy (ref:usgs_coned_sfbay): 2 m, one
+- `regions/sf-bay-delta/seabed.toml:143`: USGS CoNED San Francisco Bay topobathy (ref:usgs_coned_sfbay): 2 m, one
 
 ## hfradar
 
