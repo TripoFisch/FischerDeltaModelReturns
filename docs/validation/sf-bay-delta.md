@@ -48,7 +48,7 @@ filtered (Godin's filter, [godin1972](../references.md#godin1972)) and raw are r
 - **Run:** each cycle (fdmr_runner.ledger.by_lead_day); snapshot by tools/validation/snapshot.py on the runner.
 - **Results:** [tools/validation/snapshots/sf-bay-delta.json](../../tools/validation/snapshots/sf-bay-delta.json).
 
-Snapshot of 2026-11-29T18:21Z, the last 30 days (cycles kept: hindcast 4, live 12). Day 1 is 0 to 24 hours ahead.
+Snapshot of 2026-11-29T19:24Z, the last 30 days (cycles kept: hindcast 4, live 13). Day 1 is 0 to 24 hours ahead.
 
 Skill against persistence (1 − RMSE / persistence's RMSE, same pairs):
 
@@ -71,25 +71,25 @@ Skill against persistence (1 − RMSE / persistence's RMSE, same pairs):
 | hindcast | stanislaus | discharge | 96 | -0.01 | -0.00 | -0.00 | -0.00 | -0.00 | -0.00 | -0.00 | 0.00 | 0.00 | – | – | – | – | – |
 | hindcast | tuolumne | discharge | 96 | -0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -0.00 | 0.00 | – | – | – | – | – |
 | hindcast | yuba | discharge | 96 | -0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -0.00 | -0.00 | – | – | – | – | – |
-| live | bay | salinity | 388 | -0.07 | -0.10 | -0.00 | – | – | – | – | – | – | – | – | – | – | – |
-| live | bay | water_temperature | 2400 | 0.29 | 0.26 | -0.04 | – | – | – | – | – | – | – | – | – | – | – |
-| live | cache | discharge | 500 | -0.44 | -0.38 | -0.28 | – | – | – | – | – | – | – | – | – | – | – |
-| live | cosumnes | discharge | 248 | -5.88 | -4.28 | -3.46 | – | – | – | – | – | – | – | – | – | – | – |
-| live | delta | discharge | 1484 | 0.72 | 0.76 | 0.80 | – | – | – | – | – | – | – | – | – | – | – |
-| live | delta | salinity | 496 | -1.82 | -1.64 | -1.71 | – | – | – | – | – | – | – | – | – | – | – |
-| live | delta | specific_conductance | 5754 | -0.34 | -0.33 | -0.69 | – | – | – | – | – | – | – | – | – | – | – |
-| live | delta | ssc (from turbidity_fnu) | 52 | -2.04 | – | – | – | – | – | – | – | – | – | – | – | – | – |
-| live | delta | ssc (from turbidity_ntu) | 36 | -0.08 | – | – | – | – | – | – | – | – | – | – | – | – | – |
-| live | delta | water_temperature | 6008 | -0.85 | -0.29 | 0.01 | – | – | – | – | – | – | – | – | – | – | – |
-| live | feather | discharge | 500 | -5.88 | -5.98 | -4.08 | – | – | – | – | – | – | – | – | – | – | – |
-| live | feather | water_temperature | 248 | 0.36 | 0.11 | 0.07 | – | – | – | – | – | – | – | – | – | – | – |
-| live | merced | discharge | 252 | -1.68 | -0.02 | 0.63 | – | – | – | – | – | – | – | – | – | – | – |
-| live | river | discharge | 1252 | 0.21 | 0.30 | 0.30 | – | – | – | – | – | – | – | – | – | – | – |
-| live | river | water_temperature | 992 | -0.55 | -0.19 | -0.02 | – | – | – | – | – | – | – | – | – | – | – |
-| live | san_joaquin | discharge | 752 | -0.36 | 0.21 | 0.42 | – | – | – | – | – | – | – | – | – | – | – |
-| live | stanislaus | discharge | 252 | -2.75 | -2.35 | -2.32 | – | – | – | – | – | – | – | – | – | – | – |
-| live | tuolumne | discharge | 252 | 0.30 | 0.17 | -0.03 | – | – | – | – | – | – | – | – | – | – | – |
-| live | yuba | discharge | 248 | -0.62 | -1.44 | -3.15 | – | – | – | – | – | – | – | – | – | – | – |
+| live | bay | salinity | 396 | -0.10 | -0.13 | -0.24 | 0.10 | – | – | – | – | – | – | – | – | – | – |
+| live | bay | water_temperature | 2472 | 0.29 | 0.25 | -0.08 | -0.27 | – | – | – | – | – | – | – | – | – | – |
+| live | cache | discharge | 516 | -0.45 | -0.39 | -0.33 | -0.32 | – | – | – | – | – | – | – | – | – | – |
+| live | cosumnes | discharge | 256 | -6.15 | -4.56 | -4.76 | -6.19 | – | – | – | – | – | – | – | – | – | – |
+| live | delta | discharge | 1528 | 0.72 | 0.76 | 0.78 | 0.77 | – | – | – | – | – | – | – | – | – | – |
+| live | delta | salinity | 512 | -1.85 | -1.67 | -1.78 | – | – | – | – | – | – | – | – | – | – | – |
+| live | delta | specific_conductance | 5930 | -0.37 | -0.37 | -0.69 | -0.93 | – | – | – | – | – | – | – | – | – | – |
+| live | delta | ssc (from turbidity_fnu) | 69 | -2.03 | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| live | delta | ssc (from turbidity_ntu) | 48 | -0.41 | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| live | delta | water_temperature | 6192 | -0.88 | -0.31 | 0.03 | -0.05 | – | – | – | – | – | – | – | – | – | – |
+| live | feather | discharge | 516 | -5.93 | -6.08 | -4.48 | -3.52 | – | – | – | – | – | – | – | – | – | – |
+| live | feather | water_temperature | 256 | 0.36 | 0.11 | 0.16 | -1.11 | – | – | – | – | – | – | – | – | – | – |
+| live | merced | discharge | 260 | -1.67 | 0.00 | 0.70 | 0.95 | – | – | – | – | – | – | – | – | – | – |
+| live | river | discharge | 1292 | 0.20 | 0.31 | 0.34 | 0.40 | – | – | – | – | – | – | – | – | – | – |
+| live | river | water_temperature | 1024 | -0.58 | -0.22 | -0.13 | -0.01 | – | – | – | – | – | – | – | – | – | – |
+| live | san_joaquin | discharge | 776 | -0.37 | 0.22 | 0.41 | 0.43 | – | – | – | – | – | – | – | – | – | – |
+| live | stanislaus | discharge | 260 | -2.77 | -2.33 | -2.38 | -2.41 | – | – | – | – | – | – | – | – | – | – |
+| live | tuolumne | discharge | 260 | 0.29 | 0.11 | -0.33 | -0.04 | – | – | – | – | – | – | – | – | – | – |
+| live | yuba | discharge | 256 | -0.63 | -1.45 | -1.58 | -2.81 | – | – | – | – | – | – | – | – | – | – |
 
 RMSE of the model, in the quantity's stored units:
 
@@ -112,25 +112,25 @@ RMSE of the model, in the quantity's stored units:
 | hindcast | stanislaus | discharge | 0.300 | 0.647 | 0.818 | 0.915 | 0.993 | 1.133 | 1.348 | 1.673 | 1.924 | – | – | – | – | – |
 | hindcast | tuolumne | discharge | 0.148 | 0.261 | 0.288 | 0.406 | 0.474 | 0.509 | 0.575 | 0.576 | 0.737 | – | – | – | – | – |
 | hindcast | yuba | discharge | 0.936 | 2.726 | 3.968 | 5.306 | 5.641 | 6.148 | 6.742 | 7.063 | 7.334 | – | – | – | – | – |
-| live | bay | salinity | 1.810 | 2.027 | 1.739 | – | – | – | – | – | – | – | – | – | – | – |
-| live | bay | water_temperature | 0.343 | 0.358 | 0.521 | – | – | – | – | – | – | – | – | – | – | – |
-| live | cache | discharge | 0.033 | 0.081 | 0.108 | – | – | – | – | – | – | – | – | – | – | – |
-| live | cosumnes | discharge | 0.316 | 0.538 | 0.680 | – | – | – | – | – | – | – | – | – | – | – |
-| live | delta | discharge | 32.9 | 28.5 | 22.9 | – | – | – | – | – | – | – | – | – | – | – |
-| live | delta | salinity | 2.413 | 2.452 | 2.551 | – | – | – | – | – | – | – | – | – | – | – |
-| live | delta | specific_conductance | 1069 | 1087 | 1167 | – | – | – | – | – | – | – | – | – | – | – |
-| live | delta | ssc (from turbidity_fnu) | 2.437 | – | – | – | – | – | – | – | – | – | – | – | – | – |
-| live | delta | ssc (from turbidity_ntu) | 2.639 | – | – | – | – | – | – | – | – | – | – | – | – | – |
-| live | delta | water_temperature | 0.563 | 0.450 | 0.379 | – | – | – | – | – | – | – | – | – | – | – |
-| live | feather | discharge | 2.780 | 5.395 | 5.564 | – | – | – | – | – | – | – | – | – | – | – |
-| live | feather | water_temperature | 0.281 | 0.393 | 0.375 | – | – | – | – | – | – | – | – | – | – | – |
-| live | merced | discharge | 0.099 | 0.094 | 0.052 | – | – | – | – | – | – | – | – | – | – | – |
-| live | river | discharge | 52.9 | 47.7 | 44.8 | – | – | – | – | – | – | – | – | – | – | – |
-| live | river | water_temperature | 0.385 | 0.427 | 0.462 | – | – | – | – | – | – | – | – | – | – | – |
-| live | san_joaquin | discharge | 0.556 | 0.526 | 0.520 | – | – | – | – | – | – | – | – | – | – | – |
-| live | stanislaus | discharge | 0.130 | 0.263 | 0.359 | – | – | – | – | – | – | – | – | – | – | – |
-| live | tuolumne | discharge | 0.060 | 0.072 | 0.101 | – | – | – | – | – | – | – | – | – | – | – |
-| live | yuba | discharge | 0.237 | 0.460 | 0.669 | – | – | – | – | – | – | – | – | – | – | – |
+| live | bay | salinity | 1.853 | 2.080 | 2.050 | 2.532 | – | – | – | – | – | – | – | – | – | – |
+| live | bay | water_temperature | 0.345 | 0.363 | 0.523 | 0.479 | – | – | – | – | – | – | – | – | – | – |
+| live | cache | discharge | 0.033 | 0.080 | 0.112 | 0.130 | – | – | – | – | – | – | – | – | – | – |
+| live | cosumnes | discharge | 0.323 | 0.553 | 0.817 | 1.424 | – | – | – | – | – | – | – | – | – | – |
+| live | delta | discharge | 33.0 | 28.8 | 25.9 | 34.5 | – | – | – | – | – | – | – | – | – | – |
+| live | delta | salinity | 2.416 | 2.456 | 2.584 | 2.654 | – | – | – | – | – | – | – | – | – | – |
+| live | delta | specific_conductance | 1080 | 1104 | 1229 | 1340 | – | – | – | – | – | – | – | – | – | – |
+| live | delta | ssc (from turbidity_fnu) | 2.512 | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| live | delta | ssc (from turbidity_ntu) | 3.772 | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| live | delta | water_temperature | 0.564 | 0.451 | 0.375 | 0.374 | – | – | – | – | – | – | – | – | – | – |
+| live | feather | discharge | 2.801 | 5.418 | 5.640 | 5.872 | – | – | – | – | – | – | – | – | – | – |
+| live | feather | water_temperature | 0.278 | 0.388 | 0.348 | 0.235 | – | – | – | – | – | – | – | – | – | – |
+| live | merced | discharge | 0.098 | 0.093 | 0.044 | 0.010 | – | – | – | – | – | – | – | – | – | – |
+| live | river | discharge | 53.6 | 48.2 | 48.3 | 55.1 | – | – | – | – | – | – | – | – | – | – |
+| live | river | water_temperature | 0.388 | 0.434 | 0.512 | 0.640 | – | – | – | – | – | – | – | – | – | – |
+| live | san_joaquin | discharge | 0.553 | 0.526 | 0.572 | 0.715 | – | – | – | – | – | – | – | – | – | – |
+| live | stanislaus | discharge | 0.129 | 0.259 | 0.358 | 0.386 | – | – | – | – | – | – | – | – | – | – |
+| live | tuolumne | discharge | 0.061 | 0.076 | 0.127 | 0.176 | – | – | – | – | – | – | – | – | – | – |
+| live | yuba | discharge | 0.237 | 0.461 | 0.641 | 0.647 | – | – | – | – | – | – | – | – | – | – |
 
 ### bd-station-checks
 
@@ -141,20 +141,20 @@ RMSE of the model, in the quantity's stored units:
 - **Run:** each cycle (check.html); snapshot by tools/validation/snapshot.py on the runner.
 - **Results:** [tools/validation/snapshots/sf-bay-delta.json](../../tools/validation/snapshots/sf-bay-delta.json).
 
-The cycle of 2026-11-29T16:15Z, as it published its checks (differences as each check states them).
+The cycle of 2026-11-29T18:15Z, as it published its checks (differences as each check states them).
 
 **river, `temperature_checks`**
 
 | station | km | readings | mean_misfit | rms_misfit | left_out_mean | left_out_rms |
 | --- | --- | --- | --- | --- | --- | --- |
-| KWK | 0.200 | 1409 | 0.010 | 0.030 | 0.100 | 0.130 |
-| CCR | 14.9 | 1409 | -0.020 | 0.180 | 0.080 | 0.160 |
-| BSF | 40.2 | 1409 | -0.140 | 0.320 | -0.060 | 0.150 |
-| BND | 66.0 | 1409 | -0.150 | 0.430 | -0.110 | 0.150 |
-| RDB | 93.8 | 1409 | 0.060 | 0.530 | 0.100 | 0.260 |
-| SAC | 6.800 | 1409 | -0.090 | 0.110 | -0.080 | 0.100 |
-| 11390500 | 293 | 1365 | 0.730 | 1.050 | 0.190 | 0.880 |
-| 11447650 | 408 | 1410 | 0.830 | 0.960 | 0.100 | 0.980 |
+| KWK | 0.200 | 1417 | 0.010 | 0.030 | 0.100 | 0.130 |
+| CCR | 14.9 | 1417 | -0.020 | 0.180 | 0.080 | 0.160 |
+| BSF | 40.2 | 1417 | -0.140 | 0.320 | -0.060 | 0.150 |
+| BND | 66.0 | 1417 | -0.150 | 0.430 | -0.110 | 0.150 |
+| RDB | 93.8 | 1417 | 0.060 | 0.530 | 0.100 | 0.260 |
+| SAC | 6.800 | 1417 | -0.090 | 0.110 | -0.080 | 0.100 |
+| 11390500 | 293 | 1373 | 0.730 | 1.050 | 0.190 | 0.880 |
+| 11447650 | 408 | 1418 | 0.830 | 0.960 | 0.100 | 0.970 |
 
 **river, `swot_checks`**
 
@@ -166,79 +166,118 @@ The cycle of 2026-11-29T16:15Z, as it published its checks (differences as each 
 
 | station | km | readings | mean_misfit | rms_misfit | left_out_mean | left_out_rms |
 | --- | --- | --- | --- | --- | --- | --- |
-| 11446500 | 0.600 | 1410 | 0.100 | 0.210 | -0.510 | 0.660 |
-| 11446700 | 14.8 | 1410 | 0.610 | 0.690 | 0.010 | 0.310 |
-| 11446980 | 22.0 | 1410 | 0.810 | 0.870 | 0.200 | 0.370 |
+| 11446500 | 0.600 | 1418 | 0.100 | 0.210 | -0.510 | 0.660 |
+| 11446700 | 14.8 | 1418 | 0.620 | 0.690 | 0.010 | 0.310 |
+| 11446980 | 22.0 | 1418 | 0.820 | 0.880 | 0.200 | 0.370 |
 
 **feather, `temperature_checks`**
 
 | station | km | readings | mean_misfit | rms_misfit | left_out_mean | left_out_rms |
 | --- | --- | --- | --- | --- | --- | --- |
-| FOW | 6.500 | 1410 | 0.350 | 0.460 | -0.190 | 0.360 |
-| GRL | 12.2 | 1409 | 0.540 | 0.630 | 0.190 | 0.360 |
+| FOW | 6.500 | 1418 | 0.350 | 0.460 | -0.190 | 0.360 |
+| GRL | 12.2 | 1417 | 0.540 | 0.630 | 0.190 | 0.360 |
 
 **tuolumne, `temperature_checks`**
 
 | station | km | readings | mean_misfit | rms_misfit | left_out_mean | left_out_rms |
 | --- | --- | --- | --- | --- | --- | --- |
-| 11289650 | 0.000 | 1410 | 0.070 | 0.180 | -1.950 | 2.140 |
-| 11290000 | 58.1 | 1410 | 2.020 | 2.200 | 1.950 | 2.140 |
+| 11289650 | 0.000 | 1418 | 0.070 | 0.180 | -1.950 | 2.140 |
+| 11290000 | 58.1 | 1418 | 2.020 | 2.210 | 1.950 | 2.140 |
 
 **stanislaus, `temperature_checks`**
 
 | station | km | readings | mean_misfit | rms_misfit | left_out_mean | left_out_rms |
 | --- | --- | --- | --- | --- | --- | --- |
-| 11302000 | 0.100 | 1410 | 0.060 | 0.150 | -0.720 | 1.170 |
-| 11302500 | 26.6 | 1410 | 0.780 | 1.200 | 0.340 | 0.820 |
-| 11303000 | 64.4 | 1410 | 0.960 | 1.170 | 0.170 | 0.690 |
+| 11302000 | 0.100 | 1418 | 0.060 | 0.140 | -0.730 | 1.170 |
+| 11302500 | 26.6 | 1418 | 0.790 | 1.200 | 0.350 | 0.820 |
+| 11303000 | 64.4 | 1418 | 0.960 | 1.180 | 0.170 | 0.690 |
 
 **calaveras, `temperature_checks`**
 
 | station | km | readings | mean_misfit | rms_misfit | left_out_mean | left_out_rms |
 | --- | --- | --- | --- | --- | --- | --- |
-| NGQ | 0.100 | 1407 | 0.310 | 0.440 | 0.310 | 0.440 |
+| NGQ | 0.100 | 1415 | 0.310 | 0.440 | 0.310 | 0.440 |
 
 **san_joaquin, `temperature_checks`**
 
 | station | km | readings | mean_misfit | rms_misfit | left_out_mean | left_out_rms |
 | --- | --- | --- | --- | --- | --- | --- |
-| 11273400 | 0.100 | 1410 | 0.030 | 0.060 | -0.150 | 0.310 |
-| 11274550 | 17.8 | 1410 | 0.170 | 0.330 | -0.450 | 0.500 |
-| SJP | 31.2 | 1410 | 1.030 | 1.110 | 0.550 | 0.600 |
-| MRB | 69.7 | 1410 | 1.340 | 1.450 | 0.310 | 0.480 |
+| 11273400 | 0.100 | 1418 | 0.030 | 0.060 | -0.150 | 0.310 |
+| 11274550 | 17.8 | 1418 | 0.170 | 0.330 | -0.450 | 0.500 |
+| SJP | 31.2 | 1418 | 1.030 | 1.110 | 0.550 | 0.600 |
+| MRB | 69.7 | 1418 | 1.340 | 1.450 | 0.300 | 0.480 |
 
 **delta, `net_checks`**
 
 | name | channel | days | measured_mean | model_mean | mean_difference | daily_mae |
 | --- | --- | --- | --- | --- | --- | --- |
-| Old River at Bacon Island | 106 | 12 | -107 | -80.4 | 26.2 | 26.2 |
-| Middle River at Middle River | 144 | 13 | -94.7 | -64.6 | 30.2 | 34.6 |
-| Old River near Byron | 90 | 12 | -107 | -95.2 | 12.0 | 12.0 |
-| Old River near the Delta-Mendota Canal | 79 | 13 | -0.700 | 3.100 | 3.700 | 3.700 |
+| Old River at Bacon Island | 106 | 13 | -107 | -81.4 | 25.2 | 25.2 |
+| Middle River at Middle River | 144 | 13 | -95.0 | -64.6 | 30.5 | 34.3 |
+| Old River near Byron | 90 | 13 | -107 | -96.3 | 11.1 | 11.2 |
+| Old River near the Delta-Mendota Canal | 79 | 13 | -0.600 | 3.100 | 3.700 | 3.700 |
 | Grant Line Canal near Tracy | 213 | 12 | 40.2 | 30.8 | -9.300 | 9.300 |
-| Dutch Slough below Jersey Island Road | 274 | 7 | 9.900 | -3.100 | -13.1 | 13.1 |
-| San Joaquin River at Jersey Point | 83 | 12 | 95.7 | 65.4 | -30.3 | 40.1 |
+| Dutch Slough below Jersey Island Road | 274 | 8 | 10.2 | -3.400 | -13.6 | 13.6 |
+| San Joaquin River at Jersey Point | 83 | 13 | 92.4 | 60.2 | -32.2 | 41.2 |
 | Threemile Slough near Rio Vista | 310 | 12 | -35.8 | -56.9 | -21.1 | 21.1 |
 | Sacramento River at Rio Vista | 430 | 12 | 365 | 262 | -103 | 103 |
-| Sacramento River below Walnut Grove Bridge | 422 | 12 | 192 | 178 | -13.1 | 15.1 |
+| Sacramento River below Walnut Grove Bridge | 422 | 13 | 192 | 180 | -12.2 | 14.1 |
 | Sacramento River below Georgiana Slough | 423 | 12 | 113 | 107 | -6.500 | 9.700 |
 
 **delta, `sediment_checks`**
 
 | name | hours | measured_mean | model_mean | instant_mae | tidal_mae | measured_range | channel |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sacramento R at Rio Vista | 340 | 10.6 | 7.700 | 3.700 | 3.300 | 113 | 430 |
-| Sacramento R at Mallard Island | 340 | 13.0 | 10.7 | 4.700 | 3.500 | 18.7 | 437 |
-| Holland Cut near Bethel Island | 316 | 2.300 | 2.100 | 1.100 | 1.000 | 8.000 | 117 |
-| Old River at Highway 4 | 339 | 7.000 | 1.600 | 5.500 | 5.600 | 104 | 90 |
-| Turner Cut near Holt | 316 | 4.500 | 0.300 | 4.300 | 4.300 | 11.9 | 172 |
+| Sacramento R at Rio Vista | 346 | 10.6 | 7.700 | 3.700 | 3.300 | 113 | 430 |
+| Sacramento R at Mallard Island | 346 | 13.1 | 10.9 | 4.700 | 3.500 | 18.7 | 437 |
+| Holland Cut near Bethel Island | 322 | 2.300 | 2.200 | 1.200 | 1.000 | 8.000 | 117 |
+| Old River at Highway 4 | 344 | 6.900 | 1.600 | 5.400 | 5.500 | 104 | 90 |
+| Turner Cut near Holt | 322 | 4.500 | 0.300 | 4.300 | 4.300 | 11.9 | 172 |
 
 **bay, `outflow_checks`**
 
 | name | all.days | all.model_mean | all.measured_mean | all.difference | dry.days | wet.days | wet.model_mean | wet.measured_mean |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DWR Net Delta Outflow Index | 14 | 256 | 429 | -173 | 1 | 11 | 286 | 507 |
+| DWR Net Delta Outflow Index | 14 | 260 | 429 | -169 | 1 | 11 | 286 | 507 |
 | USGS combined Delta outflow at Pittsburg | 9 | 274 | 410 | -136 | 1 | 8 | 282 | 422 |
+
+**bay, its correction toward stations, each station left out in turn** (measured less modelled; `left out`: the miss when the correction is made from the other stations alone, a held-out check)
+
+| Quantity | Station | Before correction | Left out | Check only |
+| --- | --- | --- | --- | --- |
+| salinity | SCQC1 | -8.220 | 3.060 | yes |
+| salinity | exploratorium-seabird | -1.580 | 0.180 | yes |
+| salinity | 11455780 | -15.6 | 1.320 |  |
+| salinity | 11455820 | -10.8 | 2.430 |  |
+| salinity | 375607122264701 | -3.350 | 1.630 |  |
+| salinity | 374938122251801 | -1.870 | 0.440 |  |
+| salinity | 374811122235001 | -1.780 | 0.520 |  |
+| salinity | 11162765 | 1.170 | 1.230 |  |
+| salinity | 373015122071000 | 3.380 | 7.140 |  |
+| salinity | MRZ | -16.3 | 2.050 |  |
+| salinity | PCT | -14.6 | 3.950 |  |
+| salinity | GZL | -14.0 | 1.990 |  |
+| salinity | MAL | -10.1 | 2.520 |  |
+| salinity | CLL | 2.410 | 11.6 |  |
+| salinity | ANH | -4.110 | 1.330 |  |
+| temperature | SCQC1 | -0.450 | 0.210 | yes |
+| temperature | 46237 | -0.260 | 0.230 | yes |
+| temperature | exploratorium-seabird | -0.270 | 0.160 | yes |
+| temperature | 9414750 | -0.160 | 0.110 | yes |
+| temperature | 9414863 | 0.300 | 0.540 | yes |
+| temperature | 9415144 | -0.520 | 0.030 | yes |
+| temperature | 11455780 | -0.400 | 0.090 |  |
+| temperature | 11455820 | -0.220 | 0.210 |  |
+| temperature | 375607122264701 | -0.240 | 0.070 |  |
+| temperature | 374938122251801 | -0.190 | 0.030 |  |
+| temperature | 374811122235001 | -0.150 | 0.050 |  |
+| temperature | 11162765 | -0.110 | 0.170 |  |
+| temperature | 373015122071000 | 0.230 | 0.480 |  |
+| temperature | MRZ | -0.500 | 0.150 |  |
+| temperature | PCT | -0.630 | 0.250 |  |
+| temperature | GZL | -0.370 | 0.220 |  |
+| temperature | MAL | -0.340 | 0.150 |  |
+| temperature | CLL | -0.440 | 0.080 |  |
+| temperature | ANH | -0.510 | 0.140 |  |
 
 **Map stations against the model that covers them** (measured less modelled)
 
@@ -246,76 +285,76 @@ The cycle of 2026-11-29T16:15Z, as it published its checks (differences as each 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Sacramento River at Keswick | 335 | 0.005 | 0.006 | – | – | – | – | – |
 | Sacramento River at Bend Bridge | 335 | -0.012 | 0.015 | – | – | – | – | – |
-| Sacramento River at Red Bluff Diversion Dam | 334 | -0.008 | 0.012 | – | – | – | – | – |
-| Sacramento River at Freeport | 1250 | 0.066 | 0.087 | – | – | – | – | – |
-| Sacramento River at Hood | 336 | 0.163 | 0.258 | 336 | 5.138 | 12.5 | – | – |
-| Sacramento River above Delta Cross Channel | 1336 | 0.066 | 0.184 | 1336 | 5.078 | 12.3 | – | – |
-| Delta Cross Channel | 1304 | 0.261 | 0.369 | 1304 | -9.267 | 25.8 | – | – |
-| Georgiana Slough at Sacramento River | – | – | – | 1340 | 6.777 | 13.5 | – | – |
-| Cache Slough at Liberty Island | 1337 | 0.728 | 0.781 | 1337 | 19.2 | 22.2 | – | – |
-| Sacramento River at Rio Vista Bridge | 1100 | 0.401 | 0.476 | 336 | -58.3 | 107 | – | – |
-| Emmaton | 335 | 0.235 | 0.377 | 1211 | -258 | 704 | – | – |
-| Collinsville | 334 | 0.016 | 0.265 | – | – | – | – | – |
-| Sacramento River at Mallard Island | 1094 | 0.008 | 0.111 | – | – | – | – | – |
-| Port Chicago | 336 | -0.014 | 0.102 | – | – | – | – | – |
-| Martinez | 335 | -0.012 | 0.191 | – | – | – | – | – |
-| Grizzly Bay | 1341 | 0.000 | 0.220 | – | – | – | – | – |
-| Hunter Cut at Montezuma Slough | 336 | 0.274 | 0.353 | 319 | 94.0 | 2177 | – | – |
-| Beldon Landing | 1158 | -0.081 | 0.242 | – | – | – | – | – |
-| Montezuma Slough at Roaring River | 336 | 0.735 | 0.766 | 330 | -538 | 1030 | – | – |
-| San Joaquin River at Antioch | 336 | 0.153 | 0.303 | 1096 | 79.5 | 616 | – | – |
-| False River near Oakley | 1233 | 0.677 | 0.704 | 1233 | -101 | 191 | – | – |
-| Dutch Slough at Jersey Island | 1337 | 0.948 | 0.986 | 1337 | -193 | 245 | – | – |
-| Holland Cut near Bethel Island | 1233 | 0.346 | 0.443 | 1233 | -126 | 141 | – | – |
-| San Joaquin River at Prisoners Point | 336 | 0.056 | 0.266 | 336 | -86.5 | 88.2 | – | – |
-| Old River at Bacon Island | 310 | 0.427 | 0.468 | 310 | -160 | 166 | – | – |
-| Middle River at Middle River | 310 | 0.278 | 0.343 | 311 | -95.5 | 97.5 | – | – |
-| Turner Cut near Holt | 1236 | 0.274 | 0.347 | 1236 | -34.9 | 37.7 | – | – |
+| Sacramento River at Red Bluff Diversion Dam | 334 | -0.008 | 0.011 | – | – | – | – | – |
+| Sacramento River at Freeport | 1250 | 0.067 | 0.088 | – | – | – | – | – |
+| Sacramento River at Hood | 336 | 0.166 | 0.260 | 336 | 5.147 | 12.5 | – | – |
+| Sacramento River above Delta Cross Channel | 1336 | 0.068 | 0.186 | 1336 | 5.110 | 12.3 | – | – |
+| Delta Cross Channel | 1300 | 0.263 | 0.371 | 1300 | -9.542 | 25.9 | – | – |
+| Georgiana Slough at Sacramento River | – | – | – | 1340 | 6.724 | 13.5 | – | – |
+| Cache Slough at Liberty Island | 1333 | 0.730 | 0.782 | 1333 | 19.3 | 22.3 | – | – |
+| Sacramento River at Rio Vista Bridge | 1094 | 0.404 | 0.477 | 336 | -57.5 | 105 | – | – |
+| Emmaton | 335 | 0.235 | 0.378 | 1211 | -258 | 703 | – | – |
+| Collinsville | 334 | 0.006 | 0.267 | – | – | – | – | – |
+| Sacramento River at Mallard Island | 1088 | 0.001 | 0.114 | – | – | – | – | – |
+| Port Chicago | 336 | -0.028 | 0.119 | – | – | – | – | – |
+| Martinez | 335 | -0.017 | 0.192 | – | – | – | – | – |
+| Grizzly Bay | 1341 | -0.007 | 0.222 | – | – | – | – | – |
+| Hunter Cut at Montezuma Slough | 336 | 0.276 | 0.356 | 319 | 135 | 2202 | – | – |
+| Beldon Landing | 1152 | -0.083 | 0.242 | – | – | – | – | – |
+| Montezuma Slough at Roaring River | 336 | 0.733 | 0.765 | 330 | -539 | 1030 | – | – |
+| San Joaquin River at Antioch | 336 | 0.155 | 0.305 | 1096 | 78.7 | 616 | – | – |
+| False River near Oakley | 1234 | 0.677 | 0.704 | 1234 | -98.7 | 188 | – | – |
+| Dutch Slough at Jersey Island | 1337 | 0.949 | 0.988 | 1337 | -191 | 244 | – | – |
+| Holland Cut near Bethel Island | 1233 | 0.347 | 0.445 | 1233 | -126 | 140 | – | – |
+| San Joaquin River at Prisoners Point | 336 | 0.057 | 0.268 | 336 | -86.2 | 87.9 | – | – |
+| Old River at Bacon Island | 310 | 0.427 | 0.468 | 310 | -160 | 165 | – | – |
+| Middle River at Middle River | 310 | 0.277 | 0.340 | 311 | -95.5 | 97.5 | – | – |
+| Turner Cut near Holt | 1236 | 0.273 | 0.345 | 1236 | -34.6 | 37.5 | – | – |
 | Old River at Highway 4 | 1225 | 0.469 | 0.513 | 289 | -170 | 173 | – | – |
-| Victoria Canal near Byron | 1235 | 0.294 | 0.370 | 1235 | -100 | 100 | – | – |
-| Grant Line Canal | 316 | 0.619 | 0.765 | 316 | -52.9 | 113 | – | – |
-| Old River near Tracy | – | – | – | 334 | -71.3 | 97.0 | – | – |
-| San Joaquin River at Mossdale Bridge | 336 | 0.516 | 0.581 | 336 | 10.9 | 64.0 | – | – |
-| Feather River near Gridley | 1289 | -0.000 | 0.000 | – | – | – | – | – |
-| China Camp (SF Bay estuarine reserve) | 1341 | -0.201 | 0.769 | – | – | – | 1341 | -3.024 |
-| First Mallard, Rush Ranch (SF Bay estuarine reserve) | 1327 | 0.104 | 0.538 | – | – | – | 1327 | 1.268 |
-| Second Mallard, Rush Ranch (SF Bay estuarine reserve) | 1341 | 0.098 | 0.536 | – | – | – | 1341 | 0.172 |
-| First Mallard Branch near Fairfield (USGS) | 1326 | 0.121 | 0.542 | 1326 | 2138 | 2741 | – | – |
-| Alameda (NOAA) | 3357 | 0.018 | 0.360 | – | – | – | – | – |
-| Richmond (NOAA) | 3353 | 0.527 | 0.610 | – | – | – | – | – |
-| Port Chicago (NOAA) | 3357 | -0.002 | 0.180 | – | – | – | – | – |
-| Exploratorium, Pier 15 (CeNCOOS) | 236 | -0.162 | 0.255 | – | – | – | 236 | 0.123 |
+| Victoria Canal near Byron | 1235 | 0.293 | 0.368 | 1235 | -100 | 100 | – | – |
+| Grant Line Canal | 316 | 0.619 | 0.765 | 316 | -53.2 | 113 | – | – |
+| Old River near Tracy | – | – | – | 334 | -71.7 | 97.3 | – | – |
+| San Joaquin River at Mossdale Bridge | 336 | 0.516 | 0.580 | 336 | 10.4 | 63.5 | – | – |
+| Feather River near Gridley | 1289 | 0.000 | 0.000 | – | – | – | – | – |
+| China Camp (SF Bay estuarine reserve) | 1341 | -0.201 | 0.769 | – | – | – | 1341 | -3.165 |
+| First Mallard, Rush Ranch (SF Bay estuarine reserve) | 1327 | 0.108 | 0.540 | – | – | – | 1327 | 1.278 |
+| Second Mallard, Rush Ranch (SF Bay estuarine reserve) | 1341 | 0.104 | 0.532 | – | – | – | 1341 | 0.188 |
+| First Mallard Branch near Fairfield (USGS) | 1326 | 0.126 | 0.543 | 1326 | 2155 | 2763 | – | – |
+| Alameda (NOAA) | 3358 | 0.023 | 0.360 | – | – | – | – | – |
+| Richmond (NOAA) | 3354 | 0.527 | 0.610 | – | – | – | – | – |
+| Port Chicago (NOAA) | 3358 | -0.012 | 0.187 | – | – | – | – | – |
+| Exploratorium, Pier 15 (CeNCOOS) | 234 | -0.154 | 0.253 | – | – | – | 234 | 0.061 |
 
 **Tidal levels** (each series' own mean taken off; `lag_min`, how late the model's tide runs, by cross-correlation; `range_ratio`, the model's tidal range over the station's)
 
 | Station | Reach | Steps | RMS (m) | Range ratio | Lag (min) |
 | --- | --- | --- | --- | --- | --- |
-| Sacramento River at Freeport | delta | 668 | 0.052 | 1.223 | -15 |
-| Sacramento River above Delta Cross Channel | delta | 669 | 0.101 | 1.321 | -30 |
-| Delta Cross Channel | delta | 668 | 0.282 | 2.166 | -105 |
-| Georgiana Slough at Sacramento River | delta | 668 | 0.103 | 1.316 | -30 |
-| Sacramento River at Rio Vista Bridge | delta | 671 | 0.042 | 1.076 | 0 |
-| Sacramento River at Mallard Island | bay | 168 | 0.085 | 0.947 | 0 |
+| Sacramento River at Freeport | delta | 668 | 0.056 | 1.261 | -15 |
+| Sacramento River above Delta Cross Channel | delta | 669 | 0.101 | 1.327 | -30 |
+| Delta Cross Channel | delta | 664 | 0.283 | 2.170 | -105 |
+| Georgiana Slough at Sacramento River | delta | 668 | 0.103 | 1.319 | -30 |
+| Sacramento River at Rio Vista Bridge | delta | 671 | 0.041 | 1.076 | 0 |
+| Sacramento River at Mallard Island | bay | 168 | 0.084 | 0.947 | 0 |
 | Martinez | bay | 168 | 0.070 | 1.011 | 0 |
-| Hunter Cut at Montezuma Slough | delta | 671 | 0.060 | 1.082 | 0 |
-| Beldon Landing | delta | 671 | 0.112 | 1.131 | -15 |
-| Montezuma Slough at Roaring River | delta | 671 | 0.521 | 0.126 | 180 |
+| Hunter Cut at Montezuma Slough | delta | 671 | 0.056 | 1.082 | 0 |
+| Beldon Landing | delta | 671 | 0.109 | 1.131 | -15 |
+| Montezuma Slough at Roaring River | delta | 671 | 0.515 | 0.126 | 180 |
 | San Joaquin River at Antioch | delta | 671 | 0.049 | 0.974 | 15 |
 | San Joaquin River at Jersey Point | delta | 668 | 0.042 | 1.032 | 0 |
-| False River near Oakley | delta | 668 | 0.038 | 1.057 | 0 |
-| Dutch Slough at Jersey Island | delta | 655 | 0.054 | 1.059 | -15 |
-| Holland Cut near Bethel Island | delta | 668 | 0.066 | 1.136 | -15 |
+| False River near Oakley | delta | 666 | 0.038 | 1.058 | 0 |
+| Dutch Slough at Jersey Island | delta | 655 | 0.053 | 1.059 | -15 |
+| Holland Cut near Bethel Island | delta | 668 | 0.065 | 1.136 | -15 |
 | Old River at Bacon Island | delta | 667 | 0.083 | 1.139 | -30 |
 | Middle River at Middle River | delta | 667 | 0.076 | 1.134 | -15 |
 | Turner Cut near Holt | delta | 668 | 0.071 | 1.108 | -15 |
-| Old River at Highway 4 | delta | 652 | 0.104 | 1.119 | -45 |
+| Old River at Highway 4 | delta | 652 | 0.105 | 1.119 | -45 |
 | Victoria Canal near Byron | delta | 668 | 0.095 | 1.070 | -30 |
-| Grant Line Canal | delta | 645 | 0.117 | 0.993 | -30 |
-| Old River near Tracy | delta | 667 | 0.162 | 1.062 | -75 |
-| San Joaquin River at Mossdale Bridge | delta | 671 | 0.098 | 1.118 | -60 |
-| San Joaquin River near Vernalis | delta | 660 | 0.183 | 6.442 | -180 |
+| Grant Line Canal | delta | 645 | 0.118 | 0.993 | -30 |
+| Old River near Tracy | delta | 667 | 0.163 | 1.062 | -75 |
+| San Joaquin River at Mossdale Bridge | delta | 671 | 0.098 | 1.125 | -60 |
+| San Joaquin River near Vernalis | delta | 660 | 0.183 | 6.814 | -180 |
 
-**The isohaline (X2)**, the stations' daily crossing against the model's: 13 days, bias 0.450 km (positive: the model's lies further up), RMSE 0.748 km.
+**The isohaline (X2)**, the stations' daily crossing against the model's: 13 days, bias 0.445 km (positive: the model's lies further up), RMSE 0.742 km.
 
 ### bd-experiments
 
