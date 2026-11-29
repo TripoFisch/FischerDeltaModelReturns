@@ -321,6 +321,165 @@ def test_the_corrections_move_every_layer_and_keep_the_depth_mean():
     assert np.allclose(h["salinity_layers"][:, far], layered[:, far] + 2.0, atol=1e-4)
 
 
+def test_an_island_stays_out_of_the_coarse_water():
+    fine = grid_mesh(30, 30)
+    # A hole in the water, 3 x 3 cells in the middle: an island in NOAA's mesh.
+    cx, cy = fine.x[fine.tri].mean(axis=1), fine.y[fine.tri].mean(axis=1)
+    island = (cx > 1300) & (cx < 1600) & (cy > 1300) & (cy < 1600)
+    fine = mesh.Fine(fine.x, fine.y, fine.lon, fine.lat, fine.tri[~island], fine.depth, fine.node_area)
+    c = mesh.coarsen(fine, np.ones(len(fine.tri), bool), k=4.0, min_m=300.0, max_m=1000.0)
+    inside = mesh.Locator(c.x, c.y, c.tri).find(np.array([1450.0]), np.array([1450.0]))
+    assert inside[0] < 0
+    # The island's shore keeps nodes all round it.
+    assert len(mesh.boundary_pieces(c.tri, c.x, c.y)) == 2
+
+
+def test_land_the_region_names_is_cut_out():
+    fine = grid_mesh(30, 30)
+    ring = [[fine.lon.min() + 0.013, fine.lat.min() + 0.013], [fine.lon.min() + 0.016, fine.lat.min() + 0.013],
+            [fine.lon.min() + 0.016, fine.lat.min() + 0.016], [fine.lon.min() + 0.013, fine.lat.min() + 0.016]]
+    land = mesh.on_land(fine, [ring])
+    assert 0 < land.sum() < 30
+    c = mesh.coarsen(fine, ~land, k=4.0, min_m=300.0, max_m=1000.0)
+    assert mesh.Locator(c.x, c.y, c.tri).find(np.array([1450.0]), np.array([1450.0]))[0] < 0
+
+
+def test_narrow_water_keeps_noaas_own_nodes():
+    # A wide basin with a channel two cells wide winding off it: coarse
+    # spacing far wider than the channel would break it off.
+    fine = grid_mesh(40, 40, 50.0)
+    cx, cy = fine.x[fine.tri].mean(axis=1), fine.y[fine.tri].mean(axis=1)
+    basin = cy < 800
+    channel = (np.abs(cx - (1000 + 300 * np.sin(cy / 300))) < 50) & (cy >= 800)
+    keep = basin | channel
+    c0 = mesh.coarsen(fine, keep, k=8.0, min_m=300.0, max_m=1000.0)
+    lost0 = sum(a for _, a in mesh.missed_pieces(fine, keep, c0.x, c0.y, c0.tri))
+    report: list = []
+    c = mesh.coarsen(fine, keep, k=8.0, min_m=300.0, max_m=1000.0, native_m2=10_000.0, report=report)
+    lost = sum(a for _, a in mesh.missed_pieces(fine, keep, c.x, c.y, c.tri))
+    assert lost0 > 50_000 and lost < 0.2 * lost0
+    assert report and c.lat.max() > fine.lat[fine.tri[channel]].max() - 0.002  # it reaches the channel's head
+    # Every node gets a current, those on NOAA's own nodes too.
+    assert not np.isnan(mesh.element_mean(c, np.ones(len(fine.tri)))).any()
+
+
+def wind_record(days: int = 365, memory_h: float = 12.0, seed: int = 5):
+    """Two-hourly synthetic record: a tide plus a current that follows the
+    wind's pseudo-stress remembered over memory_h, and the wind itself."""
+    from fdmr_plugins.fvcom import extend
+
+    rng = np.random.default_rng(seed)
+    t = np.arange(0, days * 86_400, 7200) + 1_760_000_000
+    # A wind that turns and changes over days: alongshore (north-south) mostly.
+    slow = np.cumsum(rng.normal(0, 0.6, len(t)))
+    slow -= np.convolve(slow, np.ones(60) / 60, mode="same")
+    wind_u, wind_v = 0.3 * slow, -4.0 + slow
+    s = extend.remembered(t, extend.pseudo_stress(wind_u, wind_v), memory_h)
+    h = (t - extend.EPOCH) / 3600
+    tide = 0.6 * np.cos(np.radians(extend.SPEEDS["M2"]) * h)
+    u = tide + 0.002 * s[:, 1] + rng.normal(0, 0.01, len(t))  # 0.2 m/s for a 10 m/s wind
+    return t, np.column_stack([wind_u, wind_v]), u, s
+
+
+def test_the_remembered_stress_follows_a_slab_with_friction():
+    from fdmr_plugins.fvcom import extend
+
+    t = np.arange(0, 200) * 3600.0
+    s = np.zeros((200, 2))
+    s[10:, 0] = 1.0  # the wind comes on at hour 10
+    r = extend.remembered(t, s, 12.0)
+    assert r[9, 0] == 0
+    # One memory after it starts, 1 - 1/e of the way; long after, all the way.
+    assert r[22, 0] == pytest.approx(1 - np.exp(-1), abs=0.03)
+    assert r[-1, 0] == pytest.approx(1.0, abs=1e-4)
+
+
+def test_the_fit_finds_the_winds_drift_and_the_held_out_weeks_show_it():
+    from fdmr_plugins.fvcom import extend
+
+    t, wind, u, s = wind_record()
+    stress = extend.pseudo_stress(wind[:, 0], wind[:, 1])
+    f = extend.fit(t, np.zeros(len(t)), {"u": u[:, None]}, wind=stress, memory_h=12.0)
+    assert f.has_wind and f.coef["u"][3, 0] / extend.S_SCALE == pytest.approx(0.002, rel=0.05)
+    assert f.skill["u"][0] > 0.98
+    check = extend.held_out(t, np.zeros(len(t)), {"u": u[:, None]}, stress, 12.0, test_days=28)
+    assert check["u"]["with_wind"] > check["u"]["without_wind"] + 0.05
+
+
+def test_a_fit_with_the_wind_saves_and_predicts_its_mean_without_one(tmp_path):
+    from fdmr_plugins.fvcom import extend
+
+    t, wind, u, s = wind_record(days=60)
+    f = extend.fit(t, np.zeros(len(t)), {"u": u[:, None]}, wind=extend.pseudo_stress(wind[:, 0], wind[:, 1]), memory_h=12.0)
+    f.save(tmp_path / "fit.npz")
+    g = extend.Fit.load(tmp_path / "fit.npz")
+    assert g.memory_h == 12.0 and np.allclose(g.wind_mean, f.wind_mean)
+    tt, qq = t[:5] + 1e6, np.zeros(5)
+    assert np.allclose(g.predict(tt, qq)["u"], f.predict(tt, qq, np.tile(f.wind_mean, (5, 1)))["u"])
+    assert np.allclose(g.predict(tt, qq, s[:5])["u"], f.predict(tt, qq, s[:5])["u"])
+
+
+def test_past_the_wind_forecast_the_regressor_relaxes_to_the_mean():
+    from fdmr_plugins.fvcom import extend
+    from fdmr_runner import bay
+
+    t, wind, u, s = wind_record(days=60)
+    f = extend.fit(t, np.zeros(len(t)), {"u": u[:, None]}, wind=extend.pseudo_stress(wind[:, 0], wind[:, 1]), memory_h=12.0)
+    held_t = np.arange(48) * 3600.0 + 1_800_000_000
+    ahead_t = held_t[-1] + np.arange(1, 300) * 3600.0
+    held = np.tile([0.0, -12.0], (48, 1))  # a strong northerly in NOAA's hours
+    ahead = np.full((len(ahead_t), 2), np.nan)
+    ahead[:24] = [0.0, -12.0]  # the forecast holds it a day more, then has nothing
+    r = bay.wind_series(f, held, ahead, held_t, ahead_t)
+    assert r[47 + 24, 1] < -100  # still the northerly's stress
+    assert r[-1] == pytest.approx(f.wind_mean, abs=1.0)  # long after: the mean
+
+
+def test_levels_are_compared_about_their_own_means():
+    from fdmr_runner.bay import compare_levels
+
+    h = np.arange(200)
+    tide = 0.8 * np.sin(2 * np.pi * h / 12.42)
+    r = compare_levels(tide + 0.9, 1.1 * tide + 2.4)  # another datum, a tide 10% larger
+    assert r["hours"] == 200 and r["correlation"] == pytest.approx(1.0, abs=1e-6)
+    assert r["measured_sd"] == pytest.approx(1.1 * r["model_sd"], rel=1e-3)
+    assert r["mean_difference"] == pytest.approx(-1.5, abs=0.01)
+    assert compare_levels(tide[:10], tide[:10]) == {"hours": 10}
+
+
+def test_the_radar_check_scores_each_region_apart():
+    from fdmr_adapters.hfradar import Currents
+    from fdmr_runner.bay import currents_check
+
+    fine = grid_mesh(30, 30)
+    c = mesh.coarsen(fine, np.ones(len(fine.tri), bool), k=2.0, min_m=150.0, max_m=1000.0)
+    t0 = 1_800_000_000
+    ts = t0 + 3600 * np.arange(48)
+    lat = np.array([c.lat.min() + 0.005, c.lat.max() - 0.005])
+    lon = np.array([c.lon.min() + 0.005, c.lon.max() - 0.005])
+    rng = np.random.default_rng(2)
+    u = rng.normal(0, 0.3, (48, 2, 2))
+    v = rng.normal(0, 0.3, (48, 2, 2))
+    hours = {}
+    for i, tt in enumerate(ts):
+        uu, vv = np.zeros(len(c.x)), np.zeros(len(c.x))
+        for iy in range(2):
+            for ix in range(2):
+                k = int(np.argmin(np.hypot(c.lon - lon[ix], c.lat - lat[iy])))
+                # The west cells' currents are the radar's; the east cells' turned a quarter turn.
+                uu[k], vv[k] = (u[i, iy, ix], v[i, iy, ix]) if ix == 0 else (-v[i, iy, ix], u[i, iy, ix])
+        hours[int(tt)] = {"u": uu, "v": vv}
+    radar = Currents(ts.astype(float), lat, lon, u, v)
+    mid = float(c.lon.mean())
+    cc = {"name": "test", "server": "s", "dataset": "d", "box": [0, 90, -180, 180], "near_m": 400.0,
+          "regions": [{"name": "west", "box": [-90, 90, -180, mid]}, {"name": "east", "box": [-90, 90, mid, 180]}]}
+    r = currents_check({}, c, hours, int(ts[-1]), radar=radar, cc=cc)
+    west, east = r["regions"]
+    assert r["name"] == "test" and west["cells"] == 2 and east["cells"] == 2
+    assert west["correlation"] == pytest.approx(1.0) and west["veering_deg"] == pytest.approx(0.0, abs=1e-6)
+    assert east["veering_deg"] == pytest.approx(90.0, abs=1e-6)
+
+
 def test_the_source_values_before_a_correction_go_in_the_quality_file(tmp_path):
     # NOAA's own salinity and temperature beside ours, for the ledger (#103).
     fdmr_py = pytest.importorskip("fdmr_py")

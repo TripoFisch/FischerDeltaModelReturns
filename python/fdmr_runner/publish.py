@@ -762,6 +762,20 @@ def publish(
     if not hindcast and charts.exists():
         shutil.copyfile(charts, cdir / "charts.json")
         index["charts"] = "charts.json"
+    # Water no reach carries, as grey dots (fdmr_runner.water_audit, issue #117).
+    uw = Path(region_dir) / "uncovered_water.json"
+    if not hindcast and uw.exists():
+        try:
+            from . import water_audit
+
+            a = json.loads(uw.read_text(encoding="utf-8"))
+            (cdir / "unmodelled_water.json").write_text(json.dumps(
+                {"points": water_audit.dots(a), "built": a.get("built"), "attribution": a.get("attribution")},
+                separators=(",", ":")), encoding="utf-8")
+            index["unmodelled_water"] = "unmodelled_water.json"
+        except Exception as e:  # the water is published whatever happens to the dots
+            print(f"unmodelled water FAILED {e}", flush=True)
+            problems.append({"step": "unmodelled water", "error": str(e)[:300]})
     # The last fetch's own account of what it could not get (fdmr_runner.fetch).
     # Both are kept beside the store; a store in memory has neither, nor a ledger.
     beside = store.folder

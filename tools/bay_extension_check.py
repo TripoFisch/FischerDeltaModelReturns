@@ -59,19 +59,19 @@ def main() -> None:
     arch, ta = [f for f, k in zip(arch, keep) if k], ta[keep]
     out, _ = bay.daily_outflow(store, cfg["extension"]["outflow"], int(ta.min()), int(th.max()))
     qa = bay.on_hours(out, ta)
-    y = bay.flow_stack(arch)
+    y, _ = bay.flow_stack(arch)
     full = extend.fit(ta, qa, y)
     tides = extend.fit(ta, np.zeros_like(qa), y)
     test = [(t, f) for t, f in zip(th, hours) if t > cut]
     tt = np.array([t for t, _ in test])
-    truth = bay.flow_stack([f for _, f in test])
+    truth, _ = bay.flow_stack([f for _, f in test])
     qt = bay.on_hours(out, tt)
     pf, pt = full.predict(tt, qt), tides.predict(tt, np.zeros_like(qt))
     # With the recent non-tidal offset carried on, as the published extension does:
     # the fit's mean miss over the archived hours of the 3 days before the cut.
     recent = [(a, f) for a, f in zip(ta, arch) if a > cut - bay.ANOMALY_H * 3600]
     tr = np.array([a for a, _ in recent])
-    off = extend.anomaly(full, tr, bay.on_hours(out, tr), bay.flow_stack([f for _, f in recent]))
+    off = extend.anomaly(full, tr, bay.on_hours(out, tr), bay.flow_stack([f for _, f in recent])[0])
     po = {k: pf[k] + off[k][None, :] for k in pf}
 
     def skill(p: np.ndarray, o: np.ndarray) -> np.ndarray:
