@@ -427,3 +427,23 @@ python -m fdmr_runner.shadow regions/sf-bay-delta RUNS_DIR PUBLISHED_DIR/latest 
 - **Neither closes #41.** Wind and weed move the net flows by up to 3.4 m³/s, against gaps of 6–47. All but one move away from what was measured. The exception is the weed's 0.2 at Dutch Slough.
 - **The local wind moves the most.** Stockton's wind moves Holland Cut by −1.1 and FRK's by −2.6. The weed, at DWR's densest over three-quarters of the tract, moves it by −1.3. Together, the two moves roughly add.
 - **#41 stays a known misfit.** The block now carries a measured wind and a mapped cover, for the salt and settling work to come.
+
+## 29 November 2026: the DSM2 driver (#126), our solver from DWR's inputs with no tidefile
+
+`fdmr_plugins.dsm2.driver` reads a DSM2 study as HYDRO reads it (DWR's input system: layers, `^` removals, child tables, identifier order) and builds our solver's network, forcing, start, gates and rules from it. `driver_126.py` checks it on a finished live run, on the runner.
+
+**The inputs, against HYDRO's own echo** (the live run 20261129T1222Z, its tidefile's input tables):
+- Every table the driver keeps (channels, 26,303 cross-section layers, reservoirs and their tables and connections, gates and devices, the 87 rules, their 33 series, 1,034 boundary and source flows, the start) matches, row for row and in HYDRO's order.
+- All 243,915 of HYDRO's virtual cross-section rows within 6&times;10<sup>-11</sup> ft (`sections.py`, HYDRO's assignment and interpolation ported step by step, single-precision constants included).
+- Network, gates, pools, the Martinez level (to 7&times;10<sup>-7</sup> m, the tidefile's float32), every external flow and the start identical to `network.read`'s, except the four island water-use flows DWR's rules set (nodes 151, 152), where the tidefile holds the rules' setting and the driver DWR's input.
+
+**Our solver from each, against HYDRO**: the run's first week (1 to 8 August 2026, 2,016 steps from HYDRO's cold start), DWR's gates operated by DWR's rules on our own water in both (run in the fdmr-dev toolchain with the week's DSS reads recorded, since dsstool is on the runner only):
+
+| Measure (1,102 channel ends) | From the tidefile, against HYDRO | From the driver, against HYDRO | Driver against tidefile run |
+|---|---|---|---|
+| Level RMS difference, median / 90th pct / largest | 0.8 / 1.7 / 74 mm | 0.8 / 1.7 / 75 mm | 0.1 / 0.1 / 28 mm |
+| Flow RMS difference over tidal spread, median / 90th pct / largest | 1.8% / 4.6% / 111% | 1.8% / 4.6% / 110% | 0.03% / 0.11% / 41% |
+
+The largest is channel 185 in every column, where DWR's island water-use rule flips every 5 to 15 minutes in HYDRO itself (#120). The driver's run and the tidefile's differ there because their rule-set flows start from different inputs (above).
+
+Net flow over the week (Godin-filtered mean), m³/s: identical between the two runs to 0.1 at all ten gauged channels; against HYDRO the same as the tidefile-driven run's (Middle R −93.3 against HYDRO's −90.6, Old R at Bacon Island −129.2 against −130.5, the standing Old/Middle River split of #120; the other eight within 0.5).
