@@ -695,6 +695,61 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
             "source": f"{cc['server']} {cc['dataset']}"}
 
 
+def compare_levels(model: np.ndarray, measured: np.ndarray) -> dict:
+    """Two hourly water-level series at the same hours, each about its own
+    mean (their datums differ: NOAA's mesh level is its model's own, a tide
+    station's is its MLLW): the hours, each one's standard deviation (the size
+    of the tide), their correlation, the RMS of the difference, and the
+    difference of their means (datum and bias together, for the record)."""
+    a, b = np.asarray(model, dtype=float), np.asarray(measured, dtype=float)
+    ok = np.isfinite(a) & np.isfinite(b)
+    a, b = a[ok], b[ok]
+    if len(a) < 24:
+        return {"hours": int(len(a))}
+    da, db = a - a.mean(), b - b.mean()
+    return {"hours": int(len(a)), "model_sd": round(float(da.std()), 3), "measured_sd": round(float(db.std()), 3),
+            "correlation": round(float(np.corrcoef(da, db)[0, 1]), 3), "rms_difference": round(float(np.sqrt(np.mean((da - db) ** 2))), 3),
+            "mean_difference": round(float(a.mean() - b.mean()), 3)}
+
+
+def level_checks(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], now: int, store_path: str) -> list[dict]:
+    """The mesh's water level against each tide station in bay.toml
+    [[level_checks]] (issue #106: the tide at the open coast), at the node
+    nearest it, every past hour both have (compare_levels). A station more
+    than `near_m` from every node is reported as such."""
+    from fdmr_store import Store
+
+    past = sorted(tt for tt in hours if tt <= now)
+    out = []
+    if not past:
+        return out
+    store = Store(store_path)
+    for c in cfg.get("level_checks", []):
+        d = np.hypot((coarse.lon - c["lon"]) * np.cos(np.radians(c["lat"])), coarse.lat - c["lat"]) * fdmr_geo.M_PER_DEG
+        k = int(np.argmin(d))
+        r = {"name": c["name"], "site": c["site"], "node_m": round(float(d[k]))}
+        if d[k] > c.get("near_m", 1500.0):
+            out.append({**r, "note": "no mesh node near the station"})
+            continue
+        meas = {v.t: v.value for v in store.values(c["source"], c["site"], c.get("parameter", "water_level"), past[0], past[-1] + 1, present=True)}
+        ts = [tt for tt in past if tt in meas]
+        model = []
+        for tt in ts:
+            h = hours[tt]
+            if isinstance(h, dict):
+                model.append(float(h["level"][k]))
+            else:
+                with np.load(h) as z:
+                    model.append(float(z["level"][k]))
+        r.update(compare_levels(np.array(model), np.array([meas[tt] for tt in ts])))
+        out.append(r)
+        if "correlation" in r:
+            print(f"level check, {c['name']}: {r['hours']} hours, correlation {r['correlation']}, tide {r['model_sd']} m against "
+                  f"{r['measured_sd']} m measured, RMS difference {r['rms_difference']} m", flush=True)
+    store.close()
+    return out
+
+
 def correct_quality(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], store_path: str) -> tuple[dict[int, dict], dict]:
     """The Bay's salinity and temperature corrected by the stations' measured
     misfit (bay.toml [quality]): each day, at each station, the measured daily
@@ -921,6 +976,12 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # the mesh keeps its own values at the join
             print(f"quality seam FAILED {e}", flush=True)
             problems.append({"step": "quality seam", "error": str(e)[:300]})
+    if hours and args.store and cfg.get("level_checks"):
+        try:
+            extras["level_checks"] = level_checks(cfg, coarse, hours, now, args.store)
+        except Exception as e:  # a check; the levels are published whatever it says
+            print(f"level checks FAILED {e}", flush=True)
+            problems.append({"step": "level checks", "error": str(e)[:300]})
     if hours and cfg.get("currents_check"):
         try:
             extras["currents_check"] = currents_check(cfg, coarse, hours, now, cache=work / "hfradar.npz")

@@ -204,6 +204,20 @@ file = "standard"
 temperature = ["water_temperature"]
 check_only = true
 
+# The San Francisco buoy (NDBC 46026), 18 nmi west of the Gate, inside the
+# mesh since it was carried out to NOAA's own ocean edge (issue #106): sea-
+# surface temperature from its standard file, a check on the offshore water.
+# Position: NDBC's station page (as overlays.toml).
+[[quality.stations]]
+source = "ndbc"
+site = "46026"
+name = "San Francisco buoy, 18 nmi west (NDBC 46026)"
+lon = -122.838
+lat = 37.75
+file = "standard"
+temperature = ["water_temperature"]
+check_only = true
+
 [[quality.stations]]
 source = "erddap:erddap.cencoos.org"
 server = "https://erddap.cencoos.org/erddap"
@@ -399,6 +413,25 @@ source = "usgs"
 site = "380245121532301"
 parameter = "discharge_tidally_filtered"
 duration = "D"
+
+# The mesh's water level checked against NOAA's tide stations (issue #106):
+# Point Reyes, on the open coast inside NOAA's ocean part, and the Golden Gate
+# beside it for comparison. Each hourly series is taken about its own mean, as
+# the datums differ (the station's MLLW, the model's own); both are fetched
+# for the map (overlays.toml). Positions: CO-OPS's station metadata.
+[[level_checks]]
+name = "Point Reyes (NOAA 9415020)"
+source = "noaa-tides"
+site = "9415020"
+lon = -122.97361
+lat = 37.994167
+
+[[level_checks]]
+name = "San Francisco, Golden Gate (NOAA 9414290)"
+source = "noaa-tides"
+site = "9414290"
+lon = -122.46589
+lat = 37.806305
 
 # The mesh's currents checked against measured surface currents (issue #8):
 # the US IOOS high-frequency radar network's 500 m West Coast product, hourly,

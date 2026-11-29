@@ -433,3 +433,15 @@ def test_past_the_wind_forecast_the_regressor_relaxes_to_the_mean():
     r = bay.wind_series(f, held, ahead, held_t, ahead_t)
     assert r[47 + 24, 1] < -100  # still the northerly's stress
     assert r[-1] == pytest.approx(f.wind_mean, abs=1.0)  # long after: the mean
+
+
+def test_levels_are_compared_about_their_own_means():
+    from fdmr_runner.bay import compare_levels
+
+    h = np.arange(200)
+    tide = 0.8 * np.sin(2 * np.pi * h / 12.42)
+    r = compare_levels(tide + 0.9, 1.1 * tide + 2.4)  # another datum, a tide 10% larger
+    assert r["hours"] == 200 and r["correlation"] == pytest.approx(1.0, abs=1e-6)
+    assert r["measured_sd"] == pytest.approx(1.1 * r["model_sd"], rel=1e-3)
+    assert r["mean_difference"] == pytest.approx(-1.5, abs=0.01)
+    assert compare_levels(tide[:10], tide[:10]) == {"hours": 10}
