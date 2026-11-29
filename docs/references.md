@@ -1388,6 +1388,7 @@ Checked: PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conc
 Used in:
 
 - `python/fdmr_plugins/dsm2/network.py:287`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
+- `tools/validation/solver/README.md:104`: Why.** Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) found two things about DSM2's grid:
 - `tools/validation/solver/resolution_41.py:4`: Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) find DSM2's points
 
 ## swrcb_d1641
@@ -1463,6 +1464,18 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/bay.toml:328`: ref:terrill2006). It covers the
+
+## tom2023csdp
+
+Tom, B., He, M., and Sandhu, P. (2023). An Open-Source Cross-Section Tool for Hydrodynamic Model Geometric Input Development. Hydrology 10(11), 212 (MDPI). https://doi.org/10.3390/hydrology10110212
+
+*CSDP; DSM2 v8.3 re-creates cross-sections from the 2 m DEM, single-beam surveys and the 10 m DEM where newer data exist, v8.2's geometry elsewhere. Calibration 1 Oct 2010 to 1 Oct 2012; Table 1 gives R2, PBIAS, RSR and KGE for flow at North, Central and South Delta stations (Old River at Bacon Island among them), not at the gauges round Franks Tract (#41).*
+
+Checked: Read on mdpi.com, 29 Nov 2026: sections 2, 4 and Table 1
+
+Used in:
+
+- `tools/validation/solver/README.md:133`: The geometry.** DWR's input set already carries DSM2 v8.3's rebuilt cross-sections: the channel table's DX column, made with CSDP from the 2 m DEM and post-2009 surveys (Tom et al. 2023, ref:tom2023cs
 
 ## usace_fcr
 

@@ -98,3 +98,36 @@ The middle 2D run laid its bed out from DWR's area table, deepest farthest from 
 **Caveats.**
 - **The openings' widths** use the mean depth from DWR's table (3.3 m). The survey's mean depth is about 2 m, which would make the openings 1.6 times wider.
 - **The advection** is first-order upwind, which damps a jet. At 50 m cells (13.0 km² of water; the survey's 50 m bins fall unevenly on the finer grid, so 1,548 cells take their nearest sounded neighbour's bed), the flows are much the same: Old River at the San Joaquin −62.7, Old River at Quimby Island −32.4, Holland Cut −14.4, Fisherman's Cut −10.1, Dutch Slough 1.7. Resolution is not hiding the circulation.
+
+## 29 November 2026: #41, a finer grid in space and time (`resolution_41.py`)
+
+**Why.** Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) found two things about DSM2's grid:
+- **The problem.** Its points are too far apart for the waves made between junctions. So it needs a time weighting of 0.6 to stay steady, and it resolves weakly nonlinear effects poorly. Tidal residual flows are one such effect.
+- **Their suggestion.** About 200 m and 20 s.
+
+Our solver runs on HYDRO's own points, step and weighting: 2,753 points about 750 m apart, 300 s, θ = 0.6. It misses the circulation round Franks Tract just as HYDRO does.
+
+**What was run.** `network.refine` is model-wide:
+- every channel gets points at most a set distance apart, each a section mixed from HYDRO's two nearest;
+- each step is cut into substeps, with the forcing drawn linearly between records;
+- θ is set.
+
+The window is the 2021 barrier run, 1–30 July 2021, from HYDRO's state and forcing. Net flow, m³/s, over the 26 days with measurements:
+
+| Station | Measured | HYDRO | Ours | θ 0.55 | 60 s, θ 0.55 | 200 m, 60 s, θ 0.55 |
+|---|---|---|---|---|---|---|
+| Holland Cut | +13.0 | −8.9 | −8.4 | −8.4 | −8.4 | −8.4 |
+| Old River at the San Joaquin | −14.7 | −57.8 | −56.2 | −56.3 | −56.3 | −56.7 |
+| Old River at Quimby Island | −3.4 | −29.5 | −28.3 | −28.3 | −28.3 | −28.7 |
+| Fisherman's Cut | −16.4 | −12.0 | −12.0 | −12.1 | −12.1 | −12.1 |
+| Dutch Slough | −3.9 | +1.5 | +1.6 | +1.6 | +1.6 | +1.7 |
+
+The finest setting, 200 m, 20 s and θ 0.52 (7,326 points), stopped converging at step 187, which stays on #120's list.
+
+**What it shows.** Time weighting, time step and spacing move these net flows by under 1 m³/s. The misfit is not in DSM2's numerics. Ruled out so far:
+- the openings' in/out ratio (#115);
+- the circulation inside the tract (#121);
+- the basins' volume (#123);
+- resolution (here).
+
+**The geometry.** DWR's input set already carries DSM2 v8.3's rebuilt cross-sections: the channel table's DX column, made with CSDP from the 2 m DEM and post-2009 surveys (Tom et al. 2023, ref:tom2023csdp). Tom et al. report net-flow skill at Old River at Bacon Island, but not at the gauges round Franks Tract.
