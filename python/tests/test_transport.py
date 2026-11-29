@@ -136,3 +136,49 @@ def test_a_land_unit_returns_the_salt_it_took_a_window_later():
     for _ in range(3):
         c = law.conc(np.array([1.0]), np.array([2.0]), np.array([10.0]), np.array([1.0]))
     assert c[0] == pytest.approx(20.0)
+
+
+def test_a_soil_store_returns_what_it_takes_over_its_own_time():
+    from fdmr_plugins.transport.land import SoilStore
+
+    dt, w = 3600.0, 1e6  # a 1 hm3 root zone
+    law = SoilStore(np.array([w]), dt)
+    # It takes 2 m3/s at 10 and drains 1 m3/s (the rest evaporates): the drain tends to 20,
+    # approached over the store's time w / 1 m3/s, from the given 1.
+    tau = w / 1.0
+    c = [law.conc(np.array([1.0]), np.array([2.0]), np.array([10.0]), np.array([1.0]))[0] for _ in range(int(tau // dt))]
+    assert c[0] == 1.0
+    assert c[-1] == pytest.approx(20.0 - 19.0 * np.exp(-1.0), rel=0.01)  # one store's time: 1 - 1/e of the way
+    for _ in range(int(10 * tau // dt)):
+        c = law.conc(np.array([1.0]), np.array([2.0]), np.array([10.0]), np.array([1.0]))[0]
+    assert c == pytest.approx(20.0, rel=1e-3)
+    # The salt is kept: what it took, less what it returned, is what it holds less what it started with.
+    assert law.taken[0] - law.returned[0] == pytest.approx(law.s[0] - w * 1.0, rel=1e-9)
+
+
+def test_a_soil_store_holds_a_dry_seasons_salt_for_the_wet_season():
+    from fdmr_plugins.transport.land import SoilStore
+
+    dt, w = 86_400.0, 2e6  # winter drains it in 23 days, summer in 230
+    law = SoilStore(np.array([w]), dt)
+    # Summer: takes 1 m3/s at 5, drains 0.1. Winter: takes nothing, drains 1 (rain leaching the root zone).
+    summer = [law.conc(np.array([1.0]), np.array([1.0]), np.array([5.0]), np.array([0.1]))[0] for _ in range(150)]
+    winter = [law.conc(np.array([1.0]), np.array([0.0]), np.array([5.0]), np.array([1.0]))[0] for _ in range(150)]
+    assert summer[-1] > 5.0 * 3  # salt builds up while the land evaporates its water
+    assert winter[0] == pytest.approx(summer[-1], rel=0.01) and winter[-1] < winter[0] / 10  # and leaches out after
+    assert law.s[0] >= 0.0
+
+
+def test_the_regions_land_units_have_a_store_each():
+    from pathlib import Path
+
+    from fdmr_plugins.transport.land import load_types, load_units
+
+    region = Path(__file__).resolve().parents[2] / "regions" / "sf-bay-delta"
+    types = load_types(region)
+    assert types["farmed-island"]["lowland"] == pytest.approx(0.22 * 1.219)
+    stores = load_units(region)
+    assert len(stores) > 250 and all(v > 0 for v in stores.values())
+    # DeltaCD's 680,266 acres of Delta subareas and 114,242 of Suisun Marsh, a quarter-metre store or so each.
+    total = sum(stores.values())
+    assert 0.2 * 794_508 * 4046.86 < total < 0.4 * 794_508 * 4046.86

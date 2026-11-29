@@ -1,0 +1,71 @@
+# What the Bay draws in from the sea and what leaves for good (issue #110):
+# parcel runs on the Bay mesh's published fields after each night's cycle
+# (fdmr_runner.exchange; runner/schedule/cycle.sh nightly). Data only.
+
+reach = "bay"
+
+# The open sea, for these runs: the edge sets of the Bay mesh past which water
+# has left for the ocean. NOAA's own open boundary, while the mesh has it, and
+# the line 7.5 km inside it where the coastal reach takes over (coast.toml
+# [join], #113): the Bay mesh is published only to that line. These runs are
+# on the Bay alone, so water that crosses the line cannot come back in them,
+# though in the region it carries on in the coast's water and may: the return
+# fraction is a lower bound for that reason too.
+sea = ["open", "coast"]
+
+# The mouth: a line across the Golden Gate under the bridge, from Fort Point
+# to Lime Point, run a little onto the land at both ends so that it crosses
+# all the water (positions from the map, FDMR's), and a point in the Bay
+# (off Alcatraz) to say which side is the Bay's.
+[mouth]
+name = "the Golden Gate"
+line = [[-122.4768, 37.8085], [-122.4790, 37.8290]]
+inside = [-122.42, 37.83]
+
+# Return fraction: each ebb's water seeded on the line, 1,000 parcels an ebb,
+# followed through the next three floods (FDMR's: 1,000 parcels give a
+# fraction to within about 1.5% at one standard error).
+[return]
+parcels_per_ebb = 1000
+floods = 3
+
+# The flood's catchment: each flood of the last 7 days, 500 parcels, traced
+# back 6, 12 and 24 hours (issue #110's lags).
+[catchment]
+days = 7
+parcels_per_flood = 500
+lags_h = [6, 12, 24]
+
+# Water age: 500 parcels by volume in each bay, traced back over the record.
+[age]
+parcels_per_bay = 500
+
+# Each tide's drivers beside its return fraction: the Delta's outflow (CDEC's
+# daily net Delta outflow index, as bay.toml [extension]) and the alongshore
+# wind at the San Francisco buoy (NDBC 46026, fetched for the map), its
+# component toward 330 degrees true, the coast's direction from Pescadero to
+# Point Reyes measured on the map (FDMR's).
+[drivers]
+outflow = { source = "cdec", site = "DTO", parameter = "net_outflow" }
+wind = { source = "ndbc", site = "46026", alongshore_deg = 330.0 }
+
+# The bays, as boxes (lon, lat corners) on the Bay's side of the mouth; their
+# edges in round numbers at the bridges that part them, FDMR's: the Bay Bridge
+# (about 37.80 N) between Central and South Bay, the Richmond-San Rafael
+# Bridge (37.93 N) between Central and San Pablo Bay, the Carquinez Bridge
+# (-122.225) between San Pablo Bay and Carquinez Strait and Suisun Bay.
+[[bays]]
+name = "Central Bay"
+polygon = [[-122.56, 37.80], [-122.28, 37.80], [-122.28, 37.93], [-122.56, 37.93]]
+
+[[bays]]
+name = "South Bay"
+polygon = [[-122.45, 37.40], [-121.90, 37.40], [-121.90, 37.80], [-122.45, 37.80]]
+
+[[bays]]
+name = "San Pablo Bay"
+polygon = [[-122.56, 37.93], [-122.225, 37.93], [-122.225, 38.25], [-122.56, 38.25]]
+
+[[bays]]
+name = "Suisun Bay and Carquinez Strait"
+polygon = [[-122.225, 37.98], [-121.78, 37.98], [-121.78, 38.25], [-122.225, 38.25]]

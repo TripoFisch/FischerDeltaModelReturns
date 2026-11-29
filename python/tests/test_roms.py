@@ -221,3 +221,28 @@ def test_the_outer_mesh_carries_the_inner_meshs_flow_across_the_join():
     target = np.c_[np.linspace(1000, -500, 6), np.full(6, 300.0)]  # the inner mesh's flow out into this one, by part
     mc = match_crossings(m, join, sea, cxy, data, ts, ts, target)
     assert np.allclose(mc["after"], target, atol=1e-6)
+
+
+def test_the_current_near_the_surface_and_the_bed_is_kept_for_what_floats():
+    # Levels of 1 m in 10 m of water, the current k m/s in level k (bed first, as ROMS stores them).
+    for h, surface in ((10.0, 8.5), (50.0, 9.0)):  # the top 2 m; the top level alone where it is thicker (5 m)
+        g = box_grid(h=h)
+        ne, nx = g.shape
+        lev = np.arange(10, dtype=float)[:, None, None]
+        raw = {"zeta": np.zeros((1, ne, nx)), "u": (lev + np.zeros((10, ne, nx + 1)))[None], "v": np.zeros((1, 10, ne + 1, nx))}
+        b = fields.box(g, raw, surface_m=2.0)
+        assert np.allclose(b["u"], 4.5)  # the depth mean is as before
+        assert b["u_views"].shape == (2, ne, nx)
+        assert np.allclose(b["u_views"][0], surface) and np.allclose(b["u_views"][1], 0.0)
+        assert "u_views" not in fields.box(g, raw)  # no views unless asked for
+
+
+def test_views_kept_from_only_the_newer_outputs_are_filled_over_them():
+    t = DAY + np.arange(0, 2 * 86_400 + 1, 3 * 3600)
+    at = {int(x): {"u": np.array([1.0], dtype=np.float32), "v": np.zeros(1, np.float32), "level": np.zeros(1, np.float32)} for x in t}
+    for x in t[6:]:  # the outputs fetched since the views were asked for
+        at[int(x)].update(u_views=np.array([[2.0], [0.5]], dtype=np.float32), v_views=np.zeros((2, 1), np.float32))
+    out = fields.between(t, at, np.arange(t[0], t[-1] + 1, 3600))
+    assert all("u_views" not in out[int(h)] for h in range(int(t[0]), int(t[6]), 3600))
+    assert all(np.allclose(out[int(h)]["u_views"][:, 0], [2.0, 0.5]) for h in range(int(t[6]), int(t[-1]) + 1, 3600))
+    assert all(np.allclose(out[int(h)]["u"], 1.0) for h in out)

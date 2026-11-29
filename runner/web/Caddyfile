@@ -5,6 +5,10 @@
 #   /            the app (ui/dist, copied to /srv/fdmr-data/app/current by deploy_app.sh)
 #   /data/       the published cycles (/srv/fdmr-data/publish), replaced every hour
 #   /basemap/    the self-hosted basemap (PMTiles, read in pieces by byte range)
+#   /runner/     what-ifs run on request (#130): the owner's what-if
+#                specifications, to fdmr_runner.whatif on 127.0.0.1:8092
+#                (runner/schedule/fdmr-whatif.service); a what-if's result is
+#                published under /data/<region>/whatif/<id>/
 #
 # The web edge strips its /sturgeon/bay-delta prefix, and the app asks for
 # everything by relative path, so the same files work there and here.
@@ -21,6 +25,17 @@
 		# Same names, new contents every hour: always ask whether a file changed.
 		header Cache-Control "no-cache"
 		file_server
+	}
+
+	# The editor's "Send to runner": only the owner's key is taken (the
+	# service checks it); a specification is small, so anything larger than
+	# 1 MB is refused here, before it reaches the service.
+	handle_path /runner/* {
+		request_body {
+			max_size 1MB
+		}
+		header Cache-Control "no-store"
+		reverse_proxy 127.0.0.1:8092
 	}
 
 	handle_path /basemap/* {

@@ -35,12 +35,21 @@ export type Request = { seq?: number } & (
        * one substance at a time. */
       substance?: string;
       amount?: number;
+      /** In a mesh reach, the currents it moves in (#111): 0 as its substance
+       * takes (what floats at the surface), 1 the depth mean (dissolves), 2
+       * the surface (floats), 3 near the bed (sinks). */
+      view?: number;
       /** Cleanup of an oil (#32): a containment boom where it is released, and
        * skimmers of a rated throughput, m³/h, at work after a delay, hours. */
       boom?: boolean;
       /** `delay_h` null: the region's wait, else the library's. */
       skim?: { rated_m3_h: number; delay_h: number | null };
     }
+  /** The currents the flow particles move in, in a mesh reach that publishes
+   * views (#111): 1 the depth mean, 2 the surface, 3 near the bed. */
+  | { type: "view"; view: number }
+  /** The release on a mesh run again from each quarter of a tide (#114), `hours` each: which tide is worst. */
+  | { type: "phases"; hours: number }
   /** Show this part of the substance released (its `parts`, by `engine` number). */
   | { type: "part"; part: number }
   | { type: "clear" }
@@ -146,6 +155,12 @@ export interface MassBalance {
   buried: number;
   /** Skimmed off the surface. */
   recovered: number;
+  /** Inside a mesh's mouth (#114): its name, what is in the water there now, and what has come in. */
+  mouth: string | null;
+  inside: number;
+  entered: number;
+  /** Where the first oil reached each named beach (#114): when, and how much has stranded within reach of it. */
+  arrivals: { beach: string; t: number; kg: number }[];
 }
 
 /** The kind of place each network reach's channels and pools are, the burial of what settles in its pools,
@@ -262,12 +277,16 @@ export interface SubstanceLibrary {
 export interface SubstanceDef {
   id: string;
   name: string;
-  kind: "oil" | "sewage" | "nutrient" | "metal" | "pesticide";
+  kind: "oil" | "sewage" | "nutrient" | "metal" | "pesticide" | "debris";
   note: string;
   /** What the visitor gives: a volume, m³ (of the oil, or of the effluent). */
   amount: { unit: string; default: number };
   density_kg_m3?: number;
   floats: boolean;
+  /** What floats moves with this share of the wind besides the current, each parcel its own in the range (#114). */
+  windage?: [number, number];
+  /** The windage is a leeway: the waves' drift is in it (#114). */
+  leeway?: boolean;
   evaporation?: { law: "logarithmic" | "square-root"; a: number; b: number; most: number };
   /** The share evaporated at which it starts forming an emulsion, and the most water that emulsion holds. */
   emulsion?: { onset: number; y_max: number };
@@ -316,6 +335,8 @@ export interface Ready {
   /** The depth layers a mesh publishes its temperature and salinity in, surface
    * first, by the names its region gives them; empty where none does. */
   depthLayers: string[];
+  /** Whether a mesh reach publishes its currents in views over the depth (#111). */
+  views: boolean;
   /** The substance library (substances.json, #32), or null where it did not load. */
   library: SubstanceLibrary | null;
   /** Whether any reach here has typed banks (where a floating substance can strand). */
@@ -327,4 +348,12 @@ export interface Failed {
   message: string;
 }
 
-export type Reply = Ready | Frame | Failed;
+/** The release run again from each quarter of a tide (#114): what became of it after `hours`. */
+export interface Phases {
+  type: "phases";
+  hours: number;
+  rows: { start: number; afloat: number; toAir: number; ashore: number; inside: number; entered: number; toOcean: number;
+    first: { beach: string; t: number } | null }[];
+}
+
+export type Reply = Ready | Frame | Failed | Phases;

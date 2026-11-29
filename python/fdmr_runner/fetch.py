@@ -600,6 +600,14 @@ def plan_bay(r: Run) -> None:
                     continue
                 f0 = window(cov, back)
                 r.attempt(f"{st['site']} {p}", lambda s=st["site"], b=base, sn=sensor or None, f0=f0: r.usgs.fetch_values(s, b, f"{iso(f0)}/{iso(r.now)}", sensor=sn))
+    wv = (b.get("waves") or {}).get("forecast")
+    if wv:  # the waves' forecast for what floats (#114)
+        from fdmr_adapters.ww3 import Ww3Adapter
+
+        r.attempt(f"ww3 {wv['lat']},{wv['lon']}", lambda w=wv: Ww3Adapter(r.store).fetch(w["server"], w["dataset"], w["lat"], w["lon"], int(r.now - DAY)))
+    wb = (b.get("waves") or {}).get("buoy")
+    if wb and wb["source"] == NDBC and not any(st.get("site") == wb["site"] for st in (b.get("quality") or {}).get("stations", [])):
+        r.attempt(f"ndbc {wb['site']} (waves)", lambda s=wb["site"]: NdbcAdapter(r.store).fetch_met(s))
     wind = (ext or {}).get("wind", {}).get("forecast")
     if wind:  # the extension's wind past NOAA's forecast (fdmr_plugins.fvcom.extend)
         r.attempt(f"nws forecast {wind['office']}/{wind['x']},{wind['y']} (the Bay's wind)",

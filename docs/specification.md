@@ -80,14 +80,14 @@ The user presses "Add pollutant" and clicks or taps the water. The point snaps t
 
 | Question | Choices | Default |
 | --- | --- | --- |
-| How is it released? | All at once; continuously for a set duration; or as an ongoing outfall (not built in 1.0: #130) | All at once |
+| How is it released? | All at once; continuously for a set duration; or as an ongoing outfall (#130) | All at once |
 | How much? | All at once: a mass, or a volume with a concentration. Continuous or outfall: a flow rate with a concentration, such as millions of gallons a day at milligrams per litre | None; required |
 | When? | Now, a chosen time in the forecast, or a chosen time in the last 14 days | Now |
 | Does it break down? | No, or a half-life | No |
 
 Version 1 treats the pollutant as dissolved: it moves with the water and does not float or sink. In the Delta it may instead stick to the mud, by its partition coefficient (section 3.12). It can break down at a steady rate, given as a half-life, which covers, for example, the die-off of bacteria from sewage. Up to five releases and outfalls can be on the map at once. The contaminant layer shows them combined, or one at a time if the user picks one.
 
-**Outfalls (not built in 1.0: #130).** An outfall is a new continuous discharge, such as a new or enlarged sewage treatment plant outfall. It runs from its start time to the end of the timeline. Started at the beginning of the past window, it shows the steady plume the outfall settles into, and how each tide works it back and forth. The outfall's own flow is not added to the channel's flow; where it is more than a few percent of the channel's flow, the app says so.
+**Outfalls (#130).** An outfall is a new continuous discharge, such as a new or enlarged sewage treatment plant outfall. It runs from its start time to the end of the timeline. Started at the beginning of the past window, it shows the steady plume the outfall settles into, and how each tide works it back and forth. Its amount is given per hour. The outfall's own flow is not added to the channel's flow. Not built yet: the app does not yet say so where the outfall's flow is more than a few percent of the channel's.
 
 A release in the past answers "if something went in three days ago, where is it now, and where is it going?" It plays forward from the past release time through now and on into the forecast.
 
@@ -132,6 +132,12 @@ When the water is coloured by something other than contaminant, any active plume
 
 With temperature or salinity chosen, an "In the Bay, at" control picks the Bay's whole depth (its mean, the default) or its top, middle or bottom third (issue #122). Outside the Bay the map shows the whole depth.
 
+A spill at sea (issue #114): placing a release offers, beside a click on the water, the region's places at sea (a wreck, the bar's channel, where the lanes meet). What floats there rides the surface current, plus its windage of the wind (1-4%, as NOAA's GNOME) and the waves' Stokes drift on the open coast; it evaporates as its oil does, and strands where it meets a shore NOAA's Environmental Sensitivity Index types, refloating at that shore type's rate; the mass balance shows what is ashore by shore type. How it is carried is checked against OpenDrift's OceanDrift on cases with exact answers (a current with wind, an eddy, Stokes drift alone), with OpenDrift run as its own program: the two end within 10 m of each other after 12 hours, on the check page (`tools/validation/spill_crosscheck`).
+
+"Where the flood comes from" shows where the water each flood carries in through the Golden Gate was 6, 12 or 24 hours before (issue #110): parcel runs on the Bay's published fields, traced back in time each night (`fdmr_runner.exchange`), with how much of it was out past the model's open sea. The same runs give each ebb's return fraction (the share of its water back inside after one, two and three floods), each bay's water age, and the ocean's share of each bay from its salinity beside the parcels' share, on the check page.
+
+A "Currents in the Bay, at" control moves the flow particles on the Bay's surface currents (the top 2 m), its depth mean (the default) or its currents near the bed (issue #111). A release in the Bay floats, dissolves or sinks: a floating one rides the surface currents, a sinking one the near-bed currents, a dissolved one the depth mean; by default it does what its substance does. These views exist for NOAA's own forecast hours; past them every parcel moves on the depth mean. On a phone the Bay's currents are its depth mean only, and the control says so.
+
 **Show the flow as** (one at a time)
 
 | Choice | What it shows |
@@ -152,15 +158,19 @@ With temperature or salinity chosen, an "In the Bay, at" control picks the Bay's
 - Map style: dark, or light (issue #107), the visitor's choice, kept between visits. Aerial imagery is not built.
 
 Two pages per region, beside its map and linked from the map's header (issue #131; decided by the owner 29 Nov 2026). Each loads only its own region's files.
-- **How the forecasts did** (`/sturgeon/<region>/validation/`). Each night's scores of every day's forecast of every later day, at every check point (`validation/forecasts.json`), are drawn as a matrix of the day made against the day forecast. Each square is coloured by skill against persistence, or against the source model where the reach publishes one, or by bias or RMS error. The page also shows skill by how far ahead, station by station, and which model version made each day's forecasts. Below these are the experiments, each station run as it was and without the intervention against the measurements, and the region's other checks, its dye clouds among them.
+- **How the forecasts did** (`/sturgeon/<region>/validation/`). Each night's scores of every day's forecast of every later day, at every check point (`validation/forecasts.json`), are drawn as a matrix of the day made against the day forecast. Each square is coloured by skill against persistence, or against the source model where the reach publishes one, or by bias or RMS error. The page also shows skill by how far ahead, station by station, and which model version made each day's forecasts. A station picked is drawn hour by hour over the 30 days (issue #146, `validation/series.json`): what it measured, beside each day's forecast, persistence and the source model's own forecast. Below these are the experiments, each station run as it was and without the intervention against the measurements, and the region's other checks, its dye clouds among them.
 - **The model editor** (`/sturgeon/<region>/editor/`). The model alone, with no basemap and no water moving. Its layout is geographic, the lines, junctions and meshes where they are; a toggle switches it to a schematic graph, pushed apart where it crowds (the Delta's interior). Picking a block opens its descriptor:
   - For each process, the law it uses, which can be changed to another the maths register allows for that kind of water.
   - Every value, shown with its source; editing one marks it as a departure.
   - Where each port's inputs come from.
+  Beside the blocks are events, which change no block and run only as a what-if (#130): a dam's release set to a flow over a time, and an island's levee breached.
   What anyone can do with the edits, all in their own browser:
   - save them as a what-if file (docs/format.md, "Model edits");
   - propose them as a change: a patch to the region's data, ready for a pull request, every changed value noted with its old value and sources.
-  Only the owner, with a key kept in their browser, can send a what-if to the runner, which runs it as its own file set beside the live forecast (#130). The public puts no load on the runner.
+  Only the owner, with a key kept in their browser, can send a what-if to the runner, which runs it as its own file set beside the live forecast (#130). The public puts no load on the runner. The editor follows the what-if it sent until it is done:
+  - it says which edits the runner made, and how or why not;
+  - it links to the map showing the result (`?whatif=<id>`);
+  - it lists the region's what-ifs run so far.
 
 The legend follows the choice of colour. Everything in the forecast fades as certainty fades, whatever it is coloured by.
 
@@ -172,7 +182,7 @@ The legend follows the choice of colour. Everything in the forecast fades as cer
 
 ### 3.7 What-if scenarios: dam releases and levee breaches
 
-**Not built in 1.0 (#130).** This section is the design. Its parts are in place: the river routing that a changed release would run through (section 7.1), and our solver's breached, flooded islands (#121), which run in its tests and validation. A what-if needs our solver to be the published Delta model (#126) and a way to run on request (section 7.6).
+**Built in 2.0 (#130), for the owner.** By the owner's decision (#131), anyone can make a what-if in the model editor and save it as a file, but only the owner can send one to the runner, with a key kept in their browser: the public puts no load on the runner. A dam release and a levee breach are kinds of what-if the runner takes (docs/format.md, "Model edits"), beside the editor's changed values and laws. The menu for visitors, spare-time runs and shared runs below are after 2.0.
 
 Some questions change the water itself, not only what is in it. Each what-if changes the flow field, so it is computed on the server (section 7.6). Every screen showing one says plainly that it is a what-if, not the forecast.
 
@@ -486,7 +496,7 @@ Model kinds and math components are plug-ins behind fixed interfaces, so new one
 
 **Ready for 3D from the start.** So that a 3D plug-in does not mean a rewrite, version 1 builds in the depth axis even though nothing uses it yet:
 
-- The published format allows a depth dimension, in layers. 1D and 2D reaches have one layer; the Bay's temperature and salinity are also published in three layers, the thirds of the depth, as a 3D field file beside its 2D ones (`<day>.layers.fdf`, format 1.2, issue #122).
+- The published format allows a depth dimension, in layers. 1D and 2D reaches have one layer; the Bay's temperature and salinity are also published in three layers, the thirds of the depth, as a 3D field file beside its 2D ones (`<day>.layers.fdf`, format 1.2, issue #122), and its currents in two views, the surface and the near bed (`<day>.views.fdf`, format 1.3, issue #111). A parcel moves in its own view; mixing between views waits for #112.
 - A parcel has a depth coordinate. In 1D and 2D reaches it stays undefined and is ignored.
 - The math library separates horizontal movement from vertical mixing, so a vertical-mixing component can be added on its own.
 - The display can show a depth-averaged view, which is all version 1 needs, and later the surface, the bed or a chosen depth, or a slice through the water. The Bay's temperature and salinity can be shown in its top, middle or bottom third, by the viewer's "In the Bay, at" control (issue #122).
@@ -556,7 +566,7 @@ The UI only displays, and the compute only computes. They talk through one defin
 - **The interface.** The UI sends requests: load this stretch of time, add this release, show this layer, give the history at this point. The compute engine replies with snapshots of particle positions and values at each time step, and with answers. The UI only smooths between snapshots so the motion looks continuous; that is drawing, not modelling.
 - **Where the compute engine runs.** In version 1 it runs in a background thread of the visitor's browser: instant and private. The same engine can instead run on its own machine and serve a UI over the network. A visitor's releases would then travel to that machine, and section 3.8 would change to say so.
 - **One compute codebase.** The compute engine is written once and runs in both places, so moving it is a deployment change, not a rewrite. The compute engine and the math library are written in Rust, compiled to WebAssembly for the browser and natively for a server. The model runner is written in Python and calls the same Rust math through bindings, so the math exists once.
-- **Words on screen.** All text the UI shows is kept in separate files, not in code. Version 1 is in English only; another language is a new set of files.
+- **Words on screen.** All text the UI shows is kept in separate files, not in code: the app's own in `text/en.json`, and what belongs to one region (such as what each layer of its legend shows there) with the region's data, in `regions/<id>/text/en.json` (#155). A region with no word for something shows none, never another region's. Version 1 is in English only; another language is a new set of files.
 - **Testing apart.** The compute engine is tested without any UI. The UI is tested against a recorded stream of compute results.
 
 ### 4.3 Code structure and standards
@@ -751,6 +761,7 @@ The coastal reach (#113) is NOAA's West Coast Operational Forecast System (WCOFS
 
 - **Mesh.** The nodes are the grid's water points; each water cell is split into two triangles, and the triangles meet the Bay mesh's nodes along the join line (section 7.4).
 - **The water carried.** Over the slope the water is thousands of metres deep, and a mean over all of it is the deep ocean's slow current, not that of the water a plume from the shore travels in. The reach carries the current, temperature and salinity of the top 100 m, or of the whole depth where it is shallower, as on the shelf and all along the join: there it is the depth mean, as the Bay's.
+- **What floats (#114).** A spill at the wreck or by the Farallones starts in this reach's water, past the Bay mesh's line. So the reach carries what floats needs, as the Bay does: the current near the surface (the top 2 m of WCOFS's levels) and near the bed (its bottom level), corrected at the join as the depth mean is; WCOFS's own wind at 10 m; the waves' Stokes drift from the San Francisco buoy 18 nmi out (NDBC 46026), then WaveWatch III's forecast; and its shores typed by NOAA's ESI classes from Pescadero to Bodega Bay. A floating parcel crossing the line keeps its own windage.
 - **Time steps.** The 3-hourly fields are filled to every hour: the current and the level by a cubic spline through the output times, which follows the tide, temperature and salinity by straight lines. Checked on 29 Nov 2026 against the model's own hourly level: 2.2 cm mean miss against a tide of 0.59 m (straight lines: 8.4 cm).
 - **Past 72 hours.** As the Bay's extension, without the outflow term: at each node the tides the record can tell apart and a drift that follows the wind, fitted to a year of the model's own past fields. Its certainty falls to its floor by day 7, sooner than the Bay's.
 - **Checks, every cycle.** The sea's surface temperature at the buoys 46026, 46012 and 46013; the currents against HF radar (the 2 km product), by region; the level over the satellites' box against their daily sea level anomaly. WCOFS assimilates radar and satellite sea level, so the last two show how closely it holds to them rather than an independent test.
@@ -819,7 +830,14 @@ Temperature and salinity are the same for every visitor, so the server computes 
 
 ### 7.6 What-if scenarios
 
-Not built in 1.0 (#130): this is the design.
+Built in 2.0 for the owner (#130; `fdmr_runner.whatif`, docs/format.md "Model edits" and "What-ifs"). What differs from the design below:
+
+- **Who asks.** Only the owner, with their key (#131). The request service takes the editor's what-if specification, checked against its schema, not free input.
+- **A changed release** is any flow on a river reach's release, from one time to another. The difference is carried down the river at the wave's speed and, from the river's last gauge, into the Delta's run (`fdmr_runner.scenario`).
+- **A breach** is one of the region's islands (`regions/<id>/islands.toml`), added to DSM2's inputs as DWR adds its own restoration breaches: a reservoir behind a weir gate opened by a dated operating rule (Decker Island and Tule Red in DWR's historical inputs; `fdmr_plugins.dsm2.breach`). It runs on our own solver, so it opens over the given minutes and does not widen further.
+- **The run** is the cycle's own steps on a copy of the region's data: the rivers always, the Delta where the what-if reaches it. The whole past window is rerun, not only from now. The Bay, the coast and the canals are the live ones.
+- **Keeping.** The newest ten what-ifs are kept per region, not discarded at the next cycle.
+- **Not built yet:** river breaches, spare-time runs, the visitors' menu, and sharing a run between two people asking for the same one.
 
 Each what-if is a full model run with one thing changed, run when a visitor asks for it and published as its own set of files (section 8.3). It starts at now and runs to the end of the forecast; the past is shared with the main run. Temperature and salinity are rerun with it, so a breach shows salinity moving inland.
 
@@ -863,7 +881,16 @@ The pollutant is carried as thousands of parcels, each holding a share of the re
 - **Concentration.** Mass in the parcels within a stretch of channel, divided by the water volume of that stretch.
 - **Mass balance.** Released mass equals mass in the water plus mass exported plus mass out to the ocean (past the coastal reach's box) plus mass decayed, checked every step.
 
-In version 1 the engine runs in a background thread of the visitor's browser, apart from the UI (section 4.2), so the map stays responsive. Parcel count is set by device capability: about 20,000 on a phone to start, more on a desktop. The parcel count and the number of flow particles are tuned in Phase 4 by measured frame rate.
+In version 1 the engine runs in a background thread of the visitor's browser, apart from the UI (section 4.2), so the map stays responsive.
+
+The engine fetches each reach's day files a day at a time, not the whole cycle (#133):
+- **On opening:** the days around the time shown come first, so the map draws once they are in.
+- **As the time moves:** the days just ahead are fetched. Playing waits at a day that has not come in yet.
+- **After a jump in time:** the engines keep only a few days.
+- **Every day of a reach:** fetched only where what is shown needs them all. These are net flow (the tide filtered out over every day, for the Delta and the Bay) and the water level less its mean.
+- **A release:** brings in the days from its start, since it is replayed from there.
+
+Parcel count is set by device capability: about 20,000 on a phone to start, more on a desktop. The parcel count and the number of flow particles are tuned in Phase 4 by measured frame rate.
 
 ### 8.2 Forecast horizon
 
@@ -998,7 +1025,7 @@ The river model has three sets of parameters, each calibrated from a different k
 - **Web**: served at `tripofisch.com/sturgeon/`. Each region's viewer is at `tripofisch.com/sturgeon/<region>/`, such as `bay-delta/` and `rhine-meuse/`. The model runner serves the viewer and the published files itself, with its own Caddy (`runner/web`). The existing web edge (container 703) forwards those paths to it through a Caddy route, the way Lux is served at `/play/`, so no new hostname or Cloudflare tunnel change is needed. This was approved on 25 November 2026.
   - Each cycle is published into a new folder, and one link switch makes it live. Files already published are never rewritten in place. A new viewer build goes live the same way (`runner/web/deploy_app.sh`).
   - The web edge also carries Electric Eel's traffic. Any change to it is checked before Caddy reloads, made through the Caddyfile's master copy, and made only with the owner's OK.
-- **Cadence**: gauges hourly; river model hourly; DSM2 every 6 hours, matching NOAA's four Bay cycles a day, with our own solver run beside it after each run is published (section 7.2). What-ifs, once built (#130), run when asked for, one at a time, and in spare time when the whole host has been quiet for a sustained stretch (section 7.6).
+- **Cadence**: gauges hourly; river model hourly; DSM2 every 6 hours, matching NOAA's four Bay cycles a day, with our own solver run beside it after each run is published (section 7.2). What-ifs (#130) run when the owner asks for one, one at a time, between cycles (section 7.6); spare-time runs are after 2.0.
 - **Failure behaviour**: if a run fails, the last good flow field stays published and the status file says how old it is.
 - **DSM2 is built natively on Linux** in the model runner, by `runner/dsm2/build_dsm2.sh`. There is no Windows and no emulation.
   - DSM2's Linux build needs HEClib v6, its DSS file library, which DWR does not publish on its own. Its source is, however, in DWR's public DSM2 8.1.2 source package, in a Windows edition.

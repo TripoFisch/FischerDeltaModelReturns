@@ -213,8 +213,9 @@ def edges(m: Mesh, partner_id: str | None) -> dict[str, list[list[int]]]:
     return out
 
 
-def geometry(m: Mesh, reach: str, edge_sets: dict, k: np.ndarray | None = None) -> dict:
-    """The reach's geometry file (docs/format.md, 2D), as fdmr_plugins.fvcom.mesh.geometry."""
+def geometry(m: Mesh, reach: str, edge_sets: dict, k: np.ndarray | None = None, shores: dict | None = None) -> dict:
+    """The reach's geometry file (docs/format.md, 2D), as fdmr_plugins.fvcom.mesh.geometry;
+    `shores`, the land edges' bank types (#114), where the region gives them."""
     return {
         "reach": reach, "dims": 2,
         "lon": [round(float(v), 5) for v in m.lon], "lat": [round(float(v), 5) for v in m.lat],
@@ -223,6 +224,7 @@ def geometry(m: Mesh, reach: str, edge_sets: dict, k: np.ndarray | None = None) 
         "triangles": m.tri.tolist(),
         "edges": edge_sets,
         **({"diffusivity_m2s": [round(float(v), 3) for v in k]} if k is not None else {}),
+        **({"shores": shores} if shores and shores["edges"] else {}),
     }
 
 

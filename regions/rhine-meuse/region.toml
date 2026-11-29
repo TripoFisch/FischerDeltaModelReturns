@@ -114,6 +114,7 @@ groyne_fields = { source = "rws", site = "lobith.bovenrijn.tolkamer", beta = [[9
 id = "bovenrijn"
 name = "Boven-Rijn, Lobith to the Pannerdensche Kop"
 kind = "river-routing"
+bed_slope = 0.88e-4   # the Boven-Rijn's bed slope (Visser 2000, ref:visser2000, p. 51, citing Rijkswaterstaat 2000): one gauge only, so the slope its gauges cannot give (#79)
 line = { source = "pdok", names = ["Boven-Rijn", "Bijlandsch Kanaal, Boven-Rijn"], end = [6.0417, 51.872], bbox = [6.0, 51.83, 6.15, 51.9], max_snap_m = 600 }
 mouth = [6.0417, 51.872]   # the Pannerdensche Kop (Rijkswaterstaat's station there)
 certainty = { solid_days = 1, floor = 0.2 }
@@ -123,10 +124,25 @@ maths = { channel = "wide-channel-uniform-flow" }
 id = "pannerdensch"
 name = "Pannerdensch Kanaal, the Pannerdensche Kop to the IJsselkop"
 kind = "river-routing"
+bed_slope = 0.73e-4   # the Pannerdensch Kanaal's bed slope (Visser 2000, ref:visser2000, p. 47): one gauge only (#79)
 line = { source = "pdok", names = ["Pannerdensch Kanaal", "Neder-Rijn"], end = [5.953, 51.9507], bbox = [5.9, 51.84, 6.1, 51.98], max_snap_m = 600 }
 mouth = [5.953, 51.9507]   # the IJsselkop (Rijkswaterstaat's station there)
 certainty = { solid_days = 1, floor = 0.2 }
 maths = { channel = "wide-channel-uniform-flow" }
+
+# The tidal branches (#23, #152): our own solver on a network built from open
+# data (tidal.toml, tidal.json; fdmr_plugins.open_network), run every cycle
+# by fdmr_runner.network_run from the store's readings and published as a
+# network reach. Its maths: our flow solver, and chloride carried on its
+# water, published as salinity (`parts`: only these are recorded for it).
+[[reaches]]
+id = "tidal"
+name = "The tidal rivers, Hagestein, Gorinchem and Heusden to the sea"
+kind = "1d-tidal-network"
+network = "tidal"
+certainty = { solid_days = 2, floor = 0.2 }   # certainty 1 to the end of Rijkswaterstaat's 48-hour forecast at Hoek van Holland, where the run stops; the starting floor as every reach's, set by hand (specification 8.2)
+maths = { flow = "saint-venant-preissmann", salinity = "network-advection-dispersion", "salinity-from-chloride" = "knudsen-chlorinity" }
+parts = ["flow", "salinity", "salinity-from-chloride", "particles", "decay"]
 
 [[reaches]]
 id = "maas"
@@ -387,6 +403,82 @@ quantities = ["water_level", "water_temperature", "chloride"]
 forecasts = ["water_level"]
 depth_cm = -250
 
+# The tidal network's check stations (tidal.toml [[stations]], #152): levels,
+# and chloride at one sensor's depth each (the shallowest; the store keeps one
+# depth a station, so the per-cycle check sets the model's well-mixed water
+# against that sensor, where tools/validation/rhine_meuse_tidal took the mean
+# of a station's depths).
+[[stations]]
+source = "rws"
+site = "vlaardingen"
+name = "Nieuwe Maas at Vlaardingen"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "schoonhoven"
+name = "Lek at Schoonhoven"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "spijkenisse.oudemaas"
+name = "Oude Maas at Spijkenisse"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "heinenoord.goidschalxoord"
+name = "Oude Maas at Goidschalxoord"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "hellevoetsluis"
+name = "Haringvliet at Hellevoetsluis"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "rotterdam.lekhaven"
+name = "Nieuwe Maas at Rotterdam, Lekhaven"
+quantities = ["chloride"]
+depth_cm = -250
+
+[[stations]]
+source = "rws"
+site = "rotterdam.brienenoordbrug"
+name = "Nieuwe Maas at the Brienenoord bridge"
+quantities = ["chloride"]
+depth_cm = -250
+
+[[stations]]
+source = "rws"
+site = "kinderdijk.lek"
+name = "Lek at Kinderdijk"
+quantities = ["chloride"]
+depth_cm = -500
+
+[[stations]]
+source = "rws"
+site = "spijkenisse.beerenplaat"
+name = "Oude Maas at the Beerenplaat"
+quantities = ["chloride"]
+depth_cm = -200
+
+[[stations]]
+source = "rws"
+site = "stellendam.binnen"
+name = "Haringvliet behind the sluices (Stellendam)"
+quantities = ["chloride"]
+depth_cm = -200
+
+[[stations]]
+source = "rws"
+site = "stellendam.buitenhaven"
+name = "Stellendam, outer harbour (the sea outside the Haringvliet sluices)"
+quantities = ["water_level"]
+
 [[stations]]
 source = "rws"
 site = "moerdijk"
@@ -440,6 +532,31 @@ from = "pannerdensch"
 to = "ijssel"
 at = "the IJsselkop: the IJssel's share"
 share = { source = "rws", site = "westervoort.1", of = ["arnhem.nederrijn", "westervoort.1"] }
+
+# The rivers into the tidal network: each hands its parcels to the network's
+# channel starting at the junction named (`node`: the junction's place in
+# tidal.toml's list, from 1, its id in the published geometry). The network's
+# own inflows there are the gauges' (tidal.toml), not these reaches' outflows.
+[[handoffs]]
+from = "waal"
+to = "tidal"
+at = "Gorinchem, where the Waal becomes the Boven-Merwede"
+junction = "gorinchem"
+node = 9
+
+[[handoffs]]
+from = "nederrijn"
+to = "tidal"
+at = "the Hagestein weir: the Lek below it"
+junction = "hagestein"
+node = 6
+
+[[handoffs]]
+from = "maas"
+to = "tidal"
+at = "the Lith weir to Heusden: the network's Meuse begins at Heusden (the 25 km between are not modelled)"
+junction = "heusden"
+node = 14
 
 [guard]
 words = [

@@ -3,8 +3,9 @@
 //!
 //! Thin wrappers only: every calculation lives in `fdmr-math` and every byte
 //! of the format in `fdmr-format`, so the model runner (Python) and the compute
-//! engine (Rust, in the browser) share the same code. Arguments and results are
-//! plain numbers, strings and lists.
+//! engine (Rust, in the browser) share the same code. The mesh tracer is the
+//! compute engine's own (`fdmr-compute`), for the runner's parcel runs (#110).
+//! Arguments and results are plain numbers, strings and lists.
 
 #![allow(clippy::needless_pass_by_value)] // PyO3 hands over owned lists
 
@@ -773,6 +774,179 @@ fn gate_device_flow(device: DeviceSpec, z_from: f64, z_to: f64) -> f64 {
     structure(vec![device], -1).devices[0].flow(z_from, z_to)
 }
 
+/// Parcels on a mesh reach, moved by the compute engine's own tracer
+/// (`fdmr_compute::mesh::MeshTracer`), forward or back in time, for the
+/// runner's parcel runs (issue #110). Built like the browser's: node
+/// coordinates (m, planar), still depths (m), counter-clockwise triangles and
+/// open-sea and handoff edges as node lists (flat), each handoff edge's id.
+#[pyclass(unsendable)]
+struct MeshParcels {
+    t: fdmr_compute::mesh::MeshTracer,
+}
+
+#[pymethods]
+impl MeshParcels {
+    #[new]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        x: Vec<f64>,
+        y: Vec<f64>,
+        depth: Vec<f64>,
+        triangles: Vec<usize>,
+        open: Vec<usize>,
+        handoff: Vec<usize>,
+        handoff_id: Vec<u32>,
+        start_time: f64,
+        seed: u64,
+        diffusivity: f64,
+    ) -> PyResult<Self> {
+        if !triangles.len().is_multiple_of(3)
+            || !open.len().is_multiple_of(2)
+            || handoff.len() != 2 * handoff_id.len()
+        {
+            return Err(PyValueError::new_err(
+                "triangles in threes, edges in twos, one id per handoff edge",
+            ));
+        }
+        let topo = fdmr_compute::mesh::MeshTopology {
+            x,
+            y,
+            depth,
+            tri: triangles.as_chunks::<3>().0.to_vec(),
+            open: open
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|e| (e[0], e[1]))
+                .collect(),
+            handoff: handoff
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .zip(&handoff_id)
+                .map(|(e, &id)| (e[0], e[1], id))
+                .collect(),
+        };
+        Ok(Self {
+            t: fdmr_compute::mesh::MeshTracer::new(topo, start_time, seed, diffusivity),
+        })
+    }
+
+    /// Each node's horizontal diffusivity, m²/s.
+    fn set_node_diffusivity(&mut self, k: Vec<f64>) -> PyResult<()> {
+        if k.len() != self.t.node_count() {
+            return Err(PyValueError::new_err("one diffusivity per node"));
+        }
+        self.t.set_node_diffusivity(k);
+        Ok(())
+    }
+
+    /// Load one day file (u, v, level at the nodes), from its path.
+    fn load_day(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_day(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Load one views file (`<day>.views.fdf`), from its path.
+    fn load_views(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_views(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// One parcel at (x, y), moving from `start` (s) in `view` (0 the depth
+    /// mean, 1 the surface, 2 near the bed). False if the point is off the mesh.
+    fn add_parcel(&mut self, x: f64, y: f64, start: f64, view: u8) -> bool {
+        use fdmr_compute::mesh::{MeshRelease, View};
+        let r = MeshRelease {
+            x,
+            y,
+            start,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: fdmr_compute::Weathering::default(),
+            parcels: 1,
+        };
+        let v = match view {
+            1 => View::Surface,
+            2 => View::Bed,
+            _ => View::Mean,
+        };
+        self.t.add_release_in(r, v)
+    }
+
+    /// Load one wind file (`<day>.wind.fdf`), from its path (#114).
+    fn load_wind(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_wind(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// The waves' surface Stokes drift at times `t`, the same at the nodes flagged (#114).
+    fn set_stokes(&mut self, t: Vec<f64>, u: Vec<f64>, v: Vec<f64>, nodes: Vec<bool>) {
+        self.t.set_stokes(t, u, v, nodes);
+    }
+
+    /// One floating parcel at (x, y) from `start`, in the surface view, with a
+    /// windage drawn between `low` and `high`; `leeway`: no Stokes drift added (#114).
+    #[allow(clippy::cast_possible_truncation)]
+    fn add_floating(
+        &mut self,
+        x: f64,
+        y: f64,
+        start: f64,
+        low: f64,
+        high: f64,
+        leeway: bool,
+    ) -> bool {
+        use fdmr_compute::mesh::{MeshRelease, View};
+        let w = fdmr_compute::Weathering {
+            floats: true,
+            windage: [low as f32, high as f32],
+            leeway,
+            ..fdmr_compute::Weathering::default()
+        };
+        let r = MeshRelease {
+            x,
+            y,
+            start,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: w,
+            parcels: 1,
+        };
+        self.t.add_release_in(r, View::Surface)
+    }
+
+    fn set_time(&mut self, t: f64) {
+        self.t.set_time(t);
+    }
+
+    fn time(&self) -> f64 {
+        self.t.time()
+    }
+
+    /// Run forward to `t`.
+    fn step_to(&mut self, t: f64) {
+        self.t.step_to(t);
+    }
+
+    /// Run back in time to `t`.
+    fn step_back_to(&mut self, t: f64) {
+        self.t.step_back_to(t);
+    }
+
+    /// Each parcel: (x, y, fate, left): fate -1 in the water, 0 out to sea,
+    /// 1 + id handed on; `left` when it left (NaN while in).
+    fn states(&self) -> Vec<(f64, f64, i64, f64)> {
+        self.t.parcel_states()
+    }
+}
+
 /// The same network as `saint_venant_run`, stepped one step at a time from
 /// Python, so that something outside the solver (an operating rule) can
 /// look at the water between steps and change what the next step is given.
@@ -910,6 +1084,7 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(read_field_file, m)?)?;
     m.add_function(wrap_pyfunction!(saint_venant_run, m)?)?;
     m.add_class::<SaintVenant>()?;
+    m.add_class::<MeshParcels>()?;
     m.add_function(wrap_pyfunction!(gate_device_flow, m)?)?;
     Ok(())
 }

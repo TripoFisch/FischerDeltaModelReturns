@@ -42,6 +42,10 @@ PLAUSIBLE: dict[str, tuple[float, float]] = {
     "water_temperature": (-2.0, 40.0),  # degC: sea water freezes near -1.9
     "salinity": (0.0, 42.0),  # psu
     "water_level": (-5.0, 10.0),  # m, on a tide station's datum
+    "wave_height": (0.0, 25.0),  # m, significant: past the largest measured at sea
+    "wave_period_mean": (0.0, 40.0),  # s
+    "wave_period_peak": (0.0, 40.0),  # s
+    "wave_direction": (0.0, 360.0),  # degrees from north it comes from, by definition
 }
 
 

@@ -147,6 +147,10 @@
     "onset": 0.305,
     "y_max": 0.73
    },
+   "windage": [
+    0.01,
+    0.04
+   ],
    "carrier": {
     "id": "oil",
     "oxygen": 0.0
@@ -206,6 +210,10 @@
     "b": 0.013,
     "most": 1.0
    },
+   "windage": [
+    0.01,
+    0.04
+   ],
    "carrier": {
     "id": "oil",
     "oxygen": 0.0
@@ -265,8 +273,109 @@
     "b": 0.21,
     "most": 1.0
    },
+   "windage": [
+    0.01,
+    0.04
+   ],
    "carrier": {
     "id": "oil",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "ifo-180",
+   "name": "Ship's bunker fuel (IFO 180)",
+   "kind": "oil",
+   "note": "An intermediate fuel oil, the heavy fuel a ship carries in its tanks: little of it evaporates, and it stays afloat or strands for days.",
+   "amount": {
+    "unit": "m3",
+    "default": 50.0
+   },
+   "floats": true,
+   "companions": [],
+   "shores": {
+    "marsh-edge": {
+     "stick": 1.0,
+     "refloat_hours": 3024.642
+    },
+    "mudflat": {
+     "stick": 1.0,
+     "refloat_hours": 17.604
+    },
+    "sand-beach": {
+     "stick": 1.0,
+     "refloat_hours": 66.542
+    },
+    "gravel-bar": {
+     "stick": 1.0,
+     "refloat_hours": 110.904
+    }
+   },
+   "parts": [
+    {
+     "id": "oil",
+     "name": "Oil",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:adios_ec01955",
+    "ref:fingas2013"
+   ],
+   "density_kg_m3": 966.4,
+   "cleanup": {
+    "boom_m_s": 0.35,
+    "efficiency": 0.2,
+    "skim_delay_h": 12.0
+   },
+   "evaporation": {
+    "law": "square-root",
+    "a": -0.15,
+    "b": 0.013,
+    "most": 1.0
+   },
+   "windage": [
+    0.01,
+    0.04
+   ],
+   "carrier": {
+    "id": "oil",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "containers",
+   "name": "Shipping containers adrift (20 ft)",
+   "kind": "debris",
+   "note": "Lost overboard, mostly flooded (about 77-90% immersed): they drift with the current and about 1-2% of the wind. Where they come ashore is not modelled: no stranding rate for containers is published.",
+   "amount": {
+    "unit": "kg",
+    "default": 22290.0
+   },
+   "floats": true,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "containers",
+     "name": "Shipping containers adrift (20 ft)",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:breivik2012"
+   ],
+   "windage": [
+    0.009,
+    0.018
+   ],
+   "leeway": true,
+   "carrier": {
+    "id": "containers",
     "oxygen": 0.0
    }
   },

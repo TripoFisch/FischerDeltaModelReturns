@@ -1,0 +1,25 @@
+# What-ifs run on request (#130): the owner's endpoint, behind the viewer's
+# Caddy at /runner/ (runner/web/Caddyfile). It only checks the owner's key and
+# queues the specification (/srv/fdmr-data/whatif); fdmr-whatif-work.timer
+# runs the queue. The key's hash is in ~fdmr/.config/fdmr/whatif-key.sha256
+# (python -m fdmr_runner.whatif new-key).
+[Unit]
+Description=FDMR what-ifs: the owner's endpoint
+After=network-online.target
+
+[Service]
+User=fdmr
+Group=fdmr
+Environment=FDMR_DATA=/srv/fdmr-data
+WorkingDirectory=/home/fdmr/fdmr/python
+ExecStart=/home/fdmr/venv/bin/python -m fdmr_runner.whatif serve --host 127.0.0.1 --port 8092
+Restart=on-failure
+Nice=10
+MemoryMax=256M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/fdmr-data/whatif
+
+[Install]
+WantedBy=multi-user.target

@@ -40,7 +40,7 @@ page is the order to do it in. Commands run as the `fdmr` user unless marked
    oneAPI 2023.2 and takes about an hour.
 
 5. **root**: the schedule (systemd timers for the hourly, Delta and nightly
-   cycles, and the development server on port 8090) and the viewer's web
+   cycles and the what-ifs' queue, the what-ifs' endpoint, and the development server on port 8090) and the viewer's web
    server (Caddy on port 8091):
 
    ```sh
@@ -94,6 +94,34 @@ so nothing large goes there. DSM2's temporary files are on disk, and trial
 and experiment runs go in `/srv/fdmr-data/scratch`. Experiments take a lock of
 their own, `/srv/fdmr-data/.experiment.lock`, and run at low CPU priority, so
 a cycle never waits for one (#39).
+
+## What-ifs (#130)
+
+The owner's what-ifs, sent from the model editor, are taken by
+`fdmr_runner.whatif serve` (`fdmr-whatif.service`, 127.0.0.1:8092, behind
+Caddy's `/runner/`) and queued in `/srv/fdmr-data/whatif`;
+`fdmr-whatif-work.timer` runs the oldest waiting one every 5 minutes, if no
+cycle is running, under the experiments' lock, at low priority and inside
+4.5 GB (`MemoryMax`). Each is published to
+`/srv/fdmr-data/publish/<region>/whatif/<id>/`, which the viewer opens at
+`?whatif=<id>`. `~/venv/bin/python -m fdmr_runner.whatif list` shows the jobs.
+
+**The owner's key**, once (and again to replace it), as the `fdmr` user:
+
+```sh
+cd ~/fdmr/python && FDMR_DATA=/srv/fdmr-data ~/venv/bin/python -m fdmr_runner.whatif new-key
+```
+
+It prints a new key once and writes only its SHA-256 to
+`~/.config/fdmr/whatif-key.sha256` (mode 600); the key itself is kept
+nowhere on the runner and never in this repository. Enter it in the model
+editor's "Owner's key"; it stays in that browser's localStorage. Until a key
+is set, every request is refused (403). The service reads the hash on every
+request, so a new key works at once.
+
+Breach sites are the region's `islands.toml`; a release can be changed on
+any river reach that does not join another river reach (the Sacramento from
+Keswick: its change is carried on into the Delta at Freeport).
 
 ## Every update
 

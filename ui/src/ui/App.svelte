@@ -4,23 +4,27 @@
   import { onMount } from "svelte";
   import type { Map } from "maplibre-gl";
   import { connect } from "../compute-interface/connect";
-  import type { Frame, Layer, MassBalance, Ready, SubstanceFrame, Words } from "../compute-interface/messages";
+  import type { Frame, Layer, MassBalance, Phases, Ready, SubstanceFrame, Words } from "../compute-interface/messages";
   import text from "../../../text/en.json";
-  import type { FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
+  import type { Catchment, FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater, WhatIfAbout } from "../compute-interface/format";
   import { Reach } from "./reach";
-  import { addMesh, addPoolWater, addUnmodelledWater, BASE, createMap, drawFrame, keepPopupsClear, setFlavor, widenView, type Flavor } from "./map";
+  import { addMesh, addPoolWater, addUnmodelledWater, showCatchment, BASE, createMap, drawFrame, keepPopupsClear, setFlavor, widenView, type Flavor } from "./map";
   import { addSeabed, depthAt, MODEL_BED_COLOUR, restyleSeabed, seabedLegend, showSeabed, type DepthHere, type SeabedInfo, type SeabedPart } from "./seabed";
   import { addCharts, chartParts, restyleCharts, showCharts, type ChartCell, type ChartPart, type Charts } from "./charts";
   import { MeshPlace } from "./mesh";
   import { FLOOD_SHORE, legend } from "./layers";
+  import { regionWord } from "./regionText";
   import { NetworkPlace, ownPart } from "./network";
   import { FloodLayer, type BankLine } from "./flood";
   import { addOverlays, drawIsohaline, isohalineAt, showOverlay, STRUCTURE_COLOUR, type Overlays, type Station, type Structure } from "./overlays";
 
   const params = new URLSearchParams(location.search);
   const region = params.get("region") ?? "sf-bay-delta";
+  // A what-if's own file set (#130), from ?whatif=<id>: beside the live forecast, read the same way.
+  const whatifId = /^[0-9]{8}T[0-9]{4}Z-[0-9a-f]{6}$/.test(params.get("whatif") ?? "") ? params.get("whatif") : null;
   // Absolute, because the compute engine's worker resolves URLs from its own script's folder.
-  const cycle = new URL(`data/${region}/current`, location.href).href;
+  const cycle = new URL(whatifId ? `data/${region}/whatif/${whatifId}/current` : `data/${region}/current`, location.href).href;
+  let whatif = $state<WhatIfAbout | null>(null);
   const FLOW_PARTICLES = 3000;
   const NOW_SPEEDUP = 900; // in "Now", 1 s on screen shows 15 min of the water's motion
 
@@ -52,6 +56,48 @@
     depth = d;
     engine.send({ type: "depth", depth: d });
   }
+  /** The Bay's currents the flow particles move in (#111): 1 the depth mean, 2 the surface, 3 near the bed. */
+  let currents = $state(1);
+  function setCurrents(v: number) {
+    currents = v;
+    engine.send({ type: "view", view: v });
+  }
+  /** Where the flood's water came from (#110): the mesh, its catchment, and the lag shown (h), or null when hidden. */
+  let catchment = $state<{ g: MeshGeometry; c: Catchment } | null>(null);
+  let catchmentLag = $state<number | null>(null);
+  function setCatchmentLag(lag: number | null) {
+    catchmentLag = lag;
+    if (map && catchment) showCatchment(map, catchment.g, catchment.c, lag);
+  }
+  /** Places to start a spill at sea (#114), from the cycle's spills.json. */
+  let spillSites = $state<{ name: string; lon: number; lat: number; source: string }[]>([]);
+  function placeAtSite(i: number) {
+    const s = spillSites[i];
+    if (!s) return;
+    for (const m of meshes) {
+      const at = m.locate(s.lon, s.lat);
+      if (at) {
+        draft = { x: 0, lon: s.lon, lat: s.lat, mesh: { id: m.id, ...at } };
+        placing = false;
+        return;
+      }
+    }
+  }
+  /** The release run again from each quarter of a tide (#114), once asked for. */
+  let phases = $state<Phases | null>(null);
+  let phasesRunning = $state(false);
+  function comparePhases() {
+    phasesRunning = true;
+    phases = null;
+    engine.send({ type: "phases", hours: 48 });
+  }
+  $effect(() => {
+    if (phases) phasesRunning = false;
+  });
+  /** What a release does in the water (#111): 0 as its substance does, 1 dissolves, 2 floats, 3 sinks. */
+  let behaves = $state(0);
+  // Phones get the depth mean only (decided 27 Nov 2026, #111): the views' files are too heavy there.
+  const phone = typeof matchMedia !== "undefined" && matchMedia("(max-width: 700px), (pointer: coarse)").matches;
   let overlays = $state<Overlays | null>(null);
   let showX2 = $state(false);
   let showStations = $state(false);
@@ -252,6 +298,8 @@
   } | null>(null);
   let mass = $state(100);
   let continuousHours = $state(0);
+  /** An ongoing outfall (spec 3.3, #130): a steady discharge from the release's start to the timeline's end, its amount per hour. */
+  let ongoing = $state(false);
   let halfLifeHours = $state<number | null>(null);
   let kdLPerKg = $state<number | null>(null);
   /** The substance to release (#32): a library id, or "" for a plain tracer. */
@@ -299,6 +347,7 @@
   const fmt = (s: number) =>
     new Date(s * 1000).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: ready?.timezone ?? "UTC", timeZoneName: "short" }); // the region's own clock (#67)
 
+  const drawn = new Set<string>();
   function onFrame(f: Frame) {
     // A frame the engine sent of its own accord, or one answering an older
     // request, is drawn but does not move the clock or free the loop.
@@ -308,6 +357,9 @@
     } else if (f.seq === undefined && !busy) {
       t = f.t;
     }
+    // When the water first showed, and each mesh's (#133): performance marks, for measuring the load.
+    if (!drawn.has("")) { drawn.add(""); performance.mark("fdmr-first-frame"); }
+    for (const m of f.meshes) if (!drawn.has(m.id) && m.particleTriangle.length) { drawn.add(m.id); performance.mark(`fdmr-mesh-${m.id}`); }
     balance = f.massBalance;
     fickianM = f.fickianM;
     substance = f.substance ?? null;
@@ -379,6 +431,13 @@
   // A click this far from any water, m, places no release.
   const MAX_SNAP_M = 3000;
 
+  /** Hours from where a release would start to the timeline's end (an ongoing outfall's). */
+  function ongoingHours(): number {
+    if (!ready) return 0;
+    const from = mode === "now" ? (forecastAhead ? ready.now : Math.max(ready.start, ready.now - NO_FORECAST_LOOKBACK)) : t;
+    return Math.max(0, Math.round((ready.end - from) / 3600));
+  }
+
   function release() {
     if (!draft || !ready) return;
     const back = mode === "now" && !forecastAhead;
@@ -387,6 +446,9 @@
       t = start; // so the play loop starts from here, not from the old "now"
       request({ type: "seek", t: start });
     }
+    // Ongoing: to the end of the timeline, the amount given per hour.
+    const duration = ongoing ? Math.max(0, ready.end - start) : Math.max(0, continuousHours) * 3600;
+    const per = ongoing ? duration / 3600 : 1;
     request({
       type: "release",
       x: draft.x,
@@ -395,11 +457,12 @@
       mesh: draft.mesh ? $state.snapshot(draft.mesh) : undefined,
       line: draft.line ? $state.snapshot(draft.line) : undefined,
       start,
-      duration: Math.max(0, continuousHours) * 3600,
-      mass,
+      duration,
+      mass: mass * per,
       halfLife: halfLifeHours ? halfLifeHours * 3600 : null,
       kd: kdLPerKg && kdLPerKg > 0 ? kdLPerKg : null,
-      ...(chosen ? { substance: chosen.id, amount: amount && amount > 0 ? amount : chosen.amount.default } : {}),
+      ...(chosen ? { substance: chosen.id, amount: (amount && amount > 0 ? amount : chosen.amount.default) * per } : {}),
+      view: phone ? 1 : behaves,
       ...(chosen?.cleanup ? { boom, ...(skim ? { skim: { rated_m3_h: Math.max(0, skimRated), delay_h: skimDelay === null ? null : Math.max(0, skimDelay) } } : {}) } : {}),
     });
     if (chosen && substance?.id !== chosen.id) part = 0;
@@ -433,6 +496,12 @@
             });
           })
           .catch((e) => console.warn("overlays not shown:", e)); // the water is shown whether or not its overlays load
+        // Places to start a spill at sea (spills.json, #114), likewise.
+        ix.then((x) => (x.spills ? fetch(`${cycle}/${x.spills}`).then((o) => o.json()) : null))
+          .then((sp: { sites: { name: string; lon: number; lat: number; source: string }[] } | null) => {
+            if (sp) spillSites = sp.sites;
+          })
+          .catch((e) => console.warn("spill sites not shown:", e));
         // Water no reach carries, as grey dots (unmodelled_water.json, #117), likewise.
         ix.then((x) => (x.unmodelled_water ? fetch(`${cycle}/${x.unmodelled_water}`).then((o) => o.json()) : null))
           .then((w: UnmodelledWater | null) => {
@@ -483,16 +552,25 @@
               addMesh(map, id, g);
               meshes.push(new MeshPlace(id, g));
               widenView(map, g.lon, g.lat);
+              // Its exchange at the mouth, where it publishes one (#110): the flood's catchment, shown on request.
+              ix.then((x) => x.reaches.find((e) => e.id === id)?.exchange)
+                .then((f) => (f ? fetch(`${cycle}/${id}/${f}`).then((o) => o.json()) : null))
+                .then((ex: { catchment?: Catchment } | null) => {
+                  if (ex?.catchment?.floods) catchment = { g, c: ex.catchment };
+                })
+                .catch((e) => console.warn("exchange not shown:", e));
             });
         }
         ready = r;
         t = r.now;
       } else if (r.type === "frame") onFrame(r);
+      else if (r.type === "phases") phases = r;
       else error = r.message;
     });
     try {
       // The main reach: the cycle's first river-routing reach (the publisher's own choice).
       const index = (await fetch(`${cycle}/index.json`, { cache: "no-store" }).then((r) => r.json())) as Index;
+      whatif = index.whatif ?? null;
       const main = (index.reaches.find((x) => x.kind === "river-routing") ?? index.reaches[0]).id;
       const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
       reach = new Reach(geometry);
@@ -576,6 +654,18 @@
       <h1>{text.title}</h1>
       <p class="disclaimer">{text.disclaimer}</p>
       <p class="pages"><a href={`validation/?region=${region}`}>{text.review_nav}</a> <a href={`editor/?region=${region}`}>{text.editor_nav}</a></p>
+      {#if whatifId}
+        <div class="whatif">
+          <strong>{text.whatif_banner.replace("{title}", whatif?.title || whatifId)}</strong>
+          <a href={`?region=${region}`}>{text.whatif_live}</a>
+          {#if whatif}
+            <ul>
+              {#each whatif.edits as e}<li class:not={!e.made}>{e.edit}: {e.made ? e.how : `${text.whatif_not_made} ${e.why}`}</li>{/each}
+              {#each whatif.assumptions as a}<li class="assume">{a}</li>{/each}
+            </ul>
+          {/if}
+        </div>
+      {/if}
     </div>
   </header>
 
@@ -615,8 +705,13 @@
             </label>
           {/if}
           {#if chosen}
-            <label>{chosen.amount.unit === "kg" ? text.release_mass : chosen.kind === "oil" ? text.release_volume_oil : text.release_volume_effluent} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
-            <label>{chosen.kind === "oil" ? text.release_continuous : text.release_outfall_hours} <input type="number" min="0" bind:value={continuousHours} /></label>
+            <label>{chosen.amount.unit === "kg" ? text.release_mass : chosen.kind === "oil" ? text.release_volume_oil : text.release_volume_effluent}{ongoing ? text.release_per_hour : ""} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
+            <label><input type="checkbox" bind:checked={ongoing} /> {text.release_ongoing}</label>
+            {#if ongoing}
+              <span class="note">{text.release_ongoing_note.replace("{hours}", String(ongoingHours())).replace("{total}", ((amount && amount > 0 ? amount : chosen.amount.default) * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " " + chosen.amount.unit)}</span>
+            {:else}
+              <label>{chosen.kind === "oil" ? text.release_continuous : text.release_outfall_hours} <input type="number" min="0" bind:value={continuousHours} /></label>
+            {/if}
             {#if chosen.cleanup}
               <label><input type="checkbox" bind:checked={boom} /> {text.cleanup_boom.replace("{ms}", chosen.cleanup.boom_m_s.toFixed(2))}</label>
               <label><input type="checkbox" bind:checked={skim} /> {text.cleanup_skim}</label>
@@ -626,19 +721,43 @@
                 <span class="note">{text.cleanup_skim_note.replace("{pct}", (100 * chosen.cleanup.efficiency).toFixed(0))}</span>
               {/if}
             {/if}
-            <span class="note">{chosen.note} {chosen.floats ? text.release_floats_depth_mean : ""} {substance && substance.id !== chosen.id ? text.release_one_at_a_time : ""}</span>
+            <span class="note">{chosen.note} {chosen.floats && (phone || !ready.views) ? text.release_floats_depth_mean : ""} {substance && substance.id !== chosen.id ? text.release_one_at_a_time : ""}</span>
           {:else}
-            <label>{text.release_mass} <input type="number" min="0" bind:value={mass} /></label>
-            <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
+            <label>{text.release_mass}{ongoing ? text.release_per_hour : ""} <input type="number" min="0" bind:value={mass} /></label>
+            <label><input type="checkbox" bind:checked={ongoing} /> {text.release_ongoing}</label>
+            {#if ongoing}
+              <span class="note">{text.release_ongoing_note.replace("{hours}", String(ongoingHours())).replace("{total}", (mass * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " kg")}</span>
+            {:else}
+              <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
+            {/if}
             <label>{text.release_half_life} <input type="number" min="0" bind:value={halfLifeHours} /></label>
             <label>{text.release_kd} <input type="number" min="0" bind:value={kdLPerKg} /></label>
             {#if substance}<span class="note">{text.release_one_at_a_time}</span>{/if}
+          {/if}
+          {#if draft.mesh && ready.views && !phone}
+            <label>{text.release_behaves}
+              <select bind:value={behaves}>
+                <option value={0}>{text.release_behaves_as_substance}</option>
+                <option value={2}>{text.release_floats}</option>
+                <option value={1}>{text.release_dissolves}</option>
+                <option value={3}>{text.release_sinks}</option>
+              </select>
+            </label>
           {/if}
           {#if mode === "now"}<span class="note">{forecastAhead ? text.release_plays_ahead : text.release_starts_back}</span>{/if}
           <button class="go" onclick={release}>{text.release_go}</button>
           <button onclick={() => (draft = null)}>{text.cancel}</button>
         {:else if placing}
-          <span>{text.click_the_river}</span> <button onclick={() => (placing = false)}>{text.cancel}</button>
+          <span>{text.click_the_river}</span>
+          {#if spillSites.length}
+            <label>{text.spill_site}
+              <select onchange={(e) => placeAtSite(Number((e.target as HTMLSelectElement).value))}>
+                <option value="">{text.spill_site_choose}</option>
+                {#each spillSites as s, i}<option value={String(i)}>{s.name}</option>{/each}
+              </select>
+            </label>
+          {/if}
+          <button onclick={() => (placing = false)}>{text.cancel}</button>
         {:else}
           <button onclick={() => (placing = true)}>{text.add_pollutant}</button>
           {#if balance && balance.released > 0}
@@ -666,7 +785,27 @@
           {#if b.uptake > 0} · {text.mass_uptake}: {b.uptake.toFixed(1)} kg{/if}
           {#if b.buried > 0} · {text.mass_buried}: {b.buried.toFixed(1)} kg{/if}
           {#if b.recovered > 0} · {text.mass_recovered}: {b.recovered.toFixed(1)} kg{/if}
+          {#if b.mouth && b.entered > 0} · {text.mass_inside.replace("{mouth}", b.mouth)}: {b.inside.toFixed(1)} kg · {text.mass_entered.replace("{mouth}", b.mouth)}: {b.entered.toFixed(1)} kg{/if}
         </div>
+        {#if b.arrivals.length}
+          <div class="balance">{text.first_ashore}: {#each b.arrivals as a, i}{i ? " · " : ""}{a.beach} {fmt(a.t)} ({a.kg.toFixed(1)} kg){/each}</div>
+        {/if}
+        {#if releasedDef?.floats && b.mouth && !phone}
+          <div class="balance">
+            <button onclick={comparePhases} disabled={phasesRunning}>{phasesRunning ? text.phases_running : text.phases_run}</button>
+            {#if phases}
+              <table class="phases">
+                <thead><tr><th>{text.phases_start}</th><th>{text.mass_afloat}</th><th>{text.mass_to_air}</th><th>{text.mass_ashore}</th><th>{text.mass_entered.replace("{mouth}", b.mouth)}</th><th>{text.mass_to_ocean}</th><th>{text.first_ashore}</th></tr></thead>
+                <tbody>
+                {#each phases.rows as p}
+                  <tr><td>{fmt(p.start)}</td><td>{p.afloat.toFixed(0)}</td><td>{p.toAir.toFixed(0)}</td><td>{p.ashore.toFixed(0)}</td><td>{p.entered.toFixed(0)}</td><td>{p.toOcean.toFixed(0)}</td><td>{p.first ? `${p.first.beach}, ${fmt(p.first.t)}` : "-"}</td></tr>
+                {/each}
+                </tbody>
+              </table>
+              <span class="unit">{text.phases_note.replace("{hours}", String(phases.hours))}</span>
+            {/if}
+          </div>
+        {/if}
         {#if substance && releasedDef}
           {@const s = substance}
           {@const d = releasedDef}
@@ -715,6 +854,18 @@
             {#each LAYERS as l}<option value={l}>{key(`layer_${l}`)}</option>{/each}
           </select>
         </label>
+        {#if ready?.views && !phone}
+          <label>{text.currents_in_bay}
+            <select value={currents} onchange={(e) => setCurrents(Number((e.target as HTMLSelectElement).value))}>
+              <option value={1}>{text.currents_mean}</option>
+              <option value={2}>{text.currents_surface}</option>
+              <option value={3}>{text.currents_bed}</option>
+            </select>
+          </label>
+          {#if currents !== 1}<span class="unit">{text.currents_note}</span>{/if}
+        {:else if ready?.views && phone}
+          <span class="unit">{text.currents_not_on_phone}</span>
+        {/if}
         {#if ready?.depthLayers.length && (layer === "temperature" || layer === "salinity")}
           <label>{text.depth_in_bay}
             <select value={depth === null ? "" : String(depth)} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setDepth(v === "" ? null : Number(v)); }}>
@@ -729,7 +880,7 @@
           <div class="legend">
             <div class="bar" style={`background: ${lg.gradient}`}></div>
             <div class="ticks">{#each lg.ticks as [x, label]}<span style={`left: ${(x * 100).toFixed(1)}%`}>{label}</span>{/each}</div>
-            <span class="unit">{lg.unit}{layer === "level" ? ` · ${text.legend_river_grey}` : ""}{layer === "temperature" ? ` · ${text.legend_river_temperature}` : ""}{layer === "salinity" ? ` · ${text.legend_rivers_fresh} · ${text.legend_salinity_bay}` : ""}{layer === "sediment" ? ` · ${text.legend_sediment}` : ""}{layer === "depth" ? ` · ${text.legend_depth}` : ""}{layer === "level" && floodFile ? ` · ${text.legend_flood_red}` : ""}</span>
+            <span class="unit">{lg.unit}{regionWord(region, `legend_${layer}`) ? ` · ${regionWord(region, `legend_${layer}`)}` : ""}{layer === "level" && floodFile ? ` · ${text.legend_flood_red}` : ""}</span>
           </div>
         {:else if layer === "plain"}
           <span class="unit">{text.legend_plain}{floodFile ? ` ${text.legend_flood_red}` : ""}</span>
@@ -745,6 +896,15 @@
         <div class="layer">
           <span>{text.overlays}</span>
           {#if x2}<label><input type="checkbox" checked={showX2} onchange={(e) => toggle("x2", (e.target as HTMLInputElement).checked)} /> {text.overlay_x2}</label>{/if}
+          {#if catchment}
+            <label>{text.catchment}
+              <select value={catchmentLag === null ? "" : String(catchmentLag)} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setCatchmentLag(v === "" ? null : Number(v)); }}>
+                <option value="">{text.catchment_off}</option>
+                {#each catchment.c.lags_h ?? [] as lag}<option value={String(lag)}>{text.catchment_lag.replace("{h}", String(lag))}</option>{/each}
+              </select>
+            </label>
+            {#if catchmentLag !== null}<span class="unit">{text.catchment_note.replace("{floods}", String(catchment.c.floods)).replace("{beyond}", String(Math.round(100 * (catchment.c.beyond_open_sea?.[String(catchmentLag)] ?? 0))))}</span>{/if}
+          {/if}
           <label><input type="checkbox" checked={showStations} onchange={(e) => toggle("stations", (e.target as HTMLInputElement).checked)} /> {text.overlay_stations}</label>
           {#if overlays.landmarks?.length}<label><input type="checkbox" checked={showLandmarks} onchange={(e) => toggle("landmarks", (e.target as HTMLInputElement).checked)} /> {text.overlay_landmarks}</label>{/if}
           {#if overlays.structures?.length}<label><input type="checkbox" checked={showStructures} onchange={(e) => toggle("structures", (e.target as HTMLInputElement).checked)} /> {text.overlay_structures}</label>{/if}
@@ -820,6 +980,10 @@
   h1 { font-size: 1.05rem; margin: 0; }
   .disclaimer { font-size: 0.75rem; opacity: 0.8; margin: 4px 0 0; }
   .pages { font-size: 0.75rem; margin: 4px 0 0; display: flex; gap: 0.9rem; }
+  .whatif { font-size: 0.75rem; margin: 6px 0 0; padding: 4px 6px; border-left: 3px solid var(--warn-on-dark); }
+  .whatif a { margin-left: 0.6rem; }
+  .whatif ul { margin: 2px 0 0; padding-left: 1rem; max-height: 6rem; overflow: auto; }
+  .whatif .not, .whatif .assume { opacity: 0.75; }
   .panel { position: absolute; left: 12px; right: 12px; bottom: 12px; background: var(--ground-veil-strong); padding: 10px 12px; border-radius: 8px; display: grid; gap: 8px; font-size: 0.85rem; }
   .error { color: var(--warn-on-dark); }
   .modes, .play, .release { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
