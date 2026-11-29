@@ -25,7 +25,7 @@
 //! system; a handoff edge passes it to another reach, with where it crossed.
 //! Where the water is too shallow to move (a drying mudflat) a parcel waits.
 
-use fdmr_format::FormatError;
+use fdmr_format::{FieldFile, FormatError};
 use fdmr_math::{decay, parcel, rng::Rng};
 
 use crate::particles::{FlowParticles, NetFlow};
@@ -119,6 +119,9 @@ pub struct MeshTracer {
     net: NetFlow<Series>,
     /// Water-quality fields at the nodes (`<day>.quality.fdf`), loaded to be shown.
     quality: Series,
+    /// The same per layer (`<day>.layers.fdf`), each layer its own field
+    /// (`series::layer_name`), loaded to be shown.
+    layered: Series,
     diffusivity: f64,
     /// K at each node, m²/s, where it varies over the mesh (`set_node_diffusivity`).
     node_k: Option<Vec<f64>>,
@@ -184,6 +187,7 @@ impl MeshTracer {
             fields: Series::default(),
             net: NetFlow::default(),
             quality: Series::default(),
+            layered: Series::default(),
             diffusivity,
             node_k: None,
             time: start_time,
@@ -675,6 +679,23 @@ impl MeshTracer {
         Ok(())
     }
 
+    /// Load one day's layered water-quality file (`<day>.layers.fdf`: a 3D
+    /// field file, its layers surface first), to show a layer: layer `k` of
+    /// a field is then a field of its own, `<field>@<k>` (`series::layer_name`).
+    ///
+    /// # Errors
+    /// If the file is not a node file for this mesh.
+    pub fn load_layers(&mut self, bytes: &[u8]) -> Result<(), FormatError> {
+        let f = FieldFile::read_from(&mut &bytes[..])?;
+        if f.elements as usize != self.topo.x.len() {
+            return Err(FormatError::Invalid(
+                "layers file does not match the mesh".into(),
+            ));
+        }
+        self.layered.insert(crate::series::split_layers(&f));
+        Ok(())
+    }
+
     /// A field's value now where each flow particle is, in the order of
     /// `particles()`, linear within its triangle: a water-quality field or one
     /// of the day file's (such as `level`). `NaN` for a field not held. Past the
@@ -710,6 +731,8 @@ impl MeshTracer {
             .map(|&name| {
                 let series = if self.quality.has(name) {
                     &self.quality
+                } else if self.layered.has(name) {
+                    &self.layered
                 } else {
                     &self.fields
                 };
@@ -925,6 +948,53 @@ mod tests {
         // Less each node's own mean: the temperature holds steady, so nothing is left.
         let (.., less) = t.particle_snapshot(&["temperature"], true);
         assert!(less.iter().all(|v| v.abs() < 1e-4), "{less:?}");
+    }
+
+    #[test]
+    fn each_layer_of_a_layered_file_is_shown_as_its_own_field() {
+        let mut t = tracer(0.0, 0.0, 0.0);
+        let n = t.topo.x.len();
+        // Three layers, saltier with depth: 10, 20 and 30 psu at every node, for 25 hours.
+        let q = FieldFile {
+            reach: "test:layers".into(),
+            dims: 3,
+            elements: u32::try_from(n).unwrap(),
+            layers: 3,
+            steps: 25,
+            t0: 0,
+            step_s: 3600,
+            fields: vec![Field {
+                name: "salinity".into(),
+                unit: "psu".into(),
+                encoding: Encoding::F32,
+                values: (0..25)
+                    .flat_map(|_| (1..=3).flat_map(|k| vec![10.0 * k as f32; n]))
+                    .collect(),
+            }],
+        };
+        let mut b = Vec::new();
+        q.write_to(&mut b).unwrap();
+        t.load_layers(&b).unwrap();
+        t.seed_flow_particles(50);
+        for (k, want) in [(0, 10.0), (1, 20.0), (2, 30.0)] {
+            let v = t.particle_values(&crate::series::layer_name("salinity", k));
+            assert!(
+                !v.is_empty() && v.iter().all(|x| (x - want).abs() < 1e-4),
+                "layer {k}: {v:?}"
+            );
+        }
+        // The layered file does not stand in for the depth-averaged one.
+        assert!(t.particle_values("salinity").iter().all(|v| v.is_nan()));
+        // A file for another mesh is refused.
+        let mut other = q.clone();
+        other.elements += 1;
+        let values = other.values_per_field();
+        for f in &mut other.fields {
+            f.values = vec![0.0; values];
+        }
+        let mut b2 = Vec::new();
+        other.write_to(&mut b2).unwrap();
+        assert!(t.load_layers(&b2).is_err());
     }
 
     #[test]

@@ -647,6 +647,10 @@
        "name": "first-order"
       },
       {
+       "process": "layer-remap",
+       "name": "conservative-overlap"
+      },
+      {
        "process": "vertical",
        "name": "well-mixed",
        "profile": true
@@ -720,6 +724,29 @@
        "file": "regions/sf-bay-delta/bay.toml",
        "at": "quality.stations",
        "summary": "20 entries: China Camp (SF Bay NERR), San Francisco Bar buoy (NDBC 46237), Exploratorium, Pier 15 (CeNCOOS), Tiburon, Romberg Tiburon Center pier (CeNCOOS), Alameda (NOAA), Richmond (NOAA), Port Chicago (NOAA), Suisun Bay at Benicia Bridge, Carquinez Strait at Carquinez Bridge, San Francisco Bay at Richmond-San Rafael Bridge, San Francisco Bay at Alcatraz Island, San Francisco Bay at Pier 17, San Francisco Bay at San Mateo Bridge, South San Francisco Bay at Dumbarton Bridge, Martinez, Port Chicago, Grizzly Bay, Mallard Island, Collinsville, Antioch"
+      },
+      {
+       "name": "layers",
+       "sources": [
+        "regions/sf-bay-delta/bay.toml"
+       ],
+       "note": "surface, middle and bed thirds of the depth, from NOAA's 20 sigma layers; the reason is given there, the check against USGS's cruise profiles in tools/validation/bay_layers",
+       "file": "regions/sf-bay-delta/bay.toml",
+       "at": "layers",
+       "value": {
+        "scheme": "sigma",
+        "bounds": [
+         0.0,
+         0.333333,
+         0.666667,
+         1.0
+        ],
+        "names": [
+         "surface",
+         "middle",
+         "bed"
+        ]
+       }
       }
      ],
      "ports": [
@@ -729,7 +756,14 @@
        "joins": "delta:cut:bay",
        "role": "takes-flow",
        "layers": {
-        "scheme": "single"
+        "scheme": "sigma",
+        "bounds": [
+         0.0,
+         0.333333,
+         0.666667,
+         1.0
+        ],
+        "remap": "conservative-overlap"
        },
        "quantities": [
         "discharge",
@@ -737,7 +771,7 @@
         "temperature",
         "parcels"
        ],
-       "note": "The mesh's flow across the join is made DSM2's, hour by hour (bay.toml).",
+       "note": "The mesh's flow across the join is made DSM2's, hour by hour (bay.toml). The Delta is depth-averaged: its salinity and temperature meet each layer as the remapping spreads one layer (the well-mixed profile).",
        "other": {
         "block": "delta",
         "port": "bay"
@@ -748,7 +782,13 @@
        "joins": "boundary:tide:noaa-sfbofs",
        "role": "takes-level",
        "layers": {
-        "scheme": "single"
+        "scheme": "sigma",
+        "bounds": [
+         0.0,
+         0.333333,
+         0.666667,
+         1.0
+        ]
        },
        "quantities": [
         "level",
@@ -4043,6 +4083,16 @@
     "visser1997"
    ]
   },
+  "conservative-overlap": {
+   "kind": "all",
+   "what": "Values moved from one layer scheme to another (a model's own layers to the published ones, or the two sides of a port) by how much each source layer overlaps each destination layer: a state takes the overlap-weighted mean, a per-layer flux is split by thickness, so the depth integral is kept exactly; one layer spreads evenly (well mixed). A correction that would take a layer below zero salinity scales the layers' departures from their depth mean just enough, keeping the mean",
+   "source": "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)",
+   "refs": [
+    "jones1999",
+    "scrip_guide",
+    "zhangshu2010"
+   ]
+  },
   "cross-channel-shear": {
    "kind": "river-routing",
    "what": "Parcels spread by the mechanism behind the dispersion coefficient: each has a place across the channel, moves downstream at the speed there (a parabolic profile, U (1 + c (1/3 - eta^2)), c set so that Taylor's long-time K is Fischer's), and wanders across at Elder's lateral mixing 0.23 d u*, reflected at the banks; far from a release it spreads at Fischer's K, near it as lopsided as the shear makes it",
@@ -4166,7 +4216,7 @@
   },
   "noaa-fvcom-forecast": {
    "kind": "2d-field",
-   "what": "NOAA's operational FVCOM forecast for the bay, depth-averaged and coarsened",
+   "what": "NOAA's operational FVCOM forecast for the bay, coarsened: currents depth-averaged; temperature and salinity depth-averaged and in the region's layers (from NOAA's sigma layers, layer-remap)",
    "source": "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)",
    "refs": [
     "noaa_ofs",

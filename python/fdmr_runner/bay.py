@@ -23,6 +23,11 @@ outflow forecast: the latest measured daily outflow (bay.toml [extension]),
 moved by however much DSM2's tidally averaged flow across the Delta's join to
 the Bay changes after it (`--store`, `--delta`). Temperature and salinity are
 held at NOAA's last forecast hour there.
+
+With bay.toml [layers], temperature and salinity are also published in those
+layers (issue #122): NOAA's own sigma layers remapped to them conservatively
+(fdmr_plugins.layers), corrected as the depth means are, so that their depth
+mean is always the published depth-averaged field.
 """
 
 from __future__ import annotations
@@ -95,41 +100,85 @@ def prepare(cfg: dict, work: Path, cycle: int) -> tuple[Layout, mesh.Coarse, dic
     return layout, coarse, edges
 
 
-def fetch_hour(cfg: dict, layout: Layout, coarse: mesh.Coarse, t: int, source: tuple[int, str, int], path: Path, quality: bool = True) -> str:
-    url = noaa_ofs.file_url(cfg["ofs"], *source)
-    lo, hi = layout.span() if quality else layout.span(fields.FLOW_VARS)
-    when, f = fields.hour(layout, noaa_ofs.fetch_range(url, lo, hi), lo, coarse, quality)
-    if when != t:
-        raise ValueError(f"{url} holds {stamp(when)}, not {stamp(t)}: the file layout may have changed")
+def layer_scheme(cfg: dict, work: Path) -> tuple[np.ndarray, np.ndarray] | None:
+    """NOAA's own sigma interfaces (from the whole file kept in WORK_DIR) and
+    the published layers' (bay.toml [layers]), or None for a Bay published
+    depth-averaged only."""
+    lc = cfg.get("layers")
+    if not lc:
+        return None
+    from fdmr_plugins.layers import check_bounds
+
+    return fields.sigma_interfaces(work / "template.nc"), check_bounds(lc["bounds"])
+
+
+def save_hour(path: Path, f: dict) -> None:
     tmp = path.with_suffix(".tmp.npz")
     np.savez(tmp, **f)
     tmp.replace(path)
+
+
+def fetch_hour(cfg: dict, layout: Layout, coarse: mesh.Coarse, t: int, source: tuple[int, str, int], path: Path, quality: bool = True,
+               layers: tuple[np.ndarray, np.ndarray] | None = None) -> str:
+    url = noaa_ofs.file_url(cfg["ofs"], *source)
+    lo, hi = layout.span() if quality else layout.span(fields.FLOW_VARS)
+    when, f = fields.hour(layout, noaa_ofs.fetch_range(url, lo, hi), lo, coarse, quality, layers if quality else None)
+    if when != t:
+        raise ValueError(f"{url} holds {stamp(when)}, not {stamp(t)}: the file layout may have changed")
+    save_hour(path, f)
     return url.rsplit("/", 1)[1]
 
 
-def gather(cfg: dict, work: Path, layout: Layout, coarse: mesh.Coarse, now: int, latest: int, days: int) -> dict[int, Path]:
-    """Every hour from `days` back to the end of the latest forecast, fetched if missing."""
+def has_layers(path: Path, bounds: np.ndarray) -> bool:
+    """Whether a kept hour holds the published layers, in this scheme."""
+    with np.load(path) as d:
+        return "layer_bounds" in d.files and len(d["layer_bounds"]) == len(bounds) and np.allclose(d["layer_bounds"], bounds, atol=1e-5)
+
+
+def add_layers(cfg: dict, layout: Layout, coarse: mesh.Coarse, t: int, source: tuple[int, str, int], path: Path,
+               layers: tuple[np.ndarray, np.ndarray]) -> None:
+    """A kept hour given the published layers: only temperature and salinity
+    fetched again (a third of the bytes), the rest kept as it is."""
+    url = noaa_ofs.file_url(cfg["ofs"], *source)
+    lo, hi = layout.span(fields.QUALITY_VARS)
+    block = noaa_ofs.fetch_range(url, lo, hi)
+    if fields.when_of(layout, block, lo) != t:
+        raise ValueError(f"{url} does not hold {stamp(t)}: the file layout may have changed")
+    with np.load(path) as d:
+        f = {k: d[k] for k in d.files}
+    f.update(fields.layers_of(layout, block, lo, coarse, *layers))
+    save_hour(path, f)
+
+
+def gather(cfg: dict, work: Path, layout: Layout, coarse: mesh.Coarse, now: int, latest: int, days: int,
+           layers: tuple[np.ndarray, np.ndarray] | None = None) -> dict[int, Path]:
+    """Every hour from `days` back to the end of the latest forecast, fetched if
+    missing; with `layers`, a kept hour without the published layers (kept
+    before they were published, or in another scheme) is given them."""
     hours_dir, fc_dir = work / "hours", work / "forecast" / stamp(latest)
     hours_dir.mkdir(parents=True, exist_ok=True)
     fc_dir.mkdir(parents=True, exist_ok=True)
     start = (now - days * DAY) // HOUR * HOUR
     want: dict[int, Path] = {}
-    todo = []
+    todo, upgrade = [], []
     for t in range(start, latest + cfg["forecast_hours"] * HOUR + 1, HOUR):
         path = (hours_dir if t <= latest else fc_dir) / f"{stamp(t)}.npz"
         want[t] = path
         if not path.exists():
             todo.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest), path))
+        elif layers is not None and not has_layers(path, layers[1]):
+            upgrade.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest), path))
     failed = 0
     with ThreadPoolExecutor(4) as pool:
-        futures = {pool.submit(fetch_hour, cfg, layout, coarse, t, src, p): t for t, src, p in todo}
+        futures = {pool.submit(fetch_hour, cfg, layout, coarse, t, src, p, True, layers): t for t, src, p in todo}
+        futures.update({pool.submit(add_layers, cfg, layout, coarse, t, src, p, layers): t for t, src, p in upgrade})
         for fut, t in futures.items():
             try:
                 fut.result()
             except Exception as e:  # one missing hour must not stop the rest
                 failed += 1
                 print(f"{stamp(t)} FAILED {e}", flush=True)
-    print(f"hours: {len(want)} wanted, {len(todo) - failed} fetched, {failed} failed", flush=True)
+    print(f"hours: {len(want)} wanted, {len(todo)} fetched and {len(upgrade)} given layers, {failed} failed", flush=True)
     # Older forecasts and hours long past are not needed again.
     for old in (work / "forecast").iterdir():
         if old != fc_dir:
@@ -633,8 +682,9 @@ def extension_hours(cfg: dict, fit: extend.Fit, hours: dict[int, Path], latest: 
     base = dict(np.load(hours[last]))
     joined = extend.join(base, {k: v[0] for k, v in pred.items()}, {k: v[1:] for k, v in pred.items()}, (t - last) / HOUR)
     print(f"extension: {len(t)} hours to {stamp(int(t[-1]))}; outflow {how}", flush=True)
-    return {int(tt): {**{k: joined[k][i] for k in joined}, "temperature": base["temperature"], "salinity": base["salinity"]}
-            for i, tt in enumerate(t)}
+    # Temperature and salinity held at the forecast's last hour, in its layers too.
+    held = {k: base[k] for k in ("temperature", "salinity", "layer_bounds", *(fields.layered_key(f) for f in fields.LAYERED)) if k in base}
+    return {int(tt): {**{k: joined[k][i] for k in joined}, **held} for i, tt in enumerate(t)}
 
 
 def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours: dict[int, Path | dict], now: int, latest: int, out_root: Path,
@@ -652,7 +702,7 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
     k = mesh.diffusivity(coarse, data)  # each node's own mixing (#10), from the hours published
     (pub / "geometry" / f"{reach}.json").write_text(json.dumps(mesh.geometry(coarse, reach, edges, k), separators=(",", ":"), allow_nan=False), encoding="utf-8")
     start, end = min(data), max(data) + HOUR
-    days = fields.write_days(data, reach, pub / reach, start, end, depth=np.asarray(coarse.depth, dtype=np.float32))
+    days, layered_days = fields.write_days(data, reach, pub / reach, start, end, depth=np.asarray(coarse.depth, dtype=np.float32))
     reaches = load_region(region_dir).reaches
     rc = next((r for r in reaches if r["id"] == reach), {})
     solid, floor = writer.certainty_for(reaches, reach)  # region.toml only (#77)
@@ -667,6 +717,12 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
         "flow_source": f"{rc.get('flow_source', 'noaa-ofs')} cycle {stamp(latest)}",
         **(extras or {}),
     }
+    lc = cfg.get("layers")
+    if lc and layered_days:
+        # Temperature and salinity per layer (format 1.2, issue #122): the
+        # scheme, its layers' names, and the days with a layers file.
+        entry["layered"] = {"file": "layers", "scheme": lc["scheme"], "bounds": [round(float(b), 6) for b in lc["bounds"]],
+                            "names": list(lc["names"]), "fields": list(fields.LAYERED), "days": layered_days}
     (pub / "reach.json").write_text(json.dumps(entry, separators=(",", ":")), encoding="utf-8")
     writer.swap_link(out_root, pub.name)
     writer.prune_folders(out_root, keep, pub.name)
@@ -707,7 +763,7 @@ def main(argv: list[str] | None = None) -> int:
         archive(cfg, work, layout, coarse, latest, x["fit_days"], x["fit_every_h"])
         print(f"archive in {time.time() - t:.0f} s", flush=True)
     t = time.time()
-    hours = gather(cfg, work, layout, coarse, now, latest, args.days or cfg.get("days_back", 14))
+    hours = gather(cfg, work, layout, coarse, now, latest, args.days or cfg.get("days_back", 14), layer_scheme(cfg, work))
     print(f"gathered in {time.time() - t:.0f} s", flush=True)
     extras: dict = {}
     problems: list[dict] = []  # what failed in this run, published with it (#55)

@@ -60,6 +60,7 @@ Water at one place often moves differently at different depths. In a salt wedge,
 
 ```toml
 layers = { scheme = "sigma", n = 10 }                  # fractions of the local depth, surface to bed
+layers = { scheme = "sigma", bounds = [0, 0.4, 1] }    # the same, its interfaces given: here two layers, the top 40% and the rest
 layers = { scheme = "z", levels = [0, -2, -5, -10, -20] }   # fixed levels, m on the block's datum
 layers = { scheme = "two-layer" }                      # an upper and a lower layer, with the interface's level a quantity
 layers = { scheme = "single" }                         # depth-averaged: one layer, the whole depth
@@ -72,7 +73,7 @@ layers = { scheme = "single" }                         # depth-averaged: one lay
   - `power-law`;
   - `two-layer-exchange`: estuarine circulation from a density difference, needing the salinity difference;
   - `rouse`: suspended sediment concentrated toward the bed, needing settling velocity and shear velocity.
-- **Mismatched schemes** are joined by conservative remapping. Each layer's flux is redistributed by overlap of depth, so the total over depth is kept exactly. The remapping is a named law too.
+- **Mismatched schemes** are joined by conservative remapping. Each layer's flux is redistributed by overlap of depth, so the total over depth is kept exactly. The remapping is a named law too: a port whose scheme differs from the other side's names it, `layers = { ..., remap = "conservative-overlap" }`, a law of the maths register's `layer-remap` part. A state (a concentration, a temperature) takes the overlap-weighted mean of the layers it covers; one layer meeting several spreads by the single side's `laws.vertical` profile (`well-mixed`: the same value in each).
 - **The free surface and the bed** are quantities at every port: `level` (water surface) and `bed_level`. So depth, and the layers' positions, are always known.
 
 ## 4. Who sets what: roles
@@ -160,12 +161,12 @@ Units are always SI, and a block converts at its own edge (DSM2's feet stay insi
   - every unit is SI and matches;
   - every law named is in the maths register;
   - every value has a source;
-  - joined ports agree (place, normal, roles, layers).
+  - joined ports agree (place, normal, roles, and layers: the same scheme, or a remapping law named where they differ).
 - **Gaps are listed, not hidden.** Where a join needs something one side cannot give, the default used is an assumption on the assumptions page, with what would replace it.
 
 ## 9. How it maps to what runs today
 
-- The published format ([format.md](format.md)) is the contract's first concrete port: between the model runner's blocks and the compute engine. Its field files already have a depth axis (`layers`), with one layer everywhere so far. Its handoffs (cuts, junctions, outlets) are ports.
+- The published format ([format.md](format.md)) is the contract's first concrete port: between the model runner's blocks and the compute engine. Its field files have a depth axis (`layers`). The Bay publishes its temperature and salinity in three sigma layers as well as depth-averaged (format 1.2, `<day>.layers.fdf`); every other field has one layer. Its handoffs (cuts, junctions, outlets) are ports.
 - **The solver's `Element` interface** (`fdmr_math::saint_venant`) is the contract inside one solver, a `shares` port: an element declares the nodes it joins, its own unknowns and equations, and the flows it exchanges.
 - **The maths register** (`python/fdmr_plugins/registry.py`, `docs/maths.md`) is where laws are named, sourced and tested.
 - **The assumptions page** (`assumptions.html`) is where an instance's choices and gaps are shown, place by place.
@@ -174,6 +175,7 @@ Block descriptors and their checker (#119):
 - **Descriptors** are files, one per block running today: `regions/<region>/blocks/<block id>.toml`. Each names its reach in `region.toml` (`block.reach`). Its values point at the region files that hold the numbers (`file`, and `at` for a place in a TOML file), so a number is written once.
 - **A port's `joins`** names the other side as `<block>:<kind>:<id>`: the port of that block with that `id`, and that `kind` (`port` when it gives none). The two ports must point at each other.
 - **`supplied`** on a port names where a quantity comes from when it is not the other side: a boundary, or a source. Many of the Delta's inflows are like this: DSM2 takes its flow from the gauge, and the river hands on only its parcels.
+- **The first layered ports** (#122) are the Bay's: its temperature and salinity in the layers `bay.toml` [layers] gives (surface, middle and bed thirds), made from NOAA's 20 sigma layers by the same remapping law (`conservative-overlap`, `fdmr_plugins.layers`). Its currents are depth-averaged, spread evenly over the layers (`laws.vertical`). The Delta's side of its join stays single-layer: the Bay's port names the remapping, and the Delta's value meets every layer as the well-mixed profile gives it (`fdmr_plugins.fvcom.correct.seam`).
 - **Every join is one-way so far.** The side the water leaves declares `takes-level` and the side it enters `takes-flow`, but no level is handed back to a river, the Delta or a canal.
 - **The checker**, `tools/check_contract.py`, validates every descriptor against this document, the registry, the maths register and `references.toml`, and writes `ui/public/blocks.json` for the blocks page (`blocks.html`). It runs in CI.
 - **Quantities the registry lacks** are FDMR's extensions, `contract/x-fdmr.toml`: the dew point and cloud cover the heat budgets take from the weather.
@@ -181,6 +183,5 @@ Block descriptors and their checker (#119):
 What does not exist yet:
 - ports' `where`, `normal` and `time` in the descriptors (the joins' places are worked out from the geometry at run time);
 - units on ports: a port's quantities take the registry's units, so the checker has none to compare;
-- more than one layer anywhere;
-- conservative remapping between layer schemes;
+- layers anywhere but the Bay's temperature and salinity (its currents, and every other block, are depth-averaged);
 - interval totals at the joins between our blocks (the Delta-to-Bay join corrects flows hour by hour instead).

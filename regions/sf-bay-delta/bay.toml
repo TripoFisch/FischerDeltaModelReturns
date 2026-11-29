@@ -67,6 +67,26 @@ deeper_than_m = 15.0
 id = "delta"
 east_of = -121.802
 
+# Salinity and temperature in layers as well as depth-averaged (issue #122):
+# NOAA's own 20 even sigma layers (read from its files' siglev, checked 28 Nov
+# 2026) remapped to these by conservative overlap (fdmr_plugins.layers), so
+# their depth mean is the depth-averaged field exactly. Interfaces are
+# fractions of the local depth, surface 0 to bed 1. Why this scheme:
+#  - sigma, as NOAA's own: every place has all three layers, on the shoals as
+#    in the channels, each following the bed, and no layer is ever empty;
+#  - three: the fewest that tell the water at the surface from the water at
+#    the bed with water between them. Stratification is the difference
+#    between the top and the bottom of the water, and that is what the
+#    layers are for;
+#  - equal thirds: each takes six or seven of NOAA's layers, so no published
+#    layer is one model cell, and the depth mean is the plain mean of the
+#    three. Judged against USGS's cruise profiles (tools/validation/bay_layers),
+#    which played no part in choosing it.
+[layers]
+scheme = "sigma"
+bounds = [0.0, 0.333333, 0.666667, 1.0]
+names = ["surface", "middle", "bed"]
+
 # Salinity and temperature: NOAA's, corrected each day by the stations'
 # measured misfit (fdmr_runner.bay.correct_quality). NOAA's Bay reads far too
 # salty from Carquinez Strait into Suisun Bay (31 psu at Martinez against 14

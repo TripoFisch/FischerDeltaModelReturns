@@ -460,10 +460,10 @@ Model kinds and math components are plug-ins behind fixed interfaces, so new one
 
 **Ready for 3D from the start.** So that a 3D plug-in does not mean a rewrite, version 1 builds in the depth axis even though nothing uses it yet:
 
-- The published format allows a depth dimension, in layers. 1D and 2D reaches have one layer.
+- The published format allows a depth dimension, in layers. 1D and 2D reaches have one layer; the Bay's temperature and salinity are also published in three layers as a 3D field file beside its 2D ones (format 1.2, issue #122).
 - A parcel has a depth coordinate. In 1D and 2D reaches it stays undefined and is ignored.
 - The math library separates horizontal movement from vertical mixing, so a vertical-mixing component can be added on its own.
-- The display can show a depth-averaged view, which is all version 1 needs, and later the surface, the bed or a chosen depth, or a slice through the water.
+- The display can show a depth-averaged view, which is all version 1 needs, and later the surface, the bed or a chosen depth, or a slice through the water. The Bay's temperature and salinity can be shown in its top, middle or bottom third (issue #122).
 
 Moving parcels in 3D is heavier work, and may be too much for a phone. A 3D plug-in may therefore have its tracking done by a compute engine on a server (section 4.2), or publish depth-averaged fields for phones and full 3D for desktops. That choice is made when the first 3D plug-in is built.
 

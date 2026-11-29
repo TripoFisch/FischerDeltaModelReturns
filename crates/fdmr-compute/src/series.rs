@@ -16,6 +16,48 @@ pub(crate) struct Series {
     means: RefCell<HashMap<String, Vec<f64>>>,
 }
 
+/// The name a layer of a layered field goes by once split (`split_layers`):
+/// `<field>@<layer>`, layers counted from 0 at the surface.
+#[must_use]
+pub(crate) fn layer_name(field: &str, layer: usize) -> String {
+    format!("{field}@{layer}")
+}
+
+/// A field file with several layers (a 3D field file, docs/format.md) as one
+/// with a single layer, each layer of each field its own field
+/// (`layer_name`), so that a layer is shown as any one-layer field is.
+#[must_use]
+pub(crate) fn split_layers(f: &FieldFile) -> FieldFile {
+    let (n, layers) = (f.elements as usize, f.layers as usize);
+    let mut fields = Vec::with_capacity(f.fields.len() * layers);
+    for fld in &f.fields {
+        for k in 0..layers {
+            let values = (0..f.steps as usize)
+                .flat_map(|s| {
+                    let at = (s * layers + k) * n;
+                    fld.values[at..at + n].iter().copied()
+                })
+                .collect();
+            fields.push(fdmr_format::Field {
+                name: layer_name(&fld.name, k),
+                unit: fld.unit.clone(),
+                encoding: fld.encoding,
+                values,
+            });
+        }
+    }
+    FieldFile {
+        reach: f.reach.clone(),
+        dims: f.dims.min(2),
+        elements: f.elements,
+        layers: 1,
+        steps: f.steps,
+        t0: f.t0,
+        step_s: f.step_s,
+        fields,
+    }
+}
+
 impl Series {
     pub(crate) fn load_day(&mut self, bytes: &[u8], needs: &[&str]) -> Result<(), FormatError> {
         let f = FieldFile::read_from(&mut &bytes[..])?;

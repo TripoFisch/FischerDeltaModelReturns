@@ -79,10 +79,12 @@ Every number the model is set with: in each region's settings and among the mode
 | [62](../regions/sf-bay-delta/bay.toml#L62) | `mesh.open_sea`<br>`deeper_than_m` | `15.0` |  |
 | | **`mesh.handoffs[1]`** | | Edges on the cut hand over to the Delta (region.toml's delta-to-bay handoff): the boundary edges within about a kilometre of it. |
 | [68](../regions/sf-bay-delta/bay.toml#L68) | `mesh.handoffs[1]`<br>`east_of` | `-121.802` |  |
+| | **`layers`** | | Salinity and temperature in layers as well as depth-averaged (issue #122): NOAA's own 20 even sigma layers (read from its files' siglev, checked 28 Nov 2026) remapped to these by conservative overlap (fdmr_plugins.layers), so their depth mean is the depth-averaged field exactly. Interfaces are fractions of the local depth, surface 0 to bed 1. Why this scheme: - sigma, as NOAA's own: every place has all three layers, on the shoals as in the channels, each following the bed, and no layer is ever empty; - three: the fewest that tell the water at the surface from the water at the bed with water between them. Stratification is the difference between the top and the bottom of the water, and that is what the layers are for; - equal thirds: each takes six or seven of NOAA's layers, so no published layer is one model cell, and the depth mean is the plain mean of the three. Judged against USGS's cruise profiles (tools/validation/bay_layers), which played no part in choosing it. |
+| [87](../regions/sf-bay-delta/bay.toml#L87) | `layers`<br>`bounds` | `[0.0, 0.333333, 0.666667, 1.0]` |  |
 | | **`quality`** | | Salinity and temperature: NOAA's, corrected each day by the stations' measured misfit (fdmr_runner.bay.correct_quality). NOAA's Bay reads far too salty from Carquinez Strait into Suisun Bay (31 psu at Martinez against 14 measured, issue #6). Each day, at each station, the measured daily mean less NOAA's at the station's node is spread over the mesh along the water, weighted by inverse distance squared; past the last measured day each station's mean misfit over its last three days is held. The summary in the index gives each station's mean misfit, and the miss left there when the correction is made from the other stations alone.  Measured values are depth means where a station has two sensors (the mean of the upper and lower), like the model's depth-averaged fields. Conductance is turned to salinity by PSS-78. Stations and sensors: USGS's San Francisco Bay continuous network and CDEC, checked 25 Nov 2026; coordinates from USGS monitoring-locations and CDEC station pages. |
-| [86](../regions/sf-bay-delta/bay.toml#L86) | `quality`<br>`near_m` | `2000.0` | a station further than this from every node is not used |
+| [106](../regions/sf-bay-delta/bay.toml#L106) | `quality`<br>`near_m` | `2000.0` | a station further than this from every node is not used |
 | | **`currents_check`** | | The mesh's currents checked against measured surface currents (issue #8): the US IOOS high-frequency radar network's 500 m West Coast product, hourly, through NOAA CoastWatch's ERDDAP (checked 26 Nov 2026: current to within hours; licence "may be used and redistributed for free but is not intended for legal use"; [hfradar](references.md#hfradar); Terrill et al. 2006, Proc. MTS/IEEE Oceans, [terrill2006](references.md#terrill2006)). It covers the Central Bay and the Golden Gate, 37.79-37.90 N; San Pablo Bay has none. Box: south, north, west, east (degrees). |
-| [335](../regions/sf-bay-delta/bay.toml#L335) | `currents_check`<br>`near_m` | `400.0` |  |
+| [355](../regions/sf-bay-delta/bay.toml#L355) | `currents_check`<br>`near_m` | `400.0` |  |
 
 ### blooms.toml
 
@@ -798,11 +800,21 @@ Every number the model is set with: in each region's settings and among the mode
 
 | Where | Constant | Value | Note and source |
 | --- | --- | --- | --- |
-| [python/fdmr_runner/bay.py:50](../python/fdmr_runner/bay.py#L50) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/bay.py:51](../python/fdmr_runner/bay.py#L51) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/bay.py:53](../python/fdmr_runner/bay.py#L53) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
-| [python/fdmr_runner/bay.py:55](../python/fdmr_runner/bay.py#L55) | `MESH_VERSION` | `2` | Raised whenever the coarsening changes, so meshes and hours made the old way are made again. |
-| [python/fdmr_runner/bay.py:359](../python/fdmr_runner/bay.py#L359) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
+| [python/fdmr_runner/bay.py:55](../python/fdmr_runner/bay.py#L55) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/bay.py:56](../python/fdmr_runner/bay.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/bay.py:58](../python/fdmr_runner/bay.py#L58) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
+| [python/fdmr_runner/bay.py:60](../python/fdmr_runner/bay.py#L60) | `MESH_VERSION` | `2` | Raised whenever the coarsening changes, so meshes and hours made the old way are made again. |
+| [python/fdmr_runner/bay.py:408](../python/fdmr_runner/bay.py#L408) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
+| [python/fdmr_runner/bay.py:55](../python/fdmr_runner/bay.py#L55) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/bay.py:56](../python/fdmr_runner/bay.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/bay.py:58](../python/fdmr_runner/bay.py#L58) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
+| [python/fdmr_runner/bay.py:60](../python/fdmr_runner/bay.py#L60) | `MESH_VERSION` | `2` | Raised whenever the coarsening changes, so meshes and hours made the old way are made again. |
+| [python/fdmr_runner/bay.py:408](../python/fdmr_runner/bay.py#L408) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
+| [python/fdmr_runner/bay.py:55](../python/fdmr_runner/bay.py#L55) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/bay.py:56](../python/fdmr_runner/bay.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/bay.py:58](../python/fdmr_runner/bay.py#L58) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
+| [python/fdmr_runner/bay.py:60](../python/fdmr_runner/bay.py#L60) | `MESH_VERSION` | `2` | Raised whenever the coarsening changes, so meshes and hours made the old way are made again. |
+| [python/fdmr_runner/bay.py:408](../python/fdmr_runner/bay.py#L408) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
 | [python/fdmr_runner/calibrate.py:39](../python/fdmr_runner/calibrate.py#L39) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/calibrate.py:49](../python/fdmr_runner/calibrate.py#L49) | `MIN_PAIR_M` | `40_000` | m: a tracer pair at least this far apart, or weather swamps its travel time (below; FDMR's choice) |
 | [python/fdmr_runner/calibrate.py:50](../python/fdmr_runner/calibrate.py#L50) | `MIN_COVER` | `0.25` | a pair corrects only segments it covers at least this share of |

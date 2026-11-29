@@ -247,3 +247,75 @@ def test_a_tidal_mean_compared_as_one_has_no_held_ends():
     assert np.array_equal(missing[e:-e], held[e:-e])
     with pytest.raises(ValueError):
         tidal_mean(x, 4.0, edges="trimmed")
+
+
+def layered_file(tmp_path, n_nodes: int, rng) -> tuple:
+    """A small FVCOM-like field file: 20 even sigma layers of temperature and salinity."""
+    p = tmp_path / "layers.nc"
+    sal = rng.uniform(5, 32, size=(1, 20, n_nodes)).astype("<f4")
+    temp = rng.uniform(8, 20, size=(1, 20, n_nodes)).astype("<f4")
+    siglev = -np.repeat(np.linspace(0, 1, 21)[:, None], n_nodes, axis=1).astype("<f4")
+    with h5py.File(p, "w") as f:
+        f.create_dataset("time", data=np.array([4.3e8]))
+        f.create_dataset("temp", data=temp, chunks=(1, 10, n_nodes))
+        f.create_dataset("salinity", data=sal, chunks=(1, 10, n_nodes))
+        f.create_dataset("siglev", data=siglev)
+    return p, temp, sal
+
+
+def test_published_layers_average_to_the_depth_mean_exactly(tmp_path):
+    from fdmr_plugins.fvcom import fields
+
+    fine = grid_mesh()
+    c = mesh.coarsen(fine, np.ones(len(fine.tri), bool), k=2.0, min_m=150.0, max_m=1000.0)
+    p, temp, sal = layered_file(tmp_path, len(fine.x), np.random.default_rng(5))
+    sigma = fields.sigma_interfaces(p)
+    assert np.allclose(sigma, np.linspace(0, 1, 21))
+    layout = read_layout(p, ("time", "temp", "salinity"))
+    lo, hi = layout.span(fields.QUALITY_VARS)
+    block = p.read_bytes()[lo:hi]
+    thirds = np.array([0.0, 1 / 3, 2 / 3, 1.0])
+    out = fields.layers_of(layout, block, lo, c, sigma, thirds)
+    assert out["salinity_layers"].shape == (3, len(c.x))
+    assert np.allclose(out["layer_bounds"], thirds)
+    for name, raw in (("salinity", sal), ("temperature", temp)):
+        depth_mean = mesh.node_mean(c, raw[0].mean(axis=0))  # as fields.hour makes the depth-averaged field
+        assert np.allclose(out[f"{name}_layers"].mean(axis=0), depth_mean, atol=1e-4)
+    # The surface layer is the mean of NOAA's top six layers and a third of the seventh.
+    top = (sal[0, :6].sum(axis=0) * 0.05 + sal[0, 6] * (1 / 3 - 0.3)) / (1 / 3)
+    assert np.allclose(out["salinity_layers"][0], mesh.node_mean(c, top), atol=1e-4)
+
+
+def test_the_corrections_move_every_layer_and_keep_the_depth_mean():
+    from fdmr_plugins.fvcom import correct
+
+    fine = grid_mesh(nx=10, ny=5, d=100.0)
+    n = len(fine.x)
+    c = mesh.Coarse(fine_node=np.arange(n), lon=fine.lon, lat=fine.lat, x=fine.x, y=fine.y, tri=fine.tri,
+                    depth=np.full(n, 4.0), el_owner=np.zeros(0, int), node_owner=np.zeros(0, int), el_area=np.zeros(0), node_area=np.zeros(0))
+    bounds = np.array([0.0, 1 / 3, 2 / 3, 1.0], dtype=np.float32)
+    layered = np.stack([np.full(n, 10.0), np.full(n, 14.0), np.full(n, 18.0)]).astype(np.float32)  # salty at the bed
+    hours = {DAY + h * 3600: {"salinity": layered.mean(axis=0), "salinity_layers": layered.copy(), "layer_bounds": bounds}
+             for h in range(24)}
+    # A station says the water is 2 psu saltier: every layer moves by 2, the stratification stays.
+    dist = correct.water_distances(c, [0])
+    out, _ = correct.station_correction(dict(hours), sorted(hours), [DAY], "salinity", [0], dist, [{"site": "s", "name": "s"}],
+                                        np.array([[16.0]]))
+    for h in out.values():
+        assert np.allclose(h["salinity"], 16.0, atol=1e-4)
+        assert np.allclose(h["salinity_layers"], layered + 2.0, atol=1e-4)
+    # A station saying the water is fresh (0.5 psu): the mean goes there, and no layer below zero.
+    fresh, _ = correct.station_correction(dict(hours), sorted(hours), [DAY], "salinity", [0], dist, [{"site": "s", "name": "s"}],
+                                          np.array([[0.5]]))
+    for h in fresh.values():
+        assert h["salinity_layers"].min() >= 0.0
+        assert np.allclose(h["salinity_layers"].mean(axis=0), h["salinity"], atol=1e-4)
+    # The network (one layer) meets the layers at the join: at the crossing's node every layer
+    # takes the network's value (the well-mixed profile); further off, NOAA's stratification stays.
+    series = {"salinity": (np.array([DAY, DAY + 86_400.0]), np.array([[5.0], [5.0]]))}
+    correct.seam(out, c, [0], series, 450.0)
+    h = out[DAY]
+    assert np.allclose(h["salinity_layers"][:, 0], 5.0, atol=1e-4)
+    assert np.allclose(h["salinity_layers"].mean(axis=0), h["salinity"], atol=1e-4)
+    far = n - 1
+    assert np.allclose(h["salinity_layers"][:, far], layered[:, far] + 2.0, atol=1e-4)

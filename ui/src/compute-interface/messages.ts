@@ -30,6 +30,9 @@ export type Request = { seq?: number } & (
     }
   | { type: "clear" }
   | { type: "layer"; layer: Layer }
+  /** Show a mesh's layered fields in one depth layer (counted from the surface, as
+   * Ready's `depthLayers`), or the depth mean (null). */
+  | { type: "depth"; depth: number | null }
   /** Show the flow particles on the flow net over the tides, or moment by moment (spec 3.5). */
   | { type: "flow"; net: boolean });
 
@@ -177,6 +180,9 @@ export interface Ready {
   networks: string[];
   /** Mesh reaches (such as a bay), by id: they arrive in later frames. */
   meshes: string[];
+  /** The depth layers a mesh publishes its temperature and salinity in, surface
+   * first, by the names its region gives them; empty where none does. */
+  depthLayers: string[];
 }
 
 export interface Failed {

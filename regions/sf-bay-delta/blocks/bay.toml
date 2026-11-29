@@ -16,30 +16,34 @@ extension = "tides-plus-outflow-fit"
 particles = "advection-random-walk"
 "salinity-from-conductance" = "pss-78"
 decay = "first-order"
-vertical = "well-mixed"
+"layer-remap" = "conservative-overlap"
+vertical = "well-mixed"   # the currents: depth-averaged, the same in every layer
 
 [block.values]
 forecast_hours = { file = "bay.toml", at = "forecast_hours", unit = "h", source = "ref:noaa_ofs" }
 mesh = { file = "bay.toml", at = "mesh", source = "bay.toml", note = "the cut and the coarse spacing, checked against NOAA's mesh" }
 extension = { file = "bay.toml", at = "extension", source = ["ref:noaa_ofs", "ref:cdec"] }
 quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
+layers = { file = "bay.toml", at = "layers", source = "bay.toml", note = "surface, middle and bed thirds of the depth, from NOAA's 20 sigma layers; the reason is given there, the check against USGS's cruise profiles in tools/validation/bay_layers" }
 
 # Ports. Every join is one-way today: the side the water leaves takes-level, the side
 # it enters takes-flow, and no level is handed back (docs/contract.md, section 9).
+# Both are layered (#122): temperature and salinity in the published thirds; the
+# depth-averaged currents, and so the discharge, spread evenly over them (laws.vertical).
 
 [[block.port]]
 id = "delta"
 kind = "edge"
 joins = "delta:cut:bay"
 role = "takes-flow"
-layers = { scheme = "single" }
+layers = { scheme = "sigma", bounds = [0.0, 0.333333, 0.666667, 1.0], remap = "conservative-overlap" }
 quantities = ["discharge", "salinity", "temperature", "parcels"]
-note = "The mesh's flow across the join is made DSM2's, hour by hour (bay.toml)."
+note = "The mesh's flow across the join is made DSM2's, hour by hour (bay.toml). The Delta is depth-averaged: its salinity and temperature meet each layer as the remapping spreads one layer (the well-mixed profile)."
 
 [[block.port]]
 id = "open_sea"
 joins = "boundary:tide:noaa-sfbofs"
 role = "takes-level"
-layers = { scheme = "single" }
+layers = { scheme = "sigma", bounds = [0.0, 0.333333, 0.666667, 1.0] }
 quantities = ["level", "salinity", "temperature", "parcels"]
 note = "West of the Golden Gate (bay.toml [mesh.open_sea]): NOAA's own model sets the water here; parcels that cross leave the model."

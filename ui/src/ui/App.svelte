@@ -44,6 +44,12 @@
     layer = l;
     engine.send({ type: "layer", layer: l });
   }
+  /** The depth layer shown where a mesh publishes layers (index into ready.depthLayers), or null for the depth mean. */
+  let depth = $state<number | null>(null);
+  function setDepth(d: number | null) {
+    depth = d;
+    engine.send({ type: "depth", depth: d });
+  }
   let overlays = $state<Overlays | null>(null);
   let showX2 = $state(false);
   let showStations = $state(false);
@@ -504,6 +510,15 @@
             {#each LAYERS as l}<option value={l}>{key(`layer_${l}`)}</option>{/each}
           </select>
         </label>
+        {#if ready?.depthLayers.length && (layer === "temperature" || layer === "salinity")}
+          <label>{text.depth_in_bay}
+            <select value={depth === null ? "" : String(depth)} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setDepth(v === "" ? null : Number(v)); }}>
+              <option value="">{text.depth_mean}</option>
+              {#each ready.depthLayers as name, k}<option value={String(k)}>{key(`depth_${name}`)}</option>{/each}
+            </select>
+          </label>
+          {#if depth !== null}<span class="unit">{text.depth_note}</span>{/if}
+        {/if}
         {#if legend(layer)}
           {@const lg = legend(layer)!}
           <div class="legend">

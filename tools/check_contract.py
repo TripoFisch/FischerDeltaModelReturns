@@ -13,9 +13,14 @@ Every block that runs has a descriptor, regions/<region>/blocks/<block id>.toml
   - a value has no source, or its source is neither a `ref:` key in
     references.toml nor a file that exists, or it points at a file or a place
     in a file that does not exist;
+  - a port's layers are malformed: a sigma scheme's `n` not a whole number
+    above 0, or its `bounds` not rising from 0 (the surface) to 1 (the bed);
+    or its `remap` is not a law of the maths register's layer-remap part;
   - a joined port's other side is missing or does not point back, or the two
     disagree: normals not opposite, roles not complementary (takes-level with
-    takes-flow, or both shares), layer schemes not the same, or a quantity
+    takes-flow, or both shares), layer schemes not the same without a
+    remapping law named on either side (and, where one side is single-layer,
+    its block's laws.vertical, the profile that spreads it), or a quantity
     only one side has without the source that supplies it (`supplied`);
   - a region with descriptors has a reach (region.toml [[reaches]]) with no
     block, or a handoff (region.toml [[handoffs]]) no port carries.
@@ -296,9 +301,7 @@ class Checker:
             self.bad(w, f"a port at a boundary:{kind} {BOUNDARY_ROLE[kind]}, not {role}")
         if not to_boundary and len(joins.split(":")) != 3:
             self.bad(w, f"joins {joins!r} is neither a boundary nor <block>:<kind>:<id>")
-        scheme = (p.get("layers") or {}).get("scheme")
-        if scheme not in self.c.schemes:
-            self.bad(w, f"layers scheme {scheme!r} is not one of {sorted(self.c.schemes)}")
+        self.layers(w, p.get("layers") or {})
         qs = p.get("quantities", [])
         for q in qs:
             if not self.c.known_quantity(q):
@@ -316,6 +319,36 @@ class Checker:
         if supplied:
             out["supplied"] = {q: [self.shown(region_dir, b) for b in as_list(by)] for q, by in supplied.items()}
         return out
+
+    def layers(self, w: str, lay: dict) -> None:
+        """A port's vertical structure (docs/contract.md, section 3)."""
+        scheme = lay.get("scheme")
+        if scheme not in self.c.schemes:
+            self.bad(w, f"layers scheme {scheme!r} is not one of {sorted(self.c.schemes)}")
+        if scheme == "sigma":
+            n, bounds = lay.get("n"), lay.get("bounds")
+            if (n is None) == (bounds is None):
+                self.bad(w, "a sigma scheme gives either n (even layers) or bounds (its interfaces)")
+            elif n is not None and not (isinstance(n, int) and n > 0):
+                self.bad(w, f"sigma n {n!r} is not a whole number above 0")
+            elif bounds is not None and not (isinstance(bounds, list) and len(bounds) >= 2
+                                             and all(isinstance(b, (int, float)) for b in bounds)
+                                             and bounds[0] == 0 and bounds[-1] == 1
+                                             and all(a < b for a, b in zip(bounds, bounds[1:]))):
+                self.bad(w, f"sigma bounds {bounds!r} do not rise from 0 (the surface) to 1 (the bed)")
+        if "remap" in lay:
+            name = lay["remap"]
+            m = self.names.get(name)
+            if m is None or m[1] != "layer-remap":
+                self.bad(w, f"layers remap {name!r} is not a law of the maths register's layer-remap part")
+            else:
+                self.used_laws[name] = {"kind": m[0], "what": m[2].what, "source": m[2].source,
+                                        "refs": re.findall(r"\bref:([a-z][a-z0-9_]*)", m[2].source)}
+
+    @staticmethod
+    def scheme_of(lay: dict) -> tuple:
+        """What a port's layers are, for comparing two sides (their remap aside)."""
+        return tuple(sorted((k, json.dumps(v)) for k, v in (lay or {}).items() if k != "remap"))
 
     def join(self, region: str, blocks: dict[str, dict]) -> None:
         """Both sides of every join between two blocks agree."""
@@ -340,8 +373,13 @@ class Checker:
                 roles = {p.get("role"), q.get("role")}
                 if roles not in ({"takes-level", "takes-flow"}, {"shares"}):
                     self.bad(w, f"roles {p.get('role')} and {q.get('role')} are not complementary")
-                if (p.get("layers") or {}).get("scheme") != (q.get("layers") or {}).get("scheme"):
-                    self.bad(w, f"layer scheme differs from {other_id}'s")
+                lp, lq = p.get("layers") or {}, q.get("layers") or {}
+                if self.scheme_of(lp) != self.scheme_of(lq):
+                    if "remap" not in lp and "remap" not in lq:
+                        self.bad(w, f"layer scheme differs from {other_id}'s, and neither side names the remapping law that joins them")
+                    for side, lay, blk in ((bid, lp, b), (other_id, lq, other)):
+                        if lay.get("scheme") == "single" and not any(r["process"] == "vertical" for r in blk["laws"]):
+                            self.bad(w, f"{side}'s single-layer side meets layers, and {side} names no laws.vertical to spread it")
                 for q_ in sorted(set(p.get("quantities", [])) - set(q.get("quantities", []))):
                     if q_ not in p.get("supplied", {}):
                         self.bad(w, f"carries {q_}, which {other_id} does not give, and says nothing supplies it")

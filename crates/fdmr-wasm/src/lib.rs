@@ -624,6 +624,19 @@ impl MeshEngine {
             .map_err(|e| JsError::new(&e.to_string()))
     }
 
+    /// Load one day's layered water-quality file (`<day>.layers.fdf`), to show
+    /// a layer: layer `k` of a field is then asked for as `<field>@<k>`,
+    /// layers counted from 0 at the surface.
+    ///
+    /// # Errors
+    /// If it does not match the mesh.
+    pub fn load_layers(&mut self, bytes: &[u8]) -> Result<(), JsError> {
+        self.core
+            .borrow_mut()
+            .load_layers(bytes)
+            .map_err(|e| JsError::new(&e.to_string()))
+    }
+
     /// Everything a frame draws of this reach, each worked out once (#98):
     /// the flow particles with their speeds, the parcels, and each of
     /// `fields` where each flow particle is, `fields.len()` values per

@@ -1,4 +1,4 @@
-# Published flow-field format, version 1.1
+# Published flow-field format, version 1.2
 
 The model runner writes this format and the compute engine reads it (specification sections 4.2 and 8.3). It names no place: every region and every model kind uses it unchanged.
 
@@ -51,13 +51,22 @@ sources: `usgs`, `rws`, ...), seconds from the newest reading the cycle used
 to when the index was written. `forecast_fetch_age_s`: for each source of
 river forecasts (`cnrfc`, `rws`), seconds since the oldest of the forecasts
 used was fetched; the agencies' own issue times are not kept. A cycle is
-version 1.1 when it writes handoffs or a reach of its own time axis or of
-another dimension, else 1.0.
+version 1.2 when a reach publishes fields in layers, 1.1 when it writes
+handoffs or a reach of its own time axis or of another dimension, else 1.0.
 
 **Version 1.1** adds two things, both additive, so a 1.0 reader still reads every 1.0 reach:
 
 - A reach may carry its own `time` block, laid out like the top-level one, and its own `now`. This is for a reach published on its own schedule. For example, the Delta's DSM2 run happens every 6 hours while the river runs hourly. A reach without one uses the top-level `time`.
 - A reach may be a network (`"network": true`); its geometry is described below.
+
+**Version 1.2** adds one thing, also additive: a mesh reach's fields in layers over the depth as well as depth-averaged (issue #122). Its entry carries
+
+```json
+"layered": { "file": "layers", "scheme": "sigma", "bounds": [0.0, 0.333333, 0.666667, 1.0],
+             "names": ["surface", "middle", "bed"], "fields": ["temperature", "salinity"], "days": ["2026-11-14", "..."] }
+```
+
+`bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` names each layer, surface first. Each day in `days` has `<day>.layers.fdf`, a 3D field file (dims 3, `layers` the number of layers, elements the mesh's nodes) holding `fields` per layer. Each layer is the overlap-weighted mean of the source model's own layers within it (conservative remapping, `fdmr_plugins.layers`, the maths register's `layer-remap`), so the layers' thickness-weighted mean is the depth-averaged field in `<day>.quality.fdf`. A reader that does not use layers reads the reach as before.
 
 **Checks published with a reach.** A reach entry may also carry how its model compared with measurements this cycle, for anyone to read. A reader that does not use them ignores them.
 
@@ -174,7 +183,7 @@ A 2D reach is a triangular mesh, such as the Bay's (from NOAA's forecast, coarse
 - `triangles`: node triples, counter-clockwise in `x`, `y`.
 - `edges`: boundary edges that are not land, as node pairs: `open` where water leaves to the open sea, and one list per handoff, named by the reach it hands to. Every other boundary edge is land.
 
-Each day's `<day>.fdf` has one element per node, `u` and `v` (m/s, depth-averaged, east and north) and `level` (m), all linear within each triangle. `<day>.quality.fdf` holds `temperature` (degC) and `salinity` (psu), depth-averaged, and `depth` (m): the water's depth, `depth_m` plus `level` (FVCOM's total depth; none below 0), listed in `bed_fields` as the Delta's is. A 2D reach's steps may differ from the other reaches' (the Bay's are hourly, as NOAA publishes them), and it may end sooner: its entry in `index.json` carries its own `time`.
+Each day's `<day>.fdf` has one element per node, `u` and `v` (m/s, depth-averaged, east and north) and `level` (m), all linear within each triangle. `<day>.quality.fdf` holds `temperature` (degC) and `salinity` (psu), depth-averaged, and `depth` (m): the water's depth, `depth_m` plus `level` (FVCOM's total depth; none below 0), listed in `bed_fields` as the Delta's is. `<day>.layers.fdf` (version 1.2, where the entry has `layered`) holds temperature and salinity in layers. The Bay's layers are the top, middle and bottom thirds of the depth, from NOAA's 20 even sigma layers; why that scheme is in `regions/sf-bay-delta/bay.toml` [layers], and how it compares with USGS's cruise profiles in `tools/validation/bay_layers`. A 2D reach's steps may differ from the other reaches' (the Bay's are hourly, as NOAA publishes them), and it may end sooner: its entry in `index.json` carries its own `time`.
 
 ### Handoffs between reaches (version 1.1)
 
@@ -226,7 +235,7 @@ Little-endian throughout. A file holds one reach for one day.
 | 2 | u16 | length of the reach id, then that many bytes of UTF-8 |
 | 1 | u8 | dimensions: 1, 2 or 3 |
 | 4 | u32 | elements: channel segments (1D) or mesh nodes (2D, 3D) |
-| 4 | u32 | layers: 1 for 1D and 2D; the depth axis is always present (specification section 4.1) |
+| 4 | u32 | layers: 1 for 1D and 2D; the depth axis is always present (specification section 4.1). A mesh reach's layered fields (version 1.2) are a 3D file: its layers, surface first |
 | 4 | u32 | time steps in this file |
 | 8 | i64 | time of the first step, seconds since 1970-01-01 UTC |
 | 4 | u32 | step length in seconds |

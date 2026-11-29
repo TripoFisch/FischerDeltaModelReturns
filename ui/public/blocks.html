@@ -65,10 +65,13 @@ const source = (s) => s.startsWith("ref:") ? refs(s) : s.startsWith("boundary:")
       const where = v.file ? `<a href="${repo}${esc(v.file)}">${esc(v.file)}</a>${v.at ? ` <code>${esc(v.at)}</code>` : ""}` : "";
       return `<tr><td>${esc(v.name)}${v.note ? `<br><span class="note">${esc(v.note)}</span>` : ""}</td><td class="w">${is}</td><td>${where}</td><td>${(v.sources || []).map(source).join("<br>")}</td></tr>`;
     }).join("") + "</table>";
+    // A port's layers: its scheme, its interfaces or layer count where given, and the remapping law that joins it to another scheme.
+    const layers = (l) => esc([l.scheme || "", l.bounds ? `(${l.bounds.join(", ")})` : l.n ? `n = ${l.n}` : ""].join(" ").trim()) +
+      (l.remap ? `<br><span class="note">remapped by ${esc(l.remap)}</span>` : "");
     h += "<h3>Ports</h3><table><tr><th>port</th><th>joins</th><th>role</th><th>layers</th><th>carries</th><th>supplied by</th></tr>" + b.ports.map((p) => {
       const sup = Object.entries(p.supplied || {}).map(([k, by]) => `${q(k)}: ${by.map(source).join(", ")}`).join("<br>");
       return `<tr><td>${esc(p.kind && p.kind !== "port" ? p.kind + " " : "")}${esc(p.id)}${p.note ? `<br><span class="note">${esc(p.note)}</span>` : ""}</td>` +
-        `<td>${joins(p)}</td><td>${esc(p.role || "")}</td><td>${esc((p.layers || {}).scheme || "")}</td><td>${(p.quantities || []).map(q).join(", ")}</td><td>${sup}</td></tr>`;
+        `<td>${joins(p)}</td><td>${esc(p.role || "")}</td><td>${layers(p.layers || {})}</td><td>${(p.quantities || []).map(q).join(", ")}</td><td>${sup}</td></tr>`;
     }).join("") + "</table>";
   }
   out.innerHTML = h;
