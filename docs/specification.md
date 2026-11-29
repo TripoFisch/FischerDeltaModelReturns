@@ -163,10 +163,14 @@ Two pages per region, beside its map and linked from the map's header (issue #13
   - For each process, the law it uses, which can be changed to another the maths register allows for that kind of water.
   - Every value, shown with its source; editing one marks it as a departure.
   - Where each port's inputs come from.
+  Beside the blocks are events, which change no block and run only as a what-if (#130): a dam's release set to a flow over a time, and an island's levee breached.
   What anyone can do with the edits, all in their own browser:
   - save them as a what-if file (docs/format.md, "Model edits");
   - propose them as a change: a patch to the region's data, ready for a pull request, every changed value noted with its old value and sources.
-  Only the owner, with a key kept in their browser, can send a what-if to the runner, which runs it as its own file set beside the live forecast (#130). The public puts no load on the runner.
+  Only the owner, with a key kept in their browser, can send a what-if to the runner, which runs it as its own file set beside the live forecast (#130). The public puts no load on the runner. The editor follows the what-if it sent until it is done:
+  - it says which edits the runner made, and how or why not;
+  - it links to the map showing the result (`?whatif=<id>`);
+  - it lists the region's what-ifs run so far.
 
 The legend follows the choice of colour. Everything in the forecast fades as certainty fades, whatever it is coloured by.
 

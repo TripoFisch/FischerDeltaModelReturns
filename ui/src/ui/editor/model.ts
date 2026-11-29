@@ -101,13 +101,75 @@ export function features(block: string, kind: string, g: LineGeometry | NetworkG
 
 // --- Edits ------------------------------------------------------------------------------------
 
-export type Edit =
+/** A change to a block: its law for a process, a value its descriptor carries, or where a port's input comes from. */
+export type BlockEdit =
   | { block: string; change: "law"; process: string; published: string; to: string }
   | { block: string; change: "value"; name: string; file?: string; at?: string; sources: string[]; published: unknown; to: unknown }
   | { block: string; change: "port"; port: string; quantity: string; published: string; to: string };
 
+/** Something that happens to the model, run as a what-if (#130): a dam's release set, or an island's levee breached. Times are UTC, "YYYY-MM-DDTHH:MMZ". */
+export type Scenario =
+  | { change: "dam-release"; reach: string; flow_m3s: number; from: string; to: string | null }
+  | { change: "levee-breach"; island: string; at: string; width_m?: number; invert_m?: number };
+
+export type Edit = BlockEdit | Scenario;
+
+export const isScenario = (e: Edit): e is Scenario => e.change === "dam-release" || e.change === "levee-breach";
+
 export const editKey = (e: Edit) =>
-  e.change === "law" ? `${e.block}/law/${e.process}` : e.change === "value" ? `${e.block}/value/${e.name}` : `${e.block}/port/${e.port}/${e.quantity}`;
+  e.change === "dam-release" ? `event/release/${e.reach}`
+  : e.change === "levee-breach" ? `event/breach/${e.island}`
+  : e.change === "law" ? `${e.block}/law/${e.process}` : e.change === "value" ? `${e.block}/value/${e.name}` : `${e.block}/port/${e.port}/${e.quantity}`;
+
+/** The reaches whose dam release a what-if can set, as the runner takes them (fdmr_runner.whatif): a river
+ * reach with a release gauge (region.toml, a [[gauges]] entry with role = "release") that does not join
+ * another river (index.json handoffs: a river joined part way along). */
+export function releaseReaches(regionToml: string, joinsRiver: Set<string>): { reach: string; gauge: string }[] {
+  const out: { reach: string; gauge: string }[] = [];
+  for (const part of regionToml.split(/^\[\[gauges\]\][ \t]*$/m).slice(1)) {
+    const body = part.split(/^\[/m)[0];
+    const reach = /^\s*reach\s*=\s*"([^"]+)"/m.exec(body)?.[1];
+    if (!reach || !/^\s*role\s*=\s*"release"/m.test(body) || joinsRiver.has(reach) || out.some((o) => o.reach === reach)) continue;
+    out.push({ reach, gauge: /^\s*name\s*=\s*"([^"]+)"/m.exec(body)?.[1] ?? reach });
+  }
+  return out;
+}
+
+export interface Island {
+  id: string;
+  name: string;
+  /** The breach's own width and bottom, m, where the file gives them. */
+  width_m?: number;
+  invert_m?: number;
+}
+
+/** The islands a what-if may breach (regions/<id>/islands.toml, #130). */
+export function islands(toml: string): Island[] {
+  const out: Island[] = [];
+  let at: { island: Island; breach: boolean } | null = null;
+  const num = (line: string, key: string) => {
+    const m = new RegExp(`^\\s*${key}\\s*=\\s*(?:\\{[^}]*\\bvalue\\s*=\\s*)?(-?[0-9][0-9_.eE+-]*)`).exec(line);
+    return m ? Number(m[1].replaceAll("_", "")) : undefined;
+  };
+  for (const line of toml.split("\n")) {
+    const h = /^\s*\[island\.([A-Za-z0-9_-]+)(\.breach)?\]\s*$/.exec(line);
+    if (h) {
+      let island = out.find((i) => i.id === h[1]);
+      if (!island) out.push((island = { id: h[1], name: h[1] }));
+      at = { island, breach: !!h[2] };
+      continue;
+    }
+    if (/^\s*\[/.test(line)) at = null;
+    if (!at) continue;
+    const name = /^\s*name\s*=\s*"([^"]+)"/.exec(line)?.[1];
+    if (name && !at.breach) at.island.name = name;
+    if (at.breach) {
+      at.island.width_m ??= num(line, "width_m");
+      at.island.invert_m ??= num(line, "invert_m");
+    }
+  }
+  return out;
+}
 
 export interface WhatIf {
   format: "fdmr-model-edit";
@@ -130,12 +192,11 @@ export function whatIf(region: string, title: string, blocks: Blocks, base: { cy
     title,
     created: new Date().toISOString().slice(0, 16) + "Z",
     base: { ...base, contract: blocks.contract },
-    edits: edits.map((e) => ({
-      ...e,
-      descriptor: byId.get(e.block)?.file,
-      // A law chosen from the register keeps its source; a value or a boundary changed departs from its sources.
-      departs: e.change !== "law",
-    })),
-    run: "Not run: running an edited model on request is not built yet (#130). This file is the specification the runner will take.",
+    edits: edits.map((e) =>
+      // An event departs from what was measured or forecast; a law chosen from the register keeps its
+      // source; a value or a boundary changed departs from its sources.
+      isScenario(e) ? { ...e, departs: true } : { ...e, descriptor: byId.get(e.block)?.file, departs: e.change !== "law" },
+    ),
+    run: "Not run here. The owner can send this file to the runner, which runs it as its own file set beside the live forecast (fdmr_runner.whatif, #130).",
   };
 }
