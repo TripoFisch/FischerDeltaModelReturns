@@ -4,14 +4,20 @@
   // (docs/contract.md); pick one to change the law it uses for a process,
   // from those the maths register allows, or any value its descriptor
   // carries, each shown with its source. Edits are kept as a what-if
-  // specification; running one is not built yet (#130), so the file is the output.
+  // specification (docs/format.md, "Model edits"): anyone can download it, or
+  // turn it into a patch to the region's data for a pull request; only the
+  // owner, with a key kept in this browser, can send it to the runner, which
+  // runs it beside the live forecast (#130 builds that side).
   import { onMount } from "svelte";
   import { Map as MapLibre, setWorkerUrl, type ExpressionSpecification, type GeoJSONSource } from "maplibre-gl";
   import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
   import "maplibre-gl/dist/maplibre-gl.css";
   import type { LineGeometry, MeshGeometry, NetworkGeometry } from "../../compute-interface/format";
-  import { data, json, own, region, regionLink, sourceLink, t, type ModelVersion } from "../site";
+  import { data, json, own, page, region, regionLink, settleRegion, sourceLink, t, type ModelVersion } from "../site";
   import { choices, editKey, features, whatIf, type Block, type Blocks, type Edit, type Feature, type ValueRow } from "./model";
+  import { proposal } from "./patch";
+  import { graph as toGraph, relax, type Graph } from "./schematic";
+  import Schematic from "./Schematic.svelte";
 
   setWorkerUrl(mapWorkerUrl);
 
@@ -25,8 +31,20 @@
   let hover = $state<string | null>(null);
   let title = $state("");
   let saved = $state<string | null>(null);
-  const STORE = `fdmr-model-edits-${region}`;
-  let edits = $state<Record<string, Edit>>(JSON.parse(localStorage.getItem(STORE) ?? "{}"));
+  // Edits are kept in this browser, per region, once the region is settled.
+  const store = () => `fdmr-model-edits-${region}`;
+  let edits = $state<Record<string, Edit>>({});
+  let editsLoaded = $state(false);
+  // Geographic, or the schematic graph for dense parts.
+  let layout = $state<"map" | "graph">("map");
+  let schematic = $state<Graph | null>(null);
+  let reachGeoms: { block: string; kind: string; g: LineGeometry | NetworkGeometry | MeshGeometry }[] = [];
+  // The owner's key for sending a what-if to the runner: kept in this browser only, never sent anywhere else.
+  const KEY = "fdmr-owner-key";
+  let ownerKey = $state(localStorage.getItem(KEY) ?? "");
+  let keyOpen = $state(false);
+  let keyDraft = $state("");
+  let sending = $state<string | null>(null);
 
   const regionBlocks = $derived(blocks?.regions[region]?.blocks ?? []);
   const block = $derived(regionBlocks.find((b) => b.id === selected) ?? null);
@@ -44,7 +62,7 @@
     const b = extent.get(id);
     if (map && b) map.fitBounds(b, { padding: { ...PAD, right: Math.min(470, innerWidth / 3) }, maxZoom: 12, duration: 600 });
   }
-  const BASE = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "");
+  const BASE = own("");
 
   function colourBy(normal: string): ExpressionSpecification {
     return ["case", ["==", ["get", "block"], selected ?? ""], C.pick, ["in", ["get", "block"], ["literal", [...edited]]], C.edit, normal] as unknown as ExpressionSpecification;
@@ -62,10 +80,17 @@
     void edited;
     restyle();
   });
-  $effect(() => localStorage.setItem(STORE, JSON.stringify(edits)));
+  $effect(() => {
+    if (editsLoaded) localStorage.setItem(store(), JSON.stringify(edits));
+  });
 
   onMount(async () => {
-    const [b, ix] = await Promise.all([json<Blocks>(own("blocks.json")), json<{ cycle: string; model_version: ModelVersion; reaches: { id: string; kind?: string; dims?: number }[] }>(data("current/index.json"))]);
+    // The region first (from the address or the path), then only its own files.
+    const b = await json<Blocks>(own("blocks.json"));
+    settleRegion(Object.keys(b?.regions ?? {}));
+    edits = JSON.parse(localStorage.getItem(store()) ?? "{}");
+    editsLoaded = true;
+    const ix = await json<{ cycle: string; model_version: ModelVersion; reaches: { id: string; kind?: string; dims?: number }[] }>(data("current/index.json"));
     blocks = b;
     index = ix;
     if (!b || !b.regions[region]) {
@@ -80,6 +105,7 @@
     const geoms = await Promise.all(ix.reaches.map(async (r) => [r, await json<LineGeometry | NetworkGeometry | MeshGeometry>(data(`current/geometry/${r.id}.json`))] as const));
     const feats: Feature[] = [];
     for (const [r, g] of geoms) if (g && byReach.has(r.id)) feats.push(...features(byReach.get(r.id)!, r.kind ?? "", g));
+    reachGeoms = geoms.filter(([r, g]) => g && byReach.has(r.id)).map(([r, g]) => ({ block: byReach.get(r.id)!, kind: r.kind ?? "", g: g! }));
     // Each block's extent, to fit the view to it when it is picked, and the whole model's.
     for (const [r, g] of geoms) {
       const id = byReach.get(r.id);
@@ -203,14 +229,67 @@
   function save() {
     if (!blocks) return;
     const spec = whatIf(region, title.trim() || t("editor_untitled"), blocks, { cycle: index?.cycle, model_version: index?.model_version }, Object.values(edits));
-    const name = `whatif-${region}-${spec.created.replace(/[:]/g, "").slice(0, 13)}.json`;
-    const url = URL.createObjectURL(new Blob([JSON.stringify(spec, null, 1) + "\n"], { type: "application/json" }));
+    const name = `whatif-${region}-${stamp()}.json`;
+    download(name, JSON.stringify(spec, null, 1) + "\n", "application/json");
+    saved = t("editor_saved", { name });
+  }
+  function showGraph() {
+    if (!schematic && reachGeoms.length) {
+      const g = toGraph(reachGeoms);
+      relax(g);
+      schematic = g;
+    }
+    layout = "graph";
+  }
+  function download(name: string, text: string, type: string) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
     const a = document.createElement("a");
     a.href = url;
     a.download = name;
     a.click();
     URL.revokeObjectURL(url);
-    saved = name;
+  }
+  const stamp = () => new Date().toISOString().slice(0, 16).replace(/[:]/g, "");
+  async function propose() {
+    if (!blocks) return;
+    const read = async (p: string) => {
+      try {
+        const r = await fetch(own(p), { cache: "no-store" });
+        return r.ok ? await r.text() : null;
+      } catch {
+        return null;
+      }
+    };
+    const out = await proposal(title.trim() || t("editor_untitled"), region, blocks, Object.values(edits), read);
+    const name = `whatif-${region}-${stamp()}.patch`;
+    download(name, out.text, "text/x-diff");
+    saved = t("editor_proposed", { name, n: out.applied, m: out.manual.length });
+  }
+  // The runner's endpoint for a what-if (#130 defines its side): POST the specification, the owner's key as a bearer token.
+  const ENDPOINT = own("runner/whatif");
+  async function send() {
+    if (!blocks || !ownerKey) return;
+    const spec = whatIf(region, title.trim() || t("editor_untitled"), blocks, { cycle: index?.cycle, model_version: index?.model_version }, Object.values(edits));
+    sending = t("editor_sending");
+    try {
+      const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${ownerKey}` }, body: JSON.stringify(spec) });
+      if (r.status === 404 || r.status === 405) sending = t("editor_send_not_yet");
+      else if (r.status === 401 || r.status === 403) sending = t("editor_send_refused");
+      else if (!r.ok) sending = t("editor_send_failed", { status: r.status });
+      else {
+        const body = (await r.json().catch(() => ({}))) as { id?: string; status?: string };
+        sending = t("editor_sent", { id: body.id ?? "?", status: body.status ?? "queued" });
+      }
+    } catch {
+      sending = t("editor_send_not_yet");
+    }
+  }
+  function saveKey() {
+    ownerKey = keyDraft.trim();
+    if (ownerKey) localStorage.setItem(KEY, ownerKey);
+    else localStorage.removeItem(KEY);
+    keyDraft = "";
+    keyOpen = false;
   }
   const blockName = (id: string) => regionBlocks.find((b) => b.id === id)?.name ?? id;
   const editText = (e: Edit) =>
@@ -220,20 +299,27 @@
 </script>
 
 <div class="editor">
-  <div class="map" bind:this={mapEl}></div>
+  <div class="map" bind:this={mapEl} class:hidden={layout === "graph"}></div>
+  {#if layout === "graph" && schematic}
+    <Schematic graph={schematic} {selected} {edited} colours={C} right={selected ? Math.min(450, innerWidth / 3) : 0} onpick={(b) => (selected = b)} onhover={(b) => (hover = b)} />
+  {/if}
 
   <div class="left">
   <header class="card">
     <h1>{t("editor_title")}</h1>
     <p>{t("editor_intro")}</p>
     <nav>
-      <a href={`./?region=${region}`}>{t("editor_to_map")}</a>
-      <a href={`review.html?region=${region}`}>{t("review_nav")}</a>
+      <a href={page("")}>{t("editor_to_map")}</a>
+      <a href={page("validation/")}>{t("review_nav")}</a>
       {#each Object.entries(blocks?.regions ?? {}) as [id, r]}
         <a href={regionLink(id)} class:on={id === region}>{r.name.split(",")[0]}</a>
       {/each}
     </nav>
-    {#if problem}<p class="problem">{problem}</p>{:else if drawing}<p>{t("editor_drawing")}</p>{/if}
+    <div class="layout" role="radiogroup" aria-label={t("editor_layout")}>
+      <button role="radio" aria-checked={layout === "map"} class:on={layout === "map"} onclick={() => (layout = "map")}>{t("editor_layout_map")}</button>
+      <button role="radio" aria-checked={layout === "graph"} class:on={layout === "graph"} disabled={drawing} onclick={showGraph}>{t("editor_layout_graph")}</button>
+    </div>
+    {#if problem}<p class="problem">{problem}</p>{:else if drawing}<p>{t("editor_drawing")}</p>{:else if layout === "graph"}<p>{t("editor_graph_note")}</p>{/if}
   </header>
 
   <nav class="list card" aria-label={t("editor_blocks")}>
@@ -354,9 +440,22 @@
     <div class="save">
       <input type="text" bind:value={title} placeholder={t("editor_title_placeholder")} aria-label={t("editor_title_placeholder")} />
       <button class="go" disabled={!count} onclick={save}>{t("editor_save")}</button>
+      <button disabled={!count} onclick={propose}>{t("editor_propose")}</button>
+      {#if ownerKey}<button class="send" disabled={!count} onclick={send}>{t("editor_send")}</button>{/if}
       {#if count}<button onclick={() => (edits = {})}>{t("editor_clear")}</button>{/if}
     </div>
-    <p class="note">{saved ? t("editor_saved", { name: saved }) : t("editor_run_note")}</p>
+    <p class="note">
+      {sending ?? saved ?? (ownerKey ? t("editor_run_note_owner") : t("editor_run_note"))}
+      {#if !keyOpen}
+        <button class="link" onclick={() => (keyOpen = true)}>{ownerKey ? t("editor_key_change") : t("editor_key_owner")}</button>
+      {:else}
+        <span class="key">
+          <input type="password" bind:value={keyDraft} placeholder={t("editor_key_placeholder")} aria-label={t("editor_key_placeholder")} autocomplete="off" />
+          <button onclick={saveKey}>{keyDraft.trim() || !ownerKey ? t("editor_key_keep") : t("editor_key_forget")}</button>
+          <button class="link" onclick={() => (keyOpen = false)}>{t("editor_close")}</button>
+        </span>
+      {/if}
+    </p>
   </footer>
 </div>
 
@@ -364,6 +463,13 @@
   :global(html, body, #app) { margin: 0; height: 100%; font-family: system-ui, sans-serif; color: var(--ink); background: var(--ground); }
   .editor { position: relative; height: 100%; overflow: hidden; }
   .map { position: absolute; inset: 0; }
+  .map.hidden { visibility: hidden; }
+  .layout { display: inline-flex; gap: 0; margin: 0.5rem 0 0.2rem; border: 1px solid var(--dolphin-500); border-radius: 6px; overflow: hidden; }
+  .layout button { font: inherit; font-size: 0.8rem; background: transparent; color: var(--ink); border: 0; padding: 0.25rem 0.7rem; cursor: pointer; }
+  .layout button.on { background: var(--chosen); }
+  .key { display: inline-flex; gap: 0.4rem; align-items: center; margin-left: 0.6rem; }
+  .key input { width: 14rem; font: inherit; font-size: 0.8rem; background: var(--dolphin-600); color: var(--ink); border: 1px solid var(--dolphin-500); border-radius: 4px; padding: 0.2rem 0.4rem; }
+  button.send { border-color: var(--cadmium-signal); }
   .card { background: var(--ground-veil); border: 1px solid var(--dolphin-600); border-radius: 8px; padding: 0.7rem 0.9rem; }
   .left { position: absolute; top: 12px; left: 12px; bottom: 130px; width: 22rem; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
   .left > * { pointer-events: auto; }

@@ -6,7 +6,7 @@
   // experiments run with and without past interventions and the region's
   // other checks. Display only: every number is the runner's.
   import { onMount } from "svelte";
-  import { data, json, own, region, regionLink, t, type ModelVersion } from "../site";
+  import { data, json, own, page, region, regionLink, settleRegion, t, type ModelVersion } from "../site";
   import {
     byLead, cells, colour, dayAxis, isSkill, legendStops, MEASURES, rows, span, versionsSeen,
     type Cell, type Experiment, type Forecasts, type Measure, type Point, type RegionChecks, type Row,
@@ -37,12 +37,14 @@
   const qName = (q: string) => t(`reading_${q}`) !== `reading_${q}` ? t(`reading_${q}`) : q === "ssc" ? t("review_ssc") : q;
 
   onMount(async () => {
-    const [f, ix, exps, val, blocks] = await Promise.all([
+    // The region first (from the address or the path), then only its own files.
+    const blocks = await json<{ regions: Record<string, { name: string }> }>(own("blocks.json"));
+    settleRegion(Object.keys(blocks?.regions ?? {}));
+    const [f, ix, exps, val] = await Promise.all([
       json<Forecasts>(data("validation/forecasts.json")),
       json<{ cycle: string; model_version: ModelVersion }>(data("current/index.json")),
       json<{ experiments: { name: string }[] }>(data("experiments/index.json")),
       json<{ regions: Record<string, RegionChecks> }>(own("validation.json")),
-      json<{ regions: Record<string, { name: string }> }>(own("blocks.json")),
     ]);
     forecasts = f;
     all = f ? rows(f) : [];
@@ -123,9 +125,9 @@
 
 <div class="shell">
   <nav class="top">
-    <a class="home" href={`./?region=${region}`}>{t("title")}</a>
+    <a class="home" href={page("")}>{t("title")}</a>
     <span class="here">{t("review_nav")}</span>
-    <a href={`editor.html?region=${region}`}>{t("editor_nav")}</a>
+    <a href={page("editor/")}>{t("editor_nav")}</a>
     <span class="regions">
       {#each regions as [id, name]}
         <a href={regionLink(id)} class:on={id === region} title={name}>{name.split(",")[0]}</a>
