@@ -31,6 +31,27 @@
 //! Water enters and leaves through breaches: faces on the basin's edge,
 //! each either given a level outside (a node's level) or given its share of
 //! a breach's flow.
+//!
+//! A breach may stand on a bank: each of its faces then has a crest, the
+//! top of the ground between the water outside and the cell (a levee, a
+//! river's natural bank, a lowered levee built as a weir). Its sill is the
+//! higher of the crest and the cell's bed, and water crosses it as over a
+//! broad-crested weir (Henderson 1966, ref:henderson1966): with `h1` and
+//! `h2` the levels on the high and the low side above the sill, per unit
+//! width
+//!
+//! ```text
+//! q = sqrt(g) (2 h1 / 3)^(3/2)      while h2 <= 2 h1 / 3 (critical over the crest)
+//! q = h2 sqrt(2 g (h1 - h2))        when the low side drowns it
+//! ```
+//!
+//! which meet where the low side reaches the critical depth, so the flow is
+//! continuous. No loss coefficient is taken: the weir passes the most it
+//! can, the ideal flow (an assumption, listed). A face never passes more in
+//! a step than would bring its cell halfway to the level outside, so the
+//! explicit step cannot overshoot. Ground behind a bank starts dry: water
+//! stands at rest only in the cells joined to the outside, through sills and
+//! beds below its level.
 
 use crate::G;
 
@@ -85,6 +106,50 @@ pub struct Vegetation {
 pub struct Breach {
     pub node: usize,
     pub faces: Vec<(usize, Side)>,
+    /// Each face's crest, m, where the breach stands on a bank (a weir
+    /// between the water outside and the cell); empty for an opening whose
+    /// sill is its cell's bed.
+    pub crest: Vec<f64>,
+}
+
+impl Breach {
+    /// An opening with no bank: its sill is its cells' bed.
+    #[must_use]
+    pub fn open(node: usize, faces: Vec<(usize, Side)>) -> Self {
+        Self {
+            node,
+            faces,
+            crest: Vec::new(),
+        }
+    }
+
+    fn on_bank(&self) -> bool {
+        !self.crest.is_empty()
+    }
+}
+
+/// The flow per unit width over a broad-crested sill, m²/s, from the level
+/// `from` toward the level `to` (negative the other way): critical over the
+/// crest while the low side is below two thirds of the high side's head,
+/// drowned above (Henderson 1966, ref:henderson1966).
+#[must_use]
+pub fn weir_flow(from: f64, to: f64, sill: f64) -> f64 {
+    let (hi, lo, sign) = if from >= to {
+        (from, to, 1.0)
+    } else {
+        (to, from, -1.0)
+    };
+    let h1 = hi - sill;
+    if h1 <= 0.0 {
+        return 0.0;
+    }
+    let h2 = (lo - sill).max(0.0);
+    let q = if h2 <= 2.0 * h1 / 3.0 {
+        G.sqrt() * (2.0 * h1 / 3.0).powf(1.5)
+    } else {
+        h2 * (2.0 * G * (h1 - h2)).sqrt()
+    };
+    sign * q
 }
 
 /// What a breach is given for a stretch of time.
@@ -94,6 +159,10 @@ pub enum Inflow {
     Level(f64, f64),
     /// Its total flow into the basin, m³/s.
     Flux(f64),
+    /// Its total flow into the basin, m³/s, and a level outside, m: on a bank
+    /// the flow is shared among the faces by what each passes at that level
+    /// (elsewhere it is `Flux`).
+    FluxAt(f64, f64),
 }
 
 /// Each breach's flow into the basin over an `advance`, m³/s: its mean, and at the end.
@@ -136,6 +205,73 @@ impl Grid {
 
     fn depth(&self, w: &Water, c: usize) -> f64 {
         self.bed[c].map_or(0.0, |b| (w.eta[c] - b).max(0.0))
+    }
+
+    /// A breach face's sill, m: the higher of its crest, if any, and its cell's bed.
+    fn sill(&self, b: &Breach, f: usize) -> f64 {
+        let bed = self.bed[b.faces[f].0].unwrap_or(f64::INFINITY);
+        b.crest.get(f).map_or(bed, |&c| c.max(bed))
+    }
+
+    /// Still water at `level` in the cells joined to the outside through the
+    /// breaches: from every face whose sill is below the level, through
+    /// cells whose bed is below it. Other cells stand dry. Breaches with no
+    /// bank fill the basin as `at_rest` does.
+    #[must_use]
+    pub fn at_rest_through(&self, level: f64, breaches: &[Breach]) -> Water {
+        let mut w = self.at_rest(level);
+        if !breaches.iter().any(Breach::on_bank) {
+            return w;
+        }
+        let low = |c: usize| self.bed[c].is_some_and(|b| b < level);
+        let mut joined = vec![false; self.bed.len()];
+        let mut stack: Vec<usize> = Vec::new();
+        for b in breaches {
+            for (f, &(c, _)) in b.faces.iter().enumerate() {
+                if self.sill(b, f) < level && low(c) && !joined[c] {
+                    joined[c] = true;
+                    stack.push(c);
+                }
+            }
+        }
+        while let Some(c) = stack.pop() {
+            let (i, j) = (c % self.nx, c / self.nx);
+            let around = [
+                (i > 0).then(|| c - 1),
+                (i + 1 < self.nx).then(|| c + 1),
+                (j > 0).then(|| c - self.nx),
+                (j + 1 < self.ny).then(|| c + self.nx),
+            ];
+            for k in around.into_iter().flatten() {
+                if low(k) && !joined[k] {
+                    joined[k] = true;
+                    stack.push(k);
+                }
+            }
+        }
+        for (c, e) in w.eta.iter_mut().enumerate() {
+            if let Some(b) = self.bed[c] {
+                if !joined[c] {
+                    *e = b;
+                }
+            }
+        }
+        w
+    }
+
+    /// Whether an `advance` would move no water: every cell dry and nothing
+    /// offered over any sill.
+    fn idle(&self, w: &Water, breaches: &[Breach], inflows: &[Inflow]) -> bool {
+        if (0..self.bed.len()).any(|c| self.depth(w, c) > 0.0) {
+            return false;
+        }
+        breaches
+            .iter()
+            .zip(inflows)
+            .all(|(b, inflow)| match *inflow {
+                Inflow::Level(a, z) => (0..b.faces.len()).all(|f| a.max(z) <= self.sill(b, f)),
+                Inflow::Flux(q) | Inflow::FluxAt(q, _) => q == 0.0,
+            })
     }
 
     /// Water held, m³.
@@ -181,6 +317,14 @@ impl Grid {
         let (nx, ny, dx) = (self.nx, self.ny, self.dx);
         let mut through = vec![0.0; breaches.len()];
         let mut last = vec![0.0; breaches.len()];
+        if self.idle(w, breaches, inflows) {
+            // Ground behind its banks, dry, with the water outside below them:
+            // nothing moves, and it costs nothing.
+            return Flows {
+                mean: through,
+                end: last,
+            };
+        }
         let mut t = 0.0;
         // A breach face's index on its own grid, and its sign into the basin.
         let face = |c: usize, s: Side| -> (bool, usize, f64) {
@@ -219,8 +363,24 @@ impl Grid {
                 }
             }
             // 2. Breach faces: a level outside drives its face as an interior
-            // face would; a flux is shared by depth.
+            // face would; a flux is shared by depth. A bank's faces pass
+            // their weir flow, or their share of a flux, directly (`bank`).
+            let mut bank: Vec<(bool, usize, f64)> = Vec::new();
             for (b, inflow) in breaches.iter().zip(inflows) {
+                if b.on_bank() {
+                    let flows = self.bank_flows(w, b, *inflow, frac, step);
+                    for (&(c, s), q) in b.faces.iter().zip(flows) {
+                        let (is_u, k, into) = face(c, s);
+                        let vel = into * q / (self.depth(w, c).max(H_MIN) * dx);
+                        if is_u {
+                            w.u[k] = vel;
+                        } else {
+                            w.v[k] = vel;
+                        }
+                        bank.push((is_u, k, into * q));
+                    }
+                    continue;
+                }
                 let shares = self.shares(w, b);
                 for (&(c, s), share) in b.faces.iter().zip(&shares) {
                     let (is_u, k, into) = face(c, s);
@@ -239,7 +399,7 @@ impl Grid {
                                 (prev + step * G * (outside - w.eta[c]) / dx) / (1.0 + step * fric)
                             }
                         }
-                        Inflow::Flux(q) => {
+                        Inflow::Flux(q) | Inflow::FluxAt(q, _) => {
                             if h < H_MIN {
                                 0.0
                             } else {
@@ -261,6 +421,9 @@ impl Grid {
             let mut fv = vec![0.0; w.v.len()];
             let mut outside_h: Vec<(bool, usize, f64)> = Vec::new();
             for (b, inflow) in breaches.iter().zip(inflows) {
+                if b.on_bank() {
+                    continue;
+                }
                 for &(c, s) in &b.faces {
                     let (is_u, k, into) = face(c, s);
                     let vel = if is_u { w.u[k] } else { w.v[k] } * into;
@@ -307,6 +470,13 @@ impl Grid {
                     fu[k] = w.u[k] * h * dx;
                 } else {
                     fv[k] = w.v[k] * h * dx;
+                }
+            }
+            for &(is_u, k, f) in &bank {
+                if is_u {
+                    fu[k] = f;
+                } else {
+                    fv[k] = f;
                 }
             }
             // 4. No cell gives more than it holds: scale its outflows down.
@@ -375,6 +545,60 @@ impl Grid {
         Flows {
             mean: through.iter().map(|v| v / dt).collect(),
             end: last,
+        }
+    }
+
+    /// Each face's flow into the basin, m³/s, for a breach on a bank, over
+    /// one step of `step` s. A level outside passes the weir's flow, no more
+    /// than would bring the cell halfway to it in the step; a flux is shared
+    /// by what each face would pass at the level given with it, or, if none
+    /// would, among the lowest sills (into the basin) or by depth (out of it).
+    fn bank_flows(&self, w: &Water, b: &Breach, inflow: Inflow, frac: f64, step: f64) -> Vec<f64> {
+        let dx = self.dx;
+        let cell = |f: usize| b.faces[f].0;
+        let n = b.faces.len();
+        match inflow {
+            Inflow::Level(a, z) => {
+                let outside = a + (z - a) * frac;
+                (0..n)
+                    .map(|f| {
+                        let q = dx * weir_flow(outside, w.eta[cell(f)], self.sill(b, f));
+                        let cap = 0.5 * (outside - w.eta[cell(f)]).abs() * dx * dx / step;
+                        q.clamp(-cap, cap)
+                    })
+                    .collect()
+            }
+            Inflow::Flux(q) | Inflow::FluxAt(q, _) => {
+                let mut weights: Vec<f64> = match inflow {
+                    Inflow::FluxAt(_, l) => (0..n)
+                        .map(|f| weir_flow(l, w.eta[cell(f)], self.sill(b, f)).abs())
+                        .collect(),
+                    _ => vec![0.0; n],
+                };
+                if weights.iter().sum::<f64>() <= 0.0 {
+                    weights = if q >= 0.0 {
+                        let low = (0..n)
+                            .map(|f| self.sill(b, f))
+                            .fold(f64::INFINITY, f64::min);
+                        (0..n)
+                            .map(|f| {
+                                if self.sill(b, f) <= low + 0.01 {
+                                    1.0
+                                } else {
+                                    0.0
+                                }
+                            })
+                            .collect()
+                    } else {
+                        (0..n).map(|f| self.depth(w, cell(f))).collect()
+                    };
+                }
+                let total: f64 = weights.iter().sum();
+                weights
+                    .iter()
+                    .map(|wt| if total > 0.0 { q * wt / total } else { 0.0 })
+                    .collect()
+            }
         }
     }
 
@@ -529,10 +753,7 @@ mod tests {
     fn a_breach_given_a_flow_fills_the_basin_by_exactly_that() {
         let g = basin(10, 10, 50.0, 2.0, 0.03);
         let mut w = g.at_rest(0.0);
-        let b = Breach {
-            node: 0,
-            faces: vec![(0, Side::West), (10, Side::West)],
-        };
+        let b = Breach::open(0, vec![(0, Side::West), (10, Side::West)]);
         let v0 = g.volume(&w);
         let q = g.advance(&mut w, 1800.0, &[b], &[Inflow::Flux(20.0)], (0.0, 0.0));
         assert!((q.mean[0] - 20.0).abs() < 1e-9, "{q:?}");
@@ -543,10 +764,7 @@ mod tests {
     fn a_breach_given_a_level_fills_the_basin_to_it() {
         let g = basin(10, 10, 50.0, 2.0, 0.03);
         let mut w = g.at_rest(0.0);
-        let b = Breach {
-            node: 0,
-            faces: vec![(40, Side::West), (50, Side::West)],
-        };
+        let b = Breach::open(0, vec![(40, Side::West), (50, Side::West)]);
         let mut total = 0.0;
         for _ in 0..12 {
             let q = g.advance(
@@ -564,6 +782,112 @@ mod tests {
             (total - 0.5 * 500.0 * 500.0).abs() < 0.03 * 0.5 * 500.0 * 500.0,
             "took in {total} m³"
         );
+    }
+
+    /// Ground beside a river: 10 by 10 cells of 50 m, its bed 1 m (falling to
+    /// 0.5 m at the far side), behind a bank along its west edge whose crest
+    /// is 2 m.
+    fn floodplain() -> (Grid, Breach) {
+        let mut g = basin(10, 10, 50.0, -1.0, 0.04);
+        for (c, b) in g.bed.iter_mut().enumerate() {
+            *b = Some(1.0 - 0.05 * (c % 10) as f64);
+        }
+        let faces: Vec<(usize, Side)> = (0..10).map(|j| (j * 10, Side::West)).collect();
+        let crest = vec![2.0; faces.len()];
+        (
+            g,
+            Breach {
+                node: 0,
+                faces,
+                crest,
+            },
+        )
+    }
+
+    #[test]
+    fn the_weir_is_critical_until_drowned_and_continuous_between() {
+        let h1 = 0.6;
+        let free = weir_flow(2.0 + h1, 0.0, 2.0);
+        assert!((free - G.sqrt() * (2.0 * h1 / 3.0).powf(1.5)).abs() < 1e-12);
+        // Free flow does not depend on the low side while it is below 2/3 of the head.
+        assert!((weir_flow(2.0 + h1, 2.0 + 0.6 * h1, 2.0) - free).abs() < 1e-12);
+        // At the critical depth the drowned law gives the same.
+        let at = 2.0 + 2.0 * h1 / 3.0;
+        assert!((weir_flow(2.0 + h1, at + 1e-9, 2.0) - free).abs() < 1e-6);
+        // Drowned flow falls to nothing as the two sides meet, and runs back the other way.
+        assert!(weir_flow(2.5, 2.499_99, 2.0).abs() < 0.01);
+        assert!((weir_flow(1.0, 2.6, 2.0) + free).abs() < 1e-12);
+        // Below the sill on both sides, nothing.
+        assert!(weir_flow(1.9, 0.0, 2.0).abs() < f64::EPSILON);
+    }
+
+    #[test]
+    fn ground_behind_a_bank_starts_dry_and_stays_dry_below_its_crest() {
+        let (g, b) = floodplain();
+        // The river at 1.5 m stands above the ground (1 m) but below the bank (2 m).
+        let mut w = g.at_rest_through(1.5, std::slice::from_ref(&b));
+        assert!(
+            g.volume(&w).abs() < f64::EPSILON,
+            "the ground behind the bank starts dry"
+        );
+        let open = g.at_rest_through(1.5, &[Breach::open(0, b.faces.clone())]);
+        assert!(g.volume(&open) > 0.0, "without a bank it fills");
+        let q = g.advance(
+            &mut w,
+            3600.0,
+            std::slice::from_ref(&b),
+            &[Inflow::Level(1.5, 1.9)],
+            (0.0, 0.0),
+        );
+        assert!(q.mean[0].abs() < f64::EPSILON && g.volume(&w).abs() < f64::EPSILON);
+    }
+
+    #[test]
+    fn an_overtopped_bank_floods_the_ground_by_the_water_it_passes() {
+        let (g, b) = floodplain();
+        let mut w = g.at_rest_through(1.5, std::slice::from_ref(&b));
+        let mut total = 0.0;
+        let mut first = None;
+        for k in 0..48 {
+            let q = g.advance(
+                &mut w,
+                300.0,
+                std::slice::from_ref(&b),
+                &[Inflow::Level(2.3, 2.3)],
+                (0.0, 0.0),
+            );
+            if k == 0 {
+                first = Some(q.mean[0]);
+            }
+            total += q.mean[0] * 300.0;
+        }
+        // At first the bank passes the weir's free flow along its 500 m.
+        let free = 500.0 * weir_flow(2.3, 0.0, 2.0);
+        let f = first.unwrap();
+        assert!(
+            f > 0.5 * free && f <= free * 1.0001,
+            "first step {f} against {free}"
+        );
+        // The water held is what came over the bank.
+        assert!((g.volume(&w) - total).abs() < 1e-6 * total.max(1.0));
+        // In four hours the ground fills to the river's level.
+        let mean = w.eta.iter().sum::<f64>() / w.eta.len() as f64;
+        assert!((mean - 2.3).abs() < 0.02, "ground water at {mean}");
+    }
+
+    #[test]
+    fn a_flow_given_over_a_bank_reaches_dry_ground_whole() {
+        let (g, b) = floodplain();
+        let mut w = g.at_rest_through(1.5, std::slice::from_ref(&b));
+        let q = g.advance(
+            &mut w,
+            600.0,
+            std::slice::from_ref(&b),
+            &[Inflow::FluxAt(15.0, 2.2)],
+            (0.0, 0.0),
+        );
+        assert!((q.mean[0] - 15.0).abs() < 1e-9, "{q:?}");
+        assert!((g.volume(&w) - 15.0 * 600.0).abs() < 1e-6);
     }
 
     #[test]

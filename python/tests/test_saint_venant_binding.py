@@ -60,7 +60,7 @@ def test_a_flooded_basin_fills_through_its_breach_by_what_the_node_gives():
     # A 1 km square 2D basin, 2 m deep, on a node held 0.3 m above it: it fills
     # to the node's level, and the water it holds is what came through.
     n, dx = 10, 100.0
-    block = (n, n, dx, [-2.0] * (n * n), [0.025] * (n * n), [(0, [(j * n, 0) for j in range(3, 7)])], (-1, -1), ([], [], []))
+    block = (n, n, dx, [-2.0] * (n * n), [0.025] * (n * n), [(0, [(j * n, 0) for j in range(3, 7)], [])], (-1, -1), ([], [], []))
     steps = 72
     z, q, e, _ = fdmr_py.saint_venant_run(
         1, [], [], [], [block], ([0.3], [], [[0.0]]), 300.0, steps, 1, 0.6, 1e-8, [(0, [0.3] * steps)], [], []
@@ -124,7 +124,7 @@ def fill_basin(vegetation, steps=2):
     `steps` steps of 300 s (before the bare basin's first slosh peaks): the
     water it then holds above its start."""
     n, dx = 10, 100.0
-    block = (n, n, dx, [-2.0] * (n * n), [0.025] * (n * n), [(0, [(j * n, 0) for j in range(3, 7)])], (-1, -1), vegetation)
+    block = (n, n, dx, [-2.0] * (n * n), [0.025] * (n * n), [(0, [(j * n, 0) for j in range(3, 7)], [])], (-1, -1), vegetation)
     z, q, e, _ = fdmr_py.saint_venant_run(
         1, [], [], [], [block], ([0.3], [], [[0.0]]), 300.0, steps, 1, 0.6, 1e-8, [(0, [0.3] * steps)], [], []
     )

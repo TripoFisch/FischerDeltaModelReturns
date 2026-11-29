@@ -5222,13 +5222,16 @@
   },
   "saint-venant-preissmann": {
    "kind": "1d-tidal-network",
-   "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; a network built from open data, #23: fdmr_plugins.open_network)",
-   "source": "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)",
+   "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; a network built from open data, #23: fdmr_plugins.open_network); flooded areas in two dimensions (#121), and the ground beside the water as one (#125): it takes water only once the level outside is over its bank's crest, which the water crosses as a broad-crested weir, critical over the crest until the far side drowns it",
+   "source": "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 (ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
    "refs": [
     "cunge1980",
     "delong1997fourpt",
     "dsm2",
-    "dwr2026dsm2input"
+    "dwr2026dsm2input",
+    "vreugdenhil1994",
+    "henderson1966",
+    "usgs3dep_image"
    ]
   },
   "spline-between-outputs": {
@@ -5441,8 +5444,8 @@
     },
     {
      "name": "saint-venant-preissmann",
-     "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; a network built from open data, #23: fdmr_plugins.open_network)",
-     "source": "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)",
+     "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; a network built from open data, #23: fdmr_plugins.open_network); flooded areas in two dimensions (#121), and the ground beside the water as one (#125): it takes water only once the level outside is over its bank's crest, which the water crosses as a broad-crested weir, critical over the crest until the far side drowns it",
+     "source": "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 (ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
      "refs": []
     }
    ],

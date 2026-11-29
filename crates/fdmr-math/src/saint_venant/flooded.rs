@@ -90,7 +90,8 @@ impl Element for Flooded {
     }
 
     fn at_rest(&self, level: f64) -> Vec<f64> {
-        let w = self.grid.at_rest(level);
+        // Ground behind a bank starts dry; open water joined to the node, full.
+        let w = self.grid.at_rest_through(level, &self.breaches);
         let k = self.k();
         let mut own = vec![0.0; 5 * k + w.eta.len() + w.u.len() + w.v.len()];
         for i in 0..k {
@@ -153,8 +154,9 @@ impl Element for Flooded {
 
     fn advance(&self, own: &mut [f64], old: &[f64], dt: f64, theta: f64, params: &[f64]) {
         let mut w = self.water(own);
-        let inflows: Vec<Inflow> = (0..self.k())
-            .map(|i| Inflow::Flux(theta * own[i] + (1.0 - theta) * old[i]))
+        let k = self.k();
+        let inflows: Vec<Inflow> = (0..k)
+            .map(|i| Inflow::FluxAt(theta * own[i] + (1.0 - theta) * old[i], own[3 * k + i]))
             .collect();
         self.grid
             .advance(&mut w, dt, &self.breaches, &inflows, self.wind(params));
