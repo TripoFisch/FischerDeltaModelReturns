@@ -40,7 +40,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - uses: dtolnay/rust-toolchain@stable
+      # rustup comes with GitHub's runner images; the TripoFisch organisation
+      # allows only GitHub-owned and verified actions, so no toolchain action.
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
       # The project's own dependencies and test extras (pyproject.toml), so no
       # test is skipped for a package left out by hand (#87).
       - run: pip install '.[test]' ../crates/fdmr-py ruff
@@ -54,9 +56,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy, rustfmt
+      # rustup comes with GitHub's runner images; the TripoFisch organisation
+      # allows only GitHub-owned and verified actions, so no toolchain action.
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test --release
@@ -66,9 +68,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
+      # rustup comes with GitHub's runner images; the TripoFisch organisation
+      # allows only GitHub-owned and verified actions, so no toolchain action.
+      - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown && rustup default stable
       - run: cargo install wasm-pack --locked
       - run: wasm-pack build crates/fdmr-wasm --target web --release --out-dir ../../ui/src/compute/pkg
       - uses: actions/setup-node@v4
