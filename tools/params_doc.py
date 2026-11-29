@@ -49,7 +49,7 @@ def tracked(pattern: str) -> list[Path]:
         out = subprocess.run(["git", "ls-files", pattern], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         return [ROOT / p for p in sorted(out.split("\n")) if p]
     except (OSError, subprocess.CalledProcessError):
-        return sorted(ROOT.glob(pattern))
+        return sorted(p for p in ROOT.glob(pattern) if ".claude" not in p.parts)  # not agents' worktrees
 
 
 def settings(pattern: str) -> list[Path]:

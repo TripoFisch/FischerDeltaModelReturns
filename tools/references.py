@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TOKEN = re.compile(r"\bref:([a-z][a-z0-9_]*)")
 SCAN = {".py", ".rs", ".toml", ".md", ".sh", ".patch", ".html", ".ts", ".svelte", ".f90"}
-SKIP_DIRS = {"target", "node_modules", "__pycache__", "dist", ".venv", ".git", "pkg"}
+SKIP_DIRS = {"target", "node_modules", "__pycache__", "dist", ".venv", ".git", "pkg", ".claude"}  # .claude: agents' worktrees
 SKIP_FILES = {"references.toml", "docs/references.md", "ui/public/references.json", "tools/references.py"}
 KINDS = {"paper", "book", "chapter", "report", "standard", "data", "software", "web"}
 REQUIRED = ("authors", "year", "title", "kind")

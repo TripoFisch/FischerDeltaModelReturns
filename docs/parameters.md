@@ -373,26 +373,6 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/overlays.py:263](../python/fdmr_runner/overlays.py#L263) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
 | [python/fdmr_runner/overlays.py:264](../python/fdmr_runner/overlays.py#L264) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
 | [python/fdmr_runner/overlays.py:265](../python/fdmr_runner/overlays.py#L265) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:38](../python/fdmr_runner/overlays.py#L38) | `LATEST_S` | `26 * 3600` | a reading older than this is not "latest" |
-| [python/fdmr_runner/overlays.py:61](../python/fdmr_runner/overlays.py#L61) | `CHECK_DAYS` | `14` | each station's readings against the model over this many days |
-| [python/fdmr_runner/overlays.py:62](../python/fdmr_runner/overlays.py#L62) | `MODEL_NEAR_KM` | `1.0` | a station further than this from every channel gets no model value |
-| [python/fdmr_runner/overlays.py:63](../python/fdmr_runner/overlays.py#L63) | `MIN_DAY_HOURS` | `18` | a day's mean needs this many hourly readings, three quarters of the day (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:64](../python/fdmr_runner/overlays.py#L64) | `MIN_CHECK_READINGS` | `24` | a station's check against the model needs this many readings, a day's hourly (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:65](../python/fdmr_runner/overlays.py#L65) | `GATE_DAYS` | `3` | a gate's state is read from its flow over the last this many days (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:66](../python/fdmr_runner/overlays.py#L66) | `DAILY_AGE_DAYS` | `3` | a daily value is posted the day after: one this many days old still counts as latest (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:263](../python/fdmr_runner/overlays.py#L263) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:264](../python/fdmr_runner/overlays.py#L264) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
-| [python/fdmr_runner/overlays.py:265](../python/fdmr_runner/overlays.py#L265) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:38](../python/fdmr_runner/overlays.py#L38) | `LATEST_S` | `26 * 3600` | a reading older than this is not "latest" |
-| [python/fdmr_runner/overlays.py:61](../python/fdmr_runner/overlays.py#L61) | `CHECK_DAYS` | `14` | each station's readings against the model over this many days |
-| [python/fdmr_runner/overlays.py:62](../python/fdmr_runner/overlays.py#L62) | `MODEL_NEAR_KM` | `1.0` | a station further than this from every channel gets no model value |
-| [python/fdmr_runner/overlays.py:63](../python/fdmr_runner/overlays.py#L63) | `MIN_DAY_HOURS` | `18` | a day's mean needs this many hourly readings, three quarters of the day (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:64](../python/fdmr_runner/overlays.py#L64) | `MIN_CHECK_READINGS` | `24` | a station's check against the model needs this many readings, a day's hourly (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:65](../python/fdmr_runner/overlays.py#L65) | `GATE_DAYS` | `3` | a gate's state is read from its flow over the last this many days (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:66](../python/fdmr_runner/overlays.py#L66) | `DAILY_AGE_DAYS` | `3` | a daily value is posted the day after: one this many days old still counts as latest (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:263](../python/fdmr_runner/overlays.py#L263) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:264](../python/fdmr_runner/overlays.py#L264) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
-| [python/fdmr_runner/overlays.py:265](../python/fdmr_runner/overlays.py#L265) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
 | [python/fdmr_runner/pool_water.py:36](../python/fdmr_runner/pool_water.py#L36) | `POINT_SPACING_M` | `60.0` | one point per 60 m x 60 m: dots on water, never more than the eye resolves |
 | [python/fdmr_runner/pool_water.py:37](../python/fdmr_runner/pool_water.py#L37) | `MAX_POINTS` | `1500` | per pool: plenty for the particles a pool holds (8 per km2, worker.ts) |
 | [python/fdmr_runner/pool_water.py:39](../python/fdmr_runner/pool_water.py#L39) | `OUTLINE_TOLERANCE_M` | `15.0` | an outline's simplified line keeps within this of the source's |

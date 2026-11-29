@@ -19,7 +19,7 @@ import tomllib
 from pathlib import Path
 
 CODE_SUFFIXES = {".rs", ".py", ".ts", ".js", ".svelte", ".c", ".f90", ".for", ".sh"}
-SKIP_DIRS = {"target", "node_modules", "__pycache__", "dist", ".venv"}
+SKIP_DIRS = {"target", "node_modules", "__pycache__", "dist", ".venv", ".claude"}  # .claude: agents' worktrees
 
 
 def files(root: Path, suffixes: set[str]) -> list[Path]:
