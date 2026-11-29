@@ -271,12 +271,45 @@ def render_experiments(check: dict, snap: dict | None) -> list[str]:
     return out[1:]
 
 
+def render_land_drains(check: dict, snap: dict | None) -> list[str]:
+    path = ROOT / check["results"]
+    if not path.exists():
+        return ["No results yet: the experiments' runs that record the drains have not been scored."]
+    res = json.loads(path.read_text(encoding="utf-8"))
+    keys = ("n", "bias", "rmse", "correlation", "kge", "willmott")
+    same, season, suisun = [], [], []
+    for law, r in res["laws"].items():
+        a, b = r["same_days"].get("all") or {}, r["season"]["all"]
+        same.append([law, *(cell(a.get(k)) for k in keys), cell(a.get("observed_mean")), cell(a.get("modelled_mean"))])
+        season.append([law, cell(len(r["season"]["islands"])), *(cell(b.get(k)) for k in keys),
+                       cell(b.get("observed_mean")), cell(b.get("modelled_mean"))])
+        u = r.get("suisun_2018")
+        if u:
+            sh = u["shares"]
+            suisun.append([law, *(f"{100 * sh[m]['above_2ppt']:.0f}% / {100 * sh[m]['above_9ppt']:.0f}%"
+                                  for m in ("Apr", "May", "Jul")), "yes" if u["within"]["May"] else "no",
+                           "yes" if u["within"]["Apr-Jul"] else "no"])
+    head = ["Law", "n", "Bias", "RMSE", "r", "KGE", "Willmott d", "Measured mean", "Modelled mean"]
+    out = [f"Scored {res.get('made', '')} on the experiments' as-built runs. uS/cm.", "",
+           "**Same days** (Mayberry Farms, Sherman Island, 2014-15; Arbor Road, 2022-23): each sample against that day's drain.", "",
+           *table(head, same), "",
+           "**Season by island** (MWQI, 1985-2004): each island's median in a calendar month against its modelled drain's "
+           "mean over that month in the four runs.", "",
+           *table(["Law", "Islands", *head[1:]], season)]
+    if suisun:
+        out += ["", "**Suisun's managed wetlands, 2018**: the share of their area whose drain's monthly mean is above 2 ppt "
+                "/ above 9 ppt, against USGS's bounds across 2016-2019 (May: 81-95% / 5-21%; April to July: 64-100% / at "
+                "most 42%).", "",
+                *table(["Law", "April", "May", "July", "May within", "April-July within"], suisun)]
+    return out
+
+
 def render_notes(check: dict, snap: dict | None) -> list[str]:
     return [f"Results kept as prose in {rel(check['results'])}; not yet in the standard measures."]
 
 
 RENDER = {"dye": render_dye, "maryland_dye": render_maryland_dye, "lag_rule": render_lag_rule, "lead_days": render_lead_days, "stations": render_stations,
-          "experiments": render_experiments, "notes": render_notes}
+          "experiments": render_experiments, "land_drains": render_land_drains, "notes": render_notes}
 
 
 # ---- The report --------------------------------------------------------------------------

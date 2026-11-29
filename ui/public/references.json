@@ -1062,7 +1062,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 104,
+     "line": 105,
      "text": "data = \"USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)\""
     },
     {
@@ -1230,7 +1230,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 188,
+     "line": 189,
      "text": "data = \"DSM2's HYDRO as DWR runs it (ref:dsm2)\""
     },
     {
@@ -1424,6 +1424,35 @@
    ]
   },
   {
+   "key": "dwr_wq_discrete",
+   "authors": "California Department of Water Resources",
+   "year": 2026,
+   "title": "Water Quality Data (discrete grab samples): stations, field and lab results",
+   "kind": "data",
+   "in": "California Natural Resources Agency Open Data",
+   "url": "https://data.cnra.ca.gov/dataset/water-quality-data",
+   "note": "DWR's discrete water-quality samples, period of record. Among them the Municipal Water Quality Investigations' (MWQI) grab samples at the Delta islands' agricultural drain pumping plants, about 60 plants on 35 islands, 1985 to 2004 (most 1987 to 1994; Twitchell Island's to 2001), and since 2014 only DWR's Mayberry Farms drainage ditches on Sherman Island (July 2014 to July 2015) and the drain at Arbor Road (2022-2023). Field specific conductance and the laboratory's conductance, uS/cm at 25 C. Queried through the portal's SQL interface (#128).",
+   "checked": "Station, field and lab tables queried, 29 Nov 2026: 2,073 conductance samples at 83 drain stations",
+   "citation": "California Department of Water Resources (2026). Water Quality Data (discrete grab samples): stations, field and lab results. California Natural Resources Agency Open Data. https://data.cnra.ca.gov/dataset/water-quality-data",
+   "used": [
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 203,
+     "text": "data = \"DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref"
+    },
+    {
+     "file": "tools/validation/land_drains/drains_128.py",
+     "line": 12,
+     "text": "1. **DWR's grab samples in the Delta's island drains** (ref:dwr_wq_discrete):"
+    },
+    {
+     "file": "tools/validation/land_drains/drains_128.py",
+     "line": 148,
+     "text": "\"source\": \"ref:dwr_wq_discrete (data.cnra.ca.gov, water-quality-data: stations, field and lab results); \""
+    }
+   ]
+  },
+  {
    "key": "dwr_baydelta_dem",
    "authors": "California Department of Water Resources, Bay-Delta Office, Delta Modeling Section",
    "year": 2025,
@@ -1556,6 +1585,21 @@
      "file": "tools/land_units.py",
      "line": 51,
      "text": "\"source\": f\"ref:dwr_deltacd: https://github.com/{REPO}/tree/{COMMIT}/{FILES} \""
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 204,
+     "text": "held_out = \"the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, ref:dwr_deltacd). The prescribed series: no, DWR ma"
+    },
+    {
+     "file": "tools/validation/land_drains/drains_128.py",
+     "line": 17,
+     "text": "is missing. Each station is placed on its DeltaCD subarea (ref:dwr_deltacd),"
+    },
+    {
+     "file": "tools/validation/land_drains/drains_128.py",
+     "line": 149,
+     "text": "\"subareas and node shares ref:dwr_deltacd (detaw_168_subareas.geojson, drainage_factors_dsm2.csv)\","
     }
    ]
   },
@@ -3452,7 +3496,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 129,
+     "line": 130,
      "text": "held_out = \"the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, ref:dwr2022dsm2cal); 2015 is inside it\""
     }
    ]
@@ -4160,7 +4204,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 164,
+     "line": 165,
      "text": "data = \"ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys\""
     }
    ]
@@ -6446,7 +6490,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 90,
+     "line": 91,
      "text": "data = \"Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2\""
     },
     {
@@ -6953,7 +6997,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 64,
+     "line": 65,
      "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)\""
     }
    ]
@@ -6991,7 +7035,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 64,
+     "line": 65,
      "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)\""
     }
    ]
@@ -7064,17 +7108,17 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 52,
+     "line": 53,
      "text": "data = \"Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)\""
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 64,
+     "line": 65,
      "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)\""
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 76,
+     "line": 77,
      "text": "data = \"Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)\""
     },
     {
@@ -7175,7 +7219,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 90,
+     "line": 91,
      "text": "data = \"Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2\""
     },
     {
@@ -7243,6 +7287,41 @@
      "file": "substances/substances.toml",
      "line": 200,
      "text": "per_100ml = { value = 1.0e5, source = \"ref:rossman2016\", note = \"the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6\" }"
+    }
+   ]
+  },
+  {
+   "key": "schacter2021",
+   "authors": "Schacter, C., Peterson, S., Herzog, M., Hartman, C., Casazza, M., and Ackerman, J.",
+   "year": 2021,
+   "title": "Wetland availability and salinity concentrations for breeding waterfowl in Suisun Marsh, California",
+   "kind": "paper",
+   "in": "San Francisco Estuary and Watershed Science 19(3), article 5",
+   "doi": "10.15447/sfews.2021v19iss3art5",
+   "url": "https://pubs.usgs.gov/publication/70224578",
+   "note": "USGS's surface-water salinity at Grizzly Island's managed wetlands (Suisun Marsh) in April, May and July, 2016 to 2019, with the water's extent from satellite images. Across the periods and years, 64-100% of the wetland area had salinity above 2 ppt (3.6 mS/cm) and up to 42% above 9 ppt (14.8 mS/cm); in May, 81-95% above 2 ppt and 5-21% above 9 ppt. Wetter years (2017, 2019) were fresher than drier (2016, 2018). No data release is linked; the shares are the paper's.",
+   "checked": "USGS publication record and abstract read, 29 Nov 2026 (the article's PDF refused automated download)",
+   "citation": "Schacter, C., Peterson, S., Herzog, M., Hartman, C., Casazza, M., and Ackerman, J. (2021). Wetland availability and salinity concentrations for breeding waterfowl in Suisun Marsh, California. San Francisco Estuary and Watershed Science 19(3), article 5. https://doi.org/10.15447/sfews.2021v19iss3art5",
+   "used": [
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 203,
+     "text": "data = \"DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref"
+    },
+    {
+     "file": "tools/validation/land_drains/drains_128.py",
+     "line": 21,
+     "text": "managed wetlands, April, May and July of 2016 to 2019 (ref:schacter2021):"
+    },
+    {
+     "file": "tools/validation/land_drains/drains_128.py",
+     "line": 73,
+     "text": "PPT2, PPT9 = 3600.0, 14800.0  # uS/cm: USGS's 2 and 9 ppt (ref:schacter2021)"
+    },
+    {
+     "file": "tools/validation/land_drains/drains_128.py",
+     "line": 74,
+     "text": "USGS's bounds across 2016-2019 (ref:schacter2021, abstract): shares of the wetland area."
     }
    ]
   },
@@ -7376,7 +7455,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 152,
+     "line": 153,
      "text": "data = \"USGS's San Francisco Bay cruise profiles (ref:usgs_sfbay_wq)\""
     }
    ]
@@ -8324,12 +8403,12 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 104,
+     "line": 105,
      "text": "data = \"USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)\""
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 140,
+     "line": 141,
      "text": "data = \"USGS field measurements (ref:usgs_waterdata)\""
     },
     {
@@ -8766,12 +8845,12 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 28,
+     "line": 29,
      "text": "data = \"June 1991 rhodamine release, Bimmen to Vuren (Waal) and Hagestein (Lek), digitized from ref:vanmazijk1996 Figs 4.4.20-4.4.21\""
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 40,
+     "line": 41,
      "text": "data = \"15 reach-releases on the Waal, Nederrijn-Lek and IJssel, 1986-1991, ref:vanmazijk1996 Tables 4.4.6-4.4.7\""
     },
     {

@@ -465,7 +465,7 @@ Used in:
 - `regions/sf-bay-delta/blocks/san_joaquin.toml:28`: temperature_stations = { file = "region.toml", at = "stations[reach=san_joaquin]", source = ["ref:cdec", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/stanislaus.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=stanislaus]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
 - `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
-- `tools/validation/checks.toml:104`: data = "USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)"
+- `tools/validation/checks.toml:105`: data = "USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)"
 - `tools/validation/solver/README.md:397`: The tract's own station.** CDEC's FRK stands in the tract's open water (ref:cdec, sensors 9 and 10, every 15 minutes).
 - `tools/validation/storm_inflow/README.md:21`: 3. **The ungauged inflow in past storms.** Daily discharge, water years 2017 to 2026 (USGS daily means; CDEC, ref:cdec, hourly or event values averaged to days). A storm is a run of days with the stre
 - `tools/validation/storm_inflow/rank.py:15`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
@@ -507,7 +507,7 @@ Used in:
 - `regions/sf-bay-delta/dsm2.toml:1`: DSM2 for the Delta reach (specification 7.2; ref:dsm2): DWR's own historical study, run
 - `runner/dsm2/gtm-sediment.patch:6`: FDMR's change to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2), for suspended
 - `runner/dsm2/gtm-speed.patch:6`: FDMR's speed-up to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2),
-- `tools/validation/checks.toml:188`: data = "DSM2's HYDRO as DWR runs it (ref:dsm2)"
+- `tools/validation/checks.toml:189`: data = "DSM2's HYDRO as DWR runs it (ref:dsm2)"
 - `tools/validation/solver/README.md:157`: What was built.** `fdmr_plugins.dsm2.tidefile` writes a tidefile in DSM2's format from our solver, so that DWR's QUAL (and GTM) run on our flows. Its docstring says what QUAL and GTM read, from DSM2 v
 - `tools/validation/solver/README.md:225`: The laws.** `fdmr_math::saint_venant::Gate` (and a pool's gated `Opening`) passes each device's flow by DSM2's own laws (v8.5.1 `hydrolib/gate_calc.f90`, ref:dsm2). The flow is `C n f sqrt(2g) A sqrt(
 
@@ -563,6 +563,20 @@ Used in:
 
 - `regions/sf-bay-delta/places.toml:38`: clifton_court = { kind = "forebay", source = "ref:dwr_swp_delta" }
 
+## dwr_wq_discrete
+
+California Department of Water Resources (2026). Water Quality Data (discrete grab samples): stations, field and lab results. California Natural Resources Agency Open Data. https://data.cnra.ca.gov/dataset/water-quality-data
+
+*DWR's discrete water-quality samples, period of record. Among them the Municipal Water Quality Investigations' (MWQI) grab samples at the Delta islands' agricultural drain pumping plants, about 60 plants on 35 islands, 1985 to 2004 (most 1987 to 1994; Twitchell Island's to 2001), and since 2014 only DWR's Mayberry Farms drainage ditches on Sherman Island (July 2014 to July 2015) and the drain at Arbor Road (2022-2023). Field specific conductance and the laboratory's conductance, uS/cm at 25 C. Queried through the portal's SQL interface (#128).*
+
+Checked: Station, field and lab tables queried, 29 Nov 2026: 2,073 conductance samples at 83 drain stations
+
+Used in:
+
+- `tools/validation/checks.toml:203`: data = "DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref
+- `tools/validation/land_drains/drains_128.py:12`: 1. **DWR's grab samples in the Delta's island drains** (ref:dwr_wq_discrete):
+- `tools/validation/land_drains/drains_128.py:148`: "source": "ref:dwr_wq_discrete (data.cnra.ca.gov, water-quality-data: stations, field and lab results); "
+
 ## dwr_baydelta_dem
 
 California Department of Water Resources, Bay-Delta Office, Delta Modeling Section (2025). San Francisco Bay and Sacramento-San Joaquin Delta DEM for Modeling, Version 4.3. California Natural Resources Agency Open Data. https://data.cnra.ca.gov/dataset/san-francisco-bay-and-sacramento-san-joaquin-delta-dem-for-modeling-version-4-3
@@ -614,6 +628,9 @@ Used in:
 - `regions/sf-bay-delta/land.toml:39`: root_depth = { lowland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
 - `tools/land_units.py:2`: soil, from DWR's DeltaCD inputs (ref:dwr_deltacd), into
 - `tools/land_units.py:51`: "source": f"ref:dwr_deltacd: https://github.com/{REPO}/tree/{COMMIT}/{FILES} "
+- `tools/validation/checks.toml:204`: held_out = "the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, ref:dwr_deltacd). The prescribed series: no, DWR ma
+- `tools/validation/land_drains/drains_128.py:17`: is missing. Each station is placed on its DeltaCD subarea (ref:dwr_deltacd),
+- `tools/validation/land_drains/drains_128.py:149`: "subareas and node shares ref:dwr_deltacd (detaw_168_subareas.geojson, drainage_factors_dsm2.csv)",
 
 ## dwr2009jonestract
 
@@ -1422,7 +1439,7 @@ Used in:
 - `tools/validation/benchmarks.toml:20`: source = "ref:dwr2022dsm2cal, Fig 1-6(d), p. 1-16"
 - `tools/validation/benchmarks.toml:30`: source = "ref:dwr2022dsm2cal, Fig 1-14(c), p. 1-29"
 - `tools/validation/benchmarks.toml:39`: source = "ref:dwr2022dsm2cal, Fig 1-17(c), p. 1-32"
-- `tools/validation/checks.toml:129`: held_out = "the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, ref:dwr2022dsm2cal); 2015 is inside it"
+- `tools/validation/checks.toml:130`: held_out = "the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, ref:dwr2022dsm2cal); 2015 is inside it"
 
 ## hess2003
 
@@ -1731,7 +1748,7 @@ Used in:
 - `regions/sf-bay-delta/blooms.toml:24`: al. 2022, ref:kurobe2022; 424 samples, each classed by its own measured
 - `tools/validation/blooms/README.md:7`: | `check_1076.py` | Kurobe et al. (2022), EDI edi.1076.1 (ref:kurobe2022): 424 samples, 2014–2019 | *Microcystis* cells (qPCR), colony biovolume (tow net) and total microcystin: the share detected, th
 - `tools/validation/blooms/results.md:3`: Data.** Kurobe, Lehman, Lesmeister and Teh (2022), EDI edi.1076.1 (ref:kurobe2022). The table's MD5 matches EDI's record.
-- `tools/validation/checks.toml:164`: data = "ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys"
+- `tools/validation/checks.toml:165`: data = "ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys"
 
 ## lacy2023
 
@@ -2663,7 +2680,7 @@ Checked: Crossref record of the DOI; report read from the USGS scan, 29 Nov 2026
 
 Used in:
 
-- `tools/validation/checks.toml:90`: data = "Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2"
+- `tools/validation/checks.toml:91`: data = "Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2"
 - `tools/validation/maryland_dye/README.md:5`: Source.** Nordin, C. F., and Sabol, G. V. (1974), *Empirical data on longitudinal dispersion in rivers*, USGS Water-Resources Investigations 74-20 (ref:nordin1974, doi:10.3133/wri7420, public domain).
 - `tools/validation/maryland_dye/check_curves.py:3`: printout states for it (Nordin and Sabol 1974, ref:nordin1974, Appendix B),
 - `tools/validation/maryland_dye/hydraulics.toml:2`: Sabol (1974, ref:nordin1974, Table 2, pp. 34-35): width B (ft), mean depth
@@ -2860,7 +2877,7 @@ Used in:
 - `regions/rhine-meuse/blocks/waal.toml:23`: line = { file = "waal.json", source = "ref:pdok_nwb_vaarwegen" }
 - `regions/rhine-meuse/region.toml:45`: national waterway network (NWB Vaarwegen on PDOK, CC0; ref:pdok_nwb_vaarwegen;
 - `regions/rhine-meuse/tidal.toml:9`: ref:pdok_nwb_vaarwegen), each channel walked from junction to junction.
-- `tools/validation/checks.toml:64`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
+- `tools/validation/checks.toml:65`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
 
 ## rws_bodemhoogte
 
@@ -2874,7 +2891,7 @@ Used in:
 - `regions/rhine-meuse/blocks/tidal.toml:21`: network = { file = "tidal.toml", at = "network", source = ["ref:pdok_nwb_vaarwegen", "ref:rws_bodemhoogte"] }
 - `regions/rhine-meuse/blocks/tidal.toml:22`: sections = { file = "tidal.json", source = "ref:rws_bodemhoogte", note = "each channel's line and its cross-sections, built by fdmr_runner.network_build" }
 - `regions/rhine-meuse/tidal.toml:10`: Sections: Rijkswaterstaat's measured 1 m bed levels (CC0; ref:rws_bodemhoogte),
-- `tools/validation/checks.toml:64`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
+- `tools/validation/checks.toml:65`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
 
 ## rws_ddapi
 
@@ -2895,9 +2912,9 @@ Used in:
 - `regions/rhine-meuse/blocks/waal.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=waal]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/region.toml:5`: from Rijkswaterstaat's open data (ref:rws_ddapi; fdmr_adapters.rws).
 - `regions/rhine-meuse/region.toml:163`: stations about the gauge with no weir between (ref:rws_ddapi), the median
-- `tools/validation/checks.toml:52`: data = "Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)"
-- `tools/validation/checks.toml:64`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
-- `tools/validation/checks.toml:76`: data = "Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)"
+- `tools/validation/checks.toml:53`: data = "Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)"
+- `tools/validation/checks.toml:65`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
+- `tools/validation/checks.toml:77`: data = "Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)"
 - `tools/validation/rhine_meuse_tidal/check.py:22`: are read from Rijkswaterstaat's API (ref:rws_ddapi) and kept in --cache.
 
 ## rws_haringvlietsluizen
@@ -2950,7 +2967,7 @@ Checked: Zenodo record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `tools/validation/checks.toml:90`: data = "Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2"
+- `tools/validation/checks.toml:91`: data = "Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2"
 - `tools/validation/maryland_dye/README.md:26`: Checked against TIERRAS.** TIERRAS (Rodríguez et al. 2025, ref:rodriguez2025tierras) is a digital copy of the same tables. It is licensed CC BY-NC, so it was used only to check this reading; none of i
 
 ## roms_set_depth
@@ -2979,6 +2996,21 @@ Used in:
 - `substances/substances.toml:183`: bod5_mg_l = { value = 190.0, source = "ref:rossman2016" }
 - `substances/substances.toml:191`: mg_l = { value = 25.0, source = "ref:rossman2016" }
 - `substances/substances.toml:200`: per_100ml = { value = 1.0e5, source = "ref:rossman2016", note = "the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6" }
+
+## schacter2021
+
+Schacter, C., Peterson, S., Herzog, M., Hartman, C., Casazza, M., and Ackerman, J. (2021). Wetland availability and salinity concentrations for breeding waterfowl in Suisun Marsh, California. San Francisco Estuary and Watershed Science 19(3), article 5. https://doi.org/10.15447/sfews.2021v19iss3art5
+
+*USGS's surface-water salinity at Grizzly Island's managed wetlands (Suisun Marsh) in April, May and July, 2016 to 2019, with the water's extent from satellite images. Across the periods and years, 64-100% of the wetland area had salinity above 2 ppt (3.6 mS/cm) and up to 42% above 9 ppt (14.8 mS/cm); in May, 81-95% above 2 ppt and 5-21% above 9 ppt. Wetter years (2017, 2019) were fresher than drier (2016, 2018). No data release is linked; the shares are the paper's.*
+
+Checked: USGS publication record and abstract read, 29 Nov 2026 (the article's PDF refused automated download)
+
+Used in:
+
+- `tools/validation/checks.toml:203`: data = "DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref
+- `tools/validation/land_drains/drains_128.py:21`: managed wetlands, April, May and July of 2016 to 2019 (ref:schacter2021):
+- `tools/validation/land_drains/drains_128.py:73`: PPT2, PPT9 = 3600.0, 14800.0  # uS/cm: USGS's 2 and 9 ppt (ref:schacter2021)
+- `tools/validation/land_drains/drains_128.py:74`: USGS's bounds across 2016-2019 (ref:schacter2021, abstract): shares of the wetland area.
 
 ## schaffter1997
 
@@ -3046,7 +3078,7 @@ Used in:
 
 - `tools/validation/bay_layers/README.md:3`: The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel
 - `tools/validation/bay_layers/compare.py:3`: For every USGS water-quality cruise cast (ref:usgs_sfbay_wq; CTD profiles in
-- `tools/validation/checks.toml:152`: data = "USGS's San Francisco Bay cruise profiles (ref:usgs_sfbay_wq)"
+- `tools/validation/checks.toml:153`: data = "USGS's San Francisco Bay cruise profiles (ref:usgs_sfbay_wq)"
 
 ## schureman1958
 
@@ -3446,8 +3478,8 @@ Used in:
 - `regions/sf-bay-delta/blocks/tuolumne.toml:28`: temperature_stations = { file = "region.toml", at = "stations[reach=tuolumne]", source = "ref:usgs_waterdata" }
 - `regions/sf-bay-delta/blocks/yolo.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yolo]", source = "ref:usgs_waterdata" }
 - `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
-- `tools/validation/checks.toml:104`: data = "USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)"
-- `tools/validation/checks.toml:140`: data = "USGS field measurements (ref:usgs_waterdata)"
+- `tools/validation/checks.toml:105`: data = "USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)"
+- `tools/validation/checks.toml:141`: data = "USGS field measurements (ref:usgs_waterdata)"
 - `tools/validation/maryland_dye/README.md:36`: NWIS** (ref:usgs_waterdata) daily discharge agrees with the printed discharges at the gauges, for example the Monocacy at Jug Bridge (01643000): 724 cfs against 728 cfs on 7 Jun 1968, and 110 against 
 - `tools/validation/storm_inflow/README.md:19`: 1. **Length and travel time.** L from the reach's geometry. Travel time T = L / (1.5 v): the model's own wave speed (`WAVE_TO_WATER`), with v the water's speed at the stretch's median storm flow, from
 - `tools/validation/storm_inflow/rank.py:15`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
@@ -3628,8 +3660,8 @@ Used in:
 - `regions/rhine-meuse/region.toml:71`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
 - `regions/rhine-meuse/region.toml:89`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
 - `regions/rhine-meuse/region.toml:102`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
-- `tools/validation/checks.toml:28`: data = "June 1991 rhodamine release, Bimmen to Vuren (Waal) and Hagestein (Lek), digitized from ref:vanmazijk1996 Figs 4.4.20-4.4.21"
-- `tools/validation/checks.toml:40`: data = "15 reach-releases on the Waal, Nederrijn-Lek and IJssel, 1986-1991, ref:vanmazijk1996 Tables 4.4.6-4.4.7"
+- `tools/validation/checks.toml:29`: data = "June 1991 rhodamine release, Bimmen to Vuren (Waal) and Hagestein (Lek), digitized from ref:vanmazijk1996 Figs 4.4.20-4.4.21"
+- `tools/validation/checks.toml:41`: data = "15 reach-releases on the Waal, Nederrijn-Lek and IJssel, 1986-1991, ref:vanmazijk1996 Tables 4.4.6-4.4.7"
 - `tools/validation/rhine_dye/README.md:64`: Data** (van Mazijk 1996, ref:vanmazijk1996, read from the scan):
 - `tools/validation/rhine_dye/lag_rule.py:5`: Data: van Mazijk (1996, ref:vanmazijk1996), read from the thesis scan.
 - `tools/validation/rhine_dye/simulate.py:32`: The June 1991 reaches (van Mazijk 1996, ref:vanmazijk1996). Distances from

@@ -13,6 +13,7 @@
 #   stations   tools/validation/snapshots/<region>.json, station_checks
 #   experiments tools/validation/snapshots/<region>.json, experiments
 #   maryland_dye tools/validation/maryland_dye/results.json
+#   land_drains tools/validation/land_drains/results.json
 #   notes      the results file is prose: linked, not read
 #
 # A region with no regions/<id> folder is a validation river set: measured
@@ -191,3 +192,17 @@ period = "the shadow's window, each cycle"
 run = "each cycle (shadow.json, fdmr_runner.shadow); tools/validation/solver"
 results = "tools/validation/solver/README.md"
 render = "notes"
+
+# ---- The land's drains (#128) ------------------------------------------------
+
+[[check]]
+id = "delta-land-drains"
+region = "sf-bay-delta"
+kind = "tidal network"
+quantity = "the salinity of what the land's drains return, under each land law (prescribed, salt balance, soil store)"
+data = "DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref:schacter2021"
+held_out = "the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, ref:dwr_deltacd). The prescribed series: no, DWR made its seasonal drain salinity from MWQI's samples"
+period = "the experiments' runs, 2014 to 2023; MWQI's record compared by island and calendar month"
+run = "python -m fdmr_runner.experiment ... --transport prescribed,salt-balance,soil-store on the runner (writes each drain's daily salinity), then python tools/validation/land_drains/drains_128.py score WORK"
+results = "tools/validation/land_drains/results.json"
+render = "land_drains"

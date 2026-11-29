@@ -36,6 +36,7 @@ filtered (Godin's filter, [godin1972](../references.md#godin1972)) and raw are r
 | [bd-blooms](#bd-blooms) | forecasts | the bloom forecast's classes against cyanobacteria surveys | yes: the class boundaries come from the literature, not these data | 2007-2021 | [tools/validation/blooms/results.md](../../tools/validation/blooms/results.md) |
 | [bd-sturgeon](#bd-sturgeon) | forecasts | the fishing forecast's salinity and temperature bands against trammel-net catches | see the notes | 2006-2022 | [tools/validation/cdfw_sturgeon/results.md](../../tools/validation/cdfw_sturgeon/results.md) |
 | [bd-solver-shadow](#bd-solver-shadow) | tidal network | our own solver's levels, flows and QUAL's EC on its flows, against DSM2's HYDRO | not a measurement check: model against model, each cycle | the shadow's window, each cycle | [tools/validation/solver/README.md](../../tools/validation/solver/README.md) |
+| [delta-land-drains](#delta-land-drains) | tidal network | the salinity of what the land's drains return, under each land law (prescribed, salt balance, soil store) | the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, [dwr_deltacd](../references.md#dwr_deltacd)). The prescribed series: no, DWR made its seasonal drain salinity from MWQI's samples | the experiments' runs, 2014 to 2023; MWQI's record compared by island and calendar month | `tools/validation/land_drains/results.json` (not yet) |
 
 **No check yet** for: canals, particle spreading.
 
@@ -496,6 +497,17 @@ Results kept as prose in [tools/validation/cdfw_sturgeon/results.md](../../tools
 - **Results:** [tools/validation/solver/README.md](../../tools/validation/solver/README.md).
 
 Results kept as prose in [tools/validation/solver/README.md](../../tools/validation/solver/README.md); not yet in the standard measures.
+
+### delta-land-drains
+
+- **Tests:** tidal network: the salinity of what the land's drains return, under each land law (prescribed, salt balance, soil store).
+- **Data:** DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), [dwr_wq_discrete](../references.md#dwr_wq_discrete); USGS's Grizzly Island wetland salinity, 2016-2019, [schacter2021](../references.md#schacter2021).
+- **Held out:** the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, [dwr_deltacd](../references.md#dwr_deltacd)). The prescribed series: no, DWR made its seasonal drain salinity from MWQI's samples.
+- **Period:** the experiments' runs, 2014 to 2023; MWQI's record compared by island and calendar month.
+- **Run:** python -m fdmr_runner.experiment ... --transport prescribed,salt-balance,soil-store on the runner (writes each drain's daily salinity), then python tools/validation/land_drains/drains_128.py score WORK.
+- **Results:** `tools/validation/land_drains/results.json` (not yet).
+
+No results yet: the experiments' runs that record the drains have not been scored.
 
 ## Misfits recorded, not tuned away
 
