@@ -321,3 +321,36 @@ def test_every_release_the_editor_offers_on_the_bay_delta_reaches_the_deltas_run
     assert "river" in offered and len(offered) >= 2
     for x in offered:
         assert any((g.source, g.site, g.parameter) in live for g in reg.gauges_for(x) if g.role in ("release", "main")), x
+
+
+@pytest.mark.parametrize("rule", [
+    'release_rule = { release_forecast = { group = "LowerColorado", point = "GLDA3R" } }',
+    'release_rule = { reservoir_source = "cdec", flood_pool_source = "usace-spk", reservoir = "LAKE", report = "Lake", '
+    'inflow = { group = "LowerColorado", point = "GLDA3" } }',
+])
+def test_a_release_what_if_on_a_river_whose_release_has_a_rule(tmp_path, rule):
+    # Regression (#130, fixed in ecba3bf): publish_river's import of the release-rules module, reached only
+    # for a release gauge with a `release_rule` (every Bay-Delta dam's), replaced its `releases` argument,
+    # so the live service's first job failed. The rule here has nothing in the store: it is held.
+    pytest.importorskip("fdmr_py")
+    from test_publish_cycle import STEP, seeded
+
+    code = tmp_path / "code"
+    shutil.copytree(ROOT / "regions" / "test-colorado", code / "regions" / "test-colorado")
+    (code / "ui" / "public").mkdir(parents=True)
+    shutil.copyfile(ROOT / "ui" / "public" / "blocks.json", code / "ui" / "public" / "blocks.json")
+    toml = code / "regions" / "test-colorado" / "region.toml"
+    text = toml.read_text(encoding="utf-8")
+    assert text.count('role = "release"\n') == 1
+    toml.write_text(text.replace('role = "release"\n', f'role = "release"\n{rule}\n'), encoding="utf-8")
+    data = tmp_path / "data"
+    now = int(time.time()) // STEP * STEP - 2 * STEP
+    seeded(data / "store" / "fdmr.sqlite", now, days=15).close()
+    jobs = data / "whatif"
+    jid = whatif.enqueue(spec(edits=[{"change": "dam-release", "reach": "river", "flow_m3s": 900.0,
+                                      "from": scenario.utc(now - 6 * 3600), "to": None}]), jobs)["id"]
+    whatif.run_job(jid, jobs, data, code)
+    index = json.loads((data / "publish" / "test-colorado" / "whatif" / jid / "current" / "index.json").read_text())
+    how = [a["how"] for r in index["reaches"] for a in r.get("assumptions", []) if "release" in a["input"]]
+    assert any("held" in h for h in how)  # the rule ran, with nothing to go on
+    assert any("set to 900 m3/s" in h for h in how)  # and the what-if's release was carried down the river
