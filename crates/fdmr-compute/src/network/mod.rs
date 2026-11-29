@@ -19,7 +19,7 @@
 use fdmr_format::FormatError;
 use std::collections::HashMap;
 
-use fdmr_math::fate::{Part, Weathering, BANK_TYPES};
+use fdmr_math::fate::{self, Part, Weathering, BANK_TYPES, PLACE_TYPES};
 use fdmr_math::{parcel, rng::Rng};
 
 use crate::particles::{FlowParticles, NetFlow};
@@ -27,6 +27,7 @@ use crate::{series::Series, MAX_DT};
 
 mod banks;
 mod joins;
+mod places;
 mod pools;
 mod routing;
 mod sediment;
@@ -145,6 +146,12 @@ pub struct NetBalance {
     pub afloat: f64,
     /// Stranded on the banks, kg, by bank type (`set_banks`).
     pub ashore: [f64; BANK_TYPES],
+    /// Taken up where it was, by the kind of place (`set_places`), kg.
+    pub uptake: f64,
+    /// Settled in a pool and buried under the bed, kg (`set_burial`).
+    pub buried: f64,
+    /// Skimmed off the surface (`set_skim`), kg.
+    pub recovered: f64,
 }
 
 /// A parcel passed to another reach: where (`via`), at time `t` (s), with
@@ -236,6 +243,13 @@ pub struct NetworkTracer {
     manning: Vec<f64>,
     /// What the concentrations are of (`set_shown`).
     shown: Part,
+    /// The kind of place every channel is, and each pool's (`set_places`).
+    channel_kind: Option<usize>,
+    pool_kinds: Vec<Option<usize>>,
+    /// Burial of what has settled in a pool, 1/s (`set_burial`).
+    burial: f64,
+    /// Skimming of what floats, 1/s (`set_skim`).
+    skim: f64,
 }
 
 impl NetworkTracer {
@@ -290,6 +304,10 @@ impl NetworkTracer {
             banks: Vec::new(),
             manning: Vec::new(),
             shown: Part::Carrier,
+            channel_kind: None,
+            pool_kinds: Vec::new(),
+            burial: 0.0,
+            skim: 0.0,
         }
     }
 
@@ -479,7 +497,7 @@ impl NetworkTracer {
         self.parcels
             .iter()
             .filter(|p| p.born <= self.time && !matches!(p.place, Place::Gone(_)))
-            .filter(|p| !p.on_bed && !p.ashore)
+            .filter(|p| !p.on_bed && !p.ashore && (part != Part::Dissolved || !p.bound))
             .map(|p| p.mass * p.weathering.share(part, self.time))
             .sum()
     }
@@ -549,6 +567,7 @@ impl NetworkTracer {
     }
 
     /// Run on to time `t`, in steps of at most a minute.
+    #[allow(clippy::too_many_lines)]
     pub fn step_to(&mut self, t: f64) {
         while self.time < t {
             let dt = (t - self.time).min(MAX_DT);
@@ -568,7 +587,45 @@ impl NetworkTracer {
                 let loss = p.weathering.step(p.mass, p.born.max(self.time), step);
                 self.balance.decayed += loss.decayed;
                 self.balance.to_air += loss.to_air;
-                let mass = loss.kept;
+                let mut mass = loss.kept;
+                // In the water: taken up where it is, by the kind of place
+                // (its areal rate over the depth), and skimmed off the surface.
+                if !p.on_bed && !p.ashore {
+                    if let Some((kind, depth)) = self.kind_and_depth(p.place, &now) {
+                        let up = fate::taken(mass, p.weathering.uptake_rate(kind, depth), step);
+                        self.balance.uptake += up;
+                        mass -= up;
+                    }
+                    if p.weathering.floats && !p.bound {
+                        let skimmed = fate::taken(mass, self.skim, step);
+                        self.balance.recovered += skimmed;
+                        mass -= skimmed;
+                    }
+                }
+                // A bound parcel in a pool settles at the mud's ws over the
+                // pool's depth; no scour there (DSM2's sediment run has no bed
+                // in the pools). On the bed it is buried at the pool's rate.
+                if let (true, Place::Pool(q)) = (p.bound, p.place) {
+                    if !p.on_bed {
+                        let rate = match (self.settling, self.pool_depth(q, &now)) {
+                            (Some(ws), Some(d)) if d > 0.01 => ws / d,
+                            _ => 0.0,
+                        };
+                        if rate > 0.0 && self.rng.uniform() < 1.0 - (-rate * step).exp() {
+                            p.on_bed = true;
+                        }
+                    }
+                    if p.on_bed {
+                        let b = fate::taken(mass, self.burial, step);
+                        self.balance.buried += b;
+                        mass -= b;
+                        if p.born >= self.time && p.born < self.time + dt {
+                            self.balance.released += p.mass;
+                        }
+                        self.parcels[i] = Parcel { mass, ..p };
+                        continue;
+                    }
+                }
                 // A bound parcel settles at the sediment's rate, ws / depth, and
                 // one on the bed is scoured back up at the bed's own rate,
                 // erosion / settled mass (both from the sediment run); on the
@@ -614,6 +671,18 @@ impl NetworkTracer {
                         self.parcels[i] = Parcel { mass, ..p };
                         continue;
                     }
+                }
+                // Held by a boom where it was released while the current there
+                // stays below the boom's speed; once it escapes, free for good.
+                if p.weathering.boom > 0.0 {
+                    if p.weathering.held(Self::speed_at(p.place, &now)) {
+                        if p.born >= self.time && p.born < self.time + dt {
+                            self.balance.released += p.mass;
+                        }
+                        self.parcels[i] = Parcel { mass, ..p };
+                        continue;
+                    }
+                    p.weathering.boom = 0.0;
                 }
                 let place = self.advance(p.place, step, &now, k);
                 if let Place::Gone(fate) = place {
@@ -794,7 +863,11 @@ impl NetworkTracer {
             .iter()
             .filter(|p| p.born <= self.time)
             .collect();
-        for p in live.iter().filter(|p| !p.ashore) {
+        let dissolved = self.shown == Part::Dissolved;
+        for p in live
+            .iter()
+            .filter(|p| !p.ashore && !p.on_bed && (!dissolved || !p.bound))
+        {
             let m = p.mass * p.weathering.share(self.shown, self.time);
             match p.place {
                 Place::Channel(c, _) => mass[c] += m,
@@ -1358,7 +1431,7 @@ mod tests {
 
     /// Channel 0 (junction 0 to 1, 1000 m) and a pool of `area` m² linked to
     /// junction 1, with the pool's EC in the junction-and-pool file.
-    fn with_pool(area: f64, link_flow: f32) -> NetworkTracer {
+    pub(super) fn with_pool(area: f64, link_flow: f32) -> NetworkTracer {
         let mut t = NetworkTracer::new(
             Topology {
                 up: vec![0],
