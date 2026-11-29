@@ -19,11 +19,13 @@
 use fdmr_format::FormatError;
 use std::collections::HashMap;
 
-use fdmr_math::{decay, parcel, rng::Rng};
+use fdmr_math::fate::{Part, Weathering, BANK_TYPES};
+use fdmr_math::{parcel, rng::Rng};
 
 use crate::particles::{FlowParticles, NetFlow};
 use crate::{series::Series, MAX_DT};
 
+mod banks;
 mod joins;
 mod pools;
 mod routing;
@@ -104,7 +106,8 @@ pub struct NetRelease {
     /// s; 0 releases everything at once.
     pub duration: f64,
     pub mass: f64,
-    pub half_life: Option<f64>,
+    /// Its breakdown, evaporation, companions and stranding (`fdmr_math::fate`).
+    pub weathering: Weathering,
     pub parcels: usize,
 }
 
@@ -113,12 +116,14 @@ struct Parcel {
     place: Place,
     mass: f64,
     born: f64,
-    half_life: Option<f64>,
+    weathering: Weathering,
     /// Bound to the suspended sediment (`add_bound_release`): it settles and
     /// is scoured back up with the mud, where the reach has a sediment run.
     bound: bool,
     /// Lying on the bed (a bound parcel that has settled).
     on_bed: bool,
+    /// Stranded on its channel's bank (a floating parcel, `set_banks`).
+    ashore: bool,
 }
 
 /// [released, in the water, exported, diverted, out to sea, broken down,
@@ -134,16 +139,22 @@ pub struct NetBalance {
     pub handed_on: f64,
     /// Bound to sediment and lying on the bed, kg (`add_bound_release`).
     pub on_bed: f64,
+    /// Evaporated (an oil), kg.
+    pub to_air: f64,
+    /// Of `in_water`, what floats (an oil's slick), kg.
+    pub afloat: f64,
+    /// Stranded on the banks, kg, by bank type (`set_banks`).
+    pub ashore: [f64; BANK_TYPES],
 }
 
 /// A parcel passed to another reach: where (`via`), at time `t` (s), with
-/// its mass (kg) and half-life (s, if it breaks down).
+/// its mass (kg) and weathering.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Handed {
     pub via: Via,
     pub t: f64,
     pub mass: f64,
-    pub half_life: Option<f64>,
+    pub weathering: Weathering,
 }
 
 /// Conditions at one moment, worked out once per step.
@@ -218,6 +229,13 @@ pub struct NetworkTracer {
     /// The suspended sediment's settling velocity, m/s, where the reach has a
     /// sediment run (`set_settling`): bound parcels settle at it.
     settling: Option<f64>,
+    /// Each channel's bank type (an index into a floating substance's
+    /// `Weathering::shores`), or None (`set_banks`).
+    banks: Vec<Option<usize>>,
+    /// Each channel's Manning's n (`set_manning`), for its shear velocity.
+    manning: Vec<f64>,
+    /// What the concentrations are of (`set_shown`).
+    shown: Part,
 }
 
 impl NetworkTracer {
@@ -269,6 +287,9 @@ impl NetworkTracer {
             outlet: Vec::new(),
             handed: Vec::new(),
             settling: None,
+            banks: Vec::new(),
+            manning: Vec::new(),
+            shown: Part::Carrier,
         }
     }
 
@@ -423,9 +444,24 @@ impl NetworkTracer {
             .parcels
             .iter()
             .filter(held)
-            .filter(|p| !p.on_bed)
+            .filter(|p| !p.on_bed && !p.ashore)
             .map(|p| p.mass)
             .sum();
+        b.afloat = self
+            .parcels
+            .iter()
+            .filter(held)
+            .filter(|p| !p.on_bed && !p.ashore && p.weathering.floats)
+            .map(|p| p.mass)
+            .sum();
+        b.ashore = [0.0; BANK_TYPES];
+        for p in self.parcels.iter().filter(held).filter(|p| p.ashore) {
+            if let Place::Channel(c, _) = p.place {
+                if let Some(ty) = self.bank(c) {
+                    b.ashore[ty] += p.mass;
+                }
+            }
+        }
         b.on_bed = self
             .parcels
             .iter()
@@ -434,6 +470,23 @@ impl NetworkTracer {
             .map(|p| p.mass)
             .sum();
         b
+    }
+
+    /// How much of `part` is in the water now (kg, or a count): each
+    /// parcel's carrier times its share (`Weathering::share`).
+    #[must_use]
+    pub fn in_water_part(&self, part: Part) -> f64 {
+        self.parcels
+            .iter()
+            .filter(|p| p.born <= self.time && !matches!(p.place, Place::Gone(_)))
+            .filter(|p| !p.on_bed && !p.ashore)
+            .map(|p| p.mass * p.weathering.share(part, self.time))
+            .sum()
+    }
+
+    /// Show `part` of what was released: the parcels' concentrations are then of it.
+    pub fn set_shown(&mut self, part: Part) {
+        self.shown = part;
     }
 
     /// Add a release: its parcels start at its place, spread evenly over its duration.
@@ -481,9 +534,10 @@ impl NetworkTracer {
                 place: r.at,
                 mass: if bound { mb } else { md },
                 born,
-                half_life: r.half_life,
+                weathering: r.weathering.released_at(born),
                 bound,
                 on_bed: false,
+                ashore: false,
             });
         }
     }
@@ -504,15 +558,17 @@ impl NetworkTracer {
             };
             let k = self.dispersion;
             let sed = self.sediment_now(self.time + dt / 2.0, &now);
+            let meet = self.banks_now(&now);
             for i in 0..self.parcels.len() {
                 let mut p = self.parcels[i];
                 if p.born > self.time + dt || matches!(p.place, Place::Gone(_)) {
                     continue;
                 }
                 let step = (self.time + dt - p.born.max(self.time)).max(0.0);
-                let keep = decay::remaining_fraction(step, p.half_life);
-                self.balance.decayed += p.mass * (1.0 - keep);
-                let mass = p.mass * keep;
+                let loss = p.weathering.step(p.mass, p.born.max(self.time), step);
+                self.balance.decayed += loss.decayed;
+                self.balance.to_air += loss.to_air;
+                let mass = loss.kept;
                 // A bound parcel settles at the sediment's rate, ws / depth, and
                 // one on the bed is scoured back up at the bed's own rate,
                 // erosion / settled mass (both from the sediment run); on the
@@ -534,6 +590,31 @@ impl NetworkTracer {
                         continue;
                     }
                 }
+                // A floating parcel meets its channel's banks by lateral mixing
+                // and strands there at its bank type's share of meetings; a
+                // stranded one is taken back by the water at the type's
+                // refloat half-life (`banks_now`). Ashore it does not move.
+                if let (true, Place::Channel(c, _), Some(m)) =
+                    (p.weathering.floats, p.place, meet.as_ref())
+                {
+                    if let Some(shore) = self.bank(c).map(|ty| p.weathering.shores[ty]) {
+                        let rate = if p.ashore {
+                            shore.refloat_rate()
+                        } else {
+                            shore.strand_rate(m[c])
+                        };
+                        if rate > 0.0 && self.rng.uniform() < 1.0 - (-rate * step).exp() {
+                            p.ashore = !p.ashore;
+                        }
+                    }
+                    if p.ashore {
+                        if p.born >= self.time && p.born < self.time + dt {
+                            self.balance.released += p.mass;
+                        }
+                        self.parcels[i] = Parcel { mass, ..p };
+                        continue;
+                    }
+                }
                 let place = self.advance(p.place, step, &now, k);
                 if let Place::Gone(fate) = place {
                     match fate {
@@ -547,7 +628,7 @@ impl NetworkTracer {
                                     via,
                                     t: self.time + dt,
                                     mass,
-                                    half_life: p.half_life,
+                                    weathering: p.weathering,
                                 });
                             }
                         }
@@ -713,10 +794,11 @@ impl NetworkTracer {
             .iter()
             .filter(|p| p.born <= self.time)
             .collect();
-        for p in &live {
+        for p in live.iter().filter(|p| !p.ashore) {
+            let m = p.mass * p.weathering.share(self.shown, self.time);
             match p.place {
-                Place::Channel(c, _) => mass[c] += p.mass,
-                Place::Pool(q) => mass[n + q] += p.mass,
+                Place::Channel(c, _) => mass[c] += m,
+                Place::Pool(q) => mass[n + q] += m,
                 Place::Gone(_) => {}
             }
         }
@@ -743,7 +825,12 @@ mod tests {
     use super::*;
     use fdmr_format::{Encoding, Field, FieldFile};
 
-    fn file(t0: i64, steps: u32, elements: u32, fields: Vec<(&str, Vec<f32>)>) -> Vec<u8> {
+    pub(super) fn file(
+        t0: i64,
+        steps: u32,
+        elements: u32,
+        fields: Vec<(&str, Vec<f32>)>,
+    ) -> Vec<u8> {
         let f = FieldFile {
             reach: "net".into(),
             dims: 1,
@@ -854,7 +941,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 1.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 4000,
         });
         t.step_to(600.0); // 4 m/s over 1 km: past the junction, not yet at the ends
@@ -881,7 +968,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 1.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 4000,
         });
         t.step_to(600.0);
@@ -908,7 +995,7 @@ mod tests {
         t.set_handoff(&[2]);
         t.step_to(60.0);
         let junction = t.topo.down[0];
-        t.take_parcel(junction, 0.5, None);
+        t.take_parcel(junction, 0.5, Weathering::default());
         assert_eq!(t.parcels.len(), 1);
         // Water leaves the junction only by channels 1 and 2; 2 is the other reach's.
         assert!(matches!(t.parcels[0].place, Place::Channel(1, x) if x == 0.0));
@@ -957,7 +1044,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 2.0,
-            half_life: Some(3600.0),
+            weathering: Weathering::decaying(Some(3600.0)),
             parcels: 4000,
         });
         t.step_to(1200.0);
@@ -1015,7 +1102,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 1.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 4000,
         });
         t.step_to(10_000.0 * std::f64::consts::LN_2); // the pool's half-emptying time
@@ -1062,7 +1149,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 1.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 2000,
         });
         t.step_to(600.0);
@@ -1075,7 +1162,7 @@ mod tests {
         let handed = t.take_handed();
         assert!(!handed.is_empty() && handed.iter().all(|h| h.via == Via::Cut(0)));
         // Coming back: in at the cut, moving out of the other reach's part.
-        t.take_parcel_at_cut(0, 1.0, None);
+        t.take_parcel_at_cut(0, 1.0, Weathering::default());
         assert!(
             matches!(t.parcels.last().unwrap().place, Place::Channel(1, x) if x < 500.0 && x > 498.0)
         );
@@ -1133,7 +1220,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 1.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 4000,
         });
         t.seed_flow_particles(500);
@@ -1223,7 +1310,7 @@ mod tests {
                 start: 0.0,
                 duration: 0.0,
                 mass: 10.0,
-                half_life: None,
+                weathering: Weathering::default(),
                 parcels: 400,
             },
             kd,

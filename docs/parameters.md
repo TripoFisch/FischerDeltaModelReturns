@@ -885,9 +885,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/lock.py:29](../python/fdmr_runner/lock.py#L29) | `EXPERIMENT_NICE` | `15` |  |
 | [python/fdmr_runner/lock.py:30](../python/fdmr_runner/lock.py#L30) | `WAIT_S` | `30 * 60` | half an hour: longer than a Delta cycle (about 15 min), shorter than an hour of hourly cycles queueing |
 | [python/fdmr_runner/lock.py:31](../python/fdmr_runner/lock.py#L31) | `POLL_S` | `5.0` |  |
-| [python/fdmr_runner/nightly.py:39](../python/fdmr_runner/nightly.py#L39) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/nightly.py:40](../python/fdmr_runner/nightly.py#L40) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
-| [python/fdmr_runner/nightly.py:41](../python/fdmr_runner/nightly.py#L41) | `TAIL_LINES` | `60` | each step's last lines of output kept in the log: enough for every check's result (FDMR's choice) |
+| [python/fdmr_runner/nightly.py:43](../python/fdmr_runner/nightly.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/nightly.py:44](../python/fdmr_runner/nightly.py#L44) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
+| [python/fdmr_runner/nightly.py:45](../python/fdmr_runner/nightly.py#L45) | `TAIL_LINES` | `60` | each step's last lines of output kept in the log: enough for every check's result (FDMR's choice) |
 | [python/fdmr_runner/ocean.py:26](../python/fdmr_runner/ocean.py#L26) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/ocean.py:27](../python/fdmr_runner/ocean.py#L27) | `ENSO_THRESHOLD` | `0.5` | degC: CPC's El Nino (+) and La Nina (-) threshold for the Oceanic Nino Index ([cpc_enso](references.md#cpc_enso)) |
 | [python/fdmr_runner/ocean.py:28](../python/fdmr_runner/ocean.py#L28) | `WEEKLY_AGE_DAYS` | `21` | a weekly Nino index older than this is not shown (FDMR's choice: three missed weeks) |
@@ -1026,14 +1026,19 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/units.py:27](../python/fdmr_adapters/units.py#L27) | `PST` | `8 * 3600` | s that Pacific Standard Time runs behind UTC |
 | [python/fdmr_adapters/usgs3dep.py:22](../python/fdmr_adapters/usgs3dep.py#L22) | `MAX_PIXELS` | `8000` | the service's largest image side (its own maxImageWidth, read 29 Nov 2026) |
 | [python/fdmr_adapters/usgs3dep.py:23](../python/fdmr_adapters/usgs3dep.py#L23) | `NO_DATA` | `-9999.0` |  |
-| [crates/fdmr-compute/src/lib.rs:29](../crates/fdmr-compute/src/lib.rs#L29) | `MAX_DT` | `60.0` | Largest time step the engine takes, s. |
-| [crates/fdmr-compute/src/mesh/mod.rs:39](../crates/fdmr-compute/src/mesh/mod.rs#L39) | `MIN_DEPTH` | `0.1` | Water shallower than this, m, does not move parcels (dry or drying). |
+| [crates/fdmr-compute/src/lib.rs:31](../crates/fdmr-compute/src/lib.rs#L31) | `MAX_DT` | `60.0` | Largest time step the engine takes, s. |
+| [crates/fdmr-compute/src/mesh/mod.rs:40](../crates/fdmr-compute/src/mesh/mod.rs#L40) | `MIN_DEPTH` | `0.1` | Water shallower than this, m, does not move parcels (dry or drying). |
 | [crates/fdmr-compute/src/network/pools.rs:98](../crates/fdmr-compute/src/network/pools.rs#L98) | `M_PER_DEG` | `111_195.0` | Metres per degree of latitude (mean Earth radius 6371 km). |
-| [crates/fdmr-compute/src/region.rs:41](../crates/fdmr-compute/src/region.rs#L41) | `EXCHANGE_S` | `300.0` | Reaches pass parcels to each other this often, s of model time. A parcel handed back waits at most this long at the join. |
+| [crates/fdmr-compute/src/region.rs:43](../crates/fdmr-compute/src/region.rs#L43) | `EXCHANGE_S` | `300.0` | Reaches pass parcels to each other this often, s of model time. A parcel handed back waits at most this long at the join. |
 | [crates/fdmr-format/src/lib.rs:11](../crates/fdmr-format/src/lib.rs#L11) | `VERSION_MAJOR` | `1` |  |
 | [crates/fdmr-format/src/lib.rs:12](../crates/fdmr-format/src/lib.rs#L12) | `VERSION_MINOR` | `0` |  |
 | [crates/fdmr-math/src/dispersion.rs:50](../crates/fdmr-math/src/dispersion.rs#L50) | `ELDER_LATERAL` | `0.23` | Elder's lateral mixing coefficient as Fischer adopts it for rivers, ε = 0.23 d u* (Fischer 1966, [fischer1966](references.md#fischer1966), section II-F, eq. 23). |
 | [crates/fdmr-math/src/dispersion.rs:77](../crates/fdmr-math/src/dispersion.rs#L77) | `DEAD_ZONE_EXCHANGE` | `1.0e-5` | [vanmazijk1996](references.md#vanmazijk1996), section 4.4). The rate sets only the cloud's shape (how long its tail is), not its lag. Empirical (FDMR): fitted on one measured cloud and judged on another branch's, held out (`tools/validation/rhine_dye/simulate.py`). |
+| [crates/fdmr-math/src/fate.rs:35](../crates/fdmr-math/src/fate.rs#L35) | `DAY` | `86_400.0` | Seconds in a day. |
+| [crates/fdmr-math/src/fate.rs:113](../crates/fdmr-math/src/fate.rs#L113) | `COMPANIONS` | `2` | The most companions a parcel carries. |
+| [crates/fdmr-math/src/fate.rs:116](../crates/fdmr-math/src/fate.rs#L116) | `BANK_TYPES` | `8` | The most bank types a region may give (`Weathering::shores`). |
+| [crates/fdmr-math/src/fate.rs:332](../crates/fdmr-math/src/fate.rs#L332) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
+| [crates/fdmr-math/src/fate.rs:353](../crates/fdmr-math/src/fate.rs#L353) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
 | [crates/fdmr-math/src/saint_venant/flooded.rs:26](../crates/fdmr-math/src/saint_venant/flooded.rs#L26) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
 | [crates/fdmr-math/src/saint_venant/gate.rs:60](../crates/fdmr-math/src/saint_venant/gate.rs#L60) | `DEVICE_SETTINGS` | `8` | How many parameters each device takes when its settings are given. |
 | [crates/fdmr-math/src/saint_venant/mod.rs:220](../crates/fdmr-math/src/saint_venant/mod.rs#L220) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
@@ -1054,3 +1059,4 @@ Every number the model is set with: in each region's settings and among the mode
 | [ui/src/compute/worker.ts:65](../ui/src/compute/worker.ts#L65) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
 | [ui/src/compute/worker.ts:81](../ui/src/compute/worker.ts#L81) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
 | [ui/src/compute/worker.ts:84](../ui/src/compute/worker.ts#L84) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
+| [ui/src/compute/worker.ts:210](../ui/src/compute/worker.ts#L210) | `DAY` | `86_400` |  |

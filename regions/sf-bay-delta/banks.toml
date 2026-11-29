@@ -1,0 +1,21 @@
+# Bank types of this region's channels and shores (#32; the types are
+# described in substances/banks.toml). None is assigned yet, so no floating
+# substance strands here: the viewer says so.
+#
+# What exists, and what is missing:
+# - The Bay to the western Delta: NOAA's Environmental Sensitivity Index
+#   shoreline classes, the 1998 San Francisco Bay atlas, reaching east to about
+#   121.75 W (Antioch and Sherman Island), as CDFW's statewide layer serves
+#   them (ref:cdfw_ds3115). Each class maps to a bank type directly
+#   (substances/banks.toml `esi`). The Bay is a mesh reach, whose shore
+#   stranding is #114; Suisun Bay's and the western Delta's network channels
+#   can take their types from it.
+# - The Delta's interior: no public survey gives a bank's type segment by
+#   segment. DWR's levee centrelines say where a levee is, not what faces the
+#   water; CDFW's 2016 Delta vegetation map shows tule marsh but no riprap.
+#   No default is assumed for them.
+# - Stranding in a channel also needs each channel's Manning's n (for its
+#   lateral mixing), which the model runner has from DSM2's inputs but does
+#   not yet publish.
+[source]
+assigned = []

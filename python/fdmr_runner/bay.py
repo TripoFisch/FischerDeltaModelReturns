@@ -725,6 +725,9 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
         "now": utc(now // HOUR * HOUR),
         "certainty": [round(fdmr_py.certainty_at(t - now, solid, end - now, floor), 4) for t in range(start, end, HOUR)],
         "flow_source": f"{rc.get('flow_source', 'noaa-ofs')} cycle {stamp(latest)}",
+        # NOAA's own salinity and temperature, before our correction, in the quality files (#103).
+        **({"source_fields": {f: f"{f}_source" for f in fields.QUALITY}}
+           if all(f"{f}_source" in d for d in data.values() for f in fields.QUALITY) else {}),
         **(extras or {}),
     }
     lc = cfg.get("layers")
@@ -822,6 +825,14 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # uncorrected, the Bay still has NOAA's own currents
             print(f"outflow correction FAILED {e}", flush=True)
             problems.append({"step": "outflow correction", "error": str(e)[:300]})
+    # NOAA's salinity and temperature as NOAA gives them, before our station
+    # correction: published beside ours (`*_source`), so the ledger can judge
+    # whether the correction beats the source it corrects (#103).
+    before = {}
+    if args.store and "quality" in cfg and hours:
+        for tt, p in hours.items():
+            d = p if isinstance(p, dict) else np.load(p)
+            before[tt] = {f"{k}_source": np.array(d[k], copy=True) for k in ("temperature", "salinity") if k in d}
     if args.store and "quality" in cfg and hours:
         assumed.append({"input": "the Bay's salinity and temperature correction", "how": "each station's misfit spread along the water; past the last measured day, held at each station's mean misfit over its last three days"})
         try:
@@ -837,6 +848,8 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # the mesh keeps its own values at the join
             print(f"quality seam FAILED {e}", flush=True)
             problems.append({"step": "quality seam", "error": str(e)[:300]})
+    if before and hours and "quality_correction" in extras:
+        hours = {tt: {**(p if isinstance(p, dict) else dict(np.load(p))), **before.get(tt, {})} for tt, p in hours.items()}
     if hours and cfg.get("currents_check"):
         try:
             t = time.time()

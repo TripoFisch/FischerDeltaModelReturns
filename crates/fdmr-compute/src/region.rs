@@ -29,6 +29,8 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 
+use fdmr_math::fate::{Part, Weathering, BANK_TYPES};
+
 use crate::mesh::{MeshFate, MeshTracer};
 use crate::network::{NetRelease, NetworkTracer, Place, Via};
 use crate::RiverTracer;
@@ -116,6 +118,12 @@ pub struct RegionBalance {
     pub on_bed: f64,
     /// Handed to a join with nowhere to go.
     pub lost_at_join: f64,
+    /// Evaporated (an oil).
+    pub to_air: f64,
+    /// Of `in_water`, what floats (an oil's slick).
+    pub afloat: f64,
+    /// Stranded on a network's banks, by bank type.
+    pub ashore: [f64; BANK_TYPES],
 }
 
 impl RegionBalance {
@@ -133,11 +141,9 @@ impl RegionBalance {
             + self.canal_exported
             + self.on_bed
             + self.lost_at_join
+            + self.to_air
+            + self.ashore.iter().sum::<f64>()
     }
-}
-
-fn half_life(h: Option<f64>) -> Option<f64> {
-    h.filter(|v| v.is_finite() && *v > 0.0)
 }
 
 /// The reaches of a region, run together.
@@ -265,7 +271,7 @@ impl Region {
                     n.take_handed()
                 };
                 for h in handed {
-                    self.receive_from_network(i, h.via, h.t, h.mass, h.half_life);
+                    self.receive_from_network(i, h.via, h.t, h.mass, h.weathering);
                 }
             }
             // Meshes on, then back into the networks at the nearest crossing.
@@ -306,7 +312,7 @@ impl Region {
     }
 
     /// Hand what passed the end of river `from` on to where it joins.
-    fn hand_out(&mut self, from: usize, out: &[(f64, f64, Option<f64>)]) {
+    fn hand_out(&mut self, from: usize, out: &[(f64, f64, Weathering)]) {
         let end = self.rivers[from].1;
         for &(t, mass, hl) in out {
             match end {
@@ -317,7 +323,7 @@ impl Region {
                     self.rivers[to]
                         .0
                         .borrow_mut()
-                        .take_parcel(at_m, t, mass, half_life(hl));
+                        .take_parcel(at_m, t, mass, hl);
                     self.handed_in += mass;
                 }
                 RiverEnd::Network { to, channel } => {
@@ -329,7 +335,7 @@ impl Region {
                             start: t,
                             duration: 0.0,
                             mass,
-                            half_life: half_life(hl),
+                            weathering: hl,
                             parcels: 1,
                         });
                     self.handed_in += mass;
@@ -348,7 +354,7 @@ impl Region {
         }
     }
 
-    fn receive_from_network(&mut self, net: usize, via: Via, t: f64, mass: f64, hl: Option<f64>) {
+    fn receive_from_network(&mut self, net: usize, via: Via, t: f64, mass: f64, hl: Weathering) {
         if let Via::Outlet(k) = via {
             match self.networks[net].outlets.get(k).copied().flatten() {
                 Some((to, node)) => {
@@ -399,7 +405,7 @@ impl Region {
         x: f64,
         y: f64,
         mass: f64,
-        hl: Option<f64>,
+        hl: Weathering,
     ) {
         let Some((net, at)) = self.crossing_in(mesh, edge, x, y) else {
             self.lost_at_join += mass;
@@ -465,12 +471,21 @@ impl Region {
                 b.past_end += r.past_end;
             }
             b.decayed += r.decayed;
+            b.to_air += r.to_air;
+            b.afloat += r.afloat;
         }
         for n in &self.networks {
             let r = n.tracer.borrow().balance();
             b.released += r.released;
             b.decayed += r.decayed;
             b.on_bed += r.on_bed;
+            b.to_air += r.to_air;
+            for (k, m) in r.ashore.iter().enumerate() {
+                b.ashore[k] += m;
+            }
+            if !n.canal {
+                b.afloat += r.afloat;
+            }
             if n.canal {
                 b.canal_in_water += r.in_water;
                 b.canal_exported += r.exported;
@@ -487,8 +502,46 @@ impl Region {
             b.in_water += r.in_water;
             b.decayed += r.decayed;
             b.mesh_to_sea += r.to_sea;
+            b.to_air += r.to_air;
+            b.afloat += r.afloat;
         }
         b
+    }
+
+    /// How much of `part` of what was released is in the water of the
+    /// rivers, networks (not canals) and meshes now (kg, or a count).
+    #[must_use]
+    pub fn in_water_part(&self, part: Part) -> f64 {
+        let r: f64 = self
+            .rivers
+            .iter()
+            .map(|(e, _)| e.borrow().in_water_part(part))
+            .sum();
+        let n: f64 = self
+            .networks
+            .iter()
+            .filter(|n| !n.canal)
+            .map(|n| n.tracer.borrow().in_water_part(part))
+            .sum();
+        let m: f64 = self
+            .meshes
+            .iter()
+            .map(|m| m.tracer.borrow().in_water_part(part))
+            .sum();
+        r + n + m
+    }
+
+    /// Every reach shows `part` of what was released.
+    pub fn set_shown(&mut self, part: Part) {
+        for (e, _) in &self.rivers {
+            e.borrow_mut().set_shown(part);
+        }
+        for n in &self.networks {
+            n.tracer.borrow_mut().set_shown(part);
+        }
+        for m in &self.meshes {
+            m.tracer.borrow_mut().set_shown(part);
+        }
     }
 }
 
@@ -706,7 +759,7 @@ mod tests {
             start: 0.0,
             duration: 600.0,
             mass: 1.0,
-            half_life: Some(50_000.0),
+            weathering: Weathering::decaying(Some(50_000.0)),
             parcels: 400,
         });
         let (d, c, b) = (shared(delta()), shared(canal()), shared(bay(0.1)));
@@ -752,7 +805,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 2.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 50,
         });
         let mut region = Region::new();
@@ -789,7 +842,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 1.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 100,
         });
         let mut region = Region::new();
@@ -812,7 +865,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 1.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 100,
         });
         let mut region = Region::new();

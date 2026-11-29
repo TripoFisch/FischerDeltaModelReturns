@@ -306,6 +306,16 @@ doi = "10.15447/sfews.2018v16iss2art6"
 note = "DSM2 reproduces total flows but not the tides' harmonics or their modulation of subtidal flow, which affects flow splits at junctions. Appendix C: its points are too far apart for the waves made between junctions (wave resolution near Nyquist), so it needs theta = 0.6 to stay steady and resolves weakly nonlinear effects such as tidal residual flows poorly; suggests about 200 m and 20 s (#41)."
 checked = "PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conclusions and appendix C"
 
+[usgs_wdr1983]
+authors = "Anderson, S., Markham, K.L., Piro, V., Shelton, W.F. and Grillo, D.A. (U.S. Geological Survey)"
+year = 1985
+title = "Water Resources Data, California, Water Year 1983, Volume 2: Pacific Slope Basins from Arroyo Grande to Oregon State Line except Central Valley"
+kind = "report"
+in = "U.S. Geological Survey Water-Data Report CA-83-2"
+url = "https://pubs.usgs.gov/wdr/1983/ca-83/WDR-1983-vol2.pdf"
+note = "The accuracy of the records (PDF page 37): \"excellent\" means about 95 percent of the daily discharges are within 5 percent, \"good\" within 10 percent, \"fair\" within 15 percent; \"poor\" is less than fair. Each station's description states its rating. USGS's later annual reports keep the same definitions."
+checked = "The report read (title page and PDF page 37), 29 Nov 2026"
+
 [liu2012dsm2]
 authors = "Liu, L. and Sandhu, N."
 year = 2012
@@ -1378,6 +1388,134 @@ in = "National Weather Service, March 1998"
 url = "https://www.weather.gov/media/asos/aum-toc.pdf"
 note = "Section 3.2, Wind (p. 14): federal standards site wind sensors at 10 m; typical ASOS wind sensor heights are 33 or 27 feet, by site."
 checked = "PDF read, 29 Nov 2026"
+
+[fingas2013]
+authors = "Fingas, M. F."
+year = 2013
+title = "Modeling Oil and Petroleum Evaporation"
+kind = "paper"
+in = "Journal of Petroleum Science Research 2(3), 104-115"
+url = "https://ia801505.us.archive.org/28/items/JPSR10085/JPSR10085.pdf"
+note = "Evaporation laws by oil, %Ev = (a + b T) ln t or sqrt t, t in minutes, measured at 1.5 mm slick thickness: eqs. 33-37 p. 111, Table 2 p. 112. No sourced maximum: modellers set one 'artificially' (p. 113)."
+checked = "Full text read (open copy), pp. 111-113, 29 Nov 2026"
+
+[adios_ec00507]
+authors = "NOAA Office of Response and Restoration; Environment and Climate Change Canada"
+year = 2021
+title = "ADIOS Oil Database record EC00507: Alaska North Slope [2002]"
+kind = "data"
+in = "NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database"
+url = "https://adios.orr.noaa.gov/oils/EC00507"
+note = "Density 0.8663 g/mL at 15 C; evaporation (2.86 + 0.045 T) ln t; 22.6% distilled at 180 C; emulsions unstable to 22.5% evaporated, mesostable with 73% water at 30.5%."
+checked = "Record read through the database's API, 29 Nov 2026"
+
+[adios_ec00567]
+authors = "NOAA Office of Response and Restoration; Environment and Climate Change Canada"
+year = 2021
+title = "ADIOS Oil Database record EC00567: Diesel [2002]"
+kind = "data"
+in = "NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database"
+url = "https://adios.orr.noaa.gov/oils/EC00567"
+note = "Density 0.831 g/mL at 15 C; evaporation (0.02 + 0.013 T) sqrt t; emulsions unstable at every weathering tested."
+checked = "Record read through the database's API, 29 Nov 2026"
+
+[adios_ad02153]
+authors = "NOAA Office of Response and Restoration; Jokuty, P., et al. (the record's source, Environment Canada EE-165, 1999)"
+year = 1999
+title = "ADIOS Oil Database record AD02153: Gasoline (unleaded), Shell"
+kind = "data"
+in = "NOAA ADIOS Oil Database"
+url = "https://adios.orr.noaa.gov/oils/AD02153"
+note = "Density 750 kg/m3 at 15 C; 95% distilled at 180 C."
+checked = "Record read through the database's API, 29 Nov 2026"
+
+[noaa2002fate]
+authors = "NOAA Hazardous Materials Response Division"
+year = 2002
+title = "Trajectory Analysis Handbook: Fate of Spilled Oil"
+kind = "report"
+in = "NOAA Office of Response and Restoration, Seattle"
+url = "https://webarchive.library.unt.edu/eot2008/20080916130436/http://response.restoration.noaa.gov/book_shelf/933_fate.pdf"
+note = "p. 12: under 0.1% (very heavy oil) to 2% (gasoline) of a spill's volume dissolves; p. 13: oils weather before they emulsify."
+checked = "Archived copy read, pp. 12-13, 29 Nov 2026"
+
+[etkin2007]
+authors = "Etkin, D. S., French-McCay, D., and Michel, J."
+year = 2007
+title = "Review of the State-of-the-Art on Modeling Interactions between Spilled Oil and Shorelines for the Development of Algorithms for Oil Spill Risk Analysis Modeling"
+kind = "report"
+in = "US Minerals Management Service, OCS Study MMS 2007-063"
+url = "https://www.boem.gov/sites/default/files/uploadedFiles/BOEM/Environmental_Stewardship/Environmental_Assessment/Oil_Spill_Modeling/2007-063-ModelingInteractions.pdf"
+note = "Reproduces Gundlach 1987's holding capacities (Tables 4-6, pp. 14-15) and Gundlach and Reed 1986's removal by shore type, M = M0 exp(-Kf t), Kf per day (Table O1, pp. 124-125)."
+checked = "Report read, pp. 14-15 and 124-125, 29 Nov 2026"
+
+[gundlach1987]
+authors = "Gundlach, E. R."
+year = 1987
+title = "Oil-holding capacities and removal coefficients for different shoreline types to computer simulate spills in coastal waters"
+kind = "paper"
+in = "International Oil Spill Conference Proceedings 1987(1), 451-457"
+doi = "10.7901/2169-3358-1987-1-451"
+cited_via = "etkin2007"
+checked = "Crossref record of the DOI, 29 Nov 2026; the text itself not read (its tables read as Etkin et al. 2007 reproduce them)"
+
+[white2026esi]
+authors = "White, M., et al."
+year = 2026
+title = "Environmental Sensitivity Index Guidelines, Version 5.0"
+kind = "report"
+in = "NOAA Technical Memorandum NOS OR&R 57"
+doi = "10.25923/fkqy-1m49"
+note = "The ESI shoreline classes, Table 2.1 p. 10 (6B riprap, 9A sheltered tidal flats, 10A salt and brackish marshes, ...)."
+checked = "Report read, Table 2.1, 29 Nov 2026"
+
+[cdfw_ds3115]
+authors = "California Department of Fish and Wildlife, from NOAA's Environmental Sensitivity Index"
+year = 2023
+title = "Shoreline Types - R7 [ds3115]"
+kind = "data"
+in = "CDFW BIOS; CC BY 4.0"
+url = "https://services2.arcgis.com/Uq9r85Potqm3MfRV/ArcGIS/rest/services/biosds3115_fnu/FeatureServer/0"
+note = "NOAA's ESI shoreline classes statewide; for the Bay, the 1998 San Francisco Bay atlas, reaching east to about 121.75 W (Antioch): not the Delta's interior."
+checked = "Feature service queried for the Bay and the Delta, 29 Nov 2026"
+
+[bowie1985]
+authors = "Bowie, G. L., Mills, W. B., Porcella, D. B., Campbell, C. L., Pagenkopf, J. R., Rupp, G. L., Johnson, K. M., Chan, P. W. H., Gherini, S. A., and Chamberlin, C. E."
+year = 1985
+title = "Rates, Constants, and Kinetics Formulations in Surface Water Quality Modeling (Second Edition)"
+kind = "report"
+in = "US EPA Environmental Research Laboratory, Athens, Georgia; EPA/600/3-85/040"
+url = "https://archive.org/details/micro_IA41159401_0228"
+note = "Reaeration theta 1.022-1.024 (p. 126); CBOD theta 1.047 (p. 141); deoxygenation 0.39/d in raw wastewater (Fair et al. 1968, p. 145); 4.57 g O2 per g N nitrified (p. 159); nitrification theta 1.085 (Table 3-20, p. 165) and river rates 0.1-5.7/d (Table 3-22, p. 172); Mancini's coliform die-off (eq. 8-13, p. 443) with k_l 0.042 cm2/cal (Table 8-7, p. 444)."
+checked = "Page images read, 29 Nov 2026"
+
+[mancini1978]
+authors = "Mancini, J. L."
+year = 1978
+title = "Numerical Estimates of Coliform Mortality Rates Under Various Conditions"
+kind = "paper"
+in = "Journal of the Water Pollution Control Federation 50(11), 2477-2484"
+cited_via = "bowie1985"
+checked = "Citation as Bowie et al. 1985 list it, 29 Nov 2026; the paper itself not read"
+
+[rossman2016]
+authors = "Rossman, L. A., and Huber, W. C."
+year = 2016
+title = "Storm Water Management Model Reference Manual, Volume III: Water Quality"
+kind = "report"
+in = "US EPA, EPA/600/R-16/093"
+url = "https://nepis.epa.gov/Exe/ZyPDF.cgi/P100P2NY.PDF?Dockey=P100P2NY.PDF"
+note = "Table 2-8, p. 39: untreated domestic wastewater, weak, medium and strong, from Metcalf and Eddy (2003)."
+checked = "Manual read, Table 2-8, 29 Nov 2026"
+
+[metcalf2003]
+authors = "Metcalf and Eddy, Inc."
+year = 2003
+title = "Wastewater Engineering: Treatment and Reuse (4th edition)"
+kind = "book"
+in = "McGraw-Hill, New York"
+cited_via = "rossman2016"
+checked = "Cited as Rossman and Huber 2016 Table 2-8 cite it, 29 Nov 2026; the book not read"
 
 [nash1970]
 authors = "Nash, J. E., and Sutcliffe, J. V."
