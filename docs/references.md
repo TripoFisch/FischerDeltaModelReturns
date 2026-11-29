@@ -252,6 +252,7 @@ Checked: GitHub release DSM2 v8.5.1, published 2 Jun 2026; built from its tag 26
 Used in:
 
 - `python/fdmr_plugins/dsm2/sediment.py:1`: """Suspended sediment with DSM2's General Transport Model (issue #16; ref:dsm2).
+- `python/fdmr_plugins/dsm2/tidefile.py:4`: What they read, from DSM2 v8.5.1's source (ref:dsm2, the build the runner
 - `python/fdmr_plugins/registry.py:107`: "California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs", "fdmr_plugins.dsm2.study, fdmr_runner.delta")],
 - `python/fdmr_plugins/registry.py:109`: "California DWR, DSM2 QUAL (ref:dsm2)", "fdmr_plugins.dsm2.study")],
 - `python/fdmr_plugins/registry.py:111`: "California DWR, DSM2 QUAL (heat; ref:dsm2)", "fdmr_plugins.dsm2.temperature")],

@@ -421,6 +421,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/study.py:190](../python/fdmr_plugins/dsm2/study.py#L190) | `ACRE_M2` | `4046.8726` | m² per acre (US survey) |
 | [python/fdmr_plugins/dsm2/temperature.py:38](../python/fdmr_plugins/dsm2/temperature.py#L38) | `MPH` | `3600 / 1609.344` | m/s to mph |
 | [python/fdmr_plugins/dsm2/temperature.py:39](../python/fdmr_plugins/dsm2/temperature.py#L39) | `INHG` | `1 / 33.8639` | hPa to inches of mercury |
+| [python/fdmr_plugins/dsm2/tidefile.py:80](../python/fdmr_plugins/dsm2/tidefile.py#L80) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
+| [python/fdmr_plugins/dsm2/tidefile.py:83](../python/fdmr_plugins/dsm2/tidefile.py#L83) | `RESERVOIR` | `3` | geometry/qext attached_obj_type of a flow straight into a reservoir |
 | [python/fdmr_plugins/fvcom/correct.py:33](../python/fdmr_plugins/fvcom/correct.py#L33) | `MIN_H` | `0.5` | m: shoals that dry still pass a little water |
 | [python/fdmr_plugins/fvcom/extend.py:47](../python/fdmr_plugins/fvcom/extend.py#L47) | `EPOCH` | `946_684_800` | 2000-01-01T00:00Z: phases are reckoned from here |
 | [python/fdmr_plugins/fvcom/extend.py:48](../python/fdmr_plugins/fvcom/extend.py#L48) | `Q_SCALE` | `1000.0` | outflow in thousands of m3/s, so the columns are of a size |
