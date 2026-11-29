@@ -887,6 +887,7 @@ Used in:
 - `python/fdmr_plugins/measures.py:121`: """Kling-Gupta efficiency (ref:gupta2009, eq. 9)."""
 - `tools/validation/solver/driver_126.py:21`: bias, RMSE, correlation and Kling-Gupta efficiency (ref:gupta2009).
 - `tools/validation/solver/driver_126.py:56`: correlation, Kling-Gupta efficiency, ref:gupta2009, and the rest) of a
+- `tools/validation/transport/README.md:8`: Measures from `fdmr_plugins.measures` (#103): bias is model less measured; KGE the Kling-Gupta efficiency (ref:gupta2009). EC in µS/cm.
 - `tools/validation/transport/baseline_124.py:15`: (fdmr_plugins.measures, ref:gupta2009), and the mean absolute difference the
 - `tools/validation/transport/baseline_124.py:47`: correlation, Kling-Gupta efficiency, ref:gupta2009, and the rest) of a
 - `tools/validation/transport/transport_124.py:14`: ref:gupta2009) and the mean absolute difference. A fit is better or worse
