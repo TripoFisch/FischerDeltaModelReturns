@@ -1,0 +1,563 @@
+//! What happens to a released substance apart from where the water carries it
+//! (#32): its weathering. Pure calculation, nothing about any place.
+//!
+//! A parcel carries the mass of one substance (its carrier: an oil, or a
+//! sewage's oxygen demand). Over its life the carrier
+//!
+//! - breaks down at a first-order rate (a half-life), into `decayed`;
+//! - evaporates by its age, by Fingas's empirical laws (`Evaporation`),
+//!   into `to air`;
+//!
+//! and may carry companions released with it in fixed proportion, each lost
+//! at its own first-order rate (a sewage's ammonia and bacteria), and the
+//! oxygen deficit their breakdown leaves in the water, which the air
+//! restores (Streeter and Phelps). With every rate held over a parcel's life,
+//! each companion's and the deficit's share of the carrier is a function of
+//! the parcel's age alone (`Weathering::share`), so a parcel carries one mass
+//! and the rest follows. The rates are worked out at release, from the water
+//! where it is released (temperature, depth, speed), and held as it travels.
+//!
+//! The laws, each with its source:
+//! - first-order breakdown with temperature, k(T) = k20 θ^(T-20) (`arrhenius`;
+//!   Chapra 1997, ref:chapra1997);
+//! - evaporation of oils, %Ev = (a + b T) ln t or (a + b T) √t, t in minutes
+//!   (Fingas 2004, ref:fingas2004);
+//! - water taken up into an oil's emulsion (`emulsion_water`; Lehr et al.
+//!   2002, ref:lehr2002adios);
+//! - the oxygen sag below a release of oxygen demand (Streeter and Phelps,
+//!   in Chapra 1997, ref:chapra1997), reaeration by O'Connor and Dobbins
+//!   (`reaeration`), saturation by Benson and Krause (`oxygen_saturation`);
+//! - bacteria die-off with salinity, temperature and light (`bacteria_die_off`;
+//!   Mancini 1978, ref:mancini1978, as in Chapra 1997);
+//! - a floating parcel meeting a channel's banks by lateral mixing
+//!   (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
+
+/// Seconds in a day.
+const DAY: f64 = 86_400.0;
+
+/// How evaporation grows with time (Fingas 2004, ref:fingas2004): most oils
+/// as the logarithm of time, diesel-like oils as its square root.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum EvaporationLaw {
+    Logarithmic,
+    SquareRoot,
+}
+
+/// An oil's evaporation by its age: the percentage of the mass released that
+/// has evaporated after t minutes is (a + b T) ln t, or (a + b T) √t, at the
+/// water's temperature T, °C (Fingas 2004, ref:fingas2004), up to `most`.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Evaporation {
+    pub law: EvaporationLaw,
+    pub a: f64,
+    pub b: f64,
+    /// The water's temperature, °C, held over the parcel's life.
+    pub temperature: f64,
+    /// The most that can evaporate, as a fraction of the mass released (the
+    /// part of the oil that boils off; 1 for all of it).
+    pub most: f64,
+}
+
+impl Evaporation {
+    /// The fraction of the mass released that has evaporated by `age` s.
+    #[must_use]
+    pub fn fraction(&self, age: f64) -> f64 {
+        let minutes = age / 60.0;
+        let f = match self.law {
+            // Fingas's logarithmic law starts at one minute (ln 1 = 0).
+            EvaporationLaw::Logarithmic => {
+                if minutes > 1.0 {
+                    minutes.ln()
+                } else {
+                    0.0
+                }
+            }
+            EvaporationLaw::SquareRoot => minutes.max(0.0).sqrt(),
+        };
+        let pct = (self.a + self.b * self.temperature) * f;
+        (pct / 100.0).clamp(0.0, self.most.clamp(0.0, 1.0))
+    }
+}
+
+/// A companion of the carrier, released with it in fixed proportion and lost
+/// at its own first-order rate: a sewage's ammonia, or its bacteria.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Companion {
+    /// Amount per kg of the carrier at release (kg, or a count for bacteria).
+    pub per_carrier: f64,
+    /// Its first-order loss rate, 1/s.
+    pub rate: f64,
+    /// Oxygen its loss takes from the water, kg O2 per unit (4.57 for
+    /// ammonia nitrogen nitrified; 0 for none).
+    pub oxygen: f64,
+}
+
+/// The most companions a parcel carries.
+pub const COMPANIONS: usize = 2;
+
+/// The most bank types a region may give (`Weathering::shores`).
+pub const BANK_TYPES: usize = 8;
+
+/// What a floating substance does where it meets one type of bank. The
+/// default strands nothing. (Single precision keeps a parcel's weathering small.)
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Shore {
+    /// The share of its meetings with the bank at which it strands, 0 to 1.
+    pub stick: f32,
+    /// How long it stays stranded before the water takes it back: a
+    /// half-life, s. 0: it stays.
+    pub refloat: f32,
+}
+
+impl Shore {
+    /// The rate at which it strands, 1/s, meeting the bank at `meeting` 1/s.
+    #[must_use]
+    pub fn strand_rate(self, meeting: f64) -> f64 {
+        meeting * f64::from(self.stick.clamp(0.0, 1.0))
+    }
+
+    /// The rate at which a stranded parcel is taken back, 1/s.
+    #[must_use]
+    pub fn refloat_rate(self) -> f64 {
+        let h = f64::from(self.refloat);
+        if h.is_finite() && h > 0.0 {
+            std::f64::consts::LN_2 / h
+        } else {
+            0.0
+        }
+    }
+}
+
+/// What happens to a parcel's mass besides being carried. `Default` is a
+/// conservative substance that does not float.
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Weathering {
+    /// The carrier's half-life, s: its first-order breakdown. None for none.
+    pub half_life: Option<f64>,
+    /// The carrier's evaporation by age, for an oil.
+    pub evaporation: Option<Evaporation>,
+    /// Oxygen the carrier's breakdown takes from the water, kg per kg (1 for
+    /// oxygen demand, BOD; 0 for none).
+    pub oxygen: f64,
+    pub companions: [Option<Companion>; COMPANIONS],
+    /// Where oxygen is taken: the reaeration rate that restores it, 1/s.
+    pub reaeration: Option<f64>,
+    /// Whether it floats (an oil): it can strand on a bank.
+    pub floats: bool,
+    /// What it does at each bank type, for a floating substance (`Shore`).
+    pub shores: [Shore; BANK_TYPES],
+    /// When its mass was released, s; set when its first parcel is made
+    /// (`released_at`), and kept as it passes from reach to reach.
+    pub origin: Option<f64>,
+}
+
+/// What became of a parcel's mass over one step, kg.
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Loss {
+    pub kept: f64,
+    pub decayed: f64,
+    pub to_air: f64,
+}
+
+/// Which part of a parcel to count or show.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Part {
+    /// The carrier itself.
+    #[default]
+    Carrier,
+    /// Companion `i`.
+    Companion(usize),
+    /// The oxygen deficit left in the water, kg O2.
+    Deficit,
+}
+
+impl Weathering {
+    /// Breakdown by half-life alone (the release of #16), s; None or a
+    /// non-positive or non-finite value for none.
+    #[must_use]
+    pub fn decaying(half_life: Option<f64>) -> Self {
+        Self {
+            half_life: half_life.filter(|h| h.is_finite() && *h > 0.0),
+            ..Self::default()
+        }
+    }
+
+    /// The same, released at `t` unless its release time is already known.
+    #[must_use]
+    pub fn released_at(self, t: f64) -> Self {
+        Self {
+            origin: self.origin.or(Some(t)),
+            ..self
+        }
+    }
+
+    /// The age of its mass at `t`, s.
+    #[must_use]
+    pub fn age(&self, t: f64) -> f64 {
+        self.origin.map_or(0.0, |o| (t - o).max(0.0))
+    }
+
+    /// The carrier's first-order rate, 1/s.
+    #[must_use]
+    pub fn rate(&self) -> f64 {
+        self.half_life.map_or(0.0, |h| std::f64::consts::LN_2 / h)
+    }
+
+    /// What becomes of `mass` (kg) over `dt` s from time `t`: evaporated by
+    /// its age first, then broken down by its half-life.
+    #[must_use]
+    pub fn step(&self, mass: f64, t: f64, dt: f64) -> Loss {
+        let mut kept = mass;
+        let mut to_air = 0.0;
+        if let Some(ev) = &self.evaporation {
+            let (a0, a1) = (self.age(t), self.age(t + dt));
+            let (e0, e1) = (ev.fraction(a0), ev.fraction(a1));
+            let left = if e0 < 1.0 {
+                ((1.0 - e1) / (1.0 - e0)).clamp(0.0, 1.0)
+            } else {
+                0.0
+            };
+            to_air = kept * (1.0 - left);
+            kept *= left;
+        }
+        let r = crate::decay::remaining_fraction(dt, self.half_life);
+        let decayed = kept * (1.0 - r);
+        Loss {
+            kept: kept * r,
+            decayed,
+            to_air,
+        }
+    }
+
+    /// How much of `part` a parcel holds per kg of its carrier, at `t`.
+    /// Exact while the carrier is lost by its half-life alone (no
+    /// evaporation), as for oxygen demand.
+    #[must_use]
+    pub fn share(&self, part: Part, t: f64) -> f64 {
+        let a = self.age(t);
+        let kc = self.rate();
+        match part {
+            Part::Carrier => 1.0,
+            Part::Companion(i) => self
+                .companions
+                .get(i)
+                .copied()
+                .flatten()
+                .map_or(0.0, |c| c.per_carrier * (-(c.rate - kc) * a).exp()),
+            Part::Deficit => {
+                let Some(ka) = self.reaeration else {
+                    return 0.0;
+                };
+                // Each oxygen-taking part j, released at X_j0 per kg of carrier,
+                // leaves y_j k_j X_j0 / (ka - k_j) (e^(-k_j a) - e^(-ka a)) of
+                // deficit (Streeter-Phelps); over the carrier's e^(-kc a).
+                let mut takers = vec![(self.oxygen, kc, 1.0)];
+                takers.extend(
+                    self.companions
+                        .iter()
+                        .flatten()
+                        .map(|c| (c.oxygen, c.rate, c.per_carrier)),
+                );
+                takers
+                    .into_iter()
+                    .filter(|(y, k, x)| *y > 0.0 && *k > 0.0 && *x > 0.0)
+                    .map(|(y, k, x)| y * x * sag(k, ka, a) * (kc * a).exp())
+                    .sum()
+            }
+        }
+    }
+}
+
+/// The oxygen deficit at age `a` s left by one unit of something lost at
+/// rate `k` and restored at `ka`, both 1/s: k (e^(-k a) - e^(-ka a)) / (ka - k),
+/// or k a e^(-k a) where the two rates are equal (Streeter-Phelps; Chapra
+/// 1997, ref:chapra1997).
+#[must_use]
+pub fn sag(k: f64, ka: f64, a: f64) -> f64 {
+    if (ka - k).abs() < 1e-12 * ka.abs().max(1e-30) {
+        k * a * (-k * a).exp()
+    } else {
+        k * ((-k * a).exp() - (-ka * a).exp()) / (ka - k)
+    }
+}
+
+/// A first-order rate at temperature `t_c`, °C, from its rate at 20 °C and
+/// its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
+#[must_use]
+pub fn arrhenius(k20: f64, theta: f64, t_c: f64) -> f64 {
+    k20 * theta.powf(t_c - 20.0)
+}
+
+/// O'Connor and Dobbins's reaeration rate at 20 °C, 1/s, for a mean speed
+/// `u` m/s and depth `h` m: 3.93 u^0.5 / h^1.5 per day (Chapra 1997,
+/// ref:chapra1997). Its temperature factor is θ = 1.024 (`arrhenius`).
+#[must_use]
+pub fn reaeration(u: f64, h: f64) -> f64 {
+    if h <= 0.0 {
+        return 0.0;
+    }
+    3.93 * u.abs().sqrt() / h.powf(1.5) / DAY
+}
+
+/// Oxygen at saturation, mg/L, in water at `t_c` °C and salinity `s` (ppt),
+/// at sea-level pressure: Benson and Krause's equation as APHA gives it
+/// (in Chapra 1997, ref:chapra1997).
+#[must_use]
+pub fn oxygen_saturation(t_c: f64, s: f64) -> f64 {
+    let ta = t_c + 273.15;
+    let fresh = -139.344_11 + 1.575_701e5 / ta - 6.642_308e7 / ta.powi(2);
+    let fresh = fresh + 1.243_800e10 / ta.powi(3) - 8.621_949e11 / ta.powi(4);
+    let salt = s * (1.7674e-2 - 10.754 / ta + 2140.7 / ta.powi(2));
+    (fresh - salt).exp()
+}
+
+/// Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as in Chapra
+/// 1997, ref:chapra1997): (0.8 + 0.006 p) 1.07^(T - 20) per day in the dark,
+/// `p` the percentage of seawater, plus light, α I0 (1 - e^(-ke H)) / (ke H)
+/// per day, with I0 the day's mean light at the surface in langleys an
+/// hour, ke the light extinction, 1/m, H the depth, m, and α = 1.
+#[must_use]
+pub fn bacteria_die_off(t_c: f64, seawater_pct: f64, light_ly_per_h: f64, ke: f64, h: f64) -> f64 {
+    let dark = (0.8 + 0.006 * seawater_pct.clamp(0.0, 100.0)) * 1.07_f64.powf(t_c - 20.0);
+    let keh = ke * h;
+    let light = if light_ly_per_h > 0.0 && keh > 0.0 {
+        light_ly_per_h * (1.0 - (-keh).exp()) / keh
+    } else {
+        light_ly_per_h.max(0.0)
+    };
+    (dark + light) / DAY
+}
+
+/// Langleys an hour in one W/m² (1 ly = 41,840 J/m²).
+pub const LY_PER_H_PER_W_M2: f64 = 3_600.0 / 41_840.0;
+
+/// The rate at which a floating parcel in a channel meets its banks, 1/s:
+/// one over the mean time for something spread evenly across a channel of
+/// width `w` m to first reach either bank by lateral mixing of coefficient
+/// `eps` m²/s, w² / (12 eps) (the first passage of a random walk between two
+/// absorbing walls). `eps` is Fischer et al.'s transverse mixing in natural
+/// channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
+#[must_use]
+pub fn bank_meeting_rate(w: f64, eps: f64) -> f64 {
+    if w <= 0.0 || eps <= 0.0 {
+        return 0.0;
+    }
+    12.0 * eps / (w * w)
+}
+
+/// Transverse mixing in a natural channel, m²/s: 0.6 d u* (Fischer et al.
+/// 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
+/// velocity, m/s.
+#[must_use]
+pub fn transverse_mixing(d: f64, u_star: f64) -> f64 {
+    0.6 * d.max(0.0) * u_star.abs()
+}
+
+/// Shear velocity from Manning's law, m/s: n |u| √g / d^(1/6) (Chow 1959,
+/// ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
+#[must_use]
+pub fn manning_shear_velocity(u: f64, d: f64, n: f64) -> f64 {
+    if d <= 0.0 {
+        return 0.0;
+    }
+    n * u.abs() * crate::G.sqrt() / d.powf(1.0 / 6.0)
+}
+
+/// The water an oil's emulsion has taken up, as a fraction of the emulsion,
+/// at `age` s in a wind of `wind` m/s: Y = Ymax (1 - e^(-ka (1 + U)² t / Ymax)),
+/// the solution of `dY/dt = ka (1 + U)² (1 - Y / Ymax)` (Mackay's law, as ADIOS
+/// uses it: Lehr et al. 2002, ref:lehr2002adios), starting once the oil has
+/// weathered to `onset` evaporated (the age `from`, s, it reaches it).
+#[must_use]
+pub fn emulsion_water(age: f64, from: f64, wind: f64, ka: f64, y_max: f64) -> f64 {
+    let t = age - from;
+    if t <= 0.0 || y_max <= 0.0 || ka <= 0.0 {
+        return 0.0;
+    }
+    y_max * (1.0 - (-ka * (1.0 + wind.max(0.0)).powi(2) * t / y_max).exp())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn close(a: f64, b: f64, tol: f64) -> bool {
+        (a - b).abs() <= tol
+    }
+
+    #[test]
+    fn evaporation_follows_fingas_logarithmic_law() {
+        // %Ev = (a + b T) ln t: with a = 2, b = 0.1, T = 10, after e^2 minutes, 6%.
+        let ev = Evaporation {
+            law: EvaporationLaw::Logarithmic,
+            a: 2.0,
+            b: 0.1,
+            temperature: 10.0,
+            most: 1.0,
+        };
+        assert!(close(ev.fraction(60.0 * 2f64.exp()), 0.06, 1e-12));
+        assert!(close(ev.fraction(30.0), 0.0, 1e-12)); // none before a minute
+        let sq = Evaporation {
+            law: EvaporationLaw::SquareRoot,
+            ..ev
+        };
+        assert!(close(sq.fraction(60.0 * 100.0), 0.30, 1e-12)); // 3% x √100
+        let capped = Evaporation { most: 0.2, ..sq };
+        assert!(close(capped.fraction(60.0 * 1e6), 0.2, 1e-12));
+    }
+
+    #[test]
+    fn evaporation_in_steps_adds_up_to_fingas() {
+        // The mass sent to the air step by step is the law's fraction of the release.
+        let w = Weathering {
+            evaporation: Some(Evaporation {
+                law: EvaporationLaw::Logarithmic,
+                a: 3.0,
+                b: 0.05,
+                temperature: 15.0,
+                most: 0.6,
+            }),
+            ..Weathering::default()
+        }
+        .released_at(0.0);
+        let (mut m, mut air) = (1.0, 0.0);
+        let mut t = 0.0;
+        while t < 3.0 * DAY {
+            let l = w.step(m, t, 60.0);
+            m = l.kept;
+            air += l.to_air;
+            t += 60.0;
+        }
+        let want = w.evaporation.unwrap().fraction(3.0 * DAY);
+        assert!(close(air, want, 1e-9), "{air} {want}");
+        assert!(close(m + air, 1.0, 1e-12));
+    }
+
+    #[test]
+    fn breakdown_by_half_life_is_unchanged() {
+        let w = Weathering::decaying(Some(3_600.0)).released_at(0.0);
+        let l = w.step(2.0, 0.0, 3_600.0);
+        assert!(close(l.kept, 1.0, 1e-12) && close(l.decayed, 1.0, 1e-12));
+        assert!(close(l.to_air, 0.0, 0.0));
+        assert_eq!(Weathering::decaying(Some(f64::NAN)), Weathering::default());
+    }
+
+    #[test]
+    fn age_is_kept_from_the_first_release() {
+        let w = Weathering::default().released_at(100.0);
+        assert_eq!(w.released_at(500.0).origin, Some(100.0)); // handed on: still its first release
+        assert!(close(w.age(400.0), 300.0, 1e-12));
+    }
+
+    #[test]
+    fn the_sag_is_streeter_phelps() {
+        // Chapra-style check: the deficit's peak is at t_c = ln(ka/kd)/(ka - kd).
+        let (kd, ka) = (0.3 / DAY, 0.9 / DAY);
+        let tc = (ka / kd).ln() / (ka - kd);
+        let d = |a: f64| sag(kd, ka, a);
+        assert!(d(tc) > d(tc * 0.9) && d(tc) > d(tc * 1.1));
+        // Equal rates: the limit k a e^(-k a).
+        assert!(close(sag(kd, kd, DAY), kd * DAY * (-kd * DAY).exp(), 1e-12));
+        // A carrier of oxygen demand: deficit share times carrier = the sag of the release.
+        let w = Weathering {
+            half_life: Some(std::f64::consts::LN_2 / kd),
+            oxygen: 1.0,
+            reaeration: Some(ka),
+            ..Weathering::default()
+        }
+        .released_at(0.0);
+        let left = (-kd * 2.0 * DAY).exp();
+        assert!(close(w.share(Part::Deficit, 2.0 * DAY) * left, d(2.0 * DAY), 1e-9));
+    }
+
+    #[test]
+    fn a_companion_follows_its_own_rate() {
+        let (kc, kn) = (0.2 / DAY, 0.5 / DAY);
+        let w = Weathering {
+            half_life: Some(std::f64::consts::LN_2 / kc),
+            companions: [
+                Some(Companion {
+                    per_carrier: 0.1,
+                    rate: kn,
+                    oxygen: 4.57,
+                }),
+                None,
+            ],
+            ..Weathering::default()
+        }
+        .released_at(0.0);
+        let t = 3.0 * DAY;
+        let carrier = (-kc * t).exp();
+        assert!(close(w.share(Part::Companion(0), t) * carrier, 0.1 * (-kn * t).exp(), 1e-12));
+        assert!(close(w.share(Part::Companion(1), t), 0.0, 0.0));
+    }
+
+    #[test]
+    fn rates_with_temperature() {
+        assert!(close(arrhenius(0.3, 1.047, 20.0), 0.3, 1e-15));
+        assert!(close(arrhenius(1.0, 1.024, 30.0), 1.024f64.powi(10), 1e-12));
+        // O'Connor-Dobbins: 0.5 m/s over 2 m: 3.93 x 0.7071 / 2.828 = 0.982 per day.
+        assert!(close(reaeration(0.5, 2.0) * DAY, 0.9826, 1e-3));
+    }
+
+    #[test]
+    fn oxygen_saturation_textbook_values() {
+        // Fresh water at 20 °C holds 9.09 mg/L at saturation; at 0 °C, 14.6.
+        assert!(close(oxygen_saturation(20.0, 0.0), 9.09, 0.01));
+        assert!(close(oxygen_saturation(0.0, 0.0), 14.62, 0.02));
+        assert!(oxygen_saturation(20.0, 35.0) < oxygen_saturation(20.0, 0.0));
+    }
+
+    #[test]
+    fn bacteria_die_faster_in_salt_warmth_and_light() {
+        let base = bacteria_die_off(20.0, 0.0, 0.0, 1.0, 2.0) * DAY;
+        assert!(close(base, 0.8, 1e-12));
+        assert!(close(bacteria_die_off(20.0, 100.0, 0.0, 1.0, 2.0) * DAY, 1.4, 1e-12));
+        let warm = bacteria_die_off(25.0, 0.0, 0.0, 1.0, 2.0);
+        assert!(warm > bacteria_die_off(20.0, 0.0, 0.0, 1.0, 2.0));
+        // Light averaged over the depth: alpha I0 (1 - e^-keH)/(keH).
+        let lit = bacteria_die_off(20.0, 0.0, 10.0, 1.0, 2.0) * DAY;
+        assert!(close(lit - 0.8, 10.0 * (1.0 - (-2f64).exp()) / 2.0, 1e-12));
+    }
+
+    #[test]
+    fn banks_are_met_by_lateral_mixing() {
+        // A random walk between absorbing walls: mean first passage w²/(12 eps).
+        let (w, eps) = (100.0, 0.05);
+        assert!(close(1.0 / bank_meeting_rate(w, eps), w * w / (12.0 * eps), 1e-9));
+        assert!(close(transverse_mixing(5.0, 0.04), 0.12, 1e-12));
+        let us = manning_shear_velocity(1.0, 1.0, 0.03);
+        assert!(close(us, 0.03 * crate::G.sqrt(), 1e-12));
+    }
+
+    #[test]
+    fn first_passage_matches_a_simulated_walk() {
+        // The rate's w²/(12 eps) is the mean time a walker started evenly
+        // across the channel takes to reach either bank.
+        let mut rng = crate::rng::Rng::new(7);
+        let (w, eps, dt) = (10.0, 0.5, 0.005);
+        let s = (2.0 * eps * dt).sqrt();
+        let n = 4_000;
+        let mut total = 0.0;
+        for _ in 0..n {
+            let mut y = rng.uniform() * w;
+            let mut t = 0.0;
+            while y > 0.0 && y < w {
+                y += s * rng.normal();
+                t += dt;
+            }
+            total += t;
+        }
+        let mean = total / f64::from(n);
+        let want = w * w / (12.0 * eps);
+        assert!((mean / want - 1.0).abs() < 0.08, "{mean} {want}");
+    }
+
+    #[test]
+    fn emulsion_rises_to_its_most() {
+        let y = |t: f64| emulsion_water(t, 3_600.0, 5.0, 2e-6, 0.7);
+        assert!(close(y(1_000.0), 0.0, 0.0)); // before its onset
+        assert!(y(DAY) > y(0.5 * DAY) && y(10.0 * DAY) <= 0.7);
+        assert!(close(y(100.0 * DAY), 0.7, 1e-6));
+    }
+}

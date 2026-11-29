@@ -8,7 +8,8 @@
 use fdmr_compute::mesh::{MeshRelease, MeshTopology, MeshTracer};
 use fdmr_compute::network::{NetRelease, NetworkTracer, Place, Topology};
 use fdmr_compute::region::{Entry, Region as RegionCore, RiverEnd, Shared};
-use fdmr_compute::{Release, RiverTracer as Core};
+use fdmr_compute::{Part, Release, RiverTracer as Core, Weathering};
+use fdmr_compute::fate;
 use std::cell::RefCell;
 use std::rc::Rc;
 use wasm_bindgen::prelude::*;
@@ -62,14 +63,14 @@ impl Engine {
         self.core.borrow_mut().seed_flow_particles(n);
     }
 
-    /// Add a release. `half_life` in s, or `NaN` for none. Returns its index.
+    /// Add a release of `substance` (`Substance`). Returns its index.
     pub fn add_release(
         &mut self,
         x: f64,
         start: f64,
         duration: f64,
         mass: f64,
-        half_life: f64,
+        substance: &Substance,
         parcels: u32,
     ) -> usize {
         self.core.borrow_mut().add_release(Release {
@@ -77,11 +78,7 @@ impl Engine {
             start,
             duration,
             mass,
-            half_life: if half_life.is_finite() && half_life > 0.0 {
-                Some(half_life)
-            } else {
-                None
-            },
+            weathering: substance.w,
             parcels,
         })
     }
@@ -257,7 +254,7 @@ impl NetworkEngine {
             .map_err(|e| JsError::new(&e.to_string()))
     }
 
-    /// Release into channel `channel` at `fraction` along it. `half_life` in s, or `NaN` for none.
+    /// Release `substance` into channel `channel` at `fraction` along it.
     #[allow(clippy::too_many_arguments)]
     pub fn add_release(
         &mut self,
@@ -267,7 +264,7 @@ impl NetworkEngine {
         start: f64,
         duration: f64,
         mass: f64,
-        half_life: f64,
+        substance: &Substance,
         parcels: u32,
     ) {
         self.core.borrow_mut().add_release(NetRelease {
@@ -275,11 +272,7 @@ impl NetworkEngine {
             start,
             duration,
             mass,
-            half_life: if half_life.is_finite() && half_life > 0.0 {
-                Some(half_life)
-            } else {
-                None
-            },
+            weathering: substance.w,
             parcels: parcels as usize,
         });
     }
@@ -297,7 +290,7 @@ impl NetworkEngine {
         start: f64,
         duration: f64,
         mass: f64,
-        half_life: f64,
+        substance: &Substance,
         parcels: u32,
         kd: f64,
     ) -> f64 {
@@ -307,11 +300,7 @@ impl NetworkEngine {
                 start,
                 duration,
                 mass,
-                half_life: if half_life.is_finite() && half_life > 0.0 {
-                    Some(half_life)
-                } else {
-                    None
-                },
+                weathering: substance.w,
                 parcels: parcels as usize,
             },
             kd,
@@ -321,6 +310,18 @@ impl NetworkEngine {
     /// The sediment's settling velocity, m/s (the reach's `sediment` entry), for bound releases.
     pub fn set_settling(&mut self, ws: f64) {
         self.core.borrow_mut().set_settling(ws);
+    }
+
+    /// Each channel's bank type, in channel order (an index into a floating
+    /// substance's shores, `Substance::shore`; negative for none).
+    pub fn set_banks(&mut self, types: &[i32]) {
+        self.core.borrow_mut().set_banks(types);
+    }
+
+    /// Each channel's Manning's n, in channel order, for the rate at which a
+    /// floating parcel meets the banks.
+    pub fn set_manning(&mut self, n: &[f64]) {
+        self.core.borrow_mut().set_manning(n);
     }
 
     pub fn clear_releases(&mut self) {
@@ -557,7 +558,7 @@ impl MeshEngine {
     }
 
     /// Release at a point given as a triangle and two barycentric weights.
-    /// `half_life` in s, or `NaN` for none. False if the point is off the mesh.
+    /// False if the point is off the mesh.
     #[allow(clippy::too_many_arguments)]
     pub fn add_release(
         &mut self,
@@ -567,7 +568,7 @@ impl MeshEngine {
         start: f64,
         duration: f64,
         mass: f64,
-        half_life: f64,
+        substance: &Substance,
         parcels: u32,
     ) -> bool {
         let (x, y) = self.core.borrow_mut().point(triangle as usize, w1, w2);
@@ -577,11 +578,7 @@ impl MeshEngine {
             start,
             duration,
             mass,
-            half_life: if half_life.is_finite() && half_life > 0.0 {
-                Some(half_life)
-            } else {
-                None
-            },
+            weathering: substance.w,
             parcels: parcels as usize,
         })
     }
@@ -817,7 +814,37 @@ impl Region {
             canal_exported: b.canal_exported,
             on_bed: b.on_bed,
             lost_at_join: b.lost_at_join,
+            to_air: b.to_air,
+            afloat: b.afloat,
         }
+    }
+
+    /// Stranded on the banks, kg, by bank type (`NetworkEngine::set_banks`).
+    #[must_use]
+    pub fn ashore(&self) -> Vec<f64> {
+        self.core.balance().ashore.to_vec()
+    }
+
+    /// How much of a part of what was released is in the water now (kg, or a
+    /// count): 0 the substance itself, 1 and 2 its companions
+    /// (`Substance::companion`), 4 the oxygen deficit it has left.
+    #[must_use]
+    pub fn in_water_part(&self, part: u32) -> f64 {
+        self.core.in_water_part(part_of(part))
+    }
+
+    /// Every reach's concentrations are of this part (as `in_water_part`).
+    pub fn set_shown(&mut self, part: u32) {
+        self.core.set_shown(part_of(part));
+    }
+}
+
+/// A part by number: 0 the carrier, 1 and 2 its companions, 4 the oxygen deficit.
+fn part_of(k: u32) -> Part {
+    match k {
+        1 | 2 => Part::Companion(k as usize - 1),
+        4 => Part::Deficit,
+        _ => Part::Carrier,
     }
 }
 
@@ -862,6 +889,140 @@ pub struct RegionBalance {
     /// Lost at a join: handed on where no reach could take it.
     #[wasm_bindgen(readonly)]
     pub lost_at_join: f64,
+    /// Evaporated (an oil).
+    #[wasm_bindgen(readonly)]
+    pub to_air: f64,
+    /// Of `in_water`, what floats (an oil's slick).
+    #[wasm_bindgen(readonly)]
+    pub afloat: f64,
+}
+
+/// What a release is (#32): what happens to it besides being carried
+/// (`fdmr_math::fate::Weathering`). Built by the worker from the substance
+/// library, with each rate worked out for the water where it is released.
+#[wasm_bindgen]
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Substance {
+    w: Weathering,
+}
+
+#[wasm_bindgen]
+impl Substance {
+    /// A substance that breaks down at `half_life` s (`NaN` or 0 for none).
+    #[wasm_bindgen(constructor)]
+    #[must_use]
+    pub fn new(half_life: f64) -> Self {
+        Self {
+            w: Weathering::decaying(Some(half_life)),
+        }
+    }
+
+    /// It evaporates by Fingas's law (`fate::Evaporation`): logarithmic or
+    /// square-root in time, `a + b T` percent, at `temperature` °C, up to `most`.
+    pub fn evaporates(&mut self, logarithmic: bool, a: f64, b: f64, temperature: f64, most: f64) {
+        self.w.evaporation = Some(fate::Evaporation {
+            law: if logarithmic {
+                fate::EvaporationLaw::Logarithmic
+            } else {
+                fate::EvaporationLaw::SquareRoot
+            },
+            a,
+            b,
+            temperature,
+            most,
+        });
+    }
+
+    /// Its breakdown takes `per_kg` kg of oxygen per kg from the water, which
+    /// the air restores at `reaeration` 1/s.
+    pub fn takes_oxygen(&mut self, per_kg: f64, reaeration: f64) {
+        self.w.oxygen = per_kg.max(0.0);
+        self.w.reaeration = (reaeration.is_finite() && reaeration > 0.0).then_some(reaeration);
+    }
+
+    /// Companion `i` (0 or 1), released at `per_carrier` per kg of it, lost at
+    /// `rate` 1/s, taking `oxygen` kg of oxygen per unit lost.
+    pub fn companion(&mut self, i: usize, per_carrier: f64, rate: f64, oxygen: f64) {
+        if let Some(c) = self.w.companions.get_mut(i) {
+            *c = Some(fate::Companion {
+                per_carrier,
+                rate: rate.max(0.0),
+                oxygen: oxygen.max(0.0),
+            });
+        }
+    }
+
+    /// It floats: it can strand on the banks (`shore`).
+    pub fn floats(&mut self) {
+        self.w.floats = true;
+    }
+
+    /// At bank type `ty`, it strands at `stick` of its meetings with the bank
+    /// and is taken back at a half-life of `refloat` s (`NaN` or 0: it stays).
+    pub fn shore(&mut self, ty: usize, stick: f64, refloat: f64) {
+        if let Some(s) = self.w.shores.get_mut(ty) {
+            *s = fate::Shore {
+                stick: stick.clamp(0.0, 1.0) as f32,
+                refloat: if refloat.is_finite() && refloat > 0.0 {
+                    refloat as f32
+                } else {
+                    0.0
+                },
+            };
+        }
+    }
+}
+
+/// The fraction of an oil evaporated by `age` s (`fate::Evaporation`).
+#[wasm_bindgen]
+#[must_use]
+pub fn evaporated_fraction(
+    logarithmic: bool,
+    a: f64,
+    b: f64,
+    temperature: f64,
+    most: f64,
+    age: f64,
+) -> f64 {
+    let mut s = Substance::default();
+    s.evaporates(logarithmic, a, b, temperature, most);
+    s.w.evaporation.map_or(0.0, |e| e.fraction(age))
+}
+
+/// The water an oil's emulsion holds at `age` s (`fate::emulsion_water`).
+#[wasm_bindgen]
+#[must_use]
+pub fn emulsion_water(age: f64, from: f64, wind: f64, k: f64, y_max: f64) -> f64 {
+    fate::emulsion_water(age, from, wind, k, y_max)
+}
+
+/// A first-order rate at `t_c` °C from its rate at 20 °C (`fate::arrhenius`).
+#[wasm_bindgen]
+#[must_use]
+pub fn arrhenius(k20: f64, theta: f64, t_c: f64) -> f64 {
+    fate::arrhenius(k20, theta, t_c)
+}
+
+/// O'Connor and Dobbins's reaeration rate at 20 °C, 1/s (`fate::reaeration`).
+#[wasm_bindgen]
+#[must_use]
+pub fn reaeration(u: f64, h: f64) -> f64 {
+    fate::reaeration(u, h)
+}
+
+/// Oxygen at saturation, mg/L (`fate::oxygen_saturation`).
+#[wasm_bindgen]
+#[must_use]
+pub fn oxygen_saturation(t_c: f64, salinity: f64) -> f64 {
+    fate::oxygen_saturation(t_c, salinity)
+}
+
+/// Bacteria die-off, 1/s (`fate::bacteria_die_off`), with the day's mean
+/// light at the surface in W/m².
+#[wasm_bindgen]
+#[must_use]
+pub fn bacteria_die_off(t_c: f64, seawater_pct: f64, light_w_m2: f64, ke: f64, h: f64) -> f64 {
+    fate::bacteria_die_off(t_c, seawater_pct, light_w_m2 * fate::LY_PER_H_PER_W_M2, ke, h)
 }
 
 impl Default for Region {

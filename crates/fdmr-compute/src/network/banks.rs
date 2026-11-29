@@ -1,0 +1,176 @@
+//! Banks (#32): each channel's bank type, given by the region, and the rate
+//! at which a floating parcel meets its channel's banks. What happens at a
+//! meeting (whether it strands, how long it stays) is the substance's, per
+//! bank type (`fdmr_math::fate::Shore`).
+
+#[allow(clippy::wildcard_imports)]
+use super::*;
+use fdmr_math::fate;
+
+impl NetworkTracer {
+    /// Each channel's bank type, in channel order: an index below
+    /// `BANK_TYPES` into a floating substance's shores, or a negative number
+    /// for a channel whose banks are not typed (nothing strands there).
+    pub fn set_banks(&mut self, types: &[i32]) {
+        self.banks = types
+            .iter()
+            .map(|&t| usize::try_from(t).ok().filter(|&t| t < BANK_TYPES))
+            .collect();
+    }
+
+    /// Each channel's Manning's n, in channel order: with its depth and speed,
+    /// its shear velocity, and so its lateral mixing (`banks_now`).
+    pub fn set_manning(&mut self, n: &[f64]) {
+        self.manning = n.to_vec();
+    }
+
+    /// Channel `c`'s bank type, if it has one.
+    pub(super) fn bank(&self, c: usize) -> Option<usize> {
+        self.banks.get(c).copied().flatten()
+    }
+
+    /// Each channel's rate of meeting its banks now, 1/s: 12 eps / w², eps the
+    /// lateral mixing 0.6 d u* (Fischer et al. 1979, ref:fischer1979), u* by
+    /// Manning's law from the channel's mean speed and depth
+    /// (`fdmr_math::fate::bank_meeting_rate`). None unless the region gives bank
+    /// types, Manning's n and widths for every channel.
+    pub(super) fn banks_now(&self, now: &Now) -> Option<Vec<f64>> {
+        let n = self.topo.length.len();
+        if self.banks.len() != n || self.manning.len() != n || self.widths.len() != n {
+            return None;
+        }
+        Some(
+            (0..n)
+                .map(|c| {
+                    if self.banks[c].is_none() {
+                        return 0.0;
+                    }
+                    let w = self.widths[c].max(1.0);
+                    let d = now.volume[c] / self.topo.length[c].max(1.0) / w;
+                    if d <= 0.01 {
+                        return 0.0;
+                    }
+                    let u = 0.5 * (now.u_up[c] + now.u_down[c]);
+                    let us = fate::manning_shear_velocity(u, d, self.manning[c]);
+                    fate::bank_meeting_rate(w, fate::transverse_mixing(d, us))
+                })
+                .collect(),
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use fdmr_math::fate::Shore;
+
+    /// One channel, 1000 m long, 10 m wide, 1 m deep (area 10 m²), carrying
+    /// `q` m³/s, its banks of type 2.
+    fn channel(q: f32) -> NetworkTracer {
+        let topo = Topology {
+            up: vec![0],
+            down: vec![1],
+            length: vec![1_000.0],
+            nodes: 2,
+            sea: vec![],
+            pools: 0,
+            link_pool: vec![],
+            link_node: vec![],
+        };
+        let mut t = NetworkTracer::new(topo, 0.0, 3, 0.0);
+        let steps = 400u32;
+        let v = |x: f32| vec![x; steps as usize];
+        t.load_channels(&super::super::tests::file(
+            0,
+            steps,
+            1,
+            vec![("flow_up", v(q)), ("flow_down", v(q)), ("area", v(10.0))],
+        ))
+        .unwrap();
+        t.set_widths(&[10.0]);
+        t.set_manning(&[0.03]);
+        t.set_banks(&[2]);
+        t
+    }
+
+    fn floating(shore: Shore) -> Weathering {
+        let mut shores = [Shore::default(); BANK_TYPES];
+        shores[2] = shore;
+        Weathering {
+            floats: true,
+            shores,
+            ..Weathering::default()
+        }
+    }
+
+    fn release(t: &mut NetworkTracer, w: Weathering) {
+        t.add_release(NetRelease {
+            at: Place::Channel(0, 1.0),
+            start: 0.0,
+            duration: 0.0,
+            mass: 10.0,
+            weathering: w,
+            parcels: 2_000,
+        });
+    }
+
+    #[test]
+    fn floating_parcels_strand_at_the_meeting_rate() {
+        // 0.1 m/s in 1 m of water, n 0.03: u* = 0.03 x 0.1 x 3.13 = 0.0094 m/s,
+        // eps = 0.6 x 1 x u* = 0.0056 m²/s, meeting 12 eps / 100 = 6.8e-4 /s.
+        let mut t = channel(1.0);
+        release(
+            &mut t,
+            floating(Shore {
+                stick: 0.5,
+                refloat: 0.0,
+            }),
+        );
+        t.step_to(600.0);
+        let b = t.balance();
+        let us = fate::manning_shear_velocity(0.1, 1.0, 0.03);
+        let rate = 0.5 * fate::bank_meeting_rate(10.0, fate::transverse_mixing(1.0, us));
+        let want = 10.0 * (1.0 - (-rate * 600.0).exp());
+        assert!((b.ashore[2] - want).abs() < 0.35, "{} {want}", b.ashore[2]);
+        assert!((b.in_water + b.ashore[2] - 10.0).abs() < 1e-9, "{b:?}");
+        assert!((b.afloat - b.in_water).abs() < 1e-12);
+    }
+
+    #[test]
+    fn refloating_balances_stranding() {
+        // Strand at rate s, refloat at rate r: in the end r / (r + s) afloat.
+        let mut t = channel(1.0);
+        let us = fate::manning_shear_velocity(0.1, 1.0, 0.03);
+        let s = fate::bank_meeting_rate(10.0, fate::transverse_mixing(1.0, us));
+        let r = s; // refloat half-life ln 2 / s
+        release(
+            &mut t,
+            floating(Shore {
+                stick: 1.0,
+                refloat: (std::f64::consts::LN_2 / r) as f32,
+            }),
+        );
+        t.step_to(8_000.0); // about 0.9 km downstream: still in the channel
+        let b = t.balance();
+        assert!((b.ashore[2] / 10.0 - 0.5).abs() < 0.06, "{b:?}");
+    }
+
+    #[test]
+    fn what_does_not_float_or_has_no_typed_bank_never_strands() {
+        let mut t = channel(1.0);
+        release(&mut t, Weathering::default());
+        t.step_to(600.0);
+        assert!(t.balance().ashore.iter().all(|m| m.abs() < 1e-12));
+        let mut u = channel(1.0);
+        u.set_banks(&[-1]);
+        release(
+            &mut u,
+            floating(Shore {
+                stick: 1.0,
+                refloat: 0.0,
+            }),
+        );
+        u.step_to(600.0);
+        assert!(u.balance().ashore.iter().all(|m| m.abs() < 1e-12));
+    }
+}

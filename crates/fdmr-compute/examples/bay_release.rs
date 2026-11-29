@@ -13,6 +13,7 @@
 use std::{env, fs};
 
 use fdmr_compute::mesh::{MeshRelease, MeshTopology, MeshTracer};
+use fdmr_compute::Weathering;
 
 // File names are our own, always lower case.
 #[allow(clippy::case_sensitive_file_extension_comparisons)]
@@ -80,7 +81,7 @@ fn main() {
             start,
             duration: 0.0,
             mass: 100.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 5_000,
         }),
         "the release point is not on the mesh"

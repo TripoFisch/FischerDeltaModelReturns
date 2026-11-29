@@ -12,6 +12,7 @@
 use std::{env, fs};
 
 use fdmr_compute::network::{NetRelease, NetworkTracer, Place};
+use fdmr_compute::Weathering;
 
 mod topology;
 
@@ -48,7 +49,7 @@ fn main() {
         start,
         duration: 0.0,
         mass: 100.0,
-        half_life: None,
+        weathering: Weathering::default(),
         parcels: 20_000,
     });
     println!("day  in water  pumps  diversions  to sea   (kg)");
