@@ -53,6 +53,8 @@ jobs:
       # The Rhine dye clouds through the engine's own parcel steps (#127):
       # results.json must be what the engine gives now.
       - run: python ../tools/validation/rhine_dye/simulate.py --check
+      # The validation reports (docs/validation/) match their checks' files (#103).
+      - run: python ../tools/validation_doc.py --check
 
   rust:
     name: Rust (math library, published format)
