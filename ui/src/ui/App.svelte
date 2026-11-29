@@ -8,7 +8,7 @@
   import text from "../../../text/en.json";
   import type { FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry } from "../compute-interface/format";
   import { Reach } from "./reach";
-  import { addMesh, addPoolWater, BASE, createMap, drawFrame, setFlavor, widenView, type Flavor } from "./map";
+  import { addMesh, addPoolWater, BASE, createMap, drawFrame, keepPopupsClear, setFlavor, widenView, type Flavor } from "./map";
   import { addSeabed, depthAt, MODEL_BED_COLOUR, restyleSeabed, seabedLegend, showSeabed, type DepthHere, type SeabedInfo, type SeabedPart } from "./seabed";
   import { addCharts, chartParts, restyleCharts, showCharts, type ChartCell, type ChartPart, type Charts } from "./charts";
   import { MeshPlace } from "./mesh";
@@ -476,6 +476,8 @@
       const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
       reach = new Reach(geometry);
       map = createMap(mapEl, reach, region, flavor);
+      // Every overlay's popup kept clear of the panel at the foot (#141).
+      keepPopupsClear(map, () => document.querySelector(".panel"));
       // The seabed, where the region has one built (basemap/<region>.seabed.*).
       addSeabed(map, BASE, region, flavor, describeBed)
         .then((info) => {
