@@ -32,7 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
-from fdmr_plugins.transport import Network, Transport, Water
+from fdmr_plugins.transport import CELL_LENGTH, Network, Transport, Water
 
 from . import driver, operate, study
 from .fields import interval_s, tidefile_start
@@ -59,7 +59,7 @@ class Grid:
     dt: int
 
 
-def grid(tidefile: Path, cell_length: float = 500.0) -> Grid:
+def grid(tidefile: Path, cell_length: float = CELL_LENGTH) -> Grid:
     import h5py
 
     with h5py.File(tidefile, "r") as f:
@@ -159,22 +159,33 @@ def land_units(g: Grid) -> list[tuple[int, int, list[int]]]:
 
 
 def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: list, conc0: float = 0.0,
-        scheme: str = "tvd-van-leer", every: int = 3, progress=None, land: str = "prescribed"):
+        scheme: str = "tvd-van-leer", every: int = 3, progress=None, land: str = "prescribed",
+        stores: dict[int, float] | None = None):
     """Carry the substance from record `first` to `last`, sampling each
     station every `every` records (15 minutes) at the record's time.
     Stations: (name, channel index, distance m) or (name, "pool", pool index).
     `land`: what the land's drains return (fdmr_plugins.transport.land):
-    "prescribed", DWR's series, or "salt-balance". Returns (record numbers
+    "prescribed", DWR's series, "salt-balance", or "soil-store" with `stores`,
+    each land unit's root-zone store in m3 by the DSM2 node it drains to
+    (`fdmr_plugins.transport.land.load_units`; a unit with none keeps its
+    given series). Returns (record numbers
     sampled, (samples, stations) concentrations, the block, a mass check)."""
     import h5py
 
-    from fdmr_plugins.transport.land import SaltBalance
+    from fdmr_plugins.transport.land import LAWS, SaltBalance, SoilStore
 
-    if land not in ("prescribed", "salt-balance"):
+    if land not in LAWS:
         raise ValueError(f"no land-return law {land!r}")
+    if land == "soil-store" and not stores:
+        raise ValueError("the soil-store law needs each land unit's store (the region's land.toml and land_units.json)")
     net = g.net
-    units = land_units(g) if land == "salt-balance" else []
-    law = SaltBalance(len(units), float(g.dt)) if units else None
+    units = land_units(g) if land != "prescribed" else []
+    if land == "soil-store":
+        number = {j: g.qext_names[j][len("dicu_drain_"):] for _, j, _ in units}
+        units = [u for u in units if number[u[1]].isdigit() and stores.get(int(number[u[1]]), 0.0) > 0]
+        law = SoilStore(np.array([stores[int(number[u[1]])] for u in units]), float(g.dt)) if units else None
+    else:
+        law = SaltBalance(len(units), float(g.dt)) if units else None
     u_node = np.array([u[0] for u in units], dtype=int)
     u_drain = np.array([u[1] for u in units], dtype=int)
     nq = len(g.qext_names)
@@ -225,6 +236,9 @@ def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: 
             k = b
     check = {"mass_start": m_start, "mass_end": tr.mass(), "in": tr.inn, "out": tr.out,
              "unaccounted": tr.mass() - m_start - tr.inn + tr.out, "substeps_most": tr.substeps}
+    if isinstance(law, SoilStore):
+        check.update({"land_units": len(units), "land_salt_taken": float(law.taken.sum()),
+                      "land_salt_returned": float(law.returned.sum()), "land_salt_held_end": float(law.s.sum())})
     return np.array(rec), np.array(out), tr, check
 
 

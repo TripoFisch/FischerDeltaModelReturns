@@ -145,7 +145,16 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                        "Each land unit returns the salt it takes: its drain's given salinity scaled, window by "
                                        "six-month window, by the salt it took over the salt it returned in the window before",
                                        "Rath, Hutton and Roy 2025, section 3.3 (ref:rath2025salt), in one pass and node by node",
-                                       "fdmr_plugins.transport.land")],
+                                       "fdmr_plugins.transport.land"),
+                                 Maths("soil-store",
+                                       "Each land unit (the land draining to a node) a block of its own (#128): its root zone a "
+                                       "well-mixed store of water, its area times its land type's available water times root "
+                                       "depth; what it takes brings salt in at the node's concentration, its drain carries the "
+                                       "store's, evaporation leaves the salt behind; from the drain's given salinity",
+                                       "Areas, soils and node shares, available water and root depths from DWR's DeltaCD and "
+                                       "DETAW (ref:dwr_deltacd); the balance Rath, Hutton and Roy 2025 enforce by passes "
+                                       "(ref:rath2025salt), here in the step",
+                                       "fdmr_plugins.transport.land, regions/<id>/land.toml, tools/land_units.py")],
         "temperature": [Maths("dsm2-qual-heat", "QUAL's surface heat budget for every channel under the region's weather",
                               "California DWR, DSM2 QUAL (heat; ref:dsm2)", "fdmr_plugins.dsm2.temperature")],
         "island-water-use": [Maths("live-ndcu-follow",
@@ -494,6 +503,11 @@ CHECKS: dict[str, tuple[str, ...]] = {
     ),
     "prescribed": ("python/tests/test_transport.py::test_a_land_unit_returns_the_salt_it_took_a_window_later",),
     "salt-balance": ("python/tests/test_transport.py::test_a_land_unit_returns_the_salt_it_took_a_window_later",),
+    "soil-store": (
+        "python/tests/test_transport.py::test_a_soil_store_returns_what_it_takes_over_its_own_time",
+        "python/tests/test_transport.py::test_a_soil_store_holds_a_dry_seasons_salt_for_the_wet_season",
+        "python/tests/test_transport.py::test_the_regions_land_units_have_a_store_each",
+    ),
     "dsm2-qual-heat": (
         "python/tests/test_dsm2.py::test_temperature_study_gives_every_inflow_a_series",
         "python/tests/test_dsm2.py::test_wet_bulb_gives_back_the_dew_points_vapour_pressure",

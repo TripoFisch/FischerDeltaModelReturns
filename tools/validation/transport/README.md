@@ -76,3 +76,91 @@ Run 20261129T1825Z: QUAL every 15 minutes against the gauges, from 7 days after 
 ### What the ledger says (#103)
 
 The Delta's salinity forecast loses to persistence (skill −1.6 to −1.8 at days 1 to 3, live). Its only salinity points are the two Rush Ranch sloughs in Suisun Marsh (NDBC FFFC1, RYEC1), where the model is a steady 2.3 to 2.5 psu too fresh; USGS's First Mallard Branch conductance agrees (+2,138 µS/cm). It is #43's known misfit: DWR's marsh drains return water at a fixed 0.9 to 1.6 mS/cm. Beating persistence there is part of #124's bar.
+
+## Our block against QUAL: the four experiments (29 November 2026)
+
+Runner, branch `claude/dsm2-driver-86dba1` (the block at 500 m cells), into scratch folders of their own:
+`python -m fdmr_runner.experiment ../regions/sf-bay-delta WORK OUT --rerun --transport prescribed,salt-balance`, then
+`transport_124.py --work WORK`. The same HYDRO flows and QUAL inputs; the mass the block cannot account for is under
+1e-9 of what passed through in every run. Daily means over the judged days, as built; µS/cm. "Ours" is the
+`prescribed` land law (DWR's drain series, as QUAL takes them).
+
+**Verdict (the experiments' 5% rule on the mean absolute difference): worse at 30 of 45, better at 11, the same at 4
+(salt balance: 31, 11, 3). QUAL stays live.**
+
+| Experiment | Station | Days | QUAL bias | QUAL MAE | QUAL KGE | Ours bias | Ours MAE | Ours KGE | Ours | Salt balance MAE | Salt balance |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| false-river-barrier-2021 | BET | 275 | -111 | 144 | 0.62 | 284 | 335 | 0.18 | worse | 322 | worse |
+| false-river-barrier-2021 | BAC | 208 | -17 | 66 | 0.63 | 320 | 321 | -0.30 | worse | 300 | worse |
+| false-river-barrier-2021 | FAL | 275 | 94 | 227 | 0.68 | 720 | 739 | -0.19 | worse | 736 | worse |
+| false-river-barrier-2021 | FRK | 258 | -85 | 118 | 0.63 | 269 | 305 | 0.22 | worse | 292 | worse |
+| false-river-barrier-2021 | HOL | 271 | -82 | 102 | 0.70 | 233 | 249 | 0.07 | worse | 235 | worse |
+| false-river-barrier-2021 | OSJ | 230 | -47 | 68 | 0.79 | 265 | 270 | 0.06 | worse | 255 | worse |
+| false-river-barrier-2021 | DSJ | 275 | 104 | 283 | 0.84 | 830 | 851 | 0.17 | worse | 873 | worse |
+| false-river-barrier-2021 | FCT | 231 | -2 | 157 | 0.67 | 486 | 507 | 0.23 | worse | 494 | worse |
+| false-river-barrier-2021 | TWI | 258 | 17 | 186 | 0.86 | 593 | 618 | 0.24 | worse | 613 | worse |
+| false-river-barrier-2021 | MDM | 275 | -42 | 56 | 0.66 | 134 | 134 | 0.09 | worse | 83 | worse |
+| suisun-gates-2018 | MSL | 181 | -399 | 608 | 0.86 | 49 | 538 | 0.90 | better | 539 | better |
+| suisun-gates-2018 | NSL | 183 | -759 | 895 | 0.85 | -314 | 719 | 0.90 | better | 721 | better |
+| suisun-gates-2018 | BDL | 150 | -111 | 899 | 0.80 | 449 | 929 | 0.77 | same | 959 | worse |
+| suisun-gates-2018 | HUN | 159 | -304 | 571 | 0.92 | 102 | 527 | 0.92 | better | 531 | better |
+| suisun-gates-2018 | VOL | 183 | -2630 | 2630 | 0.74 | -254 | 871 | 0.92 | better | 874 | better |
+| suisun-gates-2018 | GOD | 181 | -2381 | 2381 | 0.83 | -1307 | 1324 | 0.90 | better | 1306 | better |
+| suisun-gates-2018 | GZL | 183 | -525 | 710 | 0.94 | -332 | 604 | 0.94 | better | 603 | better |
+| suisun-gates-2018 | HON | 181 | -775 | 914 | 0.90 | -571 | 796 | 0.91 | better | 796 | better |
+| suisun-gates-2018 | RYC | 182 | -1395 | 1412 | 0.88 | -1297 | 1325 | 0.88 | better | 1323 | better |
+| suisun-gates-2018 | MAL | 183 | 46 | 590 | 0.87 | 271 | 646 | 0.87 | worse | 646 | worse |
+| suisun-gates-2018 | CSE | 183 | 348 | 669 | 0.81 | 723 | 886 | 0.79 | worse | 885 | worse |
+| suisun-gates-2018 | SSI | 183 | 410 | 616 | 0.68 | 763 | 856 | 0.56 | worse | 854 | worse |
+| suisun-gates-2018 | RVB | 183 | 38 | 42 | 0.65 | 109 | 110 | -0.36 | worse | 107 | worse |
+| false-river-barrier-2015 | BET | 365 | -180 | 181 | 0.74 | 215 | 231 | 0.46 | worse | 220 | worse |
+| false-river-barrier-2015 | BAC | 350 | -97 | 131 | 0.72 | 210 | 226 | -0.02 | worse | 204 | worse |
+| false-river-barrier-2015 | FAL | 365 | -130 | 183 | 0.79 | 466 | 473 | 0.45 | worse | 465 | worse |
+| false-river-barrier-2015 | FRK | 209 | -185 | 248 | 0.01 | 278 | 304 | -0.70 | worse | 289 | worse |
+| false-river-barrier-2015 | HOL | 362 | -152 | 168 | 0.74 | 168 | 190 | 0.20 | worse | 177 | worse |
+| false-river-barrier-2015 | OSJ | 355 | -86 | 100 | 0.79 | 187 | 192 | 0.10 | worse | 178 | worse |
+| false-river-barrier-2015 | FCT | 365 | -43 | 173 | 0.77 | 412 | 424 | 0.02 | worse | 413 | worse |
+| false-river-barrier-2015 | TWI | 209 | -143 | 159 | 0.83 | 562 | 562 | 0.48 | worse | 550 | worse |
+| false-river-barrier-2015 | BLP | 353 | -172 | 348 | 0.88 | 835 | 840 | 0.52 | worse | 838 | worse |
+| suisun-gates-2023 | MSL | 183 | 234 | 465 | 0.90 | 503 | 638 | 0.78 | worse | 627 | worse |
+| suisun-gates-2023 | NSL | 168 | 374 | 593 | 0.77 | 616 | 783 | 0.64 | worse | 774 | worse |
+| suisun-gates-2023 | BDL | 173 | 366 | 791 | 0.81 | 665 | 1001 | 0.72 | worse | 988 | worse |
+| suisun-gates-2023 | HUN | 94 | -279 | 470 | 0.93 | -80 | 477 | 0.91 | same | 475 | same |
+| suisun-gates-2023 | VOL | 164 | -1857 | 1857 | 0.62 | -345 | 769 | 0.85 | better | 794 | better |
+| suisun-gates-2023 | GOD | 183 | -2171 | 2196 | 0.72 | -1465 | 1530 | 0.81 | better | 1549 | better |
+| suisun-gates-2023 | GZL | 183 | -357 | 617 | 0.95 | -203 | 605 | 0.97 | same | 604 | same |
+| suisun-gates-2023 | HON | 183 | -273 | 769 | 0.92 | -110 | 777 | 0.94 | same | 778 | same |
+| suisun-gates-2023 | RYC | 183 | -1105 | 1121 | 0.84 | -1019 | 1050 | 0.85 | better | 1054 | better |
+| suisun-gates-2023 | MAL | 183 | 397 | 639 | 0.92 | 568 | 745 | 0.88 | worse | 743 | worse |
+| suisun-gates-2023 | CSE | 183 | 446 | 536 | 0.82 | 675 | 710 | 0.73 | worse | 707 | worse |
+| suisun-gates-2023 | SSI | 183 | 321 | 331 | 0.52 | 489 | 498 | 0.25 | worse | 495 | worse |
+| suisun-gates-2023 | RVB | 183 | 6 | 23 | -0.85 | 27 | 41 | -2.44 | worse | 40 | worse |
+
+What the table says:
+- **Ours is saltier than QUAL everywhere it is worse**, by 100 to 800 µS/cm: every interior Delta station of both
+  False River years, and the Suisun stations that QUAL already reads too salty (Mallard Slough, Chipps Island's CSE,
+  Sherman Island's SSI). It is better only where QUAL is far too fresh (the inner Suisun sloughs, Volanti and Goodyear,
+  QUAL 1,900 to 2,600 too fresh), and better there only because it carries more salt everywhere.
+- **The cause is the block's own dispersion.** Its law is QUAL's (K = λ|u|, DWR's λ per channel, none through a
+  junction, no minimum: qual/route.f90), but a finite-volume scheme adds smearing of its own, about u·dx/2 where the
+  limiter cuts back. At 500 m and the Delta's 0.5 m/s that is about 125 m²/s, beside DWR's λ|u| of about 55 m²/s (λ
+  360 ft in most channels). QUAL moves parcels and adds none. On the first week of live run 20261129T1222Z, from QUAL's
+  start, the block's EC after seven days:
+
+  | Cells | Antioch (RSAN007) | Jersey Point (RSAN018) | Emmaton (RSAC092) | Collinsville (RSAC081) | Seconds for the week |
+  |---|---|---|---|---|---|
+  | 500 m | 1063 | 48 | 191 | 2244 | 0.9 |
+  | 300 m | 965 | 24 | 164 | 2160 | 1.6 |
+  | 200 m | 942 | 17 | 159 | 2146 | 4.1 |
+  | 150 m | 936 | 15 | 158 | 2145 | 9.6 |
+  | 50 m | 930 | 13 | 157 | 2146 | 182 |
+
+  So 500 m was not converged; 200 m is within about 1% of 50 m at Antioch. **The block's cells are now 200 m by
+  default** (`fdmr_plugins.transport.CELL_LENGTH`), and the experiments are to be run again at 200 m with the
+  `prescribed` and `soil-store` (#128) laws.
+- **The salt-balance law helps a little in the south and central Delta, not enough**: its mean absolute difference is
+  5 to 10% below `prescribed`'s at Bacon Island, Holland Cut, Old River at San Joaquin and Franks Tract, 38% at
+  Mildred Island (2021), and within 3% elsewhere; its one changed verdict is for the worse (Beldon Landing, 2018,
+  same to worse). It does not reach the Suisun sloughs'
+  error.
+- Recorded as a misfit (label `misfit`) until the 200 m runs say otherwise.

@@ -5472,6 +5472,12 @@
      "what": "Each land unit returns the salt it takes: its drain's given salinity scaled, window by six-month window, by the salt it took over the salt it returned in the window before",
      "source": "Rath, Hutton and Roy 2025, section 3.3 (ref:rath2025salt), in one pass and node by node",
      "refs": []
+    },
+    {
+     "name": "soil-store",
+     "what": "Each land unit (the land draining to a node) a block of its own (#128): its root zone a well-mixed store of water, its area times its land type's available water times root depth; what it takes brings salt in at the node's concentration, its drain carries the store's, evaporation leaves the salt behind; from the drain's given salinity",
+     "source": "Areas, soils and node shares, available water and root depths from DWR's DeltaCD and DETAW (ref:dwr_deltacd); the balance Rath, Hutton and Roy 2025 enforce by passes (ref:rath2025salt), here in the step",
+     "refs": []
     }
    ],
    "temperature": [
