@@ -10,7 +10,7 @@
 import { Popup, type GeoJSONSource, type Map } from "maplibre-gl";
 import type { FloodFile, FloodGauge, FloodLand } from "../compute-interface/format";
 import { FLOOD_SHORE } from "./layers";
-import { whenLoaded } from "./map";
+import { restyling, whenLoaded } from "./map";
 import { paletteColour } from "./palette";
 
 /** A stretch element's bank on one side (-1 left, 1 right), as (lon, lat) points; null where it is not drawn. */
@@ -37,6 +37,11 @@ export class FloodLayer {
 
   constructor(private map: Map, readonly file: FloodFile, describe: (g: FloodGauge, category: number) => string) {
     this.gaugeAt = file.gauges.map((g) => file.stretches.findIndex((s) => s.gauge === g.id && s.distance_m === 0));
+    // A new basemap style (map.ts setFlavor) keeps the sources but not their feature state: draw it all again.
+    map.on("style.load", () => {
+      this.drawn = null;
+      this.landOn = new Set();
+    });
     whenLoaded(map, () => {
       map.addSource("flood-land", { type: "geojson", data: empty });
       map.addLayer({
@@ -119,7 +124,7 @@ export class FloodLayer {
 
   /** Each stretch's category and the land lower than the water, at the moment shown. */
   draw(cats: Int8Array, land: Uint32Array): void {
-    if (!this.ready) return;
+    if (!this.ready || restyling(this.map)) return;
     const was = this.drawn;
     this.file.stretches.forEach((_, i) => {
       if (was && was[i] === cats[i]) return;
