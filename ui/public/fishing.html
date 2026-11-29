@@ -30,9 +30,8 @@ const refs = (s) => esc(s).replace(/ref:([a-z][a-z0-9_]*)/g, '<a href="reference
   if (!index.fishing) { document.getElementById("out").innerHTML = pages.none("sturgeon forecast"); return; }
   const fx = await (await fetch(base + index.fishing, { cache: "no-store" })).json();
   let h = `<p>Cycle <b>${esc(fx.generated_for_cycle)}</b>, now ${esc(fx.now)}.</p>`;
-  const w = fx.species.white_sturgeon;
-  if (w) {
-    h += `<h2>${esc(w.name)}</h2><p>${refs(w.status)}</p><p class="note">Score 0-100 per channel or Bay node and day: the month's share of anglers' catch (CDFW Report Card) times the day's salinity band (0 in a closed month). Places whose water is outside the temperatures fish were caught in are counted, not scored down. A river's flow rising by ${esc(fx.rules.white_sturgeon.migration_rise_m3s)} m³/s over a day in the migration months is flagged.</p>`;
+  for (const [key, w] of Object.entries(fx.species).filter(([, s]) => s.kind === "target")) {
+    h += `<h2>${esc(w.name)}</h2><p>${refs(w.status)}</p><p class="note">Score 0-100 per channel or Bay node and day: the month's share of anglers' catch (CDFW Report Card) times the day's salinity band (0 in a closed month). Places whose water is outside the temperatures fish were caught in are counted, not scored down. A river's flow rising by ${esc(fx.rules[key].migration_rise_m3s)} m³/s over a day in the migration months is flagged.</p>`;
     h += "<table><tr><th class='l'>day</th><th>season</th><th>best score</th><th class='l'>places at best</th><th class='l'>outside caught temperature</th><th class='l'>migration cue</th><th class='l'>some of the best places (reach element: salinity psu, °C, lon, lat)</th></tr>";
     for (const d of w.days) {
       const pl = (d.best || []).slice(0, 4).map((b) => `${esc(b.reach)} ${b.element}: ${b.salinity}, ${b.temperature ?? ""}, ${b.lon ?? ""}, ${b.lat ?? ""}`).join("<br>");
@@ -43,9 +42,8 @@ const refs = (s) => esc(s).replace(/ref:([a-z][a-z0-9_]*)/g, '<a href="reference
     }
     h += "</table>";
   }
-  const g = fx.species.green_sturgeon;
-  if (g) {
-    h += `<h2>${esc(g.name)}: to avoid</h2><p>${refs(g.status)}</p><p class="note">Places, by day, in the months and the temperature and salinity ranges green sturgeon have been tracked in the estuary (ranges observed, not preferences).</p><table><tr><th class='l'>day</th><th class='l'>in its months</th><th class='l'>places flagged</th></tr>`;
+  for (const g of Object.values(fx.species).filter((s) => s.kind === "protected")) {
+    h += `<h2>${esc(g.name)}: to avoid</h2><p>${refs(g.status)}</p><p class="note">Places, by day, in the months and the temperature and salinity ranges ${esc(g.name.toLowerCase())} have been tracked in the estuary (ranges observed, not preferences).</p><table><tr><th class='l'>day</th><th class='l'>in its months</th><th class='l'>places flagged</th></tr>`;
     for (const d of g.days) h += `<tr><td class="l">${esc(d.date)}</td><td class="l">${d.in_season ? "yes" : "no"}</td><td class="l">${esc(Object.entries(d.reaches).map(([r, v]) => `${r} ${v.length}`).join(", "))}</td></tr>`;
     h += "</table>";
   }
