@@ -1,0 +1,261 @@
+"""A dissolved substance (salt, a tracer) carried through a tidal channel
+network by its water: our own advection-dispersion block (#124).
+
+Format-free, in the block contract's terms (docs/contract.md): SI units
+(m, m3, m3/s), concentrations in whatever unit the inputs give (EC in uS/cm
+is carried as if it were a concentration, as DWR's QUAL carries it), times in
+seconds. A driver hands it the network and, step by step, the water: each
+channel's volume and end flows, each pool's volume and opening flows, the
+flows from outside and what they carry (`fdmr_plugins.dsm2.qual_driver`
+reads them from a tidefile, HYDRO's or our solver's).
+
+**The laws**, each registered (fdmr_plugins.registry, 1d-tidal-network):
+
+- **Cells.** Each channel is cut into `n` equal cells. Its water is spread
+  evenly along it and its flow varies linearly between its two ends, as
+  QUAL assumes within a channel (ref:dsm2, qual/route.f90): over a step, each
+  cell's water then changes by exactly what crosses its two faces.
+- **Advection** (`tvd-van-leer`): the flux through a face is the flow times
+  the upwind cell's concentration plus a limited share of the jump to the
+  downwind one, (1 - C)/2 phi(r) (c_down - c_up), with C the Courant number
+  and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited
+  form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
+  making new highs or lows; next to a channel's end, where no second cell
+  upwind exists, the flux is the upwind cell's alone (first order).
+- **Dispersion** (`dwr-dispersion-length`): between two neighbouring cells of
+  a channel an exchange flow E = lambda |Q| / dx (m3/s) mixes them, lambda the
+  channel's dispersion length, as QUAL mixes its parcels (qual/route.f90,
+  DQ = |DQQ Q| / dx; DSM2's channel table gives DQQ, ref:dsm2 and
+  ref:dwr2026dsm2input): a dispersion coefficient K = lambda |u|. No
+  dispersion across a junction, as in QUAL.
+- **Junctions** (`instant-mixing`): a node holds no water. What flows in
+  (from channels, pools and outside) mixes at once, and everything that
+  flows out carries that mix. Where nothing flows in, a node keeps its last
+  concentration.
+- **Pools** (`well-mixed`): a pool's water is one well-mixed volume.
+- **Level boundaries**: water entering the network where its level is set
+  (a tide) carries the boundary's concentration; water leaving carries the
+  node's mix.
+
+**Time.** A step's flows are its interval means. Within a step the volumes
+change linearly and the step is cut into substeps short enough that no cell
+or pool loses more than 90% of its water to the flows and exchanges in one
+(`courant`). At each step's end each channel's and pool's water is set to
+the volume the driver gives, keeping its concentration, as QUAL resets its
+parcels to HYDRO's volume each step (qual/qual.f90).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+
+COURANT = 0.9  # the most of a cell's water the flows and exchanges may take in one substep
+MAX_SUBSTEPS = 400
+MIN_VOLUME = 1.0  # m3: a cell or pool with less is not divided by
+
+
+@dataclass
+class Network:
+    """The network as the block takes it. Nodes are numbered 0..nodes-1."""
+
+    nodes: int
+    up: np.ndarray  # per channel, its upstream node
+    down: np.ndarray
+    length: np.ndarray  # m
+    dispersion: np.ndarray  # per channel, lambda (m)
+    pools: int = 0
+    openings: list = field(default_factory=list)  # (pool, node)
+    boundary_nodes: list = field(default_factory=list)  # nodes whose level is set from outside
+    cell_length: float = 500.0  # m: the target cell length
+
+    def __post_init__(self) -> None:
+        self.up, self.down = np.asarray(self.up, dtype=int), np.asarray(self.down, dtype=int)
+        self.length = np.asarray(self.length, dtype=float)
+        self.dispersion = np.asarray(self.dispersion, dtype=float)
+        self.n = np.maximum(2, np.round(self.length / self.cell_length).astype(int))
+        self.first = np.concatenate([[0], np.cumsum(self.n)[:-1]])  # each channel's first cell
+        self.cells = int(self.n.sum())
+        self.channel_of = np.repeat(np.arange(len(self.n)), self.n)
+        self.dx = (self.length / self.n)[self.channel_of]
+        # Interior faces: between cell j and j + 1 of the same channel; where each lies along it.
+        left = np.concatenate([self.first[c] + np.arange(self.n[c] - 1) for c in range(len(self.n))])
+        self.face_left, self.face_right = left, left + 1
+        self.face_channel = self.channel_of[left]
+        self.face_fraction = (left - self.first[self.face_channel] + 1) / self.n[self.face_channel]
+        last = self.first + self.n - 1
+        # The cell one further upwind, for each direction (-1 where none in the channel).
+        self.left_left = np.where(left - 1 >= self.first[self.face_channel], left - 1, -1)
+        self.right_right = np.where(left + 2 <= last[self.face_channel], left + 2, -1)
+        self.last = last
+        self.open_pool = np.array([p for p, _ in self.openings], dtype=int)
+        self.open_node = np.array([n for _, n in self.openings], dtype=int)
+        self.is_boundary = np.zeros(self.nodes, dtype=bool)
+        self.is_boundary[list(self.boundary_nodes)] = True
+
+
+@dataclass
+class Water:
+    """One step's water: volumes at its end, flows its interval means (m3/s)."""
+
+    dt: float
+    volume: np.ndarray  # per channel, m3, at the step's end
+    q_end: np.ndarray  # (channels, 2): the flow at each end, positive from up to down
+    pool_volume: np.ndarray | None = None  # per pool, m3, at the step's end
+    opening_flow: np.ndarray | None = None  # per opening, into its pool
+    node_inflow: np.ndarray | None = None  # per node, flows from outside (+ in, - out), summed
+    node_load: np.ndarray | None = None  # per node, what the inflows from outside carry, sum of q c (m3/s x conc)
+    pool_inflow: np.ndarray | None = None  # per pool, flows from outside
+    pool_load: np.ndarray | None = None
+    boundary_conc: np.ndarray | None = None  # per node, the concentration water entering at a set level carries
+
+
+def _limiter(r: np.ndarray) -> np.ndarray:
+    """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
+    return (r + np.abs(r)) / (1.0 + np.abs(r))
+
+
+class Transport:
+    """A substance in the network's cells, nodes and pools."""
+
+    def __init__(self, net: Network, volume: np.ndarray, pool_volume: np.ndarray | None = None,
+                 conc: float = 0.0, scheme: str = "tvd-van-leer") -> None:
+        if scheme not in ("tvd-van-leer", "upwind"):
+            raise ValueError(f"no advection scheme {scheme!r}")
+        self.net, self.scheme = net, scheme
+        self.v = (np.asarray(volume, dtype=float) / net.n)[net.channel_of]
+        self.c = np.full(net.cells, float(conc))
+        self.vp = np.zeros(net.pools) if pool_volume is None else np.asarray(pool_volume, dtype=float).copy()
+        self.cp = np.full(net.pools, float(conc))
+        self.cn = np.full(net.nodes, float(conc))
+        self.substeps = 0  # the most substeps a step has needed
+        self.out = 0.0  # mass that has left: through level boundaries and outflows to outside
+        self.inn = 0.0  # mass that has come in
+
+    def mass(self) -> float:
+        return float((self.c * self.v).sum() + (self.cp * self.vp).sum())
+
+    def channel_conc(self, c: int) -> np.ndarray:
+        """Channel c's cells' concentrations, upstream first."""
+        f = self.net.first[c]
+        return self.c[f: f + self.net.n[c]]
+
+    def at(self, c: int, x: float) -> float:
+        """The concentration a distance x (m) along channel c: linear between
+        its cell centres, its end nodes' mix beyond the first and last."""
+        net = self.net
+        n, ln = net.n[c], net.length[c]
+        xs = (np.arange(n) + 0.5) * ln / n
+        cc = self.channel_conc(c)
+        return float(np.interp(x, np.concatenate([[0.0], xs, [ln]]),
+                               np.concatenate([[self.cn[net.up[c]]], cc, [self.cn[net.down[c]]]])))
+
+    def step(self, w: Water) -> int:
+        """Carry the substance over one step; returns the substeps used."""
+        net = self.net
+        nch = len(net.n)
+        qu, qd = w.q_end[:, 0].astype(float), w.q_end[:, 1].astype(float)
+        qf = qu[net.face_channel] + (qd - qu)[net.face_channel] * net.face_fraction  # interior faces
+        lam = net.dispersion[net.face_channel]
+        ex = lam * np.abs(qf) / net.dx[net.face_left]  # exchange flows
+        v0, v1 = self.v.copy(), (np.asarray(w.volume, dtype=float) / net.n)[net.channel_of]
+        vp0 = self.vp.copy()
+        vp1 = self.vp if w.pool_volume is None else np.asarray(w.pool_volume, dtype=float)
+        of = np.zeros(len(net.openings)) if w.opening_flow is None else np.asarray(w.opening_flow, dtype=float)
+        n_in = np.zeros(net.nodes) if w.node_inflow is None else np.asarray(w.node_inflow, dtype=float)
+        n_load = np.zeros(net.nodes) if w.node_load is None else np.asarray(w.node_load, dtype=float)
+        p_in = np.zeros(net.pools) if w.pool_inflow is None else np.asarray(w.pool_inflow, dtype=float)
+        p_load = np.zeros(net.pools) if w.pool_load is None else np.asarray(w.pool_load, dtype=float)
+        cb = np.zeros(net.nodes) if w.boundary_conc is None else np.asarray(w.boundary_conc, dtype=float)
+
+        # What leaves each cell and pool over the step (flows and exchanges), for the substeps.
+        out_cell = np.zeros(net.cells)
+        np.add.at(out_cell, net.face_left, np.maximum(qf, 0.0) + ex)
+        np.add.at(out_cell, net.face_right, np.maximum(-qf, 0.0) + ex)
+        out_cell[net.first] += np.maximum(-qu, 0.0)
+        out_cell[net.last] += np.maximum(qd, 0.0)
+        out_pool = np.zeros(net.pools)
+        if net.pools:
+            np.add.at(out_pool, net.open_pool, np.maximum(-of, 0.0))
+            out_pool += np.maximum(-p_in, 0.0)
+        vmin = np.maximum(np.minimum(v0, v1), MIN_VOLUME)
+        frac = float((out_cell * w.dt / vmin).max(initial=0.0))
+        if net.pools:
+            frac = max(frac, float((out_pool * w.dt / np.maximum(np.minimum(vp0, vp1), MIN_VOLUME)).max()))
+        s = int(min(MAX_SUBSTEPS, max(1, np.ceil(frac / COURANT))))
+        self.substeps = max(self.substeps, s)
+        h = w.dt / s
+
+        # Channel ends at nodes: flow into the node from the cell, and out of it.
+        end_node = np.concatenate([net.up, net.down])
+        end_cell = np.concatenate([net.first, net.last])
+        q_into_node = np.concatenate([-qu, qd])  # + into the node
+        o_node = np.where(of < 0, -of, 0.0)  # pool -> node
+        o_pool = np.where(of > 0, of, 0.0)  # node -> pool
+        w_in = np.bincount(end_node, np.maximum(q_into_node, 0.0), net.nodes) + np.maximum(n_in, 0.0)
+        w_out = np.bincount(end_node, np.maximum(-q_into_node, 0.0), net.nodes) + np.maximum(-n_in, 0.0)
+        if net.pools:
+            w_in += np.bincount(net.open_node, o_node, net.nodes)
+            w_out += np.bincount(net.open_node, o_pool, net.nodes)
+        # At a level boundary, the water continuity asks for comes from (or goes to) outside.
+        b_in = np.where(net.is_boundary, np.maximum(w_out - w_in, 0.0), 0.0)
+        b_out = np.where(net.is_boundary, np.maximum(w_in - w_out, 0.0), 0.0)
+        w_in_all = w_in + b_in
+
+        tvd = self.scheme == "tvd-van-leer"
+        for k in range(s):
+            a = (k + 0.5) / s
+            v_mid = np.maximum(v0 + (v1 - v0) * a, MIN_VOLUME)
+            # Node mixes, from this substep's upwind concentrations.
+            load = np.bincount(end_node, np.maximum(q_into_node, 0.0) * self.c[end_cell], net.nodes)
+            load += np.where(n_in > 0, n_load, 0.0) + b_in * cb
+            if net.pools:
+                load += np.bincount(net.open_node, o_node * self.cp[net.open_pool], net.nodes)
+            mixed = w_in_all > 1e-9
+            self.cn = np.where(mixed, load / np.where(mixed, w_in_all, 1.0), self.cn)
+
+            # Interior faces: limited advection and exchange.
+            pos = qf >= 0
+            up_c = np.where(pos, self.c[net.face_left], self.c[net.face_right])
+            dn_c = np.where(pos, self.c[net.face_right], self.c[net.face_left])
+            flux_c = up_c
+            if tvd:
+                uu = np.where(pos, net.left_left, net.right_right)
+                has = uu >= 0
+                uu_c = np.where(has, self.c[np.where(has, uu, 0)], up_c)
+                jump = dn_c - up_c
+                safe = np.where(np.abs(jump) > 1e-12, jump, 1.0)
+                r = np.where(np.abs(jump) > 1e-12, (up_c - uu_c) / safe, 0.0)
+                v_up = np.where(pos, v_mid[net.face_left], v_mid[net.face_right])
+                cr = np.minimum(np.abs(qf) * h / v_up, 1.0)
+                flux_c = up_c + np.where(has, 0.5 * (1.0 - cr) * _limiter(r) * jump, 0.0)
+            f = qf * flux_c + ex * (self.c[net.face_left] - self.c[net.face_right])  # left -> right
+            dm = np.zeros(net.cells)
+            np.add.at(dm, net.face_left, -f)
+            np.add.at(dm, net.face_right, f)
+            # Channel ends.
+            c_first, c_last = self.c[net.first], self.c[net.last]
+            dm[net.first] += np.where(qu > 0, qu * self.cn[net.up], qu * c_first)
+            dm[net.last] -= np.where(qd > 0, qd * c_last, qd * self.cn[net.down])
+            m = self.c * np.maximum(v0 + (v1 - v0) * (k / s), MIN_VOLUME) + h * dm
+            # Pools.
+            if net.pools:
+                vp_a = np.maximum(vp0 + (vp1 - vp0) * (k / s), MIN_VOLUME)
+                dp = np.bincount(net.open_pool, o_pool * self.cn[net.open_node] - o_node * self.cp[net.open_pool], net.pools)
+                dp += np.where(p_in > 0, p_load, p_in * self.cp)
+                self.inn += h * float(np.where(p_in > 0, p_load, 0.0).sum())
+                self.out += h * float(np.where(p_in < 0, -p_in * self.cp, 0.0).sum())
+                mp = self.cp * vp_a + h * dp
+                vp_b = np.maximum(vp0 + (vp1 - vp0) * ((k + 1) / s), MIN_VOLUME)
+                self.cp = mp / vp_b
+            self.inn += h * float((np.where(n_in > 0, n_load, 0.0) + b_in * cb).sum())
+            self.out += h * float(((np.maximum(-n_in, 0.0) + b_out) * self.cn).sum())
+            v_b = np.maximum(v0 + (v1 - v0) * ((k + 1) / s), MIN_VOLUME)
+            self.c = m / v_b
+        # The step's end: the driver's volumes, concentrations kept.
+        self.v = v1.copy()
+        if w.pool_volume is not None:
+            self.vp = vp1.copy()
+        _ = nch
+        return s

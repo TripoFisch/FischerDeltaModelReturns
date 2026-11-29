@@ -110,15 +110,20 @@ def tables(tidefile: Path) -> Tables:
     return Tables(gates, rules, expressions, series)
 
 
-def series_on_steps(row: tuple[str, str, str, str], times: np.ndarray, tool: str) -> np.ndarray:
-    """A rule series' value at each step's time, as HYDRO takes it: a value
-    stamped at the time itself; else, unless interpolated, an instantaneous
-    or irregular series' last value and a period average's own period (the
-    value stamped at the period's end)."""
+def series_on_steps(row: tuple[str, str, str, str], times: np.ndarray, tool, units: list | None = None) -> np.ndarray:
+    """A series' value at each step's time, as HYDRO takes it (rule series and
+    boundary inputs alike): a value stamped at the time itself; else, unless
+    interpolated, an instantaneous or irregular series' last value and a
+    period average's own period (the value stamped at the period's end).
+    A missing value takes the one before it (DWR's `cont_missing`). `tool`:
+    dsstool's path, or a reader with `Dss`'s `read` and `read_irregular`.
+    `units`, if given, gets the series' DSS units appended ("" for a constant)."""
     name, fill, file, path = row
     if file.lower() == "constant":
+        if units is not None:
+            units.append("")
         return np.full(len(times), float(path))
-    d = Dss(tool)
+    d = tool if hasattr(tool, "read") else Dss(tool)
     if is_irregular(path):
         # A year at a time: dsstool hands back at most READ_LIMIT values a read.
         pts: list[tuple[int, float]] = []
@@ -126,7 +131,9 @@ def series_on_steps(row: tuple[str, str, str, str], times: np.ndarray, tool: str
         start = int(times[0]) - YEAR
         while True:
             for a in range(start, end, YEAR):
-                got, _, _ = d.read_irregular(file, path, a, min(a + YEAR, end))
+                got, u, _ = d.read_irregular(file, path, a, min(a + YEAR, end))
+                if units is not None and u:
+                    units.append(u)
                 if len(got) >= READ_LIMIT:
                     raise ValueError(f"{name}: {path} has more values in a year than dsstool reads at once")
                 pts += got
@@ -144,7 +151,9 @@ def series_on_steps(row: tuple[str, str, str, str], times: np.ndarray, tool: str
     first = int(times[0]) - (int(times[0]) - PST) % iv
     last = int(times[-1]) + (-(int(times[-1]) - PST)) % iv
     n = (last - first) // iv + 1
-    vals, _, kind = d.read(file, path, first, n)
+    vals, u, kind = d.read(file, path, first, n)
+    if units is not None:
+        units.append(u)
     good = [v for v in vals if v is not None]
     if not good:
         raise ValueError(f"{name}: {path} holds no values")
@@ -155,7 +164,8 @@ def series_on_steps(row: tuple[str, str, str, str], times: np.ndarray, tool: str
     stamps = first + iv * np.arange(n)
     y = np.array(filled)
     inst = kind.upper().startswith("INST")
-    if (fill == "interp" or (fill == "data" and inst)) and "GATE" not in path.upper():
+    # HYDRO's fillin_code reads "linear" as interpolated (common/utilities.f90).
+    if (fill in ("interp", "linear") or (fill == "data" and inst)) and "GATE" not in path.upper():
         return np.interp(times, stamps, y)
     k = (times - first) // iv
     on = (times - first) % iv == 0
@@ -311,11 +321,11 @@ def variables(t: Tables, controlled: list[str]) -> dict[tuple, oprule.Variable]:
     return out
 
 
-def prepare(tidefile: Path, net: Network, run: Run, first: int, tool: str) -> tuple[Network, Run, Operated, dict]:
+def prepare(tidefile: Path, net: Network, run: Run, first: int, tool) -> tuple[Network, Run, Operated, dict]:
     """The network and window read by `network.read`, with DWR's gates
     operated in place of replayed: returns them changed, the gates and rules
-    (their state run up to the window's start on HYDRO's water), and the
-    gate specs for the binding."""
+    (their state to be run up to the window's start on HYDRO's water,
+    `run_up`), and the gate specs for the binding."""
     import h5py
 
     t = tables(tidefile)
@@ -337,15 +347,48 @@ def prepare(tidefile: Path, net: Network, run: Run, first: int, tool: str) -> tu
         for r in geo["node_flow_connections"][:]:
             if _s(r["flow_type"]).lower() == "qext":
                 qnode[int(r["flow_index"]) - 1] = int(r["ext_node_no"])
-        dev0 = data["inst device flow"][first, :, :].astype(float) * CFS
-    times = t0 + dt * np.arange(records, dtype=np.int64)
+        dev = data["inst device flow"][first, :, :].astype(float) * CFS
+    dev0 = {g.name.lower(): [float(dev[d, k]) for d in range(len(g.devices))] for k, g in enumerate(t.gates)}
+    at = {}
+    for name, j in qcol.items():
+        if j not in qnode:
+            raise oprule.RuleError(f"{name}: a rule sets a flow that is not at a node")
+        at[name] = qnode[j]
+    return setup(t, net, run, Inputs(t0, dt, records, qext, weighted, at, dev0, chan_index, lengths, qcol), tool)
+
+
+@dataclass
+class Inputs:
+    """What setting up the gates and rules needs besides their tables, in
+    DSM2's units: from a tidefile (`prepare`) or from DWR's inputs
+    (`driver.operated`)."""
+
+    t0: int  # UTC time of the rules' record 0
+    dt: int
+    records: int  # rule records, the start first
+    qext: dict  # each flow a rule may set: its own input at every record, cfs
+    weighted: dict  # the same over the window's steps, weighted in time as HYDRO applies it, cfs
+    nodes: dict  # each such flow's node (DWR's number)
+    dev0: dict  # each gate's devices' flows at the window's start, m3/s, by gate name
+    chan_index: dict  # DWR's channel number -> the network's channel order
+    lengths: list  # each channel's length, ft
+    columns: dict = field(default_factory=dict)  # each flow's column in the tidefile's external flows
+
+
+def setup(t: Tables, net: Network, run: Run, inp: Inputs, tool) -> tuple[Network, Run, Operated, dict]:
+    """The operated network from a replayed one (`prepare`, or the driver's):
+    each gate link becomes a gate, each gated pool opening a pool gate, and
+    each flow a rule may set is taken out of the forcing. Returns the
+    network and run changed, the gates and rules, and the gate specs."""
+    times = inp.t0 + inp.dt * np.arange(inp.records, dtype=np.int64)
+    controlled = sorted(inp.qext)
     ts = {row[0]: series_on_steps(row, times, tool) for row in t.series}
-    op = Operated(t, t0, dt, ts, qext, chan_index, lengths, variables(t, controlled), sections=net.channels)
+    op = Operated(t, inp.t0, inp.dt, ts, inp.qext, inp.chan_index, inp.lengths, variables(t, controlled),
+                  sections=net.channels)
 
     # Gates on channels: each replayed link becomes a gate from the channel
     # end's own node (DSM2's water body) to the junction (DSM2's node).
     n_pools = len(net.pools)
-    order = {g.name.lower(): k for k, g in enumerate(t.gates)}
     row = {g.name.lower(): g for g in t.gates}
     gates, gate_names = [], []
     el = list(run.initial[2])
@@ -356,7 +399,7 @@ def prepare(tidefile: Path, net: Network, run: Run, first: int, tool: str) -> tu
         q = q_link if a == own else -q_link
         gates.append((own, b if a == own else a, _device_specs(g), 0))
         gate_names.append(name)
-        el[n_pools + len(gates) - 1] = [q] + [float(dev0[d, order[name.lower()]]) for d in range(len(g.devices))]
+        el[n_pools + len(gates) - 1] = [q] + list(inp.dev0.get(name.lower(), [0.0] * len(g.devices)))
     params = [(e, k, s) for e, k, s in run.params if not (n_pools <= e < n_pools + len(net.links))]
 
     # Gates into reservoirs: each gated opening passes its devices' flows.
@@ -365,6 +408,7 @@ def prepare(tidefile: Path, net: Network, run: Run, first: int, tool: str) -> tu
     for p, ((levels, areas), openings, inflow) in enumerate(net.pools):
         ops = []
         used = [k for e, k, _ in params if e == p and k != inflow] + ([inflow] if inflow >= 0 else [])
+        used += [o[3] for o in openings if o[3] >= 0]
         base = max(used, default=-1) + 1
         extra = []
         for k, (node_i, cin, cout, prm, facing) in enumerate(openings):
@@ -378,7 +422,7 @@ def prepare(tidefile: Path, net: Network, run: Run, first: int, tool: str) -> tu
             pool_gates.append((p, k, _device_specs(g), base))
             pool_gate_names.append((p, base, g.name))
             base += 1 + 8 * len(g.devices)
-            extra += [float(dev0[d, order[g.name.lower()]]) for d in range(len(g.devices))]
+            extra += list(inp.dev0.get(g.name.lower(), [0.0] * len(g.devices)))
         pools.append(((levels, areas), ops, inflow))
         el[p] = list(el[p]) + extra
 
@@ -386,12 +430,10 @@ def prepare(tidefile: Path, net: Network, run: Run, first: int, tool: str) -> tu
     index = {n: i for i, n in enumerate(net.node_ids)}
     inflow = {nd: np.array(s) for nd, s in run.inflow}
     op.controlled = {}
-    op.qext_columns = qcol  # each flow's column in the tidefile's external flows
-    for name, j in qcol.items():
-        if j not in qnode:
-            raise oprule.RuleError(f"{name}: a rule sets a flow that is not at a node")
-        nd = index[qnode[j]]
-        inflow[nd] = inflow[nd] - weighted[name] * CFS
+    op.qext_columns = inp.columns  # each flow's column in the tidefile's external flows
+    for name in controlled:
+        nd = index[inp.nodes[name]]
+        inflow[nd] = inflow.get(nd, np.zeros(run.steps)) - np.asarray(inp.weighted[name]) * CFS
         op.controlled[name] = nd
 
     net2 = Network(net.nodes, net.channels, pools, [], net.node_ids, net.channel_ids, net.pool_names, [],
@@ -477,7 +519,8 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points
         p0 = sv.points()
         flat = np.empty((run.steps + 1, len(p0)), dtype=np.float32)
         flat[0] = p0
-        run.qext = np.array(run.qext, dtype=float)
+        if run.qext is not None:
+            run.qext = np.array(run.qext, dtype=float)
     for i in range(run.steps):
         water.k = first + 1 + i
         op.rules.before_step()
@@ -492,7 +535,7 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points
             given = (theta * now + (1.0 - theta) * before[name]) * CFS
             inflow.append((nd, given))
             before[name] = now
-            if points:
+            if points and run.qext is not None:
                 run.qext[i + 1, op.qext_columns[name]] = given
         sv.step(params, inflow)
         op.rules.after_step()

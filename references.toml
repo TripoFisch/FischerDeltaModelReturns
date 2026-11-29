@@ -1749,3 +1749,23 @@ in = "Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin 
 url = "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/dd_jardins/ddj%20AR-2014-All.pdf"
 note = "Bay-Delta SCHISM (SELFE) calibration skill: RMSE, lag, bias, NSE and R of stage and salinity (Figs 7-12, 7-22, 7-23). A benchmark in the validation report (#103)."
 checked = "Report read, 29 Nov 2026"
+
+[vanleer1974]
+authors = "van Leer, B."
+year = 1974
+title = "Towards the ultimate conservative difference scheme. II. Monotonicity and conservation combined in a second-order scheme"
+kind = "paper"
+in = "Journal of Computational Physics 14(4), 361-370"
+doi = "10.1016/0021-9991(74)90019-9"
+note = "The limiter (r + |r|) / (1 + |r|) our transport block's advection uses (fdmr_plugins.transport, #124): second order where the concentration is smooth, no new highs or lows at a front."
+checked = "Citation from Crossref's record of the DOI, 29 Nov 2026"
+
+[sweby1984]
+authors = "Sweby, P. K."
+year = 1984
+title = "High Resolution Schemes Using Flux Limiters for Hyperbolic Conservation Laws"
+kind = "paper"
+in = "SIAM Journal on Numerical Analysis 21(5), 995-1011"
+doi = "10.1137/0721062"
+note = "The flux-limited form of the transport block's advection (fdmr_plugins.transport, #124): the upwind flux plus (1 - C)/2 phi(r) times the jump downwind, with C the Courant number, total-variation diminishing for limiters in his region (van Leer's among them)."
+checked = "Citation from Crossref's record of the DOI, 29 Nov 2026"
