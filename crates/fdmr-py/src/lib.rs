@@ -224,7 +224,9 @@ fn move_in_reach(
     seed: u64,
 ) -> PyResult<(Vec<f64>, Vec<f64>, Vec<bool>)> {
     if lat.len() != x.len() || stored.len() != x.len() {
-        return Err(PyValueError::new_err("x, lat and stored must be the same length"));
+        return Err(PyValueError::new_err(
+            "x, lat and stored must be the same length",
+        ));
     }
     parcel::move_in_reach(
         &mut x,

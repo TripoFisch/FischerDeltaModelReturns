@@ -47,11 +47,11 @@ def test_move_in_reach_and_arrivals():
     assert sum(x) / 100 == pytest.approx(6000.0, rel=0.05)
     with pytest.raises(ValueError):
         fdmr_py.move_in_reach([0.0], [0.0, 0.0], [False], 1.0, 100.0, 0.5, 0.0, 60.0, 1, 5)
-    # Storage delays a cloud's centroid by about beta (less the store's fill-up time).
+    # Storage delays a cloud's mean arrival by beta: in the flow for L/U, a parcel is taken
+    # in a L/U times on average and held beta/a each time.
     free = fdmr_py.reach_arrivals([0.0] * 2000, 100_000.0, 1.0, 100.0, 0.5, 0.0, 60.0, 1e7, 2)
     held = fdmr_py.reach_arrivals([0.0] * 2000, 100_000.0, 1.0, 100.0, 0.5, 0.25, 60.0, 1e7, 2)
     assert sum(free) / 2000 == pytest.approx(100_000.0, rel=0.01)
-    tau = 0.25 / (fdmr_py.DEAD_ZONE_EXCHANGE * 1.25)
-    assert sum(held) / 2000 == pytest.approx(125_000.0 - 0.25 * tau, rel=0.02)
+    assert sum(held) / 2000 == pytest.approx(125_000.0, rel=0.02)
     # Not yet at the end by t_end: NaN.
     assert math.isnan(fdmr_py.reach_arrivals([0.0], 100_000.0, 1.0, 100.0, 0.5, 0.0, 60.0, 600.0, 2)[0])

@@ -399,11 +399,14 @@ mod tests {
         let (mf, _) = mean_var(&free);
         let (mh, _) = mean_var(&held);
         assert!((mf / (l / u) - 1.0).abs() < 0.01, "free centroid {mf}");
-        // Over τ = β/(a(1+β)) = 20,000 s the store fills; by 200,000 s the lag
-        // is β minus the start-up β τ/(1+β)/t.
-        let tau = 0.25 / (DEAD_ZONE_EXCHANGE * 1.25);
-        let expected = (l / u) * 1.25 - 0.25 * tau;
-        assert!((mh / expected - 1.0).abs() < 0.02, "held {mh} against {expected}");
+        // A parcel in the flow for L/U is taken in a L/U times on average and
+        // held β/a each time, so it arrives (1 + β) L/U later on average,
+        // however the store fills.
+        let expected = (l / u) * 1.25;
+        assert!(
+            (mh / expected - 1.0).abs() < 0.01,
+            "held {mh} against {expected}"
+        );
         // move_in_reach takes the same steps: one parcel from the same seed.
         let (mut x, mut lat, mut st) = (vec![0.0], vec![0.3], vec![false]);
         move_in_reach(&mut x, &mut lat, &mut st, u, w, eps, 0.25, dt, 10, 9);
