@@ -36,8 +36,8 @@ note = "the reference temperature of the published rates, so none is corrected f
 # ref:etkin2007, Tables 4-6) and the water takes it back at the shore's
 # removal rate, M = M0 exp(-Kf t) (Gundlach and Reed 1986, in Etkin et al.
 # 2007 Table O1, pp. 124-125): each type's Kf is the middle of the range that
-# table gives, for low-energy shores (sheltered water, as the Delta's and the
-# Bay's are). The holding capacity is not modelled yet: a bank takes all the
+# table gives, for low-energy shores (sheltered water, as an estuary's
+# inner shores are). The holding capacity is not modelled yet: a bank takes all the
 # oil that meets it. No published removal rate was found for riprap or
 # seawalls, so oil does not strand on riprap levees here.
 
@@ -45,7 +45,7 @@ note = "the reference temperature of the published rates, so none is corrected f
 id = "crude-oil"
 name = "Crude oil (Alaska North Slope)"
 kind = "oil"
-note = "A medium crude, the kind tankers bring to the Bay's refineries."
+note = "A medium crude, the kind tankers bring to refineries."
 amount = { unit = "m3", default = 10.0 }
 density = { value = 866.3, unit = "kg/m3", source = "ref:adios_ec00507" }  # 0.8663 g/mL at 15 C
 floats = true
@@ -153,3 +153,154 @@ law = "bacteria"
 
 [substance.reaeration]
 theta = { value = 1.024, source = "ref:bowie1985" }
+
+# ---------------------------------------------------------------- oil cleanup
+# Cleanup of an oil spill: a containment boom where it is released holds the
+# slick until the current there beats it, about 0.35 m/s for most booms
+# whatever their skirt (ref:itopf2011booms, p. 3); skimmers recover 20% of
+# their rated throughput as oil, the US Coast Guard's derating for planning
+# (ref:cfr33part154, Appendix C 6.2.1). The default wait before they work is
+# the Coast Guard's 12 hours for the first equipment on scene outside its
+# higher volume port areas and the Great Lakes (154.1045(f), Tier 1); a region
+# in such an area gives its own (6 hours), in its places.toml. The throughput
+# is the visitor's.
+[cleanup]
+boom_m_s = { value = 0.35, source = "ref:itopf2011booms" }
+efficiency = { value = 0.20, source = "ref:cfr33part154" }
+skim_delay_h = { value = 12.0, source = "ref:cfr33part154" }
+
+# ---------------------------------------------------------------- fertilizer run-off
+# Nitrate and phosphate are carried with the water and taken up where it is
+# shallow and lives: by the first-order areal model of free-water-surface
+# treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009), applied here
+# to tidal wetlands. Treatment wetlands are built to take nutrients up, so
+# this is the most a tidal wetland would take. Channel beds also denitrify:
+# a flux on all the nitrate there, not a rate on a release's, so it is not
+# applied (the maths page's candidates). Phosphate binds to sediment, but no
+# partition coefficient was found that holds beyond one estuary (a French
+# coast's ranges over two orders of magnitude): it is carried dissolved here.
+
+[[substance]]
+id = "nitrate"
+name = "Nitrate (fertilizer run-off)"
+kind = "nutrient"
+note = "Nitrate nitrogen washed off farmland. Taken up in tidal wetlands; carried through the channels."
+amount = { unit = "kg", default = 1000.0 }
+floats = false
+sources = ["ref:kadlec2009"]
+
+[substance.carrier]
+id = "nitrate-n"
+name = "Nitrate (as N)"
+
+[substance.areal."tidal-wetland"]
+k20_m_yr = { value = 30.6, source = "ref:kadlec2009" }  # Table 9.40, median of the wetlands' k20 for oxidised nitrogen
+theta = { value = 1.102, source = "ref:kadlec2009" }
+
+[[substance]]
+id = "phosphate"
+name = "Phosphate (fertilizer run-off)"
+kind = "nutrient"
+note = "Phosphorus washed off farmland. Taken up in tidal wetlands; carried dissolved elsewhere (no partition coefficient for estuarine mud was found)."
+amount = { unit = "kg", default = 100.0 }
+floats = false
+sources = ["ref:kadlec2016", "ref:kadlec2009"]
+
+[substance.carrier]
+id = "phosphate-p"
+name = "Phosphate (as P)"
+
+[substance.areal."tidal-wetland"]
+k20_m_yr = { value = 10.0, source = "ref:kadlec2016" }  # median of 282 wetlands, from Kadlec and Wallace 2009
+theta = { value = 1.012, source = "ref:kadlec2016" }    # "minimal": the median of six large systems
+
+# ---------------------------------------------------------------- metals
+# Metals stick to the suspended mud by their partition coefficient on
+# suspended matter (Allison and Allison 2005, ref:allison2005, Table 5: the
+# median of the literature's log10 Kd). Where a sediment run gives the mud (a
+# network reach), the share bound where it is released settles and is scoured
+# with it, and settles for good in the pools; elsewhere it is carried
+# dissolved. Metals do not break down.
+#
+# Mercury's risk is to what eats fish: methylmercury builds up through the
+# food web. A trophic level 4 fish holds 2.7 million times the dissolved
+# methylmercury of its water (EPA's draft national factor, ref:epa2001mehg,
+# Table A-9), against EPA's criterion of 0.3 mg/kg in fish (p. xvi). How much
+# of the mercury in the water is methylated is the region's (places.toml
+# [substances.risk.mercury]), as may be a stricter local objective; where a
+# region gives no share, no tissue estimate is made. Copper does not build up in fish (a bluegill's muscle
+# holds about as much as its water, EPA 1985): its risk is the water's, against
+# EPA's chronic criterion (ref:epa2002criteria), which is for hardness 100 mg/L.
+
+[[substance]]
+id = "copper"
+name = "Copper"
+kind = "metal"
+note = "From antifouling paint, mines and runoff. It sticks to the mud; it does not build up in fish."
+amount = { unit = "kg", default = 10.0 }
+floats = false
+kd = { value = 50_119.0, source = "ref:allison2005" }  # 10^4.7 L/kg
+sources = ["ref:allison2005", "ref:epa2002criteria"]
+
+[substance.risk.water]
+criterion_ug_l = { value = 9.0, source = "ref:epa2002criteria" }
+what = "EPA's chronic criterion for dissolved copper in fresh water at a hardness of 100 mg/L (4.8 and 3.1 µg/L in salt water)"
+
+[[substance]]
+id = "mercury"
+name = "Mercury"
+kind = "metal"
+note = "Inorganic mercury, as from old mines' tailings. It sticks to the mud; the part methylated builds up in fish."
+amount = { unit = "kg", default = 1.0 }
+floats = false
+kd = { value = 199_526.0, source = "ref:allison2005" }  # 10^5.3 L/kg, mercury(II)
+sources = ["ref:allison2005", "ref:epa2001mehg"]
+
+[substance.risk.tissue]
+factor_l_kg = { value = 2.7e6, source = "ref:epa2001mehg" }
+criterion_mg_kg = { value = 0.3, source = "ref:epa2001mehg" }
+what = "methylmercury in a large fish (trophic level 4) living long in this water: the most it would reach, against EPA's criterion"
+
+# ---------------------------------------------------------------- pesticides
+# A pesticide sticks to the mud's organic carbon: Kd = Koc foc, with Koc the
+# pesticide's (the University of Hertfordshire's Pesticide Properties
+# DataBase) and foc the organic share of the suspended mud, the region's
+# (places.toml [substances]); where a region gives none, it is carried
+# dissolved. It breaks down at
+# its water-sediment half-life (the database's DT50, at 20 C; no temperature
+# factor is given, so none is applied). Its risk is the water's, against EPA's
+# chronic benchmark for freshwater fish (ref:epa_opp_benchmarks).
+
+[[substance]]
+id = "bifenthrin"
+name = "Bifenthrin (a pyrethroid insecticide)"
+kind = "pesticide"
+note = "Sprayed on crops and round buildings; washes off in storms. It clings to the mud and is very toxic to fish and their food."
+amount = { unit = "kg", default = 1.0 }
+floats = false
+koc = { value = 236_610.0, source = "ref:ppdb_bifenthrin" }
+sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
+
+[substance.carrier.breakdown]
+half_life_days = { value = 161.0, source = "ref:ppdb_bifenthrin" }
+
+[substance.risk.water]
+criterion_ug_l = { value = 0.004, source = "ref:epa_opp_benchmarks" }
+what = "EPA's chronic benchmark for freshwater fish"
+
+[[substance]]
+id = "chlorpyrifos"
+name = "Chlorpyrifos (an organophosphate insecticide)"
+kind = "pesticide"
+note = "Sprayed on orchards and field crops; washes off in storms and drift."
+amount = { unit = "kg", default = 1.0 }
+floats = false
+koc = { value = 5_509.0, source = "ref:ppdb_chlorpyrifos" }
+sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
+
+[substance.carrier.breakdown]
+half_life_days = { value = 36.5, source = "ref:ppdb_chlorpyrifos" }
+
+[substance.risk.water]
+criterion_ug_l = { value = 0.57, source = "ref:epa_opp_benchmarks" }
+what = "EPA's chronic benchmark for freshwater fish"

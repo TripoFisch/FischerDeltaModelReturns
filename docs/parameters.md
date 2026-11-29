@@ -827,6 +827,17 @@ Every number the model is set with: in each region's settings and among the mode
 | [930](../regions/sf-bay-delta/overlays.toml#L930) | `water_extent`<br>`baseline_years` | `2` |  |
 | [931](../regions/sf-bay-delta/overlays.toml#L931) | `water_extent`<br>`baseline_window_days` | `30` |  |
 
+### places.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`substances`** | | What the region gives the substances (substances/substances.toml says which). |
+| [11](../regions/sf-bay-delta/places.toml#L11) | `substances`<br>`foc.value` | `0.0206` | The organic share of the suspended mud, by which a pesticide sticks to it (Kd = Koc foc): the median of USGS's 187 samples on the Sacramento at Freeport, 1973-2023 (particulate organic carbon over suspended sediment). |
+| [14](../regions/sf-bay-delta/places.toml#L14) | `substances`<br>`skim_delay_h.value` | `6.0` | The first skimmers on scene: the Coast Guard's 6 hours in a higher volume port area, which the Bay is to Antioch (33 CFR 154.1020, 154.1045(f)). |
+| | **`substances.risk.mercury`** | | Mercury: about 2% of the mercury carried into the Delta is methylated ([cvrwqcb2010hgstaff](references.md#cvrwqcb2010hgstaff), p. 7); the Delta's objective for methylmercury in trophic level 4 fish 150-500 mm long is 0.24 mg/kg ([cvrwqcb2010hg](references.md#cvrwqcb2010hg)). |
+| [20](../regions/sf-bay-delta/places.toml#L20) | `substances.risk.mercury`<br>`water_share.value` | `0.02` |  |
+| [21](../regions/sf-bay-delta/places.toml#L21) | `substances.risk.mercury`<br>`criterion_mg_kg.value` | `0.24` |  |
+
 ### region.toml
 
 | Where | Setting | Value | Note and source |
@@ -1159,8 +1170,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/fate.rs:35](../crates/fdmr-math/src/fate.rs#L35) | `DAY` | `86_400.0` | Seconds in a day. |
 | [crates/fdmr-math/src/fate.rs:113](../crates/fdmr-math/src/fate.rs#L113) | `COMPANIONS` | `2` | The most companions a parcel carries. |
 | [crates/fdmr-math/src/fate.rs:116](../crates/fdmr-math/src/fate.rs#L116) | `BANK_TYPES` | `8` | The most bank types a region may give (`Weathering::shores`). |
-| [crates/fdmr-math/src/fate.rs:332](../crates/fdmr-math/src/fate.rs#L332) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
-| [crates/fdmr-math/src/fate.rs:353](../crates/fdmr-math/src/fate.rs#L353) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
+| [crates/fdmr-math/src/fate.rs:120](../crates/fdmr-math/src/fate.rs#L120) | `PLACE_TYPES` | `4` | The most kinds of place a region may give its channels and pools (`Weathering::areal`): a channel, a tidal wetland, a flooded island, ... |
+| [crates/fdmr-math/src/fate.rs:410](../crates/fdmr-math/src/fate.rs#L410) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
+| [crates/fdmr-math/src/fate.rs:431](../crates/fdmr-math/src/fate.rs#L431) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
 | [crates/fdmr-math/src/saint_venant/flooded.rs:26](../crates/fdmr-math/src/saint_venant/flooded.rs#L26) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
 | [crates/fdmr-math/src/saint_venant/gate.rs:60](../crates/fdmr-math/src/saint_venant/gate.rs#L60) | `DEVICE_SETTINGS` | `8` | How many parameters each device takes when its settings are given. |
 | [crates/fdmr-math/src/saint_venant/mod.rs:220](../crates/fdmr-math/src/saint_venant/mod.rs#L220) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
@@ -1181,4 +1193,4 @@ Every number the model is set with: in each region's settings and among the mode
 | [ui/src/compute/worker.ts:65](../ui/src/compute/worker.ts#L65) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
 | [ui/src/compute/worker.ts:81](../ui/src/compute/worker.ts#L81) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
 | [ui/src/compute/worker.ts:84](../ui/src/compute/worker.ts#L84) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
-| [ui/src/compute/worker.ts:210](../ui/src/compute/worker.ts#L210) | `DAY` | `86_400` |  |
+| [ui/src/compute/worker.ts:212](../ui/src/compute/worker.ts#L212) | `DAY` | `86_400` |  |
