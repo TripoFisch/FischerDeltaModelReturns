@@ -1,0 +1,18 @@
+# Third-party packages for the scripts in tools/ that the model's own package
+# (python/pyproject.toml) does not already bring (tools/README.md says which
+# script needs which). The checks CI runs need none of these: they use the
+# standard library only.
+#
+#   pip install -r tools/requirements.txt
+#
+# Results in tools/validation were made with Python 3.13-3.14 and numpy 2.5,
+# pandas 3.1, scipy 1.18, statsmodels 0.15, patsy 1.0, gsw 3.6, Pillow 13,
+# h5py 3.16. The lower bounds below are the ones known to matter.
+numpy>=2.0        # np.trapezoid (rhine_dye/simulate.py)
+pandas
+scipy>=1.11       # as python/pyproject.toml
+statsmodels       # cdfw_sturgeon/analyze.py (negative binomial models)
+patsy             # statsmodels' formula interface
+gsw               # cdfw_sturgeon/build_sets.py (practical salinity)
+Pillow            # rhine_dye/digitize.py
+h5py>=3.12        # as python/pyproject.toml

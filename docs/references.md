@@ -66,6 +66,7 @@ Checked: The table's MD5 against the EML's authentication value; the package's E
 Used in:
 
 - `regions/sf-bay-delta/blooms.toml:31`: et al. 2023, ref:bashevkin2023; 7,523 samples): a medium or worse bloom in
+- `tools/validation/blooms/README.md:8`: | `check_539.py` | Bashevkin et al. (2023), EDI edi.539.4, `environment.csv` (ref:bashevkin2023): 7,523 samples, 2007–2021 | the surveys' visual *Microcystis* rating (1 absent to 5 very high): the sha
 - `tools/validation/blooms/results.md:28`: Data.** Bashevkin et al. (2023), EDI edi.539.4, `environment.csv` (ref:bashevkin2023; MD5 checked).
 
 ## bergsutula2015
@@ -563,6 +564,7 @@ Used in:
 - `python/fdmr_plugins/river_routing/fields.py:117`: ELDER_LATERAL = fdmr_py.ELDER_LATERAL  # eps = 0.23 d u*, Elder's, as Fischer 1966 adopts it (ref:fischer1966, eq. 23): the engine's own (fdmr_math::dispersion), written once (#70)
 - `python/fdmr_plugins/river_routing/fields.py:122`: (Fischer 1966, ref:fischer1966, section II-F), u* = sqrt(g d S), the same
 - `python/fdmr_plugins/river_routing/fields.py:141`: scales, 1.8 U l^2 / (r u*) (Fischer 1966, ref:fischer1966, eq. 57: Taylor's
+- `tools/validation/rhine_dye/simulate.py:33`: eps = 0.23 d u*, Elder's lateral mixing as Fischer adopts it (ref:fischer1966,
 
 ## fischer1969
 
@@ -587,6 +589,7 @@ Used in:
 - `python/fdmr_plugins/fvcom/mesh.py:259`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/registry.py:90`: "Fischer, List, Koh, Imberger and Brooks 1979, Mixing in Inland and Coastal Waters, ch. 5 (ref:fischer1979)",
 - `python/fdmr_plugins/registry.py:187`: "Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term "
+- `tools/validation/rhine_dye/simulate.py:32`: (ref:fischer1979, chapter 5; fdmr_math::dispersion::fischer_k) when
 - `ui/src/compute/worker.ts:75`: Waters, ref:fischer1979).
 
 ## frantzich2026ncro
@@ -783,6 +786,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:181`: "ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; "
 - `regions/sf-bay-delta/blooms.toml:24`: al. 2022, ref:kurobe2022; 424 samples, each classed by its own measured
+- `tools/validation/blooms/README.md:7`: | `check_1076.py` | Kurobe et al. (2022), EDI edi.1076.1 (ref:kurobe2022): 424 samples, 2014–2019 | *Microcystis* cells (qPCR), colony biovolume (tow net) and total microcystin: the share detected, th
 - `tools/validation/blooms/results.md:3`: Data.** Kurobe, Lehman, Lesmeister and Teh (2022), EDI edi.1076.1 (ref:kurobe2022). The table's MD5 matches EDI's record.
 
 ## lacy2023

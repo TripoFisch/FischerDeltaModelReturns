@@ -4,13 +4,35 @@ reflected at the banks) plus transient storage in groyne fields (dead-zone
 ratio beta = storage / flowing volume; a parcel in the flow enters storage at
 rate a (1/s), leaves at a / beta, returning at the bank). Prints the arrival
 curve's moments and peak for each exchange rate a, to compare with the
-measured downstream curve."""
+measured downstream curve.
+
+A STAND-ALONE MODEL: this script checks a parallel numpy copy of the engine's
+physics, not the code the map runs. The engine's own steps are
+fdmr_math::parcel::step_shear and dead_zone_switch, with
+fdmr_math::dispersion::shear_profile_c and DEAD_ZONE_EXCHANGE, called by
+crates/fdmr-compute (river.rs). The Python bindings (crates/fdmr-py) expose
+none of these, so they cannot be driven from here yet (issue #99). The copy
+differs from the engine in small ways: it moves a parcel and then switches it
+into or out of storage (the engine switches first), reflects at a bank once
+per step (the engine until the parcel is inside), and starts the cloud with
+its equilibrium share in storage."""
 import json
 import sys
 
 import numpy as np
 
 REENTER = "anywhere"
+# The strength c of the cross-channel velocity profile u = U (1 + c (1/3 - eta^2)),
+# as fdmr_math::dispersion::shear_profile_c sets it. For this profile with
+# lateral mixing eps, Taylor's long-time dispersion (1/(W eps)) * integral of
+# q^2 dy comes to K = c^2 U^2 W^2 / (472.5 eps): with eta = 2y/W - 1,
+# q = U c W (eta - eta^3) / 6, and (eta - eta^3)^2 integrates to 16/105 over
+# -1..1, so K = c^2 U^2 W^2 / (72 eps) * 16/105, and 72 * 105 / 16 = 472.5.
+# c is chosen so that K equals Fischer's K = 0.011 U^2 W^2 / (d u*)
+# (ref:fischer1979, chapter 5; fdmr_math::dispersion::fischer_k) when
+# eps = 0.23 d u*, Elder's lateral mixing as Fischer adopts it (ref:fischer1966,
+# section II-F, eq. 23; ELDER_LATERAL): c^2 = 0.011 * 472.5 * 0.23, c = 1.093.
+# The engine's test the_shear_profile_gives_fischers_k_by_taylors_integral checks it.
 C = (0.011 * 472.5 * 0.23) ** 0.5
 rng = np.random.default_rng(7)
 
