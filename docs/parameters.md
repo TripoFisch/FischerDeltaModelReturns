@@ -136,42 +136,42 @@ Every number the model is set with: in each region's settings and among the mode
 | [247](../regions/sf-bay-delta/dsm2.toml#L247) | `fixed[1]`<br>`value` | `5.0` |  |
 | | **`fixed[2]`** | | See the note on `fixed[1]`. |
 | [251](../regions/sf-bay-delta/dsm2.toml#L251) | `fixed[2]`<br>`value` | `7.02` |  |
-| | **`shadow`** | | Our own solver beside HYDRO in every live Delta cycle (fdmr_runner.shadow, #120): over the run's last `days` days, from HYDRO's state there, with DWR's gates operated by DWR's rules, then DWR's QUAL on its flows, compared with HYDRO's at every check above and published as shadow.json. HYDRO stays the published model. 14 days: the run's forecast (`--ahead`). Measured on the runner (29 Nov 2026, tools/validation/solver/README.md): 73 s, and at most 0.84 GB held, so the cycle stays well inside the container's 8 GB. No table, no shadow. |
-| [476](../regions/sf-bay-delta/dsm2.toml#L476) | `shadow`<br>`days` | `14` |  |
+| | **`shadow`** | | Our own solver beside HYDRO in every live Delta cycle (fdmr_runner.shadow, #120): over the run's last `days` days, from HYDRO's state there, with DWR's gates operated by DWR's rules, then DWR's QUAL on its flows, compared with HYDRO's at every check above and published as shadow.json. HYDRO stays the published model. 21 days: the run's 14-day forecast and the week of measured inputs before it, so the shadow is judged against what was measured too. Measured on the runner at 14 days (29 Nov 2026, tools/validation/solver/README.md): 73 s and at most 0.84 GB held; 21 days scales to about 110 s and 1.3 GB, well inside the container's 8 GB. No table, no shadow. |
+| [478](../regions/sf-bay-delta/dsm2.toml#L478) | `shadow`<br>`days` | `21` |  |
 | | **`temperature.scalars`** | | QUAL's heat-budget constants: the Delta's place (degrees, west positive, and the Pacific time zone's meridian), elevation (ft), and QUAL2E's textbook values for dust in the air and evaporation (ft/hr/inHg, and per mph of wind; [brown1987qual2e](references.md#brown1987qual2e)). |
-| [555](../regions/sf-bay-delta/dsm2.toml#L555) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
-| [556](../regions/sf-bay-delta/dsm2.toml#L556) | `temperature.scalars`<br>`elev` | `5.0` |  |
-| [557](../regions/sf-bay-delta/dsm2.toml#L557) | `temperature.scalars`<br>`dust_attcoeff` | `0.06` |  |
-| [558](../regions/sf-bay-delta/dsm2.toml#L558) | `temperature.scalars`<br>`evapcoeff_a` | `0.00068` |  |
-| [559](../regions/sf-bay-delta/dsm2.toml#L559) | `temperature.scalars`<br>`evapcoeff_b` | `0.00027` |  |
+| [557](../regions/sf-bay-delta/dsm2.toml#L557) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
+| [558](../regions/sf-bay-delta/dsm2.toml#L558) | `temperature.scalars`<br>`elev` | `5.0` |  |
+| [559](../regions/sf-bay-delta/dsm2.toml#L559) | `temperature.scalars`<br>`dust_attcoeff` | `0.06` |  |
+| [560](../regions/sf-bay-delta/dsm2.toml#L560) | `temperature.scalars`<br>`evapcoeff_a` | `0.00068` |  |
+| [561](../regions/sf-bay-delta/dsm2.toml#L561) | `temperature.scalars`<br>`evapcoeff_b` | `0.00027` |  |
 | | **`sediment`** | | Suspended sediment (issue #16): DSM2's General Transport Model on HYDRO's flows (fdmr_plugins.dsm2.sediment, runner/dsm2/gtm-sediment.patch). One class of mud, with the calibrated values of Achete, van der Wegen, Roelvink and Jaffe (2015, [achete2015](references.md#achete2015), section 3.1 and table 1), whose Delta model is the closest published to this one: settling velocity ws        0.25 mm/s   (their sensitivity range 0.15-0.38) critical shear for erosion  0.25 Pa     (range 0.125-0.5; the parameter their results were most sensitive to; replaced below by the Delta's own cores) erosion rate M              1e-4 kg/m2/s (range 2.5e-5 to 1e-2; least sensitive), in Partheniades' form ([partheniades1965](references.md#partheniades1965)) deposition at any shear stress (their section 2.1), and a bed that starts bare (their section 3.4: mud laid everywhere at the start takes years to rework). GTM's grain size only enters through its formulas the settings replace; it is the Stokes diameter of that settling velocity in 10 degC water, sqrt(18 nu ws / ((s - 1) g)) = 0.019 mm, so GTM's own sums agree. |
-| [691](../regions/sf-bay-delta/dsm2.toml#L691) | `sediment`<br>`diameter_mm` | `0.019` |  |
-| [695](../regions/sf-bay-delta/dsm2.toml#L695) | `sediment.scalars`<br>`ero_coef` | `0.0001` | Achete et al.'s erosion rate M, kg/m2/s (above). |
-| [697](../regions/sf-bay-delta/dsm2.toml#L697) | `sediment.scalars`<br>`sed_settling` | `0.00025` | Achete et al.'s settling velocity ws, m/s (above). |
-| [705](../regions/sf-bay-delta/dsm2.toml#L705) | `sediment.scalars`<br>`sed_tau_erosion` | `0.13` | The bed's critical shear stress for erosion: 0.13 Pa, the mean of Schoellhamer et al.'s erosion-chamber cores in the Delta's own bed ([schoellhamer2017](references.md#schoellhamer2017), Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa in upper Cache Slough, 10 cores; (15 x 0.14 + 10 x 0.11) / 25 = 0.128), in place of Achete et al.'s 0.25 Pa (calibrated for the whole Bay-Delta). Checked 27 Nov 2026 over 14 days against all five sediment checks below: better at every one (#24). |
-| [709](../regions/sf-bay-delta/dsm2.toml#L709) | `sediment.scalars`<br>`sed_bed_initial` | `0.0` | A bare bed at the start, kg/m2 (Achete et al., above). |
-| [731](../regions/sf-bay-delta/dsm2.toml#L731) | `sediment.constants`<br>`drainage` | `20` | DWR's 20 mg/L in the islands' drainage returns ([dwr2019ar](references.md#dwr2019ar), chapter 4; above). |
+| [693](../regions/sf-bay-delta/dsm2.toml#L693) | `sediment`<br>`diameter_mm` | `0.019` |  |
+| [697](../regions/sf-bay-delta/dsm2.toml#L697) | `sediment.scalars`<br>`ero_coef` | `0.0001` | Achete et al.'s erosion rate M, kg/m2/s (above). |
+| [699](../regions/sf-bay-delta/dsm2.toml#L699) | `sediment.scalars`<br>`sed_settling` | `0.00025` | Achete et al.'s settling velocity ws, m/s (above). |
+| [707](../regions/sf-bay-delta/dsm2.toml#L707) | `sediment.scalars`<br>`sed_tau_erosion` | `0.13` | The bed's critical shear stress for erosion: 0.13 Pa, the mean of Schoellhamer et al.'s erosion-chamber cores in the Delta's own bed ([schoellhamer2017](references.md#schoellhamer2017), Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa in upper Cache Slough, 10 cores; (15 x 0.14 + 10 x 0.11) / 25 = 0.128), in place of Achete et al.'s 0.25 Pa (calibrated for the whole Bay-Delta). Checked 27 Nov 2026 over 14 days against all five sediment checks below: better at every one (#24). |
+| [711](../regions/sf-bay-delta/dsm2.toml#L711) | `sediment.scalars`<br>`sed_bed_initial` | `0.0` | A bare bed at the start, kg/m2 (Achete et al., above). |
+| [733](../regions/sf-bay-delta/dsm2.toml#L733) | `sediment.constants`<br>`drainage` | `20` | DWR's 20 mg/L in the islands' drainage returns ([dwr2019ar](references.md#dwr2019ar), chapter 4; above). |
 | | **`sediment.water[1]`** | | Where each series comes from. Turbidity becomes SSC through Achete et al.'s relation for that part of the Delta (section 4.5), log10(SSC) = a log10(T) + b: north a = 0.85, b = 0.35; southern a = 1.16, b = 0.27. The relations are USGS's (personal communication to the authors, 2014) and the paper does not say whether its turbidity was FNU or NTU; each gauge's own unit is named below, and both are read as the paper's turbidity. Of USGS's Delta gauges only Freeport reports turbidity live (checked 26 Nov 2026: its "BGC PROJECT" sensor); the rest come from CDEC. The sea end uses USGS's own continuous SSC at Benicia Bridge, 4 km up from DSM2's Martinez boundary: the mean of its sensors 71 ft and 19 ft above the bed. |
-| [748](../regions/sf-bay-delta/dsm2.toml#L748) | `sediment.water[1]`<br>`relation.a` | `0.85` |  |
-| [748](../regions/sf-bay-delta/dsm2.toml#L748) | `sediment.water[1]`<br>`relation.b` | `0.35` |  |
+| [750](../regions/sf-bay-delta/dsm2.toml#L750) | `sediment.water[1]`<br>`relation.a` | `0.85` |  |
+| [750](../regions/sf-bay-delta/dsm2.toml#L750) | `sediment.water[1]`<br>`relation.b` | `0.35` |  |
 | | **`sediment.water[2]`** | | See the note on `sediment.water[1]`. |
-| [757](../regions/sf-bay-delta/dsm2.toml#L757) | `sediment.water[2]`<br>`relation.a` | `1.16` |  |
-| [757](../regions/sf-bay-delta/dsm2.toml#L757) | `sediment.water[2]`<br>`relation.b` | `0.27` |  |
+| [759](../regions/sf-bay-delta/dsm2.toml#L759) | `sediment.water[2]`<br>`relation.a` | `1.16` |  |
+| [759](../regions/sf-bay-delta/dsm2.toml#L759) | `sediment.water[2]`<br>`relation.b` | `0.27` |  |
 | | **`sediment_checks[1]`** | | Measured turbidity to check GTM's SSC against, through the same relations for each station's part of the Delta (Achete et al. 2015, section 4.5: central/western a = 0.91, b = 0.29; central/eastern a = 0.72, b = 0.26; eastern a = 0.914, b = 0.29). Which part each station is in is FDMR's reading of the paper's areas, not the paper's own list. Rio Vista and Mallard Island are two of the paper's own three check stations. |
-| [783](../regions/sf-bay-delta/dsm2.toml#L783) | `sediment_checks[1]`<br>`relation.a` | `0.85` |  |
-| [783](../regions/sf-bay-delta/dsm2.toml#L783) | `sediment_checks[1]`<br>`relation.b` | `0.35` |  |
+| [785](../regions/sf-bay-delta/dsm2.toml#L785) | `sediment_checks[1]`<br>`relation.a` | `0.85` |  |
+| [785](../regions/sf-bay-delta/dsm2.toml#L785) | `sediment_checks[1]`<br>`relation.b` | `0.35` |  |
 | | **`sediment_checks[2]`** | | See the note on `sediment_checks[1]`. |
-| [794](../regions/sf-bay-delta/dsm2.toml#L794) | `sediment_checks[2]`<br>`relation.a` | `0.91` |  |
-| [794](../regions/sf-bay-delta/dsm2.toml#L794) | `sediment_checks[2]`<br>`relation.b` | `0.29` |  |
+| [796](../regions/sf-bay-delta/dsm2.toml#L796) | `sediment_checks[2]`<br>`relation.a` | `0.91` |  |
+| [796](../regions/sf-bay-delta/dsm2.toml#L796) | `sediment_checks[2]`<br>`relation.b` | `0.29` |  |
 | | **`sediment_checks[3]`** | | See the note on `sediment_checks[1]`. |
-| [805](../regions/sf-bay-delta/dsm2.toml#L805) | `sediment_checks[3]`<br>`relation.a` | `0.72` |  |
-| [805](../regions/sf-bay-delta/dsm2.toml#L805) | `sediment_checks[3]`<br>`relation.b` | `0.26` |  |
+| [807](../regions/sf-bay-delta/dsm2.toml#L807) | `sediment_checks[3]`<br>`relation.a` | `0.72` |  |
+| [807](../regions/sf-bay-delta/dsm2.toml#L807) | `sediment_checks[3]`<br>`relation.b` | `0.26` |  |
 | | **`sediment_checks[4]`** | | See the note on `sediment_checks[1]`. |
-| [816](../regions/sf-bay-delta/dsm2.toml#L816) | `sediment_checks[4]`<br>`relation.a` | `1.16` |  |
-| [816](../regions/sf-bay-delta/dsm2.toml#L816) | `sediment_checks[4]`<br>`relation.b` | `0.27` |  |
+| [818](../regions/sf-bay-delta/dsm2.toml#L818) | `sediment_checks[4]`<br>`relation.a` | `1.16` |  |
+| [818](../regions/sf-bay-delta/dsm2.toml#L818) | `sediment_checks[4]`<br>`relation.b` | `0.27` |  |
 | | **`sediment_checks[5]`** | | See the note on `sediment_checks[1]`. |
-| [827](../regions/sf-bay-delta/dsm2.toml#L827) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
-| [827](../regions/sf-bay-delta/dsm2.toml#L827) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
+| [829](../regions/sf-bay-delta/dsm2.toml#L829) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
+| [829](../regions/sf-bay-delta/dsm2.toml#L829) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
 
 ### experiments.toml
 
