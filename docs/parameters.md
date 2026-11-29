@@ -924,6 +924,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/network.py:37](../python/fdmr_plugins/dsm2/network.py#L37) | `ACRE` | `4046.8564224` |  |
 | [python/fdmr_plugins/dsm2/network.py:38](../python/fdmr_plugins/dsm2/network.py#L38) | `MIN_BASIN_AREA` | `1.0` | m2: a basin's table may start at no area; the solver needs some |
 | [python/fdmr_plugins/dsm2/network.py:39](../python/fdmr_plugins/dsm2/network.py#L39) | `BREACH_REACH` | `300.0` | m: the sounded water round an opening's node that gives its depth (#121) |
+| [python/fdmr_plugins/dsm2/operate.py:50](../python/fdmr_plugins/dsm2/operate.py#L50) | `YEAR` | `365 * 86_400` |  |
+| [python/fdmr_plugins/dsm2/operate.py:52](../python/fdmr_plugins/dsm2/operate.py#L52) | `READ_LIMIT` | `200_000` | the most values dsstool's readir returns at once (runner/dsm2/dsstool.f90) |
+| [python/fdmr_plugins/dsm2/oprule.py:45](../python/fdmr_plugins/dsm2/oprule.py#L45) | `PST` | `8 * 3600` | s: DSM2's clock is Pacific Standard Time all year |
 | [python/fdmr_plugins/dsm2/output.py:24](../python/fdmr_plugins/dsm2/output.py#L24) | `TO_CFS` | `1 / 0.3048**3` | cfs per m3/s (an international foot is 0.3048 m, exact) |
 | [python/fdmr_plugins/dsm2/study.py:44](../python/fdmr_plugins/dsm2/study.py#L44) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/study.py:189](../python/fdmr_plugins/dsm2/study.py#L189) | `US_FT` | `1200 / 3937` | m per US survey foot |
@@ -1002,6 +1005,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/dispersion.rs:50](../crates/fdmr-math/src/dispersion.rs#L50) | `ELDER_LATERAL` | `0.23` | Elder's lateral mixing coefficient as Fischer adopts it for rivers, ε = 0.23 d u* (Fischer 1966, [fischer1966](references.md#fischer1966), section II-F, eq. 23). |
 | [crates/fdmr-math/src/dispersion.rs:77](../crates/fdmr-math/src/dispersion.rs#L77) | `DEAD_ZONE_EXCHANGE` | `1.0e-5` | [vanmazijk1996](references.md#vanmazijk1996), section 4.4). The rate sets only the cloud's shape (how long its tail is), not its lag. Empirical (FDMR): fitted on one measured cloud and judged on another branch's, held out (`tools/validation/rhine_dye/simulate.py`). |
 | [crates/fdmr-math/src/saint_venant/flooded.rs:26](../crates/fdmr-math/src/saint_venant/flooded.rs#L26) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
+| [crates/fdmr-math/src/saint_venant/gate.rs:60](../crates/fdmr-math/src/saint_venant/gate.rs#L60) | `DEVICE_SETTINGS` | `8` | How many parameters each device takes when its settings are given. |
 | [crates/fdmr-math/src/saint_venant/mod.rs:220](../crates/fdmr-math/src/saint_venant/mod.rs#L220) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
 | [crates/fdmr-math/src/saint_venant/tests.rs:10](../crates/fdmr-math/src/saint_venant/tests.rs#L10) | `WIDTH` | `50.0` |  |
 | [crates/fdmr-math/src/saint_venant/tests.rs:12](../crates/fdmr-math/src/saint_venant/tests.rs#L12) | `S0` | `1e-4` |  |
@@ -1012,7 +1016,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/shallow2d.rs:41](../crates/fdmr-math/src/shallow2d.rs#L41) | `H_MIN` | `0.01` | The least depth, m, at which a face carries flow. |
 | [crates/fdmr-math/src/shallow2d.rs:42](../crates/fdmr-math/src/shallow2d.rs#L42) | `COURANT` | `0.5` |  |
 | [crates/fdmr-math/src/signal.rs:150](../crates/fdmr-math/src/signal.rs#L150) | `GODIN_HOURS` | `[24.0, 24.0, 25.0]` | Godin's three running means, h (Godin 1972, [godin1972](references.md#godin1972)). |
-| [crates/fdmr-py/src/lib.rs:496](../crates/fdmr-py/src/lib.rs#L496) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
+| [crates/fdmr-py/src/lib.rs:639](../crates/fdmr-py/src/lib.rs#L639) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
 | [ui/src/compute/worker.ts:48](../ui/src/compute/worker.ts#L48) | `PARCELS_PER_RELEASE` | `20_000` |  |
 | [ui/src/compute/worker.ts:53](../ui/src/compute/worker.ts#L53) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |
 | [ui/src/compute/worker.ts:57](../ui/src/compute/worker.ts#L57) | `MIN_COUNTED_WIDTH_M` | `100` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |
