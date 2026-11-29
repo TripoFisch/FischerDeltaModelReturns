@@ -445,3 +445,36 @@ def test_levels_are_compared_about_their_own_means():
     assert r["measured_sd"] == pytest.approx(1.1 * r["model_sd"], rel=1e-3)
     assert r["mean_difference"] == pytest.approx(-1.5, abs=0.01)
     assert compare_levels(tide[:10], tide[:10]) == {"hours": 10}
+
+
+def test_the_radar_check_scores_each_region_apart():
+    from fdmr_adapters.hfradar import Currents
+    from fdmr_runner.bay import currents_check
+
+    fine = grid_mesh(30, 30)
+    c = mesh.coarsen(fine, np.ones(len(fine.tri), bool), k=2.0, min_m=150.0, max_m=1000.0)
+    t0 = 1_800_000_000
+    ts = t0 + 3600 * np.arange(48)
+    lat = np.array([c.lat.min() + 0.005, c.lat.max() - 0.005])
+    lon = np.array([c.lon.min() + 0.005, c.lon.max() - 0.005])
+    rng = np.random.default_rng(2)
+    u = rng.normal(0, 0.3, (48, 2, 2))
+    v = rng.normal(0, 0.3, (48, 2, 2))
+    hours = {}
+    for i, tt in enumerate(ts):
+        uu, vv = np.zeros(len(c.x)), np.zeros(len(c.x))
+        for iy in range(2):
+            for ix in range(2):
+                k = int(np.argmin(np.hypot(c.lon - lon[ix], c.lat - lat[iy])))
+                # The west cells' currents are the radar's; the east cells' turned a quarter turn.
+                uu[k], vv[k] = (u[i, iy, ix], v[i, iy, ix]) if ix == 0 else (-v[i, iy, ix], u[i, iy, ix])
+        hours[int(tt)] = {"u": uu, "v": vv}
+    radar = Currents(ts.astype(float), lat, lon, u, v)
+    mid = float(c.lon.mean())
+    cc = {"name": "test", "server": "s", "dataset": "d", "box": [0, 90, -180, 180], "near_m": 400.0,
+          "regions": [{"name": "west", "box": [-90, 90, -180, mid]}, {"name": "east", "box": [-90, 90, mid, 180]}]}
+    r = currents_check({}, c, hours, int(ts[-1]), radar=radar, cc=cc)
+    west, east = r["regions"]
+    assert r["name"] == "test" and west["cells"] == 2 and east["cells"] == 2
+    assert west["correlation"] == pytest.approx(1.0) and west["veering_deg"] == pytest.approx(0.0, abs=1e-6)
+    assert east["veering_deg"] == pytest.approx(90.0, abs=1e-6)

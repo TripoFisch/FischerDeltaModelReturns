@@ -640,16 +640,19 @@ def seam_quality(data: dict[int, dict], coarse: mesh.Coarse, delta_dir: Path, jo
 
 
 def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], now: int, radar=None,
-                   cache: Path | None = None) -> dict | None:
+                   cache: Path | None = None, cc: dict | None = None) -> dict | None:
     """The mesh's currents against high-frequency radar's measured surface
-    currents (bay.toml [currents_check]), every past hour both have, at each
-    radar cell with data at least half the hours and a mesh node within
-    `near_m`. The radar sees the top metre or so; the mesh's currents are
-    averaged over the depth, so the radar's run faster in a typical profile.
-    Gives the mean speeds, the RMS of the vector difference, and the complex
-    correlation (Kundu 1976, ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's
-    currents turn from the radar's, degrees anticlockwise)."""
-    cc = cfg.get("currents_check")
+    currents (bay.toml [currents_check], or the entry `cc` of
+    [[currents_checks]]), every past hour both have, at each radar cell with
+    data at least half the hours and a mesh node within `near_m`. The radar
+    sees the top metre or so; the mesh's currents are averaged over the depth,
+    so the radar's run faster in a typical profile. Gives the mean speeds, the
+    RMS of the vector difference, and the complex correlation (Kundu 1976,
+    ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
+    turn from the radar's, degrees anticlockwise); with `regions` (each a
+    `name` and a `box`: south, north, west, east), the same for the cells in
+    each (issue #106)."""
+    cc = cc if cc is not None else cfg.get("currents_check")
     if not cc:
         return None
     from fdmr_adapters import hfradar
@@ -665,7 +668,7 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
     share = ok.mean(axis=0)
     cells = [(iy, ix) for iy, ix in zip(*np.where(share >= 0.5))]
     near_m = cc.get("near_m", 400.0)
-    pairs_r, pairs_m, used = [], [], set()
+    pairs_r, pairs_m, used, where = [], [], set(), []
     node_of = {}
     for iy, ix in cells:
         d = np.hypot((coarse.lon - r.lon[ix]) * np.cos(np.radians(r.lat[iy])), coarse.lat - r.lat[iy]) * fdmr_geo.M_PER_DEG
@@ -687,12 +690,24 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
                 pairs_r.append(complex(r.u[i, iy, ix], r.v[i, iy, ix]))
                 pairs_m.append(complex(float(h["u"][k]), float(h["v"][k])))
                 used.add(tt)
+                where.append((r.lat[iy], r.lon[ix]))
     if not pairs_r:
         return {"cells": len(node_of), "hours": 0, "note": "no hour in common"}
     from fdmr_plugins.fvcom.correct import vector_skill
 
-    return {"cells": len(node_of), "hours": len(used), **vector_skill(np.array(pairs_r), np.array(pairs_m)),
-            "source": f"{cc['server']} {cc['dataset']}"}
+    wr, wm, at = np.array(pairs_r), np.array(pairs_m), np.array(where)
+    out = {"cells": len(node_of), "hours": len(used), **vector_skill(wr, wm), "source": f"{cc['server']} {cc['dataset']}"}
+    if cc.get("name"):
+        out = {"name": cc["name"], **out}
+    regions = []
+    for g in cc.get("regions", []):
+        s_, n_, w_, e_ = g["box"]
+        sel = (at[:, 0] >= s_) & (at[:, 0] <= n_) & (at[:, 1] >= w_) & (at[:, 1] <= e_)
+        cells = sum(1 for (iy, ix) in node_of if s_ <= r.lat[iy] <= n_ and w_ <= r.lon[ix] <= e_)
+        regions.append({"name": g["name"], "cells": cells, **(vector_skill(wr[sel], wm[sel]) if sel.sum() >= 24 else {"pairs": int(sel.sum())})})
+    if regions:
+        out["regions"] = regions
+    return out
 
 
 def compare_levels(model: np.ndarray, measured: np.ndarray) -> dict:
@@ -982,6 +997,14 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # a check; the levels are published whatever it says
             print(f"level checks FAILED {e}", flush=True)
             problems.append({"step": "level checks", "error": str(e)[:300]})
+    for cc in cfg.get("currents_checks", []) if hours else []:  # offshore radar, by region (#106)
+        try:
+            res = currents_check(cfg, coarse, hours, now, cache=work / f"hfradar_{cc['dataset']}.npz", cc=cc)
+            extras.setdefault("currents_checks", []).append(res)
+            print(f"currents check, {cc['name']}: {res}", flush=True)
+        except Exception as e:  # a check; the currents are published whatever it says
+            print(f"currents check {cc.get('name')} FAILED {e}", flush=True)
+            problems.append({"step": f"currents check, {cc.get('name')}", "error": str(e)[:300]})
     if hours and cfg.get("currents_check"):
         try:
             extras["currents_check"] = currents_check(cfg, coarse, hours, now, cache=work / "hfradar.npz")
