@@ -97,3 +97,22 @@ def test_the_waters_age_is_how_long_since_it_left_the_sea(tmp_path, monkeypatch)
     # Seeded by volume over x = 0..1000 m: ages 1000/0.02 to 2000/0.02 s, 0.58 to 1.16 days, the median 0.87.
     assert a["age_from_sea_days"]["median"] == pytest.approx(1500 / 0.02 / 86_400, abs=0.05)
     assert out["salinity_check"] == []  # no quality files published here
+
+
+def test_a_line_where_a_coastal_reach_takes_over_is_the_sea_for_these_runs(tmp_path, monkeypatch):
+    # The Bay mesh cut where the coast carries on (#113): its sea edge is a handoff, named in exchange.toml `sea`.
+    monkeypatch.setattr(exchange.time, "time", lambda: T0 + 4 * 86_400)
+    pub, cfg, _ = channel_reach(tmp_path / "drift", 0.05, 0.04)
+    gp = pub / "geometry" / "bay.json"
+    g = json.loads(gp.read_text())
+    g["edges"] = {"coast": g["edges"]["open"], "open": []}
+    gp.write_text(json.dumps(g))
+    gone = exchange.run({**cfg, "sea": ["open", "coast"]}, pub)
+    as_open = exchange.run(cfg, channel_reach(tmp_path / "open", 0.05, 0.04)[0])
+    assert gone["tides"] and all(r["returned"][-1] < 0.5 for r in gone["tides"])
+    assert [r["returned"] for r in gone["tides"]] == [r["returned"] for r in as_open["tides"]]
+    assert gone["catchment"]["beyond_open_sea"] == as_open["catchment"]["beyond_open_sea"]
+    assert max(gone["catchment"]["from_other_reach"].values()) == 0  # not another reach's water
+    m = exchange.Mesh(pub)
+    m.as_sea(["open", "coast"])
+    assert "coast" not in m.edges and len(m.edges["open"]) == len(g["edges"]["coast"])

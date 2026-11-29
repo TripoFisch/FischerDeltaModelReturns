@@ -868,8 +868,9 @@ def publish(
     # Places to start a spill at sea (#114): the region's own list, for the map's menu.
     sp = Path(region_dir) / "spills.toml"
     if not hindcast and sp.exists():
-        sites = tomllib.loads(sp.read_text(encoding="utf-8")).get("site", [])
-        (cdir / "spills.json").write_text(json.dumps({"sites": sites}, separators=(",", ":")), encoding="utf-8")
+        spc = tomllib.loads(sp.read_text(encoding="utf-8"))
+        (cdir / "spills.json").write_text(json.dumps({"sites": spc.get("site", []), "beaches": spc.get("beach", []),
+                                                      "near_m": spc.get("near_m", 1000.0)}, separators=(",", ":")), encoding="utf-8")
         index["spills"] = "spills.json"
     # Water no reach carries, as grey dots (fdmr_runner.water_audit, issue #117).
     uw = Path(region_dir) / "uncovered_water.json"

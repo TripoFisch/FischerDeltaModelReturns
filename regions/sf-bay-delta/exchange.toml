@@ -4,6 +4,15 @@
 
 reach = "bay"
 
+# The open sea, for these runs: the edge sets of the Bay mesh past which water
+# has left for the ocean. NOAA's own open boundary, while the mesh has it, and
+# the line 7.5 km inside it where the coastal reach takes over (coast.toml
+# [join], #113): the Bay mesh is published only to that line. These runs are
+# on the Bay alone, so water that crosses the line cannot come back in them,
+# though in the region it carries on in the coast's water and may: the return
+# fraction is a lower bound for that reason too.
+sea = ["open", "coast"]
+
 # The mouth: a line across the Golden Gate under the bridge, from Fort Point
 # to Lime Point, run a little onto the land at both ends so that it crosses
 # all the water (positions from the map, FDMR's), and a point in the Bay

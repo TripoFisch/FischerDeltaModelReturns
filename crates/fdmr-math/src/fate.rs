@@ -171,6 +171,9 @@ pub struct Weathering {
     /// surface current (windage, issue #114), as the low and high ends of a
     /// range each parcel draws its own from (0, 0 for none).
     pub windage: [f32; 2],
+    /// Its windage is a leeway: the wind's and the waves' drift together,
+    /// measured against the water, so no Stokes drift is added (#114).
+    pub leeway: bool,
     /// Its uptake by place: an areal removal rate, m/s, for each kind of
     /// place (`PLACE_TYPES`), lost at that rate over the water's depth there
     /// (the first-order areal model of treatment wetlands, Kadlec and Wallace

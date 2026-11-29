@@ -3,8 +3,15 @@
 # spills.json, fdmr_runner.publish). Each is inside the Bay mesh's water: the
 # model has no sea beyond NOAA's own ocean edge (#113 carries it further).
 #
-# Not here yet: the Potato Patch (Four Fathom Bank), for want of a published
-# position for it; the traffic lanes' outer ends, which lie beyond the mesh.
+# Not here: the traffic lanes' outer ends, which lie beyond the mesh.
+
+# Named beaches, for when a spill's oil first comes ashore near each (#114):
+# the US Board on Geographic Names' beaches on the shores of the Bay mesh, from
+# the Point Reyes peninsula to San Pedro Beach and inside the Golden Gate
+# (ref:usgs_gnis, its positions; read 29 Nov 2026). A parcel that strands within
+# `near_m` of one has reached it. Point Reyes Beach and the Tomales Bay beaches
+# face water outside NOAA's mesh and are left out.
+near_m = 1000.0
 
 [[site]]
 name = "The wreck of the Jacob Luckenbach (sunk 1953; oil removed 2002, some remains)"
@@ -19,6 +26,12 @@ lat = 37.7746
 source = "NOAA's electronic charts (charts.json channel: the fairway's middle)"
 
 [[site]]
+name = "The Potato Patch (Potatopatch Shoal), off Point Bonita"
+lon = -122.5783105
+lat = 37.8218728
+source = "ref:usgs_gnis (feature 253785)"
+
+[[site]]
 name = "Where the traffic lanes meet (the precautionary area's middle)"
 lon = -122.7158
 lat = 37.7382
@@ -29,3 +42,129 @@ name = "The model's ocean edge toward the Farallones (the islands lie about 12 k
 lon = -122.862
 lat = 37.700
 source = "FDMR: 1.5 km inside NOAA's open boundary at the islands' latitude"
+
+[[beach]]
+name = "Drakes Beach"
+gnis = 222587
+lon = -122.9616636
+lat = 38.027427
+
+[[beach]]
+name = "Limantour Beach"
+gnis = 1723225
+lon = -122.8986056
+lat = 38.028259
+
+[[beach]]
+name = "Kelham Beach"
+gnis = 253370
+lon = -122.8161023
+lat = 37.9924251
+
+[[beach]]
+name = "Wildcat Beach"
+gnis = 237770
+lon = -122.7883233
+lat = 37.9632585
+
+[[beach]]
+name = "Agate Beach"
+gnis = 1723232
+lon = -122.710819
+lat = 37.8974262
+
+[[beach]]
+name = "Stinson Beach"
+gnis = 1723235
+lon = -122.6385926
+lat = 37.8943706
+
+[[beach]]
+name = "Red Rock Beach"
+gnis = 1723236
+lon = -122.6327589
+lat = 37.8893707
+
+[[beach]]
+name = "Muir Beach"
+gnis = 229285
+lon = -122.576922
+lat = 37.8596494
+
+[[beach]]
+name = "Rodeo Beach"
+gnis = 1723238
+lon = -122.5369192
+lat = 37.8299281
+
+[[beach]]
+name = "Kirby Beach"
+gnis = 252413
+lon = -122.4899725
+lat = 37.8265949
+
+[[beach]]
+name = "Baker Beach"
+gnis = 254584
+lon = -122.4833053
+lat = 37.7943737
+
+[[beach]]
+name = "China Beach"
+gnis = 252417
+lon = -122.4885832
+lat = 37.7899294
+
+[[beach]]
+name = "Seal Rocks Beach"
+gnis = 1657306
+lon = -122.5083059
+lat = 37.7860407
+
+[[beach]]
+name = "Ocean Beach"
+gnis = 229920
+lon = -122.5108057
+lat = 37.7593749
+
+[[beach]]
+name = "Phillip Burton Memorial Beach"
+gnis = 1723285
+lon = -122.502473
+lat = 37.706877
+
+[[beach]]
+name = "Sharp Park Beach"
+gnis = 1723292
+lon = -122.494697
+lat = 37.6324357
+
+[[beach]]
+name = "Rockaway Beach"
+gnis = 1723288
+lon = -122.4974755
+lat = 37.6099367
+
+[[beach]]
+name = "San Pedro Beach"
+gnis = 1723290
+lon = -122.5027538
+lat = 37.5982705
+
+[[beach]]
+name = "Quarry Beach (Angel Island)"
+gnis = 252353
+lon = -122.4210829
+lat = 37.8590936
+
+[[beach]]
+name = "Kellers Beach"
+gnis = 1701541
+lon = -122.3866383
+lat = 37.9207582
+
+[[beach]]
+name = "Point Molate Beach"
+gnis = 1701596
+lon = -122.414139
+lat = 37.945202

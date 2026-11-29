@@ -45,11 +45,11 @@ Checked: Report read, Table 5, 29 Nov 2026
 
 Used in:
 
-- `substances/substances.toml:230`: suspended matter (Allison and Allison 2005, ref:allison2005, Table 5: the
-- `substances/substances.toml:253`: kd = { value = 50_119.0, source = "ref:allison2005" }  # 10^4.7 L/kg
-- `substances/substances.toml:254`: sources = ["ref:allison2005", "ref:epa2002criteria"]
-- `substances/substances.toml:267`: kd = { value = 199_526.0, source = "ref:allison2005" }  # 10^5.3 L/kg, mercury(II)
-- `substances/substances.toml:268`: sources = ["ref:allison2005", "ref:epa2001mehg"]
+- `substances/substances.toml:268`: suspended matter (Allison and Allison 2005, ref:allison2005, Table 5: the
+- `substances/substances.toml:291`: kd = { value = 50_119.0, source = "ref:allison2005" }  # 10^4.7 L/kg
+- `substances/substances.toml:292`: sources = ["ref:allison2005", "ref:epa2002criteria"]
+- `substances/substances.toml:305`: kd = { value = 199_526.0, source = "ref:allison2005" }  # 10^5.3 L/kg, mercury(II)
+- `substances/substances.toml:306`: sources = ["ref:allison2005", "ref:epa2001mehg"]
 
 ## anderson1982
 
@@ -59,7 +59,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:973`: ref:anderson1982; the well-mixed condition, Thomson 1987,
+- `crates/fdmr-compute/src/mesh/mod.rs:1051`: ref:anderson1982; the well-mixed condition, Thomson 1987,
 - `python/fdmr_plugins/registry.py:225`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## usgs_wdr1983
@@ -175,22 +175,22 @@ Checked: Page images read, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:30`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
-- `crates/fdmr-math/src/fate.rs:393`: (ref:bowie1985, p. 126; `arrhenius`).
-- `crates/fdmr-math/src/fate.rs:412`: Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,
-- `crates/fdmr-math/src/fate.rs:417`: 1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)
+- `crates/fdmr-math/src/fate.rs:396`: (ref:bowie1985, p. 126; `arrhenius`).
+- `crates/fdmr-math/src/fate.rs:415`: Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,
+- `crates/fdmr-math/src/fate.rs:420`: 1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)
 - `python/fdmr_plugins/registry.py:309`: "Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)",
 - `python/fdmr_plugins/registry.py:322`: "(ref:bowie1985, p. 159)",
 - `python/fdmr_plugins/registry.py:328`: "(ref:bowie1985, p. 126)",
 - `python/fdmr_plugins/registry.py:333`: "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
 - `python/fdmr_plugins/registry.py:690`: "sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the "
 - `substances/substances.toml:119`: 1968, in Bowie et al. 1985 p. 145, ref:bowie1985) with theta 1.047 (p. 141).
-- `substances/substances.toml:140`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
-- `substances/substances.toml:146`: k20_per_day = { value = 0.39, source = "ref:bowie1985" }
-- `substances/substances.toml:147`: theta = { value = 1.047, source = "ref:bowie1985" }
-- `substances/substances.toml:155`: k20_per_day = { value = 0.75, source = "ref:bowie1985", note = "the geometric middle of the 0.1-5.7/d range for rivers (Table 3-22): a choice to replace with a local rate" }
-- `substances/substances.toml:156`: theta = { value = 1.085, source = "ref:bowie1985" }
-- `substances/substances.toml:157`: oxygen = { value = 4.57, source = "ref:bowie1985" }
-- `substances/substances.toml:166`: theta = { value = 1.024, source = "ref:bowie1985" }
+- `substances/substances.toml:178`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+- `substances/substances.toml:184`: k20_per_day = { value = 0.39, source = "ref:bowie1985" }
+- `substances/substances.toml:185`: theta = { value = 1.047, source = "ref:bowie1985" }
+- `substances/substances.toml:193`: k20_per_day = { value = 0.75, source = "ref:bowie1985", note = "the geometric middle of the 0.1-5.7/d range for rivers (Table 3-22): a choice to replace with a local rate" }
+- `substances/substances.toml:194`: theta = { value = 1.085, source = "ref:bowie1985" }
+- `substances/substances.toml:195`: oxygen = { value = 4.57, source = "ref:bowie1985" }
+- `substances/substances.toml:204`: theta = { value = 1.024, source = "ref:bowie1985" }
 
 ## brand2015
 
@@ -201,6 +201,20 @@ Checked: USGS Publications Warehouse record, 28 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:630`: "South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)",
+
+## breivik2012
+
+Breivik, Ø., Allen, A. A., Maisondieu, C., Roth, J.-C., and Forest, B. (2012). The leeway of shipping containers at different immersion levels. Ocean Dynamics 62(5), 741-752. https://doi.org/10.1007/s10236-012-0522-z
+
+*Table 3: downwind leeway of full 20-ft containers, 0.92% (Iroise Sea) and 1.25% (Andfjord) of the wind at 10 m; a scaled 40-ft container, 1.79%; an empty 20-ft container weighs 2,229 kg. Read in its preprint, arXiv:1201.0603.*
+
+Checked: Preprint read 29 Nov 2026
+
+Used in:
+
+- `substances/substances.toml:163`: amount = { unit = "kg", default = 22290.0 }  # ten empty 20-ft containers at 2,229 kg (ref:breivik2012)
+- `substances/substances.toml:168`: leeway = { range = [0.009, 0.018], source = "ref:breivik2012" }
+- `substances/substances.toml:169`: sources = ["ref:breivik2012"]
 
 ## brown1987qual2e
 
@@ -296,9 +310,9 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:217`: "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
 - `regions/sf-bay-delta/assumptions.html:113`: <tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td><b>None is assigned yet</b>, so no oil strands in this region: what meets the sh
-- `regions/sf-bay-delta/banks.toml:10`: them (ref:cdfw_ds3115). Each class maps to a bank type directly
-- `regions/sf-bay-delta/banks.toml:25`: CDFW's statewide layer (ref:cdfw_ds3115, CC BY 4.0), fetched off-cycle by
-- `regions/sf-bay-delta/banks.toml:34`: ref = "ref:cdfw_ds3115"
+- `regions/sf-bay-delta/banks.toml:11`: them (ref:cdfw_ds3115). Each class maps to a bank type directly
+- `regions/sf-bay-delta/banks.toml:26`: CDFW's statewide layer (ref:cdfw_ds3115, CC BY 4.0), fetched off-cycle by
+- `regions/sf-bay-delta/banks.toml:35`: ref = "ref:cdfw_ds3115"
 
 ## dwr1974b200v2
 
@@ -820,8 +834,8 @@ Used in:
 - `crates/fdmr-compute/src/network/sediment.rs:18`: (Chapra 1997, ref:chapra1997); that share's parcels settle and are
 - `crates/fdmr-math/src/fate.rs:22`: Chapra 1997, ref:chapra1997);
 - `crates/fdmr-math/src/fate.rs:26`: Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and
-- `crates/fdmr-math/src/fate.rs:373`: 1997, ref:chapra1997).
-- `crates/fdmr-math/src/fate.rs:384`: its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
+- `crates/fdmr-math/src/fate.rs:376`: 1997, ref:chapra1997).
+- `crates/fdmr-math/src/fate.rs:387`: its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
 - `python/fdmr_plugins/registry.py:75`: "Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); "
 - `python/fdmr_plugins/registry.py:169`: "Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run "
 - `python/fdmr_plugins/registry.py:265`: "Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)", "fdmr_plugins.canal carried")],
@@ -832,7 +846,7 @@ Used in:
 - `python/fdmr_plugins/river_routing/heat.py:38`: ALBEDO = 0.06  # share of sunlight the water reflects, about 6 % (Chapra 1997, Lecture 30, ref:chapra1997)
 - `python/fdmr_plugins/river_routing/heat.py:39`: EMISSIVITY = 0.97  # water's long-wave emissivity (Chapra 1997, Lecture 30, ref:chapra1997)
 - `substances/substances.toml:118`: ref:chapra1997), broken down at k1 = 0.39/d for raw wastewater (Fair et al.
-- `substances/substances.toml:140`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+- `substances/substances.toml:178`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
 
 ## chapra2008qual2k
 
@@ -845,15 +859,15 @@ Checked: The manual's title page read, 26 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:28`: QUAL2K gives them (ref:chapra2008qual2k);
-- `crates/fdmr-math/src/fate.rs:392`: ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
-- `crates/fdmr-math/src/fate.rs:403`: (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
+- `crates/fdmr-math/src/fate.rs:395`: ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
+- `crates/fdmr-math/src/fate.rs:406`: (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
 - `python/fdmr_plugins/registry.py:75`: "Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); "
 - `python/fdmr_plugins/registry.py:327`: "O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 "
 - `python/fdmr_plugins/registry.py:360`: "APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)",
 - `python/fdmr_plugins/river_routing/heat.py:10`: 2008, ref:chapra2008qual2k, QUAL2K documentation, after TVA 1972, ref:tva1972);
 - `python/fdmr_plugins/river_routing/heat.py:42`: CLOUD_LONGWAVE = 0.17  # sky long-wave times (1 + 0.17 C^2) for cloud C (QUAL2K, ref:chapra2008qual2k, after TVA 1972, ref:tva1972)
 - `substances/substances.toml:122`: (QUAL2K eq. 156, ref:chapra2008qual2k), theta 1.024 (Bowie et al. p. 126).
-- `substances/substances.toml:140`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+- `substances/substances.toml:178`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
 
 ## chen2003fvcom
 
@@ -873,7 +887,7 @@ Checked: The reprint's publisher page, 26 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:460`: ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
+- `crates/fdmr-math/src/fate.rs:463`: ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
 - `python/fdmr_plugins/registry.py:64`: "Chow 1959, Open-Channel Hydraulics, chapters 5-6 (ref:chow1959); each region's width, slope and roughness "
 - `python/fdmr_plugins/registry.py:178`: "(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); "
 - `python/fdmr_plugins/registry.py:201`: "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
@@ -965,6 +979,20 @@ Used in:
 
 - `crates/fdmr-math/src/saint_venant/banded.rs:4`: ref:cuthill1969). Row interchanges widen the upper band by the lower
 
+## dagestad2018
+
+Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B. (2018). OpenDrift v1.0: a generic framework for trajectory modelling. Geoscientific Model Development 11(4), 1405-1420. https://doi.org/10.5194/gmd-11-1405-2018
+
+*OceanDrift, run as a separate program (GPL version 2 only) for the #114 cross-check: wind drift factor times the wind at 10 m, surface Stokes drift and the current added, Runge-Kutta or Euler steps. Version 1.14.12 used.*
+
+Checked: Code read (v1.14.12) and citation confirmed by DOI, 29 Nov 2026
+
+Used in:
+
+- `tools/validation/spill_crosscheck/README.md:3`: A cross-check of how the engine moves what floats: windage and the waves' Stokes drift on top of the surface current. It is run against OpenDrift's OceanDrift (Dagestad et al. 2018, ref:dagestad2018),
+- `tools/validation/spill_crosscheck/run.py:8`: ref:dagestad2018), run as a separate program (theirs.py, in OPENDRIFT_PYTHON's
+- `tools/validation/spill_crosscheck/theirs.py:6`: ref:dagestad2018) is GPL version 2 only, which cannot be combined with our
+
 ## dartnell2014
 
 Dartnell, P., Cochrane, G. R., and Finlayson, D. P. (2014). Bathymetry, acoustic backscatter, and seafloor character of Farallon Escarpment and Rittenburg Bank, northern California. U.S. Geological Survey Open-File Report 2014-1234. https://pubs.usgs.gov/of/2014/1234/
@@ -988,7 +1016,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026 (chapter IV, cubic spline inter
 Used in:
 
 - `python/fdmr_plugins/registry.py:246`: "Cubic spline interpolation (de Boor 1978, ref:deboor1978); checked against the model's own hourly level "
-- `python/fdmr_plugins/roms/fields.py:18`: ref:deboor1978, ch. IV), which follows a 12.4-hour tide sampled every 3
+- `python/fdmr_plugins/roms/fields.py:21`: ref:deboor1978, ch. IV), which follows a 12.4-hour tide sampled every 3
 
 ## delong1997fourpt
 
@@ -1068,7 +1096,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/fvcom/mesh.py:461`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
+- `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `ui/src/compute/worker.ts:76`: Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal
 
 ## etkin2007
@@ -1097,6 +1125,10 @@ Used in:
 - `substances/substances.toml:106`: "mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
 - `substances/substances.toml:107`: "sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
 - `substances/substances.toml:108`: "gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
+- `substances/substances.toml:148`: "marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
+- `substances/substances.toml:149`: "mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
+- `substances/substances.toml:150`: "sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
+- `substances/substances.toml:151`: "gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
 
 ## fingas2013
 
@@ -1118,6 +1150,7 @@ Used in:
 - `substances/substances.toml:84`: sources = ["ref:adios_ec00567", "ref:fingas2013"]
 - `substances/substances.toml:101`: evaporation = { law = "logarithmic", a = 13.2, b = 0.21, most = 1.0, source = "ref:fingas2013" }  # Table 2, p. 112
 - `substances/substances.toml:102`: sources = ["ref:adios_ad02153", "ref:fingas2013"]
+- `substances/substances.toml:145`: sources = ["ref:adios_ec01955", "ref:fingas2013"]
 
 ## fischer1966
 
@@ -1161,10 +1194,10 @@ Used in:
 - `crates/fdmr-compute/src/network/banks.rs:56`: lateral mixing 0.6 d u* (Fischer et al. 1979, ref:fischer1979), u* by
 - `crates/fdmr-math/src/dispersion.rs:4`: Coastal Waters* (Academic Press, 1979; ref:fischer1979), chapter 5; Fischer,
 - `crates/fdmr-math/src/fate.rs:32`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
-- `crates/fdmr-math/src/fate.rs:442`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
-- `crates/fdmr-math/src/fate.rs:452`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
-- `python/fdmr_plugins/fvcom/mesh.py:461`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
-- `python/fdmr_plugins/fvcom/mesh.py:462`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
+- `crates/fdmr-math/src/fate.rs:445`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
+- `crates/fdmr-math/src/fate.rs:455`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
+- `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
+- `python/fdmr_plugins/fvcom/mesh.py:463`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/registry.py:90`: "Fischer, List, Koh, Imberger and Brooks 1979, Mixing in Inland and Coastal Waters, ch. 5 (ref:fischer1979)",
 - `python/fdmr_plugins/registry.py:177`: "Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law "
 - `python/fdmr_plugins/registry.py:224`: "ref:fischer1979); backward tracking with the advection reversed and the random walk's drift kept (Anderson 1982, "
@@ -1180,7 +1213,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:975`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
+- `crates/fdmr-compute/src/mesh/mod.rs:1053`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
 - `python/fdmr_plugins/registry.py:225`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## frantzich2026ncro
@@ -1446,8 +1479,8 @@ Checked: Paper read, p. 3, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:355`: "The escape speed of most booms, 0.35 m/s (ITOPF 2011, ref:itopf2011booms); the US Coast Guard's "
-- `substances/substances.toml:171`: whatever their skirt (ref:itopf2011booms, p. 3); skimmers recover 20% of
-- `substances/substances.toml:179`: boom_m_s = { value = 0.35, source = "ref:itopf2011booms" }
+- `substances/substances.toml:209`: whatever their skirt (ref:itopf2011booms, p. 3); skimmers recover 20% of
+- `substances/substances.toml:217`: boom_m_s = { value = 0.35, source = "ref:itopf2011booms" }
 
 ## gcn250
 
@@ -1540,9 +1573,9 @@ Checked: Full text read (open access), pp. 5 and 17, 29 Nov 2026
 
 Used in:
 
-- `substances/substances.toml:218`: sources = ["ref:kadlec2016", "ref:kadlec2009"]
-- `substances/substances.toml:225`: k20_m_yr = { value = 10.0, source = "ref:kadlec2016" }  # median of 282 wetlands, from Kadlec and Wallace 2009
-- `substances/substances.toml:226`: theta = { value = 1.012, source = "ref:kadlec2016" }    # "minimal": the median of six large systems
+- `substances/substances.toml:256`: sources = ["ref:kadlec2016", "ref:kadlec2009"]
+- `substances/substances.toml:263`: k20_m_yr = { value = 10.0, source = "ref:kadlec2016" }  # median of 282 wetlands, from Kadlec and Wallace 2009
+- `substances/substances.toml:264`: theta = { value = 1.012, source = "ref:kadlec2016" }    # "minimal": the median of six large systems
 
 ## kadlec2009
 
@@ -1554,15 +1587,15 @@ Checked: Chapters 1-9 read (a copy kept by SSWM), 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:177`: 2009, ref:kadlec2009). 0 where it is not taken up.
+- `crates/fdmr-math/src/fate.rs:180`: 2009, ref:kadlec2009). 0 where it is not taken up.
 - `python/fdmr_plugins/registry.py:186`: "(ref:kadlec2009); each substance's rate and theta in substances/substances.toml",
 - `regions/sf-bay-delta/assumptions.html:116`: <tr><td>6.4</td><td>Delta</td><td>Uptake by place</td><td>Each pool is a kind of place (<code>places.toml</code>): Liberty Island, Tule Red, Yolo Flyway Farms and Decker Island tidal wetlands; Franks 
 - `substances/places.toml:4`: of treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009). A kind
-- `substances/substances.toml:186`: treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009), applied here
-- `substances/substances.toml:201`: sources = ["ref:kadlec2009"]
-- `substances/substances.toml:208`: k20_m_yr = { value = 30.6, source = "ref:kadlec2009" }  # Table 9.40, median of the wetlands' k20 for oxidised nitrogen
-- `substances/substances.toml:209`: theta = { value = 1.102, source = "ref:kadlec2009" }
-- `substances/substances.toml:218`: sources = ["ref:kadlec2016", "ref:kadlec2009"]
+- `substances/substances.toml:224`: treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009), applied here
+- `substances/substances.toml:239`: sources = ["ref:kadlec2009"]
+- `substances/substances.toml:246`: k20_m_yr = { value = 30.6, source = "ref:kadlec2009" }  # Table 9.40, median of the wetlands' k20 for oxidised nitrogen
+- `substances/substances.toml:247`: theta = { value = 1.102, source = "ref:kadlec2009" }
+- `substances/substances.toml:256`: sources = ["ref:kadlec2016", "ref:kadlec2009"]
 
 ## karney2011
 
@@ -1613,6 +1646,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:217`: "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
 - `python/fdmr_runner/waves.py:11`: (Kenyon 1969, ref:kenyon1969: u_s = (2/g) integral of w^3 S(w) dw, the
 - `regions/sf-bay-delta/bay.toml:172`: (fdmr_runner.waves; Kenyon 1969, ref:kenyon1969) on the sea's side of the
+- `regions/sf-bay-delta/coast.toml:83`: 1969, ref:kenyon1969), the same at every node: measured at the San
 
 ## khanna2025delta
 
@@ -1652,9 +1686,9 @@ Checked: PDF read 29 Nov 2026 (forcing and data assimilation)
 Used in:
 
 - `python/fdmr_plugins/registry.py:240`: "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
-- `python/fdmr_runner/coast.py:499`: (ref:kurapov2022), so this is a check of how closely it holds to it, not
+- `python/fdmr_runner/coast.py:508`: (ref:kurapov2022), so this is a check of how closely it holds to it, not
 - `regions/sf-bay-delta/coast.toml:3`: ref:kurapov2022), a ROMS model that assimilates satellite sea temperature,
-- `regions/sf-bay-delta/coast.toml:140`: currents (ref:kurapov2022), so this is not independent of the model. A
+- `regions/sf-bay-delta/coast.toml:158`: currents (ref:kurapov2022), so this is not independent of the model. A
 - `regions/sf-bay-delta/offshore_sources.toml:34`: 2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):
 
 ## kurobe2022
@@ -1708,7 +1742,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:209`: "the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), "
 - `python/fdmr_plugins/registry.py:258`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
 - `regions/sf-bay-delta/bay.toml:34`: off northern California (ref:largier1993); every refit scores it, and the
-- `regions/sf-bay-delta/coast.toml:102`: Memory 12 hours as the bay's (ref:largier1993); every run scores it on the
+- `regions/sf-bay-delta/coast.toml:120`: Memory 12 hours as the bay's (ref:largier1993); every run scores it on the
 
 ## leggett1972
 
@@ -1755,9 +1789,9 @@ Checked: Record read, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:338`: "Each pesticide's Koc from the Pesticide Properties DataBase (ref:ppdb_bifenthrin, "
-- `substances/substances.toml:292`: koc = { value = 236_610.0, source = "ref:ppdb_bifenthrin" }
-- `substances/substances.toml:293`: sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
-- `substances/substances.toml:296`: half_life_days = { value = 161.0, source = "ref:ppdb_bifenthrin" }
+- `substances/substances.toml:330`: koc = { value = 236_610.0, source = "ref:ppdb_bifenthrin" }
+- `substances/substances.toml:331`: sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
+- `substances/substances.toml:334`: half_life_days = { value = 161.0, source = "ref:ppdb_bifenthrin" }
 
 ## ppdb_chlorpyrifos
 
@@ -1770,9 +1804,9 @@ Checked: Record read, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:339`: "ref:ppdb_chlorpyrifos); foc the region's (its places.toml)",
-- `substances/substances.toml:309`: koc = { value = 5_509.0, source = "ref:ppdb_chlorpyrifos" }
-- `substances/substances.toml:310`: sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
-- `substances/substances.toml:313`: half_life_days = { value = 36.5, source = "ref:ppdb_chlorpyrifos" }
+- `substances/substances.toml:347`: koc = { value = 5_509.0, source = "ref:ppdb_chlorpyrifos" }
+- `substances/substances.toml:348`: sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
+- `substances/substances.toml:351`: half_life_days = { value = 36.5, source = "ref:ppdb_chlorpyrifos" }
 
 ## liu2012dsm2
 
@@ -1793,10 +1827,10 @@ Checked: Citation as Bowie et al. 1985 list it, 29 Nov 2026; the paper itself no
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:30`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
-- `crates/fdmr-math/src/fate.rs:416`: Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
+- `crates/fdmr-math/src/fate.rs:419`: Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
 - `python/fdmr_plugins/registry.py:333`: "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
 - `substances/substances.toml:123`: Bacteria die off by Mancini's law in the dark (ref:mancini1978): sunlight
-- `substances/substances.toml:140`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+- `substances/substances.toml:178`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
 
 ## manning2015egu
 
@@ -1940,7 +1974,7 @@ Checked: Cited as Rossman and Huber 2016 Table 2-8 cite it, 29 Nov 2026; the boo
 Used in:
 
 - `substances/substances.toml:112`: ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,
-- `substances/substances.toml:140`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+- `substances/substances.toml:178`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
 
 ## mierzwa2005jones
 
@@ -2495,7 +2529,7 @@ Checked: PDF read 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/spills.toml:13`: source = "ref:noaa2013luckenbach"
+- `regions/sf-bay-delta/spills.toml:20`: source = "ref:noaa2013luckenbach"
 
 ## noaa_esi_centralcal
 
@@ -2540,6 +2574,20 @@ Used in:
 - `substances/substances.toml:78`: density = { value = 831.0, unit = "kg/m3", source = "ref:adios_ec00567" }  # 0.831 g/mL at 15 C
 - `substances/substances.toml:83`: evaporation = { law = "square-root", a = 0.02, b = 0.013, most = 1.0, source = "ref:adios_ec00567" }
 - `substances/substances.toml:84`: sources = ["ref:adios_ec00567", "ref:fingas2013"]
+
+## adios_ec01955
+
+NOAA Office of Response and Restoration; Environment and Climate Change Canada (2021). ADIOS Oil Database record EC01955: IFO 180. NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database. https://adios.orr.noaa.gov/oils/EC01955
+
+*Density 0.9664 g/mL at 15 C; evaporation (-0.15 + 0.013 T) sqrt t (ESTS 12.16); water uptake entrained (42-50%), not a stable emulsion.*
+
+Checked: Record read through the database's API, 29 Nov 2026
+
+Used in:
+
+- `substances/substances.toml:139`: density = { value = 966.4, unit = "kg/m3", source = "ref:adios_ec01955" }  # 0.9664 g/mL at 15 C
+- `substances/substances.toml:144`: evaporation = { law = "square-root", a = -0.15, b = 0.013, most = 1.0, source = "ref:adios_ec01955" }
+- `substances/substances.toml:145`: sources = ["ref:adios_ec01955", "ref:fingas2013"]
 
 ## adios_ad02153
 
@@ -2605,7 +2653,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/fvcom/mesh.py:460`: OKUBO = 0.0103  # Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, ref:okubo1971)
+- `python/fdmr_plugins/fvcom/mesh.py:461`: OKUBO = 0.0103  # Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, ref:okubo1971)
 - `ui/src/compute/worker.ts:72`: K = 0.0103 L^1.15 (cgs), median 0.34 m²/s (Okubo 1971, Deep-Sea Research 18: 789-802; ref:okubo1971);
 
 ## openet
@@ -2900,10 +2948,10 @@ Checked: Manual read, Table 2-8, 29 Nov 2026
 Used in:
 
 - `substances/substances.toml:112`: ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,
-- `substances/substances.toml:140`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
-- `substances/substances.toml:145`: bod5_mg_l = { value = 190.0, source = "ref:rossman2016" }
-- `substances/substances.toml:153`: mg_l = { value = 25.0, source = "ref:rossman2016" }
-- `substances/substances.toml:162`: per_100ml = { value = 1.0e5, source = "ref:rossman2016", note = "the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6" }
+- `substances/substances.toml:178`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+- `substances/substances.toml:183`: bod5_mg_l = { value = 190.0, source = "ref:rossman2016" }
+- `substances/substances.toml:191`: mg_l = { value = 25.0, source = "ref:rossman2016" }
+- `substances/substances.toml:200`: per_100ml = { value = 1.0e5, source = "ref:rossman2016", note = "the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6" }
 
 ## schaffter1997
 
@@ -3190,7 +3238,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:974`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
+- `crates/fdmr-compute/src/mesh/mod.rs:1052`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
 - `python/fdmr_plugins/registry.py:225`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## tom2023csdp
@@ -3378,6 +3426,17 @@ Used in:
 - `tools/validation/storm_inflow/rank.py:15`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
 - `tools/validation/virtual_gauges/holdout.py:13`: the storm water measured: the gauge's daily mean (ref:usgs_waterdata) above
 
+## usgs_gnis
+
+U.S. Geological Survey and U.S. Board on Geographic Names (2026). Geographic Names Information System (GNIS): domestic names, California. https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_CA_Text.zip
+
+Checked: Read 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/spills.toml:11`: (ref:usgs_gnis, its positions; read 29 Nov 2026). A parcel that strands within
+- `regions/sf-bay-delta/spills.toml:32`: source = "ref:usgs_gnis (feature 253785)"
+
 ## usgs_coned_sfbay
 
 U.S. Geological Survey, Earth Resources Observation and Science Center (2013). Topobathymetric Elevation Model of San Francisco Bay Area, California (CoNED). U.S. Geological Survey Coastal National Elevation Database. https://www.usgs.gov/land-resources/eros/coned/science/topobathymetric-elevation-model-san-francisco-bay-area-california
@@ -3413,7 +3472,7 @@ Checked: 48 hours over the Gulf of the Farallones read 29 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/bay.toml:488`: ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
-- `regions/sf-bay-delta/coast.toml:137`: The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the
+- `regions/sf-bay-delta/coast.toml:155`: The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the
 - `regions/sf-bay-delta/offshore_sources.toml:62`: ref:hfradar_w2): hourly total vectors, each product a rolling window of about
 
 ## unesco1981
@@ -3437,12 +3496,12 @@ Checked: Appendix C and 154.1045 read on eCFR, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:340`: for its effective daily recovery capacity, ref:cfr33part154).
+- `crates/fdmr-math/src/fate.rs:343`: for its effective daily recovery capacity, ref:cfr33part154).
 - `python/fdmr_plugins/registry.py:356`: "effective daily recovery capacity (ref:cfr33part154)",
 - `regions/sf-bay-delta/places.toml:14`: skim_delay_h = { value = 6.0, source = "ref:cfr33part154" }
-- `substances/substances.toml:173`: (ref:cfr33part154, Appendix C 6.2.1). The default wait before they work is
-- `substances/substances.toml:180`: efficiency = { value = 0.20, source = "ref:cfr33part154" }
-- `substances/substances.toml:181`: skim_delay_h = { value = 12.0, source = "ref:cfr33part154" }
+- `substances/substances.toml:211`: (ref:cfr33part154, Appendix C 6.2.1). The default wait before they work is
+- `substances/substances.toml:218`: efficiency = { value = 0.20, source = "ref:cfr33part154" }
+- `substances/substances.toml:219`: skim_delay_h = { value = 12.0, source = "ref:cfr33part154" }
 
 ## epa2001mehg
 
@@ -3455,10 +3514,10 @@ Checked: Report read, Table A-9 and p. xvi, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:347`: "(ref:epa2001mehg), the share methylated and any stricter objective the region's; "
-- `substances/substances.toml:238`: methylmercury of its water (EPA's draft national factor, ref:epa2001mehg,
-- `substances/substances.toml:268`: sources = ["ref:allison2005", "ref:epa2001mehg"]
-- `substances/substances.toml:271`: factor_l_kg = { value = 2.7e6, source = "ref:epa2001mehg" }
-- `substances/substances.toml:272`: criterion_mg_kg = { value = 0.3, source = "ref:epa2001mehg" }
+- `substances/substances.toml:276`: methylmercury of its water (EPA's draft national factor, ref:epa2001mehg,
+- `substances/substances.toml:306`: sources = ["ref:allison2005", "ref:epa2001mehg"]
+- `substances/substances.toml:309`: factor_l_kg = { value = 2.7e6, source = "ref:epa2001mehg" }
+- `substances/substances.toml:310`: criterion_mg_kg = { value = 0.3, source = "ref:epa2001mehg" }
 
 ## epa2002criteria
 
@@ -3471,9 +3530,9 @@ Checked: Report read (scanned copy, values checked against its text), 29 Nov 202
 Used in:
 
 - `python/fdmr_plugins/registry.py:348`: "copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish "
-- `substances/substances.toml:244`: EPA's chronic criterion (ref:epa2002criteria), which is for hardness 100 mg/L.
-- `substances/substances.toml:254`: sources = ["ref:allison2005", "ref:epa2002criteria"]
-- `substances/substances.toml:257`: criterion_ug_l = { value = 9.0, source = "ref:epa2002criteria" }
+- `substances/substances.toml:282`: EPA's chronic criterion (ref:epa2002criteria), which is for hardness 100 mg/L.
+- `substances/substances.toml:292`: sources = ["ref:allison2005", "ref:epa2002criteria"]
+- `substances/substances.toml:295`: criterion_ug_l = { value = 9.0, source = "ref:epa2002criteria" }
 
 ## epa_opp_benchmarks
 
@@ -3486,11 +3545,11 @@ Checked: Page read, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:349`: "benchmarks (ref:epa_opp_benchmarks)",
-- `substances/substances.toml:283`: chronic benchmark for freshwater fish (ref:epa_opp_benchmarks).
-- `substances/substances.toml:293`: sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
-- `substances/substances.toml:299`: criterion_ug_l = { value = 0.004, source = "ref:epa_opp_benchmarks" }
-- `substances/substances.toml:310`: sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
-- `substances/substances.toml:316`: criterion_ug_l = { value = 0.57, source = "ref:epa_opp_benchmarks" }
+- `substances/substances.toml:321`: chronic benchmark for freshwater fish (ref:epa_opp_benchmarks).
+- `substances/substances.toml:331`: sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
+- `substances/substances.toml:337`: criterion_ug_l = { value = 0.004, source = "ref:epa_opp_benchmarks" }
+- `substances/substances.toml:348`: sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
+- `substances/substances.toml:354`: criterion_ug_l = { value = 0.57, source = "ref:epa_opp_benchmarks" }
 
 ## usgs_freeport_poc
 
@@ -3742,12 +3801,14 @@ Checked: PDF read 29 Nov 2026 (cite-as page, section 12)
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:457`: Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012).
+- `crates/fdmr-compute/src/mesh/mod.rs:476`: Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012).
 - `python/fdmr_plugins/registry.py:216`: "Windage 1-4% as NOAA's GNOME (Zelenke et al. 2012, ref:zelenke2012); Stokes drift of a narrow-banded sea "
 - `substances/substances.toml:49`: (Zelenke et al. 2012, ref:zelenke2012, section 12). The same range for each
 - `substances/substances.toml:60`: windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
 - `substances/substances.toml:80`: windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
 - `substances/substances.toml:100`: windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
+- `substances/substances.toml:141`: windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
+- `tools/validation/spill_crosscheck/README.md:40`: Windage drawn over a range.** Our engine draws each parcel's windage between 1% and 4% (GNOME's default, ref:zelenke2012). Here both use one fixed value, so the end points can be compared.
 
 ## zhangshu2010
 

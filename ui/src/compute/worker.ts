@@ -206,7 +206,14 @@ interface Mesh {
   wavesFile: string | null;
   waves: Waves | null;
   shores: { edges: Uint32Array; types: Uint8Array } | null;
+  /** The mouth (#114): its name and its triangles inside it. */
+  mouth: { name: string; inside: Uint8Array } | null;
 }
+/** Named beaches, at their nearest node's place in each mesh's coordinates (#114). */
+let beaches: { name: string; x: number; y: number; d: number }[] = [];
+/** The beaches spills.json names (#114), once fetched. */
+let beachSites: { name: string; lon: number; lat: number }[] | null = null;
+let beachNear = 1000;
 const meshes: Mesh[] = [];
 /** The currents the flow particles move in (1 the depth mean, 2 the surface, 3 near the bed, #111). */
 let particleView = 1;
@@ -502,6 +509,7 @@ function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["
   if (def.evaporation) s.evaporates(def.evaporation.law === "logarithmic", def.evaporation.a, def.evaporation.b, T, def.evaporation.most);
   if (def.floats) s.floats();
   if (def.floats && def.windage) s.windage(def.windage[0], def.windage[1]);
+  if (def.leeway) s.leeway();
   // Uptake by place: each kind's areal rate at the water's temperature, m/s.
   for (const [id, a] of Object.entries(def.areal ?? {})) {
     const k = placeKind(id);
@@ -761,9 +769,26 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
     wavesFile: index?.reaches.find((r) => r.id === id)?.waves ?? null,
     waves: null,
     shores: g.shores && library ? shoreTypes(g.shores) : null,
+    mouth: g.mouth ? { name: g.mouth.name, inside: Uint8Array.from(g.mouth.inside, (c) => (c === "1" ? 1 : 0)) } : null,
   };
   await need(shown(), [m.days]);
   meshes.push(m);
+  // The region's named beaches, for first arrivals (spills.json, #114): each at
+  // its nearest node of the meshes loaded so far. Meshes joined along a line
+  // share one plane (a coast takes its bay's, #113), so where they strand compares.
+  if (index?.spills && beachSites === null) {
+    const sp = await fetch(`${cycle}/${index.spills}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    beachSites = sp?.beaches ?? [];
+    beachNear = sp?.near_m ?? beachNear;
+  }
+  beaches = (beachSites ?? []).map((b, j) => {
+    let k = -1, best = beaches[j]?.d ?? Infinity;
+    for (let i = 0; i < g.lon.length; i++) {
+      const d = (g.lon[i] - b.lon) ** 2 * Math.cos((b.lat * Math.PI) / 180) ** 2 + (g.lat[i] - b.lat) ** 2;
+      if (d < best) { best = d; k = i; }
+    }
+    return k < 0 ? beaches[j] : { name: b.name, x: g.x[k], y: g.y[k], d: best };
+  });
   if (QUALITY_LAYERS.has(layer)) await loadQuality();
   if (depth !== null) await loadLayers();
   if (particleView !== 1) await loadViews();
@@ -1012,6 +1037,7 @@ function build(t: number): void {
     for (const b of m.wind?.all() ?? []) me.load_wind(b);
     setWaves(m, me);
     if (m.shores) me.set_shores(m.shores.edges, m.shores.types);
+    if (m.mouth) me.set_inside(m.mouth.inside);
     if (netFlow) me.set_net_flow(true);
     m.engine = me;
   }
@@ -1248,9 +1274,35 @@ function massBalance(r: Region): MassBalance {
     buried: b.buried,
     recovered: b.recovered,
     ashore: Array.from(r.ashore()),
+    mouth: meshes.find((m) => m.mouth)?.mouth?.name ?? null,
+    inside: b.inside,
+    entered: b.entered,
+    arrivals: arrivals(r),
   };
   b.free();
   return out;
+}
+
+/** Where the first oil reached each named beach (#114): from each parcel's first stranding, the
+ * earliest within reach of the beach, and the mass that stranded within reach of it. */
+function arrivals(r: Region): { beach: string; t: number; kg: number }[] {
+  if (!beaches.length) return [];
+  const s = r.strandings();
+  const out = new Map<string, { t: number; kg: number }>();
+  let i = 0;
+  while (i < s.length) {
+    const n = s[i++];
+    for (let k = 0; k < n; k++, i += 4) {
+      const [x, y, t, kg] = [s[i], s[i + 1], s[i + 2], s[i + 3]];
+      for (const b of beaches) {
+        if (Math.hypot(b.x - x, b.y - y) <= beachNear) {
+          const o = out.get(b.name) ?? { t: Infinity, kg: 0 };
+          out.set(b.name, { t: Math.min(o.t, t), kg: o.kg + kg });
+        }
+      }
+    }
+  }
+  return [...out.entries()].map(([beach, v]) => ({ beach, ...v })).sort((a, b) => a.t - b.t);
 }
 
 function frame(seq?: number): void {
@@ -1376,6 +1428,33 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         for (const net of nets) net.engine?.set_net_flow(netFlow);
         for (const m of meshes) m.engine?.set_net_flow(netFlow);
         break;
+      case "phases": {
+        // The mesh release run again from each quarter of the M2 tide (12.42 h) after its start (#114).
+        const m = meshes.find((x) => x.releases.length);
+        if (!m) break;
+        const saved = m.releases.map((x) => ({ ...x }));
+        const t0 = Math.min(...saved.map((x) => x.start));
+        const now = engine ? engine.time() : t0;
+        const rows = [];
+        for (let k = 0; k < 4; k++) {
+          const dt = (k * 12.4206 * 3600) / 4;
+          m.releases = saved.map((x) => ({ ...x, start: x.start + dt }));
+          // The days this run needs, fetched first (#133); build at its end keeps them all.
+          const end = t0 + dt + r.hours * 3600;
+          await Promise.all(stores.map((s) => s.want(t0 + dt - BEHIND_S, end)));
+          build(end);
+          run(end);
+          const b = massBalance(region!);
+          rows.push({ start: t0 + dt, afloat: b.afloat, toAir: b.toAir, ashore: b.ashore.reduce((a, v) => a + v, 0),
+            inside: b.inside, entered: b.entered, toOcean: b.toOcean, first: b.arrivals[0] ? { beach: b.arrivals[0].beach, t: b.arrivals[0].t } : null });
+        }
+        m.releases = saved;
+        await need(now);
+        build(now);
+        run(now);
+        post({ type: "phases", hours: r.hours, rows });
+        break;
+      }
       case "view":
         particleView = r.view;
         if (particleView !== 1) await loadViews();

@@ -693,6 +693,13 @@ impl MeshEngine {
         self.core.borrow_mut().set_shores(&e);
     }
 
+    /// Which triangles lie inside the mouth (#114), one flag (non-zero) per triangle.
+    pub fn set_inside(&mut self, flags: &[u8]) {
+        self.core
+            .borrow_mut()
+            .set_inside(flags.iter().map(|&f| f != 0).collect());
+    }
+
     /// The view the flow particles move in: 0 or 1 the depth mean, 2 the
     /// surface view, 3 the near-bed view.
     pub fn set_particle_view(&mut self, view: u8) {
@@ -968,6 +975,8 @@ impl Region {
             uptake: b.uptake,
             buried: b.buried,
             recovered: b.recovered,
+            inside: b.inside,
+            entered: b.entered,
         }
     }
 
@@ -975,6 +984,14 @@ impl Region {
     /// wherever it is afloat (0 for none).
     pub fn set_skimming(&mut self, start: f64, capacity: f64) {
         self.core.set_skimming(start, capacity);
+    }
+
+    /// Each mesh's strandings, where and when each parcel first stranded
+    /// (lon-free mesh coordinates, m): x, y, t, kg in fours, mesh by mesh in
+    /// the order they were added, each preceded by its count (#114).
+    #[must_use]
+    pub fn strandings(&self) -> Vec<f64> {
+        self.core.strandings()
     }
 
     /// Stranded on the banks, kg, by bank type (`NetworkEngine::set_banks`).
@@ -1065,6 +1082,12 @@ pub struct RegionBalance {
     /// Skimmed off the surface.
     #[wasm_bindgen(readonly)]
     pub recovered: f64,
+    /// In the water inside a mesh's mouth now (#114: in the Bay).
+    #[wasm_bindgen(readonly)]
+    pub inside: f64,
+    /// That has come inside a mesh's mouth since it was released.
+    #[wasm_bindgen(readonly)]
+    pub entered: f64,
 }
 
 /// What a release is (#32): what happens to it besides being carried
@@ -1133,6 +1156,11 @@ impl Substance {
     pub fn windage(&mut self, low: f64, high: f64) {
         let (lo, hi) = (low.clamp(0.0, 0.2), high.clamp(0.0, 0.2));
         self.w.windage = [lo.min(hi) as f32, lo.max(hi) as f32];
+    }
+
+    /// Its windage is a leeway (#114): no Stokes drift is added to it.
+    pub fn leeway(&mut self) {
+        self.w.leeway = true;
     }
 
     /// In a place of kind `kind` (`NetworkEngine::set_places`), it is taken

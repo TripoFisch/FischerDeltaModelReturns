@@ -131,6 +131,44 @@ sources = ["ref:adios_ad02153", "ref:fingas2013"]
 # medium-strength range.
 
 [[substance]]
+id = "ifo-180"
+name = "Ship's bunker fuel (IFO 180)"
+kind = "oil"
+note = "An intermediate fuel oil, the heavy fuel a ship carries in its tanks: little of it evaporates, and it stays afloat or strands for days."
+amount = { unit = "m3", default = 50.0 }
+density = { value = 966.4, unit = "kg/m3", source = "ref:adios_ec01955" }  # 0.9664 g/mL at 15 C
+floats = true
+windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
+# (-0.15 + 0.013 T) sqrt t: the record's ESTS evaporation test. It takes up water as an entrained
+# mixture (42-50% water, unstable), not a stable emulsion, so no emulsion is modelled.
+evaporation = { law = "square-root", a = -0.15, b = 0.013, most = 1.0, source = "ref:adios_ec01955" }
+sources = ["ref:adios_ec01955", "ref:fingas2013"]
+
+[substance.shores]
+"marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
+"mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
+"sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
+"gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
+
+# ---------------------------------------------------------------- debris
+# What floats and does not weather (issue #114): moved by the surface current
+# and its leeway, the drift the wind and the waves give it together, measured
+# against the water below it; so no Stokes drift is added on top.
+
+[[substance]]
+id = "containers"
+name = "Shipping containers adrift (20 ft)"
+kind = "debris"
+note = "Lost overboard, mostly flooded (about 77-90% immersed): they drift with the current and about 1-2% of the wind. Where they come ashore is not modelled: no stranding rate for containers is published."
+amount = { unit = "kg", default = 22290.0 }  # ten empty 20-ft containers at 2,229 kg (ref:breivik2012)
+floats = true
+# The downwind leeway measured on full 20-ft containers (Iroise Sea 0.92%,
+# Andfjord 1.25% of the wind at 10 m) and on a scaled-down 40-ft one (1.79%),
+# Breivik et al. 2012 Table 3; their crosswind leeway is not modelled.
+leeway = { range = [0.009, 0.018], source = "ref:breivik2012" }
+sources = ["ref:breivik2012"]
+
+[[substance]]
 id = "sewage"
 name = "Raw sewage"
 kind = "sewage"
