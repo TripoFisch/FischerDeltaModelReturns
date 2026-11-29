@@ -384,7 +384,6 @@ pub fn manning_shear_velocity(u: f64, d: f64, n: f64) -> f64 {
     n * u.abs() * crate::G.sqrt() / d.powf(1.0 / 6.0)
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;

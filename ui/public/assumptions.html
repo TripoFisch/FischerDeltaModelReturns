@@ -25,6 +25,11 @@
 <h2>As this cycle published them, reach by reach</h2>
 <p class="note">What each reach of the current cycle carried on or held, as its own index entry says (the same as check.html's section 0).</p>
 <div id="published">Loading…</div>
+<h2>Released substances (the substance library, #32)</h2>
+<p class="note">What can be released in the viewer, with every number its processes use and the source of each (<code>substances/substances.toml</code>; the maths in <a href="https://github.com/TripoFisch/FischerDeltaModelReturns/blob/main/docs/maths.md">docs/maths.md</a>). Every rate is worked out for the water where the substance is released and held as it travels. A floating substance rides the depth-mean current: the surface current and the wind are not modelled yet (#111, #114). Dissolution, an emulsion's water uptake, a shore's holding capacity and sunlight's share of bacteria die-off are not modelled: the maths page lists them as candidates.</p>
+<div id="substances">Loading…</div>
+<p class="note">Bank types, and what each substance does at each: a region assigns them to its channels and shores from its own surveys (<code>regions/&lt;id&gt;/banks.toml</code>). Where a region assigns none, nothing strands there.</p>
+<div id="banks">Loading…</div>
 <p class="note">Missing something? Every new fill, hold or interpolation must be added here, with its code, before it goes live.</p>
 <script src="pages.js"></script>
 <script>
@@ -36,6 +41,21 @@
   const index = await (await fetch(pages.data("current") + "index.json", { cache: "no-store" })).json();
   const rows = index.reaches.flatMap((r) => (r.assumptions || []).map((a) => ({ reach: r.id, input: a.input, "carried on": a.how })));
   document.getElementById("published").innerHTML = pages.table(rows, ["reach", "input", "carried on"]);
+  const lib = await (await fetch("substances.json", { cache: "no-store" })).json();
+  const fmt = (o) => Object.entries(o || {}).map(([k, v]) => `${k} ${typeof v === "object" ? JSON.stringify(v) : v}`).join("; ");
+  document.getElementById("substances").innerHTML = pages.table(lib.substances.map((d) => ({
+    substance: d.name,
+    "released as": `${d.amount.unit}` + (d.density_kg_m3 ? `, ${d.density_kg_m3} kg/m³` : d.carrier.mg_per_l ? ` of effluent, ultimate oxygen demand ${d.carrier.mg_per_l} mg/L` : ""),
+    evaporation: d.evaporation ? `(${d.evaporation.a} + ${d.evaporation.b} T) ${d.evaporation.law === "logarithmic" ? "ln t" : "√t"} %` : "",
+    "breaks down": d.carrier.breakdown ? fmt(d.carrier.breakdown) : "",
+    companions: d.companions.map((c) => `${c.id}: ${fmt({ per_l: c.per_l, law: c.law, k20_per_day: c.k20_per_day, theta: c.theta, oxygen: c.oxygen })}`).join(" | "),
+    sources: d.sources.join(", "),
+  })), ["substance", "released as", "evaporation", "breaks down", "companions", "sources"]);
+  document.getElementById("banks").innerHTML = pages.table(lib.bank_types.map((b) => ({
+    type: b.name,
+    ESI: b.esi.join(", "),
+    ...Object.fromEntries(lib.substances.filter((d) => d.floats).map((d) => [d.name, d.shores[b.id] ? `strands; back at half-life ${d.shores[b.id].refloat_hours} h` : "no sourced value: does not strand"])),
+  })), ["type", "ESI", ...lib.substances.filter((d) => d.floats).map((d) => d.name)]);
 })().catch((e) => { document.getElementById("published").textContent = "Failed: " + e; });
 </script>
 </body>

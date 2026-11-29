@@ -137,6 +137,20 @@ drag = { value = 0.5, unit = "1/m", source = "ref:..." }   # per unit depth, at 
 
 Uptake depends on the pair, the plant and the pollutant, so it belongs in that table and not in the solver. New types and new substances are added rows. A type with no entry for a substance takes none of it: no uptake is assumed. The 2D block (`fdmr_math::shallow2d::Grid`) already carries a type and a cover per cell, which drive its drag. A region keeps its types in `regions/<id>/vegetation.toml` and each flooded area's mapped cover in `regions/<id>/vegetation/<name>.json` (#121). Uptake laws come with the pollution work (#32).
 
+### Banks and stranding
+
+A channel or shore block gives, per element or edge, a **bank type**: what a floating substance meets at the water's edge. It is the same pattern as vegetation, one step out: the vegetation is in the water, the bank is its edge. The types are described once, model-wide, in `substances/banks.toml`, each with the classes of NOAA's Environmental Sensitivity Index it stands for (riprap levee 6B and 8B, marsh edge 10A and 10B, mudflat 7 and 9A, sandy beach 3A and 4, gravel bar 5 and 6A), since an ESI survey is the shoreline record most regions will have:
+
+```toml
+[[bank]]
+id = "marsh-edge"
+esi = ["10A", "10B"]
+```
+
+What a substance does at each type belongs to the substance (`substances/substances.toml`, its `shores`): the share of its meetings with the bank at which it strands, and the rate at which the water takes it back, each sourced per type and per substance. A type with no entry for a substance holds none of it. Which bank an element has is the region's (`regions/<id>/banks.toml`), from its own surveys, never one default for every bank; where a region has none, nothing strands and its assumptions page says so. New types are added rows at the end of the list (the engine numbers them in order, at most eight). The land behind the bank is a separate modifier, the land unit's type (#128).
+
+A network channel's floating parcels meet its banks by lateral mixing (`lateral-mixing-to-typed-banks` in the maths register); a mesh's shore edges strand what reaches them with the offshore work (#114). The substances themselves, and the laws that weather them, are the substance library (#32): `substances/`, its maths in `fdmr_math::fate`.
+
 ## 7. Quantities
 
 The registry, [`contract/quantities.toml`](../contract/quantities.toml), lists every quantity that may cross a port. For each it gives:
