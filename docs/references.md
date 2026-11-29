@@ -59,7 +59,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:968`: ref:anderson1982; the well-mixed condition, Thomson 1987,
+- `crates/fdmr-compute/src/mesh/mod.rs:973`: ref:anderson1982; the well-mixed condition, Thomson 1987,
 - `python/fdmr_plugins/registry.py:223`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## usgs_wdr1983
@@ -1120,7 +1120,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:970`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
+- `crates/fdmr-compute/src/mesh/mod.rs:975`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
 - `python/fdmr_plugins/registry.py:223`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## frantzich2026ncro
@@ -2946,7 +2946,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:969`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
+- `crates/fdmr-compute/src/mesh/mod.rs:974`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
 - `python/fdmr_plugins/registry.py:223`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## tom2023csdp
