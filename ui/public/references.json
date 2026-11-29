@@ -102,6 +102,30 @@
    ]
   },
   {
+   "key": "ateljevich2014",
+   "authors": "Ateljevich, E., Nam, K., Zhang, Y. J., Wang, R., and Shu, Q.",
+   "year": 2014,
+   "title": "Chapter 7: Bay-Delta SELFE Calibration Overview",
+   "kind": "chapter",
+   "in": "Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 35th Annual Progress Report, California Department of Water Resources, June 2014",
+   "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/dd_jardins/ddj%20AR-2014-All.pdf",
+   "note": "Bay-Delta SCHISM (SELFE) calibration skill: RMSE, lag, bias, NSE and R of stage and salinity (Figs 7-12, 7-22, 7-23). A benchmark in the validation report (#103).",
+   "checked": "Report read, 29 Nov 2026",
+   "citation": "Ateljevich, E., Nam, K., Zhang, Y. J., Wang, R., and Shu, Q. (2014). Chapter 7: Bay-Delta SELFE Calibration Overview. Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 35th Annual Progress Report, California Department of Water Resources, June 2014. https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/dd_jardins/ddj%20AR-2014-All.pdf",
+   "used": [
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 68,
+     "text": "source = \"ref:ateljevich2014, Fig 7-12, p. 7-16\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 78,
+     "text": "source = \"ref:ateljevich2014, Figs 7-22 and 7-23, p. 7-23\""
+    }
+   ]
+  },
+  {
    "key": "baeklee2023",
    "authors": "Baek, K. O., and Lee, D. Y.",
    "year": 2023,
@@ -582,6 +606,11 @@
      "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=yuba]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
     },
     {
+     "file": "tools/validation/checks.toml",
+     "line": 62,
+     "text": "data = \"USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)\""
+    },
+    {
      "file": "tools/validation/solver/README.md",
      "line": 397,
      "text": "The tract's own station.** CDEC's FRK stands in the tract's open water (ref:cdec, sensors 9 and 10, every 15 minutes)."
@@ -658,6 +687,11 @@
      "file": "runner/dsm2/gtm-speed.patch",
      "line": 6,
      "text": "FDMR's speed-up to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2),"
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 146,
+     "text": "data = \"DSM2's HYDRO as DWR runs it (ref:dsm2)\""
     },
     {
      "file": "tools/validation/solver/README.md",
@@ -983,6 +1017,30 @@
    ]
   },
   {
+   "key": "ch2mhill2009",
+   "authors": "CH2M HILL, for the California Department of Water Resources",
+   "year": 2009,
+   "title": "DSM2 Recalibration",
+   "kind": "report",
+   "in": "California Department of Water Resources, Sacramento, October 2009 (document SAC/379023/092230002); hearing exhibit Brentwood-105",
+   "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/Brentwood/brentwood_105.pdf",
+   "note": "DSM2's published calibration skill: flow and stage (section 4.5, Figs 4-4 to 4-17) and tidally averaged EC (Table 6-3), WY2001-2008. A benchmark in the validation report (#103).",
+   "checked": "Report read, 29 Nov 2026",
+   "citation": "CH2M HILL, for the California Department of Water Resources (2009). DSM2 Recalibration. California Department of Water Resources, Sacramento, October 2009 (document SAC/379023/092230002); hearing exhibit Brentwood-105. https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/Brentwood/brentwood_105.pdf",
+   "used": [
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 48,
+     "text": "source = \"ref:ch2mhill2009, Table 6-3 (PDF p. 88)\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 58,
+     "text": "source = \"ref:ch2mhill2009, section 4.5, Figs 4-4 and 4-13, pp. 4-3 to 4-5\""
+    }
+   ]
+  },
+  {
    "key": "chapman2019",
    "authors": "Chapman, E. D., Miller, E. A., Singer, G. P., Hearn, A. R., Thomas, M. J., Brostoff, W. N., LaCivita, P. E., and Klimley, A. P.",
    "year": 2019,
@@ -1275,7 +1333,7 @@
     },
     {
      "file": "crates/fdmr-math/src/parcel.rs",
-     "line": 99,
+     "line": 218,
      "text": "depth H changes, ∇K + K ∇H / H (Dimou and Adams 1993, ref:dimou1993;"
     },
     {
@@ -1416,11 +1474,6 @@
      "file": "python/fdmr_plugins/river_routing/fields.py",
      "line": 141,
      "text": "scales, 1.8 U l^2 / (r u*) (Fischer 1966, ref:fischer1966, eq. 57: Taylor's"
-    },
-    {
-     "file": "tools/validation/rhine_dye/simulate.py",
-     "line": 33,
-     "text": "eps = 0.23 d u*, Elder's lateral mixing as Fischer adopts it (ref:fischer1966,"
     }
    ]
   },
@@ -1478,11 +1531,6 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 186,
      "text": "\"Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term \""
-    },
-    {
-     "file": "tools/validation/rhine_dye/simulate.py",
-     "line": 32,
-     "text": "(ref:fischer1979, chapter 5; fdmr_math::dispersion::fischer_k) when"
     },
     {
      "file": "ui/src/compute/worker.ts",
@@ -1577,6 +1625,16 @@
      "text": "(Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press)."
     },
     {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 43,
+     "text": "ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 236,
+     "text": "\"\"\"Godin's filter (ref:godin1972), the engine's own (fdmr_py.godin): the"
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 165,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
@@ -1605,6 +1663,35 @@
      "file": "regions/sf-bay-delta/dsm2.toml",
      "line": 332,
      "text": "flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta."
+    }
+   ]
+  },
+  {
+   "key": "gupta2009",
+   "authors": "Gupta, H. V., Kling, H., Yilmaz, K. K., and Martinez, G. F.",
+   "year": 2009,
+   "title": "Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling",
+   "kind": "paper",
+   "in": "Journal of Hydrology 377(1-2), 80-91",
+   "doi": "10.1016/j.jhydrol.2009.08.003",
+   "note": "The Kling-Gupta efficiency (eq. 9), one of the standard measures (python/fdmr_plugins/measures.py, #103).",
+   "checked": "Crossref record of the DOI, 29 Nov 2026",
+   "citation": "Gupta, H. V., Kling, H., Yilmaz, K. K., and Martinez, G. F. (2009). Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling. Journal of Hydrology 377(1-2), 80-91. https://doi.org/10.1016/j.jhydrol.2009.08.003",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 23,
+     "text": "(Gupta et al. 2009, ref:gupta2009, eq. 9). Its beta"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 121,
+     "text": "\"\"\"Kling-Gupta efficiency (ref:gupta2009, eq. 9).\"\"\""
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 45,
+     "text": "(\"kge\", \"Kling-Gupta efficiency, from r, the ratio of spreads and the ratio of means; none where the observed mean is near zero (a tidal flow)\", \"ref:gupta2009\"),"
     }
    ]
   },
@@ -1653,6 +1740,79 @@
      "file": "regions/sf-bay-delta/fishing.toml",
      "line": 42,
      "text": "2007-2023 mean (Hause et al. 2024, ref:hause2024, figure 12, read from the"
+    }
+   ]
+  },
+  {
+   "key": "dwr2022dsm2cal",
+   "authors": "He, M., Zhou, Y., Tom, B., Nader-Tehrani, P., and Sandhu, N.",
+   "year": 2022,
+   "title": "Chapter 1: DSM2 V8.2.0 Calibration",
+   "kind": "chapter",
+   "in": "Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 43rd Annual Progress Report to the State Water Resources Control Board, California Department of Water Resources, Bay-Delta Office, June 2022",
+   "url": "https://water.ca.gov/-/media/DWR-Website/Web-Pages/Library/Modeling-And-Analysis/Files/Modeling-and-Analysis-PDFs/2022-Bay-Delta-Annual-Report.pdf",
+   "note": "DSM2 v8.2.0's calibration skill on Godin-filtered daily series: R2, mean error and RMSE of flow (WY2011-12) and EC (WY2010-17) (Figs 1-2, 1-6, 1-14, 1-17). A benchmark in the validation report (#103).",
+   "checked": "Report read, 29 Nov 2026",
+   "citation": "He, M., Zhou, Y., Tom, B., Nader-Tehrani, P., and Sandhu, N. (2022). Chapter 1: DSM2 V8.2.0 Calibration. Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 43rd Annual Progress Report to the State Water Resources Control Board, California Department of Water Resources, Bay-Delta Office, June 2022. https://water.ca.gov/-/media/DWR-Website/Web-Pages/Library/Modeling-And-Analysis/Files/Modeling-and-Analysis-PDFs/2022-Bay-Delta-Annual-Report.pdf",
+   "used": [
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 10,
+     "text": "source = \"ref:dwr2022dsm2cal, Fig 1-2(d), p. 1-12\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 20,
+     "text": "source = \"ref:dwr2022dsm2cal, Fig 1-6(d), p. 1-16\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 30,
+     "text": "source = \"ref:dwr2022dsm2cal, Fig 1-14(c), p. 1-29\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 39,
+     "text": "source = \"ref:dwr2022dsm2cal, Fig 1-17(c), p. 1-32\""
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 87,
+     "text": "held_out = \"the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, ref:dwr2022dsm2cal); 2015 is inside it\""
+    }
+   ]
+  },
+  {
+   "key": "hess2003",
+   "authors": "Hess, K. W., Gross, T. F., Schmalz, R. A., Kelley, J. G. W., Aikman, F., III, Wei, E., and Vincent, M. S.",
+   "year": 2003,
+   "title": "NOS Standards for Evaluating Operational Nowcast and Forecast Hydrodynamic Model Systems",
+   "kind": "report",
+   "in": "NOAA Technical Report NOS CS 17, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD",
+   "url": "https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_017_SkillAss_Standards_2003.pdf",
+   "note": "NOAA's skill criteria for its forecast systems: central frequency CF(X) >= 90% with X = 15 cm for water level, 26 cm/s for current speed, 3.5 for salinity (sections 2.7, 3.2, 5). The central frequency in python/fdmr_plugins/measures.py (#103).",
+   "checked": "Report read, 29 Nov 2026",
+   "citation": "Hess, K. W., Gross, T. F., Schmalz, R. A., Kelley, J. G. W., Aikman, F., III, Wei, E., and Vincent, M. S. (2003). NOS Standards for Evaluating Operational Nowcast and Forecast Hydrodynamic Model Systems. NOAA Technical Report NOS CS 17, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD. https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_017_SkillAss_Standards_2003.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 30,
+     "text": "standard for its forecast systems, CF; Hess et al. 2003, ref:hess2003);"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 149,
+     "text": "\"\"\"The share of pairs whose error is within +-tolerance (ref:hess2003).\"\"\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 97,
+     "text": "source = \"ref:hess2003, sections 2.7, 3.2 and 5\""
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 49,
+     "text": "(\"CF\", \"central frequency, the share of errors within ±X (NOAA's criterion: at least 90%)\", \"ref:hess2003\"),"
     }
    ]
   },
@@ -2015,6 +2175,11 @@
      "file": "tools/validation/blooms/results.md",
      "line": 3,
      "text": "Data.** Kurobe, Lehman, Lesmeister and Teh (2022), EDI edi.1076.1 (ref:kurobe2022). The table's MD5 matches EDI's record."
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 122,
+     "text": "data = \"ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys\""
     }
    ]
   },
@@ -2510,6 +2675,35 @@
      "file": "regions/sf-bay-delta/overlays.toml",
      "line": 16,
      "text": "records CDEC's CX2 method and these station distances. ref:muellersolger2012"
+    }
+   ]
+  },
+  {
+   "key": "nash1970",
+   "authors": "Nash, J. E., and Sutcliffe, J. V.",
+   "year": 1970,
+   "title": "River flow forecasting through conceptual models part I: A discussion of principles",
+   "kind": "paper",
+   "in": "Journal of Hydrology 10(3), 282-290",
+   "doi": "10.1016/0022-1694(70)90255-6",
+   "note": "The Nash-Sutcliffe efficiency, one of the standard measures (python/fdmr_plugins/measures.py, #103).",
+   "checked": "Crossref record of the DOI, 29 Nov 2026",
+   "citation": "Nash, J. E., and Sutcliffe, J. V. (1970). River flow forecasting through conceptual models part I: A discussion of principles. Journal of Hydrology 10(3), 282-290. https://doi.org/10.1016/0022-1694(70)90255-6",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 19,
+     "text": "sum (Nash and Sutcliffe 1970, ref:nash1970): 1 is perfect, 0 no better"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 114,
+     "text": "\"\"\"Nash-Sutcliffe efficiency (ref:nash1970).\"\"\""
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 44,
+     "text": "(\"nse\", \"Nash-Sutcliffe efficiency: 1 perfect, 0 no better than the observed mean\", \"ref:nash1970\"),"
     }
    ]
   },
@@ -3472,9 +3666,24 @@
    "citation": "Pawlowicz, R., Beardsley, B., and Lentz, S. (2002). Classical tidal harmonic analysis including error estimates in MATLAB using T_TIDE. Computers & Geosciences 28(8), 929-937. https://doi.org/10.1016/S0098-3004(02)00013-4",
    "used": [
     {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 39,
+     "text": "tabulates them, Pawlowicz et al. 2002, ref:pawlowicz2002)."
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 54,
+     "text": "Tidal constituents' speeds, degrees per hour (T_TIDE's table, ref:pawlowicz2002)."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 143,
      "text": "\"Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; \""
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 48,
+     "text": "(\"timing\", \"the lag of best cross-correlation (positive: the model is late); tidal phase and amplitude by harmonic fit\", \"ref:pawlowicz2002\"),"
     }
    ]
   },
@@ -3621,6 +3830,11 @@
      "file": "regions/rhine-meuse/region.toml",
      "line": 5,
      "text": "from Rijkswaterstaat's open data (ref:rws_ddapi; fdmr_adapters.rws)."
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 48,
+     "text": "data = \"Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)\""
     }
    ]
   },
@@ -3677,6 +3891,25 @@
    ]
   },
   {
+   "key": "schmalz2014",
+   "authors": "Schmalz, R. A., Jr.",
+   "year": 2014,
+   "title": "Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS)",
+   "kind": "report",
+   "in": "NOAA Technical Report NOS CS 34, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD, June 2014",
+   "url": "https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf",
+   "note": "SFBOFS's skill against the 1979-80 hindcast: water level RMSE by half month (Table 5.4). A benchmark in the validation report (#103).",
+   "checked": "Report read, 29 Nov 2026",
+   "citation": "Schmalz, R. A., Jr. (2014). Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS). NOAA Technical Report NOS CS 34, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD, June 2014. https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf",
+   "used": [
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 87,
+     "text": "source = \"ref:schmalz2014, Table 5.4, p. 279\""
+    }
+   ]
+  },
+  {
    "key": "schoellhamer2017",
    "authors": "Schoellhamer, D. H., Manning, A. J., and Work, P. A.",
    "year": 2017,
@@ -3727,6 +3960,11 @@
      "file": "tools/validation/bay_layers/compare.py",
      "line": 3,
      "text": "For every USGS water-quality cruise cast (ref:usgs_sfbay_wq; CTD profiles in"
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 110,
+     "text": "data = \"USGS's San Francisco Bay cruise profiles (ref:usgs_sfbay_wq)\""
     }
    ]
   },
@@ -4536,6 +4774,16 @@
      "file": "regions/sf-bay-delta/blocks/yuba.toml",
      "line": 24,
      "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=yuba]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 62,
+     "text": "data = \"USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)\""
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 98,
+     "text": "data = \"USGS field measurements (ref:usgs_waterdata)\""
     }
    ]
   },
@@ -4657,14 +4905,29 @@
      "text": "velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs"
     },
     {
+     "file": "tools/validation/checks.toml",
+     "line": 24,
+     "text": "data = \"June 1991 rhodamine release, Bimmen to Vuren (Waal) and Hagestein (Lek), digitized from ref:vanmazijk1996 Figs 4.4.20-4.4.21\""
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 36,
+     "text": "data = \"15 reach-releases on the Waal, Nederrijn-Lek and IJssel, 1986-1991, ref:vanmazijk1996 Tables 4.4.6-4.4.7\""
+    },
+    {
      "file": "tools/validation/rhine_dye/README.md",
-     "line": 57,
+     "line": 64,
      "text": "Data** (van Mazijk 1996, ref:vanmazijk1996, read from the scan):"
     },
     {
      "file": "tools/validation/rhine_dye/lag_rule.py",
      "line": 5,
      "text": "Data: van Mazijk (1996, ref:vanmazijk1996), read from the thesis scan."
+    },
+    {
+     "file": "tools/validation/rhine_dye/simulate.py",
+     "line": 32,
+     "text": "The June 1991 reaches (van Mazijk 1996, ref:vanmazijk1996). Distances from"
     }
    ]
   },
@@ -4709,7 +4972,7 @@
     },
     {
      "file": "crates/fdmr-math/src/parcel.rs",
-     "line": 100,
+     "line": 219,
      "text": "Visser 1997, ref:visser1997). `k` K, m²/s; `kx`, `ky` its gradient; `h`"
     },
     {
@@ -4769,6 +5032,35 @@
      "file": "crates/fdmr-math/src/shallow2d.rs",
      "line": 6,
      "text": "ref:vreugdenhil1994), for the water level `eta` and velocity `(u, v)` over"
+    }
+   ]
+  },
+  {
+   "key": "willmott1981",
+   "authors": "Willmott, C. J.",
+   "year": 1981,
+   "title": "On the validation of models",
+   "kind": "paper",
+   "in": "Physical Geography 2(2), 184-194",
+   "doi": "10.1080/02723646.1981.10642213",
+   "note": "Willmott's index of agreement d, one of the standard measures (python/fdmr_plugins/measures.py, #103).",
+   "checked": "Crossref record of the DOI, 29 Nov 2026",
+   "citation": "Willmott, C. J. (1981). On the validation of models. Physical Geography 2(2), 184-194. https://doi.org/10.1080/02723646.1981.10642213",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 27,
+     "text": "|o - obar|)^2) (Willmott 1981, ref:willmott1981), 0 to 1, the skill measure"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 139,
+     "text": "\"\"\"Willmott's index of agreement d (ref:willmott1981).\"\"\""
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 46,
+     "text": "(\"willmott\", \"Willmott's index of agreement d, 0 to 1\", \"ref:willmott1981\"),"
     }
    ]
   },

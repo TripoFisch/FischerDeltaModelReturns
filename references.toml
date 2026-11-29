@@ -1378,3 +1378,83 @@ in = "National Weather Service, March 1998"
 url = "https://www.weather.gov/media/asos/aum-toc.pdf"
 note = "Section 3.2, Wind (p. 14): federal standards site wind sensors at 10 m; typical ASOS wind sensor heights are 33 or 27 feet, by site."
 checked = "PDF read, 29 Nov 2026"
+
+[nash1970]
+authors = "Nash, J. E., and Sutcliffe, J. V."
+year = 1970
+title = "River flow forecasting through conceptual models part I: A discussion of principles"
+kind = "paper"
+in = "Journal of Hydrology 10(3), 282-290"
+doi = "10.1016/0022-1694(70)90255-6"
+note = "The Nash-Sutcliffe efficiency, one of the standard measures (python/fdmr_plugins/measures.py, #103)."
+checked = "Crossref record of the DOI, 29 Nov 2026"
+
+[gupta2009]
+authors = "Gupta, H. V., Kling, H., Yilmaz, K. K., and Martinez, G. F."
+year = 2009
+title = "Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling"
+kind = "paper"
+in = "Journal of Hydrology 377(1-2), 80-91"
+doi = "10.1016/j.jhydrol.2009.08.003"
+note = "The Kling-Gupta efficiency (eq. 9), one of the standard measures (python/fdmr_plugins/measures.py, #103)."
+checked = "Crossref record of the DOI, 29 Nov 2026"
+
+[willmott1981]
+authors = "Willmott, C. J."
+year = 1981
+title = "On the validation of models"
+kind = "paper"
+in = "Physical Geography 2(2), 184-194"
+doi = "10.1080/02723646.1981.10642213"
+note = "Willmott's index of agreement d, one of the standard measures (python/fdmr_plugins/measures.py, #103)."
+checked = "Crossref record of the DOI, 29 Nov 2026"
+
+[hess2003]
+authors = "Hess, K. W., Gross, T. F., Schmalz, R. A., Kelley, J. G. W., Aikman, F., III, Wei, E., and Vincent, M. S."
+year = 2003
+title = "NOS Standards for Evaluating Operational Nowcast and Forecast Hydrodynamic Model Systems"
+kind = "report"
+in = "NOAA Technical Report NOS CS 17, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD"
+url = "https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_017_SkillAss_Standards_2003.pdf"
+note = "NOAA's skill criteria for its forecast systems: central frequency CF(X) >= 90% with X = 15 cm for water level, 26 cm/s for current speed, 3.5 for salinity (sections 2.7, 3.2, 5). The central frequency in python/fdmr_plugins/measures.py (#103)."
+checked = "Report read, 29 Nov 2026"
+
+[ch2mhill2009]
+authors = "CH2M HILL, for the California Department of Water Resources"
+year = 2009
+title = "DSM2 Recalibration"
+kind = "report"
+in = "California Department of Water Resources, Sacramento, October 2009 (document SAC/379023/092230002); hearing exhibit Brentwood-105"
+url = "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/Brentwood/brentwood_105.pdf"
+note = "DSM2's published calibration skill: flow and stage (section 4.5, Figs 4-4 to 4-17) and tidally averaged EC (Table 6-3), WY2001-2008. A benchmark in the validation report (#103)."
+checked = "Report read, 29 Nov 2026"
+
+[dwr2022dsm2cal]
+authors = "He, M., Zhou, Y., Tom, B., Nader-Tehrani, P., and Sandhu, N."
+year = 2022
+title = "Chapter 1: DSM2 V8.2.0 Calibration"
+kind = "chapter"
+in = "Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 43rd Annual Progress Report to the State Water Resources Control Board, California Department of Water Resources, Bay-Delta Office, June 2022"
+url = "https://water.ca.gov/-/media/DWR-Website/Web-Pages/Library/Modeling-And-Analysis/Files/Modeling-and-Analysis-PDFs/2022-Bay-Delta-Annual-Report.pdf"
+note = "DSM2 v8.2.0's calibration skill on Godin-filtered daily series: R2, mean error and RMSE of flow (WY2011-12) and EC (WY2010-17) (Figs 1-2, 1-6, 1-14, 1-17). A benchmark in the validation report (#103)."
+checked = "Report read, 29 Nov 2026"
+
+[schmalz2014]
+authors = "Schmalz, R. A., Jr."
+year = 2014
+title = "Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS)"
+kind = "report"
+in = "NOAA Technical Report NOS CS 34, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD, June 2014"
+url = "https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf"
+note = "SFBOFS's skill against the 1979-80 hindcast: water level RMSE by half month (Table 5.4). A benchmark in the validation report (#103)."
+checked = "Report read, 29 Nov 2026"
+
+[ateljevich2014]
+authors = "Ateljevich, E., Nam, K., Zhang, Y. J., Wang, R., and Shu, Q."
+year = 2014
+title = "Chapter 7: Bay-Delta SELFE Calibration Overview"
+kind = "chapter"
+in = "Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 35th Annual Progress Report, California Department of Water Resources, June 2014"
+url = "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/dd_jardins/ddj%20AR-2014-All.pdf"
+note = "Bay-Delta SCHISM (SELFE) calibration skill: RMSE, lag, bias, NSE and R of stage and salinity (Figs 7-12, 7-22, 7-23). A benchmark in the validation report (#103)."
+checked = "Report read, 29 Nov 2026"

@@ -1,0 +1,57 @@
+{
+ "engine": "fdmr_math::parcel::reach_arrivals (fdmr_py), 40,000 parcels, dt 60 s, seed 7",
+ "reaches": {
+  "Waal, fit": [
+   {
+    "run": "measured",
+    "centroid_d": 7.943,
+    "spread_d": 0.826,
+    "skew": 1.4,
+    "peak_d": 7.35,
+    "shape_rmse_per_d": null
+   },
+   {
+    "run": "no storage",
+    "centroid_d": 7.577,
+    "spread_d": 0.502,
+    "skew": 0.89,
+    "peak_d": 7.27,
+    "shape_rmse_per_d": 0.077
+   },
+   {
+    "run": "storage, a = 1e-05",
+    "centroid_d": 7.831,
+    "spread_d": 0.656,
+    "skew": 1.03,
+    "peak_d": 7.43,
+    "shape_rmse_per_d": 0.039
+   }
+  ],
+  "Lek, held out": [
+   {
+    "run": "measured",
+    "centroid_d": 8.218,
+    "spread_d": 0.706,
+    "skew": 1.18,
+    "peak_d": 7.73,
+    "shape_rmse_per_d": null
+   },
+   {
+    "run": "no storage",
+    "centroid_d": 7.981,
+    "spread_d": 0.511,
+    "skew": 0.82,
+    "peak_d": 7.73,
+    "shape_rmse_per_d": 0.054
+   },
+   {
+    "run": "storage, a = 1e-05",
+    "centroid_d": 8.214,
+    "spread_d": 0.603,
+    "skew": 0.79,
+    "peak_d": 7.91,
+    "shape_rmse_per_d": 0.049
+   }
+  ]
+ }
+}
