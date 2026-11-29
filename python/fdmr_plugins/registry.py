@@ -134,7 +134,8 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                   "crates/fdmr-compute network/sediment.rs add_bound_release, network/mod.rs step_to")],
     },
     "2d-field": {
-        "flow": [Maths("noaa-fvcom-forecast", "NOAA's operational FVCOM forecast for the bay, depth-averaged and coarsened",
+        "flow": [Maths("noaa-fvcom-forecast", "NOAA's operational FVCOM forecast for the bay, coarsened: currents depth-averaged; "
+                       "temperature and salinity depth-averaged and in the region's layers (from NOAA's sigma layers, layer-remap)",
                        "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)", "fdmr_plugins.fvcom")],
         "outflow-correction": [Maths("network-outflow-match", "The mesh's net flow across its join made to carry the network's",
                                      "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
@@ -190,6 +191,14 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                             "crates/fdmr-math salinity.rs")],
         "decay": [Maths("first-order", "First-order decay by half-life", "First-order reaction kinetics (Chapra 1997, ref:chapra1997)",
                         "crates/fdmr-math decay.rs")],
+        "layer-remap": [Maths("conservative-overlap",
+                              "Values moved from one layer scheme to another (a model's own layers to the published ones, or the "
+                              "two sides of a port) by how much each source layer overlaps each destination layer: a state takes the "
+                              "overlap-weighted mean, a per-layer flux is split by thickness, so the depth integral is kept exactly; "
+                              "one layer spreads evenly (well mixed)",
+                              "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), "
+                              "over depth instead of area",
+                              "fdmr_plugins.layers")],
     },
 }
 
@@ -326,6 +335,13 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-compute/src/river.rs::mass_balances_with_decay_and_outflow",
     ),
     "pss-78": ("crates/fdmr-math/src/salinity.rs::delta_waters_read_sensibly",),
+    "conservative-overlap": (
+        "python/tests/test_layers.py::test_remapping_keeps_the_depth_integral_between_any_two_schemes",
+        "python/tests/test_layers.py::test_one_layer_spreads_evenly_and_many_average_to_one",
+        "python/tests/test_layers.py::test_amounts_split_by_thickness_keep_their_total",
+        "python/tests/test_fvcom.py::test_published_layers_average_to_the_depth_mean_exactly",
+        "check: the Bay's layers against USGS's cruise profiles (tools/validation/bay_layers)",
+    ),
     "first-order": (
         "crates/fdmr-math/src/decay.rs::half_left_after_one_half_life",
         "crates/fdmr-math/src/decay.rs::steps_compose",

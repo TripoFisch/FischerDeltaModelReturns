@@ -62,11 +62,11 @@ Standard problems passed:
 
 ## 2d-field
 
-An open bay, on a mesh (two dimensions, depth-averaged)
+An open bay, on a mesh (two dimensions; currents depth-averaged, temperature and salinity in layers too)
 
 | Part | Maths | What it does | Source | Code |
 | --- | --- | --- | --- | --- |
-| flow | **noaa-fvcom-forecast** | NOAA's operational FVCOM forecast for the bay, depth-averaged and coarsened | NOAA CO-OPS operational forecast system ([noaa_ofs](references.md#noaa_ofs); FVCOM: Chen, Liu and Beardsley 2003, [chen2003fvcom](references.md#chen2003fvcom)) | `fdmr_plugins.fvcom` |
+| flow | **noaa-fvcom-forecast** | NOAA's operational FVCOM forecast for the bay, coarsened: currents depth-averaged; temperature and salinity depth-averaged and in the region's layers (from NOAA's sigma layers, layer-remap) | NOAA CO-OPS operational forecast system ([noaa_ofs](references.md#noaa_ofs); FVCOM: Chen, Liu and Beardsley 2003, [chen2003fvcom](references.md#chen2003fvcom)) | `fdmr_plugins.fvcom` |
 | outflow-correction | **network-outflow-match** | The mesh's net flow across its join made to carry the network's | Continuity across the join ([chow1959](references.md#chow1959)); the least change that does it, the gradient of a potential (zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, [sherman1978](references.md#sherman1978)) | `fdmr_plugins.fvcom.correct` |
 | extension | **tides-plus-outflow-fit** | Past NOAA's 48 hours: at each node a least-squares fit of tidal constituents plus river outflow | Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; [pawlowicz2002](references.md#pawlowicz2002)), extended with an outflow term; constituent speeds from Schureman 1958 ([schureman1958](references.md#schureman1958)) | `fdmr_plugins.fvcom.extend` |
 | quality-correction | **station-misfit-spread** | Each station's daily misfit spread along the water by inverse distance squared; left-out checks | Inverse-distance weighting (Shepard 1968, [shepard1968](references.md#shepard1968)), distance taken through the water; its 1,000 m softening empirical, FDMR: judged every cycle on stations left out of the spread (fdmr_runner.bay) | `fdmr_runner.bay correct_quality, fdmr_plugins.fvcom.correct` |
@@ -117,12 +117,14 @@ Every kind of water
 | particles | **advection-random-walk** | Parcels carried by the local velocity plus a random step for dispersion | Random-walk particle tracking (e.g. Fischer et al. 1979, [fischer1979](references.md#fischer1979)); well-mixed drift term (Dimou and Adams 1993, [dimou1993](references.md#dimou1993); Visser 1997, [visser1997](references.md#visser1997)) | `crates/fdmr-math parcel.rs, crates/fdmr-compute` |
 | salinity-from-conductance | **pss-78** | Practical salinity from specific conductance | UNESCO 1981, the Practical Salinity Scale 1978 ([unesco1981](references.md#unesco1981)) | `crates/fdmr-math salinity.rs` |
 | decay | **first-order** | First-order decay by half-life | First-order reaction kinetics (Chapra 1997, [chapra1997](references.md#chapra1997)) | `crates/fdmr-math decay.rs` |
+| layer-remap | **conservative-overlap** | Values moved from one layer scheme to another (a model's own layers to the published ones, or the two sides of a port) by how much each source layer overlaps each destination layer: a state takes the overlap-weighted mean, a per-layer flux is split by thickness, so the depth integral is kept exactly; one layer spreads evenly (well mixed) | First-order conservative remapping (Jones 1999, [jones1999](references.md#jones1999); the SCRIP user's guide, [scrip_guide](references.md#scrip_guide)), over depth instead of area | `fdmr_plugins.layers` |
 
 Standard problems passed:
 
 - **advection-random-walk**: `no_dispersion_means_pure_advection` (crates/fdmr-math/src/parcel.rs); `moment_method_recovers_k_from_parcels` (crates/fdmr-math/src/parcel.rs); `uniform_flow_carries_a_parcel_exactly` (crates/fdmr-compute/src/mesh/mod.rs); `spreading_matches_diffusion_and_stays_even_over_a_sloping_bed` (crates/fdmr-compute/src/mesh/mod.rs); `mass_is_conserved_under_spreading` (crates/fdmr-compute/src/mesh/mod.rs); `an_even_start_stays_even_where_the_diffusivity_varies` (crates/fdmr-compute/src/mesh/mod.rs); `mass_balances_with_decay_and_outflow` (crates/fdmr-compute/src/river.rs)
 - **pss-78**: `delta_waters_read_sensibly` (crates/fdmr-math/src/salinity.rs)
 - **first-order**: `half_left_after_one_half_life` (crates/fdmr-math/src/decay.rs); `steps_compose` (crates/fdmr-math/src/decay.rs)
+- **conservative-overlap**: `test_remapping_keeps_the_depth_integral_between_any_two_schemes` (python/tests/test_layers.py); `test_one_layer_spreads_evenly_and_many_average_to_one` (python/tests/test_layers.py); `test_amounts_split_by_thickness_keep_their_total` (python/tests/test_layers.py); `test_published_layers_average_to_the_depth_mean_exactly` (python/tests/test_fvcom.py); the Bay's layers against USGS's cruise profiles (tools/validation/bay_layers)
 
 ## Candidates, not in the live model
 

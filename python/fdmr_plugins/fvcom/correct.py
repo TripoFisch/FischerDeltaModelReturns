@@ -254,6 +254,14 @@ def station_correction(data: dict, have: list, days: list[int], field: str, node
         c = corr[j] if f == 0 or j + 1 >= len(days) else corr[j] * (1 - f) + corr[j + 1] * f
         v = data[tt][field] + c
         data[tt] = {**data[tt], field: (np.maximum(v, 0.0) if field == "salinity" else v).astype(np.float32)}
+        # The same correction in every layer (issue #122): the stations
+        # correct how salty or warm the water is, not its stratification, so
+        # the layers keep NOAA's differences between them and their depth
+        # mean stays the corrected field.
+        lk = f"{field}_layers"
+        if lk in data[tt]:
+            vl = data[tt][lk] + c[None, :]
+            data[tt] = {**data[tt], lk: (np.maximum(vl, 0.0) if field == "salinity" else vl).astype(np.float32)}
     summary[field] = {"stations": loo, "measured_to": (datetime.fromtimestamp(days[measured_to], timezone.utc).strftime("%Y-%m-%d") if measured_to >= 0 else None)}
     return data, summary[field]
 
@@ -265,7 +273,16 @@ def seam(data: dict, coarse, nodes: list[int], series: dict, seam_m: float) -> d
     that channel (`series`: field -> (times, values[time, crossing])), and the
     difference fades out along the water over `seam_m` (weight
     (1 - d/seam_m)^2, the crossings' shares summed and kept to at most 1).
-    Returns, per field, the mean step across each crossing before and after."""
+    Returns, per field, the mean step across each crossing before and after.
+
+    Where an hour holds the field in layers too (`<field>_layers`, with the
+    hour's `layer_bounds`), each layer meets the network the same way. The
+    network is depth-averaged (one layer), so its value is first remapped to
+    the mesh's layers (fdmr_plugins.layers: the well-mixed profile, the same
+    value in each); the layers' depth mean then stays the depth-averaged
+    field's."""
+    from ..layers import SINGLE, remap
+
     w = np.clip(1.0 - water_distances(coarse, nodes) / seam_m, 0.0, 1.0) ** 2  # (crossings, nodes)
     scale = np.maximum(w.sum(axis=0), 1.0)
     out = {}
@@ -285,6 +302,15 @@ def seam(data: dict, coarse, nodes: list[int], series: dict, seam_m: float) -> d
                 m = np.maximum(m, 0.0)
             data[tt] = {**data[tt], field: m.astype(np.float32)}
             after.append(np.where(ok, np.abs(net_v - m[nodes]), np.nan))
+            lk = f"{field}_layers"
+            if lk in data[tt] and "layer_bounds" in data[tt]:
+                ml = data[tt][lk].astype(float)
+                net_l = remap(net_v[None, ok], SINGLE, data[tt]["layer_bounds"])  # (layers, crossings with a value)
+                step_l = net_l - ml[:, np.asarray(nodes)[ok]]
+                ml = ml + (step_l @ w[ok]) / scale[None, :]
+                if field == "salinity":
+                    ml = np.maximum(ml, 0.0)
+                data[tt] = {**data[tt], lk: ml.astype(np.float32)}
         b, a = np.nanmean(before, axis=0), np.nanmean(after, axis=0)
         out[field] = {"step_before": [None if not np.isfinite(x) else round(float(x), 2) for x in b],
                       "step_after": [None if not np.isfinite(x) else round(float(x), 2) for x in a]}

@@ -33,6 +33,7 @@ The validation scripts are run by hand. CI does not run them, and most need data
 |---|---|---|---|
 | `bay_extension_check.py` | The Bay's extension past NOAA's forecast, fitted with the last days left out and scored against NOAA's own nowcasts for them | By hand, on the runner | numpy, the model's package |
 | `pulse_check.py` | The network tracer's spreading against DSM2's QUAL: one pulse released in both | By hand, on the runner | numpy, h5py, the model's package, the DSM2 build (`runner/dsm2`), the compute engine's `delta_pulse` example built (`cargo build --release --examples`) |
+| `validation/bay_layers/` | The Bay's published layers (surface, middle and bed thirds) against USGS's cruise profiles (#122). [README](validation/bay_layers/README.md) | By hand, on the runner (reads the Bay step's work folder) | numpy, h5py, the model's package |
 | `validation/blooms/` | The bloom forecast's rules against two surveys' measured *Microcystis* (#28). [README](validation/blooms/README.md) | By hand | numpy, pandas |
 | `validation/cdfw_sturgeon/` | The fishing forecast's salinity and temperature rules against CDFW's trammel-net sets (#25). [README](validation/cdfw_sturgeon/README.md) | By hand | `fetch_edi.py`: standard library; `build_sets.py`: numpy, pandas, gsw; `analyze.py`: numpy, pandas, statsmodels, patsy |
 | `validation/channel_hinge/` | Held-out test of the hinged channel shape fit against a single power law. [README](validation/channel_hinge/README.md) | By hand, on the runner (needs its store) | numpy, the model's package, `fdmr_py` |

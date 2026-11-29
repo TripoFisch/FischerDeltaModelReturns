@@ -114,7 +114,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 366,
+     "line": 382,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -162,7 +162,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 181,
+     "line": 182,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -204,7 +204,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 350,
+     "line": 366,
      "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
     }
    ]
@@ -444,12 +444,12 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 24,
+     "line": 25,
      "text": "extension = { file = \"bay.toml\", at = \"extension\", source = [\"ref:noaa_ofs\", \"ref:cdec\"] }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 25,
+     "line": 26,
      "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
     },
     {
@@ -847,7 +847,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 25,
+     "line": 26,
      "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
     }
    ]
@@ -923,12 +923,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 156,
+     "line": 157,
      "text": "\"Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)\", \"fdmr_plugins.canal carried\")],"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 191,
+     "line": 192,
      "text": "\"decay\": [Maths(\"first-order\", \"First-order decay by half-life\", \"First-order reaction kinetics (Chapra 1997, ref:chapra1997)\","
     },
     {
@@ -990,7 +990,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 138,
+     "line": 139,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     }
    ]
@@ -1013,12 +1013,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 140,
+     "line": 141,
      "text": "\"Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 154,
+     "line": 155,
      "text": "\"Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)\", \"fdmr_plugins.canal, fdmr_runner.canals\")],"
     },
     {
@@ -1169,7 +1169,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 188,
+     "line": 189,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -1188,7 +1188,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 371,
+     "line": 387,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -1326,7 +1326,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 366,
+     "line": 382,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -1365,7 +1365,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 187,
+     "line": 188,
      "text": "\"Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term \""
     },
     {
@@ -1437,7 +1437,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/series.rs",
-     "line": 88,
+     "line": 130,
      "text": "A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by"
     },
     {
@@ -1462,7 +1462,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 166,
+     "line": 167,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -1549,7 +1549,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 173,
+     "line": 174,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -1629,7 +1629,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 165,
+     "line": 166,
      "text": "\"Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm \""
     },
     {
@@ -1657,8 +1657,66 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 355,
+     "line": 371,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
+    }
+   ]
+  },
+  {
+   "key": "scrip_guide",
+   "authors": "Jones, P. W.",
+   "year": 1998,
+   "title": "A user's guide for SCRIP: a spherical coordinate remapping and interpolation package, version 1.5",
+   "kind": "report",
+   "in": "Los Alamos National Laboratory; distributed with SCRIP's source",
+   "url": "https://github.com/SCRIP-Project/SCRIP/blob/master/SCRIP/doc/SCRIPusers.pdf",
+   "note": "Chapter \"Conservative Remapping\": the destination flux as the area integral of the source over the destination cell, divided by its area (\"destarea\"), or by the part of it the source covers (\"fracarea\"); first order when the source is constant across a cell. The guide is undated; its copyright runs 1997-1998.",
+   "checked": "The guide's LaTeX source in the SCRIP repository read, chapter Conservative Remapping, 28 Nov 2026",
+   "citation": "Jones, P. W. (1998). A user's guide for SCRIP: a spherical coordinate remapping and interpolation package, version 1.5. Los Alamos National Laboratory; distributed with SCRIP's source. https://github.com/SCRIP-Project/SCRIP/blob/master/SCRIP/doc/SCRIPusers.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/layers.py",
+     "line": 11,
+     "text": "(1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter"
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 199,
+     "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
+    },
+    {
+     "file": "tools/validation/bay_layers/README.md",
+     "line": 9,
+     "text": "The cast is put into the same thirds by the same law**, against the depth at the station: NOAA's still depth at its nearest node plus that hour's water level (median 14.0 m). A cast runs from 0.5 m be"
+    }
+   ]
+  },
+  {
+   "key": "jones1999",
+   "authors": "Jones, P. W.",
+   "year": 1999,
+   "title": "First- and second-order conservative remapping schemes for grids in spherical coordinates",
+   "kind": "paper",
+   "in": "Monthly Weather Review 127(9), 2204-2210",
+   "doi": "10.1175/1520-0493(1999)127<2204:FASOCR>2.0.CO;2",
+   "note": "The first-order conservative remapping the layer remapping uses, over depth instead of area: a destination cell's value is the source values weighted by their overlap with it, over its own size. The journal's page refuses automated reading; the method was read in the author's SCRIP user's guide (scrip_guide), which summarises the paper.",
+   "checked": "Crossref record of the DOI, 28 Nov 2026",
+   "citation": "Jones, P. W. (1999). First- and second-order conservative remapping schemes for grids in spherical coordinates. Monthly Weather Review 127(9), 2204-2210. https://doi.org/10.1175/1520-0493(1999)127<2204:FASOCR>2.0.CO;2",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/layers.py",
+     "line": 11,
+     "text": "(1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter"
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 199,
+     "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
+    },
+    {
+     "file": "tools/validation/bay_layers/README.md",
+     "line": 3,
+     "text": "The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel"
     }
    ]
   },
@@ -1737,7 +1795,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 173,
+     "line": 174,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -1761,12 +1819,12 @@
    "used": [
     {
      "file": "python/fdmr_plugins/fvcom/correct.py",
-     "line": 297,
+     "line": 323,
      "text": "the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to"
     },
     {
      "file": "python/fdmr_runner/bay.py",
-     "line": 510,
+     "line": 559,
      "text": "correlation (Kundu 1976, ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's"
     }
    ]
@@ -1785,7 +1843,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 181,
+     "line": 182,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -1818,7 +1876,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 355,
+     "line": 371,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -1837,7 +1895,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 181,
+     "line": 182,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -1901,7 +1959,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 349,
+     "line": 365,
      "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
     }
    ]
@@ -1919,7 +1977,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 363,
+     "line": 379,
      "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
     }
    ]
@@ -2350,7 +2408,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 371,
+     "line": 387,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -2512,7 +2570,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 25,
+     "line": 26,
      "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
     },
     {
@@ -2539,7 +2597,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 25,
+     "line": 26,
      "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
     },
     {
@@ -2566,17 +2624,17 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 138,
+     "line": 139,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 22,
+     "line": 23,
      "text": "forecast_hours = { file = \"bay.toml\", at = \"forecast_hours\", unit = \"h\", source = \"ref:noaa_ofs\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 24,
+     "line": 25,
      "text": "extension = { file = \"bay.toml\", at = \"extension\", source = [\"ref:noaa_ofs\", \"ref:cdec\"] }"
     }
    ]
@@ -2914,7 +2972,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 174,
+     "line": 175,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -2937,7 +2995,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 144,
+     "line": 145,
      "text": "\"Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; \""
     }
    ]
@@ -3055,7 +3113,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 173,
+     "line": 174,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -3079,7 +3137,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 359,
+     "line": 375,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
     },
     {
@@ -3091,6 +3149,31 @@
      "file": "regions/sf-bay-delta/dsm2.toml",
      "line": 710,
      "text": "(ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa"
+    }
+   ]
+  },
+  {
+   "key": "usgs_sfbay_wq",
+   "authors": "Schraga, T. S., Nejad, E. S., Martin, C. A., and Cloern, J. E.",
+   "year": 2018,
+   "title": "USGS measurements of water quality in San Francisco Bay (CA), 2016-2021 (ver. 4.0, March 2023)",
+   "kind": "data",
+   "in": "U.S. Geological Survey data release",
+   "doi": "10.5066/F7D21WGF",
+   "url": "https://sfbay.wr.usgs.gov/water-quality-database",
+   "note": "USGS's water-quality cruises from the South Bay to Rio Vista: CTD profiles in 1 m bins (each the mean of 0.5 m above and below the depth given), local time (PST or PDT). The data release holds 2016-2021; the cruises since are served by the project's own database (the url), year by year, which is where the 2025-2026 casts compared here come from.",
+   "checked": "DataCite record of the DOI (first published 2018; this version 4.0, March 2023); the database's page and glossary read, and its 2024-2026 cruise data fetched, 28 Nov 2026",
+   "citation": "Schraga, T. S., Nejad, E. S., Martin, C. A., and Cloern, J. E. (2018). USGS measurements of water quality in San Francisco Bay (CA), 2016-2021 (ver. 4.0, March 2023). U.S. Geological Survey data release. https://doi.org/10.5066/F7D21WGF",
+   "used": [
+    {
+     "file": "tools/validation/bay_layers/README.md",
+     "line": 3,
+     "text": "The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel"
+    },
+    {
+     "file": "tools/validation/bay_layers/compare.py",
+     "line": 3,
+     "text": "For every USGS water-quality cruise cast (ref:usgs_sfbay_wq; CTD profiles in"
     }
    ]
   },
@@ -3113,7 +3196,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 145,
+     "line": 146,
      "text": "\"constituent speeds from Schureman 1958 (ref:schureman1958)\","
     }
    ]
@@ -3131,7 +3214,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 174,
+     "line": 175,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -3154,7 +3237,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 148,
+     "line": 149,
      "text": "\"Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m \""
     }
    ]
@@ -3172,7 +3255,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 141,
+     "line": 142,
      "text": "\"(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)\","
     }
    ]
@@ -3266,7 +3349,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 166,
+     "line": 167,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -3394,7 +3477,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/bay.toml",
-     "line": 328,
+     "line": 348,
      "text": "ref:terrill2006). It covers the"
     }
    ]
@@ -3536,6 +3619,24 @@
      "file": "regions/sf-bay-delta/blocks/delta.toml",
      "line": 32,
      "text": "island_water_use = { file = \"dsm2.toml\", at = \"depletion\", source = [\"ref:usbr_cvo\", \"ref:dwr2026dsm2input\"] }"
+    }
+   ]
+  },
+  {
+   "key": "usgs_sfbay_stations",
+   "authors": "U.S. Geological Survey",
+   "year": 2022,
+   "title": "Sampling locations: Water Quality of San Francisco Bay project",
+   "kind": "web",
+   "url": "http://web.archive.org/web/20220626082059/https://www.usgs.gov/mission-areas/water-resources/science/sampling-locations-water-quality-san-francisco-bay-project",
+   "note": "The cruise stations' latitude and longitude. The live page (usgs.gov) timed out on 28 Nov 2026; this is the Internet Archive's copy of 26 Jun 2022.",
+   "checked": "The archived page's table read, 28 Nov 2026",
+   "citation": "U.S. Geological Survey (2022). Sampling locations: Water Quality of San Francisco Bay project. http://web.archive.org/web/20220626082059/https://www.usgs.gov/mission-areas/water-resources/science/sampling-locations-water-quality-san-francisco-bay-project",
+   "used": [
+    {
+     "file": "tools/validation/bay_layers/README.md",
+     "line": 3,
+     "text": "The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel"
     }
    ]
   },
@@ -3728,7 +3829,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
-     "line": 25,
+     "line": 26,
      "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
     },
     {
@@ -3840,7 +3941,7 @@
     },
     {
      "file": "regions/sf-bay-delta/bay.toml",
-     "line": 327,
+     "line": 347,
      "text": "for legal use\"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,"
     }
    ]
@@ -3863,7 +3964,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 189,
+     "line": 190,
      "text": "\"salinity-from-conductance\": [Maths(\"pss-78\", \"Practical salinity from specific conductance\", \"UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)\","
     }
    ]
@@ -3998,7 +4099,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 188,
+     "line": 189,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]

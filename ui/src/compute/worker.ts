@@ -194,8 +194,13 @@ interface Mesh {
   engine: MeshEngine | null;
   dayNames: string[];
   quality: Uint8Array[] | null;
+  /** Its fields in layers, where it publishes them (index.json `layered`), and their day files once a layer is shown. */
+  layered: { fields: string[]; days: string[]; count: number } | null;
+  layers: Uint8Array[] | null;
 }
 const meshes: Mesh[] = [];
+/** The depth layer shown, counted from the surface; null for the depth mean. */
+let depth: number | null = null;
 
 const post = (reply: Reply, transfer: Transferable[] = []) =>
   (self as unknown as Worker).postMessage(reply, transfer);
@@ -237,7 +242,9 @@ async function open(cycle: string, reach: string, n: number): Promise<void> {
   const netReaches = ix.reaches.filter((r) => r.network);
   const lineReaches = ix.reaches.filter((r) => r.kind === "river-routing" && r.id !== reach);
   const meshReaches = ix.reaches.filter((r) => r.dims === 2);
-  post({ type: "ready", start, end, now, timezone: ix.timezone ?? "UTC", length: engine!.length(), certainty, step, networks: netReaches.map((r) => r.id), meshes: meshReaches.map((r) => r.id), lines: lineReaches.map((r) => r.id) });
+  // The depth layers a mesh reach publishes (the first such reach's names: one scheme is shown at a time).
+  const depthLayers = meshReaches.find((r) => r.layered?.names.length)?.layered?.names ?? [];
+  post({ type: "ready", start, end, now, timezone: ix.timezone ?? "UTC", length: engine!.length(), certainty, step, networks: netReaches.map((r) => r.id), meshes: meshReaches.map((r) => r.id), lines: lineReaches.map((r) => r.id), depthLayers });
   frame();
   // Network and mesh reaches load in the background: the river is ready to play first.
   for (const r of lineReaches) void loadLine(cycle, r.id, r.time?.days ?? ix.time.days);
@@ -373,9 +380,29 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
     engine: null,
     dayNames: meshDays,
     quality: null,
+    layered: (() => {
+      const l = index?.reaches.find((r) => r.id === id)?.layered;
+      return l ? { fields: l.fields, days: l.days, count: l.names.length } : null;
+    })(),
+    layers: null,
   });
   if (QUALITY_LAYERS.has(layer)) await loadQuality();
+  if (depth !== null) await loadLayers();
   rebuildSoon();
+}
+
+/** Fetch the layered day files of every mesh publishing them and not holding them yet, and load them. */
+async function loadLayers(): Promise<void> {
+  await Promise.all(meshes.filter((m) => m.layered && !m.layers).map(async (m) => {
+    m.layers = present(await Promise.all(m.layered!.days.map((d) => bytes(`${cycleUrl}/${m.id}/${d}.layers.fdf`))));
+    for (const b of m.layers) m.engine?.load_layers(b);
+  }));
+}
+
+/** The fields a mesh's engine is asked for: in the depth layer shown, where it publishes that field in layers. */
+function meshFields(m: Mesh): string[] {
+  const l = m.layered;
+  return fieldsFor("mesh").map((f) => (depth !== null && l && depth < l.count && l.fields.includes(f) ? `${f}@${depth}` : f));
 }
 
 /** Layers that need the water-quality files. */
@@ -502,6 +529,7 @@ function build(t: number): void {
     for (const b of m.days) me.load_day(b);
     for (const r of m.releases) me.add_release(r.triangle, r.w1, r.w2, r.start, r.duration, r.mass, hl(r.halfLife), r.parcels);
     for (const b of m.quality ?? []) me.load_quality(b);
+    for (const b of m.layers ?? []) me.load_layers(b);
     if (netFlow) me.set_net_flow(true);
     m.engine = me;
   }
@@ -702,7 +730,7 @@ function networkFrame(n: Net, t: number): NetworkFrame {
 
 /** A mesh reach at this moment, from its engine's one frame (#98). */
 function meshFrame(m: Mesh, t: number): MeshFrame {
-  const f = m.engine!.frame(fieldsFor("mesh"), lessMean());
+  const f = m.engine!.frame(meshFields(m), lessMean());
   const out = {
     id: m.id,
     certainty: reachCertainty(m.id, t),
@@ -835,6 +863,10 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
       case "layer":
         layer = r.layer;
         if (QUALITY_LAYERS.has(layer)) await loadQuality();
+        break;
+      case "depth":
+        depth = r.depth;
+        if (depth !== null) await loadLayers();
         break;
       case "clear":
         riverReleases = [];

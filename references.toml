@@ -1204,3 +1204,43 @@ kind = "paper"
 in = "Cartographica 10(2), 112-122"
 doi = "10.3138/FM57-6770-U75U-7727"
 checked = "Crossref record of the DOI, 28 Nov 2026"
+
+[jones1999]
+authors = "Jones, P. W."
+year = 1999
+title = "First- and second-order conservative remapping schemes for grids in spherical coordinates"
+kind = "paper"
+in = "Monthly Weather Review 127(9), 2204-2210"
+doi = "10.1175/1520-0493(1999)127<2204:FASOCR>2.0.CO;2"
+note = "The first-order conservative remapping the layer remapping uses, over depth instead of area: a destination cell's value is the source values weighted by their overlap with it, over its own size. The journal's page refuses automated reading; the method was read in the author's SCRIP user's guide (scrip_guide), which summarises the paper."
+checked = "Crossref record of the DOI, 28 Nov 2026"
+
+[scrip_guide]
+authors = "Jones, P. W."
+year = 1998
+title = "A user's guide for SCRIP: a spherical coordinate remapping and interpolation package, version 1.5"
+kind = "report"
+in = "Los Alamos National Laboratory; distributed with SCRIP's source"
+url = "https://github.com/SCRIP-Project/SCRIP/blob/master/SCRIP/doc/SCRIPusers.pdf"
+note = "Chapter \"Conservative Remapping\": the destination flux as the area integral of the source over the destination cell, divided by its area (\"destarea\"), or by the part of it the source covers (\"fracarea\"); first order when the source is constant across a cell. The guide is undated; its copyright runs 1997-1998."
+checked = "The guide's LaTeX source in the SCRIP repository read, chapter Conservative Remapping, 28 Nov 2026"
+
+[usgs_sfbay_wq]
+authors = "Schraga, T. S., Nejad, E. S., Martin, C. A., and Cloern, J. E."
+year = 2018
+title = "USGS measurements of water quality in San Francisco Bay (CA), 2016-2021 (ver. 4.0, March 2023)"
+kind = "data"
+in = "U.S. Geological Survey data release"
+doi = "10.5066/F7D21WGF"
+url = "https://sfbay.wr.usgs.gov/water-quality-database"
+note = "USGS's water-quality cruises from the South Bay to Rio Vista: CTD profiles in 1 m bins (each the mean of 0.5 m above and below the depth given), local time (PST or PDT). The data release holds 2016-2021; the cruises since are served by the project's own database (the url), year by year, which is where the 2025-2026 casts compared here come from."
+checked = "DataCite record of the DOI (first published 2018; this version 4.0, March 2023); the database's page and glossary read, and its 2024-2026 cruise data fetched, 28 Nov 2026"
+
+[usgs_sfbay_stations]
+authors = "U.S. Geological Survey"
+year = 2022
+title = "Sampling locations: Water Quality of San Francisco Bay project"
+kind = "web"
+url = "http://web.archive.org/web/20220626082059/https://www.usgs.gov/mission-areas/water-resources/science/sampling-locations-water-quality-san-francisco-bay-project"
+note = "The cruise stations' latitude and longitude. The live page (usgs.gov) timed out on 28 Nov 2026; this is the Internet Archive's copy of 26 Jun 2022."
+checked = "The archived page's table read, 28 Nov 2026"

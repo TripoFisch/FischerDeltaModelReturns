@@ -27,6 +27,8 @@ export interface ReachEntry {
   source_groups?: { id: string; label?: string; colour?: string }[];
   /** A network reach with a sediment run: the mud's settling velocity (#16). */
   sediment?: { settling_velocity_m_s: number };
+  /** A mesh reach with fields in layers too (version 1.2, #122): `<day>.layers.fdf` for each of `days`. */
+  layered?: { file: string; scheme: string; bounds: number[]; names: string[]; fields: string[]; days: string[] };
 }
 
 /** Where a join's line crosses a channel: the part beyond `at` on the

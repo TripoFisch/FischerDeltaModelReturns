@@ -695,10 +695,12 @@ def publish(
             joins.append({"from": h["from"], "to": h["to"], "outlets": [{"export": i["export"], "node": i["node"]} for i in g["inlets"]]})
     if joins:
         index["handoffs"] = joins  # format 1.1: where parcels leaving one reach enter the next
-    # The version from what was written: 1.1's handoffs, or a reach on its own
-    # time axis or of another dimension, else 1.0 (#80).
+    # The version from what was written: 1.2's layered fields; 1.1's handoffs,
+    # or a reach on its own time axis or of another dimension; else 1.0 (#80).
     if index.get("handoffs") or any(r.get("time") or r.get("dims", 1) != 1 for r in index["reaches"]):
         index["format_version"] = [1, 1]
+    if any(r.get("layered") for r in index["reaches"]):
+        index["format_version"] = [1, 2]  # 1.2: a reach's fields in layers too (#122)
     if hindcast:
         index["hindcast"] = {"as_of": utc(now), "inputs": forecast.HINDCAST_NOTE}
     # What is drawn over the water: X2, the stations' readings (fdmr_runner.overlays).
