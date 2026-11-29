@@ -31,7 +31,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,6 +40,7 @@ import numpy as np
 
 from fdmr_plugins.dsm2 import driver, network, operate, output
 from fdmr_plugins.dsm2.network import CFS
+from fdmr_runner.scores import scores
 
 DSSTOOL = "/srv/fdmr-data/dsm2/bin/dsstool"
 DAY = 86_400
@@ -163,23 +163,6 @@ def output_stations(tf: Path, names: list[str]) -> list[tuple[str, int, float]]:
             ch = int(r["chan_no"])
             out.append((name.upper(), ch, chans[ch] if where == "length" else float(where)))
     return out
-
-
-def scores(model: np.ndarray, meas: np.ndarray) -> dict:
-    """Bias, RMSE, correlation and Kling-Gupta efficiency (Gupta et al. 2009,
-    ref:gupta2009) of a model series against measurements, where both have values."""
-    m, o = np.asarray(model, dtype=float), np.asarray(meas, dtype=float)
-    ok = np.isfinite(m) & np.isfinite(o)
-    if ok.sum() < 3:
-        return {"n": int(ok.sum())}
-    m, o = m[ok], o[ok]
-    r = float(np.corrcoef(m, o)[0, 1]) if m.std() > 0 and o.std() > 0 else float("nan")
-    alpha = m.std() / o.std() if o.std() > 0 else float("nan")
-    beta = m.mean() / o.mean() if o.mean() != 0 else float("nan")
-    kge = 1 - math.sqrt((r - 1) ** 2 + (alpha - 1) ** 2 + (beta - 1) ** 2)
-    return {"n": int(ok.sum()), "measured_mean": round(float(o.mean()), 2), "model_mean": round(float(m.mean()), 2),
-            "bias": round(float((m - o).mean()), 3), "rmse": round(float(np.sqrt(((m - o) ** 2).mean())), 3),
-            "mae": round(float(np.abs(m - o).mean()), 3), "r": round(r, 4), "kge": round(kge, 4)}
 
 
 def tidal(x: np.ndarray) -> np.ndarray:

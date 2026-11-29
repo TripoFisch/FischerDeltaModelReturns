@@ -704,8 +704,10 @@ Checked: Citation from Crossref's record of the DOI, 29 Nov 2026
 
 Used in:
 
+- `python/fdmr_runner/scores.py:8`: KGE, the Kling-Gupta efficiency (Gupta et al. 2009, ref:gupta2009):
+- `python/tests/test_scores.py:2`: and Kling-Gupta efficiency (ref:gupta2009), on cases worked by hand."""
 - `tools/validation/solver/driver_126.py:21`: bias, RMSE, correlation and Kling-Gupta efficiency (ref:gupta2009).
-- `tools/validation/solver/driver_126.py:170`: ref:gupta2009) of a model series against measurements, where both have values."""
+- `tools/validation/transport/baseline_124.py:15`: (fdmr_runner.scores, ref:gupta2009), and the mean absolute difference the
 
 ## hartman2026smscg
 

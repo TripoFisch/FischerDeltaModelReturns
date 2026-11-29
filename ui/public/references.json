@@ -1666,14 +1666,24 @@
    "citation": "Gupta, H. V., Kling, H., Yilmaz, K. K. and Martinez, G. F. (2009). Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling. Journal of Hydrology 377(1-2), 80-91. https://doi.org/10.1016/j.jhydrol.2009.08.003",
    "used": [
     {
+     "file": "python/fdmr_runner/scores.py",
+     "line": 8,
+     "text": "KGE, the Kling-Gupta efficiency (Gupta et al. 2009, ref:gupta2009):"
+    },
+    {
+     "file": "python/tests/test_scores.py",
+     "line": 2,
+     "text": "and Kling-Gupta efficiency (ref:gupta2009), on cases worked by hand.\"\"\""
+    },
+    {
      "file": "tools/validation/solver/driver_126.py",
      "line": 21,
      "text": "bias, RMSE, correlation and Kling-Gupta efficiency (ref:gupta2009)."
     },
     {
-     "file": "tools/validation/solver/driver_126.py",
-     "line": 170,
-     "text": "ref:gupta2009) of a model series against measurements, where both have values.\"\"\""
+     "file": "tools/validation/transport/baseline_124.py",
+     "line": 15,
+     "text": "(fdmr_runner.scores, ref:gupta2009), and the mean absolute difference the"
     }
    ]
   },
