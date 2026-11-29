@@ -12,7 +12,7 @@ transport is moved onto our own blocks.
    (fdmr_runner.delta.check).
 
 Each with bias, RMSE, correlation and Kling-Gupta efficiency
-(fdmr_runner.scores, ref:gupta2009), and the mean absolute difference the
+(fdmr_plugins.measures, ref:gupta2009), and the mean absolute difference the
 experiments page publishes. Reads only.
 
 usage (on the runner, from python/):
@@ -32,10 +32,21 @@ from pathlib import Path
 import numpy as np
 
 from fdmr_runner import experiment
-from fdmr_runner.scores import scores
+from fdmr_plugins.measures import pairs, standard
 
 DAY = 86_400
 STEP = 900
+
+
+def scores(model, measured) -> dict:
+    """The standard measures (fdmr_plugins.measures, #103: bias, RMSE,
+    correlation, Kling-Gupta efficiency, ref:gupta2009, and the rest) of a
+    model series against the measured, and the mean absolute difference the
+    cycle and the experiments page publish."""
+    s = standard(measured, model)
+    o, m = pairs(measured, model)
+    s["mae"] = round(float(np.abs(m - o).mean()), 3) if o.size else None
+    return s
 
 
 def experiments(region: Path, work: Path) -> list[dict]:
@@ -115,13 +126,13 @@ def main() -> None:
     if a.work:
         res["experiments"] = experiments(a.region, a.work)
         flat = [{"experiment": r["experiment"], "scenario": r["scenario"], "station": r["station"], "quantity": r["quantity"],
-                 **{k: r.get("judged", {}).get(k) for k in ("days", "measured_mean", "model_mean", "bias", "rmse", "mae", "r", "kge")}}
+                 **{k: r.get("judged", {}).get(k) for k in ("days", "observed_mean", "modelled_mean", "bias", "rmse", "mae", "correlation", "kge")}}
                 for r in res["experiments"] if "error" not in r and r["as_built"]]
-        print(table(flat, ["experiment", "scenario", "station", "quantity", "days", "measured_mean", "model_mean", "bias",
-                           "rmse", "mae", "r", "kge"]))
+        print(table(flat, ["experiment", "scenario", "station", "quantity", "days", "observed_mean", "modelled_mean", "bias",
+                           "rmse", "mae", "correlation", "kge"]))
     if a.run and a.store:
         res["live"] = {"run": a.run.name, "checks": live(a.region, a.run, a.store)}
-        print(table(res["live"]["checks"], ["name", "output", "n", "measured_mean", "model_mean", "bias", "rmse", "mae", "r", "kge"]))
+        print(table(res["live"]["checks"], ["name", "output", "n", "observed_mean", "modelled_mean", "bias", "rmse", "mae", "correlation", "kge"]))
     if a.json:
         a.json.write_text(json.dumps(res, indent=1))
 

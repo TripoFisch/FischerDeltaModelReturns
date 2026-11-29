@@ -40,11 +40,22 @@ import numpy as np
 
 from fdmr_plugins.dsm2 import driver, network, operate, output
 from fdmr_plugins.dsm2.network import CFS
-from fdmr_runner.scores import scores
+from fdmr_plugins.measures import pairs, standard
 
 DSSTOOL = "/srv/fdmr-data/dsm2/bin/dsstool"
 DAY = 86_400
 STEP = 900  # s: the cycle's check grid
+
+
+def scores(model, measured) -> dict:
+    """The standard measures (fdmr_plugins.measures, #103: bias, RMSE,
+    correlation, Kling-Gupta efficiency, ref:gupta2009, and the rest) of a
+    model series against the measured, and the mean absolute difference the
+    cycle and the experiments page publish."""
+    s = standard(measured, model)
+    o, m = pairs(measured, model)
+    s["mae"] = round(float(np.abs(m - o).mean()), 3) if o.size else None
+    return s
 
 
 def _s(b) -> str:

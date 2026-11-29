@@ -1,0 +1,102 @@
+# Published skill of the models the field already accepts, to set beside our
+# own checks in the validation report (tools/validation_doc.py, #103). Each
+# row is a number as its source prints it, with the page or table it is on.
+# `filtered` is true for a tidally averaged (filtered) series, false for the
+# raw tidal series. Units as published; cfs is also shown in m3/s.
+
+[[benchmark]]
+region = "sf-bay-delta"
+model = "DSM2 v8.2.0 (DWR), calibration WY2011-2012"
+source = "ref:dwr2022dsm2cal, Fig 1-2(d), p. 1-12"
+quantity = "flow"
+station = "Sacramento River at Rio Vista (RSAC101)"
+filtered = true
+stats = { r2 = 0.96, mean_error_cfs = 791.55, rmse_cfs = 5280.0 }
+note = "Tidal amplitude error -8.01%, phase error -32.45 min."
+
+[[benchmark]]
+region = "sf-bay-delta"
+model = "DSM2 v8.2.0 (DWR), calibration WY2011-2012"
+source = "ref:dwr2022dsm2cal, Fig 1-6(d), p. 1-16"
+quantity = "flow"
+station = "San Joaquin River at Jersey Point (RSAN018)"
+filtered = true
+stats = { r2 = 0.91, mean_error_cfs = 364.58, rmse_cfs = 3710.0 }
+note = "Tidal amplitude error -18.09%, phase error -34.01 min."
+
+[[benchmark]]
+region = "sf-bay-delta"
+model = "DSM2 v8.2.0 (DWR), calibration WY2010-2017"
+source = "ref:dwr2022dsm2cal, Fig 1-14(c), p. 1-29"
+quantity = "EC"
+station = "Sacramento River at Emmaton (RSAC092)"
+filtered = true
+stats = { r2 = 0.92, mean_error_uS_cm = -36.87, rmse_uS_cm = 428.0 }
+
+[[benchmark]]
+region = "sf-bay-delta"
+model = "DSM2 v8.2.0 (DWR), calibration WY2010-2017"
+source = "ref:dwr2022dsm2cal, Fig 1-17(c), p. 1-32"
+quantity = "EC"
+station = "San Joaquin River at Jersey Point (RSAN018)"
+filtered = true
+stats = { r2 = 0.91, mean_error_uS_cm = -41.16, rmse_uS_cm = 207.0 }
+
+[[benchmark]]
+region = "sf-bay-delta"
+model = "DSM2 2009 recalibration (CH2M HILL for DWR), WY2001-2008"
+source = "ref:ch2mhill2009, Table 6-3 (PDF p. 88)"
+quantity = "EC"
+station = "RMSE at 8 stations: Rio Vista 50, Emmaton 307, Collinsville 796, Martinez 1621, Jersey Point 270, Antioch 585, Old River at Bacon Island 79, Clifton Court 69"
+filtered = true
+stats = { rmse_uS_cm_rio_vista = 50.0, rmse_uS_cm_emmaton = 307.0, rmse_uS_cm_jersey_point = 270.0, rmse_uS_cm_antioch = 585.0 }
+note = "The same table gives the 2000 calibration beside it (Emmaton 350, Jersey Point 322, Antioch 686)."
+
+[[benchmark]]
+region = "sf-bay-delta"
+model = "DSM2 2009 recalibration (CH2M HILL for DWR), WY2002"
+source = "ref:ch2mhill2009, section 4.5, Figs 4-4 and 4-13, pp. 4-3 to 4-5"
+quantity = "flow and stage (tidal)"
+station = "Sacramento River at Rio Vista"
+filtered = false
+stats = { flow_phase_lag_min = 38.0, flow_range_error_pct = -2.2, stage_phase_lag_min = 4.0, stage_range_error_pct = 11.0 }
+note = "Stage phase errors elsewhere up to 32 min (Freeport, Head of Old River)."
+
+[[benchmark]]
+region = "sf-bay-delta"
+model = "Bay-Delta SCHISM (SELFE, DWR), 2009-2010"
+source = "ref:ateljevich2014, Fig 7-12, p. 7-16"
+quantity = "stage"
+station = "Old River at Bacon Island"
+filtered = false
+stats = { rmse_m = 0.125, lag_min = -20.0, nse = 0.860, r = 0.983 }
+note = "NSE and R after phase correction; RMSE without."
+
+[[benchmark]]
+region = "sf-bay-delta"
+model = "Bay-Delta SCHISM (SELFE, DWR), 2009-2010"
+source = "ref:ateljevich2014, Figs 7-22 and 7-23, p. 7-23"
+quantity = "salinity"
+station = "Benicia (surface); Rock Slough"
+filtered = false
+stats = { rmse_psu_benicia = 1.761, nse_benicia = 0.889, rmse_psu_rock_slough = 0.078, nse_rock_slough = 0.263 }
+
+[[benchmark]]
+region = "sf-bay-delta"
+model = "SFBOFS (NOAA, FVCOM), hindcast of 1979-1980"
+source = "ref:schmalz2014, Table 5.4, p. 279"
+quantity = "water level"
+station = "San Francisco 9414290; Alameda 9414750; Port Chicago 9415144"
+filtered = false
+stats = { rmse_cm_san_francisco_low = 5.0, rmse_cm_san_francisco_high = 8.0, rmse_cm_port_chicago_low = 6.0, rmse_cm_port_chicago_high = 10.0 }
+note = "Half-month RMSEs; Alameda 6-7 cm."
+
+[[benchmark]]
+region = "all"
+model = "NOAA's criteria for an operational forecast system"
+source = "ref:hess2003, sections 2.7, 3.2 and 5"
+quantity = "water level, currents, salinity, temperature"
+station = "every station"
+filtered = false
+stats = { cf_target_pct = 90.0, water_level_x_cm = 15.0, current_speed_x_cm_s = 26.0, salinity_x = 3.5, temperature_x_c = 7.7 }
+note = "The central frequency CF(X), the share of errors within +-X, should be at least 90%; and a model must beat both the tide alone and the tide with persistence."

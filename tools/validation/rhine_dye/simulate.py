@@ -1,40 +1,45 @@
 """Bimmen -> downstream: the measured Bimmen curve sent down a reach by the
-engine's physics (#29: parabolic shear profile, lateral mixing 0.23 d u*,
-reflected at the banks) plus transient storage in groyne fields (dead-zone
-ratio beta = storage / flowing volume; a parcel in the flow enters storage at
-rate a (1/s), leaves at a / beta, returning anywhere across the flow, REENTER). Prints the arrival
-curve's moments and peak for each exchange rate a, to compare with the
-measured downstream curve.
+engine's own parcel physics, through the Python bindings (crates/fdmr-py,
+#127): fdmr_math::parcel::reach_arrivals, which takes each parcel through
+storage_step (dead_zone_switch, DEAD_ZONE_EXCHANGE) and step_shear
+(shear_profile_c, lateral mixing 0.23 d u*, reflected at the banks) in the
+order the river tracer does (crates/fdmr-compute river.rs). A parcel in the
+flow enters groyne-field storage at DEAD_ZONE_EXCHANGE (1/s) and leaves at
+that rate over beta, the dead-zone ratio, coming back anywhere across the
+flow. Prints the arrival curve's moments and peak, with and without storage,
+to compare with the measured downstream curve.
 
-A STAND-ALONE MODEL: this script checks a parallel numpy copy of the engine's
-physics, not the code the map runs. The engine's own steps are
-fdmr_math::parcel::step_shear and dead_zone_switch, with
-fdmr_math::dispersion::shear_profile_c and DEAD_ZONE_EXCHANGE, called by
-crates/fdmr-compute (river.rs). The Python bindings (crates/fdmr-py) expose
-none of these, so they cannot be driven from here yet (issue #99). The copy
-differs from the engine in small ways: it moves a parcel and then switches it
-into or out of storage (the engine switches first), reflects at a bank once
-per step (the engine until the parcel is inside), and starts the cloud with
-its equilibrium share in storage."""
+Only the release times (drawn from the measured Bimmen curve) and the
+moments of the curves are worked out here; the physics is the engine's.
+
+Usage:
+  python simulate.py                 both June 1991 reaches, as the README's table
+  python simulate.py --write         and write them to results.json
+  python simulate.py --check         fail if results.json is not what the engine gives now
+  python simulate.py FIG.json BETA L U W DEPTH USTAR
+"""
 import json
 import sys
+from pathlib import Path
 
 import numpy as np
 
-REENTER = "anywhere"
-# The strength c of the cross-channel velocity profile u = U (1 + c (1/3 - eta^2)),
-# as fdmr_math::dispersion::shear_profile_c sets it. For this profile with
-# lateral mixing eps, Taylor's long-time dispersion (1/(W eps)) * integral of
-# q^2 dy comes to K = c^2 U^2 W^2 / (472.5 eps): with eta = 2y/W - 1,
-# q = U c W (eta - eta^3) / 6, and (eta - eta^3)^2 integrates to 16/105 over
-# -1..1, so K = c^2 U^2 W^2 / (72 eps) * 16/105, and 72 * 105 / 16 = 472.5.
-# c is chosen so that K equals Fischer's K = 0.011 U^2 W^2 / (d u*)
-# (ref:fischer1979, chapter 5; fdmr_math::dispersion::fischer_k) when
-# eps = 0.23 d u*, Elder's lateral mixing as Fischer adopts it (ref:fischer1966,
-# section II-F, eq. 23; ELDER_LATERAL): c^2 = 0.011 * 472.5 * 0.23, c = 1.093.
-# The engine's test the_shear_profile_gives_fischers_k_by_taylors_integral checks it.
-C = (0.011 * 472.5 * 0.23) ** 0.5
-rng = np.random.default_rng(7)
+import fdmr_py
+
+HERE = Path(__file__).resolve().parent
+G = 9.81
+
+# The June 1991 reaches (van Mazijk 1996, ref:vanmazijk1996). Distances from
+# Rhine km: Bimmen 865.02, Vuren (Waal) 951.8, Hagestein (Lek) 946.5. Flow
+# velocities: Table 4.4.10, 1.082 m/s on the Waal and 0.70 m/s on the Lek.
+# Dead-zone ratios: Table 4.4.10, 0.2756 and 0.1715. Widths, slopes and
+# Chezy coefficients: the sourced channels in regions/rhine-meuse/region.toml
+# (Waal 260 m, 1.1e-4, C 45; Nederrijn-Lek 130 m, 1.26e-4, C 42); the depth is
+# the one Chezy gives at that velocity, d = (U/C)^2 / S, and u* = sqrt(g d S).
+REACHES = {
+    "Waal, fit": ("fig_4_4_20_bimmen_vuren.json", 0.2756, 86_780.0, 1.082, 260.0, 45.0, 1.1e-4),
+    "Lek, held out": ("fig_4_4_21_bimmen_hagestein.json", 0.1715, 81_480.0, 0.70, 130.0, 42.0, 1.26e-4),
+}
 
 
 def curve(pts):
@@ -57,50 +62,90 @@ def moments(g, c):
     return m0, mean, var**0.5, sk, float(c.max()), float(g[c.argmax()])
 
 
-def run(t_in, p_in, L, U, W, d, ustar, beta, a, n=40_000, dt=60.0):
-    # release times drawn from the Bimmen curve (flux-weighted: concentration x constant flow)
+def run(t_in, p_in, L, U, W, d, ustar, beta, n=40_000, dt=60.0, seed=7):
+    """The arrival curve at L, days: (bin centres, counts)."""
+    # Release times drawn from the Bimmen curve (flux-weighted: concentration x constant flow).
+    rng = np.random.default_rng(seed)
     g = np.arange(t_in[0], t_in[-1], 0.001)
     w = np.interp(g, t_in, p_in)
     t0 = rng.choice(g, size=n, p=w / w.sum()) * 86400
-    x = np.zeros(n)
-    eta = rng.uniform(-1, 1, n)
-    stored = np.zeros(n, bool)
-    if beta > 0 and a > 0:  # start in equilibrium between flow and storage
-        stored = rng.uniform(size=n) < beta / (1 + beta)
-    eps = 0.23 * d * ustar
-    arrive = np.full(n, np.nan)
-    t = t0.min()
-    while np.isnan(arrive).any() and t < 13 * 86400:
-        live = (t >= t0) & np.isnan(arrive)
-        flow = live & ~stored
-        x[flow] += U * (1 + C * (1 / 3 - eta[flow] ** 2)) * dt
-        eta[flow] += 2 / W * np.sqrt(2 * eps * dt) * rng.standard_normal(flow.sum())
-        eta = np.where(eta > 1, 2 - eta, np.where(eta < -1, -2 - eta, eta))
-        if beta > 0 and a > 0:
-            go_in = flow & (rng.uniform(size=n) < 1 - np.exp(-a * dt))
-            come_out = live & stored & (rng.uniform(size=n) < 1 - np.exp(-a / beta * dt))
-            stored = (stored | go_in) & ~come_out
-            eta[come_out] = rng.uniform(-1, 1, come_out.sum()) if REENTER == "anywhere" else np.sign(eta[come_out] + 1e-9) * 0.98
-        crossed = live & (x >= L)
-        arrive[crossed] = t
-        t += dt
+    eps = fdmr_py.ELDER_LATERAL * d * ustar
+    arrive = np.array(fdmr_py.reach_arrivals(t0.tolist(), L, U, W, eps, beta, dt, 13 * 86400.0, seed))
     days = arrive[np.isfinite(arrive)] / 86400
     h, e = np.histogram(days, bins=np.arange(5, 13, 0.02))
     return (e[:-1] + e[1:]) / 2, h.astype(float)
 
 
-if __name__ == "__main__":
-    d = json.load(open(sys.argv[1]))
-    beta = float(sys.argv[2])
-    L, U, W, depth, ustar = (float(v) for v in sys.argv[3:8])
+def measured(path):
+    d = json.load(open(path))
     bim = curve([(t, p) for t, p in d["squares"] if t < 8.4])
     down = curve([(t, p) for t, p in d["crosses"] if t > 6.7])
-    mb = moments(np.arange(bim[0][0], bim[0][-1], 0.002), np.interp(np.arange(bim[0][0], bim[0][-1], 0.002), *bim))
-    md = moments(np.arange(down[0][0], down[0][-1], 0.002), np.interp(np.arange(down[0][0], down[0][-1], 0.002), *down))
-    print(f"measured downstream: centroid {md[1]:.3f} d, sd {md[2]:.3f}, skew {md[3]:+.2f}, peak at {md[5]:.2f} d, peak/area {md[4]/md[0]:.2f}")
-    for a in [float(v) for v in (sys.argv[8].split(",") if len(sys.argv) > 8 else ["0", "1e-5", "2e-5", "3e-5"])]:
-        g, h = run(*bim, L, U, W, depth, ustar, beta if a > 0 else 0.0, a)
+    return bim, down
+
+
+def compare(path, beta, L, U, W, depth, ustar):
+    """Rows (run, centroid d, spread d, skew, peak d, shape RMSE 1/d): measured, no storage, storage."""
+    bim, down = measured(path)
+    grid = np.arange(down[0][0], down[0][-1], 0.002)
+    md = moments(grid, np.interp(grid, *down))
+    rows = [("measured", md[1], md[2], md[3], md[5], None)]
+    for label, b in (("no storage", 0.0), (f"storage, a = {fdmr_py.DEAD_ZONE_EXCHANGE:.0e}", beta)):
+        g, h = run(*bim, L, U, W, depth, ustar, b)
         m = moments(g, h)
         meas = np.interp(g, down[0], down[1], left=0.0, right=0.0)
         rmse = float(np.sqrt(np.mean((h / np.trapezoid(h, g) - meas / np.trapezoid(meas, g)) ** 2)))
-        print(f"a={a:7.0e}: centroid {m[1]:.3f} d, sd {m[2]:.3f}, skew {m[3]:+.2f}, peak at {m[5]:.2f} d, peak/area {m[4]/m[0]:.2f}, shape RMSE {rmse:.3f} /d")
+        rows.append((label, m[1], m[2], m[3], m[5], rmse))
+    return rows
+
+
+def hydraulics(U, C, S):
+    depth = (U / C) ** 2 / S
+    return depth, (G * depth * S) ** 0.5
+
+
+RESULTS = HERE / "results.json"
+KEYS = ("run", "centroid_d", "spread_d", "skew", "peak_d", "shape_rmse_per_d")
+
+
+def results():
+    """Every reach's rows, rounded as the README prints them: what results.json holds."""
+    out = {}
+    for reach, (fig, beta, L, U, W, C, S) in REACHES.items():
+        depth, ustar = hydraulics(U, C, S)
+        rows = compare(HERE / fig, beta, L, U, W, depth, ustar)
+        out[reach] = [dict(zip(KEYS, (label, round(c, 3), round(sd, 3), round(sk, 2), round(pk, 2),
+                                      None if r is None else round(r, 3))))
+                      for label, c, sd, sk, pk, r in rows]
+    return {"engine": "fdmr_math::parcel::reach_arrivals (fdmr_py), 40,000 parcels, dt 60 s, seed 7",
+            "reaches": out}
+
+
+def table(res):
+    out = ["| Reach | Run | Centroid (d) | Spread (d) | Skew | Peak (d) | Shape RMSE (1/d) |",
+           "|---|---|---|---|---|---|---|"]
+    for reach, rows in res["reaches"].items():
+        for i, r in enumerate(rows):
+            e = "" if r["shape_rmse_per_d"] is None else f"{r['shape_rmse_per_d']:.3f}"
+            out.append(f"| {reach if i == 0 else ''} | {r['run']} | {r['centroid_d']:.3f} | {r['spread_d']:.3f} "
+                       f"| {r['skew']:+.2f} | {r['peak_d']:.2f} | {e} |")
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 1 or sys.argv[1] in ("--write", "--check"):
+        res = results()
+        print(table(res))
+        text = json.dumps(res, indent=1) + "\n"
+        if sys.argv[1:] == ["--write"]:
+            RESULTS.write_text(text, encoding="utf-8")
+        elif sys.argv[1:] == ["--check"]:
+            old = RESULTS.read_text(encoding="utf-8") if RESULTS.exists() else ""
+            if old != text:
+                print(text)
+                sys.exit(f"{RESULTS.name} is not what the engine gives now: run simulate.py --write")
+    else:
+        beta = float(sys.argv[2])
+        L, U, W, depth, ustar = (float(v) for v in sys.argv[3:8])
+        for label, c, sd, sk, pk, rmse in compare(sys.argv[1], beta, L, U, W, depth, ustar):
+            tail = "" if rmse is None else f", shape RMSE {rmse:.3f} /d"
+            print(f"{label}: centroid {c:.3f} d, sd {sd:.3f}, skew {sk:+.2f}, peak at {pk:.2f} d{tail}")
