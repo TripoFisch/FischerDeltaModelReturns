@@ -2,7 +2,9 @@
 # One model-runner cycle for every region (specification 9.3, cadence in the
 # decisions log). Run by systemd timers as the fdmr user.
 #
-#   cycle.sh hourly    gauges and forecasts, then publish
+#   cycle.sh hourly    gauges and forecasts, a network built from open data
+#                      for every region that has one (fdmr_runner.network_run,
+#                      a reach in region.toml naming its `network`), then publish
 #   cycle.sh nightly   the same, plus channel measurements, recalibration and the
 #                      nightly regime (fdmr_runner.nightly: hindcast, scores, log)
 #   cycle.sh delta     the same as hourly, plus a DSM2 run for every region that
@@ -68,6 +70,17 @@ for region in $REGIONS; do
     echo "== $region: calibrate"
     step calibrate "$PY" -m fdmr_runner.calibrate "$rdir" "$store" "$DATA/calibration"
   fi
+  # A network built from open data (#152): our own solver on the store's
+  # readings, every cycle. About 4 s and well under 1 GB for the Rhine-Meuse's
+  # (29 Nov 2026); 10 minutes keeps a hang from holding the cycle.
+  network="$DATA/network/$region"
+  has_network=""
+  grep -q '^network = "' "$rdir/region.toml" && has_network=1
+  if [ -n "$has_network" ]; then
+    echo "== $region: network (our solver)"
+    mkdir -p "$network/published"
+    step network timeout 600 "$PY" -m fdmr_runner.network_run "$rdir" "$store" "$network/published"
+  fi
   delta="$DATA/delta/$region"
   if [ "$MODE" = delta ] && [ -f "$rdir/dsm2.toml" ]; then
     echo "== $region: DSM2"
@@ -99,6 +112,13 @@ for region in $REGIONS; do
     step coast "$PY" -m fdmr_runner.coast "$rdir" "$coast" --publish "$coast/published" --archive --archive-limit 64 \
       --store "$store" --bay "$bay/published/latest"
   fi
+  # What the Bay draws in from the sea and what leaves for good (#110):
+  # parcel runs on the Bay's published fields, nightly; the next Bay publish
+  # carries the result (exchange.json in its work dir).
+  if [ "$MODE" = nightly ] && [ -f "$rdir/exchange.toml" ] && [ -e "$bay/published/latest" ]; then
+    echo "== $region: exchange at the mouth (parcels)"
+    step exchange "$PY" -m fdmr_runner.exchange "$rdir" "$bay" --store "$store"
+  fi
   # Our own solver beside HYDRO over the run's last days (fdmr_runner.shadow,
   # #120): after everything the published run needs, and never failing the
   # cycle. A failure is recorded in the steps, so in the cycle's problems.
@@ -117,6 +137,7 @@ for region in $REGIONS; do
   [ -f "$rdir/bay.toml" ] && with="$with --with-reach $bay/published/latest"
   [ -f "$rdir/coast.toml" ] && with="$with --with-reach $coast/published/latest"
   [ -f "$rdir/canals.toml" ] && with="$with --with-reach $canals/published/latest"
+  [ -n "$has_network" ] && with="$with --with-reach $network/published/latest"
   echo "== $region: publish"
   # shellcheck disable=SC2086
   "$PY" -m fdmr_runner.publish "$rdir" "$store" "$DATA/publish/$region" \

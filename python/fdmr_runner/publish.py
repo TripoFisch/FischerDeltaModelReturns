@@ -25,6 +25,7 @@ import re
 import shutil
 import sys
 import time
+import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -755,8 +756,10 @@ def publish(
     from fdmr_plugins import registry
 
     chosen = {r["id"]: r.get("maths") for r in region.reaches}
+    runs = {r["id"]: r.get("parts") for r in region.reaches}  # a reach running only some of its kind's parts names them
     for r in index["reaches"]:
-        r["maths"] = registry.record(r["kind"], chosen.get(r["id"]))
+        rec = registry.record(r["kind"], chosen.get(r["id"]))
+        r["maths"] = {p: m for p, m in rec.items() if p in runs[r["id"]]} if runs.get(r["id"]) else rec
     ids = {r["id"] for r in index["reaches"]}
     joins = [{k: h[k] for k in ("from", "to", "node") if k in h} for h in region.handoffs if h["from"] in ids and h["to"] in ids and "node" in h]
     # A river reach ending on another (a tributary joining a river): where along it.
@@ -803,6 +806,8 @@ def publish(
         index["format_version"] = [1, 1]
     if any(r.get("layered") for r in index["reaches"]):
         index["format_version"] = [1, 2]  # 1.2: a reach's fields in layers too (#122)
+    if any(r.get("views") for r in index["reaches"]):
+        index["format_version"] = [1, 3]  # 1.3: a mesh reach's currents in views over the depth (#111)
     if hindcast:
         index["hindcast"] = {"as_of": utc(now), "inputs": forecast.HINDCAST_NOTE}
     # What is drawn over the water: X2, the stations' readings (fdmr_runner.overlays).
@@ -860,6 +865,12 @@ def publish(
     if not hindcast and charts.exists():
         shutil.copyfile(charts, cdir / "charts.json")
         index["charts"] = "charts.json"
+    # Places to start a spill at sea (#114): the region's own list, for the map's menu.
+    sp = Path(region_dir) / "spills.toml"
+    if not hindcast and sp.exists():
+        sites = tomllib.loads(sp.read_text(encoding="utf-8")).get("site", [])
+        (cdir / "spills.json").write_text(json.dumps({"sites": sites}, separators=(",", ":")), encoding="utf-8")
+        index["spills"] = "spills.json"
     # Water no reach carries, as grey dots (fdmr_runner.water_audit, issue #117).
     uw = Path(region_dir) / "uncovered_water.json"
     if not hindcast and uw.exists():

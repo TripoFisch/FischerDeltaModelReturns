@@ -35,12 +35,19 @@ export type Request = { seq?: number } & (
        * one substance at a time. */
       substance?: string;
       amount?: number;
+      /** In a mesh reach, the currents it moves in (#111): 0 as its substance
+       * takes (what floats at the surface), 1 the depth mean (dissolves), 2
+       * the surface (floats), 3 near the bed (sinks). */
+      view?: number;
       /** Cleanup of an oil (#32): a containment boom where it is released, and
        * skimmers of a rated throughput, m³/h, at work after a delay, hours. */
       boom?: boolean;
       /** `delay_h` null: the region's wait, else the library's. */
       skim?: { rated_m3_h: number; delay_h: number | null };
     }
+  /** The currents the flow particles move in, in a mesh reach that publishes
+   * views (#111): 1 the depth mean, 2 the surface, 3 near the bed. */
+  | { type: "view"; view: number }
   /** Show this part of the substance released (its `parts`, by `engine` number). */
   | { type: "part"; part: number }
   | { type: "clear" }
@@ -268,6 +275,8 @@ export interface SubstanceDef {
   amount: { unit: string; default: number };
   density_kg_m3?: number;
   floats: boolean;
+  /** What floats moves with this share of the wind besides the current, each parcel its own in the range (#114). */
+  windage?: [number, number];
   evaporation?: { law: "logarithmic" | "square-root"; a: number; b: number; most: number };
   /** The share evaporated at which it starts forming an emulsion, and the most water that emulsion holds. */
   emulsion?: { onset: number; y_max: number };
@@ -316,6 +325,8 @@ export interface Ready {
   /** The depth layers a mesh publishes its temperature and salinity in, surface
    * first, by the names its region gives them; empty where none does. */
   depthLayers: string[];
+  /** Whether a mesh reach publishes its currents in views over the depth (#111). */
+  views: boolean;
   /** The substance library (substances.json, #32), or null where it did not load. */
   library: SubstanceLibrary | null;
   /** Whether any reach here has typed banks (where a floating substance can strand). */

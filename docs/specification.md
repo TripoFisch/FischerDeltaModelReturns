@@ -132,6 +132,12 @@ When the water is coloured by something other than contaminant, any active plume
 
 With temperature or salinity chosen, an "In the Bay, at" control picks the Bay's whole depth (its mean, the default) or its top, middle or bottom third (issue #122). Outside the Bay the map shows the whole depth.
 
+A spill at sea (issue #114): placing a release offers, beside a click on the water, the region's places at sea (a wreck, the bar's channel, where the lanes meet). What floats there rides the surface current, plus its windage of the wind (1-4%, as NOAA's GNOME) and the waves' Stokes drift on the open coast; it evaporates as its oil does, and strands where it meets a shore NOAA's Environmental Sensitivity Index types, refloating at that shore type's rate; the mass balance shows what is ashore by shore type.
+
+"Where the flood comes from" shows where the water each flood carries in through the Golden Gate was 6, 12 or 24 hours before (issue #110): parcel runs on the Bay's published fields, traced back in time each night (`fdmr_runner.exchange`), with how much of it was out past the model's open sea. The same runs give each ebb's return fraction (the share of its water back inside after one, two and three floods), each bay's water age, and the ocean's share of each bay from its salinity beside the parcels' share, on the check page.
+
+A "Currents in the Bay, at" control moves the flow particles on the Bay's surface currents (the top 2 m), its depth mean (the default) or its currents near the bed (issue #111). A release in the Bay floats, dissolves or sinks: a floating one rides the surface currents, a sinking one the near-bed currents, a dissolved one the depth mean; by default it does what its substance does. These views exist for NOAA's own forecast hours; past them every parcel moves on the depth mean. On a phone the Bay's currents are its depth mean only, and the control says so.
+
 **Show the flow as** (one at a time)
 
 | Choice | What it shows |
@@ -152,7 +158,7 @@ With temperature or salinity chosen, an "In the Bay, at" control picks the Bay's
 - Map style: dark, or light (issue #107), the visitor's choice, kept between visits. Aerial imagery is not built.
 
 Two pages per region, beside its map and linked from the map's header (issue #131; decided by the owner 29 Nov 2026). Each loads only its own region's files.
-- **How the forecasts did** (`/sturgeon/<region>/validation/`). Each night's scores of every day's forecast of every later day, at every check point (`validation/forecasts.json`), are drawn as a matrix of the day made against the day forecast. Each square is coloured by skill against persistence, or against the source model where the reach publishes one, or by bias or RMS error. The page also shows skill by how far ahead, station by station, and which model version made each day's forecasts. Below these are the experiments, each station run as it was and without the intervention against the measurements, and the region's other checks, its dye clouds among them.
+- **How the forecasts did** (`/sturgeon/<region>/validation/`). Each night's scores of every day's forecast of every later day, at every check point (`validation/forecasts.json`), are drawn as a matrix of the day made against the day forecast. Each square is coloured by skill against persistence, or against the source model where the reach publishes one, or by bias or RMS error. The page also shows skill by how far ahead, station by station, and which model version made each day's forecasts. A station picked is drawn hour by hour over the 30 days (issue #146, `validation/series.json`): what it measured, beside each day's forecast, persistence and the source model's own forecast. Below these are the experiments, each station run as it was and without the intervention against the measurements, and the region's other checks, its dye clouds among them.
 - **The model editor** (`/sturgeon/<region>/editor/`). The model alone, with no basemap and no water moving. Its layout is geographic, the lines, junctions and meshes where they are; a toggle switches it to a schematic graph, pushed apart where it crowds (the Delta's interior). Picking a block opens its descriptor:
   - For each process, the law it uses, which can be changed to another the maths register allows for that kind of water.
   - Every value, shown with its source; editing one marks it as a departure.
@@ -486,7 +492,7 @@ Model kinds and math components are plug-ins behind fixed interfaces, so new one
 
 **Ready for 3D from the start.** So that a 3D plug-in does not mean a rewrite, version 1 builds in the depth axis even though nothing uses it yet:
 
-- The published format allows a depth dimension, in layers. 1D and 2D reaches have one layer; the Bay's temperature and salinity are also published in three layers, the thirds of the depth, as a 3D field file beside its 2D ones (`<day>.layers.fdf`, format 1.2, issue #122).
+- The published format allows a depth dimension, in layers. 1D and 2D reaches have one layer; the Bay's temperature and salinity are also published in three layers, the thirds of the depth, as a 3D field file beside its 2D ones (`<day>.layers.fdf`, format 1.2, issue #122), and its currents in two views, the surface and the near bed (`<day>.views.fdf`, format 1.3, issue #111). A parcel moves in its own view; mixing between views waits for #112.
 - A parcel has a depth coordinate. In 1D and 2D reaches it stays undefined and is ignored.
 - The math library separates horizontal movement from vertical mixing, so a vertical-mixing component can be added on its own.
 - The display can show a depth-averaged view, which is all version 1 needs, and later the surface, the bed or a chosen depth, or a slice through the water. The Bay's temperature and salinity can be shown in its top, middle or bottom third, by the viewer's "In the Bay, at" control (issue #122).
@@ -556,7 +562,7 @@ The UI only displays, and the compute only computes. They talk through one defin
 - **The interface.** The UI sends requests: load this stretch of time, add this release, show this layer, give the history at this point. The compute engine replies with snapshots of particle positions and values at each time step, and with answers. The UI only smooths between snapshots so the motion looks continuous; that is drawing, not modelling.
 - **Where the compute engine runs.** In version 1 it runs in a background thread of the visitor's browser: instant and private. The same engine can instead run on its own machine and serve a UI over the network. A visitor's releases would then travel to that machine, and section 3.8 would change to say so.
 - **One compute codebase.** The compute engine is written once and runs in both places, so moving it is a deployment change, not a rewrite. The compute engine and the math library are written in Rust, compiled to WebAssembly for the browser and natively for a server. The model runner is written in Python and calls the same Rust math through bindings, so the math exists once.
-- **Words on screen.** All text the UI shows is kept in separate files, not in code. Version 1 is in English only; another language is a new set of files.
+- **Words on screen.** All text the UI shows is kept in separate files, not in code: the app's own in `text/en.json`, and what belongs to one region (such as what each layer of its legend shows there) with the region's data, in `regions/<id>/text/en.json` (#155). A region with no word for something shows none, never another region's. Version 1 is in English only; another language is a new set of files.
 - **Testing apart.** The compute engine is tested without any UI. The UI is tested against a recorded stream of compute results.
 
 ### 4.3 Code structure and standards
@@ -870,7 +876,16 @@ The pollutant is carried as thousands of parcels, each holding a share of the re
 - **Concentration.** Mass in the parcels within a stretch of channel, divided by the water volume of that stretch.
 - **Mass balance.** Released mass equals mass in the water plus mass exported plus mass out to the ocean (past the coastal reach's box) plus mass decayed, checked every step.
 
-In version 1 the engine runs in a background thread of the visitor's browser, apart from the UI (section 4.2), so the map stays responsive. Parcel count is set by device capability: about 20,000 on a phone to start, more on a desktop. The parcel count and the number of flow particles are tuned in Phase 4 by measured frame rate.
+In version 1 the engine runs in a background thread of the visitor's browser, apart from the UI (section 4.2), so the map stays responsive.
+
+The engine fetches each reach's day files a day at a time, not the whole cycle (#133):
+- **On opening:** the days around the time shown come first, so the map draws once they are in.
+- **As the time moves:** the days just ahead are fetched. Playing waits at a day that has not come in yet.
+- **After a jump in time:** the engines keep only a few days.
+- **Every day of a reach:** fetched only where what is shown needs them all. These are net flow (the tide filtered out over every day, for the Delta and the Bay) and the water level less its mean.
+- **A release:** brings in the days from its start, since it is replayed from there.
+
+Parcel count is set by device capability: about 20,000 on a phone to start, more on a desktop. The parcel count and the number of flow particles are tuned in Phase 4 by measured frame rate.
 
 ### 8.2 Forecast horizon
 

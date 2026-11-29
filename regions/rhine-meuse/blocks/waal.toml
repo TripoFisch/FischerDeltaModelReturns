@@ -39,11 +39,11 @@ note = "Waal at Millingen aan de Rijn"
 
 [[block.port]]
 id = "mouth"
-joins = "boundary:outflow:boven-merwede"
+joins = "tidal:node:9"
 role = "takes-level"
 layers = { scheme = "single" }
 quantities = ["discharge", "parcels"]
-note = "Where the Waal becomes the Boven-Merwede, at Gorinchem: tidal below, not yet modelled."
+note = "Gorinchem: into the tidal network's Boven-Merwede."
 
 [[block.port]]
 id = "bovenrijn"

@@ -210,6 +210,20 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                             "stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); "
                             "its memory empirical, FDMR: scored on held-out weeks every refit",
                             "fdmr_plugins.fvcom.extend")],
+        "floating": [Maths("windage-stokes-stranding", "What floats on the mesh: the surface current, plus its windage of the wind at "
+                           "10 m (each parcel its own in its substance's range), plus the waves' surface Stokes drift on the sea's side of "
+                           "the mouth; it strands where it meets a typed shore with its substance's share, and refloats at its half-life",
+                           "Windage 1-4% as NOAA's GNOME (Zelenke et al. 2012, ref:zelenke2012); Stokes drift of a narrow-banded sea "
+                           "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
+                           "and removal rates (substances/substances.toml, ref:etkin2007)",
+                           "crates/fdmr-compute mesh/mod.rs advance_floating, strands; fdmr_runner.waves")],
+        "exchange": [Maths("parcel-exchange", "At the mouth: each ebb's water followed through the next floods (the return fraction); each "
+                           "flood's water traced back in time (its catchment); each bay's water traced back to where it entered (its age); "
+                           "beside the ocean's share from salinity",
+                           "Jet-sink exchange at a tidal inlet (Stommel and Farmer 1952, as Fischer et al. 1979, ch. 7, give it, "
+                           "ref:fischer1979); backward tracking with the advection reversed and the random walk's drift kept (Anderson 1982, "
+                           "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
+                           "fdmr_runner.exchange; crates/fdmr-compute mesh/mod.rs step_back_to")],
         "quality-correction": [Maths("station-misfit-spread", "Each station's daily misfit spread along the water by inverse distance squared; left-out checks",
                                      "Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m "
                                      "softening empirical, FDMR: judged every cycle on stations left out of the spread (fdmr_runner.bay)",
@@ -283,6 +297,9 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                             "(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)", "crates/fdmr-math parcel.rs, crates/fdmr-compute")],
         "salinity-from-conductance": [Maths("pss-78", "Practical salinity from specific conductance", "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
                                             "crates/fdmr-math salinity.rs")],
+        "salinity-from-chloride": [Maths("knudsen-chlorinity", "Salinity from chloride, S = 1.80655 Cl (chlorinity in g/kg; a "
+                                         "litre of the water taken as a kilogram)",
+                                         "Wooster, Lee and Dietrich 1969 (ref:wooster1969)", "fdmr_runner.network_run salinity_from_chloride")],
         "decay": [Maths("first-order", "First-order decay by half-life", "First-order reaction kinetics (Chapra 1997, ref:chapra1997)",
                         "crates/fdmr-math decay.rs")],
         # A released substance's weathering (#32): crates/fdmr-math fate.rs, its numbers in substances/.
@@ -525,6 +542,16 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_fvcom.py::test_past_the_wind_forecast_the_regressor_relaxes_to_the_mean",
     ),
     "station-misfit-spread": ("python/tests/test_fvcom.py::test_misfits_spread_through_the_water_not_across_land",),
+    "windage-stokes-stranding": (
+        "crates/fdmr-compute/src/mesh/mod.rs::what_floats_moves_with_the_wind_and_the_waves_and_strands_on_a_typed_shore",
+        "python/tests/test_waves.py::test_the_surface_stokes_drift_of_a_narrow_banded_sea",
+        "python/tests/test_waves.py::test_a_land_edge_takes_the_class_of_the_shoreline_nearest_it",
+    ),
+    "parcel-exchange": (
+        "python/tests/test_exchange.py::test_a_pure_tide_brings_the_ebb_back_and_a_strong_drift_does_not",
+        "python/tests/test_exchange.py::test_the_waters_age_is_how_long_since_it_left_the_sea",
+        "crates/fdmr-compute/src/mesh/mod.rs::backward_runs_retrace_the_flow_and_say_where_the_water_came_from",
+    ),
     "export-carried": ("python/tests/test_canals.py::test_sections_area_and_width",),
     "intake-lagged": ("python/tests/test_canals.py::test_water_reaches_a_place_after_the_canal_upstream_of_it_has_filled",),
     "advection-random-walk": (
@@ -536,6 +563,7 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-compute/src/mesh/mod.rs::an_even_start_stays_even_where_the_diffusivity_varies",
         "crates/fdmr-compute/src/river.rs::mass_balances_with_decay_and_outflow",
     ),
+    "knudsen-chlorinity": ("python/tests/test_network_run.py::test_salinity_from_chloride_is_knudsens",),
     "pss-78": ("crates/fdmr-math/src/salinity.rs::delta_waters_read_sensibly",),
     "conservative-overlap": (
         "python/tests/test_layers.py::test_remapping_keeps_the_depth_integral_between_any_two_schemes",
