@@ -79,6 +79,45 @@
    ]
   },
   {
+   "key": "usgs_wdr1983",
+   "authors": "Anderson, S., Markham, K.L., Piro, V., Shelton, W.F. and Grillo, D.A. (U.S. Geological Survey)",
+   "year": 1985,
+   "title": "Water Resources Data, California, Water Year 1983, Volume 2: Pacific Slope Basins from Arroyo Grande to Oregon State Line except Central Valley",
+   "kind": "report",
+   "in": "U.S. Geological Survey Water-Data Report CA-83-2",
+   "url": "https://pubs.usgs.gov/wdr/1983/ca-83/WDR-1983-vol2.pdf",
+   "note": "The accuracy of the records (PDF page 37): \"excellent\" means about 95 percent of the daily discharges are within 5 percent, \"good\" within 10 percent, \"fair\" within 15 percent; \"poor\" is less than fair. Each station's description states its rating. USGS's later annual reports keep the same definitions.",
+   "checked": "The report read (title page and PDF page 37), 29 Nov 2026",
+   "citation": "Anderson, S., Markham, K.L., Piro, V., Shelton, W.F. and Grillo, D.A. (U.S. Geological Survey) (1985). Water Resources Data, California, Water Year 1983, Volume 2: Pacific Slope Basins from Arroyo Grande to Oregon State Line except Central Valley. U.S. Geological Survey Water-Data Report CA-83-2. https://pubs.usgs.gov/wdr/1983/ca-83/WDR-1983-vol2.pdf",
+   "used": [
+    {
+     "file": "tools/validation/storm_inflow/README.md",
+     "line": 27,
+     "text": "The bar.** USGS rates its daily records \"good\" when about 95% of daily discharges are within 10%, \"excellent\" within 5% (ref:usgs_wdr1983). With ε = 10%, the gauges themselves shift the arrival by b ε"
+    },
+    {
+     "file": "tools/validation/storm_inflow/rank.py",
+     "line": 48,
+     "text": "ref:usgs_wdr1983), shifts it by b epsilon T. A stretch earns a virtual gauge"
+    },
+    {
+     "file": "tools/validation/storm_inflow/rank.py",
+     "line": 618,
+     "text": "f\"{eps:.0%} (ref:usgs_wdr1983), and the hour within which a blend is right anyway.\\n\")"
+    },
+    {
+     "file": "tools/validation/storm_inflow/results.md",
+     "line": 3,
+     "text": "`python -I tools/validation/storm_inflow/rank.py` on 29 Nov 2026, water years 2017 to 2026 (storms: days above each stretch's 98th percentile). The bar: the gauges' own accuracy, 10% (ref:usgs_wdr1983"
+    },
+    {
+     "file": "tools/validation/storm_inflow/stretches.toml",
+     "line": 40,
+     "text": "epsilon = 0.10          # USGS \"good\" record: about 95% of daily discharges within 10% (ref:usgs_wdr1983)"
+    }
+   ]
+  },
+  {
    "key": "arakawa1977",
    "authors": "Arakawa, A. and Lamb, V. R.",
    "year": 1977,
@@ -614,6 +653,16 @@
      "file": "tools/validation/solver/README.md",
      "line": 397,
      "text": "The tract's own station.** CDEC's FRK stands in the tract's open water (ref:cdec, sensors 9 and 10, every 15 minutes)."
+    },
+    {
+     "file": "tools/validation/storm_inflow/README.md",
+     "line": 21,
+     "text": "3. **The ungauged inflow in past storms.** Daily discharge, water years 2017 to 2026 (USGS daily means; CDEC, ref:cdec, hourly or event values averaged to days). A storm is a run of days with the stre"
+    },
+    {
+     "file": "tools/validation/storm_inflow/rank.py",
+     "line": 15,
+     "text": "(ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);"
     }
    ]
   },
@@ -2584,6 +2633,16 @@
      "file": "regions/test-colorado/region.toml",
      "line": 21,
      "text": "bed_slope = 1.47e-3   # NHDPlus V2 slope, length-weighted over 193 flowlines, 144.8 km down from COMID 20733845 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges giv"
+    },
+    {
+     "file": "tools/validation/storm_inflow/README.md",
+     "line": 20,
+     "text": "2. **The drainage area entering along it, and where.** From NHDPlus V2 (ref:nhdplus), read through NLDI (ref:nldi) and the USGS GeoServer: the main stem's total drainage area at the foot less the top'"
+    },
+    {
+     "file": "tools/validation/storm_inflow/rank.py",
+     "line": 17,
+     "text": "NHDPlus V2 flowlines along each reach (ref:nhdplus, through NLDI,"
     }
    ]
   },
@@ -4596,6 +4655,16 @@
      "file": "regions/sf-bay-delta/blocks/yuba.toml",
      "line": 22,
      "text": "line = { file = \"yuba.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "tools/validation/storm_inflow/README.md",
+     "line": 20,
+     "text": "2. **The drainage area entering along it, and where.** From NHDPlus V2 (ref:nhdplus), read through NLDI (ref:nldi) and the USGS GeoServer: the main stem's total drainage area at the foot less the top'"
+    },
+    {
+     "file": "tools/validation/storm_inflow/rank.py",
+     "line": 18,
+     "text": "ref:nldi): the drainage area along the main stem and every tributary"
     }
    ]
   },
@@ -4784,6 +4853,16 @@
      "file": "tools/validation/checks.toml",
      "line": 98,
      "text": "data = \"USGS field measurements (ref:usgs_waterdata)\""
+    },
+    {
+     "file": "tools/validation/storm_inflow/README.md",
+     "line": 19,
+     "text": "1. **Length and travel time.** L from the reach's geometry. Travel time T = L / (1.5 v): the model's own wave speed (`WAVE_TO_WATER`), with v the water's speed at the stretch's median storm flow, from"
+    },
+    {
+     "file": "tools/validation/storm_inflow/rank.py",
+     "line": 15,
+     "text": "(ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);"
     }
    ]
   },
