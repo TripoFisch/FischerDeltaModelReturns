@@ -931,6 +931,20 @@ Used in:
 
 - `crates/fdmr-math/src/saint_venant/banded.rs:4`: ref:cuthill1969). Row interchanges widen the upper band by the lower
 
+## dagestad2018
+
+Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B. (2018). OpenDrift v1.0: a generic framework for trajectory modelling. Geoscientific Model Development 11(4), 1405-1420. https://doi.org/10.5194/gmd-11-1405-2018
+
+*OceanDrift, run as a separate program (GPL version 2 only) for the #114 cross-check: wind drift factor times the wind at 10 m, surface Stokes drift and the current added, Runge-Kutta or Euler steps. Version 1.14.12 used.*
+
+Checked: Code read (v1.14.12) and citation confirmed by DOI, 29 Nov 2026
+
+Used in:
+
+- `tools/validation/spill_crosscheck/README.md:3`: A cross-check of how the engine moves what floats: windage and the waves' Stokes drift on top of the surface current. It is run against OpenDrift's OceanDrift (Dagestad et al. 2018, ref:dagestad2018),
+- `tools/validation/spill_crosscheck/run.py:8`: ref:dagestad2018), run as a separate program (theirs.py, in OPENDRIFT_PYTHON's
+- `tools/validation/spill_crosscheck/theirs.py:6`: ref:dagestad2018) is GPL version 2 only, which cannot be combined with our
+
 ## dartnell2014
 
 Dartnell, P., Cochrane, G. R., and Finlayson, D. P. (2014). Bathymetry, acoustic backscatter, and seafloor character of Farallon Escarpment and Rittenburg Bank, northern California. U.S. Geological Survey Open-File Report 2014-1234. https://pubs.usgs.gov/of/2014/1234/
@@ -3515,6 +3529,7 @@ Used in:
 - `substances/substances.toml:80`: windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
 - `substances/substances.toml:100`: windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
 - `substances/substances.toml:141`: windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
+- `tools/validation/spill_crosscheck/README.md:40`: Windage drawn over a range.** Our engine draws each parcel's windage between 1% and 4% (GNOME's default, ref:zelenke2012). Here both use one fixed value, so the end points can be compared.
 
 ## zhangshu2010
 

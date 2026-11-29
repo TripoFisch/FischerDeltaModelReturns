@@ -878,6 +878,50 @@ impl MeshParcels {
         self.t.add_release_in(r, v)
     }
 
+    /// Load one wind file (`<day>.wind.fdf`), from its path (#114).
+    fn load_wind(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_wind(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// The waves' surface Stokes drift at times `t`, the same at the nodes flagged (#114).
+    fn set_stokes(&mut self, t: Vec<f64>, u: Vec<f64>, v: Vec<f64>, nodes: Vec<bool>) {
+        self.t.set_stokes(t, u, v, nodes);
+    }
+
+    /// One floating parcel at (x, y) from `start`, in the surface view, with a
+    /// windage drawn between `low` and `high`; `leeway`: no Stokes drift added (#114).
+    #[allow(clippy::cast_possible_truncation)]
+    fn add_floating(
+        &mut self,
+        x: f64,
+        y: f64,
+        start: f64,
+        low: f64,
+        high: f64,
+        leeway: bool,
+    ) -> bool {
+        use fdmr_compute::mesh::{MeshRelease, View};
+        let w = fdmr_compute::Weathering {
+            floats: true,
+            windage: [low as f32, high as f32],
+            leeway,
+            ..fdmr_compute::Weathering::default()
+        };
+        let r = MeshRelease {
+            x,
+            y,
+            start,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: w,
+            parcels: 1,
+        };
+        self.t.add_release_in(r, View::Surface)
+    }
+
     fn set_time(&mut self, t: f64) {
         self.t.set_time(t);
     }
