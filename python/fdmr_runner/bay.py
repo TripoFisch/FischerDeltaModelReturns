@@ -652,14 +652,15 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
     k = mesh.diffusivity(coarse, data)  # each node's own mixing (#10), from the hours published
     (pub / "geometry" / f"{reach}.json").write_text(json.dumps(mesh.geometry(coarse, reach, edges, k), separators=(",", ":"), allow_nan=False), encoding="utf-8")
     start, end = min(data), max(data) + HOUR
-    days = fields.write_days(data, reach, pub / reach, start, end)
+    days = fields.write_days(data, reach, pub / reach, start, end, depth=np.asarray(coarse.depth, dtype=np.float32))
     reaches = load_region(region_dir).reaches
     rc = next((r for r in reaches if r["id"] == reach), {})
     solid, floor = writer.certainty_for(reaches, reach)  # region.toml only (#77)
     utc = writer.utc
     entry = {
         "id": reach, "kind": rc.get("kind", "2d-field"), "dims": 2, "elements": len(coarse.x), "layers": 1,
-        "fields": list(fields.FIELDS), "quality_fields": list(fields.QUALITY),
+        "fields": list(fields.FIELDS), "quality_fields": [*fields.QUALITY, "depth"],
+        "bed_fields": ["depth"],  # the place's, not the water's: not carried on with it (#48)
         "time": {"start": utc(start), "step_s": HOUR, "days": days},
         "now": utc(now // HOUR * HOUR),
         "certainty": [round(fdmr_py.certainty_at(t - now, solid, end - now, floor), 4) for t in range(start, end, HOUR)],

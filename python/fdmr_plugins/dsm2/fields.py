@@ -17,7 +17,9 @@ library), each the channel's mean; with the sediment run's (GTM), ssc, suspended
 sediment, mg/L, the mean of the channel's two ends; bed_mud, the sediment
 settled on the channel's bed, kg/m2, and erosion, the rate it is scoured
 back up, kg/m2/s, each the mean over the channel's cells (for pollutants
-that ride on the sediment, issue #16).
+that ride on the sediment, issue #16). Always, depth: the water's depth over
+the channel's bed, m, the mean of its two ends (HYDRO's own "channel stage"
+is that depth, over the bed of DWR's cross-sections; issue #48).
 
 A reader works out velocity (flow / area) and volume (area x length) itself.
 """
@@ -256,7 +258,8 @@ def write_days(
             q = flow[i0:i1:every, :, :] * CFS
             steps, n = q.shape[0], q.shape[1]
             ar = area[i0:i1:every, :] * FT**2
-            lv = (stage[i0:i1:every, :, :] + bottom.T[None, :, :]).mean(axis=2) * FT
+            depth = stage[i0:i1:every, :, :].mean(axis=2) * FT  # the water's depth over the bed, the mean of the two ends
+            lv = depth + bottom.T.mean(axis=1)[None, :] * FT
             name = datetime.fromtimestamp(d0, timezone.utc).strftime("%Y-%m-%d")
             fields = [
                 ("flow_up", "m3/s", False, q[:, :, 0].ravel().tolist()),
@@ -265,7 +268,7 @@ def write_days(
                 ("level", "m", True, lv.ravel().tolist()),
             ]
             fdmr_py.write_field_file(str(out_dir / f"{name}.fdf"), reach, 1, n, 1, steps, a, step, fields)
-            q_fields = quality.fields(a, steps, step, n)
+            q_fields = [*quality.fields(a, steps, step, n), ("depth", "m", True, depth.ravel().tolist())]
             if q_fields:
                 fdmr_py.write_field_file(str(out_dir / f"{name}.quality.fdf"), f"{reach}:quality", 1, n, 1, steps, a, step, q_fields)
             if junctions is not None:

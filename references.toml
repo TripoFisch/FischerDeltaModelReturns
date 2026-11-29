@@ -404,6 +404,61 @@ kind = "data"
 url = "https://epqs.nationalmap.gov/v1/docs"
 checked = "Read by the model runner along the Yolo reach's line, 28 Nov 2026"
 
+[usgs3dep_image]
+authors = "U.S. Geological Survey"
+year = 2026
+title = "3D Elevation Program (3DEP) Bare Earth DEM Dynamic service (ImageServer, exportImage)"
+kind = "data"
+url = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+note = "The ground beside each flood-stage stretch (fdmr_runner.flood_build land; issue #48). 3DEP's bare-earth DEMs over the conterminous United States are in metres on NAVD88 (USGS 1/3 arc-second and 1 m DEM records on catalog.data.gov). Water surfaces are hydro-flattened."
+checked = "Service description read (its data as published to 23 Nov 2026) and images fetched at one arc-second, 29 Nov 2026; the NAVD88 datum read in the data.gov records of the USGS 1/3 arc-second and 1 m DEMs, 29 Nov 2026"
+
+[nwps]
+authors = "NOAA National Weather Service"
+year = 2026
+title = "National Water Prediction Service (NWPS) API: gauge metadata (flood categories, datums, historic crests), ratings and observed stage"
+kind = "data"
+url = "https://api.water.noaa.gov/nwps/v1/docs/"
+note = "Each river forecast point's action stage and minor (flood stage), moderate and major flood categories, read per gauge at https://api.water.noaa.gov/nwps/v1/gauges/{LID} (regions/<id>/flood_stages.toml, each gauge's url; issue #48)."
+checked = "Read by fdmr_runner.flood_build for every gauge on the Bay-Delta's model water, 29 Nov 2026 (for example RVBC1, Rio Vista: action 7.4, minor 11.9, moderate 20.4, major 21.4 ft, NAVD88)"
+
+[ngs_ncat]
+authors = "NOAA National Geodetic Survey"
+year = 2026
+title = "NGS Coordinate Conversion and Transformation Tool (NCAT) API: NGVD29 to NAVD88 by VERTCON"
+kind = "data"
+url = "https://geodesy.noaa.gov/api/ncat/llh"
+note = "The shift from NGVD29 to NAVD88 at a gauge stated on NGVD29 (issue #48): for example 0.778 m near Vernalis."
+checked = "Read live by fdmr_runner.flood_build, 29 Nov 2026 (VERTCON 3.0, NADCON 5.0, as the reply states)"
+
+[noaa_coops_mdapi]
+authors = "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)"
+year = 2026
+title = "CO-OPS Metadata API: station flood levels and tidal datums"
+kind = "data"
+url = "https://api.tidesandcurrents.noaa.gov/mdapi/prod/"
+note = "San Francisco (9414290): floodlevels.json nws_minor 13.02 ft above the station datum, no moderate or major; datums.json MLLW 1.822 m and NAVD88 1.804 m above the station datum (1983-2001 epoch)."
+checked = "floodlevels.json and datums.json for 9414290 read 29 Nov 2026"
+
+[dwr_csdp_navd88]
+authors = "California Department of Water Resources"
+year = 2018
+title = "Cross Section Development Program NAVD88 Update"
+kind = "data"
+in = "California Department of Water Resources, on data.gov (last updated 9 Sep 2022)"
+url = "https://catalog.data.gov/dataset/cross-section-development-program-navd88-update"
+note = "States that DSM2 has adopted NAVD88 as its datum: the datum of the Delta's published level."
+checked = "Record read 29 Nov 2026"
+
+[rws2024rijn]
+authors = "Rijkswaterstaat"
+year = 2024
+title = "Rijn: verhoogde afvoeren"
+kind = "web"
+url = "https://www.rijkswaterstaat.nl/nieuws/archief/2024/06/rijn-verhoogde-afvoeren"
+note = "The floodplains (uiterwaarden) begin to flood from 12 m above NAP at Lobith; at 13 m side channels such as Lent's flow too (published 3 Jun 2024, updated 7 Jun 2024)."
+checked = "Page read 29 Nov 2026"
+
 # ---- Papers, books and reports.
 
 [karney2011]

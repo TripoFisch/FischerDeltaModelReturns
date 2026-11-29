@@ -366,6 +366,30 @@
    ]
   },
   {
+   "key": "dwr_csdp_navd88",
+   "authors": "California Department of Water Resources",
+   "year": 2018,
+   "title": "Cross Section Development Program NAVD88 Update",
+   "kind": "data",
+   "in": "California Department of Water Resources, on data.gov (last updated 9 Sep 2022)",
+   "url": "https://catalog.data.gov/dataset/cross-section-development-program-navd88-update",
+   "note": "States that DSM2 has adopted NAVD88 as its datum: the datum of the Delta's published level.",
+   "checked": "Record read 29 Nov 2026",
+   "citation": "California Department of Water Resources (2018). Cross Section Development Program NAVD88 Update. California Department of Water Resources, on data.gov (last updated 9 Sep 2022). https://catalog.data.gov/dataset/cross-section-development-program-navd88-update",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 16,
+     "text": "on NAVD88 (DWR, ref:dwr_csdp_navd88); the model's level checks against"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 21,
+     "text": "delta = { datum = \"NAVD88\", source = \"ref:dwr_csdp_navd88\" }"
+    }
+   ]
+  },
+  {
    "key": "dwr2019ar",
    "authors": "California Department of Water Resources",
    "year": 2019,
@@ -2518,6 +2542,34 @@
    ]
   },
   {
+   "key": "ngs_ncat",
+   "authors": "NOAA National Geodetic Survey",
+   "year": 2026,
+   "title": "NGS Coordinate Conversion and Transformation Tool (NCAT) API: NGVD29 to NAVD88 by VERTCON",
+   "kind": "data",
+   "url": "https://geodesy.noaa.gov/api/ncat/llh",
+   "note": "The shift from NGVD29 to NAVD88 at a gauge stated on NGVD29 (issue #48): for example 0.778 m near Vernalis.",
+   "checked": "Read live by fdmr_runner.flood_build, 29 Nov 2026 (VERTCON 3.0, NADCON 5.0, as the reply states)",
+   "citation": "NOAA National Geodetic Survey (2026). NGS Coordinate Conversion and Transformation Tool (NCAT) API: NGVD29 to NAVD88 by VERTCON. https://geodesy.noaa.gov/api/ncat/llh",
+   "used": [
+    {
+     "file": "python/fdmr_adapters/ncat.py",
+     "line": 5,
+     "text": "References: ref:ngs_ncat (references.toml). Public domain (NOAA)."
+    },
+    {
+     "file": "python/fdmr_runner/flood_build.py",
+     "line": 13,
+     "text": "NOAA's NCAT (VERTCON; ref:ngs_ncat). On a network reach, the gauge's"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 10,
+     "text": "gauge stated on NGVD29, NOAA's NCAT shift (VERTCON, ref:ngs_ncat) at the"
+    }
+   ]
+  },
+  {
    "key": "noaa_coops",
    "authors": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)",
    "year": 2026,
@@ -2541,6 +2593,24 @@
      "file": "regions/sf-bay-delta/blocks/delta.toml",
      "line": 28,
      "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
+    }
+   ]
+  },
+  {
+   "key": "noaa_coops_mdapi",
+   "authors": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)",
+   "year": 2026,
+   "title": "CO-OPS Metadata API: station flood levels and tidal datums",
+   "kind": "data",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/",
+   "note": "San Francisco (9414290): floodlevels.json nws_minor 13.02 ft above the station datum, no moderate or major; datums.json MLLW 1.822 m and NAVD88 1.804 m above the station datum (1983-2001 epoch).",
+   "checked": "floodlevels.json and datums.json for 9414290 read 29 Nov 2026",
+   "citation": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). CO-OPS Metadata API: station flood levels and tidal datums. https://api.tidesandcurrents.noaa.gov/mdapi/prod/",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 33,
+     "text": "(ref:noaa_coops_mdapi): nws_minor 13.02 ft above the station datum; MLLW"
     }
    ]
   },
@@ -2573,6 +2643,239 @@
      "file": "regions/sf-bay-delta/blocks/bay.toml",
      "line": 24,
      "text": "extension = { file = \"bay.toml\", at = \"extension\", source = [\"ref:noaa_ofs\", \"ref:cdec\"] }"
+    }
+   ]
+  },
+  {
+   "key": "nwps",
+   "authors": "NOAA National Weather Service",
+   "year": 2026,
+   "title": "National Water Prediction Service (NWPS) API: gauge metadata (flood categories, datums, historic crests), ratings and observed stage",
+   "kind": "data",
+   "url": "https://api.water.noaa.gov/nwps/v1/docs/",
+   "note": "Each river forecast point's action stage and minor (flood stage), moderate and major flood categories, read per gauge at https://api.water.noaa.gov/nwps/v1/gauges/{LID} (regions/<id>/flood_stages.toml, each gauge's url; issue #48).",
+   "checked": "Read by fdmr_runner.flood_build for every gauge on the Bay-Delta's model water, 29 Nov 2026 (for example RVBC1, Rio Vista: action 7.4, minor 11.9, moderate 20.4, major 21.4 ft, NAVD88)",
+   "citation": "NOAA National Weather Service (2026). National Water Prediction Service (NWPS) API: gauge metadata (flood categories, datums, historic crests), ratings and observed stage. https://api.water.noaa.gov/nwps/v1/docs/",
+   "used": [
+    {
+     "file": "python/fdmr_adapters/nwps.py",
+     "line": 13,
+     "text": "References: ref:nwps (references.toml). Public domain (NOAA)."
+    },
+    {
+     "file": "python/fdmr_runner/flood_build.py",
+     "line": 8,
+     "text": "`stages` asks the Weather Service (NWPS, ref:nwps) for every gauge in the box,"
+    },
+    {
+     "file": "python/fdmr_runner/flood_build.py",
+     "line": 172,
+     "text": "+ (\", and its rating (stage ft, flow cfs)\" if \"rating\" in g else \"\") + f\", from NWPS (ref:nwps; `url`), read {g['read']}.\""
+    },
+    {
+     "file": "python/fdmr_runner/flood_build.py",
+     "line": 232,
+     "text": "f.write(head + BUILT + \"\\n# Read from the Weather Service's NWPS API (ref:nwps) on \" + TODAY + \"; each gauge's `url` is where.\\n\\n\" + body)"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 6,
+     "text": "(ref:nwps), by fdmr_runner.flood_build stages; their categories are its"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 52,
+     "text": "Read from the Weather Service's NWPS API (ref:nwps) on 2026-11-29; each gauge's `url` is where."
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 54,
+     "text": "Sacramento River above Bend Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-2"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 72,
+     "text": "Bear River near Wheatland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 90,
+     "text": "Sacramento River at Butte City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 108,
+     "text": "Sacramento River at Colusa Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. "
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 126,
+     "text": "Sacramento River at Moulton Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29."
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 144,
+     "text": "Sacramento River at Colusa Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 159,
+     "text": "Feather River at Boyd's Landing: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. "
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 177,
+     "text": "Sacramento River at Fremont Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29."
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 195,
+     "text": "Feather River at Gridley: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The che"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 213,
+     "text": "Sacramento River at Hamilton City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 231,
+     "text": "Yolo Bypass at Lisbon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 250,
+     "text": "Cosumnes River at McConnell: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The "
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 268,
+     "text": "Tuolumne River at Modesto: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 286,
+     "text": "Cosumnes River at Michigan Bar: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 304,
+     "text": "San Joaquin River at Mossdale Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: fl"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 321,
+     "text": "Yuba River above Marysville: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The "
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 339,
+     "text": "Mormon Slough at Bellota: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The che"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 357,
+     "text": "Feather River at Nicolaus: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 375,
+     "text": "San Joaquin River at Newman: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The "
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 393,
+     "text": "Stanislaus River at Orange Blossom Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 20"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 408,
+     "text": "Sacramento River at Ord Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. Th"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 426,
+     "text": "San Joaquin River at Patterson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 444,
+     "text": "Sacramento River at Red Bluff Diversion Dam: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read "
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 462,
+     "text": "Stanislaus River at Ripon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 479,
+     "text": "Cache Creek at Rumsey Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 497,
+     "text": "Sacramento River at Rio Vista Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: fl"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 514,
+     "text": "Sacramento River at I Street Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 533,
+     "text": "American River at H Street: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The c"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 551,
+     "text": "Merced River at Stevinson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 569,
+     "text": "Sacramento River at Tehama Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 587,
+     "text": "Mokelumne River at Benson's Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 606,
+     "text": "Sacramento River at Tisdale Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29."
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 624,
+     "text": "San Joaquin River at Vernalis: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_bui"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 641,
+     "text": "Sacramento River at Verona: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The c"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 659,
+     "text": "Sacramento River at Vina-Woodson Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 677,
+     "text": "Sacramento River below Wilkins Slough: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-1"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 694,
+     "text": "Cache Creek at Yolo: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks a"
+    },
+    {
+     "file": "regions/sf-bay-delta/flood_stages.toml",
+     "line": 712,
+     "text": "Feather River at Yuba City Water Treatment Plant: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29."
     }
    ]
   },
@@ -2976,6 +3279,29 @@
      "file": "python/fdmr_runner/soil.py",
      "line": 131,
      "text": "return {\"source\": \"NASA SMAP Level 4 SPL4SMGP v008 (NSIDC DAAC)\",  # ref:smap_l4 \"corridor_m\": float(load(region_dir).get(\"corridor_m\", 10_000.0)),"
+    }
+   ]
+  },
+  {
+   "key": "rws2024rijn",
+   "authors": "Rijkswaterstaat",
+   "year": 2024,
+   "title": "Rijn: verhoogde afvoeren",
+   "kind": "web",
+   "url": "https://www.rijkswaterstaat.nl/nieuws/archief/2024/06/rijn-verhoogde-afvoeren",
+   "note": "The floodplains (uiterwaarden) begin to flood from 12 m above NAP at Lobith; at 13 m side channels such as Lent's flow too (published 3 Jun 2024, updated 7 Jun 2024).",
+   "checked": "Page read 29 Nov 2026",
+   "citation": "Rijkswaterstaat (2024). Rijn: verhoogde afvoeren. https://www.rijkswaterstaat.nl/nieuws/archief/2024/06/rijn-verhoogde-afvoeren",
+   "used": [
+    {
+     "file": "regions/rhine-meuse/flood_stages.toml",
+     "line": 9,
+     "text": "from 12 m above NAP at Lobith; ref:rws2024rijn), with side channels such as"
+    },
+    {
+     "file": "regions/rhine-meuse/flood_stages.toml",
+     "line": 18,
+     "text": "Lobith: 12 m above NAP, the floodplains begin to flood (ref:rws2024rijn), set"
     }
    ]
   },
@@ -3706,6 +4032,34 @@
      "file": "regions/sf-bay-delta/region.toml",
      "line": 157,
      "text": "bed_slope = 1.1e-4   # the Toe Drain's water surface from 3.89 m at its top to 1.23 m at its foot over 23.4 km, USGS 3DEP elevations along the reach's line (ref:usgs3dep, read 28 Nov 2026). The DEM is"
+    }
+   ]
+  },
+  {
+   "key": "usgs3dep_image",
+   "authors": "U.S. Geological Survey",
+   "year": 2026,
+   "title": "3D Elevation Program (3DEP) Bare Earth DEM Dynamic service (ImageServer, exportImage)",
+   "kind": "data",
+   "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+   "note": "The ground beside each flood-stage stretch (fdmr_runner.flood_build land; issue #48). 3DEP's bare-earth DEMs over the conterminous United States are in metres on NAVD88 (USGS 1/3 arc-second and 1 m DEM records on catalog.data.gov). Water surfaces are hydro-flattened.",
+   "checked": "Service description read (its data as published to 23 Nov 2026) and images fetched at one arc-second, 29 Nov 2026; the NAVD88 datum read in the data.gov records of the USGS 1/3 arc-second and 1 m DEMs, 29 Nov 2026",
+   "citation": "U.S. Geological Survey (2026). 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service (ImageServer, exportImage). https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+   "used": [
+    {
+     "file": "python/fdmr_adapters/usgs3dep.py",
+     "line": 9,
+     "text": "References: ref:usgs3dep_image (references.toml). Public domain (USGS)."
+    },
+    {
+     "file": "python/fdmr_runner/flood_build.py",
+     "line": 19,
+     "text": "`land` fetches 3DEP's ground (ref:usgs3dep_image) round each stretch whose"
+    },
+    {
+     "file": "python/fdmr_runner/flood_build.py",
+     "line": 353,
+     "text": "\"about\": \"Land beside each stretch with a flood stage, from USGS 3DEP (ref:usgs3dep_image; m, NAVD88), built by \""
     }
    ]
   },

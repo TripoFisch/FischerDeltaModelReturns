@@ -41,6 +41,7 @@ const at = (f: (v: number) => number, pairs: [number, string][]): Stops => pairs
 const logSpeed = (v: number) => Math.log10(Math.max(Math.abs(v), 0.01));
 const rootSalinity = (v: number) => Math.sqrt(Math.max(v, 0));
 const logSediment = (v: number) => Math.log10(Math.max(v, 0.5));
+const logDepth = (v: number) => Math.log10(Math.max(v, 0.5));
 
 export const SCALES: Partial<Record<Layer, Scale>> = {
   speed: {
@@ -83,7 +84,26 @@ export const SCALES: Partial<Record<Layer, Scale>> = {
     unit: "mg/L",
   },
   level: { at: (v) => v, stops: spread(-1, 1, PUOR), ticks: [[-1, "−1"], [0, "mean"], [1, "+1"]], unit: "m from its mean level" },
+  // The water's depth over the bed (issue #48): from a metre over a shoal to
+  // tens of metres in the Bay's channels, so on a log scale, shallow warm and
+  // deep cool, changing hue at even steps of the scale; no thresholds implied.
+  depth: {
+    at: logDepth,
+    stops: at(logDepth, [[0.5, OI.vermillion], [1, OI.orange], [2, OI.yellow], [5, OI.green], [10, OI.sky], [20, OI.blue], [50, OI.purple]]),
+    ticks: [[0.5, "0.5"], [1, "1"], [2, "2"], [5, "5"], [10, "10"], [20, "20"], [50, "50"]],
+    unit: "m deep",
+  },
 };
+
+/** The water's colour where it is over its flood stage (issue #48): red, faded with certainty like the rest. */
+export const FLOOD_WATER = "#ff2a1a";
+/** The shore's colour by the water's category against its flood stage: below, action
+ * (close to flood), minor flood (over), moderate and major (over by more). Okabe-Ito
+ * colours rising in warning (yellow, orange, vermillion, purple), with a pale blue
+ * for below so a quiet river does not shout. */
+export const FLOOD_SHORE = ["#9ad1f5", OI.yellow, OI.orange, OI.vermillion, OI.purple];
+/** Over flood stage: minor flood and above. */
+export const FLOOD_OVER = 2;
 
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const hex = (c: number[]) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");

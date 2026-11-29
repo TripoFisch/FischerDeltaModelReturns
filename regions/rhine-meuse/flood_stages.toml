@@ -1,0 +1,33 @@
+# Flood stages on the Rhine-Meuse delta's water (issue #48), for
+# fdmr_runner.flood. Data only; the layout is as in sf-bay-delta's.
+#
+# Rijkswaterstaat publishes no national table of flood levels per gauge in
+# its open data (its Waterinfo thresholds were not found in the services the
+# model reads, 29 Nov 2026). It does state, for the Rhine at Lobith, the
+# level at which the river leaves its main channel: "de uiterwaarden vanaf
+# 12 m boven NAP bij Lobith gaan onderlopen" (the floodplains begin to flood
+# from 12 m above NAP at Lobith; ref:rws2024rijn), with side channels such as
+# Lent's starting to flow at 13 m. That 12 m is this region's one flood stage
+# (minor: over the banks), set against Lobith's own measured level.
+
+[gaps]
+waal = "No flood level for the Waal's own gauges was found in Rijkswaterstaat's open data or pages (29 Nov 2026), and the model's river reaches publish flow, not level: not compared. Lobith (12 m NAP) stands above the Rhine's split, outside the reach."
+nederrijn = "No flood level for the Nederrijn-Lek's gauges was found in Rijkswaterstaat's open data or pages (29 Nov 2026): not compared."
+ijssel = "No flood level for the IJssel's gauges was found in Rijkswaterstaat's open data or pages (29 Nov 2026): not compared."
+
+# Lobith: 12 m above NAP, the floodplains begin to flood (ref:rws2024rijn), set
+# against the station's measured level (NAP). Position: Rijkswaterstaat's
+# catalogue (ETRS89), read 29 Nov 2026.
+[[gauges]]
+id = "lobith.bovenrijn.tolkamer"
+source = "rws"
+name = "Rhine at Lobith (entering the Netherlands)"
+lon = 6.1024
+lat = 51.8495
+reaches = []
+datum = "NAP"
+stage_m = { minor = 12.0 }
+meaning = "the floodplains (uiterwaarden) begin to flood; at 13 m side channels such as Lent's flow too"
+station = { source = "rws", site = "lobith.bovenrijn.tolkamer", parameter = "water_level" }
+url = "https://www.rijkswaterstaat.nl/nieuws/archief/2024/06/rijn-verhoogde-afvoeren"
+read = "2026-11-29"

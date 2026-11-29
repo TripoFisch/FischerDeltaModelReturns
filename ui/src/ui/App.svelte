@@ -6,12 +6,13 @@
   import { connect } from "../compute-interface/connect";
   import type { Frame, Layer, MassBalance, Ready, Words } from "../compute-interface/messages";
   import text from "../../../text/en.json";
-  import type { Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry } from "../compute-interface/format";
+  import type { FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry } from "../compute-interface/format";
   import { Reach } from "./reach";
   import { addMesh, addPoolWater, createMap, drawFrame, widenView } from "./map";
   import { MeshPlace } from "./mesh";
-  import { legend } from "./layers";
-  import { NetworkPlace } from "./network";
+  import { FLOOD_SHORE, legend } from "./layers";
+  import { NetworkPlace, ownPart } from "./network";
+  import { FloodLayer, type BankLine } from "./flood";
   import { addOverlays, drawIsohaline, isohalineAt, showOverlay, STRUCTURE_COLOUR, type Overlays, type Station, type Structure } from "./overlays";
 
   const params = new URLSearchParams(location.search);
@@ -36,7 +37,7 @@
   let t = $state(0);
   let balance = $state<MassBalance | null>(null);
   let fickianM = $state<number | null>(null);
-  const LAYERS: Layer[] = ["plain", "contaminant", "speed", "temperature", "salinity", "sediment", "level"];
+  const LAYERS: Layer[] = ["plain", "contaminant", "speed", "temperature", "salinity", "sediment", "level", "depth"];
   let layer = $state<Layer>("plain");
   const key = (k: string) => (text as Record<string, string>)[k] ?? k;
   function setLayer(l: Layer) {
@@ -95,6 +96,65 @@
     const model = s.model_reach ? (key(`model_${s.model_reach}`) !== `model_${s.model_reach}` ? key(`model_${s.model_reach}`) : text.model_river) : text.station_no_model;
     return `<div class="station"><b>${esc(s.name)}</b> <span class="site">${esc(s.site)}</span><table>${rows.join("") || `<tr><td>${text.station_no_readings}</td></tr>`}</table><p>${text.station_measured}: ${esc(src)}. ${text.station_modelled}: ${esc(model)}.</p></div>`;
   }
+  // Flood stages (flood.json, #48): the shore by category, the gauges, the land lower than the water.
+  let floodFile = $state<FloodFile | null>(null);
+  let floodLayer: FloodLayer | null = null;
+  let showFlood = $state(true);
+  let landNow = $state(0);
+  const banks = new globalThis.Map<string, BankLine>();
+  /** A reach's banks, for its stretches' shore colours: drawing only. */
+  function addBanks(id: string, bank: BankLine) {
+    banks.set(id, bank);
+    floodLayer?.addReach(id, bank);
+  }
+  const BANK_POINTS = 6;
+  const riverBank = (r: Reach): BankLine => (k, side) => {
+    const e = r.geometry.elements[k];
+    if (!e) return null;
+    const len = e.end_m - e.start_m;
+    return Array.from({ length: BANK_POINTS + 1 }, (_, j) => {
+      const x = e.start_m + len * Math.min(j / BANK_POINTS, 0.999);
+      return r.place(x, side, r.halfWidth(x));
+    });
+  };
+  const networkBank = (n: NetworkPlace): BankLine => (k, side) => {
+    if (n.hidden.has(k) || k >= n.channels) return null;
+    const [a, b] = ownPart(n.cut.get(k));
+    return Array.from({ length: BANK_POINTS + 1 }, (_, j) => n.place(k, a + ((b - a) * j) / BANK_POINTS, side, n.halfWidth(k)));
+  };
+  function loadLand() {
+    const f = floodFile;
+    if (!f || !floodLayer?.hasLand || !f.land) return;
+    const file = f.land.file;
+    f.land = { ...f.land, file: "" }; // fetched once
+    if (file) fetch(`${cycle}/${file}`).then((r) => r.json()).then((l: FloodLand) => floodLayer?.setLand(l)).catch((e) => console.warn("flood land not shown:", e));
+  }
+  function toggleFlood(on: boolean) {
+    showFlood = on;
+    floodLayer?.show(on);
+    if (on) loadLand();
+  }
+  const m2 = (x: number) => x.toFixed(2);
+  /** A flood gauge's popup: its published stages, where they come from, and the water there now. */
+  function describeFlood(g: FloodGauge, now: number): string {
+    const unit = g.stages_ft ? " ft" : " m";
+    const rows = Object.entries(g.stages_m).map(([c, v]) =>
+      `<tr><td>${esc(key(`flood_stage_${c}`))}</td><td><b>${g.stages_ft ? +g.stages_ft[c].toFixed(2) : m2(v)}</b>${unit}${g.stages_ft ? ` (${m2(v)} m)` : ""}</td></tr>`);
+    const src = `${esc(key(`source_${g.source}`))}${g.url ? ` · <a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.read ?? "")}</a>` : ""}`;
+    const stage = (x: { stage_m: number | null }) => (x.stage_m === null ? text.flood_popup_below_rating : `${m2(x.stage_m)} m`);
+    const models = g.model.map((m) => {
+      const how = m.how === "rating" ? text.flood_popup_how_rating : text.flood_popup_how_level;
+      const peak = m.peak ? ` · ${text.flood_popup_peak}: ${m.peak.beyond_rating ? text.flood_popup_beyond + " " : ""}${m2(m.peak.stage_m)} m, ${esc(key(`flood_cat_${m.peak.category}`))}, ${fmt(m.peak.t)}` : "";
+      return `<p>${text.flood_popup_model} (${esc(key(`model_${m.reach}`) !== `model_${m.reach}` ? key(`model_${m.reach}`) : m.reach)}; ${how}): ${stage(m.now)}${peak}</p>`;
+    });
+    const measured = g.measured ? `<p>${text.flood_popup_measured} ${fmt(g.measured.t)}: ${m2(g.measured.level_m)} m, ${esc(key(`flood_cat_${g.measured.category}`))}</p>` : "";
+    const meaning = g.meaning ? `<p>${esc(g.meaning)}</p>` : "";
+    return `<div class="station"><b>${esc(g.name)}</b> <span class="site">${esc(g.id)}</span>
+      <p class="state"><b>${esc(key(`flood_cat_${now}`))}</b></p>
+      <table>${rows.join("")}</table>${g.datum ? `<p>${text.flood_popup_on} ${esc(g.datum)}</p>` : ""}${meaning}
+      ${models.join("") || (g.measured ? "" : `<p>${text.flood_popup_no_model}</p>`)}${measured}
+      <p>${text.flood_popup_source}: ${src}</p></div>`;
+  }
   let netFlow = $state(false);
   function setFlow(net: boolean) {
     netFlow = net;
@@ -145,6 +205,10 @@
     words = f.words;
     if (map && reach) drawFrame(map, reach, f, nets, meshes, lineReaches);
     if (map && showX2 && x2) drawIsohaline(map, x2, f.t, x2Label);
+    if (f.flood && floodLayer) {
+      floodLayer.draw(f.flood.categories, f.flood.land);
+      landNow = f.flood.land.length;
+    }
   }
 
   function tick(ms: number) {
@@ -257,10 +321,25 @@
             });
           })
           .catch((e) => console.warn("overlays not shown:", e)); // the water is shown whether or not its overlays load
+        // The water against its flood stages (flood.json, #48), likewise.
+        ix.then((x) => (x.flood ? fetch(`${cycle}/${x.flood}`).then((o) => o.json()) : null))
+          .then((fl: FloodFile | null) => {
+            if (!fl) return;
+            floodFile = fl;
+            floodLayer = new FloodLayer(map, fl, describeFlood);
+            for (const [id, b] of banks) floodLayer.addReach(id, b);
+            floodLayer.show(showFlood);
+            if (showFlood) loadLand();
+          })
+          .catch((e) => console.warn("flood stages not shown:", e));
         for (const id of r.lines) {
           fetch(`${cycle}/geometry/${id}.json`)
             .then((x) => x.json())
-            .then((g: LineGeometry) => lineReaches.set(id, new Reach(g)));
+            .then((g: LineGeometry) => {
+              const r = new Reach(g);
+              lineReaches.set(id, r);
+              addBanks(id, riverBank(r));
+            });
         }
         for (const id of r.networks) {
           Promise.all([fetch(`${cycle}/geometry/${id}.json`).then((x) => x.json()), joins]).then(([g, hs]: [NetworkGeometry, Handoff[]]) => {
@@ -268,6 +347,7 @@
             const place = new NetworkPlace(id, g, mine.flatMap((h) => h.owned ?? []), mine.flatMap((h) => h.cuts ?? []));
             addPoolWater(map, id, g);
             nets.push(place);
+            addBanks(id, networkBank(place));
           });
         }
         for (const id of r.meshes) {
@@ -291,6 +371,7 @@
       const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
       reach = new Reach(geometry);
       map = createMap(mapEl, reach, region);
+      addBanks(main, riverBank(reach));
       map.on("click", (e) => {
         if (!placing) return;
         // Open water of a mesh reach takes a release just where it is clicked.
@@ -428,10 +509,10 @@
           <div class="legend">
             <div class="bar" style={`background: ${lg.gradient}`}></div>
             <div class="ticks">{#each lg.ticks as [x, label]}<span style={`left: ${(x * 100).toFixed(1)}%`}>{label}</span>{/each}</div>
-            <span class="unit">{lg.unit}{layer === "level" ? ` · ${text.legend_river_grey}` : ""}{layer === "temperature" ? ` · ${text.legend_river_temperature}` : ""}{layer === "salinity" ? ` · ${text.legend_rivers_fresh} · ${text.legend_salinity_bay}` : ""}{layer === "sediment" ? ` · ${text.legend_sediment}` : ""}</span>
+            <span class="unit">{lg.unit}{layer === "level" ? ` · ${text.legend_river_grey}` : ""}{layer === "temperature" ? ` · ${text.legend_river_temperature}` : ""}{layer === "salinity" ? ` · ${text.legend_rivers_fresh} · ${text.legend_salinity_bay}` : ""}{layer === "sediment" ? ` · ${text.legend_sediment}` : ""}{layer === "depth" ? ` · ${text.legend_depth}` : ""}{layer === "level" && floodFile ? ` · ${text.legend_flood_red}` : ""}</span>
           </div>
         {:else if layer === "plain"}
-          <span class="unit">{text.legend_plain}</span>
+          <span class="unit">{text.legend_plain}{floodFile ? ` ${text.legend_flood_red}` : ""}</span>
         {/if}
       </div>
       <div class="layer">
@@ -458,6 +539,18 @@
             <span class="legend swatches">
               {#each Object.entries(STRUCTURE_COLOUR) as [k, c]}<span><i style={`background: ${c}`}></i>{key(`structure_${k}`)}</span>{/each}
               <span class="unit">{text.structures_note}</span>
+            </span>
+          {/if}
+        </div>
+      {/if}
+      {#if floodFile}
+        <div class="layer">
+          <label><input type="checkbox" checked={showFlood} onchange={(e) => toggleFlood((e.target as HTMLInputElement).checked)} /> {text.overlay_flood}</label>
+          {#if showFlood}
+            <span class="legend swatches">
+              {#each FLOOD_SHORE as c, k}<span><i style={`background: ${c}`}></i>{key(`flood_cat_${k}`)}</span>{/each}
+              <span class="unit">{text.flood_note.replace("{km}", String(Math.round(floodFile.stretch_m / 1000)))}</span>
+              {#if floodFile.land?.cells.length}<span class="unit" class:alert={landNow > 0}>{text.flood_land_note}</span>{/if}
             </span>
           {/if}
         </div>
@@ -494,6 +587,7 @@
   .legend .ticks { position: relative; height: 1em; font-size: 0.7rem; }
   .legend .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
   .unit { font-size: 0.7rem; opacity: 0.8; }
+  .unit.alert { opacity: 1; color: #ffd8a8; font-weight: 600; }
   .swatches { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.75rem; }
   :global(.station table) { border-collapse: collapse; margin-top: 4px; font-size: 0.8rem; }
   :global(.station td) { padding: 1px 6px 1px 0; }

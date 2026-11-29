@@ -77,6 +77,61 @@ export interface Index {
   handoffs?: Handoff[];
   /** The cycle's overlays file, where it has one. */
   overlays?: string;
+  /** The cycle's flood-stage file (flood.json), where the region has stages. */
+  flood?: string;
+}
+
+/** One stretch element's category over its reach's steps: [step, category]
+ * at each change (0 below, 1 action, 2 minor, 3 moderate, 4 major; -1 unknown). */
+export interface FloodStretch {
+  gauge: string;
+  reach: string;
+  element: number;
+  distance_m: number;
+  how: "rating" | "level";
+  t0: number;
+  step_s: number;
+  category: [number, number][];
+  now: { stage_m: number | null; category: number };
+  peak?: { t: number; stage_m: number; category: number; beyond_rating?: boolean };
+}
+
+/** A gauge with published flood stages (flood.json `gauges`). */
+export interface FloodGauge {
+  id: string;
+  source: string;
+  name: string;
+  lon: number;
+  lat: number;
+  reaches?: string[];
+  datum?: string;
+  url?: string;
+  read?: string;
+  meaning?: string;
+  /** Its stages, m on its own datum, by category name. */
+  stages_m: Record<string, number>;
+  stages_ft?: Record<string, number>;
+  /** The model at the gauge's own element on each reach it stands on. */
+  model: { reach: string; element: number; how: string; now: FloodStretch["now"]; peak?: FloodStretch["peak"] }[];
+  /** Its own measured level against its stages, where it names a station. */
+  measured?: { t: number; level_m: number; category: number };
+}
+
+/** The cycle's flood stages (docs/format.md, flood.json). */
+export interface FloodFile {
+  categories: string[];
+  stretch_m: number;
+  gauges: FloodGauge[];
+  stretches: FloodStretch[];
+  /** Land cells (by their place in `file`'s `cells`) lower than the water beside a stretch over flood stage, and when. */
+  land?: { file: string; cells: { cell: number; t0: number; step_s: number; steps: [number, number][] }[] };
+  gaps: { gauge?: string; reach?: string; why: string }[];
+}
+
+/** The land overlay's cells (flood_land.json): gauge and reach (by place), element, ground (m), west, south, east, north. */
+export interface FloodLand {
+  band_m: number;
+  cells: [number, number, number, number, number, number, number, number][];
 }
 
 /** A river reach (`geometry/<reach>.json`, dims 1). */

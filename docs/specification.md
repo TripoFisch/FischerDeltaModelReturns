@@ -125,6 +125,7 @@ The particles always move with the water. The user chooses what colours them and
 | Temperature | Water temperature | The server (section 7.5) |
 | Salinity | Salt content, from fresh river water to the ocean | The server (section 7.5) |
 | Water level | Height of the water surface against a fixed datum: tides, flood rises, a filling island | The flow field |
+| Depth | The water's depth over the bed: the Delta's over DWR's cross-sections, the Bay's over NOAA's model bathymetry (issue #48) | The server |
 
 When the water is coloured by something other than contaminant, any active plume is drawn as an outline, so it is not lost.
 
@@ -141,6 +142,7 @@ When the water is coloured by something other than contaminant, any active plume
 - Dams, pumping plants, gates and barriers, with their current state and pumping rates.
 - Levees and breach sites, used by the what-if tool (section 3.7).
 - Landmarks used for arrival times, and place names.
+- Flood stages (issue #48): each published flood stage's gauge, and the shore of the stretch it stands for coloured by the water against it (below, at action stage, minor, moderate or major flood); the water itself shows red in the plain and water-level colourings where it is over flood stage; and, beside a stretch over flood stage, the land lower than the water, labelled as a map of ground height, not a flood forecast.
 - The X2 line: the estimated point where the water near the bed reaches about 2 parts per thousand of salt. It is a standard Delta measure of how far the sea reaches inland.
 - Map style: light or dark. Aerial imagery comes later.
 
@@ -234,6 +236,8 @@ The winters of 2017 and 2023 are the kind of events it is for. In 2017 Oroville'
 - *How much the land holds.* When a levee breaks, the land behind it fills to a volume set by the terrain: area times depth, read from the land surface height. Water spread on a floodplain is held back and let go slowly. This is floodplain storage: the flood peak downstream arrives lower and later. Some water also soaks into the ground (infiltration) or stays in low spots until pumped out. The user sees how much water left the river, how much the land is holding, and how much has returned.
 - *What the flood carries.* A spill during a flood, such as a fuel or oil tank struck by floodwater, is followed across the flooded land and back into the river, the Delta and the Bay. Oil floats and spreads on the surface, unlike the dissolved pollutants of version 1 (section 3.9). So this needs a floating-spill kind of release: it moves with the surface water and the wind, spreads into a thin film, evaporates in part, and strands on banks and fields.
 - *New what-ifs.* Big releases from Shasta, Oroville or Folsom; a dam or spillway failure; a storm or snowmelt made larger than forecast; a river levee breach. Each runs on request, like the version 1 what-ifs (section 3.7).
+
+**Built for 1.0 (issue #48, 29 Nov 2026):** the water's depth; the published flood stages of every gauge on the model's water, set against the model's level (a network on a stated datum) or its flow through the gauge's rating (a river), shown on the shore and as red water; and, as a map overlay only, the land lower than the water beside a stretch over flood stage (USGS 3DEP). Water is not routed onto that land: that is #125 (2.0).
 
 **How it would be built, in steps.** Each step is useful on its own.
 
@@ -1008,6 +1012,10 @@ The build runs in six phases, each ending in something that can be seen working;
 
 - License: the GNU General Public License, version 3 or later, for all the code, in place of PolyForm Noncommercial 1.0.0; Creative Commons Attribution 4.0 for written content, in place of BY-NC 4.0. The owner's decision, irrevocable for what is released under it. Data keep their own terms, and the published output carries them. See section 9.4.
 - Our own 1D tidal network solver in the math library, in place of DSM2's HYDRO over time (#118), built as blocks behind one interface (the flooded-island element, #115, the first). See section 10, before the next region.
+
+### Decisions log, 29 November 2026
+
+- Flood stages and depth for 1.0 (issue #48): the bed under open water from what the model already holds (DSM2's cross-sections, NOAA's mesh bathymetry); the Weather Service's flood categories at every gauge on the model's water, compared only where the gauge's rating or datum checks against the model; the land lower than the water as a labelled overlay, not a flood forecast. Routing water onto land is #125 (2.0).
 
 ### Open technical questions, answered in Phase 0
 

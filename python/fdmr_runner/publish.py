@@ -737,6 +737,19 @@ def publish(
         except Exception as e:  # the water is published whatever happens to its forecast
             print(f"blooms FAILED {e}", flush=True)
             problems.append({"step": "bloom forecast", "error": str(e)[:300]})
+        # The water against its flood stages, and the land lower than it (fdmr_runner.flood, issue #48).
+        try:
+            from . import flood
+
+            fl = flood.build(region_dir, cdir, index, store, int(time.time()))
+            if fl is not None:
+                if "land" in fl:
+                    shutil.copyfile(Path(region_dir) / fl["land"]["file"], cdir / fl["land"]["file"])
+                (cdir / "flood.json").write_text(json.dumps(fl, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+                index["flood"] = "flood.json"
+        except Exception as e:  # the water is published whatever happens to its flood stages
+            print(f"flood FAILED {e}", flush=True)
+            problems.append({"step": "flood stages", "error": str(e)[:300]})
     # The last fetch's own account of what it could not get (fdmr_runner.fetch).
     # Both are kept beside the store; a store in memory has neither, nor a ledger.
     beside = store.folder

@@ -42,11 +42,14 @@ def hour(layout: Layout, block: bytes, block_start: int, c: Coarse, quality: boo
     return when, out
 
 
-def write_days(hours: dict[int, dict[str, np.ndarray]], reach: str, out_dir: Path, start: int, end: int, step: int = 3600) -> list[str]:
+def write_days(hours: dict[int, dict[str, np.ndarray]], reach: str, out_dir: Path, start: int, end: int, step: int = 3600,
+               depth: np.ndarray | None = None) -> list[str]:
     """Day files from hourly fields (time -> fields), for every whole hour in
     [start, end) held. Like the Delta's: `<day>.fdf` holds u, v (m/s) and level
-    (m); `<day>.quality.fdf` temperature (degC) and salinity (psu). Elements
-    are the mesh's nodes. A day ends where the hours held run out."""
+    (m); `<day>.quality.fdf` temperature (degC) and salinity (psu), and with
+    `depth` (each node's still-water depth below the level's datum, m: FVCOM's
+    h) the water's depth, h plus the level (FVCOM's own total depth; issue
+    #48). Elements are the mesh's nodes. A day ends where the hours held run out."""
     import fdmr_py
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -68,7 +71,8 @@ def write_days(hours: dict[int, dict[str, np.ndarray]], reach: str, out_dir: Pat
 
         fdmr_py.write_field_file(str(out_dir / f"{name}.fdf"), reach, 2, n, 1, len(ts), ts[0], step,
                                  [("u", "m/s", True, stack("u")), ("v", "m/s", True, stack("v")), ("level", "m", True, stack("level"))])
+        water = [("depth", "m", True, np.clip(np.stack([hours[t]["level"] for t in ts]) + depth[None, :], 0.0, None).ravel().tolist())] if depth is not None else []
         fdmr_py.write_field_file(str(out_dir / f"{name}.quality.fdf"), f"{reach}:quality", 2, n, 1, len(ts), ts[0], step,
-                                 [("temperature", "degC", True, stack("temperature")), ("salinity", "psu", True, stack("salinity"))])
+                                 [("temperature", "degC", True, stack("temperature")), ("salinity", "psu", True, stack("salinity")), *water])
         days.append(name)
     return days

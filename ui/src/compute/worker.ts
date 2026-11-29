@@ -13,7 +13,7 @@
 // parcel belongs to one reach at a time, with its mass, so the total balances.
 
 import init, { Engine, MeshEngine, NetworkEngine, Region } from "./pkg/fdmr_wasm.js";
-import { formatProblem, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry } from "../compute-interface/format";
+import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry } from "../compute-interface/format";
 import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Reply, Request, Words } from "../compute-interface/messages";
 
 interface MeshRelease {
@@ -212,6 +212,8 @@ async function open(cycle: string, reach: string, n: number): Promise<void> {
   const problem = formatProblem(ix);
   if (problem) throw new Error(`This cycle cannot be read: ${problem}.`);
   index = ix;
+  // The water against its flood stages (flood.json, #48), in the background: the water shows without it.
+  if (ix.flood) void loadFlood(`${cycle}/${ix.flood}`);
   riverId = reach;
   cycleUrl = cycle;
   starts = Float64Array.from(geometry.elements.map((e) => e.start_m));
@@ -372,7 +374,77 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
 }
 
 /** Layers that need the water-quality files. */
-const QUALITY_LAYERS = new Set<Layer>(["temperature", "salinity", "sediment"]);
+const QUALITY_LAYERS = new Set<Layer>(["temperature", "salinity", "sediment", "depth"]);
+
+/** The cycle's flood stages, and each reach's stretch elements by element (their place in `stretches`). */
+let flood: FloodFile | null = null;
+const floodAt = new Map<string, Map<number, number>>();
+
+async function loadFlood(url: string): Promise<void> {
+  try {
+    const f = (await fetch(url).then((r) => r.json())) as FloodFile;
+    f.stretches.forEach((s, i) => {
+      if (!floodAt.has(s.reach)) floodAt.set(s.reach, new Map());
+      floodAt.get(s.reach)!.set(s.element, i);
+    });
+    flood = f;
+    frame();
+  } catch (e) {
+    console.warn("flood stages not shown:", e);
+  }
+}
+
+/** The value in force at step i of a series given as [step, value] at each change. */
+function inForce(runs: [number, number][], i: number): number {
+  let lo = 0, hi = runs.length - 1;
+  if (hi < 0 || i < runs[0][0]) return -1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (runs[mid][0] <= i) lo = mid;
+    else hi = mid - 1;
+  }
+  return runs[lo][1];
+}
+
+/** Each stretch element's category at time t (flood.json's own steps). */
+function floodCategories(t: number): Int8Array {
+  const out = new Int8Array(flood?.stretches.length ?? 0);
+  flood?.stretches.forEach((s, i) => (out[i] = inForce(s.category, Math.floor((t - s.t0) / s.step_s))));
+  return out;
+}
+
+/** The land cells lower than the water beside a stretch over flood stage at time t. */
+function floodLand(t: number): Uint32Array {
+  const out: number[] = [];
+  (flood?.land?.cells ?? []).forEach((c, j) => {
+    const i = Math.floor((t - c.t0) / c.step_s);
+    if (c.steps.some(([a, b]) => i >= a && i < b)) out.push(j);
+  });
+  return Uint32Array.from(out);
+}
+
+/** Each particle's category, from the element it is in. */
+function particleFlood(reach: string, cats: Int8Array, n: number, elementOf: (i: number) => number): Uint8Array | undefined {
+  const at = floodAt.get(reach);
+  if (!at) return undefined;
+  const out = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    const k = at.get(elementOf(i));
+    out[i] = k === undefined ? 0 : Math.max(0, cats[k]);
+  }
+  return out;
+}
+
+/** The element holding chainage x on a river reach (its element starts, rising). */
+function elementAt(st: Float64Array, x: number): number {
+  let lo = 0, hi = st.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (st[mid] <= x) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo;
+}
 
 /** Fetch the water-quality day files of every reach not holding them yet, and load them. */
 async function loadQuality(): Promise<void> {
@@ -618,7 +690,7 @@ function words(c: number, t: number): Words {
 }
 
 /** The field a layer shows, by its name in the published files. */
-const FIELD: Partial<Record<Layer, string>> = { temperature: "temperature", salinity: "salinity", sediment: "ssc", level: "level" };
+const FIELD: Partial<Record<Layer, string>> = { temperature: "temperature", salinity: "salinity", sediment: "ssc", level: "level", depth: "depth" };
 
 /** The fields a reach's engine is asked for, for the layer: the layer's own field. */
 function fieldsFor(kind: "river" | "network" | "mesh"): string[] {
@@ -634,7 +706,7 @@ const lessMean = () => layer === "level";
 type Shown = { particleValue?: Float32Array };
 
 /** A river reach at this moment, from its engine's one frame (#98). */
-function riverFrame(e: Engine): Omit<LineFrame, "id" | "certainty"> {
+function riverFrame(e: Engine, id: string, cats: Int8Array): Omit<LineFrame, "id" | "certainty"> {
   const f = e.frame(fieldsFor("river"), lessMean());
   const out = { particleX: f.particle_x, particleLateral: f.particle_lateral, particleSpeed: f.particle_speed, parcelX: f.parcel_x, parcelConcentration: f.parcel_concentration };
   const values = f.values;
@@ -645,11 +717,13 @@ function riverFrame(e: Engine): Omit<LineFrame, "id" | "certainty"> {
   // The rivers above the Delta are fresh water: shown as fresh, not measured.
   else if (layer === "salinity") shown = { particleValue: new Float32Array(n).fill(RIVER_SALINITY_PSU) };
   else if (FIELD[layer]) shown = { particleValue: values }; // NaN where the river's field is not published
-  return { ...out, ...shown };
+  const st = id === riverId ? starts : lines.find((l) => l.id === id)?.starts;
+  const fl = st ? particleFlood(id, cats, n, (i) => elementAt(st, out.particleX[i])) : undefined;
+  return { ...out, ...shown, ...(fl ? { particleFlood: fl } : {}) };
 }
 
 /** A network reach at this moment, from its engine's one frame (#98). */
-function networkFrame(n: Net, t: number): NetworkFrame {
+function networkFrame(n: Net, t: number, cats: Int8Array): NetworkFrame {
   const f = n.engine!.frame(fieldsFor("network"), lessMean());
   const out = {
     id: n.id,
@@ -668,7 +742,8 @@ function networkFrame(n: Net, t: number): NetworkFrame {
   let shown: Shown = {};
   if (layer === "speed") shown = { particleValue: Float32Array.from(out.particleElement, (k) => (k < v.length ? Math.abs(v[k]) : NaN)) };
   else if (FIELD[layer]) shown = { particleValue: values };
-  return { ...out, ...shown };
+  const fl = particleFlood(n.id, cats, out.particleElement.length, (i) => out.particleElement[i]);
+  return { ...out, ...shown, ...(fl ? { particleFlood: fl } : {}) };
 }
 
 /** A mesh reach at this moment, from its engine's one frame (#98). */
@@ -718,16 +793,17 @@ function frame(seq?: number): void {
   if (!engine) return;
   const t = engine.time();
   const c = certaintyAt(t);
-  const networks: NetworkFrame[] = nets.filter((n) => n.engine).map((n) => networkFrame(n, t));
+  const cats = floodCategories(t);
+  const networks: NetworkFrame[] = nets.filter((n) => n.engine).map((n) => networkFrame(n, t, cats));
   const meshFrames: MeshFrame[] = meshes.filter((m) => m.engine).map((m) => meshFrame(m, t));
   const lineFrames: LineFrame[] = lines
     .filter((l) => l.engine)
-    .map((l) => ({ id: l.id, certainty: reachCertainty(l.id, t), ...riverFrame(l.engine!) }));
+    .map((l) => ({ id: l.id, certainty: reachCertainty(l.id, t), ...riverFrame(l.engine!, l.id, cats) }));
   const f: Frame = {
     type: "frame",
     seq,
     t,
-    ...riverFrame(engine),
+    ...riverFrame(engine, riverId, cats),
     massBalance: massBalance(region!),
     certainty: c,
     words: words(c, t),
@@ -736,6 +812,7 @@ function frame(seq?: number): void {
     meshes: meshFrames,
     layer,
     fickianM: releaseFickian,
+    ...(flood ? { flood: { categories: cats, land: floodLand(t) } } : {}),
   };
   const transfer: Transferable[] = [f.particleX.buffer, f.particleLateral.buffer, f.particleSpeed.buffer, f.parcelX.buffer, f.parcelConcentration.buffer];
   for (const l of lineFrames) {
@@ -749,7 +826,9 @@ function frame(seq?: number): void {
   }
   for (const x of [f, ...lineFrames, ...networks, ...meshFrames]) {
     if (x.particleValue) transfer.push(x.particleValue.buffer);
+    if ("particleFlood" in x && x.particleFlood) transfer.push(x.particleFlood.buffer);
   }
+  if (f.flood) transfer.push(f.flood.categories.buffer, f.flood.land.buffer);
   post(f, transfer);
 }
 

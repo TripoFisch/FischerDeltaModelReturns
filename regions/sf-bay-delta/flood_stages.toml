@@ -1,0 +1,727 @@
+# Flood stages on the Bay-Delta's water (issue #48), for fdmr_runner.flood.
+# Data only. Each gauge: who publishes its stages (`source`), where, the
+# reaches it stands on, its stages as published and where they were read.
+#
+# The Weather Service's gauges below the BUILT line come from its NWPS API
+# (ref:nwps), by fdmr_runner.flood_build stages; their categories are its
+# action stage and its minor (flood stage), moderate and major flood, in
+# feet on the gauge's own datum (`datum`, `zero_ft`, as the service states
+# it). `navd88_m` is the gauge's zero on NAVD88: its stated zero, and for a
+# gauge stated on NGVD29, NOAA's NCAT shift (VERTCON, ref:ngs_ncat) at the
+# gauge. A gauge on a river reach carries its NWS rating (`rating`, stage ft
+# against flow cfs, thinned), through which the model's flow there becomes
+# a stage.
+
+# The datum of each reach's published level, where it is stated. DSM2 runs
+# on NAVD88 (DWR, ref:dwr_csdp_navd88); the model's level checks against
+# CDEC's gauges on NAVD88 agree to 0.1 m or less (overlays.json
+# `level_checks`, 29 Nov 2026: Rio Vista -0.07 m, Antioch -0.02, Jersey
+# Point +0.01, Mossdale -0.02).
+[level_datums]
+delta = { datum = "NAVD88", source = "ref:dwr_csdp_navd88" }
+
+# Where no stage is compared, and why (shown on the assumptions page and in
+# flood.json `gaps`).
+[gaps]
+bay = "Of the Bay's NOAA tide stations, only San Francisco has a Weather Service coastal flood level (minor only, below; CO-OPS flood levels read 29 Nov 2026 for San Francisco, Alameda, Richmond, Redwood City, Port Chicago and Martinez: Richmond, Redwood City and Martinez list an action level with no stated owner, and Alameda and Port Chicago only NOAA's derived high-tide-flooding thresholds, not used). The datum of NOAA's SFBOFS water level was not verified (its technical report, NOS CS 34, could not be read on 29 Nov 2026): the Bay's level is not compared."
+canals = "No flood stage is published on the export canals."
+putah = "No flood category is published for a gauge on Putah Creek below the diversion dam."
+mokelumne = "No flood category is published on the Mokelumne above Benson's Ferry, whose rating, below the Cosumnes' join, is not the reach's flow (flood.json gaps)."
+
+# San Francisco, Golden Gate (NOAA tide station 9414290): the Weather
+# Service's minor coastal flood level, from NOAA CO-OPS's station metadata
+# (ref:noaa_coops_mdapi): nws_minor 13.02 ft above the station datum; MLLW
+# is 1.822 m above it (its datums, 1983-2001 epoch), so 2.146 m above MLLW,
+# the datum of the station's water level as the model's store keeps it. No
+# moderate or major level is published. Compared with the station's own
+# measured level only.
+[[gauges]]
+id = "9414290"
+source = "noaa_coops"
+name = "San Francisco, Golden Gate (NOAA)"
+lon = -122.4659
+lat = 37.8063
+reaches = []
+datum = "MLLW"
+stage_m = { minor = 2.146 }
+station = { source = "noaa-tides", site = "9414290", parameter = "water_level" }
+url = "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/floodlevels.json"
+read = "2026-11-29"
+
+# ---- Built by fdmr_runner.flood_build stages: everything below this line is rewritten.
+# Read from the Weather Service's NWPS API (ref:nwps) on 2026-11-29; each gauge's `url` is where.
+
+# Sacramento River above Bend Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "BDBC1"
+source = "nwps"
+name = "Sacramento River above Bend Bridge"
+lon = -122.1867
+lat = 40.2885
+reaches = ["river"]
+stage_ft = { action = 22.0, minor = 27.0, moderate = 29.5, major = 31.0 }
+datum = "NGVD29"
+zero_ft = 285.77
+navd88_m = 87.848
+highest_crest_ft = 38.9
+rating = [[19.99, 59109.2], [20.49, 61449.2], [20.99, 63838.8], [21.49, 66278.0], [21.99, 68767.0], [22.49, 71306.0], [22.99, 73895.2], [23.49, 76534.7], [23.99, 79224.7], [24.49, 81965.2], [24.99, 84756.6], [25.49, 87598.9], [25.99, 90492.2], [26.49, 93436.8], [26.99, 96432.7], [27.49, 99480.1], [27.99, 102579.2], [28.49, 105730.0], [28.99, 108932.8], [29.49, 112187.6], [29.99, 115494.6], [30.49, 118854.0], [30.99, 122265.8], [31.49, 125730.1], [31.99, 129247.2], [32.49, 132817.2], [32.99, 136440.1], [33.49, 140116.1], [33.99, 143845.4], [34.49, 147628.0], [34.8, 150000.0]]
+rating_check = { river = { rated_mean_m3s = 181.6, model_mean_m3s = 181.7, ratio = 1.0, steps = 1361, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/BDBC1"
+read = "2026-11-29"
+
+# Bear River near Wheatland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "BRWC1"
+source = "nwps"
+name = "Bear River near Wheatland"
+lon = -121.4066
+lat = 39.0002
+reaches = ["bear"]
+stage_ft = { action = 16.0, minor = 24.0, moderate = 32.1, major = 33.1 }
+datum = "NGVD29"
+zero_ft = 71.92
+navd88_m = 22.586
+highest_crest_ft = 24.28
+rating = [[13.99, 9755.9], [14.49, 10496.1], [14.99, 11269.1], [15.49, 12075.5], [15.99, 12915.8], [16.49, 13790.4], [16.99, 14699.8], [17.49, 15644.5], [17.99, 16625.0], [18.49, 17641.6], [18.99, 18694.8], [19.49, 19785.1], [19.99, 20912.9], [20.49, 22078.6], [20.99, 23282.7], [21.49, 24525.6], [21.99, 25807.7], [22.49, 27129.4], [22.99, 28491.2], [23.49, 29893.4], [23.99, 31336.4], [24.49, 32820.7], [24.99, 34346.6], [25.2, 35000.0]]
+rating_check = { bear = { rated_mean_m3s = 6.8, model_mean_m3s = 6.9, ratio = 0.996, steps = 1364, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/BRWC1"
+read = "2026-11-29"
+
+# Sacramento River at Butte City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "BTCC1"
+source = "nwps"
+name = "Sacramento River at Butte City"
+lon = -121.9941
+lat = 39.4577
+reaches = ["river"]
+stage_ft = { action = 88.5, minor = 97.0, moderate = 99.5, major = 100.5 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 90.9
+rating = [[86.4, 65120.0], [86.9, 67410.0], [87.4, 69740.0], [87.9, 72080.0], [88.4, 75740.0], [88.9, 81720.0], [89.4, 88040.0], [89.9, 94710.0], [90.4, 101700.0], [90.9, 109100.0], [91.4, 116900.0], [91.9, 125100.0], [92.4, 133700.0], [92.9, 142700.0], [93.4, 152100.0], [93.9, 162000.0], [94.4, 172400.0], [94.9, 183200.0], [95.3, 192200.0]]
+rating_check = { river = { rated_mean_m3s = 173.3, model_mean_m3s = 191.5, ratio = 0.905, steps = 1363, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/BTCC1"
+read = "2026-11-29"
+
+# Sacramento River at Colusa Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "CLAC1"
+source = "nwps"
+name = "Sacramento River at Colusa Weir"
+lon = -121.9947
+lat = 39.2369
+reaches = ["river"]
+stage_ft = { action = 60.9, minor = 70.1, moderate = 72.9, major = 73.9 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 70.6
+rating = [[60.8, 0.0], [61.3, 3.0], [61.8, 98.0], [62.3, 407.0], [62.8, 1004.0], [63.3, 1947.0], [63.8, 3284.0], [64.3, 5059.0], [64.8, 7312.0], [65.3, 10080.0], [65.8, 13400.0], [66.3, 17290.0], [66.8, 21800.0], [67.3, 26950.0], [67.8, 32770.0], [68.3, 39280.0], [68.8, 46510.0], [69.3, 54490.0], [69.8, 63230.0], [70.3, 72770.0], [70.8, 83130.0], [71.3, 94320.0], [71.8, 106400.0], [72.3, 119300.0], [72.8, 133100.0], [73.3, 147900.0], [73.8, 163600.0], [74.3, 180200.0], [74.8, 197800.0], [75.3, 216500.0], [75.8, 236100.0], [76.3, 256700.0], [76.8, 278500.0], [77.3, 301200.0], [77.8, 325100.0], [78.3, 350100.0], [78.8, 376100.0], [79.3, 403400.0], [79.8, 431700.0], [80.3, 461200.0], [80.8, 491900.0], [81.3, 523800.0], [81.8, 557000.0], [82.3, 591300.0], [82.8, 626900.0], [83.3, 663700.0], [83.8, 701800.0], [84.3, 741200.0], [84.8, 781800.0], [85.3, 823800.0], [85.8, 867100.0], [86.3, 911800.0], [86.8, 957800.0], [87.3, 1005100.0], [87.8, 1053900.0], [88.3, 1104000.0], [88.8, 1155600.0], [89.3, 1208500.0], [89.8, 1262900.0], [90.3, 1318700.0], [90.8, 1376000.0], [91.3, 1434800.0], [91.8, 1495000.0], [92.3, 1556700.0], [92.8, 1620000.0], [93.3, 1684700.0], [93.8, 1751000.0], [94.3, 1818800.0], [94.8, 1888200.0], [95.3, 1959100.0], [95.8, 2031600.0], [96.3, 2105700.0], [96.8, 2181400.0], [97.3, 2258700.0], [97.8, 2337600.0], [98.3, 2418200.0], [98.8, 2500400.0], [99.3, 2584300.0], [99.8, 2669800.0], [100.0, 2704400.0]]
+rating_check = { river = { steps = 0, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/CLAC1"
+read = "2026-11-29"
+
+# Sacramento River at Moulton Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "CLSC1"
+source = "nwps"
+name = "Sacramento River at Moulton Weir"
+lon = -122.0228
+lat = 39.3383
+reaches = ["river"]
+stage_ft = { action = 76.2, minor = 83.8, moderate = 87.6, major = 88.6 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 79.83
+rating = [[76.1, 0.0], [76.9, 883.0], [77.4, 2000.0], [77.9, 3483.0], [78.4, 5233.0], [78.9, 7300.0], [79.4, 9600.0], [79.9, 12300.0], [80.4, 15400.0], [80.9, 18800.0], [81.4, 22633.0], [81.9, 26500.0], [82.4, 30733.0], [82.9, 35333.0], [83.4, 40100.0], [83.9, 45400.0], [84.4, 50600.0], [84.9, 56200.0], [85.4, 62100.0], [85.9, 68267.0], [86.4, 74700.0], [86.9, 81333.0], [87.4, 88100.0], [87.9, 95400.0], [88.4, 102800.0], [88.9, 110433.0], [89.4, 118300.0]]
+rating_check = { river = { steps = 0, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/CLSC1"
+read = "2026-11-29"
+
+# Sacramento River at Colusa Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "CLUC1"
+source = "nwps"
+name = "Sacramento River at Colusa Bridge"
+lon = -122.0003
+lat = 39.2141
+reaches = ["river"]
+stage_ft = { action = 63.0, minor = 70.0, moderate = 72.0, major = 73.0 }
+highest_crest_ft = 68.83
+rating = [[60.99, 32814.9], [61.49, 33864.9], [61.99, 34929.4], [62.49, 36008.3], [62.99, 37053.4], [63.49, 38109.9], [63.99, 39178.5], [64.49, 40367.7], [64.99, 41575.7], [65.49, 42816.4], [65.99, 44074.7], [66.49, 45604.2], [66.99, 47168.4], [67.49, 48657.8], [67.99, 50169.5], [68.49, 51562.9], [68.99, 52971.6], [69.0, 53000.0]]
+rating_check = { river = { rated_mean_m3s = 194.0, model_mean_m3s = 193.9, ratio = 1.001, steps = 1364, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/CLUC1"
+read = "2026-11-29"
+
+# Feather River at Boyd's Landing: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "FBLC1"
+source = "nwps"
+name = "Feather River at Boyd's Landing"
+lon = -121.6106
+lat = 39.0456
+reaches = ["feather"]
+stage_ft = { action = 57.0, minor = 65.0, moderate = 69.0, major = 70.0 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 59.24
+rating = [[54.99, 104303.0], [55.49, 109015.0], [55.99, 113857.0], [56.49, 118830.0], [56.99, 123937.0], [57.49, 129178.0], [57.99, 134556.0], [58.49, 140070.0], [58.99, 145723.0], [59.49, 151516.0], [59.99, 157450.0], [60.0, 157570.0]]
+rating_check = { feather = { rated_mean_m3s = 57.9, model_mean_m3s = 57.6, ratio = 1.005, steps = 1360, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/FBLC1"
+read = "2026-11-29"
+
+# Sacramento River at Fremont Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "FMWC1"
+source = "nwps"
+name = "Sacramento River at Fremont Weir"
+lon = -121.6664
+lat = 38.7594
+reaches = ["river"]
+stage_ft = { action = 32.0, minor = 39.5, moderate = 43.0, major = 44.0 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 37.78
+rating = [[29.55, 45933.0], [30.55, 49955.0], [31.55, 54252.0], [32.05, 56500.0], [32.55, 60545.0], [33.05, 69180.0], [33.55, 84135.0], [34.05, 100825.0], [34.55, 116498.0], [35.05, 133448.0], [35.55, 151375.0], [36.05, 172954.0], [36.55, 196213.0], [37.05, 220847.0], [37.55, 246788.0], [38.05, 270519.0], [38.55, 294697.0], [39.55, 344879.0], [40.55, 397800.0], [41.55, 454390.0], [42.55, 514800.0], [43.55, 586800.0]]
+rating_check = { river = { rated_mean_m3s = 342.1, model_mean_m3s = 319.7, ratio = 1.07, steps = 1362, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/FMWC1"
+read = "2026-11-29"
+
+# Feather River at Gridley: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "GRIC1"
+source = "nwps"
+name = "Feather River at Gridley"
+lon = -121.6472
+lat = 39.3666
+reaches = ["feather"]
+stage_ft = { action = 94.0, minor = 103.0, moderate = 105.6, major = 106.6 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 85.49
+rating = [[91.9, 72561.0], [92.4, 75562.0], [92.9, 78619.0], [93.4, 81730.0], [93.9, 84896.0], [94.4, 88115.0], [94.9, 91390.0], [95.4, 94718.0], [95.9, 98099.0], [96.4, 101535.0], [96.9, 105023.0], [97.4, 108565.0], [97.9, 112160.0], [98.4, 115808.0], [98.9, 119508.0], [99.3, 122507.0]]
+rating_check = { feather = { rated_mean_m3s = 23.4, model_mean_m3s = 31.4, ratio = 0.747, steps = 1324, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/GRIC1"
+read = "2026-11-29"
+
+# Sacramento River at Hamilton City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "HAMC1"
+source = "nwps"
+name = "Sacramento River at Hamilton City"
+lon = -121.9978
+lat = 39.7508
+reaches = ["river"]
+stage_ft = { action = 142.0, minor = 147.0, moderate = 149.2, major = 150.2 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 148.68
+rating = [[139.9, 55380.0], [140.4, 58380.0], [140.9, 61430.0], [141.4, 64540.0], [141.9, 67690.0], [142.4, 70900.0], [142.9, 74160.0], [143.4, 77470.0], [143.9, 80830.0], [144.4, 84230.0], [144.9, 87690.0], [145.4, 91190.0], [145.9, 94730.0], [146.4, 98330.0], [146.9, 102000.0], [147.4, 105700.0], [147.9, 109400.0], [148.4, 113200.0], [148.9, 117000.0], [149.4, 120800.0], [149.9, 124700.0], [150.4, 128700.0], [150.9, 132700.0], [151.4, 136700.0], [151.9, 140800.0], [152.4, 144900.0], [152.9, 149000.0], [153.4, 153200.0], [153.9, 157400.0], [154.4, 161700.0], [154.9, 166000.0], [155.4, 170400.0], [155.9, 174700.0], [156.4, 179200.0], [156.9, 183600.0], [157.4, 188100.0], [157.9, 192700.0], [158.4, 197200.0], [158.9, 201800.0], [159.4, 206500.0], [159.5, 207400.0]]
+rating_check = { river = { rated_mean_m3s = 166.5, model_mean_m3s = 188.2, ratio = 0.885, steps = 1364, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/HAMC1"
+read = "2026-11-29"
+
+# Yolo Bypass at Lisbon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "LSBC1"
+source = "nwps"
+name = "Yolo Bypass at Lisbon"
+lon = -121.5882
+lat = 38.4748
+reaches = ["yolo", "delta"]
+stage_ft = { action = 13.0, minor = 19.0, moderate = 26.0, major = 31.1 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 23.5
+rating = [[10.0, 3300.0], [11.0, 5000.0], [12.0, 8000.0], [13.0, 13000.0], [14.0, 19000.0], [15.0, 26000.0], [16.0, 35000.0], [17.0, 48000.0], [18.0, 67000.0], [19.0, 88000.0], [20.0, 111000.0], [21.0, 137000.0], [22.0, 167000.0], [23.0, 205000.0], [24.0, 250000.0], [25.0, 302000.0], [26.0, 370000.0], [27.0, 445000.0], [28.0, 525000.0]]
+datum_check = { delta = { mean_m = 0.095, rms_m = 0.306, steps = 1366, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+rating_check = { yolo = { rated_mean_m3s = 11.1, model_mean_m3s = 0.8, ratio = 13.151, steps = 1366, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/LSBC1"
+read = "2026-11-29"
+
+# Cosumnes River at McConnell: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "MCNC1"
+source = "nwps"
+name = "Cosumnes River at McConnell"
+lon = -121.3436
+lat = 38.3575
+reaches = ["cosumnes"]
+stage_ft = { action = 38.5, minor = 41.2, moderate = 44.5, major = 45.2 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 49.9
+rating = [[36.4, 3212.0], [37.0, 3480.0], [37.5, 3740.0], [38.0, 4020.0], [38.5, 4300.0], [39.0, 4610.0], [39.5, 4970.0], [40.0, 5400.0], [40.5, 6150.0], [41.0, 7500.0], [41.5, 9000.0], [42.0, 10800.0], [42.5, 12750.0], [43.0, 15200.0], [43.5, 18400.0], [44.0, 22000.0], [44.5, 26000.0], [45.0, 30000.0], [45.5, 36000.0], [46.0, 43000.0], [46.5, 52000.0], [47.0, 63000.0]]
+rating_check = { cosumnes = { rated_mean_m3s = 2.2, model_mean_m3s = 2.2, ratio = 0.999, steps = 1366, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/MCNC1"
+read = "2026-11-29"
+
+# Tuolumne River at Modesto: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "MDSC1"
+source = "nwps"
+name = "Tuolumne River at Modesto"
+lon = -120.9843
+lat = 37.6271
+reaches = ["tuolumne"]
+stage_ft = { action = 50.5, minor = 55.0, moderate = 66.0, major = 67.0 }
+datum = "NGVD29"
+zero_ft = 60.0
+navd88_m = 19.022
+highest_crest_ft = 71.21
+rating = [[48.49, 5498.7], [48.99, 5845.9], [49.49, 6205.2], [49.99, 6576.7], [50.49, 6960.4], [50.99, 7356.4], [51.49, 7764.8], [51.99, 8185.7], [52.49, 8619.2], [52.99, 9065.3], [53.49, 9524.2], [53.99, 9995.9], [54.49, 10480.6], [54.99, 10978.2], [55.49, 11488.9], [55.99, 12012.7], [56.49, 12549.7], [56.99, 13115.2], [57.49, 13766.7], [57.99, 14438.0], [58.49, 15129.3], [58.99, 15840.8], [59.49, 16665.7], [59.99, 17546.0], [60.49, 18457.2], [60.99, 19399.7], [61.49, 20420.3], [61.99, 21556.2], [62.49, 22736.1], [62.99, 23961.1], [63.49, 25263.5], [63.99, 26765.2], [64.49, 28332.3], [64.99, 29966.6], [65.49, 31798.5], [65.99, 33717.2], [66.49, 35722.8], [66.99, 37817.9], [67.49, 40005.3], [67.99, 42287.6], [68.49, 44667.8], [68.99, 47148.6], [69.49, 49732.9], [69.99, 52423.7], [70.49, 55223.8], [70.99, 58136.4], [71.3, 60000.0]]
+rating_check = { tuolumne = { rated_mean_m3s = 4.9, model_mean_m3s = 4.9, ratio = 1.002, steps = 1363, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/MDSC1"
+read = "2026-11-29"
+
+# Cosumnes River at Michigan Bar: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "MHBC1"
+source = "nwps"
+name = "Cosumnes River at Michigan Bar"
+lon = -121.0452
+lat = 38.5002
+reaches = ["cosumnes"]
+stage_ft = { action = 7.0, minor = 10.0, moderate = 12.0, major = 14.0 }
+datum = "NGVD29"
+zero_ft = 168.09
+navd88_m = 52.004
+highest_crest_ft = 18.54
+rating = [[4.99, 934.4], [5.49, 1383.3], [5.99, 1969.6], [6.49, 2697.1], [6.99, 3579.7], [7.49, 4644.5], [7.99, 5928.1], [8.49, 7421.2], [8.99, 9119.0], [9.49, 11030.0], [9.99, 13162.2], [10.49, 15523.5], [10.99, 18121.3], [11.49, 20963.0], [11.99, 24055.5], [12.49, 27405.9], [12.99, 31020.7], [13.49, 34906.4], [13.99, 39069.4], [14.49, 43515.9], [14.99, 48252.0], [15.49, 53283.4], [15.99, 58616.1], [16.49, 64255.7], [16.99, 70207.9], [17.49, 76478.0], [17.99, 83071.4], [18.49, 89993.5], [18.7, 93000.0]]
+rating_check = { cosumnes = { rated_mean_m3s = 2.9, model_mean_m3s = 3.4, ratio = 0.857, steps = 1359, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/MHBC1"
+read = "2026-11-29"
+
+# San Joaquin River at Mossdale Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "MOSC1"
+source = "nwps"
+name = "San Joaquin River at Mossdale Bridge"
+lon = -121.3061
+lat = 37.7861
+reaches = ["delta"]
+stage_ft = { action = 19.5, minor = 28.5, moderate = 32.1, major = 33.1 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 21.7
+datum_check = { delta = { mean_m = 0.031, rms_m = 0.099, steps = 1351, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/MOSC1"
+read = "2026-11-29"
+
+# Yuba River above Marysville: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "MRYC1"
+source = "nwps"
+name = "Yuba River above Marysville"
+lon = -121.525
+lat = 39.1757
+reaches = ["yuba"]
+stage_ft = { action = 74.0, minor = 87.0, moderate = 90.0, major = 91.0 }
+datum = "NGVD29"
+zero_ft = -2.95
+navd88_m = -0.201
+highest_crest_ft = 90.15
+rating = [[71.99, 21273.5], [72.49, 22671.5], [72.99, 24180.8], [73.49, 25752.7], [73.99, 27387.1], [74.49, 29084.9], [74.99, 30847.2], [75.49, 32674.8], [75.99, 34568.8], [76.49, 36530.2], [76.99, 38559.7], [77.49, 40658.4], [77.99, 42827.3], [78.49, 45067.2], [78.99, 47379.0], [79.49, 49763.8], [79.99, 52222.3], [80.49, 54755.5], [80.99, 57364.3], [81.49, 60049.5], [81.99, 62812.2], [82.49, 65653.0], [82.99, 68573.0], [83.49, 71573.1], [83.99, 74653.9], [84.49, 77816.6], [84.99, 81061.8], [85.49, 84390.5], [85.99, 87803.4], [86.49, 91301.6], [86.99, 94885.7], [87.49, 98556.7], [87.99, 102315.3], [88.49, 106162.5], [88.99, 110099.0], [89.49, 114125.6], [89.99, 118243.3], [90.2, 120000.0]]
+rating_check = { yuba = { rated_mean_m3s = 20.9, model_mean_m3s = 20.9, ratio = 1.001, steps = 1363, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/MRYC1"
+read = "2026-11-29"
+
+# Mormon Slough at Bellota: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "MSGC1"
+source = "nwps"
+name = "Mormon Slough at Bellota"
+lon = -121.0142
+lat = 38.05
+reaches = ["calaveras"]
+stage_ft = { action = 16.0, minor = 22.0, moderate = 30.9, major = 31.9 }
+datum = "NAVD88"
+zero_ft = 97.417
+navd88_m = 29.693
+highest_crest_ft = 21.8
+rating = [[13.0, 4342.0], [14.0, 5059.0], [15.0, 5821.0], [16.0, 6625.0], [17.0, 7386.0], [18.0, 8176.0], [19.0, 8993.0], [20.0, 9837.0], [21.0, 10706.0], [22.0, 11600.0], [23.0, 12417.0], [24.0, 13250.0], [25.0, 14096.0]]
+rating_check = { calaveras = { rated_mean_m3s = 0.6, model_mean_m3s = 1.2, ratio = 0.501, steps = 1365, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/MSGC1"
+read = "2026-11-29"
+
+# Feather River at Nicolaus: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "NCOC1"
+source = "nwps"
+name = "Feather River at Nicolaus"
+lon = -121.6039
+lat = 38.8911
+reaches = ["feather"]
+stage_ft = { action = 39.0, minor = 47.0, moderate = 48.0, major = 53.4 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 44.66
+rating = [[36.85, 29800.0], [37.85, 33500.0], [38.85, 37500.0], [39.85, 42700.0], [40.85, 51000.0], [41.85, 62000.0], [42.85, 80000.0], [43.85, 102000.0], [44.85, 128000.0], [45.85, 158000.0], [46.85, 197000.0], [47.85, 247000.0], [48.85, 340000.0], [49.85, 480000.0]]
+rating_check = { feather = { rated_mean_m3s = 27.9, model_mean_m3s = 57.8, ratio = 0.482, steps = 1362, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/NCOC1"
+read = "2026-11-29"
+
+# San Joaquin River at Newman: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "NWMC1"
+source = "nwps"
+name = "San Joaquin River at Newman"
+lon = -120.9771
+lat = 37.3505
+reaches = ["merced", "san_joaquin"]
+stage_ft = { action = 63.0, minor = 69.4, moderate = 70.7, major = 71.7 }
+datum = "NGVD29"
+zero_ft = 56.0
+navd88_m = 17.869
+highest_crest_ft = 69.0
+rating = [[60.99, 6837.8], [61.49, 7453.8], [61.99, 8161.2], [62.49, 8961.5], [62.99, 9890.4], [63.49, 10955.7], [63.99, 12213.9], [64.49, 13677.6], [64.99, 15435.9], [65.49, 17513.3], [65.99, 20054.1], [66.3, 21800.0]]
+rating_check = { merced = { rated_mean_m3s = 20.0, model_mean_m3s = 4.4, ratio = 4.586, steps = 1368, cycle = "2026-11-29T04:15Z", read = "2026-11-29" }, san_joaquin = { rated_mean_m3s = 20.0, model_mean_m3s = 19.9, ratio = 1.003, steps = 1368, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/NWMC1"
+read = "2026-11-29"
+
+# Stanislaus River at Orange Blossom Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "OBBC1"
+source = "nwps"
+name = "Stanislaus River at Orange Blossom Bridge"
+lon = -120.7625
+lat = 37.7882
+reaches = ["stanislaus"]
+stage_ft = { action = 13.0, minor = 16.0, moderate = 21.0, major = 22.0 }
+highest_crest_ft = 31.8
+rating = [[10.99, 6262.0], [11.49, 6727.0], [11.99, 7202.0], [12.49, 7826.0], [12.99, 8490.0], [13.49, 9182.0], [13.99, 9899.0], [14.49, 10643.0], [14.99, 11412.0], [15.49, 12208.0], [15.99, 13031.0], [16.49, 13879.0], [16.79, 14400.0]]
+rating_check = { stanislaus = { rated_mean_m3s = 9.2, model_mean_m3s = 8.2, ratio = 1.115, steps = 1364, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/OBBC1"
+read = "2026-11-29"
+
+# Sacramento River at Ord Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "ORFC1"
+source = "nwps"
+name = "Sacramento River at Ord Ferry"
+lon = -121.9931
+lat = 39.6281
+reaches = ["river"]
+stage_ft = { action = 110.0, minor = 114.0, moderate = 121.7, major = 124.8 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 116.98
+rating = [[107.8, 51490.0], [108.8, 56830.0], [109.8, 62230.0], [110.8, 67840.0], [111.8, 73640.0], [112.8, 79630.0], [113.8, 85800.0], [114.8, 92170.0], [115.8, 98720.0], [116.8, 105400.0], [117.8, 112400.0], [118.8, 119400.0], [119.8, 126700.0], [120.8, 134100.0], [121.8, 141700.0], [122.8, 149500.0], [123.8, 157400.0], [124.8, 165500.0], [125.8, 173800.0], [126.8, 182200.0], [127.8, 190800.0]]
+rating_check = { river = { rated_mean_m3s = 127.5, model_mean_m3s = 189.9, ratio = 0.671, steps = 1364, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/ORFC1"
+read = "2026-11-29"
+
+# San Joaquin River at Patterson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "PATC1"
+source = "nwps"
+name = "San Joaquin River at Patterson"
+lon = -121.0808
+lat = 37.4939
+reaches = ["san_joaquin"]
+stage_ft = { action = 48.0, minor = 54.7, moderate = 57.3, major = 58.3 }
+datum = "NGVD29"
+zero_ft = 0.0
+navd88_m = 0.783
+highest_crest_ft = 52.24
+rating = [[45.99, 13112.0], [46.49, 14098.0], [46.99, 15130.0], [47.49, 16207.0], [47.99, 17332.0], [48.49, 18504.0], [48.99, 19724.0], [49.49, 20994.0], [49.99, 22298.0], [50.49, 23640.0], [50.99, 25031.0], [51.49, 26472.0], [51.99, 27954.0], [52.49, 29480.0], [52.99, 31056.0], [53.49, 32683.0], [53.7, 33381.0]]
+rating_check = { san_joaquin = { rated_mean_m3s = 27.0, model_mean_m3s = 18.0, ratio = 1.499, steps = 1364, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/PATC1"
+read = "2026-11-29"
+
+# Sacramento River at Red Bluff Diversion Dam: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "RDBC1"
+source = "nwps"
+name = "Sacramento River at Red Bluff Diversion Dam"
+lon = -122.2019
+lat = 40.1544
+reaches = ["river"]
+stage_ft = { action = 252.5, minor = 255.5, moderate = 257.6, major = 261.6 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 258.99
+rating = [[250.2, 50320.0], [251.0, 54820.0], [251.8, 59450.0], [252.6, 64250.0], [253.4, 69175.0], [254.2, 74225.0], [255.0, 79425.0], [255.8, 84750.0], [256.6, 90200.0], [257.4, 95775.0], [258.2, 101500.0], [259.0, 107300.0], [259.8, 113250.0], [260.6, 119300.0], [261.4, 125500.0], [262.2, 131800.0], [263.0, 138200.0], [263.8, 144700.0], [264.6, 151350.0]]
+rating_check = { river = { rated_mean_m3s = 123.4, model_mean_m3s = 183.6, ratio = 0.672, steps = 1359, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/RDBC1"
+read = "2026-11-29"
+
+# Stanislaus River at Ripon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "RIPC1"
+source = "nwps"
+name = "Stanislaus River at Ripon"
+lon = -121.1105
+lat = 37.7297
+reaches = ["stanislaus"]
+stage_ft = { action = 55.0, minor = 60.0 }
+datum = "NGVD29"
+zero_ft = 0.72
+navd88_m = 0.944
+rating = [[52.99, 4799.8], [53.49, 5138.3], [53.99, 5492.8], [54.49, 5926.7], [54.99, 6384.6], [55.49, 6975.0], [55.99, 7606.9], [56.49, 8804.7], [56.99, 10170.9], [57.49, 11775.1], [57.99, 13591.7], [58.49, 15642.2], [58.99, 17951.0], [59.49, 20925.0], [59.99, 24328.1], [60.49, 28203.6], [60.99, 32606.2], [61.49, 37814.4], [61.99, 43742.7], [62.49, 50470.0], [62.99, 58087.3], [63.3, 63300.0]]
+rating_check = { stanislaus = { rated_mean_m3s = 7.4, model_mean_m3s = 7.3, ratio = 1.009, steps = 1364, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/RIPC1"
+read = "2026-11-29"
+
+# Cache Creek at Rumsey Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "RMSC1"
+source = "nwps"
+name = "Cache Creek at Rumsey Bridge"
+lon = -122.2383
+lat = 38.8899
+reaches = ["cache"]
+stage_ft = { action = 12.0, minor = 14.0, moderate = 16.9, major = 17.0 }
+datum = "NAVD88"
+zero_ft = 405.69
+navd88_m = 123.654
+highest_crest_ft = 17.88
+rating = [[9.99, 10459.8], [10.49, 11510.4], [10.99, 12603.6], [11.49, 13739.1], [11.99, 14916.1], [12.49, 16134.3], [12.99, 17393.2], [13.49, 18692.2], [13.99, 20031.2], [14.49, 21409.5], [14.7, 22000.0]]
+rating_check = { cache = { rated_mean_m3s = 0.7, model_mean_m3s = 0.7, ratio = 1.002, steps = 1364, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/RMSC1"
+read = "2026-11-29"
+
+# Sacramento River at Rio Vista Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "RVBC1"
+source = "nwps"
+name = "Sacramento River at Rio Vista Bridge"
+lon = -121.6864
+lat = 38.1597
+reaches = ["delta"]
+stage_ft = { action = 7.4, minor = 11.9, moderate = 20.4, major = 21.4 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 9.79
+datum_check = { delta = { mean_m = 0.077, rms_m = 0.087, steps = 1351, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/RVBC1"
+read = "2026-11-29"
+
+# Sacramento River at I Street Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "SACC1"
+source = "nwps"
+name = "Sacramento River at I Street Bridge"
+lon = -121.505
+lat = 38.5887
+reaches = ["river", "delta"]
+stage_ft = { action = 27.5, minor = 33.5, moderate = 35.4, major = 36.4 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 29.89
+rating = [[25.37, 78500.0], [26.37, 83000.0], [27.37, 87800.0], [28.37, 92700.0], [29.37, 97700.0], [30.37, 102800.0], [31.37, 108000.0], [32.37, 113200.0], [33.37, 118400.0]]
+datum_check = { delta = { mean_m = -0.002, rms_m = 0.081, steps = 1361, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+rating_check = { river = { rated_mean_m3s = 461.6, model_mean_m3s = 359.1, ratio = 1.285, steps = 1361, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/SACC1"
+read = "2026-11-29"
+
+# American River at H Street: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "SAMC1"
+source = "nwps"
+name = "American River at H Street"
+lon = -121.4225
+lat = 38.5689
+reaches = ["american"]
+stage_ft = { action = 39.0, minor = 42.0, moderate = 45.7, major = 46.7 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 38.57
+rating = [[36.0, 76000.0], [37.16, 81500.0], [38.16, 87500.0], [39.16, 94000.0], [40.16, 101000.0], [41.16, 108500.0], [42.16, 116500.0], [43.16, 125000.0], [44.16, 134000.0]]
+rating_check = { american = { rated_mean_m3s = 50.3, model_mean_m3s = 35.9, ratio = 1.4, steps = 1362, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/SAMC1"
+read = "2026-11-29"
+
+# Merced River at Stevinson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "STVC1"
+source = "nwps"
+name = "Merced River at Stevinson"
+lon = -120.9294
+lat = 37.3708
+reaches = ["merced"]
+stage_ft = { action = 68.0, minor = 71.0, moderate = 73.8, major = 75.0 }
+datum = "NGVD29"
+zero_ft = 0.001
+navd88_m = 0.786
+highest_crest_ft = 71.44
+rating = [[65.99, 3113.0], [66.49, 3358.0], [66.99, 3610.0], [67.49, 3870.0], [67.99, 4137.0], [68.49, 4411.0], [68.99, 4692.0], [69.49, 4980.0], [69.99, 5275.0], [70.49, 5577.0], [70.99, 5886.0], [71.49, 6210.0], [71.99, 6768.0], [72.49, 7358.0], [72.99, 7981.0], [73.49, 8636.0], [73.99, 9326.0], [74.4, 9918.0]]
+rating_check = { merced = { rated_mean_m3s = 4.5, model_mean_m3s = 4.4, ratio = 1.023, steps = 1365, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/STVC1"
+read = "2026-11-29"
+
+# Sacramento River at Tehama Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "TEHC1"
+source = "nwps"
+name = "Sacramento River at Tehama Bridge"
+lon = -122.1178
+lat = 40.0286
+reaches = ["river"]
+stage_ft = { action = 206.5, minor = 209.5, moderate = 216.5, major = 217.5 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 218.51
+rating = [[203.7, 32300.0], [204.7, 37400.0], [205.7, 43000.0], [206.7, 49300.0], [207.7, 56200.0], [208.7, 63500.0], [209.7, 71000.0], [210.7, 78000.0], [211.7, 85000.0], [212.7, 92500.0], [213.7, 101000.0], [214.7, 111000.0], [215.7, 122700.0], [216.7, 136300.0], [217.7, 150500.0], [218.7, 165000.0], [219.7, 180000.0]]
+rating_check = { river = { rated_mean_m3s = 177.7, model_mean_m3s = 185.1, ratio = 0.96, steps = 1357, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/TEHC1"
+read = "2026-11-29"
+
+# Mokelumne River at Benson's Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "THTC1"
+source = "nwps"
+name = "Mokelumne River at Benson's Ferry"
+lon = -121.44
+lat = 38.2553
+reaches = ["mokelumne", "cosumnes", "delta"]
+stage_ft = { action = 12.0, minor = 17.0, moderate = 19.0, major = 20.0 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 20.56
+rating = [[9.25, 5100.0], [10.25, 6500.0], [11.25, 8500.0], [12.25, 12000.0], [13.25, 15500.0], [14.25, 20000.0], [15.25, 26000.0], [16.25, 33000.0], [17.25, 41000.0], [18.25, 52000.0], [19.25, 64000.0], [20.25, 76000.0], [21.25, 90000.0]]
+datum_check = { delta = { mean_m = 0.103, rms_m = 0.302, steps = 1366, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+rating_check = { mokelumne = { rated_mean_m3s = 52.7, model_mean_m3s = 15.9, ratio = 3.316, steps = 1366, cycle = "2026-11-29T04:15Z", read = "2026-11-29" }, cosumnes = { rated_mean_m3s = 52.7, model_mean_m3s = 2.2, ratio = 24.422, steps = 1366, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/THTC1"
+read = "2026-11-29"
+
+# Sacramento River at Tisdale Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "TISC1"
+source = "nwps"
+name = "Sacramento River at Tisdale Weir"
+lon = -121.8219
+lat = 39.0264
+reaches = ["river"]
+stage_ft = { action = 44.1, minor = 51.6, moderate = 54.6, major = 55.6 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 53.5
+rating = [[44.0, 0.0], [44.6, 525.0], [45.1, 1924.0], [45.6, 4209.0], [46.1, 7382.0], [46.6, 11444.0], [47.1, 15800.0], [47.6, 17200.0], [48.1, 18040.0], [48.6, 18820.0], [49.1, 19555.0], [49.6, 20250.0], [50.6, 21500.0], [51.6, 22700.0], [52.6, 23800.0], [53.6, 24800.0], [54.6, 25800.0], [55.6, 26700.0], [56.6, 27600.0], [57.6, 28400.0], [58.6, 29200.0]]
+rating_check = { river = { steps = 0, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/TISC1"
+read = "2026-11-29"
+
+# San Joaquin River at Vernalis: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "VNSC1"
+source = "nwps"
+name = "San Joaquin River at Vernalis"
+lon = -121.2663
+lat = 37.676
+reaches = ["delta"]
+stage_ft = { action = 24.5, minor = 29.0, moderate = 32.0, major = 37.3 }
+datum = "NGVD29"
+zero_ft = 25.0
+navd88_m = 8.398
+highest_crest_ft = 34.88
+datum_check = { delta = { mean_m = 8.449, rms_m = 8.45, steps = 1359, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/VNSC1"
+read = "2026-11-29"
+
+# Sacramento River at Verona: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "VONC1"
+source = "nwps"
+name = "Sacramento River at Verona"
+lon = -121.5981
+lat = 38.7742
+reaches = ["river"]
+stage_ft = { minor = 41.3, moderate = 45.0, major = 46.0 }
+datum = "NGVD29"
+zero_ft = -3.0
+navd88_m = -0.283
+highest_crest_ft = 42.11
+rating = [[39.29, 84172.7], [39.79, 86205.2], [40.29, 88257.5], [40.79, 90329.6], [41.29, 92421.4], [41.79, 94532.9], [42.29, 96674.2], [42.79, 98838.4], [43.29, 101022.3], [43.79, 103226.0], [44.29, 105449.3], [44.79, 107692.2], [45.29, 109954.6], [45.3, 110000.0]]
+rating_check = { river = { rated_mean_m3s = 350.2, model_mean_m3s = 350.4, ratio = 0.999, steps = 1245, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/VONC1"
+read = "2026-11-29"
+
+# Sacramento River at Vina-Woodson Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "VWBC1"
+source = "nwps"
+name = "Sacramento River at Vina-Woodson Bridge"
+lon = -122.0925
+lat = 39.9089
+reaches = ["river"]
+stage_ft = { action = 180.0, minor = 183.0, moderate = 189.5, major = 190.0 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 188.69
+rating = [[177.9, 58747.0], [178.9, 65525.0], [179.9, 73041.0], [180.9, 81300.0], [181.9, 88589.0], [182.9, 96488.0], [183.9, 105041.0], [184.9, 114300.0], [185.9, 122700.0], [186.9, 131100.0], [187.9, 139800.0], [188.9, 148800.0], [189.9, 157900.0], [190.9, 167300.0], [191.2, 170200.0]]
+rating_check = { river = { rated_mean_m3s = 196.7, model_mean_m3s = 186.2, ratio = 1.056, steps = 1364, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/VWBC1"
+read = "2026-11-29"
+
+# Sacramento River below Wilkins Slough: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "WLKC1"
+source = "nwps"
+name = "Sacramento River below Wilkins Slough"
+lon = -121.8236
+lat = 39.01
+reaches = ["river"]
+stage_ft = { action = 47.6, minor = 52.7, major = 56.1 }
+datum = "NGVD29"
+zero_ft = -3.0
+navd88_m = -0.268
+rating = [[45.59, 22988.0], [46.09, 23647.8], [46.59, 24314.4], [47.09, 24986.5], [47.59, 25631.5], [48.09, 26299.5], [48.59, 27017.4], [49.09, 27740.4], [49.59, 28468.5], [50.09, 29201.6], [50.59, 29926.8], [51.09, 30641.4], [51.59, 31320.2], [52.09, 31979.0], [52.59, 32640.2], [53.09, 33354.0], [53.59, 34076.3], [54.09, 34790.4], [54.59, 35453.8], [55.0, 36000.0]]
+rating_check = { river = { rated_mean_m3s = 194.6, model_mean_m3s = 194.6, ratio = 1.0, steps = 1366, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/WLKC1"
+read = "2026-11-29"
+
+# Cache Creek at Yolo: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "YLOC1"
+source = "nwps"
+name = "Cache Creek at Yolo"
+lon = -121.8072
+lat = 38.7271
+reaches = ["cache"]
+stage_ft = { action = 75.0, minor = 81.0, moderate = 81.5, major = 84.1 }
+datum = "NAVD88"
+zero_ft = -3.14
+navd88_m = -0.957
+highest_crest_ft = 86.4
+rating = [[72.99, 10716.5], [73.49, 11161.8], [73.99, 11622.4], [74.49, 12098.6], [74.99, 12591.0], [75.49, 13100.0], [75.99, 13626.0], [76.49, 14169.4], [76.99, 14730.7], [77.49, 15310.5], [77.99, 15909.1], [78.49, 16527.0], [78.99, 17164.8], [79.49, 17823.0], [79.99, 18502.0], [80.49, 19202.4], [80.99, 19924.8], [81.49, 20669.6], [81.99, 21437.5], [82.49, 22228.9], [82.99, 23044.5], [83.49, 23884.9], [83.99, 24750.6], [84.49, 25642.3], [84.99, 26560.6], [85.49, 27506.1], [85.99, 28479.4], [86.45, 29400.0]]
+rating_check = { cache = { rated_mean_m3s = 0.4, model_mean_m3s = 0.4, ratio = 0.987, steps = 454, cycle = "2026-11-29T04:15Z", read = "2026-11-29" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/YLOC1"
+read = "2026-11-29"
+
+# Feather River at Yuba City Water Treatment Plant: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29.
+[[gauges]]
+id = "YWPC1"
+source = "nwps"
+name = "Feather River at Yuba City Water Treatment Plant"
+lon = -121.6124
+lat = 39.1616
+reaches = ["feather"]
+stage_ft = { action = 66.0, minor = 80.5, moderate = 81.7, major = 84.7 }
+datum = "NAVD88"
+zero_ft = 0.0
+navd88_m = 0.0
+highest_crest_ft = 59.88
+url = "https://api.water.noaa.gov/nwps/v1/gauges/YWPC1"
+read = "2026-11-29"
+
