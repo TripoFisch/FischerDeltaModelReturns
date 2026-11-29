@@ -187,7 +187,7 @@ def build_stages(region_dir: Path, cdir: Path, bbox: tuple[float, float, float, 
         st = nwps.stages(meta)
         if not st:
             continue
-        g: dict = {"id": p["lid"], "source": "nwps", "name": p["name"], "lon": round(p["lon"], 6), "lat": round(p["lat"], 6),
+        g: dict = {"id": p["lid"], "source": nwps.SOURCE, "name": p["name"], "lon": round(p["lon"], 6), "lat": round(p["lat"], 6),
                    "reaches": on, "stage_ft": st}
         d = nwps.datum(meta)
         if d:
