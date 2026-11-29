@@ -91,7 +91,7 @@ def experiments(region: Path, work: Path) -> tuple[list[dict], dict]:
                     row[f"{law}_verdict"] = verdict(row["qual"], row[law])
                     if row["as_built"]:
                         totals[law][row[f"{law}_verdict"]] += 1
-                    row[f"{law}_mass_check"] = o.get("check")
+                    row[f"{law}_mass_check"] = {k: v for k, v in (o.get("check") or {}).items() if k != "drains"}
                 rows.append(row)
     return rows, {k: dict(v) for k, v in totals.items()}
 
