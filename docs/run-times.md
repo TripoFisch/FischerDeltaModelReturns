@@ -215,3 +215,15 @@ The elevation tiles by zoom (Terrarium PNG, water only, elevations to 0.1 m):
 - **Zoom 14 is two-fifths of the file.** Most of it is the Bay's open water.
 - **Deeper than a zone's own zoom,** the viewer cuts its tiles from the deepest tile there is. For example, zoom 16 off the Farallones is drawn from zoom 12. No tiles are stored for those zooms.
 - **Rebuilding.** The tool keeps its downloads and its tiles in its cache, so a second run redoes only what is missing. `--only model_bed` reads only the built tiles and the mesh: it sets a new mesh against the survey without the sources.
+
+## The Rhine-Meuse tidal network, every hour (#152, 29 Nov 2026)
+
+`fdmr_runner.network_run` runs our own solver on the tidal network built from open data (`regions/rhine-meuse/tidal.toml`) in every hourly cycle, before publishing, and publishes it as the reach `tidal`. Measured in the development container on a store fetched as the runner fetches it (22 days):
+
+| Step | Wall | Peak memory | What |
+|---|---|---|---|
+| network | 5.4 s | 50 MB | 21 days of 5-minute steps (a week settling, 14 days published, to the end of the 48-hour sea level forecast), 20 channels, chloride carried, 15 days of field files |
+| publish (the region) | 5.1 s | 134 MB | all seven reaches, the tidal network linked in |
+
+Its fetch adds ten Rijkswaterstaat stations (five levels, five chloride) to the region's hourly fetch: about ten more requests an hour, each from where the store's record ends.
+

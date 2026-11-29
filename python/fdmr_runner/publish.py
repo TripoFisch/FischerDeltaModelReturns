@@ -705,8 +705,10 @@ def publish(
     from fdmr_plugins import registry
 
     chosen = {r["id"]: r.get("maths") for r in region.reaches}
+    runs = {r["id"]: r.get("parts") for r in region.reaches}  # a reach running only some of its kind's parts names them
     for r in index["reaches"]:
-        r["maths"] = registry.record(r["kind"], chosen.get(r["id"]))
+        rec = registry.record(r["kind"], chosen.get(r["id"]))
+        r["maths"] = {p: m for p, m in rec.items() if p in runs[r["id"]]} if runs.get(r["id"]) else rec
     ids = {r["id"] for r in index["reaches"]}
     joins = [{k: h[k] for k in ("from", "to", "node") if k in h} for h in region.handoffs if h["from"] in ids and h["to"] in ids and "node" in h]
     # A river reach ending on another (a tributary joining a river): where along it.

@@ -45,6 +45,13 @@ from fdmr_plugins.tidal_network import Network, Run, points_from
 
 from . import rules as gate_rules
 
+def stamp(t: float) -> str:
+    """A time as notes give it (UTC)."""
+    import time as _time
+
+    return _time.strftime("%Y-%m-%dT%H:%MZ", _time.gmtime(t))
+
+
 GAP_S = {"water_level": 6 * 3600, "discharge": 72 * 3600}  # the longest gap in readings drawn across (FDMR's choice: a tide's level cannot be guessed over half a day; a river's flow changes over days, and a gauge may be out for a day or two)
 SPIN_UP_S = 2 * 86_400  # a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide)
 
@@ -97,9 +104,15 @@ def on_steps(times: np.ndarray, series: list[tuple[int, float]], what: str, max_
     return np.interp(times, t, v)
 
 
-def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: float | None = None) -> Driven:
+def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: float | None = None,
+          now: int | None = None) -> Driven:
     """The network over `steps` of its time step from `start` (UTC), its
-    forcing read through `series`."""
+    forcing read through `series`. With `now` (a live run reaching past it):
+    a level station with no forecast of its own takes its `forecast_from`
+    station's forecast after its last reading, moved by the two stations'
+    mean difference over the day before (their tides differ a little); a
+    discharge past its last reading and forecast is held at its last value.
+    Each is said in the run's `notes`."""
     cfg, built = load(region_dir, name)
     net_cfg = cfg["network"]
     dt, theta = float(net_cfg["dt_s"]), float(net_cfg["theta"])
@@ -112,6 +125,7 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
         channels.append((node[c["from"]], node[c["to"]], float(c["length_m"]), n, secs))
     times = start + dt * np.arange(steps + 1, dtype=np.int64)
     read: dict = {}
+    notes: list[str] = []
 
     def get(src: dict, quantity: str) -> np.ndarray:
         lag = int(src.get("lag_h", 0) * 3600)  # a gauge upstream: its readings arrive this much later
@@ -121,17 +135,33 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
             last = rows[-1][0] if rows else -1
             rows = rows + [r for r in series(src["source"], src["site"], f"{quantity}_forecast", last, int(times[-1]) + 3600)
                            if r[0] > last]
+        if now is not None and rows and rows[-1][0] < times[-1] and src.get("forecast_from"):
+            other = src["forecast_from"]
+            last = rows[-1][0]
+            mine = [v for t, v in rows if t > last - 86_400]
+            theirs = [v for t, v in series(other["source"], other["site"], quantity, last - 86_400, last + 1)]
+            if mine and theirs:
+                shift = float(np.mean(mine) - np.mean(theirs))
+                ahead = [(t, v + shift) for t, v in series(other["source"], other["site"], f"{quantity}_forecast", last,
+                                                            int(times[-1]) + 3600) if t > last]
+                rows = rows + ahead
+                notes.append(f"{src['site']} {quantity}: after its last reading, {other['site']}'s forecast"
+                             f" moved by {shift:+.2f} (the two stations' mean difference over the day before)")
+        if now is not None and quantity == "discharge" and rows and rows[-1][0] < times[-1]:
+            last_t, last_v = rows[-1]
+            rows = rows + [(int(times[-1]), last_v)]
+            notes.append(f"{src['site']} discharge: held at its last value ({last_v:.0f} m3/s) after {stamp(last_t)}")
         read[(src["site"], quantity)] = rows
         return on_steps(times, rows, f"{src['site']} {quantity}", GAP_S[quantity])
 
-    stage, inflow, notes = [], [], []
+    stage, inflow = [], []
     for j in cfg["junctions"]:
         if "stage" in j:
             stage.append((node[j["id"]], get(j["stage"], "water_level")[1:].tolist()))
         if "inflow" in j:
             q = get(j["inflow"], "discharge")
             inflow.append((node[j["id"]], (theta * q[1:] + (1 - theta) * q[:-1]).tolist()))
-    notes.append(f"levels set at {len(stage)} junctions and river discharges at {len(inflow)}, Rijkswaterstaat's measured readings")
+    notes.insert(0, f"levels set at {len(stage)} junctions and river discharges at {len(inflow)}, from their stations' readings")
 
     gates = []
     for k, g in enumerate(cfg.get("gates", [])):
@@ -167,14 +197,17 @@ def solver(d: Driven, tolerance: float = 1e-4):
                                d.run.theta, tolerance, d.run.stage, d.run.inflow, [], gates, [])
 
 
-def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, series=None) -> dict:
+def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, series=None, channels: bool = False) -> dict:
     """Run our solver over the window, each gate set by its rule before each
     step from the water of the step before. Returns, every `every` steps,
     the times, node levels (records, nodes), channel end flows (records,
     channels, 2), each station's level, and each gate's settings. With
     `salt` (the network's `[salt]`, its series read through `series`), the
     substance is carried on the water too (`salt.Salt`) and each station's
-    concentration returned (`stations_c`)."""
+    concentration returned (`stations_c`). With `channels`, every channel's
+    mean level (`ch_level`, m), mean area (`ch_area`, its water over its
+    length, m2) and, with `salt`, mean concentration (`ch_conc`), each
+    (records, channels)."""
     sv = solver(d)
     carry = None
     if salt is not None:
@@ -192,6 +225,11 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
     at = {s: np.empty(n_rec) for s in d.stations}
     settings = {g.id: [] for g in d.gates}
     levels = {s: float(d.run.initial[0][0]) for s in d.stations}
+    nch = len(d.net.channels)
+    lengths = np.array([c[2] for c in d.net.channels])
+    if channels:
+        ch_level, ch_area = np.empty((n_rec, nch)), np.empty((n_rec, nch))
+        ch_conc = np.empty((n_rec, nch)) if salt is not None else None
     node_z = list(d.run.initial[0])
     for i in range(d.run.steps):
         t = d.run.t0 + (i + 1) * d.run.dt
@@ -214,6 +252,11 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
             times[r] = t
             zs[r] = node_z
             qs[r] = np.array(sv.end_flows()).reshape(-1, 2)
+            if channels:
+                ch_level[r] = [float(np.mean(z[0])) for z in pts.z]
+                ch_area[r] = pts.volume[0] / lengths
+                if carry is not None:
+                    ch_conc[r] = [float(np.mean(carry.tr.channel_conc(c))) for c in range(nch)]
             for s in d.stations:
                 at[s][r] = levels[s]
                 if carry is not None:
@@ -221,6 +264,8 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
         if watch is not None:
             watch(i, sv)
     out = {"times": times, "node_z": zs, "end_q": qs, "stations": at, "gates": settings}
+    if channels:
+        out.update(ch_level=ch_level, ch_area=ch_area, **({"ch_conc": ch_conc} if ch_conc is not None else {}))
     if carry is not None:
         out["stations_c"] = at_c
         out["salt_substeps"] = carry.tr.substeps
