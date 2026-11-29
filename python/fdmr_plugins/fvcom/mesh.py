@@ -61,6 +61,7 @@ class Coarse:
     el_area: np.ndarray  # m2 of each fine triangle
     node_area: np.ndarray  # m2 of each fine node's control area
     node_depth: np.ndarray | None = None  # m, NOAA's own depth at each coarse node's fine node (not the patch mean)
+    el_near: np.ndarray | None = None  # for a node owning no fine triangle, the one nearest it; else -1
 
     def save(self, path: Path) -> None:
         np.savez_compressed(path, **self.__dict__)
@@ -334,14 +335,16 @@ def coarsen(fine: Fine, keep: np.ndarray, k: float, min_m: float, max_m: float, 
     # nearest it: a shoreline node whose surrounding triangles fall just outside
     # the coarse mesh would otherwise get no value at all.
     node_owner[pick] = np.arange(len(pick))
-    empty = np.flatnonzero(np.bincount(el_owner[el_owner >= 0], minlength=len(pick)) == 0)
-    if len(empty):
-        kept = np.flatnonzero(keep)
-        _, j = cKDTree(np.c_[cx[kept], cy[kept]]).query(np.c_[x[empty], y[empty]])
-        el_owner[kept[j]] = empty
+    # A node that owns no triangle (where NOAA's own nodes are kept, as in a
+    # narrow channel, each triangle's centre is nearer another) takes the
+    # value of the fine triangle nearest it (`el_near`).
+    empty = np.bincount(el_owner[el_owner >= 0], minlength=len(pick)) == 0
+    kept = np.flatnonzero(keep)
+    _, j = cKDTree(np.c_[cx[kept], cy[kept]]).query(np.c_[x, y])
+    el_near = np.where(empty, kept[j], -1)
     c = Coarse(fine_node=pick, lon=fine.lon[pick], lat=fine.lat[pick], x=x, y=y, tri=tri,
                depth=np.zeros(len(pick)), el_owner=el_owner, node_owner=node_owner,
-               el_area=tri_area(fine.x, fine.y, fine.tri), node_area=fine.node_area, node_depth=fine.depth[pick])
+               el_area=tri_area(fine.x, fine.y, fine.tri), node_area=fine.node_area, node_depth=fine.depth[pick], el_near=el_near)
     c.depth = node_mean(c, fine.depth)
     return c
 
@@ -359,7 +362,11 @@ def element_mean(c: Coarse, values: np.ndarray) -> np.ndarray:
     ok = c.el_owner >= 0
     w = np.bincount(c.el_owner[ok], weights=c.el_area[ok], minlength=len(c.x))
     s = np.bincount(c.el_owner[ok], weights=(values * c.el_area)[ok], minlength=len(c.x))
-    return np.where(w > 0, s / np.where(w > 0, w, 1), np.nan)
+    near = np.full(len(c.x), np.nan)
+    if c.el_near is not None:  # a node owning no triangle: the nearest one's value
+        has = c.el_near >= 0
+        near[has] = np.asarray(values)[c.el_near[has]]
+    return np.where(w > 0, s / np.where(w > 0, w, 1), near)
 
 
 def classify(c: Coarse, open_sea: dict, handoffs: list[dict]) -> dict[str, list[list[int]]]:

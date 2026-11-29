@@ -359,6 +359,8 @@ def test_narrow_water_keeps_noaas_own_nodes():
     lost = sum(a for _, a in mesh.missed_pieces(fine, keep, c.x, c.y, c.tri))
     assert lost0 > 50_000 and lost < 0.2 * lost0
     assert report and c.lat.max() > fine.lat[fine.tri[channel]].max() - 0.002  # it reaches the channel's head
+    # Every node gets a current, those on NOAA's own nodes too.
+    assert not np.isnan(mesh.element_mean(c, np.ones(len(fine.tri)))).any()
 
 
 def wind_record(days: int = 365, memory_h: float = 12.0, seed: int = 5):
