@@ -1,0 +1,31 @@
+# The kinds of place a substance is taken up at (#32): uptake by place. Each
+# substance gives its own areal rate for each kind (substances.toml, `areal`),
+# lost at that rate over the water's depth there, the first-order areal model
+# of treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009). A kind
+# with no rate for a substance takes none of it up.
+#
+# Which kind each of a region's channels and pools is, is the region's
+# (regions/<id>/places.toml), published with each cycle as places.json. A
+# fast river carries what it is given through: river reaches have no kind,
+# so nothing is taken up in them. New kinds are added rows, at the end: the
+# engine numbers them in this order (at most 4, fdmr_math::fate::PLACE_TYPES).
+
+[[place]]
+id = "channel"
+name = "Tidal channels"
+note = "The network's channels: deep and swift, little taken up but what the bed's microbes take."
+
+[[place]]
+id = "tidal-wetland"
+name = "Tidal wetlands"
+note = "Marsh and shallow open water flooded by the tide, restored or breached: plants, their litter and the soils between them take nutrients up and hold them."
+
+[[place]]
+id = "flooded-island"
+name = "Flooded islands"
+note = "Farmed islands flooded for good when their levees failed: shallow open water with beds of submerged weed, where what is bound to the mud settles and is buried."
+
+[[place]]
+id = "forebay"
+name = "Forebays and lagoons"
+note = "Water held by people: the pumps' forebays, the lagoons of a waterside town."

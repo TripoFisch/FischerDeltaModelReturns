@@ -29,7 +29,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use fdmr_math::fate::{Part, Weathering, BANK_TYPES};
+use fdmr_math::fate::{self, Part, Weathering, BANK_TYPES};
 
 use crate::mesh::{MeshFate, MeshTracer};
 use crate::network::{NetRelease, NetworkTracer, Place, Via};
@@ -124,6 +124,12 @@ pub struct RegionBalance {
     pub afloat: f64,
     /// Stranded on a network's banks or a mesh's shores, by bank type.
     pub ashore: [f64; BANK_TYPES],
+    /// Taken up where it was, by the kind of place (a network's channels and pools).
+    pub uptake: f64,
+    /// Settled in a network's pools and buried under the bed.
+    pub buried: f64,
+    /// Skimmed off the surface (`Region::set_skimming`).
+    pub recovered: f64,
 }
 
 impl RegionBalance {
@@ -143,6 +149,9 @@ impl RegionBalance {
             + self.lost_at_join
             + self.to_air
             + self.ashore.iter().sum::<f64>()
+            + self.uptake
+            + self.buried
+            + self.recovered
     }
 }
 
@@ -156,6 +165,9 @@ pub struct Region {
     /// off the total once.
     handed_in: f64,
     lost_at_join: f64,
+    /// Skimmers at work from this time, s, recovering this much, kg/s (`set_skimming`).
+    skim_from: f64,
+    skim_capacity: f64,
 }
 
 impl Region {
@@ -254,6 +266,7 @@ impl Region {
         let mut now = self.time();
         while now < to {
             let t = to.min(now + EXCHANGE_S);
+            self.share_skimming(now, t - now);
             // Rivers first, upstream ones first, each into what it joins.
             for i in 0..self.rivers.len() {
                 let out = {
@@ -473,6 +486,7 @@ impl Region {
             b.decayed += r.decayed;
             b.to_air += r.to_air;
             b.afloat += r.afloat;
+            b.recovered += r.recovered;
         }
         for n in &self.networks {
             let r = n.tracer.borrow().balance();
@@ -480,6 +494,9 @@ impl Region {
             b.decayed += r.decayed;
             b.on_bed += r.on_bed;
             b.to_air += r.to_air;
+            b.uptake += r.uptake;
+            b.buried += r.buried;
+            b.recovered += r.recovered;
             for (k, m) in r.ashore.iter().enumerate() {
                 b.ashore[k] += m;
             }
@@ -507,6 +524,7 @@ impl Region {
             for (k, a) in r.ashore.iter().enumerate() {
                 b.ashore[k] += a;
             }
+            b.recovered += r.recovered;
         }
         b
     }
@@ -532,6 +550,36 @@ impl Region {
             .map(|m| m.tracer.borrow().in_water_part(part))
             .sum();
         r + n + m
+    }
+
+    /// Skimmers recover floating oil from `start`, s, at `capacity` kg/s (0 for
+    /// none) wherever it is afloat: each exchange window, what the capacity can
+    /// take is shared over the whole slick (`fdmr_math::fate::skim_rate`).
+    pub fn set_skimming(&mut self, start: f64, capacity: f64) {
+        self.skim_from = start;
+        self.skim_capacity = if capacity.is_finite() {
+            capacity.max(0.0)
+        } else {
+            0.0
+        };
+    }
+
+    /// Set every reach's skimming rate for the window from `now`, `dt` s long.
+    fn share_skimming(&mut self, now: f64, dt: f64) {
+        let rate = if self.skim_capacity > 0.0 && now >= self.skim_from {
+            fate::skim_rate(self.skim_capacity, self.balance().afloat, dt)
+        } else {
+            0.0
+        };
+        for (e, _) in &self.rivers {
+            e.borrow_mut().set_skim(rate);
+        }
+        for n in &self.networks {
+            n.tracer.borrow_mut().set_skim(rate);
+        }
+        for m in &self.meshes {
+            m.tracer.borrow_mut().set_skim(rate);
+        }
     }
 
     /// Every reach shows `part` of what was released.

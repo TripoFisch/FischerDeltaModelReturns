@@ -612,5 +612,6 @@ def build(region_dir: Path, cdir: Path, index: dict, store: Store, now: int) -> 
             **({"satellite_temperature": sat} if sat else {}),
             **({"land_temperature": lt} if lt and lt["stretches"] else {}),
             **({"soil_moisture": sm} if sm and sm["areas"] else {}),
-            "structures": structures(cfg, store, now, units, (delta.load(region_dir) or {}).get("live_gate", [])),
+            "structures": structures(cfg, store, now, units, (delta.load(region_dir) or {}).get("live_gate", []))
+            + (_optional("virtual gauges", lambda: mod("virtual").markers(region_dir, store, now)) or []),
             "landmarks": landmarks(cfg, cdir, index), "units": units}

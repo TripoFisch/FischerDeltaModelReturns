@@ -26,7 +26,7 @@
 //! Where the water is too shallow to move (a drying mudflat) a parcel waits.
 
 use fdmr_format::{FieldFile, FormatError};
-use fdmr_math::fate::{Part, Weathering};
+use fdmr_math::fate::{self, Part, Weathering};
 use fdmr_math::{parcel, rng::Rng};
 
 use crate::particles::{FlowParticles, NetFlow};
@@ -167,6 +167,8 @@ pub struct MeshBalance {
     pub afloat: f64,
     /// Stranded on the mesh's shores, by bank type (#114).
     pub ashore: [f64; fdmr_math::fate::BANK_TYPES],
+    /// Skimmed off the surface (`set_skim`).
+    pub recovered: f64,
 }
 
 /// Fields at the nodes at one moment.
@@ -227,6 +229,8 @@ pub struct MeshTracer {
     handed: Vec<(MeshFate, f64, Weathering)>,
     /// What the concentrations are of (`set_shown`).
     shown: Part,
+    /// Skimming of what floats, 1/s (`set_skim`).
+    skim: f64,
 }
 
 impl MeshTracer {
@@ -295,6 +299,7 @@ impl MeshTracer {
             balance: MeshBalance::default(),
             handed: Vec::new(),
             shown: Part::Carrier,
+            skim: 0.0,
         }
     }
 
@@ -378,6 +383,51 @@ impl MeshTracer {
             .filter(|p| p.born <= self.time && matches!(p.place, MeshPlace::In(..)))
             .map(|p| p.mass * p.weathering.share(part, self.time))
             .sum()
+    }
+
+    /// Skimming of what floats, 1/s, until set again (`fdmr_math::fate::skim_rate`).
+    pub fn set_skim(&mut self, rate: f64) {
+        self.skim = if rate.is_finite() { rate.max(0.0) } else { 0.0 };
+    }
+
+    /// The depth-averaged speed at a parcel's place, m/s (0 where it is gone).
+    fn speed_of(&self, now: &Now, place: MeshPlace) -> f64 {
+        match place {
+            MeshPlace::In(t, x, y) => {
+                let s = self.sample(now, t, x, y);
+                s.u.hypot(s.v)
+            }
+            MeshPlace::Gone(_) => 0.0,
+        }
+    }
+
+    /// Each node's concentration of `part` now, kg/m³ (a count per m³ for
+    /// bacteria): the highest of the triangles around it, each the mass in it
+    /// over its water. Nothing on a mesh is bound, so `Part::Dissolved` is all of it.
+    #[must_use]
+    pub fn element_concentration(&self, part: Part) -> Vec<f64> {
+        let mut out = vec![0.0; self.topo.x.len()];
+        let Some(now) = self.conditions(self.time) else {
+            return out;
+        };
+        let mut mass = vec![0.0; self.topo.tri.len()];
+        for p in self.parcels.iter().filter(|p| p.born <= self.time) {
+            if let MeshPlace::In(t, ..) = p.place {
+                mass[t] += p.mass * p.weathering.share(part, self.time);
+            }
+        }
+        for (t, m) in mass.iter().enumerate() {
+            if *m <= 0.0 {
+                continue;
+            }
+            let n = self.topo.tri[t];
+            let h = (now.h[n[0]] + now.h[n[1]] + now.h[n[2]]) / 3.0;
+            let c = m / (self.area2[t] / 2.0 * h.max(MIN_DEPTH));
+            for &k in &n {
+                out[k] = f64::max(out[k], c);
+            }
+        }
+        out
     }
 
     /// Show `part` of what was released: the parcels' concentrations are then of it.
@@ -817,7 +867,12 @@ impl MeshTracer {
                 let loss = p.weathering.step(p.mass, p.born.max(self.time), step);
                 self.balance.decayed += loss.decayed;
                 self.balance.to_air += loss.to_air;
-                let mass = loss.kept;
+                let mut mass = loss.kept;
+                if p.weathering.floats {
+                    let skimmed = fate::taken(mass, self.skim, step);
+                    self.balance.recovered += skimmed;
+                    mass -= skimmed;
+                }
                 let counted = p.counted || {
                     self.balance.released += p.mass;
                     true
@@ -834,6 +889,16 @@ impl MeshTracer {
                         ..p
                     };
                     continue;
+                }
+                // Held by a boom where it was released while the current stays
+                // below the boom's speed; once it escapes, free for good.
+                let mut weathering = p.weathering;
+                if weathering.boom > 0.0 {
+                    if weathering.held(self.speed_of(&now, p.place)) {
+                        self.parcels[i] = Parcel { mass, counted, ..p };
+                        continue;
+                    }
+                    weathering.boom = 0.0;
                 }
                 let here = match p.view {
                     View::Surface => surface.as_ref().unwrap_or(&now),
@@ -875,6 +940,7 @@ impl MeshTracer {
                 self.parcels[i] = Parcel {
                     place,
                     mass,
+                    weathering,
                     counted,
                     left,
                     ashore,

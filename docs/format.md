@@ -20,6 +20,7 @@ For one region and one model cycle:
   flood.json                  the water against its flood stages (fdmr_runner.flood)
   charts.json                 the region's charted features, copied from its region data (tools/enc.py)
   flood_land.json             the land beside the water, copied from the region (fdmr_runner.flood_build)
+  places.json                 the kind of place each network's channels and pools are (fdmr_runner.publish places_json)
   skill.json                  the prediction ledger's scores (fdmr_runner.ledger)
   shadow.json                 our own solver beside DSM2's HYDRO (fdmr_runner.shadow)
 ```
@@ -111,9 +112,11 @@ The cycle's `spills.json` (where the region has `spills.toml`; issue #114) is th
 
 The cycle's `unmodelled_water.json` (where the region has an `uncovered_water.json` from the coverage audit, `fdmr_runner.water_audit`; issue #117) is water no reach carries, for the map to show as grey dots so that it is not taken for dry land: `points`, a list of `[lon, lat]`, about one for each 10 ha of each uncovered area of 5 ha or more and of each piece of the sea inside the coastline that no reach covers; `built`, the audit's date; and `attribution` (OpenStreetMap's). Named in `index.json` as `unmodelled_water`.
 
-The cycle's `fishing.json` (where the region has `fishing.toml`; `fdmr_runner.fishing`) is the sturgeon forecast: for each forecast day (`days`), per species, the scores (0-100) or the flagged elements of each listed reach, with `rules`, the region's rules as applied. `species` gives each by its key in fishing.toml, with `name`, `status`, `kind` (`target` or `protected`) and its `days`. A target species' day has `season`, `closed`, `reaches` (reach id: a score per element, null where the model has no salinity), `best` (up to ten places: `reach`, `element`, `score`, `salinity`, `temperature`, `lon`, `lat`), `best_score`, `places_at_best`, `outside_caught_temperature` (reach id: how many elements) and `migration` (rivers whose day's mean flow at their end rose by the rule's amount: `reach`, `flow_m3s`, `rise_m3s`). A protected species' day has `in_season` and `reaches` (reach id: the elements flagged).
+The cycle's `fishing.json` (where the region has `fishing.toml`; `fdmr_runner.fishing`) is the sturgeon forecast: for each forecast day (`days`), per species, the scores (0-100) or the flagged elements of each listed reach, with `rules`, the region's rules as applied. `species` gives each by its key in fishing.toml, with `name`, `status`, `kind` (`target` or `protected`) and its `days`. A target species is scored by its season (the month's share of catch, or 1 in its months) times its salinity and temperature bands, each where it has them; a river reach, which publishes no salinity, is fresh water. A protected species is flagged in its months and temperature range, and its salinity range where it has one. A target species' day has `season`, `closed`, `reaches` (reach id: a score per element, null where the model has no salinity), `best` (up to ten places: `reach`, `element`, `score`, `salinity`, `temperature`, `lon`, `lat`), `best_score`, `places_at_best`, `outside_caught_temperature` (reach id: how many elements) and `migration` (rivers whose day's mean flow at their end rose by the rule's amount: `reach`, `flow_m3s`, `rise_m3s`). A protected species' day has `in_season` and `reaches` (reach id: the elements flagged).
 
 The cycle's `flood.json` (index `flood`, where the region has `flood_stages.toml`; `fdmr_runner.flood`, issue #48) sets the water against its published flood stages. `generated_for_cycle` and `now` are the cycle's; `categories` names the categories, 0 to 4 (`below`, `action`, `minor`, `moderate`, `major`); `stretch_m` is how far along the water a gauge's stages stand for. `gauges`: each gauge with stages (`id`, `source`, `name`, `lon`, `lat`, `reaches`, `datum`, `url`, `read`), its `stages_m` (by category: `action`, `minor` (flood stage), `moderate`, `major`; m on its own datum) and, where they were published in feet, `stages_ft` as published, `model` (the model at the gauge's own element on each reach: `reach`, `element`, `how`, `now` and `peak`, as below) and, for a gauge naming a measuring station, `measured` (`t`, `level_m`, `category`). A gauge on no reach (`reaches` empty, such as the Bay's tide stations, whose levels are NOAA's) is set against its own measured level only. `stretches`: each model element a gauge's stages stand for (within `stretch_m` of it along the water, the nearest gauge's): `gauge`, `reach`, `element`, `distance_m`, `how` (`rating`: a river's flow through the gauge's published rating; `level`: a network's level on the gauge's datum), `t0` and `step_s` (the reach's own steps), `category` as `[step, category]` at each change (0 below every stage, 1 action, 2 minor, 3 moderate, 4 major, -1 not known), `now` (`stage_m` on the gauge's datum, null below its rating's range, and `category`) and `peak` (the forecast's highest: `t`, `stage_m`, `category`, `beyond_rating` where the flow is above the rating's top, so the stage is a least value), and `beyond_rating_steps`, how many steps are so. `land` (with the region's `flood_land.json`): `file`, the land overlay copied beside the index, and `cells`, each cell of it (`cell`, its place in the file's `cells`) that is ever lower than the water beside a stretch over flood stage, with `t0`, `step_s` and `steps`, the `[first, last + 1)` steps when it is. `gaps`: each gauge or reach not compared, and why. `flood_land.json` (fdmr_runner.flood_build): `gauges` and `reaches` (names), `elements` (each reach's element count when built: the file holds only for that geometry), `band_m`, `land_m` and `cells`, each `[gauge, reach, element, ground_m, west, south, east, north]`: a box of land beside that stretch element, its ground (USGS 3DEP, m NAVD88) rounded up to `band_m`. It is a map of ground height beside the water, not a flood forecast.
+
+The cycle's `places.json` (index `places`, where the region has `places.toml`; `fdmr_runner.publish.places_json`, issue #32) gives, per network reach, the kind of place its channels are (`channels`) and each pool's (`pools`, by pool id), as the substance library's kinds of place (`substances/places.toml`: `channel`, `tidal-wetland`, `flooded-island`, `forebay`), at which a released substance is taken up at its own areal rate; and `burial`, how fast what settles in its pools is buried: `accretion_m_s`, the bed's accretion, and `mixed_m`, the depth of its mixed surface layer.
 
 The cycle's `blooms.json` (where the region has `blooms.toml`; `fdmr_runner.blooms`) is the cyanobacteria bloom forecast (issue #28): `days`, each with `date`, `reaches` (reach id: a class per element, 0 unlikely, 1 possible, 2 likely, -1 where the model has no temperature or salinity), `counts` (reach id: how many elements in each class) and `warmest` (up to ten places favouring a bloom, warmest first: `reach`, `element`, `class`, `temperature`, `salinity`, `lon`, `lat`); with `rules`, the region's rules as applied.
 
@@ -266,7 +269,11 @@ Each parcel belongs to one reach at a time, with its mass, so the reaches togeth
 
 ## Model edits (a what-if specification, #131)
 
-The model editor (`editor.html`) saves a region's edits as a JSON file, the specification of a what-if for the runner to run on request. Running one is not built yet (#130); until it is, the file is the editor's output and nothing reads it.
+The model editor (`/sturgeon/<region>/editor/`) keeps a region's edits as a what-if specification. This schema is the contract between the editor and the runner's run-on-request side, which #130 builds. A visitor can do two things with it:
+- **Save it** as a JSON file.
+- **Propose it as a change:** download a patch to the region's data (below).
+
+Only the owner can send it to the runner. The owner's key is entered once in the editor and kept in that browser's localStorage; it is never in the repository. The runner runs the what-if as its own file set beside the live forecast. The public puts no load on the runner.
 
 ```
 {"format": "fdmr-model-edit", "version": [0, 1], "region": "sf-bay-delta", "title": "...", "created": "2026-11-29T19:36Z",
@@ -274,12 +281,54 @@ The model editor (`editor.html`) saves a region's edits as a JSON file, the spec
  "edits": [...], "run": "Not run: ..."}
 ```
 
-`base` is the published model the edits start from: the cycle the editor drew, its `model_version`, and the block contract's version. Each of `edits` names its `block` (the descriptor's id), `descriptor` (its file), `change`, and `departs` (true where the edit leaves its sources: a law chosen from the maths register keeps the register's source; a changed value or boundary departs).
-- `change: "law"`: `process`, `published` (the law the published model uses) and `to`, another law the maths register allows for the block's kind of water (`ui/public/blocks.json` `register`, from `python/fdmr_plugins/registry.py`; for `vertical`, a profile docs/contract.md section 3 lists).
-- `change: "value"`: `name` (the descriptor's value), `file` and `at` (where the value is set, as the descriptor names it), `sources`, `published` (its value, or its summary where the descriptor gives only that) and `to`, the new value (a number, a string, or JSON for a table or a list).
-- `change: "port"`: `port`, `quantity`, `published` (where the port's quantity is supplied from: a `boundary:<kind>:<site>`, another block, or a source) and `to`.
+**`base`** is the published model the edits start from: the cycle the editor drew, its `model_version`, and the block contract's version.
 
-The review page (`review.html`) reads the region's `validation/forecasts.json`, its current `index.json`, its experiments (`experiments/index.json` and each `<name>.json`) and `ui/public/validation.json`, the catalogue of its checks written by `tools/review_data.py` from `tools/validation/checks.toml`.
+**`edits`.** Each names:
+- its `block` (the descriptor's id);
+- its `descriptor` (the descriptor's file);
+- its `change`;
+- `departs`: true where the edit leaves its sources. A law chosen from the maths register keeps the register's source; a changed value or boundary departs.
+
+**The three kinds of change:**
+- **`change: "law"`:**
+  - `process`;
+  - `published`: the law the published model uses;
+  - `to`: another law the maths register allows for the block's kind of water. These come from `ui/public/blocks.json` `register`, built from `python/fdmr_plugins/registry.py`; for `vertical`, a profile listed in docs/contract.md section 3.
+- **`change: "value"`:**
+  - `name`: the descriptor's value;
+  - `file` and `at`: where the value is set, as the descriptor names it;
+  - `sources`;
+  - `published`: its value, or its summary where the descriptor gives only that;
+  - `to`: the new value, which is a number, a string, or JSON for a table or a list.
+- **`change: "port"`:**
+  - `port`;
+  - `quantity`;
+  - `published`: where the port's quantity is supplied from. That is a `boundary:<kind>:<site>`, another block, or a source;
+  - `to`.
+
+**Sending to the runner.** The editor POSTs the specification to `runner/whatif`, relative to the app's root: `/sturgeon/<region>/runner/whatif`. It sends `Content-Type: application/json` and `Authorization: Bearer <owner's key>`. #130 defines the runner's side.
+
+| The runner answers | Meaning | What the editor shows |
+|---|---|---|
+| `202` with `{"id", "status"}` | Queued | That id and status |
+| `401` or `403` | The key is refused | That the key is refused |
+| `404` or `405` | No such endpoint yet | That the runner does not take what-ifs yet |
+
+**Proposing as a change.** The editor turns the edits into a patch to the region's own data files, ready for `git apply` in a checkout and a pull request.
+- **What it reads:** the files under `region-data/<region>/`, the build's copy of `regions/<region>/**/*.toml` (ui/vite.config.ts).
+- **Where each value goes:** found from `file` and `at`. A law goes to its descriptor's `[block.laws]`; a port's input goes to its `supplied` table.
+- **The note:** each changed line gets a comment above it naming the what-if, the old value and the sources it departs from.
+- **What it leaves out:** an edit it cannot place exactly, such as a value set as a whole table or one only a JSON file holds. It lists these at the top of the patch for doing by hand.
+
+## The validation page (#131)
+
+The validation page (`/sturgeon/<region>/validation/`) reads:
+- the region's `validation/forecasts.json`;
+- its current `index.json`;
+- its experiments: `experiments/index.json` and each `<name>.json`;
+- `ui/public/validation.json`, the catalogue of its checks, written by `tools/review_data.py` from `tools/validation/checks.toml`.
+
+Both pages find their region from `?region=`, or from the segment of the address before the page: `rhine-meuse` in `/sturgeon/rhine-meuse/editor/`, or the end of an id, `bay-delta` for `sf-bay-delta`. Each loads only its own region's files.
 
 ## Field files (`.fdf`)
 

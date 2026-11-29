@@ -115,6 +115,10 @@ pub const COMPANIONS: usize = 2;
 /// The most bank types a region may give (`Weathering::shores`).
 pub const BANK_TYPES: usize = 8;
 
+/// The most kinds of place a region may give its channels and pools
+/// (`Weathering::areal`): a channel, a tidal wetland, a flooded island, ...
+pub const PLACE_TYPES: usize = 4;
+
 /// What a floating substance does where it meets one type of bank. The
 /// default strands nothing. (Single precision keeps a parcel's weathering small.)
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -167,6 +171,15 @@ pub struct Weathering {
     /// surface current (windage, issue #114), as the low and high ends of a
     /// range each parcel draws its own from (0, 0 for none).
     pub windage: [f32; 2],
+    /// Its uptake by place: an areal removal rate, m/s, for each kind of
+    /// place (`PLACE_TYPES`), lost at that rate over the water's depth there
+    /// (the first-order areal model of treatment wetlands, Kadlec and Wallace
+    /// 2009, ref:kadlec2009). 0 where it is not taken up.
+    pub areal: [f32; PLACE_TYPES],
+    /// A containment boom where it is released: it is held there while the
+    /// current stays below this speed, m/s, and escapes for good once it
+    /// does not (`held`). 0 for no boom.
+    pub boom: f32,
     /// When its mass was released, s; set when its first parcel is made
     /// (`released_at`), and kept as it passes from reach to reach.
     pub origin: Option<f64>,
@@ -190,6 +203,8 @@ pub enum Part {
     Companion(usize),
     /// The oxygen deficit left in the water, kg O2.
     Deficit,
+    /// The carrier dissolved in the water: not bound to sediment.
+    Dissolved,
 }
 
 impl Weathering {
@@ -258,7 +273,7 @@ impl Weathering {
         let a = self.age(t);
         let kc = self.rate();
         match part {
-            Part::Carrier => 1.0,
+            Part::Carrier | Part::Dissolved => 1.0,
             Part::Companion(i) => self
                 .companions
                 .get(i)
@@ -286,6 +301,69 @@ impl Weathering {
                     .sum()
             }
         }
+    }
+}
+
+impl Weathering {
+    /// Its rate of uptake, 1/s, in a place of kind `place` where the water is
+    /// `depth` m deep: its areal rate over the depth (none in water shallower
+    /// than a centimetre, which the model does not hold).
+    #[must_use]
+    pub fn uptake_rate(&self, place: usize, depth: f64) -> f64 {
+        let k = self.areal.get(place).copied().map_or(0.0, f64::from);
+        if k > 0.0 && depth > 0.01 {
+            k / depth
+        } else {
+            0.0
+        }
+    }
+
+    /// Whether a boom holds it in a current of `speed` m/s.
+    #[must_use]
+    pub fn held(&self, speed: f64) -> bool {
+        self.boom > 0.0 && speed.abs() < f64::from(self.boom)
+    }
+}
+
+/// The share of `mass` a first-order rate `rate`, 1/s, takes over `dt` s.
+#[must_use]
+pub fn taken(mass: f64, rate: f64, dt: f64) -> f64 {
+    if rate > 0.0 {
+        mass * (1.0 - (-rate * dt).exp())
+    } else {
+        0.0
+    }
+}
+
+/// A skimmer's effective recovery, m³/s, from its rated throughput, m³/h,
+/// and the share of it that is oil in practice (the US Coast Guard's 20%
+/// for its effective daily recovery capacity, ref:cfr33part154).
+#[must_use]
+pub fn effective_recovery(rated_m3_h: f64, efficiency: f64) -> f64 {
+    rated_m3_h.max(0.0) * efficiency.clamp(0.0, 1.0) / 3_600.0
+}
+
+/// The rate, 1/s, at which skimmers recovering `capacity` kg/s take a slick
+/// of `afloat` kg over a window of `dt` s: what the capacity can take, spread
+/// over the slick, and all of it where it can take more than there is.
+#[must_use]
+pub fn skim_rate(capacity: f64, afloat: f64, dt: f64) -> f64 {
+    if capacity <= 0.0 || afloat <= 0.0 || dt <= 0.0 {
+        return 0.0;
+    }
+    let share = (capacity * dt / afloat).min(0.999);
+    -(1.0 - share).ln() / dt
+}
+
+/// Burial of what has settled, 1/s: the bed's accretion, m/s, over the depth
+/// of its mixed surface layer, m (the settled matter is buried as the bed
+/// grows past it).
+#[must_use]
+pub fn burial_rate(accretion: f64, mixed: f64) -> f64 {
+    if accretion > 0.0 && mixed > 0.0 {
+        accretion / mixed
+    } else {
+        0.0
     }
 }
 
@@ -560,6 +638,43 @@ mod tests {
         assert!(close(transverse_mixing(5.0, 0.04), 0.12, 1e-12));
         let us = manning_shear_velocity(1.0, 1.0, 0.03);
         assert!(close(us, 0.03 * crate::G.sqrt(), 1e-12));
+    }
+
+    #[test]
+    fn uptake_is_the_areal_rate_over_the_depth() {
+        let mut w = Weathering::default();
+        w.areal[1] = 1e-6; // m/s
+        assert!(close(w.uptake_rate(1, 2.0), 5e-7, 1e-12));
+        assert!(close(w.uptake_rate(0, 2.0), 0.0, 0.0));
+        assert!(close(w.uptake_rate(1, 0.001), 0.0, 0.0));
+        assert!(close(w.uptake_rate(9, 2.0), 0.0, 0.0));
+        assert!(close(
+            taken(10.0, 1e-3, 1_000.0),
+            10.0 * (1.0 - (-1f64).exp()),
+            1e-12
+        ));
+    }
+
+    #[test]
+    fn a_boom_holds_below_its_speed() {
+        let w = Weathering {
+            boom: 0.35,
+            ..Weathering::default()
+        };
+        assert!(w.held(0.2) && w.held(-0.3) && !w.held(0.4));
+        assert!(!Weathering::default().held(0.0));
+    }
+
+    #[test]
+    fn skimmers_take_their_capacity() {
+        // 1 kg/s over 600 s from 6,000 kg: a tenth of it.
+        let r = skim_rate(1.0, 6_000.0, 600.0);
+        assert!(close(taken(6_000.0, r, 600.0), 600.0, 1e-9));
+        // More capacity than slick: nearly all of it.
+        assert!(taken(10.0, skim_rate(1.0, 10.0, 600.0), 600.0) > 9.98);
+        // 20% of a 100 m³/h skimmer: 20 m³ an hour.
+        assert!(close(effective_recovery(100.0, 0.2) * 3_600.0, 20.0, 1e-12));
+        assert!(close(burial_rate(0.01, 0.1), 0.1, 1e-15));
     }
 
     #[test]

@@ -4410,6 +4410,14 @@
      "refs": []
     }
    ],
+   "ungauged-inflow": [
+    {
+     "name": "nrcs-curve-number-virtual-gauge",
+     "what": "Where the region names one, a virtual gauge: an ungauged catchment's storm runoff added where it joins below the reach's last gauge, an estimate labelled as one. Direct runoff by the curve number, at the average antecedent condition, on the rain measured (and then forecast) over it; spread by the watershed lag and the triangular unit hydrograph; storm runoff only. Nothing where the region names none",
+     "source": "NRCS NEH 630 chapter 10 (runoff equation; ref:nrcs2004neh630ch10), chapter 15 (watershed lag; ref:nrcs2010neh630ch15), chapter 16 (unit hydrograph; ref:nrcs2007neh630ch16); curve numbers GCN250 (ref:gcn250); rain ref:nws_precip. Judged on 130 held-out storms beside the National Water Model (tools/validation/virtual_gauges); setting each storm's curve number from SMAP's wetness (ref:smap_l4) was tried there and made it worse",
+     "refs": []
+    }
+   ],
    "release": [
     {
      "name": "held-or-rule",
@@ -4499,6 +4507,22 @@
      "name": "lateral-mixing-to-typed-banks",
      "what": "A floating parcel in a channel whose banks the region types meets them at 12 eps / w^2, one over the mean time for something spread evenly across a channel of width w to first reach either bank by lateral mixing eps = 0.6 d u* (u* by Manning's law); at a meeting it strands at its bank type's share, and is taken back at the type's removal rate. Ashore it does not move",
      "source": "Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law (ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)",
+     "refs": []
+    }
+   ],
+   "uptake-by-place": [
+    {
+     "name": "areal-first-order",
+     "what": "A substance taken up at its own areal rate for the kind of place it is in (a channel, a tidal wetland, a flooded island, a forebay: the region's places.toml), over the water's depth there; a river carries it through",
+     "source": "The first-order areal model of free-water-surface treatment wetlands, Kadlec and Wallace 2009 (ref:kadlec2009); each substance's rate and theta in substances/substances.toml",
+     "refs": []
+    }
+   ],
+   "pool-settling": [
+    {
+     "name": "settle-without-scour",
+     "what": "A parcel bound to the mud settles in a pool (a flooded island, a wetland, a forebay) at the mud's settling velocity over the pool's depth, and stays: DSM2's sediment run has no bed in the pools to scour it from",
+     "source": "Settling at ws / depth as the channels' (ref:achete2015); burial by accretion over the mixed layer where a region gives one (none yet)",
      "refs": []
     }
    ]
@@ -4659,6 +4683,30 @@
      "name": "mancini-dark",
      "what": "Faecal bacteria die-off, (0.8 + 0.006 % seawater) 1.07^(T - 20) per day: in the dark, as the light term needs the water's light extinction, which no region gives yet",
      "source": "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
+     "refs": []
+    }
+   ],
+   "partition-by-organic-carbon": [
+    {
+     "name": "koc-foc",
+     "what": "A pesticide's partition coefficient from its organic-carbon one: Kd = Koc foc, with foc the organic share of the suspended mud",
+     "source": "Each pesticide's Koc from the Pesticide Properties DataBase (ref:ppdb_bifenthrin, ref:ppdb_chlorpyrifos); foc the region's (its places.toml)",
+     "refs": []
+    }
+   ],
+   "risk-to-fish": [
+    {
+     "name": "bioaccumulation-factor",
+     "what": "Where the sturgeon forecast puts its fish today, the highest of the substance's dissolved concentration: in their tissue, a field bioaccumulation factor times the share of it in the form fish take up (the most a fish living long there would reach), or in the water, each against its criterion",
+     "source": "Mercury: EPA's trophic level 4 factor for dissolved methylmercury and its 0.3 mg/kg criterion (ref:epa2001mehg), the share methylated and any stricter objective the region's; copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish benchmarks (ref:epa_opp_benchmarks)",
+     "refs": []
+    }
+   ],
+   "cleanup": [
+    {
+     "name": "boom-and-skimmers",
+     "what": "A containment boom holds a floating release where it is made while the current there stays below its escape speed; skimmers recover 20% of their rated throughput as oil, shared over the whole slick each exchange window",
+     "source": "The escape speed of most booms, 0.35 m/s (ITOPF 2011, ref:itopf2011booms); the US Coast Guard's effective daily recovery capacity (ref:cfr33part154)",
      "refs": []
     }
    ],

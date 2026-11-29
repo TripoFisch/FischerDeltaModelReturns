@@ -8,7 +8,7 @@
   import text from "../../../text/en.json";
   import type { Catchment, FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
   import { Reach } from "./reach";
-  import { addMesh, addPoolWater, addUnmodelledWater, showCatchment, BASE, createMap, drawFrame, setFlavor, widenView, type Flavor } from "./map";
+  import { addMesh, addPoolWater, addUnmodelledWater, showCatchment, BASE, createMap, drawFrame, keepPopupsClear, setFlavor, widenView, type Flavor } from "./map";
   import { addSeabed, depthAt, MODEL_BED_COLOUR, restyleSeabed, seabedLegend, showSeabed, type DepthHere, type SeabedInfo, type SeabedPart } from "./seabed";
   import { addCharts, chartParts, restyleCharts, showCharts, type ChartCell, type ChartPart, type Charts } from "./charts";
   import { MeshPlace } from "./mesh";
@@ -120,7 +120,7 @@
       state = `<p class="state"><b>${s.state.open ? text.gate_open : text.gate_closed}</b> · ${text.gate_from_flow}${s.state.changed_at ? ` · ${text.gate_since} ${fmt(s.state.changed_at)}` : ""}</p>`;
     }
     const note = s.model_note ? `<p>${esc(key(`model_note_${s.model_note}`))}</p>` : "";
-    return `<div class="station"><b>${esc(s.name)}</b> <span class="site">${esc(s.site)}</span>${state}<table>${rows.join("") || `<tr><td>${text.station_no_readings}</td></tr>`}</table>${note}<p>${text.structure_source}</p></div>`;
+    return `<div class="station"><b>${esc(s.name)}</b> <span class="site">${esc(s.site)}</span>${state}<table>${rows.join("") || `<tr><td>${text.station_no_readings}</td></tr>`}</table>${note}<p>${s.estimate ? text.virtual_source : text.structure_source}</p></div>`;
   }
   /** A station's popup: each reading, the model's value beside it where it has one, and how old it is. */
   function describe(s: Station): string {
@@ -288,6 +288,20 @@
   /** The substance to release (#32): a library id, or "" for a plain tracer. */
   let substanceId = $state("");
   let amount = $state<number | null>(null);
+  /** Cleanup of an oil (#32): a containment boom where it is released, and skimmers. */
+  let boom = $state(false);
+  let skim = $state(false);
+  let skimRated = $state(100);
+  let skimDelay = $state<number | null>(null);
+  /** A rate by its name, as shown: an uptake's areal rate, m/yr; any other, per day. */
+  function rateOf(k: string, v: number): string {
+    if (k.startsWith("uptake_")) {
+      const place = ready?.library?.place_types.find((p) => `uptake_${p.id}` === k)?.name ?? k;
+      return `${text.rate_uptake.replace("{place}", place)} ${v.toFixed(1)} m/yr`;
+    }
+    const label = key(`rate_${k}`) !== `rate_${k}` ? key(`rate_${k}`) : text.rate_breakdown;
+    return `${label} ${v >= 0.01 ? v.toFixed(2) : v.toPrecision(2)}/d`;
+  }
   /** The part of the released substance shown (its `engine` number). */
   let part = $state(0);
   let substance = $state<SubstanceFrame | null>(null);
@@ -418,6 +432,7 @@
       kd: kdLPerKg && kdLPerKg > 0 ? kdLPerKg : null,
       ...(chosen ? { substance: chosen.id, amount: amount && amount > 0 ? amount : chosen.amount.default } : {}),
       view: phone ? 1 : behaves,
+      ...(chosen?.cleanup ? { boom, ...(skim ? { skim: { rated_m3_h: Math.max(0, skimRated), delay_h: skimDelay === null ? null : Math.max(0, skimDelay) } } : {}) } : {}),
     });
     if (chosen && substance?.id !== chosen.id) part = 0;
     draft = null;
@@ -527,6 +542,8 @@
       const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
       reach = new Reach(geometry);
       map = createMap(mapEl, reach, region, flavor);
+      // Every overlay's popup kept clear of the panel at the foot (#141).
+      keepPopupsClear(map, () => document.querySelector(".panel"));
       // The seabed, where the region has one built (basemap/<region>.seabed.*).
       addSeabed(map, BASE, region, flavor, describeBed)
         .then((info) => {
@@ -603,7 +620,7 @@
     <div>
       <h1>{text.title}</h1>
       <p class="disclaimer">{text.disclaimer}</p>
-      <p class="pages"><a href={`review.html?region=${region}`}>{text.review_nav}</a> <a href={`editor.html?region=${region}`}>{text.editor_nav}</a></p>
+      <p class="pages"><a href={`validation/?region=${region}`}>{text.review_nav}</a> <a href={`editor/?region=${region}`}>{text.editor_nav}</a></p>
     </div>
   </header>
 
@@ -643,8 +660,17 @@
             </label>
           {/if}
           {#if chosen}
-            <label>{chosen.kind === "oil" ? text.release_volume_oil : text.release_volume_effluent} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
-            <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
+            <label>{chosen.amount.unit === "kg" ? text.release_mass : chosen.kind === "oil" ? text.release_volume_oil : text.release_volume_effluent} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
+            <label>{chosen.kind === "oil" ? text.release_continuous : text.release_outfall_hours} <input type="number" min="0" bind:value={continuousHours} /></label>
+            {#if chosen.cleanup}
+              <label><input type="checkbox" bind:checked={boom} /> {text.cleanup_boom.replace("{ms}", chosen.cleanup.boom_m_s.toFixed(2))}</label>
+              <label><input type="checkbox" bind:checked={skim} /> {text.cleanup_skim}</label>
+              {#if skim}
+                <label>{text.cleanup_skim_rated} <input type="number" min="0" bind:value={skimRated} /></label>
+                <label>{text.cleanup_skim_delay} <input type="number" min="0" placeholder={text.cleanup_skim_delay_default} bind:value={skimDelay} /></label>
+                <span class="note">{text.cleanup_skim_note.replace("{pct}", (100 * chosen.cleanup.efficiency).toFixed(0))}</span>
+              {/if}
+            {/if}
             <span class="note">{chosen.note} {chosen.floats && (phone || !ready.views) ? text.release_floats_depth_mean : ""} {substance && substance.id !== chosen.id ? text.release_one_at_a_time : ""}</span>
           {:else}
             <label>{text.release_mass} <input type="number" min="0" bind:value={mass} /></label>
@@ -701,6 +727,9 @@
           {#if b.toAir > 0} · {text.mass_to_air}: {b.toAir.toFixed(1)} kg{/if}
           {#if releasedDef?.floats} · {text.mass_afloat}: {b.afloat.toFixed(1)} kg{/if}
           {#each b.ashore as m, k}{#if m > 0} · {text.mass_ashore} ({ready.library?.bank_types[k]?.name ?? k}): {m.toFixed(1)} kg{/if}{/each}
+          {#if b.uptake > 0} · {text.mass_uptake}: {b.uptake.toFixed(1)} kg{/if}
+          {#if b.buried > 0} · {text.mass_buried}: {b.buried.toFixed(1)} kg{/if}
+          {#if b.recovered > 0} · {text.mass_recovered}: {b.recovered.toFixed(1)} kg{/if}
         </div>
         {#if substance && releasedDef}
           {@const s = substance}
@@ -719,15 +748,26 @@
             {#if s.evaporated !== null} · {text.substance_evaporated.replace("{pct}", (100 * s.evaporated).toFixed(0))}{/if}
             {#if d.emulsion} · {s.emulsionFrom !== null && t >= s.emulsionFrom ? text.substance_emulsion_forming.replace("{pct}", (100 * d.emulsion.y_max).toFixed(0)) : s.emulsionFrom !== null ? text.substance_emulsion_from.replace("{when}", fmt(s.emulsionFrom)) : text.substance_emulsion_never}{/if}
             {#if d.floats && !ready.banksTyped} · {text.substance_no_banks}{/if}
+            {#if s.skimFrom !== null} · {text.cleanup_skim_from.replace("{when}", fmt(s.skimFrom))}{/if}
+            {#if d.kd_l_kg || d.koc_l_kg} · {s.kd ? text.substance_kd.replace("{kd}", Math.round(s.kd).toLocaleString("en-US")) : text.substance_no_kd}{/if}
           </div>
           <div class="balance">
             {text.substance_water}:
             {Number.isFinite(s.water.temperature) ? `${s.water.temperature.toFixed(1)} °C` : text.substance_temperature_assumed.replace("{t}", String(ready.library?.fallback.temperature_c ?? 20))}{Number.isFinite(s.water.depth) ? `, ${s.water.depth.toFixed(1)} m ${text.substance_deep}` : ""}{Number.isFinite(s.water.speed) ? `, ${s.water.speed.toFixed(2)} m/s` : ""}{Number.isFinite(s.water.salinity) ? `, ${s.water.salinity.toFixed(1)} psu` : ""}
-            {#if Object.keys(s.rates).length} · {text.substance_rates}: {#each Object.entries(s.rates) as [k, v], i}{i ? ", " : ""}{key(`rate_${k}`)} {v.toFixed(2)}/d{/each}{/if}
+            {#if Object.keys(s.rates).length} · {text.substance_rates}: {#each Object.entries(s.rates) as [k, v], i}{i ? ", " : ""}{rateOf(k, v)}{/each}{/if}
             {#if s.saturation !== null} · {text.substance_saturation.replace("{mg}", s.saturation.toFixed(1))}{/if}
             {#if s.assumed.includes("no_depth")} · {text.substance_no_sag}{/if}
             · {text.substance_held}
           </div>
+          {#if d.risk}
+            <div class="balance">
+              {text.risk_where_fish}:
+              {#each s.risk as r, i}{i ? "; " : ""}{r.species}: {r.value > 0 ? `${r.value.toPrecision(2)} ${r.unit}` : text.risk_none} {r.kind === "tissue" ? text.risk_in_tissue : text.risk_in_water} ({text.risk_against.replace("{c}", `${r.criterion} ${r.unit}`)}{r.value > r.criterion ? `, ${text.risk_over}` : ""}){/each}
+              {#if !s.risk.length}{text.risk_no_forecast}{/if}
+              {#if s.riskWhat} · {s.riskWhat}{/if}
+              {#if d.risk.tissue && !s.risk.some((r) => r.kind === "tissue")} · {text.risk_needs_share}{/if}
+            </div>
+          {/if}
         {/if}
         {#if fickianM !== null}
           <div class="balance">{text.fickian_note.replace("{km}", fickianM >= 10_000 ? (fickianM / 1000).toFixed(0) : (fickianM / 1000).toFixed(1))}</div>

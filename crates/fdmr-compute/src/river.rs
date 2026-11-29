@@ -21,7 +21,7 @@
 //! behind the water β (van Mazijk 1996, ref:vanmazijk1996).
 
 use fdmr_format::{FieldFile, FormatError};
-use fdmr_math::fate::{Part, Weathering};
+use fdmr_math::fate::{self, Part, Weathering};
 use fdmr_math::{dispersion, parcel, rng::Rng};
 
 use crate::series::Series;
@@ -75,6 +75,8 @@ pub struct MassBalance {
     pub to_air: f64,
     /// Of `in_water`, what floats (an oil's slick).
     pub afloat: f64,
+    /// Skimmed off the surface (`set_skim`).
+    pub recovered: f64,
 }
 
 #[derive(Debug)]
@@ -123,6 +125,8 @@ pub struct RiverTracer {
     widths: Option<Vec<f64>>,
     /// What the concentrations are of (`set_shown`).
     shown: Part,
+    /// Skimming of what floats, 1/s (`set_skim`).
+    skim: f64,
 }
 
 impl RiverTracer {
@@ -146,6 +150,7 @@ impl RiverTracer {
             quality: Series::default(),
             widths: None,
             shown: Part::Carrier,
+            skim: 0.0,
         }
     }
 
@@ -435,7 +440,16 @@ impl RiverTracer {
                     continue;
                 }
                 let u = self.velocity(p.x, now);
-                let mut x = if let (Some(eps), Some(widths)) =
+                // Held by a boom where it was released while the current stays
+                // below the boom's speed; once it escapes, free for good.
+                let mut weathering = p.weathering;
+                let held = weathering.held(u);
+                if !held {
+                    weathering.boom = 0.0;
+                }
+                let mut x = if held {
+                    p.x
+                } else if let (Some(eps), Some(widths)) =
                     (self.lateral_mixing(p.x, now), &self.widths)
                 {
                     // Downstream at the speed across the channel where it is,
@@ -454,14 +468,19 @@ impl RiverTracer {
                 if x < 0.0 {
                     x = -x; // the top of the reach reflects
                 }
-                let weathering = p.weathering;
                 let loss = weathering.step(p.mass, now, dt);
-                let kept = loss.kept;
+                let mut kept = loss.kept;
                 self.balance.decayed += loss.decayed;
                 self.balance.to_air += loss.to_air;
+                if weathering.floats {
+                    let skimmed = fate::taken(kept, self.skim, dt);
+                    self.balance.recovered += skimmed;
+                    kept -= skimmed;
+                }
                 self.balance.in_water -= p.mass - kept;
                 let q = &mut self.parcels[i];
                 q.mass = kept;
+                q.weathering = weathering;
                 q.x = x;
                 q.lat = lat;
                 q.stored = false;
@@ -548,6 +567,32 @@ impl RiverTracer {
             .filter(|p| p.in_water)
             .map(|p| p.mass * p.weathering.share(part, self.time))
             .sum()
+    }
+
+    /// Skimming of what floats, 1/s, until set again (`fdmr_math::fate::skim_rate`).
+    pub fn set_skim(&mut self, rate: f64) {
+        self.skim = if rate.is_finite() { rate.max(0.0) } else { 0.0 };
+    }
+
+    /// Each element's concentration of `part` now, kg/m³ (a count per m³ for
+    /// bacteria). Nothing in a river is bound, so `Part::Dissolved` is all of it.
+    #[must_use]
+    pub fn element_concentration(&self, part: Part) -> Vec<f64> {
+        let mut mass = vec![0.0; self.elements()];
+        for p in self.parcels.iter().filter(|p| p.in_water) {
+            mass[self.element(p.x)] += p.mass * p.weathering.share(part, self.time);
+        }
+        mass.iter()
+            .enumerate()
+            .map(|(e, m)| {
+                let v = self.value("volume", e, self.time);
+                if v > 0.0 {
+                    m / v
+                } else {
+                    0.0
+                }
+            })
+            .collect()
     }
 
     /// Show `part` of what was released: `concentration` and the parcels'

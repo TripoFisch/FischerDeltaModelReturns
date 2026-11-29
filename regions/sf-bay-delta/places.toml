@@ -1,0 +1,39 @@
+# The kind of place each of the Delta network's channels and pools is (#32;
+# the kinds are described in substances/places.toml), for a released
+# substance's uptake by place, and this region's own values for the substance
+# library. Published with each cycle as places.json.
+
+# What the region gives the substances (substances/substances.toml says which).
+[substances]
+# The organic share of the suspended mud, by which a pesticide sticks to it
+# (Kd = Koc foc): the median of USGS's 187 samples on the Sacramento at
+# Freeport, 1973-2023 (particulate organic carbon over suspended sediment).
+foc = { value = 0.0206, source = "ref:usgs_freeport_poc" }
+# The first skimmers on scene: the Coast Guard's 6 hours in a higher volume
+# port area, which the Bay is to Antioch (33 CFR 154.1020, 154.1045(f)).
+skim_delay_h = { value = 6.0, source = "ref:cfr33part154" }
+
+# Mercury: about 2% of the mercury carried into the Delta is methylated
+# (ref:cvrwqcb2010hgstaff, p. 7); the Delta's objective for methylmercury in
+# trophic level 4 fish 150-500 mm long is 0.24 mg/kg (ref:cvrwqcb2010hg).
+[substances.risk.mercury]
+water_share = { value = 0.02, source = "ref:cvrwqcb2010hgstaff" }
+criterion_mg_kg = { value = 0.24, source = "ref:cvrwqcb2010hg" }
+what = "methylmercury in a large fish (trophic level 4) living long in this water, at 2% of the mercury methylated: the most it would reach, against the Delta's objective"
+
+[delta]
+channels = "channel"
+# No burial rate is given: no sourced accretion rate for the Delta's flooded
+# islands was found. What settles in a pool stays on its bed, never scoured
+# back up (DSM2's sediment run has no bed in the pools).
+
+[delta.pools]
+liberty = { kind = "tidal-wetland", source = "ref:lacy2023" }                     # a flooded tract restored to tidal shallows
+tule_red = { kind = "tidal-wetland", source = "ref:dwr2019tulered" }
+yolo_flyway = { kind = "tidal-wetland", source = "ref:dwr2018flyway" }
+decker_island = { kind = "tidal-wetland", source = "ref:cnra2018decker" }
+franks_tract = { kind = "flooded-island", source = "ref:cdfw_frankstract" }
+little_franks_tract = { kind = "flooded-island", source = "ref:cdfw_frankstract" }
+mildred = { kind = "flooded-island", source = "ref:dwr2018mildred" }             # open water, surveyed as such
+clifton_court = { kind = "forebay", source = "ref:dwr_swp_delta" }
+discovery_bay = { kind = "forebay", source = "ref:rd800" }                       # the town's lakes and lagoons

@@ -12,9 +12,9 @@
 // the canals they feed, a network of their own (index.json `handoffs`). Each
 // parcel belongs to one reach at a time, with its mass, so the total balances.
 
-import init, { Engine, MeshEngine, NetworkEngine, Region, Substance, arrhenius, bacteria_die_off, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
+import init, { Engine, MeshEngine, NetworkEngine, Region, Substance, arrhenius, bacteria_die_off, burial_rate, effective_recovery, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
 import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry, type Waves } from "../compute-interface/format";
-import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Reply, Request, SubstanceDef, SubstanceFrame, SubstanceLibrary, Words } from "../compute-interface/messages";
+import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Places, Reply, Request, Risk, SubstanceDef, SubstanceFrame, SubstanceLibrary, Words } from "../compute-interface/messages";
 
 interface MeshRelease {
   triangle: number;
@@ -140,6 +140,8 @@ interface Net {
   widths: Float64Array | null;
   /** Each pool's water surface, m² (flooded islands, forebays): flow particles live there too. */
   poolAreas: Float64Array;
+  /** Each pool's id, in the engine's order. */
+  poolIds: string[];
   /** Each pool's mapped water as flat (lon, lat) points, if published: its particles drift over it. */
   poolWater: (Float64Array | null)[];
   /** How many flow particles it carries. */
@@ -233,6 +235,12 @@ let released: {
 } | null = null;
 /** The part of the substance shown (its `engine` number). */
 let shownPart = 0;
+/** The kind of place each network's channels and pools are (the cycle's places.json, #32). */
+let places: Places | null = null;
+/** The sturgeon forecast (the cycle's fishing.json), for the risk where its fish are. */
+let fishing: { species: Record<string, { name: string; kind: string; days: { date: string; reaches?: Record<string, (number | null)[]> }[] }> } | null = null;
+/** Skimmers on the slick: from when, s, and how much they recover, kg/s. */
+let skimming: { start: number; capacity: number } | null = null;
 
 /** Every release's Substance, freed once the releases are cleared. */
 function allReleases(): { substance: Substance }[] {
@@ -247,6 +255,71 @@ function clearReleases(): void {
   for (const m of meshes) m.releases = [];
   released = null;
   shownPart = 0;
+  skimming = null;
+}
+
+/** A substance's risk to fish, with the region's own values over the library's (places.json `substances.risk`). */
+function riskOf(def: SubstanceDef): NonNullable<SubstanceDef["risk"]> {
+  const own = places?.substances?.risk?.[def.id] ?? {};
+  const r = def.risk ?? {};
+  return {
+    ...(r.tissue ? { tissue: { ...r.tissue, ...pick(own, ["water_share", "criterion_mg_kg", "what"]) } } : {}),
+    ...(r.water ? { water: { ...r.water, ...pick(own, ["criterion_ug_l", "what"]) } } : {}),
+  };
+}
+const pick = (o: Record<string, unknown>, keys: string[]) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+
+/** A substance's partition coefficient, L/kg: its own, or Koc times the region's organic share of the mud. */
+function kdOf(def: SubstanceDef): number | null {
+  if (def.kd_l_kg) return def.kd_l_kg;
+  const foc = places?.substances?.foc;
+  return def.koc_l_kg && foc ? def.koc_l_kg * foc : null;
+}
+
+/** A library place kind's index, as the engine numbers them (negative for none). */
+const placeKind = (id: string | undefined | null) => (id ? (library?.place_types.findIndex((p) => p.id === id) ?? -1) : -1);
+
+/** Where the sturgeon forecast puts its fish at `t`, and the highest estimate there of the
+ * substance's risk (its tissue concentration by its factor, or its water's against a criterion). */
+function riskAt(t: number, def: SubstanceDef): Risk[] {
+  if (!fishing || !def.risk || !region) return [];
+  const date = new Date(t * 1000).toLocaleDateString("en-CA", { timeZone: index?.timezone ?? "UTC" });
+  const conc = new Map<string, Float64Array | number[]>();
+  const of = (reach: string): Float64Array | number[] | null => {
+    if (conc.has(reach)) return conc.get(reach)!;
+    const part = 5; // dissolved
+    let c: Float64Array | number[] | null = null;
+    if (reach === riverId && engine) c = engine.element_concentration(part);
+    else if (lines.find((l) => l.id === reach)?.engine) c = lines.find((l) => l.id === reach)!.engine!.element_concentration(part);
+    else if (nets.find((n) => n.id === reach)?.engine) c = nets.find((n) => n.id === reach)!.engine!.element_concentration(part);
+    else if (meshes.find((m) => m.id === reach)?.engine) c = meshes.find((m) => m.id === reach)!.engine!.element_concentration(part);
+    if (c) conc.set(reach, c);
+    return c;
+  };
+  const out: Risk[] = [];
+  for (const sp of Object.values(fishing.species)) {
+    const day = sp.days.find((d) => d.date === date);
+    if (!day) continue;
+    let best = { value: 0, reach: "", element: -1 };
+    for (const [reach, values] of Object.entries(day.reaches ?? {})) {
+      const c = of(reach);
+      if (!c) continue;
+      // A target species is where its score is above 0; a protected one, where it is flagged (listed).
+      const where = sp.kind === "protected" ? values.map((e) => e as number) : values.flatMap((s, e) => ((s ?? 0) > 0 ? [e] : []));
+      for (const e of where) {
+        const mgL = (c[e] ?? 0) * 1000;
+        if (mgL > best.value) best = { value: mgL, reach, element: e };
+      }
+    }
+    const name = sp.name;
+    const r = riskOf(def);
+    // A tissue estimate needs the share of the substance in the form fish take up, which the region gives.
+    if (r.tissue && !(r.tissue.needs_share && r.tissue.water_share === undefined)) {
+      out.push({ species: name, kind: "tissue", value: best.value * r.tissue.factor_l_kg * (r.tissue.water_share ?? 1), criterion: r.tissue.criterion_mg_kg, unit: "mg/kg", reach: best.reach, element: best.element });
+    }
+    if (r.water) out.push({ species: name, kind: "water", value: best.value * 1000, criterion: r.water.criterion_ug_l, unit: "µg/L", reach: best.reach, element: best.element });
+  }
+  return out;
 }
 
 /** The water where a release is, at `t`: speed, depth, temperature, salinity (NaN where not known). */
@@ -279,6 +352,14 @@ function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["
   if (def.evaporation) s.evaporates(def.evaporation.law === "logarithmic", def.evaporation.a, def.evaporation.b, T, def.evaporation.most);
   if (def.floats) s.floats();
   if (def.floats && def.windage) s.windage(def.windage[0], def.windage[1]);
+  // Uptake by place: each kind's areal rate at the water's temperature, m/s.
+  for (const [id, a] of Object.entries(def.areal ?? {})) {
+    const k = placeKind(id);
+    if (k < 0) continue;
+    const perS = arrhenius(a.k20_m_yr, a.theta, T) / (365.25 * DAY);
+    s.areal(k, perS);
+    rates[`uptake_${id}`] = perS * 365.25 * DAY;
+  }
   library!.bank_types.forEach((b, i) => {
     const sh = def.shores[b.id];
     if (sh) s.shore(i, sh.stick, sh.refloat_hours ? sh.refloat_hours * 3600 : NaN);
@@ -322,6 +403,10 @@ function substanceFrame(t: number): SubstanceFrame | undefined {
     evaporated,
     emulsionFrom: emulsionFrom !== null && Number.isFinite(emulsionFrom) ? emulsionFrom : null,
     saturation: d.reaeration ? oxygen_saturation(T) : null,
+    risk: riskAt(t, d),
+    riskWhat: d.risk?.tissue ? (riskOf(d).tissue?.what ?? null) : (riskOf(d).water?.what ?? null),
+    skimFrom: skimming?.start ?? null,
+    kd: kdOf(d),
   };
 }
 
@@ -342,6 +427,9 @@ async function open(cycle: string, reach: string, n: number, substances?: string
   const problem = formatProblem(ix);
   if (problem) throw new Error(`This cycle cannot be read: ${problem}.`);
   index = ix;
+  // The kinds of place (uptake by place) and the sturgeon forecast (risk where its fish are), in the background.
+  if (ix.places) void fetch(`${cycle}/${ix.places}`).then((r) => r.json()).then((p: Places) => { places = p; rebuildSoon(); }).catch((e) => console.warn("places not loaded:", e));
+  if (ix.fishing) void fetch(`${cycle}/${ix.fishing}`).then((r) => r.json()).then((f) => (fishing = f)).catch((e) => console.warn("sturgeon forecast not loaded:", e));
   // The water against its flood stages (flood.json, #48), in the background: the water shows without it.
   if (ix.flood) void loadFlood(`${cycle}/${ix.flood}`);
   riverId = reach;
@@ -475,6 +563,7 @@ async function loadNetwork(cycle: string, id: string, netDays: string[]): Promis
     outlets: [],
     widths: g.elements.every((e) => e.width_m !== undefined) ? Float64Array.from(g.elements.map((e) => e.width_m!)) : null,
     poolAreas: Float64Array.from((g.pools ?? []).map((p) => p.area_m2 ?? 0)),
+    poolIds: (g.pools ?? []).map((p) => p.id),
     poolWater: (g.pools ?? []).map((p) => (p.points?.length ? Float64Array.from(p.points.flat()) : null)),
   });
   if (QUALITY_LAYERS.has(layer)) await loadQuality();
@@ -716,6 +805,12 @@ function build(t: number): void {
     for (const b of net.quality ?? []) ne.load_quality(b);
     const ws = index?.reaches.find((x) => x.id === net.id)?.sediment?.settling_velocity_m_s;
     if (ws) ne.set_settling(ws);
+    // Uptake by place and burial in the pools (places.json, #32).
+    const pl = places?.reaches[net.id];
+    if (pl && library) {
+      ne.set_places(placeKind(pl.channels), Int32Array.from(net.poolIds.map((id) => placeKind(pl.pools[id]))));
+      if (pl.burial) ne.set_burial(burial_rate(pl.burial.accretion_m_s, pl.burial.mixed_m));
+    }
     for (const r of net.releases) {
       if (r.kd) ne.add_bound_release(r.element, r.fraction, T.length[r.element], r.start, r.duration, r.mass, r.substance, r.parcels, r.kd);
       else ne.add_release(r.element, r.fraction, T.length[r.element], r.start, r.duration, r.mass, r.substance, r.parcels);
@@ -781,6 +876,7 @@ function build(t: number): void {
   }
   region = makeRegion();
   region.set_shown(shownPart);
+  if (skimming) region.set_skimming(skimming.start, skimming.capacity);
   run(t);
   e.seed_flow_particles(particles);
   for (const l of lines) l.engine!.seed_flow_particles(l.count);
@@ -996,6 +1092,9 @@ function massBalance(r: Region): MassBalance {
     lostAtJoin: b.lost_at_join,
     toAir: b.to_air,
     afloat: b.afloat,
+    uptake: b.uptake,
+    buried: b.buried,
+    recovered: b.recovered,
     ashore: Array.from(r.ashore()),
   };
   b.free();
@@ -1075,12 +1174,19 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         if (r.substance && !def) throw new Error(`no substance ${r.substance} in the library`);
         // One substance at a time: another clears what was released before.
         if (def ? released?.def.id !== def.id : released !== null) clearReleases();
-        if (def) await loadQuality(); // the water's temperature and salinity where it is released
+        if (def) await loadQuality(); // the water's temperature and salinity where it is released, and its mud
         const water = def ? waterAt(r, r.start) : { speed: NaN, depth: NaN, temperature: NaN, salinity: NaN };
         const made = def
           ? substanceFor(def, r.amount ?? def.amount.default, water)
           : { substance: new Substance(hl(r.halfLife)), mass: r.mass, assumed: [], rates: {} };
         if (def && !released) released = { def, start: r.start, water, assumed: made.assumed, rates: made.rates };
+        // Cleanup (#32): a containment boom where it is released, and skimmers from a delay.
+        if (def?.cleanup && r.boom) made.substance.boom(def.cleanup.boom_m_s);
+        if (def?.cleanup && r.skim && def.density_kg_m3) {
+          // The wait: the visitor's, else the region's, else the library's (the Coast Guard's).
+          const delay = r.skim.delay_h ?? places?.substances?.skim_delay_h ?? def.cleanup.skim_delay_h;
+          skimming = { start: r.start + delay * 3600, capacity: effective_recovery(r.skim.rated_m3_h, def.cleanup.efficiency) * def.density_kg_m3 };
+        }
         const base = { start: r.start, duration: r.duration, mass: made.mass, substance: made.substance };
         const net = r.network ? nets.find((n) => n.id === r.network!.id) : undefined;
         const mesh = r.mesh ? meshes.find((m) => m.id === r.mesh!.id) : undefined;
@@ -1097,7 +1203,7 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         } else if (r.network && net) {
           // A pollutant that sticks to sediment needs the sediment fields where it is released.
           if (r.kd && !net.quality) await loadQuality();
-          net.releases.push({ ...base, element: r.network.element, fraction: r.network.fraction, parcels: PARCELS_PER_RELEASE, kd: def ? null : (r.kd ?? null) });
+          net.releases.push({ ...base, element: r.network.element, fraction: r.network.fraction, parcels: PARCELS_PER_RELEASE, kd: def ? kdOf(def) : (r.kd ?? null) });
         } else {
           riverReleases.push({ ...base, x: r.x });
           releaseFickian = fickianAt(starts, fickian, r.x);

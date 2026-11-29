@@ -270,9 +270,17 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
         assumed.append({"input": f"{g.source} {g.site} {g.parameter} ({g.role})", "how": how, "last_reading": last_t})
         records.append(model.GaugeRecord(chainage[g.site], shape, flow))
 
+    # Virtual gauges: estimated storm inflow where an ungauged catchment joins below the last gauge (#116).
+    from . import virtual
+
+    inflows = []
+    for vg in virtual.for_reach(region_dir, reach):
+        q_v, a_v = virtual.series(store, vg, t0, STEP, n, now, hindcast)
+        inflows.append((vg["join_km"] * 1000.0, q_v))
+        assumed.append(a_v)
     wave_scale, water_factor = corrections(calibration, reach, gauges)
     field = model.build(geo.get("model_length_m", max(chainage.values())), records, t0, STEP,
-                        wave_scale=wave_scale, water_factor=water_factor)
+                        wave_scale=wave_scale, water_factor=water_factor, inflows=inflows)
     bed = next((r.get("bed_slope") for r in region.reaches if r["id"] == reach), None)  # NHDPlus, for one-gauge reaches (#79)
     slopes = segment_slopes(gauges, chainage, store, datums or {}, t0, now, bed)
     dispersion = dispersion_field(field, records, slopes)
@@ -813,6 +821,12 @@ def publish(
         except Exception as e:  # a record; the water is published whatever happens to it
             print(f"ledger FAILED {e}", flush=True)
             problems.append({"step": "prediction ledger", "error": str(e)[:300]})
+    # The kind of place each network reach's channels and pools are, and the
+    # burial of what settles in its pools (regions/<id>/places.toml, #32): for
+    # a released substance's uptake by place.
+    if (places := places_json(Path(region_dir))) is not None:
+        (cdir / "places.json").write_text(json.dumps(places, separators=(",", ":")), encoding="utf-8")
+        index["places"] = "places.json"
     if problems:
         index["problems"] = problems
         index["status"] = "degraded"
@@ -832,6 +846,38 @@ def publish(
         shutil.copyfile(written, tmp)
         os.replace(tmp, out_dir / "assumptions.html")
     return final
+
+
+def places_json(region_dir: Path) -> dict | None:
+    """The region's places.toml as the viewer reads it (docs/format.md,
+    places.json), or None where the region gives none: `reaches`, per network
+    reach, the kind of place its channels are, each pool's kind, and the
+    burial of what settles in its pools, m/s of accretion over the mixed
+    layer's depth, m; and `substances`, the region's own values for the
+    substance library (each number without its source, which the file keeps)."""
+    import tomllib
+
+    f = region_dir / "places.toml"
+    if not f.exists():
+        return None
+    raw = tomllib.loads(f.read_text(encoding="utf-8"))
+
+    def values(t):
+        if isinstance(t, dict):
+            return t["value"] if "value" in t and "source" in t else {k: values(v) for k, v in t.items()}
+        return t
+
+    out = {"reaches": {}, "substances": values(raw.get("substances", {}))}
+    for reach, r in raw.items():
+        if not isinstance(r, dict) or "pools" not in r:
+            continue
+        b = r.get("burial")
+        out["reaches"][reach] = {
+            "channels": r.get("channels"),
+            "pools": {k: v["kind"] for k, v in r["pools"].items()},
+            **({"burial": {"accretion_m_s": b["accretion_cm_yr"] / 100 / (365.25 * 86400), "mixed_m": b["mixed_cm"] / 100}} if b else {}),
+        }
+    return out
 
 
 CYCLE = re.compile(r"\d{8}T\d{4}Z(\.r\d+)?$")  # a cycle's folder; .r2, .r3: the same "now" published again

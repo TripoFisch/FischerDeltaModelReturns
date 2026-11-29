@@ -101,6 +101,13 @@ impl Engine {
         self.core.borrow().length()
     }
 
+    /// Each element's concentration of a part (`Region::in_water_part`'s
+    /// numbers) now, kg/m³ (a count per m³ for bacteria).
+    #[must_use]
+    pub fn element_concentration(&self, part: u32) -> Vec<f64> {
+        self.core.borrow().element_concentration(part_of(part))
+    }
+
     /// The water at chainage `x` at `t`: speed, m/s, depth, m, temperature,
     /// °C, salinity (NaN where not known).
     #[must_use]
@@ -323,6 +330,23 @@ impl NetworkEngine {
     /// substance's shores, `Substance::shore`; negative for none).
     pub fn set_banks(&mut self, types: &[i32]) {
         self.core.borrow_mut().set_banks(types);
+    }
+
+    /// The kind of place every channel is, and each pool's (an index into a
+    /// substance's areal rates, `Substance::areal`; negative for none).
+    pub fn set_places(&mut self, channel: i32, pools: &[i32]) {
+        self.core.borrow_mut().set_places(channel, pools);
+    }
+
+    /// Burial of what has settled in a pool, 1/s.
+    pub fn set_burial(&mut self, rate: f64) {
+        self.core.borrow_mut().set_burial(rate);
+    }
+
+    /// Each channel's then each pool's concentration of a part now, kg/m³.
+    #[must_use]
+    pub fn element_concentration(&self, part: u32) -> Vec<f64> {
+        self.core.borrow().element_concentration(part_of(part))
     }
 
     /// The water in `channel` at `t`: speed, m/s, depth, m, temperature, °C,
@@ -569,6 +593,13 @@ impl MeshEngine {
         }
         self.core.borrow_mut().set_node_diffusivity(k.to_vec());
         Ok(())
+    }
+
+    /// Each node's concentration of a part now, kg/m³ (the highest of the
+    /// triangles around it).
+    #[must_use]
+    pub fn element_concentration(&self, part: u32) -> Vec<f64> {
+        self.core.borrow().element_concentration(part_of(part))
     }
 
     /// The water at a point (a triangle and two barycentric weights) at `t`:
@@ -905,7 +936,16 @@ impl Region {
             lost_at_join: b.lost_at_join,
             to_air: b.to_air,
             afloat: b.afloat,
+            uptake: b.uptake,
+            buried: b.buried,
+            recovered: b.recovered,
         }
+    }
+
+    /// Skimmers recover floating oil from `start`, s, at `capacity` kg/s,
+    /// wherever it is afloat (0 for none).
+    pub fn set_skimming(&mut self, start: f64, capacity: f64) {
+        self.core.set_skimming(start, capacity);
     }
 
     /// Stranded on the banks, kg, by bank type (`NetworkEngine::set_banks`).
@@ -916,7 +956,8 @@ impl Region {
 
     /// How much of a part of what was released is in the water now (kg, or a
     /// count): 0 the substance itself, 1 and 2 its companions
-    /// (`Substance::companion`), 4 the oxygen deficit it has left.
+    /// (`Substance::companion`), 4 the oxygen deficit it has left, 5 the
+    /// substance dissolved (not bound to sediment).
     #[must_use]
     pub fn in_water_part(&self, part: u32) -> f64 {
         self.core.in_water_part(part_of(part))
@@ -928,11 +969,13 @@ impl Region {
     }
 }
 
-/// A part by number: 0 the carrier, 1 and 2 its companions, 4 the oxygen deficit.
+/// A part by number: 0 the carrier, 1 and 2 its companions, 4 the oxygen
+/// deficit, 5 the carrier dissolved.
 fn part_of(k: u32) -> Part {
     match k {
         1 | 2 => Part::Companion(k as usize - 1),
         4 => Part::Deficit,
+        5 => Part::Dissolved,
         _ => Part::Carrier,
     }
 }
@@ -984,6 +1027,15 @@ pub struct RegionBalance {
     /// Of `in_water`, what floats (an oil's slick).
     #[wasm_bindgen(readonly)]
     pub afloat: f64,
+    /// Taken up where it was, by the kind of place.
+    #[wasm_bindgen(readonly)]
+    pub uptake: f64,
+    /// Settled in a pool and buried under the bed.
+    #[wasm_bindgen(readonly)]
+    pub buried: f64,
+    /// Skimmed off the surface.
+    #[wasm_bindgen(readonly)]
+    pub recovered: f64,
 }
 
 /// What a release is (#32): what happens to it besides being carried
@@ -1054,6 +1106,28 @@ impl Substance {
         self.w.windage = [lo.min(hi) as f32, lo.max(hi) as f32];
     }
 
+    /// In a place of kind `kind` (`NetworkEngine::set_places`), it is taken
+    /// up at `rate` m/s over the water's depth.
+    pub fn areal(&mut self, kind: usize, rate: f64) {
+        if let Some(a) = self.w.areal.get_mut(kind) {
+            *a = if rate.is_finite() {
+                rate.max(0.0) as f32
+            } else {
+                0.0
+            };
+        }
+    }
+
+    /// A containment boom where it is released, holding it while the current
+    /// there stays below `speed` m/s.
+    pub fn boom(&mut self, speed: f64) {
+        self.w.boom = if speed.is_finite() {
+            speed.max(0.0) as f32
+        } else {
+            0.0
+        };
+    }
+
     /// At bank type `ty`, it strands at `stick` of its meetings with the bank
     /// and is taken back at a half-life of `refloat` s (`NaN` or 0: it stays).
     pub fn shore(&mut self, ty: usize, stick: f64, refloat: f64) {
@@ -1108,6 +1182,21 @@ pub fn oil_emulsion_onset(
 #[must_use]
 pub fn arrhenius(k20: f64, theta: f64, t_c: f64) -> f64 {
     fate::arrhenius(k20, theta, t_c)
+}
+
+/// A skimmer's effective recovery, m³/s, from its rated throughput, m³/h,
+/// and the share of it that is oil (`fate::effective_recovery`).
+#[wasm_bindgen]
+#[must_use]
+pub fn effective_recovery(rated_m3_h: f64, efficiency: f64) -> f64 {
+    fate::effective_recovery(rated_m3_h, efficiency)
+}
+
+/// Burial of what has settled, 1/s (`fate::burial_rate`).
+#[wasm_bindgen]
+#[must_use]
+pub fn burial_rate(accretion: f64, mixed: f64) -> f64 {
+    fate::burial_rate(accretion, mixed)
 }
 
 /// O'Connor and Dobbins's reaeration rate at 20 °C, 1/s (`fate::reaeration`).

@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "ui" / "public" / "substances.json"
 VERSION = 1
 BANK_TYPES = 8  # fdmr_math::fate::BANK_TYPES
+PLACE_TYPES = 4  # fdmr_math::fate::PLACE_TYPES
 # A part shown on the plume's scale (log10 of mg/L, map.ts): bacteria, a count per m3, as per 100 mL / 10^4.
 BACTERIA_DISPLAY = 1e-4 * 1e-4 / 1000
 
@@ -46,6 +47,7 @@ def sourced(v, where: str, problems: list[str]) -> float:
 def build(root: Path = ROOT) -> tuple[dict, list[str]]:
     problems: list[str] = []
     banks = tomllib.loads((root / "substances" / "banks.toml").read_text(encoding="utf-8"))["bank"]
+    place_types = tomllib.loads((root / "substances" / "places.toml").read_text(encoding="utf-8"))["place"]
     lib = tomllib.loads((root / "substances" / "substances.toml").read_text(encoding="utf-8"))
     if len(banks) > BANK_TYPES:
         problems.append(f"{len(banks)} bank types: the engine takes at most {BANK_TYPES}")
@@ -54,6 +56,7 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
         problems.append("a bank type id is given twice")
     out = {
         "version": VERSION,
+        "place_types": [{"id": p["id"], "name": p["name"], "note": p.get("note", "")} for p in place_types],
         "bank_types": [{"id": b["id"], "name": b["name"], "esi": b["esi"], "note": b.get("note", ""), "source": ["ref:white2026esi"]} for b in banks],
         "fallback": lib["fallback"],
         "substances": [],
@@ -82,8 +85,50 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
             if not lo <= kf <= hi:
                 problems.append(f"{sid}: shore {k}: removal {kf} outside its range {lo}-{hi}")
             d["shores"][k] = {"stick": float(sh["stick"]), "refloat_hours": round(math.log(2) / kf * 24, 3) if kf > 0 else None}
-        if s["kind"] == "oil":
+        if len(place_types) > PLACE_TYPES:
+            problems.append(f"{len(place_types)} kinds of place: the engine takes at most {PLACE_TYPES}")
+        place_ids = [p["id"] for p in place_types]
+        if "kd" in s:
+            d["kd_l_kg"] = sourced(s["kd"], f"{sid}.kd", problems)
+        elif "koc" in s:
+            # Sticking to the mud's organic carbon: Kd = Koc foc, foc the region's (places.json).
+            d["koc_l_kg"] = sourced(s["koc"], f"{sid}.koc", problems)
+        for k, a in s.get("areal", {}).items():
+            if k not in place_ids:
+                problems.append(f"{sid}: areal {k!r} is not a kind of place (substances/places.toml)")
+            d.setdefault("areal", {})[k] = {"k20_m_yr": sourced(a["k20_m_yr"], f"{sid}.areal.{k}.k20_m_yr", problems),
+                                            "theta": sourced(a["theta"], f"{sid}.areal.{k}.theta", problems)}
+        if r := s.get("risk"):
+            d["risk"] = {}
+            if t := r.get("tissue"):
+                d["risk"]["tissue"] = {"factor_l_kg": sourced(t["factor_l_kg"], f"{sid}.risk.tissue.factor_l_kg", problems),
+                                       "needs_share": True,
+                                       "criterion_mg_kg": sourced(t["criterion_mg_kg"], f"{sid}.risk.tissue.criterion_mg_kg", problems),
+                                       "what": t["what"]}
+                if "water_share" in t:
+                    d["risk"]["tissue"]["water_share"] = sourced(t["water_share"], f"{sid}.risk.tissue.water_share", problems)
+            if w := r.get("water"):
+                d["risk"]["water"] = {"criterion_ug_l": sourced(w["criterion_ug_l"], f"{sid}.risk.water.criterion_ug_l", problems), "what": w["what"]}
+        if s["kind"] in ("metal", "pesticide", "nutrient"):
+            c = s.get("carrier", {})
+            br = c.get("breakdown")
+            if br and "half_life_days" in br:
+                # A half-life at 20 C with no temperature factor given: none applied (theta 1).
+                k20, th = math.log(2) / sourced(br["half_life_days"], f"{sid}.carrier.breakdown.half_life_days", problems), 1.0
+            elif br:
+                k20 = sourced(br["k20_per_day"], f"{sid}.carrier.breakdown.k20_per_day", problems)
+                th = sourced(br["theta"], f"{sid}.carrier.breakdown.theta", problems)
+            d["carrier"] = {"id": c.get("id", sid), "oxygen": 0.0,
+                            **({"breakdown": {"k20_per_day": round(k20, 9), "theta": th}} if br else {})}
+            d["parts"] = [{"id": c.get("id", sid), "name": c.get("name", s["name"]), "unit": "kg", "engine": 0, "display": 1.0}]
+            if "kd" in s or "koc" in s:
+                d["parts"].append({"id": "dissolved", "name": "Dissolved", "unit": "kg", "engine": 5, "display": 1.0})
+        elif s["kind"] == "oil":
             d["density_kg_m3"] = sourced(s.get("density"), f"{sid}.density", problems)
+            if cu := lib.get("cleanup"):
+                d["cleanup"] = {"boom_m_s": sourced(cu["boom_m_s"], "cleanup.boom_m_s", problems),
+                                "efficiency": sourced(cu["efficiency"], "cleanup.efficiency", problems),
+                                "skim_delay_h": sourced(cu["skim_delay_h"], "cleanup.skim_delay_h", problems)}
             ev = s.get("evaporation")
             if ev:
                 if not str(ev.get("source", "")).startswith("ref:"):
