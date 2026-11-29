@@ -20,7 +20,7 @@ The measures:
   than the observed mean;
 - `kge`, the Kling-Gupta efficiency, 1 - sqrt((r-1)^2 + (alpha-1)^2 +
   (beta-1)^2), alpha the ratio of standard deviations and beta of means
-  (Gupta, Kling, Yilmaz and Martinez 2009, ref:gupta2009, eq. 9). Its beta
+  (Gupta et al. 2009, ref:gupta2009, eq. 9). Its beta
   means nothing where the observed mean is near zero (a tidal flow), so it
   is None where |mean| is less than a hundredth of the standard deviation;
 - `willmott`, Willmott's index of agreement d, 1 - SSE / sum((|m - obar| +

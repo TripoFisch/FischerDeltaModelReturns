@@ -676,12 +676,27 @@ Used in:
 - `crates/fdmr-py/src/lib.rs:109`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
 - `docs/format.md:112`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
 - `python/fdmr_plugins/fvcom/correct.py:128`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
+- `python/fdmr_plugins/measures.py:43`: ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),
+- `python/fdmr_plugins/measures.py:236`: """Godin's filter (ref:godin1972), the engine's own (fdmr_py.godin): the
 - `python/fdmr_plugins/registry.py:165`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
 - `python/fdmr_runner/delta.py:306`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
 - `python/fdmr_runner/experiment.py:13`: (ref:godin1972), then each day's mean, as the agencies filter their gauges.
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `python/fdmr_runner/shadow.py:65`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
 - `regions/sf-bay-delta/dsm2.toml:332`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
+
+## gupta2009
+
+Gupta, H. V., Kling, H., Yilmaz, K. K., and Martinez, G. F. (2009). Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling. Journal of Hydrology 377(1-2), 80-91. https://doi.org/10.1016/j.jhydrol.2009.08.003
+
+*The Kling-Gupta efficiency (eq. 9), one of the standard measures (python/fdmr_plugins/measures.py, #103).*
+
+Checked: Crossref record of the DOI, 29 Nov 2026
+
+Used in:
+
+- `python/fdmr_plugins/measures.py:23`: (Gupta et al. 2009, ref:gupta2009, eq. 9). Its beta
+- `python/fdmr_plugins/measures.py:121`: """Kling-Gupta efficiency (ref:gupta2009, eq. 9)."""
 
 ## hartman2026smscg
 
@@ -1072,6 +1087,19 @@ Used in:
 
 - `regions/sf-bay-delta/overlays.toml:16`: records CDEC's CX2 method and these station distances. ref:muellersolger2012
 
+## nash1970
+
+Nash, J. E., and Sutcliffe, J. V. (1970). River flow forecasting through conceptual models part I: A discussion of principles. Journal of Hydrology 10(3), 282-290. https://doi.org/10.1016/0022-1694(70)90255-6
+
+*The Nash-Sutcliffe efficiency, one of the standard measures (python/fdmr_plugins/measures.py, #103).*
+
+Checked: Crossref record of the DOI, 29 Nov 2026
+
+Used in:
+
+- `python/fdmr_plugins/measures.py:19`: sum (Nash and Sutcliffe 1970, ref:nash1970): 1 is perfect, 0 no better
+- `python/fdmr_plugins/measures.py:114`: """Nash-Sutcliffe efficiency (ref:nash1970)."""
+
 ## fr2006_green_sturgeon
 
 National Marine Fisheries Service (2006). Endangered and Threatened Wildlife and Plants: Threatened Status for Southern Distinct Population Segment of North American Green Sturgeon. Federal Register 71, 17757; 7 April 2006. https://www.federalregister.gov/citation/71-FR-17757
@@ -1430,6 +1458,8 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
+- `python/fdmr_plugins/measures.py:39`: tabulates them, Pawlowicz et al. 2002, ref:pawlowicz2002).
+- `python/fdmr_plugins/measures.py:54`: Tidal constituents' speeds, degrees per hour (T_TIDE's table, ref:pawlowicz2002).
 - `python/fdmr_plugins/registry.py:143`: "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; "
 
 ## rath2025salt
@@ -1989,6 +2019,19 @@ Checked: Crossref record of the DOI (title, author, series, year, ISBNs), 28 Nov
 Used in:
 
 - `crates/fdmr-math/src/shallow2d.rs:6`: ref:vreugdenhil1994), for the water level `eta` and velocity `(u, v)` over
+
+## willmott1981
+
+Willmott, C. J. (1981). On the validation of models. Physical Geography 2(2), 184-194. https://doi.org/10.1080/02723646.1981.10642213
+
+*Willmott's index of agreement d, one of the standard measures (python/fdmr_plugins/measures.py, #103).*
+
+Checked: Crossref record of the DOI, 29 Nov 2026
+
+Used in:
+
+- `python/fdmr_plugins/measures.py:27`: |o - obar|)^2) (Willmott 1981, ref:willmott1981), 0 to 1, the skill measure
+- `python/fdmr_plugins/measures.py:139`: """Willmott's index of agreement d (ref:willmott1981)."""
 
 ## wright2005
 

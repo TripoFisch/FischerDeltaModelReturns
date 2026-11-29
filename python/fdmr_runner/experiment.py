@@ -47,6 +47,7 @@ from pathlib import Path
 
 import numpy as np
 
+from fdmr_plugins import measures
 from fdmr_plugins.dsm2 import drains, dss, inp, output, study
 from fdmr_plugins.fvcom.correct import tidal_mean
 
@@ -119,8 +120,11 @@ def compare(model: dict[str, float], measured: dict[str, float], lo: str, hi: st
         return {"days": 0}
     m = np.array([model[d] for d in days])
     g = np.array([measured[d] for d in days])
+    # The standard measures (fdmr_plugins.measures, #103), on daily means: tidally filtered.
+    std = {k: (None if v is None else round(v, 3)) for k, v in measures.standard(g, m).items()}
     return {"days": len(days), "measured_mean": round(float(g.mean()), 1), "model_mean": round(float(m.mean()), 1),
-            "mean_difference": round(float((m - g).mean()), 1), "mean_abs_difference": round(float(np.abs(m - g).mean()), 1)}
+            "mean_difference": round(float((m - g).mean()), 1), "mean_abs_difference": round(float(np.abs(m - g).mean()), 1),
+            "measures": std}
 
 
 def effect(without: dict[str, float], with_: dict[str, float], lo: str, hi: str) -> dict:

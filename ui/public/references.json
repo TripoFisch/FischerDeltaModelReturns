@@ -1567,6 +1567,16 @@
      "text": "(Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press)."
     },
     {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 43,
+     "text": "ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 236,
+     "text": "\"\"\"Godin's filter (ref:godin1972), the engine's own (fdmr_py.godin): the"
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 165,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
@@ -1595,6 +1605,30 @@
      "file": "regions/sf-bay-delta/dsm2.toml",
      "line": 332,
      "text": "flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta."
+    }
+   ]
+  },
+  {
+   "key": "gupta2009",
+   "authors": "Gupta, H. V., Kling, H., Yilmaz, K. K., and Martinez, G. F.",
+   "year": 2009,
+   "title": "Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling",
+   "kind": "paper",
+   "in": "Journal of Hydrology 377(1-2), 80-91",
+   "doi": "10.1016/j.jhydrol.2009.08.003",
+   "note": "The Kling-Gupta efficiency (eq. 9), one of the standard measures (python/fdmr_plugins/measures.py, #103).",
+   "checked": "Crossref record of the DOI, 29 Nov 2026",
+   "citation": "Gupta, H. V., Kling, H., Yilmaz, K. K., and Martinez, G. F. (2009). Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling. Journal of Hydrology 377(1-2), 80-91. https://doi.org/10.1016/j.jhydrol.2009.08.003",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 23,
+     "text": "(Gupta et al. 2009, ref:gupta2009, eq. 9). Its beta"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 121,
+     "text": "\"\"\"Kling-Gupta efficiency (ref:gupta2009, eq. 9).\"\"\""
     }
    ]
   },
@@ -2500,6 +2534,30 @@
      "file": "regions/sf-bay-delta/overlays.toml",
      "line": 16,
      "text": "records CDEC's CX2 method and these station distances. ref:muellersolger2012"
+    }
+   ]
+  },
+  {
+   "key": "nash1970",
+   "authors": "Nash, J. E., and Sutcliffe, J. V.",
+   "year": 1970,
+   "title": "River flow forecasting through conceptual models part I: A discussion of principles",
+   "kind": "paper",
+   "in": "Journal of Hydrology 10(3), 282-290",
+   "doi": "10.1016/0022-1694(70)90255-6",
+   "note": "The Nash-Sutcliffe efficiency, one of the standard measures (python/fdmr_plugins/measures.py, #103).",
+   "checked": "Crossref record of the DOI, 29 Nov 2026",
+   "citation": "Nash, J. E., and Sutcliffe, J. V. (1970). River flow forecasting through conceptual models part I: A discussion of principles. Journal of Hydrology 10(3), 282-290. https://doi.org/10.1016/0022-1694(70)90255-6",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 19,
+     "text": "sum (Nash and Sutcliffe 1970, ref:nash1970): 1 is perfect, 0 no better"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 114,
+     "text": "\"\"\"Nash-Sutcliffe efficiency (ref:nash1970).\"\"\""
     }
    ]
   },
@@ -3461,6 +3519,16 @@
    "checked": "Crossref record of the DOI, 26 Nov 2026",
    "citation": "Pawlowicz, R., Beardsley, B., and Lentz, S. (2002). Classical tidal harmonic analysis including error estimates in MATLAB using T_TIDE. Computers & Geosciences 28(8), 929-937. https://doi.org/10.1016/S0098-3004(02)00013-4",
    "used": [
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 39,
+     "text": "tabulates them, Pawlowicz et al. 2002, ref:pawlowicz2002)."
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 54,
+     "text": "Tidal constituents' speeds, degrees per hour (T_TIDE's table, ref:pawlowicz2002)."
+    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 143,
@@ -4764,6 +4832,30 @@
      "file": "crates/fdmr-math/src/shallow2d.rs",
      "line": 6,
      "text": "ref:vreugdenhil1994), for the water level `eta` and velocity `(u, v)` over"
+    }
+   ]
+  },
+  {
+   "key": "willmott1981",
+   "authors": "Willmott, C. J.",
+   "year": 1981,
+   "title": "On the validation of models",
+   "kind": "paper",
+   "in": "Physical Geography 2(2), 184-194",
+   "doi": "10.1080/02723646.1981.10642213",
+   "note": "Willmott's index of agreement d, one of the standard measures (python/fdmr_plugins/measures.py, #103).",
+   "checked": "Crossref record of the DOI, 29 Nov 2026",
+   "citation": "Willmott, C. J. (1981). On the validation of models. Physical Geography 2(2), 184-194. https://doi.org/10.1080/02723646.1981.10642213",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 27,
+     "text": "|o - obar|)^2) (Willmott 1981, ref:willmott1981), 0 to 1, the skill measure"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 139,
+     "text": "\"\"\"Willmott's index of agreement d (ref:willmott1981).\"\"\""
     }
    ]
   },

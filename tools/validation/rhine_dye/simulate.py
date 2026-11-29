@@ -103,20 +103,46 @@ def hydraulics(U, C, S):
     return depth, (G * depth * S) ** 0.5
 
 
-def table():
-    out = ["| Reach | Run | Centroid (d) | Spread (d) | Skew | Peak (d) | Shape RMSE (1/d) |",
-           "|---|---|---|---|---|---|---|"]
+RESULTS = HERE / "results.json"
+KEYS = ("run", "centroid_d", "spread_d", "skew", "peak_d", "shape_rmse_per_d")
+
+
+def results():
+    """Every reach's rows, rounded as the README prints them: what results.json holds."""
+    out = {}
     for reach, (fig, beta, L, U, W, C, S) in REACHES.items():
         depth, ustar = hydraulics(U, C, S)
-        for i, (label, c, sd, sk, pk, rmse) in enumerate(compare(HERE / fig, beta, L, U, W, depth, ustar)):
-            r = "" if rmse is None else f"{rmse:.3f}"
-            out.append(f"| {reach if i == 0 else ''} | {label} | {c:.3f} | {sd:.3f} | {sk:+.2f} | {pk:.2f} | {r} |")
+        rows = compare(HERE / fig, beta, L, U, W, depth, ustar)
+        out[reach] = [dict(zip(KEYS, (label, round(c, 3), round(sd, 3), round(sk, 2), round(pk, 2),
+                                      None if r is None else round(r, 3))))
+                      for label, c, sd, sk, pk, r in rows]
+    return {"engine": "fdmr_math::parcel::reach_arrivals (fdmr_py), 40,000 parcels, dt 60 s, seed 7",
+            "reaches": out}
+
+
+def table(res):
+    out = ["| Reach | Run | Centroid (d) | Spread (d) | Skew | Peak (d) | Shape RMSE (1/d) |",
+           "|---|---|---|---|---|---|---|"]
+    for reach, rows in res["reaches"].items():
+        for i, r in enumerate(rows):
+            e = "" if r["shape_rmse_per_d"] is None else f"{r['shape_rmse_per_d']:.3f}"
+            out.append(f"| {reach if i == 0 else ''} | {r['run']} | {r['centroid_d']:.3f} | {r['spread_d']:.3f} "
+                       f"| {r['skew']:+.2f} | {r['peak_d']:.2f} | {e} |")
     return "\n".join(out)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 1:
-        print(table())
+    if len(sys.argv) == 1 or sys.argv[1] in ("--write", "--check"):
+        res = results()
+        print(table(res))
+        text = json.dumps(res, indent=1) + "\n"
+        if sys.argv[1:] == ["--write"]:
+            RESULTS.write_text(text, encoding="utf-8")
+        elif sys.argv[1:] == ["--check"]:
+            old = RESULTS.read_text(encoding="utf-8") if RESULTS.exists() else ""
+            if old != text:
+                print(text)
+                sys.exit(f"{RESULTS.name} is not what the engine gives now: run simulate.py --write")
     else:
         beta = float(sys.argv[2])
         L, U, W, depth, ustar = (float(v) for v in sys.argv[3:8])
