@@ -134,7 +134,7 @@ drag = { value = 0.5, unit = "1/m", source = "ref:..." }   # per unit depth, at 
 "substance:nitrate-n" = { law = "first-order-uptake", rate = 5e-6, unit = "1/s", source = "ref:..." }
 ```
 
-Uptake depends on the pair, the plant and the pollutant, so it belongs in that table and not in the solver. New types and new substances are added rows. A type with no entry for a substance takes none of it: no uptake is assumed. The 2D block (`fdmr_math::shallow2d::Grid`) already carries a type and a cover per cell, which drive its drag. Uptake laws come with the pollution work (#32).
+Uptake depends on the pair, the plant and the pollutant, so it belongs in that table and not in the solver. New types and new substances are added rows. A type with no entry for a substance takes none of it: no uptake is assumed. The 2D block (`fdmr_math::shallow2d::Grid`) already carries a type and a cover per cell, which drive its drag. A region keeps its types in `regions/<id>/vegetation.toml` and each flooded area's mapped cover in `regions/<id>/vegetation/<name>.json` (#121). Uptake laws come with the pollution work (#32).
 
 ## 7. Quantities
 

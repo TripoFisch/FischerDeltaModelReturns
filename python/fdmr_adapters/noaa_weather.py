@@ -13,6 +13,7 @@ Three feeds, each stored in SI units under its own source:
   cell, about 7 days ahead, each value tagged with the forecast's issue time.
 
 Parameters: air_temperature and dew_point (degC), wind_speed (m/s, at 10 m),
+wind_direction (the archive's only: degrees from true north it blows from),
 cloud_cover (fraction of the sky, 0 to 1) and air_pressure (hPa; the forecast
 has none). The archive's air_pressure is its station-level pressure, the
 air's own pressure at the station, and only that: the altimeter setting and
@@ -44,7 +45,8 @@ NWS_FORECAST = "nws-forecast"
 GHCNH_URL = "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/{year}/psv/GHCNh_{station}_{year}.psv"
 NWS_API = "https://api.weather.gov"
 
-UNITS = {"air_temperature": "degC", "dew_point": "degC", "wind_speed": "m/s", "cloud_cover": "1", "air_pressure": "hPa"}
+UNITS = {"air_temperature": "degC", "dew_point": "degC", "wind_speed": "m/s", "wind_direction": "deg", "cloud_cover": "1",
+         "air_pressure": "hPa"}
 # Sky cover in eighths of the sky (oktas), as the Weather Service's layer amounts.
 AMOUNT = {"SKC": 0.0, "CLR": 0.0, "FEW": 1.5 / 8, "SCT": 3.5 / 8, "BKN": 6 / 8, "OVC": 1.0, "VV": 1.0}
 
@@ -100,6 +102,7 @@ def parse_ghcnh(lines: Iterable[str], since: int = 0) -> dict[str, dict[int, flo
             "air_temperature": get(r, "temperature"),
             "dew_point": get(r, "dew_point_temperature"),
             "wind_speed": get(r, "wind_speed"),
+            "wind_direction": get(r, "wind_direction"),
             "air_pressure": get(r, "station_level_pressure"),  # station pressure only (above)
             "cloud_cover": ghcnh_cloud(r[i] for i in sky if i < len(r) and r[i]),
         }

@@ -1214,3 +1214,51 @@ kind = "paper"
 in = "Cartographica 10(2), 112-122"
 doi = "10.3138/FM57-6770-U75U-7727"
 checked = "Crossref record of the DOI, 28 Nov 2026"
+
+[khanna2025delta]
+authors = "Khanna, S., Ustin, S. L., Hestir, E. L., Santos, M. J., Andrew, M., Lay, M., Tuil, J., Bellvert, J., Greenberg, J., Shapiro, K. D., and Rajapakse, S."
+year = 2025
+title = "The Sacramento-San Joaquin Delta genus and community level classification maps derived from airborne spectroscopy data"
+kind = "data"
+in = "KNB Data Repository; Creative Commons Attribution (CC BY 4.0)"
+doi = "10.5063/F13T9FPD"
+note = "The July 2021 map (D202107_class_v7cls11_oldmsk.zip, SpecTIR, 2 m, WGS84 UTM 10N): pixel value 3 is submerged aquatic vegetation, by the EML's colours and the GeoTIFF's colour table; overall accuracy 90.6%. The EML warns that wind glint in 2021 over-classified water and under-classified SAV. Franks Tract's cover by tools/validation/solver/vegetation.py."
+checked = "DataCite record of the DOI and the package's EML read; the zip downloaded and its MD5 matched the EML's (aecd0ad180784d124708f03fd9b551b1), 29 Nov 2026"
+
+[caudill2019]
+authors = "Caudill, J., Jones, A. R., Anderson, L., Madsen, J. D., Gilbert, P., Shuler, S., and Heilman, M. A."
+year = 2019
+title = "Aquatic plant community restoration following the long-term management of invasive Egeria densa with fluridone treatments"
+kind = "paper"
+in = "Management of Biological Invasions 10(3), 473-485"
+doi = "10.3391/mbi.2019.10.3.05"
+note = "Table 2: frequency of occurrence of each species in Franks Tract's rake surveys, 2006-2017."
+checked = "Crossref record of the DOI; the paper read (open access), Table 2, 29 Nov 2026"
+
+[schism_vegetation]
+authors = "SCHISM developers"
+year = 2025
+title = "SCHISM v5.11 manual: physical formulation, vegetation"
+kind = "software"
+url = "https://schism-dev.github.io/schism/v5.11/schism/physical-formulation.html"
+note = "v5.11.0 released 7 Feb 2025. The vegetation drag in the momentum equation, -alpha |u| u L(x,y,z), with alpha = D_v N_v C_Dv / 2 (1/m) from stem diameter, stems per m2 and a bulk drag coefficient; L = 1 in a 2D cell."
+checked = "Page read, 29 Nov 2026"
+
+[dwr_bdschism_vegetation]
+authors = "California Department of Water Resources, Delta Modeling Section"
+year = 2020
+title = "Bay-Delta SCHISM: vegetation, and the bay_delta templates (sav_density.yaml, sav_diameter.yaml, sav_height.yaml, main_bay_delta.yaml)"
+kind = "software"
+url = "https://cadwrdeltamodeling.github.io/BayDeltaSCHISM/topics/vegetation.html"
+note = "Franks Tract's SAV in DWR's Bay-Delta SCHISM: drag coefficient 0.20 (main_bay_delta.yaml, sav_cd default), stem diameter 0.02 m (sav_diameter.yaml), stem density 0, 8, 10, 20 or 30 per m2 from a July 2021 mNDVI raster (sav_density.yaml), canopy height max(0.25, min(1.0, z - 0.01)) m (sav_height.yaml); the page calls the densities effective. Templates at https://github.com/CADWRDeltaModeling/BayDeltaSCHISM/tree/master/templates/bay_delta."
+checked = "Documentation page (copyright 2014, 2020) and the four template files read (master branch), 29 Nov 2026"
+
+[noaa1998asos]
+authors = "NOAA, Department of Defense, Federal Aviation Administration and United States Navy"
+year = 1998
+title = "Automated Surface Observing System (ASOS) User's Guide"
+kind = "report"
+in = "National Weather Service, March 1998"
+url = "https://www.weather.gov/media/asos/aum-toc.pdf"
+note = "Section 3.2, Wind (p. 14): federal standards site wind sensors at 10 m; typical ASOS wind sensor heights are 33 or 27 feet, by site."
+checked = "PDF read, 29 Nov 2026"

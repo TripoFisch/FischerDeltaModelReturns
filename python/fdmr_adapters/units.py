@@ -9,6 +9,7 @@ conversion here is exact by definition:
   Register 24, 5348, 1 July 1959).
 - An acre is 43,560 square feet (a chain by a furlong, 66 ft by 660 ft), so
   an acre-foot, an acre one foot deep, is 43,560 cubic feet: 1,233.48 m3.
+- A mile is 5,280 feet (8 furlongs), so a mile an hour is 0.44704 m/s.
 - Pacific Standard Time is UTC less eight hours, the time of 120 degrees
   west (15 U.S.C. 261). The adapters that read it say which of their
   sources report in it all year, without daylight time.
@@ -22,6 +23,7 @@ FT = 0.3048  # m in an international foot, exact (1959)
 CFS = FT**3  # m3/s in a cubic foot per second
 KCFS = 1000 * CFS  # m3/s in a thousand cubic feet per second
 AF = 43_560 * FT**3  # m3 in an acre-foot: 43,560 cubic feet
+MPH = 5_280 * FT / 3600  # m/s in a mile an hour: a mile is 5,280 feet
 PST = 8 * 3600  # s that Pacific Standard Time runs behind UTC
 
 # The range a reading must lie in to be kept, in the store's units: wide

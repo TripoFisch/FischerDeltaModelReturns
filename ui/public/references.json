@@ -556,6 +556,11 @@
      "file": "regions/sf-bay-delta/blocks/yuba.toml",
      "line": 24,
      "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=yuba]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 164,
+     "text": "The tract's own station.** CDEC's FRK stands in the tract's open water (ref:cdec, sensors 9 and 10, every 15 minutes)."
     }
    ]
   },
@@ -697,6 +702,34 @@
    ]
   },
   {
+   "key": "dwr_bdschism_vegetation",
+   "authors": "California Department of Water Resources, Delta Modeling Section",
+   "year": 2020,
+   "title": "Bay-Delta SCHISM: vegetation, and the bay_delta templates (sav_density.yaml, sav_diameter.yaml, sav_height.yaml, main_bay_delta.yaml)",
+   "kind": "software",
+   "url": "https://cadwrdeltamodeling.github.io/BayDeltaSCHISM/topics/vegetation.html",
+   "note": "Franks Tract's SAV in DWR's Bay-Delta SCHISM: drag coefficient 0.20 (main_bay_delta.yaml, sav_cd default), stem diameter 0.02 m (sav_diameter.yaml), stem density 0, 8, 10, 20 or 30 per m2 from a July 2021 mNDVI raster (sav_density.yaml), canopy height max(0.25, min(1.0, z - 0.01)) m (sav_height.yaml); the page calls the densities effective. Templates at https://github.com/CADWRDeltaModeling/BayDeltaSCHISM/tree/master/templates/bay_delta.",
+   "checked": "Documentation page (copyright 2014, 2020) and the four template files read (master branch), 29 Nov 2026",
+   "citation": "California Department of Water Resources, Delta Modeling Section (2020). Bay-Delta SCHISM: vegetation, and the bay_delta templates (sav_density.yaml, sav_diameter.yaml, sav_height.yaml, main_bay_delta.yaml). https://cadwrdeltamodeling.github.io/BayDeltaSCHISM/topics/vegetation.html",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/vegetation.toml",
+     "line": 14,
+     "text": "Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation): stem diameter D 0.02 m,"
+    },
+    {
+     "file": "regions/sf-bay-delta/vegetation.toml",
+     "line": 23,
+     "text": "drag = { value = 0.06, unit = \"1/m\", source = [\"ref:dwr_bdschism_vegetation\", \"ref:schism_vegetation\"] }  # 0.02 m x 30 per m2 x 0.20 / 2"
+    },
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 174,
+     "text": "The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):"
+    }
+   ]
+  },
+  {
    "key": "hartman2024edb",
    "authors": "California Department of Water Resources, Hartman, R., Bosworth, D., Huston, D., Frantzich, J., Salman, T., Ateljevich, E., Clark, K., Bergman, P., Klambach, A., Wilder, R., Silva, M., Hassrick, J., Hinkelman, T., and Spaulding, T.",
    "year": 2024,
@@ -827,6 +860,30 @@
      "file": "regions/sf-bay-delta/canals.toml",
      "line": 100,
      "text": "Feasibility Studies, 2014, p. ES-1, ref:ccwd2014); Pumping Plant No. 1 stands at milepost"
+    }
+   ]
+  },
+  {
+   "key": "caudill2019",
+   "authors": "Caudill, J., Jones, A. R., Anderson, L., Madsen, J. D., Gilbert, P., Shuler, S., and Heilman, M. A.",
+   "year": 2019,
+   "title": "Aquatic plant community restoration following the long-term management of invasive Egeria densa with fluridone treatments",
+   "kind": "paper",
+   "in": "Management of Biological Invasions 10(3), 473-485",
+   "doi": "10.3391/mbi.2019.10.3.05",
+   "note": "Table 2: frequency of occurrence of each species in Franks Tract's rake surveys, 2006-2017.",
+   "checked": "Crossref record of the DOI; the paper read (open access), Table 2, 29 Nov 2026",
+   "citation": "Caudill, J., Jones, A. R., Anderson, L., Madsen, J. D., Gilbert, P., Shuler, S., and Heilman, M. A. (2019). Aquatic plant community restoration following the long-term management of invasive Egeria densa with fluridone treatments. Management of Biological Invasions 10(3), 473-485. https://doi.org/10.3391/mbi.2019.10.3.05",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/vegetation.toml",
+     "line": 8,
+     "text": "70% of points and the native Potamogeton richardsonii at 80% (ref:caudill2019,"
+    },
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 180,
+     "text": "The beds are mixed, not Egeria alone: in 2017 Egeria densa was at 70% of survey points and the native Potamogeton richardsonii at 80% (ref:caudill2019, Table 2)."
     }
    ]
   },
@@ -1748,6 +1805,35 @@
    ]
   },
   {
+   "key": "khanna2025delta",
+   "authors": "Khanna, S., Ustin, S. L., Hestir, E. L., Santos, M. J., Andrew, M., Lay, M., Tuil, J., Bellvert, J., Greenberg, J., Shapiro, K. D., and Rajapakse, S.",
+   "year": 2025,
+   "title": "The Sacramento-San Joaquin Delta genus and community level classification maps derived from airborne spectroscopy data",
+   "kind": "data",
+   "in": "KNB Data Repository; Creative Commons Attribution (CC BY 4.0)",
+   "doi": "10.5063/F13T9FPD",
+   "note": "The July 2021 map (D202107_class_v7cls11_oldmsk.zip, SpecTIR, 2 m, WGS84 UTM 10N): pixel value 3 is submerged aquatic vegetation, by the EML's colours and the GeoTIFF's colour table; overall accuracy 90.6%. The EML warns that wind glint in 2021 over-classified water and under-classified SAV. Franks Tract's cover by tools/validation/solver/vegetation.py.",
+   "checked": "DataCite record of the DOI and the package's EML read; the zip downloaded and its MD5 matched the EML's (aecd0ad180784d124708f03fd9b551b1), 29 Nov 2026",
+   "citation": "Khanna, S., Ustin, S. L., Hestir, E. L., Santos, M. J., Andrew, M., Lay, M., Tuil, J., Bellvert, J., Greenberg, J., Shapiro, K. D., and Rajapakse, S. (2025). The Sacramento-San Joaquin Delta genus and community level classification maps derived from airborne spectroscopy data. KNB Data Repository; Creative Commons Attribution (CC BY 4.0). https://doi.org/10.5063/F13T9FPD",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/vegetation.toml",
+     "line": 6,
+     "text": "Delta maps (ref:khanna2025delta), which do not tell species apart. In"
+    },
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 170,
+     "text": "The map.** UC Davis CSTARS's July 2021 classification of the Delta from airborne imaging spectroscopy (ref:khanna2025delta): 2 m pixels, one class for submerged aquatic vegetation (SAV), 90.6% overall"
+    },
+    {
+     "file": "tools/validation/solver/vegetation.py",
+     "line": 3,
+     "text": "maps of the Delta from airborne imaging spectroscopy (ref:khanna2025delta)."
+    }
+   ]
+  },
+  {
    "key": "kundu1976",
    "authors": "Kundu, P. K.",
    "year": 1976,
@@ -2396,6 +2482,11 @@
      "file": "tools/validation/experiments/results.md",
      "line": 61,
      "text": "Salinity comes from DWR's continuous stations, edi.2385.1 (ref:frantzich2026ncro), and from the CEMP stations at Franks Tract and Threemile Slough, edi.1177.9 (ref:nelson2026cemp)."
+    },
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 167,
+     "text": "Its anemometer's height is published neither on CDEC's station page nor in CEMP's data package (ref:nelson2026cemp), so its speed cannot be brought to 10 m. It is run as measured, as a check on what a"
     }
    ]
   },
@@ -2450,7 +2541,7 @@
    "used": [
     {
      "file": "python/fdmr_adapters/noaa_weather.py",
-     "line": 24,
+     "line": 25,
      "text": "References: ref:nws_api, ref:ghcnh (references.toml)."
     },
     {
@@ -2492,6 +2583,11 @@
      "file": "regions/sf-bay-delta/blocks/tuolumne.toml",
      "line": 27,
      "text": "weather = { file = \"region.toml\", at = \"river_temperature.weather\", source = [\"ref:ghcnh\", \"ref:nws_api\"] }"
+    },
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 159,
+     "text": "Stockton airport.** The nearest station already in the store is Stockton airport's ASOS (GHCNh USW00023237, ref:ghcnh), 37 km east-southeast of the tract."
     }
    ]
   },
@@ -2593,7 +2689,7 @@
    "used": [
     {
      "file": "python/fdmr_adapters/noaa_weather.py",
-     "line": 24,
+     "line": 25,
      "text": "References: ref:nws_api, ref:ghcnh (references.toml)."
     },
     {
@@ -2754,6 +2850,25 @@
      "file": "regions/sf-bay-delta/blocks/yuba.toml",
      "line": 25,
      "text": "release_rule = { file = \"region.toml\", at = \"gauges[reach=yuba,role=release].release_rule\", source = \"ref:cnrfc\" }"
+    }
+   ]
+  },
+  {
+   "key": "noaa1998asos",
+   "authors": "NOAA, Department of Defense, Federal Aviation Administration and United States Navy",
+   "year": 1998,
+   "title": "Automated Surface Observing System (ASOS) User's Guide",
+   "kind": "report",
+   "in": "National Weather Service, March 1998",
+   "url": "https://www.weather.gov/media/asos/aum-toc.pdf",
+   "note": "Section 3.2, Wind (p. 14): federal standards site wind sensors at 10 m; typical ASOS wind sensor heights are 33 or 27 feet, by site.",
+   "checked": "PDF read, 29 Nov 2026",
+   "citation": "NOAA, Department of Defense, Federal Aviation Administration and United States Navy (1998). Automated Surface Observing System (ASOS) User's Guide. National Weather Service, March 1998. https://www.weather.gov/media/asos/aum-toc.pdf",
+   "used": [
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 163,
+     "text": "Its height.** Federal standards site wind sensors at 10 m. ASOS sensors are typically at 33 or 27 ft, by site (ref:noaa1998asos, section 3.2). Stockton's own height is not published, so it is taken as"
     }
    ]
   },
@@ -3081,6 +3196,34 @@
      "file": "regions/sf-bay-delta/fishing.toml",
      "line": 68,
      "text": "river flow\" (Schaffter 1997, ref:schaffter1997), and spawning followed"
+    }
+   ]
+  },
+  {
+   "key": "schism_vegetation",
+   "authors": "SCHISM developers",
+   "year": 2025,
+   "title": "SCHISM v5.11 manual: physical formulation, vegetation",
+   "kind": "software",
+   "url": "https://schism-dev.github.io/schism/v5.11/schism/physical-formulation.html",
+   "note": "v5.11.0 released 7 Feb 2025. The vegetation drag in the momentum equation, -alpha |u| u L(x,y,z), with alpha = D_v N_v C_Dv / 2 (1/m) from stem diameter, stems per m2 and a bulk drag coefficient; L = 1 in a 2D cell.",
+   "checked": "Page read, 29 Nov 2026",
+   "citation": "SCHISM developers (2025). SCHISM v5.11 manual: physical formulation, vegetation. https://schism-dev.github.io/schism/v5.11/schism/physical-formulation.html",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/vegetation.toml",
+     "line": 12,
+     "text": "1/m, the flow losing alpha |u| u (ref:schism_vegetation), applied over the"
+    },
+    {
+     "file": "regions/sf-bay-delta/vegetation.toml",
+     "line": 23,
+     "text": "drag = { value = 0.06, unit = \"1/m\", source = [\"ref:dwr_bdschism_vegetation\", \"ref:schism_vegetation\"] }  # 0.02 m x 30 per m2 x 0.20 / 2"
+    },
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 174,
+     "text": "The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):"
     }
    ]
   },
@@ -4114,6 +4257,11 @@
      "file": "crates/fdmr-math/src/shallow2d.rs",
      "line": 19,
      "text": "drag coefficient of Wu (1982, ref:wu1982wind)."
+    },
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 156,
+     "text": "The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio"
     }
    ]
   }

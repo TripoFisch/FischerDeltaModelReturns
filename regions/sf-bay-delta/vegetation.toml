@@ -1,0 +1,23 @@
+# The vegetation types of the region's flooded areas (docs/contract.md,
+# "Vegetation and uptake"), each described once. A flooded area's cover of
+# each type is mapped per cell (vegetation/NAME.json, tools/validation/solver/vegetation.py).
+
+# Submerged aquatic vegetation (SAV): the one SAV class of UC Davis CSTARS's
+# Delta maps (ref:khanna2025delta), which do not tell species apart. In
+# Franks Tract the beds are mixed: in 2017 rake surveys found Egeria densa at
+# 70% of points and the native Potamogeton richardsonii at 80% (ref:caudill2019,
+# Table 2), so the drag is the bed's, not a species'.
+#
+# The drag per unit depth is SCHISM's vegetation term, alpha = D N Cd / 2 in
+# 1/m, the flow losing alpha |u| u (ref:schism_vegetation), applied over the
+# whole depth as SCHISM does in a 2D cell. The values are DWR's for Franks
+# Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation): stem diameter D 0.02 m,
+# drag coefficient Cd 0.20, and stem density N 30 per m2, their densest bed
+# (a July 2021 vegetation index, mNDVI, of 0.7 or more). So full cover is
+# DWR's densest bed: 0.02 x 30 x 0.20 / 2 = 0.06 1/m. DWR call these
+# "effective" values, set with their model, not measured stems. Their 3D
+# model applies the drag only within a canopy 0.25 to 1 m tall, so over the
+# whole depth this is an upper bound.
+[[vegetation]]
+type = "sav"
+drag = { value = 0.06, unit = "1/m", source = ["ref:dwr_bdschism_vegetation", "ref:schism_vegetation"] }  # 0.02 m x 30 per m2 x 0.20 / 2

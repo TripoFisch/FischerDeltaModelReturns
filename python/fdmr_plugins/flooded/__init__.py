@@ -16,16 +16,22 @@ place's data:
   lies, which is listed as an assumption;
 - the breaches: at the nodes the basin joins, along its edge nearest each
   node, as wide as its opening's area (DWR's coefficient, m²) over its depth;
-- the vegetation: a type and a cover per cell (none until sourced). Uptake by
-  each type of each substance goes with the type, for the laws to come.
+- the vegetation: a type and a cover per cell, from a mapped cover (the
+  share of a map's pixels in each cell that are the type's class); each type
+  has its drag per unit depth at full cover, from its source. Uptake by each
+  type of each substance goes with the type, for the laws to come;
+- the wind: a measured series, east and north at 10 m, made hourly from a
+  station's readings and given to the block step by step.
 """
 
 from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
+
+import numpy as np
 
 KX, KY = 87_700.0, 111_000.0  # m per degree of longitude and latitude at 38 N
 WEST, EAST, SOUTH, NORTH = 0, 1, 2, 3
@@ -44,9 +50,15 @@ class Block:
     lon0: float
     lat0: float
     assumptions: list
+    kind: list = field(default_factory=list)  # per cell: an index into `vegetation`, -1 for none; empty for none at all
+    cover: list = field(default_factory=list)  # per cell, 0 to 1
+    vegetation: list = field(default_factory=list)  # (name, drag per unit depth at full cover, 1/m)
 
     def spec(self, wind: tuple = (-1, -1)) -> tuple:
-        return (self.nx, self.ny, self.dx, self.bed, self.manning, self.breaches, wind)
+        """The block as the binding takes it; `wind` names the block's
+        parameters giving the wind east and north (-1 for none)."""
+        return (self.nx, self.ny, self.dx, self.bed, self.manning, self.breaches, wind,
+                (self.kind, self.cover, self.vegetation))
 
     def where(self, c: int) -> tuple:
         """A cell's centre, (lon, lat)."""
@@ -224,3 +236,42 @@ def breaches(nx: int, ny: int, dx: float, lon0: float, lat0: float, wet: list, o
         used.update(faces)
         out.append((node, faces))
     return out
+
+
+def cover_from_bins(nx: int, ny: int, dx: float, lon0: float, lat0: float, wet: list, bins: list) -> tuple:
+    """Each cell's cover from a mapped cover binned as (lon, lat, cover,
+    pixels): the pixel-weighted mean of the bins whose centres lie in the
+    cell, 0 on land. Returns the covers and how many wet cells no bin reached
+    (they take none)."""
+    total, weight = [0.0] * (nx * ny), [0] * (nx * ny)
+    for lon, lat, c, n in bins:
+        i, j = int((lon - lon0) * KX / dx), int((lat - lat0) * KY / dx)
+        if 0 <= i < nx and 0 <= j < ny and wet[j * nx + i]:
+            total[j * nx + i] += c * n
+            weight[j * nx + i] += n
+    cover = [total[c] / weight[c] if weight[c] else 0.0 for c in range(nx * ny)]
+    unmapped = sum(1 for c, w in enumerate(wet) if w and not weight[c])
+    return cover, unmapped
+
+
+def wind_series(times, speed, direction, t0: int, dt: float, steps: int) -> tuple:
+    """The wind east and north (m/s) for each of `steps` steps of `dt` s from
+    `t0`, from a station's readings: speed (m/s) and the direction it blows
+    from (degrees clockwise from true north, as stations report), paired by
+    time. The readings are averaged as vectors over each hour, and each
+    step takes the hourly means at its middle, linearly between hours (an
+    hour without readings is bridged so). Returns (east, north, hours with
+    readings, hours in the run)."""
+    t = np.asarray(times, dtype=float)
+    a = np.radians(np.asarray(direction, dtype=float))
+    w = np.asarray(speed, dtype=float)
+    east, north = -w * np.sin(a), -w * np.cos(a)  # blowing from the north is a wind toward the south
+    hour = np.floor(t / 3600.0)
+    hours, at = np.unique(hour, return_inverse=True)
+    n = np.bincount(at)
+    he, hn = np.bincount(at, east) / n, np.bincount(at, north) / n
+    mid = (hours + 0.5) * 3600.0
+    ts = t0 + (np.arange(steps) + 0.5) * dt
+    span = np.unique(np.floor(ts / 3600.0))
+    covered = int(np.isin(span, hours).sum())
+    return np.interp(ts, mid, he).tolist(), np.interp(ts, mid, hn).tolist(), covered, len(span)

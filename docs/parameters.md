@@ -289,6 +289,13 @@ Every number the model is set with: in each region's settings and among the mode
 | [960](../regions/sf-bay-delta/region.toml#L960) | `river_temperature.land`<br>`airport_m` | `2000.0` |  |
 | [961](../regions/sf-bay-delta/region.toml#L961) | `river_temperature.land`<br>`days` | `14` |  |
 
+### vegetation.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`vegetation[1]`** | | Submerged aquatic vegetation (SAV): the one SAV class of UC Davis CSTARS's Delta maps ([khanna2025delta](references.md#khanna2025delta)), which do not tell species apart. In Franks Tract the beds are mixed: in 2017 rake surveys found Egeria densa at 70% of points and the native Potamogeton richardsonii at 80% ([caudill2019](references.md#caudill2019), Table 2), so the drag is the bed's, not a species'.  The drag per unit depth is SCHISM's vegetation term, alpha = D N Cd / 2 in 1/m, the flow losing alpha \|u\| u ([schism_vegetation](references.md#schism_vegetation)), applied over the whole depth as SCHISM does in a 2D cell. The values are DWR's for Franks Tract in Bay-Delta SCHISM ([dwr_bdschism_vegetation](references.md#dwr_bdschism_vegetation)): stem diameter D 0.02 m, drag coefficient Cd 0.20, and stem density N 30 per m2, their densest bed (a July 2021 vegetation index, mNDVI, of 0.7 or more). So full cover is DWR's densest bed: 0.02 x 30 x 0.20 / 2 = 0.06 1/m. DWR call these "effective" values, set with their model, not measured stems. Their 3D model applies the drag only within a canopy 0.25 to 1 m tall, so over the whole depth this is an upper bound. |
+| [23](../regions/sf-bay-delta/vegetation.toml#L23) | `vegetation[1]`<br>`drag.value` | `0.06` | 0.02 m x 30 per m2 x 0.20 / 2 |
+
 ## Region test-colorado
 
 ### region.toml
@@ -477,8 +484,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/smap.py:46](../python/fdmr_adapters/smap.py#L46) | `PER_RUN` | `48` | three-hour periods read per fetch at most (six days) |
 | [python/fdmr_adapters/smap.py:47](../python/fdmr_adapters/smap.py#L47) | `FILL` | `-9000.0` | SMAP marks no value with -9999 |
 | [python/fdmr_adapters/snodas.py:38](../python/fdmr_adapters/snodas.py#L38) | `NO_DATA` | `-9999` |  |
-| [python/fdmr_adapters/units.py:21](../python/fdmr_adapters/units.py#L21) | `FT` | `0.3048` | m in an international foot, exact (1959) |
-| [python/fdmr_adapters/units.py:25](../python/fdmr_adapters/units.py#L25) | `PST` | `8 * 3600` | s that Pacific Standard Time runs behind UTC |
+| [python/fdmr_adapters/units.py:22](../python/fdmr_adapters/units.py#L22) | `FT` | `0.3048` | m in an international foot, exact (1959) |
+| [python/fdmr_adapters/units.py:27](../python/fdmr_adapters/units.py#L27) | `PST` | `8 * 3600` | s that Pacific Standard Time runs behind UTC |
 | [crates/fdmr-compute/src/lib.rs:29](../crates/fdmr-compute/src/lib.rs#L29) | `MAX_DT` | `60.0` | Largest time step the engine takes, s. |
 | [crates/fdmr-compute/src/mesh/mod.rs:39](../crates/fdmr-compute/src/mesh/mod.rs#L39) | `MIN_DEPTH` | `0.1` | Water shallower than this, m, does not move parcels (dry or drying). |
 | [crates/fdmr-compute/src/network/pools.rs:98](../crates/fdmr-compute/src/network/pools.rs#L98) | `M_PER_DEG` | `111_195.0` | Metres per degree of latitude (mean Earth radius 6371 km). |

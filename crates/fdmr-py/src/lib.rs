@@ -16,7 +16,7 @@ use fdmr_math::saint_venant::{
     Basin, Channel, Element, Facing, Flooded, Forcing, Link, Network, Opening, Pool, Section,
     Settings,
 };
-use fdmr_math::shallow2d::{Breach, Grid, Side};
+use fdmr_math::shallow2d::{Breach, Grid, Side, Vegetation};
 use fdmr_math::{certainty, dispersion, geometry, routing, salinity, signal};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -234,8 +234,11 @@ type OpeningSpec = (usize, f64, f64, i64, Vec<(usize, usize, f64)>);
 type PoolSpec = ((Vec<f64>, Vec<f64>), Vec<OpeningSpec>, i64);
 /// A flooded area (`fdmr_math::shallow2d`): nx, ny, cell size (m), each cell's
 /// bed (m; NaN for land), each cell's Manning's n, its breaches (node, and
-/// faces: cell and side, 0 west, 1 east, 2 south, 3 north), and the
-/// parameters giving the wind east and north (-1 for none).
+/// faces: cell and side, 0 west, 1 east, 2 south, 3 north), the
+/// parameters giving the wind east and north (-1 for none), and its
+/// vegetation: each cell's type (an index into the types, -1 for none) and
+/// cover (0 to 1), and the types, each a name and its drag per unit depth at
+/// full cover (1/m). Empty lists for no vegetation.
 type FloodedSpec = (
     usize,
     usize,
@@ -244,6 +247,7 @@ type FloodedSpec = (
     Vec<f64>,
     Vec<(usize, Vec<(usize, u8)>)>,
     (i64, i64),
+    (Vec<i64>, Vec<f64>, Vec<(String, f64)>),
 );
 /// The start: node levels, each channel's point levels and flows, each element's unknowns.
 type Initial = (Vec<f64>, Vec<(Vec<f64>, Vec<f64>)>, Vec<Vec<f64>>);
@@ -323,13 +327,25 @@ fn saint_venant_run(
         elements.push(Box::new(Link { from, to, param: 0 }));
     }
     let first_flooded = elements.len();
-    for (nx, ny, dx, bed, manning, breaches, (wx, wy)) in flooded {
+    for (nx, ny, dx, bed, manning, breaches, (wx, wy), (kinds, cover, types)) in flooded {
         let cells = nx * ny;
         if bed.len() != cells || manning.len() != cells {
             return Err(err(
                 "a flooded area needs a bed and a Manning's n per cell".to_string()
             ));
         }
+        let (kind, cover) = if kinds.is_empty() {
+            (vec![None; cells], vec![0.0; cells])
+        } else {
+            let bad = |k: &i64| usize::try_from(*k).is_ok_and(|k| k >= types.len());
+            if kinds.len() != cells || cover.len() != cells || kinds.iter().any(bad) {
+                return Err(err(
+                    "a flooded area's vegetation needs a type and a cover per cell".to_string(),
+                ));
+            }
+            let kind = kinds.iter().map(|&k| usize::try_from(k).ok()).collect();
+            (kind, cover)
+        };
         let side = |s: u8| match s {
             0 => Side::West,
             1 => Side::East,
@@ -345,9 +361,12 @@ fn saint_venant_run(
                 .map(|b| b.is_finite().then_some(b))
                 .collect(),
             manning,
-            kind: vec![None; cells],
-            cover: vec![0.0; cells],
-            vegetation: Vec::new(),
+            kind,
+            cover,
+            vegetation: types
+                .into_iter()
+                .map(|(name, drag)| Vegetation { name, drag })
+                .collect(),
         };
         let breaches = breaches
             .into_iter()

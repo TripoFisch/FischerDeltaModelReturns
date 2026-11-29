@@ -390,14 +390,17 @@ def add_facing(net: Network, geometry: dict, pool_water: dict) -> list:
 
 
 def use_flooded(net: Network, run: Run, name: str, geometry: dict, pool_water: dict, dx: float = 100.0,
-                bathymetry: dict | None = None) -> list:
+                bathymetry: dict | None = None, wind: tuple | None = None, vegetation: tuple | None = None) -> list:
     """Put a 2D flooded-area block (fdmr_plugins.flooded) in place of DWR's
     reservoir `name`: its water from the mapped water, its beds from measured
     soundings where `bathymetry` (tools/validation/solver/bathymetry.py) is
     given, else from DWR's own area against level, a breach at each of the
     reservoir's openings, as wide as DWR's coefficient over the basin's mean
-    depth, Manning's n the mean of DWR's channels at its breaches. Returns
-    what was assumed."""
+    depth, Manning's n the mean of DWR's channels at its breaches. Optional:
+    `wind`, the wind east and north at 10 m (m/s), one value per step of the
+    run (fdmr_plugins.flooded.wind_series); `vegetation`, a mapped cover
+    (tools/validation/solver/vegetation.py) and its type, (cover, (name,
+    drag per unit depth at full cover, 1/m)). Returns what was assumed."""
     from fdmr_plugins import flooded
 
     p = net.pool_names.index(name)
@@ -452,6 +455,16 @@ def use_flooded(net: Network, run: Run, name: str, geometry: dict, pool_water: d
         f"{name}: breaches {', '.join(str(len(f)) for _, f in br)} cells wide ({dx:g} m cells), from DWR's coefficients over {depth_note}",
         f"{name}: Manning's n {n:.3f}, DWR's channels at its breaches",
     ])
+    if vegetation:
+        mapped, (kind, drag) = vegetation
+        cover, unmapped = flooded.cover_from_bins(nx, ny, dx, lon0, lat0, wet, mapped["bins"])
+        block.kind = [0 if w else -1 for w in wet]
+        block.cover = cover
+        block.vegetation = [(kind, drag)]
+        wet_cover = [c for c, w in zip(cover, wet) if w]
+        block.assumptions.append(
+            f"{name}: {kind} cover from {mapped['source']} ({mapped['bin_m']:g} m bins), mean {sum(wet_cover) / len(wet_cover):.2f} "
+            f"over the water; {unmapped} wet cells unmapped, taken bare; drag {drag:g} 1/m at full cover")
     # Out of the pools: its element goes, the elements after it move up.
     net.pools.pop(p)
     net.pool_names.pop(p)
@@ -459,7 +472,13 @@ def use_flooded(net: Network, run: Run, name: str, geometry: dict, pool_water: d
     level = els.pop(p)[0]
     run.params = [(e - (e > p), k, s) for e, k, s in run.params if e != p]
     els.append([level])
-    net.flooded.append(block.spec())
+    if wind:
+        # The block's parameters 0 and 1 are the wind east and north, step by step.
+        e = len(net.pools) + len(net.links) + len(net.flooded)
+        run.params += [(e, 0, list(wind[0])), (e, 1, list(wind[1]))]
+        net.flooded.append(block.spec((0, 1)))
+    else:
+        net.flooded.append(block.spec())
     net.flooded_names.append(name)
     if run.truth_pool is not None:
         run.truth_pool = np.delete(run.truth_pool, p, axis=1)
