@@ -441,7 +441,7 @@ def shore_types(c: Coarse, edges: dict[str, list[list[int]]], lines: list[dict],
 
 
 def geometry(c: Coarse, reach: str, edges: dict[str, list[list[int]]], k: np.ndarray | None = None,
-             shores: dict | None = None) -> dict:
+             shores: dict | None = None, mouth: dict | None = None) -> dict:
     """The reach's geometry file (docs/format.md, 2D); `k`, each node's
     horizontal diffusivity (m2/s, `diffusivity`), where worked out; `shores`,
     the land edges' bank types (`shore_types`), where the region gives them."""
@@ -454,6 +454,7 @@ def geometry(c: Coarse, reach: str, edges: dict[str, list[list[int]]], k: np.nda
         "edges": edges,
         **({"diffusivity_m2s": [round(float(v), 3) for v in k]} if k is not None else {}),
         **({"shores": shores} if shores and shores["edges"] else {}),
+        **({"mouth": mouth} if mouth else {}),
     }
 
 

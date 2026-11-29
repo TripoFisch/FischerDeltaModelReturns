@@ -135,7 +135,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 973,
+     "line": 1045,
      "text": "ref:anderson1982; the well-mixed condition, Thomson 1987,"
     },
     {
@@ -2322,7 +2322,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/fvcom/mesh.py",
-     "line": 461,
+     "line": 462,
      "text": "ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)"
     },
     {
@@ -2611,12 +2611,12 @@
     },
     {
      "file": "python/fdmr_plugins/fvcom/mesh.py",
-     "line": 461,
+     "line": 462,
      "text": "ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)"
     },
     {
      "file": "python/fdmr_plugins/fvcom/mesh.py",
-     "line": 462,
+     "line": 463,
      "text": "DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)"
     },
     {
@@ -2664,7 +2664,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 975,
+     "line": 1047,
      "text": "Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came"
     },
     {
@@ -5627,7 +5627,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/spills.toml",
-     "line": 13,
+     "line": 20,
      "text": "source = \"ref:noaa2013luckenbach\""
     }
    ]
@@ -5859,7 +5859,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/fvcom/mesh.py",
-     "line": 460,
+     "line": 461,
      "text": "OKUBO = 0.0103  # Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, ref:okubo1971)"
     },
     {
@@ -6895,7 +6895,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 974,
+     "line": 1046,
      "text": "ref:thomson1987; backward-time dispersion models, Flesch, Wilson and"
     },
     {
@@ -7432,6 +7432,28 @@
      "file": "tools/validation/virtual_gauges/holdout.py",
      "line": 13,
      "text": "the storm water measured: the gauge's daily mean (ref:usgs_waterdata) above"
+    }
+   ]
+  },
+  {
+   "key": "usgs_gnis",
+   "authors": "U.S. Geological Survey and U.S. Board on Geographic Names",
+   "year": 2026,
+   "title": "Geographic Names Information System (GNIS): domestic names, California",
+   "kind": "data",
+   "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_CA_Text.zip",
+   "checked": "Read 29 Nov 2026",
+   "citation": "U.S. Geological Survey and U.S. Board on Geographic Names (2026). Geographic Names Information System (GNIS): domestic names, California. https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_CA_Text.zip",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/spills.toml",
+     "line": 11,
+     "text": "(ref:usgs_gnis, its positions; read 29 Nov 2026). A parcel that strands within"
+    },
+    {
+     "file": "regions/sf-bay-delta/spills.toml",
+     "line": 32,
+     "text": "source = \"ref:usgs_gnis (feature 253785)\""
     }
    ]
   },
@@ -8177,7 +8199,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 457,
+     "line": 476,
      "text": "Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012)."
     },
     {

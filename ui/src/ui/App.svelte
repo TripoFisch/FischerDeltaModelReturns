@@ -730,7 +730,11 @@
           {#if b.uptake > 0} · {text.mass_uptake}: {b.uptake.toFixed(1)} kg{/if}
           {#if b.buried > 0} · {text.mass_buried}: {b.buried.toFixed(1)} kg{/if}
           {#if b.recovered > 0} · {text.mass_recovered}: {b.recovered.toFixed(1)} kg{/if}
+          {#if b.mouth && b.entered > 0} · {text.mass_inside.replace("{mouth}", b.mouth)}: {b.inside.toFixed(1)} kg · {text.mass_entered.replace("{mouth}", b.mouth)}: {b.entered.toFixed(1)} kg{/if}
         </div>
+        {#if b.arrivals.length}
+          <div class="balance">{text.first_ashore}: {#each b.arrivals as a, i}{i ? " · " : ""}{a.beach} {fmt(a.t)} ({a.kg.toFixed(1)} kg){/each}</div>
+        {/if}
         {#if substance && releasedDef}
           {@const s = substance}
           {@const d = releasedDef}

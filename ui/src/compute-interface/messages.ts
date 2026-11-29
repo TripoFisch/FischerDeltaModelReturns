@@ -153,6 +153,12 @@ export interface MassBalance {
   buried: number;
   /** Skimmed off the surface. */
   recovered: number;
+  /** Inside a mesh's mouth (#114): its name, what is in the water there now, and what has come in. */
+  mouth: string | null;
+  inside: number;
+  entered: number;
+  /** Where the first oil reached each named beach (#114): when, and how much has stranded within reach of it. */
+  arrivals: { beach: string; t: number; kg: number }[];
 }
 
 /** The kind of place each network reach's channels and pools are, the burial of what settles in its pools,

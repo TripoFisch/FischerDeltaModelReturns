@@ -964,6 +964,33 @@ Every number the model is set with: in each region's settings and among the mode
 | [128](../regions/sf-bay-delta/seabed.toml#L128) | `sources[5]`<br>`resolution_m` | `10` |  |
 | [138](../regions/sf-bay-delta/seabed.toml#L138) | `sources[6]`<br>`resolution_m` | `30` |  |
 
+### spills.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [14](../regions/sf-bay-delta/spills.toml#L14) | `near_m` | `1000.0` | Named beaches, for when a spill's oil first comes ashore near each (#114): the US Board on Geographic Names' beaches on the shores of the Bay mesh, from the Point Reyes peninsula to San Pedro Beach and inside the Golden Gate ([usgs_gnis](references.md#usgs_gnis), its positions; read 29 Nov 2026). A parcel that strands within `near_m` of one has reached it. Point Reyes Beach and the Tomales Bay beaches face water outside NOAA's mesh and are left out. |
+| [48](../regions/sf-bay-delta/spills.toml#L48) | `beach[1]`<br>`gnis` | `222587` |  |
+| [54](../regions/sf-bay-delta/spills.toml#L54) | `beach[2]`<br>`gnis` | `1723225` |  |
+| [60](../regions/sf-bay-delta/spills.toml#L60) | `beach[3]`<br>`gnis` | `253370` |  |
+| [66](../regions/sf-bay-delta/spills.toml#L66) | `beach[4]`<br>`gnis` | `237770` |  |
+| [72](../regions/sf-bay-delta/spills.toml#L72) | `beach[5]`<br>`gnis` | `1723232` |  |
+| [78](../regions/sf-bay-delta/spills.toml#L78) | `beach[6]`<br>`gnis` | `1723235` |  |
+| [84](../regions/sf-bay-delta/spills.toml#L84) | `beach[7]`<br>`gnis` | `1723236` |  |
+| [90](../regions/sf-bay-delta/spills.toml#L90) | `beach[8]`<br>`gnis` | `229285` |  |
+| [96](../regions/sf-bay-delta/spills.toml#L96) | `beach[9]`<br>`gnis` | `1723238` |  |
+| [102](../regions/sf-bay-delta/spills.toml#L102) | `beach[10]`<br>`gnis` | `252413` |  |
+| [108](../regions/sf-bay-delta/spills.toml#L108) | `beach[11]`<br>`gnis` | `254584` |  |
+| [114](../regions/sf-bay-delta/spills.toml#L114) | `beach[12]`<br>`gnis` | `252417` |  |
+| [120](../regions/sf-bay-delta/spills.toml#L120) | `beach[13]`<br>`gnis` | `1657306` |  |
+| [126](../regions/sf-bay-delta/spills.toml#L126) | `beach[14]`<br>`gnis` | `229920` |  |
+| [132](../regions/sf-bay-delta/spills.toml#L132) | `beach[15]`<br>`gnis` | `1723285` |  |
+| [138](../regions/sf-bay-delta/spills.toml#L138) | `beach[16]`<br>`gnis` | `1723292` |  |
+| [144](../regions/sf-bay-delta/spills.toml#L144) | `beach[17]`<br>`gnis` | `1723288` |  |
+| [150](../regions/sf-bay-delta/spills.toml#L150) | `beach[18]`<br>`gnis` | `1723290` |  |
+| [156](../regions/sf-bay-delta/spills.toml#L156) | `beach[19]`<br>`gnis` | `252353` |  |
+| [162](../regions/sf-bay-delta/spills.toml#L162) | `beach[20]`<br>`gnis` | `1701541` |  |
+| [168](../regions/sf-bay-delta/spills.toml#L168) | `beach[21]`<br>`gnis` | `1701596` |  |
+
 ### vegetation.toml
 
 | Where | Setting | Value | Note and source |
@@ -1157,9 +1184,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/extend.py:70](../python/fdmr_plugins/fvcom/extend.py#L70) | `S_SCALE` | `100.0` | pseudo-stress in hundreds of m2/s2 (a 10 m/s wind), likewise |
 | [python/fdmr_plugins/fvcom/mesh.py:218](../python/fdmr_plugins/fvcom/mesh.py#L218) | `HOLE_NODES` | `5` | nodes kept round each island's shore (FDMR's choice: the fewest that close a ring of triangles round it) |
 | [python/fdmr_plugins/fvcom/mesh.py:219](../python/fdmr_plugins/fvcom/mesh.py#L219) | `REPAIR_ROUNDS` | `4` | times the mesh is made again with missed narrow water given NOAA's own nodes |
-| [python/fdmr_plugins/fvcom/mesh.py:460](../python/fdmr_plugins/fvcom/mesh.py#L460) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
-| [python/fdmr_plugins/fvcom/mesh.py:461](../python/fdmr_plugins/fvcom/mesh.py#L461) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
-| [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/fvcom/mesh.py:461](../python/fdmr_plugins/fvcom/mesh.py#L461) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
+| [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/fvcom/mesh.py:463](../python/fdmr_plugins/fvcom/mesh.py#L463) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/river_routing/calibration.py:30](../python/fdmr_plugins/river_routing/calibration.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/river_routing/calibration.py:31](../python/fdmr_plugins/river_routing/calibration.py#L31) | `SCALE_LIMITS` | `(0.3, 3.0)` | a correction outside this says the data is wrong, not the river |
 | [python/fdmr_plugins/river_routing/calibration.py:32](../python/fdmr_plugins/river_routing/calibration.py#L32) | `MAX_SPREAD` | `0.4` | the middle half of the events must lie within this fraction of their median |
@@ -1259,4 +1286,4 @@ Every number the model is set with: in each region's settings and among the mode
 | [ui/src/compute/worker.ts:67](../ui/src/compute/worker.ts#L67) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
 | [ui/src/compute/worker.ts:83](../ui/src/compute/worker.ts#L83) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
 | [ui/src/compute/worker.ts:86](../ui/src/compute/worker.ts#L86) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
-| [ui/src/compute/worker.ts:225](../ui/src/compute/worker.ts#L225) | `DAY` | `86_400` |  |
+| [ui/src/compute/worker.ts:230](../ui/src/compute/worker.ts#L230) | `DAY` | `86_400` |  |

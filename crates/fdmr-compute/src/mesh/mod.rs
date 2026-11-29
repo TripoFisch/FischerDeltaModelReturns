@@ -151,6 +151,10 @@ struct Parcel {
     ashore: Option<u8>,
     /// The share of the wind it moves with, drawn from its substance's range.
     windage: f32,
+    /// It has been inside the mouth (`set_inside`), at least once.
+    entered: bool,
+    /// Where and when it first stranded (x, y, t), if it has.
+    first_ashore: Option<(f64, f64, f64)>,
 }
 
 /// [released, in the water, out to sea, handed on, broken down], kg.
@@ -167,6 +171,11 @@ pub struct MeshBalance {
     pub afloat: f64,
     /// Stranded on the mesh's shores, by bank type (#114).
     pub ashore: [f64; fdmr_math::fate::BANK_TYPES],
+    /// In the water inside the mouth now (`set_inside`; #114: in the Bay).
+    pub inside: f64,
+    /// That has come inside the mouth since it was released, each parcel's
+    /// mass counted once, when it first did.
+    pub entered: f64,
     /// Skimmed off the surface (`set_skim`).
     pub recovered: f64,
 }
@@ -214,6 +223,8 @@ pub struct MeshTracer {
     stokes: Stokes,
     /// The bank type of each land edge that has one, by its sorted node pair (`set_shores`).
     shores: std::collections::HashMap<(usize, usize), u8>,
+    /// Each triangle inside the mouth (`set_inside`); empty for none.
+    inside: Vec<bool>,
     diffusivity: f64,
     /// K at each node, m²/s, where it varies over the mesh (`set_node_diffusivity`).
     node_k: Option<Vec<f64>>,
@@ -289,6 +300,7 @@ impl MeshTracer {
             wind: Series::default(),
             stokes: Stokes::default(),
             shores: std::collections::HashMap::new(),
+            inside: Vec::new(),
             diffusivity,
             node_k: None,
             time: start_time,
@@ -339,6 +351,13 @@ impl MeshTracer {
             .iter()
             .filter(held)
             .filter(|p| p.weathering.floats && p.ashore.is_none())
+            .map(|p| p.mass)
+            .sum();
+        b.inside = self
+            .parcels
+            .iter()
+            .filter(held)
+            .filter(|p| p.ashore.is_none() && self.in_mouth(p.place))
             .map(|p| p.mass)
             .sum();
         b.ashore = [0.0; fdmr_math::fate::BANK_TYPES];
@@ -471,6 +490,8 @@ impl MeshTracer {
                 left: f64::NAN,
                 ashore: None,
                 windage,
+                entered: false,
+                first_ashore: None,
             });
         }
         true
@@ -501,6 +522,8 @@ impl MeshTracer {
             left: f64::NAN,
             ashore: None,
             windage: f32::midpoint(weathering.windage[0], weathering.windage[1]),
+            entered: false,
+            first_ashore: None,
         });
         true
     }
@@ -641,6 +664,27 @@ impl MeshTracer {
             .iter()
             .map(|&(a, b, ty)| ((a.min(b), a.max(b)), ty))
             .collect();
+    }
+
+    /// Which triangles lie inside the mouth (#114: the estuary's side of a line
+    /// across it), one flag per triangle: the balance then counts what is
+    /// inside now and what has come in.
+    pub fn set_inside(&mut self, flags: Vec<bool>) {
+        self.inside = flags;
+    }
+
+    /// Each parcel that has stranded, where and when it first did, with its
+    /// mass now: (x, y, t, kg).
+    #[must_use]
+    pub fn strandings(&self) -> Vec<(f64, f64, f64, f64)> {
+        self.parcels
+            .iter()
+            .filter_map(|p| p.first_ashore.map(|(x, y, t)| (x, y, t, p.mass)))
+            .collect()
+    }
+
+    fn in_mouth(&self, place: MeshPlace) -> bool {
+        matches!(place, MeshPlace::In(t, _, _) if self.inside.get(t).copied().unwrap_or(false))
     }
 
     /// The wind and the waves' drift at the nodes at `t`; zero where either is not known.
@@ -847,6 +891,45 @@ impl MeshTracer {
         (stick > 0.0 && self.rng.uniform() < stick).then_some((ty, MeshPlace::In(h.t, h.x, h.y)))
     }
 
+    /// A parcel after its step, ending at `end` in `place` with `mass`,
+    /// stranded (`ashore`) or not: booked out if it left, counted in if it
+    /// came inside the mouth for the first time, and where it first stranded kept.
+    fn settle(
+        &mut self,
+        p: &Parcel,
+        place: MeshPlace,
+        mass: f64,
+        ashore: Option<u8>,
+        end: f64,
+    ) -> Parcel {
+        let first_ashore = p.first_ashore.or(match (ashore, place) {
+            (Some(_), MeshPlace::In(_, x, y)) => Some((x, y, end)),
+            _ => None,
+        });
+        let entered = p.entered || {
+            let now_in = self.in_mouth(place);
+            if now_in {
+                self.balance.entered += mass;
+            }
+            now_in
+        };
+        self.book_exit(place, mass, p.weathering);
+        let left = if matches!(place, MeshPlace::Gone(_)) && p.left.is_nan() {
+            end
+        } else {
+            p.left
+        };
+        Parcel {
+            place,
+            mass,
+            left,
+            ashore,
+            entered,
+            first_ashore,
+            ..*p
+        }
+    }
+
     /// A parcel that left the mesh this step, booked out to sea or handed on.
     fn book_exit(&mut self, place: MeshPlace, mass: f64, w: Weathering) {
         match place {
@@ -936,21 +1019,10 @@ impl MeshTracer {
                     place = at;
                 }
                 let ashore = ashore.map(|(ty, _)| ty);
-                self.book_exit(place, mass, p.weathering);
-                let left = if matches!(place, MeshPlace::Gone(_)) && p.left.is_nan() {
-                    self.time + dt
-                } else {
-                    p.left
-                };
-                self.parcels[i] = Parcel {
-                    place,
-                    mass,
-                    weathering,
-                    counted,
-                    left,
-                    ashore,
-                    ..p
-                };
+                let end = self.time + dt;
+                self.parcels[i] = self.settle(&p, place, mass, ashore, end);
+                self.parcels[i].weathering = weathering;
+                self.parcels[i].counted = counted;
             }
             if self.net.is_on() || self.particle_view != View::Mean {
                 if let Some(pnow) = self.particle_conditions(self.time + dt / 2.0) {
@@ -1827,6 +1899,65 @@ mod tests {
         assert!(
             b.ashore[3] > 0.5 && b.in_water > 0.0 && (b.ashore[3] + b.in_water - 1.0).abs() < 1e-9,
             "{b:?}"
+        );
+    }
+
+    #[test]
+    fn what_comes_inside_the_mouth_is_counted_and_where_it_strands_first_is_kept() {
+        use fdmr_math::fate::Shore;
+        // 0.1 m/s east; the triangles east of x = 500 are inside.
+        let mut t = tracer(0.1, 0.0, 0.0);
+        let inside: Vec<bool> = (0..t.topo.tri.len())
+            .map(|i| t.centroid(i).0 > 500.0)
+            .collect();
+        t.set_inside(inside);
+        let r = MeshRelease {
+            x: 300.0,
+            y: 100.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 2.0,
+            weathering: Weathering::default(),
+            parcels: 4,
+        };
+        assert!(t.add_release(r));
+        t.step_to(1000.0);
+        assert!(t.balance().inside.abs() < 1e-12 && t.balance().entered.abs() < 1e-12);
+        t.step_to(4000.0); // at x = 700: inside
+        let b = t.balance();
+        assert!(
+            (b.inside - 2.0).abs() < 1e-9 && (b.entered - 2.0).abs() < 1e-9,
+            "{b:?}"
+        );
+        t.step_to(7500.0); // out to sea at x = 1000: no longer inside, but it came in
+        let b = t.balance();
+        assert!(
+            b.inside.abs() < 1e-12
+                && (b.entered - 2.0).abs() < 1e-9
+                && (b.to_sea - 2.0).abs() < 1e-9,
+            "{b:?}"
+        );
+        // Stranding against the wall at y = 0: where and when it first did.
+        let mut t = tracer(0.0, 0.0, 0.0);
+        let n = t.node_count();
+        t.load_wind(&wind_day(n, 0.0, -10.0, 3)).unwrap();
+        t.set_shores(&(0..10).map(|i| (i, i + 1, 3)).collect::<Vec<_>>());
+        assert!(t.add_release(MeshRelease {
+            weathering: oil(
+                0.03,
+                Shore {
+                    stick: 1.0,
+                    refloat: 0.0
+                }
+            ),
+            parcels: 1,
+            ..r
+        }));
+        t.step_to(2000.0);
+        let s = t.strandings();
+        assert!(
+            s.len() == 1 && s[0].1.abs() < 1.0 && s[0].2 > 300.0 && s[0].2 < 400.0,
+            "{s:?}"
         );
     }
 

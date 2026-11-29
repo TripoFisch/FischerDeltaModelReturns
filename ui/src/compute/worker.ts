@@ -206,7 +206,12 @@ interface Mesh {
   wavesFile: string | null;
   waves: Waves | null;
   shores: { edges: Uint32Array; types: Uint8Array } | null;
+  /** The mouth (#114): its name and its triangles inside it. */
+  mouth: { name: string; inside: Uint8Array } | null;
 }
+/** Named beaches, at their nearest node's place in each mesh's coordinates (#114). */
+let beaches: { name: string; x: number; y: number }[] = [];
+let beachNear = 1000;
 const meshes: Mesh[] = [];
 /** The currents the flow particles move in (1 the depth mean, 2 the surface, 3 near the bed, #111). */
 let particleView = 1;
@@ -602,7 +607,23 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
     wavesFile: index?.reaches.find((r) => r.id === id)?.waves ?? null,
     waves: null,
     shores: g.shores && library ? shoreTypes(g.shores) : null,
+    mouth: g.mouth ? { name: g.mouth.name, inside: Uint8Array.from(g.mouth.inside, (c) => (c === "1" ? 1 : 0)) } : null,
   });
+  // The region's named beaches, for first arrivals (spills.json, #114): placed at their nearest node.
+  if (index?.spills && !beaches.length) {
+    const sp = await fetch(`${cycle}/${index.spills}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (sp?.beaches?.length) {
+      beachNear = sp.near_m ?? beachNear;
+      beaches = sp.beaches.map((b: { name: string; lon: number; lat: number }) => {
+        let k = 0, best = Infinity;
+        for (let i = 0; i < g.lon.length; i++) {
+          const d = (g.lon[i] - b.lon) ** 2 * Math.cos((b.lat * Math.PI) / 180) ** 2 + (g.lat[i] - b.lat) ** 2;
+          if (d < best) { best = d; k = i; }
+        }
+        return { name: b.name, x: g.x[k], y: g.y[k] };
+      });
+    }
+  }
   if (QUALITY_LAYERS.has(layer)) await loadQuality();
   if (depth !== null) await loadLayers();
   if (particleView !== 1) await loadViews();
@@ -871,6 +892,7 @@ function build(t: number): void {
     for (const b of m.wind ?? []) me.load_wind(b);
     setWaves(m, me);
     if (m.shores) me.set_shores(m.shores.edges, m.shores.types);
+    if (m.mouth) me.set_inside(m.mouth.inside);
     if (netFlow) me.set_net_flow(true);
     m.engine = me;
   }
@@ -1096,9 +1118,35 @@ function massBalance(r: Region): MassBalance {
     buried: b.buried,
     recovered: b.recovered,
     ashore: Array.from(r.ashore()),
+    mouth: meshes.find((m) => m.mouth)?.mouth?.name ?? null,
+    inside: b.inside,
+    entered: b.entered,
+    arrivals: arrivals(r),
   };
   b.free();
   return out;
+}
+
+/** Where the first oil reached each named beach (#114): from each parcel's first stranding, the
+ * earliest within reach of the beach, and the mass that stranded within reach of it. */
+function arrivals(r: Region): { beach: string; t: number; kg: number }[] {
+  if (!beaches.length) return [];
+  const s = r.strandings();
+  const out = new Map<string, { t: number; kg: number }>();
+  let i = 0;
+  while (i < s.length) {
+    const n = s[i++];
+    for (let k = 0; k < n; k++, i += 4) {
+      const [x, y, t, kg] = [s[i], s[i + 1], s[i + 2], s[i + 3]];
+      for (const b of beaches) {
+        if (Math.hypot(b.x - x, b.y - y) <= beachNear) {
+          const o = out.get(b.name) ?? { t: Infinity, kg: 0 };
+          out.set(b.name, { t: Math.min(o.t, t), kg: o.kg + kg });
+        }
+      }
+    }
+  }
+  return [...out.entries()].map(([beach, v]) => ({ beach, ...v })).sort((a, b) => a.t - b.t);
 }
 
 function frame(seq?: number): void {

@@ -39,3 +39,22 @@ def test_a_land_edge_takes_the_class_of_the_shoreline_nearest_it():
     lines = [{"esi": "3A", "line": [[-122.0, 37.9999], [-121.99, 37.9999]]}, {"esi": "1B", "line": [[-122.0, 38.0101], [-121.99, 38.0101]]}]
     s = mesh.shore_types(c, {"open": [[1, 2]]}, lines, {"3A": "sand-beach", "4": "sand-beach"}, 300.0)
     assert s["edges"] == [[0, 1]] and s["types"] == ["sand-beach"]
+
+
+def test_the_mouth_splits_the_mesh_for_whats_inside(tmp_path):
+    # A strip 2 km long east to west, the mouth a line across it at x = 1 km, the estuary west of it.
+    nx, ny, d = 21, 3, 100.0
+    xs, ys = np.meshgrid(np.arange(nx) * d, np.arange(ny) * d)
+    x, y = xs.ravel(), ys.ravel()
+    tri = []
+    for j in range(ny - 1):
+        for i in range(nx - 1):
+            a, b, c, e = j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i
+            tri += [[a, b, c], [a, c, e]]
+    tri = np.array(tri)
+    lon, lat = -122.0 + x / 88_000.0, 38.0 + y / 111_000.0
+    (tmp_path / "exchange.toml").write_text(f'[mouth]\nname = "the mouth"\nline = [[{lon[10]}, 37.99], [{lon[10]}, 38.01]]\n'
+                                            f'inside = [{lon[3]}, {lat[nx]}]\n')
+    name, side = waves.mouth_sides(tmp_path, lon, lat, x, y, tri)
+    cx = x[tri].mean(axis=1)
+    assert name == "the mouth" and side[cx < 950].all() and not side[cx > 1050].any()
