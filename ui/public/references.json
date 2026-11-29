@@ -264,7 +264,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 38,
+     "line": 39,
      "text": "status = \"catch and release only; season closed 1 July to 30 September (California Fish and Game Commission rules for a CESA candidate species, ref:cdfw_sturgeon_regs)\""
     }
    ]
@@ -801,7 +801,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 77,
+     "line": 79,
      "text": "status = \"federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show"
     }
    ]
@@ -889,7 +889,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 81,
+     "line": 83,
      "text": "June-September, present all months (Chapman et al. 2019, ref:chapman2019)."
     }
    ]
@@ -1437,7 +1437,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/series.rs",
-     "line": 82,
+     "line": 88,
      "text": "A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by"
     },
     {
@@ -1530,7 +1530,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 41,
+     "line": 42,
      "text": "2007-2023 mean (Hause et al. 2024, ref:hause2024, figure 12, read from the"
     }
    ]
@@ -1554,7 +1554,7 @@
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 61,
+     "line": 62,
      "text": "migration_months = [11, 12, 1, 2, 3, 4, 5]   # fresh water scores higher: the spawning run (Heublein et al. 2017, ref:heublein2017, pp. 12, 26)"
     }
    ]
@@ -1742,7 +1742,7 @@
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 80,
+     "line": 82,
      "text": "ref:kelly2007); in the lower estuary more often February-March and"
     }
    ]
@@ -1961,7 +1961,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 52,
+     "line": 53,
      "text": "(McEnroe and Cech 1985, ref:mcenroe1985). Moderate to weak evidence: the"
     }
    ]
@@ -2313,7 +2313,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 77,
+     "line": 79,
      "text": "status = \"federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show"
     }
    ]
@@ -2863,8 +2863,8 @@
     },
     {
      "file": "python/fdmr_runner/water_extent.py",
-     "line": 33,
-     "text": "PIXEL_KM2 = 0.03 * 0.03  # km2: one 30 m pixel of OPERA DSWx-S1 (ref:opera_dswx_s1)"
+     "line": 95,
+     "text": "px_km2 = dx * dx / 1e6  # one pixel, km2, at the tiles' own size (30 m for OPERA DSWx-S1, ref:opera_dswx_s1)"
     }
    ]
   },
@@ -2919,7 +2919,7 @@
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 51,
+     "line": 52,
      "text": "et al. 2020, ref:patton2020, results p. 5) and adults tolerating 35 ppt"
     }
    ]
@@ -3060,7 +3060,7 @@
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 67,
+     "line": 68,
      "text": "river flow\" (Schaffter 1997, ref:schaffter1997), and spawning followed"
     }
    ]
@@ -3136,7 +3136,7 @@
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 48,
+     "line": 49,
      "text": "Sellheim et al. 2022 (ref:sellheim2022; fresh < 0.5, low 0.5-2, medium 2-10,"
     }
    ]

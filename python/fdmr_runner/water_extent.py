@@ -30,7 +30,6 @@ from fdmr_adapters.opera import NOT_SEEN
 from fdmr_geo import lonlat_from_utm, utm
 from fdmr_store.tiles import TileCache
 
-PIXEL_KM2 = 0.03 * 0.03  # km2: one 30 m pixel of OPERA DSWx-S1 (ref:opera_dswx_s1)
 MIN_SEEN = 0.2  # a pass counts only if it saw at least this share of the area (FDMR's choice)
 MAX_PATCHES = 10  # the largest this many patches of new water are listed per pass (FDMR's choice)
 PASS_S = 3600  # tiles within this of each other, s, are one radar pass (FDMR's choice: a pass takes minutes)
@@ -93,6 +92,7 @@ def area_record(tiles: list[dict], area: dict, cfg: dict, baseline: list[dict] |
     if not tiles:
         return None
     zone, dx = tiles[0]["zone"], tiles[0]["dx"]
+    px_km2 = dx * dx / 1e6  # one pixel, km2, at the tiles' own size (30 m for OPERA DSWx-S1, ref:opera_dswx_s1)
     box = tuple(area["box"])
     x0, y0, rows, cols = _grid(box, zone, dx)
     inside = _inside(box, zone, x0, y0, rows, cols, dx)
@@ -113,19 +113,19 @@ def area_record(tiles: list[dict], area: dict, cfg: dict, baseline: list[dict] |
             continue
         freq = np.where(seen_n > 0, water_n / np.maximum(seen_n, 1), 1.0)
         new = water & (seen_n >= cfg["min_prior"]) & (freq < cfg["new_below"])
-        rec = {"t": int(t), "seen_km2": round(float(seen.sum()) * PIXEL_KM2, 1), "water_km2": round(float(water.sum()) * PIXEL_KM2, 1),
-               "new_water_km2": round(float(new.sum()) * PIXEL_KM2, 2), "baseline_passes": int(seen_n[inside].max())}
+        rec = {"t": int(t), "seen_km2": round(float(seen.sum()) * px_km2, 1), "water_km2": round(float(water.sum()) * px_km2, 1),
+               "new_water_km2": round(float(new.sum()) * px_km2, 2), "baseline_passes": int(seen_n[inside].max())}
         def patches_of(mask):
             out = []
             if mask.any():
                 lab, _ = label(mask, structure=np.ones((3, 3), bool))
                 sizes = np.bincount(lab.ravel())
-                for k in np.nonzero(sizes * PIXEL_KM2 >= cfg["min_patch_km2"])[0]:
+                for k in np.nonzero(sizes * px_km2 >= cfg["min_patch_km2"])[0]:
                     if k == 0:
                         continue
                     rr, cc = np.nonzero(lab == k)
                     lo, la = lonlat_from_utm(x0 + (cc.mean() + 0.5) * dx, y0 - (rr.mean() + 0.5) * dx, zone)
-                    out.append({"km2": round(float(sizes[k]) * PIXEL_KM2, 2), "lon": round(float(lo), 4), "lat": round(float(la), 4)})
+                    out.append({"km2": round(float(sizes[k]) * px_km2, 2), "lon": round(float(lo), 4), "lat": round(float(la), 4)})
             return sorted(out, key=lambda p: -p["km2"])[:MAX_PATCHES]
 
         patches = patches_of(new)
@@ -133,7 +133,7 @@ def area_record(tiles: list[dict], area: dict, cfg: dict, baseline: list[dict] |
             rec["new_patches"] = patches
         if prev is not None:
             sudden = new & (prev == 0)
-            rec["sudden_new_km2"] = round(float(sudden.sum()) * PIXEL_KM2, 2)
+            rec["sudden_new_km2"] = round(float(sudden.sum()) * px_km2, 2)
             sp = patches_of(sudden)
             if sp:
                 rec["sudden_patches"] = sp
@@ -146,12 +146,20 @@ def summary(cfg: dict, cache: Path, now: int) -> dict | None:
     we = cfg.get("water_extent")
     if not we or not cache.exists():
         return None
-    recent_from = now - we["days"] * 86_400
+    # The recent window, then the same season in earlier years (`windows`): a
+    # tile in none of them is in neither, whatever the cache still holds.
+    (recent_from, recent_to), *seasons = windows(we, now)
+
+    def role(t: int) -> str | None:
+        if recent_from <= t <= recent_to:
+            return "recent"
+        return "baseline" if any(a <= t <= b for a, b in seasons) else None
+
     # The summary changes only when a tile comes or goes, or one moves from
-    # the recent window into the baseline: kept beside the tiles until then (#35).
+    # one window to another: kept beside the tiles until then (#35).
     tc = TileCache(cache)
     ids = tc.ids()
-    key = hashlib.sha256(json.dumps([we, tc.fingerprint(), [tc.time(i) >= recent_from for i in ids]], sort_keys=True).encode()).hexdigest()
+    key = hashlib.sha256(json.dumps([we, tc.fingerprint(), [role(tc.time(i)) for i in ids]], sort_keys=True).encode()).hexdigest()
     kept = cache / "summary.json"
     if kept.exists():
         try:
@@ -164,7 +172,9 @@ def summary(cfg: dict, cache: Path, now: int) -> dict | None:
     for _, z in tc.items():
         tl = {"t": int(z["t"]), "water": z["water"], "row0": int(z["row0"]), "col0": int(z["col0"]),
               "x0": float(z["x0"]), "y0": float(z["y0"]), "dx": float(z["dx"]), "zone": int(z["zone"])}
-        (tiles if tl["t"] >= recent_from else baseline).append(tl)
+        r = role(tl["t"])
+        if r:
+            (tiles if r == "recent" else baseline).append(tl)
     areas = [r for r in (area_record(tiles, a, we, baseline) for a in we.get("areas", [])) if r]
     out = {"source": "NASA JPL OPERA DSWx-S1 (Sentinel-1 radar, 30 m), PO.DAAC", "new_below": we["new_below"],
            "min_prior": we["min_prior"], "min_patch_km2": we["min_patch_km2"],

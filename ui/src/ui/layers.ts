@@ -82,7 +82,7 @@ export const SCALES: Partial<Record<Layer, Scale>> = {
     ticks: [[1, "1"], [3, "3"], [10, "10"], [30, "30"], [100, "100"], [300, "300"]],
     unit: "mg/L",
   },
-  level: { at: (v) => v, stops: spread(-1, 1, PUOR), ticks: [[-1, "−1"], [0, "mean"], [1, "+1"]], unit: "m from the reach's mean" },
+  level: { at: (v) => v, stops: spread(-1, 1, PUOR), ticks: [[-1, "−1"], [0, "mean"], [1, "+1"]], unit: "m from its mean level" },
 };
 
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));

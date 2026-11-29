@@ -34,6 +34,7 @@
 # the daily forecast itself through the prediction ledger.
 
 [white_sturgeon]
+kind = "target"   # fished for: scored (fdmr_runner.fishing)
 name = "White sturgeon"
 status = "catch and release only; season closed 1 July to 30 September (California Fish and Game Commission rules for a CESA candidate species, ref:cdfw_sturgeon_regs)"
 reaches = ["delta", "bay"]   # where its daily score is given (salinity and temperature from the model)
@@ -73,6 +74,7 @@ migration_rivers = ["river", "san_joaquin"]
 migration_rise_m3s = 40.0
 
 [green_sturgeon]
+kind = "protected"   # to avoid: its places flagged (fdmr_runner.fishing)
 name = "Green sturgeon"
 status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Shown so it can be avoided."
 reaches = ["delta", "bay"]

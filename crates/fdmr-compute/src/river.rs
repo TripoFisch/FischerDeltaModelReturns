@@ -174,19 +174,32 @@ impl RiverTracer {
     /// order of `particle_snapshot`; `NaN` where there is none.
     #[must_use]
     pub fn particle_values(&self, name: &str) -> Vec<f32> {
-        let per = self.quality.at(self.time, name);
-        self.particles
+        self.particle_fields(&[name], false)
+    }
+
+    /// Each named water-quality field's value now where each flow particle
+    /// is, as `particle_values` gives it, interleaved (`names.len()` values
+    /// per particle, in the order of `names`). With `less_mean`, each value
+    /// less its element's own mean over the days held (specification 8.4).
+    #[must_use]
+    pub fn particle_fields(&self, names: &[&str], less_mean: bool) -> Vec<f32> {
+        let per: Vec<_> = names
             .iter()
-            .map(|p| {
-                per.as_ref()
-                    .and_then(|v| v.get(self.element(p.x)))
-                    .map_or(f32::NAN, |&x| {
-                        #[allow(clippy::cast_possible_truncation)]
-                        let y = x as f32;
-                        y
-                    })
-            })
-            .collect()
+            .map(|&name| self.quality.field_at(self.time, name, less_mean))
+            .collect();
+        let mut out = Vec::with_capacity(self.particles.len() * names.len());
+        for p in &self.particles {
+            let e = self.element(p.x);
+            for v in &per {
+                #[allow(clippy::cast_possible_truncation)]
+                out.push(
+                    v.as_ref()
+                        .and_then(|v| v.get(e))
+                        .map_or(f32::NAN, |&x| x as f32),
+                );
+            }
+        }
+        out
     }
 
     #[must_use]

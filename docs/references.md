@@ -137,7 +137,7 @@ Checked: CDFW's pages read, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:38`: status = "catch and release only; season closed 1 July to 30 September (California Fish and Game Commission rules for a CESA candidate species, ref:cdfw_sturgeon_regs)"
+- `regions/sf-bay-delta/fishing.toml:39`: status = "catch and release only; season closed 1 July to 30 September (California Fish and Game Commission rules for a CESA candidate species, ref:cdfw_sturgeon_regs)"
 
 ## dwr1974b200v2
 
@@ -339,7 +339,7 @@ Checked: Text of the section read, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:77`: status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show
+- `regions/sf-bay-delta/fishing.toml:79`: status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show
 
 ## ccwd2014
 
@@ -386,7 +386,7 @@ Checked: Crossref record of the DOI; abstract read, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:81`: June-September, present all months (Chapman et al. 2019, ref:chapman2019).
+- `regions/sf-bay-delta/fishing.toml:83`: June-September, present all months (Chapman et al. 2019, ref:chapman2019).
 
 ## chapra1997
 
@@ -625,7 +625,7 @@ Checked: Open Library ISBN record and library catalogue records, 26 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/series.rs:82`: A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by
+- `crates/fdmr-compute/src/series.rs:88`: A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
 - `crates/fdmr-py/src/lib.rs:109`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
@@ -660,7 +660,7 @@ Checked: CDFW's PDF read, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:41`: 2007-2023 mean (Hause et al. 2024, ref:hause2024, figure 12, read from the
+- `regions/sf-bay-delta/fishing.toml:42`: 2007-2023 mean (Hause et al. 2024, ref:hause2024, figure 12, read from the
 
 ## heublein2017
 
@@ -673,7 +673,7 @@ Checked: DataCite record of the DOI; full text read, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:173`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
-- `regions/sf-bay-delta/fishing.toml:61`: migration_months = [11, 12, 1, 2, 3, 4, 5]   # fresh water scores higher: the spawning run (Heublein et al. 2017, ref:heublein2017, pp. 12, 26)
+- `regions/sf-bay-delta/fishing.toml:62`: migration_months = [11, 12, 1, 2, 3, 4, 5]   # fresh water scores higher: the spawning run (Heublein et al. 2017, ref:heublein2017, pp. 12, 26)
 
 ## ecostress_lst
 
@@ -759,7 +759,7 @@ Checked: Crossref record of the DOI; abstract read, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:173`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
-- `regions/sf-bay-delta/fishing.toml:80`: ref:kelly2007); in the lower estuary more often February-March and
+- `regions/sf-bay-delta/fishing.toml:82`: ref:kelly2007); in the lower estuary more often February-March and
 
 ## kundu1976
 
@@ -874,7 +874,7 @@ Checked: Crossref record of the DOI; abstract read, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:52`: (McEnroe and Cech 1985, ref:mcenroe1985). Moderate to weak evidence: the
+- `regions/sf-bay-delta/fishing.toml:53`: (McEnroe and Cech 1985, ref:mcenroe1985). Moderate to weak evidence: the
 
 ## nhdplus
 
@@ -990,7 +990,7 @@ Checked: Federal Register citation confirmed, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:77`: status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show
+- `regions/sf-bay-delta/fishing.toml:79`: status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show
 
 ## snodas
 
@@ -1208,7 +1208,7 @@ Checked: DataCite record of the DOI and NASA CMR collection OPERA_L3_DSWX-S1_V1,
 Used in:
 
 - `python/fdmr_adapters/opera.py:15`: References: ref:opera_dswx_s1 (references.toml).
-- `python/fdmr_runner/water_extent.py:33`: PIXEL_KM2 = 0.03 * 0.03  # km2: one 30 m pixel of OPERA DSWx-S1 (ref:opera_dswx_s1)
+- `python/fdmr_runner/water_extent.py:95`: px_km2 = dx * dx / 1e6  # one pixel, km2, at the tiles' own size (30 m for OPERA DSWx-S1, ref:opera_dswx_s1)
 
 ## partheniades1965
 
@@ -1232,7 +1232,7 @@ Checked: Crossref record of the DOI; full text read, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:174`: "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
-- `regions/sf-bay-delta/fishing.toml:51`: et al. 2020, ref:patton2020, results p. 5) and adults tolerating 35 ppt
+- `regions/sf-bay-delta/fishing.toml:52`: et al. 2020, ref:patton2020, results p. 5) and adults tolerating 35 ppt
 
 ## pawlowicz2002
 
@@ -1294,7 +1294,7 @@ Checked: Consensus's record (title, author, year, volume 83), 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:173`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
-- `regions/sf-bay-delta/fishing.toml:67`: river flow" (Schaffter 1997, ref:schaffter1997), and spawning followed
+- `regions/sf-bay-delta/fishing.toml:68`: river flow" (Schaffter 1997, ref:schaffter1997), and spawning followed
 
 ## schoellhamer2017
 
@@ -1332,7 +1332,7 @@ Checked: Crossref record of the DOI; full text read, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:174`: "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
-- `regions/sf-bay-delta/fishing.toml:48`: Sellheim et al. 2022 (ref:sellheim2022; fresh < 0.5, low 0.5-2, medium 2-10,
+- `regions/sf-bay-delta/fishing.toml:49`: Sellheim et al. 2022 (ref:sellheim2022; fresh < 0.5, low 0.5-2, medium 2-10,
 
 ## shepard1968
 
