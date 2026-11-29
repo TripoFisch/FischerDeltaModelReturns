@@ -51,6 +51,12 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+# The target cell length. The scheme adds dispersion of its own (about u dx / 2 where its limiter
+# cuts back), as large as DWR's lambda |u| at 500 m. On the first week of a live run from QUAL's
+# start (run 20261129T1222Z), Antioch read 1063, 965, 942, 936 and 930 uS/cm at 500, 300, 200, 150
+# and 50 m, Jersey Point 48, 24, 17, 15 and 13: 200 m is within about 1% of 50 m at Antioch, at
+# 4.6 times 500 m's cost (150 m: 10 times). tools/validation/transport/README.md, #124.
+CELL_LENGTH = 200.0
 COURANT = 0.9  # the most of a cell's water the flows and exchanges may take in one substep
 MAX_SUBSTEPS = 400
 MIN_VOLUME = 1.0  # m3: a cell or pool with less is not divided by
@@ -68,7 +74,7 @@ class Network:
     pools: int = 0
     openings: list = field(default_factory=list)  # (pool, node)
     boundary_nodes: list = field(default_factory=list)  # nodes whose level is set from outside
-    cell_length: float = 500.0  # m: the target cell length
+    cell_length: float = CELL_LENGTH  # m: the target cell length
 
     def __post_init__(self) -> None:
         self.up, self.down = np.asarray(self.up, dtype=int), np.asarray(self.down, dtype=int)

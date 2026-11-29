@@ -449,6 +449,18 @@ Used in:
 - `python/fdmr_plugins/registry.py:142`: "DETAW (ref:dwr_deltacd); the balance Rath, Hutton and Roy 2025 enforce by passes "
 - `python/fdmr_plugins/transport/land.py:29`: times its root depth, ref:dwr_deltacd), well mixed: what the unit takes
 - `python/fdmr_plugins/transport/land.py:38`: (DWR's DCD, ref:dwr_deltacd); the store holds its size, as a root zone
+- `regions/sf-bay-delta/land.toml:4`: DWR's DeltaCD, ref:dwr_deltacd). What it takes and returns (diversion,
+- `regions/sf-bay-delta/land.toml:21`: rain, DCD's leach water and groundwater rates (ref:dwr_deltacd). New types
+- `regions/sf-bay-delta/land.toml:29`: available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:29`: available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:32`: root_depth = { lowland = { value = 1.219, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:32`: root_depth = { lowland = { value = 1.219, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:37`: available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:37`: available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:39`: root_depth = { lowland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:39`: root_depth = { lowland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
+- `tools/land_units.py:2`: soil, from DWR's DeltaCD inputs (ref:dwr_deltacd), into
+- `tools/land_units.py:51`: "source": f"ref:dwr_deltacd: https://github.com/{REPO}/tree/{COMMIT}/{FILES} "
 
 ## hartman2024edb
 
@@ -2525,7 +2537,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:123`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
 - `python/fdmr_plugins/transport/__init__.py:21`: and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited
-- `python/fdmr_plugins/transport/__init__.py:115`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
+- `python/fdmr_plugins/transport/__init__.py:121`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
 
 ## vanmazijk1996
 

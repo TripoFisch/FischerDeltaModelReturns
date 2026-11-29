@@ -720,6 +720,19 @@ Every number the model is set with: in each region's settings and among the mode
 | [786](../regions/sf-bay-delta/flood_stages.toml#L786) | `gauges[42]`<br>`navd88_m` | `0.0` |  |
 | [787](../regions/sf-bay-delta/flood_stages.toml#L787) | `gauges[42]`<br>`highest_crest_ft` | `59.88` |  |
 
+### land.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [29](../regions/sf-bay-delta/land.toml#L29) | `land_type[1]`<br>`available_water.lowland.value` | `0.22` | DETAW's AW_Lo and AW_Up, the same for every crop. |
+| [29](../regions/sf-bay-delta/land.toml#L29) | `land_type[1]`<br>`available_water.upland.value` | `0.16` | DETAW's AW_Lo and AW_Up, the same for every crop. |
+| [32](../regions/sf-bay-delta/land.toml#L32) | `land_type[1]`<br>`root_depth.lowland.value` | `1.219` | The median of DETAW's irrigated crops' root depths (pasture, alfalfa, field crops, sugar beet, grain, rice, truck crops, tomato, orchard, vineyard): RDx_Lo 305 to 1524 mm, median 1219; RDx_Up 610 to 1829 mm, median 1524. |
+| [32](../regions/sf-bay-delta/land.toml#L32) | `land_type[1]`<br>`root_depth.upland.value` | `1.524` | The median of DETAW's irrigated crops' root depths (pasture, alfalfa, field crops, sugar beet, grain, rice, truck crops, tomato, orchard, vineyard): RDx_Lo 305 to 1524 mm, median 1219; RDx_Up 610 to 1829 mm, median 1524. |
+| [37](../regions/sf-bay-delta/land.toml#L37) | `land_type[2]`<br>`available_water.lowland.value` | `0.22` | As in `land_type[1]`: DETAW's AW_Lo and AW_Up, the same for every crop. |
+| [37](../regions/sf-bay-delta/land.toml#L37) | `land_type[2]`<br>`available_water.upland.value` | `0.16` | As in `land_type[1]`: DETAW's AW_Lo and AW_Up, the same for every crop. |
+| [39](../regions/sf-bay-delta/land.toml#L39) | `land_type[2]`<br>`root_depth.lowland.value` | `1.524` | DETAW's duck pond (DP), 1524 mm in both soils. |
+| [39](../regions/sf-bay-delta/land.toml#L39) | `land_type[2]`<br>`root_depth.upland.value` | `1.524` | DETAW's duck pond (DP), 1524 mm in both soils. |
+
 ### overlays.toml
 
 | Where | Setting | Value | Note and source |
@@ -1017,9 +1030,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/river_routing/model.py:26](../python/fdmr_plugins/river_routing/model.py#L26) | `WAVE_TO_WATER` | `1.5` | a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, [chow1959](references.md#chow1959)); refitted nightly per segment |
 | [python/fdmr_plugins/river_routing/storage.py:29](../python/fdmr_plugins/river_routing/storage.py#L29) | `HEAD_OFF_M` | `0.01` | m: below this velocity head the groyne fields' eddies do not exchange (van Mazijk 1996, p. 217) |
 | [python/fdmr_plugins/river_routing/storage.py:30](../python/fdmr_plugins/river_routing/storage.py#L30) | `HEAD_ON_M` | `0.02` | m: above this they exchange fully (van Mazijk 1996, p. 217) |
-| [python/fdmr_plugins/transport/__init__.py:54](../python/fdmr_plugins/transport/__init__.py#L54) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
-| [python/fdmr_plugins/transport/__init__.py:55](../python/fdmr_plugins/transport/__init__.py#L55) | `MAX_SUBSTEPS` | `400` |  |
-| [python/fdmr_plugins/transport/__init__.py:56](../python/fdmr_plugins/transport/__init__.py#L56) | `MIN_VOLUME` | `1.0` | m3: a cell or pool with less is not divided by |
+| [python/fdmr_plugins/transport/__init__.py:59](../python/fdmr_plugins/transport/__init__.py#L59) | `CELL_LENGTH` | `200.0` | cuts back), as large as DWR's lambda \|u\| at 500 m. On the first week of a live run from QUAL's start (run 20261129T1222Z), Antioch read 1063, 965, 942, 936 and 930 uS/cm at 500, 300, 200, 150 and 50 m, Jersey Point 48, 24, 17, 15 and 13: 200 m is within about 1% of 50 m at Antioch, at 4.6 times 500 m's cost (150 m: 10 times). tools/validation/transport/README.md, #124. |
+| [python/fdmr_plugins/transport/__init__.py:60](../python/fdmr_plugins/transport/__init__.py#L60) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
+| [python/fdmr_plugins/transport/__init__.py:61](../python/fdmr_plugins/transport/__init__.py#L61) | `MAX_SUBSTEPS` | `400` |  |
+| [python/fdmr_plugins/transport/__init__.py:62](../python/fdmr_plugins/transport/__init__.py#L62) | `MIN_VOLUME` | `1.0` | m3: a cell or pool with less is not divided by |
 | [python/fdmr_plugins/transport/land.py:54](../python/fdmr_plugins/transport/land.py#L54) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
 | [python/fdmr_plugins/transport/land.py:116](../python/fdmr_plugins/transport/land.py#L116) | `ACRE_M2` | `4046.8564224` |  |
 | [python/fdmr_adapters/cdec.py:32](../python/fdmr_adapters/cdec.py#L32) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |

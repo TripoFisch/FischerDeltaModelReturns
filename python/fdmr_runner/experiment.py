@@ -231,7 +231,8 @@ def run_scenario(cfg: dict, exp: dict, scen: dict, run_dir: Path, lock: str | No
         lap("qual")
         print(f"  qual {secs:.0f} s", flush=True)
         for law in cfg.get("transport", []):  # our own transport block beside QUAL, on HYDRO's flows (#124)
-            series, check = transport_stations(exp, run_dir, start, law, cfg.get("land_units"))
+            series, check = transport_stations(exp, run_dir, start, law, cfg.get("land_units"),
+                                               cfg.get("transport_cell_length"))
             (run_dir.parent / f"transport_{law}.json").write_text(json.dumps({"series": series, "check": check}))
             lap(f"transport_{law}")
             print(f"  our transport ({law}): {phases[f'transport_{law}']:.0f} s, {check}", flush=True)
@@ -287,7 +288,7 @@ def read_stations(cfg: dict, exp: dict, run_dir: Path, start: int, end: int) -> 
 
 
 def transport_stations(exp: dict, run_dir: Path, start: int, land: str = "prescribed",
-                       stores: dict[int, float] | None = None) -> tuple[dict, dict]:
+                       stores: dict[int, float] | None = None, cell_length: float | None = None) -> tuple[dict, dict]:
     """Our own transport block (fdmr_plugins.transport, #124) on the run's
     HYDRO tidefile with QUAL's own inputs, from QUAL's start: each EC
     station's daily means, as `read_stations` gives QUAL's, and the block's
@@ -296,7 +297,7 @@ def transport_stations(exp: dict, run_dir: Path, start: int, land: str = "prescr
 
     tool = str(DSM2_ROOT / "bin" / "dsstool")
     tf, main = output.tidefile(run_dir), run_dir / "qual_ec.inp"
-    g = qual_driver.grid(tf)
+    g = qual_driver.grid(tf, cell_length) if cell_length else qual_driver.grid(tf)
     t_q, c0 = qual_driver.qual_start(main)
     import h5py
 
@@ -375,6 +376,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("work")
     ap.add_argument("out")
     ap.add_argument("--only", help="one experiment by name")
+    ap.add_argument("--transport-cell-length", type=float, default=None,
+                    help="m: our transport block's target cell length (default the block's own)")
     ap.add_argument("--rerun", action="store_true", help="run scenarios again even if their daily series exist")
     ap.add_argument("--rescore", action="store_true", help="only score the daily series already in WORK")
     ap.add_argument("--keep", action="store_true", help="keep DSM2's run folders (they are large)")
@@ -406,6 +409,8 @@ def main(argv: list[str] | None = None) -> int:
         cfg = {**cfg, "drain_balance": args.drain_balance}
     if args.transport:
         cfg = {**cfg, "transport": [x.strip() for x in args.transport.split(",") if x.strip()]}
+        if args.transport_cell_length:
+            cfg["transport_cell_length"] = args.transport_cell_length
         if "soil-store" in cfg["transport"]:  # the land units' stores (#128)
             from fdmr_plugins.transport import land
 

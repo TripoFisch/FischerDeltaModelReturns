@@ -96,7 +96,7 @@ def experiments(region: Path, work: Path) -> tuple[list[dict], dict]:
     return rows, {k: dict(v) for k, v in totals.items()}
 
 
-def live(region: Path, run: Path, store_path: Path, tidefiles: list[Path], cell_length: float = 500.0,
+def live(region: Path, run: Path, store_path: Path, tidefiles: list[Path], cell_length: float = 200.0,
          lands: tuple[str, ...] = ("prescribed",)) -> tuple[list[dict], dict]:
     from fdmr_plugins.dsm2 import output, qual_driver
     from fdmr_plugins.transport import land as land_laws
@@ -158,7 +158,7 @@ def main() -> None:
     ap.add_argument("--run", type=Path)
     ap.add_argument("--store", type=Path)
     ap.add_argument("--tidefile", type=Path, action="append", default=[], help="another tidefile of the run's flows (ours)")
-    ap.add_argument("--cell-length", type=float, default=500.0, help="m: the block's target cell length")
+    ap.add_argument("--cell-length", type=float, default=200.0, help="m: the block's target cell length")
     ap.add_argument("--land", default="prescribed", help="live: the land laws, comma separated: " + ", ".join(LAWS))
     ap.add_argument("--json", type=Path)
     a = ap.parse_args()

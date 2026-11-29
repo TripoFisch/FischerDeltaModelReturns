@@ -32,7 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
-from fdmr_plugins.transport import Network, Transport, Water
+from fdmr_plugins.transport import CELL_LENGTH, Network, Transport, Water
 
 from . import driver, operate, study
 from .fields import interval_s, tidefile_start
@@ -59,7 +59,7 @@ class Grid:
     dt: int
 
 
-def grid(tidefile: Path, cell_length: float = 500.0) -> Grid:
+def grid(tidefile: Path, cell_length: float = CELL_LENGTH) -> Grid:
     import h5py
 
     with h5py.File(tidefile, "r") as f:

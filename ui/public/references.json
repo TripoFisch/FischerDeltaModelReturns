@@ -1148,6 +1148,66 @@
      "file": "python/fdmr_plugins/transport/land.py",
      "line": 38,
      "text": "(DWR's DCD, ref:dwr_deltacd); the store holds its size, as a root zone"
+    },
+    {
+     "file": "regions/sf-bay-delta/land.toml",
+     "line": 4,
+     "text": "DWR's DeltaCD, ref:dwr_deltacd). What it takes and returns (diversion,"
+    },
+    {
+     "file": "regions/sf-bay-delta/land.toml",
+     "line": 21,
+     "text": "rain, DCD's leach water and groundwater rates (ref:dwr_deltacd). New types"
+    },
+    {
+     "file": "regions/sf-bay-delta/land.toml",
+     "line": 29,
+     "text": "available_water = { lowland = { value = 0.22, unit = \"1\", source = [\"ref:dwr_deltacd\"] }, upland = { value = 0.16, unit = \"1\", source = [\"ref:dwr_deltacd\"] } }"
+    },
+    {
+     "file": "regions/sf-bay-delta/land.toml",
+     "line": 29,
+     "text": "available_water = { lowland = { value = 0.22, unit = \"1\", source = [\"ref:dwr_deltacd\"] }, upland = { value = 0.16, unit = \"1\", source = [\"ref:dwr_deltacd\"] } }"
+    },
+    {
+     "file": "regions/sf-bay-delta/land.toml",
+     "line": 32,
+     "text": "root_depth = { lowland = { value = 1.219, unit = \"m\", source = [\"ref:dwr_deltacd\"] }, upland = { value = 1.524, unit = \"m\", source = [\"ref:dwr_deltacd\"] } }"
+    },
+    {
+     "file": "regions/sf-bay-delta/land.toml",
+     "line": 32,
+     "text": "root_depth = { lowland = { value = 1.219, unit = \"m\", source = [\"ref:dwr_deltacd\"] }, upland = { value = 1.524, unit = \"m\", source = [\"ref:dwr_deltacd\"] } }"
+    },
+    {
+     "file": "regions/sf-bay-delta/land.toml",
+     "line": 37,
+     "text": "available_water = { lowland = { value = 0.22, unit = \"1\", source = [\"ref:dwr_deltacd\"] }, upland = { value = 0.16, unit = \"1\", source = [\"ref:dwr_deltacd\"] } }"
+    },
+    {
+     "file": "regions/sf-bay-delta/land.toml",
+     "line": 37,
+     "text": "available_water = { lowland = { value = 0.22, unit = \"1\", source = [\"ref:dwr_deltacd\"] }, upland = { value = 0.16, unit = \"1\", source = [\"ref:dwr_deltacd\"] } }"
+    },
+    {
+     "file": "regions/sf-bay-delta/land.toml",
+     "line": 39,
+     "text": "root_depth = { lowland = { value = 1.524, unit = \"m\", source = [\"ref:dwr_deltacd\"] }, upland = { value = 1.524, unit = \"m\", source = [\"ref:dwr_deltacd\"] } }"
+    },
+    {
+     "file": "regions/sf-bay-delta/land.toml",
+     "line": 39,
+     "text": "root_depth = { lowland = { value = 1.524, unit = \"m\", source = [\"ref:dwr_deltacd\"] }, upland = { value = 1.524, unit = \"m\", source = [\"ref:dwr_deltacd\"] } }"
+    },
+    {
+     "file": "tools/land_units.py",
+     "line": 2,
+     "text": "soil, from DWR's DeltaCD inputs (ref:dwr_deltacd), into"
+    },
+    {
+     "file": "tools/land_units.py",
+     "line": 51,
+     "text": "\"source\": f\"ref:dwr_deltacd: https://github.com/{REPO}/tree/{COMMIT}/{FILES} \""
     }
    ]
   },
@@ -6094,7 +6154,7 @@
     },
     {
      "file": "python/fdmr_plugins/transport/__init__.py",
-     "line": 115,
+     "line": 121,
      "text": "\"\"\"Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|).\"\"\""
     }
    ]
