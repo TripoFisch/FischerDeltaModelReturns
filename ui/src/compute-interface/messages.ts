@@ -269,7 +269,7 @@ export interface SubstanceDef {
     water?: { criterion_ug_l: number; what: string };
   };
   /** Cleanup of an oil: the current a containment boom holds against, m/s, and the share of a skimmer's rated throughput that is oil. */
-  cleanup?: { boom_m_s: number; efficiency: number };
+  cleanup?: { boom_m_s: number; efficiency: number; skim_delay_h: number };
   /** By bank type id: the share of meetings at which it strands, and its refloat half-life, hours (null: it stays). */
   shores: Record<string, { stick: number; refloat_hours: number | null }>;
   /** What can be shown and balanced: `engine` 0 the carrier, 1 and 2 the companions, 4 the oxygen deficit. */

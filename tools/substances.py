@@ -90,6 +90,9 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
         place_ids = [p["id"] for p in place_types]
         if "kd" in s:
             d["kd_l_kg"] = sourced(s["kd"], f"{sid}.kd", problems)
+        elif "koc" in s:
+            # Sticking to the mud's organic carbon: Kd = Koc foc.
+            d["kd_l_kg"] = round(sourced(s["koc"], f"{sid}.koc", problems) * sourced(s["foc"], f"{sid}.foc", problems), 3)
         for k, a in s.get("areal", {}).items():
             if k not in place_ids:
                 problems.append(f"{sid}: areal {k!r} is not a kind of place (substances/places.toml)")
@@ -108,17 +111,23 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
         if s["kind"] in ("metal", "pesticide", "nutrient"):
             c = s.get("carrier", {})
             br = c.get("breakdown")
+            if br and "half_life_days" in br:
+                # A half-life at 20 C with no temperature factor given: none applied (theta 1).
+                k20, th = math.log(2) / sourced(br["half_life_days"], f"{sid}.carrier.breakdown.half_life_days", problems), 1.0
+            elif br:
+                k20 = sourced(br["k20_per_day"], f"{sid}.carrier.breakdown.k20_per_day", problems)
+                th = sourced(br["theta"], f"{sid}.carrier.breakdown.theta", problems)
             d["carrier"] = {"id": c.get("id", sid), "oxygen": 0.0,
-                            **({"breakdown": {"k20_per_day": sourced(br["k20_per_day"], f"{sid}.carrier.breakdown.k20_per_day", problems),
-                                              "theta": sourced(br["theta"], f"{sid}.carrier.breakdown.theta", problems)}} if br else {})}
+                            **({"breakdown": {"k20_per_day": round(k20, 9), "theta": th}} if br else {})}
             d["parts"] = [{"id": c.get("id", sid), "name": c.get("name", s["name"]), "unit": "kg", "engine": 0, "display": 1.0}]
-            if "kd" in s:
+            if "kd" in s or "koc" in s:
                 d["parts"].append({"id": "dissolved", "name": "Dissolved", "unit": "kg", "engine": 5, "display": 1.0})
         elif s["kind"] == "oil":
             d["density_kg_m3"] = sourced(s.get("density"), f"{sid}.density", problems)
             if cu := lib.get("cleanup"):
                 d["cleanup"] = {"boom_m_s": sourced(cu["boom_m_s"], "cleanup.boom_m_s", problems),
-                                "efficiency": sourced(cu["efficiency"], "cleanup.efficiency", problems)}
+                                "efficiency": sourced(cu["efficiency"], "cleanup.efficiency", problems),
+                                "skim_delay_h": sourced(cu["skim_delay_h"], "cleanup.skim_delay_h", problems)}
             ev = s.get("evaporation")
             if ev:
                 if not str(ev.get("source", "")).startswith("ref:"):

@@ -132,6 +132,11 @@
     "ref:fingas2013"
    ],
    "density_kg_m3": 866.3,
+   "cleanup": {
+    "boom_m_s": 0.35,
+    "efficiency": 0.2,
+    "skim_delay_h": 6.0
+   },
    "evaporation": {
     "law": "logarithmic",
     "a": 2.86,
@@ -190,6 +195,11 @@
     "ref:fingas2013"
    ],
    "density_kg_m3": 831.0,
+   "cleanup": {
+    "boom_m_s": 0.35,
+    "efficiency": 0.2,
+    "skim_delay_h": 6.0
+   },
    "evaporation": {
     "law": "square-root",
     "a": 0.02,
@@ -244,6 +254,11 @@
     "ref:fingas2013"
    ],
    "density_kg_m3": 750.0,
+   "cleanup": {
+    "boom_m_s": 0.35,
+    "efficiency": 0.2,
+    "skim_delay_h": 6.0
+   },
    "evaporation": {
     "law": "logarithmic",
     "a": 13.2,
@@ -331,6 +346,267 @@
    },
    "reaeration": {
     "theta": 1.024
+   }
+  },
+  {
+   "id": "nitrate",
+   "name": "Nitrate (fertilizer run-off)",
+   "kind": "nutrient",
+   "note": "Nitrate nitrogen washed off farmland. Taken up in tidal wetlands; carried through the channels.",
+   "amount": {
+    "unit": "kg",
+    "default": 1000.0
+   },
+   "floats": false,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "nitrate-n",
+     "name": "Nitrate (as N)",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:kadlec2009"
+   ],
+   "areal": {
+    "tidal-wetland": {
+     "k20_m_yr": 30.6,
+     "theta": 1.102
+    }
+   },
+   "carrier": {
+    "id": "nitrate-n",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "phosphate",
+   "name": "Phosphate (fertilizer run-off)",
+   "kind": "nutrient",
+   "note": "Phosphorus washed off farmland. Taken up in tidal wetlands; carried dissolved elsewhere (no partition coefficient for the Delta's mud was found).",
+   "amount": {
+    "unit": "kg",
+    "default": 100.0
+   },
+   "floats": false,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "phosphate-p",
+     "name": "Phosphate (as P)",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:kadlec2016",
+    "ref:kadlec2009"
+   ],
+   "areal": {
+    "tidal-wetland": {
+     "k20_m_yr": 10.0,
+     "theta": 1.012
+    }
+   },
+   "carrier": {
+    "id": "phosphate-p",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "kind": "metal",
+   "note": "From antifouling paint, mines and runoff. It sticks to the mud; it does not build up in fish.",
+   "amount": {
+    "unit": "kg",
+    "default": 10.0
+   },
+   "floats": false,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "copper",
+     "name": "Copper",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    },
+    {
+     "id": "dissolved",
+     "name": "Dissolved",
+     "unit": "kg",
+     "engine": 5,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:allison2005",
+    "ref:epa2002criteria"
+   ],
+   "kd_l_kg": 50119.0,
+   "risk": {
+    "water": {
+     "criterion_ug_l": 9.0,
+     "what": "EPA's chronic criterion for dissolved copper in fresh water at a hardness of 100 mg/L (4.8 and 3.1 µg/L in salt water)"
+    }
+   },
+   "carrier": {
+    "id": "copper",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "mercury",
+   "name": "Mercury",
+   "kind": "metal",
+   "note": "Inorganic mercury, as from old mines' tailings. It sticks to the mud; the part methylated builds up in fish.",
+   "amount": {
+    "unit": "kg",
+    "default": 1.0
+   },
+   "floats": false,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "mercury",
+     "name": "Mercury",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    },
+    {
+     "id": "dissolved",
+     "name": "Dissolved",
+     "unit": "kg",
+     "engine": 5,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:allison2005",
+    "ref:epa2001mehg",
+    "ref:cvrwqcb2010hg",
+    "ref:cvrwqcb2010hgstaff"
+   ],
+   "kd_l_kg": 199526.0,
+   "risk": {
+    "tissue": {
+     "factor_l_kg": 2700000.0,
+     "criterion_mg_kg": 0.24,
+     "what": "methylmercury in a large fish (trophic level 4) living long in this water, at 2% of the mercury methylated: the most it would reach, against the Delta's objective",
+     "water_share": 0.02
+    }
+   },
+   "carrier": {
+    "id": "mercury",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "bifenthrin",
+   "name": "Bifenthrin (a pyrethroid insecticide)",
+   "kind": "pesticide",
+   "note": "Sprayed on crops and round buildings; washes off in storms. It clings to the mud and is very toxic to fish and their food.",
+   "amount": {
+    "unit": "kg",
+    "default": 1.0
+   },
+   "floats": false,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "bifenthrin",
+     "name": "Bifenthrin (a pyrethroid insecticide)",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    },
+    {
+     "id": "dissolved",
+     "name": "Dissolved",
+     "unit": "kg",
+     "engine": 5,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:ppdb_bifenthrin",
+    "ref:usgs_freeport_poc",
+    "ref:epa_opp_benchmarks"
+   ],
+   "kd_l_kg": 4874.166,
+   "risk": {
+    "water": {
+     "criterion_ug_l": 0.004,
+     "what": "EPA's chronic benchmark for freshwater fish"
+    }
+   },
+   "carrier": {
+    "id": "bifenthrin",
+    "oxygen": 0.0,
+    "breakdown": {
+     "k20_per_day": 0.004305262,
+     "theta": 1.0
+    }
+   }
+  },
+  {
+   "id": "chlorpyrifos",
+   "name": "Chlorpyrifos (an organophosphate insecticide)",
+   "kind": "pesticide",
+   "note": "Sprayed on orchards and field crops; washes off in storms and drift.",
+   "amount": {
+    "unit": "kg",
+    "default": 1.0
+   },
+   "floats": false,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "chlorpyrifos",
+     "name": "Chlorpyrifos (an organophosphate insecticide)",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    },
+    {
+     "id": "dissolved",
+     "name": "Dissolved",
+     "unit": "kg",
+     "engine": 5,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:ppdb_chlorpyrifos",
+    "ref:usgs_freeport_poc",
+    "ref:epa_opp_benchmarks"
+   ],
+   "kd_l_kg": 113.485,
+   "risk": {
+    "water": {
+     "criterion_ug_l": 0.57,
+     "what": "EPA's chronic benchmark for freshwater fish"
+    }
+   },
+   "carrier": {
+    "id": "chlorpyrifos",
+    "oxygen": 0.0,
+    "breakdown": {
+     "k20_per_day": 0.018990334,
+     "theta": 1.0
+    }
    }
   }
  ]

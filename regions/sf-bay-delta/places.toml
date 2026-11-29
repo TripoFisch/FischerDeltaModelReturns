@@ -1,0 +1,19 @@
+# The kind of place each of the Delta network's channels and pools is (#32;
+# the kinds are described in substances/places.toml), for a released
+# substance's uptake by place. Published with each cycle as places.json.
+[delta]
+channels = "channel"
+# No burial rate is given: no sourced accretion rate for the Delta's flooded
+# islands was found. What settles in a pool stays on its bed, never scoured
+# back up (DSM2's sediment run has no bed in the pools).
+
+[delta.pools]
+liberty = { kind = "tidal-wetland", source = "ref:lacy2023" }                     # a flooded tract restored to tidal shallows
+tule_red = { kind = "tidal-wetland", source = "ref:dwr2019tulered" }
+yolo_flyway = { kind = "tidal-wetland", source = "ref:dwr2018flyway" }
+decker_island = { kind = "tidal-wetland", source = "ref:cnra2018decker" }
+franks_tract = { kind = "flooded-island", source = "ref:cdfw_frankstract" }
+little_franks_tract = { kind = "flooded-island", source = "ref:cdfw_frankstract" }
+mildred = { kind = "flooded-island", source = "ref:dwr2018mildred" }             # open water, surveyed as such
+clifton_court = { kind = "forebay", source = "ref:dwr_swp_delta" }
+discovery_bay = { kind = "forebay", source = "ref:rd800" }                       # the town's lakes and lagoons

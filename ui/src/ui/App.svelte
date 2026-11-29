@@ -261,7 +261,7 @@
   let boom = $state(false);
   let skim = $state(false);
   let skimRated = $state(100);
-  let skimDelay = $state(6);
+  let skimDelay = $state<number | null>(null);
   /** A rate by its name, as shown: an uptake's areal rate, m/yr; any other, per day. */
   function rateOf(k: string, v: number): string {
     if (k.startsWith("uptake_")) {
@@ -399,7 +399,7 @@
       halfLife: halfLifeHours ? halfLifeHours * 3600 : null,
       kd: kdLPerKg && kdLPerKg > 0 ? kdLPerKg : null,
       ...(chosen ? { substance: chosen.id, amount: amount && amount > 0 ? amount : chosen.amount.default } : {}),
-      ...(chosen?.cleanup ? { boom, ...(skim ? { skim: { rated_m3_h: Math.max(0, skimRated), delay_h: Math.max(0, skimDelay) } } : {}) } : {}),
+      ...(chosen?.cleanup ? { boom, ...(skim ? { skim: { rated_m3_h: Math.max(0, skimRated), delay_h: Math.max(0, skimDelay ?? chosen.cleanup.skim_delay_h) } } : {}) } : {}),
     });
     if (chosen && substance?.id !== chosen.id) part = 0;
     draft = null;
@@ -612,7 +612,7 @@
               <label><input type="checkbox" bind:checked={skim} /> {text.cleanup_skim}</label>
               {#if skim}
                 <label>{text.cleanup_skim_rated} <input type="number" min="0" bind:value={skimRated} /></label>
-                <label>{text.cleanup_skim_delay} <input type="number" min="0" bind:value={skimDelay} /></label>
+                <label>{text.cleanup_skim_delay} <input type="number" min="0" placeholder={String(chosen.cleanup.skim_delay_h)} bind:value={skimDelay} /></label>
                 <span class="note">{text.cleanup_skim_note.replace("{pct}", (100 * chosen.cleanup.efficiency).toFixed(0))}</span>
               {/if}
             {/if}

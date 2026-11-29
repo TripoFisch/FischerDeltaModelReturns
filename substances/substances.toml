@@ -153,3 +153,156 @@ law = "bacteria"
 
 [substance.reaeration]
 theta = { value = 1.024, source = "ref:bowie1985" }
+
+# ---------------------------------------------------------------- oil cleanup
+# Cleanup of an oil spill: a containment boom where it is released holds the
+# slick until the current there beats it, about 0.35 m/s for most booms
+# whatever their skirt (ref:itopf2011booms, p. 3); skimmers recover 20% of
+# their rated throughput as oil, the US Coast Guard's derating for planning
+# (ref:cfr33part154, Appendix C 6.2.1). The panel's default wait before they
+# work is the Coast Guard's 6 hours for the first equipment on scene in the
+# Bay's higher volume port area (154.1045(f)); the throughput is the visitor's.
+[cleanup]
+boom_m_s = { value = 0.35, source = "ref:itopf2011booms" }
+efficiency = { value = 0.20, source = "ref:cfr33part154" }
+skim_delay_h = { value = 6.0, source = "ref:cfr33part154" }
+
+# ---------------------------------------------------------------- fertilizer run-off
+# Nitrate and phosphate are carried with the water and taken up where it is
+# shallow and lives: by the first-order areal model of free-water-surface
+# treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009), applied here
+# to the Delta's tidal wetlands. Treatment wetlands are built to take nutrients
+# up, so this is the most a tidal wetland would take. The Delta's channel beds
+# also denitrify, 0.6-1.0 mmol N/m2/d (Cornwell et al. 2014): a flux on all
+# the nitrate there, not a rate on a release's, so it is not applied.
+# Phosphate binds to sediment, but no partition coefficient was found for the
+# Bay-Delta's mud (a French coast's ranges over two orders of magnitude): it
+# is carried dissolved here.
+
+[[substance]]
+id = "nitrate"
+name = "Nitrate (fertilizer run-off)"
+kind = "nutrient"
+note = "Nitrate nitrogen washed off farmland. Taken up in tidal wetlands; carried through the channels."
+amount = { unit = "kg", default = 1000.0 }
+floats = false
+sources = ["ref:kadlec2009"]
+
+[substance.carrier]
+id = "nitrate-n"
+name = "Nitrate (as N)"
+
+[substance.areal."tidal-wetland"]
+k20_m_yr = { value = 30.6, source = "ref:kadlec2009" }  # Table 9.40, median of the wetlands' k20 for oxidised nitrogen
+theta = { value = 1.102, source = "ref:kadlec2009" }
+
+[[substance]]
+id = "phosphate"
+name = "Phosphate (fertilizer run-off)"
+kind = "nutrient"
+note = "Phosphorus washed off farmland. Taken up in tidal wetlands; carried dissolved elsewhere (no partition coefficient for the Delta's mud was found)."
+amount = { unit = "kg", default = 100.0 }
+floats = false
+sources = ["ref:kadlec2016", "ref:kadlec2009"]
+
+[substance.carrier]
+id = "phosphate-p"
+name = "Phosphate (as P)"
+
+[substance.areal."tidal-wetland"]
+k20_m_yr = { value = 10.0, source = "ref:kadlec2016" }  # median of 282 wetlands, from Kadlec and Wallace 2009
+theta = { value = 1.012, source = "ref:kadlec2016" }    # "minimal": the median of six large systems
+
+# ---------------------------------------------------------------- metals
+# Metals stick to the suspended mud by their partition coefficient on
+# suspended matter (Allison and Allison 2005, ref:allison2005, Table 5: the
+# median of the literature's log10 Kd). In the Delta, where the sediment run
+# gives the mud, the share bound where it is released settles and is scoured
+# with it, and settles for good in the flooded islands and wetlands; elsewhere
+# it is carried dissolved. Metals do not break down.
+#
+# Mercury's risk is to what eats fish: methylmercury builds up through the
+# food web. A trophic level 4 fish holds 2.7 million times the dissolved
+# methylmercury of its water (EPA's draft national factor, ref:epa2001mehg,
+# Table A-9), and about 2% of the mercury carried into the Delta is
+# methylated (ref:cvrwqcb2010hgstaff, p. 7), so a fish living long in water of
+# a given dissolved mercury would hold 2% of it times that factor: the most it
+# would reach, against the Delta's objective of 0.24 mg/kg in such fish
+# (ref:cvrwqcb2010hg). Copper does not build up in fish (a bluegill's muscle
+# holds about as much as its water, EPA 1985): its risk is the water's, against
+# EPA's chronic criterion (ref:epa2002criteria), which is for hardness 100 mg/L.
+
+[[substance]]
+id = "copper"
+name = "Copper"
+kind = "metal"
+note = "From antifouling paint, mines and runoff. It sticks to the mud; it does not build up in fish."
+amount = { unit = "kg", default = 10.0 }
+floats = false
+kd = { value = 50_119.0, source = "ref:allison2005" }  # 10^4.7 L/kg
+sources = ["ref:allison2005", "ref:epa2002criteria"]
+
+[substance.risk.water]
+criterion_ug_l = { value = 9.0, source = "ref:epa2002criteria" }
+what = "EPA's chronic criterion for dissolved copper in fresh water at a hardness of 100 mg/L (4.8 and 3.1 µg/L in salt water)"
+
+[[substance]]
+id = "mercury"
+name = "Mercury"
+kind = "metal"
+note = "Inorganic mercury, as from old mines' tailings. It sticks to the mud; the part methylated builds up in fish."
+amount = { unit = "kg", default = 1.0 }
+floats = false
+kd = { value = 199_526.0, source = "ref:allison2005" }  # 10^5.3 L/kg, mercury(II)
+sources = ["ref:allison2005", "ref:epa2001mehg", "ref:cvrwqcb2010hg", "ref:cvrwqcb2010hgstaff"]
+
+[substance.risk.tissue]
+factor_l_kg = { value = 2.7e6, source = "ref:epa2001mehg" }
+water_share = { value = 0.02, source = "ref:cvrwqcb2010hgstaff" }
+criterion_mg_kg = { value = 0.24, source = "ref:cvrwqcb2010hg" }
+what = "methylmercury in a large fish (trophic level 4) living long in this water, at 2% of the mercury methylated: the most it would reach, against the Delta's objective"
+
+# ---------------------------------------------------------------- pesticides
+# A pesticide sticks to the mud's organic carbon: Kd = Koc foc, with Koc the
+# pesticide's (the University of Hertfordshire's Pesticide Properties
+# DataBase) and foc the organic share of the suspended mud, 2.06%, the median
+# of USGS's 187 samples at Freeport (ref:usgs_freeport_poc). It breaks down at
+# its water-sediment half-life (the database's DT50, at 20 C; no temperature
+# factor is given, so none is applied). Its risk is the water's, against EPA's
+# chronic benchmark for freshwater fish (ref:epa_opp_benchmarks).
+
+[[substance]]
+id = "bifenthrin"
+name = "Bifenthrin (a pyrethroid insecticide)"
+kind = "pesticide"
+note = "Sprayed on crops and round buildings; washes off in storms. It clings to the mud and is very toxic to fish and their food."
+amount = { unit = "kg", default = 1.0 }
+floats = false
+koc = { value = 236_610.0, source = "ref:ppdb_bifenthrin" }
+foc = { value = 0.0206, source = "ref:usgs_freeport_poc" }
+sources = ["ref:ppdb_bifenthrin", "ref:usgs_freeport_poc", "ref:epa_opp_benchmarks"]
+
+[substance.carrier.breakdown]
+half_life_days = { value = 161.0, source = "ref:ppdb_bifenthrin" }
+
+[substance.risk.water]
+criterion_ug_l = { value = 0.004, source = "ref:epa_opp_benchmarks" }
+what = "EPA's chronic benchmark for freshwater fish"
+
+[[substance]]
+id = "chlorpyrifos"
+name = "Chlorpyrifos (an organophosphate insecticide)"
+kind = "pesticide"
+note = "Sprayed on orchards and field crops; washes off in storms and drift."
+amount = { unit = "kg", default = 1.0 }
+floats = false
+koc = { value = 5_509.0, source = "ref:ppdb_chlorpyrifos" }
+foc = { value = 0.0206, source = "ref:usgs_freeport_poc" }
+sources = ["ref:ppdb_chlorpyrifos", "ref:usgs_freeport_poc", "ref:epa_opp_benchmarks"]
+
+[substance.carrier.breakdown]
+half_life_days = { value = 36.5, source = "ref:ppdb_chlorpyrifos" }
+
+[substance.risk.water]
+criterion_ug_l = { value = 0.57, source = "ref:epa_opp_benchmarks" }
+what = "EPA's chronic benchmark for freshwater fish"

@@ -139,6 +139,20 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                             "(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); "
                             "each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)",
                             "crates/fdmr-math fate.rs bank_meeting_rate, crates/fdmr-compute network/banks.rs, network/mod.rs step_to")],
+        "uptake-by-place": [Maths("areal-first-order",
+                                  "A substance taken up at its own areal rate for the kind of place it is in (a channel, a "
+                                  "tidal wetland, a flooded island, a forebay: the region's places.toml), over the water's depth "
+                                  "there; a river carries it through",
+                                  "The first-order areal model of free-water-surface treatment wetlands, Kadlec and Wallace 2009 "
+                                  "(ref:kadlec2009); each substance's rate and theta in substances/substances.toml",
+                                  "crates/fdmr-math fate.rs Weathering::uptake_rate, crates/fdmr-compute network/places.rs")],
+        "pool-settling": [Maths("settle-without-scour",
+                                "A parcel bound to the mud settles in a pool (a flooded island, a wetland, a forebay) at the "
+                                "mud's settling velocity over the pool's depth, and stays: DSM2's sediment run has no bed in the "
+                                "pools to scour it from",
+                                "Settling at ws / depth as the channels' (ref:achete2015); burial by accretion over the mixed "
+                                "layer where a region gives one (none yet)",
+                                "crates/fdmr-compute network/mod.rs step_to, crates/fdmr-math fate.rs burial_rate")],
     },
     "2d-field": {
         "flow": [Maths("noaa-fvcom-forecast", "NOAA's operational FVCOM forecast for the bay, coarsened: currents depth-averaged; "
@@ -228,6 +242,30 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                    "the light term needs the water's light extinction, which no region gives yet",
                                    "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
                                    "crates/fdmr-math fate.rs bacteria_die_off")],
+        "partition-by-organic-carbon": [Maths("koc-foc",
+                                              "A pesticide's partition coefficient from its organic-carbon one: Kd = Koc foc, "
+                                              "with foc the organic share of the suspended mud",
+                                              "Each pesticide's Koc from the Pesticide Properties DataBase (ref:ppdb_bifenthrin, "
+                                              "ref:ppdb_chlorpyrifos); foc the median of USGS's samples at Freeport "
+                                              "(ref:usgs_freeport_poc)",
+                                              "tools/substances.py")],
+        "risk-to-fish": [Maths("bioaccumulation-factor",
+                               "Where the sturgeon forecast puts its fish today, the highest of the substance's dissolved "
+                               "concentration: in their tissue, a field bioaccumulation factor times the share of it in the "
+                               "form fish take up (the most a fish living long there would reach), or in the water, each "
+                               "against its criterion",
+                               "Mercury: EPA's trophic level 4 factor for dissolved methylmercury (ref:epa2001mehg), 2% "
+                               "methylated (ref:cvrwqcb2010hgstaff), the Delta's 0.24 mg/kg objective (ref:cvrwqcb2010hg); "
+                               "copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish "
+                               "benchmarks (ref:epa_opp_benchmarks)",
+                               "ui/src/compute worker.ts riskAt, crates/fdmr-compute element_concentration")],
+        "cleanup": [Maths("boom-and-skimmers",
+                          "A containment boom holds a floating release where it is made while the current there stays below "
+                          "its escape speed; skimmers recover 20% of their rated throughput as oil, shared over the whole "
+                          "slick each exchange window",
+                          "The escape speed of most booms, 0.35 m/s (ITOPF 2011, ref:itopf2011booms); the US Coast Guard's "
+                          "effective daily recovery capacity (ref:cfr33part154)",
+                          "crates/fdmr-math fate.rs Weathering::held, skim_rate, effective_recovery; crates/fdmr-compute region.rs set_skimming")],
         "oxygen-saturation": [Maths("apha-fresh-water",
                                     "Oxygen at saturation in fresh water, mg/L, at the water's temperature: shown beside the deficit",
                                     "APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)",
@@ -407,6 +445,20 @@ CHECKS: dict[str, tuple[str, ...]] = {
     "oconnor-dobbins": ("crates/fdmr-math/src/fate.rs::rates_with_temperature",),
     "mancini-dark": ("crates/fdmr-math/src/fate.rs::bacteria_die_faster_in_salt_warmth_and_light",),
     "apha-fresh-water": ("crates/fdmr-math/src/fate.rs::oxygen_saturation_textbook_values",),
+    "areal-first-order": (
+        "crates/fdmr-math/src/fate.rs::uptake_is_the_areal_rate_over_the_depth",
+        "crates/fdmr-compute/src/network/places.rs::a_place_takes_up_at_its_areal_rate_over_the_depth",
+        "python/tests/test_places.py::test_places_json_gives_each_reachs_kinds_and_burial",
+    ),
+    "settle-without-scour": ("crates/fdmr-compute/src/network/places.rs::bound_parcels_settle_in_a_pool_and_are_buried",),
+    "koc-foc": ("check: python -I tools/substances.py --check (each pesticide's Kd from its sourced Koc and foc)",),
+    "bioaccumulation-factor": ("crates/fdmr-compute/src/network/places.rs::element_concentration_is_mass_over_volume",),
+    "boom-and-skimmers": (
+        "crates/fdmr-math/src/fate.rs::a_boom_holds_below_its_speed",
+        "crates/fdmr-math/src/fate.rs::skimmers_take_their_capacity",
+        "crates/fdmr-compute/src/network/places.rs::skimmers_take_what_floats",
+        "crates/fdmr-compute/src/network/places.rs::a_boom_holds_until_the_current_beats_it",
+    ),
 }
 
 
@@ -468,6 +520,21 @@ CANDIDATES: tuple[Candidate, ...] = (
               "how much oil a metre of shore holds, by shore type and oil viscosity (Gundlach 1987, ref:gundlach1987, in "
               "Etkin et al. 2007 Tables 4-6, ref:etkin2007)",
               "a bank takes all the oil that meets it for now; capping it needs each bank's length and its intertidal width", "#32"),
+    Candidate("1d-tidal-network", "uptake-by-place", "bed-denitrification",
+              "the Delta's sediments denitrify 0.6-1.0 mmol N/m2/d (Cornwell, Glibert and Owens 2014, Estuaries and Coasts "
+              "37, 1120-1133, by N2/Ar; Mildred Island among the sites)",
+              "a flux on all the nitrate in the water, not a first-order rate on a release's share of it", "#32"),
+    Candidate("all", "partition", "phosphate-kd",
+              "exchangeable phosphate's partition on French coastal sediments ranges 30-3,800 L/kg (Andrieux-Loyer and "
+              "Aminot 2023, ECSS 281, 108218)",
+              "no Bay-Delta value: two orders of magnitude apart", "#32"),
+    Candidate("1d-tidal-network", "pool-settling", "burial-by-accretion",
+              "Delta marsh peat accretes 0.03-0.49 cm/yr over millennia (Drexler et al. 2009); Richardson Bay 0.89 cm/yr over "
+              "a 33 cm mixed layer (Fuller et al. 1999)",
+              "no accretion rate for the Delta's flooded islands or forebays", "#32"),
+    Candidate("all", "risk-to-fish", "uptake-kinetics",
+              "a fish's uptake and loss rates (a one-compartment model) by substance and species",
+              "none found for the forecast's sturgeon; the steady-state factor gives the most a fish would reach", "#32"),
     Candidate("all", "bacteria-die-off", "mancini-light",
               "sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the "
               "depth by the light's extinction",
