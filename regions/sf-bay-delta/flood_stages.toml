@@ -23,7 +23,7 @@ delta = { datum = "NAVD88", source = "ref:dwr_csdp_navd88" }
 # Where no stage is compared, and why (shown on the assumptions page and in
 # flood.json `gaps`).
 [gaps]
-bay = "Of the Bay's NOAA tide stations, only San Francisco has a Weather Service coastal flood level (minor only, below; CO-OPS flood levels read 29 Nov 2026 for San Francisco, Alameda, Richmond, Redwood City, Port Chicago and Martinez: Richmond, Redwood City and Martinez list an action level with no stated owner, and Alameda and Port Chicago only NOAA's derived high-tide-flooding thresholds, not used). The datum of NOAA's SFBOFS water level was not verified (its technical report, NOS CS 34, could not be read on 29 Nov 2026): the Bay's level is not compared."
+bay = "San Francisco has the Weather Service's minor coastal flood level; Alameda, Port Chicago and Point Reyes NOAA's derived high-tide-flooding thresholds (Sweet et al. 2018), all compared with each station's own measured level. Richmond, Redwood City and Martinez list an action level with no stated owner (CO-OPS flood levels read 29 Nov 2026), not used. The datum of NOAA's SFBOFS water level was not verified (its technical report, NOS CS 34, could not be read on 29 Nov 2026): the Bay's modelled level is not compared."
 canals = "No flood stage is published on the export canals."
 putah = "No flood category is published for a gauge on Putah Creek below the diversion dam."
 mokelumne = "No flood category is published on the Mokelumne above Benson's Ferry, whose rating, below the Cosumnes' join, is not the reach's flow (flood.json gaps)."
@@ -46,6 +46,69 @@ datum = "MLLW"
 stage_m = { minor = 2.146 }
 station = { source = "noaa-tides", site = "9414290", parameter = "water_level" }
 url = "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/floodlevels.json"
+read = "2026-11-29"
+
+# Alameda (NOAA tide station 9414750): NOAA's derived high-tide-flooding
+# thresholds (CO-OPS floodlevels.json nos_minor 11.83, nos_moderate 12.75,
+# nos_major 14.03 ft above the station datum; ref:noaa_coops_mdapi), made by
+# Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
+# moderate + 0.80, major + 1.17. MLLW is 3.33 ft above the station datum
+# (1983-2001 epoch), so these are metres above MLLW, the datum of the
+# station's water level as the store keeps it. No Weather Service level is
+# published here. Compared with the station's own measured level only.
+[[gauges]]
+id = "9414750"
+source = "noaa_coops"
+name = "Alameda (NOAA)"
+lon = -122.30026
+lat = 37.771954
+reaches = []
+datum = "MLLW"
+stage_m = { minor = 2.591, moderate = 2.871, major = 3.261 }
+station = { source = "noaa-tides", site = "9414750", parameter = "water_level" }
+url = "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414750/floodlevels.json"
+read = "2026-11-29"
+
+# Port Chicago (NOAA tide station 9415144): NOAA's derived high-tide-flooding
+# thresholds (CO-OPS floodlevels.json nos_minor 10.74, nos_moderate 11.67,
+# nos_major 12.94 ft above the station datum; ref:noaa_coops_mdapi), made by
+# Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
+# moderate + 0.80, major + 1.17. MLLW is 3.99 ft above the station datum
+# (1983-2001 epoch), so these are metres above MLLW, the datum of the
+# station's water level as the store keeps it. No Weather Service level is
+# published here. Compared with the station's own measured level only.
+[[gauges]]
+id = "9415144"
+source = "noaa_coops"
+name = "Port Chicago (NOAA)"
+lon = -122.0395
+lat = 38.056
+reaches = []
+datum = "MLLW"
+stage_m = { minor = 2.057, moderate = 2.341, major = 2.728 }
+station = { source = "noaa-tides", site = "9415144", parameter = "water_level" }
+url = "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9415144/floodlevels.json"
+read = "2026-11-29"
+
+# Point Reyes (NOAA tide station 9415020): NOAA's derived high-tide-flooding
+# thresholds (CO-OPS floodlevels.json nos_minor 11.59, nos_moderate 12.52,
+# nos_major 13.79 ft above the station datum; ref:noaa_coops_mdapi), made by
+# Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
+# moderate + 0.80, major + 1.17. MLLW is 3.96 ft above the station datum
+# (1983-2001 epoch), so these are metres above MLLW, the datum of the
+# station's water level as the store keeps it. No Weather Service level is
+# published here. Compared with the station's own measured level only.
+[[gauges]]
+id = "9415020"
+source = "noaa_coops"
+name = "Point Reyes (NOAA)"
+lon = -122.97361
+lat = 37.994167
+reaches = []
+datum = "MLLW"
+stage_m = { minor = 2.326, moderate = 2.609, major = 2.996 }
+station = { source = "noaa-tides", site = "9415020", parameter = "water_level" }
+url = "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9415020/floodlevels.json"
 read = "2026-11-29"
 
 # ---- Built by fdmr_runner.flood_build stages: everything below this line is rewritten.

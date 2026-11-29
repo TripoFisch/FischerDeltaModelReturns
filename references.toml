@@ -431,6 +431,16 @@ url = "https://geodesy.noaa.gov/api/ncat/llh"
 note = "The shift from NGVD29 to NAVD88 at a gauge stated on NGVD29 (issue #48): for example 0.778 m near Vernalis."
 checked = "Read live by fdmr_runner.flood_build, 29 Nov 2026 (VERTCON 3.0, NADCON 5.0, as the reply states)"
 
+[sweet2018htf]
+authors = "Sweet, W. V., Dusek, G., Obeysekera, J., and Marra, J. J."
+year = 2018
+title = "Patterns and Projections of High Tide Flooding Along the U.S. Coastline Using a Common Impact Threshold"
+kind = "report"
+in = "NOAA Technical Report NOS CO-OPS 086, National Ocean Service, Silver Spring, MD"
+url = "https://tidesandcurrents.noaa.gov/publications/techrpt86_PaP_of_HTFlooding.pdf"
+note = "NOAA's derived coastal flood thresholds: minor 1.04 GT + 0.50 m above MLLW, moderate + 0.80 m, major + 1.17 m (GT the great diurnal range), the regression of NOAA's official thresholds at its tide gauges. Used where CO-OPS publishes them (nos_minor, nos_moderate, nos_major) and the Weather Service does not: Alameda, Port Chicago and Point Reyes (regions/sf-bay-delta/flood_stages.toml). Checked: Alameda's GT 6.60 ft gives 2.592 m, CO-OPS's nos_minor 2.591 m above MLLW."
+checked = "PDF read 29 Nov 2026: title page, authors, and the derived-threshold regression (Figure 3 and its text)"
+
 [noaa_coops_mdapi]
 authors = "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)"
 year = 2026
