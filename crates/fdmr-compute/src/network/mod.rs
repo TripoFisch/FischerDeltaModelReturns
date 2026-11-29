@@ -340,25 +340,47 @@ impl NetworkTracer {
     /// field not loaded).
     #[must_use]
     pub fn particle_values(&self, name: &str) -> Vec<f32> {
-        let per_channel = if self.quality.has(name) {
-            self.quality.at(self.time, name)
-        } else if self.channels.has(name) {
-            self.channels.at(self.time, name)
-        } else {
-            None
-        };
-        // A pool's own value, where the junction-and-pool file holds the field
-        // (a pool's salinity, from QUAL); else none, and the UI draws it grey.
-        let per_node = if self.nodes.has(name) {
-            self.nodes.at(self.time, name)
-        } else {
-            None
-        };
+        self.particle_snapshot(&[name], false).2
+    }
+
+    /// The flow particles as `particles()` gives them, and each named field's
+    /// value where each is, as `particle_values` gives it, interleaved
+    /// (`names.len()` values per particle, in the order of `names`): one pass
+    /// over the particles for a frame. With `less_mean`, each value less its
+    /// channel's (or pool's) own mean over the days held (water level either
+    /// side of its mean, specification 8.4).
+    #[must_use]
+    pub fn particle_snapshot(
+        &self,
+        names: &[&str],
+        less_mean: bool,
+    ) -> (Vec<u32>, Vec<f32>, Vec<f32>) {
+        let (el, fr) = self.particles();
+        let fields: Vec<_> = names
+            .iter()
+            .map(|&name| {
+                let per_channel = if self.quality.has(name) {
+                    self.quality.field_at(self.time, name, less_mean)
+                } else if self.channels.has(name) {
+                    self.channels.field_at(self.time, name, less_mean)
+                } else {
+                    None
+                };
+                // A pool's own value, where the junction-and-pool file holds the field
+                // (a pool's salinity, from QUAL); else none, and the UI draws it grey.
+                let per_node = if self.nodes.has(name) {
+                    self.nodes.field_at(self.time, name, less_mean)
+                } else {
+                    None
+                };
+                (per_channel, per_node)
+            })
+            .collect();
         let n = self.topo.up.len();
-        let (el, _) = self.particles();
-        el.iter()
-            .map(|&e| {
-                let e = e as usize;
+        let mut values = Vec::with_capacity(el.len() * names.len());
+        for &e in &el {
+            let e = e as usize;
+            for (per_channel, per_node) in &fields {
                 let v = if e < n {
                     per_channel.as_ref().and_then(|v| v.get(e))
                 } else {
@@ -366,13 +388,11 @@ impl NetworkTracer {
                         .as_ref()
                         .and_then(|v| v.get(self.topo.nodes + e - n))
                 };
-                v.map_or(f32::NAN, |&x| {
-                    #[allow(clippy::cast_possible_truncation)]
-                    let y = x as f32;
-                    y
-                })
-            })
-            .collect()
+                #[allow(clippy::cast_possible_truncation)]
+                values.push(v.map_or(f32::NAN, |&x| x as f32));
+            }
+        }
+        (el, fr, values)
     }
 
     /// Load one day's link file (`flow`).

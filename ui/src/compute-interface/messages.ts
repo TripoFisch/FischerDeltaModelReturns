@@ -138,9 +138,9 @@ export interface Frame {
   certainty: number;
   /** The same in words, for the timeline. */
   words: Words;
-  /** Network reaches loaded so far. */
-  /** Other river reaches. */
+  /** Other river reaches loaded so far. */
   lines: LineFrame[];
+  /** Network reaches loaded so far. */
   networks: NetworkFrame[];
   /** Mesh reaches loaded so far. */
   meshes: MeshFrame[];
@@ -171,9 +171,9 @@ export interface Ready {
   /** Certainty at each published step from `start`, `step` s apart. */
   certainty: number[];
   step: number;
-  /** Network reaches (such as a tidal delta), by id: they arrive in later frames. */
   /** Other river reaches (tributaries), loading in the background. */
   lines: string[];
+  /** Network reaches (such as a tidal delta), by id: they arrive in later frames. */
   networks: string[];
   /** Mesh reaches (such as a bay), by id: they arrive in later frames. */
   meshes: string[];

@@ -104,24 +104,6 @@ impl Engine {
         self.core.borrow().length()
     }
 
-    /// Flow particles' chainage, m.
-    #[must_use]
-    pub fn particle_x(&self) -> Vec<f64> {
-        self.core.borrow().particle_snapshot().0
-    }
-
-    /// Flow particles' lateral position, -1..1.
-    #[must_use]
-    pub fn particle_lateral(&self) -> Vec<f32> {
-        self.core.borrow().particle_snapshot().1
-    }
-
-    /// Flow particles' speed, m/s.
-    #[must_use]
-    pub fn particle_speed(&self) -> Vec<f64> {
-        self.core.borrow().particle_snapshot().2
-    }
-
     /// Load one day's water-quality file (such as the river's temperature).
     ///
     /// # Errors
@@ -133,29 +115,50 @@ impl Engine {
             .map_err(|e| JsError::new(&e.to_string()))
     }
 
-    /// A field's value where each flow particle is (`NaN` where there is none).
+    /// Everything a frame draws of this reach, each worked out once (#98):
+    /// the flow particles, the parcels, and each of `fields` (water-quality
+    /// fields) where each flow particle is, `fields.len()` values per
+    /// particle; with `less_mean`, less each element's own mean over the
+    /// days held (water level, specification 8.4).
     #[must_use]
-    pub fn particle_values(&self, name: &str) -> Vec<f32> {
-        self.core.borrow().particle_values(name)
+    #[allow(clippy::needless_pass_by_value)] // wasm-bindgen passes a JavaScript array by value
+    pub fn frame(&self, fields: Vec<String>, less_mean: bool) -> RiverFrame {
+        let core = self.core.borrow();
+        let (particle_x, particle_lateral, particle_speed) = core.particle_snapshot();
+        let (parcel_x, parcel_concentration) = core.parcel_snapshot();
+        let names: Vec<&str> = fields.iter().map(String::as_str).collect();
+        RiverFrame {
+            particle_x,
+            particle_lateral,
+            particle_speed,
+            parcel_x,
+            parcel_concentration,
+            values: core.particle_fields(&names, less_mean),
+        }
     }
+}
 
+/// A river reach at one moment (`Engine::frame`).
+#[wasm_bindgen(getter_with_clone)]
+pub struct RiverFrame {
+    /// Flow particles' chainage, m.
+    #[wasm_bindgen(readonly)]
+    pub particle_x: Vec<f64>,
+    /// Flow particles' lateral position, -1..1.
+    #[wasm_bindgen(readonly)]
+    pub particle_lateral: Vec<f32>,
+    /// Flow particles' speed, m/s.
+    #[wasm_bindgen(readonly)]
+    pub particle_speed: Vec<f64>,
     /// Parcels in the water: chainage, m.
-    #[must_use]
-    pub fn parcel_x(&self) -> Vec<f64> {
-        self.core.borrow().parcel_snapshot().0
-    }
-
+    #[wasm_bindgen(readonly)]
+    pub parcel_x: Vec<f64>,
     /// Parcels in the water: concentration where each is, kg/m³.
-    #[must_use]
-    pub fn parcel_concentration(&self) -> Vec<f64> {
-        self.core.borrow().parcel_snapshot().1
-    }
-
-    /// Concentration in each element, kg/m³.
-    #[must_use]
-    pub fn concentration(&self) -> Vec<f64> {
-        self.core.borrow().concentration()
-    }
+    #[wasm_bindgen(readonly)]
+    pub parcel_concentration: Vec<f64>,
+    /// The fields asked for where each flow particle is, interleaved (`NaN` where there is none).
+    #[wasm_bindgen(readonly)]
+    pub values: Vec<f32>,
 }
 
 /// Parcels and flow particles moving through a channel network (a network reach).
@@ -241,12 +244,6 @@ impl NetworkEngine {
             .borrow_mut()
             .load_quality(bytes)
             .map_err(|e| JsError::new(&e.to_string()))
-    }
-
-    /// A field's value where each flow particle is (`NaN` where there is none).
-    #[must_use]
-    pub fn particle_values(&self, name: &str) -> Vec<f32> {
-        self.core.borrow().particle_values(name)
     }
 
     /// Load one day's link file.
@@ -370,18 +367,6 @@ impl NetworkEngine {
             .set_pool_water(q as usize, &pts, mixing);
     }
 
-    /// Each flow particle's place on its pool's water, flat (lon, lat), `NaN`
-    /// for one not in a pool with mapped water.
-    #[must_use]
-    pub fn particle_pool_positions(&self) -> Vec<f64> {
-        self.core
-            .borrow()
-            .particle_pool_positions()
-            .into_iter()
-            .flat_map(|(a, b)| [a, b])
-            .collect()
-    }
-
     /// Where another reach takes over part way along channels: for each cut,
     /// its channel, its place along it (0 to 1 from the upstream end) and
     /// whether the other reach's part is downstream (1) or upstream (0).
@@ -393,12 +378,6 @@ impl NetworkEngine {
             .map(|((&c, &a), &d)| (c as usize, a, d != 0))
             .collect();
         self.core.borrow_mut().set_cuts(&cuts);
-    }
-
-    /// The water in the channels now, m³.
-    #[must_use]
-    pub fn water_volume(&self) -> f64 {
-        self.core.borrow().water_volume()
     }
 
     /// Exports that carry on into another reach: each a junction index, or a
@@ -432,37 +411,61 @@ impl NetworkEngine {
         self.core.borrow().time()
     }
 
+    /// Everything a frame draws of this reach, each worked out once (#98):
+    /// the channels' velocities, the flow particles and parcels, and each
+    /// of `fields` where each flow particle is, `fields.len()` values per
+    /// particle; with `less_mean`, less each channel's (or pool's) own mean
+    /// over the days held (water level, specification 8.4).
     #[must_use]
-    pub fn particle_element(&self) -> Vec<u32> {
-        self.core.borrow().particles().0
+    #[allow(clippy::needless_pass_by_value)] // wasm-bindgen passes a JavaScript array by value
+    pub fn frame(&self, fields: Vec<String>, less_mean: bool) -> NetworkFrame {
+        let core = self.core.borrow();
+        let names: Vec<&str> = fields.iter().map(String::as_str).collect();
+        let (particle_element, particle_fraction, values) =
+            core.particle_snapshot(&names, less_mean);
+        let (parcel_element, parcel_fraction) = core.parcels();
+        NetworkFrame {
+            velocity: core.velocities(),
+            particle_element,
+            particle_fraction,
+            particle_pool: core
+                .particle_pool_positions()
+                .into_iter()
+                .flat_map(|(a, b)| [a, b])
+                .collect(),
+            parcel_element,
+            parcel_fraction,
+            parcel_concentration: core.parcel_concentration(),
+            values,
+        }
     }
+}
 
-    #[must_use]
-    pub fn particle_fraction(&self) -> Vec<f32> {
-        self.core.borrow().particles().1
-    }
-
-    #[must_use]
-    pub fn parcel_element(&self) -> Vec<u32> {
-        self.core.borrow().parcels().0
-    }
-
-    #[must_use]
-    pub fn parcel_fraction(&self) -> Vec<f32> {
-        self.core.borrow().parcels().1
-    }
-
-    /// Concentration where each parcel is, kg/m³, in the order of the parcel positions.
-    #[must_use]
-    pub fn parcel_concentration(&self) -> Vec<f64> {
-        self.core.borrow().parcel_concentration()
-    }
-
+/// A network reach at one moment (`NetworkEngine::frame`). Positions are an
+/// element index and a fraction along it, as for `NetworkEngine`.
+#[wasm_bindgen(getter_with_clone)]
+pub struct NetworkFrame {
     /// Each channel's mean velocity now, m/s, positive downstream.
-    #[must_use]
-    pub fn velocities(&self) -> Vec<f32> {
-        self.core.borrow().velocities()
-    }
+    #[wasm_bindgen(readonly)]
+    pub velocity: Vec<f32>,
+    #[wasm_bindgen(readonly)]
+    pub particle_element: Vec<u32>,
+    #[wasm_bindgen(readonly)]
+    pub particle_fraction: Vec<f32>,
+    /// Each flow particle's place on its pool's water, flat (lon, lat), `NaN`
+    /// for one not in a pool with mapped water.
+    #[wasm_bindgen(readonly)]
+    pub particle_pool: Vec<f64>,
+    #[wasm_bindgen(readonly)]
+    pub parcel_element: Vec<u32>,
+    #[wasm_bindgen(readonly)]
+    pub parcel_fraction: Vec<f32>,
+    /// Concentration where each parcel is, kg/m³, in the order of the parcel positions.
+    #[wasm_bindgen(readonly)]
+    pub parcel_concentration: Vec<f64>,
+    /// The fields asked for where each flow particle is, interleaved (`NaN` where there is none).
+    #[wasm_bindgen(readonly)]
+    pub values: Vec<f32>,
 }
 
 /// A 2D mesh reach (such as a bay), tracked by `fdmr_compute::mesh`.
@@ -583,12 +586,6 @@ impl MeshEngine {
         })
     }
 
-    /// The water on the mesh now, m³.
-    #[must_use]
-    pub fn water_volume(&self) -> f64 {
-        self.core.borrow().water_volume()
-    }
-
     pub fn clear_releases(&mut self) {
         self.core.borrow_mut().clear_releases();
     }
@@ -616,22 +613,6 @@ impl MeshEngine {
         self.core.borrow().time()
     }
 
-    #[must_use]
-    pub fn particle_triangle(&self) -> Vec<u32> {
-        self.core.borrow().particles().0
-    }
-
-    /// Two weights per particle (flat), as for positions above.
-    #[must_use]
-    pub fn particle_weights(&self) -> Vec<f32> {
-        self.core.borrow().particles().1
-    }
-
-    #[must_use]
-    pub fn particle_speed(&self) -> Vec<f32> {
-        self.core.borrow().particle_speeds()
-    }
-
     /// Load one day's water-quality file, to show its fields.
     ///
     /// # Errors
@@ -643,27 +624,52 @@ impl MeshEngine {
             .map_err(|e| JsError::new(&e.to_string()))
     }
 
-    /// A field's value where each flow particle is (`NaN` where there is none).
+    /// Everything a frame draws of this reach, each worked out once (#98):
+    /// the flow particles with their speeds, the parcels, and each of
+    /// `fields` where each flow particle is, `fields.len()` values per
+    /// particle; with `less_mean`, less each node's own mean over the days
+    /// held (water level, specification 8.4).
     #[must_use]
-    pub fn particle_values(&self, name: &str) -> Vec<f32> {
-        self.core.borrow().particle_values(name)
+    #[allow(clippy::needless_pass_by_value)] // wasm-bindgen passes a JavaScript array by value
+    pub fn frame(&self, fields: Vec<String>, less_mean: bool) -> MeshFrame {
+        let core = self.core.borrow();
+        let names: Vec<&str> = fields.iter().map(String::as_str).collect();
+        let (particle_triangle, particle_weights, particle_speed, values) =
+            core.particle_snapshot(&names, less_mean);
+        let (parcel_triangle, parcel_weights) = core.parcels();
+        MeshFrame {
+            particle_triangle,
+            particle_weights,
+            particle_speed,
+            parcel_triangle,
+            parcel_weights,
+            parcel_concentration: core.parcel_concentration(),
+            values,
+        }
     }
+}
 
-    #[must_use]
-    pub fn parcel_triangle(&self) -> Vec<u32> {
-        self.core.borrow().parcels().0
-    }
-
-    #[must_use]
-    pub fn parcel_weights(&self) -> Vec<f32> {
-        self.core.borrow().parcels().1
-    }
-
+/// A mesh reach at one moment (`MeshEngine::frame`). Positions are a
+/// triangle and two barycentric weights (flat), as for `MeshEngine`.
+#[wasm_bindgen(getter_with_clone)]
+pub struct MeshFrame {
+    #[wasm_bindgen(readonly)]
+    pub particle_triangle: Vec<u32>,
+    #[wasm_bindgen(readonly)]
+    pub particle_weights: Vec<f32>,
+    /// Each flow particle's speed now, m/s.
+    #[wasm_bindgen(readonly)]
+    pub particle_speed: Vec<f32>,
+    #[wasm_bindgen(readonly)]
+    pub parcel_triangle: Vec<u32>,
+    #[wasm_bindgen(readonly)]
+    pub parcel_weights: Vec<f32>,
     /// Depth-averaged concentration where each parcel is, kg/m³.
-    #[must_use]
-    pub fn parcel_concentration(&self) -> Vec<f64> {
-        self.core.borrow().parcel_concentration()
-    }
+    #[wasm_bindgen(readonly)]
+    pub parcel_concentration: Vec<f64>,
+    /// The fields asked for where each flow particle is, interleaved (`NaN` where there is none).
+    #[wasm_bindgen(readonly)]
+    pub values: Vec<f32>,
 }
 
 /// A region's reaches run together (`fdmr_compute::region`): the region steps

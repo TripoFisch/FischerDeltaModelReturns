@@ -368,7 +368,11 @@ impl MeshTracer {
     }
 
     fn sample(&self, now: &Now, t: usize, x: f64, y: f64) -> Sample {
-        let l = self.bary(t, x, y);
+        self.sample_at(now, t, self.bary(t, x, y))
+    }
+
+    /// `sample` at a point of triangle `t` given by its barycentric weights.
+    fn sample_at(&self, now: &Now, t: usize, l: [f64; 3]) -> Sample {
         let n = self.topo.tri[t];
         let at = |f: &[f64]| l[0] * f[n[0]] + l[1] * f[n[1]] + l[2] * f[n[2]];
         let h = at(&now.h);
@@ -677,51 +681,72 @@ impl MeshTracer {
     /// end of the fields, the last published.
     #[must_use]
     pub fn particle_values(&self, name: &str) -> Vec<f32> {
-        let series = if self.quality.has(name) {
-            &self.quality
-        } else {
-            &self.fields
-        };
-        let at = series
-            .has(name)
-            .then(|| series.end().map(|end| self.time.min(end)))
-            .flatten()
-            .and_then(|t| series.at(t, name));
-        self.flow
-            .places
-            .iter()
-            .filter_map(|p| match *p {
-                MeshPlace::In(t, x, y) => Some(at.as_ref().map_or(f32::NAN, |v| {
-                    let l = self.bary(t, x, y);
-                    let n = self.topo.tri[t];
-                    #[allow(clippy::cast_possible_truncation)]
-                    let y = (l[0] * v[n[0]] + l[1] * v[n[1]] + l[2] * v[n[2]]) as f32;
-                    y
-                })),
-                MeshPlace::Gone(_) => None,
-            })
-            .collect()
+        self.particle_snapshot(&[name], false).3
     }
 
     /// Each flow particle's speed now, m/s, in the order of `particles()`
     /// (net of the tides in net-flow mode, as the particles move).
     #[must_use]
     pub fn particle_speeds(&self) -> Vec<f32> {
-        let Some(now) = self.particle_conditions(self.time) else {
-            return vec![0.0; self.flow.len()];
-        };
-        self.flow
-            .places
+        self.particle_snapshot(&[], false).2
+    }
+
+    /// The flow particles as `particles()` gives them, each one's speed as
+    /// `particle_speeds`, and each named field's value where it is, as
+    /// `particle_values` gives it, interleaved (`names.len()` values per
+    /// particle, in the order of `names`): each particle's barycentric
+    /// weights worked out once, for a frame. With `less_mean`, each node's
+    /// value less its own mean over the days held (water level either side
+    /// of its mean, specification 8.4).
+    #[must_use]
+    pub fn particle_snapshot(
+        &self,
+        names: &[&str],
+        less_mean: bool,
+    ) -> (Vec<u32>, Vec<f32>, Vec<f32>, Vec<f32>) {
+        let now = self.particle_conditions(self.time);
+        let fields: Vec<Option<Vec<f64>>> = names
             .iter()
-            .filter_map(|p| match *p {
-                MeshPlace::In(t, x, y) => {
-                    let s = self.sample(&now, t, x, y);
-                    #[allow(clippy::cast_possible_truncation)]
-                    Some(s.u.hypot(s.v) as f32)
-                }
-                MeshPlace::Gone(_) => None,
+            .map(|&name| {
+                let series = if self.quality.has(name) {
+                    &self.quality
+                } else {
+                    &self.fields
+                };
+                series
+                    .has(name)
+                    .then(|| series.end().map(|end| self.time.min(end)))
+                    .flatten()
+                    .and_then(|t| series.field_at(t, name, less_mean))
             })
-            .collect()
+            .collect();
+        let count = self.flow.places.len();
+        let (mut tri, mut weights) = (Vec::with_capacity(count), Vec::with_capacity(2 * count));
+        let mut speeds = Vec::with_capacity(count);
+        let mut values = Vec::with_capacity(count * names.len());
+        for p in &self.flow.places {
+            let MeshPlace::In(t, x, y) = *p else {
+                continue;
+            };
+            let l = self.bary(t, x, y);
+            let n = self.topo.tri[t];
+            #[allow(clippy::cast_possible_truncation)]
+            {
+                tri.push(t as u32);
+                weights.push(l[1] as f32);
+                weights.push(l[2] as f32);
+                speeds.push(now.as_ref().map_or(0.0, |now| {
+                    let s = self.sample_at(now, t, l);
+                    s.u.hypot(s.v) as f32
+                }));
+                for f in &fields {
+                    values.push(f.as_ref().map_or(f32::NAN, |v| {
+                        (l[0] * v[n[0]] + l[1] * v[n[1]] + l[2] * v[n[2]]) as f32
+                    }));
+                }
+            }
+        }
+        (tri, weights, speeds, values)
     }
 
     /// Speed at every node at the current time, m/s (for colouring the water).
@@ -902,6 +927,17 @@ mod tests {
             .particle_values("no such field")
             .iter()
             .all(|v| v.is_nan()));
+        // A frame's one pass gives the same places and values, two fields per particle.
+        let (tri2, w2, speeds, both) = t.particle_snapshot(&["temperature", "level"], false);
+        assert_eq!((&tri2, &w2), (&tri, &w));
+        assert_eq!(speeds, t.particle_speeds());
+        assert_eq!(both.len(), 2 * tri.len());
+        for (pair, &v) in both.as_chunks::<2>().0.iter().zip(&temp) {
+            assert!((pair[0] - v).abs() < 1e-6 && pair[1].abs() < 1e-6);
+        }
+        // Less each node's own mean: the temperature holds steady, so nothing is left.
+        let (.., less) = t.particle_snapshot(&["temperature"], true);
+        assert!(less.iter().all(|v| v.abs() < 1e-4), "{less:?}");
     }
 
     #[test]

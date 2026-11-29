@@ -3,12 +3,17 @@
 
 use fdmr_format::{FieldFile, FormatError};
 use fdmr_math::signal::godin;
+use std::cell::RefCell;
+use std::collections::HashMap;
 
 /// A reach's day files of one kind (such as a network's channels, or a mesh's nodes).
 #[derive(Debug, Default)]
 pub(crate) struct Series {
     pub(crate) elements: usize,
     days: Vec<FieldFile>,
+    /// Each field's mean per element over the days held (`mean`), worked out
+    /// when first asked for and kept until a day is added.
+    means: RefCell<HashMap<String, Vec<f64>>>,
 }
 
 impl Series {
@@ -35,6 +40,7 @@ impl Series {
         self.elements = f.elements as usize;
         let at = self.days.partition_point(|d| d.t0 < f.t0);
         self.days.insert(at, f);
+        self.means.get_mut().clear();
     }
 
     /// Whether no day is held.
@@ -87,6 +93,7 @@ impl Series {
         let mut out = Series {
             elements: self.elements,
             days: self.days.clone(),
+            means: RefCell::default(),
         };
         let Some(first) = self.days.first() else {
             return out;
@@ -158,6 +165,51 @@ impl Series {
                 .collect(),
         )
     }
+
+    /// Each element's mean of a field over every step of every day held,
+    /// missing values (NaN) left out; NaN for an element with none.
+    fn mean(&self, name: &str) -> Vec<f64> {
+        let mut sum = vec![0.0; self.elements];
+        let mut count = vec![0u32; self.elements];
+        if self.elements == 0 {
+            return sum;
+        }
+        for d in &self.days {
+            let Some(f) = d.field(name) else {
+                continue;
+            };
+            for row in f.values.chunks_exact(self.elements).take(d.steps as usize) {
+                for ((s, k), &v) in sum.iter_mut().zip(&mut count).zip(row) {
+                    if v.is_finite() {
+                        *s += f64::from(v);
+                        *k += 1;
+                    }
+                }
+            }
+        }
+        sum.iter()
+            .zip(&count)
+            .map(|(s, &k)| if k > 0 { s / f64::from(k) } else { f64::NAN })
+            .collect()
+    }
+
+    /// A field at `t` as `at` gives it; with `less_mean`, each element's
+    /// value less its own mean over the days held (`mean`): water level
+    /// "either side of mean level" (specification 8.4), the same at a place
+    /// whichever particles are there.
+    pub(crate) fn field_at(&self, t: f64, name: &str, less_mean: bool) -> Option<Vec<f64>> {
+        let mut v = self.at(t, name)?;
+        if less_mean {
+            let mut means = self.means.borrow_mut();
+            let m = means
+                .entry(name.to_owned())
+                .or_insert_with(|| self.mean(name));
+            for (x, m) in v.iter_mut().zip(m.iter()) {
+                *x -= m;
+            }
+        }
+        Some(v)
+    }
 }
 
 #[cfg(test)]
@@ -224,5 +276,42 @@ mod tests {
         // A field the days do not hold is missing, not a panic (a layer
         // asking a reach for a field it does not publish).
         assert!(m.at(2.5 * 86_400.0, "ssc").is_none());
+    }
+
+    #[test]
+    fn level_less_mean_is_each_elements_own_over_the_days_held() {
+        // Two elements over two days of two steps: element 0 at 1, 2 then 3, 4
+        // (mean 2.5); element 1 at 10 with one step missing (mean 10).
+        let mut s = Series::default();
+        for (d, values) in [
+            (0i64, vec![1.0f32, 10.0, 2.0, f32::NAN]),
+            (1, vec![3.0, 10.0, 4.0, 10.0]),
+        ] {
+            let f = FieldFile {
+                reach: "test".into(),
+                dims: 1,
+                elements: 2,
+                layers: 1,
+                steps: 2,
+                t0: d * 7200,
+                step_s: 3600,
+                fields: vec![Field {
+                    name: "level".into(),
+                    unit: "m".into(),
+                    encoding: Encoding::F32,
+                    values,
+                }],
+            };
+            let mut b = Vec::new();
+            f.write_to(&mut b).unwrap();
+            s.load_day(&b, &[]).unwrap();
+        }
+        let got = s.field_at(7200.0, "level", true).unwrap();
+        assert!(
+            (got[0] - 0.5).abs() < 1e-9 && got[1].abs() < 1e-9,
+            "{got:?}"
+        );
+        assert_eq!(s.field_at(7200.0, "level", false).unwrap(), vec![3.0, 10.0]);
+        assert!(s.field_at(7200.0, "ssc", true).is_none());
     }
 }

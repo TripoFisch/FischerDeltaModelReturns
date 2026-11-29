@@ -31,18 +31,9 @@ const MAX_DRAWN_PARCELS = 4000;
 
 // Concentration on a log scale; the low end is still a strong colour (spec 8.4).
 const POLLUTANT_STOPS: [number, string][] = [[-6, "#5b2a86"], [-4, "#b5338a"], [-2, "#f26a4f"], [0, "#fde74c"]];
-const NEUTRAL = "#9aa7b4";
-
-/** `colour` faded toward neutral as certainty falls (spec 8.4). */
-function faded(colour: string, certainty: number): string {
-  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const a = rgb(colour), b = rgb(NEUTRAL);
-  const c = Math.max(0, Math.min(1, certainty));
-  return "#" + a.map((v, i) => Math.round(v * c + b[i] * (1 - c)).toString(16).padStart(2, "0")).join("");
-}
 
 function pollutantColour(certainty: number): ExpressionSpecification {
-  return ["interpolate", ["linear"], ["get", "c"], ...POLLUTANT_STOPS.flatMap(([v, h]) => [v, faded(h, certainty)])] as ExpressionSpecification;
+  return ["interpolate", ["linear"], ["get", "c"], ...POLLUTANT_STOPS.flatMap(([v, h]) => [v, fade(h, certainty)])] as ExpressionSpecification;
 }
 /** Maps whose style has loaded. Once it has, layers can be added at any time;
  * `isStyleLoaded()` is no guide, as it reads false while any source is updating,
