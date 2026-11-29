@@ -510,7 +510,7 @@ Checked: Read 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/offshore_sources.toml:61`: 5. Waves. The San Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142):
+- `regions/sf-bay-delta/offshore_sources.toml:75`: 5. Waves. The San Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142):
 
 ## csanady1982
 
@@ -1240,7 +1240,7 @@ Checked: Listing and GRIB2 index read 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/offshore_sources.toml:66`: ref:gfswave) West Coast grid, GRIB2, 1/6 degree (about 5 x 7 points over
+- `regions/sf-bay-delta/offshore_sources.toml:80`: ref:gfswave) West Coast grid, GRIB2, 1/6 degree (about 5 x 7 points over
 
 ## ndbc
 
@@ -1290,6 +1290,7 @@ Used in:
 
 - `regions/sf-bay-delta/bay.toml:26`: the boundary's tilt (#105, ref:sfbofs_ctl; regions/sf-bay-delta/offshore_sources.toml). Regressed on the pseudo-stress of
 - `regions/sf-bay-delta/bay.toml:428`: offset (#105, ref:sfbofs_ctl), so there the check of the slow level is not
+- `regions/sf-bay-delta/bay.toml:466`: ref:sfbofs_ctl): this check is what judges them. Scored as a whole and in
 - `regions/sf-bay-delta/offshore_sources.toml:18`: Sources: the operational code's control files (ref:sfbofs_ctl), NOAA's model
 
 ## noaa_coops
@@ -1350,7 +1351,7 @@ Checked: Station list and each one's latest data read 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/offshore_sources.toml:77`: 6. Current meters (CO-OPS's San Francisco Bay PORTS, ref:sfports_currents):
+- `regions/sf-bay-delta/offshore_sources.toml:91`: 6. Current meters (CO-OPS's San Francisco Bay PORTS, ref:sfports_currents):
 
 ## wcofs
 
@@ -1553,7 +1554,7 @@ Checked: Metadata read 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/offshore_sources.toml:68`: 384 h; the global 0.5 degree WW3 on ERDDAP (ref:ww3_global_erddap) only as an
+- `regions/sf-bay-delta/offshore_sources.toml:82`: 384 h; the global 0.5 degree WW3 on ERDDAP (ref:ww3_global_erddap) only as an
 
 ## partheniades1965
 
@@ -2081,6 +2082,20 @@ Used in:
 
 - `python/fdmr_adapters/hfradar.py:9`: References: ref:hfradar (references.toml).
 - `regions/sf-bay-delta/bay.toml:448`: for legal use"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,
+- `regions/sf-bay-delta/offshore_sources.toml:63`: three months. The 500 m product (ref:hfradar) covers only the Bay and the
+
+## hfradar_w2
+
+U.S. Integrated Ocean Observing System, High-Frequency Radar Network (2026). Near-real-time surface ocean currents, U.S. West Coast, 2 km, hourly (ERDDAP dataset ucsdHfrW2); also ucsdHfrW6 (6 km) and ucsdHfrW1 (1 km). https://coastwatch.pfeg.noaa.gov/erddap/griddap/ucsdHfrW2.html
+
+*A rolling window of about three months; the top metre or so of the water.*
+
+Checked: 48 hours over the Gulf of the Farallones read 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/bay.toml:459`: ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
+- `regions/sf-bay-delta/offshore_sources.toml:62`: ref:hfradar_w2): hourly total vectors, each product a rolling window of about
 
 ## unesco1981
 

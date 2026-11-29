@@ -454,3 +454,27 @@ server = "https://coastwatch.pfeg.noaa.gov/erddap"
 dataset = "ucsdHfrW500"
 box = [37.76, 37.93, -122.52, -122.33]
 near_m = 400.0
+
+# The same check offshore (issue #106), now that the mesh reaches NOAA's own
+# ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
+# metre), whose cells cover the Gulf of the Farallones out past the mesh
+# (#105, checked 29 Nov 2026: over the last 48 hours, 769 of its cells in
+# 37.3-38.2 N, -123.6 to -122.5 W held data at least half the hours, out to
+# -123.59). Its 6 km product was not being served that day; the 1 km product
+# reaches only 12 km out (-122.85). NOAA imposes no current at its open
+# boundary, so its offshore currents that are not tide are its own (#105,
+# ref:sfbofs_ctl): this check is what judges them. Scored as a whole and in
+# three boxes (south, north, west, east): the Gate and its bar, the Gulf, and
+# the water within about 15 km of NOAA's boundary. A cell counts if a mesh node
+# lies within `near_m`, half the cell.
+[[currents_checks]]
+name = "Offshore, 2 km radar"
+server = "https://coastwatch.pfeg.noaa.gov/erddap"
+dataset = "ucsdHfrW2"
+box = [37.55, 38.05, -123.05, -122.45]
+near_m = 1000.0
+regions = [
+  { name = "the Gate and its bar", box = [37.74, 37.86, -122.60, -122.45] },
+  { name = "the Gulf", box = [37.55, 38.05, -122.85, -122.60] },
+  { name = "near NOAA's boundary", box = [37.55, 38.05, -123.05, -122.85] },
+]

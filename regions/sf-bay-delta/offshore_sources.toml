@@ -58,6 +58,20 @@ surface_bytes_mb = { whole_files = 7070.0, whole_chunks = 679.0, row_spans = 20.
 has = ["zeta", "ubar", "vbar", "u", "v", "w", "temp", "salt", "Pair", "Uwind", "Vwind"]
 lacks = ["omega", "AKt", "AKv", "AKs", "Hsbl", "Hbbl"]
 
+# 4. Offshore HF radar (the US IOOS network through NOAA CoastWatch's ERDDAP,
+# ref:hfradar_w2): hourly total vectors, each product a rolling window of about
+# three months. The 500 m product (ref:hfradar) covers only the Bay and the
+# Gate; the 1 km one reaches 12 km out (nothing west of -122.85, 28 Nov 2026);
+# the 2 km one covers the Gulf of the Farallones out past NOAA's boundary
+# (769 cells in the box held data at least half of 48 hours, 29 Nov 2026), and
+# is the one bay.toml's offshore check uses; the 6 km one was not being served
+# on 29 Nov 2026 (CoastWatch reloading its datasets after a restart).
+[hfradar_offshore]
+products = { ucsdHfrW500 = 0.5, ucsdHfrW1 = 1.0, ucsdHfrW2 = 2.0, ucsdHfrW6 = 6.0 }   # grid, km
+used = "ucsdHfrW2"
+w1_west_limit = -122.854
+w2_cells_half_the_hours = 769   # of 2,703 in 37.3-38.2 N, -123.6 to -122.5 W, 48 hours to 15:00Z 29 Nov 2026
+
 # 5. Waves. The San Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142):
 # significant height, peak and mean periods and peak direction every 30
 # minutes, its spectra, sea temperature, and a surface current at 0.75 m

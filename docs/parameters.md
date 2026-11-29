@@ -95,6 +95,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [171](../regions/sf-bay-delta/bay.toml#L171) | `quality`<br>`near_m` | `2000.0` | a station further than this from every node is not used |
 | | **`currents_check`** | | The mesh's currents checked against measured surface currents (issue #8): the US IOOS high-frequency radar network's 500 m West Coast product, hourly, through NOAA CoastWatch's ERDDAP (checked 26 Nov 2026: current to within hours; licence "may be used and redistributed for free but is not intended for legal use"; [hfradar](references.md#hfradar); Terrill et al. 2006, Proc. MTS/IEEE Oceans, [terrill2006](references.md#terrill2006)). It covers the Central Bay and the Golden Gate, 37.79-37.90 N; San Pablo Bay has none. Box: south, north, west, east (degrees). |
 | [456](../regions/sf-bay-delta/bay.toml#L456) | `currents_check`<br>`near_m` | `400.0` |  |
+| | **`currents_checks[1]`** | | The same check offshore (issue #106), now that the mesh reaches NOAA's own ocean edge: the network's 2 km West Coast product ([hfradar_w2](references.md#hfradar_w2); the top metre), whose cells cover the Gulf of the Farallones out past the mesh (#105, checked 29 Nov 2026: over the last 48 hours, 769 of its cells in 37.3-38.2 N, -123.6 to -122.5 W held data at least half the hours, out to -123.59). Its 6 km product was not being served that day; the 1 km product reaches only 12 km out (-122.85). NOAA imposes no current at its open boundary, so its offshore currents that are not tide are its own (#105, [sfbofs_ctl](references.md#sfbofs_ctl)): this check is what judges them. Scored as a whole and in three boxes (south, north, west, east): the Gate and its bar, the Gulf, and the water within about 15 km of NOAA's boundary. A cell counts if a mesh node lies within `near_m`, half the cell. |
+| [475](../regions/sf-bay-delta/bay.toml#L475) | `currents_checks[1]`<br>`near_m` | `1000.0` |  |
 
 ### blooms.toml
 
@@ -753,10 +755,17 @@ Every number the model is set with: in each region's settings and among the mode
 | [53](../regions/sf-bay-delta/offshore_sources.toml#L53) | `wcofs`<br>`surface_bytes_mb.whole_chunks` | `679.0` | Bytes per cycle for u, v, temp, salt and zeta in the box (MB), by route: |
 | [53](../regions/sf-bay-delta/offshore_sources.toml#L53) | `wcofs`<br>`surface_bytes_mb.row_spans` | `20.0` | Bytes per cycle for u, v, temp, salt and zeta in the box (MB), by route: |
 | [53](../regions/sf-bay-delta/offshore_sources.toml#L53) | `wcofs`<br>`surface_bytes_mb.opendap` | `2.1` | Bytes per cycle for u, v, temp, salt and zeta in the box (MB), by route: |
+| | **`hfradar_offshore`** | | 4. Offshore HF radar (the US IOOS network through NOAA CoastWatch's ERDDAP, [hfradar_w2](references.md#hfradar_w2)): hourly total vectors, each product a rolling window of about three months. The 500 m product ([hfradar](references.md#hfradar)) covers only the Bay and the Gate; the 1 km one reaches 12 km out (nothing west of -122.85, 28 Nov 2026); the 2 km one covers the Gulf of the Farallones out past NOAA's boundary (769 cells in the box held data at least half of 48 hours, 29 Nov 2026), and is the one bay.toml's offshore check uses; the 6 km one was not being served on 29 Nov 2026 (CoastWatch reloading its datasets after a restart). |
+| [70](../regions/sf-bay-delta/offshore_sources.toml#L70) | `hfradar_offshore`<br>`products.ucsdHfrW500` | `0.5` | grid, km |
+| [70](../regions/sf-bay-delta/offshore_sources.toml#L70) | `hfradar_offshore`<br>`products.ucsdHfrW1` | `1.0` | grid, km |
+| [70](../regions/sf-bay-delta/offshore_sources.toml#L70) | `hfradar_offshore`<br>`products.ucsdHfrW2` | `2.0` | grid, km |
+| [70](../regions/sf-bay-delta/offshore_sources.toml#L70) | `hfradar_offshore`<br>`products.ucsdHfrW6` | `6.0` | grid, km |
+| [72](../regions/sf-bay-delta/offshore_sources.toml#L72) | `hfradar_offshore`<br>`w1_west_limit` | `-122.854` |  |
+| [73](../regions/sf-bay-delta/offshore_sources.toml#L73) | `hfradar_offshore`<br>`w2_cells_half_the_hours` | `769` | of 2,703 in 37.3-38.2 N, -123.6 to -122.5 W, 48 hours to 15:00Z 29 Nov 2026 |
 | | **`waves`** | | 5. Waves. The San Francisco Bar buoy (CDIP 142, NDBC 46237, [cdip142](references.md#cdip142)): significant height, peak and mean periods and peak direction every 30 minutes, its spectra, sea temperature, and a surface current at 0.75 m every 10 minutes (direction convention not yet checked), through CDIP's THREDDS and NDBC's realtime files. Forecast: NOAA's GFS-Wave (WAVEWATCH III, [gfswave](references.md#gfswave)) West Coast grid, GRIB2, 1/6 degree (about 5 x 7 points over the box), cycles 00, 06, 12, 18 UTC, hourly to 120 h then 3-hourly to 384 h; the global 0.5 degree WW3 on ERDDAP ([ww3_global_erddap](references.md#ww3_global_erddap)) only as an offshore edge. |
-| [72](../regions/sf-bay-delta/offshore_sources.toml#L72) | `waves`<br>`buoy_depth_m` | `16.5` |  |
-| [74](../regions/sf-bay-delta/offshore_sources.toml#L74) | `waves`<br>`forecast_hours` | `384` |  |
-| [75](../regions/sf-bay-delta/offshore_sources.toml#L75) | `waves`<br>`forecast_hourly_to` | `120` |  |
+| [86](../regions/sf-bay-delta/offshore_sources.toml#L86) | `waves`<br>`buoy_depth_m` | `16.5` |  |
+| [88](../regions/sf-bay-delta/offshore_sources.toml#L88) | `waves`<br>`forecast_hours` | `384` |  |
+| [89](../regions/sf-bay-delta/offshore_sources.toml#L89) | `waves`<br>`forecast_hourly_to` | `120` |  |
 
 ### overlays.toml
 
