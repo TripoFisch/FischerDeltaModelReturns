@@ -352,8 +352,13 @@ impl std::error::Error for NetworkError {}
 pub enum StepError {
     /// A channel point ran dry (no area).
     Dry { channel: usize, point: usize },
-    /// Newton's method did not settle within the allowed iterations.
-    NoConvergence { iterations: usize, change: f64 },
+    /// Newton's method did not settle within the allowed iterations; `at`
+    /// is where the last change was largest.
+    NoConvergence {
+        iterations: usize,
+        change: f64,
+        at: Place,
+    },
     /// A linear system had no unique solution (in a channel, or the network's).
     Singular,
 }
@@ -362,10 +367,14 @@ impl fmt::Display for StepError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Dry { channel, point } => write!(f, "channel {channel} ran dry at point {point}"),
-            Self::NoConvergence { iterations, change } => {
+            Self::NoConvergence {
+                iterations,
+                change,
+                at,
+            } => {
                 write!(
                     f,
-                    "no convergence in {iterations} iterations (last change {change:.3e})"
+                    "no convergence in {iterations} iterations (last change {change:.3e}, largest at {at})"
                 )
             }
             Self::Singular => f.write_str("a singular system"),
@@ -374,6 +383,27 @@ impl fmt::Display for StepError {
 }
 
 impl std::error::Error for StepError {}
+
+/// A place in the network, for saying where a step went wrong.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Place {
+    #[default]
+    Nowhere,
+    Node(usize),
+    Element(usize, usize),
+    Channel(usize, usize),
+}
+
+impl fmt::Display for Place {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Nowhere => f.write_str("no one place"),
+            Self::Node(n) => write!(f, "node {n}"),
+            Self::Element(e, k) => write!(f, "element {e} unknown {k}"),
+            Self::Channel(c, j) => write!(f, "channel {c} point {j}"),
+        }
+    }
+}
 
 /// How a step is solved.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -408,6 +438,37 @@ pub struct Forcing {
 }
 
 impl Forcing {
+    /// The forcing a fraction `f` of the way from `a` to `b`: levels, flows
+    /// and parameters drawn linearly (a level set in only one is taken as set).
+    #[must_use]
+    pub fn between(a: &Self, b: &Self, f: f64) -> Self {
+        let mix = |x: f64, y: f64| x + f * (y - x);
+        Self {
+            stage: a
+                .stage
+                .iter()
+                .zip(&b.stage)
+                .map(|(x, y)| match (x, y) {
+                    (Some(x), Some(y)) => Some(mix(*x, *y)),
+                    (None, y) => *y,
+                    (x, None) => *x,
+                })
+                .collect(),
+            inflow: a
+                .inflow
+                .iter()
+                .zip(&b.inflow)
+                .map(|(x, y)| mix(*x, *y))
+                .collect(),
+            params: a
+                .params
+                .iter()
+                .zip(&b.params)
+                .map(|(pa, pb)| pa.iter().zip(pb).map(|(x, y)| mix(*x, *y)).collect())
+                .collect(),
+        }
+    }
+
     /// No set levels and no flows from outside, for `nodes` nodes.
     #[must_use]
     pub fn none(nodes: usize) -> Self {
@@ -693,6 +754,7 @@ impl Network {
             el.predict(&mut state.elements[e], &|n| nz[n], dt, params);
         }
         let mut change = f64::INFINITY;
+        let mut worst = Place::Nowhere;
         for iteration in 1..=set.max_iterations {
             // 1. Each channel: every point's change as x0 + xu dZ_up + xd dZ_down.
             let mut sweeps: Vec<[Vec<f64>; 3]> = Vec::with_capacity(self.channels.len());
@@ -780,15 +842,22 @@ impl Network {
             let mut dz_max: f64 = 0.0;
             let mut dq_max: f64 = 0.0;
             let mut q_max: f64 = 1.0;
+            let (mut big_z, mut big_q) = ((0.0, Place::Nowhere), (0.0, Place::Nowhere));
             for (n, z) in state.node_z.iter_mut().enumerate() {
                 *z += d(n);
                 dz_max = dz_max.max(d(n).abs());
+                if d(n).abs() > big_z.0 {
+                    big_z = (d(n).abs(), Place::Node(n));
+                }
             }
             for (e, el) in self.elements.iter().enumerate() {
                 for (k, u) in state.elements[e].iter_mut().enumerate().take(el.size()) {
                     let v = d(self.offset[e] + k);
                     *u += v;
                     dq_max = dq_max.max(v.abs());
+                    if v.abs() > big_q.0 {
+                        big_q = (v.abs(), Place::Element(e, k));
+                    }
                 }
             }
             for (ci, c) in self.channels.iter().enumerate() {
@@ -802,6 +871,12 @@ impl Network {
                     dq_max = dq_max.max(dq.abs());
                     dz_max = dz_max.max(dz.abs());
                     q_max = q_max.max(state.q[ci][j].abs());
+                    if dz.abs() > big_z.0 {
+                        big_z = (dz.abs(), Place::Channel(ci, j));
+                    }
+                    if dq.abs() > big_q.0 {
+                        big_q = (dq.abs(), Place::Channel(ci, j));
+                    }
                 }
                 // The ends stand at their nodes' levels exactly.
                 let m = c.sections.len();
@@ -809,6 +884,11 @@ impl Network {
                 state.z[ci][m - 1] = state.node_z[c.down];
             }
             change = dz_max.max(dq_max / q_max);
+            worst = if dz_max >= dq_max / q_max {
+                big_z.1
+            } else {
+                big_q.1
+            };
             if dz_max < set.tolerance && dq_max < set.tolerance * q_max {
                 for (e, el) in self.elements.iter().enumerate() {
                     let params = forcing.params.get(e).map_or(&[][..], Vec::as_slice);
@@ -820,7 +900,40 @@ impl Network {
         Err(StepError::NoConvergence {
             iterations: set.max_iterations,
             change,
+            at: worst,
         })
+    }
+
+    /// Advance `state` by `dt`, as `step`, but when a step fails (no
+    /// convergence, a dry point or a singular system) take it again as two
+    /// half steps, the forcing drawn linearly between `before` (its values at
+    /// the old time) and `after`, halving again up to `halvings` times. A
+    /// standard remedy for a step too long for a sharp change, such as a gate
+    /// shutting (#120). Returns the steps taken.
+    ///
+    /// # Errors
+    /// The step's error, if it fails even cut into 2^`halvings` parts.
+    pub fn step_adaptive(
+        &self,
+        state: &mut State,
+        dt: f64,
+        before: &Forcing,
+        after: &Forcing,
+        set: &Settings,
+        halvings: u32,
+    ) -> Result<usize, StepError> {
+        let saved = state.clone();
+        match self.step(state, dt, after, set) {
+            Ok(_) => Ok(1),
+            Err(e) if halvings == 0 => Err(e),
+            Err(_) => {
+                *state = saved;
+                let mid = Forcing::between(before, after, 0.5);
+                let a = self.step_adaptive(state, dt / 2.0, before, &mid, set, halvings - 1)?;
+                let b = self.step_adaptive(state, dt / 2.0, &mid, after, set, halvings - 1)?;
+                Ok(a + b)
+            }
+        }
     }
 
     /// One channel's linearised equations, solved for its points' changes

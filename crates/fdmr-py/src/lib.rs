@@ -424,7 +424,8 @@ fn saint_venant_run(
     };
     let every = every.max(1);
     let (mut out_z, mut out_q, mut out_e) = (Vec::new(), Vec::new(), Vec::new());
-    for i in 0..steps {
+    // The forcing at the step's end, and at its start (for a step taken in parts).
+    let fill = |f: &mut Forcing, i: usize| {
         f.stage.iter_mut().for_each(|x| *x = None);
         for (n, v) in &stage {
             f.stage[*n] = Some(v[i]);
@@ -436,16 +437,34 @@ fn saint_venant_run(
         for (e, k, v) in &params {
             f.params[*e][*k] = v[i];
         }
-        net.step(&mut s, dt, &f, &set)
+    };
+    let mut before = f.clone();
+    fill(&mut before, 0);
+    let mut in_parts = 0usize;
+    for i in 0..steps {
+        fill(&mut f, i);
+        let taken = net
+            .step_adaptive(&mut s, dt, &before, &f, &set, HALVINGS)
             .map_err(|e| err(format!("step {i}: {e}")))?;
+        if taken > 1 {
+            in_parts += 1;
+        }
+        std::mem::swap(&mut before, &mut f);
         if (i + 1) % every == 0 {
             out_z.push(s.node_z.clone());
             out_q.push(s.q.iter().flat_map(|q| [q[0], q[q.len() - 1]]).collect());
             out_e.push(net.element_summary(&s));
         }
     }
+    if in_parts > 0 {
+        eprintln!("saint_venant_run: {in_parts} of {steps} steps taken in parts");
+    }
     Ok((out_z, out_q, out_e))
 }
+
+/// How many times a failing step is halved before the run gives up (#120):
+/// up to 16 parts.
+const HALVINGS: u32 = 4;
 
 #[pymodule]
 fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {

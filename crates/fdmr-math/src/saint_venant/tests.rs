@@ -456,3 +456,45 @@ fn a_basin_behind_a_wide_breach_follows_a_slow_tide() {
     }
     assert!(worst < 0.015, "basin off the tide by {worst} m");
 }
+
+#[test]
+fn a_step_taken_in_parts_matches_its_halves_and_a_whole_step_that_works() {
+    // A tide in a closed channel: where a whole step converges, the adaptive
+    // step is that step; taken as two halves by hand with the forcing drawn
+    // between, it matches step_adaptive forced to split (one more failure
+    // than the whole step allows: no iterations).
+    let c = Channel {
+        up: 0,
+        down: 1,
+        length: 20_000.0,
+        manning: 0.02,
+        sections: vec![Section::rectangular(-8.0, 100.0, 30.0); 21],
+    };
+    let net = Network::new(2, vec![c], vec![]).unwrap();
+    let set = Settings::default();
+    let (mut a, mut b) = (net.at_rest(0.0), net.at_rest(0.0));
+    let mut before = Forcing::none(2);
+    before.stage[0] = Some(0.0);
+    let mut after = Forcing::none(2);
+    after.stage[0] = Some(0.3);
+    assert_eq!(
+        net.step_adaptive(&mut a, 600.0, &before, &after, &set, 3)
+            .unwrap(),
+        1
+    );
+    net.step(&mut b, 600.0, &after, &set).unwrap();
+    assert_eq!(a.node_z, b.node_z);
+    // Forced to split: a step allowed no iterations fails, so it halves.
+    let none = Settings {
+        max_iterations: 0,
+        ..set
+    };
+    let mut c2 = net.at_rest(0.0);
+    let err = net
+        .step_adaptive(&mut c2, 600.0, &before, &after, &none, 2)
+        .unwrap_err();
+    assert!(matches!(err, StepError::NoConvergence { .. }));
+    assert!(err.to_string().contains("largest at"));
+    let mid = Forcing::between(&before, &after, 0.5);
+    assert_eq!(mid.stage[0], Some(0.15));
+}
