@@ -114,7 +114,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 381,
+     "line": 443,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -162,7 +162,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 180,
+     "line": 189,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -192,6 +192,105 @@
    ]
   },
   {
+   "key": "bowie1985",
+   "authors": "Bowie, G. L., Mills, W. B., Porcella, D. B., Campbell, C. L., Pagenkopf, J. R., Rupp, G. L., Johnson, K. M., Chan, P. W. H., Gherini, S. A., and Chamberlin, C. E.",
+   "year": 1985,
+   "title": "Rates, Constants, and Kinetics Formulations in Surface Water Quality Modeling (Second Edition)",
+   "kind": "report",
+   "in": "US EPA Environmental Research Laboratory, Athens, Georgia; EPA/600/3-85/040",
+   "url": "https://archive.org/details/micro_IA41159401_0228",
+   "note": "Reaeration theta 1.022-1.024 (p. 126); CBOD theta 1.047 (p. 141); deoxygenation 0.39/d in raw wastewater (Fair et al. 1968, p. 145); 4.57 g O2 per g N nitrified (p. 159); nitrification theta 1.085 (Table 3-20, p. 165) and river rates 0.1-5.7/d (Table 3-22, p. 172); Mancini's coliform die-off (eq. 8-13, p. 443) with k_l 0.042 cm2/cal (Table 8-7, p. 444).",
+   "checked": "Page images read, 29 Nov 2026",
+   "citation": "Bowie, G. L., Mills, W. B., Porcella, D. B., Campbell, C. L., Pagenkopf, J. R., Rupp, G. L., Johnson, K. M., Chan, P. W. H., Gherini, S. A., and Chamberlin, C. E. (1985). Rates, Constants, and Kinetics Formulations in Surface Water Quality Modeling (Second Edition). US EPA Environmental Research Laboratory, Athens, Georgia; EPA/600/3-85/040. https://archive.org/details/micro_IA41159401_0228",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 30,
+     "text": "Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 311,
+     "text": "(ref:bowie1985, p. 126; `arrhenius`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 330,
+     "text": "Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 335,
+     "text": "1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)"
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 205,
+     "text": "\"Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 218,
+     "text": "\"(ref:bowie1985, p. 159)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 224,
+     "text": "\"(ref:bowie1985, p. 126)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 229,
+     "text": "\"Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 472,
+     "text": "\"sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 108,
+     "text": "1968, in Bowie et al. 1985 p. 145, ref:bowie1985) with theta 1.047 (p. 141)."
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 129,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 135,
+     "text": "k20_per_day = { value = 0.39, source = \"ref:bowie1985\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 136,
+     "text": "theta = { value = 1.047, source = \"ref:bowie1985\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 144,
+     "text": "k20_per_day = { value = 0.75, source = \"ref:bowie1985\", note = \"the geometric middle of the 0.1-5.7/d range for rivers (Table 3-22): a choice to replace with a local rate\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 145,
+     "text": "theta = { value = 1.085, source = \"ref:bowie1985\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 146,
+     "text": "oxygen = { value = 4.57, source = \"ref:bowie1985\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 155,
+     "text": "theta = { value = 1.024, source = \"ref:bowie1985\" }"
+    }
+   ]
+  },
+  {
    "key": "brand2015",
    "authors": "Brand, A., Lacy, J. R., Gladding, S., Holleman, R., and Stacey, M. T.",
    "year": 2015,
@@ -204,7 +303,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 365,
+     "line": 427,
      "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
     }
    ]
@@ -266,6 +365,30 @@
      "file": "regions/sf-bay-delta/fishing.toml",
      "line": 39,
      "text": "status = \"catch and release only; season closed 1 July to 30 September (California Fish and Game Commission rules for a CESA candidate species, ref:cdfw_sturgeon_regs)\""
+    }
+   ]
+  },
+  {
+   "key": "cdfw_ds3115",
+   "authors": "California Department of Fish and Wildlife, from NOAA's Environmental Sensitivity Index",
+   "year": 2023,
+   "title": "Shoreline Types - R7 [ds3115]",
+   "kind": "data",
+   "in": "CDFW BIOS; CC BY 4.0",
+   "url": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/ArcGIS/rest/services/biosds3115_fnu/FeatureServer/0",
+   "note": "NOAA's ESI shoreline classes statewide; for the Bay, the 1998 San Francisco Bay atlas, reaching east to about 121.75 W (Antioch): not the Delta's interior.",
+   "checked": "Feature service queried for the Bay and the Delta, 29 Nov 2026",
+   "citation": "California Department of Fish and Wildlife, from NOAA's Environmental Sensitivity Index (2023). Shoreline Types - R7 [ds3115]. CDFW BIOS; CC BY 4.0. https://services2.arcgis.com/Uq9r85Potqm3MfRV/ArcGIS/rest/services/biosds3115_fnu/FeatureServer/0",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/assumptions.html",
+     "line": 81,
+     "text": "<tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td><b>None is assigned yet</b>, so no oil strands in this region: what meets the sh"
+    },
+    {
+     "file": "regions/sf-bay-delta/banks.toml",
+     "line": 9,
+     "text": "them (ref:cdfw_ds3115). Each class maps to a bank type directly"
     }
    ]
   },
@@ -1018,6 +1141,26 @@
      "text": "(Chapra 1997, ref:chapra1997); that share's parcels settle and are"
     },
     {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 22,
+     "text": "Chapra 1997, ref:chapra1997);"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 26,
+     "text": "Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 291,
+     "text": "1997, ref:chapra1997)."
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 302,
+     "text": "its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997)."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 75,
      "text": "\"Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); \""
@@ -1029,13 +1172,23 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 155,
+     "line": 164,
      "text": "\"Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)\", \"fdmr_plugins.canal carried\")],"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 190,
+     "line": 199,
      "text": "\"decay\": [Maths(\"first-order\", \"First-order decay by half-life\", \"First-order reaction kinetics (Chapra 1997, ref:chapra1997)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 205,
+     "text": "\"Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 217,
+     "text": "\"Streeter-Phelps, Chapra 1997 Lectures 19-21 (ref:chapra1997); 4.57 g O2 per g N nitrified \""
     },
     {
      "file": "python/fdmr_plugins/river_routing/heat.py",
@@ -1051,6 +1204,16 @@
      "file": "python/fdmr_plugins/river_routing/heat.py",
      "line": 39,
      "text": "EMISSIVITY = 0.97  # water's long-wave emissivity (Chapra 1997, Lecture 30, ref:chapra1997)"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 107,
+     "text": "ref:chapra1997), broken down at k1 = 0.39/d for raw wastewater (Fair et al."
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 129,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
     }
    ]
   },
@@ -1067,9 +1230,34 @@
    "citation": "Chapra, S. C., Pelletier, G. J., and Tao, H. (2008). QUAL2K: A Modeling Framework for Simulating River and Stream Water Quality, Version 2.11: Documentation and Users Manual. Civil and Environmental Engineering Department, Tufts University, Medford, Massachusetts; 16 December 2008. https://csdms.colorado.edu/csdms_wiki/images/Q2KDocv2_11b8.pdf",
    "used": [
     {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 28,
+     "text": "QUAL2K gives them (ref:chapra2008qual2k);"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 310,
+     "text": "ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 321,
+     "text": "(APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 75,
      "text": "\"Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); \""
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 223,
+     "text": "\"O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 \""
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 233,
+     "text": "\"APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)\","
     },
     {
      "file": "python/fdmr_plugins/river_routing/heat.py",
@@ -1080,6 +1268,16 @@
      "file": "python/fdmr_plugins/river_routing/heat.py",
      "line": 42,
      "text": "CLOUD_LONGWAVE = 0.17  # sky long-wave times (1 + 0.17 C^2) for cloud C (QUAL2K, ref:chapra2008qual2k, after TVA 1972, ref:tva1972)"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 111,
+     "text": "(QUAL2K eq. 156, ref:chapra2008qual2k), theta 1.024 (Bowie et al. p. 126)."
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 129,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
     }
    ]
   },
@@ -1096,7 +1294,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 137,
+     "line": 146,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     }
    ]
@@ -1113,6 +1311,11 @@
    "citation": "Chow, V. T. (1959). Open-Channel Hydraulics. McGraw-Hill, New York; reprinted by The Blackburn Press, Caldwell, New Jersey (ISBN 978-1-932846-18-8). https://blackburnpress.com/ophy.html",
    "used": [
     {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 378,
+     "text": "ref:chow1959), the hydraulic radius taken as the depth (a wide channel)."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 64,
      "text": "\"Chow 1959, Open-Channel Hydraulics, chapters 5-6 (ref:chow1959); each region's width, slope and roughness \""
@@ -1120,11 +1323,16 @@
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 139,
+     "text": "\"(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); \""
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 148,
      "text": "\"Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 153,
+     "line": 162,
      "text": "\"Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)\", \"fdmr_plugins.canal, fdmr_runner.canals\")],"
     },
     {
@@ -1280,7 +1488,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 187,
+     "line": 196,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -1299,7 +1507,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 386,
+     "line": 448,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -1352,6 +1560,159 @@
      "file": "ui/src/compute/worker.ts",
      "line": 74,
      "text": "Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal"
+    }
+   ]
+  },
+  {
+   "key": "etkin2007",
+   "authors": "Etkin, D. S., French-McCay, D., and Michel, J.",
+   "year": 2007,
+   "title": "Review of the State-of-the-Art on Modeling Interactions between Spilled Oil and Shorelines for the Development of Algorithms for Oil Spill Risk Analysis Modeling",
+   "kind": "report",
+   "in": "US Minerals Management Service, OCS Study MMS 2007-063",
+   "url": "https://www.boem.gov/sites/default/files/uploadedFiles/BOEM/Environmental_Stewardship/Environmental_Assessment/Oil_Spill_Modeling/2007-063-ModelingInteractions.pdf",
+   "note": "Reproduces Gundlach 1987's holding capacities (Tables 4-6, pp. 14-15) and Gundlach and Reed 1986's removal by shore type, M = M0 exp(-Kf t), Kf per day (Table O1, pp. 124-125).",
+   "checked": "Report read, pp. 14-15 and 124-125, 29 Nov 2026",
+   "citation": "Etkin, D. S., French-McCay, D., and Michel, J. (2007). Review of the State-of-the-Art on Modeling Interactions between Spilled Oil and Shorelines for the Development of Algorithms for Oil Spill Risk Analysis Modeling. US Minerals Management Service, OCS Study MMS 2007-063. https://www.boem.gov/sites/default/files/uploadedFiles/BOEM/Environmental_Stewardship/Environmental_Assessment/Oil_Spill_Modeling/2007-063-ModelingInteractions.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 140,
+     "text": "\"each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 469,
+     "text": "\"Etkin et al. 2007 Tables 4-6, ref:etkin2007)\","
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 36,
+     "text": "ref:etkin2007, Tables 4-6) and the water takes it back at the shore's"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 58,
+     "text": "\"marsh-edge\" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 59,
+     "text": "\"mudflat\" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 60,
+     "text": "\"sand-beach\" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 61,
+     "text": "\"gravel-bar\" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 77,
+     "text": "\"marsh-edge\" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 78,
+     "text": "\"mudflat\" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 79,
+     "text": "\"sand-beach\" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 80,
+     "text": "\"gravel-bar\" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 94,
+     "text": "\"marsh-edge\" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 95,
+     "text": "\"mudflat\" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 96,
+     "text": "\"sand-beach\" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 97,
+     "text": "\"gravel-bar\" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = \"ref:etkin2007\" }"
+    }
+   ]
+  },
+  {
+   "key": "fingas2013",
+   "authors": "Fingas, M. F.",
+   "year": 2013,
+   "title": "Modeling Oil and Petroleum Evaporation",
+   "kind": "paper",
+   "in": "Journal of Petroleum Science Research 2(3), 104-115",
+   "url": "https://ia801505.us.archive.org/28/items/JPSR10085/JPSR10085.pdf",
+   "note": "Evaporation laws by oil, %Ev = (a + b T) ln t or sqrt t, t in minutes, measured at 1.5 mm slick thickness: eqs. 33-37 p. 111, Table 2 p. 112. No sourced maximum: modellers set one 'artificially' (p. 113).",
+   "checked": "Full text read (open copy), pp. 111-113, 29 Nov 2026",
+   "citation": "Fingas, M. F. (2013). Modeling Oil and Petroleum Evaporation. Journal of Petroleum Science Research 2(3), 104-115. https://ia801505.us.archive.org/28/items/JPSR10085/JPSR10085.pdf",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 24,
+     "text": "(Fingas 2013, ref:fingas2013);"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 37,
+     "text": "How evaporation grows with time (Fingas 2013, ref:fingas2013): most oils"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 47,
+     "text": "water's temperature T, °C (Fingas 2013, ref:fingas2013), up to `most`."
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 210,
+     "text": "\"Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; each oil's a and b from NOAA's ADIOS Oil \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 25,
+     "text": "on slicks 1.5 mm thick (ref:fingas2013, p. 112) and have no sourced"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 55,
+     "text": "sources = [\"ref:adios_ec00507\", \"ref:fingas2013\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 72,
+     "text": "about three times faster at 15 C (ref:fingas2013, Table 2): diesels differ."
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 74,
+     "text": "sources = [\"ref:adios_ec00567\", \"ref:fingas2013\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 90,
+     "text": "evaporation = { law = \"logarithmic\", a = 13.2, b = 0.21, most = 1.0, source = \"ref:fingas2013\" }  # Table 2, p. 112"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 91,
+     "text": "sources = [\"ref:adios_ad02153\", \"ref:fingas2013\"]"
     }
    ]
   },
@@ -1437,7 +1798,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 381,
+     "line": 443,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -1455,9 +1816,29 @@
    "citation": "Fischer, H. B., List, E. J., Koh, R. C. Y., Imberger, J., and Brooks, N. H. (1979). Mixing in Inland and Coastal Waters. Academic Press, New York. ISBN 0-12-258150-4. https://doi.org/10.1016/C2009-0-22051-4",
    "used": [
     {
+     "file": "crates/fdmr-compute/src/network/banks.rs",
+     "line": 56,
+     "text": "lateral mixing 0.6 d u* (Fischer et al. 1979, ref:fischer1979), u* by"
+    },
+    {
      "file": "crates/fdmr-math/src/dispersion.rs",
      "line": 4,
      "text": "Coastal Waters* (Academic Press, 1979; ref:fischer1979), chapter 5; Fischer,"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 32,
+     "text": "(`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979)."
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 360,
+     "text": "channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 370,
+     "text": "1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear"
     },
     {
      "file": "python/fdmr_plugins/fvcom/mesh.py",
@@ -1476,7 +1857,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 186,
+     "line": 138,
+     "text": "\"Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law \""
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 195,
      "text": "\"Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term \""
     },
     {
@@ -1578,7 +1964,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 165,
+     "line": 174,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -1605,6 +1991,30 @@
      "file": "regions/sf-bay-delta/dsm2.toml",
      "line": 332,
      "text": "flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta."
+    }
+   ]
+  },
+  {
+   "key": "gundlach1987",
+   "authors": "Gundlach, E. R.",
+   "year": 1987,
+   "title": "Oil-holding capacities and removal coefficients for different shoreline types to computer simulate spills in coastal waters",
+   "kind": "paper",
+   "in": "International Oil Spill Conference Proceedings 1987(1), 451-457",
+   "doi": "10.7901/2169-3358-1987-1-451",
+   "cited_via": "etkin2007",
+   "checked": "Crossref record of the DOI, 29 Nov 2026; the text itself not read (its tables read as Etkin et al. 2007 reproduce them)",
+   "citation": "Gundlach, E. R. (1987). Oil-holding capacities and removal coefficients for different shoreline types to computer simulate spills in coastal waters. International Oil Spill Conference Proceedings 1987(1), 451-457. https://doi.org/10.7901/2169-3358-1987-1-451 (Cited as in etkin2007.)",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 468,
+     "text": "\"how much oil a metre of shore holds, by shore type and oil viscosity (Gundlach 1987, ref:gundlach1987, in \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 35,
+     "text": "capacity, Gundlach 1987, ref:gundlach1987, as Etkin et al. 2007 give it,"
     }
    ]
   },
@@ -1670,7 +2080,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 172,
+     "line": 181,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -1750,7 +2160,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 164,
+     "line": 173,
      "text": "\"Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm \""
     },
     {
@@ -1778,7 +2188,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 370,
+     "line": 432,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -1802,7 +2212,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 198,
+     "line": 241,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -1836,7 +2246,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 198,
+     "line": 241,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -1921,7 +2331,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 172,
+     "line": 181,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -1998,7 +2408,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 180,
+     "line": 189,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -2031,7 +2441,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 370,
+     "line": 432,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -2050,7 +2460,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 180,
+     "line": 189,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -2102,6 +2512,44 @@
    ]
   },
   {
+   "key": "mancini1978",
+   "authors": "Mancini, J. L.",
+   "year": 1978,
+   "title": "Numerical Estimates of Coliform Mortality Rates Under Various Conditions",
+   "kind": "paper",
+   "in": "Journal of the Water Pollution Control Federation 50(11), 2477-2484",
+   "cited_via": "bowie1985",
+   "checked": "Citation as Bowie et al. 1985 list it, 29 Nov 2026; the paper itself not read",
+   "citation": "Mancini, J. L. (1978). Numerical Estimates of Coliform Mortality Rates Under Various Conditions. Journal of the Water Pollution Control Federation 50(11), 2477-2484. (Cited as in bowie1985.)",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 30,
+     "text": "Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 334,
+     "text": "Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al."
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 229,
+     "text": "\"Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)\","
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 112,
+     "text": "Bacteria die off by Mancini's law in the dark (ref:mancini1978): sunlight"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 129,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+    }
+   ]
+  },
+  {
    "key": "manning2015egu",
    "authors": "Manning, A. J., and Schoellhamer, D. H.",
    "year": 2015,
@@ -2114,7 +2562,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 364,
+     "line": 426,
      "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
     }
    ]
@@ -2132,7 +2580,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 378,
+     "line": 440,
      "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
     }
    ]
@@ -2466,6 +2914,29 @@
    ]
   },
   {
+   "key": "metcalf2003",
+   "authors": "Metcalf and Eddy, Inc.",
+   "year": 2003,
+   "title": "Wastewater Engineering: Treatment and Reuse (4th edition)",
+   "kind": "book",
+   "in": "McGraw-Hill, New York",
+   "cited_via": "rossman2016",
+   "checked": "Cited as Rossman and Huber 2016 Table 2-8 cite it, 29 Nov 2026; the book not read",
+   "citation": "Metcalf and Eddy, Inc. (2003). Wastewater Engineering: Treatment and Reuse (4th edition). McGraw-Hill, New York. (Cited as in rossman2016.)",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 101,
+     "text": "ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 129,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+    }
+   ]
+  },
+  {
    "key": "moritz2000grs80",
    "authors": "Moritz, H.",
    "year": 2000,
@@ -2563,7 +3034,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 386,
+     "line": 448,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -2653,6 +3124,30 @@
      "file": "python/fdmr_adapters/erddap.py",
      "line": 13,
      "text": "References: ref:cencoos, ref:coastwatch_ssh (references.toml)."
+    }
+   ]
+  },
+  {
+   "key": "noaa2002fate",
+   "authors": "NOAA Hazardous Materials Response Division",
+   "year": 2002,
+   "title": "Trajectory Analysis Handbook: Fate of Spilled Oil",
+   "kind": "report",
+   "in": "NOAA Office of Response and Restoration, Seattle",
+   "url": "https://webarchive.library.unt.edu/eot2008/20080916130436/http://response.restoration.noaa.gov/book_shelf/933_fate.pdf",
+   "note": "p. 12: under 0.1% (very heavy oil) to 2% (gasoline) of a spill's volume dissolves; p. 13: oils weather before they emulsify.",
+   "checked": "Archived copy read, pp. 12-13, 29 Nov 2026",
+   "citation": "NOAA Hazardous Materials Response Division (2002). Trajectory Analysis Handbook: Fate of Spilled Oil. NOAA Office of Response and Restoration, Seattle. https://webarchive.library.unt.edu/eot2008/20080916130436/http://response.restoration.noaa.gov/book_shelf/933_fate.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 464,
+     "text": "\"under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 30,
+     "text": "a spill's volume dissolves (ref:noaa2002fate, p. 12). The rest stays afloat,"
     }
    ]
   },
@@ -2850,7 +3345,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 137,
+     "line": 146,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     },
     {
@@ -3275,6 +3770,108 @@
    ]
   },
   {
+   "key": "adios_ec00507",
+   "authors": "NOAA Office of Response and Restoration; Environment and Climate Change Canada",
+   "year": 2021,
+   "title": "ADIOS Oil Database record EC00507: Alaska North Slope [2002]",
+   "kind": "data",
+   "in": "NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database",
+   "url": "https://adios.orr.noaa.gov/oils/EC00507",
+   "note": "Density 0.8663 g/mL at 15 C; evaporation (2.86 + 0.045 T) ln t; 22.6% distilled at 180 C; emulsions unstable to 22.5% evaporated, mesostable with 73% water at 30.5%.",
+   "checked": "Record read through the database's API, 29 Nov 2026",
+   "citation": "NOAA Office of Response and Restoration; Environment and Climate Change Canada (2021). ADIOS Oil Database record EC00507: Alaska North Slope [2002]. NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database. https://adios.orr.noaa.gov/oils/EC00507",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 211,
+     "text": "\"Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 459,
+     "text": "\"evaporated, ref:adios_ec00507) and shown; NOAA's PyGNOME takes up water at 6 K U^2 / d_max (Lehr et al. 2002, \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 50,
+     "text": "density = { value = 866.3, unit = \"kg/m3\", source = \"ref:adios_ec00507\" }  # 0.8663 g/mL at 15 C"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 52,
+     "text": "evaporation = { law = \"logarithmic\", a = 2.86, b = 0.045, most = 1.0, source = \"ref:adios_ec00507\" }  # (2.86 + 0.045 T) ln t, as Fingas 2013 Table 2"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 54,
+     "text": "emulsion = { onset = 0.305, y_max = 0.73, source = \"ref:adios_ec00507\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 55,
+     "text": "sources = [\"ref:adios_ec00507\", \"ref:fingas2013\"]"
+    }
+   ]
+  },
+  {
+   "key": "adios_ec00567",
+   "authors": "NOAA Office of Response and Restoration; Environment and Climate Change Canada",
+   "year": 2021,
+   "title": "ADIOS Oil Database record EC00567: Diesel [2002]",
+   "kind": "data",
+   "in": "NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database",
+   "url": "https://adios.orr.noaa.gov/oils/EC00567",
+   "note": "Density 0.831 g/mL at 15 C; evaporation (0.02 + 0.013 T) sqrt t; emulsions unstable at every weathering tested.",
+   "checked": "Record read through the database's API, 29 Nov 2026",
+   "citation": "NOAA Office of Response and Restoration; Environment and Climate Change Canada (2021). ADIOS Oil Database record EC00567: Diesel [2002]. NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database. https://adios.orr.noaa.gov/oils/EC00567",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 211,
+     "text": "\"Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table\","
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 69,
+     "text": "density = { value = 831.0, unit = \"kg/m3\", source = \"ref:adios_ec00567\" }  # 0.831 g/mL at 15 C"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 73,
+     "text": "evaporation = { law = \"square-root\", a = 0.02, b = 0.013, most = 1.0, source = \"ref:adios_ec00567\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 74,
+     "text": "sources = [\"ref:adios_ec00567\", \"ref:fingas2013\"]"
+    }
+   ]
+  },
+  {
+   "key": "adios_ad02153",
+   "authors": "NOAA Office of Response and Restoration; Jokuty, P., et al. (the record's source, Environment Canada EE-165, 1999)",
+   "year": 1999,
+   "title": "ADIOS Oil Database record AD02153: Gasoline (unleaded), Shell",
+   "kind": "data",
+   "in": "NOAA ADIOS Oil Database",
+   "url": "https://adios.orr.noaa.gov/oils/AD02153",
+   "note": "Density 750 kg/m3 at 15 C; 95% distilled at 180 C.",
+   "checked": "Record read through the database's API, 29 Nov 2026",
+   "citation": "NOAA Office of Response and Restoration; Jokuty, P., et al. (the record's source, Environment Canada EE-165, 1999) (1999). ADIOS Oil Database record AD02153: Gasoline (unleaded), Shell. NOAA ADIOS Oil Database. https://adios.orr.noaa.gov/oils/AD02153",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 88,
+     "text": "density = { value = 750.0, unit = \"kg/m3\", source = \"ref:adios_ad02153\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 91,
+     "text": "sources = [\"ref:adios_ad02153\", \"ref:fingas2013\"]"
+    }
+   ]
+  },
+  {
    "key": "noaa1998asos",
    "authors": "NOAA, Department of Defense, Federal Aviation Administration and United States Navy",
    "year": 1998,
@@ -3450,7 +4047,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 173,
+     "line": 182,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -3473,7 +4070,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 143,
+     "line": 152,
      "text": "\"Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; \""
     }
    ]
@@ -3625,6 +4222,45 @@
    ]
   },
   {
+   "key": "rossman2016",
+   "authors": "Rossman, L. A., and Huber, W. C.",
+   "year": 2016,
+   "title": "Storm Water Management Model Reference Manual, Volume III: Water Quality",
+   "kind": "report",
+   "in": "US EPA, EPA/600/R-16/093",
+   "url": "https://nepis.epa.gov/Exe/ZyPDF.cgi/P100P2NY.PDF?Dockey=P100P2NY.PDF",
+   "note": "Table 2-8, p. 39: untreated domestic wastewater, weak, medium and strong, from Metcalf and Eddy (2003).",
+   "checked": "Manual read, Table 2-8, 29 Nov 2026",
+   "citation": "Rossman, L. A., and Huber, W. C. (2016). Storm Water Management Model Reference Manual, Volume III: Water Quality. US EPA, EPA/600/R-16/093. https://nepis.epa.gov/Exe/ZyPDF.cgi/P100P2NY.PDF?Dockey=P100P2NY.PDF",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 101,
+     "text": "ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 129,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 134,
+     "text": "bod5_mg_l = { value = 190.0, source = \"ref:rossman2016\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 142,
+     "text": "mg_l = { value = 25.0, source = \"ref:rossman2016\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 151,
+     "text": "per_100ml = { value = 1.0e5, source = \"ref:rossman2016\", note = \"the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6\" }"
+    }
+   ]
+  },
+  {
    "key": "schaffter1997",
    "authors": "Schaffter, R. G.",
    "year": 1997,
@@ -3638,7 +4274,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 172,
+     "line": 181,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -3690,7 +4326,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 374,
+     "line": 436,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
     },
     {
@@ -3749,7 +4385,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 144,
+     "line": 153,
      "text": "\"constituent speeds from Schureman 1958 (ref:schureman1958)\","
     }
    ]
@@ -3767,7 +4403,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 173,
+     "line": 182,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -3790,7 +4426,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 147,
+     "line": 156,
      "text": "\"Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m \""
     }
    ]
@@ -3808,7 +4444,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 140,
+     "line": 149,
      "text": "\"(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)\","
     }
    ]
@@ -3902,7 +4538,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 165,
+     "line": 174,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -4579,7 +5215,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 188,
+     "line": 197,
      "text": "\"salinity-from-conductance\": [Maths(\"pss-78\", \"Practical salinity from specific conductance\", \"UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)\","
     }
    ]
@@ -4714,7 +5350,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 187,
+     "line": 196,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -4769,6 +5405,30 @@
      "file": "crates/fdmr-math/src/shallow2d.rs",
      "line": 6,
      "text": "ref:vreugdenhil1994), for the water level `eta` and velocity `(u, v)` over"
+    }
+   ]
+  },
+  {
+   "key": "white2026esi",
+   "authors": "White, M., et al.",
+   "year": 2026,
+   "title": "Environmental Sensitivity Index Guidelines, Version 5.0",
+   "kind": "report",
+   "in": "NOAA Technical Memorandum NOS OR&R 57",
+   "doi": "10.25923/fkqy-1m49",
+   "note": "The ESI shoreline classes, Table 2.1 p. 10 (6B riprap, 9A sheltered tidal flats, 10A salt and brackish marshes, ...).",
+   "checked": "Report read, Table 2.1, 29 Nov 2026",
+   "citation": "White, M., et al. (2026). Environmental Sensitivity Index Guidelines, Version 5.0. NOAA Technical Memorandum NOS OR&R 57. https://doi.org/10.25923/fkqy-1m49",
+   "used": [
+    {
+     "file": "substances/banks.toml",
+     "line": 13,
+     "text": "stands for (ref:white2026esi, Table 2.1), the shoreline survey most regions"
+    },
+    {
+     "file": "tools/substances.py",
+     "line": 57,
+     "text": "\"bank_types\": [{\"id\": b[\"id\"], \"name\": b[\"name\"], \"esi\": b[\"esi\"], \"note\": b.get(\"note\", \"\"), \"source\": [\"ref:white2026esi\"]} for b in banks],"
     }
    ]
   },
@@ -4839,7 +5499,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 199,
+     "line": 242,
      "text": "\"over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)\","
     }
    ]

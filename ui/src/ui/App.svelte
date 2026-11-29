@@ -4,7 +4,7 @@
   import { onMount } from "svelte";
   import type { Map } from "maplibre-gl";
   import { connect } from "../compute-interface/connect";
-  import type { Frame, Layer, MassBalance, Ready, Words } from "../compute-interface/messages";
+  import type { Frame, Layer, MassBalance, Ready, SubstanceFrame, Words } from "../compute-interface/messages";
   import text from "../../../text/en.json";
   import type { FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry } from "../compute-interface/format";
   import { Reach } from "./reach";
@@ -183,6 +183,23 @@
   let continuousHours = $state(0);
   let halfLifeHours = $state<number | null>(null);
   let kdLPerKg = $state<number | null>(null);
+  /** The substance to release (#32): a library id, or "" for a plain tracer. */
+  let substanceId = $state("");
+  let amount = $state<number | null>(null);
+  /** The part of the released substance shown (its `engine` number). */
+  let part = $state(0);
+  const chosen = $derived(ready?.library?.substances.find((s) => s.id === substanceId) ?? null);
+  const releasedDef = $derived(ready?.library?.substances.find((s) => s.id === substance?.id) ?? null);
+  let substance = $state<SubstanceFrame | null>(null);
+  function showPart(k: number) {
+    part = k;
+    engine.send({ type: "part", part: k });
+  }
+  /** An amount in its unit: kg as kg or tonnes, a count in powers of ten. */
+  function amountOf(v: number, unit: string): string {
+    if (unit === "count") return v > 0 ? `${(v / 10 ** Math.floor(Math.log10(v))).toFixed(1)} × 10^${Math.floor(Math.log10(v))}` : "0";
+    return v >= 10_000 ? `${(v / 1000).toFixed(1)} t` : `${v.toFixed(1)} kg`;
+  }
 
   let busy = false;
   let pending = 0; // the request whose frame frees the play loop
@@ -208,6 +225,7 @@
     }
     balance = f.massBalance;
     fickianM = f.fickianM;
+    substance = f.substance ?? null;
     words = f.words;
     if (map && reach) drawFrame(map, reach, f, nets, meshes, lineReaches);
     if (map && showX2 && x2) drawIsohaline(map, x2, f.t, x2Label);
@@ -296,7 +314,9 @@
       mass,
       halfLife: halfLifeHours ? halfLifeHours * 3600 : null,
       kd: kdLPerKg && kdLPerKg > 0 ? kdLPerKg : null,
+      ...(chosen ? { substance: chosen.id, amount: amount && amount > 0 ? amount : chosen.amount.default } : {}),
     });
+    if (chosen && substance?.id !== chosen.id) part = 0;
     draft = null;
     if (layer !== "contaminant") setLayer("contaminant"); // the plume's own colours (spec 3.5)
     if (mode === "now") {
@@ -423,7 +443,7 @@
         draft = pick;
         placing = false;
       });
-      request({ type: "open", cycle, reach: main, particles: FLOW_PARTICLES });
+      request({ type: "open", cycle, reach: main, particles: FLOW_PARTICLES, substances: new URL("substances.json", location.href).href });
       requestAnimationFrame(tick);
     } catch (e) {
       error = String(e);
@@ -469,10 +489,25 @@
       {/if}
       <div class="release">
         {#if draft}
-          <label>{text.release_mass} <input type="number" min="0" bind:value={mass} /></label>
-          <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
-          <label>{text.release_half_life} <input type="number" min="0" bind:value={halfLifeHours} /></label>
-          <label>{text.release_kd} <input type="number" min="0" bind:value={kdLPerKg} /></label>
+          {#if ready.library}
+            <label>{text.release_substance}
+              <select bind:value={substanceId}>
+                <option value="">{text.release_plain_tracer}</option>
+                {#each ready.library.substances as s}<option value={s.id}>{s.name}</option>{/each}
+              </select>
+            </label>
+          {/if}
+          {#if chosen}
+            <label>{chosen.kind === "oil" ? text.release_volume_oil : text.release_volume_effluent} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
+            <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
+            <span class="note">{chosen.note} {chosen.floats ? text.release_floats_depth_mean : ""} {substance && substance.id !== chosen.id ? text.release_one_at_a_time : ""}</span>
+          {:else}
+            <label>{text.release_mass} <input type="number" min="0" bind:value={mass} /></label>
+            <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
+            <label>{text.release_half_life} <input type="number" min="0" bind:value={halfLifeHours} /></label>
+            <label>{text.release_kd} <input type="number" min="0" bind:value={kdLPerKg} /></label>
+            {#if substance}<span class="note">{text.release_one_at_a_time}</span>{/if}
+          {/if}
           {#if mode === "now"}<span class="note">{forecastAhead ? text.release_plays_ahead : text.release_starts_back}</span>{/if}
           <button class="go" onclick={release}>{text.release_go}</button>
           <button onclick={() => (draft = null)}>{text.cancel}</button>
@@ -498,8 +533,38 @@
           {#if b.onBed > 0} · {text.mass_on_bed}: {b.onBed.toFixed(1)} kg{/if}
           {#if b.lostAtJoin > 0} · {text.mass_lost_at_join}: {b.lostAtJoin.toFixed(1)} kg{/if}
           {#if b.pastEnd > 0} · {text.mass_past_end}: {b.pastEnd.toFixed(1)} kg{/if}
-          · {text.mass_decayed}: {b.decayed.toFixed(1)} kg
+          · {releasedDef?.kind === "sewage" ? text.mass_oxidised : text.mass_decayed}: {b.decayed.toFixed(1)} kg
+          {#if b.toAir > 0} · {text.mass_to_air}: {b.toAir.toFixed(1)} kg{/if}
+          {#if releasedDef?.floats} · {text.mass_afloat}: {b.afloat.toFixed(1)} kg{/if}
+          {#each b.ashore as m, k}{#if m > 0} · {text.mass_ashore} ({ready.library?.bank_types[k]?.name ?? k}): {m.toFixed(1)} kg{/if}{/each}
         </div>
+        {#if substance && releasedDef}
+          {@const s = substance}
+          {@const d = releasedDef}
+          <div class="balance">
+            <b>{d.name}</b>
+            {#if d.parts.length > 1}
+              · {text.substance_in_water}:
+              {#each d.parts as p, i}{i ? ", " : ""}{p.name} {amountOf(s.parts[i], p.unit)}{/each}
+              · <label>{text.substance_show}
+                <select value={String(part)} onchange={(e) => showPart(Number((e.target as HTMLSelectElement).value))}>
+                  {#each d.parts as p}<option value={String(p.engine)}>{p.name}</option>{/each}
+                </select>
+              </label>
+            {/if}
+            {#if s.evaporated !== null} · {text.substance_evaporated.replace("{pct}", (100 * s.evaporated).toFixed(0))}{/if}
+            {#if d.emulsion} · {s.emulsionFrom !== null && t >= s.emulsionFrom ? text.substance_emulsion_forming.replace("{pct}", (100 * d.emulsion.y_max).toFixed(0)) : s.emulsionFrom !== null ? text.substance_emulsion_from.replace("{when}", fmt(s.emulsionFrom)) : text.substance_emulsion_never}{/if}
+            {#if d.floats && !ready.banksTyped} · {text.substance_no_banks}{/if}
+          </div>
+          <div class="balance">
+            {text.substance_water}:
+            {Number.isFinite(s.water.temperature) ? `${s.water.temperature.toFixed(1)} °C` : text.substance_temperature_assumed.replace("{t}", String(ready.library?.fallback.temperature_c ?? 20))}{Number.isFinite(s.water.depth) ? `, ${s.water.depth.toFixed(1)} m ${text.substance_deep}` : ""}{Number.isFinite(s.water.speed) ? `, ${s.water.speed.toFixed(2)} m/s` : ""}{Number.isFinite(s.water.salinity) ? `, ${s.water.salinity.toFixed(1)} psu` : ""}
+            {#if Object.keys(s.rates).length} · {text.substance_rates}: {#each Object.entries(s.rates) as [k, v], i}{i ? ", " : ""}{key(`rate_${k}`)} {v.toFixed(2)}/d{/each}{/if}
+            {#if s.saturation !== null} · {text.substance_saturation.replace("{mg}", s.saturation.toFixed(1))}{/if}
+            {#if s.assumed.includes("no_depth")} · {text.substance_no_sag}{/if}
+            · {text.substance_held}
+          </div>
+        {/if}
         {#if fickianM !== null}
           <div class="balance">{text.fickian_note.replace("{km}", fickianM >= 10_000 ? (fickianM / 1000).toFixed(0) : (fickianM / 1000).toFixed(1))}</div>
         {/if}

@@ -55,6 +55,14 @@ path = "text"
 engine = false
 may_use = []
 
+# The substance library (#32): what can be released, each with its sourced
+# properties. Model-wide, so it may name no place.
+[modules.substances]
+kind = "data"
+path = "substances"
+engine = true
+may_use = []
+
 [modules.runner]
 kind = "python"
 path = "python/fdmr_runner"

@@ -21,21 +21,20 @@
 //! - first-order breakdown with temperature, k(T) = k20 θ^(T-20) (`arrhenius`;
 //!   Chapra 1997, ref:chapra1997);
 //! - evaporation of oils, %Ev = (a + b T) ln t or (a + b T) √t, t in minutes
-//!   (Fingas 2004, ref:fingas2004);
-//! - water taken up into an oil's emulsion (`emulsion_water`; Lehr et al.
-//!   2002, ref:lehr2002adios);
+//!   (Fingas 2013, ref:fingas2013);
 //! - the oxygen sag below a release of oxygen demand (Streeter and Phelps,
-//!   in Chapra 1997, ref:chapra1997), reaeration by O'Connor and Dobbins
-//!   (`reaeration`), saturation by Benson and Krause (`oxygen_saturation`);
+//!   Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and
+//!   Dobbins (`reaeration`) and saturation (`oxygen_saturation`), both as
+//!   QUAL2K gives them (ref:chapra2008qual2k);
 //! - bacteria die-off with salinity, temperature and light (`bacteria_die_off`;
-//!   Mancini 1978, ref:mancini1978, as in Chapra 1997);
+//!   Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
 //! - a floating parcel meeting a channel's banks by lateral mixing
 //!   (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
 
 /// Seconds in a day.
 const DAY: f64 = 86_400.0;
 
-/// How evaporation grows with time (Fingas 2004, ref:fingas2004): most oils
+/// How evaporation grows with time (Fingas 2013, ref:fingas2013): most oils
 /// as the logarithm of time, diesel-like oils as its square root.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum EvaporationLaw {
@@ -45,7 +44,7 @@ pub enum EvaporationLaw {
 
 /// An oil's evaporation by its age: the percentage of the mass released that
 /// has evaporated after t minutes is (a + b T) ln t, or (a + b T) √t, at the
-/// water's temperature T, °C (Fingas 2004, ref:fingas2004), up to `most`.
+/// water's temperature T, °C (Fingas 2013, ref:fingas2013), up to `most`.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Evaporation {
     pub law: EvaporationLaw,
@@ -76,6 +75,24 @@ impl Evaporation {
         };
         let pct = (self.a + self.b * self.temperature) * f;
         (pct / 100.0).clamp(0.0, self.most.clamp(0.0, 1.0))
+    }
+
+    /// The age, s, at which `fraction` of the mass released has evaporated
+    /// (the law turned round); infinite if it never does.
+    #[must_use]
+    pub fn age_at(&self, fraction: f64) -> f64 {
+        let rate = (self.a + self.b * self.temperature) / 100.0;
+        if fraction <= 0.0 {
+            return 0.0;
+        }
+        if rate <= 0.0 || fraction > self.most.clamp(0.0, 1.0) {
+            return f64::INFINITY;
+        }
+        let minutes = match self.law {
+            EvaporationLaw::Logarithmic => (fraction / rate).exp(),
+            EvaporationLaw::SquareRoot => (fraction / rate).powi(2),
+        };
+        minutes * 60.0
     }
 }
 
@@ -289,8 +306,9 @@ pub fn arrhenius(k20: f64, theta: f64, t_c: f64) -> f64 {
 }
 
 /// O'Connor and Dobbins's reaeration rate at 20 °C, 1/s, for a mean speed
-/// `u` m/s and depth `h` m: 3.93 u^0.5 / h^1.5 per day (Chapra 1997,
-/// ref:chapra1997). Its temperature factor is θ = 1.024 (`arrhenius`).
+/// `u` m/s and depth `h` m: 3.93 u^0.5 / h^1.5 per day (QUAL2K eq. 156,
+/// ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
+/// (ref:bowie1985, p. 126; `arrhenius`).
 #[must_use]
 pub fn reaeration(u: f64, h: f64) -> f64 {
     if h <= 0.0 {
@@ -299,33 +317,36 @@ pub fn reaeration(u: f64, h: f64) -> f64 {
     3.93 * u.abs().sqrt() / h.powf(1.5) / DAY
 }
 
-/// Oxygen at saturation, mg/L, in water at `t_c` °C and salinity `s` (ppt),
-/// at sea-level pressure: Benson and Krause's equation as APHA gives it
-/// (in Chapra 1997, ref:chapra1997).
+/// Oxygen at saturation, mg/L, in fresh water at `t_c` °C at sea level
+/// (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
 #[must_use]
-pub fn oxygen_saturation(t_c: f64, s: f64) -> f64 {
+pub fn oxygen_saturation(t_c: f64) -> f64 {
     let ta = t_c + 273.15;
-    let fresh = -139.344_11 + 1.575_701e5 / ta - 6.642_308e7 / ta.powi(2);
-    let fresh = fresh + 1.243_800e10 / ta.powi(3) - 8.621_949e11 / ta.powi(4);
-    let salt = s * (1.7674e-2 - 10.754 / ta + 2140.7 / ta.powi(2));
-    (fresh - salt).exp()
+    let ln = -139.344_11 + 1.575_701e5 / ta - 6.642_308e7 / ta.powi(2);
+    let ln = ln + 1.243_800e10 / ta.powi(3) - 8.621_949e11 / ta.powi(4);
+    ln.exp()
 }
 
-/// Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as in Chapra
-/// 1997, ref:chapra1997): (0.8 + 0.006 p) 1.07^(T - 20) per day in the dark,
-/// `p` the percentage of seawater, plus light, α I0 (1 - e^(-ke H)) / (ke H)
-/// per day, with I0 the day's mean light at the surface in langleys an
-/// hour, ke the light extinction, 1/m, H the depth, m, and α = 1.
+/// Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,
+/// Table 8-7).
+pub const MANCINI_LIGHT: f64 = 0.042;
+
+/// Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
+/// 1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)
+/// 1.07^(T - 20) per day in the dark, `p` the percentage of seawater, plus
+/// `k_l` times the light over the depth per hour, I0 (1 - e^(-ke H)) / (ke H),
+/// I0 the day's mean light at the surface in cal/cm² an hour (langleys an
+/// hour), ke its extinction, 1/m, H the depth, m.
 #[must_use]
 pub fn bacteria_die_off(t_c: f64, seawater_pct: f64, light_ly_per_h: f64, ke: f64, h: f64) -> f64 {
     let dark = (0.8 + 0.006 * seawater_pct.clamp(0.0, 100.0)) * 1.07_f64.powf(t_c - 20.0);
     let keh = ke * h;
-    let light = if light_ly_per_h > 0.0 && keh > 0.0 {
+    let mean = if light_ly_per_h > 0.0 && keh > 0.0 {
         light_ly_per_h * (1.0 - (-keh).exp()) / keh
     } else {
         light_ly_per_h.max(0.0)
     };
-    (dark + light) / DAY
+    (dark + 24.0 * MANCINI_LIGHT * mean) / DAY
 }
 
 /// Langleys an hour in one W/m² (1 ly = 41,840 J/m²).
@@ -363,19 +384,6 @@ pub fn manning_shear_velocity(u: f64, d: f64, n: f64) -> f64 {
     n * u.abs() * crate::G.sqrt() / d.powf(1.0 / 6.0)
 }
 
-/// The water an oil's emulsion has taken up, as a fraction of the emulsion,
-/// at `age` s in a wind of `wind` m/s: Y = Ymax (1 - e^(-ka (1 + U)² t / Ymax)),
-/// the solution of `dY/dt = ka (1 + U)² (1 - Y / Ymax)` (Mackay's law, as ADIOS
-/// uses it: Lehr et al. 2002, ref:lehr2002adios), starting once the oil has
-/// weathered to `onset` evaporated (the age `from`, s, it reaches it).
-#[must_use]
-pub fn emulsion_water(age: f64, from: f64, wind: f64, ka: f64, y_max: f64) -> f64 {
-    let t = age - from;
-    if t <= 0.0 || y_max <= 0.0 || ka <= 0.0 {
-        return 0.0;
-    }
-    y_max * (1.0 - (-ka * (1.0 + wind.max(0.0)).powi(2) * t / y_max).exp())
-}
 
 #[cfg(test)]
 mod tests {
@@ -404,6 +412,11 @@ mod tests {
         assert!(close(sq.fraction(60.0 * 100.0), 0.30, 1e-12)); // 3% x √100
         let capped = Evaporation { most: 0.2, ..sq };
         assert!(close(capped.fraction(60.0 * 1e6), 0.2, 1e-12));
+        // Turned round: the age at which a fraction has gone.
+        for e in [ev, sq] {
+            assert!(close(e.fraction(e.age_at(0.15)), 0.15, 1e-12));
+        }
+        assert!(capped.age_at(0.5).is_infinite());
     }
 
     #[test]
@@ -511,9 +524,8 @@ mod tests {
     #[test]
     fn oxygen_saturation_textbook_values() {
         // Fresh water at 20 °C holds 9.09 mg/L at saturation; at 0 °C, 14.6.
-        assert!(close(oxygen_saturation(20.0, 0.0), 9.09, 0.01));
-        assert!(close(oxygen_saturation(0.0, 0.0), 14.62, 0.02));
-        assert!(oxygen_saturation(20.0, 35.0) < oxygen_saturation(20.0, 0.0));
+        assert!(close(oxygen_saturation(20.0), 9.09, 0.01));
+        assert!(close(oxygen_saturation(0.0), 14.62, 0.02));
     }
 
     #[test]
@@ -527,9 +539,10 @@ mod tests {
         ));
         let warm = bacteria_die_off(25.0, 0.0, 0.0, 1.0, 2.0);
         assert!(warm > bacteria_die_off(20.0, 0.0, 0.0, 1.0, 2.0));
-        // Light averaged over the depth: alpha I0 (1 - e^-keH)/(keH).
+        // Light averaged over the depth, 24 k_l I0 (1 - e^-keH)/(keH) a day.
         let lit = bacteria_die_off(20.0, 0.0, 10.0, 1.0, 2.0) * DAY;
-        assert!(close(lit - 0.8, 10.0 * (1.0 - (-2f64).exp()) / 2.0, 1e-12));
+        let want = 24.0 * 0.042 * 10.0 * (1.0 - (-2f64).exp()) / 2.0;
+        assert!(close(lit - 0.8, want, 1e-12));
     }
 
     #[test]
@@ -567,13 +580,5 @@ mod tests {
         let mean = total / f64::from(n);
         let want = w * w / (12.0 * eps);
         assert!((mean / want - 1.0).abs() < 0.08, "{mean} {want}");
-    }
-
-    #[test]
-    fn emulsion_rises_to_its_most() {
-        let y = |t: f64| emulsion_water(t, 3_600.0, 5.0, 2e-6, 0.7);
-        assert!(close(y(1_000.0), 0.0, 0.0)); // before its onset
-        assert!(y(DAY) > y(0.5 * DAY) && y(10.0 * DAY) <= 0.7);
-        assert!(close(y(100.0 * DAY), 0.7, 1e-6));
     }
 }

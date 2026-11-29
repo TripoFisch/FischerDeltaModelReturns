@@ -1011,11 +1011,21 @@ pub fn evaporated_fraction(
     s.w.evaporation.map_or(0.0, |e| e.fraction(age))
 }
 
-/// The water an oil's emulsion holds at `age` s (`fate::emulsion_water`).
+/// The age, s, at which an oil has evaporated `onset` of its mass, when its
+/// emulsion starts (`fate::Evaporation::age_at`); 0 for no evaporation law.
 #[wasm_bindgen]
 #[must_use]
-pub fn emulsion_water(age: f64, from: f64, wind: f64, k: f64, y_max: f64) -> f64 {
-    fate::emulsion_water(age, from, wind, k, y_max)
+pub fn oil_emulsion_onset(
+    logarithmic: bool,
+    a: f64,
+    b: f64,
+    temperature: f64,
+    most: f64,
+    onset: f64,
+) -> f64 {
+    let mut s = Substance::default();
+    s.evaporates(logarithmic, a, b, temperature, most);
+    s.w.evaporation.map_or(0.0, |e| e.age_at(onset))
 }
 
 /// A first-order rate at `t_c` °C from its rate at 20 °C (`fate::arrhenius`).
@@ -1032,11 +1042,11 @@ pub fn reaeration(u: f64, h: f64) -> f64 {
     fate::reaeration(u, h)
 }
 
-/// Oxygen at saturation, mg/L (`fate::oxygen_saturation`).
+/// Oxygen at saturation in fresh water, mg/L (`fate::oxygen_saturation`).
 #[wasm_bindgen]
 #[must_use]
-pub fn oxygen_saturation(t_c: f64, salinity: f64) -> f64 {
-    fate::oxygen_saturation(t_c, salinity)
+pub fn oxygen_saturation(t_c: f64) -> f64 {
+    fate::oxygen_saturation(t_c)
 }
 
 /// Bacteria die-off, 1/s (`fate::bacteria_die_off`), with the day's mean

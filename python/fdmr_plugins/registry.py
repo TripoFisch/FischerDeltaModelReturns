@@ -130,6 +130,15 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                   "Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run "
                                   "(ref:achete2015, runner/dsm2/gtm-sediment.patch)",
                                   "crates/fdmr-compute network/sediment.rs add_bound_release, network/mod.rs step_to")],
+        "stranding": [Maths("lateral-mixing-to-typed-banks",
+                            "A floating parcel in a channel whose banks the region types meets them at 12 eps / w^2, one over "
+                            "the mean time for something spread evenly across a channel of width w to first reach either bank "
+                            "by lateral mixing eps = 0.6 d u* (u* by Manning's law); at a meeting it strands at its bank "
+                            "type's share, and is taken back at the type's removal rate. Ashore it does not move",
+                            "Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law "
+                            "(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); "
+                            "each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)",
+                            "crates/fdmr-math fate.rs bank_meeting_rate, crates/fdmr-compute network/banks.rs, network/mod.rs step_to")],
     },
     "2d-field": {
         "flow": [Maths("noaa-fvcom-forecast", "NOAA's operational FVCOM forecast for the bay, coarsened: currents depth-averaged; "
@@ -189,6 +198,40 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                             "crates/fdmr-math salinity.rs")],
         "decay": [Maths("first-order", "First-order decay by half-life", "First-order reaction kinetics (Chapra 1997, ref:chapra1997)",
                         "crates/fdmr-math decay.rs")],
+        # A released substance's weathering (#32): crates/fdmr-math fate.rs, its numbers in substances/.
+        "rates-with-temperature": [Maths("theta-correction",
+                                         "A substance's first-order rates at the water's temperature where it is released, "
+                                         "k20 theta^(T - 20), held as it travels",
+                                         "Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)",
+                                         "crates/fdmr-math fate.rs arrhenius, ui/src/compute worker.ts substanceFor")],
+        "evaporation": [Maths("fingas-empirical",
+                              "An oil's evaporated share by its age, (a + b T) ln t or (a + b T) sqrt t percent, t in minutes, "
+                              "at the water's temperature where it is released, up to the whole oil",
+                              "Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; each oil's a and b from NOAA's ADIOS Oil "
+                              "Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table",
+                              "crates/fdmr-math fate.rs Evaporation, Weathering::step")],
+        "oxygen-demand": [Maths("streeter-phelps-with-companions",
+                                "A sewage's oxygen demand broken down at first order; its ammonia and bacteria carried with it, "
+                                "each lost at its own rate; the oxygen deficit their breakdown leaves, restored by the air: each "
+                                "a share of the carrier by age alone, so one parcel carries them all",
+                                "Streeter-Phelps, Chapra 1997 Lectures 19-21 (ref:chapra1997); 4.57 g O2 per g N nitrified "
+                                "(ref:bowie1985, p. 159)",
+                                "crates/fdmr-math fate.rs Weathering::share, sag")],
+        "reaeration": [Maths("oconnor-dobbins",
+                             "The air's restoring of oxygen, 3.93 u^0.5 / h^1.5 per day at 20 C, for the speed and depth "
+                             "where the substance is released",
+                             "O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 "
+                             "(ref:bowie1985, p. 126)",
+                             "crates/fdmr-math fate.rs reaeration")],
+        "bacteria-die-off": [Maths("mancini-dark",
+                                   "Faecal bacteria die-off, (0.8 + 0.006 % seawater) 1.07^(T - 20) per day: in the dark, as "
+                                   "the light term needs the water's light extinction, which no region gives yet",
+                                   "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
+                                   "crates/fdmr-math fate.rs bacteria_die_off")],
+        "oxygen-saturation": [Maths("apha-fresh-water",
+                                    "Oxygen at saturation in fresh water, mg/L, at the water's temperature: shown beside the deficit",
+                                    "APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)",
+                                    "crates/fdmr-math fate.rs oxygen_saturation")],
         "layer-remap": [Maths("conservative-overlap",
                               "Values moved from one layer scheme to another (a model's own layers to the published ones, or the "
                               "two sides of a port) by how much each source layer overlaps each destination layer: a state takes the "
@@ -345,6 +388,25 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-math/src/decay.rs::half_left_after_one_half_life",
         "crates/fdmr-math/src/decay.rs::steps_compose",
     ),
+    "lateral-mixing-to-typed-banks": (
+        "crates/fdmr-math/src/fate.rs::banks_are_met_by_lateral_mixing",
+        "crates/fdmr-math/src/fate.rs::first_passage_matches_a_simulated_walk",
+        "crates/fdmr-compute/src/network/banks.rs::floating_parcels_strand_at_the_meeting_rate",
+        "crates/fdmr-compute/src/network/banks.rs::refloating_balances_stranding",
+        "crates/fdmr-compute/src/network/banks.rs::what_does_not_float_or_has_no_typed_bank_never_strands",
+    ),
+    "theta-correction": ("crates/fdmr-math/src/fate.rs::rates_with_temperature",),
+    "fingas-empirical": (
+        "crates/fdmr-math/src/fate.rs::evaporation_follows_fingas_logarithmic_law",
+        "crates/fdmr-math/src/fate.rs::evaporation_in_steps_adds_up_to_fingas",
+    ),
+    "streeter-phelps-with-companions": (
+        "crates/fdmr-math/src/fate.rs::the_sag_is_streeter_phelps",
+        "crates/fdmr-math/src/fate.rs::a_companion_follows_its_own_rate",
+    ),
+    "oconnor-dobbins": ("crates/fdmr-math/src/fate.rs::rates_with_temperature",),
+    "mancini-dark": ("crates/fdmr-math/src/fate.rs::bacteria_die_faster_in_salt_warmth_and_light",),
+    "apha-fresh-water": ("crates/fdmr-math/src/fate.rs::oxygen_saturation_textbook_values",),
 }
 
 
@@ -392,6 +454,24 @@ CANDIDATES: tuple[Candidate, ...] = (
               "FDMR's reading of Sellheim et al. 2022's habitat classes; CDFW's trammel-net survey agrees above "
               "16 psu, where salinity follows place",
               "moderate to weak evidence; too little survey salinity to choose new scores", "#25"),
+    Candidate("all", "emulsification", "adios2-water-uptake",
+              "when an oil starts to form an emulsion is in its ADIOS record (ANS: mesostable, 73% water, at 30.5% "
+              "evaporated, ref:adios_ec00507) and shown; NOAA's PyGNOME takes up water at 6 K U^2 / d_max (Lehr et al. 2002, "
+              "the code read, the paper not)",
+              "the rate law could not be read in a primary source; an emulsion changes the slick's volume, not where the "
+              "oil's mass goes", "#32"),
+    Candidate("all", "dissolution", "aromatics-mass-transfer",
+              "under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's "
+              "dissolution is 'partially implemented ... not thoroughly validated'",
+              "too small a share to change the balance, and no validated law", "#32"),
+    Candidate("1d-tidal-network", "stranding", "shore-holding-capacity",
+              "how much oil a metre of shore holds, by shore type and oil viscosity (Gundlach 1987, ref:gundlach1987, in "
+              "Etkin et al. 2007 Tables 4-6, ref:etkin2007)",
+              "a bank takes all the oil that meets it for now; capping it needs each bank's length and its intertidal width", "#32"),
+    Candidate("all", "bacteria-die-off", "mancini-light",
+              "sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the "
+              "depth by the light's extinction",
+              "no region gives the water's light extinction yet", "#32"),
     Candidate("fishing", "white-sturgeon", "run-cue-40-m3s",
               "FDMR's reading of Schaffter 1997 and Heublein et al. 2017",
               "not calibrated: the size and the day-over-day timescale are a reading", "#25"),
