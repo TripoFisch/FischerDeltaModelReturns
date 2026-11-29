@@ -112,7 +112,7 @@ The index also gives `timezone`, the region's own clock for the page's dates (is
 
 Each night's log, `nightly/<date>.json` beside the cycles (with `nightly/index.json`, whose `logs` lists the dates, newest first), gives `date`, `generated`, `model_version`, `hindcast` (`as_of`, `cycle`, `kept`, `reaches`, what was `not_hindcast`), each `steps` of the night (`step`, `ok`, `seconds`, the last lines of its output) and `score`, the ledger's scores as in `skill.json`.
 
-Each night also writes `validation/forecasts.json` beside the cycles (fdmr_runner.ledger.forecast_days, issues #103 and #131): how each day's forecast of each later day did over the last 30 days, per check point. It gives `generated`, `window_days`, `region`, `days` ("UTC"), `error` ("modelled less observed"), `points` (each `reach`, `source`, `site`, `parameter`, `name`), `columns` and `rows`. There is one row per point, kind of cycle (`live` or `hindcast`), `issue_day` (the UTC day of the cycle that made the forecast) and `target_day` (the day forecast), with `lead_days` between them. Each row has the standard measures of the prediction against the readings (`n`, `bias`, `rmse`, `crmse`, `correlation`, `nse`, `willmott`; fdmr_plugins.measures), persistence's on the same pairs (`persistence_n`, `persistence_rmse`, `skill_vs_persistence`), and the source model's where the reach publishes one (`source_n`, `source_bias`, `source_rmse`, `skill_vs_source`). A missing value is null.
+Each night also writes `validation/forecasts.json` beside the cycles (fdmr_runner.ledger.forecast_days, issues #103 and #131): how each day's forecast of each later day did over the last 30 days, per check point. It gives `generated`, `window_days`, `region`, `days` ("UTC"), `error` ("modelled less observed"), `points` (each `reach`, `source`, `site`, `parameter`, `name`), `columns` and `rows`. There is one row per point, kind of cycle (`live` or `hindcast`), `issue_day` (the UTC day of the cycle that made the forecast) and `target_day` (the day forecast), with `lead_days` between them. Each row has the standard measures of the prediction against the readings (`n`, `bias`, `rmse`, `crmse`, `correlation`, `nse`, `willmott`; fdmr_plugins.measures), persistence's on the same pairs (`persistence_n`, `persistence_rmse`, `skill_vs_persistence`), and the source model's where the reach publishes one (`source_n`, `source_bias`, `source_rmse`, `skill_vs_source`). A missing value is null. `versions` names the model that made each issue day's forecasts: per UTC day and kind, each distinct `model_version` of the cycles kept that day (from their own index.json).
 
 The cycle's `skill.json` (index `skill`) scores the prediction ledger (fdmr_runner.ledger, issue #9). Four times a day a cycle's predictions are kept at every check point (each map station a model covers, for the quality it measures; each river gauge below a release, flow; each network flow check that names its channel, flow), hourly to 48 hours ahead and six-hourly to 15 days, with the cycle's own index.json (without its large arrays) as the record of how it was made. Each kept prediction whose time has come is set against the reading nearest its time, within 30 minutes. `skill.json` gives, over the last `window_days` (30), the `cycles` kept (and `cycles_by_kind`: `live`, or `hindcast`, a run made afterwards as of a past time), and `groups`: per `kind`, `reach`, `parameter` and `lead` band (0-6 h, 6-24 h, 1-2 days, 2-5 days, 5-15 days) the `pairs`, `mean_misfit` and `rms_misfit`, measured less predicted, in the parameter's stored units (m3/s, degC, uS/cm, psu), with `rms_persistence` (the benchmark that nothing changes: the last reading at the cycle's time, held) and `skill_vs_persistence` (1 - RMS / persistence's RMS; above 0 beats it); and `points`, the same per check point (`reach`, `source`, `site`, `parameter`, `name`, `leads`, keyed by kind and band). `kept_this_cycle` is how many values this cycle added to the ledger (0 between the four a day).
 
@@ -244,6 +244,69 @@ Where a network's pumps feed canals (a reach of kind `canal-network`), the join 
 Each names one of the giving network's `exports` and the junction of the canals reach its water enters. What that export's pumps take, parcels and flow particles, is passed on there instead of leaving the model; the network's other exports still take things out. The canals reach is itself a network (its geometry also lists `inlets`, the same pairs). Each canal is a chain of channels, its flow at every moment the giving network's export, the same along it. Its `exports` are each canal's last junction, where the water is carried on beyond the map. Its `quality_fields` are the intake's, carried down at the water's travel time (`fdmr_runner.canals`; regions/<id>/canals.toml gives each canal's route, its end and its sourced cross-sections).
 
 Each parcel belongs to one reach at a time, with its mass, so the reaches together conserve mass whatever their two flows do (specification 7.4).
+
+## Model edits (a what-if specification, #131)
+
+The model editor (`/sturgeon/<region>/editor/`) keeps a region's edits as a what-if specification. This schema is the contract between the editor and the runner's run-on-request side, which #130 builds. A visitor can do two things with it:
+- **Save it** as a JSON file.
+- **Propose it as a change:** download a patch to the region's data (below).
+
+Only the owner can send it to the runner. The owner's key is entered once in the editor and kept in that browser's localStorage; it is never in the repository. The runner runs the what-if as its own file set beside the live forecast. The public puts no load on the runner.
+
+```
+{"format": "fdmr-model-edit", "version": [0, 1], "region": "sf-bay-delta", "title": "...", "created": "2026-11-29T19:36Z",
+ "base": {"cycle": "2026-11-29T19:00Z", "model_version": {"code", "region", "calibration"}, "contract": "0.1"},
+ "edits": [...], "run": "Not run: ..."}
+```
+
+**`base`** is the published model the edits start from: the cycle the editor drew, its `model_version`, and the block contract's version.
+
+**`edits`.** Each names:
+- its `block` (the descriptor's id);
+- its `descriptor` (the descriptor's file);
+- its `change`;
+- `departs`: true where the edit leaves its sources. A law chosen from the maths register keeps the register's source; a changed value or boundary departs.
+
+**The three kinds of change:**
+- **`change: "law"`:**
+  - `process`;
+  - `published`: the law the published model uses;
+  - `to`: another law the maths register allows for the block's kind of water. These come from `ui/public/blocks.json` `register`, built from `python/fdmr_plugins/registry.py`; for `vertical`, a profile listed in docs/contract.md section 3.
+- **`change: "value"`:**
+  - `name`: the descriptor's value;
+  - `file` and `at`: where the value is set, as the descriptor names it;
+  - `sources`;
+  - `published`: its value, or its summary where the descriptor gives only that;
+  - `to`: the new value, which is a number, a string, or JSON for a table or a list.
+- **`change: "port"`:**
+  - `port`;
+  - `quantity`;
+  - `published`: where the port's quantity is supplied from. That is a `boundary:<kind>:<site>`, another block, or a source;
+  - `to`.
+
+**Sending to the runner.** The editor POSTs the specification to `runner/whatif`, relative to the app's root: `/sturgeon/<region>/runner/whatif`. It sends `Content-Type: application/json` and `Authorization: Bearer <owner's key>`. #130 defines the runner's side.
+
+| The runner answers | Meaning | What the editor shows |
+|---|---|---|
+| `202` with `{"id", "status"}` | Queued | That id and status |
+| `401` or `403` | The key is refused | That the key is refused |
+| `404` or `405` | No such endpoint yet | That the runner does not take what-ifs yet |
+
+**Proposing as a change.** The editor turns the edits into a patch to the region's own data files, ready for `git apply` in a checkout and a pull request.
+- **What it reads:** the files under `region-data/<region>/`, the build's copy of `regions/<region>/**/*.toml` (ui/vite.config.ts).
+- **Where each value goes:** found from `file` and `at`. A law goes to its descriptor's `[block.laws]`; a port's input goes to its `supplied` table.
+- **The note:** each changed line gets a comment above it naming the what-if, the old value and the sources it departs from.
+- **What it leaves out:** an edit it cannot place exactly, such as a value set as a whole table or one only a JSON file holds. It lists these at the top of the patch for doing by hand.
+
+## The validation page (#131)
+
+The validation page (`/sturgeon/<region>/validation/`) reads:
+- the region's `validation/forecasts.json`;
+- its current `index.json`;
+- its experiments: `experiments/index.json` and each `<name>.json`;
+- `ui/public/validation.json`, the catalogue of its checks, written by `tools/review_data.py` from `tools/validation/checks.toml`.
+
+Both pages find their region from `?region=`, or from the segment of the address before the page: `rhine-meuse` in `/sturgeon/rhine-meuse/editor/`, or the end of an id, `bay-delta` for `sf-bay-delta`. Each loads only its own region's files.
 
 ## Field files (`.fdf`)
 

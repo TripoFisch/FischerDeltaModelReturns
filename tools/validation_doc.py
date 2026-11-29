@@ -131,6 +131,25 @@ def render_lag_rule(check: dict, snap: dict | None) -> list[str]:
             *table(["Branches", "Predictor", "n", "Bias", "RMSE", "r", "Willmott d", "Within uncertainty"], out)]
 
 
+def render_maryland_dye(check: dict, snap: dict | None) -> list[str]:
+    res = json.loads((ROOT / check["results"]).read_text(encoding="utf-8"))
+    rows, spread = [], []
+    for name, s in res["streams"].items():
+        for f in s["folds"]:
+            h = f["held_out_rel_shape_rmse"]
+            rows.append([name, s["dates"][str(f["held_out"])], cell(f["beta"], 1), cell(h["no storage"]), cell(h["fitted beta"])])
+        sites = [x for f in s["folds"] for x in f["sites"]["no storage"]]
+        ratio = sorted(x["spread_h"][1] / x["spread_h"][0] for x in sites)
+        skm, skp = sorted(x["skew"][0] for x in sites), sorted(x["skew"][1] for x in sites)
+        spread.append([name, cell(len(sites)), cell(ratio[len(ratio) // 2], 2), f"{cell(ratio[0], 2)} to {cell(ratio[-1], 2)}",
+                       cell(skm[len(skm) // 2], 2), cell(skp[len(skp) // 2], 2)])
+    return [f"Run by {res['engine']}. Relative shape RMSE: the RMSE of the unit-area curve over the measured peak, "
+            "mean of the release's later sites.", "",
+            *table(["Stream", "Held out", "Storage ratio fitted on the other two", "No storage", "With it"], rows), "",
+            "Without storage, the predicted cloud against the measured, at every later site:", "",
+            *table(["Stream", "Curves", "Spread ratio (median)", "Range", "Skew measured (median)", "Skew predicted"], spread)]
+
+
 def _snapshot_missing(region: str) -> list[str]:
     return [f"No snapshot committed yet: run `tools/validation/snapshot.py` on the model runner and commit "
             f"`tools/validation/snapshots/{region}.json`."]
@@ -187,6 +206,16 @@ def render_stations(check: dict, snap: dict | None) -> list[str]:
     sc = snap["station_checks"]
     out = [f"The cycle of {snap.get('cycle')}, as it published its checks (differences as each check states them)."]
     for r in sc.get("reaches", []):
+        if r["kind"] == "quality_correction":  # each station before the correction, and left out of it
+            rows = [[f, site, cell(v.get("misfit")), cell(v.get("left_out")), "yes" if v.get("check_only") else ""]
+                    for f, q in r["checks"].items() if isinstance(q, dict)
+                    for site, v in (q.get("stations") or {}).items() if isinstance(v, dict)]
+            if rows:
+                out += ["", f"**{r['reach']}, its correction toward stations, each station left out in turn** "
+                        "(measured less modelled; `left out`: the miss when the correction is made from the other "
+                        "stations alone, a held-out check)", "",
+                        *table(["Quantity", "Station", "Before correction", "Left out", "Check only"], rows)]
+            continue
         items = r["checks"] if isinstance(r["checks"], list) else [r["checks"]]
         t = _generic(items)
         if t:
@@ -195,7 +224,34 @@ def render_stations(check: dict, snap: dict | None) -> list[str]:
           for s in sc.get("stations", []) for c in (s["checks"] if isinstance(s["checks"], list) else [s["checks"]])]
     if st:
         out += ["", "**Map stations against the model that covers them** (measured less modelled)", "", *_generic(st)]
+    lv = sc.get("level_checks") or []
+    if lv:
+        out += ["", "**Tidal levels** (each series' own mean taken off; `lag_min`, how late the model's tide runs, "
+                "by cross-correlation; `range_ratio`, the model's tidal range over the station's)", "",
+                *table(["Station", "Reach", "Steps", "RMS (m)", "Range ratio", "Lag (min)"],
+                       [[c["name"], c["model_reach"], cell(c.get("steps")), cell(c.get("rms_m")), cell(c.get("range_ratio")),
+                         cell(c.get("lag_min"))] for c in lv])]
+    for iso in sc.get("isohalines") or []:
+        ch = iso.get("check") or {}
+        pairs = [(d["km"], d["model_km"]) for d in ch.get("days", []) if d.get("km") is not None and d.get("model_km") is not None]
+        if pairs:
+            m = measures.standard([a for a, _ in pairs], [b for _, b in pairs])
+            out += ["", f"**The isohaline (X2){': ' + iso['name'] if iso.get('name') else ''}**, the stations' daily "
+                    f"crossing against the model's: {m['n']} days, bias {cell(m['bias'])} km (positive: the model's "
+                    f"lies further up), RMSE {cell(m['rmse'])} km."]
     return out
+
+
+def known_misfits(snap: dict | None) -> list[str]:
+    """Misfits recorded, not tuned away: each experiment station's `known`, once."""
+    seen: dict[str, list[str]] = {}
+    for e in (snap or {}).get("experiments", []):
+        for s in e.get("stations", []):
+            if s.get("known"):
+                seen.setdefault(s["known"], [])
+                if s["station"] not in seen[s["known"]]:
+                    seen[s["known"]].append(s["station"])
+    return [f"- **{', '.join(sts)}:** {text}" for text, sts in seen.items()]
 
 
 def render_experiments(check: dict, snap: dict | None) -> list[str]:
@@ -219,7 +275,7 @@ def render_notes(check: dict, snap: dict | None) -> list[str]:
     return [f"Results kept as prose in {rel(check['results'])}; not yet in the standard measures."]
 
 
-RENDER = {"dye": render_dye, "lag_rule": render_lag_rule, "lead_days": render_lead_days, "stations": render_stations,
+RENDER = {"dye": render_dye, "maryland_dye": render_maryland_dye, "lag_rule": render_lag_rule, "lead_days": render_lead_days, "stations": render_stations,
           "experiments": render_experiments, "notes": render_notes}
 
 
@@ -237,7 +293,9 @@ def stat_text(stats: dict) -> str:
 
 
 def build(region: str, checks: list[dict], benches: list[dict]) -> str:
-    rt = tomllib.loads((ROOT / "regions" / region / "region.toml").read_text(encoding="utf-8"))
+    rp = ROOT / "regions" / region / "region.toml"
+    # A region with no folder is a set of validation rivers: data that test the engine where no map is published.
+    rt = tomllib.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {"name": "Validation rivers (no published map)"}
     rkinds = {r.get("kind") for r in rt.get("reaches", [])}
     sp = VAL / "snapshots" / f"{region}.json"
     snap = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else None
@@ -256,7 +314,7 @@ def build(region: str, checks: list[dict], benches: list[dict]) -> str:
                   [[f"[{c['id']}](#{c['id']})", c["kind"], c["quantity"], linked(c["held_out"]), c["period"],
                     rel(c["results"])] for c in mine]), ""]
     covered = " ".join(c["kind"] for c in mine)
-    gaps = [k for k, rk in KINDS if (rk is None or rk in rkinds) and k not in covered]
+    gaps = [k for k, rk in KINDS if (rk is None or rk in rkinds) and k not in covered] if rp.exists() else []
     if gaps:
         out += ["**No check yet** for: " + ", ".join(gaps) + ".", ""]
     for c in mine:
@@ -268,6 +326,11 @@ def build(region: str, checks: list[dict], benches: list[dict]) -> str:
                 f"- **Run:** {c['run']}.",
                 f"- **Results:** {rel(c['results'])}.", "",
                 *RENDER[c["render"]](c, snap), ""]
+    km = known_misfits(snap)
+    if km:
+        out += ["## Misfits recorded, not tuned away", "",
+                "Each with what is known of its cause and what was ruled out, from the experiments' own records "
+                "(`regions/<id>/experiments.toml`, `known`).", "", *km, ""]
     bs = [b for b in benches if b["region"] in (region, "all")]
     if bs:
         out += ["## Published skill to compare with", "",

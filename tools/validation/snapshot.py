@@ -8,7 +8,8 @@ and read by tools/validation_doc.py:
   persistence on the same pairs, and the skill against persistence;
 - `ledger_groups`: the ledger's own scores by lead band (fdmr_runner.ledger.score);
 - `station_checks`: the newest cycle's own checks against stations, as it
-  published them (index.json, each reach's *checks; overlays.json, each
+  published them (index.json, each reach's *checks and a mesh's
+  quality_correction with its stations left out; overlays.json, each
   station's `checks`, the isohaline checks and `level_checks`);
 - `experiments`: the published experiments (experiments/*.json), each
   station's comparison with its standard measures (run
@@ -40,7 +41,7 @@ def reach_checks(index: dict) -> list[dict]:
     out = []
     for r in index.get("reaches", []):
         for k, v in r.items():
-            if k == "checks" or k.endswith("_checks"):
+            if k == "checks" or k.endswith("_checks") or k == "quality_correction":
                 out.append({"reach": r.get("id") or r.get("name"), "kind": k, "checks": v})
     return out
 
