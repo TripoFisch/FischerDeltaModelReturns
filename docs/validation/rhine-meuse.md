@@ -30,7 +30,7 @@ filtered (Godin's filter, [godin1972](../references.md#godin1972)) and raw are r
 | --- | --- | --- | --- | --- | --- |
 | [rhine-dye-clouds](#rhine-dye-clouds) | particle spreading | dye concentration as the cloud passes (centroid, spread, skew, peak, shape) | the Lek: the exchange rate (1e-5/s) was fitted on the Waal's cloud alone | one release, June 1991 | [tools/validation/rhine_dye/results.json](../../tools/validation/rhine_dye/results.json) |
 | [rhine-lag-rule](#rhine-lag-rule) | particle spreading | a cloud's lag behind the water (lag coefficient) | every release: nothing is fitted (beta and velocity head are the branches' published values, the thresholds the thesis's) | four releases, Nov 1986 to Jun 1991, Lobith 954-2979 m3/s | [tools/validation/rhine_dye/lag_rule.py](../../tools/validation/rhine_dye/lag_rule.py) |
-| [rhine-ledger](#rhine-ledger) | forecasts | river flow at the gauges, by lead day | yes in time: each prediction is scored against readings taken after it was made | the ledger's last 30 days | `tools/validation/snapshots/rhine-meuse.json` (not yet) |
+| [rhine-ledger](#rhine-ledger) | forecasts | river flow at the gauges, by lead day | yes in time: each prediction is scored against readings taken after it was made | the ledger's last 30 days | [tools/validation/snapshots/rhine-meuse.json](../../tools/validation/snapshots/rhine-meuse.json) |
 
 **No check yet** for: river routing.
 
@@ -87,9 +87,31 @@ The measured lag coefficient (the mean of its two flow times) against each predi
 - **Held out:** yes in time: each prediction is scored against readings taken after it was made.
 - **Period:** the ledger's last 30 days.
 - **Run:** each cycle (fdmr_runner.ledger); snapshot by tools/validation/snapshot.py on the runner.
-- **Results:** `tools/validation/snapshots/rhine-meuse.json` (not yet).
+- **Results:** [tools/validation/snapshots/rhine-meuse.json](../../tools/validation/snapshots/rhine-meuse.json).
 
-No snapshot committed yet: run `tools/validation/snapshot.py` on the model runner and commit `tools/validation/snapshots/rhine-meuse.json`.
+Snapshot of 2026-11-29T18:21Z, the last 30 days (cycles kept: hindcast 3, live 11). Day 1 is 0 to 24 hours ahead.
+
+Skill against persistence (1 − RMSE / persistence's RMSE, same pairs):
+
+| Kind | Reach | Quantity | n (day 1) | d1 | d2 | d3 | d4 | d5 | d6 | d7 | d8 | d9 | d10 | d11 | d12 | d13 | d14 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| hindcast | ijssel | discharge | 72 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | – | – | – | – | – | – |
+| hindcast | nederrijn | discharge | 144 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -0.00 | -0.00 | – | – | – | – | – | – |
+| hindcast | waal | discharge | 72 | 0.00 | -0.00 | -0.00 | -0.00 | -0.00 | -0.00 | 0.00 | 0.00 | – | – | – | – | – | – |
+| live | ijssel | discharge | 228 | 0.02 | 0.02 | 0.02 | – | – | – | – | – | – | – | – | – | – | – |
+| live | nederrijn | discharge | 408 | -0.17 | 0.19 | -0.06 | – | – | – | – | – | – | – | – | – | – | – |
+| live | waal | discharge | 228 | -0.00 | 0.00 | 0.00 | – | – | – | – | – | – | – | – | – | – | – |
+
+RMSE of the model, in the quantity's stored units:
+
+| Kind | Reach | Quantity | d1 | d2 | d3 | d4 | d5 | d6 | d7 | d8 | d9 | d10 | d11 | d12 | d13 | d14 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| hindcast | ijssel | discharge | 16.5 | 31.8 | 38.0 | 38.3 | 34.4 | 31.0 | 37.4 | 48.3 | – | – | – | – | – | – |
+| hindcast | nederrijn | discharge | 68.4 | 117 | 136 | 105 | 110 | 152 | 104 | 74.1 | – | – | – | – | – | – |
+| hindcast | waal | discharge | 45.5 | 96.9 | 111 | 90.4 | 76.4 | 89.3 | 50.5 | 8.698 | – | – | – | – | – | – |
+| live | ijssel | discharge | 1.323 | 2.459 | 4.154 | – | – | – | – | – | – | – | – | – | – | – |
+| live | nederrijn | discharge | 54.7 | 83.9 | 122 | – | – | – | – | – | – | – | – | – | – | – |
+| live | waal | discharge | 19.4 | 41.4 | 53.1 | – | – | – | – | – | – | – | – | – | – | – |
 
 ## Published skill to compare with
 
