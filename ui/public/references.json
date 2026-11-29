@@ -600,6 +600,11 @@
      "text": "\"\"\"Suspended sediment with DSM2's General Transport Model (issue #16; ref:dsm2)."
     },
     {
+     "file": "python/fdmr_plugins/dsm2/tidefile.py",
+     "line": 4,
+     "text": "What they read, from DSM2 v8.5.1's source (ref:dsm2, the build the runner"
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 107,
      "text": "\"California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs\", \"fdmr_plugins.dsm2.study, fdmr_runner.delta\")],"
@@ -633,6 +638,11 @@
      "file": "runner/dsm2/gtm-speed.patch",
      "line": 6,
      "text": "FDMR's speed-up to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2),"
+    },
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 156,
+     "text": "What was built.** `fdmr_plugins.dsm2.tidefile` writes a tidefile in DSM2's format from our solver, so that DWR's QUAL (and GTM) run on our flows. Its docstring says what QUAL and GTM read, from DSM2 v"
     }
    ]
   },
@@ -3656,7 +3666,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/dsm2/network.py",
-     "line": 289,
+     "line": 298,
      "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
     },
     {

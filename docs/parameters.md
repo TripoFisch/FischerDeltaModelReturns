@@ -920,16 +920,18 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/fields.py:41](../python/fdmr_plugins/dsm2/fields.py#L41) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/dsm2/fields.py:43](../python/fdmr_plugins/dsm2/fields.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/grid.py:17](../python/fdmr_plugins/dsm2/grid.py#L17) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
-| [python/fdmr_plugins/dsm2/network.py:34](../python/fdmr_plugins/dsm2/network.py#L34) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
-| [python/fdmr_plugins/dsm2/network.py:36](../python/fdmr_plugins/dsm2/network.py#L36) | `ACRE` | `4046.8564224` |  |
-| [python/fdmr_plugins/dsm2/network.py:37](../python/fdmr_plugins/dsm2/network.py#L37) | `MIN_BASIN_AREA` | `1.0` | m2: a basin's table may start at no area; the solver needs some |
-| [python/fdmr_plugins/dsm2/network.py:38](../python/fdmr_plugins/dsm2/network.py#L38) | `BREACH_REACH` | `300.0` | m: the sounded water round an opening's node that gives its depth (#121) |
+| [python/fdmr_plugins/dsm2/network.py:35](../python/fdmr_plugins/dsm2/network.py#L35) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
+| [python/fdmr_plugins/dsm2/network.py:37](../python/fdmr_plugins/dsm2/network.py#L37) | `ACRE` | `4046.8564224` |  |
+| [python/fdmr_plugins/dsm2/network.py:38](../python/fdmr_plugins/dsm2/network.py#L38) | `MIN_BASIN_AREA` | `1.0` | m2: a basin's table may start at no area; the solver needs some |
+| [python/fdmr_plugins/dsm2/network.py:39](../python/fdmr_plugins/dsm2/network.py#L39) | `BREACH_REACH` | `300.0` | m: the sounded water round an opening's node that gives its depth (#121) |
 | [python/fdmr_plugins/dsm2/output.py:24](../python/fdmr_plugins/dsm2/output.py#L24) | `TO_CFS` | `1 / 0.3048**3` | cfs per m3/s (an international foot is 0.3048 m, exact) |
 | [python/fdmr_plugins/dsm2/study.py:44](../python/fdmr_plugins/dsm2/study.py#L44) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/study.py:189](../python/fdmr_plugins/dsm2/study.py#L189) | `US_FT` | `1200 / 3937` | m per US survey foot |
 | [python/fdmr_plugins/dsm2/study.py:190](../python/fdmr_plugins/dsm2/study.py#L190) | `ACRE_M2` | `4046.8726` | m² per acre (US survey) |
 | [python/fdmr_plugins/dsm2/temperature.py:38](../python/fdmr_plugins/dsm2/temperature.py#L38) | `MPH` | `3600 / 1609.344` | m/s to mph |
 | [python/fdmr_plugins/dsm2/temperature.py:39](../python/fdmr_plugins/dsm2/temperature.py#L39) | `INHG` | `1 / 33.8639` | hPa to inches of mercury |
+| [python/fdmr_plugins/dsm2/tidefile.py:80](../python/fdmr_plugins/dsm2/tidefile.py#L80) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
+| [python/fdmr_plugins/dsm2/tidefile.py:83](../python/fdmr_plugins/dsm2/tidefile.py#L83) | `RESERVOIR` | `3` | geometry/qext attached_obj_type of a flow straight into a reservoir |
 | [python/fdmr_plugins/fvcom/correct.py:33](../python/fdmr_plugins/fvcom/correct.py#L33) | `MIN_H` | `0.5` | m: shoals that dry still pass a little water |
 | [python/fdmr_plugins/fvcom/extend.py:47](../python/fdmr_plugins/fvcom/extend.py#L47) | `EPOCH` | `946_684_800` | 2000-01-01T00:00Z: phases are reckoned from here |
 | [python/fdmr_plugins/fvcom/extend.py:48](../python/fdmr_plugins/fvcom/extend.py#L48) | `Q_SCALE` | `1000.0` | outflow in thousands of m3/s, so the columns are of a size |

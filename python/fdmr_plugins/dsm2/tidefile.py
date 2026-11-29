@@ -1,0 +1,294 @@
+"""A tidefile in DSM2's format from our own solver (#120), so that DWR's QUAL
+(salinity, temperature, water sources) and GTM (sediment) run on our flows.
+
+What they read, from DSM2 v8.5.1's source (ref:dsm2, the build the runner
+uses; paths below are under its dsm2/src):
+
+- The `hydro` group's attributes (hdf_tidefile/hdf5_read_attributes.f90,
+  tide_time.f90; gtm_core/hdf_util.f90). "Start time" is the first record's
+  time in minutes since 31 Dec 1899 (DSM2's julian minute), Pacific Standard
+  Time. "Time interval" is in minutes and "Number of intervals" counts the
+  records. QUAL takes the record for a time t as (t - start) / interval,
+  rounded up (getHDF5IndexAtOrBeyondTime). The counts (channels, reservoirs,
+  external flows, computational points...) are checked against the grid.
+  GTM also reads "Hydro theta" and "Number of quadrature points".
+- `hydro/input` and `hydro/geometry`: every input table HYDRO read, and its
+  computational points and virtual cross-sections. QUAL and GTM build their
+  grids from them (fixed/read_grid_from_tidefile.f90,
+  gtm_core/hydro_data_tidefile.f90). QUAL's own input files then add only
+  its concentrations and outputs. Copied here unchanged.
+- `hydro/data`: one record per interval, 32-bit floats, in feet and cfs,
+  each dataset with attributes `start_time` ("YYYY-MM-DD HH:MM:SS", PST)
+  and `interval` ("5min").
+
+QUAL reads these (hdf_tidefile/hdf5_read.f90):
+- "channel stage", (records, channels, 2): depth above the channel's bed at
+  each end (geometry/channel_bottom), ft, at the record's time;
+- "channel flow", (records, channels, 2): flow at each end, cfs, positive
+  downstream. It is the mean over the interval ending at the record, with
+  each step weighted theta at its end and 1 - theta at its start
+  (hydrolib/tidefile.f90, AverageFlow). On that weighting a channel's water
+  changes by exactly its end flows;
+- "channel area", (records, channels, 2): the flow area at each end, ft²;
+- "channel avg area", (records, channels): the channel's water over its
+  length, ft². Each step, QUAL resets each channel's parcels to this volume
+  (qual/qual.f90);
+- "reservoir height": each reservoir's water surface, ft. QUAL works out the
+  volume from it by DWR's area table (qual/process_tide.f90);
+- "reservoir flow", (records, connections): positive out of the reservoir,
+  cfs, the interval's mean;
+- "qext flow": each external flow, cfs, the interval's mean;
+- "transfer flow": each transfer between objects, the interval's mean.
+
+GTM reads the values at the record's time at HYDRO's computational points
+(gtm_core/hydro_data_tidefile.f90). These are "inst flow" and "inst water
+surface", (records, points), and "inst reservoir flow", "inst qext flow",
+"inst transfer flow" and "reservoir height". GTM works out areas itself
+from the virtual cross-sections.
+
+HYDRO's flow through each gate device ("inst device flow") is read by
+neither, and is not written: our gates are links with no devices.
+
+From our solver (`from_solver`), on the sections it ran on:
+- each channel end's level and flow are its end points'. The interval's mean
+  flow is weighted theta at the step's end and 1 - theta at its start, as
+  HYDRO's is. Over every step, each channel's water then changes by exactly
+  its end flows (fdmr_math's `channel_volumes`);
+- the end areas, and the water each channel holds, come from the solver's
+  own sections: the mean area is that water over the channel's length;
+- a pool's level, and the flows through its openings, weighted in the same
+  way. A gate on a channel end is a link: the channel end's flow is the
+  gate's flow, whatever set it (replayed today, operated later);
+- the external flows as the solver applied them. One at a node is weighted
+  in the same way, since the node passes it straight into the channels'
+  weighted end flows. One straight into a pool is the step's end value, as
+  the pool takes it;
+- the computational points' level and flow, drawn linearly from the
+  solver's points by distance along the channel.
+
+Record 0 is the window's start: the solver's starting state.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import numpy as np
+
+FT = 0.3048
+CFS = FT**3
+DSM2_EPOCH = datetime(1899, 12, 31, tzinfo=timezone.utc)  # julian minute 0 (common/utilities.f90, cdt2jmin)
+RESERVOIR = 3  # geometry/qext attached_obj_type of a flow straight into a reservoir
+
+
+@dataclass
+class Records:
+    """A tidefile's data over n records, the first at the window's start, in SI."""
+
+    level: np.ndarray  # (n, channels, 2) m: the water surface at each channel end
+    flow: np.ndarray  # (n, channels, 2) m3/s, positive downstream, the interval's mean
+    area: np.ndarray  # (n, channels, 2) m2, at each end
+    mean_area: np.ndarray  # (n, channels) m2: the channel's water over its length
+    pool_level: np.ndarray  # (n, reservoirs) m
+    pool_flow: np.ndarray  # (n, connections) m3/s out of the reservoir, the interval's mean
+    qext: np.ndarray  # (n, external flows) m3/s, the interval's mean
+    transfer: np.ndarray  # (n, transfers) m3/s, the interval's mean
+    point_level: np.ndarray  # (n, computational points) m, at the record's time
+    point_flow: np.ndarray  # (n, computational points) m3/s, at the record's time
+    pool_flow_now: np.ndarray  # (n, connections) m3/s, at the record's time
+    qext_now: np.ndarray  # (n, external flows) m3/s, at the record's time
+    transfer_now: np.ndarray  # (n, transfers) m3/s, at the record's time
+
+    @property
+    def n(self) -> int:
+        return self.level.shape[0]
+
+
+# Each dataset of hydro/data: the Records field it holds, and its scale from SI to DSM2's units.
+DATASETS = {
+    "channel stage": ("level", 1 / FT),  # less the bed, below
+    "channel flow": ("flow", 1 / CFS),
+    "channel area": ("area", 1 / FT**2),
+    "channel avg area": ("mean_area", 1 / FT**2),
+    "reservoir height": ("pool_level", 1 / FT),
+    "reservoir flow": ("pool_flow", 1 / CFS),
+    "qext flow": ("qext", 1 / CFS),
+    "transfer flow": ("transfer", 1 / CFS),
+    "inst water surface": ("point_level", 1 / FT),
+    "inst flow": ("point_flow", 1 / CFS),
+    "inst reservoir flow": ("pool_flow_now", 1 / CFS),
+    "inst qext flow": ("qext_now", 1 / CFS),
+    "inst transfer flow": ("transfer_now", 1 / CFS),
+}
+
+
+def from_tidefile(path: Path, first: int, n: int) -> Records:
+    """HYDRO's own records `first` to `first + n - 1`, in SI (the identity test)."""
+    import h5py
+
+    with h5py.File(path, "r") as f:
+        d = f["hydro/data"]
+        bottom = f["hydro/geometry/channel_bottom"][:].astype(float).T  # (channels, 2) ft
+        win = slice(first, first + n)
+        got = {}
+        for name, (attr, scale) in DATASETS.items():
+            v = d[name][win].astype(float)
+            if name == "channel stage":
+                v = v + bottom[None]
+            got[attr] = v / scale
+    return Records(**got)
+
+
+def _blend(prev: np.ndarray, now: np.ndarray, theta: float) -> np.ndarray:
+    """Each record's interval mean, theta at its end and 1 - theta at its start;
+    record 0, with no interval before it, its own value."""
+    out = now.copy()
+    out[1:] = theta * now[1:] + (1.0 - theta) * prev[:-1]
+    return out
+
+
+def from_solver(template: Path, net, run, e: np.ndarray, points) -> Records:
+    """Our solver's records over a window (`network.read`, then
+    `network.simulate(..., every=1, points=True)`): e is the elements'
+    unknowns at each step, `points` the channels' state at the start and at
+    each step. The template is the HYDRO tidefile the network was read from."""
+    import h5py
+
+    if net.flooded:
+        raise ValueError("a tidefile is written for DWR's grid: a flooded 2D block has no place in it")
+    if run.qext is None:
+        raise ValueError("the run has no external flows kept one by one (network.read keeps them)")
+    n = run.steps + 1
+    if points.volume.shape[0] != n or e.shape[0] != run.steps:
+        raise ValueError("a tidefile needs every step: simulate with every=1 and points")
+    with h5py.File(template, "r") as f:
+        attrs = f["hydro"].attrs
+        if int(attrs["Time interval"][0]) * 60 != run.dt:
+            raise ValueError(f"the run's step ({run.dt:g} s) is not the tidefile's interval")
+        if int(attrs["Number of flow transfers"][0]):
+            raise ValueError("the template has transfers between objects, which our network does not carry")
+        g = f["hydro/geometry"]
+        numbers = [int(c) for c in g["channel_number"][:]]
+        cp = g["hydro_comp_point"][:]
+        to_pool = g["qext"]["attached_obj_type"] == RESERVOIR
+        n_conn = len(g["reservoir_node_connect"])
+    if numbers != list(net.channel_ids):
+        raise ValueError("the network's channels are not in the tidefile's order")
+    theta = run.theta
+    level = np.stack([np.stack([z[:, 0], z[:, -1]], axis=1) for z in points.z], axis=1)
+    q_now = np.stack([np.stack([q[:, 0], q[:, -1]], axis=1) for q in points.q], axis=1)
+    lengths = np.array([c[2] for c in net.channels])
+
+    # The pools: each one's unknowns are its level, then its openings' flows into it.
+    start = run.initial[2]
+    pool_level = np.empty((n, len(net.pools)))
+    into = np.zeros((n, n_conn))  # each connection's flow into its reservoir, at the record's time
+    off = 0
+    for p, pool in enumerate(net.pools):
+        k = len(pool[1])
+        pool_level[0, p] = start[p][0]
+        pool_level[1:, p] = e[:, off]
+        for j, col in enumerate(net.pool_columns[p]):
+            into[0, col] = start[p][1 + j]
+            into[1:, col] = e[:, off + 1 + j]
+        off += 1 + k + 1  # its unknowns, then the water it holds
+
+    # The external flows as applied: weighted at nodes, as taken into pools.
+    qx = run.qext
+    qext = np.where(to_pool[None, :], qx, _blend(qx, qx, theta))
+
+    # HYDRO's computational points, drawn from ours by distance along the channel.
+    pl = np.empty((n, len(cp)))
+    pq = np.empty((n, len(cp)))
+    for i, (c1, dist) in enumerate(zip(cp["channel"], cp["distance"])):
+        c = int(c1) - 1
+        m = points.z[c].shape[1]
+        x = min(max(float(dist) * FT / lengths[c] * (m - 1), 0.0), m - 1.0)
+        j = min(int(x), m - 2)
+        w = x - j
+        pl[:, i] = (1 - w) * points.z[c][:, j] + w * points.z[c][:, j + 1]
+        pq[:, i] = (1 - w) * points.q[c][:, j] + w * points.q[c][:, j + 1]
+
+    none = np.zeros((n, 1))  # no transfers: HYDRO keeps a column even so
+    return Records(
+        level=level, flow=_blend(q_now, q_now, theta), area=points.area, mean_area=points.volume / lengths[None, :],
+        pool_level=pool_level, pool_flow=-_blend(into, into, theta), qext=qext, transfer=none,
+        point_level=pl, point_flow=pq, pool_flow_now=-into, qext_now=qx, transfer_now=none,
+    )
+
+
+def _copy_attrs(src, dst) -> None:
+    """Every attribute of src onto dst, with its exact type (DSM2 reads its
+    strings as fixed-length)."""
+    import h5py
+
+    for name in src.attrs:
+        if name in ("DIMENSION_LIST", "REFERENCE_LIST"):
+            continue
+        a = h5py.h5a.open(src.id, name.encode())
+        buf = np.empty(a.shape, dtype=a.dtype)
+        a.read(buf)
+        b = h5py.h5a.create(dst.id, name.encode(), a.get_type(), a.get_space())
+        b.write(buf)
+
+
+def julmin_label(jmin: int) -> tuple[str, str]:
+    """DSM2's two labels for a julian minute: "30NOV2022 2400" (midnight as
+    the day before's 2400) and "2022-12-01 00:00:00"."""
+    t = DSM2_EPOCH + timedelta(minutes=jmin)
+    iso = t.strftime("%Y-%m-%d %H:%M:%S")
+    if t.hour == 0 and t.minute == 0:
+        return (t - timedelta(days=1)).strftime("%d%b%Y").upper() + " 2400", iso
+    return t.strftime("%d%b%Y %H%M").upper(), iso
+
+
+def write(template: Path, out: Path, first: int, rec: Records, source: str, keep_before: bool = False) -> None:
+    """A tidefile at `out`: the template's attributes, input tables and
+    geometry unchanged, and its data replaced by `rec`, whose record 0 falls
+    at the template's record `first`. `source` says where the data came from
+    (an attribute of its own, "Data source").
+
+    With `keep_before`, the template's own records before `first` are kept
+    ahead of `rec`, and the file starts where the template does: HYDRO's
+    flows up to a moment, then ours. QUAL cannot chain two tidefiles for
+    this: it keys its TIDEFILE table by start, sorted as text, so "prev"
+    comes before "runtime" and is refused (seen 29 Nov 2026)."""
+    import h5py
+
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with h5py.File(template, "r") as src, h5py.File(out, "w") as dst:
+        h, d = src["hydro"], src["hydro/data"]
+        bottom = src["hydro/geometry/channel_bottom"][:].astype(float).T
+        for name, (attr, _) in DATASETS.items():
+            want = (rec.n, *d[name].shape[1:])
+            if getattr(rec, attr).shape != want:
+                raise ValueError(f"{name}: {getattr(rec, attr).shape} against the tidefile's {want}")
+        top = dst.create_group("hydro")
+        _copy_attrs(h, top)
+        for group in ("input", "geometry"):
+            src.copy(h[group], top, name=group)
+        data = top.create_group("data")
+        _copy_attrs(d, data)
+        ahead = first if keep_before else 0
+        start = int(h.attrs["Start time"][0]) + (first - ahead) * int(h.attrs["Time interval"][0])
+        label, iso = julmin_label(start)
+        top.attrs.modify("Start time", np.array([start], dtype=h.attrs["Start time"].dtype))
+        top.attrs.modify("Start time string", np.bytes_(label))
+        top.attrs.modify("Number of intervals", np.array([ahead + rec.n], dtype=h.attrs["Number of intervals"].dtype))
+        top.attrs["Data source"] = np.bytes_(source)
+        for name, (attr, scale) in DATASETS.items():
+            v = getattr(rec, attr) * scale
+            if name == "channel stage":
+                v = v - bottom[None]  # depth above the bed, ft
+            ds0 = d[name]
+            total = ahead + rec.n
+            chunks = (min(ds0.chunks[0], total), *ds0.chunks[1:]) if ds0.chunks else None
+            ds = data.create_dataset(name, shape=(total, *ds0.shape[1:]), dtype=np.float32, chunks=chunks)
+            for k in range(0, ahead, 4096):  # HYDRO's records, as they are
+                ds[k:min(k + 4096, ahead)] = ds0[k:min(k + 4096, ahead)]
+            ds[ahead:] = v.astype(np.float32)
+            _copy_attrs(ds0, ds)
+            ds.attrs.modify("start_time", np.array([iso.encode()], dtype=ds0.attrs["start_time"].dtype))

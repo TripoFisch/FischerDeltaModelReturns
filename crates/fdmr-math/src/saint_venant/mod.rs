@@ -676,12 +676,12 @@ impl Network {
         }
     }
 
-    /// Water held in the channels (as the scheme counts it: each segment's
-    /// length times the mean of its two areas) and the elements, m³.
+    /// The water each channel holds, as the scheme counts it: each segment's
+    /// length times the mean of its two areas, m³. Its change over a step
+    /// is exactly the time-weighted flow in at one end less out at the other.
     #[must_use]
-    pub fn volume(&self, s: &State) -> f64 {
-        let channels: f64 = self
-            .channels
+    pub fn channel_volumes(&self, s: &State) -> Vec<f64> {
+        self.channels
             .iter()
             .zip(&s.z)
             .map(|(c, z)| {
@@ -694,7 +694,13 @@ impl Network {
                     })
                     .sum::<f64>()
             })
-            .sum();
+            .collect()
+    }
+
+    /// Water held in the channels (`channel_volumes`) and the elements, m³.
+    #[must_use]
+    pub fn volume(&self, s: &State) -> f64 {
+        let channels: f64 = self.channel_volumes(s).iter().sum();
         channels
             + self
                 .elements

@@ -14,7 +14,8 @@ read, its virtual cross-sections, and what it applied at every step:
   into a reservoir becomes an opening carrying HYDRO's flow. So gates are
   replayed, not operated: DWR's operating rules are not yet our own (#118);
 - forcing: the stage boundary's level, every external flow as HYDRO applied it (after
-  its operating rules), each at its node or reservoir;
+  its operating rules), each at its node or reservoir, and each kept one by one
+  for the tidefile written back (tidefile.py, #120);
 - the start: HYDRO's levels and flows at the first step.
 
 Everything is converted to SI at this edge (DSM2 works in feet).
@@ -56,6 +57,8 @@ class Network:
     gate_names: list  # one per link, in order
     flooded: list = field(default_factory=list)  # 2D blocks (fdmr_plugins.flooded.Block.spec())
     flooded_names: list = field(default_factory=list)
+    # Per pool, the tidefile's "reservoir flow" column of each of its openings.
+    pool_columns: list = field(default_factory=list)
 
 
 @dataclass
@@ -73,6 +76,9 @@ class Run:
     truth_flow: np.ndarray | None = None  # (steps, channels, 2) m3/s, HYDRO's end flows
     truth_stage: np.ndarray | None = None  # (steps, channels, 2) m
     truth_pool: np.ndarray | None = None  # (steps, pools) m
+    # Every external flow as given, in the tidefile's order (steps + 1, flows),
+    # m3/s, the start first: what the inflows above sum, kept one by one.
+    qext: np.ndarray | None = None
 
 
 def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
@@ -178,6 +184,7 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
                     params.append((p, gate_k, (-rf[:, col]).tolist()))
                     gate_k += 1
         q_all = qext[win, :].astype(float) * CFS
+        q_start = qext[first, :].astype(float) * CFS
         into_pool = defaultdict(lambda: np.zeros(steps))
         for j, r in enumerate(qext_geo):
             if int(r["attached_obj_type"]) == 3:
@@ -248,10 +255,12 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
             el_init.append([float(q0[ch_index[c], end])])
         truth_pool = data["reservoir height"][win, :].astype(float) * FT
 
-    net = Network(len(node_ids), channels, [tuple(p) for p in pools], links, node_ids, ch_ids, res_names, gate_names)
+    columns = [[col for _, col, _ in cols] for cols in pool_open_cols]
+    net = Network(len(node_ids), channels, [tuple(p) for p in pools], links, node_ids, ch_ids, res_names, gate_names,
+                  pool_columns=columns)
     run = Run(
         t_first, dt, steps, float(scal.get("theta", 0.6)), stage, inflow, params,
-        (nz.tolist(), chan_init, el_init), q_end, z_end, truth_pool,
+        (nz.tolist(), chan_init, el_init), q_end, z_end, truth_pool, np.vstack([q_start, q_all]),
     )
     return net, run
 
@@ -318,27 +327,54 @@ def refine(net: Network, run: Run, max_dx: float | None = None, substeps: int = 
         return (prev[:, None] + (a - prev)[:, None] * frac[None, :]).ravel().tolist()
 
     net2 = Network(net.nodes, channels, net.pools, net.links, net.node_ids, net.channel_ids, net.pool_names, net.gate_names,
-                   list(net.flooded), list(net.flooded_names))
+                   list(net.flooded), list(net.flooded_names), list(net.pool_columns))
     run2 = Run(
         run.t0, run.dt / k, run.steps * k, run.theta if theta is None else theta,
         [(nd, finer(s)) for nd, s in run.stage], [(nd, finer(s)) for nd, s in run.inflow],
         [(e, j, finer(s)) for e, j, s in run.params],
         (run.initial[0], inits, run.initial[2]), run.truth_flow, run.truth_stage, run.truth_pool,
+        run.qext,  # on HYDRO's records: a tidefile is written only from runs on them (tidefile.py)
     )
     return net2, run2
 
 
-def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+@dataclass
+class Points:
+    """Every channel's state at the start and at each output (`simulate`
+    with points): levels and flows at its points, the area at its two ends,
+    and the water it holds as the solver counts it."""
+
+    z: list  # per channel, (records, points) m
+    q: list  # per channel, (records, points) m3/s, positive downstream
+    area: np.ndarray  # (records, channels, 2) m2
+    volume: np.ndarray  # (records, channels) m3
+
+
+def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4, points: bool = False):
     """Run our solver over the window: node levels (outputs, nodes), channel
     end flows (outputs, channels, 2), and each element's unknowns followed by
-    the water it holds, every `every` steps."""
+    the water it holds, every `every` steps. With `points`, also every
+    channel's `Points`, the start first."""
     import fdmr_py
 
-    z, q, e = fdmr_py.saint_venant_run(
+    z, q, e, p = fdmr_py.saint_venant_run(
         net.nodes, net.channels, net.pools, net.links, net.flooded, run.initial, run.dt, run.steps, every,
-        run.theta, tolerance, run.stage, run.inflow, run.params,
+        run.theta, tolerance, run.stage, run.inflow, run.params, points=points,
     )
-    return np.array(z), np.array(q).reshape(len(q), -1, 2), np.array(e)
+    out = np.array(z), np.array(q).reshape(len(q), -1, 2), np.array(e)
+    if not points:
+        return out
+    flat = np.array(p)
+    del p
+    zs, qs, ends, off = [], [], [], 0
+    for c in net.channels:
+        m = len(c[4])
+        zs.append(flat[:, off:off + m])
+        qs.append(flat[:, off + m:off + 2 * m])
+        ends.append(flat[:, off + 2 * m:off + 2 * m + 3])
+        off += 2 * m + 3
+    ends = np.stack(ends, axis=1)  # (records, channels, 3)
+    return (*out, Points(zs, qs, ends[:, :, :2], ends[:, :, 2]))
 
 
 def add_facing(net: Network, geometry: dict, pool_water: dict) -> list:
@@ -455,6 +491,8 @@ def use_flooded(net: Network, run: Run, name: str, geometry: dict, pool_water: d
     # Out of the pools: its element goes, the elements after it move up.
     net.pools.pop(p)
     net.pool_names.pop(p)
+    if net.pool_columns:
+        net.pool_columns.pop(p)
     nz, chans, els = run.initial
     level = els.pop(p)[0]
     run.params = [(e - (e > p), k, s) for e, k, s in run.params if e != p]

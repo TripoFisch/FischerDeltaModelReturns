@@ -216,6 +216,42 @@ fn a_network_with_a_pool_keeps_its_water_budget() {
 }
 
 #[test]
+fn each_channels_water_changes_by_its_time_weighted_end_flows() {
+    // What a transport model is handed (#120): over every step, each
+    // channel's water changes by the flow in at its upstream end less out at
+    // its downstream end, weighted theta in time, to the solver's tolerance.
+    let channels = vec![sloping(0, 2, 11), sloping(1, 2, 6), sloping(2, 3, 11)];
+    let net = Network::new(4, channels, vec![]).unwrap();
+    let mut s = net.at_rest(1.0);
+    let set = Settings {
+        theta: 0.6,
+        tolerance: 1e-9,
+        max_iterations: 40,
+    };
+    let dt = 300.0;
+    let mut f = Forcing::none(4);
+    f.inflow[0] = 50.0;
+    f.inflow[1] = 30.0;
+    let period = 12.42 * 3600.0;
+    for i in 1..=288 {
+        let t = dt * f64::from(i);
+        f.stage[3] = Some(1.0 + 0.5 * (2.0 * PI * t / period).sin());
+        let (v_old, q_old) = (net.channel_volumes(&s), s.q.clone());
+        net.step(&mut s, dt, &f, &set).unwrap();
+        for (c, (v0, v1)) in v_old.iter().zip(net.channel_volumes(&s)).enumerate() {
+            let m = s.q[c].len() - 1;
+            let through = |q: &[f64]| q[0] - q[m];
+            let want = dt * (set.theta * through(&s.q[c]) + (1.0 - set.theta) * through(&q_old[c]));
+            assert!(
+                (v1 - v0 - want).abs() < 1e-6 * v0.abs().max(1.0),
+                "step {i}, channel {c}: held {} against {want}",
+                v1 - v0
+            );
+        }
+    }
+}
+
+#[test]
 fn a_pool_drains_through_its_opening_as_the_orifice_law_says() {
     // dV/dt = -C sqrt(2 g dh), V = A dh: sqrt(dh) falls at C sqrt(2g) / (2A).
     let (area, coef) = (1e6, 50.0);

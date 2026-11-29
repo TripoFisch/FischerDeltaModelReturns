@@ -648,6 +648,31 @@ def with_hdf5_output(text: str, path: str, interval: str = "15min") -> str:
     return "\n".join(out) + "\n"
 
 
+def with_tidefiles(text: str, rows: Sequence[tuple[str, str, str]]) -> str:
+    """A QUAL main file reading the tidefiles `rows`, each (start, end,
+    file): a start is "runtime" (the file's own) or a date such as
+    01AUG2023, an end a date or "length" (the file's own end;
+    fixed/process_tidefile.f90). QUAL keys the table by start and sorts it
+    as text, so rows are taken in that order, not as written. Only the run's
+    own copy is changed."""
+    out, inside = [], False
+    for line in text.splitlines():
+        s = inp.strip_comment(line).strip()
+        if s.upper() == "TIDEFILE":
+            inside = True
+            out += [line, "START_DATE    END_DATE    FILE"] + [f"{a:<13} {b:<11} {f}" for a, b, f in rows]
+            continue
+        if inside:
+            if s.upper() == "END":
+                inside = False
+                out.append(line)
+            continue
+        out.append(line)
+    if not any(inp.strip_comment(x).strip().upper() == "TIDEFILE" for x in text.splitlines()):
+        raise ValueError("no TIDEFILE block to replace")
+    return "\n".join(out) + "\n"
+
+
 def _unlimited_stack() -> None:
     import resource
 
