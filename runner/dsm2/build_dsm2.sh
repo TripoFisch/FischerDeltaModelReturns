@@ -11,6 +11,8 @@
 # Usage: build_dsm2.sh [stage...]
 #   stages: sources heclib klu loki hdf5 boost dsm2 dsstool   (default: all, in order)
 # Each stage skips itself when its output already exists. Delete the output to redo it.
+# Every archive is checked against its pinned SHA-256, and DSM2's clone against
+# its pinned commit, before anything is extracted or built (issue #100).
 set -euo pipefail
 
 ROOT=${FDMR_DSM2_ROOT:-/srv/fdmr-data/dsm2}
@@ -28,8 +30,56 @@ HDF5_URL="https://github.com/HDFGroup/hdf5/releases/download/hdf5-1_14_2/hdf5-1_
 SUITESPARSE_URL="https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/refs/tags/v4.0.2.tar.gz"
 LOKI_URL="https://sourceforge.net/projects/loki-lib/files/Loki/Loki%200.1.7/loki-0.1.7.tar.gz/download"
 
+# SHA-256 of each archive: hashed from the copies the first build downloaded
+# (CT 705, /srv/fdmr-data/dsm2/sources, 25 Nov 2026), the build DSM2 runs from.
+# Boost's also matches Boost's own published value
+# (archives.boost.io/release/1.83.0/source/boost_1_83_0.tar.gz.json).
+# SuiteSparse's is a tarball GitHub generates from the tag; if GitHub ever
+# regenerates it differently, the check fails and the new archive must be
+# compared by hand before its hash is changed here.
+DSM2_812_SRC_SHA256=c07c0bc7cd30fc5bc9b73ff3ad37397e2ef3e4b39ffea049054bd53bbf6cf949
+BOOST_SHA256=c0685b68dd44cc46574cce86c4e17c0f611b15e195be9848dfd0769a0a207628
+HDF5_SHA256=120641d3ffedd4c730dc7862f544dc0d33382730841cebfcdc78fb9d0869b410
+SUITESPARSE_SHA256=9fb7304721d89dc25eadaf67ed5f51d31575e4ac34d31dabf72e166a78aa9811
+LOKI_SHA256=0f185478552009cd3f82a4ef3038fd6080d293308c15a6501284ba6092b21cf6
+# The commit DSM2's tag points to (git ls-remote of the repository below,
+# refs/tags/v8.5.1^{}, 28 Nov 2026), which is also the commit of the clone the
+# first build used.
+DSM2_REPO=https://github.com/CADWRDeltaModeling/dsm2.git
+DSM2_COMMIT=c7e9f0cf812edb0bf42bc299b27d36aa626c5210
+
 log() { printf '\n=== %s: %s\n' "$(date -u +%H:%M:%S)" "$*"; }
-fetch() { [ -s "$2" ] || curl -sSfL -A "$UA" -o "$2" "$1"; }
+die() { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
+
+# verify FILE SHA256: stop the build unless FILE's SHA-256 is the pinned one.
+verify() {
+  [ -s "$1" ] || die "$1 is missing: run the sources stage"
+  local got
+  got=$(sha256sum "$1" | cut -d ' ' -f 1)
+  [ "$got" = "$2" ] || die "$1 does not match its pinned SHA-256
+  expected $2
+  got      $got
+Nothing was extracted. Delete the file to download it again; change the pin
+only after checking the new archive by hand."
+}
+
+# fetch URL FILE SHA256: download FILE unless it is already there, then verify it.
+# The download goes to FILE.part first, so a broken one never passes for FILE.
+fetch() {
+  if [ ! -s "$2" ]; then
+    curl -sSfL -A "$UA" -o "$2.part" "$1"
+    mv "$2.part" "$2"
+  fi
+  verify "$2" "$3"
+}
+
+# verify_dsm2: stop the build unless DSM2's clone is at the pinned commit.
+verify_dsm2() {
+  local got
+  got=$(git -C "$SRC/dsm2" rev-parse HEAD) || die "$SRC/dsm2 is not a git clone: run the sources stage"
+  [ "$got" = "$DSM2_COMMIT" ] || die "$SRC/dsm2 is at commit $got, not $DSM2_COMMIT ($DSM2_TAG)
+Delete $SRC/dsm2 to clone it again; change the pin only after checking the tag by hand."
+}
 
 INTEL_COMPILER_VERSION=2023.2.4
 INTEL_MKL_VERSION=2023.2.0
@@ -51,12 +101,14 @@ oneapi() {
 stage_sources() {
   log "fetching sources into $SRC"
   mkdir -p "$SRC" && cd "$SRC"
-  fetch "$DSM2_812_SRC_URL" dsm2_v8_1_2_src.zip
-  fetch "$BOOST_URL" boost_1_83_0.tar.gz
-  fetch "$HDF5_URL" hdf5-1_14_2.tar.gz
-  fetch "$SUITESPARSE_URL" SuiteSparse-4.0.2.tar.gz
-  fetch "$LOKI_URL" loki-0.1.7.tar.gz
-  [ -d dsm2 ] || git clone --quiet --depth 1 --branch "$DSM2_TAG" https://github.com/CADWRDeltaModeling/dsm2.git dsm2
+  fetch "$DSM2_812_SRC_URL" dsm2_v8_1_2_src.zip "$DSM2_812_SRC_SHA256"
+  fetch "$BOOST_URL" boost_1_83_0.tar.gz "$BOOST_SHA256"
+  fetch "$HDF5_URL" hdf5-1_14_2.tar.gz "$HDF5_SHA256"
+  fetch "$SUITESPARSE_URL" SuiteSparse-4.0.2.tar.gz "$SUITESPARSE_SHA256"
+  fetch "$LOKI_URL" loki-0.1.7.tar.gz "$LOKI_SHA256"
+  [ -d dsm2 ] || git clone --quiet --depth 1 --branch "$DSM2_TAG" "$DSM2_REPO" dsm2
+  verify_dsm2
+  log "every archive matches its SHA-256, and DSM2 is at $DSM2_COMMIT"
   ls -la
 }
 
@@ -65,6 +117,7 @@ stage_heclib() {
   [ -s "$out" ] && { log "heclib already built"; return; }
   log "building HEClib v6"
   oneapi
+  verify "$SRC/dsm2_v8_1_2_src.zip" "$DSM2_812_SRC_SHA256"
   local w=$ROOT/build/heclib-work
   rm -rf "$w" && mkdir -p "$w/obj"
   unzip -q -o "$SRC/dsm2_v8_1_2_src.zip" 'third_party/heclib_vs2008/*' -d "$w/src"
@@ -113,6 +166,7 @@ stage_klu() {
   [ -s "$out" ] && { log "KLU already built"; return; }
   log "building KLU (SuiteSparse 4.0.2) as one libKLU.a"
   oneapi
+  verify "$SRC/SuiteSparse-4.0.2.tar.gz" "$SUITESPARSE_SHA256"
   local w=$ROOT/build/klu-work
   rm -rf "$w" && mkdir -p "$w/obj" && tar -xzf "$SRC/SuiteSparse-4.0.2.tar.gz" -C "$w"
   local s; s=$(find "$w" -maxdepth 1 -type d -name 'SuiteSparse*' | head -1)
@@ -135,6 +189,7 @@ stage_klu() {
 stage_loki() {
   [ -f "$DEPS/loki-0.1.7/include/loki/LokiTypeInfo.h" ] && { log "Loki already in place"; return; }
   log "unpacking Loki 0.1.7 (headers only)"
+  verify "$SRC/loki-0.1.7.tar.gz" "$LOKI_SHA256"
   mkdir -p "$DEPS" && tar -xzf "$SRC/loki-0.1.7.tar.gz" -C "$DEPS"
 }
 
@@ -142,6 +197,7 @@ stage_hdf5() {
   [ -f "$DEPS/hdf5-1.14.2/lib/libhdf5_fortran.a" ] && { log "HDF5 already built"; return; }
   log "building HDF5 1.14.2 with C, high-level and Fortran libraries (static)"
   oneapi
+  verify "$SRC/hdf5-1_14_2.tar.gz" "$HDF5_SHA256"
   local w=$ROOT/build/hdf5-work
   rm -rf "$w" && mkdir -p "$w" && tar -xzf "$SRC/hdf5-1_14_2.tar.gz" -C "$w"
   local s; s=$(find "$w" -maxdepth 2 -name configure -printf '%h\n' | head -1)
@@ -154,6 +210,7 @@ stage_hdf5() {
 stage_boost() {
   [ -f "$DEPS/boost_1_83_0/stage/lib/libboost_system.a" ] && { log "Boost already built"; return; }
   log "building Boost 1.83.0 (filesystem, regex, system, test; static)"
+  verify "$SRC/boost_1_83_0.tar.gz" "$BOOST_SHA256"
   mkdir -p "$DEPS" && tar -xzf "$SRC/boost_1_83_0.tar.gz" -C "$DEPS"
   cd "$DEPS/boost_1_83_0"
   ./bootstrap.sh --with-libraries=filesystem,regex,system,test >/dev/null
@@ -164,6 +221,7 @@ stage_boost() {
 stage_dsm2() {
   log "building DSM2 $DSM2_TAG"
   oneapi
+  verify_dsm2
   local d=$SRC/dsm2
   rm -f "$d/deps/deps"   # left by an earlier version of this script
   cd "$d"
