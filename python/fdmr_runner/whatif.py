@@ -1,0 +1,668 @@
+"""What-ifs run on request (#130): the owner's what-if specification, from
+the model editor (docs/format.md, "Model edits"), run as its own file set
+beside the live forecast.
+
+    python -m fdmr_runner.whatif serve [--host 127.0.0.1] [--port 8092]
+    python -m fdmr_runner.whatif work [--once]
+    python -m fdmr_runner.whatif new-key
+    python -m fdmr_runner.whatif list
+
+**The endpoint** (`serve`, behind the viewer's Caddy at `/runner/*`,
+runner/web/Caddyfile). It takes only the owner's key; the public puts no
+load on the runner.
+
+- `POST /whatif`, the specification as JSON, `Authorization: Bearer <key>`:
+  202 `{"id", "status": "queued", "status_url"}`; 401 with no key, 403 with
+  another; 400 with what is wrong with the specification; 413 if larger than
+  1 MB; 429 while `MAX_QUEUED` jobs wait.
+- `GET /whatif/<id>`: the job's status (anyone may read it: an id is not
+  guessable, and the result is published anyway).
+
+The key is never kept, in the repository or on the runner: only its SHA-256
+is, in `~/.config/fdmr/whatif-key.sha256` (`new-key` makes a key, prints it
+once and writes its hash). A key of 32 random bytes needs no slower hash.
+
+**The queue** (`work`, run every few minutes by a systemd timer,
+runner/schedule/fdmr-whatif-work.timer). One job at a time, the oldest
+first, under the experiments' lock (fdmr_runner.lock.EXPERIMENT_LOCK), at
+low CPU and disk priority and inside its unit's memory limit, so a cycle
+always comes first and never waits for a what-if: a job never takes the
+cycle's lock, and starts only while no cycle is running.
+
+**A job.** The region's data are copied, the specification's edits made in
+the copy, and the cycle's own steps run on it, reading the live store:
+
+- `value`: the value set where its descriptor says (`file`, `at`), as the
+  editor's "Propose as a change" sets it;
+- `law`: where the runner reads that choice: a river reach's maths
+  (`reaches[id].maths`, as a trial runs them), the Delta's flows (dsm2.toml
+  `flows`: `saint-venant-preissmann` is our own solver);
+- `port`: recorded, not made (a port's input is the region's data);
+- `dam-release` (fdmr_runner.scenario): a release set to a flow from one
+  time to another, carried down the river and on into the Delta;
+- `levee-breach`: an island in the region's islands.toml breached at a
+  time (fdmr_plugins.dsm2.breach), on our own solver.
+
+Each edit is reported made or not, and why. The Delta is run again only
+where the what-if reaches it; otherwise the live Delta run is linked in.
+The Bay, the coast and the canals are always the live ones: a what-if does
+not change NOAA's forecasts. The result is published to
+`<publish>/<region>/whatif/<id>/current/`, served as
+`data/<region>/whatif/<id>/current/index.json` (its `whatif` says what was
+changed), listed in `data/<region>/whatif/index.json`; the newest
+`KEEP` are kept. Nothing of a what-if goes into the prediction ledger.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import fcntl
+import hashlib
+import hmac
+import json
+import os
+import re
+import secrets
+import shutil
+import sys
+import time
+import traceback
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from . import DATA
+
+CODE = Path(os.environ.get("FDMR_ROOT", Path(__file__).resolve().parents[2]))  # the checkout: regions/ is here
+KEY_FILE = Path(os.environ.get("FDMR_WHATIF_KEY", Path.home() / ".config" / "fdmr" / "whatif-key.sha256"))
+JOBS = DATA / "whatif"  # one folder per job: spec.json, status.json, log.txt, work/
+MAX_BODY = 1 << 20  # bytes
+MAX_QUEUED = 5
+KEEP = 10  # what-if file sets kept per region, the newest
+ID = re.compile(r"^[0-9]{8}T[0-9]{4}Z-[0-9a-f]{6}$")
+CHANGES = ("value", "law", "port", "dam-release", "levee-breach")
+# A law the runner can change, where it reads it: (block kind, process) -> how.
+LAWS = {("1d-tidal-network", "flow"): "dsm2.toml flows", ("river-routing", "channel"): "maths",
+        ("river-routing", "dispersion"): "maths"}
+FLOWS = {"dsm2-hydro": "hydro", "saint-venant-preissmann": "ours"}
+
+
+def utc(t: float) -> str:
+    return datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+
+
+# --- The owner's key ----------------------------------------------------------------------------
+
+def key_hash(key: str) -> str:
+    return hashlib.sha256(key.encode("utf-8")).hexdigest()
+
+
+def new_key(path: Path = KEY_FILE) -> str:
+    """A new owner's key; only its hash is written (readable by its owner only)."""
+    key = secrets.token_urlsafe(32)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(key_hash(key) + "\n")
+    os.replace(tmp, path)
+    return key
+
+
+def authorised(header: str | None, path: Path = KEY_FILE) -> int:
+    """200 for the owner's key as a bearer token, 401 for none, 403 for another (or no key set)."""
+    if not header or not header.startswith("Bearer ") or not header[7:].strip():
+        return 401
+    try:
+        want = path.read_text(encoding="utf-8").strip().lower()
+    except OSError:
+        return 403
+    return 200 if want and hmac.compare_digest(key_hash(header[7:].strip()), want) else 403
+
+
+# --- The specification --------------------------------------------------------------------------
+
+def regions(code: Path = CODE) -> set[str]:
+    return {p.parent.name for p in (code / "regions").glob("*/region.toml")}
+
+
+def _time(x, problems: list[str], what: str) -> int | None:
+    from .scenario import stamp
+
+    try:
+        return stamp(str(x))
+    except (ValueError, TypeError):
+        problems.append(f"{what}: {x!r} is not a time such as 2026-12-01T12:00Z")
+        return None
+
+
+def check(spec, known: set[str]) -> list[str]:
+    """What is wrong with a specification, if anything (docs/format.md, "Model edits")."""
+    p: list[str] = []
+    if not isinstance(spec, dict):
+        return ["the specification is not a JSON object"]
+    if spec.get("format") != "fdmr-model-edit":
+        p.append("format is not fdmr-model-edit")
+    v = spec.get("version")
+    if not (isinstance(v, list) and v and v[0] == 0):
+        p.append("version is not 0.x")
+    if spec.get("region") not in known:
+        p.append(f"region {spec.get('region')!r} is not one of {sorted(known)}")
+    if not isinstance(spec.get("title", ""), str) or len(spec.get("title", "")) > 200:
+        p.append("title must be text of at most 200 characters")
+    edits = spec.get("edits")
+    if not isinstance(edits, list) or not edits:
+        return p + ["edits must be a list of at least one edit"]
+    if len(edits) > 200:
+        p.append("at most 200 edits")
+    for i, e in enumerate(edits):
+        if not isinstance(e, dict) or e.get("change") not in CHANGES:
+            p.append(f"edit {i}: change must be one of {', '.join(CHANGES)}")
+            continue
+        c = e["change"]
+        if c == "dam-release":
+            if not isinstance(e.get("reach"), str):
+                p.append(f"edit {i}: a dam-release names its reach (the river reach whose release it is)")
+            f = e.get("flow_m3s")
+            if not isinstance(f, (int, float)) or isinstance(f, bool) or not 0 <= f <= 20_000:
+                p.append(f"edit {i}: flow_m3s must be a flow from 0 to 20000 m3/s")
+            a = _time(e.get("from"), p, f"edit {i} from")
+            b = _time(e["to"], p, f"edit {i} to") if e.get("to") is not None else None
+            if a is not None and b is not None and b <= a:
+                p.append(f"edit {i}: to must be after from")
+        elif c == "levee-breach":
+            if not isinstance(e.get("island"), str):
+                p.append(f"edit {i}: a levee-breach names its island (the region's islands.toml)")
+            _time(e.get("at"), p, f"edit {i} at")
+            for k in ("width_m", "invert_m"):
+                if k in e and (not isinstance(e[k], (int, float)) or isinstance(e[k], bool)):
+                    p.append(f"edit {i}: {k} must be a number")
+        elif not isinstance(e.get("block"), str):
+            p.append(f"edit {i}: a {c} edit names its block")
+    return p
+
+
+# --- The queue ------------------------------------------------------------------------------------
+
+def _write(path: Path, obj: dict) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=1), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def status(jid: str, jobs: Path = JOBS) -> dict | None:
+    if not ID.match(jid or ""):
+        return None
+    p = jobs / jid / "status.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def _set(jid: str, jobs: Path, **change) -> dict:
+    s = {**(status(jid, jobs) or {}), **change}
+    _write(jobs / jid / "status.json", s)
+    return s
+
+
+def queued(jobs: Path = JOBS) -> list[str]:
+    """The waiting jobs' ids, the oldest first."""
+    if not jobs.exists():
+        return []
+    return sorted(p.name for p in jobs.iterdir() if ID.match(p.name) and (status(p.name, jobs) or {}).get("status") == "queued")
+
+
+def enqueue(spec: dict, jobs: Path = JOBS, now: float | None = None) -> dict:
+    now = time.time() if now is None else now
+    jid = f"{datetime.fromtimestamp(now, timezone.utc):%Y%m%dT%H%MZ}-{secrets.token_hex(3)}"
+    (jobs / jid).mkdir(parents=True)
+    _write(jobs / jid / "spec.json", spec)
+    return _set(jid, jobs, id=jid, status="queued", region=spec["region"], title=spec.get("title", ""),
+                received=utc(now), edits=len(spec["edits"]))
+
+
+# --- The endpoint ---------------------------------------------------------------------------------
+
+class Handler(BaseHTTPRequestHandler):
+    jobs = JOBS
+    key_file = KEY_FILE
+    known: set[str] = set()
+    server_version = "fdmr-whatif"
+
+    def _send(self, code: int, obj: dict) -> None:
+        body = json.dumps(obj).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, fmt, *args):  # one line per request on stderr, for the journal; no keys in it
+        sys.stderr.write(f"{self.command} {self.path.split('?')[0]} {args[1] if len(args) > 1 else ''}\n")
+
+    def do_POST(self):
+        if self.path.split("?")[0].rstrip("/") != "/whatif":
+            return self._send(404, {"error": "no such endpoint"})
+        code = authorised(self.headers.get("Authorization"), self.key_file)
+        if code != 200:
+            return self._send(code, {"error": "the owner's key is needed" if code == 401 else "that key is refused"})
+        try:
+            size = int(self.headers.get("Content-Length") or "-1")
+        except ValueError:
+            size = -1
+        if size < 0:
+            return self._send(411, {"error": "Content-Length is needed"})
+        if size > MAX_BODY:
+            return self._send(413, {"error": f"larger than {MAX_BODY} bytes"})
+        try:
+            spec = json.loads(self.rfile.read(size).decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            return self._send(400, {"error": "not JSON"})
+        problems = check(spec, self.known)
+        if problems:
+            return self._send(400, {"error": "the specification is not valid", "problems": problems[:50]})
+        if len(queued(self.jobs)) >= MAX_QUEUED:
+            return self._send(429, {"error": f"{MAX_QUEUED} what-ifs are already waiting"})
+        s = enqueue(spec, self.jobs)
+        return self._send(202, {"id": s["id"], "status": s["status"], "status_url": f"runner/whatif/{s['id']}"})
+
+    def do_GET(self):
+        m = re.match(r"^/whatif/([^/?]+)/?$", self.path.split("?")[0])
+        s = status(m.group(1), self.jobs) if m else None
+        return self._send(200, s) if s else self._send(404, {"error": "no such what-if"})
+
+    def _refuse(self):
+        self._send(405, {"error": "POST /whatif or GET /whatif/<id>"})
+
+    do_PUT = do_DELETE = do_PATCH = _refuse
+
+
+def server(host: str, port: int, jobs: Path = JOBS, key_file: Path = KEY_FILE, known: set[str] | None = None) -> ThreadingHTTPServer:
+    h = type("H", (Handler,), {"jobs": jobs, "key_file": key_file, "known": known if known is not None else regions()})
+    jobs.mkdir(parents=True, exist_ok=True)
+    return ThreadingHTTPServer((host, port), h)
+
+
+# --- Making the edits -----------------------------------------------------------------------------
+
+def _key(line: str) -> str | None:
+    m = re.match(r'^\s*("[^"]+"|[A-Za-z0-9_.-]+)\s*=', line)
+    return m.group(1).strip('"') if m else None
+
+
+def _header(line: str):
+    return re.match(r"^\s*(\[\[?)\s*([^\]]+?)\s*\]\]?\s*(#.*)?$", line)
+
+
+def _value_end(lines: list[str], i: int) -> int:
+    depth, in_str = 0, None
+    for j in range(i, len(lines)):
+        s = lines[j][lines[j].index("=") + 1:] if j == i else lines[j]
+        k = 0
+        while k < len(s):
+            c = s[k]
+            if in_str:
+                if c == "\\" and in_str == '"':
+                    k += 1
+                elif c == in_str:
+                    in_str = None
+            elif c in "\"'":
+                in_str = c
+            elif c == "#":
+                break
+            elif c in "[{":
+                depth += 1
+            elif c in "]}":
+                depth -= 1
+            k += 1
+        if depth <= 0:
+            return j
+    return len(lines) - 1
+
+
+def _tables(lines: list[str]) -> list[dict]:
+    out = [{"name": "", "from": 0, "to": len(lines) - 1}]
+    for i, line in enumerate(lines):
+        h = _header(line)
+        if h and not _key(line):
+            out[-1]["to"] = i - 1
+            out.append({"name": h.group(2).replace('"', ""), "from": i + 1, "to": len(lines) - 1})
+    return out
+
+
+def _keys(lines: list[str], a: int, b: int) -> list[tuple[int, int, str]]:
+    out, i = [], a
+    while i <= b:
+        k = _key(lines[i])
+        if k is not None:
+            end = _value_end(lines, i)
+            out.append((i, end, k))
+            i = end
+        i += 1
+    return out
+
+
+def locate(text: str, at: str) -> tuple[int, int] | str:
+    """Where `at` (dotted keys; `name[k=v,...]` picks the table of an array
+    whose fields match) is set in TOML text: its first and last lines, or
+    why it cannot be found. The editor's own rule (ui/src/ui/editor/patch.ts)."""
+    lines = text.split("\n")
+    parts = []
+    for part in at.split("."):
+        m = re.match(r"^([A-Za-z0-9_-]+)(?:\[(.*)\])?$", part)
+        if not m:
+            return f"cannot read the place {at}"
+        sel = dict(kv.split("=", 1) for kv in m.group(2).split(",")) if m.group(2) else None
+        parts.append((m.group(1), sel))
+    ts = _tables(lines)
+    for n in range(len(parts) - 1, -1, -1):
+        prefix = ".".join(k for k, _ in parts[:n])
+        pick = [t for t in ts if t["name"] == prefix]
+        for _, sel in parts[:n]:
+            if sel:
+                def matches(t, sel=sel):
+                    found = {k: lines[a:b + 1] for a, b, k in _keys(lines, t["from"], t["to"])}
+                    return all(k in found and re.sub(r"\s*#.*$", "", "\n".join(found[k]).split("=", 1)[1]).strip().strip('"') == v
+                               for k, v in sel.items())
+                pick = [t for t in pick if matches(t)]
+        if len(pick) != 1:
+            continue
+        rest = ".".join(k for k, _ in parts[n:])
+        hit = next(((a, b) for a, b, k in _keys(lines, pick[0]["from"], pick[0]["to"]) if k == rest), None)
+        if hit:
+            return hit
+        if any(t["name"] == f"{prefix + '.' if prefix else ''}{rest}" for t in ts):
+            return f"{at} is a whole table"
+    return f"could not find {at}"
+
+
+def toml_value(v) -> str:
+    if v is None:
+        return '""'
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, (int, float)):
+        return repr(float(f"{v:.12g}")) if isinstance(v, float) else str(v)
+    if isinstance(v, str):
+        return json.dumps(v)
+    if isinstance(v, list):
+        return "[" + ", ".join(toml_value(x) for x in v) + "]"
+    if isinstance(v, dict):
+        return "{ " + ", ".join(f"{k if re.match(r'^[A-Za-z0-9_-]+$', k) else json.dumps(k)} = {toml_value(x)}" for k, x in v.items()) + " }"
+    raise ValueError(f"cannot write {v!r} in TOML")
+
+
+def _local(region_dir: Path, region: str, file: str) -> Path | None:
+    """A repository path (regions/<region>/...) or a region-relative one, inside the region's copy."""
+    rel = file.removeprefix(f"regions/{region}/")
+    p = (region_dir / rel).resolve()
+    return p if p.is_relative_to(region_dir.resolve()) else None
+
+
+def make_edits(region_dir: Path, region: str, edits: list[dict], kinds: dict[str, str]) -> tuple[list[dict], dict]:
+    """Make the value and law edits in the region's copy. Returns each edit's
+    outcome ({"edit", "made", "how" or "why"}) and what the cycle's steps
+    take apart from the files: {"maths": {reach: {part: name}}, "flows"}.
+    `kinds`: each block's kind (blocks.json)."""
+    out, extra = [], {"maths": {}, "flows": None}
+    for e in edits:
+        c, b = e["change"], e.get("block")
+        label = {"value": f"{b}: {e.get('name')}", "law": f"{b}: law for {e.get('process')}",
+                 "port": f"{b}: port {e.get('port')} {e.get('quantity')}"}.get(c)
+        if c in ("dam-release", "levee-breach"):
+            continue  # fdmr_runner.scenario's
+        if c == "port":
+            out.append({"edit": label, "made": False, "why": "a port's input is the region's data as published: not changed by a what-if yet"})
+        elif c == "law":
+            how = LAWS.get((kinds.get(b, ""), e.get("process")))
+            if how == "dsm2.toml flows" and e.get("to") in FLOWS:
+                extra["flows"] = FLOWS[e["to"]]
+                out.append({"edit": label, "made": True, "how": f"the Delta's flows: {extra['flows']} (dsm2.toml flows)"})
+            elif how == "maths":
+                from fdmr_plugins import registry
+
+                try:
+                    registry.choices("river-routing", {e["process"]: e["to"]})
+                except ValueError as err:
+                    out.append({"edit": label, "made": False, "why": str(err)})
+                    continue
+                extra["maths"].setdefault(b, {})[e["process"]] = e["to"]
+                out.append({"edit": label, "made": True, "how": f"{b}'s {e['process']} runs {e['to']}, as a trial runs it"})
+            else:
+                out.append({"edit": label, "made": False, "why": "the runner does not choose this law at run time yet"})
+        else:  # value
+            p = _local(region_dir, region, e["file"]) if e.get("file") else None
+            if p is None or not p.exists() or p.suffix != ".toml" or not e.get("at"):
+                out.append({"edit": label, "made": False, "why": "no TOML file and place given for it"})
+                continue
+            text = p.read_text(encoding="utf-8")
+            at = locate(text, e["at"])
+            if isinstance(at, str):
+                out.append({"edit": label, "made": False, "why": at})
+                continue
+            lines = text.split("\n")
+            first = lines[at[0]]
+            indent = re.match(r"^\s*", first).group(0)
+            key = first.split("=", 1)[0].strip()
+            try:
+                v = toml_value(e.get("to"))
+            except ValueError as err:
+                out.append({"edit": label, "made": False, "why": str(err)})
+                continue
+            lines[at[0]:at[1] + 1] = [f"{indent}{key} = {v}    # what-if (#130): was {json.dumps(e.get('published'))}"]
+            new = "\n".join(lines)
+            import tomllib
+
+            try:
+                tomllib.loads(new)
+            except tomllib.TOMLDecodeError as err:
+                out.append({"edit": label, "made": False, "why": f"the file would not read: {err}"})
+                continue
+            p.write_text(new, encoding="utf-8")
+            out.append({"edit": label, "made": True, "how": f"{e['at']} in {p.name} set to {v}"})
+    return out, extra
+
+
+# --- Running a job --------------------------------------------------------------------------------
+
+def scenario_of(region_dir: Path, edits: list[dict]) -> tuple[list, list[dict], list[dict]]:
+    """A specification's dam releases (scenario.Release) and breaches (for
+    fdmr_plugins.dsm2.breach.Breach), and each one's outcome."""
+    from .region import load_region
+    from .scenario import Release, islands, stamp
+
+    region = load_region(region_dir)
+    river = {r["id"] for r in region.reaches if r.get("kind") == "river-routing"}
+    isl = islands(region_dir)
+    releases, breaches, out = [], [], []
+
+    def val(x):
+        return x["value"] if isinstance(x, dict) and "value" in x else x
+
+    for e in edits:
+        if e["change"] == "dam-release":
+            label = f"{e['reach']}: release set to {e['flow_m3s']:g} m3/s"
+            if e["reach"] not in river or not any(g.role == "release" for g in region.gauges_for(e["reach"])):
+                out.append({"edit": label, "made": False, "why": f"{e['reach']} is not a river reach with a release gauge"})
+                continue
+            releases.append(Release(e["reach"], float(e["flow_m3s"]), stamp(e["from"]), stamp(e["to"]) if e.get("to") else None))
+            out.append({"edit": label, "made": True, "how": f"from {e['from']} to {e.get('to') or 'the end'}, carried down the river"})
+        elif e["change"] == "levee-breach":
+            label = f"{e['island']}: levee breached at {e['at']}"
+            i = isl.get(e["island"])
+            if i is None:
+                out.append({"edit": label, "made": False, "why": f"no island {e['island']!r} in the region's islands.toml"})
+                continue
+            br = i["breach"]
+            levels = [val(x) for x in i["levels_m"]] if "levels_m" in i else [val(i["floor_m"])]
+            areas = [val(x) for x in i["areas_m2"]] if "areas_m2" in i else [val(i["area_m2"])]
+            breaches.append({"name": f"whatif_{e['island']}", "levels": levels, "areas": areas, "node": int(br["node"]),
+                             "width_m": float(e.get("width_m", val(br["width_m"]))),
+                             "invert_m": float(e.get("invert_m", val(br["invert_m"]))),
+                             "coef": float(val(br["coef"])), "at": stamp(e["at"]), "open_min": int(val(br.get("open_min", 60))),
+                             "centre": {"lon": i["centre"]["lon"], "lat": i["centre"]["lat"]}})
+            out.append({"edit": label, "made": True, "how": f"{i['name']} breached to DSM2 node {br['node']}, on our own solver"})
+    return releases, breaches, out
+
+
+def run_job(jid: str, jobs: Path = JOBS, data: Path = DATA, code: Path = CODE) -> dict:
+    """Run one what-if; returns what to add to its status."""
+    from fdmr_store import Store
+
+    from . import delta, publish
+    from .region import load_region
+
+    spec = json.loads((jobs / jid / "spec.json").read_text(encoding="utf-8"))
+    rid = spec["region"]
+    work = jobs / jid / "work"
+    shutil.rmtree(work, ignore_errors=True)
+    region_dir = work / "region"
+    shutil.copytree(code / "regions" / rid, region_dir)
+    blocks = json.loads((code / "ui" / "public" / "blocks.json").read_text(encoding="utf-8"))
+    kinds = {b["id"]: b.get("kind", "") for b in blocks.get("regions", {}).get(rid, {}).get("blocks", [])}
+    outcomes, extra = make_edits(region_dir, rid, spec["edits"], kinds)
+    releases, breaches, more = scenario_of(region_dir, spec["edits"])
+    outcomes += more
+    if not any(o["made"] for o in outcomes):
+        raise ValueError("none of the edits could be made: " + "; ".join(f"{o['edit']} ({o['why']})" for o in outcomes))
+    store_path = data / "store" / "fdmr.sqlite"
+    store = Store(store_path)
+    cal = data / "calibration" / f"{rid}.json"
+    calibration = json.loads(cal.read_text(encoding="utf-8")) if cal.exists() else None
+
+    added = publish.river_changes(region_dir, store, releases, calibration) if releases else []
+    dsm2 = delta.load(region_dir)
+    live_inputs = {(f["source"], f["site"]) for f in (dsm2 or {}).get("live", []) if f.get("parameter") == "discharge"}
+    reaches_delta = [a for a in added if (a.source, a.site) in live_inputs]
+    dsm2_edited = any(o["made"] and "dsm2.toml" in o.get("how", "") for o in outcomes)
+    flows = "ours" if breaches else extra["flows"]
+    assumptions = []
+    if dsm2 and (breaches or reaches_delta or dsm2_edited or flows):
+        from . import scenario
+
+        scenario.write(work / "scenario.json", {"added": reaches_delta, "breaches": breaches, "flows": flows})
+        rc = delta.main([str(region_dir), str(store_path), str(work / "runs"), "--publish", str(work / "delta"),
+                         "--what-if", str(work / "scenario.json")])
+        if rc:
+            raise RuntimeError(f"the Delta's run failed ({rc})")
+        delta_reach = work / "delta" / "latest"
+        assumptions.append("the Delta run again with the what-if" + (" on our own solver" if flows == "ours" else ""))
+    else:
+        delta_reach = data / "delta" / rid / "published" / "latest"
+        if dsm2:
+            assumptions.append("the Delta is the live run: the what-if does not reach it")
+    extras = [p for p in [delta_reach] + [data / k / rid / "published" / "latest" for k in ("bay", "coast", "canals")]
+              if (p / "reach.json").exists()]
+    assumptions.append("the Bay, the coast and the canals are the live forecast's: a what-if does not change NOAA's forecasts")
+    about = {"id": jid, "title": spec.get("title", ""), "received": status(jid, jobs).get("received"),
+             "base": spec.get("base", {}), "edits": outcomes, "assumptions": assumptions}
+    out = data / "publish" / rid / "whatif" / jid
+    out.mkdir(parents=True, exist_ok=True)
+    region = load_region(region_dir)
+    cdir = publish.publish(region_dir, store, out, 14, datums=publish.held_datums(region, store), ahead=14,
+                           calibration=calibration, extra_reaches=extras,
+                           whatif={"id": jid, "releases": releases, "maths": extra["maths"], "about": about})
+    publish.prune(out, 1)
+    listing(data / "publish" / rid / "whatif", jid, about)
+    if os.environ.get("FDMR_WHATIF_KEEP_WORK") != "1":
+        shutil.rmtree(work, ignore_errors=True)
+    return {"published": f"data/{rid}/whatif/{jid}/current/", "cycle": cdir.name, "edits": outcomes}
+
+
+def listing(root: Path, jid: str, about: dict, keep: int = KEEP) -> None:
+    """The region's what-if file sets, newest first (whatif/index.json); the oldest past `keep` removed."""
+    p = root / "index.json"
+    have = json.loads(p.read_text(encoding="utf-8")).get("whatifs", []) if p.exists() else []
+    have = [w for w in have if w["id"] != jid]
+    have.insert(0, {"id": jid, "title": about["title"], "finished": utc(time.time()), "path": f"{jid}/current/",
+                    "edits": [o["edit"] for o in about["edits"] if o["made"]]})
+    for w in have[keep:]:
+        shutil.rmtree(root / w["id"], ignore_errors=True)
+    _write(p, {"format": "fdmr-whatifs", "whatifs": have[:keep]})
+
+
+@contextlib.contextmanager
+def _no_cycle(lock: Path):
+    """Yields whether no cycle is running now (the cycle's lock is free); never holds it past the test."""
+    with open(lock, "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+            return
+        fcntl.flock(f, fcntl.LOCK_UN)
+        yield True
+
+
+def work_once(jobs: Path = JOBS, runner=run_job) -> str | None:
+    """Run the oldest waiting what-if, if any, when no cycle is running and
+    no experiment or other what-if holds the experiments' lock. Returns its id."""
+    from .lock import CYCLE_LOCK, EXPERIMENT_LOCK, EXPERIMENT_NICE, held
+
+    waiting = queued(jobs)
+    if not waiting:
+        return None
+    with _no_cycle(CYCLE_LOCK) as free:
+        if not free:
+            print("a cycle is running: the what-if waits for the next turn", flush=True)
+            return None
+    try:
+        with held(EXPERIMENT_LOCK, wait_s=60, what="what-if"):
+            with contextlib.suppress(OSError):
+                os.nice(max(0, EXPERIMENT_NICE - os.nice(0)))
+            # One still "running" while this lock is free was stopped from outside (its unit's memory or time limit).
+            for p in sorted(jobs.glob("*/status.json")):
+                if (st := json.loads(p.read_text(encoding="utf-8"))).get("status") == "running":
+                    _set(st["id"], jobs, status="failed", finished=utc(time.time()),
+                         error="stopped before it finished: its unit's memory or time limit, or the runner restarted")
+            jid = queued(jobs)[0] if queued(jobs) else None
+            if jid is None:
+                return None
+            _set(jid, jobs, status="running", started=utc(time.time()))
+            t = time.time()
+            try:
+                done = runner(jid, jobs)
+                _set(jid, jobs, status="done", finished=utc(time.time()), seconds=round(time.time() - t), **done)
+            except Exception as e:  # noqa: BLE001  recorded in its status; the next job runs next time
+                traceback.print_exc()
+                _set(jid, jobs, status="failed", finished=utc(time.time()), seconds=round(time.time() - t),
+                     error=f"{type(e).__name__}: {e}"[:1000])
+            return jid
+    except TimeoutError:
+        print("an experiment or another what-if holds the lock: next turn", flush=True)
+        return None
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("serve")
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=8092)
+    w = sub.add_parser("work")
+    w.add_argument("--once", action="store_true", help="one job at most, then stop (the timer's way)")
+    sub.add_parser("new-key")
+    sub.add_parser("list")
+    a = ap.parse_args(argv)
+    if a.cmd == "serve":
+        srv = server(a.host, a.port)
+        print(f"what-ifs on http://{a.host}:{a.port}/whatif, jobs in {JOBS}, key hash {KEY_FILE}", flush=True)
+        srv.serve_forever()
+    elif a.cmd == "work":
+        while True:
+            jid = work_once()
+            if a.once or jid is None:
+                return 0
+    elif a.cmd == "new-key":
+        key = new_key()
+        print(f"The owner's key (shown once; enter it in the model editor, 'Owner's key'):\n{key}\n"
+              f"Its SHA-256 is in {KEY_FILE}.")
+    elif a.cmd == "list":
+        for p in sorted(JOBS.glob("*/status.json")) if JOBS.exists() else []:
+            st = json.loads(p.read_text(encoding="utf-8"))
+            print(f"{st['id']}  {st['status']:8s} {st.get('region', '')}  {st.get('title', '')}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

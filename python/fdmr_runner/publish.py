@@ -212,11 +212,15 @@ def river_days(t0: int, end: int, n: int) -> list[tuple[str, int, int, int]]:
 def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str, t0: int, now: int, end: int,
                   ahead: int, datums: dict | None, calibration: dict | None,
                   weather_cache: dict | None = None, done: dict | None = None, hindcast: bool = False,
-                  problems: list[dict] | None = None) -> tuple[dict, list[int]]:
+                  problems: list[dict] | None = None, releases: list | None = None, added: list | None = None,
+                  changes_only: bool = False) -> tuple[dict, list[int]]:
     """One river-routing reach's geometry and day files in `cdir`: its index entry,
     and the issue times of the river forecasts it used. `done` holds each reach
     already published, with its outflow and its water's temperature there, for
-    the reaches it joins (a tributary's water mixes in)."""
+    the reaches it joins (a tributary's water mixes in). A what-if's
+    `releases` (fdmr_runner.scenario.Release) change this reach's release and
+    are carried down it; the change at each gauge goes into `added`. With
+    `changes_only`, only that: nothing is written."""
     geo = json.loads((region_dir / f"{reach}.json").read_text(encoding="utf-8"))
     line = Centreline(coords=[tuple(c) for c in geo["coords"]], chainage=geo["chainage_m"])
     gauges, chainage = river_chain(region_dir, reach)
@@ -278,6 +282,22 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
         inflows.append((vg["join_km"] * 1000.0, q_v))
         assumed.append(a_v)
     wave_scale, water_factor = corrections(calibration, reach, gauges)
+    mine = [c for c in (releases or []) if c.reach == reach]
+    if mine:  # a what-if's changed release, carried down the reach (#130)
+        from . import scenario
+
+        records, adds = scenario.carried(records, gauges, mine, t0, STEP, geo.get("model_length_m", max(chainage.values())),
+                                         wave_scale, water_factor)
+        if added is not None:
+            added += adds
+        rel = next(g for g in gauges if g.role == "release")
+        for c in mine:
+            assumed.append({"input": f"what-if: {rel.source} {rel.site} {rel.parameter} (release)",
+                            "how": f"set to {c.flow_m3s:g} m3/s from {utc(c.start)} to "
+                                   f"{utc(c.end) if c.end else 'the end of the forecast'}; the change carried down the "
+                                   "reach at the wave's speed, unchanged in size, to every gauge below"})
+    if changes_only:
+        return {}, []
     field = model.build(geo.get("model_length_m", max(chainage.values())), records, t0, STEP,
                         wave_scale=wave_scale, water_factor=water_factor, inflows=inflows)
     bed = next((r.get("bed_slope") for r in region.reaches if r["id"] == reach), None)  # NHDPlus, for one-gauge reaches (#79)
@@ -578,6 +598,36 @@ def model_version(region_dir: Path, calibration: dict | None) -> dict:
             "calibration": hashlib.sha256(json.dumps(calibration or {}, sort_keys=True).encode()).hexdigest()[:12]}
 
 
+def cycle_times(region_dir: Path, region, store: Store, days: int, ahead: int, as_of: int | None = None) -> tuple:
+    """A cycle's main reach (the region's first river-routing reach), its
+    "now" (the latest time every main gauge of that reach has reported, or
+    `as_of`), the start of its window, its end, and its steps."""
+    reach = next(r["id"] for r in region.reaches if r.get("kind") == "river-routing")
+    gauges, _ = river_chain(region_dir, reach)
+    latest = [store.latest(g.source, g.site, g.parameter) for g in gauges]
+    if any(x is None for x in latest):
+        raise ValueError("a main gauge has no discharge in the store")
+    now = (as_of if as_of is not None else min(t for t, _ in latest)) // STEP * STEP
+    t0 = (now - days * DAY) // DAY * DAY
+    end = now + ahead * DAY
+    return reach, now, t0, end, (end - t0) // STEP + 1
+
+
+def river_changes(region_dir: Path, store: Store, releases: list, calibration: dict | None = None,
+                  days: int = 14, ahead: int = 14) -> list:
+    """A what-if's changed releases (fdmr_runner.scenario.Release) carried
+    down their reaches as the cycle will carry them: the change at each gauge
+    (scenario.Added), for the Delta's run to take where a gauge is one of its
+    inputs. Nothing is written."""
+    region = load_region(region_dir)
+    _, now, t0, end, _ = cycle_times(region_dir, region, store, days, ahead)
+    added: list = []
+    for rid in sorted({c.reach for c in releases}):
+        publish_river(region_dir, region, store, Path("."), rid, t0, now, end, ahead, None, calibration,
+                      releases=releases, added=added, changes_only=True)
+    return added
+
+
 def publish(
     region_dir: Path,
     store: Store,
@@ -589,6 +639,7 @@ def publish(
     extra_reaches: list[Path] | None = None,
     as_of: int | None = None,
     trial: dict | None = None,
+    whatif: dict | None = None,
 ) -> Path:
     """Publish a cycle. With `as_of` (a hindcast), the cycle's "now" is that
     time: nothing measured after it is read; river forecasts are the issue in
@@ -596,32 +647,29 @@ def publish(
     2026), and release rules and weather forecasts hold; its overlays and
     ledger are left to the caller. With `trial` ({"name", "maths": {reach or
     "*": {part: name}}}, issue #26), the reaches run those registered maths in
-    place of the region's, and the cycle says so (index.json `trial`)."""
+    place of the region's, and the cycle says so (index.json `trial`). With
+    `whatif` (fdmr_runner.whatif, #130: {"id", "title", "releases", "maths",
+    "about"}), its changed releases are carried down the rivers, its maths
+    replace the region's as a trial's do, the cycle says so (index.json
+    `whatif`), and nothing is kept in the prediction ledger."""
     region = load_region(region_dir)
-    if trial:
+    if whatif and whatif.get("maths"):
+        trial_maths = whatif["maths"]
+    else:
+        trial_maths = trial["maths"] if trial else None
+    if trial_maths:
         from fdmr_plugins import registry
 
         for r in region.reaches:
             # "*" reaches every reach whose kind has that part; a named reach must have it.
             parts = {**registry.REGISTER.get(r.get("kind"), {}), **registry.REGISTER["all"]}
-            every = {p: m for p, m in trial["maths"].get("*", {}).items() if p in parts}
-            over = {**every, **trial["maths"].get(r["id"], {})}
+            every = {p: m for p, m in trial_maths.get("*", {}).items() if p in parts}
+            over = {**every, **trial_maths.get(r["id"], {})}
             if over and r.get("kind") in registry.REGISTER:
                 r["maths"] = {**(r.get("maths") or {}), **over}
                 registry.choices(r["kind"], r["maths"])  # an unknown or unregistered choice stops the trial
-    # The main reach: the region's first river-routing reach.
-    reach = next(r["id"] for r in region.reaches if r.get("kind") == "river-routing")
-    gauges, _ = river_chain(region_dir, reach)
+    reach, now, t0, end, n = cycle_times(region_dir, region, store, days, ahead, as_of)
     hindcast = as_of is not None
-
-    # The model's "now": the latest time every main gauge of the main river has reported.
-    latest = [store.latest(g.source, g.site, g.parameter) for g in gauges]
-    if any(x is None for x in latest):
-        raise ValueError("a main gauge has no discharge in the store")
-    now = (as_of if hindcast else min(t for t, _ in latest)) // STEP * STEP
-    t0 = (now - days * DAY) // DAY * DAY
-    end = now + ahead * DAY
-    n = (end - t0) // STEP + 1
 
     # Built in a folder of its own and renamed into place when whole: a cycle
     # whose "now" has not moved (a gauge that has not reported since) gets a
@@ -650,7 +698,8 @@ def publish(
     for rid in sorted([reach, *others], key=hops, reverse=True):  # upstream reaches first
         try:
             entry, issued, read = publish_river(region_dir, region, store, cdir, rid, t0, now, end, ahead, datums, calibration,
-                                          weather_cache, done, hindcast=hindcast, problems=problems)
+                                          weather_cache, done, hindcast=hindcast, problems=problems,
+                                          releases=(whatif or {}).get("releases"))
         except Exception as e:  # noqa: BLE001
             if rid == reach:
                 raise
@@ -684,6 +733,7 @@ def publish(
         "data_age_s": data_age,
         **({"forecast_fetch_age_s": fetch_age} if fetch_age else {}),
         **({"trial": {"name": trial["name"], "maths": trial["maths"]}} if trial else {}),
+        **({"whatif": whatif["about"]} if whatif else {}),
         "reaches": entries,
         "status": "ok",
     }
@@ -831,7 +881,7 @@ def publish(
     if fs and fs.exists():
         index["fetch_status"] = json.loads(fs.read_text(encoding="utf-8"))
     # The cycle's own steps before this one, as cycle.sh recorded them (runner/schedule).
-    cs = beside / f"cycle-steps-{index['region']}.json" if beside else None
+    cs = beside / f"cycle-steps-{index['region']}.json" if beside and not whatif else None
     if cs and cs.exists() and not hindcast:
         try:
             steps = json.loads(cs.read_text(encoding="utf-8"))
@@ -841,7 +891,7 @@ def publish(
             problems.append({"step": "cycle steps", "error": f"unreadable: {e}"})
     # The prediction ledger (fdmr_runner.ledger): this cycle's predictions kept
     # when due, and every kept prediction scored against what was measured.
-    if beside and not hindcast:
+    if beside and not hindcast and not whatif:  # a what-if's water is not a forecast to keep
         try:
             from . import ledger
 

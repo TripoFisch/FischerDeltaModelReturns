@@ -1,0 +1,22 @@
+# What-ifs run on request (#130): the oldest waiting one, if any
+# (python -m fdmr_runner.whatif work --once), started by fdmr-whatif-work.timer.
+# One at a time under the experiments' lock, never the cycle's, and only while
+# no cycle runs; at low priority and inside its own memory limit, so the
+# cycles (a Delta cycle peaks near 1.7 GB of the container's 8 GB) always
+# have theirs. A what-if that reaches the Delta runs it again on our own
+# solver (3 to 4 GB at its peak, #126).
+[Unit]
+Description=FDMR what-ifs: run the next one waiting
+
+[Service]
+Type=oneshot
+User=fdmr
+Group=fdmr
+Environment=FDMR_DATA=/srv/fdmr-data
+WorkingDirectory=/home/fdmr/fdmr/python
+ExecStart=/home/fdmr/venv/bin/python -m fdmr_runner.whatif work --once
+Nice=15
+IOSchedulingClass=idle
+MemoryHigh=3800M
+MemoryMax=4500M
+TimeoutStartSec=3h

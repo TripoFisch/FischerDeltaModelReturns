@@ -1,0 +1,142 @@
+"""A breached levee as DSM2 input tables (a what-if, #130).
+
+An island whose levee fails fills through the breach, then exchanges water
+with the channel on every tide. In DSM2's terms, as DWR itself represents
+a restoration site's breached levees (Decker Island's and Tule Red's weirs
+in DWR's historical inputs, `oprule_hist_restoration.inp`; ref:dwr2026dsm2input):
+
+- the island is a reservoir (RESERVOIR, RESERVOIR_VOL: its area against
+  level), starting at its floor, dry (RESERVOIR_IC);
+- the breach is a gate from the reservoir to the channel's node with one
+  weir device as wide as the breach, its crest at the breach's invert
+  (GATE, GATE_WEIR_DEVICE), its flow coefficients nought until the breach;
+- an operating rule sets them at the breach's time (OPERATING_RULE, a
+  DATETIME trigger, both ways together, ramped over the given minutes),
+  and they stay so.
+
+HYDRO and our own solver read these tables alike (fdmr_plugins.dsm2.driver
+reads reservoirs, gates and rules as HYDRO does), so a breach runs on
+either. The tables go in a file of their own in the run's folder, added to
+the run's main files: the grid to every main (QUAL's grid must match the
+tidefile's), the start and the rule to HYDRO's (the first main).
+
+A breach is described in SI (m, m², UTC); DSM2's own units are written:
+feet, acres, million square feet, DSM2's clock (Pacific Standard Time).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .network import ACRE, FT
+
+PST = 8 * 3600
+FILE = "whatif_breach.inp"
+TOP_M = 10.0  # m NAVD88: the basin's table is carried up to here, above any Delta tide
+
+
+@dataclass(frozen=True)
+class Breach:
+    """One island's levee breached: the island's name in DSM2 (a new
+    reservoir), its area against level (m NAVD88, m², rising; one row: a
+    flat floor of that area), the node of the channel it opens to, the
+    breach's width (m), invert (m NAVD88) and weir coefficient, when it
+    opens (UTC s) and over how many minutes."""
+
+    name: str
+    levels: tuple[float, ...]
+    areas: tuple[float, ...]
+    node: int
+    width_m: float
+    invert_m: float
+    coef: float
+    at: int
+    open_min: int = 60
+
+    def floor(self) -> float:
+        return self.levels[0]
+
+
+def dsm2_time(t: int) -> str:
+    """A UTC time on DSM2's clock, as its rules write it: 03JUN2004 12:00."""
+    return datetime.fromtimestamp(t - PST, timezone.utc).strftime("%d%b%Y %H:%M").upper()
+
+
+def tables(breaches: list[Breach]) -> tuple[str, str, str]:
+    """The grid, the start and the rules, each as a DSM2 input file's text."""
+    for b in breaches:
+        if len(b.levels) != len(b.areas) or not b.levels:
+            raise ValueError(f"{b.name}: its area against level needs as many areas as levels")
+        if any(x >= y for x, y in zip(b.levels, b.levels[1:])):
+            raise ValueError(f"{b.name}: its levels must rise")
+        if b.invert_m < b.floor():
+            raise ValueError(f"{b.name}: the breach's invert ({b.invert_m} m) is below the island's floor ({b.floor()} m)")
+    head = "# A what-if's breached levees (fdmr_plugins.dsm2.breach, #130)\n"
+
+    def vol_rows(b: Breach) -> list[tuple[float, float]]:
+        rows = list(zip(b.levels, b.areas))
+        if rows[-1][0] < TOP_M:
+            rows.append((TOP_M, rows[-1][1]))  # walls above the table: the island's levees
+        return rows
+
+    grid = [head, "RESERVOIR", "NAME  AREA  BOT_ELEV"]
+    grid += [f"{b.name}  {b.areas[-1] / FT**2 / 1e6:.6f}  {b.floor() / FT:.3f}" for b in breaches]
+    grid += ["END", "", "RESERVOIR_VOL", "RES_NAME  ELEV  AREA"]
+    grid += [f"{b.name}  {z / FT:.3f}  {a / ACRE:.3f}" for b in breaches for z, a in vol_rows(b)]
+    grid += ["END", "", "GATE", "NAME  FROM_OBJ  FROM_IDENTIFIER  TO_NODE"]
+    grid += [f"{b.name}_breach  reservoir  {b.name}  {b.node}" for b in breaches]
+    grid += ["END", "", "GATE_WEIR_DEVICE",
+             "GATE_NAME  DEVICE  NDUPLICATE  WIDTH  ELEV  HEIGHT  CF_FROM_NODE  CF_TO_NODE  DEFAULT_OP"]
+    # Shut until the rule opens it: no coefficient either way.
+    grid += [f"{b.name}_breach  breach  1.000  {b.width_m / FT:.3f}  {b.invert_m / FT:.3f}  9999.000  0.0000  0.0000  gate_open"
+             for b in breaches]
+    grid += ["END", ""]
+    start = [head, "RESERVOIR_IC", "RES_NAME  STAGE"]
+    start += [f"{b.name}  {b.floor() / FT:.3f}" for b in breaches]  # dry: at its floor
+    start += ["END", ""]
+    rules = [head, "OPERATING_RULE", "NAME  ACTION  TRIGGER"]
+    for b in breaches:
+        # Both ways at once (WHILE): two rules on one device would wait for each other.
+        both = " WHILE ".join(f"SET gate_coef(gate={b.name}_breach,device=breach,direction={d}) TO {b.coef:g} RAMP {int(b.open_min)}MIN"
+                              for d in ("from_node", "to_node"))
+        rules.append(f'{b.name}_breach_opens  "{both}"  "DATETIME >= {dsm2_time(b.at)}"')
+    rules += ["END", ""]
+    return "\n".join(grid), "\n".join(start), "\n".join(rules)
+
+
+def _with_file(text: str, block: str, path: str) -> str:
+    """A main file's text with `path` added at the end of its `block` of
+    included files (a later file outranks an earlier one), or a new block."""
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        if line.split("#")[0].strip().upper() == block:
+            j = next(k for k in range(i + 1, len(lines)) if lines[k].split("#")[0].strip().upper() == "END")
+            return "\n".join(lines[:j] + [f"{path}    # a what-if's breached levees (#130)"] + lines[j:])
+    return text.rstrip("\n") + f"\n\n{block}\n{path}    # a what-if's breached levees (#130)\nEND\n"
+
+
+def add(run_dir: Path, mains: list[str], breaches: list[Breach]) -> list[dict]:
+    """Add the breaches to a built run folder (fdmr_plugins.dsm2.study.build):
+    the tables' files, and each main file including them. Returns what was
+    added, for the run's assumptions."""
+    if not breaches:
+        return []
+    grid, start, rules = tables(breaches)
+    files = {k: run_dir / f"whatif_breach_{k}.inp" for k in ("grid", "ic", "oprule")}
+    files["grid"].write_text(grid, encoding="utf-8")
+    files["ic"].write_text(start, encoding="utf-8")
+    files["oprule"].write_text(rules, encoding="utf-8")
+    for k, main in enumerate(mains):
+        p = run_dir / main
+        text = _with_file(p.read_text(encoding="utf-8"), "GRID", str(files["grid"]))
+        if k == 0:  # HYDRO's: where it starts and when the breach opens
+            text = _with_file(text, "INITIAL_CONDITION", str(files["ic"]))
+            text = _with_file(text, "OPERATION", str(files["oprule"]))
+        p.write_text(text, encoding="utf-8")
+    return [{"input": f"what-if: {b.name}'s levee breached",
+             "how": f"from {datetime.fromtimestamp(b.at, timezone.utc):%Y-%m-%dT%H:%MZ}, opened over {b.open_min} min: "
+                    f"a breach {b.width_m:g} m wide to {b.invert_m:g} m NAVD88 at DSM2 node {b.node}, weir coefficient "
+                    f"{b.coef:g}; the island starts dry at {b.floor():g} m, {b.areas[-1] / 1e6:.2f} km2"}
+            for b in breaches]

@@ -1,0 +1,10 @@
+# Look for a waiting what-if every 5 minutes (#130; fdmr-whatif-work.service).
+[Unit]
+Description=FDMR what-ifs: look for the next one waiting
+
+[Timer]
+OnCalendar=*:0/5
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target
