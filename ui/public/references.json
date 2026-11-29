@@ -2536,6 +2536,11 @@
      "file": "tools/catchments.py",
      "line": 220,
      "text": "out = {\"built\": date.today().isoformat(), \"sources\": \"NHDPlus V2 (ref:nhdplus) through NLDI (ref:nldi); GCN250 (ref:gcn250); \""
+    },
+    {
+     "file": "tools/validation/virtual_gauges/README.md",
+     "line": 6,
+     "text": "each catchment's curve numbers for dry, average and wet conditions from GCN250 (ref:gcn250);"
     }
    ]
   },
@@ -3399,6 +3404,11 @@
      "file": "python/fdmr_plugins/river_routing/runoff.py",
      "line": 6,
      "text": "10-13; ref:nrcs2004neh630ch10): with S the potential maximum retention,"
+    },
+    {
+     "file": "tools/validation/virtual_gauges/README.md",
+     "line": 5,
+     "text": "the NRCS curve-number runoff of each storm's rain (NEH 630 chapter 10, ref:nrcs2004neh630ch10);"
     }
    ]
   },
@@ -4238,6 +4248,11 @@
      "text": "\"GCN250 (ref:gcn250); wetness SMAP L4 (ref:smap_l4); rain ref:nws_precip. That the storm's curve number ranks as \""
     },
     {
+     "file": "tools/validation/virtual_gauges/README.md",
+     "line": 21,
+     "text": "For each storm (a run of days with the gauge above its 98th percentile, from a day before to three after): the storm water at the gauge, its daily flow above the least of the three days before, agains"
+    },
+    {
      "file": "tools/validation/virtual_gauges/holdout.py",
      "line": 16,
      "text": "analysis over the catchment (ref:nws_precip; the national file for each"
@@ -4542,6 +4557,11 @@
    "citation": "NOAA Office of Water Prediction (2023). National Water Model CONUS Retrospective Dataset, version 3.0 (hourly channel output, February 1979 to January 2023). NOAA, Registry of Open Data on AWS (noaa-nwm-retrospective-3-0-pds). https://registry.opendata.aws/nwm-archive/",
    "used": [
     {
+     "file": "tools/validation/virtual_gauges/README.md",
+     "line": 10,
+     "text": "Nothing in it is fitted, so every storm is held out. `holdout.py` judges it on rain-fed, unregulated creeks with a USGS gauge at their foot (`catchments.toml`), the kind of land the virtual gauges sta"
+    },
+    {
      "file": "tools/validation/virtual_gauges/holdout.py",
      "line": 22,
      "text": "the National Water Model's (v3.0 retrospective, ref:nwm_retro3, to January"
@@ -4826,6 +4846,11 @@
      "file": "python/fdmr_runner/soil.py",
      "line": 131,
      "text": "return {\"source\": \"NASA SMAP Level 4 SPL4SMGP v008 (NSIDC DAAC)\",  # ref:smap_l4 \"corridor_m\": float(load(region_dir).get(\"corridor_m\", 10_000.0)),"
+    },
+    {
+     "file": "tools/validation/virtual_gauges/README.md",
+     "line": 7,
+     "text": "each storm's curve number set by SMAP's root-zone wetness percentile at its start (ref:smap_l4), lognormal in S between the dry and wet conditions' 10 and 90 percent points, as chapter 10 describes th"
     },
     {
      "file": "tools/validation/virtual_gauges/holdout.py",
@@ -6322,6 +6347,11 @@
      "file": "tools/catchments.py",
      "line": 24,
      "text": "the watershed lag (NEH 630.15 eq. 15-4a, ref:nrcs2010neh630ch15);"
+    },
+    {
+     "file": "tools/validation/virtual_gauges/README.md",
+     "line": 8,
+     "text": "the watershed lag and the triangular unit hydrograph (chapters 15 and 16, ref:nrcs2010neh630ch15, ref:nrcs2007neh630ch16)."
     }
    ]
   },
@@ -6346,6 +6376,11 @@
      "file": "python/fdmr_plugins/river_routing/runoff.py",
      "line": 29,
      "text": "16, appendix 16A; ref:nrcs2007neh630ch16): rising to its peak in"
+    },
+    {
+     "file": "tools/validation/virtual_gauges/README.md",
+     "line": 8,
+     "text": "the watershed lag and the triangular unit hydrograph (chapters 15 and 16, ref:nrcs2010neh630ch15, ref:nrcs2007neh630ch16)."
     }
    ]
   },

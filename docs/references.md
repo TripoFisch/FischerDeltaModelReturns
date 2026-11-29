@@ -1063,6 +1063,7 @@ Used in:
 - `python/fdmr_plugins/river_routing/runoff.py:20`: The three curve numbers are each catchment's, from GCN250 (ref:gcn250).
 - `tools/catchments.py:21`: the points (ref:gcn250), read from figshare;
 - `tools/catchments.py:220`: out = {"built": date.today().isoformat(), "sources": "NHDPlus V2 (ref:nhdplus) through NLDI (ref:nldi); GCN250 (ref:gcn250); "
+- `tools/validation/virtual_gauges/README.md:6`: each catchment's curve numbers for dry, average and wet conditions from GCN250 (ref:gcn250);
 
 ## jassby1995
 
@@ -1409,6 +1410,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:106`: "NRCS NEH 630 chapter 10 (runoff equation, curve-number variability; ref:nrcs2004neh630ch10), chapter 15 "
 - `python/fdmr_plugins/river_routing/runoff.py:6`: 10-13; ref:nrcs2004neh630ch10): with S the potential maximum retention,
+- `tools/validation/virtual_gauges/README.md:5`: the NRCS curve-number runoff of each storm's rain (NEH 630 chapter 10, ref:nrcs2004neh630ch10);
 
 ## moritz2000grs80
 
@@ -1741,6 +1743,7 @@ Used in:
 
 - `python/fdmr_adapters/nws_precip.py:11`: References: ref:nws_precip (references.toml).
 - `python/fdmr_plugins/registry.py:108`: "GCN250 (ref:gcn250); wetness SMAP L4 (ref:smap_l4); rain ref:nws_precip. That the storm's curve number ranks as "
+- `tools/validation/virtual_gauges/README.md:21`: For each storm (a run of days with the gauge above its 98th percentile, from a day before to three after): the storm water at the gauge, its daily flow above the least of the three days before, agains
 - `tools/validation/virtual_gauges/holdout.py:16`: analysis over the catchment (ref:nws_precip; the national file for each
 
 ## cnrfc
@@ -1874,6 +1877,7 @@ Checked: The store's metadata and chunks read, 29 Nov 2026
 
 Used in:
 
+- `tools/validation/virtual_gauges/README.md:10`: Nothing in it is fitted, so every storm is held out. `holdout.py` judges it on rain-fed, unregulated creeks with a USGS gauge at their foot (`catchments.toml`), the kind of land the virtual gauges sta
 - `tools/validation/virtual_gauges/holdout.py:22`: the National Water Model's (v3.0 retrospective, ref:nwm_retro3, to January
 
 ## noaa1998asos
@@ -1999,6 +2003,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:108`: "GCN250 (ref:gcn250); wetness SMAP L4 (ref:smap_l4); rain ref:nws_precip. That the storm's curve number ranks as "
 - `python/fdmr_plugins/river_routing/runoff.py:17`: its own climate (SMAP Level 4's percentile, ref:smap_l4): ln S moves from
 - `python/fdmr_runner/soil.py:131`: return {"source": "NASA SMAP Level 4 SPL4SMGP v008 (NSIDC DAAC)",  # ref:smap_l4 "corridor_m": float(load(region_dir).get("corridor_m", 10_000.0)),
+- `tools/validation/virtual_gauges/README.md:7`: each storm's curve number set by SMAP's root-zone wetness percentile at its start (ref:smap_l4), lognormal in S between the dry and wet conditions' 10 and 90 percent points, as chapter 10 describes th
 - `tools/validation/virtual_gauges/holdout.py:20`: catchment id, date, percentile from SMAP Level 4, ref:smap_l4), the average
 - `tools/validation/virtual_gauges/smap_at_storms.py:7`: Writes catchment, date, percentile: SMAP's `sm_rootzone_pctl` (ref:smap_l4)
 
@@ -2631,6 +2636,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:107`: "(watershed lag; ref:nrcs2010neh630ch15), chapter 16 (unit hydrograph; ref:nrcs2007neh630ch16); curve numbers "
 - `python/fdmr_plugins/river_routing/runoff.py:25`: ref:nrcs2010neh630ch15), L = l^0.8 (S + 1)^0.7 / (1900 Y^0.5) hours, with
 - `tools/catchments.py:24`: the watershed lag (NEH 630.15 eq. 15-4a, ref:nrcs2010neh630ch15);
+- `tools/validation/virtual_gauges/README.md:8`: the watershed lag and the triangular unit hydrograph (chapters 15 and 16, ref:nrcs2010neh630ch15, ref:nrcs2007neh630ch16).
 
 ## nrcs2007neh630ch16
 
@@ -2644,6 +2650,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:107`: "(watershed lag; ref:nrcs2010neh630ch15), chapter 16 (unit hydrograph; ref:nrcs2007neh630ch16); curve numbers "
 - `python/fdmr_plugins/river_routing/runoff.py:29`: 16, appendix 16A; ref:nrcs2007neh630ch16): rising to its peak in
+- `tools/validation/virtual_gauges/README.md:8`: the watershed lag and the triangular unit hydrograph (chapters 15 and 16, ref:nrcs2010neh630ch15, ref:nrcs2007neh630ch16).
 
 ## wright2005
 
