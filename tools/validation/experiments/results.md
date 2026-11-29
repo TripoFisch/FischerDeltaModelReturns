@@ -55,47 +55,47 @@ False River's flow gauge has only four days in the window, all before the closur
 
 ## West False River emergency drought barrier, 2015
 
-**What was done.** In the 2015 drought DWR first closed West False River with a rock barrier, and took it out that autumn. DWR's input set has it in from 14 May to 1 November 2015. It is the same barrier as in 2021, so this is the same test in a second year.
+**What was done.** In the 2015 drought DWR first closed West False River with a rock barrier, and took it out that autumn. DWR's input set has it in from 14 May to 1 November 2015. In fact it closed on 28 May and was breached on 1 October, when its removal began (State Water Board's construction summary, ref:swrcb2016edb; #46). So its time in place is judged from 28 May to 30 September. The model runs still follow DWR's dates. It is the same barrier as in 2021, so this is the same test in a second year.
 
 **Data.**
 - Salinity comes from DWR's continuous stations, edi.2385.1 (ref:frantzich2026ncro), and from the CEMP stations at Franks Tract and Threemile Slough, edi.1177.9 (ref:nelson2026cemp).
 - Net flow comes from edi.1162.2 (ref:hartman2024edb).
 - No other model's runs for 2015 are published with them.
 
-**Judged** 14 May to 31 October 2015:
+**Judged** 28 May to 30 September 2015, the barrier closed:
 
 | Station | Measured | As built (diff., abs.) | Never built (diff., abs.) | Our effect |
 |---|---|---|---|---|
-| Bethel Island (BET) | 992 | 711 (−281, 281) | 1,189 (+197, 262) | +478 |
-| Old R. at Bacon Island (BAC) | 747 | 573 (−175, 175) | 1,019 (+272, 297) | +455 |
-| Franks Tract (FRK) | 861 | 578 (−282, 282) | 1,182 (+322, 341) | +541 |
-| Holland Cut (HOL) | 804 | 563 (−241, 241) | 1,034 (+230, 270) | +474 |
-| Fisherman's Cut (FCT) | 992 | 809 (−183, 189) | 1,305 (+313, 314) | +496 |
-| False River (FAL) | 1,331 | 1,244 (−87, 199) | 1,612 (+281, 398) | +368 |
-| Old R. at San Joaquin (OSJ) | 662 | 513 (−149, 149) | 742 (+79, 117) | +224 |
-| Threemile Slough (TWI) | 1,408 | 1,245 (−163, 174) | 1,301 (−107, 129) | +39 |
-| San Joaquin R. at Blind Point (BLP) | 3,062 | 2,988 (−74, 422) | 2,750 (−312, 392) | −239 |
+| Bethel Island (BET) | 944 | 698 (−246, 246) | 1,237 (+294, 311) | +540 |
+| Old R. at Bacon Island (BAC) | 724 | 555 (−169, 169) | 1,048 (+324, 340) | +492 |
+| Franks Tract (FRK) | 814 | 575 (−239, 239) | 1,215 (+401, 401) | +639 |
+| Holland Cut (HOL) | 770 | 545 (−224, 224) | 1,069 (+299, 315) | +523 |
+| Fisherman's Cut (FCT) | 999 | 821 (−179, 179) | 1,369 (+370, 370) | +548 |
+| False River (FAL) | 1,237 | 1,283 (+46, 104) | 1,699 (+462, 462) | +416 |
+| Old R. at San Joaquin (OSJ) | 663 | 515 (−148, 148) | 775 (+112, 135) | +260 |
+| Threemile Slough (TWI) | 1,459 | 1,304 (−155, 168) | 1,344 (−116, 142) | +39 |
+| San Joaquin R. at Blind Point (BLP) | 3,078 | 3,217 (+139, 335) | 2,925 (−153, 266) | −291 |
 
 Net flow:
 
 | Station | Measured | As built (diff., abs.) | Never built (diff., abs.) |
 |---|---|---|---|
-| Fisherman's Cut | −3.4 | −8.3 (5.1) | +5.0 (8.7) |
-| Old R. at San Joaquin | −13.9 | −60.7 (47.0) | −83.6 (69.7) |
-| Old R. at Quimby Island | −15.4 | −31.1 (15.9) | −32.0 (16.7) |
-| Holland Cut | +4.2 | −12.2 (16.4) | −3.7 (8.2) |
-| Dutch Slough | −2.6 | +0.2 (3.8) | −1.7 (3.1) |
+| Fisherman's Cut | −4.4 | −9.2 (5.0) | +4.9 (9.6) |
+| Old R. at San Joaquin | −28.3 | −60.4 (32.3) | −84.5 (56.2) |
+| Old R. at Quimby Island | −21.2 | −32.2 (11.1) | −33.3 (12.1) |
+| Holland Cut | +3.4 | −14.6 (17.9) | −5.1 (8.7) |
+| Dutch Slough | −3.5 | +0.1 (4.3) | −1.9 (3.3) |
 
-False River's flow gauge reads only at the two ends of the window: 14–21 May, as the barrier went in, and 11–31 October. Those days read −23 to −175 m³/s in October, which neither run reproduces (as built +32 on average). As in 2021, that row is not scored.
+False River's flow gauge reads only on 14–21 May, while the barrier was being built, and 11–31 October, after it was breached. In October it reads −23 to −175 m³/s: water running through the breach, which DWR's inputs still have closed (#46). Neither falls in the judged window, so the row is not scored, as in 2021.
 
 **Reading:**
-- **Which run is closer.** As built is closer in 7 of 13 scored series: 5 of 9 for salinity, 2 of 4 for flow. That is fewer than in 2021, and for a reason the next point gives.
-- **Effect.** The model's effect is almost the same as in 2021: a fall of 450–500 µS/cm at Bethel Island, Bacon Island, Franks Tract, Holland Cut and Fisherman's Cut.
-- **Too fresh with the barrier, again and more so.** The as-built run reads 175–282 µS/cm below measured at those stations, against 110–156 in 2021.
-  - At Bethel Island, January to April 2015 (no barrier) the model is 20–140 µS/cm fresh. From June to October (barrier in) it is 210–445 fresh. In November and December (barrier out) it is 100–170 fresh.
+- **Which run is closer.** As built is closer in 9 of 14 scored series: 6 of 9 for salinity, 3 of 5 for flow.
+- **Effect.** The model's effect is almost the same as in 2021: a fall of 490–550 µS/cm at Bethel Island, Bacon Island, Holland Cut and Fisherman's Cut, and 640 in Franks Tract.
+- **Too fresh with the barrier, again and more so.** The as-built run reads 169–246 µS/cm below measured at those stations, against 110–156 in 2021.
+  - At Bethel Island, January to April 2015 (no barrier) the model is 20–140 µS/cm fresh. From June to October (barrier in, then breached on 1 October) it is 210–445 fresh. In November and December (barrier out) it is 100–170 fresh.
   - So most of the shortfall, about 200 µS/cm at Bethel Island, comes with the barrier. The never-built run, saltier than measured by about 200, is the closer of the two at Bethel Island.
   - In 2021 SCHISM's effect at Bethel Island was 287 against our 487. Both years say the same: the model overstates the barrier's protection, by about 200 µS/cm at Bethel Island.
-- **Old River at the San Joaquin.** Too much water goes up Old River again, −61 against −14 measured: the same standing misfit as in 2021.
+- **Old River at the San Joaquin.** Too much water goes up Old River again, −60 against −28 measured: the same standing misfit as in 2021.
 - **Blind Point.** In the model the lower San Joaquin at Blind Point is about 240 µS/cm saltier with the barrier than without. That is too small to judge against the station's day-to-day misfit (abs. about 400).
 
 **Franks Tract, corrected 28 Nov 2026 (#42).** The measured Franks Tract station (CEMP's FRK) stands in the tract's open water, mid-tract (38.0464 N, 121.5981 W). It was first compared with DWR's own FRK output, which is channel 121: Old River along the tract's east edge, 1.5 km away. DSM2 models the tract itself as the reservoir `franks_tract`, so the station is now compared with the reservoir's water. The as-built shortfall there fell from 205 to 123 µS/cm in 2021 and from 361 to 282 in 2015. So a fifth to two fifths of that station's misfit (22% in 2015, 40% in 2021) was where it was compared, not the model. Bethel Island and Holland Cut are channel stations and are unchanged: the model still reads fresh there with the barrier in.
@@ -257,7 +257,7 @@ This net flow is driven by the tides, through the tract's openings, with no rive
 - They do not test the spreading maths written here. Measured dye clouds test that (`tools/validation/rhine_dye`).
 
 **Standing misfits.** Each is now seen in two years, so none is a feature of one year:
-- Old River at the San Joaquin's net flow: −61 to −66 m³/s modelled against −14 to −16 measured, in 2015 and 2021, with or without the barrier (#41). Its cause is in the next section.
+- Old River at the San Joaquin's net flow: −60 to −66 m³/s modelled against −16 to −28 measured, in 2015 and 2021, with or without the barrier (#41). Its cause is in the next section.
 - Franks Tract to Bethel Island reading fresh with the barrier in, in 2015 and 2021. The model overstates the barrier's protection by about 200 µS/cm at Bethel Island (#42). The tract's overstated volume is not the cause (#123).
 - The western marsh (Suisun Slough) reading 1.9–2.5 mS/cm fresh with the gates operating, in 2018 and 2023 (#43).
 - The Sacramento River below Rio Vista reading 400–700 µS/cm salty, and Ryer Island about 1 mS/cm fresh, in 2018 and 2023 (#44, #45).
