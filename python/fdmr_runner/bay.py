@@ -823,6 +823,55 @@ def level_checks(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], 
     return out
 
 
+BOTTOM_SENSORS = ("specific_conductance_bottom", "specific_conductance_lower")  # a station's sensor near the bed
+
+
+def bed_checks(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], now: int, store_path: str) -> list[dict]:
+    """Salinity near the bed: the mesh's bed layer (`salinity_layers`, its last)
+    against each [quality] station's sensor near the bed (issue #111), day by
+    day over the past days both have, beside the depth mean against the same
+    sensor. Conductance is turned to salinity by PSS-78. Per station: days,
+    the measured and modelled means and their difference, bed layer and depth
+    mean alike."""
+    import fdmr_py
+    from fdmr_store import Store
+
+    from .delta import pst_midnight
+
+    past = sorted(tt for tt in hours if tt <= now)
+    sts = [st for st in cfg.get("quality", {}).get("stations", []) if any(p in BOTTOM_SENSORS for p in st.get("conductance", []))]
+    if not past or not sts:
+        return []
+    days = list(range(pst_midnight(int(past[0])) + DAY, pst_midnight(now) - DAY + 1, DAY))
+    data = {tt: (hours[tt] if isinstance(hours[tt], dict) else dict(np.load(hours[tt]))) for tt in past}
+    conv = lambda ec: np.asarray(fdmr_py.practical_salinity([float(x) for x in ec]))  # noqa: E731
+    store = Store(store_path)
+    out = []
+    for st in sts:
+        d = np.hypot((coarse.lon - st["lon"]) * np.cos(np.radians(st["lat"])), coarse.lat - st["lat"]) * fdmr_geo.M_PER_DEG
+        k = int(np.argmin(d))
+        if d[k] > cfg["quality"].get("near_m", 2000.0):
+            continue
+        meas = station_daily(store, st, [p for p in st["conductance"] if p in BOTTOM_SENSORS], conv, days)
+        bed, mean = np.full(len(days), np.nan), np.full(len(days), np.nan)
+        for i, d0 in enumerate(days):
+            hs = [data[tt] for tt in past if d0 <= tt < d0 + DAY and "salinity_layers" in data[tt]]
+            if len(hs) >= 18:
+                bed[i] = np.mean([h["salinity_layers"][-1][k] for h in hs])
+                mean[i] = np.mean([h["salinity"][k] for h in hs])
+        ok = np.isfinite(meas) & np.isfinite(bed)
+        r = {"name": st["name"], "site": st["site"], "days": int(ok.sum())}
+        if ok.sum():
+            r.update({"measured_bed": round(float(meas[ok].mean()), 2), "model_bed": round(float(bed[ok].mean()), 2),
+                      "bed_difference": round(float((bed[ok] - meas[ok]).mean()), 2),
+                      "model_mean": round(float(mean[ok].mean()), 2), "mean_difference": round(float((mean[ok] - meas[ok]).mean()), 2)})
+            print(f"bed check, {st['name']}: {r['days']} days, near the bed measured {r['measured_bed']} psu, bed layer "
+                  f"{r['model_bed']} ({r['bed_difference']:+.2f}), depth mean {r['model_mean']} ({r['mean_difference']:+.2f})", flush=True)
+        out.append(r)
+    store.close()
+    return out
+
+
 def correct_quality(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], store_path: str) -> tuple[dict[int, dict], dict]:
     """The Bay's salinity and temperature corrected by the stations' measured
     misfit (bay.toml [quality]): each day, at each station, the measured daily
@@ -1083,6 +1132,12 @@ def main(argv: list[str] | None = None) -> int:
             problems.append({"step": "quality seam", "error": str(e)[:300]})
     if before and hours and "quality_correction" in extras:
         hours = {tt: {**(p if isinstance(p, dict) else dict(np.load(p))), **before.get(tt, {})} for tt, p in hours.items()}
+    if hours and args.store and cfg.get("layers") and cfg.get("quality"):
+        try:
+            extras["bed_checks"] = bed_checks(cfg, coarse, hours, now, args.store)
+        except Exception as e:  # a check; the layers are published whatever it says
+            print(f"bed checks FAILED {e}", flush=True)
+            problems.append({"step": "bed checks", "error": str(e)[:300]})
     if hours and args.store and cfg.get("level_checks"):
         try:
             extras["level_checks"] = level_checks(cfg, coarse, hours, now, args.store)

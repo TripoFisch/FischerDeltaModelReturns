@@ -143,6 +143,64 @@ def crossing(km: np.ndarray, values: np.ndarray, threshold: float) -> tuple[floa
     return None, "landward"
 
 
+def mesh_points(axis: Axis, lon: np.ndarray, lat: np.ndarray, every_km: float = 0.5, near_m: float = 500.0) -> tuple[np.ndarray, np.ndarray]:
+    """Points along an axis every `every_km`, each with the mesh node nearest
+    it: (km of each point, node of each, -1 where no node lies within
+    `near_m`: the axis there is not the mesh's water)."""
+    km = np.arange(float(axis.line_km[0]), float(axis.line_km[-1]) + 1e-9, every_km)
+    lat0 = float(np.mean(lat))
+    nx, ny = np.array([_xy(a, b, lat0) for a, b in zip(lon, lat)]).T
+    nodes = np.full(len(km), -1)
+    for i, k in enumerate(km):
+        px, py = _xy(*axis.point(float(k)), lat0)
+        d = np.hypot(nx - px, ny - py)
+        j = int(np.argmin(d))
+        if d[j] * 1000 <= near_m:
+            nodes[i] = j
+    return km, nodes
+
+
+def mesh_series(km: np.ndarray, nodes: np.ndarray, day_files: list[Path], field: str, layer: int, threshold: float,
+                every_s: int = 3600) -> dict:
+    """The isohaline's position from a mesh reach's layered day files
+    (`<day>.layers.fdf`, issue #111: X2 near the bed, as Jassby et al. 1995
+    define it, ref:jassby1995): the field in one layer at the nodes along the
+    axis (`mesh_points`), tidally averaged node by node, then walked up the
+    axis as `series` does. Where the axis leaves the mesh's water the points
+    are left out, so a position past the mesh's last point is "landward"."""
+    import fdmr_py
+
+    use = nodes >= 0
+    km, nodes = km[use], nodes[use]
+    days = []
+    for f in sorted(day_files):
+        _, _, n, layers, steps, ft0, fstep, flds = fdmr_py.read_field_file(str(f))
+        vals = next((v for name, _, v in flds if name == field), None)
+        if vals is not None:
+            vals = np.asarray(vals, dtype=float).reshape(steps, layers, n)[:, layer if layer >= 0 else layers + layer, :][:, nodes]
+        days.append((ft0, fstep, steps, vals))
+    if not days or not len(nodes):
+        return {"t0": None, "step_s": every_s, "km": [], "outside": []}
+    t0, step = min(d[0] for d in days), days[0][1]
+    if any(d[1] != step for d in days):
+        raise ValueError("day files with different time steps")
+    x = np.full((max((d0 - t0) // step + k for d0, _, k, _ in days), len(nodes)), np.nan)
+    for d0, _, k, v in days:
+        if v is not None:
+            x[(d0 - t0) // step:(d0 - t0) // step + k] = v
+    m = np.full(x.shape, np.nan)
+    for j in range(x.shape[1]):
+        m[:, j] = tidal_mean(x[:, j], 3600 / step, edges="missing")
+    every = max(1, every_s // step)
+    first = (-t0) % every_s // step
+    kms, outside = [], []
+    for k in range(first, len(m), every):
+        p, why = crossing(km, m[k], threshold)
+        kms.append(None if p is None else round(p, 2))
+        outside.append(why)
+    return {"t0": int(t0 + first * step), "step_s": every_s, "km": kms, "outside": outside}
+
+
 def series(axis: Axis, day_files: list[Path], field: str, threshold: float, every_s: int = 3600) -> dict:
     """The isohaline's position from a network reach's water-quality day files:
     {"t0", "step_s", "km": [...], "outside": [...]} every `every_s` seconds,

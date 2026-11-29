@@ -186,3 +186,32 @@ def test_outflow_is_compared_day_by_day_and_split_dry_and_wet():
     assert got["wet"]["days"] == 1 and got["wet"]["difference"] == -60.0
     # Too few days to split: only the count.
     assert compare_days(model, measured, {1: True, 2: False, 3: True})["dry"] == {"days": 2}
+
+
+def test_the_bed_isohaline_on_a_mesh_takes_its_layer_along_the_axis(tmp_path):
+    ax = isohaline.Axis(straight_net(), [dict(a) for a in ANCHORS])
+    # Mesh nodes along the axis every 0.005 degrees (about 440 m), and one far off it.
+    lon = np.array([-122.0 + 0.005 * k for k in range(11)] + [-121.0])
+    lat = np.array([38.0] * 11 + [39.0])
+    km, nodes = isohaline.mesh_points(ax, lon, lat)
+    assert (nodes >= 0).all() and 11 not in nodes.tolist()
+    # Three layers, saltier with depth: the bed layer falls from 6 to 0 psu up
+    # the axis, the surface layer 3 psu fresher, with a tide on both.
+    t0, step, steps = 1_794_355_200, 3600, 24
+    bed = np.linspace(6.0, 0.0, 11).tolist() + [0.0]
+    files = []
+    for d in range(5):
+        vals = []
+        for i in range(steps):
+            tide = 1.0 * np.sin(2 * np.pi * (d * steps + i) / 12.4206)
+            row = np.array(bed) + tide
+            vals.append(np.stack([row - 3.0, row - 1.5, row]))
+        p = tmp_path / f"day{d}.layers.fdf"
+        fdmr_py.write_field_file(str(p), "bay:layers", 3, 12, 3, steps, t0 + d * 86_400, step,
+                                 [("salinity", "psu", False, np.array(vals).ravel().tolist())])
+        files.append(p)
+    s = isohaline.mesh_series(km, nodes, files, "salinity", -1, 2.0)
+    s_top = isohaline.mesh_series(km, nodes, files, "salinity", 0, 2.0)
+    # The bed's 2 psu lies two thirds of the way up the 10 km axis; the surface's well seaward of it.
+    assert s["km"][60] == pytest.approx(50 + 10 * 4 / 6, abs=0.3)
+    assert s_top["km"][60] < s["km"][60] - 3
