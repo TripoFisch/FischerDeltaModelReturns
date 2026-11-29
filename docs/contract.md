@@ -109,15 +109,15 @@ A block type is a kind of water with a fixed set of processes it needs laws for.
 |---|---|---|---|
 | `stream` | 1 | routing, friction, dispersion, heat exchange, aeration, sediment, storage | steep, shallow; pools and riffles; the gauge network is sparse |
 | `river-reach` | 1 | routing or dynamic flow, friction, dispersion, lateral mixing, heat, sediment, dead-zone storage | subtypes by form (#27): `winding` (high sinuosity), `bend` (one strong bend: secondary flow), `rapids` (steep: aeration, energy loss), `groyne-field` (dead zones) |
-| `tidal-network` | 1 | dynamic flow (Saint-Venant), friction, junctions, dispersion, salt intrusion | DSM2 today; our solver (#118) |
+| `tidal-network` | 1 | dynamic flow (Saint-Venant), friction, junctions, dispersion, salt intrusion | DSM2 today; our solver (#118) runs beside it in every live Delta cycle (#120) |
 | `pool` | 0 | storage, openings (in and out), mixing, wind stirring, settling | flooded islands, forebays, polders (#115) |
 | `flooded-area` | 2 | shallow flow (with momentum: jets in, sinks out), bed friction, vegetation drag, wind stress and set-up, wind-wave stirring, settling, uptake by what lives there | flooded islands, marshes, polders (#121): slow, shallow, weedy water that holds water long, so it is very sensitive to weather and a hotbed of uptake. Per instance: its outline, bed, breaches, and a vegetation type and cover per cell (see below) |
-| `structure` | 0 | its own flow law | gates, weirs, barriers, pumps, culverts: operated by rules or measured settings |
+| `structure` | 0 | its own flow law | gates, weirs, barriers, pumps, culverts: operated by rules or measured settings. Our solver has DSM2's weir and pipe laws and DWR's operating rules (#120) |
 | `canal` | 1 | flow, quality | an export canal: carries what its intake takes, with no gains or losses |
 | `estuary-1d-layered` | 1 | two-layer flow, interfacial friction, entrainment | a salt wedge in a narrow channel (the Rhine's Nieuwe Waterweg) |
 | `bay` | 2 or 3 | currents, tides, wind, stratification, waves | the Bay today (NOAA's model, corrected) |
 | `shelf` | 3 | currents, upwelling, the coast's own tide | outside the Golden Gate (#104 to #114) |
-| `floodplain` | 2 | inundation, storage, infiltration | 2.0 (#48) |
+| `floodplain` | 2 | inundation, storage, infiltration | 2.0 (#125) |
 | `atmosphere` | 2 | wind stress, heat, rain, evaporation | a boundary block |
 | `bed` | 2 | settled sediment, erosion, consolidation, pollutants bound to it | under any water block |
 | `biota` | 0 or 1 | uptake, loss, growth | bioaccumulation, blooms (#32) |
@@ -167,7 +167,7 @@ Units are always SI, and a block converts at its own edge (DSM2's feet stay insi
 ## 9. How it maps to what runs today
 
 - The published format ([format.md](format.md)) is the contract's first concrete port: between the model runner's blocks and the compute engine. Its field files have a depth axis (`layers`). The Bay publishes its temperature and salinity in three sigma layers as well as depth-averaged (format 1.2, `<day>.layers.fdf`); every other field has one layer. Its handoffs (cuts, junctions, outlets) are ports.
-- **The solver's `Element` interface** (`fdmr_math::saint_venant`) is the contract inside one solver, a `shares` port: an element declares the nodes it joins, its own unknowns and equations, and the flows it exchanges.
+- **The solver's `Element` interface** (`fdmr_math::saint_venant`) is the contract inside one solver, a `shares` port: an element declares the nodes it joins, its own unknowns and equations, and the flows it exchanges. Its elements are channels, pools (#115), gates (`saint_venant::gate`, #120) and the 2D flooded area (`saint_venant::flooded` on `fdmr_math::shallow2d`, #121).
 - **The maths register** (`python/fdmr_plugins/registry.py`, `docs/maths.md`) is where laws are named, sourced and tested.
 - **The assumptions page** (`assumptions.html`) is where an instance's choices and gaps are shown, place by place.
 
@@ -184,4 +184,5 @@ What does not exist yet:
 - ports' `where`, `normal` and `time` in the descriptors (the joins' places are worked out from the geometry at run time);
 - units on ports: a port's quantities take the registry's units, so the checker has none to compare;
 - layers anywhere but the Bay's temperature and salinity (its currents, and every other block, are depth-averaged);
+- descriptors for gates (`structure`) and flooded areas (`flooded-area`). Both are built in our solver, but neither is part of the published model. DWR's gates run inside the Delta block's DSM2 run, as its values (`gate_rule`, `fixed_gates`), and in our solver beside it (the shadow, #120). Franks Tract's 2D block runs only in the solver's tests and validation (#121). Both become blocks of their own when our solver is the published model (#126);
 - interval totals at the joins between our blocks (the Delta-to-Bay join corrects flows hour by hour instead).

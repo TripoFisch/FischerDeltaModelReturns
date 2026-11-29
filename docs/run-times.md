@@ -2,6 +2,13 @@
 
 What takes the time on the runner (CT 705), measured on 27 November 2026, to choose what to speed up first. The ranking below is from before any change; the results of the first changes follow it. Each cycle now records, for every step before publish, its time and peak memory (`cycle_steps` in each cycle's index.json, written by `fdmr_runner.stepstat`). Wall-clock times come from the cycles' systemd journal; an experiment's phases come from its own record (`runs[].phases` in `data/sf-bay-delta/experiments/<name>.json`).
 
+**The steps a cycle records now** (`runner/schedule/cycle.sh`), in order:
+- **hourly:** `fetch`;
+- **delta:** `fetch`, `dsm2` (HYDRO, then QUAL's salinity and temperature and GTM's sediment side by side), `canals`, `bay`, `shadow` (our own solver beside HYDRO, #120);
+- **nightly:** `fetch` and `calibrate`.
+
+Publish follows them, and in the nightly cycle the nightly regime (the hindcast, the ledger's scores and the log); neither is in `cycle_steps`.
+
 ## Ranked by time spent per day
 
 | Rank | What | One run | Runs per day | Per day | Kind |
@@ -9,7 +16,7 @@ What takes the time on the runner (CT 705), measured on 27 November 2026, to cho
 | 1 | Bay-Delta fetch in the hourly cycle: about 250 requests, one after another, 1–2 s each | 6.5–7 min | 24 | about 160 min | waiting on the network |
 | 2 | Publish in the hourly cycle | about 2 min | 24 | about 48 min | compute |
 | 3 | Rhine-Meuse hourly cycle, whole | about 70 s | 24 | about 28 min | mostly fetch |
-| 4 | Delta cycle's DSM2 runs: HYDRO 112 s, QUAL 89 s (EC 34, sources 23, temperature 32), GTM sediment 197 s | about 6.6 min | 4 | about 27 min | compute |
+| 4 | Delta cycle's DSM2 runs: HYDRO 112 s, QUAL 89 s (EC 34, water sources 23, a run since removed, temperature 32), GTM sediment 197 s | about 6.6 min | 4 | about 27 min | compute |
 | 5 | Fetch in the Delta cycle | about 6 min | 4 | about 24 min | waiting on the network |
 | 6 | Bay (NOAA) step in the Delta cycle, including a 30 s gather | about 3 min | 4 | about 12 min | compute and fetch |
 | 7 | Publish in the Delta cycle and the nightly cycle | about 2 min each | 5 | about 10 min | compute |
@@ -151,8 +158,8 @@ Neither is taken.
 - **Fetching is the largest cost.** Its requests run one after another, and in the hourly cycle that is about 160 minutes a day of waiting. Running requests side by side, within each source's published rate limits, is the largest single saving, and it changes no maths.
 - **Publishing costs about an hour a day.** It runs in every cycle, so it is the second target.
 - **GTM sediment, at 197 s, is the slowest single computation.** It takes longer than HYDRO in the Delta cycle. Section "GTM sediment" above has where its time goes; a patch that changes no result took it to 170 s.
-- **Memory.** The Delta cycle peaks at 6.0 GB of the container's 8 GB, and `/tmp` is in RAM as well. Speeding things up must not raise that peak, for example by running DSM2 modules side by side.
-- **The shadow (#120, 29 Nov 2026).** Our own solver beside HYDRO over the run's last 14 days, then QUAL on its flows, adds a step of 73 s to each Delta cycle (rules 8 s, solver 27 s, tidefile 2 s, QUAL 35 s, comparison 2 s), its process at most 838 MB, after the DSM2 programs have finished (tools/validation/solver/README.md).
+- **Memory.** The Delta cycle's 6.0 GB peak counted the page cache, which the kernel gives back as needed. The programs' own memory is far smaller (section "Memory (#36)"), so DSM2's QUAL and GTM runs now go side by side (#37). `/tmp` is in RAM, so trial runs go in `/srv/fdmr-data/scratch`.
+- **The shadow (#120, 29 Nov 2026).** Our own solver beside HYDRO over the run's last days, then QUAL on its flows, adds a step to each Delta cycle, after the DSM2 programs have finished (tools/validation/solver/README.md). Over 14 days, tested once: 73 s (rules 8 s, solver 27 s, tidefile 2 s, QUAL 35 s, comparison 2 s), its process at most 838 MB. Over 21 days, as it runs now (dsm2.toml `[shadow] days`), in the 29 Nov 12:20 UTC Delta cycle: 98 s, at most 1.14 GB.
 
 ## Experiments
 

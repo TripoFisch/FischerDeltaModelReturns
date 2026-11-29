@@ -4,7 +4,7 @@ Scripts that check the repository, write its generated documents, serve the view
 
 **Dependencies.**
 - **Standard library:** the checks CI runs need nothing else.
-- **The model's package** (`python/`, installed with `pip install ./python ./crates/fdmr-py`, as in the runner's `~fdmr/venv`): scripts that import `fdmr_plugins`, `fdmr_runner`, `fdmr_store`, `fdmr_adapters` or `fdmr_py`. This also brings h5py and scipy.
+- **The model's package** (`python/`, installed with `pip install ./python ./crates/fdmr-py`, as in the runner's `~fdmr/venv`): scripts that import `fdmr_plugins`, `fdmr_runner`, `fdmr_store`, `fdmr_adapters` or `fdmr_py`. This also brings h5py, scipy and tifffile.
 - **Third-party packages** the package does not bring: `pip install -r tools/requirements.txt`.
 
 The validation scripts are run by hand. CI does not run them, and most need data that are not in the repository (each folder's README says where to get it).
@@ -16,6 +16,7 @@ The validation scripts are run by hand. CI does not run them, and most need data
 | `check_seams.py` | Fails if a module uses another its `seams.toml` entry does not allow, a data-only module holds code, or engine code names a place | CI; before each commit | standard library |
 | `references.py` | Every `ref:<key>` names an entry in `references.toml` and every entry is cited; writes `docs/references.md` and `ui/public/references.json`. `--crossref` checks each DOI's record | CI (`--check`); rerun without `--check` after changing a citation | standard library, git; `--crossref` needs the network |
 | `maths_doc.py` | Writes `docs/maths.md` from the register of maths (`python/fdmr_plugins/registry.py`) | CI (`--check`); rerun after changing the register | standard library |
+| `data_flow.py` | Draws `docs/data-flow.svg`, the block diagram of how data flows, from its boxes and arrows written as data | CI (`--check`); rerun after changing the pipeline | standard library |
 | `params_doc.py` | Writes `docs/parameters.md`: every number the model is set with, where, and its comment | CI (`--check`); rerun after changing a constant or a region setting | standard library, git |
 | `check_contract.py` | Checks the block descriptors (`regions/*/blocks/`) against the block contract (`docs/contract.md`); writes `ui/public/blocks.json` | CI (`--check`); rerun after changing a descriptor | standard library |
 
@@ -40,6 +41,6 @@ The validation scripts are run by hand. CI does not run them, and most need data
 | `validation/experiments/` | Past interventions run with and without, scored against the measurements (#33). [README](validation/experiments/README.md) | By hand, after a trial | standard library |
 | `validation/rhine_dye/` | Measured dye clouds on the Waal and the Lek: digitized from van Mazijk (1996), a parcel simulation with groyne-field storage, and the lag rule (#27). [README](validation/rhine_dye/README.md) | By hand | `digitize.py`: numpy, Pillow, scipy; `simulate.py`: numpy 2; `lag_rule.py`: numpy |
 | `validation/satellite_turbidity/` | Satellite turbidity (HLS) against the turbidity stations (#16). [README](validation/satellite_turbidity/README.md) | By hand, on the runner | numpy, scipy, the model's package, a NASA Earthdata token |
-| `validation/solver/` | Our own 1D solver against DWR's HYDRO (#118), flooded islands' openings (#115), and a flooded island's measured bed. [README](validation/solver/README.md) | By hand, on the runner (needs a kept HYDRO run) | numpy, h5py, the model's package with `fdmr_py`; `bathymetry.py`: numpy and the network |
+| `validation/solver/` | Our own 1D solver against DWR's HYDRO (`match_dsm2.py`, #118; with DWR's gates operated, #120), DWR's QUAL on our flows (`qual_on_ours.py`, #120), flooded islands' openings and Franks Tract as a 2D block with wind and weed (`openings_115.py`, #115, #121), a finer grid (`resolution_41.py`, #41), and a flooded island's measured bed and mapped weed (`bathymetry.py`, `vegetation.py`). [README](validation/solver/README.md) | By hand, on the runner (needs a kept HYDRO run) | numpy, h5py, the model's package with `fdmr_py`; `bathymetry.py`: numpy and the network; `vegetation.py`: numpy and the model's package (tifffile, `fdmr_geo`) |
 
 `validation/rhine_dye/simulate.py` is a stand-alone numpy copy of the engine's parcel physics, not the engine itself: the Python bindings do not yet expose the engine's parcel steps (#99).

@@ -10,9 +10,10 @@ Since it was written:
 - **Several "After launch" items were built before launch:**
   - every river from its dam (spec 3.13, issue #4);
   - sediment transport in the Delta (spec 3.12, issue #16);
-  - the second region, the Rhine-Meuse delta (issue #23).
+  - the second region, the Rhine-Meuse delta (issue #23);
+  - water levels against flood stage (issue #48): the water's depth, sourced flood stages, red water and shore colours, and a map of the land lower than the water.
 
-  Of the rest, bioaccumulation (with #32) and river levels and floods (#48) are in the 2.0 milestone.
+  Of the rest, bioaccumulation (with #32) and flooded ground that the model carries as water (#125) are in the 2.0 milestone.
 
 ## 1. How the build runs
 

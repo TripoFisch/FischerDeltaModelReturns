@@ -4,11 +4,13 @@ Where water goes from Shasta Dam to the Golden Gate: now, over the last 14 days 
 
 **Live site: [tripofisch.com/sturgeon](https://tripofisch.com/sturgeon/)** (the project's page; the interactive viewer launches from it). The engine serves any geography: a second region, the Rhine-Meuse delta, runs at [tripofisch.com/sturgeon/rhine-meuse/](https://tripofisch.com/sturgeon/rhine-meuse/).
 
+![How the data flows, from public data services through the model runner to a visitor's screen](docs/data-flow.svg)
+
 ## Start here
 
 Read these in order:
 
-1. [How it works](docs/how-it-works.md): block diagrams of the data flow, one cycle, the validation and where it runs, each box naming its code.
+1. [How it works](docs/how-it-works.md): the data-flow diagram above in words, then diagrams of one cycle, the validation and where it runs, each box naming its code.
 2. [Specification](docs/specification.md), section 4: the architecture and the seams between modules. The rest of the specification says what the app does and why.
 3. [The maths](docs/maths.md), kind of water by kind, each with its sources and the tests that check it.
 4. [Published flow-field format](docs/format.md): what the model runner writes and the viewer reads.
@@ -72,6 +74,8 @@ python -I tools/check_seams.py
 python -I tools/references.py --check   # every ref:<key> names a reference, every reference is cited, the lists are current
 python tools/maths_doc.py --check       # docs/maths.md matches the register of maths
 python tools/params_doc.py --check      # docs/parameters.md matches the code and regions
+python -I tools/check_contract.py --check  # every block keeps the block contract; ui/public/blocks.json is current
+python tools/data_flow.py --check       # docs/data-flow.svg matches its drawing
 find runner -name '*.sh' -exec shellcheck -S warning {} +
 
 # Python

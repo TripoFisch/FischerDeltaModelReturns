@@ -671,13 +671,12 @@ def publish(
     for r in index["reaches"]:
         r["maths"] = registry.record(r["kind"], chosen.get(r["id"]))
     ids = {r["id"] for r in index["reaches"]}
-    joins = [{k: h[k] for k in ("from", "to", "node", "source") if k in h} for h in region.handoffs if h["from"] in ids and h["to"] in ids and "node" in h]
+    joins = [{k: h[k] for k in ("from", "to", "node") if k in h} for h in region.handoffs if h["from"] in ids and h["to"] in ids and "node" in h]
     # A river reach ending on another (a tributary joining a river): where along it.
     lines = {r["id"] for r in index["reaches"] if r.get("dims") == 1 and not r.get("network")}
     for h in region.handoffs:
         if h["from"] in lines and h["to"] in lines and "node" not in h:
-            joins.append({"from": h["from"], "to": h["to"], "at_m": join_at(cdir, h["from"], h["to"]),
-                          **({"source": h["source"]} if "source" in h else {})})
+            joins.append({"from": h["from"], "to": h["to"], "at_m": join_at(cdir, h["from"], h["to"])})
     # A network reach meeting a mesh reach (the Delta and the Bay): the join is
     # worked out from their two geometries (fdmr_runner.handoff).
     kinds = {r["id"]: r for r in index["reaches"]}

@@ -1,5 +1,5 @@
 """A tidefile in DSM2's format from our own solver (#120), so that DWR's QUAL
-(salinity, temperature, water sources) and GTM (sediment) run on our flows.
+(salinity, temperature) and GTM (sediment) run on our flows.
 
 What they read, from DSM2 v8.5.1's source (ref:dsm2, the build the runner
 uses; paths below are under its dsm2/src):

@@ -16,31 +16,37 @@ that the model runner has not published, and the screen computes nothing
 about the water: it moves particles on the flows it is given (specification
 4.3, `seams.toml`).
 
-```mermaid
-flowchart LR
-  subgraph sources["Public data services (references.md, kind data)"]
-    direction TB
-    g["Gauges and stations<br/>USGS, CDEC, NOAA CO-OPS, NDBC, CeNCOOS"]
-    f["Forecasts<br/>CNRFC rivers, NWS weather, NOAA SFBOFS bay"]
-    o["Operations<br/>USACE flood control, USBR CVO, DWR reports"]
-    s["Satellites and analyses<br/>ECOSTRESS, SMAP, OPERA, SNODAS,<br/>OpenET, NWS precipitation, HF radar"]
-    e["Ocean edge<br/>CPC ENSO indices, CoastWatch sea level"]
-  end
-  a["Adapters<br/>python/fdmr_adapters<br/>one per service, SI units"]
-  st[("Local store<br/>store/fdmr.sqlite<br/>every value, its time and source")]
-  subgraph runner["Model runner, CT 705 (runner/schedule/cycle.sh)"]
-    direction TB
-    k["Kinds of water<br/>river routing, 1-D tidal network (DSM2),<br/>canals, 2-D bay (FVCOM)"]
-    p["Publish<br/>fdmr_runner.publish"]
-  end
-  c[("Published cycle<br/>publish/&lt;region&gt;/current<br/>index.json, geometry, .fdf fields,<br/>overlays.json, skill.json")]
-  l[("Prediction ledger<br/>store/ledger/&lt;region&gt;.sqlite")]
-  w["Web edge, CT 703<br/>tripofisch.com/sturgeon/bay-delta/"]
-  u["Viewer in the browser<br/>ui/ (display) and fdmr-compute<br/>(WebAssembly: particles on the flows)"]
-  sources --> a --> st --> k --> p --> c --> w --> u
-  p --> l
-  st --> l
-```
+![Sturgeon: how the data flows, from public data services through the model runner to a visitor's screen](data-flow.svg)
+
+The picture is drawn by `tools/data_flow.py` (`--check` in CI keeps it
+current). Read left to right:
+
+1. **Public data services.** Gauges, forecasts, operations, satellites, the
+   ocean and land, and flood stages. Every one is in
+   [references.md](references.md).
+2. **Gather.** One adapter per service (`python/fdmr_adapters`) turns what it
+   reads into SI units and names its source. Every value lands in the local
+   store with its time and source.
+3. **Model runner.** Each kind of water runs as its own block, set up by its
+   region package and computed by the math library:
+   - the rivers from their dams;
+   - the Delta on DWR's DSM2;
+   - the export canals;
+   - the Bay from NOAA's SFBOFS;
+   - the flood stages.
+
+   Our own Saint-Venant solver runs beside DSM2's HYDRO, as a shadow. It is
+   compared every cycle and not published (#120); switching HYDRO off is
+   2.0 (#126). Publish joins every reach at its hand-offs and writes the
+   cycle.
+4. **Published.** One folder per cycle, with `current` pointing at the
+   newest. Every prediction is also kept in the prediction ledger and scored
+   when its measurement arrives. Nightly, the model is rerun as of five days
+   before and scored against persistence.
+5. **Seen.** The model runner's Caddy serves the viewer and the files, and
+   the web edge routes to it. In the browser, a web worker moves particles on
+   the published flows and the map only draws. The reading pages show every
+   check. A person reads them, and any change is made by hand.
 
 ## 2. One cycle
 
@@ -51,16 +57,17 @@ A cycle that is still running when the next is due makes the next wait.
 
 ```mermaid
 flowchart TD
-  t["systemd timers<br/>hourly / delta every 6 h / nightly 00:05 PST"] --> fe
+  t["systemd timers<br/>hourly / delta every 6 h / nightly 00:05 PST<br/>each region in turn: sf-bay-delta, test-colorado, rhine-meuse"] --> fe
   fe["fetch<br/>fdmr_runner.fetch: every adapter the region uses;<br/>a failed fetch is named in fetch-status, the rest carry on"] --> n1{nightly?}
   n1 -- yes --> ca["calibrate rivers<br/>fdmr_runner.calibrate: wave travel times<br/>measured between gauges (section 4)"]
-  n1 -- no --> d1{delta cycle?}
+  n1 -- no --> d1{delta cycle,<br/>with DSM2?}
   ca --> d1
   d1 -- yes --> h["DSM2 HYDRO: flows and levels<br/>fdmr_runner.delta on DWR's study, live inputs"]
   h --> q1["QUAL: salinity (EC)"] --> q3["QUAL: water temperature on live weather"] --> gt["GTM: suspended sediment<br/>fdmr_plugins.dsm2.sediment"]
-  gt --> cn["export canals<br/>fdmr_runner.canals"] --> by["Bay: NOAA SFBOFS, net flow made the Delta's,<br/>carried past 48 h by tides plus outflow, quality corrected<br/>fdmr_runner.bay"]
+  gt --> cn["export canals<br/>fdmr_runner.canals"] --> by["Bay: NOAA SFBOFS, net flow made the Delta's,<br/>carried past 48 h by tides plus outflow, quality corrected,<br/>three depth layers; HF radar check<br/>fdmr_runner.bay"]
+  by --> sh["shadow: our solver beside HYDRO, 21 days<br/>gates and operating rules, tidefile, QUAL on it,<br/>compared in shadow.json; never stops the cycle<br/>fdmr_runner.shadow"]
   d1 -- no --> pu
-  by --> pu["publish<br/>rivers routed with their heat budget; every reach joined;<br/>overlays; assumptions; the maths each reach ran;<br/>the sturgeon forecast (fdmr_runner.fishing)"]
+  sh --> pu["publish<br/>rivers routed with their heat budget; every reach joined;<br/>flood stages and the land below the water (fdmr_runner.flood);<br/>overlays; assumptions; the maths each reach ran;<br/>the sturgeon forecast (fdmr_runner.fishing), blooms"]
   pu --> le["ledger: this cycle's predictions kept"]
   le --> n2{nightly?}
   n2 -- yes --> ni["nightly regime<br/>fdmr_runner.nightly (section 3)"]
@@ -87,8 +94,9 @@ flowchart TD
   me["measurements as they arrive<br/>(local store)"] --> sc
   led --> sc["score: measured less predicted, by lead time;<br/>RMS against persistence's RMS on the same pairs;<br/>skill = 1 - RMS / RMS persistence"]
   sc --> lg["nightly log<br/>publish/&lt;region&gt;/nightly/&lt;date&gt;.json"]
-  sc --> pg["check pages<br/>check.html, nightly.html, assumptions.html"]
-  cyc["each cycle's own checks<br/>DSM2 against stations (flow, EC, temperature, SSC);<br/>Bay against stations and HF radar; X2"] --> pg
+  sc --> pg["check pages<br/>check.html, nightly.html, assumptions.html, experiments.html"]
+  cyc["each cycle's own checks<br/>DSM2 against stations (flow, EC, temperature, SSC);<br/>Bay against stations and HF radar; X2;<br/>our solver against HYDRO (shadow.json)"] --> pg
+  ex["experiments: past barriers and gate changes rerun<br/>fdmr_runner.experiment; known misfits documented"] --> pg
   lg --> pe(["a person reads them"])
   pg --> pe
   pe --> ch["a change, by hand: named, sourced,<br/>in the code and its history"]

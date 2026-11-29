@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1200" width="1800" height="1200" role="img" aria-label="Sturgeon: how data flows from public data services, through the model runner, to a visitor's screen">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B4BEC4"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FA742A"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#97C798"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#84BEC4"/></marker>
+</defs>
+<rect width="1800" height="1200" fill="#10171A"/>
+<text x="30" y="42" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" fill="#F2F6F8" font-weight="bold" text-anchor="start">Sturgeon: how the data flows</text>
+<text x="30" y="66" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#B4BEC4" font-weight="normal" text-anchor="start">From the agencies&#x27; services to a visitor&#x27;s screen. Each box names the code that does it. Nothing reaches the screen that the model runner has not published, and the screen computes nothing about the water.</text>
+<circle cx="43" cy="96" r="12" fill="#3B783D"/>
+<text x="43" y="100.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" fill="#F2F6F8" font-weight="bold" text-anchor="middle">1</text>
+<text x="63" y="101" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#97C798" font-weight="bold" text-anchor="start">Public data services</text>
+<text x="63" y="118" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">references.md, kind data</text>
+<rect x="30" y="140" width="270" height="78" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="42" y="162" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Gauges and stations</text>
+<text x="42" y="181" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">USGS, CDEC, NOAA CO-OPS,</text>
+<text x="42" y="197" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">NDBC, Rijkswaterstaat</text>
+<path d="M300,179 L348,179" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="228" width="270" height="78" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="42" y="250" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Forecasts</text>
+<text x="42" y="269" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">CNRFC rivers, NWS weather</text>
+<text x="42" y="285" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">and rain, NOAA SFBOFS (Bay)</text>
+<path d="M300,267 L348,267" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="316" width="270" height="78" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="42" y="338" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Operations</text>
+<text x="42" y="357" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">USACE flood control, USBR CVO,</text>
+<text x="42" y="373" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">DWR&#x27;s reports (via CDEC)</text>
+<path d="M300,355 L348,355" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="404" width="270" height="78" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="42" y="426" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Satellites</text>
+<text x="42" y="445" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">ECOSTRESS, SMAP, OPERA, SNODAS,</text>
+<text x="42" y="461" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">OpenET, SWOT, HF radar</text>
+<path d="M300,443 L348,443" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="492" width="270" height="78" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="42" y="514" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Ocean and land</text>
+<text x="42" y="533" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">CPC ENSO, CoastWatch sea level,</text>
+<text x="42" y="549" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">USGS 3DEP, NHDPlus, OSM, PDOK</text>
+<path d="M300,531 L348,531" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="580" width="270" height="78" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="42" y="602" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Flood stages</text>
+<text x="42" y="621" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">NWS NWPS, NOAA flood levels and</text>
+<text x="42" y="637" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">high-tide flooding thresholds</text>
+<path d="M300,619 L348,619" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="690" width="270" height="200" rx="8" fill="#354047" stroke="#97C798" stroke-width="1.5"/>
+<rect x="256.6" y="698" width="35.4" height="17" rx="8.5" fill="#10171A" stroke="#97C798"/>
+<text x="274.3" y="710.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" fill="#97C798" font-weight="normal" text-anchor="middle">data</text>
+<text x="42" y="712" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Region packages</text>
+<text x="42" y="731" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">regions/&lt;id&gt;/</text>
+<text x="42" y="747" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">TOML and JSON, data only:</text>
+<text x="42" y="763" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">reaches, stations, rules, gates,</text>
+<text x="42" y="779" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">flood stages, every number with</text>
+<text x="42" y="795" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">its source (ref:&lt;key&gt;)</text>
+<text x="42" y="811" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">sf-bay-delta, rhine-meuse,</text>
+<text x="42" y="827" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">test-colorado (tests only)</text>
+<circle cx="363" cy="96" r="12" fill="#3B783D"/>
+<text x="363" y="100.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" fill="#F2F6F8" font-weight="bold" text-anchor="middle">2</text>
+<text x="383" y="101" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#97C798" font-weight="bold" text-anchor="start">Gather</text>
+<text x="383" y="118" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">fetch, every cycle</text>
+<rect x="350" y="140" width="250" height="518" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="362" y="162" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Adapters</text>
+<text x="362" y="181" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">python/fdmr_adapters</text>
+<text x="362" y="197" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">One per service. Each turns</text>
+<text x="362" y="213" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">what it reads into SI units</text>
+<text x="362" y="229" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">and names its source.</text>
+<text x="362" y="245" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start"></text>
+<text x="362" y="261" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">usgs  cdec  cdec_reports</text>
+<text x="362" y="277" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">noaa_tides  ndbc  rws</text>
+<text x="362" y="293" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">cnrfc  noaa_weather</text>
+<text x="362" y="309" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">nws_precip  noaa_ofs</text>
+<text x="362" y="325" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">usace_spk  usbr_cvo</text>
+<text x="362" y="341" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">ecostress  smap  opera</text>
+<text x="362" y="357" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">snodas  openet  swot</text>
+<text x="362" y="373" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">hfradar  cpc  erddap</text>
+<text x="362" y="389" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">usgs3dep  nhdplus  osm</text>
+<text x="362" y="405" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">pdok  nwps  ncat</text>
+<text x="362" y="421" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start"></text>
+<text x="362" y="437" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">run by fdmr_runner.fetch: a</text>
+<text x="362" y="453" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">failed fetch is named, the</text>
+<text x="362" y="469" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">rest carry on</text>
+<path d="M475,658 L475,698" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M350,709 a125.0,9 0 0,0 250,0 a125.0,9 0 0,0 -250,0 v132 a125.0,9 0 0,0 250,0 v-132" fill="#354047" stroke="#84BEC4" stroke-width="1.5"/>
+<text x="362" y="738" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Local store</text>
+<text x="362" y="757" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">python/fdmr_store</text>
+<text x="362" y="773" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">store/fdmr.sqlite</text>
+<text x="362" y="789" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">every value, its time</text>
+<text x="362" y="805" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">and its source</text>
+<circle cx="663" cy="96" r="12" fill="#3B783D"/>
+<text x="663" y="100.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" fill="#F2F6F8" font-weight="bold" text-anchor="middle">3</text>
+<text x="683" y="101" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#97C798" font-weight="bold" text-anchor="start">Model runner</text>
+<text x="683" y="118" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">CT 705, runner/schedule/cycle.sh: hourly, every 6 hours, nightly</text>
+<rect x="650" y="132" width="500" height="900" rx="12" fill="none" stroke="#569E56" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M600,775 L648,775" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="625" y="766" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" fill="#B4BEC4" font-weight="normal" text-anchor="middle" font-style="italic">inputs</text>
+<path d="M300,790 L325,790 L325,880 L648,880" fill="none" stroke="#97C798" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="475" y="872" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#97C798" font-weight="normal" text-anchor="middle" font-style="italic">how each reach is set up</text>
+<rect x="675" y="150" width="262" height="104" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<rect x="880.4" y="158" width="48.599999999999994" height="17" rx="8.5" fill="#10171A" stroke="#525D64"/>
+<text x="904.7" y="170.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" fill="#B4BEC4" font-weight="normal" text-anchor="middle">hourly</text>
+<text x="687" y="172" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Rivers</text>
+<text x="687" y="191" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">fdmr_plugins.river_routing</text>
+<text x="687" y="207" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">each river from its dam: travel</text>
+<text x="687" y="223" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">times, heat budget; recalibrated</text>
+<text x="687" y="239" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">nightly (fdmr_runner.calibrate)</text>
+<rect x="675" y="266" width="262" height="120" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<rect x="867.2" y="274" width="61.8" height="17" rx="8.5" fill="#10171A" stroke="#525D64"/>
+<text x="898.1" y="286.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" fill="#B4BEC4" font-weight="normal" text-anchor="middle">6-hourly</text>
+<text x="687" y="288" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Delta: DSM2</text>
+<text x="687" y="307" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">fdmr_runner.delta, plugins.dsm2</text>
+<text x="687" y="323" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">DWR&#x27;s HYDRO: flows and levels</text>
+<text x="687" y="339" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">QUAL: salinity, temperature</text>
+<text x="687" y="355" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">GTM: suspended sediment</text>
+<text x="687" y="371" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">DWR&#x27;s study, live inputs</text>
+<rect x="675" y="400" width="262" height="136" rx="8" fill="#354047" stroke="#FA742A" stroke-width="1.5"/>
+<rect x="880.4" y="408" width="48.599999999999994" height="17" rx="8.5" fill="#10171A" stroke="#FA742A"/>
+<text x="904.7" y="420.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" fill="#FA742A" font-weight="normal" text-anchor="middle">shadow</text>
+<text x="687" y="422" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#FA742A" font-weight="bold" text-anchor="start">Our solver, beside HYDRO</text>
+<text x="687" y="441" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">fdmr_runner.shadow</text>
+<text x="687" y="457" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">Saint-Venant in fdmr-math, the</text>
+<text x="687" y="473" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">gates and 87 operating rules;</text>
+<text x="687" y="489" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">its tidefile run through QUAL;</text>
+<text x="687" y="505" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">compared, not published (#120)</text>
+<text x="687" y="521" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">2.0: switch HYDRO off (#126)</text>
+<path d="M735,386 L735,400" fill="none" stroke="#FA742A" stroke-width="1.6" marker-end="url(#o)"/>
+<text x="745" y="396" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" fill="#FA742A" font-weight="normal" text-anchor="start" font-style="italic">same inputs; HYDRO&#x27;s results to compare</text>
+<rect x="675" y="550" width="262" height="74" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<rect x="867.2" y="558" width="61.8" height="17" rx="8.5" fill="#10171A" stroke="#525D64"/>
+<text x="898.1" y="570.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" fill="#B4BEC4" font-weight="normal" text-anchor="middle">6-hourly</text>
+<text x="687" y="572" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Export canals</text>
+<text x="687" y="591" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">fdmr_runner.canals</text>
+<text x="687" y="607" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">the pumps&#x27; canals, from the Delta</text>
+<rect x="675" y="638" width="262" height="120" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<rect x="867.2" y="646" width="61.8" height="17" rx="8.5" fill="#10171A" stroke="#525D64"/>
+<text x="898.1" y="658.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" fill="#B4BEC4" font-weight="normal" text-anchor="middle">6-hourly</text>
+<text x="687" y="660" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Bay: NOAA SFBOFS</text>
+<text x="687" y="679" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">fdmr_runner.bay, plugins.fvcom</text>
+<text x="687" y="695" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">net flow made the Delta&#x27;s, carried</text>
+<text x="687" y="711" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">past 48 h, quality corrected;</text>
+<text x="687" y="727" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">three depth layers (#122)</text>
+<text x="687" y="743" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">checked against HF radar</text>
+<rect x="675" y="772" width="262" height="100" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="687" y="794" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Flood stages</text>
+<text x="687" y="813" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">fdmr_runner.flood</text>
+<text x="687" y="829" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">each stretch against its gauge&#x27;s</text>
+<text x="687" y="845" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">stages; the land lower than the</text>
+<text x="687" y="861" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">water (USGS 3DEP) (#48)</text>
+<rect x="965" y="150" width="162" height="722" rx="8" fill="#244D26" stroke="#569E56" stroke-width="1.5"/>
+<text x="977" y="172" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Publish</text>
+<text x="977" y="191" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">fdmr_runner.publish</text>
+<text x="977" y="207" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">joins every reach</text>
+<text x="977" y="223" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">at its hand-offs</text>
+<text x="977" y="239" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start"></text>
+<text x="977" y="255" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">writes, for each</text>
+<text x="977" y="271" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">reach, what it</text>
+<text x="977" y="287" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">assumed and the</text>
+<text x="977" y="303" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">maths it ran</text>
+<text x="977" y="319" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start"></text>
+<text x="977" y="335" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">the sturgeon</text>
+<text x="977" y="351" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">forecast and</text>
+<text x="977" y="367" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">blooms</text>
+<text x="977" y="383" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start"></text>
+<text x="977" y="399" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">files through</text>
+<text x="977" y="415" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">crates/fdmr-format</text>
+<text x="977" y="431" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">(.fdf, version 1.2)</text>
+<path d="M937,202 L963,202" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M937,326 L963,326" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M937,468 L963,468" fill="none" stroke="#FA742A" stroke-width="1.6" marker-end="url(#o)"/>
+<path d="M937,587 L963,587" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M937,698 L963,698" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M937,822 L963,822" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="675" y="890" width="452" height="124" rx="8" fill="#354047" stroke="#97C798" stroke-width="1.5"/>
+<text x="687" y="912" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#97C798" font-weight="bold" text-anchor="start">Math library: fdmr-math (Rust)</text>
+<text x="687" y="931" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">crates/fdmr-math, called from Python through crates/fdmr-py</text>
+<text x="687" y="947" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">Pure calculation, nothing about any place: wave routing,</text>
+<text x="687" y="963" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">Saint-Venant, shallow 2-D, dispersion, salinity, decay.</text>
+<text x="687" y="979" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">The same code runs in the viewer, as WebAssembly.</text>
+<circle cx="1198" cy="96" r="12" fill="#3B783D"/>
+<text x="1198" y="100.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" fill="#F2F6F8" font-weight="bold" text-anchor="middle">4</text>
+<text x="1218" y="101" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#97C798" font-weight="bold" text-anchor="start">Published</text>
+<text x="1218" y="118" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">/srv/fdmr-data/publish</text>
+<path d="M1185,149 a132.5,9 0 0,0 265,0 a132.5,9 0 0,0 -265,0 v414 a132.5,9 0 0,0 265,0 v-414" fill="#354047" stroke="#84BEC4" stroke-width="1.5"/>
+<text x="1197" y="178" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Published cycle</text>
+<text x="1197" y="197" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">publish/&lt;region&gt;/&lt;cycle&gt;</text>
+<text x="1197" y="213" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">current points at the newest</text>
+<text x="1197" y="229" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start"></text>
+<text x="1197" y="245" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">index.json</text>
+<text x="1197" y="261" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">  reaches, assumptions, maths</text>
+<text x="1197" y="277" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">geometry/</text>
+<text x="1197" y="293" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">&lt;reach&gt;/&lt;day&gt;.fdf</text>
+<text x="1197" y="309" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">  flows, levels, quality</text>
+<text x="1197" y="325" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">bay/&lt;day&gt;.layers.fdf</text>
+<text x="1197" y="341" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">  surface, middle, bed</text>
+<text x="1197" y="357" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">overlays.json</text>
+<text x="1197" y="373" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">  stations, satellites, dams</text>
+<text x="1197" y="389" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">flood.json, flood_land.json</text>
+<text x="1197" y="405" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">shadow.json</text>
+<text x="1197" y="421" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">skill.json</text>
+<text x="1197" y="437" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">fishing.json, blooms.json</text>
+<path d="M1127,300 L1183,300" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1185,637 a132.5,9 0 0,0 265,0 a132.5,9 0 0,0 -265,0 v112 a132.5,9 0 0,0 265,0 v-112" fill="#354047" stroke="#84BEC4" stroke-width="1.5"/>
+<text x="1197" y="666" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Prediction ledger</text>
+<text x="1197" y="685" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">store/ledger/&lt;region&gt;.sqlite</text>
+<text x="1197" y="701" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">every prediction kept, scored</text>
+<text x="1197" y="717" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">against measurements as they come</text>
+<path d="M1127,700 L1183,700" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1156" y="690" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" fill="#B4BEC4" font-weight="normal" text-anchor="middle" font-style="italic">predictions</text>
+<path d="M1127,862 L1183,862" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1185" y="808" width="265" height="110" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<rect x="1386.8" y="816" width="55.199999999999996" height="17" rx="8.5" fill="#10171A" stroke="#525D64"/>
+<text x="1414.4" y="828.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" fill="#B4BEC4" font-weight="normal" text-anchor="middle">nightly</text>
+<text x="1197" y="830" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Nightly hindcast</text>
+<text x="1197" y="849" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">fdmr_runner.nightly</text>
+<text x="1197" y="865" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">rerun as of 5 days ago with what</text>
+<text x="1197" y="881" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">was known then; scored against</text>
+<text x="1197" y="897" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">persistence; nightly/&lt;date&gt;.json</text>
+<path d="M1318,808 L1318,762" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1420,628 L1420,576" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1412" y="606" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#B4BEC4" font-weight="normal" text-anchor="end" font-style="italic">scores</text>
+<circle cx="1513" cy="96" r="12" fill="#3B783D"/>
+<text x="1513" y="100.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" fill="#F2F6F8" font-weight="bold" text-anchor="middle">5</text>
+<text x="1533" y="101" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#97C798" font-weight="bold" text-anchor="start">Seen</text>
+<text x="1533" y="118" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">tripofisch.com/sturgeon/</text>
+<rect x="1500" y="140" width="275" height="80" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="1512" y="162" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Caddy on CT 705, port 8091</text>
+<text x="1512" y="181" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">runner/web, deploy_app.sh</text>
+<text x="1512" y="197" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">serves the viewer and the files</text>
+<path d="M1450,180 L1498,180" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1500" y="246" width="275" height="70" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="1512" y="268" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Web edge, CT 703</text>
+<text x="1512" y="287" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">routes /sturgeon/&lt;region&gt;/ only</text>
+<path d="M1637,220 L1637,244" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1500" y="342" width="275" height="660" rx="12" fill="none" stroke="#525D64" stroke-width="1.5"/>
+<text x="1514" y="366" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#B4BEC4" font-weight="bold" text-anchor="start">A visitor&#x27;s browser</text>
+<path d="M1637,316 L1637,340" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1514" y="382" width="247" height="132" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="1526" y="404" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Compute: a web worker</text>
+<text x="1526" y="423" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">ui/src/compute</text>
+<text x="1526" y="439" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">crates/fdmr-wasm (fdmr-compute)</text>
+<text x="1526" y="455" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">moves particles and pollutants</text>
+<text x="1526" y="471" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">on the published flows; reads</text>
+<text x="1526" y="487" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">the .fdf files</text>
+<path d="M1637,514 L1637,538" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1647" y="530" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#B4BEC4" font-weight="normal" text-anchor="start" font-style="italic">positions and colours only</text>
+<rect x="1514" y="540" width="247" height="132" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="1526" y="562" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">The map: display only</text>
+<text x="1526" y="581" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">ui/src/ui (Svelte, MapLibre)</text>
+<text x="1526" y="597" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">particles, colour by speed, salt,</text>
+<text x="1526" y="613" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">temperature, mud, level, depth;</text>
+<text x="1526" y="629" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">flood stages; the Bay at a depth</text>
+<text x="1526" y="645" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#B4BEC4" font-weight="normal" text-anchor="start">the 14 days before and after now</text>
+<rect x="1514" y="690" width="247" height="172" rx="8" fill="#354047" stroke="#525D64" stroke-width="1.5"/>
+<text x="1526" y="712" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#F2F6F8" font-weight="bold" text-anchor="start">Reading pages</text>
+<text x="1526" y="731" font-family="Consolas, 'SFMono-Regular', ui-monospace, monospace" font-size="11" fill="#84BEC4" font-weight="normal" text-anchor="start">ui/public/*.html</text>
+<text x="1526" y="747" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">check: each cycle&#x27;s checks and</text>
+<text x="1526" y="763" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">  the shadow beside HYDRO</text>
+<text x="1526" y="779" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">assumptions, experiments,</text>
+<text x="1526" y="795" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">nightly, blocks, references,</text>
+<text x="1526" y="811" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">the sturgeon forecast, blooms</text>
+<rect x="1514" y="880" width="247" height="106" rx="8" fill="#354047" stroke="#FA742A" stroke-width="1.5"/>
+<text x="1526" y="902" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#FA742A" font-weight="bold" text-anchor="start">A person reads them</text>
+<text x="1526" y="921" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">Nothing tunes itself. A change is</text>
+<text x="1526" y="937" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">made by hand: named, sourced, in</text>
+<text x="1526" y="953" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#F2F6F8" font-weight="normal" text-anchor="start">the code and its history.</text>
+<path d="M1637,862 L1637,878" fill="none" stroke="#B4BEC4" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1637,986 L1637,1100 L165,1100 L165,892" fill="none" stroke="#FA742A" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="900" y="1093" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#FA742A" font-weight="normal" text-anchor="middle" font-style="italic">a change, by hand, to the code or a region package</text>
+<line x1="30" y1="1128" x2="1770" y2="1128" stroke="#354047"/>
+<line x1="30" y1="1150" x2="64" y2="1150" stroke="#B4BEC4" stroke-width="2"/>
+<text x="72" y="1154" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#B4BEC4" font-weight="normal" text-anchor="start">data</text>
+<line x1="118" y1="1150" x2="152" y2="1150" stroke="#97C798" stroke-width="2"/>
+<text x="160" y="1154" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#B4BEC4" font-weight="normal" text-anchor="start">set-up (data only)</text>
+<line x1="304" y1="1150" x2="338" y2="1150" stroke="#FA742A" stroke-width="2"/>
+<text x="346" y="1154" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#B4BEC4" font-weight="normal" text-anchor="start">our own solver, in shadow</text>
+<line x1="539" y1="1150" x2="573" y2="1150" stroke="#FA742A" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="581" y="1154" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#B4BEC4" font-weight="normal" text-anchor="start">a change by hand</text>
+<path d="M711,1142 a12,4 0 0,0 24,0 a12,4 0 0,0 -24,0 v14 a12,4 0 0,0 24,0 v-14" fill="none" stroke="#84BEC4" stroke-width="1.5"/>
+<text x="743" y="1154" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#B4BEC4" font-weight="normal" text-anchor="start">kept on disk</text>
+<text x="1770" y="1154" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#525D64" font-weight="normal" text-anchor="end">One host, webserver: CT 705 runs the model and serves it; CT 703 only routes. Generated by tools/data_flow.py.</text>
+</svg>

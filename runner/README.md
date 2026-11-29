@@ -40,7 +40,8 @@ page is the order to do it in. Commands run as the `fdmr` user unless marked
    oneAPI 2023.2 and takes about an hour.
 
 5. **root**: the schedule (systemd timers for the hourly, Delta and nightly
-   cycles) and the viewer's web server (Caddy on port 8091):
+   cycles, and the development server on port 8090) and the viewer's web
+   server (Caddy on port 8091):
 
    ```sh
    sh ~fdmr/fdmr/runner/schedule/install.sh
@@ -54,14 +55,47 @@ page is the order to do it in. Commands run as the `fdmr` user unless marked
    Its Sturgeon lines are copied in `runner/web/edge-route.caddy`, for
    reference only: the edge's own file is the one in force.
 
+## What runs
+
+Three systemd timers run `runner/schedule/cycle.sh` as the `fdmr` user, for
+each region in turn. A region's failure does not stop the next.
+
+- **hourly**, at 20 past each hour except 00, 06, 12 and 18 UTC: fetch the
+  gauges and forecasts, then publish.
+- **delta**, at 20 past 00, 06, 12 and 18 UTC: the same, and for a region
+  with DSM2 (`regions/<id>/dsm2.toml`) its DSM2 run (HYDRO, then QUAL's
+  salinity and temperature and GTM's sediment side by side), the export
+  canals and NOAA's Bay forecast (`bay.toml`). Then the shadow: our own
+  solver beside HYDRO, with QUAL on its flows (`fdmr_runner.shadow`, #120).
+  HYDRO stays the published model. The shadow is stopped after 15 minutes
+  (`timeout 900`) and never fails the cycle; a failure is recorded in the
+  cycle's steps.
+- **nightly**, at 08:05 UTC (00:05 Pacific Standard Time): the same as
+  hourly, with the channel measurements and recalibration, then the nightly
+  regime (`fdmr_runner.nightly`): a hindcast of the Delta and the rivers,
+  the prediction ledger's scores, and the night's log. The Delta hindcast
+  keeps GTM's sediment run, which the ledger scores (#40).
+
+A cycle waits for the one before it on the cycle lock,
+`/srv/fdmr-data/.cycle.lock`, for at most 25 minutes. Each step's time and
+peak memory go into `store/cycle-steps-<region>.json`, and each mode's last
+run into `publish/cycle-runs.json`, for check.html.
+
+**Memory and disk.** The container's `/tmp` is in its memory (within its 8 GB),
+so nothing large goes there. DSM2's temporary files are on disk, and trial
+and experiment runs go in `/srv/fdmr-data/scratch`. Experiments take a lock of
+their own, `/srv/fdmr-data/.experiment.lock`, and run at low CPU priority, so
+a cycle never waits for one (#39).
+
 ## Every update
 
 Change the code only between cycles, holding the cycle lock, so a running
 cycle never imports a mix of old and new: `flock /srv/fdmr-data/.cycle.lock
-git pull` in `~/fdmr`. Then `sh ~/fdmr/runner/update.sh`, which takes the same
-lock to replace the Python binding. It rebuilds the Python binding, then the engine's WebAssembly, the viewer, and
-puts the viewer live (`runner/web/deploy_app.sh`). The cycles pick up the new
-Python code on their next run. After a change to the schedule or the web
+git pull` in `~/fdmr`. Then `sh ~/fdmr/runner/update.sh`. It replaces the
+Python binding under the same lock, then rebuilds the engine's WebAssembly and
+the viewer, and puts the viewer live (`runner/web/deploy_app.sh`). It stops at
+the first step that fails, before anything is put live. The cycles pick up the
+new Python code on their next run. After a change to the schedule or the web
 server, run their install script again as root.
 
 Credentials (never in this repository): NASA Earthdata's token in

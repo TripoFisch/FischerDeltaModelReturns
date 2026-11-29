@@ -1,7 +1,8 @@
 """The model runner's one lock (#86): whatever runs DSM2 or publishes takes
 it, so two never run at once on a machine whose memory one Delta cycle nearly
-fills (#36). The cycles take it in runner/schedule/cycle.sh (flock -w); the
-experiments and trials take it here, by default. A run started by a cycle
+fills (#36). The cycles take it in runner/schedule/cycle.sh (flock -w), and
+trials take it here, by default. Experiments take their own lock instead
+(EXPERIMENT_LOCK, below), at low priority beside a cycle. A run started by a cycle
 (the nightly regime) already holds it, through the cycle, and must not take
 it again: flock on a second open of the file would wait on itself.
 

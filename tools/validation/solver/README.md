@@ -39,7 +39,7 @@ Net flow over the 14 days at the gauged channels, ours against HYDRO's, m³/s:
 | Sacramento R below Georgiana Sl (423) | 110.6 | 110.6 |
 
 **What remains before it can replace HYDRO:**
-- **Gates and DWR's operating rules as our own.** Today they are replayed.
+- **Gates and DWR's operating rules as our own.** Here they are replayed. They are operated since 29 November 2026 (below).
 - **Speed.** About 2.5 times HYDRO's time.
 - **The worst channels.** Explain the Suisun Marsh channels' 8 cm and the 16% at channels 271 and 272.
 
@@ -316,7 +316,7 @@ At every gated channel the flow's RMS difference is 0.4–6.4% of its tidal spre
 ## 29 November 2026: #120, our solver beside HYDRO in every live Delta cycle (`fdmr_runner.shadow`)
 
 **What was built.** HYDRO stays the published model (switching it off is #126). After each live Delta cycle's DSM2 run is published, `runner/schedule/cycle.sh` runs the shadow as a step of its own:
-- **Our solver** runs the run's last `[shadow] days` (dsm2.toml: 14, the forecast), from HYDRO's state at the window's start, with DWR's 26 gates operated by DWR's 87 rules (`operate.py`, run up to the window on HYDRO's water).
+- **Our solver** runs the run's last `[shadow] days` (dsm2.toml: 14 when built, the forecast; 21 since, below), from HYDRO's state at the window's start, with DWR's 26 gates operated by DWR's 87 rules (`operate.py`, run up to the window on HYDRO's water).
 - **A tidefile** with HYDRO's records before the window and ours in it (`tidefile.write(..., keep_before=True)`), and DWR's salinity QUAL on it, in the run's folder (`shadow/qual`).
 - **The comparison** at every check the cycle makes (8 flow, 11 net-flow and 5 EC checks) and at every channel end, written to `shadow.json` beside the published reach (docs/format.md) and laid out on check.html (section 7). Both models are read the same way: flows from each tidefile, EC from each QUAL run's station output.
 - **It never breaks the cycle.** A failure is caught and written to shadow.json, and the step is recorded as failed in `cycle_steps`, so in the cycle's problems; the cycle's own status is untouched, and a 15-minute `timeout` stops a hang. The published run waits on nothing: the shadow starts after the Delta's, canals' and Bay's steps. The nightly hindcast is not shadowed.
@@ -378,6 +378,7 @@ At every gated channel the flow's RMS difference is 0.4–6.4% of its tidal spre
 - **EC's mean is HYDRO's within 0.35% at all five stations** (−36 to −1 µS/cm).
 - **QUAL's own water-budget check of the tidefile** gives 7.4% at channel 458 (on HYDRO's own tidefile, 0.003% at the worst channel). That is the switch at the window's start, where our points take levels drawn between HYDRO's channel ends, and channel 458's sections hold water HYDRO's do not (above).
 - **The window is the forecast alone** (the run looks 14 days ahead), so its inputs are forecast or held. A longer `days` would take in measured days too; time and memory grow with it, and at 73 s and 0.84 GB there is room.
+- **Since then, 21 days** (dsm2.toml `[shadow] days`): the week of measured inputs before the forecast, and the forecast. In the 29 Nov 12:20 UTC Delta cycle the shadow step took 98 s, at most 1.14 GB (`cycle_steps`).
 
 ```sh
 python -m fdmr_runner.shadow regions/sf-bay-delta RUNS_DIR PUBLISHED_DIR/latest   # as cycle.sh runs it

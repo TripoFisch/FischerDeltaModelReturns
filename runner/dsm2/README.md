@@ -21,7 +21,7 @@ DSM2 itself is changed only in GTM, by two patches, each saying what and why:
 - `gtm-sediment.patch` changes GTM's sediment code (issue #16).
 - `gtm-speed.patch` makes GTM's cross-section lookup stop at its first match (issue #38). It changes no result: every output was checked identical, and the sediment run is 14% faster.
 
- HYDRO, QUAL and GTM are built, the three programs the app uses, and `dsstool`, a small DSS reader and writer of our own.
+HYDRO, QUAL and GTM are built, the three programs the model uses, and `dsstool`, a small DSS reader and writer of our own.
 
 **Licence.** DSM2 is GPL version 3 or later. The two patches modify its source, so they are GPL too (`COPYING` here), as is the rest of the repository since 28 November 2026 (`LICENSE`). The patched programs run as separate processes and are not linked into any FDMR code, and they are not redistributed.
 
@@ -49,7 +49,7 @@ In the model runner, as the `fdmr` user:
 ./build_dsm2.sh heclib dsm2     # chosen stages only
 ```
 
-Stages: `sources`, `heclib`, `klu`, `loki`, `hdf5`, `boost`, `dsm2`, `dsstool`. Each stage skips itself when its output exists; delete that output to rebuild it. Everything goes under `/srv/fdmr-data/dsm2`, or `$FDMR_DSM2_ROOT` if set.
+Stages: `sources`, `heclib`, `klu`, `loki`, `hdf5`, `boost`, `dsm2`, `dsstool`. Each stage skips itself when its output exists; delete that output to rebuild it. Every archive is checked against its pinned SHA-256, and DSM2's clone (tag v8.5.1) against its pinned commit, before anything is extracted or built (#100). Everything goes under `/srv/fdmr-data/dsm2`, or `$FDMR_DSM2_ROOT` if set.
 
 ## Requirements
 
