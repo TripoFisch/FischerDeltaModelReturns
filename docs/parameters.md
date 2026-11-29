@@ -94,7 +94,7 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`quality`** | | Salinity and temperature: NOAA's, corrected each day by the stations' measured misfit (fdmr_runner.bay.correct_quality). NOAA's Bay reads far too salty from Carquinez Strait into Suisun Bay (31 psu at Martinez against 14 measured, issue #6). Each day, at each station, the measured daily mean less NOAA's at the station's node is spread over the mesh along the water, weighted by inverse distance squared; past the last measured day each station's mean misfit over its last three days is held. The summary in the index gives each station's mean misfit, and the miss left there when the correction is made from the other stations alone.  Measured values are depth means where a station has two sensors (the mean of the upper and lower), like the model's depth-averaged fields. Conductance is turned to salinity by PSS-78. Stations and sensors: USGS's San Francisco Bay continuous network and CDEC, checked 25 Nov 2026; coordinates from USGS monitoring-locations and CDEC station pages. |
 | [166](../regions/sf-bay-delta/bay.toml#L166) | `quality`<br>`near_m` | `2000.0` | a station further than this from every node is not used |
 | | **`currents_check`** | | The mesh's currents checked against measured surface currents (issue #8): the US IOOS high-frequency radar network's 500 m West Coast product, hourly, through NOAA CoastWatch's ERDDAP (checked 26 Nov 2026: current to within hours; licence "may be used and redistributed for free but is not intended for legal use"; [hfradar](references.md#hfradar); Terrill et al. 2006, Proc. MTS/IEEE Oceans, [terrill2006](references.md#terrill2006)). It covers the Central Bay and the Golden Gate, 37.79-37.90 N; San Pablo Bay has none. Box: south, north, west, east (degrees). |
-| [415](../regions/sf-bay-delta/bay.toml#L415) | `currents_check`<br>`near_m` | `400.0` |  |
+| [448](../regions/sf-bay-delta/bay.toml#L448) | `currents_check`<br>`near_m` | `400.0` |  |
 
 ### blooms.toml
 
@@ -931,13 +931,17 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/soil.py:55](../python/fdmr_runner/soil.py#L55) | `SAMPLE_GRID` | `(3, 2)` | OpenET samples across an area: columns, rows |
 | [python/fdmr_runner/soil.py:56](../python/fdmr_runner/soil.py#L56) | `SAMPLE_SIZE` | `(0.10, 0.08)` | degrees of longitude, latitude: about 8.8 by 8.9 km, 19,000 acres (OpenET allows 50,000 a query) |
 | [python/fdmr_runner/trial.py:38](../python/fdmr_runner/trial.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/water_audit.py:43](../python/fdmr_runner/water_audit.py#L43) | `SAMPLES` | `60` | points inside each area: its coverage to within a few per cent |
-| [python/fdmr_runner/water_audit.py:44](../python/fdmr_runner/water_audit.py#L44) | `MIN_HALF_WIDTH_M` | `30.0` | a channel or river with no published width counts as 60 m wide |
-| [python/fdmr_runner/water_audit.py:45](../python/fdmr_runner/water_audit.py#L45) | `LINE_SLACK_M` | `30.0` | mapped banks and modelled lines differ by about this much |
-| [python/fdmr_runner/water_audit.py:46](../python/fdmr_runner/water_audit.py#L46) | `POOL_SLACK_M` | `60.0` | a pool's water points are 60 m apart (pool_water.POINT_SPACING_M) |
-| [python/fdmr_runner/water_audit.py:47](../python/fdmr_runner/water_audit.py#L47) | `LISTED_M2` | `50_000.0` | areas of 5 ha or more are listed one by one; smaller ones are counted |
-| [python/fdmr_runner/water_audit.py:48](../python/fdmr_runner/water_audit.py#L48) | `UNCOVERED` | `0.5` | an area with less than half its samples covered is listed as uncovered |
-| [python/fdmr_runner/water_audit.py:50](../python/fdmr_runner/water_audit.py#L50) | `PAD_DEG` | `0.02` | the extent beyond the published reaches |
+| [python/fdmr_runner/water_audit.py:51](../python/fdmr_runner/water_audit.py#L51) | `SAMPLES` | `60` | points inside each area: its coverage to within a few per cent |
+| [python/fdmr_runner/water_audit.py:52](../python/fdmr_runner/water_audit.py#L52) | `MIN_HALF_WIDTH_M` | `30.0` | a channel or river with no published width counts as 60 m wide |
+| [python/fdmr_runner/water_audit.py:53](../python/fdmr_runner/water_audit.py#L53) | `LINE_SLACK_M` | `30.0` | mapped banks and modelled lines differ by about this much |
+| [python/fdmr_runner/water_audit.py:54](../python/fdmr_runner/water_audit.py#L54) | `POOL_SLACK_M` | `60.0` | a pool's water points are 60 m apart (pool_water.POINT_SPACING_M) |
+| [python/fdmr_runner/water_audit.py:55](../python/fdmr_runner/water_audit.py#L55) | `LISTED_M2` | `50_000.0` | areas of 5 ha or more are listed one by one; smaller ones are counted |
+| [python/fdmr_runner/water_audit.py:56](../python/fdmr_runner/water_audit.py#L56) | `UNCOVERED` | `0.5` | an area with less than half its samples covered is listed as uncovered |
+| [python/fdmr_runner/water_audit.py:58](../python/fdmr_runner/water_audit.py#L58) | `PAD_DEG` | `0.02` | the extent beyond the published reaches |
+| [python/fdmr_runner/water_audit.py:226](../python/fdmr_runner/water_audit.py#L226) | `COAST_GRID_M` | `100.0` | the sea is checked on a grid this fine: a piece of 5 ha is five points |
+| [python/fdmr_runner/water_audit.py:227](../python/fdmr_runner/water_audit.py#L227) | `COAST_BAND_M` | `3000.0` | within this of the coastline: the Bay's shores and the open coast's |
+| [python/fdmr_runner/water_audit.py:362](../python/fdmr_runner/water_audit.py#L362) | `DOT_M2` | `40_000.0` | one grey dot on the map for each 4 ha of water no reach carries (FDMR's choice: a scatter, not a fill) |
+| [python/fdmr_runner/water_audit.py:363](../python/fdmr_runner/water_audit.py#L363) | `DOTS_MIN` | `3` | at least this many for each area listed |
 | [python/fdmr_runner/water_extent.py:33](../python/fdmr_runner/water_extent.py#L33) | `MIN_SEEN` | `0.2` | a pass counts only if it saw at least this share of the area (FDMR's choice) |
 | [python/fdmr_runner/water_extent.py:34](../python/fdmr_runner/water_extent.py#L34) | `MAX_PATCHES` | `10` | the largest this many patches of new water are listed per pass (FDMR's choice) |
 | [python/fdmr_runner/water_extent.py:35](../python/fdmr_runner/water_extent.py#L35) | `PASS_S` | `3600` | tiles within this of each other, s, are one radar pass (FDMR's choice: a pass takes minutes) |
@@ -972,11 +976,11 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/extend.py:68](../python/fdmr_plugins/fvcom/extend.py#L68) | `EPOCH` | `946_684_800` | 2000-01-01T00:00Z: phases are reckoned from here |
 | [python/fdmr_plugins/fvcom/extend.py:69](../python/fdmr_plugins/fvcom/extend.py#L69) | `Q_SCALE` | `1000.0` | outflow in thousands of m3/s, so the columns are of a size |
 | [python/fdmr_plugins/fvcom/extend.py:70](../python/fdmr_plugins/fvcom/extend.py#L70) | `S_SCALE` | `100.0` | pseudo-stress in hundreds of m2/s2 (a 10 m/s wind), likewise |
-| [python/fdmr_plugins/fvcom/mesh.py:209](../python/fdmr_plugins/fvcom/mesh.py#L209) | `HOLE_NODES` | `5` | nodes kept round each island's shore (FDMR's choice: the fewest that close a ring of triangles round it) |
-| [python/fdmr_plugins/fvcom/mesh.py:210](../python/fdmr_plugins/fvcom/mesh.py#L210) | `REPAIR_ROUNDS` | `4` | times the mesh is made again with missed narrow water given NOAA's own nodes |
-| [python/fdmr_plugins/fvcom/mesh.py:403](../python/fdmr_plugins/fvcom/mesh.py#L403) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
-| [python/fdmr_plugins/fvcom/mesh.py:404](../python/fdmr_plugins/fvcom/mesh.py#L404) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
-| [python/fdmr_plugins/fvcom/mesh.py:405](../python/fdmr_plugins/fvcom/mesh.py#L405) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/fvcom/mesh.py:210](../python/fdmr_plugins/fvcom/mesh.py#L210) | `HOLE_NODES` | `5` | nodes kept round each island's shore (FDMR's choice: the fewest that close a ring of triangles round it) |
+| [python/fdmr_plugins/fvcom/mesh.py:211](../python/fdmr_plugins/fvcom/mesh.py#L211) | `REPAIR_ROUNDS` | `4` | times the mesh is made again with missed narrow water given NOAA's own nodes |
+| [python/fdmr_plugins/fvcom/mesh.py:410](../python/fdmr_plugins/fvcom/mesh.py#L410) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
+| [python/fdmr_plugins/fvcom/mesh.py:411](../python/fdmr_plugins/fvcom/mesh.py#L411) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/fvcom/mesh.py:412](../python/fdmr_plugins/fvcom/mesh.py#L412) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/river_routing/calibration.py:30](../python/fdmr_plugins/river_routing/calibration.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/river_routing/calibration.py:31](../python/fdmr_plugins/river_routing/calibration.py#L31) | `SCALE_LIMITS` | `(0.3, 3.0)` | a correction outside this says the data is wrong, not the river |
 | [python/fdmr_plugins/river_routing/calibration.py:32](../python/fdmr_plugins/river_routing/calibration.py#L32) | `MAX_SPREAD` | `0.4` | the middle half of the events must lie within this fraction of their median |
