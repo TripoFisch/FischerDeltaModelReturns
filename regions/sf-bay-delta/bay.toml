@@ -83,10 +83,12 @@ max_m = 2500.0
 # m2 or more that the coarse triangles miss keeps NOAA's own nodes, and the
 # mesh is made again (fdmr_plugins.fvcom.mesh). 5 ha, the size the coverage
 # audit lists one by one (fdmr_runner.water_audit). With the whole ocean part
-# and the land below, checked 29 Nov 2026 on NOAA's mesh of 28 Nov: 8,367
-# nodes and 13,088 triangles; NOAA's water missed fell from 29 km2 to 2.1 km2,
-# in slivers along the shore under 5 ha each. The ocean part beyond -122.52 W
-# has 1,451 nodes (757 with the old cut).
+# and the land below, checked 29 Nov 2026 on NOAA's mesh of 28 Nov: 8,429
+# nodes and 13,163 triangles (45 pieces of narrow water on 2,667 of NOAA's own
+# nodes); NOAA's water missed fell from 29 km2 to 2.1 km2, in slivers along
+# the shore under 5 ha each. The ocean part beyond -122.52 W has about 1,450
+# nodes (757 with the old cut). A day's flow file grows from 0.79 to 1.21 MB
+# (i16, before gzip), and its quality and layers files alike.
 native_m2 = 50000.0
 
 # Edges where water leaves the Bay for the ocean: west of the Golden Gate and
