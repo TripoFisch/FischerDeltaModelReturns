@@ -1,0 +1,82 @@
+# Charted features of the approaches, drawn over the water (#108). Built by
+# tools/enc.py into charts.json, which each cycle's publish copies beside its
+# index (docs/format.md, `charts`). Rebuild after NOAA issues a new edition or
+# update of a cell: python tools/enc.py regions/sf-bay-delta
+#
+# NOAA's electronic navigational charts (S-57), public domain, ref:noaa_enc.
+# The cells are those of NOAA's rescheme onto a regular grid, which has
+# replaced the old cells here (US3CA14M, US4CA11M, US5CA12M and US5CA13M are
+# cancelled or gone from the catalogue). Which cell holds what, read from the
+# cells themselves on 29 Nov 2026 (#105, item 8):
+# - US3CA1GE (1:180,000) is the only cell with the whole traffic separation
+#   scheme: the lanes, the separation zones and the precautionary area
+#   (33 CFR 167.400-167.406).
+# - The band 4 cells (1:90,000 and 1:45,000) carry the scheme in pieces and
+#   the anchorages; US4CA2BJ has the Bar channel (FAIRWY "San Francisco Bay
+#   Main Ship Channel Entrance" and its four dredged quarter-reaches, DRGARE).
+# - The band 5 cells (1:22,000) carry the Bar channel and the Gate in detail.
+# Where cells overlap, the larger scale wins (tools/enc.py). Object classes
+# and coded attributes are S-57's (ref:iho_s57). NOAA's Environmental
+# Sensitivity Index shoreline for this coast (ref:noaa_esi_centralcal) is
+# for the wreck scenario's stranding (#114), not drawn here.
+cells = [
+  "US3CA1GE",  # North Pacific Ocean - Approaches to San Francisco Bay, 1:180,000
+  "US4CA2BH",  # Gulf of the Farallones - Farallon Islands, 1:90,000
+  "US4CA2BI",  # Gulf of the Farallones - East of the Farallon Islands, 1:90,000
+  "US4CA1AI",  # Approaches to San Francisco Bay - Seaward of Half Moon Bay, 1:90,000
+  "US4CA2BJ",  # Approaches to San Francisco Bay - Golden Gate to Half Moon Bay, 1:45,000
+  "US4CA2CH",  # Gulf of the Farallones - Offshore of Point Reyes Beach, 1:45,000
+  "US4CA2CI",  # Gulf of the Farallones - Drakes Bay, 1:45,000
+  "US4CA2CJ",  # Approaches to San Francisco Bay - Bolinas Bay to San Pablo Bay, 1:45,000
+  "US4CA1AJ",  # Approaches to San Francisco Bay - Pillar Point to Pescadero Point, 1:45,000
+  "US4CA2BK",  # San Francisco Bay - South, 1:45,000 (the waterfront's anchorages)
+  "US5OAKED",  # Seaward of San Francisco Bay, 1:22,000
+  "US5OAKEE",  # Entrance to San Francisco Bay, 1:22,000
+  "US5OAKEF",  # Golden Gate, 1:22,000
+  "US5OAKFE",  # Four Fathom Bank and Bonita Channel, 1:22,000
+  "US5CA11M",  # Southeast Farallon Island, 1:22,000
+]
+# West, south, east, north (degrees): Point Reyes to Pescadero, past the
+# Farallones, and the Bay to the Bay Bridge.
+bbox = [-123.6, 37.2, -122.3, 38.3]
+sounding_datum = "MLLW"  # the cells' DSPM_SDAT 12: depths over wrecks (VALSOU) are below mean lower low water
+notes = "Not for navigation. Redistributed NOAA ENC data are not official NOAA ENCs."
+
+[[layers]]
+id = "lanes"
+# Traffic lanes (TSSLPT, the lane's name in INFORM), separation zones (TSEZNE)
+# and lines (TSELNE), the scheme's boundary (TSSBND), the precautionary area (PRCARE).
+classes = ["TSSLPT", "TSEZNE", "TSELNE", "TSSBND", "PRCARE"]
+# Whole from the one cell that charts the whole scheme: the more detailed
+# cells chart it in pieces whose edges differ slightly, and their seams show.
+cells = ["US3CA1GE"]
+
+[[layers]]
+id = "anchorages"
+# In the approaches these are points (recommended anchorages, STATUS 3); in the Bay, areas.
+classes = ["ACHARE", "ACHBRT"]
+
+[[layers]]
+id = "channel"
+# The Bar channel: the fairway and its dredged areas (DRVAL1, the depth it is dredged to),
+# with any recommended track and navigation line.
+classes = ["FAIRWY", "DRGARE", "RECTRC", "NAVLNE", "DWRTPT"]
+
+[[layers]]
+id = "wrecks"
+classes = ["WRECKS", "OBSTRN"]
+
+# The Greater Farallones National Marine Sanctuary (the Gulf of the Farallones
+# sanctuary, expanded in 2015): NOAA Office of National Marine Sanctuaries'
+# boundary file, ref:onms_gfnms. Its shapefile is dated 10 Jun 2015 and its
+# area (3,295 sq mi) is the expanded one.
+[[boundaries]]
+id = "sanctuary"
+url = "https://sanctuaries.noaa.gov/library/imast/gfnms_py2.zip"
+member = "GFNMS_py.shp"
+credit = "NOAA Office of National Marine Sanctuaries, Greater Farallones NMS boundary (2015)"
+simplify_deg = 0.0005  # about 50 m
+
+[[credits]]
+text = "Charted features: NOAA electronic navigational charts (public domain). Not for navigation."
+ref = "noaa_enc"

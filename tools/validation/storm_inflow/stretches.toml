@@ -1,0 +1,289 @@
+# The stretches between real gauges in regions/sf-bay-delta, and below each
+# lone release gauge, for the false-precision test of issue #116 (rank.py).
+#
+# A series is "usgs:SITE" (USGS daily mean discharge; "usgs:SITE:72137" the
+# tidally filtered daily mean at a tidal gauge) or
+# "cdec:STATION:SENSOR:DURATION" (CDEC; hourly or event values are averaged to
+# Pacific Standard Time days). A leading "-" takes it away (water leaving).
+#
+#   top     the gauge the model routes at the stretch's top (its release or
+#           upstream main gauge)
+#   foot    the model's gauge at the stretch's foot. Without one the stretch
+#           runs to the reach's end with the top gauge's water only.
+#   joins   gauged inflows along it: the model's own tributary gauges, or real
+#           gauges the model does not read. Placed by the reach's tributary
+#           joins (geometry), else `km` (chainage), else `at` (lon, lat: the
+#           nearest point of the reach's line), else `name` (the largest
+#           NHDPlus tributary of that name). `area_km2` where the gauge's
+#           drainage area is not the water's (a weir's spill); `ungauged`
+#           where the gauge has no record over these storms, so its land
+#           counts as ungauged.
+#   check   for a stretch with no foot: a real gauge part way down that the
+#           model does not read, measuring the ungauged inflow above it
+#   like    for a stretch with no foot and no check: a gauged catchment
+#           nearby whose storm runoff per km2 stands in for the ungauged
+#           area. The Cosumnes at Michigan Bar (USGS 11335000, unregulated
+#           foothills) for the east side; Arcade Creek (USGS 11447360, valley
+#           floor, mostly urban: an upper bound) for the valley floor. Dry
+#           Creek near Galt would serve the east side better, but its record
+#           restarts only in June 2025.
+#   ungauged_km2  the ungauged area, given where NHDPlus cannot measure it
+#   top_km  where the stretch starts, where its top gauge is not there
+#   boundary  for water lost: the Delta model's inflow it would join, where
+#           that is not the stretch's own flow
+#   fate    "blend": the foot gauge has the water, the blend places it by
+#           distance; "downstream": missing here, then held by a gauge further
+#           down (the next stretch's blend); "lost": missing here and never
+#           measured after (it enters the Delta model without it)
+#   measured  USGS sites whose field measurements give the water's speed
+
+epsilon = 0.10          # USGS "good" record: about 95% of daily discharges within 10% (ref:usgs_wdr1983)
+floor_h = 1.0           # the owner's "right to within about an hour": a release's arrival nearer than this is right
+start = "2016-10-01"    # water years 2017 to 2026
+end = "2026-11-27"
+storm_percentile = 98   # a storm: days the stretch's storm series is above its 98th percentile
+
+# ---- Sacramento River (reach "river")
+[[stretch]]
+name = "Sacramento: Keswick to Bend Bridge"
+reach = "river"
+top = "usgs:11370500"
+foot = "usgs:11377100"
+joins = [{ series = "usgs:11372000" }, { series = "usgs:11374000" }, { series = "usgs:11376000" }, { series = "usgs:11376550" }]
+fate = "blend"
+measured = ["11370500", "11377100"]
+
+[[stretch]]
+name = "Sacramento: Bend Bridge to Colusa"
+reach = "river"
+top = "usgs:11377100"
+foot = "usgs:11389500"
+joins = [{ series = "usgs:11383500" }]
+fate = "blend"
+measured = ["11377100", "11389500"]
+
+[[stretch]]
+name = "Sacramento: Colusa to Wilkins Slough"
+reach = "river"
+top = "usgs:11389500"
+foot = "usgs:11390500"
+fate = "blend"
+measured = ["11389500", "11390500"]
+
+[[stretch]]
+name = "Sacramento: Wilkins Slough to Verona"
+reach = "river"
+top = "usgs:11390500"
+foot = "usgs:11425500"
+# The Feather as Boyd's Landing measures it, and the Bear, which joins below it.
+joins = [{ series = "cdec:FSB:20:H", at = [-121.6220, 38.7860] }, { series = "usgs:11424000", at = [-121.6220, 38.7860] }]
+fate = "blend"
+measured = ["11390500", "11425500"]
+
+[[stretch]]
+name = "Sacramento: Verona to Freeport"
+reach = "river"
+top = "usgs:11425500"
+foot = "usgs:11447650:72137"   # Freeport is tidal: its tidally filtered daily flow
+joins = [{ series = "usgs:11446500" }, { series = "-usgs:11426000", at = [-121.555, 38.607], area_km2 = 0 }]
+fate = "blend"
+measured = ["11425500", "11447650"]
+
+# ---- Feather, Yuba, Bear
+[[stretch]]
+name = "Feather: Thermalito to Gridley"
+reach = "feather"
+top = "cdec:THA:85:D"
+foot = "cdec:GRL:41:D"
+fate = "blend"
+measured = ["11407150"]
+
+[[stretch]]
+name = "Feather: Gridley to Boyd's Landing"
+reach = "feather"
+top = "cdec:GRL:41:D"
+foot = "cdec:FSB:20:H"
+joins = [{ series = "usgs:11421000" }]
+fate = "blend"
+measured = ["11407150"]
+
+[[stretch]]
+name = "Feather: Boyd's Landing to the Sacramento"
+reach = "feather"
+top = "cdec:FSB:20:H"
+joins = [{ series = "usgs:11424000" }]
+like = "usgs:11335000"
+fate = "downstream"
+measured = ["11407150"]
+
+[[stretch]]
+name = "Yuba: Englebright to Marysville"
+reach = "yuba"
+top = "cdec:YRE:41:D"
+foot = "usgs:11421000"
+fate = "blend"
+measured = ["11418000", "11421000"]
+
+[[stretch]]
+name = "Bear: below Camp Far West (Wheatland) to the Feather"
+reach = "bear"
+top = "usgs:11424000"
+like = "usgs:11335000"
+fate = "downstream"
+measured = ["11424000"]
+
+# ---- American
+[[stretch]]
+name = "American: Nimbus (Fair Oaks) to the Sacramento"
+reach = "american"
+top = "usgs:11446500"
+like = "usgs:11447360"
+fate = "downstream"
+measured = ["11446500"]
+
+# ---- East-side rivers into the Delta
+[[stretch]]
+name = "Mokelumne: Camanche to the Delta"
+reach = "mokelumne"
+top = "cdec:CMN:23:D"
+# Dry Creek near Galt (USGS 11329500) reports again only from June 2025, so
+# over these storms its land counts as ungauged. NHDPlus joins it to the
+# Mokelumne by a side channel 57.5 km down.
+joins = [{ series = "usgs:11329500", km = 57.5, ungauged = true, label = "Dry Creek" }]
+# Woodbridge (USGS 11325500), 40 km down, measures the first 104 km² only:
+# scaled to the 1,045 km² below Camanche its storm gain would multiply the two
+# gauges' own errors tenfold, so the foothill neighbour stands in instead.
+like = "usgs:11335000"
+fate = "lost"
+measured = ["11323500", "11325500"]
+
+[[stretch]]
+name = "Cosumnes: Michigan Bar to McConnell"
+reach = "cosumnes"
+top = "usgs:11335000"
+foot = "cdec:MCC:20:H"
+fate = "blend"
+measured = ["11335000", "11336000"]
+
+# Below McConnell, the reach's last gauge. The Delta model takes Michigan Bar
+# (dsm2.toml), not McConnell, and McConnell reports flow only from March 2024,
+# so Michigan Bar's record stands for the water arriving at McConnell (the
+# stretch above gains little in storms).
+[[stretch]]
+name = "Cosumnes: McConnell to the Delta"
+reach = "cosumnes"
+top = "usgs:11335000"
+top_km = 39.566
+like = "usgs:11447360"
+# NHDPlus routes Dry Creek (839 km²) both ways at Thornton: its major path into
+# the Cosumnes 14 km below McConnell, a side channel into the Mokelumne. It is
+# the Mokelumne's tributary (USGS names it so) and counts there.
+exclude = [{ km = 53.9, over_km2 = 800 }]
+fate = "lost"
+measured = ["11335000"]
+
+[[stretch]]
+name = "Calaveras: New Hogan to the Delta"
+reach = "calaveras"
+top = "cdec:NHG:23:D"
+like = "usgs:11335000"
+fate = "lost"
+measured = ["11308900"]
+
+# ---- San Joaquin and its tributaries
+[[stretch]]
+name = "San Joaquin: above the Merced to Newman"
+reach = "san_joaquin"
+top = "usgs:11273400"
+foot = "usgs:11274000"
+joins = [{ series = "usgs:11272500" }]
+fate = "blend"
+measured = ["11273400", "11274000"]
+
+[[stretch]]
+name = "San Joaquin: Newman to Crows Landing"
+reach = "san_joaquin"
+top = "usgs:11274000"
+foot = "usgs:11274550"
+fate = "blend"
+measured = ["11274000", "11274550"]
+
+[[stretch]]
+name = "San Joaquin: Crows Landing to Vernalis"
+reach = "san_joaquin"
+top = "usgs:11274550"
+foot = "usgs:11303500"
+joins = [{ series = "usgs:11290000" }, { series = "usgs:11303000" }]
+fate = "blend"
+measured = ["11274550", "11303500"]
+
+[[stretch]]
+name = "Merced: Snelling to Stevinson"
+reach = "merced"
+top = "cdec:MSN:41:D"
+foot = "cdec:MST:41:D"
+fate = "blend"
+measured = ["11272500"]
+
+[[stretch]]
+name = "Tuolumne: La Grange to Modesto"
+reach = "tuolumne"
+top = "usgs:11289650"
+foot = "usgs:11290000"
+fate = "blend"
+measured = ["11289650", "11290000"]
+
+[[stretch]]
+name = "Stanislaus: Orange Blossom Bridge to Ripon"
+reach = "stanislaus"
+top = "cdec:OBB:41:D"
+foot = "usgs:11303000"
+fate = "blend"
+measured = ["11302000", "11303000"]
+
+# ---- Cache Creek, the Yolo Bypass, Putah Creek
+[[stretch]]
+name = "Cache Creek: Clear Lake to Rumsey"
+reach = "cache"
+top = "usgs:11451000"
+foot = "usgs:11451800"
+joins = [{ series = "usgs:11451300" }]
+fate = "blend"
+measured = ["11451000", "11451800"]
+
+[[stretch]]
+name = "Cache Creek: Rumsey to Yolo"
+reach = "cache"
+top = "usgs:11451800"
+foot = "usgs:11452500"
+fate = "blend"
+measured = ["11451800", "11452500"]
+
+[[stretch]]
+name = "Yolo Bypass: Woodland to Lisbon"
+reach = "yolo"
+top = "usgs:11453000"
+# The Sacramento Weir's spill, through the Sacramento Bypass; Putah Creek from
+# its diversion dam.
+# Putah's release as Putah Creek near Winters (USGS 11454000) less the Putah
+# South Canal (USGS 11454210), which cover the storms before CDEC PTF's record
+# begins (2020).
+joins = [{ series = "usgs:11426000", at = [-121.590, 38.600], area_km2 = 0 },
+         { series = "usgs:11454000", at = [-121.5885, 38.5155] },
+         { series = "-usgs:11454210", at = [-121.5885, 38.5155], area_km2 = 0 }]
+# NHDPlus V2 does not follow the bypass (#15): its flowlines under the toe
+# drain gain only Putah Creek's area between Woodland and Lisbon, so the
+# bypass's own ungauged land (Willow Slough's among it) cannot be measured
+# from it. Only the gauged inflows are tested here.
+ungauged_km2 = 0
+fate = "lost"
+measured = ["11453000"]
+
+[[stretch]]
+name = "Putah Creek: Diversion Dam to the Yolo Bypass"
+reach = "putah"
+top = "cdec:PTF:20:E"
+like = "usgs:11447360"
+boundary = "usgs:11453000"   # it reaches the Delta in the Yolo Bypass, whose inflow the Delta model takes at Woodland
+fate = "lost"
+measured = []

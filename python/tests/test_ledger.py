@@ -45,6 +45,19 @@ def test_scores_measured_less_predicted_by_lead_time():
     # Persistence held the 100 read just before the cycle: missed by 4 and 5.
     assert got["points"][0]["leads"]["live 0-6 h"] == {"pairs": 1, "mean_misfit": 4.0, "rms_misfit": 4.0, "persistence_pairs": 1, "rms_persistence": 4.0, "skill_vs_persistence": 0.0}
     assert got["groups"][1]["skill_vs_persistence"] == 0.0
+    # By lead day, in the standard measures (modelled less observed): day 1 the
+    # 1 h lead (100 against 104), day 2 the 30 h lead (110 against 105).
+    days = ledger.by_lead_day(db, store, now=c0 + 40 * HOUR)
+    assert [(d["lead_day"], d["model"]["n"], d["model"]["bias"]) for d in days] == [(1, 1, -4.0), (2, 1, 5.0)]
+    assert days[0]["persistence"]["bias"] == -4.0 and days[0]["skill_vs_persistence"] == 0.0
+    # By issue day and target day, for the review page (#131): c0 is 1970-02-11 16:00 UTC, so the
+    # 1 h lead falls on the issue day and the 30 h lead two days on.
+    f = ledger.forecast_days(db, store, now=c0 + 40 * HOUR)
+    assert f["points"][0]["site"] == "G" and f["columns"][:6] == ["point", "kind", "issue_day", "target_day", "lead_days", "n"]
+    rows = [dict(zip(f["columns"], r)) for r in f["rows"]]
+    assert [(r["issue_day"], r["target_day"], r["lead_days"], r["bias"]) for r in rows] == [
+        ("1970-02-11", "1970-02-11", 0, -4.0), ("1970-02-11", "1970-02-12", 1, 5.0)]
+    assert rows[0]["persistence_rmse"] == 4.0 and rows[0]["skill_vs_persistence"] == 0.0
 
 
 def test_lead_bands_cover_every_kept_lead():
@@ -127,3 +140,34 @@ def test_a_ledger_without_relations_gains_the_column(tmp_path):
     old.close()
     db = ledger.connect(p)
     assert "relation" in [r[1] for r in db.execute("PRAGMA table_info(points)")]
+
+
+def test_the_source_model_is_scored_beside_ours_where_kept():
+    # A correction must beat the source it corrects (#103): ours 1 off, the source 2 off.
+    db = sqlite3.connect(":memory:")
+    db.executescript(ledger.SCHEMA)
+    db.execute("INSERT INTO points VALUES (1, 'bay', 'noaa', 'S', 'water_temperature', 'temperature', 3, 'Station', NULL)")
+    c0 = 1000 * HOUR
+    db.executemany("INSERT INTO predictions (cycle, point, t, value, source) VALUES (?,?,?,?,?)", [
+        (c0, 1, c0 + 1 * HOUR, 15.0, 16.0), (c0, 1, c0 + 2 * HOUR, 15.0, None)])
+    db.execute("INSERT INTO cycles (cycle, recorded, made) VALUES (?,?,?)", (c0, 0, ""))
+    store = Store()
+    store.put_values("noaa", "S", "water_temperature", "degC",
+                     [Value(c0, 14.0, None), Value(c0 + HOUR, 14.0, None), Value(c0 + 2 * HOUR, 14.0, None)])
+    d = ledger.by_lead_day(db, store, now=c0 + 3 * HOUR)[0]
+    assert d["model"]["n"] == 2 and d["source_model"]["n"] == 1 and d["source_model"]["bias"] == 2.0
+    assert d["skill_vs_source"] == 0.5  # on the one pair both have: 1 - 1/2
+    f = ledger.forecast_days(db, store, now=c0 + 3 * HOUR)
+    r = dict(zip(f["columns"], f["rows"][0]))
+    assert r["source_n"] == 1 and r["source_rmse"] == 2.0 and r["skill_vs_source"] == 0.5
+
+
+def test_a_ledger_without_the_source_column_gains_it(tmp_path):
+    p = tmp_path / "old.sqlite"
+    old = sqlite3.connect(str(p))
+    old.executescript(ledger.SCHEMA.replace("    source REAL,\n", ""))
+    old.execute("INSERT INTO predictions (cycle, kind, point, t, value) VALUES (1, 'live', 1, 2, 3.0)")
+    old.commit()
+    old.close()
+    db = ledger.connect(p)
+    assert db.execute("SELECT value, source FROM predictions").fetchall() == [(3.0, None)]

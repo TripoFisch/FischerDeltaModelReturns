@@ -19,12 +19,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 123,
+     "line": 149,
      "text": "\"Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 131,
+     "line": 157,
      "text": "\"(ref:achete2015, runner/dsm2/gtm-sediment.patch)\","
     },
     {
@@ -44,7 +44,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 679,
+     "line": 686,
      "text": "Jaffe (2015, ref:achete2015, section 3.1 and table 1),"
     },
     {
@@ -79,6 +79,45 @@
    ]
   },
   {
+   "key": "usgs_wdr1983",
+   "authors": "Anderson, S., Markham, K.L., Piro, V., Shelton, W.F. and Grillo, D.A. (U.S. Geological Survey)",
+   "year": 1985,
+   "title": "Water Resources Data, California, Water Year 1983, Volume 2: Pacific Slope Basins from Arroyo Grande to Oregon State Line except Central Valley",
+   "kind": "report",
+   "in": "U.S. Geological Survey Water-Data Report CA-83-2",
+   "url": "https://pubs.usgs.gov/wdr/1983/ca-83/WDR-1983-vol2.pdf",
+   "note": "The accuracy of the records (PDF page 37): \"excellent\" means about 95 percent of the daily discharges are within 5 percent, \"good\" within 10 percent, \"fair\" within 15 percent; \"poor\" is less than fair. Each station's description states its rating. USGS's later annual reports keep the same definitions.",
+   "checked": "The report read (title page and PDF page 37), 29 Nov 2026",
+   "citation": "Anderson, S., Markham, K.L., Piro, V., Shelton, W.F. and Grillo, D.A. (U.S. Geological Survey) (1985). Water Resources Data, California, Water Year 1983, Volume 2: Pacific Slope Basins from Arroyo Grande to Oregon State Line except Central Valley. U.S. Geological Survey Water-Data Report CA-83-2. https://pubs.usgs.gov/wdr/1983/ca-83/WDR-1983-vol2.pdf",
+   "used": [
+    {
+     "file": "tools/validation/storm_inflow/README.md",
+     "line": 27,
+     "text": "The bar.** USGS rates its daily records \"good\" when about 95% of daily discharges are within 10%, \"excellent\" within 5% (ref:usgs_wdr1983). With ε = 10%, the gauges themselves shift the arrival by b ε"
+    },
+    {
+     "file": "tools/validation/storm_inflow/rank.py",
+     "line": 48,
+     "text": "ref:usgs_wdr1983), shifts it by b epsilon T. A stretch earns a virtual gauge"
+    },
+    {
+     "file": "tools/validation/storm_inflow/rank.py",
+     "line": 618,
+     "text": "f\"{eps:.0%} (ref:usgs_wdr1983), and the hour within which a blend is right anyway.\\n\")"
+    },
+    {
+     "file": "tools/validation/storm_inflow/results.md",
+     "line": 3,
+     "text": "`python -I tools/validation/storm_inflow/rank.py` on 29 Nov 2026, water years 2017 to 2026 (storms: days above each stretch's 98th percentile). The bar: the gauges' own accuracy, 10% (ref:usgs_wdr1983"
+    },
+    {
+     "file": "tools/validation/storm_inflow/stretches.toml",
+     "line": 40,
+     "text": "epsilon = 0.10          # USGS \"good\" record: about 95% of daily discharges within 10% (ref:usgs_wdr1983)"
+    }
+   ]
+  },
+  {
    "key": "arakawa1977",
    "authors": "Arakawa, A. and Lamb, V. R.",
    "year": 1977,
@@ -102,6 +141,30 @@
    ]
   },
   {
+   "key": "ateljevich2014",
+   "authors": "Ateljevich, E., Nam, K., Zhang, Y. J., Wang, R., and Shu, Q.",
+   "year": 2014,
+   "title": "Chapter 7: Bay-Delta SELFE Calibration Overview",
+   "kind": "chapter",
+   "in": "Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 35th Annual Progress Report, California Department of Water Resources, June 2014",
+   "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/dd_jardins/ddj%20AR-2014-All.pdf",
+   "note": "Bay-Delta SCHISM (SELFE) calibration skill: RMSE, lag, bias, NSE and R of stage and salinity (Figs 7-12, 7-22, 7-23). A benchmark in the validation report (#103).",
+   "checked": "Report read, 29 Nov 2026",
+   "citation": "Ateljevich, E., Nam, K., Zhang, Y. J., Wang, R., and Shu, Q. (2014). Chapter 7: Bay-Delta SELFE Calibration Overview. Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 35th Annual Progress Report, California Department of Water Resources, June 2014. https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/dd_jardins/ddj%20AR-2014-All.pdf",
+   "used": [
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 68,
+     "text": "source = \"ref:ateljevich2014, Fig 7-12, p. 7-16\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 78,
+     "text": "source = \"ref:ateljevich2014, Figs 7-22 and 7-23, p. 7-23\""
+    }
+   ]
+  },
+  {
    "key": "baeklee2023",
    "authors": "Baek, K. O., and Lee, D. Y.",
    "year": 2023,
@@ -114,8 +177,32 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 389,
+     "line": 495,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
+    }
+   ]
+  },
+  {
+   "key": "barnard2006",
+   "authors": "Barnard, P. L., Hanes, D. M., Kvitek, R. G., and Iampietro, P. J.",
+   "year": 2006,
+   "title": "Sand waves at the mouth of San Francisco Bay, California",
+   "kind": "report",
+   "in": "U.S. Geological Survey Scientific Investigations Map 2944",
+   "url": "https://pubs.usgs.gov/sim/2006/2944/",
+   "note": "CSUMB multibeam of 2004-2005 over 154 square km on a 2 m grid: sand waves up to about 10 m high (map sheets only; the survey is in the CSMP Offshore of San Francisco grid, ref:csmp_ds781).",
+   "checked": "Publication page read, 29 Nov 2026",
+   "citation": "Barnard, P. L., Hanes, D. M., Kvitek, R. G., and Iampietro, P. J. (2006). Sand waves at the mouth of San Francisco Bay, California. U.S. Geological Survey Scientific Investigations Map 2944. https://pubs.usgs.gov/sim/2006/2944/",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 57,
+     "text": "datum offset, and about the height of the sand waves at the Gate (ref:barnard2006)."
+    },
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 154,
+     "text": "The Golden Gate sand waves (ref:barnard2006): the CSUMB survey is merged"
     }
    ]
   },
@@ -162,7 +249,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 185,
+     "line": 220,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -192,6 +279,105 @@
    ]
   },
   {
+   "key": "bowie1985",
+   "authors": "Bowie, G. L., Mills, W. B., Porcella, D. B., Campbell, C. L., Pagenkopf, J. R., Rupp, G. L., Johnson, K. M., Chan, P. W. H., Gherini, S. A., and Chamberlin, C. E.",
+   "year": 1985,
+   "title": "Rates, Constants, and Kinetics Formulations in Surface Water Quality Modeling (Second Edition)",
+   "kind": "report",
+   "in": "US EPA Environmental Research Laboratory, Athens, Georgia; EPA/600/3-85/040",
+   "url": "https://archive.org/details/micro_IA41159401_0228",
+   "note": "Reaeration theta 1.022-1.024 (p. 126); CBOD theta 1.047 (p. 141); deoxygenation 0.39/d in raw wastewater (Fair et al. 1968, p. 145); 4.57 g O2 per g N nitrified (p. 159); nitrification theta 1.085 (Table 3-20, p. 165) and river rates 0.1-5.7/d (Table 3-22, p. 172); Mancini's coliform die-off (eq. 8-13, p. 443) with k_l 0.042 cm2/cal (Table 8-7, p. 444).",
+   "checked": "Page images read, 29 Nov 2026",
+   "citation": "Bowie, G. L., Mills, W. B., Porcella, D. B., Campbell, C. L., Pagenkopf, J. R., Rupp, G. L., Johnson, K. M., Chan, P. W. H., Gherini, S. A., and Chamberlin, C. E. (1985). Rates, Constants, and Kinetics Formulations in Surface Water Quality Modeling (Second Edition). US EPA Environmental Research Laboratory, Athens, Georgia; EPA/600/3-85/040. https://archive.org/details/micro_IA41159401_0228",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 30,
+     "text": "Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 311,
+     "text": "(ref:bowie1985, p. 126; `arrhenius`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 330,
+     "text": "Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 335,
+     "text": "1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)"
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 236,
+     "text": "\"Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 249,
+     "text": "\"(ref:bowie1985, p. 159)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 255,
+     "text": "\"(ref:bowie1985, p. 126)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 260,
+     "text": "\"Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 524,
+     "text": "\"sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 108,
+     "text": "1968, in Bowie et al. 1985 p. 145, ref:bowie1985) with theta 1.047 (p. 141)."
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 129,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 135,
+     "text": "k20_per_day = { value = 0.39, source = \"ref:bowie1985\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 136,
+     "text": "theta = { value = 1.047, source = \"ref:bowie1985\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 144,
+     "text": "k20_per_day = { value = 0.75, source = \"ref:bowie1985\", note = \"the geometric middle of the 0.1-5.7/d range for rivers (Table 3-22): a choice to replace with a local rate\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 145,
+     "text": "theta = { value = 1.085, source = \"ref:bowie1985\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 146,
+     "text": "oxygen = { value = 4.57, source = \"ref:bowie1985\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 155,
+     "text": "theta = { value = 1.024, source = \"ref:bowie1985\" }"
+    }
+   ]
+  },
+  {
    "key": "brand2015",
    "authors": "Brand, A., Lacy, J. R., Gladding, S., Holleman, R., and Stacey, M. T.",
    "year": 2015,
@@ -204,7 +390,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 373,
+     "line": 479,
      "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
     }
    ]
@@ -228,7 +414,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 553,
+     "line": 560,
      "text": "ref:brown1987qual2e)."
     }
    ]
@@ -266,6 +452,30 @@
      "file": "regions/sf-bay-delta/fishing.toml",
      "line": 39,
      "text": "status = \"catch and release only; season closed 1 July to 30 September (California Fish and Game Commission rules for a CESA candidate species, ref:cdfw_sturgeon_regs)\""
+    }
+   ]
+  },
+  {
+   "key": "cdfw_ds3115",
+   "authors": "California Department of Fish and Wildlife, from NOAA's Environmental Sensitivity Index",
+   "year": 2023,
+   "title": "Shoreline Types - R7 [ds3115]",
+   "kind": "data",
+   "in": "CDFW BIOS; CC BY 4.0",
+   "url": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/ArcGIS/rest/services/biosds3115_fnu/FeatureServer/0",
+   "note": "NOAA's ESI shoreline classes statewide; for the Bay, the 1998 San Francisco Bay atlas, reaching east to about 121.75 W (Antioch): not the Delta's interior.",
+   "checked": "Feature service queried for the Bay and the Delta, 29 Nov 2026",
+   "citation": "California Department of Fish and Wildlife, from NOAA's Environmental Sensitivity Index (2023). Shoreline Types - R7 [ds3115]. CDFW BIOS; CC BY 4.0. https://services2.arcgis.com/Uq9r85Potqm3MfRV/ArcGIS/rest/services/biosds3115_fnu/FeatureServer/0",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/assumptions.html",
+     "line": 103,
+     "text": "<tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td><b>None is assigned yet</b>, so no oil strands in this region: what meets the sh"
+    },
+    {
+     "file": "regions/sf-bay-delta/banks.toml",
+     "line": 9,
+     "text": "them (ref:cdfw_ds3115). Each class maps to a bank type directly"
     }
    ]
   },
@@ -408,12 +618,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 720,
+     "line": 727,
      "text": "DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 732,
+     "line": 739,
      "text": "DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above)."
     }
    ]
@@ -582,9 +792,24 @@
      "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=yuba]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
     },
     {
+     "file": "tools/validation/checks.toml",
+     "line": 62,
+     "text": "data = \"USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)\""
+    },
+    {
      "file": "tools/validation/solver/README.md",
      "line": 397,
      "text": "The tract's own station.** CDEC's FRK stands in the tract's open water (ref:cdec, sensors 9 and 10, every 15 minutes)."
+    },
+    {
+     "file": "tools/validation/storm_inflow/README.md",
+     "line": 21,
+     "text": "3. **The ungauged inflow in past storms.** Daily discharge, water years 2017 to 2026 (USGS daily means; CDEC, ref:cdec, hourly or event values averaged to days). A storm is a run of days with the stre"
+    },
+    {
+     "file": "tools/validation/storm_inflow/rank.py",
+     "line": 15,
+     "text": "(ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);"
     }
    ]
   },
@@ -610,9 +835,49 @@
      "text": "Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2)."
     },
     {
+     "file": "python/fdmr_plugins/dsm2/driver.py",
+     "line": 11,
+     "text": "DSM2's input system** (DSM2 8.5.1, `input_storage`, ref:dsm2), followed"
+    },
+    {
      "file": "python/fdmr_plugins/dsm2/oprule.py",
      "line": 4,
      "text": "language (DSM2 v8.5.1's `oprule` library and `oprule_interface`; ref:dsm2)."
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/qual_driver.py",
+     "line": 6,
+     "text": "(ref:dsm2, hdf_tidefile/hdf5_read.f90; `tidefile` lists what each record"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/sections.py",
+     "line": 9,
+     "text": "(ref:dsm2), so that our solver gets the sections HYDRO computes on without"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/sections.py",
+     "line": 38,
+     "text": "MAX_DIST_RATIO = float(np.float32(0.025))  # a section this close to an end is moved to it (ref:dsm2, common_xsect.F90, hydro_1000 build)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/sections.py",
+     "line": 39,
+     "text": "MAX_LAYER_HEIGHT = 100.0  # ft: every channel's levels reach at least this (ref:dsm2, common_xsect.F90)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/sections.py",
+     "line": 40,
+     "text": "AREA_PRECISION = 0.0001  # ft2: DWR's area is replaced by the trapezoids' where it differs by more (ref:dsm2, process_channel.f90)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/sections.py",
+     "line": 41,
+     "text": "ZERO_LEVEL = float(np.float32(0.001))  # ft: a level of exactly 0 is taken as this (ref:dsm2, virtual_xsect.f90)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/sections.py",
+     "line": 42,
+     "text": "X_TOLERANCE = float(np.float32(1.0e-10))  # ft: interp_xs_prop_horizontal's (ref:dsm2, virtual_xsect.f90)"
     },
     {
      "file": "python/fdmr_plugins/dsm2/sediment.py",
@@ -627,22 +892,42 @@
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 107,
-     "text": "\"California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs\", \"fdmr_plugins.dsm2.study, fdmr_runner.delta\")],"
+     "text": "\"California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs\", \"fdmr_plugins.dsm2.study, fdmr_runner.delta\"),"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 109,
-     "text": "\"California DWR, DSM2 QUAL (ref:dsm2)\", \"fdmr_plugins.dsm2.study\")],"
+     "line": 113,
+     "text": "\"rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 111,
-     "text": "\"California DWR, DSM2 QUAL (heat; ref:dsm2)\", \"fdmr_plugins.dsm2.temperature\")],"
+     "line": 116,
+     "text": "\"California DWR, DSM2 QUAL (ref:dsm2)\", \"fdmr_plugins.dsm2.study\"),"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 124,
+     "text": "\"values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 137,
+     "text": "\"California DWR, DSM2 QUAL (heat; ref:dsm2)\", \"fdmr_plugins.dsm2.temperature\")],"
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 150,
      "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
+    },
+    {
+     "file": "python/fdmr_plugins/transport/__init__.py",
+     "line": 16,
+     "text": "QUAL assumes within a channel (ref:dsm2, qual/route.f90): over a step, each"
+    },
+    {
+     "file": "python/fdmr_plugins/transport/__init__.py",
+     "line": 28,
+     "text": "DQ = |DQQ Q| / dx; DSM2's channel table gives DQQ, ref:dsm2 and"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
@@ -658,6 +943,11 @@
      "file": "runner/dsm2/gtm-speed.patch",
      "line": 6,
      "text": "FDMR's speed-up to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2),"
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 146,
+     "text": "data = \"DSM2's HYDRO as DWR runs it (ref:dsm2)\""
     },
     {
      "file": "tools/validation/solver/README.md",
@@ -689,9 +979,44 @@
      "text": "basin = { file = \"basins/franks_tract.csv\", source = \"ref:dwr2026dsm2input\" }"
     },
     {
+     "file": "python/fdmr_plugins/dsm2/driver.py",
+     "line": 50,
+     "text": "historical grid and its stage boundary are on NAVD88 (ref:dwr2026dsm2input),"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/driver.py",
+     "line": 73,
+     "text": "DATUM = \"NAVD88\"  # DWR's historical DSM2 grid (ref:dwr2026dsm2input)"
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 116,
+     "line": 113,
+     "text": "\"rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 124,
+     "text": "\"values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 129,
+     "text": "\"DWR's DSM2 inputs (ref:dwr2026dsm2input), as QUAL takes them\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 142,
      "text": "\"DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily \""
+    },
+    {
+     "file": "python/fdmr_plugins/transport/__init__.py",
+     "line": 29,
+     "text": "ref:dwr2026dsm2input): a dispersion coefficient K = lambda |u|. No"
+    },
+    {
+     "file": "python/fdmr_plugins/transport/land.py",
+     "line": 10,
+     "text": "inputs give each drain a fixed seasonal cycle (ref:dwr2026dsm2input), as"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
@@ -747,6 +1072,25 @@
      "file": "regions/sf-bay-delta/experiments.toml",
      "line": 2,
      "text": "Delta, each run on DWR's historical inputs (ref:dwr2026dsm2input) once as it"
+    }
+   ]
+  },
+  {
+   "key": "dwr_baydelta_dem",
+   "authors": "California Department of Water Resources, Bay-Delta Office, Delta Modeling Section",
+   "year": 2025,
+   "title": "San Francisco Bay and Sacramento-San Joaquin Delta DEM for Modeling, Version 4.3",
+   "kind": "data",
+   "in": "California Natural Resources Agency Open Data",
+   "url": "https://data.cnra.ca.gov/dataset/san-francisco-bay-and-sacramento-san-joaquin-delta-dem-for-modeling-version-4-3",
+   "note": "The Delta at 10 m (dem_delta_10m_20250312.zip, 70 MB), NAVD88, built on the USGS Bay-Delta DEM (ref:fregoso2017) with DWR's later surveys. The catalogue gives no licence for 4.3; 4.2 is Creative Commons Attribution, so credited as that asks.",
+   "checked": "CNRA CKAN record (package_search) and resource sizes, 29 Nov 2026",
+   "citation": "California Department of Water Resources, Bay-Delta Office, Delta Modeling Section (2025). San Francisco Bay and Sacramento-San Joaquin Delta DEM for Modeling, Version 4.3. California Natural Resources Agency Open Data. https://data.cnra.ca.gov/dataset/san-francisco-bay-and-sacramento-san-joaquin-delta-dem-for-modeling-version-4-3",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 125,
+     "text": "ref = \"dwr_baydelta_dem\"  # ref:dwr_baydelta_dem"
     }
    ]
   },
@@ -889,6 +1233,25 @@
    ]
   },
   {
+   "key": "ncei_sfbay_dem",
+   "authors": "Carignan, K. S., Taylor, L. A., Eakins, B. W., Friday, D. Z., Grothe, P. R., and Love, M.",
+   "year": 2011,
+   "title": "Digital elevation models of central California and San Francisco Bay: procedures, data sources and analysis",
+   "kind": "report",
+   "in": "NOAA Technical Memorandum NESDIS NGDC-52",
+   "url": "https://www.ngdc.noaa.gov/mgg/dat/dems/regional_tr/san_francisco_13_navd88_2010.pdf",
+   "note": "The San Francisco Bay 1/3 arc-second DEMs (about 10 m; MHW and NAVD 88 versions, 785 MB netCDF each; -123.30 to -121.85, 37.32 to 38.48 N, no Delta past Suisun Bay) and the Central California 1 arc-second DEM. The 1/3 arc-second grid is confirmed, not used: BlueTopo is newer over the same water.",
+   "checked": "Report and both files (HTTP 200, size), 29 Nov 2026",
+   "citation": "Carignan, K. S., Taylor, L. A., Eakins, B. W., Friday, D. Z., Grothe, P. R., and Love, M. (2011). Digital elevation models of central California and San Francisco Bay: procedures, data sources and analysis. NOAA Technical Memorandum NESDIS NGDC-52. https://www.ngdc.noaa.gov/mgg/dat/dems/regional_tr/san_francisco_13_navd88_2010.pdf",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 149,
+     "text": "NCEI San Francisco Bay 1/3 arc-second (ref:ncei_sfbay_dem): 10 m, 2010;"
+    }
+   ]
+  },
+  {
    "key": "ccwd2014",
    "authors": "Carollo Engineers",
    "year": 2014,
@@ -983,6 +1346,30 @@
    ]
   },
   {
+   "key": "ch2mhill2009",
+   "authors": "CH2M HILL, for the California Department of Water Resources",
+   "year": 2009,
+   "title": "DSM2 Recalibration",
+   "kind": "report",
+   "in": "California Department of Water Resources, Sacramento, October 2009 (document SAC/379023/092230002); hearing exhibit Brentwood-105",
+   "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/Brentwood/brentwood_105.pdf",
+   "note": "DSM2's published calibration skill: flow and stage (section 4.5, Figs 4-4 to 4-17) and tidally averaged EC (Table 6-3), WY2001-2008. A benchmark in the validation report (#103).",
+   "checked": "Report read, 29 Nov 2026",
+   "citation": "CH2M HILL, for the California Department of Water Resources (2009). DSM2 Recalibration. California Department of Water Resources, Sacramento, October 2009 (document SAC/379023/092230002); hearing exhibit Brentwood-105. https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/Brentwood/brentwood_105.pdf",
+   "used": [
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 48,
+     "text": "source = \"ref:ch2mhill2009, Table 6-3 (PDF p. 88)\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 58,
+     "text": "source = \"ref:ch2mhill2009, section 4.5, Figs 4-4 and 4-13, pp. 4-3 to 4-5\""
+    }
+   ]
+  },
+  {
    "key": "chapman2019",
    "authors": "Chapman, E. D., Miller, E. A., Singer, G. P., Hearn, A. R., Thomas, M. J., Brostoff, W. N., LaCivita, P. E., and Klimley, A. P.",
    "year": 2019,
@@ -1018,24 +1405,54 @@
      "text": "(Chapra 1997, ref:chapra1997); that share's parcels settle and are"
     },
     {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 22,
+     "text": "Chapra 1997, ref:chapra1997);"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 26,
+     "text": "Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 291,
+     "text": "1997, ref:chapra1997)."
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 302,
+     "text": "its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997)."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 75,
      "text": "\"Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 130,
+     "line": 156,
      "text": "\"Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 160,
+     "line": 195,
      "text": "\"Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)\", \"fdmr_plugins.canal carried\")],"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 195,
+     "line": 230,
      "text": "\"decay\": [Maths(\"first-order\", \"First-order decay by half-life\", \"First-order reaction kinetics (Chapra 1997, ref:chapra1997)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 236,
+     "text": "\"Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 248,
+     "text": "\"Streeter-Phelps, Chapra 1997 Lectures 19-21 (ref:chapra1997); 4.57 g O2 per g N nitrified \""
     },
     {
      "file": "python/fdmr_plugins/river_routing/heat.py",
@@ -1051,6 +1468,16 @@
      "file": "python/fdmr_plugins/river_routing/heat.py",
      "line": 39,
      "text": "EMISSIVITY = 0.97  # water's long-wave emissivity (Chapra 1997, Lecture 30, ref:chapra1997)"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 107,
+     "text": "ref:chapra1997), broken down at k1 = 0.39/d for raw wastewater (Fair et al."
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 129,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
     }
    ]
   },
@@ -1067,9 +1494,34 @@
    "citation": "Chapra, S. C., Pelletier, G. J., and Tao, H. (2008). QUAL2K: A Modeling Framework for Simulating River and Stream Water Quality, Version 2.11: Documentation and Users Manual. Civil and Environmental Engineering Department, Tufts University, Medford, Massachusetts; 16 December 2008. https://csdms.colorado.edu/csdms_wiki/images/Q2KDocv2_11b8.pdf",
    "used": [
     {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 28,
+     "text": "QUAL2K gives them (ref:chapra2008qual2k);"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 310,
+     "text": "ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 321,
+     "text": "(APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 75,
      "text": "\"Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); \""
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 254,
+     "text": "\"O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 \""
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 264,
+     "text": "\"APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)\","
     },
     {
      "file": "python/fdmr_plugins/river_routing/heat.py",
@@ -1080,6 +1532,16 @@
      "file": "python/fdmr_plugins/river_routing/heat.py",
      "line": 42,
      "text": "CLOUD_LONGWAVE = 0.17  # sky long-wave times (1 + 0.17 C^2) for cloud C (QUAL2K, ref:chapra2008qual2k, after TVA 1972, ref:tva1972)"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 111,
+     "text": "(QUAL2K eq. 156, ref:chapra2008qual2k), theta 1.024 (Bowie et al. p. 126)."
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 129,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
     }
    ]
   },
@@ -1096,7 +1558,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 137,
+     "line": 172,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     }
    ]
@@ -1113,18 +1575,28 @@
    "citation": "Chow, V. T. (1959). Open-Channel Hydraulics. McGraw-Hill, New York; reprinted by The Blackburn Press, Caldwell, New Jersey (ISBN 978-1-932846-18-8). https://blackburnpress.com/ophy.html",
    "used": [
     {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 378,
+     "text": "ref:chow1959), the hydraulic radius taken as the depth (a wide channel)."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 64,
      "text": "\"Chow 1959, Open-Channel Hydraulics, chapters 5-6 (ref:chow1959); each region's width, slope and roughness \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 139,
+     "line": 165,
+     "text": "\"(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); \""
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 174,
      "text": "\"Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 158,
+     "line": 193,
      "text": "\"Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)\", \"fdmr_plugins.canal, fdmr_runner.canals\")],"
     },
     {
@@ -1208,7 +1680,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 148,
+     "line": 183,
      "text": "\"stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); \""
     }
    ]
@@ -1232,8 +1704,13 @@
     },
     {
      "file": "docs/specification.md",
-     "line": 489,
+     "line": 491,
      "text": "Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi"
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 112,
+     "text": "\"Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and \""
     }
    ]
   },
@@ -1256,6 +1733,30 @@
    ]
   },
   {
+   "key": "dartnell2014",
+   "authors": "Dartnell, P., Cochrane, G. R., and Finlayson, D. P.",
+   "year": 2014,
+   "title": "Bathymetry, acoustic backscatter, and seafloor character of Farallon Escarpment and Rittenburg Bank, northern California",
+   "kind": "report",
+   "in": "U.S. Geological Survey Open-File Report 2014-1234",
+   "url": "https://pubs.usgs.gov/of/2014/1234/",
+   "note": "Reson 7111 multibeam from NOAA R/V Fulmar, September 2011: the Farallon Escarpment at 10 m (6.7 MB zip) and Rittenburg Bank at 2 m (18 MB), NAD83(CORS96) UTM 10, NAVD88; -123.43 to -123.07, 37.65 to 37.92 N, the shelf break west of the Farallones. Public domain.",
+   "checked": "Data catalog and metadata read; zips HTTP 200, 29 Nov 2026",
+   "citation": "Dartnell, P., Cochrane, G. R., and Finlayson, D. P. (2014). Bathymetry, acoustic backscatter, and seafloor character of Farallon Escarpment and Rittenburg Bank, northern California. U.S. Geological Survey Open-File Report 2014-1234. https://pubs.usgs.gov/of/2014/1234/",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 91,
+     "text": "ref = \"dartnell2014\"  # ref:dartnell2014"
+    },
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 102,
+     "text": "ref = \"dartnell2014\"  # ref:dartnell2014"
+    }
+   ]
+  },
+  {
    "key": "delong1997fourpt",
    "authors": "DeLong, L. L., Thompson, D. B. and Lee, J. K.",
    "year": 1997,
@@ -1271,6 +1772,11 @@
      "file": "crates/fdmr-math/src/saint_venant/mod.rs",
      "line": 4,
      "text": "(DeLong, Thompson and Lee 1997, ref:delong1997fourpt)."
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 112,
+     "text": "\"Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and \""
     }
    ]
   },
@@ -1315,12 +1821,12 @@
     },
     {
      "file": "crates/fdmr-math/src/parcel.rs",
-     "line": 99,
+     "line": 218,
      "text": "depth H changes, ∇K + K ∇H / H (Dimou and Adams 1993, ref:dimou1993;"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 192,
+     "line": 227,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -1339,7 +1845,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 394,
+     "line": 500,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -1415,6 +1921,159 @@
    ]
   },
   {
+   "key": "etkin2007",
+   "authors": "Etkin, D. S., French-McCay, D., and Michel, J.",
+   "year": 2007,
+   "title": "Review of the State-of-the-Art on Modeling Interactions between Spilled Oil and Shorelines for the Development of Algorithms for Oil Spill Risk Analysis Modeling",
+   "kind": "report",
+   "in": "US Minerals Management Service, OCS Study MMS 2007-063",
+   "url": "https://www.boem.gov/sites/default/files/uploadedFiles/BOEM/Environmental_Stewardship/Environmental_Assessment/Oil_Spill_Modeling/2007-063-ModelingInteractions.pdf",
+   "note": "Reproduces Gundlach 1987's holding capacities (Tables 4-6, pp. 14-15) and Gundlach and Reed 1986's removal by shore type, M = M0 exp(-Kf t), Kf per day (Table O1, pp. 124-125).",
+   "checked": "Report read, pp. 14-15 and 124-125, 29 Nov 2026",
+   "citation": "Etkin, D. S., French-McCay, D., and Michel, J. (2007). Review of the State-of-the-Art on Modeling Interactions between Spilled Oil and Shorelines for the Development of Algorithms for Oil Spill Risk Analysis Modeling. US Minerals Management Service, OCS Study MMS 2007-063. https://www.boem.gov/sites/default/files/uploadedFiles/BOEM/Environmental_Stewardship/Environmental_Assessment/Oil_Spill_Modeling/2007-063-ModelingInteractions.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 166,
+     "text": "\"each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 521,
+     "text": "\"Etkin et al. 2007 Tables 4-6, ref:etkin2007)\","
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 36,
+     "text": "ref:etkin2007, Tables 4-6) and the water takes it back at the shore's"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 58,
+     "text": "\"marsh-edge\" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 59,
+     "text": "\"mudflat\" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 60,
+     "text": "\"sand-beach\" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 61,
+     "text": "\"gravel-bar\" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 77,
+     "text": "\"marsh-edge\" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 78,
+     "text": "\"mudflat\" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 79,
+     "text": "\"sand-beach\" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 80,
+     "text": "\"gravel-bar\" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 94,
+     "text": "\"marsh-edge\" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 95,
+     "text": "\"mudflat\" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 96,
+     "text": "\"sand-beach\" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 97,
+     "text": "\"gravel-bar\" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = \"ref:etkin2007\" }"
+    }
+   ]
+  },
+  {
+   "key": "fingas2013",
+   "authors": "Fingas, M. F.",
+   "year": 2013,
+   "title": "Modeling Oil and Petroleum Evaporation",
+   "kind": "paper",
+   "in": "Journal of Petroleum Science Research 2(3), 104-115",
+   "url": "https://ia801505.us.archive.org/28/items/JPSR10085/JPSR10085.pdf",
+   "note": "Evaporation laws by oil, %Ev = (a + b T) ln t or sqrt t, t in minutes, measured at 1.5 mm slick thickness: eqs. 33-37 p. 111, Table 2 p. 112. No sourced maximum: modellers set one 'artificially' (p. 113).",
+   "checked": "Full text read (open copy), pp. 111-113, 29 Nov 2026",
+   "citation": "Fingas, M. F. (2013). Modeling Oil and Petroleum Evaporation. Journal of Petroleum Science Research 2(3), 104-115. https://ia801505.us.archive.org/28/items/JPSR10085/JPSR10085.pdf",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 24,
+     "text": "(Fingas 2013, ref:fingas2013);"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 37,
+     "text": "How evaporation grows with time (Fingas 2013, ref:fingas2013): most oils"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 47,
+     "text": "water's temperature T, °C (Fingas 2013, ref:fingas2013), up to `most`."
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 241,
+     "text": "\"Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; each oil's a and b from NOAA's ADIOS Oil \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 25,
+     "text": "on slicks 1.5 mm thick (ref:fingas2013, p. 112) and have no sourced"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 55,
+     "text": "sources = [\"ref:adios_ec00507\", \"ref:fingas2013\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 72,
+     "text": "about three times faster at 15 C (ref:fingas2013, Table 2): diesels differ."
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 74,
+     "text": "sources = [\"ref:adios_ec00567\", \"ref:fingas2013\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 90,
+     "text": "evaporation = { law = \"logarithmic\", a = 13.2, b = 0.21, most = 1.0, source = \"ref:fingas2013\" }  # Table 2, p. 112"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 91,
+     "text": "sources = [\"ref:adios_ad02153\", \"ref:fingas2013\"]"
+    }
+   ]
+  },
+  {
    "key": "fischer1966",
    "authors": "Fischer, H. B.",
    "year": 1966,
@@ -1475,11 +2134,6 @@
      "file": "python/fdmr_plugins/river_routing/fields.py",
      "line": 141,
      "text": "scales, 1.8 U l^2 / (r u*) (Fischer 1966, ref:fischer1966, eq. 57: Taylor's"
-    },
-    {
-     "file": "tools/validation/rhine_dye/simulate.py",
-     "line": 33,
-     "text": "eps = 0.23 d u*, Elder's lateral mixing as Fischer adopts it (ref:fischer1966,"
     }
    ]
   },
@@ -1496,7 +2150,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 389,
+     "line": 495,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -1514,9 +2168,29 @@
    "citation": "Fischer, H. B., List, E. J., Koh, R. C. Y., Imberger, J., and Brooks, N. H. (1979). Mixing in Inland and Coastal Waters. Academic Press, New York. ISBN 0-12-258150-4. https://doi.org/10.1016/C2009-0-22051-4",
    "used": [
     {
+     "file": "crates/fdmr-compute/src/network/banks.rs",
+     "line": 56,
+     "text": "lateral mixing 0.6 d u* (Fischer et al. 1979, ref:fischer1979), u* by"
+    },
+    {
      "file": "crates/fdmr-math/src/dispersion.rs",
      "line": 4,
      "text": "Coastal Waters* (Academic Press, 1979; ref:fischer1979), chapter 5; Fischer,"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 32,
+     "text": "(`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979)."
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 360,
+     "text": "channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 370,
+     "text": "1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear"
     },
     {
      "file": "python/fdmr_plugins/fvcom/mesh.py",
@@ -1535,13 +2209,13 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 191,
-     "text": "\"Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term \""
+     "line": 164,
+     "text": "\"Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law \""
     },
     {
-     "file": "tools/validation/rhine_dye/simulate.py",
-     "line": 32,
-     "text": "(ref:fischer1979, chapter 5; fdmr_math::dispersion::fischer_k) when"
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 226,
+     "text": "\"Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term \""
     },
     {
      "file": "ui/src/compute/worker.ts",
@@ -1571,6 +2245,25 @@
      "file": "tools/validation/experiments/results.md",
      "line": 61,
      "text": "Salinity comes from DWR's continuous stations, edi.2385.1 (ref:frantzich2026ncro), and from the CEMP stations at Franks Tract and Threemile Slough, edi.1177.9 (ref:nelson2026cemp)."
+    }
+   ]
+  },
+  {
+   "key": "fregoso2017",
+   "authors": "Fregoso, T. A., Wang, R.-F., Ateljevich, E., and Jaffe, B. E.",
+   "year": 2017,
+   "title": "San Francisco Bay-Delta bathymetric/topographic digital elevation model (DEM)",
+   "kind": "data",
+   "in": "U.S. Geological Survey data release (with Open-File Report 2017-1067)",
+   "doi": "10.5066/F7GH9G27",
+   "note": "10 m, NAD83 UTM 10, NAVD88; -122.768 to -121.199, 37.364 to 38.800 N: the Bay, the whole Delta and the Gate. Public domain. ScienceBase refuses scripted downloads (HTTP 403), so DWR's 4.3, built on it, is used (ref:dwr_baydelta_dem).",
+   "checked": "USGS CMGDS metadata page read; ScienceBase download refused (403) to curl and Python, 29 Nov 2026",
+   "citation": "Fregoso, T. A., Wang, R.-F., Ateljevich, E., and Jaffe, B. E. (2017). San Francisco Bay-Delta bathymetric/topographic digital elevation model (DEM). U.S. Geological Survey data release (with Open-File Report 2017-1067). https://doi.org/10.5066/F7GH9G27",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 151,
+     "text": "USGS Bay-Delta 10 m DEM (Fregoso et al. 2017, ref:fregoso2017) and the"
     }
    ]
   },
@@ -1627,7 +2320,7 @@
     },
     {
      "file": "docs/format.md",
-     "line": 116,
+     "line": 123,
      "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
     },
     {
@@ -1636,13 +2329,23 @@
      "text": "(Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press)."
     },
     {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 43,
+     "text": "ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 236,
+     "text": "\"\"\"Godin's filter (ref:godin1972), the engine's own (fdmr_py.godin): the"
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 170,
+     "line": 205,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
      "file": "python/fdmr_runner/delta.py",
-     "line": 306,
+     "line": 312,
      "text": "Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily"
     },
     {
@@ -1662,8 +2365,110 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 332,
+     "line": 339,
      "text": "flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta."
+    }
+   ]
+  },
+  {
+   "key": "csmp_ds781",
+   "authors": "Golden, N. E., and Cochrane, G. R. (compilers); U.S. Geological Survey and California State University Monterey Bay Seafloor Mapping Lab",
+   "year": 2013,
+   "title": "California Seafloor Mapping Program data catalog: bathymetry, backscatter and seafloor character of California's state waters",
+   "kind": "data",
+   "in": "U.S. Geological Survey Data Series 781",
+   "url": "https://pubs.usgs.gov/ds/781/",
+   "note": "2 m multibeam bathymetry, GeoTIFF, UTM zone 10, NAD83 and NAVD88 (Offshore of Half Moon Bay's metadata says WGS84), state waters only (3 nmi). Blocks used: Offshore of San Francisco (OFR 2015-1068, holding the CSUMB Golden Gate survey), Pacifica (OFR 2014-1260), Half Moon Bay (OFR 2014-1214), Bolinas (OFR 2015-1135), Drakes Bay (OFR 2015-1041), Point Reyes (OFR 2015-1114), Tomales Point (OFR 2015-1088): 36-117 MB a block. Public domain; not for navigation.",
+   "checked": "Each block's data catalog page and zip (HTTP 200, size), 29 Nov 2026",
+   "citation": "Golden, N. E., and Cochrane, G. R. (compilers); U.S. Geological Survey and California State University Monterey Bay Seafloor Mapping Lab (2013). California Seafloor Mapping Program data catalog: bathymetry, backscatter and seafloor character of California's state waters. U.S. Geological Survey Data Series 781. https://pubs.usgs.gov/ds/781/",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 73,
+     "text": "ref = \"csmp_ds781\"  # ref:csmp_ds781"
+    }
+   ]
+  },
+  {
+   "key": "gundlach1987",
+   "authors": "Gundlach, E. R.",
+   "year": 1987,
+   "title": "Oil-holding capacities and removal coefficients for different shoreline types to computer simulate spills in coastal waters",
+   "kind": "paper",
+   "in": "International Oil Spill Conference Proceedings 1987(1), 451-457",
+   "doi": "10.7901/2169-3358-1987-1-451",
+   "cited_via": "etkin2007",
+   "checked": "Crossref record of the DOI, 29 Nov 2026; the text itself not read (its tables read as Etkin et al. 2007 reproduce them)",
+   "citation": "Gundlach, E. R. (1987). Oil-holding capacities and removal coefficients for different shoreline types to computer simulate spills in coastal waters. International Oil Spill Conference Proceedings 1987(1), 451-457. https://doi.org/10.7901/2169-3358-1987-1-451 (Cited as in etkin2007.)",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 520,
+     "text": "\"how much oil a metre of shore holds, by shore type and oil viscosity (Gundlach 1987, ref:gundlach1987, in \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 35,
+     "text": "capacity, Gundlach 1987, ref:gundlach1987, as Etkin et al. 2007 give it,"
+    }
+   ]
+  },
+  {
+   "key": "gupta2009",
+   "authors": "Gupta, H. V., Kling, H., Yilmaz, K. K., and Martinez, G. F.",
+   "year": 2009,
+   "title": "Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling",
+   "kind": "paper",
+   "in": "Journal of Hydrology 377(1-2), 80-91",
+   "doi": "10.1016/j.jhydrol.2009.08.003",
+   "note": "The Kling-Gupta efficiency (eq. 9), one of the standard measures (python/fdmr_plugins/measures.py, #103).",
+   "checked": "Crossref record of the DOI, 29 Nov 2026",
+   "citation": "Gupta, H. V., Kling, H., Yilmaz, K. K., and Martinez, G. F. (2009). Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling. Journal of Hydrology 377(1-2), 80-91. https://doi.org/10.1016/j.jhydrol.2009.08.003",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 23,
+     "text": "(Gupta et al. 2009, ref:gupta2009, eq. 9). Its beta"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 121,
+     "text": "\"\"\"Kling-Gupta efficiency (ref:gupta2009, eq. 9).\"\"\""
+    },
+    {
+     "file": "tools/validation/solver/driver_126.py",
+     "line": 21,
+     "text": "bias, RMSE, correlation and Kling-Gupta efficiency (ref:gupta2009)."
+    },
+    {
+     "file": "tools/validation/solver/driver_126.py",
+     "line": 56,
+     "text": "correlation, Kling-Gupta efficiency, ref:gupta2009, and the rest) of a"
+    },
+    {
+     "file": "tools/validation/transport/README.md",
+     "line": 8,
+     "text": "Measures from `fdmr_plugins.measures` (#103): bias is model less measured; KGE the Kling-Gupta efficiency (ref:gupta2009). EC in µS/cm."
+    },
+    {
+     "file": "tools/validation/transport/baseline_124.py",
+     "line": 15,
+     "text": "(fdmr_plugins.measures, ref:gupta2009), and the mean absolute difference the"
+    },
+    {
+     "file": "tools/validation/transport/baseline_124.py",
+     "line": 47,
+     "text": "correlation, Kling-Gupta efficiency, ref:gupta2009, and the rest) of a"
+    },
+    {
+     "file": "tools/validation/transport/transport_124.py",
+     "line": 14,
+     "text": "ref:gupta2009) and the mean absolute difference. A fit is better or worse"
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 45,
+     "text": "(\"kge\", \"Kling-Gupta efficiency, from r, the ratio of spreads and the ratio of means; none where the observed mean is near zero (a tidal flow)\", \"ref:gupta2009\"),"
     }
    ]
   },
@@ -1716,6 +2521,79 @@
    ]
   },
   {
+   "key": "dwr2022dsm2cal",
+   "authors": "He, M., Zhou, Y., Tom, B., Nader-Tehrani, P., and Sandhu, N.",
+   "year": 2022,
+   "title": "Chapter 1: DSM2 V8.2.0 Calibration",
+   "kind": "chapter",
+   "in": "Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 43rd Annual Progress Report to the State Water Resources Control Board, California Department of Water Resources, Bay-Delta Office, June 2022",
+   "url": "https://water.ca.gov/-/media/DWR-Website/Web-Pages/Library/Modeling-And-Analysis/Files/Modeling-and-Analysis-PDFs/2022-Bay-Delta-Annual-Report.pdf",
+   "note": "DSM2 v8.2.0's calibration skill on Godin-filtered daily series: R2, mean error and RMSE of flow (WY2011-12) and EC (WY2010-17) (Figs 1-2, 1-6, 1-14, 1-17). A benchmark in the validation report (#103).",
+   "checked": "Report read, 29 Nov 2026",
+   "citation": "He, M., Zhou, Y., Tom, B., Nader-Tehrani, P., and Sandhu, N. (2022). Chapter 1: DSM2 V8.2.0 Calibration. Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 43rd Annual Progress Report to the State Water Resources Control Board, California Department of Water Resources, Bay-Delta Office, June 2022. https://water.ca.gov/-/media/DWR-Website/Web-Pages/Library/Modeling-And-Analysis/Files/Modeling-and-Analysis-PDFs/2022-Bay-Delta-Annual-Report.pdf",
+   "used": [
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 10,
+     "text": "source = \"ref:dwr2022dsm2cal, Fig 1-2(d), p. 1-12\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 20,
+     "text": "source = \"ref:dwr2022dsm2cal, Fig 1-6(d), p. 1-16\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 30,
+     "text": "source = \"ref:dwr2022dsm2cal, Fig 1-14(c), p. 1-29\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 39,
+     "text": "source = \"ref:dwr2022dsm2cal, Fig 1-17(c), p. 1-32\""
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 87,
+     "text": "held_out = \"the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, ref:dwr2022dsm2cal); 2015 is inside it\""
+    }
+   ]
+  },
+  {
+   "key": "hess2003",
+   "authors": "Hess, K. W., Gross, T. F., Schmalz, R. A., Kelley, J. G. W., Aikman, F., III, Wei, E., and Vincent, M. S.",
+   "year": 2003,
+   "title": "NOS Standards for Evaluating Operational Nowcast and Forecast Hydrodynamic Model Systems",
+   "kind": "report",
+   "in": "NOAA Technical Report NOS CS 17, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD",
+   "url": "https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_017_SkillAss_Standards_2003.pdf",
+   "note": "NOAA's skill criteria for its forecast systems: central frequency CF(X) >= 90% with X = 15 cm for water level, 26 cm/s for current speed, 3.5 for salinity (sections 2.7, 3.2, 5). The central frequency in python/fdmr_plugins/measures.py (#103).",
+   "checked": "Report read, 29 Nov 2026",
+   "citation": "Hess, K. W., Gross, T. F., Schmalz, R. A., Kelley, J. G. W., Aikman, F., III, Wei, E., and Vincent, M. S. (2003). NOS Standards for Evaluating Operational Nowcast and Forecast Hydrodynamic Model Systems. NOAA Technical Report NOS CS 17, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD. https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_017_SkillAss_Standards_2003.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 30,
+     "text": "standard for its forecast systems, CF; Hess et al. 2003, ref:hess2003);"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 149,
+     "text": "\"\"\"The share of pairs whose error is within +-tolerance (ref:hess2003).\"\"\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 97,
+     "text": "source = \"ref:hess2003, sections 2.7, 3.2 and 5\""
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 49,
+     "text": "(\"CF\", \"central frequency, the share of errors within ±X (NOAA's criterion: at least 90%)\", \"ref:hess2003\"),"
+    }
+   ]
+  },
+  {
    "key": "heublein2017",
    "authors": "Heublein, J. C., Bellmer, R. J., Chase, R. D., Doukakis, P., Gingras, M., Hampton, D., Israel, J. A., Jackson, Z. J., Johnson, R. C., Langness, O. P., Luis, S., Mora, E., Moser, M. L., Rohrbach, L., Seesholtz, A. M., Sommer, T., and Stuart, J. S.",
    "year": 2017,
@@ -1729,7 +2607,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 177,
+     "line": 212,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -1797,6 +2675,30 @@
    ]
   },
   {
+   "key": "iho_s57",
+   "authors": "International Hydrographic Organization",
+   "year": 2000,
+   "title": "IHO Transfer Standard for Digital Hydrographic Data, S-57 Edition 3.1, Appendix A: IHO Object Catalogue",
+   "kind": "standard",
+   "in": "International Hydrographic Bureau, Monaco",
+   "url": "https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf",
+   "note": "The object classes (TSSLPT, PRCARE, ACHARE, FAIRWY, DRGARE, WRECKS, OBSTRN and the rest) and their attributes' coded values, as GDAL's S-57 driver carries them (s57objectclasses.csv, s57attributes.csv).",
+   "checked": "Class codes checked against GDAL's s57objectclasses.csv and the cells read, 29 Nov 2026",
+   "citation": "International Hydrographic Organization (2000). IHO Transfer Standard for Digital Hydrographic Data, S-57 Edition 3.1, Appendix A: IHO Object Catalogue. International Hydrographic Bureau, Monaco. https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/charts.toml",
+     "line": 19,
+     "text": "and coded attributes are S-57's (ref:iho_s57). NOAA's Environmental"
+    },
+    {
+     "file": "tools/enc.py",
+     "line": 45,
+     "text": "Coded S-57 attribute values in words (IHO S-57 Edition 3.1, Appendix A, ref:iho_s57,"
+    }
+   ]
+  },
+  {
    "key": "jassby1995",
    "authors": "Jassby, A. D., Kimmerer, W. J., Monismith, S. G., Armor, C., Cloern, J. E., Powell, T. M., Schubel, J. R., and Vendlinski, T. J.",
    "year": 1995,
@@ -1809,7 +2711,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 169,
+     "line": 204,
      "text": "\"Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm \""
     },
     {
@@ -1837,7 +2739,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 378,
+     "line": 484,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -1861,7 +2763,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 203,
+     "line": 272,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -1885,7 +2787,7 @@
    "used": [
     {
      "file": "docs/format.md",
-     "line": 80,
+     "line": 81,
      "text": "`bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na"
     },
     {
@@ -1895,7 +2797,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 203,
+     "line": 272,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -1980,7 +2882,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 177,
+     "line": 212,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -2038,7 +2940,17 @@
     },
     {
      "file": "python/fdmr_runner/bay.py",
-     "line": 651,
+     "line": 667,
+     "text": "ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents"
+    },
+    {
+     "file": "python/fdmr_runner/bay.py",
+     "line": 667,
+     "text": "ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents"
+    },
+    {
+     "file": "python/fdmr_runner/bay.py",
+     "line": 667,
      "text": "ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents"
     }
    ]
@@ -2076,7 +2988,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 185,
+     "line": 220,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -2093,6 +3005,11 @@
      "file": "tools/validation/blooms/results.md",
      "line": 3,
      "text": "Data.** Kurobe, Lehman, Lesmeister and Teh (2022), EDI edi.1076.1 (ref:kurobe2022). The table's MD5 matches EDI's record."
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 122,
+     "text": "data = \"ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys\""
     }
    ]
   },
@@ -2109,7 +3026,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 378,
+     "line": 484,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -2132,7 +3049,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 148,
+     "line": 183,
      "text": "\"stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); \""
     }
    ]
@@ -2155,7 +3072,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 147,
+     "line": 182,
      "text": "\"the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), \""
     },
     {
@@ -2179,7 +3096,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 185,
+     "line": 220,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -2231,6 +3148,44 @@
    ]
   },
   {
+   "key": "mancini1978",
+   "authors": "Mancini, J. L.",
+   "year": 1978,
+   "title": "Numerical Estimates of Coliform Mortality Rates Under Various Conditions",
+   "kind": "paper",
+   "in": "Journal of the Water Pollution Control Federation 50(11), 2477-2484",
+   "cited_via": "bowie1985",
+   "checked": "Citation as Bowie et al. 1985 list it, 29 Nov 2026; the paper itself not read",
+   "citation": "Mancini, J. L. (1978). Numerical Estimates of Coliform Mortality Rates Under Various Conditions. Journal of the Water Pollution Control Federation 50(11), 2477-2484. (Cited as in bowie1985.)",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 30,
+     "text": "Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);"
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 334,
+     "text": "Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al."
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 260,
+     "text": "\"Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)\","
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 112,
+     "text": "Bacteria die off by Mancini's law in the dark (ref:mancini1978): sunlight"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 129,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+    }
+   ]
+  },
+  {
    "key": "manning2015egu",
    "authors": "Manning, A. J., and Schoellhamer, D. H.",
    "year": 2015,
@@ -2243,7 +3198,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 372,
+     "line": 478,
      "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
     }
    ]
@@ -2261,7 +3216,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 386,
+     "line": 492,
      "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
     }
    ]
@@ -2548,6 +3503,16 @@
      "file": "regions/test-colorado/region.toml",
      "line": 21,
      "text": "bed_slope = 1.47e-3   # NHDPlus V2 slope, length-weighted over 193 flowlines, 144.8 km down from COMID 20733845 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges giv"
+    },
+    {
+     "file": "tools/validation/storm_inflow/README.md",
+     "line": 20,
+     "text": "2. **The drainage area entering along it, and where.** From NHDPlus V2 (ref:nhdplus), read through NLDI (ref:nldi) and the USGS GeoServer: the main stem's total drainage area at the foot less the top'"
+    },
+    {
+     "file": "tools/validation/storm_inflow/rank.py",
+     "line": 17,
+     "text": "NHDPlus V2 flowlines along each reach (ref:nhdplus, through NLDI,"
     }
    ]
   },
@@ -2591,6 +3556,29 @@
      "file": "python/fdmr_adapters/openet.py",
      "line": 11,
      "text": "References: ref:openet, and the method: ref:melton2022openet (references.toml)."
+    }
+   ]
+  },
+  {
+   "key": "metcalf2003",
+   "authors": "Metcalf and Eddy, Inc.",
+   "year": 2003,
+   "title": "Wastewater Engineering: Treatment and Reuse (4th edition)",
+   "kind": "book",
+   "in": "McGraw-Hill, New York",
+   "cited_via": "rossman2016",
+   "checked": "Cited as Rossman and Huber 2016 Table 2-8 cite it, 29 Nov 2026; the book not read",
+   "citation": "Metcalf and Eddy, Inc. (2003). Wastewater Engineering: Treatment and Reuse (4th edition). McGraw-Hill, New York. (Cited as in rossman2016.)",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 101,
+     "text": "ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 129,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
     }
    ]
   },
@@ -2639,6 +3627,35 @@
      "file": "regions/sf-bay-delta/overlays.toml",
      "line": 16,
      "text": "records CDEC's CX2 method and these station distances. ref:muellersolger2012"
+    }
+   ]
+  },
+  {
+   "key": "nash1970",
+   "authors": "Nash, J. E., and Sutcliffe, J. V.",
+   "year": 1970,
+   "title": "River flow forecasting through conceptual models part I: A discussion of principles",
+   "kind": "paper",
+   "in": "Journal of Hydrology 10(3), 282-290",
+   "doi": "10.1016/0022-1694(70)90255-6",
+   "note": "The Nash-Sutcliffe efficiency, one of the standard measures (python/fdmr_plugins/measures.py, #103).",
+   "checked": "Crossref record of the DOI, 29 Nov 2026",
+   "citation": "Nash, J. E., and Sutcliffe, J. V. (1970). River flow forecasting through conceptual models part I: A discussion of principles. Journal of Hydrology 10(3), 282-290. https://doi.org/10.1016/0022-1694(70)90255-6",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 19,
+     "text": "sum (Nash and Sutcliffe 1970, ref:nash1970): 1 is perfect, 0 no better"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 114,
+     "text": "\"\"\"Nash-Sutcliffe efficiency (ref:nash1970).\"\"\""
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 44,
+     "text": "(\"nse\", \"Nash-Sutcliffe efficiency: 1 perfect, 0 no better than the observed mean\", \"ref:nash1970\"),"
     }
    ]
   },
@@ -2692,7 +3709,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 394,
+     "line": 500,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -2786,6 +3803,30 @@
    ]
   },
   {
+   "key": "noaa2002fate",
+   "authors": "NOAA Hazardous Materials Response Division",
+   "year": 2002,
+   "title": "Trajectory Analysis Handbook: Fate of Spilled Oil",
+   "kind": "report",
+   "in": "NOAA Office of Response and Restoration, Seattle",
+   "url": "https://webarchive.library.unt.edu/eot2008/20080916130436/http://response.restoration.noaa.gov/book_shelf/933_fate.pdf",
+   "note": "p. 12: under 0.1% (very heavy oil) to 2% (gasoline) of a spill's volume dissolves; p. 13: oils weather before they emulsify.",
+   "checked": "Archived copy read, pp. 12-13, 29 Nov 2026",
+   "citation": "NOAA Hazardous Materials Response Division (2002). Trajectory Analysis Handbook: Fate of Spilled Oil. NOAA Office of Response and Restoration, Seattle. https://webarchive.library.unt.edu/eot2008/20080916130436/http://response.restoration.noaa.gov/book_shelf/933_fate.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 516,
+     "text": "\"under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 30,
+     "text": "a spill's volume dissolves (ref:noaa2002fate, p. 12). The rest stays afloat,"
+    }
+   ]
+  },
+  {
    "key": "ghcnh",
    "authors": "NOAA National Centers for Environmental Information",
    "year": 2026,
@@ -2844,6 +3885,25 @@
      "file": "tools/validation/solver/README.md",
      "line": 392,
      "text": "Stockton airport.** The nearest station already in the store is Stockton airport's ASOS (GHCNh USW00023237, ref:ghcnh), 37 km east-southeast of the tract."
+    }
+   ]
+  },
+  {
+   "key": "ncei_cudem",
+   "authors": "NOAA National Centers for Environmental Information, and CIRES",
+   "year": 2014,
+   "title": "Continuously Updated Digital Elevation Model (CUDEM): 1/9 arc-second resolution bathymetric-topographic tiles",
+   "kind": "data",
+   "in": "NOAA NCEI; NOAA Digital Coast (dataset 8483)",
+   "doi": "10.25921/ds9v-ky35",
+   "note": "About 3 m (0.0000309 degrees), NAD83, NAVD88, 0.25 degree GeoTIFF tiles of 124-223 MB; the San Francisco tiles are versions 2022v1 and 2023v1, Marin and Point Reyes 2025v1. No tile at the Farallones (37.50-37.75 N, -123.25 to -122.75) and none east of -121.75. Not subject to copyright in the US. Confirmed, not used (regions/sf-bay-delta/seabed.toml says why).",
+   "checked": "Tile index and URL list on the NOAA coastal lidar bucket, metadata XML, 29 Nov 2026",
+   "citation": "NOAA National Centers for Environmental Information, and CIRES (2014). Continuously Updated Digital Elevation Model (CUDEM): 1/9 arc-second resolution bathymetric-topographic tiles. NOAA NCEI; NOAA Digital Coast (dataset 8483). https://doi.org/10.25921/ds9v-ky35",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 144,
+     "text": "NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a"
     }
    ]
   },
@@ -2916,6 +3976,25 @@
      "file": "regions/sf-bay-delta/flood_stages.toml",
      "line": 10,
      "text": "gauge stated on NGVD29, NOAA's NCAT shift (VERTCON, ref:ngs_ncat) at the"
+    }
+   ]
+  },
+  {
+   "key": "ncei_central_california_dem",
+   "authors": "NOAA National Geophysical Data Center (now NCEI)",
+   "year": 2010,
+   "title": "Central California 1 arc-second NAVD 88 coastal digital elevation model",
+   "kind": "data",
+   "in": "NOAA National Centers for Environmental Information, tsunami inundation DEMs",
+   "url": "https://www.ngdc.noaa.gov/thredds/fileServer/regional/central_california_1_navd88_2010.nc",
+   "note": "About 30 m, WGS84, NAVD88; -124.0 to -121.85, 37.0 to 38.75 N: the Farallones and the shelf break. netCDF, 195 MB. A MHW version is also published. How it was made: ref:ncei_sfbay_dem. Not subject to copyright in the US; not for navigation.",
+   "checked": "NCEI metadata (the MHW twin, gov.noaa.ngdc.mgg.dem:739) and file (HTTP 200, size), 29 Nov 2026",
+   "citation": "NOAA National Geophysical Data Center (now NCEI) (2010). Central California 1 arc-second NAVD 88 coastal digital elevation model. NOAA National Centers for Environmental Information, tsunami inundation DEMs. https://www.ngdc.noaa.gov/thredds/fileServer/regional/central_california_1_navd88_2010.nc",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 135,
+     "text": "ref = \"ncei_central_california_dem\"  # ref:ncei_central_california_dem"
     }
    ]
   },
@@ -2997,6 +4076,30 @@
    ]
   },
   {
+   "key": "noaa_coops_datums",
+   "authors": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)",
+   "year": 2026,
+   "title": "Datums for station 9414290, San Francisco, CA (epoch 1983-2001)",
+   "kind": "data",
+   "in": "NOAA Tides and Currents, metadata API",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric",
+   "note": "Above station datum, m: MHHW 3.602, MHW 3.416, MSL 2.773, MLLW 1.822, NAVD88 1.804; so MLLW is 0.018 m and MSL 0.969 m above NAVD88 at the Gate.",
+   "checked": "Read from the API, 29 Nov 2026",
+   "citation": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). Datums for station 9414290, San Francisco, CA (epoch 1983-2001). NOAA Tides and Currents, metadata API. https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 14,
+     "text": "(ref:noaa_coops_datums); in the Delta the tidal datums stand well apart"
+    },
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 54,
+     "text": "above NAVD88 at the Gate (ref:noaa_coops_datums), so the survey's depth"
+    }
+   ]
+  },
+  {
    "key": "noaa_coops_mdapi",
    "authors": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)",
    "year": 2026,
@@ -3046,7 +4149,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 137,
+     "line": 172,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     },
     {
@@ -3540,6 +4643,189 @@
    ]
   },
   {
+   "key": "noaa_bluetopo",
+   "authors": "NOAA Office of Coast Survey",
+   "year": 2026,
+   "title": "BlueTopo: a compilation of the best available public bathymetry",
+   "kind": "data",
+   "in": "NOAA Office of Coast Survey, National Bathymetric Source; AWS Open Data (noaa-ocs-nationalbathymetry-pds)",
+   "url": "https://nauticalcharts.noaa.gov/data/bluetopo_specs.html",
+   "note": "Tiles of elevation, uncertainty and contributing survey, UTM on NAD83(2011), NAVD88; nominally 4 m here (one 16 m tile), the Bay and offshore past the Farallones to about -123.375; 39 tiles in the Delta not yet delivered (Nov 2026). 221 tiles, 1.43 GB, in the region's box. CC0 1.0; credit asked as 'NOAA Office of Coast Survey BlueTopo product'. On the slope the grid is built from coarse surveys (mean uncertainty near 100 m in one tile read).",
+   "checked": "Specification page, tile scheme BlueTopo_Tile_Scheme_20261127_165118.gpkg and one tile's GeoTIFF tags read, 29 Nov 2026",
+   "citation": "NOAA Office of Coast Survey (2026). BlueTopo: a compilation of the best available public bathymetry. NOAA Office of Coast Survey, National Bathymetric Source; AWS Open Data (noaa-ocs-nationalbathymetry-pds). https://nauticalcharts.noaa.gov/data/bluetopo_specs.html",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 113,
+     "text": "ref = \"noaa_bluetopo\"  # ref:noaa_bluetopo"
+    }
+   ]
+  },
+  {
+   "key": "noaa_enc",
+   "authors": "NOAA Office of Coast Survey",
+   "year": 2026,
+   "title": "NOAA Electronic Navigational Charts (ENC), S-57, and the ENC product catalogue",
+   "kind": "data",
+   "in": "NOAA Office of Coast Survey",
+   "url": "https://www.charts.noaa.gov/ENCs/ENCs.shtml",
+   "note": "US Government works, free to use and redistribute (the cells' USERAGREEMENT.TXT); redistributed ENC data are not official NOAA ENCs and not for navigation. Each cell's edition, update and dates from the catalogue (https://www.charts.noaa.gov/ENCs/ENCProdCat.xml). The San Francisco approaches were reschemed onto NOAA's regular grid (US3CA1Gx, US4CA1Ax and 2Bx-2Dx, US5OAKxx); US3CA14M, US4CA11M and US5CA16M are cancelled.",
+   "checked": "Catalogue (28 Nov 2026 edition) read and each cell's zip fetched and read, 29 Nov 2026",
+   "citation": "NOAA Office of Coast Survey (2026). NOAA Electronic Navigational Charts (ENC), S-57, and the ENC product catalogue. NOAA Office of Coast Survey. https://www.charts.noaa.gov/ENCs/ENCs.shtml",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/charts.toml",
+     "line": 6,
+     "text": "NOAA's electronic navigational charts (S-57), public domain, ref:noaa_enc."
+    },
+    {
+     "file": "tools/enc.py",
+     "line": 23,
+     "text": "domain (references.toml, ref:noaa_enc); not for navigation. Needs pyogrio"
+    }
+   ]
+  },
+  {
+   "key": "onms_gfnms",
+   "authors": "NOAA Office of National Marine Sanctuaries",
+   "year": 2015,
+   "title": "Greater Farallones National Marine Sanctuary boundary (GIS polygon)",
+   "kind": "data",
+   "in": "NOAA Office of National Marine Sanctuaries, GIS data",
+   "url": "https://sanctuaries.noaa.gov/library/imast_gis.html",
+   "note": "gfnms_py2.zip (2.4 MB): shapefile and KML of 10 Jun 2015, NAD83 geographic, 3,295 square miles: the boundary as expanded in 2015 (formerly the Gulf of the Farallones sanctuary). 'Not for legal use'; a US Government work. Cordell Bank (cbnms_py2.zip) and Monterey Bay (mbnms_py2.zip) are on the same page.",
+   "checked": "File fetched and read, 29 Nov 2026",
+   "citation": "NOAA Office of National Marine Sanctuaries (2015). Greater Farallones National Marine Sanctuary boundary (GIS polygon). NOAA Office of National Marine Sanctuaries, GIS data. https://sanctuaries.noaa.gov/library/imast_gis.html",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/charts.toml",
+     "line": 71,
+     "text": "boundary file, ref:onms_gfnms. Its shapefile is dated 10 Jun 2015 and its"
+    }
+   ]
+  },
+  {
+   "key": "noaa_esi_centralcal",
+   "authors": "NOAA Office of Response and Restoration",
+   "year": 2006,
+   "title": "Sensitivity of Coastal Environments and Wildlife to Spilled Oil: Central California (Environmental Sensitivity Index, second edition)",
+   "kind": "data",
+   "in": "NOAA Office of Response and Restoration, ESI maps and GIS data",
+   "url": "https://response.restoration.noaa.gov/oil-and-chemical-spills/oil-spills/download-esi-maps-and-gis-data",
+   "note": "Shoreline classes used: 1A, 1B, 2A, 3A, 4, 5, 6A, 6B, 6D, 7, 8A, 8B, 8C, 9A, 10A, 10B, 10D; -123.5 to -120.375, 34.217 to 38.125 N: Point Reyes to Pescadero. File geodatabase (CentralCal_2006_GDB.zip, 15.6 MB) and shapefiles (32 MB). The Bay's own atlas is San Francisco Bay 1998. No use constraints, but not for navigation. For the phase 5 wreck's stranding (#114); not drawn yet.",
+   "checked": "Download page and metadata PDF read; files HTTP 200, 29 Nov 2026",
+   "citation": "NOAA Office of Response and Restoration (2006). Sensitivity of Coastal Environments and Wildlife to Spilled Oil: Central California (Environmental Sensitivity Index, second edition). NOAA Office of Response and Restoration, ESI maps and GIS data. https://response.restoration.noaa.gov/oil-and-chemical-spills/oil-spills/download-esi-maps-and-gis-data",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/charts.toml",
+     "line": 20,
+     "text": "Sensitivity Index shoreline for this coast (ref:noaa_esi_centralcal) is"
+    }
+   ]
+  },
+  {
+   "key": "adios_ec00507",
+   "authors": "NOAA Office of Response and Restoration; Environment and Climate Change Canada",
+   "year": 2021,
+   "title": "ADIOS Oil Database record EC00507: Alaska North Slope [2002]",
+   "kind": "data",
+   "in": "NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database",
+   "url": "https://adios.orr.noaa.gov/oils/EC00507",
+   "note": "Density 0.8663 g/mL at 15 C; evaporation (2.86 + 0.045 T) ln t; 22.6% distilled at 180 C; emulsions unstable to 22.5% evaporated, mesostable with 73% water at 30.5%.",
+   "checked": "Record read through the database's API, 29 Nov 2026",
+   "citation": "NOAA Office of Response and Restoration; Environment and Climate Change Canada (2021). ADIOS Oil Database record EC00507: Alaska North Slope [2002]. NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database. https://adios.orr.noaa.gov/oils/EC00507",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 242,
+     "text": "\"Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 511,
+     "text": "\"evaporated, ref:adios_ec00507) and shown; NOAA's PyGNOME takes up water at 6 K U^2 / d_max (Lehr et al. 2002, \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 50,
+     "text": "density = { value = 866.3, unit = \"kg/m3\", source = \"ref:adios_ec00507\" }  # 0.8663 g/mL at 15 C"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 52,
+     "text": "evaporation = { law = \"logarithmic\", a = 2.86, b = 0.045, most = 1.0, source = \"ref:adios_ec00507\" }  # (2.86 + 0.045 T) ln t, as Fingas 2013 Table 2"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 54,
+     "text": "emulsion = { onset = 0.305, y_max = 0.73, source = \"ref:adios_ec00507\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 55,
+     "text": "sources = [\"ref:adios_ec00507\", \"ref:fingas2013\"]"
+    }
+   ]
+  },
+  {
+   "key": "adios_ec00567",
+   "authors": "NOAA Office of Response and Restoration; Environment and Climate Change Canada",
+   "year": 2021,
+   "title": "ADIOS Oil Database record EC00567: Diesel [2002]",
+   "kind": "data",
+   "in": "NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database",
+   "url": "https://adios.orr.noaa.gov/oils/EC00567",
+   "note": "Density 0.831 g/mL at 15 C; evaporation (0.02 + 0.013 T) sqrt t; emulsions unstable at every weathering tested.",
+   "checked": "Record read through the database's API, 29 Nov 2026",
+   "citation": "NOAA Office of Response and Restoration; Environment and Climate Change Canada (2021). ADIOS Oil Database record EC00567: Diesel [2002]. NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database. https://adios.orr.noaa.gov/oils/EC00567",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 242,
+     "text": "\"Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table\","
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 69,
+     "text": "density = { value = 831.0, unit = \"kg/m3\", source = \"ref:adios_ec00567\" }  # 0.831 g/mL at 15 C"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 73,
+     "text": "evaporation = { law = \"square-root\", a = 0.02, b = 0.013, most = 1.0, source = \"ref:adios_ec00567\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 74,
+     "text": "sources = [\"ref:adios_ec00567\", \"ref:fingas2013\"]"
+    }
+   ]
+  },
+  {
+   "key": "adios_ad02153",
+   "authors": "NOAA Office of Response and Restoration; Jokuty, P., et al. (the record's source, Environment Canada EE-165, 1999)",
+   "year": 1999,
+   "title": "ADIOS Oil Database record AD02153: Gasoline (unleaded), Shell",
+   "kind": "data",
+   "in": "NOAA ADIOS Oil Database",
+   "url": "https://adios.orr.noaa.gov/oils/AD02153",
+   "note": "Density 750 kg/m3 at 15 C; 95% distilled at 180 C.",
+   "checked": "Record read through the database's API, 29 Nov 2026",
+   "citation": "NOAA Office of Response and Restoration; Jokuty, P., et al. (the record's source, Environment Canada EE-165, 1999) (1999). ADIOS Oil Database record AD02153: Gasoline (unleaded), Shell. NOAA ADIOS Oil Database. https://adios.orr.noaa.gov/oils/AD02153",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 88,
+     "text": "density = { value = 750.0, unit = \"kg/m3\", source = \"ref:adios_ad02153\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 91,
+     "text": "sources = [\"ref:adios_ad02153\", \"ref:fingas2013\"]"
+    }
+   ]
+  },
+  {
    "key": "noaa1998asos",
    "authors": "NOAA, Department of Defense, Federal Aviation Administration and United States Navy",
    "year": 1998,
@@ -3646,8 +4932,13 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 491,
+     "line": 498,
      "text": "hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)"
+    },
+    {
+     "file": "tools/seabed.py",
+     "line": 22,
+     "text": "Which pixels are water comes from the basemap's own OpenStreetMap water (ref:osm; the"
     }
    ]
   },
@@ -3709,12 +5000,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 124,
+     "line": 150,
      "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 686,
+     "line": 693,
      "text": "in Partheniades' form (ref:partheniades1965)"
     },
     {
@@ -3737,7 +5028,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 178,
+     "line": 213,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -3759,9 +5050,24 @@
    "citation": "Pawlowicz, R., Beardsley, B., and Lentz, S. (2002). Classical tidal harmonic analysis including error estimates in MATLAB using T_TIDE. Computers & Geosciences 28(8), 929-937. https://doi.org/10.1016/S0098-3004(02)00013-4",
    "used": [
     {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 39,
+     "text": "tabulates them, Pawlowicz et al. 2002, ref:pawlowicz2002)."
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 54,
+     "text": "Tidal constituents' speeds, degrees per hour (T_TIDE's table, ref:pawlowicz2002)."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 145,
+     "line": 180,
      "text": "\"Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; \""
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 48,
+     "text": "(\"timing\", \"the lag of best cross-correlation (positive: the model is late); tidal phase and amplitude by harmonic fit\", \"ref:pawlowicz2002\"),"
     }
    ]
   },
@@ -3799,6 +5105,21 @@
      "file": "python/fdmr_plugins/dsm2/drains.py",
      "line": 11,
      "text": "Rath, Hutton and Roy (2025, section 3.3, ref:rath2025salt) set the drains'"
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 134,
+     "text": "\"Rath, Hutton and Roy 2025, section 3.3 (ref:rath2025salt), in one pass and node by node\","
+    },
+    {
+     "file": "python/fdmr_plugins/transport/land.py",
+     "line": 14,
+     "text": "(2025, section 3.3, ref:rath2025salt) scale each drain's given salinity so"
+    },
+    {
+     "file": "python/fdmr_plugins/transport/land.py",
+     "line": 32,
+     "text": "WINDOW_S = 182.5 * 86_400  # six months, Rath et al.'s window (ref:rath2025salt, section 3.3)"
     },
     {
      "file": "tools/validation/experiments/results.md",
@@ -3926,6 +5247,50 @@
      "file": "regions/rhine-meuse/region.toml",
      "line": 5,
      "text": "from Rijkswaterstaat's open data (ref:rws_ddapi; fdmr_adapters.rws)."
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 48,
+     "text": "data = \"Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)\""
+    }
+   ]
+  },
+  {
+   "key": "rossman2016",
+   "authors": "Rossman, L. A., and Huber, W. C.",
+   "year": 2016,
+   "title": "Storm Water Management Model Reference Manual, Volume III: Water Quality",
+   "kind": "report",
+   "in": "US EPA, EPA/600/R-16/093",
+   "url": "https://nepis.epa.gov/Exe/ZyPDF.cgi/P100P2NY.PDF?Dockey=P100P2NY.PDF",
+   "note": "Table 2-8, p. 39: untreated domestic wastewater, weak, medium and strong, from Metcalf and Eddy (2003).",
+   "checked": "Manual read, Table 2-8, 29 Nov 2026",
+   "citation": "Rossman, L. A., and Huber, W. C. (2016). Storm Water Management Model Reference Manual, Volume III: Water Quality. US EPA, EPA/600/R-16/093. https://nepis.epa.gov/Exe/ZyPDF.cgi/P100P2NY.PDF?Dockey=P100P2NY.PDF",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 101,
+     "text": "ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 129,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 134,
+     "text": "bod5_mg_l = { value = 190.0, source = \"ref:rossman2016\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 142,
+     "text": "mg_l = { value = 25.0, source = \"ref:rossman2016\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 151,
+     "text": "per_100ml = { value = 1.0e5, source = \"ref:rossman2016\", note = \"the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6\" }"
     }
    ]
   },
@@ -3943,7 +5308,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 177,
+     "line": 212,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -3987,15 +5352,21 @@
    "year": 2014,
    "title": "Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS)",
    "kind": "report",
-   "in": "NOAA Technical Report NOS CS 34, Silver Spring, MD",
+   "in": "NOAA Technical Report NOS CS 34, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD, June 2014",
    "url": "https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf",
-   "checked": "PDF read 29 Nov 2026 (the boundary conditions)",
-   "citation": "Schmalz, R. A., Jr. (2014). Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS). NOAA Technical Report NOS CS 34, Silver Spring, MD. https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf",
+   "note": "SFBOFS's skill against the 1979-80 hindcast: water level RMSE by half month (Table 5.4). A benchmark in the validation report (#103).",
+   "checked": "Report read, 29 Nov 2026",
+   "citation": "Schmalz, R. A., Jr. (2014). Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS). NOAA Technical Report NOS CS 34, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD, June 2014. https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf",
    "used": [
     {
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 20,
      "text": "technical reports (ref:schmalz2014; ref:peng2014). The notice names Foreman's"
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 87,
+     "text": "source = \"ref:schmalz2014, Table 5.4, p. 279\""
     }
    ]
   },
@@ -4013,7 +5384,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 382,
+     "line": 488,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
     },
     {
@@ -4023,7 +5394,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 702,
+     "line": 709,
      "text": "(ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa"
     }
    ]
@@ -4050,6 +5421,11 @@
      "file": "tools/validation/bay_layers/compare.py",
      "line": 3,
      "text": "For every USGS water-quality cruise cast (ref:usgs_sfbay_wq; CTD profiles in"
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 110,
+     "text": "data = \"USGS's San Francisco Bay cruise profiles (ref:usgs_sfbay_wq)\""
     }
    ]
   },
@@ -4072,7 +5448,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 146,
+     "line": 181,
      "text": "\"constituent speeds from Schureman 1958 (ref:schureman1958); the wind term: subtidal shelf currents regressed on \""
     }
    ]
@@ -4090,7 +5466,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 178,
+     "line": 213,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -4113,7 +5489,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 152,
+     "line": 187,
      "text": "\"Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m \""
     }
    ]
@@ -4131,7 +5507,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 140,
+     "line": 175,
      "text": "\"(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)\","
     }
    ]
@@ -4191,8 +5567,8 @@
    "citation": "Sridharan, V. K., Monismith, S. G., Fringer, O. B., and Fong, D. A. (2018). Evaluation of the Delta Simulation Model-2 in Computing Tidally Driven Flows in the Sacramento-San Joaquin Delta. San Francisco Estuary and Watershed Science 16(2), article 6. https://doi.org/10.15447/sfews.2018v16iss2art6",
    "used": [
     {
-     "file": "python/fdmr_plugins/dsm2/network.py",
-     "line": 298,
+     "file": "python/fdmr_plugins/tidal_network/__init__.py",
+     "line": 87,
      "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
     },
     {
@@ -4225,12 +5601,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 170,
+     "line": 205,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 207,
+     "line": 214,
      "text": "water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the"
     }
    ]
@@ -4294,6 +5670,30 @@
    ]
   },
   {
+   "key": "sweby1984",
+   "authors": "Sweby, P. K.",
+   "year": 1984,
+   "title": "High Resolution Schemes Using Flux Limiters for Hyperbolic Conservation Laws",
+   "kind": "paper",
+   "in": "SIAM Journal on Numerical Analysis 21(5), 995-1011",
+   "doi": "10.1137/0721062",
+   "note": "The flux-limited form of the transport block's advection (fdmr_plugins.transport, #124): the upwind flux plus (1 - C)/2 phi(r) times the jump downwind, with C the Courant number, total-variation diminishing for limiters in his region (van Leer's among them).",
+   "checked": "Citation from Crossref's record of the DOI, 29 Nov 2026",
+   "citation": "Sweby, P. K. (1984). High Resolution Schemes Using Flux Limiters for Hyperbolic Conservation Laws. SIAM Journal on Numerical Analysis 21(5), 995-1011. https://doi.org/10.1137/0721062",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 123,
+     "text": "\"van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel \""
+    },
+    {
+     "file": "python/fdmr_plugins/transport/__init__.py",
+     "line": 22,
+     "text": "form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from"
+    }
+   ]
+  },
+  {
    "key": "sweet2018htf",
    "authors": "Sweet, W. V., Dusek, G., Obeysekera, J., and Marra, J. J.",
    "year": 2018,
@@ -4307,7 +5707,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 247,
+     "line": 249,
      "text": "The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N"
     },
     {
@@ -4522,7 +5922,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 117,
+     "line": 143,
      "text": "\"net channel depletion (ref:usbr_cvo)\","
     },
     {
@@ -4582,12 +5982,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 484,
+     "line": 491,
      "text": "2026; ref:nhd)."
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 492,
+     "line": 499,
      "text": "or the NHD waterbody holding a point (ref:nhd). The tool prints each one's"
     }
    ]
@@ -4681,6 +6081,16 @@
      "file": "regions/sf-bay-delta/blocks/yuba.toml",
      "line": 22,
      "text": "line = { file = \"yuba.json\", source = [\"ref:nldi\", \"ref:nhdplus\"] }"
+    },
+    {
+     "file": "tools/validation/storm_inflow/README.md",
+     "line": 20,
+     "text": "2. **The drainage area entering along it, and where.** From NHDPlus V2 (ref:nhdplus), read through NLDI (ref:nldi) and the USGS GeoServer: the main stem's total drainage area at the foot less the top'"
+    },
+    {
+     "file": "tools/validation/storm_inflow/rank.py",
+     "line": 18,
+     "text": "ref:nldi): the drainage area along the main stem and every tributary"
     }
    ]
   },
@@ -4859,6 +6269,45 @@
      "file": "regions/sf-bay-delta/blocks/yuba.toml",
      "line": 24,
      "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=yuba]\", source = [\"ref:cdec\", \"ref:usgs_waterdata\", \"ref:cnrfc\"] }"
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 62,
+     "text": "data = \"USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)\""
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 98,
+     "text": "data = \"USGS field measurements (ref:usgs_waterdata)\""
+    },
+    {
+     "file": "tools/validation/storm_inflow/README.md",
+     "line": 19,
+     "text": "1. **Length and travel time.** L from the reach's geometry. Travel time T = L / (1.5 v): the model's own wave speed (`WAVE_TO_WATER`), with v the water's speed at the stretch's median storm flow, from"
+    },
+    {
+     "file": "tools/validation/storm_inflow/rank.py",
+     "line": 15,
+     "text": "(ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);"
+    }
+   ]
+  },
+  {
+   "key": "usgs_coned_sfbay",
+   "authors": "U.S. Geological Survey, Earth Resources Observation and Science Center",
+   "year": 2013,
+   "title": "Topobathymetric Elevation Model of San Francisco Bay Area, California (CoNED)",
+   "kind": "data",
+   "in": "U.S. Geological Survey Coastal National Elevation Database",
+   "url": "https://www.usgs.gov/land-resources/eros/coned/science/topobathymetric-elevation-model-san-francisco-bay-area-california",
+   "note": "2 m, NAD83 UTM 10, NAVD88 (as for all CoNED models), 42 sources 1922-2010; -123.298 to -121.851, 37.320 to 38.473 N, so no Delta. One 12.4 GB zip. Public domain. Confirmed, not used.",
+   "checked": "Programme page, FGDC metadata and the zip's size (HTTP HEAD), 29 Nov 2026",
+   "citation": "U.S. Geological Survey, Earth Resources Observation and Science Center (2013). Topobathymetric Elevation Model of San Francisco Bay Area, California (CoNED). U.S. Geological Survey Coastal National Elevation Database. https://www.usgs.gov/land-resources/eros/coned/science/topobathymetric-elevation-model-san-francisco-bay-area-california",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/seabed.toml",
+     "line": 147,
+     "text": "USGS CoNED San Francisco Bay topobathy (ref:usgs_coned_sfbay): 2 m, one"
     }
    ]
   },
@@ -4930,8 +6379,37 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 193,
+     "line": 228,
      "text": "\"salinity-from-conductance\": [Maths(\"pss-78\", \"Practical salinity from specific conductance\", \"UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)\","
+    }
+   ]
+  },
+  {
+   "key": "vanleer1974",
+   "authors": "van Leer, B.",
+   "year": 1974,
+   "title": "Towards the ultimate conservative difference scheme. II. Monotonicity and conservation combined in a second-order scheme",
+   "kind": "paper",
+   "in": "Journal of Computational Physics 14(4), 361-370",
+   "doi": "10.1016/0021-9991(74)90019-9",
+   "note": "The limiter (r + |r|) / (1 + |r|) our transport block's advection uses (fdmr_plugins.transport, #124): second order where the concentration is smooth, no new highs or lows at a front.",
+   "checked": "Citation from Crossref's record of the DOI, 29 Nov 2026",
+   "citation": "van Leer, B. (1974). Towards the ultimate conservative difference scheme. II. Monotonicity and conservation combined in a second-order scheme. Journal of Computational Physics 14(4), 361-370. https://doi.org/10.1016/0021-9991(74)90019-9",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 123,
+     "text": "\"van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel \""
+    },
+    {
+     "file": "python/fdmr_plugins/transport/__init__.py",
+     "line": 21,
+     "text": "and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited"
+    },
+    {
+     "file": "python/fdmr_plugins/transport/__init__.py",
+     "line": 115,
+     "text": "\"\"\"Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|).\"\"\""
     }
    ]
   },
@@ -5008,14 +6486,29 @@
      "text": "velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs"
     },
     {
+     "file": "tools/validation/checks.toml",
+     "line": 24,
+     "text": "data = \"June 1991 rhodamine release, Bimmen to Vuren (Waal) and Hagestein (Lek), digitized from ref:vanmazijk1996 Figs 4.4.20-4.4.21\""
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 36,
+     "text": "data = \"15 reach-releases on the Waal, Nederrijn-Lek and IJssel, 1986-1991, ref:vanmazijk1996 Tables 4.4.6-4.4.7\""
+    },
+    {
      "file": "tools/validation/rhine_dye/README.md",
-     "line": 57,
+     "line": 64,
      "text": "Data** (van Mazijk 1996, ref:vanmazijk1996, read from the scan):"
     },
     {
      "file": "tools/validation/rhine_dye/lag_rule.py",
      "line": 5,
      "text": "Data: van Mazijk (1996, ref:vanmazijk1996), read from the thesis scan."
+    },
+    {
+     "file": "tools/validation/rhine_dye/simulate.py",
+     "line": 32,
+     "text": "The June 1991 reaches (van Mazijk 1996, ref:vanmazijk1996). Distances from"
     }
    ]
   },
@@ -5060,12 +6553,12 @@
     },
     {
      "file": "crates/fdmr-math/src/parcel.rs",
-     "line": 100,
+     "line": 219,
      "text": "Visser 1997, ref:visser1997). `k` K, m²/s; `kx`, `ky` its gradient; `h`"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 192,
+     "line": 227,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -5124,6 +6617,59 @@
    ]
   },
   {
+   "key": "white2026esi",
+   "authors": "White, M., et al.",
+   "year": 2026,
+   "title": "Environmental Sensitivity Index Guidelines, Version 5.0",
+   "kind": "report",
+   "in": "NOAA Technical Memorandum NOS OR&R 57",
+   "doi": "10.25923/fkqy-1m49",
+   "note": "The ESI shoreline classes, Table 2.1 p. 10 (6B riprap, 9A sheltered tidal flats, 10A salt and brackish marshes, ...).",
+   "checked": "Report read, Table 2.1, 29 Nov 2026",
+   "citation": "White, M., et al. (2026). Environmental Sensitivity Index Guidelines, Version 5.0. NOAA Technical Memorandum NOS OR&R 57. https://doi.org/10.25923/fkqy-1m49",
+   "used": [
+    {
+     "file": "substances/banks.toml",
+     "line": 13,
+     "text": "stands for (ref:white2026esi, Table 2.1), the shoreline survey most regions"
+    },
+    {
+     "file": "tools/substances.py",
+     "line": 57,
+     "text": "\"bank_types\": [{\"id\": b[\"id\"], \"name\": b[\"name\"], \"esi\": b[\"esi\"], \"note\": b.get(\"note\", \"\"), \"source\": [\"ref:white2026esi\"]} for b in banks],"
+    }
+   ]
+  },
+  {
+   "key": "willmott1981",
+   "authors": "Willmott, C. J.",
+   "year": 1981,
+   "title": "On the validation of models",
+   "kind": "paper",
+   "in": "Physical Geography 2(2), 184-194",
+   "doi": "10.1080/02723646.1981.10642213",
+   "note": "Willmott's index of agreement d, one of the standard measures (python/fdmr_plugins/measures.py, #103).",
+   "checked": "Crossref record of the DOI, 29 Nov 2026",
+   "citation": "Willmott, C. J. (1981). On the validation of models. Physical Geography 2(2), 184-194. https://doi.org/10.1080/02723646.1981.10642213",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 27,
+     "text": "|o - obar|)^2) (Willmott 1981, ref:willmott1981), 0 to 1, the skill measure"
+    },
+    {
+     "file": "python/fdmr_plugins/measures.py",
+     "line": 139,
+     "text": "\"\"\"Willmott's index of agreement d (ref:willmott1981).\"\"\""
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 46,
+     "text": "(\"willmott\", \"Willmott's index of agreement d, 0 to 1\", \"ref:willmott1981\"),"
+    }
+   ]
+  },
+  {
    "key": "winant1987",
    "authors": "Winant, C. D., Beardsley, R. C., and Davis, R. E.",
    "year": 1987,
@@ -5141,7 +6687,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 147,
+     "line": 182,
      "text": "\"the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), \""
     }
    ]
@@ -5165,7 +6711,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 715,
+     "line": 722,
      "text": "Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section"
     }
    ]
@@ -5213,7 +6759,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 204,
+     "line": 273,
      "text": "\"over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)\","
     }
    ]

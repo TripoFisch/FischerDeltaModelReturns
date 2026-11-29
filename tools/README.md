@@ -28,6 +28,16 @@ The validation scripts are run by hand. CI does not run them, and most need data
 | `mesh_text.py` | A mesh reach's layout as plain text, for `crates/fdmr-compute/examples/bay_release.rs` | By hand | standard library |
 | `network_topology.py` | A network reach's layout as plain text, for `crates/fdmr-compute/examples/delta_release.rs` | By hand; called by `pulse_check.py` | standard library |
 
+## Map data built off-cycle
+
+Built by hand when a source changes, not in any cycle. Their outputs are the map's own files: small ones are kept in region data, and large ones are uploaded beside the basemap (`/srv/fdmr-data/basemap/`, served at `basemap/`).
+
+| Script | Purpose | When it runs | Dependencies |
+|---|---|---|---|
+| `seabed.py` | The seabed (#107). It merges the bathymetry sources a region's `seabed.toml` lists, finest first, onto one datum, using water only (the basemap's own OpenStreetMap water). It writes `<region>.seabed.pmtiles` (Terrarium elevation tiles), `<region>.isobaths.pmtiles` (labelled depth contours) and `<region>.seabed.json` (sources, outlines, and the model's bed against the survey). `--only model_bed --mesh geometry/bay.json` redoes only the last of these, from the built tiles, for a new mesh | By hand, when a source or the mesh changes; the large files are uploaded beside the basemap | rasterio, shapely, contourpy, pmtiles, mapbox-vector-tile, Pillow, numpy (`requirements.txt`). Uses rasterio's own GDAL; no tippecanoe. Fetches about 4.5 GB of sources into its cache |
+| `enc.py` | Chart overlays (#108). It reads NOAA's electronic navigational charts (S-57) for the cells and object classes a region's `charts.toml` names, plus boundary files such as a marine sanctuary's. It writes `regions/<id>/charts.json`, which each cycle's publish copies beside its index | By hand, when NOAA issues a new edition or update of a cell | pyogrio (its GDAL has the S-57 driver), shapely, pandas, pyproj |
+| `tiles.py` | Shared by the two above: the web-Mercator tile grid, Terrarium encoding, PMTiles reading (by byte range) and writing, and vector tiles | Imported | numpy, pmtiles, mapbox-vector-tile |
+
 ## Checks against other models and measurements
 
 | Script | Purpose | When it runs | Dependencies |
@@ -39,8 +49,10 @@ The validation scripts are run by hand. CI does not run them, and most need data
 | `validation/cdfw_sturgeon/` | The fishing forecast's salinity and temperature rules against CDFW's trammel-net sets (#25). [README](validation/cdfw_sturgeon/README.md) | By hand | `fetch_edi.py`: standard library; `build_sets.py`: numpy, pandas, gsw; `analyze.py`: numpy, pandas, statsmodels, patsy |
 | `validation/channel_hinge/` | Held-out test of the hinged channel shape fit against a single power law. [README](validation/channel_hinge/README.md) | By hand, on the runner (needs its store) | numpy, the model's package, `fdmr_py` |
 | `validation/experiments/` | Past interventions run with and without, scored against the measurements (#33). [README](validation/experiments/README.md) | By hand, after a trial | standard library |
-| `validation/rhine_dye/` | Measured dye clouds on the Waal and the Lek: digitized from van Mazijk (1996), a parcel simulation with groyne-field storage, and the lag rule (#27). [README](validation/rhine_dye/README.md) | By hand | `digitize.py`: numpy, Pillow, scipy; `simulate.py`: numpy 2; `lag_rule.py`: numpy |
+| `validation/rhine_dye/` | Measured dye clouds on the Waal and the Lek: digitized from van Mazijk (1996), a parcel simulation with groyne-field storage, and the lag rule (#27). [README](validation/rhine_dye/README.md) | By hand; `simulate.py --check` in CI | `digitize.py`: numpy, Pillow, scipy; `simulate.py`: numpy 2, `fdmr_py`; `lag_rule.py`: numpy |
+| `validation/snapshot.py` | The live checks for the validation report: the ledger's skill by lead day, the newest cycle's station checks, the published experiments (#103) | By hand, on the runner | the model's package |
+| `validation_doc.py` | Writes the validation reports, `docs/validation/<region>.md`, from `validation/checks.toml`, `validation/benchmarks.toml` and each check's results (#103) | CI (`--check`) | numpy, the model's package |
 | `validation/satellite_turbidity/` | Satellite turbidity (HLS) against the turbidity stations (#16). [README](validation/satellite_turbidity/README.md) | By hand, on the runner | numpy, scipy, the model's package, a NASA Earthdata token |
 | `validation/solver/` | Our own 1D solver against DWR's HYDRO (`match_dsm2.py`, #118; with DWR's gates operated, #120), DWR's QUAL on our flows (`qual_on_ours.py`, #120), flooded islands' openings and Franks Tract as a 2D block with wind and weed (`openings_115.py`, #115, #121), a finer grid (`resolution_41.py`, #41), and a flooded island's measured bed and mapped weed (`bathymetry.py`, `vegetation.py`). [README](validation/solver/README.md) | By hand, on the runner (needs a kept HYDRO run) | numpy, h5py, the model's package with `fdmr_py`; `bathymetry.py`: numpy and the network; `vegetation.py`: numpy and the model's package (tifffile, `fdmr_geo`) |
 
-`validation/rhine_dye/simulate.py` is a stand-alone numpy copy of the engine's parcel physics, not the engine itself: the Python bindings do not yet expose the engine's parcel steps (#99).
+`validation/rhine_dye/simulate.py` drives the engine's own parcel steps through the Python bindings (`fdmr_py.reach_arrivals`, #127); its numbers are kept in `results.json`, which CI checks.

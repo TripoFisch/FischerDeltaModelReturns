@@ -4,11 +4,13 @@
   import { onMount } from "svelte";
   import type { Map } from "maplibre-gl";
   import { connect } from "../compute-interface/connect";
-  import type { Frame, Layer, MassBalance, Ready, Words } from "../compute-interface/messages";
+  import type { Frame, Layer, MassBalance, Ready, SubstanceFrame, Words } from "../compute-interface/messages";
   import text from "../../../text/en.json";
   import type { FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
   import { Reach } from "./reach";
-  import { addMesh, addPoolWater, addUnmodelledWater, createMap, drawFrame, widenView } from "./map";
+  import { addMesh, addPoolWater, addUnmodelledWater, BASE, createMap, drawFrame, setFlavor, widenView, type Flavor } from "./map";
+  import { addSeabed, depthAt, MODEL_BED_COLOUR, restyleSeabed, seabedLegend, showSeabed, type DepthHere, type SeabedInfo, type SeabedPart } from "./seabed";
+  import { addCharts, chartParts, restyleCharts, showCharts, type ChartCell, type ChartPart, type Charts } from "./charts";
   import { MeshPlace } from "./mesh";
   import { FLOOD_SHORE, legend } from "./layers";
   import { NetworkPlace, ownPart } from "./network";
@@ -135,6 +137,75 @@
     f.land = { ...f.land, file: "" }; // fetched once
     if (file) fetch(`${cycle}/${file}`).then((r) => r.json()).then((l: FloodLand) => floodLayer?.setLand(l)).catch((e) => console.warn("flood land not shown:", e));
   }
+  // The basemap's style, kept between visits.
+  let flavor = $state<Flavor>(localStorage.getItem("fdmr-map-style") === "light" ? "light" : "dark");
+  function setStyle(f: Flavor) {
+    flavor = f;
+    localStorage.setItem("fdmr-map-style", f);
+    if (!map) return;
+    setFlavor(map, region, f);
+    map.once("style.load", () => {
+      restyleSeabed(map, f);
+      restyleCharts(map, f);
+    });
+  }
+  // The seabed (#107): its parts, each a toggle, and the depth where the pointer is.
+  let seabed = $state<SeabedInfo | null>(null);
+  const seabedOn = $state<Record<SeabedPart, boolean>>({ relief: false, shade: false, isobaths: false, model_bed: false });
+  let depthHere = $state<DepthHere | null | undefined>(undefined);
+  function toggleSeabed(part: SeabedPart, on: boolean) {
+    seabedOn[part] = on;
+    if (!map) return;
+    showSeabed(map, part, on);
+    // The model's water is drawn faint over the bottom, so the bottom shows through.
+    const faint = seabedOn.relief || seabedOn.shade;
+    for (const l of map.getStyle().layers) if (/^(mesh|pools)-/.test(l.id) && l.type === "fill") map.setPaintProperty(l.id, "fill-opacity", faint ? 0.12 : 0.45);
+  }
+  let reading = 0;
+  function readDepth(lon: number, lat: number) {
+    if (!seabed || !(seabedOn.relief || seabedOn.shade || seabedOn.isobaths)) return;
+    const mine = ++reading;
+    depthAt(region, seabed, lon, lat).then((d) => mine === reading && (depthHere = d)).catch(() => {});
+  }
+  const m1 = (v: number) => (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1));
+  function depthText(d: DepthHere): string {
+    const s = seabed!;
+    const datum = s.datum;
+    let out = d.depth >= 0 ? text.seabed_readout.replace("{depth}", m1(d.depth)).replace("{datum}", datum) : text.seabed_readout_dries.replace("{height}", m1(-d.depth)).replace("{datum}", datum);
+    const r = s.readout;
+    if (r.to_chart_datum_m !== undefined && r.chart_datum && d.depth + r.to_chart_datum_m >= 0 && d.depth < 300) {
+      out += ` (${text.seabed_readout_chart.replace("{depth}", m1(d.depth + r.to_chart_datum_m)).replace("{chart}", r.chart_datum).replace("{where}", r.where ?? "")})`;
+    }
+    if (d.source) out += ` · ${text.seabed_readout_source.replace("{source}", d.source.title).replace("{pixel}", d.pixel_m < 10 ? d.pixel_m.toFixed(1) : d.pixel_m.toFixed(0))}`;
+    return out;
+  }
+  function describeBed(p: Record<string, number>): string {
+    const way = p.diff > 0 ? text.seabed_deeper : text.seabed_shallower;
+    return `<div class="station">${text.seabed_model_bed_popup.replace("{model}", m1(p.model)).replace("{survey}", m1(p.survey)).replace("{diff}", m1(Math.abs(p.diff))).replace("{way}", way)}</div>`;
+  }
+  // Chart overlays (#108).
+  let charts = $state<Charts | null>(null);
+  const chartOn = $state<Record<ChartPart, boolean>>({ lanes: false, wrecks: false, sanctuary: false });
+  function toggleChart(part: ChartPart, on: boolean) {
+    chartOn[part] = on;
+    if (map) showCharts(map, part, on, flavor);
+  }
+  function describeChart(p: Record<string, unknown>, cell: ChartCell | undefined): string {
+    const cls = String(p.class);
+    const name = (p.OBJNAM ?? p.INFORM ?? "") as string;
+    const rows: string[] = [];
+    const row = (k: string, v: string) => rows.push(`<tr><td>${esc(k)}</td><td>${v}</td></tr>`);
+    const datum = charts?.sounding_datum ?? "";
+    if (typeof p.VALSOU === "number") row(text.chart_depth_over, `<b>${m1(p.VALSOU)}</b> ${text.chart_below.replace("{datum}", datum)}`);
+    if (typeof p.DRVAL1 === "number" && cls === "DRGARE") row(text.chart_dredged, `<b>${m1(p.DRVAL1)}</b> ${text.chart_below.replace("{datum}", datum)}`);
+    for (const k of ["CATWRK", "CATOBS", "WATLEV", "QUASOU", "TECSOU", "CATACH", "TRAFIC", "RESTRN"]) if (p[`${k}_text`]) row(key(`chart_attr_${k}`), esc(String(p[`${k}_text`])));
+    if (typeof p.ORIENT === "number") row(key("chart_attr_ORIENT"), `${p.ORIENT}°`);
+    if (p.SORDAT) row(text.chart_surveyed, esc(String(p.SORDAT)));
+    const from = cell
+      ? text.chart_from.replace("{cell}", cell.name).replace("{title}", esc(cell.title)).replace("{scale}", cell.scale.toLocaleString("en-US")).replace("{edition}", String(cell.edition)).replace("{update}", String(cell.update)).replace("{issued}", cell.issued)
+      : esc(String(p.source ?? ""));
+    return `<div class="station"><b>${esc(key(`chart_class_${cls}`))}</b>${name && name !== cls ? ` <span class="site">${esc(name)}</span>` : ""}<table>${rows.join("")}</table><p>${from}</p></div>`;
+  }
   function toggleFlood(on: boolean) {
     showFlood = on;
     floodLayer?.show(on);
@@ -183,6 +254,23 @@
   let continuousHours = $state(0);
   let halfLifeHours = $state<number | null>(null);
   let kdLPerKg = $state<number | null>(null);
+  /** The substance to release (#32): a library id, or "" for a plain tracer. */
+  let substanceId = $state("");
+  let amount = $state<number | null>(null);
+  /** The part of the released substance shown (its `engine` number). */
+  let part = $state(0);
+  let substance = $state<SubstanceFrame | null>(null);
+  const chosen = $derived(ready?.library?.substances.find((s) => s.id === substanceId) ?? null);
+  const releasedDef = $derived(ready?.library?.substances.find((s) => s.id === substance?.id) ?? null);
+  function showPart(k: number) {
+    part = k;
+    engine.send({ type: "part", part: k });
+  }
+  /** An amount in its unit: kg as kg or tonnes, a count in powers of ten. */
+  function amountOf(v: number, unit: string): string {
+    if (unit === "count") return v > 0 ? `${(v / 10 ** Math.floor(Math.log10(v))).toFixed(1)} × 10^${Math.floor(Math.log10(v))}` : "0";
+    return v >= 10_000 ? `${(v / 1000).toFixed(1)} t` : `${v.toFixed(1)} kg`;
+  }
 
   let busy = false;
   let pending = 0; // the request whose frame frees the play loop
@@ -208,6 +296,7 @@
     }
     balance = f.massBalance;
     fickianM = f.fickianM;
+    substance = f.substance ?? null;
     words = f.words;
     if (map && reach) drawFrame(map, reach, f, nets, meshes, lineReaches);
     if (map && showX2 && x2) drawIsohaline(map, x2, f.t, x2Label);
@@ -296,7 +385,9 @@
       mass,
       halfLife: halfLifeHours ? halfLifeHours * 3600 : null,
       kd: kdLPerKg && kdLPerKg > 0 ? kdLPerKg : null,
+      ...(chosen ? { substance: chosen.id, amount: amount && amount > 0 ? amount : chosen.amount.default } : {}),
     });
+    if (chosen && substance?.id !== chosen.id) part = 0;
     draft = null;
     if (layer !== "contaminant") setLayer("contaminant"); // the plume's own colours (spec 3.5)
     if (mode === "now") {
@@ -333,6 +424,14 @@
             if (w) addUnmodelledWater(map, w);
           })
           .catch((e) => console.warn("unmodelled water not shown:", e));
+        // The charts' features (charts.json, #108), likewise.
+        ix.then((x) => (x.charts ? fetch(`${cycle}/${x.charts}`).then((o) => o.json()) : null))
+          .then((c: Charts | null) => {
+            if (!c) return;
+            charts = c;
+            addCharts(map, c, flavor, describeChart, () => (Object.keys(chartOn) as ChartPart[]).forEach((k) => showCharts(map, k, chartOn[k], flavor)));
+          })
+          .catch((e) => console.warn("charts not shown:", e));
         // The water against its flood stages (flood.json, #48), likewise.
         ix.then((x) => (x.flood ? fetch(`${cycle}/${x.flood}`).then((o) => o.json()) : null))
           .then((fl: FloodFile | null) => {
@@ -382,7 +481,21 @@
       const main = (index.reaches.find((x) => x.kind === "river-routing") ?? index.reaches[0]).id;
       const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
       reach = new Reach(geometry);
-      map = createMap(mapEl, reach, region);
+      map = createMap(mapEl, reach, region, flavor);
+      // The seabed, where the region has one built (basemap/<region>.seabed.*).
+      addSeabed(map, BASE, region, flavor, describeBed)
+        .then((info) => {
+          seabed = info;
+          if (info) (Object.keys(seabedOn) as SeabedPart[]).forEach((k) => toggleSeabed(k, seabedOn[k]));
+        })
+        .catch((e) => console.warn("seabed not shown:", e));
+      let pending = 0;
+      map.on("mousemove", (e) => {
+        if (pending) return;
+        pending = requestAnimationFrame(() => (pending = 0));
+        readDepth(e.lngLat.lng, e.lngLat.lat);
+      });
+      map.on("click", (e) => readDepth(e.lngLat.lng, e.lngLat.lat));
       addBanks(main, riverBank(reach));
       map.on("click", (e) => {
         if (!placing) return;
@@ -429,7 +542,7 @@
         draft = pick;
         placing = false;
       });
-      request({ type: "open", cycle, reach: main, particles: FLOW_PARTICLES });
+      request({ type: "open", cycle, reach: main, particles: FLOW_PARTICLES, substances: new URL("substances.json", location.href).href });
       requestAnimationFrame(tick);
     } catch (e) {
       error = String(e);
@@ -475,10 +588,25 @@
       {/if}
       <div class="release">
         {#if draft}
-          <label>{text.release_mass} <input type="number" min="0" bind:value={mass} /></label>
-          <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
-          <label>{text.release_half_life} <input type="number" min="0" bind:value={halfLifeHours} /></label>
-          <label>{text.release_kd} <input type="number" min="0" bind:value={kdLPerKg} /></label>
+          {#if ready.library}
+            <label>{text.release_substance}
+              <select bind:value={substanceId}>
+                <option value="">{text.release_plain_tracer}</option>
+                {#each ready.library.substances as s}<option value={s.id}>{s.name}</option>{/each}
+              </select>
+            </label>
+          {/if}
+          {#if chosen}
+            <label>{chosen.kind === "oil" ? text.release_volume_oil : text.release_volume_effluent} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
+            <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
+            <span class="note">{chosen.note} {chosen.floats ? text.release_floats_depth_mean : ""} {substance && substance.id !== chosen.id ? text.release_one_at_a_time : ""}</span>
+          {:else}
+            <label>{text.release_mass} <input type="number" min="0" bind:value={mass} /></label>
+            <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
+            <label>{text.release_half_life} <input type="number" min="0" bind:value={halfLifeHours} /></label>
+            <label>{text.release_kd} <input type="number" min="0" bind:value={kdLPerKg} /></label>
+            {#if substance}<span class="note">{text.release_one_at_a_time}</span>{/if}
+          {/if}
           {#if mode === "now"}<span class="note">{forecastAhead ? text.release_plays_ahead : text.release_starts_back}</span>{/if}
           <button class="go" onclick={release}>{text.release_go}</button>
           <button onclick={() => (draft = null)}>{text.cancel}</button>
@@ -504,8 +632,38 @@
           {#if b.onBed > 0} · {text.mass_on_bed}: {b.onBed.toFixed(1)} kg{/if}
           {#if b.lostAtJoin > 0} · {text.mass_lost_at_join}: {b.lostAtJoin.toFixed(1)} kg{/if}
           {#if b.pastEnd > 0} · {text.mass_past_end}: {b.pastEnd.toFixed(1)} kg{/if}
-          · {text.mass_decayed}: {b.decayed.toFixed(1)} kg
+          · {releasedDef?.kind === "sewage" ? text.mass_oxidised : text.mass_decayed}: {b.decayed.toFixed(1)} kg
+          {#if b.toAir > 0} · {text.mass_to_air}: {b.toAir.toFixed(1)} kg{/if}
+          {#if releasedDef?.floats} · {text.mass_afloat}: {b.afloat.toFixed(1)} kg{/if}
+          {#each b.ashore as m, k}{#if m > 0} · {text.mass_ashore} ({ready.library?.bank_types[k]?.name ?? k}): {m.toFixed(1)} kg{/if}{/each}
         </div>
+        {#if substance && releasedDef}
+          {@const s = substance}
+          {@const d = releasedDef}
+          <div class="balance">
+            <b>{d.name}</b>
+            {#if d.parts.length > 1}
+              · {text.substance_in_water}:
+              {#each d.parts as p, i}{i ? ", " : ""}{p.name} {amountOf(s.parts[i], p.unit)}{/each}
+              · <label>{text.substance_show}
+                <select value={String(part)} onchange={(e) => showPart(Number((e.target as HTMLSelectElement).value))}>
+                  {#each d.parts as p}<option value={String(p.engine)}>{p.name}</option>{/each}
+                </select>
+              </label>
+            {/if}
+            {#if s.evaporated !== null} · {text.substance_evaporated.replace("{pct}", (100 * s.evaporated).toFixed(0))}{/if}
+            {#if d.emulsion} · {s.emulsionFrom !== null && t >= s.emulsionFrom ? text.substance_emulsion_forming.replace("{pct}", (100 * d.emulsion.y_max).toFixed(0)) : s.emulsionFrom !== null ? text.substance_emulsion_from.replace("{when}", fmt(s.emulsionFrom)) : text.substance_emulsion_never}{/if}
+            {#if d.floats && !ready.banksTyped} · {text.substance_no_banks}{/if}
+          </div>
+          <div class="balance">
+            {text.substance_water}:
+            {Number.isFinite(s.water.temperature) ? `${s.water.temperature.toFixed(1)} °C` : text.substance_temperature_assumed.replace("{t}", String(ready.library?.fallback.temperature_c ?? 20))}{Number.isFinite(s.water.depth) ? `, ${s.water.depth.toFixed(1)} m ${text.substance_deep}` : ""}{Number.isFinite(s.water.speed) ? `, ${s.water.speed.toFixed(2)} m/s` : ""}{Number.isFinite(s.water.salinity) ? `, ${s.water.salinity.toFixed(1)} psu` : ""}
+            {#if Object.keys(s.rates).length} · {text.substance_rates}: {#each Object.entries(s.rates) as [k, v], i}{i ? ", " : ""}{key(`rate_${k}`)} {v.toFixed(2)}/d{/each}{/if}
+            {#if s.saturation !== null} · {text.substance_saturation.replace("{mg}", s.saturation.toFixed(1))}{/if}
+            {#if s.assumed.includes("no_depth")} · {text.substance_no_sag}{/if}
+            · {text.substance_held}
+          </div>
+        {/if}
         {#if fickianM !== null}
           <div class="balance">{text.fickian_note.replace("{km}", fickianM >= 10_000 ? (fickianM / 1000).toFixed(0) : (fickianM / 1000).toFixed(1))}</div>
         {/if}
@@ -576,6 +734,36 @@
           {/if}
         </div>
       {/if}
+      {#if seabed}
+        <div class="layer">
+          <span>{text.seabed}</span>
+          <label><input type="checkbox" checked={seabedOn.relief} onchange={(e) => toggleSeabed("relief", (e.target as HTMLInputElement).checked)} /> {text.seabed_relief}</label>
+          <label><input type="checkbox" checked={seabedOn.shade} onchange={(e) => toggleSeabed("shade", (e.target as HTMLInputElement).checked)} /> {text.seabed_shade}</label>
+          <label><input type="checkbox" checked={seabedOn.isobaths} onchange={(e) => toggleSeabed("isobaths", (e.target as HTMLInputElement).checked)} /> {text.seabed_isobaths}</label>
+          {#if seabed.model_bed?.features.length}<label><input type="checkbox" checked={seabedOn.model_bed} onchange={(e) => toggleSeabed("model_bed", (e.target as HTMLInputElement).checked)} /> {text.seabed_model_bed}</label>{/if}
+          {#if seabedOn.relief}
+            <span class="legend swatches">{#each seabedLegend(flavor) as [d, c]}<span><i class="sq" style={`background: ${c}`}></i>{d}</span>{/each}<span class="unit">{text.seabed_legend}</span></span>
+          {/if}
+          {#if seabedOn.relief || seabedOn.shade || seabedOn.isobaths}
+            <span class="unit">{depthHere ? depthText(depthHere) : text.seabed_readout_none} · {text.seabed_note}</span>
+          {/if}
+          {#if seabedOn.model_bed && seabed.model_bed}
+            <span class="legend swatches"><span><i class="sq" style={`background: ${MODEL_BED_COLOUR.deeper}`}></i>{text.seabed_deeper}</span><span><i class="sq" style={`background: ${MODEL_BED_COLOUR.shallower}`}></i>{text.seabed_shallower}</span><span class="unit">{text.seabed_model_bed_note.replace("{margin}", String(seabed.model_bed.margin_m))}</span></span>
+          {/if}
+        </div>
+      {/if}
+      {#if charts}
+        <div class="layer">
+          <span>{text.charts}</span>
+          {#each chartParts(charts) as part}<label><input type="checkbox" checked={chartOn[part]} onchange={(e) => toggleChart(part, (e.target as HTMLInputElement).checked)} /> {key(`chart_${part}`)}</label>{/each}
+          {#if chartOn.lanes || chartOn.wrecks || chartOn.sanctuary}<span class="unit">{text.chart_note}</span>{/if}
+        </div>
+      {/if}
+      <div class="layer">
+        <span>{text.map_style}</span>
+        <label><input type="radio" name="map-style" checked={flavor === "dark"} onchange={() => setStyle("dark")} /> {text.map_dark}</label>
+        <label><input type="radio" name="map-style" checked={flavor === "light"} onchange={() => setStyle("light")} /> {text.map_light}</label>
+      </div>
       <div class="updated">{text.updated}: {fmt(ready.now)}</div>
     </div>
   {/if}
@@ -621,4 +809,5 @@
   :global(.maplibregl-popup-content) { background: var(--ground); color: var(--ink); }
   :global(.maplibregl-popup-tip) { border-top-color: var(--ground) !important; border-bottom-color: var(--ground) !important; }
   .swatches i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .swatches i.sq { border-radius: 2px; }
 </style>

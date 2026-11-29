@@ -30,6 +30,13 @@ version = "FDMR-LIVE"                # F part of our live series' paths
 # five salinity stations, a 120-day run within -13% to +41%, and 0.5% at Jersey
 # Point (checked 25 Nov 2026). HYDRO and QUAL together take about 2.5 minutes.
 days_back = 120
+# Whose flows the cycle publishes (#126): "ours", our own solver (fdmr_math::saint_venant) from DWR's
+# inputs through the DSM2 driver, DWR's gates operated by DWR's rules, with HYDRO writing only the
+# tidefile's layout that QUAL and GTM read (fdmr_plugins.dsm2.ours); or "hydro". A failure of ours falls
+# back to HYDRO's whole run. Not switched: on the whole-run check (20261129T1825Z) 22 of the cycle's 24
+# checks are the same as HYDRO's, Middle River's net flow 7% better, but Old River at Bacon Island's 5.6%
+# worse, beyond the 5% the switch allows: #120's Old/Middle River split (tools/validation/solver/README.md).
+flows = "hydro"
 # Settings in DWR's config.inp whose files the model runner writes afresh.
 replace = ["BNDRYINPUT", "DICUFILE", "SSCDFILE", "POTWSINPUT", "EVENTSINPUT", "NULLZONEINPUT", "GATEFILE", "DICUFILE_ECE", "SMCDFILEEC"]
 # The study's main files, run in this order: HYDRO for flow, then QUAL for salinity (EC).

@@ -81,6 +81,8 @@ export interface Index {
   overlays?: string;
   /** The cycle's flood-stage file (flood.json), where the region has stages. */
   flood?: string;
+  /** The region's charted features (charts.json, tools/enc.py), copied beside the index, where it has them. */
+  charts?: string;
   /** Water no reach carries (unmodelled_water.json, #117): points to show as grey dots. */
   unmodelled_water?: string;
 }

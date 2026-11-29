@@ -88,16 +88,17 @@ impl NetworkTracer {
     }
 
     /// Take in a parcel coming back from another reach through cut `k`, now.
-    pub fn take_parcel_at_cut(&mut self, k: usize, mass: f64, half_life: Option<f64>) {
+    pub fn take_parcel_at_cut(&mut self, k: usize, mass: f64, weathering: Weathering) {
         if let Some(place) = self.at_cut(k) {
             self.balance.released += mass;
             self.parcels.push(Parcel {
                 place,
                 mass,
                 born: self.time - 1e-6,
-                half_life,
+                weathering: weathering.released_at(self.time),
                 bound: false,
                 on_bed: false,
+                ashore: false,
             });
         }
     }
@@ -121,7 +122,7 @@ impl NetworkTracer {
     /// proportion to the flow leaving the junction into each (or, if none is
     /// leaving that way, into any of them, evenly), at the junction's end.
     /// It counts as released at once, and moves from the next step.
-    pub fn take_parcel(&mut self, node: usize, mass: f64, half_life: Option<f64>) {
+    pub fn take_parcel(&mut self, node: usize, mass: f64, weathering: Weathering) {
         if let Some(place) = self.entry(node) {
             self.balance.released += mass;
             self.parcels.push(Parcel {
@@ -129,9 +130,10 @@ impl NetworkTracer {
                 mass,
                 // Just before now: in the water now, and not counted again by the step.
                 born: self.time - 1e-6,
-                half_life,
+                weathering: weathering.released_at(self.time),
                 bound: false,
                 on_bed: false,
+                ashore: false,
             });
         }
     }

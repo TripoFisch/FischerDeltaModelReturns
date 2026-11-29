@@ -639,6 +639,22 @@ def seam_quality(data: dict[int, dict], coarse: mesh.Coarse, delta_dir: Path, jo
     return out
 
 
+def fetch_radar(cfg: dict, hours: dict, now: int, cache: Path | None = None, cc: dict | None = None):
+    """The radar's surface currents for every past hour the mesh has, at most
+    [currents_check] hours (or those of `cc`, an entry of [[currents_checks]]).
+    ERDDAP takes about two minutes to answer even for a few new hours (#129),
+    so the cycle starts this as soon as the hours are gathered and the
+    corrections run while it waits."""
+    from fdmr_adapters import hfradar
+
+    cc = cc if cc is not None else cfg["currents_check"]
+    past = sorted(tt for tt in hours if tt <= now)
+    want = min(int((now - past[0]) // HOUR) + 2, cc.get("hours", 24 * 16))
+    if cache:
+        return hfradar.fetch_cached(cc["server"], cc["dataset"], tuple(cc["box"]), want, cache)
+    return hfradar.fetch(cc["server"], cc["dataset"], tuple(cc["box"]), want)
+
+
 def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], now: int, radar=None,
                    cache: Path | None = None, cc: dict | None = None) -> dict | None:
     """The mesh's currents against high-frequency radar's measured surface
@@ -655,15 +671,10 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
     cc = cc if cc is not None else cfg.get("currents_check")
     if not cc:
         return None
-    from fdmr_adapters import hfradar
-
     past = sorted(tt for tt in hours if tt <= now)
     if not past:
         return None
-    n_hours = int((now - past[0]) // HOUR) + 2
-    want = min(n_hours, cc.get("hours", 24 * 16))
-    r = radar or (hfradar.fetch_cached(cc["server"], cc["dataset"], tuple(cc["box"]), want, cache) if cache
-                  else hfradar.fetch(cc["server"], cc["dataset"], tuple(cc["box"]), want))
+    r = radar or fetch_radar(cfg, hours, now, cache)
     ok = np.isfinite(r.u) & np.isfinite(r.v)
     share = ok.mean(axis=0)
     cells = [(iy, ix) for iy, ix in zip(*np.where(share >= 0.5))]
@@ -885,6 +896,9 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
         "now": utc(now // HOUR * HOUR),
         "certainty": [round(fdmr_py.certainty_at(t - now, solid, end - now, floor), 4) for t in range(start, end, HOUR)],
         "flow_source": f"{rc.get('flow_source', 'noaa-ofs')} cycle {stamp(latest)}",
+        # NOAA's own salinity and temperature, before our correction, in the quality files (#103).
+        **({"source_fields": {f: f"{f}_source" for f in fields.QUALITY}}
+           if all(f"{f}_source" in d for d in data.values() for f in fields.QUALITY) else {}),
         **(extras or {}),
     }
     lc = cfg.get("layers")
@@ -935,6 +949,18 @@ def main(argv: list[str] | None = None) -> int:
     t = time.time()
     hours = gather(cfg, work, layout, coarse, now, latest, args.days or cfg.get("days_back", 14), layer_scheme(cfg, work))
     print(f"gathered in {time.time() - t:.0f} s", flush=True)
+    # The radar's fetch waits on ERDDAP (#129): run it beside the corrections.
+    radar_job = None
+    offshore_jobs: dict = {}
+    if hours and (cfg.get("currents_check") or cfg.get("currents_checks")) and any(tt <= now for tt in hours):
+        from concurrent.futures import ThreadPoolExecutor
+
+        pool = ThreadPoolExecutor(max_workers=1 + len(cfg.get("currents_checks", [])))
+        if cfg.get("currents_check"):
+            radar_job = pool.submit(fetch_radar, cfg, dict(hours), now, work / "hfradar.npz")
+        for k, cc in enumerate(cfg.get("currents_checks", [])):  # the offshore products (#106), likewise
+            offshore_jobs[k] = pool.submit(fetch_radar, cfg, dict(hours), now, work / f"hfradar_{cc['dataset']}.npz", cc)
+        pool.shutdown(wait=False)
     extras: dict = {}
     problems: list[dict] = []  # what failed in this run, published with it (#55)
     if args.delta and has_network(Path(args.delta)) and hours:
@@ -976,6 +1002,14 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # uncorrected, the Bay still has NOAA's own currents
             print(f"outflow correction FAILED {e}", flush=True)
             problems.append({"step": "outflow correction", "error": str(e)[:300]})
+    # NOAA's salinity and temperature as NOAA gives them, before our station
+    # correction: published beside ours (`*_source`), so the ledger can judge
+    # whether the correction beats the source it corrects (#103).
+    before = {}
+    if args.store and "quality" in cfg and hours:
+        for tt, p in hours.items():
+            d = p if isinstance(p, dict) else np.load(p)
+            before[tt] = {f"{k}_source": np.array(d[k], copy=True) for k in ("temperature", "salinity") if k in d}
     if args.store and "quality" in cfg and hours:
         assumed.append({"input": "the Bay's salinity and temperature correction", "how": "each station's misfit spread along the water; past the last measured day, held at each station's mean misfit over its last three days"})
         try:
@@ -991,15 +1025,18 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # the mesh keeps its own values at the join
             print(f"quality seam FAILED {e}", flush=True)
             problems.append({"step": "quality seam", "error": str(e)[:300]})
+    if before and hours and "quality_correction" in extras:
+        hours = {tt: {**(p if isinstance(p, dict) else dict(np.load(p))), **before.get(tt, {})} for tt, p in hours.items()}
     if hours and args.store and cfg.get("level_checks"):
         try:
             extras["level_checks"] = level_checks(cfg, coarse, hours, now, args.store)
         except Exception as e:  # a check; the levels are published whatever it says
             print(f"level checks FAILED {e}", flush=True)
             problems.append({"step": "level checks", "error": str(e)[:300]})
-    for cc in cfg.get("currents_checks", []) if hours else []:  # offshore radar, by region (#106)
+    for k, cc in enumerate(cfg.get("currents_checks", []) if hours else []):  # offshore radar, by region (#106)
         try:
-            res = currents_check(cfg, coarse, hours, now, cache=work / f"hfradar_{cc['dataset']}.npz", cc=cc)
+            radar = offshore_jobs[k].result() if k in offshore_jobs else None
+            res = currents_check(cfg, coarse, hours, now, radar=radar, cache=work / f"hfradar_{cc['dataset']}.npz", cc=cc)
             extras.setdefault("currents_checks", []).append(res)
             print(f"currents check, {cc['name']}: {res}", flush=True)
         except Exception as e:  # a check; the currents are published whatever it says
@@ -1007,7 +1044,10 @@ def main(argv: list[str] | None = None) -> int:
             problems.append({"step": f"currents check, {cc.get('name')}", "error": str(e)[:300]})
     if hours and cfg.get("currents_check"):
         try:
-            extras["currents_check"] = currents_check(cfg, coarse, hours, now, cache=work / "hfradar.npz")
+            t = time.time()
+            radar = radar_job.result() if radar_job is not None else None
+            print(f"radar waited on for {time.time() - t:.0f} s after the corrections", flush=True)
+            extras["currents_check"] = currents_check(cfg, coarse, hours, now, radar=radar, cache=work / "hfradar.npz")
             print(f"currents check: {extras['currents_check']}", flush=True)
         except Exception as e:  # a check; the currents are published whatever it says
             print(f"currents check FAILED {e}", flush=True)

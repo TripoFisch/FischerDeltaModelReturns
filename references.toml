@@ -188,15 +188,6 @@ kind = "report"
 url = "https://tidesandcurrents.noaa.gov/ofs/publications/tin13-41sfbofs_aaa.pdf"
 checked = "PDF read 29 Nov 2026"
 
-[schmalz2014]
-authors = "Schmalz, R. A., Jr."
-year = 2014
-title = "Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS)"
-kind = "report"
-in = "NOAA Technical Report NOS CS 34, Silver Spring, MD"
-url = "https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf"
-checked = "PDF read 29 Nov 2026 (the boundary conditions)"
-
 [peng2014]
 authors = "Peng, M., Schmalz, R. A., Jr., Zhang, A., and Aikman, F., III"
 year = 2014
@@ -426,6 +417,16 @@ in = "San Francisco Estuary and Watershed Science 16(2), article 6"
 doi = "10.15447/sfews.2018v16iss2art6"
 note = "DSM2 reproduces total flows but not the tides' harmonics or their modulation of subtidal flow, which affects flow splits at junctions. Appendix C: its points are too far apart for the waves made between junctions (wave resolution near Nyquist), so it needs theta = 0.6 to stay steady and resolves weakly nonlinear effects such as tidal residual flows poorly; suggests about 200 m and 20 s (#41)."
 checked = "PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conclusions and appendix C"
+
+[usgs_wdr1983]
+authors = "Anderson, S., Markham, K.L., Piro, V., Shelton, W.F. and Grillo, D.A. (U.S. Geological Survey)"
+year = 1985
+title = "Water Resources Data, California, Water Year 1983, Volume 2: Pacific Slope Basins from Arroyo Grande to Oregon State Line except Central Valley"
+kind = "report"
+in = "U.S. Geological Survey Water-Data Report CA-83-2"
+url = "https://pubs.usgs.gov/wdr/1983/ca-83/WDR-1983-vol2.pdf"
+note = "The accuracy of the records (PDF page 37): \"excellent\" means about 95 percent of the daily discharges are within 5 percent, \"good\" within 10 percent, \"fair\" within 15 percent; \"poor\" is less than fair. Each station's description states its rating. USGS's later annual reports keep the same definitions."
+checked = "The report read (title page and PDF page 37), 29 Nov 2026"
 
 [liu2012dsm2]
 authors = "Liu, L. and Sandhu, N."
@@ -1535,3 +1536,384 @@ in = "National Weather Service, March 1998"
 url = "https://www.weather.gov/media/asos/aum-toc.pdf"
 note = "Section 3.2, Wind (p. 14): federal standards site wind sensors at 10 m; typical ASOS wind sensor heights are 33 or 27 feet, by site."
 checked = "PDF read, 29 Nov 2026"
+
+# ---- The seabed and the charts (#105 items 7 and 8, #107, #108), each
+# confirmed from its publisher's own pages and files on 29 Nov 2026.
+
+[csmp_ds781]
+authors = "Golden, N. E., and Cochrane, G. R. (compilers); U.S. Geological Survey and California State University Monterey Bay Seafloor Mapping Lab"
+year = 2013
+title = "California Seafloor Mapping Program data catalog: bathymetry, backscatter and seafloor character of California's state waters"
+kind = "data"
+in = "U.S. Geological Survey Data Series 781"
+url = "https://pubs.usgs.gov/ds/781/"
+note = "2 m multibeam bathymetry, GeoTIFF, UTM zone 10, NAD83 and NAVD88 (Offshore of Half Moon Bay's metadata says WGS84), state waters only (3 nmi). Blocks used: Offshore of San Francisco (OFR 2015-1068, holding the CSUMB Golden Gate survey), Pacifica (OFR 2014-1260), Half Moon Bay (OFR 2014-1214), Bolinas (OFR 2015-1135), Drakes Bay (OFR 2015-1041), Point Reyes (OFR 2015-1114), Tomales Point (OFR 2015-1088): 36-117 MB a block. Public domain; not for navigation."
+checked = "Each block's data catalog page and zip (HTTP 200, size), 29 Nov 2026"
+
+[dartnell2014]
+authors = "Dartnell, P., Cochrane, G. R., and Finlayson, D. P."
+year = 2014
+title = "Bathymetry, acoustic backscatter, and seafloor character of Farallon Escarpment and Rittenburg Bank, northern California"
+kind = "report"
+in = "U.S. Geological Survey Open-File Report 2014-1234"
+url = "https://pubs.usgs.gov/of/2014/1234/"
+note = "Reson 7111 multibeam from NOAA R/V Fulmar, September 2011: the Farallon Escarpment at 10 m (6.7 MB zip) and Rittenburg Bank at 2 m (18 MB), NAD83(CORS96) UTM 10, NAVD88; -123.43 to -123.07, 37.65 to 37.92 N, the shelf break west of the Farallones. Public domain."
+checked = "Data catalog and metadata read; zips HTTP 200, 29 Nov 2026"
+
+[noaa_bluetopo]
+authors = "NOAA Office of Coast Survey"
+year = 2026
+title = "BlueTopo: a compilation of the best available public bathymetry"
+kind = "data"
+in = "NOAA Office of Coast Survey, National Bathymetric Source; AWS Open Data (noaa-ocs-nationalbathymetry-pds)"
+url = "https://nauticalcharts.noaa.gov/data/bluetopo_specs.html"
+note = "Tiles of elevation, uncertainty and contributing survey, UTM on NAD83(2011), NAVD88; nominally 4 m here (one 16 m tile), the Bay and offshore past the Farallones to about -123.375; 39 tiles in the Delta not yet delivered (Nov 2026). 221 tiles, 1.43 GB, in the region's box. CC0 1.0; credit asked as 'NOAA Office of Coast Survey BlueTopo product'. On the slope the grid is built from coarse surveys (mean uncertainty near 100 m in one tile read)."
+checked = "Specification page, tile scheme BlueTopo_Tile_Scheme_20261127_165118.gpkg and one tile's GeoTIFF tags read, 29 Nov 2026"
+
+[dwr_baydelta_dem]
+authors = "California Department of Water Resources, Bay-Delta Office, Delta Modeling Section"
+year = 2025
+title = "San Francisco Bay and Sacramento-San Joaquin Delta DEM for Modeling, Version 4.3"
+kind = "data"
+in = "California Natural Resources Agency Open Data"
+url = "https://data.cnra.ca.gov/dataset/san-francisco-bay-and-sacramento-san-joaquin-delta-dem-for-modeling-version-4-3"
+note = "The Delta at 10 m (dem_delta_10m_20250312.zip, 70 MB), NAVD88, built on the USGS Bay-Delta DEM (ref:fregoso2017) with DWR's later surveys. The catalogue gives no licence for 4.3; 4.2 is Creative Commons Attribution, so credited as that asks."
+checked = "CNRA CKAN record (package_search) and resource sizes, 29 Nov 2026"
+
+[ncei_central_california_dem]
+authors = "NOAA National Geophysical Data Center (now NCEI)"
+year = 2010
+title = "Central California 1 arc-second NAVD 88 coastal digital elevation model"
+kind = "data"
+in = "NOAA National Centers for Environmental Information, tsunami inundation DEMs"
+url = "https://www.ngdc.noaa.gov/thredds/fileServer/regional/central_california_1_navd88_2010.nc"
+note = "About 30 m, WGS84, NAVD88; -124.0 to -121.85, 37.0 to 38.75 N: the Farallones and the shelf break. netCDF, 195 MB. A MHW version is also published. How it was made: ref:ncei_sfbay_dem. Not subject to copyright in the US; not for navigation."
+checked = "NCEI metadata (the MHW twin, gov.noaa.ngdc.mgg.dem:739) and file (HTTP 200, size), 29 Nov 2026"
+
+[ncei_sfbay_dem]
+authors = "Carignan, K. S., Taylor, L. A., Eakins, B. W., Friday, D. Z., Grothe, P. R., and Love, M."
+year = 2011
+title = "Digital elevation models of central California and San Francisco Bay: procedures, data sources and analysis"
+kind = "report"
+in = "NOAA Technical Memorandum NESDIS NGDC-52"
+url = "https://www.ngdc.noaa.gov/mgg/dat/dems/regional_tr/san_francisco_13_navd88_2010.pdf"
+note = "The San Francisco Bay 1/3 arc-second DEMs (about 10 m; MHW and NAVD 88 versions, 785 MB netCDF each; -123.30 to -121.85, 37.32 to 38.48 N, no Delta past Suisun Bay) and the Central California 1 arc-second DEM. The 1/3 arc-second grid is confirmed, not used: BlueTopo is newer over the same water."
+checked = "Report and both files (HTTP 200, size), 29 Nov 2026"
+
+[ncei_cudem]
+authors = "NOAA National Centers for Environmental Information, and CIRES"
+year = 2014
+title = "Continuously Updated Digital Elevation Model (CUDEM): 1/9 arc-second resolution bathymetric-topographic tiles"
+kind = "data"
+in = "NOAA NCEI; NOAA Digital Coast (dataset 8483)"
+doi = "10.25921/ds9v-ky35"
+note = "About 3 m (0.0000309 degrees), NAD83, NAVD88, 0.25 degree GeoTIFF tiles of 124-223 MB; the San Francisco tiles are versions 2022v1 and 2023v1, Marin and Point Reyes 2025v1. No tile at the Farallones (37.50-37.75 N, -123.25 to -122.75) and none east of -121.75. Not subject to copyright in the US. Confirmed, not used (regions/sf-bay-delta/seabed.toml says why)."
+checked = "Tile index and URL list on the NOAA coastal lidar bucket, metadata XML, 29 Nov 2026"
+
+[usgs_coned_sfbay]
+authors = "U.S. Geological Survey, Earth Resources Observation and Science Center"
+year = 2013
+title = "Topobathymetric Elevation Model of San Francisco Bay Area, California (CoNED)"
+kind = "data"
+in = "U.S. Geological Survey Coastal National Elevation Database"
+url = "https://www.usgs.gov/land-resources/eros/coned/science/topobathymetric-elevation-model-san-francisco-bay-area-california"
+note = "2 m, NAD83 UTM 10, NAVD88 (as for all CoNED models), 42 sources 1922-2010; -123.298 to -121.851, 37.320 to 38.473 N, so no Delta. One 12.4 GB zip. Public domain. Confirmed, not used."
+checked = "Programme page, FGDC metadata and the zip's size (HTTP HEAD), 29 Nov 2026"
+
+[fregoso2017]
+authors = "Fregoso, T. A., Wang, R.-F., Ateljevich, E., and Jaffe, B. E."
+year = 2017
+title = "San Francisco Bay-Delta bathymetric/topographic digital elevation model (DEM)"
+kind = "data"
+in = "U.S. Geological Survey data release (with Open-File Report 2017-1067)"
+doi = "10.5066/F7GH9G27"
+note = "10 m, NAD83 UTM 10, NAVD88; -122.768 to -121.199, 37.364 to 38.800 N: the Bay, the whole Delta and the Gate. Public domain. ScienceBase refuses scripted downloads (HTTP 403), so DWR's 4.3, built on it, is used (ref:dwr_baydelta_dem)."
+checked = "USGS CMGDS metadata page read; ScienceBase download refused (403) to curl and Python, 29 Nov 2026"
+
+[barnard2006]
+authors = "Barnard, P. L., Hanes, D. M., Kvitek, R. G., and Iampietro, P. J."
+year = 2006
+title = "Sand waves at the mouth of San Francisco Bay, California"
+kind = "report"
+in = "U.S. Geological Survey Scientific Investigations Map 2944"
+url = "https://pubs.usgs.gov/sim/2006/2944/"
+note = "CSUMB multibeam of 2004-2005 over 154 square km on a 2 m grid: sand waves up to about 10 m high (map sheets only; the survey is in the CSMP Offshore of San Francisco grid, ref:csmp_ds781)."
+checked = "Publication page read, 29 Nov 2026"
+
+[noaa_coops_datums]
+authors = "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)"
+year = 2026
+title = "Datums for station 9414290, San Francisco, CA (epoch 1983-2001)"
+kind = "data"
+in = "NOAA Tides and Currents, metadata API"
+url = "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric"
+note = "Above station datum, m: MHHW 3.602, MHW 3.416, MSL 2.773, MLLW 1.822, NAVD88 1.804; so MLLW is 0.018 m and MSL 0.969 m above NAVD88 at the Gate."
+checked = "Read from the API, 29 Nov 2026"
+
+[noaa_enc]
+authors = "NOAA Office of Coast Survey"
+year = 2026
+title = "NOAA Electronic Navigational Charts (ENC), S-57, and the ENC product catalogue"
+kind = "data"
+in = "NOAA Office of Coast Survey"
+url = "https://www.charts.noaa.gov/ENCs/ENCs.shtml"
+note = "US Government works, free to use and redistribute (the cells' USERAGREEMENT.TXT); redistributed ENC data are not official NOAA ENCs and not for navigation. Each cell's edition, update and dates from the catalogue (https://www.charts.noaa.gov/ENCs/ENCProdCat.xml). The San Francisco approaches were reschemed onto NOAA's regular grid (US3CA1Gx, US4CA1Ax and 2Bx-2Dx, US5OAKxx); US3CA14M, US4CA11M and US5CA16M are cancelled."
+checked = "Catalogue (28 Nov 2026 edition) read and each cell's zip fetched and read, 29 Nov 2026"
+
+[iho_s57]
+authors = "International Hydrographic Organization"
+year = 2000
+title = "IHO Transfer Standard for Digital Hydrographic Data, S-57 Edition 3.1, Appendix A: IHO Object Catalogue"
+kind = "standard"
+in = "International Hydrographic Bureau, Monaco"
+url = "https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf"
+note = "The object classes (TSSLPT, PRCARE, ACHARE, FAIRWY, DRGARE, WRECKS, OBSTRN and the rest) and their attributes' coded values, as GDAL's S-57 driver carries them (s57objectclasses.csv, s57attributes.csv)."
+checked = "Class codes checked against GDAL's s57objectclasses.csv and the cells read, 29 Nov 2026"
+
+[onms_gfnms]
+authors = "NOAA Office of National Marine Sanctuaries"
+year = 2015
+title = "Greater Farallones National Marine Sanctuary boundary (GIS polygon)"
+kind = "data"
+in = "NOAA Office of National Marine Sanctuaries, GIS data"
+url = "https://sanctuaries.noaa.gov/library/imast_gis.html"
+note = "gfnms_py2.zip (2.4 MB): shapefile and KML of 10 Jun 2015, NAD83 geographic, 3,295 square miles: the boundary as expanded in 2015 (formerly the Gulf of the Farallones sanctuary). 'Not for legal use'; a US Government work. Cordell Bank (cbnms_py2.zip) and Monterey Bay (mbnms_py2.zip) are on the same page."
+checked = "File fetched and read, 29 Nov 2026"
+
+[noaa_esi_centralcal]
+authors = "NOAA Office of Response and Restoration"
+year = 2006
+title = "Sensitivity of Coastal Environments and Wildlife to Spilled Oil: Central California (Environmental Sensitivity Index, second edition)"
+kind = "data"
+in = "NOAA Office of Response and Restoration, ESI maps and GIS data"
+url = "https://response.restoration.noaa.gov/oil-and-chemical-spills/oil-spills/download-esi-maps-and-gis-data"
+note = "Shoreline classes used: 1A, 1B, 2A, 3A, 4, 5, 6A, 6B, 6D, 7, 8A, 8B, 8C, 9A, 10A, 10B, 10D; -123.5 to -120.375, 34.217 to 38.125 N: Point Reyes to Pescadero. File geodatabase (CentralCal_2006_GDB.zip, 15.6 MB) and shapefiles (32 MB). The Bay's own atlas is San Francisco Bay 1998. No use constraints, but not for navigation. For the phase 5 wreck's stranding (#114); not drawn yet."
+checked = "Download page and metadata PDF read; files HTTP 200, 29 Nov 2026"
+
+[fingas2013]
+authors = "Fingas, M. F."
+year = 2013
+title = "Modeling Oil and Petroleum Evaporation"
+kind = "paper"
+in = "Journal of Petroleum Science Research 2(3), 104-115"
+url = "https://ia801505.us.archive.org/28/items/JPSR10085/JPSR10085.pdf"
+note = "Evaporation laws by oil, %Ev = (a + b T) ln t or sqrt t, t in minutes, measured at 1.5 mm slick thickness: eqs. 33-37 p. 111, Table 2 p. 112. No sourced maximum: modellers set one 'artificially' (p. 113)."
+checked = "Full text read (open copy), pp. 111-113, 29 Nov 2026"
+
+[adios_ec00507]
+authors = "NOAA Office of Response and Restoration; Environment and Climate Change Canada"
+year = 2021
+title = "ADIOS Oil Database record EC00507: Alaska North Slope [2002]"
+kind = "data"
+in = "NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database"
+url = "https://adios.orr.noaa.gov/oils/EC00507"
+note = "Density 0.8663 g/mL at 15 C; evaporation (2.86 + 0.045 T) ln t; 22.6% distilled at 180 C; emulsions unstable to 22.5% evaporated, mesostable with 73% water at 30.5%."
+checked = "Record read through the database's API, 29 Nov 2026"
+
+[adios_ec00567]
+authors = "NOAA Office of Response and Restoration; Environment and Climate Change Canada"
+year = 2021
+title = "ADIOS Oil Database record EC00567: Diesel [2002]"
+kind = "data"
+in = "NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database"
+url = "https://adios.orr.noaa.gov/oils/EC00567"
+note = "Density 0.831 g/mL at 15 C; evaporation (0.02 + 0.013 T) sqrt t; emulsions unstable at every weathering tested."
+checked = "Record read through the database's API, 29 Nov 2026"
+
+[adios_ad02153]
+authors = "NOAA Office of Response and Restoration; Jokuty, P., et al. (the record's source, Environment Canada EE-165, 1999)"
+year = 1999
+title = "ADIOS Oil Database record AD02153: Gasoline (unleaded), Shell"
+kind = "data"
+in = "NOAA ADIOS Oil Database"
+url = "https://adios.orr.noaa.gov/oils/AD02153"
+note = "Density 750 kg/m3 at 15 C; 95% distilled at 180 C."
+checked = "Record read through the database's API, 29 Nov 2026"
+
+[noaa2002fate]
+authors = "NOAA Hazardous Materials Response Division"
+year = 2002
+title = "Trajectory Analysis Handbook: Fate of Spilled Oil"
+kind = "report"
+in = "NOAA Office of Response and Restoration, Seattle"
+url = "https://webarchive.library.unt.edu/eot2008/20080916130436/http://response.restoration.noaa.gov/book_shelf/933_fate.pdf"
+note = "p. 12: under 0.1% (very heavy oil) to 2% (gasoline) of a spill's volume dissolves; p. 13: oils weather before they emulsify."
+checked = "Archived copy read, pp. 12-13, 29 Nov 2026"
+
+[etkin2007]
+authors = "Etkin, D. S., French-McCay, D., and Michel, J."
+year = 2007
+title = "Review of the State-of-the-Art on Modeling Interactions between Spilled Oil and Shorelines for the Development of Algorithms for Oil Spill Risk Analysis Modeling"
+kind = "report"
+in = "US Minerals Management Service, OCS Study MMS 2007-063"
+url = "https://www.boem.gov/sites/default/files/uploadedFiles/BOEM/Environmental_Stewardship/Environmental_Assessment/Oil_Spill_Modeling/2007-063-ModelingInteractions.pdf"
+note = "Reproduces Gundlach 1987's holding capacities (Tables 4-6, pp. 14-15) and Gundlach and Reed 1986's removal by shore type, M = M0 exp(-Kf t), Kf per day (Table O1, pp. 124-125)."
+checked = "Report read, pp. 14-15 and 124-125, 29 Nov 2026"
+
+[gundlach1987]
+authors = "Gundlach, E. R."
+year = 1987
+title = "Oil-holding capacities and removal coefficients for different shoreline types to computer simulate spills in coastal waters"
+kind = "paper"
+in = "International Oil Spill Conference Proceedings 1987(1), 451-457"
+doi = "10.7901/2169-3358-1987-1-451"
+cited_via = "etkin2007"
+checked = "Crossref record of the DOI, 29 Nov 2026; the text itself not read (its tables read as Etkin et al. 2007 reproduce them)"
+
+[white2026esi]
+authors = "White, M., et al."
+year = 2026
+title = "Environmental Sensitivity Index Guidelines, Version 5.0"
+kind = "report"
+in = "NOAA Technical Memorandum NOS OR&R 57"
+doi = "10.25923/fkqy-1m49"
+note = "The ESI shoreline classes, Table 2.1 p. 10 (6B riprap, 9A sheltered tidal flats, 10A salt and brackish marshes, ...)."
+checked = "Report read, Table 2.1, 29 Nov 2026"
+
+[cdfw_ds3115]
+authors = "California Department of Fish and Wildlife, from NOAA's Environmental Sensitivity Index"
+year = 2023
+title = "Shoreline Types - R7 [ds3115]"
+kind = "data"
+in = "CDFW BIOS; CC BY 4.0"
+url = "https://services2.arcgis.com/Uq9r85Potqm3MfRV/ArcGIS/rest/services/biosds3115_fnu/FeatureServer/0"
+note = "NOAA's ESI shoreline classes statewide; for the Bay, the 1998 San Francisco Bay atlas, reaching east to about 121.75 W (Antioch): not the Delta's interior."
+checked = "Feature service queried for the Bay and the Delta, 29 Nov 2026"
+
+[bowie1985]
+authors = "Bowie, G. L., Mills, W. B., Porcella, D. B., Campbell, C. L., Pagenkopf, J. R., Rupp, G. L., Johnson, K. M., Chan, P. W. H., Gherini, S. A., and Chamberlin, C. E."
+year = 1985
+title = "Rates, Constants, and Kinetics Formulations in Surface Water Quality Modeling (Second Edition)"
+kind = "report"
+in = "US EPA Environmental Research Laboratory, Athens, Georgia; EPA/600/3-85/040"
+url = "https://archive.org/details/micro_IA41159401_0228"
+note = "Reaeration theta 1.022-1.024 (p. 126); CBOD theta 1.047 (p. 141); deoxygenation 0.39/d in raw wastewater (Fair et al. 1968, p. 145); 4.57 g O2 per g N nitrified (p. 159); nitrification theta 1.085 (Table 3-20, p. 165) and river rates 0.1-5.7/d (Table 3-22, p. 172); Mancini's coliform die-off (eq. 8-13, p. 443) with k_l 0.042 cm2/cal (Table 8-7, p. 444)."
+checked = "Page images read, 29 Nov 2026"
+
+[mancini1978]
+authors = "Mancini, J. L."
+year = 1978
+title = "Numerical Estimates of Coliform Mortality Rates Under Various Conditions"
+kind = "paper"
+in = "Journal of the Water Pollution Control Federation 50(11), 2477-2484"
+cited_via = "bowie1985"
+checked = "Citation as Bowie et al. 1985 list it, 29 Nov 2026; the paper itself not read"
+
+[rossman2016]
+authors = "Rossman, L. A., and Huber, W. C."
+year = 2016
+title = "Storm Water Management Model Reference Manual, Volume III: Water Quality"
+kind = "report"
+in = "US EPA, EPA/600/R-16/093"
+url = "https://nepis.epa.gov/Exe/ZyPDF.cgi/P100P2NY.PDF?Dockey=P100P2NY.PDF"
+note = "Table 2-8, p. 39: untreated domestic wastewater, weak, medium and strong, from Metcalf and Eddy (2003)."
+checked = "Manual read, Table 2-8, 29 Nov 2026"
+
+[metcalf2003]
+authors = "Metcalf and Eddy, Inc."
+year = 2003
+title = "Wastewater Engineering: Treatment and Reuse (4th edition)"
+kind = "book"
+in = "McGraw-Hill, New York"
+cited_via = "rossman2016"
+checked = "Cited as Rossman and Huber 2016 Table 2-8 cite it, 29 Nov 2026; the book not read"
+
+[nash1970]
+authors = "Nash, J. E., and Sutcliffe, J. V."
+year = 1970
+title = "River flow forecasting through conceptual models part I: A discussion of principles"
+kind = "paper"
+in = "Journal of Hydrology 10(3), 282-290"
+doi = "10.1016/0022-1694(70)90255-6"
+note = "The Nash-Sutcliffe efficiency, one of the standard measures (python/fdmr_plugins/measures.py, #103)."
+checked = "Crossref record of the DOI, 29 Nov 2026"
+
+[gupta2009]
+authors = "Gupta, H. V., Kling, H., Yilmaz, K. K., and Martinez, G. F."
+year = 2009
+title = "Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling"
+kind = "paper"
+in = "Journal of Hydrology 377(1-2), 80-91"
+doi = "10.1016/j.jhydrol.2009.08.003"
+note = "The Kling-Gupta efficiency (eq. 9), one of the standard measures (python/fdmr_plugins/measures.py, #103)."
+checked = "Crossref record of the DOI, 29 Nov 2026"
+
+[willmott1981]
+authors = "Willmott, C. J."
+year = 1981
+title = "On the validation of models"
+kind = "paper"
+in = "Physical Geography 2(2), 184-194"
+doi = "10.1080/02723646.1981.10642213"
+note = "Willmott's index of agreement d, one of the standard measures (python/fdmr_plugins/measures.py, #103)."
+checked = "Crossref record of the DOI, 29 Nov 2026"
+
+[hess2003]
+authors = "Hess, K. W., Gross, T. F., Schmalz, R. A., Kelley, J. G. W., Aikman, F., III, Wei, E., and Vincent, M. S."
+year = 2003
+title = "NOS Standards for Evaluating Operational Nowcast and Forecast Hydrodynamic Model Systems"
+kind = "report"
+in = "NOAA Technical Report NOS CS 17, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD"
+url = "https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_017_SkillAss_Standards_2003.pdf"
+note = "NOAA's skill criteria for its forecast systems: central frequency CF(X) >= 90% with X = 15 cm for water level, 26 cm/s for current speed, 3.5 for salinity (sections 2.7, 3.2, 5). The central frequency in python/fdmr_plugins/measures.py (#103)."
+checked = "Report read, 29 Nov 2026"
+
+[ch2mhill2009]
+authors = "CH2M HILL, for the California Department of Water Resources"
+year = 2009
+title = "DSM2 Recalibration"
+kind = "report"
+in = "California Department of Water Resources, Sacramento, October 2009 (document SAC/379023/092230002); hearing exhibit Brentwood-105"
+url = "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/Brentwood/brentwood_105.pdf"
+note = "DSM2's published calibration skill: flow and stage (section 4.5, Figs 4-4 to 4-17) and tidally averaged EC (Table 6-3), WY2001-2008. A benchmark in the validation report (#103)."
+checked = "Report read, 29 Nov 2026"
+
+[dwr2022dsm2cal]
+authors = "He, M., Zhou, Y., Tom, B., Nader-Tehrani, P., and Sandhu, N."
+year = 2022
+title = "Chapter 1: DSM2 V8.2.0 Calibration"
+kind = "chapter"
+in = "Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 43rd Annual Progress Report to the State Water Resources Control Board, California Department of Water Resources, Bay-Delta Office, June 2022"
+url = "https://water.ca.gov/-/media/DWR-Website/Web-Pages/Library/Modeling-And-Analysis/Files/Modeling-and-Analysis-PDFs/2022-Bay-Delta-Annual-Report.pdf"
+note = "DSM2 v8.2.0's calibration skill on Godin-filtered daily series: R2, mean error and RMSE of flow (WY2011-12) and EC (WY2010-17) (Figs 1-2, 1-6, 1-14, 1-17). A benchmark in the validation report (#103)."
+checked = "Report read, 29 Nov 2026"
+
+[schmalz2014]
+authors = "Schmalz, R. A., Jr."
+year = 2014
+title = "Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS)"
+kind = "report"
+in = "NOAA Technical Report NOS CS 34, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD, June 2014"
+url = "https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf"
+note = "SFBOFS's skill against the 1979-80 hindcast: water level RMSE by half month (Table 5.4). A benchmark in the validation report (#103)."
+checked = "Report read, 29 Nov 2026"
+
+[ateljevich2014]
+authors = "Ateljevich, E., Nam, K., Zhang, Y. J., Wang, R., and Shu, Q."
+year = 2014
+title = "Chapter 7: Bay-Delta SELFE Calibration Overview"
+kind = "chapter"
+in = "Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 35th Annual Progress Report, California Department of Water Resources, June 2014"
+url = "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/dd_jardins/ddj%20AR-2014-All.pdf"
+note = "Bay-Delta SCHISM (SELFE) calibration skill: RMSE, lag, bias, NSE and R of stage and salinity (Figs 7-12, 7-22, 7-23). A benchmark in the validation report (#103)."
+checked = "Report read, 29 Nov 2026"
+
+[vanleer1974]
+authors = "van Leer, B."
+year = 1974
+title = "Towards the ultimate conservative difference scheme. II. Monotonicity and conservation combined in a second-order scheme"
+kind = "paper"
+in = "Journal of Computational Physics 14(4), 361-370"
+doi = "10.1016/0021-9991(74)90019-9"
+note = "The limiter (r + |r|) / (1 + |r|) our transport block's advection uses (fdmr_plugins.transport, #124): second order where the concentration is smooth, no new highs or lows at a front."
+checked = "Citation from Crossref's record of the DOI, 29 Nov 2026"
+
+[sweby1984]
+authors = "Sweby, P. K."
+year = 1984
+title = "High Resolution Schemes Using Flux Limiters for Hyperbolic Conservation Laws"
+kind = "paper"
+in = "SIAM Journal on Numerical Analysis 21(5), 995-1011"
+doi = "10.1137/0721062"
+note = "The flux-limited form of the transport block's advection (fdmr_plugins.transport, #124): the upwind flux plus (1 - C)/2 phi(r) times the jump downwind, with C the Courant number, total-variation diminishing for limiters in his region (van Leer's among them)."
+checked = "Citation from Crossref's record of the DOI, 29 Nov 2026"

@@ -173,3 +173,45 @@ Each scenario is one HYDRO and one QUAL run over the experiment's period:
 - **HYDRO takes about 0.8–0.9 s per simulated day** and QUAL about 0.25 s per day.
 - **The lock wait explains the earlier mystery.** Writing the gate override takes under a second. The 10–20 extra minutes seen in some runs were spent waiting for the cycle lock, while a Delta cycle ran.
 - **The cost of holding the lock.** An experiment holds the lock for 7–10 minutes per scenario, so an hourly cycle that falls due waits behind it.
+
+## The seabed's tiles (#107, 29 Nov 2026)
+
+`tools/seabed.py` builds the seabed off-cycle; it is not part of any cycle. The build below ran on a 12-thread Windows desktop, not on the runner, from `regions/sf-bay-delta/seabed.toml`.
+
+**Sources fetched: 4.4 GB.**
+
+| Source | Size |
+|---|---|
+| CSMP | 550 MB of zips, 2.3 GB with the rasters taken out |
+| BlueTopo | 245 tiles, 2.1 GB |
+| NCEI Central California | 195 MB |
+| DWR's Delta DEM | 70 MB |
+| OFR 2014-1234 | 25 MB |
+
+Fetched six at a time, this took about 15 minutes. Most of it was BlueTopo, where each tile waits about 10 s on S3 before it starts.
+
+**Built: 89.9 MB in 9 minutes.**
+
+| File | Size | Time |
+|---|---|---|
+| `sf-bay-delta.seabed.pmtiles` | 88.2 MB | 426 s |
+| `sf-bay-delta.isobaths.pmtiles` | 1.17 MB | 104 s |
+| `sf-bay-delta.seabed.json` | 0.49 MB | |
+
+`sf-bay-delta.seabed.json` holds the six sources' outlines and the model's bed. It covers 533 triangles, of 8,242 checked, whose bed differs from the survey by more than 2 m.
+
+The elevation tiles by zoom (Terrarium PNG, water only, elevations to 0.1 m):
+
+| Zoom | Pixel here | Where | Tiles with water | MB |
+|---|---|---|---|---|
+| 16 | 1.9 m | the Gate and the Bar | 1,237 of 1,540 | 12.9 |
+| 15 | 3.8 m | the same | 352 | 4.9 |
+| 14 | 7.5 m | the Bay, the Delta, the coast to 3 nmi | 4,386 of 6,952 | 35.4 |
+| 13 | 15 m | | 1,332 | 13.2 |
+| 12 | 30 m | the Gulf of the Farallones and the shelf break | 569 | 15.0 |
+| 6-11 | 60 m-1.9 km | everything | 218 | 6.8 |
+
+- **Smaller than planned.** The 27 Nov plan reckoned on a few hundred MB; the build came to 90 MB. Only tiles with water are kept, and land is a flat 0, which compresses to almost nothing. Rounding to 0.1 m halves the PNGs.
+- **Zoom 14 is two-fifths of the file.** Most of it is the Bay's open water.
+- **Deeper than a zone's own zoom,** the viewer cuts its tiles from the deepest tile there is. For example, zoom 16 off the Farallones is drawn from zoom 12. No tiles are stored for those zooms.
+- **Rebuilding.** The tool keeps its downloads and its tiles in its cache, so a second run redoes only what is missing. `--only model_bed` reads only the built tiles and the mesh: it sets a new mesh against the survey without the sources.

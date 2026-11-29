@@ -478,3 +478,18 @@ def test_the_radar_check_scores_each_region_apart():
     assert r["name"] == "test" and west["cells"] == 2 and east["cells"] == 2
     assert west["correlation"] == pytest.approx(1.0) and west["veering_deg"] == pytest.approx(0.0, abs=1e-6)
     assert east["veering_deg"] == pytest.approx(90.0, abs=1e-6)
+
+
+def test_the_source_values_before_a_correction_go_in_the_quality_file(tmp_path):
+    # NOAA's own salinity and temperature beside ours, for the ledger (#103).
+    fdmr_py = pytest.importorskip("fdmr_py")
+    from fdmr_plugins.fvcom import fields as ff
+
+    t0, n = 86_400 * 20_000, 3
+    one = lambda v: np.full(n, v, dtype=np.float32)  # noqa: E731
+    hours = {t0 + h * 3600: {"u": one(0.1), "v": one(0.0), "level": one(1.0), "temperature": one(15.0), "salinity": one(20.0),
+                             "temperature_source": one(16.0), "salinity_source": one(22.0)} for h in range(3)}
+    days, _ = ff.write_days(hours, "bay", tmp_path, t0, t0 + 3 * 3600)
+    got = {name: vals for name, _, vals in fdmr_py.read_field_file(str(tmp_path / f"{days[0]}.quality.fdf"))[7]}
+    assert set(got) == {"temperature", "salinity", "temperature_source", "salinity_source"}
+    assert abs(got["salinity_source"][0] - 22.0) < 0.01 and abs(got["temperature"][0] - 15.0) < 0.01

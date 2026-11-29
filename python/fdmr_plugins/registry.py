@@ -104,9 +104,35 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
     },
     "1d-tidal-network": {
         "flow": [Maths("dsm2-hydro", "One-dimensional unsteady flow in a channel network (St Venant equations, four-point implicit scheme)",
-                       "California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs", "fdmr_plugins.dsm2.study, fdmr_runner.delta")],
+                       "California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs", "fdmr_plugins.dsm2.study, fdmr_runner.delta"),
+                 Maths("saint-venant-preissmann",
+                       "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point "
+                       "implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by "
+                       "the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver)",
+                       "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and "
+                       "rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)",
+                       "crates/fdmr-math saint_venant, fdmr_plugins.tidal_network, fdmr_plugins.dsm2.driver, fdmr_plugins.dsm2.ours")],
         "salinity": [Maths("dsm2-qual-ec", "Advection-dispersion of conductance (EC) along the channels and through junctions and reservoirs",
-                           "California DWR, DSM2 QUAL (ref:dsm2)", "fdmr_plugins.dsm2.study")],
+                           "California DWR, DSM2 QUAL (ref:dsm2)", "fdmr_plugins.dsm2.study"),
+                     Maths("network-advection-dispersion",
+                           "Our own (#124): EC carried on a tidefile's flows (HYDRO's or our solver's) in equal cells along each "
+                           "channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection "
+                           "flux-limited (van Leer's limiter in Sweby's form); dispersion as QUAL's exchange flow lambda |Q| / dx "
+                           "between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; "
+                           "pools well mixed; QUAL's own inflow concentrations",
+                           "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
+                           "values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)",
+                           "fdmr_plugins.transport, fdmr_plugins.dsm2.qual_driver")],
+        "land-return-salinity": [Maths("prescribed",
+                                       "What the land's drains return carries the given series, whatever the land took in "
+                                       "(DWR's fixed seasonal cycles for island drainage and managed wetlands)",
+                                       "DWR's DSM2 inputs (ref:dwr2026dsm2input), as QUAL takes them",
+                                       "fdmr_plugins.transport.land, fdmr_plugins.dsm2.qual_driver"),
+                                 Maths("salt-balance",
+                                       "Each land unit returns the salt it takes: its drain's given salinity scaled, window by "
+                                       "six-month window, by the salt it took over the salt it returned in the window before",
+                                       "Rath, Hutton and Roy 2025, section 3.3 (ref:rath2025salt), in one pass and node by node",
+                                       "fdmr_plugins.transport.land")],
         "temperature": [Maths("dsm2-qual-heat", "QUAL's surface heat budget for every channel under the region's weather",
                               "California DWR, DSM2 QUAL (heat; ref:dsm2)", "fdmr_plugins.dsm2.temperature")],
         "island-water-use": [Maths("live-ndcu-follow",
@@ -130,6 +156,15 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                   "Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run "
                                   "(ref:achete2015, runner/dsm2/gtm-sediment.patch)",
                                   "crates/fdmr-compute network/sediment.rs add_bound_release, network/mod.rs step_to")],
+        "stranding": [Maths("lateral-mixing-to-typed-banks",
+                            "A floating parcel in a channel whose banks the region types meets them at 12 eps / w^2, one over "
+                            "the mean time for something spread evenly across a channel of width w to first reach either bank "
+                            "by lateral mixing eps = 0.6 d u* (u* by Manning's law); at a meeting it strands at its bank "
+                            "type's share, and is taken back at the type's removal rate. Ashore it does not move",
+                            "Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law "
+                            "(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); "
+                            "each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)",
+                            "crates/fdmr-math fate.rs bank_meeting_rate, crates/fdmr-compute network/banks.rs, network/mod.rs step_to")],
     },
     "2d-field": {
         "flow": [Maths("noaa-fvcom-forecast", "NOAA's operational FVCOM forecast for the bay, coarsened: currents depth-averaged; "
@@ -194,6 +229,40 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                             "crates/fdmr-math salinity.rs")],
         "decay": [Maths("first-order", "First-order decay by half-life", "First-order reaction kinetics (Chapra 1997, ref:chapra1997)",
                         "crates/fdmr-math decay.rs")],
+        # A released substance's weathering (#32): crates/fdmr-math fate.rs, its numbers in substances/.
+        "rates-with-temperature": [Maths("theta-correction",
+                                         "A substance's first-order rates at the water's temperature where it is released, "
+                                         "k20 theta^(T - 20), held as it travels",
+                                         "Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)",
+                                         "crates/fdmr-math fate.rs arrhenius, ui/src/compute worker.ts substanceFor")],
+        "evaporation": [Maths("fingas-empirical",
+                              "An oil's evaporated share by its age, (a + b T) ln t or (a + b T) sqrt t percent, t in minutes, "
+                              "at the water's temperature where it is released, up to the whole oil",
+                              "Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; each oil's a and b from NOAA's ADIOS Oil "
+                              "Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table",
+                              "crates/fdmr-math fate.rs Evaporation, Weathering::step")],
+        "oxygen-demand": [Maths("streeter-phelps-with-companions",
+                                "A sewage's oxygen demand broken down at first order; its ammonia and bacteria carried with it, "
+                                "each lost at its own rate; the oxygen deficit their breakdown leaves, restored by the air: each "
+                                "a share of the carrier by age alone, so one parcel carries them all",
+                                "Streeter-Phelps, Chapra 1997 Lectures 19-21 (ref:chapra1997); 4.57 g O2 per g N nitrified "
+                                "(ref:bowie1985, p. 159)",
+                                "crates/fdmr-math fate.rs Weathering::share, sag")],
+        "reaeration": [Maths("oconnor-dobbins",
+                             "The air's restoring of oxygen, 3.93 u^0.5 / h^1.5 per day at 20 C, for the speed and depth "
+                             "where the substance is released",
+                             "O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 "
+                             "(ref:bowie1985, p. 126)",
+                             "crates/fdmr-math fate.rs reaeration")],
+        "bacteria-die-off": [Maths("mancini-dark",
+                                   "Faecal bacteria die-off, (0.8 + 0.006 % seawater) 1.07^(T - 20) per day: in the dark, as "
+                                   "the light term needs the water's light extinction, which no region gives yet",
+                                   "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
+                                   "crates/fdmr-math fate.rs bacteria_die_off")],
+        "oxygen-saturation": [Maths("apha-fresh-water",
+                                    "Oxygen at saturation in fresh water, mg/L, at the water's temperature: shown beside the deficit",
+                                    "APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)",
+                                    "crates/fdmr-math fate.rs oxygen_saturation")],
         "layer-remap": [Maths("conservative-overlap",
                               "Values moved from one layer scheme to another (a model's own layers to the published ones, or the "
                               "two sides of a port) by how much each source layer overlaps each destination layer: a state takes the "
@@ -296,11 +365,29 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_releases.py::test_flood_rule_holds_while_there_is_room",
         "python/tests/test_releases.py::test_missing_inputs_hold_the_release_and_say_why",
     ),
+    "saint-venant-preissmann": (
+        "crates/fdmr-math/src/saint_venant/tests.rs::uniform_flow_settles_at_mannings_normal_depth",
+        "crates/fdmr-math/src/saint_venant/tests.rs::a_backwater_profile_matches_the_gradually_varied_flow_equation",
+        "crates/fdmr-math/src/saint_venant/tests.rs::a_tide_in_a_closed_channel_stands_as_linear_theory_says",
+        "crates/fdmr-math/src/saint_venant/tests.rs::each_channels_water_changes_by_its_time_weighted_end_flows",
+        "python/tests/test_dsm2_driver.py::test_drive_forcing_units_signs_weighting_and_gates",
+        "check: Delta flows and levels against USGS and CDEC stations, each cycle (check.html)",
+    ),
     "dsm2-hydro": (
         "python/tests/test_dsm2.py::test_gate_states_from_tidal_flow_through_the_gate",
         "check: Delta flows and levels against USGS and CDEC stations, each cycle (check.html)",
     ),
     "dsm2-qual-ec": ("check: Delta conductance against stations, each cycle (check.html)",),
+    "network-advection-dispersion": (
+        "python/tests/test_transport.py::test_one_concentration_stays_so",
+        "python/tests/test_transport.py::test_mass_is_kept",
+        "python/tests/test_transport.py::test_a_front_travels_at_the_waters_speed_without_overshoot",
+        "python/tests/test_transport.py::test_a_pulse_spreads_as_its_dispersion_says",
+        "python/tests/test_transport.py::test_a_junction_mixes_by_flow",
+        "python/tests/test_transport.py::test_a_pool_is_well_mixed_and_a_level_boundary_brings_its_concentration",
+    ),
+    "prescribed": ("python/tests/test_transport.py::test_a_land_unit_returns_the_salt_it_took_a_window_later",),
+    "salt-balance": ("python/tests/test_transport.py::test_a_land_unit_returns_the_salt_it_took_a_window_later",),
     "dsm2-qual-heat": (
         "python/tests/test_dsm2.py::test_temperature_study_gives_every_inflow_a_series",
         "python/tests/test_dsm2.py::test_wet_bulb_gives_back_the_dew_points_vapour_pressure",
@@ -353,6 +440,25 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-math/src/decay.rs::half_left_after_one_half_life",
         "crates/fdmr-math/src/decay.rs::steps_compose",
     ),
+    "lateral-mixing-to-typed-banks": (
+        "crates/fdmr-math/src/fate.rs::banks_are_met_by_lateral_mixing",
+        "crates/fdmr-math/src/fate.rs::first_passage_matches_a_simulated_walk",
+        "crates/fdmr-compute/src/network/banks.rs::floating_parcels_strand_at_the_meeting_rate",
+        "crates/fdmr-compute/src/network/banks.rs::refloating_balances_stranding",
+        "crates/fdmr-compute/src/network/banks.rs::what_does_not_float_or_has_no_typed_bank_never_strands",
+    ),
+    "theta-correction": ("crates/fdmr-math/src/fate.rs::rates_with_temperature",),
+    "fingas-empirical": (
+        "crates/fdmr-math/src/fate.rs::evaporation_follows_fingas_logarithmic_law",
+        "crates/fdmr-math/src/fate.rs::evaporation_in_steps_adds_up_to_fingas",
+    ),
+    "streeter-phelps-with-companions": (
+        "crates/fdmr-math/src/fate.rs::the_sag_is_streeter_phelps",
+        "crates/fdmr-math/src/fate.rs::a_companion_follows_its_own_rate",
+    ),
+    "oconnor-dobbins": ("crates/fdmr-math/src/fate.rs::rates_with_temperature",),
+    "mancini-dark": ("crates/fdmr-math/src/fate.rs::bacteria_die_faster_in_salt_warmth_and_light",),
+    "apha-fresh-water": ("crates/fdmr-math/src/fate.rs::oxygen_saturation_textbook_values",),
 }
 
 
@@ -400,6 +506,24 @@ CANDIDATES: tuple[Candidate, ...] = (
               "FDMR's reading of Sellheim et al. 2022's habitat classes; CDFW's trammel-net survey agrees above "
               "16 psu, where salinity follows place",
               "moderate to weak evidence; too little survey salinity to choose new scores", "#25"),
+    Candidate("all", "emulsification", "adios2-water-uptake",
+              "when an oil starts to form an emulsion is in its ADIOS record (ANS: mesostable, 73% water, at 30.5% "
+              "evaporated, ref:adios_ec00507) and shown; NOAA's PyGNOME takes up water at 6 K U^2 / d_max (Lehr et al. 2002, "
+              "the code read, the paper not)",
+              "the rate law could not be read in a primary source; an emulsion changes the slick's volume, not where the "
+              "oil's mass goes", "#32"),
+    Candidate("all", "dissolution", "aromatics-mass-transfer",
+              "under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's "
+              "dissolution is 'partially implemented ... not thoroughly validated'",
+              "too small a share to change the balance, and no validated law", "#32"),
+    Candidate("1d-tidal-network", "stranding", "shore-holding-capacity",
+              "how much oil a metre of shore holds, by shore type and oil viscosity (Gundlach 1987, ref:gundlach1987, in "
+              "Etkin et al. 2007 Tables 4-6, ref:etkin2007)",
+              "a bank takes all the oil that meets it for now; capping it needs each bank's length and its intertidal width", "#32"),
+    Candidate("all", "bacteria-die-off", "mancini-light",
+              "sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the "
+              "depth by the light's extinction",
+              "no region gives the water's light extinction yet", "#32"),
     Candidate("fishing", "white-sturgeon", "run-cue-40-m3s",
               "FDMR's reading of Schaffter 1997 and Heublein et al. 2017",
               "not calibrated: the size and the day-over-day timescale are a reading", "#25"),

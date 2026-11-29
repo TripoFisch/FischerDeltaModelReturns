@@ -10,6 +10,7 @@ import {
   setWorkerUrl,
   type ExpressionSpecification,
   type GeoJSONSource,
+  type StyleSpecification,
 } from "maplibre-gl";
 import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -51,24 +52,59 @@ let drawnCertainty = 1;
 let drawnRings = false;
 const RING = paletteColour("--cadmium-signal-light"); // the release ring, in the palette's accent
 
-export function createMap(container: HTMLElement, reach: Reach, region: string): Map {
-  // Fonts, icons and tiles all come from our own server: nothing from a third party.
-  const base = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "");
+/** The basemap's two styles: dark (the default) and light. */
+export type Flavor = "dark" | "light";
+
+/** The page's own folder: fonts, icons and tiles all come from our own server, nothing from a third party. */
+export const BASE = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "");
+
+function basemapStyle(region: string, flavor: Flavor): StyleSpecification {
+  return {
+    version: 8,
+    glyphs: `${BASE}basemap/assets/fonts/{fontstack}/{range}.pbf`,
+    sprite: `${BASE}basemap/assets/sprites/v4/${flavor}`,
+    sources: {
+      protomaps: {
+        type: "vector",
+        url: `pmtiles://${BASE}basemap/${region}.pmtiles`,
+        attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
+      },
+    },
+    layers: layers("protomaps", namedFlavor(flavor), { lang: "en" }),
+  };
+}
+
+// Plain water's particles: pale on the dark map, a deep blue on the light one.
+const PLAIN: Record<Flavor, string> = { dark: "#cfe6ff", light: "#1f5f99" };
+
+/** Change the basemap's style and keep everything the app has added: layers
+ * marked as under the labels (the seabed, the charts' areas) go back just
+ * above the basemap's water, the rest on top as they were. */
+export function setFlavor(map: Map, region: string, flavor: Flavor): void {
+  map.setStyle(basemapStyle(region, flavor), {
+    diff: false,
+    transformStyle: (prev, next) => {
+      if (!prev) return next;
+      const mine = prev.layers.filter((l) => !next.layers.some((n) => n.id === l.id));
+      const under = mine.filter((l) => (l.metadata as Record<string, unknown> | undefined)?.["fdmr:under"]);
+      const over = mine.filter((l) => !under.includes(l));
+      const ls = [...next.layers];
+      let k = ls.findIndex((l) => l.id === "water");
+      while (k >= 0 && k < ls.length && ls[k].id.startsWith("water")) k++;
+      ls.splice(k < 0 ? ls.length : k, 0, ...under);
+      const sources = { ...prev.sources, ...next.sources };
+      return { ...next, sources, layers: [...ls, ...over] };
+    },
+  });
+  map.once("style.load", () => {
+    if (map.getLayer("flow")) map.setPaintProperty("flow", "circle-color", ["coalesce", ["get", "col"], PLAIN[flavor]]);
+  });
+}
+
+export function createMap(container: HTMLElement, reach: Reach, region: string, flavor: Flavor = "dark"): Map {
   const map = new Map({
     container,
-    style: {
-      version: 8,
-      glyphs: `${base}basemap/assets/fonts/{fontstack}/{range}.pbf`,
-      sprite: `${base}basemap/assets/sprites/v4/dark`,
-      sources: {
-        protomaps: {
-          type: "vector",
-          url: `pmtiles://${base}basemap/${region}.pmtiles`,
-          attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
-        },
-      },
-      layers: layers("protomaps", namedFlavor("dark"), { lang: "en" }),
-    },
+    style: basemapStyle(region, flavor),
     // A view in the address (a shared link) wins; otherwise fit the river.
     bounds: /[#&]view=/.test(location.hash) ? undefined : reach.bounds(),
     fitBoundsOptions: { padding: 40 },
@@ -97,7 +133,7 @@ export function createMap(container: HTMLElement, reach: Reach, region: string):
       source: "flow",
       paint: {
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 0.8, 12, 2.5],
-        "circle-color": ["coalesce", ["get", "col"], "#cfe6ff"],
+        "circle-color": ["coalesce", ["get", "col"], PLAIN[flavor]],
         // Plain water fades where it is slow; coloured by a field, every particle shows its colour.
         "circle-opacity": ["case", ["has", "col"], 0.95, ["interpolate", ["linear"], ["get", "s"], 0, 0.35, 1.5, 0.9]],
       },

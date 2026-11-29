@@ -108,7 +108,8 @@ def write_days(hours: dict[int, dict[str, np.ndarray]], reach: str, out_dir: Pat
     (m); `<day>.quality.fdf` temperature (degC) and salinity (psu), and with
     `depth` (each node's still-water depth below the level's datum, m: FVCOM's
     h) the water's depth, h plus the level (FVCOM's own total depth; issue
-    #48). Elements are the mesh's nodes. A day ends where the hours held run out.
+    #48), and, where every hour holds them, `temperature_source` and
+    `salinity_source`, the source model's values before a correction (#103). Elements are the mesh's nodes. A day ends where the hours held run out.
 
     Where every hour of a day holds the layered fields (`<field>_layers`),
     `<day>.layers.fdf` holds temperature and salinity per layer: a 3D field
@@ -136,8 +137,12 @@ def write_days(hours: dict[int, dict[str, np.ndarray]], reach: str, out_dir: Pat
         fdmr_py.write_field_file(str(out_dir / f"{name}.fdf"), reach, 2, n, 1, len(ts), ts[0], step,
                                  [("u", "m/s", True, stack("u")), ("v", "m/s", True, stack("v")), ("level", "m", True, stack("level"))])
         water = [("depth", "m", True, np.clip(np.stack([hours[t]["level"] for t in ts]) + depth[None, :], 0.0, None).ravel().tolist())] if depth is not None else []
+        # The source model's own values before a correction (`<field>_source`, #103), where every hour has them.
+        source = [(f"{f}_source", unit, True, stack(f"{f}_source")) for f, unit in (("temperature", "degC"), ("salinity", "psu"))
+                  if all(f"{f}_source" in hours[t] for t in ts)]
         fdmr_py.write_field_file(str(out_dir / f"{name}.quality.fdf"), f"{reach}:quality", 2, n, 1, len(ts), ts[0], step,
-                                 [("temperature", "degC", True, stack("temperature")), ("salinity", "psu", True, stack("salinity")), *water])
+                                 [("temperature", "degC", True, stack("temperature")), ("salinity", "psu", True, stack("salinity")), *water,
+                                  *source])
         days.append(name)
         keys = [layered_key(f) for f in LAYERED]
         if all(k in hours[t] for t in ts for k in keys):
