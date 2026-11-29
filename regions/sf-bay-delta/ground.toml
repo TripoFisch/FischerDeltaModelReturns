@@ -1,0 +1,26 @@
+# The ground beside the Delta's network that a high enough level floods (#125),
+# as flooded-area blocks (docs/contract.md, flooded-area; fdmr_plugins.flooded.ground).
+# Data only. Each area: a seed on its ground (lon, lat), `top` (m NAVD88, the
+# network's datum): its ground is what joins the seed below that level without
+# crossing a channel, so its levees and higher ground enclose it; the box its
+# 3DEP ground is read over; the block's cell size; Manning's n over it.
+#
+# Built: python -m fdmr_plugins.flooded.ground regions/sf-bay-delta --grid <DWR's
+# grid shapefiles, dsm2.toml grid> --tidefile <a HYDRO tidefile>
+#
+# Not yet part of the published model: the Delta's published flows are HYDRO's,
+# and our solver (which carries these blocks) runs beside it (#126). Tested on
+# the February 2025 flood (tools/validation/flooded_ground).
+
+# McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and
+# Snodgrass Slough: farmed ground near 0 to 1.8 m NAVD88, ringed by levees of
+# 4 to 5 m but for its north-east corner, lowered so the Mokelumne's floods
+# spill in (3DEP shows the ground there at 1.2 to 1.7 m, straight to the water).
+[[area]]
+name = "mccormack_williamson"
+seed = [-121.485, 38.245]
+top = 2.0
+box = [-121.56, 38.19, -121.40, 38.30]
+dx = 100.0
+manning = 0.035
+manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). Not measured for the tract: its cover in February 2025 is not mapped here."

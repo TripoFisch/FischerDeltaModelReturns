@@ -120,9 +120,13 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                        "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point "
                        "implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by "
                        "the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; "
-                       "a network built from open data, #23: fdmr_plugins.open_network)",
+                       "a network built from open data, #23: fdmr_plugins.open_network); flooded areas in two dimensions "
+                       "(#121), and the ground beside the water as one (#125): it takes water only once the level outside is "
+                       "over its bank's crest, which the water crosses as a broad-crested weir, critical over the crest until "
+                       "the far side drowns it",
                        "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and "
-                       "rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)",
+                       "rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 "
+                       "(ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
                        "crates/fdmr-math saint_venant, fdmr_plugins.tidal_network, fdmr_plugins.dsm2.driver, fdmr_plugins.dsm2.ours, "
                        "fdmr_plugins.open_network")],
         "salinity": [Maths("dsm2-qual-ec", "Advection-dispersion of conductance (EC) along the channels and through junctions and reservoirs",
@@ -457,6 +461,13 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-math/src/saint_venant/tests.rs::a_backwater_profile_matches_the_gradually_varied_flow_equation",
         "crates/fdmr-math/src/saint_venant/tests.rs::a_tide_in_a_closed_channel_stands_as_linear_theory_says",
         "crates/fdmr-math/src/saint_venant/tests.rs::each_channels_water_changes_by_its_time_weighted_end_flows",
+        "crates/fdmr-math/src/saint_venant/tests.rs::a_river_over_its_bank_floods_the_ground_and_the_flood_downstream_is_lower",
+        "crates/fdmr-math/src/shallow2d.rs::the_weir_is_critical_until_drowned_and_continuous_between",
+        "crates/fdmr-math/src/shallow2d.rs::ground_behind_a_bank_starts_dry_and_stays_dry_below_its_crest",
+        "crates/fdmr-math/src/shallow2d.rs::an_overtopped_bank_floods_the_ground_by_the_water_it_passes",
+        "crates/fdmr-math/src/shallow2d.rs::a_flow_given_over_a_bank_reaches_dry_ground_whole",
+        "python/tests/test_flooded_ground.py::test_banks_are_found_on_the_ground_with_their_crests",
+        "python/tests/test_flooded_ground.py::test_ground_in_a_network_floods_only_over_its_bank",
         "python/tests/test_dsm2_driver.py::test_drive_forcing_units_signs_weighting_and_gates",
         "python/tests/test_open_network.py::test_a_tide_and_a_river_run_through_a_small_network",
         "check: Delta flows and levels against USGS and CDEC stations, each cycle (check.html)",

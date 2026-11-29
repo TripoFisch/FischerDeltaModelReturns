@@ -341,8 +341,9 @@ type OpeningSpec = (usize, f64, f64, i64, Vec<(usize, usize, f64)>);
 /// a flow straight into it (-1 for none).
 type PoolSpec = ((Vec<f64>, Vec<f64>), Vec<OpeningSpec>, i64);
 /// A flooded area (`fdmr_math::shallow2d`): nx, ny, cell size (m), each cell's
-/// bed (m; NaN for land), each cell's Manning's n, its breaches (node, and
-/// faces: cell and side, 0 west, 1 east, 2 south, 3 north), the
+/// bed (m; NaN for land), each cell's Manning's n, its breaches (node,
+/// faces: cell and side, 0 west, 1 east, 2 south, 3 north, and each face's
+/// crest, m, where the breach stands on a bank, empty where it does not), the
 /// parameters giving the wind east and north (-1 for none), and its
 /// vegetation: each cell's type (an index into the types, -1 for none) and
 /// cover (0 to 1), and the types, each a name and its drag per unit depth at
@@ -353,7 +354,7 @@ type FloodedSpec = (
     f64,
     Vec<f64>,
     Vec<f64>,
-    Vec<(usize, Vec<(usize, u8)>)>,
+    Vec<(usize, Vec<(usize, u8)>, Vec<f64>)>,
     (i64, i64),
     (Vec<i64>, Vec<f64>, Vec<(String, f64)>),
 );
@@ -556,11 +557,17 @@ impl Run {
             };
             let breaches = breaches
                 .into_iter()
-                .map(|(node, faces)| Breach {
-                    node,
-                    faces: faces.into_iter().map(|(c, s)| (c, side(s))).collect(),
+                .map(|(node, faces, crest)| {
+                    if !crest.is_empty() && crest.len() != faces.len() {
+                        return Err(err("a breach on a bank needs a crest per face".to_string()));
+                    }
+                    Ok(Breach {
+                        node,
+                        faces: faces.into_iter().map(|(c, s)| (c, side(s))).collect(),
+                        crest,
+                    })
                 })
-                .collect();
+                .collect::<PyResult<Vec<_>>>()?;
             let wind = match (usize::try_from(wx), usize::try_from(wy)) {
                 (Ok(a), Ok(b)) => Some((a, b)),
                 _ => None,

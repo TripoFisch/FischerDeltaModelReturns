@@ -1230,6 +1230,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/temperature.py:39](../python/fdmr_plugins/dsm2/temperature.py#L39) | `INHG` | `1 / 33.8639` | hPa to inches of mercury |
 | [python/fdmr_plugins/dsm2/tidefile.py:80](../python/fdmr_plugins/dsm2/tidefile.py#L80) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/dsm2/tidefile.py:83](../python/fdmr_plugins/dsm2/tidefile.py#L83) | `RESERVOIR` | `3` | geometry/qext attached_obj_type of a flow straight into a reservoir |
+| [python/fdmr_plugins/flooded/__init__.py:37](../python/fdmr_plugins/flooded/__init__.py#L37) | `DROP_M` | `0.5` | m: water lies at least this below the bank passed to reach it (FDMR's choice) |
+| [python/fdmr_plugins/flooded/__init__.py:38](../python/fdmr_plugins/flooded/__init__.py#L38) | `NEAR_M` | `250.0` | m: water past a bank belongs to a channel whose mapped water is within this (FDMR's choice: DWR's grid lines lie up to about 150 m off their channels) |
 | [python/fdmr_plugins/fvcom/correct.py:33](../python/fdmr_plugins/fvcom/correct.py#L33) | `MIN_H` | `0.5` | m: shoals that dry still pass a little water |
 | [python/fdmr_plugins/fvcom/extend.py:68](../python/fdmr_plugins/fvcom/extend.py#L68) | `EPOCH` | `946_684_800` | 2000-01-01T00:00Z: phases are reckoned from here |
 | [python/fdmr_plugins/fvcom/extend.py:91](../python/fdmr_plugins/fvcom/extend.py#L91) | `Q_SCALE` | `1000.0` | outflow in thousands of m3/s, so the columns are of a size |
@@ -1331,12 +1333,12 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/saint_venant/tests.rs:12](../crates/fdmr-math/src/saint_venant/tests.rs#L12) | `S0` | `1e-4` |  |
 | [crates/fdmr-math/src/saint_venant/tests.rs:13](../crates/fdmr-math/src/saint_venant/tests.rs#L13) | `LEN` | `10_000.0` |  |
 | [crates/fdmr-math/src/salinity.rs:10](../crates/fdmr-math/src/salinity.rs#L10) | `SEAWATER_SC` | `53_087.0` | Conductivity of standard seawater (salinity 35) at 25 °C, µS/cm. |
-| [crates/fdmr-math/src/shallow2d.rs:38](../crates/fdmr-math/src/shallow2d.rs#L38) | `RHO_AIR` | `1.2` | Air density, kg/m³, and water's, for the wind's stress. |
-| [crates/fdmr-math/src/shallow2d.rs:39](../crates/fdmr-math/src/shallow2d.rs#L39) | `RHO_WATER` | `1000.0` |  |
-| [crates/fdmr-math/src/shallow2d.rs:41](../crates/fdmr-math/src/shallow2d.rs#L41) | `H_MIN` | `0.01` | The least depth, m, at which a face carries flow. |
-| [crates/fdmr-math/src/shallow2d.rs:42](../crates/fdmr-math/src/shallow2d.rs#L42) | `COURANT` | `0.5` |  |
+| [crates/fdmr-math/src/shallow2d.rs:59](../crates/fdmr-math/src/shallow2d.rs#L59) | `RHO_AIR` | `1.2` | Air density, kg/m³, and water's, for the wind's stress. |
+| [crates/fdmr-math/src/shallow2d.rs:60](../crates/fdmr-math/src/shallow2d.rs#L60) | `RHO_WATER` | `1000.0` |  |
+| [crates/fdmr-math/src/shallow2d.rs:62](../crates/fdmr-math/src/shallow2d.rs#L62) | `H_MIN` | `0.01` | The least depth, m, at which a face carries flow. |
+| [crates/fdmr-math/src/shallow2d.rs:63](../crates/fdmr-math/src/shallow2d.rs#L63) | `COURANT` | `0.5` |  |
 | [crates/fdmr-math/src/signal.rs:150](../crates/fdmr-math/src/signal.rs#L150) | `GODIN_HOURS` | `[24.0, 24.0, 25.0]` | Godin's three running means, h (Godin 1972, [godin1972](references.md#godin1972)). |
-| [crates/fdmr-py/src/lib.rs:766](../crates/fdmr-py/src/lib.rs#L766) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
+| [crates/fdmr-py/src/lib.rs:773](../crates/fdmr-py/src/lib.rs#L773) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
 | [ui/src/compute/worker.ts:48](../ui/src/compute/worker.ts#L48) | `PARCELS_PER_RELEASE` | `20_000` |  |
 | [ui/src/compute/worker.ts:53](../ui/src/compute/worker.ts#L53) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |
 | [ui/src/compute/worker.ts:57](../ui/src/compute/worker.ts#L57) | `MIN_COUNTED_WIDTH_M` | `100` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |

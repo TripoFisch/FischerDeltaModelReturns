@@ -127,6 +127,26 @@ def refine(net: Network, run: Run, max_dx: float | None = None, substeps: int = 
     return net2, run2
 
 
+def add_ground(net: Network, run: Run, block, name: str) -> list[str]:
+    """Put ground beside the water (#125) into a network: a flooded-area block
+    (fdmr_plugins.flooded.Block) whose breaches name the network's own node
+    numbers (`node_ids`) and stand on banks. It starts from still water at
+    its nodes' lowest starting level, so ground behind a bank above that
+    level starts dry. Returns its assumptions."""
+    index = {nid: i for i, nid in enumerate(net.node_ids)}
+    missing = sorted({b[0] for b in block.breaches} - index.keys())
+    if missing:
+        raise ValueError(f"{name}: the network has no node {', '.join(map(str, missing))}")
+    spec = list(block.spec())
+    spec[5] = [(index[n], faces, crest) for n, faces, crest in spec[5]]
+    nz, chans, els = run.initial
+    level = min(nz[index[b[0]]] for b in block.breaches)
+    els.append([level])
+    net.flooded.append(tuple(spec))
+    net.flooded_names.append(name)
+    return list(block.assumptions)
+
+
 @dataclass
 class Points:
     """Every channel's state at the start and at each output (`simulate`
