@@ -13,9 +13,11 @@ Three feeds, each stored in SI units under its own source:
   cell, about 7 days ahead, each value tagged with the forecast's issue time.
 
 Parameters: air_temperature and dew_point (degC), wind_speed (m/s, at 10 m),
-wind_direction (the archive's only: degrees from true north it blows from),
+wind_direction (degrees from true north it blows from; the archive's and the
+forecast's),
 cloud_cover (fraction of the sky, 0 to 1) and air_pressure (hPa; the forecast
-has none). The archive's air_pressure is its station-level pressure, the
+has none); the forecast's own precipitation (mm in each hour: each period's
+forecast total spread evenly over its hours). The archive's air_pressure is its station-level pressure, the
 air's own pressure at the station, and only that: the altimeter setting and
 the sea-level pressure are reduced to sea level, and differ from it by the
 station's height (about 1.2 hPa for each 10 m), so an hour without a station
@@ -46,7 +48,7 @@ GHCNH_URL = "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/
 NWS_API = "https://api.weather.gov"
 
 UNITS = {"air_temperature": "degC", "dew_point": "degC", "wind_speed": "m/s", "wind_direction": "deg", "cloud_cover": "1",
-         "air_pressure": "hPa"}
+         "air_pressure": "hPa", "precipitation": "mm"}
 # Sky cover in eighths of the sky (oktas), as the Weather Service's layer amounts.
 AMOUNT = {"SKC": 0.0, "CLR": 0.0, "FEW": 1.5 / 8, "SCT": 3.5 / 8, "BKN": 6 / 8, "OVC": 1.0, "VV": 1.0}
 
@@ -172,6 +174,7 @@ def parse_nws_forecast(props: dict) -> tuple[str, dict[str, dict[int, float]]]:
         "temperature": ("air_temperature", lambda v: v),
         "dewpoint": ("dew_point", lambda v: v),
         "windSpeed": ("wind_speed", lambda v: v / 3.6),  # km/h
+        "windDirection": ("wind_direction", lambda v: v),  # degrees, from
         "skyCover": ("cloud_cover", lambda v: v / 100),  # percent
     }
     out: dict[str, dict[int, float]] = {}
@@ -180,6 +183,22 @@ def parse_nws_forecast(props: dict) -> tuple[str, dict[str, dict[int, float]]]:
         if key == "windSpeed" and not unit.endswith("km_h-1"):
             raise ValueError(f"unexpected wind unit {unit}")
         out[param] = {t: f(v) for t, v in expand_hourly((props.get(key) or {}).get("values", [])) if _ok(param, f(v))}
+    # Rain: each period's total (mm), spread evenly over its hours, as mm in each hour.
+    qpf = props.get("quantitativePrecipitation") or {}
+    if qpf.get("values"):
+        if not qpf.get("uom", "").endswith("mm"):
+            raise ValueError(f"unexpected rain unit {qpf.get('uom')}")
+        rain: dict[int, float] = {}
+        for e in qpf["values"]:
+            if e.get("value") is None:
+                continue
+            start, dur = e["validTime"].split("/")
+            h = _duration_h(dur)
+            for k in range(h):
+                v = float(e["value"]) / h
+                if _ok("precipitation", v):
+                    rain[iso_utc(start) + k * 3600] = v
+        out["precipitation"] = rain
     return props.get("updateTime", ""), out
 
 

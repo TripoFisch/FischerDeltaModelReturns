@@ -1,0 +1,289 @@
+"""A channel network built from open data, run every cycle and published as
+a network reach (#152): the region's reach with a `network` file
+(region.toml; the network's `<network>.toml` and `.json`, fdmr_runner.network_build),
+driven by `fdmr_plugins.open_network` on the store's readings.
+
+Each run starts from rest a week (with salt; two days without) before the
+published window, so that what is published has settled; the window runs
+from 14 days before now to the end of the sea level's forecast (at most
+AHEAD_S). "Now" is the sea station's last measured level. Published at
+STEP_S steps, as the Delta's network is (docs/format.md, network geometry):
+
+- `geometry/<reach>.json`: every channel an element, its two junctions, its
+  line and its mean water-surface width. A barrier that stands open but in
+  storms (`close-at-level`) joins its two junctions into one on the map;
+  the inner side of a discharge sluice is where water leaves to sea
+  (`stage_boundary`), as is the sea's own junction; a river's is a
+  `flow_boundary`.
+- `<day>.fdf`: `flow_up`, `flow_down` (m3/s), `area` (the channel's water
+  over its length, m2) and `level` (the mean of its points, m on the
+  network's datum).
+- `<day>.quality.fdf`: `salinity` from the carried chloride (psu;
+  `salinity_from_chloride`), and `depth`, the water over the channel's
+  deepest bed, the mean along it (m).
+- `<day>.nodes.fdf`: each junction's `inflow` from the rivers (m3/s).
+- `reach.json`: the reach's index entry, with what was assumed past the
+  readings (`assumptions`), and `station_checks`: over the last CHECK_DAYS,
+  the model at each of the network's stations (`<network>.toml`
+  [[stations]]) against its 10-minute readings: the level's RMSE, mean error
+  and tidal range (the daily high less low, model over measured), and the
+  chloride's medians, measured and modelled.
+
+    python -m fdmr_runner.network_run ../regions/rhine-meuse <store> <out>
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+from fdmr_plugins import open_network
+from fdmr_store import Store
+
+from . import writer
+from .region import load_region
+
+STEP_S = 900  # published every 15 minutes, as the Delta's network (FDMR's choice)
+DAY = 86_400
+DAYS_BACK = 14
+AHEAD_S = 2 * DAY  # the sea's forecast reaches about 48 hours; the run stops at its end, or here
+SALT_SPIN_UP_S = 7 * DAY  # chloride settles from the rivers' water in about a week (tools/validation/rhine_meuse_tidal)
+CHECK_DAYS = 7  # each run is checked against the stations over its last week (FDMR's choice: tools/validation/rhine_meuse_tidal judges fortnights)
+KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
+
+
+def salinity_from_chloride(cl_mg_l):
+    """Salinity (psu) from chloride (mg/L): S = 1.80655 Cl, chlorinity in g/kg
+    (ref:wooster1969), a litre of the water taken as a kilogram (at sea water's
+    density, 1025 kg/m3, this reads 2.5% high; in the brackish rivers, less)."""
+    return KNUDSEN * np.asarray(cl_mg_l, dtype=float) / 1000.0
+
+
+def store_series(store: Store):
+    def series(source, site, quantity, t0, t1):
+        return [(v.t, v.value) for v in store.values(source, site, quantity, int(t0), int(t1) + 1, present=True)]
+    return series
+
+
+def station_checks(cfg: dict, store: Store, out: dict, now: int) -> list[dict]:
+    """Each station's check over the last CHECK_DAYS (module docstring)."""
+    t = out["times"].astype(float)
+    t0 = now - CHECK_DAYS * DAY
+    k = (t > t0) & (t <= now)
+    res = []
+    sea_source = next(j["stage"]["source"] for j in cfg["junctions"] if "stage" in j)  # a station's agency, unless it names its own
+    for st in cfg.get("stations", []):
+        site, source = st["site"], st.get("source", sea_source)
+        rec = {"site": site}
+        if st.get("level", True) and site in out["stations"]:
+            vals = store.values(source, site, "water_level", t0, now + 1, present=True)
+            if len(vals) > 100:
+                tm = np.array([v.t for v in vals], dtype=float)
+                v = np.array([v.value for v in vals])
+                m = np.interp(tm, t[k], out["stations"][site][k])
+                days = ((tm - tm[0]) // DAY).astype(int)
+                rm = [np.ptp(m[days == d]) for d in np.unique(days) if (days == d).sum() > 100]
+                ro = [np.ptp(v[days == d]) for d in np.unique(days) if (days == d).sum() > 100]
+                rec |= {"level_readings": int(len(v)), "level_rmse_m": round(float(np.sqrt(np.mean((m - v) ** 2))), 3),
+                        "level_bias_m": round(float(np.mean(m - v)), 3),
+                        **({"range_ratio": round(float(np.mean(rm) / np.mean(ro)), 3)} if ro else {})}
+        if st.get("chloride") and "stations_c" in out and site in out["stations_c"]:
+            vals = store.values(source, site, "chloride", t0, now + 1, present=True)
+            if len(vals) > 100:
+                tm = np.array([v.t for v in vals], dtype=float)
+                m = np.interp(tm, t[k], out["stations_c"][site][k])
+                rec |= {"chloride_readings": len(vals), "chloride_median_measured": round(float(np.median([v.value for v in vals]))),
+                        "chloride_median_model": round(float(np.median(m)))}
+        if len(rec) > 1:
+            res.append(rec)
+    return res
+
+
+def network_reach(region) -> dict | None:
+    return next((r for r in region.reaches if r.get("network")), None)
+
+
+def first_reading(cfg: dict, store: Store, since: int) -> int:
+    """The latest of the first readings since `since` among every series the
+    network is driven by (a river's moved by its lag): where a run can start."""
+    srcs = [(j["stage"], "water_level") for j in cfg["junctions"] if "stage" in j]
+    srcs += [(j["inflow"], "discharge") for j in cfg["junctions"] if "inflow" in j]
+    srcs += [(g["discharge"], "discharge") for g in cfg.get("gates", []) if "discharge" in g]
+    srcs += [(b, "chloride") for b in (cfg.get("salt") or {}).get("boundary", {}).values()]
+    first = since
+    for src, q in srcs:
+        lag_h = src.get("lag_h", 0)
+        lag = int(max(lag_h) * 3600) if isinstance(lag_h, list) else int(lag_h * 3600)  # a window of lags: its far end
+        vals = store.values(src["source"], src["site"], q, since - lag - 3 * DAY, since + 400 * DAY, present=True)
+        if not vals:
+            raise ValueError(f"no {q} at {src['site']} in the store")
+        first = max(first, vals[0].t + lag)
+    return first
+
+
+def geometry(reach: str, cfg: dict, built: dict, mean_level: np.ndarray) -> tuple[dict, dict]:
+    """The published geometry, and each junction's id there (merged ones
+    sharing one)."""
+    ids = {j["id"]: k + 1 for k, j in enumerate(cfg["junctions"])}
+    for g in cfg.get("gates", []):
+        if g["rule"] == "close-at-level":
+            ids[g["from"]] = ids[g["to"]]  # open water but in storms: one junction on the map
+    kind = {}
+    for j in cfg["junctions"]:
+        if "stage" in j:
+            kind[j["id"]] = "stage_boundary"
+        elif "inflow" in j:
+            kind[j["id"]] = "flow_boundary"
+    for g in cfg.get("gates", []):
+        if g["rule"] != "close-at-level":
+            kind[g["from"]] = "stage_boundary"  # water leaving through the sluices goes to sea
+    used = {c[k] for c in built["channels"] for k in ("from", "to")}
+    pos = {j["id"]: (j["lon"], j["lat"]) for j in cfg["junctions"]}
+    nodes, seen = [], set()
+    for j in cfg["junctions"]:
+        if j["id"] not in used or ids[j["id"]] in seen:
+            continue
+        seen.add(ids[j["id"]])
+        nodes.append({"id": ids[j["id"]], "lon": pos[j["id"]][0], "lat": pos[j["id"]][1], "name": j["id"],
+                      **({"kind": kind[j["id"]]} if j["id"] in kind else {})})
+    elements, lines = [], []
+    for k, c in enumerate(built["channels"]):
+        widths = [float(np.interp(mean_level[k], s["z"], s["w"])) for s in c["sections"]]
+        elements.append({"id": k + 1, "name": c["id"], "up": ids[c["from"]], "down": ids[c["to"]], "start_m": 0.0,
+                         "end_m": c["length_m"], "width_m": round(float(np.mean(widths)), 1)})
+        lines.append(c["coords"])
+    return {"reach": reach, "dims": 1, "network": True, "elements": elements, "nodes": nodes, "lines": lines}, ids
+
+
+def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
+    import fdmr_py
+
+    region = load_region(region_dir)
+    r = network_reach(region)
+    if r is None:
+        raise ValueError("no reach in region.toml names a network file")
+    reach, name = r["id"], r["network"]
+    cfg, built = open_network.load(region_dir, name)
+    dt = int(cfg["network"]["dt_s"])
+    sea = next(j["stage"] for j in cfg["junctions"] if "stage" in j)
+    latest = store.latest(sea["source"], sea["site"], "water_level")
+    if latest is None:
+        raise ValueError(f"no level at {sea['site']} in the store")
+    now = latest[0] // STEP_S * STEP_S
+    fc = store.values(sea["source"], sea["site"], "water_level_forecast", now, now + AHEAD_S + 1, present=True)
+    end = max(now, min(now + AHEAD_S, fc[-1].t if fc else now) // STEP_S * STEP_S)
+    start = (now - DAYS_BACK * DAY) // DAY * DAY
+    salt = cfg.get("salt")
+    spin = SALT_SPIN_UP_S if salt else open_network.SPIN_UP_S
+    t0 = start - spin
+    # A store younger than the run: start at its first readings, the published window shortened to match.
+    first = first_reading(cfg, store, t0)
+    if first > t0:
+        t0 = -(-first // DAY) * DAY
+        start = t0 + spin
+        if start >= now:
+            raise ValueError(f"the store's readings begin {(now - first) / DAY:.1f} days before now: too few to settle a run")
+    steps = (end - t0) // dt
+    series = store_series(store)
+    clock = time.monotonic()
+    d = open_network.drive(region_dir, name, series, t0, steps, now=now)
+    out = open_network.simulate(d, every=STEP_S // dt, salt=salt, series=series, channels=True)
+    seconds = time.monotonic() - clock
+
+    t = out["times"]
+    keep_rec = t > start
+    if not keep_rec.any():
+        raise ValueError("the run published no steps")
+    level, area, q = out["ch_level"], out["ch_area"], out["end_q"]
+    geo, ids = geometry(reach, cfg, built, np.nanmean(level[keep_rec], axis=0))
+    bed = np.array([np.mean([s["z"][0] for s in c["sections"]]) for c in built["channels"]])
+    depth = np.clip(level - bed[None, :], 0.0, None)
+    sal = salinity_from_chloride(out["ch_conc"]) if salt else None
+    node_order = [nd["id"] for nd in geo["nodes"]]
+    col = {i: k for k, i in enumerate(node_order)}
+    inflow_steps = np.zeros((d.run.steps, len(node_order)))
+    for nd, s in d.run.inflow:
+        j = cfg["junctions"][nd]["id"]
+        inflow_steps[:, col[ids[j]]] += np.asarray(s)
+    rec_index = np.arange(len(t)) * (STEP_S // dt) + (STEP_S // dt) - 1  # each record's step
+
+    stamp = writer.utc(now, "%Y%m%dT%H%MZ")
+    pub = Path(out_root) / stamp
+    if pub.exists():
+        shutil.rmtree(pub)  # never rewrite a published file in place (hard links)
+    (pub / "geometry").mkdir(parents=True)
+    (pub / reach).mkdir()
+    (pub / "geometry" / f"{reach}.json").write_text(json.dumps(geo, separators=(",", ":")), encoding="utf-8")
+    n = len(geo["elements"])
+    days = []
+    for d0 in range(start, end, DAY):
+        k = np.where((t > d0 - STEP_S) & (t >= d0) & (t < min(d0 + DAY, end + 1)) & keep_rec)[0]
+        if not len(k):
+            continue
+        a, steps_d = int(t[k[0]]), len(k)
+        day = time.strftime("%Y-%m-%d", time.gmtime(d0))
+        fdmr_py.write_field_file(str(pub / reach / f"{day}.fdf"), reach, 1, n, 1, steps_d, a, STEP_S, [
+            ("flow_up", "m3/s", False, q[k, :, 0].ravel().tolist()),
+            ("flow_down", "m3/s", False, q[k, :, 1].ravel().tolist()),
+            ("area", "m2", True, area[k].ravel().tolist()),
+            ("level", "m", True, level[k].ravel().tolist()),
+        ])
+        qf = [("depth", "m", True, depth[k].ravel().tolist())]
+        if sal is not None:
+            qf.insert(0, ("salinity", "psu", True, sal[k].ravel().tolist()))
+        fdmr_py.write_field_file(str(pub / reach / f"{day}.quality.fdf"), f"{reach}:quality", 1, n, 1, steps_d, a, STEP_S, qf)
+        m = len(node_order)
+        fdmr_py.write_field_file(str(pub / reach / f"{day}.nodes.fdf"), f"{reach}:nodes", 1, m, 1, steps_d, a, STEP_S, [
+            ("inflow", "m3/s", True, inflow_steps[rec_index[k]].ravel().tolist()),
+            ("export", "m3/s", True, np.zeros((steps_d, m)).ravel().tolist()),
+            ("withdrawal", "m3/s", True, np.zeros((steps_d, m)).ravel().tolist()),
+            ("volume", "m3", True, np.full((steps_d, m), np.nan).ravel().tolist()),
+        ])
+        days.append(day)
+    solid, floor = writer.certainty_for(region.reaches, reach)
+    n_steps = (end - start) // STEP_S
+    entry = {
+        "id": reach, "kind": r["kind"], "dims": 1, "network": True, "elements": n, "layers": 1,
+        "fields": ["flow_up", "flow_down", "area", "level"],
+        "quality_fields": (["salinity"] if sal is not None else []) + ["depth"], "bed_fields": ["depth"],
+        "time": {"start": writer.utc(start), "step_s": STEP_S, "days": days},
+        "now": writer.utc(now),
+        "certainty": [round(fdmr_py.certainty_at((i + 1) * STEP_S + start - now, solid, end - now, floor), 4)
+                      for i in range(n_steps)],
+        "flow_source": f"our solver on the {name} network built from open data (fdmr_plugins.open_network)",
+        "assumptions": [{"input": f"the {name} network's forcing", "how": note} for note in d.notes],
+        "station_checks": station_checks(cfg, store, out, now),
+        "run": {"seconds": round(seconds, 1), "steps": int(steps), "dt_s": dt, "from": writer.utc(t0),
+                "barrier_closings": {g.id: getattr(g.rule, "closings", 0) for g in d.gates if hasattr(g.rule, "closings")}},
+    }
+    (pub / "reach.json").write_text(json.dumps(entry, separators=(",", ":")), encoding="utf-8")
+    writer.swap_link(Path(out_root), stamp)
+    writer.prune_folders(Path(out_root), keep, stamp)
+    return pub
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("region")
+    ap.add_argument("store")
+    ap.add_argument("out")
+    ap.add_argument("--keep", type=int, default=3)
+    args = ap.parse_args(argv)
+    if network_reach(load_region(args.region)) is None:
+        print("no network reach in this region")
+        return 0
+    Path(args.out).mkdir(parents=True, exist_ok=True)
+    pub = run(Path(args.region), Store(args.store), Path(args.out), args.keep)
+    entry = json.loads((pub / "reach.json").read_text(encoding="utf-8"))
+    print(f"published {pub}: {len(entry['time']['days'])} days, solver {entry['run']['seconds']} s")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -104,12 +104,20 @@ def build(
     element_m: float = 1000.0,
     wave_scale: Sequence[float] | None = None,
     water_factor: Sequence[float] | None = None,
+    inflows: Sequence[tuple[float, Sequence[float]]] = (),
 ) -> FlowField:
     """Flow field for elements from chainage 0 to `length`, between gauges
     ordered upstream to downstream. Elements above the first gauge or below the
     last take that gauge's record. `wave_scale` and `water_factor` hold one
-    calibrated correction per segment between consecutive gauges (default 1)."""
+    calibrated correction per segment between consecutive gauges (default 1).
+    `inflows` are (chainage, flow on the model's grid): water joining below
+    the last gauge, such as a virtual gauge's estimate (#116), added from where
+    it joins and carried down at the wave's speed. Above the last gauge a gauge
+    below already holds it, so an inflow there is refused."""
     gs = sorted(gauges, key=lambda g: g.chainage)
+    for x, _ in inflows:
+        if x < gs[-1].chainage:
+            raise ValueError(f"an inflow at {x:.0f} m joins above the last gauge ({gs[-1].chainage:.0f} m), which already holds it")
     ws = list(wave_scale) if wave_scale else [1.0] * max(1, len(gs) - 1)
     wf = list(water_factor) if water_factor else [1.0] * max(1, len(gs) - 1)
     flows = [filled(g.flow) for g in gs]
@@ -138,6 +146,13 @@ def build(
         travel_to[idx] = prev + els[idx].length / c * ws[k]
         seg_total[k] = travel_to[idx]
 
+    # Each inflow from its joining element down, delayed by the wave's travel from there.
+    joined = []
+    for x, series in inflows:
+        ej = next((e for e, el in enumerate(els) if el.mid >= x), None)
+        if ej is not None:
+            joined.append((ej, filled(series)))
+
     flow = [[0.0] * len(els) for _ in range(n)]
     area = [[0.0] * len(els) for _ in range(n)]
     vel = [[0.0] * len(els) for _ in range(n)]
@@ -145,8 +160,9 @@ def build(
         up, down = flows[k], flows[min(k + 1, len(gs) - 1)]
         t_up = travel_to[e] / step
         t_down = (seg_total.get(k, 0.0) - travel_to[e]) / step
+        here = [(s, (travel_to[e] - travel_to[ej]) / step) for ej, s in joined if e >= ej]
         for i in range(n):
-            q = (1 - f) * at(up, i - t_up) + f * at(down, i + t_down)
+            q = (1 - f) * at(up, i - t_up) + f * at(down, i + t_down) + sum(at(s, i - lag) for s, lag in here)
             q = max(q, 1e-3)
             a = shape.area(q) / wf[k]  # faster water through the same flow: a smaller effective area
             flow[i][e], area[i][e], vel[i][e] = q, a, q / a

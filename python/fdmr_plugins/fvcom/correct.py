@@ -147,13 +147,13 @@ def tidal_mean(x: np.ndarray, per_hour: float, edges: str = "held") -> np.ndarra
 
 
 def match_crossings(coarse, join_edges: list[list[int]], open_edges: list[list[int]], cxy: np.ndarray, data: dict,
-                    ts: np.ndarray, td: np.ndarray, Q: np.ndarray) -> dict:
+                    ts: np.ndarray, td: np.ndarray, Q: np.ndarray, seg: np.ndarray | None = None) -> dict:
     """Every hour's currents with flows added so that the mesh's flow through
     the join by each crossing is the network's flow in that channel there
     (moved here from the runner's Bay step, issue #58; specification 7.4).
 
     `join_edges`: the mesh's edges at the join; each counts toward the
-    nearest crossing in `cxy` (mesh x, y). Each crossing's added flow runs
+    nearest crossing in `cxy` (mesh x, y), or toward the crossing `seg` gives it. Each crossing's added flow runs
     from its edges to the open sea (`unit_outflow`); as they touch a little at
     shared nodes, each hour's amounts are solved together. `data` maps each
     hour in `ts` to its fields {u, v, level}; `td`, `Q`: the network's flow
@@ -168,7 +168,8 @@ def match_crossings(coarse, join_edges: list[list[int]], open_edges: list[list[i
     e = join_edges
     en = edge_normals(coarse, e)
     mid = np.array([[(coarse.x[a] + coarse.x[b]) / 2, (coarse.y[a] + coarse.y[b]) / 2] for a, b in e])
-    seg = np.array([int(np.argmin(np.hypot(*(cxy - m).T))) for m in mid])
+    if seg is None:
+        seg = np.array([int(np.argmin(np.hypot(*(cxy - m).T))) for m in mid])
     active = sorted(set(seg.tolist()))
     unit = {s: unit_outflow(coarse, [e[i] for i in np.flatnonzero(seg == s)], open_edges) for s in active}
     data = dict(data)
@@ -190,6 +191,9 @@ def match_crossings(coarse, join_edges: list[list[int]], open_edges: list[list[i
         added_speed = max(added_speed, float(np.hypot(du, dv).max()))
         d["u"] = (d["u"] + du).astype(np.float32)
         d["v"] = (d["v"] + dv).astype(np.float32)
+        if "u_views" in d:  # the same added flow in every view (#111): it is depth-uniform
+            d["u_views"] = (d["u_views"] + du[None, :]).astype(np.float32)
+            d["v_views"] = (d["v_views"] + dv[None, :]).astype(np.float32)
         data[tt] = d
     after = np.array([by_crossing(edge_flux(coarse, en, data[tt]["u"], data[tt]["v"], data[tt]["level"])) for tt in ts])
     # Away from the record's ends, where the tidal filter holds its edge values.

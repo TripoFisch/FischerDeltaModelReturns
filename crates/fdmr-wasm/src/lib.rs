@@ -6,7 +6,7 @@
 //! speed. Turning chainage into a place on the map is the UI's job.
 
 use fdmr_compute::fate;
-use fdmr_compute::mesh::{MeshRelease, MeshTopology, MeshTracer};
+use fdmr_compute::mesh::{MeshRelease, MeshTopology, MeshTracer, View};
 use fdmr_compute::network::{NetRelease, NetworkTracer, Place, Topology};
 use fdmr_compute::region::{Entry, Region as RegionCore, RiverEnd, Shared};
 use fdmr_compute::{Part, Release, RiverTracer as Core, Weathering};
@@ -99,6 +99,13 @@ impl Engine {
     #[must_use]
     pub fn length(&self) -> f64 {
         self.core.borrow().length()
+    }
+
+    /// Each element's concentration of a part (`Region::in_water_part`'s
+    /// numbers) now, kg/m³ (a count per m³ for bacteria).
+    #[must_use]
+    pub fn element_concentration(&self, part: u32) -> Vec<f64> {
+        self.core.borrow().element_concentration(part_of(part))
     }
 
     /// The water at chainage `x` at `t`: speed, m/s, depth, m, temperature,
@@ -323,6 +330,23 @@ impl NetworkEngine {
     /// substance's shores, `Substance::shore`; negative for none).
     pub fn set_banks(&mut self, types: &[i32]) {
         self.core.borrow_mut().set_banks(types);
+    }
+
+    /// The kind of place every channel is, and each pool's (an index into a
+    /// substance's areal rates, `Substance::areal`; negative for none).
+    pub fn set_places(&mut self, channel: i32, pools: &[i32]) {
+        self.core.borrow_mut().set_places(channel, pools);
+    }
+
+    /// Burial of what has settled in a pool, 1/s.
+    pub fn set_burial(&mut self, rate: f64) {
+        self.core.borrow_mut().set_burial(rate);
+    }
+
+    /// Each channel's then each pool's concentration of a part now, kg/m³.
+    #[must_use]
+    pub fn element_concentration(&self, part: u32) -> Vec<f64> {
+        self.core.borrow().element_concentration(part_of(part))
     }
 
     /// The water in `channel` at `t`: speed, m/s, depth, m, temperature, °C,
@@ -571,6 +595,13 @@ impl MeshEngine {
         Ok(())
     }
 
+    /// Each node's concentration of a part now, kg/m³ (the highest of the
+    /// triangles around it).
+    #[must_use]
+    pub fn element_concentration(&self, part: u32) -> Vec<f64> {
+        self.core.borrow().element_concentration(part_of(part))
+    }
+
     /// The water at a point (a triangle and two barycentric weights) at `t`:
     /// speed, m/s, depth, m, temperature, °C, salinity (NaN where not known).
     #[must_use]
@@ -579,8 +610,10 @@ impl MeshEngine {
         self.core.borrow().water_at(x, y, t).to_vec()
     }
 
-    /// Release at a point given as a triangle and two barycentric weights.
-    /// False if the point is off the mesh.
+    /// Release at a point given as a triangle and two barycentric weights,
+    /// moving in `view` (issue #111): 0 as its substance takes (what floats
+    /// in the surface view, the rest in the depth mean), 1 the depth mean, 2
+    /// the surface view, 3 the near-bed view. False if the point is off the mesh.
     #[allow(clippy::too_many_arguments)]
     pub fn add_release(
         &mut self,
@@ -592,9 +625,10 @@ impl MeshEngine {
         mass: f64,
         substance: &Substance,
         parcels: u32,
+        view: u8,
     ) -> bool {
         let (x, y) = self.core.borrow_mut().point(triangle as usize, w1, w2);
-        self.core.borrow_mut().add_release(MeshRelease {
+        let r = MeshRelease {
             x,
             y,
             start,
@@ -602,7 +636,71 @@ impl MeshEngine {
             mass,
             weathering: substance.w,
             parcels: parcels as usize,
-        })
+        };
+        let view = match view {
+            1 => View::Mean,
+            2 => View::Surface,
+            3 => View::Bed,
+            _ => View::of(&substance.w),
+        };
+        self.core.borrow_mut().add_release_in(r, view)
+    }
+
+    /// Load one day's views file (`<day>.views.fdf`, issue #111): the currents
+    /// in the surface and near-bed views.
+    ///
+    /// # Errors
+    /// If it does not match the mesh.
+    pub fn load_views(&mut self, bytes: &[u8]) -> Result<(), JsError> {
+        self.core
+            .borrow_mut()
+            .load_views(bytes)
+            .map_err(|e| JsError::new(&e.to_string()))
+    }
+
+    /// Load one day's wind file (`<day>.wind.fdf`, #114): what floats moves with its windage of it.
+    ///
+    /// # Errors
+    /// If it does not match the mesh.
+    pub fn load_wind(&mut self, bytes: &[u8]) -> Result<(), JsError> {
+        self.core
+            .borrow_mut()
+            .load_wind(bytes)
+            .map_err(|e| JsError::new(&e.to_string()))
+    }
+
+    /// The waves' surface Stokes drift (m/s, east and north) at times `t`,
+    /// the same at every node flagged (non-zero) in `nodes` (#114).
+    pub fn set_stokes(&mut self, t: &[f64], u: &[f64], v: &[f64], nodes: &[u8]) {
+        self.core.borrow_mut().set_stokes(
+            t.to_vec(),
+            u.to_vec(),
+            v.to_vec(),
+            nodes.iter().map(|&b| b != 0).collect(),
+        );
+    }
+
+    /// The bank type of each typed shore edge (#114): node pairs (flat) and
+    /// each one's type, an index into a floating substance's shores.
+    pub fn set_shores(&mut self, edges: &[u32], types: &[u8]) {
+        let e: Vec<(usize, usize, u8)> = edges
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .zip(types)
+            .map(|(e, &ty)| (e[0] as usize, e[1] as usize, ty))
+            .collect();
+        self.core.borrow_mut().set_shores(&e);
+    }
+
+    /// The view the flow particles move in: 0 or 1 the depth mean, 2 the
+    /// surface view, 3 the near-bed view.
+    pub fn set_particle_view(&mut self, view: u8) {
+        self.core.borrow_mut().set_particle_view(match view {
+            2 => View::Surface,
+            3 => View::Bed,
+            _ => View::Mean,
+        });
     }
 
     pub fn clear_releases(&mut self) {
@@ -752,6 +850,29 @@ impl Region {
         );
     }
 
+    /// River `from` divides in two: `share_a` (0 to 1) of what passes its end
+    /// enters river `a` at `a_at_m` m along it, the rest river `b` at `b_at_m`.
+    pub fn river_split(
+        &mut self,
+        from: u32,
+        a: u32,
+        a_at_m: f64,
+        b: u32,
+        b_at_m: f64,
+        share_a: f64,
+    ) {
+        self.core.set_river_end(
+            from as usize,
+            RiverEnd::Split {
+                a: a as usize,
+                a_at_m,
+                b: b as usize,
+                b_at_m,
+                share_a,
+            },
+        );
+    }
+
     /// What passes the end of river `from` enters network `to` at the head of `channel`.
     pub fn river_to_network(&mut self, from: u32, to: u32, channel: u32) {
         self.core.set_river_end(
@@ -789,6 +910,12 @@ impl Region {
     /// Mesh `mesh`'s handoff edge `edge` (its id) passes to network `net`.
     pub fn edge(&mut self, mesh: u32, edge: u32, net: u32) {
         self.core.set_edge(mesh as usize, edge, net as usize);
+    }
+
+    /// Mesh `mesh`'s handoff edge `edge` (its id) passes to mesh `to`, at the
+    /// same point: two meshes meeting along a line (#113).
+    pub fn mesh_edge(&mut self, mesh: u32, edge: u32, to: u32) {
+        self.core.set_mesh_edge(mesh as usize, edge, to as usize);
     }
 
     /// A crossing of the join between network `net` and mesh `mesh` at (x, y)
@@ -838,7 +965,16 @@ impl Region {
             lost_at_join: b.lost_at_join,
             to_air: b.to_air,
             afloat: b.afloat,
+            uptake: b.uptake,
+            buried: b.buried,
+            recovered: b.recovered,
         }
+    }
+
+    /// Skimmers recover floating oil from `start`, s, at `capacity` kg/s,
+    /// wherever it is afloat (0 for none).
+    pub fn set_skimming(&mut self, start: f64, capacity: f64) {
+        self.core.set_skimming(start, capacity);
     }
 
     /// Stranded on the banks, kg, by bank type (`NetworkEngine::set_banks`).
@@ -849,7 +985,8 @@ impl Region {
 
     /// How much of a part of what was released is in the water now (kg, or a
     /// count): 0 the substance itself, 1 and 2 its companions
-    /// (`Substance::companion`), 4 the oxygen deficit it has left.
+    /// (`Substance::companion`), 4 the oxygen deficit it has left, 5 the
+    /// substance dissolved (not bound to sediment).
     #[must_use]
     pub fn in_water_part(&self, part: u32) -> f64 {
         self.core.in_water_part(part_of(part))
@@ -861,11 +998,13 @@ impl Region {
     }
 }
 
-/// A part by number: 0 the carrier, 1 and 2 its companions, 4 the oxygen deficit.
+/// A part by number: 0 the carrier, 1 and 2 its companions, 4 the oxygen
+/// deficit, 5 the carrier dissolved.
 fn part_of(k: u32) -> Part {
     match k {
         1 | 2 => Part::Companion(k as usize - 1),
         4 => Part::Deficit,
+        5 => Part::Dissolved,
         _ => Part::Carrier,
     }
 }
@@ -917,6 +1056,15 @@ pub struct RegionBalance {
     /// Of `in_water`, what floats (an oil's slick).
     #[wasm_bindgen(readonly)]
     pub afloat: f64,
+    /// Taken up where it was, by the kind of place.
+    #[wasm_bindgen(readonly)]
+    pub uptake: f64,
+    /// Settled in a pool and buried under the bed.
+    #[wasm_bindgen(readonly)]
+    pub buried: f64,
+    /// Skimmed off the surface.
+    #[wasm_bindgen(readonly)]
+    pub recovered: f64,
 }
 
 /// What a release is (#32): what happens to it besides being carried
@@ -979,6 +1127,36 @@ impl Substance {
         self.w.floats = true;
     }
 
+    /// What floats moves with this share of the wind at 10 m besides the
+    /// surface current, each parcel its own between `low` and `high` (#114).
+    #[allow(clippy::cast_possible_truncation)]
+    pub fn windage(&mut self, low: f64, high: f64) {
+        let (lo, hi) = (low.clamp(0.0, 0.2), high.clamp(0.0, 0.2));
+        self.w.windage = [lo.min(hi) as f32, lo.max(hi) as f32];
+    }
+
+    /// In a place of kind `kind` (`NetworkEngine::set_places`), it is taken
+    /// up at `rate` m/s over the water's depth.
+    pub fn areal(&mut self, kind: usize, rate: f64) {
+        if let Some(a) = self.w.areal.get_mut(kind) {
+            *a = if rate.is_finite() {
+                rate.max(0.0) as f32
+            } else {
+                0.0
+            };
+        }
+    }
+
+    /// A containment boom where it is released, holding it while the current
+    /// there stays below `speed` m/s.
+    pub fn boom(&mut self, speed: f64) {
+        self.w.boom = if speed.is_finite() {
+            speed.max(0.0) as f32
+        } else {
+            0.0
+        };
+    }
+
     /// At bank type `ty`, it strands at `stick` of its meetings with the bank
     /// and is taken back at a half-life of `refloat` s (`NaN` or 0: it stays).
     pub fn shore(&mut self, ty: usize, stick: f64, refloat: f64) {
@@ -1033,6 +1211,21 @@ pub fn oil_emulsion_onset(
 #[must_use]
 pub fn arrhenius(k20: f64, theta: f64, t_c: f64) -> f64 {
     fate::arrhenius(k20, theta, t_c)
+}
+
+/// A skimmer's effective recovery, m³/s, from its rated throughput, m³/h,
+/// and the share of it that is oil (`fate::effective_recovery`).
+#[wasm_bindgen]
+#[must_use]
+pub fn effective_recovery(rated_m3_h: f64, efficiency: f64) -> f64 {
+    fate::effective_recovery(rated_m3_h, efficiency)
+}
+
+/// Burial of what has settled, 1/s (`fate::burial_rate`).
+#[wasm_bindgen]
+#[must_use]
+pub fn burial_rate(accretion: f64, mixed: f64) -> f64 {
+    fate::burial_rate(accretion, mixed)
 }
 
 /// O'Connor and Dobbins's reaeration rate at 20 °C, 1/s (`fate::reaeration`).

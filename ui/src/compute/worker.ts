@@ -12,9 +12,9 @@
 // the canals they feed, a network of their own (index.json `handoffs`). Each
 // parcel belongs to one reach at a time, with its mass, so the total balances.
 
-import init, { Engine, MeshEngine, NetworkEngine, Region, Substance, arrhenius, bacteria_die_off, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
-import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry } from "../compute-interface/format";
-import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Reply, Request, SubstanceDef, SubstanceFrame, SubstanceLibrary, Words } from "../compute-interface/messages";
+import init, { Engine, MeshEngine, NetworkEngine, Region, Substance, arrhenius, bacteria_die_off, burial_rate, effective_recovery, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
+import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry, type Waves } from "../compute-interface/format";
+import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Places, Reply, Request, Risk, SubstanceDef, SubstanceFrame, SubstanceLibrary, Words } from "../compute-interface/messages";
 
 interface MeshRelease {
   triangle: number;
@@ -25,6 +25,8 @@ interface MeshRelease {
   mass: number;
   substance: Substance;
   parcels: number;
+  /** The currents it moves in (#111; the release message's `view`). */
+  view: number;
 }
 interface RiverRelease {
   x: number;
@@ -84,9 +86,9 @@ const MESH_DIFFUSIVITY = 1.1;
 const RIVER_SALINITY_PSU = 0.1;
 
 let engine: Engine | null = null;
-let days: Uint8Array[] = [];
+let days: DayFiles | null = null;
 /** The main river's water-quality day files (its temperature), once a layer needs them. */
-let riverQuality: Uint8Array[] | null = null;
+let riverQuality: DayFiles | null = null;
 let starts = new Float64Array();
 let ends = new Float64Array();
 /** Each river element's published distance below a release before Fischer's dispersion holds, m. */
@@ -124,20 +126,22 @@ interface Net {
     linkPool: Uint32Array;
     linkNode: Uint32Array;
   };
-  channels: Uint8Array[];
-  nodeDays: Uint8Array[];
-  linkDays: Uint8Array[];
+  channels: DayFiles;
+  nodeDays: DayFiles;
+  linkDays: DayFiles | null;
   /** Where parcels from each river reach ending here enter: the channel starting at its junction. */
   entries: Map<string, number>;
   releases: NetRelease[];
   engine: NetworkEngine | null;
   days: string[];
   /** Water-quality day files, fetched when a layer first needs them. */
-  quality: Uint8Array[] | null;
+  quality: DayFiles | null;
   /** Each channel's water-surface width, m, if published. */
   widths: Float64Array | null;
   /** Each pool's water surface, m² (flooded islands, forebays): flow particles live there too. */
   poolAreas: Float64Array;
+  /** Each pool's id, in the engine's order. */
+  poolIds: string[];
   /** Each pool's mapped water as flat (lon, lat) points, if published: its particles drift over it. */
   poolWater: (Float64Array | null)[];
   /** How many flow particles it carries. */
@@ -157,13 +161,13 @@ const nets: Net[] = [];
 interface Line {
   id: string;
   /** Water-quality day files (temperature), once a layer needs them. */
-  quality: Uint8Array[] | null;
+  quality: DayFiles | null;
   starts: Float64Array;
   ends: Float64Array;
   fickian: (number | null)[];
   /** Element widths, m, where published. */
   widths: Float64Array | null;
-  days: Uint8Array[];
+  days: DayFiles;
   releases: RiverRelease[];
   engine: Engine | null;
   count: number;
@@ -185,16 +189,27 @@ interface Mesh {
   handoffId: Uint32Array;
   /** The reach each handoff id leads to. */
   handoffTo: string[];
-  days: Uint8Array[];
+  days: DayFiles;
   releases: MeshRelease[];
   engine: MeshEngine | null;
   dayNames: string[];
-  quality: Uint8Array[] | null;
+  quality: DayFiles | null;
   /** Its fields in layers, where it publishes them (index.json `layered`), and their day files once a layer is shown. */
   layered: { fields: string[]; days: string[]; count: number } | null;
-  layers: Uint8Array[] | null;
+  layers: DayFiles | null;
+  /** The days it publishes its currents in views (index.json `views`, #111), and their files once needed. */
+  viewDays: string[] | null;
+  views: DayFiles | null;
+  /** What floats needs (#114): the wind's days and files, the waves' file, and its typed shores. */
+  windDays: string[] | null;
+  wind: DayFiles | null;
+  wavesFile: string | null;
+  waves: Waves | null;
+  shores: { edges: Uint32Array; types: Uint8Array } | null;
 }
 const meshes: Mesh[] = [];
+/** The currents the flow particles move in (1 the depth mean, 2 the surface, 3 near the bed, #111). */
+let particleView = 1;
 /** The depth layer shown, counted from the surface; null for the depth mean. */
 let depth: number | null = null;
 
@@ -205,9 +220,159 @@ const bytes = async (url: string): Promise<Uint8Array | null> => {
   const r = await fetch(url);
   return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;
 };
-const present = (list: (Uint8Array | null)[]): Uint8Array[] => list.filter((b): b is Uint8Array => b !== null);
 const hl = (h: number | null) => h ?? NaN;
 const DAY = 86_400;
+
+// --- Day files, a day at a time (#133) ---------------------------------------------------------
+// A cycle publishes about 29 days of every reach: some 118 MB for the
+// Bay-Delta's flow alone (29 Nov 2026), all fetched before the Bay showed.
+// The map needs only the days about the time shown. Each kind of day file of
+// each reach is fetched a day at a time: the days about the time shown first,
+// then those just ahead as the time moves; fresh engines keep only a few.
+// Every day is fetched only where what is shown needs them all: net flow
+// (the tide filtered out over every day held) and the level less its mean
+// over the days held; and back to the start of any release, which is
+// replayed from its start.
+
+const SHOWN_S = 6 * 3600; // s: the days fetched before the time shown is drawn reach this far past it (FDMR's choice)
+const BEHIND_S = 3 * 3600; // s: days fetched ahead of need from this far before the time shown (FDMR's choice)
+const AHEAD_S = 36 * 3600; // s: to this far past it: a day and a half ahead of playing (FDMR's choice)
+const KEPT_S = 2 * DAY; // s: fresh engines keep the days to this far past the time shown, and back to the earliest release (FDMR's choice)
+
+/** A day file's day (UTC, as published: `YYYY-MM-DD`) and its start, s. */
+const dayName = (t: number) => new Date(Math.floor(t / DAY) * DAY * 1000).toISOString().slice(0, 10);
+const dayStart = (d: string) => epoch(`${d}T00:00Z`);
+
+/** Every reach's day files, of every kind fetched so far. */
+const stores: DayFiles[] = [];
+
+/** One kind of day file of one reach, fetched a day at a time (#133). */
+class DayFiles {
+  private readonly held = new Map<string, Uint8Array>();
+  private readonly pending = new Map<string, Promise<void>>();
+  /** Days the server does not have: nothing to wait for. */
+  private readonly missing = new Set<string>();
+  private readonly named: Set<string>;
+  private readonly last: number;
+
+  /** `names`: the days published; `url`: a day's file; `into`: give a day's bytes to the engine
+   * running now (fresh engines are given `all()`); `tidal`: flow that net flow filters. */
+  constructor(
+    readonly names: string[],
+    private readonly url: (day: string) => string,
+    private readonly into: (b: Uint8Array) => void,
+    readonly tidal = false,
+    readonly flow = true,
+  ) {
+    this.named = new Set(names);
+    this.last = names.length ? Math.max(...names.map(dayStart)) : -Infinity;
+    stores.push(this);
+  }
+
+  /** The days held, in time order: what fresh engines are given. */
+  all(): Uint8Array[] {
+    return this.names.flatMap((d) => (this.held.has(d) ? [this.held.get(d)!] : []));
+  }
+
+  /** Fetch the days over [from, to] not held yet; each goes to the engine as it comes. */
+  want(from: number, to: number): Promise<void> {
+    return this.fetch(this.names.filter((d) => dayStart(d) <= to && dayStart(d) + DAY > from));
+  }
+
+  /** Fetch every day. */
+  wantAll(): Promise<void> {
+    return this.fetch(this.names);
+  }
+
+  private fetch(ds: string[]): Promise<void> {
+    const waits = ds.filter((d) => !this.held.has(d) && !this.missing.has(d)).map((d) => this.pending.get(d) ?? this.start(d));
+    return Promise.all(waits).then(() => undefined);
+  }
+
+  private start(d: string): Promise<void> {
+    const p = bytes(this.url(d)).then(
+      (b) => {
+        this.pending.delete(d);
+        if (!b) {
+          this.missing.add(d);
+          return;
+        }
+        this.held.set(d, b);
+        try {
+          this.into(b);
+        } catch (e) {
+          console.warn(`${this.url(d)} not loaded:`, e);
+        }
+      },
+      (e) => {
+        // Not held, so asked for again the next time it is wanted.
+        this.pending.delete(d);
+        console.warn(`${this.url(d)} not fetched:`, e);
+      },
+    );
+    this.pending.set(d, p);
+    return p;
+  }
+
+  /** Where the days held from time t on first stop: the start of the first day
+   * published and not held, s; Infinity past the last day published. */
+  heldFrom(t: number): number {
+    for (let d = Math.floor(t / DAY) * DAY; d <= this.last; d += DAY) {
+      const name = dayName(d);
+      if (this.named.has(name) && !this.held.has(name) && !this.missing.has(name)) return d;
+    }
+    return Infinity;
+  }
+
+  /** Let go of the days wholly outside [from, to] (fresh engines are about to be made). */
+  keep(from: number, to: number): void {
+    for (const d of [...this.held.keys()]) if (dayStart(d) > to || dayStart(d) + DAY <= from) this.held.delete(d);
+  }
+}
+
+/** The earliest time the engines replay from: the earliest release still shown, or t. */
+function replayFrom(t: number): number {
+  return Math.min(
+    t,
+    ...riverReleases.map((r) => r.start),
+    ...lines.flatMap((l) => l.releases.map((r) => r.start)),
+    ...nets.flatMap((n) => n.releases.map((r) => r.start)),
+    ...meshes.flatMap((m) => m.releases.map((r) => r.start)),
+  );
+}
+
+/** The time shown: the engines' own, else the cycle's now. */
+const shown = () => (engine ? engine.time() : now);
+
+/** What fresh engines at time t need: from the earliest release to just past t. */
+const span = (t: number): [number, number] => [replayFrom(t) - BEHIND_S, t + SHOWN_S];
+
+/** Fetch what every store needs for engines at time t (or what the given stores need). */
+function need(t: number, of: DayFiles[] = stores): Promise<void> {
+  const [from, to] = span(t);
+  return Promise.all(of.map((s) => s.want(from, to))).then(() => undefined);
+}
+
+/** Fetch what a release starting at `start` needs: every day from it (or the earliest release) to the time shown, and the days about its start. */
+function releaseDays(start: number): Promise<void> {
+  const t = shown();
+  const around = (lo: number, hi: number) => Promise.all(stores.map((s) => s.want(lo, hi)));
+  return Promise.all([around(Math.min(start, replayFrom(t)) - BEHIND_S, t + SHOWN_S), around(start - BEHIND_S, start + SHOWN_S)]).then(() => undefined);
+}
+
+/** Whether every day is held: the level shown less its mean over the days held. */
+const allFlow = () => lessMean();
+
+/** Fetch ahead of the time t: the days either side of it, or every day of what needs them all. */
+function ahead(t: number): void {
+  for (const s of stores) {
+    if (s.flow && (allFlow() || (netFlow && s.tidal))) void s.wantAll();
+    else void s.want(t - BEHIND_S, t + AHEAD_S);
+  }
+}
+
+/** How far every store holds its days without a gap from time t: playing waits there for the next day. */
+const heldUntil = (t: number) => Math.min(...stores.map((s) => s.heldFrom(t)));
 
 // The substance library (#32) and the substance released now: one at a time.
 let library: SubstanceLibrary | null = null;
@@ -220,6 +385,12 @@ let released: {
 } | null = null;
 /** The part of the substance shown (its `engine` number). */
 let shownPart = 0;
+/** The kind of place each network's channels and pools are (the cycle's places.json, #32). */
+let places: Places | null = null;
+/** The sturgeon forecast (the cycle's fishing.json), for the risk where its fish are. */
+let fishing: { species: Record<string, { name: string; kind: string; days: { date: string; reaches?: Record<string, (number | null)[]> }[] }> } | null = null;
+/** Skimmers on the slick: from when, s, and how much they recover, kg/s. */
+let skimming: { start: number; capacity: number } | null = null;
 
 /** Every release's Substance, freed once the releases are cleared. */
 function allReleases(): { substance: Substance }[] {
@@ -234,6 +405,71 @@ function clearReleases(): void {
   for (const m of meshes) m.releases = [];
   released = null;
   shownPart = 0;
+  skimming = null;
+}
+
+/** A substance's risk to fish, with the region's own values over the library's (places.json `substances.risk`). */
+function riskOf(def: SubstanceDef): NonNullable<SubstanceDef["risk"]> {
+  const own = places?.substances?.risk?.[def.id] ?? {};
+  const r = def.risk ?? {};
+  return {
+    ...(r.tissue ? { tissue: { ...r.tissue, ...pick(own, ["water_share", "criterion_mg_kg", "what"]) } } : {}),
+    ...(r.water ? { water: { ...r.water, ...pick(own, ["criterion_ug_l", "what"]) } } : {}),
+  };
+}
+const pick = (o: Record<string, unknown>, keys: string[]) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+
+/** A substance's partition coefficient, L/kg: its own, or Koc times the region's organic share of the mud. */
+function kdOf(def: SubstanceDef): number | null {
+  if (def.kd_l_kg) return def.kd_l_kg;
+  const foc = places?.substances?.foc;
+  return def.koc_l_kg && foc ? def.koc_l_kg * foc : null;
+}
+
+/** A library place kind's index, as the engine numbers them (negative for none). */
+const placeKind = (id: string | undefined | null) => (id ? (library?.place_types.findIndex((p) => p.id === id) ?? -1) : -1);
+
+/** Where the sturgeon forecast puts its fish at `t`, and the highest estimate there of the
+ * substance's risk (its tissue concentration by its factor, or its water's against a criterion). */
+function riskAt(t: number, def: SubstanceDef): Risk[] {
+  if (!fishing || !def.risk || !region) return [];
+  const date = new Date(t * 1000).toLocaleDateString("en-CA", { timeZone: index?.timezone ?? "UTC" });
+  const conc = new Map<string, Float64Array | number[]>();
+  const of = (reach: string): Float64Array | number[] | null => {
+    if (conc.has(reach)) return conc.get(reach)!;
+    const part = 5; // dissolved
+    let c: Float64Array | number[] | null = null;
+    if (reach === riverId && engine) c = engine.element_concentration(part);
+    else if (lines.find((l) => l.id === reach)?.engine) c = lines.find((l) => l.id === reach)!.engine!.element_concentration(part);
+    else if (nets.find((n) => n.id === reach)?.engine) c = nets.find((n) => n.id === reach)!.engine!.element_concentration(part);
+    else if (meshes.find((m) => m.id === reach)?.engine) c = meshes.find((m) => m.id === reach)!.engine!.element_concentration(part);
+    if (c) conc.set(reach, c);
+    return c;
+  };
+  const out: Risk[] = [];
+  for (const sp of Object.values(fishing.species)) {
+    const day = sp.days.find((d) => d.date === date);
+    if (!day) continue;
+    let best = { value: 0, reach: "", element: -1 };
+    for (const [reach, values] of Object.entries(day.reaches ?? {})) {
+      const c = of(reach);
+      if (!c) continue;
+      // A target species is where its score is above 0; a protected one, where it is flagged (listed).
+      const where = sp.kind === "protected" ? values.map((e) => e as number) : values.flatMap((s, e) => ((s ?? 0) > 0 ? [e] : []));
+      for (const e of where) {
+        const mgL = (c[e] ?? 0) * 1000;
+        if (mgL > best.value) best = { value: mgL, reach, element: e };
+      }
+    }
+    const name = sp.name;
+    const r = riskOf(def);
+    // A tissue estimate needs the share of the substance in the form fish take up, which the region gives.
+    if (r.tissue && !(r.tissue.needs_share && r.tissue.water_share === undefined)) {
+      out.push({ species: name, kind: "tissue", value: best.value * r.tissue.factor_l_kg * (r.tissue.water_share ?? 1), criterion: r.tissue.criterion_mg_kg, unit: "mg/kg", reach: best.reach, element: best.element });
+    }
+    if (r.water) out.push({ species: name, kind: "water", value: best.value * 1000, criterion: r.water.criterion_ug_l, unit: "µg/L", reach: best.reach, element: best.element });
+  }
+  return out;
 }
 
 /** The water where a release is, at `t`: speed, depth, temperature, salinity (NaN where not known). */
@@ -265,6 +501,15 @@ function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["
   const s = new Substance(k > 0 ? Math.LN2 / k : NaN);
   if (def.evaporation) s.evaporates(def.evaporation.law === "logarithmic", def.evaporation.a, def.evaporation.b, T, def.evaporation.most);
   if (def.floats) s.floats();
+  if (def.floats && def.windage) s.windage(def.windage[0], def.windage[1]);
+  // Uptake by place: each kind's areal rate at the water's temperature, m/s.
+  for (const [id, a] of Object.entries(def.areal ?? {})) {
+    const k = placeKind(id);
+    if (k < 0) continue;
+    const perS = arrhenius(a.k20_m_yr, a.theta, T) / (365.25 * DAY);
+    s.areal(k, perS);
+    rates[`uptake_${id}`] = perS * 365.25 * DAY;
+  }
   library!.bank_types.forEach((b, i) => {
     const sh = def.shores[b.id];
     if (sh) s.shore(i, sh.stick, sh.refloat_hours ? sh.refloat_hours * 3600 : NaN);
@@ -308,6 +553,10 @@ function substanceFrame(t: number): SubstanceFrame | undefined {
     evaporated,
     emulsionFrom: emulsionFrom !== null && Number.isFinite(emulsionFrom) ? emulsionFrom : null,
     saturation: d.reaeration ? oxygen_saturation(T) : null,
+    risk: riskAt(t, d),
+    riskWhat: d.risk?.tissue ? (riskOf(d).tissue?.what ?? null) : (riskOf(d).water?.what ?? null),
+    skimFrom: skimming?.start ?? null,
+    kd: kdOf(d),
   };
 }
 
@@ -328,6 +577,9 @@ async function open(cycle: string, reach: string, n: number, substances?: string
   const problem = formatProblem(ix);
   if (problem) throw new Error(`This cycle cannot be read: ${problem}.`);
   index = ix;
+  // The kinds of place (uptake by place) and the sturgeon forecast (risk where its fish are), in the background.
+  if (ix.places) void fetch(`${cycle}/${ix.places}`).then((r) => r.json()).then((p: Places) => { places = p; rebuildSoon(); }).catch((e) => console.warn("places not loaded:", e));
+  if (ix.fishing) void fetch(`${cycle}/${ix.fishing}`).then((r) => r.json()).then((f) => (fishing = f)).catch((e) => console.warn("sturgeon forecast not loaded:", e));
   // The water against its flood stages (flood.json, #48), in the background: the water shows without it.
   if (ix.flood) void loadFlood(`${cycle}/${ix.flood}`);
   riverId = reach;
@@ -336,10 +588,12 @@ async function open(cycle: string, reach: string, n: number, substances?: string
   ends = Float64Array.from(geometry.elements.map((e) => e.end_m));
   fickian = geometry.elements.map((e) => e.fickian_m ?? null);
   riverWidths = widthsOf(geometry);
-  days = present(await Promise.all(ix.time.days.map((d) => bytes(`${cycle}/${reach}/${d}.fdf`))));
+  now = epoch(ix.now);
+  // The river's days about now first: the map shows as soon as they are in (#133).
+  days = new DayFiles(ix.time.days, (d) => `${cycle}/${reach}/${d}.fdf`, (b) => engine?.load_day(b));
+  await need(now, [days]);
   // As dense over the water's surface as every other reach, where the river's widths are published.
   particles = lineCount(geometry, n);
-  now = epoch(ix.now);
   start = epoch(ix.time.start);
   step = ix.time.step_s;
   certainty = ix.reaches.find((x) => x.id === reach)?.certainty ?? [1];
@@ -350,8 +604,10 @@ async function open(cycle: string, reach: string, n: number, substances?: string
   const meshReaches = ix.reaches.filter((r) => r.dims === 2);
   // The depth layers a mesh reach publishes (the first such reach's names: one scheme is shown at a time).
   const depthLayers = meshReaches.find((r) => r.layered?.names.length)?.layered?.names ?? [];
-  post({ type: "ready", start, end, now, timezone: ix.timezone ?? "UTC", length: engine!.length(), certainty, step, networks: netReaches.map((r) => r.id), meshes: meshReaches.map((r) => r.id), lines: lineReaches.map((r) => r.id), depthLayers, library, banksTyped: false });
+  const views = meshReaches.some((r) => r.views?.days.length);
+  post({ type: "ready", start, end, now, timezone: ix.timezone ?? "UTC", length: engine!.length(), certainty, step, networks: netReaches.map((r) => r.id), meshes: meshReaches.map((r) => r.id), lines: lineReaches.map((r) => r.id), depthLayers, views, library, banksTyped: meshReaches.some((r) => (r.shores ?? 0) > 0) });
   frame();
+  ahead(now);
   // Network and mesh reaches load in the background: the river is ready to play first.
   for (const r of lineReaches) void loadLine(cycle, r.id, r.time?.days ?? ix.time.days);
   for (const r of netReaches) void loadNetwork(cycle, r.id, r.time?.days ?? ix.time.days);
@@ -367,6 +623,7 @@ function rebuildSoon(): void {
   rebuildTimer = setTimeout(() => {
     rebuildTimer = null;
     build(engine ? engine.time() : now);
+    ahead(shown()); // the days just ahead, for the reaches just come in too (#133)
     frame();
   }, 250);
 }
@@ -392,19 +649,21 @@ function lineCount(g: LineGeometry, n: number): number {
 
 async function loadLine(cycle: string, id: string, lineDays: string[]): Promise<void> {
   const g = (await fetch(`${cycle}/geometry/${id}.json`).then((r) => r.json())) as LineGeometry;
-  lines.push({
+  const l: Line = {
     id,
     starts: Float64Array.from(g.elements.map((e) => e.start_m)),
     ends: Float64Array.from(g.elements.map((e) => e.end_m)),
     fickian: g.elements.map((e) => e.fickian_m ?? null),
     widths: widthsOf(g),
-    days: present(await Promise.all(lineDays.map((d) => bytes(`${cycle}/${id}/${d}.fdf`)))),
+    days: new DayFiles(lineDays, (d) => `${cycle}/${id}/${d}.fdf`, (b) => l.engine?.load_day(b)),
     releases: [],
     engine: null,
     quality: null,
     count: lineCount(g, 100),
     dayNames: lineDays,
-  });
+  };
+  await need(shown(), [l.days]);
+  lines.push(l);
   // Upstream reaches first, so a tributary's water reaches what it joins in the same exchange.
   const hops = (x: string, seen = 0): number => {
     const h = index?.handoffs?.find((k) => k.from === x && k.at_m !== undefined);
@@ -419,21 +678,22 @@ async function loadNetwork(cycle: string, id: string, netDays: string[]): Promis
   const nodeIndex = new Map(g.nodes.map((n, i) => [n.id, i]));
   const poolIndex = new Map((g.pools ?? []).map((p, i) => [p.id, i]));
   const ix = (k: number) => nodeIndex.get(k) ?? 0;
-  const [channels, nodeDays, linkDays] = await Promise.all(
-    // A network without pools (the canals) publishes no link files.
-    ["", ".nodes", ".links"].map((suffix) =>
-      suffix === ".links" && !g.links?.length
-        ? Promise.resolve([])
-        : Promise.all(netDays.map((d) => bytes(`${cycle}/${id}/${d}${suffix}.fdf`))).then(present),
-    ),
-  );
+  // Its channels', junctions' and (where it has pools) links' day files, each loaded into its engine as it comes.
+  let engineNow = (): NetworkEngine | null => null;
+  const files = (suffix: string, load: (e: NetworkEngine, b: Uint8Array) => void) =>
+    new DayFiles(netDays, (d) => `${cycle}/${id}/${d}${suffix}.fdf`, (b) => { const e = engineNow(); if (e) load(e, b); }, true);
+  const channels = files("", (e, b) => e.load_channels(b));
+  const nodeDays = files(".nodes", (e, b) => e.load_nodes(b));
+  // A network without pools (the canals) publishes no link files.
+  const linkDays = g.links?.length ? files(".links", (e, b) => e.load_links(b)) : null;
+  await need(shown(), [channels, nodeDays, ...(linkDays ? [linkDays] : [])]);
   const entries = new Map<string, number>();
   for (const h of index?.handoffs ?? []) {
     if (h.to !== id || h.node === undefined) continue;
     const c = g.elements.findIndex((e) => e.up === h.node);
     if (c >= 0) entries.set(h.from, c);
   }
-  nets.push({
+  const net: Net = {
     id,
     topo: {
       up: Uint32Array.from(g.elements.map((e) => ix(e.up))),
@@ -460,8 +720,11 @@ async function loadNetwork(cycle: string, id: string, netDays: string[]): Promis
     outlets: [],
     widths: g.elements.every((e) => e.width_m !== undefined) ? Float64Array.from(g.elements.map((e) => e.width_m!)) : null,
     poolAreas: Float64Array.from((g.pools ?? []).map((p) => p.area_m2 ?? 0)),
+    poolIds: (g.pools ?? []).map((p) => p.id),
     poolWater: (g.pools ?? []).map((p) => (p.points?.length ? Float64Array.from(p.points.flat()) : null)),
-  });
+  };
+  engineNow = () => net.engine;
+  nets.push(net);
   if (QUALITY_LAYERS.has(layer)) await loadQuality();
   // Play the river's (and any other reach's) handoffs into it from the start.
   rebuildSoon();
@@ -470,7 +733,7 @@ async function loadNetwork(cycle: string, id: string, netDays: string[]): Promis
 async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<void> {
   const g = (await fetch(`${cycle}/geometry/${id}.json`).then((r) => r.json())) as MeshGeometry;
   const handoffs = Object.entries(g.edges).filter(([k]) => k !== "open");
-  meshes.push({
+  const m: Mesh = {
     id,
     x: Float64Array.from(g.x),
     y: Float64Array.from(g.y),
@@ -481,7 +744,7 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
     handoff: Uint32Array.from(handoffs.flatMap(([, es]) => es.flat())),
     handoffId: Uint32Array.from(handoffs.flatMap(([, es], k) => es.map(() => k))),
     handoffTo: handoffs.map(([k]) => k),
-    days: present(await Promise.all(meshDays.map((d) => bytes(`${cycle}/${id}/${d}.fdf`)))),
+    days: new DayFiles(meshDays, (d) => `${cycle}/${id}/${d}.fdf`, (b) => m.engine?.load_day(b), true),
     releases: [],
     engine: null,
     dayNames: meshDays,
@@ -491,18 +754,68 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
       return l ? { fields: l.fields, days: l.days, count: l.names.length } : null;
     })(),
     layers: null,
-  });
+    viewDays: index?.reaches.find((r) => r.id === id)?.views?.days ?? null,
+    views: null,
+    windDays: index?.reaches.find((r) => r.id === id)?.wind?.days ?? null,
+    wind: null,
+    wavesFile: index?.reaches.find((r) => r.id === id)?.waves ?? null,
+    waves: null,
+    shores: g.shores && library ? shoreTypes(g.shores) : null,
+  };
+  await need(shown(), [m.days]);
+  meshes.push(m);
   if (QUALITY_LAYERS.has(layer)) await loadQuality();
   if (depth !== null) await loadLayers();
+  if (particleView !== 1) await loadViews();
   rebuildSoon();
 }
 
 /** Fetch the layered day files of every mesh publishing them and not holding them yet, and load them. */
 async function loadLayers(): Promise<void> {
-  await Promise.all(meshes.filter((m) => m.layered && !m.layers).map(async (m) => {
-    m.layers = present(await Promise.all(m.layered!.days.map((d) => bytes(`${cycleUrl}/${m.id}/${d}.layers.fdf`))));
-    for (const b of m.layers) m.engine?.load_layers(b);
+  const made = meshes.filter((m) => m.layered && !m.layers).map((m) =>
+    (m.layers = new DayFiles(m.layered!.days, (d) => `${cycleUrl}/${m.id}/${d}.layers.fdf`, (b) => m.engine?.load_layers(b), false, false)));
+  await need(shown(), made);
+}
+
+/** A mesh's typed shores as the engine takes them: node pairs, and each one's bank type by its place in the library. */
+function shoreTypes(sh: { edges: [number, number][]; types: string[] }): { edges: Uint32Array; types: Uint8Array } {
+  const order = new Map(library!.bank_types.map((b, i) => [b.id, i]));
+  const keep = sh.types.map((t, i) => [i, order.get(t)] as const).filter(([, k]) => k !== undefined) as [number, number][];
+  return { edges: Uint32Array.from(keep.flatMap(([i]) => sh.edges[i])), types: Uint8Array.from(keep.map(([, k]) => k)) };
+}
+
+/** Fetch what floating parcels need on each mesh (#114): the wind files and the waves, once a floating release needs them. */
+async function loadFloating(): Promise<void> {
+  await Promise.all(meshes.map(async (m) => {
+    if (m.windDays?.length && !m.wind) {
+      m.wind = new DayFiles(m.windDays, (d) => `${cycleUrl}/${m.id}/${d}.wind.fdf`, (b) => m.engine?.load_wind(b), false, false);
+      await need(shown(), [m.wind]);
+    }
+    if (m.wavesFile && !m.waves) {
+      m.waves = (await fetch(`${cycleUrl}/${m.id}/${m.wavesFile}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)) as Waves | null;
+      if (m.waves) setWaves(m, m.engine);
+    }
   }));
+}
+
+/** Give an engine its mesh's waves' Stokes drift (#114). */
+function setWaves(m: Mesh, e: MeshEngine | null): void {
+  const w = m.waves;
+  if (!w || !e) return;
+  const ok = w.stokes_u.map((u, i) => u !== null && w.stokes_v[i] !== null);
+  const t = w.stokes_u.map((_, i) => w.t0 + i * w.step_s).filter((_, i) => ok[i]);
+  const mask = new Uint8Array(m.x.length);
+  for (const k of w.nodes) mask[k] = 1;
+  e.set_stokes(Float64Array.from(t), Float64Array.from(w.stokes_u.filter((_, i) => ok[i]) as number[]),
+    Float64Array.from(w.stokes_v.filter((_, i) => ok[i]) as number[]), mask);
+}
+
+/** Fetch the views files of every mesh publishing them and not holding them yet (#111), and load them:
+ * only once a release or the flow particles need the surface or near-bed currents. */
+async function loadViews(): Promise<void> {
+  const made = meshes.filter((m) => m.viewDays?.length && !m.views).map((m) =>
+    (m.views = new DayFiles(m.viewDays!, (d) => `${cycleUrl}/${m.id}/${d}.views.fdf`, (b) => m.engine?.load_views(b), false, false)));
+  await need(shown(), made);
 }
 
 /** The fields a mesh's engine is asked for: in the depth layer shown, where it publishes that field in layers. */
@@ -586,29 +899,15 @@ function elementAt(st: Float64Array, x: number): number {
 
 /** Fetch the water-quality day files of every reach not holding them yet, and load them. */
 async function loadQuality(): Promise<void> {
-  const get = (id: string, ds: string[]) => Promise.all(ds.map((d) => bytes(`${cycleUrl}/${id}/${d}.quality.fdf`))).then(present);
+  const files = (id: string, ds: string[], into: (b: Uint8Array) => void) => new DayFiles(ds, (d) => `${cycleUrl}/${id}/${d}.quality.fdf`, into, false, false);
   // River reaches publish quality files only where their temperature is modelled.
   const modelled = (id: string) => !!index?.reaches.find((r) => r.id === id)?.quality_fields?.length;
-  await Promise.all([
-    ...(riverQuality === null && modelled(riverId)
-      ? [get(riverId, index?.time.days ?? []).then((q) => {
-          riverQuality = q;
-          for (const b of q) engine?.load_quality(b);
-        })]
-      : []),
-    ...lines.filter((l) => !l.quality && modelled(l.id)).map(async (l) => {
-      l.quality = await get(l.id, l.dayNames);
-      for (const b of l.quality) l.engine?.load_quality(b);
-    }),
-    ...nets.filter((n) => !n.quality).map(async (n) => {
-      n.quality = await get(n.id, n.days);
-      for (const b of n.quality) n.engine?.load_quality(b);
-    }),
-    ...meshes.filter((m) => !m.quality).map(async (m) => {
-      m.quality = await get(m.id, m.dayNames);
-      for (const b of m.quality) m.engine?.load_quality(b);
-    }),
-  ]);
+  const made: DayFiles[] = [];
+  if (riverQuality === null && modelled(riverId)) made.push((riverQuality = files(riverId, index?.time.days ?? [], (b) => engine?.load_quality(b))));
+  for (const l of lines) if (!l.quality && modelled(l.id)) made.push((l.quality = files(l.id, l.dayNames, (b) => l.engine?.load_quality(b))));
+  for (const n of nets) if (!n.quality) made.push((n.quality = files(n.id, n.days, (b) => n.engine?.load_quality(b))));
+  for (const m of meshes) if (!m.quality) made.push((m.quality = files(m.id, m.dayNames, (b) => m.engine?.load_quality(b))));
+  await need(shown(), made);
 }
 
 /** Fresh engines at time t: every release replayed from its start, the reaches
@@ -620,37 +919,39 @@ function build(t: number): void {
   for (const l of lines) l.engine?.free();
   for (const net of nets) net.engine?.free();
   for (const m of meshes) m.engine?.free();
-  const first = Math.min(
-    t,
-    ...riverReleases.map((r) => r.start),
-    ...lines.flatMap((l) => l.releases.map((r) => r.start)),
-    ...nets.flatMap((n) => n.releases.map((r) => r.start)),
-    ...meshes.flatMap((m) => m.releases.map((r) => r.start)),
-  );
+  const first = replayFrom(t);
+  // Only a few days kept: from the earliest release to a little past t (#133); every day where what is shown needs them all.
+  for (const s of stores) if (!(s.flow && (allFlow() || (netFlow && s.tidal)))) s.keep(first - BEHIND_S, t + KEPT_S);
   const e = new Engine(starts, ends, first, 2026);
   if (riverWidths) e.set_widths(riverWidths);
-  for (const d of days) e.load_day(d);
+  for (const d of days?.all() ?? []) e.load_day(d);
   for (const r of riverReleases) e.add_release(r.x, r.start, r.duration, r.mass, r.substance, PARCELS_PER_RELEASE);
-  for (const b of riverQuality ?? []) e.load_quality(b);
+  for (const b of riverQuality?.all() ?? []) e.load_quality(b);
   engine = e;
   for (const l of lines) {
     const le = new Engine(l.starts, l.ends, first, 2029);
     if (l.widths) le.set_widths(l.widths);
-    for (const d of l.days) le.load_day(d);
+    for (const d of l.days.all()) le.load_day(d);
     for (const r of l.releases) le.add_release(r.x, r.start, r.duration, r.mass, r.substance, PARCELS_PER_RELEASE);
-    for (const b of l.quality ?? []) le.load_quality(b);
+    for (const b of l.quality?.all() ?? []) le.load_quality(b);
     l.engine = le;
   }
   for (const net of nets) {
     const T = net.topo;
     const ne = new NetworkEngine(T.up, T.down, T.length, T.nodes, T.sea, T.pools, T.linkPool, T.linkNode, first, 2027, NETWORK_DISPERSION);
-    for (const b of net.channels) ne.load_channels(b);
-    for (const b of net.nodeDays) ne.load_nodes(b);
-    for (const b of net.linkDays) ne.load_links(b);
+    for (const b of net.channels.all()) ne.load_channels(b);
+    for (const b of net.nodeDays.all()) ne.load_nodes(b);
+    for (const b of net.linkDays?.all() ?? []) ne.load_links(b);
     // Quality first: a bound release reads the sediment where it is released.
-    for (const b of net.quality ?? []) ne.load_quality(b);
+    for (const b of net.quality?.all() ?? []) ne.load_quality(b);
     const ws = index?.reaches.find((x) => x.id === net.id)?.sediment?.settling_velocity_m_s;
     if (ws) ne.set_settling(ws);
+    // Uptake by place and burial in the pools (places.json, #32).
+    const pl = places?.reaches[net.id];
+    if (pl && library) {
+      ne.set_places(placeKind(pl.channels), Int32Array.from(net.poolIds.map((id) => placeKind(pl.pools[id]))));
+      if (pl.burial) ne.set_burial(burial_rate(pl.burial.accretion_m_s, pl.burial.mixed_m));
+    }
     for (const r of net.releases) {
       if (r.kd) ne.add_bound_release(r.element, r.fraction, T.length[r.element], r.start, r.duration, r.mass, r.substance, r.parcels, r.kd);
       else ne.add_release(r.element, r.fraction, T.length[r.element], r.start, r.duration, r.mass, r.substance, r.parcels);
@@ -702,15 +1003,21 @@ function build(t: number): void {
   for (const m of meshes) {
     const me = new MeshEngine(m.x, m.y, m.depth, m.triangles, m.open, m.handoff, m.handoffId, first, 2028, MESH_DIFFUSIVITY);
     if (m.diffusivity) me.set_node_diffusivity(m.diffusivity);
-    for (const b of m.days) me.load_day(b);
-    for (const r of m.releases) me.add_release(r.triangle, r.w1, r.w2, r.start, r.duration, r.mass, r.substance, r.parcels);
-    for (const b of m.quality ?? []) me.load_quality(b);
-    for (const b of m.layers ?? []) me.load_layers(b);
+    for (const b of m.days.all()) me.load_day(b);
+    for (const r of m.releases) me.add_release(r.triangle, r.w1, r.w2, r.start, r.duration, r.mass, r.substance, r.parcels, r.view);
+    for (const b of m.quality?.all() ?? []) me.load_quality(b);
+    for (const b of m.layers?.all() ?? []) me.load_layers(b);
+    for (const b of m.views?.all() ?? []) me.load_views(b);
+    me.set_particle_view(particleView);
+    for (const b of m.wind?.all() ?? []) me.load_wind(b);
+    setWaves(m, me);
+    if (m.shores) me.set_shores(m.shores.edges, m.shores.types);
     if (netFlow) me.set_net_flow(true);
     m.engine = me;
   }
   region = makeRegion();
   region.set_shown(shownPart);
+  if (skimming) region.set_skimming(skimming.start, skimming.capacity);
   run(t);
   e.seed_flow_particles(particles);
   for (const l of lines) l.engine!.seed_flow_particles(l.count);
@@ -747,6 +1054,14 @@ function makeRegion(): Region {
   // Each river into a network's channel or part way along another river; a
   // handoff to a reach that is not loaded loses what reaches it, on the books.
   for (const [id, from] of riverAt) {
+    // A river dividing in two (a bifurcation): each share of its water to each branch.
+    const split = hs.filter((k) => k.from === id && k.at_m !== undefined && k.share !== undefined);
+    if (split.length === 2) {
+      const [a, b] = split.map((k) => riverAt.get(k.to));
+      if (a === undefined || b === undefined) r.river_lost(from);
+      else r.river_split(from, a, split[0].at_m!, b, split[1].at_m!, split[0].share!);
+      continue;
+    }
     const h = hs.find((k) => k.from === id && (k.node !== undefined || k.at_m !== undefined));
     if (!h) continue;
     if (h.at_m !== undefined) {
@@ -786,13 +1101,15 @@ function makeRegion(): Region {
       base += cuts.length;
     }
   }
-  // Each mesh's handoff edges, by id, to the network each hands to.
+  // Each mesh's handoff edges, by id, to the network or the mesh each hands to.
   for (const m of meshes) {
     const mi = meshAt.get(m.id);
     if (mi === undefined) continue;
     m.handoffTo.forEach((to, edge) => {
       const ni = netAt.get(to);
+      const mo = meshAt.get(to);
       if (ni !== undefined) r.edge(mi, edge, ni);
+      else if (mo !== undefined) r.mesh_edge(mi, edge, mo); // two meshes meeting along a line (#113)
     });
   }
   return r;
@@ -802,7 +1119,8 @@ function makeRegion(): Region {
  * a request computed from an older frame must not cause one. */
 function advance(to: number): void {
   if (!engine || to <= engine.time()) return;
-  run(to);
+  // Never past the days held: playing waits at a day still coming (#133).
+  run(Math.min(to, heldUntil(engine.time())));
 }
 
 /** Certainty at time t. One reach, and certainty never rises with time, so a
@@ -926,6 +1244,9 @@ function massBalance(r: Region): MassBalance {
     lostAtJoin: b.lost_at_join,
     toAir: b.to_air,
     afloat: b.afloat,
+    uptake: b.uptake,
+    buried: b.buried,
+    recovered: b.recovered,
     ashore: Array.from(r.ashore()),
   };
   b.free();
@@ -992,6 +1313,8 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         frame(r.seq);
         return;
       case "seek":
+        // The days about the time sought first (#133), then the engines there.
+        await need(r.t);
         build(r.t);
         break;
       case "advance":
@@ -1005,17 +1328,30 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         if (r.substance && !def) throw new Error(`no substance ${r.substance} in the library`);
         // One substance at a time: another clears what was released before.
         if (def ? released?.def.id !== def.id : released !== null) clearReleases();
-        if (def) await loadQuality(); // the water's temperature and salinity where it is released
+        if (def) await loadQuality(); // the water's temperature and salinity where it is released, and its mud
+        // The days from the release on (#133): it is replayed from its start.
+        await releaseDays(r.start);
         const water = def ? waterAt(r, r.start) : { speed: NaN, depth: NaN, temperature: NaN, salinity: NaN };
         const made = def
           ? substanceFor(def, r.amount ?? def.amount.default, water)
           : { substance: new Substance(hl(r.halfLife)), mass: r.mass, assumed: [], rates: {} };
         if (def && !released) released = { def, start: r.start, water, assumed: made.assumed, rates: made.rates };
+        // Cleanup (#32): a containment boom where it is released, and skimmers from a delay.
+        if (def?.cleanup && r.boom) made.substance.boom(def.cleanup.boom_m_s);
+        if (def?.cleanup && r.skim && def.density_kg_m3) {
+          // The wait: the visitor's, else the region's, else the library's (the Coast Guard's).
+          const delay = r.skim.delay_h ?? places?.substances?.skim_delay_h ?? def.cleanup.skim_delay_h;
+          skimming = { start: r.start + delay * 3600, capacity: effective_recovery(r.skim.rated_m3_h, def.cleanup.efficiency) * def.density_kg_m3 };
+        }
         const base = { start: r.start, duration: r.duration, mass: made.mass, substance: made.substance };
         const net = r.network ? nets.find((n) => n.id === r.network!.id) : undefined;
         const mesh = r.mesh ? meshes.find((m) => m.id === r.mesh!.id) : undefined;
         if (r.mesh && mesh) {
-          mesh.releases.push({ ...base, triangle: r.mesh.triangle, w1: r.mesh.w1, w2: r.mesh.w2, parcels: PARCELS_PER_RELEASE });
+          const view = r.view ?? 0;
+          // The surface or near-bed currents, where the mesh has them: loaded once a release needs them (#111).
+          if (view === 2 || view === 3 || (view === 0 && def?.floats)) await loadViews();
+          if (def?.floats) await loadFloating(); // the wind and the waves it moves with (#114)
+          mesh.releases.push({ ...base, triangle: r.mesh.triangle, w1: r.mesh.w1, w2: r.mesh.w2, parcels: PARCELS_PER_RELEASE, view });
         } else if (r.line && lines.some((l) => l.id === r.line!.id)) {
           const l = lines.find((l) => l.id === r.line!.id)!;
           l.releases.push({ ...base, x: r.line.x });
@@ -1023,23 +1359,30 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         } else if (r.network && net) {
           // A pollutant that sticks to sediment needs the sediment fields where it is released.
           if (r.kd && !net.quality) await loadQuality();
-          net.releases.push({ ...base, element: r.network.element, fraction: r.network.fraction, parcels: PARCELS_PER_RELEASE, kd: def ? null : (r.kd ?? null) });
+          net.releases.push({ ...base, element: r.network.element, fraction: r.network.fraction, parcels: PARCELS_PER_RELEASE, kd: def ? kdOf(def) : (r.kd ?? null) });
         } else {
           riverReleases.push({ ...base, x: r.x });
           releaseFickian = fickianAt(starts, fickian, r.x);
         }
         if (r.mesh || r.network) releaseFickian = null;
+        // What the release added (its currents, its wind), back to its start too.
+        await releaseDays(r.start);
         build(engine ? engine.time() : r.start);
         break;
       }
       case "flow":
-        netFlow = r.net;
+        netFlow = r.net; // net flow filters the tide out over every day held: all of them, as they come (#133)
         // The river above the Delta has no tide: its flow is the same either way.
         for (const net of nets) net.engine?.set_net_flow(netFlow);
         for (const m of meshes) m.engine?.set_net_flow(netFlow);
         break;
+      case "view":
+        particleView = r.view;
+        if (particleView !== 1) await loadViews();
+        for (const m of meshes) m.engine?.set_particle_view(particleView);
+        break;
       case "layer":
-        layer = r.layer;
+        layer = r.layer; // the level less its mean wants every day (#133)
         if (QUALITY_LAYERS.has(layer)) await loadQuality();
         break;
       case "depth":
@@ -1055,6 +1398,8 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         region?.set_shown(shownPart);
         break;
     }
+    // The days just ahead of the time shown, of every kind of file now wanted (#133).
+    ahead(shown());
     frame(r.seq);
   } catch (err) {
     post({ type: "error", message: String(err) });

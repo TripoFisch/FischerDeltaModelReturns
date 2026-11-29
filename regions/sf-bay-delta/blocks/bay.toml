@@ -41,9 +41,10 @@ quantities = ["discharge", "salinity", "temperature", "parcels"]
 note = "The mesh's flow across the join is made DSM2's, hour by hour (bay.toml). The Delta is depth-averaged: its salinity and temperature meet each layer as the remapping spreads one layer (the well-mixed profile)."
 
 [[block.port]]
-id = "open_sea"
-joins = "boundary:tide:noaa-sfbofs"
+id = "coast"
+kind = "edge"
+joins = "coast:edge:bay"
 role = "takes-level"
 layers = { scheme = "sigma", bounds = [0.0, 0.333333, 0.666667, 1.0] }
-quantities = ["level", "salinity", "temperature", "parcels"]
-note = "West of the Golden Gate (bay.toml [mesh.open_sea]): NOAA's own model sets the water here; parcels that cross leave the model."
+quantities = ["discharge", "salinity", "temperature", "parcels"]
+note = "A line 7.5 km inside NOAA's open boundary (coast.toml [join]): the mesh ends there and the coastal reach carries on, node for node. The coast's flow across the line is made the Bay's, part by part, hour by hour, and its water meets the Bay's along it; NOAA's own boundary (an arc from Point Reyes past the Farallones, where NOAA sets only the level) lies inside the coast's water."

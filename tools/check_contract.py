@@ -57,6 +57,7 @@ EXTERNAL_MODELS = {
     "dsm2-qual-heat": "California DWR's DSM2 QUAL",
     "gtm-cohesive-settled-bed": "California DWR's DSM2 GTM, with FDMR's sediment patch",
     "noaa-fvcom-forecast": "NOAA's SFBOFS (FVCOM)",
+    "noaa-roms-forecast": "NOAA's WCOFS (ROMS)",
 }
 
 # A reach's kind (region.toml) and the block type it is (docs/contract.md, section 6).
@@ -64,6 +65,7 @@ KIND_TYPE = {
     "river-routing": "river-reach",
     "1d-tidal-network": "tidal-network",
     "2d-field": "bay",
+    "coastal-field": "shelf",
     "canal-network": "canal",
 }
 
@@ -434,7 +436,7 @@ class Checker:
             if any((p.get("layers") or {}).get("scheme") == "single" for p in ports) and "vertical" not in b.get("laws", {}):
                 self.bad(where, "a depth-averaged port (single) needs laws.vertical, the profile it assumes")
             blocks[f.stem] = {"id": f.stem, "type": t, "dims": b.get("dims"), "contract": b.get("contract"),
-                              **({"reach": b["reach"], "name": reach.get("name", "")} if reach else {}),
+                              **({"reach": b["reach"], "name": reach.get("name", ""), "kind": kind} if reach else {}),
                               **({"note": b["note"]} if "note" in b else {}),
                               "file": f.relative_to(self.root).as_posix(), "laws": laws, "values": values, "ports": ports}
         self.join(rname, blocks)
@@ -459,8 +461,15 @@ class Checker:
         for q in used:
             entry = self.c.quantities.get(q) or self.c.quantities.get(self.c.families.get(q.split(":")[0], ""), {})
             quantities[q] = {k: entry[k] for k in ("unit", "kind", "meaning") if k in entry}
+        # The whole register, for the model editor (#131): every law a block of each kind
+        # may choose for each process, so an alternative is offered only where one exists.
+        register = {kind: {part: [{"name": m.name, "what": m.what, "source": m.source,
+                                   "refs": re.findall(r"ref:([a-z][a-z0-9_]*)", m.source)} for m in impls]
+                           for part, impls in parts.items()}
+                    for kind, parts in self.register.items()}
         return {"contract": sorted(self.c.versions)[-1], "regions": regions,
-                "laws": {k: self.used_laws[k] for k in sorted(self.used_laws)}, "quantities": quantities}
+                "laws": {k: self.used_laws[k] for k in sorted(self.used_laws)}, "quantities": quantities,
+                "register": register, "profiles": sorted(self.c.profiles)}
 
 
 def main(argv: list[str]) -> int:

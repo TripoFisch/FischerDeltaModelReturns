@@ -25,6 +25,7 @@ import re
 import shutil
 import sys
 import time
+import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -269,9 +270,17 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
         assumed.append({"input": f"{g.source} {g.site} {g.parameter} ({g.role})", "how": how, "last_reading": last_t})
         records.append(model.GaugeRecord(chainage[g.site], shape, flow))
 
+    # Virtual gauges: estimated storm inflow where an ungauged catchment joins below the last gauge (#116).
+    from . import virtual
+
+    inflows = []
+    for vg in virtual.for_reach(region_dir, reach):
+        q_v, a_v = virtual.series(store, vg, t0, STEP, n, now, hindcast)
+        inflows.append((vg["join_km"] * 1000.0, q_v))
+        assumed.append(a_v)
     wave_scale, water_factor = corrections(calibration, reach, gauges)
     field = model.build(geo.get("model_length_m", max(chainage.values())), records, t0, STEP,
-                        wave_scale=wave_scale, water_factor=water_factor)
+                        wave_scale=wave_scale, water_factor=water_factor, inflows=inflows)
     bed = next((r.get("bed_slope") for r in region.reaches if r["id"] == reach), None)  # NHDPlus, for one-gauge reaches (#79)
     slopes = segment_slopes(gauges, chainage, store, datums or {}, t0, now, bed)
     dispersion = dispersion_field(field, records, slopes)
@@ -295,7 +304,8 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
     try:
         inflows = []
         for h in region.handoffs:
-            if h["to"] == reach and "node" not in h and h["from"] in (done or {}):
+            # A branch of a divided river is not mixed into: its own release gauge already carries that water.
+            if h["to"] == reach and "node" not in h and not h.get("share") and h["from"] in (done or {}):
                 q_t, t_t = done[h["from"]]
                 if t_t is None:
                     continue
@@ -500,6 +510,29 @@ def swot_checks(region_dir: Path, store: Store, reach: str, line: Centreline, el
     return {"reaches": len(rows), "median_ratio": round(float(np.median(ratio)), 2), "per_reach": rows}
 
 
+SPLIT_MEAN_S = DAY  # a split's share is the mean of the day's measured flows to the cycle's time (FDMR's choice: a day smooths the 10-minute readings)
+SPLIT_LOOK_S = 7 * DAY  # a gauge silent this long gives no share, and the split is left out of the cycle (FDMR's choice)
+
+
+def split_share(store: Store, cfg: dict, now: int) -> float:
+    """Where a river divides (region.toml handoffs `share`): the share of its
+    water entering one branch, measured at the branches' own gauges, the
+    mean of each over the day to `now`: Q(site) / sum of Q(of). Before the
+    day, a gauge's latest week serves."""
+    means = {}
+    for site in cfg["of"]:
+        vals = store.values(cfg["source"], site, cfg.get("parameter", "discharge"), now - SPLIT_LOOK_S, now + 1)
+        if not vals:
+            raise ValueError(f"{site} has given no discharge in {SPLIT_LOOK_S // DAY} days")
+        last = vals[-1].t
+        day = [v.value for v in vals if v.t > last - SPLIT_MEAN_S]
+        means[site] = sum(day) / len(day)
+    total = sum(means.values())
+    if total <= 0:
+        raise ValueError(f"the branches {cfg['of']} carry no water")
+    return round(means[cfg["site"]] / total, 4)
+
+
 def join_at(cdir: Path, a: str, b: str) -> float:
     """Where line reach `a` ends on line reach `b`: the chainage (m) of b's
     nearest point to a's last point, from their published geometries."""
@@ -673,15 +706,24 @@ def publish(
     from fdmr_plugins import registry
 
     chosen = {r["id"]: r.get("maths") for r in region.reaches}
+    runs = {r["id"]: r.get("parts") for r in region.reaches}  # a reach running only some of its kind's parts names them
     for r in index["reaches"]:
-        r["maths"] = registry.record(r["kind"], chosen.get(r["id"]))
+        rec = registry.record(r["kind"], chosen.get(r["id"]))
+        r["maths"] = {p: m for p, m in rec.items() if p in runs[r["id"]]} if runs.get(r["id"]) else rec
     ids = {r["id"] for r in index["reaches"]}
     joins = [{k: h[k] for k in ("from", "to", "node") if k in h} for h in region.handoffs if h["from"] in ids and h["to"] in ids and "node" in h]
     # A river reach ending on another (a tributary joining a river): where along it.
     lines = {r["id"] for r in index["reaches"] if r.get("dims") == 1 and not r.get("network")}
     for h in region.handoffs:
         if h["from"] in lines and h["to"] in lines and "node" not in h:
-            joins.append({"from": h["from"], "to": h["to"], "at_m": join_at(cdir, h["from"], h["to"])})
+            j = {"from": h["from"], "to": h["to"], "at_m": join_at(cdir, h["from"], h["to"])}
+            if h.get("share"):  # a river dividing in two: the measured share entering this branch
+                try:
+                    j["share"] = split_share(store, h["share"], now)
+                except ValueError as e:
+                    problems.append({"step": f"split {h['from']} to {h['to']}", "error": str(e)[:300]})
+                    continue
+            joins.append(j)
     # A network reach meeting a mesh reach (the Delta and the Bay): the join is
     # worked out from their two geometries (fdmr_runner.handoff).
     kinds = {r["id"]: r for r in index["reaches"]}
@@ -692,6 +734,15 @@ def publish(
 
             geo = lambda r: json.loads((cdir / "geometry" / f"{r}.json").read_text(encoding="utf-8"))  # noqa: E731
             joins.append(network_to_mesh(h["from"], geo(h["from"]), h["to"], geo(h["to"])))
+        elif a and b and a.get("dims") == 2 and b.get("dims") == 2:
+            # Two meshes meeting along a line (a bay and its coast, #113): each
+            # mesh's edges keyed by the other's id pass parcels to it.
+            from .handoff import mesh_to_mesh
+
+            geo = lambda r: json.loads((cdir / "geometry" / f"{r}.json").read_text(encoding="utf-8"))  # noqa: E731
+            j = mesh_to_mesh(h["from"], geo(h["from"]), h["to"], geo(h["to"]))
+            if j:
+                joins.append(j)
         elif a and b and a.get("network") and b.get("kind") == "canal-network":
             # A network's exports carrying on into the canals (fdmr_runner.canals):
             # each named export enters its canal's first junction.
@@ -705,6 +756,8 @@ def publish(
         index["format_version"] = [1, 1]
     if any(r.get("layered") for r in index["reaches"]):
         index["format_version"] = [1, 2]  # 1.2: a reach's fields in layers too (#122)
+    if any(r.get("views") for r in index["reaches"]):
+        index["format_version"] = [1, 3]  # 1.3: a mesh reach's currents in views over the depth (#111)
     if hindcast:
         index["hindcast"] = {"as_of": utc(now), "inputs": forecast.HINDCAST_NOTE}
     # What is drawn over the water: X2, the stations' readings (fdmr_runner.overlays).
@@ -762,6 +815,26 @@ def publish(
     if not hindcast and charts.exists():
         shutil.copyfile(charts, cdir / "charts.json")
         index["charts"] = "charts.json"
+    # Places to start a spill at sea (#114): the region's own list, for the map's menu.
+    sp = Path(region_dir) / "spills.toml"
+    if not hindcast and sp.exists():
+        sites = tomllib.loads(sp.read_text(encoding="utf-8")).get("site", [])
+        (cdir / "spills.json").write_text(json.dumps({"sites": sites}, separators=(",", ":")), encoding="utf-8")
+        index["spills"] = "spills.json"
+    # Water no reach carries, as grey dots (fdmr_runner.water_audit, issue #117).
+    uw = Path(region_dir) / "uncovered_water.json"
+    if not hindcast and uw.exists():
+        try:
+            from . import water_audit
+
+            a = json.loads(uw.read_text(encoding="utf-8"))
+            (cdir / "unmodelled_water.json").write_text(json.dumps(
+                {"points": water_audit.dots(a), "built": a.get("built"), "attribution": a.get("attribution")},
+                separators=(",", ":")), encoding="utf-8")
+            index["unmodelled_water"] = "unmodelled_water.json"
+        except Exception as e:  # the water is published whatever happens to the dots
+            print(f"unmodelled water FAILED {e}", flush=True)
+            problems.append({"step": "unmodelled water", "error": str(e)[:300]})
     # The last fetch's own account of what it could not get (fdmr_runner.fetch).
     # Both are kept beside the store; a store in memory has neither, nor a ledger.
     beside = store.folder
@@ -790,6 +863,12 @@ def publish(
         except Exception as e:  # a record; the water is published whatever happens to it
             print(f"ledger FAILED {e}", flush=True)
             problems.append({"step": "prediction ledger", "error": str(e)[:300]})
+    # The kind of place each network reach's channels and pools are, and the
+    # burial of what settles in its pools (regions/<id>/places.toml, #32): for
+    # a released substance's uptake by place.
+    if (places := places_json(Path(region_dir))) is not None:
+        (cdir / "places.json").write_text(json.dumps(places, separators=(",", ":")), encoding="utf-8")
+        index["places"] = "places.json"
     if problems:
         index["problems"] = problems
         index["status"] = "degraded"
@@ -809,6 +888,38 @@ def publish(
         shutil.copyfile(written, tmp)
         os.replace(tmp, out_dir / "assumptions.html")
     return final
+
+
+def places_json(region_dir: Path) -> dict | None:
+    """The region's places.toml as the viewer reads it (docs/format.md,
+    places.json), or None where the region gives none: `reaches`, per network
+    reach, the kind of place its channels are, each pool's kind, and the
+    burial of what settles in its pools, m/s of accretion over the mixed
+    layer's depth, m; and `substances`, the region's own values for the
+    substance library (each number without its source, which the file keeps)."""
+    import tomllib
+
+    f = region_dir / "places.toml"
+    if not f.exists():
+        return None
+    raw = tomllib.loads(f.read_text(encoding="utf-8"))
+
+    def values(t):
+        if isinstance(t, dict):
+            return t["value"] if "value" in t and "source" in t else {k: values(v) for k, v in t.items()}
+        return t
+
+    out = {"reaches": {}, "substances": values(raw.get("substances", {}))}
+    for reach, r in raw.items():
+        if not isinstance(r, dict) or "pools" not in r:
+            continue
+        b = r.get("burial")
+        out["reaches"][reach] = {
+            "channels": r.get("channels"),
+            "pools": {k: v["kind"] for k, v in r["pools"].items()},
+            **({"burial": {"accretion_m_s": b["accretion_cm_yr"] / 100 / (365.25 * 86400), "mixed_m": b["mixed_cm"] / 100}} if b else {}),
+        }
+    return out
 
 
 CYCLE = re.compile(r"\d{8}T\d{4}Z(\.r\d+)?$")  # a cycle's folder; .r2, .r3: the same "now" published again

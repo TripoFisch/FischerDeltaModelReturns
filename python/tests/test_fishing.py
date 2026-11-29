@@ -77,3 +77,41 @@ def test_species_come_from_their_kind_and_bands_must_rise(tmp_path, monkeypatch)
     assert list(fx["species"]) == ["another"] and fx["species"]["another"]["days"][0]["reaches"]["delta"] == [100]
     with pytest.raises(ValueError, match="rising order"):
         fishing.salinity_score(np.array([1.0]), [{"below": 10.0, "score": 1.0}, {"below": 0.5, "score": 0.4}], migrating=False)
+
+
+def _river(tmp: Path, reach: str, day: str, temp: list[float]) -> dict:
+    """A river reach's day: temperature only, as a river publishes it (no salinity)."""
+    t0 = int(datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+    (tmp / reach).mkdir(parents=True, exist_ok=True)
+    fdmr_py.write_field_file(str(tmp / reach / f"{day}.quality.fdf"), f"{reach}:quality", 1, len(temp), 1, 4, t0, 900,
+                             [("temperature", "degC", True, [v for _ in range(4) for v in temp])])
+    return {"id": reach, "kind": "river-routing", "time": {"days": [day]}}
+
+
+def test_new_species_score_temperature_bands_and_rivers_as_fresh_water(tmp_path):
+    index = _cycle(tmp_path, "2026-05-10", [0.2, 6.0], [18.0, 18.0])
+    index["reaches"].append(_river(tmp_path, "american", "2026-05-10", [15.0, 18.0, 22.0, 25.0]))
+    sp = fishing.forecast(REGION, tmp_path, index)["species"]
+    shad = sp["american_shad"]["days"][0]
+    assert shad["season"] == 1.0  # May: the run's largest month
+    assert shad["reaches"]["american"] == [50, 100, 70, 30]  # fresh water, by temperature band
+    assert shad["reaches"]["delta"] == [100, 20]  # brackish water scores low
+    bass = sp["striped_bass"]["days"][0]
+    assert bass["reaches"]["delta"] == [100, 50]  # the spawning run: fresh water
+    assert "american" not in bass["reaches"]  # not one of its reaches
+
+
+def test_fall_run_chinook_is_graded_by_temperature_and_closed_before_july(tmp_path):
+    index = _cycle(tmp_path, "2026-09-10", [0.2, 0.2, 0.2], [17.0, 20.0, 22.0])
+    d = fishing.forecast(REGION, tmp_path, index)["species"]["fall_run_chinook"]["days"][0]
+    assert d["reaches"]["delta"] == [100, 50, 10]
+    index = _cycle(tmp_path, "2026-05-10", [0.2], [17.0])
+    d = fishing.forecast(REGION, tmp_path, index)["species"]["fall_run_chinook"]["days"][0]
+    assert d["closed"] and d["reaches"]["delta"] == [0]
+
+
+def test_protected_runs_need_no_salinity_range(tmp_path):
+    index = _cycle(tmp_path, "2026-02-10", [0.2, 0.2], [15.0, 21.0])
+    index["reaches"].append(_river(tmp_path, "river", "2026-02-10", [14.0, 20.0]))
+    d = fishing.forecast(REGION, tmp_path, index)["species"]["winter_run_chinook"]["days"][0]
+    assert d["in_season"] and d["reaches"] == {"delta": [0], "river": [0]}  # 13.9-19.4 degC

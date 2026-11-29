@@ -145,12 +145,18 @@ def measured_crossings(store: Store, source: str, sites: dict[str, float], param
 def isohalines(cfg: dict, cdir: Path, index: dict, store: Store, now: int) -> list[dict]:
     out = []
     reaches = {r["id"]: r for r in index["reaches"]}
+    axes: dict[str, isohaline.Axis] = {}
     for h in cfg.get("isohalines", []):
         entry = reaches.get(h["reach"])
         if entry is None:
             continue
+        if h.get("along"):  # on a mesh reach, along another isohaline's axis (#111)
+            if h["along"] in axes:
+                out.append(mesh_isohaline(h, axes[h["along"]], cdir, entry, out))
+            continue
         net = json.loads((cdir / "geometry" / f"{h['reach']}.json").read_text(encoding="utf-8"))
         axis = isohaline.Axis(net, [dict(a) for a in h["anchors"]])
+        axes[h["id"]] = axis
         days = [cdir / h["reach"] / f"{d}.quality.fdf" for d in entry["time"]["days"]]
         s = isohaline.series(axis, [p for p in days if p.exists()], h["field"], h["threshold"])
         # The axis, thinned to every ~200 m, for drawing the line across it.
@@ -188,6 +194,33 @@ def isohalines(cfg: dict, cdir: Path, index: dict, store: Store, now: int) -> li
                 "largest_difference_km": round(float(np.max([abs(a - b) for a, b in pairs])), 2) if pairs else None,
             }
         out.append(entry_out)
+    return out
+
+
+def mesh_isohaline(h: dict, axis: isohaline.Axis, cdir: Path, entry: dict, done: list[dict]) -> dict:
+    """An isohaline on a mesh reach's layered field (overlays.toml
+    [[isohalines]] with `along`, `layer`; issue #111: X2 near the bed), along
+    the axis of the isohaline it names, published as the others are, with its
+    daily mean difference from that one."""
+    geo = json.loads((cdir / "geometry" / f"{h['reach']}.json").read_text(encoding="utf-8"))
+    km, nodes = isohaline.mesh_points(axis, np.array(geo["lon"]), np.array(geo["lat"]))
+    lay = entry.get("layered") or {}
+    names = lay.get("names", [])
+    layer = names.index(h["layer"]) if h["layer"] in names else -1
+    days = [cdir / h["reach"] / f"{d}.layers.fdf" for d in lay.get("days", [])]
+    s = isohaline.mesh_series(km, nodes, [p for p in days if p.exists()], h["field"], layer, h["threshold"])
+    on = km[nodes >= 0]
+    out = {"id": h["id"], "reach": h["reach"], "field": h["field"], "layer": h["layer"], "threshold": h["threshold"],
+           "along": h["along"], "mesh_km": [round(float(on.min()), 2), round(float(on.max()), 2)] if len(on) else None,
+           "axis": next((x["axis"] for x in done if x["id"] == h["along"]), []), **s}
+    other = next((x for x in done if x["id"] == h["along"]), None)
+    if other and s["t0"] is not None and other.get("t0") is not None:
+        a = {s["t0"] + i * s["step_s"]: v for i, v in enumerate(s["km"]) if v is not None}
+        b = {other["t0"] + i * other["step_s"]: v for i, v in enumerate(other["km"]) if v is not None}
+        both = sorted(set(a) & set(b))
+        if both:
+            d = np.array([a[t] - b[t] for t in both])
+            out["against"] = {"id": h["along"], "hours": len(both), "mean_difference_km": round(float(d.mean()), 2)}
     return out
 
 
@@ -579,5 +612,6 @@ def build(region_dir: Path, cdir: Path, index: dict, store: Store, now: int) -> 
             **({"satellite_temperature": sat} if sat else {}),
             **({"land_temperature": lt} if lt and lt["stretches"] else {}),
             **({"soil_moisture": sm} if sm and sm["areas"] else {}),
-            "structures": structures(cfg, store, now, units, (delta.load(region_dir) or {}).get("live_gate", [])),
+            "structures": structures(cfg, store, now, units, (delta.load(region_dir) or {}).get("live_gate", []))
+            + (_optional("virtual gauges", lambda: mod("virtual").markers(region_dir, store, now)) or []),
             "landmarks": landmarks(cfg, cdir, index), "units": units}

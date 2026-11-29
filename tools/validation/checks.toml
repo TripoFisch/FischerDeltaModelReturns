@@ -12,7 +12,11 @@
 #   lead_days  tools/validation/snapshots/<region>.json, lead_days
 #   stations   tools/validation/snapshots/<region>.json, station_checks
 #   experiments tools/validation/snapshots/<region>.json, experiments
+#   maryland_dye tools/validation/maryland_dye/results.json
 #   notes      the results file is prose: linked, not read
+#
+# A region with no regions/<id> folder is a validation river set: measured
+# data that test the engine where no map is published.
 
 # ---- Rhine-Meuse ----------------------------------------------------------
 
@@ -51,6 +55,44 @@ period = "the ledger's last 30 days"
 run = "each cycle (fdmr_runner.ledger); snapshot by tools/validation/snapshot.py on the runner"
 results = "tools/validation/snapshots/rhine-meuse.json"
 render = "lead_days"
+
+[[check]]
+id = "rhine-tidal-levels"
+region = "rhine-meuse"
+kind = "tidal network"
+quantity = "water level at 10 stations from Maassluis to Moerdijk and Hellevoetsluis (RMSE, the tide's RMSE, bias, tidal range ratio, lag, Willmott's skill)"
+data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
+held_out = "the second fortnight: Manning's n (one for the network) was fitted on the first fortnight's tide alone"
+period = "30 Oct to 13 Nov 2026 (fit), 13 to 27 Nov 2026 (held out); Lobith 583-2398 m3/s"
+run = "python tools/validation/rhine_meuse_tidal/check.py --train 2026-10-30 --test 2026-11-13 --days 14 --chloride (by hand)"
+results = "tools/validation/rhine_meuse_tidal/README.md"
+render = "notes"
+
+[[check]]
+id = "rhine-tidal-chloride"
+region = "rhine-meuse"
+kind = "tidal network"
+quantity = "chloride at 5 stations, the mean over each station's sensor depths (medians, 95th percentiles, RMSE, Willmott's skill, daily correlation)"
+data = "Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)"
+held_out = "the second fortnight: the dispersion length (one for the network) was fitted on the first fortnight's chloride alone"
+period = "13 to 27 Nov 2026 (held out), after a week settling"
+run = "as rhine-tidal-levels, with --chloride"
+results = "tools/validation/rhine_meuse_tidal/README.md"
+render = "notes"
+
+# ---- Validation rivers (no published map) --------------------------------
+
+[[check]]
+id = "maryland-dye-clouds"
+region = "validation-rivers"
+kind = "particle spreading"
+quantity = "dye clouds' shape (spread, skew, peak) on three streams, three releases each at the same sites"
+data = "Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2"
+held_out = "each release in turn: the storage ratio is fitted on a stream's other two releases; nothing else is fitted (the speed is the dye's own, so only the spreading is judged)"
+period = "nine releases, Nov 1967 to Aug 1970, 41-1040 cfs"
+run = "python tools/validation/maryland_dye/simulate.py --check (CI, every push): the engine's parcel steps through fdmr_py; check_curves.py checks the reading"
+results = "tools/validation/maryland_dye/results.json"
+render = "maryland_dye"
 
 # ---- San Francisco Bay-Delta ----------------------------------------------
 

@@ -1,0 +1,47 @@
+# Pescadero to Bodega Bay, past the shelf break: the coast (region.toml, reach coast).
+# NOAA's WCOFS forecast, its upper water on a mesh of its own cells (coast.toml). Block descriptor (docs/contract.md, section 1).
+
+[block]
+id = "coast"
+type = "shelf"
+contract = "0.1"
+dims = 2
+reach = "coast"
+
+[block.laws]
+flow = "noaa-roms-forecast"
+"time-steps" = "spline-between-outputs"
+"join-correction" = "mesh-join-match"
+extension = "tides-plus-wind-fit"
+particles = "advection-random-walk"
+decay = "first-order"
+"layer-remap" = "conservative-overlap"
+vertical = "well-mixed"   # the currents: those of the upper water, the same in every layer
+
+[block.values]
+forecast_hours = { file = "coast.toml", at = "forecast_hours", unit = "h", source = "ref:wcofs" }
+box = { file = "coast.toml", at = "box", source = "coast.toml", note = "Pescadero to past Bodega Bay, out past the shelf break" }
+upper_m = { file = "coast.toml", at = "upper_m", unit = "m", source = "coast.toml", note = "the water carried: the top 100 m, or the whole depth where shallower" }
+join = { file = "coast.toml", at = "join", source = "coast.toml", note = "the line inside NOAA's Bay model's open boundary, and how it is matched" }
+extension = { file = "coast.toml", at = "extension", source = ["ref:wcofs", "ref:nws_api"] }
+layers = { file = "coast.toml", at = "layers", source = "coast.toml", note = "thirds of the water carried, as the Bay's" }
+
+# Ports. The Bay's flow across the line is held by its own joins and tide; the
+# coast takes it (role takes-flow), part by part. Both layered as the Bay's.
+
+[[block.port]]
+id = "bay"
+kind = "edge"
+joins = "bay:edge:coast"
+role = "takes-flow"
+layers = { scheme = "sigma", bounds = [0.0, 0.333333, 0.666667, 1.0] }
+quantities = ["discharge", "salinity", "temperature", "parcels"]
+note = "The line 7.5 km inside NOAA's Bay model's open boundary: the two meshes meet there node for node (fdmr_plugins.meshjoin)."
+
+[[block.port]]
+id = "open_sea"
+joins = "boundary:outflow:noaa-wcofs"
+role = "takes-level"
+layers = { scheme = "sigma", bounds = [0.0, 0.333333, 0.666667, 1.0] }
+quantities = ["level", "salinity", "temperature", "parcels"]
+note = "The box's edge (coast.toml box): NOAA's West Coast model sets the water there; parcels that cross leave the model, out to the ocean."

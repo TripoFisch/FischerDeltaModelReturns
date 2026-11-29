@@ -57,7 +57,7 @@ DAY = 86_400
 # Hours before the forecast's end over which the extension's non-tidal offset is taken.
 ANOMALY_H = 72
 # Raised whenever the coarsening changes, so meshes and hours made the old way are made again.
-MESH_VERSION = 2
+MESH_VERSION = 3  # 3: islands kept as holes, narrow water on NOAA's own nodes, the wind kept (#106, #117, #47)
 
 
 def stamp(t: int) -> str:
@@ -76,18 +76,19 @@ def prepare(cfg: dict, work: Path, cycle: int) -> tuple[Layout, mesh.Coarse, dic
     if not template.exists():
         noaa_ofs.download(noaa_ofs.file_url(cfg["ofs"], cycle, "f", 0), template)
     lay_file = work / "layout.json"
-    if not lay_file.exists():
-        lay_file.write_text(read_layout(template).to_json(), encoding="utf-8")
-    layout = Layout.from_json(lay_file.read_text(encoding="utf-8"))
+    layout = Layout.from_json(lay_file.read_text(encoding="utf-8")) if lay_file.exists() else None
+    if layout is None or not all(n in layout.vars for n in fields.ALL_VARS):  # made before the wind was read
+        layout = read_layout(template, fields.ALL_VARS)
+        lay_file.write_text(layout.to_json(), encoding="utf-8")
     settings = json.dumps({"mesh": cfg["mesh"], "version": MESH_VERSION}, sort_keys=True)
     mesh_file, made_with = work / "mesh.npz", work / "mesh.settings.json"
     if mesh_file.exists() and made_with.exists() and made_with.read_text(encoding="utf-8") == settings:
         coarse = mesh.Coarse.load(mesh_file)
     else:
-        m = cfg["mesh"]
-        fine = mesh.read_fine(template)
-        keep = np.all((fine.lon[fine.tri] < m["east_of"]) & (fine.lon[fine.tri] > m["west_of"]), axis=1)
-        coarse = mesh.coarsen(fine, keep, m["k"], m["min_m"], m["max_m"])
+        coarse = build_mesh(cfg, template)
+        coarse.save(mesh_file)
+    if cfg.get("views") and coarse.el_depth is None:  # a mesh made before the views (#111): same mesh, its triangles kept
+        coarse.with_triangles(mesh.read_fine(template))
         coarse.save(mesh_file)
         made_with.write_text(settings, encoding="utf-8")
         # Everything held at the old mesh's nodes: hours, forecasts, the archive
@@ -98,6 +99,25 @@ def prepare(cfg: dict, work: Path, cycle: int) -> tuple[Layout, mesh.Coarse, dic
             old.unlink()
     edges = mesh.classify(coarse, cfg["mesh"]["open_sea"], cfg["mesh"].get("handoffs", []))
     return layout, coarse, edges
+
+
+def build_mesh(cfg: dict, template: Path) -> mesh.Coarse:
+    """The coarse mesh from NOAA's (bay.toml [mesh]): its triangles east of
+    `west_of` (if set) and west of `east_of`, less the region's `land`, with
+    narrow water of `native_m2` or more kept on NOAA's own nodes."""
+    m = cfg["mesh"]
+    fine = mesh.read_fine(template)
+    keep = np.all(fine.lon[fine.tri] < m["east_of"], axis=1)
+    if "west_of" in m:
+        keep &= np.all(fine.lon[fine.tri] > m["west_of"], axis=1)
+    land = mesh.on_land(fine, [x["outline"] for x in m.get("land", [])])
+    keep &= ~land
+    report: list = []
+    coarse = mesh.coarsen(fine, keep, m["k"], m["min_m"], m["max_m"], m.get("native_m2"), report)
+    print(f"mesh made: {len(coarse.x)} nodes, {len(coarse.tri)} triangles; {land.sum()} of NOAA's triangles cut out as land; "
+          f"{len(report)} pieces of narrow water kept on NOAA's own nodes ({sum(r[3] for r in report)} nodes, "
+          f"{sum(r[2] for r in report) / 1e6:.1f} km2)", flush=True)
+    return coarse
 
 
 def layer_scheme(cfg: dict, work: Path) -> tuple[np.ndarray, np.ndarray] | None:
@@ -118,13 +138,26 @@ def save_hour(path: Path, f: dict) -> None:
     tmp.replace(path)
 
 
+def view_scheme(cfg: dict, work: Path) -> tuple[np.ndarray, float] | None:
+    """NOAA's own sigma interfaces and the surface view's depth (bay.toml
+    [views], issue #111), or None for a Bay published without views."""
+    vc = cfg.get("views")
+    if not vc:
+        return None
+    return fields.sigma_interfaces(work / "template.nc"), float(vc["surface_m"])
+
+
 def fetch_hour(cfg: dict, layout: Layout, coarse: mesh.Coarse, t: int, source: tuple[int, str, int], path: Path, quality: bool = True,
-               layers: tuple[np.ndarray, np.ndarray] | None = None) -> str:
+               layers: tuple[np.ndarray, np.ndarray] | None = None, views: tuple[np.ndarray, float] | None = None) -> str:
     url = noaa_ofs.file_url(cfg["ofs"], *source)
     lo, hi = layout.span() if quality else layout.span(fields.FLOW_VARS)
-    when, f = fields.hour(layout, noaa_ofs.fetch_range(url, lo, hi), lo, coarse, quality, layers if quality else None)
+    when, f = fields.hour(layout, noaa_ofs.fetch_range(url, lo, hi), lo, coarse, quality, layers if quality else None,
+                          views if quality else None)
     if when != t:
         raise ValueError(f"{url} holds {stamp(when)}, not {stamp(t)}: the file layout may have changed")
+    if all(n in layout.vars for n in fields.WIND_VARS):
+        wlo, whi = layout.span(fields.WIND_VARS)
+        f.update(fields.wind_of(layout, noaa_ofs.fetch_range(url, wlo, whi), wlo, coarse))
     save_hour(path, f)
     return url.rsplit("/", 1)[1]
 
@@ -150,8 +183,28 @@ def add_layers(cfg: dict, layout: Layout, coarse: mesh.Coarse, t: int, source: t
     save_hour(path, f)
 
 
+def add_views(cfg: dict, layout: Layout, coarse: mesh.Coarse, t: int, source: tuple[int, str, int], path: Path,
+              views: tuple[np.ndarray, float]) -> None:
+    """A kept hour given the currents' views (#111): only the flow fetched
+    again, the rest kept as it is."""
+    url = noaa_ofs.file_url(cfg["ofs"], *source)
+    lo, hi = layout.span(fields.FLOW_VARS)
+    when, f = fields.hour(layout, noaa_ofs.fetch_range(url, lo, hi), lo, coarse, False, None, views)
+    if when != t:
+        raise ValueError(f"{url} does not hold {stamp(t)}: the file layout may have changed")
+    with np.load(path) as d:
+        kept = {k: d[k] for k in d.files}
+    kept.update({k: f[k] for k in ("u_views", "v_views")})
+    save_hour(path, kept)
+
+
+def has_views(path: Path) -> bool:
+    with np.load(path) as d:
+        return "u_views" in d.files
+
+
 def gather(cfg: dict, work: Path, layout: Layout, coarse: mesh.Coarse, now: int, latest: int, days: int,
-           layers: tuple[np.ndarray, np.ndarray] | None = None) -> dict[int, Path]:
+           layers: tuple[np.ndarray, np.ndarray] | None = None, views: tuple[np.ndarray, float] | None = None) -> dict[int, Path]:
     """Every hour from `days` back to the end of the latest forecast, fetched if
     missing; with `layers`, a kept hour without the published layers (kept
     before they were published, or in another scheme) is given them."""
@@ -160,25 +213,30 @@ def gather(cfg: dict, work: Path, layout: Layout, coarse: mesh.Coarse, now: int,
     fc_dir.mkdir(parents=True, exist_ok=True)
     start = (now - days * DAY) // HOUR * HOUR
     want: dict[int, Path] = {}
-    todo, upgrade = [], []
+    todo, upgrade, viewless = [], [], []
     for t in range(start, latest + cfg["forecast_hours"] * HOUR + 1, HOUR):
         path = (hours_dir if t <= latest else fc_dir) / f"{stamp(t)}.npz"
         want[t] = path
         if not path.exists():
             todo.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest), path))
-        elif layers is not None and not has_layers(path, layers[1]):
-            upgrade.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest), path))
+        else:
+            if layers is not None and not has_layers(path, layers[1]):
+                upgrade.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest), path))
+            if views is not None and not has_views(path):
+                viewless.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest), path))
     failed = 0
     with ThreadPoolExecutor(4) as pool:
-        futures = {pool.submit(fetch_hour, cfg, layout, coarse, t, src, p, True, layers): t for t, src, p in todo}
+        futures = {pool.submit(fetch_hour, cfg, layout, coarse, t, src, p, True, layers, views): t for t, src, p in todo}
         futures.update({pool.submit(add_layers, cfg, layout, coarse, t, src, p, layers): t for t, src, p in upgrade})
+    with ThreadPoolExecutor(4) as pool:  # after the layers: both rewrite the same files
+        futures.update({pool.submit(add_views, cfg, layout, coarse, t, src, p, views): t for t, src, p in viewless})
         for fut, t in futures.items():
             try:
                 fut.result()
             except Exception as e:  # one missing hour must not stop the rest
                 failed += 1
                 print(f"{stamp(t)} FAILED {e}", flush=True)
-    print(f"hours: {len(want)} wanted, {len(todo)} fetched and {len(upgrade)} given layers, {failed} failed", flush=True)
+    print(f"hours: {len(want)} wanted, {len(todo)} fetched, {len(upgrade)} given layers and {len(viewless)} given views, {failed} failed", flush=True)
     # Older forecasts and hours long past are not needed again.
     for old in (work / "forecast").iterdir():
         if old != fc_dir:
@@ -238,18 +296,78 @@ def on_hours(days: list[tuple[int, float]], t: np.ndarray) -> np.ndarray:
     return q[np.clip(np.searchsorted(starts, t, side="right") - 1, 0, len(q) - 1)]
 
 
-def flow_stack(files: list[Path]) -> dict[str, np.ndarray]:
-    """u, v and level from hour files, stacked (hours x nodes), each file read and closed."""
+def flow_stack(files: list, wind_node: int | None = None) -> tuple[dict[str, np.ndarray], np.ndarray | None]:
+    """u, v and level from hour files (or hours held as dicts), stacked (hours
+    x nodes), each file read and closed; with `wind_node`, NOAA's wind there
+    too (hours x 2, m/s; None unless every hour holds it)."""
     out: dict[str, list] = {"u": [], "v": [], "level": []}
+    wind: list | None = [] if wind_node is not None else None
     for f in files:
-        with np.load(f) as d:
+        d = f if isinstance(f, dict) else np.load(f)
+        try:
+            keys = d.keys() if isinstance(d, dict) else d.files
             for k in out:
                 out[k].append(d[k])
-    return {k: np.stack(v) for k, v in out.items()}
+            if wind is not None:
+                if "wind_u" in keys:
+                    wind.append((float(d["wind_u"][wind_node]), float(d["wind_v"][wind_node])))
+                else:
+                    wind = None
+        finally:
+            if not isinstance(d, dict):
+                d.close()
+    return {k: np.stack(v) for k, v in out.items()}, (np.array(wind) if wind else None)
 
 
-def refit(cfg: dict, work: Path, store_path: str, now: int) -> extend.Fit | None:
-    """The extension's fit, made again when a day old: the archive against the outflow."""
+def wind_node(cfg: dict, coarse: mesh.Coarse) -> int | None:
+    """The node nearest the place whose wind drives the extension's wind term (bay.toml [extension.wind])."""
+    w = cfg.get("extension", {}).get("wind")
+    if not w:
+        return None
+    return int(np.argmin(np.hypot((coarse.lon - w["lon"]) * np.cos(np.radians(w["lat"])), coarse.lat - w["lat"])))
+
+
+def forecast_wind(store_path: str, w: dict, t: np.ndarray) -> np.ndarray:
+    """The Weather Service's forecast wind at the region's place (bay.toml
+    [extension.wind] forecast, its grid cell), eastward and northward (m/s),
+    at times t; NaN where it has none."""
+    from fdmr_adapters.noaa_weather import NWS_FORECAST
+    from fdmr_store import Store
+
+    fc = w["forecast"]
+    site = f"{fc['office']}/{fc['x']},{fc['y']}"
+    s = Store(store_path)
+    sp = {v.t: v.value for v in s.values(NWS_FORECAST, site, "wind_speed", int(t[0]), int(t[-1]) + 1, present=True)}
+    dr = {v.t: v.value for v in s.values(NWS_FORECAST, site, "wind_direction", int(t[0]), int(t[-1]) + 1, present=True)}
+    s.close()
+    out = np.full((len(t), 2), np.nan)
+    for i, tt in enumerate(np.asarray(t).tolist()):
+        if tt in sp and tt in dr:
+            a = np.radians(dr[tt])  # the direction it blows from
+            out[i] = (-sp[tt] * np.sin(a), -sp[tt] * np.cos(a))
+    return out
+
+
+def wind_series(fit: extend.Fit, held: np.ndarray | None, ahead: np.ndarray, t_held: np.ndarray, t_ahead: np.ndarray) -> np.ndarray:
+    """The extension's wind regressor (extend.remembered) at t_held then t_ahead:
+    NOAA's own wind over the hours held, then the forecast wind ahead (NaN where
+    none), and past the forecast's last value the record's mean pseudo-stress,
+    approached with the fit's memory."""
+    raw = np.concatenate([held if held is not None else np.full((len(t_held), 2), np.nan), ahead])
+    known = np.isfinite(raw).all(axis=1)
+    stress = extend.pseudo_stress(raw[:, 0], raw[:, 1])
+    if known.any():
+        stress[np.arange(len(raw)) > np.flatnonzero(known).max()] = fit.wind_mean
+    else:
+        stress[:] = fit.wind_mean
+    return extend.remembered(np.concatenate([t_held, t_ahead]), stress, fit.memory_h)
+
+
+def refit(cfg: dict, work: Path, store_path: str, now: int, coarse: mesh.Coarse | None = None) -> extend.Fit | None:
+    """The extension's fit, made again when a day old: the archive against the
+    outflow, and the wind (bay.toml [extension.wind]) where the archive holds
+    it. Each refit with the wind also scores the wind term on the last weeks,
+    held out (extend.held_out), kept beside the fit as extension_check.json."""
     path = work / "extension_fit.npz"
     if path.exists() and path.stat().st_mtime > now - 20 * HOUR:
         return extend.Fit.load(path)
@@ -260,10 +378,20 @@ def refit(cfg: dict, work: Path, store_path: str, now: int) -> extend.Fit | None
     ts = np.array([int(datetime.strptime(f.stem, "%Y%m%dT%H%MZ").replace(tzinfo=timezone.utc).timestamp()) for f in files])
     days, _ = daily_outflow(store_path, cfg["extension"]["outflow"], int(ts.min()), int(ts.max()))
     t0 = time.time()
-    f = extend.fit(ts, on_hours(days, ts), flow_stack(files))
+    w = cfg["extension"].get("wind")
+    stack, wind = flow_stack(files, wind_node(cfg, coarse) if coarse is not None else None)
+    q = on_hours(days, ts)
+    stress = extend.pseudo_stress(wind[:, 0], wind[:, 1]) if wind is not None else None
+    f = extend.fit(ts, q, stack, wind=stress, memory_h=w["memory_h"] if w and stress is not None else None)
     f.save(path)
-    print(f"extension: fitted {len(ts)} archived hours in {time.time() - t0:.0f} s; median share of variance explained: "
-          + ", ".join(f"{k} {np.median(v):.3f}" for k, v in f.skill.items()), flush=True)
+    print(f"extension: fitted {len(ts)} archived hours in {time.time() - t0:.0f} s{' with the wind' if f.has_wind else ''}; "
+          "median share of variance explained: " + ", ".join(f"{k} {np.median(v):.3f}" for k, v in f.skill.items()), flush=True)
+    if f.has_wind:
+        days_out = w.get("test_days", 28)
+        check = {"memory_h": w["memory_h"], "test_days": days_out, "scores": extend.held_out(ts, q, stack, stress, w["memory_h"], days_out),
+                 "other_memories": {str(m): extend.held_out(ts, q, stack, stress, m, days_out) for m in w.get("try_memory_h", [])}}
+        (work / "extension_check.json").write_text(json.dumps(check), encoding="utf-8")
+        print(f"extension: the wind term on the last {days_out} days, held out: {check['scores']}", flush=True)
     return f
 
 
@@ -549,14 +677,15 @@ def seam_quality(data: dict[int, dict], coarse: mesh.Coarse, delta_dir: Path, jo
     return out
 
 
-def fetch_radar(cfg: dict, hours: dict, now: int, cache: Path | None = None):
+def fetch_radar(cfg: dict, hours: dict, now: int, cache: Path | None = None, cc: dict | None = None):
     """The radar's surface currents for every past hour the mesh has, at most
-    [currents_check] hours. ERDDAP takes about two minutes to answer even for a
-    few new hours (#129), so the cycle starts this as soon as the hours are
-    gathered and the corrections run while it waits."""
+    [currents_check] hours (or those of `cc`, an entry of [[currents_checks]]).
+    ERDDAP takes about two minutes to answer even for a few new hours (#129),
+    so the cycle starts this as soon as the hours are gathered and the
+    corrections run while it waits."""
     from fdmr_adapters import hfradar
 
-    cc = cfg["currents_check"]
+    cc = cc if cc is not None else cfg["currents_check"]
     past = sorted(tt for tt in hours if tt <= now)
     want = min(int((now - past[0]) // HOUR) + 2, cc.get("hours", 24 * 16))
     if cache:
@@ -565,16 +694,19 @@ def fetch_radar(cfg: dict, hours: dict, now: int, cache: Path | None = None):
 
 
 def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], now: int, radar=None,
-                   cache: Path | None = None) -> dict | None:
+                   cache: Path | None = None, cc: dict | None = None) -> dict | None:
     """The mesh's currents against high-frequency radar's measured surface
-    currents (bay.toml [currents_check]), every past hour both have, at each
-    radar cell with data at least half the hours and a mesh node within
-    `near_m`. The radar sees the top metre or so; the mesh's currents are
-    averaged over the depth, so the radar's run faster in a typical profile.
-    Gives the mean speeds, the RMS of the vector difference, and the complex
-    correlation (Kundu 1976, ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's
-    currents turn from the radar's, degrees anticlockwise)."""
-    cc = cfg.get("currents_check")
+    currents (bay.toml [currents_check], or the entry `cc` of
+    [[currents_checks]]), every past hour both have, at each radar cell with
+    data at least half the hours and a mesh node within `near_m`. The radar
+    sees the top metre or so; the mesh's currents are averaged over the depth,
+    so the radar's run faster in a typical profile. Gives the mean speeds, the
+    RMS of the vector difference, and the complex correlation (Kundu 1976,
+    ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
+    turn from the radar's, degrees anticlockwise); with `regions` (each a
+    `name` and a `box`: south, north, west, east), the same for the cells in
+    each (issue #106)."""
+    cc = cc if cc is not None else cfg.get("currents_check")
     if not cc:
         return None
     past = sorted(tt for tt in hours if tt <= now)
@@ -585,7 +717,7 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
     share = ok.mean(axis=0)
     cells = [(iy, ix) for iy, ix in zip(*np.where(share >= 0.5))]
     near_m = cc.get("near_m", 400.0)
-    pairs_r, pairs_m, used = [], [], set()
+    pairs_r, pairs_m, used, where, pairs_s = [], [], set(), [], []
     node_of = {}
     for iy, ix in cells:
         d = np.hypot((coarse.lon - r.lon[ix]) * np.cos(np.radians(r.lat[iy])), coarse.lat - r.lat[iy]) * fdmr_geo.M_PER_DEG
@@ -606,13 +738,138 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
             if ok[i, iy, ix]:
                 pairs_r.append(complex(r.u[i, iy, ix], r.v[i, iy, ix]))
                 pairs_m.append(complex(float(h["u"][k]), float(h["v"][k])))
+                # The surface view (#111), where the hour has it: what the radar sees.
+                pairs_s.append(complex(float(h["u_views"][0][k]), float(h["v_views"][0][k])) if "u_views" in h else np.nan)
                 used.add(tt)
+                where.append((r.lat[iy], r.lon[ix]))
     if not pairs_r:
         return {"cells": len(node_of), "hours": 0, "note": "no hour in common"}
     from fdmr_plugins.fvcom.correct import vector_skill
 
-    return {"cells": len(node_of), "hours": len(used), **vector_skill(np.array(pairs_r), np.array(pairs_m)),
-            "source": f"{cc['server']} {cc['dataset']}"}
+    wr, wm, at = np.array(pairs_r), np.array(pairs_m), np.array(where)
+    ws = np.array(pairs_s, dtype=complex)
+    has_s = np.isfinite(ws)
+    out = {"cells": len(node_of), "hours": len(used), **vector_skill(wr, wm), "source": f"{cc['server']} {cc['dataset']}"}
+    if has_s.sum() >= 24:  # the surface view against the same radar, beside the depth mean's (#111)
+        out["surface_view"] = vector_skill(wr[has_s], ws[has_s])
+    if cc.get("name"):
+        out = {"name": cc["name"], **out}
+    regions = []
+    for g in cc.get("regions", []):
+        s_, n_, w_, e_ = g["box"]
+        sel = (at[:, 0] >= s_) & (at[:, 0] <= n_) & (at[:, 1] >= w_) & (at[:, 1] <= e_)
+        cells = sum(1 for (iy, ix) in node_of if s_ <= r.lat[iy] <= n_ and w_ <= r.lon[ix] <= e_)
+        r_ = {"name": g["name"], "cells": cells, **(vector_skill(wr[sel], wm[sel]) if sel.sum() >= 24 else {"pairs": int(sel.sum())})}
+        if (sel & has_s).sum() >= 24:
+            r_["surface_view"] = vector_skill(wr[sel & has_s], ws[sel & has_s])
+        regions.append(r_)
+    if regions:
+        out["regions"] = regions
+    return out
+
+
+def compare_levels(model: np.ndarray, measured: np.ndarray) -> dict:
+    """Two hourly water-level series at the same hours, each about its own
+    mean (their datums differ: NOAA's mesh level is its model's own, a tide
+    station's is its MLLW): the hours, each one's standard deviation (the size
+    of the tide), their correlation, the RMS of the difference, and the
+    difference of their means (datum and bias together, for the record)."""
+    a, b = np.asarray(model, dtype=float), np.asarray(measured, dtype=float)
+    ok = np.isfinite(a) & np.isfinite(b)
+    a, b = a[ok], b[ok]
+    if len(a) < 24:
+        return {"hours": int(len(a))}
+    da, db = a - a.mean(), b - b.mean()
+    return {"hours": int(len(a)), "model_sd": round(float(da.std()), 3), "measured_sd": round(float(db.std()), 3),
+            "correlation": round(float(np.corrcoef(da, db)[0, 1]), 3), "rms_difference": round(float(np.sqrt(np.mean((da - db) ** 2))), 3),
+            "mean_difference": round(float(a.mean() - b.mean()), 3)}
+
+
+def level_checks(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], now: int, store_path: str) -> list[dict]:
+    """The mesh's water level against each tide station in bay.toml
+    [[level_checks]] (issue #106: the tide at the open coast), at the node
+    nearest it, every past hour both have (compare_levels). A station more
+    than `near_m` from every node is reported as such."""
+    from fdmr_store import Store
+
+    past = sorted(tt for tt in hours if tt <= now)
+    out = []
+    if not past:
+        return out
+    store = Store(store_path)
+    for c in cfg.get("level_checks", []):
+        d = np.hypot((coarse.lon - c["lon"]) * np.cos(np.radians(c["lat"])), coarse.lat - c["lat"]) * fdmr_geo.M_PER_DEG
+        k = int(np.argmin(d))
+        r = {"name": c["name"], "site": c["site"], "node_m": round(float(d[k]))}
+        if d[k] > c.get("near_m", 1500.0):
+            out.append({**r, "note": "no mesh node near the station"})
+            continue
+        meas = {v.t: v.value for v in store.values(c["source"], c["site"], c.get("parameter", "water_level"), past[0], past[-1] + 1, present=True)}
+        ts = [tt for tt in past if tt in meas]
+        model = []
+        for tt in ts:
+            h = hours[tt]
+            if isinstance(h, dict):
+                model.append(float(h["level"][k]))
+            else:
+                with np.load(h) as z:
+                    model.append(float(z["level"][k]))
+        r.update(compare_levels(np.array(model), np.array([meas[tt] for tt in ts])))
+        out.append(r)
+        if "correlation" in r:
+            print(f"level check, {c['name']}: {r['hours']} hours, correlation {r['correlation']}, tide {r['model_sd']} m against "
+                  f"{r['measured_sd']} m measured, RMS difference {r['rms_difference']} m", flush=True)
+    store.close()
+    return out
+
+
+BOTTOM_SENSORS = ("specific_conductance_bottom", "specific_conductance_lower")  # a station's sensor near the bed
+
+
+def bed_checks(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], now: int, store_path: str) -> list[dict]:
+    """Salinity near the bed: the mesh's bed layer (`salinity_layers`, its last)
+    against each [quality] station's sensor near the bed (issue #111), day by
+    day over the past days both have, beside the depth mean against the same
+    sensor. Conductance is turned to salinity by PSS-78. Per station: days,
+    the measured and modelled means and their difference, bed layer and depth
+    mean alike."""
+    import fdmr_py
+    from fdmr_store import Store
+
+    from .delta import pst_midnight
+
+    past = sorted(tt for tt in hours if tt <= now)
+    sts = [st for st in cfg.get("quality", {}).get("stations", []) if any(p in BOTTOM_SENSORS for p in st.get("conductance", []))]
+    if not past or not sts:
+        return []
+    days = list(range(pst_midnight(int(past[0])) + DAY, pst_midnight(now) - DAY + 1, DAY))
+    data = {tt: (hours[tt] if isinstance(hours[tt], dict) else dict(np.load(hours[tt]))) for tt in past}
+    conv = lambda ec: np.asarray(fdmr_py.practical_salinity([float(x) for x in ec]))  # noqa: E731
+    store = Store(store_path)
+    out = []
+    for st in sts:
+        d = np.hypot((coarse.lon - st["lon"]) * np.cos(np.radians(st["lat"])), coarse.lat - st["lat"]) * fdmr_geo.M_PER_DEG
+        k = int(np.argmin(d))
+        if d[k] > cfg["quality"].get("near_m", 2000.0):
+            continue
+        meas = station_daily(store, st, [p for p in st["conductance"] if p in BOTTOM_SENSORS], conv, days)
+        bed, mean = np.full(len(days), np.nan), np.full(len(days), np.nan)
+        for i, d0 in enumerate(days):
+            hs = [data[tt] for tt in past if d0 <= tt < d0 + DAY and "salinity_layers" in data[tt]]
+            if len(hs) >= 18:
+                bed[i] = np.mean([h["salinity_layers"][-1][k] for h in hs])
+                mean[i] = np.mean([h["salinity"][k] for h in hs])
+        ok = np.isfinite(meas) & np.isfinite(bed)
+        r = {"name": st["name"], "site": st["site"], "days": int(ok.sum())}
+        if ok.sum():
+            r.update({"measured_bed": round(float(meas[ok].mean()), 2), "model_bed": round(float(bed[ok].mean()), 2),
+                      "bed_difference": round(float((bed[ok] - meas[ok]).mean()), 2),
+                      "model_mean": round(float(mean[ok].mean()), 2), "mean_difference": round(float((mean[ok] - meas[ok]).mean()), 2)})
+            print(f"bed check, {st['name']}: {r['days']} days, near the bed measured {r['measured_bed']} psu, bed layer "
+                  f"{r['model_bed']} ({r['bed_difference']:+.2f}), depth mean {r['model_mean']} ({r['mean_difference']:+.2f})", flush=True)
+        out.append(r)
+    store.close()
+    return out
 
 
 def correct_quality(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], store_path: str) -> tuple[dict[int, dict], dict]:
@@ -681,13 +938,23 @@ def extension_hours(cfg: dict, fit: extend.Fit, hours: dict[int, Path], latest: 
             q = q_week + (np.interp(t, dt_, dq) - float(dq[in_week].mean()))
             how = (f"the last week's measured mean {q_week:.0f} m3/s, moved with DSM2's forecast "
                    f"({q.min():.0f} to {q.max():.0f})")
-    pred = fit.predict(np.concatenate([[last], t]), np.concatenate([[q[0]], q]))
+    # The wind term's regressor (extend): NOAA's own wind over the hours held,
+    # then the Weather Service's forecast at the same place, then the record's mean.
+    wind_at: dict[int, np.ndarray] = {}
+    if fit.has_wind:
+        held_t = np.array(sorted(hours))
+        _, nw = flow_stack([hours[tt] for tt in held_t], wind_node(cfg, coarse))
+        rem = wind_series(fit, nw, forecast_wind(store_path, cfg["extension"]["wind"], t), held_t, t)
+        wind_at = {int(tt): rem[i] for i, tt in enumerate(np.concatenate([held_t, t]))}
+    wl = (lambda ts: np.array([wind_at[int(x)] for x in ts])) if wind_at else (lambda ts: None)  # noqa: E731
+    t_all = np.concatenate([[last], t])
+    pred = fit.predict(t_all, np.concatenate([[q[0]], q]), wl(t_all))
     # The slow, non-tidal offset of the last 3 days, carried on (extend.anomaly).
     recent = [tt for tt in sorted(hours) if tt > last - ANOMALY_H * HOUR]
-    rec = flow_stack([hours[tt] for tt in recent])
+    rec, _ = flow_stack([hours[tt] for tt in recent])
     tr = np.array(recent)
     days_q = on_hours(days, tr)
-    off = extend.anomaly(fit, tr, days_q, rec)
+    off = extend.anomaly(fit, tr, days_q, rec, wl(tr))
     pred = {k: v + off[k][None, :] for k, v in pred.items()}
     base = dict(np.load(hours[last]))
     joined = extend.join(base, {k: v[0] for k, v in pred.items()}, {k: v[1:] for k, v in pred.items()}, (t - last) / HOUR)
@@ -697,8 +964,64 @@ def extension_hours(cfg: dict, fit: extend.Fit, hours: dict[int, Path], latest: 
     return {int(tt): {**{k: joined[k][i] for k in joined}, **held} for i, tt in enumerate(t)}
 
 
+def coast_join(region_dir: Path) -> dict | None:
+    """The coastal reach's join, if the region has one (coast.toml [join],
+    with the coastal reach's id as `to`)."""
+    p = Path(region_dir) / "coast.toml"
+    if not p.exists():
+        return None
+    c = tomllib.loads(p.read_text(encoding="utf-8"))
+    return {**c["join"], "to": c["reach"]} if "join" in c else None
+
+
+def cut_for_coast(coarse: mesh.Coarse, edges: dict, hours: dict[int, Path | dict], join: dict) -> tuple[mesh.Coarse, dict, dict, dict]:
+    """The mesh, its edges and its hours cut `join["inside_m"]` inside its open
+    boundary (fdmr_plugins.meshjoin.cut_inside): what is left, its edges
+    renumbered, and the edges the cut makes keyed by the coastal reach's id,
+    to which they pass what crosses them; with a summary."""
+    from fdmr_plugins import meshjoin
+
+    keep = meshjoin.cut_inside(coarse.x, coarse.y, coarse.tri, edges["open"], join["inside_m"])
+    line = meshjoin.join_edges(coarse.tri, keep)
+    cut, used = mesh.subset(coarse, keep)
+    remap = np.full(len(coarse.x), -1)
+    remap[used] = np.arange(len(used))
+    bound = {tuple(e) for e in meshjoin.boundary_edges(cut.tri).tolist()}
+    out: dict = {}
+    for k, es in edges.items():  # each set's edges still on the cut mesh's boundary
+        r = remap[np.asarray(es, dtype=int).reshape(-1, 2)]
+        out[k] = [e for e in r.tolist() if tuple(sorted(e)) in bound]
+    out[join["to"]] = remap[line].tolist()
+    n = len(coarse.x)
+    data = {}
+    for t, p in hours.items():
+        h = p if isinstance(p, dict) else dict(np.load(p))
+        data[t] = {k: (v[..., used] if isinstance(v, np.ndarray) and v.ndim >= 1 and v.shape[-1] == n else v) for k, v in h.items()}
+    summary = {"inside_m": join["inside_m"], "nodes_kept": int(len(used)), "nodes_before": n, "triangles_kept": int(keep.sum()),
+               "triangles_before": int(len(coarse.tri)), "join_edges": int(len(line))}
+    print(f"cut for the coast: {join['inside_m']:g} m inside the open boundary; {len(used)} of {n} nodes kept, "
+          f"{len(line)} edges on the join", flush=True)
+    return cut, out, data, summary
+
+
+def shore_types(region_dir: Path, coarse: mesh.Coarse, edges: dict) -> dict | None:
+    """The mesh's land edges' bank types (#114), from the region's shoreline
+    classes (banks.toml [esi], shoreline_esi.json) and the model-wide bank
+    types (substances/banks.toml), or None where the region has none."""
+    cfg_f, lines_f = Path(region_dir) / "banks.toml", Path(region_dir) / "shoreline_esi.json"
+    banks_f = Path(region_dir).resolve().parent.parent / "substances" / "banks.toml"
+    if not (cfg_f.exists() and lines_f.exists() and banks_f.exists()):
+        return None
+    esi = tomllib.loads(cfg_f.read_text(encoding="utf-8")).get("esi")
+    if not esi:
+        return None
+    to_bank = {c: b["id"] for b in tomllib.loads(banks_f.read_text(encoding="utf-8"))["bank"] for c in b.get("esi", [])}
+    lines = json.loads(lines_f.read_text(encoding="utf-8"))["lines"]
+    return mesh.shore_types(coarse, edges, lines, to_bank, float(esi.get("near_m", 300.0)))
+
+
 def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours: dict[int, Path | dict], now: int, latest: int, out_root: Path,
-            keep: int = 3, extras: dict | None = None) -> Path:
+            keep: int = 3, extras: dict | None = None, store_path: str | None = None) -> Path:
     import fdmr_py
 
     from .region import load_region
@@ -710,9 +1033,12 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
     (pub / "geometry").mkdir(parents=True)
     data = {t: (p if isinstance(p, dict) else dict(np.load(p))) for t, p in sorted(hours.items())}
     k = mesh.diffusivity(coarse, data)  # each node's own mixing (#10), from the hours published
-    (pub / "geometry" / f"{reach}.json").write_text(json.dumps(mesh.geometry(coarse, reach, edges, k), separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    shores = shore_types(region_dir, coarse, edges)
+    extras = {**(extras or {}), **({"shores": len(shores["edges"])} if shores and shores["edges"] else {})}
+    (pub / "geometry" / f"{reach}.json").write_text(json.dumps(mesh.geometry(coarse, reach, edges, k, shores), separators=(",", ":"), allow_nan=False), encoding="utf-8")
     start, end = min(data), max(data) + HOUR
     days, layered_days = fields.write_days(data, reach, pub / reach, start, end, depth=np.asarray(coarse.depth, dtype=np.float32))
+    view_days = fields.write_views(data, reach, pub / reach, start, end) if cfg.get("views") else []
     reaches = load_region(region_dir).reaches
     rc = next((r for r in reaches if r["id"] == reach), {})
     solid, floor = writer.certainty_for(reaches, reach)  # region.toml only (#77)
@@ -736,6 +1062,36 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
         # scheme, its layers' names, and the days with a layers file.
         entry["layered"] = {"file": "layers", "scheme": lc["scheme"], "bounds": [round(float(b), 6) for b in lc["bounds"]],
                             "names": list(lc["names"]), "fields": list(fields.LAYERED), "days": layered_days}
+    # What the Bay draws in and what leaves for good (fdmr_runner.exchange, #110),
+    # worked out each night into the work dir, carried by each publish after it.
+    ex = out_root.parent / "exchange.json"
+    if ex.exists():
+        shutil.copyfile(ex, pub / reach / "exchange.json")
+        entry["exchange"] = "exchange.json"
+    # What floats needs besides the currents (#114): the wind the source model
+    # was driven by, and the waves' Stokes drift on the open coast.
+    wind_days = fields.write_wind(data, reach, pub / reach, start, end)
+    if wind_days:
+        entry["wind"] = {"file": "wind", "fields": ["wind_u", "wind_v"], "days": wind_days}
+    wc = cfg.get("waves")
+    if wc and store_path:
+        from . import waves
+
+        try:
+            w = waves.series(store_path, wc, start, end)
+            if w:
+                w["nodes"] = waves.sea_nodes(region_dir, coarse.lon, coarse.lat, coarse.x, coarse.y, coarse.tri)
+                (pub / reach / "waves.json").write_text(json.dumps(w, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+                entry["waves"] = "waves.json"
+        except Exception as e:  # the currents are published whatever happens to the waves
+            print(f"waves FAILED {e}", flush=True)
+    vc = cfg.get("views")
+    if vc and view_days:
+        # The currents in views over the depth (format 1.3, issue #111): the
+        # views' names, surface first, and the days with a views file. The
+        # depth mean is the reach's own day file.
+        entry["views"] = {"file": "views", "names": list(fields.VIEWS), "fields": ["u", "v"], "days": view_days,
+                          "surface_m": float(vc["surface_m"]), "bed": "the source model's bottom layer"}
     (pub / "reach.json").write_text(json.dumps(entry, separators=(",", ":")), encoding="utf-8")
     writer.swap_link(out_root, pub.name)
     writer.prune_folders(out_root, keep, pub.name)
@@ -776,15 +1132,20 @@ def main(argv: list[str] | None = None) -> int:
         archive(cfg, work, layout, coarse, latest, x["fit_days"], x["fit_every_h"])
         print(f"archive in {time.time() - t:.0f} s", flush=True)
     t = time.time()
-    hours = gather(cfg, work, layout, coarse, now, latest, args.days or cfg.get("days_back", 14), layer_scheme(cfg, work))
+    hours = gather(cfg, work, layout, coarse, now, latest, args.days or cfg.get("days_back", 14), layer_scheme(cfg, work),
+                   view_scheme(cfg, work))
     print(f"gathered in {time.time() - t:.0f} s", flush=True)
     # The radar's fetch waits on ERDDAP (#129): run it beside the corrections.
     radar_job = None
-    if hours and cfg.get("currents_check") and any(tt <= now for tt in hours):
+    offshore_jobs: dict = {}
+    if hours and (cfg.get("currents_check") or cfg.get("currents_checks")) and any(tt <= now for tt in hours):
         from concurrent.futures import ThreadPoolExecutor
 
-        pool = ThreadPoolExecutor(max_workers=1)
-        radar_job = pool.submit(fetch_radar, cfg, dict(hours), now, work / "hfradar.npz")
+        pool = ThreadPoolExecutor(max_workers=1 + len(cfg.get("currents_checks", [])))
+        if cfg.get("currents_check"):
+            radar_job = pool.submit(fetch_radar, cfg, dict(hours), now, work / "hfradar.npz")
+        for k, cc in enumerate(cfg.get("currents_checks", [])):  # the offshore products (#106), likewise
+            offshore_jobs[k] = pool.submit(fetch_radar, cfg, dict(hours), now, work / f"hfradar_{cc['dataset']}.npz", cc)
         pool.shutdown(wait=False)
     extras: dict = {}
     problems: list[dict] = []  # what failed in this run, published with it (#55)
@@ -805,7 +1166,9 @@ def main(argv: list[str] | None = None) -> int:
                 problems.append({"step": "outflow checks", "error": str(e)[:300]})
     if args.store and "extension" in cfg and hours:
         try:
-            fit = refit(cfg, work, args.store, now)
+            fit = refit(cfg, work, args.store, now, coarse)
+            if fit is not None and fit.has_wind and (work / "extension_check.json").exists():
+                extras["extension_check"] = json.loads((work / "extension_check.json").read_text(encoding="utf-8"))
             if fit is not None:
                 from .delta import pst_midnight
 
@@ -818,7 +1181,7 @@ def main(argv: list[str] | None = None) -> int:
     assumed: list[dict] = [{"input": "NOAA's own forecast of the mesh", "how": "used as NOAA gives it, to its 48th hour"}]
     if any(isinstance(p, dict) for p in hours.values()):
         extras["extension_from"] = datetime.fromtimestamp(min(t for t, p in hours.items() if isinstance(p, dict)), timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-        assumed.append({"input": "the Bay past NOAA's forecast", "how": f"from {extras['extension_from']}: tides plus outflow drift, fitted to the archive and driven by the Delta's forecast outflow; temperature and salinity held at NOAA's last forecast hour"})
+        assumed.append({"input": "the Bay past NOAA's forecast", "how": f"from {extras['extension_from']}: tides plus outflow drift" + (" and wind drift" if "extension_check" in extras else "") + ", fitted to the archive and driven by the Delta's forecast outflow" + (" and the Weather Service's forecast wind, then the year's mean wind" if "extension_check" in extras else "") + "; temperature and salinity held at NOAA's last forecast hour"})
     if args.delta and has_network(Path(args.delta)) and hours and network_id(Path(args.delta)) in edges:
         try:
             hours, extras["outflow_correction"] = correct_outflow(coarse, edges, hours, Path(args.delta).resolve(), cfg["reach"])
@@ -850,6 +1213,27 @@ def main(argv: list[str] | None = None) -> int:
             problems.append({"step": "quality seam", "error": str(e)[:300]})
     if before and hours and "quality_correction" in extras:
         hours = {tt: {**(p if isinstance(p, dict) else dict(np.load(p))), **before.get(tt, {})} for tt, p in hours.items()}
+    if hours and args.store and cfg.get("layers") and cfg.get("quality"):
+        try:
+            extras["bed_checks"] = bed_checks(cfg, coarse, hours, now, args.store)
+        except Exception as e:  # a check; the layers are published whatever it says
+            print(f"bed checks FAILED {e}", flush=True)
+            problems.append({"step": "bed checks", "error": str(e)[:300]})
+    if hours and args.store and cfg.get("level_checks"):
+        try:
+            extras["level_checks"] = level_checks(cfg, coarse, hours, now, args.store)
+        except Exception as e:  # a check; the levels are published whatever it says
+            print(f"level checks FAILED {e}", flush=True)
+            problems.append({"step": "level checks", "error": str(e)[:300]})
+    for k, cc in enumerate(cfg.get("currents_checks", []) if hours else []):  # offshore radar, by region (#106)
+        try:
+            radar = offshore_jobs[k].result() if k in offshore_jobs else None
+            res = currents_check(cfg, coarse, hours, now, radar=radar, cache=work / f"hfradar_{cc['dataset']}.npz", cc=cc)
+            extras.setdefault("currents_checks", []).append(res)
+            print(f"currents check, {cc['name']}: {res}", flush=True)
+        except Exception as e:  # a check; the currents are published whatever it says
+            print(f"currents check {cc.get('name')} FAILED {e}", flush=True)
+            problems.append({"step": f"currents check, {cc.get('name')}", "error": str(e)[:300]})
     if hours and cfg.get("currents_check"):
         try:
             t = time.time()
@@ -860,11 +1244,22 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # a check; the currents are published whatever it says
             print(f"currents check FAILED {e}", flush=True)
             problems.append({"step": "currents check", "error": str(e)[:300]})
+    if hours and coast_join(region_dir):
+        # Past the line where the coastal reach takes over (#113), the water is
+        # its: the published mesh ends there, every check above having judged
+        # NOAA's whole mesh.
+        try:
+            coarse, edges, hours, extras["coast_cut"] = cut_for_coast(coarse, edges, hours, coast_join(region_dir))
+            assumed.append({"input": "the Bay mesh's ocean edge", "how": f"cut {extras['coast_cut']['inside_m'] / 1000:g} km inside NOAA's open "
+                            f"boundary; the coastal reach carries the water beyond it"})
+        except Exception as e:  # uncut, the Bay keeps NOAA's whole ocean part and its open boundary
+            print(f"cut for the coast FAILED {e}", flush=True)
+            problems.append({"step": "cut for the coast", "error": str(e)[:300]})
     extras["assumptions"] = assumed
     if problems:
         extras["problems"] = problems
     if args.publish:
-        pub = publish(cfg, region_dir, coarse, edges, hours, now, latest, Path(args.publish), extras=extras)
+        pub = publish(cfg, region_dir, coarse, edges, hours, now, latest, Path(args.publish), extras=extras, store_path=args.store)
         size = sum(p.stat().st_size for p in pub.rglob("*") if p.is_file())
         print(f"published {pub} ({size / 1e6:.1f} MB)")
     return 0

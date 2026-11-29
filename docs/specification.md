@@ -132,6 +132,12 @@ When the water is coloured by something other than contaminant, any active plume
 
 With temperature or salinity chosen, an "In the Bay, at" control picks the Bay's whole depth (its mean, the default) or its top, middle or bottom third (issue #122). Outside the Bay the map shows the whole depth.
 
+A spill at sea (issue #114): placing a release offers, beside a click on the water, the region's places at sea (a wreck, the bar's channel, where the lanes meet). What floats there rides the surface current, plus its windage of the wind (1-4%, as NOAA's GNOME) and the waves' Stokes drift on the open coast; it evaporates as its oil does, and strands where it meets a shore NOAA's Environmental Sensitivity Index types, refloating at that shore type's rate; the mass balance shows what is ashore by shore type.
+
+"Where the flood comes from" shows where the water each flood carries in through the Golden Gate was 6, 12 or 24 hours before (issue #110): parcel runs on the Bay's published fields, traced back in time each night (`fdmr_runner.exchange`), with how much of it was out past the model's open sea. The same runs give each ebb's return fraction (the share of its water back inside after one, two and three floods), each bay's water age, and the ocean's share of each bay from its salinity beside the parcels' share, on the check page.
+
+A "Currents in the Bay, at" control moves the flow particles on the Bay's surface currents (the top 2 m), its depth mean (the default) or its currents near the bed (issue #111). A release in the Bay floats, dissolves or sinks: a floating one rides the surface currents, a sinking one the near-bed currents, a dissolved one the depth mean; by default it does what its substance does. These views exist for NOAA's own forecast hours; past them every parcel moves on the depth mean. On a phone the Bay's currents are its depth mean only, and the control says so.
+
 **Show the flow as** (one at a time)
 
 | Choice | What it shows |
@@ -150,6 +156,17 @@ With temperature or salinity chosen, an "In the Bay, at" control picks the Bay's
 - The seabed (issue #107): the bottom from the Delta to past the shelf break, from the surveys a region lists (tools/seabed.py), as depth colours, relief shading and labelled depth contours, each a toggle; the depth and its survey under the pointer; and where the Bay model's own bed differs from the survey. Water only, as the basemap maps it.
 - Chart overlays (issue #108): from NOAA's electronic navigational charts (tools/enc.py), the shipping lanes and precautionary area, anchorages and the main channel; wrecks and obstructions, each with what its chart says of it; and the marine sanctuary's boundary. Each feature names its chart's edition. Not for navigation.
 - Map style: dark, or light (issue #107), the visitor's choice, kept between visits. Aerial imagery is not built.
+
+Two pages per region, beside its map and linked from the map's header (issue #131; decided by the owner 29 Nov 2026). Each loads only its own region's files.
+- **How the forecasts did** (`/sturgeon/<region>/validation/`). Each night's scores of every day's forecast of every later day, at every check point (`validation/forecasts.json`), are drawn as a matrix of the day made against the day forecast. Each square is coloured by skill against persistence, or against the source model where the reach publishes one, or by bias or RMS error. The page also shows skill by how far ahead, station by station, and which model version made each day's forecasts. A station picked is drawn hour by hour over the 30 days (issue #146, `validation/series.json`): what it measured, beside each day's forecast, persistence and the source model's own forecast. Below these are the experiments, each station run as it was and without the intervention against the measurements, and the region's other checks, its dye clouds among them.
+- **The model editor** (`/sturgeon/<region>/editor/`). The model alone, with no basemap and no water moving. Its layout is geographic, the lines, junctions and meshes where they are; a toggle switches it to a schematic graph, pushed apart where it crowds (the Delta's interior). Picking a block opens its descriptor:
+  - For each process, the law it uses, which can be changed to another the maths register allows for that kind of water.
+  - Every value, shown with its source; editing one marks it as a departure.
+  - Where each port's inputs come from.
+  What anyone can do with the edits, all in their own browser:
+  - save them as a what-if file (docs/format.md, "Model edits");
+  - propose them as a change: a patch to the region's data, ready for a pull request, every changed value noted with its old value and sources.
+  Only the owner, with a key kept in their browser, can send a what-if to the runner, which runs it as its own file set beside the live forecast (#130). The public puts no load on the runner.
 
 The legend follows the choice of colour. Everything in the forecast fades as certainty fades, whatever it is coloured by.
 
@@ -455,9 +472,10 @@ Each reach of a region is one of these kinds. The kind is chosen by the water's 
 | River routing | One-way rivers with flow gauges | Our model, driven by gauges and river forecasts | Shasta Dam to Sacramento |
 | 1D tidal network | Tidal rivers and branching channels | A one-dimensional hydrodynamic model we run | The Delta, with DSM2; our own solver beside it as a shadow (#120) |
 | 2D field | Wide estuaries, bays and lagoons | A fetched forecast, or a two-dimensional model we run | San Francisco Bay, with NOAA's forecast |
+| Coastal field | The open coast past a bay, out over the shelf break: water a coastal ocean model covers | A fetched coastal ocean forecast on a curvilinear grid (ROMS), each water cell split into two triangles; the current of the upper water; joined to the bay's mesh inside the bay model's own open boundary (`fdmr_plugins.roms`, `fdmr_plugins.meshjoin`, #113) | The coast from Pescadero to Bodega Bay, with NOAA's West Coast forecast (WCOFS) |
 | Well-mixed pool | Lakes, reservoirs, forebays, flooded islands | A water balance of inflows and outflows | Keswick Reservoir; DSM2's reservoirs |
 | Flooded area | Flooded islands, marshes and forebays, where water circulates and is stirred by the wind | A two-dimensional block in our own solver, joined to the network at its breaches, with a measured bed, wind and mapped weed (`fdmr_plugins.flooded`, #121) | Built and tested for Franks Tract; not in the live model until our solver is the published one (#126, 2.0) |
-| Ocean boundary | Where water leaves the region | Nothing. Parcels past it are counted out | Past the Golden Gate |
+| Ocean boundary | Where water leaves the region | Nothing. Parcels past it are counted out | The coastal reach's box, from Pescadero to Bodega Bay and out past the shelf break |
 | 3D field (future plug-in) | Deep or stratified water, where fresh water rides over salt and the two flow in different directions | A fetched three-dimensional forecast, or a 3D mixing model we run | Not at launch. NOAA's Bay forecast is already three-dimensional; we average it over depth for now |
 
 Every kind writes the same published format (section 8.3), so the tracer engine and the display never know which kind produced a reach. Every kind can also carry temperature and salinity. A flooded island is a pool joined to a channel by a breach, so what-ifs need no new kind. Within a kind the flow source can be swapped. The launch region's 1D tidal network is DSM2, but nothing outside its adapter assumes that.
@@ -474,7 +492,7 @@ Model kinds and math components are plug-ins behind fixed interfaces, so new one
 
 **Ready for 3D from the start.** So that a 3D plug-in does not mean a rewrite, version 1 builds in the depth axis even though nothing uses it yet:
 
-- The published format allows a depth dimension, in layers. 1D and 2D reaches have one layer; the Bay's temperature and salinity are also published in three layers, the thirds of the depth, as a 3D field file beside its 2D ones (`<day>.layers.fdf`, format 1.2, issue #122).
+- The published format allows a depth dimension, in layers. 1D and 2D reaches have one layer; the Bay's temperature and salinity are also published in three layers, the thirds of the depth, as a 3D field file beside its 2D ones (`<day>.layers.fdf`, format 1.2, issue #122), and its currents in two views, the surface and the near bed (`<day>.views.fdf`, format 1.3, issue #111). A parcel moves in its own view; mixing between views waits for #112.
 - A parcel has a depth coordinate. In 1D and 2D reaches it stays undefined and is ignored.
 - The math library separates horizontal movement from vertical mixing, so a vertical-mixing component can be added on its own.
 - The display can show a depth-averaged view, which is all version 1 needs, and later the surface, the bed or a chosen depth, or a slice through the water. The Bay's temperature and salinity can be shown in its top, middle or bottom third, by the viewer's "In the Bay, at" control (issue #122).
@@ -544,7 +562,7 @@ The UI only displays, and the compute only computes. They talk through one defin
 - **The interface.** The UI sends requests: load this stretch of time, add this release, show this layer, give the history at this point. The compute engine replies with snapshots of particle positions and values at each time step, and with answers. The UI only smooths between snapshots so the motion looks continuous; that is drawing, not modelling.
 - **Where the compute engine runs.** In version 1 it runs in a background thread of the visitor's browser: instant and private. The same engine can instead run on its own machine and serve a UI over the network. A visitor's releases would then travel to that machine, and section 3.8 would change to say so.
 - **One compute codebase.** The compute engine is written once and runs in both places, so moving it is a deployment change, not a rewrite. The compute engine and the math library are written in Rust, compiled to WebAssembly for the browser and natively for a server. The model runner is written in Python and calls the same Rust math through bindings, so the math exists once.
-- **Words on screen.** All text the UI shows is kept in separate files, not in code. Version 1 is in English only; another language is a new set of files.
+- **Words on screen.** All text the UI shows is kept in separate files, not in code: the app's own in `text/en.json`, and what belongs to one region (such as what each layer of its legend shows there) with the region's data, in `regions/<id>/text/en.json` (#155). A region with no word for something shows none, never another region's. Version 1 is in English only; another language is a new set of files.
 - **Testing apart.** The compute engine is tested without any UI. The UI is tested against a recorded stream of compute results.
 
 ### 4.3 Code structure and standards
@@ -610,7 +628,7 @@ The modelled waterways are drawn as our own layer, because the plume must follow
 | --- | --- | --- |
 | Shasta to Sacramento | USGS national hydrography river centreline, measured in river miles | Source to confirm |
 | Delta | DSM2 channel centrelines, nodes, reservoirs, gates and stations, from DWR's public georeferenced grid shapefiles (DSM2 Grid 2026-04-16) | In hand |
-| Bay | The NOAA Bay model's mesh (54,120 nodes), cut at Chipps Island and 20 km past the Golden Gate and coarsened to 5,317 nodes, 99% of its water area (`fdmr_plugins.fvcom.mesh`); OpenStreetMap shoreline for drawing | Mesh done 25 Nov 2026 |
+| Bay | The NOAA Bay model's mesh (54,120 nodes), cut east of Chipps Island and kept out to NOAA's own open boundary near the Farallones, coarsened to 8,429 nodes (`fdmr_plugins.fvcom.mesh`). Narrow water the coarsening would lose (the Oakland Estuary and Tidal Canal, the tidal Petaluma, the marsh and South Bay sloughs) keeps NOAA's own nodes; every island in NOAA's mesh stays a hole, and three islands NOAA's mesh floods are cut out by their OpenStreetMap outlines. NOAA's water the coarse mesh misses: 2 km², in shoreline slivers. OpenStreetMap shoreline for drawing | Mesh done 25 Nov 2026; out to NOAA's ocean edge, with its islands and narrow water, 29 Nov 2026 (#106, #117, #47) |
 
 Each Delta channel on the map carries its DSM2 channel number, so a click maps directly to a model location.
 
@@ -727,16 +745,27 @@ HYDRO stays the published model. Switching it off needs DWR's inputs read throug
 
 ### 7.3 Bay: Chipps Island to the Golden Gate
 
-NOAA's forecast gives currents on a triangular mesh at hourly steps. The server reduces these to depth-averaged currents on a lighter mesh for the compute engine.
+NOAA's forecast gives currents on a triangular mesh at hourly steps. The server reduces these to depth-averaged currents on a lighter mesh for the compute engine. The mesh runs out past the Golden Gate toward NOAA's own open boundary, an arc from Point Reyes to the coast near Pacifica about 45 km out, just inside the Farallones. It is published to a line 7.5 km inside that arc: past the line the water is the coastal reach's (section 7.3a), and what crosses it carries on there. Offshore the mesh's level is checked against the tide gauge at Point Reyes and its sea temperature against the buoys 46026 and 46237, every cycle, on NOAA's whole mesh.
 
-Beyond the end of NOAA's forecast, the server extends the currents with a fit made from the archive of past NOAA fields. At each mesh point the fit has two parts: the tides, and a net seaward drift that grows with Delta outflow. The extension uses DSM2's forecast outflow at Chipps Island, so the Bay and the Delta agree on how much river water is leaving. In Suisun Bay that drift matters as much as the tide, which is why a tides-only extension is not enough. The extension is our own calculation and does not include wind.
+Beyond the end of NOAA's forecast, the server extends the currents with a fit made from the archive of past NOAA fields. At each mesh point the fit has three parts: the tides, a net seaward drift that grows with Delta outflow, and a drift that follows the wind. The extension uses DSM2's forecast outflow at Chipps Island, so the Bay and the Delta agree on how much river water is leaving. In Suisun Bay that drift matters as much as the tide, which is why a tides-only extension is not enough. Offshore most of the current that is not tide is the wind's: the wind term regresses each node's current on the wind's stress at one place off the Gate (buoy 46026's), remembered over the past hours as a slab of water with friction would remember it. Past NOAA's own wind it is driven by the Weather Service's forecast for that place, about a week, then by the year's mean. Every refit scores the wind term on the last four weeks, held out of the fit. The extension is our own calculation.
 
 A tidal fit needs at least a month of past fields to separate the main tides, and a year to do it well. NOAA's public archive on AWS has kept every cycle continuously since at least August 2024, so Phase 3 draws the fit's year from it directly. Nothing is saved ahead of time.
+
+### 7.3a Coast: Pescadero to Bodega Bay, past the shelf break
+
+The coastal reach (#113) is NOAA's West Coast Operational Forecast System (WCOFS), a ROMS model that assimilates satellite sea temperature, satellite sea level and HF-radar currents. It runs once a day: a 24-hour nowcast and a 72-hour forecast, its 3D fields every 3 hours on cells 3.9 km across with 40 levels. The server cuts the region's box from each file on NOAA's own servers (OPeNDAP), about 1 MB a file where the whole file is 354 MB.
+
+- **Mesh.** The nodes are the grid's water points; each water cell is split into two triangles, and the triangles meet the Bay mesh's nodes along the join line (section 7.4).
+- **The water carried.** Over the slope the water is thousands of metres deep, and a mean over all of it is the deep ocean's slow current, not that of the water a plume from the shore travels in. The reach carries the current, temperature and salinity of the top 100 m, or of the whole depth where it is shallower, as on the shelf and all along the join: there it is the depth mean, as the Bay's.
+- **Time steps.** The 3-hourly fields are filled to every hour: the current and the level by a cubic spline through the output times, which follows the tide, temperature and salinity by straight lines. Checked on 29 Nov 2026 against the model's own hourly level: 2.2 cm mean miss against a tide of 0.59 m (straight lines: 8.4 cm).
+- **Past 72 hours.** As the Bay's extension, without the outflow term: at each node the tides the record can tell apart and a drift that follows the wind, fitted to a year of the model's own past fields. Its certainty falls to its floor by day 7, sooner than the Bay's.
+- **Checks, every cycle.** The sea's surface temperature at the buoys 46026, 46012 and 46013; the currents against HF radar (the 2 km product), by region; the level over the satellites' box against their daily sea level anomaly. WCOFS assimilates radar and satellite sea level, so the last two show how closely it holds to them rather than an independent test.
 
 ### 7.4 Joining the reaches
 
 - **River to Delta** at the Sacramento River inflow point of DSM2. The river model's outflow and pollutant load become the Delta's inflow.
 - **Delta to Bay** where the rivers narrow just east of Chipps Island, detailed below.
+- **Bay to coast**, mesh to mesh, on a line 7.5 km inside NOAA's Bay model's own open boundary, detailed at the end of this section.
 - All three share one clock and one published time step.
 
 **Why Chipps Island and not Martinez.** Both DSM2 and NOAA cover Suisun Bay, so one has to govern it.
@@ -766,6 +795,15 @@ A tidal fit needs at least a month of past fields to separate the main tides, an
 **Moved east, 25 November 2026.** The line now crosses each river where it has narrowed to one channel: the Sacramento past Collinsville, the San Joaquin at Antioch, and the south channel by Pittsburg. At Chipps Island the open water east of the line (around Browns Island, Winter Island and New York Slough) was DSM2's, so it was drawn and tracked as channel lines through open water, with empty water between them. Now every stretch of open water is the mesh's and DSM2 keeps only channels; the Suisun Marsh sloughs stay DSM2's as before. The reasons for Chipps Island still hold for the line's flow, because the mesh's flow across the line is made DSM2's at every hour, tide and net alike (`fdmr_runner.bay.correct_outflow`): the same water crosses from both sides, so nothing piles up or thins out at the line. The line being nearer NOAA's eastern boundary therefore does not set the flow there. Flow particles cross the line too: one leaving a reach carries on in the other.
 
 **Into the export canals, 26 November 2026 (issue #5).** What the pumps take no longer vanishes. Each canal is a reach of its own, joined to the Delta at the export that feeds it: the California Aqueduct from Clifton Court Forebay through Banks to O'Neill Forebay (107.5 km), the Delta-Mendota Canal from Jones to O'Neill (107.5 km), the Contra Costa Canal from Rock Slough past Pumping Plant No. 1 to the Neroly Blending Facility (11.2 km), and the North Bay Aqueduct from Barker Slough to Napa (44.4 km). Each ends where the Delta's pumping alone stops describing its water: where it is stored (San Luis), or where other water joins it (Los Vaqueros water at Neroly). Its flow is DSM2's own export there, the same along it; its speed that flow over the cross-section DWR's and Reclamation's documents give (regions/sf-bay-delta/canals.toml, each figure with its source; the Delta-Mendota Canal's water depth, not published, is derived from its grade and design flow and marked so). The aqueduct's checks hold each pool within a foot of its design depth, so this is the real speed, not an estimate of one. The canals' water quality is the intake's, carried down at the water's travel time. Parcels and flow particles cross one for one at the pumps, as at every join, and the mass balance shows what is in the canals and what has gone on down them.
+
+**Bay to coast, mesh to mesh (#113).** The Bay mesh and the coastal mesh are both 2D fields, so this join is of a new kind, and keeps the same four promises (`fdmr_plugins.meshjoin`, `fdmr_runner.coast`):
+
+1. *One owner for all water.* The line lies 7.5 km inside NOAA's Bay model's open boundary, where a model is weakest (no current is imposed at that boundary, #105). The Bay mesh is cut there; the coastal mesh is triangulated over its own grid points and the Bay's nodes on the line together, so the two meet node for node and nothing is tracked by both.
+2. *The same flow across the line.* The coastal mesh's flow across each part of the line is made the Bay's, hour by hour, by a potential flow added from the line to its open sea (as `correct_outflow` does for the Delta): the Bay's own flow there is held by its other joins and its tide. The line is matched in parts of equal cross-section, so the shallow water by the shore joins deeper water.
+3. *The same water either side.* The coastal reach's temperature and salinity meet the Bay's along the line, the difference fading out over 5 km.
+4. *Things cross one for one.* What crosses an edge on the line enters the other mesh at the same point (the meshes share one plane), parcels and flow particles alike.
+
+The two models both cover the water between the line and NOAA's boundary. Their disagreement along the line is published every cycle (`overlap`: level, temperature and salinity; the join correction's summary for the flow), as the Delta–Bay overlap is.
 
 **Fallback.** If Phase 0 finds NOAA's mesh too coarse in Suisun Bay, or not reaching Chipps Island, the handoff moves to Martinez, and Suisun Bay is tracked in DSM2's channels with the sideways-spreading limit above noted on screen.
 
@@ -829,9 +867,18 @@ The pollutant is carried as thousands of parcels, each holding a share of the re
 - **Junctions.** At a channel junction a parcel takes an outgoing channel with probability proportional to that channel's share of the outflow.
 - **Losses.** A parcel drawn into an export pump or diversion leaves the system and is counted.
 - **Concentration.** Mass in the parcels within a stretch of channel, divided by the water volume of that stretch.
-- **Mass balance.** Released mass equals mass in the water plus mass exported plus mass past the Golden Gate plus mass decayed, checked every step.
+- **Mass balance.** Released mass equals mass in the water plus mass exported plus mass out to the ocean (past the coastal reach's box) plus mass decayed, checked every step.
 
-In version 1 the engine runs in a background thread of the visitor's browser, apart from the UI (section 4.2), so the map stays responsive. Parcel count is set by device capability: about 20,000 on a phone to start, more on a desktop. The parcel count and the number of flow particles are tuned in Phase 4 by measured frame rate.
+In version 1 the engine runs in a background thread of the visitor's browser, apart from the UI (section 4.2), so the map stays responsive.
+
+The engine fetches each reach's day files a day at a time, not the whole cycle (#133):
+- **On opening:** the days around the time shown come first, so the map draws once they are in.
+- **As the time moves:** the days just ahead are fetched. Playing waits at a day that has not come in yet.
+- **After a jump in time:** the engines keep only a few days.
+- **Every day of a reach:** fetched only where what is shown needs them all. These are net flow (the tide filtered out over every day, for the Delta and the Bay) and the water level less its mean.
+- **A release:** brings in the days from its start, since it is replayed from there.
+
+Parcel count is set by device capability: about 20,000 on a phone to start, more on a desktop. The parcel count and the number of flow particles are tuned in Phase 4 by measured frame rate.
 
 ### 8.2 Forecast horizon
 
@@ -839,7 +886,8 @@ In version 1 the engine runs in a background thread of the visitor's browser, ap
 | --- | --- | --- |
 | River | About 5 days, from published flow forecasts | Assume the last forecast flow persists |
 | Delta | Tides for all 14 days. Inflows as far as the river forecasts, about 5 days; exports and gates as far as their published schedules. DSM2 can run ten weeks, but its inputs cannot | Inflows, exports and gates held at their last known values |
-| Bay | To the end of NOAA's forecast | Our extension: tides plus outflow drift, no wind (section 7.3) |
+| Bay | To the end of NOAA's forecast | Our extension: tides plus outflow drift and wind drift (section 7.3) |
+| Coast | To the end of NOAA's West Coast forecast, 72 hours | Our extension: tides plus wind drift (section 7.3a); certainty at its floor by day 7 |
 
 Forecast length: 14 days, with uncertainty shown growing along the timeline. Water from Keswick takes several days to reach the Delta, so upstream releases need most of that window.
 

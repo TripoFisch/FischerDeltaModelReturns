@@ -19,6 +19,9 @@ measured once the time has come.
   beside it the same for persistence, the benchmark that nothing changes (the
   last reading at the cycle's time, held), and the skill against it
   (1 - RMS / persistence's RMS: above 0 beats it, 1 is perfect).
+- Drawn: each scored station's hourly series over the same window, measured
+  beside each issue day's forecast, persistence and the source model
+  (station_series, #146), small enough to publish nightly.
 
 The ledger is one SQLite file per region, apart from the measurement store.
 Nothing here changes a prediction: it only keeps and scores them.
@@ -298,27 +301,45 @@ def _matches(db: sqlite3.Connection, store: Store, t_from: int, now: int):
                            (pid, t_from, now)).fetchall()
         if not preds:
             continue
-        vs = [(v.t, v.value) for v in store.values(source, site, parameter, t_from - 30 * 86_400, now + MATCH_S, present=True)]
-        if not vs:
+        parameter, mt, mv = _readings(store, source, site, parameter, relation, t_from, now)
+        if not mt.size:
             continue
-        if relation:  # a turbidity gauge scored as SSC, through its relation
-            from fdmr_plugins.dsm2.sediment import ssc_from_turbidity
-
-            r = json.loads(relation)
-            vs = [(t, ssc_from_turbidity(v, r["a"], r["b"])) for t, v in vs]
-            parameter = f"ssc (from {parameter})"
-        point ={"reach": reach, "source": source, "site": site, "parameter": parameter, "name": name}
-        mt = np.array([t for t, _ in vs])
-        mv = np.array([v for _, v in vs])
+        point = {"reach": reach, "source": source, "site": site, "parameter": parameter, "name": name}
         for cycle, kind, t, value, src in preds:
-            j = int(np.searchsorted(mt, t))
-            cand = [k for k in (j - 1, j) if 0 <= k < len(mt)]
-            k = min(cand, key=lambda k: abs(mt[k] - t))
-            if abs(mt[k] - t) > MATCH_S:
+            k = _nearest(mt, t)
+            if k is None:
                 continue
-            c = int(np.searchsorted(mt, cycle, side="right")) - 1  # persistence: the last reading at the cycle's time
-            persist = float(mv[c]) if c >= 0 and cycle - mt[c] <= 6 * 3600 else None
-            yield point, kind, cycle, t, float(mv[k]), value, persist, src
+            yield point, kind, cycle, t, float(mv[k]), value, _persistence(mt, mv, cycle), src
+
+
+def _readings(store: Store, source: str, site: str, parameter: str, relation: str | None, t_from: int, now: int):
+    """A check point's readings from 30 days before t_from (for persistence) to
+    now: (parameter, times, values). A turbidity gauge scored as SSC is turned
+    into SSC through its relation, and its parameter renamed."""
+    vs = [(v.t, v.value) for v in store.values(source, site, parameter, t_from - 30 * 86_400, now + MATCH_S, present=True)]
+    if vs and relation:
+        from fdmr_plugins.dsm2.sediment import ssc_from_turbidity
+
+        r = json.loads(relation)
+        vs = [(t, ssc_from_turbidity(v, r["a"], r["b"])) for t, v in vs]
+        parameter = f"ssc (from {parameter})"
+    return parameter, np.array([t for t, _ in vs], dtype=np.int64), np.array([v for _, v in vs], dtype=float)
+
+
+def _nearest(mt: np.ndarray, t: int) -> int | None:
+    """The reading nearest time t, if one is within MATCH_S of it."""
+    j = int(np.searchsorted(mt, t))
+    cand = [k for k in (j - 1, j) if 0 <= k < len(mt)]
+    if not cand:
+        return None
+    k = min(cand, key=lambda k: abs(int(mt[k]) - t))
+    return k if abs(int(mt[k]) - t) <= MATCH_S else None
+
+
+def _persistence(mt: np.ndarray, mv: np.ndarray, cycle: int) -> float | None:
+    """Persistence: the last reading at the cycle's time (within 6 hours), held."""
+    c = int(np.searchsorted(mt, cycle, side="right")) - 1
+    return float(mv[c]) if c >= 0 and cycle - int(mt[c]) <= 6 * 3600 else None
 
 
 def score(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAYS) -> dict:
@@ -424,7 +445,129 @@ def forecast_days(db: sqlite3.Connection, store: Store, now: int, days: int = WI
                      int(po.size), r4(measures.rmse(po, pb)), r4(measures.skill_vs(o, m, b)),
                      int(so.size), r4(measures.bias(so, sm)), r4(measures.rmse(so, sm)), r4(measures.skill_vs(o, m, sv))])
     return {"generated": now, "window_days": days, "days": "UTC", "error": "modelled less observed",
-            "points": points, "columns": list(FORECAST_COLUMNS), "rows": rows}
+            "points": points, "columns": list(FORECAST_COLUMNS), "rows": rows,
+            "versions": versions_by_day(db, now - days * 86_400, now)}
+
+
+def versions_by_day(db: sqlite3.Connection, t_from: int, now: int) -> dict:
+    """Which model made each issue day's forecasts: per UTC day and kind of
+    cycle, each distinct `model_version` (code, region, calibration) of the
+    cycles kept that day, from their own index.json (#131)."""
+    out: dict[str, dict[str, list]] = {}
+    for cycle, kind, made in db.execute("SELECT cycle, kind, made FROM cycles WHERE cycle>=? AND cycle<=? ORDER BY cycle",
+                                        (t_from, now)):
+        mv = (_made(made) or {}).get("model_version")
+        if not mv:
+            continue
+        seen = out.setdefault(time.strftime("%Y-%m-%d", time.gmtime(cycle)), {}).setdefault(kind, [])
+        if mv not in seen:
+            seen.append(mv)
+    return out
+
+
+def _made(text: str | None) -> dict | None:
+    """A cycle's record of how it was made, as record() keeps it (zlib, as
+    hex), or as plain JSON; None where there is none or it cannot be read."""
+    if not text:
+        return None
+    for read in (lambda: zlib.decompress(bytes.fromhex(text)), lambda: text):
+        try:
+            got = json.loads(read())
+            return got if isinstance(got, dict) else None
+        except (ValueError, zlib.error):
+            continue
+    return None
+
+
+# --- Station series ------------------------------------------------------------------------
+
+SERIES_STEPS = 200  # a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice)
+LEADS_H = [lead // HOUR for lead in LEADS_S]
+
+
+def _quantum(values: np.ndarray) -> float:
+    """The step a station's values are kept to: the largest 1, 2 or 5 times a
+    power of ten at most 1/SERIES_STEPS of their spread (of a tenth of their
+    size where they do not vary)."""
+    v = values[np.isfinite(values)]
+    spread = float(v.max() - v.min()) if v.size else 0.0
+    if spread <= 0:
+        spread = float(np.abs(v).max()) * 0.1 if v.size else 0.0
+    if spread <= 0:
+        return 1.0
+    most = spread / SERIES_STEPS
+    e = int(np.floor(np.log10(most)))
+    return max(float(f"{m}e{e}") for m in (1, 2, 5) if float(f"{m}e{e}") <= most * (1 + 1e-9))
+
+
+def _changes(xs: list[int | None]) -> list[int | None]:
+    """A list of whole numbers as changes: each value less the last value
+    given before it (the first less 0); null stays null. A reader adds them up."""
+    out: list[int | None] = []
+    last = 0
+    for x in xs:
+        out.append(None if x is None else x - last)
+        last = last if x is None else x
+    return out
+
+
+def station_series(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAYS) -> dict:
+    """Each scored station's hourly series over the last `days` (#146), for the
+    validation page's drill-down: what was measured, hour by hour (the reading
+    nearest each hour, within MATCH_S), and each issue day's forecast of the
+    hours since (the first kept cycle of each UTC day, per kind), with
+    persistence (the last reading at that cycle's time, held) and the source
+    model's own value where the reach publishes one. Only check points with a
+    prediction scored in the window. Every value is quantised, a whole number
+    of the point's `q` (_quantum); the source model is given as its difference
+    from our forecast; and each list is given as changes (_changes): small
+    numbers, for a small file."""
+    t_from = now - days * 86_400
+    start = t_from - t_from % HOUR
+    hours = (now - start) // HOUR + 1
+    grid = start + HOUR * np.arange(hours, dtype=np.int64)
+    lead_at = {lead: i for i, lead in enumerate(LEADS_S)}
+    points = []
+    for pid, reach, source, site, parameter, name, relation in db.execute(
+            "SELECT id, reach, source, site, parameter, name, relation FROM points ORDER BY reach, name").fetchall():
+        preds = db.execute("SELECT kind, cycle, t, value, source FROM predictions WHERE point=? AND t>=? AND t<=? ORDER BY kind, cycle, t",
+                           (pid, t_from, now)).fetchall()
+        if not preds:
+            continue
+        parameter, mt, mv = _readings(store, source, site, parameter, relation, t_from, now)
+        if not mt.size or not any(_nearest(mt, t) is not None for _, _, t, _, _ in preds):
+            continue  # nothing of it scored in the window
+        near = [_nearest(mt, int(t)) for t in grid]
+        measured = np.array([np.nan if k is None else mv[k] for k in near])
+        # The first kept cycle of each UTC day, per kind: that day's forecast.
+        first: dict[tuple[str, int], int] = {}
+        for kind, cycle, *_ in preds:
+            first.setdefault((kind, cycle // 86_400), cycle)
+        runs: dict[tuple[str, int], dict] = {}
+        for kind, cycle, t, value, src in preds:
+            i = lead_at.get(t - cycle)
+            if first[(kind, cycle // 86_400)] != cycle or i is None:
+                continue
+            r = runs.setdefault((kind, cycle), {"values": {}, "source": {}})
+            r["values"][i] = value
+            if src is not None:
+                r["source"][i] = src
+        every = np.concatenate([measured, [v for r in runs.values() for v in (*r["values"].values(), *r["source"].values())]])
+        q = _quantum(every)
+        quant = lambda v: None if v is None or not np.isfinite(v) else int(round(v / q))  # noqa: E731
+        forecasts = []
+        for (kind, cycle), r in sorted(runs.items()):
+            n = max(r["values"]) + 1
+            f = {"kind": kind, "issue_day": time.strftime("%Y-%m-%d", time.gmtime(cycle)), "cycle": int(cycle),
+                 "persistence": quant(_persistence(mt, mv, cycle)), "values": _changes([quant(r["values"].get(i)) for i in range(n)])}
+            if r["source"]:
+                ours, theirs = [quant(r["values"].get(i)) for i in range(n)], [quant(r["source"].get(i)) for i in range(n)]
+                f["source_less_forecast"] = _changes([None if a is None or b is None else b - a for a, b in zip(ours, theirs)])
+            forecasts.append(f)
+        points.append({"reach": reach, "source": source, "site": site, "parameter": parameter, "name": name, "q": q,
+                       "measured": _changes([quant(v) for v in measured]), "forecasts": forecasts})
+    return {"format": "fdmr-station-series", "version": [0, 1], "generated": now, "window_days": days, "days": "UTC",
+            "start": int(start), "step": HOUR, "hours": int(hours), "leads_h": LEADS_H, "points": points}
 
 
 def run(region_dir: Path, cdir: Path, index: dict, store: Store, ledger_path: Path, now: int) -> dict:

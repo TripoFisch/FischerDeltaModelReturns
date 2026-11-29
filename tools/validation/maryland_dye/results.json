@@ -1,0 +1,1497 @@
+{
+ "engine": "fdmr_math::parcel::reach_arrivals (fdmr_py), 4000 parcels, dt 300 s, seed 31",
+ "betas": [
+  0.0,
+  0.1,
+  0.2,
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.7,
+  0.8,
+  0.9,
+  1.0
+ ],
+ "streams": {
+  "Monocacy River, subreach D": {
+   "cases": [
+    6,
+    8,
+    9
+   ],
+   "sites": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "dates": {
+    "6": "November 14, 1967, 286 cfs",
+    "8": "June 7, 1968, 720 cfs",
+    "9": "September 25, 1968, 108 cfs"
+   },
+   "mean_rel_shape_rmse_by_beta": {
+    "6": [
+     0.1976,
+     0.2032,
+     0.2242,
+     0.2432,
+     0.2666,
+     0.2788,
+     0.289,
+     0.3021,
+     0.3076,
+     0.3161,
+     0.3158
+    ],
+    "8": [
+     0.1749,
+     0.2134,
+     0.2696,
+     0.3279,
+     0.3595,
+     0.3913,
+     0.4203,
+     0.4265,
+     0.4527,
+     0.4438,
+     0.4502
+    ],
+    "9": [
+     0.2551,
+     0.1667,
+     0.0987,
+     0.165,
+     0.2303,
+     0.2594,
+     0.2803,
+     0.2793,
+     0.2712,
+     0.2693,
+     0.2851
+    ]
+   },
+   "folds": [
+    {
+     "held_out": 6,
+     "fitted_on": [
+      8,
+      9
+     ],
+     "beta": 0.2,
+     "held_out_rel_shape_rmse": {
+      "no storage": 0.1976,
+      "fitted beta": 0.2242
+     },
+     "sites": {
+      "no storage": [
+       {
+        "site": 2,
+        "miles": 11.7,
+        "rel_shape_rmse": 0.2088,
+        "centroid_h": [
+         31.6,
+         32.63
+        ],
+        "spread_h": [
+         3.89,
+         5.47
+        ],
+        "skew": [
+         1.49,
+         0.76
+        ],
+        "peak_h": [
+         29.0,
+         27.0
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 17.15,
+        "rel_shape_rmse": 0.1981,
+        "centroid_h": [
+         43.32,
+         44.83
+        ],
+        "spread_h": [
+         4.42,
+         6.11
+        ],
+        "skew": [
+         1.01,
+         0.51
+        ],
+        "peak_h": [
+         41.0,
+         40.0
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 21.0,
+        "rel_shape_rmse": 0.186,
+        "centroid_h": [
+         51.51,
+         53.62
+        ],
+        "spread_h": [
+         5.48,
+         6.77
+        ],
+        "skew": [
+         1.24,
+         0.47
+        ],
+        "peak_h": [
+         48.0,
+         52.0
+        ]
+       }
+      ],
+      "fitted beta": [
+       {
+        "site": 2,
+        "miles": 11.7,
+        "rel_shape_rmse": 0.2429,
+        "centroid_h": [
+         31.6,
+         33.33
+        ],
+        "spread_h": [
+         3.89,
+         6.1
+        ],
+        "skew": [
+         1.49,
+         0.73
+        ],
+        "peak_h": [
+         29.0,
+         25.0
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 17.15,
+        "rel_shape_rmse": 0.2251,
+        "centroid_h": [
+         43.32,
+         45.08
+        ],
+        "spread_h": [
+         4.42,
+         6.73
+        ],
+        "skew": [
+         1.01,
+         0.57
+        ],
+        "peak_h": [
+         41.0,
+         41.0
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 21.0,
+        "rel_shape_rmse": 0.2047,
+        "centroid_h": [
+         51.51,
+         53.9
+        ],
+        "spread_h": [
+         5.48,
+         8.01
+        ],
+        "skew": [
+         1.24,
+         0.6
+        ],
+        "peak_h": [
+         48.0,
+         50.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "held_out": 8,
+     "fitted_on": [
+      6,
+      9
+     ],
+     "beta": 0.2,
+     "held_out_rel_shape_rmse": {
+      "no storage": 0.1749,
+      "fitted beta": 0.2696
+     },
+     "sites": {
+      "no storage": [
+       {
+        "site": 2,
+        "miles": 11.7,
+        "rel_shape_rmse": 0.2154,
+        "centroid_h": [
+         16.43,
+         16.75
+        ],
+        "spread_h": [
+         1.43,
+         2.28
+        ],
+        "skew": [
+         0.96,
+         0.58
+        ],
+        "peak_h": [
+         15.5,
+         15.5
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 17.25,
+        "rel_shape_rmse": 0.1413,
+        "centroid_h": [
+         23.42,
+         23.91
+        ],
+        "spread_h": [
+         2.43,
+         2.81
+        ],
+        "skew": [
+         1.37,
+         0.52
+        ],
+        "peak_h": [
+         22.0,
+         23.5
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 21.0,
+        "rel_shape_rmse": 0.168,
+        "centroid_h": [
+         29.01,
+         29.75
+        ],
+        "spread_h": [
+         2.74,
+         3.11
+        ],
+        "skew": [
+         1.71,
+         0.5
+        ],
+        "peak_h": [
+         27.5,
+         29.5
+        ]
+       }
+      ],
+      "fitted beta": [
+       {
+        "site": 2,
+        "miles": 11.7,
+        "rel_shape_rmse": 0.3068,
+        "centroid_h": [
+         16.43,
+         16.22
+        ],
+        "spread_h": [
+         1.43,
+         2.48
+        ],
+        "skew": [
+         0.96,
+         0.89
+        ],
+        "peak_h": [
+         15.5,
+         13.5
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 17.25,
+        "rel_shape_rmse": 0.2538,
+        "centroid_h": [
+         23.42,
+         23.23
+        ],
+        "spread_h": [
+         2.43,
+         3.95
+        ],
+        "skew": [
+         1.37,
+         0.97
+        ],
+        "peak_h": [
+         22.0,
+         21.5
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 21.0,
+        "rel_shape_rmse": 0.2481,
+        "centroid_h": [
+         29.01,
+         29.48
+        ],
+        "spread_h": [
+         2.74,
+         4.65
+        ],
+        "skew": [
+         1.71,
+         0.92
+        ],
+        "peak_h": [
+         27.5,
+         25.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "held_out": 9,
+     "fitted_on": [
+      6,
+      8
+     ],
+     "beta": 0.0,
+     "held_out_rel_shape_rmse": {
+      "no storage": 0.2551,
+      "fitted beta": 0.2551
+     },
+     "sites": {
+      "no storage": [
+       {
+        "site": 2,
+        "miles": 11.7,
+        "rel_shape_rmse": 0.1541,
+        "centroid_h": [
+         69.52,
+         69.92
+        ],
+        "spread_h": [
+         10.94,
+         8.34
+        ],
+        "skew": [
+         1.24,
+         1.17
+        ],
+        "peak_h": [
+         64.0,
+         64.0
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 17.15,
+        "rel_shape_rmse": 0.2347,
+        "centroid_h": [
+         93.18,
+         93.93
+        ],
+        "spread_h": [
+         13.77,
+         9.1
+        ],
+        "skew": [
+         1.08,
+         1.0
+        ],
+        "peak_h": [
+         86.0,
+         94.0
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 21.0,
+        "rel_shape_rmse": 0.3764,
+        "centroid_h": [
+         110.69,
+         111.65
+        ],
+        "spread_h": [
+         16.68,
+         9.44
+        ],
+        "skew": [
+         0.85,
+         0.85
+        ],
+        "peak_h": [
+         99.0,
+         111.0
+        ]
+       }
+      ],
+      "fitted beta": [
+       {
+        "site": 2,
+        "miles": 11.7,
+        "rel_shape_rmse": 0.1541,
+        "centroid_h": [
+         69.52,
+         69.92
+        ],
+        "spread_h": [
+         10.94,
+         8.34
+        ],
+        "skew": [
+         1.24,
+         1.17
+        ],
+        "peak_h": [
+         64.0,
+         64.0
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 17.15,
+        "rel_shape_rmse": 0.2347,
+        "centroid_h": [
+         93.18,
+         93.93
+        ],
+        "spread_h": [
+         13.77,
+         9.1
+        ],
+        "skew": [
+         1.08,
+         1.0
+        ],
+        "peak_h": [
+         86.0,
+         94.0
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 21.0,
+        "rel_shape_rmse": 0.3764,
+        "centroid_h": [
+         110.69,
+         111.65
+        ],
+        "spread_h": [
+         16.68,
+         9.44
+        ],
+        "skew": [
+         0.85,
+         0.85
+        ],
+        "peak_h": [
+         99.0,
+         111.0
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "Conococheague Creek": {
+   "cases": [
+    10,
+    11,
+    12
+   ],
+   "sites": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "dates": {
+    "10": "May 6, 1969, 241 cfs",
+    "11": "September 30, 1969, 91 cfs",
+    "12": "April 30, 1970, 1040 cfs"
+   },
+   "mean_rel_shape_rmse_by_beta": {
+    "10": [
+     0.1929,
+     0.2,
+     0.194,
+     0.1979,
+     0.225,
+     0.243,
+     0.2435,
+     0.2732,
+     0.2838,
+     0.2963,
+     0.3076
+    ],
+    "11": [
+     0.1618,
+     0.1284,
+     0.184,
+     0.2819,
+     0.3612,
+     0.412,
+     0.4484,
+     0.4874,
+     0.482,
+     0.4992,
+     0.5196
+    ],
+    "12": [
+     0.2282,
+     0.2101,
+     0.2275,
+     0.2578,
+     0.2961,
+     0.3375,
+     0.3758,
+     0.3964,
+     0.442,
+     0.4564,
+     0.4866
+    ]
+   },
+   "folds": [
+    {
+     "held_out": 10,
+     "fitted_on": [
+      11,
+      12
+     ],
+     "beta": 0.1,
+     "held_out_rel_shape_rmse": {
+      "no storage": 0.1929,
+      "fitted beta": 0.2
+     },
+     "sites": {
+      "no storage": [
+       {
+        "site": 2,
+        "miles": 5.4,
+        "rel_shape_rmse": 0.1924,
+        "centroid_h": [
+         6.92,
+         7.2
+        ],
+        "spread_h": [
+         0.83,
+         1.15
+        ],
+        "skew": [
+         2.11,
+         0.93
+        ],
+        "peak_h": [
+         6.6,
+         6.0
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 8.35,
+        "rel_shape_rmse": 0.1929,
+        "centroid_h": [
+         11.23,
+         11.85
+        ],
+        "spread_h": [
+         1.24,
+         1.54
+        ],
+        "skew": [
+         1.8,
+         0.69
+        ],
+        "peak_h": [
+         10.2,
+         10.2
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 12.35,
+        "rel_shape_rmse": 0.1933,
+        "centroid_h": [
+         16.69,
+         17.52
+        ],
+        "spread_h": [
+         1.73,
+         1.97
+        ],
+        "skew": [
+         1.83,
+         0.67
+        ],
+        "peak_h": [
+         15.2,
+         16.8
+        ]
+       }
+      ],
+      "fitted beta": [
+       {
+        "site": 2,
+        "miles": 5.4,
+        "rel_shape_rmse": 0.2325,
+        "centroid_h": [
+         6.92,
+         7.23
+        ],
+        "spread_h": [
+         0.83,
+         1.23
+        ],
+        "skew": [
+         2.11,
+         1.19
+        ],
+        "peak_h": [
+         6.6,
+         5.8
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 8.35,
+        "rel_shape_rmse": 0.1878,
+        "centroid_h": [
+         11.23,
+         11.87
+        ],
+        "spread_h": [
+         1.24,
+         1.69
+        ],
+        "skew": [
+         1.8,
+         0.96
+        ],
+        "peak_h": [
+         10.2,
+         11.0
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 12.35,
+        "rel_shape_rmse": 0.1798,
+        "centroid_h": [
+         16.69,
+         17.68
+        ],
+        "spread_h": [
+         1.73,
+         2.44
+        ],
+        "skew": [
+         1.83,
+         1.04
+        ],
+        "peak_h": [
+         15.2,
+         15.6
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "held_out": 11,
+     "fitted_on": [
+      10,
+      12
+     ],
+     "beta": 0.1,
+     "held_out_rel_shape_rmse": {
+      "no storage": 0.1618,
+      "fitted beta": 0.1284
+     },
+     "sites": {
+      "no storage": [
+       {
+        "site": 2,
+        "miles": 5.4,
+        "rel_shape_rmse": 0.0937,
+        "centroid_h": [
+         15.01,
+         15.28
+        ],
+        "spread_h": [
+         2.14,
+         2.17
+        ],
+        "skew": [
+         1.09,
+         0.7
+        ],
+        "peak_h": [
+         13.6,
+         14.0
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 8.35,
+        "rel_shape_rmse": 0.2433,
+        "centroid_h": [
+         26.75,
+         27.26
+        ],
+        "spread_h": [
+         4.38,
+         3.18
+        ],
+        "skew": [
+         0.7,
+         0.55
+        ],
+        "peak_h": [
+         24.8,
+         25.3
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 12.35,
+        "rel_shape_rmse": 0.1485,
+        "centroid_h": [
+         39.98,
+         40.74
+        ],
+        "spread_h": [
+         4.3,
+         4.0
+        ],
+        "skew": [
+         0.72,
+         0.37
+        ],
+        "peak_h": [
+         37.7,
+         39.2
+        ]
+       }
+      ],
+      "fitted beta": [
+       {
+        "site": 2,
+        "miles": 5.4,
+        "rel_shape_rmse": 0.1399,
+        "centroid_h": [
+         15.01,
+         15.07
+        ],
+        "spread_h": [
+         2.14,
+         2.53
+        ],
+        "skew": [
+         1.09,
+         0.8
+        ],
+        "peak_h": [
+         13.6,
+         13.6
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 8.35,
+        "rel_shape_rmse": 0.1111,
+        "centroid_h": [
+         26.75,
+         26.99
+        ],
+        "spread_h": [
+         4.38,
+         4.01
+        ],
+        "skew": [
+         0.7,
+         0.65
+        ],
+        "peak_h": [
+         24.8,
+         24.8
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 12.35,
+        "rel_shape_rmse": 0.1342,
+        "centroid_h": [
+         39.98,
+         40.34
+        ],
+        "spread_h": [
+         4.3,
+         4.82
+        ],
+        "skew": [
+         0.72,
+         0.4
+        ],
+        "peak_h": [
+         37.7,
+         38.2
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "held_out": 12,
+     "fitted_on": [
+      10,
+      11
+     ],
+     "beta": 0.1,
+     "held_out_rel_shape_rmse": {
+      "no storage": 0.2282,
+      "fitted beta": 0.2101
+     },
+     "sites": {
+      "no storage": [
+       {
+        "site": 2,
+        "miles": 5.4,
+        "rel_shape_rmse": 0.2515,
+        "centroid_h": [
+         3.38,
+         3.49
+        ],
+        "spread_h": [
+         0.35,
+         0.53
+        ],
+        "skew": [
+         1.23,
+         0.71
+        ],
+        "peak_h": [
+         3.1,
+         2.9
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 8.35,
+        "rel_shape_rmse": 0.2113,
+        "centroid_h": [
+         5.45,
+         5.68
+        ],
+        "spread_h": [
+         0.58,
+         0.68
+        ],
+        "skew": [
+         1.13,
+         0.44
+        ],
+        "peak_h": [
+         5.0,
+         5.5
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 12.35,
+        "rel_shape_rmse": 0.2217,
+        "centroid_h": [
+         8.05,
+         8.44
+        ],
+        "spread_h": [
+         0.67,
+         0.92
+        ],
+        "skew": [
+         1.32,
+         0.44
+        ],
+        "peak_h": [
+         7.6,
+         8.5
+        ]
+       }
+      ],
+      "fitted beta": [
+       {
+        "site": 2,
+        "miles": 5.4,
+        "rel_shape_rmse": 0.2586,
+        "centroid_h": [
+         3.38,
+         3.46
+        ],
+        "spread_h": [
+         0.35,
+         0.5
+        ],
+        "skew": [
+         1.23,
+         0.72
+        ],
+        "peak_h": [
+         3.1,
+         2.8
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 8.35,
+        "rel_shape_rmse": 0.1798,
+        "centroid_h": [
+         5.45,
+         5.56
+        ],
+        "spread_h": [
+         0.58,
+         0.67
+        ],
+        "skew": [
+         1.13,
+         0.66
+        ],
+        "peak_h": [
+         5.0,
+         4.9
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 12.35,
+        "rel_shape_rmse": 0.192,
+        "centroid_h": [
+         8.05,
+         8.24
+        ],
+        "spread_h": [
+         0.67,
+         0.93
+        ],
+        "skew": [
+         1.32,
+         0.77
+        ],
+        "peak_h": [
+         7.6,
+         7.3
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "Antietam Creek": {
+   "cases": [
+    1,
+    2,
+    3
+   ],
+   "sites": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "dates": {
+    "1": "May 27, 1969, 41 cfs",
+    "2": "March 24, 1970, 180 cfs",
+    "3": "August 18, 1970, 85 cfs"
+   },
+   "mean_rel_shape_rmse_by_beta": {
+    "1": [
+     0.3626,
+     0.0886,
+     0.2899,
+     0.3414,
+     0.3438,
+     0.3683,
+     0.3699,
+     0.365,
+     0.3654,
+     0.3346,
+     0.3172
+    ],
+    "2": [
+     0.0975,
+     0.2124,
+     0.3365,
+     0.3567,
+     0.3511,
+     0.3632,
+     0.3717,
+     0.3843,
+     0.3822,
+     0.3863,
+     0.3572
+    ],
+    "3": [
+     0.2296,
+     0.1697,
+     0.3262,
+     0.3738,
+     0.3684,
+     0.3674,
+     0.3743,
+     0.3712,
+     0.3638,
+     0.3386,
+     0.3185
+    ]
+   },
+   "folds": [
+    {
+     "held_out": 1,
+     "fitted_on": [
+      2,
+      3
+     ],
+     "beta": 0.0,
+     "held_out_rel_shape_rmse": {
+      "no storage": 0.3626,
+      "fitted beta": 0.3626
+     },
+     "sites": {
+      "no storage": [
+       {
+        "site": 2,
+        "miles": 5.95,
+        "rel_shape_rmse": 0.2348,
+        "centroid_h": [
+         13.85,
+         13.88
+        ],
+        "spread_h": [
+         1.95,
+         0.97
+        ],
+        "skew": [
+         1.99,
+         1.5
+        ],
+        "peak_h": [
+         13.0,
+         13.5
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 13.35,
+        "rel_shape_rmse": 0.3679,
+        "centroid_h": [
+         45.14,
+         45.2
+        ],
+        "spread_h": [
+         4.11,
+         1.48
+        ],
+        "skew": [
+         1.22,
+         0.46
+        ],
+        "peak_h": [
+         43.0,
+         45.0
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 18.4,
+        "rel_shape_rmse": 0.4851,
+        "centroid_h": [
+         69.3,
+         69.37
+        ],
+        "spread_h": [
+         5.88,
+         1.79
+        ],
+        "skew": [
+         1.07,
+         0.29
+        ],
+        "peak_h": [
+         67.0,
+         69.0
+        ]
+       }
+      ],
+      "fitted beta": [
+       {
+        "site": 2,
+        "miles": 5.95,
+        "rel_shape_rmse": 0.2348,
+        "centroid_h": [
+         13.85,
+         13.88
+        ],
+        "spread_h": [
+         1.95,
+         0.97
+        ],
+        "skew": [
+         1.99,
+         1.5
+        ],
+        "peak_h": [
+         13.0,
+         13.5
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 13.35,
+        "rel_shape_rmse": 0.3679,
+        "centroid_h": [
+         45.14,
+         45.2
+        ],
+        "spread_h": [
+         4.11,
+         1.48
+        ],
+        "skew": [
+         1.22,
+         0.46
+        ],
+        "peak_h": [
+         43.0,
+         45.0
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 18.4,
+        "rel_shape_rmse": 0.4851,
+        "centroid_h": [
+         69.3,
+         69.37
+        ],
+        "spread_h": [
+         5.88,
+         1.79
+        ],
+        "skew": [
+         1.07,
+         0.29
+        ],
+        "peak_h": [
+         67.0,
+         69.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "held_out": 2,
+     "fitted_on": [
+      1,
+      3
+     ],
+     "beta": 0.1,
+     "held_out_rel_shape_rmse": {
+      "no storage": 0.0975,
+      "fitted beta": 0.2124
+     },
+     "sites": {
+      "no storage": [
+       {
+        "site": 2,
+        "miles": 5.95,
+        "rel_shape_rmse": 0.0995,
+        "centroid_h": [
+         5.69,
+         5.71
+        ],
+        "spread_h": [
+         0.5,
+         0.5
+        ],
+        "skew": [
+         2.0,
+         0.44
+        ],
+        "peak_h": [
+         5.5,
+         5.7
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 13.35,
+        "rel_shape_rmse": 0.0938,
+        "centroid_h": [
+         16.23,
+         16.28
+        ],
+        "spread_h": [
+         1.26,
+         0.92
+        ],
+        "skew": [
+         3.07,
+         0.3
+        ],
+        "peak_h": [
+         16.0,
+         16.0
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 18.4,
+        "rel_shape_rmse": 0.0991,
+        "centroid_h": [
+         24.01,
+         24.11
+        ],
+        "spread_h": [
+         1.47,
+         1.16
+        ],
+        "skew": [
+         2.0,
+         0.23
+        ],
+        "peak_h": [
+         23.4,
+         23.8
+        ]
+       }
+      ],
+      "fitted beta": [
+       {
+        "site": 2,
+        "miles": 5.95,
+        "rel_shape_rmse": 0.1926,
+        "centroid_h": [
+         5.69,
+         5.49
+        ],
+        "spread_h": [
+         0.5,
+         0.69
+        ],
+        "skew": [
+         2.0,
+         1.98
+        ],
+        "peak_h": [
+         5.5,
+         5.3
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 13.35,
+        "rel_shape_rmse": 0.2082,
+        "centroid_h": [
+         16.23,
+         16.2
+        ],
+        "spread_h": [
+         1.26,
+         2.37
+        ],
+        "skew": [
+         3.07,
+         1.88
+        ],
+        "peak_h": [
+         16.0,
+         14.8
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 18.4,
+        "rel_shape_rmse": 0.2363,
+        "centroid_h": [
+         24.01,
+         23.93
+        ],
+        "spread_h": [
+         1.47,
+         2.76
+        ],
+        "skew": [
+         2.0,
+         1.34
+        ],
+        "peak_h": [
+         23.4,
+         22.2
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "held_out": 3,
+     "fitted_on": [
+      1,
+      2
+     ],
+     "beta": 0.1,
+     "held_out_rel_shape_rmse": {
+      "no storage": 0.2296,
+      "fitted beta": 0.1697
+     },
+     "sites": {
+      "no storage": [
+       {
+        "site": 2,
+        "miles": 5.95,
+        "rel_shape_rmse": 0.1274,
+        "centroid_h": [
+         10.01,
+         10.03
+        ],
+        "spread_h": [
+         1.33,
+         0.87
+        ],
+        "skew": [
+         2.31,
+         1.9
+        ],
+        "peak_h": [
+         9.6,
+         9.8
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 13.35,
+        "rel_shape_rmse": 0.2566,
+        "centroid_h": [
+         28.53,
+         28.58
+        ],
+        "spread_h": [
+         2.5,
+         1.2
+        ],
+        "skew": [
+         1.56,
+         0.85
+        ],
+        "peak_h": [
+         27.5,
+         28.5
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 18.4,
+        "rel_shape_rmse": 0.3047,
+        "centroid_h": [
+         41.5,
+         41.57
+        ],
+        "spread_h": [
+         2.77,
+         1.39
+        ],
+        "skew": [
+         1.27,
+         0.65
+        ],
+        "peak_h": [
+         40.0,
+         41.0
+        ]
+       }
+      ],
+      "fitted beta": [
+       {
+        "site": 2,
+        "miles": 5.95,
+        "rel_shape_rmse": 0.1242,
+        "centroid_h": [
+         10.01,
+         9.87
+        ],
+        "spread_h": [
+         1.33,
+         1.57
+        ],
+        "skew": [
+         2.31,
+         2.24
+        ],
+        "peak_h": [
+         9.6,
+         9.0
+        ]
+       },
+       {
+        "site": 3,
+        "miles": 13.35,
+        "rel_shape_rmse": 0.1716,
+        "centroid_h": [
+         28.53,
+         28.34
+        ],
+        "spread_h": [
+         2.5,
+         3.28
+        ],
+        "skew": [
+         1.56,
+         1.42
+        ],
+        "peak_h": [
+         27.5,
+         26.0
+        ]
+       },
+       {
+        "site": 4,
+        "miles": 18.4,
+        "rel_shape_rmse": 0.2134,
+        "centroid_h": [
+         41.5,
+         41.43
+        ],
+        "spread_h": [
+         2.77,
+         3.82
+        ],
+        "skew": [
+         1.27,
+         1.05
+        ],
+        "peak_h": [
+         40.0,
+         38.0
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

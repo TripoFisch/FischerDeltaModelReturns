@@ -17,6 +17,75 @@ impl MeshTracer {
             .find(|&t| self.inside(t, x, y))
     }
 
+    /// A place in the mesh at or near (x, y): the point itself in the triangle
+    /// holding it; else, of the triangles near it, the one whose nearest
+    /// point is nearest, within `within` m, and that point moved a hair
+    /// toward the triangle's centre, inside it. For what crosses into this
+    /// mesh from another along a shared edge (#113), where rounding, or a
+    /// coastline the two meshes draw differently, can leave it just outside.
+    #[must_use]
+    pub fn locate_near(&self, x: f64, y: f64, within: f64) -> Option<(usize, f64, f64)> {
+        if let Some(t) = self.locate(x, y) {
+            return Some((t, x, y));
+        }
+        let c = self.grid.cell;
+        let mut best: Option<(usize, f64, f64)> = None;
+        let mut bd = within;
+        for dx in [-c, 0.0, c] {
+            for dy in [-c, 0.0, c] {
+                for &t in self.grid.near(x + dx, y + dy) {
+                    let (qx, qy) = self.closest_in(t, x, y);
+                    let d = (qx - x).hypot(qy - y);
+                    if d <= bd {
+                        bd = d;
+                        best = Some((t, qx, qy));
+                    }
+                }
+            }
+        }
+        let (t, qx, qy) = best?;
+        let [a, b, cc] = self.topo.tri[t];
+        let (xs, ys) = (&self.topo.x, &self.topo.y);
+        let (mx, my) = (
+            (xs[a] + xs[b] + xs[cc]) / 3.0,
+            (ys[a] + ys[b] + ys[cc]) / 3.0,
+        );
+        for f in [1e-6, 1e-3, 0.1, 1.0] {
+            let (px, py) = (qx + (mx - qx) * f, qy + (my - qy) * f);
+            if self.inside(t, px, py) {
+                return Some((t, px, py));
+            }
+        }
+        None
+    }
+
+    /// The point of triangle `t` nearest (x, y).
+    fn closest_in(&self, t: usize, x: f64, y: f64) -> (f64, f64) {
+        if self.inside(t, x, y) {
+            return (x, y);
+        }
+        let tri = self.topo.tri[t];
+        let mut best = (f64::INFINITY, x, y);
+        for e in 0..3 {
+            let (a, b) = edge(&tri, e);
+            let (ax, ay, bx, by) = (
+                self.topo.x[a],
+                self.topo.y[a],
+                self.topo.x[b],
+                self.topo.y[b],
+            );
+            let (ex, ey) = (bx - ax, by - ay);
+            let len2 = (ex * ex + ey * ey).max(1e-12);
+            let s = (((x - ax) * ex + (y - ay) * ey) / len2).clamp(0.0, 1.0);
+            let (px, py) = (ax + s * ex, ay + s * ey);
+            let d = (px - x).hypot(py - y);
+            if d < best.0 {
+                best = (d, px, py);
+            }
+        }
+        (best.1, best.2)
+    }
+
     pub(super) fn bary(&self, t: usize, x: f64, y: f64) -> [f64; 3] {
         let [a, b, c] = self.topo.tri[t];
         let (xs, ys) = (&self.topo.x, &self.topo.y);
@@ -30,7 +99,14 @@ impl MeshTracer {
     }
 
     /// Follow a straight move from (x, y) in triangle `t` by (dx, dy).
-    pub(super) fn walk(
+    pub(super) fn walk(&self, t: usize, x: f64, y: f64, dx: f64, dy: f64, time: f64) -> MeshPlace {
+        self.walk_hit(t, x, y, dx, dy, time, &mut None)
+    }
+
+    /// `walk`, also giving where it first met the land, if it did: the
+    /// triangle, the point just inside it, and the land edge's two nodes.
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn walk_hit(
         &self,
         mut t: usize,
         mut x: f64,
@@ -38,6 +114,7 @@ impl MeshTracer {
         mut dx: f64,
         mut dy: f64,
         time: f64,
+        hit: &mut Option<ShoreHit>,
     ) -> MeshPlace {
         let mut bounces = 0;
         for _ in 0..10_000 {
@@ -112,6 +189,9 @@ impl MeshTracer {
                     let c = self.centroid(t);
                     x = cx + (c.0 - cx) * 1e-6;
                     y = cy + (c.1 - cy) * 1e-6;
+                    if hit.is_none() {
+                        *hit = Some(ShoreHit { t, x, y, a, b });
+                    }
                     if bounces > 8 {
                         return MeshPlace::In(t, x, y);
                     }

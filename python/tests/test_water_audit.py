@@ -51,3 +51,31 @@ def test_the_report_lists_the_big_uncovered_areas(tmp_path):
                         "covered": 0.1, "lon": 0.5, "lat": 0.5}]}
     text = water_audit.report(a, "x")
     assert "Tidal Canal" in text and "https://www.openstreetmap.org/way/1" in text and "| Open water | 2 |" in text
+
+
+def test_sea_and_land_are_told_by_the_coastlines_side():
+    # A square island, its coastline anticlockwise (land on the left), and a
+    # coast running east with the land to its north: corners of both kinds.
+    island = np.array([(0, 0), (100, 0), (100, 100), (0, 100), (0, 0)], dtype=float)
+    coast = np.array([(-500, 300), (500, 300)], dtype=float)
+    segs, nxt, prv = water_audit.coast_segments([island, coast])
+    pts = np.array([(50, 50), (150, 50), (50, -20), (130, 130), (-30, -30), (0, 200), (0, 400), (95, 95)], dtype=float)
+    sea, dist = water_audit.sea_side(pts[:, 0], pts[:, 1], segs, nxt, prv)
+    assert sea.tolist() == [False, True, True, True, True, True, False, False]
+    assert dist[1] == 50 and dist[6] == 100
+
+
+def test_the_grid_is_gathered_into_pieces():
+    ix = np.array([0, 1, 1, 5, 5])
+    iy = np.array([0, 0, 1, 5, 6])
+    lab = water_audit.pieces(ix, iy)
+    assert lab[0] == lab[1] == lab[2] and lab[3] == lab[4] and lab[0] != lab[3]
+
+
+def test_water_no_reach_carries_becomes_a_scatter_of_dots():
+    sq = [[0.0, 0.0]] * 60
+    a = {"uncovered": [{"area_m2": 400_000, "covered": 0.0, "samples": sq},      # 40 ha: 4 dots
+                       {"area_m2": 60_000, "covered": 0.5, "samples": sq[:20]},  # half covered: the minimum, 3
+                       {"area_m2": 20_000, "covered": 0.0, "samples": sq}],      # under 5 ha: none
+         "coastline": {"uncovered": [{"area_m2": 80_000, "samples": sq[:4]}]}}   # 8 ha: as many as it has, 3 of 4
+    assert len(water_audit.dots(a)) == 4 + 3 + 3

@@ -73,7 +73,7 @@ from fdmr_adapters.usgs import DATUM, PARAMETERS, UsgsAdapter
 from fdmr_adapters.usgs import SOURCE as USGS
 from fdmr_store import Store
 
-from . import bay, delta, land, overlays, soil, water_extent
+from . import bay, delta, land, overlays, soil, virtual, water_extent
 from .region import Region, load_region
 
 DAY = 86_400
@@ -89,6 +89,7 @@ TIDE_LEVEL_DAYS = 35  # a tide gauge's levels: 30 days of tide residual, and som
 SWOT_EVERY_S = 12 * 3600  # SWOT's passes come days apart: asked at most twice a day
 SWOT_DAYS = 60
 LAND_DAYS = 14  # soil moisture, rain and snowmelt: the last fortnight
+VIRTUAL_DAYS = 40  # the virtual gauges' catchments: the Delta's 28 days back and a day, and their runoff's spin-up (fdmr_runner.virtual)
 OPENET_DAYS = 60
 SEA_LEVEL_DAYS = 40
 SEA_LEVEL_ASK_DAYS = 10  # the server refuses a longer window over a box
@@ -461,6 +462,13 @@ def plan_land(r: Run) -> None:
             area = next((a for a in areas if a["site"] == f"area:{name}"), None)
             for sample in soil.openet_samples(area) if area else []:
                 r.attempt(f"openet {sample['site']}", lambda sample=sample: OpenEtAdapter(r.store).fetch(sample, int(r.now - OPENET_DAYS * DAY), int(r.now)))
+    vareas = virtual.areas(r.region_dir)  # the virtual gauges' catchments (#116): their rain and forecast rain
+    if vareas:
+        vsince = int(r.now - VIRTUAL_DAYS * DAY)
+        r.attempt("nws precipitation catchments", lambda: NwsPrecipAdapter(r.store).fetch(vareas, vsince, int(r.now)))
+        wx = NoaaWeatherAdapter(r.store)
+        for f in virtual.forecast_cells(r.region_dir):
+            r.attempt(f"nws forecast {f['office']}/{f['x']},{f['y']}", lambda f=f: wx.fetch_forecast(f["office"], f["x"], f["y"])[1])
     we = r.overlays.get("water_extent")
     if we:
         box = extent([{"box": a["box"]} for a in we["areas"]], margin=0.0)
@@ -589,6 +597,18 @@ def plan_bay(r: Run) -> None:
                     continue
                 f0 = window(cov, back)
                 r.attempt(f"{st['site']} {p}", lambda s=st["site"], b=base, sn=sensor or None, f0=f0: r.usgs.fetch_values(s, b, f"{iso(f0)}/{iso(r.now)}", sensor=sn))
+    wv = (b.get("waves") or {}).get("forecast")
+    if wv:  # the waves' forecast for what floats (#114)
+        from fdmr_adapters.ww3 import Ww3Adapter
+
+        r.attempt(f"ww3 {wv['lat']},{wv['lon']}", lambda w=wv: Ww3Adapter(r.store).fetch(w["server"], w["dataset"], w["lat"], w["lon"], int(r.now - DAY)))
+    wb = (b.get("waves") or {}).get("buoy")
+    if wb and wb["source"] == NDBC and not any(st.get("site") == wb["site"] for st in (b.get("quality") or {}).get("stations", [])):
+        r.attempt(f"ndbc {wb['site']} (waves)", lambda s=wb["site"]: NdbcAdapter(r.store).fetch_met(s))
+    wind = (ext or {}).get("wind", {}).get("forecast")
+    if wind:  # the extension's wind past NOAA's forecast (fdmr_plugins.fvcom.extend)
+        r.attempt(f"nws forecast {wind['office']}/{wind['x']},{wind['y']} (the Bay's wind)",
+                  lambda w=wind: NoaaWeatherAdapter(r.store).fetch_forecast(w["office"], w["x"], w["y"])[1])
     for c in b.get("outflow_checks", []):
         if c["source"] == USGS and c.get("duration") == "D":
             f0 = window(r.store.coverage(USGS, c["site"], c["parameter"]), r.start, after=-3 * DAY, slack=None)  # its last days again: revised

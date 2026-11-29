@@ -1,0 +1,112 @@
+"""Gate rules for the open-data network driver (#23): each gate's devices and
+how they are set before each step, from its published operating rule.
+
+A gate's settings, as the solver takes them (fdmr_math::saint_venant::Gate):
+whether the structure stands (1) or is taken out (0, its two sides one
+water), then eight numbers per device: width, crest (or sill) level, opening
+height, count, the flow coefficients from -> to and to -> from, and the
+operating fractions from -> to and to -> from. A gate's `from` is the side it
+holds water on (the river's or the basin's), `to` the sea's.
+
+Rules, each named by a gate's `rule` in the network's file:
+
+- **lph84-kier** (a discharge sluice run by a river's discharge): an ebb
+  device passing water only out (from -> to), its opening area the
+  programme's curve at the river's discharge over a lagged window
+  (`discharge`, `lag_h`: the mean between those hours before), and a flood
+  device passing water only in (to -> from), its opening the flood table's
+  (`flood_area`, rows of [the discharge from which, area]). The area is set as
+  an opening under the gate, over the gate's whole width, from its sill:
+  height = area / width. The devices only pass water when the head is their
+  way, so the "only while the sea is lower" of a discharge programme is the
+  device law itself.
+- **close-at-level** (a storm-surge barrier): taken out (open, no structure)
+  until the water at any of its stations reaches its closing level
+  (`close_at`); then standing and shut until the sea side falls below the
+  river side.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+WEIR = 0
+
+
+def make(cfg: dict, series, times: np.ndarray):
+    kind = cfg["rule"]
+    if kind == "lph84-kier":
+        return DischargeSluice(cfg, series, times)
+    if kind == "close-at-level":
+        return SurgeBarrier(cfg)
+    raise ValueError(f"gate {cfg['id']}: no rule {kind!r}")
+
+
+def _device(width: float, sill: float, height: float, coef: float, op_to: float, op_from: float) -> list[float]:
+    return [width, sill, height, 1.0, coef, coef, op_to, op_from]
+
+
+class DischargeSluice:
+    def __init__(self, cfg: dict, series, times: np.ndarray):
+        self.cfg = cfg
+        src = cfg["discharge"]
+        lag0, lag1 = (h * 3600 for h in src.get("lag_h", [0, 0]))
+        rows = series(src["source"], src["site"], "discharge", int(times[0]) - int(lag1) - 86_400, int(times[-1]) + 3600)
+        if not rows:
+            raise ValueError(f"gate {cfg['id']}: no discharge at {src['site']}")
+        if rows[-1][0] < times[-1]:  # past the last reading (a forecast run), the last reading held
+            rows = [*rows, (int(times[-1]), rows[-1][1])]
+        t = np.array([r[0] for r in rows], dtype=float)
+        q = np.array([r[1] for r in rows], dtype=float)
+        # The mean discharge between lag1 and lag0 before each step's time.
+        cum = np.concatenate([[0.0], np.cumsum(0.5 * (q[1:] + q[:-1]) * np.diff(t))])
+        a, b = times - lag1, times - lag0
+        span = np.maximum(b - a, 1.0)
+        mean = (np.interp(b, t, cum) - np.interp(a, t, cum)) / span if lag1 > lag0 else np.interp(times, t, q)
+        self.times, self.q = times, mean
+        self.ebb = np.array(cfg["ebb_area"], dtype=float)
+        self.flood = sorted(cfg.get("flood_area", []))
+
+    def areas(self, t: float) -> tuple[float, float, float]:
+        """The river's discharge that sets the openings, and the ebb and flood areas, m2."""
+        q = float(np.interp(t, self.times, self.q))
+        ebb = 0.0 if q < self.ebb[0, 0] else float(np.interp(q, self.ebb[:, 0], self.ebb[:, 1]))
+        flood = 0.0
+        for q_from, area in self.flood:
+            if q >= q_from:
+                flood = float(area)
+        return q, ebb, flood
+
+    def devices(self) -> list[tuple]:
+        c = self.cfg
+        return [(WEIR, c["width_m"], c["sill"], 0.0, 1.0, c["coef"], c["coef"], 1.0, 0.0),
+                (WEIR, c["width_m"], c["sill"], 0.0, 1.0, c["coef"], c["coef"], 0.0, 1.0)]
+
+    def settings(self, t: float, node_z, levels: dict, gate) -> list[float]:
+        _, ebb, flood = self.areas(t)
+        c = self.cfg
+        w = c["width_m"]
+        return [1.0, *_device(w, c["sill"], ebb / w, c["coef"], 1.0 if ebb > 0 else 0.0, 0.0),
+                *_device(w, c["sill"], flood / w, c["coef"], 0.0, 1.0 if flood > 0 else 0.0)]
+
+
+class SurgeBarrier:
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self.shut = False
+        self.closings = 0
+
+    def devices(self) -> list[tuple]:
+        c = self.cfg
+        return [(WEIR, c["width_m"], c["sill"], 100.0, 1.0, c["coef"], c["coef"], 1.0, 1.0)]
+
+    def settings(self, t: float, node_z, levels: dict, gate) -> list[float]:
+        c = self.cfg
+        if not self.shut and any(levels.get(x["station"], -1e9) >= x["level"] for x in c["close_at"]):
+            self.shut = True
+            self.closings += 1
+        elif self.shut and node_z[gate.to_node] < node_z[gate.from_node]:
+            self.shut = False
+        if not self.shut:
+            return [0.0, *_device(c["width_m"], c["sill"], 100.0, c["coef"], 1.0, 1.0)]
+        return [1.0, *_device(c["width_m"], c["sill"], 100.0, c["coef"], 0.0, 0.0)]

@@ -35,7 +35,19 @@ export type Request = { seq?: number } & (
        * one substance at a time. */
       substance?: string;
       amount?: number;
+      /** In a mesh reach, the currents it moves in (#111): 0 as its substance
+       * takes (what floats at the surface), 1 the depth mean (dissolves), 2
+       * the surface (floats), 3 near the bed (sinks). */
+      view?: number;
+      /** Cleanup of an oil (#32): a containment boom where it is released, and
+       * skimmers of a rated throughput, m³/h, at work after a delay, hours. */
+      boom?: boolean;
+      /** `delay_h` null: the region's wait, else the library's. */
+      skim?: { rated_m3_h: number; delay_h: number | null };
     }
+  /** The currents the flow particles move in, in a mesh reach that publishes
+   * views (#111): 1 the depth mean, 2 the surface, 3 near the bed. */
+  | { type: "view"; view: number }
   /** Show this part of the substance released (its `parts`, by `engine` number). */
   | { type: "part"; part: number }
   | { type: "clear" }
@@ -135,6 +147,39 @@ export interface MassBalance {
   afloat: number;
   /** Stranded on the banks, by bank type (the library's `bank_types` order). */
   ashore: number[];
+  /** Taken up where it was, by the kind of place (a marsh, a flooded island, a channel). */
+  uptake: number;
+  /** Settled in a flooded island or wetland and buried under its bed. */
+  buried: number;
+  /** Skimmed off the surface. */
+  recovered: number;
+}
+
+/** The kind of place each network reach's channels and pools are, the burial of what settles in its pools,
+ * and the region's own values for the substance library (places.json). */
+export interface Places {
+  reaches: Record<string, { channels: string | null; pools: Record<string, string>; burial?: { accretion_m_s: number; mixed_m: number } }>;
+  substances?: {
+    /** The organic share of the suspended mud (a pesticide's Kd = Koc foc). */
+    foc?: number;
+    /** Hours before the first skimmers are on scene. */
+    skim_delay_h?: number;
+    /** By substance id: its risk's values here, over the library's. */
+    risk?: Record<string, { water_share?: number; criterion_mg_kg?: number; criterion_ug_l?: number; what?: string }>;
+  };
+}
+
+/** The released substance's highest estimate where a species of the sturgeon forecast is
+ * forecast to be: in a fish's tissue (its factor times the water's dissolved
+ * concentration), or in the water, each against its criterion. */
+export interface Risk {
+  species: string;
+  kind: "tissue" | "water";
+  value: number;
+  criterion: number;
+  unit: string;
+  reach: string;
+  element: number;
 }
 
 /** The substance released (#32), at the frame's time. */
@@ -155,6 +200,13 @@ export interface SubstanceFrame {
   emulsionFrom: number | null;
   /** Oxygen at saturation where it was released, mg/L (fresh water), for a substance that takes oxygen. */
   saturation: number | null;
+  /** The risk where the sturgeon forecast's fish are, for a substance that has one, and what it is against. */
+  risk: Risk[];
+  riskWhat: string | null;
+  /** When skimmers start work, if any were sent. */
+  skimFrom: number | null;
+  /** Its partition coefficient here, L/kg (none: carried dissolved). */
+  kd: number | null;
 }
 
 /** A snapshot of the water at one moment. */
@@ -205,6 +257,8 @@ export type Words = "measured" | "forecast" | "rough_guide";
  * from substances/*.toml, #32). Every number there carries its source. */
 export interface SubstanceLibrary {
   version: number;
+  /** The kinds of place a substance is taken up at, in the order the engine numbers them. */
+  place_types: { id: string; name: string; note: string }[];
   /** The bank types, in the order the engine numbers them. */
   bank_types: { id: string; name: string; esi: string[]; source: string[] }[];
   /** What is taken where the model does not know the water's temperature. */
@@ -215,12 +269,14 @@ export interface SubstanceLibrary {
 export interface SubstanceDef {
   id: string;
   name: string;
-  kind: "oil" | "sewage" | "nutrient";
+  kind: "oil" | "sewage" | "nutrient" | "metal" | "pesticide";
   note: string;
   /** What the visitor gives: a volume, m³ (of the oil, or of the effluent). */
   amount: { unit: string; default: number };
   density_kg_m3?: number;
   floats: boolean;
+  /** What floats moves with this share of the wind besides the current, each parcel its own in the range (#114). */
+  windage?: [number, number];
   evaporation?: { law: "logarithmic" | "square-root"; a: number; b: number; most: number };
   /** The share evaporated at which it starts forming an emulsion, and the most water that emulsion holds. */
   emulsion?: { onset: number; y_max: number };
@@ -228,6 +284,20 @@ export interface SubstanceDef {
   carrier: { id: string; mg_per_l?: number; oxygen: number; breakdown?: { k20_per_day: number; theta: number } };
   companions: { id: string; per_l: number; law: "first-order" | "bacteria"; k20_per_day?: number; theta?: number; oxygen: number }[];
   reaeration?: { theta: number };
+  /** Its partition coefficient to suspended sediment, L/kg: the share bound where it is released settles and is scoured with the mud. */
+  kd_l_kg?: number;
+  /** Its organic-carbon partition coefficient, L/kg: its Kd is this times the region's organic share of the mud. */
+  koc_l_kg?: number;
+  /** Its uptake by kind of place: an areal rate at 20 °C, m/yr, and its temperature factor. */
+  areal?: Record<string, { k20_m_yr: number; theta: number }>;
+  /** Its risk to fish: in their tissue (a bioaccumulation factor on the dissolved water, times
+   * the share of it in the form fish take up), or in the water, against a criterion. */
+  risk?: {
+    tissue?: { factor_l_kg: number; water_share?: number; needs_share?: boolean; criterion_mg_kg: number; what: string };
+    water?: { criterion_ug_l: number; what: string };
+  };
+  /** Cleanup of an oil: the current a containment boom holds against, m/s, and the share of a skimmer's rated throughput that is oil. */
+  cleanup?: { boom_m_s: number; efficiency: number; skim_delay_h: number };
   /** By bank type id: the share of meetings at which it strands, and its refloat half-life, hours (null: it stays). */
   shores: Record<string, { stick: number; refloat_hours: number | null }>;
   /** What can be shown and balanced: `engine` 0 the carrier, 1 and 2 the companions, 4 the oxygen deficit. */
@@ -255,6 +325,8 @@ export interface Ready {
   /** The depth layers a mesh publishes its temperature and salinity in, surface
    * first, by the names its region gives them; empty where none does. */
   depthLayers: string[];
+  /** Whether a mesh reach publishes its currents in views over the depth (#111). */
+  views: boolean;
   /** The substance library (substances.json, #32), or null where it did not load. */
   library: SubstanceLibrary | null;
   /** Whether any reach here has typed banks (where a floating substance can strand). */

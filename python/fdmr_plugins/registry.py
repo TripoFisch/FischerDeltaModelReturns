@@ -97,6 +97,17 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                     "van Mazijk 1996, section 4.4, Figs 4.4.10-4.4.15, p. 217 (ref:vanmazijk1996); the exchange rate "
                                     "1e-5/s empirical, FDMR (fitted on one measured cloud, judged on another branch's: tools/validation/rhine_dye)",
                                     "fdmr_plugins.river_routing.storage, fdmr_runner.publish storage_field, crates/fdmr-compute river.rs, crates/fdmr-math parcel.rs")],
+        "ungauged-inflow": [Maths("nrcs-curve-number-virtual-gauge",
+                                  "Where the region names one, a virtual gauge: an ungauged catchment's storm runoff added where it joins below "
+                                  "the reach's last gauge, an estimate labelled as one. Direct runoff by the curve number, at the average "
+                                  "antecedent condition, on the rain measured (and then forecast) over it; spread by the watershed lag and the "
+                                  "triangular unit hydrograph; storm runoff only. Nothing where the region names none",
+                                  "NRCS NEH 630 chapter 10 (runoff equation; ref:nrcs2004neh630ch10), chapter 15 (watershed lag; "
+                                  "ref:nrcs2010neh630ch15), chapter 16 (unit hydrograph; ref:nrcs2007neh630ch16); curve numbers GCN250 "
+                                  "(ref:gcn250); rain ref:nws_precip. Judged on 130 held-out storms beside the National Water Model "
+                                  "(tools/validation/virtual_gauges); setting each storm's curve number from SMAP's wetness (ref:smap_l4) "
+                                  "was tried there and made it worse",
+                                  "fdmr_plugins.river_routing.runoff, fdmr_runner.virtual, fdmr_plugins.river_routing.model build (inflows)")],
         "release": [Maths("held-or-rule",
                           "A dam's release ahead: the River Forecast Center's forecast where given; else following its release forecast "
                           "upstream; else the flood-control rule (storage against the Corps' top of conservation); else held",
@@ -108,10 +119,12 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                  Maths("saint-venant-preissmann",
                        "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point "
                        "implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by "
-                       "the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver)",
+                       "the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; "
+                       "a network built from open data, #23: fdmr_plugins.open_network)",
                        "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and "
                        "rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)",
-                       "crates/fdmr-math saint_venant, fdmr_plugins.tidal_network, fdmr_plugins.dsm2.driver, fdmr_plugins.dsm2.ours")],
+                       "crates/fdmr-math saint_venant, fdmr_plugins.tidal_network, fdmr_plugins.dsm2.driver, fdmr_plugins.dsm2.ours, "
+                       "fdmr_plugins.open_network")],
         "salinity": [Maths("dsm2-qual-ec", "Advection-dispersion of conductance (EC) along the channels and through junctions and reservoirs",
                            "California DWR, DSM2 QUAL (ref:dsm2)", "fdmr_plugins.dsm2.study"),
                      Maths("network-advection-dispersion",
@@ -174,6 +187,20 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                             "(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); "
                             "each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)",
                             "crates/fdmr-math fate.rs bank_meeting_rate, crates/fdmr-compute network/banks.rs, network/mod.rs step_to")],
+        "uptake-by-place": [Maths("areal-first-order",
+                                  "A substance taken up at its own areal rate for the kind of place it is in (a channel, a "
+                                  "tidal wetland, a flooded island, a forebay: the region's places.toml), over the water's depth "
+                                  "there; a river carries it through",
+                                  "The first-order areal model of free-water-surface treatment wetlands, Kadlec and Wallace 2009 "
+                                  "(ref:kadlec2009); each substance's rate and theta in substances/substances.toml",
+                                  "crates/fdmr-math fate.rs Weathering::uptake_rate, crates/fdmr-compute network/places.rs")],
+        "pool-settling": [Maths("settle-without-scour",
+                                "A parcel bound to the mud settles in a pool (a flooded island, a wetland, a forebay) at the "
+                                "mud's settling velocity over the pool's depth, and stays: DSM2's sediment run has no bed in the "
+                                "pools to scour it from",
+                                "Settling at ws / depth as the channels' (ref:achete2015); burial by accretion over the mixed "
+                                "layer where a region gives one (none yet)",
+                                "crates/fdmr-compute network/mod.rs step_to, crates/fdmr-math fate.rs burial_rate")],
     },
     "2d-field": {
         "flow": [Maths("noaa-fvcom-forecast", "NOAA's operational FVCOM forecast for the bay, coarsened: currents depth-averaged; "
@@ -183,14 +210,62 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                      "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
                                      "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
                                      "fdmr_plugins.fvcom.correct")],
-        "extension": [Maths("tides-plus-outflow-fit", "Past NOAA's 48 hours: at each node a least-squares fit of tidal constituents plus river outflow",
+        "extension": [Maths("tides-plus-outflow-fit", "Past NOAA's 48 hours: at each node a least-squares fit of tidal constituents plus river outflow, "
+                            "and, where the region names a place for the wind, the wind's pseudo-stress there remembered over its memory "
+                            "(a slab with linear friction), driven past NOAA's wind by the Weather Service's forecast",
                             "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; "
-                            "constituent speeds from Schureman 1958 (ref:schureman1958)",
+                            "constituent speeds from Schureman 1958 (ref:schureman1958); the wind term: subtidal shelf currents regressed on "
+                            "the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), "
+                            "stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); "
+                            "its memory empirical, FDMR: scored on held-out weeks every refit",
                             "fdmr_plugins.fvcom.extend")],
+        "floating": [Maths("windage-stokes-stranding", "What floats on the mesh: the surface current, plus its windage of the wind at "
+                           "10 m (each parcel its own in its substance's range), plus the waves' surface Stokes drift on the sea's side of "
+                           "the mouth; it strands where it meets a typed shore with its substance's share, and refloats at its half-life",
+                           "Windage 1-4% as NOAA's GNOME (Zelenke et al. 2012, ref:zelenke2012); Stokes drift of a narrow-banded sea "
+                           "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
+                           "and removal rates (substances/substances.toml, ref:etkin2007)",
+                           "crates/fdmr-compute mesh/mod.rs advance_floating, strands; fdmr_runner.waves")],
+        "exchange": [Maths("parcel-exchange", "At the mouth: each ebb's water followed through the next floods (the return fraction); each "
+                           "flood's water traced back in time (its catchment); each bay's water traced back to where it entered (its age); "
+                           "beside the ocean's share from salinity",
+                           "Jet-sink exchange at a tidal inlet (Stommel and Farmer 1952, as Fischer et al. 1979, ch. 7, give it, "
+                           "ref:fischer1979); backward tracking with the advection reversed and the random walk's drift kept (Anderson 1982, "
+                           "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
+                           "fdmr_runner.exchange; crates/fdmr-compute mesh/mod.rs step_back_to")],
         "quality-correction": [Maths("station-misfit-spread", "Each station's daily misfit spread along the water by inverse distance squared; left-out checks",
                                      "Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m "
                                      "softening empirical, FDMR: judged every cycle on stations left out of the spread (fdmr_runner.bay)",
                                      "fdmr_runner.bay correct_quality, fdmr_plugins.fvcom.correct")],
+    },
+    # A coastal ROMS model's output as a mesh reach, joined inside a bay mesh's
+    # open boundary (issue #113).
+    "coastal-field": {
+        "flow": [Maths("noaa-roms-forecast",
+                       "NOAA's operational ROMS forecast for the coast, cut to the region's box: each water cell split into two "
+                       "triangles; the current, temperature and salinity of the water carried (the top `upper_m`, or the whole "
+                       "depth where shallower), each s-level weighted by its share of it; temperature and salinity also in the "
+                       "region's layers (layer-remap)",
+                       "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
+                       "s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)",
+                       "fdmr_plugins.roms")],
+        "time-steps": [Maths("spline-between-outputs",
+                             "The model's 3-hourly output filled to every hour: the current and level by a not-a-knot cubic spline "
+                             "through the output times, temperature, salinity and wind by straight lines",
+                             "Cubic spline interpolation (de Boor 1978, ref:deboor1978); checked against the model's own hourly level "
+                             "(2.2 cm mean miss against a tide of 0.59 m, 29 Nov 2026)",
+                             "fdmr_plugins.roms.fields between")],
+        "join-correction": [Maths("mesh-join-match",
+                                  "The coastal mesh's flow across its join with the bay mesh, part by part, made the bay's each hour",
+                                  "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
+                                  "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
+                                  "fdmr_plugins.meshjoin, fdmr_plugins.fvcom.correct match_crossings")],
+        "extension": [Maths("tides-plus-wind-fit",
+                            "Past the model's 72 hours: at each node a least-squares fit of the tidal constituents the record can tell "
+                            "apart and of the wind's remembered pseudo-stress",
+                            "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002); Rayleigh's criterion "
+                            "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
+                            "fdmr_plugins.fvcom.extend")],
     },
     "canal-network": {
         "flow": [Maths("export-carried", "The network's own export at the intake, the same all along the canal",
@@ -231,6 +306,9 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                             "(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)", "crates/fdmr-math parcel.rs, crates/fdmr-compute")],
         "salinity-from-conductance": [Maths("pss-78", "Practical salinity from specific conductance", "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
                                             "crates/fdmr-math salinity.rs")],
+        "salinity-from-chloride": [Maths("knudsen-chlorinity", "Salinity from chloride, S = 1.80655 Cl (chlorinity in g/kg; a "
+                                         "litre of the water taken as a kilogram)",
+                                         "Wooster, Lee and Dietrich 1969 (ref:wooster1969)", "fdmr_runner.network_run salinity_from_chloride")],
         "decay": [Maths("first-order", "First-order decay by half-life", "First-order reaction kinetics (Chapra 1997, ref:chapra1997)",
                         "crates/fdmr-math decay.rs")],
         # A released substance's weathering (#32): crates/fdmr-math fate.rs, its numbers in substances/.
@@ -263,6 +341,29 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                    "the light term needs the water's light extinction, which no region gives yet",
                                    "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
                                    "crates/fdmr-math fate.rs bacteria_die_off")],
+        "partition-by-organic-carbon": [Maths("koc-foc",
+                                              "A pesticide's partition coefficient from its organic-carbon one: Kd = Koc foc, "
+                                              "with foc the organic share of the suspended mud",
+                                              "Each pesticide's Koc from the Pesticide Properties DataBase (ref:ppdb_bifenthrin, "
+                                              "ref:ppdb_chlorpyrifos); foc the region's (its places.toml)",
+                                              "ui/src/compute worker.ts kdOf")],
+        "risk-to-fish": [Maths("bioaccumulation-factor",
+                               "Where the sturgeon forecast puts its fish today, the highest of the substance's dissolved "
+                               "concentration: in their tissue, a field bioaccumulation factor times the share of it in the "
+                               "form fish take up (the most a fish living long there would reach), or in the water, each "
+                               "against its criterion",
+                               "Mercury: EPA's trophic level 4 factor for dissolved methylmercury and its 0.3 mg/kg criterion "
+                               "(ref:epa2001mehg), the share methylated and any stricter objective the region's; "
+                               "copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish "
+                               "benchmarks (ref:epa_opp_benchmarks)",
+                               "ui/src/compute worker.ts riskAt, crates/fdmr-compute element_concentration")],
+        "cleanup": [Maths("boom-and-skimmers",
+                          "A containment boom holds a floating release where it is made while the current there stays below "
+                          "its escape speed; skimmers recover 20% of their rated throughput as oil, shared over the whole "
+                          "slick each exchange window",
+                          "The escape speed of most booms, 0.35 m/s (ITOPF 2011, ref:itopf2011booms); the US Coast Guard's "
+                          "effective daily recovery capacity (ref:cfr33part154)",
+                          "crates/fdmr-math fate.rs Weathering::held, skim_rate, effective_recovery; crates/fdmr-compute region.rs set_skimming")],
         "oxygen-saturation": [Maths("apha-fresh-water",
                                     "Oxygen at saturation in fresh water, mg/L, at the water's temperature: shown beside the deficit",
                                     "APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)",
@@ -364,6 +465,14 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_storage.py::test_every_branchs_tables_are_sourced_and_sane",
         "check: every measured lag of the Rhine branches, 1986-1991 (tools/validation/rhine_dye/lag_rule.py)",
     ),
+    "nrcs-curve-number-virtual-gauge": (
+        "python/tests/test_runoff.py::test_runoff_equation_as_the_handbook_gives_it",
+        "python/tests/test_runoff.py::test_no_runoff_below_the_initial_abstraction_and_a_storm_accumulates",
+        "python/tests/test_runoff.py::test_the_unit_hydrograph_keeps_the_water_and_peaks_at_its_time_to_peak",
+        "python/tests/test_runoff.py::test_an_inflow_joins_below_the_last_gauge",
+        "python/tests/test_runoff.py::test_an_inflow_above_the_last_gauge_is_refused",
+        "check: held-out storms on gauged creeks, beside the National Water Model (tools/validation/virtual_gauges)",
+    ),
     "held-or-rule": (
         "python/tests/test_releases.py::test_flood_rule_raises_the_release_once_the_top_is_reached",
         "python/tests/test_releases.py::test_flood_rule_holds_while_there_is_room",
@@ -375,7 +484,9 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-math/src/saint_venant/tests.rs::a_tide_in_a_closed_channel_stands_as_linear_theory_says",
         "crates/fdmr-math/src/saint_venant/tests.rs::each_channels_water_changes_by_its_time_weighted_end_flows",
         "python/tests/test_dsm2_driver.py::test_drive_forcing_units_signs_weighting_and_gates",
+        "python/tests/test_open_network.py::test_a_tide_and_a_river_run_through_a_small_network",
         "check: Delta flows and levels against USGS and CDEC stations, each cycle (check.html)",
+        "check: Rhine-Meuse tidal levels against Rijkswaterstaat's stations, a held-out fortnight (tools/validation/rhine_meuse_tidal)",
     ),
     "dsm2-hydro": (
         "python/tests/test_dsm2.py::test_gate_states_from_tidal_flow_through_the_gate",
@@ -417,11 +528,44 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "check: the Bay's currents, levels, salinity and temperature against stations, each cycle (check.html)",
     ),
     "network-outflow-match": ("python/tests/test_fvcom.py::test_the_outflow_correction_in_a_channel_is_q_over_the_cross_section",),
+    "noaa-roms-forecast": (
+        "python/tests/test_roms.py::test_s_levels_follow_roms_transforms",
+        "python/tests/test_roms.py::test_the_water_carried_is_the_depth_mean_where_shallow",
+        "python/tests/test_roms.py::test_a_current_on_the_faces_is_turned_east_and_north",
+        "python/tests/test_roms.py::test_each_water_cell_is_two_triangles",
+        "check: the coast's sea temperature against NDBC 46026, 46012 and 46013, currents against HF radar, level against "
+        "the satellites' sea level, each cycle (coast reach.json)",
+    ),
+    "spline-between-outputs": (
+        "python/tests/test_roms.py::test_hours_between_outputs_follow_a_tide",
+    ),
+    "mesh-join-match": (
+        "python/tests/test_roms.py::test_the_meshes_meet_node_for_node_along_the_join",
+        "python/tests/test_roms.py::test_the_outer_mesh_carries_the_inner_meshs_flow_across_the_join",
+        "crates/fdmr-compute/src/region.rs::a_parcel_crosses_from_one_mesh_to_the_other_and_back",
+    ),
+    "tides-plus-wind-fit": (
+        "python/tests/test_roms.py::test_a_short_record_fits_only_the_tides_it_can_tell_apart",
+        "python/tests/test_fvcom.py::test_the_extension_joins_the_forecast_without_a_jump",
+    ),
     "tides-plus-outflow-fit": (
         "python/tests/test_fvcom.py::test_the_fit_recovers_tides_and_drift_from_two_hourly_samples",
         "python/tests/test_fvcom.py::test_the_extension_joins_the_forecast_without_a_jump",
+        "python/tests/test_fvcom.py::test_the_remembered_stress_follows_a_slab_with_friction",
+        "python/tests/test_fvcom.py::test_the_fit_finds_the_winds_drift_and_the_held_out_weeks_show_it",
+        "python/tests/test_fvcom.py::test_past_the_wind_forecast_the_regressor_relaxes_to_the_mean",
     ),
     "station-misfit-spread": ("python/tests/test_fvcom.py::test_misfits_spread_through_the_water_not_across_land",),
+    "windage-stokes-stranding": (
+        "crates/fdmr-compute/src/mesh/mod.rs::what_floats_moves_with_the_wind_and_the_waves_and_strands_on_a_typed_shore",
+        "python/tests/test_waves.py::test_the_surface_stokes_drift_of_a_narrow_banded_sea",
+        "python/tests/test_waves.py::test_a_land_edge_takes_the_class_of_the_shoreline_nearest_it",
+    ),
+    "parcel-exchange": (
+        "python/tests/test_exchange.py::test_a_pure_tide_brings_the_ebb_back_and_a_strong_drift_does_not",
+        "python/tests/test_exchange.py::test_the_waters_age_is_how_long_since_it_left_the_sea",
+        "crates/fdmr-compute/src/mesh/mod.rs::backward_runs_retrace_the_flow_and_say_where_the_water_came_from",
+    ),
     "export-carried": ("python/tests/test_canals.py::test_sections_area_and_width",),
     "intake-lagged": ("python/tests/test_canals.py::test_water_reaches_a_place_after_the_canal_upstream_of_it_has_filled",),
     "advection-random-walk": (
@@ -433,6 +577,7 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-compute/src/mesh/mod.rs::an_even_start_stays_even_where_the_diffusivity_varies",
         "crates/fdmr-compute/src/river.rs::mass_balances_with_decay_and_outflow",
     ),
+    "knudsen-chlorinity": ("python/tests/test_network_run.py::test_salinity_from_chloride_is_knudsens",),
     "pss-78": ("crates/fdmr-math/src/salinity.rs::delta_waters_read_sensibly",),
     "conservative-overlap": (
         "python/tests/test_layers.py::test_remapping_keeps_the_depth_integral_between_any_two_schemes",
@@ -465,6 +610,20 @@ CHECKS: dict[str, tuple[str, ...]] = {
     "oconnor-dobbins": ("crates/fdmr-math/src/fate.rs::rates_with_temperature",),
     "mancini-dark": ("crates/fdmr-math/src/fate.rs::bacteria_die_faster_in_salt_warmth_and_light",),
     "apha-fresh-water": ("crates/fdmr-math/src/fate.rs::oxygen_saturation_textbook_values",),
+    "areal-first-order": (
+        "crates/fdmr-math/src/fate.rs::uptake_is_the_areal_rate_over_the_depth",
+        "crates/fdmr-compute/src/network/places.rs::a_place_takes_up_at_its_areal_rate_over_the_depth",
+        "python/tests/test_places.py::test_places_json_gives_each_reachs_kinds_and_burial",
+    ),
+    "settle-without-scour": ("crates/fdmr-compute/src/network/places.rs::bound_parcels_settle_in_a_pool_and_are_buried",),
+    "koc-foc": ("check: python -I tools/substances.py --check (each pesticide's Kd from its sourced Koc and foc)",),
+    "bioaccumulation-factor": ("crates/fdmr-compute/src/network/places.rs::element_concentration_is_mass_over_volume",),
+    "boom-and-skimmers": (
+        "crates/fdmr-math/src/fate.rs::a_boom_holds_below_its_speed",
+        "crates/fdmr-math/src/fate.rs::skimmers_take_their_capacity",
+        "crates/fdmr-compute/src/network/places.rs::skimmers_take_what_floats",
+        "crates/fdmr-compute/src/network/places.rs::a_boom_holds_until_the_current_beats_it",
+    ),
 }
 
 
@@ -526,6 +685,21 @@ CANDIDATES: tuple[Candidate, ...] = (
               "how much oil a metre of shore holds, by shore type and oil viscosity (Gundlach 1987, ref:gundlach1987, in "
               "Etkin et al. 2007 Tables 4-6, ref:etkin2007)",
               "a bank takes all the oil that meets it for now; capping it needs each bank's length and its intertidal width", "#32"),
+    Candidate("1d-tidal-network", "uptake-by-place", "bed-denitrification",
+              "the Delta's sediments denitrify 0.6-1.0 mmol N/m2/d (Cornwell, Glibert and Owens 2014, Estuaries and Coasts "
+              "37, 1120-1133, by N2/Ar; Mildred Island among the sites)",
+              "a flux on all the nitrate in the water, not a first-order rate on a release's share of it", "#32"),
+    Candidate("all", "partition", "phosphate-kd",
+              "exchangeable phosphate's partition on French coastal sediments ranges 30-3,800 L/kg (Andrieux-Loyer and "
+              "Aminot 2023, ECSS 281, 108218)",
+              "no Bay-Delta value: two orders of magnitude apart", "#32"),
+    Candidate("1d-tidal-network", "pool-settling", "burial-by-accretion",
+              "Delta marsh peat accretes 0.03-0.49 cm/yr over millennia (Drexler et al. 2009); Richardson Bay 0.89 cm/yr over "
+              "a 33 cm mixed layer (Fuller et al. 1999)",
+              "no accretion rate for the Delta's flooded islands or forebays", "#32"),
+    Candidate("all", "risk-to-fish", "uptake-kinetics",
+              "a fish's uptake and loss rates (a one-compartment model) by substance and species",
+              "none found for the forecast's sturgeon; the steady-state factor gives the most a fish would reach", "#32"),
     Candidate("all", "bacteria-die-off", "mancini-light",
               "sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the "
               "depth by the light's extinction",

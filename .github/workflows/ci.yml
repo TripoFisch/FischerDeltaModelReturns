@@ -26,6 +26,8 @@ jobs:
       - run: python -I tools/check_contract.py --check
       # The substance library: every number sourced, the viewer's copy current (#32).
       - run: python -I tools/substances.py --check
+      # The review page's catalogue of checks (ui/public/validation.json, #131).
+      - run: python -I tools/review_data.py --check
       # The data-flow diagram (docs/data-flow.svg) matches its drawing.
       - run: python -I tools/data_flow.py --check
       # The runner's shell scripts (ShellCheck comes with the runner image).
@@ -55,6 +57,10 @@ jobs:
       # The Rhine dye clouds through the engine's own parcel steps (#127):
       # results.json must be what the engine gives now.
       - run: python ../tools/validation/rhine_dye/simulate.py --check
+      # The Maryland dye clouds (#31): the reading checked against the report's own
+      # moments, and the engine's results against results.json.
+      - run: python ../tools/validation/maryland_dye/check_curves.py
+      - run: python ../tools/validation/maryland_dye/simulate.py --check
       # The validation reports (docs/validation/) match their checks' files (#103).
       - run: python ../tools/validation_doc.py --check
 
