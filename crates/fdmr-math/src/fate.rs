@@ -563,7 +563,7 @@ mod tests {
         // The rate's w²/(12 eps) is the mean time a walker started evenly
         // across the channel takes to reach either bank.
         let mut rng = crate::rng::Rng::new(7);
-        let (w, eps, dt) = (10.0, 0.5, 0.005);
+        let (w, eps, dt): (f64, f64, f64) = (10.0, 0.5, 0.005);
         let s = (2.0 * eps * dt).sqrt();
         let n = 4_000;
         let mut total = 0.0;
