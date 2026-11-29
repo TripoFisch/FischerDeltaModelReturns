@@ -42,6 +42,8 @@ import sys
 import threading
 import time
 import tomllib
+import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from dataclasses import dataclass
@@ -72,6 +74,7 @@ class Source:
     bluetopo: str | None  # NOAA BlueTopo's bucket: its tiles in the box, from the latest tile scheme
     member: str | None  # inside a zip: the raster's name (a glob)
     nodata: float | None
+    crs: str | None  # the source's CRS where its files do not say it in a form GDAL reads
     paths: list[str]  # what rasterio opens, once fetched
 
 
@@ -88,7 +91,7 @@ def sources(cfg: dict) -> list[Source]:
         Source(
             id=s["id"], ref=s["ref"], title=s["title"], credit=s["credit"], resolution_m=float(s["resolution_m"]),
             datum=s["datum"], to_datum_m=float(s.get("to_datum_m", 0.0)), positive=s.get("positive", "up"),
-            files=list(s["files"]), bluetopo=s.get("bluetopo"), member=s.get("member"), nodata=s.get("nodata"), paths=[],
+            files=list(s["files"]), bluetopo=s.get("bluetopo"), member=s.get("member"), nodata=s.get("nodata"), crs=s.get("crs"), paths=[],
         )
         for s in cfg["sources"]
         if not s.get("off")
@@ -99,16 +102,38 @@ def sources(cfg: dict) -> list[Source]:
 # --- Fetching -----------------------------------------------------------------------------------
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def _open(url: str):
+    """urlopen, following redirects by hand, so a presigned S3 address is sent
+    as it was signed."""
+    opener = urllib.request.build_opener(_NoRedirect)
+    for _ in range(6):
+        try:
+            return opener.open(urllib.request.Request(url, headers={"User-Agent": T.AGENT}), timeout=300)
+        except urllib.error.HTTPError as e:
+            if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
+                url = urllib.parse.urljoin(url, e.headers["Location"])
+                # A presigned address that names the default port is signed for the host
+                # without it (as curl sends it); urllib would send "host:443".
+                url = url.replace("https://s3.amazonaws.com:443/", "https://s3.amazonaws.com/", 1)
+                continue
+            raise
+    raise OSError(f"too many redirects: {url}")
+
+
 def fetch(url: str, dest: Path) -> Path:
     if dest.exists() and dest.stat().st_size > 0:
         return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
-    req = urllib.request.Request(url, headers={"User-Agent": T.AGENT})
     t0 = time.time()
     for attempt in range(5):  # a dropped connection is tried again, after a pause
         try:
-            with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
+            with _open(url) as r, open(tmp, "wb") as f:
                 while chunk := r.read(1 << 20):
                     f.write(chunk)
             break
@@ -160,13 +185,15 @@ def fetch_sources(srcs: list[Source], cache: Path, bbox) -> None:
             if local.suffix.lower() == ".zip":
                 # Taken out of the zip once: rasters are read in many small windows.
                 with zipfile.ZipFile(local) as z:
-                    names = [n for n in z.namelist() if fnmatch.fnmatch(n, s.member or "*.tif")]
+                    # Not a Mac's resource forks (__MACOSX/, ._name), which some zips carry.
+                    names = [n for n in z.namelist() if fnmatch.fnmatch(n, s.member or "*.tif")
+                             and "__MACOSX" not in n and not Path(n).name.startswith("._")]
                     if not names:
                         raise SystemExit(f"{s.id}: no {s.member} in {local.name}")
                     for n in names:
                         # The raster and its side files (.prj, .tfw, .aux.xml): GDAL reads them beside it.
                         stem = n.rsplit(".", 1)[0]
-                        for m in [n] + [m for m in z.namelist() if m != n and m.rsplit(".", 1)[0] in (stem, n)]:
+                        for m in [n] + [m for m in z.namelist() if m != n and m.rsplit(".", 1)[0] in (stem, n) and "__MACOSX" not in m]:
                             out = local.parent / local.stem / Path(m).name
                             if not out.exists():
                                 out.parent.mkdir(parents=True, exist_ok=True)
@@ -268,10 +295,14 @@ class Surface:
         import rasterio
         from rasterio.warp import transform_bounds
 
+        self.crs: dict[str, object] = {}
         for s in srcs:
             for p in s.paths:
                 with rasterio.open(p) as ds:
-                    self.bounds[p] = transform_bounds(ds.crs, "EPSG:3857", *ds.bounds)
+                    self.crs[p] = s.crs or ds.crs
+                    if not self.crs[p]:
+                        raise SystemExit(f"{s.id}: {p} has no CRS GDAL reads; give the source's crs in seabed.toml")
+                    self.bounds[p] = transform_bounds(self.crs[p], "EPSG:3857", *ds.bounds)
 
     def datasets(self) -> dict:
         import rasterio
@@ -314,7 +345,7 @@ class Surface:
                 out = np.full((T.TILE, T.TILE), np.nan, np.float32)
                 reproject(
                     source=rasterio.band(ds, 1),
-                    destination=out, src_transform=ds.transform, src_crs=ds.crs,
+                    destination=out, src_transform=ds.transform, src_crs=self.crs[p],
                     src_nodata=src.nodata if src.nodata is not None else ds.nodata,
                     dst_transform=tr, dst_crs="EPSG:3857", dst_nodata=np.nan,
                     resampling=Resampling.average if src.resolution_m < px else Resampling.bilinear,
@@ -565,7 +596,7 @@ def footprints(srcs: list[Source], bbox, cell_m: float = 150.0) -> list[dict]:
         for p in src.paths:
             with rasterio.open(p) as ds:
                 a = np.full((ny, nx), np.nan, np.float32)
-                reproject(rasterio.band(ds, 1), a, src_transform=ds.transform, src_crs=ds.crs,
+                reproject(rasterio.band(ds, 1), a, src_transform=ds.transform, src_crs=src.crs or ds.crs,
                           src_nodata=src.nodata if src.nodata is not None else ds.nodata,
                           dst_transform=tr, dst_crs="EPSG:4326", dst_nodata=np.nan, resampling=Resampling.max)
                 have |= np.isfinite(a)

@@ -94,6 +94,7 @@ resolution_m = 2
 datum = "NAVD88"
 member = "*.asc"  # an Esri ASCII grid
 files = ["https://pubs.usgs.gov/of/2014/1234/data/USGS_rittenburgbank_bathy_2m.zip"]
+crs = "EPSG:26910"  # NAD83 UTM zone 10 (the metadata's NAD83(CORS96)); its .prj is not one GDAL reads
 
 [[sources]]
 id = "escarpment"
@@ -104,6 +105,7 @@ resolution_m = 10
 datum = "NAVD88"
 member = "*.asc"  # an Esri ASCII grid
 files = ["https://pubs.usgs.gov/of/2014/1234/data/USGS_escarpment_bathy_10m.zip"]
+crs = "EPSG:26910"  # NAD83 UTM zone 10 (the metadata's NAD83(CORS96)); its .prj is not one GDAL reads
 
 [[sources]]
 id = "bluetopo"
@@ -114,6 +116,7 @@ resolution_m = 4
 datum = "NAVD88"
 # The tiles in the region's box, from NOAA's latest tile scheme (tools/seabed.py).
 bluetopo = "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/"
+crs = "EPSG:26910"  # NAD83 UTM zone 10: the tiles' own compound CRS (with NAVD88) reads as none through rasterio
 files = []
 
 [[sources]]

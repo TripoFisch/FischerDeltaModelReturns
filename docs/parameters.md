@@ -822,10 +822,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [62](../regions/sf-bay-delta/seabed.toml#L62) | `model_bed`<br>`zoom` | `12` | the survey read at 30 m pixels: a mesh node stands for hundreds of metres of bed |
 | [75](../regions/sf-bay-delta/seabed.toml#L75) | `sources[1]`<br>`resolution_m` | `2` |  |
 | [93](../regions/sf-bay-delta/seabed.toml#L93) | `sources[2]`<br>`resolution_m` | `2` |  |
-| [103](../regions/sf-bay-delta/seabed.toml#L103) | `sources[3]`<br>`resolution_m` | `10` |  |
-| [113](../regions/sf-bay-delta/seabed.toml#L113) | `sources[4]`<br>`resolution_m` | `4` |  |
-| [124](../regions/sf-bay-delta/seabed.toml#L124) | `sources[5]`<br>`resolution_m` | `10` |  |
-| [134](../regions/sf-bay-delta/seabed.toml#L134) | `sources[6]`<br>`resolution_m` | `30` |  |
+| [104](../regions/sf-bay-delta/seabed.toml#L104) | `sources[3]`<br>`resolution_m` | `10` |  |
+| [115](../regions/sf-bay-delta/seabed.toml#L115) | `sources[4]`<br>`resolution_m` | `4` |  |
+| [127](../regions/sf-bay-delta/seabed.toml#L127) | `sources[5]`<br>`resolution_m` | `10` |  |
+| [137](../regions/sf-bay-delta/seabed.toml#L137) | `sources[6]`<br>`resolution_m` | `30` |  |
 
 ### vegetation.toml
 
