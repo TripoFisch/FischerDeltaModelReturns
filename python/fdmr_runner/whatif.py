@@ -485,6 +485,11 @@ def scenario_of(region_dir: Path, edits: list[dict]) -> tuple[list, list[dict], 
             if e["reach"] not in river or not any(g.role == "release" for g in region.gauges_for(e["reach"])):
                 out.append({"edit": label, "made": False, "why": f"{e['reach']} is not a river reach with a release gauge"})
                 continue
+            into = [h["to"] for h in region.handoffs if h["from"] == e["reach"] and h["to"] in river and "node" not in h]
+            if into:  # its change would stop at the join: the river below would not see it
+                out.append({"edit": label, "made": False,
+                            "why": f"{e['reach']} joins {into[0]}: carrying a changed release on into another river is not built yet"})
+                continue
             releases.append(Release(e["reach"], float(e["flow_m3s"]), stamp(e["from"]), stamp(e["to"]) if e.get("to") else None))
             out.append({"edit": label, "made": True, "how": f"from {e['from']} to {e.get('to') or 'the end'}, carried down the river"})
         elif e["change"] == "levee-breach":

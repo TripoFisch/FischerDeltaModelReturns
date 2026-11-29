@@ -91,6 +91,17 @@ export interface Index {
   charts?: string;
   /** Water no reach carries (unmodelled_water.json, #117): points to show as grey dots. */
   unmodelled_water?: string;
+  /** A what-if's file set (#130): what was changed, and how each edit went. */
+  whatif?: WhatIfAbout;
+}
+
+/** What a what-if changed (index.json `whatif`, docs/format.md "What-ifs"). */
+export interface WhatIfAbout {
+  id: string;
+  title: string;
+  received?: string;
+  edits: { edit: string; made: boolean; how?: string; why?: string }[];
+  assumptions: string[];
 }
 
 /** Water no reach carries (unmodelled_water.json): representative points, lon and lat. */

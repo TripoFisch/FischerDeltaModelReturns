@@ -6,7 +6,7 @@
   import { connect } from "../compute-interface/connect";
   import type { Frame, Layer, MassBalance, Ready, SubstanceFrame, Words } from "../compute-interface/messages";
   import text from "../../../text/en.json";
-  import type { FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
+  import type { FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater, WhatIfAbout } from "../compute-interface/format";
   import { Reach } from "./reach";
   import { addMesh, addPoolWater, addUnmodelledWater, BASE, createMap, drawFrame, keepPopupsClear, setFlavor, widenView, type Flavor } from "./map";
   import { addSeabed, depthAt, MODEL_BED_COLOUR, restyleSeabed, seabedLegend, showSeabed, type DepthHere, type SeabedInfo, type SeabedPart } from "./seabed";
@@ -19,8 +19,11 @@
 
   const params = new URLSearchParams(location.search);
   const region = params.get("region") ?? "sf-bay-delta";
+  // A what-if's own file set (#130), from ?whatif=<id>: beside the live forecast, read the same way.
+  const whatifId = /^[0-9]{8}T[0-9]{4}Z-[0-9a-f]{6}$/.test(params.get("whatif") ?? "") ? params.get("whatif") : null;
   // Absolute, because the compute engine's worker resolves URLs from its own script's folder.
-  const cycle = new URL(`data/${region}/current`, location.href).href;
+  const cycle = new URL(whatifId ? `data/${region}/whatif/${whatifId}/current` : `data/${region}/current`, location.href).href;
+  let whatif = $state<WhatIfAbout | null>(null);
   const FLOW_PARTICLES = 3000;
   const NOW_SPEEDUP = 900; // in "Now", 1 s on screen shows 15 min of the water's motion
 
@@ -252,6 +255,8 @@
   } | null>(null);
   let mass = $state(100);
   let continuousHours = $state(0);
+  /** An ongoing outfall (spec 3.3, #130): a steady discharge from the release's start to the timeline's end, its amount per hour. */
+  let ongoing = $state(false);
   let halfLifeHours = $state<number | null>(null);
   let kdLPerKg = $state<number | null>(null);
   /** The substance to release (#32): a library id, or "" for a plain tracer. */
@@ -379,6 +384,13 @@
   // A click this far from any water, m, places no release.
   const MAX_SNAP_M = 3000;
 
+  /** Hours from where a release would start to the timeline's end (an ongoing outfall's). */
+  function ongoingHours(): number {
+    if (!ready) return 0;
+    const from = mode === "now" ? (forecastAhead ? ready.now : Math.max(ready.start, ready.now - NO_FORECAST_LOOKBACK)) : t;
+    return Math.max(0, Math.round((ready.end - from) / 3600));
+  }
+
   function release() {
     if (!draft || !ready) return;
     const back = mode === "now" && !forecastAhead;
@@ -387,6 +399,9 @@
       t = start; // so the play loop starts from here, not from the old "now"
       request({ type: "seek", t: start });
     }
+    // Ongoing: to the end of the timeline, the amount given per hour.
+    const duration = ongoing ? Math.max(0, ready.end - start) : Math.max(0, continuousHours) * 3600;
+    const per = ongoing ? duration / 3600 : 1;
     request({
       type: "release",
       x: draft.x,
@@ -395,11 +410,11 @@
       mesh: draft.mesh ? $state.snapshot(draft.mesh) : undefined,
       line: draft.line ? $state.snapshot(draft.line) : undefined,
       start,
-      duration: Math.max(0, continuousHours) * 3600,
-      mass,
+      duration,
+      mass: mass * per,
       halfLife: halfLifeHours ? halfLifeHours * 3600 : null,
       kd: kdLPerKg && kdLPerKg > 0 ? kdLPerKg : null,
-      ...(chosen ? { substance: chosen.id, amount: amount && amount > 0 ? amount : chosen.amount.default } : {}),
+      ...(chosen ? { substance: chosen.id, amount: (amount && amount > 0 ? amount : chosen.amount.default) * per } : {}),
       ...(chosen?.cleanup ? { boom, ...(skim ? { skim: { rated_m3_h: Math.max(0, skimRated), delay_h: skimDelay === null ? null : Math.max(0, skimDelay) } } : {}) } : {}),
     });
     if (chosen && substance?.id !== chosen.id) part = 0;
@@ -493,6 +508,7 @@
     try {
       // The main reach: the cycle's first river-routing reach (the publisher's own choice).
       const index = (await fetch(`${cycle}/index.json`, { cache: "no-store" }).then((r) => r.json())) as Index;
+      whatif = index.whatif ?? null;
       const main = (index.reaches.find((x) => x.kind === "river-routing") ?? index.reaches[0]).id;
       const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
       reach = new Reach(geometry);
@@ -576,6 +592,18 @@
       <h1>{text.title}</h1>
       <p class="disclaimer">{text.disclaimer}</p>
       <p class="pages"><a href={`validation/?region=${region}`}>{text.review_nav}</a> <a href={`editor/?region=${region}`}>{text.editor_nav}</a></p>
+      {#if whatifId}
+        <div class="whatif">
+          <strong>{text.whatif_banner.replace("{title}", whatif?.title || whatifId)}</strong>
+          <a href={`?region=${region}`}>{text.whatif_live}</a>
+          {#if whatif}
+            <ul>
+              {#each whatif.edits as e}<li class:not={!e.made}>{e.edit}: {e.made ? e.how : `${text.whatif_not_made} ${e.why}`}</li>{/each}
+              {#each whatif.assumptions as a}<li class="assume">{a}</li>{/each}
+            </ul>
+          {/if}
+        </div>
+      {/if}
     </div>
   </header>
 
@@ -615,8 +643,13 @@
             </label>
           {/if}
           {#if chosen}
-            <label>{chosen.amount.unit === "kg" ? text.release_mass : chosen.kind === "oil" ? text.release_volume_oil : text.release_volume_effluent} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
-            <label>{chosen.kind === "oil" ? text.release_continuous : text.release_outfall_hours} <input type="number" min="0" bind:value={continuousHours} /></label>
+            <label>{chosen.amount.unit === "kg" ? text.release_mass : chosen.kind === "oil" ? text.release_volume_oil : text.release_volume_effluent}{ongoing ? text.release_per_hour : ""} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
+            <label><input type="checkbox" bind:checked={ongoing} /> {text.release_ongoing}</label>
+            {#if ongoing}
+              <span class="note">{text.release_ongoing_note.replace("{hours}", String(ongoingHours())).replace("{total}", ((amount && amount > 0 ? amount : chosen.amount.default) * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " " + chosen.amount.unit)}</span>
+            {:else}
+              <label>{chosen.kind === "oil" ? text.release_continuous : text.release_outfall_hours} <input type="number" min="0" bind:value={continuousHours} /></label>
+            {/if}
             {#if chosen.cleanup}
               <label><input type="checkbox" bind:checked={boom} /> {text.cleanup_boom.replace("{ms}", chosen.cleanup.boom_m_s.toFixed(2))}</label>
               <label><input type="checkbox" bind:checked={skim} /> {text.cleanup_skim}</label>
@@ -628,8 +661,13 @@
             {/if}
             <span class="note">{chosen.note} {chosen.floats ? text.release_floats_depth_mean : ""} {substance && substance.id !== chosen.id ? text.release_one_at_a_time : ""}</span>
           {:else}
-            <label>{text.release_mass} <input type="number" min="0" bind:value={mass} /></label>
-            <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
+            <label>{text.release_mass}{ongoing ? text.release_per_hour : ""} <input type="number" min="0" bind:value={mass} /></label>
+            <label><input type="checkbox" bind:checked={ongoing} /> {text.release_ongoing}</label>
+            {#if ongoing}
+              <span class="note">{text.release_ongoing_note.replace("{hours}", String(ongoingHours())).replace("{total}", (mass * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " kg")}</span>
+            {:else}
+              <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
+            {/if}
             <label>{text.release_half_life} <input type="number" min="0" bind:value={halfLifeHours} /></label>
             <label>{text.release_kd} <input type="number" min="0" bind:value={kdLPerKg} /></label>
             {#if substance}<span class="note">{text.release_one_at_a_time}</span>{/if}
@@ -820,6 +858,10 @@
   h1 { font-size: 1.05rem; margin: 0; }
   .disclaimer { font-size: 0.75rem; opacity: 0.8; margin: 4px 0 0; }
   .pages { font-size: 0.75rem; margin: 4px 0 0; display: flex; gap: 0.9rem; }
+  .whatif { font-size: 0.75rem; margin: 6px 0 0; padding: 4px 6px; border-left: 3px solid var(--warn-on-dark); }
+  .whatif a { margin-left: 0.6rem; }
+  .whatif ul { margin: 2px 0 0; padding-left: 1rem; max-height: 6rem; overflow: auto; }
+  .whatif .not, .whatif .assume { opacity: 0.75; }
   .panel { position: absolute; left: 12px; right: 12px; bottom: 12px; background: var(--ground-veil-strong); padding: 10px 12px; border-radius: 8px; display: grid; gap: 8px; font-size: 0.85rem; }
   .error { color: var(--warn-on-dark); }
   .modes, .play, .release { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }

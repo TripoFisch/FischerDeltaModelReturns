@@ -254,3 +254,15 @@ def test_a_release_what_if_is_published_beside_the_live_forecast(tmp_path, monke
     assert listing["whatifs"][0]["id"] == jid and listing["whatifs"][0]["path"] == f"{jid}/current/"
     assert "skill" not in index  # nothing kept in the ledger
     assert not (jobs / jid / "work").exists()
+
+
+def test_a_release_is_changed_only_where_its_change_can_be_carried_on():
+    region = ROOT / "regions" / "sf-bay-delta"
+    edits = [{"change": "dam-release", "reach": "river", "flow_m3s": 400.0, "from": "2026-12-01T00:00Z", "to": None},
+             {"change": "dam-release", "reach": "american", "flow_m3s": 100.0, "from": "2026-12-01T00:00Z"},
+             {"change": "dam-release", "reach": "delta", "flow_m3s": 100.0, "from": "2026-12-01T00:00Z"},
+             {"change": "levee-breach", "island": "atlantis", "at": "2026-12-01T00:00Z"}]
+    releases, breaches, out = whatif.scenario_of(region, edits)
+    assert [r.reach for r in releases] == ["river"] and releases[0].end is None
+    assert [o["made"] for o in out] == [True, False, False, False]
+    assert "joins river" in out[1]["why"] and "islands.toml" in out[3]["why"]

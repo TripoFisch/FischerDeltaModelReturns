@@ -286,7 +286,7 @@ Only the owner can send it to the runner. The owner's key is entered once in the
 - its `change`;
 - `departs`: true where the edit leaves its sources. A law chosen from the maths register keeps the register's source; a changed value or boundary departs.
 
-**The three kinds of change:**
+**The kinds of change:** three the editor makes from a block's drawer, and two scenarios (#130).
 - **`change: "law"`:**
   - `process`;
   - `published`: the law the published model uses;
@@ -303,13 +303,56 @@ Only the owner can send it to the runner. The owner's key is entered once in the
   - `published`: where the port's quantity is supplied from. That is a `boundary:<kind>:<site>`, another block, or a source;
   - `to`.
 
-**Sending to the runner.** The editor POSTs the specification to `runner/whatif`, relative to the app's root: `/sturgeon/<region>/runner/whatif`. It sends `Content-Type: application/json` and `Authorization: Bearer <owner's key>`. #130 defines the runner's side.
+- **`change: "dam-release"`** (no `block`):
+  - `reach`: a river-routing reach with a release gauge (its dam's release, the reach's top);
+  - `flow_m3s`: the release, m³/s, 0 to 20,000;
+  - `from`, `to`: UTC times such as `"2026-12-01T12:00Z"`; `to` null or absent: to the end of the forecast.
+
+  The release is set to that flow over that time, in place of what was measured or forecast, and the difference is carried down the reach at the wave's speed, unchanged in size, to every gauge below it (fdmr_runner.scenario). Where the reach's last gauge is one of the Delta's live inputs, the Delta's run takes the same difference there. A change before the cycle's window (14 days back) is not seen.
+- **`change: "levee-breach"`** (no `block`):
+  - `island`: an island in the region's `islands.toml`;
+  - `at`: when the levee fails, UTC;
+  - `width_m`, `invert_m` (optional): the breach's width and the level of its bottom, m NAVD88, in place of the island's own.
+
+  The island is added to the Delta's run as DWR adds its own restoration breaches: a basin with its area against level, starting dry at its floor, behind a weir that opens at `at` (fdmr_plugins.dsm2.breach). It fills through the breach, then takes and gives water on every tide. A breach runs on our own solver.
+
+**Sending to the runner.** The editor POSTs the specification to `runner/whatif`, relative to the app's root: `/sturgeon/<region>/runner/whatif`. It sends `Content-Type: application/json` and `Authorization: Bearer <owner's key>`. The runner's side is `fdmr_runner.whatif`, behind the viewer's Caddy (runner/web/Caddyfile).
 
 | The runner answers | Meaning | What the editor shows |
 |---|---|---|
-| `202` with `{"id", "status"}` | Queued | That id and status |
-| `401` or `403` | The key is refused | That the key is refused |
-| `404` or `405` | No such endpoint yet | That the runner does not take what-ifs yet |
+| `202` with `{"id", "status": "queued", "status_url"}` | Queued | That id and status |
+| `400` with `{"error", "problems": [...]}` | The specification is not valid | Its problems |
+| `401` or `403` | The key is missing or refused | That the key is refused |
+| `404` or `405` | No such endpoint | That the runner does not take what-ifs |
+| `411`, `413` | No length given, or larger than 1 MB | That it failed |
+| `429` | Five what-ifs are already waiting | To try later |
+
+`GET runner/whatif/<id>` (`status_url`, relative to the app's root) gives the job's status; anyone may read it. Its fields are `id`, `status` (`queued`, `running`, `done`, `failed`), `region`, `title`, `received`, `edits` (how many), and then `started`; `finished` and `seconds`; with `done`, `published` (the file set's folder, relative to the app's root, such as `data/sf-bay-delta/whatif/<id>/current/`) and `edits` (each edit's outcome, below); with `failed`, `error`.
+
+Jobs run one at a time, the oldest first, every five minutes at most, and only while no cycle is running. One that reaches the Delta runs the Delta again, which takes up to an hour.
+
+## What-ifs (#130)
+
+A what-if's result is a cycle like the live one, in a folder of its own beside it: `data/<region>/whatif/<id>/current/index.json`, with the same files. The viewer opens it at `?whatif=<id>` (with `region=` as usual) and says it is a what-if. Its `index.json` adds:
+
+```
+"whatif": {"id": "20261129T2140Z-a1b2c3", "title": "...", "received": "...", "base": {...},
+           "edits": [{"edit": "river: release set to 600 m3/s", "made": true, "how": "..."},
+                     {"edit": "delta: port ...", "made": false, "why": "..."}],
+           "assumptions": ["the Bay, the coast and the canals are the live forecast's: ..."]}
+```
+
+**How each edit is made.** The region's data are copied for the job, and:
+- a `value` is set in the copy where `file` and `at` say, as "Propose as a change" sets it;
+- a `law` is made where the runner chooses that law: a river reach's channel or dispersion (as a trial runs other maths), and the Delta's flow (`saint-venant-preissmann`: our own solver, dsm2.toml `flows`);
+- a `port`'s input is not changed;
+- the scenarios as above.
+
+Each edit's outcome says whether it was made, and how or why not. If none could be made, the job fails.
+
+**What runs.** The rivers always run again. The Delta runs again only where the what-if reaches it: a breach, a release carried into one of its inputs, an edit to its data or its flow law. Otherwise the live Delta run is linked in, as are the Bay, the coast and the canals. Nothing of a what-if goes into the prediction ledger.
+
+`data/<region>/whatif/index.json` lists the region's what-ifs, the newest first: `{"format": "fdmr-whatifs", "whatifs": [{"id", "title", "finished", "path", "edits"}]}`. `path` is relative to that folder. The newest ten are kept.
 
 **Proposing as a change.** The editor turns the edits into a patch to the region's own data files, ready for `git apply` in a checkout and a pull request.
 - **What it reads:** the files under `region-data/<region>/`, the build's copy of `regions/<region>/**/*.toml` (ui/vite.config.ts).
