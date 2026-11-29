@@ -25,7 +25,7 @@ from urllib.parse import urlencode
 from fdmr_store import Store, Value
 
 from .http import HttpJsonClient, JsonClient
-from .units import AF, CFS, FT, PST
+from .units import AF, CFS, FT, MPH, PLAUSIBLE, PST
 
 BASE = "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet"
 SOURCE = "cdec"
@@ -76,6 +76,11 @@ SENSORS = {
     # Water held behind a dam: m3 (CDEC reports acre-feet; 1 acre-foot is 1,233.48 m3).
     "reservoir_storage": Sensor(15, "m3", {"AF": lambda v: v * AF}, (0.0, 1.0e11), 1.0e11),
     "reservoir_inflow": Sensor(76, "m3/s", {"CFS": lambda q: q * CFS}, (-1_000.0, 20_000.0), 20_000.0),
+    # Wind at a station's own anemometer height (CDEC does not give it): its
+    # speed, and the direction it blows from, degrees from north. Gusts are
+    # real and direction wraps round, so only the impossible is screened.
+    "wind_speed": Sensor(9, "m/s", {"MPH": lambda v: v * MPH}, PLAUSIBLE["wind_speed"], 60.0),
+    "wind_direction": Sensor(10, "deg", {"DEG": lambda v: v}, PLAUSIBLE["wind_direction"], 360.0),
 }
 
 

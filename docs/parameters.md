@@ -4,13 +4,6 @@ Every number the model is set with: in each region's settings and among the mode
 
 ## Region rhine-meuse
 
-### flood_stages.toml
-
-| Where | Setting | Value | Note and source |
-| --- | --- | --- | --- |
-| | **`gauges[1]`** | | Lobith: 12 m above NAP, the floodplains begin to flood ([rws2024rijn](references.md#rws2024rijn)), set against the station's measured level (NAP). Position: Rijkswaterstaat's catalogue (ETRS89), read 29 Nov 2026. |
-| [29](../regions/rhine-meuse/flood_stages.toml#L29) | `gauges[1]`<br>`stage_m.minor` | `12.0` |  |
-
 ### region.toml
 
 | Where | Setting | Value | Note and source |
@@ -79,12 +72,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [62](../regions/sf-bay-delta/bay.toml#L62) | `mesh.open_sea`<br>`deeper_than_m` | `15.0` |  |
 | | **`mesh.handoffs[1]`** | | Edges on the cut hand over to the Delta (region.toml's delta-to-bay handoff): the boundary edges within about a kilometre of it. |
 | [68](../regions/sf-bay-delta/bay.toml#L68) | `mesh.handoffs[1]`<br>`east_of` | `-121.802` |  |
-| | **`layers`** | | Salinity and temperature in layers as well as depth-averaged (issue #122): NOAA's own 20 even sigma layers (read from its files' siglev, checked 28 Nov 2026) remapped to these by conservative overlap (fdmr_plugins.layers), so their depth mean is the depth-averaged field exactly. Interfaces are fractions of the local depth, surface 0 to bed 1. Why this scheme: - sigma, as NOAA's own: every place has all three layers, on the shoals as in the channels, each following the bed, and no layer is ever empty; - three: the fewest that tell the water at the surface from the water at the bed with water between them. Stratification is the difference between the top and the bottom of the water, and that is what the layers are for; - equal thirds: each takes six or seven of NOAA's layers, so no published layer is one model cell, and the depth mean is the plain mean of the three. Judged against USGS's cruise profiles (tools/validation/bay_layers), which played no part in choosing it. |
-| [87](../regions/sf-bay-delta/bay.toml#L87) | `layers`<br>`bounds` | `[0.0, 0.333333, 0.666667, 1.0]` |  |
 | | **`quality`** | | Salinity and temperature: NOAA's, corrected each day by the stations' measured misfit (fdmr_runner.bay.correct_quality). NOAA's Bay reads far too salty from Carquinez Strait into Suisun Bay (31 psu at Martinez against 14 measured, issue #6). Each day, at each station, the measured daily mean less NOAA's at the station's node is spread over the mesh along the water, weighted by inverse distance squared; past the last measured day each station's mean misfit over its last three days is held. The summary in the index gives each station's mean misfit, and the miss left there when the correction is made from the other stations alone.  Measured values are depth means where a station has two sensors (the mean of the upper and lower), like the model's depth-averaged fields. Conductance is turned to salinity by PSS-78. Stations and sensors: USGS's San Francisco Bay continuous network and CDEC, checked 25 Nov 2026; coordinates from USGS monitoring-locations and CDEC station pages. |
-| [106](../regions/sf-bay-delta/bay.toml#L106) | `quality`<br>`near_m` | `2000.0` | a station further than this from every node is not used |
+| [86](../regions/sf-bay-delta/bay.toml#L86) | `quality`<br>`near_m` | `2000.0` | a station further than this from every node is not used |
 | | **`currents_check`** | | The mesh's currents checked against measured surface currents (issue #8): the US IOOS high-frequency radar network's 500 m West Coast product, hourly, through NOAA CoastWatch's ERDDAP (checked 26 Nov 2026: current to within hours; licence "may be used and redistributed for free but is not intended for legal use"; [hfradar](references.md#hfradar); Terrill et al. 2006, Proc. MTS/IEEE Oceans, [terrill2006](references.md#terrill2006)). It covers the Central Bay and the Golden Gate, 37.79-37.90 N; San Pablo Bay has none. Box: south, north, west, east (degrees). |
-| [355](../regions/sf-bay-delta/bay.toml#L355) | `currents_check`<br>`near_m` | `400.0` |  |
+| [335](../regions/sf-bay-delta/bay.toml#L335) | `currents_check`<br>`near_m` | `400.0` |  |
 
 ### blooms.toml
 
@@ -136,42 +127,40 @@ Every number the model is set with: in each region's settings and among the mode
 | [247](../regions/sf-bay-delta/dsm2.toml#L247) | `fixed[1]`<br>`value` | `5.0` |  |
 | | **`fixed[2]`** | | See the note on `fixed[1]`. |
 | [251](../regions/sf-bay-delta/dsm2.toml#L251) | `fixed[2]`<br>`value` | `7.02` |  |
-| | **`shadow`** | | Our own solver beside HYDRO in every live Delta cycle (fdmr_runner.shadow, #120): over the run's last `days` days, from HYDRO's state there, with DWR's gates operated by DWR's rules, then DWR's QUAL on its flows, compared with HYDRO's at every check above and published as shadow.json. HYDRO stays the published model. 21 days: the run's 14-day forecast and the week of measured inputs before it, so the shadow is judged against what was measured too. Measured on the runner at 14 days (29 Nov 2026, tools/validation/solver/README.md): 73 s and at most 0.84 GB held; 21 days scales to about 110 s and 1.3 GB, well inside the container's 8 GB. No table, no shadow. |
-| [478](../regions/sf-bay-delta/dsm2.toml#L478) | `shadow`<br>`days` | `21` |  |
 | | **`temperature.scalars`** | | QUAL's heat-budget constants: the Delta's place (degrees, west positive, and the Pacific time zone's meridian), elevation (ft), and QUAL2E's textbook values for dust in the air and evaporation (ft/hr/inHg, and per mph of wind; [brown1987qual2e](references.md#brown1987qual2e)). |
-| [557](../regions/sf-bay-delta/dsm2.toml#L557) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
-| [558](../regions/sf-bay-delta/dsm2.toml#L558) | `temperature.scalars`<br>`elev` | `5.0` |  |
-| [559](../regions/sf-bay-delta/dsm2.toml#L559) | `temperature.scalars`<br>`dust_attcoeff` | `0.06` |  |
-| [560](../regions/sf-bay-delta/dsm2.toml#L560) | `temperature.scalars`<br>`evapcoeff_a` | `0.00068` |  |
-| [561](../regions/sf-bay-delta/dsm2.toml#L561) | `temperature.scalars`<br>`evapcoeff_b` | `0.00027` |  |
+| [565](../regions/sf-bay-delta/dsm2.toml#L565) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
+| [566](../regions/sf-bay-delta/dsm2.toml#L566) | `temperature.scalars`<br>`elev` | `5.0` |  |
+| [567](../regions/sf-bay-delta/dsm2.toml#L567) | `temperature.scalars`<br>`dust_attcoeff` | `0.06` |  |
+| [568](../regions/sf-bay-delta/dsm2.toml#L568) | `temperature.scalars`<br>`evapcoeff_a` | `0.00068` |  |
+| [569](../regions/sf-bay-delta/dsm2.toml#L569) | `temperature.scalars`<br>`evapcoeff_b` | `0.00027` |  |
 | | **`sediment`** | | Suspended sediment (issue #16): DSM2's General Transport Model on HYDRO's flows (fdmr_plugins.dsm2.sediment, runner/dsm2/gtm-sediment.patch). One class of mud, with the calibrated values of Achete, van der Wegen, Roelvink and Jaffe (2015, [achete2015](references.md#achete2015), section 3.1 and table 1), whose Delta model is the closest published to this one: settling velocity ws        0.25 mm/s   (their sensitivity range 0.15-0.38) critical shear for erosion  0.25 Pa     (range 0.125-0.5; the parameter their results were most sensitive to; replaced below by the Delta's own cores) erosion rate M              1e-4 kg/m2/s (range 2.5e-5 to 1e-2; least sensitive), in Partheniades' form ([partheniades1965](references.md#partheniades1965)) deposition at any shear stress (their section 2.1), and a bed that starts bare (their section 3.4: mud laid everywhere at the start takes years to rework). GTM's grain size only enters through its formulas the settings replace; it is the Stokes diameter of that settling velocity in 10 degC water, sqrt(18 nu ws / ((s - 1) g)) = 0.019 mm, so GTM's own sums agree. |
-| [693](../regions/sf-bay-delta/dsm2.toml#L693) | `sediment`<br>`diameter_mm` | `0.019` |  |
-| [697](../regions/sf-bay-delta/dsm2.toml#L697) | `sediment.scalars`<br>`ero_coef` | `0.0001` | Achete et al.'s erosion rate M, kg/m2/s (above). |
-| [699](../regions/sf-bay-delta/dsm2.toml#L699) | `sediment.scalars`<br>`sed_settling` | `0.00025` | Achete et al.'s settling velocity ws, m/s (above). |
-| [707](../regions/sf-bay-delta/dsm2.toml#L707) | `sediment.scalars`<br>`sed_tau_erosion` | `0.13` | The bed's critical shear stress for erosion: 0.13 Pa, the mean of Schoellhamer et al.'s erosion-chamber cores in the Delta's own bed ([schoellhamer2017](references.md#schoellhamer2017), Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa in upper Cache Slough, 10 cores; (15 x 0.14 + 10 x 0.11) / 25 = 0.128), in place of Achete et al.'s 0.25 Pa (calibrated for the whole Bay-Delta). Checked 27 Nov 2026 over 14 days against all five sediment checks below: better at every one (#24). |
-| [711](../regions/sf-bay-delta/dsm2.toml#L711) | `sediment.scalars`<br>`sed_bed_initial` | `0.0` | A bare bed at the start, kg/m2 (Achete et al., above). |
-| [733](../regions/sf-bay-delta/dsm2.toml#L733) | `sediment.constants`<br>`drainage` | `20` | DWR's 20 mg/L in the islands' drainage returns ([dwr2019ar](references.md#dwr2019ar), chapter 4; above). |
+| [701](../regions/sf-bay-delta/dsm2.toml#L701) | `sediment`<br>`diameter_mm` | `0.019` |  |
+| [705](../regions/sf-bay-delta/dsm2.toml#L705) | `sediment.scalars`<br>`ero_coef` | `0.0001` | Achete et al.'s erosion rate M, kg/m2/s (above). |
+| [707](../regions/sf-bay-delta/dsm2.toml#L707) | `sediment.scalars`<br>`sed_settling` | `0.00025` | Achete et al.'s settling velocity ws, m/s (above). |
+| [715](../regions/sf-bay-delta/dsm2.toml#L715) | `sediment.scalars`<br>`sed_tau_erosion` | `0.13` | The bed's critical shear stress for erosion: 0.13 Pa, the mean of Schoellhamer et al.'s erosion-chamber cores in the Delta's own bed ([schoellhamer2017](references.md#schoellhamer2017), Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa in upper Cache Slough, 10 cores; (15 x 0.14 + 10 x 0.11) / 25 = 0.128), in place of Achete et al.'s 0.25 Pa (calibrated for the whole Bay-Delta). Checked 27 Nov 2026 over 14 days against all five sediment checks below: better at every one (#24). |
+| [719](../regions/sf-bay-delta/dsm2.toml#L719) | `sediment.scalars`<br>`sed_bed_initial` | `0.0` | A bare bed at the start, kg/m2 (Achete et al., above). |
+| [741](../regions/sf-bay-delta/dsm2.toml#L741) | `sediment.constants`<br>`drainage` | `20` | DWR's 20 mg/L in the islands' drainage returns ([dwr2019ar](references.md#dwr2019ar), chapter 4; above). |
 | | **`sediment.water[1]`** | | Where each series comes from. Turbidity becomes SSC through Achete et al.'s relation for that part of the Delta (section 4.5), log10(SSC) = a log10(T) + b: north a = 0.85, b = 0.35; southern a = 1.16, b = 0.27. The relations are USGS's (personal communication to the authors, 2014) and the paper does not say whether its turbidity was FNU or NTU; each gauge's own unit is named below, and both are read as the paper's turbidity. Of USGS's Delta gauges only Freeport reports turbidity live (checked 26 Nov 2026: its "BGC PROJECT" sensor); the rest come from CDEC. The sea end uses USGS's own continuous SSC at Benicia Bridge, 4 km up from DSM2's Martinez boundary: the mean of its sensors 71 ft and 19 ft above the bed. |
-| [750](../regions/sf-bay-delta/dsm2.toml#L750) | `sediment.water[1]`<br>`relation.a` | `0.85` |  |
-| [750](../regions/sf-bay-delta/dsm2.toml#L750) | `sediment.water[1]`<br>`relation.b` | `0.35` |  |
+| [758](../regions/sf-bay-delta/dsm2.toml#L758) | `sediment.water[1]`<br>`relation.a` | `0.85` |  |
+| [758](../regions/sf-bay-delta/dsm2.toml#L758) | `sediment.water[1]`<br>`relation.b` | `0.35` |  |
 | | **`sediment.water[2]`** | | See the note on `sediment.water[1]`. |
-| [759](../regions/sf-bay-delta/dsm2.toml#L759) | `sediment.water[2]`<br>`relation.a` | `1.16` |  |
-| [759](../regions/sf-bay-delta/dsm2.toml#L759) | `sediment.water[2]`<br>`relation.b` | `0.27` |  |
+| [767](../regions/sf-bay-delta/dsm2.toml#L767) | `sediment.water[2]`<br>`relation.a` | `1.16` |  |
+| [767](../regions/sf-bay-delta/dsm2.toml#L767) | `sediment.water[2]`<br>`relation.b` | `0.27` |  |
 | | **`sediment_checks[1]`** | | Measured turbidity to check GTM's SSC against, through the same relations for each station's part of the Delta (Achete et al. 2015, section 4.5: central/western a = 0.91, b = 0.29; central/eastern a = 0.72, b = 0.26; eastern a = 0.914, b = 0.29). Which part each station is in is FDMR's reading of the paper's areas, not the paper's own list. Rio Vista and Mallard Island are two of the paper's own three check stations. |
-| [785](../regions/sf-bay-delta/dsm2.toml#L785) | `sediment_checks[1]`<br>`relation.a` | `0.85` |  |
-| [785](../regions/sf-bay-delta/dsm2.toml#L785) | `sediment_checks[1]`<br>`relation.b` | `0.35` |  |
+| [793](../regions/sf-bay-delta/dsm2.toml#L793) | `sediment_checks[1]`<br>`relation.a` | `0.85` |  |
+| [793](../regions/sf-bay-delta/dsm2.toml#L793) | `sediment_checks[1]`<br>`relation.b` | `0.35` |  |
 | | **`sediment_checks[2]`** | | See the note on `sediment_checks[1]`. |
-| [796](../regions/sf-bay-delta/dsm2.toml#L796) | `sediment_checks[2]`<br>`relation.a` | `0.91` |  |
-| [796](../regions/sf-bay-delta/dsm2.toml#L796) | `sediment_checks[2]`<br>`relation.b` | `0.29` |  |
+| [804](../regions/sf-bay-delta/dsm2.toml#L804) | `sediment_checks[2]`<br>`relation.a` | `0.91` |  |
+| [804](../regions/sf-bay-delta/dsm2.toml#L804) | `sediment_checks[2]`<br>`relation.b` | `0.29` |  |
 | | **`sediment_checks[3]`** | | See the note on `sediment_checks[1]`. |
-| [807](../regions/sf-bay-delta/dsm2.toml#L807) | `sediment_checks[3]`<br>`relation.a` | `0.72` |  |
-| [807](../regions/sf-bay-delta/dsm2.toml#L807) | `sediment_checks[3]`<br>`relation.b` | `0.26` |  |
+| [815](../regions/sf-bay-delta/dsm2.toml#L815) | `sediment_checks[3]`<br>`relation.a` | `0.72` |  |
+| [815](../regions/sf-bay-delta/dsm2.toml#L815) | `sediment_checks[3]`<br>`relation.b` | `0.26` |  |
 | | **`sediment_checks[4]`** | | See the note on `sediment_checks[1]`. |
-| [818](../regions/sf-bay-delta/dsm2.toml#L818) | `sediment_checks[4]`<br>`relation.a` | `1.16` |  |
-| [818](../regions/sf-bay-delta/dsm2.toml#L818) | `sediment_checks[4]`<br>`relation.b` | `0.27` |  |
+| [826](../regions/sf-bay-delta/dsm2.toml#L826) | `sediment_checks[4]`<br>`relation.a` | `1.16` |  |
+| [826](../regions/sf-bay-delta/dsm2.toml#L826) | `sediment_checks[4]`<br>`relation.b` | `0.27` |  |
 | | **`sediment_checks[5]`** | | See the note on `sediment_checks[1]`. |
-| [829](../regions/sf-bay-delta/dsm2.toml#L829) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
-| [829](../regions/sf-bay-delta/dsm2.toml#L829) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
+| [837](../regions/sf-bay-delta/dsm2.toml#L837) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
+| [837](../regions/sf-bay-delta/dsm2.toml#L837) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
 
 ### experiments.toml
 
@@ -212,506 +201,6 @@ Every number the model is set with: in each region's settings and among the mode
 | [85](../regions/sf-bay-delta/fishing.toml#L85) | `green_sturgeon`<br>`months` | `[2, 3, 4, 5, 6, 7, 8, 9, 10]` | In the estuary from spring through autumn (Kelly et al. 2007, [kelly2007](references.md#kelly2007)); in the lower estuary more often February-March and June-September, present all months (Chapman et al. 2019, [chapman2019](references.md#chapman2019)). FDMR flags April-October, and February-March. |
 | [90](../regions/sf-bay-delta/fishing.toml#L90) | `green_sturgeon`<br>`temperature_c` | `[11.9, 21.9]` | The ranges they were tracked in (Kelly et al. 2007; Moser and Lindley 2007, as compiled by Heublein et al. 2017, p. 21): 11.9-21.9 degC, 8.8-32.1 ppt. Ranges observed, not preferences: Kelly et al. found "no apparent preferences". |
 | [91](../regions/sf-bay-delta/fishing.toml#L91) | `green_sturgeon`<br>`salinity_psu` | `[8.8, 32.1]` | The ranges they were tracked in (Kelly et al. 2007; Moser and Lindley 2007, as compiled by Heublein et al. 2017, p. 21): 11.9-21.9 degC, 8.8-32.1 ppt. Ranges observed, not preferences: Kelly et al. found "no apparent preferences". |
-
-### flood_stages.toml
-
-| Where | Setting | Value | Note and source |
-| --- | --- | --- | --- |
-| | **`gauges[1]`** | | San Francisco, Golden Gate (NOAA tide station 9414290): the Weather Service's minor coastal flood level, from NOAA CO-OPS's station metadata ([noaa_coops_mdapi](references.md#noaa_coops_mdapi)): nws_minor 13.02 ft above the station datum; MLLW is 1.822 m above it (its datums, 1983-2001 epoch), so 2.146 m above MLLW, the datum of the station's water level as the model's store keeps it. No moderate or major level is published. Compared with the station's own measured level only. |
-| [46](../regions/sf-bay-delta/flood_stages.toml#L46) | `gauges[1]`<br>`stage_m.minor` | `2.146` |  |
-| | **`gauges[2]`** | | Alameda (NOAA tide station 9414750): NOAA's derived high-tide-flooding thresholds (CO-OPS floodlevels.json nos_minor 11.83, nos_moderate 12.75, nos_major 14.03 ft above the station datum; [noaa_coops_mdapi](references.md#noaa_coops_mdapi)), made by Sweet et al. (2018, [sweet2018htf](references.md#sweet2018htf)): minor 1.04 GT + 0.50 m above MLLW, moderate + 0.80, major + 1.17. MLLW is 3.33 ft above the station datum (1983-2001 epoch), so these are metres above MLLW, the datum of the station's water level as the store keeps it. No Weather Service level is published here. Compared with the station's own measured level only. |
-| [67](../regions/sf-bay-delta/flood_stages.toml#L67) | `gauges[2]`<br>`stage_m.minor` | `2.591` |  |
-| [67](../regions/sf-bay-delta/flood_stages.toml#L67) | `gauges[2]`<br>`stage_m.moderate` | `2.871` |  |
-| [67](../regions/sf-bay-delta/flood_stages.toml#L67) | `gauges[2]`<br>`stage_m.major` | `3.261` |  |
-| | **`gauges[3]`** | | Port Chicago (NOAA tide station 9415144): NOAA's derived high-tide-flooding thresholds (CO-OPS floodlevels.json nos_minor 10.74, nos_moderate 11.67, nos_major 12.94 ft above the station datum; [noaa_coops_mdapi](references.md#noaa_coops_mdapi)), made by Sweet et al. (2018, [sweet2018htf](references.md#sweet2018htf)): minor 1.04 GT + 0.50 m above MLLW, moderate + 0.80, major + 1.17. MLLW is 3.99 ft above the station datum (1983-2001 epoch), so these are metres above MLLW, the datum of the station's water level as the store keeps it. No Weather Service level is published here. Compared with the station's own measured level only. |
-| [88](../regions/sf-bay-delta/flood_stages.toml#L88) | `gauges[3]`<br>`stage_m.minor` | `2.057` |  |
-| [88](../regions/sf-bay-delta/flood_stages.toml#L88) | `gauges[3]`<br>`stage_m.moderate` | `2.341` |  |
-| [88](../regions/sf-bay-delta/flood_stages.toml#L88) | `gauges[3]`<br>`stage_m.major` | `2.728` |  |
-| | **`gauges[4]`** | | Point Reyes (NOAA tide station 9415020): NOAA's derived high-tide-flooding thresholds (CO-OPS floodlevels.json nos_minor 11.59, nos_moderate 12.52, nos_major 13.79 ft above the station datum; [noaa_coops_mdapi](references.md#noaa_coops_mdapi)), made by Sweet et al. (2018, [sweet2018htf](references.md#sweet2018htf)): minor 1.04 GT + 0.50 m above MLLW, moderate + 0.80, major + 1.17. MLLW is 3.96 ft above the station datum (1983-2001 epoch), so these are metres above MLLW, the datum of the station's water level as the store keeps it. No Weather Service level is published here. Compared with the station's own measured level only. |
-| [109](../regions/sf-bay-delta/flood_stages.toml#L109) | `gauges[4]`<br>`stage_m.minor` | `2.326` |  |
-| [109](../regions/sf-bay-delta/flood_stages.toml#L109) | `gauges[4]`<br>`stage_m.moderate` | `2.609` |  |
-| [109](../regions/sf-bay-delta/flood_stages.toml#L109) | `gauges[4]`<br>`stage_m.major` | `2.996` |  |
-| | **`gauges[5]`** | | Sacramento River above Bend Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [125](../regions/sf-bay-delta/flood_stages.toml#L125) | `gauges[5]`<br>`stage_ft.action` | `22.0` |  |
-| [125](../regions/sf-bay-delta/flood_stages.toml#L125) | `gauges[5]`<br>`stage_ft.minor` | `27.0` |  |
-| [125](../regions/sf-bay-delta/flood_stages.toml#L125) | `gauges[5]`<br>`stage_ft.moderate` | `29.5` |  |
-| [125](../regions/sf-bay-delta/flood_stages.toml#L125) | `gauges[5]`<br>`stage_ft.major` | `31.0` |  |
-| [127](../regions/sf-bay-delta/flood_stages.toml#L127) | `gauges[5]`<br>`zero_ft` | `285.77` |  |
-| [128](../regions/sf-bay-delta/flood_stages.toml#L128) | `gauges[5]`<br>`navd88_m` | `87.848` |  |
-| [129](../regions/sf-bay-delta/flood_stages.toml#L129) | `gauges[5]`<br>`highest_crest_ft` | `38.9` |  |
-| [130](../regions/sf-bay-delta/flood_stages.toml#L130) | `gauges[5]`<br>`rating` | `[[19.99, 59109.2], [20.49, 61449.2], [20.99, 63838.8], [21.49, 66278.0], [21.99, 68767.0], [22.49, 71306.0], [22.99, 73895.2], [23.49, 76534.7], [23.99, 79224.7], [24.49, 81965.2], [24.99, 84756.6], [25.49, 87598.9], [25.99, 90492.2], [26.49, 93436.8], [26.99, 96432.7], [27.49, 99480.1], [27.99, 102579.2], [28.49, 105730.0], [28.99, 108932.8], [29.49, 112187.6], [29.99, 115494.6], [30.49, 118854.0], [30.99, 122265.8], [31.49, 125730.1], [31.99, 129247.2], [32.49, 132817.2], [32.99, 136440.1], [33.49, 140116.1], [33.99, 143845.4], [34.49, 147628.0], [34.8, 150000.0]]` |  |
-| [131](../regions/sf-bay-delta/flood_stages.toml#L131) | `gauges[5]`<br>`rating_check.river.rated_mean_m3s` | `181.6` |  |
-| [131](../regions/sf-bay-delta/flood_stages.toml#L131) | `gauges[5]`<br>`rating_check.river.model_mean_m3s` | `181.7` |  |
-| [131](../regions/sf-bay-delta/flood_stages.toml#L131) | `gauges[5]`<br>`rating_check.river.ratio` | `1.0` |  |
-| [131](../regions/sf-bay-delta/flood_stages.toml#L131) | `gauges[5]`<br>`rating_check.river.steps` | `1361` |  |
-| | **`gauges[6]`** | | Bear River near Wheatland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [143](../regions/sf-bay-delta/flood_stages.toml#L143) | `gauges[6]`<br>`stage_ft.action` | `16.0` |  |
-| [143](../regions/sf-bay-delta/flood_stages.toml#L143) | `gauges[6]`<br>`stage_ft.minor` | `24.0` |  |
-| [143](../regions/sf-bay-delta/flood_stages.toml#L143) | `gauges[6]`<br>`stage_ft.moderate` | `32.1` |  |
-| [143](../regions/sf-bay-delta/flood_stages.toml#L143) | `gauges[6]`<br>`stage_ft.major` | `33.1` |  |
-| [145](../regions/sf-bay-delta/flood_stages.toml#L145) | `gauges[6]`<br>`zero_ft` | `71.92` |  |
-| [146](../regions/sf-bay-delta/flood_stages.toml#L146) | `gauges[6]`<br>`navd88_m` | `22.586` |  |
-| [147](../regions/sf-bay-delta/flood_stages.toml#L147) | `gauges[6]`<br>`highest_crest_ft` | `24.28` |  |
-| [148](../regions/sf-bay-delta/flood_stages.toml#L148) | `gauges[6]`<br>`rating` | `[[13.99, 9755.9], [14.49, 10496.1], [14.99, 11269.1], [15.49, 12075.5], [15.99, 12915.8], [16.49, 13790.4], [16.99, 14699.8], [17.49, 15644.5], [17.99, 16625.0], [18.49, 17641.6], [18.99, 18694.8], [19.49, 19785.1], [19.99, 20912.9], [20.49, 22078.6], [20.99, 23282.7], [21.49, 24525.6], [21.99, 25807.7], [22.49, 27129.4], [22.99, 28491.2], [23.49, 29893.4], [23.99, 31336.4], [24.49, 32820.7], [24.99, 34346.6], [25.2, 35000.0]]` |  |
-| [149](../regions/sf-bay-delta/flood_stages.toml#L149) | `gauges[6]`<br>`rating_check.bear.rated_mean_m3s` | `6.8` |  |
-| [149](../regions/sf-bay-delta/flood_stages.toml#L149) | `gauges[6]`<br>`rating_check.bear.model_mean_m3s` | `6.9` |  |
-| [149](../regions/sf-bay-delta/flood_stages.toml#L149) | `gauges[6]`<br>`rating_check.bear.ratio` | `0.996` |  |
-| [149](../regions/sf-bay-delta/flood_stages.toml#L149) | `gauges[6]`<br>`rating_check.bear.steps` | `1364` |  |
-| | **`gauges[7]`** | | Sacramento River at Butte City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [161](../regions/sf-bay-delta/flood_stages.toml#L161) | `gauges[7]`<br>`stage_ft.action` | `88.5` |  |
-| [161](../regions/sf-bay-delta/flood_stages.toml#L161) | `gauges[7]`<br>`stage_ft.minor` | `97.0` |  |
-| [161](../regions/sf-bay-delta/flood_stages.toml#L161) | `gauges[7]`<br>`stage_ft.moderate` | `99.5` |  |
-| [161](../regions/sf-bay-delta/flood_stages.toml#L161) | `gauges[7]`<br>`stage_ft.major` | `100.5` |  |
-| [163](../regions/sf-bay-delta/flood_stages.toml#L163) | `gauges[7]`<br>`zero_ft` | `0.0` |  |
-| [164](../regions/sf-bay-delta/flood_stages.toml#L164) | `gauges[7]`<br>`navd88_m` | `0.0` |  |
-| [165](../regions/sf-bay-delta/flood_stages.toml#L165) | `gauges[7]`<br>`highest_crest_ft` | `90.9` |  |
-| [166](../regions/sf-bay-delta/flood_stages.toml#L166) | `gauges[7]`<br>`rating` | `[[86.4, 65120.0], [86.9, 67410.0], [87.4, 69740.0], [87.9, 72080.0], [88.4, 75740.0], [88.9, 81720.0], [89.4, 88040.0], [89.9, 94710.0], [90.4, 101700.0], [90.9, 109100.0], [91.4, 116900.0], [91.9, 125100.0], [92.4, 133700.0], [92.9, 142700.0], [93.4, 152100.0], [93.9, 162000.0], [94.4, 172400.0], [94.9, 183200.0], [95.3, 192200.0]]` |  |
-| [167](../regions/sf-bay-delta/flood_stages.toml#L167) | `gauges[7]`<br>`rating_check.river.rated_mean_m3s` | `173.3` |  |
-| [167](../regions/sf-bay-delta/flood_stages.toml#L167) | `gauges[7]`<br>`rating_check.river.model_mean_m3s` | `191.5` |  |
-| [167](../regions/sf-bay-delta/flood_stages.toml#L167) | `gauges[7]`<br>`rating_check.river.ratio` | `0.905` |  |
-| [167](../regions/sf-bay-delta/flood_stages.toml#L167) | `gauges[7]`<br>`rating_check.river.steps` | `1363` |  |
-| | **`gauges[8]`** | | Sacramento River at Colusa Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [179](../regions/sf-bay-delta/flood_stages.toml#L179) | `gauges[8]`<br>`stage_ft.action` | `60.9` |  |
-| [179](../regions/sf-bay-delta/flood_stages.toml#L179) | `gauges[8]`<br>`stage_ft.minor` | `70.1` |  |
-| [179](../regions/sf-bay-delta/flood_stages.toml#L179) | `gauges[8]`<br>`stage_ft.moderate` | `72.9` |  |
-| [179](../regions/sf-bay-delta/flood_stages.toml#L179) | `gauges[8]`<br>`stage_ft.major` | `73.9` |  |
-| [181](../regions/sf-bay-delta/flood_stages.toml#L181) | `gauges[8]`<br>`zero_ft` | `0.0` |  |
-| [182](../regions/sf-bay-delta/flood_stages.toml#L182) | `gauges[8]`<br>`navd88_m` | `0.0` |  |
-| [183](../regions/sf-bay-delta/flood_stages.toml#L183) | `gauges[8]`<br>`highest_crest_ft` | `70.6` |  |
-| [184](../regions/sf-bay-delta/flood_stages.toml#L184) | `gauges[8]`<br>`rating` | `[[60.8, 0.0], [61.3, 3.0], [61.8, 98.0], [62.3, 407.0], [62.8, 1004.0], [63.3, 1947.0], [63.8, 3284.0], [64.3, 5059.0], [64.8, 7312.0], [65.3, 10080.0], [65.8, 13400.0], [66.3, 17290.0], [66.8, 21800.0], [67.3, 26950.0], [67.8, 32770.0], [68.3, 39280.0], [68.8, 46510.0], [69.3, 54490.0], [69.8, 63230.0], [70.3, 72770.0], [70.8, 83130.0], [71.3, 94320.0], [71.8, 106400.0], [72.3, 119300.0], [72.8, 133100.0], [73.3, 147900.0], [73.8, 163600.0], [74.3, 180200.0], [74.8, 197800.0], [75.3, 216500.0], [75.8, 236100.0], [76.3, 256700.0], [76.8, 278500.0], [77.3, 301200.0], [77.8, 325100.0], [78.3, 350100.0], [78.8, 376100.0], [79.3, 403400.0], [79.8, 431700.0], [80.3, 461200.0], [80.8, 491900.0], [81.3, 523800.0], [81.8, 557000.0], [82.3, 591300.0], [82.8, 626900.0], [83.3, 663700.0], [83.8, 701800.0], [84.3, 741200.0], [84.8, 781800.0], [85.3, 823800.0], [85.8, 867100.0], [86.3, 911800.0], [86.8, 957800.0], [87.3, 1005100.0], [87.8, 1053900.0], [88.3, 1104000.0], [88.8, 1155600.0], [89.3, 1208500.0], [89.8, 1262900.0], [90.3, 1318700.0], [90.8, 1376000.0], [91.3, 1434800.0], [91.8, 1495000.0], [92.3, 1556700.0], [92.8, 1620000.0], [93.3, 1684700.0], [93.8, 1751000.0], [94.3, 1818800.0], [94.8, 1888200.0], [95.3, 1959100.0], [95.8, 2031600.0], [96.3, 2105700.0], [96.8, 2181400.0], [97.3, 2258700.0], [97.8, 2337600.0], [98.3, 2418200.0], [98.8, 2500400.0], [99.3, 2584300.0], [99.8, 2669800.0], [100.0, 2704400.0]]` |  |
-| [185](../regions/sf-bay-delta/flood_stages.toml#L185) | `gauges[8]`<br>`rating_check.river.steps` | `0` |  |
-| | **`gauges[9]`** | | Sacramento River at Moulton Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [197](../regions/sf-bay-delta/flood_stages.toml#L197) | `gauges[9]`<br>`stage_ft.action` | `76.2` |  |
-| [197](../regions/sf-bay-delta/flood_stages.toml#L197) | `gauges[9]`<br>`stage_ft.minor` | `83.8` |  |
-| [197](../regions/sf-bay-delta/flood_stages.toml#L197) | `gauges[9]`<br>`stage_ft.moderate` | `87.6` |  |
-| [197](../regions/sf-bay-delta/flood_stages.toml#L197) | `gauges[9]`<br>`stage_ft.major` | `88.6` |  |
-| [199](../regions/sf-bay-delta/flood_stages.toml#L199) | `gauges[9]`<br>`zero_ft` | `0.0` |  |
-| [200](../regions/sf-bay-delta/flood_stages.toml#L200) | `gauges[9]`<br>`navd88_m` | `0.0` |  |
-| [201](../regions/sf-bay-delta/flood_stages.toml#L201) | `gauges[9]`<br>`highest_crest_ft` | `79.83` |  |
-| [202](../regions/sf-bay-delta/flood_stages.toml#L202) | `gauges[9]`<br>`rating` | `[[76.1, 0.0], [76.9, 883.0], [77.4, 2000.0], [77.9, 3483.0], [78.4, 5233.0], [78.9, 7300.0], [79.4, 9600.0], [79.9, 12300.0], [80.4, 15400.0], [80.9, 18800.0], [81.4, 22633.0], [81.9, 26500.0], [82.4, 30733.0], [82.9, 35333.0], [83.4, 40100.0], [83.9, 45400.0], [84.4, 50600.0], [84.9, 56200.0], [85.4, 62100.0], [85.9, 68267.0], [86.4, 74700.0], [86.9, 81333.0], [87.4, 88100.0], [87.9, 95400.0], [88.4, 102800.0], [88.9, 110433.0], [89.4, 118300.0]]` |  |
-| [203](../regions/sf-bay-delta/flood_stages.toml#L203) | `gauges[9]`<br>`rating_check.river.steps` | `0` |  |
-| | **`gauges[10]`** | | Sacramento River at Colusa Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [215](../regions/sf-bay-delta/flood_stages.toml#L215) | `gauges[10]`<br>`stage_ft.action` | `63.0` |  |
-| [215](../regions/sf-bay-delta/flood_stages.toml#L215) | `gauges[10]`<br>`stage_ft.minor` | `70.0` |  |
-| [215](../regions/sf-bay-delta/flood_stages.toml#L215) | `gauges[10]`<br>`stage_ft.moderate` | `72.0` |  |
-| [215](../regions/sf-bay-delta/flood_stages.toml#L215) | `gauges[10]`<br>`stage_ft.major` | `73.0` |  |
-| [216](../regions/sf-bay-delta/flood_stages.toml#L216) | `gauges[10]`<br>`highest_crest_ft` | `68.83` |  |
-| [217](../regions/sf-bay-delta/flood_stages.toml#L217) | `gauges[10]`<br>`rating` | `[[60.99, 32814.9], [61.49, 33864.9], [61.99, 34929.4], [62.49, 36008.3], [62.99, 37053.4], [63.49, 38109.9], [63.99, 39178.5], [64.49, 40367.7], [64.99, 41575.7], [65.49, 42816.4], [65.99, 44074.7], [66.49, 45604.2], [66.99, 47168.4], [67.49, 48657.8], [67.99, 50169.5], [68.49, 51562.9], [68.99, 52971.6], [69.0, 53000.0]]` |  |
-| [218](../regions/sf-bay-delta/flood_stages.toml#L218) | `gauges[10]`<br>`rating_check.river.rated_mean_m3s` | `194.0` |  |
-| [218](../regions/sf-bay-delta/flood_stages.toml#L218) | `gauges[10]`<br>`rating_check.river.model_mean_m3s` | `193.9` |  |
-| [218](../regions/sf-bay-delta/flood_stages.toml#L218) | `gauges[10]`<br>`rating_check.river.ratio` | `1.001` |  |
-| [218](../regions/sf-bay-delta/flood_stages.toml#L218) | `gauges[10]`<br>`rating_check.river.steps` | `1364` |  |
-| | **`gauges[11]`** | | Feather River at Boyd's Landing: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [230](../regions/sf-bay-delta/flood_stages.toml#L230) | `gauges[11]`<br>`stage_ft.action` | `57.0` |  |
-| [230](../regions/sf-bay-delta/flood_stages.toml#L230) | `gauges[11]`<br>`stage_ft.minor` | `65.0` |  |
-| [230](../regions/sf-bay-delta/flood_stages.toml#L230) | `gauges[11]`<br>`stage_ft.moderate` | `69.0` |  |
-| [230](../regions/sf-bay-delta/flood_stages.toml#L230) | `gauges[11]`<br>`stage_ft.major` | `70.0` |  |
-| [232](../regions/sf-bay-delta/flood_stages.toml#L232) | `gauges[11]`<br>`zero_ft` | `0.0` |  |
-| [233](../regions/sf-bay-delta/flood_stages.toml#L233) | `gauges[11]`<br>`navd88_m` | `0.0` |  |
-| [234](../regions/sf-bay-delta/flood_stages.toml#L234) | `gauges[11]`<br>`highest_crest_ft` | `59.24` |  |
-| [235](../regions/sf-bay-delta/flood_stages.toml#L235) | `gauges[11]`<br>`rating` | `[[54.99, 104303.0], [55.49, 109015.0], [55.99, 113857.0], [56.49, 118830.0], [56.99, 123937.0], [57.49, 129178.0], [57.99, 134556.0], [58.49, 140070.0], [58.99, 145723.0], [59.49, 151516.0], [59.99, 157450.0], [60.0, 157570.0]]` |  |
-| [236](../regions/sf-bay-delta/flood_stages.toml#L236) | `gauges[11]`<br>`rating_check.feather.rated_mean_m3s` | `57.9` |  |
-| [236](../regions/sf-bay-delta/flood_stages.toml#L236) | `gauges[11]`<br>`rating_check.feather.model_mean_m3s` | `57.6` |  |
-| [236](../regions/sf-bay-delta/flood_stages.toml#L236) | `gauges[11]`<br>`rating_check.feather.ratio` | `1.005` |  |
-| [236](../regions/sf-bay-delta/flood_stages.toml#L236) | `gauges[11]`<br>`rating_check.feather.steps` | `1360` |  |
-| | **`gauges[12]`** | | Sacramento River at Fremont Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [248](../regions/sf-bay-delta/flood_stages.toml#L248) | `gauges[12]`<br>`stage_ft.action` | `32.0` |  |
-| [248](../regions/sf-bay-delta/flood_stages.toml#L248) | `gauges[12]`<br>`stage_ft.minor` | `39.5` |  |
-| [248](../regions/sf-bay-delta/flood_stages.toml#L248) | `gauges[12]`<br>`stage_ft.moderate` | `43.0` |  |
-| [248](../regions/sf-bay-delta/flood_stages.toml#L248) | `gauges[12]`<br>`stage_ft.major` | `44.0` |  |
-| [250](../regions/sf-bay-delta/flood_stages.toml#L250) | `gauges[12]`<br>`zero_ft` | `0.0` |  |
-| [251](../regions/sf-bay-delta/flood_stages.toml#L251) | `gauges[12]`<br>`navd88_m` | `0.0` |  |
-| [252](../regions/sf-bay-delta/flood_stages.toml#L252) | `gauges[12]`<br>`highest_crest_ft` | `37.78` |  |
-| [253](../regions/sf-bay-delta/flood_stages.toml#L253) | `gauges[12]`<br>`rating` | `[[29.55, 45933.0], [30.55, 49955.0], [31.55, 54252.0], [32.05, 56500.0], [32.55, 60545.0], [33.05, 69180.0], [33.55, 84135.0], [34.05, 100825.0], [34.55, 116498.0], [35.05, 133448.0], [35.55, 151375.0], [36.05, 172954.0], [36.55, 196213.0], [37.05, 220847.0], [37.55, 246788.0], [38.05, 270519.0], [38.55, 294697.0], [39.55, 344879.0], [40.55, 397800.0], [41.55, 454390.0], [42.55, 514800.0], [43.55, 586800.0]]` |  |
-| [254](../regions/sf-bay-delta/flood_stages.toml#L254) | `gauges[12]`<br>`rating_check.river.rated_mean_m3s` | `342.1` |  |
-| [254](../regions/sf-bay-delta/flood_stages.toml#L254) | `gauges[12]`<br>`rating_check.river.model_mean_m3s` | `319.7` |  |
-| [254](../regions/sf-bay-delta/flood_stages.toml#L254) | `gauges[12]`<br>`rating_check.river.ratio` | `1.07` |  |
-| [254](../regions/sf-bay-delta/flood_stages.toml#L254) | `gauges[12]`<br>`rating_check.river.steps` | `1362` |  |
-| | **`gauges[13]`** | | Feather River at Gridley: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [266](../regions/sf-bay-delta/flood_stages.toml#L266) | `gauges[13]`<br>`stage_ft.action` | `94.0` |  |
-| [266](../regions/sf-bay-delta/flood_stages.toml#L266) | `gauges[13]`<br>`stage_ft.minor` | `103.0` |  |
-| [266](../regions/sf-bay-delta/flood_stages.toml#L266) | `gauges[13]`<br>`stage_ft.moderate` | `105.6` |  |
-| [266](../regions/sf-bay-delta/flood_stages.toml#L266) | `gauges[13]`<br>`stage_ft.major` | `106.6` |  |
-| [268](../regions/sf-bay-delta/flood_stages.toml#L268) | `gauges[13]`<br>`zero_ft` | `0.0` |  |
-| [269](../regions/sf-bay-delta/flood_stages.toml#L269) | `gauges[13]`<br>`navd88_m` | `0.0` |  |
-| [270](../regions/sf-bay-delta/flood_stages.toml#L270) | `gauges[13]`<br>`highest_crest_ft` | `85.49` |  |
-| [271](../regions/sf-bay-delta/flood_stages.toml#L271) | `gauges[13]`<br>`rating` | `[[91.9, 72561.0], [92.4, 75562.0], [92.9, 78619.0], [93.4, 81730.0], [93.9, 84896.0], [94.4, 88115.0], [94.9, 91390.0], [95.4, 94718.0], [95.9, 98099.0], [96.4, 101535.0], [96.9, 105023.0], [97.4, 108565.0], [97.9, 112160.0], [98.4, 115808.0], [98.9, 119508.0], [99.3, 122507.0]]` |  |
-| [272](../regions/sf-bay-delta/flood_stages.toml#L272) | `gauges[13]`<br>`rating_check.feather.rated_mean_m3s` | `23.4` |  |
-| [272](../regions/sf-bay-delta/flood_stages.toml#L272) | `gauges[13]`<br>`rating_check.feather.model_mean_m3s` | `31.4` |  |
-| [272](../regions/sf-bay-delta/flood_stages.toml#L272) | `gauges[13]`<br>`rating_check.feather.ratio` | `0.747` |  |
-| [272](../regions/sf-bay-delta/flood_stages.toml#L272) | `gauges[13]`<br>`rating_check.feather.steps` | `1324` |  |
-| | **`gauges[14]`** | | Sacramento River at Hamilton City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [284](../regions/sf-bay-delta/flood_stages.toml#L284) | `gauges[14]`<br>`stage_ft.action` | `142.0` |  |
-| [284](../regions/sf-bay-delta/flood_stages.toml#L284) | `gauges[14]`<br>`stage_ft.minor` | `147.0` |  |
-| [284](../regions/sf-bay-delta/flood_stages.toml#L284) | `gauges[14]`<br>`stage_ft.moderate` | `149.2` |  |
-| [284](../regions/sf-bay-delta/flood_stages.toml#L284) | `gauges[14]`<br>`stage_ft.major` | `150.2` |  |
-| [286](../regions/sf-bay-delta/flood_stages.toml#L286) | `gauges[14]`<br>`zero_ft` | `0.0` |  |
-| [287](../regions/sf-bay-delta/flood_stages.toml#L287) | `gauges[14]`<br>`navd88_m` | `0.0` |  |
-| [288](../regions/sf-bay-delta/flood_stages.toml#L288) | `gauges[14]`<br>`highest_crest_ft` | `148.68` |  |
-| [289](../regions/sf-bay-delta/flood_stages.toml#L289) | `gauges[14]`<br>`rating` | `[[139.9, 55380.0], [140.4, 58380.0], [140.9, 61430.0], [141.4, 64540.0], [141.9, 67690.0], [142.4, 70900.0], [142.9, 74160.0], [143.4, 77470.0], [143.9, 80830.0], [144.4, 84230.0], [144.9, 87690.0], [145.4, 91190.0], [145.9, 94730.0], [146.4, 98330.0], [146.9, 102000.0], [147.4, 105700.0], [147.9, 109400.0], [148.4, 113200.0], [148.9, 117000.0], [149.4, 120800.0], [149.9, 124700.0], [150.4, 128700.0], [150.9, 132700.0], [151.4, 136700.0], [151.9, 140800.0], [152.4, 144900.0], [152.9, 149000.0], [153.4, 153200.0], [153.9, 157400.0], [154.4, 161700.0], [154.9, 166000.0], [155.4, 170400.0], [155.9, 174700.0], [156.4, 179200.0], [156.9, 183600.0], [157.4, 188100.0], [157.9, 192700.0], [158.4, 197200.0], [158.9, 201800.0], [159.4, 206500.0], [159.5, 207400.0]]` |  |
-| [290](../regions/sf-bay-delta/flood_stages.toml#L290) | `gauges[14]`<br>`rating_check.river.rated_mean_m3s` | `166.5` |  |
-| [290](../regions/sf-bay-delta/flood_stages.toml#L290) | `gauges[14]`<br>`rating_check.river.model_mean_m3s` | `188.2` |  |
-| [290](../regions/sf-bay-delta/flood_stages.toml#L290) | `gauges[14]`<br>`rating_check.river.ratio` | `0.885` |  |
-| [290](../regions/sf-bay-delta/flood_stages.toml#L290) | `gauges[14]`<br>`rating_check.river.steps` | `1364` |  |
-| | **`gauges[15]`** | | Yolo Bypass at Lisbon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [302](../regions/sf-bay-delta/flood_stages.toml#L302) | `gauges[15]`<br>`stage_ft.action` | `13.0` |  |
-| [302](../regions/sf-bay-delta/flood_stages.toml#L302) | `gauges[15]`<br>`stage_ft.minor` | `19.0` |  |
-| [302](../regions/sf-bay-delta/flood_stages.toml#L302) | `gauges[15]`<br>`stage_ft.moderate` | `26.0` |  |
-| [302](../regions/sf-bay-delta/flood_stages.toml#L302) | `gauges[15]`<br>`stage_ft.major` | `31.1` |  |
-| [304](../regions/sf-bay-delta/flood_stages.toml#L304) | `gauges[15]`<br>`zero_ft` | `0.0` |  |
-| [305](../regions/sf-bay-delta/flood_stages.toml#L305) | `gauges[15]`<br>`navd88_m` | `0.0` |  |
-| [306](../regions/sf-bay-delta/flood_stages.toml#L306) | `gauges[15]`<br>`highest_crest_ft` | `23.5` |  |
-| [307](../regions/sf-bay-delta/flood_stages.toml#L307) | `gauges[15]`<br>`rating` | `[[10.0, 3300.0], [11.0, 5000.0], [12.0, 8000.0], [13.0, 13000.0], [14.0, 19000.0], [15.0, 26000.0], [16.0, 35000.0], [17.0, 48000.0], [18.0, 67000.0], [19.0, 88000.0], [20.0, 111000.0], [21.0, 137000.0], [22.0, 167000.0], [23.0, 205000.0], [24.0, 250000.0], [25.0, 302000.0], [26.0, 370000.0], [27.0, 445000.0], [28.0, 525000.0]]` |  |
-| [308](../regions/sf-bay-delta/flood_stages.toml#L308) | `gauges[15]`<br>`datum_check.delta.mean_m` | `0.095` |  |
-| [308](../regions/sf-bay-delta/flood_stages.toml#L308) | `gauges[15]`<br>`datum_check.delta.rms_m` | `0.306` |  |
-| [308](../regions/sf-bay-delta/flood_stages.toml#L308) | `gauges[15]`<br>`datum_check.delta.steps` | `1366` |  |
-| [309](../regions/sf-bay-delta/flood_stages.toml#L309) | `gauges[15]`<br>`rating_check.yolo.rated_mean_m3s` | `11.1` |  |
-| [309](../regions/sf-bay-delta/flood_stages.toml#L309) | `gauges[15]`<br>`rating_check.yolo.model_mean_m3s` | `0.8` |  |
-| [309](../regions/sf-bay-delta/flood_stages.toml#L309) | `gauges[15]`<br>`rating_check.yolo.ratio` | `13.151` |  |
-| [309](../regions/sf-bay-delta/flood_stages.toml#L309) | `gauges[15]`<br>`rating_check.yolo.steps` | `1366` |  |
-| | **`gauges[16]`** | | Cosumnes River at McConnell: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [321](../regions/sf-bay-delta/flood_stages.toml#L321) | `gauges[16]`<br>`stage_ft.action` | `38.5` |  |
-| [321](../regions/sf-bay-delta/flood_stages.toml#L321) | `gauges[16]`<br>`stage_ft.minor` | `41.2` |  |
-| [321](../regions/sf-bay-delta/flood_stages.toml#L321) | `gauges[16]`<br>`stage_ft.moderate` | `44.5` |  |
-| [321](../regions/sf-bay-delta/flood_stages.toml#L321) | `gauges[16]`<br>`stage_ft.major` | `45.2` |  |
-| [323](../regions/sf-bay-delta/flood_stages.toml#L323) | `gauges[16]`<br>`zero_ft` | `0.0` |  |
-| [324](../regions/sf-bay-delta/flood_stages.toml#L324) | `gauges[16]`<br>`navd88_m` | `0.0` |  |
-| [325](../regions/sf-bay-delta/flood_stages.toml#L325) | `gauges[16]`<br>`highest_crest_ft` | `49.9` |  |
-| [326](../regions/sf-bay-delta/flood_stages.toml#L326) | `gauges[16]`<br>`rating` | `[[36.4, 3212.0], [37.0, 3480.0], [37.5, 3740.0], [38.0, 4020.0], [38.5, 4300.0], [39.0, 4610.0], [39.5, 4970.0], [40.0, 5400.0], [40.5, 6150.0], [41.0, 7500.0], [41.5, 9000.0], [42.0, 10800.0], [42.5, 12750.0], [43.0, 15200.0], [43.5, 18400.0], [44.0, 22000.0], [44.5, 26000.0], [45.0, 30000.0], [45.5, 36000.0], [46.0, 43000.0], [46.5, 52000.0], [47.0, 63000.0]]` |  |
-| [327](../regions/sf-bay-delta/flood_stages.toml#L327) | `gauges[16]`<br>`rating_check.cosumnes.rated_mean_m3s` | `2.2` |  |
-| [327](../regions/sf-bay-delta/flood_stages.toml#L327) | `gauges[16]`<br>`rating_check.cosumnes.model_mean_m3s` | `2.2` |  |
-| [327](../regions/sf-bay-delta/flood_stages.toml#L327) | `gauges[16]`<br>`rating_check.cosumnes.ratio` | `0.999` |  |
-| [327](../regions/sf-bay-delta/flood_stages.toml#L327) | `gauges[16]`<br>`rating_check.cosumnes.steps` | `1366` |  |
-| | **`gauges[17]`** | | Tuolumne River at Modesto: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [339](../regions/sf-bay-delta/flood_stages.toml#L339) | `gauges[17]`<br>`stage_ft.action` | `50.5` |  |
-| [339](../regions/sf-bay-delta/flood_stages.toml#L339) | `gauges[17]`<br>`stage_ft.minor` | `55.0` |  |
-| [339](../regions/sf-bay-delta/flood_stages.toml#L339) | `gauges[17]`<br>`stage_ft.moderate` | `66.0` |  |
-| [339](../regions/sf-bay-delta/flood_stages.toml#L339) | `gauges[17]`<br>`stage_ft.major` | `67.0` |  |
-| [341](../regions/sf-bay-delta/flood_stages.toml#L341) | `gauges[17]`<br>`zero_ft` | `60.0` |  |
-| [342](../regions/sf-bay-delta/flood_stages.toml#L342) | `gauges[17]`<br>`navd88_m` | `19.022` |  |
-| [343](../regions/sf-bay-delta/flood_stages.toml#L343) | `gauges[17]`<br>`highest_crest_ft` | `71.21` |  |
-| [344](../regions/sf-bay-delta/flood_stages.toml#L344) | `gauges[17]`<br>`rating` | `[[48.49, 5498.7], [48.99, 5845.9], [49.49, 6205.2], [49.99, 6576.7], [50.49, 6960.4], [50.99, 7356.4], [51.49, 7764.8], [51.99, 8185.7], [52.49, 8619.2], [52.99, 9065.3], [53.49, 9524.2], [53.99, 9995.9], [54.49, 10480.6], [54.99, 10978.2], [55.49, 11488.9], [55.99, 12012.7], [56.49, 12549.7], [56.99, 13115.2], [57.49, 13766.7], [57.99, 14438.0], [58.49, 15129.3], [58.99, 15840.8], [59.49, 16665.7], [59.99, 17546.0], [60.49, 18457.2], [60.99, 19399.7], [61.49, 20420.3], [61.99, 21556.2], [62.49, 22736.1], [62.99, 23961.1], [63.49, 25263.5], [63.99, 26765.2], [64.49, 28332.3], [64.99, 29966.6], [65.49, 31798.5], [65.99, 33717.2], [66.49, 35722.8], [66.99, 37817.9], [67.49, 40005.3], [67.99, 42287.6], [68.49, 44667.8], [68.99, 47148.6], [69.49, 49732.9], [69.99, 52423.7], [70.49, 55223.8], [70.99, 58136.4], [71.3, 60000.0]]` |  |
-| [345](../regions/sf-bay-delta/flood_stages.toml#L345) | `gauges[17]`<br>`rating_check.tuolumne.rated_mean_m3s` | `4.9` |  |
-| [345](../regions/sf-bay-delta/flood_stages.toml#L345) | `gauges[17]`<br>`rating_check.tuolumne.model_mean_m3s` | `4.9` |  |
-| [345](../regions/sf-bay-delta/flood_stages.toml#L345) | `gauges[17]`<br>`rating_check.tuolumne.ratio` | `1.002` |  |
-| [345](../regions/sf-bay-delta/flood_stages.toml#L345) | `gauges[17]`<br>`rating_check.tuolumne.steps` | `1363` |  |
-| | **`gauges[18]`** | | Cosumnes River at Michigan Bar: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [357](../regions/sf-bay-delta/flood_stages.toml#L357) | `gauges[18]`<br>`stage_ft.action` | `7.0` |  |
-| [357](../regions/sf-bay-delta/flood_stages.toml#L357) | `gauges[18]`<br>`stage_ft.minor` | `10.0` |  |
-| [357](../regions/sf-bay-delta/flood_stages.toml#L357) | `gauges[18]`<br>`stage_ft.moderate` | `12.0` |  |
-| [357](../regions/sf-bay-delta/flood_stages.toml#L357) | `gauges[18]`<br>`stage_ft.major` | `14.0` |  |
-| [359](../regions/sf-bay-delta/flood_stages.toml#L359) | `gauges[18]`<br>`zero_ft` | `168.09` |  |
-| [360](../regions/sf-bay-delta/flood_stages.toml#L360) | `gauges[18]`<br>`navd88_m` | `52.004` |  |
-| [361](../regions/sf-bay-delta/flood_stages.toml#L361) | `gauges[18]`<br>`highest_crest_ft` | `18.54` |  |
-| [362](../regions/sf-bay-delta/flood_stages.toml#L362) | `gauges[18]`<br>`rating` | `[[4.99, 934.4], [5.49, 1383.3], [5.99, 1969.6], [6.49, 2697.1], [6.99, 3579.7], [7.49, 4644.5], [7.99, 5928.1], [8.49, 7421.2], [8.99, 9119.0], [9.49, 11030.0], [9.99, 13162.2], [10.49, 15523.5], [10.99, 18121.3], [11.49, 20963.0], [11.99, 24055.5], [12.49, 27405.9], [12.99, 31020.7], [13.49, 34906.4], [13.99, 39069.4], [14.49, 43515.9], [14.99, 48252.0], [15.49, 53283.4], [15.99, 58616.1], [16.49, 64255.7], [16.99, 70207.9], [17.49, 76478.0], [17.99, 83071.4], [18.49, 89993.5], [18.7, 93000.0]]` |  |
-| [363](../regions/sf-bay-delta/flood_stages.toml#L363) | `gauges[18]`<br>`rating_check.cosumnes.rated_mean_m3s` | `2.9` |  |
-| [363](../regions/sf-bay-delta/flood_stages.toml#L363) | `gauges[18]`<br>`rating_check.cosumnes.model_mean_m3s` | `3.4` |  |
-| [363](../regions/sf-bay-delta/flood_stages.toml#L363) | `gauges[18]`<br>`rating_check.cosumnes.ratio` | `0.857` |  |
-| [363](../regions/sf-bay-delta/flood_stages.toml#L363) | `gauges[18]`<br>`rating_check.cosumnes.steps` | `1359` |  |
-| | **`gauges[19]`** | | San Joaquin River at Mossdale Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [375](../regions/sf-bay-delta/flood_stages.toml#L375) | `gauges[19]`<br>`stage_ft.action` | `19.5` |  |
-| [375](../regions/sf-bay-delta/flood_stages.toml#L375) | `gauges[19]`<br>`stage_ft.minor` | `28.5` |  |
-| [375](../regions/sf-bay-delta/flood_stages.toml#L375) | `gauges[19]`<br>`stage_ft.moderate` | `32.1` |  |
-| [375](../regions/sf-bay-delta/flood_stages.toml#L375) | `gauges[19]`<br>`stage_ft.major` | `33.1` |  |
-| [377](../regions/sf-bay-delta/flood_stages.toml#L377) | `gauges[19]`<br>`zero_ft` | `0.0` |  |
-| [378](../regions/sf-bay-delta/flood_stages.toml#L378) | `gauges[19]`<br>`navd88_m` | `0.0` |  |
-| [379](../regions/sf-bay-delta/flood_stages.toml#L379) | `gauges[19]`<br>`highest_crest_ft` | `21.7` |  |
-| [380](../regions/sf-bay-delta/flood_stages.toml#L380) | `gauges[19]`<br>`datum_check.delta.mean_m` | `0.031` |  |
-| [380](../regions/sf-bay-delta/flood_stages.toml#L380) | `gauges[19]`<br>`datum_check.delta.rms_m` | `0.099` |  |
-| [380](../regions/sf-bay-delta/flood_stages.toml#L380) | `gauges[19]`<br>`datum_check.delta.steps` | `1351` |  |
-| | **`gauges[20]`** | | Yuba River above Marysville: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [392](../regions/sf-bay-delta/flood_stages.toml#L392) | `gauges[20]`<br>`stage_ft.action` | `74.0` |  |
-| [392](../regions/sf-bay-delta/flood_stages.toml#L392) | `gauges[20]`<br>`stage_ft.minor` | `87.0` |  |
-| [392](../regions/sf-bay-delta/flood_stages.toml#L392) | `gauges[20]`<br>`stage_ft.moderate` | `90.0` |  |
-| [392](../regions/sf-bay-delta/flood_stages.toml#L392) | `gauges[20]`<br>`stage_ft.major` | `91.0` |  |
-| [394](../regions/sf-bay-delta/flood_stages.toml#L394) | `gauges[20]`<br>`zero_ft` | `-2.95` |  |
-| [395](../regions/sf-bay-delta/flood_stages.toml#L395) | `gauges[20]`<br>`navd88_m` | `-0.201` |  |
-| [396](../regions/sf-bay-delta/flood_stages.toml#L396) | `gauges[20]`<br>`highest_crest_ft` | `90.15` |  |
-| [397](../regions/sf-bay-delta/flood_stages.toml#L397) | `gauges[20]`<br>`rating` | `[[71.99, 21273.5], [72.49, 22671.5], [72.99, 24180.8], [73.49, 25752.7], [73.99, 27387.1], [74.49, 29084.9], [74.99, 30847.2], [75.49, 32674.8], [75.99, 34568.8], [76.49, 36530.2], [76.99, 38559.7], [77.49, 40658.4], [77.99, 42827.3], [78.49, 45067.2], [78.99, 47379.0], [79.49, 49763.8], [79.99, 52222.3], [80.49, 54755.5], [80.99, 57364.3], [81.49, 60049.5], [81.99, 62812.2], [82.49, 65653.0], [82.99, 68573.0], [83.49, 71573.1], [83.99, 74653.9], [84.49, 77816.6], [84.99, 81061.8], [85.49, 84390.5], [85.99, 87803.4], [86.49, 91301.6], [86.99, 94885.7], [87.49, 98556.7], [87.99, 102315.3], [88.49, 106162.5], [88.99, 110099.0], [89.49, 114125.6], [89.99, 118243.3], [90.2, 120000.0]]` |  |
-| [398](../regions/sf-bay-delta/flood_stages.toml#L398) | `gauges[20]`<br>`rating_check.yuba.rated_mean_m3s` | `20.9` |  |
-| [398](../regions/sf-bay-delta/flood_stages.toml#L398) | `gauges[20]`<br>`rating_check.yuba.model_mean_m3s` | `20.9` |  |
-| [398](../regions/sf-bay-delta/flood_stages.toml#L398) | `gauges[20]`<br>`rating_check.yuba.ratio` | `1.001` |  |
-| [398](../regions/sf-bay-delta/flood_stages.toml#L398) | `gauges[20]`<br>`rating_check.yuba.steps` | `1363` |  |
-| | **`gauges[21]`** | | Mormon Slough at Bellota: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [410](../regions/sf-bay-delta/flood_stages.toml#L410) | `gauges[21]`<br>`stage_ft.action` | `16.0` |  |
-| [410](../regions/sf-bay-delta/flood_stages.toml#L410) | `gauges[21]`<br>`stage_ft.minor` | `22.0` |  |
-| [410](../regions/sf-bay-delta/flood_stages.toml#L410) | `gauges[21]`<br>`stage_ft.moderate` | `30.9` |  |
-| [410](../regions/sf-bay-delta/flood_stages.toml#L410) | `gauges[21]`<br>`stage_ft.major` | `31.9` |  |
-| [412](../regions/sf-bay-delta/flood_stages.toml#L412) | `gauges[21]`<br>`zero_ft` | `97.417` |  |
-| [413](../regions/sf-bay-delta/flood_stages.toml#L413) | `gauges[21]`<br>`navd88_m` | `29.693` |  |
-| [414](../regions/sf-bay-delta/flood_stages.toml#L414) | `gauges[21]`<br>`highest_crest_ft` | `21.8` |  |
-| [415](../regions/sf-bay-delta/flood_stages.toml#L415) | `gauges[21]`<br>`rating` | `[[13.0, 4342.0], [14.0, 5059.0], [15.0, 5821.0], [16.0, 6625.0], [17.0, 7386.0], [18.0, 8176.0], [19.0, 8993.0], [20.0, 9837.0], [21.0, 10706.0], [22.0, 11600.0], [23.0, 12417.0], [24.0, 13250.0], [25.0, 14096.0]]` |  |
-| [416](../regions/sf-bay-delta/flood_stages.toml#L416) | `gauges[21]`<br>`rating_check.calaveras.rated_mean_m3s` | `0.6` |  |
-| [416](../regions/sf-bay-delta/flood_stages.toml#L416) | `gauges[21]`<br>`rating_check.calaveras.model_mean_m3s` | `1.2` |  |
-| [416](../regions/sf-bay-delta/flood_stages.toml#L416) | `gauges[21]`<br>`rating_check.calaveras.ratio` | `0.501` |  |
-| [416](../regions/sf-bay-delta/flood_stages.toml#L416) | `gauges[21]`<br>`rating_check.calaveras.steps` | `1365` |  |
-| | **`gauges[22]`** | | Feather River at Nicolaus: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [428](../regions/sf-bay-delta/flood_stages.toml#L428) | `gauges[22]`<br>`stage_ft.action` | `39.0` |  |
-| [428](../regions/sf-bay-delta/flood_stages.toml#L428) | `gauges[22]`<br>`stage_ft.minor` | `47.0` |  |
-| [428](../regions/sf-bay-delta/flood_stages.toml#L428) | `gauges[22]`<br>`stage_ft.moderate` | `48.0` |  |
-| [428](../regions/sf-bay-delta/flood_stages.toml#L428) | `gauges[22]`<br>`stage_ft.major` | `53.4` |  |
-| [430](../regions/sf-bay-delta/flood_stages.toml#L430) | `gauges[22]`<br>`zero_ft` | `0.0` |  |
-| [431](../regions/sf-bay-delta/flood_stages.toml#L431) | `gauges[22]`<br>`navd88_m` | `0.0` |  |
-| [432](../regions/sf-bay-delta/flood_stages.toml#L432) | `gauges[22]`<br>`highest_crest_ft` | `44.66` |  |
-| [433](../regions/sf-bay-delta/flood_stages.toml#L433) | `gauges[22]`<br>`rating` | `[[36.85, 29800.0], [37.85, 33500.0], [38.85, 37500.0], [39.85, 42700.0], [40.85, 51000.0], [41.85, 62000.0], [42.85, 80000.0], [43.85, 102000.0], [44.85, 128000.0], [45.85, 158000.0], [46.85, 197000.0], [47.85, 247000.0], [48.85, 340000.0], [49.85, 480000.0]]` |  |
-| [434](../regions/sf-bay-delta/flood_stages.toml#L434) | `gauges[22]`<br>`rating_check.feather.rated_mean_m3s` | `27.9` |  |
-| [434](../regions/sf-bay-delta/flood_stages.toml#L434) | `gauges[22]`<br>`rating_check.feather.model_mean_m3s` | `57.8` |  |
-| [434](../regions/sf-bay-delta/flood_stages.toml#L434) | `gauges[22]`<br>`rating_check.feather.ratio` | `0.482` |  |
-| [434](../regions/sf-bay-delta/flood_stages.toml#L434) | `gauges[22]`<br>`rating_check.feather.steps` | `1362` |  |
-| | **`gauges[23]`** | | San Joaquin River at Newman: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [446](../regions/sf-bay-delta/flood_stages.toml#L446) | `gauges[23]`<br>`stage_ft.action` | `63.0` |  |
-| [446](../regions/sf-bay-delta/flood_stages.toml#L446) | `gauges[23]`<br>`stage_ft.minor` | `69.4` |  |
-| [446](../regions/sf-bay-delta/flood_stages.toml#L446) | `gauges[23]`<br>`stage_ft.moderate` | `70.7` |  |
-| [446](../regions/sf-bay-delta/flood_stages.toml#L446) | `gauges[23]`<br>`stage_ft.major` | `71.7` |  |
-| [448](../regions/sf-bay-delta/flood_stages.toml#L448) | `gauges[23]`<br>`zero_ft` | `56.0` |  |
-| [449](../regions/sf-bay-delta/flood_stages.toml#L449) | `gauges[23]`<br>`navd88_m` | `17.869` |  |
-| [450](../regions/sf-bay-delta/flood_stages.toml#L450) | `gauges[23]`<br>`highest_crest_ft` | `69.0` |  |
-| [451](../regions/sf-bay-delta/flood_stages.toml#L451) | `gauges[23]`<br>`rating` | `[[60.99, 6837.8], [61.49, 7453.8], [61.99, 8161.2], [62.49, 8961.5], [62.99, 9890.4], [63.49, 10955.7], [63.99, 12213.9], [64.49, 13677.6], [64.99, 15435.9], [65.49, 17513.3], [65.99, 20054.1], [66.3, 21800.0]]` |  |
-| [452](../regions/sf-bay-delta/flood_stages.toml#L452) | `gauges[23]`<br>`rating_check.merced.rated_mean_m3s` | `20.0` |  |
-| [452](../regions/sf-bay-delta/flood_stages.toml#L452) | `gauges[23]`<br>`rating_check.merced.model_mean_m3s` | `4.4` |  |
-| [452](../regions/sf-bay-delta/flood_stages.toml#L452) | `gauges[23]`<br>`rating_check.merced.ratio` | `4.586` |  |
-| [452](../regions/sf-bay-delta/flood_stages.toml#L452) | `gauges[23]`<br>`rating_check.merced.steps` | `1368` |  |
-| [452](../regions/sf-bay-delta/flood_stages.toml#L452) | `gauges[23]`<br>`rating_check.san_joaquin.rated_mean_m3s` | `20.0` |  |
-| [452](../regions/sf-bay-delta/flood_stages.toml#L452) | `gauges[23]`<br>`rating_check.san_joaquin.model_mean_m3s` | `19.9` |  |
-| [452](../regions/sf-bay-delta/flood_stages.toml#L452) | `gauges[23]`<br>`rating_check.san_joaquin.ratio` | `1.003` |  |
-| [452](../regions/sf-bay-delta/flood_stages.toml#L452) | `gauges[23]`<br>`rating_check.san_joaquin.steps` | `1368` |  |
-| | **`gauges[24]`** | | Stanislaus River at Orange Blossom Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [464](../regions/sf-bay-delta/flood_stages.toml#L464) | `gauges[24]`<br>`stage_ft.action` | `13.0` |  |
-| [464](../regions/sf-bay-delta/flood_stages.toml#L464) | `gauges[24]`<br>`stage_ft.minor` | `16.0` |  |
-| [464](../regions/sf-bay-delta/flood_stages.toml#L464) | `gauges[24]`<br>`stage_ft.moderate` | `21.0` |  |
-| [464](../regions/sf-bay-delta/flood_stages.toml#L464) | `gauges[24]`<br>`stage_ft.major` | `22.0` |  |
-| [465](../regions/sf-bay-delta/flood_stages.toml#L465) | `gauges[24]`<br>`highest_crest_ft` | `31.8` |  |
-| [466](../regions/sf-bay-delta/flood_stages.toml#L466) | `gauges[24]`<br>`rating` | `[[10.99, 6262.0], [11.49, 6727.0], [11.99, 7202.0], [12.49, 7826.0], [12.99, 8490.0], [13.49, 9182.0], [13.99, 9899.0], [14.49, 10643.0], [14.99, 11412.0], [15.49, 12208.0], [15.99, 13031.0], [16.49, 13879.0], [16.79, 14400.0]]` |  |
-| [467](../regions/sf-bay-delta/flood_stages.toml#L467) | `gauges[24]`<br>`rating_check.stanislaus.rated_mean_m3s` | `9.2` |  |
-| [467](../regions/sf-bay-delta/flood_stages.toml#L467) | `gauges[24]`<br>`rating_check.stanislaus.model_mean_m3s` | `8.2` |  |
-| [467](../regions/sf-bay-delta/flood_stages.toml#L467) | `gauges[24]`<br>`rating_check.stanislaus.ratio` | `1.115` |  |
-| [467](../regions/sf-bay-delta/flood_stages.toml#L467) | `gauges[24]`<br>`rating_check.stanislaus.steps` | `1364` |  |
-| | **`gauges[25]`** | | Sacramento River at Ord Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [479](../regions/sf-bay-delta/flood_stages.toml#L479) | `gauges[25]`<br>`stage_ft.action` | `110.0` |  |
-| [479](../regions/sf-bay-delta/flood_stages.toml#L479) | `gauges[25]`<br>`stage_ft.minor` | `114.0` |  |
-| [479](../regions/sf-bay-delta/flood_stages.toml#L479) | `gauges[25]`<br>`stage_ft.moderate` | `121.7` |  |
-| [479](../regions/sf-bay-delta/flood_stages.toml#L479) | `gauges[25]`<br>`stage_ft.major` | `124.8` |  |
-| [481](../regions/sf-bay-delta/flood_stages.toml#L481) | `gauges[25]`<br>`zero_ft` | `0.0` |  |
-| [482](../regions/sf-bay-delta/flood_stages.toml#L482) | `gauges[25]`<br>`navd88_m` | `0.0` |  |
-| [483](../regions/sf-bay-delta/flood_stages.toml#L483) | `gauges[25]`<br>`highest_crest_ft` | `116.98` |  |
-| [484](../regions/sf-bay-delta/flood_stages.toml#L484) | `gauges[25]`<br>`rating` | `[[107.8, 51490.0], [108.8, 56830.0], [109.8, 62230.0], [110.8, 67840.0], [111.8, 73640.0], [112.8, 79630.0], [113.8, 85800.0], [114.8, 92170.0], [115.8, 98720.0], [116.8, 105400.0], [117.8, 112400.0], [118.8, 119400.0], [119.8, 126700.0], [120.8, 134100.0], [121.8, 141700.0], [122.8, 149500.0], [123.8, 157400.0], [124.8, 165500.0], [125.8, 173800.0], [126.8, 182200.0], [127.8, 190800.0]]` |  |
-| [485](../regions/sf-bay-delta/flood_stages.toml#L485) | `gauges[25]`<br>`rating_check.river.rated_mean_m3s` | `127.5` |  |
-| [485](../regions/sf-bay-delta/flood_stages.toml#L485) | `gauges[25]`<br>`rating_check.river.model_mean_m3s` | `189.9` |  |
-| [485](../regions/sf-bay-delta/flood_stages.toml#L485) | `gauges[25]`<br>`rating_check.river.ratio` | `0.671` |  |
-| [485](../regions/sf-bay-delta/flood_stages.toml#L485) | `gauges[25]`<br>`rating_check.river.steps` | `1364` |  |
-| | **`gauges[26]`** | | San Joaquin River at Patterson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [497](../regions/sf-bay-delta/flood_stages.toml#L497) | `gauges[26]`<br>`stage_ft.action` | `48.0` |  |
-| [497](../regions/sf-bay-delta/flood_stages.toml#L497) | `gauges[26]`<br>`stage_ft.minor` | `54.7` |  |
-| [497](../regions/sf-bay-delta/flood_stages.toml#L497) | `gauges[26]`<br>`stage_ft.moderate` | `57.3` |  |
-| [497](../regions/sf-bay-delta/flood_stages.toml#L497) | `gauges[26]`<br>`stage_ft.major` | `58.3` |  |
-| [499](../regions/sf-bay-delta/flood_stages.toml#L499) | `gauges[26]`<br>`zero_ft` | `0.0` |  |
-| [500](../regions/sf-bay-delta/flood_stages.toml#L500) | `gauges[26]`<br>`navd88_m` | `0.783` |  |
-| [501](../regions/sf-bay-delta/flood_stages.toml#L501) | `gauges[26]`<br>`highest_crest_ft` | `52.24` |  |
-| [502](../regions/sf-bay-delta/flood_stages.toml#L502) | `gauges[26]`<br>`rating` | `[[45.99, 13112.0], [46.49, 14098.0], [46.99, 15130.0], [47.49, 16207.0], [47.99, 17332.0], [48.49, 18504.0], [48.99, 19724.0], [49.49, 20994.0], [49.99, 22298.0], [50.49, 23640.0], [50.99, 25031.0], [51.49, 26472.0], [51.99, 27954.0], [52.49, 29480.0], [52.99, 31056.0], [53.49, 32683.0], [53.7, 33381.0]]` |  |
-| [503](../regions/sf-bay-delta/flood_stages.toml#L503) | `gauges[26]`<br>`rating_check.san_joaquin.rated_mean_m3s` | `27.0` |  |
-| [503](../regions/sf-bay-delta/flood_stages.toml#L503) | `gauges[26]`<br>`rating_check.san_joaquin.model_mean_m3s` | `18.0` |  |
-| [503](../regions/sf-bay-delta/flood_stages.toml#L503) | `gauges[26]`<br>`rating_check.san_joaquin.ratio` | `1.499` |  |
-| [503](../regions/sf-bay-delta/flood_stages.toml#L503) | `gauges[26]`<br>`rating_check.san_joaquin.steps` | `1364` |  |
-| | **`gauges[27]`** | | Sacramento River at Red Bluff Diversion Dam: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [515](../regions/sf-bay-delta/flood_stages.toml#L515) | `gauges[27]`<br>`stage_ft.action` | `252.5` |  |
-| [515](../regions/sf-bay-delta/flood_stages.toml#L515) | `gauges[27]`<br>`stage_ft.minor` | `255.5` |  |
-| [515](../regions/sf-bay-delta/flood_stages.toml#L515) | `gauges[27]`<br>`stage_ft.moderate` | `257.6` |  |
-| [515](../regions/sf-bay-delta/flood_stages.toml#L515) | `gauges[27]`<br>`stage_ft.major` | `261.6` |  |
-| [517](../regions/sf-bay-delta/flood_stages.toml#L517) | `gauges[27]`<br>`zero_ft` | `0.0` |  |
-| [518](../regions/sf-bay-delta/flood_stages.toml#L518) | `gauges[27]`<br>`navd88_m` | `0.0` |  |
-| [519](../regions/sf-bay-delta/flood_stages.toml#L519) | `gauges[27]`<br>`highest_crest_ft` | `258.99` |  |
-| [520](../regions/sf-bay-delta/flood_stages.toml#L520) | `gauges[27]`<br>`rating` | `[[250.2, 50320.0], [251.0, 54820.0], [251.8, 59450.0], [252.6, 64250.0], [253.4, 69175.0], [254.2, 74225.0], [255.0, 79425.0], [255.8, 84750.0], [256.6, 90200.0], [257.4, 95775.0], [258.2, 101500.0], [259.0, 107300.0], [259.8, 113250.0], [260.6, 119300.0], [261.4, 125500.0], [262.2, 131800.0], [263.0, 138200.0], [263.8, 144700.0], [264.6, 151350.0]]` |  |
-| [521](../regions/sf-bay-delta/flood_stages.toml#L521) | `gauges[27]`<br>`rating_check.river.rated_mean_m3s` | `123.4` |  |
-| [521](../regions/sf-bay-delta/flood_stages.toml#L521) | `gauges[27]`<br>`rating_check.river.model_mean_m3s` | `183.6` |  |
-| [521](../regions/sf-bay-delta/flood_stages.toml#L521) | `gauges[27]`<br>`rating_check.river.ratio` | `0.672` |  |
-| [521](../regions/sf-bay-delta/flood_stages.toml#L521) | `gauges[27]`<br>`rating_check.river.steps` | `1359` |  |
-| | **`gauges[28]`** | | Stanislaus River at Ripon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [533](../regions/sf-bay-delta/flood_stages.toml#L533) | `gauges[28]`<br>`stage_ft.action` | `55.0` |  |
-| [533](../regions/sf-bay-delta/flood_stages.toml#L533) | `gauges[28]`<br>`stage_ft.minor` | `60.0` |  |
-| [535](../regions/sf-bay-delta/flood_stages.toml#L535) | `gauges[28]`<br>`zero_ft` | `0.72` |  |
-| [536](../regions/sf-bay-delta/flood_stages.toml#L536) | `gauges[28]`<br>`navd88_m` | `0.944` |  |
-| [537](../regions/sf-bay-delta/flood_stages.toml#L537) | `gauges[28]`<br>`rating` | `[[52.99, 4799.8], [53.49, 5138.3], [53.99, 5492.8], [54.49, 5926.7], [54.99, 6384.6], [55.49, 6975.0], [55.99, 7606.9], [56.49, 8804.7], [56.99, 10170.9], [57.49, 11775.1], [57.99, 13591.7], [58.49, 15642.2], [58.99, 17951.0], [59.49, 20925.0], [59.99, 24328.1], [60.49, 28203.6], [60.99, 32606.2], [61.49, 37814.4], [61.99, 43742.7], [62.49, 50470.0], [62.99, 58087.3], [63.3, 63300.0]]` |  |
-| [538](../regions/sf-bay-delta/flood_stages.toml#L538) | `gauges[28]`<br>`rating_check.stanislaus.rated_mean_m3s` | `7.4` |  |
-| [538](../regions/sf-bay-delta/flood_stages.toml#L538) | `gauges[28]`<br>`rating_check.stanislaus.model_mean_m3s` | `7.3` |  |
-| [538](../regions/sf-bay-delta/flood_stages.toml#L538) | `gauges[28]`<br>`rating_check.stanislaus.ratio` | `1.009` |  |
-| [538](../regions/sf-bay-delta/flood_stages.toml#L538) | `gauges[28]`<br>`rating_check.stanislaus.steps` | `1364` |  |
-| | **`gauges[29]`** | | Cache Creek at Rumsey Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [550](../regions/sf-bay-delta/flood_stages.toml#L550) | `gauges[29]`<br>`stage_ft.action` | `12.0` |  |
-| [550](../regions/sf-bay-delta/flood_stages.toml#L550) | `gauges[29]`<br>`stage_ft.minor` | `14.0` |  |
-| [550](../regions/sf-bay-delta/flood_stages.toml#L550) | `gauges[29]`<br>`stage_ft.moderate` | `16.9` |  |
-| [550](../regions/sf-bay-delta/flood_stages.toml#L550) | `gauges[29]`<br>`stage_ft.major` | `17.0` |  |
-| [552](../regions/sf-bay-delta/flood_stages.toml#L552) | `gauges[29]`<br>`zero_ft` | `405.69` |  |
-| [553](../regions/sf-bay-delta/flood_stages.toml#L553) | `gauges[29]`<br>`navd88_m` | `123.654` |  |
-| [554](../regions/sf-bay-delta/flood_stages.toml#L554) | `gauges[29]`<br>`highest_crest_ft` | `17.88` |  |
-| [555](../regions/sf-bay-delta/flood_stages.toml#L555) | `gauges[29]`<br>`rating` | `[[9.99, 10459.8], [10.49, 11510.4], [10.99, 12603.6], [11.49, 13739.1], [11.99, 14916.1], [12.49, 16134.3], [12.99, 17393.2], [13.49, 18692.2], [13.99, 20031.2], [14.49, 21409.5], [14.7, 22000.0]]` |  |
-| [556](../regions/sf-bay-delta/flood_stages.toml#L556) | `gauges[29]`<br>`rating_check.cache.rated_mean_m3s` | `0.7` |  |
-| [556](../regions/sf-bay-delta/flood_stages.toml#L556) | `gauges[29]`<br>`rating_check.cache.model_mean_m3s` | `0.7` |  |
-| [556](../regions/sf-bay-delta/flood_stages.toml#L556) | `gauges[29]`<br>`rating_check.cache.ratio` | `1.002` |  |
-| [556](../regions/sf-bay-delta/flood_stages.toml#L556) | `gauges[29]`<br>`rating_check.cache.steps` | `1364` |  |
-| | **`gauges[30]`** | | Sacramento River at Rio Vista Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [568](../regions/sf-bay-delta/flood_stages.toml#L568) | `gauges[30]`<br>`stage_ft.action` | `7.4` |  |
-| [568](../regions/sf-bay-delta/flood_stages.toml#L568) | `gauges[30]`<br>`stage_ft.minor` | `11.9` |  |
-| [568](../regions/sf-bay-delta/flood_stages.toml#L568) | `gauges[30]`<br>`stage_ft.moderate` | `20.4` |  |
-| [568](../regions/sf-bay-delta/flood_stages.toml#L568) | `gauges[30]`<br>`stage_ft.major` | `21.4` |  |
-| [570](../regions/sf-bay-delta/flood_stages.toml#L570) | `gauges[30]`<br>`zero_ft` | `0.0` |  |
-| [571](../regions/sf-bay-delta/flood_stages.toml#L571) | `gauges[30]`<br>`navd88_m` | `0.0` |  |
-| [572](../regions/sf-bay-delta/flood_stages.toml#L572) | `gauges[30]`<br>`highest_crest_ft` | `9.79` |  |
-| [573](../regions/sf-bay-delta/flood_stages.toml#L573) | `gauges[30]`<br>`datum_check.delta.mean_m` | `0.077` |  |
-| [573](../regions/sf-bay-delta/flood_stages.toml#L573) | `gauges[30]`<br>`datum_check.delta.rms_m` | `0.087` |  |
-| [573](../regions/sf-bay-delta/flood_stages.toml#L573) | `gauges[30]`<br>`datum_check.delta.steps` | `1351` |  |
-| | **`gauges[31]`** | | Sacramento River at I Street Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [585](../regions/sf-bay-delta/flood_stages.toml#L585) | `gauges[31]`<br>`stage_ft.action` | `27.5` |  |
-| [585](../regions/sf-bay-delta/flood_stages.toml#L585) | `gauges[31]`<br>`stage_ft.minor` | `33.5` |  |
-| [585](../regions/sf-bay-delta/flood_stages.toml#L585) | `gauges[31]`<br>`stage_ft.moderate` | `35.4` |  |
-| [585](../regions/sf-bay-delta/flood_stages.toml#L585) | `gauges[31]`<br>`stage_ft.major` | `36.4` |  |
-| [587](../regions/sf-bay-delta/flood_stages.toml#L587) | `gauges[31]`<br>`zero_ft` | `0.0` |  |
-| [588](../regions/sf-bay-delta/flood_stages.toml#L588) | `gauges[31]`<br>`navd88_m` | `0.0` |  |
-| [589](../regions/sf-bay-delta/flood_stages.toml#L589) | `gauges[31]`<br>`highest_crest_ft` | `29.89` |  |
-| [590](../regions/sf-bay-delta/flood_stages.toml#L590) | `gauges[31]`<br>`rating` | `[[25.37, 78500.0], [26.37, 83000.0], [27.37, 87800.0], [28.37, 92700.0], [29.37, 97700.0], [30.37, 102800.0], [31.37, 108000.0], [32.37, 113200.0], [33.37, 118400.0]]` |  |
-| [591](../regions/sf-bay-delta/flood_stages.toml#L591) | `gauges[31]`<br>`datum_check.delta.mean_m` | `-0.002` |  |
-| [591](../regions/sf-bay-delta/flood_stages.toml#L591) | `gauges[31]`<br>`datum_check.delta.rms_m` | `0.081` |  |
-| [591](../regions/sf-bay-delta/flood_stages.toml#L591) | `gauges[31]`<br>`datum_check.delta.steps` | `1361` |  |
-| [592](../regions/sf-bay-delta/flood_stages.toml#L592) | `gauges[31]`<br>`rating_check.river.rated_mean_m3s` | `461.6` |  |
-| [592](../regions/sf-bay-delta/flood_stages.toml#L592) | `gauges[31]`<br>`rating_check.river.model_mean_m3s` | `359.1` |  |
-| [592](../regions/sf-bay-delta/flood_stages.toml#L592) | `gauges[31]`<br>`rating_check.river.ratio` | `1.285` |  |
-| [592](../regions/sf-bay-delta/flood_stages.toml#L592) | `gauges[31]`<br>`rating_check.river.steps` | `1361` |  |
-| | **`gauges[32]`** | | American River at H Street: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [604](../regions/sf-bay-delta/flood_stages.toml#L604) | `gauges[32]`<br>`stage_ft.action` | `39.0` |  |
-| [604](../regions/sf-bay-delta/flood_stages.toml#L604) | `gauges[32]`<br>`stage_ft.minor` | `42.0` |  |
-| [604](../regions/sf-bay-delta/flood_stages.toml#L604) | `gauges[32]`<br>`stage_ft.moderate` | `45.7` |  |
-| [604](../regions/sf-bay-delta/flood_stages.toml#L604) | `gauges[32]`<br>`stage_ft.major` | `46.7` |  |
-| [606](../regions/sf-bay-delta/flood_stages.toml#L606) | `gauges[32]`<br>`zero_ft` | `0.0` |  |
-| [607](../regions/sf-bay-delta/flood_stages.toml#L607) | `gauges[32]`<br>`navd88_m` | `0.0` |  |
-| [608](../regions/sf-bay-delta/flood_stages.toml#L608) | `gauges[32]`<br>`highest_crest_ft` | `38.57` |  |
-| [609](../regions/sf-bay-delta/flood_stages.toml#L609) | `gauges[32]`<br>`rating` | `[[36.0, 76000.0], [37.16, 81500.0], [38.16, 87500.0], [39.16, 94000.0], [40.16, 101000.0], [41.16, 108500.0], [42.16, 116500.0], [43.16, 125000.0], [44.16, 134000.0]]` |  |
-| [610](../regions/sf-bay-delta/flood_stages.toml#L610) | `gauges[32]`<br>`rating_check.american.rated_mean_m3s` | `50.3` |  |
-| [610](../regions/sf-bay-delta/flood_stages.toml#L610) | `gauges[32]`<br>`rating_check.american.model_mean_m3s` | `35.9` |  |
-| [610](../regions/sf-bay-delta/flood_stages.toml#L610) | `gauges[32]`<br>`rating_check.american.ratio` | `1.4` |  |
-| [610](../regions/sf-bay-delta/flood_stages.toml#L610) | `gauges[32]`<br>`rating_check.american.steps` | `1362` |  |
-| | **`gauges[33]`** | | Merced River at Stevinson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [622](../regions/sf-bay-delta/flood_stages.toml#L622) | `gauges[33]`<br>`stage_ft.action` | `68.0` |  |
-| [622](../regions/sf-bay-delta/flood_stages.toml#L622) | `gauges[33]`<br>`stage_ft.minor` | `71.0` |  |
-| [622](../regions/sf-bay-delta/flood_stages.toml#L622) | `gauges[33]`<br>`stage_ft.moderate` | `73.8` |  |
-| [622](../regions/sf-bay-delta/flood_stages.toml#L622) | `gauges[33]`<br>`stage_ft.major` | `75.0` |  |
-| [624](../regions/sf-bay-delta/flood_stages.toml#L624) | `gauges[33]`<br>`zero_ft` | `0.001` |  |
-| [625](../regions/sf-bay-delta/flood_stages.toml#L625) | `gauges[33]`<br>`navd88_m` | `0.786` |  |
-| [626](../regions/sf-bay-delta/flood_stages.toml#L626) | `gauges[33]`<br>`highest_crest_ft` | `71.44` |  |
-| [627](../regions/sf-bay-delta/flood_stages.toml#L627) | `gauges[33]`<br>`rating` | `[[65.99, 3113.0], [66.49, 3358.0], [66.99, 3610.0], [67.49, 3870.0], [67.99, 4137.0], [68.49, 4411.0], [68.99, 4692.0], [69.49, 4980.0], [69.99, 5275.0], [70.49, 5577.0], [70.99, 5886.0], [71.49, 6210.0], [71.99, 6768.0], [72.49, 7358.0], [72.99, 7981.0], [73.49, 8636.0], [73.99, 9326.0], [74.4, 9918.0]]` |  |
-| [628](../regions/sf-bay-delta/flood_stages.toml#L628) | `gauges[33]`<br>`rating_check.merced.rated_mean_m3s` | `4.5` |  |
-| [628](../regions/sf-bay-delta/flood_stages.toml#L628) | `gauges[33]`<br>`rating_check.merced.model_mean_m3s` | `4.4` |  |
-| [628](../regions/sf-bay-delta/flood_stages.toml#L628) | `gauges[33]`<br>`rating_check.merced.ratio` | `1.023` |  |
-| [628](../regions/sf-bay-delta/flood_stages.toml#L628) | `gauges[33]`<br>`rating_check.merced.steps` | `1365` |  |
-| | **`gauges[34]`** | | Sacramento River at Tehama Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [640](../regions/sf-bay-delta/flood_stages.toml#L640) | `gauges[34]`<br>`stage_ft.action` | `206.5` |  |
-| [640](../regions/sf-bay-delta/flood_stages.toml#L640) | `gauges[34]`<br>`stage_ft.minor` | `209.5` |  |
-| [640](../regions/sf-bay-delta/flood_stages.toml#L640) | `gauges[34]`<br>`stage_ft.moderate` | `216.5` |  |
-| [640](../regions/sf-bay-delta/flood_stages.toml#L640) | `gauges[34]`<br>`stage_ft.major` | `217.5` |  |
-| [642](../regions/sf-bay-delta/flood_stages.toml#L642) | `gauges[34]`<br>`zero_ft` | `0.0` |  |
-| [643](../regions/sf-bay-delta/flood_stages.toml#L643) | `gauges[34]`<br>`navd88_m` | `0.0` |  |
-| [644](../regions/sf-bay-delta/flood_stages.toml#L644) | `gauges[34]`<br>`highest_crest_ft` | `218.51` |  |
-| [645](../regions/sf-bay-delta/flood_stages.toml#L645) | `gauges[34]`<br>`rating` | `[[203.7, 32300.0], [204.7, 37400.0], [205.7, 43000.0], [206.7, 49300.0], [207.7, 56200.0], [208.7, 63500.0], [209.7, 71000.0], [210.7, 78000.0], [211.7, 85000.0], [212.7, 92500.0], [213.7, 101000.0], [214.7, 111000.0], [215.7, 122700.0], [216.7, 136300.0], [217.7, 150500.0], [218.7, 165000.0], [219.7, 180000.0]]` |  |
-| [646](../regions/sf-bay-delta/flood_stages.toml#L646) | `gauges[34]`<br>`rating_check.river.rated_mean_m3s` | `177.7` |  |
-| [646](../regions/sf-bay-delta/flood_stages.toml#L646) | `gauges[34]`<br>`rating_check.river.model_mean_m3s` | `185.1` |  |
-| [646](../regions/sf-bay-delta/flood_stages.toml#L646) | `gauges[34]`<br>`rating_check.river.ratio` | `0.96` |  |
-| [646](../regions/sf-bay-delta/flood_stages.toml#L646) | `gauges[34]`<br>`rating_check.river.steps` | `1357` |  |
-| | **`gauges[35]`** | | Mokelumne River at Benson's Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [658](../regions/sf-bay-delta/flood_stages.toml#L658) | `gauges[35]`<br>`stage_ft.action` | `12.0` |  |
-| [658](../regions/sf-bay-delta/flood_stages.toml#L658) | `gauges[35]`<br>`stage_ft.minor` | `17.0` |  |
-| [658](../regions/sf-bay-delta/flood_stages.toml#L658) | `gauges[35]`<br>`stage_ft.moderate` | `19.0` |  |
-| [658](../regions/sf-bay-delta/flood_stages.toml#L658) | `gauges[35]`<br>`stage_ft.major` | `20.0` |  |
-| [660](../regions/sf-bay-delta/flood_stages.toml#L660) | `gauges[35]`<br>`zero_ft` | `0.0` |  |
-| [661](../regions/sf-bay-delta/flood_stages.toml#L661) | `gauges[35]`<br>`navd88_m` | `0.0` |  |
-| [662](../regions/sf-bay-delta/flood_stages.toml#L662) | `gauges[35]`<br>`highest_crest_ft` | `20.56` |  |
-| [663](../regions/sf-bay-delta/flood_stages.toml#L663) | `gauges[35]`<br>`rating` | `[[9.25, 5100.0], [10.25, 6500.0], [11.25, 8500.0], [12.25, 12000.0], [13.25, 15500.0], [14.25, 20000.0], [15.25, 26000.0], [16.25, 33000.0], [17.25, 41000.0], [18.25, 52000.0], [19.25, 64000.0], [20.25, 76000.0], [21.25, 90000.0]]` |  |
-| [664](../regions/sf-bay-delta/flood_stages.toml#L664) | `gauges[35]`<br>`datum_check.delta.mean_m` | `0.103` |  |
-| [664](../regions/sf-bay-delta/flood_stages.toml#L664) | `gauges[35]`<br>`datum_check.delta.rms_m` | `0.302` |  |
-| [664](../regions/sf-bay-delta/flood_stages.toml#L664) | `gauges[35]`<br>`datum_check.delta.steps` | `1366` |  |
-| [665](../regions/sf-bay-delta/flood_stages.toml#L665) | `gauges[35]`<br>`rating_check.mokelumne.rated_mean_m3s` | `52.7` |  |
-| [665](../regions/sf-bay-delta/flood_stages.toml#L665) | `gauges[35]`<br>`rating_check.mokelumne.model_mean_m3s` | `15.9` |  |
-| [665](../regions/sf-bay-delta/flood_stages.toml#L665) | `gauges[35]`<br>`rating_check.mokelumne.ratio` | `3.316` |  |
-| [665](../regions/sf-bay-delta/flood_stages.toml#L665) | `gauges[35]`<br>`rating_check.mokelumne.steps` | `1366` |  |
-| [665](../regions/sf-bay-delta/flood_stages.toml#L665) | `gauges[35]`<br>`rating_check.cosumnes.rated_mean_m3s` | `52.7` |  |
-| [665](../regions/sf-bay-delta/flood_stages.toml#L665) | `gauges[35]`<br>`rating_check.cosumnes.model_mean_m3s` | `2.2` |  |
-| [665](../regions/sf-bay-delta/flood_stages.toml#L665) | `gauges[35]`<br>`rating_check.cosumnes.ratio` | `24.422` |  |
-| [665](../regions/sf-bay-delta/flood_stages.toml#L665) | `gauges[35]`<br>`rating_check.cosumnes.steps` | `1366` |  |
-| | **`gauges[36]`** | | Sacramento River at Tisdale Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [677](../regions/sf-bay-delta/flood_stages.toml#L677) | `gauges[36]`<br>`stage_ft.action` | `44.1` |  |
-| [677](../regions/sf-bay-delta/flood_stages.toml#L677) | `gauges[36]`<br>`stage_ft.minor` | `51.6` |  |
-| [677](../regions/sf-bay-delta/flood_stages.toml#L677) | `gauges[36]`<br>`stage_ft.moderate` | `54.6` |  |
-| [677](../regions/sf-bay-delta/flood_stages.toml#L677) | `gauges[36]`<br>`stage_ft.major` | `55.6` |  |
-| [679](../regions/sf-bay-delta/flood_stages.toml#L679) | `gauges[36]`<br>`zero_ft` | `0.0` |  |
-| [680](../regions/sf-bay-delta/flood_stages.toml#L680) | `gauges[36]`<br>`navd88_m` | `0.0` |  |
-| [681](../regions/sf-bay-delta/flood_stages.toml#L681) | `gauges[36]`<br>`highest_crest_ft` | `53.5` |  |
-| [682](../regions/sf-bay-delta/flood_stages.toml#L682) | `gauges[36]`<br>`rating` | `[[44.0, 0.0], [44.6, 525.0], [45.1, 1924.0], [45.6, 4209.0], [46.1, 7382.0], [46.6, 11444.0], [47.1, 15800.0], [47.6, 17200.0], [48.1, 18040.0], [48.6, 18820.0], [49.1, 19555.0], [49.6, 20250.0], [50.6, 21500.0], [51.6, 22700.0], [52.6, 23800.0], [53.6, 24800.0], [54.6, 25800.0], [55.6, 26700.0], [56.6, 27600.0], [57.6, 28400.0], [58.6, 29200.0]]` |  |
-| [683](../regions/sf-bay-delta/flood_stages.toml#L683) | `gauges[36]`<br>`rating_check.river.steps` | `0` |  |
-| | **`gauges[37]`** | | San Joaquin River at Vernalis: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [695](../regions/sf-bay-delta/flood_stages.toml#L695) | `gauges[37]`<br>`stage_ft.action` | `24.5` |  |
-| [695](../regions/sf-bay-delta/flood_stages.toml#L695) | `gauges[37]`<br>`stage_ft.minor` | `29.0` |  |
-| [695](../regions/sf-bay-delta/flood_stages.toml#L695) | `gauges[37]`<br>`stage_ft.moderate` | `32.0` |  |
-| [695](../regions/sf-bay-delta/flood_stages.toml#L695) | `gauges[37]`<br>`stage_ft.major` | `37.3` |  |
-| [697](../regions/sf-bay-delta/flood_stages.toml#L697) | `gauges[37]`<br>`zero_ft` | `25.0` |  |
-| [698](../regions/sf-bay-delta/flood_stages.toml#L698) | `gauges[37]`<br>`navd88_m` | `8.398` |  |
-| [699](../regions/sf-bay-delta/flood_stages.toml#L699) | `gauges[37]`<br>`highest_crest_ft` | `34.88` |  |
-| [700](../regions/sf-bay-delta/flood_stages.toml#L700) | `gauges[37]`<br>`datum_check.delta.mean_m` | `8.449` |  |
-| [700](../regions/sf-bay-delta/flood_stages.toml#L700) | `gauges[37]`<br>`datum_check.delta.rms_m` | `8.45` |  |
-| [700](../regions/sf-bay-delta/flood_stages.toml#L700) | `gauges[37]`<br>`datum_check.delta.steps` | `1359` |  |
-| | **`gauges[38]`** | | Sacramento River at Verona: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [712](../regions/sf-bay-delta/flood_stages.toml#L712) | `gauges[38]`<br>`stage_ft.minor` | `41.3` |  |
-| [712](../regions/sf-bay-delta/flood_stages.toml#L712) | `gauges[38]`<br>`stage_ft.moderate` | `45.0` |  |
-| [712](../regions/sf-bay-delta/flood_stages.toml#L712) | `gauges[38]`<br>`stage_ft.major` | `46.0` |  |
-| [714](../regions/sf-bay-delta/flood_stages.toml#L714) | `gauges[38]`<br>`zero_ft` | `-3.0` |  |
-| [715](../regions/sf-bay-delta/flood_stages.toml#L715) | `gauges[38]`<br>`navd88_m` | `-0.283` |  |
-| [716](../regions/sf-bay-delta/flood_stages.toml#L716) | `gauges[38]`<br>`highest_crest_ft` | `42.11` |  |
-| [717](../regions/sf-bay-delta/flood_stages.toml#L717) | `gauges[38]`<br>`rating` | `[[39.29, 84172.7], [39.79, 86205.2], [40.29, 88257.5], [40.79, 90329.6], [41.29, 92421.4], [41.79, 94532.9], [42.29, 96674.2], [42.79, 98838.4], [43.29, 101022.3], [43.79, 103226.0], [44.29, 105449.3], [44.79, 107692.2], [45.29, 109954.6], [45.3, 110000.0]]` |  |
-| [718](../regions/sf-bay-delta/flood_stages.toml#L718) | `gauges[38]`<br>`rating_check.river.rated_mean_m3s` | `350.2` |  |
-| [718](../regions/sf-bay-delta/flood_stages.toml#L718) | `gauges[38]`<br>`rating_check.river.model_mean_m3s` | `350.4` |  |
-| [718](../regions/sf-bay-delta/flood_stages.toml#L718) | `gauges[38]`<br>`rating_check.river.ratio` | `0.999` |  |
-| [718](../regions/sf-bay-delta/flood_stages.toml#L718) | `gauges[38]`<br>`rating_check.river.steps` | `1245` |  |
-| | **`gauges[39]`** | | Sacramento River at Vina-Woodson Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [730](../regions/sf-bay-delta/flood_stages.toml#L730) | `gauges[39]`<br>`stage_ft.action` | `180.0` |  |
-| [730](../regions/sf-bay-delta/flood_stages.toml#L730) | `gauges[39]`<br>`stage_ft.minor` | `183.0` |  |
-| [730](../regions/sf-bay-delta/flood_stages.toml#L730) | `gauges[39]`<br>`stage_ft.moderate` | `189.5` |  |
-| [730](../regions/sf-bay-delta/flood_stages.toml#L730) | `gauges[39]`<br>`stage_ft.major` | `190.0` |  |
-| [732](../regions/sf-bay-delta/flood_stages.toml#L732) | `gauges[39]`<br>`zero_ft` | `0.0` |  |
-| [733](../regions/sf-bay-delta/flood_stages.toml#L733) | `gauges[39]`<br>`navd88_m` | `0.0` |  |
-| [734](../regions/sf-bay-delta/flood_stages.toml#L734) | `gauges[39]`<br>`highest_crest_ft` | `188.69` |  |
-| [735](../regions/sf-bay-delta/flood_stages.toml#L735) | `gauges[39]`<br>`rating` | `[[177.9, 58747.0], [178.9, 65525.0], [179.9, 73041.0], [180.9, 81300.0], [181.9, 88589.0], [182.9, 96488.0], [183.9, 105041.0], [184.9, 114300.0], [185.9, 122700.0], [186.9, 131100.0], [187.9, 139800.0], [188.9, 148800.0], [189.9, 157900.0], [190.9, 167300.0], [191.2, 170200.0]]` |  |
-| [736](../regions/sf-bay-delta/flood_stages.toml#L736) | `gauges[39]`<br>`rating_check.river.rated_mean_m3s` | `196.7` |  |
-| [736](../regions/sf-bay-delta/flood_stages.toml#L736) | `gauges[39]`<br>`rating_check.river.model_mean_m3s` | `186.2` |  |
-| [736](../regions/sf-bay-delta/flood_stages.toml#L736) | `gauges[39]`<br>`rating_check.river.ratio` | `1.056` |  |
-| [736](../regions/sf-bay-delta/flood_stages.toml#L736) | `gauges[39]`<br>`rating_check.river.steps` | `1364` |  |
-| | **`gauges[40]`** | | Sacramento River below Wilkins Slough: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [748](../regions/sf-bay-delta/flood_stages.toml#L748) | `gauges[40]`<br>`stage_ft.action` | `47.6` |  |
-| [748](../regions/sf-bay-delta/flood_stages.toml#L748) | `gauges[40]`<br>`stage_ft.minor` | `52.7` |  |
-| [748](../regions/sf-bay-delta/flood_stages.toml#L748) | `gauges[40]`<br>`stage_ft.major` | `56.1` |  |
-| [750](../regions/sf-bay-delta/flood_stages.toml#L750) | `gauges[40]`<br>`zero_ft` | `-3.0` |  |
-| [751](../regions/sf-bay-delta/flood_stages.toml#L751) | `gauges[40]`<br>`navd88_m` | `-0.268` |  |
-| [752](../regions/sf-bay-delta/flood_stages.toml#L752) | `gauges[40]`<br>`rating` | `[[45.59, 22988.0], [46.09, 23647.8], [46.59, 24314.4], [47.09, 24986.5], [47.59, 25631.5], [48.09, 26299.5], [48.59, 27017.4], [49.09, 27740.4], [49.59, 28468.5], [50.09, 29201.6], [50.59, 29926.8], [51.09, 30641.4], [51.59, 31320.2], [52.09, 31979.0], [52.59, 32640.2], [53.09, 33354.0], [53.59, 34076.3], [54.09, 34790.4], [54.59, 35453.8], [55.0, 36000.0]]` |  |
-| [753](../regions/sf-bay-delta/flood_stages.toml#L753) | `gauges[40]`<br>`rating_check.river.rated_mean_m3s` | `194.6` |  |
-| [753](../regions/sf-bay-delta/flood_stages.toml#L753) | `gauges[40]`<br>`rating_check.river.model_mean_m3s` | `194.6` |  |
-| [753](../regions/sf-bay-delta/flood_stages.toml#L753) | `gauges[40]`<br>`rating_check.river.ratio` | `1.0` |  |
-| [753](../regions/sf-bay-delta/flood_stages.toml#L753) | `gauges[40]`<br>`rating_check.river.steps` | `1366` |  |
-| | **`gauges[41]`** | | Cache Creek at Yolo: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. The checks against the model: flood_build's datum_check and rating_check. |
-| [765](../regions/sf-bay-delta/flood_stages.toml#L765) | `gauges[41]`<br>`stage_ft.action` | `75.0` |  |
-| [765](../regions/sf-bay-delta/flood_stages.toml#L765) | `gauges[41]`<br>`stage_ft.minor` | `81.0` |  |
-| [765](../regions/sf-bay-delta/flood_stages.toml#L765) | `gauges[41]`<br>`stage_ft.moderate` | `81.5` |  |
-| [765](../regions/sf-bay-delta/flood_stages.toml#L765) | `gauges[41]`<br>`stage_ft.major` | `84.1` |  |
-| [767](../regions/sf-bay-delta/flood_stages.toml#L767) | `gauges[41]`<br>`zero_ft` | `-3.14` |  |
-| [768](../regions/sf-bay-delta/flood_stages.toml#L768) | `gauges[41]`<br>`navd88_m` | `-0.957` |  |
-| [769](../regions/sf-bay-delta/flood_stages.toml#L769) | `gauges[41]`<br>`highest_crest_ft` | `86.4` |  |
-| [770](../regions/sf-bay-delta/flood_stages.toml#L770) | `gauges[41]`<br>`rating` | `[[72.99, 10716.5], [73.49, 11161.8], [73.99, 11622.4], [74.49, 12098.6], [74.99, 12591.0], [75.49, 13100.0], [75.99, 13626.0], [76.49, 14169.4], [76.99, 14730.7], [77.49, 15310.5], [77.99, 15909.1], [78.49, 16527.0], [78.99, 17164.8], [79.49, 17823.0], [79.99, 18502.0], [80.49, 19202.4], [80.99, 19924.8], [81.49, 20669.6], [81.99, 21437.5], [82.49, 22228.9], [82.99, 23044.5], [83.49, 23884.9], [83.99, 24750.6], [84.49, 25642.3], [84.99, 26560.6], [85.49, 27506.1], [85.99, 28479.4], [86.45, 29400.0]]` |  |
-| [771](../regions/sf-bay-delta/flood_stages.toml#L771) | `gauges[41]`<br>`rating_check.cache.rated_mean_m3s` | `0.4` |  |
-| [771](../regions/sf-bay-delta/flood_stages.toml#L771) | `gauges[41]`<br>`rating_check.cache.model_mean_m3s` | `0.4` |  |
-| [771](../regions/sf-bay-delta/flood_stages.toml#L771) | `gauges[41]`<br>`rating_check.cache.ratio` | `0.987` |  |
-| [771](../regions/sf-bay-delta/flood_stages.toml#L771) | `gauges[41]`<br>`rating_check.cache.steps` | `454` |  |
-| | **`gauges[42]`** | | Feather River at Yuba City Water Treatment Plant: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-11-29. |
-| [783](../regions/sf-bay-delta/flood_stages.toml#L783) | `gauges[42]`<br>`stage_ft.action` | `66.0` |  |
-| [783](../regions/sf-bay-delta/flood_stages.toml#L783) | `gauges[42]`<br>`stage_ft.minor` | `80.5` |  |
-| [783](../regions/sf-bay-delta/flood_stages.toml#L783) | `gauges[42]`<br>`stage_ft.moderate` | `81.7` |  |
-| [783](../regions/sf-bay-delta/flood_stages.toml#L783) | `gauges[42]`<br>`stage_ft.major` | `84.7` |  |
-| [785](../regions/sf-bay-delta/flood_stages.toml#L785) | `gauges[42]`<br>`zero_ft` | `0.0` |  |
-| [786](../regions/sf-bay-delta/flood_stages.toml#L786) | `gauges[42]`<br>`navd88_m` | `0.0` |  |
-| [787](../regions/sf-bay-delta/flood_stages.toml#L787) | `gauges[42]`<br>`highest_crest_ft` | `59.88` |  |
 
 ### overlays.toml
 
@@ -790,15 +279,22 @@ Every number the model is set with: in each region's settings and among the mode
 | [193](../regions/sf-bay-delta/region.toml#L193) | `reaches[18]`<br>`certainty.solid_days` | `5` | As in `reaches[1]`: certainty 1 for 5 days, about as far as the river flow forecasts reach (never past what they actually cover), then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
 | [193](../regions/sf-bay-delta/region.toml#L193) | `reaches[18]`<br>`certainty.floor` | `0.2` | As in `reaches[1]`: certainty 1 for 5 days, about as far as the river flow forecasts reach (never past what they actually cover), then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
 | | **`gauges[45]`** | | See the note on `gauges[1]`. |
-| [661](../regions/sf-bay-delta/region.toml#L661) | `gauges[45]`<br>`channel.width_m` | `16.7` | Lower Putah Creek's channel (McConnell 2023, [mcconnell2023](references.md#mcconnell2023), UC Davis): baseflow (20 cfs) water-surface width 54.8 ft in 2005 LiDAR (p. 31); average channel slope 0.083% (p. 24); Manning's n 0.035, "a winding channel with rocks and some aquatic and riparian plants" (p. 24, assigned after England et al. 2019, not calibrated). The width is held: above baseflow it is too narrow. |
-| [661](../regions/sf-bay-delta/region.toml#L661) | `gauges[45]`<br>`channel.slope` | `0.00083` | Lower Putah Creek's channel (McConnell 2023, [mcconnell2023](references.md#mcconnell2023), UC Davis): baseflow (20 cfs) water-surface width 54.8 ft in 2005 LiDAR (p. 31); average channel slope 0.083% (p. 24); Manning's n 0.035, "a winding channel with rocks and some aquatic and riparian plants" (p. 24, assigned after England et al. 2019, not calibrated). The width is held: above baseflow it is too narrow. |
-| [661](../regions/sf-bay-delta/region.toml#L661) | `gauges[45]`<br>`channel.manning_n` | `0.035` | Lower Putah Creek's channel (McConnell 2023, [mcconnell2023](references.md#mcconnell2023), UC Davis): baseflow (20 cfs) water-surface width 54.8 ft in 2005 LiDAR (p. 31); average channel slope 0.083% (p. 24); Manning's n 0.035, "a winding channel with rocks and some aquatic and riparian plants" (p. 24, assigned after England et al. 2019, not calibrated). The width is held: above baseflow it is too narrow. |
+| [667](../regions/sf-bay-delta/region.toml#L667) | `gauges[45]`<br>`channel.width_m` | `16.7` | Lower Putah Creek's channel (McConnell 2023, [mcconnell2023](references.md#mcconnell2023), UC Davis): baseflow (20 cfs) water-surface width 54.8 ft in 2005 LiDAR (p. 31); average channel slope 0.083% (p. 24); Manning's n 0.035, "a winding channel with rocks and some aquatic and riparian plants" (p. 24, assigned after England et al. 2019, not calibrated). The width is held: above baseflow it is too narrow. |
+| [667](../regions/sf-bay-delta/region.toml#L667) | `gauges[45]`<br>`channel.slope` | `0.00083` | Lower Putah Creek's channel (McConnell 2023, [mcconnell2023](references.md#mcconnell2023), UC Davis): baseflow (20 cfs) water-surface width 54.8 ft in 2005 LiDAR (p. 31); average channel slope 0.083% (p. 24); Manning's n 0.035, "a winding channel with rocks and some aquatic and riparian plants" (p. 24, assigned after England et al. 2019, not calibrated). The width is held: above baseflow it is too narrow. |
+| [667](../regions/sf-bay-delta/region.toml#L667) | `gauges[45]`<br>`channel.manning_n` | `0.035` | Lower Putah Creek's channel (McConnell 2023, [mcconnell2023](references.md#mcconnell2023), UC Davis): baseflow (20 cfs) water-surface width 54.8 ft in 2005 LiDAR (p. 31); average channel slope 0.083% (p. 24); Manning's n 0.035, "a winding channel with rocks and some aquatic and riparian plants" (p. 24, assigned after England et al. 2019, not calibrated). The width is held: above baseflow it is too narrow. |
 | | **`soil_moisture`** | | How wet the land is where rain runs off into the water unmeasured (issue #12; fdmr_runner.soil): NASA SMAP Level 4 soil moisture (9 km, three-hourly) over the land within `corridor_m` of each river below its dam, and over two boxes (west, south, east, north): the Delta's lowlands, drawn round the DSM2 grid's islands from Freeport and Vernalis to Chipps Island, and the land draining straight to the Bay, from the Golden Gate's headlands to Suisun Bay's shores. Boxes, not catchment boundaries: a record for the validation work (#9) before any use as an input. |
-| [933](../regions/sf-bay-delta/region.toml#L933) | `soil_moisture`<br>`corridor_m` | `10000.0` |  |
+| [939](../regions/sf-bay-delta/region.toml#L939) | `soil_moisture`<br>`corridor_m` | `10000.0` |  |
 | | **`river_temperature.land`** | | The land along each river against the land at its weather zone's airport, seen from orbit (issue #11; fdmr_runner.land): ECOSTRESS land surface temperature over the land within `band_m` of the river and within `airport_m` of the airport, at every pass, kept in the store; each cycle summarises the last `days`, day and night apart. A lead for tuning the heat model's air temperature (#9), not an input to it. |
-| [953](../regions/sf-bay-delta/region.toml#L953) | `river_temperature.land`<br>`band_m` | `1000.0` |  |
-| [954](../regions/sf-bay-delta/region.toml#L954) | `river_temperature.land`<br>`airport_m` | `2000.0` |  |
-| [955](../regions/sf-bay-delta/region.toml#L955) | `river_temperature.land`<br>`days` | `14` |  |
+| [959](../regions/sf-bay-delta/region.toml#L959) | `river_temperature.land`<br>`band_m` | `1000.0` |  |
+| [960](../regions/sf-bay-delta/region.toml#L960) | `river_temperature.land`<br>`airport_m` | `2000.0` |  |
+| [961](../regions/sf-bay-delta/region.toml#L961) | `river_temperature.land`<br>`days` | `14` |  |
+
+### vegetation.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`vegetation[1]`** | | Submerged aquatic vegetation (SAV): the one SAV class of UC Davis CSTARS's Delta maps ([khanna2025delta](references.md#khanna2025delta)), which do not tell species apart. In Franks Tract the beds are mixed: in 2017 rake surveys found Egeria densa at 70% of points and the native Potamogeton richardsonii at 80% ([caudill2019](references.md#caudill2019), Table 2), so the drag is the bed's, not a species'.  The drag per unit depth is SCHISM's vegetation term, alpha = D N Cd / 2 in 1/m, the flow losing alpha \|u\| u ([schism_vegetation](references.md#schism_vegetation)), applied over the whole depth as SCHISM does in a 2D cell. The values are DWR's for Franks Tract in Bay-Delta SCHISM ([dwr_bdschism_vegetation](references.md#dwr_bdschism_vegetation)): stem diameter D 0.02 m, drag coefficient Cd 0.20, and stem density N 30 per m2, their densest bed (a July 2021 vegetation index, mNDVI, of 0.7 or more). So full cover is DWR's densest bed: 0.02 x 30 x 0.20 / 2 = 0.06 1/m. DWR call these "effective" values, set with their model, not measured stems. Their 3D model applies the drag only within a canopy 0.25 to 1 m tall, so over the whole depth this is an upper bound. |
+| [23](../regions/sf-bay-delta/vegetation.toml#L23) | `vegetation[1]`<br>`drag.value` | `0.06` | 0.02 m x 30 per m2 x 0.20 / 2 |
 
 ## Region test-colorado
 
@@ -814,11 +310,11 @@ Every number the model is set with: in each region's settings and among the mode
 
 | Where | Constant | Value | Note and source |
 | --- | --- | --- | --- |
-| [python/fdmr_runner/bay.py:55](../python/fdmr_runner/bay.py#L55) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/bay.py:56](../python/fdmr_runner/bay.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/bay.py:58](../python/fdmr_runner/bay.py#L58) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
-| [python/fdmr_runner/bay.py:60](../python/fdmr_runner/bay.py#L60) | `MESH_VERSION` | `2` | Raised whenever the coarsening changes, so meshes and hours made the old way are made again. |
-| [python/fdmr_runner/bay.py:408](../python/fdmr_runner/bay.py#L408) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
+| [python/fdmr_runner/bay.py:50](../python/fdmr_runner/bay.py#L50) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/bay.py:51](../python/fdmr_runner/bay.py#L51) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/bay.py:53](../python/fdmr_runner/bay.py#L53) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
+| [python/fdmr_runner/bay.py:55](../python/fdmr_runner/bay.py#L55) | `MESH_VERSION` | `2` | Raised whenever the coarsening changes, so meshes and hours made the old way are made again. |
+| [python/fdmr_runner/bay.py:359](../python/fdmr_runner/bay.py#L359) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
 | [python/fdmr_runner/calibrate.py:39](../python/fdmr_runner/calibrate.py#L39) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/calibrate.py:49](../python/fdmr_runner/calibrate.py#L49) | `MIN_PAIR_M` | `40_000` | m: a tracer pair at least this far apart, or weather swamps its travel time (below; FDMR's choice) |
 | [python/fdmr_runner/calibrate.py:50](../python/fdmr_runner/calibrate.py#L50) | `MIN_COVER` | `0.25` | a pair corrects only segments it covers at least this share of |
@@ -845,18 +341,6 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/fetch.py:94](../python/fdmr_runner/fetch.py#L94) | `SEA_LEVEL_ASK_DAYS` | `10` | the server refuses a longer window over a box |
 | [python/fdmr_runner/fetch.py:95](../python/fdmr_runner/fetch.py#L95) | `NWS_OBSERVED_DAYS` | `7` | the Weather Service's observations: its last week |
 | [python/fdmr_runner/fishing.py:34](../python/fdmr_runner/fishing.py#L34) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/flood.py:48](../python/fdmr_runner/flood.py#L48) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
-| [python/fdmr_runner/flood.py:50](../python/fdmr_runner/flood.py#L50) | `STRETCH_M` | `5000.0` | m along the water a gauge's stages stand for, nearest gauge first (FDMR's choice, listed on the assumptions page) |
-| [python/fdmr_runner/flood.py:51](../python/fdmr_runner/flood.py#L51) | `DATUM_CHECK_M` | `0.3` | m: a gauge's stated datum is used on a level reach only if its observed stage, so put, is within this of the model's mean level (FDMR's choice: three times the model's mean misses at gauges on its own datum, 0.1 m or less, 29 Nov 2026) |
-| [python/fdmr_runner/flood.py:52](../python/fdmr_runner/flood.py#L52) | `RATING_RATIO` | `2.0` | a gauge's rating is used on a river reach only if its flow at the observed stage is within this factor of the model's flow there (FDMR's choice: a weir's or a bypass's rating gives a small share of the river, or none, and the model's own flow misses are far smaller) |
-| [python/fdmr_runner/flood.py:53](../python/fdmr_runner/flood.py#L53) | `MATCH_M` | `1000.0` | m: a gauge stands on a reach whose water passes within this of it (as the overlays' MODEL_NEAR_KM) |
-| [python/fdmr_runner/flood.py:55](../python/fdmr_runner/flood.py#L55) | `OVER` | `2` | minor flood: over flood stage |
-| [python/fdmr_runner/flood_build.py:46](../python/fdmr_runner/flood_build.py#L46) | `RATING_BELOW_FT` | `2.0` | ft: a rating is kept from this far below the gauge's lowest category (below it, every flow is below them all) |
-| [python/fdmr_runner/flood_build.py:47](../python/fdmr_runner/flood_build.py#L47) | `RATING_EVERY_FT` | `0.5` | ft between the rating points kept: the ratings are smooth, so linear between them misses by far less than a stage is read to |
-| [python/fdmr_runner/flood_build.py:48](../python/fdmr_runner/flood_build.py#L48) | `LAND_M` | `2000.0` | m: the land beside a stretch that is shown (FDMR's choice, listed on the assumptions page) |
-| [python/fdmr_runner/flood_build.py:49](../python/fdmr_runner/flood_build.py#L49) | `BAND_M` | `0.5` | m: each cell's ground is rounded up to this, so a cell is drawn only when its whole band is below the water (FDMR's choice) |
-| [python/fdmr_runner/flood_build.py:50](../python/fdmr_runner/flood_build.py#L50) | `CELL_DEG` | `1 / 3600` | degrees of latitude per 3DEP cell fetched, one arc-second (about 31 m), the 3DEP layer nationally seamless at that size |
-| [python/fdmr_runner/flood_build.py:51](../python/fdmr_runner/flood_build.py#L51) | `COARSEN` | `6` | fetched cells per side of a cell drawn (about 185 m), its ground their mean: small enough to keep in the repository (FDMR's choice) |
 | [python/fdmr_runner/geometry.py:32](../python/fdmr_runner/geometry.py#L32) | `MAX_SNAP_M` | `300` | a station placed by its coordinates must lie this close to the river |
 | [python/fdmr_runner/geometry.py:38](../python/fdmr_runner/geometry.py#L38) | `TRACE_KM` | `1500` | Building a reach's centreline from the national hydrography (NLDI), once, when a region is set up (FDMR's choices, generous: a trace past the river's end is cut where the reach ends). how far downstream a reach's line is traced, km |
 | [python/fdmr_runner/geometry.py:39](../python/fdmr_runner/geometry.py#L39) | `JOIN_TRACE_KM` | `400` | how far downstream a tributary is traced to find where it joins, km |
@@ -906,8 +390,6 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/releases.py:36](../python/fdmr_runner/releases.py#L36) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/releases.py:39](../python/fdmr_runner/releases.py#L39) | `REPORT_AGE_DAYS` | `4` | the flood-control report and the release, daily, still used this old: a long weekend (FDMR's choice) |
 | [python/fdmr_runner/releases.py:40](../python/fdmr_runner/releases.py#L40) | `STORAGE_AGE_DAYS` | `2` | the reservoir's storage, reported hourly or daily, still used this old (FDMR's choice) |
-| [python/fdmr_runner/shadow.py:50](../python/fdmr_runner/shadow.py#L50) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/shadow.py:51](../python/fdmr_runner/shadow.py#L51) | `EC_STEP` | `900` | s: DWR's study writes its stations' EC every 15 minutes (output.STATION_INTERVAL) |
 | [python/fdmr_runner/soil.py:33](../python/fdmr_runner/soil.py#L33) | `POINT_SPACING_M` | `2_000.0` | centreline points kept for a corridor: far closer than its 9 km cells |
 | [python/fdmr_runner/soil.py:34](../python/fdmr_runner/soil.py#L34) | `FRESH_S` | `4 * 86_400` | SMAP's Level 4 runs about two days behind |
 | [python/fdmr_runner/soil.py:37](../python/fdmr_runner/soil.py#L37) | `OPENET_AGE_DAYS` | `45` | OpenET's evapotranspiration runs days to weeks behind: shown up to this old (FDMR's choice) |
@@ -936,21 +418,16 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/fields.py:41](../python/fdmr_plugins/dsm2/fields.py#L41) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/dsm2/fields.py:43](../python/fdmr_plugins/dsm2/fields.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/grid.py:17](../python/fdmr_plugins/dsm2/grid.py#L17) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
-| [python/fdmr_plugins/dsm2/network.py:35](../python/fdmr_plugins/dsm2/network.py#L35) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
-| [python/fdmr_plugins/dsm2/network.py:37](../python/fdmr_plugins/dsm2/network.py#L37) | `ACRE` | `4046.8564224` |  |
-| [python/fdmr_plugins/dsm2/network.py:38](../python/fdmr_plugins/dsm2/network.py#L38) | `MIN_BASIN_AREA` | `1.0` | m2: a basin's table may start at no area; the solver needs some |
-| [python/fdmr_plugins/dsm2/network.py:39](../python/fdmr_plugins/dsm2/network.py#L39) | `BREACH_REACH` | `300.0` | m: the sounded water round an opening's node that gives its depth (#121) |
-| [python/fdmr_plugins/dsm2/operate.py:50](../python/fdmr_plugins/dsm2/operate.py#L50) | `YEAR` | `365 * 86_400` |  |
-| [python/fdmr_plugins/dsm2/operate.py:52](../python/fdmr_plugins/dsm2/operate.py#L52) | `READ_LIMIT` | `200_000` | the most values dsstool's readir returns at once (runner/dsm2/dsstool.f90) |
-| [python/fdmr_plugins/dsm2/oprule.py:45](../python/fdmr_plugins/dsm2/oprule.py#L45) | `PST` | `8 * 3600` | s: DSM2's clock is Pacific Standard Time all year |
+| [python/fdmr_plugins/dsm2/network.py:34](../python/fdmr_plugins/dsm2/network.py#L34) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
+| [python/fdmr_plugins/dsm2/network.py:36](../python/fdmr_plugins/dsm2/network.py#L36) | `ACRE` | `4046.8564224` |  |
+| [python/fdmr_plugins/dsm2/network.py:37](../python/fdmr_plugins/dsm2/network.py#L37) | `MIN_BASIN_AREA` | `1.0` | m2: a basin's table may start at no area; the solver needs some |
+| [python/fdmr_plugins/dsm2/network.py:38](../python/fdmr_plugins/dsm2/network.py#L38) | `BREACH_REACH` | `300.0` | m: the sounded water round an opening's node that gives its depth (#121) |
 | [python/fdmr_plugins/dsm2/output.py:24](../python/fdmr_plugins/dsm2/output.py#L24) | `TO_CFS` | `1 / 0.3048**3` | cfs per m3/s (an international foot is 0.3048 m, exact) |
 | [python/fdmr_plugins/dsm2/study.py:44](../python/fdmr_plugins/dsm2/study.py#L44) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/study.py:189](../python/fdmr_plugins/dsm2/study.py#L189) | `US_FT` | `1200 / 3937` | m per US survey foot |
 | [python/fdmr_plugins/dsm2/study.py:190](../python/fdmr_plugins/dsm2/study.py#L190) | `ACRE_M2` | `4046.8726` | m² per acre (US survey) |
 | [python/fdmr_plugins/dsm2/temperature.py:38](../python/fdmr_plugins/dsm2/temperature.py#L38) | `MPH` | `3600 / 1609.344` | m/s to mph |
 | [python/fdmr_plugins/dsm2/temperature.py:39](../python/fdmr_plugins/dsm2/temperature.py#L39) | `INHG` | `1 / 33.8639` | hPa to inches of mercury |
-| [python/fdmr_plugins/dsm2/tidefile.py:80](../python/fdmr_plugins/dsm2/tidefile.py#L80) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
-| [python/fdmr_plugins/dsm2/tidefile.py:83](../python/fdmr_plugins/dsm2/tidefile.py#L83) | `RESERVOIR` | `3` | geometry/qext attached_obj_type of a flow straight into a reservoir |
 | [python/fdmr_plugins/fvcom/correct.py:33](../python/fdmr_plugins/fvcom/correct.py#L33) | `MIN_H` | `0.5` | m: shoals that dry still pass a little water |
 | [python/fdmr_plugins/fvcom/extend.py:47](../python/fdmr_plugins/fvcom/extend.py#L47) | `EPOCH` | `946_684_800` | 2000-01-01T00:00Z: phases are reckoned from here |
 | [python/fdmr_plugins/fvcom/extend.py:48](../python/fdmr_plugins/fvcom/extend.py#L48) | `Q_SCALE` | `1000.0` | outflow in thousands of m3/s, so the columns are of a size |
@@ -999,7 +476,6 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/nhdplus.py:17](../python/fdmr_adapters/nhdplus.py#L17) | `BATCH` | `80` | COMIDs per request: the filter goes in the URL |
 | [python/fdmr_adapters/noaa_ofs.py:31](../python/fdmr_adapters/noaa_ofs.py#L31) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_adapters/noaa_tides.py:32](../python/fdmr_adapters/noaa_tides.py#L32) | `CHUNK_DAYS` | `30` | the API serves 15-minute predictions, and 6-minute readings, a month at a time |
-| [python/fdmr_adapters/nwps.py:25](../python/fdmr_adapters/nwps.py#L25) | `MISSING` | `-9999` |  |
 | [python/fdmr_adapters/nws_precip.py:27](../python/fdmr_adapters/nws_precip.py#L27) | `INCH_MM` | `25.4` |  |
 | [python/fdmr_adapters/nws_precip.py:28](../python/fdmr_adapters/nws_precip.py#L28) | `EARTH_R` | `6_371_200.0` | the grid's own sphere (its crs attribute) |
 | [python/fdmr_adapters/opera.py:32](../python/fdmr_adapters/opera.py#L32) | `NOT_SEEN` | `255` |  |
@@ -1008,10 +484,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/smap.py:46](../python/fdmr_adapters/smap.py#L46) | `PER_RUN` | `48` | three-hour periods read per fetch at most (six days) |
 | [python/fdmr_adapters/smap.py:47](../python/fdmr_adapters/smap.py#L47) | `FILL` | `-9000.0` | SMAP marks no value with -9999 |
 | [python/fdmr_adapters/snodas.py:38](../python/fdmr_adapters/snodas.py#L38) | `NO_DATA` | `-9999` |  |
-| [python/fdmr_adapters/units.py:21](../python/fdmr_adapters/units.py#L21) | `FT` | `0.3048` | m in an international foot, exact (1959) |
-| [python/fdmr_adapters/units.py:25](../python/fdmr_adapters/units.py#L25) | `PST` | `8 * 3600` | s that Pacific Standard Time runs behind UTC |
-| [python/fdmr_adapters/usgs3dep.py:22](../python/fdmr_adapters/usgs3dep.py#L22) | `MAX_PIXELS` | `8000` | the service's largest image side (its own maxImageWidth, read 29 Nov 2026) |
-| [python/fdmr_adapters/usgs3dep.py:23](../python/fdmr_adapters/usgs3dep.py#L23) | `NO_DATA` | `-9999.0` |  |
+| [python/fdmr_adapters/units.py:22](../python/fdmr_adapters/units.py#L22) | `FT` | `0.3048` | m in an international foot, exact (1959) |
+| [python/fdmr_adapters/units.py:27](../python/fdmr_adapters/units.py#L27) | `PST` | `8 * 3600` | s that Pacific Standard Time runs behind UTC |
 | [crates/fdmr-compute/src/lib.rs:29](../crates/fdmr-compute/src/lib.rs#L29) | `MAX_DT` | `60.0` | Largest time step the engine takes, s. |
 | [crates/fdmr-compute/src/mesh/mod.rs:39](../crates/fdmr-compute/src/mesh/mod.rs#L39) | `MIN_DEPTH` | `0.1` | Water shallower than this, m, does not move parcels (dry or drying). |
 | [crates/fdmr-compute/src/network/pools.rs:98](../crates/fdmr-compute/src/network/pools.rs#L98) | `M_PER_DEG` | `111_195.0` | Metres per degree of latitude (mean Earth radius 6371 km). |
@@ -1021,8 +495,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/dispersion.rs:50](../crates/fdmr-math/src/dispersion.rs#L50) | `ELDER_LATERAL` | `0.23` | Elder's lateral mixing coefficient as Fischer adopts it for rivers, ε = 0.23 d u* (Fischer 1966, [fischer1966](references.md#fischer1966), section II-F, eq. 23). |
 | [crates/fdmr-math/src/dispersion.rs:77](../crates/fdmr-math/src/dispersion.rs#L77) | `DEAD_ZONE_EXCHANGE` | `1.0e-5` | [vanmazijk1996](references.md#vanmazijk1996), section 4.4). The rate sets only the cloud's shape (how long its tail is), not its lag. Empirical (FDMR): fitted on one measured cloud and judged on another branch's, held out (`tools/validation/rhine_dye/simulate.py`). |
 | [crates/fdmr-math/src/saint_venant/flooded.rs:26](../crates/fdmr-math/src/saint_venant/flooded.rs#L26) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
-| [crates/fdmr-math/src/saint_venant/gate.rs:60](../crates/fdmr-math/src/saint_venant/gate.rs#L60) | `DEVICE_SETTINGS` | `8` | How many parameters each device takes when its settings are given. |
-| [crates/fdmr-math/src/saint_venant/mod.rs:220](../crates/fdmr-math/src/saint_venant/mod.rs#L220) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
+| [crates/fdmr-math/src/saint_venant/mod.rs:194](../crates/fdmr-math/src/saint_venant/mod.rs#L194) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
 | [crates/fdmr-math/src/saint_venant/tests.rs:10](../crates/fdmr-math/src/saint_venant/tests.rs#L10) | `WIDTH` | `50.0` |  |
 | [crates/fdmr-math/src/saint_venant/tests.rs:12](../crates/fdmr-math/src/saint_venant/tests.rs#L12) | `S0` | `1e-4` |  |
 | [crates/fdmr-math/src/saint_venant/tests.rs:13](../crates/fdmr-math/src/saint_venant/tests.rs#L13) | `LEN` | `10_000.0` |  |
@@ -1032,7 +505,6 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/shallow2d.rs:41](../crates/fdmr-math/src/shallow2d.rs#L41) | `H_MIN` | `0.01` | The least depth, m, at which a face carries flow. |
 | [crates/fdmr-math/src/shallow2d.rs:42](../crates/fdmr-math/src/shallow2d.rs#L42) | `COURANT` | `0.5` |  |
 | [crates/fdmr-math/src/signal.rs:150](../crates/fdmr-math/src/signal.rs#L150) | `GODIN_HOURS` | `[24.0, 24.0, 25.0]` | Godin's three running means, h (Godin 1972, [godin1972](references.md#godin1972)). |
-| [crates/fdmr-py/src/lib.rs:639](../crates/fdmr-py/src/lib.rs#L639) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
 | [ui/src/compute/worker.ts:48](../ui/src/compute/worker.ts#L48) | `PARCELS_PER_RELEASE` | `20_000` |  |
 | [ui/src/compute/worker.ts:53](../ui/src/compute/worker.ts#L53) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |
 | [ui/src/compute/worker.ts:57](../ui/src/compute/worker.ts#L57) | `MIN_COUNTED_WIDTH_M` | `100` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |

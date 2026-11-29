@@ -68,3 +68,33 @@ def test_beds_from_soundings():
     assert bed[1] == pytest.approx(-3.0)
     assert bed[2] == pytest.approx(-3.0)  # unsounded: its nearest sounded cell's
     assert filled == 1
+
+
+def test_cover_from_bins():
+    """A cell's cover is its bins' pixel-weighted mean; land stays bare, and
+    a wet cell no bin reaches is counted and taken bare."""
+    from fdmr_plugins import flooded
+
+    dx = 100.0
+    nx, ny, lon0, lat0 = 3, 1, -121.6, 38.0
+    wet = [True, True, False]
+    at = lambda i: lon0 + (i + 0.5) * dx / flooded.KX  # noqa: E731
+    lat = lat0 + 0.5 * dx / flooded.KY
+    bins = [(at(0), lat, 1.0, 100), (at(0), lat, 0.0, 300), (at(2), lat, 1.0, 50)]
+    cover, unmapped = flooded.cover_from_bins(nx, ny, dx, lon0, lat0, wet, bins)
+    assert cover == [pytest.approx(0.25), 0.0, 0.0]
+    assert unmapped == 1
+
+
+def test_wind_series_turns_a_bearing_into_the_way_the_wind_blows():
+    """A wind from the west (270 degrees) blows east; readings are averaged
+    as vectors over each hour, and steps between hours are interpolated."""
+    from fdmr_plugins import flooded
+
+    t0 = 1_625_097_600  # 2021-07-01 00:00 UTC
+    times = [t0 + 600, t0 + 1800, t0 + 3600 + 1800]
+    east, north, covered, hours = flooded.wind_series(times, [4.0, 6.0, 8.0], [270.0, 270.0, 0.0], t0, 1200.0, 6)
+    assert east[1] == pytest.approx(5.0) and north[1] == pytest.approx(0.0, abs=1e-12)  # at the first hour's middle
+    assert north[4] == pytest.approx(-8.0) and east[4] == pytest.approx(0.0, abs=1e-12)  # from the north: southward
+    assert east[2] == pytest.approx(5.0 * 2 / 3) and north[2] == pytest.approx(-8.0 / 3)  # a third of the way on
+    assert (covered, hours) == (2, 2)

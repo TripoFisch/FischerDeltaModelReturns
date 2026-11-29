@@ -66,3 +66,15 @@ def test_archive_fetches_a_file_per_year():
     assert len(urls) == 2 and "2025" in urls[0] and "GHCNh_USW1_2026" in urls[1]
     assert n == 10  # 5 parameters, the same row in both years' answers
     assert store.values(nw.GHCNH, "USW1", "cloud_cover", 0, 2**62)[0].value == 0.0
+
+
+def test_archive_rows_give_the_wind_direction():
+    lines = [
+        "STATION|DATE|wind_direction|wind_speed",
+        "USW1|2021-07-01T00:55:00|260|7.7",
+        "USW1|2021-07-01T01:55:00|999|0.0",  # no such bearing: dropped
+    ]
+    d = nw.parse_ghcnh(lines)
+    t = timegm((2021, 7, 1, 0, 55, 0))
+    assert d["wind_direction"] == {t: 260.0}
+    assert d["wind_speed"] == {t: 7.7, t + 3600: 0.0}

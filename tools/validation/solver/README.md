@@ -382,3 +382,47 @@ At every gated channel the flow's RMS difference is 0.4–6.4% of its tidal spre
 ```sh
 python -m fdmr_runner.shadow regions/sf-bay-delta RUNS_DIR PUBLISHED_DIR/latest   # as cycle.sh runs it
 ```
+
+## 29 November 2026: #121, wind and weed in Franks Tract (`openings_115.py --wind`, `--vegetation`)
+
+**The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetation drag by type and cover. They now get sourced values.
+
+**The wind.**
+- **Stockton airport.** The nearest station already in the store is Stockton airport's ASOS (GHCNh USW00023237, ref:ghcnh), 37 km east-southeast of the tract.
+  - Its readings, speed and the bearing the wind blows from, are averaged as vectors each hour. 1,742 of the window's 1,920 hours have a reading, and the rest are bridged.
+  - The block takes the hourly wind at each step's middle, the same over the whole tract.
+  - Over the window the mean speed is 3.5 m/s, and the mean wind is from 308°.
+- **Its height.** Federal standards site wind sensors at 10 m. ASOS sensors are typically at 33 or 27 ft, by site (ref:noaa1998asos, section 3.2). Stockton's own height is not published, so it is taken as 10 m, unadjusted.
+- **The tract's own station.** CDEC's FRK stands in the tract's open water (ref:cdec, sensors 9 and 10, every 15 minutes).
+  - All 1,920 hours have a reading. The mean speed is 4.3 m/s, from 334°.
+  - Its mean squared speed, which sets the stress, is 24.2 m²/s², against Stockton's 14.4.
+  - Its anemometer's height is published neither on CDEC's station page nor in CEMP's data package (ref:nelson2026cemp), so its speed cannot be brought to 10 m. It is run as measured, as a check on what a stronger, local wind does, not as the forcing.
+
+**The weed.**
+- **The map.** UC Davis CSTARS's July 2021 classification of the Delta from airborne imaging spectroscopy (ref:khanna2025delta): 2 m pixels, one class for submerged aquatic vegetation (SAV), 90.6% overall accuracy.
+  - `vegetation.py` counts SAV as a share of the water's surface in 50 m bins. The water's surface is open water, SAV, the floating weeds and tree shadow on water.
+  - SAV covers 74% of the tract's water. The block's cells average 0.75.
+  - The map's notes say wind glint in 2021 over-classified water and under-classified SAV, so if anything this cover is low.
+- **The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):
+  - stem diameter 0.02 m, drag coefficient 0.20, and 30 stems per m², their densest bed;
+  - so 0.06 1/m at full cover (`regions/sf-bay-delta/vegetation.toml`).
+- **What it is, and is not.**
+  - DWR call these effective values, set with their model, not measured stems.
+  - Their 3D model applies the drag only within a canopy 0.25–1 m tall. Over the whole depth, as SCHISM does in a 2D cell, this is an upper bound.
+  - The beds are mixed, not Egeria alone: in 2017 Egeria densa was at 70% of survey points and the native Potamogeton richardsonii at 80% (ref:caudill2019, Table 2).
+  - No published, measured drag for Egeria densa could be read, so none is used.
+
+**The window.** The 2021 barrier window, 80 days from 1 July 2021. The run without wind or weed gives the last section's numbers exactly. Net flow, m³/s:
+
+| Station | Measured | HYDRO | 2D, no wind or weed | Stockton's wind | FRK's wind | SAV | SAV and Stockton's wind |
+|---|---|---|---|---|---|---|---|
+| Dutch Slough at Jersey Island | −5.5 | +1.3 | +1.8 | +1.8 | +2.3 | +1.6 | +1.6 |
+| Holland Cut | +8.9 | −11.9 | −13.0 | −14.1 | −15.6 | −14.3 | −15.0 |
+| Old River at the San Joaquin | −13.2 | −59.3 | −60.2 | −61.1 | −63.6 | −62.0 | −62.5 |
+| Old River at Quimby Island | −6.6 | −31.1 | −30.6 | −31.2 | −31.8 | −32.2 | −32.2 |
+| Fisherman's Cut | −16.5 | −10.9 | −10.7 | −9.8 | −9.6 | −9.8 | −9.5 |
+
+**What it shows.**
+- **Neither closes #41.** Wind and weed move the net flows by up to 3.4 m³/s, against gaps of 6–47. All but one move away from what was measured. The exception is the weed's 0.2 at Dutch Slough.
+- **The local wind moves the most.** Stockton's wind moves Holland Cut by −1.1 and FRK's by −2.6. The weed, at DWR's densest over three-quarters of the tract, moves it by −1.3. Together, the two moves roughly add.
+- **#41 stays a known misfit.** The block now carries a measured wind and a mapped cover, for the salt and settling work to come.

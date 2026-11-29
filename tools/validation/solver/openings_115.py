@@ -5,6 +5,14 @@ over a kept HYDRO run's window, from HYDRO's state and forcing, and are set
 against the experiment's measured daily net flows, and HYDRO's own.
 
 usage: openings_115.py RUN_DIR EXPERIMENT START DAYS GEOMETRY_JSON POOL_WATER_JSON [--json OUT]
+       [--flooded NAMES [--bathymetry DIR] [--wind SOURCE:SITE --store DB] [--vegetation DIR]]
+
+With --flooded, the named reservoirs run as 2D blocks (#121). --wind gives
+them a measured wind: `ghcnh:<station>` (NOAA's hourly archive) or
+`cdec:<station>` (CDEC's sensors 9 and 10, every reading), read from the
+store DB and fetched into it first if the window is not there. --vegetation
+gives them their mapped cover (NAME.json, vegetation.py) and its type's drag
+from the region's vegetation.toml.
 """
 
 from __future__ import annotations
@@ -56,6 +64,39 @@ def daily_net(q: np.ndarray, t0: int, dt: float) -> dict:
     return {d: float(np.mean(v)) for d, v in days.items() if len(v) >= per_day}
 
 
+def station_wind(spec: str, store_path: Path, t0: int, dt: float, steps: int) -> tuple:
+    """A station's wind over the run, step by step (fdmr_plugins.flooded.wind_series):
+    `spec` is SOURCE:SITE. Readings come from the store, fetched first when
+    the store does not reach both ends of the window. Returns (east, north,
+    a note of what was used)."""
+    from fdmr_adapters.cdec import CdecAdapter
+    from fdmr_adapters.noaa_weather import GHCNH, NoaaWeatherAdapter
+    from fdmr_plugins.flooded import wind_series
+    from fdmr_store import Store
+
+    source, site = spec.split(":", 1)
+    store = Store(store_path)
+    a, b = t0 - 3600, int(t0 + steps * dt) + 3600
+    if source == GHCNH:
+        fetch = lambda: NoaaWeatherAdapter(store).fetch_archive(site, a, b)  # noqa: E731
+    elif source == "cdec":
+        fetch = lambda: CdecAdapter(store).fetch_many([site], ["wind_speed", "wind_direction"], a, b, duration="E")  # noqa: E731
+    else:
+        raise SystemExit(f"no wind source {source!r}: ghcnh or cdec")
+    have = store.coverage(source, site, "wind_direction")
+    if not have or have[0] > a + 3 * 3600 or have[1] < b - 3 * 3600:
+        fetch()
+    speed = {v.t: v.value for v in store.values(source, site, "wind_speed", a, b, present=True)}
+    direction = {v.t: v.value for v in store.values(source, site, "wind_direction", a, b, present=True)}
+    times = sorted(set(speed) & set(direction))
+    if not times:
+        raise SystemExit(f"no wind readings at {spec} in the window")
+    east, north, covered, hours = wind_series(times, [speed[t] for t in times], [direction[t] for t in times], t0, dt, steps)
+    mean = float(np.mean(np.hypot(east, north)))
+    note = f"wind from {spec}: {len(times)} readings, {covered} of {hours} hours, mean speed {mean:.2f} m/s"
+    return east, north, note
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir", type=Path)
@@ -68,7 +109,12 @@ def main() -> None:
     ap.add_argument("--flooded", help="reservoirs to run as 2D flooded blocks, comma separated (instead of facing openings)")
     ap.add_argument("--dx", type=float, default=100.0, help="the 2D blocks' cell size, m")
     ap.add_argument("--bathymetry", type=Path, help="a folder of measured beds, NAME.json each (bathymetry.py)")
+    ap.add_argument("--wind", help="the 2D blocks' wind, SOURCE:SITE (ghcnh:<station> or cdec:<station>)")
+    ap.add_argument("--store", type=Path, help="the store the wind is read from (and fetched into)")
+    ap.add_argument("--vegetation", type=Path, help="a folder of mapped covers, NAME.json each (vegetation.py); drags from the region's vegetation.toml")
     a = ap.parse_args()
+    if a.wind and not a.store:
+        ap.error("--wind needs --store")
     exp = next(e for e in tomllib.loads((REGION / "experiments.toml").read_text())["experiment"] if e["name"] == a.experiment)
     tf = output.tidefile(a.run_dir)
     import h5py
@@ -93,10 +139,23 @@ def main() -> None:
     geo = json.loads(a.geometry.read_text())
     pw = json.loads(a.pool_water.read_text())["pools"]
     if a.flooded:
+        wind = None
+        if a.wind:
+            *wind, note = station_wind(a.wind, a.store, run.t0, run.dt, run.steps)
+            print("  ", note)
+        types = {}
+        if a.vegetation:
+            types = {v["type"]: v["drag"]["value"]
+                     for v in tomllib.loads((REGION / "vegetation.toml").read_text(encoding="utf-8"))["vegetation"]}
         for name in a.flooded.split(","):
             bed = a.bathymetry / f"{name}.json" if a.bathymetry else None
             bathy = json.loads(bed.read_text()) if bed and bed.exists() else None
-            for line in network.use_flooded(net, run, name, geo, pw, a.dx, bathy):
+            veg = None
+            cover = a.vegetation / f"{name}.json" if a.vegetation else None
+            if cover and cover.exists():
+                mapped = json.loads(cover.read_text(encoding="utf-8"))
+                veg = (mapped, (mapped["type"], types[mapped["type"]]))
+            for line in network.use_flooded(net, run, name, geo, pw, a.dx, bathy, wind, veg):
                 print("  ", line)
         facing = []
         label = "ours, 2D"
