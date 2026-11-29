@@ -500,7 +500,8 @@ def seam_quality(data: dict[int, dict], coarse: mesh.Coarse, delta_dir: Path, jo
     return out
 
 
-def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], now: int, radar=None) -> dict | None:
+def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], now: int, radar=None,
+                   cache: Path | None = None) -> dict | None:
     """The mesh's currents against high-frequency radar's measured surface
     currents (bay.toml [currents_check]), every past hour both have, at each
     radar cell with data at least half the hours and a mesh node within
@@ -518,7 +519,9 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
     if not past:
         return None
     n_hours = int((now - past[0]) // HOUR) + 2
-    r = radar or hfradar.fetch(cc["server"], cc["dataset"], tuple(cc["box"]), min(n_hours, cc.get("hours", 24 * 16)))
+    want = min(n_hours, cc.get("hours", 24 * 16))
+    r = radar or (hfradar.fetch_cached(cc["server"], cc["dataset"], tuple(cc["box"]), want, cache) if cache
+                  else hfradar.fetch(cc["server"], cc["dataset"], tuple(cc["box"]), want))
     ok = np.isfinite(r.u) & np.isfinite(r.v)
     share = ok.mean(axis=0)
     cells = [(iy, ix) for iy, ix in zip(*np.where(share >= 0.5))]
@@ -761,7 +764,7 @@ def main(argv: list[str] | None = None) -> int:
             problems.append({"step": "quality seam", "error": str(e)[:300]})
     if hours and cfg.get("currents_check"):
         try:
-            extras["currents_check"] = currents_check(cfg, coarse, hours, now)
+            extras["currents_check"] = currents_check(cfg, coarse, hours, now, cache=work / "hfradar.npz")
             print(f"currents check: {extras['currents_check']}", flush=True)
         except Exception as e:  # a check; the currents are published whatever it says
             print(f"currents check FAILED {e}", flush=True)

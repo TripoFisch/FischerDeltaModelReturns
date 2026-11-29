@@ -55,3 +55,41 @@ def parse_nc(data: bytes) -> Currents:
 
 def fetch(server: str, dataset: str, box: tuple[float, float, float, float], hours: int) -> Currents:
     return parse_nc(http.request(query(server, dataset, box, hours), timeout=180))
+
+
+RECHECK_HOURS = 6  # the latest hours are asked for again: late radar data fill them in
+
+
+def fetch_cached(server: str, dataset: str, box: tuple[float, float, float, float], hours: int, cache) -> Currents:
+    """As fetch, keeping the hours already fetched in `cache` (an .npz file):
+    only the hours since the newest one held, and the last RECHECK_HOURS
+    again, are asked for (#40: the whole window was fetched every cycle)."""
+    from pathlib import Path
+
+    cache = Path(cache)
+    old = None
+    if cache.exists():
+        with np.load(cache) as z:
+            if tuple(z["box"]) == tuple(box) and str(z["dataset"]) == dataset:
+                old = Currents(z["t"], z["lat"], z["lon"], z["u"], z["v"])
+    ask = hours
+    if old is not None and len(old.t):
+        import time
+
+        ask = min(hours, int((time.time() - float(old.t.max())) // 3600) + RECHECK_HOURS)
+    new = fetch(server, dataset, box, max(ask, 2))
+    if old is not None and old.u.shape[1:] == new.u.shape[1:]:
+        keep = ~np.isin(old.t, new.t)
+        t = np.concatenate([old.t[keep], new.t])
+        order = np.argsort(t)
+        u = np.concatenate([old.u[keep], new.u])[order]
+        v = np.concatenate([old.v[keep], new.v])[order]
+        t = t[order]
+    else:
+        t, u, v = new.t, new.u, new.v
+    t, u, v = t[-hours:], u[-hours:], v[-hours:]
+    out = Currents(t, new.lat, new.lon, u, v)
+    tmp = cache.with_suffix(".tmp.npz")
+    np.savez(tmp, t=t, lat=new.lat, lon=new.lon, u=u, v=v, box=np.array(box), dataset=np.array(dataset))
+    tmp.replace(cache)
+    return out

@@ -460,6 +460,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/ecostress.py:56](../python/fdmr_adapters/ecostress.py#L56) | `KELVIN` | `273.15` |  |
 | [python/fdmr_adapters/ecostress.py:111](../python/fdmr_adapters/ecostress.py#L111) | `RETRY_WAITS_S` | `(5, 20)` | waits before each retry of a download the server failed |
 | [python/fdmr_adapters/geojson.py:14](../python/fdmr_adapters/geojson.py#L14) | `TIMEOUT_S` | `180` | a whole state's centrelines can be tens of megabytes |
+| [python/fdmr_adapters/hfradar.py:60](../python/fdmr_adapters/hfradar.py#L60) | `RECHECK_HOURS` | `6` | the latest hours are asked for again: late radar data fill them in |
 | [python/fdmr_adapters/http.py:33](../python/fdmr_adapters/http.py#L33) | `RETRIED` | `(429, 500, 502, 503, 504)` | answers worth asking again |
 | [python/fdmr_adapters/http.py:34](../python/fdmr_adapters/http.py#L34) | `RETRIES` | `3` | tries after the first (FDMR's choice) |
 | [python/fdmr_adapters/http.py:35](../python/fdmr_adapters/http.py#L35) | `BACKOFF_S` | `5.0` | first wait before a retry, doubling each time (FDMR's choice) |

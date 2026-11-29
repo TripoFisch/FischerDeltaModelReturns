@@ -117,6 +117,32 @@ The 1,000 ft cells and the 5-minute step are DWR's own settings (its historical 
 
 Neither is taken.
 
+## The Bay step and the nightly hindcast (#40, 29 Nov 2026)
+
+**The Bay (NOAA) step.** It was profiled whole under cProfile, into a scratch folder with no cache:
+
+| Part | Time | What it is |
+|---|---|---|
+| Gather | 250 s | NOAA's SFBOFS hours, four downloads side by side. A first run fetches them all; the cycle's own folder keeps the hours it already has, so in a cycle this is the 30 s recorded above |
+| Currents check | 144 s | Almost all of it is the download of up to 16 days of HF-radar currents from ERDDAP, the whole window again every cycle |
+| Prepare, join, outflow, seams, quality, publish | about 15 s | Computing and writing |
+
+- **The waste.** The radar hours were fetched afresh four times a day, though only the latest few were new.
+- **The fix.** `hfradar.fetch_cached` keeps them in the Bay folder (`hfradar.npz`). It asks only for the hours since the newest held, plus the last 6 again, since late radar data fill in.
+
+**The nightly hindcast.** The Delta hindcast took 337 s on 28 Nov. After HYDRO, its four runs side by side took:
+
+| Run | Time |
+|---|---|
+| GTM sediment | 171 s |
+| QUAL temperature | 37 s |
+| QUAL salinity | 34 s |
+| QUAL water sources | 25 s |
+
+- **What the ledger uses.** It scores the hindcast's flow, salinity and temperature, never its sediment or water sources.
+- **The fix.** A hindcast now skips GTM and the water-source run. Its side-by-side phase goes from about 171 s to about 37 s, about 40% of the hindcast.
+- **The days.** It keeps its 120-day start, which salinity needs (above).
+
 ## What this says
 
 - **Fetching is the largest cost.** Its requests run one after another, and in the hourly cycle that is about 160 minutes a day of waiting. Running requests side by side, within each source's published rate limits, is the largest single saving, and it changes no maths.
