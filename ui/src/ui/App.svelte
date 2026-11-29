@@ -268,7 +268,8 @@
       const place = ready?.library?.place_types.find((p) => `uptake_${p.id}` === k)?.name ?? k;
       return `${text.rate_uptake.replace("{place}", place)} ${v.toFixed(1)} m/yr`;
     }
-    return `${key(`rate_${k}`)} ${v.toFixed(2)}/d`;
+    const label = key(`rate_${k}`) !== `rate_${k}` ? key(`rate_${k}`) : text.rate_breakdown;
+    return `${label} ${v >= 0.01 ? v.toFixed(2) : v.toPrecision(2)}/d`;
   }
   /** The part of the released substance shown (its `engine` number). */
   let part = $state(0);
