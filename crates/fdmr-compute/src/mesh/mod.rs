@@ -454,10 +454,13 @@ impl MeshTracer {
     fn conditions_for(&self, t: f64, view: View) -> Option<Now> {
         let mut now = self.conditions(t)?;
         if let Some(k) = view.layer() {
-            let covered = self.views.start().is_some_and(|a| a <= t) && self.views.end().is_some_and(|b| t <= b);
+            let covered = self.views.start().is_some_and(|a| a <= t)
+                && self.views.end().is_some_and(|b| t <= b);
             if covered {
                 let name = |f: &str| crate::series::layer_name(f, k);
-                if let (Some(u), Some(v)) = (self.views.at(t, &name("u")), self.views.at(t, &name("v"))) {
+                if let (Some(u), Some(v)) =
+                    (self.views.at(t, &name("u")), self.views.at(t, &name("v")))
+                {
                     let nan0 = |x: f64| if x.is_nan() { 0.0 } else { x };
                     now.u = u.into_iter().map(nan0).collect();
                     now.v = v.into_iter().map(nan0).collect();
@@ -474,7 +477,11 @@ impl MeshTracer {
     /// If the file is not a node file for this mesh with `u` and `v` in two views.
     pub fn load_views(&mut self, bytes: &[u8]) -> Result<(), FormatError> {
         let f = FieldFile::read_from(&mut &bytes[..])?;
-        if f.elements as usize != self.topo.x.len() || f.layers != 2 || f.field("u").is_none() || f.field("v").is_none() {
+        if f.elements as usize != self.topo.x.len()
+            || f.layers != 2
+            || f.field("u").is_none()
+            || f.field("v").is_none()
+        {
             return Err(FormatError::Invalid(
                 "views file does not match the mesh".into(),
             ));
@@ -593,9 +600,21 @@ impl MeshTracer {
             };
             // Each view's currents, made once a step for the parcels in it.
             let mid = self.time + dt / 2.0;
-            let in_view = |v: View| self.parcels.iter().any(|p| p.view == v && matches!(p.place, MeshPlace::In(..)));
-            let surface = if in_view(View::Surface) { self.conditions_for(mid, View::Surface) } else { None };
-            let bed = if in_view(View::Bed) { self.conditions_for(mid, View::Bed) } else { None };
+            let in_view = |v: View| {
+                self.parcels
+                    .iter()
+                    .any(|p| p.view == v && matches!(p.place, MeshPlace::In(..)))
+            };
+            let surface = if in_view(View::Surface) {
+                self.conditions_for(mid, View::Surface)
+            } else {
+                None
+            };
+            let bed = if in_view(View::Bed) {
+                self.conditions_for(mid, View::Bed)
+            } else {
+                None
+            };
             let k = self.diffusivity;
             for i in 0..self.parcels.len() {
                 let p = self.parcels[i];
@@ -1192,7 +1211,9 @@ mod tests {
     /// A views file: the surface view at `us`, the near-bed view at `ub` (m/s, eastward), for `steps` hours.
     fn views_day(n: usize, us: f32, ub: f32, steps: u32) -> Vec<u8> {
         let per = |a: f32, b: f32| -> Vec<f32> {
-            (0..steps as usize).flat_map(|_| std::iter::repeat(a).take(n).chain(std::iter::repeat(b).take(n))).collect()
+            (0..steps as usize)
+                .flat_map(|_| std::iter::repeat_n(a, n).chain(std::iter::repeat_n(b, n)))
+                .collect()
         };
         let file = FieldFile {
             reach: "test:views".into(),
@@ -1203,8 +1224,18 @@ mod tests {
             t0: 0,
             step_s: 3600,
             fields: vec![
-                Field { name: "u".into(), unit: "m/s".into(), encoding: Encoding::F32, values: per(us, ub) },
-                Field { name: "v".into(), unit: "m/s".into(), encoding: Encoding::F32, values: per(0.0, 0.0) },
+                Field {
+                    name: "u".into(),
+                    unit: "m/s".into(),
+                    encoding: Encoding::F32,
+                    values: per(us, ub),
+                },
+                Field {
+                    name: "v".into(),
+                    unit: "m/s".into(),
+                    encoding: Encoding::F32,
+                    values: per(0.0, 0.0),
+                },
             ],
         };
         let mut b = Vec::new();
@@ -1214,30 +1245,50 @@ mod tests {
 
     #[test]
     fn each_parcel_moves_in_its_view_and_on_the_depth_mean_past_the_views() {
-        // The depth mean 1 cm/s east; the surface view 2, the near-bed view 0.2, for the first 2 hours only.
-        let mut t = tracer(0.01, 0.0, 0.0);
-        let n = t.node_count();
-        t.load_views(&views_day(n, 0.02, 0.002, 3)).unwrap();
-        let r = |w: Weathering| MeshRelease { x: 100.0, y: 50.0, start: 0.0, duration: 0.0, mass: 1.0, weathering: w, parcels: 1 };
-        let floats = Weathering { floats: true, ..Weathering::default() };
-        assert!(t.add_release(r(floats))); // floats: the surface view
-        assert!(t.add_release(r(Weathering::default()))); // dissolved: the depth mean
-        assert!(t.add_release_in(r(Weathering::default()), View::Bed)); // sinks: near the bed
-        t.step_to(1000.0);
         fn x(t: &MeshTracer, i: usize) -> f64 {
             match t.parcels[i].place {
                 MeshPlace::In(_, x, _) => x,
                 MeshPlace::Gone(_) => f64::NAN,
             }
         }
+        // The depth mean 1 cm/s east; the surface view 2, the near-bed view 0.2, for the first 2 hours only.
+        let mut t = tracer(0.01, 0.0, 0.0);
+        let n = t.node_count();
+        t.load_views(&views_day(n, 0.02, 0.002, 3)).unwrap();
+        let r = |w: Weathering| MeshRelease {
+            x: 100.0,
+            y: 50.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: w,
+            parcels: 1,
+        };
+        let floats = Weathering {
+            floats: true,
+            ..Weathering::default()
+        };
+        assert!(t.add_release(r(floats))); // floats: the surface view
+        assert!(t.add_release(r(Weathering::default()))); // dissolved: the depth mean
+        assert!(t.add_release_in(r(Weathering::default()), View::Bed)); // sinks: near the bed
+        t.step_to(1000.0);
         let got = [x(&t, 0), x(&t, 1), x(&t, 2)];
-        assert!((got[0] - 120.0).abs() < 1e-3 && (got[1] - 110.0).abs() < 1e-3 && (got[2] - 102.0).abs() < 1e-3, "{got:?}");
+        assert!(
+            (got[0] - 120.0).abs() < 1e-3
+                && (got[1] - 110.0).abs() < 1e-3
+                && (got[2] - 102.0).abs() < 1e-3,
+            "{got:?}"
+        );
         // Past the views' last step (2 h), all three move on the depth mean.
         t.step_to(7200.0);
         let a = [x(&t, 0), x(&t, 1), x(&t, 2)];
         t.step_to(8200.0);
         for (i, before) in a.iter().enumerate() {
-            assert!((x(&t, i) - before - 10.0).abs() < 1e-3, "{i}: {} after {before}", x(&t, i));
+            assert!(
+                (x(&t, i) - before - 10.0).abs() < 1e-3,
+                "{i}: {} after {before}",
+                x(&t, i)
+            );
         }
         // A views file of another mesh or shape is refused.
         assert!(t.load_views(&day(n, 0.1, 0.0, 3)).is_err());
