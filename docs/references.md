@@ -404,7 +404,7 @@ Checked: Feature read from DWR's map service by the #130 session's research, 29 
 
 Used in:
 
-- `regions/sf-bay-delta/islands.toml:40`: ref:dwr_levee_breaks).
+- `regions/sf-bay-delta/islands.toml:41`: ref:dwr_levee_breaks).
 
 ## dwr_i17_swp
 
@@ -533,9 +533,9 @@ Used in:
 - `regions/sf-bay-delta/blocks/delta.toml:161`: supplied = { discharge = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/blocks/delta.toml:171`: supplied = { discharge = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/experiments.toml:2`: Delta, each run on DWR's historical inputs (ref:dwr2026dsm2input) once as it
-- `regions/sf-bay-delta/islands.toml:48`: ref:dwr2026dsm2input). Not yet checked against the 2004 flood (DWR's run
-- `regions/sf-bay-delta/islands.toml:50`: coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
-- `regions/sf-bay-delta/islands.toml:51`: open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "as DWR ramps Decker Island's breaches open (120 min there); FDMR's choice of an hour for a failure" }
+- `regions/sf-bay-delta/islands.toml:49`: ref:dwr2026dsm2input). Not yet checked against the 2004 flood (DWR's run
+- `regions/sf-bay-delta/islands.toml:51`: coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
+- `regions/sf-bay-delta/islands.toml:52`: open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "as DWR ramps Decker Island's breaches open (120 min there); FDMR's choice of an hour for a failure" }
 
 ## dwr_swp_delta
 
@@ -585,15 +585,15 @@ Checked: Text read from the PDF, 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/islands.toml:14`: (ref:dwr2009jonestract, pp. 1-1 to 1-2). They are one basin here, as in
-- `regions/sf-bay-delta/islands.toml:17`: (Upper 6,200, Lower 5,800; ref:dwr2009jonestract p. 1-2); it took in about
-- `regions/sf-bay-delta/islands.toml:24`: three days and about 1 ft (ref:dwr2009jonestract p. 1-4). Its first day's
-- `regions/sf-bay-delta/islands.toml:27`: on the San Joaquin, ref:dwr2009jonestract p. 1-5). A whole-Delta hindcast of
-- `regions/sf-bay-delta/islands.toml:31`: area_m2 = { value = 48_562_471.0, source = "ref:dwr2009jonestract", note = "12,000 acres" }
-- `regions/sf-bay-delta/islands.toml:35`: centre = { lon = -121.496, lat = 37.939, source = "ref:dwr2009jonestract", note = "between the two tracts, either side of the railroad embankment (p. 1-2)" }
-- `regions/sf-bay-delta/islands.toml:42`: width_m = { value = 91.44, source = "ref:dwr2009jonestract", note = "the 300-foot breach (p. iii, pp. 1-1, 1-6)" }
-- `regions/sf-bay-delta/islands.toml:43`: The breach scoured a hole 50 ft deep in its middle (ref:dwr2009jonestract,
-- `regions/sf-bay-delta/islands.toml:45`: invert_m = { value = -3.593, source = "ref:dwr2009jonestract", note = "at the island's floor: the breach scoured below it (p. 1-6)" }
+- `regions/sf-bay-delta/islands.toml:15`: (ref:dwr2009jonestract, pp. 1-1 to 1-2). They are one basin here, as in
+- `regions/sf-bay-delta/islands.toml:18`: (Upper 6,200, Lower 5,800; ref:dwr2009jonestract p. 1-2); it took in about
+- `regions/sf-bay-delta/islands.toml:25`: three days and about 1 ft (ref:dwr2009jonestract p. 1-4). Its first day's
+- `regions/sf-bay-delta/islands.toml:28`: on the San Joaquin, ref:dwr2009jonestract p. 1-5). A whole-Delta hindcast of
+- `regions/sf-bay-delta/islands.toml:32`: area_m2 = { value = 48_562_471.0, source = "ref:dwr2009jonestract", note = "12,000 acres" }
+- `regions/sf-bay-delta/islands.toml:36`: centre = { lon = -121.496, lat = 37.939, source = "ref:dwr2009jonestract", note = "between the two tracts, either side of the railroad embankment (p. 1-2)" }
+- `regions/sf-bay-delta/islands.toml:43`: width_m = { value = 91.44, source = "ref:dwr2009jonestract", note = "the 300-foot breach (p. iii, pp. 1-1, 1-6)" }
+- `regions/sf-bay-delta/islands.toml:44`: The breach scoured a hole 50 ft deep in its middle (ref:dwr2009jonestract,
+- `regions/sf-bay-delta/islands.toml:46`: invert_m = { value = -3.593, source = "ref:dwr2009jonestract", note = "at the island's floor: the breach scoured below it (p. 1-6)" }
 
 ## hartman2024edb
 
@@ -1953,12 +1953,12 @@ Checked: Text read from the PDF, 29 Nov 2026
 Used in:
 
 - `python/tests/test_whatif.py:304`: assert "whatif_jones_tract  522.72" in grid  # million ft2, as DWR's run took it (ref:mierzwa2005jones)
-- `regions/sf-bay-delta/islands.toml:15`: DWR's DSM2 run of the flood (ref:mierzwa2005jones, Fig. 3.3: one reservoir,
-- `regions/sf-bay-delta/islands.toml:21`: Middle River's tide in June 2004 (-1 to 4 ft NGVD, ref:mierzwa2005jones
-- `regions/sf-bay-delta/islands.toml:25`: inflow, 49,000 cfs, is above DWR's run's 31,600 (ref:mierzwa2005jones): a
-- `regions/sf-bay-delta/islands.toml:32`: 14.0 ft NGVD29 (ref:mierzwa2005jones) = -4.267 m; NCAT's shift at the
-- `regions/sf-bay-delta/islands.toml:34`: floor_m = { value = -3.593, source = "ref:mierzwa2005jones", note = "-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat" }
-- `regions/sf-bay-delta/islands.toml:38`: DWR's node for the breach (ref:mierzwa2005jones); in the published grid it
+- `regions/sf-bay-delta/islands.toml:16`: DWR's DSM2 run of the flood (ref:mierzwa2005jones, Fig. 3.3: one reservoir,
+- `regions/sf-bay-delta/islands.toml:22`: Middle River's tide in June 2004 (-1 to 4 ft NGVD, ref:mierzwa2005jones
+- `regions/sf-bay-delta/islands.toml:26`: inflow, 49,000 cfs, is above DWR's run's 31,600 (ref:mierzwa2005jones): a
+- `regions/sf-bay-delta/islands.toml:33`: 14.0 ft NGVD29 (ref:mierzwa2005jones) = -4.267 m; NCAT's shift at the
+- `regions/sf-bay-delta/islands.toml:35`: floor_m = { value = -3.593, source = "ref:mierzwa2005jones", note = "-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat" }
+- `regions/sf-bay-delta/islands.toml:39`: DWR's node for the breach (ref:mierzwa2005jones); in the published grid it
 
 ## nrcs2004neh630ch10
 
@@ -2189,8 +2189,8 @@ Used in:
 - `python/fdmr_runner/flood_build.py:13`: NOAA's NCAT (VERTCON; ref:ngs_ncat). On a network reach, the gauge's
 - `regions/sf-bay-delta/flood_stages.toml:10`: gauge stated on NGVD29, NOAA's NCAT shift (VERTCON, ref:ngs_ncat) at the
 - `regions/sf-bay-delta/islands.toml:7`: (VERTCON, ref:ngs_ncat) at the island.
-- `regions/sf-bay-delta/islands.toml:33`: tract's middle (37.939 N, 121.496 W) is +0.674 m (ref:ngs_ncat, 29 Nov 2026).
-- `regions/sf-bay-delta/islands.toml:34`: floor_m = { value = -3.593, source = "ref:mierzwa2005jones", note = "-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat" }
+- `regions/sf-bay-delta/islands.toml:34`: tract's middle (37.939 N, 121.496 W) is +0.674 m (ref:ngs_ncat, 29 Nov 2026).
+- `regions/sf-bay-delta/islands.toml:35`: floor_m = { value = -3.593, source = "ref:mierzwa2005jones", note = "-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat" }
 
 ## ncei_central_california_dem
 
