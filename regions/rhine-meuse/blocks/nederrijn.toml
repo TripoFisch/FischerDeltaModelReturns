@@ -39,11 +39,11 @@ note = "Nederrijn at Arnhem"
 
 [[block.port]]
 id = "mouth"
-joins = "boundary:outflow:lek-below-hagestein"
+joins = "tidal:node:6"
 role = "takes-level"
 layers = { scheme = "single" }
 quantities = ["discharge", "parcels"]
-note = "The Hagestein weir: tidal below, not yet modelled."
+note = "The Hagestein weir: into the tidal network's Lek."
 
 [[block.port]]
 id = "pannerdensch"

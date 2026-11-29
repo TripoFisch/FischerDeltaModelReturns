@@ -37,8 +37,8 @@ note = "Meuse at Eijsden"
 
 [[block.port]]
 id = "mouth"
-joins = "boundary:outflow:maas-below-lith"
+joins = "tidal:node:14"
 role = "takes-level"
 layers = { scheme = "single" }
 quantities = ["discharge", "parcels"]
-note = "The Lith weir: tidal below."
+note = "The Lith weir: into the tidal network at Heusden."

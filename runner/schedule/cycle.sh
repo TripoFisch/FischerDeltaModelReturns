@@ -2,7 +2,9 @@
 # One model-runner cycle for every region (specification 9.3, cadence in the
 # decisions log). Run by systemd timers as the fdmr user.
 #
-#   cycle.sh hourly    gauges and forecasts, then publish
+#   cycle.sh hourly    gauges and forecasts, a network built from open data
+#                      for every region that has one (fdmr_runner.network_run,
+#                      a reach in region.toml naming its `network`), then publish
 #   cycle.sh nightly   the same, plus channel measurements, recalibration and the
 #                      nightly regime (fdmr_runner.nightly: hindcast, scores, log)
 #   cycle.sh delta     the same as hourly, plus a DSM2 run for every region that
@@ -68,6 +70,17 @@ for region in $REGIONS; do
     echo "== $region: calibrate"
     step calibrate "$PY" -m fdmr_runner.calibrate "$rdir" "$store" "$DATA/calibration"
   fi
+  # A network built from open data (#152): our own solver on the store's
+  # readings, every cycle. About 4 s and well under 1 GB for the Rhine-Meuse's
+  # (29 Nov 2026); 10 minutes keeps a hang from holding the cycle.
+  network="$DATA/network/$region"
+  has_network=""
+  grep -q '^network = "' "$rdir/region.toml" && has_network=1
+  if [ -n "$has_network" ]; then
+    echo "== $region: network (our solver)"
+    mkdir -p "$network/published"
+    step network timeout 600 "$PY" -m fdmr_runner.network_run "$rdir" "$store" "$network/published"
+  fi
   delta="$DATA/delta/$region"
   if [ "$MODE" = delta ] && [ -f "$rdir/dsm2.toml" ]; then
     echo "== $region: DSM2"
@@ -124,6 +137,7 @@ for region in $REGIONS; do
   [ -f "$rdir/bay.toml" ] && with="$with --with-reach $bay/published/latest"
   [ -f "$rdir/coast.toml" ] && with="$with --with-reach $coast/published/latest"
   [ -f "$rdir/canals.toml" ] && with="$with --with-reach $canals/published/latest"
+  [ -n "$has_network" ] && with="$with --with-reach $network/published/latest"
   echo "== $region: publish"
   # shellcheck disable=SC2086
   "$PY" -m fdmr_runner.publish "$rdir" "$store" "$DATA/publish/$region" \

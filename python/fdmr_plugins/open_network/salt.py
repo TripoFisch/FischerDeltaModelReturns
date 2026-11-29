@@ -44,6 +44,13 @@ class Salt:
         self.boundary = {}
         for j, src in cfg["boundary"].items():
             rows = series(src["source"], src["site"], "chloride", int(times[0]) - 86_400, int(times[-1]) + 3600)
+            if rows and rows[-1][0] < times[-1]:  # past the last reading (a forecast run): held, and said
+                from . import stamp
+
+                note = f"{src['site']} chloride: held at its last value ({rows[-1][1]:.0f} mg/L) after {stamp(rows[-1][0])}"
+                if note not in d.notes:
+                    d.notes.append(note)
+                rows = [*rows, *((t, rows[-1][1]) for t in range(rows[-1][0] + 3600, int(times[-1]) + 3600, 3600))]
             self.boundary[node[j]] = on_steps(times, rows, f"{src['site']} chloride", max_gap_s=24 * 3600)
         self.river_c = {}
         for j, src in cfg["rivers"].items():

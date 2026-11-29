@@ -297,6 +297,9 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                             "(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)", "crates/fdmr-math parcel.rs, crates/fdmr-compute")],
         "salinity-from-conductance": [Maths("pss-78", "Practical salinity from specific conductance", "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
                                             "crates/fdmr-math salinity.rs")],
+        "salinity-from-chloride": [Maths("knudsen-chlorinity", "Salinity from chloride, S = 1.80655 Cl (chlorinity in g/kg; a "
+                                         "litre of the water taken as a kilogram)",
+                                         "Wooster, Lee and Dietrich 1969 (ref:wooster1969)", "fdmr_runner.network_run salinity_from_chloride")],
         "decay": [Maths("first-order", "First-order decay by half-life", "First-order reaction kinetics (Chapra 1997, ref:chapra1997)",
                         "crates/fdmr-math decay.rs")],
         # A released substance's weathering (#32): crates/fdmr-math fate.rs, its numbers in substances/.
@@ -560,6 +563,7 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-compute/src/mesh/mod.rs::an_even_start_stays_even_where_the_diffusivity_varies",
         "crates/fdmr-compute/src/river.rs::mass_balances_with_decay_and_outflow",
     ),
+    "knudsen-chlorinity": ("python/tests/test_network_run.py::test_salinity_from_chloride_is_knudsens",),
     "pss-78": ("crates/fdmr-math/src/salinity.rs::delta_waters_read_sensibly",),
     "conservative-overlap": (
         "python/tests/test_layers.py::test_remapping_keeps_the_depth_integral_between_any_two_schemes",
