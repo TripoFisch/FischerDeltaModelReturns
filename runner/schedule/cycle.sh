@@ -8,7 +8,8 @@
 #   cycle.sh delta     the same as hourly, plus a DSM2 run for every region that
 #                      has one (regions/<id>/dsm2.toml) and NOAA's latest Bay
 #                      forecast for every region with a bay (regions/<id>/bay.toml),
-#                      every 6 hours, and our own solver beside HYDRO (the shadow)
+#                      and the coast past it (regions/<id>/coast.toml), every 6
+#                      hours, and our own solver beside HYDRO (the shadow)
 #
 # Every publish includes the region's latest DSM2 run, its export canals and
 # its Bay forecast, as reaches of their own. A region's failure does not stop
@@ -86,6 +87,18 @@ for region in $REGIONS; do
     step bay "$PY" -m fdmr_runner.bay "$rdir" "$bay" --publish "$bay/published" --archive \
       --store "$store" --delta "$delta/published/latest"
   fi
+  # The coast past the Bay (#113): NOAA's West Coast model, joined to the Bay
+  # reach just published. Its model runs once a day; between, a run only
+  # rejoins it to the Bay's newest hours (nothing is fetched again). The
+  # archive its extension is fitted to grows by at most 64 output times a run
+  # (about 2 minutes); its first year is fetched once by hand (runner/README.md).
+  coast="$DATA/coast/$region"
+  if [ "$MODE" = delta ] && [ -f "$rdir/coast.toml" ]; then
+    echo "== $region: coast (NOAA)"
+    mkdir -p "$coast/published"
+    step coast "$PY" -m fdmr_runner.coast "$rdir" "$coast" --publish "$coast/published" --archive --archive-limit 64 \
+      --store "$store" --bay "$bay/published/latest"
+  fi
   # Our own solver beside HYDRO over the run's last days (fdmr_runner.shadow,
   # #120): after everything the published run needs, and never failing the
   # cycle. A failure is recorded in the steps, so in the cycle's problems.
@@ -102,6 +115,7 @@ for region in $REGIONS; do
   with=""
   [ -f "$rdir/dsm2.toml" ] && with="$with --with-reach $delta/published/latest"
   [ -f "$rdir/bay.toml" ] && with="$with --with-reach $bay/published/latest"
+  [ -f "$rdir/coast.toml" ] && with="$with --with-reach $coast/published/latest"
   [ -f "$rdir/canals.toml" ] && with="$with --with-reach $canals/published/latest"
   echo "== $region: publish"
   # shellcheck disable=SC2086

@@ -66,6 +66,28 @@ SPEEDS = {
     "Mf": 1.0980331, "MSf": 1.0158958,
 }
 EPOCH = 946_684_800  # 2000-01-01T00:00Z: phases are reckoned from here
+# The constituents in order of their usual size, for `resolvable`: the largest
+# keeps its place where two cannot be told apart.
+BY_SIZE = ("M2", "K1", "S2", "O1", "N2", "P1", "K2", "Q1", "2N2", "M4", "MS4", "MN4", "MK3", "Mf", "MSf")
+
+
+def resolvable(span_h: float, every_h: float, names: Sequence[str] = BY_SIZE) -> tuple[str, ...]:
+    """The constituents a record `span_h` hours long, sampled every `every_h`
+    hours, can fit: by Rayleigh's criterion two are told apart only if their
+    frequencies differ by at least one cycle over the record (Godin 1972,
+    ref:godin1972), so of two closer than that the smaller (later in `names`)
+    is left out; and none whose period is under 2.5 samples, too near the
+    record's Nyquist period to be fitted well (FDMR's choice: a 3-hourly
+    record keeps MK3, 8.2 h, and leaves out the quarter-diurnal tides, 6.1-6.3
+    h). A record sampled every 2 hours for a year keeps them all."""
+    kept: list[str] = []
+    for n in names:
+        f = SPEEDS[n] / 360.0  # cycles per hour
+        if 1.0 / f < 2.5 * every_h:
+            continue
+        if all(abs(f - SPEEDS[k] / 360.0) * span_h >= 1.0 for k in kept):
+            kept.append(n)
+    return tuple(kept)
 Q_SCALE = 1000.0  # outflow in thousands of m3/s, so the columns are of a size
 S_SCALE = 100.0  # pseudo-stress in hundreds of m2/s2 (a 10 m/s wind), likewise
 

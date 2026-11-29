@@ -116,7 +116,7 @@ A block type is a kind of water with a fixed set of processes it needs laws for.
 | `canal` | 1 | flow, quality | an export canal: carries what its intake takes, with no gains or losses |
 | `estuary-1d-layered` | 1 | two-layer flow, interfacial friction, entrainment | a salt wedge in a narrow channel (the Rhine's Nieuwe Waterweg) |
 | `bay` | 2 or 3 | currents, tides, wind, stratification, waves | the Bay today (NOAA's model, corrected) |
-| `shelf` | 3 | currents, upwelling, the coast's own tide | outside the Golden Gate (#104 to #114) |
+| `shelf` | 2 or 3 | currents, upwelling, the coast's own tide | outside the Golden Gate (#104 to #114): today the coast past the Bay, NOAA's West Coast model (#113), its upper water in 2D, joined to the Bay's mesh along a line |
 | `floodplain` | 2 | inundation, storage, infiltration | 2.0 (#125) |
 | `atmosphere` | 2 | wind stress, heat, rain, evaporation | a boundary block |
 | `bed` | 2 | settled sediment, erosion, consolidation, pollutants bound to it | under any water block |

@@ -11,8 +11,8 @@ v from eta0 - 1.
 
 Vertically the water is in `n` s-levels that follow the bed, their
 interfaces at s_w (-1 at the bed to 0 at the surface) with stretching Cs_w,
-placed in depth by the model's transform (ROMS's `Vtransform`; the ROMS
-wiki's "Vertical S-coordinate", ref:roms_vertical):
+placed in depth by the model's transform (ROMS's `Vtransform`, as ROMS's
+own code computes it, ref:roms_set_depth):
 
     1:  z0 = hc s + (h - hc) Cs,            z = z0 + zeta (1 + z0 / h)
     2:  z0 = (hc s + h Cs) / (hc + h),      z = zeta + (zeta + h) z0

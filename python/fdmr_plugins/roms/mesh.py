@@ -13,9 +13,10 @@ With a partner (an inner mesh it joins inside its open boundary,
 fdmr_plugins.meshjoin), the partner's join nodes are nodes here too, the grid
 points inside the partner or within `margin` cells of the join are left out,
 and the triangles are made over both (`meshjoin.stitch`): the two meshes meet
-node for node along the line. A join node's values are interpolated from the
-water rho points around it (linear on their triangles; the nearest, outside
-them).
+node for node along the line. A join node keeps the partner's depth there
+(the line's cross-section is then the same from either side); its fields are
+interpolated from the water rho points around it (linear on their triangles;
+the nearest, outside them).
 
 Boundary edges are land, open sea (on the box's edge: water leaving the
 reach), or the join, by `classify`.
@@ -181,6 +182,12 @@ def build(g: Grid, partner: dict | None = None) -> Mesh:
     m = Mesh(lon=nlon, lat=nlat, x=nx_, y=ny_, tri=tri, depth=np.zeros(len(nx_)), rho=rho, interp=interp, weight=weight,
              join=join.reshape(-1, 2), open=np.zeros((0, 2), int))
     m.depth = m.at_nodes(g.h)
+    if partner is not None and (~own).any():
+        # A join node is the partner's own node: its depth too, so the line's
+        # cross-section is the same from either side.
+        pd = np.asarray(partner.get("depth_m", []), dtype=float)
+        if len(pd):
+            m.depth[~own] = pd[jn][used[~own] - len(kept)]
     m.open = classify_open(m, g)
     return m
 

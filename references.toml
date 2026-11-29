@@ -234,6 +234,49 @@ url = "https://tidesandcurrents.noaa.gov/ofs/publications/CO-OPS_Techrpt_097_WCO
 note = "The full author list is on the report's title page."
 checked = "PDF read 29 Nov 2026 (forcing and data assimilation)"
 
+[wcofs_ncei]
+authors = "NOAA National Centers for Environmental Information (NCEI)"
+year = 2026
+title = "NCEI THREDDS: archive of WCOFS model files by OPeNDAP (2021 onward; nowcast fields, about 10 days behind)"
+kind = "data"
+url = "https://www.ncei.noaa.gov/thredds/catalog/model-wcofs-files/catalog.html"
+checked = "OPeNDAP subset of fields.n003 of 29 Nov 2025 read, 29 Nov 2026 (0.50 MB, 8 s)"
+
+[dap2]
+authors = "Gallagher, J., Potter, N., Sgouros, T., Hankin, S., and Flierl, G."
+year = 2007
+title = "The Data Access Protocol - DAP 2.0"
+kind = "standard"
+in = "NASA Earth Science Data Systems, ESE-RFC-004.1.1"
+url = "https://www.earthdata.nasa.gov/s3fs-public/imported/ESE-RFC-004v1.1.pdf"
+checked = "PDF found 29 Nov 2026; the binary answer read as CO-OPS's and NCEI's servers send it"
+
+[shchepetkin2005]
+authors = "Shchepetkin, A. F., and McWilliams, J. C."
+year = 2005
+title = "The regional oceanic modeling system (ROMS): a split-explicit, free-surface, topography-following-coordinate oceanic model"
+kind = "paper"
+in = "Ocean Modelling 9(4), 347-404"
+doi = "10.1016/j.ocemod.2004.08.002"
+checked = "Crossref record of the DOI, 29 Nov 2026"
+
+[roms_set_depth]
+authors = "ROMS developers (myroms.org)"
+year = 2026
+title = "ROMS source code, ROMS/Nonlinear/set_depth.F: the depths of the s-levels for Vtransform 1 and 2"
+kind = "software"
+url = "https://github.com/myroms/roms/blob/develop/ROMS/Nonlinear/set_depth.F"
+checked = "Read 29 Nov 2026 (lines 147-219: z_w for Vtransform 1 and 2)"
+
+[deboor1978]
+authors = "de Boor, C."
+year = 1978
+title = "A Practical Guide to Splines"
+kind = "book"
+in = "Applied Mathematical Sciences 27, Springer, New York"
+doi = "10.1007/978-1-4612-6333-3"
+checked = "Crossref record of the DOI, 29 Nov 2026 (chapter IV, cubic spline interpolation, not-a-knot end condition)"
+
 [cdip142]
 authors = "Coastal Data Information Program (CDIP), Scripps Institution of Oceanography"
 year = 2026

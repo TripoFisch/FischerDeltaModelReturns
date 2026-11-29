@@ -692,6 +692,15 @@ def publish(
 
             geo = lambda r: json.loads((cdir / "geometry" / f"{r}.json").read_text(encoding="utf-8"))  # noqa: E731
             joins.append(network_to_mesh(h["from"], geo(h["from"]), h["to"], geo(h["to"])))
+        elif a and b and a.get("dims") == 2 and b.get("dims") == 2:
+            # Two meshes meeting along a line (a bay and its coast, #113): each
+            # mesh's edges keyed by the other's id pass parcels to it.
+            from .handoff import mesh_to_mesh
+
+            geo = lambda r: json.loads((cdir / "geometry" / f"{r}.json").read_text(encoding="utf-8"))  # noqa: E731
+            j = mesh_to_mesh(h["from"], geo(h["from"]), h["to"], geo(h["to"]))
+            if j:
+                joins.append(j)
         elif a and b and a.get("network") and b.get("kind") == "canal-network":
             # A network's exports carrying on into the canals (fdmr_runner.canals):
             # each named export enters its canal's first junction.

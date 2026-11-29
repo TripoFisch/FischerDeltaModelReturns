@@ -786,13 +786,15 @@ function makeRegion(): Region {
       base += cuts.length;
     }
   }
-  // Each mesh's handoff edges, by id, to the network each hands to.
+  // Each mesh's handoff edges, by id, to the network or the mesh each hands to.
   for (const m of meshes) {
     const mi = meshAt.get(m.id);
     if (mi === undefined) continue;
     m.handoffTo.forEach((to, edge) => {
       const ni = netAt.get(to);
+      const mo = meshAt.get(to);
       if (ni !== undefined) r.edge(mi, edge, ni);
+      else if (mo !== undefined) r.mesh_edge(mi, edge, mo); // two meshes meeting along a line (#113)
     });
   }
   return r;

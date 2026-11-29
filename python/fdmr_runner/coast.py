@@ -173,15 +173,27 @@ def gather(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, days: int
     return {t: p for t, p in want.items() if p.exists()}, got
 
 
-def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int) -> int:
+def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, limit: int | None = None) -> int:
     """The flow and the wind at every output time over `[extension] fit_days`
     before the latest cycle, for the extension's fit; kept in WORK_DIR/archive,
-    each fetched once. Returns how many are held."""
+    each fetched once, the newest first (the fit can be made from 28 days on),
+    at most `limit` in one run (a cycle's run stays short; the first, by hand,
+    fetches the year: about 4.5 a minute from NCEI's archive, 29 Nov 2026).
+    Returns how many are held."""
     adir = work / "archive"
     adir.mkdir(parents=True, exist_ok=True)
     x = cfg["extension"]
-    todo = [(t, adir / f"{stamp(t)}.npz") for t in output_times(cfg, latest - x["fit_days"] * DAY, latest)
-            if not (adir / f"{stamp(t)}.npz").exists()]
+    todo = []
+    for t in output_times(cfg, latest - x["fit_days"] * DAY, latest):
+        path, held = adir / f"{stamp(t)}.npz", work / "boxes" / f"{stamp(t)}.npz"
+        if path.exists():
+            continue
+        if held.exists():  # a past output time already held whole: its flow and wind, kept
+            with np.load(held) as d:
+                np.savez_compressed(path, **{k: d[k] for k in ("u", "v", "level", "wind_u", "wind_v") if k in d.files})
+            continue
+        todo.append((t, path))
+    todo = sorted(todo, reverse=True)[:limit]
     failed, got = 0, 0
     with ThreadPoolExecutor(4) as pool:
         futures = {pool.submit(fetch_box, cfg, g, t, noaa_ofs.source_of(t, cfg["cycles"], latest, cfg["nowcast_h"]), p, False, None, now): t
@@ -226,7 +238,7 @@ def partner_fields(p: dict) -> dict[int, dict[str, np.ndarray]]:
 
     out: dict[int, dict[str, np.ndarray]] = {}
     for f in sorted((p["dir"] / p["id"]).glob("*.fdf")):
-        if f.name.count(".") > 2:  # .layers.fdf
+        if f.name.endswith(".layers.fdf"):  # per layer: the depth means are enough here
             continue
         _, _, n, _, steps, t0, step, flds = fdmr_py.read_field_file(str(f))
         for name, _, vals in flds:
@@ -246,12 +258,17 @@ class Plane:
         self.x, self.y, self.tri, self.depth = (np.asarray(x, float), np.asarray(y, float), np.asarray(tri, int), np.asarray(depth, float))
 
 
-def join_crossings(m: mesh.Mesh, segment_m: float) -> np.ndarray:
-    """Places along the join (x, y), one per `segment_m` of it: each join edge
-    counts toward the nearest (fdmr_plugins.fvcom.correct.match_crossings)."""
+def join_parts(m: mesh.Mesh, segment_m: float) -> tuple[np.ndarray, np.ndarray]:
+    """The join line in parts whose flow is matched (fdmr_plugins.fvcom.correct
+    .match_crossings): one part per `segment_m` of its length, each of an equal
+    share of its cross-section (length times still-water depth), so that the
+    shallow water at the line's ends, by the shore, joins deeper water and is
+    not made to carry a part's flow alone. Returns each join edge's part and
+    each part's centre (x, y)."""
     e = m.join
     mid = np.c_[(m.x[e[:, 0]] + m.x[e[:, 1]]) / 2, (m.y[e[:, 0]] + m.y[e[:, 1]]) / 2]
     length = np.hypot(m.x[e[:, 0]] - m.x[e[:, 1]], m.y[e[:, 0]] - m.y[e[:, 1]])
+    section = length * np.maximum((m.depth[e[:, 0]] + m.depth[e[:, 1]]) / 2, 0.5)
     # Walk the line: from the end farthest from the edges' mean, nearest midpoint next.
     order = [int(np.argmax(np.hypot(*(mid - mid.mean(axis=0)).T)))]
     left = set(range(len(e))) - set(order)
@@ -260,28 +277,34 @@ def join_crossings(m: mesh.Mesh, segment_m: float) -> np.ndarray:
         nxt = min(left, key=lambda k: float(np.hypot(*(mid[k] - last))))
         order.append(nxt)
         left.remove(nxt)
-    s = np.cumsum(length[order]) - length[order] / 2
-    seg = (s // segment_m).astype(int)
-    return np.array([mid[np.array(order)[seg == k]].mean(axis=0) for k in np.unique(seg)])
+    order = np.array(order)
+    parts = max(1, int(round(float(length.sum()) / segment_m)))
+    s = np.cumsum(section[order]) - section[order] / 2
+    seg = np.empty(len(e), dtype=int)
+    seg[order] = np.minimum((s / section.sum() * parts).astype(int), parts - 1)
+    _, seg = np.unique(seg, return_inverse=True)
+    return seg, np.array([mid[seg == k].mean(axis=0) for k in range(int(seg.max()) + 1)])
 
 
-def bay_flows(p: dict, m: mesh.Mesh, cxy: np.ndarray, bay_hours: dict[int, dict]) -> tuple[np.ndarray, np.ndarray]:
-    """The bay's flow out across the join into this reach, by crossing (each
-    join edge counted toward the nearest of `cxy`, as match_crossings counts
-    this reach's), at the bay's published hours: (times, flows[hour, crossing])."""
+def bay_flows(p: dict, m: mesh.Mesh, seg: np.ndarray, bay_hours: dict[int, dict]) -> tuple[np.ndarray, np.ndarray]:
+    """The bay's flow out across the join into this reach, by part of the
+    line (`seg`, this reach's join edges' parts: each of the bay's join edges
+    takes the part of the edge here at the same place, or of the nearest), at
+    the bay's published hours: (times, flows[hour, part])."""
     from fdmr_plugins.fvcom.flux import edge_flux, edge_normals
 
     bay = Plane(p["x"], p["y"], p["triangles"], p["depth_m"])
     je = np.asarray(p["join"], dtype=int)
     en = edge_normals(bay, je.tolist())
-    mid = np.c_[(bay.x[je[:, 0]] + bay.x[je[:, 1]]) / 2, (bay.y[je[:, 0]] + bay.y[je[:, 1]]) / 2]
-    seg = np.array([int(np.argmin(np.hypot(*(cxy - mm).T))) for mm in mid])
+    bmid = np.c_[(bay.x[je[:, 0]] + bay.x[je[:, 1]]) / 2, (bay.y[je[:, 0]] + bay.y[je[:, 1]]) / 2]
+    mmid = np.c_[(m.x[m.join[:, 0]] + m.x[m.join[:, 1]]) / 2, (m.y[m.join[:, 0]] + m.y[m.join[:, 1]]) / 2]
+    bseg = np.array([seg[int(np.argmin(np.hypot(*(mmid - b).T)))] for b in bmid])
+    parts = int(seg.max()) + 1
     ts = np.array(sorted(t for t, h in bay_hours.items() if all(k in h for k in ("u", "v", "level"))))
-    q = np.zeros((len(ts), len(cxy)))
+    q = np.zeros((len(ts), parts))
     for i, t in enumerate(ts):
         h = bay_hours[int(t)]
-        f = edge_flux(bay, en, h["u"], h["v"], h["level"])
-        q[i] = np.bincount(seg, weights=f, minlength=len(cxy))
+        q[i] = np.bincount(bseg, weights=edge_flux(bay, en, h["u"], h["v"], h["level"]), minlength=parts)
     return ts, q
 
 
@@ -467,10 +490,14 @@ def buoy_checks(cfg: dict, m: mesh.Mesh, hours: dict[int, dict], now: int, store
 
 def sea_level_check(cfg: dict, region_dir: Path, g: grid.Grid, boxes: dict[int, Path], store_path: str) -> dict | None:
     """The model's level averaged over the satellites' box (overlays.toml
-    [ocean_state.sea_level], fdmr_runner.ocean), day by day, against the
-    blended altimetry's daily sea level anomaly there: each about its own mean
-    over the days both have (the datums differ), their correlation and the
-    RMS of the difference."""
+    [ocean_state.sea_level], fdmr_runner.ocean), day by day over the record
+    held (the archive's nowcasts too), against the blended altimetry's daily
+    sea level anomaly there: each about its own mean over the days both have
+    (the datums differ), their correlation and the RMS of the difference. The
+    daily mean of the model's 3-hourly levels takes out most of the tide; the
+    satellites see none of it. WCOFS assimilates satellite sea level
+    (ref:kurapov2022), so this is a check of how closely it holds to it, not
+    an independent one."""
     ov = region_dir / "overlays.toml"
     sl = tomllib.loads(ov.read_text(encoding="utf-8")).get("ocean_state", {}).get("sea_level") if ov.exists() else None
     if not sl:
@@ -561,6 +588,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--bay", help="the bay reach as published (its `latest`), to join to")
     ap.add_argument("--store", help="the local store: the wind forecast and the checks' measurements")
     ap.add_argument("--archive", action="store_true", help="also fetch the archive the extension is fitted to")
+    ap.add_argument("--archive-limit", type=int, help="fetch at most this many of the archive's output times in this run")
     ap.add_argument("--days", type=int, help="days of the past (default: days_back in coast.toml)")
     ap.add_argument("--end", type=int, default=14, help="days after today the reach runs to (default 14)")
     args = ap.parse_args(argv)
@@ -589,7 +617,7 @@ def main(argv: list[str] | None = None) -> int:
     fetched = 0
     if args.archive and "extension" in cfg:
         t = time.time()
-        archive(cfg, work, g, now, latest)
+        archive(cfg, work, g, now, latest, args.archive_limit)
         print(f"archive in {time.time() - t:.0f} s", flush=True)
     boxes, fetched = gather(cfg, work, g, now, latest, args.days or cfg.get("days_back", 14), bounds)
     if not boxes:
@@ -625,18 +653,34 @@ def main(argv: list[str] | None = None) -> int:
 
             bay_hours = partner_fields(p)
             jc = cfg.get("join", {})
-            cxy = join_crossings(m, jc.get("segment_m", 5000.0))
+            seg, cxy = join_parts(m, jc.get("segment_m", 5000.0))
             extras["overlap"] = overlap(m, p, hours, bay_hours, now)
-            td, Q = bay_flows(p, m, cxy, bay_hours)
+            td, Q = bay_flows(p, m, seg, bay_hours)
             tsj = np.array([t for t in sorted(hours) if td[0] <= t <= td[-1]])
             mc = match_crossings(Plane(m.x, m.y, m.tri, m.depth), m.join.tolist(), m.open.tolist(), cxy,
-                                 {int(t): hours[int(t)] for t in tsj}, tsj, td, Q)
+                                 {int(t): hours[int(t)] for t in tsj}, tsj, td, Q, seg=seg)
+            added = np.stack([np.hypot(mc["data"][int(t)]["u"] - hours[int(t)]["u"], mc["data"][int(t)]["v"] - hours[int(t)]["v"]) for t in tsj])
             hours.update(mc["data"])
             total = mc["compare"](mc["noaa"].sum(axis=1), mc["target"].sum(axis=1))
+            ren = lambda d: {k.replace("noaa", "coast").replace("dsm2", "bay"): v for k, v in d.items()}  # noqa: E731
+            per = []
+            for k, s_ in enumerate(mc["active"]):
+                c = ren(mc["compare"](mc["noaa"][:, k], mc["target"][:, k]))
+                per.append({**c, "edges": int((mc["seg"] == s_).sum())})
             extras["join_correction"] = {
-                **{k.replace("noaa", "coast").replace("dsm2", "bay"): v for k, v in total.items()},
-                "crossings": len(mc["active"]), "largest_miss": round(float(np.abs(mc["after"] - mc["target"]).max()), 2),
-                "largest_added_speed": round(mc["added_speed"], 3)}
+                **ren(total), "crossings": per, "largest_miss": round(float(np.abs(mc["after"] - mc["target"]).max()), 2),
+                "largest_added_speed": round(mc["added_speed"], 3),
+                "added_speed_median": round(float(np.nanmedian(added)), 3), "added_speed_p95": round(float(np.nanpercentile(added, 95)), 3)}
+            worst = np.unravel_index(int(np.nanargmax(added)), added.shape)[1]
+            mean_added = np.nanmean(added, axis=0)
+            for k in np.argsort(mean_added)[::-1][:3]:
+                print(f"    node {k} at {m.lon[k]:.3f}, {m.lat[k]:.3f}, {m.depth[k]:.0f} m: mean added {mean_added[k]:.3f}, "
+                      f"max {np.nanmax(added[:, k]):.3f} m/s; join node {k in set(m.join.ravel().tolist())}", flush=True)
+            print(f"  added current: median {np.nanmedian(added):.3f}, 95th percentile {np.nanpercentile(added, 95):.3f} m/s; largest at "
+                  f"{m.lon[worst]:.3f}, {m.lat[worst]:.3f} ({m.depth[worst]:.0f} m deep)", flush=True)
+            for k, c in enumerate(per):
+                print(f"  part {k}: {c['edges']} edges; net coast {c['coast_net']}, bay {c['bay_net']}; tide coast {c['coast_tidal']}, "
+                      f"bay {c['bay_tidal']} m3/s (correlation {c['tidal_correlation']})", flush=True)
             print(f"join correction: {len(mc['active'])} crossings matched hour by hour; before, net coast "
                   f"{total.get('noaa_net')} m3/s, bay {total.get('dsm2_net')}; largest current added {mc['added_speed']:.3f} m/s", flush=True)
             mine, theirs = join_nodes(p, m)
@@ -659,7 +703,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"buoy checks FAILED {e}", flush=True)
             problems.append({"step": "buoy checks", "error": str(e)[:300]})
         try:
-            sl = sea_level_check(cfg, region_dir, g, {t: pth for t, pth in boxes.items() if t <= now}, args.store)
+            record = {int(datetime.strptime(f.stem, "%Y%m%dT%H%MZ").replace(tzinfo=timezone.utc).timestamp()): f
+                      for f in (work / "archive").glob("*.npz")}
+            record.update({t: pth for t, pth in boxes.items() if t <= latest})  # nowcasts: the archive and the past held
+            sl = sea_level_check(cfg, region_dir, g, record, args.store)
             if sl:
                 extras["sea_level_check"] = sl
         except Exception as e:

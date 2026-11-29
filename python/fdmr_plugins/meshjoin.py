@@ -13,8 +13,8 @@ join promises):
   what crosses the line passes to the outer mesh.
 - `stitch`: the outer mesh is triangulated over its own nodes and the join's
   nodes together (Delaunay's triangulation), less its nodes inside the inner
-  mesh or within `margin_m` of the join, and less every triangle whose centre
-  lies inside the inner mesh. Each of the join's edges must be an edge of
+  mesh or within `margin_m` of the join, and less every triangle that reaches
+  into the inner mesh (`overlaps`). Each of the join's edges must be an edge of
   the result; an outer node in the way of one (within the circle on it as
   diameter, where Delaunay's triangulation would not keep it) is dropped and
   the triangulation made again. So the outer mesh's edge along the join is
@@ -131,6 +131,23 @@ def inside(x: np.ndarray, y: np.ndarray, tri: np.ndarray, px: np.ndarray, py: np
     return Locator(x, y, tri).find(np.asarray(px, float), np.asarray(py, float)) >= 0
 
 
+def overlaps(px: np.ndarray, py: np.ndarray, tri: np.ndarray, ix: np.ndarray, iy: np.ndarray, itri: np.ndarray) -> np.ndarray:
+    """Which triangles reach into the inner mesh's water: any of seven points
+    of each (its centre, and toward each corner and each edge's middle, a
+    tenth of the way back from them) lies inside the inner mesh. A triangle
+    that only touches it along an edge or at a corner does not."""
+    cx, cy = px[tri].mean(axis=1), py[tri].mean(axis=1)
+    pts = [(cx, cy)]
+    for i in range(3):
+        a, b = tri[:, i], tri[:, (i + 1) % 3]
+        pts.append((cx + 0.9 * (px[a] - cx), cy + 0.9 * (py[a] - cy)))
+        pts.append((cx + 0.9 * ((px[a] + px[b]) / 2 - cx), cy + 0.9 * ((py[a] + py[b]) / 2 - cy)))
+    out = np.zeros(len(tri), bool)
+    for x_, y_ in pts:
+        out |= inside(ix, iy, itri, x_, y_)
+    return out
+
+
 def stitch(ox: np.ndarray, oy: np.ndarray, jx: np.ndarray, jy: np.ndarray, jedges: np.ndarray,
            ix: np.ndarray, iy: np.ndarray, itri: np.ndarray, margin_m: float, rounds: int = 20) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """The outer mesh over its candidate nodes (ox, oy) and the join's nodes
@@ -163,8 +180,7 @@ def stitch(ox: np.ndarray, oy: np.ndarray, jx: np.ndarray, jy: np.ndarray, jedge
             raise ValueError(f"{len(missing)} join edges are not in the outer mesh and no node is in their way")
     else:
         raise ValueError("the join's edges could not all be kept")
-    cx, cy = px[tri].mean(axis=1), py[tri].mean(axis=1)
-    tri = tri[~inside(ix, iy, itri, cx, cy)]
+    tri = tri[~overlaps(px, py, tri, ix, iy, itri)]
     e = np.sort(np.stack([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]], axis=1), axis=2) - nj  # join numbering
     jset = {tuple(v) for v in np.sort(jed, axis=1).tolist()}
     holds = np.array([any(tuple(p) in jset for p in t.tolist()) for t in e], dtype=bool)
