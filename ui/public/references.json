@@ -3200,6 +3200,25 @@
    ]
   },
   {
+   "key": "sridharan2018dsm2",
+   "authors": "Sridharan, V. K., Monismith, S. G., Fringer, O. B., and Fong, D. A.",
+   "year": 2018,
+   "title": "Evaluation of the Delta Simulation Model-2 in Computing Tidally Driven Flows in the Sacramento-San Joaquin Delta",
+   "kind": "article",
+   "in": "San Francisco Estuary and Watershed Science 16(2), article 6",
+   "doi": "10.15447/sfews.2018v16iss2art6",
+   "note": "DSM2 reproduces total flows but not the tides' harmonics or their modulation of subtidal flow, which affects flow splits at junctions. Appendix C: its points are too far apart for the waves made between junctions (wave resolution near Nyquist), so it needs theta = 0.6 to stay steady and resolves weakly nonlinear effects such as tidal residual flows poorly; suggests about 200 m and 20 s (#41).",
+   "checked": "PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conclusions and appendix C",
+   "citation": "Sridharan, V. K., Monismith, S. G., Fringer, O. B., and Fong, D. A. (2018). Evaluation of the Delta Simulation Model-2 in Computing Tidally Driven Flows in the Sacramento-San Joaquin Delta. San Francisco Estuary and Watershed Science 16(2), article 6. https://doi.org/10.15447/sfews.2018v16iss2art6",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/dsm2/network.py",
+     "line": 287,
+     "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
+    }
+   ]
+  },
+  {
    "key": "swrcb_d1641",
    "authors": "State Water Resources Control Board",
    "year": 2000,
@@ -3224,6 +3243,30 @@
      "file": "regions/sf-bay-delta/dsm2.toml",
      "line": 207,
      "text": "water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the"
+    }
+   ]
+  },
+  {
+   "key": "swrcb2016edb",
+   "authors": "State Water Resources Control Board",
+   "year": 2016,
+   "title": "2015 Emergency Drought Barrier Project: Construction Schedule Summary",
+   "kind": "report",
+   "in": "State Water Resources Control Board, Division of Water Rights, water quality certification, West False River",
+   "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/water_quality_cert/westfalse/docs/2015_edb_construct_sum.pdf",
+   "note": "The 2015 barrier closed 28 May 2015; removal began 8 September; 'Breach event' 1 October; removed 15 November 2015 (Table 2). DWR's DSM2 input set has the barrier in until 1 November, so the 2015 experiment judges the barrier's time in place to 30 September (#46).",
+   "checked": "PDF read, 29 Nov 2026 (one page; file created 19 Feb 2016)",
+   "citation": "State Water Resources Control Board (2016). 2015 Emergency Drought Barrier Project: Construction Schedule Summary. State Water Resources Control Board, Division of Water Rights, water quality certification, West False River. https://www.waterboards.ca.gov/waterrights/water_issues/programs/water_quality_cert/westfalse/docs/2015_edb_construct_sum.pdf",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/experiments.toml",
+     "line": 237,
+     "text": "what = \"In the 2015 drought DWR first closed West False River with a rock barrier, in May 2015, and took it out that autumn, to keep salt water from being drawn up the San Joaquin side into Franks Tra"
+    },
+    {
+     "file": "regions/sf-bay-delta/experiments.toml",
+     "line": 243,
+     "text": "effect_to = \"2015-10-01\"  # the breach (ref:swrcb2016edb), not DWR's 1 November (#46)"
     }
    ]
   },

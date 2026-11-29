@@ -254,6 +254,78 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
     return net, run
 
 
+def _section_at(sec: tuple, levels: list) -> tuple:
+    """A cross-section's width and wetted perimeter at the given levels: none
+    below its bed, its top width carried up as walls above its table."""
+    z, w, p = sec
+    ws, ps = [], []
+    for e in levels:
+        if e < z[0]:
+            ws.append(0.0)
+            ps.append(0.0)
+        elif e > z[-1]:
+            ws.append(w[-1])
+            ps.append(p[-1] + 2.0 * (e - z[-1]))
+        else:
+            ws.append(float(np.interp(e, z, w)))
+            ps.append(float(np.interp(e, z, p)))
+    return ws, ps
+
+
+def _blend(a: tuple, b: tuple, f: float) -> tuple:
+    """The section a fraction f of the way from a to b: at each level of
+    either, the two widths and perimeters there mixed linearly, as HYDRO
+    interpolates between its virtual cross-sections."""
+    levels = sorted(set(a[0]) | set(b[0]))
+    wa, pa = _section_at(a, levels)
+    wb, pb = _section_at(b, levels)
+    return (levels, [(1 - f) * x + f * y for x, y in zip(wa, wb)], [(1 - f) * x + f * y for x, y in zip(pa, pb)])
+
+
+def refine(net: Network, run: Run, max_dx: float | None = None, substeps: int = 1, theta: float | None = None) -> tuple[Network, Run]:
+    """The same network and window on a finer grid in space and time, model
+    wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
+    every channel gets points at most `max_dx` m apart, each a section mixed
+    from HYDRO's two nearest; each step is cut into `substeps`, with the
+    forcing drawn linearly between its records; `theta` replaces HYDRO's
+    time weighting. Run with `simulate(..., every=substeps)` to come back to
+    HYDRO's records."""
+    channels, inits = [], []
+    for (up, down, length, n, secs), (zs, qs) in zip(net.channels, run.initial[1]):
+        m = len(secs)
+        m2 = max(m, int(np.ceil(length / max_dx)) + 1) if max_dx else m
+        if m2 == m:
+            channels.append((up, down, length, n, secs))
+            inits.append((zs, qs))
+            continue
+        t, t2 = np.linspace(0.0, 1.0, m), np.linspace(0.0, 1.0, m2)
+        new = []
+        for f in t2:
+            i = min(int(f * (m - 1)), m - 2)
+            new.append(_blend(secs[i], secs[i + 1], (f - t[i]) / (t[i + 1] - t[i])))
+        channels.append((up, down, length, n, new))
+        inits.append((np.interp(t2, t, zs).tolist(), np.interp(t2, t, qs).tolist()))
+    k = max(1, int(substeps))
+
+    def finer(v: list) -> list:
+        if k == 1:
+            return v
+        a = np.asarray(v, dtype=float)
+        prev = np.concatenate([a[:1], a[:-1]])  # a record holds the value at its step's end
+        frac = np.arange(1, k + 1) / k
+        return (prev[:, None] + (a - prev)[:, None] * frac[None, :]).ravel().tolist()
+
+    net2 = Network(net.nodes, channels, net.pools, net.links, net.node_ids, net.channel_ids, net.pool_names, net.gate_names,
+                   list(net.flooded), list(net.flooded_names))
+    run2 = Run(
+        run.t0, run.dt / k, run.steps * k, run.theta if theta is None else theta,
+        [(nd, finer(s)) for nd, s in run.stage], [(nd, finer(s)) for nd, s in run.inflow],
+        [(e, j, finer(s)) for e, j, s in run.params],
+        (run.initial[0], inits, run.initial[2]), run.truth_flow, run.truth_stage, run.truth_pool,
+    )
+    return net2, run2
+
+
 def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Run our solver over the window: node levels (outputs, nodes), channel
     end flows (outputs, channels, 2), and each element's unknowns followed by

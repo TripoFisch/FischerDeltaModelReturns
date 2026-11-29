@@ -276,6 +276,16 @@ in = "DWR GIS, i06 Single Beam Bathymetry feature service, layer 34; single-beam
 url = "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/34"
 checked = "Read 29 Nov 2026: the layer's description (survey dates, method, datums, units) and fields; 502,002 soundings"
 
+[sridharan2018dsm2]
+authors = "Sridharan, V. K., Monismith, S. G., Fringer, O. B., and Fong, D. A."
+year = 2018
+title = "Evaluation of the Delta Simulation Model-2 in Computing Tidally Driven Flows in the Sacramento-San Joaquin Delta"
+kind = "article"
+in = "San Francisco Estuary and Watershed Science 16(2), article 6"
+doi = "10.15447/sfews.2018v16iss2art6"
+note = "DSM2 reproduces total flows but not the tides' harmonics or their modulation of subtidal flow, which affects flow splits at junctions. Appendix C: its points are too far apart for the waves made between junctions (wave resolution near Nyquist), so it needs theta = 0.6 to stay steady and resolves weakly nonlinear effects such as tidal residual flows poorly; suggests about 200 m and 20 s (#41)."
+checked = "PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conclusions and appendix C"
+
 [liu2012dsm2]
 authors = "Liu, L. and Sandhu, N."
 year = 2012
@@ -1018,6 +1028,16 @@ in = "Environmental Data Initiative; package edi.539.4; Creative Commons Attribu
 doi = "10.6073/pasta/8b646dfbeb625e308212a39f1e46f69b"
 note = "environment.csv: 7,523 samples 2007-2021 with a visual Microcystis rating (1-5), surface temperature and salinity; used to check the bloom forecast's rules (tools/validation/blooms)."
 checked = "The table's MD5 against the EML's authentication value; the package's EML read, 27 Nov 2026"
+
+[swrcb2016edb]
+authors = "State Water Resources Control Board"
+year = 2016
+title = "2015 Emergency Drought Barrier Project: Construction Schedule Summary"
+kind = "report"
+in = "State Water Resources Control Board, Division of Water Rights, water quality certification, West False River"
+url = "https://www.waterboards.ca.gov/waterrights/water_issues/programs/water_quality_cert/westfalse/docs/2015_edb_construct_sum.pdf"
+note = "The 2015 barrier closed 28 May 2015; removal began 8 September; 'Breach event' 1 October; removed 15 November 2015 (Table 2). DWR's DSM2 input set has the barrier in until 1 November, so the 2015 experiment judges the barrier's time in place to 30 September (#46)."
+checked = "PDF read, 29 Nov 2026 (one page; file created 19 Feb 2016)"
 
 [hartman2024edb]
 authors = "California Department of Water Resources, Hartman, R., Bosworth, D., Huston, D., Frantzich, J., Salman, T., Ateljevich, E., Clark, K., Bergman, P., Klambach, A., Wilder, R., Silva, M., Hassrick, J., Hinkelman, T., and Spaulding, T."

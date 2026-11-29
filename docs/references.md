@@ -1373,6 +1373,18 @@ Used in:
 - `regions/sf-bay-delta/blocks/canals.toml:23`: north_bay_sections = { file = "canals.toml", at = "canal[id=north_bay].section", source = ["ref:dwr2017b132", "ref:scwa_nba", "ref:dwr1974b200v2"] }
 - `regions/sf-bay-delta/canals.toml:135`: Aqueduct, ref:scwa_nba). Full, so speed is flow over its area.
 
+## sridharan2018dsm2
+
+Sridharan, V. K., Monismith, S. G., Fringer, O. B., and Fong, D. A. (2018). Evaluation of the Delta Simulation Model-2 in Computing Tidally Driven Flows in the Sacramento-San Joaquin Delta. San Francisco Estuary and Watershed Science 16(2), article 6. https://doi.org/10.15447/sfews.2018v16iss2art6
+
+*DSM2 reproduces total flows but not the tides' harmonics or their modulation of subtidal flow, which affects flow splits at junctions. Appendix C: its points are too far apart for the waves made between junctions (wave resolution near Nyquist), so it needs theta = 0.6 to stay steady and resolves weakly nonlinear effects such as tidal residual flows poorly; suggests about 200 m and 20 s (#41).*
+
+Checked: PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conclusions and appendix C
+
+Used in:
+
+- `python/fdmr_plugins/dsm2/network.py:287`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
+
 ## swrcb_d1641
 
 State Water Resources Control Board (2000). Revised Water Right Decision 1641: In the Matter of Implementation of Water Quality Objectives for the San Francisco Bay/Sacramento-San Joaquin Delta Estuary; A Petition to Change Points of Diversion of the Central Valley Project and the State Water Project in the Southern Delta; and A Petition to Change Places of Use and Purposes of Use of the Central Valley Project. State Water Resources Control Board, California Environmental Protection Agency, Sacramento; adopted 29 December 1999, revised 15 March 2000 under Order WR 2000-02. https://www.waterboards.ca.gov/waterrights/board_decisions/adopted_orders/decisions/d1600_d1649/wrd1641_1999dec29.pdf
@@ -1384,6 +1396,19 @@ Used in:
 - `python/fdmr_adapters/usbr_cvo.py:3`: for the Delta under the State Water Board's D-1641 (ref:swrcb_d1641; Figure 3 there gives its
 - `python/fdmr_plugins/registry.py:166`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
 - `regions/sf-bay-delta/dsm2.toml:207`: water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the
+
+## swrcb2016edb
+
+State Water Resources Control Board (2016). 2015 Emergency Drought Barrier Project: Construction Schedule Summary. State Water Resources Control Board, Division of Water Rights, water quality certification, West False River. https://www.waterboards.ca.gov/waterrights/water_issues/programs/water_quality_cert/westfalse/docs/2015_edb_construct_sum.pdf
+
+*The 2015 barrier closed 28 May 2015; removal began 8 September; 'Breach event' 1 October; removed 15 November 2015 (Table 2). DWR's DSM2 input set has the barrier in until 1 November, so the 2015 experiment judges the barrier's time in place to 30 September (#46).*
+
+Checked: PDF read, 29 Nov 2026 (one page; file created 19 Feb 2016)
+
+Used in:
+
+- `regions/sf-bay-delta/experiments.toml:237`: what = "In the 2015 drought DWR first closed West False River with a rock barrier, in May 2015, and took it out that autumn, to keep salt water from being drawn up the San Joaquin side into Franks Tra
+- `regions/sf-bay-delta/experiments.toml:243`: effect_to = "2015-10-01"  # the breach (ref:swrcb2016edb), not DWR's 1 November (#46)
 
 ## stompe2024
 
