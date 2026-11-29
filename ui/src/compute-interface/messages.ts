@@ -48,6 +48,8 @@ export type Request = { seq?: number } & (
   /** The currents the flow particles move in, in a mesh reach that publishes
    * views (#111): 1 the depth mean, 2 the surface, 3 near the bed. */
   | { type: "view"; view: number }
+  /** The release on a mesh run again from each quarter of a tide (#114), `hours` each: which tide is worst. */
+  | { type: "phases"; hours: number }
   /** Show this part of the substance released (its `parts`, by `engine` number). */
   | { type: "part"; part: number }
   | { type: "clear" }
@@ -153,6 +155,12 @@ export interface MassBalance {
   buried: number;
   /** Skimmed off the surface. */
   recovered: number;
+  /** Inside a mesh's mouth (#114): its name, what is in the water there now, and what has come in. */
+  mouth: string | null;
+  inside: number;
+  entered: number;
+  /** Where the first oil reached each named beach (#114): when, and how much has stranded within reach of it. */
+  arrivals: { beach: string; t: number; kg: number }[];
 }
 
 /** The kind of place each network reach's channels and pools are, the burial of what settles in its pools,
@@ -269,7 +277,7 @@ export interface SubstanceLibrary {
 export interface SubstanceDef {
   id: string;
   name: string;
-  kind: "oil" | "sewage" | "nutrient" | "metal" | "pesticide";
+  kind: "oil" | "sewage" | "nutrient" | "metal" | "pesticide" | "debris";
   note: string;
   /** What the visitor gives: a volume, m³ (of the oil, or of the effluent). */
   amount: { unit: string; default: number };
@@ -277,6 +285,8 @@ export interface SubstanceDef {
   floats: boolean;
   /** What floats moves with this share of the wind besides the current, each parcel its own in the range (#114). */
   windage?: [number, number];
+  /** The windage is a leeway: the waves' drift is in it (#114). */
+  leeway?: boolean;
   evaporation?: { law: "logarithmic" | "square-root"; a: number; b: number; most: number };
   /** The share evaporated at which it starts forming an emulsion, and the most water that emulsion holds. */
   emulsion?: { onset: number; y_max: number };
@@ -338,4 +348,12 @@ export interface Failed {
   message: string;
 }
 
-export type Reply = Ready | Frame | Failed;
+/** The release run again from each quarter of a tide (#114): what became of it after `hours`. */
+export interface Phases {
+  type: "phases";
+  hours: number;
+  rows: { start: number; afloat: number; toAir: number; ashore: number; inside: number; entered: number; toOcean: number;
+    first: { beach: string; t: number } | null }[];
+}
+
+export type Reply = Ready | Frame | Failed | Phases;

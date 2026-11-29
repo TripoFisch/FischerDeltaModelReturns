@@ -1,0 +1,58 @@
+{
+ "cases": {
+  "wind": {
+   "ours_m": [
+    8640.0,
+    12960.0
+   ],
+   "opendrift_m": [
+    8633.2,
+    12964.5
+   ],
+   "exact_m": [
+    8640.000000000002,
+    12959.999999999998
+   ],
+   "ours_from_exact_m": 0.0,
+   "opendrift_from_exact_m": 8.2,
+   "ours_from_opendrift_m": 8.2
+  },
+  "eddy": {
+   "ours_m": [
+    -0.0,
+    -0.4
+   ],
+   "opendrift_m": [
+    0.0,
+    -0.4
+   ],
+   "exact_m": [
+    0.0,
+    0.0
+   ],
+   "ours_from_exact_m": 0.4,
+   "opendrift_from_exact_m": 0.4,
+   "ours_from_opendrift_m": 0.0
+  },
+  "stokes": {
+   "ours_m": [
+    2160.0,
+    0.0
+   ],
+   "opendrift_m": [
+    2159.7,
+    0.3
+   ],
+   "exact_m": [
+    2160.0000000000005,
+    0.0
+   ],
+   "ours_from_exact_m": 0.0,
+   "opendrift_from_exact_m": 0.4,
+   "ours_from_opendrift_m": 0.4
+  }
+ },
+ "hours": 12,
+ "note": "    python tools/validation/spill_crosscheck/run.py OPENDRIFT_PYTHON",
+ "opendrift": "1.14.11"
+}

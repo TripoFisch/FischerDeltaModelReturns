@@ -1,0 +1,39 @@
+# The Delta's land units and their land types (docs/contract.md, "Land units
+# and land types", #128). A land unit is the land draining to one DSM2 node:
+# its area by type and soil is in land_units.json (tools/land_units.py, from
+# DWR's DeltaCD, ref:dwr_deltacd). What it takes and returns (diversion,
+# seepage, drainage) is DWR's channel depletion series at that node, the
+# region's inputs; what its drain carries is the land law's
+# (fdmr_plugins.transport.land).
+#
+# Each type gives its root zone's store of water, per soil: available water
+# (the share of the soil's volume held between field capacity and wilting)
+# times root depth. Both are DETAW's, the root-zone water balance DCD runs
+# on (DeltaCD's crop tables, crop_info_noncritical.csv for the Delta and
+# noncritical_suisun.csv for Suisun Marsh, columns AW_Lo, AW_Up, RDx_Lo,
+# RDx_Up). DETAW gives a root depth per crop; a type here takes the median
+# of its crops', since the land-use tables DeltaCD publishes stop in 1932.
+# The store is the water that mixes with the salt: the water below wilting
+# point and the ponded water of a flooded wetland are not counted.
+#
+# What else the type's water does (evapotranspiration, rain, leaching
+# water, groundwater) is in DWR's depletion series already: DETAW's ET and
+# rain, DCD's leach water and groundwater rates (ref:dwr_deltacd). New types
+# are added rows; a node's unit with no area here keeps the given drain
+# series whatever the law.
+
+[[land_type]]
+type = "farmed-island"
+description = "The Delta's farmed islands and tracts: DeltaCD's 168 Delta subareas, lowland (organic, peat and muck) or upland (mineral) soils"
+# DETAW's AW_Lo and AW_Up, the same for every crop.
+available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
+# The median of DETAW's irrigated crops' root depths (pasture, alfalfa, field crops, sugar beet, grain, rice, truck crops,
+# tomato, orchard, vineyard): RDx_Lo 305 to 1524 mm, median 1219; RDx_Up 610 to 1829 mm, median 1524.
+root_depth = { lowland = { value = 1.219, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
+
+[[land_type]]
+type = "managed-wetland"
+description = "Suisun Marsh's diked managed wetlands (duck clubs and public wetlands): DeltaCD's 15 Suisun subareas, flooded in autumn and drained through leach cycles in spring"
+available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
+# DETAW's duck pond (DP), 1524 mm in both soils.
+root_depth = { lowland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }

@@ -1036,6 +1036,17 @@ in = "Journal of Applied Meteorology 34(6), 1320-1332"
 doi = "10.1175/1520-0450(1995)034<1320:BTLSDM>2.0.CO;2"
 checked = "Crossref record of the DOI, 29 Nov 2026"
 
+[dagestad2018]
+authors = "Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B."
+year = 2018
+title = "OpenDrift v1.0: a generic framework for trajectory modelling"
+kind = "paper"
+in = "Geoscientific Model Development 11(4), 1405-1420"
+doi = "10.5194/gmd-11-1405-2018"
+url = "https://github.com/OpenDrift/opendrift"
+note = "OceanDrift, run as a separate program (GPL version 2 only) for the #114 cross-check: wind drift factor times the wind at 10 m, surface Stokes drift and the current added, Runge-Kutta or Euler steps. Version 1.14.12 used."
+checked = "Code read (v1.14.12) and citation confirmed by DOI, 29 Nov 2026"
+
 [zelenke2012]
 authors = "Zelenke, B., O'Connor, C., Barker, C., Beegle-Krause, C. J., and Eclipse, L. (eds.)"
 year = 2012
@@ -1063,6 +1074,34 @@ kind = "report"
 url = "https://nmssanctuaries.blob.core.windows.net/sanctuaries-prod/media/archive/protect/ppw/pdfs/jacob_luckenbach.pdf"
 note = "The wreck's position, 37.67279 N, 122.7933 W (p. 7)."
 checked = "PDF read 29 Nov 2026"
+
+[usgs_gnis]
+authors = "U.S. Geological Survey and U.S. Board on Geographic Names"
+year = 2026
+title = "Geographic Names Information System (GNIS): domestic names, California"
+kind = "data"
+url = "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_CA_Text.zip"
+checked = "Read 29 Nov 2026"
+
+[adios_ec01955]
+authors = "NOAA Office of Response and Restoration; Environment and Climate Change Canada"
+year = 2021
+title = "ADIOS Oil Database record EC01955: IFO 180"
+kind = "data"
+in = "NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database"
+url = "https://adios.orr.noaa.gov/oils/EC01955"
+note = "Density 0.9664 g/mL at 15 C; evaporation (-0.15 + 0.013 T) sqrt t (ESTS 12.16); water uptake entrained (42-50%), not a stable emulsion."
+checked = "Record read through the database's API, 29 Nov 2026"
+
+[breivik2012]
+authors = "Breivik, Ø., Allen, A. A., Maisondieu, C., Roth, J.-C., and Forest, B."
+year = 2012
+title = "The leeway of shipping containers at different immersion levels"
+kind = "paper"
+in = "Ocean Dynamics 62(5), 741-752"
+doi = "10.1007/s10236-012-0522-z"
+note = "Table 3: downwind leeway of full 20-ft containers, 0.92% (Iroise Sea) and 1.25% (Andfjord) of the wind at 10 m; a scaled 40-ft container, 1.79%; an empty 20-ft container weighs 2,229 kg. Read in its preprint, arXiv:1201.0603."
+checked = "Preprint read 29 Nov 2026"
 
 [okubo1971]
 authors = "Okubo, A."
@@ -1558,6 +1597,16 @@ in = "California Natural Resources Agency Open Data"
 url = "https://data.cnra.ca.gov/dataset/dsm2-input-2026-04-16-historical-update"
 note = "DWR's historical DSM2 study, September 2014 to December 2024: boundary flows and salinity, island water use, and every gate's operation (gates.dss), with the West False River barrier as a time series (in from 1 June 2021 to 15 November 2022). The live Delta run uses its input files unchanged; the experiments run it as it is, with a gate setting changed in a scenario's own copy."
 checked = "Release notes and the barrier's and the Suisun gates' series read from the runner's copy, 27 Nov 2026"
+
+[dwr_deltacd]
+authors = "California Department of Water Resources, Delta Modeling Section"
+year = 2026
+title = "DeltaCD: Delta channel depletion (DETAW and DCD in Python)"
+kind = "software"
+in = "GitHub, CADWRDeltaModeling/deltacd, commit 165022f (29 Oct 2026)"
+url = "https://github.com/CADWRDeltaModeling/deltacd"
+note = "DWR's model of the Delta's and Suisun Marsh's island water use: DETAW's daily root-zone water balance per subarea and crop, and DCD's diversions, seepage and drainage per DSM2 node, which DSM2's channel depletion inputs come from. Its inputs give each subarea's acreage and soil (lowland or upland; 168 Delta subareas, 680,266 acres; 15 Suisun Marsh subareas, 114,242 acres), the share of its drainage reaching each DSM2 node (drainage_factors_*.csv), and per crop the root depth and available water (crop tables: AW 0.22 lowland, 0.16 upland; root depths 305 to 1829 mm; the duck pond 1524 mm). Its published land-use tables stop in 1932 (tests/testinputs). The land units' areas and stores (#128) are built from these."
+checked = "Files read from the commit, 29 Nov 2026: docsrc/dcd.rst, docsrc/detaw.rst, tests/testinputs/inputs (subarea_info, drainage_factors, crop_info_noncritical, noncritical_suisun)"
 
 [vanmazijk1996]
 authors = "van Mazijk, A."

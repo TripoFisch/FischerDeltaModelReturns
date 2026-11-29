@@ -132,7 +132,7 @@ When the water is coloured by something other than contaminant, any active plume
 
 With temperature or salinity chosen, an "In the Bay, at" control picks the Bay's whole depth (its mean, the default) or its top, middle or bottom third (issue #122). Outside the Bay the map shows the whole depth.
 
-A spill at sea (issue #114): placing a release offers, beside a click on the water, the region's places at sea (a wreck, the bar's channel, where the lanes meet). What floats there rides the surface current, plus its windage of the wind (1-4%, as NOAA's GNOME) and the waves' Stokes drift on the open coast; it evaporates as its oil does, and strands where it meets a shore NOAA's Environmental Sensitivity Index types, refloating at that shore type's rate; the mass balance shows what is ashore by shore type.
+A spill at sea (issue #114): placing a release offers, beside a click on the water, the region's places at sea (a wreck, the bar's channel, where the lanes meet). What floats there rides the surface current, plus its windage of the wind (1-4%, as NOAA's GNOME) and the waves' Stokes drift on the open coast; it evaporates as its oil does, and strands where it meets a shore NOAA's Environmental Sensitivity Index types, refloating at that shore type's rate; the mass balance shows what is ashore by shore type. How it is carried is checked against OpenDrift's OceanDrift on cases with exact answers (a current with wind, an eddy, Stokes drift alone), with OpenDrift run as its own program: the two end within 10 m of each other after 12 hours, on the check page (`tools/validation/spill_crosscheck`).
 
 "Where the flood comes from" shows where the water each flood carries in through the Golden Gate was 6, 12 or 24 hours before (issue #110): parcel runs on the Bay's published fields, traced back in time each night (`fdmr_runner.exchange`), with how much of it was out past the model's open sea. The same runs give each ebb's return fraction (the share of its water back inside after one, two and three floods), each bay's water age, and the ocean's share of each bay from its salinity beside the parcels' share, on the check page.
 
@@ -163,10 +163,14 @@ Two pages per region, beside its map and linked from the map's header (issue #13
   - For each process, the law it uses, which can be changed to another the maths register allows for that kind of water.
   - Every value, shown with its source; editing one marks it as a departure.
   - Where each port's inputs come from.
+  Beside the blocks are events, which change no block and run only as a what-if (#130): a dam's release set to a flow over a time, and an island's levee breached.
   What anyone can do with the edits, all in their own browser:
   - save them as a what-if file (docs/format.md, "Model edits");
   - propose them as a change: a patch to the region's data, ready for a pull request, every changed value noted with its old value and sources.
-  Only the owner, with a key kept in their browser, can send a what-if to the runner, which runs it as its own file set beside the live forecast (#130). The public puts no load on the runner.
+  Only the owner, with a key kept in their browser, can send a what-if to the runner, which runs it as its own file set beside the live forecast (#130). The public puts no load on the runner. The editor follows the what-if it sent until it is done:
+  - it says which edits the runner made, and how or why not;
+  - it links to the map showing the result (`?whatif=<id>`);
+  - it lists the region's what-ifs run so far.
 
 The legend follows the choice of colour. Everything in the forecast fades as certainty fades, whatever it is coloured by.
 
@@ -757,6 +761,7 @@ The coastal reach (#113) is NOAA's West Coast Operational Forecast System (WCOFS
 
 - **Mesh.** The nodes are the grid's water points; each water cell is split into two triangles, and the triangles meet the Bay mesh's nodes along the join line (section 7.4).
 - **The water carried.** Over the slope the water is thousands of metres deep, and a mean over all of it is the deep ocean's slow current, not that of the water a plume from the shore travels in. The reach carries the current, temperature and salinity of the top 100 m, or of the whole depth where it is shallower, as on the shelf and all along the join: there it is the depth mean, as the Bay's.
+- **What floats (#114).** A spill at the wreck or by the Farallones starts in this reach's water, past the Bay mesh's line. So the reach carries what floats needs, as the Bay does: the current near the surface (the top 2 m of WCOFS's levels) and near the bed (its bottom level), corrected at the join as the depth mean is; WCOFS's own wind at 10 m; the waves' Stokes drift from the San Francisco buoy 18 nmi out (NDBC 46026), then WaveWatch III's forecast; and its shores typed by NOAA's ESI classes from Pescadero to Bodega Bay. A floating parcel crossing the line keeps its own windage.
 - **Time steps.** The 3-hourly fields are filled to every hour: the current and the level by a cubic spline through the output times, which follows the tide, temperature and salinity by straight lines. Checked on 29 Nov 2026 against the model's own hourly level: 2.2 cm mean miss against a tide of 0.59 m (straight lines: 8.4 cm).
 - **Past 72 hours.** As the Bay's extension, without the outflow term: at each node the tides the record can tell apart and a drift that follows the wind, fitted to a year of the model's own past fields. Its certainty falls to its floor by day 7, sooner than the Bay's.
 - **Checks, every cycle.** The sea's surface temperature at the buoys 46026, 46012 and 46013; the currents against HF radar (the 2 km product), by region; the level over the satellites' box against their daily sea level anomaly. WCOFS assimilates radar and satellite sea level, so the last two show how closely it holds to them rather than an independent test.

@@ -73,6 +73,20 @@ def series(store_path: str, cfg: dict, t0: int, t1: int) -> dict | None:
             "stokes_u": r(su, 4), "stokes_v": r(sv, 4), "source": [str(x) for x in src]}
 
 
+def mouth_sides(region_dir: Path, lon: np.ndarray, lat: np.ndarray, x: np.ndarray, y: np.ndarray, tri: np.ndarray) -> tuple[str, np.ndarray] | None:
+    """The mouth's name and each triangle's side of it (True inside: the
+    estuary's), from exchange.toml [mouth], or None without one."""
+    from . import exchange
+
+    cfg = exchange.load(region_dir)
+    if not cfg or "mouth" not in cfg:
+        return None
+    m = exchange.Mesh.from_arrays(x, y, lon, lat, tri)
+    mo = cfg["mouth"]
+    side = exchange.sides(m, m.lonlat_to_xy(*mo["line"][0]), m.lonlat_to_xy(*mo["line"][1]), m.lonlat_to_xy(*mo["inside"]))
+    return mo.get("name", "the mouth"), side
+
+
 def sea_nodes(region_dir: Path, lon: np.ndarray, lat: np.ndarray, x: np.ndarray, y: np.ndarray, tri: np.ndarray) -> list[int]:
     """The nodes on the sea's side of the mouth (exchange.toml [mouth]), where the swell is."""
     from . import exchange

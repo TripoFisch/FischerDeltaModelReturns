@@ -8,7 +8,7 @@
 // whole table, or a place it cannot find) is listed at the top for doing by
 // hand: nothing is guessed.
 
-import type { Blocks, Edit } from "./model";
+import { isScenario, type Blocks, type Edit } from "./model";
 
 // --- Finding a value in TOML text ----------------------------------------------------------
 
@@ -168,6 +168,12 @@ export async function proposal(
     return files.get(path)!;
   }
   for (const e of edits) {
+    // An event (a dam's release, a levee breach) is run as a what-if, not written into the region's data.
+    if (isScenario(e)) {
+      const what = e.change === "dam-release" ? `${e.reach}: release set to ${e.flow_m3s} m3/s from ${e.from}` : `${e.island}: levee breached at ${e.at}`;
+      manual.push(`${what} (an event, not a change to the region's data: it runs as a what-if)`);
+      continue;
+    }
     const b = byId.get(e.block);
     if (e.change === "law") {
       const f = b ? await file(b.file) : null;
