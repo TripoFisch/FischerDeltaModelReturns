@@ -419,16 +419,10 @@ impl RiverTracer {
                     continue;
                 }
                 // Dead-zone storage: into it at the exchange rate, out at that rate over β.
+                // A parcel let out goes back in the flow, anywhere across it.
                 let beta = self.storage_ratio(p.x, now).unwrap_or(0.0).max(0.0);
-                let was = p.stored && beta > 0.0;
-                let mut stored = was;
-                let mut lat = p.lat;
-                if beta > 0.0 {
-                    stored = parcel::dead_zone_switch(was, beta, dt, &mut self.rng);
-                    if was && !stored {
-                        lat = self.rng.uniform() * 2.0 - 1.0; // back in the flow, anywhere across it
-                    }
-                }
+                let (stored, mut lat) =
+                    parcel::storage_step(p.stored, p.lat, beta, dt, &mut self.rng);
                 if stored {
                     let loss = p.weathering.step(p.mass, now, dt);
                     let kept = loss.kept;

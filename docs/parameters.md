@@ -836,9 +836,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/delta.py:48](../python/fdmr_runner/delta.py#L48) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/delta.py:49](../python/fdmr_runner/delta.py#L49) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/delta.py:52](../python/fdmr_runner/delta.py#L52) | `BLEND` | `96` | forecasts join the measured series over a day |
-| [python/fdmr_runner/experiment.py:57](../python/fdmr_runner/experiment.py#L57) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/experiment.py:58](../python/fdmr_runner/experiment.py#L58) | `STEP` | `900` | s: DWR's station output, 15 minutes |
-| [python/fdmr_runner/experiment.py:59](../python/fdmr_runner/experiment.py#L59) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |
+| [python/fdmr_runner/experiment.py:58](../python/fdmr_runner/experiment.py#L58) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/experiment.py:59](../python/fdmr_runner/experiment.py#L59) | `STEP` | `900` | s: DWR's station output, 15 minutes |
+| [python/fdmr_runner/experiment.py:60](../python/fdmr_runner/experiment.py#L60) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |
 | [python/fdmr_runner/fetch.py:79](../python/fdmr_runner/fetch.py#L79) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/fetch.py:85](../python/fdmr_runner/fetch.py#L85) | `MIN_FRESH_S` | `2 * 3600` | an hourly source is not asked again within this, whatever --fresh says |
 | [python/fdmr_runner/fetch.py:86](../python/fdmr_runner/fetch.py#L86) | `ARCHIVE_EVERY_S` | `20 * 3600` | a source updated about daily is asked at most this often |
@@ -1044,7 +1044,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/shallow2d.rs:41](../crates/fdmr-math/src/shallow2d.rs#L41) | `H_MIN` | `0.01` | The least depth, m, at which a face carries flow. |
 | [crates/fdmr-math/src/shallow2d.rs:42](../crates/fdmr-math/src/shallow2d.rs#L42) | `COURANT` | `0.5` |  |
 | [crates/fdmr-math/src/signal.rs:150](../crates/fdmr-math/src/signal.rs#L150) | `GODIN_HOURS` | `[24.0, 24.0, 25.0]` | Godin's three running means, h (Godin 1972, [godin1972](references.md#godin1972)). |
-| [crates/fdmr-py/src/lib.rs:658](../crates/fdmr-py/src/lib.rs#L658) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
+| [crates/fdmr-py/src/lib.rs:766](../crates/fdmr-py/src/lib.rs#L766) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
 | [ui/src/compute/worker.ts:48](../ui/src/compute/worker.ts#L48) | `PARCELS_PER_RELEASE` | `20_000` |  |
 | [ui/src/compute/worker.ts:53](../ui/src/compute/worker.ts#L53) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |
 | [ui/src/compute/worker.ts:57](../ui/src/compute/worker.ts#L57) | `MIN_COUNTED_WIDTH_M` | `100` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |

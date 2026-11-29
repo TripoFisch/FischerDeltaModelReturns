@@ -267,13 +267,12 @@ def _summary(d: list[tuple[float, float | None]]) -> dict:
     return out
 
 
-def score(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAYS) -> dict:
-    """Every kept prediction of the last `days` whose time has come, against
-    the reading nearest its time: measured less predicted, by reach, quantity
-    and lead time, overall and per point."""
-    t_from = now - days * 86_400
-    by_group: dict[tuple, list] = {}
-    per_point = []
+def _matches(db: sqlite3.Connection, store: Store, t_from: int, now: int):
+    """Every kept prediction from t_from to now that has a reading within
+    MATCH_S of its time: (point row, kind, cycle, t, measured, predicted,
+    persistence), persistence the last reading at the cycle's time (within
+    6 hours) or None. The parameter is renamed where a turbidity gauge is
+    scored as SSC."""
     for pid, reach, source, site, parameter, name, relation in db.execute(
             "SELECT id, reach, source, site, parameter, name, relation FROM points ORDER BY reach, name").fetchall():
         preds = db.execute("SELECT cycle, kind, t, value FROM predictions WHERE point=? AND t>=? AND t<=?", (pid, t_from, now)).fetchall()
@@ -288,28 +287,111 @@ def score(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAY
             r = json.loads(relation)
             vs = [(t, ssc_from_turbidity(v, r["a"], r["b"])) for t, v in vs]
             parameter = f"ssc (from {parameter})"
+        point = {"reach": reach, "source": source, "site": site, "parameter": parameter, "name": name}
         mt = np.array([t for t, _ in vs])
         mv = np.array([v for _, v in vs])
-        bands: dict[tuple[str, str], list] = {}
         for cycle, kind, t, value in preds:
             j = int(np.searchsorted(mt, t))
             cand = [k for k in (j - 1, j) if 0 <= k < len(mt)]
             k = min(cand, key=lambda k: abs(mt[k] - t))
-            band = _band(t - cycle)
-            if abs(mt[k] - t) <= MATCH_S and band:
-                c = int(np.searchsorted(mt, cycle, side="right")) - 1  # persistence: the last reading at the cycle's time
-                persist = float(mv[k]) - float(mv[c]) if c >= 0 and cycle - mt[c] <= 6 * 3600 else None
-                bands.setdefault((kind, band), []).append((float(mv[k]) - value, persist))
-                by_group.setdefault((kind, reach, parameter, band), []).append((float(mv[k]) - value, persist))
-        if bands:
-            per_point.append({"reach": reach, "source": source, "site": site, "parameter": parameter, "name": name,
-                              "leads": {f"{kd} {b}": _summary(d) for (kd, b), d in sorted(bands.items(), key=lambda kv: (kv[0][0], [n for n, *_ in LEAD_BANDS].index(kv[0][1])))}})
+            if abs(mt[k] - t) > MATCH_S:
+                continue
+            c = int(np.searchsorted(mt, cycle, side="right")) - 1  # persistence: the last reading at the cycle's time
+            persist = float(mv[c]) if c >= 0 and cycle - mt[c] <= 6 * 3600 else None
+            yield point, kind, cycle, t, float(mv[k]), value, persist
+
+
+def score(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAYS) -> dict:
+    """Every kept prediction of the last `days` whose time has come, against
+    the reading nearest its time: measured less predicted, by reach, quantity
+    and lead time, overall and per point."""
+    t_from = now - days * 86_400
+    by_group: dict[tuple, list] = {}
+    per_point: dict[tuple, dict] = {}
+    for point, kind, cycle, t, measured, value, persist in _matches(db, store, t_from, now):
+        band = _band(t - cycle)
+        if not band:
+            continue
+        d = (measured - value, None if persist is None else measured - persist)
+        key = tuple(point.values())
+        per_point.setdefault(key, {"point": point, "bands": {}})["bands"].setdefault((kind, band), []).append(d)
+        by_group.setdefault((kind, point["reach"], point["parameter"], band), []).append(d)
     order = [n for n, *_ in LEAD_BANDS]
+    points = [{**p["point"], "leads": {f"{kd} {b}": _summary(d) for (kd, b), d in
+                                       sorted(p["bands"].items(), key=lambda kv: (kv[0][0], order.index(kv[0][1])))}}
+              for p in per_point.values()]
     groups = [{"kind": k, "reach": r, "parameter": p, "lead": b, **_summary(d)}
               for (k, r, p, b), d in sorted(by_group.items(), key=lambda kv: (kv[0][0], kv[0][1], kv[0][2], order.index(kv[0][3])))]
     n_cycles = db.execute("SELECT kind, COUNT(*) FROM cycles WHERE cycle>=? GROUP BY kind", (t_from,)).fetchall()
     return {"generated": now, "window_days": days, "cycles": sum(n for _, n in n_cycles), "cycles_by_kind": dict(n_cycles),
-            "lead_bands": order, "groups": groups, "points": per_point}
+            "lead_bands": order, "groups": groups, "points": points}
+
+
+def by_lead_day(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAYS) -> list[dict]:
+    """Forecast skill by lead time, day 1 (0-24 h ahead) to day 15, for the
+    validation report (#103): per kind, reach, parameter and lead day, the
+    standard measures (fdmr_plugins.measures: modelled less observed) of
+    every kept prediction of the last `days` against its reading, and of
+    persistence on the same pairs, with the skill against persistence."""
+    from fdmr_plugins import measures
+
+    acc: dict[tuple, list] = {}
+    for point, kind, cycle, t, measured, value, persist in _matches(db, store, now - days * 86_400, now):
+        day = int((t - cycle) // 86_400) + 1
+        acc.setdefault((kind, point["reach"], point["parameter"], day), []).append((measured, value, persist))
+    out = []
+    for (kind, reach, parameter, day), rows in sorted(acc.items()):
+        o = [r[0] for r in rows]
+        m = [r[1] for r in rows]
+        p = [r[2] for r in rows]
+        out.append({"kind": kind, "reach": reach, "parameter": parameter, "lead_day": day,
+                    "model": measures.standard(o, m), "persistence": measures.standard(o, p),
+                    "skill_vs_persistence": measures.skill_vs(o, m, p)})
+    return out
+
+
+FORECAST_COLUMNS = ("point", "kind", "issue_day", "target_day", "lead_days", "n", "bias", "rmse", "crmse",
+                    "correlation", "nse", "willmott", "persistence_n", "persistence_rmse", "skill_vs_persistence")
+
+
+def forecast_days(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAYS) -> dict:
+    """How each day's forecast of each later day did (#103, for the review
+    page of #131): per check point, kind of cycle, issue day (the UTC day of
+    the cycle that made the forecast) and target day (the UTC day forecast),
+    the standard measures (fdmr_plugins.measures: modelled less observed) of
+    that issue day's predictions for that target day against the readings,
+    and of persistence on the same pairs. Compact, for a page to read:
+    `points` (reach, source, site, parameter, name), `columns` and `rows`, a
+    row per (point, kind, issue day, target day); `point` is an index into
+    `points`, days are YYYY-MM-DD, `lead_days` is target less issue. A
+    missing measure is null. The unmodified source model (DSM2 as DWR runs
+    it, NOAA's forecast uncorrected) is not kept by the ledger, so it is not
+    here yet."""
+    from fdmr_plugins import measures
+
+    day = lambda t: time.strftime("%Y-%m-%d", time.gmtime(t))  # noqa: E731
+    points: list[dict] = []
+    index: dict[tuple, int] = {}
+    acc: dict[tuple, list] = {}
+    for point, kind, cycle, t, measured, value, persist in _matches(db, store, now - days * 86_400, now):
+        key = tuple(point.values())
+        if key not in index:
+            index[key] = len(points)
+            points.append(point)
+        acc.setdefault((index[key], kind, cycle // 86_400, t // 86_400), []).append((measured, value, persist))
+    r4 = lambda v: None if v is None else round(v, 4)  # noqa: E731
+    rows = []
+    for (p, kind, issue, target), prs in sorted(acc.items()):
+        o = [x[0] for x in prs]
+        m = [x[1] for x in prs]
+        b = [x[2] for x in prs]
+        s = measures.standard(o, m)
+        po, pb = measures.pairs([x for x, y in zip(o, b) if y is not None], [y for y in b if y is not None])
+        rows.append([p, kind, day(issue * 86_400), day(target * 86_400), int(target - issue), s["n"],
+                     *(r4(s[k]) for k in ("bias", "rmse", "crmse", "correlation", "nse", "willmott")),
+                     int(po.size), r4(measures.rmse(po, pb)), r4(measures.skill_vs(o, m, b))])
+    return {"generated": now, "window_days": days, "days": "UTC", "error": "modelled less observed",
+            "points": points, "columns": list(FORECAST_COLUMNS), "rows": rows}
 
 
 def run(region_dir: Path, cdir: Path, index: dict, store: Store, ledger_path: Path, now: int) -> dict:

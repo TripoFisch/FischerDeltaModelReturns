@@ -25,24 +25,31 @@ The JSON files hold the points as (day after release, µg/l).
 
 This is the signature of storage in the groyne fields (van Mazijk Table 4.4.10, dead-zone ratio β: 0.2756 on the Waal, 0.1715 on the Lek).
 
-**Simulated** with `simulate.py`, the engine's physics (#29) plus transient storage. It is a stand-alone numpy copy of that physics, not the engine itself: the Python bindings do not yet expose the engine's parcel steps (#99).
-- The measured Bimmen curve is sent downstream.
-- A parcel in the flow enters storage at rate a and leaves at a/β, coming back anywhere across the flow.
+**Simulated** with `simulate.py`, through the engine's own parcel steps (`fdmr_py.reach_arrivals`, #127): the shear across the channel and lateral mixing (#29) plus transient storage, in the order the river tracer takes them.
+- The measured Bimmen curve is sent downstream: 40,000 parcels, released at times drawn from it.
+- A parcel in the flow enters storage at rate a = `DEAD_ZONE_EXCHANGE` and leaves at a/β, coming back anywhere across the flow. Every parcel starts in the flow, as the engine releases it.
 - a = 1e-5 s⁻¹ is fitted on the Waal and judged on the Lek, which is held out.
-- Hydraulics: the sourced channels (region.toml) at van Mazijk's flow velocities.
+- Hydraulics: Rhine km distances (Bimmen 865.02, Vuren 951.8, Hagestein 946.5), van Mazijk's flow velocities and dead-zone ratios (Table 4.4.10), and the sourced channels' widths, slopes and Chézy coefficients (region.toml), the depth being what Chézy gives at that velocity. They are in `simulate.py` (`REACHES`); `python simulate.py` prints the table, and `--check` (run in CI) fails if `results.json` is not what the engine gives now.
 
 | Reach | Run | Centroid (d) | Spread (d) | Skew | Peak (d) | Shape RMSE (1/d) |
 |---|---|---|---|---|---|---|
 | Waal, fit | measured | 7.943 | 0.826 | +1.40 | 7.35 | |
-| | no storage | 7.579 | 0.502 | +0.90 | 7.25 | 0.077 |
-| | storage, a = 1e-5 | 7.902 | 0.682 | +0.96 | 7.53 | 0.051 |
+| | no storage | 7.577 | 0.502 | +0.89 | 7.27 | 0.077 |
+| | storage, a = 1e-5 | 7.831 | 0.656 | +1.03 | 7.43 | 0.039 |
 | Lek, held out | measured | 8.218 | 0.706 | +1.18 | 7.73 | |
-| | no storage | 7.974 | 0.513 | +0.85 | 7.73 | 0.056 |
-| | storage, a = 1e-5 | 8.229 | 0.608 | +0.79 | 7.91 | 0.053 |
+| | no storage | 7.981 | 0.511 | +0.82 | 7.73 | 0.054 |
+| | storage, a = 1e-5 | 8.214 | 0.603 | +0.79 | 7.91 | 0.049 |
+
+**On the engine, against the numpy copy it replaced (29 Nov 2026, #127).** Until then `simulate.py` ran a numpy copy of the physics. It moved a parcel before switching it into or out of storage (the engine switches first), reflected at a bank once per step, and started the cloud with its equilibrium share in storage. On the engine:
+- Without storage nothing changes beyond the Monte Carlo noise (centroids within 0.007 d).
+- With storage, on the Waal, the centroid comes 0.07 d earlier (7.902 → 7.831), because the cloud no longer starts with a fifth of it stored. The spread is a little narrower (0.682 → 0.656), the skew larger (+0.96 → +1.03), the peak 0.10 d earlier (7.53 → 7.43). The shape RMSE falls from 0.051 to 0.039.
+- On the held-out Lek, the centroid is 8.214 d against 8.218 measured (it was 8.229). The peak is still 0.18 d late (7.91), and the shape RMSE falls from 0.053 to 0.049: 9% better than without storage, where the copy gave 5%.
+
+So the engine fits the measured clouds slightly better than the copy did, and the verdict below stands.
 
 **Verdict (27 Nov 2026): not adopted yet.**
-- On the held-out Lek, storage puts the centroid right (+0.01 d against −0.24 d) and the spread closer.
-- But it delays the peak by 0.18 d, so the whole shape is only 5% better.
+- On the held-out Lek, storage puts the centroid right and the spread closer.
+- But it delays the peak by 0.18 d, so the whole shape is only 5% better (9% on the engine, 29 Nov 2026).
 
 **Data caveats** (van Mazijk):
 - Bimmen was sampled at the left bank, and the tracer was not fully mixed across the river there.
