@@ -206,8 +206,12 @@ const PAINT: Record<Flavor, { shadow: string; highlight: string; accent: string;
   dark: { shadow: "#000000", highlight: "#b9c9d8", accent: "#0a0f14", line: "rgba(185, 214, 235, 0.55)", label: "#c9dbe9", halo: "#10171a" },
   light: { shadow: "#1d3347", highlight: "#ffffff", accent: "#2b4258", line: "rgba(30, 80, 120, 0.55)", label: "#1f4f74", halo: "#f2f6f8" },
 };
-const BED = { deeper: "#0072B2", shallower: "#E69F00" }; // Okabe-Ito blue and orange
+// Okabe-Ito reddish purple and orange: apart from each other for colour-blind
+// readers, and from the blue depth colours under them.
+const BED = { deeper: "#CC79A7", shallower: "#E69F00" };
 const FONT = ["Noto Sans Regular"];
+// Relief shading a little stronger close in, where the sand waves and the scour are.
+const EXAGGERATION = ["interpolate", ["linear"], ["zoom"], 8, 0.4, 13, 0.55, 16, 0.8] as unknown as ExpressionSpecification;
 
 export type SeabedPart = "relief" | "shade" | "isobaths" | "model_bed";
 const LAYERS: Record<SeabedPart, string[]> = {
@@ -243,7 +247,7 @@ export async function addSeabed(map: Map, base: string, region: string, flavor: 
   const a = new PMTiles(url);
   archives.set(region, a);
   const h = await a.getHeader();
-  const credit = info.sources.map((s) => s.credit).join("; ");
+  const credit = [...new Set(info.sources.map((s) => s.credit))].join("; ");
   await new Promise<void>((done) => whenLoaded(map, done));
   map.addSource("seabed", {
     type: "raster-dem",
@@ -260,7 +264,7 @@ export async function addSeabed(map: Map, base: string, region: string, flavor: 
   map.addLayer({ id: "seabed-relief", type: "color-relief", source: "seabed", metadata: UNDER, layout: { visibility: "none" }, paint: { "color-relief-color": ramp(flavor), "color-relief-opacity": 0.9 } }, before);
   map.addLayer({
     id: "seabed-shade", type: "hillshade", source: "seabed", metadata: UNDER, layout: { visibility: "none" },
-    paint: { "hillshade-shadow-color": p.shadow, "hillshade-highlight-color": p.highlight, "hillshade-accent-color": p.accent, "hillshade-exaggeration": 0.55 },
+    paint: { "hillshade-shadow-color": p.shadow, "hillshade-highlight-color": p.highlight, "hillshade-accent-color": p.accent, "hillshade-exaggeration": EXAGGERATION },
   }, before);
   map.addSource("isobaths", { type: "vector", url: `pmtiles://${base}basemap/${region}.isobaths.pmtiles`, attribution: credit });
   map.addLayer({

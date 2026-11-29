@@ -62,7 +62,8 @@ margin_m = 2.0
 zoom = 12  # the survey read at 30 m pixels: a mesh node stands for hundreds of metres of bed
 note = "NOAA's SFBOFS mesh as coarsened for the browser (fdmr_plugins.fvcom.mesh); its depth on mean sea level."
 
-# The sources, in the order they win where they overlap: the finest surveys
+# The sources, in the order they win where they overlap (`credit` is the
+# short form the map's attribution shows; the full one is in references.toml): the finest surveys
 # first. BlueTopo's tiles are on a 4 m grid but are built from whatever
 # surveys there are, coarse on the slope (uncertainty near 100 m there), so
 # it comes after the USGS multibeam; NCEI's 1 arc-second grid fills the rest.
@@ -71,7 +72,7 @@ note = "NOAA's SFBOFS mesh as coarsened for the browser (fdmr_plugins.fvcom.mesh
 id = "csmp"
 ref = "csmp_ds781"  # ref:csmp_ds781
 title = "California Seafloor Mapping Program, 2 m multibeam"
-credit = "USGS and CSUMB, California Seafloor Mapping Program (USGS Data Series 781)"
+credit = "USGS/CSUMB Seafloor Mapping Program"
 resolution_m = 2
 datum = "NAVD88"
 member = "*.tif"
@@ -89,7 +90,7 @@ files = [
 id = "rittenburg"
 ref = "dartnell2014"  # ref:dartnell2014
 title = "USGS multibeam of Rittenburg Bank, 2 m"
-credit = "USGS, Dartnell, Cochrane and Finlayson (2014), Open-File Report 2014-1234"
+credit = "USGS OFR 2014-1234"
 resolution_m = 2
 datum = "NAVD88"
 member = "*.asc"  # an Esri ASCII grid
@@ -100,7 +101,7 @@ crs = "EPSG:26910"  # NAD83 UTM zone 10 (the metadata's NAD83(CORS96)); its .prj
 id = "escarpment"
 ref = "dartnell2014"  # ref:dartnell2014
 title = "USGS multibeam of the Farallon Escarpment, 10 m"
-credit = "USGS, Dartnell, Cochrane and Finlayson (2014), Open-File Report 2014-1234"
+credit = "USGS OFR 2014-1234"
 resolution_m = 10
 datum = "NAVD88"
 member = "*.asc"  # an Esri ASCII grid
@@ -123,7 +124,7 @@ files = []
 id = "dwr_delta"
 ref = "dwr_baydelta_dem"  # ref:dwr_baydelta_dem
 title = "DWR Bay-Delta DEM for modeling 4.3, the Delta at 10 m"
-credit = "California Department of Water Resources, San Francisco Bay and Sacramento-San Joaquin Delta DEM for Modeling, version 4.3"
+credit = "DWR Bay-Delta DEM 4.3"
 resolution_m = 10
 datum = "NAVD88"
 member = "*.tif"
@@ -133,7 +134,7 @@ files = ["https://data.cnra.ca.gov/dataset/f902e012-7d8d-429c-8a1a-2bf5b4312532/
 id = "ncei_central_california"
 ref = "ncei_central_california_dem"  # ref:ncei_central_california_dem
 title = "NCEI Central California 1 arc-second coastal DEM"
-credit = "NOAA NCEI, Central California 1 arc-second NAVD 88 coastal DEM (2010)"
+credit = "NOAA NCEI coastal DEM"
 resolution_m = 30
 datum = "NAVD88"
 files = ["https://www.ngdc.noaa.gov/thredds/fileServer/regional/central_california_1_navd88_2010.nc"]
