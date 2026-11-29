@@ -1,11 +1,43 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
-import { resolve } from "node:path";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { relative, resolve } from "node:path";
+
+// The regions' own settings files (regions/<id>/**/*.toml), served at
+// region-data/<id>/..., so the model editor can write a "propose as a change"
+// patch against the very text it changes (#131). Settings only, no code.
+const REGIONS = resolve(__dirname, "../regions");
+function tomls(dir: string): string[] {
+  return readdirSync(dir).flatMap((n) => {
+    const p = resolve(dir, n);
+    return statSync(p).isDirectory() ? tomls(p) : n.endsWith(".toml") ? [p] : [];
+  });
+}
+const regionData: Plugin = {
+  name: "fdmr-region-data",
+  configureServer(server) {
+    server.middlewares.use("/region-data/", (req, res, next) => {
+      const f = resolve(REGIONS, decodeURIComponent((req.url ?? "").split("?")[0].replace(/^\//, "")));
+      if (!f.startsWith(REGIONS) || !f.endsWith(".toml")) return next();
+      try {
+        res.setHeader("Content-Type", "text/plain; charset=utf-8");
+        res.end(readFileSync(f));
+      } catch {
+        next();
+      }
+    });
+  },
+  generateBundle() {
+    for (const f of tomls(REGIONS)) {
+      this.emitFile({ type: "asset", fileName: `region-data/${relative(REGIONS, f).replaceAll("\\", "/")}`, source: readFileSync(f) });
+    }
+  },
+};
 
 // Served under /sturgeon/ (specification section 9.3).
 export default defineConfig({
   base: "./",
-  plugins: [svelte()],
+  plugins: [svelte(), regionData],
   worker: { format: "es" },
   // On-screen words live in /text, outside this folder (specification 4.2).
   server: { fs: { allow: [".."] } },
@@ -17,8 +49,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
-        review: resolve(__dirname, "review.html"),
-        editor: resolve(__dirname, "editor.html"),
+        validation: resolve(__dirname, "validation/index.html"),
+        editor: resolve(__dirname, "editor/index.html"),
       },
     },
   },
