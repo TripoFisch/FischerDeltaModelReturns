@@ -250,6 +250,31 @@ This net flow is driven by the tides, through the tract's openings, with no rive
 
 **Verdict.** Adopted (`reservoir_surveys = "bathymetry"` in `regions/sf-bay-delta/dsm2.toml`). The survey is a measurement, DWR's table has a known gap, and no check moved beyond noise. So the basins' overstated volume is not why the barrier looks too protective (#42). That stays with the circulation round the tract (#41). The published experiments were rerun with the surveyed tables.
 
+### The land drains' salt, balanced (29 Nov 2026, #43)
+
+**Why.** DWR's inputs balance the water each land unit takes and returns (diversion, seepage, drain), but not the salt. Each drain's salinity is a fixed seasonal cycle. Suisun Marsh's drains return about 0.9–1.6 mS/cm, while the sloughs they drain into run 6–15 mS/cm in these summers.
+
+**What was tried.** Rath, Hutton and Roy's method (2025, section 3.3, ref:rath2025salt), in `fdmr_plugins.dsm2.drains`:
+- after a run, for each land unit (node) and six-month window, divide the salt its diversion and seepage took by the salt its drain returned;
+- scale the drain's salinity by that ratio and run QUAL again, four passes.
+
+Rath et al. balanced five inner-Delta subregions; here every unit is balanced on its own. The middle 80% of units ranged 0.18–16 in salt taken over salt returned at first, and 0.96–1.00 after four passes. All four experiments were rerun (`experiment.py --drain-balance 4`).
+
+**What it did, as-built runs, judged period** (a fit is better or worse beyond 5%):
+
+| Experiment | Better | Worse | Same |
+|---|---|---|---|
+| False River barrier, 2015 | 3 | 0 | 12 |
+| False River barrier, 2021 | 0 | 8 | 8 |
+| Suisun gates, 2018 | 7 | 1 | 5 |
+| Suisun gates, 2023 | 2 | 5 | 6 |
+
+- **Suisun Slough, the target, gains in both years.** Volanti's misfit goes from 2,630 to 1,234 µS/cm in 2018 and from 1,857 to 1,504 in 2023. Godfather's goes from 2,381 to 1,667 and from 2,196 to 1,930.
+- **The inner Delta loses in 2021.** Middle River goes from 56 to 121 µS/cm off. Old River at Bacon Island, Old River at the San Joaquin, Franks Tract, Holland Cut and Dutch Slough are 9–28% worse. Their drains' salinity fell.
+- **Montezuma Slough loses in 2023** (Beldens Landing from 791 to 886), and Beldens loses in 2018 too.
+
+**Verdict.** Not adopted: one rule for every land unit helps the marsh and hurts the islands. Marshes and farmed islands store and return salt differently, which needs land units by type (#128). #43 is closed as a known misfit, shown on the experiments page.
+
 ## What this says about the model
 
 **What these experiments test:**
@@ -259,7 +284,7 @@ This net flow is driven by the tides, through the tract's openings, with no rive
 **Standing misfits.** Each is now seen in two years, so none is a feature of one year:
 - Old River at the San Joaquin's net flow: −60 to −66 m³/s modelled against −16 to −28 measured, in 2015 and 2021, with or without the barrier (#41). Closed as a known misfit on 29 Nov 2026. Ruled out, each by a run: the openings' in/out ratio, the tract in 2D, its surveyed volume, a finer grid, and measured breach widths (tools/validation/solver/README.md). It is shown on the experiments page.
 - Franks Tract to Bethel Island reading fresh with the barrier in, in 2015 and 2021. The model overstates the barrier's protection by about 200 µS/cm at Bethel Island (#42). The tract's overstated volume is not the cause (#123). It goes with #41's reversed circulation, and is closed with it as a known misfit (29 Nov 2026).
-- The western marsh (Suisun Slough) reading 1.9–2.5 mS/cm fresh with the gates operating, in 2018 and 2023 (#43).
+- The western marsh (Suisun Slough) reading 1.9–2.5 mS/cm fresh with the gates operating, in 2018 and 2023 (#43). Closed as a known misfit on 29 Nov 2026 (the trial below).
 - The Sacramento River below Rio Vista reading 400–700 µS/cm salty, in 2018 and 2023 (#44), closed as a known misfit on 29 Nov 2026. Outflow and the Martinez boundary are ruled out; the cause is narrowed to QUAL's mixing in the lower Sacramento, DWR's calibrated dispersion. No published replacement was found, and a model-wide dispersion law comes with our own transport (#124). It is shown on the experiments page.
 - Ryer Island reading about 1 mS/cm fresh, in 2018 and 2023 (#45, closed as a known misfit on 29 Nov 2026).
   - **The station is compared in the right place.** DWR's output point (channel 447 at node 238) is 126 m from it.
