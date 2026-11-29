@@ -104,7 +104,14 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
     },
     "1d-tidal-network": {
         "flow": [Maths("dsm2-hydro", "One-dimensional unsteady flow in a channel network (St Venant equations, four-point implicit scheme)",
-                       "California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs", "fdmr_plugins.dsm2.study, fdmr_runner.delta")],
+                       "California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs", "fdmr_plugins.dsm2.study, fdmr_runner.delta"),
+                 Maths("saint-venant-preissmann",
+                       "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point "
+                       "implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by "
+                       "the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver)",
+                       "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and "
+                       "rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)",
+                       "crates/fdmr-math saint_venant, fdmr_plugins.tidal_network, fdmr_plugins.dsm2.driver, fdmr_plugins.dsm2.ours")],
         "salinity": [Maths("dsm2-qual-ec", "Advection-dispersion of conductance (EC) along the channels and through junctions and reservoirs",
                            "California DWR, DSM2 QUAL (ref:dsm2)", "fdmr_plugins.dsm2.study"),
                      Maths("network-advection-dispersion",
@@ -352,6 +359,14 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_releases.py::test_flood_rule_raises_the_release_once_the_top_is_reached",
         "python/tests/test_releases.py::test_flood_rule_holds_while_there_is_room",
         "python/tests/test_releases.py::test_missing_inputs_hold_the_release_and_say_why",
+    ),
+    "saint-venant-preissmann": (
+        "crates/fdmr-math/src/saint_venant/tests.rs::uniform_flow_settles_at_mannings_normal_depth",
+        "crates/fdmr-math/src/saint_venant/tests.rs::a_backwater_profile_matches_the_gradually_varied_flow_equation",
+        "crates/fdmr-math/src/saint_venant/tests.rs::a_tide_in_a_closed_channel_stands_as_linear_theory_says",
+        "crates/fdmr-math/src/saint_venant/tests.rs::each_channels_water_changes_by_its_time_weighted_end_flows",
+        "python/tests/test_dsm2_driver.py::test_drive_forcing_units_signs_weighting_and_gates",
+        "check: Delta flows and levels against USGS and CDEC stations, each cycle (check.html)",
     ),
     "dsm2-hydro": (
         "python/tests/test_dsm2.py::test_gate_states_from_tidal_flow_through_the_gate",

@@ -447,3 +447,41 @@ python -m fdmr_runner.shadow regions/sf-bay-delta RUNS_DIR PUBLISHED_DIR/latest 
 The largest is channel 185 in every column, where DWR's island water-use rule flips every 5 to 15 minutes in HYDRO itself (#120). The driver's run and the tidefile's differ there because their rule-set flows start from different inputs (above).
 
 Net flow over the week (Godin-filtered mean), m³/s: identical between the two runs to 0.1 at all ten gauged channels; against HYDRO the same as the tidefile-driven run's (Middle R −93.3 against HYDRO's −90.6, Old R at Bacon Island −129.2 against −130.5, the standing Old/Middle River split of #120; the other eight within 0.5).
+
+### The whole run, against the gauges (20261129T1825Z, 1 August to 13 December 2026)
+
+`driver_126.py --qual` on the runner: 38,592 five-minute steps from HYDRO's cold start, our solver from the tidefile and from the driver, QUAL on the driver's flows. Every table and all 243,915 virtual cross-section rows again as HYDRO's; the solver took 264 s from the driver (246 s from the tidefile).
+
+- Driver against the tidefile-driven run, 1,102 channel ends: level median 0.0 mm, largest 22 mm; flow median 0.01% of tidal spread, largest 45% (channel 185).
+- Against HYDRO, both the same: level median 0.8 mm, flow 1.7% of tidal spread.
+
+The cycle's checks, HYDRO / ours from the driver, against the gauges (flow every 15 minutes from 7 days after the start to the cycle's time; net flow as the last 14 days' daily Godin-filtered means; EC from QUAL on each one's flows). Measures from `fdmr_plugins.measures`; better or worse where the mean absolute difference moves more than 5% (the experiments' rule):
+
+| Check | Kind | Bias | MAE | KGE | Ours |
+|---|---|---|---|---|---|
+| Sacramento R at Rio Vista | flow | -93.7 / -93.5 | 472.9 / 470.3 | 0.72 / 0.72 | same |
+| San Joaquin R at Jersey Point | flow | -6.4 / -6.9 | 656.8 / 653.9 | 0.79 / 0.78 | same |
+| Sacramento R above the Delta Cross Channel | flow | 11.8 / 11.7 | 45.2 / 45.6 | 0.77 / 0.77 | same |
+| Delta Cross Channel | flow | -0.1 / -0.3 | 67.4 / 68.1 | 0.61 / 0.60 | same |
+| Georgiana Slough | flow | -8.1 / -8.1 | 15.9 / 15.7 | 0.76 / 0.76 | same |
+| Sacramento R below Georgiana Slough | flow | -1.0 / -0.9 | 45.9 / 47.5 | 0.93 / 0.93 | same |
+| Sutter Slough | flow | -6.2 / -6.0 | 19.5 / 19.6 | 0.40 / 0.40 | same |
+| Steamboat Slough | flow | -11.1 / -11.1 | 23.4 / 24.1 | 0.81 / 0.80 | same |
+| Old River at Bacon Island | net | 25.2 / 26.6 | 25.2 / 26.6 | 0.76 / 0.75 | worse |
+| Middle River at Middle River | net | 30.5 / 27.2 | 34.3 / 31.9 | 0.34 / 0.37 | better |
+| Old River near Byron | net | 11.1 / 11.1 | 11.2 / 11.2 | 0.89 / 0.89 | same |
+| Old River near the Delta-Mendota Canal | net | 3.7 / 3.7 | 3.7 / 3.7 | -5.11 / -5.14 | same |
+| Grant Line Canal near Tracy | net | -9.3 / -9.4 | 9.3 / 9.4 | 0.54 / 0.54 | same |
+| Dutch Slough below Jersey Island Road | net | -13.6 / -13.6 | 13.6 / 13.6 | -0.46 / -0.46 | same |
+| San Joaquin River at Jersey Point | net | -32.2 / -32.6 | 41.2 / 41.4 | 0.53 / 0.52 | same |
+| Threemile Slough near Rio Vista | net | -21.1 / -20.9 | 21.1 / 20.9 | 0.36 / 0.37 | same |
+| Sacramento River at Rio Vista | net | -103.3 / -103.2 | 103.3 / 103.2 | 0.57 / 0.57 | same |
+| Sacramento River below Walnut Grove Bridge | net | -12.2 / -12.2 | 14.1 / 14.0 | 0.86 / 0.86 | same |
+| Sacramento River below Georgiana Slough | net | -6.5 / -6.4 | 9.7 / 9.7 | 0.91 / 0.91 | same |
+| Sacramento R at Port Chicago | ec | -1804.0 / -1833.9 | 1984.6 / 2008.3 | 0.79 / 0.79 | same |
+| Sacramento R at Collinsville | ec | 692.1 / 684.2 | 1141.8 / 1137.4 | 0.82 / 0.82 | same |
+| Sacramento R at Emmaton | ec | 580.1 / 575.1 | 693.5 / 689.2 | 0.28 / 0.28 | same |
+| San Joaquin R at Antioch | ec | 1051.8 / 1050.8 | 1143.0 / 1141.5 | 0.58 / 0.58 | same |
+| San Joaquin R at Jersey Point | ec | 206.5 / 205.7 | 305.6 / 305.4 | 0.56 / 0.56 | same |
+
+22 of 24 the same, Middle River's net flow 7% better (its mean absolute difference 34.3 to 31.9 m³/s) and Old River at Bacon Island's 5.6% worse (25.2 to 26.6). Old and Middle River together are better (their biases summed, 53.8 m³/s against HYDRO's 55.7), but one check is past the 5% the switch allows, so the published Delta stays on HYDRO and our solver stays the shadow. It is #120's standing Old/Middle River split, our solver's, not the driver's: the driver's run and the tidefile's agree there. The switch is ready as one setting (`dsm2.toml` `flows = "ours"`, `fdmr_plugins.dsm2.ours`: HYDRO writes only the tidefile's layout QUAL and GTM read; a failure falls back to HYDRO's whole run).

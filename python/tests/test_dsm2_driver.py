@@ -298,3 +298,12 @@ def test_series_in_other_units_are_refused(study):
 
 def test_dss_times_are_pacific_standard():
     assert (T0 - PST) % 86_400 == 0  # the fixture's start is a midnight on DSS's clock
+
+
+def test_a_run_folder_says_whose_flows_it_holds(tmp_path):
+    from fdmr_plugins.dsm2 import ours
+
+    assert ours.made_by(tmp_path) == "hydro"
+    (tmp_path / ours.MARK).write_text("{}")
+    assert ours.made_by(tmp_path) == "ours"
+    assert ours._when("01AUG2026", "0000") == T0
