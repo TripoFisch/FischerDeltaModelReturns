@@ -16,7 +16,8 @@ Water taken or added on the way by anyone reacting to the change (a
 diversion, a reservoir below) is not modelled. Where the reach's last gauge
 is one of the Delta's live inputs (where the river enters the Delta), the Delta's
 run takes the same difference there (`Added`), so the change carries on
-into the Delta.
+into the Delta. Where the Delta reads a gauge higher up the reach (its
+release, for a reach with one gauge), it takes that gauge's change.
 
 **A breached levee** is DSM2 input tables added to the Delta's run
 (fdmr_plugins.dsm2.breach): the island a basin, its area against level
@@ -69,14 +70,16 @@ def released(flow: list[float | None], t0: int, step: int, changes: list[Release
 
 @dataclass
 class Added:
-    """A change in flow at a gauge, m3/s on a grid from `t0` every `step`
-    seconds: none before the grid, its last value held after it."""
+    """A change in flow at a gauge (its source, site and parameter, as the
+    store keeps its flow), m3/s on a grid from `t0` every `step` seconds:
+    none before the grid, its last value held after it."""
 
     source: str
     site: str
     t0: int
     step: int
     add: list[float]
+    parameter: str = "discharge"
 
     def at(self, t: float) -> float:
         x = (t - self.t0) / self.step
@@ -114,7 +117,7 @@ def carried(records: list, gauges: list, changes: list[Release], t0: int, step: 
         add = [model.at(d, i - shift) for i in range(len(d))]
         flow = [None if v is None else max(v + a, 0.0) for v, a in zip(r.flow, add)]
         out.append(model.GaugeRecord(r.chainage, r.shape, flow))
-        added.append(Added(g.source, g.site, t0, step, add))
+        added.append(Added(g.source, g.site, t0, step, add, g.parameter))
     return out, added
 
 
