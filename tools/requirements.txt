@@ -16,3 +16,14 @@ patsy             # statsmodels' formula interface
 gsw               # cdfw_sturgeon/build_sets.py (practical salinity)
 Pillow            # rhine_dye/digitize.py
 h5py>=3.12        # as python/pyproject.toml
+# The seabed and the charts (tools/seabed.py, tools/enc.py, tools/tiles.py, #107, #108).
+# rasterio's and pyogrio's wheels carry GDAL (pyogrio's with the S-57 driver),
+# so no GDAL install is needed. Built with rasterio 1.5, pyogrio 0.13 (GDAL 3.12).
+rasterio>=1.4
+pyogrio>=0.10
+shapely>=2.0
+contourpy
+pmtiles
+mapbox-vector-tile>=2.0
+pandas            # pyogrio's data frames (tools/enc.py)
+pyproj            # pyogrio's reprojection of boundary files
