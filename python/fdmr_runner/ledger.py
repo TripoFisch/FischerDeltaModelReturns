@@ -424,7 +424,27 @@ def forecast_days(db: sqlite3.Connection, store: Store, now: int, days: int = WI
                      int(po.size), r4(measures.rmse(po, pb)), r4(measures.skill_vs(o, m, b)),
                      int(so.size), r4(measures.bias(so, sm)), r4(measures.rmse(so, sm)), r4(measures.skill_vs(o, m, sv))])
     return {"generated": now, "window_days": days, "days": "UTC", "error": "modelled less observed",
-            "points": points, "columns": list(FORECAST_COLUMNS), "rows": rows}
+            "points": points, "columns": list(FORECAST_COLUMNS), "rows": rows,
+            "versions": versions_by_day(db, now - days * 86_400, now)}
+
+
+def versions_by_day(db: sqlite3.Connection, t_from: int, now: int) -> dict:
+    """Which model made each issue day's forecasts: per UTC day and kind of
+    cycle, each distinct `model_version` (code, region, calibration) of the
+    cycles kept that day, from their own index.json (#131)."""
+    out: dict[str, dict[str, list]] = {}
+    for cycle, kind, made in db.execute("SELECT cycle, kind, made FROM cycles WHERE cycle>=? AND cycle<=? ORDER BY cycle",
+                                        (t_from, now)):
+        try:
+            mv = json.loads(made).get("model_version") if made else None
+        except ValueError:
+            mv = None
+        if not mv:
+            continue
+        seen = out.setdefault(time.strftime("%Y-%m-%d", time.gmtime(cycle)), {}).setdefault(kind, [])
+        if mv not in seen:
+            seen.append(mv)
+    return out
 
 
 def run(region_dir: Path, cdir: Path, index: dict, store: Store, ledger_path: Path, now: int) -> dict:

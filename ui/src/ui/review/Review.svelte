@@ -1,0 +1,326 @@
+<script lang="ts">
+  // The review page (#131): how this region's model did. Each night the
+  // runner scores every day's forecast of every later day at every check
+  // point (validation/forecasts.json); this draws them as a matrix of issue
+  // day by target day, by lead day, and point by point, beside the
+  // experiments run with and without past interventions and the region's
+  // other checks. Display only: every number is the runner's.
+  import { onMount } from "svelte";
+  import { data, json, own, region, regionLink, t, type ModelVersion } from "../site";
+  import {
+    byLead, cells, colour, dayAxis, isSkill, legendStops, MEASURES, rows, span, versionsSeen,
+    type Cell, type Experiment, type Forecasts, type Measure, type Point, type RegionChecks, type Row,
+  } from "./data";
+  import Matrix from "./Matrix.svelte";
+  import LeadCurve from "./LeadCurve.svelte";
+  import Experiments from "./Experiments.svelte";
+  import Checks from "./Checks.svelte";
+
+  let forecasts = $state<Forecasts | null>(null);
+  let all = $state<Row[]>([]);
+  let index = $state<{ cycle?: string; model_version?: ModelVersion } | null>(null);
+  let experiments = $state<Experiment[]>([]);
+  let checks = $state<RegionChecks | null>(null);
+  let regions = $state<[string, string][]>([]);
+  let loaded = $state(false);
+
+  let kind = $state("live");
+  let quantity = $state<string | null>(null);
+  let measure = $state<Measure>("skill_vs_persistence");
+  let point = $state<number | null>(null);
+  let target = $state<string | null>(null);
+  let hovered = $state<Cell | null>(null);
+
+  // A turbidity gauge scored as sediment is "ssc (from turbidity_ntu)": one quantity, ssc.
+  const quantityOf = (p: Point) => p.parameter.replace(/ \(from .*\)$/, "");
+  const UNITS: Record<string, string> = { discharge: "m³/s", water_temperature: "°C", specific_conductance: "µS/cm", salinity: "psu", ssc: "mg/L" };
+  const qName = (q: string) => t(`reading_${q}`) !== `reading_${q}` ? t(`reading_${q}`) : q === "ssc" ? t("review_ssc") : q;
+
+  onMount(async () => {
+    const [f, ix, exps, val, blocks] = await Promise.all([
+      json<Forecasts>(data("validation/forecasts.json")),
+      json<{ cycle: string; model_version: ModelVersion }>(data("current/index.json")),
+      json<{ experiments: { name: string }[] }>(data("experiments/index.json")),
+      json<{ regions: Record<string, RegionChecks> }>(own("validation.json")),
+      json<{ regions: Record<string, { name: string }> }>(own("blocks.json")),
+    ]);
+    forecasts = f;
+    all = f ? rows(f) : [];
+    index = ix;
+    checks = val?.regions[region] ?? null;
+    regions = Object.entries(blocks?.regions ?? {}).map(([id, r]) => [id, r.name]);
+    // The kind of forecast with the most days scored: live once it has a window's worth, hindcasts until then.
+    const daysOf = (k: string) => new Set(all.filter((r) => r.kind === k).map((r) => r.issue_day)).size;
+    kind = [...new Set(all.map((r) => r.kind))].sort((a, b) => daysOf(b) - daysOf(a) || (a === "live" ? -1 : 1))[0] ?? "live";
+    const qs = quantities(kind);
+    quantity = qs[0]?.[0] ?? null;
+    if (exps?.experiments?.length) {
+      const got = await Promise.all(exps.experiments.map((e) => json<Experiment>(data(`experiments/${e.name}.json`))));
+      experiments = got.filter((e): e is Experiment => !!e && Array.isArray(e.stations));
+    }
+    loaded = true;
+  });
+
+  /** The quantities scored for this kind of cycle, with how many points each. */
+  function quantities(k: string): [string, number][] {
+    const n = new Map<string, Set<number>>();
+    for (const r of all) if (r.kind === k) {
+      const q = quantityOf(forecasts!.points[r.point]);
+      (n.get(q) ?? n.set(q, new Set()).get(q)!).add(r.point);
+    }
+    return [...n].map(([q, s]) => [q, s.size] as [string, number]).sort((a, b) => b[1] - a[1]);
+  }
+  const qList = $derived(forecasts ? quantities(kind) : []);
+  const kinds = $derived([...new Set(all.map((r) => r.kind))].sort().reverse());
+  const hasSource = $derived(all.some((r) => typeof r.skill_vs_source === "number"));
+  const scope = $derived(all.filter((r) => r.kind === kind && quantity !== null && quantityOf(forecasts!.points[r.point]) === quantity));
+  const pointsHere = $derived([...new Set(scope.map((r) => r.point))]);
+  const shown = $derived(point === null ? scope : scope.filter((r) => r.point === point));
+  const days = $derived(dayAxis(scope));
+  const sp = $derived(span(scope, measure));
+  const grid = $derived(cells(shown, measure));
+  const lead = $derived(byLead(shown, measure));
+  const perPoint = $derived(new Map(pointsHere.map((p) => [p, byLead(scope.filter((r) => r.point === p), measure)])));
+  const overall = $derived(new Map(pointsHere.map((p) => {
+    const ls = perPoint.get(p)!;
+    const vs = ls.map((l) => l.value).filter((v): v is number => v !== null);
+    return [p, vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null];
+  })));
+  const ranked = $derived([...pointsHere].sort((a, b) => (overall.get(b) ?? -Infinity) - (overall.get(a) ?? -Infinity)));
+  const lastTarget = $derived(days.length ? days[days.length - 1] : null);
+  const chosenTarget = $derived(target && days.includes(target) ? target : lastTarget);
+  const column = $derived(
+    [...grid.values()].filter((c) => c.target === chosenTarget).sort((a, b) => a.lead - b.lead),
+  );
+  const versions = $derived(forecasts ? versionsSeen(forecasts, kind) : []);
+  const unit = $derived(quantity ? UNITS[quantity] ?? "" : "");
+  const leadDomain = $derived<[number, number]>(isSkill(measure) ? [-1, 1] : sp);
+  // A true minus sign: it reads as one at small sizes, where a hyphen does not.
+  const fmt = (v: number | null, d = 2) => (v === null ? "–" : (Math.abs(v) >= 100 ? Math.round(v).toLocaleString("en-US") : v.toFixed(d)).replace(/^-/, "−"));
+  const short = (v: ModelVersion | undefined) => (v ? `${v.code.slice(0, 7)} / ${v.region.slice(0, 7)} / ${v.calibration.slice(0, 7)}` : "?");
+  const measureText = (m: Measure) => t(`review_measure_${m}`);
+  const valueText = (v: number | null) => (v === null ? "–" : isSkill(measure) ? fmt(v) : `${fmt(v)} ${unit}`);
+
+  function pick(p: number | null) {
+    point = point === p ? null : p;
+    hovered = null;
+  }
+  function spark(p: number): string {
+    const ls = perPoint.get(p) ?? [];
+    const max = Math.max(1, ...ls.map((l) => l.lead));
+    let d = "", pen = false;
+    for (const l of ls) {
+      if (l.value === null) { pen = false; continue; }
+      const [lo, hi] = leadDomain;
+      const y = 2 + (1 - (Math.max(lo, Math.min(hi, l.value)) - lo) / (hi - lo || 1)) * 18;
+      d += `${pen ? "L" : "M"}${(2 + (l.lead / max) * 76).toFixed(1)},${y.toFixed(1)}`;
+      pen = true;
+    }
+    return d;
+  }
+  const zeroY = $derived(2 + (1 - (0 - leadDomain[0]) / (leadDomain[1] - leadDomain[0] || 1)) * 18);
+</script>
+
+<div class="shell">
+  <nav class="top">
+    <a class="home" href={`./?region=${region}`}>{t("title")}</a>
+    <span class="here">{t("review_nav")}</span>
+    <a href={`editor.html?region=${region}`}>{t("editor_nav")}</a>
+    <span class="regions">
+      {#each regions as [id, name]}
+        <a href={regionLink(id)} class:on={id === region} title={name}>{name.split(",")[0]}</a>
+      {/each}
+    </span>
+  </nav>
+
+  <header class="lede">
+    <h1>{t("review_title")}</h1>
+    <p>{t("review_intro")}</p>
+    {#if index?.model_version}
+      <p class="version">
+        {t("review_version_now", { cycle: index.cycle ?? "", v: short(index.model_version) })}
+        {#if versions.length > 1}
+          {t("review_versions_window", { n: versions.length })}
+          {#each versions as v}<span class="ver">{short(v.v)}: {v.from} to {v.to}</span>{/each}
+        {/if}
+      </p>
+    {/if}
+  </header>
+
+  {#if !loaded}
+    <p class="note">{t("review_loading")}</p>
+  {:else if !forecasts}
+    <p class="note">{t("review_no_forecasts")}</p>
+  {:else}
+    <section class="controls" aria-label={t("review_controls")}>
+      <div class="seg" role="radiogroup" aria-label={t("review_kind")}>
+        <span>{t("review_kind")}</span>
+        {#each kinds as k}<button class:on={kind === k} role="radio" aria-checked={kind === k} onclick={() => { kind = k; point = null; }}>{t(`review_kind_${k}`)}</button>{/each}
+      </div>
+      <div class="seg" role="radiogroup" aria-label={t("review_quantity")}>
+        <span>{t("review_quantity")}</span>
+        {#each qList as [q, n]}<button class:on={quantity === q} role="radio" aria-checked={quantity === q} onclick={() => { quantity = q; point = null; }}>{qName(q)} <small>{n}</small></button>{/each}
+      </div>
+      <div class="seg" role="radiogroup" aria-label={t("review_measure")}>
+        <span>{t("review_measure")}</span>
+        {#each MEASURES.filter((m) => m !== "skill_vs_source" || hasSource) as m}<button class:on={measure === m} role="radio" aria-checked={measure === m} onclick={() => (measure = m)}>{measureText(m)}</button>{/each}
+      </div>
+    </section>
+
+    <section class="main">
+      <div class="matrixcol">
+        <h2>{point === null ? t("review_all_points", { n: pointsHere.length, q: qName(quantity ?? "") }) : forecasts.points[point].name}</h2>
+        <p class="sub">{point === null ? t("review_all_points_sub") : t("review_point_sub", { reach: forecasts.points[point].reach, site: forecasts.points[point].site, source: forecasts.points[point].source })}
+          {#if point !== null}<button class="link" onclick={() => pick(null)}>{t("review_back_all")}</button>{/if}</p>
+        <Matrix {days} size={Math.max(14, Math.min(46, Math.floor(560 / Math.max(1, days.length))))} cells={grid} {measure} span={sp} target={chosenTarget} {hovered} label={t("review_matrix_label")}
+          onpick={(d) => (target = d)} onhover={(c) => (hovered = c)} />
+        <div class="legend">
+          {#each legendStops(measure, sp) as [v, c]}<span><i style:background={c}></i>{isSkill(measure) ? fmt(v, 1) : fmt(v)}</span>{/each}
+          <em>{t(`review_legend_${measure}`, { unit })}</em>
+        </div>
+        <p class="readout" aria-live="polite">
+          {#if hovered}
+            {t("review_cell", { issue: hovered.issue, target: hovered.target, lead: hovered.lead })}:
+            <b>{measureText(measure)} {valueText(hovered.value)}</b>;
+            {t("review_cell_rmse", { model: fmt(hovered.model_rmse), base: fmt(hovered.persistence_rmse), unit })}
+            {#if hovered.points > 1}{t("review_cell_median", { n: hovered.points })}{/if}
+          {:else}
+            {t("review_hover")}
+          {/if}
+        </p>
+      </div>
+
+      <div class="side">
+        <h2>{t("review_column", { day: chosenTarget ?? "" })}</h2>
+        <p class="sub">{t("review_column_sub")}</p>
+        <ol class="column">
+          {#each column as c (c.issue)}
+            <li>
+              <span class="lead">{c.lead === 0 ? t("review_same_day") : c.lead === 1 ? t("review_day_ahead") : t("review_days_ahead", { n: c.lead })}</span>
+              <i style:background={colour(c.value, measure, sp)}></i>
+              <span class="v">{valueText(c.value)}</span>
+              <span class="bars" title={t("review_cell_rmse", { model: fmt(c.model_rmse), base: fmt(c.persistence_rmse), unit })}>
+                <b style:width={`${Math.min(100, ((c.model_rmse ?? 0) / Math.max(c.model_rmse ?? 0, c.persistence_rmse ?? 0, 1e-9)) * 100)}%`}></b>
+                <s style:width={`${Math.min(100, ((c.persistence_rmse ?? 0) / Math.max(c.model_rmse ?? 0, c.persistence_rmse ?? 0, 1e-9)) * 100)}%`}></s>
+              </span>
+            </li>
+          {:else}
+            <li class="note">{t("review_column_none")}</li>
+          {/each}
+        </ol>
+        <p class="sub barkey"><b></b> {t("review_bar_model")} <s></s> {t(measure === "skill_vs_source" ? "review_bar_source" : "review_bar_persistence")}</p>
+
+        <h2>{t("review_by_lead")}</h2>
+        <LeadCurve
+          yLabel={measureText(measure) + (isSkill(measure) ? "" : ` (${unit})`)}
+          domain={leadDomain}
+          zero={measure === "rmse" ? null : 0}
+          series={[
+            ...pointsHere.filter((p) => p !== point).map((p) => ({ id: String(p), values: (perPoint.get(p) ?? []).map((l) => [l.lead, l.value] as [number, number | null]) })),
+            { id: "this", strong: true, values: lead.map((l) => [l.lead, l.value] as [number, number | null]) },
+          ]}
+        />
+        <p class="sub">{point === null ? t("review_lead_sub_all") : t("review_lead_sub_point")}</p>
+      </div>
+    </section>
+
+    <section class="points">
+      <h2>{t("review_points", { q: qName(quantity ?? "") })}</h2>
+      <p class="sub">{t("review_points_sub")}</p>
+      <ul>
+        {#each ranked as p (p)}
+          {@const pt = forecasts.points[p]}
+          <li>
+            <button class:on={point === p} onclick={() => pick(p)} aria-pressed={point === p}>
+              <svg viewBox="0 0 80 22" width="80" height="22" aria-hidden="true">
+                <line x1="2" x2="78" y1={zeroY} y2={zeroY} class="z" />
+                <path d={spark(p)} />
+              </svg>
+              <i style:background={colour(overall.get(p) ?? null, measure, sp)}></i>
+              <span class="name">{pt.name}</span>
+              <span class="where">{pt.reach}, {pt.site}</span>
+              <span class="v">{valueText(overall.get(p) ?? null)}</span>
+            </button>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
+
+  {#if experiments.length}
+    <section class="exps">
+      <h2 class="big">{t("review_experiments")}</h2>
+      <p class="sub wide">{t("review_experiments_sub")}</p>
+      <Experiments {experiments} />
+    </section>
+  {/if}
+
+  {#if checks}
+    <section class="checks">
+      <h2 class="big">{t("review_checks")}</h2>
+      <p class="sub wide">{t("review_checks_sub")}</p>
+      <Checks {checks} />
+    </section>
+  {/if}
+</div>
+
+<style>
+  :global(body) { margin: 0; font-family: system-ui, sans-serif; color: var(--page-ink); background: var(--page-ground); }
+  .shell { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  .top { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid var(--page-line); font-size: 0.9rem; }
+  .top a { color: var(--page-link); text-decoration: none; }
+  .top a:hover { text-decoration: underline; }
+  .home { font-weight: 700; }
+  .here { font-weight: 600; }
+  .regions { margin-left: auto; display: flex; gap: 0.8rem; }
+  .regions a.on { color: var(--page-ink); font-weight: 600; border-bottom: 2px solid var(--phosphor-gridline); }
+  .lede { padding: 2.2rem 0 1.2rem; }
+  .lede p { max-width: 72ch; }
+  h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; margin: 0 0 0.8rem; font-weight: 700; letter-spacing: -0.01em; }
+  .lede p { margin: 0 0 0.6rem; line-height: 1.5; }
+  .version { font-size: 0.85rem; color: var(--page-ink-muted); }
+  .ver { display: inline-block; margin-right: 0.8rem; font-variant-numeric: tabular-nums; }
+  h2 { font-size: 1rem; margin: 0 0 0.2rem; font-weight: 650; }
+  h2.big { font-size: 1.45rem; margin-top: 3rem; }
+  .sub { margin: 0 0 0.8rem; font-size: 0.84rem; color: var(--page-ink-muted); max-width: 62ch; line-height: 1.45; }
+  .sub.wide { max-width: 72ch; }
+  .note { color: var(--page-ink-muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; padding: 0.8rem 0 1.4rem; }
+  .seg { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; font-size: 0.85rem; }
+  .seg > span { color: var(--page-ink-muted); margin-right: 0.3rem; }
+  .seg button { font: inherit; border: 1px solid var(--page-line); background: transparent; color: var(--page-ink); padding: 0.28rem 0.7rem; border-radius: 999px; cursor: pointer; }
+  .seg button.on { background: var(--page-ink); color: var(--page-ground); border-color: var(--page-ink); }
+  .seg button small { opacity: 0.65; margin-left: 0.15rem; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--oscilloscope-deep); outline-offset: 2px; }
+  .main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.4rem; align-items: start; }
+  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.7rem; font-size: 0.78rem; margin: 0.5rem 0 0.3rem; font-variant-numeric: tabular-nums; }
+  .legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .legend em { font-style: normal; color: var(--page-ink-muted); }
+  .readout { min-height: 2.8em; font-size: 0.85rem; line-height: 1.4; margin: 0.3rem 0 0; }
+  .link { font: inherit; background: none; border: 0; color: var(--page-link); cursor: pointer; padding: 0 0 0 0.4rem; text-decoration: underline; }
+  ol.column { list-style: none; padding: 0; margin: 0 0 0.5rem; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+  ol.column li { display: grid; grid-template-columns: 7.5em 14px 6.5em 1fr; gap: 0.5rem; align-items: center; padding: 0.18rem 0; border-bottom: 1px solid var(--dolphin-100); }
+  ol.column i { width: 14px; height: 14px; border-radius: 2px; }
+  .bars { display: grid; gap: 2px; }
+  .bars b, .barkey b { display: block; height: 4px; background: var(--page-ink); border-radius: 2px; }
+  .bars s, .barkey s { display: block; height: 4px; background: var(--dolphin-300); border-radius: 2px; text-decoration: none; }
+  .barkey b, .barkey s { display: inline-block; width: 18px; vertical-align: middle; margin: 0 0.2rem 0 0.6rem; }
+  .barkey b { margin-left: 0; }
+  .side h2:not(:first-child) { margin-top: 1.6rem; }
+  .points { margin-top: 2.4rem; }
+  .points ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 1.6rem; }
+  .points button { width: 100%; display: grid; grid-template-columns: 80px 12px 1fr auto; grid-template-rows: auto auto; column-gap: 0.6rem; align-items: center; text-align: left; font: inherit; font-size: 0.84rem; background: transparent; border: 0; border-bottom: 1px solid var(--dolphin-100); padding: 0.35rem 0.2rem; cursor: pointer; color: var(--page-ink); }
+  .points button:hover { background: var(--dolphin-100); }
+  .points button.on { background: var(--page-mark); }
+  .points svg { grid-row: span 2; }
+  .points svg path { fill: none; stroke: var(--page-ink); stroke-width: 1.4; }
+  .points svg .z { stroke: var(--dolphin-300); stroke-dasharray: 2 2; }
+  .points i { grid-row: span 2; width: 12px; height: 12px; border-radius: 2px; }
+  .points .name { font-weight: 550; }
+  .points .where { grid-column: 3; color: var(--page-ink-muted); font-size: 0.76rem; }
+  .points .v { grid-row: span 2; grid-column: 4; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) {
+    .main { grid-template-columns: 1fr; }
+    .regions { margin-left: 0; }
+  }
+</style>

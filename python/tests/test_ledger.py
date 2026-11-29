@@ -58,6 +58,24 @@ def test_scores_measured_less_predicted_by_lead_time():
     assert [(r["issue_day"], r["target_day"], r["lead_days"], r["bias"]) for r in rows] == [
         ("1970-02-11", "1970-02-11", 0, -4.0), ("1970-02-11", "1970-02-12", 1, 5.0)]
     assert rows[0]["persistence_rmse"] == 4.0 and rows[0]["skill_vs_persistence"] == 0.0
+    assert f["versions"] == {}  # this cycle's record names no model version
+
+
+def test_each_issue_day_names_the_model_versions_that_ran_it():
+    import json
+
+    db = sqlite3.connect(":memory:")
+    db.executescript(ledger.SCHEMA)
+    c0 = 1000 * HOUR  # 1970-02-11 16:00 UTC
+    v1 = {"code": "aaa", "region": "r1", "calibration": "c1"}
+    v2 = {"code": "bbb", "region": "r1", "calibration": "c1"}
+    db.executemany("INSERT INTO cycles (cycle, kind, recorded, made) VALUES (?,?,?,?)", [
+        (c0, "live", 0, json.dumps({"model_version": v1})),
+        (c0 + 6 * HOUR, "live", 0, json.dumps({"model_version": v2})),
+        (c0 + 7 * HOUR, "live", 0, json.dumps({"model_version": v2})),
+        (c0 + 6 * HOUR, "hindcast", 0, json.dumps({"model_version": v1}))])
+    got = ledger.versions_by_day(db, c0 - HOUR, c0 + 10 * HOUR)
+    assert got == {"1970-02-11": {"live": [v1, v2], "hindcast": [v1]}}
 
 
 def test_lead_bands_cover_every_kept_lead():
