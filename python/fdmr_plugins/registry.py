@@ -195,9 +195,10 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                               "Values moved from one layer scheme to another (a model's own layers to the published ones, or the "
                               "two sides of a port) by how much each source layer overlaps each destination layer: a state takes the "
                               "overlap-weighted mean, a per-layer flux is split by thickness, so the depth integral is kept exactly; "
-                              "one layer spreads evenly (well mixed)",
+                              "one layer spreads evenly (well mixed). A correction that would take a layer below zero salinity "
+                              "scales the layers' departures from their depth mean just enough, keeping the mean",
                               "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), "
-                              "over depth instead of area",
+                              "over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)",
                               "fdmr_plugins.layers")],
     },
 }
@@ -339,6 +340,7 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_layers.py::test_remapping_keeps_the_depth_integral_between_any_two_schemes",
         "python/tests/test_layers.py::test_one_layer_spreads_evenly_and_many_average_to_one",
         "python/tests/test_layers.py::test_amounts_split_by_thickness_keep_their_total",
+        "python/tests/test_layers.py::test_a_correction_below_zero_reduces_the_stratification_and_keeps_the_mean",
         "python/tests/test_fvcom.py::test_published_layers_average_to_the_depth_mean_exactly",
         "check: the Bay's layers against USGS's cruise profiles (tools/validation/bay_layers)",
     ),

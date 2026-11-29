@@ -304,6 +304,12 @@ def test_the_corrections_move_every_layer_and_keep_the_depth_mean():
     for h in out.values():
         assert np.allclose(h["salinity"], 16.0, atol=1e-4)
         assert np.allclose(h["salinity_layers"], layered + 2.0, atol=1e-4)
+    # A station saying the water is fresh (0.5 psu): the mean goes there, and no layer below zero.
+    fresh, _ = correct.station_correction(dict(hours), sorted(hours), [DAY], "salinity", [0], dist, [{"site": "s", "name": "s"}],
+                                          np.array([[0.5]]))
+    for h in fresh.values():
+        assert h["salinity_layers"].min() >= 0.0
+        assert np.allclose(h["salinity_layers"].mean(axis=0), h["salinity"], atol=1e-4)
     # The network (one layer) meets the layers at the join: at the crossing's node every layer
     # takes the network's value (the well-mixed profile); further off, NOAA's stratification stays.
     series = {"salinity": (np.array([DAY, DAY + 86_400.0]), np.array([[5.0], [5.0]]))}

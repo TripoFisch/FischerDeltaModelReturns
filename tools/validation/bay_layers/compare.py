@@ -16,7 +16,8 @@ of the part of it the cast covers.
 This is NOAA's salinity before the Bay step's station correction: that adds
 the same amount to every layer (fdmr_plugins.fvcom.correct), so it moves the
 surface and the bed together and leaves the stratification (surface less
-bed) as compared here. The same layers at NOAA's fine node nearest each
+bed) as compared here, but for weakening it where a layer would otherwise go
+below zero salinity. The same layers at NOAA's fine node nearest each
 station (`fine` in the output) show what the coarse mesh's averaging over
 each node's patch changes.
 

@@ -222,6 +222,8 @@ def station_correction(data: dict, have: list, days: list[int], field: str, node
     station itself is left out."""
     from datetime import datetime, timezone
 
+    from ..layers import keep_above
+
     DAY = 86_400
     summary: dict = {}
     model = np.full(meas.shape, np.nan)
@@ -257,11 +259,15 @@ def station_correction(data: dict, have: list, days: list[int], field: str, node
         # The same correction in every layer (issue #122): the stations
         # correct how salty or warm the water is, not its stratification, so
         # the layers keep NOAA's differences between them and their depth
-        # mean stays the corrected field.
+        # mean stays the corrected field. Where the shift would take a layer's
+        # salinity below zero, the stratification is reduced just enough
+        # (fdmr_plugins.layers.keep_above).
         lk = f"{field}_layers"
-        if lk in data[tt]:
+        if lk in data[tt] and "layer_bounds" in data[tt]:
             vl = data[tt][lk] + c[None, :]
-            data[tt] = {**data[tt], lk: (np.maximum(vl, 0.0) if field == "salinity" else vl).astype(np.float32)}
+            if field == "salinity":
+                vl = keep_above(vl, data[tt]["layer_bounds"], data[tt][field])
+            data[tt] = {**data[tt], lk: vl.astype(np.float32)}
     summary[field] = {"stations": loo, "measured_to": (datetime.fromtimestamp(days[measured_to], timezone.utc).strftime("%Y-%m-%d") if measured_to >= 0 else None)}
     return data, summary[field]
 
@@ -281,7 +287,7 @@ def seam(data: dict, coarse, nodes: list[int], series: dict, seam_m: float) -> d
     the mesh's layers (fdmr_plugins.layers: the well-mixed profile, the same
     value in each); the layers' depth mean then stays the depth-averaged
     field's."""
-    from ..layers import SINGLE, remap
+    from ..layers import SINGLE, keep_above, remap
 
     w = np.clip(1.0 - water_distances(coarse, nodes) / seam_m, 0.0, 1.0) ** 2  # (crossings, nodes)
     scale = np.maximum(w.sum(axis=0), 1.0)
@@ -309,7 +315,7 @@ def seam(data: dict, coarse, nodes: list[int], series: dict, seam_m: float) -> d
                 step_l = net_l - ml[:, np.asarray(nodes)[ok]]
                 ml = ml + (step_l @ w[ok]) / scale[None, :]
                 if field == "salinity":
-                    ml = np.maximum(ml, 0.0)
+                    ml = keep_above(ml, data[tt]["layer_bounds"], m)
                 data[tt] = {**data[tt], lk: ml.astype(np.float32)}
         b, a = np.nanmean(before, axis=0), np.nanmean(after, axis=0)
         out[field] = {"step_before": [None if not np.isfinite(x) else round(float(x), 2) for x in b],

@@ -1244,3 +1244,14 @@ kind = "web"
 url = "http://web.archive.org/web/20220626082059/https://www.usgs.gov/mission-areas/water-resources/science/sampling-locations-water-quality-san-francisco-bay-project"
 note = "The cruise stations' latitude and longitude. The live page (usgs.gov) timed out on 28 Nov 2026; this is the Internet Archive's copy of 26 Jun 2022."
 checked = "The archived page's table read, 28 Nov 2026"
+
+[zhangshu2010]
+authors = "Zhang, X., and Shu, C.-W."
+year = 2010
+title = "On maximum-principle-satisfying high order schemes for scalar conservation laws"
+kind = "paper"
+in = "Journal of Computational Physics 229(9), 3091-3120"
+doi = "10.1016/j.jcp.2009.12.030"
+url = "https://www.math.purdue.edu/~zhan1966/research/paper/maximum_principle.pdf"
+note = "The limiter of eq. 1.4 (and 2.8): a cell's values scaled about the cell average, by the largest factor up to 1 that keeps them within the bounds, so the average is kept. Used for the Bay's layers with zero salinity as the only bound."
+checked = "Crossref record of the DOI; the authors' PDF read, eq. 1.4 and 2.8, 29 Nov 2026"

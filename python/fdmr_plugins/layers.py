@@ -97,6 +97,28 @@ def remap(values: np.ndarray, src: Sequence[float], dst: Sequence[float], kind: 
     return np.tensordot(w / h[:, None], v, axes=(1, 0))
 
 
+def keep_above(values: np.ndarray, bounds: Sequence[float], mean: np.ndarray, floor: float = 0.0) -> np.ndarray:
+    """Layers given the depth mean `mean` (at least `floor`), with no layer
+    below `floor`: their departures from their own depth mean are kept, and
+    scaled down about the mean only where one would fall below the floor
+    (the linear scaling about the cell average of Zhang and Shu 2010,
+    ref:zhangshu2010, eq. 1.4, here over depth with only a lower bound).
+
+    For a correction that moves the layers of a column together (a station's
+    misfit, the seam at a join) and would take the surface below zero
+    salinity: the depth mean stays the corrected one, and the stratification
+    is reduced, never reversed, just enough to keep every layer at or above
+    zero."""
+    b = check_bounds(bounds)
+    v = np.asarray(values, dtype=float)
+    m = np.asarray(mean, dtype=float)
+    dev = v - depth_mean(v, b)
+    low = dev.min(axis=0)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        theta = np.where(low < 0, np.clip((m - floor) / np.where(low < 0, -low, 1.0), 0.0, 1.0), 1.0)
+    return m + theta * dev
+
+
 def depth_mean(values: np.ndarray, bounds: Sequence[float]) -> np.ndarray:
     """The thickness-weighted mean over the layers: remapping to one layer."""
     b = check_bounds(bounds)

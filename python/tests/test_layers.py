@@ -74,6 +74,20 @@ def test_a_profile_short_of_the_bed_gives_the_mean_of_what_it_covers():
     assert np.isnan(L.remap(v2, bins, dst, covered_only=True)[2, 0])
 
 
+def test_a_correction_below_zero_reduces_the_stratification_and_keeps_the_mean():
+    # A column fresher on top, shifted 6 psu down: its top layer would be -4.
+    shifted = np.array([[2.0, 10.0], [6.0, 14.0], [10.0, 18.0]]) - 6.0
+    mean = np.maximum(L.depth_mean(shifted, THIRDS), 0.0)  # the corrected depth mean, 0 and 8
+    out = L.keep_above(shifted, THIRDS, mean)
+    assert np.allclose(L.depth_mean(out, THIRDS), mean)
+    assert out.min() >= -1e-12
+    assert np.allclose(out[:, 0], 0.0)  # a mean of zero leaves no room for any stratification
+    assert np.allclose(out[:, 1], shifted[:, 1])  # a column that stays above zero is left as it is
+    # Partly: mean 1, the surface 3 below it, so the departures are scaled by a third.
+    col = np.array([[-2.0], [1.0], [4.0]])
+    assert np.allclose(L.keep_above(col, THIRDS, np.array([1.0]))[:, 0], [0.0, 1.0, 2.0])
+
+
 def test_bad_schemes_are_refused():
     with pytest.raises(ValueError):
         L.check_bounds([0.0, 0.5, 0.5, 1.0])

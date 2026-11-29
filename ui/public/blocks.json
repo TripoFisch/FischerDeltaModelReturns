@@ -4128,11 +4128,12 @@
   },
   "conservative-overlap": {
    "kind": "all",
-   "what": "Values moved from one layer scheme to another (a model's own layers to the published ones, or the two sides of a port) by how much each source layer overlaps each destination layer: a state takes the overlap-weighted mean, a per-layer flux is split by thickness, so the depth integral is kept exactly; one layer spreads evenly (well mixed)",
-   "source": "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), over depth instead of area",
+   "what": "Values moved from one layer scheme to another (a model's own layers to the published ones, or the two sides of a port) by how much each source layer overlaps each destination layer: a state takes the overlap-weighted mean, a per-layer flux is split by thickness, so the depth integral is kept exactly; one layer spreads evenly (well mixed). A correction that would take a layer below zero salinity scales the layers' departures from their depth mean just enough, keeping the mean",
+   "source": "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)",
    "refs": [
     "jones1999",
-    "scrip_guide"
+    "scrip_guide",
+    "zhangshu2010"
    ]
   },
   "cross-channel-shear": {
