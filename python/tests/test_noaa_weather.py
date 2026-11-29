@@ -44,6 +44,7 @@ def test_gridded_forecast_spreads_each_value_over_its_hours():
         "dewpoint": {"values": []},
         "windSpeed": {"uom": "wmoUnit:km_h-1", "values": [{"validTime": "2026-11-25T17:00:00+00:00/P1DT1H", "value": 36.0}]},
         "skyCover": {"values": [{"validTime": "2026-11-25T17:00:00+00:00/PT1H", "value": 40}]},
+        "windDirection": {"uom": "wmoUnit:degree_(angle)", "values": [{"validTime": "2026-11-25T17:00:00+00:00/PT3H", "value": 290}]},
     }
     issue, d = nw.parse_nws_forecast(props)
     t = timegm((2026, 11, 25, 17, 0, 0))
@@ -51,6 +52,7 @@ def test_gridded_forecast_spreads_each_value_over_its_hours():
     assert d["air_temperature"] == {t: 12.0, t + 3600: 12.0}
     assert len(d["wind_speed"]) == 25 and d["wind_speed"][t] == pytest.approx(10.0)
     assert d["cloud_cover"] == {t: 0.4}
+    assert d["wind_direction"] == {t: 290.0, t + 3600: 290.0, t + 7200: 290.0}
 
 
 def test_archive_fetches_a_file_per_year():

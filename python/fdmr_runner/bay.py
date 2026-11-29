@@ -258,18 +258,78 @@ def on_hours(days: list[tuple[int, float]], t: np.ndarray) -> np.ndarray:
     return q[np.clip(np.searchsorted(starts, t, side="right") - 1, 0, len(q) - 1)]
 
 
-def flow_stack(files: list[Path]) -> dict[str, np.ndarray]:
-    """u, v and level from hour files, stacked (hours x nodes), each file read and closed."""
+def flow_stack(files: list, wind_node: int | None = None) -> tuple[dict[str, np.ndarray], np.ndarray | None]:
+    """u, v and level from hour files (or hours held as dicts), stacked (hours
+    x nodes), each file read and closed; with `wind_node`, NOAA's wind there
+    too (hours x 2, m/s; None unless every hour holds it)."""
     out: dict[str, list] = {"u": [], "v": [], "level": []}
+    wind: list | None = [] if wind_node is not None else None
     for f in files:
-        with np.load(f) as d:
+        d = f if isinstance(f, dict) else np.load(f)
+        try:
+            keys = d.keys() if isinstance(d, dict) else d.files
             for k in out:
                 out[k].append(d[k])
-    return {k: np.stack(v) for k, v in out.items()}
+            if wind is not None:
+                if "wind_u" in keys:
+                    wind.append((float(d["wind_u"][wind_node]), float(d["wind_v"][wind_node])))
+                else:
+                    wind = None
+        finally:
+            if not isinstance(d, dict):
+                d.close()
+    return {k: np.stack(v) for k, v in out.items()}, (np.array(wind) if wind else None)
 
 
-def refit(cfg: dict, work: Path, store_path: str, now: int) -> extend.Fit | None:
-    """The extension's fit, made again when a day old: the archive against the outflow."""
+def wind_node(cfg: dict, coarse: mesh.Coarse) -> int | None:
+    """The node nearest the place whose wind drives the extension's wind term (bay.toml [extension.wind])."""
+    w = cfg.get("extension", {}).get("wind")
+    if not w:
+        return None
+    return int(np.argmin(np.hypot((coarse.lon - w["lon"]) * np.cos(np.radians(w["lat"])), coarse.lat - w["lat"])))
+
+
+def forecast_wind(store_path: str, w: dict, t: np.ndarray) -> np.ndarray:
+    """The Weather Service's forecast wind at the region's place (bay.toml
+    [extension.wind] forecast, its grid cell), eastward and northward (m/s),
+    at times t; NaN where it has none."""
+    from fdmr_adapters.noaa_weather import NWS_FORECAST
+    from fdmr_store import Store
+
+    fc = w["forecast"]
+    site = f"{fc['office']}/{fc['x']},{fc['y']}"
+    s = Store(store_path)
+    sp = {v.t: v.value for v in s.values(NWS_FORECAST, site, "wind_speed", int(t[0]), int(t[-1]) + 1, present=True)}
+    dr = {v.t: v.value for v in s.values(NWS_FORECAST, site, "wind_direction", int(t[0]), int(t[-1]) + 1, present=True)}
+    s.close()
+    out = np.full((len(t), 2), np.nan)
+    for i, tt in enumerate(np.asarray(t).tolist()):
+        if tt in sp and tt in dr:
+            a = np.radians(dr[tt])  # the direction it blows from
+            out[i] = (-sp[tt] * np.sin(a), -sp[tt] * np.cos(a))
+    return out
+
+
+def wind_series(fit: extend.Fit, held: np.ndarray | None, ahead: np.ndarray, t_held: np.ndarray, t_ahead: np.ndarray) -> np.ndarray:
+    """The extension's wind regressor (extend.remembered) at t_held then t_ahead:
+    NOAA's own wind over the hours held, then the forecast wind ahead (NaN where
+    none), and past the forecast's last value the record's mean pseudo-stress,
+    approached with the fit's memory."""
+    raw = np.concatenate([held if held is not None else np.full((len(t_held), 2), np.nan), ahead])
+    known = np.isfinite(raw).all(axis=1)
+    stress = extend.pseudo_stress(raw[:, 0], raw[:, 1])
+    if known.any():
+        stress[np.arange(len(raw)) > np.flatnonzero(known).max()] = fit.wind_mean
+    else:
+        stress[:] = fit.wind_mean
+    return extend.remembered(np.concatenate([t_held, t_ahead]), stress, fit.memory_h)
+
+
+def refit(cfg: dict, work: Path, store_path: str, now: int, coarse: mesh.Coarse | None = None) -> extend.Fit | None:
+    """The extension's fit, made again when a day old: the archive against the
+    outflow, and the wind (bay.toml [extension.wind]) where the archive holds
+    it. Each refit with the wind also scores the wind term on the last weeks,
+    held out (extend.held_out), kept beside the fit as extension_check.json."""
     path = work / "extension_fit.npz"
     if path.exists() and path.stat().st_mtime > now - 20 * HOUR:
         return extend.Fit.load(path)
@@ -280,10 +340,20 @@ def refit(cfg: dict, work: Path, store_path: str, now: int) -> extend.Fit | None
     ts = np.array([int(datetime.strptime(f.stem, "%Y%m%dT%H%MZ").replace(tzinfo=timezone.utc).timestamp()) for f in files])
     days, _ = daily_outflow(store_path, cfg["extension"]["outflow"], int(ts.min()), int(ts.max()))
     t0 = time.time()
-    f = extend.fit(ts, on_hours(days, ts), flow_stack(files))
+    w = cfg["extension"].get("wind")
+    stack, wind = flow_stack(files, wind_node(cfg, coarse) if coarse is not None else None)
+    q = on_hours(days, ts)
+    stress = extend.pseudo_stress(wind[:, 0], wind[:, 1]) if wind is not None else None
+    f = extend.fit(ts, q, stack, wind=stress, memory_h=w["memory_h"] if w and stress is not None else None)
     f.save(path)
-    print(f"extension: fitted {len(ts)} archived hours in {time.time() - t0:.0f} s; median share of variance explained: "
-          + ", ".join(f"{k} {np.median(v):.3f}" for k, v in f.skill.items()), flush=True)
+    print(f"extension: fitted {len(ts)} archived hours in {time.time() - t0:.0f} s{' with the wind' if f.has_wind else ''}; "
+          "median share of variance explained: " + ", ".join(f"{k} {np.median(v):.3f}" for k, v in f.skill.items()), flush=True)
+    if f.has_wind:
+        days_out = w.get("test_days", 28)
+        check = {"memory_h": w["memory_h"], "test_days": days_out, "scores": extend.held_out(ts, q, stack, stress, w["memory_h"], days_out),
+                 "other_memories": {str(m): extend.held_out(ts, q, stack, stress, m, days_out) for m in w.get("try_memory_h", [])}}
+        (work / "extension_check.json").write_text(json.dumps(check), encoding="utf-8")
+        print(f"extension: the wind term on the last {days_out} days, held out: {check['scores']}", flush=True)
     return f
 
 
@@ -691,13 +761,23 @@ def extension_hours(cfg: dict, fit: extend.Fit, hours: dict[int, Path], latest: 
             q = q_week + (np.interp(t, dt_, dq) - float(dq[in_week].mean()))
             how = (f"the last week's measured mean {q_week:.0f} m3/s, moved with DSM2's forecast "
                    f"({q.min():.0f} to {q.max():.0f})")
-    pred = fit.predict(np.concatenate([[last], t]), np.concatenate([[q[0]], q]))
+    # The wind term's regressor (extend): NOAA's own wind over the hours held,
+    # then the Weather Service's forecast at the same place, then the record's mean.
+    wind_at: dict[int, np.ndarray] = {}
+    if fit.has_wind:
+        held_t = np.array(sorted(hours))
+        _, nw = flow_stack([hours[tt] for tt in held_t], wind_node(cfg, coarse))
+        rem = wind_series(fit, nw, forecast_wind(store_path, cfg["extension"]["wind"], t), held_t, t)
+        wind_at = {int(tt): rem[i] for i, tt in enumerate(np.concatenate([held_t, t]))}
+    wl = (lambda ts: np.array([wind_at[int(x)] for x in ts])) if wind_at else (lambda ts: None)  # noqa: E731
+    t_all = np.concatenate([[last], t])
+    pred = fit.predict(t_all, np.concatenate([[q[0]], q]), wl(t_all))
     # The slow, non-tidal offset of the last 3 days, carried on (extend.anomaly).
     recent = [tt for tt in sorted(hours) if tt > last - ANOMALY_H * HOUR]
-    rec = flow_stack([hours[tt] for tt in recent])
+    rec, _ = flow_stack([hours[tt] for tt in recent])
     tr = np.array(recent)
     days_q = on_hours(days, tr)
-    off = extend.anomaly(fit, tr, days_q, rec)
+    off = extend.anomaly(fit, tr, days_q, rec, wl(tr))
     pred = {k: v + off[k][None, :] for k, v in pred.items()}
     base = dict(np.load(hours[last]))
     joined = extend.join(base, {k: v[0] for k, v in pred.items()}, {k: v[1:] for k, v in pred.items()}, (t - last) / HOUR)
@@ -804,7 +884,9 @@ def main(argv: list[str] | None = None) -> int:
                 problems.append({"step": "outflow checks", "error": str(e)[:300]})
     if args.store and "extension" in cfg and hours:
         try:
-            fit = refit(cfg, work, args.store, now)
+            fit = refit(cfg, work, args.store, now, coarse)
+            if fit is not None and fit.has_wind and (work / "extension_check.json").exists():
+                extras["extension_check"] = json.loads((work / "extension_check.json").read_text(encoding="utf-8"))
             if fit is not None:
                 from .delta import pst_midnight
 
@@ -817,7 +899,7 @@ def main(argv: list[str] | None = None) -> int:
     assumed: list[dict] = [{"input": "NOAA's own forecast of the mesh", "how": "used as NOAA gives it, to its 48th hour"}]
     if any(isinstance(p, dict) for p in hours.values()):
         extras["extension_from"] = datetime.fromtimestamp(min(t for t, p in hours.items() if isinstance(p, dict)), timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-        assumed.append({"input": "the Bay past NOAA's forecast", "how": f"from {extras['extension_from']}: tides plus outflow drift, fitted to the archive and driven by the Delta's forecast outflow; temperature and salinity held at NOAA's last forecast hour"})
+        assumed.append({"input": "the Bay past NOAA's forecast", "how": f"from {extras['extension_from']}: tides plus outflow drift" + (" and wind drift" if "extension_check" in extras else "") + ", fitted to the archive and driven by the Delta's forecast outflow" + (" and the Weather Service's forecast wind, then the year's mean wind" if "extension_check" in extras else "") + "; temperature and salinity held at NOAA's last forecast hour"})
     if args.delta and has_network(Path(args.delta)) and hours and network_id(Path(args.delta)) in edges:
         try:
             hours, extras["outflow_correction"] = correct_outflow(coarse, edges, hours, Path(args.delta).resolve(), cfg["reach"])

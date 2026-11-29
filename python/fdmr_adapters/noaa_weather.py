@@ -13,7 +13,8 @@ Three feeds, each stored in SI units under its own source:
   cell, about 7 days ahead, each value tagged with the forecast's issue time.
 
 Parameters: air_temperature and dew_point (degC), wind_speed (m/s, at 10 m),
-wind_direction (the archive's only: degrees from true north it blows from),
+wind_direction (degrees from true north it blows from; the archive's and the
+forecast's),
 cloud_cover (fraction of the sky, 0 to 1) and air_pressure (hPa; the forecast
 has none). The archive's air_pressure is its station-level pressure, the
 air's own pressure at the station, and only that: the altimeter setting and
@@ -172,6 +173,7 @@ def parse_nws_forecast(props: dict) -> tuple[str, dict[str, dict[int, float]]]:
         "temperature": ("air_temperature", lambda v: v),
         "dewpoint": ("dew_point", lambda v: v),
         "windSpeed": ("wind_speed", lambda v: v / 3.6),  # km/h
+        "windDirection": ("wind_direction", lambda v: v),  # degrees, from
         "skyCover": ("cloud_cover", lambda v: v / 100),  # percent
     }
     out: dict[str, dict[int, float]] = {}

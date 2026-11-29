@@ -11,13 +11,34 @@ days_back = 14            # the past published, like the Delta's
 
 # Past NOAA's forecast the Bay is carried on to the Delta's 14 days by a fit
 # (fdmr_plugins.fvcom.extend): at every node, tides plus a drift that grows
-# with Delta outflow, fitted to a year of NOAA's archive every 2 hours (chosen
+# with Delta outflow and one that follows the wind (below), fitted to a year of NOAA's archive every 2 hours (chosen
 # 25 Nov 2026: covers wet and dry seasons; 73 GB fetched once, about 280 MB
 # kept). Delta outflow: CDEC's daily net Delta outflow index (station DTO).
 [extension]
 fit_days = 365
 fit_every_h = 2
 outflow = { source = "cdec", site = "DTO", duration = "D", parameter = "net_outflow" }
+
+# The wind term (issue #106; fdmr_plugins.fvcom.extend): offshore the current
+# that is not tide is mostly the wind's. Regressed on the pseudo-stress of
+# NOAA's own forecast wind (the wind its currents were driven by, kept with
+# every archived hour) at NDBC buoy 46026's place, 18 nmi west of the Gate
+# (position: NDBC's station page). Past NOAA's 48 hours the wind there is the
+# Weather Service's gridded forecast (its 2.5 km cell holding the buoy, MTR
+# 70,107, found from api.weather.gov/points on 29 Nov 2026; about 7 days ahead,
+# speed and direction), then the record's mean. Memory: 12 hours, FDMR's
+# empirical choice, within the "hours to a day" lag of the shelf currents
+# off northern California (ref:largier1993); every refit scores it, and the
+# others listed, on the last `test_days` held out (extension_check.json,
+# published as `extension_check`).
+[extension.wind]
+name = "San Francisco buoy, 18 nmi west (NDBC 46026)"
+lon = -122.838
+lat = 37.75
+forecast = { office = "MTR", x = 70, y = 107 }
+memory_h = 12.0
+try_memory_h = [6.0, 24.0, 48.0]
+test_days = 28
 
 # NOAA's net flow at Chipps Island is set by its own open tidal boundary near
 # Rio Vista, not by the river: checked 25 Nov 2026 on NOAA's own fine mesh, it
