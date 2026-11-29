@@ -610,9 +610,44 @@
      "text": "Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2)."
     },
     {
+     "file": "python/fdmr_plugins/dsm2/driver.py",
+     "line": 11,
+     "text": "DSM2's input system** (DSM2 8.5.1, `input_storage`, ref:dsm2), followed"
+    },
+    {
      "file": "python/fdmr_plugins/dsm2/oprule.py",
      "line": 4,
      "text": "language (DSM2 v8.5.1's `oprule` library and `oprule_interface`; ref:dsm2)."
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/sections.py",
+     "line": 9,
+     "text": "(ref:dsm2), so that our solver gets the sections HYDRO computes on without"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/sections.py",
+     "line": 38,
+     "text": "MAX_DIST_RATIO = float(np.float32(0.025))  # a section this close to an end is moved to it (ref:dsm2, common_xsect.F90, hydro_1000 build)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/sections.py",
+     "line": 39,
+     "text": "MAX_LAYER_HEIGHT = 100.0  # ft: every channel's levels reach at least this (ref:dsm2, common_xsect.F90)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/sections.py",
+     "line": 40,
+     "text": "AREA_PRECISION = 0.0001  # ft2: DWR's area is replaced by the trapezoids' where it differs by more (ref:dsm2, process_channel.f90)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/sections.py",
+     "line": 41,
+     "text": "ZERO_LEVEL = float(np.float32(0.001))  # ft: a level of exactly 0 is taken as this (ref:dsm2, virtual_xsect.f90)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/sections.py",
+     "line": 42,
+     "text": "X_TOLERANCE = float(np.float32(1.0e-10))  # ft: interp_xs_prop_horizontal's (ref:dsm2, virtual_xsect.f90)"
     },
     {
      "file": "python/fdmr_plugins/dsm2/sediment.py",
@@ -687,6 +722,16 @@
      "file": "docs/contract.md",
      "line": 25,
      "text": "basin = { file = \"basins/franks_tract.csv\", source = \"ref:dwr2026dsm2input\" }"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/driver.py",
+     "line": 50,
+     "text": "historical grid and its stage boundary are on NAVD88 (ref:dwr2026dsm2input),"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/driver.py",
+     "line": 73,
+     "text": "DATUM = \"NAVD88\"  # DWR's historical DSM2 grid (ref:dwr2026dsm2input)"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
@@ -1605,6 +1650,30 @@
      "file": "regions/sf-bay-delta/dsm2.toml",
      "line": 332,
      "text": "flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta."
+    }
+   ]
+  },
+  {
+   "key": "gupta2009",
+   "authors": "Gupta, H. V., Kling, H., Yilmaz, K. K. and Martinez, G. F.",
+   "year": 2009,
+   "title": "Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling",
+   "kind": "paper",
+   "in": "Journal of Hydrology 377(1-2), 80-91",
+   "doi": "10.1016/j.jhydrol.2009.08.003",
+   "note": "The Kling-Gupta efficiency, 1 - sqrt((r - 1)^2 + (alpha - 1)^2 + (beta - 1)^2) with r the correlation, alpha the ratio of standard deviations and beta the ratio of means, model to measured: one of the measures the DSM2 driver's checks (#126) and the transport blocks' baseline (#124) report beside bias, RMSE and correlation.",
+   "checked": "Citation from Crossref's record of the DOI, 29 Nov 2026",
+   "citation": "Gupta, H. V., Kling, H., Yilmaz, K. K. and Martinez, G. F. (2009). Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling. Journal of Hydrology 377(1-2), 80-91. https://doi.org/10.1016/j.jhydrol.2009.08.003",
+   "used": [
+    {
+     "file": "tools/validation/solver/driver_126.py",
+     "line": 21,
+     "text": "bias, RMSE, correlation and Kling-Gupta efficiency (ref:gupta2009)."
+    },
+    {
+     "file": "tools/validation/solver/driver_126.py",
+     "line": 170,
+     "text": "ref:gupta2009) of a model series against measurements, where both have values.\"\"\""
     }
    ]
   },
@@ -3868,8 +3937,8 @@
    "citation": "Sridharan, V. K., Monismith, S. G., Fringer, O. B., and Fong, D. A. (2018). Evaluation of the Delta Simulation Model-2 in Computing Tidally Driven Flows in the Sacramento-San Joaquin Delta. San Francisco Estuary and Watershed Science 16(2), article 6. https://doi.org/10.15447/sfews.2018v16iss2art6",
    "used": [
     {
-     "file": "python/fdmr_plugins/dsm2/network.py",
-     "line": 298,
+     "file": "python/fdmr_plugins/tidal_network/__init__.py",
+     "line": 87,
      "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
     },
     {

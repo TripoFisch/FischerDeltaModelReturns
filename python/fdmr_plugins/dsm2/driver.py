@@ -476,8 +476,9 @@ def drive(inputs: Inputs, start: int, steps: int, tool) -> Driven:
 
     # HYDRO numbers the flows boundary flows first, then sources at nodes, then into reservoirs,
     # and the reservoirs' openings in the order above: a tidefile written from this run keeps them.
+    # Each flow as given over each step, the start's own value first (as network.read keeps them).
     names = [r["NAME"].lower() for key in ("BOUNDARY_FLOW", "SOURCE_FLOW", "SOURCE_FLOW_RESERVOIR") for r in inputs.rows(key)]
-    qext = np.stack([each[n] for n in names], axis=1) if names else None
+    qext = np.stack([np.concatenate([each[n][:1], weighted(each[n])]) for n in names], axis=1) if names else None
     columns, k = [], 0
     for p in pools:
         columns.append(list(range(k, k + len(p[1]))))
@@ -486,7 +487,8 @@ def drive(inputs: Inputs, start: int, steps: int, tool) -> Driven:
                   gate_names, pool_columns=columns)
     run = Run(int(start), float(dt), steps, theta, stage, inflow, params, (nz.tolist(), chan_init, el_init), qext=qext)
     ops = operate.Inputs(int(start), dt, steps + 1, {n: inst[n] for n in controlled},
-                         {n: weighted_cfs[n] for n in controlled}, at, {}, chan_index, [float(c[1]) for c in chans])
+                         {n: weighted_cfs[n] for n in controlled}, at, {}, chan_index, [float(c[1]) for c in chans],
+                         {n: names.index(n) for n in controlled})
     net_op, run_op, op, specs = operate.setup(t, net, run, ops, tool)
     return Driven(net, run, net_op, run_op, op, specs, notes, names)
 

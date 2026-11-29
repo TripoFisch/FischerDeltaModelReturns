@@ -35,11 +35,11 @@ from dataclasses import dataclass, field
 import numpy as np
 
 # HYDRO's constants are Fortran default reals (single precision) where it writes them so.
-MAX_DIST_RATIO = float(np.float32(0.025))  # a section this close to an end is moved to it (common_xsect.F90, hydro_1000 build)
-MAX_LAYER_HEIGHT = 100.0  # ft: every channel's levels reach at least this (common_xsect.F90)
-AREA_PRECISION = 0.0001  # ft2: DWR's area is replaced by the trapezoids' where it differs by more
-ZERO_LEVEL = float(np.float32(0.001))  # ft: a level of exactly 0 is taken as this (combine_heights)
-X_TOLERANCE = float(np.float32(1.0e-10))  # ft: interp_xs_prop_horizontal's
+MAX_DIST_RATIO = float(np.float32(0.025))  # a section this close to an end is moved to it (ref:dsm2, common_xsect.F90, hydro_1000 build)
+MAX_LAYER_HEIGHT = 100.0  # ft: every channel's levels reach at least this (ref:dsm2, common_xsect.F90)
+AREA_PRECISION = 0.0001  # ft2: DWR's area is replaced by the trapezoids' where it differs by more (ref:dsm2, process_channel.f90)
+ZERO_LEVEL = float(np.float32(0.001))  # ft: a level of exactly 0 is taken as this (ref:dsm2, virtual_xsect.f90)
+X_TOLERANCE = float(np.float32(1.0e-10))  # ft: interp_xs_prop_horizontal's (ref:dsm2, virtual_xsect.f90)
 CHAN_UP, CHAN_DOWN = "up", "down"
 
 
