@@ -740,6 +740,17 @@ Every number the model is set with: in each region's settings and among the mode
 | [930](../regions/sf-bay-delta/overlays.toml#L930) | `water_extent`<br>`baseline_years` | `2` |  |
 | [931](../regions/sf-bay-delta/overlays.toml#L931) | `water_extent`<br>`baseline_window_days` | `30` |  |
 
+### places.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`substances`** | | What the region gives the substances (substances/substances.toml says which). |
+| [11](../regions/sf-bay-delta/places.toml#L11) | `substances`<br>`foc.value` | `0.0206` | The organic share of the suspended mud, by which a pesticide sticks to it (Kd = Koc foc): the median of USGS's 187 samples on the Sacramento at Freeport, 1973-2023 (particulate organic carbon over suspended sediment). |
+| [14](../regions/sf-bay-delta/places.toml#L14) | `substances`<br>`skim_delay_h.value` | `6.0` | The first skimmers on scene: the Coast Guard's 6 hours in a higher volume port area, which the Bay is to Antioch (33 CFR 154.1020, 154.1045(f)). |
+| | **`substances.risk.mercury`** | | Mercury: about 2% of the mercury carried into the Delta is methylated ([cvrwqcb2010hgstaff](references.md#cvrwqcb2010hgstaff), p. 7); the Delta's objective for methylmercury in trophic level 4 fish 150-500 mm long is 0.24 mg/kg ([cvrwqcb2010hg](references.md#cvrwqcb2010hg)). |
+| [20](../regions/sf-bay-delta/places.toml#L20) | `substances.risk.mercury`<br>`water_share.value` | `0.02` |  |
+| [21](../regions/sf-bay-delta/places.toml#L21) | `substances.risk.mercury`<br>`criterion_mg_kg.value` | `0.24` |  |
+
 ### region.toml
 
 | Where | Setting | Value | Note and source |

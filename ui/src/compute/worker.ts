@@ -245,6 +245,24 @@ function clearReleases(): void {
   skimming = null;
 }
 
+/** A substance's risk to fish, with the region's own values over the library's (places.json `substances.risk`). */
+function riskOf(def: SubstanceDef): NonNullable<SubstanceDef["risk"]> {
+  const own = places?.substances?.risk?.[def.id] ?? {};
+  const r = def.risk ?? {};
+  return {
+    ...(r.tissue ? { tissue: { ...r.tissue, ...pick(own, ["water_share", "criterion_mg_kg", "what"]) } } : {}),
+    ...(r.water ? { water: { ...r.water, ...pick(own, ["criterion_ug_l", "what"]) } } : {}),
+  };
+}
+const pick = (o: Record<string, unknown>, keys: string[]) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+
+/** A substance's partition coefficient, L/kg: its own, or Koc times the region's organic share of the mud. */
+function kdOf(def: SubstanceDef): number | null {
+  if (def.kd_l_kg) return def.kd_l_kg;
+  const foc = places?.substances?.foc;
+  return def.koc_l_kg && foc ? def.koc_l_kg * foc : null;
+}
+
 /** A library place kind's index, as the engine numbers them (negative for none). */
 const placeKind = (id: string | undefined | null) => (id ? (library?.place_types.findIndex((p) => p.id === id) ?? -1) : -1);
 
@@ -281,8 +299,11 @@ function riskAt(t: number, def: SubstanceDef): Risk[] {
       }
     }
     const name = sp.name;
-    const r = def.risk;
-    if (r.tissue) out.push({ species: name, kind: "tissue", value: best.value * r.tissue.factor_l_kg * (r.tissue.water_share ?? 1), criterion: r.tissue.criterion_mg_kg, unit: "mg/kg", reach: best.reach, element: best.element });
+    const r = riskOf(def);
+    // A tissue estimate needs the share of the substance in the form fish take up, which the region gives.
+    if (r.tissue && !(r.tissue.needs_share && r.tissue.water_share === undefined)) {
+      out.push({ species: name, kind: "tissue", value: best.value * r.tissue.factor_l_kg * (r.tissue.water_share ?? 1), criterion: r.tissue.criterion_mg_kg, unit: "mg/kg", reach: best.reach, element: best.element });
+    }
     if (r.water) out.push({ species: name, kind: "water", value: best.value * 1000, criterion: r.water.criterion_ug_l, unit: "µg/L", reach: best.reach, element: best.element });
   }
   return out;
@@ -369,6 +390,9 @@ function substanceFrame(t: number): SubstanceFrame | undefined {
     emulsionFrom: emulsionFrom !== null && Number.isFinite(emulsionFrom) ? emulsionFrom : null,
     saturation: d.reaeration ? oxygen_saturation(T) : null,
     risk: riskAt(t, d),
+    riskWhat: d.risk?.tissue ? (riskOf(d).tissue?.what ?? null) : (riskOf(d).water?.what ?? null),
+    skimFrom: skimming?.start ?? null,
+    kd: kdOf(d),
   };
 }
 
@@ -717,7 +741,7 @@ function build(t: number): void {
     const ws = index?.reaches.find((x) => x.id === net.id)?.sediment?.settling_velocity_m_s;
     if (ws) ne.set_settling(ws);
     // Uptake by place and burial in the pools (places.json, #32).
-    const pl = places?.[net.id];
+    const pl = places?.reaches[net.id];
     if (pl && library) {
       ne.set_places(placeKind(pl.channels), Int32Array.from(net.poolIds.map((id) => placeKind(pl.pools[id]))));
       if (pl.burial) ne.set_burial(burial_rate(pl.burial.accretion_m_s, pl.burial.mixed_m));
@@ -1089,7 +1113,9 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         // Cleanup (#32): a containment boom where it is released, and skimmers from a delay.
         if (def?.cleanup && r.boom) made.substance.boom(def.cleanup.boom_m_s);
         if (def?.cleanup && r.skim && def.density_kg_m3) {
-          skimming = { start: r.start + r.skim.delay_h * 3600, capacity: effective_recovery(r.skim.rated_m3_h, def.cleanup.efficiency) * def.density_kg_m3 };
+          // The wait: the visitor's, else the region's, else the library's (the Coast Guard's).
+          const delay = r.skim.delay_h ?? places?.substances?.skim_delay_h ?? def.cleanup.skim_delay_h;
+          skimming = { start: r.start + delay * 3600, capacity: effective_recovery(r.skim.rated_m3_h, def.cleanup.efficiency) * def.density_kg_m3 };
         }
         const base = { start: r.start, duration: r.duration, mass: made.mass, substance: made.substance };
         const net = r.network ? nets.find((n) => n.id === r.network!.id) : undefined;
@@ -1103,7 +1129,7 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         } else if (r.network && net) {
           // A pollutant that sticks to sediment needs the sediment fields where it is released.
           if (r.kd && !net.quality) await loadQuality();
-          net.releases.push({ ...base, element: r.network.element, fraction: r.network.fraction, parcels: PARCELS_PER_RELEASE, kd: def ? (def.kd_l_kg ?? null) : (r.kd ?? null) });
+          net.releases.push({ ...base, element: r.network.element, fraction: r.network.fraction, parcels: PARCELS_PER_RELEASE, kd: def ? kdOf(def) : (r.kd ?? null) });
         } else {
           riverReleases.push({ ...base, x: r.x });
           releaseFickian = fickianAt(starts, fickian, r.x);

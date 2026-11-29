@@ -38,7 +38,8 @@ export type Request = { seq?: number } & (
       /** Cleanup of an oil (#32): a containment boom where it is released, and
        * skimmers of a rated throughput, m³/h, at work after a delay, hours. */
       boom?: boolean;
-      skim?: { rated_m3_h: number; delay_h: number };
+      /** `delay_h` null: the region's wait, else the library's. */
+      skim?: { rated_m3_h: number; delay_h: number | null };
     }
   /** Show this part of the substance released (its `parts`, by `engine` number). */
   | { type: "part"; part: number }
@@ -147,8 +148,19 @@ export interface MassBalance {
   recovered: number;
 }
 
-/** The kind of place each network reach's channels and pools are, and the burial of what settles in its pools (places.json). */
-export type Places = Record<string, { channels: string | null; pools: Record<string, string>; burial?: { accretion_m_s: number; mixed_m: number } }>;
+/** The kind of place each network reach's channels and pools are, the burial of what settles in its pools,
+ * and the region's own values for the substance library (places.json). */
+export interface Places {
+  reaches: Record<string, { channels: string | null; pools: Record<string, string>; burial?: { accretion_m_s: number; mixed_m: number } }>;
+  substances?: {
+    /** The organic share of the suspended mud (a pesticide's Kd = Koc foc). */
+    foc?: number;
+    /** Hours before the first skimmers are on scene. */
+    skim_delay_h?: number;
+    /** By substance id: its risk's values here, over the library's. */
+    risk?: Record<string, { water_share?: number; criterion_mg_kg?: number; criterion_ug_l?: number; what?: string }>;
+  };
+}
 
 /** The released substance's highest estimate where a species of the sturgeon forecast is
  * forecast to be: in a fish's tissue (its factor times the water's dissolved
@@ -181,8 +193,13 @@ export interface SubstanceFrame {
   emulsionFrom: number | null;
   /** Oxygen at saturation where it was released, mg/L (fresh water), for a substance that takes oxygen. */
   saturation: number | null;
-  /** The risk where the sturgeon forecast's fish are, for a substance that has one. */
+  /** The risk where the sturgeon forecast's fish are, for a substance that has one, and what it is against. */
   risk: Risk[];
+  riskWhat: string | null;
+  /** When skimmers start work, if any were sent. */
+  skimFrom: number | null;
+  /** Its partition coefficient here, L/kg (none: carried dissolved). */
+  kd: number | null;
 }
 
 /** A snapshot of the water at one moment. */
@@ -260,12 +277,14 @@ export interface SubstanceDef {
   reaeration?: { theta: number };
   /** Its partition coefficient to suspended sediment, L/kg: the share bound where it is released settles and is scoured with the mud. */
   kd_l_kg?: number;
+  /** Its organic-carbon partition coefficient, L/kg: its Kd is this times the region's organic share of the mud. */
+  koc_l_kg?: number;
   /** Its uptake by kind of place: an areal rate at 20 °C, m/yr, and its temperature factor. */
   areal?: Record<string, { k20_m_yr: number; theta: number }>;
   /** Its risk to fish: in their tissue (a bioaccumulation factor on the dissolved water, times
    * the share of it in the form fish take up), or in the water, against a criterion. */
   risk?: {
-    tissue?: { factor_l_kg: number; water_share?: number; criterion_mg_kg: number; what: string };
+    tissue?: { factor_l_kg: number; water_share?: number; needs_share?: boolean; criterion_mg_kg: number; what: string };
     water?: { criterion_ug_l: number; what: string };
   };
   /** Cleanup of an oil: the current a containment boom holds against, m/s, and the share of a skimmer's rated throughput that is oil. */

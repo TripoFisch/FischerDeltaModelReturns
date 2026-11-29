@@ -246,16 +246,15 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                               "A pesticide's partition coefficient from its organic-carbon one: Kd = Koc foc, "
                                               "with foc the organic share of the suspended mud",
                                               "Each pesticide's Koc from the Pesticide Properties DataBase (ref:ppdb_bifenthrin, "
-                                              "ref:ppdb_chlorpyrifos); foc the median of USGS's samples at Freeport "
-                                              "(ref:usgs_freeport_poc)",
-                                              "tools/substances.py")],
+                                              "ref:ppdb_chlorpyrifos); foc the region's (its places.toml)",
+                                              "ui/src/compute worker.ts kdOf")],
         "risk-to-fish": [Maths("bioaccumulation-factor",
                                "Where the sturgeon forecast puts its fish today, the highest of the substance's dissolved "
                                "concentration: in their tissue, a field bioaccumulation factor times the share of it in the "
                                "form fish take up (the most a fish living long there would reach), or in the water, each "
                                "against its criterion",
-                               "Mercury: EPA's trophic level 4 factor for dissolved methylmercury (ref:epa2001mehg), 2% "
-                               "methylated (ref:cvrwqcb2010hgstaff), the Delta's 0.24 mg/kg objective (ref:cvrwqcb2010hg); "
+                               "Mercury: EPA's trophic level 4 factor for dissolved methylmercury and its 0.3 mg/kg criterion "
+                               "(ref:epa2001mehg), the share methylated and any stricter objective the region's; "
                                "copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish "
                                "benchmarks (ref:epa_opp_benchmarks)",
                                "ui/src/compute worker.ts riskAt, crates/fdmr-compute element_concentration")],

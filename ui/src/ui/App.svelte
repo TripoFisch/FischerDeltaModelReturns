@@ -399,7 +399,7 @@
       halfLife: halfLifeHours ? halfLifeHours * 3600 : null,
       kd: kdLPerKg && kdLPerKg > 0 ? kdLPerKg : null,
       ...(chosen ? { substance: chosen.id, amount: amount && amount > 0 ? amount : chosen.amount.default } : {}),
-      ...(chosen?.cleanup ? { boom, ...(skim ? { skim: { rated_m3_h: Math.max(0, skimRated), delay_h: Math.max(0, skimDelay ?? chosen.cleanup.skim_delay_h) } } : {}) } : {}),
+      ...(chosen?.cleanup ? { boom, ...(skim ? { skim: { rated_m3_h: Math.max(0, skimRated), delay_h: skimDelay === null ? null : Math.max(0, skimDelay) } } : {}) } : {}),
     });
     if (chosen && substance?.id !== chosen.id) part = 0;
     draft = null;
@@ -612,7 +612,7 @@
               <label><input type="checkbox" bind:checked={skim} /> {text.cleanup_skim}</label>
               {#if skim}
                 <label>{text.cleanup_skim_rated} <input type="number" min="0" bind:value={skimRated} /></label>
-                <label>{text.cleanup_skim_delay} <input type="number" min="0" placeholder={String(chosen.cleanup.skim_delay_h)} bind:value={skimDelay} /></label>
+                <label>{text.cleanup_skim_delay} <input type="number" min="0" placeholder={text.cleanup_skim_delay_default} bind:value={skimDelay} /></label>
                 <span class="note">{text.cleanup_skim_note.replace("{pct}", (100 * chosen.cleanup.efficiency).toFixed(0))}</span>
               {/if}
             {/if}
@@ -674,6 +674,8 @@
             {#if s.evaporated !== null} · {text.substance_evaporated.replace("{pct}", (100 * s.evaporated).toFixed(0))}{/if}
             {#if d.emulsion} · {s.emulsionFrom !== null && t >= s.emulsionFrom ? text.substance_emulsion_forming.replace("{pct}", (100 * d.emulsion.y_max).toFixed(0)) : s.emulsionFrom !== null ? text.substance_emulsion_from.replace("{when}", fmt(s.emulsionFrom)) : text.substance_emulsion_never}{/if}
             {#if d.floats && !ready.banksTyped} · {text.substance_no_banks}{/if}
+            {#if s.skimFrom !== null} · {text.cleanup_skim_from.replace("{when}", fmt(s.skimFrom))}{/if}
+            {#if d.kd_l_kg || d.koc_l_kg} · {s.kd ? text.substance_kd.replace("{kd}", Math.round(s.kd).toLocaleString("en-US")) : text.substance_no_kd}{/if}
           </div>
           <div class="balance">
             {text.substance_water}:
@@ -688,7 +690,8 @@
               {text.risk_where_fish}:
               {#each s.risk as r, i}{i ? "; " : ""}{r.species}: {r.value > 0 ? `${r.value.toPrecision(2)} ${r.unit}` : text.risk_none} {r.kind === "tissue" ? text.risk_in_tissue : text.risk_in_water} ({text.risk_against.replace("{c}", `${r.criterion} ${r.unit}`)}{r.value > r.criterion ? `, ${text.risk_over}` : ""}){/each}
               {#if !s.risk.length}{text.risk_no_forecast}{/if}
-              · {d.risk.tissue ? d.risk.tissue.what : d.risk.water?.what}
+              {#if s.riskWhat} · {s.riskWhat}{/if}
+              {#if d.risk.tissue && !s.risk.some((r) => r.kind === "tissue")} · {text.risk_needs_share}{/if}
             </div>
           {/if}
         {/if}

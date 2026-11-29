@@ -819,21 +819,29 @@ def publish(
 
 def places_json(region_dir: Path) -> dict | None:
     """The region's places.toml as the viewer reads it (docs/format.md,
-    places.json), or None where the region gives none: per network reach, the
-    kind of place its channels are, each pool's kind, and the burial of what
-    settles in its pools, m/s of accretion over the mixed layer's depth, m."""
+    places.json), or None where the region gives none: `reaches`, per network
+    reach, the kind of place its channels are, each pool's kind, and the
+    burial of what settles in its pools, m/s of accretion over the mixed
+    layer's depth, m; and `substances`, the region's own values for the
+    substance library (each number without its source, which the file keeps)."""
     import tomllib
 
     f = region_dir / "places.toml"
     if not f.exists():
         return None
     raw = tomllib.loads(f.read_text(encoding="utf-8"))
-    out = {}
+
+    def values(t):
+        if isinstance(t, dict):
+            return t["value"] if "value" in t and "source" in t else {k: values(v) for k, v in t.items()}
+        return t
+
+    out = {"reaches": {}, "substances": values(raw.get("substances", {}))}
     for reach, r in raw.items():
         if not isinstance(r, dict) or "pools" not in r:
             continue
         b = r.get("burial")
-        out[reach] = {
+        out["reaches"][reach] = {
             "channels": r.get("channels"),
             "pools": {k: v["kind"] for k, v in r["pools"].items()},
             **({"burial": {"accretion_m_s": b["accretion_cm_yr"] / 100 / (365.25 * 86400), "mixed_m": b["mixed_cm"] / 100}} if b else {}),

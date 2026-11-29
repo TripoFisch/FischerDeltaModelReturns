@@ -97,7 +97,7 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 218,
+     "line": 219,
      "text": "suspended matter (Allison and Allison 2005, ref:allison2005, Table 5: the"
     },
     {
@@ -118,7 +118,7 @@
     {
      "file": "substances/substances.toml",
      "line": 257,
-     "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\", \"ref:cvrwqcb2010hg\", \"ref:cvrwqcb2010hgstaff\"]"
+     "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\"]"
     }
    ]
   },
@@ -221,7 +221,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 495,
+     "line": 494,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -376,7 +376,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 539,
+     "line": 538,
      "text": "\"sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the \""
     },
     {
@@ -434,7 +434,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 479,
+     "line": 478,
      "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
     }
    ]
@@ -495,17 +495,17 @@
    "used": [
     {
      "file": "python/tests/test_places.py",
-     "line": 14,
+     "line": 19,
      "text": "franks_tract = { kind = \"flooded-island\", source = \"ref:cdfw_frankstract\" }"
     },
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 15,
+     "line": 35,
      "text": "franks_tract = { kind = \"flooded-island\", source = \"ref:cdfw_frankstract\" }"
     },
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 16,
+     "line": 36,
      "text": "little_franks_tract = { kind = \"flooded-island\", source = \"ref:cdfw_frankstract\" }"
     }
    ]
@@ -662,7 +662,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 13,
+     "line": 33,
      "text": "yolo_flyway = { kind = \"tidal-wetland\", source = \"ref:dwr2018flyway\" }"
     }
    ]
@@ -734,7 +734,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 12,
+     "line": 32,
      "text": "tule_red = { kind = \"tidal-wetland\", source = \"ref:dwr2019tulered\" }"
     }
    ]
@@ -1105,7 +1105,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 18,
+     "line": 38,
      "text": "clifton_court = { kind = \"forebay\", source = \"ref:dwr_swp_delta\" }"
     }
    ]
@@ -1245,7 +1245,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 17,
+     "line": 37,
      "text": "mildred = { kind = \"flooded-island\", source = \"ref:dwr2018mildred\" }             # open water, surveyed as such"
     },
     {
@@ -1286,7 +1286,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 14,
+     "line": 34,
      "text": "decker_island = { kind = \"tidal-wetland\", source = \"ref:cnra2018decker\" }"
     }
    ]
@@ -1393,23 +1393,13 @@
    "citation": "Central Valley Regional Water Quality Control Board (2010). Amendments to the Water Quality Control Plan for the Sacramento River and San Joaquin River Basins for the Control of Methylmercury and Total Mercury in the Sacramento-San Joaquin Delta Estuary (Attachment 1 to Resolution R5-2010-0043). Central Valley Regional Water Quality Control Board, Rancho Cordova; adopted 22 April 2010, approved by US EPA 20 October 2011. https://www.waterboards.ca.gov/centralvalley/water_issues/tmdl/central_valley_projects/delta_hg/2011_1020_deltahg_bpa.pdf",
    "used": [
     {
-     "file": "python/fdmr_plugins/registry.py",
-     "line": 258,
-     "text": "\"methylated (ref:cvrwqcb2010hgstaff), the Delta's 0.24 mg/kg objective (ref:cvrwqcb2010hg); \""
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 18,
+     "text": "trophic level 4 fish 150-500 mm long is 0.24 mg/kg (ref:cvrwqcb2010hg)."
     },
     {
-     "file": "substances/substances.toml",
-     "line": 231,
-     "text": "(ref:cvrwqcb2010hg). Copper does not build up in fish (a bluegill's muscle"
-    },
-    {
-     "file": "substances/substances.toml",
-     "line": 257,
-     "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\", \"ref:cvrwqcb2010hg\", \"ref:cvrwqcb2010hgstaff\"]"
-    },
-    {
-     "file": "substances/substances.toml",
-     "line": 262,
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 21,
      "text": "criterion_mg_kg = { value = 0.24, source = \"ref:cvrwqcb2010hg\" }"
     }
    ]
@@ -1427,23 +1417,18 @@
    "citation": "Central Valley Regional Water Quality Control Board (2010). Sacramento-San Joaquin Delta Estuary TMDL for Methylmercury, Staff Report (April 2010). Central Valley Regional Water Quality Control Board, Rancho Cordova. https://www.waterboards.ca.gov/centralvalley/water_issues/tmdl/central_valley_projects/delta_hg/archived_delta_hg_info/april_2010_hg_tmdl_hearing/apr2010_tmdl_staffrpt_final.pdf",
    "used": [
     {
-     "file": "python/fdmr_plugins/registry.py",
-     "line": 258,
-     "text": "\"methylated (ref:cvrwqcb2010hgstaff), the Delta's 0.24 mg/kg objective (ref:cvrwqcb2010hg); \""
+     "file": "python/tests/test_places.py",
+     "line": 13,
+     "text": "water_share = { value = 0.02, source = \"ref:cvrwqcb2010hgstaff\" }"
     },
     {
-     "file": "substances/substances.toml",
-     "line": 228,
-     "text": "methylated (ref:cvrwqcb2010hgstaff, p. 7), so a fish living long in water of"
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 17,
+     "text": "(ref:cvrwqcb2010hgstaff, p. 7); the Delta's objective for methylmercury in"
     },
     {
-     "file": "substances/substances.toml",
-     "line": 257,
-     "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\", \"ref:cvrwqcb2010hg\", \"ref:cvrwqcb2010hgstaff\"]"
-    },
-    {
-     "file": "substances/substances.toml",
-     "line": 261,
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 20,
      "text": "water_share = { value = 0.02, source = \"ref:cvrwqcb2010hgstaff\" }"
     }
    ]
@@ -1647,7 +1632,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 271,
+     "line": 270,
      "text": "\"APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)\","
     },
     {
@@ -1786,7 +1771,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 19,
+     "line": 39,
      "text": "discovery_bay = { kind = \"forebay\", source = \"ref:rd800\" }                       # the town's lakes and lagoons"
     }
    ]
@@ -1941,7 +1926,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 500,
+     "line": 499,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -2016,7 +2001,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 521,
+     "line": 520,
      "text": "\"Etkin et al. 2007 Tables 4-6, ref:etkin2007)\","
     },
     {
@@ -2227,7 +2212,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 495,
+     "line": 494,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -2480,7 +2465,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 520,
+     "line": 519,
      "text": "\"how much oil a metre of shore holds, by shore type and oil viscosity (Gundlach 1987, ref:gundlach1987, in \""
     },
     {
@@ -2759,7 +2744,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 266,
+     "line": 265,
      "text": "\"The escape speed of most booms, 0.35 m/s (ITOPF 2011, ref:itopf2011booms); the US Coast Guard's \""
     },
     {
@@ -2769,7 +2754,7 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 166,
+     "line": 168,
      "text": "boom_m_s = { value = 0.35, source = \"ref:itopf2011booms\" }"
     }
    ]
@@ -2815,7 +2800,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 484,
+     "line": 483,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -2839,7 +2824,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 279,
+     "line": 278,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -2873,7 +2858,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 279,
+     "line": 278,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -2897,17 +2882,17 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 206,
+     "line": 207,
      "text": "sources = [\"ref:kadlec2016\", \"ref:kadlec2009\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 213,
+     "line": 214,
      "text": "k20_m_yr = { value = 10.0, source = \"ref:kadlec2016\" }  # median of 282 wetlands, from Kadlec and Wallace 2009"
     },
     {
      "file": "substances/substances.toml",
-     "line": 214,
+     "line": 215,
      "text": "theta = { value = 1.012, source = \"ref:kadlec2016\" }    # \"minimal\": the median of six large systems"
     }
    ]
@@ -2947,27 +2932,27 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 173,
+     "line": 175,
      "text": "treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009), applied here"
     },
     {
      "file": "substances/substances.toml",
-     "line": 189,
+     "line": 190,
      "text": "sources = [\"ref:kadlec2009\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 196,
+     "line": 197,
      "text": "k20_m_yr = { value = 30.6, source = \"ref:kadlec2009\" }  # Table 9.40, median of the wetlands' k20 for oxidised nitrogen"
     },
     {
      "file": "substances/substances.toml",
-     "line": 197,
+     "line": 198,
      "text": "theta = { value = 1.102, source = \"ref:kadlec2009\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 206,
+     "line": 207,
      "text": "sources = [\"ref:kadlec2016\", \"ref:kadlec2009\"]"
     }
    ]
@@ -3162,17 +3147,17 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 484,
+     "line": 483,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     },
     {
      "file": "python/tests/test_places.py",
-     "line": 15,
+     "line": 20,
      "text": "liberty = { kind = \"tidal-wetland\", source = \"ref:lacy2023\" }"
     },
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 11,
+     "line": 31,
      "text": "liberty = { kind = \"tidal-wetland\", source = \"ref:lacy2023\" }                     # a flooded tract restored to tidal shallows"
     }
    ]
@@ -3248,12 +3233,12 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 283,
-     "text": "sources = [\"ref:ppdb_bifenthrin\", \"ref:usgs_freeport_poc\", \"ref:epa_opp_benchmarks\"]"
+     "line": 282,
+     "text": "sources = [\"ref:ppdb_bifenthrin\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 286,
+     "line": 285,
      "text": "half_life_days = { value = 161.0, source = \"ref:ppdb_bifenthrin\" }"
     }
    ]
@@ -3273,21 +3258,21 @@
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 249,
-     "text": "\"ref:ppdb_chlorpyrifos); foc the median of USGS's samples at Freeport \""
+     "text": "\"ref:ppdb_chlorpyrifos); foc the region's (its places.toml)\","
     },
     {
      "file": "substances/substances.toml",
-     "line": 299,
+     "line": 298,
      "text": "koc = { value = 5_509.0, source = \"ref:ppdb_chlorpyrifos\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 301,
-     "text": "sources = [\"ref:ppdb_chlorpyrifos\", \"ref:usgs_freeport_poc\", \"ref:epa_opp_benchmarks\"]"
+     "line": 299,
+     "text": "sources = [\"ref:ppdb_chlorpyrifos\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 304,
+     "line": 302,
      "text": "half_life_days = { value = 36.5, source = \"ref:ppdb_chlorpyrifos\" }"
     }
    ]
@@ -3361,7 +3346,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 478,
+     "line": 477,
      "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
     }
    ]
@@ -3379,7 +3364,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 492,
+     "line": 491,
      "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
     }
    ]
@@ -3872,7 +3857,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 500,
+     "line": 499,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -3979,7 +3964,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 516,
+     "line": 515,
      "text": "\"under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's \""
     },
     {
@@ -4769,7 +4754,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 511,
+     "line": 510,
      "text": "\"evaporated, ref:adios_ec00507) and shown; NOAA's PyGNOME takes up water at 6 K U^2 / d_max (Lehr et al. 2002, \""
     },
     {
@@ -5351,7 +5336,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 488,
+     "line": 487,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
     },
     {
@@ -6318,23 +6303,28 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 267,
+     "line": 266,
      "text": "\"effective daily recovery capacity (ref:cfr33part154)\","
+    },
+    {
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 14,
+     "text": "skim_delay_h = { value = 6.0, source = \"ref:cfr33part154\" }"
     },
     {
      "file": "substances/substances.toml",
      "line": 162,
-     "text": "(ref:cfr33part154, Appendix C 6.2.1). The panel's default wait before they"
+     "text": "(ref:cfr33part154, Appendix C 6.2.1). The default wait before they work is"
     },
     {
      "file": "substances/substances.toml",
-     "line": 167,
+     "line": 169,
      "text": "efficiency = { value = 0.20, source = \"ref:cfr33part154\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 168,
-     "text": "skim_delay_h = { value = 6.0, source = \"ref:cfr33part154\" }"
+     "line": 170,
+     "text": "skim_delay_h = { value = 12.0, source = \"ref:cfr33part154\" }"
     }
    ]
   },
@@ -6353,22 +6343,27 @@
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 257,
-     "text": "\"Mercury: EPA's trophic level 4 factor for dissolved methylmercury (ref:epa2001mehg), 2% \""
+     "text": "\"(ref:epa2001mehg), the share methylated and any stricter objective the region's; \""
     },
     {
      "file": "substances/substances.toml",
-     "line": 226,
+     "line": 227,
      "text": "methylmercury of its water (EPA's draft national factor, ref:epa2001mehg,"
     },
     {
      "file": "substances/substances.toml",
      "line": 257,
-     "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\", \"ref:cvrwqcb2010hg\", \"ref:cvrwqcb2010hgstaff\"]"
+     "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\"]"
     },
     {
      "file": "substances/substances.toml",
      "line": 260,
      "text": "factor_l_kg = { value = 2.7e6, source = \"ref:epa2001mehg\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 261,
+     "text": "criterion_mg_kg = { value = 0.3, source = \"ref:epa2001mehg\" }"
     }
    ]
   },
@@ -6386,7 +6381,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 259,
+     "line": 258,
      "text": "\"copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish \""
     },
     {
@@ -6420,7 +6415,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 260,
+     "line": 259,
      "text": "\"benchmarks (ref:epa_opp_benchmarks)\","
     },
     {
@@ -6430,22 +6425,22 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 283,
-     "text": "sources = [\"ref:ppdb_bifenthrin\", \"ref:usgs_freeport_poc\", \"ref:epa_opp_benchmarks\"]"
+     "line": 282,
+     "text": "sources = [\"ref:ppdb_bifenthrin\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 289,
+     "line": 288,
      "text": "criterion_ug_l = { value = 0.004, source = \"ref:epa_opp_benchmarks\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 301,
-     "text": "sources = [\"ref:ppdb_chlorpyrifos\", \"ref:usgs_freeport_poc\", \"ref:epa_opp_benchmarks\"]"
+     "line": 299,
+     "text": "sources = [\"ref:ppdb_chlorpyrifos\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 307,
+     "line": 305,
      "text": "criterion_ug_l = { value = 0.57, source = \"ref:epa_opp_benchmarks\" }"
     }
    ]
@@ -6463,39 +6458,19 @@
    "citation": "US Geological Survey, through the Water Quality Portal (2023). Particulate organic carbon (00689) and suspended sediment (80154), Sacramento River at Freeport (USGS 11447650). National Water Quality Monitoring Council, Water Quality Portal. https://www.waterqualitydata.us/data/Result/search?siteid=USGS-11447650&pCode=00689&pCode=80154&mimeType=csv&dataProfile=narrowResult",
    "used": [
     {
-     "file": "python/fdmr_plugins/registry.py",
-     "line": 250,
-     "text": "\"(ref:usgs_freeport_poc)\","
+     "file": "python/tests/test_places.py",
+     "line": 11,
+     "text": "foc = { value = 0.02, source = \"ref:usgs_freeport_poc\" }"
     },
     {
      "file": "python/tests/test_places.py",
-     "line": 12,
+     "line": 17,
      "text": "burial = { accretion_cm_yr = 3.15576, mixed_cm = 10.0, source = \"ref:usgs_freeport_poc\" }"
     },
     {
-     "file": "substances/substances.toml",
-     "line": 269,
-     "text": "of USGS's 187 samples at Freeport (ref:usgs_freeport_poc). It breaks down at"
-    },
-    {
-     "file": "substances/substances.toml",
-     "line": 282,
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 11,
      "text": "foc = { value = 0.0206, source = \"ref:usgs_freeport_poc\" }"
-    },
-    {
-     "file": "substances/substances.toml",
-     "line": 283,
-     "text": "sources = [\"ref:ppdb_bifenthrin\", \"ref:usgs_freeport_poc\", \"ref:epa_opp_benchmarks\"]"
-    },
-    {
-     "file": "substances/substances.toml",
-     "line": 300,
-     "text": "foc = { value = 0.0206, source = \"ref:usgs_freeport_poc\" }"
-    },
-    {
-     "file": "substances/substances.toml",
-     "line": 301,
-     "text": "sources = [\"ref:ppdb_chlorpyrifos\", \"ref:usgs_freeport_poc\", \"ref:epa_opp_benchmarks\"]"
     }
    ]
   },
@@ -6822,7 +6797,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 280,
+     "line": 279,
      "text": "\"over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)\","
     }
    ]

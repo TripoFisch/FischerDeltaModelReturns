@@ -93,7 +93,7 @@
    "id": "crude-oil",
    "name": "Crude oil (Alaska North Slope)",
    "kind": "oil",
-   "note": "A medium crude, the kind tankers bring to the Bay's refineries.",
+   "note": "A medium crude, the kind tankers bring to refineries.",
    "amount": {
     "unit": "m3",
     "default": 10.0
@@ -135,7 +135,7 @@
    "cleanup": {
     "boom_m_s": 0.35,
     "efficiency": 0.2,
-    "skim_delay_h": 6.0
+    "skim_delay_h": 12.0
    },
    "evaporation": {
     "law": "logarithmic",
@@ -198,7 +198,7 @@
    "cleanup": {
     "boom_m_s": 0.35,
     "efficiency": 0.2,
-    "skim_delay_h": 6.0
+    "skim_delay_h": 12.0
    },
    "evaporation": {
     "law": "square-root",
@@ -257,7 +257,7 @@
    "cleanup": {
     "boom_m_s": 0.35,
     "efficiency": 0.2,
-    "skim_delay_h": 6.0
+    "skim_delay_h": 12.0
    },
    "evaporation": {
     "law": "logarithmic",
@@ -387,7 +387,7 @@
    "id": "phosphate",
    "name": "Phosphate (fertilizer run-off)",
    "kind": "nutrient",
-   "note": "Phosphorus washed off farmland. Taken up in tidal wetlands; carried dissolved elsewhere (no partition coefficient for the Delta's mud was found).",
+   "note": "Phosphorus washed off farmland. Taken up in tidal wetlands; carried dissolved elsewhere (no partition coefficient for estuarine mud was found).",
    "amount": {
     "unit": "kg",
     "default": 100.0
@@ -493,17 +493,15 @@
    ],
    "sources": [
     "ref:allison2005",
-    "ref:epa2001mehg",
-    "ref:cvrwqcb2010hg",
-    "ref:cvrwqcb2010hgstaff"
+    "ref:epa2001mehg"
    ],
    "kd_l_kg": 199526.0,
    "risk": {
     "tissue": {
      "factor_l_kg": 2700000.0,
-     "criterion_mg_kg": 0.24,
-     "what": "methylmercury in a large fish (trophic level 4) living long in this water, at 2% of the mercury methylated: the most it would reach, against the Delta's objective",
-     "water_share": 0.02
+     "needs_share": true,
+     "criterion_mg_kg": 0.3,
+     "what": "methylmercury in a large fish (trophic level 4) living long in this water: the most it would reach, against EPA's criterion"
     }
    },
    "carrier": {
@@ -541,10 +539,9 @@
    ],
    "sources": [
     "ref:ppdb_bifenthrin",
-    "ref:usgs_freeport_poc",
     "ref:epa_opp_benchmarks"
    ],
-   "kd_l_kg": 4874.166,
+   "koc_l_kg": 236610.0,
    "risk": {
     "water": {
      "criterion_ug_l": 0.004,
@@ -590,10 +587,9 @@
    ],
    "sources": [
     "ref:ppdb_chlorpyrifos",
-    "ref:usgs_freeport_poc",
     "ref:epa_opp_benchmarks"
    ],
-   "kd_l_kg": 113.485,
+   "koc_l_kg": 5509.0,
    "risk": {
     "water": {
      "criterion_ug_l": 0.57,

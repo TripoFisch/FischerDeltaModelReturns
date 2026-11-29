@@ -91,8 +91,8 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
         if "kd" in s:
             d["kd_l_kg"] = sourced(s["kd"], f"{sid}.kd", problems)
         elif "koc" in s:
-            # Sticking to the mud's organic carbon: Kd = Koc foc.
-            d["kd_l_kg"] = round(sourced(s["koc"], f"{sid}.koc", problems) * sourced(s["foc"], f"{sid}.foc", problems), 3)
+            # Sticking to the mud's organic carbon: Kd = Koc foc, foc the region's (places.json).
+            d["koc_l_kg"] = sourced(s["koc"], f"{sid}.koc", problems)
         for k, a in s.get("areal", {}).items():
             if k not in place_ids:
                 problems.append(f"{sid}: areal {k!r} is not a kind of place (substances/places.toml)")
@@ -102,6 +102,7 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
             d["risk"] = {}
             if t := r.get("tissue"):
                 d["risk"]["tissue"] = {"factor_l_kg": sourced(t["factor_l_kg"], f"{sid}.risk.tissue.factor_l_kg", problems),
+                                       "needs_share": True,
                                        "criterion_mg_kg": sourced(t["criterion_mg_kg"], f"{sid}.risk.tissue.criterion_mg_kg", problems),
                                        "what": t["what"]}
                 if "water_share" in t:
