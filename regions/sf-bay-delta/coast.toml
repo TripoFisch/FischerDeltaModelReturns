@@ -1,0 +1,155 @@
+# The coastal reach (issue #113; specification 7.3): NOAA's West Coast
+# Operational Forecast System (WCOFS, ref:wcofs; Kurapov et al. 2022,
+# ref:kurapov2022), a ROMS model that assimilates satellite sea temperature,
+# satellite sea level and HF-radar currents, from the Bay mesh's edge out past
+# the shelf break, Pescadero to Bodega Bay. Read by fdmr_runner.coast; the bay
+# reach reads [join] to cut itself where this reach takes over. Data only.
+#
+# Checked 28-29 Nov 2026 (#105): one cycle a day at 03 UTC, posted by about
+# 04:15 UTC; a 24-hour nowcast and a 72-hour forecast; its 3D `fields` files
+# every 3 hours (n003-n024, f003-f072). The box is cut out on the server by
+# OPeNDAP, from CO-OPS's THREDDS (ref:wcofs_thredds, about the last 30 days)
+# and before that from NCEI's archive (ref:wcofs_ncei): measured 29 Nov 2026,
+# 1.2 MB and about 3.5 s a file for this box with the 3D current, temperature
+# and salinity (32 files, 39 MB a cycle; 117 MB to fill the 14 days the first
+# time), about 0.6 MB and 8 s from NCEI without temperature and salinity (the
+# archive), against 354 MB for a whole file.
+
+reach = "coast"
+ofs = "wcofs"
+cycles = [3]            # UTC hour of its one cycle a day
+nowcast_h = 24          # each cycle's nowcast covers the 24 hours before it
+forecast_hours = 72     # and its forecast the 72 after
+output_every_h = 3      # its 3D fields every 3 hours
+days_back = 14          # the past published, like the Bay's
+
+# South, north, west, east (degrees): Pescadero (37.25 N) to past Bodega Bay,
+# for the buoy there (NDBC 46013, 38.235 N), and out past the shelf break west
+# of the Farallones (#105; the slope's bathymetry, ref:dartnell2014). On WCOFS's
+# grid (cells 3.86 km here, 40 s-levels): rho points 447-490 by 222-265, 1,276
+# of its 1,849 points water; with the bay's join, a mesh of 1,213 nodes and
+# 2,239 triangles (29 Nov 2026).
+box = [37.2, 38.3, -123.7, -122.3]
+
+# The water carried (fdmr_plugins.roms.grid): the current, temperature and
+# salinity of the top 100 m, or of the whole depth where it is shallower. The
+# box runs from the shelf, 50-150 m deep, over the slope to 3,000 m and more,
+# where a mean over the whole depth is the deep ocean's slow current: on 29
+# Nov 2026 the top 100 m moved at 0.22 m/s on the mean over the 619 nodes
+# deeper than 500 m, the whole depth at 0.07 m/s; temperature 15.2 against 4.7
+# degC. On the shelf, shallower than 100 m, it is the depth mean (ROMS's own
+# ubar, vbar: 0.6 mm/s apart on the mean over 234 nodes). FDMR's choice: deeper
+# than the water at the join (55-80 m, so both meshes carry depth means there)
+# and than the surface mixed layer offshore; a region setting, so the surface
+# view's check against radar (#111) can move it. Against the 2 km radar over
+# 24-29 Nov 2026 (118 hours), the complex correlation was 0.36 for the top
+# 100 m, 0.41 for WCOFS's own top level, 0.36 for the top 20 and 50 m and
+# 0.35 for the whole depth: the choice changes little there.
+upper_m = 100.0
+
+# The join with the bay reach (fdmr_plugins.meshjoin; specification 7.4): the
+# bay's mesh is cut `inside_m` inside NOAA's own open boundary (the arc from
+# Point Reyes past the Farallones to the coast near Pacifica, bay.toml
+# [mesh.open_sea]), where NOAA's model is weakest: no current is imposed at
+# that boundary, only the level (#105, ref:sfbofs_ctl). The issue asked for
+# 5-10 km; 7.5 km, the middle, measured on NOAA's mesh of 28 Nov 2026: 512 of
+# the bay mesh's 13,163 triangles go to this reach, and the join is 65 of its
+# edges, 62 of them shared node for node with this reach's mesh (the other
+# three, by the shore off Pacifica, lie where WCOFS's coarser coast is land).
+# The water between the line and NOAA's boundary is this reach's; both models
+# cover it, and their difference along the line is published every cycle
+# (`overlap`). The flow across the line is matched each hour in parts, one
+# per `segment_m` of the line, each an equal share of its cross-section (the
+# bay's flow by its own edges). Tried on 29 Nov 2026: parts of 5 km of line
+# (19 parts, some of one or two edges) made the solve for each hour's added
+# flows ill-conditioned (up to 0.93 m/s added); 15 km (6 parts) added 2
+# mm/s at the median node and hour, 7 cm/s at the 95th percentile, most
+# along the line's shallow south leg off Pacifica, where NOAA's Bay model
+# carries the alongshore current toward the Gate that WCOFS's coarse coast
+# barely has. The water's temperature and salinity meet the bay's along the
+# line, the difference fading out over `seam_m` through the water (2 km at
+# the Delta's join; 5 km here, a bit more than one of WCOFS's cells).
+[join]
+partner = "bay"
+inside_m = 7500.0
+segment_m = 15000.0
+seam_m = 5000.0
+
+# Temperature and salinity also in layers, as the bay's (bay.toml [layers]):
+# thirds of the water carried, surface first.
+[layers]
+scheme = "sigma"
+bounds = [0.0, 0.333333, 0.666667, 1.0]
+names = ["surface", "middle", "bed"]
+
+# Past WCOFS's 72 hours (fdmr_plugins.fvcom.extend): at every node, tides plus
+# a drift that follows the wind, fitted to the model's own record: every
+# output time over the year before (`fit_days`; fetched once, newest first,
+# 2,920 times at 0.63 MB, 1.8 GB in all, mostly from NCEI's archive: on 29 Nov
+# 2026 the newest 400 took 10 minutes, an earlier batch from NCEI alone 4.5 a
+# minute; runner/README.md), with the tides
+# the record can tell apart (extend.resolvable: from 28 days on, M2, K1, S2,
+# O1, N2 and the rest as the record grows). No outflow term: offshore the
+# current that is not tide is the wind's (#106). Not fitted on less than
+# `min_days`.
+[extension]
+fit_days = 365
+min_days = 28
+
+# The wind term, as the bay's (bay.toml [extension.wind]): WCOFS's own wind at
+# NDBC buoy 46026's place, 18 nmi west of the Golden Gate, then the Weather
+# Service's forecast in its cell there (MTR 70,107), then the record's mean.
+# Memory 12 hours as the bay's (ref:largier1993); every run scores it on the
+# last `test_days` held out (`extension_check`).
+[extension.wind]
+name = "San Francisco buoy, 18 nmi west (NDBC 46026)"
+lon = -122.838
+lat = 37.75
+forecast = { office = "MTR", x = 70, y = 107 }
+memory_h = 12.0
+test_days = 28
+
+# Checks, published every cycle (`buoy_checks`): the sea's surface temperature
+# at the three NDBC buoys in the box against WCOFS's top level at the nearest
+# node. Positions: NDBC's station pages (as overlays.toml, whose fetch keeps
+# their readings).
+[[checks.buoys]]
+source = "ndbc"
+site = "46026"
+name = "San Francisco buoy, 18 nmi west (NDBC 46026)"
+lon = -122.838
+lat = 37.75
+
+[[checks.buoys]]
+source = "ndbc"
+site = "46012"
+name = "Half Moon Bay buoy (NDBC 46012)"
+lon = -122.881
+lat = 37.356
+
+[[checks.buoys]]
+source = "ndbc"
+site = "46013"
+name = "Bodega Bay buoy (NDBC 46013)"
+lon = -123.317
+lat = 38.235
+
+# The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the
+# top metre), as the bay's offshore check (bay.toml [[currents_checks]]): its
+# cells hold data out to -123.59 W (#105). WCOFS assimilates HF radar
+# currents (ref:kurapov2022), so this is not independent of the model. A
+# cell counts if a node lies within `near_m` (the nodes are 3.9 km apart).
+# Scored as a whole and in boxes (south, north, west, east): north of the
+# join, the join's own water, south of it, and past the shelf break.
+[currents_check]
+name = "Coastal reach, 2 km radar"
+server = "https://coastwatch.pfeg.noaa.gov/erddap"
+dataset = "ucsdHfrW2"
+box = [37.2, 38.3, -123.7, -122.3]
+near_m = 2000.0
+regions = [
+  { name = "Point Reyes to Bodega", box = [38.0, 38.3, -123.4, -122.8] },
+  { name = "the join's water", box = [37.55, 38.0, -123.1, -122.85] },
+  { name = "Half Moon Bay to Pescadero", box = [37.2, 37.55, -122.9, -122.3] },
+  { name = "past the shelf break", box = [37.2, 38.3, -123.7, -123.2] },
+]

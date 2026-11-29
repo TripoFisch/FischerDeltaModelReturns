@@ -31,6 +31,18 @@ flow_source = "noaa-ofs:sfbofs"
 certainty = { solid_days = 2, floor = 0.2 }   # certainty 1 to the end of NOAA's 48-hour SFBOFS forecast (bay.toml forecast_hours), then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2)
 
 [[reaches]]
+id = "coast"
+name = "The coast, Pescadero to Bodega Bay, out past the shelf break"
+kind = "coastal-field"   # coast.toml; fdmr_runner.coast
+flow_source = "noaa-ofs:wcofs"
+# Certainty 1 to the end of WCOFS's 72-hour forecast, then falling to 0.2 by
+# day 7, sooner than the Bay's (day 14): past the forecast the open coast's
+# current that is not tide follows the wind, and past the Weather Service's
+# week of wind forecast the extension has only the year's mean wind. Set by
+# hand, as every reach's (specification 8.2; issue #113).
+certainty = { solid_days = 3, floor = 0.2, floor_days = 7 }
+
+[[reaches]]
 id = "canals"
 name = "Export canals, from the Delta's pumps"
 kind = "canal-network"   # canals.toml; fdmr_runner.canals
@@ -219,6 +231,11 @@ at = "the Cache Creek Settling Basin's outlet, above Woodland"
 from = "delta"
 to = "bay"
 at = "Chipps Island line"
+
+[[handoffs]]
+from = "bay"
+to = "coast"
+at = "a line 7.5 km inside NOAA's Bay model's open boundary (coast.toml [join])"
 
 [[handoffs]]
 from = "delta"

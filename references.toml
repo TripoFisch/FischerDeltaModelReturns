@@ -234,6 +234,49 @@ url = "https://tidesandcurrents.noaa.gov/ofs/publications/CO-OPS_Techrpt_097_WCO
 note = "The full author list is on the report's title page."
 checked = "PDF read 29 Nov 2026 (forcing and data assimilation)"
 
+[wcofs_ncei]
+authors = "NOAA National Centers for Environmental Information (NCEI)"
+year = 2026
+title = "NCEI THREDDS: archive of WCOFS model files by OPeNDAP (2021 onward; nowcast fields, about 10 days behind)"
+kind = "data"
+url = "https://www.ncei.noaa.gov/thredds/catalog/model-wcofs-files/catalog.html"
+checked = "OPeNDAP subset of fields.n003 of 29 Nov 2025 read, 29 Nov 2026 (0.50 MB, 8 s)"
+
+[dap2]
+authors = "Gallagher, J., Potter, N., Sgouros, T., Hankin, S., and Flierl, G."
+year = 2007
+title = "The Data Access Protocol - DAP 2.0"
+kind = "standard"
+in = "NASA Earth Science Data Systems, ESE-RFC-004.1.1"
+url = "https://www.earthdata.nasa.gov/s3fs-public/imported/ESE-RFC-004v1.1.pdf"
+checked = "PDF found 29 Nov 2026; the binary answer read as CO-OPS's and NCEI's servers send it"
+
+[shchepetkin2005]
+authors = "Shchepetkin, A. F., and McWilliams, J. C."
+year = 2005
+title = "The regional oceanic modeling system (ROMS): a split-explicit, free-surface, topography-following-coordinate oceanic model"
+kind = "paper"
+in = "Ocean Modelling 9(4), 347-404"
+doi = "10.1016/j.ocemod.2004.08.002"
+checked = "Crossref record of the DOI, 29 Nov 2026"
+
+[roms_set_depth]
+authors = "ROMS developers (myroms.org)"
+year = 2026
+title = "ROMS source code, ROMS/Nonlinear/set_depth.F: the depths of the s-levels for Vtransform 1 and 2"
+kind = "software"
+url = "https://github.com/myroms/roms/blob/develop/ROMS/Nonlinear/set_depth.F"
+checked = "Read 29 Nov 2026 (lines 147-219: z_w for Vtransform 1 and 2)"
+
+[deboor1978]
+authors = "de Boor, C."
+year = 1978
+title = "A Practical Guide to Splines"
+kind = "book"
+in = "Applied Mathematical Sciences 27, Springer, New York"
+doi = "10.1007/978-1-4612-6333-3"
+checked = "Crossref record of the DOI, 29 Nov 2026 (chapter IV, cubic spline interpolation, not-a-knot end condition)"
+
 [cdip142]
 authors = "Coastal Data Information Program (CDIP), Scripps Institution of Oceanography"
 year = 2026
@@ -807,6 +850,16 @@ in = "Computers & Geosciences 28(8), 929-937"
 doi = "10.1016/S0098-3004(02)00013-4"
 checked = "Crossref record of the DOI, 26 Nov 2026"
 
+[wooster1969]
+authors = "Wooster, W. S., Lee, A. J., and Dietrich, G."
+year = 1969
+title = "Redefinition of salinity"
+kind = "paper"
+in = "Limnology and Oceanography 14(3), 437-438"
+doi = "10.4319/lo.1969.14.3.0437"
+note = "The relation between salinity and chlorinity adopted by the Joint Panel on Oceanographic Tables and Standards: S = 1.80655 Cl, both in parts per thousand."
+checked = "Crossref record of the DOI (title, authors, volume, pages), 29 Nov 2026; the paper itself not read"
+
 [unesco1981]
 authors = "UNESCO"
 year = 1981
@@ -1297,6 +1350,74 @@ kind = "data"
 in = "PDOK, the Dutch government's open geodata service; CC0 1.0"
 url = "https://api.pdok.nl/rws/nationaal-wegenbestand-vaarwegen/ogc/v1"
 checked = "Read by the model runner (vaarwegvakken, kmmarkeringen), 26 Nov 2026"
+
+[pdok_top10nl]
+authors = "Kadaster"
+year = 2026
+title = "BRT TOP10NL: the topographic map of the Netherlands at 1:10,000, water polygons (waterdeel_vlak), OGC API through PDOK"
+kind = "data"
+in = "PDOK, the Dutch government's open geodata service; CC BY 4.0"
+url = "https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1"
+checked = "Read by fdmr_runner.channel_measure (waterdeel_vlak, typewater waterloop), 29 Nov 2026; licence from the API's landing page"
+
+[rws_bodemhoogte]
+authors = "Rijkswaterstaat"
+year = 2026
+title = "Bathymetrie Nederland - binnenwateren 1 mtr (bodemhoogte_1mtr): measured bed levels of the inland and coastal waters on a 1 m grid, m above NAP"
+kind = "data"
+in = "Rijkswaterstaat geoservices (ArcGIS MapServer, identify); CC0"
+url = "https://geo.rijkswaterstaat.nl/arcgis/rest/services/GDR/bodemhoogte_1mtr/MapServer"
+checked = "Read by fdmr_adapters.rws_bathymetry for the Rhine-Meuse tidal network's sections (rasters on NAP only), 29 Nov 2026; licence from the data register record"
+
+[rws1984lph]
+authors = "Rijkswaterstaat, Directie Benedenrivieren"
+year = 1984
+title = "Het lozingsprogramma voor de Haringvlietsluizen en de daarmee gerelateerde waterbeweging (LPH '84)"
+kind = "report"
+in = "Rijkswaterstaat; open.rijkswaterstaat.nl"
+url = "https://open.rijkswaterstaat.nl/publish/pages/150780/161203lph.pdf"
+note = "p. 5: the programme set by the Rhine's discharge at Lobith alone, the Nieuwe Waterweg held to at least 1500 m3/s where it can be, abstractions of 30 (Hollandsche IJssel) and 50 m3/s (Volkerak locks); p. 6: closed below 1100 m3/s but for culverts of about 10 m3/s, 25 m2 to 1700 m3/s, a growing opening to fully open at 9500 m3/s, from the discharge a day to a day and a half before, only while the sea is lower; appendix 2: the opening (m2) against the discharge. In Dutch; scanned."
+checked = "The report read: pp. 4-6, 12 and appendix 2 (the curve read off at 500-1000 m3/s steps, +-50 m2), 29 Nov 2026"
+
+[paalvast2016kier]
+authors = "Paalvast, P."
+year = 2016
+title = "Monitoringsplan ecologie project Kierbesluit"
+kind = "report"
+in = "Ecoconsult, report 2016-01"
+url = "https://www.vliz.be/imisdocs/publications/ocrd/301848.pdf"
+note = "Section 2.1: the Haringvliet sluices under the Kier (HOP, after van Leeuwen et al. 2004): opened on the ebb from a Rhine discharge of 1200 m3/s, ebb openings larger than LPH'84's between 1400 and 3000 m3/s (a figure only), and on the flood from 1500 m3/s, the flood openings' maxima by discharge (a-h: 123 m2 to 1800 m3/s up to 1200 m2 above 4400 m3/s). In Dutch."
+checked = "The report read: sections 1 and 2.1, 29 Nov 2026"
+
+[rws_haringvlietsluizen]
+authors = "Rijkswaterstaat"
+year = 2026
+title = "Haringvlietsluizen"
+kind = "web"
+in = "rijkswaterstaat.nl, Deltawerken"
+url = "https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/deltawerken/haringvlietsluizen"
+note = "17 discharge openings, each 56.5 m wide, 34 gates, operated by the discharge at Lobith (and of the Meuse)."
+checked = "The page read, 29 Nov 2026"
+
+[rws_maeslantkering]
+authors = "Rijkswaterstaat"
+year = 2026
+title = "Maeslantkering"
+kind = "web"
+in = "rijkswaterstaat.nl, Deltawerken"
+url = "https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/deltawerken/maeslantkering"
+note = "The barrier's closing levels: NAP +3.0 m at Rotterdam and NAP +2.9 m at Dordrecht; it then closes automatically."
+checked = "The page read, 29 Nov 2026"
+
+[vanmierlo2008jamm]
+authors = "van Mierlo, T., van Zetten, J., and Visser, T."
+year = 2008
+title = "JAMM2008: Jaarlijkse Actualisatie Modellen Maas 2006, 2007 en 2008"
+kind = "report"
+in = "Deltares, report Q4556, for Rijkswaterstaat Waterdienst; December 2008"
+url = "https://open.rijkswaterstaat.nl/publish/pages/19728/jamm2008.pdf"
+note = "Table 3.5 (pp. 64-71): the calibrated and synthesis main-channel (zomerbed) Chezy coefficients of SOBEK-Maas J04_43 per roughness stretch, Eijsden to Keizersveer, at discharge levels 0 to 4600 m3/s (permanent flows and the 2002-2003 floods). In Dutch."
+checked = "The report read: section 3.4 and table 3.5, 29 Nov 2026"
 
 [osm]
 authors = "OpenStreetMap contributors"

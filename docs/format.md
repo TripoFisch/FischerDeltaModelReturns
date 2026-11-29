@@ -92,6 +92,7 @@ Each day in `days` has `<day>.views.fdf`, a 3D field file (dims 3, `layers` 2, e
 
 **Checks published with a reach.** A reach entry may also carry how its model compared with measurements this cycle, for anyone to read. A reader that does not use them ignores them.
 
+- `station_checks` (a network built from open data, fdmr_runner.network_run): over the run's last 7 days, the model at each of the network's stations against its 10-minute readings: `site`; for a level station `level_readings`, `level_rmse_m`, `level_bias_m` (model less measured, m on the network's datum) and `range_ratio` (the daily high less low, model over measured); for a chloride station `chloride_readings`, `chloride_median_measured` and `chloride_median_model` (mg/L). Its entry also carries `run`: the solver's `seconds`, `steps`, `dt_s`, `from` (the run's start, before the published window: it settles there) and `barrier_closings` (each storm barrier's closings in the run). The network's geometry names each element and junction (`name`, the network file's ids).
 - `net_checks` (a network reach): for each gauge, the model's net flow (its flow through the gauge's channel, Godin-filtered) against the gauge's own tidally filtered flow, as daily means over the last 14 days. Each entry has `name`, `site`, `channel`, `days`, `measured_mean`, `model_mean`, `mean_difference` and `daily_mae`, in m³/s.
 - `sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's relation (`relation`), over the last 14 days: `name`, `site`, `channel`, `hours`, `measured_mean`, `model_mean`, `instant_mae`, `tidal_mae` (25-hour means), `measured_range`, in mg/L (`unit`).
 - `overlap` (a mesh reach fed by a network): both models' flow across the join before correction. It gives `net` (the mean) and `tidal` (the standard deviation about it), in m³/s.
@@ -135,6 +136,17 @@ The index also gives `timezone`, the region's own clock for the page's dates (is
 Each night's log, `nightly/<date>.json` beside the cycles (with `nightly/index.json`, whose `logs` lists the dates, newest first), gives `date`, `generated`, `model_version`, `hindcast` (`as_of`, `cycle`, `kept`, `reaches`, what was `not_hindcast`), each `steps` of the night (`step`, `ok`, `seconds`, the last lines of its output) and `score`, the ledger's scores as in `skill.json`.
 
 Each night also writes `validation/forecasts.json` beside the cycles (fdmr_runner.ledger.forecast_days, issues #103 and #131): how each day's forecast of each later day did over the last 30 days, per check point. It gives `generated`, `window_days`, `region`, `days` ("UTC"), `error` ("modelled less observed"), `points` (each `reach`, `source`, `site`, `parameter`, `name`), `columns` and `rows`. There is one row per point, kind of cycle (`live` or `hindcast`), `issue_day` (the UTC day of the cycle that made the forecast) and `target_day` (the day forecast), with `lead_days` between them. Each row has the standard measures of the prediction against the readings (`n`, `bias`, `rmse`, `crmse`, `correlation`, `nse`, `willmott`; fdmr_plugins.measures), persistence's on the same pairs (`persistence_n`, `persistence_rmse`, `skill_vs_persistence`), and the source model's where the reach publishes one (`source_n`, `source_bias`, `source_rmse`, `skill_vs_source`). A missing value is null. `versions` names the model that made each issue day's forecasts: per UTC day and kind, each distinct `model_version` of the cycles kept that day (from their own index.json).
+
+Beside it, each night writes `validation/series.json` (fdmr_runner.ledger.station_series, issue #146): each scored check point hour by hour over the same 30 days, for the validation page's drill-down. Only points with a prediction scored in the window are in it. It gives:
+- `format` ("fdmr-station-series"), `version` ([0, 1]), `generated`, `window_days`, `region` and `days` ("UTC");
+- the hourly axis: `start` (UTC seconds, on the hour), `step` (3600) and `hours`;
+- `leads_h`: the hours ahead the ledger keeps, hourly to 48 and six-hourly to 360;
+- `points`, each with `reach`, `source`, `site`, `parameter` and `name` (as in `forecasts.json`), and:
+  - `q`: the step its values are kept to, in the parameter's stored units. It is the largest 1, 2 or 5 times a power of ten that is at most 1/200 of the spread of the point's values;
+  - `measured`: one value per hour of the axis, the reading nearest that hour within 30 minutes;
+  - `forecasts`: one per kind of cycle (`live`, `hindcast`) and issue day, from the first cycle kept that UTC day. Each gives `kind`, `issue_day`, `cycle` (UTC seconds), `persistence` (the last reading at the cycle's time, within 6 hours, held), `values` (one per `leads_h`, at `cycle` plus that many hours, up to the last hour that has come) and, where the reach publishes its source model, `source_less_forecast` (the source model's value less ours, at the same hours).
+
+Every value is a whole number of `q`, and null where there is none. Each list (`measured`, `values`, `source_less_forecast`) is given as changes: each number is that value less the last value given before it in the list (the first less 0), and nulls are skipped. A reader adds them up and multiplies by `q`. `persistence` is given whole.
 
 The cycle's `skill.json` (index `skill`) scores the prediction ledger (fdmr_runner.ledger, issue #9). Four times a day a cycle's predictions are kept at every check point (each map station a model covers, for the quality it measures; each river gauge below a release, flow; each network flow check that names its channel, flow), hourly to 48 hours ahead and six-hourly to 15 days, with the cycle's own index.json (without its large arrays) as the record of how it was made. Each kept prediction whose time has come is set against the reading nearest its time, within 30 minutes. `skill.json` gives, over the last `window_days` (30), the `cycles` kept (and `cycles_by_kind`: `live`, or `hindcast`, a run made afterwards as of a past time), and `groups`: per `kind`, `reach`, `parameter` and `lead` band (0-6 h, 6-24 h, 1-2 days, 2-5 days, 5-15 days) the `pairs`, `mean_misfit` and `rms_misfit`, measured less predicted, in the parameter's stored units (m3/s, degC, uS/cm, psu), with `rms_persistence` (the benchmark that nothing changes: the last reading at the cycle's time, held) and `skill_vs_persistence` (1 - RMS / persistence's RMS; above 0 beats it); and `points`, the same per check point (`reach`, `source`, `site`, `parameter`, `name`, `leads`, keyed by kind and band). `kept_this_cycle` is how many values this cycle added to the ledger (0 between the four a day).
 
@@ -241,7 +253,7 @@ Each day's `<day>.fdf` has one element per node, `u` and `v` (m/s, depth-average
 
 Here, parcels passing the end of the `river` reach enter the `delta` network at junction 330, in the channel that starts there, at the moment they arrived, with their mass.
 
-A river reach may also end on another, as a tributary joins a river: `{ "from": "feather", "to": "river", "at_m": 354012.3 }`. Parcels passing its end enter the other reach `at_m` metres along it.
+A river reach may also end on another, as a tributary joins a river: `{ "from": "feather", "to": "river", "at_m": 354012.3 }`. Parcels passing its end enter the other reach `at_m` metres along it. A river that divides in two (a bifurcation) has two such handoffs, each with a `share`, the measured part (0 to 1) of its water entering that branch at the cycle's time, the two summing to 1: `{ "from": "bovenrijn", "to": "waal", "at_m": 0.0, "share": 0.66 }`. Each parcel passing its end is cut in two by mass, one part into each branch.
 
 Where a network reach meets a mesh reach that covers some of its water (the Delta and the Bay), the join is a line, the mesh's edge, and runs both ways:
 
@@ -256,6 +268,18 @@ Where a network reach meets a mesh reach that covers some of its water (the Delt
 - `junctions`: any junction inside the mesh where one of the network's own channels, wholly outside, meets an owned one: it serves as that channel's cut, at its end (`element`, entered at its upstream end for `fraction` 0, downstream for 1). Here `node` is the junction's index in the network geometry's `nodes` list and `id` its id; everywhere else in the format (a handoff's `node`, `outlets`, `links`, `exports`, a pool's `nodes`, an element's `up` and `down`) a junction is named by its id.
 
 The model runner makes the mesh's flow through its edges by each cut equal the network's flow in that channel at the cut, hour by hour, and the mesh's water quality meet the network's there (specification 7.4; published as the mesh reach's `outflow_correction` and `quality_seam`).
+
+Where two mesh reaches meet along a line (the Bay and the coast, #113; `fdmr_plugins.meshjoin`), each mesh's geometry lists its edges on the line under the other's id, and the two lists are the same edges, node for node, in one plane (the coastal mesh's `x`, `y` are the Bay mesh's own coordinates). The join is listed for the record:
+
+```json
+{ "from": "bay", "to": "coast", "meshes": true, "edges": 65, "shared": 62 }
+```
+
+- `edges`: the inner mesh's edges on the line; `shared`: those the outer mesh has too, at the same places. At the line's ends, where each model draws its own coastline, an edge may have no partner: what crosses it enters the other mesh at the nearest place on it, within 5 km.
+
+A parcel or flow particle crossing an edge on the line enters the other mesh at the same point. The model runner makes the outer mesh's flow across each part of the line the inner's, hour by hour, and its water quality meet the inner's along it (specification 7.4; published as the coastal reach's `join_correction`, `quality_seam` and `overlap`).
+
+A coastal reach (kind `coastal-field`) is a mesh reach like the Bay's. Its `u`, `v`, `temperature` and `salinity` are those of the water carried, the top 100 m or the whole depth where shallower (regions/<id>/coast.toml `upper_m`), and its `depth_m` and `depth` that water's depth; its layers are thirds of that water. Its fields are its model's 3-hourly output filled to each hour (`fdmr_plugins.roms.fields`).
 
 Where a network's pumps feed canals (a reach of kind `canal-network`), the join lists `outlets` instead:
 
@@ -324,6 +348,7 @@ Only the owner can send it to the runner. The owner's key is entered once in the
 
 The validation page (`/sturgeon/<region>/validation/`) reads:
 - the region's `validation/forecasts.json`;
+- its `validation/series.json`, once a station is picked;
 - its current `index.json`;
 - its experiments: `experiments/index.json` and each `<name>.json`;
 - `ui/public/validation.json`, the catalogue of its checks, written by `tools/review_data.py` from `tools/validation/checks.toml`.

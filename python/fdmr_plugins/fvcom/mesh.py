@@ -497,3 +497,17 @@ def diffusivity(c: Coarse, hours: dict[int, dict]) -> np.ndarray:
         shear += ELDER * depth * math.sqrt(DRAG) * speed
         n += 1
     return okubo + (shear / n if n else 0.0)
+
+
+def subset(c: Coarse, keep_tri: np.ndarray) -> tuple[Coarse, np.ndarray]:
+    """The coarse mesh cut to the triangles in `keep_tri` (a mask), its nodes
+    renumbered; the fine triangles and nodes the cut-off nodes stood for
+    belong to none. Returns the mesh and each kept node's old index."""
+    used = np.unique(c.tri[keep_tri])
+    remap = np.full(len(c.x), -1)
+    remap[used] = np.arange(len(used))
+    own = lambda a: np.where(a >= 0, remap[np.maximum(a, 0)], -1)  # noqa: E731
+    out = Coarse(fine_node=c.fine_node[used], lon=c.lon[used], lat=c.lat[used], x=c.x[used], y=c.y[used], tri=remap[c.tri[keep_tri]],
+                 depth=c.depth[used], el_owner=own(c.el_owner), node_owner=own(c.node_owner), el_area=c.el_area, node_area=c.node_area,
+                 node_depth=None if c.node_depth is None else c.node_depth[used], el_near=None if c.el_near is None else c.el_near[used])
+    return out, used

@@ -341,6 +341,7 @@
   const fmt = (s: number) =>
     new Date(s * 1000).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: ready?.timezone ?? "UTC", timeZoneName: "short" }); // the region's own clock (#67)
 
+  const drawn = new Set<string>();
   function onFrame(f: Frame) {
     // A frame the engine sent of its own accord, or one answering an older
     // request, is drawn but does not move the clock or free the loop.
@@ -350,6 +351,9 @@
     } else if (f.seq === undefined && !busy) {
       t = f.t;
     }
+    // When the water first showed, and each mesh's (#133): performance marks, for measuring the load.
+    if (!drawn.has("")) { drawn.add(""); performance.mark("fdmr-first-frame"); }
+    for (const m of f.meshes) if (!drawn.has(m.id) && m.particleTriangle.length) { drawn.add(m.id); performance.mark(`fdmr-mesh-${m.id}`); }
     balance = f.massBalance;
     fickianM = f.fickianM;
     substance = f.substance ?? null;

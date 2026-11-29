@@ -1,0 +1,44 @@
+# Meuse, Eijsden to the Lith weir: a river reach (region.toml, reach maas).
+# Block descriptor (docs/contract.md, section 1). Its numbers stay in the region file; each value points at them.
+
+[block]
+id = "maas"
+type = "river-reach"
+contract = "0.1"
+dims = 1
+reach = "maas"
+
+[block.laws]
+flow = "gauge-blend-lag-route"
+channel = "wide-channel-uniform-flow"
+"travel-time" = "measured-release-waves"
+dispersion = "cross-channel-shear"
+release = "held-or-rule"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+line = { file = "maas.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
+gauges = { file = "region.toml", at = "gauges[reach=maas]", source = "ref:rws_ddapi" }
+channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
+certainty = { file = "region.toml", at = "reaches[id=maas].certainty", source = "docs/specification.md", note = "set by hand (specification 8.2)" }
+
+# Ports. Every join is one-way today: the side the water leaves takes-level, the side
+# it enters takes-flow, and no level is handed back (docs/contract.md, section 9).
+
+[[block.port]]
+id = "release"
+joins = "boundary:inflow:rws-eijsden.grens"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Meuse at Eijsden"
+
+[[block.port]]
+id = "mouth"
+joins = "tidal:node:14"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "The Lith weir: into the tidal network at Heusden."

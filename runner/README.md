@@ -65,7 +65,15 @@ each region in turn. A region's failure does not stop the next.
 - **delta**, at 20 past 00, 06, 12 and 18 UTC: the same, and for a region
   with DSM2 (`regions/<id>/dsm2.toml`) its DSM2 run (HYDRO, then QUAL's
   salinity and temperature and GTM's sediment side by side), the export
-  canals and NOAA's Bay forecast (`bay.toml`). Then the shadow: our own
+  canals and NOAA's Bay forecast (`bay.toml`), then the coast past it,
+  NOAA's West Coast forecast joined to the Bay (`coast.toml`, #113: about
+  40 MB fetched a day, 1.5 minutes, 0.2 GB of memory; its archive grows by
+  at most 64 output times a run). Its first year of archive, for the
+  extension past 72 hours, is fetched once by hand, outside the cycle and
+  newest first (0.63 MB an output time, 1.8 GB for the year; from 40 a
+  minute down to 4.5 a minute from NCEI's archive, so one to ten hours; the
+  fit starts once 28 days are in): `nice ~/venv/bin/python -m fdmr_runner.coast ~/fdmr/regions/<id>
+  /srv/fdmr-data/coast/<id> --archive` (no `--publish`). Then the shadow: our own
   solver beside HYDRO, with QUAL on its flows (`fdmr_runner.shadow`, #120).
   HYDRO stays the published model. The shadow is stopped after 15 minutes
   (`timeout 900`) and never fails the cycle; a failure is recorded in the

@@ -81,6 +81,8 @@ export interface Handoff {
   node?: number;
   /** A river reach ending on another: where along it, m. */
   at_m?: number;
+  /** A river dividing in two: the share (0 to 1) of its water entering this branch, measured at the cycle's time. */
+  share?: number;
   /** A network meeting a mesh: the channels lying wholly in the mesh's water. */
   owned?: number[];
   cuts?: Cut[];

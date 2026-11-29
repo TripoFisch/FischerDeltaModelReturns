@@ -119,10 +119,12 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                  Maths("saint-venant-preissmann",
                        "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point "
                        "implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by "
-                       "the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver)",
+                       "the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; "
+                       "a network built from open data, #23: fdmr_plugins.open_network)",
                        "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and "
                        "rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)",
-                       "crates/fdmr-math saint_venant, fdmr_plugins.tidal_network, fdmr_plugins.dsm2.driver, fdmr_plugins.dsm2.ours")],
+                       "crates/fdmr-math saint_venant, fdmr_plugins.tidal_network, fdmr_plugins.dsm2.driver, fdmr_plugins.dsm2.ours, "
+                       "fdmr_plugins.open_network")],
         "salinity": [Maths("dsm2-qual-ec", "Advection-dispersion of conductance (EC) along the channels and through junctions and reservoirs",
                            "California DWR, DSM2 QUAL (ref:dsm2)", "fdmr_plugins.dsm2.study"),
                      Maths("network-advection-dispersion",
@@ -227,6 +229,35 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                      "softening empirical, FDMR: judged every cycle on stations left out of the spread (fdmr_runner.bay)",
                                      "fdmr_runner.bay correct_quality, fdmr_plugins.fvcom.correct")],
     },
+    # A coastal ROMS model's output as a mesh reach, joined inside a bay mesh's
+    # open boundary (issue #113).
+    "coastal-field": {
+        "flow": [Maths("noaa-roms-forecast",
+                       "NOAA's operational ROMS forecast for the coast, cut to the region's box: each water cell split into two "
+                       "triangles; the current, temperature and salinity of the water carried (the top `upper_m`, or the whole "
+                       "depth where shallower), each s-level weighted by its share of it; temperature and salinity also in the "
+                       "region's layers (layer-remap)",
+                       "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
+                       "s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)",
+                       "fdmr_plugins.roms")],
+        "time-steps": [Maths("spline-between-outputs",
+                             "The model's 3-hourly output filled to every hour: the current and level by a not-a-knot cubic spline "
+                             "through the output times, temperature, salinity and wind by straight lines",
+                             "Cubic spline interpolation (de Boor 1978, ref:deboor1978); checked against the model's own hourly level "
+                             "(2.2 cm mean miss against a tide of 0.59 m, 29 Nov 2026)",
+                             "fdmr_plugins.roms.fields between")],
+        "join-correction": [Maths("mesh-join-match",
+                                  "The coastal mesh's flow across its join with the bay mesh, part by part, made the bay's each hour",
+                                  "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
+                                  "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
+                                  "fdmr_plugins.meshjoin, fdmr_plugins.fvcom.correct match_crossings")],
+        "extension": [Maths("tides-plus-wind-fit",
+                            "Past the model's 72 hours: at each node a least-squares fit of the tidal constituents the record can tell "
+                            "apart and of the wind's remembered pseudo-stress",
+                            "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002); Rayleigh's criterion "
+                            "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
+                            "fdmr_plugins.fvcom.extend")],
+    },
     "canal-network": {
         "flow": [Maths("export-carried", "The network's own export at the intake, the same all along the canal",
                        "Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)", "fdmr_plugins.canal, fdmr_runner.canals")],
@@ -266,6 +297,9 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                             "(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)", "crates/fdmr-math parcel.rs, crates/fdmr-compute")],
         "salinity-from-conductance": [Maths("pss-78", "Practical salinity from specific conductance", "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
                                             "crates/fdmr-math salinity.rs")],
+        "salinity-from-chloride": [Maths("knudsen-chlorinity", "Salinity from chloride, S = 1.80655 Cl (chlorinity in g/kg; a "
+                                         "litre of the water taken as a kilogram)",
+                                         "Wooster, Lee and Dietrich 1969 (ref:wooster1969)", "fdmr_runner.network_run salinity_from_chloride")],
         "decay": [Maths("first-order", "First-order decay by half-life", "First-order reaction kinetics (Chapra 1997, ref:chapra1997)",
                         "crates/fdmr-math decay.rs")],
         # A released substance's weathering (#32): crates/fdmr-math fate.rs, its numbers in substances/.
@@ -441,7 +475,9 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-math/src/saint_venant/tests.rs::a_tide_in_a_closed_channel_stands_as_linear_theory_says",
         "crates/fdmr-math/src/saint_venant/tests.rs::each_channels_water_changes_by_its_time_weighted_end_flows",
         "python/tests/test_dsm2_driver.py::test_drive_forcing_units_signs_weighting_and_gates",
+        "python/tests/test_open_network.py::test_a_tide_and_a_river_run_through_a_small_network",
         "check: Delta flows and levels against USGS and CDEC stations, each cycle (check.html)",
+        "check: Rhine-Meuse tidal levels against Rijkswaterstaat's stations, a held-out fortnight (tools/validation/rhine_meuse_tidal)",
     ),
     "dsm2-hydro": (
         "python/tests/test_dsm2.py::test_gate_states_from_tidal_flow_through_the_gate",
@@ -478,6 +514,26 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "check: the Bay's currents, levels, salinity and temperature against stations, each cycle (check.html)",
     ),
     "network-outflow-match": ("python/tests/test_fvcom.py::test_the_outflow_correction_in_a_channel_is_q_over_the_cross_section",),
+    "noaa-roms-forecast": (
+        "python/tests/test_roms.py::test_s_levels_follow_roms_transforms",
+        "python/tests/test_roms.py::test_the_water_carried_is_the_depth_mean_where_shallow",
+        "python/tests/test_roms.py::test_a_current_on_the_faces_is_turned_east_and_north",
+        "python/tests/test_roms.py::test_each_water_cell_is_two_triangles",
+        "check: the coast's sea temperature against NDBC 46026, 46012 and 46013, currents against HF radar, level against "
+        "the satellites' sea level, each cycle (coast reach.json)",
+    ),
+    "spline-between-outputs": (
+        "python/tests/test_roms.py::test_hours_between_outputs_follow_a_tide",
+    ),
+    "mesh-join-match": (
+        "python/tests/test_roms.py::test_the_meshes_meet_node_for_node_along_the_join",
+        "python/tests/test_roms.py::test_the_outer_mesh_carries_the_inner_meshs_flow_across_the_join",
+        "crates/fdmr-compute/src/region.rs::a_parcel_crosses_from_one_mesh_to_the_other_and_back",
+    ),
+    "tides-plus-wind-fit": (
+        "python/tests/test_roms.py::test_a_short_record_fits_only_the_tides_it_can_tell_apart",
+        "python/tests/test_fvcom.py::test_the_extension_joins_the_forecast_without_a_jump",
+    ),
     "tides-plus-outflow-fit": (
         "python/tests/test_fvcom.py::test_the_fit_recovers_tides_and_drift_from_two_hourly_samples",
         "python/tests/test_fvcom.py::test_the_extension_joins_the_forecast_without_a_jump",
@@ -507,6 +563,7 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-compute/src/mesh/mod.rs::an_even_start_stays_even_where_the_diffusivity_varies",
         "crates/fdmr-compute/src/river.rs::mass_balances_with_decay_and_outflow",
     ),
+    "knudsen-chlorinity": ("python/tests/test_network_run.py::test_salinity_from_chloride_is_knudsens",),
     "pss-78": ("crates/fdmr-math/src/salinity.rs::delta_waters_read_sensibly",),
     "conservative-overlap": (
         "python/tests/test_layers.py::test_remapping_keeps_the_depth_integral_between_any_two_schemes",

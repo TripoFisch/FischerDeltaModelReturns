@@ -17,7 +17,10 @@ Each night (00:00 Pacific Standard Time, runner/schedule):
 3. How each day's forecast of each later day did, per check point, against
    persistence and the source model (ledger.forecast_days):
    DATA_ROOT/publish/<region>/validation/forecasts.json, for the validation
-   review page (#103, #131).
+   review page (#103, #131); and each scored station's hourly series over
+   the same 30 days, measured beside each issue day's forecast, persistence
+   and the source model (ledger.station_series):
+   DATA_ROOT/publish/<region>/validation/series.json, for its drill-down (#146).
 4. The night's log, DATA_ROOT/publish/<region>/nightly/<date>.json, and the
    list of logs, nightly/index.json, served beside the cycles (nightly.html).
 
@@ -46,7 +49,7 @@ TAIL_LINES = 60  # each step's last lines of output kept in the log: enough for 
 
 
 # Kinds of reach the nightly hindcast does not rerun yet (#66: named by the region, not here).
-NOT_HINDCAST = ("2d-field", "canal-network")
+NOT_HINDCAST = ("2d-field", "coastal-field", "canal-network")
 
 def run(cmd: list[str], log: list[dict], what: str) -> bool:
     t0 = time.time()
@@ -104,16 +107,21 @@ def main(argv: list[str] | None = None) -> int:
     score = ledger.score(db, store, now)
     # How each day's forecast of each later day did, per check point, against
     # persistence and the source model: for the validation review page (#103, #131).
+    # And each scored station's hourly series, for its drill-down (#146).
     val = data / "publish" / region.id / "validation"
-    try:
-        fc = ledger.forecast_days(db, store, now) | {"region": region.id}
-        val.mkdir(parents=True, exist_ok=True)
-        tmp = val / "forecasts.json.tmp"
-        tmp.write_text(json.dumps(fc, separators=(",", ":"), allow_nan=False), encoding="utf-8")
-        tmp.replace(val / "forecasts.json")
-        steps.append({"step": "forecasts by issue and target day", "ok": True, "rows": len(fc["rows"])})
-    except Exception as e:  # noqa: BLE001 - the night's log is written whatever happens to this
-        steps.append({"step": "forecasts by issue and target day", "ok": False, "error": str(e)[:300]})
+    for name, step, make, count in (
+            ("forecasts.json", "forecasts by issue and target day", ledger.forecast_days, lambda f: {"rows": len(f["rows"])}),
+            ("series.json", "station series", ledger.station_series, lambda f: {"points": len(f["points"])})):
+        t0 = time.time()
+        try:
+            got = make(db, store, now) | {"region": region.id}
+            val.mkdir(parents=True, exist_ok=True)
+            tmp = val / f"{name}.tmp"
+            tmp.write_text(json.dumps(got, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+            tmp.replace(val / name)
+            steps.append({"step": step, "ok": True, **count(got), "bytes": (val / name).stat().st_size, "seconds": round(time.time() - t0, 1)})
+        except Exception as e:  # noqa: BLE001 - the night's log is written whatever happens to this
+            steps.append({"step": step, "ok": False, "error": str(e)[:300]})
     db.close()
     store.close()
     live = data / "publish" / region.id / "current" / "index.json"

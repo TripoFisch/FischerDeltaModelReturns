@@ -124,3 +124,26 @@ def network_to_mesh(net_id: str, net: dict, mesh_id: str, mesh: dict) -> dict:
                 "x": round(px, 1), "y": round(py, 1),
             })
     return {"from": net_id, "to": mesh_id, "owned": owned, "cuts": cuts, "junctions": junctions}
+
+
+def mesh_to_mesh(a_id: str, a: dict, b_id: str, b: dict) -> dict | None:
+    """The join between two mesh reaches that meet along a line (the bay and
+    its coast, fdmr_plugins.meshjoin): each mesh's geometry keys its edges on
+    the line by the other's id, and the two must be the same edges, node for
+    node (by place). Written into index.json as
+
+        {"from": <inner>, "to": <outer>, "meshes": true, "edges": n,
+         "shared": edges of both, at the same places}
+
+    for the record; the compute engine passes what crosses an edge on the
+    line to the other mesh at the same point. None where the meshes do not
+    meet (neither keys edges by the other)."""
+    ea, eb = a.get("edges", {}).get(b_id, []), b.get("edges", {}).get(a_id, [])
+    if not ea or not eb:
+        return None
+
+    def places(g: dict, edges: list) -> set:
+        x, y = g["x"], g["y"]
+        return {tuple(sorted(((round(x[p], 1), round(y[p], 1)), (round(x[q], 1), round(y[q], 1))))) for p, q in edges}
+
+    return {"from": a_id, "to": b_id, "meshes": True, "edges": len(ea), "shared": len(places(a, ea) & places(b, eb))}
