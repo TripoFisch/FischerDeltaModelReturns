@@ -13,26 +13,6 @@
    "citation": "Achete, F. M., van der Wegen, M., Roelvink, D., and Jaffe, B. (2015). A 2-D process-based model for suspended sediment dynamics: a first step towards ecological modeling. Hydrology and Earth System Sciences 19(6), 2837-2857. https://doi.org/10.5194/hess-19-2837-2015",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/dsm2/sediment.py",
-     "line": 16,
-     "text": "Roelvink and Jaffe (2015, ref:achete2015), whose calibrated values the region gives"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 123,
-     "text": "\"Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 \""
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 131,
-     "text": "\"(ref:achete2015, runner/dsm2/gtm-sediment.patch)\","
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/delta.py",
-     "line": 171,
-     "text": "how += f\"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)\""
-    },
-    {
      "file": "python/fdmr_plugins/dsm2/sediment.py",
      "line": 16,
      "text": "Roelvink and Jaffe (2015, ref:achete2015), whose calibrated values the region gives"
@@ -86,16 +66,6 @@
    "checked": "FAO's page of the paper, 26 Nov 2026",
    "citation": "Allen, R. G., Pereira, L. S., Raes, D., and Smith, M. (1998). Crop Evapotranspiration: Guidelines for Computing Crop Water Requirements. FAO Irrigation and Drainage Paper 56, Food and Agriculture Organization of the United Nations, Rome. ISBN 92-5-104219-5. https://www.fao.org/4/x0490e/x0490e00.htm",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 76,
-     "text": "\"FAO-56 clear-sky sunlight (ref:allen1998fao56)\","
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/heat.py",
-     "line": 18,
-     "text": "the surface is FAO-56's clear-sky radiation (Allen et al. 1998, ref:allen1998fao56, Crop"
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 76,
@@ -167,11 +137,6 @@
    "citation": "Baek, K. O., and Lee, D. Y. (2023). Development of simple formula for transverse dispersion coefficient in meandering rivers. Water 15(17), 3120. https://doi.org/10.3390/w15173120",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 381,
-     "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 381,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
@@ -220,11 +185,6 @@
    "citation": "Berg, M., and Sutula, M. (2015). Factors Affecting the Growth of Cyanobacteria with Special Emphasis on the Sacramento-San Joaquin Delta. Southern California Coastal Water Research Project, Technical Report 869; prepared for the Central Valley Regional Water Quality Control Board and the State Water Resources Control Board; August 2015. https://amarine.com/documents/factors-affecting-the-growth-of-cyanobacteria-with-special-emphasis-on-the-sacramento-san-joaquin-delta/",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 180,
-     "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 180,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
@@ -266,11 +226,6 @@
    "checked": "USGS Publications Warehouse record, 28 Nov 2026",
    "citation": "Brand, A., Lacy, J. R., Gladding, S., Holleman, R., and Stacey, M. T. (2015). Model-based interpretation of sediment concentration and vertical flux measurements in a shallow estuarine environment. Limnology and Oceanography 60(2), 463-481. https://doi.org/10.1002/lno.10047",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 365,
-     "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 365,
@@ -521,16 +476,6 @@
    "citation": "California Department of Water Resources (2026). California Data Exchange Center (CDEC): sensor data and daily reports. https://cdec.water.ca.gov/",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/cdec.py",
-     "line": 13,
-     "text": "References: ref:cdec (references.toml)."
-    },
-    {
-     "file": "python/build/lib/fdmr_adapters/cdec_reports.py",
-     "line": 23,
-     "text": "References: ref:cdec (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/cdec.py",
      "line": 13,
      "text": "References: ref:cdec (references.toml)."
@@ -694,41 +639,6 @@
      "text": "Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2)."
     },
     {
-     "file": "python/build/lib/fdmr_plugins/dsm2/oprule.py",
-     "line": 4,
-     "text": "language (DSM2 v8.5.1's `oprule` library and `oprule_interface`; ref:dsm2)."
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/dsm2/sediment.py",
-     "line": 1,
-     "text": "\"\"\"Suspended sediment with DSM2's General Transport Model (issue #16; ref:dsm2)."
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/dsm2/tidefile.py",
-     "line": 4,
-     "text": "What they read, from DSM2 v8.5.1's source (ref:dsm2, the build the runner"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 107,
-     "text": "\"California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs\", \"fdmr_plugins.dsm2.study, fdmr_runner.delta\")],"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 109,
-     "text": "\"California DWR, DSM2 QUAL (ref:dsm2)\", \"fdmr_plugins.dsm2.study\")],"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 111,
-     "text": "\"California DWR, DSM2 QUAL (heat; ref:dsm2)\", \"fdmr_plugins.dsm2.temperature\")],"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 124,
-     "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
-    },
-    {
      "file": "python/fdmr_plugins/dsm2/oprule.py",
      "line": 4,
      "text": "language (DSM2 v8.5.1's `oprule` library and `oprule_interface`; ref:dsm2)."
@@ -811,11 +721,6 @@
      "file": "docs/contract.md",
      "line": 25,
      "text": "basin = { file = \"basins/franks_tract.csv\", source = \"ref:dwr2026dsm2input\" }"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 116,
-     "text": "\"DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
@@ -1076,11 +981,6 @@
    "citation": "Central and Northern California Ocean Observing System (CeNCOOS) (2026). CeNCOOS ERDDAP: Bay water-quality sondes. https://erddap.cencoos.org/erddap/",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/erddap.py",
-     "line": 13,
-     "text": "References: ref:cencoos, ref:coastwatch_ssh (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/erddap.py",
      "line": 13,
      "text": "References: ref:cencoos, ref:coastwatch_ssh (references.toml)."
@@ -1176,41 +1076,6 @@
      "text": "(Chapra 1997, ref:chapra1997); that share's parcels settle and are"
     },
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 75,
-     "text": "\"Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); \""
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 130,
-     "text": "\"Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run \""
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 155,
-     "text": "\"Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)\", \"fdmr_plugins.canal carried\")],"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 190,
-     "text": "\"decay\": [Maths(\"first-order\", \"First-order decay by half-life\", \"First-order reaction kinetics (Chapra 1997, ref:chapra1997)\","
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/heat.py",
-     "line": 5,
-     "text": "(1997, ref:chapra1997, Surface Water-Quality Modeling, Lecture 30, \"Heat budgets\"):"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/heat.py",
-     "line": 38,
-     "text": "ALBEDO = 0.06  # share of sunlight the water reflects, about 6 % (Chapra 1997, Lecture 30, ref:chapra1997)"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/heat.py",
-     "line": 39,
-     "text": "EMISSIVITY = 0.97  # water's long-wave emissivity (Chapra 1997, Lecture 30, ref:chapra1997)"
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 75,
      "text": "\"Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); \""
@@ -1260,21 +1125,6 @@
    "citation": "Chapra, S. C., Pelletier, G. J., and Tao, H. (2008). QUAL2K: A Modeling Framework for Simulating River and Stream Water Quality, Version 2.11: Documentation and Users Manual. Civil and Environmental Engineering Department, Tufts University, Medford, Massachusetts; 16 December 2008. https://csdms.colorado.edu/csdms_wiki/images/Q2KDocv2_11b8.pdf",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 75,
-     "text": "\"Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); \""
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/heat.py",
-     "line": 10,
-     "text": "2008, ref:chapra2008qual2k, QUAL2K documentation, after TVA 1972, ref:tva1972);"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/heat.py",
-     "line": 42,
-     "text": "CLOUD_LONGWAVE = 0.17  # sky long-wave times (1 + 0.17 C^2) for cloud C (QUAL2K, ref:chapra2008qual2k, after TVA 1972, ref:tva1972)"
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 75,
      "text": "\"Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); \""
@@ -1303,11 +1153,6 @@
    "citation": "Chen, C., Liu, H., and Beardsley, R. C. (2003). An unstructured grid, finite-volume, three-dimensional, primitive equations ocean model: Application to coastal ocean and estuaries. Journal of Atmospheric and Oceanic Technology 20(1), 159-186. https://doi.org/10.1175/1520-0426(2003)020<0159:AUGFVT>2.0.CO;2",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 137,
-     "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 137,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
@@ -1325,31 +1170,6 @@
    "checked": "The reprint's publisher page, 26 Nov 2026",
    "citation": "Chow, V. T. (1959). Open-Channel Hydraulics. McGraw-Hill, New York; reprinted by The Blackburn Press, Caldwell, New Jersey (ISBN 978-1-932846-18-8). https://blackburnpress.com/ophy.html",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 64,
-     "text": "\"Chow 1959, Open-Channel Hydraulics, chapters 5-6 (ref:chow1959); each region's width, slope and roughness \""
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 139,
-     "text": "\"Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential \""
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 153,
-     "text": "\"Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)\", \"fdmr_plugins.canal, fdmr_runner.canals\")],"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/channel.py",
-     "line": 147,
-     "text": "(wide channel: hydraulic radius taken as depth; Chow 1959, ref:chow1959,"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/model.py",
-     "line": 26,
-     "text": "WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment"
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 64,
@@ -1399,16 +1219,6 @@
    "checked": "Open Library ISBN record, 26 Nov 2026",
    "citation": "Chow, V. T., Maidment, D. R., and Mays, L. W. (1988). Applied Hydrology. McGraw-Hill, New York. ISBN 0-07-010810-2. https://openlibrary.org/isbn/0070108102",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 51,
-     "text": "\"Lag-and-route as in standard hydrological routing texts (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988)\","
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 69,
-     "text": "\"days after each fit, which it never saw (fdmr_runner.ledger); the travel-time law as lag-and-route (ref:chow1988)\","
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 51,
@@ -1494,11 +1304,6 @@
    "citation": "Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. Numerische Mathematik 1, 269-271. https://doi.org/10.1007/BF01386390",
    "used": [
     {
-     "file": "python/build/lib/fdmr_geo/__init__.py",
-     "line": 80,
-     "text": "ref:dijkstra1959), written once (#72): `adj` maps each node to its links"
-    },
-    {
      "file": "python/fdmr_geo/__init__.py",
      "line": 80,
      "text": "ref:dijkstra1959), written once (#72): `adj` maps each node to its links"
@@ -1532,11 +1337,6 @@
      "text": "depth H changes, ∇K + K ∇H / H (Dimou and Adams 1993, ref:dimou1993;"
     },
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 187,
-     "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 187,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
@@ -1555,11 +1355,6 @@
    "checked": "DOI record read; coefficients read from ACOLITE's defaults, 27 Nov 2026",
    "citation": "Dogliotti, A. I., Ruddick, K. G., Nechad, B., Doxaran, D., and Knaeps, E. (2015). A single algorithm to retrieve turbidity from remotely-sensed data in all coastal and estuarine waters. Remote Sensing of Environment 156, 157-168. https://doi.org/10.1016/j.rse.2014.09.020",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 386,
-     "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 386,
@@ -1589,11 +1384,6 @@
    "citation": "Douglas, D. H. and Peucker, T. K. (1973). Algorithms for the reduction of the number of points required to represent a digitized line or its caricature. Cartographica 10(2), 112-122. https://doi.org/10.3138/FM57-6770-U75U-7727",
    "used": [
     {
-     "file": "python/build/lib/fdmr_runner/pool_water.py",
-     "line": 15,
-     "text": "(Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's"
-    },
-    {
      "file": "python/fdmr_runner/pool_water.py",
      "line": 15,
      "text": "(Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's"
@@ -1611,11 +1401,6 @@
    "checked": "Crossref record of the DOI, 26 Nov 2026",
    "citation": "Elder, J. W. (1959). The dispersion of marked fluid in turbulent shear flow. Journal of Fluid Mechanics 5(4), 544-560. https://doi.org/10.1017/S0022112059000374",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/fvcom/mesh.py",
-     "line": 258,
-     "text": "ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)"
-    },
     {
      "file": "python/fdmr_plugins/fvcom/mesh.py",
      "line": 258,
@@ -1666,31 +1451,6 @@
      "text": "| dispersion | **fischer-longitudinal** | Longitudinal dispersion coefficient from width, depth, velocity and shear velocity; each element also publishes how far below a release it holds (fickian_m: s"
     },
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 84,
-     "text": "\"40 and 57 (ref:fischer1966); Taylor's integral for the profile (FDMR, crates/fdmr-math dispersion.rs)\","
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 89,
-     "text": "\"time scales, Fischer 1966 eq. 57, ref:fischer1966)\","
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/fields.py",
-     "line": 117,
-     "text": "ELDER_LATERAL = fdmr_py.ELDER_LATERAL  # eps = 0.23 d u*, Elder's, as Fischer 1966 adopts it (ref:fischer1966, eq. 23): the engine's own (fdmr_math::dispersion), written once (#70)"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/fields.py",
-     "line": 122,
-     "text": "(Fischer 1966, ref:fischer1966, section II-F), u* = sqrt(g d S), the same"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/fields.py",
-     "line": 141,
-     "text": "scales, 1.8 U l^2 / (r u*) (Fischer 1966, ref:fischer1966, eq. 57: Taylor's"
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 84,
      "text": "\"40 and 57 (ref:fischer1966); Taylor's integral for the profile (FDMR, crates/fdmr-math dispersion.rs)\","
@@ -1729,11 +1489,6 @@
    "citation": "Fischer, H. B. (1969). The effect of bends on dispersion in streams. Water Resources Research 5(2), 496-506. https://doi.org/10.1029/WR005i002p00496",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 381,
-     "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 381,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
@@ -1756,26 +1511,6 @@
      "file": "crates/fdmr-math/src/dispersion.rs",
      "line": 4,
      "text": "Coastal Waters* (Academic Press, 1979; ref:fischer1979), chapter 5; Fischer,"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/fvcom/mesh.py",
-     "line": 258,
-     "text": "ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/fvcom/mesh.py",
-     "line": 259,
-     "text": "DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 90,
-     "text": "\"Fischer, List, Koh, Imberger and Brooks 1979, Mixing in Inland and Coastal Waters, ch. 5 (ref:fischer1979)\","
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 186,
-     "text": "\"Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term \""
     },
     {
      "file": "python/fdmr_plugins/fvcom/mesh.py",
@@ -1885,46 +1620,6 @@
      "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
     },
     {
-     "file": "python/build/lib/fdmr_plugins/fvcom/correct.py",
-     "line": 128,
-     "text": "(Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press)."
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/measures.py",
-     "line": 43,
-     "text": "ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/measures.py",
-     "line": 236,
-     "text": "\"\"\"Godin's filter (ref:godin1972), the engine's own (fdmr_py.godin): the"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 165,
-     "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/delta.py",
-     "line": 306,
-     "text": "Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily"
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/experiment.py",
-     "line": 13,
-     "text": "(ref:godin1972), then each day's mean, as the agencies filter their gauges."
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/isohaline.py",
-     "line": 13,
-     "text": "Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's"
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/shadow.py",
-     "line": 65,
-     "text": "one's net flow, the mean of its Godin-filtered series (ref:godin1972,"
-    },
-    {
      "file": "python/fdmr_plugins/fvcom/correct.py",
      "line": 128,
      "text": "(Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press)."
@@ -1983,16 +1678,6 @@
    "checked": "Crossref record of the DOI, 29 Nov 2026",
    "citation": "Gupta, H. V., Kling, H., Yilmaz, K. K., and Martinez, G. F. (2009). Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling. Journal of Hydrology 377(1-2), 80-91. https://doi.org/10.1016/j.jhydrol.2009.08.003",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/measures.py",
-     "line": 23,
-     "text": "(Gupta et al. 2009, ref:gupta2009, eq. 9). Its beta"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/measures.py",
-     "line": 121,
-     "text": "\"\"\"Kling-Gupta efficiency (ref:gupta2009, eq. 9).\"\"\""
-    },
     {
      "file": "python/fdmr_plugins/measures.py",
      "line": 23,
@@ -2110,16 +1795,6 @@
    "citation": "Hess, K. W., Gross, T. F., Schmalz, R. A., Kelley, J. G. W., Aikman, F., III, Wei, E., and Vincent, M. S. (2003). NOS Standards for Evaluating Operational Nowcast and Forecast Hydrodynamic Model Systems. NOAA Technical Report NOS CS 17, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD. https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_017_SkillAss_Standards_2003.pdf",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/measures.py",
-     "line": 30,
-     "text": "standard for its forecast systems, CF; Hess et al. 2003, ref:hess2003);"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/measures.py",
-     "line": 149,
-     "text": "\"\"\"The share of pairs whose error is within +-tolerance (ref:hess2003).\"\"\""
-    },
-    {
      "file": "python/fdmr_plugins/measures.py",
      "line": 30,
      "text": "standard for its forecast systems, CF; Hess et al. 2003, ref:hess2003);"
@@ -2154,11 +1829,6 @@
    "citation": "Heublein, J. C., Bellmer, R. J., Chase, R. D., Doukakis, P., Gingras, M., Hampton, D., Israel, J. A., Jackson, Z. J., Johnson, R. C., Langness, O. P., Luis, S., Mora, E., Moser, M. L., Rohrbach, L., Seesholtz, A. M., Sommer, T., and Stuart, J. S. (2017). Life history and current monitoring inventory of San Francisco Estuary sturgeon. NOAA Technical Memorandum NMFS-SWFSC-589, National Marine Fisheries Service, Southwest Fisheries Science Center. https://doi.org/10.7289/V5/TM-SWFSC-589",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 172,
-     "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 172,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
@@ -2181,16 +1851,6 @@
    "checked": "DataCite record of the DOI and NASA CMR collection ECO_L2T_LSTE version 003, 26 Nov 2026",
    "citation": "Hook, S., and Hulley, G. (2026). ECOSTRESS Tiled Land Surface Temperature and Emissivity Instantaneous L2 Global 70 m V003. NASA Land Processes Distributed Active Archive Center. https://doi.org/10.5067/ECOSTRESS/ECO_L2T_LSTE.003",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/ecostress.py",
-     "line": 31,
-     "text": "References: ref:ecostress_lst (references.toml)."
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/land.py",
-     "line": 118,
-     "text": "return {\"source\": \"NASA ECOSTRESS ECO_L2T_LSTE v003 (LP DAAC), land surface temperature\",  # ref:ecostress_lst \"days\": days,"
-    },
     {
      "file": "python/fdmr_adapters/ecostress.py",
      "line": 31,
@@ -2249,16 +1909,6 @@
    "citation": "Jassby, A. D., Kimmerer, W. J., Monismith, S. G., Armor, C., Cloern, J. E., Powell, T. M., Schubel, J. R., and Vendlinski, T. J. (1995). Isohaline position as a habitat indicator for estuarine populations. Ecological Applications 5(1), 272-289. https://doi.org/10.2307/1942069",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 164,
-     "text": "\"Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm \""
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/overlays.py",
-     "line": 130,
-     "text": "X2 as Jassby et al. 1995 define it (ref:jassby1995).\"\"\""
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 164,
      "text": "\"Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm \""
@@ -2287,11 +1937,6 @@
    "citation": "Jones, N. L., Thompson, J. K., and Monismith, S. G. (2008). A note on the effect of wind waves on vertical mixing in Franks Tract, Sacramento-San Joaquin Delta, California. San Francisco Estuary and Watershed Science 6(2). https://escholarship.org/uc/item/7sk8z936",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 370,
-     "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 370,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
@@ -2310,16 +1955,6 @@
    "checked": "The guide's LaTeX source in the SCRIP repository read, chapter Conservative Remapping, 28 Nov 2026",
    "citation": "Jones, P. W. (1998). A user's guide for SCRIP: a spherical coordinate remapping and interpolation package, version 1.5. Los Alamos National Laboratory; distributed with SCRIP's source. https://github.com/SCRIP-Project/SCRIP/blob/master/SCRIP/doc/SCRIPusers.pdf",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/layers.py",
-     "line": 11,
-     "text": "(1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 198,
-     "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
-    },
     {
      "file": "python/fdmr_plugins/layers.py",
      "line": 11,
@@ -2355,16 +1990,6 @@
      "text": "`bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na"
     },
     {
-     "file": "python/build/lib/fdmr_plugins/layers.py",
-     "line": 11,
-     "text": "(1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 198,
-     "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
-    },
-    {
      "file": "python/fdmr_plugins/layers.py",
      "line": 11,
      "text": "(1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter"
@@ -2392,21 +2017,6 @@
    "checked": "Crossref record of the DOI, 26 Nov 2026",
    "citation": "Karney, C. F. F. (2011). Transverse Mercator with an accuracy of a few nanometers. Journal of Geodesy 85(8), 475-485. https://doi.org/10.1007/s00190-011-0445-3",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_geo/__init__.py",
-     "line": 114,
-     "text": "to the third order in n (Karney 2011, ref:karney2011, J. Geodesy 85:475, equations 7-11),"
-    },
-    {
-     "file": "python/build/lib/fdmr_geo/__init__.py",
-     "line": 134,
-     "text": "to the third order in n (Karney 2011, ref:karney2011, J. Geodesy 85:475, equations 15-21).\"\"\""
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/dsm2/grid.py",
-     "line": 19,
-     "text": "GRS 1980 (NAD83), Krüger's series for the transverse Mercator (ref:karney2011)."
-    },
     {
      "file": "python/fdmr_geo/__init__.py",
      "line": 114,
@@ -2436,21 +2046,6 @@
    "checked": "Crossref record of the DOI, 27 Nov 2026",
    "citation": "Kass, R. E., and Raftery, A. E. (1995). Bayes Factors. Journal of the American Statistical Association 90(430), 773-795. https://doi.org/10.1080/01621459.1995.10476572",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 57,
-     "text": "\"evidence threshold Kass and Raftery 1995 (ref:kassraftery1995), adopted on held-out measurements \""
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/channel.py",
-     "line": 14,
-     "text": "ref:kassraftery1995), on the pooled log residuals of area and width. Empirical"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/channel.py",
-     "line": 80,
-     "text": "HINGE_MIN_BIC = 10.0  # \"very strong\" evidence for the hinged fit (Kass and Raftery 1995, ref:kassraftery1995)"
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 57,
@@ -2484,11 +2079,6 @@
    "checked": "Crossref record of the DOI; abstract read, 26 Nov 2026",
    "citation": "Kelly, J. T., Klimley, A. P., and Crocker, C. E. (2007). Movements of green sturgeon, Acipenser medirostris, in the San Francisco Bay estuary, California. Environmental Biology of Fishes 79(3-4), 281-295. https://doi.org/10.1007/s10641-006-0036-y",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 172,
-     "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 172,
@@ -2543,16 +2133,6 @@
    "citation": "Kundu, P. K. (1976). Ekman veering observed near the ocean bottom. Journal of Physical Oceanography 6(2), 238-242. https://doi.org/10.1175/1520-0485(1976)006<0238:EVONTO>2.0.CO;2",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/fvcom/correct.py",
-     "line": 329,
-     "text": "the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to"
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/bay.py",
-     "line": 575,
-     "text": "correlation (Kundu 1976, ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's"
-    },
-    {
      "file": "python/fdmr_plugins/fvcom/correct.py",
      "line": 329,
      "text": "the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to"
@@ -2576,11 +2156,6 @@
    "checked": "The data table's MD5 against the EML's authentication value; the package's EML read, 27 Nov 2026",
    "citation": "Kurobe, T., Lehman, P. W., Lesmeister, S., and Teh, S. J. (2022). Cyanobacteria abundance, cyanotoxin concentration, and water quality data for the upper San Francisco Estuary, California, USA: 2014-2019. Environmental Data Initiative; package edi.1076.1; Creative Commons Attribution (CC BY 4.0). https://doi.org/10.6073/pasta/b4e180cb925266171285375a3e202635",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 180,
-     "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 180,
@@ -2620,11 +2195,6 @@
    "citation": "Lacy, J. R., Dailey, E. T., and Morgan-King, T. L. (2023). What controls suspended-sediment concentration and export in flooded agricultural tracts in the Sacramento-San Joaquin Delta?. San Francisco Estuary and Watershed Science 21(1), article 4. https://doi.org/10.15447/sfews.2023v21iss1art4",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 370,
-     "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 370,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
@@ -2643,11 +2213,6 @@
    "checked": "Crossref record of the DOI; the paper read for FDMR (pp. 93-94), 27 Nov 2026",
    "citation": "Lehman, P. W., Boyer, G., Hall, C., Waller, S., and Gehrts, K. (2005). Distribution and toxicity of a new colonial Microcystis aeruginosa bloom in the San Francisco Bay Estuary, California. Hydrobiologia 541(1), 87-99. https://doi.org/10.1007/s10750-004-4670-0",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 180,
-     "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 180,
@@ -2675,11 +2240,6 @@
      "file": "crates/fdmr-math/src/geometry.rs",
      "line": 5,
      "text": "at-a-station hydraulic geometry of Leopold and Maddock (ref:leopold1953)."
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 56,
-     "text": "\"Leopold and Maddock 1953, USGS Professional Paper 252 (hydraulic geometry; ref:leopold1953); the hinge's \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
@@ -2718,11 +2278,6 @@
    "citation": "Manning, A. J., and Schoellhamer, D. H. (2015). Floc depositional characteristics within the Sacramento-San Joaquin River. Conference abstract: Geophysical Research Abstracts 17, EGU2015-12439, EGU General Assembly 2015 (preliminary results). https://meetingorganizer.copernicus.org/EGU2015/EGU2015-12439.pdf",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 364,
-     "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 364,
      "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
@@ -2740,11 +2295,6 @@
    "checked": "Springer record of the DOI, 28 Nov 2026; the candidate's October figure is from an earlier reading, not rechecked",
    "citation": "Mathers, M. A., Bergamaschi, B. A., and Hernes, P. J. (2025). Particulate organic carbon scarcity exacerbates vulnerability of the Sacramento-San Joaquin Delta ecosystem. Estuaries and Coasts 48, 67. https://doi.org/10.1007/s12237-025-01502-7",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 378,
-     "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 378,
@@ -2805,21 +2355,6 @@
    "checked": "EPA's user guide gives this citation; the USGS data catalogue uses the same, 28 Nov 2026. Slopes read by the model runner from the USGS water data GeoServer (wmadata:nhdflowline_network), 28 Nov 2026",
    "citation": "McKay, L., Bondelid, T., Dewald, T., Johnston, J., Moore, R. and Rea, A. (2012). NHDPlus Version 2: User Guide. U.S. Environmental Protection Agency and U.S. Geological Survey (the flowline value-added attributes, slope among them). https://www.epa.gov/system/files/documents/2023-04/NHDPlusV2_User_Guide.pdf",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/nhdplus.py",
-     "line": 6,
-     "text": "References: ref:nhdplus (references.toml)."
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/reach_slope.py",
-     "line": 1,
-     "text": "\"\"\"A river reach's bed slope from NHDPlus Version 2 (ref:nhdplus): the"
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/reach_slope.py",
-     "line": 74,
-     "text": "f\"{s['km']:.1f} km down from COMID {s['top_comid']} (reach {s['length_km']:.1f} km; ref:nhdplus), read {date.today()}\")"
-    },
     {
      "file": "python/fdmr_adapters/nhdplus.py",
      "line": 6,
@@ -3089,11 +2624,6 @@
    "citation": "Melton, F. S., Huntington, J., Grimm, R., Herring, J., Hall, M., Rollison, D., Erickson, T., Allen, R., Anderson, M., Fisher, J. B., Kilic, A., Senay, G. B., Volk, J., Hain, C., Johnson, L., Ruhoff, A., Blankenau, P., Bromley, M., Carrara, W., Daudert, B., Doherty, C., Dunkerly, C., Friedrichs, M., Guzman, A., Halverson, G., Hansen, J., Harding, J., Kang, Y., Ketchum, D., Minor, B., Morton, C., Ortega-Salazar, S., Ott, T., Ozdogan, M., ReVelle, P. M., Schull, M., Wang, C., Yang, Y., and Anderson, R. G. (2022). OpenET: Filling a critical data gap in water management for the western United States. Journal of the American Water Resources Association 58(6), 971-994. https://doi.org/10.1111/1752-1688.12956",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/openet.py",
-     "line": 11,
-     "text": "References: ref:openet, and the method: ref:melton2022openet (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/openet.py",
      "line": 11,
      "text": "References: ref:openet, and the method: ref:melton2022openet (references.toml)."
@@ -3112,21 +2642,6 @@
    "checked": "Crossref record of the DOI, 27 Nov 2026",
    "citation": "Moritz, H. (2000). Geodetic Reference System 1980. Journal of Geodesy 74(1), 128-133. https://doi.org/10.1007/s001900050278",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_geo/__init__.py",
-     "line": 9,
-     "text": "6,371,008.8 m (Moritz 2000, ref:moritz2000grs80), to the metre's"
-    },
-    {
-     "file": "python/build/lib/fdmr_geo/__init__.py",
-     "line": 26,
-     "text": "M_PER_DEG = 111_195.0  # m per degree of latitude: 2 pi 6,371 km / 360 (GRS80 R1, ref:moritz2000grs80)"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/centreline.py",
-     "line": 15,
-     "text": "EARTH_RADIUS_M = 6_371_008.8  # m: the mean Earth radius R1 of the Geodetic Reference System 1980 (Moritz 2000, ref:moritz2000grs80)"
-    },
     {
      "file": "python/fdmr_geo/__init__.py",
      "line": 9,
@@ -3176,16 +2691,6 @@
    "citation": "Nash, J. E., and Sutcliffe, J. V. (1970). River flow forecasting through conceptual models part I: A discussion of principles. Journal of Hydrology 10(3), 282-290. https://doi.org/10.1016/0022-1694(70)90255-6",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/measures.py",
-     "line": 19,
-     "text": "sum (Nash and Sutcliffe 1970, ref:nash1970): 1 is perfect, 0 no better"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/measures.py",
-     "line": 114,
-     "text": "\"\"\"Nash-Sutcliffe efficiency (ref:nash1970).\"\"\""
-    },
-    {
      "file": "python/fdmr_plugins/measures.py",
      "line": 19,
      "text": "sum (Nash and Sutcliffe 1970, ref:nash1970): 1 is perfect, 0 no better"
@@ -3232,11 +2737,6 @@
    "citation": "National Operational Hydrologic Remote Sensing Center (2004). Snow Data Assimilation System (SNODAS) Data Products at NSIDC, Version 1. National Snow and Ice Data Center (NSIDC), Boulder, Colorado. https://doi.org/10.7265/N5TB14TC",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/snodas.py",
-     "line": 19,
-     "text": "References: ref:snodas (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/snodas.py",
      "line": 19,
      "text": "References: ref:snodas (references.toml)."
@@ -3255,11 +2755,6 @@
    "checked": "Both DOI records read, 27 Nov 2026",
    "citation": "Neigh, C., Ju, J., Roger, J.-C., Skakun, S., Vermote, E., Claverie, M., Dungan, J., Yin, Z., Freitag, B., and Justice, C. (2021). HLS Operational Land Imager Surface Reflectance and TOA Brightness Daily Global 30m v2.0; HLS Sentinel-2 Multi-spectral Instrument Surface Reflectance Daily Global 30m v2.0. NASA Land Processes Distributed Active Archive Center; doi:10.5067/HLS/HLSS30.002 for the Sentinel-2 product. https://doi.org/10.5067/HLS/HLSL30.002",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 386,
-     "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 386,
@@ -3327,16 +2822,6 @@
    "citation": "NOAA Climate Prediction Center (2026). El Nino-Southern Oscillation indices: the Oceanic Nino Index and weekly Nino-region sea surface temperature anomalies. https://www.cpc.ncep.noaa.gov/data/indices/",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/cpc.py",
-     "line": 13,
-     "text": "References: ref:cpc_enso (references.toml)."
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/ocean.py",
-     "line": 27,
-     "text": "ENSO_THRESHOLD = 0.5  # degC: CPC's El Nino (+) and La Nina (-) threshold for the Oceanic Nino Index (ref:cpc_enso)"
-    },
-    {
      "file": "python/fdmr_adapters/cpc.py",
      "line": 13,
      "text": "References: ref:cpc_enso (references.toml)."
@@ -3359,11 +2844,6 @@
    "citation": "NOAA CoastWatch (2026). Sea surface height anomaly, blended (daily), ERDDAP dataset noaacwBLENDEDsshDaily. https://coastwatch.noaa.gov/erddap/griddap/noaacwBLENDEDsshDaily.html",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/erddap.py",
-     "line": 13,
-     "text": "References: ref:cencoos, ref:coastwatch_ssh (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/erddap.py",
      "line": 13,
      "text": "References: ref:cencoos, ref:coastwatch_ssh (references.toml)."
@@ -3380,11 +2860,6 @@
    "checked": "Read live by the model runner, 26 Nov 2026",
    "citation": "NOAA National Centers for Environmental Information (2026). Global Historical Climatology Network hourly (GHCNh). https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/noaa_weather.py",
-     "line": 25,
-     "text": "References: ref:nws_api, ref:ghcnh (references.toml)."
-    },
     {
      "file": "python/fdmr_adapters/noaa_weather.py",
      "line": 25,
@@ -3448,11 +2923,6 @@
    "citation": "NOAA National Data Buoy Center (2026). Real-time station data (standard meteorological files). https://www.ndbc.noaa.gov/",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/ndbc.py",
-     "line": 15,
-     "text": "References: ref:ndbc (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/ndbc.py",
      "line": 15,
      "text": "References: ref:ndbc (references.toml)."
@@ -3481,16 +2951,6 @@
    "citation": "NOAA National Geodetic Survey (2026). NGS Coordinate Conversion and Transformation Tool (NCAT) API: NGVD29 to NAVD88 by VERTCON. https://geodesy.noaa.gov/api/ncat/llh",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/ncat.py",
-     "line": 5,
-     "text": "References: ref:ngs_ncat (references.toml). Public domain (NOAA)."
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/flood_build.py",
-     "line": 13,
-     "text": "NOAA's NCAT (VERTCON; ref:ngs_ncat). On a network reach, the gauge's"
-    },
-    {
      "file": "python/fdmr_adapters/ncat.py",
      "line": 5,
      "text": "References: ref:ngs_ncat (references.toml). Public domain (NOAA)."
@@ -3517,11 +2977,6 @@
    "checked": "Read live by the model runner, 26 Nov 2026",
    "citation": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). CO-OPS Data API: tide predictions, water levels, water temperature, wind and air pressure. https://api.tidesandcurrents.noaa.gov/api/prod/",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/noaa_tides.py",
-     "line": 15,
-     "text": "References: ref:noaa_coops (references.toml)."
-    },
     {
      "file": "python/fdmr_adapters/noaa_tides.py",
      "line": 15,
@@ -3583,16 +3038,6 @@
    "citation": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). San Francisco Bay Operational Forecast System (SFBOFS), FVCOM field files, on the NOAA Open Data Dissemination program (AWS). https://noaa-nos-ofs-pds.s3.amazonaws.com/index.html",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/noaa_ofs.py",
-     "line": 17,
-     "text": "References: ref:noaa_ofs (references.toml)."
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 137,
-     "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
-    },
-    {
      "file": "python/fdmr_adapters/noaa_ofs.py",
      "line": 17,
      "text": "References: ref:noaa_ofs (references.toml)."
@@ -3625,26 +3070,6 @@
    "checked": "Read by fdmr_runner.flood_build for every gauge on the Bay-Delta's model water, 29 Nov 2026 (for example RVBC1, Rio Vista: action 7.4, minor 11.9, moderate 20.4, major 21.4 ft, NAVD88)",
    "citation": "NOAA National Weather Service (2026). National Water Prediction Service (NWPS) API: gauge metadata (flood categories, datums, historic crests), ratings and observed stage. https://api.water.noaa.gov/nwps/v1/docs/",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/nwps.py",
-     "line": 13,
-     "text": "References: ref:nwps (references.toml). Public domain (NOAA)."
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/flood_build.py",
-     "line": 8,
-     "text": "`stages` asks the Weather Service (NWPS, ref:nwps) for every gauge in the box,"
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/flood_build.py",
-     "line": 172,
-     "text": "+ (\", and its rating (stage ft, flow cfs)\" if \"rating\" in g else \"\") + f\", from NWPS (ref:nwps; `url`), read {g['read']}.\""
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/flood_build.py",
-     "line": 232,
-     "text": "f.write(head + BUILT + \"\\n# Read from the Weather Service's NWPS API (ref:nwps) on \" + TODAY + \"; each gauge's `url` is where.\\n\\n\" + body)"
-    },
     {
      "file": "python/fdmr_adapters/nwps.py",
      "line": 13,
@@ -3878,11 +3303,6 @@
    "citation": "NOAA National Weather Service (2026). National Weather Service API: station observations and gridded forecasts. https://api.weather.gov/",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/noaa_weather.py",
-     "line": 25,
-     "text": "References: ref:nws_api, ref:ghcnh (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/noaa_weather.py",
      "line": 25,
      "text": "References: ref:nws_api, ref:ghcnh (references.toml)."
@@ -3940,11 +3360,6 @@
    "citation": "NOAA National Weather Service (2026). Daily precipitation analysis (radar estimates adjusted to gauges), with the PRISM 1991-2020 normal. https://water.noaa.gov/resources/downloads/precip/stageIV/",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/nws_precip.py",
-     "line": 11,
-     "text": "References: ref:nws_precip (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/nws_precip.py",
      "line": 11,
      "text": "References: ref:nws_precip (references.toml)."
@@ -3961,21 +3376,6 @@
    "checked": "Read live by the model runner, 26 Nov 2026",
    "citation": "NOAA National Weather Service, California Nevada River Forecast Center (2026). Deterministic river forecasts (hourly, by forecast group). https://www.cnrfc.noaa.gov/",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/cnrfc.py",
-     "line": 15,
-     "text": "References: ref:cnrfc (references.toml)."
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 103,
-     "text": "\"US Army Corps of Engineers daily Flood Control Requirements (ref:usace_fcr); NOAA CNRFC (ref:cnrfc)\", \"fdmr_runner.releases\")],"
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/releases.py",
-     "line": 6,
-     "text": "`release_forecast`: the River Forecast Center (ref:cnrfc) publishes a release forecast"
-    },
     {
      "file": "python/fdmr_adapters/cnrfc.py",
      "line": 15,
@@ -4099,11 +3499,6 @@
    "citation": "Okubo, A. (1971). Oceanic diffusion diagrams. Deep Sea Research and Oceanographic Abstracts 18(8), 789-802. https://doi.org/10.1016/0011-7471(71)90046-5",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/fvcom/mesh.py",
-     "line": 257,
-     "text": "OKUBO = 0.0103  # Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, ref:okubo1971)"
-    },
-    {
      "file": "python/fdmr_plugins/fvcom/mesh.py",
      "line": 257,
      "text": "OKUBO = 0.0103  # Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, ref:okubo1971)"
@@ -4126,11 +3521,6 @@
    "citation": "OpenET (2026). OpenET API: evapotranspiration time series over a polygon (ensemble of satellite-based models). https://openetdata.org/",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/openet.py",
-     "line": 11,
-     "text": "References: ref:openet, and the method: ref:melton2022openet (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/openet.py",
      "line": 11,
      "text": "References: ref:openet, and the method: ref:melton2022openet (references.toml)."
@@ -4152,21 +3542,6 @@
      "file": "docs/coverage/sf-bay-delta.md",
      "line": 4,
      "text": "(ref:osm; © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)), in the box -122.770, 37.080, -121.014, 38.669 (west, south, east, north)."
-    },
-    {
-     "file": "python/build/lib/fdmr_adapters/osm.py",
-     "line": 12,
-     "text": "References: ref:osm (references.toml)."
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/water_audit.py",
-     "line": 7,
-     "text": "The map is OpenStreetMap's (ref:osm), through the Overpass API, in the"
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/water_audit.py",
-     "line": 281,
-     "text": "f\"(ref:osm; {a['attribution']}), in the box {', '.join(f'{x:.3f}' for x in a['bbox'])} (west, south, east, north).\","
     },
     {
      "file": "python/fdmr_adapters/osm.py",
@@ -4212,16 +3587,6 @@
    "citation": "OPERA (Observational Products for End-Users from Remote Sensing Analysis), NASA Jet Propulsion Laboratory (2024). OPERA Dynamic Surface Water Extent from Sentinel-1, Version 1. NASA Physical Oceanography Distributed Active Archive Center. https://doi.org/10.5067/OPDSWS1-L3V1",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/opera.py",
-     "line": 15,
-     "text": "References: ref:opera_dswx_s1 (references.toml)."
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/water_extent.py",
-     "line": 95,
-     "text": "px_km2 = dx * dx / 1e6  # one pixel, km2, at the tiles' own size (30 m for OPERA DSWx-S1, ref:opera_dswx_s1)"
-    },
-    {
      "file": "python/fdmr_adapters/opera.py",
      "line": 15,
      "text": "References: ref:opera_dswx_s1 (references.toml)."
@@ -4244,16 +3609,6 @@
    "checked": "Crossref record of the DOI, 26 Nov 2026",
    "citation": "Partheniades, E. (1965). Erosion and deposition of cohesive soils. Journal of the Hydraulics Division, ASCE 91(1), 105-139. https://doi.org/10.1061/JYCEAJ.0001165",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/dsm2/sediment.py",
-     "line": 7,
-     "text": "(Partheniades 1965, ref:partheniades1965), no more"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 124,
-     "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
-    },
     {
      "file": "python/fdmr_plugins/dsm2/sediment.py",
      "line": 7,
@@ -4288,11 +3643,6 @@
    "citation": "Patton, O., Larwood, V., and Young, M. (2020). Estuarine habitat use by white sturgeon (Acipenser transmontanus). San Francisco Estuary and Watershed Science 18(4), article 4. https://doi.org/10.15447/sfews.2020v18iss4art4",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 173,
-     "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 173,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
@@ -4315,21 +3665,6 @@
    "checked": "Crossref record of the DOI, 26 Nov 2026",
    "citation": "Pawlowicz, R., Beardsley, B., and Lentz, S. (2002). Classical tidal harmonic analysis including error estimates in MATLAB using T_TIDE. Computers & Geosciences 28(8), 929-937. https://doi.org/10.1016/S0098-3004(02)00013-4",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/measures.py",
-     "line": 39,
-     "text": "tabulates them, Pawlowicz et al. 2002, ref:pawlowicz2002)."
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/measures.py",
-     "line": 54,
-     "text": "Tidal constituents' speeds, degrees per hour (T_TIDE's table, ref:pawlowicz2002)."
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 143,
-     "text": "\"Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; \""
-    },
     {
      "file": "python/fdmr_plugins/measures.py",
      "line": 39,
@@ -4365,11 +3700,6 @@
    "citation": "Rath, J. S., Hutton, P. H., and Roy, S. B. (2025). An Approach to Improve Land-Water Salt Flux Modeling in the San Francisco Estuary. Water 17(15), 2278 (MDPI). https://doi.org/10.3390/w17152278",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/dsm2/drains.py",
-     "line": 11,
-     "text": "Rath, Hutton and Roy (2025, section 3.3, ref:rath2025salt) set the drains'"
-    },
-    {
      "file": "python/fdmr_plugins/dsm2/drains.py",
      "line": 11,
      "text": "Rath, Hutton and Roy (2025, section 3.3, ref:rath2025salt) set the drains'"
@@ -4392,16 +3722,6 @@
    "checked": "DataCite record of the DOI and NASA CMR collection SPL4SMGP version 008, 26 Nov 2026",
    "citation": "Reichle, R., De Lannoy, G., Koster, R., Crow, W., Kimball, J., Liu, Q., and Bechtold, M. (2025). SMAP L4 Global 3-hourly 9 km EASE-Grid Surface and Root Zone Soil Moisture Geophysical Data, Version 8. NASA National Snow and Ice Data Center Distributed Active Archive Center. https://doi.org/10.5067/T5RUATAQREF8",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/smap.py",
-     "line": 19,
-     "text": "References: ref:smap_l4 (references.toml)."
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/soil.py",
-     "line": 131,
-     "text": "return {\"source\": \"NASA SMAP Level 4 SPL4SMGP v008 (NSIDC DAAC)\",  # ref:smap_l4 \"corridor_m\": float(load(region_dir).get(\"corridor_m\", 10_000.0)),"
-    },
     {
      "file": "python/fdmr_adapters/smap.py",
      "line": 19,
@@ -4449,11 +3769,6 @@
    "citation": "Rijkswaterstaat (2026). Nationaal Wegenbestand Vaarwegen (NWB Vaarwegen): waterway sections and river-kilometre markers, OGC API through PDOK. PDOK, the Dutch government's open geodata service; CC0 1.0. https://api.pdok.nl/rws/nationaal-wegenbestand-vaarwegen/ogc/v1",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/pdok.py",
-     "line": 11,
-     "text": "References: ref:pdok_nwb_vaarwegen (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/pdok.py",
      "line": 11,
      "text": "References: ref:pdok_nwb_vaarwegen (references.toml)."
@@ -4491,11 +3806,6 @@
    "checked": "The API's OpenAPI description read and live requests made, 26 Nov 2026",
    "citation": "Rijkswaterstaat (2026). WaterWebservices (DDAPI 2.0): water level, discharge, temperature, chloride and wind, measured and forecast. Rijkswaterstaat, Ministry of Infrastructure and Water Management, the Netherlands; open data (CC0 1.0 / Public Domain Mark 1.0 in the data.overheid.nl catalogue). https://ddapi20-waterwebservices.rijkswaterstaat.nl/webservices-api-docs",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/rws.py",
-     "line": 30,
-     "text": "References: ref:rws_ddapi (references.toml)."
-    },
     {
      "file": "python/fdmr_adapters/rws.py",
      "line": 30,
@@ -4540,11 +3850,6 @@
    "checked": "Consensus's record (title, author, year, volume 83), 26 Nov 2026",
    "citation": "Schaffter, R. G. (1997). White sturgeon spawning migrations and location of spawning habitat in the Sacramento River, California. California Fish and Game 83(1), 1-20. https://consensus.app/papers/white-sturgeon-spawning-migrations-and-location-of-schaffter/w:e399478f-8ce6-4a12-a42b-6bd02d63facb/",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 172,
-     "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 172,
@@ -4617,11 +3922,6 @@
    "citation": "Schoellhamer, D. H., Manning, A. J., and Work, P. A. (2017). Erosion characteristics and horizontal variability for small erosion depths in the Sacramento-San Joaquin River Delta, California, USA. Ocean Dynamics 67(6), 799-811. https://doi.org/10.1007/s10236-017-1047-2",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 374,
-     "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 374,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
@@ -4681,16 +3981,6 @@
    "citation": "Schureman, P. (1958). Manual of Harmonic Analysis and Prediction of Tides. U.S. Coast and Geodetic Survey Special Publication No. 98, revised (1940) edition, reprinted 1958 with corrections; U.S. Government Printing Office, Washington. https://tidesandcurrents.noaa.gov/publications/SpecialPubNo98.pdf",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/fvcom/extend.py",
-     "line": 14,
-     "text": "hour; Schureman 1958, ref:schureman1958, *Manual of Harmonic Analysis and Prediction of Tides*,"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 144,
-     "text": "\"constituent speeds from Schureman 1958 (ref:schureman1958)\","
-    },
-    {
      "file": "python/fdmr_plugins/fvcom/extend.py",
      "line": 14,
      "text": "hour; Schureman 1958, ref:schureman1958, *Manual of Harmonic Analysis and Prediction of Tides*,"
@@ -4713,11 +4003,6 @@
    "checked": "Crossref record of the DOI; full text read, 26 Nov 2026",
    "citation": "Sellheim, K., Willmes, M., Lewis, L. S., Sweeney, J., Merz, J., and Hobbs, J. A. (2022). Diversity in habitat use by white sturgeon revealed using fin ray geochemistry. Frontiers in Marine Science 9, 859038. https://doi.org/10.3389/fmars.2022.859038",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 173,
-     "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 173,
@@ -4742,11 +4027,6 @@
    "citation": "Shepard, D. (1968). A two-dimensional interpolation function for irregularly-spaced data. Proceedings of the 1968 23rd ACM National Conference, 517-524. https://doi.org/10.1145/800186.810616",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 147,
-     "text": "\"Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m \""
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 147,
      "text": "\"Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m \""
@@ -4764,11 +4044,6 @@
    "checked": "Crossref record of the DOI, 28 Nov 2026",
    "citation": "Sherman, C. A. (1978). A mass-consistent model for wind fields over complex terrain. Journal of Applied Meteorology 17(3), 312-319. https://doi.org/10.1175/1520-0450(1978)017<0312:AMCMFW>2.0.CO;2",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 140,
-     "text": "\"(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)\","
-    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 140,
@@ -4788,11 +4063,6 @@
    "checked": "Crossref record of the DOI; USGS Publications Warehouse page, 26 Nov 2026",
    "citation": "Snyder, J. P. (1987). Map Projections: A Working Manual. U.S. Geological Survey Professional Paper 1395, U.S. Government Printing Office, Washington, D.C.. https://doi.org/10.3133/pp1395",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/nws_precip.py",
-     "line": 35,
-     "text": "(Snyder 1987, ref:snyder1987, Map Projections: A Working Manual, USGS Professional Paper"
-    },
     {
      "file": "python/fdmr_adapters/nws_precip.py",
      "line": 35,
@@ -4836,11 +4106,6 @@
    "citation": "Sridharan, V. K., Monismith, S. G., Fringer, O. B., and Fong, D. A. (2018). Evaluation of the Delta Simulation Model-2 in Computing Tidally Driven Flows in the Sacramento-San Joaquin Delta. San Francisco Estuary and Watershed Science 16(2), article 6. https://doi.org/10.15447/sfews.2018v16iss2art6",
    "used": [
     {
-     "file": "python/build/lib/fdmr_plugins/dsm2/network.py",
-     "line": 298,
-     "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
-    },
-    {
      "file": "python/fdmr_plugins/dsm2/network.py",
      "line": 298,
      "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
@@ -4868,16 +4133,6 @@
    "checked": "The Board's PDF, cover and title page read, 26 Nov 2026",
    "citation": "State Water Resources Control Board (2000). Revised Water Right Decision 1641: In the Matter of Implementation of Water Quality Objectives for the San Francisco Bay/Sacramento-San Joaquin Delta Estuary; A Petition to Change Points of Diversion of the Central Valley Project and the State Water Project in the Southern Delta; and A Petition to Change Places of Use and Purposes of Use of the Central Valley Project. State Water Resources Control Board, California Environmental Protection Agency, Sacramento; adopted 29 December 1999, revised 15 March 2000 under Order WR 2000-02. https://www.waterboards.ca.gov/waterrights/board_decisions/adopted_orders/decisions/d1600_d1649/wrd1641_1999dec29.pdf",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/usbr_cvo.py",
-     "line": 3,
-     "text": "for the Delta under the State Water Board's D-1641 (ref:swrcb_d1641; Figure 3 there gives its"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 165,
-     "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
-    },
     {
      "file": "python/fdmr_adapters/usbr_cvo.py",
      "line": 3,
@@ -4999,11 +4254,6 @@
    "citation": "SWOT (Surface Water and Ocean Topography mission, NASA and CNES) (2024). SWOT Level 2 River Single-Pass Vector Data Product. Version C (2.0), NASA Physical Oceanography Distributed Active Archive Center; read through PO.DAAC's Hydrocron service. https://doi.org/10.5067/SWOT-RIVERSP-2.0",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/swot.py",
-     "line": 10,
-     "text": "References: ref:swot_riversp (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/swot.py",
      "line": 10,
      "text": "References: ref:swot_riversp (references.toml)."
@@ -5022,21 +4272,6 @@
    "checked": "QUAL2K v2.11 manual's reference list, 26 Nov 2026",
    "citation": "Tennessee Valley Authority (1972). Heat and Mass Transfer between a Water Surface and the Atmosphere. Water Resources Research Laboratory Report No. 14, Engineering Laboratory, Division of Water Control Planning, Tennessee Valley Authority, Norris, Tennessee. (Cited as in chapra2008qual2k.)",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/heat.py",
-     "line": 10,
-     "text": "2008, ref:chapra2008qual2k, QUAL2K documentation, after TVA 1972, ref:tva1972);"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/heat.py",
-     "line": 21,
-     "text": "1997, after TVA 1972, ref:tva1972). The water heats or cools at H / (rho c_p d), d its depth."
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/heat.py",
-     "line": 42,
-     "text": "CLOUD_LONGWAVE = 0.17  # sky long-wave times (1 + 0.17 C^2) for cloud C (QUAL2K, ref:chapra2008qual2k, after TVA 1972, ref:tva1972)"
-    },
     {
      "file": "python/fdmr_plugins/river_routing/heat.py",
      "line": 10,
@@ -5101,21 +4336,6 @@
    "checked": "Read live by the model runner, 26 Nov 2026",
    "citation": "U.S. Army Corps of Engineers, Sacramento District, Water Management (2026). Flood Control Requirements report (daily). https://www.spk-wc.usace.army.mil/fcgi-bin/midnight.py?days=0&report=FCR",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/usace_spk.py",
-     "line": 17,
-     "text": "References: ref:usace_fcr (references.toml)."
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 103,
-     "text": "\"US Army Corps of Engineers daily Flood Control Requirements (ref:usace_fcr); NOAA CNRFC (ref:cnrfc)\", \"fdmr_runner.releases\")],"
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/releases.py",
-     "line": 11,
-     "text": "reservoir's storage now (CDEC), its top of conservation (ref:usace_fcr; the US Army Corps"
-    },
     {
      "file": "python/fdmr_adapters/usace_spk.py",
      "line": 17,
@@ -5211,16 +4431,6 @@
    "citation": "U.S. Bureau of Reclamation, Central Valley Operations Office (2026). Daily Delta outflow computation and Delta consumptive use. https://www.usbr.gov/mp/cvo/",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/usbr_cvo.py",
-     "line": 17,
-     "text": "References: ref:usbr_cvo (references.toml)."
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 117,
-     "text": "\"net channel depletion (ref:usbr_cvo)\","
-    },
-    {
      "file": "python/fdmr_adapters/usbr_cvo.py",
      "line": 17,
      "text": "References: ref:usbr_cvo (references.toml)."
@@ -5266,11 +4476,6 @@
    "citation": "U.S. Geological Survey (2026). National Hydrography Dataset (NHD), Waterbody - Large Scale, The National Map map service. https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/nhd.py",
-     "line": 12,
-     "text": "References: ref:nhd (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/nhd.py",
      "line": 12,
      "text": "References: ref:nhd (references.toml)."
@@ -5312,16 +4517,6 @@
    "checked": "Read by the model runner, 26 Nov 2026",
    "citation": "U.S. Geological Survey (2026). Network-Linked Data Index (NLDI) on the National Hydrography Dataset Plus (NHDPlus). https://api.water.usgs.gov/nldi/",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/nldi.py",
-     "line": 5,
-     "text": "References: ref:nldi (references.toml)."
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/reach_slope.py",
-     "line": 3,
-     "text": "reach's top down its length (NLDI's downstream navigation, ref:nldi). A reach"
-    },
     {
      "file": "python/fdmr_adapters/nldi.py",
      "line": 5,
@@ -5438,21 +4633,6 @@
    "citation": "U.S. Geological Survey (2026). 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service (ImageServer, exportImage). https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/usgs3dep.py",
-     "line": 9,
-     "text": "References: ref:usgs3dep_image (references.toml). Public domain (USGS)."
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/flood_build.py",
-     "line": 19,
-     "text": "`land` fetches 3DEP's ground (ref:usgs3dep_image) round each stretch whose"
-    },
-    {
-     "file": "python/build/lib/fdmr_runner/flood_build.py",
-     "line": 353,
-     "text": "\"about\": \"Land beside each stretch with a flood stage, from USGS 3DEP (ref:usgs3dep_image; m, NAVD88), built by \""
-    },
-    {
      "file": "python/fdmr_adapters/usgs3dep.py",
      "line": 9,
      "text": "References: ref:usgs3dep_image (references.toml). Public domain (USGS)."
@@ -5480,11 +4660,6 @@
    "checked": "Read live by the model runner, 26 Nov 2026",
    "citation": "U.S. Geological Survey (2026). USGS Water Data APIs (OGC API): continuous values, daily values, channel measurements and time-series metadata. U.S. Geological Survey, National Water Information System. https://api.waterdata.usgs.gov/ogcapi/v0",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_adapters/usgs.py",
-     "line": 9,
-     "text": "References: ref:usgs_waterdata (references.toml)."
-    },
     {
      "file": "python/fdmr_adapters/usgs.py",
      "line": 9,
@@ -5623,11 +4798,6 @@
    "citation": "U.S. Integrated Ocean Observing System, High-Frequency Radar Network (2026). Near-real-time surface ocean currents, U.S. West Coast, 500 m, hourly (ERDDAP dataset ucsdHfrW500). https://coastwatch.pfeg.noaa.gov/erddap/griddap/ucsdHfrW500.html",
    "used": [
     {
-     "file": "python/build/lib/fdmr_adapters/hfradar.py",
-     "line": 9,
-     "text": "References: ref:hfradar (references.toml)."
-    },
-    {
      "file": "python/fdmr_adapters/hfradar.py",
      "line": 9,
      "text": "References: ref:hfradar (references.toml)."
@@ -5654,11 +4824,6 @@
      "file": "crates/fdmr-math/src/salinity.rs",
      "line": 4,
      "text": "is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 188,
-     "text": "\"salinity-from-conductance\": [Maths(\"pss-78\", \"Practical salinity from specific conductance\", \"UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
@@ -5693,16 +4858,6 @@
      "file": "crates/fdmr-math/src/parcel.rs",
      "line": 80,
      "text": "delayed by β (van Mazijk 1996, ref:vanmazijk1996, section 4.4). One uniform"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 97,
-     "text": "\"van Mazijk 1996, section 4.4, Figs 4.4.10-4.4.15, p. 217 (ref:vanmazijk1996); the exchange rate \""
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/river_routing/storage.py",
-     "line": 6,
-     "text": "groyne fields' share of the cross-section (van Mazijk 1996, ref:vanmazijk1996,"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
@@ -5821,11 +4976,6 @@
      "text": "Visser 1997, ref:visser1997). `k` K, m²/s; `kx`, `ky` its gradient; `h`"
     },
     {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 187,
-     "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
-    },
-    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 187,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
@@ -5897,16 +5047,6 @@
    "checked": "Crossref record of the DOI, 29 Nov 2026",
    "citation": "Willmott, C. J. (1981). On the validation of models. Physical Geography 2(2), 184-194. https://doi.org/10.1080/02723646.1981.10642213",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/measures.py",
-     "line": 27,
-     "text": "|o - obar|)^2) (Willmott 1981, ref:willmott1981), 0 to 1, the skill measure"
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/measures.py",
-     "line": 139,
-     "text": "\"\"\"Willmott's index of agreement d (ref:willmott1981).\"\"\""
-    },
     {
      "file": "python/fdmr_plugins/measures.py",
      "line": 27,
@@ -5984,16 +5124,6 @@
    "checked": "Crossref record of the DOI; the authors' PDF read, eq. 1.4 and 2.8, 29 Nov 2026",
    "citation": "Zhang, X., and Shu, C.-W. (2010). On maximum-principle-satisfying high order schemes for scalar conservation laws. Journal of Computational Physics 229(9), 3091-3120. https://doi.org/10.1016/j.jcp.2009.12.030",
    "used": [
-    {
-     "file": "python/build/lib/fdmr_plugins/layers.py",
-     "line": 105,
-     "text": "ref:zhangshu2010, eq. 1.4, here over depth with only a lower bound)."
-    },
-    {
-     "file": "python/build/lib/fdmr_plugins/registry.py",
-     "line": 199,
-     "text": "\"over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)\","
-    },
     {
      "file": "python/fdmr_plugins/layers.py",
      "line": 105,
