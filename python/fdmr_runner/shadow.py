@@ -243,6 +243,11 @@ def main(argv: list[str] | None = None) -> int:
     if name.endswith("-asof"):
         print(f"{name} is a hindcast: no shadow")
         return 0
+    from fdmr_plugins.dsm2 import ours
+
+    if ours.made_by(a.runs / name) == "ours":  # our solver made the published flows (#126): no HYDRO to shadow
+        print(f"{name}'s flows are our own solver's: no shadow")
+        return 0
     t = time.time()
     result: dict = {"reach": reach["id"], "run": name, "days": days, "ok": False}
     try:

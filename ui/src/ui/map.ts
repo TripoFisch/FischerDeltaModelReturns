@@ -80,7 +80,13 @@ const PLAIN: Record<Flavor, string> = { dark: "#cfe6ff", light: "#1f5f99" };
 /** Change the basemap's style and keep everything the app has added: layers
  * marked as under the labels (the seabed, the charts' areas) go back just
  * above the basemap's water, the rest on top as they were. */
+/** Maps whose style is being changed: feature state cannot be set until the new one is in. */
+const changing = new WeakSet<Map>();
+export const restyling = (map: Map) => changing.has(map);
+
 export function setFlavor(map: Map, region: string, flavor: Flavor): void {
+  changing.add(map);
+  map.once("style.load", () => changing.delete(map));
   map.setStyle(basemapStyle(region, flavor), {
     diff: false,
     transformStyle: (prev, next) => {

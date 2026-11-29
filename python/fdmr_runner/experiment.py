@@ -230,6 +230,11 @@ def run_scenario(cfg: dict, exp: dict, scen: dict, run_dir: Path, lock: str | No
         secs = study.run_qual(s, run_dir, "qual_ec.inp")
         lap("qual")
         print(f"  qual {secs:.0f} s", flush=True)
+        for law in cfg.get("transport", []):  # our own transport block beside QUAL, on HYDRO's flows (#124)
+            series, check = transport_stations(exp, run_dir, start, law)
+            (run_dir.parent / f"transport_{law}.json").write_text(json.dumps({"series": series, "check": check}))
+            lap(f"transport_{law}")
+            print(f"  our transport ({law}): {phases[f'transport_{law}']:.0f} s, {check}", flush=True)
         passes = int(cfg.get("drain_balance", 0))
         if passes:  # the land drains' salt balanced by passes (#43, fdmr_plugins.dsm2.drains)
             drains.own_files(run_dir, config)
@@ -279,6 +284,43 @@ def read_stations(cfg: dict, exp: dict, run_dir: Path, start: int, end: int) -> 
             vals = subtidal(vals)
         out[f"{st['name']}/{st['quantity']}"] = {k: round(v, 3) for k, v in daily(vals, first).items()}
     return out
+
+
+def transport_stations(exp: dict, run_dir: Path, start: int, land: str = "prescribed") -> tuple[dict, dict]:
+    """Our own transport block (fdmr_plugins.transport, #124) on the run's
+    HYDRO tidefile with QUAL's own inputs, from QUAL's start: each EC
+    station's daily means, as `read_stations` gives QUAL's, and the block's
+    mass check."""
+    from fdmr_plugins.dsm2 import qual_driver
+
+    tool = str(DSM2_ROOT / "bin" / "dsstool")
+    tf, main = output.tidefile(run_dir), run_dir / "qual_ec.inp"
+    g = qual_driver.grid(tf)
+    t_q, c0 = qual_driver.qual_start(main)
+    import h5py
+
+    with h5py.File(tf, "r") as f:
+        last = f["hydro/data/channel flow"].shape[0] - 1
+    times = g.t0 + g.dt * np.arange(last + 1, dtype=np.int64)
+    src = qual_driver.sources(main, g, times, tool)
+    keys, sts = [], []
+    for st in exp["station"]:
+        if st["quantity"] != "ec":
+            continue
+        if st.get("reservoir"):
+            sts.append((st["name"], "pool", g.pool_names.index(st["reservoir"].lower())))
+        else:
+            found = qual_driver.stations_from(main, g, [st.get("output", st["name"])])
+            if not found:
+                print(f"  {st['name']}: not one of QUAL's output stations", file=sys.stderr)
+                continue
+            sts.append(found[0])
+        keys.append(f"{st['name']}/{st['quantity']}")
+    first = qual_driver.record_of(g, t_q)
+    rec, out, _, check = qual_driver.run(tf, src, g, first, last, sts, c0, land=land)
+    t1 = g.t0 + int(rec[1]) * g.dt  # the first 15-minute value after QUAL's start, as read_stations reads QUAL's
+    series = {k: {d: round(v, 3) for d, v in daily(list(out[1:, j]), t1).items()} for j, k in enumerate(keys)}
+    return series, {k: (round(v, 1) if isinstance(v, float) else v) for k, v in check.items()}
 
 
 def score(exp: dict, series: dict[str, dict[str, dict[str, float]]], measured, other) -> dict:
@@ -339,6 +381,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-lock", action="store_true", help="run without the lock (a machine with nothing else on it)")
     ap.add_argument("--reservoir-out-ratio", default="",
                     help="a trial: name=ratio,... sets those reservoirs' COEF_OUT to ratio x COEF_IN, in place of the region's")
+    ap.add_argument("--transport", default="",
+                    help="also run our own transport block on each run's flows (#124): laws for the land's drains, "
+                         "comma separated (prescribed, salt-balance); writes transport_<law>.json beside daily.json")
     ap.add_argument("--drain-balance", type=int, default=None,
                     help="a trial: passes balancing the land drains' salt (#43), in place of the region's setting; 0 for none")
     ap.add_argument("--reservoir-surveys", default=None,
@@ -358,6 +403,8 @@ def main(argv: list[str] | None = None) -> int:
     cfg = load_dsm2(region_dir)
     if args.drain_balance is not None:
         cfg = {**cfg, "drain_balance": args.drain_balance}
+    if args.transport:
+        cfg = {**cfg, "transport": [x.strip() for x in args.transport.split(",") if x.strip()]}
     if args.reservoir_out_ratio:
         cfg = {**cfg, "reservoir_out_ratio": {k: float(v) for k, v in (x.split("=") for x in args.reservoir_out_ratio.split(","))}}
     surveys = args.reservoir_surveys if args.reservoir_surveys is not None else cfg.get("reservoir_surveys")
