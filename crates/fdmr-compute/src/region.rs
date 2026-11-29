@@ -145,7 +145,7 @@ pub struct RegionBalance {
     pub to_air: f64,
     /// Of `in_water`, what floats (an oil's slick).
     pub afloat: f64,
-    /// Stranded on a network's banks, by bank type.
+    /// Stranded on a network's banks or a mesh's shores, by bank type.
     pub ashore: [f64; BANK_TYPES],
     /// Taken up where it was, by the kind of place (a network's channels and pools).
     pub uptake: f64,
@@ -594,6 +594,9 @@ impl Region {
             b.mesh_to_sea += r.to_sea;
             b.to_air += r.to_air;
             b.afloat += r.afloat;
+            for (k, a) in r.ashore.iter().enumerate() {
+                b.ashore[k] += a;
+            }
             b.recovered += r.recovered;
         }
         b

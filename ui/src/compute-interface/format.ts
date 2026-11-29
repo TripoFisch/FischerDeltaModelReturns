@@ -27,6 +27,26 @@ export interface ReachEntry {
   sediment?: { settling_velocity_m_s: number };
   /** A mesh reach with fields in layers too (version 1.2, #122): `<day>.layers.fdf` for each of `days`. */
   layered?: { file: string; scheme: string; bounds: number[]; names: string[]; fields: string[]; days: string[] };
+  /** Its currents in views over the depth (format 1.3, #111): the views, surface first, and the days with a views file. */
+  views?: { file: string; names: string[]; fields: string[]; days: string[]; surface_m: number; bed: string };
+  /** Its exchange at the mouth (#110): a file in the reach's own folder. */
+  exchange?: string;
+  /** The wind at 10 m at its nodes (#114): the days with a wind file. */
+  wind?: { file: string; fields: string[]; days: string[] };
+  /** The waves' Stokes drift on its open coast (#114): a file in the reach's own folder. */
+  waves?: string;
+  /** How many of its land edges have a bank type (#114): what floats can strand on them. */
+  shores?: number;
+}
+
+/** Where each flood's water was before it crossed the mouth (exchange.json `catchment`, #110). */
+export interface Catchment {
+  floods: number;
+  parcels?: number;
+  lags_h?: number[];
+  /** By lag (h): [node, share] for each node near which some of it was. */
+  share?: Record<string, [number, number][]>;
+  beyond_open_sea?: Record<string, number>;
 }
 
 /** Where a join's line crosses a channel: the part beyond `at` on the
@@ -91,6 +111,8 @@ export interface Index {
   charts?: string;
   /** Water no reach carries (unmodelled_water.json, #117): points to show as grey dots. */
   unmodelled_water?: string;
+  /** Places to start a spill at sea (spills.json, #114). */
+  spills?: string;
 }
 
 /** Water no reach carries (unmodelled_water.json): representative points, lon and lat. */
@@ -197,6 +219,18 @@ export interface MeshGeometry {
   edges: Record<string, [number, number][]>;
   /** Each node's horizontal diffusivity, m²/s, where published (#10). */
   diffusivity_m2s?: number[];
+  /** Typed land edges and each one's bank type (substances/banks.toml id), where the region gives them (#114). */
+  shores?: { edges: [number, number][]; types: string[] };
+}
+
+/** The waves' surface Stokes drift on a mesh's open coast (`<reach>/waves.json`, #114). */
+export interface Waves {
+  t0: number;
+  step_s: number;
+  stokes_u: (number | null)[];
+  stokes_v: (number | null)[];
+  source: string[];
+  nodes: number[];
 }
 
 /** Why this reader cannot read an index (not this format, or a major

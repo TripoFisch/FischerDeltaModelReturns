@@ -40,6 +40,14 @@ note = "the reference temperature of the published rates, so none is corrected f
 # inner shores are). The holding capacity is not modelled yet: a bank takes all the
 # oil that meets it. No published removal rate was found for riprap or
 # seawalls, so oil does not strand on riprap levees here.
+#
+# Windage (issue #114): on open water a slick also moves with a share of the
+# wind at 10 m, about 3% "based on analytical derivation and empirical
+# observation" (Stolzenbach et al. 1977), used as 1% to 4% "adjusted based
+# on overflight reports" (Lehr and Simecek-Beatty 2000), as NOAA's GNOME
+# does by default, each parcel drawing its own uniformly from the range
+# (Zelenke et al. 2012, ref:zelenke2012, section 12). The same range for each
+# oil: the GNOME manual gives no oil-by-oil figure.
 
 [[substance]]
 id = "crude-oil"
@@ -49,6 +57,7 @@ note = "A medium crude, the kind tankers bring to refineries."
 amount = { unit = "m3", default = 10.0 }
 density = { value = 866.3, unit = "kg/m3", source = "ref:adios_ec00507" }  # 0.8663 g/mL at 15 C
 floats = true
+windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
 evaporation = { law = "logarithmic", a = 2.86, b = 0.045, most = 1.0, source = "ref:adios_ec00507" }  # (2.86 + 0.045 T) ln t, as Fingas 2013 Table 2
 # Unstable emulsions to 22.5% evaporated, mesostable with 73% water at 30.5% (the record's weathered samples).
 emulsion = { onset = 0.305, y_max = 0.73, source = "ref:adios_ec00507" }
@@ -68,6 +77,7 @@ note = "A light fuel: much of it evaporates within days. It does not form an emu
 amount = { unit = "m3", default = 1.0 }
 density = { value = 831.0, unit = "kg/m3", source = "ref:adios_ec00567" }  # 0.831 g/mL at 15 C
 floats = true
+windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
 # (0.02 + 0.013 T) sqrt t. Fingas's own table gives another diesel sample's (0.39 + 0.013 T) sqrt t,
 # about three times faster at 15 C (ref:fingas2013, Table 2): diesels differ.
 evaporation = { law = "square-root", a = 0.02, b = 0.013, most = 1.0, source = "ref:adios_ec00567" }
@@ -87,6 +97,7 @@ note = "Most of it evaporates within hours. It does not form an emulsion."
 amount = { unit = "m3", default = 1.0 }
 density = { value = 750.0, unit = "kg/m3", source = "ref:adios_ad02153" }
 floats = true
+windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
 evaporation = { law = "logarithmic", a = 13.2, b = 0.21, most = 1.0, source = "ref:fingas2013" }  # Table 2, p. 112
 sources = ["ref:adios_ad02153", "ref:fingas2013"]
 

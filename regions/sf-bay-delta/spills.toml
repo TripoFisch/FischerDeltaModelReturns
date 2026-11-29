@@ -1,0 +1,31 @@
+# Places to start a spill at sea (issue #114): a wreck, a collision in the
+# approaches. Data only; the map offers them as a menu (published as
+# spills.json, fdmr_runner.publish). Each is inside the Bay mesh's water: the
+# model has no sea beyond NOAA's own ocean edge (#113 carries it further).
+#
+# Not here yet: the Potato Patch (Four Fathom Bank), for want of a published
+# position for it; the traffic lanes' outer ends, which lie beyond the mesh.
+
+[[site]]
+name = "The wreck of the Jacob Luckenbach (sunk 1953; oil removed 2002, some remains)"
+lon = -122.7933
+lat = 37.67279
+source = "ref:noaa2013luckenbach"
+
+[[site]]
+name = "The Main Ship Channel's entrance, over the San Francisco Bar"
+lon = -122.6022
+lat = 37.7746
+source = "NOAA's electronic charts (charts.json channel: the fairway's middle)"
+
+[[site]]
+name = "Where the traffic lanes meet (the precautionary area's middle)"
+lon = -122.7158
+lat = 37.7382
+source = "NOAA's electronic charts (charts.json lanes: the precautionary area's middle)"
+
+[[site]]
+name = "The model's ocean edge toward the Farallones (the islands lie about 12 km beyond)"
+lon = -122.862
+lat = 37.700
+source = "FDMR: 1.5 km inside NOAA's open boundary at the islands' latitude"
