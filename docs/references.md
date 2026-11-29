@@ -265,7 +265,7 @@ Checked: GitHub release DSM2 v8.5.1, published 2 Jun 2026; built from its tag 26
 Used in:
 
 - `crates/fdmr-math/src/saint_venant/gate.rs:4`: `calcPipeFlow`; ref:dsm2).
-- `crates/fdmr-math/src/saint_venant/tests.rs:537`: Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
+- `crates/fdmr-math/src/saint_venant/tests.rs:538`: Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
 - `python/fdmr_plugins/dsm2/oprule.py:4`: language (DSM2 v8.5.1's `oprule` library and `oprule_interface`; ref:dsm2).
 - `python/fdmr_plugins/dsm2/sediment.py:1`: """Suspended sediment with DSM2's General Transport Model (issue #16; ref:dsm2).
 - `python/fdmr_plugins/dsm2/tidefile.py:4`: What they read, from DSM2 v8.5.1's source (ref:dsm2, the build the runner
@@ -1165,6 +1165,9 @@ Checked: floodlevels.json and datums.json for 9414290 read 29 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/flood_stages.toml:33`: (ref:noaa_coops_mdapi): nws_minor 13.02 ft above the station datum; MLLW
+- `regions/sf-bay-delta/flood_stages.toml:53`: nos_major 14.03 ft above the station datum; ref:noaa_coops_mdapi), made by
+- `regions/sf-bay-delta/flood_stages.toml:74`: nos_major 12.94 ft above the station datum; ref:noaa_coops_mdapi), made by
+- `regions/sf-bay-delta/flood_stages.toml:95`: nos_major 13.79 ft above the station datum; ref:noaa_coops_mdapi), made by
 
 ## noaa_ofs
 
@@ -1194,45 +1197,45 @@ Used in:
 - `python/fdmr_runner/flood_build.py:172`: + (", and its rating (stage ft, flow cfs)" if "rating" in g else "") + f", from NWPS (ref:nwps; `url`), read {g['read']}."
 - `python/fdmr_runner/flood_build.py:232`: f.write(head + BUILT + "\n# Read from the Weather Service's NWPS API (ref:nwps) on " + TODAY + "; each gauge's `url` is where.\n\n" + body)
 - `regions/sf-bay-delta/flood_stages.toml:6`: (ref:nwps), by fdmr_runner.flood_build stages; their categories are its
-- `regions/sf-bay-delta/flood_stages.toml:52`: Read from the Weather Service's NWPS API (ref:nwps) on 2026-11-29; each gauge's `url` is where.
-- `regions/sf-bay-delta/flood_stages.toml:54`: Sacramento River above Bend Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-2
-- `regions/sf-bay-delta/flood_stages.toml:72`: Bear River near Wheatland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
-- `regions/sf-bay-delta/flood_stages.toml:90`: Sacramento River at Butte City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T
-- `regions/sf-bay-delta/flood_stages.toml:108`: Sacramento River at Colusa Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. 
-- `regions/sf-bay-delta/flood_stages.toml:126`: Sacramento River at Moulton Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29.
-- `regions/sf-bay-delta/flood_stages.toml:144`: Sacramento River at Colusa Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29
-- `regions/sf-bay-delta/flood_stages.toml:159`: Feather River at Boyd's Landing: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. 
-- `regions/sf-bay-delta/flood_stages.toml:177`: Sacramento River at Fremont Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29.
-- `regions/sf-bay-delta/flood_stages.toml:195`: Feather River at Gridley: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The che
-- `regions/sf-bay-delta/flood_stages.toml:213`: Sacramento River at Hamilton City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29
-- `regions/sf-bay-delta/flood_stages.toml:231`: Yolo Bypass at Lisbon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks
-- `regions/sf-bay-delta/flood_stages.toml:250`: Cosumnes River at McConnell: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The 
-- `regions/sf-bay-delta/flood_stages.toml:268`: Tuolumne River at Modesto: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
-- `regions/sf-bay-delta/flood_stages.toml:286`: Cosumnes River at Michigan Bar: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T
-- `regions/sf-bay-delta/flood_stages.toml:304`: San Joaquin River at Mossdale Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: fl
-- `regions/sf-bay-delta/flood_stages.toml:321`: Yuba River above Marysville: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The 
-- `regions/sf-bay-delta/flood_stages.toml:339`: Mormon Slough at Bellota: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The che
-- `regions/sf-bay-delta/flood_stages.toml:357`: Feather River at Nicolaus: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
-- `regions/sf-bay-delta/flood_stages.toml:375`: San Joaquin River at Newman: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The 
-- `regions/sf-bay-delta/flood_stages.toml:393`: Stanislaus River at Orange Blossom Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 20
-- `regions/sf-bay-delta/flood_stages.toml:408`: Sacramento River at Ord Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. Th
-- `regions/sf-bay-delta/flood_stages.toml:426`: San Joaquin River at Patterson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T
-- `regions/sf-bay-delta/flood_stages.toml:444`: Sacramento River at Red Bluff Diversion Dam: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 
-- `regions/sf-bay-delta/flood_stages.toml:462`: Stanislaus River at Ripon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
-- `regions/sf-bay-delta/flood_stages.toml:479`: Cache Creek at Rumsey Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The
-- `regions/sf-bay-delta/flood_stages.toml:497`: Sacramento River at Rio Vista Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: fl
-- `regions/sf-bay-delta/flood_stages.toml:514`: Sacramento River at I Street Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-
-- `regions/sf-bay-delta/flood_stages.toml:533`: American River at H Street: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The c
-- `regions/sf-bay-delta/flood_stages.toml:551`: Merced River at Stevinson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
-- `regions/sf-bay-delta/flood_stages.toml:569`: Sacramento River at Tehama Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29
-- `regions/sf-bay-delta/flood_stages.toml:587`: Mokelumne River at Benson's Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29
-- `regions/sf-bay-delta/flood_stages.toml:606`: Sacramento River at Tisdale Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29.
-- `regions/sf-bay-delta/flood_stages.toml:624`: San Joaquin River at Vernalis: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_bui
-- `regions/sf-bay-delta/flood_stages.toml:641`: Sacramento River at Verona: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The c
-- `regions/sf-bay-delta/flood_stages.toml:659`: Sacramento River at Vina-Woodson Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026
-- `regions/sf-bay-delta/flood_stages.toml:677`: Sacramento River below Wilkins Slough: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-1
-- `regions/sf-bay-delta/flood_stages.toml:694`: Cache Creek at Yolo: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks a
-- `regions/sf-bay-delta/flood_stages.toml:712`: Feather River at Yuba City Water Treatment Plant: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29.
+- `regions/sf-bay-delta/flood_stages.toml:115`: Read from the Weather Service's NWPS API (ref:nwps) on 2026-11-29; each gauge's `url` is where.
+- `regions/sf-bay-delta/flood_stages.toml:117`: Sacramento River above Bend Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-2
+- `regions/sf-bay-delta/flood_stages.toml:135`: Bear River near Wheatland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
+- `regions/sf-bay-delta/flood_stages.toml:153`: Sacramento River at Butte City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T
+- `regions/sf-bay-delta/flood_stages.toml:171`: Sacramento River at Colusa Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. 
+- `regions/sf-bay-delta/flood_stages.toml:189`: Sacramento River at Moulton Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29.
+- `regions/sf-bay-delta/flood_stages.toml:207`: Sacramento River at Colusa Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29
+- `regions/sf-bay-delta/flood_stages.toml:222`: Feather River at Boyd's Landing: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. 
+- `regions/sf-bay-delta/flood_stages.toml:240`: Sacramento River at Fremont Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29.
+- `regions/sf-bay-delta/flood_stages.toml:258`: Feather River at Gridley: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The che
+- `regions/sf-bay-delta/flood_stages.toml:276`: Sacramento River at Hamilton City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29
+- `regions/sf-bay-delta/flood_stages.toml:294`: Yolo Bypass at Lisbon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks
+- `regions/sf-bay-delta/flood_stages.toml:313`: Cosumnes River at McConnell: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The 
+- `regions/sf-bay-delta/flood_stages.toml:331`: Tuolumne River at Modesto: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
+- `regions/sf-bay-delta/flood_stages.toml:349`: Cosumnes River at Michigan Bar: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T
+- `regions/sf-bay-delta/flood_stages.toml:367`: San Joaquin River at Mossdale Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: fl
+- `regions/sf-bay-delta/flood_stages.toml:384`: Yuba River above Marysville: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The 
+- `regions/sf-bay-delta/flood_stages.toml:402`: Mormon Slough at Bellota: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The che
+- `regions/sf-bay-delta/flood_stages.toml:420`: Feather River at Nicolaus: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
+- `regions/sf-bay-delta/flood_stages.toml:438`: San Joaquin River at Newman: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The 
+- `regions/sf-bay-delta/flood_stages.toml:456`: Stanislaus River at Orange Blossom Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 20
+- `regions/sf-bay-delta/flood_stages.toml:471`: Sacramento River at Ord Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. Th
+- `regions/sf-bay-delta/flood_stages.toml:489`: San Joaquin River at Patterson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T
+- `regions/sf-bay-delta/flood_stages.toml:507`: Sacramento River at Red Bluff Diversion Dam: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 
+- `regions/sf-bay-delta/flood_stages.toml:525`: Stanislaus River at Ripon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
+- `regions/sf-bay-delta/flood_stages.toml:542`: Cache Creek at Rumsey Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The
+- `regions/sf-bay-delta/flood_stages.toml:560`: Sacramento River at Rio Vista Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: fl
+- `regions/sf-bay-delta/flood_stages.toml:577`: Sacramento River at I Street Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-
+- `regions/sf-bay-delta/flood_stages.toml:596`: American River at H Street: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The c
+- `regions/sf-bay-delta/flood_stages.toml:614`: Merced River at Stevinson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
+- `regions/sf-bay-delta/flood_stages.toml:632`: Sacramento River at Tehama Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29
+- `regions/sf-bay-delta/flood_stages.toml:650`: Mokelumne River at Benson's Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29
+- `regions/sf-bay-delta/flood_stages.toml:669`: Sacramento River at Tisdale Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29.
+- `regions/sf-bay-delta/flood_stages.toml:687`: San Joaquin River at Vernalis: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: flood_bui
+- `regions/sf-bay-delta/flood_stages.toml:704`: Sacramento River at Verona: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The c
+- `regions/sf-bay-delta/flood_stages.toml:722`: Sacramento River at Vina-Woodson Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026
+- `regions/sf-bay-delta/flood_stages.toml:740`: Sacramento River below Wilkins Slough: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-1
+- `regions/sf-bay-delta/flood_stages.toml:757`: Cache Creek at Yolo: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks a
+- `regions/sf-bay-delta/flood_stages.toml:775`: Feather River at Yuba City Water Treatment Plant: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29.
 
 ## nws_api
 
@@ -1595,6 +1598,20 @@ Used in:
 
 - `regions/sf-bay-delta/fishing.toml:12`: checked against CDFW's trammel-net sets (ref:stompe2024; method and numbers
 - `tools/validation/cdfw_sturgeon/README.md:7`: ref:stompe2024). Accessed 27 Nov 2026.
+
+## sweet2018htf
+
+Sweet, W. V., Dusek, G., Obeysekera, J., and Marra, J. J. (2018). Patterns and Projections of High Tide Flooding Along the U.S. Coastline Using a Common Impact Threshold. NOAA Technical Report NOS CO-OPS 086, National Ocean Service, Silver Spring, MD. https://tidesandcurrents.noaa.gov/publications/techrpt86_PaP_of_HTFlooding.pdf
+
+*NOAA's derived coastal flood thresholds: minor 1.04 GT + 0.50 m above MLLW, moderate + 0.80 m, major + 1.17 m (GT the great diurnal range), the regression of NOAA's official thresholds at its tide gauges. Used where CO-OPS publishes them (nos_minor, nos_moderate, nos_major) and the Weather Service does not: Alameda, Port Chicago and Point Reyes (regions/sf-bay-delta/flood_stages.toml). Checked: Alameda's GT 6.60 ft gives 2.592 m, CO-OPS's nos_minor 2.591 m above MLLW.*
+
+Checked: PDF read 29 Nov 2026: title page, authors, and the derived-threshold regression (Figure 3 and its text)
+
+Used in:
+
+- `regions/sf-bay-delta/flood_stages.toml:54`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
+- `regions/sf-bay-delta/flood_stages.toml:75`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
+- `regions/sf-bay-delta/flood_stages.toml:96`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
 
 ## swot_riversp
 
