@@ -120,6 +120,13 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`canal.section[7]`** | | See the note on `canal.section[1]`. |
 | [141](../regions/sf-bay-delta/canals.toml#L141) | `canal.section[7]`<br>`diameter_in` | `36` | Cordelia to Napa: "a buried 4.2-mile, 36-inch, pretensioned-concrete cylinder pipe" (DWR Bulletin 200, Vol. II, p. 24, [dwr1974b200v2](references.md#dwr1974b200v2)). |
 
+### charts.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`boundaries[1]`** | | The Greater Farallones National Marine Sanctuary (the Gulf of the Farallones sanctuary, expanded in 2015): NOAA Office of National Marine Sanctuaries' boundary file, [onms_gfnms](references.md#onms_gfnms). Its shapefile is dated 10 Jun 2015 and its area (3,295 sq mi) is the expanded one. |
+| [75](../regions/sf-bay-delta/charts.toml#L75) | `boundaries[1]`<br>`simplify_deg` | `0.0005` | about 50 m |
+
 ### dsm2.toml
 
 | Where | Setting | Value | Note and source |
@@ -799,6 +806,26 @@ Every number the model is set with: in each region's settings and among the mode
 | [953](../regions/sf-bay-delta/region.toml#L953) | `river_temperature.land`<br>`band_m` | `1000.0` |  |
 | [954](../regions/sf-bay-delta/region.toml#L954) | `river_temperature.land`<br>`airport_m` | `2000.0` |  |
 | [955](../regions/sf-bay-delta/region.toml#L955) | `river_temperature.land`<br>`days` | `14` |  |
+
+### seabed.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [21](../regions/sf-bay-delta/seabed.toml#L21) | `minzoom` | `6` | the shallowest zoom made: the whole region in a few tiles |
+| | **`readout`** | | The readout's second figure: the depth below the charts' datum near the Gate. |
+| [26](../regions/sf-bay-delta/seabed.toml#L26) | `readout`<br>`to_chart_datum_m` | `0.018` |  |
+| [49](../regions/sf-bay-delta/seabed.toml#L49) | `isobaths`<br>`depths_m` | `[5, 10, 20, 50, 100, 200, 500, 1000]` | below NAVD88; the 500 and 1000 m lines past the shelf break |
+| [50](../regions/sf-bay-delta/seabed.toml#L50) | `isobaths`<br>`zooms` | `[7, 14]` |  |
+| | **`model_bed`** | | The model's own bed (the Bay reach's coarse mesh, depth_m) set against the survey. NOAA's SFBOFS gives its depth below mean sea level; MSL is 0.969 m above NAVD88 at the Gate ([noaa_coops_datums](references.md#noaa_coops_datums)), so the survey's depth below NAVD88 less 0.969 m is its depth below the model's datum. Triangles whose mean bed differs by more than the margin are drawn: 2 m, twice that datum offset, and about the height of the sand waves at the Gate ([barnard2006](references.md#barnard2006)). |
+| [60](../regions/sf-bay-delta/seabed.toml#L60) | `model_bed`<br>`to_model_datum_m` | `-0.969` |  |
+| [61](../regions/sf-bay-delta/seabed.toml#L61) | `model_bed`<br>`margin_m` | `2.0` |  |
+| [62](../regions/sf-bay-delta/seabed.toml#L62) | `model_bed`<br>`zoom` | `12` | the survey read at 30 m pixels: a mesh node stands for hundreds of metres of bed |
+| [75](../regions/sf-bay-delta/seabed.toml#L75) | `sources[1]`<br>`resolution_m` | `2` |  |
+| [93](../regions/sf-bay-delta/seabed.toml#L93) | `sources[2]`<br>`resolution_m` | `2` |  |
+| [103](../regions/sf-bay-delta/seabed.toml#L103) | `sources[3]`<br>`resolution_m` | `10` |  |
+| [113](../regions/sf-bay-delta/seabed.toml#L113) | `sources[4]`<br>`resolution_m` | `4` |  |
+| [124](../regions/sf-bay-delta/seabed.toml#L124) | `sources[5]`<br>`resolution_m` | `10` |  |
+| [134](../regions/sf-bay-delta/seabed.toml#L134) | `sources[6]`<br>`resolution_m` | `30` |  |
 
 ### vegetation.toml
 

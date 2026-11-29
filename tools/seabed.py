@@ -147,14 +147,18 @@ def fetch_sources(srcs: list[Source], cache: Path, bbox) -> None:
                     if not names:
                         raise SystemExit(f"{s.id}: no {s.member} in {local.name}")
                     for n in names:
-                        out = local.parent / local.stem / Path(n).name
-                        if not out.exists():
-                            out.parent.mkdir(parents=True, exist_ok=True)
-                            with z.open(n) as src, open(out.with_suffix(".part"), "wb") as dst:
-                                while chunk := src.read(1 << 22):
-                                    dst.write(chunk)
-                            out.with_suffix(".part").replace(out)
-                        s.paths.append(str(out))
+                        # The raster and its side files (.prj, .tfw, .aux.xml): GDAL reads them beside it.
+                        stem = n.rsplit(".", 1)[0]
+                        for m in [n] + [m for m in z.namelist() if m != n and m.rsplit(".", 1)[0] in (stem, n)]:
+                            out = local.parent / local.stem / Path(m).name
+                            if not out.exists():
+                                out.parent.mkdir(parents=True, exist_ok=True)
+                                part = out.with_name(out.name + ".part")
+                                with z.open(m) as src, open(part, "wb") as dst:
+                                    while chunk := src.read(1 << 22):
+                                        dst.write(chunk)
+                                part.replace(out)
+                        s.paths.append(str(local.parent / local.stem / Path(n).name))
             else:
                 s.paths.append(str(local))
 

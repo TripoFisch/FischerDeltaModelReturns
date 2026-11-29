@@ -17,9 +17,8 @@ datum = "NAVD88"
 datum_note = "Depths are below NAVD88. At the Golden Gate the charts' datum, mean lower low water, is 0.02 m above it; in the Delta the tidal datums differ from NAVD88 by more."
 
 # West, south, east, north (degrees): the Delta to past the shelf break.
-# minzoom: the shallowest zoom made (the whole region in a few tiles).
 bbox = [-123.75, 37.2, -121.2, 38.7]
-minzoom = 6
+minzoom = 6  # the shallowest zoom made: the whole region in a few tiles
 
 # The readout's second figure: the depth below the charts' datum near the Gate.
 [readout]
@@ -93,7 +92,7 @@ title = "USGS multibeam of Rittenburg Bank, 2 m"
 credit = "USGS, Dartnell, Cochrane and Finlayson (2014), Open-File Report 2014-1234"
 resolution_m = 2
 datum = "NAVD88"
-member = "*.tif"
+member = "*.asc"  # an Esri ASCII grid
 files = ["https://pubs.usgs.gov/of/2014/1234/data/USGS_rittenburgbank_bathy_2m.zip"]
 
 [[sources]]
@@ -103,7 +102,7 @@ title = "USGS multibeam of the Farallon Escarpment, 10 m"
 credit = "USGS, Dartnell, Cochrane and Finlayson (2014), Open-File Report 2014-1234"
 resolution_m = 10
 datum = "NAVD88"
-member = "*.tif"
+member = "*.asc"  # an Esri ASCII grid
 files = ["https://pubs.usgs.gov/of/2014/1234/data/USGS_escarpment_bathy_10m.zip"]
 
 [[sources]]
