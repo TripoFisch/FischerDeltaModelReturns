@@ -70,9 +70,9 @@ each region in turn. A region's failure does not stop the next.
   40 MB fetched a day, 1.5 minutes, 0.2 GB of memory; its archive grows by
   at most 64 output times a run). Its first year of archive, for the
   extension past 72 hours, is fetched once by hand, outside the cycle and
-  newest first (about 4.5 output times a minute from NCEI's archive, 0.5 MB
-  each, about 1.5 GB and 10 hours for the year; the fit starts once 28 days
-  are in): `nice ~/venv/bin/python -m fdmr_runner.coast ~/fdmr/regions/<id>
+  newest first (0.63 MB an output time, 1.8 GB for the year; from 40 a
+  minute down to 4.5 a minute from NCEI's archive, so one to ten hours; the
+  fit starts once 28 days are in): `nice ~/venv/bin/python -m fdmr_runner.coast ~/fdmr/regions/<id>
   /srv/fdmr-data/coast/<id> --archive` (no `--publish`). Then the shadow: our own
   solver beside HYDRO, with QUAL on its flows (`fdmr_runner.shadow`, #120).
   HYDRO stays the published model. The shadow is stopped after 15 minutes

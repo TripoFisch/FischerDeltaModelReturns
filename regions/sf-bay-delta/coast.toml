@@ -41,7 +41,10 @@ box = [37.2, 38.3, -123.7, -122.3]
 # ubar, vbar: 0.6 mm/s apart on the mean over 234 nodes). FDMR's choice: deeper
 # than the water at the join (55-80 m, so both meshes carry depth means there)
 # and than the surface mixed layer offshore; a region setting, so the surface
-# view's check against radar (#111) can move it.
+# view's check against radar (#111) can move it. Against the 2 km radar over
+# 24-29 Nov 2026 (118 hours), the complex correlation was 0.36 for the top
+# 100 m, 0.41 for WCOFS's own top level, 0.36 for the top 20 and 50 m and
+# 0.35 for the whole depth: the choice changes little there.
 upper_m = 100.0
 
 # The join with the bay reach (fdmr_plugins.meshjoin; specification 7.4): the
@@ -81,8 +84,10 @@ names = ["surface", "middle", "bed"]
 
 # Past WCOFS's 72 hours (fdmr_plugins.fvcom.extend): at every node, tides plus
 # a drift that follows the wind, fitted to the model's own record: every
-# output time over the year before (`fit_days`; the first run fetches it, 2,920
-# times at about 0.5 MB, 1.5 GB in all, from NCEI's archive), with the tides
+# output time over the year before (`fit_days`; fetched once, newest first,
+# 2,920 times at 0.63 MB, 1.8 GB in all, mostly from NCEI's archive: on 29 Nov
+# 2026 the newest 400 took 10 minutes, an earlier batch from NCEI alone 4.5 a
+# minute; runner/README.md), with the tides
 # the record can tell apart (extend.resolvable: from 28 days on, M2, K1, S2,
 # O1, N2 and the rest as the record grows). No outflow term: offshore the
 # current that is not tide is the wind's (#106). Not fitted on less than
