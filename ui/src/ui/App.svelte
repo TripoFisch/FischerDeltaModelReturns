@@ -52,6 +52,16 @@
     depth = d;
     engine.send({ type: "depth", depth: d });
   }
+  /** The Bay's currents the flow particles move in (#111): 1 the depth mean, 2 the surface, 3 near the bed. */
+  let currents = $state(1);
+  function setCurrents(v: number) {
+    currents = v;
+    engine.send({ type: "view", view: v });
+  }
+  /** What a release does in the water (#111): 0 as its substance does, 1 dissolves, 2 floats, 3 sinks. */
+  let behaves = $state(0);
+  // Phones get the depth mean only (decided 27 Nov 2026, #111): the views' files are too heavy there.
+  const phone = typeof matchMedia !== "undefined" && matchMedia("(max-width: 700px), (pointer: coarse)").matches;
   let overlays = $state<Overlays | null>(null);
   let showX2 = $state(false);
   let showStations = $state(false);
@@ -386,6 +396,7 @@
       halfLife: halfLifeHours ? halfLifeHours * 3600 : null,
       kd: kdLPerKg && kdLPerKg > 0 ? kdLPerKg : null,
       ...(chosen ? { substance: chosen.id, amount: amount && amount > 0 ? amount : chosen.amount.default } : {}),
+      view: phone ? 1 : behaves,
     });
     if (chosen && substance?.id !== chosen.id) part = 0;
     draft = null;
@@ -600,13 +611,23 @@
           {#if chosen}
             <label>{chosen.kind === "oil" ? text.release_volume_oil : text.release_volume_effluent} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
             <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
-            <span class="note">{chosen.note} {chosen.floats ? text.release_floats_depth_mean : ""} {substance && substance.id !== chosen.id ? text.release_one_at_a_time : ""}</span>
+            <span class="note">{chosen.note} {chosen.floats && (phone || !ready.views) ? text.release_floats_depth_mean : ""} {substance && substance.id !== chosen.id ? text.release_one_at_a_time : ""}</span>
           {:else}
             <label>{text.release_mass} <input type="number" min="0" bind:value={mass} /></label>
             <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
             <label>{text.release_half_life} <input type="number" min="0" bind:value={halfLifeHours} /></label>
             <label>{text.release_kd} <input type="number" min="0" bind:value={kdLPerKg} /></label>
             {#if substance}<span class="note">{text.release_one_at_a_time}</span>{/if}
+          {/if}
+          {#if draft.mesh && ready.views && !phone}
+            <label>{text.release_behaves}
+              <select bind:value={behaves}>
+                <option value={0}>{text.release_behaves_as_substance}</option>
+                <option value={2}>{text.release_floats}</option>
+                <option value={1}>{text.release_dissolves}</option>
+                <option value={3}>{text.release_sinks}</option>
+              </select>
+            </label>
           {/if}
           {#if mode === "now"}<span class="note">{forecastAhead ? text.release_plays_ahead : text.release_starts_back}</span>{/if}
           <button class="go" onclick={release}>{text.release_go}</button>
@@ -675,6 +696,18 @@
             {#each LAYERS as l}<option value={l}>{key(`layer_${l}`)}</option>{/each}
           </select>
         </label>
+        {#if ready?.views && !phone}
+          <label>{text.currents_in_bay}
+            <select value={currents} onchange={(e) => setCurrents(Number((e.target as HTMLSelectElement).value))}>
+              <option value={1}>{text.currents_mean}</option>
+              <option value={2}>{text.currents_surface}</option>
+              <option value={3}>{text.currents_bed}</option>
+            </select>
+          </label>
+          {#if currents !== 1}<span class="unit">{text.currents_note}</span>{/if}
+        {:else if ready?.views && phone}
+          <span class="unit">{text.currents_not_on_phone}</span>
+        {/if}
         {#if ready?.depthLayers.length && (layer === "temperature" || layer === "salinity")}
           <label>{text.depth_in_bay}
             <select value={depth === null ? "" : String(depth)} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setDepth(v === "" ? null : Number(v)); }}>

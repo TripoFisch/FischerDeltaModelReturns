@@ -25,6 +25,8 @@ interface MeshRelease {
   mass: number;
   substance: Substance;
   parcels: number;
+  /** The currents it moves in (#111; the release message's `view`). */
+  view: number;
 }
 interface RiverRelease {
   x: number;
@@ -193,8 +195,13 @@ interface Mesh {
   /** Its fields in layers, where it publishes them (index.json `layered`), and their day files once a layer is shown. */
   layered: { fields: string[]; days: string[]; count: number } | null;
   layers: Uint8Array[] | null;
+  /** The days it publishes its currents in views (index.json `views`, #111), and their files once needed. */
+  viewDays: string[] | null;
+  views: Uint8Array[] | null;
 }
 const meshes: Mesh[] = [];
+/** The currents the flow particles move in (1 the depth mean, 2 the surface, 3 near the bed, #111). */
+let particleView = 1;
 /** The depth layer shown, counted from the surface; null for the depth mean. */
 let depth: number | null = null;
 
@@ -350,7 +357,8 @@ async function open(cycle: string, reach: string, n: number, substances?: string
   const meshReaches = ix.reaches.filter((r) => r.dims === 2);
   // The depth layers a mesh reach publishes (the first such reach's names: one scheme is shown at a time).
   const depthLayers = meshReaches.find((r) => r.layered?.names.length)?.layered?.names ?? [];
-  post({ type: "ready", start, end, now, timezone: ix.timezone ?? "UTC", length: engine!.length(), certainty, step, networks: netReaches.map((r) => r.id), meshes: meshReaches.map((r) => r.id), lines: lineReaches.map((r) => r.id), depthLayers, library, banksTyped: false });
+  const views = meshReaches.some((r) => r.views?.days.length);
+  post({ type: "ready", start, end, now, timezone: ix.timezone ?? "UTC", length: engine!.length(), certainty, step, networks: netReaches.map((r) => r.id), meshes: meshReaches.map((r) => r.id), lines: lineReaches.map((r) => r.id), depthLayers, views, library, banksTyped: false });
   frame();
   // Network and mesh reaches load in the background: the river is ready to play first.
   for (const r of lineReaches) void loadLine(cycle, r.id, r.time?.days ?? ix.time.days);
@@ -491,9 +499,12 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
       return l ? { fields: l.fields, days: l.days, count: l.names.length } : null;
     })(),
     layers: null,
+    viewDays: index?.reaches.find((r) => r.id === id)?.views?.days ?? null,
+    views: null,
   });
   if (QUALITY_LAYERS.has(layer)) await loadQuality();
   if (depth !== null) await loadLayers();
+  if (particleView !== 1) await loadViews();
   rebuildSoon();
 }
 
@@ -502,6 +513,15 @@ async function loadLayers(): Promise<void> {
   await Promise.all(meshes.filter((m) => m.layered && !m.layers).map(async (m) => {
     m.layers = present(await Promise.all(m.layered!.days.map((d) => bytes(`${cycleUrl}/${m.id}/${d}.layers.fdf`))));
     for (const b of m.layers) m.engine?.load_layers(b);
+  }));
+}
+
+/** Fetch the views files of every mesh publishing them and not holding them yet (#111), and load them:
+ * only once a release or the flow particles need the surface or near-bed currents. */
+async function loadViews(): Promise<void> {
+  await Promise.all(meshes.filter((m) => m.viewDays?.length && !m.views).map(async (m) => {
+    m.views = present(await Promise.all(m.viewDays!.map((d) => bytes(`${cycleUrl}/${m.id}/${d}.views.fdf`))));
+    for (const b of m.views) m.engine?.load_views(b);
   }));
 }
 
@@ -703,9 +723,11 @@ function build(t: number): void {
     const me = new MeshEngine(m.x, m.y, m.depth, m.triangles, m.open, m.handoff, m.handoffId, first, 2028, MESH_DIFFUSIVITY);
     if (m.diffusivity) me.set_node_diffusivity(m.diffusivity);
     for (const b of m.days) me.load_day(b);
-    for (const r of m.releases) me.add_release(r.triangle, r.w1, r.w2, r.start, r.duration, r.mass, r.substance, r.parcels);
+    for (const r of m.releases) me.add_release(r.triangle, r.w1, r.w2, r.start, r.duration, r.mass, r.substance, r.parcels, r.view);
     for (const b of m.quality ?? []) me.load_quality(b);
     for (const b of m.layers ?? []) me.load_layers(b);
+    for (const b of m.views ?? []) me.load_views(b);
+    me.set_particle_view(particleView);
     if (netFlow) me.set_net_flow(true);
     m.engine = me;
   }
@@ -1015,7 +1037,10 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         const net = r.network ? nets.find((n) => n.id === r.network!.id) : undefined;
         const mesh = r.mesh ? meshes.find((m) => m.id === r.mesh!.id) : undefined;
         if (r.mesh && mesh) {
-          mesh.releases.push({ ...base, triangle: r.mesh.triangle, w1: r.mesh.w1, w2: r.mesh.w2, parcels: PARCELS_PER_RELEASE });
+          const view = r.view ?? 0;
+          // The surface or near-bed currents, where the mesh has them: loaded once a release needs them (#111).
+          if (view === 2 || view === 3 || (view === 0 && def?.floats)) await loadViews();
+          mesh.releases.push({ ...base, triangle: r.mesh.triangle, w1: r.mesh.w1, w2: r.mesh.w2, parcels: PARCELS_PER_RELEASE, view });
         } else if (r.line && lines.some((l) => l.id === r.line!.id)) {
           const l = lines.find((l) => l.id === r.line!.id)!;
           l.releases.push({ ...base, x: r.line.x });
@@ -1037,6 +1062,11 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         // The river above the Delta has no tide: its flow is the same either way.
         for (const net of nets) net.engine?.set_net_flow(netFlow);
         for (const m of meshes) m.engine?.set_net_flow(netFlow);
+        break;
+      case "view":
+        particleView = r.view;
+        if (particleView !== 1) await loadViews();
+        for (const m of meshes) m.engine?.set_particle_view(particleView);
         break;
       case "layer":
         layer = r.layer;

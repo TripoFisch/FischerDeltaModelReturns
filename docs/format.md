@@ -63,7 +63,7 @@ sources: `usgs`, `rws`, ...), seconds from the newest reading the cycle used
 to when the index was written. `forecast_fetch_age_s`: for each source of
 river forecasts (`cnrfc`, `rws`), seconds since the oldest of the forecasts
 used was fetched; the agencies' own issue times are not kept. A cycle is
-version 1.2 when a reach publishes fields in layers, 1.1 when it writes
+version 1.3 when a mesh reach publishes its currents in views, 1.2 when a reach publishes fields in layers, 1.1 when it writes
 handoffs or a reach of its own time axis or of another dimension, else 1.0.
 
 **Version 1.1** adds two things, both additive, so a 1.0 reader still reads every 1.0 reach:
@@ -79,6 +79,15 @@ handoffs or a reach of its own time axis or of another dimension, else 1.0.
 ```
 
 `bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` names each layer, surface first. Each day in `days` has `<day>.layers.fdf`, a 3D field file (dims 3, `layers` the number of layers, elements the mesh's nodes) holding `fields` per layer. Each layer is the overlap-weighted mean of the source model's own layers within it (conservative remapping, Jones 1999, ref:jones1999; `fdmr_plugins.layers`, the maths register's `layer-remap` part, law `conservative-overlap`). The layers are corrected as the depth means are, with no layer taken below zero salinity, so the layers' thickness-weighted mean is the depth-averaged field in `<day>.quality.fdf`. A reader that does not use layers reads the reach as before.
+
+**Version 1.3** adds one thing, also additive: a mesh reach's currents in views over the depth (issue #111), so that what floats, dissolves or sinks moves on the current where it is. Its entry carries
+
+```json
+"views": { "file": "views", "names": ["surface", "bed"], "fields": ["u", "v"], "days": ["2026-11-14", "..."],
+           "surface_m": 2.0, "bed": "the source model's bottom layer" }
+```
+
+Each day in `days` has `<day>.views.fdf`, a 3D field file (dims 3, `layers` 2, elements the mesh's nodes) holding `u` and `v` (m/s) in each view, the surface view first. The surface view is the thickness-weighted mean of the source model's layers within the top `surface_m` metres, or its top layer where that is thicker (in water shallower than `surface_m`, the whole depth); the near-bed view is its bottom layer. Each is averaged over a node's patch as the depth mean is, and corrected at a join by the same depth-uniform added flow (`fdmr_plugins.fvcom.fields`). The depth mean stays the reach's own `<day>.fdf`. Days past the source model's own forecast have no views: a reader moves every parcel there on the depth mean. A reader that does not use views reads the reach as before. Temperature and salinity by depth are the reach's `layered` fields.
 
 **Checks published with a reach.** A reach entry may also carry how its model compared with measurements this cycle, for anyone to read. A reader that does not use them ignores them.
 

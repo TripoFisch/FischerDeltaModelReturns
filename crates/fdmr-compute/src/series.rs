@@ -120,6 +120,12 @@ impl Series {
         v.get(i * self.elements..(i + 1) * self.elements)
     }
 
+    /// The time of the first step held, s; `None` with no days.
+    pub(crate) fn start(&self) -> Option<f64> {
+        #[allow(clippy::cast_precision_loss)]
+        self.days.first().map(|d| d.t0 as f64)
+    }
+
     /// The time of the last step held, s; `None` with no days.
     pub(crate) fn end(&self) -> Option<f64> {
         let d = self.days.last()?;

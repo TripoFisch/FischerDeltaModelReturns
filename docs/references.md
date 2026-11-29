@@ -796,8 +796,8 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/fvcom/mesh.py:411`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
-- `ui/src/compute/worker.ts:74`: Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal
+- `python/fdmr_plugins/fvcom/mesh.py:420`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
+- `ui/src/compute/worker.ts:76`: Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal
 
 ## etkin2007
 
@@ -890,12 +890,12 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:32`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
 - `crates/fdmr-math/src/fate.rs:360`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
 - `crates/fdmr-math/src/fate.rs:370`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
-- `python/fdmr_plugins/fvcom/mesh.py:411`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
-- `python/fdmr_plugins/fvcom/mesh.py:412`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
+- `python/fdmr_plugins/fvcom/mesh.py:420`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
+- `python/fdmr_plugins/fvcom/mesh.py:421`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/registry.py:90`: "Fischer, List, Koh, Imberger and Brooks 1979, Mixing in Inland and Coastal Waters, ch. 5 (ref:fischer1979)",
 - `python/fdmr_plugins/registry.py:164`: "Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law "
 - `python/fdmr_plugins/registry.py:226`: "Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term "
-- `ui/src/compute/worker.ts:75`: Waters, ref:fischer1979).
+- `ui/src/compute/worker.ts:77`: Waters, ref:fischer1979).
 
 ## frantzich2026ncro
 
@@ -942,7 +942,7 @@ Checked: Open Library ISBN record and library catalogue records, 26 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/series.rs:130`: A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by
+- `crates/fdmr-compute/src/series.rs:136`: A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
 - `crates/fdmr-py/src/lib.rs:109`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
@@ -1222,8 +1222,8 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/fvcom/correct.py:329`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
-- `python/fdmr_runner/bay.py:667`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
+- `python/fdmr_plugins/fvcom/correct.py:332`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
+- `python/fdmr_runner/bay.py:705`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
 
 ## kurapov2022
 
@@ -1694,8 +1694,8 @@ Checked: Files read 29 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/bay.toml:26`: the boundary's tilt (#105, ref:sfbofs_ctl; regions/sf-bay-delta/offshore_sources.toml). Regressed on the pseudo-stress of
-- `regions/sf-bay-delta/bay.toml:428`: offset (#105, ref:sfbofs_ctl), so there the check of the slow level is not
-- `regions/sf-bay-delta/bay.toml:466`: ref:sfbofs_ctl): this check is what judges them. Scored as a whole and in
+- `regions/sf-bay-delta/bay.toml:444`: offset (#105, ref:sfbofs_ctl), so there the check of the slow level is not
+- `regions/sf-bay-delta/bay.toml:482`: ref:sfbofs_ctl): this check is what judges them. Scored as a whole and in
 - `regions/sf-bay-delta/offshore_sources.toml:18`: Sources: the operational code's control files (ref:sfbofs_ctl), NOAA's model
 
 ## noaa_coops
@@ -2035,8 +2035,8 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/fvcom/mesh.py:410`: OKUBO = 0.0103  # Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, ref:okubo1971)
-- `ui/src/compute/worker.ts:70`: K = 0.0103 L^1.15 (cgs), median 0.34 m²/s (Okubo 1971, Deep-Sea Research 18: 789-802; ref:okubo1971);
+- `python/fdmr_plugins/fvcom/mesh.py:419`: OKUBO = 0.0103  # Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, ref:okubo1971)
+- `ui/src/compute/worker.ts:72`: K = 0.0103 L^1.15 (cgs), median 0.34 m²/s (Okubo 1971, Deep-Sea Research 18: 789-802; ref:okubo1971);
 
 ## openet
 
@@ -2481,7 +2481,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/bay.toml:449`: ref:terrill2006). It covers the
+- `regions/sf-bay-delta/bay.toml:465`: ref:terrill2006). It covers the
 
 ## tom2023csdp
 
@@ -2684,7 +2684,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/hfradar.py:9`: References: ref:hfradar (references.toml).
-- `regions/sf-bay-delta/bay.toml:448`: for legal use"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,
+- `regions/sf-bay-delta/bay.toml:464`: for legal use"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,
 - `regions/sf-bay-delta/offshore_sources.toml:63`: three months. The 500 m product (ref:hfradar) covers only the Bay and the
 
 ## hfradar_w2
@@ -2697,7 +2697,7 @@ Checked: 48 hours over the Gulf of the Farallones read 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/bay.toml:459`: ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
+- `regions/sf-bay-delta/bay.toml:475`: ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
 - `regions/sf-bay-delta/offshore_sources.toml:62`: ref:hfradar_w2): hourly total vectors, each product a rolling window of about
 
 ## unesco1981

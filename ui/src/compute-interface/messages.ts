@@ -35,7 +35,14 @@ export type Request = { seq?: number } & (
        * one substance at a time. */
       substance?: string;
       amount?: number;
+      /** In a mesh reach, the currents it moves in (#111): 0 as its substance
+       * takes (what floats at the surface), 1 the depth mean (dissolves), 2
+       * the surface (floats), 3 near the bed (sinks). */
+      view?: number;
     }
+  /** The currents the flow particles move in, in a mesh reach that publishes
+   * views (#111): 1 the depth mean, 2 the surface, 3 near the bed. */
+  | { type: "view"; view: number }
   /** Show this part of the substance released (its `parts`, by `engine` number). */
   | { type: "part"; part: number }
   | { type: "clear" }
@@ -255,6 +262,8 @@ export interface Ready {
   /** The depth layers a mesh publishes its temperature and salinity in, surface
    * first, by the names its region gives them; empty where none does. */
   depthLayers: string[];
+  /** Whether a mesh reach publishes its currents in views over the depth (#111). */
+  views: boolean;
   /** The substance library (substances.json, #32), or null where it did not load. */
   library: SubstanceLibrary | null;
   /** Whether any reach here has typed banks (where a floating substance can strand). */
