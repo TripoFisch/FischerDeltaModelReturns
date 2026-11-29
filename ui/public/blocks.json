@@ -4447,6 +4447,12 @@
      "what": "One-dimensional unsteady flow in a channel network (St Venant equations, four-point implicit scheme)",
      "source": "California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs",
      "refs": []
+    },
+    {
+     "name": "saint-venant-preissmann",
+     "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver)",
+     "source": "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)",
+     "refs": []
     }
    ],
    "salinity": [
@@ -4454,6 +4460,26 @@
      "name": "dsm2-qual-ec",
      "what": "Advection-dispersion of conductance (EC) along the channels and through junctions and reservoirs",
      "source": "California DWR, DSM2 QUAL (ref:dsm2)",
+     "refs": []
+    },
+    {
+     "name": "network-advection-dispersion",
+     "what": "Our own (#124): EC carried on a tidefile's flows (HYDRO's or our solver's) in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form); dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; QUAL's own inflow concentrations",
+     "source": "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)",
+     "refs": []
+    }
+   ],
+   "land-return-salinity": [
+    {
+     "name": "prescribed",
+     "what": "What the land's drains return carries the given series, whatever the land took in (DWR's fixed seasonal cycles for island drainage and managed wetlands)",
+     "source": "DWR's DSM2 inputs (ref:dwr2026dsm2input), as QUAL takes them",
+     "refs": []
+    },
+    {
+     "name": "salt-balance",
+     "what": "Each land unit returns the salt it takes: its drain's given salinity scaled, window by six-month window, by the salt it took over the salt it returned in the window before",
+     "source": "Rath, Hutton and Roy 2025, section 3.3 (ref:rath2025salt), in one pass and node by node",
      "refs": []
     }
    ],
