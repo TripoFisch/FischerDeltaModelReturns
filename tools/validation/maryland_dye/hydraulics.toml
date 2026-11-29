@@ -1,0 +1,287 @@
+# Channel geometry and hydraulics at the sampling sites, from Nordin and
+# Sabol (1974, ref:nordin1974, Table 2, pp. 34-35): width B (ft), mean depth
+# D (ft), mean velocity V (ft/s) and slope S (ft per 1000 ft), measured by
+# current meter at the bridge or gauge named, at the discharge named (cfs):
+# independent of the dye. Read from the scan, 29 Nov 2026. A site with no
+# measurement has only its slope. Each measurement is checked by Q = B D V
+# (within the table's rounding). u* is not taken from the table: it is
+# worked out as sqrt(g D S), as the engine does (fdmr_math::dispersion::
+# shear_velocity); the table's own u* agrees with that everywhere but case 9
+# site 1, where it prints .044 for 0.101.
+#
+# Cases (the table's numbers; ref:nordin1974 Appendix A): 1-4 Antietam Creek
+# (May 1969, Mar 1970, Aug 1970 doses A and B), 5-9 the Monocacy River (Nov
+# 1967 subreaches C and D, Jun 1968 C and D, Sep 1968), 10-12 Conococheague
+# Creek (May 1969, Sep 1969, Apr 1970).
+#
+# Where the scan is smudged: case 9 site 1's width reads 133 or 153; 153
+# (Q = 153 x 1.06 x 0.68 = 110, as measured). Case 10 site 2's velocity is
+# unreadable ("1..6"); 1.36 = 251 / (115 x 1.60).
+
+[[site]]
+case = 1
+site = 1
+slope = 2.7
+measured = { B = 42.0, D = 1.0, V = 1.01, Q = 41, where = "USGS gage, May 27, 1969" }
+[[site]]
+case = 1
+site = 2
+slope = 1.1
+measured = { B = 36.0, D = 1.7, V = 0.68, Q = 42, where = "Route 60 Bridge, May 27, 1969" }
+[[site]]
+case = 1
+site = 3
+slope = 1.1
+measured = { B = 42.0, D = 1.0, V = 1.37, Q = 58, where = "Route 64 Bridge, May 28, 1969" }
+[[site]]
+case = 1
+site = 4
+slope = 0.8
+
+[[site]]
+case = 2
+site = 1
+slope = 2.7
+[[site]]
+case = 2
+site = 2
+slope = 1.1
+[[site]]
+case = 2
+site = 3
+slope = 1.1
+measured = { B = 92.0, D = 1.73, V = 2.06, Q = 328, where = "Route 64 Bridge, Mar. 24, 1970" }
+[[site]]
+case = 2
+site = 4
+slope = 0.8
+[[site]]
+case = 2
+site = 5
+slope = 1.5
+measured = { B = 77.0, D = 2.31, V = 1.71, Q = 304, where = "Roxbury Road Bridge, Mar. 25, 1970" }
+[[site]]
+case = 2
+site = 6
+slope = 1.7
+[[site]]
+case = 2
+site = 7
+slope = 1.0
+measured = { B = 79.0, D = 3.22, V = 1.93, where = "USGS gage, from previous measurements" }
+[[site]]
+case = 2
+site = 8
+slope = 1.0
+
+[[site]]
+case = 3
+site = 1
+slope = 2.7
+[[site]]
+case = 3
+site = 2
+slope = 1.1
+[[site]]
+case = 3
+site = 3
+slope = 1.1
+measured = { B = 59.0, D = 2.17, V = 1.42, Q = 120, where = "Route 64 Bridge, Aug. 19, 1970" }
+[[site]]
+case = 3
+site = 4
+slope = 0.8
+
+[[site]]
+case = 4
+site = 1
+slope = 1.5
+measured = { B = 82.0, D = 1.49, V = 1.34, Q = 163, where = "Roxbury Road Bridge, Aug. 18, 1970" }
+[[site]]
+case = 4
+site = 2
+slope = 1.7
+[[site]]
+case = 4
+site = 3
+slope = 1.0
+measured = { B = 69.0, D = 1.59, V = 2.03, where = "USGS gage, from previous measurements" }
+[[site]]
+case = 4
+site = 4
+slope = 1.0
+
+[[site]]
+case = 5
+site = 1
+slope = 0.6
+[[site]]
+case = 5
+site = 2
+slope = 0.6
+[[site]]
+case = 5
+site = 3
+slope = 0.5
+measured = { B = 160.0, D = 1.81, V = 0.86, Q = 250, where = "Frederick Filtration Plant, Nov. 13, 1967" }
+[[site]]
+case = 5
+site = 4
+slope = 0.3
+
+[[site]]
+case = 6
+site = 1
+slope = 0.3
+[[site]]
+case = 6
+site = 2
+slope = 0.3
+[[site]]
+case = 6
+site = 3
+slope = 0.6
+[[site]]
+case = 6
+site = 4
+slope = 0.3
+measured = { B = 305.0, D = 2.34, V = 0.52, Q = 373, where = "Aquaduct, Nov. 13, 1967" }
+
+[[site]]
+case = 7
+site = 1
+slope = 0.6
+measured = { B = 122.0, D = 2.59, V = 1.57, Q = 496, where = "Links Bridge, June 7, 1968" }
+[[site]]
+case = 7
+site = 2
+slope = 0.6
+measured = { B = 164.0, D = 3.13, V = 1.04, Q = 536, where = "Biggs Ford Bridge, June 8, 1968" }
+[[site]]
+case = 7
+site = 3
+slope = 0.5
+[[site]]
+case = 7
+site = 4
+slope = 0.3
+measured = { B = 168.0, D = 2.13, V = 2.03, Q = 728, where = "Jug Bridge, June 7, 1968" }
+
+[[site]]
+case = 8
+site = 1
+slope = 0.3
+measured = { B = 168.0, D = 2.13, V = 2.03, Q = 728, where = "Jug Bridge, June 7, 1968" }
+[[site]]
+case = 8
+site = 2
+slope = 0.3
+measured = { B = 195.0, D = 4.00, V = 1.15, Q = 895, where = "Rt. 80 near Buckeystown, June 8, 1968" }
+[[site]]
+case = 8
+site = 3
+slope = 0.6
+measured = { B = 158.0, D = 2.56, V = 1.94, Q = 788, where = "Greenfield Mills Bridge, June 8, 1968" }
+[[site]]
+case = 8
+site = 4
+slope = 0.3
+measured = { B = 320.0, D = 3.76, V = 0.61, where = "Aquaduct" }
+
+[[site]]
+case = 9
+site = 1
+slope = 0.3
+measured = { B = 153.0, D = 1.06, V = 0.68, Q = 110, where = "Jug Bridge, Sept. 25, 1968" }
+[[site]]
+case = 9
+site = 2
+slope = 0.3
+measured = { B = 110.0, D = 1.90, V = 0.54, Q = 112, where = "Rt. 80 near Buckeystown, Sept. 25, 1968" }
+[[site]]
+case = 9
+site = 3
+slope = 0.6
+measured = { B = 163.0, D = 0.90, V = 0.85, Q = 128, where = "Greenfield Mills Bridge, Sept. 25, 1968" }
+[[site]]
+case = 9
+site = 4
+slope = 0.3
+measured = { B = 103.0, D = 1.77, V = 0.65, Q = 118, where = "Rt. 28, Sept. 29, 1968" }
+
+[[site]]
+case = 10
+site = 1
+[[site]]
+case = 10
+site = 2
+slope = 0.5
+measured = { B = 115.0, D = 1.60, V = 1.36, Q = 251, where = "Broadfording Road Bridge, May 6, 1969" }
+[[site]]
+case = 10
+site = 3
+slope = 0.7
+measured = { B = 151.0, D = 1.11, V = 1.46, Q = 243, where = "At mouth of Rush Run, May 6, 1969" }
+[[site]]
+case = 10
+site = 4
+slope = 0.7
+measured = { B = 213.0, D = 1.32, V = 0.85, Q = 240, where = "Route 40 Bridge, May 7, 1969" }
+[[site]]
+case = 10
+site = 5
+slope = 0.6
+measured = { B = 142.0, D = 2.26, V = 0.71, Q = 228, where = "Kemps Mill Road Bridge, May 7, 1969" }
+[[site]]
+case = 10
+site = 6
+slope = 0.6
+measured = { B = 135.0, D = 2.28, V = 0.82, Q = 252, where = "At Williamsport, May 7, 1969" }
+
+[[site]]
+case = 11
+site = 1
+slope = 0.7
+measured = { B = 79.0, D = 1.2, V = 0.92, Q = 91, where = "USGS gage, Sept. 30, 1969" }
+[[site]]
+case = 11
+site = 2
+slope = 0.5
+measured = { B = 117.0, D = 1.2, V = 0.67, Q = 100, where = "Broadfording Road Bridge, Sept. 30, 1969" }
+[[site]]
+case = 11
+site = 3
+slope = 0.7
+measured = { B = 200.0, D = 1.5, V = 0.33, Q = 102, where = "At mouth of Rush Run, Oct. 1, 1969" }
+[[site]]
+case = 11
+site = 4
+slope = 0.7
+measured = { B = 140.0, D = 1.3, V = 0.56, Q = 102, where = "Route 40 Bridge, Oct. 1, 1969" }
+
+[[site]]
+case = 12
+site = 1
+slope = 0.7
+measured = { B = 195.0, D = 2.5, V = 2.23, where = "USGS gage, from previous measurement" }
+[[site]]
+case = 12
+site = 2
+slope = 0.5
+[[site]]
+case = 12
+site = 3
+slope = 0.7
+[[site]]
+case = 12
+site = 4
+slope = 0.7
+[[site]]
+case = 12
+site = 5
+slope = 0.6
+measured = { B = 141.0, D = 3.7, V = 2.08, Q = 1090, where = "Kemps Mill Road Bridge, Apr. 30, 1970" }
+[[site]]
+case = 12
+site = 6
+slope = 0.6

@@ -131,6 +131,25 @@ def render_lag_rule(check: dict, snap: dict | None) -> list[str]:
             *table(["Branches", "Predictor", "n", "Bias", "RMSE", "r", "Willmott d", "Within uncertainty"], out)]
 
 
+def render_maryland_dye(check: dict, snap: dict | None) -> list[str]:
+    res = json.loads((ROOT / check["results"]).read_text(encoding="utf-8"))
+    rows, spread = [], []
+    for name, s in res["streams"].items():
+        for f in s["folds"]:
+            h = f["held_out_rel_shape_rmse"]
+            rows.append([name, s["dates"][str(f["held_out"])], cell(f["beta"], 1), cell(h["no storage"]), cell(h["fitted beta"])])
+        sites = [x for f in s["folds"] for x in f["sites"]["no storage"]]
+        ratio = sorted(x["spread_h"][1] / x["spread_h"][0] for x in sites)
+        skm, skp = sorted(x["skew"][0] for x in sites), sorted(x["skew"][1] for x in sites)
+        spread.append([name, cell(len(sites)), cell(ratio[len(ratio) // 2], 2), f"{cell(ratio[0], 2)} to {cell(ratio[-1], 2)}",
+                       cell(skm[len(skm) // 2], 2), cell(skp[len(skp) // 2], 2)])
+    return [f"Run by {res['engine']}. Relative shape RMSE: the RMSE of the unit-area curve over the measured peak, "
+            "mean of the release's later sites.", "",
+            *table(["Stream", "Held out", "Storage ratio fitted on the other two", "No storage", "With it"], rows), "",
+            "Without storage, the predicted cloud against the measured, at every later site:", "",
+            *table(["Stream", "Curves", "Spread ratio (median)", "Range", "Skew measured (median)", "Skew predicted"], spread)]
+
+
 def _snapshot_missing(region: str) -> list[str]:
     return [f"No snapshot committed yet: run `tools/validation/snapshot.py` on the model runner and commit "
             f"`tools/validation/snapshots/{region}.json`."]
@@ -256,7 +275,7 @@ def render_notes(check: dict, snap: dict | None) -> list[str]:
     return [f"Results kept as prose in {rel(check['results'])}; not yet in the standard measures."]
 
 
-RENDER = {"dye": render_dye, "lag_rule": render_lag_rule, "lead_days": render_lead_days, "stations": render_stations,
+RENDER = {"dye": render_dye, "maryland_dye": render_maryland_dye, "lag_rule": render_lag_rule, "lead_days": render_lead_days, "stations": render_stations,
           "experiments": render_experiments, "notes": render_notes}
 
 
@@ -274,7 +293,9 @@ def stat_text(stats: dict) -> str:
 
 
 def build(region: str, checks: list[dict], benches: list[dict]) -> str:
-    rt = tomllib.loads((ROOT / "regions" / region / "region.toml").read_text(encoding="utf-8"))
+    rp = ROOT / "regions" / region / "region.toml"
+    # A region with no folder is a set of validation rivers: data that test the engine where no map is published.
+    rt = tomllib.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {"name": "Validation rivers (no published map)"}
     rkinds = {r.get("kind") for r in rt.get("reaches", [])}
     sp = VAL / "snapshots" / f"{region}.json"
     snap = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else None
@@ -293,7 +314,7 @@ def build(region: str, checks: list[dict], benches: list[dict]) -> str:
                   [[f"[{c['id']}](#{c['id']})", c["kind"], c["quantity"], linked(c["held_out"]), c["period"],
                     rel(c["results"])] for c in mine]), ""]
     covered = " ".join(c["kind"] for c in mine)
-    gaps = [k for k, rk in KINDS if (rk is None or rk in rkinds) and k not in covered]
+    gaps = [k for k, rk in KINDS if (rk is None or rk in rkinds) and k not in covered] if rp.exists() else []
     if gaps:
         out += ["**No check yet** for: " + ", ".join(gaps) + ".", ""]
     for c in mine:

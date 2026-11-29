@@ -13,7 +13,9 @@ cd "$ROOT"
 # The binding is replaced only between cycles: a cycle that had the old one
 # loaded and then imported more of the engine would mix the two (as code
 # copied in mid-cycle did on 28 Nov 2026). The same lock as cycle.sh's.
-flock -w 3000 "$DATA/.cycle.lock" "$PY" -m pip install -q ./crates/fdmr-py
+# The project's own packages too: an editable install lists its packages when it is made, so a package
+# added since (fdmr_geo, 28 Nov 2026) was importable only from python/ itself.
+flock -w 3000 "$DATA/.cycle.lock" "$PY" -m pip install -q -e ./python ./crates/fdmr-py
 wasm-pack build crates/fdmr-wasm --target web --release --out-dir ../../ui/src/compute/pkg
 cd ui
 npm ci --silent
