@@ -1280,7 +1280,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/releases.py:36](../python/fdmr_runner/releases.py#L36) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/releases.py:39](../python/fdmr_runner/releases.py#L39) | `REPORT_AGE_DAYS` | `4` | the flood-control report and the release, daily, still used this old: a long weekend (FDMR's choice) |
 | [python/fdmr_runner/releases.py:40](../python/fdmr_runner/releases.py#L40) | `STORAGE_AGE_DAYS` | `2` | the reservoir's storage, reported hourly or daily, still used this old (FDMR's choice) |
-| [python/fdmr_runner/scenario.py:35](../python/fdmr_runner/scenario.py#L35) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/scenario.py:36](../python/fdmr_runner/scenario.py#L36) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/shadow.py:50](../python/fdmr_runner/shadow.py#L50) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/shadow.py:51](../python/fdmr_runner/shadow.py#L51) | `EC_STEP` | `900` | s: DWR's study writes its stations' EC every 15 minutes (output.STATION_INTERVAL) |
 | [python/fdmr_runner/soil.py:33](../python/fdmr_runner/soil.py#L33) | `POINT_SPACING_M` | `2_000.0` | centreline points kept for a corridor: far closer than its 9 km cells |

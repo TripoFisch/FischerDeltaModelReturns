@@ -302,3 +302,22 @@ def test_the_regions_breach_site_is_dwrs_own_reservoir_for_the_2004_flood():
     assert out[0]["made"] and b["node"] == 118 and b["width_m"] == pytest.approx(300 * FT)
     grid, _, _ = breach.tables([breach.Breach(**{k: tuple(v) if isinstance(v, list) else v for k, v in b.items() if k != "centre"})])
     assert "whatif_jones_tract  522.72" in grid  # million ft2, as DWR's run took it (ref:mierzwa2005jones)
+
+
+def test_every_release_the_editor_offers_on_the_bay_delta_reaches_the_deltas_run():
+    # The editor offers a release on every river reach with a release gauge that joins no other river
+    # (whatif.scenario_of's rule); each must have a gauge whose own series the Delta reads, so the change
+    # carries on: Freeport for the Sacramento, a release itself for a one-gauge reach.
+    import tomllib
+
+    from fdmr_runner.region import load_region
+
+    r = ROOT / "regions" / "sf-bay-delta"
+    reg = load_region(r)
+    live = {(f["source"], f["site"], f["parameter"]) for f in tomllib.loads((r / "dsm2.toml").read_text())["live"]}
+    river = {x["id"] for x in reg.reaches if x.get("kind") == "river-routing"}
+    offered = [x for x in sorted(river) if any(g.role == "release" for g in reg.gauges_for(x))
+               and not any(h["from"] == x and h["to"] in river and "node" not in h for h in reg.handoffs)]
+    assert "river" in offered and len(offered) >= 2
+    for x in offered:
+        assert any((g.source, g.site, g.parameter) in live for g in reg.gauges_for(x) if g.role in ("release", "main")), x

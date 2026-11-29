@@ -537,11 +537,18 @@ def run_job(jid: str, jobs: Path = JOBS, data: Path = DATA, code: Path = CODE) -
 
     added = publish.river_changes(region_dir, store, releases, calibration) if releases else []
     dsm2 = delta.load(region_dir)
-    live_inputs = {(f["source"], f["site"]) for f in (dsm2 or {}).get("live", []) if f.get("parameter") == "discharge"}
-    reaches_delta = [a for a in added if (a.source, a.site) in live_inputs]
+    # The Delta's live inputs a changed gauge's flow feeds: the same series in the store.
+    live_inputs = {(f["source"], f["site"], f["parameter"]) for f in (dsm2 or {}).get("live", [])}
+    reaches_delta = [a for a in added if (a.source, a.site, a.parameter) in live_inputs]
     dsm2_edited = any(o["made"] and "dsm2.toml" in o.get("how", "") for o in outcomes)
     flows = "ours" if breaches else extra["flows"]
     assumptions = []
+    region0 = load_region(region_dir)
+    fed = {a.site for a in reaches_delta}
+    for r in sorted({c.reach for c in releases}):
+        sites = {g.site for g in region0.gauges_for(r)}
+        if dsm2 and not sites & fed:
+            assumptions.append(f"{r}'s changed release does not reach the Delta's run: none of its gauges is one of the Delta's inputs")
     if dsm2 and (breaches or reaches_delta or dsm2_edited or flows):
         from . import scenario
 
