@@ -139,8 +139,9 @@ Neither is taken.
 | QUAL salinity | 34 s |
 | QUAL water sources | 25 s |
 
-- **What the ledger uses.** It scores the hindcast's flow, salinity and temperature, never its sediment or water sources.
-- **The fix.** A hindcast now skips GTM and the water-source run. Its side-by-side phase goes from about 171 s to about 37 s, about 40% of the hindcast.
+- **What the ledger used.** It scored the hindcast's flow, salinity and temperature, but not its sediment, though the map shows sediment and the Delta cycle checks it against turbidity gauges.
+- **The fix.** The ledger now scores sediment too, live and hindcast. Each sediment check's turbidity gauge is turned into SSC through its area's published relation (dsm2.toml `[[sediment_checks]]`), so the hindcast's GTM run is used rather than dropped.
+- **The water-source run.** It is left out of a hindcast. No gauge measures where water came from, so nothing can score it. That saves its 25 s of CPU, not wall-clock time, since it runs beside GTM.
 - **The days.** It keeps its 120-day start, which salinity needs (above).
 
 ## What this says

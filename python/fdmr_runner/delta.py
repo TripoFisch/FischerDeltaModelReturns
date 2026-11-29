@@ -538,9 +538,9 @@ def main(argv: list[str] | None = None) -> int:
     # files of their own: each study is written first, then they run side by
     # side (#37). jobs: (program, main, unlimited stack, label, required).
     jobs: list[tuple[str, str, bool, str, bool]] = [(settings.qual, main, False, f"qual ({main})", True) for main in settings.mains[1:]]
-    # A hindcast runs only what the prediction ledger scores: flow, salinity
-    # and temperature, not the water sources or sediment (GTM was 171 of its
-    # 337 s on 28 Nov 2026, #40).
+    # A hindcast leaves out the water sources: no gauge measures them, so the
+    # prediction ledger cannot score them (#40). Its sediment is scored, against
+    # the turbidity gauges (ledger.check_points).
     if cfg.get("fingerprint") and len(settings.mains) > 1 and not hindcast:
         from fdmr_plugins.dsm2 import fingerprint
 
@@ -568,7 +568,7 @@ def main(argv: list[str] | None = None) -> int:
                      f"qual (temperature: {', '.join(f'{g} {k} inflows' for g, k in counts.items())})", True))
     scfg = cfg.get("sediment")
     gtm = root / "bin" / "gtm"
-    if scfg and len(settings.mains) > 1 and gtm.exists() and not hindcast:
+    if scfg and len(settings.mains) > 1 and gtm.exists():
         from fdmr_plugins.dsm2 import sediment
 
         water = {}

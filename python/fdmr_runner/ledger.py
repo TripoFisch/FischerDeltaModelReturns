@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS cycles (
     PRIMARY KEY (cycle, kind));
 CREATE TABLE IF NOT EXISTS points (
     id INTEGER PRIMARY KEY, reach TEXT NOT NULL, source TEXT NOT NULL, site TEXT NOT NULL,
-    parameter TEXT NOT NULL, field TEXT NOT NULL, element INTEGER NOT NULL, name TEXT,
+    parameter TEXT NOT NULL, field TEXT NOT NULL, element INTEGER NOT NULL, name TEXT, relation TEXT,
     UNIQUE (reach, source, site, parameter, field, element));
 CREATE TABLE IF NOT EXISTS predictions (
     cycle INTEGER NOT NULL, kind TEXT NOT NULL DEFAULT 'live', point INTEGER NOT NULL, t INTEGER NOT NULL, value REAL NOT NULL,
@@ -76,6 +76,8 @@ def _migrate(db: sqlite3.Connection) -> None:
     """Bring a ledger from before #54 (cycles keyed by time alone) to the
     schema above, keeping everything in it: each prediction takes its cycle's kind."""
     cols = lambda t: [r[1] for r in db.execute(f"PRAGMA table_info({t})")]  # noqa: E731
+    if "relation" not in cols("points"):  # a ledger from before sediment was scored (#40)
+        db.execute("ALTER TABLE points ADD COLUMN relation TEXT")
     if "kind" not in cols("cycles"):  # a ledger from before hindcasts
         db.execute("ALTER TABLE cycles ADD COLUMN kind TEXT NOT NULL DEFAULT 'live'")
     if "kind" in cols("predictions"):
@@ -160,6 +162,15 @@ def check_points(region_dir: Path, cdir: Path, index: dict, store: Store) -> lis
             if "channel" in c and c["channel"] in ids:
                 points.append({"reach": net, "source": c["source"], "site": c["site"], "parameter": c.get("parameter", "discharge"),
                                "field": "flow", "element": ids[c["channel"]], "name": c["name"]})
+        # Sediment against turbidity gauges, through each one's published
+        # turbidity-to-SSC relation (dsm2.toml [[sediment_checks]]): the
+        # measurement is turned into SSC when scored.
+        if "ssc" in reaches[net].get("quality_fields", []):
+            for c in dcfg.get("sediment_checks", []):
+                if c.get("channel") in ids and store.latest(c["source"], c["site"], c["parameter"]):
+                    points.append({"reach": net, "source": c["source"], "site": c["site"], "parameter": c["parameter"],
+                                   "field": "ssc", "element": ids[c["channel"]], "name": c["name"],
+                                   "relation": json.dumps({"a": c["relation"]["a"], "b": c["relation"]["b"]})})
     return points
 
 
@@ -208,8 +219,8 @@ def record(db: sqlite3.Connection, region_dir: Path, cdir: Path, index: dict, st
     pts = check_points(region_dir, cdir, index, store)
     ids = []
     for p in pts:
-        db.execute("INSERT OR IGNORE INTO points (reach, source, site, parameter, field, element, name) VALUES (?,?,?,?,?,?,?)",
-                   (p["reach"], p["source"], p["site"], p["parameter"], p["field"], p["element"], p["name"]))
+        db.execute("INSERT OR IGNORE INTO points (reach, source, site, parameter, field, element, name, relation) VALUES (?,?,?,?,?,?,?,?)",
+                   (p["reach"], p["source"], p["site"], p["parameter"], p["field"], p["element"], p["name"], p.get("relation")))
         ids.append(db.execute("SELECT id FROM points WHERE reach=? AND source=? AND site=? AND parameter=? AND field=? AND element=?",
                               (p["reach"], p["source"], p["site"], p["parameter"], p["field"], p["element"])).fetchone()[0])
     ts = np.array([now + lead for lead in LEADS_S])
@@ -263,14 +274,20 @@ def score(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAY
     t_from = now - days * 86_400
     by_group: dict[tuple, list] = {}
     per_point = []
-    for pid, reach, source, site, parameter, name in db.execute(
-            "SELECT id, reach, source, site, parameter, name FROM points ORDER BY reach, name").fetchall():
+    for pid, reach, source, site, parameter, name, relation in db.execute(
+            "SELECT id, reach, source, site, parameter, name, relation FROM points ORDER BY reach, name").fetchall():
         preds = db.execute("SELECT cycle, kind, t, value FROM predictions WHERE point=? AND t>=? AND t<=?", (pid, t_from, now)).fetchall()
         if not preds:
             continue
         vs = [(v.t, v.value) for v in store.values(source, site, parameter, t_from - 30 * 86_400, now + MATCH_S, present=True)]
         if not vs:
             continue
+        if relation:  # a turbidity gauge scored as SSC, through its relation
+            from fdmr_plugins.dsm2.sediment import ssc_from_turbidity
+
+            r = json.loads(relation)
+            vs = [(t, ssc_from_turbidity(v, r["a"], r["b"])) for t, v in vs]
+            parameter = f"ssc (from {parameter})"
         mt = np.array([t for t, _ in vs])
         mv = np.array([v for _, v in vs])
         bands: dict[tuple[str, str], list] = {}

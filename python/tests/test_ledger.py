@@ -28,7 +28,7 @@ def test_a_cycle_is_kept_only_when_the_last_is_six_hours_old(tmp_path):
 def test_scores_measured_less_predicted_by_lead_time():
     db = sqlite3.connect(":memory:")
     db.executescript(ledger.SCHEMA)
-    db.execute("INSERT INTO points VALUES (1, 'river', 'usgs', 'G', 'discharge', 'flow', 3, 'Gauge')")
+    db.execute("INSERT INTO points VALUES (1, 'river', 'usgs', 'G', 'discharge', 'flow', 3, 'Gauge', NULL)")
     c0 = 1000 * HOUR
     db.executemany("INSERT INTO predictions (cycle, point, t, value) VALUES (?,?,?,?)", [
         (c0, 1, c0 + 1 * HOUR, 100.0),    # lead 1 h
@@ -68,7 +68,7 @@ def test_a_hindcast_never_replaces_the_live_cycle_at_the_same_time():
     """Both are kept and scored apart (#54)."""
     db = sqlite3.connect(":memory:")
     db.executescript(ledger.SCHEMA)
-    db.execute("INSERT INTO points VALUES (1, 'river', 'usgs', 'G', 'discharge', 'flow', 3, 'Gauge')")
+    db.execute("INSERT INTO points VALUES (1, 'river', 'usgs', 'G', 'discharge', 'flow', 3, 'Gauge', NULL)")
     c0 = 1000 * HOUR
     for kind, v in (("live", 100.0), ("hindcast", 96.0)):
         db.execute("INSERT OR REPLACE INTO cycles (cycle, kind, recorded, made) VALUES (?,?,?,?)", (c0, kind, 0, ""))
@@ -102,3 +102,28 @@ def test_a_ledger_from_before_is_migrated_whole(tmp_path):
     db.commit()
     db.close()
     assert ledger.connect(path).execute("SELECT COUNT(*) FROM cycles").fetchone()[0] == 3  # connecting again changes nothing
+
+
+def test_a_turbidity_gauge_is_scored_as_ssc_through_its_relation():
+    # log10(SSC) = a log10(T) + b: with a = 1, b = log10(2), SSC = 2 T.
+    db = sqlite3.connect(":memory:")
+    db.executescript(ledger.SCHEMA)
+    db.execute("INSERT INTO points VALUES (1, 'delta', 'cdec', 'RVB', 'turbidity_ntu', 'ssc', 7, 'Rio Vista', ?)",
+               ('{"a": 1.0, "b": 0.3010299956639812}',))
+    c0 = 1000 * HOUR
+    db.execute("INSERT INTO predictions (cycle, point, t, value) VALUES (?,?,?,?)", (c0, 1, c0 + HOUR, 30.0))
+    db.execute("INSERT INTO cycles (cycle, recorded, made) VALUES (?,?,?)", (c0, 0, ""))
+    store = Store()
+    store.put_values("cdec", "RVB", "turbidity_ntu", "NTU", [Value(c0 + HOUR, 20.0, None)])
+    got = ledger.score(db, store, now=c0 + 2 * HOUR)
+    g = got["groups"][0]
+    assert g["parameter"] == "ssc (from turbidity_ntu)" and abs(g["mean_misfit"] - 10.0) < 1e-6  # 40 measured less 30
+
+
+def test_a_ledger_without_relations_gains_the_column(tmp_path):
+    p = tmp_path / "old.sqlite"
+    old = sqlite3.connect(p)
+    old.executescript(ledger.SCHEMA.replace(" name TEXT, relation TEXT,", " name TEXT,"))
+    old.close()
+    db = ledger.connect(p)
+    assert "relation" in [r[1] for r in db.execute("PRAGMA table_info(points)")]
