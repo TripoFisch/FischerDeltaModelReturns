@@ -105,6 +105,8 @@ export interface Index {
   charts?: string;
   /** Water no reach carries (unmodelled_water.json, #117): points to show as grey dots. */
   unmodelled_water?: string;
+  /** Places to start a spill at sea (spills.json, #114). */
+  spills?: string;
 }
 
 /** Water no reach carries (unmodelled_water.json): representative points, lon and lat. */

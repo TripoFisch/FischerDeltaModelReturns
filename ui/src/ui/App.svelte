@@ -65,6 +65,20 @@
     catchmentLag = lag;
     if (map && catchment) showCatchment(map, catchment.g, catchment.c, lag);
   }
+  /** Places to start a spill at sea (#114), from the cycle's spills.json. */
+  let spillSites = $state<{ name: string; lon: number; lat: number; source: string }[]>([]);
+  function placeAtSite(i: number) {
+    const s = spillSites[i];
+    if (!s) return;
+    for (const m of meshes) {
+      const at = m.locate(s.lon, s.lat);
+      if (at) {
+        draft = { x: 0, lon: s.lon, lat: s.lat, mesh: { id: m.id, ...at } };
+        placing = false;
+        return;
+      }
+    }
+  }
   /** What a release does in the water (#111): 0 as its substance does, 1 dissolves, 2 floats, 3 sinks. */
   let behaves = $state(0);
   // Phones get the depth mean only (decided 27 Nov 2026, #111): the views' files are too heavy there.
@@ -436,6 +450,12 @@
             });
           })
           .catch((e) => console.warn("overlays not shown:", e)); // the water is shown whether or not its overlays load
+        // Places to start a spill at sea (spills.json, #114), likewise.
+        ix.then((x) => (x.spills ? fetch(`${cycle}/${x.spills}`).then((o) => o.json()) : null))
+          .then((sp: { sites: { name: string; lon: number; lat: number; source: string }[] } | null) => {
+            if (sp) spillSites = sp.sites;
+          })
+          .catch((e) => console.warn("spill sites not shown:", e));
         // Water no reach carries, as grey dots (unmodelled_water.json, #117), likewise.
         ix.then((x) => (x.unmodelled_water ? fetch(`${cycle}/${x.unmodelled_water}`).then((o) => o.json()) : null))
           .then((w: UnmodelledWater | null) => {
@@ -647,7 +667,16 @@
           <button class="go" onclick={release}>{text.release_go}</button>
           <button onclick={() => (draft = null)}>{text.cancel}</button>
         {:else if placing}
-          <span>{text.click_the_river}</span> <button onclick={() => (placing = false)}>{text.cancel}</button>
+          <span>{text.click_the_river}</span>
+          {#if spillSites.length}
+            <label>{text.spill_site}
+              <select onchange={(e) => placeAtSite(Number((e.target as HTMLSelectElement).value))}>
+                <option value="">{text.spill_site_choose}</option>
+                {#each spillSites as s, i}<option value={String(i)}>{s.name}</option>{/each}
+              </select>
+            </label>
+          {/if}
+          <button onclick={() => (placing = false)}>{text.cancel}</button>
         {:else}
           <button onclick={() => (placing = true)}>{text.add_pollutant}</button>
           {#if balance && balance.released > 0}

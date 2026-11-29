@@ -1747,7 +1747,7 @@
     },
     {
      "file": "docs/specification.md",
-     "line": 503,
+     "line": 505,
      "text": "Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi"
     },
     {
@@ -2401,7 +2401,7 @@
     },
     {
      "file": "docs/format.md",
-     "line": 136,
+     "line": 138,
      "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
     },
     {
@@ -4814,6 +4814,24 @@
    ]
   },
   {
+   "key": "noaa2013luckenbach",
+   "authors": "NOAA Office of National Marine Sanctuaries and Office of Response and Restoration",
+   "year": 2013,
+   "title": "Screening Level Risk Assessment Package: Jacob Luckenbach",
+   "kind": "report",
+   "url": "https://nmssanctuaries.blob.core.windows.net/sanctuaries-prod/media/archive/protect/ppw/pdfs/jacob_luckenbach.pdf",
+   "note": "The wreck's position, 37.67279 N, 122.7933 W (p. 7).",
+   "checked": "PDF read 29 Nov 2026",
+   "citation": "NOAA Office of National Marine Sanctuaries and Office of Response and Restoration (2013). Screening Level Risk Assessment Package: Jacob Luckenbach. https://nmssanctuaries.blob.core.windows.net/sanctuaries-prod/media/archive/protect/ppw/pdfs/jacob_luckenbach.pdf",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/spills.toml",
+     "line": 13,
+     "text": "source = \"ref:noaa2013luckenbach\""
+    }
+   ]
+  },
+  {
    "key": "noaa_esi_centralcal",
    "authors": "NOAA Office of Response and Restoration",
    "year": 2006,
@@ -5900,7 +5918,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 261,
+     "line": 263,
      "text": "The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N"
     },
     {
