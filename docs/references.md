@@ -18,7 +18,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:162`: "Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 "
 - `python/fdmr_plugins/registry.py:170`: "(ref:achete2015, runner/dsm2/gtm-sediment.patch)",
 - `python/fdmr_plugins/registry.py:192`: "Settling at ws / depth as the channels' (ref:achete2015); burial by accretion over the mixed "
-- `python/fdmr_runner/delta.py:171`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
+- `python/fdmr_runner/delta.py:176`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
 - `regions/sf-bay-delta/blocks/delta.toml:36`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
 - `regions/sf-bay-delta/blocks/delta.toml:38`: turbidity_to_ssc = { file = "dsm2.toml", at = "sediment.water", source = "ref:achete2015" }
 - `regions/sf-bay-delta/dsm2.toml:686`: Jaffe (2015, ref:achete2015, section 3.1 and table 1),
@@ -366,6 +366,7 @@ Used in:
 
 - `regions/sf-bay-delta/flood_stages.toml:16`: on NAVD88 (DWR, ref:dwr_csdp_navd88); the model's level checks against
 - `regions/sf-bay-delta/flood_stages.toml:21`: delta = { datum = "NAVD88", source = "ref:dwr_csdp_navd88" }
+- `regions/sf-bay-delta/islands.toml:6`: (ref:dwr_csdp_navd88); a level stated on NGVD29 is shifted by NOAA's NCAT
 
 ## dwr2019ar
 
@@ -392,6 +393,18 @@ Checked: Quoted in FDMR's research notes (a research agent read the page), 29 No
 Used in:
 
 - `regions/sf-bay-delta/places.toml:32`: tule_red = { kind = "tidal-wetland", source = "ref:dwr2019tulered" }
+
+## dwr_levee_breaks
+
+California Department of Water Resources (2020). i12 Levee Breaks Historic. California Natural Resources Agency, on data.gov (CC-BY). https://catalog.data.gov/dataset/i12-levee-breaks-historic
+
+*Points where Delta levees have failed, with the year: the 2004 Jones Tract break at 37.92185 N, 121.51842 W (#130).*
+
+Checked: Feature read from DWR's map service by the #130 session's research, 29 Nov 2026; not re-read
+
+Used in:
+
+- `regions/sf-bay-delta/islands.toml:41`: ref:dwr_levee_breaks).
 
 ## dwr_i17_swp
 
@@ -495,6 +508,7 @@ Checked: Release notes and the barrier's and the Suisun gates' series read from 
 Used in:
 
 - `docs/contract.md:25`: basin = { file = "basins/franks_tract.csv", source = "ref:dwr2026dsm2input" }
+- `python/fdmr_plugins/dsm2/breach.py:6`: in DWR's historical inputs, `oprule_hist_restoration.inp`; ref:dwr2026dsm2input):
 - `python/fdmr_plugins/dsm2/driver.py:50`: historical grid and its stage boundary are on NAVD88 (ref:dwr2026dsm2input),
 - `python/fdmr_plugins/dsm2/driver.py:73`: DATUM = "NAVD88"  # DWR's historical DSM2 grid (ref:dwr2026dsm2input)
 - `python/fdmr_plugins/registry.py:125`: "rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)",
@@ -503,6 +517,11 @@ Used in:
 - `python/fdmr_plugins/registry.py:155`: "DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily "
 - `python/fdmr_plugins/transport/__init__.py:29`: ref:dwr2026dsm2input): a dispersion coefficient K = lambda |u|. No
 - `python/fdmr_plugins/transport/land.py:10`: inputs give each drain a fixed seasonal cycle (ref:dwr2026dsm2input), as
+- `python/tests/test_whatif.py:277`: area_m2 = { value = 2.5e7, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:278`: floor_m = { value = -4.0, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:282`: width_m = { value = 100.0, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:283`: invert_m = { value = -2.0, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:284`: coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/blocks/delta.toml:24`: inputs = { file = "dsm2.toml", at = "inputs", source = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/blocks/delta.toml:26`: reference_year = { file = "dsm2.toml", at = "reference_year", source = "ref:dwr2026dsm2input", note = "every input with no live feed takes DWR's values for the same day of this year" }
 - `regions/sf-bay-delta/blocks/delta.toml:31`: island_water_use = { file = "dsm2.toml", at = "depletion", source = ["ref:usbr_cvo", "ref:dwr2026dsm2input"] }
@@ -514,6 +533,9 @@ Used in:
 - `regions/sf-bay-delta/blocks/delta.toml:161`: supplied = { discharge = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/blocks/delta.toml:171`: supplied = { discharge = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/experiments.toml:2`: Delta, each run on DWR's historical inputs (ref:dwr2026dsm2input) once as it
+- `regions/sf-bay-delta/islands.toml:49`: ref:dwr2026dsm2input). Not yet checked against the 2004 flood (DWR's run
+- `regions/sf-bay-delta/islands.toml:51`: coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
+- `regions/sf-bay-delta/islands.toml:52`: open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "as DWR ramps Decker Island's breaches open (120 min there); FDMR's choice of an hour for a failure" }
 
 ## dwr_swp_delta
 
@@ -552,6 +574,26 @@ Used in:
 - `regions/sf-bay-delta/vegetation.toml:14`: Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation): stem diameter D 0.02 m,
 - `regions/sf-bay-delta/vegetation.toml:23`: drag = { value = 0.06, unit = "1/m", source = ["ref:dwr_bdschism_vegetation", "ref:schism_vegetation"] }  # 0.02 m x 30 per m2 x 0.20 / 2
 - `tools/validation/solver/README.md:407`: The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):
+
+## dwr2009jonestract
+
+California Department of Water Resources, Division of Environmental Services (2009). Jones Tract Flood Water Quality Investigations. California Department of Water Resources, Sacramento. https://emp.baydeltalive.com/assets/eec462358f80cc8d9910bfda974fa6f4/application/pdf/JonesTractFloodWaterQuality.pdf
+
+*The 3 June 2004 levee failure: a 300-foot breach on Middle River into Upper Jones Tract (6,200 acres), Lower Jones (5,800 acres) flooding with it, a 12,000-acre lake of 150 to 200 thousand acre-feet in about three days, a 50-foot scour hole in the breach; the salinity and stage seen at Victoria Canal, Clifton Court, Antioch and Bacon Island as it filled (#130).*
+
+Checked: Text read from the PDF, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/islands.toml:15`: (ref:dwr2009jonestract, pp. 1-1 to 1-2). They are one basin here, as in
+- `regions/sf-bay-delta/islands.toml:18`: (Upper 6,200, Lower 5,800; ref:dwr2009jonestract p. 1-2); it took in about
+- `regions/sf-bay-delta/islands.toml:25`: three days and about 1 ft (ref:dwr2009jonestract p. 1-4). Its first day's
+- `regions/sf-bay-delta/islands.toml:28`: on the San Joaquin, ref:dwr2009jonestract p. 1-5). A whole-Delta hindcast of
+- `regions/sf-bay-delta/islands.toml:32`: area_m2 = { value = 48_562_471.0, source = "ref:dwr2009jonestract", note = "12,000 acres" }
+- `regions/sf-bay-delta/islands.toml:36`: centre = { lon = -121.496, lat = 37.939, source = "ref:dwr2009jonestract", note = "between the two tracts, either side of the railroad embankment (p. 1-2)" }
+- `regions/sf-bay-delta/islands.toml:43`: width_m = { value = 91.44, source = "ref:dwr2009jonestract", note = "the 300-foot breach (p. iii, pp. 1-1, 1-6)" }
+- `regions/sf-bay-delta/islands.toml:44`: The breach scoured a hole 50 ft deep in its middle (ref:dwr2009jonestract,
+- `regions/sf-bay-delta/islands.toml:46`: invert_m = { value = -3.593, source = "ref:dwr2009jonestract", note = "at the island's floor: the breach scoured below it (p. 1-6)" }
 
 ## hartman2024edb
 
@@ -1208,7 +1250,7 @@ Used in:
 - `python/fdmr_plugins/measures.py:236`: """Godin's filter (ref:godin1972), the engine's own (fdmr_py.godin): the
 - `python/fdmr_plugins/registry.py:258`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
 - `python/fdmr_plugins/registry.py:275`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
-- `python/fdmr_runner/delta.py:312`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
+- `python/fdmr_runner/delta.py:317`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
 - `python/fdmr_runner/experiment.py:13`: (ref:godin1972), then each day's mean, as the agencies filter their gauges.
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `python/fdmr_runner/shadow.py:65`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
@@ -1810,6 +1852,7 @@ Used in:
 - `python/fdmr_adapters/nhdplus.py:6`: References: ref:nhdplus (references.toml).
 - `python/fdmr_runner/reach_slope.py:1`: """A river reach's bed slope from NHDPlus Version 2 (ref:nhdplus): the
 - `python/fdmr_runner/reach_slope.py:74`: f"{s['km']:.1f} km down from COMID {s['top_comid']} (reach {s['length_km']:.1f} km; ref:nhdplus), read {date.today()}")
+- `python/tests/test_whatif.py:178`: "at": "reaches[id=river].bed_slope", "sources": ["ref:nhdplus"], "published": 1, "to": 0.0005},
 - `regions/sf-bay-delta/blocks/american.toml:23`: line = { file = "american.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/american.toml:24`: bed_slope = { file = "region.toml", at = "reaches[id=american].bed_slope", unit = "1", source = "ref:nhdplus" }
 - `regions/sf-bay-delta/blocks/bear.toml:22`: line = { file = "bear.json", source = ["ref:nldi", "ref:nhdplus"] }
@@ -1898,6 +1941,24 @@ Used in:
 
 - `substances/substances.toml:112`: ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,
 - `substances/substances.toml:140`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+
+## mierzwa2005jones
+
+Mierzwa, M., and Suits, B. (2005). Chapter 3: Jones Tract 2004 Levee Break DSM2 Simulation. Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 26th Annual Progress Report to the State Water Resources Control Board, California Department of Water Resources. https://emp.baydeltalive.com/assets/c5f67c17ca965d44d6e39c3bc257f5c8/application/pdf/2005Ch3.pdf
+
+*DWR's DSM2 run of the 2004 Jones Tract flood: both tracts one reservoir of 12,000 acres (522.72 million ft2), bottom -14.0 ft NGVD, joined at node 118 with calibrated coefficients of 2000 (Fig. 3.3). A breached island as a DSM2 reservoir, as fdmr_plugins.dsm2.breach adds one (#130).*
+
+Checked: Text read from the PDF, 29 Nov 2026
+
+Used in:
+
+- `python/tests/test_whatif.py:304`: assert "whatif_jones_tract  522.72" in grid  # million ft2, as DWR's run took it (ref:mierzwa2005jones)
+- `regions/sf-bay-delta/islands.toml:16`: DWR's DSM2 run of the flood (ref:mierzwa2005jones, Fig. 3.3: one reservoir,
+- `regions/sf-bay-delta/islands.toml:22`: Middle River's tide in June 2004 (-1 to 4 ft NGVD, ref:mierzwa2005jones
+- `regions/sf-bay-delta/islands.toml:26`: inflow, 49,000 cfs, is above DWR's run's 31,600 (ref:mierzwa2005jones): a
+- `regions/sf-bay-delta/islands.toml:33`: 14.0 ft NGVD29 (ref:mierzwa2005jones) = -4.267 m; NCAT's shift at the
+- `regions/sf-bay-delta/islands.toml:35`: floor_m = { value = -3.593, source = "ref:mierzwa2005jones", note = "-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat" }
+- `regions/sf-bay-delta/islands.toml:39`: DWR's node for the breach (ref:mierzwa2005jones); in the published grid it
 
 ## nrcs2004neh630ch10
 
@@ -2127,6 +2188,9 @@ Used in:
 - `python/fdmr_adapters/ncat.py:5`: References: ref:ngs_ncat (references.toml). Public domain (NOAA).
 - `python/fdmr_runner/flood_build.py:13`: NOAA's NCAT (VERTCON; ref:ngs_ncat). On a network reach, the gauge's
 - `regions/sf-bay-delta/flood_stages.toml:10`: gauge stated on NGVD29, NOAA's NCAT shift (VERTCON, ref:ngs_ncat) at the
+- `regions/sf-bay-delta/islands.toml:7`: (VERTCON, ref:ngs_ncat) at the island.
+- `regions/sf-bay-delta/islands.toml:34`: tract's middle (37.939 N, 121.496 W) is +0.674 m (ref:ngs_ncat, 29 Nov 2026).
+- `regions/sf-bay-delta/islands.toml:35`: floor_m = { value = -3.593, source = "ref:mierzwa2005jones", note = "-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat" }
 
 ## ncei_central_california_dem
 

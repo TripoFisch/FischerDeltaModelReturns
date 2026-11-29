@@ -80,14 +80,14 @@ The user presses "Add pollutant" and clicks or taps the water. The point snaps t
 
 | Question | Choices | Default |
 | --- | --- | --- |
-| How is it released? | All at once; continuously for a set duration; or as an ongoing outfall (not built in 1.0: #130) | All at once |
+| How is it released? | All at once; continuously for a set duration; or as an ongoing outfall (#130) | All at once |
 | How much? | All at once: a mass, or a volume with a concentration. Continuous or outfall: a flow rate with a concentration, such as millions of gallons a day at milligrams per litre | None; required |
 | When? | Now, a chosen time in the forecast, or a chosen time in the last 14 days | Now |
 | Does it break down? | No, or a half-life | No |
 
 Version 1 treats the pollutant as dissolved: it moves with the water and does not float or sink. In the Delta it may instead stick to the mud, by its partition coefficient (section 3.12). It can break down at a steady rate, given as a half-life, which covers, for example, the die-off of bacteria from sewage. Up to five releases and outfalls can be on the map at once. The contaminant layer shows them combined, or one at a time if the user picks one.
 
-**Outfalls (not built in 1.0: #130).** An outfall is a new continuous discharge, such as a new or enlarged sewage treatment plant outfall. It runs from its start time to the end of the timeline. Started at the beginning of the past window, it shows the steady plume the outfall settles into, and how each tide works it back and forth. The outfall's own flow is not added to the channel's flow; where it is more than a few percent of the channel's flow, the app says so.
+**Outfalls (#130).** An outfall is a new continuous discharge, such as a new or enlarged sewage treatment plant outfall. It runs from its start time to the end of the timeline. Started at the beginning of the past window, it shows the steady plume the outfall settles into, and how each tide works it back and forth. Its amount is given per hour. The outfall's own flow is not added to the channel's flow. Not built yet: the app does not yet say so where the outfall's flow is more than a few percent of the channel's.
 
 A release in the past answers "if something went in three days ago, where is it now, and where is it going?" It plays forward from the past release time through now and on into the forecast.
 
@@ -178,7 +178,7 @@ The legend follows the choice of colour. Everything in the forecast fades as cer
 
 ### 3.7 What-if scenarios: dam releases and levee breaches
 
-**Not built in 1.0 (#130).** This section is the design. Its parts are in place: the river routing that a changed release would run through (section 7.1), and our solver's breached, flooded islands (#121), which run in its tests and validation. A what-if needs our solver to be the published Delta model (#126) and a way to run on request (section 7.6).
+**Built in 2.0 (#130), for the owner.** By the owner's decision (#131), anyone can make a what-if in the model editor and save it as a file, but only the owner can send one to the runner, with a key kept in their browser: the public puts no load on the runner. A dam release and a levee breach are kinds of what-if the runner takes (docs/format.md, "Model edits"), beside the editor's changed values and laws. The menu for visitors, spare-time runs and shared runs below are after 2.0.
 
 Some questions change the water itself, not only what is in it. Each what-if changes the flow field, so it is computed on the server (section 7.6). Every screen showing one says plainly that it is a what-if, not the forecast.
 
@@ -825,7 +825,14 @@ Temperature and salinity are the same for every visitor, so the server computes 
 
 ### 7.6 What-if scenarios
 
-Not built in 1.0 (#130): this is the design.
+Built in 2.0 for the owner (#130; `fdmr_runner.whatif`, docs/format.md "Model edits" and "What-ifs"). What differs from the design below:
+
+- **Who asks.** Only the owner, with their key (#131). The request service takes the editor's what-if specification, checked against its schema, not free input.
+- **A changed release** is any flow on a river reach's release, from one time to another. The difference is carried down the river at the wave's speed and, from the river's last gauge, into the Delta's run (`fdmr_runner.scenario`).
+- **A breach** is one of the region's islands (`regions/<id>/islands.toml`), added to DSM2's inputs as DWR adds its own restoration breaches: a reservoir behind a weir gate opened by a dated operating rule (Decker Island and Tule Red in DWR's historical inputs; `fdmr_plugins.dsm2.breach`). It runs on our own solver, so it opens over the given minutes and does not widen further.
+- **The run** is the cycle's own steps on a copy of the region's data: the rivers always, the Delta where the what-if reaches it. The whole past window is rerun, not only from now. The Bay, the coast and the canals are the live ones.
+- **Keeping.** The newest ten what-ifs are kept per region, not discarded at the next cycle.
+- **Not built yet:** river breaches, spare-time runs, the visitors' menu, and sharing a run between two people asking for the same one.
 
 Each what-if is a full model run with one thing changed, run when a visitor asks for it and published as its own set of files (section 8.3). It starts at now and runs to the end of the forecast; the past is shared with the main run. Temperature and salinity are rerun with it, so a breach shows salinity moving inland.
 
@@ -1013,7 +1020,7 @@ The river model has three sets of parameters, each calibrated from a different k
 - **Web**: served at `tripofisch.com/sturgeon/`. Each region's viewer is at `tripofisch.com/sturgeon/<region>/`, such as `bay-delta/` and `rhine-meuse/`. The model runner serves the viewer and the published files itself, with its own Caddy (`runner/web`). The existing web edge (container 703) forwards those paths to it through a Caddy route, the way Lux is served at `/play/`, so no new hostname or Cloudflare tunnel change is needed. This was approved on 25 November 2026.
   - Each cycle is published into a new folder, and one link switch makes it live. Files already published are never rewritten in place. A new viewer build goes live the same way (`runner/web/deploy_app.sh`).
   - The web edge also carries Electric Eel's traffic. Any change to it is checked before Caddy reloads, made through the Caddyfile's master copy, and made only with the owner's OK.
-- **Cadence**: gauges hourly; river model hourly; DSM2 every 6 hours, matching NOAA's four Bay cycles a day, with our own solver run beside it after each run is published (section 7.2). What-ifs, once built (#130), run when asked for, one at a time, and in spare time when the whole host has been quiet for a sustained stretch (section 7.6).
+- **Cadence**: gauges hourly; river model hourly; DSM2 every 6 hours, matching NOAA's four Bay cycles a day, with our own solver run beside it after each run is published (section 7.2). What-ifs (#130) run when the owner asks for one, one at a time, between cycles (section 7.6); spare-time runs are after 2.0.
 - **Failure behaviour**: if a run fails, the last good flow field stays published and the status file says how old it is.
 - **DSM2 is built natively on Linux** in the model runner, by `runner/dsm2/build_dsm2.sh`. There is no Windows and no emulation.
   - DSM2's Linux build needs HEClib v6, its DSS file library, which DWR does not publish on its own. Its source is, however, in DWR's public DSM2 8.1.2 source package, in a Windows edition.
