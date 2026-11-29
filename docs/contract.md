@@ -135,7 +135,11 @@ drag = { value = 0.5, unit = "1/m", source = "ref:..." }   # per unit depth, at 
 "substance:nitrate-n" = { law = "first-order-uptake", rate = 5e-6, unit = "1/s", source = "ref:..." }
 ```
 
-Uptake depends on the pair, the plant and the pollutant, so it belongs in that table and not in the solver. New types and new substances are added rows. A type with no entry for a substance takes none of it: no uptake is assumed. The 2D block (`fdmr_math::shallow2d::Grid`) already carries a type and a cover per cell, which drive its drag. A region keeps its types in `regions/<id>/vegetation.toml` and each flooded area's mapped cover in `regions/<id>/vegetation/<name>.json` (#121). Uptake laws come with the pollution work (#32).
+Uptake depends on the pair, the plant and the pollutant, so it belongs in that table and not in the solver. New types and new substances are added rows. A type with no entry for a substance takes none of it: no uptake is assumed. The 2D block (`fdmr_math::shallow2d::Grid`) already carries a type and a cover per cell, which drive its drag. A region keeps its types in `regions/<id>/vegetation.toml` and each flooded area's mapped cover in `regions/<id>/vegetation/<name>.json` (#121). Uptake laws come with the pollution work (#32): see "Uptake by place" below.
+
+### Uptake by place
+
+A block's water is a **kind of place** too: a channel, a tidal wetland, a flooded island, a forebay. The kinds are described once, model-wide, in `substances/places.toml`; each substance gives its own areal removal rate for each kind (`substances/substances.toml`, `areal`, with its temperature factor), lost at that rate over the water's depth there, the first-order areal model of treatment wetlands (`uptake-by-place` in the maths register). A kind with no rate for a substance takes none of it. Which kind each channel and pool is, and how fast what settles in a pool is buried, is the region's (`regions/<id>/places.toml`, published with each cycle as `places.json`). A river reach has no kind: a fast river carries what it is given through. The vegetation type above is the finer form of the same idea, per cell of a flooded area; when flooded areas are published blocks (#121), a vegetation type's own uptake will stand for its cells, and the land unit's type (#128) for the land behind the bank.
 
 ### Banks and stranding
 

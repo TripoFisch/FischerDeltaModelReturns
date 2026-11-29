@@ -790,6 +790,12 @@ def publish(
         except Exception as e:  # a record; the water is published whatever happens to it
             print(f"ledger FAILED {e}", flush=True)
             problems.append({"step": "prediction ledger", "error": str(e)[:300]})
+    # The kind of place each network reach's channels and pools are, and the
+    # burial of what settles in its pools (regions/<id>/places.toml, #32): for
+    # a released substance's uptake by place.
+    if (places := places_json(Path(region_dir))) is not None:
+        (cdir / "places.json").write_text(json.dumps(places, separators=(",", ":")), encoding="utf-8")
+        index["places"] = "places.json"
     if problems:
         index["problems"] = problems
         index["status"] = "degraded"
@@ -809,6 +815,30 @@ def publish(
         shutil.copyfile(written, tmp)
         os.replace(tmp, out_dir / "assumptions.html")
     return final
+
+
+def places_json(region_dir: Path) -> dict | None:
+    """The region's places.toml as the viewer reads it (docs/format.md,
+    places.json), or None where the region gives none: per network reach, the
+    kind of place its channels are, each pool's kind, and the burial of what
+    settles in its pools, m/s of accretion over the mixed layer's depth, m."""
+    import tomllib
+
+    f = region_dir / "places.toml"
+    if not f.exists():
+        return None
+    raw = tomllib.loads(f.read_text(encoding="utf-8"))
+    out = {}
+    for reach, r in raw.items():
+        if not isinstance(r, dict) or "pools" not in r:
+            continue
+        b = r.get("burial")
+        out[reach] = {
+            "channels": r.get("channels"),
+            "pools": {k: v["kind"] for k, v in r["pools"].items()},
+            **({"burial": {"accretion_m_s": b["accretion_cm_yr"] / 100 / (365.25 * 86400), "mixed_m": b["mixed_cm"] / 100}} if b else {}),
+        }
+    return out
 
 
 CYCLE = re.compile(r"\d{8}T\d{4}Z(\.r\d+)?$")  # a cycle's folder; .r2, .r3: the same "now" published again
