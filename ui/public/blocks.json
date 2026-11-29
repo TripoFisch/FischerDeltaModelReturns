@@ -5164,9 +5164,9 @@
    ],
    "ungauged-inflow": [
     {
-     "name": "nrcs-curve-number-virtual-gauge",
-     "what": "Where the region names one, a virtual gauge: an ungauged catchment's storm runoff added where it joins below the reach's last gauge, an estimate labelled as one. Direct runoff by the curve number, at the average antecedent condition, on the rain measured (and then forecast) over it; spread by the watershed lag and the triangular unit hydrograph; storm runoff only. Nothing where the region names none",
-     "source": "NRCS NEH 630 chapter 10 (runoff equation; ref:nrcs2004neh630ch10), chapter 15 (watershed lag; ref:nrcs2010neh630ch15), chapter 16 (unit hydrograph; ref:nrcs2007neh630ch16); curve numbers GCN250 (ref:gcn250); rain ref:nws_precip. Judged on 130 held-out storms beside the National Water Model (tools/validation/virtual_gauges); setting each storm's curve number from SMAP's wetness (ref:smap_l4) was tried there and made it worse",
+     "name": "nwm-storm-part-then-curve-number",
+     "what": "Where the region names one, a virtual gauge: an ungauged catchment's storm water added where it joins below the reach's last gauge, an estimate labelled as one. First a real gauge on the catchment where one reports; then the National Water Model's flow at the catchment's outlet flowline (its analysis, then its 18-hour forecast), its storm part only: each hour's flow above its own least of the 72 hours before, since its base flow can be far off a small creek's; where the model has nothing, the NRCS curve-number runoff of the rain measured (and then forecast) over the catchment at the average antecedent condition, spread by the watershed lag and the triangular unit hydrograph. Nothing where the region names none",
+     "source": "NOAA National Water Model (ref:nwm), through the NWPS (ref:nwps); NRCS NEH 630 chapter 10 (runoff equation; ref:nrcs2004neh630ch10), chapter 15 (watershed lag; ref:nrcs2010neh630ch15), chapter 16 (unit hydrograph; ref:nrcs2007neh630ch16); curve numbers GCN250 (ref:gcn250); rain ref:nws_precip. The storm-part rule empirical, FDMR: judged with both on held-out storms (tools/validation/virtual_gauges): the model's storm part nearer the measured storm water than leaving the water out in 98% of 65 storms, the curve number in 69% of 130",
      "refs": []
     }
    ],

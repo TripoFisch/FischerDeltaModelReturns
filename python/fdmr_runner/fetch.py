@@ -40,7 +40,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
-from fdmr_adapters import erddap, http
+from fdmr_adapters import erddap, http, nwps
 from fdmr_adapters.areas import extent
 from fdmr_adapters.cdec import SENSORS as CDEC_SENSORS
 from fdmr_adapters.cdec import SOURCE as CDEC
@@ -462,13 +462,16 @@ def plan_land(r: Run) -> None:
             area = next((a for a in areas if a["site"] == f"area:{name}"), None)
             for sample in soil.openet_samples(area) if area else []:
                 r.attempt(f"openet {sample['site']}", lambda sample=sample: OpenEtAdapter(r.store).fetch(sample, int(r.now - OPENET_DAYS * DAY), int(r.now)))
-    vareas = virtual.areas(r.region_dir)  # the virtual gauges' catchments (#116): their rain and forecast rain
+    vareas = virtual.areas(r.region_dir)  # the virtual gauges' catchments (#116): their rain and forecast rain, and the model's flow
     if vareas:
         vsince = int(r.now - VIRTUAL_DAYS * DAY)
         r.attempt("nws precipitation catchments", lambda: NwsPrecipAdapter(r.store).fetch(vareas, vsince, int(r.now)))
         wx = NoaaWeatherAdapter(r.store)
         for f in virtual.forecast_cells(r.region_dir):
             r.attempt(f"nws forecast {f['office']}/{f['x']},{f['y']}", lambda f=f: wx.fetch_forecast(f["office"], f["x"], f["y"])[1])
+        for g in virtual.load(r.region_dir):  # the National Water Model at each outlet, which the virtual gauges take first (#151)
+            comid = int(g["catchment"]["outlet_comid"])
+            r.attempt(f"nwm {comid}", lambda comid=comid: nwps.fetch_reach(r.store, comid))
     we = r.overlays.get("water_extent")
     if we:
         box = extent([{"box": a["box"]} for a in we["areas"]], margin=0.0)

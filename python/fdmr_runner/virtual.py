@@ -3,8 +3,20 @@ reach whose water no gauge below ever measures (issue #116;
 REGION/virtual_gauges.toml, REGION/catchments.json from tools/catchments.py).
 
 Each gauge's flow is an estimate, and labelled as one wherever it is shown
-(the reach's and the Delta's assumptions, the map). It is the NRCS curve-number
-storm runoff of its catchment (fdmr_plugins.river_routing.runoff) from:
+(the reach's and the Delta's assumptions, the map). In order:
+
+1. A real gauge on the catchment (`measured`), up to its last reading.
+2. NOAA's National Water Model at the catchment's outlet flowline (#151;
+   fdmr_adapters.nwps, ref:nwm): its analysis, then its short-range forecast
+   (18 hours), each hour's flow above its own least of the NWM_BASE_H hours
+   before (runoff.storm_part). Its storm part only, because its base flow can
+   be far off a small creek's (Dry Creek, 29 Nov 2026: 18 cfs against the
+   gauge's 0.2). On 65 held-out storms it was nearer the measured storm water
+   than leaving the water out in 98% of them, the curve number in 68%
+   (tools/validation/virtual_gauges/results.md).
+3. Where the model has nothing (before its first fetch, and past its
+   forecast), the NRCS curve-number storm runoff of the catchment
+   (fdmr_plugins.river_routing.runoff), joined over a day, from:
 
 - the rain measured on it: the Weather Service's daily precipitation analysis
   (radar adjusted to gauges, fdmr_adapters.nws_precip), each day's total
@@ -18,10 +30,9 @@ storm runoff of its catchment (fdmr_plugins.river_routing.runoff) from:
   estimate worse (tools/validation/virtual_gauges/results.md), so it is not
   used.
 
-Where the catchment has a real gauge (`measured`), its record is used up to
-its last reading and the estimate after, joined over a day as the rivers'
-forecasts are. The estimate is storm runoff only: between storms it is zero,
-where a creek's own base flow is not.
+Each estimate is storm water only: between storms it is zero, where a creek's
+own base flow is not. A measured gauge's record goes on into the estimate
+joined over a day, as the rivers' forecasts are.
 """
 
 from __future__ import annotations
@@ -31,7 +42,7 @@ import time
 import tomllib
 from pathlib import Path
 
-from fdmr_adapters import nws_precip
+from fdmr_adapters import nws_precip, nwps
 from fdmr_adapters.noaa_weather import NWS_FORECAST
 from fdmr_plugins.river_routing import runoff
 from fdmr_plugins.river_routing.wave import regular
@@ -44,6 +55,7 @@ DAY = 86_400
 SPIN_UP_S = 10 * DAY  # rain this long before the window: a storm already under way, and the hydrograph's tail
 RADIUS_M = 1500.0  # a catchment's grid cells: those within this of one of its 2 km sample points
 BLEND_S = DAY  # measured to estimate, joined over a day (the rivers' forecasts' rule)
+NWM_BASE_H = 72  # the National Water Model's storm part: above its least of these hours before (FDMR's rule, the held-out test's base of three days)
 
 
 def load(region_dir: Path) -> list[dict]:
@@ -111,18 +123,56 @@ def estimate(store: Store, g: dict, start: int, hours: int, now: int, use_foreca
     return q[lead:], {"rain_measured_to": m_end, "rain_forecast_to": f_end}
 
 
+def nwm_storm(store: Store, g: dict, start: int, hours: int, now: int, use_forecast: bool = True) -> list[float | None]:
+    """The National Water Model's storm part (m3/s) at the catchment's outlet in
+    each hour from `start`: its analysis up to now, then its latest forecast;
+    None where the store has neither."""
+    site_id = str(int(g["catchment"]["outlet_comid"]))
+    t_a = start - NWM_BASE_H * HOUR
+    raw: list[float | None] = [None] * (hours + NWM_BASE_H)
+    for v in store.values(nwps.NWM, site_id, "discharge", t_a, min(now, start + hours * HOUR) + 1):
+        h = (v.t - t_a) // HOUR
+        if v.value is not None and 0 <= h < len(raw) and v.t <= now:
+            raw[h] = v.value
+    if use_forecast:
+        last = max((t_a + h * HOUR for h, v in enumerate(raw) if v is not None), default=now)
+        for v in store.values(nwps.NWM, site_id, "discharge_forecast", last + 1, start + hours * HOUR):
+            h = (v.t - t_a) // HOUR
+            if v.value is not None and 0 <= h < len(raw):
+                raw[h] = v.value
+    return runoff.storm_part(raw, NWM_BASE_H)[NWM_BASE_H:]
+
+
 def series(store: Store, g: dict, t0: int, step: int, n: int, now: int, hindcast: bool = False) -> tuple[list[float], dict]:
     """The virtual gauge's flow on the model's grid, and its entry for the assumptions."""
     hours = (n * step + HOUR - 1) // HOUR + 1
-    est_h, basis = estimate(store, g, t0, hours, now, use_forecast=not hindcast)
+    cn_h, basis = estimate(store, g, t0, hours, now, use_forecast=not hindcast)
+    nwm_h = nwm_storm(store, g, t0, hours, now, use_forecast=not hindcast)
+    covered = [h for h, v in enumerate(nwm_h) if v is not None]
+    if covered:
+        # The model's storm part where it has one, the curve number before it; past
+        # its last hour, the curve number joined over a day.
+        last = covered[-1]
+        head = [nwm_h[h] if nwm_h[h] is not None else cn_h[h] for h in range(last + 1)]
+        est_h, _ = forecast.extend(head + [None] * (hours - last - 1), cn_h, last, hours, BLEND_S // HOUR)
+        est_h = [0.0 if v is None else v for v in est_h]
+    else:
+        est_h = cn_h
     est = [est_h[min(len(est_h) - 1, (i * step) // HOUR)] for i in range(n)]
     i_now = (now - t0) // step
     m = g.get("measured")
-    how = ("an estimate: NRCS curve-number storm runoff (no base flow) of its "
-           f"{g['catchment']['area_km2']:.0f} km² from the Weather Service's measured rain"
-           + (f" to {time.strftime('%d %b %H:%M', time.gmtime(basis['rain_measured_to']))} UTC" if basis["rain_measured_to"] else " (none in the store)")
-           + (f", its forecast rain to {time.strftime('%d %b %H:%M', time.gmtime(basis['rain_forecast_to']))} UTC" if basis["rain_forecast_to"] else ", no rain forecast")
-           + f", then no rain; the average ground condition (curve number {g['catchment']['cn']['average']:.0f})")
+    cn_how = ("NRCS curve-number storm runoff of its "
+              f"{g['catchment']['area_km2']:.0f} km² from the Weather Service's measured rain"
+              + (f" to {time.strftime('%d %b %H:%M', time.gmtime(basis['rain_measured_to']))} UTC" if basis["rain_measured_to"] else " (none in the store)")
+              + (f", its forecast rain to {time.strftime('%d %b %H:%M', time.gmtime(basis['rain_forecast_to']))} UTC" if basis["rain_forecast_to"] else ", no rain forecast")
+              + f", then no rain; the average ground condition (curve number {g['catchment']['cn']['average']:.0f})")
+    if covered:
+        how = (f"an estimate: the National Water Model's storm part (its flow above its own least of the {NWM_BASE_H} hours before) at "
+               f"NHDPlus flowline {g['catchment']['outlet_comid']}, its analysis and then its forecast, to "
+               f"{time.strftime('%d %b %H:%M', time.gmtime(t0 + covered[-1] * HOUR))} UTC"
+               + (", the curve number before it" if covered[0] > 0 else "") + "; after it, " + cn_how)
+    else:
+        how = "an estimate (the National Water Model had none in the store): " + cn_how
     entry = {"input": f"virtual gauge {g['name']}", "how": how, "estimate": True}
     if m:
         vals = store.values(m["source"], m["site"], m.get("parameter", "discharge"), t0, now + step)

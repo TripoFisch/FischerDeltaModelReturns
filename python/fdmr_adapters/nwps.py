@@ -1,6 +1,7 @@
 """The National Weather Service's National Water Prediction Service (NWPS)
 API: each river forecast point's flood categories, its stage's datum, its
-rating, and its recent observed stage.
+rating, and its recent observed stage; and the National Water Model's flow
+at any NHDPlus flowline, its analysis and short-range forecast (ref:nwm).
 
 A gauge's flood categories are the stages (feet, on the gauge's own datum)
 at which the Weather Service calls the river at action stage (time to act),
@@ -91,3 +92,40 @@ def observed(lid: str, get=get_json) -> list[tuple[str, float]]:
     got = get(f"{gauge_url(lid)}/stageflow/observed")
     return [(d["validTime"], float(d["primary"])) for d in got.get("data") or []
             if d.get("primary") is not None and d["primary"] > MISSING + 1]
+
+
+# The National Water Model's flow for any NHDPlus V2 flowline (reach id = COMID),
+# as the service publishes it: its analysis (the last 48 hours) and its short-range
+# forecast (18 hours ahead), hourly, in ft3/s (#151). Stored under source "nwm",
+# site the COMID: `discharge` (the analysis) and `discharge_forecast` (the latest
+# forecast, each value tagged with its issue time), m3/s.
+NWM = "nwm"
+REACH_URL = "https://api.water.noaa.gov/nwps/v1/reaches"
+CFS = 0.028316846592
+SERIES = {"analysis_assimilation": ("analysisAssimilation", "discharge"), "short_range": ("shortRange", "discharge_forecast")}
+
+
+def reach_flow(comid: int, series: str, get=get_json) -> tuple[str, list[tuple[int, float]]]:
+    """(issue time, [(t, m3/s)]) of one National Water Model series at a flowline."""
+    from .units import iso_utc
+
+    key, _ = SERIES[series]
+    got = get(f"{REACH_URL}/{int(comid)}/streamflow?series={series}")
+    s = (got.get(key) or {}).get("series") or {}
+    unit = s.get("units", "")
+    if s.get("data") and unit not in ("ft³/s", "ft3/s", "cfs"):
+        raise ValueError(f"unexpected NWM unit {unit!r}")
+    return s.get("referenceTime", ""), [(iso_utc(d["validTime"]), float(d["flow"]) * CFS) for d in s.get("data") or []
+                                        if d.get("flow") is not None and d["flow"] >= 0]
+
+
+def fetch_reach(store, comid: int, get=get_json) -> int:
+    """Store a flowline's analysis and its latest short-range forecast. Returns the values stored."""
+    from fdmr_store import Value
+
+    n = 0
+    for series, (_, parameter) in SERIES.items():
+        issue, vals = reach_flow(comid, series, get)
+        if vals:
+            n += store.put_values(NWM, str(int(comid)), parameter, "m3/s", [Value(t, v, issue or None) for t, v in vals])
+    return n

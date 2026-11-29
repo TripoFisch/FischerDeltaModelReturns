@@ -19,3 +19,11 @@ python -I tools/validation/virtual_gauges/smap_at_storms.py smap.csv     # needs
 ## What is compared
 
 For each storm (a run of days with the gauge above its 98th percentile, from a day before to three after): the storm water at the gauge, its daily flow above the least of the three days before, against the method's estimate over the same days from the Weather Service's daily rain over the catchment (ref:nws_precip), and the National Water Model's flow at the catchment's outlet flowline, treated as the gauge is. The figures are the median of estimated over measured, the share of storms within a factor of two, and the median error as a share of the measured. The test for a virtual gauge is that it brings the Delta's inflow nearer than leaving the water out, which is a 100% error every storm.
+
+## The National Water Model, as the virtual gauges now take it (#151)
+
+The virtual gauges take the National Water Model's flow at each catchment's outlet first (`fdmr_runner.virtual`), its storm part above its own least of the 72 hours before, and the curve number only where the model has nothing. `holdout.py` judges that rule on the retrospective's storms. `operational.py` judges the operational analysis on water year 2026's storms, read from NOAA's public archive on Google Cloud a range at a time (each hour's file's metadata and its one flow chunk, about 2.6 MB of 13 MB), both as published and less its nudge: the analysis pulls the flow toward the gauges it assimilates, which an ungauged creek does not have.
+
+```
+python -I tools/validation/virtual_gauges/operational.py [--cache DIR] [--every 6] [--since 2025-10-01]
+```

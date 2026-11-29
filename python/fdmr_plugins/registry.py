@@ -97,17 +97,20 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                     "van Mazijk 1996, section 4.4, Figs 4.4.10-4.4.15, p. 217 (ref:vanmazijk1996); the exchange rate "
                                     "1e-5/s empirical, FDMR (fitted on one measured cloud, judged on another branch's: tools/validation/rhine_dye)",
                                     "fdmr_plugins.river_routing.storage, fdmr_runner.publish storage_field, crates/fdmr-compute river.rs, crates/fdmr-math parcel.rs")],
-        "ungauged-inflow": [Maths("nrcs-curve-number-virtual-gauge",
-                                  "Where the region names one, a virtual gauge: an ungauged catchment's storm runoff added where it joins below "
-                                  "the reach's last gauge, an estimate labelled as one. Direct runoff by the curve number, at the average "
-                                  "antecedent condition, on the rain measured (and then forecast) over it; spread by the watershed lag and the "
-                                  "triangular unit hydrograph; storm runoff only. Nothing where the region names none",
-                                  "NRCS NEH 630 chapter 10 (runoff equation; ref:nrcs2004neh630ch10), chapter 15 (watershed lag; "
-                                  "ref:nrcs2010neh630ch15), chapter 16 (unit hydrograph; ref:nrcs2007neh630ch16); curve numbers GCN250 "
-                                  "(ref:gcn250); rain ref:nws_precip. Judged on 130 held-out storms beside the National Water Model "
-                                  "(tools/validation/virtual_gauges); setting each storm's curve number from SMAP's wetness (ref:smap_l4) "
-                                  "was tried there and made it worse",
-                                  "fdmr_plugins.river_routing.runoff, fdmr_runner.virtual, fdmr_plugins.river_routing.model build (inflows)")],
+        "ungauged-inflow": [Maths("nwm-storm-part-then-curve-number",
+                                  "Where the region names one, a virtual gauge: an ungauged catchment's storm water added where it joins below "
+                                  "the reach's last gauge, an estimate labelled as one. First a real gauge on the catchment where one reports; "
+                                  "then the National Water Model's flow at the catchment's outlet flowline (its analysis, then its 18-hour "
+                                  "forecast), its storm part only: each hour's flow above its own least of the 72 hours before, since its base "
+                                  "flow can be far off a small creek's; where the model has nothing, the NRCS curve-number runoff of the rain "
+                                  "measured (and then forecast) over the catchment at the average antecedent condition, spread by the watershed "
+                                  "lag and the triangular unit hydrograph. Nothing where the region names none",
+                                  "NOAA National Water Model (ref:nwm), through the NWPS (ref:nwps); NRCS NEH 630 chapter 10 (runoff equation; "
+                                  "ref:nrcs2004neh630ch10), chapter 15 (watershed lag; ref:nrcs2010neh630ch15), chapter 16 (unit hydrograph; "
+                                  "ref:nrcs2007neh630ch16); curve numbers GCN250 (ref:gcn250); rain ref:nws_precip. The storm-part rule empirical, "
+                                  "FDMR: judged with both on held-out storms (tools/validation/virtual_gauges): the model's storm part nearer the "
+                                  "measured storm water than leaving the water out in 98% of 65 storms, the curve number in 69% of 130",
+                                  "fdmr_runner.virtual, fdmr_adapters.nwps, fdmr_plugins.river_routing.runoff, fdmr_plugins.river_routing.model build (inflows)")],
         "release": [Maths("held-or-rule",
                           "A dam's release ahead: the River Forecast Center's forecast where given; else following its release forecast "
                           "upstream; else the flood-control rule (storage against the Corps' top of conservation); else held",
@@ -439,7 +442,9 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_storage.py::test_every_branchs_tables_are_sourced_and_sane",
         "check: every measured lag of the Rhine branches, 1986-1991 (tools/validation/rhine_dye/lag_rule.py)",
     ),
-    "nrcs-curve-number-virtual-gauge": (
+    "nwm-storm-part-then-curve-number": (
+        "python/tests/test_runoff.py::test_a_virtual_gauge_takes_the_water_models_storm_part_first",
+        "python/tests/test_runoff.py::test_the_storm_part_leaves_out_a_steady_base",
         "python/tests/test_runoff.py::test_runoff_equation_as_the_handbook_gives_it",
         "python/tests/test_runoff.py::test_no_runoff_below_the_initial_abstraction_and_a_storm_accumulates",
         "python/tests/test_runoff.py::test_the_unit_hydrograph_keeps_the_water_and_peaks_at_its_time_to_peak",

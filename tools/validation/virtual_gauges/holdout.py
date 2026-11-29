@@ -205,6 +205,23 @@ class Nwm:
         return {d: sum(v) / len(v) for d, v in days.items() if len(v) >= 20}
 
 
+NWM_BASE_H = 72  # the storm part's base: the least of the hours before (fdmr_runner.virtual NWM_BASE_H)
+
+
+def nwm_rule(nwm: Nwm, comid: int, e: list[dt.date]) -> float | None:
+    """The National Water Model's storm water over the storm's days as the
+    virtual gauges take it: each hour's flow above its own least of the
+    NWM_BASE_H hours before (runoff.storm_part), m3."""
+    t0 = dt.datetime(e[0].year, e[0].month, e[0].day) + dt.timedelta(hours=8)  # Pacific Standard Time days
+    t1 = dt.datetime(e[-1].year, e[-1].month, e[-1].day) + dt.timedelta(hours=32)
+    h = nwm.hourly(comid, t0 - dt.timedelta(hours=NWM_BASE_H), t1)
+    hours = [t0 - dt.timedelta(hours=NWM_BASE_H) + dt.timedelta(hours=k) for k in range(int((t1 - t0).total_seconds() // 3600) + NWM_BASE_H)]
+    if sum(1 for t in hours if t in h) < 0.9 * len(hours):
+        return None
+    part = runoff.storm_part([h.get(t) for t in hours], NWM_BASE_H)
+    return sum(v for v in part[NWM_BASE_H:] if v is not None) * 3600
+
+
 def storm_water(q: dict[dt.date, float], e: list[dt.date]) -> float | None:
     """Water above the base (the least of the three days before), m3."""
     before = [q.get(e[0] - dt.timedelta(days=k)) for k in (1, 2, 3)]
@@ -295,6 +312,7 @@ def main() -> int:
     rain, nwm = Rain(built), Nwm()
     prefetch(cfg, built, rain, nwm)
     rows, pooled, pooled_nwm, pooled_avg = [], [], [], []
+    rule: dict[str, list[tuple[float, float]]] = {}  # the National Water Model's storm part, as the virtual gauges take it (#151)
     storm_rows = []
     for key, c in built.items():
         g = cfg[key]
@@ -320,6 +338,9 @@ def main() -> int:
                 if n_w is not None:
                     theirs.append((n_w, meas))
                     mine_n.append((est, meas))
+                    r_w = nwm_rule(nwm, c["outlet_comid"], e)
+                    if r_w is not None:
+                        rule.setdefault(key, []).append((r_w, meas))
             storm_rows.append(f"| {g['name'].split(' (')[0]} | {e[1]:%d %b %Y} | {len(e)} | {meas / 1e6:.2f} | {est / 1e6:.2f} | "
                               f"{'-' if n_w is None else f'{n_w / 1e6:.2f}'} | {'-' if p is None else f'{p:.0f}'} |")
             print(f"{key} {e[1]} measured {meas / 1e6:.2f} hm3, estimated {est / 1e6:.2f}, NWM {n_w and n_w / 1e6}", file=sys.stderr)
@@ -347,6 +368,14 @@ def main() -> int:
           f"{sum(1 for e, n, m in both if abs(e - m) < abs(n - m)) / len(both):.0%} of those.")
     if wet:
         print("\nWith the average condition only (no SMAP): " + row(summary(pooled_avg)) + f" closer than leaving it out in {closer(pooled_avg)} storms.")
+    print(f"\n## The National Water Model's storm part: its flow above its own least of the {NWM_BASE_H} hours before (#151)\n")
+    print("| Catchment | Storms | Over measured, median | Within ×2 | Median error | Nearer than leaving it out |")
+    print("| --- | --- | --- | --- | --- | --- |")
+    for name, key in [(cfg[k]["name"], k) for k in built]:
+        if rule.get(key):
+            print(row([name, *summary(rule[key]), closer(rule[key])]))
+    allr = [p for v in rule.values() for p in v]
+    print(row(["All", *summary(allr), closer(allr)]))
     print("\n| Catchment | Storm (its first day over the percentile) | Days | Measured (hm³) | Estimated (hm³) | NWM (hm³) | Wetness percentile at its start |")
     print("| --- | --- | --- | --- | --- | --- | --- |")
     print("\n".join(storm_rows))
