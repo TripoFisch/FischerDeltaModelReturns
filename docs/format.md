@@ -219,7 +219,7 @@ Each day's `<day>.fdf` has one element per node, `u` and `v` (m/s, depth-average
 
 Here, parcels passing the end of the `river` reach enter the `delta` network at junction 330, in the channel that starts there, at the moment they arrived, with their mass.
 
-A river reach may also end on another, as a tributary joins a river: `{ "from": "feather", "to": "river", "at_m": 354012.3 }`. Parcels passing its end enter the other reach `at_m` metres along it.
+A river reach may also end on another, as a tributary joins a river: `{ "from": "feather", "to": "river", "at_m": 354012.3 }`. Parcels passing its end enter the other reach `at_m` metres along it. A river that divides in two (a bifurcation) has two such handoffs, each with a `share`, the measured part (0 to 1) of its water entering that branch at the cycle's time, the two summing to 1: `{ "from": "bovenrijn", "to": "waal", "at_m": 0.0, "share": 0.66 }`. Each parcel passing its end is cut in two by mass, one part into each branch.
 
 Where a network reach meets a mesh reach that covers some of its water (the Delta and the Bay), the join is a line, the mesh's edge, and runs both ways:
 

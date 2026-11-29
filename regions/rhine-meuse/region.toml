@@ -39,9 +39,9 @@ maxzoom = 15
 # live on 26 Nov 2026; the discharges balance at each split (Lobith 2035 =
 # Waal 1534 + Pannerdensch Kanaal 491; the canal 491 = Nederrijn 210 + IJssel 287).
 # ---- River reaches (stage 2). Each starts at its first discharge gauge below
-# a split, as a reach with no dam does in the Bay-Delta; the Boven-Rijn's
-# three-way split at the Pannerdensche Kop and IJsselkop is not carried across
-# yet (a reach hands its water to one reach only). Lines from Rijkswaterstaat's
+# a split, as a reach with no dam does in the Bay-Delta; the Boven-Rijn and the
+# Pannerdensch Kanaal hand their water across the splits by the measured shares
+# (stage 3, the handoffs below). Lines from Rijkswaterstaat's
 # national waterway network (NWB Vaarwegen on PDOK, CC0; ref:pdok_nwb_vaarwegen;
 # fdmr_runner.geometry `line`), each checked against the river-kilometre markers
 # of the same network (the reach's .json, `river_km_check`).
@@ -104,12 +104,67 @@ maths = { channel = "wide-channel-uniform-flow" }   # no field measurements here
 # are about zero (Tables 4.4.6-4.4.7), so the piece runs 0.25 late here: kept, as everywhere, not tuned for one branch.
 groyne_fields = { source = "rws", site = "lobith.bovenrijn.tolkamer", beta = [[900, 0.200], [1700, 0.208], [2300, 0.220], [2500, 0.235], [2900, 0.280], [3250, 0.280]], velocity_head_m = [[900, 0.016], [1000, 0.018], [1400, 0.025], [1800, 0.029], [2300, 0.032], [2400, 0.033], [2750, 0.037], [3000, 0.039]] }
 
-# The Meuse (Eijsden to Lith) waits: no verified main-channel width was found
-# for its Grensmaas and Bedijkte Maas stretches (issue #23).
+# The Boven-Rijn's three-way split (issue #23): the Rhine from Lobith to the
+# Pannerdensche Kop, where the Waal takes its share and the Pannerdensch Kanaal
+# the rest; the canal to the IJsselkop, where the Nederrijn and the IJssel
+# divide it. Each split hands a measured share of the water to each branch
+# (the handoffs below): the branches' own discharge gauges, the mean of each
+# over the day to the cycle's time (fdmr_runner.publish.split_share).
+[[reaches]]
+id = "bovenrijn"
+name = "Boven-Rijn, Lobith to the Pannerdensche Kop"
+kind = "river-routing"
+line = { source = "pdok", names = ["Boven-Rijn", "Bijlandsch Kanaal, Boven-Rijn"], end = [6.0417, 51.872], bbox = [6.0, 51.83, 6.15, 51.9], max_snap_m = 600 }
+mouth = [6.0417, 51.872]   # the Pannerdensche Kop (Rijkswaterstaat's station there)
+certainty = { solid_days = 1, floor = 0.2 }
+maths = { channel = "wide-channel-uniform-flow" }
+
+[[reaches]]
+id = "pannerdensch"
+name = "Pannerdensch Kanaal, the Pannerdensche Kop to the IJsselkop"
+kind = "river-routing"
+line = { source = "pdok", names = ["Pannerdensch Kanaal", "Neder-Rijn"], end = [5.953, 51.9507], bbox = [5.9, 51.84, 6.1, 51.98], max_snap_m = 600 }
+mouth = [5.953, 51.9507]   # the IJsselkop (Rijkswaterstaat's station there)
+certainty = { solid_days = 1, floor = 0.2 }
+maths = { channel = "wide-channel-uniform-flow" }
+
+[[reaches]]
+id = "maas"
+name = "Meuse, Eijsden to the Lith weir"
+kind = "river-routing"
+# The Meuse is not navigable along the Grensmaas (shipping takes the Julianakanaal
+# beside it) and Rijkswaterstaat's network follows the lock channels beside its
+# weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
+# is too), checked against Rijkswaterstaat's river kilometres.
+line = { source = "osm", names = ["Maas"], end = [5.444, 51.8105], bbox = [5.4, 50.74, 6.25, 51.86], max_snap_m = 600, km_markers = "pdok" }
+mouth = [5.444, 51.8105]   # the Lith weir: tidal below
+certainty = { solid_days = 1, floor = 0.2 }   # as the Rhine branches: Rijkswaterstaat's discharge forecasts reach about a day ahead
+maths = { channel = "wide-channel-uniform-flow" }   # no field measurements here (the registered alternative)
+# Width and slope measured (fdmr_runner.channel_measure, written to maas.json
+# `channel_measured`): the water's width across Kadaster's TOP10NL water
+# polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
+# gauge; the water surface's slope between two of Rijkswaterstaat's level
+# stations about the gauge with no weir between (ref:rws_ddapi), the median
+# over a year of 10-minute readings taken while the gauge's own discharge was
+# 250-1500 m3/s, the range the Chezy values below are taken over (at lower
+# flows the weirs hold the pools nearly flat, and the channel would be far
+# too deep at higher flows). The Meuse's seven weirs (Borgharen, Linne,
+# Roermond, Belfeld, Sambeek, Grave, Lith) hold it in pools at low flow: the
+# slope measured inside a pool is the pool's, so speeds there are its own, but
+# the weirs' steps are not represented.
+channel_measure = { source = "TOP10NL waterdeel_vlak (waterloop); Rijkswaterstaat water levels", period = ["2025-11-01", "2026-11-01"], flow_range = [250, 1500], every_m = 250, within_m = 5000, gauges = [
+  { site = "eijsden.grens", levels = [{ site = "eijsden.grens", lon = 5.682, lat = 50.758 }, { site = "maastricht.sintpieter", lon = 5.6973, lat = 50.8303 }] },
+  { site = "venlo", levels = [{ site = "steyl", lon = 6.1167, lat = 51.3354 }, { site = "well", lon = 6.0925, lat = 51.5474 }] },
+  { site = "megen.maas", levels = [{ site = "grave.beneden", lon = 5.72, lat = 51.775 }, { site = "lith.boven", lon = 5.455, lat = 51.81 }] },
+] }
 
 # Kampen, the IJssel's last discharge station in Rijkswaterstaat's catalogue,
-# returned no live values on 26 Nov 2026: the IJssel runs from Olst to its mouth
-# on Olst's flow, routed.
+# returned no live values on 26 Nov 2026, and none at all on 29 Nov 2026 for
+# any period asked (2015, 2019, 2023 and the last days): the catalogue lists
+# discharge there, the API holds none. Only its water level is published
+# (kampen.ijssel), and no other open, live discharge below Olst was found. So
+# the gap stays: the IJssel runs from Olst to its mouth on Olst's flow, routed,
+# without the ungauged inflows below Olst (issue #23).
 
 # Discharge gauges (Rijkswaterstaat; ETRS89 positions from its catalogue), each
 # with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
@@ -188,6 +243,67 @@ source = "rws"
 lon = 6.1045
 lat = 52.342
 channel = { width_m = 110, slope = 1.0e-4, chezy = 41 }   # Olst: 110 m (Visser p. 42)
+
+# The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,
+# table 2.2, p. 8, within the normal lines), bed slope (Visser, citing Rijkswaterstaat
+# 2000: p. 51 and p. 47) and main-channel Chezy (Huyskens and Barneveld 1994,
+# ref:huyskens1994: table 3.24; tables 3.18 and 3.22).
+[[gauges]]
+reach = "bovenrijn"
+site = "lobith.bovenrijn.tolkamer"
+name = "Rhine at Lobith (entering the Netherlands)"
+role = "release"
+source = "rws"
+lon = 6.1024
+lat = 51.8495
+forecast = { source = "rws" }
+channel = { width_m = 340, slope = 0.88e-4, chezy = 53 }   # Boven-Rijn: 340 m; 0.88e-4; C 53 at Lobith flows of 984 and 4500 m3/s (table 3.24)
+
+[[gauges]]
+reach = "pannerdensch"
+site = "pannerden.pannerdenschkanaal"
+name = "Pannerdensch Kanaal at Pannerden"
+role = "release"
+source = "rws"
+lon = 6.03778
+lat = 51.87475
+channel = { width_m = 140, slope = 0.73e-4, chezy = 46 }   # Pannerdensch Kanaal: 140 m; 0.73e-4; C 45-47 Pannerden to the IJsselkop, low flow to 1500 m3/s in the canal (tables 3.18, 3.22)
+
+# The Meuse's gauges: width and slope measured (above); main-channel Chezy C,
+# m^0.5/s, Deltares' calibration of SOBEK-Maas (van Mierlo et al. 2008, JAMM2008,
+# ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis
+# values at 250-1500 m3/s, the river's ordinary range, on the stretch holding the gauge.
+[[gauges]]
+reach = "maas"
+site = "eijsden.grens"
+name = "Meuse at Eijsden (entering the Netherlands)"
+role = "release"
+source = "rws"
+lon = 5.682
+lat = 50.758
+forecast = { source = "rws" }
+channel = { width_m = 0, slope = 0, chezy = 38 }   # C: Eijsden-grens to St. Pieter, 31-39.7 at 250-1500 m3/s
+
+[[gauges]]
+reach = "maas"
+site = "venlo"
+name = "Meuse at Venlo"
+role = "main"
+source = "rws"
+lon = 6.1594
+lat = 51.3674
+channel = { width_m = 0, slope = 0, chezy = 46 }   # C: the Belfeld weir to Venlo-Blerick, 44-47
+
+[[gauges]]
+reach = "maas"
+site = "megen.maas"
+name = "Meuse at Megen"
+role = "main"
+source = "rws"
+lon = 5.563091
+lat = 51.827827
+forecast = { source = "rws" }
+channel = { width_m = 0, slope = 0, chezy = 41 }   # C: the Grave weir to Megen, 38-44
 
 [[stations]]
 source = "rws"
@@ -297,8 +413,37 @@ name = "Meuse at Megen"
 quantities = ["discharge", "water_level"]
 forecasts = ["discharge"]
 
+# Where one reach's water enters the next. At each split the two branches'
+# shares are measured at their own gauges (`share`: Q(site) / sum of Q(of)),
+# the day's mean to the cycle's time, so they sum to 1; each parcel passing the
+# split is cut in two by mass (docs/format.md, handoffs).
+[[handoffs]]
+from = "bovenrijn"
+to = "waal"
+at = "the Pannerdensche Kop: the Waal's share"
+share = { source = "rws", site = "millingenaanderijn", of = ["millingenaanderijn", "pannerden.pannerdenschkanaal"] }
+
+[[handoffs]]
+from = "bovenrijn"
+to = "pannerdensch"
+at = "the Pannerdensche Kop: the Pannerdensch Kanaal's share"
+share = { source = "rws", site = "pannerden.pannerdenschkanaal", of = ["millingenaanderijn", "pannerden.pannerdenschkanaal"] }
+
+[[handoffs]]
+from = "pannerdensch"
+to = "nederrijn"
+at = "the IJsselkop: the Nederrijn's share"
+share = { source = "rws", site = "arnhem.nederrijn", of = ["arnhem.nederrijn", "westervoort.1"] }
+
+[[handoffs]]
+from = "pannerdensch"
+to = "ijssel"
+at = "the IJsselkop: the IJssel's share"
+share = { source = "rws", site = "westervoort.1", of = ["arnhem.nederrijn", "westervoort.1"] }
+
 [guard]
 words = [
   "Lobith", "Waal", "IJssel", "Nederrijn", "Pannerdensch", "Hoek van Holland", "Maassluis",
   "Haringvliet", "Rotterdam", "Dordrecht", "Borgharen", "Eijsden", "Nieuwe Waterweg",
+  "Pannerdensche", "IJsselkop", "Maeslant", "Kinderdijk", "Hagestein", "Grensmaas", "Hollandsch Diep",
 ]

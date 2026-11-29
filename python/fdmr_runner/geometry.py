@@ -205,11 +205,14 @@ def river_km_check(geo: dict, gauges, markers: list[tuple[float, float, float]],
         if best is None or math.hypot((best[0] - lon) * k, best[1] - lat) * fdmr_geo.M_PER_DEG > within_m:
             return None
         return best[2]
-    first = next(iter(geo["gauges_m"]))
-    k0 = km_at(*pos[first]) if first in pos else None
+    kms = {site: km_at(*pos[site]) if site in pos else None for site in geo["gauges_m"]}
+    # Measured from the first gauge with a marker near it, at its place along the line
+    # (the release gauge, unless it lies where the agency marks no kilometres).
+    ref = next((s for s, k in kms.items() if k is not None), None)
     for site, m in geo["gauges_m"].items():
-        k = km_at(*pos[site]) if site in pos else None
-        out[site] = {"line_km": round(m / 1000, 1), "river_km": None if k is None or k0 is None else round(k - k0, 1)}
+        k = kms[site]
+        out[site] = {"line_km": round(m / 1000, 1),
+                     "river_km": None if k is None or ref is None else round(k - kms[ref] + geo["gauges_m"][ref] / 1000, 1)}
     return out
 
 

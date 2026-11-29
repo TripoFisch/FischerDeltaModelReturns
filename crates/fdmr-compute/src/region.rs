@@ -51,6 +51,16 @@ pub enum RiverEnd {
     River { to: usize, at_m: f64 },
     /// Into network `to`, at the head of channel `channel`.
     Network { to: usize, channel: usize },
+    /// Where a river divides in two: a share `share_a` (0 to 1) of what passes
+    /// enters river `a` at `a_at_m` m along it, the rest river `b` at `b_at_m`,
+    /// each parcel cut in two by mass (the measured split of the water).
+    Split {
+        a: usize,
+        a_at_m: f64,
+        b: usize,
+        b_at_m: f64,
+        share_a: f64,
+    },
     /// The river hands on to a reach that is not here: lost at the join.
     Lost,
 }
@@ -324,6 +334,21 @@ impl Region {
                         .0
                         .borrow_mut()
                         .take_parcel(at_m, t, mass, hl);
+                    self.handed_in += mass;
+                }
+                RiverEnd::Split {
+                    a,
+                    a_at_m,
+                    b,
+                    b_at_m,
+                    share_a,
+                } => {
+                    let f = share_a.clamp(0.0, 1.0);
+                    for (to, at_m, m) in [(a, a_at_m, mass * f), (b, b_at_m, mass * (1.0 - f))] {
+                        if m > 0.0 {
+                            self.rivers[to].0.borrow_mut().take_parcel(at_m, t, m, hl);
+                        }
+                    }
                     self.handed_in += mass;
                 }
                 RiverEnd::Network { to, channel } => {
@@ -889,5 +914,42 @@ mod tests {
         // Released 2.5 km along, at 1 m/s nothing has reached the main river's end yet.
         assert!(m.past_end < 1e-12, "{m:?}");
         let _ = mi;
+    }
+
+    #[test]
+    fn a_river_divides_by_its_measured_share() {
+        let (up, a, b) = (shared(river()), shared(river()), shared(river()));
+        up.borrow_mut().add_release(Release {
+            x: 0.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 100,
+        });
+        let mut region = Region::new();
+        let ui = region.add_river(up.clone());
+        let ai = region.add_river(a.clone());
+        let bi = region.add_river(b.clone());
+        region.set_river_end(
+            ui,
+            RiverEnd::Split {
+                a: ai,
+                a_at_m: 0.0,
+                b: bi,
+                b_at_m: 0.0,
+                share_a: 0.65,
+            },
+        );
+        region.step_to(6_000.0);
+        let bal = region.balance();
+        assert!(close(bal.accounted(), 1.0), "{bal:?}");
+        let passed = up.borrow().mass_balance().past_end;
+        let (ma, mb) = (a.borrow().mass_balance(), b.borrow().mass_balance());
+        assert!(passed > 0.5, "{passed}");
+        assert!(
+            close(ma.released, 0.65 * passed) && close(mb.released, 0.35 * passed),
+            "{ma:?} {mb:?}"
+        );
     }
 }

@@ -44,3 +44,13 @@ role = "takes-level"
 layers = { scheme = "single" }
 quantities = ["discharge", "parcels"]
 note = "The Hagestein weir: tidal below, not yet modelled."
+
+[[block.port]]
+id = "pannerdensch"
+kind = "join"
+joins = "pannerdensch:port:nederrijn"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:rws-arnhem.nederrijn" }
+note = "Its share of the water above the split; the flow is this branch's own gauged release."

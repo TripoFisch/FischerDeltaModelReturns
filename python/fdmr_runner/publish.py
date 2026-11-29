@@ -295,7 +295,8 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
     try:
         inflows = []
         for h in region.handoffs:
-            if h["to"] == reach and "node" not in h and h["from"] in (done or {}):
+            # A branch of a divided river is not mixed into: its own release gauge already carries that water.
+            if h["to"] == reach and "node" not in h and not h.get("share") and h["from"] in (done or {}):
                 q_t, t_t = done[h["from"]]
                 if t_t is None:
                     continue
@@ -500,6 +501,29 @@ def swot_checks(region_dir: Path, store: Store, reach: str, line: Centreline, el
     return {"reaches": len(rows), "median_ratio": round(float(np.median(ratio)), 2), "per_reach": rows}
 
 
+SPLIT_MEAN_S = DAY  # a split's share is the mean of the day's measured flows to the cycle's time (FDMR's choice: a day smooths the 10-minute readings)
+SPLIT_LOOK_S = 7 * DAY  # a gauge silent this long gives no share, and the split is left out of the cycle (FDMR's choice)
+
+
+def split_share(store: Store, cfg: dict, now: int) -> float:
+    """Where a river divides (region.toml handoffs `share`): the share of its
+    water entering one branch, measured at the branches' own gauges, the
+    mean of each over the day to `now`: Q(site) / sum of Q(of). Before the
+    day, a gauge's latest week serves."""
+    means = {}
+    for site in cfg["of"]:
+        vals = store.values(cfg.get("source", "rws"), site, cfg.get("parameter", "discharge"), now - SPLIT_LOOK_S, now + 1)
+        if not vals:
+            raise ValueError(f"{site} has given no discharge in {SPLIT_LOOK_S // DAY} days")
+        last = vals[-1].t
+        day = [v.value for v in vals if v.t > last - SPLIT_MEAN_S]
+        means[site] = sum(day) / len(day)
+    total = sum(means.values())
+    if total <= 0:
+        raise ValueError(f"the branches {cfg['of']} carry no water")
+    return round(means[cfg["site"]] / total, 4)
+
+
 def join_at(cdir: Path, a: str, b: str) -> float:
     """Where line reach `a` ends on line reach `b`: the chainage (m) of b's
     nearest point to a's last point, from their published geometries."""
@@ -681,7 +705,14 @@ def publish(
     lines = {r["id"] for r in index["reaches"] if r.get("dims") == 1 and not r.get("network")}
     for h in region.handoffs:
         if h["from"] in lines and h["to"] in lines and "node" not in h:
-            joins.append({"from": h["from"], "to": h["to"], "at_m": join_at(cdir, h["from"], h["to"])})
+            j = {"from": h["from"], "to": h["to"], "at_m": join_at(cdir, h["from"], h["to"])}
+            if h.get("share"):  # a river dividing in two: the measured share entering this branch
+                try:
+                    j["share"] = split_share(store, h["share"], now)
+                except ValueError as e:
+                    problems.append({"step": f"split {h['from']} to {h['to']}", "error": str(e)[:300]})
+                    continue
+            joins.append(j)
     # A network reach meeting a mesh reach (the Delta and the Bay): the join is
     # worked out from their two geometries (fdmr_runner.handoff).
     kinds = {r["id"]: r for r in index["reaches"]}

@@ -747,6 +747,14 @@ function makeRegion(): Region {
   // Each river into a network's channel or part way along another river; a
   // handoff to a reach that is not loaded loses what reaches it, on the books.
   for (const [id, from] of riverAt) {
+    // A river dividing in two (a bifurcation): each share of its water to each branch.
+    const split = hs.filter((k) => k.from === id && k.at_m !== undefined && k.share !== undefined);
+    if (split.length === 2) {
+      const [a, b] = split.map((k) => riverAt.get(k.to));
+      if (a === undefined || b === undefined) r.river_lost(from);
+      else r.river_split(from, a, split[0].at_m!, b, split[1].at_m!, split[0].share!);
+      continue;
+    }
     const h = hs.find((k) => k.from === id && (k.node !== undefined || k.at_m !== undefined));
     if (!h) continue;
     if (h.at_m !== undefined) {

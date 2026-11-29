@@ -1,0 +1,52 @@
+# Pannerdensch Kanaal, the Pannerdensche Kop to the IJsselkop: a river reach (region.toml, reach pannerdensch).
+# Block descriptor (docs/contract.md, section 1). Its numbers stay in the region file; each value points at them.
+
+[block]
+id = "pannerdensch"
+type = "river-reach"
+contract = "0.1"
+dims = 1
+reach = "pannerdensch"
+
+[block.laws]
+flow = "gauge-blend-lag-route"
+channel = "wide-channel-uniform-flow"
+"travel-time" = "measured-release-waves"
+dispersion = "cross-channel-shear"
+release = "held-or-rule"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+line = { file = "pannerdensch.json", source = "ref:pdok_nwb_vaarwegen" }
+gauges = { file = "region.toml", at = "gauges[reach=pannerdensch]", source = "ref:rws_ddapi" }
+channel = { file = "region.toml", at = "gauges[reach=pannerdensch].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
+certainty = { file = "region.toml", at = "reaches[id=pannerdensch].certainty", source = "docs/specification.md", note = "set by hand (specification 8.2)" }
+
+# Ports. Every join is one-way today: the side the water leaves takes-level, the side
+# it enters takes-flow, and no level is handed back (docs/contract.md, section 9).
+
+[[block.port]]
+id = "release"
+joins = "boundary:inflow:rws-pannerden.pannerdenschkanaal"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Pannerdensch Kanaal at Pannerden"
+
+[[block.port]]
+id = "nederrijn"
+joins = "nederrijn:join:pannerdensch"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "The split: the share of the water measured at Arnhem enters this branch (region.toml handoffs)."
+
+[[block.port]]
+id = "ijssel"
+joins = "ijssel:join:pannerdensch"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "The split: the share of the water measured at Westervoort enters this branch (region.toml handoffs)."

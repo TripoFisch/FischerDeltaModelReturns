@@ -1005,6 +1005,25 @@ in = "PDOK, the Dutch government's open geodata service; CC0 1.0"
 url = "https://api.pdok.nl/rws/nationaal-wegenbestand-vaarwegen/ogc/v1"
 checked = "Read by the model runner (vaarwegvakken, kmmarkeringen), 26 Nov 2026"
 
+[pdok_top10nl]
+authors = "Kadaster"
+year = 2026
+title = "BRT TOP10NL: the topographic map of the Netherlands at 1:10,000, water polygons (waterdeel_vlak), OGC API through PDOK"
+kind = "data"
+in = "PDOK, the Dutch government's open geodata service; CC BY 4.0"
+url = "https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1"
+checked = "Read by fdmr_runner.channel_measure (waterdeel_vlak, typewater waterloop), 29 Nov 2026; licence from the API's landing page"
+
+[vanmierlo2008jamm]
+authors = "van Mierlo, T., van Zetten, J., and Visser, T."
+year = 2008
+title = "JAMM2008: Jaarlijkse Actualisatie Modellen Maas 2006, 2007 en 2008"
+kind = "report"
+in = "Deltares, report Q4556, for Rijkswaterstaat Waterdienst; December 2008"
+url = "https://open.rijkswaterstaat.nl/publish/pages/19728/jamm2008.pdf"
+note = "Table 3.5 (pp. 64-71): the calibrated and synthesis main-channel (zomerbed) Chezy coefficients of SOBEK-Maas J04_43 per roughness stretch, Eijsden to Keizersveer, at discharge levels 0 to 4600 m3/s (permanent flows and the 2002-2003 floods). In Dutch."
+checked = "The report read: section 3.4 and table 3.5, 29 Nov 2026"
+
 [osm]
 authors = "OpenStreetMap contributors"
 year = 2026
