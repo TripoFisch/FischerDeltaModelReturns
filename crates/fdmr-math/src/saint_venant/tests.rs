@@ -533,6 +533,7 @@ fn a_step_taken_in_parts_matches_its_halves_and_a_whole_step_that_works() {
     assert!(err.to_string().contains("largest at"));
     let mid = Forcing::between(&before, &after, 0.5);
     assert_eq!(mid.stage[0], Some(0.15));
+}
 
 // Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
 

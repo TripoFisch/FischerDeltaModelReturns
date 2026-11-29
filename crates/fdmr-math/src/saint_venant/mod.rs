@@ -561,6 +561,10 @@ pub struct Network {
     pos: Vec<usize>,
     band: usize,
     size: usize,
+    /// Each node's channel ends, in channel order: (channel, sign, index into
+    /// the channel's sweep), +1 at a channel's downstream end, -1 upstream
+    /// (a channel with both ends at one node counts its downstream end).
+    ends_at: Vec<Vec<(usize, f64, usize)>>,
 }
 
 /// Point properties used by the scheme: area, width, conveyance and its slope.
@@ -674,6 +678,17 @@ impl Network {
             pos[old] = new;
         }
         let band = bandwidth(&adj, &pos);
+        let mut ends_at = vec![Vec::new(); nodes];
+        for (ci, c) in channels.iter().enumerate() {
+            let m = c.sections.len();
+            ends_at[c.down].push((ci, 1.0, 2 * (m - 1)));
+            if c.up != c.down {
+                ends_at[c.up].push((ci, -1.0, 0));
+            }
+        }
+        for list in &mut ends_at {
+            list.sort_by_key(|e| e.0); // channel order, as the sums were made before
+        }
         Ok(Self {
             channels,
             nodes,
@@ -682,6 +697,7 @@ impl Network {
             pos,
             band,
             size,
+            ends_at,
         })
     }
 
@@ -784,8 +800,10 @@ impl Network {
     ) -> Result<usize, StepError> {
         let theta = set.theta;
         let old = state.clone();
-        // The old time's momentum terms, per channel segment.
+        // The old time's momentum terms, per channel segment, and its areas
+        // per point: the same through every Newton iteration of the step.
         let mut m_old: Vec<Vec<f64>> = Vec::with_capacity(self.channels.len());
+        let mut a_old: Vec<Vec<f64>> = Vec::with_capacity(self.channels.len());
         for (ci, c) in self.channels.iter().enumerate() {
             let dx = c.length / (c.sections.len() - 1) as f64;
             let h: Vec<Hyd> = (0..c.sections.len())
@@ -797,6 +815,7 @@ impl Network {
                     point: j,
                 });
             }
+            a_old.push(h.iter().map(|p| p.area).collect());
             m_old.push(
                 (0..h.len() - 1)
                     .map(|j| {
@@ -825,13 +844,20 @@ impl Network {
             let mut sweeps: Vec<[Vec<f64>; 3]> = Vec::with_capacity(self.channels.len());
             for (ci, c) in self.channels.iter().enumerate() {
                 sweeps.push(Self::channel_sweep(
-                    ci, c, state, &old, &m_old[ci], dt, theta,
+                    ci, c, state, &old, &m_old[ci], &a_old[ci], dt, theta,
                 )?);
             }
             // 2. The node system: node levels, then the elements' unknowns.
             let mut mat = Banded::new(self.size, self.band, self.band);
             let mut rhs = vec![0.0; self.size];
             let at = |g: usize| self.pos[g];
+            // The elements' flows at each node, gathered once (element order).
+            let mut flows_at: Vec<Vec<(usize, usize, f64)>> = vec![Vec::new(); self.nodes];
+            for (e, el) in self.elements.iter().enumerate() {
+                for (node, k, coef) in el.node_flows() {
+                    flows_at[node].push((e, k, coef));
+                }
+            }
             for n in 0..self.nodes {
                 if let Some(level) = forcing.stage[n] {
                     mat.add(at(n), at(n), 1.0);
@@ -840,28 +866,17 @@ impl Network {
                 }
                 let mut residual = forcing.inflow[n];
                 let mut constant = 0.0;
-                for (ci, c) in self.channels.iter().enumerate() {
-                    let m = c.sections.len();
+                for &(ci, sign, i) in &self.ends_at[n] {
+                    let c = &self.channels[ci];
                     let [x0, xu, xd] = &sweeps[ci];
-                    let (sign, i) = if c.down == n {
-                        (1.0, 2 * (m - 1))
-                    } else if c.up == n {
-                        (-1.0, 0)
-                    } else {
-                        continue;
-                    };
                     residual += sign * state.q[ci][i / 2];
                     constant += sign * x0[i];
                     mat.add(at(n), at(c.up), sign * xu[i]);
                     mat.add(at(n), at(c.down), sign * xd[i]);
                 }
-                for (e, el) in self.elements.iter().enumerate() {
-                    for (node, k, coef) in el.node_flows() {
-                        if node == n {
-                            residual -= coef * state.elements[e][k];
-                            mat.add(at(n), at(self.offset[e] + k), -coef);
-                        }
-                    }
+                for &(e, k, coef) in &flows_at[n] {
+                    residual -= coef * state.elements[e][k];
+                    mat.add(at(n), at(self.offset[e] + k), -coef);
                 }
                 rhs[at(n)] = -residual - constant;
             }
@@ -1011,12 +1026,13 @@ impl Network {
         s: &State,
         old: &State,
         m_old: &[f64],
+        area_old: &[f64],
         dt: f64,
         theta: f64,
     ) -> Result<[Vec<f64>; 3], StepError> {
         let m = c.sections.len();
         let dx = c.length / (m - 1) as f64;
-        let (z, q, zo, qo) = (&s.z[ci], &s.q[ci], &old.z[ci], &old.q[ci]);
+        let (z, q, qo) = (&s.z[ci], &s.q[ci], &old.q[ci]);
         let h: Vec<Hyd> = (0..m)
             .map(|j| hyd(&c.sections[j], z[j], c.manning))
             .collect();
@@ -1026,7 +1042,6 @@ impl Network {
                 point: j,
             });
         }
-        let area_old: Vec<f64> = (0..m).map(|j| c.sections[j].props(zo[j]).area).collect();
         let n = 2 * m;
         let mut mat = Banded::new(n, 2, 2);
         let (mut r0, mut ru, mut rd) = (vec![0.0; n], vec![0.0; n], vec![0.0; n]);
