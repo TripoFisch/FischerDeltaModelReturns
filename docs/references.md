@@ -220,8 +220,6 @@ Checked: Feature service queried for the Bay and the Delta, 29 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/assumptions.html:113`: <tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td><b>None is assigned yet</b>, so no oil strands in this region: what meets the sh
-- `regions/sf-bay-delta/assumptions.html:113`: <tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td><b>None is assigned yet</b>, so no oil strands in this region: what meets the sh
-- `regions/sf-bay-delta/assumptions.html:113`: <tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td><b>None is assigned yet</b>, so no oil strands in this region: what meets the sh
 - `regions/sf-bay-delta/banks.toml:9`: them (ref:cdfw_ds3115). Each class maps to a bank type directly
 
 ## dwr1974b200v2
