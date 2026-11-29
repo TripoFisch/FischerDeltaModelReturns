@@ -467,7 +467,11 @@ mod tests {
         }
         .released_at(0.0);
         let left = (-kd * 2.0 * DAY).exp();
-        assert!(close(w.share(Part::Deficit, 2.0 * DAY) * left, d(2.0 * DAY), 1e-9));
+        assert!(close(
+            w.share(Part::Deficit, 2.0 * DAY) * left,
+            d(2.0 * DAY),
+            1e-9
+        ));
     }
 
     #[test]
@@ -488,7 +492,11 @@ mod tests {
         .released_at(0.0);
         let t = 3.0 * DAY;
         let carrier = (-kc * t).exp();
-        assert!(close(w.share(Part::Companion(0), t) * carrier, 0.1 * (-kn * t).exp(), 1e-12));
+        assert!(close(
+            w.share(Part::Companion(0), t) * carrier,
+            0.1 * (-kn * t).exp(),
+            1e-12
+        ));
         assert!(close(w.share(Part::Companion(1), t), 0.0, 0.0));
     }
 
@@ -512,7 +520,11 @@ mod tests {
     fn bacteria_die_faster_in_salt_warmth_and_light() {
         let base = bacteria_die_off(20.0, 0.0, 0.0, 1.0, 2.0) * DAY;
         assert!(close(base, 0.8, 1e-12));
-        assert!(close(bacteria_die_off(20.0, 100.0, 0.0, 1.0, 2.0) * DAY, 1.4, 1e-12));
+        assert!(close(
+            bacteria_die_off(20.0, 100.0, 0.0, 1.0, 2.0) * DAY,
+            1.4,
+            1e-12
+        ));
         let warm = bacteria_die_off(25.0, 0.0, 0.0, 1.0, 2.0);
         assert!(warm > bacteria_die_off(20.0, 0.0, 0.0, 1.0, 2.0));
         // Light averaged over the depth: alpha I0 (1 - e^-keH)/(keH).
@@ -524,7 +536,11 @@ mod tests {
     fn banks_are_met_by_lateral_mixing() {
         // A random walk between absorbing walls: mean first passage w²/(12 eps).
         let (w, eps) = (100.0, 0.05);
-        assert!(close(1.0 / bank_meeting_rate(w, eps), w * w / (12.0 * eps), 1e-9));
+        assert!(close(
+            1.0 / bank_meeting_rate(w, eps),
+            w * w / (12.0 * eps),
+            1e-9
+        ));
         assert!(close(transverse_mixing(5.0, 0.04), 0.12, 1e-12));
         let us = manning_shear_velocity(1.0, 1.0, 0.03);
         assert!(close(us, 0.03 * crate::G.sqrt(), 1e-12));

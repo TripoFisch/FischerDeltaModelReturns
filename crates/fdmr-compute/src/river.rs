@@ -535,7 +535,11 @@ impl RiverTracer {
             let len = (self.ends[e] - self.starts[e]).max(1.0);
             out[1] = self.value("volume", e, t) / len / w.max(1.0);
         }
-        if let Some(v) = self.quality.at(t, "temperature").and_then(|v| v.get(e).copied()) {
+        if let Some(v) = self
+            .quality
+            .at(t, "temperature")
+            .and_then(|v| v.get(e).copied())
+        {
             out[2] = v;
         }
         out

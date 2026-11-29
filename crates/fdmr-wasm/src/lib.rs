@@ -5,11 +5,11 @@
 //! Results come back as typed arrays of numbers: chainage, concentration,
 //! speed. Turning chainage into a place on the map is the UI's job.
 
+use fdmr_compute::fate;
 use fdmr_compute::mesh::{MeshRelease, MeshTopology, MeshTracer};
 use fdmr_compute::network::{NetRelease, NetworkTracer, Place, Topology};
 use fdmr_compute::region::{Entry, Region as RegionCore, RiverEnd, Shared};
 use fdmr_compute::{Part, Release, RiverTracer as Core, Weathering};
-use fdmr_compute::fate;
 use std::cell::RefCell;
 use std::rc::Rc;
 use wasm_bindgen::prelude::*;
@@ -1044,7 +1044,13 @@ pub fn oxygen_saturation(t_c: f64, salinity: f64) -> f64 {
 #[wasm_bindgen]
 #[must_use]
 pub fn bacteria_die_off(t_c: f64, seawater_pct: f64, light_w_m2: f64, ke: f64, h: f64) -> f64 {
-    fate::bacteria_die_off(t_c, seawater_pct, light_w_m2 * fate::LY_PER_H_PER_W_M2, ke, h)
+    fate::bacteria_die_off(
+        t_c,
+        seawater_pct,
+        light_w_m2 * fate::LY_PER_H_PER_W_M2,
+        ke,
+        h,
+    )
 }
 
 impl Default for Region {
