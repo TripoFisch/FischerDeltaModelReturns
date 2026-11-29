@@ -847,6 +847,18 @@ impl MeshTracer {
         (stick > 0.0 && self.rng.uniform() < stick).then_some((ty, MeshPlace::In(h.t, h.x, h.y)))
     }
 
+    /// A parcel that left the mesh this step, booked out to sea or handed on.
+    fn book_exit(&mut self, place: MeshPlace, mass: f64, w: Weathering) {
+        match place {
+            MeshPlace::Gone(MeshFate::ToSea) => self.balance.to_sea += mass,
+            MeshPlace::Gone(fate @ MeshFate::Handoff { .. }) => {
+                self.balance.handed_on += mass;
+                self.handed.push((fate, mass, w));
+            }
+            MeshPlace::In(..) => {}
+        }
+    }
+
     /// Run on to time `t`, in steps of at most a minute.
     pub fn step_to(&mut self, t: f64) {
         while self.time < t {
@@ -924,14 +936,7 @@ impl MeshTracer {
                     place = at;
                 }
                 let ashore = ashore.map(|(ty, _)| ty);
-                match place {
-                    MeshPlace::Gone(MeshFate::ToSea) => self.balance.to_sea += mass,
-                    MeshPlace::Gone(fate @ MeshFate::Handoff { .. }) => {
-                        self.balance.handed_on += mass;
-                        self.handed.push((fate, mass, p.weathering));
-                    }
-                    MeshPlace::In(..) => {}
-                }
+                self.book_exit(place, mass, p.weathering);
                 let left = if matches!(place, MeshPlace::Gone(_)) && p.left.is_nan() {
                     self.time + dt
                 } else {
