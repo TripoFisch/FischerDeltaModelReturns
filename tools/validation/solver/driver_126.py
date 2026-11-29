@@ -197,7 +197,7 @@ def main() -> None:
     ap.add_argument("--store", type=Path)
     ap.add_argument("--dsstool", default=DSSTOOL)
     ap.add_argument("--qual", action="store_true", help="run DWR's QUAL on the driver's flows too, for the EC checks")
-    ap.add_argument("--keep", action="store_true", help="keep the tidefile from the driver's run (driver_126/ours.h5), "
+    ap.add_argument("--keep", action="store_true", help="write and keep the tidefile from the driver's run (driver_126/ours.h5), with or without --qual, "
                     "for tools/validation/transport/transport_124.py --tidefile")
     ap.add_argument("--json", type=Path)
     a = ap.parse_args()
@@ -257,7 +257,7 @@ def main() -> None:
     d.op.sv = operate.solver(d.net_op, d.run_op, d.specs)
     d.run_op.inflow = d.run_op.params = d.run_op.stage = []  # handed to the binding (a tidefile reads run_op.qext)
     d.op.rules = operate.make_rules(d.op, operate.OurWater(d.op, d.op.sv))
-    got = operate.simulate(d.op, d.run_op, d.specs, 0, watch=st_b, points=a.qual)
+    got = operate.simulate(d.op, d.run_op, d.specs, 0, watch=st_b, points=a.qual or a.keep)
     z_b, q_b, e_b = got[:3]
     z_b, q_b = z_b[:, ends_d].astype(np.float32), q_b.astype(np.float32)
     secs["solver_from_driver"] = round(time.time() - t)
@@ -349,18 +349,23 @@ def main() -> None:
         checks.append(row)
         print(json.dumps(row), flush=True)
 
-    if a.qual and len(cfg.get("mains", [])) > 1:
-        from fdmr_plugins.dsm2 import study, tidefile
-        from fdmr_runner import delta
+    ours = a.run / "driver_126" / "ours.h5"
+    if a.qual or a.keep:  # the driver's flows as a tidefile, for QUAL and for transport_124.py --tidefile
+        from fdmr_plugins.dsm2 import tidefile
 
         t = time.time()
         pts = got[3]
-        folder = a.run / "driver_126"
-        ours = folder / "ours.h5"
         rec = tidefile.from_solver(tf, d.net_op, d.run_op, e_b, pts, operate.pool_sizes(d.net_op, d.specs))
-        del pts
+        del pts, got
         tidefile.write(tf, ours, 0, rec, "fdmr_math::saint_venant from DWR's inputs through the DSM2 driver (#126)")
         del rec
+        secs["tidefile"] = round(time.time() - t)
+    if a.qual and len(cfg.get("mains", [])) > 1:
+        from fdmr_plugins.dsm2 import study
+        from fdmr_runner import delta
+
+        t = time.time()
+        folder = ours.parent
         main = cfg["mains"][1]
         qual_dir = folder / "qual"
         study.qual_copy(a.run, qual_dir, main, [("runtime", "length", str(ours))], delta.temp_dir() / "driver_126")
@@ -378,8 +383,8 @@ def main() -> None:
                 row["error"] = str(e)[:300]
             checks.append(row)
             print(json.dumps(row), flush=True)
-        if not a.keep:
-            ours.unlink()
+    if ours.exists() and not a.keep:
+        ours.unlink()
     res["checks"] = checks
     res["window"] = {"start_utc": t0, "steps": steps, "step_s": dt, "checks_from": first, "checks_values": int(n),
                      "net_days_to": today}

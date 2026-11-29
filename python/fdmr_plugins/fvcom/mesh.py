@@ -62,6 +62,14 @@ class Coarse:
     node_area: np.ndarray  # m2 of each fine node's control area
     node_depth: np.ndarray | None = None  # m, NOAA's own depth at each coarse node's fine node (not the patch mean)
     el_near: np.ndarray | None = None  # for a node owning no fine triangle, the one nearest it; else -1
+    el_depth: np.ndarray | None = None  # m, each fine triangle's still depth (the mean of its nodes'), for the views (#111)
+    el_nodes: np.ndarray | None = None  # each fine triangle's three nodes
+
+    def with_triangles(self, fine: Fine) -> None:
+        """Keep the fine triangles' nodes and still depths (for the currents'
+        views, fdmr_plugins.fvcom.fields.views_of), in a mesh made without them."""
+        self.el_nodes = fine.tri.astype(np.int32)
+        self.el_depth = fine.depth[fine.tri].mean(axis=1).astype(np.float32)
 
     def save(self, path: Path) -> None:
         np.savez_compressed(path, **self.__dict__)
@@ -345,6 +353,7 @@ def coarsen(fine: Fine, keep: np.ndarray, k: float, min_m: float, max_m: float, 
     c = Coarse(fine_node=pick, lon=fine.lon[pick], lat=fine.lat[pick], x=x, y=y, tri=tri,
                depth=np.zeros(len(pick)), el_owner=el_owner, node_owner=node_owner,
                el_area=tri_area(fine.x, fine.y, fine.tri), node_area=fine.node_area, node_depth=fine.depth[pick], el_near=el_near)
+    c.with_triangles(fine)
     c.depth = node_mean(c, fine.depth)
     return c
 
@@ -393,9 +402,49 @@ def classify(c: Coarse, open_sea: dict, handoffs: list[dict]) -> dict[str, list[
     return out
 
 
-def geometry(c: Coarse, reach: str, edges: dict[str, list[list[int]]], k: np.ndarray | None = None) -> dict:
+def shore_types(c: Coarse, edges: dict[str, list[list[int]]], lines: list[dict], esi_to_bank: dict[str, str],
+                near_m: float) -> dict:
+    """Each land edge's bank type (issue #114): the shoreline class (an ESI
+    class) of the line nearest the edge's middle, within `near_m`, as its
+    bank type by `esi_to_bank`. Lines: {"esi", "line": [[lon, lat], ...]}.
+    Returns {"edges": [[a, b], ...], "types": [bank id, ...]} for the edges
+    typed; an edge whose class no bank type lists, or that no line comes near,
+    is left out (nothing strands there)."""
+    from scipy.spatial import cKDTree
+
+    if not lines:
+        return {"edges": [], "types": []}
+    lat0 = float(np.mean(c.lat))
+    kx = np.cos(np.radians(lat0)) * 111_320.0
+    pts, cls = [], []
+    for ln in lines:
+        a = np.asarray(ln["line"], dtype=float)
+        for (x0, y0), (x1, y1) in zip(a[:-1], a[1:]):
+            n = max(1, int(np.hypot((x1 - x0) * kx, (y1 - y0) * 111_320.0) / 20.0))
+            f = np.arange(n) / n
+            pts.append(np.c_[(x0 + f * (x1 - x0)) * kx, (y0 + f * (y1 - y0)) * 111_320.0])
+            cls += [ln["esi"]] * n
+    tree = cKDTree(np.concatenate(pts))
+    taken = {tuple(sorted(e)) for es in edges.values() for e in es}
+    land = [tuple(e) for e in boundary_edges(c.tri).tolist() if tuple(sorted(e)) not in taken]
+    if not land:
+        return {"edges": [], "types": []}
+    mid = np.array([[(c.lon[a] + c.lon[b]) / 2 * kx, (c.lat[a] + c.lat[b]) / 2 * 111_320.0] for a, b in land])
+    d, j = tree.query(mid)
+    out_e, out_t = [], []
+    for (a, b), dd, jj in zip(land, d, j):
+        bank = esi_to_bank.get(cls[jj]) if dd <= near_m else None
+        if bank:
+            out_e.append([int(a), int(b)])
+            out_t.append(bank)
+    return {"edges": out_e, "types": out_t}
+
+
+def geometry(c: Coarse, reach: str, edges: dict[str, list[list[int]]], k: np.ndarray | None = None,
+             shores: dict | None = None, mouth: dict | None = None) -> dict:
     """The reach's geometry file (docs/format.md, 2D); `k`, each node's
-    horizontal diffusivity (m2/s, `diffusivity`), where worked out."""
+    horizontal diffusivity (m2/s, `diffusivity`), where worked out; `shores`,
+    the land edges' bank types (`shore_types`), where the region gives them."""
     return {
         "reach": reach, "dims": 2,
         "lon": [round(float(v), 5) for v in c.lon], "lat": [round(float(v), 5) for v in c.lat],
@@ -404,6 +453,8 @@ def geometry(c: Coarse, reach: str, edges: dict[str, list[list[int]]], k: np.nda
         "triangles": c.tri.tolist(),
         "edges": edges,
         **({"diffusivity_m2s": [round(float(v), 3) for v in k]} if k is not None else {}),
+        **({"shores": shores} if shores and shores["edges"] else {}),
+        **({"mouth": mouth} if mouth else {}),
     }
 
 

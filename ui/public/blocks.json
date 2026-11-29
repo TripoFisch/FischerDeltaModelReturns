@@ -420,7 +420,7 @@
       },
       {
        "id": "mouth",
-       "joins": "boundary:outflow:maas-below-lith",
+       "joins": "tidal:node:14",
        "role": "takes-level",
        "layers": {
         "scheme": "single"
@@ -429,7 +429,11 @@
         "discharge",
         "parcels"
        ],
-       "note": "The Lith weir: tidal below."
+       "note": "The Lith weir: into the tidal network at Heusden.",
+       "other": {
+        "block": "tidal",
+        "port": "14"
+       }
       }
      ]
     },
@@ -563,7 +567,7 @@
       },
       {
        "id": "mouth",
-       "joins": "boundary:outflow:lek-below-hagestein",
+       "joins": "tidal:node:6",
        "role": "takes-level",
        "layers": {
         "scheme": "single"
@@ -572,7 +576,11 @@
         "discharge",
         "parcels"
        ],
-       "note": "The Hagestein weir: tidal below, not yet modelled."
+       "note": "The Hagestein weir: into the tidal network's Lek.",
+       "other": {
+        "block": "tidal",
+        "port": "6"
+       }
       },
       {
        "id": "pannerdensch",
@@ -774,6 +782,216 @@
      ]
     },
     {
+     "id": "tidal",
+     "type": "tidal-network",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "tidal",
+     "name": "The tidal rivers, Hagestein, Gorinchem and Heusden to the sea",
+     "kind": "1d-tidal-network",
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "saint-venant-preissmann"
+      },
+      {
+       "process": "salinity",
+       "name": "network-advection-dispersion"
+      },
+      {
+       "process": "salinity-from-chloride",
+       "name": "knudsen-chlorinity"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "network",
+       "sources": [
+        "ref:pdok_nwb_vaarwegen",
+        "ref:rws_bodemhoogte"
+       ],
+       "file": "regions/rhine-meuse/tidal.toml",
+       "at": "network",
+       "value": {
+        "datum": "NAP",
+        "source": "Rijkswaterstaat NWB Vaarwegen (lines) and bodemhoogte 1 m (bed levels), both CC0",
+        "dx_m": 1500,
+        "half_m": 700,
+        "step_m": 20,
+        "top": 3.0,
+        "dt_s": 300,
+        "theta": 0.6,
+        "manning": 0.038
+       }
+      },
+      {
+       "name": "sections",
+       "sources": [
+        "ref:rws_bodemhoogte"
+       ],
+       "note": "each channel's line and its cross-sections, built by fdmr_runner.network_build",
+       "file": "regions/rhine-meuse/tidal.json"
+      },
+      {
+       "name": "manning",
+       "sources": [
+        "tools/validation/rhine_meuse_tidal"
+       ],
+       "note": "empirical: fitted on one fortnight, judged on the next",
+       "file": "regions/rhine-meuse/tidal.toml",
+       "at": "network.manning",
+       "value": 0.038
+      },
+      {
+       "name": "gates",
+       "sources": [
+        "ref:rws1984lph",
+        "ref:paalvast2016kier",
+        "ref:rws_haringvlietsluizen",
+        "ref:rws_maeslantkering"
+       ],
+       "file": "regions/rhine-meuse/tidal.toml",
+       "at": "gates",
+       "summary": "2 entries: haringvliet-sluices, maeslant"
+      },
+      {
+       "name": "salt",
+       "sources": [
+        "ref:rws_ddapi",
+        "tools/validation/rhine_meuse_tidal"
+       ],
+       "note": "the dispersion length empirical, as Manning's n",
+       "file": "regions/rhine-meuse/tidal.toml",
+       "at": "salt",
+       "summary": "4 entries: cell_m, dispersion_m, boundary, rivers"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=tidal].certainty",
+       "value": {
+        "solid_days": 2,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "sea",
+       "joins": "boundary:tide:rws-hoekvanholland",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Hoek van Holland: its measured level, then Rijkswaterstaat's 48-hour forecast; the sea's water at its measured chloride (2.5 m down), carried as chloride and published as salinity."
+      },
+      {
+       "id": "haringvliet-sea",
+       "joins": "boundary:tide:rws-stellendam.buitenhaven",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Outside the Haringvliet sluices: Stellendam's measured level, then Hoek van Holland's forecast moved by the two stations' mean difference; the sea's water at Hoek van Holland's chloride."
+      },
+      {
+       "id": "9",
+       "kind": "node",
+       "joins": "waal:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Gorinchem. The flow is Millingen's, 27 hours later (tidal.toml); the Waal hands on its parcels.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:rws-millingenaanderijn"
+        ]
+       },
+       "other": {
+        "block": "waal",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "6",
+       "kind": "node",
+       "joins": "nederrijn:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Hagestein. The flow is the weir's measured and forecast discharge; the Nederrijn-Lek hands on its parcels.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:rws-hagestein.boven"
+        ]
+       },
+       "other": {
+        "block": "nederrijn",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "14",
+       "kind": "node",
+       "joins": "maas:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Heusden. The flow is Megen's, measured and forecast; the Meuse hands on its parcels at the Lith weir, 25 km above.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:rws-megen.maas"
+        ]
+       },
+       "other": {
+        "block": "maas",
+        "port": "mouth"
+       }
+      }
+     ]
+    },
+    {
      "id": "waal",
      "type": "river-reach",
      "dims": 1,
@@ -897,7 +1115,7 @@
       },
       {
        "id": "mouth",
-       "joins": "boundary:outflow:boven-merwede",
+       "joins": "tidal:node:9",
        "role": "takes-level",
        "layers": {
         "scheme": "single"
@@ -906,7 +1124,11 @@
         "discharge",
         "parcels"
        ],
-       "note": "Where the Waal becomes the Boven-Merwede, at Gorinchem: tidal below, not yet modelled."
+       "note": "Gorinchem: into the tidal network's Boven-Merwede.",
+       "other": {
+        "block": "tidal",
+        "port": "9"
+       }
       },
       {
        "id": "bovenrijn",
@@ -4896,6 +5118,14 @@
     "chapra1997"
    ]
   },
+  "knudsen-chlorinity": {
+   "kind": "all",
+   "what": "Salinity from chloride, S = 1.80655 Cl (chlorinity in g/kg; a litre of the water taken as a kilogram)",
+   "source": "Wooster, Lee and Dietrich 1969 (ref:wooster1969)",
+   "refs": [
+    "wooster1969"
+   ]
+  },
   "live-ndcu-follow": {
    "kind": "1d-tidal-network",
    "what": "DWR's per-node island water use for the same days of a reference year, each day's net (diversion and seepage less drainage) moved to the live Delta net channel depletion by adding to the uses in proportion to each node's; a day using less than DWR's is kept as DWR's",
@@ -4920,6 +5150,17 @@
    "refs": [
     "chow1959",
     "sherman1978"
+   ]
+  },
+  "network-advection-dispersion": {
+   "kind": "1d-tidal-network",
+   "what": "Our own (#124): EC carried on a tidefile's flows (HYDRO's or our solver's) in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form); dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; QUAL's own inflow concentrations",
+   "source": "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)",
+   "refs": [
+    "vanleer1974",
+    "sweby1984",
+    "dsm2",
+    "dwr2026dsm2input"
    ]
   },
   "network-outflow-match": {
@@ -4977,6 +5218,20 @@
    "source": "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
    "refs": [
     "unesco1981"
+   ]
+  },
+  "saint-venant-preissmann": {
+   "kind": "1d-tidal-network",
+   "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; a network built from open data, #23: fdmr_plugins.open_network); flooded areas in two dimensions (#121), and the ground beside the water as one (#125): it takes water only once the level outside is over its bank's crest, which the water crosses as a broad-crested weir, critical over the crest until the far side drowns it",
+   "source": "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 (ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
+   "refs": [
+    "cunge1980",
+    "delong1997fourpt",
+    "dsm2",
+    "dwr2026dsm2input",
+    "vreugdenhil1994",
+    "henderson1966",
+    "usgs3dep_image"
    ]
   },
   "spline-between-outputs": {
@@ -5220,6 +5475,12 @@
      "what": "Each land unit returns the salt it takes: its drain's given salinity scaled, window by six-month window, by the salt it took over the salt it returned in the window before",
      "source": "Rath, Hutton and Roy 2025, section 3.3 (ref:rath2025salt), in one pass and node by node",
      "refs": []
+    },
+    {
+     "name": "soil-store",
+     "what": "Each land unit (the land draining to a node) a block of its own (#128): its root zone a well-mixed store of water, its area times its land type's available water times root depth; what it takes brings salt in at the node's concentration, its drain carries the store's, evaporation leaves the salt behind; from the drain's given salinity",
+     "source": "Areas, soils and node shares, available water and root depths from DWR's DeltaCD and DETAW (ref:dwr_deltacd); the balance Rath, Hutton and Roy 2025 enforce by passes (ref:rath2025salt), here in the step",
+     "refs": []
     }
    ],
    "temperature": [
@@ -5301,6 +5562,22 @@
      "name": "tides-plus-outflow-fit",
      "what": "Past NOAA's 48 hours: at each node a least-squares fit of tidal constituents plus river outflow, and, where the region names a place for the wind, the wind's pseudo-stress there remembered over its memory (a slab with linear friction), driven past NOAA's wind by the Weather Service's forecast",
      "source": "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; constituent speeds from Schureman 1958 (ref:schureman1958); the wind term: subtidal shelf currents regressed on the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); its memory empirical, FDMR: scored on held-out weeks every refit",
+     "refs": []
+    }
+   ],
+   "floating": [
+    {
+     "name": "windage-stokes-stranding",
+     "what": "What floats on the mesh: the surface current, plus its windage of the wind at 10 m (each parcel its own in its substance's range), plus the waves' surface Stokes drift on the sea's side of the mouth; it strands where it meets a typed shore with its substance's share, and refloats at its half-life",
+     "source": "Windage 1-4% as NOAA's GNOME (Zelenke et al. 2012, ref:zelenke2012); Stokes drift of a narrow-banded sea (Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding and removal rates (substances/substances.toml, ref:etkin2007)",
+     "refs": []
+    }
+   ],
+   "exchange": [
+    {
+     "name": "parcel-exchange",
+     "what": "At the mouth: each ebb's water followed through the next floods (the return fraction); each flood's water traced back in time (its catchment); each bay's water traced back to where it entered (its age); beside the ocean's share from salinity",
+     "source": "Jet-sink exchange at a tidal inlet (Stommel and Farmer 1952, as Fischer et al. 1979, ch. 7, give it, ref:fischer1979); backward tracking with the advection reversed and the random walk's drift kept (Anderson 1982, ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
      "refs": []
     }
    ],
@@ -5405,6 +5682,14 @@
      "name": "pss-78",
      "what": "Practical salinity from specific conductance",
      "source": "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
+     "refs": []
+    }
+   ],
+   "salinity-from-chloride": [
+    {
+     "name": "knudsen-chlorinity",
+     "what": "Salinity from chloride, S = 1.80655 Cl (chlorinity in g/kg; a litre of the water taken as a kilogram)",
+     "source": "Wooster, Lee and Dietrich 1969 (ref:wooster1969)",
      "refs": []
     }
    ],

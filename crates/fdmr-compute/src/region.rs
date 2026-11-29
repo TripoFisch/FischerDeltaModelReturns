@@ -145,7 +145,10 @@ pub struct RegionBalance {
     pub to_air: f64,
     /// Of `in_water`, what floats (an oil's slick).
     pub afloat: f64,
-    /// Stranded on a network's banks, by bank type.
+    /// In the water inside a mesh's mouth now, and that has come in (#114).
+    pub inside: f64,
+    pub entered: f64,
+    /// Stranded on a network's banks or a mesh's shores, by bank type.
     pub ashore: [f64; BANK_TYPES],
     /// Taken up where it was, by the kind of place (a network's channels and pools).
     pub uptake: f64,
@@ -540,7 +543,23 @@ impl Region {
         }
     }
 
-    /// Every reach's mass balance together.
+    /// Each mesh's strandings (`MeshTracer::strandings`, #114): per mesh, in
+    /// the order added, its count, then x, y, t and kg of each.
+    #[must_use]
+    pub fn strandings(&self) -> Vec<f64> {
+        let mut out = Vec::new();
+        for m in &self.meshes {
+            let s = m.tracer.borrow().strandings();
+            #[allow(clippy::cast_precision_loss)]
+            out.push(s.len() as f64);
+            for (x, y, t, kg) in s {
+                out.extend([x, y, t, kg]);
+            }
+        }
+        out
+    }
+
+    /// Everything that has happened to the released mass, every reach together.
     #[must_use]
     pub fn balance(&self) -> RegionBalance {
         let mut b = RegionBalance {
@@ -594,6 +613,11 @@ impl Region {
             b.mesh_to_sea += r.to_sea;
             b.to_air += r.to_air;
             b.afloat += r.afloat;
+            for (k, a) in r.ashore.iter().enumerate() {
+                b.ashore[k] += a;
+            }
+            b.inside += r.inside;
+            b.entered += r.entered;
             b.recovered += r.recovered;
         }
         b

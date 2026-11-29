@@ -96,6 +96,57 @@ def at(series: Sequence[float], x: float) -> float:
     return series[i] * (1 - f) + series[i + 1] * f
 
 
+def _waves(els: list[Element], gs: Sequence[GaugeRecord], flows: list[list[float]], ws: list[float], wf: list[float]):
+    """Which pair of gauges each element lies between, how far along, and its
+    channel shape there; the wave's travel time from each segment's upstream
+    gauge to each element, the sum over the elements on the way of length /
+    (1.5 x water velocity) at that segment's typical flow; each segment's
+    whole; and each element's time from the first gauge."""
+    place = []
+    for e in els:
+        k = max(0, min(len(gs) - 2, sum(1 for g in gs[1:-1] if g.chainage <= e.mid)))
+        up, down = gs[k], gs[min(k + 1, len(gs) - 1)]
+        span = down.chainage - up.chainage
+        f = 0.0 if span <= 0 else min(1.0, max(0.0, (e.mid - up.chainage) / span))
+        place.append((k, f, between(up.shape, down.shape, f)))
+    typical = [sorted(q)[len(q) // 2] for q in flows]
+    travel_to = [0.0] * len(els)
+    from_first = [0.0] * len(els)
+    seg_total: dict[int, float] = {}
+    for idx, (k, f, shape) in enumerate(place):
+        q = typical[k] * (1 - f) + typical[min(k + 1, len(gs) - 1)] * f
+        c = WAVE_TO_WATER * shape.velocity(q) * wf[k]
+        dt = els[idx].length / c * ws[k]
+        prev = travel_to[idx - 1] if idx > 0 and place[idx - 1][0] == k else 0.0
+        travel_to[idx] = prev + dt
+        from_first[idx] = (from_first[idx - 1] if idx else 0.0) + dt
+        seg_total[k] = travel_to[idx]
+    return place, travel_to, seg_total, from_first
+
+
+def travel_times(
+    length: float,
+    gauges: Sequence[GaugeRecord],
+    element_m: float = 1000.0,
+    wave_scale: Sequence[float] | None = None,
+    water_factor: Sequence[float] | None = None,
+) -> list[float]:
+    """The wave's travel time, s, from the first gauge to each gauge (in the
+    order given), as `build` moves a change down the river: a change in the
+    release reaches a gauge this long after it leaves (a what-if's changed
+    release, #130)."""
+    gs = sorted(gauges, key=lambda g: g.chainage)
+    ws = list(wave_scale) if wave_scale else [1.0] * max(1, len(gs) - 1)
+    wf = list(water_factor) if water_factor else [1.0] * max(1, len(gs) - 1)
+    els = elements_for(length, element_m)
+    _, _, _, from_first = _waves(els, gs, [filled(g.flow) for g in gs], ws, wf)
+    out = []
+    for g in gauges:
+        past = [k for k, e in enumerate(els) if e.end <= g.chainage + 1e-6]
+        out.append(from_first[past[-1]] if past and g.chainage > gs[0].chainage else 0.0)
+    return out
+
+
 def build(
     length: float,
     gauges: Sequence[GaugeRecord],
@@ -124,27 +175,7 @@ def build(
     n = len(flows[0])
     els = elements_for(length, element_m)
 
-    # Which pair of gauges each element lies between, and how far along.
-    place = []
-    for e in els:
-        k = max(0, min(len(gs) - 2, sum(1 for g in gs[1:-1] if g.chainage <= e.mid)))
-        up, down = gs[k], gs[min(k + 1, len(gs) - 1)]
-        span = down.chainage - up.chainage
-        f = 0.0 if span <= 0 else min(1.0, max(0.0, (e.mid - up.chainage) / span))
-        place.append((k, f, between(up.shape, down.shape, f)))
-
-    # Wave travel time from each upstream gauge to each element: the sum over the
-    # elements on the way of length / (1.5 x water velocity), at that segment's
-    # typical flow.
-    typical = [sorted(q)[len(q) // 2] for q in flows]
-    travel_to = [0.0] * len(els)
-    seg_total: dict[int, float] = {}
-    for idx, (k, f, shape) in enumerate(place):
-        q = typical[k] * (1 - f) + typical[min(k + 1, len(gs) - 1)] * f
-        c = WAVE_TO_WATER * shape.velocity(q) * wf[k]
-        prev = travel_to[idx - 1] if idx > 0 and place[idx - 1][0] == k else 0.0
-        travel_to[idx] = prev + els[idx].length / c * ws[k]
-        seg_total[k] = travel_to[idx]
+    place, travel_to, seg_total, _ = _waves(els, gs, flows, ws, wf)
 
     # Each inflow from its joining element down, delayed by the wave's travel from there.
     joined = []

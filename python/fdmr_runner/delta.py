@@ -15,6 +15,11 @@ Tidal averaging, where an input asks for it, comes after, over the joined series
 in their last state. The run covers `--days` before today's midnight (Pacific
 Standard Time) and `--ahead` after it.
 
+`--what-if FILE` (fdmr_runner.scenario, #130) runs a what-if: a changed
+release carried down a river is added to the live input it reaches, a
+breached levee's tables are added to the run (fdmr_plugins.dsm2.breach), and
+`flows` there chooses whose flows the run is ("ours" or "hydro").
+
 `--as-of` pretends it is an earlier time: nothing measured after it is used
 (though a value measured before it is used as revised since: the store keeps
 the latest version), and a river forecast is the River Forecast Center's
@@ -474,12 +479,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ahead", type=int, default=14, help="days of forecast")
     ap.add_argument("--as-of", help="pretend it is this UTC time, to check the forecast against what happened")
     ap.add_argument("--publish", help="publish the run as a reach into this folder (its `latest` link)")
+    ap.add_argument("--what-if", help="a what-if's scenario file (fdmr_runner.scenario, #130)")
     args = ap.parse_args(argv)
     region_dir = Path(args.region)
     cfg = load(region_dir)
     if cfg is None:
         print("no dsm2.toml in this region")
         return 1
+    from . import scenario
+
+    whatif = scenario.read(args.what_if)
+    if whatif.get("flows"):
+        cfg["flows"] = whatif["flows"]
     store = Store(args.store)
     hindcast = args.as_of is not None
     now = int(datetime.fromisoformat(args.as_of).replace(tzinfo=timezone.utc).timestamp()) if hindcast else int(time.time())
@@ -507,6 +518,11 @@ def main(argv: list[str] | None = None) -> int:
             series = [a + b for a, b in zip(series, q_v)]
             assumed.append({**a_v, "input": f"{a_v['input']} (added to {f['path']})"})
             how += f" + virtual gauge {vg['id']}"
+        # A what-if's changed release, carried down the river to this input (#130).
+        for a in whatif.get("added", []):
+            if (a.source, a.site, a.parameter) == (f["source"], f["site"], f["parameter"]):
+                series = [v + x for v, x in zip(series, a.on(t0, STEP, n))]
+                how += " + the what-if's changed release, carried down the river"
         values = resample([v * TO_DSS[f["units"]] for v in series], dss.interval(f["path"]))
         live.append(study.LiveSeries(f["path"], f["units"], t0, values))
         print(f"{f['path']:44s} {f['source']} {f['site']:9s} {how}")
@@ -534,6 +550,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     run_dir = Path(args.work) / (datetime.fromtimestamp(now, timezone.utc).strftime("%Y%m%dT%H%MZ") + ("-asof" if hindcast else ""))
     summary = study.build(settings, run_dir, start, end, live)
+    if whatif.get("breaches"):  # a what-if's breached levees: tables added to the run (#130)
+        from fdmr_plugins.dsm2 import breach
+
+        made = [breach.Breach(**{k: tuple(v) if isinstance(v, list) else v for k, v in b.items() if k in breach.Breach.__dataclass_fields__})
+                for b in whatif["breaches"]]
+        assumed += breach.add(run_dir, settings.mains, made)
+        centres = dict(cfg.get("pool_centres") or {})
+        centres.update({b["name"]: b["centre"] for b in whatif["breaches"] if b.get("centre")})
+        cfg["pool_centres"] = centres
     print(f"run folder {run_dir}: {len(summary['live'])} live inputs, {summary['reference_year']} from {cfg['reference_year']}")
     dp = summary.get("depletion") or {}
     assumed.append({"input": "island water use", "how": (f"DWR's averages, {dp['series']} series moved with {dcfg['source']} {dcfg['parameter']}"

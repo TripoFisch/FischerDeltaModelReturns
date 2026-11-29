@@ -1,0 +1,75 @@
+# The tidal rivers, Hagestein, Gorinchem and Heusden to the sea: a tidal network (region.toml, reach tidal).
+# Our own solver on a network built from open data (tidal.toml, tidal.json), run every cycle
+# (fdmr_runner.network_run). Block descriptor (docs/contract.md, section 1).
+
+[block]
+id = "tidal"
+type = "tidal-network"
+contract = "0.1"
+dims = 1
+reach = "tidal"
+
+[block.laws]
+flow = "saint-venant-preissmann"
+salinity = "network-advection-dispersion"
+"salinity-from-chloride" = "knudsen-chlorinity"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+network = { file = "tidal.toml", at = "network", source = ["ref:pdok_nwb_vaarwegen", "ref:rws_bodemhoogte"] }
+sections = { file = "tidal.json", source = "ref:rws_bodemhoogte", note = "each channel's line and its cross-sections, built by fdmr_runner.network_build" }
+manning = { file = "tidal.toml", at = "network.manning", source = "tools/validation/rhine_meuse_tidal", note = "empirical: fitted on one fortnight, judged on the next" }
+gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
+salt = { file = "tidal.toml", at = "salt", source = ["ref:rws_ddapi", "tools/validation/rhine_meuse_tidal"], note = "the dispersion length empirical, as Manning's n" }
+certainty = { file = "region.toml", at = "reaches[id=tidal].certainty", source = "docs/specification.md", note = "set by hand (specification 8.2)" }
+
+# Ports. Every join is one-way today: the side the water leaves takes-level, the side
+# it enters takes-flow, and no level is handed back (docs/contract.md, section 9).
+
+[[block.port]]
+id = "sea"
+joins = "boundary:tide:rws-hoekvanholland"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Hoek van Holland: its measured level, then Rijkswaterstaat's 48-hour forecast; the sea's water at its measured chloride (2.5 m down), carried as chloride and published as salinity."
+
+[[block.port]]
+id = "haringvliet-sea"
+joins = "boundary:tide:rws-stellendam.buitenhaven"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Outside the Haringvliet sluices: Stellendam's measured level, then Hoek van Holland's forecast moved by the two stations' mean difference; the sea's water at Hoek van Holland's chloride."
+
+[[block.port]]
+id = "9"
+kind = "node"
+joins = "waal:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:rws-millingenaanderijn" }
+note = "Gorinchem. The flow is Millingen's, 27 hours later (tidal.toml); the Waal hands on its parcels."
+
+[[block.port]]
+id = "6"
+kind = "node"
+joins = "nederrijn:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:rws-hagestein.boven" }
+note = "Hagestein. The flow is the weir's measured and forecast discharge; the Nederrijn-Lek hands on its parcels."
+
+[[block.port]]
+id = "14"
+kind = "node"
+joins = "maas:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:rws-megen.maas" }
+note = "Heusden. The flow is Megen's, measured and forecast; the Meuse hands on its parcels at the Lith weir, 25 km above."

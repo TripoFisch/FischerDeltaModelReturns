@@ -28,63 +28,68 @@ Every number the model is set with: in each region's settings and among the mode
 | [105](../regions/rhine-meuse/region.toml#L105) | `reaches[3]`<br>`groyne_fields.beta` | `[[900, 0.2], [1700, 0.208], [2300, 0.22], [2500, 0.235], [2900, 0.28], [3250, 0.28]]` | Groyne fields (issue #27; fdmr_plugins.river_routing.storage): the branch's dead-zone ratio beta and its mean velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 ([vanmazijk1996](references.md#vanmazijk1996)), Figs 4.4.10/4.4.12/4.4.13 (solid lines, the restriction beta_i <= 0.5, +-0.005) and Fig. 4.4.15 (+-0.001 m). Its measured lags are about zero (Tables 4.4.6-4.4.7), so the piece runs 0.25 late here: kept, as everywhere, not tuned for one branch. |
 | [105](../regions/rhine-meuse/region.toml#L105) | `reaches[3]`<br>`groyne_fields.velocity_head_m` | `[[900, 0.016], [1000, 0.018], [1400, 0.025], [1800, 0.029], [2300, 0.032], [2400, 0.033], [2750, 0.037], [3000, 0.039]]` | Groyne fields (issue #27; fdmr_plugins.river_routing.storage): the branch's dead-zone ratio beta and its mean velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 ([vanmazijk1996](references.md#vanmazijk1996)), Figs 4.4.10/4.4.12/4.4.13 (solid lines, the restriction beta_i <= 0.5, +-0.005) and Fig. 4.4.15 (+-0.001 m). Its measured lags are about zero (Tables 4.4.6-4.4.7), so the piece runs 0.25 late here: kept, as everywhere, not tuned for one branch. |
 | | **`reaches[4]`** | | The Boven-Rijn's three-way split (issue #23): the Rhine from Lobith to the Pannerdensche Kop, where the Waal takes its share and the Pannerdensch Kanaal the rest; the canal to the IJsselkop, where the Nederrijn and the IJssel divide it. Each split hands a measured share of the water to each branch (the handoffs below): the branches' own discharge gauges, the mean of each over the day to the cycle's time (fdmr_runner.publish.split_share). |
-| [119](../regions/rhine-meuse/region.toml#L119) | `reaches[4]`<br>`certainty.solid_days` | `1` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
-| [119](../regions/rhine-meuse/region.toml#L119) | `reaches[4]`<br>`certainty.floor` | `0.2` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
-| [128](../regions/rhine-meuse/region.toml#L128) | `reaches[5]`<br>`certainty.solid_days` | `1` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
-| [128](../regions/rhine-meuse/region.toml#L128) | `reaches[5]`<br>`certainty.floor` | `0.2` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
-| [141](../regions/rhine-meuse/region.toml#L141) | `reaches[6]`<br>`certainty.solid_days` | `1` | as the Rhine branches: Rijkswaterstaat's discharge forecasts reach about a day ahead |
-| [141](../regions/rhine-meuse/region.toml#L141) | `reaches[6]`<br>`certainty.floor` | `0.2` | as the Rhine branches: Rijkswaterstaat's discharge forecasts reach about a day ahead |
-| [155](../regions/rhine-meuse/region.toml#L155) | `reaches[6]`<br>`channel_measure.flow_range` | `[250, 1500]` | Width and slope measured (fdmr_runner.channel_measure, written to maas.json `channel_measured`): the water's width across Kadaster's TOP10NL water polygons ([pdok_top10nl](references.md#pdok_top10nl)) every 250 m, the median within 5 km of each gauge; the water surface's slope between two of Rijkswaterstaat's level stations about the gauge with no weir between ([rws_ddapi](references.md#rws_ddapi)), the median over a year of 10-minute readings taken while the gauge's own discharge was 250-1500 m3/s, the range the Chezy values below are taken over (at lower flows the weirs hold the pools nearly flat, and the channel would be far too deep at higher flows). The Meuse's seven weirs (Borgharen, Linne, Roermond, Belfeld, Sambeek, Grave, Lith) hold it in pools at low flow: the slope measured inside a pool is the pool's, so speeds there are its own, but the weirs' steps are not represented. |
-| [155](../regions/rhine-meuse/region.toml#L155) | `reaches[6]`<br>`channel_measure.every_m` | `250` | Width and slope measured (fdmr_runner.channel_measure, written to maas.json `channel_measured`): the water's width across Kadaster's TOP10NL water polygons ([pdok_top10nl](references.md#pdok_top10nl)) every 250 m, the median within 5 km of each gauge; the water surface's slope between two of Rijkswaterstaat's level stations about the gauge with no weir between ([rws_ddapi](references.md#rws_ddapi)), the median over a year of 10-minute readings taken while the gauge's own discharge was 250-1500 m3/s, the range the Chezy values below are taken over (at lower flows the weirs hold the pools nearly flat, and the channel would be far too deep at higher flows). The Meuse's seven weirs (Borgharen, Linne, Roermond, Belfeld, Sambeek, Grave, Lith) hold it in pools at low flow: the slope measured inside a pool is the pool's, so speeds there are its own, but the weirs' steps are not represented. |
-| [155](../regions/rhine-meuse/region.toml#L155) | `reaches[6]`<br>`channel_measure.within_m` | `5000` | Width and slope measured (fdmr_runner.channel_measure, written to maas.json `channel_measured`): the water's width across Kadaster's TOP10NL water polygons ([pdok_top10nl](references.md#pdok_top10nl)) every 250 m, the median within 5 km of each gauge; the water surface's slope between two of Rijkswaterstaat's level stations about the gauge with no weir between ([rws_ddapi](references.md#rws_ddapi)), the median over a year of 10-minute readings taken while the gauge's own discharge was 250-1500 m3/s, the range the Chezy values below are taken over (at lower flows the weirs hold the pools nearly flat, and the channel would be far too deep at higher flows). The Meuse's seven weirs (Borgharen, Linne, Roermond, Belfeld, Sambeek, Grave, Lith) hold it in pools at low flow: the slope measured inside a pool is the pool's, so speeds there are its own, but the weirs' steps are not represented. |
+| [117](../regions/rhine-meuse/region.toml#L117) | `reaches[4]`<br>`bed_slope` | `8.8e-05` | the Boven-Rijn's bed slope (Visser 2000, [visser2000](references.md#visser2000), p. 51, citing Rijkswaterstaat 2000): one gauge only, so the slope its gauges cannot give (#79) |
+| [120](../regions/rhine-meuse/region.toml#L120) | `reaches[4]`<br>`certainty.solid_days` | `1` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
+| [120](../regions/rhine-meuse/region.toml#L120) | `reaches[4]`<br>`certainty.floor` | `0.2` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
+| [127](../regions/rhine-meuse/region.toml#L127) | `reaches[5]`<br>`bed_slope` | `7.3e-05` | the Pannerdensch Kanaal's bed slope (Visser 2000, [visser2000](references.md#visser2000), p. 47): one gauge only (#79) |
+| [130](../regions/rhine-meuse/region.toml#L130) | `reaches[5]`<br>`certainty.solid_days` | `1` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
+| [130](../regions/rhine-meuse/region.toml#L130) | `reaches[5]`<br>`certainty.floor` | `0.2` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
+| | **`reaches[6]`** | | The tidal branches (#23, #152): our own solver on a network built from open data (tidal.toml, tidal.json; fdmr_plugins.open_network), run every cycle by fdmr_runner.network_run from the store's readings and published as a network reach. Its maths: our flow solver, and chloride carried on its water, published as salinity (`parts`: only these are recorded for it). |
+| [143](../regions/rhine-meuse/region.toml#L143) | `reaches[6]`<br>`certainty.solid_days` | `2` | certainty 1 to the end of Rijkswaterstaat's 48-hour forecast at Hoek van Holland, where the run stops; the starting floor as every reach's, set by hand (specification 8.2) |
+| [143](../regions/rhine-meuse/region.toml#L143) | `reaches[6]`<br>`certainty.floor` | `0.2` | certainty 1 to the end of Rijkswaterstaat's 48-hour forecast at Hoek van Holland, where the run stops; the starting floor as every reach's, set by hand (specification 8.2) |
+| [157](../regions/rhine-meuse/region.toml#L157) | `reaches[7]`<br>`certainty.solid_days` | `1` | as the Rhine branches: Rijkswaterstaat's discharge forecasts reach about a day ahead |
+| [157](../regions/rhine-meuse/region.toml#L157) | `reaches[7]`<br>`certainty.floor` | `0.2` | as the Rhine branches: Rijkswaterstaat's discharge forecasts reach about a day ahead |
+| [171](../regions/rhine-meuse/region.toml#L171) | `reaches[7]`<br>`channel_measure.flow_range` | `[250, 1500]` | Width and slope measured (fdmr_runner.channel_measure, written to maas.json `channel_measured`): the water's width across Kadaster's TOP10NL water polygons ([pdok_top10nl](references.md#pdok_top10nl)) every 250 m, the median within 5 km of each gauge; the water surface's slope between two of Rijkswaterstaat's level stations about the gauge with no weir between ([rws_ddapi](references.md#rws_ddapi)), the median over a year of 10-minute readings taken while the gauge's own discharge was 250-1500 m3/s, the range the Chezy values below are taken over (at lower flows the weirs hold the pools nearly flat, and the channel would be far too deep at higher flows). The Meuse's seven weirs (Borgharen, Linne, Roermond, Belfeld, Sambeek, Grave, Lith) hold it in pools at low flow: the slope measured inside a pool is the pool's, so speeds there are its own, but the weirs' steps are not represented. |
+| [171](../regions/rhine-meuse/region.toml#L171) | `reaches[7]`<br>`channel_measure.every_m` | `250` | Width and slope measured (fdmr_runner.channel_measure, written to maas.json `channel_measured`): the water's width across Kadaster's TOP10NL water polygons ([pdok_top10nl](references.md#pdok_top10nl)) every 250 m, the median within 5 km of each gauge; the water surface's slope between two of Rijkswaterstaat's level stations about the gauge with no weir between ([rws_ddapi](references.md#rws_ddapi)), the median over a year of 10-minute readings taken while the gauge's own discharge was 250-1500 m3/s, the range the Chezy values below are taken over (at lower flows the weirs hold the pools nearly flat, and the channel would be far too deep at higher flows). The Meuse's seven weirs (Borgharen, Linne, Roermond, Belfeld, Sambeek, Grave, Lith) hold it in pools at low flow: the slope measured inside a pool is the pool's, so speeds there are its own, but the weirs' steps are not represented. |
+| [171](../regions/rhine-meuse/region.toml#L171) | `reaches[7]`<br>`channel_measure.within_m` | `5000` | Width and slope measured (fdmr_runner.channel_measure, written to maas.json `channel_measured`): the water's width across Kadaster's TOP10NL water polygons ([pdok_top10nl](references.md#pdok_top10nl)) every 250 m, the median within 5 km of each gauge; the water surface's slope between two of Rijkswaterstaat's level stations about the gauge with no weir between ([rws_ddapi](references.md#rws_ddapi)), the median over a year of 10-minute readings taken while the gauge's own discharge was 250-1500 m3/s, the range the Chezy values below are taken over (at lower flows the weirs hold the pools nearly flat, and the channel would be far too deep at higher flows). The Meuse's seven weirs (Borgharen, Linne, Roermond, Belfeld, Sambeek, Grave, Lith) hold it in pools at low flow: the slope measured inside a pool is the pool's, so speeds there are its own, but the weirs' steps are not represented. |
 | | **`gauges[1]`** | | Discharge gauges (Rijkswaterstaat; ETRS89 positions from its catalogue), each with its channel: width (Visser 2000, [visser2000](references.md#visser2000), table 2.1 and pp. 42-49), bed slope (Visser 2000, citing Rijkswaterstaat 2000) and main-channel Chezy C, m^0.5/s (Huyskens and Barneveld 1994, tables 3.6, 3.13, 3.22: the middle of each branch's range from low flow to bankfull). |
-| [182](../regions/rhine-meuse/region.toml#L182) | `gauges[1]`<br>`channel.width_m` | `260` | Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
-| [182](../regions/rhine-meuse/region.toml#L182) | `gauges[1]`<br>`channel.slope` | `0.00011` | Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
-| [182](../regions/rhine-meuse/region.toml#L182) | `gauges[1]`<br>`channel.chezy` | `45` | Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
+| [198](../regions/rhine-meuse/region.toml#L198) | `gauges[1]`<br>`channel.width_m` | `260` | Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
+| [198](../regions/rhine-meuse/region.toml#L198) | `gauges[1]`<br>`channel.slope` | `0.00011` | Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
+| [198](../regions/rhine-meuse/region.toml#L198) | `gauges[1]`<br>`channel.chezy` | `45` | Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
 | | **`gauges[2]`** | | See the note on `gauges[1]`. |
-| [192](../regions/rhine-meuse/region.toml#L192) | `gauges[2]`<br>`channel.width_m` | `260` | As in `gauges[1]`: Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
-| [192](../regions/rhine-meuse/region.toml#L192) | `gauges[2]`<br>`channel.slope` | `0.00011` | As in `gauges[1]`: Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
-| [192](../regions/rhine-meuse/region.toml#L192) | `gauges[2]`<br>`channel.chezy` | `45` | As in `gauges[1]`: Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
+| [208](../regions/rhine-meuse/region.toml#L208) | `gauges[2]`<br>`channel.width_m` | `260` | As in `gauges[1]`: Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
+| [208](../regions/rhine-meuse/region.toml#L208) | `gauges[2]`<br>`channel.slope` | `0.00011` | As in `gauges[1]`: Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
+| [208](../regions/rhine-meuse/region.toml#L208) | `gauges[2]`<br>`channel.chezy` | `45` | As in `gauges[1]`: Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
 | | **`gauges[3]`** | | See the note on `gauges[1]`. |
-| [203](../regions/rhine-meuse/region.toml#L203) | `gauges[3]`<br>`channel.width_m` | `130` | Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
-| [203](../regions/rhine-meuse/region.toml#L203) | `gauges[3]`<br>`channel.slope` | `0.000126` | Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
-| [203](../regions/rhine-meuse/region.toml#L203) | `gauges[3]`<br>`channel.chezy` | `42` | Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
+| [219](../regions/rhine-meuse/region.toml#L219) | `gauges[3]`<br>`channel.width_m` | `130` | Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
+| [219](../regions/rhine-meuse/region.toml#L219) | `gauges[3]`<br>`channel.slope` | `0.000126` | Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
+| [219](../regions/rhine-meuse/region.toml#L219) | `gauges[3]`<br>`channel.chezy` | `42` | Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
 | | **`gauges[4]`** | | See the note on `gauges[1]`. |
-| [214](../regions/rhine-meuse/region.toml#L214) | `gauges[4]`<br>`channel.width_m` | `130` | As in `gauges[3]`: Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
-| [214](../regions/rhine-meuse/region.toml#L214) | `gauges[4]`<br>`channel.slope` | `0.000126` | As in `gauges[3]`: Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
-| [214](../regions/rhine-meuse/region.toml#L214) | `gauges[4]`<br>`channel.chezy` | `42` | As in `gauges[3]`: Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
+| [230](../regions/rhine-meuse/region.toml#L230) | `gauges[4]`<br>`channel.width_m` | `130` | As in `gauges[3]`: Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
+| [230](../regions/rhine-meuse/region.toml#L230) | `gauges[4]`<br>`channel.slope` | `0.000126` | As in `gauges[3]`: Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
+| [230](../regions/rhine-meuse/region.toml#L230) | `gauges[4]`<br>`channel.chezy` | `42` | As in `gauges[3]`: Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
 | | **`gauges[5]`** | | See the note on `gauges[1]`. |
-| [225](../regions/rhine-meuse/region.toml#L225) | `gauges[5]`<br>`channel.width_m` | `130` | the Lek: the Nederrijn-Lek bed slope is Visser's average IJsselkop to Hagestein |
-| [225](../regions/rhine-meuse/region.toml#L225) | `gauges[5]`<br>`channel.slope` | `0.000126` | the Lek: the Nederrijn-Lek bed slope is Visser's average IJsselkop to Hagestein |
-| [225](../regions/rhine-meuse/region.toml#L225) | `gauges[5]`<br>`channel.chezy` | `42` | the Lek: the Nederrijn-Lek bed slope is Visser's average IJsselkop to Hagestein |
+| [241](../regions/rhine-meuse/region.toml#L241) | `gauges[5]`<br>`channel.width_m` | `130` | the Lek: the Nederrijn-Lek bed slope is Visser's average IJsselkop to Hagestein |
+| [241](../regions/rhine-meuse/region.toml#L241) | `gauges[5]`<br>`channel.slope` | `0.000126` | the Lek: the Nederrijn-Lek bed slope is Visser's average IJsselkop to Hagestein |
+| [241](../regions/rhine-meuse/region.toml#L241) | `gauges[5]`<br>`channel.chezy` | `42` | the Lek: the Nederrijn-Lek bed slope is Visser's average IJsselkop to Hagestein |
 | | **`gauges[6]`** | | See the note on `gauges[1]`. |
-| [235](../regions/rhine-meuse/region.toml#L235) | `gauges[6]`<br>`channel.width_m` | `80` | IJssel at its head: 80 m (Visser p. 42); 1.0e-4 IJsselkop to Wijhe (p. 42); C 37.5-45 at bankfull (Huyskens table 3.13) |
-| [235](../regions/rhine-meuse/region.toml#L235) | `gauges[6]`<br>`channel.slope` | `0.0001` | IJssel at its head: 80 m (Visser p. 42); 1.0e-4 IJsselkop to Wijhe (p. 42); C 37.5-45 at bankfull (Huyskens table 3.13) |
-| [235](../regions/rhine-meuse/region.toml#L235) | `gauges[6]`<br>`channel.chezy` | `41` | IJssel at its head: 80 m (Visser p. 42); 1.0e-4 IJsselkop to Wijhe (p. 42); C 37.5-45 at bankfull (Huyskens table 3.13) |
+| [251](../regions/rhine-meuse/region.toml#L251) | `gauges[6]`<br>`channel.width_m` | `80` | IJssel at its head: 80 m (Visser p. 42); 1.0e-4 IJsselkop to Wijhe (p. 42); C 37.5-45 at bankfull (Huyskens table 3.13) |
+| [251](../regions/rhine-meuse/region.toml#L251) | `gauges[6]`<br>`channel.slope` | `0.0001` | IJssel at its head: 80 m (Visser p. 42); 1.0e-4 IJsselkop to Wijhe (p. 42); C 37.5-45 at bankfull (Huyskens table 3.13) |
+| [251](../regions/rhine-meuse/region.toml#L251) | `gauges[6]`<br>`channel.chezy` | `41` | IJssel at its head: 80 m (Visser p. 42); 1.0e-4 IJsselkop to Wijhe (p. 42); C 37.5-45 at bankfull (Huyskens table 3.13) |
 | | **`gauges[7]`** | | See the note on `gauges[1]`. |
-| [245](../regions/rhine-meuse/region.toml#L245) | `gauges[7]`<br>`channel.width_m` | `110` | Olst: 110 m (Visser p. 42) |
-| [245](../regions/rhine-meuse/region.toml#L245) | `gauges[7]`<br>`channel.slope` | `0.0001` | Olst: 110 m (Visser p. 42) |
-| [245](../regions/rhine-meuse/region.toml#L245) | `gauges[7]`<br>`channel.chezy` | `41` | Olst: 110 m (Visser p. 42) |
+| [261](../regions/rhine-meuse/region.toml#L261) | `gauges[7]`<br>`channel.width_m` | `110` | Olst: 110 m (Visser p. 42) |
+| [261](../regions/rhine-meuse/region.toml#L261) | `gauges[7]`<br>`channel.slope` | `0.0001` | Olst: 110 m (Visser p. 42) |
+| [261](../regions/rhine-meuse/region.toml#L261) | `gauges[7]`<br>`channel.chezy` | `41` | Olst: 110 m (Visser p. 42) |
 | | **`gauges[8]`** | | The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, [visser2000](references.md#visser2000), table 2.2, p. 8, within the normal lines), bed slope (Visser, citing Rijkswaterstaat 2000: p. 51 and p. 47) and main-channel Chezy (Huyskens and Barneveld 1994, [huyskens1994](references.md#huyskens1994): table 3.24; tables 3.18 and 3.22). |
-| [260](../regions/rhine-meuse/region.toml#L260) | `gauges[8]`<br>`channel.width_m` | `340` | Boven-Rijn: 340 m; 0.88e-4; C 53 at Lobith flows of 984 and 4500 m3/s (table 3.24) |
-| [260](../regions/rhine-meuse/region.toml#L260) | `gauges[8]`<br>`channel.slope` | `8.8e-05` | Boven-Rijn: 340 m; 0.88e-4; C 53 at Lobith flows of 984 and 4500 m3/s (table 3.24) |
-| [260](../regions/rhine-meuse/region.toml#L260) | `gauges[8]`<br>`channel.chezy` | `53` | Boven-Rijn: 340 m; 0.88e-4; C 53 at Lobith flows of 984 and 4500 m3/s (table 3.24) |
+| [276](../regions/rhine-meuse/region.toml#L276) | `gauges[8]`<br>`channel.width_m` | `340` | Boven-Rijn: 340 m; 0.88e-4; C 53 at Lobith flows of 984 and 4500 m3/s (table 3.24) |
+| [276](../regions/rhine-meuse/region.toml#L276) | `gauges[8]`<br>`channel.slope` | `8.8e-05` | Boven-Rijn: 340 m; 0.88e-4; C 53 at Lobith flows of 984 and 4500 m3/s (table 3.24) |
+| [276](../regions/rhine-meuse/region.toml#L276) | `gauges[8]`<br>`channel.chezy` | `53` | Boven-Rijn: 340 m; 0.88e-4; C 53 at Lobith flows of 984 and 4500 m3/s (table 3.24) |
 | | **`gauges[9]`** | | See the note on `gauges[1]`. |
-| [270](../regions/rhine-meuse/region.toml#L270) | `gauges[9]`<br>`channel.width_m` | `140` | Pannerdensch Kanaal: 140 m; 0.73e-4; C 45-47 Pannerden to the IJsselkop, low flow to 1500 m3/s in the canal (tables 3.18, 3.22) |
-| [270](../regions/rhine-meuse/region.toml#L270) | `gauges[9]`<br>`channel.slope` | `7.3e-05` | Pannerdensch Kanaal: 140 m; 0.73e-4; C 45-47 Pannerden to the IJsselkop, low flow to 1500 m3/s in the canal (tables 3.18, 3.22) |
-| [270](../regions/rhine-meuse/region.toml#L270) | `gauges[9]`<br>`channel.chezy` | `46` | Pannerdensch Kanaal: 140 m; 0.73e-4; C 45-47 Pannerden to the IJsselkop, low flow to 1500 m3/s in the canal (tables 3.18, 3.22) |
+| [286](../regions/rhine-meuse/region.toml#L286) | `gauges[9]`<br>`channel.width_m` | `140` | Pannerdensch Kanaal: 140 m; 0.73e-4; C 45-47 Pannerden to the IJsselkop, low flow to 1500 m3/s in the canal (tables 3.18, 3.22) |
+| [286](../regions/rhine-meuse/region.toml#L286) | `gauges[9]`<br>`channel.slope` | `7.3e-05` | Pannerdensch Kanaal: 140 m; 0.73e-4; C 45-47 Pannerden to the IJsselkop, low flow to 1500 m3/s in the canal (tables 3.18, 3.22) |
+| [286](../regions/rhine-meuse/region.toml#L286) | `gauges[9]`<br>`channel.chezy` | `46` | Pannerdensch Kanaal: 140 m; 0.73e-4; C 45-47 Pannerden to the IJsselkop, low flow to 1500 m3/s in the canal (tables 3.18, 3.22) |
 | | **`gauges[10]`** | | The Meuse's gauges: width and slope measured (above); main-channel Chezy C, m^0.5/s, Deltares' calibration of SOBEK-Maas (van Mierlo et al. 2008, JAMM2008, [vanmierlo2008jamm](references.md#vanmierlo2008jamm), table 3.5, pp. 64-71): the median of the synthesis values at 250-1500 m3/s, the river's ordinary range, on the stretch holding the gauge. |
-| [285](../regions/rhine-meuse/region.toml#L285) | `gauges[10]`<br>`channel.width_m` | `135` | measured: 135 m (quartiles 127-172), slope Eijsden to St. Pieter; C: Eijsden-grens to St. Pieter, 31-39.7 at 250-1500 m3/s |
-| [285](../regions/rhine-meuse/region.toml#L285) | `gauges[10]`<br>`channel.slope` | `0.000124` | measured: 135 m (quartiles 127-172), slope Eijsden to St. Pieter; C: Eijsden-grens to St. Pieter, 31-39.7 at 250-1500 m3/s |
-| [285](../regions/rhine-meuse/region.toml#L285) | `gauges[10]`<br>`channel.chezy` | `38` | measured: 135 m (quartiles 127-172), slope Eijsden to St. Pieter; C: Eijsden-grens to St. Pieter, 31-39.7 at 250-1500 m3/s |
+| [301](../regions/rhine-meuse/region.toml#L301) | `gauges[10]`<br>`channel.width_m` | `135` | measured: 135 m (quartiles 127-172), slope Eijsden to St. Pieter; C: Eijsden-grens to St. Pieter, 31-39.7 at 250-1500 m3/s |
+| [301](../regions/rhine-meuse/region.toml#L301) | `gauges[10]`<br>`channel.slope` | `0.000124` | measured: 135 m (quartiles 127-172), slope Eijsden to St. Pieter; C: Eijsden-grens to St. Pieter, 31-39.7 at 250-1500 m3/s |
+| [301](../regions/rhine-meuse/region.toml#L301) | `gauges[10]`<br>`channel.chezy` | `38` | measured: 135 m (quartiles 127-172), slope Eijsden to St. Pieter; C: Eijsden-grens to St. Pieter, 31-39.7 at 250-1500 m3/s |
 | | **`gauges[11]`** | | See the note on `gauges[1]`. |
-| [295](../regions/rhine-meuse/region.toml#L295) | `gauges[11]`<br>`channel.width_m` | `132` | measured: 132 m (123-139), slope Belfeld (below the weir) to Well; C: the Belfeld weir to Venlo-Blerick, 44-47 |
-| [295](../regions/rhine-meuse/region.toml#L295) | `gauges[11]`<br>`channel.slope` | `1.95e-05` | measured: 132 m (123-139), slope Belfeld (below the weir) to Well; C: the Belfeld weir to Venlo-Blerick, 44-47 |
-| [295](../regions/rhine-meuse/region.toml#L295) | `gauges[11]`<br>`channel.chezy` | `46` | measured: 132 m (123-139), slope Belfeld (below the weir) to Well; C: the Belfeld weir to Venlo-Blerick, 44-47 |
+| [311](../regions/rhine-meuse/region.toml#L311) | `gauges[11]`<br>`channel.width_m` | `132` | measured: 132 m (123-139), slope Belfeld (below the weir) to Well; C: the Belfeld weir to Venlo-Blerick, 44-47 |
+| [311](../regions/rhine-meuse/region.toml#L311) | `gauges[11]`<br>`channel.slope` | `1.95e-05` | measured: 132 m (123-139), slope Belfeld (below the weir) to Well; C: the Belfeld weir to Venlo-Blerick, 44-47 |
+| [311](../regions/rhine-meuse/region.toml#L311) | `gauges[11]`<br>`channel.chezy` | `46` | measured: 132 m (123-139), slope Belfeld (below the weir) to Well; C: the Belfeld weir to Venlo-Blerick, 44-47 |
 | | **`gauges[12]`** | | See the note on `gauges[1]`. |
-| [306](../regions/rhine-meuse/region.toml#L306) | `gauges[12]`<br>`channel.width_m` | `155` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
-| [306](../regions/rhine-meuse/region.toml#L306) | `gauges[12]`<br>`channel.slope` | `9.35e-06` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
-| [306](../regions/rhine-meuse/region.toml#L306) | `gauges[12]`<br>`channel.chezy` | `41` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
+| [322](../regions/rhine-meuse/region.toml#L322) | `gauges[12]`<br>`channel.width_m` | `155` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
+| [322](../regions/rhine-meuse/region.toml#L322) | `gauges[12]`<br>`channel.slope` | `9.35e-06` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
+| [322](../regions/rhine-meuse/region.toml#L322) | `gauges[12]`<br>`channel.chezy` | `41` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
 
 ### tidal.toml
 
@@ -139,6 +144,14 @@ Every number the model is set with: in each region's settings and among the mode
 
 ## Region sf-bay-delta
 
+### banks.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`esi`** | | The mesh's shores (#114): NOAA's ESI shoreline classes for the Bay, from CDFW's statewide layer ([cdfw_ds3115](references.md#cdfw_ds3115), CC BY 4.0), fetched off-cycle by tools/esi_shoreline.py into shoreline_esi.json (each line's seaward class, where a slick meets the shore first), simplified to within 0.0001 degrees (about 10 m). The box is the Bay mesh's. Each of the mesh's land edges takes the class of the shoreline nearest its middle, within `near_m`; the class gives its bank type (substances/banks.toml `esi`); a class no bank type lists, or a shore no line comes near, is untyped and nothing strands there. |
+| [38](../regions/sf-bay-delta/banks.toml#L38) | `esi`<br>`simplify_deg` | `0.0001` |  |
+| [39](../regions/sf-bay-delta/banks.toml#L39) | `esi`<br>`near_m` | `300.0` |  |
+
 ### bay.toml
 
 | Where | Setting | Value | Note and source |
@@ -172,12 +185,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [133](../regions/sf-bay-delta/bay.toml#L133) | `mesh.handoffs[1]`<br>`east_of` | `-121.802` |  |
 | | **`layers`** | | Salinity and temperature in layers as well as depth-averaged (issue #122): NOAA's own 20 even sigma layers (read from its files' siglev, checked 28 Nov 2026) remapped to these by conservative overlap (fdmr_plugins.layers), so their depth mean is the depth-averaged field exactly. Interfaces are fractions of the local depth, surface 0 to bed 1. Why this scheme: - sigma, as NOAA's own: every place has all three layers, on the shoals as in the channels, each following the bed, and no layer is ever empty; - three: the fewest that tell the water at the surface from the water at the bed with water between them. Stratification is the difference between the top and the bottom of the water, and that is what the layers are for; - equal thirds: each takes six or seven of NOAA's layers, so no published layer is one model cell, and the depth mean is the plain mean of the three. Judged against USGS's cruise profiles (tools/validation/bay_layers), which played no part in choosing it. |
 | [152](../regions/sf-bay-delta/bay.toml#L152) | `layers`<br>`bounds` | `[0.0, 0.333333, 0.666667, 1.0]` |  |
+| | **`views`** | | The currents in views over the depth as well as depth-averaged (issue #111): the surface view and the near-bed view, from NOAA's 20 sigma layers (fdmr_plugins.fvcom.fields.views_of). A floating parcel (an oil, floating debris) moves in the surface view, a sinking one in the near-bed view, a dissolved one in the depth mean. The surface view is the top 2 m, or NOAA's top layer where the water is deeper than 40 m and that layer is thicker. FDMR's choice, with its reasons: what floats rides the top metre or so; the HF radar the view is checked against measures the top 0.3-1 m (its 500 m to 2 km products, #105); and 2 m takes in that much while staying well above the bed wherever the water is more than a few metres deep. In the Bay's shallows (under 2 m) the surface view is the whole water column. The near-bed view is NOAA's bottom sigma layer, a twentieth of the depth: under 0.5 m on the flats, 5 m in the Gate. Mixing between the views is #112's (3.0): a parcel stays in its view. |
+| [169](../regions/sf-bay-delta/bay.toml#L169) | `views`<br>`surface_m` | `2.0` |  |
 | | **`quality`** | | Salinity and temperature: NOAA's, corrected each day by the stations' measured misfit (fdmr_runner.bay.correct_quality). NOAA's Bay reads far too salty from Carquinez Strait into Suisun Bay (31 psu at Martinez against 14 measured, issue #6). Each day, at each station, the measured daily mean less NOAA's at the station's node is spread over the mesh along the water, weighted by inverse distance squared; past the last measured day each station's mean misfit over its last three days is held. The summary in the index gives each station's mean misfit, and the miss left there when the correction is made from the other stations alone.  Measured values are depth means where a station has two sensors (the mean of the upper and lower), like the model's depth-averaged fields. Conductance is turned to salinity by PSS-78. Stations and sensors: USGS's San Francisco Bay continuous network and CDEC, checked 25 Nov 2026; coordinates from USGS monitoring-locations and CDEC station pages. |
-| [171](../regions/sf-bay-delta/bay.toml#L171) | `quality`<br>`near_m` | `2000.0` | a station further than this from every node is not used |
+| [200](../regions/sf-bay-delta/bay.toml#L200) | `quality`<br>`near_m` | `2000.0` | a station further than this from every node is not used |
 | | **`currents_check`** | | The mesh's currents checked against measured surface currents (issue #8): the US IOOS high-frequency radar network's 500 m West Coast product, hourly, through NOAA CoastWatch's ERDDAP (checked 26 Nov 2026: current to within hours; licence "may be used and redistributed for free but is not intended for legal use"; [hfradar](references.md#hfradar); Terrill et al. 2006, Proc. MTS/IEEE Oceans, [terrill2006](references.md#terrill2006)). It covers the Central Bay and the Golden Gate, 37.79-37.90 N; San Pablo Bay has none. Box: south, north, west, east (degrees). |
-| [456](../regions/sf-bay-delta/bay.toml#L456) | `currents_check`<br>`near_m` | `400.0` |  |
+| [485](../regions/sf-bay-delta/bay.toml#L485) | `currents_check`<br>`near_m` | `400.0` |  |
 | | **`currents_checks[1]`** | | The same check offshore (issue #106), now that the mesh reaches NOAA's own ocean edge: the network's 2 km West Coast product ([hfradar_w2](references.md#hfradar_w2); the top metre), whose cells cover the Gulf of the Farallones out past the mesh (#105, checked 29 Nov 2026: over the last 48 hours, 769 of its cells in 37.3-38.2 N, -123.6 to -122.5 W held data at least half the hours, out to -123.59). Its 6 km product was not being served that day; the 1 km product reaches only 12 km out (-122.85). NOAA imposes no current at its open boundary, so its offshore currents that are not tide are its own (#105, [sfbofs_ctl](references.md#sfbofs_ctl)): this check is what judges them. Scored as a whole and in three boxes (south, north, west, east): the Gate and its bar, the Gulf, and the water within about 15 km of NOAA's boundary. A cell counts if a mesh node lies within `near_m`, half the cell. |
-| [475](../regions/sf-bay-delta/bay.toml#L475) | `currents_checks[1]`<br>`near_m` | `1000.0` |  |
+| [504](../regions/sf-bay-delta/bay.toml#L504) | `currents_checks[1]`<br>`near_m` | `1000.0` |  |
 
 ### blooms.toml
 
@@ -234,16 +249,18 @@ Every number the model is set with: in each region's settings and among the mode
 | [74](../regions/sf-bay-delta/coast.toml#L74) | `join`<br>`inside_m` | `7500.0` |  |
 | [75](../regions/sf-bay-delta/coast.toml#L75) | `join`<br>`segment_m` | `15000.0` |  |
 | [76](../regions/sf-bay-delta/coast.toml#L76) | `join`<br>`seam_m` | `5000.0` |  |
+| | **`views`** | | What floats on the open coast (#114), as on the bay (bay.toml [views], [waves]): it rides the current near the surface, the top 2 m of WCOFS's levels (or its top level where that is thicker); near the bed, its bottom level. Then its windage of WCOFS's own wind at 10 m, and the waves' surface Stokes drift (Kenyon 1969, [kenyon1969](references.md#kenyon1969)), the same at every node: measured at the San Francisco buoy 18 nmi west (NDBC 46026, in deep water, unlike the bay's buoy on the Bar; fetched for its weather already, overlays.toml), then NOAA's WaveWatch III forecast at the bay's point. One series for a box 120 km along the coast (FDMR's choice: the swell comes from far off and changes little across it; the wind sea changes more). |
+| [90](../regions/sf-bay-delta/coast.toml#L90) | `views`<br>`surface_m` | `2.0` |  |
 | | **`layers`** | | Temperature and salinity also in layers, as the bay's (bay.toml [layers]): thirds of the water carried, surface first. |
-| [82](../regions/sf-bay-delta/coast.toml#L82) | `layers`<br>`bounds` | `[0.0, 0.333333, 0.666667, 1.0]` |  |
+| [100](../regions/sf-bay-delta/coast.toml#L100) | `layers`<br>`bounds` | `[0.0, 0.333333, 0.666667, 1.0]` |  |
 | | **`extension`** | | Past WCOFS's 72 hours (fdmr_plugins.fvcom.extend): at every node, tides plus a drift that follows the wind, fitted to the model's own record: every output time over the year before (`fit_days`; fetched once, newest first, 2,920 times at 0.63 MB, 1.8 GB in all, mostly from NCEI's archive: on 29 Nov 2026 the newest 400 took 10 minutes, an earlier batch from NCEI alone 4.5 a minute; runner/README.md), with the tides the record can tell apart (extend.resolvable: from 28 days on, M2, K1, S2, O1, N2 and the rest as the record grows). No outflow term: offshore the current that is not tide is the wind's (#106). Not fitted on less than `min_days`. |
-| [96](../regions/sf-bay-delta/coast.toml#L96) | `extension`<br>`fit_days` | `365` |  |
-| [97](../regions/sf-bay-delta/coast.toml#L97) | `extension`<br>`min_days` | `28` |  |
+| [114](../regions/sf-bay-delta/coast.toml#L114) | `extension`<br>`fit_days` | `365` |  |
+| [115](../regions/sf-bay-delta/coast.toml#L115) | `extension`<br>`min_days` | `28` |  |
 | | **`extension.wind`** | | The wind term, as the bay's (bay.toml [extension.wind]): WCOFS's own wind at NDBC buoy 46026's place, 18 nmi west of the Golden Gate, then the Weather Service's forecast in its cell there (MTR 70,107), then the record's mean. Memory 12 hours as the bay's ([largier1993](references.md#largier1993)); every run scores it on the last `test_days` held out (`extension_check`). |
-| [109](../regions/sf-bay-delta/coast.toml#L109) | `extension.wind`<br>`memory_h` | `12.0` |  |
-| [110](../regions/sf-bay-delta/coast.toml#L110) | `extension.wind`<br>`test_days` | `28` |  |
+| [127](../regions/sf-bay-delta/coast.toml#L127) | `extension.wind`<br>`memory_h` | `12.0` |  |
+| [128](../regions/sf-bay-delta/coast.toml#L128) | `extension.wind`<br>`test_days` | `28` |  |
 | | **`currents_check`** | | The currents against HF radar's 2 km West Coast product ([hfradar_w2](references.md#hfradar_w2); the top metre), as the bay's offshore check (bay.toml [[currents_checks]]): its cells hold data out to -123.59 W (#105). WCOFS assimilates HF radar currents ([kurapov2022](references.md#kurapov2022)), so this is not independent of the model. A cell counts if a node lies within `near_m` (the nodes are 3.9 km apart). Scored as a whole and in boxes (south, north, west, east): north of the join, the join's own water, south of it, and past the shelf break. |
-| [149](../regions/sf-bay-delta/coast.toml#L149) | `currents_check`<br>`near_m` | `2000.0` |  |
+| [167](../regions/sf-bay-delta/coast.toml#L167) | `currents_check`<br>`near_m` | `2000.0` |  |
 
 ### dsm2.toml
 
@@ -297,6 +314,33 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`sediment_checks[5]`** | | See the note on `sediment_checks[1]`. |
 | [836](../regions/sf-bay-delta/dsm2.toml#L836) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
 | [836](../regions/sf-bay-delta/dsm2.toml#L836) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
+
+### exchange.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`mouth`** | | The mouth: a line across the Golden Gate under the bridge, from Fort Point to Lime Point, run a little onto the land at both ends so that it crosses all the water (positions from the map, FDMR's), and a point in the Bay (off Alcatraz) to say which side is the Bay's. |
+| [22](../regions/sf-bay-delta/exchange.toml#L22) | `mouth`<br>`line` | `[[-122.4768, 37.8085], [-122.479, 37.829]]` |  |
+| [23](../regions/sf-bay-delta/exchange.toml#L23) | `mouth`<br>`inside` | `[-122.42, 37.83]` |  |
+| | **`return`** | | Return fraction: each ebb's water seeded on the line, 1,000 parcels an ebb, followed through the next three floods (FDMR's: 1,000 parcels give a fraction to within about 1.5% at one standard error). |
+| [29](../regions/sf-bay-delta/exchange.toml#L29) | `return`<br>`parcels_per_ebb` | `1000` |  |
+| [30](../regions/sf-bay-delta/exchange.toml#L30) | `return`<br>`floods` | `3` |  |
+| | **`catchment`** | | The flood's catchment: each flood of the last 7 days, 500 parcels, traced back 6, 12 and 24 hours (issue #110's lags). |
+| [35](../regions/sf-bay-delta/exchange.toml#L35) | `catchment`<br>`days` | `7` |  |
+| [36](../regions/sf-bay-delta/exchange.toml#L36) | `catchment`<br>`parcels_per_flood` | `500` |  |
+| [37](../regions/sf-bay-delta/exchange.toml#L37) | `catchment`<br>`lags_h` | `[6, 12, 24]` |  |
+| | **`age`** | | Water age: 500 parcels by volume in each bay, traced back over the record. |
+| [41](../regions/sf-bay-delta/exchange.toml#L41) | `age`<br>`parcels_per_bay` | `500` |  |
+| | **`drivers`** | | Each tide's drivers beside its return fraction: the Delta's outflow (CDEC's daily net Delta outflow index, as bay.toml [extension]) and the alongshore wind at the San Francisco buoy (NDBC 46026, fetched for the map), its component toward 330 degrees true, the coast's direction from Pescadero to Point Reyes measured on the map (FDMR's). |
+| [50](../regions/sf-bay-delta/exchange.toml#L50) | `drivers`<br>`wind.alongshore_deg` | `330.0` |  |
+| | **`bays[1]`** | | The bays, as boxes (lon, lat corners) on the Bay's side of the mouth; their edges in round numbers at the bridges that part them, FDMR's: the Bay Bridge (about 37.80 N) between Central and South Bay, the Richmond-San Rafael Bridge (37.93 N) between Central and San Pablo Bay, the Carquinez Bridge (-122.225) between San Pablo Bay and Carquinez Strait and Suisun Bay. |
+| [59](../regions/sf-bay-delta/exchange.toml#L59) | `bays[1]`<br>`polygon` | `[[-122.56, 37.8], [-122.28, 37.8], [-122.28, 37.93], [-122.56, 37.93]]` |  |
+| | **`bays[2]`** | | See the note on `bays[1]`. |
+| [63](../regions/sf-bay-delta/exchange.toml#L63) | `bays[2]`<br>`polygon` | `[[-122.45, 37.4], [-121.9, 37.4], [-121.9, 37.8], [-122.45, 37.8]]` |  |
+| | **`bays[3]`** | | See the note on `bays[1]`. |
+| [67](../regions/sf-bay-delta/exchange.toml#L67) | `bays[3]`<br>`polygon` | `[[-122.56, 37.93], [-122.225, 37.93], [-122.225, 38.25], [-122.56, 38.25]]` |  |
+| | **`bays[4]`** | | See the note on `bays[1]`. |
+| [71](../regions/sf-bay-delta/exchange.toml#L71) | `bays[4]`<br>`polygon` | `[[-122.225, 37.98], [-121.78, 37.98], [-121.78, 38.25], [-122.225, 38.25]]` |  |
 
 ### experiments.toml
 
@@ -881,6 +925,31 @@ Every number the model is set with: in each region's settings and among the mode
 | [27](../regions/sf-bay-delta/ground.toml#L27) | `area[1]`<br>`dx` | `100.0` |  |
 | [28](../regions/sf-bay-delta/ground.toml#L28) | `area[1]`<br>`manning` | `0.035` |  |
 
+### islands.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`island.jones_tract`** | | Upper and Lower Jones Tract, which flooded together through one breach on 3 June 2004: Upper Jones's west levee on Middle River, near Woodward Island ([dwr2009jonestract](references.md#dwr2009jonestract), pp. 1-1 to 1-2). They are one basin here, as in DWR's DSM2 run of the flood ([mierzwa2005jones](references.md#mierzwa2005jones), Fig. 3.3: one reservoir, 522.72 million ft2, bottom -14.0 ft NGVD, at node 118). 12,000 acres (Upper 6,200, Lower 5,800; [dwr2009jonestract](references.md#dwr2009jonestract) p. 1-2); it took in about 150 to 200 thousand acre-feet in three days, at 12 to 16 ft deep (p. 1-4).  Checked on our own solver alone (29 Nov 2026), the breach's node held to Middle River's tide in June 2004 (-1 to 4 ft NGVD, [mierzwa2005jones](references.md#mierzwa2005jones) section 3.6): it takes in 179 thousand acre-feet in three days and 186 by the fourth, then rises and falls 0.25 m with each tide, against 150 to 200 in three days and about 1 ft ([dwr2009jonestract](references.md#dwr2009jonestract) p. 1-4). Its first day's inflow, 49,000 cfs, is above DWR's run's 31,600 ([mierzwa2005jones](references.md#mierzwa2005jones)): a held tide does not draw down, as the Delta's channels did (by more than 1 ft on the San Joaquin, [dwr2009jonestract](references.md#dwr2009jonestract) p. 1-5). A whole-Delta hindcast of 2004 is the check still to make. |
+| [32](../regions/sf-bay-delta/islands.toml#L32) | `island.jones_tract`<br>`area_m2.value` | `48562471.0` |  |
+| [35](../regions/sf-bay-delta/islands.toml#L35) | `island.jones_tract`<br>`floor_m.value` | `-3.593` | -14.0 ft NGVD29 ([mierzwa2005jones](references.md#mierzwa2005jones)) = -4.267 m; NCAT's shift at the tract's middle (37.939 N, 121.496 W) is +0.674 m ([ngs_ncat](references.md#ngs_ncat), 29 Nov 2026). |
+| [43](../regions/sf-bay-delta/islands.toml#L43) | `island.jones_tract.breach`<br>`width_m.value` | `91.44` | DWR's node for the breach ([mierzwa2005jones](references.md#mierzwa2005jones)); in the published grid it lies 187 m from DWR's record of the 2004 break (37.92185 N, 121.51842 W, [dwr_levee_breaks](references.md#dwr_levee_breaks)). |
+| [46](../regions/sf-bay-delta/islands.toml#L46) | `island.jones_tract.breach`<br>`invert_m.value` | `-3.593` | The breach scoured a hole 50 ft deep in its middle ([dwr2009jonestract](references.md#dwr2009jonestract), p. 1-6), below the island's floor: its bottom is taken at the floor. |
+| [51](../regions/sf-bay-delta/islands.toml#L51) | `island.jones_tract.breach`<br>`coef.value` | `0.4` | DWR's coefficient for its own breached-levee weirs in the Delta (Decker Island's, oprule_hist_restoration.inp and gate_std_delta_grid.inp in [dwr2026dsm2input](references.md#dwr2026dsm2input)). Not yet checked against the 2004 flood (DWR's run calibrated a reservoir connection instead, coefficient 2000). |
+| [52](../regions/sf-bay-delta/islands.toml#L52) | `island.jones_tract.breach`<br>`open_min.value` | `60` | DWR's coefficient for its own breached-levee weirs in the Delta (Decker Island's, oprule_hist_restoration.inp and gate_std_delta_grid.inp in [dwr2026dsm2input](references.md#dwr2026dsm2input)). Not yet checked against the 2004 flood (DWR's run calibrated a reservoir connection instead, coefficient 2000). |
+
+### land.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [29](../regions/sf-bay-delta/land.toml#L29) | `land_type[1]`<br>`available_water.lowland.value` | `0.22` | DETAW's AW_Lo and AW_Up, the same for every crop. |
+| [29](../regions/sf-bay-delta/land.toml#L29) | `land_type[1]`<br>`available_water.upland.value` | `0.16` | DETAW's AW_Lo and AW_Up, the same for every crop. |
+| [32](../regions/sf-bay-delta/land.toml#L32) | `land_type[1]`<br>`root_depth.lowland.value` | `1.219` | The median of DETAW's irrigated crops' root depths (pasture, alfalfa, field crops, sugar beet, grain, rice, truck crops, tomato, orchard, vineyard): RDx_Lo 305 to 1524 mm, median 1219; RDx_Up 610 to 1829 mm, median 1524. |
+| [32](../regions/sf-bay-delta/land.toml#L32) | `land_type[1]`<br>`root_depth.upland.value` | `1.524` | The median of DETAW's irrigated crops' root depths (pasture, alfalfa, field crops, sugar beet, grain, rice, truck crops, tomato, orchard, vineyard): RDx_Lo 305 to 1524 mm, median 1219; RDx_Up 610 to 1829 mm, median 1524. |
+| [37](../regions/sf-bay-delta/land.toml#L37) | `land_type[2]`<br>`available_water.lowland.value` | `0.22` | As in `land_type[1]`: DETAW's AW_Lo and AW_Up, the same for every crop. |
+| [37](../regions/sf-bay-delta/land.toml#L37) | `land_type[2]`<br>`available_water.upland.value` | `0.16` | As in `land_type[1]`: DETAW's AW_Lo and AW_Up, the same for every crop. |
+| [39](../regions/sf-bay-delta/land.toml#L39) | `land_type[2]`<br>`root_depth.lowland.value` | `1.524` | DETAW's duck pond (DP), 1524 mm in both soils. |
+| [39](../regions/sf-bay-delta/land.toml#L39) | `land_type[2]`<br>`root_depth.upland.value` | `1.524` | DETAW's duck pond (DP), 1524 mm in both soils. |
+
 ### offshore_sources.toml
 
 | Where | Setting | Value | Note and source |
@@ -933,15 +1002,17 @@ Every number the model is set with: in each region's settings and among the mode
 | [35](../regions/sf-bay-delta/overlays.toml#L35) | `isohalines[1]`<br>`anchors[3].km` | `81` | Distances from the Golden Gate (km) at stations on the axis. The axis is the network's shortest path from the first to the last; between anchors, distance along it is scaled to these. Coordinates: CDEC station metadata. Port Chicago is not an anchor: it was moved upstream in 2019 (CDEC). |
 | [35](../regions/sf-bay-delta/overlays.toml#L35) | `isohalines[1]`<br>`anchors[4].km` | `92` | Distances from the Golden Gate (km) at stations on the axis. The axis is the network's shortest path from the first to the last; between anchors, distance along it is scaled to these. Coordinates: CDEC station metadata. Port Chicago is not an anchor: it was moved upstream in 2019 (CDEC). |
 | [35](../regions/sf-bay-delta/overlays.toml#L35) | `isohalines[1]`<br>`anchors[5].km` | `100` | Distances from the Golden Gate (km) at stations on the axis. The axis is the network's shortest path from the first to the last; between anchors, distance along it is scaled to these. Coordinates: CDEC station metadata. Port Chicago is not an anchor: it was moved upstream in 2019 (CDEC). |
+| | **`isohalines[2]`** | | X2 as Jassby et al. 1995 define it ([jassby1995](references.md#jassby1995)): where the tidally averaged salinity near the bed falls to 2 psu (issue #111). From the Bay mesh's bed layer (its bottom third, bay.toml [layers]), at the mesh nodes along X2's own axis above, wherever the axis runs in the mesh's water (Martinez to the cut east of Collinsville; past that the network's). Published beside X2 with its mean difference from it: DWR's threshold is surface conductance, so the two differ by the salt wedge. |
+| [56](../regions/sf-bay-delta/overlays.toml#L56) | `isohalines[2]`<br>`threshold` | `2.0` | psu |
 | | **`satellite_temperature`** | | Water temperature seen from orbit (issue #8): NASA's ECOSTRESS on the space station, 70 m pixels, collection ECO_L2T_LSTE version 003 (layer WST) from NASA LP DAAC, downloaded with an Earthdata login token. Passes found over the box (west, south, east, north: the rivers from their dams, the Delta and the Bay) and kept `days`; the water pixels are kept in `cache` beside the store. Checked 26 Nov 2026: tiles over the Delta from the 20th and 21st. |
-| [763](../regions/sf-bay-delta/overlays.toml#L763) | `satellite_temperature`<br>`days` | `14` |  |
+| [778](../regions/sf-bay-delta/overlays.toml#L778) | `satellite_temperature`<br>`days` | `14` |  |
 | | **`water_extent`** | | Where the water is, from Sentinel-1 radar (issues #14 and #15; fdmr_runner.water_extent): NASA JPL's OPERA DSWx-S1 water maps, 30 m, every few days, kept `days`, and the same season (`baseline_window_days` either side of the date) in each of the last `baseline_years` years. Per box and pass: water seen, and new water (water where, in that same season of earlier years, at least `min_prior` passes saw it water less than `new_below` of the time), in patches of at least `min_patch_km2`. Fields and islands are flooded on purpose every winter (first tried on 26 Nov 2026 against the dry autumn alone, the Sutter box's winter flooding, 12 to 93 km2 of water from October, all looked new), so only water the same season has not had is a sign of a breach or a flood. The bypass boxes are drawn round the Yolo Bypass (Fremont Weir to Rio Vista's latitude) and the Sutter Bypass (Tisdale Weir to Fremont Weir), so they take in the fields beside them too. |
-| [926](../regions/sf-bay-delta/overlays.toml#L926) | `water_extent`<br>`days` | `60` |  |
-| [927](../regions/sf-bay-delta/overlays.toml#L927) | `water_extent`<br>`new_below` | `0.2` |  |
-| [928](../regions/sf-bay-delta/overlays.toml#L928) | `water_extent`<br>`min_prior` | `3` |  |
-| [929](../regions/sf-bay-delta/overlays.toml#L929) | `water_extent`<br>`min_patch_km2` | `0.5` |  |
-| [930](../regions/sf-bay-delta/overlays.toml#L930) | `water_extent`<br>`baseline_years` | `2` |  |
-| [931](../regions/sf-bay-delta/overlays.toml#L931) | `water_extent`<br>`baseline_window_days` | `30` |  |
+| [941](../regions/sf-bay-delta/overlays.toml#L941) | `water_extent`<br>`days` | `60` |  |
+| [942](../regions/sf-bay-delta/overlays.toml#L942) | `water_extent`<br>`new_below` | `0.2` |  |
+| [943](../regions/sf-bay-delta/overlays.toml#L943) | `water_extent`<br>`min_prior` | `3` |  |
+| [944](../regions/sf-bay-delta/overlays.toml#L944) | `water_extent`<br>`min_patch_km2` | `0.5` |  |
+| [945](../regions/sf-bay-delta/overlays.toml#L945) | `water_extent`<br>`baseline_years` | `2` |  |
+| [946](../regions/sf-bay-delta/overlays.toml#L946) | `water_extent`<br>`baseline_window_days` | `30` |  |
 
 ### places.toml
 
@@ -1044,6 +1115,33 @@ Every number the model is set with: in each region's settings and among the mode
 | [128](../regions/sf-bay-delta/seabed.toml#L128) | `sources[5]`<br>`resolution_m` | `10` |  |
 | [138](../regions/sf-bay-delta/seabed.toml#L138) | `sources[6]`<br>`resolution_m` | `30` |  |
 
+### spills.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [14](../regions/sf-bay-delta/spills.toml#L14) | `near_m` | `1000.0` | Named beaches, for when a spill's oil first comes ashore near each (#114): the US Board on Geographic Names' beaches on the shores of the Bay mesh, from the Point Reyes peninsula to San Pedro Beach and inside the Golden Gate ([usgs_gnis](references.md#usgs_gnis), its positions; read 29 Nov 2026). A parcel that strands within `near_m` of one has reached it. Point Reyes Beach and the Tomales Bay beaches face water outside NOAA's mesh and are left out. |
+| [48](../regions/sf-bay-delta/spills.toml#L48) | `beach[1]`<br>`gnis` | `222587` |  |
+| [54](../regions/sf-bay-delta/spills.toml#L54) | `beach[2]`<br>`gnis` | `1723225` |  |
+| [60](../regions/sf-bay-delta/spills.toml#L60) | `beach[3]`<br>`gnis` | `253370` |  |
+| [66](../regions/sf-bay-delta/spills.toml#L66) | `beach[4]`<br>`gnis` | `237770` |  |
+| [72](../regions/sf-bay-delta/spills.toml#L72) | `beach[5]`<br>`gnis` | `1723232` |  |
+| [78](../regions/sf-bay-delta/spills.toml#L78) | `beach[6]`<br>`gnis` | `1723235` |  |
+| [84](../regions/sf-bay-delta/spills.toml#L84) | `beach[7]`<br>`gnis` | `1723236` |  |
+| [90](../regions/sf-bay-delta/spills.toml#L90) | `beach[8]`<br>`gnis` | `229285` |  |
+| [96](../regions/sf-bay-delta/spills.toml#L96) | `beach[9]`<br>`gnis` | `1723238` |  |
+| [102](../regions/sf-bay-delta/spills.toml#L102) | `beach[10]`<br>`gnis` | `252413` |  |
+| [108](../regions/sf-bay-delta/spills.toml#L108) | `beach[11]`<br>`gnis` | `254584` |  |
+| [114](../regions/sf-bay-delta/spills.toml#L114) | `beach[12]`<br>`gnis` | `252417` |  |
+| [120](../regions/sf-bay-delta/spills.toml#L120) | `beach[13]`<br>`gnis` | `1657306` |  |
+| [126](../regions/sf-bay-delta/spills.toml#L126) | `beach[14]`<br>`gnis` | `229920` |  |
+| [132](../regions/sf-bay-delta/spills.toml#L132) | `beach[15]`<br>`gnis` | `1723285` |  |
+| [138](../regions/sf-bay-delta/spills.toml#L138) | `beach[16]`<br>`gnis` | `1723292` |  |
+| [144](../regions/sf-bay-delta/spills.toml#L144) | `beach[17]`<br>`gnis` | `1723288` |  |
+| [150](../regions/sf-bay-delta/spills.toml#L150) | `beach[18]`<br>`gnis` | `1723290` |  |
+| [156](../regions/sf-bay-delta/spills.toml#L156) | `beach[19]`<br>`gnis` | `252353` |  |
+| [162](../regions/sf-bay-delta/spills.toml#L162) | `beach[20]`<br>`gnis` | `1701541` |  |
+| [168](../regions/sf-bay-delta/spills.toml#L168) | `beach[21]`<br>`gnis` | `1701596` |  |
+
 ### vegetation.toml
 
 | Where | Setting | Value | Note and source |
@@ -1084,7 +1182,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/bay.py:56](../python/fdmr_runner/bay.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/bay.py:58](../python/fdmr_runner/bay.py#L58) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
 | [python/fdmr_runner/bay.py:60](../python/fdmr_runner/bay.py#L60) | `MESH_VERSION` | `3` | Raised whenever the coarsening changes, so meshes and hours made the old way are made again. 3: islands kept as holes, narrow water on NOAA's own nodes, the wind kept (#106, #117, #47) |
-| [python/fdmr_runner/bay.py:498](../python/fdmr_runner/bay.py#L498) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
+| [python/fdmr_runner/bay.py:536](../python/fdmr_runner/bay.py#L536) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
 | [python/fdmr_runner/calibrate.py:39](../python/fdmr_runner/calibrate.py#L39) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/calibrate.py:49](../python/fdmr_runner/calibrate.py#L49) | `MIN_PAIR_M` | `40_000` | m: a tracer pair at least this far apart, or weather swamps its travel time (below; FDMR's choice) |
 | [python/fdmr_runner/calibrate.py:50](../python/fdmr_runner/calibrate.py#L50) | `MIN_COVER` | `0.25` | a pair corrects only segments it covers at least this share of |
@@ -1100,9 +1198,11 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/coast.py:52](../python/fdmr_runner/coast.py#L52) | `ROMS_EPOCH` | `1_451_606_400` | 2016-01-01T00:00Z: WCOFS's ocean_time is "seconds since 2016-01-01 00:00:00" (its files, read 29 Nov 2026) |
 | [python/fdmr_runner/coast.py:54](../python/fdmr_runner/coast.py#L54) | `ARCHIVE_AFTER_DAYS` | `25` | older than this, an output time is asked of NCEI's archive (CO-OPS keeps about 30 days, #105) |
 | [python/fdmr_runner/coast.py:55](../python/fdmr_runner/coast.py#L55) | `ANOMALY_H` | `72` | hours before the forecast's end over which the extension's non-tidal offset is taken (as the bay's) |
-| [python/fdmr_runner/delta.py:48](../python/fdmr_runner/delta.py#L48) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
-| [python/fdmr_runner/delta.py:49](../python/fdmr_runner/delta.py#L49) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/delta.py:52](../python/fdmr_runner/delta.py#L52) | `BLEND` | `96` | forecasts join the measured series over a day |
+| [python/fdmr_runner/delta.py:53](../python/fdmr_runner/delta.py#L53) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
+| [python/fdmr_runner/delta.py:54](../python/fdmr_runner/delta.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/delta.py:57](../python/fdmr_runner/delta.py#L57) | `BLEND` | `96` | forecasts join the measured series over a day |
+| [python/fdmr_runner/exchange.py:60](../python/fdmr_runner/exchange.py#L60) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/exchange.py:61](../python/fdmr_runner/exchange.py#L61) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/experiment.py:58](../python/fdmr_runner/experiment.py#L58) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/experiment.py:59](../python/fdmr_runner/experiment.py#L59) | `STEP` | `900` | s: DWR's station output, 15 minutes |
 | [python/fdmr_runner/experiment.py:60](../python/fdmr_runner/experiment.py#L60) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |
@@ -1143,10 +1243,11 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/land.py:37](../python/fdmr_runner/land.py#L37) | `POINT_SPACING_M` | `200.0` | centreline points kept for the bands, about this far apart |
 | [python/fdmr_runner/land.py:43](../python/fdmr_runner/land.py#L43) | `DAY_HOURS` | `(8, 17)` | Local solar hours counted as day and as night when comparing the land's temperature with the airport's (FDMR's choice: well clear of the hours around sunrise and sunset, when the land heats and cools fastest). from 08:00 to 17:00 local solar time |
 | [python/fdmr_runner/land.py:44](../python/fdmr_runner/land.py#L44) | `NIGHT_HOURS` | `(20, 5)` | from 20:00 to 05:00 |
-| [python/fdmr_runner/ledger.py:42](../python/fdmr_runner/ledger.py#L42) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/ledger.py:45](../python/fdmr_runner/ledger.py#L45) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
-| [python/fdmr_runner/ledger.py:46](../python/fdmr_runner/ledger.py#L46) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:48](../python/fdmr_runner/ledger.py#L48) | `MODEL_NEAR_KM` | `1.0` | km: a station is compared with a reach it stands within this of (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:45](../python/fdmr_runner/ledger.py#L45) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/ledger.py:48](../python/fdmr_runner/ledger.py#L48) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
+| [python/fdmr_runner/ledger.py:49](../python/fdmr_runner/ledger.py#L49) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:51](../python/fdmr_runner/ledger.py#L51) | `MODEL_NEAR_KM` | `1.0` | km: a station is compared with a reach it stands within this of (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:484](../python/fdmr_runner/ledger.py#L484) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
 | [python/fdmr_runner/levels.py:32](../python/fdmr_runner/levels.py#L32) | `WINDOW_DAYS` | `7` | days of the cycle's measured past checked (FDMR's choice) |
 | [python/fdmr_runner/levels.py:33](../python/fdmr_runner/levels.py#L33) | `MODEL_NEAR_KM` | `1.0` | km: a station is checked against a reach it stands within this of (FDMR's choice) |
 | [python/fdmr_runner/levels.py:34](../python/fdmr_runner/levels.py#L34) | `MAX_LAG_S` | `3 * 3600` | s: the largest shift searched when lining the tides up, 3 hours (FDMR's choice) |
@@ -1157,9 +1258,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/network_build.py:42](../python/fdmr_runner/network_build.py#L42) | `GAP_M` | `80.0` | unsurveyed cells inside a channel up to this wide are filled between their ends, m (FDMR's choice: a few grid cells' worth of a 1 m survey's holes) |
 | [python/fdmr_runner/network_build.py:43](../python/fdmr_runner/network_build.py#L43) | `SNAP_M` | `100.0` | the run of bed nearest the line's point, if the point itself is unsurveyed, this far at most, m (FDMR's choice) |
 | [python/fdmr_runner/network_build.py:44](../python/fdmr_runner/network_build.py#L44) | `LEVELS` | `24` | rows in a section's table (FDMR's choice: rows every 0.5-1.5 m over a channel's depth) |
-| [python/fdmr_runner/nightly.py:43](../python/fdmr_runner/nightly.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/nightly.py:44](../python/fdmr_runner/nightly.py#L44) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
-| [python/fdmr_runner/nightly.py:45](../python/fdmr_runner/nightly.py#L45) | `TAIL_LINES` | `60` | each step's last lines of output kept in the log: enough for every check's result (FDMR's choice) |
+| [python/fdmr_runner/network_run.py:52](../python/fdmr_runner/network_run.py#L52) | `STEP_S` | `900` | published every 15 minutes, as the Delta's network (FDMR's choice) |
+| [python/fdmr_runner/network_run.py:53](../python/fdmr_runner/network_run.py#L53) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/network_run.py:54](../python/fdmr_runner/network_run.py#L54) | `DAYS_BACK` | `14` |  |
+| [python/fdmr_runner/network_run.py:57](../python/fdmr_runner/network_run.py#L57) | `CHECK_DAYS` | `7` | each run is checked against the stations over its last week (FDMR's choice: tools/validation/rhine_meuse_tidal judges fortnights) |
+| [python/fdmr_runner/network_run.py:58](../python/fdmr_runner/network_run.py#L58) | `KNUDSEN` | `1.80655` | salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, [wooster1969](references.md#wooster1969)) |
+| [python/fdmr_runner/nightly.py:46](../python/fdmr_runner/nightly.py#L46) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/nightly.py:47](../python/fdmr_runner/nightly.py#L47) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
+| [python/fdmr_runner/nightly.py:48](../python/fdmr_runner/nightly.py#L48) | `TAIL_LINES` | `60` | each step's last lines of output kept in the log: enough for every check's result (FDMR's choice) |
 | [python/fdmr_runner/ocean.py:26](../python/fdmr_runner/ocean.py#L26) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/ocean.py:27](../python/fdmr_runner/ocean.py#L27) | `ENSO_THRESHOLD` | `0.5` | degC: CPC's El Nino (+) and La Nina (-) threshold for the Oceanic Nino Index ([cpc_enso](references.md#cpc_enso)) |
 | [python/fdmr_runner/ocean.py:28](../python/fdmr_runner/ocean.py#L28) | `WEEKLY_AGE_DAYS` | `21` | a weekly Nino index older than this is not shown (FDMR's choice: three missed weeks) |
@@ -1172,19 +1278,20 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/overlays.py:64](../python/fdmr_runner/overlays.py#L64) | `MIN_CHECK_READINGS` | `24` | a station's check against the model needs this many readings, a day's hourly (FDMR's choice) |
 | [python/fdmr_runner/overlays.py:65](../python/fdmr_runner/overlays.py#L65) | `GATE_DAYS` | `3` | a gate's state is read from its flow over the last this many days (FDMR's choice) |
 | [python/fdmr_runner/overlays.py:66](../python/fdmr_runner/overlays.py#L66) | `DAILY_AGE_DAYS` | `3` | a daily value is posted the day after: one this many days old still counts as latest (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:263](../python/fdmr_runner/overlays.py#L263) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:264](../python/fdmr_runner/overlays.py#L264) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
-| [python/fdmr_runner/overlays.py:265](../python/fdmr_runner/overlays.py#L265) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
+| [python/fdmr_runner/overlays.py:296](../python/fdmr_runner/overlays.py#L296) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
+| [python/fdmr_runner/overlays.py:297](../python/fdmr_runner/overlays.py#L297) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
+| [python/fdmr_runner/overlays.py:298](../python/fdmr_runner/overlays.py#L298) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
 | [python/fdmr_runner/pool_water.py:36](../python/fdmr_runner/pool_water.py#L36) | `POINT_SPACING_M` | `60.0` | one point per 60 m x 60 m: dots on water, never more than the eye resolves |
 | [python/fdmr_runner/pool_water.py:37](../python/fdmr_runner/pool_water.py#L37) | `MAX_POINTS` | `1500` | per pool: plenty for the particles a pool holds (8 per km2, worker.ts) |
 | [python/fdmr_runner/pool_water.py:39](../python/fdmr_runner/pool_water.py#L39) | `OUTLINE_TOLERANCE_M` | `15.0` | an outline's simplified line keeps within this of the source's |
-| [python/fdmr_runner/publish.py:51](../python/fdmr_runner/publish.py#L51) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
-| [python/fdmr_runner/publish.py:52](../python/fdmr_runner/publish.py#L52) | `STALE_REACH_S` | `13 * 3600` | a linked reach (the Delta, the Bay) older than this, two missed 6-hourly runs, is reported (FDMR's choice) |
-| [python/fdmr_runner/publish.py:53](../python/fdmr_runner/publish.py#L53) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/publish.py:52](../python/fdmr_runner/publish.py#L52) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
+| [python/fdmr_runner/publish.py:53](../python/fdmr_runner/publish.py#L53) | `STALE_REACH_S` | `13 * 3600` | a linked reach (the Delta, the Bay) older than this, two missed 6-hourly runs, is reported (FDMR's choice) |
+| [python/fdmr_runner/publish.py:54](../python/fdmr_runner/publish.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/reach_slope.py:26](../python/fdmr_runner/reach_slope.py#L26) | `SNAP_EVERY_M` | `1500.0` | a point every 1.5 km along a named-flowline reach: NHDPlus flowlines are a few km long |
 | [python/fdmr_runner/releases.py:36](../python/fdmr_runner/releases.py#L36) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/releases.py:39](../python/fdmr_runner/releases.py#L39) | `REPORT_AGE_DAYS` | `4` | the flood-control report and the release, daily, still used this old: a long weekend (FDMR's choice) |
 | [python/fdmr_runner/releases.py:40](../python/fdmr_runner/releases.py#L40) | `STORAGE_AGE_DAYS` | `2` | the reservoir's storage, reported hourly or daily, still used this old (FDMR's choice) |
+| [python/fdmr_runner/scenario.py:36](../python/fdmr_runner/scenario.py#L36) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/shadow.py:50](../python/fdmr_runner/shadow.py#L50) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/shadow.py:51](../python/fdmr_runner/shadow.py#L51) | `EC_STEP` | `900` | s: DWR's study writes its stations' EC every 15 minutes (output.STATION_INTERVAL) |
 | [python/fdmr_runner/soil.py:33](../python/fdmr_runner/soil.py#L33) | `POINT_SPACING_M` | `2_000.0` | centreline points kept for a corridor: far closer than its 9 km cells |
@@ -1210,10 +1317,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/water_extent.py:33](../python/fdmr_runner/water_extent.py#L33) | `MIN_SEEN` | `0.2` | a pass counts only if it saw at least this share of the area (FDMR's choice) |
 | [python/fdmr_runner/water_extent.py:34](../python/fdmr_runner/water_extent.py#L34) | `MAX_PATCHES` | `10` | the largest this many patches of new water are listed per pass (FDMR's choice) |
 | [python/fdmr_runner/water_extent.py:35](../python/fdmr_runner/water_extent.py#L35) | `PASS_S` | `3600` | tiles within this of each other, s, are one radar pass (FDMR's choice: a pass takes minutes) |
+| [python/fdmr_runner/whatif.py:81](../python/fdmr_runner/whatif.py#L81) | `MAX_QUEUED` | `5` | what-ifs waiting at most: the owner's own, one runs at a time (FDMR's choice) |
+| [python/fdmr_runner/whatif.py:82](../python/fdmr_runner/whatif.py#L82) | `KEEP` | `10` | what-if file sets kept per region, the newest (FDMR's choice) |
 | [python/fdmr_runner/writer.py:21](../python/fdmr_runner/writer.py#L21) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/canal/__init__.py:26](../python/fdmr_plugins/canal/__init__.py#L26) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/canal/__init__.py:27](../python/fdmr_plugins/canal/__init__.py#L27) | `INCH` | `0.0254` | unit: metres in an inch (exact) |
 | [python/fdmr_plugins/canal/__init__.py:30](../python/fdmr_plugins/canal/__init__.py#L30) | `SEGMENT_M` | `1000.0` | the longest channel a canal is cut into, so quality can change along it |
+| [python/fdmr_plugins/dsm2/breach.py:35](../python/fdmr_plugins/dsm2/breach.py#L35) | `PST` | `8 * 3600` | s: DSM2's clock is Pacific Standard Time all year |
+| [python/fdmr_plugins/dsm2/breach.py:37](../python/fdmr_plugins/dsm2/breach.py#L37) | `TOP_M` | `10.0` | m NAVD88: the basin's table is carried up to here, above any tide it meets (FDMR's choice) |
 | [python/fdmr_plugins/dsm2/drains.py:38](../python/fdmr_plugins/dsm2/drains.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/drains.py:39](../python/fdmr_plugins/dsm2/drains.py#L39) | `PST` | `8 * 3600` | DWR's series are in PST |
 | [python/fdmr_plugins/dsm2/drains.py:40](../python/fdmr_plugins/dsm2/drains.py#L40) | `WINDOW_MONTHS` | `6` | Rath et al.'s salt-balance window (section 3.3) |
@@ -1247,12 +1358,12 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/extend.py:68](../python/fdmr_plugins/fvcom/extend.py#L68) | `EPOCH` | `946_684_800` | 2000-01-01T00:00Z: phases are reckoned from here |
 | [python/fdmr_plugins/fvcom/extend.py:91](../python/fdmr_plugins/fvcom/extend.py#L91) | `Q_SCALE` | `1000.0` | outflow in thousands of m3/s, so the columns are of a size |
 | [python/fdmr_plugins/fvcom/extend.py:92](../python/fdmr_plugins/fvcom/extend.py#L92) | `S_SCALE` | `100.0` | pseudo-stress in hundreds of m2/s2 (a 10 m/s wind), likewise |
-| [python/fdmr_plugins/fvcom/mesh.py:210](../python/fdmr_plugins/fvcom/mesh.py#L210) | `HOLE_NODES` | `5` | nodes kept round each island's shore (FDMR's choice: the fewest that close a ring of triangles round it) |
-| [python/fdmr_plugins/fvcom/mesh.py:211](../python/fdmr_plugins/fvcom/mesh.py#L211) | `REPAIR_ROUNDS` | `4` | times the mesh is made again with missed narrow water given NOAA's own nodes |
-| [python/fdmr_plugins/fvcom/mesh.py:410](../python/fdmr_plugins/fvcom/mesh.py#L410) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
-| [python/fdmr_plugins/fvcom/mesh.py:411](../python/fdmr_plugins/fvcom/mesh.py#L411) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
-| [python/fdmr_plugins/fvcom/mesh.py:412](../python/fdmr_plugins/fvcom/mesh.py#L412) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
-| [python/fdmr_plugins/open_network/__init__.py:49](../python/fdmr_plugins/open_network/__init__.py#L49) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
+| [python/fdmr_plugins/fvcom/mesh.py:218](../python/fdmr_plugins/fvcom/mesh.py#L218) | `HOLE_NODES` | `5` | nodes kept round each island's shore (FDMR's choice: the fewest that close a ring of triangles round it) |
+| [python/fdmr_plugins/fvcom/mesh.py:219](../python/fdmr_plugins/fvcom/mesh.py#L219) | `REPAIR_ROUNDS` | `4` | times the mesh is made again with missed narrow water given NOAA's own nodes |
+| [python/fdmr_plugins/fvcom/mesh.py:461](../python/fdmr_plugins/fvcom/mesh.py#L461) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
+| [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/fvcom/mesh.py:463](../python/fdmr_plugins/fvcom/mesh.py#L463) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/open_network/__init__.py:56](../python/fdmr_plugins/open_network/__init__.py#L56) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
 | [python/fdmr_plugins/open_network/rules.py:33](../python/fdmr_plugins/open_network/rules.py#L33) | `WEIR` | `0` |  |
 | [python/fdmr_plugins/river_routing/calibration.py:30](../python/fdmr_plugins/river_routing/calibration.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/river_routing/calibration.py:31](../python/fdmr_plugins/river_routing/calibration.py#L31) | `SCALE_LIMITS` | `(0.3, 3.0)` | a correction outside this says the data is wrong, not the river |
@@ -1284,10 +1395,12 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/river_routing/storage.py:30](../python/fdmr_plugins/river_routing/storage.py#L30) | `HEAD_ON_M` | `0.02` | m: above this they exchange fully (van Mazijk 1996, p. 217) |
 | [python/fdmr_plugins/roms/mesh.py:34](../python/fdmr_plugins/roms/mesh.py#L34) | `MAX_EDGE` | `1.6` | cells: a longer edge bridges land (FDMR's choice: a cell's diagonal is 1.41) |
 | [python/fdmr_plugins/roms/mesh.py:35](../python/fdmr_plugins/roms/mesh.py#L35) | `MARGIN` | `0.5` | cells: grid points nearer the join than this are left out (FDMR's choice: no slivers) |
-| [python/fdmr_plugins/transport/__init__.py:54](../python/fdmr_plugins/transport/__init__.py#L54) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
-| [python/fdmr_plugins/transport/__init__.py:55](../python/fdmr_plugins/transport/__init__.py#L55) | `MAX_SUBSTEPS` | `400` |  |
-| [python/fdmr_plugins/transport/__init__.py:56](../python/fdmr_plugins/transport/__init__.py#L56) | `MIN_VOLUME` | `1.0` | m3: a cell or pool with less is not divided by |
-| [python/fdmr_plugins/transport/land.py:32](../python/fdmr_plugins/transport/land.py#L32) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
+| [python/fdmr_plugins/transport/__init__.py:59](../python/fdmr_plugins/transport/__init__.py#L59) | `CELL_LENGTH` | `200.0` | cuts back), as large as DWR's lambda \|u\| at 500 m. On the first week of a live run from QUAL's start (run 20261129T1222Z), Antioch read 1063, 965, 942, 936 and 930 uS/cm at 500, 300, 200, 150 and 50 m, Jersey Point 48, 24, 17, 15 and 13: 200 m is within about 1% of 50 m at Antioch, at 4.6 times 500 m's cost (150 m: 10 times). tools/validation/transport/README.md, #124. |
+| [python/fdmr_plugins/transport/__init__.py:60](../python/fdmr_plugins/transport/__init__.py#L60) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
+| [python/fdmr_plugins/transport/__init__.py:61](../python/fdmr_plugins/transport/__init__.py#L61) | `MAX_SUBSTEPS` | `400` |  |
+| [python/fdmr_plugins/transport/__init__.py:62](../python/fdmr_plugins/transport/__init__.py#L62) | `MIN_VOLUME` | `1.0` | m3: a cell or pool with less is not divided by |
+| [python/fdmr_plugins/transport/land.py:54](../python/fdmr_plugins/transport/land.py#L54) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
+| [python/fdmr_plugins/transport/land.py:116](../python/fdmr_plugins/transport/land.py#L116) | `ACRE_M2` | `4046.8564224` |  |
 | [python/fdmr_adapters/cdec.py:32](../python/fdmr_adapters/cdec.py#L32) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |
 | [python/fdmr_adapters/cdec.py:48](../python/fdmr_adapters/cdec.py#L48) | `MISSING` | `(-9999, -9998, -9997)` | CDEC's markers for a reading that is missing or not reported (seen live: -9999, and -9997 at the Tuolumne below La Grange, 26 Nov 2026). Flow sensors allow negative values (tidal channels run both ways), so the range check alone does not catch them. |
 | [python/fdmr_adapters/cdec_reports.py:38](../python/fdmr_adapters/cdec_reports.py#L38) | `INCH` | `25.4` | mm |
@@ -1335,8 +1448,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/fate.rs:113](../crates/fdmr-math/src/fate.rs#L113) | `COMPANIONS` | `2` | The most companions a parcel carries. |
 | [crates/fdmr-math/src/fate.rs:116](../crates/fdmr-math/src/fate.rs#L116) | `BANK_TYPES` | `8` | The most bank types a region may give (`Weathering::shores`). |
 | [crates/fdmr-math/src/fate.rs:120](../crates/fdmr-math/src/fate.rs#L120) | `PLACE_TYPES` | `4` | The most kinds of place a region may give its channels and pools (`Weathering::areal`): a channel, a tidal wetland, a flooded island, ... |
-| [crates/fdmr-math/src/fate.rs:410](../crates/fdmr-math/src/fate.rs#L410) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
-| [crates/fdmr-math/src/fate.rs:431](../crates/fdmr-math/src/fate.rs#L431) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
+| [crates/fdmr-math/src/fate.rs:417](../crates/fdmr-math/src/fate.rs#L417) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
+| [crates/fdmr-math/src/fate.rs:438](../crates/fdmr-math/src/fate.rs#L438) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
 | [crates/fdmr-math/src/saint_venant/flooded.rs:26](../crates/fdmr-math/src/saint_venant/flooded.rs#L26) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
 | [crates/fdmr-math/src/saint_venant/gate.rs:60](../crates/fdmr-math/src/saint_venant/gate.rs#L60) | `DEVICE_SETTINGS` | `8` | How many parameters each device takes when its settings are given. |
 | [crates/fdmr-math/src/saint_venant/mod.rs:220](../crates/fdmr-math/src/saint_venant/mod.rs#L220) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
@@ -1349,12 +1462,15 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/shallow2d.rs:62](../crates/fdmr-math/src/shallow2d.rs#L62) | `H_MIN` | `0.01` | The least depth, m, at which a face carries flow. |
 | [crates/fdmr-math/src/shallow2d.rs:63](../crates/fdmr-math/src/shallow2d.rs#L63) | `COURANT` | `0.5` |  |
 | [crates/fdmr-math/src/signal.rs:150](../crates/fdmr-math/src/signal.rs#L150) | `GODIN_HOURS` | `[24.0, 24.0, 25.0]` | Godin's three running means, h (Godin 1972, [godin1972](references.md#godin1972)). |
-| [crates/fdmr-py/src/lib.rs:773](../crates/fdmr-py/src/lib.rs#L773) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
-| [ui/src/compute/worker.ts:48](../ui/src/compute/worker.ts#L48) | `PARCELS_PER_RELEASE` | `20_000` |  |
-| [ui/src/compute/worker.ts:53](../ui/src/compute/worker.ts#L53) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |
-| [ui/src/compute/worker.ts:57](../ui/src/compute/worker.ts#L57) | `MIN_COUNTED_WIDTH_M` | `100` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |
-| [ui/src/compute/worker.ts:59](../ui/src/compute/worker.ts#L59) | `NETWORK_PARTICLES` | `6_000` | A network without channel widths (an older publication) is seeded by volume, with this many. |
-| [ui/src/compute/worker.ts:65](../ui/src/compute/worker.ts#L65) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
-| [ui/src/compute/worker.ts:81](../ui/src/compute/worker.ts#L81) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
-| [ui/src/compute/worker.ts:84](../ui/src/compute/worker.ts#L84) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
-| [ui/src/compute/worker.ts:212](../ui/src/compute/worker.ts#L212) | `DAY` | `86_400` |  |
+| [crates/fdmr-py/src/lib.rs:774](../crates/fdmr-py/src/lib.rs#L774) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
+| [ui/src/compute/worker.ts:50](../ui/src/compute/worker.ts#L50) | `PARCELS_PER_RELEASE` | `20_000` |  |
+| [ui/src/compute/worker.ts:55](../ui/src/compute/worker.ts#L55) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |
+| [ui/src/compute/worker.ts:59](../ui/src/compute/worker.ts#L59) | `MIN_COUNTED_WIDTH_M` | `100` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |
+| [ui/src/compute/worker.ts:61](../ui/src/compute/worker.ts#L61) | `NETWORK_PARTICLES` | `6_000` | A network without channel widths (an older publication) is seeded by volume, with this many. |
+| [ui/src/compute/worker.ts:67](../ui/src/compute/worker.ts#L67) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
+| [ui/src/compute/worker.ts:83](../ui/src/compute/worker.ts#L83) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
+| [ui/src/compute/worker.ts:86](../ui/src/compute/worker.ts#L86) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
+| [ui/src/compute/worker.ts:231](../ui/src/compute/worker.ts#L231) | `DAY` | `86_400` |  |
+| [ui/src/compute/worker.ts:244](../ui/src/compute/worker.ts#L244) | `SHOWN_S` | `6 * 3600` | s: the days fetched before the time shown is drawn reach this far past it (FDMR's choice) |
+| [ui/src/compute/worker.ts:245](../ui/src/compute/worker.ts#L245) | `BEHIND_S` | `3 * 3600` | s: days fetched ahead of need from this far before the time shown (FDMR's choice) |
+| [ui/src/compute/worker.ts:246](../ui/src/compute/worker.ts#L246) | `AHEAD_S` | `36 * 3600` | s: to this far past it: a day and a half ahead of playing (FDMR's choice) |

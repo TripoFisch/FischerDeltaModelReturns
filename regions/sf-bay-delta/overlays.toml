@@ -40,6 +40,21 @@ anchors = [
   { site = "RVB", name = "Rio Vista Bridge", lon = -121.686355, lat = 38.159737, km = 100 },
 ]
 
+# X2 as Jassby et al. 1995 define it (ref:jassby1995): where the tidally
+# averaged salinity near the bed falls to 2 psu (issue #111). From the Bay
+# mesh's bed layer (its bottom third, bay.toml [layers]), at the mesh nodes
+# along X2's own axis above, wherever the axis runs in the mesh's water (Martinez
+# to the cut east of Collinsville; past that the network's). Published beside
+# X2 with its mean difference from it: DWR's threshold is surface conductance,
+# so the two differ by the salt wedge.
+[[isohalines]]
+id = "x2_bed"
+reach = "bay"
+along = "x2"
+field = "salinity"
+layer = "bed"
+threshold = 2.0  # psu
+
 # Stations shown with their latest readings: water temperature, conductance
 # (surface and near the bed), dissolved oxygen, turbidity and flow, whichever
 # each measures. All are asked of CDEC in one request per duration. `duration`

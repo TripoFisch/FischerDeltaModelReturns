@@ -1,0 +1,52 @@
+# The islands a what-if may breach (#130; fdmr_runner.whatif, fdmr_plugins.dsm2.breach).
+# Data only. Each island: its area against level (here a flat floor of one
+# area, as DWR's own DSM2 run of it took it), where its breach opens (a DSM2
+# node of the channel it borders), and the breach's width, bottom and weir
+# coefficient. Levels are m NAVD88, the datum of DWR's DSM2 grid now
+# (ref:dwr_csdp_navd88); a level stated on NGVD29 is shifted by NOAA's NCAT
+# (VERTCON, ref:ngs_ncat) at the island.
+#
+# More sites (Sherman Island, Webb Tract, Bacon Island) wait on checked
+# sources for their floors and breaches (#157); a whole-Delta hindcast of the
+# 2004 flood is #158.
+
+# Upper and Lower Jones Tract, which flooded together through one breach on
+# 3 June 2004: Upper Jones's west levee on Middle River, near Woodward Island
+# (ref:dwr2009jonestract, pp. 1-1 to 1-2). They are one basin here, as in
+# DWR's DSM2 run of the flood (ref:mierzwa2005jones, Fig. 3.3: one reservoir,
+# 522.72 million ft2, bottom -14.0 ft NGVD, at node 118). 12,000 acres
+# (Upper 6,200, Lower 5,800; ref:dwr2009jonestract p. 1-2); it took in about
+# 150 to 200 thousand acre-feet in three days, at 12 to 16 ft deep (p. 1-4).
+#
+# Checked on our own solver alone (29 Nov 2026), the breach's node held to
+# Middle River's tide in June 2004 (-1 to 4 ft NGVD, ref:mierzwa2005jones
+# section 3.6): it takes in 179 thousand acre-feet in three days and 186 by the
+# fourth, then rises and falls 0.25 m with each tide, against 150 to 200 in
+# three days and about 1 ft (ref:dwr2009jonestract p. 1-4). Its first day's
+# inflow, 49,000 cfs, is above DWR's run's 31,600 (ref:mierzwa2005jones): a
+# held tide does not draw down, as the Delta's channels did (by more than 1 ft
+# on the San Joaquin, ref:dwr2009jonestract p. 1-5). A whole-Delta hindcast of
+# 2004 is the check still to make.
+[island.jones_tract]
+name = "Upper and Lower Jones Tract"
+area_m2 = { value = 48_562_471.0, source = "ref:dwr2009jonestract", note = "12,000 acres" }
+# -14.0 ft NGVD29 (ref:mierzwa2005jones) = -4.267 m; NCAT's shift at the
+# tract's middle (37.939 N, 121.496 W) is +0.674 m (ref:ngs_ncat, 29 Nov 2026).
+floor_m = { value = -3.593, source = "ref:mierzwa2005jones", note = "-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat" }
+centre = { lon = -121.496, lat = 37.939, source = "ref:dwr2009jonestract", note = "between the two tracts, either side of the railroad embankment (p. 1-2)" }
+
+[island.jones_tract.breach]
+# DWR's node for the breach (ref:mierzwa2005jones); in the published grid it
+# lies 187 m from DWR's record of the 2004 break (37.92185 N, 121.51842 W,
+# ref:dwr_levee_breaks).
+node = 118
+width_m = { value = 91.44, source = "ref:dwr2009jonestract", note = "the 300-foot breach (p. iii, pp. 1-1, 1-6)" }
+# The breach scoured a hole 50 ft deep in its middle (ref:dwr2009jonestract,
+# p. 1-6), below the island's floor: its bottom is taken at the floor.
+invert_m = { value = -3.593, source = "ref:dwr2009jonestract", note = "at the island's floor: the breach scoured below it (p. 1-6)" }
+# DWR's coefficient for its own breached-levee weirs in the Delta (Decker
+# Island's, oprule_hist_restoration.inp and gate_std_delta_grid.inp in
+# ref:dwr2026dsm2input). Not yet checked against the 2004 flood (DWR's run
+# calibrated a reservoir connection instead, coefficient 2000).
+coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
+open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "as DWR ramps Decker Island's breaches open (120 min there); FDMR's choice of an hour for a failure" }

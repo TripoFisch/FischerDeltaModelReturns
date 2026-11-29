@@ -186,6 +186,28 @@ async function get(name) {
     h += `<h3>${esc(r.id)} (${esc(r.kind)})</h3>` + keys.map((k) => `<h3>${esc(r.id)} · ${esc(k)}</h3>` + anything(r[k])).join("");
   }
 
+  // What the Bay draws in and what leaves for good (#110).
+  for (const r of index.reaches.filter((x) => x.exchange)) {
+    const ex = await get(`${r.id}/${r.exchange}`);
+    if (!ex) continue;
+    h += `<h2>6b. Exchange at ${esc(ex.mouth.name || "the mouth")} (${esc(r.id)}/${esc(r.exchange)})</h2><p>Parcel runs on the published fields (${esc(ex.views)}), ${esc(ex.from)} to ${esc(ex.to)}, built ${esc(ex.built)}. Return fraction: the share of each ebb's water back inside at the end of the next floods; water that leaves past the mesh's open sea (its own boundary, or the line where a coastal reach takes over) cannot come back in these runs.</p>`;
+    h += table(ex.tides.map((t) => ({ ebb: t.ebb_start, "volume, Mm³": Math.round(t.ebb_volume_m3 / 1e6), "after 1 flood": t.returned[0], "after 2": t.returned[1], "after 3": t.returned[2],
+      "tidal range, m": t.tidal_range_m, "outflow, m³/s": t.outflow_m3s, "alongshore wind, m/s": t.alongshore_wind_ms })));
+    const c = ex.catchment || {};
+    if (c.floods) h += `<p>The flood's catchment, ${fmt(c.floods)} floods, ${fmt(c.parcels)} parcels: share beyond the open sea by lag (h): ${esc(JSON.stringify(c.beyond_open_sea))}; from another reach: ${esc(JSON.stringify(c.from_other_reach))}.</p>`;
+    if (ex.age && ex.age.length) h += "<p>Water age: where each bay's water entered the mesh, traced back over the record.</p>" + table(ex.age.map((a) => ({ bay: a.bay, "from the sea": a.from_sea, "from another reach": a.from_other_reach,
+      "older than the record": a.older_than_record, "median age from the sea, days": a.age_from_sea_days ? a.age_from_sea_days.median : "" })));
+    if (ex.salinity_check && ex.salinity_check.length) h += "<p>The ocean's share of each bay's water from its salinity (river water taken as fresh), beside the parcels' share traced to the sea (a lower bound: water older than the record is not traced).</p>" + table(ex.salinity_check);
+  }
+
+  // What floats, on our engine and on OpenDrift, on cases with exact answers (#114).
+  const xc = await fetch("spill_crosscheck.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (xc) {
+    h += `<h2>6c. What floats, beside OpenDrift ${esc(xc.opendrift)} (spill_crosscheck.json)</h2><p>${esc(xc.note)} Distances in metres after ${esc(xc.hours)} hours; the method: tools/validation/spill_crosscheck.</p>`;
+    h += table(Object.entries(xc.cases).map(([k, c]) => ({ case: k, "exact, m": c.exact_m.map((v) => Math.round(v)).join(", "), "ours, m": c.ours_m.join(", "), "OpenDrift, m": c.opendrift_m.join(", "),
+      "ours from exact": c.ours_from_exact_m, "OpenDrift from exact": c.opendrift_from_exact_m, "ours from OpenDrift": c.ours_from_opendrift_m })));
+  }
+
   // Our own solver run beside HYDRO over the Delta run's last days (#120).
   h += "<h2>7. Our own solver beside HYDRO (shadow.json)</h2>";
   const sh = await get("shadow.json");

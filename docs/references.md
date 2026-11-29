@@ -15,10 +15,10 @@ Checked: Crossref record of the DOI, 26 Nov 2026; parameters read from the full 
 Used in:
 
 - `python/fdmr_plugins/dsm2/sediment.py:16`: Roelvink and Jaffe (2015, ref:achete2015), whose calibrated values the region gives
-- `python/fdmr_plugins/registry.py:166`: "Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 "
-- `python/fdmr_plugins/registry.py:174`: "(ref:achete2015, runner/dsm2/gtm-sediment.patch)",
-- `python/fdmr_plugins/registry.py:196`: "Settling at ws / depth as the channels' (ref:achete2015); burial by accretion over the mixed "
-- `python/fdmr_runner/delta.py:171`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
+- `python/fdmr_plugins/registry.py:175`: "Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 "
+- `python/fdmr_plugins/registry.py:183`: "(ref:achete2015, runner/dsm2/gtm-sediment.patch)",
+- `python/fdmr_plugins/registry.py:205`: "Settling at ws / depth as the channels' (ref:achete2015); burial by accretion over the mixed "
+- `python/fdmr_runner/delta.py:176`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
 - `regions/sf-bay-delta/blocks/delta.toml:36`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
 - `regions/sf-bay-delta/blocks/delta.toml:38`: turbidity_to_ssc = { file = "dsm2.toml", at = "sediment.water", source = "ref:achete2015" }
 - `regions/sf-bay-delta/dsm2.toml:686`: Jaffe (2015, ref:achete2015, section 3.1 and table 1),
@@ -45,11 +45,22 @@ Checked: Report read, Table 5, 29 Nov 2026
 
 Used in:
 
-- `substances/substances.toml:219`: suspended matter (Allison and Allison 2005, ref:allison2005, Table 5: the
-- `substances/substances.toml:242`: kd = { value = 50_119.0, source = "ref:allison2005" }  # 10^4.7 L/kg
-- `substances/substances.toml:243`: sources = ["ref:allison2005", "ref:epa2002criteria"]
-- `substances/substances.toml:256`: kd = { value = 199_526.0, source = "ref:allison2005" }  # 10^5.3 L/kg, mercury(II)
-- `substances/substances.toml:257`: sources = ["ref:allison2005", "ref:epa2001mehg"]
+- `substances/substances.toml:268`: suspended matter (Allison and Allison 2005, ref:allison2005, Table 5: the
+- `substances/substances.toml:291`: kd = { value = 50_119.0, source = "ref:allison2005" }  # 10^4.7 L/kg
+- `substances/substances.toml:292`: sources = ["ref:allison2005", "ref:epa2002criteria"]
+- `substances/substances.toml:305`: kd = { value = 199_526.0, source = "ref:allison2005" }  # 10^5.3 L/kg, mercury(II)
+- `substances/substances.toml:306`: sources = ["ref:allison2005", "ref:epa2001mehg"]
+
+## anderson1982
+
+Anderson, B. D. O. (1982). Reverse-time diffusion equation models. Stochastic Processes and their Applications 12(3), 313-326. https://doi.org/10.1016/0304-4149(82)90051-5
+
+Checked: Crossref record of the DOI, 29 Nov 2026
+
+Used in:
+
+- `crates/fdmr-compute/src/mesh/mod.rs:1051`: ref:anderson1982; the well-mixed condition, Thomson 1987,
+- `python/fdmr_plugins/registry.py:238`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## usgs_wdr1983
 
@@ -99,7 +110,7 @@ Checked: MDPI article page, 28 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:629`: "Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit "
+- `python/fdmr_plugins/registry.py:671`: "Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit "
 
 ## barnard2006
 
@@ -138,7 +149,7 @@ Checked: The report read (Table 5.1 and section 5), 27 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:280`: "ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; "
+- `python/fdmr_plugins/registry.py:303`: "ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; "
 - `regions/sf-bay-delta/blooms.toml:41`: ref:bergsutula2015, Table 5.1, p. 49). Below the first: unlikely; between:
 
 ## boumagregson2024
@@ -164,22 +175,22 @@ Checked: Page images read, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:30`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
-- `crates/fdmr-math/src/fate.rs:389`: (ref:bowie1985, p. 126; `arrhenius`).
-- `crates/fdmr-math/src/fate.rs:408`: Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,
-- `crates/fdmr-math/src/fate.rs:413`: 1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)
-- `python/fdmr_plugins/registry.py:296`: "Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)",
-- `python/fdmr_plugins/registry.py:309`: "(ref:bowie1985, p. 159)",
-- `python/fdmr_plugins/registry.py:315`: "(ref:bowie1985, p. 126)",
-- `python/fdmr_plugins/registry.py:320`: "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
-- `python/fdmr_plugins/registry.py:673`: "sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the "
-- `substances/substances.toml:108`: 1968, in Bowie et al. 1985 p. 145, ref:bowie1985) with theta 1.047 (p. 141).
-- `substances/substances.toml:129`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
-- `substances/substances.toml:135`: k20_per_day = { value = 0.39, source = "ref:bowie1985" }
-- `substances/substances.toml:136`: theta = { value = 1.047, source = "ref:bowie1985" }
-- `substances/substances.toml:144`: k20_per_day = { value = 0.75, source = "ref:bowie1985", note = "the geometric middle of the 0.1-5.7/d range for rivers (Table 3-22): a choice to replace with a local rate" }
-- `substances/substances.toml:145`: theta = { value = 1.085, source = "ref:bowie1985" }
-- `substances/substances.toml:146`: oxygen = { value = 4.57, source = "ref:bowie1985" }
-- `substances/substances.toml:155`: theta = { value = 1.024, source = "ref:bowie1985" }
+- `crates/fdmr-math/src/fate.rs:396`: (ref:bowie1985, p. 126; `arrhenius`).
+- `crates/fdmr-math/src/fate.rs:415`: Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,
+- `crates/fdmr-math/src/fate.rs:420`: 1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)
+- `python/fdmr_plugins/registry.py:322`: "Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)",
+- `python/fdmr_plugins/registry.py:335`: "(ref:bowie1985, p. 159)",
+- `python/fdmr_plugins/registry.py:341`: "(ref:bowie1985, p. 126)",
+- `python/fdmr_plugins/registry.py:346`: "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
+- `python/fdmr_plugins/registry.py:715`: "sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the "
+- `substances/substances.toml:119`: 1968, in Bowie et al. 1985 p. 145, ref:bowie1985) with theta 1.047 (p. 141).
+- `substances/substances.toml:178`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+- `substances/substances.toml:184`: k20_per_day = { value = 0.39, source = "ref:bowie1985" }
+- `substances/substances.toml:185`: theta = { value = 1.047, source = "ref:bowie1985" }
+- `substances/substances.toml:193`: k20_per_day = { value = 0.75, source = "ref:bowie1985", note = "the geometric middle of the 0.1-5.7/d range for rivers (Table 3-22): a choice to replace with a local rate" }
+- `substances/substances.toml:194`: theta = { value = 1.085, source = "ref:bowie1985" }
+- `substances/substances.toml:195`: oxygen = { value = 4.57, source = "ref:bowie1985" }
+- `substances/substances.toml:204`: theta = { value = 1.024, source = "ref:bowie1985" }
 
 ## brand2015
 
@@ -189,7 +200,21 @@ Checked: USGS Publications Warehouse record, 28 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:613`: "South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)",
+- `python/fdmr_plugins/registry.py:655`: "South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)",
+
+## breivik2012
+
+Breivik, Ø., Allen, A. A., Maisondieu, C., Roth, J.-C., and Forest, B. (2012). The leeway of shipping containers at different immersion levels. Ocean Dynamics 62(5), 741-752. https://doi.org/10.1007/s10236-012-0522-z
+
+*Table 3: downwind leeway of full 20-ft containers, 0.92% (Iroise Sea) and 1.25% (Andfjord) of the wind at 10 m; a scaled 40-ft container, 1.79%; an empty 20-ft container weighs 2,229 kg. Read in its preprint, arXiv:1201.0603.*
+
+Checked: Preprint read 29 Nov 2026
+
+Used in:
+
+- `substances/substances.toml:163`: amount = { unit = "kg", default = 22290.0 }  # ten empty 20-ft containers at 2,229 kg (ref:breivik2012)
+- `substances/substances.toml:168`: leeway = { range = [0.009, 0.018], source = "ref:breivik2012" }
+- `substances/substances.toml:169`: sources = ["ref:breivik2012"]
 
 ## brown1987qual2e
 
@@ -283,8 +308,11 @@ Checked: Feature service queried for the Bay and the Delta, 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/assumptions.html:113`: <tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td><b>None is assigned yet</b>, so no oil strands in this region: what meets the sh
-- `regions/sf-bay-delta/banks.toml:9`: them (ref:cdfw_ds3115). Each class maps to a bank type directly
+- `python/fdmr_plugins/registry.py:230`: "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
+- `regions/sf-bay-delta/assumptions.html:115`: <tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td><b>None is assigned yet</b>, so no oil strands in this region: what meets the sh
+- `regions/sf-bay-delta/banks.toml:11`: them (ref:cdfw_ds3115). Each class maps to a bank type directly
+- `regions/sf-bay-delta/banks.toml:26`: CDFW's statewide layer (ref:cdfw_ds3115, CC BY 4.0), fetched off-cycle by
+- `regions/sf-bay-delta/banks.toml:35`: ref = "ref:cdfw_ds3115"
 
 ## dwr1974b200v2
 
@@ -352,6 +380,7 @@ Used in:
 
 - `regions/sf-bay-delta/flood_stages.toml:16`: on NAVD88 (DWR, ref:dwr_csdp_navd88); the model's level checks against
 - `regions/sf-bay-delta/flood_stages.toml:21`: delta = { datum = "NAVD88", source = "ref:dwr_csdp_navd88" }
+- `regions/sf-bay-delta/islands.toml:6`: (ref:dwr_csdp_navd88); a level stated on NGVD29 is shifted by NOAA's NCAT
 
 ## dwr2019ar
 
@@ -378,6 +407,18 @@ Checked: Quoted in FDMR's research notes (a research agent read the page), 29 No
 Used in:
 
 - `regions/sf-bay-delta/places.toml:32`: tule_red = { kind = "tidal-wetland", source = "ref:dwr2019tulered" }
+
+## dwr_levee_breaks
+
+California Department of Water Resources (2020). i12 Levee Breaks Historic. California Natural Resources Agency, on data.gov (CC-BY). https://catalog.data.gov/dataset/i12-levee-breaks-historic
+
+*Points where Delta levees have failed, with the year: the 2004 Jones Tract break at 37.92185 N, 121.51842 W (#130).*
+
+Checked: Feature read from DWR's map service by the #130 session's research, 29 Nov 2026; not re-read
+
+Used in:
+
+- `regions/sf-bay-delta/islands.toml:41`: ref:dwr_levee_breaks).
 
 ## dwr_i17_swp
 
@@ -459,8 +500,8 @@ Used in:
 - `python/fdmr_plugins/registry.py:128`: "rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 "
 - `python/fdmr_plugins/registry.py:133`: "California DWR, DSM2 QUAL (ref:dsm2)", "fdmr_plugins.dsm2.study"),
 - `python/fdmr_plugins/registry.py:141`: "values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)",
-- `python/fdmr_plugins/registry.py:154`: "California DWR, DSM2 QUAL (heat; ref:dsm2)", "fdmr_plugins.dsm2.temperature")],
-- `python/fdmr_plugins/registry.py:167`: "(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
+- `python/fdmr_plugins/registry.py:163`: "California DWR, DSM2 QUAL (heat; ref:dsm2)", "fdmr_plugins.dsm2.temperature")],
+- `python/fdmr_plugins/registry.py:176`: "(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
 - `python/fdmr_plugins/transport/__init__.py:16`: QUAL assumes within a channel (ref:dsm2, qual/route.f90): over a step, each
 - `python/fdmr_plugins/transport/__init__.py:28`: DQ = |DQQ Q| / dx; DSM2's channel table gives DQQ, ref:dsm2 and
 - `regions/rhine-meuse/tidal.toml:28`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
@@ -483,14 +524,22 @@ Checked: Release notes and the barrier's and the Suisun gates' series read from 
 Used in:
 
 - `docs/contract.md:25`: basin = { file = "basins/franks_tract.csv", source = "ref:dwr2026dsm2input" }
+- `docs/contract.md:25`: basin = { file = "basins/franks_tract.csv", source = "ref:dwr2026dsm2input" }
+- `docs/contract.md:25`: basin = { file = "basins/franks_tract.csv", source = "ref:dwr2026dsm2input" }
+- `python/fdmr_plugins/dsm2/breach.py:6`: in DWR's historical inputs, `oprule_hist_restoration.inp`; ref:dwr2026dsm2input):
 - `python/fdmr_plugins/dsm2/driver.py:50`: historical grid and its stage boundary are on NAVD88 (ref:dwr2026dsm2input),
 - `python/fdmr_plugins/dsm2/driver.py:73`: DATUM = "NAVD88"  # DWR's historical DSM2 grid (ref:dwr2026dsm2input)
 - `python/fdmr_plugins/registry.py:128`: "rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 "
 - `python/fdmr_plugins/registry.py:141`: "values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)",
 - `python/fdmr_plugins/registry.py:146`: "DWR's DSM2 inputs (ref:dwr2026dsm2input), as QUAL takes them",
-- `python/fdmr_plugins/registry.py:159`: "DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily "
+- `python/fdmr_plugins/registry.py:168`: "DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily "
 - `python/fdmr_plugins/transport/__init__.py:29`: ref:dwr2026dsm2input): a dispersion coefficient K = lambda |u|. No
 - `python/fdmr_plugins/transport/land.py:10`: inputs give each drain a fixed seasonal cycle (ref:dwr2026dsm2input), as
+- `python/tests/test_whatif.py:277`: area_m2 = { value = 2.5e7, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:278`: floor_m = { value = -4.0, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:282`: width_m = { value = 100.0, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:283`: invert_m = { value = -2.0, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:284`: coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/blocks/delta.toml:24`: inputs = { file = "dsm2.toml", at = "inputs", source = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/blocks/delta.toml:26`: reference_year = { file = "dsm2.toml", at = "reference_year", source = "ref:dwr2026dsm2input", note = "every input with no live feed takes DWR's values for the same day of this year" }
 - `regions/sf-bay-delta/blocks/delta.toml:31`: island_water_use = { file = "dsm2.toml", at = "depletion", source = ["ref:usbr_cvo", "ref:dwr2026dsm2input"] }
@@ -502,6 +551,9 @@ Used in:
 - `regions/sf-bay-delta/blocks/delta.toml:161`: supplied = { discharge = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/blocks/delta.toml:171`: supplied = { discharge = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/experiments.toml:2`: Delta, each run on DWR's historical inputs (ref:dwr2026dsm2input) once as it
+- `regions/sf-bay-delta/islands.toml:49`: ref:dwr2026dsm2input). Not yet checked against the 2004 flood (DWR's run
+- `regions/sf-bay-delta/islands.toml:51`: coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
+- `regions/sf-bay-delta/islands.toml:52`: open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "as DWR ramps Decker Island's breaches open (120 min there); FDMR's choice of an hour for a failure" }
 - `tools/validation/flooded_ground/network.py:5`: 1. A run folder of DWR's historical study (ref:dwr2026dsm2input) for
 
 ## dwr_swp_delta
@@ -541,6 +593,52 @@ Used in:
 - `regions/sf-bay-delta/vegetation.toml:14`: Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation): stem diameter D 0.02 m,
 - `regions/sf-bay-delta/vegetation.toml:23`: drag = { value = 0.06, unit = "1/m", source = ["ref:dwr_bdschism_vegetation", "ref:schism_vegetation"] }  # 0.02 m x 30 per m2 x 0.20 / 2
 - `tools/validation/solver/README.md:407`: The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):
+
+## dwr_deltacd
+
+California Department of Water Resources, Delta Modeling Section (2026). DeltaCD: Delta channel depletion (DETAW and DCD in Python). GitHub, CADWRDeltaModeling/deltacd, commit 165022f (29 Oct 2026). https://github.com/CADWRDeltaModeling/deltacd
+
+*DWR's model of the Delta's and Suisun Marsh's island water use: DETAW's daily root-zone water balance per subarea and crop, and DCD's diversions, seepage and drainage per DSM2 node, which DSM2's channel depletion inputs come from. Its inputs give each subarea's acreage and soil (lowland or upland; 168 Delta subareas, 680,266 acres; 15 Suisun Marsh subareas, 114,242 acres), the share of its drainage reaching each DSM2 node (drainage_factors_*.csv), and per crop the root depth and available water (crop tables: AW 0.22 lowland, 0.16 upland; root depths 305 to 1829 mm; the duck pond 1524 mm). Its published land-use tables stop in 1932 (tests/testinputs). The land units' areas and stores (#128) are built from these.*
+
+Checked: Files read from the commit, 29 Nov 2026: docsrc/dcd.rst, docsrc/detaw.rst, tests/testinputs/inputs (subarea_info, drainage_factors, crop_info_noncritical, noncritical_suisun)
+
+Used in:
+
+- `python/fdmr_plugins/registry.py:159`: "DETAW (ref:dwr_deltacd); the balance Rath, Hutton and Roy 2025 enforce by passes "
+- `python/fdmr_plugins/transport/land.py:29`: times its root depth, ref:dwr_deltacd), well mixed: what the unit takes
+- `python/fdmr_plugins/transport/land.py:38`: (DWR's DCD, ref:dwr_deltacd); the store holds its size, as a root zone
+- `regions/sf-bay-delta/land.toml:4`: DWR's DeltaCD, ref:dwr_deltacd). What it takes and returns (diversion,
+- `regions/sf-bay-delta/land.toml:21`: rain, DCD's leach water and groundwater rates (ref:dwr_deltacd). New types
+- `regions/sf-bay-delta/land.toml:29`: available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:29`: available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:32`: root_depth = { lowland = { value = 1.219, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:32`: root_depth = { lowland = { value = 1.219, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:37`: available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:37`: available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:39`: root_depth = { lowland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
+- `regions/sf-bay-delta/land.toml:39`: root_depth = { lowland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
+- `tools/land_units.py:2`: soil, from DWR's DeltaCD inputs (ref:dwr_deltacd), into
+- `tools/land_units.py:51`: "source": f"ref:dwr_deltacd: https://github.com/{REPO}/tree/{COMMIT}/{FILES} "
+
+## dwr2009jonestract
+
+California Department of Water Resources, Division of Environmental Services (2009). Jones Tract Flood Water Quality Investigations. California Department of Water Resources, Sacramento. https://emp.baydeltalive.com/assets/eec462358f80cc8d9910bfda974fa6f4/application/pdf/JonesTractFloodWaterQuality.pdf
+
+*The 3 June 2004 levee failure: a 300-foot breach on Middle River into Upper Jones Tract (6,200 acres), Lower Jones (5,800 acres) flooding with it, a 12,000-acre lake of 150 to 200 thousand acre-feet in about three days, a 50-foot scour hole in the breach; the salinity and stage seen at Victoria Canal, Clifton Court, Antioch and Bacon Island as it filled (#130).*
+
+Checked: Text read from the PDF, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/islands.toml:15`: (ref:dwr2009jonestract, pp. 1-1 to 1-2). They are one basin here, as in
+- `regions/sf-bay-delta/islands.toml:18`: (Upper 6,200, Lower 5,800; ref:dwr2009jonestract p. 1-2); it took in about
+- `regions/sf-bay-delta/islands.toml:25`: three days and about 1 ft (ref:dwr2009jonestract p. 1-4). Its first day's
+- `regions/sf-bay-delta/islands.toml:28`: on the San Joaquin, ref:dwr2009jonestract p. 1-5). A whole-Delta hindcast of
+- `regions/sf-bay-delta/islands.toml:32`: area_m2 = { value = 48_562_471.0, source = "ref:dwr2009jonestract", note = "12,000 acres" }
+- `regions/sf-bay-delta/islands.toml:36`: centre = { lon = -121.496, lat = 37.939, source = "ref:dwr2009jonestract", note = "between the two tracts, either side of the railroad embankment (p. 1-2)" }
+- `regions/sf-bay-delta/islands.toml:43`: width_m = { value = 91.44, source = "ref:dwr2009jonestract", note = "the 300-foot breach (p. iii, pp. 1-1, 1-6)" }
+- `regions/sf-bay-delta/islands.toml:44`: The breach scoured a hole 50 ft deep in its middle (ref:dwr2009jonestract,
+- `regions/sf-bay-delta/islands.toml:46`: invert_m = { value = -3.593, source = "ref:dwr2009jonestract", note = "at the island's floor: the breach scoured below it (p. 1-6)" }
 
 ## hartman2024edb
 
@@ -767,19 +865,19 @@ Used in:
 - `crates/fdmr-compute/src/network/sediment.rs:18`: (Chapra 1997, ref:chapra1997); that share's parcels settle and are
 - `crates/fdmr-math/src/fate.rs:22`: Chapra 1997, ref:chapra1997);
 - `crates/fdmr-math/src/fate.rs:26`: Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and
-- `crates/fdmr-math/src/fate.rs:369`: 1997, ref:chapra1997).
-- `crates/fdmr-math/src/fate.rs:380`: its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
+- `crates/fdmr-math/src/fate.rs:376`: 1997, ref:chapra1997).
+- `crates/fdmr-math/src/fate.rs:387`: its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
 - `python/fdmr_plugins/registry.py:75`: "Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); "
-- `python/fdmr_plugins/registry.py:173`: "Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run "
-- `python/fdmr_plugins/registry.py:255`: "Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)", "fdmr_plugins.canal carried")],
-- `python/fdmr_plugins/registry.py:290`: "decay": [Maths("first-order", "First-order decay by half-life", "First-order reaction kinetics (Chapra 1997, ref:chapra1997)",
-- `python/fdmr_plugins/registry.py:296`: "Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)",
-- `python/fdmr_plugins/registry.py:308`: "Streeter-Phelps, Chapra 1997 Lectures 19-21 (ref:chapra1997); 4.57 g O2 per g N nitrified "
+- `python/fdmr_plugins/registry.py:182`: "Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run "
+- `python/fdmr_plugins/registry.py:278`: "Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)", "fdmr_plugins.canal carried")],
+- `python/fdmr_plugins/registry.py:316`: "decay": [Maths("first-order", "First-order decay by half-life", "First-order reaction kinetics (Chapra 1997, ref:chapra1997)",
+- `python/fdmr_plugins/registry.py:322`: "Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)",
+- `python/fdmr_plugins/registry.py:334`: "Streeter-Phelps, Chapra 1997 Lectures 19-21 (ref:chapra1997); 4.57 g O2 per g N nitrified "
 - `python/fdmr_plugins/river_routing/heat.py:5`: (1997, ref:chapra1997, Surface Water-Quality Modeling, Lecture 30, "Heat budgets"):
 - `python/fdmr_plugins/river_routing/heat.py:38`: ALBEDO = 0.06  # share of sunlight the water reflects, about 6 % (Chapra 1997, Lecture 30, ref:chapra1997)
 - `python/fdmr_plugins/river_routing/heat.py:39`: EMISSIVITY = 0.97  # water's long-wave emissivity (Chapra 1997, Lecture 30, ref:chapra1997)
-- `substances/substances.toml:107`: ref:chapra1997), broken down at k1 = 0.39/d for raw wastewater (Fair et al.
-- `substances/substances.toml:129`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+- `substances/substances.toml:118`: ref:chapra1997), broken down at k1 = 0.39/d for raw wastewater (Fair et al.
+- `substances/substances.toml:178`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
 
 ## chapra2008qual2k
 
@@ -792,15 +890,15 @@ Checked: The manual's title page read, 26 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:28`: QUAL2K gives them (ref:chapra2008qual2k);
-- `crates/fdmr-math/src/fate.rs:388`: ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
-- `crates/fdmr-math/src/fate.rs:399`: (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
+- `crates/fdmr-math/src/fate.rs:395`: ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
+- `crates/fdmr-math/src/fate.rs:406`: (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
 - `python/fdmr_plugins/registry.py:75`: "Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); "
-- `python/fdmr_plugins/registry.py:314`: "O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 "
-- `python/fdmr_plugins/registry.py:347`: "APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)",
+- `python/fdmr_plugins/registry.py:340`: "O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 "
+- `python/fdmr_plugins/registry.py:373`: "APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)",
 - `python/fdmr_plugins/river_routing/heat.py:10`: 2008, ref:chapra2008qual2k, QUAL2K documentation, after TVA 1972, ref:tva1972);
 - `python/fdmr_plugins/river_routing/heat.py:42`: CLOUD_LONGWAVE = 0.17  # sky long-wave times (1 + 0.17 C^2) for cloud C (QUAL2K, ref:chapra2008qual2k, after TVA 1972, ref:tva1972)
-- `substances/substances.toml:111`: (QUAL2K eq. 156, ref:chapra2008qual2k), theta 1.024 (Bowie et al. p. 126).
-- `substances/substances.toml:129`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+- `substances/substances.toml:122`: (QUAL2K eq. 156, ref:chapra2008qual2k), theta 1.024 (Bowie et al. p. 126).
+- `substances/substances.toml:178`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
 
 ## chen2003fvcom
 
@@ -810,7 +908,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:203`: "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)", "fdmr_plugins.fvcom")],
+- `python/fdmr_plugins/registry.py:212`: "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)", "fdmr_plugins.fvcom")],
 
 ## chow1959
 
@@ -820,12 +918,12 @@ Checked: The reprint's publisher page, 26 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:456`: ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
+- `crates/fdmr-math/src/fate.rs:463`: ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
 - `python/fdmr_plugins/registry.py:64`: "Chow 1959, Open-Channel Hydraulics, chapters 5-6 (ref:chow1959); each region's width, slope and roughness "
-- `python/fdmr_plugins/registry.py:182`: "(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); "
-- `python/fdmr_plugins/registry.py:205`: "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
-- `python/fdmr_plugins/registry.py:241`: "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
-- `python/fdmr_plugins/registry.py:253`: "Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)", "fdmr_plugins.canal, fdmr_runner.canals")],
+- `python/fdmr_plugins/registry.py:191`: "(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); "
+- `python/fdmr_plugins/registry.py:214`: "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
+- `python/fdmr_plugins/registry.py:264`: "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
+- `python/fdmr_plugins/registry.py:276`: "Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)", "fdmr_plugins.canal, fdmr_runner.canals")],
 - `python/fdmr_plugins/river_routing/channel.py:147`: (wide channel: hydraulic radius taken as depth; Chow 1959, ref:chow1959,
 - `python/fdmr_plugins/river_routing/model.py:26`: WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment
 - `regions/rhine-meuse/tidal.toml:315`: ref:chow1959).
@@ -853,6 +951,7 @@ Checked: Read 29 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/bay.toml:174`: Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142: significant height,
 - `regions/sf-bay-delta/offshore_sources.toml:75`: 5. Waves. The San Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142):
 
 ## colborne2022
@@ -888,8 +987,8 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/fvcom/extend.py:23`: du/dt = tau/(rho H) - u/T (Csanady 1982, ref:csanady1982, ch. 7): the current
-- `python/fdmr_plugins/registry.py:214`: "stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); "
-- `python/fdmr_plugins/registry.py:248`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
+- `python/fdmr_plugins/registry.py:223`: "stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); "
+- `python/fdmr_plugins/registry.py:271`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
 
 ## cunge1980
 
@@ -900,7 +999,7 @@ Checked: Open Library edition record OL4421427M (authors, publisher, year, pages
 Used in:
 
 - `crates/fdmr-math/src/saint_venant/mod.rs:3`: Holly and Verwey (1980, ref:cunge1980) and in the USGS's FOURPT
-- `docs/specification.md:503`: Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi
+- `docs/specification.md:513`: Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi
 - `python/fdmr_plugins/registry.py:127`: "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and "
 
 ## cuthill1969
@@ -912,6 +1011,20 @@ Checked: Crossref record of the DOI, 28 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/saint_venant/banded.rs:4`: ref:cuthill1969). Row interchanges widen the upper band by the lower
+
+## dagestad2018
+
+Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B. (2018). OpenDrift v1.0: a generic framework for trajectory modelling. Geoscientific Model Development 11(4), 1405-1420. https://doi.org/10.5194/gmd-11-1405-2018
+
+*OceanDrift, run as a separate program (GPL version 2 only) for the #114 cross-check: wind drift factor times the wind at 10 m, surface Stokes drift and the current added, Runge-Kutta or Euler steps. Version 1.14.12 used.*
+
+Checked: Code read (v1.14.12) and citation confirmed by DOI, 29 Nov 2026
+
+Used in:
+
+- `tools/validation/spill_crosscheck/README.md:3`: A cross-check of how the engine moves what floats: windage and the waves' Stokes drift on top of the surface current. It is run against OpenDrift's OceanDrift (Dagestad et al. 2018, ref:dagestad2018),
+- `tools/validation/spill_crosscheck/run.py:8`: ref:dagestad2018), run as a separate program (theirs.py, in OPENDRIFT_PYTHON's
+- `tools/validation/spill_crosscheck/theirs.py:6`: ref:dagestad2018) is GPL version 2 only, which cannot be combined with our
 
 ## dartnell2014
 
@@ -935,8 +1048,8 @@ Checked: Crossref record of the DOI, 29 Nov 2026 (chapter IV, cubic spline inter
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:236`: "Cubic spline interpolation (de Boor 1978, ref:deboor1978); checked against the model's own hourly level "
-- `python/fdmr_plugins/roms/fields.py:18`: ref:deboor1978, ch. IV), which follows a 12.4-hour tide sampled every 3
+- `python/fdmr_plugins/registry.py:259`: "Cubic spline interpolation (de Boor 1978, ref:deboor1978); checked against the model's own hourly level "
+- `python/fdmr_plugins/roms/fields.py:21`: ref:deboor1978, ch. IV), which follows a 12.4-hour tide sampled every 3
 
 ## delong1997fourpt
 
@@ -970,7 +1083,7 @@ Used in:
 - `crates/fdmr-compute/src/mesh/mod.rs:18`: ref:dimou1993; Visser 1997, Marine Ecology Progress Series 158:275-281,
 - `crates/fdmr-math/src/parcel.rs:33`: well-mixed condition (Dimou and Adams 1993, ref:dimou1993; Visser 1997,
 - `crates/fdmr-math/src/parcel.rs:218`: depth H changes, ∇K + K ∇H / H (Dimou and Adams 1993, ref:dimou1993;
-- `python/fdmr_plugins/registry.py:287`: "(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)", "crates/fdmr-math parcel.rs, crates/fdmr-compute")],
+- `python/fdmr_plugins/registry.py:310`: "(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)", "crates/fdmr-math parcel.rs, crates/fdmr-compute")],
 
 ## dogliotti2015
 
@@ -982,7 +1095,7 @@ Checked: DOI record read; coefficients read from ACOLITE's defaults, 27 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:634`: "HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity "
+- `python/fdmr_plugins/registry.py:676`: "HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity "
 - `tools/validation/satellite_turbidity/README.md:7`: Turbidity from reflectance.** Dogliotti et al. 2015 (ref:dogliotti2015), with the coefficients ACOLITE uses.
 - `tools/validation/satellite_turbidity/hls_check.py:7`: Turbidity, FNU, by Dogliotti et al. (2015, ref:dogliotti2015):
 
@@ -1016,8 +1129,8 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/fvcom/mesh.py:411`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
-- `ui/src/compute/worker.ts:74`: Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal
+- `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
+- `ui/src/compute/worker.ts:76`: Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal
 
 ## etkin2007
 
@@ -1029,21 +1142,26 @@ Checked: Report read, pp. 14-15 and 124-125, 29 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:183`: "each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)",
-- `python/fdmr_plugins/registry.py:655`: "Etkin et al. 2007 Tables 4-6, ref:etkin2007)",
+- `python/fdmr_plugins/registry.py:192`: "each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)",
+- `python/fdmr_plugins/registry.py:231`: "and removal rates (substances/substances.toml, ref:etkin2007)",
+- `python/fdmr_plugins/registry.py:697`: "Etkin et al. 2007 Tables 4-6, ref:etkin2007)",
 - `substances/substances.toml:36`: ref:etkin2007, Tables 4-6) and the water takes it back at the shore's
-- `substances/substances.toml:58`: "marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
-- `substances/substances.toml:59`: "mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
-- `substances/substances.toml:60`: "sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
-- `substances/substances.toml:61`: "gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
-- `substances/substances.toml:77`: "marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
-- `substances/substances.toml:78`: "mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
-- `substances/substances.toml:79`: "sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
-- `substances/substances.toml:80`: "gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
-- `substances/substances.toml:94`: "marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
-- `substances/substances.toml:95`: "mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
-- `substances/substances.toml:96`: "sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
-- `substances/substances.toml:97`: "gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
+- `substances/substances.toml:67`: "marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
+- `substances/substances.toml:68`: "mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
+- `substances/substances.toml:69`: "sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
+- `substances/substances.toml:70`: "gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
+- `substances/substances.toml:87`: "marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
+- `substances/substances.toml:88`: "mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
+- `substances/substances.toml:89`: "sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
+- `substances/substances.toml:90`: "gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
+- `substances/substances.toml:105`: "marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
+- `substances/substances.toml:106`: "mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
+- `substances/substances.toml:107`: "sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
+- `substances/substances.toml:108`: "gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
+- `substances/substances.toml:148`: "marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
+- `substances/substances.toml:149`: "mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
+- `substances/substances.toml:150`: "sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
+- `substances/substances.toml:151`: "gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
 
 ## fingas2013
 
@@ -1058,13 +1176,14 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:24`: (Fingas 2013, ref:fingas2013);
 - `crates/fdmr-math/src/fate.rs:37`: How evaporation grows with time (Fingas 2013, ref:fingas2013): most oils
 - `crates/fdmr-math/src/fate.rs:47`: water's temperature T, °C (Fingas 2013, ref:fingas2013), up to `most`.
-- `python/fdmr_plugins/registry.py:301`: "Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; each oil's a and b from NOAA's ADIOS Oil "
+- `python/fdmr_plugins/registry.py:327`: "Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; each oil's a and b from NOAA's ADIOS Oil "
 - `substances/substances.toml:25`: on slicks 1.5 mm thick (ref:fingas2013, p. 112) and have no sourced
-- `substances/substances.toml:55`: sources = ["ref:adios_ec00507", "ref:fingas2013"]
-- `substances/substances.toml:72`: about three times faster at 15 C (ref:fingas2013, Table 2): diesels differ.
-- `substances/substances.toml:74`: sources = ["ref:adios_ec00567", "ref:fingas2013"]
-- `substances/substances.toml:90`: evaporation = { law = "logarithmic", a = 13.2, b = 0.21, most = 1.0, source = "ref:fingas2013" }  # Table 2, p. 112
-- `substances/substances.toml:91`: sources = ["ref:adios_ad02153", "ref:fingas2013"]
+- `substances/substances.toml:64`: sources = ["ref:adios_ec00507", "ref:fingas2013"]
+- `substances/substances.toml:82`: about three times faster at 15 C (ref:fingas2013, Table 2): diesels differ.
+- `substances/substances.toml:84`: sources = ["ref:adios_ec00567", "ref:fingas2013"]
+- `substances/substances.toml:101`: evaporation = { law = "logarithmic", a = 13.2, b = 0.21, most = 1.0, source = "ref:fingas2013" }  # Table 2, p. 112
+- `substances/substances.toml:102`: sources = ["ref:adios_ad02153", "ref:fingas2013"]
+- `substances/substances.toml:145`: sources = ["ref:adios_ec01955", "ref:fingas2013"]
 
 ## fischer1966
 
@@ -1095,7 +1214,7 @@ Checked: Scilit record of the DOI, 28 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:629`: "Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit "
+- `python/fdmr_plugins/registry.py:671`: "Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit "
 
 ## fischer1979
 
@@ -1108,14 +1227,27 @@ Used in:
 - `crates/fdmr-compute/src/network/banks.rs:56`: lateral mixing 0.6 d u* (Fischer et al. 1979, ref:fischer1979), u* by
 - `crates/fdmr-math/src/dispersion.rs:4`: Coastal Waters* (Academic Press, 1979; ref:fischer1979), chapter 5; Fischer,
 - `crates/fdmr-math/src/fate.rs:32`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
-- `crates/fdmr-math/src/fate.rs:438`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
-- `crates/fdmr-math/src/fate.rs:448`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
-- `python/fdmr_plugins/fvcom/mesh.py:411`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
-- `python/fdmr_plugins/fvcom/mesh.py:412`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
+- `crates/fdmr-math/src/fate.rs:445`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
+- `crates/fdmr-math/src/fate.rs:455`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
+- `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
+- `python/fdmr_plugins/fvcom/mesh.py:463`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/registry.py:90`: "Fischer, List, Koh, Imberger and Brooks 1979, Mixing in Inland and Coastal Waters, ch. 5 (ref:fischer1979)",
-- `python/fdmr_plugins/registry.py:181`: "Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law "
-- `python/fdmr_plugins/registry.py:286`: "Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term "
-- `ui/src/compute/worker.ts:75`: Waters, ref:fischer1979).
+- `python/fdmr_plugins/registry.py:190`: "Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law "
+- `python/fdmr_plugins/registry.py:237`: "ref:fischer1979); backward tracking with the advection reversed and the random walk's drift kept (Anderson 1982, "
+- `python/fdmr_plugins/registry.py:309`: "Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term "
+- `python/fdmr_runner/exchange.py:21`: 1979, ch. 7, give it, ref:fischer1979): each ebb's water is seeded on the
+- `ui/src/compute/worker.ts:77`: Waters, ref:fischer1979).
+
+## flesch1995
+
+Flesch, T. K., Wilson, J. D., and Yee, E. (1995). Backward-time Lagrangian stochastic dispersion models and their application to estimate gaseous emissions. Journal of Applied Meteorology 34(6), 1320-1332. https://doi.org/10.1175/1520-0450(1995)034<1320:BTLSDM>2.0.CO;2
+
+Checked: Crossref record of the DOI, 29 Nov 2026
+
+Used in:
+
+- `crates/fdmr-compute/src/mesh/mod.rs:1053`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
+- `python/fdmr_plugins/registry.py:238`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## frantzich2026ncro
 
@@ -1173,18 +1305,18 @@ Checked: Open Library ISBN record and library catalogue records, 26 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/series.rs:130`: A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by
+- `crates/fdmr-compute/src/series.rs:136`: A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
-- `crates/fdmr-py/src/lib.rs:109`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
-- `docs/format.md:126`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
+- `crates/fdmr-py/src/lib.rs:110`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
+- `docs/format.md:153`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
 - `python/fdmr_plugins/fvcom/correct.py:128`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `python/fdmr_plugins/fvcom/extend.py:78`: ref:godin1972), so of two closer than that the smaller (later in `names`)
 - `python/fdmr_plugins/measures.py:43`: ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),
 - `python/fdmr_plugins/measures.py:236`: """Godin's filter (ref:godin1972), the engine's own (fdmr_py.godin): the
-- `python/fdmr_plugins/registry.py:248`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
-- `python/fdmr_plugins/registry.py:265`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
-- `python/fdmr_runner/delta.py:312`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
+- `python/fdmr_plugins/registry.py:271`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
+- `python/fdmr_plugins/registry.py:288`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
+- `python/fdmr_runner/delta.py:317`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
 - `python/fdmr_runner/experiment.py:13`: (ref:godin1972), then each day's mean, as the agencies filter their gauges.
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `python/fdmr_runner/shadow.py:65`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
@@ -1210,7 +1342,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026; the text itself not read (its 
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:654`: "how much oil a metre of shore holds, by shore type and oil viscosity (Gundlach 1987, ref:gundlach1987, in "
+- `python/fdmr_plugins/registry.py:696`: "how much oil a metre of shore holds, by shore type and oil viscosity (Gundlach 1987, ref:gundlach1987, in "
 - `substances/substances.toml:35`: capacity, Gundlach 1987, ref:gundlach1987, as Etkin et al. 2007 give it,
 
 ## gupta2009
@@ -1339,7 +1471,7 @@ Checked: DataCite record of the DOI; full text read, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:272`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
+- `python/fdmr_plugins/registry.py:295`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
 - `regions/sf-bay-delta/fishing.toml:62`: migration_months = [11, 12, 1, 2, 3, 4, 5]   # fresh water scores higher: the spawning run (Heublein et al. 2017, ref:heublein2017, pp. 12, 26)
 
 ## ecostress_lst
@@ -1369,7 +1501,7 @@ Used in:
 - `regions/rhine-meuse/blocks/pannerdensch.toml:24`: channel = { file = "region.toml", at = "gauges[reach=pannerdensch].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/region.toml:59`: Huyskens and Barneveld's 1994 calibration (ref:huyskens1994), before Room
-- `regions/rhine-meuse/region.toml:250`: ref:huyskens1994: table 3.24; tables 3.18 and 3.22).
+- `regions/rhine-meuse/region.toml:266`: ref:huyskens1994: table 3.24; tables 3.18 and 3.22).
 
 ## iho_s57
 
@@ -1394,9 +1526,9 @@ Checked: Paper read, p. 3, 29 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:342`: "The escape speed of most booms, 0.35 m/s (ITOPF 2011, ref:itopf2011booms); the US Coast Guard's "
-- `substances/substances.toml:160`: whatever their skirt (ref:itopf2011booms, p. 3); skimmers recover 20% of
-- `substances/substances.toml:168`: boom_m_s = { value = 0.35, source = "ref:itopf2011booms" }
+- `python/fdmr_plugins/registry.py:368`: "The escape speed of most booms, 0.35 m/s (ITOPF 2011, ref:itopf2011booms); the US Coast Guard's "
+- `substances/substances.toml:209`: whatever their skirt (ref:itopf2011booms, p. 3); skimmers recover 20% of
+- `substances/substances.toml:217`: boom_m_s = { value = 0.35, source = "ref:itopf2011booms" }
 
 ## gcn250
 
@@ -1422,9 +1554,11 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:264`: "Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm "
+- `python/fdmr_plugins/registry.py:287`: "Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm "
+- `python/fdmr_runner/isohaline.py:167`: define it, ref:jassby1995): the field in one layer at the nodes along the
 - `python/fdmr_runner/overlays.py:130`: X2 as Jassby et al. 1995 define it (ref:jassby1995)."""
 - `regions/sf-bay-delta/overlays.toml:14`: estuarine populations. Ecological Applications 5(1): 272-289. ref:jassby1995
+- `regions/sf-bay-delta/overlays.toml:43`: X2 as Jassby et al. 1995 define it (ref:jassby1995): where the tidally
 
 ## jones2008franks
 
@@ -1434,7 +1568,7 @@ Checked: eScholarship and ScienceBase records, 28 Nov 2026 (USGS lists the autho
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:618`: "flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)",
+- `python/fdmr_plugins/registry.py:660`: "flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)",
 
 ## scrip_guide
 
@@ -1447,7 +1581,7 @@ Checked: The guide's LaTeX source in the SCRIP repository read, chapter Conserva
 Used in:
 
 - `python/fdmr_plugins/layers.py:11`: (1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter
-- `python/fdmr_plugins/registry.py:355`: "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), "
+- `python/fdmr_plugins/registry.py:381`: "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), "
 - `tools/validation/bay_layers/README.md:9`: The cast is put into the same thirds by the same law**, against the depth at the station: NOAA's still depth at its nearest node plus that hour's water level (median 14.0 m). A cast runs from 0.5 m be
 
 ## jones1999
@@ -1462,7 +1596,7 @@ Used in:
 
 - `docs/format.md:82`: `bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na
 - `python/fdmr_plugins/layers.py:11`: (1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter
-- `python/fdmr_plugins/registry.py:355`: "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), "
+- `python/fdmr_plugins/registry.py:381`: "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), "
 - `tools/validation/bay_layers/README.md:3`: The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel
 
 ## pdok_top10nl
@@ -1475,7 +1609,7 @@ Used in:
 
 - `python/fdmr_adapters/top10nl.py:13`: References: ref:pdok_top10nl (references.toml).
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
-- `regions/rhine-meuse/region.toml:145`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
+- `regions/rhine-meuse/region.toml:161`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
 
 ## kadlec2016
 
@@ -1487,9 +1621,9 @@ Checked: Full text read (open access), pp. 5 and 17, 29 Nov 2026
 
 Used in:
 
-- `substances/substances.toml:207`: sources = ["ref:kadlec2016", "ref:kadlec2009"]
-- `substances/substances.toml:214`: k20_m_yr = { value = 10.0, source = "ref:kadlec2016" }  # median of 282 wetlands, from Kadlec and Wallace 2009
-- `substances/substances.toml:215`: theta = { value = 1.012, source = "ref:kadlec2016" }    # "minimal": the median of six large systems
+- `substances/substances.toml:256`: sources = ["ref:kadlec2016", "ref:kadlec2009"]
+- `substances/substances.toml:263`: k20_m_yr = { value = 10.0, source = "ref:kadlec2016" }  # median of 282 wetlands, from Kadlec and Wallace 2009
+- `substances/substances.toml:264`: theta = { value = 1.012, source = "ref:kadlec2016" }    # "minimal": the median of six large systems
 
 ## kadlec2009
 
@@ -1501,15 +1635,15 @@ Checked: Chapters 1-9 read (a copy kept by SSWM), 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:173`: 2009, ref:kadlec2009). 0 where it is not taken up.
-- `python/fdmr_plugins/registry.py:190`: "(ref:kadlec2009); each substance's rate and theta in substances/substances.toml",
-- `regions/sf-bay-delta/assumptions.html:116`: <tr><td>6.4</td><td>Delta</td><td>Uptake by place</td><td>Each pool is a kind of place (<code>places.toml</code>): Liberty Island, Tule Red, Yolo Flyway Farms and Decker Island tidal wetlands; Franks 
+- `crates/fdmr-math/src/fate.rs:180`: 2009, ref:kadlec2009). 0 where it is not taken up.
+- `python/fdmr_plugins/registry.py:199`: "(ref:kadlec2009); each substance's rate and theta in substances/substances.toml",
+- `regions/sf-bay-delta/assumptions.html:118`: <tr><td>6.4</td><td>Delta</td><td>Uptake by place</td><td>Each pool is a kind of place (<code>places.toml</code>): Liberty Island, Tule Red, Yolo Flyway Farms and Decker Island tidal wetlands; Franks 
 - `substances/places.toml:4`: of treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009). A kind
-- `substances/substances.toml:175`: treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009), applied here
-- `substances/substances.toml:190`: sources = ["ref:kadlec2009"]
-- `substances/substances.toml:197`: k20_m_yr = { value = 30.6, source = "ref:kadlec2009" }  # Table 9.40, median of the wetlands' k20 for oxidised nitrogen
-- `substances/substances.toml:198`: theta = { value = 1.102, source = "ref:kadlec2009" }
-- `substances/substances.toml:207`: sources = ["ref:kadlec2016", "ref:kadlec2009"]
+- `substances/substances.toml:224`: treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009), applied here
+- `substances/substances.toml:239`: sources = ["ref:kadlec2009"]
+- `substances/substances.toml:246`: k20_m_yr = { value = 30.6, source = "ref:kadlec2009" }  # Table 9.40, median of the wetlands' k20 for oxidised nitrogen
+- `substances/substances.toml:247`: theta = { value = 1.102, source = "ref:kadlec2009" }
+- `substances/substances.toml:256`: sources = ["ref:kadlec2016", "ref:kadlec2009"]
 
 ## karney2011
 
@@ -1546,8 +1680,21 @@ Checked: Crossref record of the DOI; abstract read, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:272`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
+- `python/fdmr_plugins/registry.py:295`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
 - `regions/sf-bay-delta/fishing.toml:82`: ref:kelly2007); in the lower estuary more often February-March and
+
+## kenyon1969
+
+Kenyon, K. E. (1969). Stokes drift for random gravity waves. Journal of Geophysical Research 74(28), 6991-6994. https://doi.org/10.1029/JC074i028p06991
+
+Checked: Crossref record of the DOI, 29 Nov 2026
+
+Used in:
+
+- `python/fdmr_plugins/registry.py:230`: "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
+- `python/fdmr_runner/waves.py:11`: (Kenyon 1969, ref:kenyon1969: u_s = (2/g) integral of w^3 S(w) dw, the
+- `regions/sf-bay-delta/bay.toml:172`: (fdmr_runner.waves; Kenyon 1969, ref:kenyon1969) on the sea's side of the
+- `regions/sf-bay-delta/coast.toml:83`: 1969, ref:kenyon1969), the same at every node: measured at the San
 
 ## khanna2025delta
 
@@ -1573,8 +1720,8 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/fvcom/correct.py:330`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
-- `python/fdmr_runner/bay.py:667`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
+- `python/fdmr_plugins/fvcom/correct.py:333`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
+- `python/fdmr_runner/bay.py:705`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
 
 ## kurapov2022
 
@@ -1586,10 +1733,10 @@ Checked: PDF read 29 Nov 2026 (forcing and data assimilation)
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:230`: "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
-- `python/fdmr_runner/coast.py:499`: (ref:kurapov2022), so this is a check of how closely it holds to it, not
+- `python/fdmr_plugins/registry.py:253`: "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
+- `python/fdmr_runner/coast.py:508`: (ref:kurapov2022), so this is a check of how closely it holds to it, not
 - `regions/sf-bay-delta/coast.toml:3`: ref:kurapov2022), a ROMS model that assimilates satellite sea temperature,
-- `regions/sf-bay-delta/coast.toml:140`: currents (ref:kurapov2022), so this is not independent of the model. A
+- `regions/sf-bay-delta/coast.toml:158`: currents (ref:kurapov2022), so this is not independent of the model. A
 - `regions/sf-bay-delta/offshore_sources.toml:34`: 2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):
 
 ## kurobe2022
@@ -1602,7 +1749,7 @@ Checked: The data table's MD5 against the EML's authentication value; the packag
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:280`: "ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; "
+- `python/fdmr_plugins/registry.py:303`: "ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; "
 - `regions/sf-bay-delta/blooms.toml:24`: al. 2022, ref:kurobe2022; 424 samples, each classed by its own measured
 - `tools/validation/blooms/README.md:7`: | `check_1076.py` | Kurobe et al. (2022), EDI edi.1076.1 (ref:kurobe2022): 424 samples, 2014–2019 | *Microcystis* cells (qPCR), colony biovolume (tow net) and total microcystin: the share detected, th
 - `tools/validation/blooms/results.md:3`: Data.** Kurobe, Lehman, Lesmeister and Teh (2022), EDI edi.1076.1 (ref:kurobe2022). The table's MD5 matches EDI's record.
@@ -1616,7 +1763,7 @@ Checked: USGS Publications Warehouse record, 28 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:618`: "flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)",
+- `python/fdmr_plugins/registry.py:660`: "flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)",
 - `python/tests/test_places.py:20`: liberty = { kind = "tidal-wetland", source = "ref:lacy2023" }
 - `regions/sf-bay-delta/places.toml:31`: liberty = { kind = "tidal-wetland", source = "ref:lacy2023" }                     # a flooded tract restored to tidal shallows
 
@@ -1629,7 +1776,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/fvcom/extend.py:20`: wind speed times the wind (bulk formula, Large and Pond 1981, ref:large1981),
-- `python/fdmr_plugins/registry.py:214`: "stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); "
+- `python/fdmr_plugins/registry.py:223`: "stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); "
 
 ## largier1993
 
@@ -1640,10 +1787,10 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/fvcom/extend.py:18`: Magnell and Winant 1993, ref:largier1993, off northern California, where they
-- `python/fdmr_plugins/registry.py:213`: "the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), "
-- `python/fdmr_plugins/registry.py:248`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
+- `python/fdmr_plugins/registry.py:222`: "the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), "
+- `python/fdmr_plugins/registry.py:271`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
 - `regions/sf-bay-delta/bay.toml:34`: off northern California (ref:largier1993); every refit scores it, and the
-- `regions/sf-bay-delta/coast.toml:102`: Memory 12 hours as the bay's (ref:largier1993); every run scores it on the
+- `regions/sf-bay-delta/coast.toml:120`: Memory 12 hours as the bay's (ref:largier1993); every run scores it on the
 
 ## leggett1972
 
@@ -1665,7 +1812,7 @@ Checked: Crossref record of the DOI; the paper read for FDMR (pp. 93-94), 27 Nov
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:280`: "ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; "
+- `python/fdmr_plugins/registry.py:303`: "ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; "
 - `regions/sf-bay-delta/blooms.toml:49`: ref:lehman2005, pp. 93-94); salinity sets how far seaward blooms reach, not
 
 ## leopold1953
@@ -1689,10 +1836,10 @@ Checked: Record read, 29 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:325`: "Each pesticide's Koc from the Pesticide Properties DataBase (ref:ppdb_bifenthrin, "
-- `substances/substances.toml:281`: koc = { value = 236_610.0, source = "ref:ppdb_bifenthrin" }
-- `substances/substances.toml:282`: sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
-- `substances/substances.toml:285`: half_life_days = { value = 161.0, source = "ref:ppdb_bifenthrin" }
+- `python/fdmr_plugins/registry.py:351`: "Each pesticide's Koc from the Pesticide Properties DataBase (ref:ppdb_bifenthrin, "
+- `substances/substances.toml:330`: koc = { value = 236_610.0, source = "ref:ppdb_bifenthrin" }
+- `substances/substances.toml:331`: sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
+- `substances/substances.toml:334`: half_life_days = { value = 161.0, source = "ref:ppdb_bifenthrin" }
 
 ## ppdb_chlorpyrifos
 
@@ -1704,10 +1851,10 @@ Checked: Record read, 29 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:326`: "ref:ppdb_chlorpyrifos); foc the region's (its places.toml)",
-- `substances/substances.toml:298`: koc = { value = 5_509.0, source = "ref:ppdb_chlorpyrifos" }
-- `substances/substances.toml:299`: sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
-- `substances/substances.toml:302`: half_life_days = { value = 36.5, source = "ref:ppdb_chlorpyrifos" }
+- `python/fdmr_plugins/registry.py:352`: "ref:ppdb_chlorpyrifos); foc the region's (its places.toml)",
+- `substances/substances.toml:347`: koc = { value = 5_509.0, source = "ref:ppdb_chlorpyrifos" }
+- `substances/substances.toml:348`: sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
+- `substances/substances.toml:351`: half_life_days = { value = 36.5, source = "ref:ppdb_chlorpyrifos" }
 
 ## liu2012dsm2
 
@@ -1728,10 +1875,10 @@ Checked: Citation as Bowie et al. 1985 list it, 29 Nov 2026; the paper itself no
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:30`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
-- `crates/fdmr-math/src/fate.rs:412`: Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
-- `python/fdmr_plugins/registry.py:320`: "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
-- `substances/substances.toml:112`: Bacteria die off by Mancini's law in the dark (ref:mancini1978): sunlight
-- `substances/substances.toml:129`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+- `crates/fdmr-math/src/fate.rs:419`: Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
+- `python/fdmr_plugins/registry.py:346`: "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
+- `substances/substances.toml:123`: Bacteria die off by Mancini's law in the dark (ref:mancini1978): sunlight
+- `substances/substances.toml:178`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
 
 ## manning2015egu
 
@@ -1741,7 +1888,7 @@ Checked: The abstract as published by Copernicus, 28 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:612`: "Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); "
+- `python/fdmr_plugins/registry.py:654`: "Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); "
 
 ## mathers2025
 
@@ -1751,7 +1898,7 @@ Checked: Springer record of the DOI, 28 Nov 2026; the candidate's October figure
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:626`: "October (Mathers et al. 2025, ref:mathers2025)",
+- `python/fdmr_plugins/registry.py:668`: "October (Mathers et al. 2025, ref:mathers2025)",
 
 ## mcconnell2023
 
@@ -1787,6 +1934,7 @@ Used in:
 - `python/fdmr_adapters/nhdplus.py:6`: References: ref:nhdplus (references.toml).
 - `python/fdmr_runner/reach_slope.py:1`: """A river reach's bed slope from NHDPlus Version 2 (ref:nhdplus): the
 - `python/fdmr_runner/reach_slope.py:74`: f"{s['km']:.1f} km down from COMID {s['top_comid']} (reach {s['length_km']:.1f} km; ref:nhdplus), read {date.today()}")
+- `python/tests/test_whatif.py:178`: "at": "reaches[id=river].bed_slope", "sources": ["ref:nhdplus"], "published": 1, "to": 0.0005},
 - `regions/sf-bay-delta/blocks/american.toml:23`: line = { file = "american.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/american.toml:24`: bed_slope = { file = "region.toml", at = "reaches[id=american].bed_slope", unit = "1", source = "ref:nhdplus" }
 - `regions/sf-bay-delta/blocks/bear.toml:22`: line = { file = "bear.json", source = ["ref:nldi", "ref:nhdplus"] }
@@ -1873,8 +2021,26 @@ Checked: Cited as Rossman and Huber 2016 Table 2-8 cite it, 29 Nov 2026; the boo
 
 Used in:
 
-- `substances/substances.toml:101`: ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,
-- `substances/substances.toml:129`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+- `substances/substances.toml:112`: ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,
+- `substances/substances.toml:178`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+
+## mierzwa2005jones
+
+Mierzwa, M., and Suits, B. (2005). Chapter 3: Jones Tract 2004 Levee Break DSM2 Simulation. Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 26th Annual Progress Report to the State Water Resources Control Board, California Department of Water Resources. https://emp.baydeltalive.com/assets/c5f67c17ca965d44d6e39c3bc257f5c8/application/pdf/2005Ch3.pdf
+
+*DWR's DSM2 run of the 2004 Jones Tract flood: both tracts one reservoir of 12,000 acres (522.72 million ft2), bottom -14.0 ft NGVD, joined at node 118 with calibrated coefficients of 2000 (Fig. 3.3). A breached island as a DSM2 reservoir, as fdmr_plugins.dsm2.breach adds one (#130).*
+
+Checked: Text read from the PDF, 29 Nov 2026
+
+Used in:
+
+- `python/tests/test_whatif.py:304`: assert "whatif_jones_tract  522.72" in grid  # million ft2, as DWR's run took it (ref:mierzwa2005jones)
+- `regions/sf-bay-delta/islands.toml:16`: DWR's DSM2 run of the flood (ref:mierzwa2005jones, Fig. 3.3: one reservoir,
+- `regions/sf-bay-delta/islands.toml:22`: Middle River's tide in June 2004 (-1 to 4 ft NGVD, ref:mierzwa2005jones
+- `regions/sf-bay-delta/islands.toml:26`: inflow, 49,000 cfs, is above DWR's run's 31,600 (ref:mierzwa2005jones): a
+- `regions/sf-bay-delta/islands.toml:33`: 14.0 ft NGVD29 (ref:mierzwa2005jones) = -4.267 m; NCAT's shift at the
+- `regions/sf-bay-delta/islands.toml:35`: floor_m = { value = -3.593, source = "ref:mierzwa2005jones", note = "-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat" }
+- `regions/sf-bay-delta/islands.toml:39`: DWR's node for the breach (ref:mierzwa2005jones); in the published grid it
 
 ## nrcs2004neh630ch10
 
@@ -1973,7 +2139,7 @@ Checked: Both DOI records read, 27 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:634`: "HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity "
+- `python/fdmr_plugins/registry.py:676`: "HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity "
 - `tools/validation/satellite_turbidity/README.md:6`: Satellite.** NASA's HLS v2.0 surface reflectance (ref:hls2), Landsat 8/9 and Sentinel-2 at 30 m: every pass from 1 July to 27 November 2026 with at most 40% cloud over the Delta's two tiles (T10SFH, T
 - `tools/validation/satellite_turbidity/hls_check.py:5`: (HLSL30 from Landsat 8/9, HLSS30 from Sentinel-2; 30 m; ref:hls2), red (B04)
 
@@ -2024,7 +2190,7 @@ Checked: Archived copy read, pp. 12-13, 29 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:650`: "under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's "
+- `python/fdmr_plugins/registry.py:692`: "under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's "
 - `substances/substances.toml:30`: a spill's volume dissolves (ref:noaa2002fate, p. 12). The rest stays afloat,
 
 ## ghcnh
@@ -2104,6 +2270,9 @@ Used in:
 - `python/fdmr_adapters/ncat.py:5`: References: ref:ngs_ncat (references.toml). Public domain (NOAA).
 - `python/fdmr_runner/flood_build.py:13`: NOAA's NCAT (VERTCON; ref:ngs_ncat). On a network reach, the gauge's
 - `regions/sf-bay-delta/flood_stages.toml:10`: gauge stated on NGVD29, NOAA's NCAT shift (VERTCON, ref:ngs_ncat) at the
+- `regions/sf-bay-delta/islands.toml:7`: (VERTCON, ref:ngs_ncat) at the island.
+- `regions/sf-bay-delta/islands.toml:34`: tract's middle (37.939 N, 121.496 W) is +0.674 m (ref:ngs_ncat, 29 Nov 2026).
+- `regions/sf-bay-delta/islands.toml:35`: floor_m = { value = -3.593, source = "ref:mierzwa2005jones", note = "-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat" }
 
 ## ncei_central_california_dem
 
@@ -2138,8 +2307,8 @@ Checked: Files read 29 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/bay.toml:26`: the boundary's tilt (#105, ref:sfbofs_ctl; regions/sf-bay-delta/offshore_sources.toml). Regressed on the pseudo-stress of
-- `regions/sf-bay-delta/bay.toml:428`: offset (#105, ref:sfbofs_ctl), so there the check of the slow level is not
-- `regions/sf-bay-delta/bay.toml:466`: ref:sfbofs_ctl): this check is what judges them. Scored as a whole and in
+- `regions/sf-bay-delta/bay.toml:457`: offset (#105, ref:sfbofs_ctl), so there the check of the slow level is not
+- `regions/sf-bay-delta/bay.toml:495`: ref:sfbofs_ctl): this check is what judges them. Scored as a whole and in
 - `regions/sf-bay-delta/coast.toml:54`: that boundary, only the level (#105, ref:sfbofs_ctl). The issue asked for
 - `regions/sf-bay-delta/offshore_sources.toml:18`: Sources: the operational code's control files (ref:sfbofs_ctl), NOAA's model
 
@@ -2192,7 +2361,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/noaa_ofs.py:28`: References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml).
-- `python/fdmr_plugins/registry.py:203`: "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)", "fdmr_plugins.fvcom")],
+- `python/fdmr_plugins/registry.py:212`: "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)", "fdmr_plugins.fvcom")],
 - `regions/sf-bay-delta/blocks/bay.toml:23`: forecast_hours = { file = "bay.toml", at = "forecast_hours", unit = "h", source = "ref:noaa_ofs" }
 - `regions/sf-bay-delta/blocks/bay.toml:25`: extension = { file = "bay.toml", at = "extension", source = ["ref:noaa_ofs", "ref:cdec"] }
 
@@ -2227,7 +2396,7 @@ Checked: Headers read by byte range, 29 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/noaa_ofs.py:28`: References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml).
-- `python/fdmr_plugins/registry.py:230`: "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
+- `python/fdmr_plugins/registry.py:253`: "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
 - `regions/sf-bay-delta/blocks/coast.toml:22`: forecast_hours = { file = "coast.toml", at = "forecast_hours", unit = "h", source = "ref:wcofs" }
 - `regions/sf-bay-delta/blocks/coast.toml:26`: extension = { file = "coast.toml", at = "extension", source = ["ref:wcofs", "ref:nws_api"] }
 - `regions/sf-bay-delta/coast.toml:2`: Operational Forecast System (WCOFS, ref:wcofs; Kurapov et al. 2022,
@@ -2398,6 +2567,18 @@ Used in:
 
 - `regions/sf-bay-delta/charts.toml:71`: boundary file, ref:onms_gfnms. Its shapefile is dated 10 Jun 2015 and its
 
+## noaa2013luckenbach
+
+NOAA Office of National Marine Sanctuaries and Office of Response and Restoration (2013). Screening Level Risk Assessment Package: Jacob Luckenbach. https://nmssanctuaries.blob.core.windows.net/sanctuaries-prod/media/archive/protect/ppw/pdfs/jacob_luckenbach.pdf
+
+*The wreck's position, 37.67279 N, 122.7933 W (p. 7).*
+
+Checked: PDF read 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/spills.toml:20`: source = "ref:noaa2013luckenbach"
+
 ## noaa_esi_centralcal
 
 NOAA Office of Response and Restoration (2006). Sensitivity of Coastal Environments and Wildlife to Spilled Oil: Central California (Environmental Sensitivity Index, second edition). NOAA Office of Response and Restoration, ESI maps and GIS data. https://response.restoration.noaa.gov/oil-and-chemical-spills/oil-spills/download-esi-maps-and-gis-data
@@ -2420,12 +2601,12 @@ Checked: Record read through the database's API, 29 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:302`: "Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table",
-- `python/fdmr_plugins/registry.py:645`: "evaporated, ref:adios_ec00507) and shown; NOAA's PyGNOME takes up water at 6 K U^2 / d_max (Lehr et al. 2002, "
-- `substances/substances.toml:50`: density = { value = 866.3, unit = "kg/m3", source = "ref:adios_ec00507" }  # 0.8663 g/mL at 15 C
-- `substances/substances.toml:52`: evaporation = { law = "logarithmic", a = 2.86, b = 0.045, most = 1.0, source = "ref:adios_ec00507" }  # (2.86 + 0.045 T) ln t, as Fingas 2013 Table 2
-- `substances/substances.toml:54`: emulsion = { onset = 0.305, y_max = 0.73, source = "ref:adios_ec00507" }
-- `substances/substances.toml:55`: sources = ["ref:adios_ec00507", "ref:fingas2013"]
+- `python/fdmr_plugins/registry.py:328`: "Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table",
+- `python/fdmr_plugins/registry.py:687`: "evaporated, ref:adios_ec00507) and shown; NOAA's PyGNOME takes up water at 6 K U^2 / d_max (Lehr et al. 2002, "
+- `substances/substances.toml:58`: density = { value = 866.3, unit = "kg/m3", source = "ref:adios_ec00507" }  # 0.8663 g/mL at 15 C
+- `substances/substances.toml:61`: evaporation = { law = "logarithmic", a = 2.86, b = 0.045, most = 1.0, source = "ref:adios_ec00507" }  # (2.86 + 0.045 T) ln t, as Fingas 2013 Table 2
+- `substances/substances.toml:63`: emulsion = { onset = 0.305, y_max = 0.73, source = "ref:adios_ec00507" }
+- `substances/substances.toml:64`: sources = ["ref:adios_ec00507", "ref:fingas2013"]
 
 ## adios_ec00567
 
@@ -2437,10 +2618,24 @@ Checked: Record read through the database's API, 29 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:302`: "Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table",
-- `substances/substances.toml:69`: density = { value = 831.0, unit = "kg/m3", source = "ref:adios_ec00567" }  # 0.831 g/mL at 15 C
-- `substances/substances.toml:73`: evaporation = { law = "square-root", a = 0.02, b = 0.013, most = 1.0, source = "ref:adios_ec00567" }
-- `substances/substances.toml:74`: sources = ["ref:adios_ec00567", "ref:fingas2013"]
+- `python/fdmr_plugins/registry.py:328`: "Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table",
+- `substances/substances.toml:78`: density = { value = 831.0, unit = "kg/m3", source = "ref:adios_ec00567" }  # 0.831 g/mL at 15 C
+- `substances/substances.toml:83`: evaporation = { law = "square-root", a = 0.02, b = 0.013, most = 1.0, source = "ref:adios_ec00567" }
+- `substances/substances.toml:84`: sources = ["ref:adios_ec00567", "ref:fingas2013"]
+
+## adios_ec01955
+
+NOAA Office of Response and Restoration; Environment and Climate Change Canada (2021). ADIOS Oil Database record EC01955: IFO 180. NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database. https://adios.orr.noaa.gov/oils/EC01955
+
+*Density 0.9664 g/mL at 15 C; evaporation (-0.15 + 0.013 T) sqrt t (ESTS 12.16); water uptake entrained (42-50%), not a stable emulsion.*
+
+Checked: Record read through the database's API, 29 Nov 2026
+
+Used in:
+
+- `substances/substances.toml:139`: density = { value = 966.4, unit = "kg/m3", source = "ref:adios_ec01955" }  # 0.9664 g/mL at 15 C
+- `substances/substances.toml:144`: evaporation = { law = "square-root", a = -0.15, b = 0.013, most = 1.0, source = "ref:adios_ec01955" }
+- `substances/substances.toml:145`: sources = ["ref:adios_ec01955", "ref:fingas2013"]
 
 ## adios_ad02153
 
@@ -2452,8 +2647,8 @@ Checked: Record read through the database's API, 29 Nov 2026
 
 Used in:
 
-- `substances/substances.toml:88`: density = { value = 750.0, unit = "kg/m3", source = "ref:adios_ad02153" }
-- `substances/substances.toml:91`: sources = ["ref:adios_ad02153", "ref:fingas2013"]
+- `substances/substances.toml:98`: density = { value = 750.0, unit = "kg/m3", source = "ref:adios_ad02153" }
+- `substances/substances.toml:102`: sources = ["ref:adios_ad02153", "ref:fingas2013"]
 
 ## nwm_retro3
 
@@ -2506,8 +2701,8 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/fvcom/mesh.py:410`: OKUBO = 0.0103  # Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, ref:okubo1971)
-- `ui/src/compute/worker.ts:70`: K = 0.0103 L^1.15 (cgs), median 0.34 m²/s (Okubo 1971, Deep-Sea Research 18: 789-802; ref:okubo1971);
+- `python/fdmr_plugins/fvcom/mesh.py:461`: OKUBO = 0.0103  # Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, ref:okubo1971)
+- `ui/src/compute/worker.ts:72`: K = 0.0103 L^1.15 (cgs), median 0.34 m²/s (Okubo 1971, Deep-Sea Research 18: 789-802; ref:okubo1971);
 
 ## openet
 
@@ -2534,7 +2729,7 @@ Used in:
 - `regions/rhine-meuse/blocks/maas.toml:22`: line = { file = "maas.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/region.toml:82`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
-- `regions/rhine-meuse/region.toml:137`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
+- `regions/rhine-meuse/region.toml:153`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
 - `regions/sf-bay-delta/bay.toml:112`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
 - `regions/sf-bay-delta/dsm2.toml:498`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 - `tools/seabed.py:22`: Which pixels are water comes from the basemap's own OpenStreetMap water (ref:osm; the
@@ -2562,6 +2757,7 @@ Checked: The report read: sections 1 and 2.1, 29 Nov 2026
 
 Used in:
 
+- `regions/rhine-meuse/blocks/tidal.toml:24`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
 - `regions/rhine-meuse/tidal.toml:309`: on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,
 
 ## ww3_global_erddap
@@ -2572,6 +2768,8 @@ Checked: Metadata read 29 Nov 2026
 
 Used in:
 
+- `python/fdmr_adapters/ww3.py:12`: References: ref:ww3_global_erddap (references.toml).
+- `regions/sf-bay-delta/bay.toml:178`: (ref:ww3_global_erddap, PacIOOS's ERDDAP; about six days ahead), 37.5 N,
 - `regions/sf-bay-delta/offshore_sources.toml:82`: 384 h; the global 0.5 degree WW3 on ERDDAP (ref:ww3_global_erddap) only as an
 
 ## partheniades1965
@@ -2583,7 +2781,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/dsm2/sediment.py:7`: (Partheniades 1965, ref:partheniades1965), no more
-- `python/fdmr_plugins/registry.py:167`: "(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
+- `python/fdmr_plugins/registry.py:176`: "(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
 - `regions/sf-bay-delta/dsm2.toml:693`: in Partheniades' form (ref:partheniades1965)
 - `runner/dsm2/gtm-sediment.patch:25`: (Partheniades: M (tau_b / tau_ce - 1), ref:partheniades1965) takes no more than is there. This is
 
@@ -2595,7 +2793,7 @@ Checked: Crossref record of the DOI; full text read, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:273`: "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
+- `python/fdmr_plugins/registry.py:296`: "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
 - `regions/sf-bay-delta/fishing.toml:52`: et al. 2020, ref:patton2020, results p. 5) and adults tolerating 35 ppt
 
 ## pawlowicz2002
@@ -2608,8 +2806,8 @@ Used in:
 
 - `python/fdmr_plugins/measures.py:39`: tabulates them, Pawlowicz et al. 2002, ref:pawlowicz2002).
 - `python/fdmr_plugins/measures.py:54`: Tidal constituents' speeds, degrees per hour (T_TIDE's table, ref:pawlowicz2002).
-- `python/fdmr_plugins/registry.py:211`: "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; "
-- `python/fdmr_plugins/registry.py:247`: "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002); Rayleigh's criterion "
+- `python/fdmr_plugins/registry.py:220`: "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; "
+- `python/fdmr_plugins/registry.py:270`: "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002); Rayleigh's criterion "
 - `tools/validation_doc.py:48`: ("timing", "the lag of best cross-correlation (positive: the model is late); tidal phase and amplitude by harmonic fit", "ref:pawlowicz2002"),
 
 ## peng2014
@@ -2634,8 +2832,9 @@ Used in:
 
 - `python/fdmr_plugins/dsm2/drains.py:11`: Rath, Hutton and Roy (2025, section 3.3, ref:rath2025salt) set the drains'
 - `python/fdmr_plugins/registry.py:151`: "Rath, Hutton and Roy 2025, section 3.3 (ref:rath2025salt), in one pass and node by node",
+- `python/fdmr_plugins/registry.py:160`: "(ref:rath2025salt), here in the step",
 - `python/fdmr_plugins/transport/land.py:14`: (2025, section 3.3, ref:rath2025salt) scale each drain's given salinity so
-- `python/fdmr_plugins/transport/land.py:32`: WINDOW_S = 182.5 * 86_400  # six months, Rath et al.'s window (ref:rath2025salt, section 3.3)
+- `python/fdmr_plugins/transport/land.py:54`: WINDOW_S = 182.5 * 86_400  # six months, Rath et al.'s window (ref:rath2025salt, section 3.3)
 - `tools/validation/experiments/results.md:257`: What was tried.** Rath, Hutton and Roy's method (2025, section 3.3, ref:rath2025salt), in `fdmr_plugins.dsm2.drains`:
 
 ## smap_l4
@@ -2681,6 +2880,7 @@ Used in:
 - `regions/rhine-meuse/blocks/maas.toml:22`: line = { file = "maas.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/blocks/pannerdensch.toml:22`: line = { file = "pannerdensch.json", source = "ref:pdok_nwb_vaarwegen" }
+- `regions/rhine-meuse/blocks/tidal.toml:21`: network = { file = "tidal.toml", at = "network", source = ["ref:pdok_nwb_vaarwegen", "ref:rws_bodemhoogte"] }
 - `regions/rhine-meuse/blocks/waal.toml:23`: line = { file = "waal.json", source = "ref:pdok_nwb_vaarwegen" }
 - `regions/rhine-meuse/region.toml:45`: national waterway network (NWB Vaarwegen on PDOK, CC0; ref:pdok_nwb_vaarwegen;
 - `regions/rhine-meuse/tidal.toml:9`: ref:pdok_nwb_vaarwegen), each channel walked from junction to junction.
@@ -2695,6 +2895,8 @@ Checked: Read by fdmr_adapters.rws_bathymetry for the Rhine-Meuse tidal network'
 Used in:
 
 - `python/fdmr_adapters/rws_bathymetry.py:14`: References: ref:rws_bodemhoogte (references.toml).
+- `regions/rhine-meuse/blocks/tidal.toml:21`: network = { file = "tidal.toml", at = "network", source = ["ref:pdok_nwb_vaarwegen", "ref:rws_bodemhoogte"] }
+- `regions/rhine-meuse/blocks/tidal.toml:22`: sections = { file = "tidal.json", source = "ref:rws_bodemhoogte", note = "each channel's line and its cross-sections, built by fdmr_runner.network_build" }
 - `regions/rhine-meuse/tidal.toml:10`: Sections: Rijkswaterstaat's measured 1 m bed levels (CC0; ref:rws_bodemhoogte),
 - `tools/validation/checks.toml:64`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
 
@@ -2713,9 +2915,10 @@ Used in:
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=nederrijn]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/blocks/pannerdensch.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=pannerdensch]", source = "ref:rws_ddapi" }
+- `regions/rhine-meuse/blocks/tidal.toml:25`: salt = { file = "tidal.toml", at = "salt", source = ["ref:rws_ddapi", "tools/validation/rhine_meuse_tidal"], note = "the dispersion length empirical, as Manning's n" }
 - `regions/rhine-meuse/blocks/waal.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=waal]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/region.toml:5`: from Rijkswaterstaat's open data (ref:rws_ddapi; fdmr_adapters.rws).
-- `regions/rhine-meuse/region.toml:147`: stations about the gauge with no weir between (ref:rws_ddapi), the median
+- `regions/rhine-meuse/region.toml:163`: stations about the gauge with no weir between (ref:rws_ddapi), the median
 - `tools/validation/checks.toml:52`: data = "Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)"
 - `tools/validation/checks.toml:64`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
 - `tools/validation/checks.toml:76`: data = "Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)"
@@ -2731,6 +2934,7 @@ Checked: The page read, 29 Nov 2026
 
 Used in:
 
+- `regions/rhine-meuse/blocks/tidal.toml:24`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
 - `regions/rhine-meuse/tidal.toml:302`: ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84
 
 ## rws_maeslantkering
@@ -2743,6 +2947,7 @@ Checked: The page read, 29 Nov 2026
 
 Used in:
 
+- `regions/rhine-meuse/blocks/tidal.toml:24`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
 - `regions/rhine-meuse/tidal.toml:330`: (Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls
 
 ## rws1984lph
@@ -2755,6 +2960,7 @@ Checked: The report read: pp. 4-6, 12 and appendix 2 (the curve read off at 500-
 
 Used in:
 
+- `regions/rhine-meuse/blocks/tidal.toml:24`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
 - `regions/rhine-meuse/tidal.toml:17`: reckoning (ref:rws1984lph); the Biesbosch's creeks beside the Nieuwe Merwede;
 - `regions/rhine-meuse/tidal.toml:303`: (Rijkswaterstaat 1984, ref:rws1984lph, p. 6 and appendix 2): the opening is
 
@@ -2779,7 +2985,7 @@ Checked: Read 29 Nov 2026 (lines 147-219: z_w for Vtransform 1 and 2)
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:231`: "s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)",
+- `python/fdmr_plugins/registry.py:254`: "s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)",
 - `python/fdmr_plugins/roms/grid.py:15`: own code computes it, ref:roms_set_depth):
 
 ## rossman2016
@@ -2792,11 +2998,11 @@ Checked: Manual read, Table 2-8, 29 Nov 2026
 
 Used in:
 
-- `substances/substances.toml:101`: ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,
-- `substances/substances.toml:129`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
-- `substances/substances.toml:134`: bod5_mg_l = { value = 190.0, source = "ref:rossman2016" }
-- `substances/substances.toml:142`: mg_l = { value = 25.0, source = "ref:rossman2016" }
-- `substances/substances.toml:151`: per_100ml = { value = 1.0e5, source = "ref:rossman2016", note = "the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6" }
+- `substances/substances.toml:112`: ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,
+- `substances/substances.toml:178`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+- `substances/substances.toml:183`: bod5_mg_l = { value = 190.0, source = "ref:rossman2016" }
+- `substances/substances.toml:191`: mg_l = { value = 25.0, source = "ref:rossman2016" }
+- `substances/substances.toml:200`: per_100ml = { value = 1.0e5, source = "ref:rossman2016", note = "the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6" }
 
 ## schaffter1997
 
@@ -2808,7 +3014,7 @@ Checked: Consensus's record (title, author, year, volume 83), 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:272`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
+- `python/fdmr_plugins/registry.py:295`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
 - `regions/sf-bay-delta/fishing.toml:68`: river flow" (Schaffter 1997, ref:schaffter1997), and spawning followed
 
 ## schism_vegetation
@@ -2848,7 +3054,7 @@ Checked: Crossref record of the DOI; the paper read (Table 3, sections 2.1 and 5
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:622`: "critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)",
+- `python/fdmr_plugins/registry.py:664`: "critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)",
 - `regions/sf-bay-delta/blocks/delta.toml:36`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
 - `regions/sf-bay-delta/dsm2.toml:709`: (ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa
 
@@ -2877,7 +3083,7 @@ Checked: NOAA's PDF, title page read, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/fvcom/extend.py:31`: hour; Schureman 1958, ref:schureman1958, *Manual of Harmonic Analysis and Prediction of Tides*,
-- `python/fdmr_plugins/registry.py:212`: "constituent speeds from Schureman 1958 (ref:schureman1958); the wind term: subtidal shelf currents regressed on "
+- `python/fdmr_plugins/registry.py:221`: "constituent speeds from Schureman 1958 (ref:schureman1958); the wind term: subtidal shelf currents regressed on "
 
 ## sellheim2022
 
@@ -2887,7 +3093,7 @@ Checked: Crossref record of the DOI; full text read, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:273`: "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
+- `python/fdmr_plugins/registry.py:296`: "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
 - `regions/sf-bay-delta/fishing.toml:49`: Sellheim et al. 2022 (ref:sellheim2022; fresh < 0.5, low 0.5-2, medium 2-10,
 
 ## shchepetkin2005
@@ -2898,7 +3104,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:231`: "s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)",
+- `python/fdmr_plugins/registry.py:254`: "s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)",
 - `python/fdmr_plugins/roms/grid.py:3`: ROMS (Shchepetkin and McWilliams 2005, ref:shchepetkin2005) works on an
 
 ## shepard1968
@@ -2909,7 +3115,7 @@ Checked: DOI and pages as other works cite them (Gordon and Wixom 1978, Math. Co
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:218`: "Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m "
+- `python/fdmr_plugins/registry.py:241`: "Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m "
 
 ## sherman1978
 
@@ -2919,8 +3125,8 @@ Checked: Crossref record of the DOI, 28 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:206`: "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
-- `python/fdmr_plugins/registry.py:242`: "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
+- `python/fdmr_plugins/registry.py:215`: "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
+- `python/fdmr_plugins/registry.py:265`: "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
 
 ## snyder1987
 
@@ -2968,7 +3174,7 @@ Checked: The Board's PDF, cover and title page read, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/usbr_cvo.py:3`: for the Delta under the State Water Board's D-1641 (ref:swrcb_d1641; Figure 3 there gives its
-- `python/fdmr_plugins/registry.py:265`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
+- `python/fdmr_plugins/registry.py:288`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
 - `regions/sf-bay-delta/dsm2.toml:214`: water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the
 
 ## swrcb2016edb
@@ -3036,7 +3242,7 @@ Checked: PDF read 29 Nov 2026: title page, authors, and the derived-threshold re
 
 Used in:
 
-- `docs/specification.md:260`: The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N
+- `docs/specification.md:270`: The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N
 - `regions/sf-bay-delta/flood_stages.toml:54`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
 - `regions/sf-bay-delta/flood_stages.toml:75`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
 - `regions/sf-bay-delta/flood_stages.toml:96`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
@@ -3073,7 +3279,18 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/bay.toml:449`: ref:terrill2006). It covers the
+- `regions/sf-bay-delta/bay.toml:478`: ref:terrill2006). It covers the
+
+## thomson1987
+
+Thomson, D. J. (1987). Criteria for the selection of stochastic models of particle trajectories in turbulent flows. Journal of Fluid Mechanics 180, 529-556. https://doi.org/10.1017/S0022112087001940
+
+Checked: Crossref record of the DOI, 29 Nov 2026
+
+Used in:
+
+- `crates/fdmr-compute/src/mesh/mod.rs:1052`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
+- `python/fdmr_plugins/registry.py:238`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## tom2023csdp
 
@@ -3136,7 +3353,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/usbr_cvo.py:17`: References: ref:usbr_cvo (references.toml).
-- `python/fdmr_plugins/registry.py:160`: "net channel depletion (ref:usbr_cvo)",
+- `python/fdmr_plugins/registry.py:169`: "net channel depletion (ref:usbr_cvo)",
 - `regions/sf-bay-delta/blocks/delta.toml:31`: island_water_use = { file = "dsm2.toml", at = "depletion", source = ["ref:usbr_cvo", "ref:dwr2026dsm2input"] }
 
 ## usgs_sfbay_stations
@@ -3265,6 +3482,17 @@ Used in:
 - `tools/validation/storm_inflow/rank.py:15`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
 - `tools/validation/virtual_gauges/holdout.py:13`: the storm water measured: the gauge's daily mean (ref:usgs_waterdata) above
 
+## usgs_gnis
+
+U.S. Geological Survey and U.S. Board on Geographic Names (2026). Geographic Names Information System (GNIS): domestic names, California. https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_CA_Text.zip
+
+Checked: Read 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/spills.toml:11`: (ref:usgs_gnis, its positions; read 29 Nov 2026). A parcel that strands within
+- `regions/sf-bay-delta/spills.toml:32`: source = "ref:usgs_gnis (feature 253785)"
+
 ## usgs_coned_sfbay
 
 U.S. Geological Survey, Earth Resources Observation and Science Center (2013). Topobathymetric Elevation Model of San Francisco Bay Area, California (CoNED). U.S. Geological Survey Coastal National Elevation Database. https://www.usgs.gov/land-resources/eros/coned/science/topobathymetric-elevation-model-san-francisco-bay-area-california
@@ -3286,7 +3514,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/hfradar.py:9`: References: ref:hfradar (references.toml).
-- `regions/sf-bay-delta/bay.toml:448`: for legal use"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,
+- `regions/sf-bay-delta/bay.toml:477`: for legal use"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,
 - `regions/sf-bay-delta/offshore_sources.toml:63`: three months. The 500 m product (ref:hfradar) covers only the Bay and the
 
 ## hfradar_w2
@@ -3299,8 +3527,8 @@ Checked: 48 hours over the Gulf of the Farallones read 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/bay.toml:459`: ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
-- `regions/sf-bay-delta/coast.toml:137`: The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the
+- `regions/sf-bay-delta/bay.toml:488`: ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
+- `regions/sf-bay-delta/coast.toml:155`: The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the
 - `regions/sf-bay-delta/offshore_sources.toml:62`: ref:hfradar_w2): hourly total vectors, each product a rolling window of about
 
 ## unesco1981
@@ -3312,7 +3540,7 @@ Checked: UNESDOC's record of the report (series 36, 1981), 26 Nov 2026; the full
 Used in:
 
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
-- `python/fdmr_plugins/registry.py:288`: "salinity-from-conductance": [Maths("pss-78", "Practical salinity from specific conductance", "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
+- `python/fdmr_plugins/registry.py:311`: "salinity-from-conductance": [Maths("pss-78", "Practical salinity from specific conductance", "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
 
 ## usace2025hecras
 
@@ -3335,12 +3563,12 @@ Checked: Appendix C and 154.1045 read on eCFR, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:336`: for its effective daily recovery capacity, ref:cfr33part154).
-- `python/fdmr_plugins/registry.py:343`: "effective daily recovery capacity (ref:cfr33part154)",
+- `crates/fdmr-math/src/fate.rs:343`: for its effective daily recovery capacity, ref:cfr33part154).
+- `python/fdmr_plugins/registry.py:369`: "effective daily recovery capacity (ref:cfr33part154)",
 - `regions/sf-bay-delta/places.toml:14`: skim_delay_h = { value = 6.0, source = "ref:cfr33part154" }
-- `substances/substances.toml:162`: (ref:cfr33part154, Appendix C 6.2.1). The default wait before they work is
-- `substances/substances.toml:169`: efficiency = { value = 0.20, source = "ref:cfr33part154" }
-- `substances/substances.toml:170`: skim_delay_h = { value = 12.0, source = "ref:cfr33part154" }
+- `substances/substances.toml:211`: (ref:cfr33part154, Appendix C 6.2.1). The default wait before they work is
+- `substances/substances.toml:218`: efficiency = { value = 0.20, source = "ref:cfr33part154" }
+- `substances/substances.toml:219`: skim_delay_h = { value = 12.0, source = "ref:cfr33part154" }
 
 ## epa2001mehg
 
@@ -3352,11 +3580,11 @@ Checked: Report read, Table A-9 and p. xvi, 29 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:334`: "(ref:epa2001mehg), the share methylated and any stricter objective the region's; "
-- `substances/substances.toml:227`: methylmercury of its water (EPA's draft national factor, ref:epa2001mehg,
-- `substances/substances.toml:257`: sources = ["ref:allison2005", "ref:epa2001mehg"]
-- `substances/substances.toml:260`: factor_l_kg = { value = 2.7e6, source = "ref:epa2001mehg" }
-- `substances/substances.toml:261`: criterion_mg_kg = { value = 0.3, source = "ref:epa2001mehg" }
+- `python/fdmr_plugins/registry.py:360`: "(ref:epa2001mehg), the share methylated and any stricter objective the region's; "
+- `substances/substances.toml:276`: methylmercury of its water (EPA's draft national factor, ref:epa2001mehg,
+- `substances/substances.toml:306`: sources = ["ref:allison2005", "ref:epa2001mehg"]
+- `substances/substances.toml:309`: factor_l_kg = { value = 2.7e6, source = "ref:epa2001mehg" }
+- `substances/substances.toml:310`: criterion_mg_kg = { value = 0.3, source = "ref:epa2001mehg" }
 
 ## epa2002criteria
 
@@ -3368,10 +3596,10 @@ Checked: Report read (scanned copy, values checked against its text), 29 Nov 202
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:335`: "copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish "
-- `substances/substances.toml:233`: EPA's chronic criterion (ref:epa2002criteria), which is for hardness 100 mg/L.
-- `substances/substances.toml:243`: sources = ["ref:allison2005", "ref:epa2002criteria"]
-- `substances/substances.toml:246`: criterion_ug_l = { value = 9.0, source = "ref:epa2002criteria" }
+- `python/fdmr_plugins/registry.py:361`: "copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish "
+- `substances/substances.toml:282`: EPA's chronic criterion (ref:epa2002criteria), which is for hardness 100 mg/L.
+- `substances/substances.toml:292`: sources = ["ref:allison2005", "ref:epa2002criteria"]
+- `substances/substances.toml:295`: criterion_ug_l = { value = 9.0, source = "ref:epa2002criteria" }
 
 ## epa_opp_benchmarks
 
@@ -3383,12 +3611,12 @@ Checked: Page read, 29 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:336`: "benchmarks (ref:epa_opp_benchmarks)",
-- `substances/substances.toml:272`: chronic benchmark for freshwater fish (ref:epa_opp_benchmarks).
-- `substances/substances.toml:282`: sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
-- `substances/substances.toml:288`: criterion_ug_l = { value = 0.004, source = "ref:epa_opp_benchmarks" }
-- `substances/substances.toml:299`: sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
-- `substances/substances.toml:305`: criterion_ug_l = { value = 0.57, source = "ref:epa_opp_benchmarks" }
+- `python/fdmr_plugins/registry.py:362`: "benchmarks (ref:epa_opp_benchmarks)",
+- `substances/substances.toml:321`: chronic benchmark for freshwater fish (ref:epa_opp_benchmarks).
+- `substances/substances.toml:331`: sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
+- `substances/substances.toml:337`: criterion_ug_l = { value = 0.004, source = "ref:epa_opp_benchmarks" }
+- `substances/substances.toml:348`: sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
+- `substances/substances.toml:354`: criterion_ug_l = { value = 0.57, source = "ref:epa_opp_benchmarks" }
 
 ## usgs_freeport_poc
 
@@ -3416,7 +3644,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:140`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
 - `python/fdmr_plugins/transport/__init__.py:21`: and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited
-- `python/fdmr_plugins/transport/__init__.py:115`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
+- `python/fdmr_plugins/transport/__init__.py:121`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
 
 ## vanmazijk1996
 
@@ -3457,7 +3685,7 @@ Checked: The report read: section 3.4 and table 3.5, 29 Nov 2026
 Used in:
 
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
-- `regions/rhine-meuse/region.toml:274`: ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis
+- `regions/rhine-meuse/region.toml:290`: ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis
 
 ## vanrijn1984
 
@@ -3480,7 +3708,7 @@ Used in:
 - `crates/fdmr-compute/src/mesh/mod.rs:19`: ref:visser1997). K is one value everywhere, or one per node, linear within
 - `crates/fdmr-math/src/parcel.rs:34`: ref:visser1997), in its one-dimensional form, as the mesh's ∇(K H)/H is
 - `crates/fdmr-math/src/parcel.rs:219`: Visser 1997, ref:visser1997). `k` K, m²/s; `kx`, `ky` its gradient; `h`
-- `python/fdmr_plugins/registry.py:287`: "(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)", "crates/fdmr-math parcel.rs, crates/fdmr-compute")],
+- `python/fdmr_plugins/registry.py:310`: "(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)", "crates/fdmr-math parcel.rs, crates/fdmr-compute")],
 
 ## visser2000
 
@@ -3497,8 +3725,10 @@ Used in:
 - `regions/rhine-meuse/blocks/nederrijn.toml:25`: channel = { file = "region.toml", at = "gauges[reach=nederrijn].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/pannerdensch.toml:24`: channel = { file = "region.toml", at = "gauges[reach=pannerdensch].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
-- `regions/rhine-meuse/region.toml:170`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
-- `regions/rhine-meuse/region.toml:247`: The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,
+- `regions/rhine-meuse/region.toml:117`: bed_slope = 0.88e-4   # the Boven-Rijn's bed slope (Visser 2000, ref:visser2000, p. 51, citing Rijkswaterstaat 2000): one gauge only, so the slope its gauges cannot give (#79)
+- `regions/rhine-meuse/region.toml:127`: bed_slope = 0.73e-4   # the Pannerdensch Kanaal's bed slope (Visser 2000, ref:visser2000, p. 47): one gauge only (#79)
+- `regions/rhine-meuse/region.toml:186`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
+- `regions/rhine-meuse/region.toml:263`: The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,
 
 ## vreugdenhil1994
 
@@ -3559,7 +3789,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/fvcom/extend.py:17`: hours to a day (Winant, Beardsley and Davis 1987, ref:winant1987, and Largier,
-- `python/fdmr_plugins/registry.py:213`: "the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), "
+- `python/fdmr_plugins/registry.py:222`: "the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), "
 
 ## nrcs2010neh630ch15
 
@@ -3590,6 +3820,21 @@ Used in:
 - `python/fdmr_plugins/river_routing/runoff.py:31`: 16, appendix 16A; ref:nrcs2007neh630ch16): rising to its peak in
 - `tools/validation/virtual_gauges/README.md:8`: the watershed lag and the triangular unit hydrograph (chapters 15 and 16, ref:nrcs2010neh630ch15, ref:nrcs2007neh630ch16).
 
+## wooster1969
+
+Wooster, W. S., Lee, A. J., and Dietrich, G. (1969). Redefinition of salinity. Limnology and Oceanography 14(3), 437-438. https://doi.org/10.4319/lo.1969.14.3.0437
+
+*The relation between salinity and chlorinity adopted by the Joint Panel on Oceanographic Tables and Standards: S = 1.80655 Cl, both in parts per thousand.*
+
+Checked: Crossref record of the DOI (title, authors, volume, pages), 29 Nov 2026; the paper itself not read
+
+Used in:
+
+- `python/fdmr_plugins/registry.py:315`: "Wooster, Lee and Dietrich 1969 (ref:wooster1969)", "fdmr_runner.network_run salinity_from_chloride")],
+- `python/fdmr_runner/network_run.py:58`: KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
+- `python/fdmr_runner/network_run.py:63`: (ref:wooster1969), a litre of the water taken as a kilogram (at sea water's
+- `python/tests/test_network_run.py:21`: Standard sea water: chlorinity 19.374 g/kg is salinity 35.0 (Knudsen's relation, ref:wooster1969).
+
 ## wright2005
 
 Wright, S. A., and Schoellhamer, D. H. (2005). Estimating sediment budgets at the interface between rivers and estuaries with application to the Sacramento-San Joaquin River Delta. Water Resources Research 41(9), W09428. https://doi.org/10.1029/2004WR003753
@@ -3614,6 +3859,25 @@ Used in:
 - `crates/fdmr-math/src/shallow2d.rs:19`: drag coefficient of Wu (1982, ref:wu1982wind).
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
 
+## zelenke2012
+
+Zelenke, B., O'Connor, C., Barker, C., Beegle-Krause, C. J., and Eclipse, L. (eds.) (2012). General NOAA Operational Modeling Environment (GNOME) Technical Documentation. NOAA Technical Memorandum NOS OR&R 40, Emergency Response Division, NOAA, Seattle, WA. https://response.restoration.noaa.gov/sites/default/files/GNOME_Tech_Doc.pdf
+
+*Section 12, windage: 1% to 4% of the wind, uniformly, GNOME's default; section 13 and after, the beaching and refloating of what reaches shore.*
+
+Checked: PDF read 29 Nov 2026 (cite-as page, section 12)
+
+Used in:
+
+- `crates/fdmr-compute/src/mesh/mod.rs:476`: Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012).
+- `python/fdmr_plugins/registry.py:229`: "Windage 1-4% as NOAA's GNOME (Zelenke et al. 2012, ref:zelenke2012); Stokes drift of a narrow-banded sea "
+- `substances/substances.toml:49`: (Zelenke et al. 2012, ref:zelenke2012, section 12). The same range for each
+- `substances/substances.toml:60`: windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
+- `substances/substances.toml:80`: windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
+- `substances/substances.toml:100`: windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
+- `substances/substances.toml:141`: windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }
+- `tools/validation/spill_crosscheck/README.md:40`: Windage drawn over a range.** Our engine draws each parcel's windage between 1% and 4% (GNOME's default, ref:zelenke2012). Here both use one fixed value, so the end points can be compared.
+
 ## zhangshu2010
 
 Zhang, X., and Shu, C.-W. (2010). On maximum-principle-satisfying high order schemes for scalar conservation laws. Journal of Computational Physics 229(9), 3091-3120. https://doi.org/10.1016/j.jcp.2009.12.030
@@ -3625,4 +3889,4 @@ Checked: Crossref record of the DOI; the authors' PDF read, eq. 1.4 and 2.8, 29 
 Used in:
 
 - `python/fdmr_plugins/layers.py:105`: ref:zhangshu2010, eq. 1.4, here over depth with only a lower bound).
-- `python/fdmr_plugins/registry.py:356`: "over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)",
+- `python/fdmr_plugins/registry.py:382`: "over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)",

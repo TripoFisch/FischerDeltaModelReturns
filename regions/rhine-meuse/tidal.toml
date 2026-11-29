@@ -84,7 +84,7 @@ lat = 51.8890
 id = "hagestein"
 lon = 5.0910
 lat = 51.9930
-inflow = { source = "rws", site = "hagestein.boven" }
+inflow = { source = "rws", site = "hagestein.boven", forecast = true }
 
 [[junctions]]
 id = "dordrecht"
@@ -130,7 +130,7 @@ lat = 51.7260
 id = "heusden"
 lon = 5.0540
 lat = 51.7230
-inflow = { source = "rws", site = "megen.maas" }
+inflow = { source = "rws", site = "megen.maas", forecast = true }
 
 [[junctions]]
 id = "haringvliet-east"
@@ -156,7 +156,7 @@ lat = 51.8320
 id = "haringvliet-sea"   # the sea outside the sluices: Stellendam's outer harbour (the station "buiten" at the sluices gave no readings in Nov 2026)
 lon = 4.0334
 lat = 51.8270
-stage = { source = "rws", site = "stellendam.buitenhaven" }
+stage = { source = "rws", site = "stellendam.buitenhaven", forecast_from = { source = "rws", site = "hoekvanholland" } }   # no forecast of its own: Hoek van Holland's, live
 
 # Channels: from one junction to another, along the waterways named (NWB's
 # names). `half_m` and `step_m` where a water is wider than the default reaches.
@@ -181,8 +181,8 @@ to = "kinderdijk"
 [[channels]]
 id = "lek"
 names = ["Lek"]
-from = "kinderdijk"
-to = "hagestein"
+from = "hagestein"
+to = "kinderdijk"
 
 [[channels]]
 id = "noord"
@@ -217,8 +217,8 @@ to = "merwedekop"
 [[channels]]
 id = "boven-merwede"
 names = ["Boven-Merwede", "Boven Merwede"]
-from = "merwedekop"
-to = "gorinchem"
+from = "gorinchem"
+to = "merwedekop"
 
 [[channels]]
 id = "nieuwe-merwede"
@@ -229,8 +229,8 @@ to = "hollandsch-diep-east"
 [[channels]]
 id = "bergsche-maas"
 names = ["Bergsche Maas", "Amer"]
-from = "hollandsch-diep-east"
-to = "heusden"
+from = "heusden"
+to = "hollandsch-diep-east"
 
 [[channels]]
 id = "dordtsche-kil"

@@ -75,6 +75,24 @@ inside_m = 7500.0
 segment_m = 15000.0
 seam_m = 5000.0
 
+# What floats on the open coast (#114), as on the bay (bay.toml [views],
+# [waves]): it rides the current near the surface, the top 2 m of WCOFS's
+# levels (or its top level where that is thicker); near the bed, its bottom
+# level. Then its windage
+# of WCOFS's own wind at 10 m, and the waves' surface Stokes drift (Kenyon
+# 1969, ref:kenyon1969), the same at every node: measured at the San
+# Francisco buoy 18 nmi west (NDBC 46026, in deep water, unlike the bay's
+# buoy on the Bar; fetched for its weather already, overlays.toml), then
+# NOAA's WaveWatch III forecast at the bay's point. One series for a box 120
+# km along the coast (FDMR's choice: the swell comes from far off and changes
+# little across it; the wind sea changes more).
+[views]
+surface_m = 2.0
+
+[waves]
+buoy = { source = "ndbc", site = "46026" }
+forecast = { server = "https://pae-paha.pacioos.hawaii.edu/erddap", dataset = "ww3_global", lat = 37.5, lon = 237.0 }
+
 # Temperature and salinity also in layers, as the bay's (bay.toml [layers]):
 # thirds of the water carried, surface first.
 [layers]

@@ -6,7 +6,7 @@
 //! speed. Turning chainage into a place on the map is the UI's job.
 
 use fdmr_compute::fate;
-use fdmr_compute::mesh::{MeshRelease, MeshTopology, MeshTracer};
+use fdmr_compute::mesh::{MeshRelease, MeshTopology, MeshTracer, View};
 use fdmr_compute::network::{NetRelease, NetworkTracer, Place, Topology};
 use fdmr_compute::region::{Entry, Region as RegionCore, RiverEnd, Shared};
 use fdmr_compute::{Part, Release, RiverTracer as Core, Weathering};
@@ -610,8 +610,10 @@ impl MeshEngine {
         self.core.borrow().water_at(x, y, t).to_vec()
     }
 
-    /// Release at a point given as a triangle and two barycentric weights.
-    /// False if the point is off the mesh.
+    /// Release at a point given as a triangle and two barycentric weights,
+    /// moving in `view` (issue #111): 0 as its substance takes (what floats
+    /// in the surface view, the rest in the depth mean), 1 the depth mean, 2
+    /// the surface view, 3 the near-bed view. False if the point is off the mesh.
     #[allow(clippy::too_many_arguments)]
     pub fn add_release(
         &mut self,
@@ -623,9 +625,10 @@ impl MeshEngine {
         mass: f64,
         substance: &Substance,
         parcels: u32,
+        view: u8,
     ) -> bool {
         let (x, y) = self.core.borrow_mut().point(triangle as usize, w1, w2);
-        self.core.borrow_mut().add_release(MeshRelease {
+        let r = MeshRelease {
             x,
             y,
             start,
@@ -633,7 +636,78 @@ impl MeshEngine {
             mass,
             weathering: substance.w,
             parcels: parcels as usize,
-        })
+        };
+        let view = match view {
+            1 => View::Mean,
+            2 => View::Surface,
+            3 => View::Bed,
+            _ => View::of(&substance.w),
+        };
+        self.core.borrow_mut().add_release_in(r, view)
+    }
+
+    /// Load one day's views file (`<day>.views.fdf`, issue #111): the currents
+    /// in the surface and near-bed views.
+    ///
+    /// # Errors
+    /// If it does not match the mesh.
+    pub fn load_views(&mut self, bytes: &[u8]) -> Result<(), JsError> {
+        self.core
+            .borrow_mut()
+            .load_views(bytes)
+            .map_err(|e| JsError::new(&e.to_string()))
+    }
+
+    /// Load one day's wind file (`<day>.wind.fdf`, #114): what floats moves with its windage of it.
+    ///
+    /// # Errors
+    /// If it does not match the mesh.
+    pub fn load_wind(&mut self, bytes: &[u8]) -> Result<(), JsError> {
+        self.core
+            .borrow_mut()
+            .load_wind(bytes)
+            .map_err(|e| JsError::new(&e.to_string()))
+    }
+
+    /// The waves' surface Stokes drift (m/s, east and north) at times `t`,
+    /// the same at every node flagged (non-zero) in `nodes` (#114).
+    pub fn set_stokes(&mut self, t: &[f64], u: &[f64], v: &[f64], nodes: &[u8]) {
+        self.core.borrow_mut().set_stokes(
+            t.to_vec(),
+            u.to_vec(),
+            v.to_vec(),
+            nodes.iter().map(|&b| b != 0).collect(),
+        );
+    }
+
+    /// The bank type of each typed shore edge (#114): node pairs (flat) and
+    /// each one's type, an index into a floating substance's shores.
+    pub fn set_shores(&mut self, edges: &[u32], types: &[u8]) {
+        let e: Vec<(usize, usize, u8)> = edges
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .zip(types)
+            .map(|(e, &ty)| (e[0] as usize, e[1] as usize, ty))
+            .collect();
+        self.core.borrow_mut().set_shores(&e);
+    }
+
+    /// Which triangles lie inside the mouth (#114), one flag (non-zero) per triangle.
+    pub fn set_inside(&mut self, flags: &[u8]) {
+        self.core
+            .borrow_mut()
+            .set_inside(flags.iter().map(|&f| f != 0).collect());
+    }
+
+    /// The view the flow particles move in: 0 or 1 the depth mean, 2 the
+    /// surface view, 3 the near-bed view.
+    pub fn set_particle_view(&mut self, view: u8) {
+        self.core.borrow_mut().set_particle_view(match view {
+            2 => View::Surface,
+            3 => View::Bed,
+            _ => View::Mean,
+        });
     }
 
     pub fn clear_releases(&mut self) {
@@ -901,6 +975,8 @@ impl Region {
             uptake: b.uptake,
             buried: b.buried,
             recovered: b.recovered,
+            inside: b.inside,
+            entered: b.entered,
         }
     }
 
@@ -908,6 +984,14 @@ impl Region {
     /// wherever it is afloat (0 for none).
     pub fn set_skimming(&mut self, start: f64, capacity: f64) {
         self.core.set_skimming(start, capacity);
+    }
+
+    /// Each mesh's strandings, where and when each parcel first stranded
+    /// (lon-free mesh coordinates, m): x, y, t, kg in fours, mesh by mesh in
+    /// the order they were added, each preceded by its count (#114).
+    #[must_use]
+    pub fn strandings(&self) -> Vec<f64> {
+        self.core.strandings()
     }
 
     /// Stranded on the banks, kg, by bank type (`NetworkEngine::set_banks`).
@@ -998,6 +1082,12 @@ pub struct RegionBalance {
     /// Skimmed off the surface.
     #[wasm_bindgen(readonly)]
     pub recovered: f64,
+    /// In the water inside a mesh's mouth now (#114: in the Bay).
+    #[wasm_bindgen(readonly)]
+    pub inside: f64,
+    /// That has come inside a mesh's mouth since it was released.
+    #[wasm_bindgen(readonly)]
+    pub entered: f64,
 }
 
 /// What a release is (#32): what happens to it besides being carried
@@ -1058,6 +1148,19 @@ impl Substance {
     /// It floats: it can strand on the banks (`shore`).
     pub fn floats(&mut self) {
         self.w.floats = true;
+    }
+
+    /// What floats moves with this share of the wind at 10 m besides the
+    /// surface current, each parcel its own between `low` and `high` (#114).
+    #[allow(clippy::cast_possible_truncation)]
+    pub fn windage(&mut self, low: f64, high: f64) {
+        let (lo, hi) = (low.clamp(0.0, 0.2), high.clamp(0.0, 0.2));
+        self.w.windage = [lo.min(hi) as f32, lo.max(hi) as f32];
+    }
+
+    /// Its windage is a leeway (#114): no Stokes drift is added to it.
+    pub fn leeway(&mut self) {
+        self.w.leeway = true;
     }
 
     /// In a place of kind `kind` (`NetworkEngine::set_places`), it is taken

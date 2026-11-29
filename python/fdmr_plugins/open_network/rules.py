@@ -54,6 +54,8 @@ class DischargeSluice:
         rows = series(src["source"], src["site"], "discharge", int(times[0]) - int(lag1) - 86_400, int(times[-1]) + 3600)
         if not rows:
             raise ValueError(f"gate {cfg['id']}: no discharge at {src['site']}")
+        if rows[-1][0] < times[-1]:  # past the last reading (a forecast run), the last reading held
+            rows = [*rows, (int(times[-1]), rows[-1][1])]
         t = np.array([r[0] for r in rows], dtype=float)
         q = np.array([r[1] for r in rows], dtype=float)
         # The mean discharge between lag1 and lag0 before each step's time.
