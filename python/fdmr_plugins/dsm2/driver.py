@@ -99,9 +99,15 @@ TABLES: dict[str, tuple[list[tuple[str, type]], str | None]] = {
     "SOURCE_FLOW_RESERVOIR": ([("NAME", TEXT)], None),
     "INPUT_GATE": ([("GATE_NAME", TEXT), ("DEVICE", TEXT), ("VARIABLE", TEXT)], None),
     "INPUT_TRANSFER_FLOW": ([("TRANSFER_NAME", TEXT)], None),
+    # QUAL's (qual_driver): what the inflows carry, and where it is written out.
+    "NODE_CONCENTRATION": ([("NAME", TEXT), ("VARIABLE", TEXT)], None),
+    "RESERVOIR_CONCENTRATION": ([("NAME", TEXT), ("VARIABLE", TEXT)], None),
+    "OUTPUT_CHANNEL": ([("NAME", TEXT), ("VARIABLE", TEXT)], None),
+    "OUTPUT_RESERVOIR": ([("NAME", TEXT), ("VARIABLE", TEXT)], None),
 }
-# The main file's blocks that include files, in the order HYDRO reads them.
-INCLUDES = ("CONFIGURATION", "GRID", "INITIAL_CONDITION", "HYDRO_TIME_SERIES", "OPERATION")
+# The main file's blocks that include files, in the order HYDRO (and QUAL) read them.
+INCLUDES = ("CONFIGURATION", "GRID", "INITIAL_CONDITION", "HYDRO_TIME_SERIES", "OPERATION", "PARAMETER",
+            "QUAL_TIME_SERIES", "OUTPUT_TIME_SERIES")
 NOT_READ = ("XSECT", "TRANSFER", "INPUT_TRANSFER_FLOW", "INPUT_GATE")
 UNITS = {"CFS": CFS, "FEET": FT, "FT": FT}
 UNSTATED = ("", "UND", "UNDEF", "UNK", "UNIT-X")  # DSS's marks for units not given

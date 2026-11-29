@@ -14,7 +14,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["fdmr_geo", "fdmr_store", "fdmr_adapters", "fdmr_runner", "fdmr_plugins", "fdmr_plugins.river_routing", "fdmr_plugins.dsm2", "fdmr_plugins.fvcom", "fdmr_plugins.flooded", "fdmr_plugins.canal"]
+packages = ["fdmr_geo", "fdmr_store", "fdmr_adapters", "fdmr_runner", "fdmr_plugins", "fdmr_plugins.river_routing", "fdmr_plugins.dsm2", "fdmr_plugins.fvcom", "fdmr_plugins.flooded", "fdmr_plugins.canal", "fdmr_plugins.tidal_network", "fdmr_plugins.transport"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

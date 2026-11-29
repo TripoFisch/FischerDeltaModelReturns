@@ -19,12 +19,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 123,
+     "line": 142,
      "text": "\"Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 131,
+     "line": 150,
      "text": "\"(ref:achete2015, runner/dsm2/gtm-sediment.patch)\","
     },
     {
@@ -138,7 +138,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 381,
+     "line": 410,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -186,7 +186,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 180,
+     "line": 199,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -228,7 +228,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 365,
+     "line": 394,
      "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
     }
    ]
@@ -649,6 +649,11 @@
      "text": "language (DSM2 v8.5.1's `oprule` library and `oprule_interface`; ref:dsm2)."
     },
     {
+     "file": "python/fdmr_plugins/dsm2/qual_driver.py",
+     "line": 6,
+     "text": "(ref:dsm2, hdf_tidefile/hdf5_read.f90; `tidefile` lists what each record"
+    },
+    {
      "file": "python/fdmr_plugins/dsm2/sections.py",
      "line": 9,
      "text": "(ref:dsm2), so that our solver gets the sections HYDRO computes on without"
@@ -696,17 +701,32 @@
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 109,
-     "text": "\"California DWR, DSM2 QUAL (ref:dsm2)\", \"fdmr_plugins.dsm2.study\")],"
+     "text": "\"California DWR, DSM2 QUAL (ref:dsm2)\", \"fdmr_plugins.dsm2.study\"),"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 111,
+     "line": 117,
+     "text": "\"values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 130,
      "text": "\"California DWR, DSM2 QUAL (heat; ref:dsm2)\", \"fdmr_plugins.dsm2.temperature\")],"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 124,
+     "line": 143,
      "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
+    },
+    {
+     "file": "python/fdmr_plugins/transport/__init__.py",
+     "line": 16,
+     "text": "QUAL assumes within a channel (ref:dsm2, qual/route.f90): over a step, each"
+    },
+    {
+     "file": "python/fdmr_plugins/transport/__init__.py",
+     "line": 28,
+     "text": "DQ = |DQQ Q| / dx; DSM2's channel table gives DQQ, ref:dsm2 and"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
@@ -769,8 +789,28 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 116,
+     "line": 117,
+     "text": "\"values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 122,
+     "text": "\"DWR's DSM2 inputs (ref:dwr2026dsm2input), as QUAL takes them\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 135,
      "text": "\"DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily \""
+    },
+    {
+     "file": "python/fdmr_plugins/transport/__init__.py",
+     "line": 29,
+     "text": "ref:dwr2026dsm2input): a dispersion coefficient K = lambda |u|. No"
+    },
+    {
+     "file": "python/fdmr_plugins/transport/land.py",
+     "line": 10,
+     "text": "inputs give each drain a fixed seasonal cycle (ref:dwr2026dsm2input), as"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
@@ -1127,17 +1167,17 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 130,
+     "line": 149,
      "text": "\"Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 155,
+     "line": 174,
      "text": "\"Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)\", \"fdmr_plugins.canal carried\")],"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 190,
+     "line": 209,
      "text": "\"decay\": [Maths(\"first-order\", \"First-order decay by half-life\", \"First-order reaction kinetics (Chapra 1997, ref:chapra1997)\","
     },
     {
@@ -1199,7 +1239,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 137,
+     "line": 156,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     }
    ]
@@ -1222,12 +1262,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 139,
+     "line": 158,
      "text": "\"Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 153,
+     "line": 172,
      "text": "\"Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)\", \"fdmr_plugins.canal, fdmr_runner.canals\")],"
     },
     {
@@ -1383,7 +1423,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 187,
+     "line": 206,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -1402,7 +1442,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 386,
+     "line": 415,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -1535,7 +1575,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 381,
+     "line": 410,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -1574,7 +1614,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 186,
+     "line": 205,
      "text": "\"Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term \""
     },
     {
@@ -1681,7 +1721,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 165,
+     "line": 184,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -1752,6 +1792,11 @@
      "file": "tools/validation/transport/baseline_124.py",
      "line": 43,
      "text": "correlation, Kling-Gupta efficiency, ref:gupta2009, and the rest) of a"
+    },
+    {
+     "file": "tools/validation/transport/transport_124.py",
+     "line": 14,
+     "text": "ref:gupta2009) and the mean absolute difference. A fit is better or worse"
     },
     {
      "file": "tools/validation_doc.py",
@@ -1895,7 +1940,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 172,
+     "line": 191,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -1975,7 +2020,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 164,
+     "line": 183,
      "text": "\"Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm \""
     },
     {
@@ -2003,7 +2048,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 370,
+     "line": 399,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -2027,7 +2072,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 198,
+     "line": 217,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -2061,7 +2106,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 198,
+     "line": 217,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -2146,7 +2191,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 172,
+     "line": 191,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -2223,7 +2268,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 180,
+     "line": 199,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -2261,7 +2306,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 370,
+     "line": 399,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -2280,7 +2325,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 180,
+     "line": 199,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -2344,7 +2389,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 364,
+     "line": 393,
      "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
     }
    ]
@@ -2362,7 +2407,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 378,
+     "line": 407,
      "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
     }
    ]
@@ -2822,7 +2867,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 386,
+     "line": 415,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -3109,7 +3154,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 137,
+     "line": 156,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     },
     {
@@ -3681,7 +3726,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 124,
+     "line": 143,
      "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
     },
     {
@@ -3709,7 +3754,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 173,
+     "line": 192,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -3742,7 +3787,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 143,
+     "line": 162,
      "text": "\"Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; \""
     },
     {
@@ -3768,6 +3813,21 @@
      "file": "python/fdmr_plugins/dsm2/drains.py",
      "line": 11,
      "text": "Rath, Hutton and Roy (2025, section 3.3, ref:rath2025salt) set the drains'"
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 127,
+     "text": "\"Rath, Hutton and Roy 2025, section 3.3 (ref:rath2025salt), in one pass and node by node\","
+    },
+    {
+     "file": "python/fdmr_plugins/transport/land.py",
+     "line": 14,
+     "text": "(2025, section 3.3, ref:rath2025salt) scale each drain's given salinity so"
+    },
+    {
+     "file": "python/fdmr_plugins/transport/land.py",
+     "line": 32,
+     "text": "WINDOW_S = 182.5 * 86_400  # six months, Rath et al.'s window (ref:rath2025salt, section 3.3)"
     },
     {
      "file": "tools/validation/experiments/results.md",
@@ -3917,7 +3977,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 172,
+     "line": 191,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -3988,7 +4048,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 374,
+     "line": 403,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
     },
     {
@@ -4052,7 +4112,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 144,
+     "line": 163,
      "text": "\"constituent speeds from Schureman 1958 (ref:schureman1958)\","
     }
    ]
@@ -4070,7 +4130,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 173,
+     "line": 192,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -4093,7 +4153,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 147,
+     "line": 166,
      "text": "\"Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m \""
     }
    ]
@@ -4111,7 +4171,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 140,
+     "line": 159,
      "text": "\"(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)\","
     }
    ]
@@ -4205,7 +4265,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 165,
+     "line": 184,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -4270,6 +4330,30 @@
      "file": "tools/validation/cdfw_sturgeon/README.md",
      "line": 7,
      "text": "ref:stompe2024). Accessed 27 Nov 2026."
+    }
+   ]
+  },
+  {
+   "key": "sweby1984",
+   "authors": "Sweby, P. K.",
+   "year": 1984,
+   "title": "High Resolution Schemes Using Flux Limiters for Hyperbolic Conservation Laws",
+   "kind": "paper",
+   "in": "SIAM Journal on Numerical Analysis 21(5), 995-1011",
+   "doi": "10.1137/0721062",
+   "note": "The flux-limited form of the transport block's advection (fdmr_plugins.transport, #124): the upwind flux plus (1 - C)/2 phi(r) times the jump downwind, with C the Courant number, total-variation diminishing for limiters in his region (van Leer's among them).",
+   "checked": "Citation from Crossref's record of the DOI, 29 Nov 2026",
+   "citation": "Sweby, P. K. (1984). High Resolution Schemes Using Flux Limiters for Hyperbolic Conservation Laws. SIAM Journal on Numerical Analysis 21(5), 995-1011. https://doi.org/10.1137/0721062",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 116,
+     "text": "\"van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel \""
+    },
+    {
+     "file": "python/fdmr_plugins/transport/__init__.py",
+     "line": 22,
+     "text": "form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from"
     }
    ]
   },
@@ -4502,7 +4586,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 117,
+     "line": 136,
      "text": "\"net channel depletion (ref:usbr_cvo)\","
     },
     {
@@ -4892,8 +4976,37 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 188,
+     "line": 207,
      "text": "\"salinity-from-conductance\": [Maths(\"pss-78\", \"Practical salinity from specific conductance\", \"UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)\","
+    }
+   ]
+  },
+  {
+   "key": "vanleer1974",
+   "authors": "van Leer, B.",
+   "year": 1974,
+   "title": "Towards the ultimate conservative difference scheme. II. Monotonicity and conservation combined in a second-order scheme",
+   "kind": "paper",
+   "in": "Journal of Computational Physics 14(4), 361-370",
+   "doi": "10.1016/0021-9991(74)90019-9",
+   "note": "The limiter (r + |r|) / (1 + |r|) our transport block's advection uses (fdmr_plugins.transport, #124): second order where the concentration is smooth, no new highs or lows at a front.",
+   "checked": "Citation from Crossref's record of the DOI, 29 Nov 2026",
+   "citation": "van Leer, B. (1974). Towards the ultimate conservative difference scheme. II. Monotonicity and conservation combined in a second-order scheme. Journal of Computational Physics 14(4), 361-370. https://doi.org/10.1016/0021-9991(74)90019-9",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 116,
+     "text": "\"van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel \""
+    },
+    {
+     "file": "python/fdmr_plugins/transport/__init__.py",
+     "line": 21,
+     "text": "and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited"
+    },
+    {
+     "file": "python/fdmr_plugins/transport/__init__.py",
+     "line": 115,
+     "text": "\"\"\"Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|).\"\"\""
     }
    ]
   },
@@ -5042,7 +5155,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 187,
+     "line": 206,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -5196,7 +5309,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 199,
+     "line": 218,
      "text": "\"over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)\","
     }
    ]

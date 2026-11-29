@@ -106,7 +106,26 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
         "flow": [Maths("dsm2-hydro", "One-dimensional unsteady flow in a channel network (St Venant equations, four-point implicit scheme)",
                        "California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs", "fdmr_plugins.dsm2.study, fdmr_runner.delta")],
         "salinity": [Maths("dsm2-qual-ec", "Advection-dispersion of conductance (EC) along the channels and through junctions and reservoirs",
-                           "California DWR, DSM2 QUAL (ref:dsm2)", "fdmr_plugins.dsm2.study")],
+                           "California DWR, DSM2 QUAL (ref:dsm2)", "fdmr_plugins.dsm2.study"),
+                     Maths("network-advection-dispersion",
+                           "Our own (#124): EC carried on a tidefile's flows (HYDRO's or our solver's) in equal cells along each "
+                           "channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection "
+                           "flux-limited (van Leer's limiter in Sweby's form); dispersion as QUAL's exchange flow lambda |Q| / dx "
+                           "between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; "
+                           "pools well mixed; QUAL's own inflow concentrations",
+                           "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
+                           "values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)",
+                           "fdmr_plugins.transport, fdmr_plugins.dsm2.qual_driver")],
+        "land-return-salinity": [Maths("prescribed",
+                                       "What the land's drains return carries the given series, whatever the land took in "
+                                       "(DWR's fixed seasonal cycles for island drainage and managed wetlands)",
+                                       "DWR's DSM2 inputs (ref:dwr2026dsm2input), as QUAL takes them",
+                                       "fdmr_plugins.transport.land, fdmr_plugins.dsm2.qual_driver"),
+                                 Maths("salt-balance",
+                                       "Each land unit returns the salt it takes: its drain's given salinity scaled, window by "
+                                       "six-month window, by the salt it took over the salt it returned in the window before",
+                                       "Rath, Hutton and Roy 2025, section 3.3 (ref:rath2025salt), in one pass and node by node",
+                                       "fdmr_plugins.transport.land")],
         "temperature": [Maths("dsm2-qual-heat", "QUAL's surface heat budget for every channel under the region's weather",
                               "California DWR, DSM2 QUAL (heat; ref:dsm2)", "fdmr_plugins.dsm2.temperature")],
         "island-water-use": [Maths("live-ndcu-follow",
@@ -296,6 +315,16 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "check: Delta flows and levels against USGS and CDEC stations, each cycle (check.html)",
     ),
     "dsm2-qual-ec": ("check: Delta conductance against stations, each cycle (check.html)",),
+    "network-advection-dispersion": (
+        "python/tests/test_transport.py::test_one_concentration_stays_so",
+        "python/tests/test_transport.py::test_mass_is_kept",
+        "python/tests/test_transport.py::test_a_front_travels_at_the_waters_speed_without_overshoot",
+        "python/tests/test_transport.py::test_a_pulse_spreads_as_its_dispersion_says",
+        "python/tests/test_transport.py::test_a_junction_mixes_by_flow",
+        "python/tests/test_transport.py::test_a_pool_is_well_mixed_and_a_level_boundary_brings_its_concentration",
+    ),
+    "prescribed": ("python/tests/test_transport.py::test_a_land_unit_returns_the_salt_it_took_a_window_later",),
+    "salt-balance": ("python/tests/test_transport.py::test_a_land_unit_returns_the_salt_it_took_a_window_later",),
     "dsm2-qual-heat": (
         "python/tests/test_dsm2.py::test_temperature_study_gives_every_inflow_a_series",
         "python/tests/test_dsm2.py::test_wet_bulb_gives_back_the_dew_points_vapour_pressure",

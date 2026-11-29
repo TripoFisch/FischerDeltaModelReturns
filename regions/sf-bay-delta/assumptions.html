@@ -61,6 +61,17 @@ change to how data is filled or carried on. -->
 <tr><td>3c.5</td><td>Delta (our solver)</td><td>Island water use that DWR's rules set (nodes 151 and 152)</td><td>Follows DWR's input until a rule sets it, as DSM2 does. (Our solver run from HYDRO's tidefile, the shadow, took HYDRO's record of it instead, which already holds the rules' settings.)</td><td>DSM2's rule language.</td><td><code>dsm2/operate.py</code></td><td>&mdash;</td></tr>
 </table>
 
+<h2>3d. Salinity on our own transport block (issue #124; a trial beside QUAL, not published)</h2>
+<table>
+<tr><th>#</th><th>Where</th><th>Data</th><th>What is assumed</th><th>Why</th><th>Code</th><th>To replace it</th></tr>
+<tr><td>3d.1</td><td>Delta (our transport)</td><td>Water within a channel</td><td>Each channel's water is <b>spread evenly along it</b> and its flow <b>varies linearly</b> between its two ends, as QUAL takes them; the channel is cut into cells of about 500 m (at least two).</td><td>A tidefile gives only each channel's water and its two ends' flows.</td><td><code>transport/__init__.py</code></td><td>Our solver's own flows at its points</td></tr>
+<tr><td>3d.2</td><td>Delta (our transport)</td><td>Dispersion</td><td>QUAL's law: neighbouring cells exchange &lambda;|Q|/&Delta;x, &lambda; DWR's dispersion length for the channel (60 to 400 ft); <b>none across a junction</b>, as in QUAL.</td><td>DWR calibrated &lambda; with QUAL.</td><td><code>transport/__init__.py</code></td><td>Values calibrated for our own scheme</td></tr>
+<tr><td>3d.3</td><td>Delta (our transport)</td><td>Junctions and pools</td><td>A junction holds no water: what flows in <b>mixes at once</b>. A flooded island or forebay is <b>well mixed</b>.</td><td>QUAL's own.</td><td><code>transport/__init__.py</code></td><td>The 2D flooded-area block (#121) for the islands</td></tr>
+<tr><td>3d.4</td><td>Delta (our transport)</td><td>What the inflows carry</td><td>QUAL's own inputs (its study's NODE_CONCENTRATION and RESERVOIR_CONCENTRATION); an inflow given none <b>carries none</b>, as in QUAL. The run starts at QUAL's start with QUAL's starting value (0).</td><td>So the two are judged on the same inputs.</td><td><code>dsm2/qual_driver.py</code></td><td>&mdash;</td></tr>
+<tr><td>3d.5</td><td>Delta (our transport)</td><td>What the land's drains return (#43)</td><td>By default <b>DWR's fixed seasonal series</b>. The alternative, <b>salt balance</b> after Rath, Hutton and Roy (2025), is done in one pass: each drain's given salinity is scaled by the ratio of salt taken to salt returned that its node's land unit reached in the <b>six months before</b>, node by node (they grouped five subregions, and balanced each window by passes).</td><td>Scaling within the window itself runs away at dead-end nodes.</td><td><code>transport/land.py</code></td><td>Sourced drainage salinity, by land type (#128)</td></tr>
+<tr><td>3d.6</td><td>Delta (our transport)</td><td>Volumes</td><td>At each step's end each channel's and pool's water is <b>set to the tidefile's</b>, its concentration kept, as QUAL resets its parcels each step. Where the tidefile's water and flows disagree, salt is not kept exactly; each run records how much went unaccounted.</td><td>QUAL's own practice; HYDRO's records agree to rounding.</td><td><code>transport/__init__.py step</code></td><td>&mdash;</td></tr>
+</table>
+
 <h2>4. Shown or recorded, not fed to any model</h2>
 <table>
 <tr><th>#</th><th>Where</th><th>Data</th><th>What is assumed</th><th>Why</th><th>Code</th></tr>

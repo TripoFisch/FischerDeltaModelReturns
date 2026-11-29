@@ -193,6 +193,8 @@ def main() -> None:
     ap.add_argument("--store", type=Path)
     ap.add_argument("--dsstool", default=DSSTOOL)
     ap.add_argument("--qual", action="store_true", help="run DWR's QUAL on the driver's flows too, for the EC checks")
+    ap.add_argument("--keep", action="store_true", help="keep the tidefile from the driver's run (driver_126/ours.h5), "
+                    "for tools/validation/transport/transport_124.py --tidefile")
     ap.add_argument("--json", type=Path)
     a = ap.parse_args()
     res: dict = {"run": a.run.name, "seconds": {}}
@@ -358,7 +360,8 @@ def main() -> None:
                 row["error"] = str(e)[:300]
             checks.append(row)
             print(json.dumps(row), flush=True)
-        ours.unlink()
+        if not a.keep:
+            ours.unlink()
     res["checks"] = checks
     res["window"] = {"start_utc": t0, "steps": steps, "step_s": dt, "checks_from": first, "checks_values": int(n),
                      "net_days_to": today}
