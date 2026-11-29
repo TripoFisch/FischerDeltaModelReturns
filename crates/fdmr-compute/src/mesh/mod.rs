@@ -914,7 +914,12 @@ impl MeshTracer {
             }
             now_in
         };
-        self.book_exit(place, mass, p.weathering);
+        // Handed on, it keeps the windage it was given: the next reach draws none (#114).
+        let w = Weathering {
+            windage: [p.windage; 2],
+            ..p.weathering
+        };
+        self.book_exit(place, mass, w);
         let left = if matches!(place, MeshPlace::Gone(_)) && p.left.is_nan() {
             end
         } else {
@@ -2028,6 +2033,33 @@ mod tests {
         assert_eq!(id, 7);
         assert!(x.abs() < 1e-6 && (y - 120.0).abs() < 1e-6 && (m - 1.0).abs() < 1e-12);
         assert!((t.balance().handed_on - 1.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn what_floats_keeps_its_own_windage_when_handed_on() {
+        let mut t = tracer(-0.1, 0.0, 0.0);
+        t.add_release(MeshRelease {
+            x: 50.0,
+            y: 120.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering {
+                floats: true,
+                windage: [0.01, 0.04],
+                ..Weathering::default()
+            },
+            parcels: 1,
+        });
+        let drawn = t.parcels[0].windage;
+        t.step_to(1_000.0);
+        let handed = t.take_handed();
+        assert_eq!(handed.len(), 1);
+        assert_eq!(handed[0].2.windage, [drawn; 2]);
+        // and the next reach gives it that windage again
+        let mut next = tracer(0.0, 0.0, 0.0);
+        assert!(next.take_parcel(50.0, 120.0, 1.0, 0.0, handed[0].2));
+        assert!((next.parcels[0].windage - drawn).abs() < 1e-9);
     }
 
     #[test]

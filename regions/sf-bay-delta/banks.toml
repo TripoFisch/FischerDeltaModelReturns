@@ -6,7 +6,8 @@
 # What exists, and what is missing:
 # - The Bay to the western Delta: NOAA's Environmental Sensitivity Index
 #   shoreline classes, the 1998 San Francisco Bay atlas, reaching east to about
-#   121.75 W (Antioch and Sherman Island), as CDFW's statewide layer serves
+#   121.75 W (Antioch and Sherman Island), and the outer coast from Pescadero
+#   to Bodega Bay for the coastal reach, as CDFW's statewide layer serves
 #   them (ref:cdfw_ds3115). Each class maps to a bank type directly
 #   (substances/banks.toml `esi`). The Bay is a mesh reach, whose shore
 #   stranding is #114; Suisun Bay's and the western Delta's network channels
@@ -33,6 +34,6 @@ assigned = []
 service = "https://services2.arcgis.com/Uq9r85Potqm3MfRV/ArcGIS/rest/services/biosds3115_fnu/FeatureServer/0"
 ref = "ref:cdfw_ds3115"
 licence = "CC BY 4.0"
-box = [-123.05, 37.40, -121.78, 38.25]
+box = [-123.70, 37.20, -121.78, 38.30]  # the Bay and the coastal reach's box (coast.toml), Pescadero to Bodega Bay
 simplify_deg = 0.0001
 near_m = 300.0

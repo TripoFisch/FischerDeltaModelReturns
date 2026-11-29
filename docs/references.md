@@ -59,7 +59,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:1046`: ref:anderson1982; the well-mixed condition, Thomson 1987,
+- `crates/fdmr-compute/src/mesh/mod.rs:1051`: ref:anderson1982; the well-mixed condition, Thomson 1987,
 - `python/fdmr_plugins/registry.py:225`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## usgs_wdr1983
@@ -310,9 +310,9 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:217`: "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
 - `regions/sf-bay-delta/assumptions.html:113`: <tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td><b>None is assigned yet</b>, so no oil strands in this region: what meets the sh
-- `regions/sf-bay-delta/banks.toml:10`: them (ref:cdfw_ds3115). Each class maps to a bank type directly
-- `regions/sf-bay-delta/banks.toml:25`: CDFW's statewide layer (ref:cdfw_ds3115, CC BY 4.0), fetched off-cycle by
-- `regions/sf-bay-delta/banks.toml:34`: ref = "ref:cdfw_ds3115"
+- `regions/sf-bay-delta/banks.toml:11`: them (ref:cdfw_ds3115). Each class maps to a bank type directly
+- `regions/sf-bay-delta/banks.toml:26`: CDFW's statewide layer (ref:cdfw_ds3115, CC BY 4.0), fetched off-cycle by
+- `regions/sf-bay-delta/banks.toml:35`: ref = "ref:cdfw_ds3115"
 
 ## dwr1974b200v2
 
@@ -974,7 +974,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026 (chapter IV, cubic spline inter
 Used in:
 
 - `python/fdmr_plugins/registry.py:246`: "Cubic spline interpolation (de Boor 1978, ref:deboor1978); checked against the model's own hourly level "
-- `python/fdmr_plugins/roms/fields.py:18`: ref:deboor1978, ch. IV), which follows a 12.4-hour tide sampled every 3
+- `python/fdmr_plugins/roms/fields.py:21`: ref:deboor1978, ch. IV), which follows a 12.4-hour tide sampled every 3
 
 ## delong1997fourpt
 
@@ -1171,7 +1171,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:1048`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
+- `crates/fdmr-compute/src/mesh/mod.rs:1053`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
 - `python/fdmr_plugins/registry.py:225`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## frantzich2026ncro
@@ -1604,6 +1604,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:217`: "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
 - `python/fdmr_runner/waves.py:11`: (Kenyon 1969, ref:kenyon1969: u_s = (2/g) integral of w^3 S(w) dw, the
 - `regions/sf-bay-delta/bay.toml:172`: (fdmr_runner.waves; Kenyon 1969, ref:kenyon1969) on the sea's side of the
+- `regions/sf-bay-delta/coast.toml:83`: 1969, ref:kenyon1969), the same at every node: measured at the San
 
 ## khanna2025delta
 
@@ -1643,9 +1644,9 @@ Checked: PDF read 29 Nov 2026 (forcing and data assimilation)
 Used in:
 
 - `python/fdmr_plugins/registry.py:240`: "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
-- `python/fdmr_runner/coast.py:499`: (ref:kurapov2022), so this is a check of how closely it holds to it, not
+- `python/fdmr_runner/coast.py:508`: (ref:kurapov2022), so this is a check of how closely it holds to it, not
 - `regions/sf-bay-delta/coast.toml:3`: ref:kurapov2022), a ROMS model that assimilates satellite sea temperature,
-- `regions/sf-bay-delta/coast.toml:140`: currents (ref:kurapov2022), so this is not independent of the model. A
+- `regions/sf-bay-delta/coast.toml:158`: currents (ref:kurapov2022), so this is not independent of the model. A
 - `regions/sf-bay-delta/offshore_sources.toml:34`: 2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):
 
 ## kurobe2022
@@ -1699,7 +1700,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:209`: "the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), "
 - `python/fdmr_plugins/registry.py:258`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
 - `regions/sf-bay-delta/bay.toml:34`: off northern California (ref:largier1993); every refit scores it, and the
-- `regions/sf-bay-delta/coast.toml:102`: Memory 12 hours as the bay's (ref:largier1993); every run scores it on the
+- `regions/sf-bay-delta/coast.toml:120`: Memory 12 hours as the bay's (ref:largier1993); every run scores it on the
 
 ## leggett1972
 
@@ -3173,7 +3174,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:1047`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
+- `crates/fdmr-compute/src/mesh/mod.rs:1052`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
 - `python/fdmr_plugins/registry.py:225`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## tom2023csdp
@@ -3407,7 +3408,7 @@ Checked: 48 hours over the Gulf of the Farallones read 29 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/bay.toml:488`: ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
-- `regions/sf-bay-delta/coast.toml:137`: The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the
+- `regions/sf-bay-delta/coast.toml:155`: The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the
 - `regions/sf-bay-delta/offshore_sources.toml:62`: ref:hfradar_w2): hourly total vectors, each product a rolling window of about
 
 ## unesco1981

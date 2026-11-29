@@ -190,7 +190,7 @@ async function get(name) {
   for (const r of index.reaches.filter((x) => x.exchange)) {
     const ex = await get(`${r.id}/${r.exchange}`);
     if (!ex) continue;
-    h += `<h2>6b. Exchange at ${esc(ex.mouth.name || "the mouth")} (${esc(r.id)}/${esc(r.exchange)})</h2><p>Parcel runs on the published fields (${esc(ex.views)}), ${esc(ex.from)} to ${esc(ex.to)}, built ${esc(ex.built)}. Return fraction: the share of each ebb's water back inside at the end of the next floods; water that leaves past the mesh's open sea cannot come back.</p>`;
+    h += `<h2>6b. Exchange at ${esc(ex.mouth.name || "the mouth")} (${esc(r.id)}/${esc(r.exchange)})</h2><p>Parcel runs on the published fields (${esc(ex.views)}), ${esc(ex.from)} to ${esc(ex.to)}, built ${esc(ex.built)}. Return fraction: the share of each ebb's water back inside at the end of the next floods; water that leaves past the mesh's open sea (its own boundary, or the line where a coastal reach takes over) cannot come back in these runs.</p>`;
     h += table(ex.tides.map((t) => ({ ebb: t.ebb_start, "volume, Mm³": Math.round(t.ebb_volume_m3 / 1e6), "after 1 flood": t.returned[0], "after 2": t.returned[1], "after 3": t.returned[2],
       "tidal range, m": t.tidal_range_m, "outflow, m³/s": t.outflow_m3s, "alongshore wind, m/s": t.alongshore_wind_ms })));
     const c = ex.catchment || {};

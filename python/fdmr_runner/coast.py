@@ -134,11 +134,20 @@ def fetch_box(cfg: dict, g: grid.Grid, t: int, source: tuple[int, str, int], pat
     when = ROMS_EPOCH + int(round(float(raw["ocean_time"][0])))
     if when != t:
         raise ValueError(f"{url} holds {stamp(when)}, not {stamp(t)}")
-    b = fields.box(g, raw, bounds if quality else None, cfg.get("upper_m"))
+    b = fields.box(g, raw, bounds if quality else None, cfg.get("upper_m"), cfg.get("views", {}).get("surface_m"))
     tmp = path.with_suffix(".tmp.npz")
     np.savez_compressed(tmp, **b)
     tmp.replace(path)
     return nbytes
+
+
+def has_views(path: Path) -> bool:
+    """Whether a kept output time holds the currents' views (#111, #114)."""
+    try:
+        with np.load(path) as d:
+            return "u_views" in d.files
+    except Exception:  # noqa: BLE001 - unreadable: fetched again
+        return False
 
 
 def gather(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, days: int, bounds: np.ndarray | None) -> tuple[dict[int, Path], int]:
@@ -152,7 +161,7 @@ def gather(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, days: int
     for t in output_times(cfg, start, latest + cfg["forecast_hours"] * HOUR):
         path = (boxes if t <= latest else fc) / f"{stamp(t)}.npz"
         want[t] = path
-        if not path.exists():
+        if not path.exists() or (cfg.get("views") and not has_views(path)):  # one kept from before the views: fetched again
             todo.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest, cfg["nowcast_h"]), path))
     got, failed = 0, 0
     with ThreadPoolExecutor(4) as pool:
@@ -536,11 +545,12 @@ def sea_level_check(cfg: dict, region_dir: Path, g: grid.Grid, boxes: dict[int, 
 
 
 def publish(cfg: dict, region_dir: Path, m: mesh.Mesh, edge_sets: dict, hours: dict[int, dict], now: int, latest: int,
-            out_root: Path, keep: int = 3, extras: dict | None = None) -> Path:
+            out_root: Path, keep: int = 3, extras: dict | None = None, store_path: str | None = None) -> Path:
     import fdmr_py
 
-    from fdmr_plugins.fvcom.fields import write_days
+    from fdmr_plugins.fvcom.fields import VIEWS, write_days, write_views, write_wind
 
+    from .bay import shore_types
     from .region import load_region
 
     reach = cfg["reach"]
@@ -549,12 +559,33 @@ def publish(cfg: dict, region_dir: Path, m: mesh.Mesh, edge_sets: dict, hours: d
         shutil.rmtree(pub)
     (pub / "geometry").mkdir(parents=True)
     k = mesh.diffusivity(m, hours)
-    (pub / "geometry" / f"{reach}.json").write_text(json.dumps(mesh.geometry(m, reach, edge_sets, k), separators=(",", ":"), allow_nan=False),
+    # Where what floats strands (#114): the land edges typed by the region's shoreline classes.
+    shores = shore_types(region_dir, m, edge_sets)
+    if shores and shores["edges"]:
+        extras = {**(extras or {}), "shores": len(shores["edges"])}
+    (pub / "geometry" / f"{reach}.json").write_text(json.dumps(mesh.geometry(m, reach, edge_sets, k, shores), separators=(",", ":"), allow_nan=False),
                                                     encoding="utf-8")
     start, end = min(hours), max(hours) + HOUR
-    clean = {t: {kk: np.nan_to_num(v, nan=0.0).astype(np.float32) if kk in ("u", "v", "level") else v for kk, v in h.items()}
+    flow = ("u", "v", "level", "u_views", "v_views", "wind_u", "wind_v")
+    clean = {t: {kk: np.nan_to_num(v, nan=0.0).astype(np.float32) if kk in flow else v for kk, v in h.items()}
              for t, h in hours.items()}
     days, layered_days = write_days(clean, reach, pub / reach, start, end, depth=np.asarray(m.depth, dtype=np.float32))
+    # What floats needs besides the depth mean (#114): the currents near the
+    # surface and the bed, the model's own wind, and the waves' Stokes drift.
+    view_days = write_views(clean, reach, pub / reach, start, end) if cfg.get("views") else []
+    wind_days = write_wind(clean, reach, pub / reach, start, end)
+    waves_file = None
+    if cfg.get("waves") and store_path:
+        from . import waves
+
+        try:
+            w = waves.series(store_path, cfg["waves"], start, end)
+            if w:
+                w["nodes"] = list(range(len(m.x)))  # the open coast: every node is the sea's
+                (pub / reach / "waves.json").write_text(json.dumps(w, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+                waves_file = "waves.json"
+        except Exception as e:  # the currents are published whatever happens to the waves
+            print(f"waves FAILED {e}", flush=True)
     reaches = load_region(region_dir).reaches
     rc = next((r for r in reaches if r["id"] == reach), {})
     solid, floor = writer.certainty_for(reaches, reach)
@@ -568,6 +599,13 @@ def publish(cfg: dict, region_dir: Path, m: mesh.Mesh, edge_sets: dict, hours: d
         "flow_source": f"{rc.get('flow_source', 'noaa-ofs')} cycle {stamp(latest)}",
         **(extras or {}),
     }
+    if wind_days:
+        entry["wind"] = {"file": "wind", "fields": ["wind_u", "wind_v"], "days": wind_days}
+    if waves_file:
+        entry["waves"] = waves_file
+    if view_days:
+        entry["views"] = {"file": "views", "names": list(VIEWS), "fields": ["u", "v"], "days": view_days,
+                          "surface_m": float(cfg["views"]["surface_m"]), "bed": "the source model's bottom level"}
     lc = cfg.get("layers")
     if lc and layered_days:
         entry["layered"] = {"file": "layers", "scheme": lc["scheme"], "bounds": [round(float(b), 6) for b in lc["bounds"]],
@@ -732,7 +770,7 @@ def main(argv: list[str] | None = None) -> int:
             h.pop("temperature_top", None)
             h.pop("wind_u", None)
             h.pop("wind_v", None)
-        pub = publish(cfg, region_dir, m, edge_sets, hours, now, latest, Path(args.publish), extras=extras)
+        pub = publish(cfg, region_dir, m, edge_sets, hours, now, latest, Path(args.publish), extras=extras, store_path=args.store)
         size = sum(q.stat().st_size for q in pub.rglob("*") if q.is_file())
         print(f"published {pub} ({size / 1e6:.1f} MB)")
     print(f"peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e3:.0f} MB", flush=True)

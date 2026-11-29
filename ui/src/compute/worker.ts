@@ -210,7 +210,9 @@ interface Mesh {
   mouth: { name: string; inside: Uint8Array } | null;
 }
 /** Named beaches, at their nearest node's place in each mesh's coordinates (#114). */
-let beaches: { name: string; x: number; y: number }[] = [];
+let beaches: { name: string; x: number; y: number; d: number }[] = [];
+/** The beaches spills.json names (#114), once fetched. */
+let beachSites: { name: string; lon: number; lat: number }[] | null = null;
 let beachNear = 1000;
 const meshes: Mesh[] = [];
 /** The currents the flow particles move in (1 the depth mean, 2 the surface, 3 near the bed, #111). */
@@ -771,21 +773,22 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
   };
   await need(shown(), [m.days]);
   meshes.push(m);
-  // The region's named beaches, for first arrivals (spills.json, #114): placed at their nearest node.
-  if (index?.spills && !beaches.length) {
+  // The region's named beaches, for first arrivals (spills.json, #114): each at
+  // its nearest node of the meshes loaded so far. Meshes joined along a line
+  // share one plane (a coast takes its bay's, #113), so where they strand compares.
+  if (index?.spills && beachSites === null) {
     const sp = await fetch(`${cycle}/${index.spills}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    if (sp?.beaches?.length) {
-      beachNear = sp.near_m ?? beachNear;
-      beaches = sp.beaches.map((b: { name: string; lon: number; lat: number }) => {
-        let k = 0, best = Infinity;
-        for (let i = 0; i < g.lon.length; i++) {
-          const d = (g.lon[i] - b.lon) ** 2 * Math.cos((b.lat * Math.PI) / 180) ** 2 + (g.lat[i] - b.lat) ** 2;
-          if (d < best) { best = d; k = i; }
-        }
-        return { name: b.name, x: g.x[k], y: g.y[k] };
-      });
-    }
+    beachSites = sp?.beaches ?? [];
+    beachNear = sp?.near_m ?? beachNear;
   }
+  beaches = (beachSites ?? []).map((b, j) => {
+    let k = -1, best = beaches[j]?.d ?? Infinity;
+    for (let i = 0; i < g.lon.length; i++) {
+      const d = (g.lon[i] - b.lon) ** 2 * Math.cos((b.lat * Math.PI) / 180) ** 2 + (g.lat[i] - b.lat) ** 2;
+      if (d < best) { best = d; k = i; }
+    }
+    return k < 0 ? beaches[j] : { name: b.name, x: g.x[k], y: g.y[k], d: best };
+  });
   if (QUALITY_LAYERS.has(layer)) await loadQuality();
   if (depth !== null) await loadLayers();
   if (particleView !== 1) await loadViews();

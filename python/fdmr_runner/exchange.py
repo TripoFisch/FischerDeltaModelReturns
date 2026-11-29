@@ -23,7 +23,9 @@ each hour is the current across it times the water's depth, summed along it
   proportion to the local flow out; the share of it on the estuary's side at
   the end of each of the next floods is the return fraction after one, two and
   three floods. Water that leaves past the mesh's open sea cannot come back
-  (the model has no ocean beyond it, #113).
+  (these runs have no ocean beyond it). The open sea is the edge sets the
+  region names as the sea's (exchange.toml `sea`): the mesh's own open
+  boundary and, where a coastal reach carries on past a line (#113), that line.
 - **The flood's catchment** (`catchment`): each flood's water, seeded on the
   line in proportion to the flow in, is tracked back in time
   (MeshParcels.step_back_to: the current reversed, the random walk's drift as
@@ -92,6 +94,12 @@ class Mesh:
         m.tri = np.asarray(tri, dtype=np.int64).reshape(-1, 3)
         m.depth, m.edges, m.k, m.days = np.zeros(len(m.x)), {}, None, []
         return m
+
+    def as_sea(self, names: list[str]) -> None:
+        """The edge sets named taken as the mesh's open sea (exchange.toml
+        `sea`): what crosses them has left for the sea, not for another reach."""
+        es = [e for n in names for e in self.edges.get(n, [])]
+        self.edges = {**{n: e for n, e in self.edges.items() if n not in names}, "open": es}
 
     def lonlat_to_xy(self, lon: float, lat: float) -> tuple[float, float]:
         """A point's mesh coordinates, from the nearest nodes' (the mesh's own projection, locally linear)."""
@@ -484,6 +492,7 @@ def run(cfg: dict, pub: Path, store_path: str | None = None, seed: int = 110) ->
     """Every part (the module's docstring) on the reach published in `pub`."""
     rng = np.random.default_rng(seed)
     m = Mesh(pub, cfg.get("reach"))
+    m.as_sea(cfg.get("sea", ["open"]))
     mo = cfg["mouth"]
     a, b = m.lonlat_to_xy(*mo["line"][0]), m.lonlat_to_xy(*mo["line"][1])
     inside = m.lonlat_to_xy(*mo["inside"])

@@ -6,8 +6,11 @@ shallower, grid's docstring), from ROMS's 3D `u` and `v` moved to the rho
 points and turned east and north (`grid.to_rho`), each level weighted by its
 share of that water; the level (`zeta`); temperature and salinity averaged
 the same way (`grid.depth_mean`) and in the region's published layers of
-that water (`grid.in_layers`); and the wind at 10 m (`Uwind`, `Vwind`, for
-the extension's wind term). Without the 3D fields (the archive), the current
+that water (`grid.in_layers`); the wind at 10 m (`Uwind`, `Vwind`, for
+the extension's wind term and for what floats, #114); and, given a
+`surface_m`, the current in two views over the depth (#111, as the fvcom
+plug-in's `u_views`, `v_views`): near the surface, the top `surface_m` (or
+the top level where that is thicker), and near the bed, the bottom level. Without the 3D fields (the archive), the current
 is ROMS's own depth mean (`ubar`, `vbar`), the same where the water is
 shallower than `upper_m`.
 
@@ -30,7 +33,8 @@ import numpy as np
 from .grid import Grid, depth_mean, in_layers, interfaces, to_rho
 from .mesh import Mesh
 
-TIDAL = ("u", "v", "level")  # by cubic spline between output times
+TIDAL = ("u", "v", "level", "u_views", "v_views")  # by cubic spline between output times
+VIEW_KEYS = ("u_views", "v_views")  # held by the newer output times only, where kept from before them
 SLOW_PREFIX = ("temperature", "salinity", "wind")  # by straight lines
 
 
@@ -51,7 +55,7 @@ def request(g: Grid, quality: bool = True) -> dict[str, list[tuple[int, int]]]:
 
 
 def box(g: Grid, raw: Mapping[str, np.ndarray], bounds: np.ndarray | None = None,
-        upper_m: float | None = None) -> dict[str, np.ndarray]:
+        upper_m: float | None = None, surface_m: float | None = None) -> dict[str, np.ndarray]:
     """One output time's fields on the window's rho points (float32, NaN on
     land): u, v, level, wind_u, wind_v; with the 3D temperature and salinity,
     those of the water carried, in `bounds`' layers too, and at the top level
@@ -63,13 +67,18 @@ def box(g: Grid, raw: Mapping[str, np.ndarray], bounds: np.ndarray | None = None
 
     zeta = np.nan_to_num(clean(raw["zeta"], g.mask))
     frac = interfaces(g, zeta, upper_m)
+    land = lambda a: np.where(g.mask, a, np.nan)  # noqa: E731
+    views = {}
     if "u" in raw:
-        ue, vn = to_rho(g, clean(raw["u"]), clean(raw["v"]))  # (levels, eta, xi)
-        ue, vn = depth_mean(ue, frac), depth_mean(vn, frac)
+        ue3, vn3 = to_rho(g, clean(raw["u"]), clean(raw["v"]))  # (levels, eta, xi), bed first
+        ue, vn = depth_mean(ue3, frac), depth_mean(vn3, frac)
+        if surface_m:
+            top = interfaces(g, zeta, surface_m)  # the top surface_m; the top level alone where it is thicker
+            for key, a in (("u_views", ue3), ("v_views", vn3)):
+                views[key] = np.stack([land(depth_mean(a, top)), land(a[0])])
     else:
         ue, vn = to_rho(g, clean(raw["ubar"]), clean(raw["vbar"]))
-    land = lambda a: np.where(g.mask, a, np.nan)  # noqa: E731
-    out = {"u": land(ue), "v": land(vn), "level": land(zeta)}
+    out = {"u": land(ue), "v": land(vn), "level": land(zeta), **views}
     if "Uwind" in raw:
         out["wind_u"] = clean(raw["Uwind"])
         out["wind_v"] = clean(raw["Vwind"])
@@ -123,4 +132,14 @@ def between(times: np.ndarray, fields: Mapping[int, Mapping[str, np.ndarray]], h
     for t in times:  # an output time keeps its own values exactly
         if int(t) in out:
             out[int(t)] = {k: np.asarray(v, dtype=np.float32) for k, v in fields[int(t)].items() if k in keys}
+    # The views, held only by the output times fetched since they were asked
+    # for: filled over the last unbroken run of times that hold them.
+    run = len(times)
+    while run > 0 and all(k in fields[int(times[run - 1])] for k in VIEW_KEYS):
+        run -= 1
+    if run and run < len(times) - 1:
+        vt = times[run:]
+        vh = np.array([h for h in hours if vt[0] <= h <= vt[-1]])
+        for h, v in between(vt, {int(t): {k: fields[int(t)][k] for k in VIEW_KEYS} for t in vt}, vh).items():
+            out[int(h)].update(v)
     return out
