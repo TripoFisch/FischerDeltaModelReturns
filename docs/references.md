@@ -43,7 +43,7 @@ Checked: Crossref record of the DOI, 28 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/shallow2d.rs:22`: faces between cells (Arakawa's C grid, ref:arakawa1977), stepped
-- `tools/validation/solver/README.md:72`: The block.** `fdmr_math::shallow2d`, depth-averaged shallow water on a C-grid (ref:arakawa1977), joined to the network at DWR's seven openings (`fdmr_math::saint_venant::Flooded`). The network sees on
+- `tools/validation/solver/README.md:73`: The block.** `fdmr_math::shallow2d`, depth-averaged shallow water on a C-grid (ref:arakawa1977), joined to the network at DWR's seven openings (`fdmr_math::saint_venant::Flooded`). The network sees on
 
 ## baeklee2023
 
@@ -251,6 +251,7 @@ Checked: GitHub release DSM2 v8.5.1, published 2 Jun 2026; built from its tag 26
 
 Used in:
 
+- `crates/fdmr-math/src/saint_venant/tests.rs:460`: Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
 - `python/fdmr_plugins/dsm2/sediment.py:1`: """Suspended sediment with DSM2's General Transport Model (issue #16; ref:dsm2).
 - `python/fdmr_plugins/registry.py:107`: "California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs", "fdmr_plugins.dsm2.study, fdmr_runner.delta")],
 - `python/fdmr_plugins/registry.py:109`: "California DWR, DSM2 QUAL (ref:dsm2)", "fdmr_plugins.dsm2.study")],
@@ -260,6 +261,7 @@ Used in:
 - `regions/sf-bay-delta/dsm2.toml:1`: DSM2 for the Delta reach (specification 7.2; ref:dsm2): DWR's own historical study, run
 - `runner/dsm2/gtm-sediment.patch:6`: FDMR's change to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2), for suspended
 - `runner/dsm2/gtm-speed.patch:6`: FDMR's speed-up to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2),
+- `tools/validation/solver/README.md:158`: The laws.** `fdmr_math::saint_venant::Gate` (and a pool's gated `Opening`) passes each device's flow by DSM2's own laws (v8.5.1 `hydrolib/gate_calc.f90`, ref:dsm2). The flow is `C n f sqrt(2g) A sqrt(
 
 ## dwr2026dsm2input
 
@@ -318,7 +320,7 @@ Checked: Read 28 Nov 2026: the layer's description (survey dates, method, datums
 Used in:
 
 - `tools/validation/experiments/results.md:225`: Franks Tract, April 2018: 714,639 soundings (ref:dwr2018franks).
-- `tools/validation/solver/README.md:73`: Its bed.** DWR NCRO's 2018 single-beam survey of the tract (ref:dwr2018franks), 714,639 soundings in 50 m bins (`bathymetry.py`). A cell is water where it was sounded: 1,359 cells of 100 m, 13.6 km², 
+- `tools/validation/solver/README.md:74`: Its bed.** DWR NCRO's 2018 single-beam survey of the tract (ref:dwr2018franks), 714,639 soundings in 50 m bins (`bathymetry.py`). A cell is water where it was sounded: 1,359 cells of 100 m, 13.6 km², 
 - `tools/validation/solver/bathymetry.py:2`: (ref:dwr2018franks): the soundings averaged in square bins on DWR's server,
 
 ## dwr2018mildred
@@ -1400,7 +1402,7 @@ Checked: PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conc
 Used in:
 
 - `python/fdmr_plugins/dsm2/network.py:289`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
-- `tools/validation/solver/README.md:104`: Why.** Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) found two things about DSM2's grid:
+- `tools/validation/solver/README.md:105`: Why.** Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) found two things about DSM2's grid:
 - `tools/validation/solver/resolution_41.py:4`: Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) find DSM2's points
 
 ## swrcb_d1641
@@ -1487,7 +1489,7 @@ Checked: Read on mdpi.com, 29 Nov 2026: sections 2, 4 and Table 1
 
 Used in:
 
-- `tools/validation/solver/README.md:133`: The geometry.** DWR's input set already carries DSM2 v8.3's rebuilt cross-sections: the channel table's DX column, made with CSDP from the 2 m DEM and post-2009 surveys (Tom et al. 2023, ref:tom2023cs
+- `tools/validation/solver/README.md:134`: The geometry.** DWR's input set already carries DSM2 v8.3's rebuilt cross-sections: the channel table's DX column, made with CSDP from the 2 m DEM and post-2009 surveys (Tom et al. 2023, ref:tom2023cs
 
 ## usace_fcr
 

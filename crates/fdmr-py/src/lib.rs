@@ -13,8 +13,8 @@ use std::io::{BufReader, BufWriter};
 
 use fdmr_format::{Encoding, Field, FieldFile};
 use fdmr_math::saint_venant::{
-    Basin, Channel, Element, Facing, Flooded, Forcing, Link, Network, Opening, Pool, Section,
-    Settings,
+    Basin, Channel, Device, Element, Facing, Flooded, Forcing, Gate, Link, Network, Opening, Pool,
+    Section, Settings, Shape, State, Structure,
 };
 use fdmr_math::shallow2d::{Breach, Grid, Side};
 use fdmr_math::{certainty, dispersion, geometry, routing, salinity, signal};
@@ -245,6 +245,16 @@ type FloodedSpec = (
     Vec<(usize, Vec<(usize, u8)>)>,
     (i64, i64),
 );
+/// A gate's device (`fdmr_math::saint_venant::Device`): shape (0 weir, 1
+/// pipe), width or radius (m), crest or invert (m), height (m), count,
+/// coefficients from -> to and to -> from, operating fractions the same.
+type DeviceSpec = (u8, f64, f64, f64, f64, f64, f64, f64, f64);
+/// A gate between two nodes: from node, to node, its devices, and its first
+/// parameter giving its settings (-1: they stand as given).
+type GateSpec = (usize, usize, Vec<DeviceSpec>, i64);
+/// A pool's opening made a gate: pool, opening, its devices, and its first
+/// parameter giving its settings (-1: they stand as given).
+type PoolGateSpec = (usize, usize, Vec<DeviceSpec>, i64);
 /// The start: node levels, each channel's point levels and flows, each element's unknowns.
 type Initial = (Vec<f64>, Vec<(Vec<f64>, Vec<f64>)>, Vec<Vec<f64>>);
 /// A node and its series, one value per step.
@@ -253,17 +263,297 @@ type NodeSeries = Vec<(usize, Vec<f64>)>;
 /// each element's unknowns followed by the water it holds (m³).
 type RunOutput = (Vec<Vec<f64>>, Vec<Vec<f64>>, Vec<Vec<f64>>);
 
+fn structure(devices: Vec<DeviceSpec>, settings: i64) -> Structure {
+    Structure {
+        devices: devices
+            .into_iter()
+            .map(
+                |(shape, width, base, height, count, cf, cb, of, ob)| Device {
+                    shape: if shape == 1 { Shape::Pipe } else { Shape::Weir },
+                    width,
+                    base,
+                    height,
+                    count,
+                    coef: [cf, cb],
+                    op: [of, ob],
+                },
+            )
+            .collect(),
+        settings: usize::try_from(settings).ok(),
+    }
+}
+
+/// A network built from its specs, its state, and its forcing's series,
+/// stepped one step at a time.
+struct Run {
+    net: Network,
+    state: State,
+    forcing: Forcing,
+    set: Settings,
+    dt: f64,
+    steps: usize,
+    stage: NodeSeries,
+    inflow: NodeSeries,
+    params: Vec<(usize, usize, Vec<f64>)>,
+    next: usize,
+}
+
+impl Run {
+    #[allow(clippy::too_many_arguments, clippy::too_many_lines)]
+    fn build(
+        nodes: usize,
+        channels: Vec<ChannelSpec>,
+        pools: Vec<PoolSpec>,
+        links: Vec<(usize, usize)>,
+        flooded: Vec<FloodedSpec>,
+        initial: Initial,
+        dt: f64,
+        steps: usize,
+        theta: f64,
+        tolerance: f64,
+        stage: NodeSeries,
+        inflow: NodeSeries,
+        params: Vec<(usize, usize, Vec<f64>)>,
+        gates: Vec<GateSpec>,
+        pool_gates: Vec<PoolGateSpec>,
+    ) -> PyResult<Self> {
+        let err = PyValueError::new_err;
+        let mut chans = Vec::with_capacity(channels.len());
+        for (i, (up, down, length, manning, secs)) in channels.into_iter().enumerate() {
+            let sections = secs
+                .into_iter()
+                .map(|(z, w, p)| Section::new(z, w, p))
+                .collect::<Result<Vec<_>, _>>()
+                .map_err(|e| err(format!("channel {i}: {e}")))?;
+            chans.push(Channel {
+                up,
+                down,
+                length,
+                manning,
+                sections,
+            });
+        }
+        let mut pool_list = Vec::with_capacity(pools.len());
+        for (i, ((z, a), ops, inflow)) in pools.into_iter().enumerate() {
+            let basin = Basin::new(z, a).map_err(|e| err(format!("pool {i}: {e}")))?;
+            let openings = ops
+                .into_iter()
+                .map(|(node, cin, cout, p, facing)| {
+                    let mut o = match usize::try_from(p) {
+                        Ok(k) => Opening::prescribed(node, k),
+                        Err(_) => Opening::orifice(node, cin, cout),
+                    };
+                    o.facing = facing
+                        .into_iter()
+                        .map(|(channel, end, cos)| Facing { channel, end, cos })
+                        .collect();
+                    o
+                })
+                .collect();
+            pool_list.push(Pool {
+                basin,
+                openings,
+                inflow: usize::try_from(inflow).ok(),
+            });
+        }
+        for (p, k, devices, settings) in pool_gates {
+            let o = pool_list
+                .get_mut(p)
+                .and_then(|pool| pool.openings.get_mut(k))
+                .ok_or_else(|| err(format!("pool {p} has no opening {k} to gate")))?;
+            *o = Opening::gated(o.node, structure(devices, settings));
+        }
+        let mut elements: Vec<Box<dyn Element>> = Vec::new();
+        for pool in pool_list {
+            elements.push(Box::new(pool));
+        }
+        for (from, to) in links {
+            elements.push(Box::new(Link { from, to, param: 0 }));
+        }
+        for (from, to, devices, settings) in gates {
+            elements.push(Box::new(Gate {
+                from,
+                to,
+                structure: structure(devices, settings),
+            }));
+        }
+        let first_flooded = elements.len();
+        for (nx, ny, dx, bed, manning, breaches, (wx, wy)) in flooded {
+            let cells = nx * ny;
+            if bed.len() != cells || manning.len() != cells {
+                return Err(err(
+                    "a flooded area needs a bed and a Manning's n per cell".to_string()
+                ));
+            }
+            let side = |s: u8| match s {
+                0 => Side::West,
+                1 => Side::East,
+                2 => Side::South,
+                _ => Side::North,
+            };
+            let grid = Grid {
+                nx,
+                ny,
+                dx,
+                bed: bed
+                    .into_iter()
+                    .map(|b| b.is_finite().then_some(b))
+                    .collect(),
+                manning,
+                kind: vec![None; cells],
+                cover: vec![0.0; cells],
+                vegetation: Vec::new(),
+            };
+            let breaches = breaches
+                .into_iter()
+                .map(|(node, faces)| Breach {
+                    node,
+                    faces: faces.into_iter().map(|(c, s)| (c, side(s))).collect(),
+                })
+                .collect();
+            let wind = match (usize::try_from(wx), usize::try_from(wy)) {
+                (Ok(a), Ok(b)) => Some((a, b)),
+                _ => None,
+            };
+            elements.push(Box::new(Flooded {
+                grid,
+                breaches,
+                wind,
+            }));
+        }
+        let n_el = elements.len();
+        let net = Network::new(nodes, chans, elements).map_err(|e| err(e.to_string()))?;
+        let mut s = net.at_rest(0.0);
+        let (node_z, chan, el) = initial;
+        if node_z.len() != nodes || chan.len() != s.z.len() || el.len() != n_el {
+            return Err(err(
+                "the initial state does not match the network".to_string()
+            ));
+        }
+        s.node_z = node_z;
+        for (c, (z, q)) in chan.into_iter().enumerate() {
+            if z.len() != s.z[c].len() || q.len() != s.q[c].len() {
+                return Err(err(format!(
+                    "channel {c}: initial levels and flows need one per point"
+                )));
+            }
+            s.z[c] = z;
+            s.q[c] = q;
+        }
+        for (e, u) in el.into_iter().enumerate() {
+            if e >= first_flooded && u.len() == 1 {
+                // A flooded area starts from still water at the level given.
+                s.elements[e] = net.element_at_rest(e, u[0]);
+                continue;
+            }
+            if u.len() != s.elements[e].len() {
+                return Err(err(format!(
+                    "element {e}: initial unknowns of the wrong length"
+                )));
+            }
+            s.elements[e] = u;
+        }
+        let short = |v: &Vec<f64>| v.len() < steps;
+        if stage
+            .iter()
+            .chain(&inflow)
+            .any(|(n, v)| *n >= nodes || short(v))
+            || params.iter().any(|(e, _, v)| *e >= n_el || short(v))
+        {
+            return Err(err(
+                "a series names a node or element that is not there, or is shorter than the run"
+                    .to_string(),
+            ));
+        }
+        let mut forcing = Forcing::none(nodes);
+        forcing.params = vec![Vec::new(); n_el];
+        for (e, k, _) in &params {
+            if forcing.params[*e].len() <= *k {
+                forcing.params[*e].resize(k + 1, 0.0);
+            }
+        }
+        Ok(Self {
+            net,
+            state: s,
+            forcing,
+            set: Settings {
+                theta,
+                tolerance,
+                max_iterations: 40,
+            },
+            dt,
+            steps,
+            stage,
+            inflow,
+            params,
+            next: 0,
+        })
+    }
+
+    /// The next step: its series' values, with `params` (element, parameter,
+    /// value) replacing theirs and `inflow` (node, m³/s) added. Returns
+    /// Newton's iterations.
+    fn step(&mut self, params: &[(usize, usize, f64)], inflow: &[(usize, f64)]) -> PyResult<usize> {
+        let err = PyValueError::new_err;
+        let i = self.next;
+        if i >= self.steps {
+            return Err(err(format!("the run has only {} steps", self.steps)));
+        }
+        let f = &mut self.forcing;
+        f.stage.iter_mut().for_each(|x| *x = None);
+        for (n, v) in &self.stage {
+            f.stage[*n] = Some(v[i]);
+        }
+        f.inflow.iter_mut().for_each(|x| *x = 0.0);
+        for (n, v) in &self.inflow {
+            f.inflow[*n] += v[i];
+        }
+        for (e, k, v) in &self.params {
+            f.params[*e][*k] = v[i];
+        }
+        for &(e, k, v) in params {
+            let p = f
+                .params
+                .get_mut(e)
+                .ok_or_else(|| err(format!("no element {e}")))?;
+            if p.len() <= k {
+                p.resize(k + 1, 0.0);
+            }
+            p[k] = v;
+        }
+        for &(n, v) in inflow {
+            *f.inflow
+                .get_mut(n)
+                .ok_or_else(|| err(format!("no node {n}")))? += v;
+        }
+        let iterations = self
+            .net
+            .step(&mut self.state, self.dt, f, &self.set)
+            .map_err(|e| err(format!("step {i}: {e}")))?;
+        self.next += 1;
+        Ok(iterations)
+    }
+
+    fn end_flows(&self) -> Vec<f64> {
+        self.state
+            .q
+            .iter()
+            .flat_map(|q| [q[0], q[q.len() - 1]])
+            .collect()
+    }
+}
+
 /// Run a channel network (`fdmr_math::saint_venant`) for `steps` steps of `dt`
 /// s. Elements are the pools, then one link per `links` entry (from node, to
-/// node; its flow is its parameter 0). `stage` sets nodes' levels, `inflow`
-/// brings flow to nodes (several entries for one node add), `params` gives
-/// (element, parameter, series). All series hold a value per step.
+/// node; its flow is its parameter 0), then one gate per `gates` entry, then
+/// the flooded areas. `stage` sets nodes' levels, `inflow` brings flow to
+/// nodes (several entries for one node add), `params` gives (element,
+/// parameter, series). All series hold a value per step. `pool_gates` makes
+/// pools' openings gates.
 #[pyfunction]
-#[allow(
-    clippy::too_many_arguments,
-    clippy::type_complexity,
-    clippy::too_many_lines
-)]
+#[pyo3(signature = (nodes, channels, pools, links, flooded, initial, dt, steps, every, theta, tolerance,
+                    stage, inflow, params, gates = Vec::new(), pool_gates = Vec::new()))]
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
 fn saint_venant_run(
     nodes: usize,
     channels: Vec<ChannelSpec>,
@@ -279,172 +569,133 @@ fn saint_venant_run(
     stage: NodeSeries,
     inflow: NodeSeries,
     params: Vec<(usize, usize, Vec<f64>)>,
+    gates: Vec<GateSpec>,
+    pool_gates: Vec<PoolGateSpec>,
 ) -> PyResult<RunOutput> {
-    let err = PyValueError::new_err;
-    let mut chans = Vec::with_capacity(channels.len());
-    for (i, (up, down, length, manning, secs)) in channels.into_iter().enumerate() {
-        let sections = secs
-            .into_iter()
-            .map(|(z, w, p)| Section::new(z, w, p))
-            .collect::<Result<Vec<_>, _>>()
-            .map_err(|e| err(format!("channel {i}: {e}")))?;
-        chans.push(Channel {
-            up,
-            down,
-            length,
-            manning,
-            sections,
-        });
-    }
-    let mut elements: Vec<Box<dyn Element>> = Vec::new();
-    for (i, ((z, a), ops, inflow)) in pools.into_iter().enumerate() {
-        let basin = Basin::new(z, a).map_err(|e| err(format!("pool {i}: {e}")))?;
-        let openings = ops
-            .into_iter()
-            .map(|(node, cin, cout, p, facing)| {
-                let mut o = match usize::try_from(p) {
-                    Ok(k) => Opening::prescribed(node, k),
-                    Err(_) => Opening::orifice(node, cin, cout),
-                };
-                o.facing = facing
-                    .into_iter()
-                    .map(|(channel, end, cos)| Facing { channel, end, cos })
-                    .collect();
-                o
-            })
-            .collect();
-        elements.push(Box::new(Pool {
-            basin,
-            openings,
-            inflow: usize::try_from(inflow).ok(),
-        }));
-    }
-    for (from, to) in links {
-        elements.push(Box::new(Link { from, to, param: 0 }));
-    }
-    let first_flooded = elements.len();
-    for (nx, ny, dx, bed, manning, breaches, (wx, wy)) in flooded {
-        let cells = nx * ny;
-        if bed.len() != cells || manning.len() != cells {
-            return Err(err(
-                "a flooded area needs a bed and a Manning's n per cell".to_string()
-            ));
-        }
-        let side = |s: u8| match s {
-            0 => Side::West,
-            1 => Side::East,
-            2 => Side::South,
-            _ => Side::North,
-        };
-        let grid = Grid {
-            nx,
-            ny,
-            dx,
-            bed: bed
-                .into_iter()
-                .map(|b| b.is_finite().then_some(b))
-                .collect(),
-            manning,
-            kind: vec![None; cells],
-            cover: vec![0.0; cells],
-            vegetation: Vec::new(),
-        };
-        let breaches = breaches
-            .into_iter()
-            .map(|(node, faces)| Breach {
-                node,
-                faces: faces.into_iter().map(|(c, s)| (c, side(s))).collect(),
-            })
-            .collect();
-        let wind = match (usize::try_from(wx), usize::try_from(wy)) {
-            (Ok(a), Ok(b)) => Some((a, b)),
-            _ => None,
-        };
-        elements.push(Box::new(Flooded {
-            grid,
-            breaches,
-            wind,
-        }));
-    }
-    let n_el = elements.len();
-    let net = Network::new(nodes, chans, elements).map_err(|e| err(e.to_string()))?;
-    let mut s = net.at_rest(0.0);
-    let (node_z, chan, el) = initial;
-    if node_z.len() != nodes || chan.len() != s.z.len() || el.len() != n_el {
-        return Err(err(
-            "the initial state does not match the network".to_string()
-        ));
-    }
-    s.node_z = node_z;
-    for (c, (z, q)) in chan.into_iter().enumerate() {
-        if z.len() != s.z[c].len() || q.len() != s.q[c].len() {
-            return Err(err(format!(
-                "channel {c}: initial levels and flows need one per point"
-            )));
-        }
-        s.z[c] = z;
-        s.q[c] = q;
-    }
-    for (e, u) in el.into_iter().enumerate() {
-        if e >= first_flooded && u.len() == 1 {
-            // A flooded area starts from still water at the level given.
-            s.elements[e] = net.element_at_rest(e, u[0]);
-            continue;
-        }
-        if u.len() != s.elements[e].len() {
-            return Err(err(format!(
-                "element {e}: initial unknowns of the wrong length"
-            )));
-        }
-        s.elements[e] = u;
-    }
-    let short = |v: &Vec<f64>| v.len() < steps;
-    if stage
-        .iter()
-        .chain(&inflow)
-        .any(|(n, v)| *n >= nodes || short(v))
-        || params.iter().any(|(e, _, v)| *e >= n_el || short(v))
-    {
-        return Err(err(
-            "a series names a node or element that is not there, or is shorter than the run"
-                .to_string(),
-        ));
-    }
-    let mut f = Forcing::none(nodes);
-    f.params = vec![Vec::new(); n_el];
-    for (e, k, _) in &params {
-        if f.params[*e].len() <= *k {
-            f.params[*e].resize(k + 1, 0.0);
-        }
-    }
-    let set = Settings {
-        theta,
-        tolerance,
-        max_iterations: 40,
-    };
+    let mut run = Run::build(
+        nodes, channels, pools, links, flooded, initial, dt, steps, theta, tolerance, stage,
+        inflow, params, gates, pool_gates,
+    )?;
     let every = every.max(1);
     let (mut out_z, mut out_q, mut out_e) = (Vec::new(), Vec::new(), Vec::new());
     for i in 0..steps {
-        f.stage.iter_mut().for_each(|x| *x = None);
-        for (n, v) in &stage {
-            f.stage[*n] = Some(v[i]);
-        }
-        f.inflow.iter_mut().for_each(|x| *x = 0.0);
-        for (n, v) in &inflow {
-            f.inflow[*n] += v[i];
-        }
-        for (e, k, v) in &params {
-            f.params[*e][*k] = v[i];
-        }
-        net.step(&mut s, dt, &f, &set)
-            .map_err(|e| err(format!("step {i}: {e}")))?;
+        run.step(&[], &[])?;
         if (i + 1) % every == 0 {
-            out_z.push(s.node_z.clone());
-            out_q.push(s.q.iter().flat_map(|q| [q[0], q[q.len() - 1]]).collect());
-            out_e.push(net.element_summary(&s));
+            out_z.push(run.state.node_z.clone());
+            out_q.push(run.end_flows());
+            out_e.push(run.net.element_summary(&run.state));
         }
     }
     Ok((out_z, out_q, out_e))
+}
+
+/// The flow (m³/s) a gate's device passes from its `from` side to its `to`
+/// side with the water at `z_from` and `z_to` (m): DSM2's device laws
+/// (`fdmr_math::saint_venant::Device`).
+#[pyfunction]
+fn gate_device_flow(device: DeviceSpec, z_from: f64, z_to: f64) -> f64 {
+    structure(vec![device], -1).devices[0].flow(z_from, z_to)
+}
+
+/// The same network as `saint_venant_run`, stepped one step at a time from
+/// Python, so that something outside the solver (an operating rule) can
+/// look at the water between steps and change what the next step is given.
+#[pyclass(unsendable)]
+struct SaintVenant {
+    run: Run,
+}
+
+#[pymethods]
+impl SaintVenant {
+    #[new]
+    #[pyo3(signature = (nodes, channels, pools, links, flooded, initial, dt, steps, theta, tolerance,
+                        stage, inflow, params, gates = Vec::new(), pool_gates = Vec::new()))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        nodes: usize,
+        channels: Vec<ChannelSpec>,
+        pools: Vec<PoolSpec>,
+        links: Vec<(usize, usize)>,
+        flooded: Vec<FloodedSpec>,
+        initial: Initial,
+        dt: f64,
+        steps: usize,
+        theta: f64,
+        tolerance: f64,
+        stage: NodeSeries,
+        inflow: NodeSeries,
+        params: Vec<(usize, usize, Vec<f64>)>,
+        gates: Vec<GateSpec>,
+        pool_gates: Vec<PoolGateSpec>,
+    ) -> PyResult<Self> {
+        Ok(Self {
+            run: Run::build(
+                nodes, channels, pools, links, flooded, initial, dt, steps, theta, tolerance,
+                stage, inflow, params, gates, pool_gates,
+            )?,
+        })
+    }
+
+    /// Take the next step. `params` (element, parameter, value) replace that
+    /// step's values, `inflow` (node, m³/s) adds to its flows. Returns
+    /// Newton's iterations.
+    fn step(
+        &mut self,
+        params: Vec<(usize, usize, f64)>,
+        inflow: Vec<(usize, f64)>,
+    ) -> PyResult<usize> {
+        self.run.step(&params, &inflow)
+    }
+
+    /// Steps taken so far.
+    fn taken(&self) -> usize {
+        self.run.next
+    }
+
+    /// Each node's level, m.
+    fn node_levels(&self) -> Vec<f64> {
+        self.run.state.node_z.clone()
+    }
+
+    /// Each channel's end flows (upstream, downstream), m³/s, flattened.
+    fn end_flows(&self) -> Vec<f64> {
+        self.run.end_flows()
+    }
+
+    /// Each element's unknowns followed by the water it holds (m³), flattened.
+    fn elements(&self) -> Vec<f64> {
+        self.run.net.element_summary(&self.run.state)
+    }
+
+    /// Channel `c`'s points: levels (m), flows (m³/s) and areas (m²).
+    fn channel(&self, c: usize) -> PyResult<(Vec<f64>, Vec<f64>, Vec<f64>)> {
+        let ch = self
+            .run
+            .net
+            .channels()
+            .get(c)
+            .ok_or_else(|| PyValueError::new_err(format!("no channel {c}")))?;
+        let z = self.run.state.z[c].clone();
+        let areas = ch
+            .sections
+            .iter()
+            .zip(&z)
+            .map(|(s, &zz)| s.props(zz).area)
+            .collect();
+        Ok((z, self.run.state.q[c].clone(), areas))
+    }
+
+    /// The area (m²) of channel `c`'s section at point `j` when the water
+    /// stands at `level` (m).
+    fn area(&self, c: usize, j: usize, level: f64) -> PyResult<f64> {
+        self.run
+            .net
+            .channels()
+            .get(c)
+            .and_then(|ch| ch.sections.get(j))
+            .map(|s| s.props(level).area)
+            .ok_or_else(|| PyValueError::new_err(format!("no point {j} in channel {c}")))
+    }
 }
 
 #[pymodule]
@@ -467,5 +718,7 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(write_field_file, m)?)?;
     m.add_function(wrap_pyfunction!(read_field_file, m)?)?;
     m.add_function(wrap_pyfunction!(saint_venant_run, m)?)?;
+    m.add_class::<SaintVenant>()?;
+    m.add_function(wrap_pyfunction!(gate_device_flow, m)?)?;
     Ok(())
 }
