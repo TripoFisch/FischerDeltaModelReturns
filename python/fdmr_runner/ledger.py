@@ -58,8 +58,13 @@ CREATE TABLE IF NOT EXISTS points (
     UNIQUE (reach, source, site, parameter, field, element));
 CREATE TABLE IF NOT EXISTS predictions (
     cycle INTEGER NOT NULL, kind TEXT NOT NULL DEFAULT 'live', point INTEGER NOT NULL, t INTEGER NOT NULL, value REAL NOT NULL,
+    source REAL,
     PRIMARY KEY (cycle, kind, point, t)) WITHOUT ROWID;
 """
+# `source` is the source model's own value at the same point and time, before
+# our correction (NOAA's forecast as NOAA gives it, a river's temperature
+# before it is corrected toward its stations), where the reach publishes it
+# (index.json, a reach's `source_fields`); NULL where it has none (#103).
 # A cycle is keyed by its time and its kind, so a hindcast made as of a past
 # time never replaces the live cycle kept at that same time (#54).
 
@@ -81,7 +86,7 @@ def _migrate(db: sqlite3.Connection) -> None:
     if "kind" not in cols("cycles"):  # a ledger from before hindcasts
         db.execute("ALTER TABLE cycles ADD COLUMN kind TEXT NOT NULL DEFAULT 'live'")
     if "kind" in cols("predictions"):
-        db.commit()
+        _add_source(db, cols)
         return
     db.commit()
     db.executescript("""
@@ -101,6 +106,14 @@ def _migrate(db: sqlite3.Connection) -> None:
         ALTER TABLE cycles_k RENAME TO cycles;
         COMMIT;
     """)
+    _add_source(db, cols)
+
+
+def _add_source(db: sqlite3.Connection, cols) -> None:
+    """A ledger from before the source model was kept (#103) gains its column, empty."""
+    if "source" not in cols("predictions"):
+        db.execute("ALTER TABLE predictions ADD COLUMN source REAL")
+    db.commit()
 
 
 def stamp(t: str | int) -> int:
@@ -230,15 +243,21 @@ def record(db: sqlite3.Connection, region_dir: Path, cdir: Path, index: dict, st
         groups.setdefault((p["reach"], p["field"]), []).append(i)
     for (reach, field), members in groups.items():
         entry = reaches[reach]
-        got = series(cdir, entry, entry.get("time", index["time"]), field, [pts[i]["element"] for i in members], now)
+        taxis, columns = entry.get("time", index["time"]), [pts[i]["element"] for i in members]
+        got = series(cdir, entry, taxis, field, columns, now)
         if got is None:
             continue
         vals = at_times(*got, ts)
+        # The source model's own value beside ours, where the reach publishes it (#103).
+        sname = (entry.get("source_fields") or {}).get(field)
+        sgot = series(cdir, entry, taxis, sname, columns, now) if sname else None
+        svals = at_times(*sgot, ts) if sgot is not None else np.full_like(vals, np.nan)
         for col, i in enumerate(members):
-            rows += [(now, kind, ids[i], int(t), float(v)) for t, v in zip(ts, vals[:, col]) if np.isfinite(v)]
+            rows += [(now, kind, ids[i], int(t), float(v), float(sv) if np.isfinite(sv) else None)
+                     for t, v, sv in zip(ts, vals[:, col], svals[:, col]) if np.isfinite(v)]
     db.execute("INSERT OR REPLACE INTO cycles (cycle, kind, recorded, made) VALUES (?,?,?,?)",
                (now, kind, int(time.time()), zlib.compress(json.dumps(made_of(index), separators=(",", ":")).encode()).hex()))
-    db.executemany("INSERT OR REPLACE INTO predictions (cycle, kind, point, t, value) VALUES (?,?,?,?,?)", rows)
+    db.executemany("INSERT OR REPLACE INTO predictions (cycle, kind, point, t, value, source) VALUES (?,?,?,?,?,?)", rows)
     db.commit()
     return len(rows)
 
@@ -270,12 +289,13 @@ def _summary(d: list[tuple[float, float | None]]) -> dict:
 def _matches(db: sqlite3.Connection, store: Store, t_from: int, now: int):
     """Every kept prediction from t_from to now that has a reading within
     MATCH_S of its time: (point row, kind, cycle, t, measured, predicted,
-    persistence), persistence the last reading at the cycle's time (within
-    6 hours) or None. The parameter is renamed where a turbidity gauge is
+    persistence, source): persistence the last reading at the cycle's time
+    (within 6 hours) or None; source the source model's value or None. The parameter is renamed where a turbidity gauge is
     scored as SSC."""
     for pid, reach, source, site, parameter, name, relation in db.execute(
             "SELECT id, reach, source, site, parameter, name, relation FROM points ORDER BY reach, name").fetchall():
-        preds = db.execute("SELECT cycle, kind, t, value FROM predictions WHERE point=? AND t>=? AND t<=?", (pid, t_from, now)).fetchall()
+        preds = db.execute("SELECT cycle, kind, t, value, source FROM predictions WHERE point=? AND t>=? AND t<=?",
+                           (pid, t_from, now)).fetchall()
         if not preds:
             continue
         vs = [(v.t, v.value) for v in store.values(source, site, parameter, t_from - 30 * 86_400, now + MATCH_S, present=True)]
@@ -287,10 +307,10 @@ def _matches(db: sqlite3.Connection, store: Store, t_from: int, now: int):
             r = json.loads(relation)
             vs = [(t, ssc_from_turbidity(v, r["a"], r["b"])) for t, v in vs]
             parameter = f"ssc (from {parameter})"
-        point = {"reach": reach, "source": source, "site": site, "parameter": parameter, "name": name}
+        point ={"reach": reach, "source": source, "site": site, "parameter": parameter, "name": name}
         mt = np.array([t for t, _ in vs])
         mv = np.array([v for _, v in vs])
-        for cycle, kind, t, value in preds:
+        for cycle, kind, t, value, src in preds:
             j = int(np.searchsorted(mt, t))
             cand = [k for k in (j - 1, j) if 0 <= k < len(mt)]
             k = min(cand, key=lambda k: abs(mt[k] - t))
@@ -298,7 +318,7 @@ def _matches(db: sqlite3.Connection, store: Store, t_from: int, now: int):
                 continue
             c = int(np.searchsorted(mt, cycle, side="right")) - 1  # persistence: the last reading at the cycle's time
             persist = float(mv[c]) if c >= 0 and cycle - mt[c] <= 6 * 3600 else None
-            yield point, kind, cycle, t, float(mv[k]), value, persist
+            yield point, kind, cycle, t, float(mv[k]), value, persist, src
 
 
 def score(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAYS) -> dict:
@@ -308,7 +328,7 @@ def score(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAY
     t_from = now - days * 86_400
     by_group: dict[tuple, list] = {}
     per_point: dict[tuple, dict] = {}
-    for point, kind, cycle, t, measured, value, persist in _matches(db, store, t_from, now):
+    for point, kind, cycle, t, measured, value, persist, _ in _matches(db, store, t_from, now):
         band = _band(t - cycle)
         if not band:
             continue
@@ -332,26 +352,35 @@ def by_lead_day(db: sqlite3.Connection, store: Store, now: int, days: int = WIND
     validation report (#103): per kind, reach, parameter and lead day, the
     standard measures (fdmr_plugins.measures: modelled less observed) of
     every kept prediction of the last `days` against its reading, and of
-    persistence on the same pairs, with the skill against persistence."""
+    persistence on the same pairs, with the skill against persistence; and,
+    where the reach publishes its source model before our correction, the
+    same for it (`source_model`, `skill_vs_source`): a correction must beat
+    the source it corrects."""
     from fdmr_plugins import measures
 
     acc: dict[tuple, list] = {}
-    for point, kind, cycle, t, measured, value, persist in _matches(db, store, now - days * 86_400, now):
+    for point, kind, cycle, t, measured, value, persist, src in _matches(db, store, now - days * 86_400, now):
         day = int((t - cycle) // 86_400) + 1
-        acc.setdefault((kind, point["reach"], point["parameter"], day), []).append((measured, value, persist))
+        acc.setdefault((kind, point["reach"], point["parameter"], day), []).append((measured, value, persist, src))
     out = []
     for (kind, reach, parameter, day), rows in sorted(acc.items()):
         o = [r[0] for r in rows]
         m = [r[1] for r in rows]
         p = [r[2] for r in rows]
-        out.append({"kind": kind, "reach": reach, "parameter": parameter, "lead_day": day,
-                    "model": measures.standard(o, m), "persistence": measures.standard(o, p),
-                    "skill_vs_persistence": measures.skill_vs(o, m, p)})
+        sv = [r[3] for r in rows]
+        row = {"kind": kind, "reach": reach, "parameter": parameter, "lead_day": day,
+               "model": measures.standard(o, m), "persistence": measures.standard(o, p),
+               "skill_vs_persistence": measures.skill_vs(o, m, p)}
+        if any(v is not None for v in sv):
+            row["source_model"] = measures.standard(o, sv)
+            row["skill_vs_source"] = measures.skill_vs(o, m, sv)
+        out.append(row)
     return out
 
 
 FORECAST_COLUMNS = ("point", "kind", "issue_day", "target_day", "lead_days", "n", "bias", "rmse", "crmse",
-                    "correlation", "nse", "willmott", "persistence_n", "persistence_rmse", "skill_vs_persistence")
+                    "correlation", "nse", "willmott", "persistence_n", "persistence_rmse", "skill_vs_persistence",
+                    "source_n", "source_bias", "source_rmse", "skill_vs_source")
 
 
 def forecast_days(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAYS) -> dict:
@@ -360,36 +389,40 @@ def forecast_days(db: sqlite3.Connection, store: Store, now: int, days: int = WI
     the cycle that made the forecast) and target day (the UTC day forecast),
     the standard measures (fdmr_plugins.measures: modelled less observed) of
     that issue day's predictions for that target day against the readings,
-    and of persistence on the same pairs. Compact, for a page to read:
-    `points` (reach, source, site, parameter, name), `columns` and `rows`, a
-    row per (point, kind, issue day, target day); `point` is an index into
-    `points`, days are YYYY-MM-DD, `lead_days` is target less issue. A
-    missing measure is null. The unmodified source model (DSM2 as DWR runs
-    it, NOAA's forecast uncorrected) is not kept by the ledger, so it is not
-    here yet."""
+    and of persistence and of the source model (its own value before our
+    correction, where the reach publishes one: NOAA's forecast as NOAA gives
+    it, a river's temperature before its stations correct it) on the same
+    pairs. Compact, for a page to read: `points` (reach, source, site,
+    parameter, name), `columns` and `rows`, a row per (point, kind, issue
+    day, target day); `point` is an index into `points`, days are
+    YYYY-MM-DD, `lead_days` is target less issue. A missing measure is null:
+    the source columns where a reach publishes no source model."""
     from fdmr_plugins import measures
 
     day = lambda t: time.strftime("%Y-%m-%d", time.gmtime(t))  # noqa: E731
     points: list[dict] = []
     index: dict[tuple, int] = {}
     acc: dict[tuple, list] = {}
-    for point, kind, cycle, t, measured, value, persist in _matches(db, store, now - days * 86_400, now):
+    for point, kind, cycle, t, measured, value, persist, src in _matches(db, store, now - days * 86_400, now):
         key = tuple(point.values())
         if key not in index:
             index[key] = len(points)
             points.append(point)
-        acc.setdefault((index[key], kind, cycle // 86_400, t // 86_400), []).append((measured, value, persist))
+        acc.setdefault((index[key], kind, cycle // 86_400, t // 86_400), []).append((measured, value, persist, src))
     r4 = lambda v: None if v is None else round(v, 4)  # noqa: E731
     rows = []
     for (p, kind, issue, target), prs in sorted(acc.items()):
         o = [x[0] for x in prs]
         m = [x[1] for x in prs]
         b = [x[2] for x in prs]
+        sv = [x[3] for x in prs]
         s = measures.standard(o, m)
-        po, pb = measures.pairs([x for x, y in zip(o, b) if y is not None], [y for y in b if y is not None])
+        po, pb = measures.pairs(o, b)
+        so, sm = measures.pairs(o, sv)
         rows.append([p, kind, day(issue * 86_400), day(target * 86_400), int(target - issue), s["n"],
                      *(r4(s[k]) for k in ("bias", "rmse", "crmse", "correlation", "nse", "willmott")),
-                     int(po.size), r4(measures.rmse(po, pb)), r4(measures.skill_vs(o, m, b))])
+                     int(po.size), r4(measures.rmse(po, pb)), r4(measures.skill_vs(o, m, b)),
+                     int(so.size), r4(measures.bias(so, sm)), r4(measures.rmse(so, sm)), r4(measures.skill_vs(o, m, sv))])
     return {"generated": now, "window_days": days, "days": "UTC", "error": "modelled less observed",
             "points": points, "columns": list(FORECAST_COLUMNS), "rows": rows}
 
