@@ -14,11 +14,13 @@ region's extent (its published reaches, padded):
 
 The Bay and its tidal arms are not water areas in OpenStreetMap but the sea,
 bounded by its coastline (natural=coastline ways, land on their left). So the
-sea is checked on its own (`coastline`, issue #117): points on a grid of
-COAST_GRID_M within COAST_BAND_M of the coastline are sea or land by which side
-of the nearest coastline they lie (at a corner, by both of its sides), and the
-sea's points no reach covers are gathered into pieces, as are the land's points
-inside a mesh. Pieces of at least LISTED_M2 are listed.
+sea is checked on its own (`coastline`, issue #117), over the box of the
+meshes (padded): points on a grid of COAST_GRID_M within COAST_BAND_M of the
+coastline are sea or land by which side of the nearest coastline they lie (at
+a corner, by both of its sides), and the sea's points no reach covers are
+gathered into pieces, as are the land's points inside a mesh that no mapped
+open water holds (the coastline closes across a river's mouth, and the river
+above it is mapped as water areas). Pieces of at least LISTED_M2 are listed.
 
 Each area is sampled at SAMPLES points inside it (an odd number of edge
 crossings; a relation's member ways need not be joined into rings). Its area
@@ -303,15 +305,20 @@ def pieces(ix: np.ndarray, iy: np.ndarray) -> np.ndarray:
     return lab
 
 
-def coastline(cov: "Coverage", get=osm.query) -> dict:
+def coastline(cov: "Coverage", get=osm.query, inland: list | None = None) -> dict:
     """The sea inside the coastline against the model's water (the module's
     docstring): the sea's area near the coast, how much a reach covers, the
-    uncovered pieces, and the land the mesh covers."""
+    uncovered pieces, and the land the mesh covers that no mapped open water
+    (`inland`, each a list of edges) holds."""
     w, s, e, n = cov.bbox()
     d = get(f'[out:json][timeout:300];way["natural"="coastline"]({s},{w},{n},{e});out geom;')
     ways = [np.array([(g["lon"], g["lat"]) for g in el["geometry"]]) for el in d.get("elements", []) if el.get("geometry")]
     if not ways:
         return {}
+    # The grid over the meshes' box only: the coast beyond it is no reach's.
+    t = cov.tri
+    w, s = max(w, float(t[:, :, 0].min()) - PAD_DEG), max(s, float(t[:, :, 1].min()) - PAD_DEG)
+    e, n = min(e, float(t[:, :, 0].max()) + PAD_DEG), min(n, float(t[:, :, 1].max()) + PAD_DEG)
     lat0 = (s + n) / 2
     kx, ky = math.cos(math.radians(lat0)) * M_PER_DEG, M_PER_DEG
     segs, nxt, prv = coast_segments([np.column_stack([(a[:, 0] - w) * kx, (a[:, 1] - s) * ky]) for a in ways])
@@ -328,7 +335,7 @@ def coastline(cov: "Coverage", get=osm.query) -> dict:
     near = dist <= COAST_BAND_M
     lon, lat = px / kx + w, py / ky + s
     cell = COAST_GRID_M ** 2
-    out: dict = {"grid_m": COAST_GRID_M, "band_m": COAST_BAND_M, "ways": len(ways)}
+    out: dict = {"grid_m": COAST_GRID_M, "band_m": COAST_BAND_M, "ways": len(ways), "box": [round(x, 3) for x in (w, s, e, n)]}
     ws = np.flatnonzero(near & sea)
     cov_w = cov.covered(np.column_stack([lon[ws], lat[ws]]))
     out["sea_m2"] = round(len(ws) * cell)
@@ -337,6 +344,18 @@ def coastline(cov: "Coverage", get=osm.query) -> dict:
     out["uncovered"] = listed_pieces(un, ix, iy, lon, lat, cell)
     ls = np.flatnonzero(near & ~sea)
     wet = cov.in_mesh(np.column_stack([lon[ls], lat[ls]])) if len(ls) else np.zeros(0, bool)
+    if inland and wet.any():  # a river above the coastline's closing line is water, mapped as areas
+        idx = np.flatnonzero(wet)
+        plon, plat = lon[ls[idx]], lat[ls[idx]]
+        river = np.zeros(len(idx), bool)
+        for edges in inland:
+            allp = np.concatenate(edges)
+            box = (plon >= allp[:, 0].min()) & (plon <= allp[:, 0].max()) & (plat >= allp[:, 1].min()) & (plat <= allp[:, 1].max()) & ~river
+            if box.any():
+                j = np.flatnonzero(box)
+                river[j[inside(plon[j], plat[j], edges)]] = True
+        wet[idx[river]] = False
+        out["land_in_mesh_mapped_water_m2"] = round(int(river.sum()) * cell)
     out["land_in_mesh_m2"] = round(int(wet.sum()) * cell)
     out["land_in_mesh"] = listed_pieces(ls[wet], ix, iy, lon, lat, cell)
     return out
@@ -359,7 +378,7 @@ def listed_pieces(idx: np.ndarray, ix: np.ndarray, iy: np.ndarray, lon: np.ndarr
     return sorted(out, key=lambda r: -r["area_m2"])
 
 
-DOT_M2 = 40_000.0  # one grey dot on the map for each 4 ha of water no reach carries (FDMR's choice: a scatter, not a fill)
+DOT_M2 = 100_000.0  # one grey dot on the map for each 10 ha of water no reach carries (FDMR's choice: a scatter, not a fill)
 DOTS_MIN = 3  # at least this many for each area listed
 
 
@@ -389,6 +408,7 @@ def audit(cycle: Path, get=osm.query, seed: int = 2026, extent_of: set[str] | No
     rng = np.random.default_rng(seed)
     kinds: dict[str, dict] = {}
     areas: list[dict] = []
+    inland: list = []  # the open water areas' edges, for the coastline check
     for kind, selectors in KINDS.items():
         q = "".join(f"{sel}({s},{w},{n},{e});" for sel in selectors)
         d = get(f"[out:json][timeout:300];({q});out geom;")
@@ -397,6 +417,8 @@ def audit(cycle: Path, get=osm.query, seed: int = 2026, extent_of: set[str] | No
             edges = edges_of(el)
             if not edges or sum(len(x) for x in edges) < 4:
                 continue
+            if kind == "water":
+                inland.append(edges)
             pts, area = sample(edges, rng)
             if not len(pts) or area <= 0:
                 continue
@@ -434,7 +456,7 @@ def audit(cycle: Path, get=osm.query, seed: int = 2026, extent_of: set[str] | No
                 islands.append({"osm": f"{el['type']}/{el['id']}", "name": el.get("tags", {}).get("name"), "area_m2": round(area),
                                 "in_mesh": round(wet, 2), "lon": round(float(pts[:, 0].mean()), 5), "lat": round(float(pts[:, 1].mean()), 5)})
         islands.sort(key=lambda r: -r["area_m2"])
-    coast = coastline(cov, get) if len(cov.tri) else {}
+    coast = coastline(cov, get, inland) if len(cov.tri) else {}
     return {"built": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "cycle": cycle.name, "bbox": [w, s, e, n],
             "kinds": kinds, "uncovered": areas, "islands_in_mesh": islands, "coastline": coast, "attribution": osm.ATTRIBUTION}
 
@@ -469,11 +491,12 @@ def report(a: dict, region: str) -> str:
     if c:
         out += ["", "## The sea inside the coastline", "",
                 f"OpenStreetMap maps the Bay and its tidal arms as sea, bounded by its coastline ({c['ways']} ways here), not as water",
-                f"areas. Points every {c['grid_m']:.0f} m within {c['band_m'] / 1000:.0f} km of it are sea or land by which side of the",
-                "nearest coastline they lie.", "",
+                f"areas. Points every {c['grid_m']:.0f} m within {c['band_m'] / 1000:.0f} km of it, in the meshes' box",
+                f"({', '.join(f'{x:.3f}' for x in c.get('box', []))}), are sea or land by which side of the nearest coastline they lie.", "",
                 "| | km² |", "|---|---|",
                 f"| Sea near the coast | {km2(c['sea_m2'])} |", f"| Covered by a reach | {km2(c['sea_covered_m2'])} |",
-                f"| Not covered | {km2(c['sea_m2'] - c['sea_covered_m2'])} |", f"| Land inside the mesh | {km2(c['land_in_mesh_m2'])} |", "",
+                f"| Not covered | {km2(c['sea_m2'] - c['sea_covered_m2'])} |",
+                f"| Land inside the mesh (behind the coastline and in no mapped open water) | {km2(c['land_in_mesh_m2'])} |", "",
                 f"### Sea no reach covers, pieces of 5 ha or more ({len(c['uncovered'])})", "",
                 "| Area, km² | Where (lon, lat) |", "|---|---|"]
         out += [f"| {km2(r['area_m2'])} | {r['lon']}, {r['lat']} |" for r in c["uncovered"]]

@@ -966,17 +966,17 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/soil.py:55](../python/fdmr_runner/soil.py#L55) | `SAMPLE_GRID` | `(3, 2)` | OpenET samples across an area: columns, rows |
 | [python/fdmr_runner/soil.py:56](../python/fdmr_runner/soil.py#L56) | `SAMPLE_SIZE` | `(0.10, 0.08)` | degrees of longitude, latitude: about 8.8 by 8.9 km, 19,000 acres (OpenET allows 50,000 a query) |
 | [python/fdmr_runner/trial.py:38](../python/fdmr_runner/trial.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/water_audit.py:51](../python/fdmr_runner/water_audit.py#L51) | `SAMPLES` | `60` | points inside each area: its coverage to within a few per cent |
-| [python/fdmr_runner/water_audit.py:52](../python/fdmr_runner/water_audit.py#L52) | `MIN_HALF_WIDTH_M` | `30.0` | a channel or river with no published width counts as 60 m wide |
-| [python/fdmr_runner/water_audit.py:53](../python/fdmr_runner/water_audit.py#L53) | `LINE_SLACK_M` | `30.0` | mapped banks and modelled lines differ by about this much |
-| [python/fdmr_runner/water_audit.py:54](../python/fdmr_runner/water_audit.py#L54) | `POOL_SLACK_M` | `60.0` | a pool's water points are 60 m apart (pool_water.POINT_SPACING_M) |
-| [python/fdmr_runner/water_audit.py:55](../python/fdmr_runner/water_audit.py#L55) | `LISTED_M2` | `50_000.0` | areas of 5 ha or more are listed one by one; smaller ones are counted |
-| [python/fdmr_runner/water_audit.py:56](../python/fdmr_runner/water_audit.py#L56) | `UNCOVERED` | `0.5` | an area with less than half its samples covered is listed as uncovered |
-| [python/fdmr_runner/water_audit.py:58](../python/fdmr_runner/water_audit.py#L58) | `PAD_DEG` | `0.02` | the extent beyond the published reaches |
-| [python/fdmr_runner/water_audit.py:226](../python/fdmr_runner/water_audit.py#L226) | `COAST_GRID_M` | `100.0` | the sea is checked on a grid this fine: a piece of 5 ha is five points |
-| [python/fdmr_runner/water_audit.py:227](../python/fdmr_runner/water_audit.py#L227) | `COAST_BAND_M` | `3000.0` | within this of the coastline: the Bay's shores and the open coast's |
-| [python/fdmr_runner/water_audit.py:362](../python/fdmr_runner/water_audit.py#L362) | `DOT_M2` | `40_000.0` | one grey dot on the map for each 4 ha of water no reach carries (FDMR's choice: a scatter, not a fill) |
-| [python/fdmr_runner/water_audit.py:363](../python/fdmr_runner/water_audit.py#L363) | `DOTS_MIN` | `3` | at least this many for each area listed |
+| [python/fdmr_runner/water_audit.py:53](../python/fdmr_runner/water_audit.py#L53) | `SAMPLES` | `60` | points inside each area: its coverage to within a few per cent |
+| [python/fdmr_runner/water_audit.py:54](../python/fdmr_runner/water_audit.py#L54) | `MIN_HALF_WIDTH_M` | `30.0` | a channel or river with no published width counts as 60 m wide |
+| [python/fdmr_runner/water_audit.py:55](../python/fdmr_runner/water_audit.py#L55) | `LINE_SLACK_M` | `30.0` | mapped banks and modelled lines differ by about this much |
+| [python/fdmr_runner/water_audit.py:56](../python/fdmr_runner/water_audit.py#L56) | `POOL_SLACK_M` | `60.0` | a pool's water points are 60 m apart (pool_water.POINT_SPACING_M) |
+| [python/fdmr_runner/water_audit.py:57](../python/fdmr_runner/water_audit.py#L57) | `LISTED_M2` | `50_000.0` | areas of 5 ha or more are listed one by one; smaller ones are counted |
+| [python/fdmr_runner/water_audit.py:58](../python/fdmr_runner/water_audit.py#L58) | `UNCOVERED` | `0.5` | an area with less than half its samples covered is listed as uncovered |
+| [python/fdmr_runner/water_audit.py:60](../python/fdmr_runner/water_audit.py#L60) | `PAD_DEG` | `0.02` | the extent beyond the published reaches |
+| [python/fdmr_runner/water_audit.py:228](../python/fdmr_runner/water_audit.py#L228) | `COAST_GRID_M` | `100.0` | the sea is checked on a grid this fine: a piece of 5 ha is five points |
+| [python/fdmr_runner/water_audit.py:229](../python/fdmr_runner/water_audit.py#L229) | `COAST_BAND_M` | `3000.0` | within this of the coastline: the Bay's shores and the open coast's |
+| [python/fdmr_runner/water_audit.py:381](../python/fdmr_runner/water_audit.py#L381) | `DOT_M2` | `100_000.0` | one grey dot on the map for each 10 ha of water no reach carries (FDMR's choice: a scatter, not a fill) |
+| [python/fdmr_runner/water_audit.py:382](../python/fdmr_runner/water_audit.py#L382) | `DOTS_MIN` | `3` | at least this many for each area listed |
 | [python/fdmr_runner/water_extent.py:33](../python/fdmr_runner/water_extent.py#L33) | `MIN_SEEN` | `0.2` | a pass counts only if it saw at least this share of the area (FDMR's choice) |
 | [python/fdmr_runner/water_extent.py:34](../python/fdmr_runner/water_extent.py#L34) | `MAX_PATCHES` | `10` | the largest this many patches of new water are listed per pass (FDMR's choice) |
 | [python/fdmr_runner/water_extent.py:35](../python/fdmr_runner/water_extent.py#L35) | `PASS_S` | `3600` | tiles within this of each other, s, are one radar pass (FDMR's choice: a pass takes minutes) |

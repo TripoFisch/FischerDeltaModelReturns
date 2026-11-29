@@ -74,8 +74,8 @@ def test_the_grid_is_gathered_into_pieces():
 
 def test_water_no_reach_carries_becomes_a_scatter_of_dots():
     sq = [[0.0, 0.0]] * 60
-    a = {"uncovered": [{"area_m2": 400_000, "covered": 0.0, "samples": sq},      # 40 ha: 10 dots
+    a = {"uncovered": [{"area_m2": 400_000, "covered": 0.0, "samples": sq},      # 40 ha: 4 dots
                        {"area_m2": 60_000, "covered": 0.5, "samples": sq[:20]},  # half covered: the minimum, 3
                        {"area_m2": 20_000, "covered": 0.0, "samples": sq}],      # under 5 ha: none
          "coastline": {"uncovered": [{"area_m2": 80_000, "samples": sq[:4]}]}}   # 8 ha: as many as it has, 3 of 4
-    assert len(water_audit.dots(a)) == 10 + 3 + 3
+    assert len(water_audit.dots(a)) == 4 + 3 + 3
