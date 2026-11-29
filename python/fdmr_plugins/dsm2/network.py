@@ -22,6 +22,7 @@ Everything is converted to SI at this edge (DSM2 works in feet).
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -34,6 +35,7 @@ FT = 0.3048
 CFS = FT**3
 ACRE = 4046.8564224
 MIN_BASIN_AREA = 1.0  # m2: a basin's table may start at no area; the solver needs some
+BREACH_REACH = 300.0  # m: the sounded water round an opening's node that gives its depth (#121)
 
 
 def _s(b) -> str:
@@ -347,7 +349,6 @@ def add_facing(net: Network, geometry: dict, pool_water: dict) -> list:
     and each channel's arriving direction is its line's last (or first)
     stretch toward the node. Openings of pools without mapped water are left
     as they are. Returns what it set: (pool, node, channel, end, cosine)."""
-    import math
 
     kx, ky = 87_700.0, 111_000.0  # m per degree at 38 N
     lines = {e["id"]: (e, line) for e, line in zip(geometry["elements"], geometry["lines"])}
@@ -423,18 +424,32 @@ def use_flooded(net: Network, run: Run, name: str, geometry: dict, pool_water: d
               for k in range(len(levels) - 1) if levels[k] < z_mid)
     area_mid = next((areas[k] for k in range(len(levels)) if levels[k] >= z_mid), areas[-1])
     depth = max(vol / area_mid, 0.5)
+    depth_note = f"a mean depth of {depth:.1f} m (DWR's table at {z_mid:g} m)"
     where = {n["id"]: (n["lon"], n["lat"]) for n in geometry["nodes"]}
+    local = {}
+    if bathymetry:
+        # Measured depths at the same level: the sounded water's mean, and each
+        # opening's own, the sounded water within BREACH_REACH of its node.
+        wet_bins = [(b[0], b[1], z_mid - b[2]) for b in bathymetry["bins"] if b[2] < z_mid]
+        depth = max(sum(d for *_, d in wet_bins) / len(wet_bins), 0.5)
+        for node_i, *_ in openings:
+            lon, lat = where[net.node_ids[node_i]]
+            near = [d for x, y, d in wet_bins if math.hypot((x - lon) * flooded.KX, (y - lat) * flooded.KY) <= BREACH_REACH]
+            if near:
+                local[node_i] = max(sum(near) / len(near), 0.5)
+        depth_note = (f"the sounded depth at {z_mid:g} m within {BREACH_REACH:g} m of each opening "
+                      f"({', '.join(f'{local[o[0]]:.1f}' if o[0] in local else '-' for o in openings)} m; else the survey's mean, {depth:.1f} m)")
     ops = []
     for node_i, cin, cout, _, _ in openings:
         lon, lat = where[net.node_ids[node_i]]
-        ops.append((node_i, lon, lat, max(cin, cout) / depth))
+        ops.append((node_i, lon, lat, max(cin, cout) / local.get(node_i, depth)))
     br = flooded.breaches(nx, ny, dx, lon0, lat0, wet, ops)
     at = {node_i for node_i, *_ in openings}
     ns = [c[3] for c in net.channels if c[0] in at or c[1] in at]
     n = sum(ns) / len(ns) if ns else 0.03
     block = flooded.Block(nx, ny, dx, bed, [n] * (nx * ny), br, lon0, lat0, [
         bed_note,
-        f"{name}: breaches {', '.join(str(len(f)) for _, f in br)} cells wide ({dx:g} m cells), from DWR's coefficients over a mean depth of {depth:.1f} m",
+        f"{name}: breaches {', '.join(str(len(f)) for _, f in br)} cells wide ({dx:g} m cells), from DWR's coefficients over {depth_note}",
         f"{name}: Manning's n {n:.3f}, DWR's channels at its breaches",
     ])
     # Out of the pools: its element goes, the elements after it move up.
