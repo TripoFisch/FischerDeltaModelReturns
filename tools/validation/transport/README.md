@@ -164,3 +164,29 @@ What the table says:
   same to worse). It does not reach the Suisun sloughs'
   error.
 - Recorded as a misfit (label `misfit`) until the 200 m runs say otherwise.
+
+## Our block against QUAL: the live EC checks (29 November 2026)
+
+Run 20261129T1825Z, every 15 minutes from 7 days after the run's start (2 August 2026) to the cycle's time, against
+the gauges. Our block ran on HYDRO's tidefile and on our own solver's (driver_126.py --keep), at 500 m and 150 m
+cells, with each land law. "Ours" is the block on our solver's flows with the `prescribed` law; on HYDRO's flows
+its MAE is within 0.5% of these everywhere. µS/cm.
+
+| Station | QUAL bias | QUAL MAE | QUAL KGE | 500 m MAE | 500 m | 150 m bias | 150 m MAE | 150 m KGE | 150 m | 150 m soil store MAE |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sacramento R at Port Chicago (RSAC064) | -1804 | 1985 | 0.79 | 1966 | same | -1810 | 1989 | 0.79 | same | 1988 |
+| Sacramento R at Collinsville (RSAC081) | 693 | 1142 | 0.82 | 1311 | worse | 732 | 1160 | 0.82 | same | 1160 |
+| Sacramento R at Emmaton (RSAC092) | 581 | 694 | 0.28 | 948 | worse | 596 | 772 | 0.20 | worse | 772 |
+| San Joaquin R at Antioch (RSAN007) | 1052 | 1143 | 0.58 | 1643 | worse | 1114 | 1187 | 0.56 | same | 1188 |
+| San Joaquin R at Jersey Point (RSAN018) | 207 | 306 | 0.56 | 673 | worse | 234 | 327 | 0.51 | worse | 326 |
+
+- **The cell length is most of the difference.** At 500 m ours is worse at four of five stations (Jersey Point's MAE
+  twice QUAL's); at 150 m it is the same as QUAL at three and worse at two, Emmaton by 11% and Jersey Point by 7%.
+  It is still a little saltier than QUAL everywhere except Port Chicago, and QUAL is itself too salty at the four
+  stations upstream of Port Chicago.
+- **The land laws do not move the main channels**: salt balance is identical to `prescribed` here (the run is shorter
+  than its first six-month window, whose ratio is 1), and the soil store's MAE is within 0.2% of `prescribed`'s.
+  Over the run the land units took 1.43e12 µS/cm·m³ of salt and returned 0.57e12: the dry season's salt is held
+  in the root zones, as the law means it to be, for the winter's drainage to return.
+- **Persistence** (#124's bar) is judged at the Rush Ranch sloughs in Suisun Marsh, which are not among these
+  checks. It waits for the block to publish beside QUAL in the ledger.
