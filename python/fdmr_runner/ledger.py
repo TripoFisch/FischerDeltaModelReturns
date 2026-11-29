@@ -350,6 +350,50 @@ def by_lead_day(db: sqlite3.Connection, store: Store, now: int, days: int = WIND
     return out
 
 
+FORECAST_COLUMNS = ("point", "kind", "issue_day", "target_day", "lead_days", "n", "bias", "rmse", "crmse",
+                    "correlation", "nse", "willmott", "persistence_n", "persistence_rmse", "skill_vs_persistence")
+
+
+def forecast_days(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAYS) -> dict:
+    """How each day's forecast of each later day did (#103, for the review
+    page of #131): per check point, kind of cycle, issue day (the UTC day of
+    the cycle that made the forecast) and target day (the UTC day forecast),
+    the standard measures (fdmr_plugins.measures: modelled less observed) of
+    that issue day's predictions for that target day against the readings,
+    and of persistence on the same pairs. Compact, for a page to read:
+    `points` (reach, source, site, parameter, name), `columns` and `rows`, a
+    row per (point, kind, issue day, target day); `point` is an index into
+    `points`, days are YYYY-MM-DD, `lead_days` is target less issue. A
+    missing measure is null. The unmodified source model (DSM2 as DWR runs
+    it, NOAA's forecast uncorrected) is not kept by the ledger, so it is not
+    here yet."""
+    from fdmr_plugins import measures
+
+    day = lambda t: time.strftime("%Y-%m-%d", time.gmtime(t))  # noqa: E731
+    points: list[dict] = []
+    index: dict[tuple, int] = {}
+    acc: dict[tuple, list] = {}
+    for point, kind, cycle, t, measured, value, persist in _matches(db, store, now - days * 86_400, now):
+        key = tuple(point.values())
+        if key not in index:
+            index[key] = len(points)
+            points.append(point)
+        acc.setdefault((index[key], kind, cycle // 86_400, t // 86_400), []).append((measured, value, persist))
+    r4 = lambda v: None if v is None else round(v, 4)  # noqa: E731
+    rows = []
+    for (p, kind, issue, target), prs in sorted(acc.items()):
+        o = [x[0] for x in prs]
+        m = [x[1] for x in prs]
+        b = [x[2] for x in prs]
+        s = measures.standard(o, m)
+        po, pb = measures.pairs([x for x, y in zip(o, b) if y is not None], [y for y in b if y is not None])
+        rows.append([p, kind, day(issue * 86_400), day(target * 86_400), int(target - issue), s["n"],
+                     *(r4(s[k]) for k in ("bias", "rmse", "crmse", "correlation", "nse", "willmott")),
+                     int(po.size), r4(measures.rmse(po, pb)), r4(measures.skill_vs(o, m, b))])
+    return {"generated": now, "window_days": days, "days": "UTC", "error": "modelled less observed",
+            "points": points, "columns": list(FORECAST_COLUMNS), "rows": rows}
+
+
 def run(region_dir: Path, cdir: Path, index: dict, store: Store, ledger_path: Path, now: int) -> dict:
     """Keep this cycle (when due) and score the ledger: the cycle's skill.json."""
     db = connect(ledger_path)
