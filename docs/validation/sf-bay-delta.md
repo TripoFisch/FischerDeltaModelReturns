@@ -286,6 +286,37 @@ The cycle of 2026-11-29T16:15Z, as it published its checks (differences as each 
 | Port Chicago (NOAA) | 3357 | -0.002 | 0.180 | – | – | – | – | – |
 | Exploratorium, Pier 15 (CeNCOOS) | 236 | -0.162 | 0.255 | – | – | – | 236 | 0.123 |
 
+**Tidal levels** (each series' own mean taken off; `lag_min`, how late the model's tide runs, by cross-correlation; `range_ratio`, the model's tidal range over the station's)
+
+| Station | Reach | Steps | RMS (m) | Range ratio | Lag (min) |
+| --- | --- | --- | --- | --- | --- |
+| Sacramento River at Freeport | delta | 668 | 0.052 | 1.223 | -15 |
+| Sacramento River above Delta Cross Channel | delta | 669 | 0.101 | 1.321 | -30 |
+| Delta Cross Channel | delta | 668 | 0.282 | 2.166 | -105 |
+| Georgiana Slough at Sacramento River | delta | 668 | 0.103 | 1.316 | -30 |
+| Sacramento River at Rio Vista Bridge | delta | 671 | 0.042 | 1.076 | 0 |
+| Sacramento River at Mallard Island | bay | 168 | 0.085 | 0.947 | 0 |
+| Martinez | bay | 168 | 0.070 | 1.011 | 0 |
+| Hunter Cut at Montezuma Slough | delta | 671 | 0.060 | 1.082 | 0 |
+| Beldon Landing | delta | 671 | 0.112 | 1.131 | -15 |
+| Montezuma Slough at Roaring River | delta | 671 | 0.521 | 0.126 | 180 |
+| San Joaquin River at Antioch | delta | 671 | 0.049 | 0.974 | 15 |
+| San Joaquin River at Jersey Point | delta | 668 | 0.042 | 1.032 | 0 |
+| False River near Oakley | delta | 668 | 0.038 | 1.057 | 0 |
+| Dutch Slough at Jersey Island | delta | 655 | 0.054 | 1.059 | -15 |
+| Holland Cut near Bethel Island | delta | 668 | 0.066 | 1.136 | -15 |
+| Old River at Bacon Island | delta | 667 | 0.083 | 1.139 | -30 |
+| Middle River at Middle River | delta | 667 | 0.076 | 1.134 | -15 |
+| Turner Cut near Holt | delta | 668 | 0.071 | 1.108 | -15 |
+| Old River at Highway 4 | delta | 652 | 0.104 | 1.119 | -45 |
+| Victoria Canal near Byron | delta | 668 | 0.095 | 1.070 | -30 |
+| Grant Line Canal | delta | 645 | 0.117 | 0.993 | -30 |
+| Old River near Tracy | delta | 667 | 0.162 | 1.062 | -75 |
+| San Joaquin River at Mossdale Bridge | delta | 671 | 0.098 | 1.118 | -60 |
+| San Joaquin River near Vernalis | delta | 660 | 0.183 | 6.442 | -180 |
+
+**The isohaline (X2)**, the stations' daily crossing against the model's: 13 days, bias 0.450 km (positive: the model's lies further up), RMSE 0.748 km.
+
 ### bd-experiments
 
 - **Tests:** tidal network: EC and net flow (daily means) with and without four gate and barrier operations.
@@ -426,6 +457,16 @@ Results kept as prose in [tools/validation/cdfw_sturgeon/results.md](../../tools
 - **Results:** [tools/validation/solver/README.md](../../tools/validation/solver/README.md).
 
 Results kept as prose in [tools/validation/solver/README.md](../../tools/validation/solver/README.md); not yet in the standard measures.
+
+## Misfits recorded, not tuned away
+
+Each with what is known of its cause and what was ruled out, from the experiments' own records (`regions/<id>/experiments.toml`, `known`).
+
+- **BET:** Too fresh with the barrier in, by about 200 uS/cm more than without it, in 2015 and 2021: the model overstates the barrier's protection (#42). It goes with the reversed circulation round Franks Tract (#41): in the real Delta, False River carries San Joaquin water into the tract and the barrier stops it, but in the model that gap already runs the other way. Not the tract's volume (#123) or the station's place (compared with the tract's own water since 28 Nov). Not tuned.
+- **OSJ:** Four times the measured net flow toward the export pumps, in 2015 and 2021, with or without the barrier (#41). Measured, the tide drives about 50 m3/s in from the San Joaquin through False River and out north along Old River; the model runs that circulation the other way. Ruled out, each by a run: unequal inflow and outflow at the tract's openings; the tract as a 2D basin with its measured bed, at 100 m and 50 m; its surveyed volume (#123); a grid of 200 m and 60 s; its breaches sized from the measured depth. DWR's HYDRO and our own solver miss it alike, on DWR's latest cross-sections (DSM2 v8.3), so it lies in what the two share. Not tuned.
+- **VOL, GOD:** Fresh by 1.9-2.5 mS/cm with the gates operated, in 2018 and 2023 (#43). DWR's marsh drains return water at a fixed 0.9-1.6 mS/cm cycle, whatever the slough water the wetlands took in. Balancing each land unit's salt (Rath, Hutton and Roy 2025) halves Suisun Slough's misfit (Volanti 2,630 to 1,234 in 2018), but the same rule worsens the inner Delta in 2021 and Montezuma Slough in 2023, so it is not adopted: marshes and farmed islands return salt differently, which needs land units by type (#128). Not tuned.
+- **RYC:** About 1 mS/cm fresh in 2018 and 2023, with and without the gates (#45). DWR's output point (channel 447 at node 238) is 126 m from the station, so it is compared in the right place. Measured, Ryer Island's water lies 70-77% of the way from Honker Bay's salinity to Grizzly Bay's; in the model, 51-52%, while both bays are within 0.8 mS/cm. So the error is local: how DSM2's channels, a one-dimensional stand-in for open water, mix the two bays' water at that junction. Not tuned.
+- **MAL, CSE, SSI:** Salty in 2018 and 2023, with and without the gate action, by up to 0.7 mS/cm (#44). Not the outflow: the model passes a little more water seaward past Rio Vista and Jersey Point than was measured. Not the Martinez boundary: the model reads fresher than measured there. The error grows from Mallard Island up to Sherman Island and vanishes at Rio Vista: salt spreads too far up the lower Sacramento, which points to QUAL's mixing there, DWR's calibrated dispersion (used unchanged). No published value to replace it was found; a model-wide dispersion law on our own transport is #124. Not tuned.
 
 ## Published skill to compare with
 
