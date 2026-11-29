@@ -20,8 +20,8 @@ Per species (each table of fishing.toml with a `kind`) and day:
   flow rises by the given amount over the day before, in the migration
   months, are flagged;
 - a protected species (`kind = "protected"`, such as green sturgeon): the elements where it is found in the
-  season and the temperature and salinity ranges it has been tracked in, to
-  avoid.
+  season and the temperature range (and salinity range, where it has one) it
+  has been tracked in, to avoid.
 """
 
 from __future__ import annotations
@@ -174,9 +174,13 @@ def protected(g: dict, cdir: Path, reaches: dict, days: list[str], places: dict)
             if reach not in reaches or month not in g["months"]:
                 continue
             s, t = daily(cdir, reach, day, "salinity"), daily(cdir, reach, day, "temperature")
-            if s is None or t is None:
+            if s is None and t is not None and reaches[reach].get("kind") == "river-routing":
+                s = np.zeros_like(t)  # a river's water is fresh: it publishes no salinity
+            if t is None or (s is None and "salinity_psu" in g):
                 continue
-            inside = (s >= g["salinity_psu"][0]) & (s <= g["salinity_psu"][1]) & (t >= g["temperature_c"][0]) & (t <= g["temperature_c"][1])
+            inside = (t >= g["temperature_c"][0]) & (t <= g["temperature_c"][1])
+            if "salinity_psu" in g:  # a range only where the species has one
+                inside &= (s >= g["salinity_psu"][0]) & (s <= g["salinity_psu"][1])
             entry["reaches"][reach] = [int(i) for i in np.flatnonzero(inside)]
         sp["days"].append(entry)
     return sp

@@ -95,3 +95,113 @@ months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 # preferences".
 temperature_c = [11.9, 21.9]
 salinity_psu = [8.8, 32.1]
+
+# ---- More species (#25, 29 Nov 2026). Each number is a source's, with
+# where in it; a score is FDMR's reading of a range the source gives, with
+# how strong the evidence is. None is checked against catches yet: no daily
+# or monthly angler catch was found for these species (the Central Valley
+# Angler Survey's data could not be read; CDFW's tag returns by month are
+# figures only).
+
+[striped_bass]
+kind = "target"
+name = "Striped bass"
+status = "introduced 1879, not listed; open all year except where special regulations close it, 2 fish a day, 18 inches total length at least (14 CCR 5.75, ref:ccr14_575)"
+reaches = ["river", "delta", "bay"]
+# Season: angling is year-round (ref:cdfg2001stripedbass, p. 460); no
+# monthly catch share was found, so every month scores 1.
+months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+# Where adults are, by season: the spawning run to fresh water, spawning April
+# to mid-June, most of it at 16-21 degC (ref:cdfg2001stripedbass, p. 461;
+# ref:hassler1988, p. 4); in the Delta mostly at dissolved solids below 200 ppm,
+# about 0.2 psu (ref:hassler1988, p. 4). After spawning most go back to San
+# Pablo and San Francisco Bays and the near ocean for the summer, into the
+# bays in autumn, and spread from the Bay to the Delta in winter; 6-9 months
+# a year in the bays (ref:hassler1988, p. 7; ref:cdfg2001stripedbass,
+# p. 460). Adults tolerate 0-33 ppt (ref:hassler1988, p. 17). FDMR's reading:
+# fresh water (< 0.5 psu) scores 1 in the spawning months and 0.5 otherwise,
+# brackish and salt water the reverse. Moderate evidence for the pattern; the
+# scores are FDMR's.
+migration_months = [4, 5, 6]
+salinity_bands = [
+  { below = 0.5, score = 0.5, score_in_migration = 1.0 },
+  { below = 99.0, score = 1.0, score_in_migration = 0.5 },
+]
+
+[american_shad]
+kind = "target"
+name = "American shad"
+status = "introduced 1871, not listed; open all year except where special regulations close it, 25 fish a day (14 CCR 5.65, ref:ccr14_565)"
+reaches = ["river", "american", "feather", "delta"]
+# Season: the spring spawning run. The share of the run in each month, from
+# the Clarksburg fyke-trap catches of 1974-1984 (ref:stevens1987, Table 2,
+# p. 68: March 0.3%, April 18.2%, May 65.5%, and 15.9% from 31 May to 29
+# June, counted as June). Trap catch, not angler catch: moderate evidence.
+monthly_catch_percent = [0.0, 0.0, 0.3, 18.2, 65.5, 15.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+# Temperature: on the Columbia 90% of the run passed at 16.0-19.5 degC, its
+# peak near 18.5 (ref:leggett1972, abstract); Feather River eggs were found
+# at 17-24 degC, May to July (ref:stevens1987, p. 69). FDMR's reading: 1 at
+# 16-20 degC, 0.7 at 20-24, 0.5 below 16, 0.3 above 24. Moderate evidence,
+# not from this river system for the run itself.
+temperature_bands = [
+  { below = 16.0, score = 0.5 },
+  { below = 20.0, score = 1.0 },
+  { below = 24.0, score = 0.7 },
+  { below = 99.0, score = 0.3 },
+]
+# Spawns and is fished in fresh water (ref:stevens1987, p. 67); no salinity
+# tolerance was found, so brackish water scores low (FDMR's reading, weak).
+salinity_bands = [
+  { below = 0.5, score = 1.0 },
+  { below = 99.0, score = 0.2 },
+]
+
+[fall_run_chinook]
+kind = "target"
+name = "Chinook salmon, fall run"
+status = "fished in the rivers in a season and reaches the Fish and Game Commission sets each year (14 CCR 7.40, ref:ccr14_740); in 2026, 16 July to 16 December by reach, 2 fish a day (ref:cdfw2026chinook). Winter- and spring-run Chinook, listed, are shown separately to avoid."
+reaches = ["river", "american", "feather", "mokelumne", "san_joaquin", "delta"]
+# Season: adults pass Red Bluff mostly August to November; spawning peaks mid
+# October to early November in the Sacramento, late October to early December
+# in the American (ref:williams2006, pp. 117-119, table 6-1). San Joaquin
+# adults crossed the Delta September to November (ref:hallock1970). The
+# season is closed before 16 July (ref:ccr14_740; ref:cdfw2026chinook):
+# check each year.
+months = [8, 9, 10, 11]
+closed_months = [1, 2, 3, 4, 5, 6]
+# Temperature: tagged adults in the Delta avoided water above 66 degF, 18.9
+# degC (ref:hallock1970, p. 25); above 21 degC blocks migration into the San
+# Joaquin and above 19 degC inhibits it, as Williams reads Hallock et al.,
+# though more than 500 fish passed water at or above 21 degC in 2003
+# (ref:williams2006, p. 117). FDMR's reading, graded rather than a cut-off:
+# 1 below 18.9 degC, 0.5 to 21, 0.1 above. Moderate evidence.
+temperature_bands = [
+  { below = 18.9, score = 1.0 },
+  { below = 21.0, score = 0.5 },
+  { below = 99.0, score = 0.1 },
+]
+
+[winter_run_chinook]
+kind = "protected"
+name = "Chinook salmon, winter run"
+status = "endangered (federal ESA 1994, California ESA 1989; ref:cdfw_winterrun); may not be taken. Shown so it can be avoided."
+reaches = ["river", "delta"]
+# In the Delta and the lower Sacramento from December to July, most January
+# to April (ref:nmfs2014recovery, p. 13 and table 2-1, p. 14). Migrating
+# adults' suitable temperature 13.9-19.4 degC (57-67 degF; ref:nmfs2014recovery,
+# p. 13). No salinity range: adults pass through the estuary.
+months = [12, 1, 2, 3, 4, 5, 6, 7]
+temperature_c = [13.9, 19.4]
+
+[spring_run_chinook]
+kind = "protected"
+name = "Chinook salmon, spring run"
+status = "threatened (federal ESA, 1999; ref:nmfs2014recovery, p. 30); may not be taken. Shown so it can be avoided."
+reaches = ["river", "feather", "delta"]
+# Adults enter the Sacramento March to September, mostly May and June, and
+# hold in fresh water until spawning in September (ref:nmfs2014recovery,
+# p. 31). Holding water must stay below about 21 degC: in Butte Creek a few
+# days' mean above 21 degC killed 20-65% (ref:williams2006, pp. 32, 123).
+# FDMR flags their months in water up to 21 degC; no salinity range.
+months = [3, 4, 5, 6, 7, 8, 9]
+temperature_c = [0.0, 21.0]

@@ -197,6 +197,29 @@ Used in:
 
 - `runner/dsm2/gtm-sediment.patch:11`: Shields curve (ref:brownlie1981),
 
+## cdfg2001stripedbass
+
+California Department of Fish and Game (2001). Striped bass, in California's Living Marine Resources: A Status Report. California Department of Fish and Game, Sacramento, pp. 460-465. https://filelib.wildlife.ca.gov/Public/Adult_Sturgeon_and_Striped_Bass/zOLD/
+
+Checked: Chapter read (research session), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:111`: Season: angling is year-round (ref:cdfg2001stripedbass, p. 460); no
+- `regions/sf-bay-delta/fishing.toml:115`: to mid-June, most of it at 16-21 degC (ref:cdfg2001stripedbass, p. 461;
+- `regions/sf-bay-delta/fishing.toml:120`: a year in the bays (ref:hassler1988, p. 7; ref:cdfg2001stripedbass,
+
+## cdfw2026chinook
+
+California Department of Fish and Wildlife (2026). Chinook Fishing to Reopen on Klamath, Trinity and Sacramento Rivers After 3-Year Closure (news release, 12 May 2026). https://wildlife.ca.gov/News/Archive/chinook-fishing-to-reopen-on-klamath-trinity-and-sacramento-rivers-after-3-year-closure
+
+Checked: Page read (research session), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:162`: status = "fished in the rivers in a season and reaches the Fish and Game Commission sets each year (14 CCR 7.40, ref:ccr14_740); in 2026, 16 July to 16 December by reach, 2 fish a day (ref:cdfw2026chi
+- `regions/sf-bay-delta/fishing.toml:168`: season is closed before 16 July (ref:ccr14_740; ref:cdfw2026chinook):
+
 ## cdfw_sturgeon_regs
 
 California Department of Fish and Wildlife (2026). White Sturgeon and Sturgeon Fishing Report Card: regulations and season. https://wildlife.ca.gov/Conservation/Fishes/Sturgeon/report-card
@@ -208,6 +231,16 @@ Checked: CDFW's pages read, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/fishing.toml:39`: status = "catch and release only; season closed 1 July to 30 September (California Fish and Game Commission rules for a CESA candidate species, ref:cdfw_sturgeon_regs)"
+
+## cdfw_winterrun
+
+California Department of Fish and Wildlife (2026). Winter-run Chinook Salmon. https://wildlife.ca.gov/Conservation/Fishes/Chinook-Salmon/Winter-run
+
+Checked: Page read (research session), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:187`: status = "endangered (federal ESA 1994, California ESA 1989; ref:cdfw_winterrun); may not be taken. Shown so it can be avoided."
 
 ## cdfw_ds3115
 
@@ -482,6 +515,26 @@ Used in:
 
 - `tools/validation/experiments/results.md:226`: Mildred Island, May–June 2018: 210,817 soundings (ref:dwr2018mildred).
 
+## ccr14_565
+
+California Fish and Game Commission (2026). California Code of Regulations, Title 14, section 5.65: American Shad. https://www.law.cornell.edu/regulations/california/14-CCR-5.65
+
+Checked: Text of the section read (research session), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:134`: status = "introduced 1871, not listed; open all year except where special regulations close it, 25 fish a day (14 CCR 5.65, ref:ccr14_565)"
+
+## ccr14_575
+
+California Fish and Game Commission (2026). California Code of Regulations, Title 14, section 5.75: Striped Bass. https://www.law.cornell.edu/regulations/california/14-CCR-5.75
+
+Checked: Text of the section read (research session), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:109`: status = "introduced 1879, not listed; open all year except where special regulations close it, 2 fish a day, 18 inches total length at least (14 CCR 5.75, ref:ccr14_575)"
+
 ## ccr14_581
 
 California Fish and Game Commission (2026). California Code of Regulations, Title 14, section 5.81: Green Sturgeon. https://www.law.cornell.edu/regulations/california/14-CCR-5.81
@@ -491,6 +544,19 @@ Checked: Text of the section read, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/fishing.toml:79`: status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show
+
+## ccr14_740
+
+California Fish and Game Commission (2026). California Code of Regulations, Title 14, section 7.40: Special Fishing Regulations for Salmon in the Central Valley District. https://www.law.cornell.edu/regulations/california/14-CCR-7.40
+
+*Rewritten each year; the copy read showed the 2023 wording. The season's dates are to be checked each year.*
+
+Checked: Text of the section read (research session), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:162`: status = "fished in the rivers in a season and reaches the Fish and Game Commission sets each year (14 CCR 7.40, ref:ccr14_740); in 2026, 16 July to 16 December by reach, 2 fish a day (ref:cdfw2026chi
+- `regions/sf-bay-delta/fishing.toml:168`: season is closed before 16 July (ref:ccr14_740; ref:cdfw2026chinook):
 
 ## ncei_sfbay_dem
 
@@ -979,6 +1045,17 @@ Used in:
 - `tools/validation/transport/transport_124.py:14`: ref:gupta2009) and the mean absolute difference. A fit is better or worse
 - `tools/validation_doc.py:45`: ("kge", "Kling-Gupta efficiency, from r, the ratio of spreads and the ratio of means; none where the observed mean is near zero (a tidal flow)", "ref:gupta2009"),
 
+## hallock1970
+
+Hallock, R. J., Elwell, R. F., and Fry, D. H. (1970). Migrations of adult king salmon Oncorhynchus tshawytscha in the San Joaquin Delta as demonstrated by the use of sonic tags. California Department of Fish and Game, Fish Bulletin 151. https://escholarship.org/uc/item/9wr0s10v
+
+Checked: Read (research session), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:167`: adults crossed the Delta September to November (ref:hallock1970). The
+- `regions/sf-bay-delta/fishing.toml:173`: degC (ref:hallock1970, p. 25); above 21 degC blocks migration into the San
+
 ## hartman2026smscg
 
 Hartman, R., Rasmussen, N., Burdi, C., Breining-Aday, S., Wells, E., Stewart, A., and Battey, M. (2026). Interagency Ecological Program: Monitoring of water quality, phytoplankton, zooplankton, clams, and Delta Smelt to support the Summer-Fall Suisun Marsh Salinity Control Gates Action 2018-2024, ver 9. Environmental Data Initiative; package edi.876.9; Creative Commons Attribution (CC BY 4.0). https://doi.org/10.6073/pasta/953336f612afe7b395b77ffb560a0959
@@ -992,6 +1069,19 @@ Used in:
 - `tools/validation/experiments/prepare_edi.py:21`: suisun-gates-2018 and suisun-gates-2023: edi.876.9 (ref:hartman2026smscg, CC BY 4.0)
 - `tools/validation/experiments/results.md:110`: Data.** Measured salinity comes from edi.876.9 (ref:hartman2026smscg). No other model's runs are published with it.
 - `tools/validation/experiments/results.md:144`: Data.** Measured salinity comes from edi.876.9 (ref:hartman2026smscg), as for 2018. Hunter Cut has only 32 days in the window and Volanti 65; the others have 82–84.
+
+## hassler1988
+
+Hassler, T. J. (1988). Species profiles: life histories and environmental requirements of coastal fishes and invertebrates (Pacific Southwest): striped bass. U.S. Fish and Wildlife Service Biological Report 82(11.82); U.S. Army Corps of Engineers TR EL-82-4. https://www.govinfo.gov/content/pkg/GOVPUB-I49-PURL-LPS73959/pdf/GOVPUB-I49-PURL-LPS73959.pdf
+
+Checked: Report read (research session), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:116`: ref:hassler1988, p. 4); in the Delta mostly at dissolved solids below 200 ppm,
+- `regions/sf-bay-delta/fishing.toml:117`: about 0.2 psu (ref:hassler1988, p. 4). After spawning most go back to San
+- `regions/sf-bay-delta/fishing.toml:120`: a year in the bays (ref:hassler1988, p. 7; ref:cdfg2001stripedbass,
+- `regions/sf-bay-delta/fishing.toml:121`: p. 460). Adults tolerate 0-33 ppt (ref:hassler1988, p. 17). FDMR's reading:
 
 ## hause2024
 
@@ -1230,6 +1320,16 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:476`: "flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)",
 
+## leggett1972
+
+Leggett, W. C., and Whitney, R. R. (1972). Water temperature and the migrations of American shad. Fishery Bulletin 70(3). https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/703/leggett.pdf
+
+Checked: Abstract read (research session), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:142`: peak near 18.5 (ref:leggett1972, abstract); Feather River eggs were found
+
 ## lehman2005
 
 Lehman, P. W., Boyer, G., Hall, C., Waller, S., and Gehrts, K. (2005). Distribution and toxicity of a new colonial Microcystis aeruginosa bloom in the San Francisco Bay Estuary, California. Hydrobiologia 541(1), 87-99. https://doi.org/10.1007/s10750-004-4670-0
@@ -1463,6 +1563,19 @@ Checked: Federal Register citation confirmed, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/fishing.toml:79`: status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show
+
+## nmfs2014recovery
+
+National Marine Fisheries Service (2014). Recovery Plan for the Evolutionarily Significant Units of Sacramento River Winter-run Chinook Salmon and Central Valley Spring-run Chinook Salmon and the Distinct Population Segment of California Central Valley Steelhead. NMFS West Coast Region, Sacramento, July 2014. https://www.fisheries.noaa.gov/resource/document/recovery-plan-evolutionarily-significant-units-sacramento-river-winter-run
+
+Checked: Read (research session), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:190`: to April (ref:nmfs2014recovery, p. 13 and table 2-1, p. 14). Migrating
+- `regions/sf-bay-delta/fishing.toml:191`: adults' suitable temperature 13.9-19.4 degC (57-67 degF; ref:nmfs2014recovery,
+- `regions/sf-bay-delta/fishing.toml:199`: status = "threatened (federal ESA, 1999; ref:nmfs2014recovery, p. 30); may not be taken. Shown so it can be avoided."
+- `regions/sf-bay-delta/fishing.toml:202`: hold in fresh water until spawning in September (ref:nmfs2014recovery,
 
 ## snodas
 
@@ -2222,6 +2335,20 @@ Used in:
 - `regions/sf-bay-delta/experiments.toml:251`: effect_to = "2015-10-01"  # the breach (ref:swrcb2016edb), not DWR's 1 November (#46)
 - `tools/validation/experiments/results.md:58`: What was done.** In the 2015 drought DWR first closed West False River with a rock barrier, and took it out that autumn. DWR's input set has it in from 14 May to 1 November 2015. In fact it closed on 
 
+## stevens1987
+
+Stevens, D. E., Chadwick, H. K., and Painter, R. E. (1987). American shad and striped bass in California's Sacramento-San Joaquin river system. American Fisheries Society Symposium 1, 66-78. https://sitesreservoirproject.riptideweb.com/references/REF21/_Ch11_AquaticBiologicalResources/Stevens%20et%20al_1987_American%20Shad%20and%20Striped%20Bass_AFS%20Symp.pdf
+
+*AFS copyright, no DOI; the copy read is the one the Sites Reservoir project lists among its references (stamped DWR-1094).*
+
+Checked: Chapter read (research session), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:137`: the Clarksburg fyke-trap catches of 1974-1984 (ref:stevens1987, Table 2,
+- `regions/sf-bay-delta/fishing.toml:143`: at 17-24 degC, May to July (ref:stevens1987, p. 69). FDMR's reading: 1 at
+- `regions/sf-bay-delta/fishing.toml:152`: Spawns and is fished in fresh water (ref:stevens1987, p. 67); no salinity
+
 ## stompe2024
 
 Stompe, D. K., and Hobbs, J. A. (2024). California Department of Fish and Wildlife Adult Sturgeon Study, Sacramento-San Joaquin Watershed, 1954-2022, ver 2. Environmental Data Initiative; package edi.1479.2; Creative Commons Attribution (CC BY 4.0). https://doi.org/10.6073/pasta/fdd183bb7ddec813400a924ae2d4f0ad
@@ -2612,6 +2739,18 @@ Used in:
 
 - `substances/banks.toml:13`: stands for (ref:white2026esi, Table 2.1), the shoreline survey most regions
 - `tools/substances.py:57`: "bank_types": [{"id": b["id"], "name": b["name"], "esi": b["esi"], "note": b.get("note", ""), "source": ["ref:white2026esi"]} for b in banks],
+
+## williams2006
+
+Williams, J. G. (2006). Central Valley salmon: a perspective on Chinook and steelhead in the Central Valley of California. San Francisco Estuary and Watershed Science 4(3), article 2. https://doi.org/10.15447/sfews.2006v4iss3art2
+
+Checked: Crossref record of the DOI, 29 Nov 2026; read (research session)
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:166`: in the American (ref:williams2006, pp. 117-119, table 6-1). San Joaquin
+- `regions/sf-bay-delta/fishing.toml:176`: (ref:williams2006, p. 117). FDMR's reading, graded rather than a cut-off:
+- `regions/sf-bay-delta/fishing.toml:204`: days' mean above 21 degC killed 20-65% (ref:williams2006, pp. 32, 123).
 
 ## willmott1981
 
