@@ -269,9 +269,17 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
         assumed.append({"input": f"{g.source} {g.site} {g.parameter} ({g.role})", "how": how, "last_reading": last_t})
         records.append(model.GaugeRecord(chainage[g.site], shape, flow))
 
+    # Virtual gauges: estimated storm inflow where an ungauged catchment joins below the last gauge (#116).
+    from . import virtual
+
+    inflows = []
+    for vg in virtual.for_reach(region_dir, reach):
+        q_v, a_v = virtual.series(store, vg, t0, STEP, n, now, hindcast)
+        inflows.append((vg["join_km"] * 1000.0, q_v))
+        assumed.append(a_v)
     wave_scale, water_factor = corrections(calibration, reach, gauges)
     field = model.build(geo.get("model_length_m", max(chainage.values())), records, t0, STEP,
-                        wave_scale=wave_scale, water_factor=water_factor)
+                        wave_scale=wave_scale, water_factor=water_factor, inflows=inflows)
     bed = next((r.get("bed_slope") for r in region.reaches if r["id"] == reach), None)  # NHDPlus, for one-gauge reaches (#79)
     slopes = segment_slopes(gauges, chainage, store, datums or {}, t0, now, bed)
     dispersion = dispersion_field(field, records, slopes)

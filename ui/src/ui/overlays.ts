@@ -41,7 +41,7 @@ export interface Station {
 
 export interface Structure {
   id: string;
-  kind: "dam" | "pumps" | "gate";
+  kind: "dam" | "pumps" | "gate" | "virtual";
   name: string;
   site: string;
   lon: number;
@@ -52,6 +52,8 @@ export interface Structure {
   /** A gate's position now, read from the flow through it. */
   state?: { open: boolean; t: number; changed_at?: number };
   model_note?: string;
+  /** A virtual gauge's flow: an estimate, not a measurement (#116). */
+  estimate?: boolean;
 }
 
 /** A named place on the water, and the piece of the model it is tied to. */
@@ -74,11 +76,13 @@ export interface Overlays {
 export type OverlayKind = "x2" | "stations" | "structures" | "landmarks";
 
 /** Each kind's colour (also the legend's). */
-// Symbols in the app's palette (palette.css): dams pale, pumps the accent, gates the focus green.
+// Symbols in the app's palette (palette.css): dams pale, pumps the accent, gates the focus green,
+// virtual gauges (estimates) a muted grey.
 export const STRUCTURE_COLOUR: Record<Structure["kind"], string> = {
   dam: paletteColour("--dolphin-200"),
   pumps: paletteColour("--cadmium-signal"),
   gate: paletteColour("--reticle-glow"),
+  virtual: paletteColour("--dolphin-400"),
 };
 
 const X2_COLOUR = paletteColour("--cadmium-signal-light");
@@ -166,7 +170,7 @@ export function addOverlays(map: Map, ov: Overlays, describe: (s: Station) => st
         })),
       },
     });
-    const kindColour = ["match", ["get", "kind"], "dam", STRUCTURE_COLOUR.dam, "pumps", STRUCTURE_COLOUR.pumps, STRUCTURE_COLOUR.gate] as unknown as string;
+    const kindColour = ["match", ["get", "kind"], "dam", STRUCTURE_COLOUR.dam, "pumps", STRUCTURE_COLOUR.pumps, "virtual", STRUCTURE_COLOUR.virtual, STRUCTURE_COLOUR.gate] as unknown as string;
     map.addLayer({
       id: "structures",
       type: "circle",

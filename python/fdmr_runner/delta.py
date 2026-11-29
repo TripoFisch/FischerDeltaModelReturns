@@ -491,8 +491,16 @@ def main(argv: list[str] | None = None) -> int:
         x = store.latest(f["source"], f["site"], f["parameter"])
         return min(x[0], now) if x else None
 
+    from . import virtual
+
     for f in cfg["live"]:
         series, how = carried_on(store, f, t0, n, now, use_river_forecasts=True, hindcast=hindcast)
+        # The virtual gauges joining this inflow below its gauge (#116): estimates, added and labelled.
+        for vg in virtual.for_delta_input(region_dir, f["path"]):
+            q_v, a_v = virtual.series(store, vg, t0, STEP, n, now, hindcast)
+            series = [a + b for a, b in zip(series, q_v)]
+            assumed.append({**a_v, "input": f"{a_v['input']} (added to {f['path']})"})
+            how += f" + virtual gauge {vg['id']}"
         values = resample([v * TO_DSS[f["units"]] for v in series], dss.interval(f["path"]))
         live.append(study.LiveSeries(f["path"], f["units"], t0, values))
         print(f"{f['path']:44s} {f['source']} {f['site']:9s} {how}")

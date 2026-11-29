@@ -89,7 +89,7 @@
       state = `<p class="state"><b>${s.state.open ? text.gate_open : text.gate_closed}</b> · ${text.gate_from_flow}${s.state.changed_at ? ` · ${text.gate_since} ${fmt(s.state.changed_at)}` : ""}</p>`;
     }
     const note = s.model_note ? `<p>${esc(key(`model_note_${s.model_note}`))}</p>` : "";
-    return `<div class="station"><b>${esc(s.name)}</b> <span class="site">${esc(s.site)}</span>${state}<table>${rows.join("") || `<tr><td>${text.station_no_readings}</td></tr>`}</table>${note}<p>${text.structure_source}</p></div>`;
+    return `<div class="station"><b>${esc(s.name)}</b> <span class="site">${esc(s.site)}</span>${state}<table>${rows.join("") || `<tr><td>${text.station_no_readings}</td></tr>`}</table>${note}<p>${s.estimate ? text.virtual_source : text.structure_source}</p></div>`;
   }
   /** A station's popup: each reading, the model's value beside it where it has one, and how old it is. */
   function describe(s: Station): string {

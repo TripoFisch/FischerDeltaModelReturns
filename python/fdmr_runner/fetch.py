@@ -73,7 +73,7 @@ from fdmr_adapters.usgs import DATUM, PARAMETERS, UsgsAdapter
 from fdmr_adapters.usgs import SOURCE as USGS
 from fdmr_store import Store
 
-from . import bay, delta, land, overlays, soil, water_extent
+from . import bay, delta, land, overlays, soil, virtual, water_extent
 from .region import Region, load_region
 
 DAY = 86_400
@@ -89,6 +89,7 @@ TIDE_LEVEL_DAYS = 35  # a tide gauge's levels: 30 days of tide residual, and som
 SWOT_EVERY_S = 12 * 3600  # SWOT's passes come days apart: asked at most twice a day
 SWOT_DAYS = 60
 LAND_DAYS = 14  # soil moisture, rain and snowmelt: the last fortnight
+VIRTUAL_DAYS = 40  # the virtual gauges' catchments: the Delta's 28 days back and a day, and their runoff's spin-up (fdmr_runner.virtual)
 OPENET_DAYS = 60
 SEA_LEVEL_DAYS = 40
 SEA_LEVEL_ASK_DAYS = 10  # the server refuses a longer window over a box
@@ -461,6 +462,14 @@ def plan_land(r: Run) -> None:
             area = next((a for a in areas if a["site"] == f"area:{name}"), None)
             for sample in soil.openet_samples(area) if area else []:
                 r.attempt(f"openet {sample['site']}", lambda sample=sample: OpenEtAdapter(r.store).fetch(sample, int(r.now - OPENET_DAYS * DAY), int(r.now)))
+    vareas = virtual.areas(r.region_dir)  # the virtual gauges' catchments (#116): their rain, wetness and forecast rain
+    if vareas:
+        vsince = int(r.now - VIRTUAL_DAYS * DAY)
+        r.attempt("smap catchments", lambda: SmapAdapter(r.store).fetch(vareas, vsince, int(r.now)))
+        r.attempt("nws precipitation catchments", lambda: NwsPrecipAdapter(r.store).fetch(vareas, vsince, int(r.now)))
+        wx = NoaaWeatherAdapter(r.store)
+        for f in virtual.forecast_cells(r.region_dir):
+            r.attempt(f"nws forecast {f['office']}/{f['x']},{f['y']}", lambda f=f: wx.fetch_forecast(f["office"], f["x"], f["y"])[1])
     we = r.overlays.get("water_extent")
     if we:
         box = extent([{"box": a["box"]} for a in we["areas"]], margin=0.0)
