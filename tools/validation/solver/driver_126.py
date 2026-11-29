@@ -230,32 +230,46 @@ def main() -> None:
     out_names = [c["output"] for c in cfg.get("checks", []) if "output" in c]
     rows = output_stations(tf, out_names)
 
+    # Memory: the whole run's forcing is held as lists, by each network; each
+    # is let go once it has been used, and the results kept as 32-bit floats.
+    ends_t = np.array([[c[0], c[1]] for c in net_t.channels])
+    ends_d = np.array([[c[0], c[1]] for c in d.net.channels])
+    d.run = None  # checked above; the operated run (d.run_op) is what runs
+
     # (a) the shadow's way: tables and forcing from HYDRO's tidefile.
     t = time.time()
     net_a, run_a, op_a, specs_a = operate.prepare(tf, net_t, hydro, 0, a.dsstool)
+    hydro.inflow = hydro.params = hydro.stage = []
+    hydro.qext = None
     op_a.sv = operate.solver(net_a, run_a, specs_a)
+    run_a.inflow = run_a.params = run_a.stage = []  # handed to the binding
     operate.run_up(op_a, tf, 0)
     st_a = Stations(rows, steps)
     z_a, q_a, _ = operate.simulate(op_a, run_a, specs_a, 0, watch=st_a)
+    z_a, q_a = z_a[:, ends_t].astype(np.float32), q_a.astype(np.float32)
     secs["solver_from_tidefile"] = round(time.time() - t)
     del op_a, net_a, run_a
+    print(f"from the tidefile: {secs['solver_from_tidefile']} s", flush=True)
 
     # (b) the driver's: DWR's inputs only.
     t = time.time()
     st_b = Stations(rows, steps)
-    got = driver.run(d, watch=st_b, points=a.qual)
+    d.op.sv = operate.solver(d.net_op, d.run_op, d.specs)
+    d.run_op.inflow = d.run_op.params = d.run_op.stage = []  # handed to the binding (a tidefile reads run_op.qext)
+    d.op.rules = operate.make_rules(d.op, operate.OurWater(d.op, d.op.sv))
+    got = operate.simulate(d.op, d.run_op, d.specs, 0, watch=st_b, points=a.qual)
     z_b, q_b, e_b = got[:3]
+    z_b, q_b = z_b[:, ends_d].astype(np.float32), q_b.astype(np.float32)
     secs["solver_from_driver"] = round(time.time() - t)
+    print(f"from the driver: {secs['solver_from_driver']} s", flush=True)
 
     from fdmr_runner import shadow
 
-    ends_t = np.array([[c[0], c[1]] for c in net_t.channels])
-    ends_d = np.array([[c[0], c[1]] for c in d.net.channels])
     res["against_hydro"] = {
-        "from_tidefile": shadow.overall(net_t.channel_ids, z_a[:, ends_t], hydro.truth_stage, q_a, hydro.truth_flow),
-        "from_driver": shadow.overall(net_t.channel_ids, z_b[:, ends_d], hydro.truth_stage, q_b, hydro.truth_flow),
+        "from_tidefile": shadow.overall(net_t.channel_ids, z_a, hydro.truth_stage, q_a, hydro.truth_flow),
+        "from_driver": shadow.overall(net_t.channel_ids, z_b, hydro.truth_stage, q_b, hydro.truth_flow),
     }
-    res["driver_against_tidefile_run"] = shadow.overall(net_t.channel_ids, z_b[:, ends_d], z_a[:, ends_t], q_b, q_a)
+    res["driver_against_tidefile_run"] = shadow.overall(net_t.channel_ids, z_b, z_a, q_b, q_a)
     print(json.dumps(res["against_hydro"]), json.dumps(res["driver_against_tidefile_run"]), flush=True)
 
     # The station checks, each model on the cycle's 15-minute grid.
