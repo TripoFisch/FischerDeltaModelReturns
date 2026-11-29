@@ -13,9 +13,7 @@ file per UTC day at 15-minute steps, in SI units:
 Water quality goes in a file of its own, `<day>.quality.fdf`, so that moving
 parcels does not mean downloading it: with QUAL's output, ec (uS/cm, specific
 conductance as QUAL computes it) and salinity (psu, PSS-78 from the math
-library), each the channel's mean; with the fingerprint study's output,
-source:<group> for each water source, the share (0 to 1) of the channel's
-water that came from it; with the sediment run's (GTM), ssc, suspended
+library), each the channel's mean; with the sediment run's (GTM), ssc, suspended
 sediment, mg/L, the mean of the channel's two ends; bed_mud, the sediment
 settled on the channel's bed, kg/m2, and erosion, the rate it is scoured
 back up, kg/m2/s, each the mean over the channel's cells (for pollutants
@@ -124,7 +122,6 @@ class _Quality:
     temperature: Constituents | None = None
     ssc: Constituents | None = None  # GTM's channel ends
     bed: Constituents | None = None
-    sources: Constituents | None = None  # the fingerprint study's
 
     def fields(self, a: int, steps: int, step: int, n: int) -> list[tuple]:
         """The day's quality fields for `n` channels."""
@@ -140,29 +137,22 @@ class _Quality:
             if self.bed is not None:
                 for k, (name, unit) in enumerate((("bed_mud", "kg/m2"), ("erosion", "kg/m2/s"))):
                     out.append((name, unit, True, self.bed.get(k, a, steps, step, n).ravel().tolist()))
-        if self.sources is not None:
-            for k, g in enumerate(self.sources.names):
-                share = np.clip(self.sources.get(k, a, steps, step, n) / 100.0, 0.0, 1.0)
-                out.append((f"source:{g}", "1", True, share.ravel().tolist()))
         return out
 
 
-def _open_quality(stack: ExitStack, qual_file: Path | None, sources_file: Path | None, temp_file: Path | None,
-                  sediment_file: Path | None) -> _Quality:
-    ec = pool_ec = temperature = ssc = bed = sources = None
+def _open_quality(stack: ExitStack, qual_file: Path | None, temp_file: Path | None, sediment_file: Path | None) -> _Quality:
+    ec = pool_ec = temperature = ssc = bed = None
     if qual_file:
         h, chan = Constituents.open(stack, qual_file, "output/channel avg concentration")
         if "ec" in chan.names:
             # The reservoirs' records are on the channels' clock (study.with_hdf5_output).
             ec, pool_ec = chan, Constituents(chan.names, h["output/reservoir concentration"], chan.t0, chan.rec_s)
-    if sources_file:
-        _, sources = Constituents.open(stack, sources_file, "output/channel avg concentration")
     if sediment_file:
         h, ssc = Constituents.open(stack, sediment_file, "output/channel concentration")
         bed = _bed(Path(sediment_file), h, ssc)
     if temp_file:
         _, temperature = Constituents.open(stack, temp_file, "output/channel avg concentration")
-    return _Quality(ec, pool_ec, temperature, ssc, bed, sources)
+    return _Quality(ec, pool_ec, temperature, ssc, bed)
 
 
 @dataclass(frozen=True)
@@ -222,7 +212,6 @@ def write_days(
     tidefile: Path, reach: str, out_dir: Path, start: int, end: int, step: int = 900,
     node_ids: list[int] | None = None, extras=None, exports: set[str] | None = None,
     qual_file: Path | None = None,
-    sources_file: Path | None = None,
     temp_file: Path | None = None,
     sediment_file: Path | None = None,
 ) -> list[str]:
@@ -244,7 +233,7 @@ def write_days(
     out_dir.mkdir(parents=True, exist_ok=True)
     days = []
     with ExitStack() as stack:
-        quality = _open_quality(stack, qual_file, sources_file, temp_file, sediment_file)
+        quality = _open_quality(stack, qual_file, temp_file, sediment_file)
         f = stack.enter_context(h5py.File(tidefile, "r"))
         junctions = _Junctions.of(node_ids, extras, exports) if node_ids is not None and extras is not None else None
         flow, area, stage = f["hydro/data/channel flow"], f["hydro/data/channel avg area"], f["hydro/data/channel stage"]

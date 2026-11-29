@@ -13,7 +13,6 @@ flow = "dsm2-hydro"
 salinity = "dsm2-qual-ec"
 temperature = "dsm2-qual-heat"
 "island-water-use" = "live-ndcu-follow"
-"water-sources" = "qual-fingerprint"
 sediment = "gtm-cohesive-settled-bed"
 "bound-pollutant" = "partition-settle-scour"
 particles = "advection-random-walk"
@@ -31,7 +30,6 @@ gate_rule = { file = "dsm2.toml", at = "live_gate", source = ["ref:cdec", "dsm2.
 fixed_gates = { file = "dsm2.toml", at = "fixed", source = "dsm2.toml", note = "Clifton Court Forebay's gates, held open" }
 island_water_use = { file = "dsm2.toml", at = "depletion", source = ["ref:usbr_cvo", "ref:dwr2026dsm2input"] }
 exports = { file = "dsm2.toml", at = "exports", source = "dsm2.toml" }
-water_sources = { file = "dsm2.toml", at = "fingerprint", source = "dsm2.toml" }
 weather = { file = "dsm2.toml", at = "temperature.stations", source = ["ref:ghcnh", "ref:nws_api", "ref:ndbc"] }
 heat_constants = { file = "dsm2.toml", at = "temperature.scalars", source = "ref:brown1987qual2e" }
 inflow_temperature = { file = "dsm2.toml", at = "temperature.water", source = "ref:cdec" }
@@ -127,7 +125,7 @@ kind = "export"
 joins = "canals:intake:swp"
 role = "takes-level"
 layers = { scheme = "single" }
-quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "parcels"]
 
 [[block.port]]
 id = "cvp"
@@ -135,7 +133,7 @@ kind = "export"
 joins = "canals:intake:cvp"
 role = "takes-level"
 layers = { scheme = "single" }
-quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "parcels"]
 
 [[block.port]]
 id = "ccc"
@@ -143,7 +141,7 @@ kind = "export"
 joins = "canals:intake:ccc"
 role = "takes-level"
 layers = { scheme = "single" }
-quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "parcels"]
 
 [[block.port]]
 id = "north_bay"
@@ -151,7 +149,7 @@ kind = "export"
 joins = "canals:intake:north_bay"
 role = "takes-level"
 layers = { scheme = "single" }
-quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "parcels"]
 
 [[block.port]]
 id = "cccoldr"

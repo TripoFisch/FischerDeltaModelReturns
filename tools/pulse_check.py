@@ -4,8 +4,8 @@ in both, watched at channels downstream.
 
     python tools/pulse_check.py RUN_DIR PUBLISHED_DIR START_ISO HOURS D[,D...] CHANNEL...
 
-RUN_DIR is a finished DSM2 run folder with its fingerprint study (whose main
-file the pulse study copies); PUBLISHED_DIR the reach it published. The pulse
+RUN_DIR is a finished DSM2 run folder (the pulse study is written beside its
+salinity study: fdmr_plugins.dsm2.tracer); PUBLISHED_DIR the reach it published. The pulse
 goes into QUAL as a constituent of its own at the Sacramento's inflow; the
 tracer runs it from the published files once for each spreading coefficient D
 (m2/s), with the `delta_pulse` example built. For each watched DSM2 channel it
@@ -26,7 +26,7 @@ from pathlib import Path
 import h5py
 import numpy as np
 
-from fdmr_plugins.dsm2 import dss, fingerprint, inp
+from fdmr_plugins.dsm2 import dss, inp, tracer
 from fdmr_plugins.dsm2.fields import tidefile_start
 
 DSM2 = Path("/srv/fdmr-data/dsm2")
@@ -40,7 +40,7 @@ def qual_pulse(run: Path, geo: dict, t_rel: int, n: int, watch: list[int]) -> np
     """The pulse in QUAL: the share of the release in each watched channel at
     each 15-minute step after t_rel."""
     env = inp.envvars((run / "config.inp").read_text())
-    sac = next(f for f in fingerprint.inflows(run / "qual_ec.inp", env) if f[0] == "sac")
+    sac = next(f for f in tracer.inflows(run / "qual_ec.inp", env) if f[0] == "sac")
     day = lambda s: int(datetime.strptime(s, "%d%b%Y").replace(tzinfo=timezone.utc).timestamp()) + dss.PST  # noqa: E731
     t0, t1 = day(env["START_DATE"]) - 86_400, day(env["END_DATE"]) + 2 * 86_400  # the whole run, a day either side
     k = (t_rel - t0) // STEP
@@ -48,14 +48,12 @@ def qual_pulse(run: Path, geo: dict, t_rel: int, n: int, watch: list[int]) -> np
     for i in range(k + 1, k + 5):  # the hour after t_rel
         vals[i] = 1000.0
     dss.Dss(str(DSM2 / "bin" / "dsstool")).write(str(run / "pulse.dss"), PULSE, t0, vals, "UNIT", "INST-VAL")
-    main = (run / fingerprint.MAIN).read_text()
-    main = main.replace("qual_fp.", "qual_pulse.").replace("fp_conc.inp", "pulse_conc.inp").replace("fp_out.inp", "pulse_out.inp")
-    (run / "qual_pulse.inp").write_text(main)
-    (run / "pulse_conc.inp").write_text(
+    (run / "qual_pulse.inp").write_text(tracer.study_main("qual_pulse"))
+    (run / "qual_pulse_conc.inp").write_text(
         "NODE_CONCENTRATION\nNAME  NODE_NO  VARIABLE  FILLIN  FILE  PATH\n"
         f"sac  {sac[2]}  pulse  last  ${{STUDYDIR}}/pulse.dss  {PULSE}\nEND\n"
     )
-    (run / "pulse_out.inp").write_text(
+    (run / "qual_pulse_out.inp").write_text(
         "OUTPUT_CHANNEL\nNAME  CHAN_NO  DISTANCE  VARIABLE  INTERVAL  PERIOD_OP  FILE\n"
         + "".join(f"p{c}  {c}  0  pulse  1DAY  ave  ${{DSM2OUTPUTDIR}}/qual_pulse.dss\n" for c in watch)
         + "END\n"

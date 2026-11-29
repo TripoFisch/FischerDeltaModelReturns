@@ -147,17 +147,12 @@ def test_irregular_settings_repeat_each_month():
     assert [v for _, v in out] == [5.0, 5.0, 5.0, 3.0, 3.0]
 
 
-def test_fingerprint_groups_take_inflows_by_name():
-    from fdmr_plugins.dsm2 import fingerprint
+def test_a_tracer_study_names_its_own_files_and_keeps_the_runs_settings():
+    from fdmr_plugins.dsm2 import tracer
 
-    flows = [("sac", "node", "330"), ("yolo", "node", "316"), ("mtz", "node", "361"),
-             ("dicu_drain_1", "node", "1"), ("dicu_drain_bbid", "reservoir", "clifton_court"), ("reg_san", "node", "335")]
-    main, conc, out, counts = fingerprint.study_text({"sac": ["sac", "yolo"], "sea": ["mtz"], "ag": ["dicu_drain_.*"]}, flows)
-    assert counts == {"sac": 2, "sea": 1, "ag": 2}
-    assert "sac" in conc and "reg_san" not in conc
-    assert "RESERVOIR_CONCENTRATION" in conc and "clifton_court" in conc
-    # QUAL simulates only what an output asks for: one per group.
-    assert out.count("fp_") == 3 and "qual_fp.h5" in main
+    main = tracer.study_main("qual_pulse")
+    assert "qual_pulse_conc.inp" in main and "qual_pulse_out.inp" in main
+    assert "${DSM2OUTPUTDIR}/qual_pulse.h5" in main and "${HYDROTIDEFILE}" in main
 
 
 def test_wet_bulb_gives_back_the_dew_points_vapour_pressure():

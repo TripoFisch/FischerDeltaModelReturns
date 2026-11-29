@@ -3,9 +3,9 @@
 // this turns values into colours and describes the legend. Every scale is
 // readable with the common colour-vision deficiencies: the Okabe-Ito colours
 // in hue order for speed, temperature, salinity and sediment, changing hue at
-// values that mean something (for sediment, at even steps of its log scale); purple-orange (diverging) for water level; and the
-// Okabe-Ito colours for water sources. The basemap is dark, so no scale uses
-// a colour dark enough to vanish against it.
+// values that mean something (for sediment, at even steps of its log scale); and
+// purple-orange (diverging) for water level. The basemap is dark, so no scale
+// uses a colour dark enough to vanish against it.
 
 import type { Layer } from "../compute-interface/messages";
 
@@ -114,22 +114,6 @@ export function colour(layer: Layer, v: number): string {
   const s = SCALES[layer];
   if (!s || !Number.isFinite(v)) return MISSING;
   return along(s.stops, s.at(v));
-}
-
-/** A particle's colour from its water's shares of each source (in `colours`
- * order, the region's own colours, "" for none): the sources' colours mixed. */
-export function blend(colours: string[], shares: Float32Array, i: number): string {
-  const k = colours.length;
-  let total = 0;
-  const mix = [0, 0, 0];
-  for (let j = 0; j < k; j++) {
-    const s = shares[i * k + j];
-    if (!Number.isFinite(s) || s <= 0) continue;
-    const c = rgb(colours[j] || MISSING);
-    for (let m = 0; m < 3; m++) mix[m] += c[m] * s;
-    total += s;
-  }
-  return total > 0.05 ? hex(mix.map((v) => v / total)) : MISSING;
 }
 
 /** The legend's gradient as a CSS background, and where each tick sits on it (0 to 1). */

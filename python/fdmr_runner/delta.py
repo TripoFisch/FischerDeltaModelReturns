@@ -389,14 +389,12 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
                           centres=cfg.get("pool_centres"), water=water, outlines=outlines)
     (pub / "geometry" / f"{reach}.json").write_text(json.dumps(geo, separators=(",", ":")), encoding="utf-8")
     start = (now - 14 * DAY) // DAY * DAY
-    qual_file, fp_file, temp_file, sed_file = (out_files[k] for k in ("ec", "fingerprint", "temperature", "sediment"))
+    qual_file, temp_file, sed_file = (out_files[k] for k in ("ec", "temperature", "sediment"))
     days = fields.write_days(tidefile, reach, pub / reach, start, end,
                              node_ids=[n["id"] for n in geo["nodes"]], extras=extras, exports=set(exports),
                              qual_file=qual_file if qual_file.exists() else None,
-                             sources_file=fp_file if fp_file.exists() else None,
                              temp_file=temp_file if temp_file.exists() else None,
                              sediment_file=sed_file if sed_file.exists() else None)
-    sources = [f"source:{g}" for g in cfg.get("fingerprint", {})] if fp_file.exists() else []
     solid, floor = writer.certainty_for(load_region(region_dir).reaches, reach)  # region.toml only (#77)
     import fdmr_py
 
@@ -407,11 +405,7 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
         "elements": len(channels), "layers": 1, "fields": fields.FIELDS,
         # In <day>.quality.fdf, loaded only to show them (docs/format.md).
         "quality_fields": (["ec", "salinity"] if qual_file.exists() else []) + (["temperature"] if temp_file.exists() else [])
-        + (["ssc"] + (["bed_mud", "erosion"] if sed_file.with_name("gtm_sed_bed.bin").exists() else []) if sed_file.exists() else [])
-        + sources,
-        # Each water source's name and colour, the region's (dsm2.toml [fingerprint_shown], #89).
-        **({"source_groups": [{"id": g, **cfg.get("fingerprint_shown", {}).get(g, {"label": g})} for g in cfg.get("fingerprint", {})]}
-           if sources else {}),
+        + (["ssc"] + (["bed_mud", "erosion"] if sed_file.with_name("gtm_sed_bed.bin").exists() else []) if sed_file.exists() else []),
         # Of those, the ones describing the bed rather than the water: not carried on with it (#49).
         **({"bed_fields": ["bed_mud", "erosion"]} if sed_file.exists() and sed_file.with_name("gtm_sed_bed.bin").exists() else {}),
         # The sediment's settling velocity, for pollutants that ride on it (#16).
@@ -538,15 +532,6 @@ def main(argv: list[str] | None = None) -> int:
     # files of their own: each study is written first, then they run side by
     # side (#37). jobs: (program, main, unlimited stack, label, required).
     jobs: list[tuple[str, str, bool, str, bool]] = [(settings.qual, main, False, f"qual ({main})", True) for main in settings.mains[1:]]
-    # A hindcast leaves out the water sources: no gauge measures them, so the
-    # prediction ledger cannot score them (#40). Its sediment is scored, against
-    # the turbidity gauges (ledger.check_points).
-    if cfg.get("fingerprint") and len(settings.mains) > 1 and not hindcast:
-        from fdmr_plugins.dsm2 import fingerprint
-
-        counts = fingerprint.write_study(run_dir, settings.mains[1], summary["env"], cfg["fingerprint"])
-        jobs.append((settings.qual, fingerprint.MAIN, False,
-                     f"qual (water sources: {', '.join(f'{g} {n} inflows' for g, n in counts.items())})", True))
     tcfg = cfg.get("temperature")
     if tcfg and len(settings.mains) > 1:
         from fdmr_plugins.dsm2 import temperature

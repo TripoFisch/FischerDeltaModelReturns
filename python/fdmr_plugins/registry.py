@@ -116,8 +116,6 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                    "DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily "
                                    "net channel depletion (ref:usbr_cvo)",
                                    "fdmr_plugins.dsm2.study adjust_depletion, fdmr_runner.delta live_depletion")],
-        "water-sources": [Maths("qual-fingerprint", "Each inflow group a conservative tracer: its share of the water everywhere",
-                                "DWR's fingerprinting method, with DSM2 QUAL (ref:dsm2)", "fdmr_plugins.dsm2.fingerprint")],
         "sediment": [Maths("gtm-cohesive-settled-bed",
                            "Suspended mud carried on HYDRO's flows by DSM2's General Transport Model; deposition ws*c, erosion "
                            "M(tau_b/tau_ce - 1) (Partheniades) from a bed that holds only what has settled on it; bed shear from "
@@ -293,7 +291,6 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_dsm2.py::test_wet_bulb_gives_back_the_dew_points_vapour_pressure",
         "check: Delta water temperature against stations, each cycle (check.html)",
     ),
-    "qual-fingerprint": ("python/tests/test_dsm2.py::test_fingerprint_groups_take_inflows_by_name",),
     "gtm-cohesive-settled-bed": (
         "python/tests/test_sediment.py::test_stokes_diameter_matches_the_settling_velocity",
         "python/tests/test_sediment.py::test_study_assigns_every_inflow_and_names_its_class",

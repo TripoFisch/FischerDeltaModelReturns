@@ -182,7 +182,7 @@ Each day's `<day>.fdf` has one element per node, `u` and `v` (m/s, depth-average
 "handoffs": [{ "from": "river", "to": "delta", "node": 330 }]
 ```
 
-Here, parcels passing the end of the `river` reach enter the `delta` network at junction 330, in the channel that starts there, at the moment they arrived, with their mass. A handoff may also name the water-source group (`"source": "sac"`) the giving reach's water belongs to, for showing water sources upstream of the network.
+Here, parcels passing the end of the `river` reach enter the `delta` network at junction 330, in the channel that starts there, at the moment they arrived, with their mass.
 
 A river reach may also end on another, as a tributary joins a river: `{ "from": "feather", "to": "river", "at_m": 354012.3 }`. Parcels passing its end enter the other reach `at_m` metres along it. A reach with no `source` of its own has that of the reach it flows into.
 
@@ -265,7 +265,6 @@ The fields follow in descriptor order. Each field is `steps x layers x elements`
 | `ssc` | mg/L | Suspended sediment concentration |
 | `bed_mud` | kg/m2 | Sediment settled on the bed (a network channel with a sediment run) |
 | `erosion` | kg/m2/s | Rate the settled sediment is scoured back up |
-| `source:<name>` | 1 | Share of water from one source, 0 to 1 |
 | `net_velocity` | m/s | Velocity averaged over the tides, for the net-flow display |
 | `flow_up`, `flow_down` | m3/s | Flow at an element's upstream and downstream ends, positive downstream (1D networks, where flow changes along a channel with the tide) |
 

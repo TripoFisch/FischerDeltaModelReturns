@@ -106,10 +106,6 @@ let cycleUrl = "";
 let layer: Layer = "plain";
 /** Flow particles on the tidally filtered flow (net flow) rather than the instant flow. */
 let netFlow = false;
-/** Water sources the networks carry shares of (from `source:<name>` fields). */
-let sources: string[] = [];
-/** Each source's name and colour, as its region publishes them (reach.json source_groups). */
-let sourceShown: Record<string, { label: string; colour: string }> = {};
 let riverId = "river";
 /** Every reach together (fdmr-wasm `Region`, fdmr_compute::region): it steps
  * them, passes parcels and flow particles across every join and keeps their
@@ -218,9 +214,6 @@ async function open(cycle: string, reach: string, n: number): Promise<void> {
   index = ix;
   riverId = reach;
   cycleUrl = cycle;
-  sources = [...new Set(ix.reaches.flatMap((r) => (r.quality_fields ?? []).filter((f) => f.startsWith("source:")).map((f) => f.slice(7))))];
-  // Each source's name and colour, as the region publishes them (#89).
-  sourceShown = Object.fromEntries(ix.reaches.flatMap((r) => r.source_groups ?? []).map((g) => [g.id, { label: g.label ?? g.id, colour: g.colour ?? "" }]));
   starts = Float64Array.from(geometry.elements.map((e) => e.start_m));
   ends = Float64Array.from(geometry.elements.map((e) => e.end_m));
   fickian = geometry.elements.map((e) => e.fickian_m ?? null);
@@ -379,7 +372,7 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
 }
 
 /** Layers that need the water-quality files. */
-const QUALITY_LAYERS = new Set<Layer>(["temperature", "salinity", "sediment", "source"]);
+const QUALITY_LAYERS = new Set<Layer>(["temperature", "salinity", "sediment"]);
 
 /** Fetch the water-quality day files of every reach not holding them yet, and load them. */
 async function loadQuality(): Promise<void> {
@@ -627,10 +620,8 @@ function words(c: number, t: number): Words {
 /** The field a layer shows, by its name in the published files. */
 const FIELD: Partial<Record<Layer, string>> = { temperature: "temperature", salinity: "salinity", sediment: "ssc", level: "level" };
 
-/** The fields a reach's engine is asked for, for the layer: the layer's own
- * field, or for the source layer a network's share of each source. */
+/** The fields a reach's engine is asked for, for the layer: the layer's own field. */
 function fieldsFor(kind: "river" | "network" | "mesh"): string[] {
-  if (layer === "source") return kind === "network" ? sources.map((s) => `source:${s}`) : [];
   if (layer === "speed" || (kind === "river" && layer === "salinity")) return [];
   const f = FIELD[layer];
   return f ? [f] : [];
@@ -640,28 +631,10 @@ function fieldsFor(kind: "river" | "network" | "mesh"): string[] {
  * gives each place's level less its own mean over the days held. */
 const lessMean = () => layer === "level";
 
-type Shown = { particleValue?: Float32Array; particleShares?: Float32Array };
-
-/** The source group a river reach's water belongs to: the one its handoff
- * names, or that of the reach it joins (index.json handoffs). */
-function groupOf(id: string, hops = 0): string | undefined {
-  const h = index?.handoffs?.find((k) => k.from === id && (k.node !== undefined || k.at_m !== undefined));
-  if (!h) return undefined;
-  return h.source ?? (h.at_m !== undefined && hops < 10 ? groupOf(h.to, hops + 1) : undefined);
-}
-
-/** A river reach's water is all of its source group. */
-function riverShares(n: number, id: string): Float32Array {
-  const out = new Float32Array(n * sources.length).fill(0);
-  const group = groupOf(id);
-  const j = group ? sources.indexOf(group) : -1;
-  if (j >= 0) for (let i = 0; i < n; i++) out[i * sources.length + j] = 1;
-  else out.fill(NaN);
-  return out;
-}
+type Shown = { particleValue?: Float32Array };
 
 /** A river reach at this moment, from its engine's one frame (#98). */
-function riverFrame(e: Engine, id: string): Omit<LineFrame, "id" | "certainty"> {
+function riverFrame(e: Engine): Omit<LineFrame, "id" | "certainty"> {
   const f = e.frame(fieldsFor("river"), lessMean());
   const out = { particleX: f.particle_x, particleLateral: f.particle_lateral, particleSpeed: f.particle_speed, parcelX: f.parcel_x, parcelConcentration: f.parcel_concentration };
   const values = f.values;
@@ -669,7 +642,6 @@ function riverFrame(e: Engine, id: string): Omit<LineFrame, "id" | "certainty"> 
   const n = out.particleX.length;
   let shown: Shown = {};
   if (layer === "speed") shown = { particleValue: Float32Array.from(out.particleSpeed) };
-  else if (layer === "source") shown = { particleShares: riverShares(n, id) };
   // The rivers above the Delta are fresh water: shown as fresh, not measured.
   else if (layer === "salinity") shown = { particleValue: new Float32Array(n).fill(RIVER_SALINITY_PSU) };
   else if (FIELD[layer]) shown = { particleValue: values }; // NaN where the river's field is not published
@@ -695,7 +667,6 @@ function networkFrame(n: Net, t: number): NetworkFrame {
   const v = out.velocity;
   let shown: Shown = {};
   if (layer === "speed") shown = { particleValue: Float32Array.from(out.particleElement, (k) => (k < v.length ? Math.abs(v[k]) : NaN)) };
-  else if (layer === "source") shown = { particleShares: values }; // `sources` shares per particle
   else if (FIELD[layer]) shown = { particleValue: values };
   return { ...out, ...shown };
 }
@@ -718,7 +689,6 @@ function meshFrame(m: Mesh, t: number): MeshFrame {
   const n = out.particleTriangle.length;
   let shown: Shown = {};
   if (layer === "speed") shown = { particleValue: Float32Array.from(out.particleSpeed) };
-  else if (layer === "source") shown = { particleShares: new Float32Array(n * Math.max(1, sources.length)).fill(NaN) }; // the Bay's model tracks no sources
   else if (FIELD[layer]) shown = { particleValue: values };
   return { ...out, ...shown };
 }
@@ -752,12 +722,12 @@ function frame(seq?: number): void {
   const meshFrames: MeshFrame[] = meshes.filter((m) => m.engine).map((m) => meshFrame(m, t));
   const lineFrames: LineFrame[] = lines
     .filter((l) => l.engine)
-    .map((l) => ({ id: l.id, certainty: reachCertainty(l.id, t), ...riverFrame(l.engine!, l.id) }));
+    .map((l) => ({ id: l.id, certainty: reachCertainty(l.id, t), ...riverFrame(l.engine!) }));
   const f: Frame = {
     type: "frame",
     seq,
     t,
-    ...riverFrame(engine, riverId),
+    ...riverFrame(engine),
     massBalance: massBalance(region!),
     certainty: c,
     words: words(c, t),
@@ -765,9 +735,6 @@ function frame(seq?: number): void {
     networks,
     meshes: meshFrames,
     layer,
-    sources,
-    sourceLabels: sources.map((s) => sourceShown[s]?.label ?? s),
-    sourceColours: sources.map((s) => sourceShown[s]?.colour ?? ""),
     fickianM: releaseFickian,
   };
   const transfer: Transferable[] = [f.particleX.buffer, f.particleLateral.buffer, f.particleSpeed.buffer, f.parcelX.buffer, f.parcelConcentration.buffer];
@@ -782,7 +749,6 @@ function frame(seq?: number): void {
   }
   for (const x of [f, ...lineFrames, ...networks, ...meshFrames]) {
     if (x.particleValue) transfer.push(x.particleValue.buffer);
-    if (x.particleShares) transfer.push(x.particleShares.buffer);
   }
   post(f, transfer);
 }

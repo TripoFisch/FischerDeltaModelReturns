@@ -3,7 +3,7 @@
 // knows about the compute side.
 
 /** What colours the water (specification 3.5). */
-export type Layer = "plain" | "contaminant" | "speed" | "temperature" | "salinity" | "sediment" | "level" | "source";
+export type Layer = "plain" | "contaminant" | "speed" | "temperature" | "salinity" | "sediment" | "level";
 
 /** Requests from the UI to the compute engine. Times are seconds since 1970 UTC.
  * Each carries a number (`seq`, set by connect()) that the frame answering it repeats. */
@@ -45,7 +45,6 @@ export interface LineFrame {
   parcelX: Float64Array;
   parcelConcentration: Float64Array;
   particleValue?: Float32Array;
-  particleShares?: Float32Array;
 }
 
 /** A network reach at one moment. Positions are an element (a channel; pools
@@ -68,8 +67,6 @@ export interface NetworkFrame {
   parcelConcentration: Float64Array;
   /** The layer's value where each flow particle is (NaN where there is none). */
   particleValue?: Float32Array;
-  /** For the water-source layer: each particle's shares, `sources` of them per particle. */
-  particleShares?: Float32Array;
 }
 
 /** A mesh reach (such as a bay) at one moment. Positions are a triangle and
@@ -87,7 +84,6 @@ export interface MeshFrame {
   /** Depth-averaged concentration where each parcel is, kg/m3. */
   parcelConcentration: Float64Array;
   particleValue?: Float32Array;
-  particleShares?: Float32Array;
 }
 
 /** Where the released mass is, every reach together, kg. Mass handed from one
@@ -144,15 +140,9 @@ export interface Frame {
   networks: NetworkFrame[];
   /** Mesh reaches loaded so far. */
   meshes: MeshFrame[];
-  /** What colours the water, and for it the river's particle values or shares. */
+  /** What colours the water, and for it the river's particle values. */
   layer: Layer;
   particleValue?: Float32Array;
-  particleShares?: Float32Array;
-  /** The water sources' names, in the order of every particleShares. */
-  sources: string[];
-  /** Each source's label and colour (`#rrggbb`, or "" for none), in that order: the region's own. */
-  sourceLabels: string[];
-  sourceColours: string[];
   /** For the latest river release, how far below it Fischer's dispersion
    * holds, m (published per element); null for none or a network or mesh release. */
   fickianM: number | null;

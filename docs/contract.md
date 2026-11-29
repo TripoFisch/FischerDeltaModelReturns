@@ -144,7 +144,7 @@ The registry, [`contract/quantities.toml`](../contract/quantities.toml), lists e
 - its sign convention;
 - whether it is a `state` (a level, a concentration) or a `flux` (a discharge, a mass flux);
 - whether it is given per layer;
-- for families, how members are named: `source:<group>` for water-source shares, `substance:<id>` for a released pollutant, `sediment:<class>` for a sediment class.
+- for families, how members are named: `substance:<id>` for a released pollutant, `sediment:<class>` for a sediment class.
 
 Units are always SI, and a block converts at its own edge (DSM2's feet stay inside the DSM2 block).
 

@@ -141,7 +141,7 @@ Neither is taken.
 
 - **What the ledger used.** It scored the hindcast's flow, salinity and temperature, but not its sediment, though the map shows sediment and the Delta cycle checks it against turbidity gauges.
 - **The fix.** The ledger now scores sediment too, live and hindcast. Each sediment check's turbidity gauge is turned into SSC through its area's published relation (dsm2.toml `[[sediment_checks]]`), so the hindcast's GTM run is used rather than dropped.
-- **The water-source run.** It is left out of a hindcast. No gauge measures where water came from, so nothing can score it. That saves its 25 s of CPU, not wall-clock time, since it runs beside GTM.
+- **The water-source run.** It was removed from the model on 29 Nov 2026, live and hindcast. No gauge measures where water came from, so nothing could score it.
 - **The days.** It keeps its 120-day start, which salinity needs (above).
 
 ## What this says

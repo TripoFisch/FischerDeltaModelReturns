@@ -320,7 +320,7 @@ impl NetworkTracer {
     }
 
     /// Load one day's water-quality file (`ec`, `salinity`, `temperature`,
-    /// `source:<name>` per channel), to show them.
+    /// `ssc` and the like, per channel), to show them.
     ///
     /// # Errors
     /// If the file is not a channel file for this network.

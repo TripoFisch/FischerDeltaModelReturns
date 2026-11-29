@@ -23,7 +23,7 @@ On tripofisch.com it is called **Sturgeon**. It will live at [tripofisch.com/stu
 | Movie length | 14 days back and 14 days forward. The colour fades as certainty fades into the forecast |
 | Engine and regions | One engine for any geography: a shared math library, and model kinds picked reach by reach in each region's package. Launch ships one region; the Mississippi, the Thames, the Nile and others are later candidates |
 | Display | Moving particles show the water's direction and speed everywhere, always; particles carrying a pollutant take its colour |
-| Map layers | Toggles choose what colours the water (plain, contaminant, speed, temperature, salinity, water level, water source), whether flow is shown moment by moment or net over the tides, and which overlays are drawn, including the X2 line and measured station readings |
+| Map layers | Toggles choose what colours the water (plain, contaminant, speed, temperature, salinity, sediment, water level), whether flow is shown moment by moment or net over the tides, and which overlays are drawn, including the X2 line and measured station readings |
 | Temperature and salinity | Computed on the server for every reach and shown as layers in version 1 |
 | Releases | All at once, continuous for a set time, or an ongoing outfall such as a sewage plant discharge; optional steady breakdown by half-life |
 | What-if scenarios | Changed dam releases and levee breaches, picked from a menu and run on the server when a visitor asks. The visitor is told it takes a few minutes; the result is kept until the next cycle, so the next person gets it at once. When the whole server has been quiet for a sustained stretch, the model runner also works through the menu in spare time |
@@ -125,7 +125,6 @@ The particles always move with the water. The user chooses what colours them and
 | Temperature | Water temperature | The server (section 7.5) |
 | Salinity | Salt content, from fresh river water to the ocean | The server (section 7.5) |
 | Water level | Height of the water surface against a fixed datum: tides, flood rises, a filling island | The flow field |
-| Water source | Where the water came from: the Sacramento, the San Joaquin, the eastside rivers, the ocean, shown as a blend | The server (section 7.5) |
 
 When the water is coloured by something other than contaminant, any active plume is drawn as an outline, so it is not lost.
 
@@ -748,7 +747,7 @@ Temperature and salinity are the same for every visitor, so the server computes 
 - **Beyond each forecast.** Past the end of NOAA's forecast, Bay temperature and salinity are held at their last forecast values, averaged over a tide, and fade in certainty like the currents. Salinity changes slowly, so this stays a fair guide for days; temperature less so. River and Delta temperature beyond the weather forecast are held the same way.
 - **The past window** uses the same models driven by measured inputs. Where a station measures temperature or conductance, the station overlay shows the measured value beside the model's.
 - **Units.** Temperature in °C or °F, by region setting. Salinity in parts per thousand, with electrical conductivity alongside in the Delta, where it is the usual measure.
-- **Water source.** QUAL can carry a separate marker for each inflow; DWR calls this fingerprinting. That gives the share of Sacramento, San Joaquin, eastside, farm drainage and ocean water in every channel, for the water-source layer. In the Bay, the ocean share follows from salinity.
+- **Water source** (removed 29 Nov 2026). QUAL can carry a tracer for each inflow, which DWR calls fingerprinting. The model no longer does: no measurement can check where water came from, so the layer could not be audited.
 - **X2** is estimated from the salinity field, near the bed where NOAA's three-dimensional output allows.
 
 ### 7.6 What-if scenarios
@@ -825,7 +824,7 @@ This is certainty about the flow, not a statistical confidence. It does not cove
 
 - One small index file: time range, time step, data age per source, model status, and each reach's certainty at each time step.
 - Binary files per reach per day, holding velocity and water volume per channel segment or mesh node per time step, quantised to keep them small. The compute engine fetches only the days it is about to play, so opening on "Now" loads one day, not 28.
-- Optional fields per reach per day, beside velocity and volume: water level, temperature, salinity and water-source shares.
+- Optional fields per reach per day, beside velocity and volume: water level, temperature, salinity and sediment.
 - A tidally averaged velocity per reach for the net-flow display. Averaging over the tides needs data on both sides, so the first and last half-day of the timeline use a shorter average.
 - **What-ifs.** A what-if, once run, is a full set of forecast days under its own name, sharing the main run's past days, and is removed at the next cycle.
 - The timeline holds 28 days: 14 past, 14 forecast.
@@ -859,7 +858,7 @@ The water is always shown moving: particles drift along every river, channel and
 - The legend shows both: concentration across, certainty down.
 - When the water is coloured by something else, the pollutant particles are drawn as rings in a single strong colour, so the plume stays visible over the field.
 
-**Colour scales.** Each layer has its own scale: concentration and speed on logarithmic scales; temperature, salinity and water-source shares on sequential scales; water level on a scale that runs either side of mean level. All are chosen to work for colour-blind users, and all fade toward neutral with certainty.
+**Colour scales.** Each layer has its own scale: concentration and speed on logarithmic scales; temperature, salinity and sediment on sequential scales; water level on a scale that runs either side of mean level. All are chosen to work for colour-blind users, and all fade toward neutral with certainty.
 
 **Zoom.**
 
@@ -948,7 +947,7 @@ The build runs in six phases, each ending in something that can be seen working;
 
 1. **Phase 0, proof.** Build DSM2 natively in the model runner (section 9.3). Feed it today's conditions and get a forecast flow field out, with QUAL salinity. Time one run, to set the wait quoted for a what-if, and confirm the model runner can read the whole host's load from inside its container. Confirm every data feed in section 6.
 2. **Phase 1, foundations and the river.** The module structure and its build checks (section 4.3); the published format, with its depth axis; the compute engine and UI kept apart from the first line (section 4.2). River routing model with automated calibration of both speeds, wave and water, shown on the map from Shasta Dam to Sacramento. First working pollutant movie. This phase is entirely our own code and Fischer's method. The math library, the model kinds and the region package (section 4.1) are set up here, with the small test region beside the real one.
-3. **Phase 2, the Delta.** DSM2 on a schedule, with QUAL salinity, temperature and water-source fingerprinting; flow-field publishing; parcel tracking through the channel network. River and Delta joined.
+3. **Phase 2, the Delta.** DSM2 on a schedule, with QUAL salinity and temperature; flow-field publishing; parcel tracking through the channel network. River and Delta joined.
 4. **Phase 3, the Bay.** NOAA currents, temperature and salinity; two-dimensional tracking; the extension with outflow drift; the handoff at Chipps Island.
 5. **Phase 4, product.** Layers and toggles; the river temperature model; outfalls and decay; read-off answers and landmarks; what-ifs of dam releases and levee breaches, run on request; a simple text History page; phone layout; and the Utilities page on tripofisch.com.
 6. **Phase 5, hardening.** Native Linux DSM2, validation checks as automated tests, a notice when a run fails, and license and credits review. Launch follows this phase.
@@ -971,7 +970,7 @@ The build runs in six phases, each ending in something that can be seen working;
 - 25 November 2026: the handoff line moved east, to where the rivers narrow (past Collinsville on the Sacramento, at Antioch on the San Joaquin), so that all open water is the two-dimensional mesh's. The mesh's flow across the line is DSM2's at every hour. See section 7.4.
 - A pollutant can be released at any time in the last 14 days as well as now or in the forecast; it plays forward through now into the forecast. See section 3.3.
 - Confirmed: the Bay extension of tides plus outflow drift (section 7.3), the search for published river dye studies (section 9.1), and the certainty method (section 8.2).
-- Map layers: toggles choose what colours the water (plain, contaminant, speed, temperature, salinity, water level, water source), whether the flow is shown moment by moment or net over the tides, and which overlays are drawn, including the X2 line and measured readings such as dissolved oxygen and turbidity. All four are in version 1. See section 3.5.
+- Map layers: toggles choose what colours the water (plain, contaminant, speed, temperature, salinity, sediment, water level), whether the flow is shown moment by moment or net over the tides, and which overlays are drawn, including the X2 line and measured readings such as dissolved oxygen and turbidity. All four are in version 1. See section 3.5.
 - Temperature and salinity are in version 1, computed on the server for every reach. See section 7.5.
 - Releases include ongoing outfalls, such as a new sewage plant discharge, and an optional half-life. See section 3.3.
 - What-ifs, changed dam releases and levee breaches, are picked from a menu and run on the server only when a visitor asks. The visitor is told it takes a few minutes; the result is kept until the next cycle. When the whole server has been quiet for a sustained stretch, the model runner also works through the menu in spare time; visitors always come first. Only the menu choice is sent to the server. See sections 3.7 and 7.6.

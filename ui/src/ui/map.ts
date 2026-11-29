@@ -21,7 +21,7 @@ setWorkerUrl(mapWorkerUrl);
 // The basemap is one PMTiles file on our own server, read in pieces (specification 5.1).
 addProtocol("pmtiles", new Protocol().tile);
 import type { Frame } from "../compute-interface/messages";
-import { blend, colour, fade } from "./layers";
+import { colour, fade } from "./layers";
 import type { MeshGeometry, NetworkGeometry } from "../compute-interface/format";
 import type { MeshPlace } from "./mesh";
 import type { NetworkPlace } from "./network";
@@ -202,18 +202,18 @@ export function drawFrame(
   // Each flow particle's colour from the layer (layers.ts), faded with certainty.
   const coloured = f.layer !== "plain" && f.layer !== "contaminant";
   // Each reach's particles fade by that reach's own certainty (#60).
-  const paint = (value?: Float32Array, shares?: Float32Array, certainty: number = f.certainty) => (i: number): string | undefined => {
+  const paint = (value?: Float32Array, certainty: number = f.certainty) => (i: number): string | undefined => {
     if (!coloured) return undefined;
-    const c = f.layer === "source" ? (shares ? blend(f.sourceColours, shares, i) : undefined) : colour(f.layer, value ? value[i] : NaN);
+    const c = colour(f.layer, value ? value[i] : NaN);
     return c && fade(c, certainty);
   };
   // The main river and every other river reach, the same way.
-  const rivers: [Reach, Pick<Frame, "particleX" | "particleLateral" | "particleSpeed" | "parcelX" | "parcelConcentration" | "particleValue" | "particleShares" | "certainty">][] = [
+  const rivers: [Reach, Pick<Frame, "particleX" | "particleLateral" | "particleSpeed" | "parcelX" | "parcelConcentration" | "particleValue" | "certainty">][] = [
     [reach, f],
     ...f.lines.flatMap((lf) => (lines.has(lf.id) ? [[lines.get(lf.id)!, lf] as [Reach, typeof lf]] : [])),
   ];
   for (const [r, rf] of rivers) {
-    const col = paint(rf.particleValue, rf.particleShares, rf.certainty);
+    const col = paint(rf.particleValue, rf.certainty);
     for (let i = 0; i < rf.particleX.length; i++) {
       pts.push({
         type: "Feature",
@@ -225,7 +225,7 @@ export function drawFrame(
   for (const nf of f.networks) {
     const net = nets.find((x) => x.id === nf.id);
     if (!net) continue;
-    const netCol = paint(nf.particleValue, nf.particleShares, nf.certainty);
+    const netCol = paint(nf.particleValue, nf.certainty);
     for (let i = 0; i < nf.particleElement.length; i++) {
       const e = nf.particleElement[i];
       if (net.hidden.has(e)) continue; // another reach shows that water
@@ -246,7 +246,7 @@ export function drawFrame(
   for (const mf of f.meshes) {
     const mesh = meshes.find((x) => x.id === mf.id);
     if (!mesh) continue;
-    const meshCol = paint(mf.particleValue, mf.particleShares, mf.certainty);
+    const meshCol = paint(mf.particleValue, mf.certainty);
     for (let i = 0; i < mf.particleTriangle.length; i++) {
       pts.push({
         type: "Feature",

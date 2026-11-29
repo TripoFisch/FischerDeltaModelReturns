@@ -1346,7 +1346,6 @@
         "salinity",
         "temperature",
         "ssc",
-        "source_share",
         "parcels"
        ],
        "note": "California Aqueduct (State Water Project)",
@@ -1369,7 +1368,6 @@
         "salinity",
         "temperature",
         "ssc",
-        "source_share",
         "parcels"
        ],
        "note": "Delta-Mendota Canal (Central Valley Project)",
@@ -1392,7 +1390,6 @@
         "salinity",
         "temperature",
         "ssc",
-        "source_share",
         "parcels"
        ],
        "note": "Contra Costa Canal",
@@ -1415,7 +1412,6 @@
         "salinity",
         "temperature",
         "ssc",
-        "source_share",
         "parcels"
        ],
        "note": "North Bay Aqueduct",
@@ -1620,10 +1616,6 @@
        "name": "live-ndcu-follow"
       },
       {
-       "process": "water-sources",
-       "name": "qual-fingerprint"
-      },
-      {
        "process": "sediment",
        "name": "gtm-cohesive-settled-bed"
       },
@@ -1775,37 +1767,6 @@
        "file": "regions/sf-bay-delta/dsm2.toml",
        "at": "exports",
        "summary": "6 entries: swp, cvp, ccc, cccoldr, ccw, north_bay"
-      },
-      {
-       "name": "water_sources",
-       "sources": [
-        "regions/sf-bay-delta/dsm2.toml"
-       ],
-       "file": "regions/sf-bay-delta/dsm2.toml",
-       "at": "fingerprint",
-       "value": {
-        "sac": [
-         "sac",
-         "yolo",
-         "yolo_toe"
-        ],
-        "sjr": [
-         "vernalis"
-        ],
-        "east": [
-         "calaveras",
-         "cosumnes",
-         "moke"
-        ],
-        "sea": [
-         "mtz"
-        ],
-        "ag": [
-         "dicu_drain_.*",
-         "bc_150",
-         "bc_151"
-        ]
-       }
       },
       {
        "name": "weather",
@@ -2160,7 +2121,6 @@
         "salinity",
         "temperature",
         "ssc",
-        "source_share",
         "parcels"
        ],
        "other": {
@@ -2182,7 +2142,6 @@
         "salinity",
         "temperature",
         "ssc",
-        "source_share",
         "parcels"
        ],
        "other": {
@@ -2204,7 +2163,6 @@
         "salinity",
         "temperature",
         "ssc",
-        "source_share",
         "parcels"
        ],
        "other": {
@@ -2226,7 +2184,6 @@
         "salinity",
         "temperature",
         "ssc",
-        "source_share",
         "parcels"
        ],
        "other": {
@@ -4243,14 +4200,6 @@
     "unesco1981"
    ]
   },
-  "qual-fingerprint": {
-   "kind": "1d-tidal-network",
-   "what": "Each inflow group a conservative tracer: its share of the water everywhere",
-   "source": "DWR's fingerprinting method, with DSM2 QUAL (ref:dsm2)",
-   "refs": [
-    "dsm2"
-   ]
-  },
   "station-misfit-spread": {
    "kind": "2d-field",
    "what": "Each station's daily misfit spread along the water by inverse distance squared; left-out checks",
@@ -4322,11 +4271,6 @@
    "unit": "psu",
    "kind": "state",
    "meaning": "Practical salinity (PSS-78), written as psu; layer flux-weighted mean."
-  },
-  "source_share": {
-   "unit": "1",
-   "kind": "state",
-   "meaning": "Share (0 to 1) of the water that came from a named source (a river, the sea); the shares sum to 1."
   },
   "ssc": {
    "unit": "mg/L",

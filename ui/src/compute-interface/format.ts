@@ -23,8 +23,6 @@ export interface ReachEntry {
   /** A reach on its own schedule (version 1.1). */
   time?: Partial<TimeAxis> & { days: string[] };
   quality_fields?: string[];
-  /** Each water-source group's name and colour, where the region gives them (#89). */
-  source_groups?: { id: string; label?: string; colour?: string }[];
   /** A network reach with a sediment run: the mud's settling velocity (#16). */
   sediment?: { settling_velocity_m_s: number };
 }
@@ -61,8 +59,6 @@ export interface Handoff {
   node?: number;
   /** A river reach ending on another: where along it, m. */
   at_m?: number;
-  /** The water-source group the giving reach's water belongs to. */
-  source?: string;
   /** A network meeting a mesh: the channels lying wholly in the mesh's water. */
   owned?: number[];
   cuts?: Cut[];

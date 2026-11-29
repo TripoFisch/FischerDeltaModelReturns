@@ -19,12 +19,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 125,
+     "line": 123,
      "text": "\"Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 133,
+     "line": 131,
      "text": "\"(ref:achete2015, runner/dsm2/gtm-sediment.patch)\","
     },
     {
@@ -34,17 +34,17 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 38,
+     "line": 36,
      "text": "sediment = { file = \"dsm2.toml\", at = \"sediment.scalars\", source = [\"ref:achete2015\", \"ref:schoellhamer2017\"] }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 40,
+     "line": 38,
      "text": "turbidity_to_ssc = { file = \"dsm2.toml\", at = \"sediment.water\", source = \"ref:achete2015\" }"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 687,
+     "line": 666,
      "text": "Jaffe (2015, ref:achete2015, section 3.1 and table 1),"
     },
     {
@@ -114,7 +114,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 366,
+     "line": 363,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -162,7 +162,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 181,
+     "line": 179,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -204,7 +204,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 350,
+     "line": 347,
      "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
     }
    ]
@@ -223,12 +223,12 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 36,
+     "line": 34,
      "text": "heat_constants = { file = \"dsm2.toml\", at = \"temperature.scalars\", source = \"ref:brown1987qual2e\" }"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 561,
+     "line": 540,
      "text": "ref:brown1987qual2e)."
     }
    ]
@@ -379,17 +379,17 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 39,
+     "line": 37,
      "text": "sediment_inflows = { file = \"dsm2.toml\", at = \"sediment.inflows\", source = [\"ref:wright2005\", \"ref:dwr2019ar\"] }"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 728,
+     "line": 707,
      "text": "DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 740,
+     "line": 719,
      "text": "DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above)."
     }
    ]
@@ -479,17 +479,17 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 29,
+     "line": 28,
      "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 30,
+     "line": 29,
      "text": "gate_rule = { file = \"dsm2.toml\", at = \"live_gate\", source = [\"ref:cdec\", \"dsm2.toml\"], note = \"the Delta Cross Channel's gates, from the flow measured through them\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 37,
+     "line": 35,
      "text": "inflow_temperature = { file = \"dsm2.toml\", at = \"temperature.water\", source = \"ref:cdec\" }"
     },
     {
@@ -592,12 +592,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 120,
-     "text": "\"DWR's fingerprinting method, with DSM2 QUAL (ref:dsm2)\", \"fdmr_plugins.dsm2.fingerprint\")],"
-    },
-    {
-     "file": "python/fdmr_plugins/registry.py",
-     "line": 126,
+     "line": 124,
      "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
     },
     {
@@ -641,52 +636,52 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 25,
+     "line": 24,
      "text": "inputs = { file = \"dsm2.toml\", at = \"inputs\", source = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 27,
+     "line": 26,
      "text": "reference_year = { file = \"dsm2.toml\", at = \"reference_year\", source = \"ref:dwr2026dsm2input\", note = \"every input with no live feed takes DWR's values for the same day of this year\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 32,
+     "line": 31,
      "text": "island_water_use = { file = \"dsm2.toml\", at = \"depletion\", source = [\"ref:usbr_cvo\", \"ref:dwr2026dsm2input\"] }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 81,
+     "line": 79,
      "text": "supplied = { discharge = \"boundary:inflow:cdec-LIS\", conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-LIS\", ssc = \"boundary:inflow:usgs-11447650\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 91,
+     "line": 89,
      "text": "supplied = { discharge = \"boundary:inflow:usgs-11335000\", conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-MOK\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 101,
+     "line": 99,
      "text": "supplied = { discharge = \"boundary:inflow:cdec-CMN\", conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-MOK\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 111,
+     "line": 109,
      "text": "supplied = { discharge = \"boundary:inflow:cdec-NHG\", conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-RRI\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 121,
+     "line": 119,
      "text": "supplied = { conductance = \"ref:dwr2026dsm2input\", temperature = \"boundary:inflow:cdec-LIS\", ssc = \"boundary:inflow:usgs-11447650\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 163,
+     "line": 161,
      "text": "supplied = { discharge = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 173,
+     "line": 171,
      "text": "supplied = { discharge = \"ref:dwr2026dsm2input\" }"
     },
     {
@@ -918,17 +913,17 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 132,
+     "line": 130,
      "text": "\"Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 156,
+     "line": 154,
      "text": "\"Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)\", \"fdmr_plugins.canal carried\")],"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 191,
+     "line": 189,
      "text": "\"decay\": [Maths(\"first-order\", \"First-order decay by half-life\", \"First-order reaction kinetics (Chapra 1997, ref:chapra1997)\","
     },
     {
@@ -990,7 +985,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 138,
+     "line": 136,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     }
    ]
@@ -1013,12 +1008,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 140,
+     "line": 138,
      "text": "\"Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 154,
+     "line": 152,
      "text": "\"Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)\", \"fdmr_plugins.canal, fdmr_runner.canals\")],"
     },
     {
@@ -1169,7 +1164,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 188,
+     "line": 186,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -1188,7 +1183,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 371,
+     "line": 368,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -1326,7 +1321,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 366,
+     "line": 363,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -1365,7 +1360,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 187,
+     "line": 185,
      "text": "\"Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term \""
     },
     {
@@ -1462,7 +1457,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 166,
+     "line": 164,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -1549,7 +1544,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 173,
+     "line": 171,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -1629,7 +1624,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 165,
+     "line": 163,
      "text": "\"Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm \""
     },
     {
@@ -1657,7 +1652,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 355,
+     "line": 352,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -1737,7 +1732,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 173,
+     "line": 171,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -1785,7 +1780,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 181,
+     "line": 179,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -1818,7 +1813,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 355,
+     "line": 352,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -1837,7 +1832,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 181,
+     "line": 179,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -1901,7 +1896,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 349,
+     "line": 346,
      "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
     }
    ]
@@ -1919,7 +1914,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 363,
+     "line": 360,
      "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
     }
    ]
@@ -1943,7 +1938,7 @@
     },
     {
      "file": "regions/sf-bay-delta/region.toml",
-     "line": 662,
+     "line": 656,
      "text": "Lower Putah Creek's channel (McConnell 2023, ref:mcconnell2023, UC Davis):"
     }
    ]
@@ -2350,7 +2345,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 371,
+     "line": 368,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -2465,7 +2460,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 35,
+     "line": 33,
      "text": "weather = { file = \"dsm2.toml\", at = \"temperature.stations\", source = [\"ref:ghcnh\", \"ref:nws_api\", \"ref:ndbc\"] }"
     },
     {
@@ -2517,7 +2512,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 35,
+     "line": 33,
      "text": "weather = { file = \"dsm2.toml\", at = \"temperature.stations\", source = [\"ref:ghcnh\", \"ref:nws_api\", \"ref:ndbc\"] }"
     }
    ]
@@ -2544,7 +2539,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 29,
+     "line": 28,
      "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
     }
    ]
@@ -2566,7 +2561,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 138,
+     "line": 136,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     },
     {
@@ -2608,7 +2603,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 35,
+     "line": 33,
      "text": "weather = { file = \"dsm2.toml\", at = \"temperature.stations\", source = [\"ref:ghcnh\", \"ref:nws_api\", \"ref:ndbc\"] }"
     },
     {
@@ -2702,7 +2697,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 29,
+     "line": 28,
      "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
     },
     {
@@ -2886,12 +2881,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 126,
+     "line": 124,
      "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 694,
+     "line": 673,
      "text": "in Partheniades' form (ref:partheniades1965)"
     },
     {
@@ -2914,7 +2909,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 174,
+     "line": 172,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -2937,7 +2932,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 144,
+     "line": 142,
      "text": "\"Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; \""
     }
    ]
@@ -3074,7 +3069,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 173,
+     "line": 171,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -3098,17 +3093,17 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 359,
+     "line": 356,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 38,
+     "line": 36,
      "text": "sediment = { file = \"dsm2.toml\", at = \"sediment.scalars\", source = [\"ref:achete2015\", \"ref:schoellhamer2017\"] }"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 710,
+     "line": 689,
      "text": "(ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa"
     }
    ]
@@ -3132,7 +3127,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 145,
+     "line": 143,
      "text": "\"constituent speeds from Schureman 1958 (ref:schureman1958)\","
     }
    ]
@@ -3150,7 +3145,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 174,
+     "line": 172,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -3173,7 +3168,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 148,
+     "line": 146,
      "text": "\"Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m \""
     }
    ]
@@ -3191,7 +3186,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 141,
+     "line": 139,
      "text": "\"(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)\","
     }
    ]
@@ -3285,7 +3280,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 166,
+     "line": 164,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -3553,7 +3548,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 32,
+     "line": 31,
      "text": "island_water_use = { file = \"dsm2.toml\", at = \"depletion\", source = [\"ref:usbr_cvo\", \"ref:dwr2026dsm2input\"] }"
     }
    ]
@@ -3767,7 +3762,7 @@
     },
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 29,
+     "line": 28,
      "text": "live_inputs = { file = \"dsm2.toml\", at = \"live\", source = [\"ref:usgs_waterdata\", \"ref:cdec\", \"ref:cnrfc\", \"ref:noaa_coops\"] }"
     },
     {
@@ -3882,7 +3877,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 189,
+     "line": 187,
      "text": "\"salinity-from-conductance\": [Maths(\"pss-78\", \"Practical salinity from specific conductance\", \"UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)\","
     }
    ]
@@ -4017,7 +4012,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 188,
+     "line": 186,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -4089,12 +4084,12 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/blocks/delta.toml",
-     "line": 39,
+     "line": 37,
      "text": "sediment_inflows = { file = \"dsm2.toml\", at = \"sediment.inflows\", source = [\"ref:wright2005\", \"ref:dwr2019ar\"] }"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 723,
+     "line": 702,
      "text": "Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section"
     }
    ]

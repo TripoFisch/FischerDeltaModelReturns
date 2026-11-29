@@ -15,7 +15,7 @@ conduction to the air. It needs, for the whole Delta at once:
 
 DWR's temperature study uses a weather file its public release leaves out, so
 the study here is written afresh: DWR's inflows (from its salinity study, as
-fingerprint.py does), a temperature for each from the region's settings, and
+tracer.py finds them), a temperature for each from the region's settings, and
 live weather. Weather stations report a dew point, not a wet bulb; the wet bulb
 is the one that gives, through QUAL's own vapour-pressure formulas, the
 vapour pressure the dew point does, so QUAL sees the measured humidity.
@@ -30,7 +30,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import dss
-from .fingerprint import inflows
+from .tracer import inflows
 
 MAIN = "qual_temp.inp"
 DSS_FILE = "temp_live.dss"

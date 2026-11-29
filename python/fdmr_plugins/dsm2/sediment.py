@@ -33,7 +33,7 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from . import dss
-from .fingerprint import inflows
+from .tracer import inflows
 
 MAIN = "gtm_sed.inp"
 DSS_FILE = "sed_live.dss"

@@ -194,14 +194,6 @@ family = "substance:<id>:<phase>"
 meaning = "A released pollutant's concentration, by its id and phase (dissolved, bound to sediment class, floating)."
 since = "0.1"
 
-[quantity.source_share]
-unit = "1"
-kind = "state"
-per_layer = true
-family = "source:<group>"
-meaning = "Share (0 to 1) of the water that came from a named source (a river, the sea); the shares sum to 1."
-since = "0.1"
-
 [quantity.water_age]
 unit = "s"
 kind = "state"

@@ -31,7 +31,7 @@ kind = "intake"
 joins = "delta:export:swp"
 role = "takes-flow"
 layers = { scheme = "single" }
-quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "parcels"]
 note = "California Aqueduct (State Water Project)"
 
 [[block.port]]
@@ -40,7 +40,7 @@ kind = "intake"
 joins = "delta:export:cvp"
 role = "takes-flow"
 layers = { scheme = "single" }
-quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "parcels"]
 note = "Delta-Mendota Canal (Central Valley Project)"
 
 [[block.port]]
@@ -49,7 +49,7 @@ kind = "intake"
 joins = "delta:export:ccc"
 role = "takes-flow"
 layers = { scheme = "single" }
-quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "parcels"]
 note = "Contra Costa Canal"
 
 [[block.port]]
@@ -58,7 +58,7 @@ kind = "intake"
 joins = "delta:export:north_bay"
 role = "takes-flow"
 layers = { scheme = "single" }
-quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "source_share", "parcels"]
+quantities = ["discharge", "conductance", "salinity", "temperature", "ssc", "parcels"]
 note = "North Bay Aqueduct"
 
 [[block.port]]

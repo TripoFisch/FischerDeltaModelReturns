@@ -23,7 +23,6 @@ from .sediment import H5 as SEDIMENT_H5
 
 TO_CFS = 1 / 0.3048**3  # cfs per m3/s (an international foot is 0.3048 m, exact)
 QUAL_EC_H5 = "qual_ec.h5"  # QUAL's conductance, as HDF5 (study.with_hdf5_output)
-FINGERPRINT_H5 = "qual_fp.h5"  # the source fingerprint (fingerprint.py)
 TEMPERATURE_H5 = "qual_temp.h5"  # temperature (temperature.py)
 TEMPERATURE_DSS = "qual_temp.dss"
 # DWR's study writes its stations' series every 15 minutes (its output_*.inp).
@@ -146,5 +145,5 @@ def station_series(run_dir: Path, dsstool: str, output_a: str, kind: str, statio
 def files(run_dir: Path) -> dict[str, Path]:
     """The run's output files the published reach is written from."""
     out = output_dir(run_dir)
-    return {"tidefile": tidefile(run_dir), "ec": out / QUAL_EC_H5, "fingerprint": out / FINGERPRINT_H5,
+    return {"tidefile": tidefile(run_dir), "ec": out / QUAL_EC_H5,
             "temperature": out / TEMPERATURE_H5, "sediment": out / SEDIMENT_H5}

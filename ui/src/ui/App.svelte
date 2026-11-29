@@ -36,9 +36,8 @@
   let t = $state(0);
   let balance = $state<MassBalance | null>(null);
   let fickianM = $state<number | null>(null);
-  const LAYERS: Layer[] = ["plain", "contaminant", "speed", "temperature", "salinity", "sediment", "level", "source"];
+  const LAYERS: Layer[] = ["plain", "contaminant", "speed", "temperature", "salinity", "sediment", "level"];
   let layer = $state<Layer>("plain");
-  let sources = $state<{ label: string; colour: string }[]>([]);
   const key = (k: string) => (text as Record<string, string>)[k] ?? k;
   function setLayer(l: Layer) {
     layer = l;
@@ -143,7 +142,6 @@
     }
     balance = f.massBalance;
     fickianM = f.fickianM;
-    sources = f.sourceLabels.map((label, j) => ({ label, colour: f.sourceColours[j] }));
     words = f.words;
     if (map && reach) drawFrame(map, reach, f, nets, meshes, lineReaches);
     if (map && showX2 && x2) drawIsohaline(map, x2, f.t, x2Label);
@@ -431,11 +429,6 @@
             <div class="bar" style={`background: ${lg.gradient}`}></div>
             <div class="ticks">{#each lg.ticks as [x, label]}<span style={`left: ${(x * 100).toFixed(1)}%`}>{label}</span>{/each}</div>
             <span class="unit">{lg.unit}{layer === "level" ? ` · ${text.legend_river_grey}` : ""}{layer === "temperature" ? ` · ${text.legend_river_temperature}` : ""}{layer === "salinity" ? ` · ${text.legend_rivers_fresh} · ${text.legend_salinity_bay}` : ""}{layer === "sediment" ? ` · ${text.legend_sediment}` : ""}</span>
-          </div>
-        {:else if layer === "source"}
-          <div class="legend swatches">
-            {#each sources as s}<span><i style={`background: ${s.colour || "#8a96a6"}`}></i>{s.label}</span>{/each}
-            <span class="unit">{text.legend_source_note}</span>
           </div>
         {:else if layer === "plain"}
           <span class="unit">{text.legend_plain}</span>
