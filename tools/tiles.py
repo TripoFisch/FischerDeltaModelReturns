@@ -125,17 +125,15 @@ class PMTilesReader:
             return self._f.read(length)
 
     def _directory(self, offset: int, length: int) -> list:
-        from pmtiles.tile import Compression, deserialize_directory
+        from pmtiles.tile import deserialize_directory
 
         key = (offset, length)
         with self._lock:
             if key in self._dirs:
                 self._dirs.move_to_end(key)
                 return self._dirs[key]
-        raw = self._bytes(offset, length)
-        if self.header["internal_compression"] == Compression.GZIP:
-            raw = gzip.decompress(raw)
-        entries = deserialize_directory(raw)
+        # deserialize_directory un-gzips the directory itself (pmtiles 3: every directory is gzipped).
+        entries = deserialize_directory(self._bytes(offset, length))
         with self._lock:
             self._dirs[key] = entries
             while len(self._dirs) > 256:

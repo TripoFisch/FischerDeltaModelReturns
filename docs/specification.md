@@ -147,7 +147,9 @@ With temperature or salinity chosen, an "In the Bay, at" control picks the Bay's
 - Landmarks used for arrival times, and place names.
 - Flood stages (issue #48): each published flood stage's gauge, and the shore of the stretch it stands for coloured by the water against it (below, at action stage, minor, moderate or major flood); the water itself shows red in the plain and water-level colourings where it is over flood stage; and, beside a stretch over flood stage, the land lower than the water, labelled as a map of ground height, not a flood forecast.
 - The X2 line: the estimated point where the water near the bed reaches about 2 parts per thousand of salt. It is a standard Delta measure of how far the sea reaches inland.
-- Map style: the basemap is dark. A light style and aerial imagery are not built.
+- The seabed (issue #107): the bottom from the Delta to past the shelf break, from the surveys a region lists (tools/seabed.py), as depth colours, relief shading and labelled depth contours, each a toggle; the depth and its survey under the pointer; and where the Bay model's own bed differs from the survey. Water only, as the basemap maps it.
+- Chart overlays (issue #108): from NOAA's electronic navigational charts (tools/enc.py), the shipping lanes and precautionary area, anchorages and the main channel; wrecks and obstructions, each with what its chart says of it; and the marine sanctuary's boundary. Each feature names its chart's edition. Not for navigation.
+- Map style: dark, or light (issue #107), the visitor's choice, kept between visits. Aerial imagery is not built.
 
 The legend follows the choice of colour. Everything in the forecast fades as certainty fades, whatever it is coloured by.
 
@@ -594,6 +596,7 @@ The map is OpenStreetMap data served from our own server as a single file, drawn
 | Map data | [Protomaps](https://protomaps.com/) basemap built from OpenStreetMap | Free, and one file with no tile server to run |
 | Delivery | A regional extract in PMTiles format on our web server | The browser reads only the byte ranges it needs |
 | Fonts and icons | Copied to our server | The default examples load these from third parties, which we do not allow |
+| Seabed | Terrarium elevation tiles and vector isobaths, each a PMTiles file beside the basemap, built off-cycle by tools/seabed.py (#107) | MapLibre draws its hillshade and depth colours from them in the browser; no tile server, and nothing from a third party |
 
 The extract covers Northern California from Shasta Lake to the coast. The whole-planet file is about 100 GB; a regional cut should be a small fraction of that, to be measured.
 
@@ -905,7 +908,7 @@ The water is always shown moving: particles drift along every river, channel and
 - Particle positions come from the compute engine, as snapshots at each time step (section 4.2). The UI smooths between snapshots and draws the particles with the graphics hardware through a custom map layer, so tens of thousands of particles stay smooth on a phone.
 - The number of flow particles drawn is set by device capability, like the parcel count.
 - The time slider drives the particles, the plume and the tide indicator together.
-- Colours are chosen to work for colour-blind users and against the dark basemap.
+- Colours are chosen to work for colour-blind users and against the dark basemap. The light basemap draws plain water's particles in a deep blue, and the seabed and chart layers have their own colours for it; the data scales stay as they are.
 
 ## 9. Engineering: calibration, validation, deployment, licensing
 

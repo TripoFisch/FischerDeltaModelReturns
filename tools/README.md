@@ -28,6 +28,16 @@ The validation scripts are run by hand. CI does not run them, and most need data
 | `mesh_text.py` | A mesh reach's layout as plain text, for `crates/fdmr-compute/examples/bay_release.rs` | By hand | standard library |
 | `network_topology.py` | A network reach's layout as plain text, for `crates/fdmr-compute/examples/delta_release.rs` | By hand; called by `pulse_check.py` | standard library |
 
+## Map data built off-cycle
+
+Built by hand when a source changes, not in any cycle. Their outputs are the map's own files: small ones are kept in region data, and large ones are uploaded beside the basemap (`/srv/fdmr-data/basemap/`, served at `basemap/`).
+
+| Script | Purpose | When it runs | Dependencies |
+|---|---|---|---|
+| `seabed.py` | The seabed (#107). It merges the bathymetry sources a region's `seabed.toml` lists, finest first, onto one datum, using water only (the basemap's own OpenStreetMap water). It writes `<region>.seabed.pmtiles` (Terrarium elevation tiles), `<region>.isobaths.pmtiles` (labelled depth contours) and `<region>.seabed.json` (sources, outlines, and the model's bed against the survey). `--only model_bed --mesh geometry/bay.json` redoes only the last of these, from the built tiles, for a new mesh | By hand, when a source or the mesh changes; the large files are uploaded beside the basemap | rasterio, shapely, contourpy, pmtiles, mapbox-vector-tile, Pillow, numpy (`requirements.txt`). Uses rasterio's own GDAL; no tippecanoe. Fetches about 4.5 GB of sources into its cache |
+| `enc.py` | Chart overlays (#108). It reads NOAA's electronic navigational charts (S-57) for the cells and object classes a region's `charts.toml` names, plus boundary files such as a marine sanctuary's. It writes `regions/<id>/charts.json`, which each cycle's publish copies beside its index | By hand, when NOAA issues a new edition or update of a cell | pyogrio (its GDAL has the S-57 driver), shapely, pandas, pyproj |
+| `tiles.py` | Shared by the two above: the web-Mercator tile grid, Terrarium encoding, PMTiles reading (by byte range) and writing, and vector tiles | Imported | numpy, pmtiles, mapbox-vector-tile |
+
 ## Checks against other models and measurements
 
 | Script | Purpose | When it runs | Dependencies |

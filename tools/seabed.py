@@ -106,9 +106,17 @@ def fetch(url: str, dest: Path) -> Path:
     tmp = dest.with_suffix(dest.suffix + ".part")
     req = urllib.request.Request(url, headers={"User-Agent": T.AGENT})
     t0 = time.time()
-    with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
-        while chunk := r.read(1 << 20):
-            f.write(chunk)
+    for attempt in range(5):  # a dropped connection is tried again, after a pause
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
+                while chunk := r.read(1 << 20):
+                    f.write(chunk)
+            break
+        except OSError as e:
+            if attempt == 4:
+                raise
+            print(f"  {dest.name}: {e}; again", flush=True)
+            time.sleep(5 * (attempt + 1))
     tmp.replace(dest)
     print(f"  fetched {dest.name}: {dest.stat().st_size / 1e6:.1f} MB in {time.time() - t0:.0f} s", flush=True)
     return dest
@@ -122,8 +130,15 @@ def bluetopo_tiles(bucket: str, bbox, cache: Path) -> list[str]:
 
     prefix = "BlueTopo/_BlueTopo_Tile_Scheme/"
     req = urllib.request.Request(f"{bucket}?prefix={prefix}", headers={"User-Agent": T.AGENT})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        keys = sorted(re.findall(r"<Key>([^<]+\.gpkg)</Key>", r.read().decode()))
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                keys = sorted(re.findall(r"<Key>([^<]+\.gpkg)</Key>", r.read().decode()))
+            break
+        except OSError:
+            if attempt == 4:
+                raise
+            time.sleep(5 * (attempt + 1))
     if not keys:
         raise SystemExit("BlueTopo: no tile scheme found")
     scheme = fetch(bucket + keys[-1], cache / "sources" / "bluetopo" / keys[-1].rsplit("/", 1)[-1])
@@ -138,8 +153,10 @@ def fetch_sources(srcs: list[Source], cache: Path, bbox) -> None:
         if s.bluetopo:
             s.files = bluetopo_tiles(s.bluetopo, bbox, cache)
         print(f"source {s.id}: {len(s.files)} file(s)", flush=True)
-        for url in s.files:
-            local = fetch(url, cache / "sources" / s.id / url.rstrip("/").rsplit("/", 1)[-1])
+        dest = [cache / "sources" / s.id / url.rstrip("/").rsplit("/", 1)[-1] for url in s.files]
+        with cf.ThreadPoolExecutor(6) as ex:  # a few at a time: each file waits on its host more than on the line
+            got = list(ex.map(fetch, s.files, dest))
+        for local in got:
             if local.suffix.lower() == ".zip":
                 # Taken out of the zip once: rasters are read in many small windows.
                 with zipfile.ZipFile(local) as z:
@@ -326,10 +343,7 @@ class Surface:
             with np.load(f) as d:
                 return d["e"]
         if z == mz:
-            elev, which = self.render(z, x, y)
-            water = self.water.mask(z, x, y)
-            elev[~water] = np.nan
-            which[~water] = -1
+            elev = self._wet(z, x, y)
         else:
             kids = [[self.tile(z + 1, 2 * x + dx, 2 * y + dy) for dx in (0, 1)] for dy in (0, 1)]
             full = np.full((2 * T.TILE, 2 * T.TILE), np.nan, np.float32)
@@ -352,9 +366,15 @@ class Surface:
 
     def _quarter(self, z: int, x: int, y: int, dx: int, dy: int) -> np.ndarray:
         """A child tile's area that no zone takes deeper, at the child's resolution."""
-        cz, cx, cy = z + 1, 2 * x + dx, 2 * y + dy
-        elev, _ = self.render(cz, cx, cy)
-        elev[~self.water.mask(cz, cx, cy)] = np.nan
+        return self._wet(z + 1, 2 * x + dx, 2 * y + dy)
+
+    def _wet(self, z: int, x: int, y: int) -> np.ndarray:
+        """A tile's elevations from the sources, on its water only (the sources are not read for a tile with none)."""
+        water = self.water.mask(z, x, y)
+        if not water.any():
+            return np.full((T.TILE, T.TILE), np.nan, np.float32)
+        elev, _ = self.render(z, x, y)
+        elev[~water] = np.nan
         return elev
 
     def tile_list(self, z: int) -> list[tuple[int, int]]:
@@ -561,17 +581,41 @@ def footprints(srcs: list[Source], bbox, cell_m: float = 150.0) -> list[dict]:
     return out
 
 
-def model_bed(surf: Surface, mesh: dict, to_model_datum: float, margin: float, z: int) -> dict:
+class Built:
+    """Elevations read back from a built `<region>.seabed.pmtiles`: the deepest
+    tile there is at a point, at or above a zoom, as the viewer reads them."""
+
+    def __init__(self, path: Path):
+        self.r = T.PMTilesReader(path)
+        self.cache: dict[tuple[int, int, int], np.ndarray | None] = {}
+
+    def tile(self, z: int, x: int, y: int) -> np.ndarray | None:
+        k = (z, x, y)
+        if k not in self.cache:
+            from PIL import Image
+
+            raw = self.r.get(z, x, y)
+            self.cache[k] = None if raw is None else T.from_terrarium(np.asarray(Image.open(io.BytesIO(raw)).convert("RGB")))
+        return self.cache[k]
+
+    def at(self, lon: float, lat: float, z: int) -> float:
+        """Elevation (m), NaN off the water."""
+        for zz in range(min(z, self.r.header["max_zoom"]), self.r.header["min_zoom"] - 1, -1):
+            fx, fy = T.tile_xy(lon, lat, zz)
+            e = self.tile(zz, int(fx), int(fy))
+            if e is not None:
+                v = float(e[min(int((fy % 1) * T.TILE), T.TILE - 1), min(int((fx % 1) * T.TILE), T.TILE - 1)])
+                return v if v != 0 else float("nan")
+        return float("nan")
+
+
+def model_bed(built: Built, mesh: dict, to_model_datum: float, margin: float, z: int) -> dict:
     """The mesh's triangles where its bed (`depth_m`, positive down on its own
     datum) and the survey's, read at its nodes, differ by more than margin."""
     lon, lat, d = np.asarray(mesh["lon"]), np.asarray(mesh["lat"]), np.asarray(mesh["depth_m"], float)
     survey = np.full(len(lon), np.nan)
     for i in range(len(lon)):
-        fx, fy = T.tile_xy(lon[i], lat[i], z)
-        e = surf.elevation(z, int(fx), int(fy))
-        if e is None:
-            continue
-        v = e[min(int((fy % 1) * T.TILE), T.TILE - 1), min(int((fx % 1) * T.TILE), T.TILE - 1)]
+        v = built.at(float(lon[i]), float(lat[i]), z)
         if np.isfinite(v):
             survey[i] = -(v + to_model_datum)  # depth below the model's datum
     feats = []
@@ -589,6 +633,13 @@ def model_bed(surf: Surface, mesh: dict, to_model_datum: float, margin: float, z
     return {"margin_m": margin, "triangles_checked": checked, "type": "FeatureCollection", "features": feats}
 
 
+def bed(cfg: dict, pmtiles: Path, mesh_path: str) -> dict:
+    mesh = json.loads(Path(mesh_path).read_text(encoding="utf-8"))
+    mb = cfg["model_bed"]
+    out = model_bed(Built(pmtiles), mesh, float(mb["to_model_datum_m"]), float(mb["margin_m"]), int(mb.get("zoom", 13)))
+    return dict(out, reach=mb.get("reach", ""), note=mb.get("note", ""), mesh_nodes=len(mesh["lon"]))
+
+
 # --- The command --------------------------------------------------------------------------------
 
 
@@ -600,7 +651,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--mesh", help="a 2D reach's published geometry (docs/format.md), to set its bed against the survey")
     ap.add_argument("--water", help="the Protomaps build to take the water from (default: the latest)")
-    ap.add_argument("--only", choices=["dem", "isobaths", "json"], action="append", help="build only these (default all)")
+    ap.add_argument("--only", choices=["dem", "isobaths", "json", "model_bed"], action="append",
+                    help="build only these (default all). model_bed alone needs no sources: it reads OUT's built tiles and seabed.json")
     ap.add_argument("--fetch-only", action="store_true", help="fetch the sources and stop")
     args = ap.parse_args(argv)
     region, out = Path(args.region), Path(args.out)
@@ -608,6 +660,16 @@ def main(argv: list[str] | None = None) -> int:
     cache = Path(args.cache) if args.cache else out / "cache"
     cfg = load(region)
     rid = cfg["region_id"]
+    only = set(args.only or ["dem", "isobaths", "json"])
+    if only == {"model_bed"}:  # against the built tiles only: for a new mesh, on the runner
+        if not args.mesh:
+            raise SystemExit("--only model_bed needs --mesh")
+        p = out / f"{rid}.seabed.json"
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        doc["model_bed"] = bed(cfg, out / f"{rid}.seabed.pmtiles", args.mesh)
+        p.write_text(json.dumps(doc, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+        print(f"{p}: {len(doc['model_bed']['features'])} triangles of {doc['model_bed']['triangles_checked']} differ by more than {doc['model_bed']['margin_m']} m", flush=True)
+        return 0
     srcs = sources(cfg)
     fetch_sources(srcs, cache, cfg["bbox"])
     if args.fetch_only:
@@ -619,7 +681,6 @@ def main(argv: list[str] | None = None) -> int:
     surf = Surface(cfg, srcs, Water(water_url, cache), cache)
     credit = "; ".join(s.credit for s in srcs)
     meta = {"name": f"{rid} seabed", "attribution": credit, "datum": cfg["datum"], "built": time.strftime("%Y-%m-%d", time.gmtime())}
-    only = set(args.only or ["dem", "isobaths", "json"])
     sizes = {}
     t0 = time.time()
     if "dem" in only:
@@ -641,10 +702,7 @@ def main(argv: list[str] | None = None) -> int:
             "readout": cfg.get("readout", {}),
         }
         if args.mesh:
-            mesh = json.loads(Path(args.mesh).read_text(encoding="utf-8"))
-            mb = cfg["model_bed"]
-            doc["model_bed"] = dict(model_bed(surf, mesh, float(mb["to_model_datum_m"]), float(mb["margin_m"]), int(mb.get("zoom", 13))),
-                                    reach=mb.get("reach", ""), note=mb.get("note", ""))
+            doc["model_bed"] = bed(cfg, out / f"{rid}.seabed.pmtiles", args.mesh)
         p = out / f"{rid}.seabed.json"
         p.write_text(json.dumps(doc, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
         sizes["seabed.json"] = {"MB": round(p.stat().st_size / 1e6, 2)}
