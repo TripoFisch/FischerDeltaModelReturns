@@ -1388,6 +1388,7 @@ Checked: PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conc
 Used in:
 
 - `python/fdmr_plugins/dsm2/network.py:287`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
+- `tools/validation/solver/resolution_41.py:4`: Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) find DSM2's points
 
 ## swrcb_d1641
 

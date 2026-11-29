@@ -2,7 +2,7 @@
 engine's physics (#29: parabolic shear profile, lateral mixing 0.23 d u*,
 reflected at the banks) plus transient storage in groyne fields (dead-zone
 ratio beta = storage / flowing volume; a parcel in the flow enters storage at
-rate a (1/s), leaves at a / beta, returning at the bank). Prints the arrival
+rate a (1/s), leaves at a / beta, returning anywhere across the flow, REENTER). Prints the arrival
 curve's moments and peak for each exchange rate a, to compare with the
 measured downstream curve.
 
