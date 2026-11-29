@@ -30,7 +30,7 @@ page is the order to do it in. Commands run as the `fdmr` user unless marked
    built by maturin through pip:
 
    ```sh
-   git clone https://github.com/gavinfischer-keenan/FischerDeltaModelReturns.git ~/fdmr
+   git clone https://github.com/TripoFisch/FischerDeltaModelReturns.git ~/fdmr
    python3 -m venv ~/venv
    ~/venv/bin/pip install './fdmr/python[test]' ./fdmr/crates/fdmr-py
    ```

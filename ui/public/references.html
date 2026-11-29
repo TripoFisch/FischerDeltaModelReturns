@@ -24,7 +24,7 @@
 <script src="pages.js"></script>
 <script>
 const { esc } = pages;
-const repo = "https://github.com/gavinfischer-keenan/FischerDeltaModelReturns/blob/main/";
+const repo = "https://github.com/TripoFisch/FischerDeltaModelReturns/blob/main/";
 (async () => {
   const d = await (await fetch("references.json", { cache: "no-store" })).json().catch(() => null);
   if (!d) { document.getElementById("out").textContent = "Could not read references.json."; return; }
