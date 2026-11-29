@@ -2594,6 +2594,11 @@
    "citation": "Huyskens, R. B. H., and Barneveld, H. J. (1994). Sobek-model voor de Nederlandse Rijntakken. Waterloopkundig Laboratorium, report Q1895, for RIZA; September 1994. https://open.rijkswaterstaat.nl/publish/pages/111343/112892.pdf",
    "used": [
     {
+     "file": "regions/rhine-meuse/blocks/bovenrijn.toml",
+     "line": 24,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=bovenrijn].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
+    },
+    {
      "file": "regions/rhine-meuse/blocks/ijssel.toml",
      "line": 25,
      "text": "channel = { file = \"region.toml\", at = \"gauges[reach=ijssel].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
@@ -2604,6 +2609,11 @@
      "text": "channel = { file = \"region.toml\", at = \"gauges[reach=nederrijn].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
     },
     {
+     "file": "regions/rhine-meuse/blocks/pannerdensch.toml",
+     "line": 24,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=pannerdensch].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
+    },
+    {
      "file": "regions/rhine-meuse/blocks/waal.toml",
      "line": 25,
      "text": "channel = { file = \"region.toml\", at = \"gauges[reach=waal].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
@@ -2612,6 +2622,11 @@
      "file": "regions/rhine-meuse/region.toml",
      "line": 59,
      "text": "Huyskens and Barneveld's 1994 calibration (ref:huyskens1994), before Room"
+    },
+    {
+     "file": "regions/rhine-meuse/region.toml",
+     "line": 250,
+     "text": "ref:huyskens1994: table 3.24; tables 3.18 and 3.22)."
     }
    ]
   },
@@ -2745,6 +2760,34 @@
      "file": "tools/validation/bay_layers/README.md",
      "line": 3,
      "text": "The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel"
+    }
+   ]
+  },
+  {
+   "key": "pdok_top10nl",
+   "authors": "Kadaster",
+   "year": 2026,
+   "title": "BRT TOP10NL: the topographic map of the Netherlands at 1:10,000, water polygons (waterdeel_vlak), OGC API through PDOK",
+   "kind": "data",
+   "in": "PDOK, the Dutch government's open geodata service; CC BY 4.0",
+   "url": "https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1",
+   "checked": "Read by fdmr_runner.channel_measure (waterdeel_vlak, typewater waterloop), 29 Nov 2026; licence from the API's landing page",
+   "citation": "Kadaster (2026). BRT TOP10NL: the topographic map of the Netherlands at 1:10,000, water polygons (waterdeel_vlak), OGC API through PDOK. PDOK, the Dutch government's open geodata service; CC BY 4.0. https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1",
+   "used": [
+    {
+     "file": "python/fdmr_adapters/top10nl.py",
+     "line": 13,
+     "text": "References: ref:pdok_top10nl (references.toml)."
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/maas.toml",
+     "line": 24,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=maas].channel\", source = [\"ref:pdok_top10nl\", \"ref:rws_ddapi\", \"ref:vanmierlo2008jamm\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/region.toml",
+     "line": 145,
+     "text": "polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each"
     }
    ]
   },
@@ -4691,6 +4734,11 @@
      "text": "f\"(ref:osm; {a['attribution']}), in the box {', '.join(f'{x:.3f}' for x in a['bbox'])} (west, south, east, north).\","
     },
     {
+     "file": "regions/rhine-meuse/blocks/maas.toml",
+     "line": 22,
+     "text": "line = { file = \"maas.json\", source = [\"ref:osm\", \"ref:pdok_nwb_vaarwegen\"] }"
+    },
+    {
      "file": "regions/rhine-meuse/blocks/nederrijn.toml",
      "line": 23,
      "text": "line = { file = \"nederrijn.json\", source = [\"ref:osm\", \"ref:pdok_nwb_vaarwegen\"] }"
@@ -4699,6 +4747,11 @@
      "file": "regions/rhine-meuse/region.toml",
      "line": 82,
      "text": "gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;"
+    },
+    {
+     "file": "regions/rhine-meuse/region.toml",
+     "line": 137,
+     "text": "weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
@@ -4926,14 +4979,29 @@
      "text": "References: ref:pdok_nwb_vaarwegen (references.toml)."
     },
     {
+     "file": "regions/rhine-meuse/blocks/bovenrijn.toml",
+     "line": 22,
+     "text": "line = { file = \"bovenrijn.json\", source = \"ref:pdok_nwb_vaarwegen\" }"
+    },
+    {
      "file": "regions/rhine-meuse/blocks/ijssel.toml",
      "line": 23,
      "text": "line = { file = \"ijssel.json\", source = \"ref:pdok_nwb_vaarwegen\" }"
     },
     {
+     "file": "regions/rhine-meuse/blocks/maas.toml",
+     "line": 22,
+     "text": "line = { file = \"maas.json\", source = [\"ref:osm\", \"ref:pdok_nwb_vaarwegen\"] }"
+    },
+    {
      "file": "regions/rhine-meuse/blocks/nederrijn.toml",
      "line": 23,
      "text": "line = { file = \"nederrijn.json\", source = [\"ref:osm\", \"ref:pdok_nwb_vaarwegen\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/pannerdensch.toml",
+     "line": 22,
+     "text": "line = { file = \"pannerdensch.json\", source = \"ref:pdok_nwb_vaarwegen\" }"
     },
     {
      "file": "regions/rhine-meuse/blocks/waal.toml",
@@ -4964,14 +5032,34 @@
      "text": "References: ref:rws_ddapi (references.toml)."
     },
     {
+     "file": "regions/rhine-meuse/blocks/bovenrijn.toml",
+     "line": 23,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=bovenrijn]\", source = \"ref:rws_ddapi\" }"
+    },
+    {
      "file": "regions/rhine-meuse/blocks/ijssel.toml",
      "line": 24,
      "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=ijssel]\", source = \"ref:rws_ddapi\" }"
     },
     {
+     "file": "regions/rhine-meuse/blocks/maas.toml",
+     "line": 23,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=maas]\", source = \"ref:rws_ddapi\" }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/maas.toml",
+     "line": 24,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=maas].channel\", source = [\"ref:pdok_top10nl\", \"ref:rws_ddapi\", \"ref:vanmierlo2008jamm\"] }"
+    },
+    {
      "file": "regions/rhine-meuse/blocks/nederrijn.toml",
      "line": 24,
      "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=nederrijn]\", source = \"ref:rws_ddapi\" }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/pannerdensch.toml",
+     "line": 23,
+     "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=pannerdensch]\", source = \"ref:rws_ddapi\" }"
     },
     {
      "file": "regions/rhine-meuse/blocks/waal.toml",
@@ -4982,6 +5070,11 @@
      "file": "regions/rhine-meuse/region.toml",
      "line": 5,
      "text": "from Rijkswaterstaat's open data (ref:rws_ddapi; fdmr_adapters.rws)."
+    },
+    {
+     "file": "regions/rhine-meuse/region.toml",
+     "line": 147,
+     "text": "stations about the gauge with no weir between (ref:rws_ddapi), the median"
     },
     {
      "file": "tools/validation/checks.toml",
@@ -6244,6 +6337,30 @@
    ]
   },
   {
+   "key": "vanmierlo2008jamm",
+   "authors": "van Mierlo, T., van Zetten, J., and Visser, T.",
+   "year": 2008,
+   "title": "JAMM2008: Jaarlijkse Actualisatie Modellen Maas 2006, 2007 en 2008",
+   "kind": "report",
+   "in": "Deltares, report Q4556, for Rijkswaterstaat Waterdienst; December 2008",
+   "url": "https://open.rijkswaterstaat.nl/publish/pages/19728/jamm2008.pdf",
+   "note": "Table 3.5 (pp. 64-71): the calibrated and synthesis main-channel (zomerbed) Chezy coefficients of SOBEK-Maas J04_43 per roughness stretch, Eijsden to Keizersveer, at discharge levels 0 to 4600 m3/s (permanent flows and the 2002-2003 floods). In Dutch.",
+   "checked": "The report read: section 3.4 and table 3.5, 29 Nov 2026",
+   "citation": "van Mierlo, T., van Zetten, J., and Visser, T. (2008). JAMM2008: Jaarlijkse Actualisatie Modellen Maas 2006, 2007 en 2008. Deltares, report Q4556, for Rijkswaterstaat Waterdienst; December 2008. https://open.rijkswaterstaat.nl/publish/pages/19728/jamm2008.pdf",
+   "used": [
+    {
+     "file": "regions/rhine-meuse/blocks/maas.toml",
+     "line": 24,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=maas].channel\", source = [\"ref:pdok_top10nl\", \"ref:rws_ddapi\", \"ref:vanmierlo2008jamm\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/region.toml",
+     "line": 274,
+     "text": "ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis"
+    }
+   ]
+  },
+  {
    "key": "vanrijn1984",
    "authors": "van Rijn, L. C.",
    "year": 1984,
@@ -6307,6 +6424,11 @@
    "citation": "Visser, P. J. (2000). Bodemontwikkeling Rijnsysteem: een verkenning van omvang, oorzaken, toekomstige ontwikkelingen en mogelijke maatregelen. Delft University of Technology, for Rijkswaterstaat Directie Oost-Nederland; October 2000. https://repository.tudelft.nl/file/File_4c8c86eb-947e-4ae3-aad8-e7e8567aeb11",
    "used": [
     {
+     "file": "regions/rhine-meuse/blocks/bovenrijn.toml",
+     "line": 24,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=bovenrijn].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
+    },
+    {
      "file": "regions/rhine-meuse/blocks/ijssel.toml",
      "line": 25,
      "text": "channel = { file = \"region.toml\", at = \"gauges[reach=ijssel].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
@@ -6317,14 +6439,24 @@
      "text": "channel = { file = \"region.toml\", at = \"gauges[reach=nederrijn].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
     },
     {
+     "file": "regions/rhine-meuse/blocks/pannerdensch.toml",
+     "line": 24,
+     "text": "channel = { file = \"region.toml\", at = \"gauges[reach=pannerdensch].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
+    },
+    {
      "file": "regions/rhine-meuse/blocks/waal.toml",
      "line": 25,
      "text": "channel = { file = \"region.toml\", at = \"gauges[reach=waal].channel\", source = [\"ref:visser2000\", \"ref:huyskens1994\"] }"
     },
     {
      "file": "regions/rhine-meuse/region.toml",
-     "line": 115,
+     "line": 170,
      "text": "with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),"
+    },
+    {
+     "file": "regions/rhine-meuse/region.toml",
+     "line": 247,
+     "text": "The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,"
     }
    ]
   },

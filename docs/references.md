@@ -1058,10 +1058,13 @@ Checked: The report read: pp. 3-1 to 3-10 and tables 3.6, 3.13, 3.18, 3.22, 26 N
 
 Used in:
 
+- `regions/rhine-meuse/blocks/bovenrijn.toml:24`: channel = { file = "region.toml", at = "gauges[reach=bovenrijn].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/ijssel.toml:25`: channel = { file = "region.toml", at = "gauges[reach=ijssel].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:25`: channel = { file = "region.toml", at = "gauges[reach=nederrijn].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
+- `regions/rhine-meuse/blocks/pannerdensch.toml:24`: channel = { file = "region.toml", at = "gauges[reach=pannerdensch].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/region.toml:59`: Huyskens and Barneveld's 1994 calibration (ref:huyskens1994), before Room
+- `regions/rhine-meuse/region.toml:250`: ref:huyskens1994: table 3.24; tables 3.18 and 3.22).
 
 ## iho_s57
 
@@ -1126,6 +1129,18 @@ Used in:
 - `python/fdmr_plugins/layers.py:11`: (1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter
 - `python/fdmr_plugins/registry.py:267`: "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), "
 - `tools/validation/bay_layers/README.md:3`: The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel
+
+## pdok_top10nl
+
+Kadaster (2026). BRT TOP10NL: the topographic map of the Netherlands at 1:10,000, water polygons (waterdeel_vlak), OGC API through PDOK. PDOK, the Dutch government's open geodata service; CC BY 4.0. https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1
+
+Checked: Read by fdmr_runner.channel_measure (waterdeel_vlak, typewater waterloop), 29 Nov 2026; licence from the API's landing page
+
+Used in:
+
+- `python/fdmr_adapters/top10nl.py:13`: References: ref:pdok_top10nl (references.toml).
+- `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
+- `regions/rhine-meuse/region.toml:145`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
 
 ## karney2011
 
@@ -1915,8 +1930,10 @@ Used in:
 - `python/fdmr_adapters/osm.py:12`: References: ref:osm (references.toml).
 - `python/fdmr_runner/water_audit.py:7`: The map is OpenStreetMap's (ref:osm), through the Overpass API, in the
 - `python/fdmr_runner/water_audit.py:281`: f"(ref:osm; {a['attribution']}), in the box {', '.join(f'{x:.3f}' for x in a['bbox'])} (west, south, east, north).",
+- `regions/rhine-meuse/blocks/maas.toml:22`: line = { file = "maas.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/region.toml:82`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
+- `regions/rhine-meuse/region.toml:137`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
 - `regions/sf-bay-delta/dsm2.toml:498`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 - `tools/seabed.py:22`: Which pixels are water comes from the basemap's own OpenStreetMap water (ref:osm; the
 
@@ -2017,8 +2034,11 @@ Checked: Read by the model runner (vaarwegvakken, kmmarkeringen), 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/pdok.py:11`: References: ref:pdok_nwb_vaarwegen (references.toml).
+- `regions/rhine-meuse/blocks/bovenrijn.toml:22`: line = { file = "bovenrijn.json", source = "ref:pdok_nwb_vaarwegen" }
 - `regions/rhine-meuse/blocks/ijssel.toml:23`: line = { file = "ijssel.json", source = "ref:pdok_nwb_vaarwegen" }
+- `regions/rhine-meuse/blocks/maas.toml:22`: line = { file = "maas.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
+- `regions/rhine-meuse/blocks/pannerdensch.toml:22`: line = { file = "pannerdensch.json", source = "ref:pdok_nwb_vaarwegen" }
 - `regions/rhine-meuse/blocks/waal.toml:23`: line = { file = "waal.json", source = "ref:pdok_nwb_vaarwegen" }
 - `regions/rhine-meuse/region.toml:45`: national waterway network (NWB Vaarwegen on PDOK, CC0; ref:pdok_nwb_vaarwegen;
 
@@ -2031,10 +2051,15 @@ Checked: The API's OpenAPI description read and live requests made, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/rws.py:30`: References: ref:rws_ddapi (references.toml).
+- `regions/rhine-meuse/blocks/bovenrijn.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=bovenrijn]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/blocks/ijssel.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=ijssel]", source = "ref:rws_ddapi" }
+- `regions/rhine-meuse/blocks/maas.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=maas]", source = "ref:rws_ddapi" }
+- `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=nederrijn]", source = "ref:rws_ddapi" }
+- `regions/rhine-meuse/blocks/pannerdensch.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=pannerdensch]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/blocks/waal.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=waal]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/region.toml:5`: from Rijkswaterstaat's open data (ref:rws_ddapi; fdmr_adapters.rws).
+- `regions/rhine-meuse/region.toml:147`: stations about the gauge with no weir between (ref:rws_ddapi), the median
 - `tools/validation/checks.toml:52`: data = "Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)"
 
 ## rodriguez2025tierras
@@ -2572,6 +2597,19 @@ Used in:
 - `tools/validation/rhine_dye/lag_rule.py:5`: Data: van Mazijk (1996, ref:vanmazijk1996), read from the thesis scan.
 - `tools/validation/rhine_dye/simulate.py:32`: The June 1991 reaches (van Mazijk 1996, ref:vanmazijk1996). Distances from
 
+## vanmierlo2008jamm
+
+van Mierlo, T., van Zetten, J., and Visser, T. (2008). JAMM2008: Jaarlijkse Actualisatie Modellen Maas 2006, 2007 en 2008. Deltares, report Q4556, for Rijkswaterstaat Waterdienst; December 2008. https://open.rijkswaterstaat.nl/publish/pages/19728/jamm2008.pdf
+
+*Table 3.5 (pp. 64-71): the calibrated and synthesis main-channel (zomerbed) Chezy coefficients of SOBEK-Maas J04_43 per roughness stretch, Eijsden to Keizersveer, at discharge levels 0 to 4600 m3/s (permanent flows and the 2002-2003 floods). In Dutch.*
+
+Checked: The report read: section 3.4 and table 3.5, 29 Nov 2026
+
+Used in:
+
+- `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
+- `regions/rhine-meuse/region.toml:274`: ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis
+
 ## vanrijn1984
 
 van Rijn, L. C. (1984). Sediment transport, Part II: Suspended load transport. Journal of Hydraulic Engineering 110(11), 1613-1641. https://doi.org/10.1061/(ASCE)0733-9429(1984)110:11(1613)
@@ -2605,10 +2643,13 @@ Checked: The report read: table 2.1 and pp. 42-51, 26 Nov 2026
 
 Used in:
 
+- `regions/rhine-meuse/blocks/bovenrijn.toml:24`: channel = { file = "region.toml", at = "gauges[reach=bovenrijn].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/ijssel.toml:25`: channel = { file = "region.toml", at = "gauges[reach=ijssel].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:25`: channel = { file = "region.toml", at = "gauges[reach=nederrijn].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
+- `regions/rhine-meuse/blocks/pannerdensch.toml:24`: channel = { file = "region.toml", at = "gauges[reach=pannerdensch].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
-- `regions/rhine-meuse/region.toml:115`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
+- `regions/rhine-meuse/region.toml:170`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
+- `regions/rhine-meuse/region.toml:247`: The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,
 
 ## vreugdenhil1994
 

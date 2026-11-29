@@ -282,7 +282,7 @@ source = "rws"
 lon = 5.682
 lat = 50.758
 forecast = { source = "rws" }
-channel = { width_m = 0, slope = 0, chezy = 38 }   # C: Eijsden-grens to St. Pieter, 31-39.7 at 250-1500 m3/s
+channel = { width_m = 135, slope = 1.24e-4, chezy = 38 }   # measured: 135 m (quartiles 127-172), slope Eijsden to St. Pieter; C: Eijsden-grens to St. Pieter, 31-39.7 at 250-1500 m3/s
 
 [[gauges]]
 reach = "maas"
@@ -292,7 +292,7 @@ role = "main"
 source = "rws"
 lon = 6.1594
 lat = 51.3674
-channel = { width_m = 0, slope = 0, chezy = 46 }   # C: the Belfeld weir to Venlo-Blerick, 44-47
+channel = { width_m = 132, slope = 1.95e-5, chezy = 46 }   # measured: 132 m (123-139), slope Belfeld (below the weir) to Well; C: the Belfeld weir to Venlo-Blerick, 44-47
 
 [[gauges]]
 reach = "maas"
@@ -303,7 +303,7 @@ source = "rws"
 lon = 5.563091
 lat = 51.827827
 forecast = { source = "rws" }
-channel = { width_m = 0, slope = 0, chezy = 41 }   # C: the Grave weir to Megen, 38-44
+channel = { width_m = 155, slope = 9.35e-6, chezy = 41 }   # measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44
 
 [[stations]]
 source = "rws"

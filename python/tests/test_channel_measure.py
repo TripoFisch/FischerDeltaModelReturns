@@ -68,6 +68,12 @@ def test_level_slope_is_the_median_fall_over_the_distance():
     assert r["slope"] == pytest.approx(1e-4) and r["pairs"] == 50 and r["fall_m"] == pytest.approx(1.0)
     with pytest.raises(ValueError):
         cm.level_slope([(1, 1.0)], [(2, 1.0)], 100.0)
+    # Only the readings taken while the flow was in range: the steeper half.
+    up = [(t, 10.0 + (0.5 if t < 50 else 2.0)) for t in range(100)]
+    down = [(t, 10.0) for t in range(100)]
+    flow = [(t, 100.0 if t < 50 else 800.0) for t in range(100)]
+    r = cm.level_slope(up, down, 10_000.0, flow, (250, 1500))
+    assert r["slope"] == pytest.approx(2e-4) and r["pairs"] == 50
 
 
 def test_region_quotes_measured():

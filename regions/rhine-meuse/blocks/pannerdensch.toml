@@ -36,6 +36,16 @@ quantities = ["discharge"]
 note = "Pannerdensch Kanaal at Pannerden"
 
 [[block.port]]
+id = "bovenrijn"
+kind = "join"
+joins = "bovenrijn:port:pannerdensch"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:rws-pannerden.pannerdenschkanaal" }
+note = "Its share of the water above the split; the flow is this branch's own gauged release."
+
+[[block.port]]
 id = "nederrijn"
 joins = "nederrijn:join:pannerdensch"
 role = "takes-level"
