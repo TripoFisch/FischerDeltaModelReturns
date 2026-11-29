@@ -618,7 +618,7 @@ The modelled waterways are drawn as our own layer, because the plume must follow
 | --- | --- | --- |
 | Shasta to Sacramento | USGS national hydrography river centreline, measured in river miles | Source to confirm |
 | Delta | DSM2 channel centrelines, nodes, reservoirs, gates and stations, from DWR's public georeferenced grid shapefiles (DSM2 Grid 2026-04-16) | In hand |
-| Bay | The NOAA Bay model's mesh (54,120 nodes), cut at Chipps Island and 20 km past the Golden Gate and coarsened to 5,317 nodes, 99% of its water area (`fdmr_plugins.fvcom.mesh`); OpenStreetMap shoreline for drawing | Mesh done 25 Nov 2026 |
+| Bay | The NOAA Bay model's mesh (54,120 nodes), cut east of Chipps Island and kept out to NOAA's own open boundary near the Farallones, coarsened to 8,429 nodes (`fdmr_plugins.fvcom.mesh`). Narrow water the coarsening would lose (the Oakland Estuary and Tidal Canal, the tidal Petaluma, the marsh and South Bay sloughs) keeps NOAA's own nodes; every island in NOAA's mesh stays a hole, and three islands NOAA's mesh floods are cut out by their OpenStreetMap outlines. NOAA's water the coarse mesh misses: 2 km², in shoreline slivers. OpenStreetMap shoreline for drawing | Mesh done 25 Nov 2026; out to NOAA's ocean edge, with its islands and narrow water, 29 Nov 2026 (#106, #117, #47) |
 
 Each Delta channel on the map carries its DSM2 channel number, so a click maps directly to a model location.
 
@@ -735,9 +735,9 @@ HYDRO stays the published model. Switching it off needs DWR's inputs read throug
 
 ### 7.3 Bay: Chipps Island to the Golden Gate
 
-NOAA's forecast gives currents on a triangular mesh at hourly steps. The server reduces these to depth-averaged currents on a lighter mesh for the compute engine.
+NOAA's forecast gives currents on a triangular mesh at hourly steps. The server reduces these to depth-averaged currents on a lighter mesh for the compute engine. The mesh runs out past the Golden Gate to NOAA's own open boundary, an arc from Point Reyes to the coast near Pacifica about 45 km out, just inside the Farallones; water that crosses it leaves the model, and the mass balance books it as out to the ocean. Offshore the mesh's level is checked against the tide gauge at Point Reyes and its sea temperature against the buoys 46026 and 46237, every cycle.
 
-Beyond the end of NOAA's forecast, the server extends the currents with a fit made from the archive of past NOAA fields. At each mesh point the fit has two parts: the tides, and a net seaward drift that grows with Delta outflow. The extension uses DSM2's forecast outflow at Chipps Island, so the Bay and the Delta agree on how much river water is leaving. In Suisun Bay that drift matters as much as the tide, which is why a tides-only extension is not enough. The extension is our own calculation and does not include wind.
+Beyond the end of NOAA's forecast, the server extends the currents with a fit made from the archive of past NOAA fields. At each mesh point the fit has three parts: the tides, a net seaward drift that grows with Delta outflow, and a drift that follows the wind. The extension uses DSM2's forecast outflow at Chipps Island, so the Bay and the Delta agree on how much river water is leaving. In Suisun Bay that drift matters as much as the tide, which is why a tides-only extension is not enough. Offshore most of the current that is not tide is the wind's: the wind term regresses each node's current on the wind's stress at one place off the Gate (buoy 46026's), remembered over the past hours as a slab of water with friction would remember it. Past NOAA's own wind it is driven by the Weather Service's forecast for that place, about a week, then by the year's mean. Every refit scores the wind term on the last four weeks, held out of the fit. The extension is our own calculation.
 
 A tidal fit needs at least a month of past fields to separate the main tides, and a year to do it well. NOAA's public archive on AWS has kept every cycle continuously since at least August 2024, so Phase 3 draws the fit's year from it directly. Nothing is saved ahead of time.
 

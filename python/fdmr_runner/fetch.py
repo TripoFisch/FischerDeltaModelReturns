@@ -589,6 +589,10 @@ def plan_bay(r: Run) -> None:
                     continue
                 f0 = window(cov, back)
                 r.attempt(f"{st['site']} {p}", lambda s=st["site"], b=base, sn=sensor or None, f0=f0: r.usgs.fetch_values(s, b, f"{iso(f0)}/{iso(r.now)}", sensor=sn))
+    wind = (ext or {}).get("wind", {}).get("forecast")
+    if wind:  # the extension's wind past NOAA's forecast (fdmr_plugins.fvcom.extend)
+        r.attempt(f"nws forecast {wind['office']}/{wind['x']},{wind['y']} (the Bay's wind)",
+                  lambda w=wind: NoaaWeatherAdapter(r.store).fetch_forecast(w["office"], w["x"], w["y"])[1])
     for c in b.get("outflow_checks", []):
         if c["source"] == USGS and c.get("duration") == "D":
             f0 = window(r.store.coverage(USGS, c["site"], c["parameter"]), r.start, after=-3 * DAY, slack=None)  # its last days again: revised

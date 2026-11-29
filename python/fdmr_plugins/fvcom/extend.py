@@ -3,12 +3,29 @@
 At every node, each of u, v and the water level is fitted, by least squares
 over a long record of past fields, to
 
-    f(t) = a0 + b q(t) + sum_k [ c_k cos(w_k t) + s_k sin(w_k t) ]
+    f(t) = a0 + b q(t) + e_x S_x(t) + e_y S_y(t) + sum_k [ c_k cos(w_k t) + s_k sin(w_k t) ]
 
-where q is the river outflow into the estuary (m3/s) and w_k the speeds of the
-tidal constituents below. The tides carry the water back and forth; the b q
-term is the net drift that grows with outflow, which in an estuary's upper
-bays matters as much as the tide. Wind is not in it.
+where q is the river outflow into the estuary (m3/s), w_k the speeds of the
+tidal constituents below, and S the wind's pseudo-stress remembered over the
+past hours (below). The tides carry the water back and forth; the b q term is
+the net drift that grows with outflow, which in an estuary's upper bays matters
+as much as the tide; the wind term is the drift the wind drives, which on the
+open coast outside the estuary is most of the current that is not tide.
+
+The wind term (issue #106). Over a continental shelf the currents that are not
+tidal follow the wind stress, above all its alongshore part, and lag it by
+hours to a day (Winant, Beardsley and Davis 1987, ref:winant1987, and Largier,
+Magnell and Winant 1993, ref:largier1993, off northern California, where they
+regressed the subtidal currents on the wind stress). The stress goes as the
+wind speed times the wind (bulk formula, Large and Pond 1981, ref:large1981),
+so the regressor is the pseudo-stress W|W| (m2/s2) at one place, the region's
+choice. Its lag is the response of a slab of water with linear bottom friction,
+du/dt = tau/(rho H) - u/T (Csanady 1982, ref:csanady1982, ch. 7): the current
+is the stress remembered with weight exp(-age/T), so S is the pseudo-stress so
+filtered, causally (only the past), with T the region's `memory_h`. Both
+components are fitted, so each node finds its own direction of response; no
+coastline angle is set. Where no wind is known (past the wind's forecast), S
+relaxes from its last value to the year's mean with the same memory.
 
 Constituent speeds are the standard astronomical ones (degrees per mean solar
 hour; Schureman 1958, ref:schureman1958, *Manual of Harmonic Analysis and Prediction of Tides*,
@@ -27,6 +44,10 @@ changes of sea level: in San Francisco Bay NOAA's mean level rose from about
 0.1 m in winter 2025-26 to 0.4 m in autumn 2026 (checked 25 Nov 2026), and
 without the offset a 14-day hindcast was 0.3 m low throughout. It is then
 joined to the forecast's last hour by an offset that fades over `blend_h` hours.
+
+How much the wind term adds is measured on every refit (`held_out`): fitted
+without the last weeks of the record, with and without the wind, and scored on
+those weeks.
 """
 
 from __future__ import annotations
@@ -46,12 +67,43 @@ SPEEDS = {
 }
 EPOCH = 946_684_800  # 2000-01-01T00:00Z: phases are reckoned from here
 Q_SCALE = 1000.0  # outflow in thousands of m3/s, so the columns are of a size
+S_SCALE = 100.0  # pseudo-stress in hundreds of m2/s2 (a 10 m/s wind), likewise
 
 
-def design(t: np.ndarray, q: np.ndarray, names: Sequence[str] = tuple(SPEEDS)) -> np.ndarray:
-    """The least-squares design matrix: one row per time (s since 1970)."""
+def pseudo_stress(u: np.ndarray, v: np.ndarray) -> np.ndarray:
+    """The wind's pseudo-stress W|W| (m2/s2), (n, 2), from its eastward and northward speed (m/s)."""
+    u, v = np.asarray(u, dtype=float), np.asarray(v, dtype=float)
+    s = np.hypot(u, v)
+    return np.column_stack([u * s, v * s])
+
+
+def remembered(t: np.ndarray, s: np.ndarray, memory_h: float, start: np.ndarray | None = None) -> np.ndarray:
+    """The pseudo-stress s (n, 2) at times t (s, ascending) remembered with
+    weight exp(-age / memory_h): the current of a slab with linear friction
+    (the module's docstring), starting from `start` (default: the first
+    value). Each step takes the mean of the step's two ends. A missing value
+    (NaN) is taken as the last one known."""
+    t = np.asarray(t, dtype=float)
+    s = np.array(s, dtype=float)
+    for i in range(len(s)):
+        if not np.isfinite(s[i]).all():
+            s[i] = s[i - 1] if i else 0.0
+    out = np.empty_like(s)
+    out[0] = s[0] if start is None else np.asarray(start, dtype=float)
+    a = np.exp(-np.diff(t) / (memory_h * 3600.0))
+    for i in range(1, len(t)):
+        out[i] = out[i - 1] * a[i - 1] + (1 - a[i - 1]) * 0.5 * (s[i] + s[i - 1])
+    return out
+
+
+def design(t: np.ndarray, q: np.ndarray, names: Sequence[str] = tuple(SPEEDS), wind: np.ndarray | None = None) -> np.ndarray:
+    """The least-squares design matrix: one row per time (s since 1970); with
+    `wind`, the remembered pseudo-stress (n, 2), its two columns."""
     h = (np.asarray(t, dtype=float) - EPOCH) / 3600.0
     cols = [np.ones_like(h), np.asarray(q, dtype=float) / Q_SCALE]
+    if wind is not None:
+        w = np.asarray(wind, dtype=float) / S_SCALE
+        cols += [w[:, 0], w[:, 1]]
     for n in names:
         w = np.radians(SPEEDS[n]) * h
         cols += [np.cos(w), np.sin(w)]
@@ -65,27 +117,44 @@ class Fit:
     skill: dict[str, np.ndarray]  # field -> share of each node's variance explained, 0 to 1
     t0: int
     t1: int
+    memory_h: float | None = None  # the wind's memory; None: fitted without the wind
+    wind_mean: np.ndarray | None = None  # the remembered pseudo-stress's mean over the record (2,)
 
-    def predict(self, t: np.ndarray, q: np.ndarray) -> dict[str, np.ndarray]:
-        x = design(t, q, self.names)
+    @property
+    def has_wind(self) -> bool:
+        return self.memory_h is not None
+
+    def predict(self, t: np.ndarray, q: np.ndarray, wind: np.ndarray | None = None) -> dict[str, np.ndarray]:
+        """The fitted fields at times t; `wind`, the remembered pseudo-stress
+        there (n, 2), or the record's mean where not given."""
+        if self.has_wind and wind is None:
+            wind = np.tile(self.wind_mean, (len(np.atleast_1d(t)), 1))
+        x = design(t, q, self.names, wind if self.has_wind else None)
         return {k: (x @ c).astype(np.float32) for k, c in self.coef.items()}
 
     def save(self, path: Path) -> None:
-        np.savez(path, names=np.array(self.names), t0=self.t0, t1=self.t1,
+        extra = {"memory_h": self.memory_h, "wind_mean": self.wind_mean} if self.has_wind else {}
+        np.savez(path, names=np.array(self.names), t0=self.t0, t1=self.t1, **extra,
                  **{f"coef_{k}": v for k, v in self.coef.items()}, **{f"skill_{k}": v for k, v in self.skill.items()})
 
     @staticmethod
     def load(path: Path) -> Fit:
         d = np.load(path)
+        wind = "memory_h" in d.files
         return Fit(tuple(str(n) for n in d["names"]),
                    {k[5:]: d[k] for k in d.files if k.startswith("coef_")},
-                   {k[6:]: d[k] for k in d.files if k.startswith("skill_")}, int(d["t0"]), int(d["t1"]))
+                   {k[6:]: d[k] for k in d.files if k.startswith("skill_")}, int(d["t0"]), int(d["t1"]),
+                   float(d["memory_h"]) if wind else None, d["wind_mean"] if wind else None)
 
 
-def fit(t: np.ndarray, q: np.ndarray, fields: Mapping[str, np.ndarray], names: Sequence[str] = tuple(SPEEDS)) -> Fit:
+def fit(t: np.ndarray, q: np.ndarray, fields: Mapping[str, np.ndarray], names: Sequence[str] = tuple(SPEEDS),
+        wind: np.ndarray | None = None, memory_h: float | None = None) -> Fit:
     """Fit each field (times x nodes) at every node. Nodes with a missing value
-    at some time are fitted on the times they have."""
-    x = design(t, q, names)
+    at some time are fitted on the times they have. With `wind` (the
+    pseudo-stress at the region's place, (n, 2), `pseudo_stress`) and
+    `memory_h`, the wind term too."""
+    s = remembered(t, wind, memory_h) if wind is not None and memory_h else None
+    x = design(t, q, names, s)
     coef, skill = {}, {}
     for k, y in fields.items():
         y = np.asarray(y, dtype=float)
@@ -95,7 +164,35 @@ def fit(t: np.ndarray, q: np.ndarray, fields: Mapping[str, np.ndarray], names: S
         var = y[ok].var(axis=0)
         coef[k] = c
         skill[k] = np.where(var > 0, 1 - resid.var(axis=0) / np.where(var > 0, var, 1), 1.0)
-    return Fit(tuple(names), coef, skill, int(np.min(t)), int(np.max(t)))
+    return Fit(tuple(names), coef, skill, int(np.min(t)), int(np.max(t)),
+               memory_h if s is not None else None, s.mean(axis=0) if s is not None else None)
+
+
+def held_out(t: np.ndarray, q: np.ndarray, fields: Mapping[str, np.ndarray], wind: np.ndarray, memory_h: float,
+             test_days: float = 28.0, names: Sequence[str] = tuple(SPEEDS)) -> dict[str, dict[str, float]]:
+    """The wind term's worth, judged on weeks it was not fitted to: fitted on
+    all but the last `test_days`, with and without the wind, and scored on
+    those days as the share of each node's variance there explained (median
+    over the nodes, and the 90th percentile of the gain from the wind)."""
+    t = np.asarray(t)
+    test = t > t.max() - test_days * 86_400
+    if test.sum() < 24 or (~test).sum() < 24 * 30:
+        return {}
+    s = remembered(t, wind, memory_h)
+    out: dict[str, dict[str, float]] = {}
+    for k, y in fields.items():
+        y = np.asarray(y, dtype=float)
+        scores = []
+        for w in (None, s):
+            x = design(t, q, names, w)
+            ok = np.isfinite(y).all(axis=1)
+            c, *_ = np.linalg.lstsq(x[ok & ~test], y[ok & ~test], rcond=None)
+            yt = y[ok & test]
+            var = yt.var(axis=0)
+            scores.append(np.where(var > 0, 1 - (yt - x[ok & test] @ c).var(axis=0) / np.where(var > 0, var, 1), np.nan))
+        out[k] = {"without_wind": round(float(np.nanmedian(scores[0])), 3), "with_wind": round(float(np.nanmedian(scores[1])), 3),
+                  "gain_p90": round(float(np.nanpercentile(scores[1] - scores[0], 90)), 3)}
+    return out
 
 
 def join(forecast_last: Mapping[str, np.ndarray], predicted_at_last: Mapping[str, np.ndarray],
@@ -106,9 +203,10 @@ def join(forecast_last: Mapping[str, np.ndarray], predicted_at_last: Mapping[str
     return {k: (predicted[k] + w * (forecast_last[k] - predicted_at_last[k])[None, :]).astype(np.float32) for k in predicted}
 
 
-def anomaly(f: Fit, t: np.ndarray, q: np.ndarray, observed: Mapping[str, np.ndarray]) -> dict[str, np.ndarray]:
-    """The fit's mean miss over a recent stretch (times t, fields times x nodes):
-    the slow, non-tidal part the fit leaves out. Over several tidal cycles the
-    tidal part of the miss averages away."""
-    p = f.predict(t, q)
+def anomaly(f: Fit, t: np.ndarray, q: np.ndarray, observed: Mapping[str, np.ndarray], wind: np.ndarray | None = None) -> dict[str, np.ndarray]:
+    """The fit's mean miss over a recent stretch (times t, fields times x nodes;
+    `wind`, the remembered pseudo-stress there): the slow, non-tidal part the
+    fit leaves out. Over several tidal cycles the tidal part of the miss
+    averages away."""
+    p = f.predict(t, q, wind)
     return {k: np.nanmean(np.asarray(observed[k], dtype=float) - p[k], axis=0).astype(np.float32) for k in f.coef if k in observed}

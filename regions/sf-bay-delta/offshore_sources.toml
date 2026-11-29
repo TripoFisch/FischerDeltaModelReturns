@@ -1,0 +1,99 @@
+# The ocean sources the offshore work (#104) depends on, as checked in #105
+# (29 Nov 2026). Data only: nothing reads this file yet. Each phase that uses a
+# source (#106, #110, #111, #113) takes its settings from here or moves them
+# into its own file, and checks them again then. Items 7 and 8 of #105
+# (bathymetry and chart layers) are another file's.
+
+# 1. What drives NOAA's Bay model (SFBOFS) at its open ocean boundary.
+# Water level only: the tides (OSU's OTIS West Coast 2010 solution, 1/30
+# degree, eight constituents, ref:egbert2002 for OTIS; Sa and Ssa from the
+# Point Reyes gauge) plus the subtidal level of NCEP's global model G-RTOFS,
+# shifted along the whole arc by one offset from the Point Reyes gauge
+# (9415020). Temperature and salinity are nudged toward G-RTOFS; temperature is
+# corrected by Point Reyes, salinity is not. No velocity is imposed at the
+# boundary (OBC_MEANFLOW off), it is not nested in WCOFS (NESTING_ON off), and
+# nothing is assimilated inside it. So its offshore currents that are not tide
+# are made inside its own domain, by its wind (NOAA's RRFS, formerly NAM), its
+# density and the tilt of the boundary level: model-made, not measured.
+# Sources: the operational code's control files (ref:sfbofs_ctl), NOAA's model
+# page (ref:sfbofs_info), the implementation notice (ref:tin13_41) and the
+# technical reports (ref:schmalz2014; ref:peng2014). The notice names Foreman's
+# NE Pacific tide model where the report and the page name OTIS; the boundary
+# tide file carries no source.
+[sfbofs_boundary]
+boundary_nodes = 105
+boundary_elements = 207
+level_correction_station = "9415020"   # Point Reyes, weight 1.00 at every boundary node
+tide_constituents = ["M2", "S2", "N2", "K2", "K1", "O1", "P1", "Q1", "Sa", "Ssa"]
+# Tidal amplitudes at the ocean boundary nodes (m), from NOAA's boundary tide
+# file sfbofs.HC.nc (last modified 3 Nov 2026), read 29 Nov 2026.
+amplitude_m = { M2 = 0.55, K1 = 0.36, O1 = 0.22, S2 = 0.13, N2 = 0.12, P1 = 0.11, K2 = 0.04, Q1 = 0.04, Sa = 0.06, Ssa = 0.03 }
+velocity_imposed = false
+nested_in_wcofs = false
+
+# 2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):
+# one cycle a day (03z, posted 04:00-04:15 UTC), 24 h nowcast and 72 h
+# forecast; 3D `fields` files 3-hourly (n003-n024, f003-f072: 32 a cycle,
+# 354 MB each), surface `2ds` files hourly (96 a cycle, 73.7 MB each). It
+# assimilates satellite sea temperature, satellite sea level and HF-radar
+# currents (4DVAR, 3-day window). Files are netCDF-4/HDF5 with uncompressed
+# chunks, so a box can be cut by byte range as SFBOFS's are: 3D variables in
+# chunks of (1, 14, 339, 116), 2D ones one chunk each. The same box by
+# OPeNDAP from CO-OPS's THREDDS (ref:wcofs_thredds; about the last 30 days,
+# no aggregation for WCOFS) returned 0.69 MB for u, v, temp, salt and zeta of
+# one fields file in 4.6 s, and 0.022 MB for one 2ds file.
+[wcofs]
+box = [37.25, 38.0, -123.6, -122.3]   # south, north, west, east (degrees): Pescadero to Point Reyes, past the shelf break
+rho_eta = [449, 480]                  # the box's index window on the rho grid (end excluded)
+rho_xi = [226, 260]
+cell_km = 3.86
+levels = 40
+# Bytes per cycle for u, v, temp, salt and zeta in the box (MB), by route:
+fields_bytes_mb = { whole_files = 11300.0, whole_chunks = 1740.0, row_spans = 143.0, opendap = 22.0 }
+surface_bytes_mb = { whole_files = 7070.0, whole_chunks = 679.0, row_spans = 20.0, opendap = 2.1 }
+# In the fields files: zeta, ubar, vbar, u, v, w (vertical velocity, on the
+# 41 s_w levels), temp, salt, Pair, Uwind, Vwind, and the grid (h, angle,
+# masks, s_rho, Cs_r and the rest). Not in any file read: omega, AKt, AKv,
+# AKs, Hsbl, Hbbl. Wind stress and surface heat fluxes are in the 2ds files.
+has = ["zeta", "ubar", "vbar", "u", "v", "w", "temp", "salt", "Pair", "Uwind", "Vwind"]
+lacks = ["omega", "AKt", "AKv", "AKs", "Hsbl", "Hbbl"]
+
+# 4. Offshore HF radar (the US IOOS network through NOAA CoastWatch's ERDDAP,
+# ref:hfradar_w2): hourly total vectors, each product a rolling window of about
+# three months. The 500 m product (ref:hfradar) covers only the Bay and the
+# Gate; the 1 km one reaches 12 km out (nothing west of -122.85, 28 Nov 2026);
+# the 2 km one covers the Gulf of the Farallones out past NOAA's boundary
+# (769 cells in the box held data at least half of 48 hours, 29 Nov 2026), and
+# is the one bay.toml's offshore check uses; the 6 km one was not being served
+# on 29 Nov 2026 (CoastWatch reloading its datasets after a restart).
+[hfradar_offshore]
+products = { ucsdHfrW500 = 0.5, ucsdHfrW1 = 1.0, ucsdHfrW2 = 2.0, ucsdHfrW6 = 6.0 }   # grid, km
+used = "ucsdHfrW2"
+w1_west_limit = -122.854
+w2_cells_half_the_hours = 769   # of 2,703 in 37.3-38.2 N, -123.6 to -122.5 W, 48 hours to 15:00Z 29 Nov 2026
+
+# 5. Waves. The San Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142):
+# significant height, peak and mean periods and peak direction every 30
+# minutes, its spectra, sea temperature, and a surface current at 0.75 m
+# every 10 minutes (direction convention not yet checked), through CDIP's
+# THREDDS and NDBC's realtime files. Forecast: NOAA's GFS-Wave (WAVEWATCH III,
+# ref:gfswave) West Coast grid, GRIB2, 1/6 degree (about 5 x 7 points over
+# the box), cycles 00, 06, 12, 18 UTC, hourly to 120 h then 3-hourly to
+# 384 h; the global 0.5 degree WW3 on ERDDAP (ref:ww3_global_erddap) only as an
+# offshore edge.
+[waves]
+buoy = "46237"
+buoy_depth_m = 16.5
+forecast_grid = "wcoast.0p16"
+forecast_hours = 384
+forecast_hourly_to = 120
+
+# 6. Current meters (CO-OPS's San Francisco Bay PORTS, ref:sfports_currents):
+# none in the Golden Gate or its approaches. The live ones are inside the Bay:
+# Southampton Shoal (s08010), Oakland Inner Harbor (s10010) and Martinez (s06010);
+# Oakland Outer Harbor (s09010) has not reported since 17 Nov 2026. The Gate and
+# the approaches were measured from July to September 2012 only (SFB1201-SFB1225).
+# The one live current measurement in the approaches is the Bar buoy's (above).
+[current_meters]
+live = ["s08010", "s10010", "s06010"]
+not_reporting = ["s09010"]

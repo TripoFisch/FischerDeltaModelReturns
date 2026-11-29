@@ -174,9 +174,14 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                      "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
                                      "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
                                      "fdmr_plugins.fvcom.correct")],
-        "extension": [Maths("tides-plus-outflow-fit", "Past NOAA's 48 hours: at each node a least-squares fit of tidal constituents plus river outflow",
+        "extension": [Maths("tides-plus-outflow-fit", "Past NOAA's 48 hours: at each node a least-squares fit of tidal constituents plus river outflow, "
+                            "and, where the region names a place for the wind, the wind's pseudo-stress there remembered over its memory "
+                            "(a slab with linear friction), driven past NOAA's wind by the Weather Service's forecast",
                             "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; "
-                            "constituent speeds from Schureman 1958 (ref:schureman1958)",
+                            "constituent speeds from Schureman 1958 (ref:schureman1958); the wind term: subtidal shelf currents regressed on "
+                            "the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), "
+                            "stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); "
+                            "its memory empirical, FDMR: scored on held-out weeks every refit",
                             "fdmr_plugins.fvcom.extend")],
         "quality-correction": [Maths("station-misfit-spread", "Each station's daily misfit spread along the water by inverse distance squared; left-out checks",
                                      "Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m "
@@ -406,6 +411,9 @@ CHECKS: dict[str, tuple[str, ...]] = {
     "tides-plus-outflow-fit": (
         "python/tests/test_fvcom.py::test_the_fit_recovers_tides_and_drift_from_two_hourly_samples",
         "python/tests/test_fvcom.py::test_the_extension_joins_the_forecast_without_a_jump",
+        "python/tests/test_fvcom.py::test_the_remembered_stress_follows_a_slab_with_friction",
+        "python/tests/test_fvcom.py::test_the_fit_finds_the_winds_drift_and_the_held_out_weeks_show_it",
+        "python/tests/test_fvcom.py::test_past_the_wind_forecast_the_regressor_relaxes_to_the_mean",
     ),
     "station-misfit-spread": ("python/tests/test_fvcom.py::test_misfits_spread_through_the_water_not_across_land",),
     "export-carried": ("python/tests/test_canals.py::test_sections_area_and_width",),

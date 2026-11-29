@@ -83,6 +83,15 @@ export interface Index {
   flood?: string;
   /** The region's charted features (charts.json, tools/enc.py), copied beside the index, where it has them. */
   charts?: string;
+  /** Water no reach carries (unmodelled_water.json, #117): points to show as grey dots. */
+  unmodelled_water?: string;
+}
+
+/** Water no reach carries (unmodelled_water.json): representative points, lon and lat. */
+export interface UnmodelledWater {
+  points: [number, number][];
+  built?: string;
+  attribution?: string;
 }
 
 /** One stretch element's category over its reach's steps: [step, category]
