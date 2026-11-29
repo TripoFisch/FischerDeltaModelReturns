@@ -24,6 +24,29 @@ impl NetworkTracer {
         self.manning = n.to_vec();
     }
 
+    /// The water in channel `c` at `t`, for working out a release's rates:
+    /// its mean speed, m/s, its depth, m (its cross-section over its width),
+    /// and its temperature, °C, and salinity where the quality fields are
+    /// loaded. NaN for what is not known.
+    #[must_use]
+    pub fn water_at(&self, c: usize, t: f64) -> [f64; 4] {
+        let mut out = [f64::NAN; 4];
+        if let Some(now) = self.conditions(t) {
+            if c < now.volume.len() {
+                out[0] = 0.5 * (now.u_up[c].abs() + now.u_down[c].abs());
+                if let Some(w) = self.widths.get(c) {
+                    out[1] = now.volume[c] / self.topo.length[c].max(1.0) / w.max(1.0);
+                }
+            }
+        }
+        for (k, name) in [(2, "temperature"), (3, "salinity")] {
+            if let Some(v) = self.quality.at(t, name).and_then(|v| v.get(c).copied()) {
+                out[k] = v;
+            }
+        }
+        out
+    }
+
     /// Channel `c`'s bank type, if it has one.
     pub(super) fn bank(&self, c: usize) -> Option<usize> {
         self.banks.get(c).copied().flatten()

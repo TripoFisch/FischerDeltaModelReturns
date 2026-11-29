@@ -101,6 +101,13 @@ impl Engine {
         self.core.borrow().length()
     }
 
+    /// The water at chainage `x` at `t`: speed, m/s, depth, m, temperature,
+    /// °C, salinity (NaN where not known).
+    #[must_use]
+    pub fn water_at(&self, x: f64, t: f64) -> Vec<f64> {
+        self.core.borrow().water_at(x, t).to_vec()
+    }
+
     /// Load one day's water-quality file (such as the river's temperature).
     ///
     /// # Errors
@@ -316,6 +323,13 @@ impl NetworkEngine {
     /// substance's shores, `Substance::shore`; negative for none).
     pub fn set_banks(&mut self, types: &[i32]) {
         self.core.borrow_mut().set_banks(types);
+    }
+
+    /// The water in `channel` at `t`: speed, m/s, depth, m, temperature, °C,
+    /// salinity (NaN where not known).
+    #[must_use]
+    pub fn water_at(&self, channel: u32, t: f64) -> Vec<f64> {
+        self.core.borrow().water_at(channel as usize, t).to_vec()
     }
 
     /// Each channel's Manning's n, in channel order, for the rate at which a
@@ -555,6 +569,14 @@ impl MeshEngine {
         }
         self.core.borrow_mut().set_node_diffusivity(k.to_vec());
         Ok(())
+    }
+
+    /// The water at a point (a triangle and two barycentric weights) at `t`:
+    /// speed, m/s, depth, m, temperature, °C, salinity (NaN where not known).
+    #[must_use]
+    pub fn water_at(&self, triangle: u32, w1: f64, w2: f64, t: f64) -> Vec<f64> {
+        let (x, y) = self.core.borrow().point(triangle as usize, w1, w2);
+        self.core.borrow().water_at(x, y, t).to_vec()
     }
 
     /// Release at a point given as a triangle and two barycentric weights.

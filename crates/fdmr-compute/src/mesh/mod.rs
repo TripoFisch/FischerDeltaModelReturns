@@ -244,6 +244,30 @@ impl MeshTracer {
         b
     }
 
+    /// The water at (x, y) at `t`, for working out a release's rates: its
+    /// depth-averaged speed, m/s, its depth, m, and its temperature, °C, and
+    /// salinity where the quality fields are loaded. NaN for what is not known.
+    #[must_use]
+    pub fn water_at(&self, x: f64, y: f64, t: f64) -> [f64; 4] {
+        let mut out = [f64::NAN; 4];
+        let Some(tri) = self.locate(x, y) else {
+            return out;
+        };
+        if let Some(now) = self.conditions(t) {
+            let s = self.sample(&now, tri, x, y);
+            out[0] = s.u.hypot(s.v);
+            out[1] = s.h;
+        }
+        let n = self.topo.tri[tri];
+        let l = self.bary(tri, x, y);
+        for (k, name) in [(2, "temperature"), (3, "salinity")] {
+            if let Some(v) = self.quality.at(t, name) {
+                out[k] = l[0] * v[n[0]] + l[1] * v[n[1]] + l[2] * v[n[2]];
+            }
+        }
+        out
+    }
+
     /// How much of `part` is in the water now (kg, or a count): each
     /// parcel's carrier times its share (`Weathering::share`).
     #[must_use]

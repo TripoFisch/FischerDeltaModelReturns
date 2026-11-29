@@ -522,6 +522,25 @@ impl RiverTracer {
         b
     }
 
+    /// The water at chainage `x` at `t`, for working out a release's rates:
+    /// its speed, m/s, its depth, m (where widths are given), and its
+    /// temperature, °C, where the quality fields are loaded. NaN for what is
+    /// not known (the river publishes no salinity).
+    #[must_use]
+    pub fn water_at(&self, x: f64, t: f64) -> [f64; 4] {
+        let e = self.element(x);
+        let mut out = [f64::NAN; 4];
+        out[0] = self.velocity(x, t).abs();
+        if let Some(w) = self.widths.as_ref().and_then(|w| w.get(e)) {
+            let len = (self.ends[e] - self.starts[e]).max(1.0);
+            out[1] = self.value("volume", e, t) / len / w.max(1.0);
+        }
+        if let Some(v) = self.quality.at(t, "temperature").and_then(|v| v.get(e).copied()) {
+            out[2] = v;
+        }
+        out
+    }
+
     /// How much of `part` is in the water now (kg, or a count): each
     /// parcel's carrier times its share (`Weathering::share`).
     #[must_use]
