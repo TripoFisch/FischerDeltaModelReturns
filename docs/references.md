@@ -1413,6 +1413,7 @@ Checked: PDF read, 29 Nov 2026 (one page; file created 19 Feb 2016)
 Used in:
 
 - `regions/sf-bay-delta/experiments.toml:237`: what = "In the 2015 drought DWR first closed West False River with a rock barrier, in May 2015, and took it out that autumn, to keep salt water from being drawn up the San Joaquin side into Franks Tra
+- `regions/sf-bay-delta/experiments.toml:242`: effect_from = "2015-05-28"  # closed (ref:swrcb2016edb); DWR's input has it in from 14 May
 - `regions/sf-bay-delta/experiments.toml:243`: effect_to = "2015-10-01"  # the breach (ref:swrcb2016edb), not DWR's 1 November (#46)
 
 ## stompe2024
