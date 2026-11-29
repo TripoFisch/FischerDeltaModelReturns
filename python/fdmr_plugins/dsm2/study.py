@@ -25,7 +25,9 @@ A run may also change how its flooded islands' openings pass water
 (`reservoir_out_ratio`): for each named reservoir, every connection's outflow
 coefficient becomes that ratio times its inflow coefficient. Only the run's
 own copy of DWR's reservoir grid file is changed, and the main file includes
-that copy instead (`with_reservoir_ratio`).
+that copy instead (`with_reservoir_ratio`). In the same way a run may take
+surveyed reservoirs' area against level below the tide from their surveys
+(`reservoir_surveys`, `with_reservoir_tables`, #123).
 """
 
 from __future__ import annotations
@@ -152,6 +154,9 @@ class RunSettings:
     # For each named reservoir, its connections' outflow coefficient as a
     # ratio of the inflow one (DSM2's COEF_OUT / COEF_IN); none: DWR's as given.
     reservoir_out_ratio: Mapping[str, float] = field(default_factory=dict)
+    # For each named reservoir, a survey's area against level, (m NAVD88, m²),
+    # rising: its RESERVOIR_VOL rows below 0 m come from it (#123); none: DWR's.
+    reservoir_surveys: Mapping[str, Sequence[tuple[float, float]]] = field(default_factory=dict)
 
 
 def with_reservoir_ratio(text: str, out_ratio: Mapping[str, float]) -> tuple[str, list[dict]]:
@@ -178,6 +183,101 @@ def with_reservoir_ratio(text: str, out_ratio: Mapping[str, float]) -> tuple[str
     missing = set(out_ratio) - {c["reservoir"] for c in changed}
     if missing:
         raise ValueError(f"no connections found for reservoirs {sorted(missing)}")
+    return "\n".join(out) + "\n", changed
+
+
+US_FT = 1200 / 3937  # m per US survey foot
+ACRE_M2 = 4046.8726  # m² per acre (US survey)
+
+
+def surveyed_table(dwr_rows: Sequence[tuple[float, float]], survey: Sequence[tuple[float, float]],
+                   top_m: float = 0.0) -> list[tuple[float, float]]:
+    """A reservoir's RESERVOIR_VOL rows (ft, acres) with a survey's area against
+    level (m, m²) below `top_m`: DWR's own rows at and above it, where the tide
+    moves; below it the survey's levels, their areas scaled to meet DWR's area
+    at `top_m` (the survey misses the shallow edge a boat can't reach, taken
+    to lie as the sounded water does). HYDRO integrates the rows
+    trapezoidally (hydrolib/reservoir_geometry.f90), so the volume below the
+    tide is then the survey's."""
+    top_ft = top_m / US_FT
+    zs, areas = [r[0] for r in dwr_rows], [r[1] for r in dwr_rows]
+    dwr_top = _interp(top_ft, zs, areas)
+    s_top = _interp(top_m, [r[0] for r in survey], [r[1] for r in survey]) if top_m < survey[-1][0] else survey[-1][1]
+    scale = dwr_top / (s_top / ACRE_M2)
+    rows = [(round(z / US_FT, 3), round(a / ACRE_M2 * scale, 3)) for z, a in survey if z < top_m - 0.01]
+    if not any(abs(z - top_ft) < 1e-3 for z in zs):
+        rows.append((round(top_ft, 3), round(dwr_top, 3)))
+    rows += [(z, a) for z, a in dwr_rows if z >= top_ft - 1e-3]
+    out: list[tuple[float, float]] = []
+    for z, a in rows:  # HYDRO wants rising levels and areas that never shrink
+        if out and z <= out[-1][0] + 1e-3:
+            continue
+        out.append((z, max(a, out[-1][1]) if out else a))
+    if len(out) > 50:
+        raise ValueError(f"{len(out)} rows: HYDRO takes at most 50 (maxreselevs)")
+    return out
+
+
+def _interp(x: float, xs: Sequence[float], ys: Sequence[float]) -> float:
+    if x <= xs[0]:
+        return ys[0]
+    for k in range(1, len(xs)):
+        if x <= xs[k]:
+            return ys[k - 1] + (ys[k] - ys[k - 1]) * (x - xs[k - 1]) / (xs[k] - xs[k - 1])
+    return ys[-1]
+
+
+def table_volume(rows: Sequence[tuple[float, float]], z_ft: float) -> float:
+    """Volume, acre-ft, below a level in RESERVOIR_VOL rows, as HYDRO integrates them."""
+    v = 0.0
+    for (z0, a0), (z1, a1) in zip(rows, rows[1:]):
+        if z_ft <= z0:
+            break
+        h = min(z_ft, z1) - z0
+        a = a0 + (a1 - a0) * h / (z1 - z0)
+        v += 0.5 * (a0 + a) * h
+    return v
+
+
+def with_reservoir_tables(text: str, surveys: Mapping[str, Sequence[tuple[float, float]]]) -> tuple[str, list[dict]]:
+    """A reservoir grid file with each named reservoir's RESERVOIR_VOL rows
+    taken from its survey (`surveyed_table`), and what changed: the volume
+    below 0 and +1 m NAVD88, DWR's and the new."""
+    dwr: dict[str, list[tuple[float, float]]] = {}
+    inside = False
+    for line in text.splitlines():
+        s = inp.strip_comment(line).strip()
+        if s.upper() == "RESERVOIR_VOL":
+            inside = True
+        elif s.upper() == "END":
+            inside = False
+        parts = s.split()
+        if inside and len(parts) == 3 and parts[0] in surveys:
+            dwr.setdefault(parts[0], []).append((float(parts[1]), float(parts[2])))
+    missing = set(surveys) - set(dwr)
+    if missing:
+        raise ValueError(f"no RESERVOIR_VOL rows found for reservoirs {sorted(missing)}")
+    new = {name: surveyed_table(dwr[name], surveys[name]) for name in surveys}
+    out, inside, done = [], False, set()
+    for line in text.splitlines():
+        s = inp.strip_comment(line).strip()
+        if s.upper() == "RESERVOIR_VOL":
+            inside = True
+        elif s.upper() == "END":
+            inside = False
+        parts = s.split()
+        if inside and len(parts) == 3 and parts[0] in surveys:
+            name = parts[0]
+            if name not in done:
+                done.add(name)
+                out.append(f"# {name}: below 0 m NAVD88 from its survey (fdmr, #123); DWR's rows above")
+                out += [f"{name:<20} {z:>10.3f} {a:>10.3f}" for z, a in new[name]]
+            continue
+        out.append(line)
+    changed = [{"reservoir": n, "rows_dwr": len(dwr[n]), "rows": len(new[n]),
+                **{f"acre_ft_below_{m}m_{w}": round(table_volume(rows, m / US_FT))
+                   for m in (0, 1) for w, rows in (("dwr", dwr[n]), ("new", new[n]))}}
+               for n in surveys]
     return "\n".join(out) + "\n", changed
 
 
@@ -263,7 +363,7 @@ class RunConfig:
     env_dwr: dict[str, str]  # DWR's settings, its input folders made absolute
     env_run: dict[str, str]  # with the run's own written over them
     files: dict[str, str]  # each replaced setting -> the run's own DSS file for it
-    reservoirs: list[dict]  # reservoir connections changed (`with_reservoir_ratio`)
+    reservoirs: list[dict]  # reservoirs changed (`with_reservoir_ratio`, `with_reservoir_tables`)
 
 
 @dataclass(frozen=True)
@@ -356,7 +456,8 @@ def rewrite_config(settings: RunSettings, run_dir: Path, start: int, end: int) -
     """The run folder's config.inp (the run's dates, folders and version, and
     a fresh file for each replaced setting) and its copies of the study's main
     files: QUAL's with HDF5 output for every channel and, with
-    `reservoir_out_ratio`, including the run's own reservoir grid file."""
+    `reservoir_out_ratio` or `reservoir_surveys`, including the run's own
+    reservoir grid file."""
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "output").mkdir(exist_ok=True)
     config_text = (settings.study / "config.inp").read_text(encoding="utf-8", errors="replace")
@@ -380,16 +481,18 @@ def rewrite_config(settings: RunSettings, run_dir: Path, start: int, end: int) -
         if main.startswith("qual"):
             text = with_hdf5_output(text, f"${{DSM2OUTPUTDIR}}/{Path(main).stem}.h5")
         (run_dir / main).write_text(text, encoding="utf-8")
-    reservoirs = _own_reservoir_grid(settings, run_dir, env_dwr) if settings.reservoir_out_ratio else []
+    reservoirs = (_own_reservoir_grid(settings, run_dir, env_dwr)
+                  if settings.reservoir_out_ratio or settings.reservoir_surveys else [])
     env_run = {**env_dwr, **inp.envvars((run_dir / "config.inp").read_text(encoding="utf-8"))}
     return RunConfig(env_dwr, env_run, files, reservoirs)
 
 
 def _own_reservoir_grid(settings: RunSettings, run_dir: Path, env_dwr: dict[str, str]) -> list[dict]:
     """The run's own copy of the grid file holding the reservoir connections,
-    with `reservoir_out_ratio` applied, included by the run's main files in
-    place of DWR's; returns the connections changed."""
+    with `reservoir_out_ratio` and `reservoir_surveys` applied, included by
+    the run's main files in place of DWR's; returns what changed."""
     reservoirs: list[dict] = []
+    copies: dict[Path, Path] = {}  # each grid file changed once, whichever main files include it
     for main in settings.mains:
         text = (run_dir / main).read_text(encoding="utf-8")
         for key, _, rows in inp.blocks(text):
@@ -398,16 +501,22 @@ def _own_reservoir_grid(settings: RunSettings, run_dir: Path, env_dwr: dict[str,
             for (token,) in (r for r in rows if len(r) == 1):
                 src = Path(inp.expand(token, env_dwr))
                 src = src if src.is_absolute() else (settings.study / src).resolve()
-                if "RESERVOIR_CONNECTION" not in src.read_text(encoding="utf-8", errors="replace").upper():
-                    continue
-                new_text, reservoirs = with_reservoir_ratio(src.read_text(encoding="utf-8", errors="replace"),
-                                                            settings.reservoir_out_ratio)
-                copy = run_dir / src.name
-                copy.write_text(new_text, encoding="utf-8")
-                text = text.replace(token, str(copy), 1)
+                if src not in copies:
+                    new_text = src.read_text(encoding="utf-8", errors="replace")
+                    if "RESERVOIR_CONNECTION" not in new_text.upper():
+                        continue
+                    if settings.reservoir_out_ratio:
+                        new_text, changed = with_reservoir_ratio(new_text, settings.reservoir_out_ratio)
+                        reservoirs += changed
+                    if settings.reservoir_surveys:
+                        new_text, changed = with_reservoir_tables(new_text, settings.reservoir_surveys)
+                        reservoirs += changed
+                    copies[src] = run_dir / src.name
+                    copies[src].write_text(new_text, encoding="utf-8")
+                text = text.replace(token, str(copies[src]), 1)
         (run_dir / main).write_text(text, encoding="utf-8")
     if not reservoirs:
-        raise ValueError("reservoir_out_ratio is set but no main file includes a reservoir grid file")
+        raise ValueError("reservoir changes are set but no main file includes a reservoir grid file")
     return reservoirs
 
 

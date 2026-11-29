@@ -163,6 +163,7 @@ def settings_for(cfg: dict) -> study.RunSettings:
     root = DSM2_ROOT
     return study.RunSettings(
         reservoir_out_ratio=dict(cfg.get("reservoir_out_ratio", {})),
+        reservoir_surveys=dict(cfg.get("reservoir_tables", {})),
         study=root / "inputs" / cfg["inputs"] / cfg["study"], replace=[], version=cfg["version"], version_settings=[],
         reference_year=cfg["reference_year"], tool=str(root / "bin" / "dsstool"), hydro=str(root / "bin" / "hydro"),
         qual=str(root / "bin" / "qual"), mains=["hydro.inp", "qual_ec.inp"],
@@ -320,6 +321,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-lock", action="store_true", help="run without the lock (a machine with nothing else on it)")
     ap.add_argument("--reservoir-out-ratio", default="",
                     help="a trial: name=ratio,... sets those reservoirs' COEF_OUT to ratio x COEF_IN, in place of the region's")
+    ap.add_argument("--reservoir-surveys", default=None,
+                    help="a trial: a folder of the region's (such as bathymetry) whose surveys give those reservoirs' "
+                         "area against level below the tide, in place of the region's setting; 'none' for DWR's tables")
     args = ap.parse_args(argv)
     if not args.no_lock and not args.lock:
         from . import lock as runner_lock
@@ -334,6 +338,13 @@ def main(argv: list[str] | None = None) -> int:
     cfg = load_dsm2(region_dir)
     if args.reservoir_out_ratio:
         cfg = {**cfg, "reservoir_out_ratio": {k: float(v) for k, v in (x.split("=") for x in args.reservoir_out_ratio.split(","))}}
+    surveys = args.reservoir_surveys if args.reservoir_surveys is not None else cfg.get("reservoir_surveys")
+    if surveys and surveys != "none":
+        from fdmr_plugins import flooded
+
+        cfg = {**cfg, "reservoir_tables": flooded.load_surveys(region_dir / surveys)}
+    else:
+        cfg = {k: v for k, v in cfg.items() if k != "reservoir_surveys"}
     exps = [e for e in load(region_dir) if not args.only or e["name"] == args.only]
     out.mkdir(parents=True, exist_ok=True)
     for exp in exps:
@@ -354,6 +365,7 @@ def main(argv: list[str] | None = None) -> int:
                                               "inputs": cfg["inputs"], "dsm2": cfg["output_a"],
                                               "period": [exp["run_from"], exp["judge_to"]], "override": sc.get("override", []),
                                               "reservoir_out_ratio": cfg.get("reservoir_out_ratio", {}),
+                                              "reservoir_surveys": sorted(cfg.get("reservoir_tables", {})),
                                               "phases": phases}))
                 if not args.keep:
                     c = time.time()

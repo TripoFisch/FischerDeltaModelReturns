@@ -22,8 +22,10 @@ place's data:
 
 from __future__ import annotations
 
+import json
 import math
 from dataclasses import dataclass
+from pathlib import Path
 
 KX, KY = 87_700.0, 111_000.0  # m per degree of longitude and latitude at 38 N
 WEST, EAST, SOUTH, NORTH = 0, 1, 2, 3
@@ -164,6 +166,37 @@ def beds_from_soundings(nx: int, ny: int, dx: float, lon0: float, lat0: float, w
             bed[c] = bed[near]
             filled += 1
     return bed, filled
+
+
+def surveyed_areas(bins: list, bin_m: float, steps: int = 32) -> list:
+    """A basin's area against level from binned soundings (lon, lat, bed m,
+    count): (level m, area m²) from its deepest bin, where the area is 0, up
+    to its shallowest, where it is all the bins. Between, the levels at which
+    the area reaches each of `steps` equal shares of the whole, and finer
+    shares at the bottom (a basin's deepest water is a few scour holes, far
+    below the rest), so that a line between rows follows the bed closely in
+    few rows."""
+    beds = sorted(b[2] for b in bins)
+    n, cell = len(beds), bin_m * bin_m
+    rows = [(beds[0], 0.0)]
+    shares = [1 / (8 * steps), 1 / (4 * steps), 1 / (2 * steps)] + [k / steps for k in range(1, steps + 1)]
+    for share in shares:
+        i = max(1, min(n, round(share * n)))
+        z = beds[i - 1]
+        if z > rows[-1][0]:
+            rows.append((z, sum(1 for b in beds if b <= z) * cell))
+    return rows
+
+
+def load_surveys(folder: Path, names=None) -> dict:
+    """Each surveyed basin's area against level (`surveyed_areas`), by name,
+    from a folder of binned surveys (NAME.json, tools/validation/solver/bathymetry.py)."""
+    out = {}
+    for f in sorted(Path(folder).glob("*.json")):
+        if names is None or f.stem in names:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            out[f.stem] = surveyed_areas(d["bins"], d["bin_m"])
+    return out
 
 
 def breaches(nx: int, ny: int, dx: float, lon0: float, lat0: float, wet: list, openings: list) -> list:

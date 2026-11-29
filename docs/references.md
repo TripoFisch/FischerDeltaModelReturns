@@ -20,7 +20,7 @@ Used in:
 - `python/fdmr_runner/delta.py:170`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
 - `regions/sf-bay-delta/blocks/delta.toml:38`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
 - `regions/sf-bay-delta/blocks/delta.toml:40`: turbidity_to_ssc = { file = "dsm2.toml", at = "sediment.water", source = "ref:achete2015" }
-- `regions/sf-bay-delta/dsm2.toml:681`: Jaffe (2015, ref:achete2015, section 3.1 and table 1),
+- `regions/sf-bay-delta/dsm2.toml:687`: Jaffe (2015, ref:achete2015, section 3.1 and table 1),
 - `runner/dsm2/gtm-sediment.patch:26`: the set-up of Achete, van der Wegen, Roelvink and Jaffe (2015, ref:achete2015),
 
 ## allen1998fao56
@@ -114,7 +114,7 @@ Checked: EPA NEPIS record and document; title page read, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/blocks/delta.toml:36`: heat_constants = { file = "dsm2.toml", at = "temperature.scalars", source = "ref:brown1987qual2e" }
-- `regions/sf-bay-delta/dsm2.toml:555`: ref:brown1987qual2e).
+- `regions/sf-bay-delta/dsm2.toml:561`: ref:brown1987qual2e).
 
 ## brownlie1981
 
@@ -191,8 +191,8 @@ Checked: The report read (chapter 4, the erosion-coefficient calibration), 27 No
 Used in:
 
 - `regions/sf-bay-delta/blocks/delta.toml:39`: sediment_inflows = { file = "dsm2.toml", at = "sediment.inflows", source = ["ref:wright2005", "ref:dwr2019ar"] }
-- `regions/sf-bay-delta/dsm2.toml:722`: DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov
-- `regions/sf-bay-delta/dsm2.toml:734`: DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above).
+- `regions/sf-bay-delta/dsm2.toml:728`: DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov
+- `regions/sf-bay-delta/dsm2.toml:740`: DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above).
 
 ## dwr_i17_swp
 
@@ -298,6 +298,16 @@ Used in:
 - `tools/validation/experiments/results.md:20`: Data.** Measured salinity and flow come from edi.1162.2 (ref:hartman2024edb). Its Bay-Delta SCHISM runs, with and without the barrier, are compared beside ours.
 - `tools/validation/experiments/results.md:62`: Net flow comes from edi.1162.2 (ref:hartman2024edb).
 
+## dwr2016clifton
+
+California Department of Water Resources, North Central Region Office (2016). Bathymetric survey of Clifton Court Forebay, 25 January to 1 March 2016 (i06_Bathy_NCRO_20160301_CliftonCourtForebay). DWR GIS, i06 Single Beam Bathymetry feature service, layer 34; single-beam echo sounder; NAD83 and NAVD88, feet. The bed's elevation is the field Corrected_Depth: at 52 points it is within 0.32 ft on average of DWR's 2018 resurvey of selected transects (layer 28). https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/34
+
+Checked: Read 29 Nov 2026: the layer's description (survey dates, method, datums, units) and fields; 502,002 soundings
+
+Used in:
+
+- `tools/validation/experiments/results.md:227`: Clifton Court Forebay, January–March 2016: 502,002 soundings, with the bed taken from the field `Corrected_Depth` (ref:dwr2016clifton).
+
 ## dwr2018franks
 
 California Department of Water Resources, North Central Region Office (2018). Bathymetric survey of Franks Tract, 2-18 April 2018 (i06_Bathy_NCRO_20180420_FranksTract). DWR GIS, i06 Single Beam Bathymetry feature service, layer 27; single-beam echo sounder, IAPPK-corrected; NAD83 California State Plane zone III and NAVD88, US feet. https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/27
@@ -306,8 +316,19 @@ Checked: Read 28 Nov 2026: the layer's description (survey dates, method, datums
 
 Used in:
 
+- `tools/validation/experiments/results.md:225`: Franks Tract, April 2018: 714,639 soundings (ref:dwr2018franks).
 - `tools/validation/solver/README.md:73`: Its bed.** DWR NCRO's 2018 single-beam survey of the tract (ref:dwr2018franks), 714,639 soundings in 50 m bins (`bathymetry.py`). A cell is water where it was sounded: 1,359 cells of 100 m, 13.6 km², 
 - `tools/validation/solver/bathymetry.py:2`: (ref:dwr2018franks): the soundings averaged in square bins on DWR's server,
+
+## dwr2018mildred
+
+California Department of Water Resources, North Central Region Office (2018). Bathymetric survey of Mildred Island, 8 May to 6 June 2018 (i06_Bathy_NCRO_20180606_MildredIsland). DWR GIS, i06 Single Beam Bathymetry feature service, layer 26; single-beam echo sounder, IAPPK-corrected; NAD83 California State Plane zone III and NAVD88, US feet. https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/26
+
+Checked: Read 29 Nov 2026: the layer's description (survey dates, method, datums, units); 210,817 soundings
+
+Used in:
+
+- `tools/validation/experiments/results.md:226`: Mildred Island, May–June 2018: 210,817 soundings (ref:dwr2018mildred).
 
 ## ccr14_581
 
@@ -610,7 +631,7 @@ Used in:
 - `python/fdmr_runner/delta.py:308`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
 - `python/fdmr_runner/experiment.py:13`: (ref:godin1972), then each day's mean, as the agencies filter their gauges.
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
-- `regions/sf-bay-delta/dsm2.toml:326`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
+- `regions/sf-bay-delta/dsm2.toml:332`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
 
 ## hartman2026smscg
 
@@ -1172,7 +1193,7 @@ Used in:
 - `python/fdmr_runner/water_audit.py:281`: f"(ref:osm; {a['attribution']}), in the box {', '.join(f'{x:.3f}' for x in a['bbox'])} (west, south, east, north).",
 - `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/region.toml:82`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
-- `regions/sf-bay-delta/dsm2.toml:472`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
+- `regions/sf-bay-delta/dsm2.toml:478`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 
 ## opera_dswx_s1
 
@@ -1195,7 +1216,7 @@ Used in:
 
 - `python/fdmr_plugins/dsm2/sediment.py:7`: (Partheniades 1965, ref:partheniades1965), no more
 - `python/fdmr_plugins/registry.py:126`: "(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
-- `regions/sf-bay-delta/dsm2.toml:688`: in Partheniades' form (ref:partheniades1965)
+- `regions/sf-bay-delta/dsm2.toml:694`: in Partheniades' form (ref:partheniades1965)
 - `runner/dsm2/gtm-sediment.patch:25`: (Partheniades: M (tau_b / tau_ce - 1), ref:partheniades1965) takes no more than is there. This is
 
 ## patton2020
@@ -1283,7 +1304,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:359`: "critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)",
 - `regions/sf-bay-delta/blocks/delta.toml:38`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
-- `regions/sf-bay-delta/dsm2.toml:704`: (ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa
+- `regions/sf-bay-delta/dsm2.toml:710`: (ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa
 
 ## schureman1958
 
@@ -1362,7 +1383,7 @@ Used in:
 
 - `python/fdmr_adapters/usbr_cvo.py:3`: for the Delta under the State Water Board's D-1641 (ref:swrcb_d1641; Figure 3 there gives its
 - `python/fdmr_plugins/registry.py:166`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
-- `regions/sf-bay-delta/dsm2.toml:201`: water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the
+- `regions/sf-bay-delta/dsm2.toml:207`: water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the
 
 ## stompe2024
 
@@ -1475,8 +1496,8 @@ Used in:
 - `regions/sf-bay-delta/blocks/canals.toml:19`: lines = { file = "canals.json", source = ["ref:dwr_i17_swp", "ref:nhd"] }
 - `regions/sf-bay-delta/blocks/yolo.toml:22`: line = { file = "yolo.json", source = "ref:nhd" }
 - `regions/sf-bay-delta/canals.toml:13`: nhd: USGS National Hydrography Dataset, flowlines (ref:nhd; public domain),
-- `regions/sf-bay-delta/dsm2.toml:465`: 2026; ref:nhd).
-- `regions/sf-bay-delta/dsm2.toml:473`: or the NHD waterbody holding a point (ref:nhd). The tool prints each one's
+- `regions/sf-bay-delta/dsm2.toml:471`: 2026; ref:nhd).
+- `regions/sf-bay-delta/dsm2.toml:479`: or the NHD waterbody holding a point (ref:nhd). The tool prints each one's
 
 ## nldi
 
@@ -1652,7 +1673,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/blocks/delta.toml:39`: sediment_inflows = { file = "dsm2.toml", at = "sediment.inflows", source = ["ref:wright2005", "ref:dwr2019ar"] }
-- `regions/sf-bay-delta/dsm2.toml:717`: Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section
+- `regions/sf-bay-delta/dsm2.toml:723`: Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section
 
 ## wu1982wind
 

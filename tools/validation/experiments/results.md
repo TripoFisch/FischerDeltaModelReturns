@@ -219,6 +219,37 @@ This net flow is driven by the tides, through the tract's openings, with no rive
 
 **Where it goes next.** Each opening's own in/out losses, from its measured shape and which way it faces the flow, with real currents in the flooded islands. That is #115, the flooded-island element. #41 and #42 stay open.
 
+### The surveyed reservoirs' volume (29 Nov 2026, #123)
+
+**Why.** HYDRO takes each reservoir's volume from its area against level (RESERVOIR_VOL in `reservoir_std_delta_grid.inp`) and draws a straight line between its rows. At Franks Tract and Clifton Court, DWR's tables have no row between −5 m and −1 m NAVD88. The line between those rows counts water that the basins' measured beds do not hold. DWR's own single-beam surveys show this:
+- Franks Tract, April 2018: 714,639 soundings (ref:dwr2018franks).
+- Mildred Island, May–June 2018: 210,817 soundings (ref:dwr2018mildred).
+- Clifton Court Forebay, January–March 2016: 502,002 soundings, with the bed taken from the field `Corrected_Depth` (ref:dwr2016clifton).
+
+**What changed.**
+- **Below 0 m.** Each basin's rows come from its survey, binned at 50 m (`tools/validation/solver/bathymetry.py`). They are the levels at which the sounded area reaches set shares of the whole: every 1/32, and finer near the bed. Each area is scaled to DWR's area at 0 m.
+- **The assumption.** The scaling assumes the unsounded edge lies as the sounded water does.
+- **The check.** Each new table holds within 3% of its soundings' own volume.
+- **Above 0 m.** DWR's rows are kept.
+- **Nothing was fitted.**
+
+| Reservoir | Volume below 0 m, DWR's table, Mm³ | From the survey, Mm³ |
+|---|---|---|
+| Franks Tract | 35.7 | 18.9 |
+| Mildred Island | 12.1 | 12.1 |
+| Clifton Court Forebay | 22.1 | 11.8 |
+
+**What it did.** All four experiments were rerun (`experiment.py --reservoir-surveys bathymetry`).
+- **The fits.** 113 of 114 judged-period station fits moved by less than 5%. The one beyond it is Old River at Bacon Island, 2021, as built: 62 → 66 µS/cm from measured.
+- **The stations round the tract, 2021.** Four moved slightly the wrong way, by 3–4%: Bethel Island, Franks Tract, Holland Cut and Old River at the San Joaquin. In 2015 the same four moved by about 1%, both ways. This is recorded, not explained.
+- **Flows.** Net flows moved by 0.1 m³/s or less everywhere.
+- **The barrier's effect.** It is unchanged within 3 µS/cm. At Franks Tract in 2015 it was −450 and is now −448 µS/cm (as built less no barrier); at Bethel Island in 2021, −379 and now −380.
+- **The Suisun Marsh years.** They did not move.
+
+**Why so little.** Over weeks, a mixed basin's mean salinity is set by the water passing through it. Its volume sets how quickly it follows, not where it settles. Most of the tide's rise and fall also lies above 0 m, where the tables are DWR's.
+
+**Verdict.** Adopted (`reservoir_surveys = "bathymetry"` in `regions/sf-bay-delta/dsm2.toml`). The survey is a measurement, DWR's table has a known gap, and no check moved beyond noise. So the basins' overstated volume is not why the barrier looks too protective (#42). That stays with the circulation round the tract (#41). The published experiments were rerun with the surveyed tables.
+
 ## What this says about the model
 
 **What these experiments test:**
@@ -227,7 +258,7 @@ This net flow is driven by the tides, through the tract's openings, with no rive
 
 **Standing misfits.** Each is now seen in two years, so none is a feature of one year:
 - Old River at the San Joaquin's net flow: −61 to −66 m³/s modelled against −14 to −16 measured, in 2015 and 2021, with or without the barrier (#41). Its cause is in the next section.
-- Franks Tract to Bethel Island reading fresh with the barrier in, in 2015 and 2021. The model overstates the barrier's protection by about 200 µS/cm at Bethel Island (#42).
+- Franks Tract to Bethel Island reading fresh with the barrier in, in 2015 and 2021. The model overstates the barrier's protection by about 200 µS/cm at Bethel Island (#42). The tract's overstated volume is not the cause (#123).
 - The western marsh (Suisun Slough) reading 1.9–2.5 mS/cm fresh with the gates operating, in 2018 and 2023 (#43).
 - The Sacramento River below Rio Vista reading 400–700 µS/cm salty, and Ryer Island about 1 mS/cm fresh, in 2018 and 2023 (#44, #45).
 - In October 2015 False River's flow gauge reads large flows while DWR's inputs have the barrier closed. This is not yet explained (#46).

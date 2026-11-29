@@ -37,6 +37,12 @@ mains = ["hydro.inp", "qual_ec.inp"]
 # Version settings that name the live series' F part.
 version_settings = ["HISTFLOWVERSION", "HISTSTAGEVERSION", "HISTQUALVERSION"]
 output_a = "HYDROV8.5.1"            # A part of HYDRO's output paths (the DSM2 version built)
+# Surveyed reservoirs (#123): below 0 m NAVD88, their area against level comes
+# from DWR's single-beam surveys (NAME.json, by DSM2 reservoir name); above it,
+# DWR's own rows. DWR's tables have no row between -5 and -1 m at Franks Tract
+# and Clifton Court, which overstated their volume there by about half. Every
+# check was rerun with them (29 Nov 2026, tools/validation/experiments/results.md).
+reservoir_surveys = "bathymetry"
 
 # Live inputs: a DSS path (A to E parts, F added), and the store series feeding it.
 # Past now, an input with a `forecast` follows it (River Forecast Center flows,

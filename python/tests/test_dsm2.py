@@ -253,3 +253,47 @@ def test_side_by_side_gives_each_run_its_own_temp_folder_and_reports_each(tmp_pa
     assert isinstance(got["a.inp"], float) and isinstance(got["b.inp"], RuntimeError)
     temps = {(run_dir / m).read_text().split("temp_dir")[1].split()[0] for m in ("a.inp", "b.inp")}
     assert len(temps) == 2 and all(t.startswith(str(tmp_path / "qt")) for t in temps)
+
+
+def test_reservoir_tables_take_the_survey_below_the_tide_and_dwr_above():
+    """#123: a surveyed reservoir's RESERVOIR_VOL rows below 0 m come from its
+    survey, scaled to meet DWR's area at 0 m; DWR's rows at and above stay."""
+    from fdmr_plugins.dsm2.study import ACRE_M2, US_FT, table_volume, with_reservoir_tables
+
+    text = """RESERVOIR_VOL
+RES_NAME  ELEV  AREA
+franks_tract   -16.404   0.0
+franks_tract    -3.281   100.0
+franks_tract     0.000   100.0
+franks_tract     3.281   110.0
+liberty          0.000   50.0
+END
+"""
+    # A survey: a flat bed at -1 m over 90 acres (the boat missed 10 at the edge).
+    a = 90 * ACRE_M2
+    survey = [(-1.0, 0.0), (-0.99, a), (0.5, a)]
+    out, changed = with_reservoir_tables(text, {"franks_tract": survey})
+    rows = [r.split() for r in out.splitlines() if r.startswith("franks_tract")]
+    got = [(float(z), float(ar)) for _, z, ar in rows]
+    assert got[-2:] == [(0.0, 100.0), (3.281, 110.0)]  # DWR's at and above 0 m
+    assert got[0] == (round(-1.0 / US_FT, 3), 0.0)
+    assert got[1][1] == 100.0  # scaled to DWR's area at 0 m
+    assert ["liberty", "0.000", "50.0"] in [r.split() for r in out.splitlines()]
+    # DWR's line from -5 m to -1 m held about 2.3x the water below 0 m; the survey's about 1 m over 100 acres
+    assert changed[0]["acre_ft_below_0m_new"] == round(table_volume(got, 0.0))
+    assert abs(changed[0]["acre_ft_below_0m_new"] - 100 / US_FT) < 3
+    assert changed[0]["acre_ft_below_0m_dwr"] > 2 * changed[0]["acre_ft_below_0m_new"]
+    import pytest
+
+    with pytest.raises(ValueError):
+        with_reservoir_tables(text, {"mildred": survey})
+
+
+def test_surveyed_areas_rise_from_the_deepest_bin_to_all_of_them():
+    from fdmr_plugins.flooded import surveyed_areas
+
+    bins = [(0, 0, z, 1) for z in (-3.0, -2.0, -2.0, -1.0)]
+    rows = surveyed_areas(bins, 10.0, steps=4)
+    assert rows[0] == (-3.0, 0.0)
+    assert rows[-1] == (-1.0, 400.0)
+    assert [z for z, _ in rows] == sorted({z for z, _ in rows})

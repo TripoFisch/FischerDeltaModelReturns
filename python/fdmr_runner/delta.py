@@ -455,6 +455,16 @@ def prune_runs(work: Path, keep: int = 2) -> None:
         shutil.rmtree(p)
 
 
+def _reservoir_surveys(cfg: dict, region_dir: Path) -> dict:
+    """The surveyed reservoirs' area against level, where the region's DSM2
+    settings name a folder of surveys (`reservoir_surveys`, #123); none: DWR's."""
+    if not cfg.get("reservoir_surveys"):
+        return {}
+    from fdmr_plugins import flooded
+
+    return flooded.load_surveys(region_dir / cfg["reservoir_surveys"])
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("region")
@@ -512,6 +522,7 @@ def main(argv: list[str] | None = None) -> int:
         reference_year=cfg["reference_year"], tool=str(root / "bin" / "dsstool"), hydro=str(root / "bin" / "hydro"),
         qual=str(root / "bin" / "qual"), mains=cfg.get("mains", ["hydro.inp"]), depletion=depletion,
         temp_dir=str(temp_dir()),
+        reservoir_surveys=_reservoir_surveys(cfg, Path(args.region)),
     )
     run_dir = Path(args.work) / (datetime.fromtimestamp(now, timezone.utc).strftime("%Y%m%dT%H%MZ") + ("-asof" if hindcast else ""))
     summary = study.build(settings, run_dir, start, end, live)

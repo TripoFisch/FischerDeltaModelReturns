@@ -7,8 +7,8 @@ US feet. The bins' centres are turned to longitude and latitude by a plane
 fitted to soundings the server gives in both (a few km across, the plane is
 within a metre; the residual is printed and kept).
 
-usage: bathymetry.py NAME LAYER_URL OUT_JSON [--bin M]
-e.g.   bathymetry.py franks_tract https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/27 regions/sf-bay-delta/bathymetry/franks_tract.json
+usage: bathymetry.py NAME LAYER_URL OUT_JSON --reference KEY [--bin M]
+e.g.   bathymetry.py franks_tract https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/27 regions/sf-bay-delta/bathymetry/franks_tract.json --reference dwr2018franks
 """
 
 from __future__ import annotations
@@ -35,12 +35,12 @@ def query(url: str, op: str = "/query", **params) -> dict:
     return d
 
 
-def bins(url: str, size_ft: float) -> list:
+def bins(url: str, size_ft: float, field: str = "Z") -> list:
     """The soundings' mean per bin, a strip of the survey at a time (each
     strip's bins fit one reply, so the server never pages a grouping)."""
     stats = json.dumps([
         {"statisticType": t, "onStatisticField": f, "outStatisticFieldName": o}
-        for t, f, o in (("avg", "Z", "z"), ("count", "Z", "n"), ("avg", "X", "x"), ("avg", "Y", "y"))
+        for t, f, o in (("avg", field, "z"), ("count", field, "n"), ("avg", "X", "x"), ("avg", "Y", "y"))
     ])
     span = query(url, where="1=1", outStatistics=json.dumps([
         {"statisticType": t, "onStatisticField": f, "outStatisticFieldName": f"{f}_{t}"}
@@ -84,10 +84,12 @@ def main() -> None:
     ap.add_argument("url")
     ap.add_argument("out", type=Path)
     ap.add_argument("--bin", type=float, default=50.0, help="bin size, m")
+    ap.add_argument("--field", default="Z", help="the field holding the bed's elevation, NAVD88 US ft (Z; Corrected_Depth in DWR's 2016 Clifton Court survey)")
+    ap.add_argument("--reference", required=True, help="the survey's key in references.toml")
     a = ap.parse_args()
     meta = query(a.url, "")
     coef, resid, n_fit = plane(a.url)
-    raw = bins(a.url, a.bin / US_FT)
+    raw = bins(a.url, a.bin / US_FT, a.field)
     xy = np.array([[b["x"], b["y"], 1.0] for b in raw])
     ll = xy @ coef
     pts = [[round(float(lon), 6), round(float(lat), 6), round(b["z"] * US_FT, 3), int(b["n"])]
@@ -98,7 +100,8 @@ def main() -> None:
         "name": a.name,
         "source": meta.get("name"),
         "url": a.url,
-        "reference": "dwr2018franks",
+        "reference": a.reference,
+        "field": a.field,
         "datum": "NAVD88, m (DWR's US feet converted)",
         "bin_m": a.bin,
         "soundings": int(sum(p[3] for p in pts)),

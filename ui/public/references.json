@@ -44,7 +44,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 681,
+     "line": 687,
      "text": "Jaffe (2015, ref:achete2015, section 3.1 and table 1),"
     },
     {
@@ -223,7 +223,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 555,
+     "line": 561,
      "text": "ref:brown1987qual2e)."
     }
    ]
@@ -379,12 +379,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 722,
+     "line": 728,
      "text": "DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 734,
+     "line": 740,
      "text": "DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above)."
     }
    ]
@@ -721,6 +721,24 @@
    ]
   },
   {
+   "key": "dwr2016clifton",
+   "authors": "California Department of Water Resources, North Central Region Office",
+   "year": 2016,
+   "title": "Bathymetric survey of Clifton Court Forebay, 25 January to 1 March 2016 (i06_Bathy_NCRO_20160301_CliftonCourtForebay)",
+   "kind": "data",
+   "in": "DWR GIS, i06 Single Beam Bathymetry feature service, layer 34; single-beam echo sounder; NAD83 and NAVD88, feet. The bed's elevation is the field Corrected_Depth: at 52 points it is within 0.32 ft on average of DWR's 2018 resurvey of selected transects (layer 28)",
+   "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/34",
+   "checked": "Read 29 Nov 2026: the layer's description (survey dates, method, datums, units) and fields; 502,002 soundings",
+   "citation": "California Department of Water Resources, North Central Region Office (2016). Bathymetric survey of Clifton Court Forebay, 25 January to 1 March 2016 (i06_Bathy_NCRO_20160301_CliftonCourtForebay). DWR GIS, i06 Single Beam Bathymetry feature service, layer 34; single-beam echo sounder; NAD83 and NAVD88, feet. The bed's elevation is the field Corrected_Depth: at 52 points it is within 0.32 ft on average of DWR's 2018 resurvey of selected transects (layer 28). https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/34",
+   "used": [
+    {
+     "file": "tools/validation/experiments/results.md",
+     "line": 227,
+     "text": "Clifton Court Forebay, January–March 2016: 502,002 soundings, with the bed taken from the field `Corrected_Depth` (ref:dwr2016clifton)."
+    }
+   ]
+  },
+  {
    "key": "dwr2018franks",
    "authors": "California Department of Water Resources, North Central Region Office",
    "year": 2018,
@@ -732,6 +750,11 @@
    "citation": "California Department of Water Resources, North Central Region Office (2018). Bathymetric survey of Franks Tract, 2-18 April 2018 (i06_Bathy_NCRO_20180420_FranksTract). DWR GIS, i06 Single Beam Bathymetry feature service, layer 27; single-beam echo sounder, IAPPK-corrected; NAD83 California State Plane zone III and NAVD88, US feet. https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/27",
    "used": [
     {
+     "file": "tools/validation/experiments/results.md",
+     "line": 225,
+     "text": "Franks Tract, April 2018: 714,639 soundings (ref:dwr2018franks)."
+    },
+    {
      "file": "tools/validation/solver/README.md",
      "line": 73,
      "text": "Its bed.** DWR NCRO's 2018 single-beam survey of the tract (ref:dwr2018franks), 714,639 soundings in 50 m bins (`bathymetry.py`). A cell is water where it was sounded: 1,359 cells of 100 m, 13.6 km², "
@@ -740,6 +763,24 @@
      "file": "tools/validation/solver/bathymetry.py",
      "line": 2,
      "text": "(ref:dwr2018franks): the soundings averaged in square bins on DWR's server,"
+    }
+   ]
+  },
+  {
+   "key": "dwr2018mildred",
+   "authors": "California Department of Water Resources, North Central Region Office",
+   "year": 2018,
+   "title": "Bathymetric survey of Mildred Island, 8 May to 6 June 2018 (i06_Bathy_NCRO_20180606_MildredIsland)",
+   "kind": "data",
+   "in": "DWR GIS, i06 Single Beam Bathymetry feature service, layer 26; single-beam echo sounder, IAPPK-corrected; NAD83 California State Plane zone III and NAVD88, US feet",
+   "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/26",
+   "checked": "Read 29 Nov 2026: the layer's description (survey dates, method, datums, units); 210,817 soundings",
+   "citation": "California Department of Water Resources, North Central Region Office (2018). Bathymetric survey of Mildred Island, 8 May to 6 June 2018 (i06_Bathy_NCRO_20180606_MildredIsland). DWR GIS, i06 Single Beam Bathymetry feature service, layer 26; single-beam echo sounder, IAPPK-corrected; NAD83 California State Plane zone III and NAVD88, US feet. https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/26",
+   "used": [
+    {
+     "file": "tools/validation/experiments/results.md",
+     "line": 226,
+     "text": "Mildred Island, May–June 2018: 210,817 soundings (ref:dwr2018mildred)."
     }
    ]
   },
@@ -1426,7 +1467,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 326,
+     "line": 332,
      "text": "flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta."
     }
    ]
@@ -2779,7 +2820,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 472,
+     "line": 478,
      "text": "hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)"
     }
    ]
@@ -2830,7 +2871,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 688,
+     "line": 694,
      "text": "in Partheniades' form (ref:partheniades1965)"
     },
     {
@@ -3028,7 +3069,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 704,
+     "line": 710,
      "text": "(ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa"
     }
    ]
@@ -3181,7 +3222,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 201,
+     "line": 207,
      "text": "water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the"
     }
    ]
@@ -3428,12 +3469,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 465,
+     "line": 471,
      "text": "2026; ref:nhd)."
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 473,
+     "line": 479,
      "text": "or the NHD waterbody holding a point (ref:nhd). The tool prints each one's"
     }
    ]
@@ -3932,7 +3973,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 717,
+     "line": 723,
      "text": "Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section"
     }
    ]
