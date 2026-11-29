@@ -14,9 +14,15 @@ and read by tools/validation_doc.py:
   station's comparison with its standard measures (run
   `python -m fdmr_runner.experiment ... --rescore` first to fill them).
 
+With --forecasts FILE it also writes, apart, how each day's forecast of each
+later day did, per check point and quantity, against persistence
+(fdmr_runner.ledger.forecast_days): per-region JSON for the validation review
+page (#131), to be served beside the cycles rather than committed.
+
 usage (on the runner, from python/):
   python ../tools/validation/snapshot.py ../regions/<region> /srv/fdmr-data/store/fdmr.sqlite \\
-      /srv/fdmr-data/publish/<region> ../tools/validation/snapshots/<region>.json [--days 30]
+      /srv/fdmr-data/publish/<region> ../tools/validation/snapshots/<region>.json [--days 30] \\
+      [--forecasts /srv/fdmr-data/publish/<region>/validation/forecasts.json]
 """
 
 from __future__ import annotations
@@ -59,6 +65,7 @@ def main() -> None:
     ap.add_argument("publish", type=Path, help="the region's published folder: cycles, current, experiments/")
     ap.add_argument("out", type=Path)
     ap.add_argument("--days", type=int, default=ledger.WINDOW_DAYS)
+    ap.add_argument("--forecasts", type=Path, help="also write ledger.forecast_days here (#131)")
     a = ap.parse_args()
     now = int(time.time())
     region = a.region.resolve().name
@@ -72,6 +79,11 @@ def main() -> None:
             sc = ledger.score(db, store, now, a.days)
             snap["ledger_cycles"] = sc["cycles_by_kind"]
             snap["ledger_groups"] = sc["groups"]
+            if a.forecasts:
+                fc = ledger.forecast_days(db, store, now, a.days) | {"region": region}
+                a.forecasts.parent.mkdir(parents=True, exist_ok=True)
+                a.forecasts.write_text(json.dumps(fc, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+                print(f"wrote {a.forecasts}: {len(fc['rows'])} rows")
         finally:
             db.close()
     cur = a.publish / "current"

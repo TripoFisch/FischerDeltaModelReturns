@@ -50,6 +50,14 @@ def test_scores_measured_less_predicted_by_lead_time():
     days = ledger.by_lead_day(db, store, now=c0 + 40 * HOUR)
     assert [(d["lead_day"], d["model"]["n"], d["model"]["bias"]) for d in days] == [(1, 1, -4.0), (2, 1, 5.0)]
     assert days[0]["persistence"]["bias"] == -4.0 and days[0]["skill_vs_persistence"] == 0.0
+    # By issue day and target day, for the review page (#131): c0 is 1970-02-11 16:00 UTC, so the
+    # 1 h lead falls on the issue day and the 30 h lead two days on.
+    f = ledger.forecast_days(db, store, now=c0 + 40 * HOUR)
+    assert f["points"][0]["site"] == "G" and f["columns"][:6] == ["point", "kind", "issue_day", "target_day", "lead_days", "n"]
+    rows = [dict(zip(f["columns"], r)) for r in f["rows"]]
+    assert [(r["issue_day"], r["target_day"], r["lead_days"], r["bias"]) for r in rows] == [
+        ("1970-02-11", "1970-02-11", 0, -4.0), ("1970-02-11", "1970-02-12", 1, 5.0)]
+    assert rows[0]["persistence_rmse"] == 4.0 and rows[0]["skill_vs_persistence"] == 0.0
 
 
 def test_lead_bands_cover_every_kept_lead():
