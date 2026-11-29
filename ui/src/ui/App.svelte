@@ -188,9 +188,9 @@
   let amount = $state<number | null>(null);
   /** The part of the released substance shown (its `engine` number). */
   let part = $state(0);
+  let substance = $state<SubstanceFrame | null>(null);
   const chosen = $derived(ready?.library?.substances.find((s) => s.id === substanceId) ?? null);
   const releasedDef = $derived(ready?.library?.substances.find((s) => s.id === substance?.id) ?? null);
-  let substance = $state<SubstanceFrame | null>(null);
   function showPart(k: number) {
     part = k;
     engine.send({ type: "part", part: k });
