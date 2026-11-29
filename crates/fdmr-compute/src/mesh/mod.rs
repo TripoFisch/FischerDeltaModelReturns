@@ -811,19 +811,20 @@ impl MeshTracer {
         now: &Now,
         k: f64,
         time: f64,
-        drift: Option<(&Drift, f64)>,
+        drift: Option<(&Drift, f64, bool)>,
         hit: &mut Option<ShoreHit>,
     ) -> MeshPlace {
         let extra = |s: &Self, t: usize, x: f64, y: f64| -> (f64, f64) {
-            let Some((d, windage)) = drift else {
+            let Some((d, windage, waves)) = drift else {
                 return (0.0, 0.0);
             };
+            let waves = if waves { 1.0 } else { 0.0 };
             let l = s.bary(t, x, y);
             let n = s.topo.tri[t];
             let at = |f: &[f64]| l[0] * f[n[0]] + l[1] * f[n[1]] + l[2] * f[n[2]];
             (
-                windage * at(&d.wind_u) + at(&d.stokes_u),
-                windage * at(&d.wind_v) + at(&d.stokes_v),
+                windage * at(&d.wind_u) + waves * at(&d.stokes_u),
+                windage * at(&d.wind_v) + waves * at(&d.stokes_v),
             )
         };
         let MeshPlace::In(t, x, y) = place else {
@@ -1008,7 +1009,7 @@ impl MeshTracer {
                         here,
                         k,
                         self.time + dt,
-                        Some((d, f64::from(p.windage))),
+                        Some((d, f64::from(p.windage), !p.weathering.leeway)),
                         &mut hit,
                     ),
                     _ => self.advance(p.place, step, here, k, self.time + dt),
@@ -1859,6 +1860,20 @@ mod tests {
         assert!(t.add_release(release(oil(0.0, Shore::default()))));
         t.step_to(1000.0);
         assert!((t.parcel_states()[0].0 - 350.0).abs() < 1e-3);
+        // A leeway already holds the waves' drift: none is added to it.
+        let mut t = tracer(0.0, 0.0, 0.0);
+        t.set_stokes(
+            vec![0.0, 7200.0],
+            vec![0.05, 0.05],
+            vec![0.0, 0.0],
+            vec![true; n],
+        );
+        assert!(t.add_release(release(Weathering {
+            leeway: true,
+            ..oil(0.0, Shore::default())
+        })));
+        t.step_to(1000.0);
+        assert!((t.parcel_states()[0].0 - 300.0).abs() < 1e-9);
         // A north wind against the wall at y = 0 (bank type 3, it sticks every time): ashore, all of it.
         let mut t = tracer(0.0, 0.0, 0.0);
         t.load_wind(&wind_day(n, 0.0, -10.0, 3)).unwrap();

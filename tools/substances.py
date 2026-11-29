@@ -123,6 +123,15 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
             d["parts"] = [{"id": c.get("id", sid), "name": c.get("name", s["name"]), "unit": "kg", "engine": 0, "display": 1.0}]
             if "kd" in s or "koc" in s:
                 d["parts"].append({"id": "dissolved", "name": "Dissolved", "unit": "kg", "engine": 5, "display": 1.0})
+        elif s["kind"] == "debris":
+            # What floats and does not weather (#114): its leeway, the wind's and the waves' drift together.
+            lw = s["leeway"]
+            if not str(lw.get("source", "")).startswith("ref:"):
+                problems.append(f"{sid}.leeway: no source")
+            d["windage"] = [float(lw["range"][0]), float(lw["range"][1])]
+            d["leeway"] = True
+            d["carrier"] = {"id": sid, "oxygen": 0.0}
+            d["parts"] = [{"id": sid, "name": s["name"], "unit": "kg", "engine": 0, "display": 1.0}]
         elif s["kind"] == "oil":
             d["density_kg_m3"] = sourced(s.get("density"), f"{sid}.density", problems)
             if cu := lib.get("cleanup"):

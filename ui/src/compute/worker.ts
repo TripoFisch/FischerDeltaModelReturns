@@ -357,6 +357,7 @@ function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["
   if (def.evaporation) s.evaporates(def.evaporation.law === "logarithmic", def.evaporation.a, def.evaporation.b, T, def.evaporation.most);
   if (def.floats) s.floats();
   if (def.floats && def.windage) s.windage(def.windage[0], def.windage[1]);
+  if (def.leeway) s.leeway();
   // Uptake by place: each kind's areal rate at the water's temperature, m/s.
   for (const [id, a] of Object.entries(def.areal ?? {})) {
     const k = placeKind(id);

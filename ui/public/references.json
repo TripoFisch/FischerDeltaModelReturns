@@ -97,27 +97,27 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 230,
+     "line": 268,
      "text": "suspended matter (Allison and Allison 2005, ref:allison2005, Table 5: the"
     },
     {
      "file": "substances/substances.toml",
-     "line": 253,
+     "line": 291,
      "text": "kd = { value = 50_119.0, source = \"ref:allison2005\" }  # 10^4.7 L/kg"
     },
     {
      "file": "substances/substances.toml",
-     "line": 254,
+     "line": 292,
      "text": "sources = [\"ref:allison2005\", \"ref:epa2002criteria\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 267,
+     "line": 305,
      "text": "kd = { value = 199_526.0, source = \"ref:allison2005\" }  # 10^5.3 L/kg, mercury(II)"
     },
     {
      "file": "substances/substances.toml",
-     "line": 268,
+     "line": 306,
      "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\"]"
     }
    ]
@@ -135,7 +135,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 1045,
+     "line": 1046,
      "text": "ref:anderson1982; the well-mixed condition, Thomson 1987,"
     },
     {
@@ -364,17 +364,17 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 393,
+     "line": 396,
      "text": "(ref:bowie1985, p. 126; `arrhenius`)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 412,
+     "line": 415,
      "text": "Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 417,
+     "line": 420,
      "text": "1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)"
     },
     {
@@ -409,37 +409,37 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 140,
+     "line": 178,
      "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 146,
+     "line": 184,
      "text": "k20_per_day = { value = 0.39, source = \"ref:bowie1985\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 147,
+     "line": 185,
      "text": "theta = { value = 1.047, source = \"ref:bowie1985\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 155,
+     "line": 193,
      "text": "k20_per_day = { value = 0.75, source = \"ref:bowie1985\", note = \"the geometric middle of the 0.1-5.7/d range for rivers (Table 3-22): a choice to replace with a local rate\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 156,
+     "line": 194,
      "text": "theta = { value = 1.085, source = \"ref:bowie1985\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 157,
+     "line": 195,
      "text": "oxygen = { value = 4.57, source = \"ref:bowie1985\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 166,
+     "line": 204,
      "text": "theta = { value = 1.024, source = \"ref:bowie1985\" }"
     }
    ]
@@ -459,6 +459,35 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 573,
      "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
+    }
+   ]
+  },
+  {
+   "key": "breivik2012",
+   "authors": "Breivik, Ø., Allen, A. A., Maisondieu, C., Roth, J.-C., and Forest, B.",
+   "year": 2012,
+   "title": "The leeway of shipping containers at different immersion levels",
+   "kind": "paper",
+   "in": "Ocean Dynamics 62(5), 741-752",
+   "doi": "10.1007/s10236-012-0522-z",
+   "note": "Table 3: downwind leeway of full 20-ft containers, 0.92% (Iroise Sea) and 1.25% (Andfjord) of the wind at 10 m; a scaled 40-ft container, 1.79%; an empty 20-ft container weighs 2,229 kg. Read in its preprint, arXiv:1201.0603.",
+   "checked": "Preprint read 29 Nov 2026",
+   "citation": "Breivik, Ø., Allen, A. A., Maisondieu, C., Roth, J.-C., and Forest, B. (2012). The leeway of shipping containers at different immersion levels. Ocean Dynamics 62(5), 741-752. https://doi.org/10.1007/s10236-012-0522-z",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 163,
+     "text": "amount = { unit = \"kg\", default = 22290.0 }  # ten empty 20-ft containers at 2,229 kg (ref:breivik2012)"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 168,
+     "text": "leeway = { range = [0.009, 0.018], source = \"ref:breivik2012\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 169,
+     "text": "sources = [\"ref:breivik2012\"]"
     }
    ]
   },
@@ -1785,12 +1814,12 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 373,
+     "line": 376,
      "text": "1997, ref:chapra1997)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 384,
+     "line": 387,
      "text": "its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997)."
     },
     {
@@ -1845,7 +1874,7 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 140,
+     "line": 178,
      "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
     }
    ]
@@ -1869,12 +1898,12 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 392,
+     "line": 395,
      "text": "ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 403,
+     "line": 406,
      "text": "(APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less."
     },
     {
@@ -1909,7 +1938,7 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 140,
+     "line": 178,
      "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
     }
    ]
@@ -1945,7 +1974,7 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 460,
+     "line": 463,
      "text": "ref:chow1959), the hydraulic radius taken as the depth (a wide channel)."
     },
     {
@@ -2423,6 +2452,26 @@
      "file": "substances/substances.toml",
      "line": 108,
      "text": "\"gravel-bar\" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 148,
+     "text": "\"marsh-edge\" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 149,
+     "text": "\"mudflat\" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 150,
+     "text": "\"sand-beach\" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = \"ref:etkin2007\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 151,
+     "text": "\"gravel-bar\" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = \"ref:etkin2007\" }"
     }
    ]
   },
@@ -2487,6 +2536,11 @@
      "file": "substances/substances.toml",
      "line": 102,
      "text": "sources = [\"ref:adios_ad02153\", \"ref:fingas2013\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 145,
+     "text": "sources = [\"ref:adios_ec01955\", \"ref:fingas2013\"]"
     }
    ]
   },
@@ -2601,12 +2655,12 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 442,
+     "line": 445,
      "text": "channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 452,
+     "line": 455,
      "text": "1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear"
     },
     {
@@ -2664,7 +2718,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 1047,
+     "line": 1048,
      "text": "Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came"
     },
     {
@@ -3223,12 +3277,12 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 171,
+     "line": 209,
      "text": "whatever their skirt (ref:itopf2011booms, p. 3); skimmers recover 20% of"
     },
     {
      "file": "substances/substances.toml",
-     "line": 179,
+     "line": 217,
      "text": "boom_m_s = { value = 0.35, source = \"ref:itopf2011booms\" }"
     }
    ]
@@ -3406,17 +3460,17 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 218,
+     "line": 256,
      "text": "sources = [\"ref:kadlec2016\", \"ref:kadlec2009\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 225,
+     "line": 263,
      "text": "k20_m_yr = { value = 10.0, source = \"ref:kadlec2016\" }  # median of 282 wetlands, from Kadlec and Wallace 2009"
     },
     {
      "file": "substances/substances.toml",
-     "line": 226,
+     "line": 264,
      "text": "theta = { value = 1.012, source = \"ref:kadlec2016\" }    # \"minimal\": the median of six large systems"
     }
    ]
@@ -3436,7 +3490,7 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 177,
+     "line": 180,
      "text": "2009, ref:kadlec2009). 0 where it is not taken up."
     },
     {
@@ -3456,27 +3510,27 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 186,
+     "line": 224,
      "text": "treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009), applied here"
     },
     {
      "file": "substances/substances.toml",
-     "line": 201,
+     "line": 239,
      "text": "sources = [\"ref:kadlec2009\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 208,
+     "line": 246,
      "text": "k20_m_yr = { value = 30.6, source = \"ref:kadlec2009\" }  # Table 9.40, median of the wetlands' k20 for oxidised nitrogen"
     },
     {
      "file": "substances/substances.toml",
-     "line": 209,
+     "line": 247,
      "text": "theta = { value = 1.102, source = \"ref:kadlec2009\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 218,
+     "line": 256,
      "text": "sources = [\"ref:kadlec2016\", \"ref:kadlec2009\"]"
     }
    ]
@@ -3868,17 +3922,17 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 292,
+     "line": 330,
      "text": "koc = { value = 236_610.0, source = \"ref:ppdb_bifenthrin\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 293,
+     "line": 331,
      "text": "sources = [\"ref:ppdb_bifenthrin\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 296,
+     "line": 334,
      "text": "half_life_days = { value = 161.0, source = \"ref:ppdb_bifenthrin\" }"
     }
    ]
@@ -3902,17 +3956,17 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 309,
+     "line": 347,
      "text": "koc = { value = 5_509.0, source = \"ref:ppdb_chlorpyrifos\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 310,
+     "line": 348,
      "text": "sources = [\"ref:ppdb_chlorpyrifos\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 313,
+     "line": 351,
      "text": "half_life_days = { value = 36.5, source = \"ref:ppdb_chlorpyrifos\" }"
     }
    ]
@@ -3953,7 +4007,7 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 416,
+     "line": 419,
      "text": "Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al."
     },
     {
@@ -3968,7 +4022,7 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 140,
+     "line": 178,
      "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
     }
    ]
@@ -4400,7 +4454,7 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 140,
+     "line": 178,
      "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
     }
    ]
@@ -5730,6 +5784,35 @@
    ]
   },
   {
+   "key": "adios_ec01955",
+   "authors": "NOAA Office of Response and Restoration; Environment and Climate Change Canada",
+   "year": 2021,
+   "title": "ADIOS Oil Database record EC01955: IFO 180",
+   "kind": "data",
+   "in": "NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database",
+   "url": "https://adios.orr.noaa.gov/oils/EC01955",
+   "note": "Density 0.9664 g/mL at 15 C; evaporation (-0.15 + 0.013 T) sqrt t (ESTS 12.16); water uptake entrained (42-50%), not a stable emulsion.",
+   "checked": "Record read through the database's API, 29 Nov 2026",
+   "citation": "NOAA Office of Response and Restoration; Environment and Climate Change Canada (2021). ADIOS Oil Database record EC01955: IFO 180. NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database. https://adios.orr.noaa.gov/oils/EC01955",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 139,
+     "text": "density = { value = 966.4, unit = \"kg/m3\", source = \"ref:adios_ec01955\" }  # 0.9664 g/mL at 15 C"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 144,
+     "text": "evaporation = { law = \"square-root\", a = -0.15, b = 0.013, most = 1.0, source = \"ref:adios_ec01955\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 145,
+     "text": "sources = [\"ref:adios_ec01955\", \"ref:fingas2013\"]"
+    }
+   ]
+  },
+  {
    "key": "adios_ad02153",
    "authors": "NOAA Office of Response and Restoration; Jokuty, P., et al. (the record's source, Environment Canada EE-165, 1999)",
    "year": 1999,
@@ -6335,22 +6418,22 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 140,
+     "line": 178,
      "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 145,
+     "line": 183,
      "text": "bod5_mg_l = { value = 190.0, source = \"ref:rossman2016\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 153,
+     "line": 191,
      "text": "mg_l = { value = 25.0, source = \"ref:rossman2016\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 162,
+     "line": 200,
      "text": "per_100ml = { value = 1.0e5, source = \"ref:rossman2016\", note = \"the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6\" }"
     }
    ]
@@ -6895,7 +6978,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 1046,
+     "line": 1047,
      "text": "ref:thomson1987; backward-time dispersion models, Flesch, Wilson and"
     },
     {
@@ -7563,7 +7646,7 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 340,
+     "line": 343,
      "text": "for its effective daily recovery capacity, ref:cfr33part154)."
     },
     {
@@ -7578,17 +7661,17 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 173,
+     "line": 211,
      "text": "(ref:cfr33part154, Appendix C 6.2.1). The default wait before they work is"
     },
     {
      "file": "substances/substances.toml",
-     "line": 180,
+     "line": 218,
      "text": "efficiency = { value = 0.20, source = \"ref:cfr33part154\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 181,
+     "line": 219,
      "text": "skim_delay_h = { value = 12.0, source = \"ref:cfr33part154\" }"
     }
    ]
@@ -7612,22 +7695,22 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 238,
+     "line": 276,
      "text": "methylmercury of its water (EPA's draft national factor, ref:epa2001mehg,"
     },
     {
      "file": "substances/substances.toml",
-     "line": 268,
+     "line": 306,
      "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 271,
+     "line": 309,
      "text": "factor_l_kg = { value = 2.7e6, source = \"ref:epa2001mehg\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 272,
+     "line": 310,
      "text": "criterion_mg_kg = { value = 0.3, source = \"ref:epa2001mehg\" }"
     }
    ]
@@ -7651,17 +7734,17 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 244,
+     "line": 282,
      "text": "EPA's chronic criterion (ref:epa2002criteria), which is for hardness 100 mg/L."
     },
     {
      "file": "substances/substances.toml",
-     "line": 254,
+     "line": 292,
      "text": "sources = [\"ref:allison2005\", \"ref:epa2002criteria\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 257,
+     "line": 295,
      "text": "criterion_ug_l = { value = 9.0, source = \"ref:epa2002criteria\" }"
     }
    ]
@@ -7685,27 +7768,27 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 283,
+     "line": 321,
      "text": "chronic benchmark for freshwater fish (ref:epa_opp_benchmarks)."
     },
     {
      "file": "substances/substances.toml",
-     "line": 293,
+     "line": 331,
      "text": "sources = [\"ref:ppdb_bifenthrin\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 299,
+     "line": 337,
      "text": "criterion_ug_l = { value = 0.004, source = \"ref:epa_opp_benchmarks\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 310,
+     "line": 348,
      "text": "sources = [\"ref:ppdb_chlorpyrifos\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 316,
+     "line": 354,
      "text": "criterion_ug_l = { value = 0.57, source = \"ref:epa_opp_benchmarks\" }"
     }
    ]
@@ -8225,6 +8308,11 @@
     {
      "file": "substances/substances.toml",
      "line": 100,
+     "text": "windage = { range = [0.01, 0.04], source = \"ref:zelenke2012\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 141,
      "text": "windage = { range = [0.01, 0.04], source = \"ref:zelenke2012\" }"
     }
    ]

@@ -1129,6 +1129,11 @@ impl Substance {
         self.w.windage = [lo.min(hi) as f32, lo.max(hi) as f32];
     }
 
+    /// Its windage is a leeway (#114): no Stokes drift is added to it.
+    pub fn leeway(&mut self) {
+        self.w.leeway = true;
+    }
+
     /// In a place of kind `kind` (`NetworkEngine::set_places`), it is taken
     /// up at `rate` m/s over the water's depth.
     pub fn areal(&mut self, kind: usize, rate: f64) {

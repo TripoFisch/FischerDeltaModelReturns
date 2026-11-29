@@ -277,7 +277,7 @@ export interface SubstanceLibrary {
 export interface SubstanceDef {
   id: string;
   name: string;
-  kind: "oil" | "sewage" | "nutrient" | "metal" | "pesticide";
+  kind: "oil" | "sewage" | "nutrient" | "metal" | "pesticide" | "debris";
   note: string;
   /** What the visitor gives: a volume, m³ (of the oil, or of the effluent). */
   amount: { unit: string; default: number };
@@ -285,6 +285,8 @@ export interface SubstanceDef {
   floats: boolean;
   /** What floats moves with this share of the wind besides the current, each parcel its own in the range (#114). */
   windage?: [number, number];
+  /** The windage is a leeway: the waves' drift is in it (#114). */
+  leeway?: boolean;
   evaporation?: { law: "logarithmic" | "square-root"; a: number; b: number; most: number };
   /** The share evaporated at which it starts forming an emulsion, and the most water that emulsion holds. */
   emulsion?: { onset: number; y_max: number };
