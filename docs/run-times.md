@@ -129,6 +129,8 @@ Neither is taken.
 
 - **The waste.** The radar hours were fetched afresh four times a day, though only the latest few were new.
 - **The fix.** `hfradar.fetch_cached` keeps them in the Bay folder (`hfradar.npz`). It asks only for the hours since the newest held, plus the last 6 again, since late radar data fill in.
+- **Measured afterwards (29 Nov, 12:41 UTC).** On a copy of the live cache (338 hours held, the newest 5.7 h old), the cached fetch asked for 11 hours rather than 338, and still took 138 s. The time is the server's: CoastWatch's ERDDAP takes about two minutes to answer a query on this dataset, however few hours it asks for. The cache saves the download but not the wait. Running the currents check off the Bay step's path is #129 (2.0).
+- **The first layered cycle (#122, 29 Nov 12:27 UTC).** The Bay step took 6 min 14 s, against about 3 min before. It re-fetched NOAA's hours once, for the layers.
 
 **The nightly hindcast.** The Delta hindcast took 337 s on 28 Nov. After HYDRO, its four runs side by side took:
 
