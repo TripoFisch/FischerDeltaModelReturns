@@ -131,3 +131,22 @@ The finest setting, 200 m, 20 s and θ 0.52 (7,326 points), stopped converging a
 - resolution (here).
 
 **The geometry.** DWR's input set already carries DSM2 v8.3's rebuilt cross-sections: the channel table's DX column, made with CSDP from the 2 m DEM and post-2009 surveys (Tom et al. 2023, ref:tom2023csdp). Tom et al. report net-flow skill at Old River at Bacon Island, but not at the gauges round Franks Tract.
+
+## 29 November 2026: #121, Franks Tract's breaches sized from the measured depth
+
+**Why.** The 2D trial above sized each opening as DWR's coefficient over the basin's mean depth from DWR's table, 3.3 m. Now each opening's width is that coefficient over the sounded water's mean depth at 0.5 m, within 300 m of its node (`network.BREACH_REACH`):
+- the depths are 1.6, 0.9, 1.7, 1.5, 1.6 and 2.6 m;
+- one opening has no soundings near it and takes the survey's mean, 2.0 m;
+- the openings come out 1–2 cells wide at 100 m, where before they were 1.
+
+**The window.** The 2021 barrier window, 80 days from 1 July 2021. Net flow, m³/s:
+
+| Station | Measured | HYDRO | Ours, DWR's pool | 2D, before | 2D, measured breaches |
+|---|---|---|---|---|---|
+| Dutch Slough at Jersey Island | −5.5 | +1.3 | +1.3 | +1.4 | +1.8 |
+| Holland Cut | +8.9 | −11.9 | −11.4 | −14.2 | −13.0 |
+| Old River at the San Joaquin | −13.2 | −59.3 | −57.8 | −59.6 | −60.2 |
+| Old River at Quimby Island | −6.6 | −31.1 | −29.9 | −29.4 | −30.6 |
+| Fisherman's Cut | −16.5 | −10.9 | −11.0 | −10.4 | −10.7 |
+
+**What it shows.** Wider, measured breaches move the gauges by about 1 m³/s. That was the last hypothesis for #41 that a run could test. #41 and #42 are closed as known misfits, shown on the experiments page.

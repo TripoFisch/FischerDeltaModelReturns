@@ -257,8 +257,8 @@ This net flow is driven by the tides, through the tract's openings, with no rive
 - They do not test the spreading maths written here. Measured dye clouds test that (`tools/validation/rhine_dye`).
 
 **Standing misfits.** Each is now seen in two years, so none is a feature of one year:
-- Old River at the San Joaquin's net flow: −60 to −66 m³/s modelled against −16 to −28 measured, in 2015 and 2021, with or without the barrier (#41). Its cause is in the next section.
-- Franks Tract to Bethel Island reading fresh with the barrier in, in 2015 and 2021. The model overstates the barrier's protection by about 200 µS/cm at Bethel Island (#42). The tract's overstated volume is not the cause (#123).
+- Old River at the San Joaquin's net flow: −60 to −66 m³/s modelled against −16 to −28 measured, in 2015 and 2021, with or without the barrier (#41). Closed as a known misfit on 29 Nov 2026. Ruled out, each by a run: the openings' in/out ratio, the tract in 2D, its surveyed volume, a finer grid, and measured breach widths (tools/validation/solver/README.md). It is shown on the experiments page.
+- Franks Tract to Bethel Island reading fresh with the barrier in, in 2015 and 2021. The model overstates the barrier's protection by about 200 µS/cm at Bethel Island (#42). The tract's overstated volume is not the cause (#123). It goes with #41's reversed circulation, and is closed with it as a known misfit (29 Nov 2026).
 - The western marsh (Suisun Slough) reading 1.9–2.5 mS/cm fresh with the gates operating, in 2018 and 2023 (#43).
 - The Sacramento River below Rio Vista reading 400–700 µS/cm salty, in 2018 and 2023 (#44).
 - Ryer Island reading about 1 mS/cm fresh, in 2018 and 2023 (#45, closed as a known misfit on 29 Nov 2026).
