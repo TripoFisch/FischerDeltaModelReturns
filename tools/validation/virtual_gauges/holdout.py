@@ -256,6 +256,29 @@ def row(cells: list[str]) -> str:
     return "| " + " | ".join(cells) + " |"
 
 
+def prefetch(cfg: dict, built: dict, rain: Rain, nwm: Nwm, workers: int = 8) -> None:
+    """Every storm's rain days and National Water Model chunks, fetched in parallel into the cache."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    days, chunks = set(), set()
+    for key, c in built.items():
+        for e in storms(usgs_daily(cfg[key]["usgs_site"])):
+            days |= {e[0] - dt.timedelta(days=SPIN_UP_DAYS - k) for k in range(SPIN_UP_DAYS)} | set(e)
+            if e[-1] <= NWM_END:
+                chunks.add((c["outlet_comid"], e[0] - dt.timedelta(days=3), e[-1]))
+    todo = sorted(d for d in days if not (CACHE / "stageiv" / f"{d:%Y%m%d}.json").exists())
+    print(f"prefetch: {len(todo)} rain days, {len(chunks)} model windows", file=sys.stderr, flush=True)
+    if todo:
+        rain.day(todo[0])  # the cells' masks, once
+        with ThreadPoolExecutor(workers) as ex:
+            list(ex.map(rain.day, todo[1:]))
+    nwm._ids()
+    if nwm.index is None:
+        nwm.index = {int(v): i for i, v in enumerate(nwm._ids())}
+    with ThreadPoolExecutor(workers) as ex:
+        list(ex.map(lambda w: nwm.daily(*w), sorted(chunks)))
+
+
 def main() -> int:
     global CACHE
     ap = argparse.ArgumentParser()
@@ -270,6 +293,7 @@ def main() -> int:
     if args.smap:
         wet = {(r[0], dt.date.fromisoformat(r[1])): float(r[2]) for r in csv.reader(args.smap.open(encoding="utf-8")) if r and r[0] != "catchment"}
     rain, nwm = Rain(built), Nwm()
+    prefetch(cfg, built, rain, nwm)
     rows, pooled, pooled_nwm, pooled_avg = [], [], [], []
     storm_rows = []
     for key, c in built.items():

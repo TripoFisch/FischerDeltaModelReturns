@@ -92,3 +92,28 @@ def test_forecast_rain_is_spread_over_its_period():
     _, d = nw.parse_nws_forecast(props)
     t = timegm((2026, 11, 29, 12, 0, 0))
     assert d["precipitation"] == {t + k * 3600: pytest.approx(1.0) for k in range(6)}
+
+
+def test_a_virtual_gauge_from_the_store_rain_then_forecast_then_none():
+    from pathlib import Path
+
+    from fdmr_runner import virtual
+    from fdmr_store import Store, Value
+
+    region = Path(__file__).resolve().parents[2] / "regions" / "sf-bay-delta"
+    g = next(x for x in virtual.load(region) if x["id"] == "badger-creek")
+    st = Store()
+    day0 = timegm((2026, 1, 10, 12, 0, 0))
+    st.put_values("nws-precip", virtual.site(g), "precipitation_24h", "mm", [Value(day0, 60.0), Value(day0 + 86_400, 40.0)])
+    st.put_values("smap", virtual.site(g), "soil_moisture_rootzone_percentile", "%", [Value(day0 - 86_400 * 2, 80.0)])
+    f = g["catchment"]["forecast"]
+    st.put_values("nws-forecast", f"{f['office']}/{f['x']},{f['y']}", "precipitation", "mm",
+                  [Value(day0 + 86_400 + k * 3600, 2.0) for k in range(6)])
+    now = day0 + 86_400 + 3600
+    q, entry = virtual.series(st, g, day0 - 2 * 86_400, 900, 6 * 96, now)
+    assert len(q) == 6 * 96 and max(q) > 1.0 and min(q) >= 0.0
+    assert q[0] == 0.0  # before the rain, nothing: storm runoff only
+    assert entry["estimate"] and "forecast rain" in entry["how"]
+    # A hindcast reads no forecast rain.
+    _, h = virtual.series(st, g, day0 - 2 * 86_400, 900, 6 * 96, now, hindcast=True)
+    assert "no rain forecast" in h["how"]
