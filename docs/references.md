@@ -502,6 +502,16 @@ Used in:
 - `python/fdmr_plugins/registry.py:51`: "Lag-and-route as in standard hydrological routing texts (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988)",
 - `python/fdmr_plugins/registry.py:69`: "days after each fit, which it never saw (fdmr_runner.ledger); the travel-time law as lag-and-route (ref:chow1988)",
 
+## cdip142
+
+Coastal Data Information Program (CDIP), Scripps Institution of Oceanography (2026). Station 142 (NDBC 46237), San Francisco Bar: real-time directional waves, sea temperature and surface current. https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/realtime/142p1_rt.nc.html
+
+Checked: Read 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/offshore_sources.toml:61`: 5. Waves. The San Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142):
+
 ## csanady1982
 
 Csanady, G. T. (1982). Circulation in the Coastal Ocean. D. Reidel, Dordrecht (Environmental Fluid Mechanics 2). https://doi.org/10.1007/978-94-017-1041-1
@@ -590,6 +600,18 @@ Checked: Crossref record of the DOI, 28 Nov 2026
 Used in:
 
 - `python/fdmr_runner/pool_water.py:15`: (Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's
+
+## egbert2002
+
+Egbert, G. D., and Erofeeva, S. Y. (2002). Efficient inverse modeling of barotropic ocean tides. Journal of Atmospheric and Oceanic Technology 19(2), 183-204. https://doi.org/10.1175/1520-0426(2002)019<0183:EIMOBO>2.0.CO;2
+
+*OTIS, the tidal inversion behind the regional West Coast 2010 solution SFBOFS's boundary tides come from.*
+
+Checked: Crossref record of the DOI, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/offshore_sources.toml:9`: degree, eight constituents, ref:egbert2002 for OTIS; Sa and Ssa from the
 
 ## elder1959
 
@@ -877,6 +899,18 @@ Used in:
 - `python/fdmr_plugins/fvcom/correct.py:329`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
 - `python/fdmr_runner/bay.py:651`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
 
+## kurapov2022
+
+Kurapov, A. L., Seroka, G., and others (2022). Implementation of the West Coast Operational Forecast System (WCOFS) and the Semi-Operational Nowcast/Forecast Skill Assessment. NOAA Technical Report NOS CO-OPS 097, Silver Spring, MD. https://tidesandcurrents.noaa.gov/ofs/publications/CO-OPS_Techrpt_097_WCOFS_2022.pdf
+
+*The full author list is on the report's title page.*
+
+Checked: PDF read 29 Nov 2026 (forcing and data assimilation)
+
+Used in:
+
+- `regions/sf-bay-delta/offshore_sources.toml:34`: 2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):
+
 ## kurobe2022
 
 Kurobe, T., Lehman, P. W., Lesmeister, S., and Teh, S. J. (2022). Cyanobacteria abundance, cyanotoxin concentration, and water quality data for the upper San Francisco Estuary, California, USA: 2014-2019. Environmental Data Initiative; package edi.1076.1; Creative Commons Attribution (CC BY 4.0). https://doi.org/10.6073/pasta/b4e180cb925266171285375a3e202635
@@ -923,7 +957,7 @@ Used in:
 
 - `python/fdmr_plugins/fvcom/extend.py:18`: Magnell and Winant 1993, ref:largier1993, off northern California, where they
 - `python/fdmr_plugins/registry.py:147`: "the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), "
-- `regions/sf-bay-delta/bay.toml:31`: off northern California (ref:largier1993); every refit scores it, and the
+- `regions/sf-bay-delta/bay.toml:34`: off northern California (ref:largier1993); every refit scores it, and the
 
 ## lehman2005
 
@@ -1198,6 +1232,16 @@ Used in:
 - `regions/sf-bay-delta/blocks/tuolumne.toml:27`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
 - `tools/validation/solver/README.md:392`: Stockton airport.** The nearest station already in the store is Stockton airport's ASOS (GHCNh USW00023237, ref:ghcnh), 37 km east-southeast of the tract.
 
+## gfswave
+
+NOAA National Centers for Environmental Prediction (NCEP) (2026). GFS-Wave (WAVEWATCH III) gridded forecasts, West Coast 1/6 degree grid (wcoast.0p16), GRIB2, on the NOAA Open Data Dissemination program (AWS) and NOMADS. https://noaa-gfs-bdp-pds.s3.amazonaws.com/index.html
+
+Checked: Listing and GRIB2 index read 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/offshore_sources.toml:66`: ref:gfswave) West Coast grid, GRIB2, 1/6 degree (about 5 x 7 points over
+
 ## ndbc
 
 NOAA National Data Buoy Center (2026). Real-time station data (standard meteorological files). https://www.ndbc.noaa.gov/
@@ -1223,6 +1267,30 @@ Used in:
 - `python/fdmr_adapters/ncat.py:5`: References: ref:ngs_ncat (references.toml). Public domain (NOAA).
 - `python/fdmr_runner/flood_build.py:13`: NOAA's NCAT (VERTCON; ref:ngs_ncat). On a network reach, the gauge's
 - `regions/sf-bay-delta/flood_stages.toml:10`: gauge stated on NGVD29, NOAA's NCAT shift (VERTCON, ref:ngs_ncat) at the
+
+## tin13_41
+
+NOAA National Ocean Service (2013). Technical Implementation Notice 13-41 Amended: Implementation of the San Francisco Bay Operational Forecast System (effective 11 March 2014). https://tidesandcurrents.noaa.gov/ofs/publications/tin13-41sfbofs_aaa.pdf
+
+Checked: PDF read 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/offshore_sources.toml:19`: page (ref:sfbofs_info), the implementation notice (ref:tin13_41) and the
+
+## sfbofs_ctl
+
+NOAA National Ocean Service and NCEP Central Operations (2026). nosofs v3.6.18 operational code: SFBOFS control, open-boundary and FVCOM namelist files (fix/sfbofs). https://www.nco.ncep.noaa.gov/pmb/codes/nwprod/nosofs.v3.6.18/fix/sfbofs/
+
+*sfbofs.ctl: DBASE_WL and DBASE_TS = RTOFS, DBASE_MET = RRFS, CREATE_TIDEFORCING = 0; sfbofs.fvcom.nml: elevation forcing and T/S nudging only, OBC_MEANFLOW = F, NESTING_ON = F; sfbofs.obc.ctl: 105 boundary nodes, each corrected by Point Reyes (9415020) at weight 1.00.*
+
+Checked: Files read 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/bay.toml:26`: the boundary's tilt (#105, ref:sfbofs_ctl; regions/sf-bay-delta/offshore_sources.toml). Regressed on the pseudo-stress of
+- `regions/sf-bay-delta/bay.toml:428`: offset (#105, ref:sfbofs_ctl), so there the check of the slow level is not
+- `regions/sf-bay-delta/offshore_sources.toml:18`: Sources: the operational code's control files (ref:sfbofs_ctl), NOAA's model
 
 ## noaa_coops
 
@@ -1263,6 +1331,48 @@ Used in:
 - `python/fdmr_plugins/registry.py:137`: "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)", "fdmr_plugins.fvcom")],
 - `regions/sf-bay-delta/blocks/bay.toml:23`: forecast_hours = { file = "bay.toml", at = "forecast_hours", unit = "h", source = "ref:noaa_ofs" }
 - `regions/sf-bay-delta/blocks/bay.toml:25`: extension = { file = "bay.toml", at = "extension", source = ["ref:noaa_ofs", "ref:cdec"] }
+
+## sfbofs_info
+
+NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). San Francisco Bay Operational Forecast System (SFBOFS): model information. https://tidesandcurrents.noaa.gov/ofs/sfbofs/sfbofs_info.html
+
+Checked: Page read 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/offshore_sources.toml:19`: page (ref:sfbofs_info), the implementation notice (ref:tin13_41) and the
+
+## sfports_currents
+
+NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). San Francisco Bay PORTS current meters, CO-OPS Data and Metadata APIs. https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=currents
+
+Checked: Station list and each one's latest data read 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/offshore_sources.toml:77`: 6. Current meters (CO-OPS's San Francisco Bay PORTS, ref:sfports_currents):
+
+## wcofs
+
+NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). West Coast Operational Forecast System (WCOFS), ROMS field, surface (2ds) and regular-grid files, on the NOAA Open Data Dissemination program (AWS). https://noaa-nos-ofs-pds.s3.amazonaws.com/index.html#wcofs/
+
+*netCDF-4/HDF5, uncompressed chunks: 3D (1, 14, 339, 116), 2D one chunk each; one 03z cycle a day, fields n003-n024 and f003-f072 three-hourly, 2ds hourly.*
+
+Checked: Headers read by byte range, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/offshore_sources.toml:34`: 2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):
+
+## wcofs_thredds
+
+NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). CO-OPS THREDDS: WCOFS model files by OPeNDAP (about the last 30 days). https://opendap.co-ops.nos.noaa.gov/thredds/catalog/NOAA/WCOFS/MODELS/catalog.html
+
+Checked: OPeNDAP subsets of a fields and a 2ds file read 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/offshore_sources.toml:42`: OPeNDAP from CO-OPS's THREDDS (ref:wcofs_thredds; about the last 30 days,
 
 ## nwps
 
@@ -1421,7 +1531,7 @@ Used in:
 - `python/fdmr_runner/water_audit.py:446`: f"(ref:osm; {a['attribution']}), in the box {', '.join(f'{x:.3f}' for x in a['bbox'])} (west, south, east, north).",
 - `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/region.toml:82`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
-- `regions/sf-bay-delta/bay.toml:109`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
+- `regions/sf-bay-delta/bay.toml:112`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
 - `regions/sf-bay-delta/dsm2.toml:491`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 
 ## opera_dswx_s1
@@ -1434,6 +1544,16 @@ Used in:
 
 - `python/fdmr_adapters/opera.py:15`: References: ref:opera_dswx_s1 (references.toml).
 - `python/fdmr_runner/water_extent.py:95`: px_km2 = dx * dx / 1e6  # one pixel, km2, at the tiles' own size (30 m for OPERA DSWx-S1, ref:opera_dswx_s1)
+
+## ww3_global_erddap
+
+Pacific Islands Ocean Observing System (PacIOOS); NOAA NCEP (2026). WaveWatch III Global Wave Model, 0.5 degree (ERDDAP dataset ww3_global). https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.html
+
+Checked: Metadata read 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/offshore_sources.toml:68`: 384 h; the global 0.5 degree WW3 on ERDDAP (ref:ww3_global_erddap) only as an
 
 ## partheniades1965
 
@@ -1468,6 +1588,16 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:145`: "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; "
+
+## peng2014
+
+Peng, M., Schmalz, R. A., Jr., Zhang, A., and Aikman, F., III (2014). Towards the Development of the National Ocean Service San Francisco Bay Operational Forecast System. Journal of Marine Science and Engineering 2(1), 247-286. https://doi.org/10.3390/jmse2010247
+
+Checked: Crossref record of the DOI, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/offshore_sources.toml:20`: technical reports (ref:schmalz2014; ref:peng2014). The notice names Foreman's
 
 ## rath2025salt
 
@@ -1560,6 +1690,16 @@ Used in:
 - `regions/sf-bay-delta/vegetation.toml:12`: 1/m, the flow losing alpha |u| u (ref:schism_vegetation), applied over the
 - `regions/sf-bay-delta/vegetation.toml:23`: drag = { value = 0.06, unit = "1/m", source = ["ref:dwr_bdschism_vegetation", "ref:schism_vegetation"] }  # 0.02 m x 30 per m2 x 0.20 / 2
 - `tools/validation/solver/README.md:407`: The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):
+
+## schmalz2014
+
+Schmalz, R. A., Jr. (2014). Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS). NOAA Technical Report NOS CS 34, Silver Spring, MD. https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf
+
+Checked: PDF read 29 Nov 2026 (the boundary conditions)
+
+Used in:
+
+- `regions/sf-bay-delta/offshore_sources.toml:20`: technical reports (ref:schmalz2014; ref:peng2014). The notice names Foreman's
 
 ## schoellhamer2017
 
@@ -1756,7 +1896,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/bay.toml:443`: ref:terrill2006). It covers the
+- `regions/sf-bay-delta/bay.toml:449`: ref:terrill2006). It covers the
 
 ## tom2023csdp
 
@@ -1940,7 +2080,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/hfradar.py:9`: References: ref:hfradar (references.toml).
-- `regions/sf-bay-delta/bay.toml:442`: for legal use"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,
+- `regions/sf-bay-delta/bay.toml:448`: for legal use"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,
 
 ## unesco1981
 

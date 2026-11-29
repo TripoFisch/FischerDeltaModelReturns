@@ -1174,6 +1174,23 @@
    ]
   },
   {
+   "key": "cdip142",
+   "authors": "Coastal Data Information Program (CDIP), Scripps Institution of Oceanography",
+   "year": 2026,
+   "title": "Station 142 (NDBC 46237), San Francisco Bar: real-time directional waves, sea temperature and surface current",
+   "kind": "data",
+   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/realtime/142p1_rt.nc.html",
+   "checked": "Read 29 Nov 2026",
+   "citation": "Coastal Data Information Program (CDIP), Scripps Institution of Oceanography (2026). Station 142 (NDBC 46237), San Francisco Bar: real-time directional waves, sea temperature and surface current. https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/realtime/142p1_rt.nc.html",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 61,
+     "text": "5. Waves. The San Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142):"
+    }
+   ]
+  },
+  {
    "key": "csanady1982",
    "authors": "Csanady, G. T.",
    "year": 1982,
@@ -1352,6 +1369,25 @@
      "file": "python/fdmr_runner/pool_water.py",
      "line": 15,
      "text": "(Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's"
+    }
+   ]
+  },
+  {
+   "key": "egbert2002",
+   "authors": "Egbert, G. D., and Erofeeva, S. Y.",
+   "year": 2002,
+   "title": "Efficient inverse modeling of barotropic ocean tides",
+   "kind": "paper",
+   "in": "Journal of Atmospheric and Oceanic Technology 19(2), 183-204",
+   "doi": "10.1175/1520-0426(2002)019<0183:EIMOBO>2.0.CO;2",
+   "note": "OTIS, the tidal inversion behind the regional West Coast 2010 solution SFBOFS's boundary tides come from.",
+   "checked": "Crossref record of the DOI, 29 Nov 2026",
+   "citation": "Egbert, G. D., and Erofeeva, S. Y. (2002). Efficient inverse modeling of barotropic ocean tides. Journal of Atmospheric and Oceanic Technology 19(2), 183-204. https://doi.org/10.1175/1520-0426(2002)019<0183:EIMOBO>2.0.CO;2",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 9,
+     "text": "degree, eight constituents, ref:egbert2002 for OTIS; Sa and Ssa from the"
     }
    ]
   },
@@ -2008,6 +2044,25 @@
    ]
   },
   {
+   "key": "kurapov2022",
+   "authors": "Kurapov, A. L., Seroka, G., and others",
+   "year": 2022,
+   "title": "Implementation of the West Coast Operational Forecast System (WCOFS) and the Semi-Operational Nowcast/Forecast Skill Assessment",
+   "kind": "report",
+   "in": "NOAA Technical Report NOS CO-OPS 097, Silver Spring, MD",
+   "url": "https://tidesandcurrents.noaa.gov/ofs/publications/CO-OPS_Techrpt_097_WCOFS_2022.pdf",
+   "note": "The full author list is on the report's title page.",
+   "checked": "PDF read 29 Nov 2026 (forcing and data assimilation)",
+   "citation": "Kurapov, A. L., Seroka, G., and others (2022). Implementation of the West Coast Operational Forecast System (WCOFS) and the Semi-Operational Nowcast/Forecast Skill Assessment. NOAA Technical Report NOS CO-OPS 097, Silver Spring, MD. https://tidesandcurrents.noaa.gov/ofs/publications/CO-OPS_Techrpt_097_WCOFS_2022.pdf",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 34,
+     "text": "2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):"
+    }
+   ]
+  },
+  {
    "key": "kurobe2022",
    "authors": "Kurobe, T., Lehman, P. W., Lesmeister, S., and Teh, S. J.",
    "year": 2022,
@@ -2105,7 +2160,7 @@
     },
     {
      "file": "regions/sf-bay-delta/bay.toml",
-     "line": 31,
+     "line": 34,
      "text": "off northern California (ref:largier1993); every refit scores it, and the"
     }
    ]
@@ -2793,6 +2848,23 @@
    ]
   },
   {
+   "key": "gfswave",
+   "authors": "NOAA National Centers for Environmental Prediction (NCEP)",
+   "year": 2026,
+   "title": "GFS-Wave (WAVEWATCH III) gridded forecasts, West Coast 1/6 degree grid (wcoast.0p16), GRIB2, on the NOAA Open Data Dissemination program (AWS) and NOMADS",
+   "kind": "data",
+   "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/index.html",
+   "checked": "Listing and GRIB2 index read 29 Nov 2026",
+   "citation": "NOAA National Centers for Environmental Prediction (NCEP) (2026). GFS-Wave (WAVEWATCH III) gridded forecasts, West Coast 1/6 degree grid (wcoast.0p16), GRIB2, on the NOAA Open Data Dissemination program (AWS) and NOMADS. https://noaa-gfs-bdp-pds.s3.amazonaws.com/index.html",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 66,
+     "text": "ref:gfswave) West Coast grid, GRIB2, 1/6 degree (about 5 x 7 points over"
+    }
+   ]
+  },
+  {
    "key": "ndbc",
    "authors": "NOAA National Data Buoy Center",
    "year": 2026,
@@ -2844,6 +2916,51 @@
      "file": "regions/sf-bay-delta/flood_stages.toml",
      "line": 10,
      "text": "gauge stated on NGVD29, NOAA's NCAT shift (VERTCON, ref:ngs_ncat) at the"
+    }
+   ]
+  },
+  {
+   "key": "tin13_41",
+   "authors": "NOAA National Ocean Service",
+   "year": 2013,
+   "title": "Technical Implementation Notice 13-41 Amended: Implementation of the San Francisco Bay Operational Forecast System (effective 11 March 2014)",
+   "kind": "report",
+   "url": "https://tidesandcurrents.noaa.gov/ofs/publications/tin13-41sfbofs_aaa.pdf",
+   "checked": "PDF read 29 Nov 2026",
+   "citation": "NOAA National Ocean Service (2013). Technical Implementation Notice 13-41 Amended: Implementation of the San Francisco Bay Operational Forecast System (effective 11 March 2014). https://tidesandcurrents.noaa.gov/ofs/publications/tin13-41sfbofs_aaa.pdf",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 19,
+     "text": "page (ref:sfbofs_info), the implementation notice (ref:tin13_41) and the"
+    }
+   ]
+  },
+  {
+   "key": "sfbofs_ctl",
+   "authors": "NOAA National Ocean Service and NCEP Central Operations",
+   "year": 2026,
+   "title": "nosofs v3.6.18 operational code: SFBOFS control, open-boundary and FVCOM namelist files (fix/sfbofs)",
+   "kind": "software",
+   "url": "https://www.nco.ncep.noaa.gov/pmb/codes/nwprod/nosofs.v3.6.18/fix/sfbofs/",
+   "note": "sfbofs.ctl: DBASE_WL and DBASE_TS = RTOFS, DBASE_MET = RRFS, CREATE_TIDEFORCING = 0; sfbofs.fvcom.nml: elevation forcing and T/S nudging only, OBC_MEANFLOW = F, NESTING_ON = F; sfbofs.obc.ctl: 105 boundary nodes, each corrected by Point Reyes (9415020) at weight 1.00.",
+   "checked": "Files read 29 Nov 2026",
+   "citation": "NOAA National Ocean Service and NCEP Central Operations (2026). nosofs v3.6.18 operational code: SFBOFS control, open-boundary and FVCOM namelist files (fix/sfbofs). https://www.nco.ncep.noaa.gov/pmb/codes/nwprod/nosofs.v3.6.18/fix/sfbofs/",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/bay.toml",
+     "line": 26,
+     "text": "the boundary's tilt (#105, ref:sfbofs_ctl; regions/sf-bay-delta/offshore_sources.toml). Regressed on the pseudo-stress of"
+    },
+    {
+     "file": "regions/sf-bay-delta/bay.toml",
+     "line": 428,
+     "text": "offset (#105, ref:sfbofs_ctl), so there the check of the slow level is not"
+    },
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 18,
+     "text": "Sources: the operational code's control files (ref:sfbofs_ctl), NOAA's model"
     }
    ]
   },
@@ -2936,6 +3053,75 @@
      "file": "regions/sf-bay-delta/blocks/bay.toml",
      "line": 25,
      "text": "extension = { file = \"bay.toml\", at = \"extension\", source = [\"ref:noaa_ofs\", \"ref:cdec\"] }"
+    }
+   ]
+  },
+  {
+   "key": "sfbofs_info",
+   "authors": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)",
+   "year": 2026,
+   "title": "San Francisco Bay Operational Forecast System (SFBOFS): model information",
+   "kind": "web",
+   "url": "https://tidesandcurrents.noaa.gov/ofs/sfbofs/sfbofs_info.html",
+   "checked": "Page read 29 Nov 2026",
+   "citation": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). San Francisco Bay Operational Forecast System (SFBOFS): model information. https://tidesandcurrents.noaa.gov/ofs/sfbofs/sfbofs_info.html",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 19,
+     "text": "page (ref:sfbofs_info), the implementation notice (ref:tin13_41) and the"
+    }
+   ]
+  },
+  {
+   "key": "sfports_currents",
+   "authors": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)",
+   "year": 2026,
+   "title": "San Francisco Bay PORTS current meters, CO-OPS Data and Metadata APIs",
+   "kind": "data",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=currents",
+   "checked": "Station list and each one's latest data read 29 Nov 2026",
+   "citation": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). San Francisco Bay PORTS current meters, CO-OPS Data and Metadata APIs. https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=currents",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 77,
+     "text": "6. Current meters (CO-OPS's San Francisco Bay PORTS, ref:sfports_currents):"
+    }
+   ]
+  },
+  {
+   "key": "wcofs",
+   "authors": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)",
+   "year": 2026,
+   "title": "West Coast Operational Forecast System (WCOFS), ROMS field, surface (2ds) and regular-grid files, on the NOAA Open Data Dissemination program (AWS)",
+   "kind": "data",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/index.html#wcofs/",
+   "note": "netCDF-4/HDF5, uncompressed chunks: 3D (1, 14, 339, 116), 2D one chunk each; one 03z cycle a day, fields n003-n024 and f003-f072 three-hourly, 2ds hourly.",
+   "checked": "Headers read by byte range, 29 Nov 2026",
+   "citation": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). West Coast Operational Forecast System (WCOFS), ROMS field, surface (2ds) and regular-grid files, on the NOAA Open Data Dissemination program (AWS). https://noaa-nos-ofs-pds.s3.amazonaws.com/index.html#wcofs/",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 34,
+     "text": "2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):"
+    }
+   ]
+  },
+  {
+   "key": "wcofs_thredds",
+   "authors": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)",
+   "year": 2026,
+   "title": "CO-OPS THREDDS: WCOFS model files by OPeNDAP (about the last 30 days)",
+   "kind": "data",
+   "url": "https://opendap.co-ops.nos.noaa.gov/thredds/catalog/NOAA/WCOFS/MODELS/catalog.html",
+   "checked": "OPeNDAP subsets of a fields and a 2ds file read 29 Nov 2026",
+   "citation": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). CO-OPS THREDDS: WCOFS model files by OPeNDAP (about the last 30 days). https://opendap.co-ops.nos.noaa.gov/thredds/catalog/NOAA/WCOFS/MODELS/catalog.html",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 42,
+     "text": "OPeNDAP from CO-OPS's THREDDS (ref:wcofs_thredds; about the last 30 days,"
     }
    ]
   },
@@ -3450,7 +3636,7 @@
     },
     {
      "file": "regions/sf-bay-delta/bay.toml",
-     "line": 109,
+     "line": 112,
      "text": "OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to"
     },
     {
@@ -3480,6 +3666,23 @@
      "file": "python/fdmr_runner/water_extent.py",
      "line": 95,
      "text": "px_km2 = dx * dx / 1e6  # one pixel, km2, at the tiles' own size (30 m for OPERA DSWx-S1, ref:opera_dswx_s1)"
+    }
+   ]
+  },
+  {
+   "key": "ww3_global_erddap",
+   "authors": "Pacific Islands Ocean Observing System (PacIOOS); NOAA NCEP",
+   "year": 2026,
+   "title": "WaveWatch III Global Wave Model, 0.5 degree (ERDDAP dataset ww3_global)",
+   "kind": "data",
+   "url": "https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.html",
+   "checked": "Metadata read 29 Nov 2026",
+   "citation": "Pacific Islands Ocean Observing System (PacIOOS); NOAA NCEP (2026). WaveWatch III Global Wave Model, 0.5 degree (ERDDAP dataset ww3_global). https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.html",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 68,
+     "text": "384 h; the global 0.5 degree WW3 on ERDDAP (ref:ww3_global_erddap) only as an"
     }
    ]
   },
@@ -3554,6 +3757,24 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 145,
      "text": "\"Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; \""
+    }
+   ]
+  },
+  {
+   "key": "peng2014",
+   "authors": "Peng, M., Schmalz, R. A., Jr., Zhang, A., and Aikman, F., III",
+   "year": 2014,
+   "title": "Towards the Development of the National Ocean Service San Francisco Bay Operational Forecast System",
+   "kind": "paper",
+   "in": "Journal of Marine Science and Engineering 2(1), 247-286",
+   "doi": "10.3390/jmse2010247",
+   "checked": "Crossref record of the DOI, 29 Nov 2026",
+   "citation": "Peng, M., Schmalz, R. A., Jr., Zhang, A., and Aikman, F., III (2014). Towards the Development of the National Ocean Service San Francisco Bay Operational Forecast System. Journal of Marine Science and Engineering 2(1), 247-286. https://doi.org/10.3390/jmse2010247",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 20,
+     "text": "technical reports (ref:schmalz2014; ref:peng2014). The notice names Foreman's"
     }
    ]
   },
@@ -3752,6 +3973,24 @@
      "file": "tools/validation/solver/README.md",
      "line": 407,
      "text": "The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):"
+    }
+   ]
+  },
+  {
+   "key": "schmalz2014",
+   "authors": "Schmalz, R. A., Jr.",
+   "year": 2014,
+   "title": "Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS)",
+   "kind": "report",
+   "in": "NOAA Technical Report NOS CS 34, Silver Spring, MD",
+   "url": "https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf",
+   "checked": "PDF read 29 Nov 2026 (the boundary conditions)",
+   "citation": "Schmalz, R. A., Jr. (2014). Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS). NOAA Technical Report NOS CS 34, Silver Spring, MD. https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/offshore_sources.toml",
+     "line": 20,
+     "text": "technical reports (ref:schmalz2014; ref:peng2014). The notice names Foreman's"
     }
    ]
   },
@@ -4143,7 +4382,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/bay.toml",
-     "line": 443,
+     "line": 449,
      "text": "ref:terrill2006). It covers the"
     }
    ]
@@ -4635,7 +4874,7 @@
     },
     {
      "file": "regions/sf-bay-delta/bay.toml",
-     "line": 442,
+     "line": 448,
      "text": "for legal use\"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,"
     }
    ]

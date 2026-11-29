@@ -20,7 +20,10 @@ fit_every_h = 2
 outflow = { source = "cdec", site = "DTO", duration = "D", parameter = "net_outflow" }
 
 # The wind term (issue #106; fdmr_plugins.fvcom.extend): offshore the current
-# that is not tide is mostly the wind's. Regressed on the pseudo-stress of
+# that is not tide is mostly the wind's. In NOAA's model all the more so: no
+# current is imposed at its ocean boundary, only the level, so its offshore
+# currents that are not tide are made inside it by its wind, its density and
+# the boundary's tilt (#105, ref:sfbofs_ctl; regions/sf-bay-delta/offshore_sources.toml). Regressed on the pseudo-stress of
 # NOAA's own forecast wind (the wind its currents were driven by, kept with
 # every archived hour) at NDBC buoy 46026's place, 18 nmi west of the Gate
 # (position: NDBC's station page). Past NOAA's 48 hours the wind there is the
@@ -420,7 +423,10 @@ duration = "D"
 # Point Reyes, on the open coast inside NOAA's ocean part, and the Golden Gate
 # beside it for comparison. Each hourly series is taken about its own mean, as
 # the datums differ (the station's MLLW, the model's own); both are fetched
-# for the map (overlays.toml). Positions: CO-OPS's station metadata.
+# for the map (overlays.toml). Positions: CO-OPS's station metadata. NOAA
+# shifts its whole open boundary's subtidal level by Point Reyes's measured
+# offset (#105, ref:sfbofs_ctl), so there the check of the slow level is not
+# independent; the tide's is.
 [[level_checks]]
 name = "Point Reyes (NOAA 9415020)"
 source = "noaa-tides"

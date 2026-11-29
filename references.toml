@@ -163,6 +163,118 @@ kind = "data"
 url = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ucsdHfrW500.html"
 checked = "Read live by the model runner, 26 Nov 2026"
 
+[sfbofs_ctl]
+authors = "NOAA National Ocean Service and NCEP Central Operations"
+year = 2026
+title = "nosofs v3.6.18 operational code: SFBOFS control, open-boundary and FVCOM namelist files (fix/sfbofs)"
+kind = "software"
+url = "https://www.nco.ncep.noaa.gov/pmb/codes/nwprod/nosofs.v3.6.18/fix/sfbofs/"
+note = "sfbofs.ctl: DBASE_WL and DBASE_TS = RTOFS, DBASE_MET = RRFS, CREATE_TIDEFORCING = 0; sfbofs.fvcom.nml: elevation forcing and T/S nudging only, OBC_MEANFLOW = F, NESTING_ON = F; sfbofs.obc.ctl: 105 boundary nodes, each corrected by Point Reyes (9415020) at weight 1.00."
+checked = "Files read 29 Nov 2026"
+
+[sfbofs_info]
+authors = "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)"
+year = 2026
+title = "San Francisco Bay Operational Forecast System (SFBOFS): model information"
+kind = "web"
+url = "https://tidesandcurrents.noaa.gov/ofs/sfbofs/sfbofs_info.html"
+checked = "Page read 29 Nov 2026"
+
+[tin13_41]
+authors = "NOAA National Ocean Service"
+year = 2013
+title = "Technical Implementation Notice 13-41 Amended: Implementation of the San Francisco Bay Operational Forecast System (effective 11 March 2014)"
+kind = "report"
+url = "https://tidesandcurrents.noaa.gov/ofs/publications/tin13-41sfbofs_aaa.pdf"
+checked = "PDF read 29 Nov 2026"
+
+[schmalz2014]
+authors = "Schmalz, R. A., Jr."
+year = 2014
+title = "Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS)"
+kind = "report"
+in = "NOAA Technical Report NOS CS 34, Silver Spring, MD"
+url = "https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf"
+checked = "PDF read 29 Nov 2026 (the boundary conditions)"
+
+[peng2014]
+authors = "Peng, M., Schmalz, R. A., Jr., Zhang, A., and Aikman, F., III"
+year = 2014
+title = "Towards the Development of the National Ocean Service San Francisco Bay Operational Forecast System"
+kind = "paper"
+in = "Journal of Marine Science and Engineering 2(1), 247-286"
+doi = "10.3390/jmse2010247"
+checked = "Crossref record of the DOI, 29 Nov 2026"
+
+[egbert2002]
+authors = "Egbert, G. D., and Erofeeva, S. Y."
+year = 2002
+title = "Efficient inverse modeling of barotropic ocean tides"
+kind = "paper"
+in = "Journal of Atmospheric and Oceanic Technology 19(2), 183-204"
+doi = "10.1175/1520-0426(2002)019<0183:EIMOBO>2.0.CO;2"
+note = "OTIS, the tidal inversion behind the regional West Coast 2010 solution SFBOFS's boundary tides come from."
+checked = "Crossref record of the DOI, 29 Nov 2026"
+
+[wcofs]
+authors = "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)"
+year = 2026
+title = "West Coast Operational Forecast System (WCOFS), ROMS field, surface (2ds) and regular-grid files, on the NOAA Open Data Dissemination program (AWS)"
+kind = "data"
+url = "https://noaa-nos-ofs-pds.s3.amazonaws.com/index.html#wcofs/"
+note = "netCDF-4/HDF5, uncompressed chunks: 3D (1, 14, 339, 116), 2D one chunk each; one 03z cycle a day, fields n003-n024 and f003-f072 three-hourly, 2ds hourly."
+checked = "Headers read by byte range, 29 Nov 2026"
+
+[wcofs_thredds]
+authors = "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)"
+year = 2026
+title = "CO-OPS THREDDS: WCOFS model files by OPeNDAP (about the last 30 days)"
+kind = "data"
+url = "https://opendap.co-ops.nos.noaa.gov/thredds/catalog/NOAA/WCOFS/MODELS/catalog.html"
+checked = "OPeNDAP subsets of a fields and a 2ds file read 29 Nov 2026"
+
+[kurapov2022]
+authors = "Kurapov, A. L., Seroka, G., and others"
+year = 2022
+title = "Implementation of the West Coast Operational Forecast System (WCOFS) and the Semi-Operational Nowcast/Forecast Skill Assessment"
+kind = "report"
+in = "NOAA Technical Report NOS CO-OPS 097, Silver Spring, MD"
+url = "https://tidesandcurrents.noaa.gov/ofs/publications/CO-OPS_Techrpt_097_WCOFS_2022.pdf"
+note = "The full author list is on the report's title page."
+checked = "PDF read 29 Nov 2026 (forcing and data assimilation)"
+
+[cdip142]
+authors = "Coastal Data Information Program (CDIP), Scripps Institution of Oceanography"
+year = 2026
+title = "Station 142 (NDBC 46237), San Francisco Bar: real-time directional waves, sea temperature and surface current"
+kind = "data"
+url = "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/realtime/142p1_rt.nc.html"
+checked = "Read 29 Nov 2026"
+
+[gfswave]
+authors = "NOAA National Centers for Environmental Prediction (NCEP)"
+year = 2026
+title = "GFS-Wave (WAVEWATCH III) gridded forecasts, West Coast 1/6 degree grid (wcoast.0p16), GRIB2, on the NOAA Open Data Dissemination program (AWS) and NOMADS"
+kind = "data"
+url = "https://noaa-gfs-bdp-pds.s3.amazonaws.com/index.html"
+checked = "Listing and GRIB2 index read 29 Nov 2026"
+
+[ww3_global_erddap]
+authors = "Pacific Islands Ocean Observing System (PacIOOS); NOAA NCEP"
+year = 2026
+title = "WaveWatch III Global Wave Model, 0.5 degree (ERDDAP dataset ww3_global)"
+kind = "data"
+url = "https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.html"
+checked = "Metadata read 29 Nov 2026"
+
+[sfports_currents]
+authors = "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)"
+year = 2026
+title = "San Francisco Bay PORTS current meters, CO-OPS Data and Metadata APIs"
+kind = "data"
+url = "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=currents"
+checked = "Station list and each one's latest data read 29 Nov 2026"
+
 [cencoos]
 authors = "Central and Northern California Ocean Observing System (CeNCOOS)"
 year = 2026
