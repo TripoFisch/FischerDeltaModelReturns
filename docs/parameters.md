@@ -27,34 +27,115 @@ Every number the model is set with: in each region's settings and among the mode
 | [99](../regions/rhine-meuse/region.toml#L99) | `reaches[3]`<br>`certainty.floor` | `0.2` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
 | [105](../regions/rhine-meuse/region.toml#L105) | `reaches[3]`<br>`groyne_fields.beta` | `[[900, 0.2], [1700, 0.208], [2300, 0.22], [2500, 0.235], [2900, 0.28], [3250, 0.28]]` | Groyne fields (issue #27; fdmr_plugins.river_routing.storage): the branch's dead-zone ratio beta and its mean velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 ([vanmazijk1996](references.md#vanmazijk1996)), Figs 4.4.10/4.4.12/4.4.13 (solid lines, the restriction beta_i <= 0.5, +-0.005) and Fig. 4.4.15 (+-0.001 m). Its measured lags are about zero (Tables 4.4.6-4.4.7), so the piece runs 0.25 late here: kept, as everywhere, not tuned for one branch. |
 | [105](../regions/rhine-meuse/region.toml#L105) | `reaches[3]`<br>`groyne_fields.velocity_head_m` | `[[900, 0.016], [1000, 0.018], [1400, 0.025], [1800, 0.029], [2300, 0.032], [2400, 0.033], [2750, 0.037], [3000, 0.039]]` | Groyne fields (issue #27; fdmr_plugins.river_routing.storage): the branch's dead-zone ratio beta and its mean velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 ([vanmazijk1996](references.md#vanmazijk1996)), Figs 4.4.10/4.4.12/4.4.13 (solid lines, the restriction beta_i <= 0.5, +-0.005) and Fig. 4.4.15 (+-0.001 m). Its measured lags are about zero (Tables 4.4.6-4.4.7), so the piece runs 0.25 late here: kept, as everywhere, not tuned for one branch. |
+| | **`reaches[4]`** | | The Boven-Rijn's three-way split (issue #23): the Rhine from Lobith to the Pannerdensche Kop, where the Waal takes its share and the Pannerdensch Kanaal the rest; the canal to the IJsselkop, where the Nederrijn and the IJssel divide it. Each split hands a measured share of the water to each branch (the handoffs below): the branches' own discharge gauges, the mean of each over the day to the cycle's time (fdmr_runner.publish.split_share). |
+| [119](../regions/rhine-meuse/region.toml#L119) | `reaches[4]`<br>`certainty.solid_days` | `1` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
+| [119](../regions/rhine-meuse/region.toml#L119) | `reaches[4]`<br>`certainty.floor` | `0.2` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
+| [128](../regions/rhine-meuse/region.toml#L128) | `reaches[5]`<br>`certainty.solid_days` | `1` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
+| [128](../regions/rhine-meuse/region.toml#L128) | `reaches[5]`<br>`certainty.floor` | `0.2` | As in `reaches[1]`: certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
+| [141](../regions/rhine-meuse/region.toml#L141) | `reaches[6]`<br>`certainty.solid_days` | `1` | as the Rhine branches: Rijkswaterstaat's discharge forecasts reach about a day ahead |
+| [141](../regions/rhine-meuse/region.toml#L141) | `reaches[6]`<br>`certainty.floor` | `0.2` | as the Rhine branches: Rijkswaterstaat's discharge forecasts reach about a day ahead |
+| [155](../regions/rhine-meuse/region.toml#L155) | `reaches[6]`<br>`channel_measure.flow_range` | `[250, 1500]` | Width and slope measured (fdmr_runner.channel_measure, written to maas.json `channel_measured`): the water's width across Kadaster's TOP10NL water polygons ([pdok_top10nl](references.md#pdok_top10nl)) every 250 m, the median within 5 km of each gauge; the water surface's slope between two of Rijkswaterstaat's level stations about the gauge with no weir between ([rws_ddapi](references.md#rws_ddapi)), the median over a year of 10-minute readings taken while the gauge's own discharge was 250-1500 m3/s, the range the Chezy values below are taken over (at lower flows the weirs hold the pools nearly flat, and the channel would be far too deep at higher flows). The Meuse's seven weirs (Borgharen, Linne, Roermond, Belfeld, Sambeek, Grave, Lith) hold it in pools at low flow: the slope measured inside a pool is the pool's, so speeds there are its own, but the weirs' steps are not represented. |
+| [155](../regions/rhine-meuse/region.toml#L155) | `reaches[6]`<br>`channel_measure.every_m` | `250` | Width and slope measured (fdmr_runner.channel_measure, written to maas.json `channel_measured`): the water's width across Kadaster's TOP10NL water polygons ([pdok_top10nl](references.md#pdok_top10nl)) every 250 m, the median within 5 km of each gauge; the water surface's slope between two of Rijkswaterstaat's level stations about the gauge with no weir between ([rws_ddapi](references.md#rws_ddapi)), the median over a year of 10-minute readings taken while the gauge's own discharge was 250-1500 m3/s, the range the Chezy values below are taken over (at lower flows the weirs hold the pools nearly flat, and the channel would be far too deep at higher flows). The Meuse's seven weirs (Borgharen, Linne, Roermond, Belfeld, Sambeek, Grave, Lith) hold it in pools at low flow: the slope measured inside a pool is the pool's, so speeds there are its own, but the weirs' steps are not represented. |
+| [155](../regions/rhine-meuse/region.toml#L155) | `reaches[6]`<br>`channel_measure.within_m` | `5000` | Width and slope measured (fdmr_runner.channel_measure, written to maas.json `channel_measured`): the water's width across Kadaster's TOP10NL water polygons ([pdok_top10nl](references.md#pdok_top10nl)) every 250 m, the median within 5 km of each gauge; the water surface's slope between two of Rijkswaterstaat's level stations about the gauge with no weir between ([rws_ddapi](references.md#rws_ddapi)), the median over a year of 10-minute readings taken while the gauge's own discharge was 250-1500 m3/s, the range the Chezy values below are taken over (at lower flows the weirs hold the pools nearly flat, and the channel would be far too deep at higher flows). The Meuse's seven weirs (Borgharen, Linne, Roermond, Belfeld, Sambeek, Grave, Lith) hold it in pools at low flow: the slope measured inside a pool is the pool's, so speeds there are its own, but the weirs' steps are not represented. |
 | | **`gauges[1]`** | | Discharge gauges (Rijkswaterstaat; ETRS89 positions from its catalogue), each with its channel: width (Visser 2000, [visser2000](references.md#visser2000), table 2.1 and pp. 42-49), bed slope (Visser 2000, citing Rijkswaterstaat 2000) and main-channel Chezy C, m^0.5/s (Huyskens and Barneveld 1994, tables 3.6, 3.13, 3.22: the middle of each branch's range from low flow to bankfull). |
-| [127](../regions/rhine-meuse/region.toml#L127) | `gauges[1]`<br>`channel.width_m` | `260` | Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
-| [127](../regions/rhine-meuse/region.toml#L127) | `gauges[1]`<br>`channel.slope` | `0.00011` | Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
-| [127](../regions/rhine-meuse/region.toml#L127) | `gauges[1]`<br>`channel.chezy` | `45` | Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
+| [182](../regions/rhine-meuse/region.toml#L182) | `gauges[1]`<br>`channel.width_m` | `260` | Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
+| [182](../regions/rhine-meuse/region.toml#L182) | `gauges[1]`<br>`channel.slope` | `0.00011` | Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
+| [182](../regions/rhine-meuse/region.toml#L182) | `gauges[1]`<br>`channel.chezy` | `45` | Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
 | | **`gauges[2]`** | | See the note on `gauges[1]`. |
-| [137](../regions/rhine-meuse/region.toml#L137) | `gauges[2]`<br>`channel.width_m` | `260` | As in `gauges[1]`: Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
-| [137](../regions/rhine-meuse/region.toml#L137) | `gauges[2]`<br>`channel.slope` | `0.00011` | As in `gauges[1]`: Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
-| [137](../regions/rhine-meuse/region.toml#L137) | `gauges[2]`<br>`channel.chezy` | `45` | As in `gauges[1]`: Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
+| [192](../regions/rhine-meuse/region.toml#L192) | `gauges[2]`<br>`channel.width_m` | `260` | As in `gauges[1]`: Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
+| [192](../regions/rhine-meuse/region.toml#L192) | `gauges[2]`<br>`channel.slope` | `0.00011` | As in `gauges[1]`: Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
+| [192](../regions/rhine-meuse/region.toml#L192) | `gauges[2]`<br>`channel.chezy` | `45` | As in `gauges[1]`: Waal: 260 m (Visser table 2.1, p. 6); 1.1e-4 (p. 49); C 41-49 low flow to bankfull (Huyskens table 3.6) |
 | | **`gauges[3]`** | | See the note on `gauges[1]`. |
-| [148](../regions/rhine-meuse/region.toml#L148) | `gauges[3]`<br>`channel.width_m` | `130` | Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
-| [148](../regions/rhine-meuse/region.toml#L148) | `gauges[3]`<br>`channel.slope` | `0.000126` | Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
-| [148](../regions/rhine-meuse/region.toml#L148) | `gauges[3]`<br>`channel.chezy` | `42` | Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
+| [203](../regions/rhine-meuse/region.toml#L203) | `gauges[3]`<br>`channel.width_m` | `130` | Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
+| [203](../regions/rhine-meuse/region.toml#L203) | `gauges[3]`<br>`channel.slope` | `0.000126` | Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
+| [203](../regions/rhine-meuse/region.toml#L203) | `gauges[3]`<br>`channel.chezy` | `42` | Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
 | | **`gauges[4]`** | | See the note on `gauges[1]`. |
-| [159](../regions/rhine-meuse/region.toml#L159) | `gauges[4]`<br>`channel.width_m` | `130` | As in `gauges[3]`: Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
-| [159](../regions/rhine-meuse/region.toml#L159) | `gauges[4]`<br>`channel.slope` | `0.000126` | As in `gauges[3]`: Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
-| [159](../regions/rhine-meuse/region.toml#L159) | `gauges[4]`<br>`channel.chezy` | `42` | As in `gauges[3]`: Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
+| [214](../regions/rhine-meuse/region.toml#L214) | `gauges[4]`<br>`channel.width_m` | `130` | As in `gauges[3]`: Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
+| [214](../regions/rhine-meuse/region.toml#L214) | `gauges[4]`<br>`channel.slope` | `0.000126` | As in `gauges[3]`: Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
+| [214](../regions/rhine-meuse/region.toml#L214) | `gauges[4]`<br>`channel.chezy` | `42` | As in `gauges[3]`: Nederrijn: 130 m (Visser table 2.1, p. 7); 1.26e-4 (p. 44); C 37-47 at bankfull (Huyskens table 3.22) |
 | | **`gauges[5]`** | | See the note on `gauges[1]`. |
-| [170](../regions/rhine-meuse/region.toml#L170) | `gauges[5]`<br>`channel.width_m` | `130` | the Lek: the Nederrijn-Lek bed slope is Visser's average IJsselkop to Hagestein |
-| [170](../regions/rhine-meuse/region.toml#L170) | `gauges[5]`<br>`channel.slope` | `0.000126` | the Lek: the Nederrijn-Lek bed slope is Visser's average IJsselkop to Hagestein |
-| [170](../regions/rhine-meuse/region.toml#L170) | `gauges[5]`<br>`channel.chezy` | `42` | the Lek: the Nederrijn-Lek bed slope is Visser's average IJsselkop to Hagestein |
+| [225](../regions/rhine-meuse/region.toml#L225) | `gauges[5]`<br>`channel.width_m` | `130` | the Lek: the Nederrijn-Lek bed slope is Visser's average IJsselkop to Hagestein |
+| [225](../regions/rhine-meuse/region.toml#L225) | `gauges[5]`<br>`channel.slope` | `0.000126` | the Lek: the Nederrijn-Lek bed slope is Visser's average IJsselkop to Hagestein |
+| [225](../regions/rhine-meuse/region.toml#L225) | `gauges[5]`<br>`channel.chezy` | `42` | the Lek: the Nederrijn-Lek bed slope is Visser's average IJsselkop to Hagestein |
 | | **`gauges[6]`** | | See the note on `gauges[1]`. |
-| [180](../regions/rhine-meuse/region.toml#L180) | `gauges[6]`<br>`channel.width_m` | `80` | IJssel at its head: 80 m (Visser p. 42); 1.0e-4 IJsselkop to Wijhe (p. 42); C 37.5-45 at bankfull (Huyskens table 3.13) |
-| [180](../regions/rhine-meuse/region.toml#L180) | `gauges[6]`<br>`channel.slope` | `0.0001` | IJssel at its head: 80 m (Visser p. 42); 1.0e-4 IJsselkop to Wijhe (p. 42); C 37.5-45 at bankfull (Huyskens table 3.13) |
-| [180](../regions/rhine-meuse/region.toml#L180) | `gauges[6]`<br>`channel.chezy` | `41` | IJssel at its head: 80 m (Visser p. 42); 1.0e-4 IJsselkop to Wijhe (p. 42); C 37.5-45 at bankfull (Huyskens table 3.13) |
+| [235](../regions/rhine-meuse/region.toml#L235) | `gauges[6]`<br>`channel.width_m` | `80` | IJssel at its head: 80 m (Visser p. 42); 1.0e-4 IJsselkop to Wijhe (p. 42); C 37.5-45 at bankfull (Huyskens table 3.13) |
+| [235](../regions/rhine-meuse/region.toml#L235) | `gauges[6]`<br>`channel.slope` | `0.0001` | IJssel at its head: 80 m (Visser p. 42); 1.0e-4 IJsselkop to Wijhe (p. 42); C 37.5-45 at bankfull (Huyskens table 3.13) |
+| [235](../regions/rhine-meuse/region.toml#L235) | `gauges[6]`<br>`channel.chezy` | `41` | IJssel at its head: 80 m (Visser p. 42); 1.0e-4 IJsselkop to Wijhe (p. 42); C 37.5-45 at bankfull (Huyskens table 3.13) |
 | | **`gauges[7]`** | | See the note on `gauges[1]`. |
-| [190](../regions/rhine-meuse/region.toml#L190) | `gauges[7]`<br>`channel.width_m` | `110` | Olst: 110 m (Visser p. 42) |
-| [190](../regions/rhine-meuse/region.toml#L190) | `gauges[7]`<br>`channel.slope` | `0.0001` | Olst: 110 m (Visser p. 42) |
-| [190](../regions/rhine-meuse/region.toml#L190) | `gauges[7]`<br>`channel.chezy` | `41` | Olst: 110 m (Visser p. 42) |
+| [245](../regions/rhine-meuse/region.toml#L245) | `gauges[7]`<br>`channel.width_m` | `110` | Olst: 110 m (Visser p. 42) |
+| [245](../regions/rhine-meuse/region.toml#L245) | `gauges[7]`<br>`channel.slope` | `0.0001` | Olst: 110 m (Visser p. 42) |
+| [245](../regions/rhine-meuse/region.toml#L245) | `gauges[7]`<br>`channel.chezy` | `41` | Olst: 110 m (Visser p. 42) |
+| | **`gauges[8]`** | | The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, [visser2000](references.md#visser2000), table 2.2, p. 8, within the normal lines), bed slope (Visser, citing Rijkswaterstaat 2000: p. 51 and p. 47) and main-channel Chezy (Huyskens and Barneveld 1994, [huyskens1994](references.md#huyskens1994): table 3.24; tables 3.18 and 3.22). |
+| [260](../regions/rhine-meuse/region.toml#L260) | `gauges[8]`<br>`channel.width_m` | `340` | Boven-Rijn: 340 m; 0.88e-4; C 53 at Lobith flows of 984 and 4500 m3/s (table 3.24) |
+| [260](../regions/rhine-meuse/region.toml#L260) | `gauges[8]`<br>`channel.slope` | `8.8e-05` | Boven-Rijn: 340 m; 0.88e-4; C 53 at Lobith flows of 984 and 4500 m3/s (table 3.24) |
+| [260](../regions/rhine-meuse/region.toml#L260) | `gauges[8]`<br>`channel.chezy` | `53` | Boven-Rijn: 340 m; 0.88e-4; C 53 at Lobith flows of 984 and 4500 m3/s (table 3.24) |
+| | **`gauges[9]`** | | See the note on `gauges[1]`. |
+| [270](../regions/rhine-meuse/region.toml#L270) | `gauges[9]`<br>`channel.width_m` | `140` | Pannerdensch Kanaal: 140 m; 0.73e-4; C 45-47 Pannerden to the IJsselkop, low flow to 1500 m3/s in the canal (tables 3.18, 3.22) |
+| [270](../regions/rhine-meuse/region.toml#L270) | `gauges[9]`<br>`channel.slope` | `7.3e-05` | Pannerdensch Kanaal: 140 m; 0.73e-4; C 45-47 Pannerden to the IJsselkop, low flow to 1500 m3/s in the canal (tables 3.18, 3.22) |
+| [270](../regions/rhine-meuse/region.toml#L270) | `gauges[9]`<br>`channel.chezy` | `46` | Pannerdensch Kanaal: 140 m; 0.73e-4; C 45-47 Pannerden to the IJsselkop, low flow to 1500 m3/s in the canal (tables 3.18, 3.22) |
+| | **`gauges[10]`** | | The Meuse's gauges: width and slope measured (above); main-channel Chezy C, m^0.5/s, Deltares' calibration of SOBEK-Maas (van Mierlo et al. 2008, JAMM2008, [vanmierlo2008jamm](references.md#vanmierlo2008jamm), table 3.5, pp. 64-71): the median of the synthesis values at 250-1500 m3/s, the river's ordinary range, on the stretch holding the gauge. |
+| [285](../regions/rhine-meuse/region.toml#L285) | `gauges[10]`<br>`channel.width_m` | `135` | measured: 135 m (quartiles 127-172), slope Eijsden to St. Pieter; C: Eijsden-grens to St. Pieter, 31-39.7 at 250-1500 m3/s |
+| [285](../regions/rhine-meuse/region.toml#L285) | `gauges[10]`<br>`channel.slope` | `0.000124` | measured: 135 m (quartiles 127-172), slope Eijsden to St. Pieter; C: Eijsden-grens to St. Pieter, 31-39.7 at 250-1500 m3/s |
+| [285](../regions/rhine-meuse/region.toml#L285) | `gauges[10]`<br>`channel.chezy` | `38` | measured: 135 m (quartiles 127-172), slope Eijsden to St. Pieter; C: Eijsden-grens to St. Pieter, 31-39.7 at 250-1500 m3/s |
+| | **`gauges[11]`** | | See the note on `gauges[1]`. |
+| [295](../regions/rhine-meuse/region.toml#L295) | `gauges[11]`<br>`channel.width_m` | `132` | measured: 132 m (123-139), slope Belfeld (below the weir) to Well; C: the Belfeld weir to Venlo-Blerick, 44-47 |
+| [295](../regions/rhine-meuse/region.toml#L295) | `gauges[11]`<br>`channel.slope` | `1.95e-05` | measured: 132 m (123-139), slope Belfeld (below the weir) to Well; C: the Belfeld weir to Venlo-Blerick, 44-47 |
+| [295](../regions/rhine-meuse/region.toml#L295) | `gauges[11]`<br>`channel.chezy` | `46` | measured: 132 m (123-139), slope Belfeld (below the weir) to Well; C: the Belfeld weir to Venlo-Blerick, 44-47 |
+| | **`gauges[12]`** | | See the note on `gauges[1]`. |
+| [306](../regions/rhine-meuse/region.toml#L306) | `gauges[12]`<br>`channel.width_m` | `155` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
+| [306](../regions/rhine-meuse/region.toml#L306) | `gauges[12]`<br>`channel.slope` | `9.35e-06` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
+| [306](../regions/rhine-meuse/region.toml#L306) | `gauges[12]`<br>`channel.chezy` | `41` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
+
+### tidal.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [23](../regions/rhine-meuse/tidal.toml#L23) | `network`<br>`dx_m` | `1500` | computational points at most this far apart (FDMR's choice: 50 or more a tidal wavelength of about 400 km) |
+| [24](../regions/rhine-meuse/tidal.toml#L24) | `network`<br>`half_m` | `700` | a transect reaches this far either side of the line, m: wider than the widest river channel here (FDMR's choice) |
+| [25](../regions/rhine-meuse/tidal.toml#L25) | `network`<br>`step_m` | `20` | sampled every 20 m across (FDMR's choice: a channel 200 m wide has ten samples) |
+| [26](../regions/rhine-meuse/tidal.toml#L26) | `network`<br>`top` | `3.0` | sections' tables run to NAP +3 m, above the highest tides in the window checked (FDMR's choice) |
+| [27](../regions/rhine-meuse/tidal.toml#L27) | `network`<br>`dt_s` | `300` | the solver's time step, s (FDMR's choice) |
+| [28](../regions/rhine-meuse/tidal.toml#L28) | `network`<br>`theta` | `0.6` | the scheme's time weighting, as DWR's HYDRO runs ([dsm2](references.md#dsm2)) |
+| [35](../regions/rhine-meuse/tidal.toml#L35) | `network`<br>`manning` | `0.038` | Manning's n, one for every channel: empirical, fitted to the tide measured at the stations below over 30 Oct-13 Nov 2026 (the RMSE with each station's mean removed, the median over the stations; n tried 0.018-0.040) and judged on 13-27 Nov 2026, held out (tools/validation/rhine_meuse_tidal). The fit is weakly held: the tide's RMSE is 0.062-0.067 m for n from 0.026 to 0.038, and 0.038 damps the tide's range at Rotterdam to 0.82 of the measured. |
+| | **`salt`** | | Chloride on the network's own water (fdmr_plugins.open_network.salt, the transport block of #124). The sea's: Hoek van Holland's measured chloride, the mean over its sensors' depths (2.5, 4.5 and 9 m down), at both the Nieuwe Waterweg's mouth and outside the Haringvliet sluices (no station outside the sluices gave readings in Nov 2026). The rivers': 107 mg/L, Kinderdijk's 5th percentile over the training fortnight, the river's own water there between the salt's pulses (Rijkswaterstaat measures no live chloride upstream). One dispersion length for every channel: empirical, fitted on the training fortnight's chloride and checked on the held-out one (tools/validation/rhine_meuse_tidal). |
+| [48](../regions/rhine-meuse/tidal.toml#L48) | `salt`<br>`cell_m` | `500` |  |
+| [49](../regions/rhine-meuse/tidal.toml#L49) | `salt`<br>`dispersion_m` | `3000` | fitted: of 1, 2, 3, 5, 10 and 30 km, the lowest median RMSE of the training fortnight's chloride |
+| [51](../regions/rhine-meuse/tidal.toml#L51) | `salt`<br>`rivers.hagestein.value` | `107` |  |
+| [51](../regions/rhine-meuse/tidal.toml#L51) | `salt`<br>`rivers.gorinchem.value` | `107` |  |
+| [51](../regions/rhine-meuse/tidal.toml#L51) | `salt`<br>`rivers.heusden.value` | `107` |  |
+| | **`junctions[9]`** | | See the note on `junctions[1]`. |
+| [107](../regions/rhine-meuse/tidal.toml#L107) | `junctions[9]`<br>`inflow.lag_h` | `27` | The Waal's discharge at Millingen, 27 h later: its travel time to Gorinchem, from the lag of Tiel's flow behind Millingen's (12-18 h over 46.5 km, the best correlation of their 6-hour changes over Jan-Oct 2026, Rijkswaterstaat's readings) scaled to the 83.4 km to Gorinchem. Tiel's own discharge was out for 8 days in Nov 2026; Millingen's is the Waal reach's release. |
+| | **`channels[14]`** | | See the note on `channels[1]`. |
+| [246](../regions/rhine-meuse/tidal.toml#L246) | `channels[14]`<br>`half_m` | `1500` |  |
+| [247](../regions/rhine-meuse/tidal.toml#L247) | `channels[14]`<br>`step_m` | `50` |  |
+| | **`channels[15]`** | | See the note on `channels[1]`. |
+| [254](../regions/rhine-meuse/tidal.toml#L254) | `channels[15]`<br>`half_m` | `1500` |  |
+| [255](../regions/rhine-meuse/tidal.toml#L255) | `channels[15]`<br>`step_m` | `50` |  |
+| | **`channels[17]`** | | The Haringvliet runs either side of the island of Tiengemeten: two channels. |
+| [270](../regions/rhine-meuse/tidal.toml#L270) | `channels[17]`<br>`half_m` | `2500` |  |
+| [271](../regions/rhine-meuse/tidal.toml#L271) | `channels[17]`<br>`step_m` | `50` |  |
+| | **`channels[18]`** | | See the note on `channels[1]`. |
+| [278](../regions/rhine-meuse/tidal.toml#L278) | `channels[18]`<br>`half_m` | `2500` |  |
+| [279](../regions/rhine-meuse/tidal.toml#L279) | `channels[18]`<br>`step_m` | `50` |  |
+| | **`channels[19]`** | | See the note on `channels[1]`. |
+| [286](../regions/rhine-meuse/tidal.toml#L286) | `channels[19]`<br>`half_m` | `2500` |  |
+| [287](../regions/rhine-meuse/tidal.toml#L287) | `channels[19]`<br>`step_m` | `50` |  |
+| | **`channels[20]`** | | See the note on `channels[1]`. |
+| [294](../regions/rhine-meuse/tidal.toml#L294) | `channels[20]`<br>`half_m` | `2500` |  |
+| [295](../regions/rhine-meuse/tidal.toml#L295) | `channels[20]`<br>`step_m` | `50` |  |
+| | **`gates[1]`** | | Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; [dsm2](references.md#dsm2)): each joins two junctions, its devices' settings set each step by its rule (fdmr_plugins.open_network.rules).  The Haringvliet sluices: 17 openings, each 56.5 m wide (Rijkswaterstaat, [rws_haringvlietsluizen](references.md#rws_haringvlietsluizen)). Operated by the discharge programme LPH'84 (Rijkswaterstaat 1984, [rws1984lph](references.md#rws1984lph), p. 6 and appendix 2): the opening is set from the Rhine's discharge at Lobith a day to a day and a half before, and passes water only out to sea, only while the sea is lower than the Haringvliet: closed below 1100 m3/s (but for culverts of about 10 m3/s, left out), 25 m2 to 1700 m3/s, then the area of appendix 2's curve (read off it, +-50 m2), fully open from 9500 m3/s. Since 2019 the sluices also stand ajar on the flood tide (the Kier, Kierbesluit; [paalvast2016kier](references.md#paalvast2016kier), section 2.1, a-h): from 1500 m3/s, the flood opening by that table's maxima. Not represented: the Kier's larger ebb openings between 1400 and 3000 m3/s, given only as a figure. The sill at NAP -5.5 m: LPH'84's full opening, about 5600 m2 over the 960.5 m, is 5.8 m deep at the mean level of about NAP +0.3 m. The flow coefficient 0.6: a sluice gate's in free flow (Chow 1959, ch. 17, [chow1959](references.md#chow1959)). |
+| [320](../regions/rhine-meuse/tidal.toml#L320) | `gates[1]`<br>`width_m` | `960.5` |  |
+| [321](../regions/rhine-meuse/tidal.toml#L321) | `gates[1]`<br>`sill` | `-5.5` |  |
+| [322](../regions/rhine-meuse/tidal.toml#L322) | `gates[1]`<br>`coef` | `0.6` |  |
+| [324](../regions/rhine-meuse/tidal.toml#L324) | `gates[1]`<br>`discharge.lag_h` | `[24, 36]` |  |
+| [325](../regions/rhine-meuse/tidal.toml#L325) | `gates[1]`<br>`ebb_area` | `[[1100, 25], [1700, 25], [2000, 100], [2500, 330], [3000, 600], [3500, 900], [4000, 1200], [5000, 1520], [6000, 1850], [7000, 2200], [8000, 2750], [9000, 3500], [9500, 4500], [9501, 5600]]` |  |
+| [326](../regions/rhine-meuse/tidal.toml#L326) | `gates[1]`<br>`flood_area` | `[[1500, 123], [1800, 302], [2800, 401], [3000, 700], [3600, 900], [4200, 1100], [4400, 1200]]` |  |
+| | **`gates[2]`** | | The Maeslant barrier: open, its two sides one water, until the water at Rotterdam reaches NAP +3.0 m or at Dordrecht NAP +2.9 m, its closing levels (Rijkswaterstaat, [rws_maeslantkering](references.md#rws_maeslantkering)); then shut until the sea falls below the river behind it. |
+| [336](../regions/rhine-meuse/tidal.toml#L336) | `gates[2]`<br>`width_m` | `360` |  |
+| [337](../regions/rhine-meuse/tidal.toml#L337) | `gates[2]`<br>`sill` | `-17.0` |  |
+| [338](../regions/rhine-meuse/tidal.toml#L338) | `gates[2]`<br>`coef` | `1.0` |  |
+| [340](../regions/rhine-meuse/tidal.toml#L340) | `gates[2]`<br>`close_at[1].level` | `3.0` |  |
+| [340](../regions/rhine-meuse/tidal.toml#L340) | `gates[2]`<br>`close_at[2].level` | `2.9` |  |
 
 ## Region sf-bay-delta
 
@@ -973,6 +1054,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/canals.py:32](../python/fdmr_runner/canals.py#L32) | `SNAP_M` | `30.0` | ends of a source's pieces closer than this join |
 | [python/fdmr_runner/canals.py:35](../python/fdmr_runner/canals.py#L35) | `STEP_S` | `3600` | Published steps, s. The pumping behind the flow is measured daily and the water's quality changes over hours, so hourly is ample and keeps the files small. |
 | [python/fdmr_runner/canals.py:37](../python/fdmr_runner/canals.py#L37) | `BOX_DEG` | `0.2` | NHD is searched in the box around a canal's points, widened by this |
+| [python/fdmr_runner/channel_measure.py:44](../python/fdmr_runner/channel_measure.py#L44) | `SNAP_M` | `30.0` | a transect's run of water is taken this far from the line's point at most, m (FDMR's choice: a bridge's width) |
+| [python/fdmr_runner/channel_measure.py:45](../python/fdmr_runner/channel_measure.py#L45) | `TOUCH_M` | `1.0` | runs of water from neighbouring polygons this close are one run, m (the map's pieces share edges) |
+| [python/fdmr_runner/channel_measure.py:46](../python/fdmr_runner/channel_measure.py#L46) | `TILE_KM` | `5.0` | the water polygons are read in boxes this long along the line, km |
 | [python/fdmr_runner/delta.py:48](../python/fdmr_runner/delta.py#L48) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/delta.py:49](../python/fdmr_runner/delta.py#L49) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/delta.py:52](../python/fdmr_runner/delta.py#L52) | `BLEND` | `96` | forecasts join the measured series over a day |
@@ -1026,6 +1110,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/lock.py:29](../python/fdmr_runner/lock.py#L29) | `EXPERIMENT_NICE` | `15` |  |
 | [python/fdmr_runner/lock.py:30](../python/fdmr_runner/lock.py#L30) | `WAIT_S` | `30 * 60` | half an hour: longer than a Delta cycle (about 15 min), shorter than an hour of hourly cycles queueing |
 | [python/fdmr_runner/lock.py:31](../python/fdmr_runner/lock.py#L31) | `POLL_S` | `5.0` |  |
+| [python/fdmr_runner/network_build.py:42](../python/fdmr_runner/network_build.py#L42) | `GAP_M` | `80.0` | unsurveyed cells inside a channel up to this wide are filled between their ends, m (FDMR's choice: a few grid cells' worth of a 1 m survey's holes) |
+| [python/fdmr_runner/network_build.py:43](../python/fdmr_runner/network_build.py#L43) | `SNAP_M` | `100.0` | the run of bed nearest the line's point, if the point itself is unsurveyed, this far at most, m (FDMR's choice) |
+| [python/fdmr_runner/network_build.py:44](../python/fdmr_runner/network_build.py#L44) | `LEVELS` | `24` | rows in a section's table (FDMR's choice: rows every 0.5-1.5 m over a channel's depth) |
 | [python/fdmr_runner/nightly.py:43](../python/fdmr_runner/nightly.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/nightly.py:44](../python/fdmr_runner/nightly.py#L44) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
 | [python/fdmr_runner/nightly.py:45](../python/fdmr_runner/nightly.py#L45) | `TAIL_LINES` | `60` | each step's last lines of output kept in the log: enough for every check's result (FDMR's choice) |
@@ -1119,6 +1206,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/mesh.py:410](../python/fdmr_plugins/fvcom/mesh.py#L410) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
 | [python/fdmr_plugins/fvcom/mesh.py:411](../python/fdmr_plugins/fvcom/mesh.py#L411) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:412](../python/fdmr_plugins/fvcom/mesh.py#L412) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/open_network/__init__.py:49](../python/fdmr_plugins/open_network/__init__.py#L49) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
+| [python/fdmr_plugins/open_network/rules.py:33](../python/fdmr_plugins/open_network/rules.py#L33) | `WEIR` | `0` |  |
 | [python/fdmr_plugins/river_routing/calibration.py:30](../python/fdmr_plugins/river_routing/calibration.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/river_routing/calibration.py:31](../python/fdmr_plugins/river_routing/calibration.py#L31) | `SCALE_LIMITS` | `(0.3, 3.0)` | a correction outside this says the data is wrong, not the river |
 | [python/fdmr_plugins/river_routing/calibration.py:32](../python/fdmr_plugins/river_routing/calibration.py#L32) | `MAX_SPREAD` | `0.4` | the middle half of the events must lie within this fraction of their median |
@@ -1177,6 +1266,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/opera.py:32](../python/fdmr_adapters/opera.py#L32) | `NOT_SEEN` | `255` |  |
 | [python/fdmr_adapters/opera.py:33](../python/fdmr_adapters/opera.py#L33) | `PER_RUN` | `24` | tiles downloaded per fetch at most, newest first |
 | [python/fdmr_adapters/rws.py:53](../python/fdmr_adapters/rws.py#L53) | `BAD_QUALITY` | `50` | codes above this are gaps |
+| [python/fdmr_adapters/rws_bathymetry.py:28](../python/fdmr_adapters/rws_bathymetry.py#L28) | `WORKERS` | `16` | requests at once (FDMR's choice: the service answers in about 1 s, some 10-15 points a second) |
 | [python/fdmr_adapters/smap.py:46](../python/fdmr_adapters/smap.py#L46) | `PER_RUN` | `48` | three-hour periods read per fetch at most (six days) |
 | [python/fdmr_adapters/smap.py:47](../python/fdmr_adapters/smap.py#L47) | `FILL` | `-9000.0` | SMAP marks no value with -9999 |
 | [python/fdmr_adapters/snodas.py:38](../python/fdmr_adapters/snodas.py#L38) | `NO_DATA` | `-9999` |  |

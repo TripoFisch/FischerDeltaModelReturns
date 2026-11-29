@@ -44,3 +44,13 @@ role = "takes-level"
 layers = { scheme = "single" }
 quantities = ["discharge", "parcels"]
 note = "The Ketelmeer."
+
+[[block.port]]
+id = "pannerdensch"
+kind = "join"
+joins = "pannerdensch:port:ijssel"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:rws-westervoort.1" }
+note = "Its share of the water above the split; the flow is this branch's own gauged release."

@@ -783,6 +783,29 @@ impl Region {
         );
     }
 
+    /// River `from` divides in two: `share_a` (0 to 1) of what passes its end
+    /// enters river `a` at `a_at_m` m along it, the rest river `b` at `b_at_m`.
+    pub fn river_split(
+        &mut self,
+        from: u32,
+        a: u32,
+        a_at_m: f64,
+        b: u32,
+        b_at_m: f64,
+        share_a: f64,
+    ) {
+        self.core.set_river_end(
+            from as usize,
+            RiverEnd::Split {
+                a: a as usize,
+                a_at_m,
+                b: b as usize,
+                b_at_m,
+                share_a,
+            },
+        );
+    }
+
     /// What passes the end of river `from` enters network `to` at the head of `channel`.
     pub fn river_to_network(&mut self, from: u32, to: u32, channel: u32) {
         self.core.set_river_end(

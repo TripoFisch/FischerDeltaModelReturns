@@ -56,6 +56,30 @@ run = "each cycle (fdmr_runner.ledger); snapshot by tools/validation/snapshot.py
 results = "tools/validation/snapshots/rhine-meuse.json"
 render = "lead_days"
 
+[[check]]
+id = "rhine-tidal-levels"
+region = "rhine-meuse"
+kind = "tidal network"
+quantity = "water level at 10 stations from Maassluis to Moerdijk and Hellevoetsluis (RMSE, the tide's RMSE, bias, tidal range ratio, lag, Willmott's skill)"
+data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
+held_out = "the second fortnight: Manning's n (one for the network) was fitted on the first fortnight's tide alone"
+period = "30 Oct to 13 Nov 2026 (fit), 13 to 27 Nov 2026 (held out); Lobith 583-2398 m3/s"
+run = "python tools/validation/rhine_meuse_tidal/check.py --train 2026-10-30 --test 2026-11-13 --days 14 --chloride (by hand)"
+results = "tools/validation/rhine_meuse_tidal/README.md"
+render = "notes"
+
+[[check]]
+id = "rhine-tidal-chloride"
+region = "rhine-meuse"
+kind = "tidal network"
+quantity = "chloride at 5 stations, the mean over each station's sensor depths (medians, 95th percentiles, RMSE, Willmott's skill, daily correlation)"
+data = "Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)"
+held_out = "the second fortnight: the dispersion length (one for the network) was fitted on the first fortnight's chloride alone"
+period = "13 to 27 Nov 2026 (held out), after a week settling"
+run = "as rhine-tidal-levels, with --chloride"
+results = "tools/validation/rhine_meuse_tidal/README.md"
+render = "notes"
+
 # ---- Validation rivers (no published map) --------------------------------
 
 [[check]]

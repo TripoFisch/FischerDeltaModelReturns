@@ -5,6 +5,144 @@
    "name": "Rhine-Meuse delta, Lobith and Eijsden to the North Sea",
    "blocks": [
     {
+     "id": "bovenrijn",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "bovenrijn",
+     "name": "Boven-Rijn, Lobith to the Pannerdensche Kop",
+     "kind": "river-routing",
+     "file": "regions/rhine-meuse/blocks/bovenrijn.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:pdok_nwb_vaarwegen"
+       ],
+       "file": "regions/rhine-meuse/bovenrijn.json"
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:rws_ddapi"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=bovenrijn]",
+       "summary": "9 entries: reach, site, name, role, source, lon, lat, forecast, channel"
+      },
+      {
+       "name": "channel",
+       "sources": [
+        "ref:visser2000",
+        "ref:huyskens1994"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=bovenrijn].channel",
+       "value": {
+        "width_m": 340,
+        "slope": 8.8e-05,
+        "chezy": 53
+       }
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=bovenrijn].certainty",
+       "value": {
+        "solid_days": 1,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:rws-lobith.bovenrijn.tolkamer",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Rhine at Lobith"
+      },
+      {
+       "id": "waal",
+       "joins": "waal:join:bovenrijn",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The split: the share of the water measured at Millingen aan de Rijn enters this branch (region.toml handoffs).",
+       "other": {
+        "block": "waal",
+        "port": "bovenrijn"
+       }
+      },
+      {
+       "id": "pannerdensch",
+       "joins": "pannerdensch:join:bovenrijn",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The split: the share of the water measured at Pannerden enters this branch (region.toml handoffs).",
+       "other": {
+        "block": "pannerdensch",
+        "port": "bovenrijn"
+       }
+      }
+     ]
+    },
+    {
      "id": "ijssel",
      "type": "river-reach",
      "dims": 1,
@@ -138,6 +276,160 @@
         "parcels"
        ],
        "note": "The Ketelmeer."
+      },
+      {
+       "id": "pannerdensch",
+       "kind": "join",
+       "joins": "pannerdensch:port:ijssel",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Its share of the water above the split; the flow is this branch's own gauged release.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:rws-westervoort.1"
+        ]
+       },
+       "other": {
+        "block": "pannerdensch",
+        "port": "ijssel"
+       }
+      }
+     ]
+    },
+    {
+     "id": "maas",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "maas",
+     "name": "Meuse, Eijsden to the Lith weir",
+     "kind": "river-routing",
+     "file": "regions/rhine-meuse/blocks/maas.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:osm",
+        "ref:pdok_nwb_vaarwegen"
+       ],
+       "file": "regions/rhine-meuse/maas.json"
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:rws_ddapi"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=maas]",
+       "summary": "3 entries: Meuse at Eijsden (entering the Netherlands), Meuse at Venlo, Meuse at Megen"
+      },
+      {
+       "name": "channel",
+       "sources": [
+        "ref:pdok_top10nl",
+        "ref:rws_ddapi",
+        "ref:vanmierlo2008jamm"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=maas].channel",
+       "value": [
+        {
+         "width_m": 135,
+         "slope": 0.000124,
+         "chezy": 38
+        },
+        {
+         "width_m": 132,
+         "slope": 1.95e-05,
+         "chezy": 46
+        },
+        {
+         "width_m": 155,
+         "slope": 9.35e-06,
+         "chezy": 41
+        }
+       ]
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=maas].certainty",
+       "value": {
+        "solid_days": 1,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:rws-eijsden.grens",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Meuse at Eijsden"
+      },
+      {
+       "id": "mouth",
+       "joins": "boundary:outflow:maas-below-lith",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The Lith weir: tidal below."
       }
      ]
     },
@@ -281,6 +573,203 @@
         "parcels"
        ],
        "note": "The Hagestein weir: tidal below, not yet modelled."
+      },
+      {
+       "id": "pannerdensch",
+       "kind": "join",
+       "joins": "pannerdensch:port:nederrijn",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Its share of the water above the split; the flow is this branch's own gauged release.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:rws-arnhem.nederrijn"
+        ]
+       },
+       "other": {
+        "block": "pannerdensch",
+        "port": "nederrijn"
+       }
+      }
+     ]
+    },
+    {
+     "id": "pannerdensch",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "pannerdensch",
+     "name": "Pannerdensch Kanaal, the Pannerdensche Kop to the IJsselkop",
+     "kind": "river-routing",
+     "file": "regions/rhine-meuse/blocks/pannerdensch.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:pdok_nwb_vaarwegen"
+       ],
+       "file": "regions/rhine-meuse/pannerdensch.json"
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:rws_ddapi"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=pannerdensch]",
+       "value": {
+        "reach": "pannerdensch",
+        "site": "pannerden.pannerdenschkanaal",
+        "name": "Pannerdensch Kanaal at Pannerden",
+        "role": "release",
+        "source": "rws",
+        "lon": 6.03778,
+        "lat": 51.87475,
+        "channel": {
+         "width_m": 140,
+         "slope": 7.3e-05,
+         "chezy": 46
+        }
+       }
+      },
+      {
+       "name": "channel",
+       "sources": [
+        "ref:visser2000",
+        "ref:huyskens1994"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=pannerdensch].channel",
+       "value": {
+        "width_m": 140,
+        "slope": 7.3e-05,
+        "chezy": 46
+       }
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=pannerdensch].certainty",
+       "value": {
+        "solid_days": 1,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:rws-pannerden.pannerdenschkanaal",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Pannerdensch Kanaal at Pannerden"
+      },
+      {
+       "id": "bovenrijn",
+       "kind": "join",
+       "joins": "bovenrijn:port:pannerdensch",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Its share of the water above the split; the flow is this branch's own gauged release.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:rws-pannerden.pannerdenschkanaal"
+        ]
+       },
+       "other": {
+        "block": "bovenrijn",
+        "port": "pannerdensch"
+       }
+      },
+      {
+       "id": "nederrijn",
+       "joins": "nederrijn:join:pannerdensch",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The split: the share of the water measured at Arnhem enters this branch (region.toml handoffs).",
+       "other": {
+        "block": "nederrijn",
+        "port": "pannerdensch"
+       }
+      },
+      {
+       "id": "ijssel",
+       "joins": "ijssel:join:pannerdensch",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The split: the share of the water measured at Westervoort enters this branch (region.toml handoffs).",
+       "other": {
+        "block": "ijssel",
+        "port": "pannerdensch"
+       }
       }
      ]
     },
@@ -418,6 +907,29 @@
         "parcels"
        ],
        "note": "Where the Waal becomes the Boven-Merwede, at Gorinchem: tidal below, not yet modelled."
+      },
+      {
+       "id": "bovenrijn",
+       "kind": "join",
+       "joins": "bovenrijn:port:waal",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Its share of the water above the split; the flow is this branch's own gauged release.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:rws-millingenaanderijn"
+        ]
+       },
+       "other": {
+        "block": "bovenrijn",
+        "port": "waal"
+       }
       }
      ]
     }
@@ -4437,7 +4949,7 @@
     },
     {
      "name": "saint-venant-preissmann",
-     "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver)",
+     "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; a network built from open data, #23: fdmr_plugins.open_network)",
      "source": "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)",
      "refs": []
     }

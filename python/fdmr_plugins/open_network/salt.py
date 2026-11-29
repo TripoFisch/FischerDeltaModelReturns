@@ -1,0 +1,94 @@
+"""Chloride (or any dissolved substance) on an open-data network's own water
+(#23): the transport block (`fdmr_plugins.transport`, #124) handed, step by
+step, what our solver computed: each channel's water and its end flows over
+the step, the rivers' inflows, and what passes each gate.
+
+- **Channels** are cut into cells of about `cell_m`; each has one dispersion
+  length `dispersion_m` (lambda, the exchange flow lambda |Q| / dx between
+  neighbouring cells, as QUAL's; ref:dsm2).
+- **Level boundaries** (the sea) bring in water at the concentration
+  measured there (`boundary`: station per junction); water leaving there
+  carries the node's mix.
+- **Rivers** bring in water at a concentration (`rivers`: a station's
+  measured series, or a fixed value with its source).
+- **Gates** join two junctions with no channel between: what passes one is a
+  flow out of one node and into the other, carrying the mix of the node it
+  left as that node stood a step before (a gate onto a level boundary brings
+  in the boundary's water).
+- **The start**: every cell at the river's concentration; the run's first
+  days settle it (`spin_up`) and are not judged.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+from fdmr_plugins import transport
+
+
+class Salt:
+    def __init__(self, d, cfg: dict, series, volumes: np.ndarray):
+        net = d.net
+        self.d, self.cfg = d, cfg
+        up = [c[0] for c in net.channels]
+        down = [c[1] for c in net.channels]
+        length = [c[2] for c in net.channels]
+        stage_nodes = [n for n, _ in d.run.stage]
+        self.tn = transport.Network(net.nodes, up, down, length, [cfg["dispersion_m"]] * len(up),
+                                    boundary_nodes=stage_nodes, cell_length=cfg.get("cell_m", 500.0))
+        times = d.run.t0 + d.run.dt * np.arange(d.run.steps + 1)
+        from . import on_steps
+
+        node = {j: k for k, j in enumerate(net.node_ids)}
+        self.bc = np.zeros(net.nodes)
+        self.boundary = {}
+        for j, src in cfg["boundary"].items():
+            rows = series(src["source"], src["site"], "chloride", int(times[0]) - 86_400, int(times[-1]) + 3600)
+            self.boundary[node[j]] = on_steps(times, rows, f"{src['site']} chloride", max_gap_s=24 * 3600)
+        self.river_c = {}
+        for j, src in cfg["rivers"].items():
+            if "value" in src:
+                self.river_c[node[j]] = np.full(len(times), float(src["value"]))
+            else:
+                rows = series(src["source"], src["site"], "chloride", int(times[0]) - 86_400, int(times[-1]) + 3600)
+                self.river_c[node[j]] = on_steps(times, rows, f"{src['site']} chloride", max_gap_s=48 * 3600)
+        c0 = float(np.mean([v[0] for v in self.river_c.values()])) if self.river_c else 0.0
+        self.tr = transport.Transport(self.tn, volumes, conc=c0)
+        self.inflow = {n: np.asarray(s) for n, s in d.run.inflow}
+        self.q_prev = None
+        self.k = 0
+
+    def step(self, i: int, volumes: np.ndarray, q_end: np.ndarray, gate_q: list[float]) -> None:
+        """Carry the substance over step i on its water: the channels' volumes
+        at the step's end, their end flows now (the step's mean is taken as
+        the scheme weights them), each gate's flow from -> to."""
+        d, theta = self.d, self.d.run.theta
+        q_mean = q_end if self.q_prev is None else theta * q_end + (1 - theta) * self.q_prev
+        self.q_prev = q_end
+        n = d.net.nodes
+        inflow, load = np.zeros(n), np.zeros(n)
+        for nd, s in self.inflow.items():
+            inflow[nd] += s[i]
+            load[nd] += s[i] * self.river_c.get(nd, np.zeros(i + 2))[i + 1]
+        bc = self.bc
+        for nd, s in self.boundary.items():
+            bc[nd] = s[i + 1]
+        for g, q in zip(d.gates, gate_q):
+            a, b = g.from_node, g.to_node
+            src, dst = (a, b) if q >= 0 else (b, a)
+            qq = abs(q)
+            conc = bc[src] if src in self.boundary else self.tr.cn[src]
+            if src not in self.boundary:
+                inflow[src] -= qq
+            if dst not in self.boundary:
+                inflow[dst] += qq
+                load[dst] += qq * conc
+        w = transport.Water(dt=d.run.dt, volume=volumes, q_end=q_mean, node_inflow=inflow, node_load=load,
+                            boundary_conc=bc.copy())
+        self.tr.step(w)
+        self.k += 1
+
+    def at(self, channel: int, point: int) -> float:
+        m = len(self.d.net.channels[channel][4])
+        x = self.d.net.channels[channel][2] * point / (m - 1)
+        return self.tr.at(channel, x)
