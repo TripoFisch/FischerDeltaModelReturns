@@ -60,8 +60,6 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-compute/src/mesh/mod.rs:968`: ref:anderson1982; the well-mixed condition, Thomson 1987,
-- `crates/fdmr-compute/src/mesh/mod.rs:968`: ref:anderson1982; the well-mixed condition, Thomson 1987,
-- `crates/fdmr-compute/src/mesh/mod.rs:968`: ref:anderson1982; the well-mixed condition, Thomson 1987,
 - `python/fdmr_plugins/registry.py:223`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## usgs_wdr1983
@@ -176,14 +174,6 @@ Checked: Page images read, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:30`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
-- `crates/fdmr-math/src/fate.rs:393`: (ref:bowie1985, p. 126; `arrhenius`).
-- `crates/fdmr-math/src/fate.rs:412`: Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,
-- `crates/fdmr-math/src/fate.rs:417`: 1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)
-- `crates/fdmr-math/src/fate.rs:30`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
-- `crates/fdmr-math/src/fate.rs:393`: (ref:bowie1985, p. 126; `arrhenius`).
-- `crates/fdmr-math/src/fate.rs:412`: Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,
-- `crates/fdmr-math/src/fate.rs:417`: 1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)
 - `crates/fdmr-math/src/fate.rs:30`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
 - `crates/fdmr-math/src/fate.rs:393`: (ref:bowie1985, p. 126; `arrhenius`).
 - `crates/fdmr-math/src/fate.rs:412`: Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,
@@ -787,14 +777,6 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:26`: Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and
 - `crates/fdmr-math/src/fate.rs:373`: 1997, ref:chapra1997).
 - `crates/fdmr-math/src/fate.rs:384`: its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
-- `crates/fdmr-math/src/fate.rs:22`: Chapra 1997, ref:chapra1997);
-- `crates/fdmr-math/src/fate.rs:26`: Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and
-- `crates/fdmr-math/src/fate.rs:373`: 1997, ref:chapra1997).
-- `crates/fdmr-math/src/fate.rs:384`: its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
-- `crates/fdmr-math/src/fate.rs:22`: Chapra 1997, ref:chapra1997);
-- `crates/fdmr-math/src/fate.rs:26`: Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and
-- `crates/fdmr-math/src/fate.rs:373`: 1997, ref:chapra1997).
-- `crates/fdmr-math/src/fate.rs:384`: its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
 - `python/fdmr_plugins/registry.py:75`: "Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); "
 - `python/fdmr_plugins/registry.py:167`: "Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run "
 - `python/fdmr_plugins/registry.py:234`: "Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)", "fdmr_plugins.canal carried")],
@@ -817,12 +799,6 @@ Checked: The manual's title page read, 26 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:28`: QUAL2K gives them (ref:chapra2008qual2k);
-- `crates/fdmr-math/src/fate.rs:392`: ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
-- `crates/fdmr-math/src/fate.rs:403`: (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
-- `crates/fdmr-math/src/fate.rs:28`: QUAL2K gives them (ref:chapra2008qual2k);
-- `crates/fdmr-math/src/fate.rs:392`: ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
-- `crates/fdmr-math/src/fate.rs:403`: (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
 - `crates/fdmr-math/src/fate.rs:28`: QUAL2K gives them (ref:chapra2008qual2k);
 - `crates/fdmr-math/src/fate.rs:392`: ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
 - `crates/fdmr-math/src/fate.rs:403`: (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
@@ -852,8 +828,6 @@ Checked: The reprint's publisher page, 26 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:460`: ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
-- `crates/fdmr-math/src/fate.rs:460`: ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
 - `crates/fdmr-math/src/fate.rs:460`: ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
 - `python/fdmr_plugins/registry.py:64`: "Chow 1959, Open-Channel Hydraulics, chapters 5-6 (ref:chow1959); each region's width, slope and roughness "
 - `python/fdmr_plugins/registry.py:176`: "(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); "
@@ -986,8 +960,6 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 Used in:
 
 - `crates/fdmr-compute/src/mesh/mod.rs:18`: ref:dimou1993; Visser 1997, Marine Ecology Progress Series 158:275-281,
-- `crates/fdmr-compute/src/mesh/mod.rs:18`: ref:dimou1993; Visser 1997, Marine Ecology Progress Series 158:275-281,
-- `crates/fdmr-compute/src/mesh/mod.rs:18`: ref:dimou1993; Visser 1997, Marine Ecology Progress Series 158:275-281,
 - `crates/fdmr-math/src/parcel.rs:33`: well-mixed condition (Dimou and Adams 1993, ref:dimou1993; Visser 1997,
 - `crates/fdmr-math/src/parcel.rs:218`: depth H changes, ∇K + K ∇H / H (Dimou and Adams 1993, ref:dimou1993;
 - `python/fdmr_plugins/registry.py:266`: "(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)", "crates/fdmr-math parcel.rs, crates/fdmr-compute")],
@@ -1038,8 +1010,6 @@ Used in:
 
 - `python/fdmr_plugins/fvcom/mesh.py:461`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `ui/src/compute/worker.ts:76`: Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal
-- `ui/src/compute/worker.ts:76`: Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal
-- `ui/src/compute/worker.ts:76`: Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal
 
 ## etkin2007
 
@@ -1078,12 +1048,6 @@ Checked: Full text read (open copy), pp. 111-113, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:24`: (Fingas 2013, ref:fingas2013);
-- `crates/fdmr-math/src/fate.rs:37`: How evaporation grows with time (Fingas 2013, ref:fingas2013): most oils
-- `crates/fdmr-math/src/fate.rs:47`: water's temperature T, °C (Fingas 2013, ref:fingas2013), up to `most`.
-- `crates/fdmr-math/src/fate.rs:24`: (Fingas 2013, ref:fingas2013);
-- `crates/fdmr-math/src/fate.rs:37`: How evaporation grows with time (Fingas 2013, ref:fingas2013): most oils
-- `crates/fdmr-math/src/fate.rs:47`: water's temperature T, °C (Fingas 2013, ref:fingas2013), up to `most`.
 - `crates/fdmr-math/src/fate.rs:24`: (Fingas 2013, ref:fingas2013);
 - `crates/fdmr-math/src/fate.rs:37`: How evaporation grows with time (Fingas 2013, ref:fingas2013): most oils
 - `crates/fdmr-math/src/fate.rs:47`: water's temperature T, °C (Fingas 2013, ref:fingas2013), up to `most`.
@@ -1139,12 +1103,6 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:32`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
 - `crates/fdmr-math/src/fate.rs:442`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
 - `crates/fdmr-math/src/fate.rs:452`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
-- `crates/fdmr-math/src/fate.rs:32`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
-- `crates/fdmr-math/src/fate.rs:442`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
-- `crates/fdmr-math/src/fate.rs:452`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
-- `crates/fdmr-math/src/fate.rs:32`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
-- `crates/fdmr-math/src/fate.rs:442`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
-- `crates/fdmr-math/src/fate.rs:452`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
 - `python/fdmr_plugins/fvcom/mesh.py:461`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:462`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/registry.py:90`: "Fischer, List, Koh, Imberger and Brooks 1979, Mixing in Inland and Coastal Waters, ch. 5 (ref:fischer1979)",
@@ -1152,8 +1110,6 @@ Used in:
 - `python/fdmr_plugins/registry.py:222`: "ref:fischer1979); backward tracking with the advection reversed and the random walk's drift kept (Anderson 1982, "
 - `python/fdmr_plugins/registry.py:265`: "Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term "
 - `python/fdmr_runner/exchange.py:21`: 1979, ch. 7, give it, ref:fischer1979): each ebb's water is seeded on the
-- `ui/src/compute/worker.ts:77`: Waters, ref:fischer1979).
-- `ui/src/compute/worker.ts:77`: Waters, ref:fischer1979).
 - `ui/src/compute/worker.ts:77`: Waters, ref:fischer1979).
 
 ## flesch1995
@@ -1164,8 +1120,6 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:970`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
-- `crates/fdmr-compute/src/mesh/mod.rs:970`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
 - `crates/fdmr-compute/src/mesh/mod.rs:970`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
 - `python/fdmr_plugins/registry.py:223`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
@@ -1513,8 +1467,6 @@ Checked: Chapters 1-9 read (a copy kept by SSWM), 29 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:177`: 2009, ref:kadlec2009). 0 where it is not taken up.
-- `crates/fdmr-math/src/fate.rs:177`: 2009, ref:kadlec2009). 0 where it is not taken up.
-- `crates/fdmr-math/src/fate.rs:177`: 2009, ref:kadlec2009). 0 where it is not taken up.
 - `python/fdmr_plugins/registry.py:184`: "(ref:kadlec2009); each substance's rate and theta in substances/substances.toml",
 - `regions/sf-bay-delta/assumptions.html:116`: <tr><td>6.4</td><td>Delta</td><td>Uptake by place</td><td>Each pool is a kind of place (<code>places.toml</code>): Liberty Island, Tule Red, Yolo Flyway Farms and Decker Island tidal wetlands; Franks 
 - `substances/places.toml:4`: of treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009). A kind
@@ -1746,10 +1698,6 @@ Checked: Citation as Bowie et al. 1985 list it, 29 Nov 2026; the paper itself no
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:30`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
-- `crates/fdmr-math/src/fate.rs:416`: Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
-- `crates/fdmr-math/src/fate.rs:30`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
-- `crates/fdmr-math/src/fate.rs:416`: Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
 - `crates/fdmr-math/src/fate.rs:30`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
 - `crates/fdmr-math/src/fate.rs:416`: Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
 - `python/fdmr_plugins/registry.py:299`: "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
@@ -2523,8 +2471,6 @@ Used in:
 
 - `python/fdmr_plugins/fvcom/mesh.py:460`: OKUBO = 0.0103  # Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, ref:okubo1971)
 - `ui/src/compute/worker.ts:72`: K = 0.0103 L^1.15 (cgs), median 0.34 m²/s (Okubo 1971, Deep-Sea Research 18: 789-802; ref:okubo1971);
-- `ui/src/compute/worker.ts:72`: K = 0.0103 L^1.15 (cgs), median 0.34 m²/s (Okubo 1971, Deep-Sea Research 18: 789-802; ref:okubo1971);
-- `ui/src/compute/worker.ts:72`: K = 0.0103 L^1.15 (cgs), median 0.34 m²/s (Okubo 1971, Deep-Sea Research 18: 789-802; ref:okubo1971);
 
 ## openet
 
@@ -3001,8 +2947,6 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-compute/src/mesh/mod.rs:969`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
-- `crates/fdmr-compute/src/mesh/mod.rs:969`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
-- `crates/fdmr-compute/src/mesh/mod.rs:969`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
 - `python/fdmr_plugins/registry.py:223`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
 ## tom2023csdp
@@ -3249,8 +3193,6 @@ Checked: Appendix C and 154.1045 read on eCFR, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:340`: for its effective daily recovery capacity, ref:cfr33part154).
-- `crates/fdmr-math/src/fate.rs:340`: for its effective daily recovery capacity, ref:cfr33part154).
-- `crates/fdmr-math/src/fate.rs:340`: for its effective daily recovery capacity, ref:cfr33part154).
 - `python/fdmr_plugins/registry.py:322`: "effective daily recovery capacity (ref:cfr33part154)",
 - `regions/sf-bay-delta/places.toml:14`: skim_delay_h = { value = 6.0, source = "ref:cfr33part154" }
 - `substances/substances.toml:173`: (ref:cfr33part154, Appendix C 6.2.1). The default wait before they work is
@@ -3379,8 +3321,6 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:19`: ref:visser1997). K is one value everywhere, or one per node, linear within
-- `crates/fdmr-compute/src/mesh/mod.rs:19`: ref:visser1997). K is one value everywhere, or one per node, linear within
 - `crates/fdmr-compute/src/mesh/mod.rs:19`: ref:visser1997). K is one value everywhere, or one per node, linear within
 - `crates/fdmr-math/src/parcel.rs:34`: ref:visser1997), in its one-dimensional form, as the mesh's ∇(K H)/H is
 - `crates/fdmr-math/src/parcel.rs:219`: Visser 1997, ref:visser1997). `k` K, m²/s; `kx`, `ky` its gradient; `h`
@@ -3524,8 +3464,6 @@ Checked: PDF read 29 Nov 2026 (cite-as page, section 12)
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:457`: Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012).
-- `crates/fdmr-compute/src/mesh/mod.rs:457`: Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012).
 - `crates/fdmr-compute/src/mesh/mod.rs:457`: Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012).
 - `python/fdmr_plugins/registry.py:214`: "Windage 1-4% as NOAA's GNOME (Zelenke et al. 2012, ref:zelenke2012); Stokes drift of a narrow-banded sea "
 - `substances/substances.toml:49`: (Zelenke et al. 2012, ref:zelenke2012, section 12). The same range for each
