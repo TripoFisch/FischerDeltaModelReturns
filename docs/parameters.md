@@ -907,16 +907,6 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/bay.py:58](../python/fdmr_runner/bay.py#L58) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
 | [python/fdmr_runner/bay.py:60](../python/fdmr_runner/bay.py#L60) | `MESH_VERSION` | `3` | Raised whenever the coarsening changes, so meshes and hours made the old way are made again. 3: islands kept as holes, narrow water on NOAA's own nodes, the wind kept (#106, #117, #47) |
 | [python/fdmr_runner/bay.py:498](../python/fdmr_runner/bay.py#L498) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
-| [python/fdmr_runner/bay.py:55](../python/fdmr_runner/bay.py#L55) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/bay.py:56](../python/fdmr_runner/bay.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/bay.py:58](../python/fdmr_runner/bay.py#L58) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
-| [python/fdmr_runner/bay.py:60](../python/fdmr_runner/bay.py#L60) | `MESH_VERSION` | `3` | Raised whenever the coarsening changes, so meshes and hours made the old way are made again. 3: islands kept as holes, narrow water on NOAA's own nodes, the wind kept (#106, #117, #47) |
-| [python/fdmr_runner/bay.py:498](../python/fdmr_runner/bay.py#L498) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
-| [python/fdmr_runner/bay.py:55](../python/fdmr_runner/bay.py#L55) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/bay.py:56](../python/fdmr_runner/bay.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/bay.py:58](../python/fdmr_runner/bay.py#L58) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
-| [python/fdmr_runner/bay.py:60](../python/fdmr_runner/bay.py#L60) | `MESH_VERSION` | `3` | Raised whenever the coarsening changes, so meshes and hours made the old way are made again. 3: islands kept as holes, narrow water on NOAA's own nodes, the wind kept (#106, #117, #47) |
-| [python/fdmr_runner/bay.py:498](../python/fdmr_runner/bay.py#L498) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
 | [python/fdmr_runner/calibrate.py:39](../python/fdmr_runner/calibrate.py#L39) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/calibrate.py:49](../python/fdmr_runner/calibrate.py#L49) | `MIN_PAIR_M` | `40_000` | m: a tracer pair at least this far apart, or weather swamps its travel time (below; FDMR's choice) |
 | [python/fdmr_runner/calibrate.py:50](../python/fdmr_runner/calibrate.py#L50) | `MIN_COVER` | `0.25` | a pair corrects only segments it covers at least this share of |
@@ -997,12 +987,6 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/pool_water.py:36](../python/fdmr_runner/pool_water.py#L36) | `POINT_SPACING_M` | `60.0` | one point per 60 m x 60 m: dots on water, never more than the eye resolves |
 | [python/fdmr_runner/pool_water.py:37](../python/fdmr_runner/pool_water.py#L37) | `MAX_POINTS` | `1500` | per pool: plenty for the particles a pool holds (8 per km2, worker.ts) |
 | [python/fdmr_runner/pool_water.py:39](../python/fdmr_runner/pool_water.py#L39) | `OUTLINE_TOLERANCE_M` | `15.0` | an outline's simplified line keeps within this of the source's |
-| [python/fdmr_runner/publish.py:51](../python/fdmr_runner/publish.py#L51) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
-| [python/fdmr_runner/publish.py:52](../python/fdmr_runner/publish.py#L52) | `STALE_REACH_S` | `13 * 3600` | a linked reach (the Delta, the Bay) older than this, two missed 6-hourly runs, is reported (FDMR's choice) |
-| [python/fdmr_runner/publish.py:53](../python/fdmr_runner/publish.py#L53) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/publish.py:51](../python/fdmr_runner/publish.py#L51) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
-| [python/fdmr_runner/publish.py:52](../python/fdmr_runner/publish.py#L52) | `STALE_REACH_S` | `13 * 3600` | a linked reach (the Delta, the Bay) older than this, two missed 6-hourly runs, is reported (FDMR's choice) |
-| [python/fdmr_runner/publish.py:53](../python/fdmr_runner/publish.py#L53) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/publish.py:51](../python/fdmr_runner/publish.py#L51) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/publish.py:52](../python/fdmr_runner/publish.py#L52) | `STALE_REACH_S` | `13 * 3600` | a linked reach (the Delta, the Bay) older than this, two missed 6-hourly runs, is reported (FDMR's choice) |
 | [python/fdmr_runner/publish.py:53](../python/fdmr_runner/publish.py#L53) | `DAY` | `86_400` | unit: seconds in a day |
