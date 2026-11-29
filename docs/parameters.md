@@ -194,6 +194,33 @@ Every number the model is set with: in each region's settings and among the mode
 | [836](../regions/sf-bay-delta/dsm2.toml#L836) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
 | [836](../regions/sf-bay-delta/dsm2.toml#L836) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
 
+### exchange.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`mouth`** | | The mouth: a line across the Golden Gate under the bridge, from Fort Point to Lime Point, run a little onto the land at both ends so that it crosses all the water (positions from the map, FDMR's), and a point in the Bay (off Alcatraz) to say which side is the Bay's. |
+| [13](../regions/sf-bay-delta/exchange.toml#L13) | `mouth`<br>`line` | `[[-122.4768, 37.8085], [-122.479, 37.829]]` |  |
+| [14](../regions/sf-bay-delta/exchange.toml#L14) | `mouth`<br>`inside` | `[-122.42, 37.83]` |  |
+| | **`return`** | | Return fraction: each ebb's water seeded on the line, 1,000 parcels an ebb, followed through the next three floods (FDMR's: 1,000 parcels give a fraction to within about 1.5% at one standard error). |
+| [20](../regions/sf-bay-delta/exchange.toml#L20) | `return`<br>`parcels_per_ebb` | `1000` |  |
+| [21](../regions/sf-bay-delta/exchange.toml#L21) | `return`<br>`floods` | `3` |  |
+| | **`catchment`** | | The flood's catchment: each flood of the last 7 days, 500 parcels, traced back 6, 12 and 24 hours (issue #110's lags). |
+| [26](../regions/sf-bay-delta/exchange.toml#L26) | `catchment`<br>`days` | `7` |  |
+| [27](../regions/sf-bay-delta/exchange.toml#L27) | `catchment`<br>`parcels_per_flood` | `500` |  |
+| [28](../regions/sf-bay-delta/exchange.toml#L28) | `catchment`<br>`lags_h` | `[6, 12, 24]` |  |
+| | **`age`** | | Water age: 500 parcels by volume in each bay, traced back over the record. |
+| [32](../regions/sf-bay-delta/exchange.toml#L32) | `age`<br>`parcels_per_bay` | `500` |  |
+| | **`drivers`** | | Each tide's drivers beside its return fraction: the Delta's outflow (CDEC's daily net Delta outflow index, as bay.toml [extension]) and the alongshore wind at the San Francisco buoy (NDBC 46026, fetched for the map), its component toward 330 degrees true, the coast's direction from Pescadero to Point Reyes measured on the map (FDMR's). |
+| [41](../regions/sf-bay-delta/exchange.toml#L41) | `drivers`<br>`wind.alongshore_deg` | `330.0` |  |
+| | **`bays[1]`** | | The bays, as boxes (lon, lat corners) on the Bay's side of the mouth; their edges in round numbers at the bridges that part them, FDMR's: the Bay Bridge (about 37.80 N) between Central and South Bay, the Richmond-San Rafael Bridge (37.93 N) between Central and San Pablo Bay, the Carquinez Bridge (-122.225) between San Pablo Bay and Carquinez Strait and Suisun Bay. |
+| [50](../regions/sf-bay-delta/exchange.toml#L50) | `bays[1]`<br>`polygon` | `[[-122.56, 37.8], [-122.28, 37.8], [-122.28, 37.93], [-122.56, 37.93]]` |  |
+| | **`bays[2]`** | | See the note on `bays[1]`. |
+| [54](../regions/sf-bay-delta/exchange.toml#L54) | `bays[2]`<br>`polygon` | `[[-122.45, 37.4], [-121.9, 37.4], [-121.9, 37.8], [-122.45, 37.8]]` |  |
+| | **`bays[3]`** | | See the note on `bays[1]`. |
+| [58](../regions/sf-bay-delta/exchange.toml#L58) | `bays[3]`<br>`polygon` | `[[-122.56, 37.93], [-122.225, 37.93], [-122.225, 38.25], [-122.56, 38.25]]` |  |
+| | **`bays[4]`** | | See the note on `bays[1]`. |
+| [62](../regions/sf-bay-delta/exchange.toml#L62) | `bays[4]`<br>`polygon` | `[[-122.225, 37.98], [-121.78, 37.98], [-121.78, 38.25], [-122.225, 38.25]]` |  |
+
 ### experiments.toml
 
 | Where | Setting | Value | Note and source |
@@ -921,6 +948,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/delta.py:48](../python/fdmr_runner/delta.py#L48) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/delta.py:49](../python/fdmr_runner/delta.py#L49) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/delta.py:52](../python/fdmr_runner/delta.py#L52) | `BLEND` | `96` | forecasts join the measured series over a day |
+| [python/fdmr_runner/exchange.py:58](../python/fdmr_runner/exchange.py#L58) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/exchange.py:59](../python/fdmr_runner/exchange.py#L59) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/experiment.py:58](../python/fdmr_runner/experiment.py#L58) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/experiment.py:59](../python/fdmr_runner/experiment.py#L59) | `STEP` | `900` | s: DWR's station output, 15 minutes |
 | [python/fdmr_runner/experiment.py:60](../python/fdmr_runner/experiment.py#L60) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |
@@ -1144,7 +1173,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/shallow2d.rs:41](../crates/fdmr-math/src/shallow2d.rs#L41) | `H_MIN` | `0.01` | The least depth, m, at which a face carries flow. |
 | [crates/fdmr-math/src/shallow2d.rs:42](../crates/fdmr-math/src/shallow2d.rs#L42) | `COURANT` | `0.5` |  |
 | [crates/fdmr-math/src/signal.rs:150](../crates/fdmr-math/src/signal.rs#L150) | `GODIN_HOURS` | `[24.0, 24.0, 25.0]` | Godin's three running means, h (Godin 1972, [godin1972](references.md#godin1972)). |
-| [crates/fdmr-py/src/lib.rs:766](../crates/fdmr-py/src/lib.rs#L766) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
+| [crates/fdmr-py/src/lib.rs:767](../crates/fdmr-py/src/lib.rs#L767) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
 | [ui/src/compute/worker.ts:50](../ui/src/compute/worker.ts#L50) | `PARCELS_PER_RELEASE` | `20_000` |  |
 | [ui/src/compute/worker.ts:55](../ui/src/compute/worker.ts#L55) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |
 | [ui/src/compute/worker.ts:59](../ui/src/compute/worker.ts#L59) | `MIN_COUNTED_WIDTH_M` | `100` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |

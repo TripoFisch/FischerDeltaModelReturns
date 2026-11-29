@@ -183,6 +183,13 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                             "stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); "
                             "its memory empirical, FDMR: scored on held-out weeks every refit",
                             "fdmr_plugins.fvcom.extend")],
+        "exchange": [Maths("parcel-exchange", "At the mouth: each ebb's water followed through the next floods (the return fraction); each "
+                           "flood's water traced back in time (its catchment); each bay's water traced back to where it entered (its age); "
+                           "beside the ocean's share from salinity",
+                           "Jet-sink exchange at a tidal inlet (Stommel and Farmer 1952, as Fischer et al. 1979, ch. 7, give it, "
+                           "ref:fischer1979); backward tracking with the advection reversed and the random walk's drift kept (Anderson 1982, "
+                           "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
+                           "fdmr_runner.exchange; crates/fdmr-compute mesh/mod.rs step_back_to")],
         "quality-correction": [Maths("station-misfit-spread", "Each station's daily misfit spread along the water by inverse distance squared; left-out checks",
                                      "Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m "
                                      "softening empirical, FDMR: judged every cycle on stations left out of the spread (fdmr_runner.bay)",
@@ -416,6 +423,11 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_fvcom.py::test_past_the_wind_forecast_the_regressor_relaxes_to_the_mean",
     ),
     "station-misfit-spread": ("python/tests/test_fvcom.py::test_misfits_spread_through_the_water_not_across_land",),
+    "parcel-exchange": (
+        "python/tests/test_exchange.py::test_a_pure_tide_brings_the_ebb_back_and_a_strong_drift_does_not",
+        "python/tests/test_exchange.py::test_the_waters_age_is_how_long_since_it_left_the_sea",
+        "crates/fdmr-compute/src/mesh/mod.rs::backward_runs_retrace_the_flow_and_say_where_the_water_came_from",
+    ),
     "export-carried": ("python/tests/test_canals.py::test_sections_area_and_width",),
     "intake-lagged": ("python/tests/test_canals.py::test_water_reaches_a_place_after_the_canal_upstream_of_it_has_filled",),
     "advection-random-walk": (

@@ -115,6 +115,8 @@ struct Parcel {
     counted: bool,
     /// The currents it moves in.
     view: View,
+    /// When it left the mesh (to sea or handed on), s; NaN while it is in the water.
+    left: f64,
 }
 
 /// [released, in the water, out to sea, handed on, broken down], kg.
@@ -352,6 +354,7 @@ impl MeshTracer {
                 weathering: r.weathering.released_at(born),
                 counted: false,
                 view,
+                left: f64::NAN,
             });
         }
         true
@@ -379,6 +382,7 @@ impl MeshTracer {
             weathering: weathering.released_at(born),
             counted: true,
             view: View::of(&weathering),
+            left: f64::NAN,
         });
         true
     }
@@ -644,10 +648,16 @@ impl MeshTracer {
                     }
                     MeshPlace::In(..) => {}
                 }
+                let left = if matches!(place, MeshPlace::Gone(_)) && p.left.is_nan() {
+                    self.time + dt
+                } else {
+                    p.left
+                };
                 self.parcels[i] = Parcel {
                     place,
                     mass,
                     counted,
+                    left,
                     ..p
                 };
             }
@@ -660,6 +670,93 @@ impl MeshTracer {
             }
             self.time += dt;
         }
+    }
+
+    /// Run back in time to `t` (< now), in steps of at most a minute: where
+    /// the water at each parcel was before (issue #110, the flood's catchment
+    /// and the water's age). Each parcel moves on the current reversed; the
+    /// random walk keeps its drift terms (∇K and K∇H/H) as they are, for
+    /// time reversal of a diffusion flips only the advection: the reversed
+    /// process of dX = a dt + √(2K) dW, whose water is well mixed at density
+    /// H, has drift −a + (2/H)∇(KH) = −u + ∇K + K∇H/H (Anderson 1982,
+    /// ref:anderson1982; the well-mixed condition, Thomson 1987,
+    /// ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
+    /// Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
+    /// from the sea; by a handoff edge, from that reach. Weathering and the
+    /// balance are not kept backward; each parcel's `left` is when it left.
+    pub fn step_back_to(&mut self, t: f64) {
+        while self.time > t {
+            let dt = (self.time - t).min(MAX_DT);
+            let mid = self.time - dt / 2.0;
+            let reversed = |n: Option<Now>| {
+                n.map(|mut n| {
+                    n.u.iter_mut().for_each(|x| *x = -*x);
+                    n.v.iter_mut().for_each(|x| *x = -*x);
+                    n
+                })
+            };
+            let Some(now) = reversed(self.conditions(mid)) else {
+                self.time -= dt;
+                continue;
+            };
+            let in_view = |v: View| {
+                self.parcels
+                    .iter()
+                    .any(|p| p.view == v && matches!(p.place, MeshPlace::In(..)))
+            };
+            let surface = if in_view(View::Surface) {
+                reversed(self.conditions_for(mid, View::Surface))
+            } else {
+                None
+            };
+            let bed = if in_view(View::Bed) {
+                reversed(self.conditions_for(mid, View::Bed))
+            } else {
+                None
+            };
+            let k = self.diffusivity;
+            for i in 0..self.parcels.len() {
+                let p = self.parcels[i];
+                if !matches!(p.place, MeshPlace::In(..)) {
+                    continue;
+                }
+                let here = match p.view {
+                    View::Surface => surface.as_ref().unwrap_or(&now),
+                    View::Bed => bed.as_ref().unwrap_or(&now),
+                    View::Mean => &now,
+                };
+                let place = self.advance(p.place, dt, here, k, self.time - dt);
+                let left = if matches!(place, MeshPlace::Gone(_)) {
+                    self.time - dt
+                } else {
+                    f64::NAN
+                };
+                self.parcels[i] = Parcel { place, left, ..p };
+            }
+            self.time -= dt;
+        }
+    }
+
+    /// Each parcel, in the order released: where it is (x, y; NaN once gone),
+    /// what became of it (-1 in the water, 0 out to sea, 1 + id handed on by
+    /// that handoff), and when it left (NaN while in the water).
+    #[must_use]
+    pub fn parcel_states(&self) -> Vec<(f64, f64, i64, f64)> {
+        self.parcels
+            .iter()
+            .map(|p| match p.place {
+                MeshPlace::In(_, x, y) => (x, y, -1, f64::NAN),
+                MeshPlace::Gone(MeshFate::ToSea) => (f64::NAN, f64::NAN, 0, p.left),
+                MeshPlace::Gone(MeshFate::Handoff { id, .. }) => {
+                    (f64::NAN, f64::NAN, 1 + i64::from(id), p.left)
+                }
+            })
+            .collect()
+    }
+
+    /// Set the clock (no parcel moves): to start a backward run from a later time.
+    pub fn set_time(&mut self, t: f64) {
+        self.time = t;
     }
 
     /// Move the flow particles `dt` s at the current time without advancing it.
@@ -1292,6 +1389,42 @@ mod tests {
         }
         // A views file of another mesh or shape is refused.
         assert!(t.load_views(&day(n, 0.1, 0.0, 3)).is_err());
+    }
+
+    #[test]
+    fn backward_runs_retrace_the_flow_and_say_where_the_water_came_from() {
+        // 0.1 m/s east: a parcel at x = 400 was at x = 100 3000 s before.
+        let mut t = tracer(0.1, 0.0, 0.0);
+        t.set_time(3000.0);
+        let r = MeshRelease {
+            x: 400.0,
+            y: 50.0,
+            start: 3000.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 1,
+        };
+        assert!(t.add_release(r));
+        t.step_back_to(0.0);
+        let (x, y, fate, _) = t.parcel_states()[0];
+        assert!(
+            (x - 100.0).abs() < 1e-5 && (y - 50.0).abs() < 1e-9 && fate == -1,
+            "{x} {y} {fate}"
+        );
+        // Westward flow run backward carries it east, out by the open end (sea at x = 1000 in `channel`).
+        let mut t = tracer(-0.1, 0.0, 0.0);
+        t.set_time(24.0 * 3600.0);
+        assert!(t.add_release(MeshRelease {
+            start: 24.0 * 3600.0,
+            ..r
+        }));
+        t.step_back_to(0.0);
+        let (_, _, fate, left) = t.parcel_states()[0];
+        assert!(
+            fate == 0 && left > 0.0 && left < 24.0 * 3600.0,
+            "{fate} {left}"
+        );
     }
 
     #[test]

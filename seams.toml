@@ -76,7 +76,9 @@ path = "crates/fdmr-py"
 crate = "fdmr-py"
 package = "fdmr_py"   # its Python import name
 engine = true
-may_use = ["math", "format"]
+# compute: the runner's own parcel runs (#110: the return fraction, the flood's
+# catchment, the water's age) move parcels with the browser's own engine.
+may_use = ["math", "format", "compute"]
 
 [modules.plugins]
 kind = "python"

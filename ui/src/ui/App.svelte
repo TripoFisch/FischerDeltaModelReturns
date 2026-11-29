@@ -6,9 +6,9 @@
   import { connect } from "../compute-interface/connect";
   import type { Frame, Layer, MassBalance, Ready, SubstanceFrame, Words } from "../compute-interface/messages";
   import text from "../../../text/en.json";
-  import type { FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
+  import type { Catchment, FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
   import { Reach } from "./reach";
-  import { addMesh, addPoolWater, addUnmodelledWater, BASE, createMap, drawFrame, setFlavor, widenView, type Flavor } from "./map";
+  import { addMesh, addPoolWater, addUnmodelledWater, showCatchment, BASE, createMap, drawFrame, setFlavor, widenView, type Flavor } from "./map";
   import { addSeabed, depthAt, MODEL_BED_COLOUR, restyleSeabed, seabedLegend, showSeabed, type DepthHere, type SeabedInfo, type SeabedPart } from "./seabed";
   import { addCharts, chartParts, restyleCharts, showCharts, type ChartCell, type ChartPart, type Charts } from "./charts";
   import { MeshPlace } from "./mesh";
@@ -57,6 +57,13 @@
   function setCurrents(v: number) {
     currents = v;
     engine.send({ type: "view", view: v });
+  }
+  /** Where the flood's water came from (#110): the mesh, its catchment, and the lag shown (h), or null when hidden. */
+  let catchment = $state<{ g: MeshGeometry; c: Catchment } | null>(null);
+  let catchmentLag = $state<number | null>(null);
+  function setCatchmentLag(lag: number | null) {
+    catchmentLag = lag;
+    if (map && catchment) showCatchment(map, catchment.g, catchment.c, lag);
   }
   /** What a release does in the water (#111): 0 as its substance does, 1 dissolves, 2 floats, 3 sinks. */
   let behaves = $state(0);
@@ -479,6 +486,13 @@
               addMesh(map, id, g);
               meshes.push(new MeshPlace(id, g));
               widenView(map, g.lon, g.lat);
+              // Its exchange at the mouth, where it publishes one (#110): the flood's catchment, shown on request.
+              ix.then((x) => x.reaches.find((e) => e.id === id)?.exchange)
+                .then((f) => (f ? fetch(`${cycle}/${id}/${f}`).then((o) => o.json()) : null))
+                .then((ex: { catchment?: Catchment } | null) => {
+                  if (ex?.catchment?.floods) catchment = { g, c: ex.catchment };
+                })
+                .catch((e) => console.warn("exchange not shown:", e));
             });
         }
         ready = r;
@@ -738,6 +752,15 @@
         <div class="layer">
           <span>{text.overlays}</span>
           {#if x2}<label><input type="checkbox" checked={showX2} onchange={(e) => toggle("x2", (e.target as HTMLInputElement).checked)} /> {text.overlay_x2}</label>{/if}
+          {#if catchment}
+            <label>{text.catchment}
+              <select value={catchmentLag === null ? "" : String(catchmentLag)} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setCatchmentLag(v === "" ? null : Number(v)); }}>
+                <option value="">{text.catchment_off}</option>
+                {#each catchment.c.lags_h ?? [] as lag}<option value={String(lag)}>{text.catchment_lag.replace("{h}", String(lag))}</option>{/each}
+              </select>
+            </label>
+            {#if catchmentLag !== null}<span class="unit">{text.catchment_note.replace("{floods}", String(catchment.c.floods)).replace("{beyond}", String(Math.round(100 * (catchment.c.beyond_open_sea?.[String(catchmentLag)] ?? 0))))}</span>{/if}
+          {/if}
           <label><input type="checkbox" checked={showStations} onchange={(e) => toggle("stations", (e.target as HTMLInputElement).checked)} /> {text.overlay_stations}</label>
           {#if overlays.landmarks?.length}<label><input type="checkbox" checked={showLandmarks} onchange={(e) => toggle("landmarks", (e.target as HTMLInputElement).checked)} /> {text.overlay_landmarks}</label>{/if}
           {#if overlays.structures?.length}<label><input type="checkbox" checked={showStructures} onchange={(e) => toggle("structures", (e.target as HTMLInputElement).checked)} /> {text.overlay_structures}</label>{/if}

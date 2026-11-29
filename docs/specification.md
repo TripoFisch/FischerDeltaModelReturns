@@ -132,6 +132,8 @@ When the water is coloured by something other than contaminant, any active plume
 
 With temperature or salinity chosen, an "In the Bay, at" control picks the Bay's whole depth (its mean, the default) or its top, middle or bottom third (issue #122). Outside the Bay the map shows the whole depth.
 
+"Where the flood comes from" shows where the water each flood carries in through the Golden Gate was 6, 12 or 24 hours before (issue #110): parcel runs on the Bay's published fields, traced back in time each night (`fdmr_runner.exchange`), with how much of it was out past the model's open sea. The same runs give each ebb's return fraction (the share of its water back inside after one, two and three floods), each bay's water age, and the ocean's share of each bay from its salinity beside the parcels' share, on the check page.
+
 A "Currents in the Bay, at" control moves the flow particles on the Bay's surface currents (the top 2 m), its depth mean (the default) or its currents near the bed (issue #111). A release in the Bay floats, dissolves or sinks: a floating one rides the surface currents, a sinking one the near-bed currents, a dissolved one the depth mean; by default it does what its substance does. These views exist for NOAA's own forecast hours; past them every parcel moves on the depth mean. On a phone the Bay's currents are its depth mean only, and the control says so.
 
 **Show the flow as** (one at a time)

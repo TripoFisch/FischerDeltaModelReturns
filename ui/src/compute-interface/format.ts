@@ -29,6 +29,18 @@ export interface ReachEntry {
   layered?: { file: string; scheme: string; bounds: number[]; names: string[]; fields: string[]; days: string[] };
   /** Its currents in views over the depth (format 1.3, #111): the views, surface first, and the days with a views file. */
   views?: { file: string; names: string[]; fields: string[]; days: string[]; surface_m: number; bed: string };
+  /** Its exchange at the mouth (#110): a file in the reach's own folder. */
+  exchange?: string;
+}
+
+/** Where each flood's water was before it crossed the mouth (exchange.json `catchment`, #110). */
+export interface Catchment {
+  floods: number;
+  parcels?: number;
+  lags_h?: number[];
+  /** By lag (h): [node, share] for each node near which some of it was. */
+  share?: Record<string, [number, number][]>;
+  beyond_open_sea?: Record<string, number>;
 }
 
 /** Where a join's line crosses a channel: the part beyond `at` on the

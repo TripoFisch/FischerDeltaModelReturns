@@ -1004,6 +1004,12 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
         # scheme, its layers' names, and the days with a layers file.
         entry["layered"] = {"file": "layers", "scheme": lc["scheme"], "bounds": [round(float(b), 6) for b in lc["bounds"]],
                             "names": list(lc["names"]), "fields": list(fields.LAYERED), "days": layered_days}
+    # What the Bay draws in and what leaves for good (fdmr_runner.exchange, #110),
+    # worked out each night into the work dir, carried by each publish after it.
+    ex = out_root.parent / "exchange.json"
+    if ex.exists():
+        shutil.copyfile(ex, pub / reach / "exchange.json")
+        entry["exchange"] = "exchange.json"
     vc = cfg.get("views")
     if vc and view_days:
         # The currents in views over the depth (format 1.3, issue #111): the

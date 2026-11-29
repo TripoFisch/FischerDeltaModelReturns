@@ -23,7 +23,7 @@ setWorkerUrl(mapWorkerUrl);
 addProtocol("pmtiles", new Protocol().tile);
 import type { Frame } from "../compute-interface/messages";
 import { colour, fade, FLOOD_OVER, FLOOD_WATER } from "./layers";
-import type { MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
+import type { Catchment, MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
 import type { MeshPlace } from "./mesh";
 import type { NetworkPlace } from "./network";
 import type { Reach } from "./reach";
@@ -250,6 +250,38 @@ export function addUnmodelledWater(map: Map, w: UnmodelledWater): void {
       {
         id: "unmodelled-water", type: "circle", source: "unmodelled-water",
         paint: { "circle-color": "#8a8f96", "circle-opacity": 0.55, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1, 13, 2.5] },
+      },
+      map.getLayer("flow") ? "flow" : undefined,
+    );
+  };
+  whenLoaded(map, add);
+}
+
+/** Where the flood's water was `lag` hours before it crossed the mouth (#110):
+ * a dot at each node it was near, sized and shaded by the share there; null
+ * hides it. Drawn under the particles. */
+export function showCatchment(map: Map, g: MeshGeometry, c: Catchment | null, lag: number | null): void {
+  const add = () => {
+    const pairs = c && lag !== null ? (c.share?.[String(lag)] ?? []) : [];
+    const top = Math.max(1e-9, ...pairs.map(([, s]) => s));
+    const data: GeoJSON.FeatureCollection = {
+      type: "FeatureCollection",
+      features: pairs.map(([k, s]) => ({ type: "Feature", properties: { s: s / top }, geometry: { type: "Point", coordinates: [g.lon[k], g.lat[k]] } })),
+    };
+    const src = map.getSource("catchment") as GeoJSONSource | undefined;
+    if (src) {
+      src.setData(data);
+      return;
+    }
+    map.addSource("catchment", { type: "geojson", data });
+    map.addLayer(
+      {
+        id: "catchment", type: "circle", source: "catchment",
+        paint: {
+          "circle-color": ["interpolate", ["linear"], ["get", "s"], 0, "#fde68a", 1, "#b91c1c"],
+          "circle-opacity": 0.7,
+          "circle-radius": ["interpolate", ["linear"], ["get", "s"], 0, 2, 1, 7],
+        },
       },
       map.getLayer("flow") ? "flow" : undefined,
     );
