@@ -871,6 +871,16 @@ Every number the model is set with: in each region's settings and among the mode
 | [786](../regions/sf-bay-delta/flood_stages.toml#L786) | `gauges[42]`<br>`navd88_m` | `0.0` |  |
 | [787](../regions/sf-bay-delta/flood_stages.toml#L787) | `gauges[42]`<br>`highest_crest_ft` | `59.88` |  |
 
+### ground.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`area[1]`** | | McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and Snodgrass Slough: ground near 0 to 1.8 m NAVD88 in 3DEP, ringed by levees of 4 to 5 m but for its north-east corner, lowered so the Mokelumne's floods spill in (3DEP shows the ground there at 1.2 to 1.7 m, straight to the water). The radar (OPERA DSWx-S1) sees about three quarters of it as water on every pass, dry autumn included: since its restoration it is tidal open water all year, and DWR's grid has no water there (tools/validation/flooded_ground/README.md). |
+| [24](../regions/sf-bay-delta/ground.toml#L24) | `area[1]`<br>`seed` | `[-121.485, 38.245]` |  |
+| [25](../regions/sf-bay-delta/ground.toml#L25) | `area[1]`<br>`top` | `2.0` |  |
+| [27](../regions/sf-bay-delta/ground.toml#L27) | `area[1]`<br>`dx` | `100.0` |  |
+| [28](../regions/sf-bay-delta/ground.toml#L28) | `area[1]`<br>`manning` | `0.035` |  |
+
 ### offshore_sources.toml
 
 | Where | Setting | Value | Note and source |
@@ -1127,6 +1137,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/geometry.py:39](../python/fdmr_runner/geometry.py#L39) | `JOIN_TRACE_KM` | `400` | how far downstream a tributary is traced to find where it joins, km |
 | [python/fdmr_runner/geometry.py:40](../python/fdmr_runner/geometry.py#L40) | `JOIN_AFTER_M` | `500` | a tributary joins no nearer its own start than this, m |
 | [python/fdmr_runner/geometry.py:41](../python/fdmr_runner/geometry.py#L41) | `JOIN_WITHIN_M` | `150` | it joins where it comes within this of the reach's centreline, m |
+| [python/fdmr_runner/ground_build.py:25](../python/fdmr_runner/ground_build.py#L25) | `CELL_DEG` | `0.0001` | ground cells, degrees of latitude (about 11 m), the ground under each block cell and bank |
 | [python/fdmr_runner/handoff.py:43](../python/fdmr_runner/handoff.py#L43) | `STEP_DEG` | `0.0002` | sample channel lines about every 20 m to find where they enter the mesh |
 | [python/fdmr_runner/land.py:36](../python/fdmr_runner/land.py#L36) | `MATCH_S` | `600` | a band and its airport count as the same pass within this |
 | [python/fdmr_runner/land.py:37](../python/fdmr_runner/land.py#L37) | `POINT_SPACING_M` | `200.0` | centreline points kept for the bands, about this far apart |

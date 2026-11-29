@@ -5,7 +5,7 @@
 # crossing a channel, so its levees and higher ground enclose it; the box its
 # 3DEP ground is read over; the block's cell size; Manning's n over it.
 #
-# Built: python -m fdmr_plugins.flooded.ground regions/sf-bay-delta --grid <DWR's
+# Built: python -m fdmr_runner.ground_build regions/sf-bay-delta --grid <DWR's
 # grid shapefiles, dsm2.toml grid> --tidefile <a HYDRO tidefile>
 #
 # Not yet part of the published model: the Delta's published flows are HYDRO's,
@@ -13,9 +13,12 @@
 # the February 2025 flood (tools/validation/flooded_ground).
 
 # McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and
-# Snodgrass Slough: farmed ground near 0 to 1.8 m NAVD88, ringed by levees of
+# Snodgrass Slough: ground near 0 to 1.8 m NAVD88 in 3DEP, ringed by levees of
 # 4 to 5 m but for its north-east corner, lowered so the Mokelumne's floods
 # spill in (3DEP shows the ground there at 1.2 to 1.7 m, straight to the water).
+# The radar (OPERA DSWx-S1) sees about three quarters of it as water on every pass,
+# dry autumn included: since its restoration it is tidal open water all year, and
+# DWR's grid has no water there (tools/validation/flooded_ground/README.md).
 [[area]]
 name = "mccormack_williamson"
 seed = [-121.485, 38.245]

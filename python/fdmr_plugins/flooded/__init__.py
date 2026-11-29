@@ -422,6 +422,8 @@ def ground_block(ground: Ground, area: np.ndarray, channels: list, dx: float, ma
     lon, lat = lon[::-1], lat[::-1]
     reach = max(1, int(round(reach_m / (ground.dlat * KY))))
     nearest: dict = {}
+    boxes = [(_line_xy(ch["line"]), ch) for ch in channels]
+    boxes = [(p[:, 0].min(), p[:, 0].max(), p[:, 1].min(), p[:, 1].max(), ch) for p, ch in boxes]
 
     def channel_at(r: int, c: int) -> tuple:
         """How far a ground cell lies from the water of the nearest channel
@@ -430,7 +432,10 @@ def ground_block(ground: Ground, area: np.ndarray, channels: list, dx: float, ma
         if (r, c) not in nearest:
             x, y = np.array([lon[r, c] * KX]), np.array([lat[r, c] * KY])
             best = (np.inf, None)
-            for ch in channels:
+            for x0, x1, y0, y1, ch in boxes:
+                # A channel whose box lies farther than the best found cannot be nearer.
+                if max(x0 - x[0], x[0] - x1, y0 - y[0], y[0] - y1, 0.0) - ch["half_width"] >= best[0]:
+                    continue
                 d, f = _distance_and_along(x, y, ch["line"])
                 gap = max(0.0, d[0] - ch["half_width"])
                 if gap < best[0]:

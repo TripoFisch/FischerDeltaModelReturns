@@ -132,7 +132,10 @@ def add_ground(net: Network, run: Run, block, name: str) -> list[str]:
     (fdmr_plugins.flooded.Block) whose breaches name the network's own node
     numbers (`node_ids`) and stand on banks. It starts from still water at
     its nodes' lowest starting level, so ground behind a bank above that
-    level starts dry. Returns its assumptions."""
+    level starts dry. It takes no parameters (no wind): a block that did
+    would need its element's index, which in an operated network counts
+    the gates (fdmr_plugins.dsm2.operate) as well as the pools. Returns its
+    assumptions."""
     index = {nid: i for i, nid in enumerate(net.node_ids)}
     missing = sorted({b[0] for b in block.breaches} - index.keys())
     if missing:

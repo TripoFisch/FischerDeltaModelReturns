@@ -1,7 +1,7 @@
 """Flooded ground against the radar, February 2025 (#125).
 
 McCormack-Williamson Tract's block (regions/sf-bay-delta/ground.toml, built
-by fdmr_plugins.flooded.ground from USGS 3DEP) is driven through the flood
+by fdmr_runner.ground_build from USGS 3DEP) is driven through the flood
 of February 2025 by the level measured at its weir: the Mokelumne at
 Benson's Ferry (CDEC BEN, river stage, feet on NAVD88 as CDEC states its
 zero; ref:cdec), hourly, every bank face given that level. The block runs on

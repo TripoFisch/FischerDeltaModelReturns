@@ -831,7 +831,8 @@ Used in:
 - `regions/rhine-meuse/tidal.toml:315`: ref:chow1959).
 - `regions/sf-bay-delta/blocks/canals.toml:21`: cvp_sections = { file = "canals.toml", at = "canal[id=cvp].section", source = ["ref:jrp2022dmc", "ref:chow1959"] }
 - `regions/sf-bay-delta/canals.toml:80`: 1959, Open-Channel Hydraulics, Table 5-6, ref:chow1959), and the canal's grade of 3 inches
-- `regions/sf-bay-delta/ground.toml:26`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
+- `regions/sf-bay-delta/ground.toml:29`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
+- `tools/validation/flooded_ground/README.md:25`: Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras)
 
 ## chow1988
 
@@ -1311,6 +1312,7 @@ Used in:
 - `crates/fdmr-math/src/shallow2d.rs:39`: broad-crested weir (Henderson 1966, ref:henderson1966): with `h1` and
 - `crates/fdmr-math/src/shallow2d.rs:134`: drowned above (Henderson 1966, ref:henderson1966).
 - `python/fdmr_plugins/registry.py:129`: "(ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
+- `tools/validation/flooded_ground/README.md:7`: Banks.** A block's breach may stand on a bank: each face has a crest, and its sill is the higher of the crest and the cell's bed. Water crosses as a broad-crested weir (Henderson 1966, ref:henderson19
 
 ## hess2003
 
@@ -3217,11 +3219,13 @@ Checked: Service description read (its data as published to 23 Nov 2026) and ima
 Used in:
 
 - `python/fdmr_adapters/usgs3dep.py:9`: References: ref:usgs3dep_image (references.toml). Public domain (USGS).
-- `python/fdmr_plugins/flooded/__init__.py:490`: f"{label}{int(cells_in.sum())} cells of {dx_m:.0f} m, each bed the mean of its 3DEP ground (ref:usgs3dep_image)",
-- `python/fdmr_plugins/flooded/ground.py:70`: f"{date.today().isoformat()} from USGS 3DEP (ref:usgs3dep_image) and the network's channels. "
+- `python/fdmr_plugins/flooded/__init__.py:495`: f"{label}{int(cells_in.sum())} cells of {dx_m:.0f} m, each bed the mean of its 3DEP ground (ref:usgs3dep_image)",
+- `python/fdmr_plugins/flooded/ground.py:53`: f"{date.today().isoformat()} from USGS 3DEP (ref:usgs3dep_image) and the network's channels. "
 - `python/fdmr_plugins/registry.py:129`: "(ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
 - `python/fdmr_runner/flood_build.py:19`: `land` fetches 3DEP's ground (ref:usgs3dep_image) round each stretch whose
 - `python/fdmr_runner/flood_build.py:353`: "about": "Land beside each stretch with a flood stage, from USGS 3DEP (ref:usgs3dep_image; m, NAVD88), built by "
+- `python/fdmr_runner/ground_build.py:3`: ref:usgs3dep_image) and the network's channels, written to
+- `tools/validation/flooded_ground/README.md:21`: The area:** the ground joined to a seed below a level `top`, without crossing a channel, from USGS 3DEP's bare earth (ref:usgs3dep_image) on cells of about 11 m.
 
 ## usgs_waterdata
 
@@ -3318,7 +3322,8 @@ Checked: Read 29 Nov 2026: flood plains, pasture with high grass 0.030 / 0.035 /
 
 Used in:
 
-- `regions/sf-bay-delta/ground.toml:26`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
+- `regions/sf-bay-delta/ground.toml:29`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
+- `tools/validation/flooded_ground/README.md:25`: Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras)
 
 ## cfr33part154
 

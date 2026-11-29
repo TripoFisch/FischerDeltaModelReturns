@@ -1992,8 +1992,13 @@
     },
     {
      "file": "regions/sf-bay-delta/ground.toml",
-     "line": 26,
+     "line": 29,
      "text": "manning_source = \"Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). "
+    },
+    {
+     "file": "tools/validation/flooded_ground/README.md",
+     "line": 25,
+     "text": "Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras)"
     }
    ]
   },
@@ -3121,6 +3126,11 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 129,
      "text": "\"(ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)\","
+    },
+    {
+     "file": "tools/validation/flooded_ground/README.md",
+     "line": 7,
+     "text": "Banks.** A block's breach may stand on a bank: each face has a crest, and its sill is the higher of the crest and the cell's bed. Water crosses as a broad-crested weir (Henderson 1966, ref:henderson19"
     }
    ]
   },
@@ -7626,12 +7636,12 @@
     },
     {
      "file": "python/fdmr_plugins/flooded/__init__.py",
-     "line": 490,
+     "line": 495,
      "text": "f\"{label}{int(cells_in.sum())} cells of {dx_m:.0f} m, each bed the mean of its 3DEP ground (ref:usgs3dep_image)\","
     },
     {
      "file": "python/fdmr_plugins/flooded/ground.py",
-     "line": 70,
+     "line": 53,
      "text": "f\"{date.today().isoformat()} from USGS 3DEP (ref:usgs3dep_image) and the network's channels. \""
     },
     {
@@ -7648,6 +7658,16 @@
      "file": "python/fdmr_runner/flood_build.py",
      "line": 353,
      "text": "\"about\": \"Land beside each stretch with a flood stage, from USGS 3DEP (ref:usgs3dep_image; m, NAVD88), built by \""
+    },
+    {
+     "file": "python/fdmr_runner/ground_build.py",
+     "line": 3,
+     "text": "ref:usgs3dep_image) and the network's channels, written to"
+    },
+    {
+     "file": "tools/validation/flooded_ground/README.md",
+     "line": 21,
+     "text": "The area:** the ground joined to a seed below a level `top`, without crossing a channel, from USGS 3DEP's bare earth (ref:usgs3dep_image) on cells of about 11 m."
     }
    ]
   },
@@ -7918,8 +7938,13 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/ground.toml",
-     "line": 26,
+     "line": 29,
      "text": "manning_source = \"Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). "
+    },
+    {
+     "file": "tools/validation/flooded_ground/README.md",
+     "line": 25,
+     "text": "Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras)"
     }
    ]
   },
