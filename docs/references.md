@@ -34,6 +34,22 @@ Used in:
 - `python/fdmr_plugins/registry.py:76`: "FAO-56 clear-sky sunlight (ref:allen1998fao56)",
 - `python/fdmr_plugins/river_routing/heat.py:18`: the surface is FAO-56's clear-sky radiation (Allen et al. 1998, ref:allen1998fao56, Crop
 
+## usgs_wdr1983
+
+Anderson, S., Markham, K.L., Piro, V., Shelton, W.F. and Grillo, D.A. (U.S. Geological Survey) (1985). Water Resources Data, California, Water Year 1983, Volume 2: Pacific Slope Basins from Arroyo Grande to Oregon State Line except Central Valley. U.S. Geological Survey Water-Data Report CA-83-2. https://pubs.usgs.gov/wdr/1983/ca-83/WDR-1983-vol2.pdf
+
+*The accuracy of the records (PDF page 37): "excellent" means about 95 percent of the daily discharges are within 5 percent, "good" within 10 percent, "fair" within 15 percent; "poor" is less than fair. Each station's description states its rating. USGS's later annual reports keep the same definitions.*
+
+Checked: The report read (title page and PDF page 37), 29 Nov 2026
+
+Used in:
+
+- `tools/validation/storm_inflow/README.md:27`: The bar.** USGS rates its daily records "good" when about 95% of daily discharges are within 10%, "excellent" within 5% (ref:usgs_wdr1983). With ε = 10%, the gauges themselves shift the arrival by b ε
+- `tools/validation/storm_inflow/rank.py:46`: ref:usgs_wdr1983), shifts it by b epsilon T. A stretch earns a virtual gauge
+- `tools/validation/storm_inflow/rank.py:616`: f"{eps:.0%} (ref:usgs_wdr1983), and the hour within which a blend is right anyway.\n")
+- `tools/validation/storm_inflow/results.md:3`: `python -I tools/validation/storm_inflow/rank.py` on 29 Nov 2026, water years 2017 to 2026 (storms: days above each stretch's 98th percentile). The bar: the gauges' own accuracy, 10% (ref:usgs_wdr1983
+- `tools/validation/storm_inflow/stretches.toml:40`: epsilon = 0.10          # USGS "good" record: about 95% of daily discharges within 10% (ref:usgs_wdr1983)
+
 ## arakawa1977
 
 Arakawa, A. and Lamb, V. R. (1977). Computational design of the basic dynamical processes of the UCLA general circulation model. Methods in Computational Physics 17 (General Circulation Models of the Atmosphere), Academic Press, 173-265. https://doi.org/10.1016/B978-0-12-460817-7.50009-4
@@ -254,6 +270,8 @@ Used in:
 - `regions/sf-bay-delta/blocks/stanislaus.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=stanislaus]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
 - `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
 - `tools/validation/solver/README.md:397`: The tract's own station.** CDEC's FRK stands in the tract's open water (ref:cdec, sensors 9 and 10, every 15 minutes).
+- `tools/validation/storm_inflow/README.md:21`: 3. **The ungauged inflow in past storms.** Daily discharge, water years 2017 to 2026 (USGS daily means; CDEC, ref:cdec, hourly or event values averaged to days). A storm is a run of days with the stre
+- `tools/validation/storm_inflow/rank.py:13`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
 
 ## dsm2
 
@@ -1022,6 +1040,8 @@ Used in:
 - `regions/sf-bay-delta/region.toml:147`: bed_slope = 3.15e-3   # NHDPlus V2 slope, length-weighted over 110 flowlines, 123.3 km down from COMID 8009269 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
 - `regions/sf-bay-delta/region.toml:180`: bed_slope = 8.34e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 42.9 km down from COMID 948020626 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
 - `regions/test-colorado/region.toml:21`: bed_slope = 1.47e-3   # NHDPlus V2 slope, length-weighted over 193 flowlines, 144.8 km down from COMID 20733845 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges giv
+- `tools/validation/storm_inflow/README.md:20`: 2. **The drainage area entering along it, and where.** From NHDPlus V2 (ref:nhdplus), read through NLDI (ref:nldi) and the USGS GeoServer: the main stem's total drainage area at the foot less the top'
+- `tools/validation/storm_inflow/rank.py:15`: NHDPlus V2 flowlines along each reach (ref:nhdplus, through NLDI,
 
 ## jrp2022dmc
 
@@ -1838,6 +1858,8 @@ Used in:
 - `regions/sf-bay-delta/blocks/stanislaus.toml:23`: line = { file = "stanislaus.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/tuolumne.toml:23`: line = { file = "tuolumne.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/yuba.toml:22`: line = { file = "yuba.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `tools/validation/storm_inflow/README.md:20`: 2. **The drainage area entering along it, and where.** From NHDPlus V2 (ref:nhdplus), read through NLDI (ref:nldi) and the USGS GeoServer: the main stem's total drainage area at the foot less the top'
+- `tools/validation/storm_inflow/rank.py:16`: ref:nldi): the drainage area along the main stem and every tributary
 
 ## usgs3dep
 
@@ -1895,6 +1917,8 @@ Used in:
 - `regions/sf-bay-delta/blocks/tuolumne.toml:28`: temperature_stations = { file = "region.toml", at = "stations[reach=tuolumne]", source = "ref:usgs_waterdata" }
 - `regions/sf-bay-delta/blocks/yolo.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yolo]", source = "ref:usgs_waterdata" }
 - `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+- `tools/validation/storm_inflow/README.md:19`: 1. **Length and travel time.** L from the reach's geometry. Travel time T = L / (1.5 v): the model's own wave speed (`WAVE_TO_WATER`), with v the water's speed at the stretch's median storm flow, from
+- `tools/validation/storm_inflow/rank.py:13`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
 
 ## hfradar
 
