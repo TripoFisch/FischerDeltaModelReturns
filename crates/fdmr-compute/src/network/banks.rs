@@ -33,7 +33,7 @@ impl NetworkTracer {
         let mut out = [f64::NAN; 4];
         if let Some(now) = self.conditions(t) {
             if c < now.volume.len() {
-                out[0] = 0.5 * (now.u_up[c].abs() + now.u_down[c].abs());
+                out[0] = f64::midpoint(now.u_up[c].abs(), now.u_down[c].abs());
                 if let Some(w) = self.widths.get(c) {
                     out[1] = now.volume[c] / self.topo.length[c].max(1.0) / w.max(1.0);
                 }
@@ -73,7 +73,7 @@ impl NetworkTracer {
                     if d <= 0.01 {
                         return 0.0;
                     }
-                    let u = 0.5 * (now.u_up[c] + now.u_down[c]);
+                    let u = f64::midpoint(now.u_up[c], now.u_down[c]);
                     let us = fate::manning_shear_velocity(u, d, self.manning[c]);
                     fate::bank_meeting_rate(w, fate::transverse_mixing(d, us))
                 })
