@@ -12,7 +12,11 @@
 #   lead_days  tools/validation/snapshots/<region>.json, lead_days
 #   stations   tools/validation/snapshots/<region>.json, station_checks
 #   experiments tools/validation/snapshots/<region>.json, experiments
+#   maryland_dye tools/validation/maryland_dye/results.json
 #   notes      the results file is prose: linked, not read
+#
+# A region with no regions/<id> folder is a validation river set: measured
+# data that test the engine where no map is published.
 
 # ---- Rhine-Meuse ----------------------------------------------------------
 
@@ -51,6 +55,20 @@ period = "the ledger's last 30 days"
 run = "each cycle (fdmr_runner.ledger); snapshot by tools/validation/snapshot.py on the runner"
 results = "tools/validation/snapshots/rhine-meuse.json"
 render = "lead_days"
+
+# ---- Validation rivers (no published map) --------------------------------
+
+[[check]]
+id = "maryland-dye-clouds"
+region = "validation-rivers"
+kind = "particle spreading"
+quantity = "dye clouds' shape (spread, skew, peak) on three streams, three releases each at the same sites"
+data = "Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2"
+held_out = "each release in turn: the storage ratio is fitted on a stream's other two releases; nothing else is fitted (the speed is the dye's own, so only the spreading is judged)"
+period = "nine releases, Nov 1967 to Aug 1970, 41-1040 cfs"
+run = "python tools/validation/maryland_dye/simulate.py --check (CI, every push): the engine's parcel steps through fdmr_py; check_curves.py checks the reading"
+results = "tools/validation/maryland_dye/results.json"
+render = "maryland_dye"
 
 # ---- San Francisco Bay-Delta ----------------------------------------------
 

@@ -793,7 +793,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 62,
+     "line": 80,
      "text": "data = \"USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)\""
     },
     {
@@ -946,7 +946,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 146,
+     "line": 164,
      "text": "data = \"DSM2's HYDRO as DWR runs it (ref:dsm2)\""
     },
     {
@@ -1704,7 +1704,7 @@
     },
     {
      "file": "docs/specification.md",
-     "line": 491,
+     "line": 499,
      "text": "Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi"
     },
     {
@@ -2554,7 +2554,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 87,
+     "line": 105,
      "text": "held_out = \"the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, ref:dwr2022dsm2cal); 2015 is inside it\""
     }
    ]
@@ -2998,7 +2998,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 122,
+     "line": 140,
      "text": "data = \"ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys\""
     }
    ]
@@ -4835,6 +4835,56 @@
    ]
   },
   {
+   "key": "nordin1974",
+   "authors": "Nordin, C. F., and Sabol, G. V.",
+   "year": 1974,
+   "title": "Empirical data on longitudinal dispersion in rivers",
+   "kind": "report",
+   "in": "U.S. Geological Survey Water-Resources Investigations Report 74-20",
+   "doi": "10.3133/wri7420",
+   "url": "https://pubs.usgs.gov/wri/1974/0020/report.pdf",
+   "note": "Dye clouds on the Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970: every station's concentration-time curve (Appendix B) and the channel at the sites (Table 2), read from the scan for tools/validation/maryland_dye (#31). Public domain.",
+   "checked": "Crossref record of the DOI; report read from the USGS scan, 29 Nov 2026",
+   "citation": "Nordin, C. F., and Sabol, G. V. (1974). Empirical data on longitudinal dispersion in rivers. U.S. Geological Survey Water-Resources Investigations Report 74-20. https://doi.org/10.3133/wri7420",
+   "used": [
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 66,
+     "text": "data = \"Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2\""
+    },
+    {
+     "file": "tools/validation/maryland_dye/README.md",
+     "line": 5,
+     "text": "Source.** Nordin, C. F., and Sabol, G. V. (1974), *Empirical data on longitudinal dispersion in rivers*, USGS Water-Resources Investigations 74-20 (ref:nordin1974, doi:10.3133/wri7420, public domain)."
+    },
+    {
+     "file": "tools/validation/maryland_dye/check_curves.py",
+     "line": 3,
+     "text": "printout states for it (Nordin and Sabol 1974, ref:nordin1974, Appendix B),"
+    },
+    {
+     "file": "tools/validation/maryland_dye/hydraulics.toml",
+     "line": 2,
+     "text": "Sabol (1974, ref:nordin1974, Table 2, pp. 34-35): width B (ft), mean depth"
+    },
+    {
+     "file": "tools/validation/maryland_dye/hydraulics.toml",
+     "line": 12,
+     "text": "Cases (the table's numbers; ref:nordin1974 Appendix A): 1-4 Antietam Creek"
+    },
+    {
+     "file": "tools/validation/maryland_dye/simulate.py",
+     "line": 4,
+     "text": "ref:nordin1974; curves.json, hydraulics.toml)."
+    },
+    {
+     "file": "tools/validation/maryland_dye/simulate.py",
+     "line": 43,
+     "text": "Each stream's three releases at the same sites (cases, ref:nordin1974"
+    }
+   ]
+  },
+  {
    "key": "okubo1971",
    "authors": "Okubo, A.",
    "year": 1971,
@@ -5240,8 +5290,32 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 48,
+     "line": 52,
      "text": "data = \"Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)\""
+    }
+   ]
+  },
+  {
+   "key": "rodriguez2025tierras",
+   "authors": "Rodriguez, L., Tunby, P., Abusang, A., Tartakovsky, A., Carroll, K., Ginn, T., and Gonzalez-Pinzon, R.",
+   "year": 2025,
+   "title": "TIERRAS: Tracer Injection Experiments in RiveRs And Streams",
+   "kind": "data",
+   "in": "Zenodo, licensed CC BY-NC 4.0",
+   "doi": "10.5281/zenodo.15794259",
+   "note": "A digital copy of the same USGS dye tables, among others. Its licence forbids commercial use, so it is used only to check the reading of ref:nordin1974 (tools/validation/maryland_dye/README.md), never as data.",
+   "checked": "Zenodo record of the DOI, 29 Nov 2026",
+   "citation": "Rodriguez, L., Tunby, P., Abusang, A., Tartakovsky, A., Carroll, K., Ginn, T., and Gonzalez-Pinzon, R. (2025). TIERRAS: Tracer Injection Experiments in RiveRs And Streams. Zenodo, licensed CC BY-NC 4.0. https://doi.org/10.5281/zenodo.15794259",
+   "used": [
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 66,
+     "text": "data = \"Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2\""
+    },
+    {
+     "file": "tools/validation/maryland_dye/README.md",
+     "line": 26,
+     "text": "Checked against TIERRAS.** TIERRAS (Rodríguez et al. 2025, ref:rodriguez2025tierras) is a digital copy of the same tables. It is licensed CC BY-NC, so it was used only to check this reading; none of i"
     }
    ]
   },
@@ -5414,7 +5488,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 110,
+     "line": 128,
      "text": "data = \"USGS's San Francisco Bay cruise profiles (ref:usgs_sfbay_wq)\""
     }
    ]
@@ -5697,7 +5771,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 249,
+     "line": 257,
      "text": "The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N"
     },
     {
@@ -6262,13 +6336,18 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 62,
+     "line": 80,
      "text": "data = \"USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)\""
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 98,
+     "line": 116,
      "text": "data = \"USGS field measurements (ref:usgs_waterdata)\""
+    },
+    {
+     "file": "tools/validation/maryland_dye/README.md",
+     "line": 36,
+     "text": "NWIS** (ref:usgs_waterdata) daily discharge agrees with the printed discharges at the gauges, for example the Monocacy at Jug Bridge (01643000): 724 cfs against 728 cfs on 7 Jun 1968, and 110 against "
     },
     {
      "file": "tools/validation/storm_inflow/README.md",
@@ -6477,12 +6556,12 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 24,
+     "line": 28,
      "text": "data = \"June 1991 rhodamine release, Bimmen to Vuren (Waal) and Hagestein (Lek), digitized from ref:vanmazijk1996 Figs 4.4.20-4.4.21\""
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 36,
+     "line": 40,
      "text": "data = \"15 reach-releases on the Waal, Nederrijn-Lek and IJssel, 1986-1991, ref:vanmazijk1996 Tables 4.4.6-4.4.7\""
     },
     {

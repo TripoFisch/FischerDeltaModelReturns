@@ -558,6 +558,7 @@
     <div>
       <h1>{text.title}</h1>
       <p class="disclaimer">{text.disclaimer}</p>
+      <p class="pages"><a href={`review.html?region=${region}`}>{text.review_nav}</a> <a href={`editor.html?region=${region}`}>{text.editor_nav}</a></p>
     </div>
   </header>
 
@@ -778,6 +779,7 @@
   .logo { width: 48px; height: 48px; border-radius: 50%; background: var(--polar-cathode); flex: none; }
   h1 { font-size: 1.05rem; margin: 0; }
   .disclaimer { font-size: 0.75rem; opacity: 0.8; margin: 4px 0 0; }
+  .pages { font-size: 0.75rem; margin: 4px 0 0; display: flex; gap: 0.9rem; }
   .panel { position: absolute; left: 12px; right: 12px; bottom: 12px; background: var(--ground-veil-strong); padding: 10px 12px; border-radius: 8px; display: grid; gap: 8px; font-size: 0.85rem; }
   .error { color: var(--warn-on-dark); }
   .modes, .play, .release { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
