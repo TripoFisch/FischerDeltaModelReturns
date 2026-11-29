@@ -428,7 +428,7 @@ def diffusivity(c: Coarse, hours: dict[int, dict]) -> np.ndarray:
     fast straits each get their own.
 
     Offshore (issue #106, checked 29 Nov 2026 on the mesh out to NOAA's ocean
-    edge): the patches west of the Golden Gate are 840 m across at the median
+    edge): the patches on the open sea are 840 m across at the median
     and 3.2 km at most, against 380 m and 1 km in the Bay, so Okubo's part is
     0.47 m2/s at the median and 2.2 m2/s at most. Okubo's diagram was drawn
     from dye and drifter releases from about 10 m to 1,000 km across, so
