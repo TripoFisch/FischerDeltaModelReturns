@@ -47,7 +47,7 @@ from pathlib import Path
 
 import numpy as np
 
-from fdmr_plugins.dsm2 import dss, inp, output, study
+from fdmr_plugins.dsm2 import drains, dss, inp, output, study
 from fdmr_plugins.fvcom.correct import tidal_mean
 
 from .delta import DSM2_ROOT
@@ -226,9 +226,21 @@ def run_scenario(cfg: dict, exp: dict, scen: dict, run_dir: Path, lock: str | No
         secs = study.run_qual(s, run_dir, "qual_ec.inp")
         lap("qual")
         print(f"  qual {secs:.0f} s", flush=True)
+        passes = int(cfg.get("drain_balance", 0))
+        if passes:  # the land drains' salt balanced by passes (#43, fdmr_plugins.dsm2.drains)
+            drains.own_files(run_dir, config)
+            h5q = output.files(run_dir)["ec"]
+            phases.setdefault("drain_passes", [])
+            for k in range(passes):
+                bal = drains.balance(run_dir, s.tool, start + DAY, end)
+                drains.apply(bal, run_dir, s.tool, h5q, (start - 40 * DAY, end + 40 * DAY))
+                secs = study.run_qual(s, run_dir, "qual_ec.inp")
+                phases["drain_passes"].append(drains.summary(bal))
+                print(f"  drain pass {k + 1}: {drains.summary(bal)}; qual {secs:.0f} s", flush=True)
+            lap("drain_balance")
     out = read_stations(cfg, exp, run_dir, start, end)
     lap("read_output")
-    print("  phases (s): " + ", ".join(f"{k} {v:.0f}" for k, v in phases.items()), flush=True)
+    print("  phases (s): " + ", ".join(f"{k} {v:.0f}" for k, v in phases.items() if isinstance(v, (int, float))), flush=True)
     return out
 
 
@@ -323,6 +335,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-lock", action="store_true", help="run without the lock (a machine with nothing else on it)")
     ap.add_argument("--reservoir-out-ratio", default="",
                     help="a trial: name=ratio,... sets those reservoirs' COEF_OUT to ratio x COEF_IN, in place of the region's")
+    ap.add_argument("--drain-balance", type=int, default=None,
+                    help="a trial: passes balancing the land drains' salt (#43), in place of the region's setting; 0 for none")
     ap.add_argument("--reservoir-surveys", default=None,
                     help="a trial: a folder of the region's (such as bathymetry) whose surveys give those reservoirs' "
                          "area against level below the tide, in place of the region's setting; 'none' for DWR's tables")
@@ -338,6 +352,8 @@ def main(argv: list[str] | None = None) -> int:
         args.lock = None
     region_dir, work, out = Path(args.region), Path(args.work), Path(args.out)
     cfg = load_dsm2(region_dir)
+    if args.drain_balance is not None:
+        cfg = {**cfg, "drain_balance": args.drain_balance}
     if args.reservoir_out_ratio:
         cfg = {**cfg, "reservoir_out_ratio": {k: float(v) for k, v in (x.split("=") for x in args.reservoir_out_ratio.split(","))}}
     surveys = args.reservoir_surveys if args.reservoir_surveys is not None else cfg.get("reservoir_surveys")
@@ -368,6 +384,7 @@ def main(argv: list[str] | None = None) -> int:
                                               "period": [exp["run_from"], exp["judge_to"]], "override": sc.get("override", []),
                                               "reservoir_out_ratio": cfg.get("reservoir_out_ratio", {}),
                                               "reservoir_surveys": sorted(cfg.get("reservoir_tables", {})),
+                                              "drain_balance": int(cfg.get("drain_balance", 0)),
                                               "phases": phases}))
                 if not args.keep:
                     c = time.time()

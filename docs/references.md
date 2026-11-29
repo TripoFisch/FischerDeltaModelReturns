@@ -1244,6 +1244,18 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:144`: "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; "
 
+## rath2025salt
+
+Rath, J. S., Hutton, P. H., and Roy, S. B. (2025). An Approach to Improve Land-Water Salt Flux Modeling in the San Francisco Estuary. Water 17(15), 2278 (MDPI). https://doi.org/10.3390/w17152278
+
+*DSM2 (v8.2.0) balances water at the land-water interface but not salt. Section 3.3: after a run, compare the salt the drains return with the salt the diversions take over six-month windows and scale the drains' salinity, over four passes, by subregion (five in the inner Delta), with a convergence factor of 0.95-1.3. The adjusted drainage salinity compares reasonably with DWR's MWQI grab samples; low-flow channels change most (#43).*
+
+Checked: Read on mdpi.com, 29 Nov 2026: abstract, sections 3.1-3.3
+
+Used in:
+
+- `python/fdmr_plugins/dsm2/drains.py:11`: Rath, Hutton and Roy (2025, section 3.3, ref:rath2025salt) set the drains'
+
 ## smap_l4
 
 Reichle, R., De Lannoy, G., Koster, R., Crow, W., Kimball, J., Liu, Q., and Bechtold, M. (2025). SMAP L4 Global 3-hourly 9 km EASE-Grid Surface and Root Zone Soil Moisture Geophysical Data, Version 8. NASA National Snow and Ice Data Center Distributed Active Archive Center. https://doi.org/10.5067/T5RUATAQREF8
