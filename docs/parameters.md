@@ -1020,7 +1020,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/transport/__init__.py:54](../python/fdmr_plugins/transport/__init__.py#L54) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
 | [python/fdmr_plugins/transport/__init__.py:55](../python/fdmr_plugins/transport/__init__.py#L55) | `MAX_SUBSTEPS` | `400` |  |
 | [python/fdmr_plugins/transport/__init__.py:56](../python/fdmr_plugins/transport/__init__.py#L56) | `MIN_VOLUME` | `1.0` | m3: a cell or pool with less is not divided by |
-| [python/fdmr_plugins/transport/land.py:32](../python/fdmr_plugins/transport/land.py#L32) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
+| [python/fdmr_plugins/transport/land.py:54](../python/fdmr_plugins/transport/land.py#L54) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
+| [python/fdmr_plugins/transport/land.py:116](../python/fdmr_plugins/transport/land.py#L116) | `ACRE_M2` | `4046.8564224` |  |
 | [python/fdmr_adapters/cdec.py:32](../python/fdmr_adapters/cdec.py#L32) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |
 | [python/fdmr_adapters/cdec.py:48](../python/fdmr_adapters/cdec.py#L48) | `MISSING` | `(-9999, -9998, -9997)` | CDEC's markers for a reading that is missing or not reported (seen live: -9999, and -9997 at the Tuolumne below La Grange, 26 Nov 2026). Flow sensors allow negative values (tidal channels run both ways), so the range check alone does not catch them. |
 | [python/fdmr_adapters/cdec_reports.py:38](../python/fdmr_adapters/cdec_reports.py#L38) | `INCH` | `25.4` | mm |

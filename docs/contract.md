@@ -112,6 +112,7 @@ A block type is a kind of water with a fixed set of processes it needs laws for.
 | `tidal-network` | 1 | dynamic flow (Saint-Venant), friction, junctions, dispersion, salt intrusion | DSM2 today; our solver (#118) runs beside it in every live Delta cycle (#120) |
 | `pool` | 0 | storage, openings (in and out), mixing, wind stirring, settling | flooded islands, forebays, polders (#115) |
 | `flooded-area` | 2 | shallow flow (with momentum: jets in, sinks out), bed friction, vegetation drag, wind stress and set-up, wind-wave stirring, settling, uptake by what lives there | flooded islands, marshes, polders (#121): slow, shallow, weedy water that holds water long, so it is very sensitive to weather and a hotbed of uptake. Per instance: its outline, bed, breaches, and a vegetation type and cover per cell (see below) |
+| `land-unit` | 0 | what it takes and returns (diversion, seepage, drainage), its water's salt and other substances held from step to step | the land behind the levees draining to one node: farmed islands, managed wetlands, polders (#128). Per instance: the node it drains to, its area by land type and soil; its type carries the root zone's store (see below) |
 | `structure` | 0 | its own flow law | gates, weirs, barriers, pumps, culverts: operated by rules or measured settings. Our solver has DSM2's weir and pipe laws and DWR's operating rules (#120) |
 | `canal` | 1 | flow, quality | an export canal: carries what its intake takes, with no gains or losses |
 | `estuary-1d-layered` | 1 | two-layer flow, interfacial friction, entrainment | a salt wedge in a narrow channel (the Rhine's Nieuwe Waterweg) |
@@ -136,6 +137,21 @@ drag = { value = 0.5, unit = "1/m", source = "ref:..." }   # per unit depth, at 
 ```
 
 Uptake depends on the pair, the plant and the pollutant, so it belongs in that table and not in the solver. New types and new substances are added rows. A type with no entry for a substance takes none of it: no uptake is assumed. The 2D block (`fdmr_math::shallow2d::Grid`) already carries a type and a cover per cell, which drive its drag. A region keeps its types in `regions/<id>/vegetation.toml` and each flooded area's mapped cover in `regions/<id>/vegetation/<name>.json` (#121). Uptake laws come with the pollution work (#32).
+
+### Land units and land types
+
+A **land unit** is the land behind the levees that takes water from one node and drains back to it: a farmed island, a managed wetland, a polder. It is a block of its own, joined to its node by a port that carries what it takes (diversion, seepage) and what it returns (drainage), each a flux with the substances it carries. Its water and salt balance run inside the step: what it takes brings salt in at the node's concentration, what it returns carries what it holds, and the water the land evaporates leaves its salt behind. A balance enforced afterwards over windows, by passes of the whole run (Rath, Hutton and Roy 2025), is the first form of the same idea (`salt-balance` in the maths register; the in-step block is `soil-store`).
+
+Each unit has an area of one or more **land types**, each on a soil. A type is described once, in a table its region keeps (`regions/<id>/land.toml`), every value with its source:
+
+```toml
+[[land_type]]
+type = "farmed-island"
+available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:..."] }, upland = { value = 0.16, unit = "1", source = ["ref:..."] } }
+root_depth = { lowland = { value = 1.219, unit = "m", source = ["ref:..."] }, upland = { value = 1.524, unit = "m", source = ["ref:..."] } }
+```
+
+The root zone's store, area times available water times root depth, is the water the unit's salt mixes in: how long the unit holds what it takes is that store over its drain's flow (months on the Delta's islands). What else a type's water does (evapotranspiration, rain, leaching water, groundwater) is in the flows the region's inputs give the unit, where its land-use model makes them (DWR's DETAW and DCD in the Delta); a region whose inputs do not will give them as the type's values, each sourced. New types (a tidal flat, an open-water wetland, a polder) are added rows. A unit's areas are the region's (`regions/<id>/land_units.json`, built from its own land data); a unit with none keeps the given drain series and its assumptions page says so. The land type is separate from the bank type below: one is the land behind the levee, the other the levee face the water touches.
 
 ### Banks and stranding
 

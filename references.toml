@@ -1184,6 +1184,16 @@ url = "https://data.cnra.ca.gov/dataset/dsm2-input-2026-04-16-historical-update"
 note = "DWR's historical DSM2 study, September 2014 to December 2024: boundary flows and salinity, island water use, and every gate's operation (gates.dss), with the West False River barrier as a time series (in from 1 June 2021 to 15 November 2022). The live Delta run uses its input files unchanged; the experiments run it as it is, with a gate setting changed in a scenario's own copy."
 checked = "Release notes and the barrier's and the Suisun gates' series read from the runner's copy, 27 Nov 2026"
 
+[dwr_deltacd]
+authors = "California Department of Water Resources, Delta Modeling Section"
+year = 2026
+title = "DeltaCD: Delta channel depletion (DETAW and DCD in Python)"
+kind = "software"
+in = "GitHub, CADWRDeltaModeling/deltacd, commit 165022f (29 Oct 2026)"
+url = "https://github.com/CADWRDeltaModeling/deltacd"
+note = "DWR's model of the Delta's and Suisun Marsh's island water use: DETAW's daily root-zone water balance per subarea and crop, and DCD's diversions, seepage and drainage per DSM2 node, which DSM2's channel depletion inputs come from. Its inputs give each subarea's acreage and soil (lowland or upland; 168 Delta subareas, 680,266 acres; 15 Suisun Marsh subareas, 114,242 acres), the share of its drainage reaching each DSM2 node (drainage_factors_*.csv), and per crop the root depth and available water (crop tables: AW 0.22 lowland, 0.16 upland; root depths 305 to 1829 mm; the duck pond 1524 mm). Its published land-use tables stop in 1932 (tests/testinputs). The land units' areas and stores (#128) are built from these."
+checked = "Files read from the commit, 29 Nov 2026: docsrc/dcd.rst, docsrc/detaw.rst, tests/testinputs/inputs (subarea_info, drainage_factors, crop_info_noncritical, noncritical_suisun)"
+
 [vanmazijk1996]
 authors = "van Mazijk, A."
 year = 1996

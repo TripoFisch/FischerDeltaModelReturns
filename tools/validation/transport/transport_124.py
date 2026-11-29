@@ -44,7 +44,7 @@ from fdmr_runner import experiment
 
 DAY = 86_400
 STEP = 900
-LAWS = ("prescribed", "salt-balance")
+LAWS = ("prescribed", "salt-balance", "soil-store")
 
 
 def scores(model, measured) -> dict:
@@ -96,8 +96,10 @@ def experiments(region: Path, work: Path) -> tuple[list[dict], dict]:
     return rows, {k: dict(v) for k, v in totals.items()}
 
 
-def live(region: Path, run: Path, store_path: Path, tidefiles: list[Path], cell_length: float = 500.0) -> tuple[list[dict], dict]:
+def live(region: Path, run: Path, store_path: Path, tidefiles: list[Path], cell_length: float = 500.0,
+         lands: tuple[str, ...] = ("prescribed",)) -> tuple[list[dict], dict]:
     from fdmr_plugins.dsm2 import output, qual_driver
+    from fdmr_plugins.transport import land as land_laws
     from fdmr_runner import delta
     from fdmr_store import Store
 
@@ -107,6 +109,7 @@ def live(region: Path, run: Path, store_path: Path, tidefiles: list[Path], cell_
     now = int(datetime.strptime(run.name[:14], "%Y%m%dT%H%MZ").replace(tzinfo=timezone.utc).timestamp())
     store = Store(store_path)
     checks = cfg.get("ec_checks", [])
+    stores = land_laws.load_units(region) if "soil-store" in lands else None
     results = {}
     for label, tf in [("hydro_flows", output.tidefile(run))] + [(f"ours_{p.stem}", p) for p in tidefiles]:
         import h5py
@@ -118,10 +121,13 @@ def live(region: Path, run: Path, store_path: Path, tidefiles: list[Path], cell_
         src = qual_driver.sources(main, g, times, tool)
         sts = qual_driver.stations_from(main, g, [c["output"] for c in checks])
         t_q, c0 = qual_driver.qual_start(main)
-        rec, out, _, check = qual_driver.run(tf, src, g, qual_driver.record_of(g, t_q), last, sts, c0)
-        results[label] = (g.t0 + rec * g.dt, out, [s[0] for s in sts], check)
+        for law in lands:
+            rec, out, _, check = qual_driver.run(tf, src, g, qual_driver.record_of(g, t_q), last, sts, c0,
+                                                 land=law, stores=stores)
+            key = label if law == "prescribed" else f"{label}_{law}"
+            results[key] = (g.t0 + rec * g.dt, out, [s[0] for s in sts], check)
     # The run's start, as fdmr_runner.delta checks; plain ints (the store's queries do not take numpy's).
-    start = int(results["hydro_flows"][0][0]) - DAY + 7 * DAY
+    start = int(next(iter(results.values()))[0][0]) - DAY + 7 * DAY
     first, n = start + STEP, int((now // STEP * STEP - start) // STEP)
     grid_t = first + STEP * np.arange(n)
     rows = []
@@ -153,6 +159,7 @@ def main() -> None:
     ap.add_argument("--store", type=Path)
     ap.add_argument("--tidefile", type=Path, action="append", default=[], help="another tidefile of the run's flows (ours)")
     ap.add_argument("--cell-length", type=float, default=500.0, help="m: the block's target cell length")
+    ap.add_argument("--land", default="prescribed", help="live: the land laws, comma separated: " + ", ".join(LAWS))
     ap.add_argument("--json", type=Path)
     a = ap.parse_args()
     res: dict = {}
@@ -165,7 +172,8 @@ def main() -> None:
                       *[(law, r.get(law, {}).get("mae"), r.get(law, {}).get("kge"), r.get(f"{law}_verdict")) for law in LAWS])
         print("as built, judged days:", totals)
     if a.run and a.store:
-        rows, checks = live(a.region, a.run, a.store, a.tidefile, a.cell_length)
+        rows, checks = live(a.region, a.run, a.store, a.tidefile, a.cell_length,
+                            tuple(x.strip() for x in a.land.split(",") if x.strip()))
         res["live"] = {"run": a.run.name, "cell_length_m": a.cell_length, "checks": rows, "mass_checks": checks}
         for r in rows:
             print(json.dumps(r))
