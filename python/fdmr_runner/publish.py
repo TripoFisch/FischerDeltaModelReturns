@@ -291,7 +291,7 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
     certainty = [round(fdmr_py.certainty_at((i - i_now) * STEP, solid, ahead * DAY, floor), 4) for i in range(n)]
 
     # Water temperature (specification 7.5), with every tributary already done mixing in.
-    temperature, temp_checks = None, []
+    temperature, temp_checks, temp_source = None, [], None
     try:
         inflows = []
         for h in region.handoffs:
@@ -305,7 +305,7 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
         res = river_temperature(region_dir, region, store, reach, line, field, records, t0, now, n,
                                 weather_cache if weather_cache is not None else {}, inflows, use_forecast=not hindcast)
         if res is not None:
-            temperature, temp_checks = res
+            temperature, temp_checks, temp_source = res
             assumed.append({"input": "release temperature", "how": "held at its last 25 h mean past its last reading"})
             assumed.append({"input": "weather (nearest airport's)", "how": "Weather Service forecast joined over a day, then its last day again; air pressure held at its 25 h mean"})
     except Exception as e:  # noqa: BLE001 - the flow is published whatever happens to the temperature
@@ -354,7 +354,9 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
         if temperature is not None:
             fdmr_py.write_field_file(
                 str(cdir / reach / f"{name}.quality.fdf"), f"{reach}:quality", 1, len(els), 1, i1 - i0, d0, STEP,
-                [("temperature", "degC", True, temperature[i0:i1].ravel().tolist())],
+                [("temperature", "degC", True, temperature[i0:i1].ravel().tolist()),
+                 # before the stations' correction: the source it must beat (#103)
+                 *([("temperature_source", "degC", True, temp_source[i0:i1].ravel().tolist())] if temp_source is not None else [])],
             )
     # When each forecast used was fetched, by its own source (the store keeps
     # fetch times, not the agencies' issue times).
@@ -366,6 +368,7 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
                    *(["storage_ratio"] if storage is not None else [])],
         "certainty": certainty,
         **({"quality_fields": ["temperature"], "temperature_checks": temp_checks} if temperature is not None else {}),
+        **({"source_fields": {"temperature": "temperature_source"}} if temp_source is not None else {}),
         **({"swot_checks": sw} if (sw := swot_checks(region_dir, store, reach, line, els, widths, now)) else {}),
         "assumptions": assumed,
     }
@@ -404,7 +407,8 @@ def river_temperature(region_dir: Path, region, store: Store, reach: str, line: 
     carried down, warming and cooling with the weather of the nearest weather
     zone, tributaries mixing in, then corrected toward every station on the
     reach that measures it. None where the release's temperature is not
-    measured. Returns (temperature [step, element], checks)."""
+    measured. Returns (temperature [step, element], checks, the temperature
+    before the stations' correction)."""
     import numpy as np
     from fdmr_plugins.river_routing import heat
 
@@ -463,7 +467,8 @@ def river_temperature(region_dir: Path, region, store: Store, reach: str, line: 
         stations.append((x, measured(s["source"], s["site"], now)))
         names.append(s["site"])
     shapes = [shape_at(records, e.mid)[1] for e in els]
-    return heat.reach_temperature(field, shapes, STEP, top, weather, inflows, stations, names, times.astype(float), i_now)
+    return heat.reach_temperature(field, shapes, STEP, top, weather, inflows, stations, names, times.astype(float), i_now,
+                                  with_source=True)
 
 
 def swot_checks(region_dir: Path, store: Store, reach: str, line: Centreline, els, widths, now: int) -> dict | None:

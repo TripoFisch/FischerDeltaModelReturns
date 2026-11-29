@@ -1,0 +1,315 @@
+{
+ "version": 1,
+ "bank_types": [
+  {
+   "id": "riprap-levee",
+   "name": "Riprap levee",
+   "esi": [
+    "6B",
+    "8B"
+   ],
+   "note": "Rock or concrete armouring on a levee face: ESI 6B (riprap) and 8B (sheltered man-made structures).",
+   "source": [
+    "ref:white2026esi"
+   ]
+  },
+  {
+   "id": "marsh-edge",
+   "name": "Tule or marsh edge",
+   "esi": [
+    "10A",
+    "10B"
+   ],
+   "note": "Emergent marsh (tule, bulrush, cordgrass) at the water's edge: ESI 10A (salt and brackish marshes) and 10B (freshwater marshes).",
+   "source": [
+    "ref:white2026esi"
+   ]
+  },
+  {
+   "id": "mudflat",
+   "name": "Mudflat",
+   "esi": [
+    "7",
+    "9A"
+   ],
+   "note": "Exposed and sheltered tidal flats: ESI 7 and 9A.",
+   "source": [
+    "ref:white2026esi"
+   ]
+  },
+  {
+   "id": "sand-beach",
+   "name": "Sandy beach",
+   "esi": [
+    "3A",
+    "4"
+   ],
+   "note": "Sand beaches and riverine sand bars: ESI 3A and 4.",
+   "source": [
+    "ref:white2026esi"
+   ]
+  },
+  {
+   "id": "gravel-bar",
+   "name": "Gravel bar",
+   "esi": [
+    "5",
+    "6A"
+   ],
+   "note": "Mixed sand and gravel, and gravel beaches and bars: ESI 5 and 6A.",
+   "source": [
+    "ref:white2026esi"
+   ]
+  }
+ ],
+ "fallback": {
+  "temperature_c": 20.0,
+  "note": "the reference temperature of the published rates, so none is corrected for temperature"
+ },
+ "substances": [
+  {
+   "id": "crude-oil",
+   "name": "Crude oil (Alaska North Slope)",
+   "kind": "oil",
+   "note": "A medium crude, the kind tankers bring to the Bay's refineries.",
+   "amount": {
+    "unit": "m3",
+    "default": 10.0
+   },
+   "floats": true,
+   "companions": [],
+   "shores": {
+    "marsh-edge": {
+     "stick": 1.0,
+     "refloat_hours": 3024.642
+    },
+    "mudflat": {
+     "stick": 1.0,
+     "refloat_hours": 17.604
+    },
+    "sand-beach": {
+     "stick": 1.0,
+     "refloat_hours": 66.542
+    },
+    "gravel-bar": {
+     "stick": 1.0,
+     "refloat_hours": 110.904
+    }
+   },
+   "parts": [
+    {
+     "id": "oil",
+     "name": "Oil",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:adios_ec00507",
+    "ref:fingas2013"
+   ],
+   "density_kg_m3": 866.3,
+   "evaporation": {
+    "law": "logarithmic",
+    "a": 2.86,
+    "b": 0.045,
+    "most": 1.0
+   },
+   "emulsion": {
+    "onset": 0.305,
+    "y_max": 0.73
+   },
+   "carrier": {
+    "id": "oil",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel fuel",
+   "kind": "oil",
+   "note": "A light fuel: much of it evaporates within days. It does not form an emulsion.",
+   "amount": {
+    "unit": "m3",
+    "default": 1.0
+   },
+   "floats": true,
+   "companions": [],
+   "shores": {
+    "marsh-edge": {
+     "stick": 1.0,
+     "refloat_hours": 3024.642
+    },
+    "mudflat": {
+     "stick": 1.0,
+     "refloat_hours": 17.604
+    },
+    "sand-beach": {
+     "stick": 1.0,
+     "refloat_hours": 66.542
+    },
+    "gravel-bar": {
+     "stick": 1.0,
+     "refloat_hours": 110.904
+    }
+   },
+   "parts": [
+    {
+     "id": "oil",
+     "name": "Oil",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:adios_ec00567",
+    "ref:fingas2013"
+   ],
+   "density_kg_m3": 831.0,
+   "evaporation": {
+    "law": "square-root",
+    "a": 0.02,
+    "b": 0.013,
+    "most": 1.0
+   },
+   "carrier": {
+    "id": "oil",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "gasoline",
+   "name": "Gasoline",
+   "kind": "oil",
+   "note": "Most of it evaporates within hours. It does not form an emulsion.",
+   "amount": {
+    "unit": "m3",
+    "default": 1.0
+   },
+   "floats": true,
+   "companions": [],
+   "shores": {
+    "marsh-edge": {
+     "stick": 1.0,
+     "refloat_hours": 3024.642
+    },
+    "mudflat": {
+     "stick": 1.0,
+     "refloat_hours": 17.604
+    },
+    "sand-beach": {
+     "stick": 1.0,
+     "refloat_hours": 66.542
+    },
+    "gravel-bar": {
+     "stick": 1.0,
+     "refloat_hours": 110.904
+    }
+   },
+   "parts": [
+    {
+     "id": "oil",
+     "name": "Oil",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:adios_ad02153",
+    "ref:fingas2013"
+   ],
+   "density_kg_m3": 750.0,
+   "evaporation": {
+    "law": "logarithmic",
+    "a": 13.2,
+    "b": 0.21,
+    "most": 1.0
+   },
+   "carrier": {
+    "id": "oil",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "sewage",
+   "name": "Raw sewage",
+   "kind": "sewage",
+   "note": "Untreated domestic sewage of medium strength, as from an overflow or a broken main.",
+   "amount": {
+    "unit": "m3",
+    "default": 1000.0
+   },
+   "floats": false,
+   "companions": [
+    {
+     "id": "ammonia",
+     "per_l": 2.4999999999999998e-05,
+     "law": "first-order",
+     "k20_per_day": 0.75,
+     "theta": 1.085,
+     "oxygen": 4.57
+    },
+    {
+     "id": "bacteria",
+     "per_l": 1000000.0,
+     "law": "bacteria",
+     "oxygen": 0.0
+    }
+   ],
+   "shores": {},
+   "parts": [
+    {
+     "id": "cbod",
+     "name": "Oxygen demand (BOD)",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    },
+    {
+     "id": "ammonia",
+     "name": "Ammonia (as N)",
+     "unit": "kg",
+     "engine": 1,
+     "display": 1.0
+    },
+    {
+     "id": "bacteria",
+     "name": "Faecal coliform bacteria",
+     "unit": "count",
+     "engine": 2,
+     "display": 1.0000000000000001e-11
+    },
+    {
+     "id": "deficit",
+     "name": "Oxygen taken from the water",
+     "unit": "kg",
+     "engine": 4,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:rossman2016",
+    "ref:metcalf2003",
+    "ref:bowie1985",
+    "ref:chapra1997",
+    "ref:chapra2008qual2k",
+    "ref:mancini1978"
+   ],
+   "carrier": {
+    "id": "cbod",
+    "mg_per_l": 221.516,
+    "oxygen": 1.0,
+    "breakdown": {
+     "k20_per_day": 0.39,
+     "theta": 1.047
+    }
+   },
+   "reaeration": {
+    "theta": 1.024
+   }
+  }
+ ]
+}

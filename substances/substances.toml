@@ -1,0 +1,155 @@
+# The substance library (#32): what can be released in the viewer, each with
+# its sourced properties and the processes that act on it. The maths is the
+# model's (crates/fdmr-math fate.rs, docs/maths.md); here are only the numbers,
+# each with its source. tools/substances.py checks this file and writes
+# ui/public/substances.json for the viewer.
+#
+# A substance's parcels carry one mass, its carrier: an oil, or a sewage's
+# oxygen demand. A sewage's ammonia and bacteria ride with it in fixed
+# proportion at release, each lost at its own rate, and the oxygen their
+# breakdown takes from the water is its oxygen deficit (Streeter-Phelps).
+# Every rate is worked out for the water where the substance is released (its
+# temperature, depth and speed, from the published fields) and held as it
+# travels.
+#
+# Where the model does not know the water's temperature, the rates are taken
+# at 20 C, the temperature the published rates are given at: none is corrected.
+[fallback]
+temperature_c = 20.0
+note = "the reference temperature of the published rates, so none is corrected for temperature"
+
+# ---------------------------------------------------------------- oils
+# Oils float, spread with the water, evaporate and strand. Each oil's density
+# and evaporation law are from NOAA's ADIOS Oil Database, or Fingas's table
+# where the database's record has none (gasoline). Fingas's laws were measured
+# on slicks 1.5 mm thick (ref:fingas2013, p. 112) and have no sourced
+# maximum: "modellers set a maximum ... artificially" (p. 113). Here the
+# maximum is the whole oil, so the law alone sets what evaporates.
+#
+# Dissolution is not modelled: under 0.1% (very heavy oil) to 2% (gasoline) of
+# a spill's volume dissolves (ref:noaa2002fate, p. 12). The rest stays afloat,
+# evaporates or strands.
+#
+# Stranding, by bank type: a floating parcel that meets a typed bank strands
+# there (stick 1: oil meeting a shore is held, up to the shore's holding
+# capacity, Gundlach 1987, ref:gundlach1987, as Etkin et al. 2007 give it,
+# ref:etkin2007, Tables 4-6) and the water takes it back at the shore's
+# removal rate, M = M0 exp(-Kf t) (Gundlach and Reed 1986, in Etkin et al.
+# 2007 Table O1, pp. 124-125): each type's Kf is the middle of the range that
+# table gives, for low-energy shores (sheltered water, as the Delta's and the
+# Bay's are). The holding capacity is not modelled yet: a bank takes all the
+# oil that meets it. No published removal rate was found for riprap or
+# seawalls, so oil does not strand on riprap levees here.
+
+[[substance]]
+id = "crude-oil"
+name = "Crude oil (Alaska North Slope)"
+kind = "oil"
+note = "A medium crude, the kind tankers bring to the Bay's refineries."
+amount = { unit = "m3", default = 10.0 }
+density = { value = 866.3, unit = "kg/m3", source = "ref:adios_ec00507" }  # 0.8663 g/mL at 15 C
+floats = true
+evaporation = { law = "logarithmic", a = 2.86, b = 0.045, most = 1.0, source = "ref:adios_ec00507" }  # (2.86 + 0.045 T) ln t, as Fingas 2013 Table 2
+# Unstable emulsions to 22.5% evaporated, mesostable with 73% water at 30.5% (the record's weathered samples).
+emulsion = { onset = 0.305, y_max = 0.73, source = "ref:adios_ec00507" }
+sources = ["ref:adios_ec00507", "ref:fingas2013"]
+
+[substance.shores]
+"marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
+"mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
+"sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
+"gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
+
+[[substance]]
+id = "diesel"
+name = "Diesel fuel"
+kind = "oil"
+note = "A light fuel: much of it evaporates within days. It does not form an emulsion."
+amount = { unit = "m3", default = 1.0 }
+density = { value = 831.0, unit = "kg/m3", source = "ref:adios_ec00567" }  # 0.831 g/mL at 15 C
+floats = true
+# (0.02 + 0.013 T) sqrt t. Fingas's own table gives another diesel sample's (0.39 + 0.013 T) sqrt t,
+# about three times faster at 15 C (ref:fingas2013, Table 2): diesels differ.
+evaporation = { law = "square-root", a = 0.02, b = 0.013, most = 1.0, source = "ref:adios_ec00567" }
+sources = ["ref:adios_ec00567", "ref:fingas2013"]
+
+[substance.shores]
+"marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
+"mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
+"sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
+"gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
+
+[[substance]]
+id = "gasoline"
+name = "Gasoline"
+kind = "oil"
+note = "Most of it evaporates within hours. It does not form an emulsion."
+amount = { unit = "m3", default = 1.0 }
+density = { value = 750.0, unit = "kg/m3", source = "ref:adios_ad02153" }
+floats = true
+evaporation = { law = "logarithmic", a = 13.2, b = 0.21, most = 1.0, source = "ref:fingas2013" }  # Table 2, p. 112
+sources = ["ref:adios_ad02153", "ref:fingas2013"]
+
+[substance.shores]
+"marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
+"mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
+"sand-beach" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = "ref:etkin2007" }
+"gravel-bar" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = "ref:etkin2007" }
+
+# ---------------------------------------------------------------- sewage
+# Untreated domestic sewage of medium strength (Metcalf and Eddy 2003,
+# ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,
+# Table 2-8): BOD5 190 mg/L, free ammonia 25 mg N/L, faecal coliform 10^4 to
+# 10^6 per 100 mL. The amount released is a volume of it, m3.
+#
+# Its carrier is its ultimate carbonaceous oxygen demand, L0 = BOD5 / (1 -
+# e^(-5 k1)) (the five-day test's share of the whole, Chapra 1997 Lecture 19,
+# ref:chapra1997), broken down at k1 = 0.39/d for raw wastewater (Fair et al.
+# 1968, in Bowie et al. 1985 p. 145, ref:bowie1985) with theta 1.047 (p. 141).
+# Its ammonia is nitrified at 4.57 g of oxygen per g N (p. 159), theta 1.085
+# (Table 3-20). The air restores the oxygen at O'Connor and Dobbins's rate
+# (QUAL2K eq. 156, ref:chapra2008qual2k), theta 1.024 (Bowie et al. p. 126).
+# Bacteria die off by Mancini's law in the dark (ref:mancini1978): sunlight
+# speeds it up, but its term needs the water's light extinction, which no
+# region gives yet.
+#
+# Two numbers are choices within a published range, to be replaced by local
+# measurements: the nitrification rate, 0.75/d, the geometric middle of the
+# 0.1 to 5.7/d Bowie et al. list for rivers (Table 3-22, p. 172), and the
+# bacteria, 10^5 per 100 mL, the middle (in orders of magnitude) of the
+# medium-strength range.
+
+[[substance]]
+id = "sewage"
+name = "Raw sewage"
+kind = "sewage"
+note = "Untreated domestic sewage of medium strength, as from an overflow or a broken main."
+amount = { unit = "m3", default = 1000.0 }
+floats = false
+sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+
+[substance.carrier]
+id = "cbod"
+name = "Oxygen demand (BOD)"
+bod5_mg_l = { value = 190.0, source = "ref:rossman2016" }
+k20_per_day = { value = 0.39, source = "ref:bowie1985" }
+theta = { value = 1.047, source = "ref:bowie1985" }
+oxygen = 1.0  # kg of oxygen per kg of oxygen demand exerted: what BOD measures
+
+[[substance.companion]]
+id = "ammonia"
+name = "Ammonia (as N)"
+mg_l = { value = 25.0, source = "ref:rossman2016" }
+law = "first-order"
+k20_per_day = { value = 0.75, source = "ref:bowie1985", note = "the geometric middle of the 0.1-5.7/d range for rivers (Table 3-22): a choice to replace with a local rate" }
+theta = { value = 1.085, source = "ref:bowie1985" }
+oxygen = { value = 4.57, source = "ref:bowie1985" }
+
+[[substance.companion]]
+id = "bacteria"
+name = "Faecal coliform bacteria"
+per_100ml = { value = 1.0e5, source = "ref:rossman2016", note = "the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6" }
+law = "bacteria"
+
+[substance.reaeration]
+theta = { value = 1.024, source = "ref:bowie1985" }

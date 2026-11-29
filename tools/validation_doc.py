@@ -1,0 +1,302 @@
+"""Write the validation reports, docs/validation/<region>.md, one per region
+(issue #103), from the register of checks (tools/validation/checks.toml), the
+published skill of other models (tools/validation/benchmarks.toml), each
+check's own results file, and the standard measures (fdmr_plugins.measures).
+So a report cannot say anything its checks' files do not.
+
+Live checks (the prediction ledger, each cycle's station checks, the
+experiments) are read from a snapshot taken on the model runner
+(tools/validation/snapshot.py, committed as tools/validation/snapshots/<region>.json).
+
+Usage:
+  python tools/validation_doc.py           write docs/validation/*.md
+  python tools/validation_doc.py --check   fail if any is out of date
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "python"))
+
+from fdmr_plugins import measures  # noqa: E402
+
+OUT = ROOT / "docs" / "validation"
+VAL = ROOT / "tools" / "validation"
+CFS = 0.3048 ** 3  # m3/s per cfs
+
+# The model kinds the issue asks to be checked, against the reach kinds that have them.
+KINDS = [("river routing", "river-routing"), ("tidal network", "1d-tidal-network"), ("Bay mesh", "2d-field"),
+         ("canals", "canal-network"), ("particle spreading", "river-routing"), ("forecasts", None)]
+
+MEASURES = [
+    ("n", "pairs compared", ""),
+    ("bias", "mean of modelled less observed: positive, the model is too high", ""),
+    ("rmse", "root-mean-square error", ""),
+    ("crmse", "centred RMS error, the error once each series' mean is taken off (rmse² = bias² + crmse²)", ""),
+    ("correlation", "Pearson's r", ""),
+    ("nse", "Nash-Sutcliffe efficiency: 1 perfect, 0 no better than the observed mean", "ref:nash1970"),
+    ("kge", "Kling-Gupta efficiency, from r, the ratio of spreads and the ratio of means; none where the observed mean is near zero (a tidal flow)", "ref:gupta2009"),
+    ("willmott", "Willmott's index of agreement d, 0 to 1", "ref:willmott1981"),
+    ("skill", "1 − RMSE / a baseline's RMSE on the same pairs (persistence, the unmodified source model): above 0 beats it", ""),
+    ("timing", "the lag of best cross-correlation (positive: the model is late); tidal phase and amplitude by harmonic fit", "ref:pawlowicz2002"),
+    ("CF", "central frequency, the share of errors within ±X (NOAA's criterion: at least 90%)", "ref:hess2003"),
+]
+
+
+def linked(s: str) -> str:
+    return re.sub(r"\bref:([a-z][a-z0-9_]*)", r"[\1](../references.md#\1)", s)
+
+
+def rel(path: str) -> str:
+    """A repository path as a link from docs/validation/ (plain, if it is not there yet)."""
+    return f"[{path}](../../{path})" if (ROOT / path).exists() else f"`{path}` (not yet)"
+
+
+def cell(v, nd: int = 3) -> str:
+    if v is None:
+        return "–"
+    if isinstance(v, bool):
+        return "yes" if v else "no"
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, float):
+        if abs(v) >= 100:
+            return f"{v:.0f}"
+        return f"{v:.1f}" if abs(v) >= 10 else f"{v:.{nd}f}"
+    return str(v).replace("|", "\\|")
+
+
+def row(cells) -> str:
+    return "| " + " | ".join(cells) + " |"
+
+
+def table(head: list[str], rows: list[list[str]]) -> list[str]:
+    return [row(head), row(["---"] * len(head)), *(row(r) for r in rows)]
+
+
+# ---- Renderers: each check's results, from its own file --------------------------------
+
+
+def render_dye(check: dict, snap: dict | None) -> list[str]:
+    path = ROOT / check["results"]
+    if not path.exists():
+        return ["No results file yet."]
+    res = json.loads(path.read_text(encoding="utf-8"))
+    rows, lines = [], []
+    for reach, rs in res["reaches"].items():
+        meas = rs[0]
+        for i, r in enumerate(rs):
+            rows.append([reach if i == 0 else "", r["run"], *(cell(r[k]) for k in ("centroid_d", "spread_d", "skew", "peak_d")),
+                         cell(r["shape_rmse_per_d"])])
+        free, held = rs[1]["shape_rmse_per_d"], rs[2]["shape_rmse_per_d"]
+        lines.append(f"- {reach}: with storage the centroid is {rs[2]['centroid_d'] - meas['centroid_d']:+.3f} d from the measured "
+                     f"(without, {rs[1]['centroid_d'] - meas['centroid_d']:+.3f} d), the peak {rs[2]['peak_d'] - meas['peak_d']:+.2f} d, "
+                     f"and the shape RMSE {100 * (1 - held / free):.0f}% lower.")
+    return [f"Run by {res['engine']}.", "",
+            *table(["Reach", "Run", "Centroid (d)", "Spread (d)", "Skew", "Peak (d)", "Shape RMSE (1/d)"], rows), "", *lines]
+
+
+def _load(path: Path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def render_lag_rule(check: dict, snap: dict | None) -> list[str]:
+    lr = _load(ROOT / check["results"])
+    rows = []
+    for rel_, q, br, reach, ram, sob, sig in lr.LAGS:
+        mid = (ram + sob) / 2
+        unc = ((abs(ram - sob) / 2) ** 2 + sig ** 2) ** 0.5
+        rows.append((br, mid, unc, lr.lag(br, q), lr.at(lr.BETA[br], 2400)))
+    out = []
+    for name, sel in (("Waal and Lek", lambda r: r[0] != "IJssel"), ("IJssel", lambda r: r[0] == "IJssel"), ("All", lambda r: True)):
+        s = [r for r in rows if sel(r)]
+        obs = [r[1] for r in s]
+        for label, pred in (("no storage", [0.0] * len(s)), ("one beta per branch", [r[4] for r in s]),
+                            ("beta(Q) switched by velocity head (adopted)", [r[3] for r in s])):
+            st = measures.standard(obs, pred)
+            within = sum(abs(p - r[1]) <= r[2] for p, r in zip(pred, s))
+            out.append([name, label, cell(st["n"]), cell(st["bias"]), cell(st["rmse"]), cell(st["correlation"]),
+                        cell(st["willmott"]), f"{within}/{len(s)}"])
+    return ["The measured lag coefficient (the mean of its two flow times) against each predictor.", "",
+            *table(["Branches", "Predictor", "n", "Bias", "RMSE", "r", "Willmott d", "Within uncertainty"], out)]
+
+
+def _snapshot_missing(region: str) -> list[str]:
+    return [f"No snapshot committed yet: run `tools/validation/snapshot.py` on the model runner and commit "
+            f"`tools/validation/snapshots/{region}.json`."]
+
+
+def render_lead_days(check: dict, snap: dict | None) -> list[str]:
+    if not snap or not snap.get("lead_days"):
+        return _snapshot_missing(check["region"])
+    groups: dict[tuple, dict] = {}
+    for d in snap["lead_days"]:
+        groups.setdefault((d["kind"], d["reach"], d["parameter"]), {})[d["lead_day"]] = d
+    days = list(range(1, 15))
+    sk, rm = [], []
+    for (kind, reach, par), by in groups.items():
+        sk.append([kind, reach, par, cell(by.get(1, {}).get("model", {}).get("n")),
+                   *(cell(by[d]["skill_vs_persistence"], 2) if d in by else "–" for d in days)])
+        rm.append([kind, reach, par, *(cell(by[d]["model"]["rmse"], 3) if d in by else "–" for d in days)])
+    head = ["Kind", "Reach", "Quantity", "n (day 1)", *(f"d{d}" for d in days)]
+    return [f"Snapshot of {snap['taken']}, the last {snap['window_days']} days "
+            f"(cycles kept: {', '.join(f'{k} {v}' for k, v in snap.get('ledger_cycles', {}).items())}). "
+            "Day 1 is 0 to 24 hours ahead.", "",
+            "Skill against persistence (1 − RMSE / persistence's RMSE, same pairs):", "",
+            *table(head, sk), "", "RMSE of the model, in the quantity's stored units:", "",
+            *table(["Kind", "Reach", "Quantity", *(f"d{d}" for d in days)], rm)]
+
+
+def _flat(d: dict, prefix: str = "") -> dict:
+    out = {}
+    for k, v in d.items():
+        if isinstance(v, dict):
+            out |= _flat(v, f"{prefix}{k}.")
+        elif isinstance(v, (int, float, str)) and not isinstance(v, bool):
+            out[prefix + k] = v
+    return out
+
+
+def _generic(items: list[dict], key_first=("name", "station", "site")) -> list[str]:
+    flats = [_flat(i) for i in items if isinstance(i, dict)]
+    if not flats:
+        return []
+    cols = [k for k in key_first if any(k in f for f in flats)][:1]
+    nums = []
+    for f in flats:
+        for k, v in f.items():
+            if isinstance(v, (int, float)) and k not in nums:
+                nums.append(k)
+    cols += nums[:8]
+    return table(cols, [[cell(f.get(c)) for c in cols] for f in flats])
+
+
+def render_stations(check: dict, snap: dict | None) -> list[str]:
+    if not snap or not snap.get("station_checks"):
+        return _snapshot_missing(check["region"])
+    sc = snap["station_checks"]
+    out = [f"The cycle of {snap.get('cycle')}, as it published its checks (differences as each check states them)."]
+    for r in sc.get("reaches", []):
+        items = r["checks"] if isinstance(r["checks"], list) else [r["checks"]]
+        t = _generic(items)
+        if t:
+            out += ["", f"**{r['reach']}, `{r['kind']}`**", "", *t]
+    st = [{"name": s["name"], "model_reach": s.get("model_reach"), **(c if isinstance(c, dict) else {})}
+          for s in sc.get("stations", []) for c in (s["checks"] if isinstance(s["checks"], list) else [s["checks"]])]
+    if st:
+        out += ["", "**Map stations against the model that covers them** (measured less modelled)", "", *_generic(st)]
+    return out
+
+
+def render_experiments(check: dict, snap: dict | None) -> list[str]:
+    if not snap or not snap.get("experiments"):
+        return _snapshot_missing(check["region"])
+    out = []
+    for e in snap["experiments"]:
+        rows = []
+        for s in e["stations"]:
+            j = s["scenarios"].get(e["as_built"], {}).get("judged", {})
+            m = j.get("measures") or {}
+            rows.append([s["station"], s["quantity"], cell(j.get("days")), cell(m.get("bias", j.get("mean_difference"))),
+                         cell(m.get("rmse")), cell(j.get("mean_abs_difference")), cell(m.get("correlation")),
+                         cell(m.get("nse")), cell(m.get("willmott"))])
+        out += ["", f"**{e['title']}**, as built, judged {e['judged'][0]} to {e['judged'][1]} (daily means)", "",
+                *table(["Station", "Quantity", "Days", "Bias", "RMSE", "MAE", "r", "NSE", "Willmott d"], rows)]
+    return out[1:]
+
+
+def render_notes(check: dict, snap: dict | None) -> list[str]:
+    return [f"Results kept as prose in {rel(check['results'])}; not yet in the standard measures."]
+
+
+RENDER = {"dye": render_dye, "lag_rule": render_lag_rule, "lead_days": render_lead_days, "stations": render_stations,
+          "experiments": render_experiments, "notes": render_notes}
+
+
+# ---- The report --------------------------------------------------------------------------
+
+
+def stat_text(stats: dict) -> str:
+    parts = []
+    for k, v in stats.items():
+        s = f"{k.replace('_', ' ')} {cell(float(v))}"
+        if "_cfs" in k:
+            s += f" ({cell(float(v) * CFS)} m³/s)"
+        parts.append(s)
+    return "; ".join(parts)
+
+
+def build(region: str, checks: list[dict], benches: list[dict]) -> str:
+    rt = tomllib.loads((ROOT / "regions" / region / "region.toml").read_text(encoding="utf-8"))
+    rkinds = {r.get("kind") for r in rt.get("reaches", [])}
+    sp = VAL / "snapshots" / f"{region}.json"
+    snap = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else None
+    mine = [c for c in checks if c["region"] == region]
+    out = [f"# Validation: {rt.get('name', region)}", "",
+           "Every check of this region's models against measurements: what it tests, the data, whether those data",
+           "were held out from fitting, the period, how to run it, and its numbers in the standard measures.",
+           "Generated by `tools/validation_doc.py` from `tools/validation/checks.toml`, `tools/validation/benchmarks.toml`",
+           "and each check's results file (issue #103). Do not edit by hand.", "",
+           "## The standard measures", "",
+           "One set for every check, from `fdmr_plugins.measures`. The error is modelled less observed. Tidally",
+           "filtered (Godin's filter, [godin1972](../references.md#godin1972)) and raw are reported apart.", "",
+           *table(["Measure", "What it is", "Source"], [[f"`{n}`", w, linked(s)] for n, w, s in MEASURES]), "",
+           "## The checks", "",
+           *table(["Check", "Model kind", "Quantity", "Held out", "Period", "Results"],
+                  [[f"[{c['id']}](#{c['id']})", c["kind"], c["quantity"], linked(c["held_out"]), c["period"],
+                    rel(c["results"])] for c in mine]), ""]
+    covered = " ".join(c["kind"] for c in mine)
+    gaps = [k for k, rk in KINDS if (rk is None or rk in rkinds) and k not in covered]
+    if gaps:
+        out += ["**No check yet** for: " + ", ".join(gaps) + ".", ""]
+    for c in mine:
+        out += [f"### {c['id']}", "",
+                f"- **Tests:** {c['kind']}: {c['quantity']}.",
+                f"- **Data:** {linked(c['data'])}.",
+                f"- **Held out:** {linked(c['held_out'])}.",
+                f"- **Period:** {c['period']}.",
+                f"- **Run:** {c['run']}.",
+                f"- **Results:** {rel(c['results'])}.", "",
+                *RENDER[c["render"]](c, snap), ""]
+    bs = [b for b in benches if b["region"] in (region, "all")]
+    if bs:
+        out += ["## Published skill to compare with", "",
+                "Other models' skill as their makers published it, so ours can be judged beside what the field accepts.",
+                "Units as published.", "",
+                *table(["Model", "Quantity", "Station", "Series", "Published", "Source"],
+                       [[b["model"], b["quantity"], b["station"], "filtered" if b["filtered"] else "raw",
+                         stat_text(b["stats"]) + (f". {b['note']}" if b.get("note") else ""), linked(b["source"])] for b in bs]), ""]
+    return "\n".join(out).rstrip() + "\n"
+
+
+def main() -> int:
+    checks = tomllib.loads((VAL / "checks.toml").read_text(encoding="utf-8"))["check"]
+    benches = tomllib.loads((VAL / "benchmarks.toml").read_text(encoding="utf-8"))["benchmark"]
+    regions = sorted({c["region"] for c in checks})
+    want = {OUT / f"{r}.md": build(r, checks, benches) for r in regions}
+    if "--check" in sys.argv:
+        bad = [p for p, t in want.items() if not p.exists() or p.read_text(encoding="utf-8") != t]
+        bad += [p for p in OUT.glob("*.md") if p not in want]
+        for p in bad:
+            print(f"{p.relative_to(ROOT).as_posix()} is out of date: run python tools/validation_doc.py")
+        print(f"validation reports: {len(want)} regions, {len(checks)} checks: {'FAILED' if bad else 'ok'}")
+        return 1 if bad else 0
+    OUT.mkdir(parents=True, exist_ok=True)
+    for p, t in want.items():
+        p.write_text(t, encoding="utf-8", newline="\n")
+        print(f"wrote {p.relative_to(ROOT).as_posix()}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

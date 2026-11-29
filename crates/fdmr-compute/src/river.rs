@@ -21,7 +21,8 @@
 //! behind the water β (van Mazijk 1996, ref:vanmazijk1996).
 
 use fdmr_format::{FieldFile, FormatError};
-use fdmr_math::{decay, dispersion, parcel, rng::Rng};
+use fdmr_math::fate::{Part, Weathering};
+use fdmr_math::{dispersion, parcel, rng::Rng};
 
 use crate::series::Series;
 use crate::MAX_DT;
@@ -36,8 +37,9 @@ pub struct Release {
     pub duration: f64,
     /// Total mass released, kg.
     pub mass: f64,
-    /// Half-life, s; None for no breakdown.
-    pub half_life: Option<f64>,
+    /// What happens to it besides being carried: its breakdown (a
+    /// half-life), evaporation and companions (`fdmr_math::fate`).
+    pub weathering: Weathering,
     /// Parcels to carry it.
     pub parcels: u32,
 }
@@ -48,8 +50,8 @@ struct Parcel {
     /// Across the channel, −1 to 1 (used where the reach has lateral mixing).
     lat: f64,
     mass: f64,
-    /// Half-life, s, or None: its release's, or the parcel's as handed on.
-    half_life: Option<f64>,
+    /// Its weathering: its release's, or the parcel's as handed on.
+    weathering: Weathering,
     in_water: bool,
     /// In dead-zone storage (a groyne field): held where it is.
     stored: bool,
@@ -69,6 +71,10 @@ pub struct MassBalance {
     pub in_water: f64,
     pub past_end: f64,
     pub decayed: f64,
+    /// Evaporated (an oil).
+    pub to_air: f64,
+    /// Of `in_water`, what floats (an oil's slick).
+    pub afloat: f64,
 }
 
 #[derive(Debug)]
@@ -103,18 +109,20 @@ pub struct RiverTracer {
     rng: Rng,
     releases: Vec<(Release, u32)>, // release, parcels emitted so far
     /// Parcels handed in from another reach, not yet in the water: (time,
-    /// chainage, mass, half-life), in the order they came (#84).
-    handed_in: Vec<(f64, f64, f64, Option<f64>)>,
+    /// chainage, mass, weathering), in the order they came (#84).
+    handed_in: Vec<(f64, f64, f64, Weathering)>,
     parcels: Vec<Parcel>,
     particles: Vec<FlowParticle>,
     balance: MassBalance,
-    /// Parcels that passed the end since last taken: (time, mass, half-life),
+    /// Parcels that passed the end since last taken: (time, mass, weathering),
     /// for handing on to the next reach (specification 7.4).
-    outflow: Vec<(f64, f64, Option<f64>)>,
+    outflow: Vec<(f64, f64, Weathering)>,
     /// Water-quality fields per element (`<day>.quality.fdf`), loaded to be shown.
     quality: Series,
     /// Each element's water-surface width, m (`set_widths`).
     widths: Option<Vec<f64>>,
+    /// What the concentrations are of (`set_shown`).
+    shown: Part,
 }
 
 impl RiverTracer {
@@ -137,6 +145,7 @@ impl RiverTracer {
             outflow: Vec::new(),
             quality: Series::default(),
             widths: None,
+            shown: Part::Carrier,
         }
     }
 
@@ -323,11 +332,11 @@ impl RiverTracer {
     }
 
     /// Take in a parcel handed on from another reach, at chainage `x`, m, at
-    /// time `t`, s, with its mass, kg, and half-life. It enters the water at
+    /// time `t`, s, with its mass, kg, and weathering. It enters the water at
     /// the first step at or after `t`, as a one-parcel release would, but is
     /// never looped over again once in (#84).
-    pub fn take_parcel(&mut self, x: f64, t: f64, mass: f64, half_life: Option<f64>) {
-        self.handed_in.push((t, x, mass, half_life));
+    pub fn take_parcel(&mut self, x: f64, t: f64, mass: f64, weathering: Weathering) {
+        self.handed_in.push((t, x, mass, weathering));
     }
 
     /// Add a release. Returns its index.
@@ -364,7 +373,7 @@ impl RiverTracer {
                     x: r.x,
                     lat,
                     mass: each,
-                    half_life: r.half_life,
+                    weathering: r.weathering.released_at(t),
                     in_water: true,
                     stored: false,
                 });
@@ -377,9 +386,9 @@ impl RiverTracer {
         // releases, as one-parcel releases added later would have been.
         if self.handed_in.iter().any(|h| h.0 <= t) {
             let waiting = std::mem::take(&mut self.handed_in);
-            for (at, x, mass, half_life) in waiting {
+            for (at, x, mass, weathering) in waiting {
                 if at > t {
-                    self.handed_in.push((at, x, mass, half_life));
+                    self.handed_in.push((at, x, mass, weathering));
                     continue;
                 }
                 let lat = self.rng.uniform() * 2.0 - 1.0;
@@ -387,7 +396,7 @@ impl RiverTracer {
                     x,
                     lat,
                     mass,
-                    half_life,
+                    weathering: weathering.released_at(at),
                     in_water: true,
                     stored: false,
                 });
@@ -410,19 +419,15 @@ impl RiverTracer {
                     continue;
                 }
                 // Dead-zone storage: into it at the exchange rate, out at that rate over β.
+                // A parcel let out goes back in the flow, anywhere across it.
                 let beta = self.storage_ratio(p.x, now).unwrap_or(0.0).max(0.0);
-                let was = p.stored && beta > 0.0;
-                let mut stored = was;
-                let mut lat = p.lat;
-                if beta > 0.0 {
-                    stored = parcel::dead_zone_switch(was, beta, dt, &mut self.rng);
-                    if was && !stored {
-                        lat = self.rng.uniform() * 2.0 - 1.0; // back in the flow, anywhere across it
-                    }
-                }
+                let (stored, mut lat) =
+                    parcel::storage_step(p.stored, p.lat, beta, dt, &mut self.rng);
                 if stored {
-                    let kept = p.mass * decay::remaining_fraction(dt, p.half_life);
-                    self.balance.decayed += p.mass - kept;
+                    let loss = p.weathering.step(p.mass, now, dt);
+                    let kept = loss.kept;
+                    self.balance.decayed += loss.decayed;
+                    self.balance.to_air += loss.to_air;
                     self.balance.in_water -= p.mass - kept;
                     let q = &mut self.parcels[i];
                     q.mass = kept;
@@ -449,9 +454,11 @@ impl RiverTracer {
                 if x < 0.0 {
                     x = -x; // the top of the reach reflects
                 }
-                let half_life = p.half_life;
-                let kept = p.mass * decay::remaining_fraction(dt, half_life);
-                self.balance.decayed += p.mass - kept;
+                let weathering = p.weathering;
+                let loss = weathering.step(p.mass, now, dt);
+                let kept = loss.kept;
+                self.balance.decayed += loss.decayed;
+                self.balance.to_air += loss.to_air;
                 self.balance.in_water -= p.mass - kept;
                 let q = &mut self.parcels[i];
                 q.mass = kept;
@@ -468,7 +475,7 @@ impl RiverTracer {
                     } else {
                         1.0
                     };
-                    self.outflow.push((now + dt * frac, kept, half_life));
+                    self.outflow.push((now + dt * frac, kept, weathering));
                 }
             }
             for i in 0..self.particles.len() {
@@ -499,12 +506,59 @@ impl RiverTracer {
 
     #[must_use]
     pub fn mass_balance(&self) -> MassBalance {
-        self.balance
+        let mut b = self.balance;
+        b.afloat = self
+            .parcels
+            .iter()
+            .filter(|p| p.in_water && p.weathering.floats)
+            .map(|p| p.mass)
+            .sum();
+        b
+    }
+
+    /// The water at chainage `x` at `t`, for working out a release's rates:
+    /// its speed, m/s, its depth, m (where widths are given), and its
+    /// temperature, °C, where the quality fields are loaded. NaN for what is
+    /// not known (the river publishes no salinity).
+    #[must_use]
+    pub fn water_at(&self, x: f64, t: f64) -> [f64; 4] {
+        let e = self.element(x);
+        let mut out = [f64::NAN; 4];
+        out[0] = self.velocity(x, t).abs();
+        if let Some(w) = self.widths.as_ref().and_then(|w| w.get(e)) {
+            let len = (self.ends[e] - self.starts[e]).max(1.0);
+            out[1] = self.value("volume", e, t) / len / w.max(1.0);
+        }
+        if let Some(v) = self
+            .quality
+            .at(t, "temperature")
+            .and_then(|v| v.get(e).copied())
+        {
+            out[2] = v;
+        }
+        out
+    }
+
+    /// How much of `part` is in the water now (kg, or a count): each
+    /// parcel's carrier times its share (`Weathering::share`).
+    #[must_use]
+    pub fn in_water_part(&self, part: Part) -> f64 {
+        self.parcels
+            .iter()
+            .filter(|p| p.in_water)
+            .map(|p| p.mass * p.weathering.share(part, self.time))
+            .sum()
+    }
+
+    /// Show `part` of what was released: `concentration` and the parcels'
+    /// concentrations are then of it.
+    pub fn set_shown(&mut self, part: Part) {
+        self.shown = part;
     }
 
     /// Parcels that passed the end of the reach since the last call: (time,
-    /// mass, half-life), in time order, for the next reach downstream.
-    pub fn take_outflow(&mut self) -> Vec<(f64, f64, Option<f64>)> {
+    /// mass, weathering), in time order, for the next reach downstream.
+    pub fn take_outflow(&mut self) -> Vec<(f64, f64, Weathering)> {
         let mut out = std::mem::take(&mut self.outflow);
         out.sort_by(|a, b| a.0.total_cmp(&b.0));
         out
@@ -515,7 +569,7 @@ impl RiverTracer {
     pub fn concentration(&self) -> Vec<f64> {
         let mut mass = vec![0.0; self.elements()];
         for p in self.parcels.iter().filter(|p| p.in_water) {
-            mass[self.element(p.x)] += p.mass;
+            mass[self.element(p.x)] += p.mass * p.weathering.share(self.shown, self.time);
         }
         mass.iter()
             .enumerate()
@@ -655,7 +709,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 1000.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 10_000,
         });
         let t = 400_000.0;
@@ -739,7 +793,7 @@ mod tests {
                 start: 0.0,
                 duration: 0.0,
                 mass: if wide { 4.0 } else { 1.0 },
-                half_life: None,
+                weathering: Weathering::default(),
                 parcels: if wide { 2400 } else { 600 },
             });
         }
@@ -786,7 +840,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 1000.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 20_000,
         });
         e.step_to(2_000.0);
@@ -818,7 +872,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 1000.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 20_000,
         });
         let t = 36_000.0; // 10 h
@@ -851,7 +905,7 @@ mod tests {
                 start: 0.0,
                 duration: 600.0,
                 mass: 2.0,
-                half_life: None,
+                weathering: Weathering::default(),
                 parcels: 40,
             });
         }
@@ -861,10 +915,10 @@ mod tests {
                 start: t,
                 duration: 0.0,
                 mass,
-                half_life: hl,
+                weathering: Weathering::decaying(hl),
                 parcels: 1,
             });
-            b.take_parcel(x, t, mass, hl);
+            b.take_parcel(x, t, mass, Weathering::decaying(hl));
         }
         a.step_to(3_000.0);
         b.step_to(3_000.0);
@@ -888,7 +942,7 @@ mod tests {
             start: 0.0,
             duration: 3_600.0,
             mass: 50.0,
-            half_life: Some(7_200.0),
+            weathering: Weathering::decaying(Some(7_200.0)),
             parcels: 2_000,
         });
         e.step_to(40_000.0); // long enough for much of it to leave the 20 km reach
@@ -911,7 +965,7 @@ mod tests {
             start: 3_600.0,
             duration: 7_200.0,
             mass: 10.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 100,
         });
         e.step_to(3_000.0);
@@ -930,7 +984,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 7.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 10,
         });
         e.step_to(60.0);

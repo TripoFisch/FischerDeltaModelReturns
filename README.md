@@ -19,6 +19,7 @@ Then, as needed:
 
 - [Parameters](docs/parameters.md): every number the model is set with, where it is set, and its source.
 - [References](docs/references.md): every source, in full, and where it is used.
+- Validation, one report per region ([Bay-Delta](docs/validation/sf-bay-delta.md), [Rhine-Meuse](docs/validation/rhine-meuse.md)): every check against measurements, whether its data were held out, and its numbers in the standard measures, beside published skill.
 - [The block contract](docs/contract.md) (draft): what crosses between the model's blocks, depth included, and how it is extended; its registry of quantities is `contract/quantities.toml`.
 - [Run times](docs/run-times.md): what each part costs on the model runner.
 - [History](docs/history.md): the build plan of 24 November 2026, and notes on how each piece was built.
@@ -76,6 +77,7 @@ python tools/maths_doc.py --check       # docs/maths.md matches the register of 
 python tools/params_doc.py --check      # docs/parameters.md matches the code and regions
 python -I tools/check_contract.py --check  # every block keeps the block contract; ui/public/blocks.json is current
 python tools/data_flow.py --check       # docs/data-flow.svg matches its drawing
+python tools/validation_doc.py --check  # docs/validation/*.md match their checks' files (needs numpy)
 find runner -name '*.sh' -exec shellcheck -S warning {} +
 
 # Python

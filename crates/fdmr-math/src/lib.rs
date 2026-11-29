@@ -7,6 +7,7 @@
 pub mod certainty;
 pub mod decay;
 pub mod dispersion;
+pub mod fate;
 pub mod geometry;
 pub mod parcel;
 pub mod rng;

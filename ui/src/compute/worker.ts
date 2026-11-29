@@ -12,9 +12,9 @@
 // the canals they feed, a network of their own (index.json `handoffs`). Each
 // parcel belongs to one reach at a time, with its mass, so the total balances.
 
-import init, { Engine, MeshEngine, NetworkEngine, Region } from "./pkg/fdmr_wasm.js";
+import init, { Engine, MeshEngine, NetworkEngine, Region, Substance, arrhenius, bacteria_die_off, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
 import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry } from "../compute-interface/format";
-import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Reply, Request, Words } from "../compute-interface/messages";
+import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Reply, Request, SubstanceDef, SubstanceFrame, SubstanceLibrary, Words } from "../compute-interface/messages";
 
 interface MeshRelease {
   triangle: number;
@@ -23,7 +23,7 @@ interface MeshRelease {
   start: number;
   duration: number;
   mass: number;
-  halfLife: number | null;
+  substance: Substance;
   parcels: number;
 }
 interface RiverRelease {
@@ -31,7 +31,7 @@ interface RiverRelease {
   start: number;
   duration: number;
   mass: number;
-  halfLife: number | null;
+  substance: Substance;
 }
 interface NetRelease {
   element: number;
@@ -39,7 +39,7 @@ interface NetRelease {
   start: number;
   duration: number;
   mass: number;
-  halfLife: number | null;
+  substance: Substance;
   parcels: number;
   /** Sticks to sediment: partition coefficient, L/kg. */
   kd?: number | null;
@@ -207,9 +207,120 @@ const bytes = async (url: string): Promise<Uint8Array | null> => {
 };
 const present = (list: (Uint8Array | null)[]): Uint8Array[] => list.filter((b): b is Uint8Array => b !== null);
 const hl = (h: number | null) => h ?? NaN;
+const DAY = 86_400;
 
-async function open(cycle: string, reach: string, n: number): Promise<void> {
+// The substance library (#32) and the substance released now: one at a time.
+let library: SubstanceLibrary | null = null;
+let released: {
+  def: SubstanceDef;
+  start: number;
+  water: SubstanceFrame["water"];
+  assumed: string[];
+  rates: Record<string, number>;
+} | null = null;
+/** The part of the substance shown (its `engine` number). */
+let shownPart = 0;
+
+/** Every release's Substance, freed once the releases are cleared. */
+function allReleases(): { substance: Substance }[] {
+  return [...riverReleases, ...lines.flatMap((l) => l.releases), ...nets.flatMap((n) => n.releases), ...meshes.flatMap((m) => m.releases)];
+}
+function clearReleases(): void {
+  for (const r of allReleases()) r.substance.free();
+  riverReleases = [];
+  releaseFickian = null;
+  for (const l of lines) l.releases = [];
+  for (const net of nets) net.releases = [];
+  for (const m of meshes) m.releases = [];
+  released = null;
+  shownPart = 0;
+}
+
+/** The water where a release is, at `t`: speed, depth, temperature, salinity (NaN where not known). */
+function waterAt(r: Extract<Request, { type: "release" }>, t: number): SubstanceFrame["water"] {
+  let w: Float64Array | number[] = [NaN, NaN, NaN, NaN];
+  const net = r.network ? nets.find((n) => n.id === r.network!.id) : undefined;
+  const mesh = r.mesh ? meshes.find((m) => m.id === r.mesh!.id) : undefined;
+  const line = r.line ? lines.find((l) => l.id === r.line!.id) : undefined;
+  if (r.mesh && mesh?.engine) w = mesh.engine.water_at(r.mesh.triangle, r.mesh.w1, r.mesh.w2, t);
+  else if (r.network && net?.engine) w = net.engine.water_at(r.network.element, t);
+  else if (r.line && line?.engine) w = line.engine.water_at(r.line.x, t);
+  else if (engine) w = engine.water_at(r.x, t);
+  return { speed: w[0], depth: w[1], temperature: w[2], salinity: w[3] };
+}
+
+/** A release's Substance, built from the library's entry and the water where
+ * it is released: every rate worked out there (by the maths library's laws)
+ * and held as it travels. Returns the substance, its mass (kg) and what it was given. */
+function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["water"]) {
+  const fb = library!.fallback;
+  const assumed: string[] = [];
+  const T = Number.isFinite(water.temperature) ? water.temperature : (assumed.push("temperature"), fb.temperature_c);
+  const h = Number.isFinite(water.depth) && water.depth > 0 ? water.depth : NaN;
+  const u = Number.isFinite(water.speed) ? water.speed : 0;
+  const seawater = Number.isFinite(water.salinity) ? Math.min(100, (100 * water.salinity) / 35) : 0;
+  const rates: Record<string, number> = {};
+  const k = def.carrier.breakdown ? arrhenius(def.carrier.breakdown.k20_per_day, def.carrier.breakdown.theta, T) / DAY : 0;
+  if (k > 0) rates[def.carrier.id] = k * DAY;
+  const s = new Substance(k > 0 ? Math.LN2 / k : NaN);
+  if (def.evaporation) s.evaporates(def.evaporation.law === "logarithmic", def.evaporation.a, def.evaporation.b, T, def.evaporation.most);
+  if (def.floats) s.floats();
+  library!.bank_types.forEach((b, i) => {
+    const sh = def.shores[b.id];
+    if (sh) s.shore(i, sh.stick, sh.refloat_hours ? sh.refloat_hours * 3600 : NaN);
+  });
+  const conc = def.carrier.mg_per_l; // mg/L in the effluent, where the amount is a volume of effluent
+  const mass = def.density_kg_m3 ? amount * def.density_kg_m3 : conc ? (amount * conc) / 1000 : amount;
+  def.companions.slice(0, 2).forEach((c, i) => {
+    // Per kg of carrier: per litre of effluent over the carrier's kg per litre.
+    const per = conc ? c.per_l / (conc * 1e-6) : 0;
+    // Bacteria die off in the dark only: the light term needs the water's light extinction, not given yet.
+    const rate = c.law === "bacteria" ? bacteria_die_off(T, seawater, 0, 0, 1) : arrhenius(c.k20_per_day ?? 0, c.theta ?? 1, T) / DAY;
+    rates[c.id] = rate * DAY;
+    s.companion(i, per, rate, c.oxygen);
+  });
+  if (def.reaeration && (def.carrier.oxygen > 0 || def.companions.some((c) => c.oxygen > 0))) {
+    // The oxygen the water loses needs its depth for the air to restore it; without one, no sag is worked out.
+    if (Number.isFinite(h)) {
+      const ka = arrhenius(reaeration(u, h), def.reaeration.theta, T);
+      rates.reaeration = ka * DAY;
+      s.takes_oxygen(def.carrier.oxygen, ka);
+    } else assumed.push("no_depth");
+  }
+  return { substance: s, mass, assumed, rates };
+}
+
+/** The substance released now, for the frame: each part in the water, and the first release's weathering. */
+function substanceFrame(t: number): SubstanceFrame | undefined {
+  if (!released || !region) return undefined;
+  const d = released.def;
+  const age = Math.max(0, t - released.start);
+  const T = Number.isFinite(released.water.temperature) ? released.water.temperature : library!.fallback.temperature_c;
+  const ev = d.evaporation;
+  const evaporated = ev ? evaporated_fraction(ev.law === "logarithmic", ev.a, ev.b, T, ev.most, age) : null;
+  const emulsionFrom = ev && d.emulsion ? released.start + oil_emulsion_onset(ev.law === "logarithmic", ev.a, ev.b, T, ev.most, d.emulsion.onset) : null;
+  return {
+    id: d.id,
+    parts: d.parts.map((p) => region!.in_water_part(p.engine)),
+    water: released.water,
+    assumed: released.assumed,
+    rates: released.rates,
+    evaporated,
+    emulsionFrom: emulsionFrom !== null && Number.isFinite(emulsionFrom) ? emulsionFrom : null,
+    saturation: d.reaeration ? oxygen_saturation(T) : null,
+  };
+}
+
+async function open(cycle: string, reach: string, n: number, substances?: string): Promise<void> {
   await init();
+  if (substances) {
+    library = await fetch(substances)
+      .then((r) => r.json() as Promise<SubstanceLibrary>)
+      .catch((e) => {
+        console.warn("substance library not loaded:", e);
+        return null;
+      });
+  }
   const [ix, geometry] = (await Promise.all([
     fetch(`${cycle}/index.json`).then((r) => r.json()),
     fetch(`${cycle}/geometry/${reach}.json`).then((r) => r.json()),
@@ -239,7 +350,7 @@ async function open(cycle: string, reach: string, n: number): Promise<void> {
   const meshReaches = ix.reaches.filter((r) => r.dims === 2);
   // The depth layers a mesh reach publishes (the first such reach's names: one scheme is shown at a time).
   const depthLayers = meshReaches.find((r) => r.layered?.names.length)?.layered?.names ?? [];
-  post({ type: "ready", start, end, now, timezone: ix.timezone ?? "UTC", length: engine!.length(), certainty, step, networks: netReaches.map((r) => r.id), meshes: meshReaches.map((r) => r.id), lines: lineReaches.map((r) => r.id), depthLayers });
+  post({ type: "ready", start, end, now, timezone: ix.timezone ?? "UTC", length: engine!.length(), certainty, step, networks: netReaches.map((r) => r.id), meshes: meshReaches.map((r) => r.id), lines: lineReaches.map((r) => r.id), depthLayers, library, banksTyped: false });
   frame();
   // Network and mesh reaches load in the background: the river is ready to play first.
   for (const r of lineReaches) void loadLine(cycle, r.id, r.time?.days ?? ix.time.days);
@@ -519,14 +630,14 @@ function build(t: number): void {
   const e = new Engine(starts, ends, first, 2026);
   if (riverWidths) e.set_widths(riverWidths);
   for (const d of days) e.load_day(d);
-  for (const r of riverReleases) e.add_release(r.x, r.start, r.duration, r.mass, hl(r.halfLife), PARCELS_PER_RELEASE);
+  for (const r of riverReleases) e.add_release(r.x, r.start, r.duration, r.mass, r.substance, PARCELS_PER_RELEASE);
   for (const b of riverQuality ?? []) e.load_quality(b);
   engine = e;
   for (const l of lines) {
     const le = new Engine(l.starts, l.ends, first, 2029);
     if (l.widths) le.set_widths(l.widths);
     for (const d of l.days) le.load_day(d);
-    for (const r of l.releases) le.add_release(r.x, r.start, r.duration, r.mass, hl(r.halfLife), PARCELS_PER_RELEASE);
+    for (const r of l.releases) le.add_release(r.x, r.start, r.duration, r.mass, r.substance, PARCELS_PER_RELEASE);
     for (const b of l.quality ?? []) le.load_quality(b);
     l.engine = le;
   }
@@ -541,8 +652,8 @@ function build(t: number): void {
     const ws = index?.reaches.find((x) => x.id === net.id)?.sediment?.settling_velocity_m_s;
     if (ws) ne.set_settling(ws);
     for (const r of net.releases) {
-      if (r.kd) ne.add_bound_release(r.element, r.fraction, T.length[r.element], r.start, r.duration, r.mass, hl(r.halfLife), r.parcels, r.kd);
-      else ne.add_release(r.element, r.fraction, T.length[r.element], r.start, r.duration, r.mass, hl(r.halfLife), r.parcels);
+      if (r.kd) ne.add_bound_release(r.element, r.fraction, T.length[r.element], r.start, r.duration, r.mass, r.substance, r.parcels, r.kd);
+      else ne.add_release(r.element, r.fraction, T.length[r.element], r.start, r.duration, r.mass, r.substance, r.parcels);
     }
     const owned = index?.handoffs?.filter((h) => h.from === net.id && h.owned && meshes.some((m) => m.id === h.to)).flatMap((h) => h.owned!) ?? [];
     ne.set_handoff(Uint32Array.from(owned));
@@ -592,13 +703,14 @@ function build(t: number): void {
     const me = new MeshEngine(m.x, m.y, m.depth, m.triangles, m.open, m.handoff, m.handoffId, first, 2028, MESH_DIFFUSIVITY);
     if (m.diffusivity) me.set_node_diffusivity(m.diffusivity);
     for (const b of m.days) me.load_day(b);
-    for (const r of m.releases) me.add_release(r.triangle, r.w1, r.w2, r.start, r.duration, r.mass, hl(r.halfLife), r.parcels);
+    for (const r of m.releases) me.add_release(r.triangle, r.w1, r.w2, r.start, r.duration, r.mass, r.substance, r.parcels);
     for (const b of m.quality ?? []) me.load_quality(b);
     for (const b of m.layers ?? []) me.load_layers(b);
     if (netFlow) me.set_net_flow(true);
     m.engine = me;
   }
   region = makeRegion();
+  region.set_shown(shownPart);
   run(t);
   e.seed_flow_particles(particles);
   for (const l of lines) l.engine!.seed_flow_particles(l.count);
@@ -812,6 +924,9 @@ function massBalance(r: Region): MassBalance {
     downCanals: b.canal_exported,
     onBed: b.on_bed,
     lostAtJoin: b.lost_at_join,
+    toAir: b.to_air,
+    afloat: b.afloat,
+    ashore: Array.from(r.ashore()),
   };
   b.free();
   return out;
@@ -841,7 +956,15 @@ function frame(seq?: number): void {
     layer,
     fickianM: releaseFickian,
     ...(flood ? { flood: { categories: cats, land: floodLand(t) } } : {}),
+    ...(released ? { substance: substanceFrame(t) } : {}),
   };
+  // A part's concentration is drawn on the plume's own scale (mg/L), in its own unit (`display`).
+  const scale = released?.def.parts.find((p) => p.engine === shownPart)?.display ?? 1;
+  if (scale !== 1) {
+    for (const c of [f.parcelConcentration, ...lineFrames.map((l) => l.parcelConcentration), ...networks.map((n) => n.parcelConcentration), ...meshFrames.map((m) => m.parcelConcentration)]) {
+      for (let i = 0; i < c.length; i++) c[i] *= scale;
+    }
+  }
   const transfer: Transferable[] = [f.particleX.buffer, f.particleLateral.buffer, f.particleSpeed.buffer, f.parcelX.buffer, f.parcelConcentration.buffer];
   for (const l of lineFrames) {
     transfer.push(l.particleX.buffer, l.particleLateral.buffer, l.particleSpeed.buffer, l.parcelX.buffer, l.parcelConcentration.buffer);
@@ -865,7 +988,7 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
   try {
     switch (r.type) {
       case "open":
-        await open(r.cycle, r.reach, r.particles);
+        await open(r.cycle, r.reach, r.particles, r.substances);
         frame(r.seq);
         return;
       case "seek":
@@ -878,7 +1001,17 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         region?.drift_frozen(r.dt);
         break;
       case "release": {
-        const base = { start: r.start, duration: r.duration, mass: r.mass, halfLife: r.halfLife };
+        const def = r.substance ? library?.substances.find((s) => s.id === r.substance) : undefined;
+        if (r.substance && !def) throw new Error(`no substance ${r.substance} in the library`);
+        // One substance at a time: another clears what was released before.
+        if (def ? released?.def.id !== def.id : released !== null) clearReleases();
+        if (def) await loadQuality(); // the water's temperature and salinity where it is released
+        const water = def ? waterAt(r, r.start) : { speed: NaN, depth: NaN, temperature: NaN, salinity: NaN };
+        const made = def
+          ? substanceFor(def, r.amount ?? def.amount.default, water)
+          : { substance: new Substance(hl(r.halfLife)), mass: r.mass, assumed: [], rates: {} };
+        if (def && !released) released = { def, start: r.start, water, assumed: made.assumed, rates: made.rates };
+        const base = { start: r.start, duration: r.duration, mass: made.mass, substance: made.substance };
         const net = r.network ? nets.find((n) => n.id === r.network!.id) : undefined;
         const mesh = r.mesh ? meshes.find((m) => m.id === r.mesh!.id) : undefined;
         if (r.mesh && mesh) {
@@ -890,7 +1023,7 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         } else if (r.network && net) {
           // A pollutant that sticks to sediment needs the sediment fields where it is released.
           if (r.kd && !net.quality) await loadQuality();
-          net.releases.push({ ...base, element: r.network.element, fraction: r.network.fraction, parcels: PARCELS_PER_RELEASE, kd: r.kd ?? null });
+          net.releases.push({ ...base, element: r.network.element, fraction: r.network.fraction, parcels: PARCELS_PER_RELEASE, kd: def ? null : (r.kd ?? null) });
         } else {
           riverReleases.push({ ...base, x: r.x });
           releaseFickian = fickianAt(starts, fickian, r.x);
@@ -914,12 +1047,12 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         if (depth !== null) await loadLayers();
         break;
       case "clear":
-        riverReleases = [];
-        releaseFickian = null;
-        for (const l of lines) l.releases = [];
-        for (const net of nets) net.releases = [];
-        for (const m of meshes) m.releases = [];
+        clearReleases();
         build(engine ? engine.time() : 0);
+        break;
+      case "part":
+        shownPart = r.part;
+        region?.set_shown(shownPart);
         break;
     }
     frame(r.seq);

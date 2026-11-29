@@ -26,7 +26,8 @@
 //! Where the water is too shallow to move (a drying mudflat) a parcel waits.
 
 use fdmr_format::{FieldFile, FormatError};
-use fdmr_math::{decay, parcel, rng::Rng};
+use fdmr_math::fate::{Part, Weathering};
+use fdmr_math::{parcel, rng::Rng};
 
 use crate::particles::{FlowParticles, NetFlow};
 use crate::{series::Series, MAX_DT};
@@ -65,7 +66,8 @@ pub struct MeshRelease {
     /// s; 0 releases everything at once.
     pub duration: f64,
     pub mass: f64,
-    pub half_life: Option<f64>,
+    /// Its breakdown, evaporation and companions (`fdmr_math::fate`).
+    pub weathering: Weathering,
     pub parcels: usize,
 }
 
@@ -74,7 +76,7 @@ struct Parcel {
     place: MeshPlace,
     mass: f64,
     born: f64,
-    half_life: Option<f64>,
+    weathering: Weathering,
     /// Counted in the balance's `released` yet.
     counted: bool,
 }
@@ -87,6 +89,10 @@ pub struct MeshBalance {
     pub to_sea: f64,
     pub handed_on: f64,
     pub decayed: f64,
+    /// Evaporated (an oil).
+    pub to_air: f64,
+    /// Of `in_water`, what floats (an oil's slick).
+    pub afloat: f64,
 }
 
 /// Fields at the nodes at one moment.
@@ -133,8 +139,10 @@ pub struct MeshTracer {
     /// Flow particles that crossed a handoff edge: (handoff id, x, y).
     handed_particles: Vec<(u32, f64, f64)>,
     balance: MeshBalance,
-    /// Crossed a handoff edge: where, with mass and half-life.
-    handed: Vec<(MeshFate, f64, Option<f64>)>,
+    /// Crossed a handoff edge: where, with mass and weathering.
+    handed: Vec<(MeshFate, f64, Weathering)>,
+    /// What the concentrations are of (`set_shown`).
+    shown: Part,
 }
 
 impl MeshTracer {
@@ -197,6 +205,7 @@ impl MeshTracer {
             handed_particles: Vec::new(),
             balance: MeshBalance::default(),
             handed: Vec::new(),
+            shown: Part::Carrier,
         }
     }
 
@@ -223,13 +232,56 @@ impl MeshTracer {
     #[must_use]
     pub fn balance(&self) -> MeshBalance {
         let mut b = self.balance;
-        b.in_water = self
+        let held = |p: &&Parcel| p.born <= self.time && matches!(p.place, MeshPlace::In(..));
+        b.in_water = self.parcels.iter().filter(held).map(|p| p.mass).sum();
+        b.afloat = self
             .parcels
             .iter()
-            .filter(|p| p.born <= self.time && matches!(p.place, MeshPlace::In(..)))
+            .filter(held)
+            .filter(|p| p.weathering.floats)
             .map(|p| p.mass)
             .sum();
         b
+    }
+
+    /// The water at (x, y) at `t`, for working out a release's rates: its
+    /// depth-averaged speed, m/s, its depth, m, and its temperature, °C, and
+    /// salinity where the quality fields are loaded. NaN for what is not known.
+    #[must_use]
+    pub fn water_at(&self, x: f64, y: f64, t: f64) -> [f64; 4] {
+        let mut out = [f64::NAN; 4];
+        let Some(tri) = self.locate(x, y) else {
+            return out;
+        };
+        if let Some(now) = self.conditions(t) {
+            let s = self.sample(&now, tri, x, y);
+            out[0] = s.u.hypot(s.v);
+            out[1] = s.h;
+        }
+        let n = self.topo.tri[tri];
+        let l = self.bary(tri, x, y);
+        for (k, name) in [(2, "temperature"), (3, "salinity")] {
+            if let Some(v) = self.quality.at(t, name) {
+                out[k] = l[0] * v[n[0]] + l[1] * v[n[1]] + l[2] * v[n[2]];
+            }
+        }
+        out
+    }
+
+    /// How much of `part` is in the water now (kg, or a count): each
+    /// parcel's carrier times its share (`Weathering::share`).
+    #[must_use]
+    pub fn in_water_part(&self, part: Part) -> f64 {
+        self.parcels
+            .iter()
+            .filter(|p| p.born <= self.time && matches!(p.place, MeshPlace::In(..)))
+            .map(|p| p.mass * p.weathering.share(part, self.time))
+            .sum()
+    }
+
+    /// Show `part` of what was released: the parcels' concentrations are then of it.
+    pub fn set_shown(&mut self, part: Part) {
+        self.shown = part;
     }
 
     /// Add a release at a point. Returns false (and adds nothing) if the point is not on the mesh.
@@ -247,7 +299,7 @@ impl MeshTracer {
                 place: MeshPlace::In(t, r.x, r.y),
                 mass: each,
                 born,
-                half_life: r.half_life,
+                weathering: r.weathering.released_at(born),
                 counted: false,
             });
         }
@@ -262,7 +314,7 @@ impl MeshTracer {
         y: f64,
         mass: f64,
         born: f64,
-        half_life: Option<f64>,
+        weathering: Weathering,
     ) -> bool {
         let Some(t) = self.locate(x, y) else {
             return false;
@@ -273,14 +325,14 @@ impl MeshTracer {
             mass,
             // It moves from when it crossed (never before now).
             born: born.max(self.time),
-            half_life,
+            weathering: weathering.released_at(born),
             counted: true,
         });
         true
     }
 
     /// Parcels that crossed a handoff edge since the last call, with their mass.
-    pub fn take_handed(&mut self) -> Vec<(MeshFate, f64, Option<f64>)> {
+    pub fn take_handed(&mut self) -> Vec<(MeshFate, f64, Weathering)> {
         std::mem::take(&mut self.handed)
     }
 
@@ -448,9 +500,10 @@ impl MeshTracer {
                     continue;
                 }
                 let step = (self.time + dt - p.born.max(self.time)).max(0.0);
-                let keep = decay::remaining_fraction(step, p.half_life);
-                self.balance.decayed += p.mass * (1.0 - keep);
-                let mass = p.mass * keep;
+                let loss = p.weathering.step(p.mass, p.born.max(self.time), step);
+                self.balance.decayed += loss.decayed;
+                self.balance.to_air += loss.to_air;
+                let mass = loss.kept;
                 let counted = p.counted || {
                     self.balance.released += p.mass;
                     true
@@ -460,7 +513,7 @@ impl MeshTracer {
                     MeshPlace::Gone(MeshFate::ToSea) => self.balance.to_sea += mass,
                     MeshPlace::Gone(fate @ MeshFate::Handoff { .. }) => {
                         self.balance.handed_on += mass;
-                        self.handed.push((fate, mass, p.half_life));
+                        self.handed.push((fate, mass, p.weathering));
                     }
                     MeshPlace::In(..) => {}
                 }
@@ -649,7 +702,7 @@ impl MeshTracer {
             .collect();
         for p in &live {
             if let MeshPlace::In(t, ..) = p.place {
-                mass[t] += p.mass;
+                mass[t] += p.mass * p.weathering.share(self.shown, self.time);
             }
         }
         live.iter()
@@ -879,7 +932,7 @@ mod tests {
             start: 86_000.0,
             duration: 0.0,
             mass: 1.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 1,
         });
         t.step_to(90_000.0);
@@ -1014,7 +1067,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 1.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 1
         }));
         t.step_to(3000.0); // 300 m at 0.1 m/s, across three triangle edges
@@ -1038,7 +1091,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 2.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 4,
         });
         t.step_to(20_000.0);
@@ -1051,7 +1104,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 2.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 4,
         });
         t.step_to(2_000.0);
@@ -1068,7 +1121,7 @@ mod tests {
             start: 0.0,
             duration: 0.0,
             mass: 1.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 1,
         });
         t.step_to(1_000.0);
@@ -1091,7 +1144,7 @@ mod tests {
             start: 0.0,
             duration: 3600.0,
             mass: 10.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 2000,
         });
         t.step_to(30_000.0);
@@ -1130,7 +1183,7 @@ mod tests {
                 start: 0.0,
                 duration: 0.0,
                 mass: 1.0,
-                half_life: None,
+                weathering: Weathering::default(),
                 parcels: 1,
             });
         }
@@ -1177,7 +1230,7 @@ mod tests {
                 start: 0.0,
                 duration: 0.0,
                 mass: 1.0,
-                half_life: None,
+                weathering: Weathering::default(),
                 parcels: 1,
             });
         }
@@ -1261,7 +1314,7 @@ mod tests {
             start: t.time(),
             duration: 0.0,
             mass: 1.0,
-            half_life: None,
+            weathering: Weathering::default(),
             parcels: 1,
         });
         t.step_to(61.0 * 3600.0);
