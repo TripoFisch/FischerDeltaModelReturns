@@ -30,6 +30,7 @@ usage (on the runner, from python/):
 from __future__ import annotations
 
 import argparse
+import sys
 import json
 import time
 from datetime import datetime, timezone
@@ -37,6 +38,9 @@ from pathlib import Path
 
 import h5py
 import numpy as np
+
+# This checkout's own code first, whatever else the interpreter has installed.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "python"))
 
 from fdmr_plugins.dsm2 import driver, network, operate, output
 from fdmr_plugins.dsm2.network import CFS

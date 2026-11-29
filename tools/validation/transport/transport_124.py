@@ -28,12 +28,16 @@ usage (on the runner, from python/):
 from __future__ import annotations
 
 import argparse
+import sys
 import json
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
+
+# This checkout's own code first, whatever else the interpreter has installed.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "python"))
 
 from fdmr_plugins.measures import pairs, standard
 from fdmr_runner import experiment
