@@ -1,0 +1,696 @@
+"""Fetch a coastal ROMS model and publish it as the coastal reach, joined to the
+bay's mesh inside the bay model's own open boundary (issue #113).
+
+    python -m fdmr_runner.coast REGION_DIR WORK_DIR [--publish OUT_DIR] [--bay BAY_PUBLISHED]
+                                [--store STORE] [--archive] [--days 14] [--end 14]
+
+Reads REGION_DIR/coast.toml. The model's grid is cut to the region's box once
+(fdmr_plugins.roms.grid, kept in WORK_DIR); every run then makes sure WORK_DIR
+holds each output time (every `output_every_h` hours) from `--days` back to the
+end of the latest cycle's forecast, each fetched once by OPeNDAP and kept as
+its fields on the box (fdmr_plugins.roms.fields): the past from nowcasts, the
+forecast from the latest cycle, replaced each cycle. With `--archive`, the
+flow and the wind every output time over the year before (`[extension]`),
+from NOAA's archive where CO-OPS's 30 days end, for the extension's fit.
+
+The mesh (fdmr_plugins.roms.mesh) is made each run from the box's water and,
+with `--bay`, the bay reach as published: its join edges (the bay's mesh cut
+`[join] inside_m` inside its own open boundary, fdmr_runner.bay) become this
+reach's, node for node (fdmr_plugins.meshjoin). The output times are filled
+to every hour (roms.fields.between), carried past the forecast's end by a fit
+of tides and the wind (fdmr_plugins.fvcom.extend), then joined to the bay
+(specification 7.4's promises): the flow across each part of the line made
+the bay's, hour by hour (fdmr_plugins.fvcom.correct.match_crossings), and the
+water's temperature and salinity made to meet the bay's along it
+(correct.seam). What the two models said there before is published as the
+overlap, with the checks against the offshore buoys, the radar and the
+satellites' sea level.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+import time
+import tomllib
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+
+import fdmr_geo
+import numpy as np
+
+from fdmr_adapters import noaa_ofs
+from fdmr_plugins.roms import fields, grid, mesh
+
+from . import writer
+
+HOUR = 3600
+DAY = 86_400
+ROMS_EPOCH = 1_451_606_400  # 2016-01-01T00:00Z: WCOFS's ocean_time is "seconds since 2016-01-01 00:00:00" (its files, read 29 Nov 2026)
+ARCHIVE = "https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files"  # NCEI's OPeNDAP archive: YYYY/MM/<file> (ref:wcofs_ncei)
+ARCHIVE_AFTER_DAYS = 25  # older than this, an output time is asked of NCEI's archive (CO-OPS keeps about 30 days, #105)
+ANOMALY_H = 72  # hours before the forecast's end over which the extension's non-tidal offset is taken (as the bay's)
+GRID_VARS = ("h", "mask_rho", "angle", "lon_rho", "lat_rho", "mask_u", "mask_v")
+
+
+def stamp(t: int) -> str:
+    return writer.folder_name(t)
+
+
+def utc(t: float) -> str:
+    return datetime.fromtimestamp(int(t), timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+
+
+def load(region_dir: Path) -> dict | None:
+    p = region_dir / "coast.toml"
+    return tomllib.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def archive_url(ofs: str, cycle: int, kind: str, n: int) -> str:
+    d = datetime.fromtimestamp(cycle, timezone.utc)
+    return f"{ARCHIVE.format(ofs=ofs)}/{d:%Y/%m}/{noaa_ofs.file_name(ofs, cycle, kind, n)}"
+
+
+def prepare_grid(cfg: dict, work: Path, cycle: int) -> grid.Grid:
+    """The box's grid, read once from the model's files (again if the box changes)."""
+    work.mkdir(parents=True, exist_ok=True)
+    path, made_with = work / "grid.npz", work / "grid.settings.json"
+    settings = json.dumps({"ofs": cfg["ofs"], "box": cfg["box"]}, sort_keys=True)
+    if path.exists() and made_with.exists() and made_with.read_text(encoding="utf-8") == settings:
+        return grid.Grid.load(path)
+    url = noaa_ofs.dap_url(cfg["ofs"], cycle, "f", cfg["output_every_h"])
+    dds = noaa_ofs.dap_shapes(url)
+    ne, nx = dds["lon_rho"]
+    ll, n = noaa_ofs.fetch_dap(url, {"lon_rho": [(0, ne - 1), (0, nx - 1)], "lat_rho": [(0, ne - 1), (0, nx - 1)]})
+    (e0, e1), (x0, x1) = grid.window(ll["lon_rho"], ll["lat_rho"], tuple(cfg["box"]))
+    r = lambda a, b: (a, b - 1)  # noqa: E731
+    want = {"h": [r(e0, e1), r(x0, x1)], "mask_rho": [r(e0, e1), r(x0, x1)], "angle": [r(e0, e1), r(x0, x1)],
+            "lon_rho": [r(e0, e1), r(x0, x1)], "lat_rho": [r(e0, e1), r(x0, x1)],
+            "mask_u": [r(e0, e1), r(x0 - 1, x1)], "mask_v": [r(e0 - 1, e1), r(x0, x1)],
+            "s_w": [(0, dds["s_w"][0] - 1)], "Cs_w": [(0, dds["Cs_w"][0] - 1)], "hc": [], "Vtransform": []}
+    d, m = noaa_ofs.fetch_dap(url, want)
+    lon = np.where(d["lon_rho"] > 180, d["lon_rho"] - 360, d["lon_rho"])
+    g = grid.Grid(eta=(e0, e1), xi=(x0, x1), lon=lon, lat=d["lat_rho"], h=d["h"], mask=d["mask_rho"] > 0.5, angle=d["angle"],
+                  mask_u=d["mask_u"] > 0.5, mask_v=d["mask_v"] > 0.5, s_w=d["s_w"], cs_w=d["Cs_w"], hc=float(d["hc"]),
+                  vtransform=int(d["Vtransform"]))
+    g.save(path)
+    made_with.write_text(settings, encoding="utf-8")
+    shutil.rmtree(work / "boxes", ignore_errors=True)  # held on the old window
+    shutil.rmtree(work / "archive", ignore_errors=True)
+    print(f"grid: rho window eta {e0}-{e1}, xi {x0}-{x1}, {int(g.mask.sum())} water points of {g.mask.size}; "
+          f"{(n + m) / 1e6:.1f} MB read", flush=True)
+    return g
+
+
+def output_times(cfg: dict, start: int, end: int) -> list[int]:
+    step = cfg["output_every_h"] * HOUR
+    first = cfg["cycles"][0] * HOUR
+    t0 = start + (first - start) % step
+    return list(range(t0, end + 1, step))
+
+
+def fetch_box(cfg: dict, g: grid.Grid, t: int, source: tuple[int, str, int], path: Path, quality: bool,
+              bounds: np.ndarray | None, now: int) -> int:
+    """One output time cut from the model by OPeNDAP and kept as its box's
+    fields (`fields.box`); CO-OPS's server for the last weeks, NCEI's archive
+    before. Returns the bytes fetched."""
+    cycle, kind, n = source
+    urls = [noaa_ofs.dap_url(cfg["ofs"], cycle, kind, n)]
+    if kind == "n":
+        old = archive_url(cfg["ofs"], cycle, kind, n)
+        urls = [old] + urls if now - cycle > ARCHIVE_AFTER_DAYS * DAY else urls + [old]
+    last: Exception | None = None
+    for url in urls:
+        try:
+            raw, nbytes = noaa_ofs.fetch_dap(url, fields.request(g, quality))
+            break
+        except Exception as e:  # noqa: BLE001 - the other server may have it
+            last = e
+    else:
+        raise RuntimeError(f"{noaa_ofs.file_name(cfg['ofs'], cycle, kind, n)}: {last}")
+    when = ROMS_EPOCH + int(round(float(raw["ocean_time"][0])))
+    if when != t:
+        raise ValueError(f"{url} holds {stamp(when)}, not {stamp(t)}")
+    b = fields.box(g, raw, bounds if quality else None, cfg.get("upper_m"))
+    tmp = path.with_suffix(".tmp.npz")
+    np.savez_compressed(tmp, **b)
+    tmp.replace(path)
+    return nbytes
+
+
+def gather(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, days: int, bounds: np.ndarray | None) -> tuple[dict[int, Path], int]:
+    """Every output time from `days` back to the end of the latest forecast,
+    fetched if missing: {time: file}, and the bytes fetched."""
+    boxes, fc = work / "boxes", work / "forecast" / stamp(latest)
+    boxes.mkdir(parents=True, exist_ok=True)
+    fc.mkdir(parents=True, exist_ok=True)
+    start = (now - days * DAY) // HOUR * HOUR
+    want, todo = {}, []
+    for t in output_times(cfg, start, latest + cfg["forecast_hours"] * HOUR):
+        path = (boxes if t <= latest else fc) / f"{stamp(t)}.npz"
+        want[t] = path
+        if not path.exists():
+            todo.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest, cfg["nowcast_h"]), path))
+    got, failed = 0, 0
+    with ThreadPoolExecutor(4) as pool:
+        futures = {pool.submit(fetch_box, cfg, g, t, src, p, True, bounds, now): t for t, src, p in todo}
+        for fut, t in futures.items():
+            try:
+                got += fut.result()
+            except Exception as e:  # one missing time must not stop the rest
+                failed += 1
+                print(f"{stamp(t)} FAILED {e}", flush=True)
+    print(f"output times: {len(want)} wanted, {len(todo) - failed} fetched ({got / 1e6:.1f} MB), {failed} failed", flush=True)
+    for old in (work / "forecast").iterdir():
+        if old != fc:
+            shutil.rmtree(old, ignore_errors=True)
+    for p in boxes.glob("*.npz"):
+        if p.stem < stamp(start - 2 * DAY):
+            p.unlink()
+    return {t: p for t, p in want.items() if p.exists()}, got
+
+
+def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int) -> int:
+    """The flow and the wind at every output time over `[extension] fit_days`
+    before the latest cycle, for the extension's fit; kept in WORK_DIR/archive,
+    each fetched once. Returns how many are held."""
+    adir = work / "archive"
+    adir.mkdir(parents=True, exist_ok=True)
+    x = cfg["extension"]
+    todo = [(t, adir / f"{stamp(t)}.npz") for t in output_times(cfg, latest - x["fit_days"] * DAY, latest)
+            if not (adir / f"{stamp(t)}.npz").exists()]
+    failed, got = 0, 0
+    with ThreadPoolExecutor(4) as pool:
+        futures = {pool.submit(fetch_box, cfg, g, t, noaa_ofs.source_of(t, cfg["cycles"], latest, cfg["nowcast_h"]), p, False, None, now): t
+                   for t, p in todo}
+        for k, (fut, t) in enumerate(futures.items()):
+            try:
+                got += fut.result()
+            except Exception as e:  # a missing time leaves a gap, not a stop
+                failed += 1
+                print(f"archive {stamp(t)} FAILED {e}", flush=True)
+            if k % 200 == 199:
+                print(f"archive: {k + 1} of {len(todo)}", flush=True)
+    first = stamp(latest - x["fit_days"] * DAY)
+    for p in adir.glob("*.npz"):
+        if p.stem < first:
+            p.unlink()
+    held = len(list(adir.glob("*.npz")))
+    print(f"archive: {len(todo) - failed} fetched ({got / 1e6:.1f} MB), {failed} failed, {held} held", flush=True)
+    return held
+
+
+# The bay as published: its mesh, its join edges toward this reach, its fields.
+
+
+def partner(bay_dir: Path | None, reach: str) -> dict | None:
+    """The bay reach published in `bay_dir` (its latest), with `join`, its
+    edges toward this reach, and `id`; None if it has none (not yet cut)."""
+    if bay_dir is None or not (bay_dir / "reach.json").exists():
+        return None
+    bid = json.loads((bay_dir / "reach.json").read_text(encoding="utf-8"))["id"]
+    geo = json.loads((bay_dir / "geometry" / f"{bid}.json").read_text(encoding="utf-8"))
+    join = geo.get("edges", {}).get(reach)
+    if not join:
+        return None
+    return {**geo, "join": join, "id": bid, "dir": bay_dir}
+
+
+def partner_fields(p: dict) -> dict[int, dict[str, np.ndarray]]:
+    """The bay's published fields, hour by hour: u, v, level (and temperature,
+    salinity where published) at its nodes."""
+    import fdmr_py
+
+    out: dict[int, dict[str, np.ndarray]] = {}
+    for f in sorted((p["dir"] / p["id"]).glob("*.fdf")):
+        if f.name.count(".") > 2:  # .layers.fdf
+            continue
+        _, _, n, _, steps, t0, step, flds = fdmr_py.read_field_file(str(f))
+        for name, _, vals in flds:
+            if name not in ("u", "v", "level", "temperature", "salinity"):
+                continue
+            a = np.asarray(vals, dtype=np.float32).reshape(steps, n)
+            for i in range(steps):
+                out.setdefault(int(t0 + i * step), {})[name] = a[i]
+    return out
+
+
+class Plane:
+    """A mesh as the fvcom plug-in's flux and correction maths read it: x, y,
+    triangles and depth."""
+
+    def __init__(self, x, y, tri, depth) -> None:
+        self.x, self.y, self.tri, self.depth = (np.asarray(x, float), np.asarray(y, float), np.asarray(tri, int), np.asarray(depth, float))
+
+
+def join_crossings(m: mesh.Mesh, segment_m: float) -> np.ndarray:
+    """Places along the join (x, y), one per `segment_m` of it: each join edge
+    counts toward the nearest (fdmr_plugins.fvcom.correct.match_crossings)."""
+    e = m.join
+    mid = np.c_[(m.x[e[:, 0]] + m.x[e[:, 1]]) / 2, (m.y[e[:, 0]] + m.y[e[:, 1]]) / 2]
+    length = np.hypot(m.x[e[:, 0]] - m.x[e[:, 1]], m.y[e[:, 0]] - m.y[e[:, 1]])
+    # Walk the line: from the end farthest from the edges' mean, nearest midpoint next.
+    order = [int(np.argmax(np.hypot(*(mid - mid.mean(axis=0)).T)))]
+    left = set(range(len(e))) - set(order)
+    while left:
+        last = mid[order[-1]]
+        nxt = min(left, key=lambda k: float(np.hypot(*(mid[k] - last))))
+        order.append(nxt)
+        left.remove(nxt)
+    s = np.cumsum(length[order]) - length[order] / 2
+    seg = (s // segment_m).astype(int)
+    return np.array([mid[np.array(order)[seg == k]].mean(axis=0) for k in np.unique(seg)])
+
+
+def bay_flows(p: dict, m: mesh.Mesh, cxy: np.ndarray, bay_hours: dict[int, dict]) -> tuple[np.ndarray, np.ndarray]:
+    """The bay's flow out across the join into this reach, by crossing (each
+    join edge counted toward the nearest of `cxy`, as match_crossings counts
+    this reach's), at the bay's published hours: (times, flows[hour, crossing])."""
+    from fdmr_plugins.fvcom.flux import edge_flux, edge_normals
+
+    bay = Plane(p["x"], p["y"], p["triangles"], p["depth_m"])
+    je = np.asarray(p["join"], dtype=int)
+    en = edge_normals(bay, je.tolist())
+    mid = np.c_[(bay.x[je[:, 0]] + bay.x[je[:, 1]]) / 2, (bay.y[je[:, 0]] + bay.y[je[:, 1]]) / 2]
+    seg = np.array([int(np.argmin(np.hypot(*(cxy - mm).T))) for mm in mid])
+    ts = np.array(sorted(t for t, h in bay_hours.items() if all(k in h for k in ("u", "v", "level"))))
+    q = np.zeros((len(ts), len(cxy)))
+    for i, t in enumerate(ts):
+        h = bay_hours[int(t)]
+        f = edge_flux(bay, en, h["u"], h["v"], h["level"])
+        q[i] = np.bincount(seg, weights=f, minlength=len(cxy))
+    return ts, q
+
+
+def join_nodes(p: dict, m: mesh.Mesh) -> tuple[np.ndarray, np.ndarray]:
+    """This reach's join nodes and the bay's same nodes (matched by place)."""
+    mine = np.unique(m.join)
+    bx, by = np.asarray(p["x"], float), np.asarray(p["y"], float)
+    theirs = np.array([int(np.argmin(np.hypot(bx - m.x[k], by - m.y[k]))) for k in mine])
+    return mine, theirs
+
+
+def overlap(m: mesh.Mesh, p: dict, data: dict[int, dict], bay_hours: dict[int, dict], now: int) -> dict:
+    """Where the two models meet (specification 7.4): along the join line, over
+    the past hours both hold, each model's level (about its own mean: its
+    datum), temperature and salinity, averaged along the line, and how they
+    differ; the flows are in the join's correction summary."""
+    from .bay import compare_levels
+
+    mine, theirs = join_nodes(p, m)
+    ts = [t for t in sorted(data) if t <= now and t in bay_hours]
+    out: dict = {"where": f"the join from {p['id']}, {len(mine)} nodes along it", "hours": len(ts)}
+    if len(ts) < 24:
+        return out
+    out["from"], out["to"] = utc(ts[0]), utc(ts[-1])
+    for f in ("level", "temperature", "salinity"):
+        if not all(f in data[t] and f in bay_hours[t] for t in ts):
+            continue
+        a = np.array([np.nanmean(data[t][f][mine]) for t in ts])
+        b = np.array([np.nanmean(bay_hours[t][f][theirs]) for t in ts])
+        if f == "level":
+            out[f] = compare_levels(a, b)  # this reach as "model", the bay as "measured"
+        else:
+            out[f] = {"coast_mean": round(float(np.nanmean(a)), 2), "bay_mean": round(float(np.nanmean(b)), 2),
+                      "mean_difference": round(float(np.nanmean(a - b)), 2), "rms_difference": round(float(np.sqrt(np.nanmean((a - b) ** 2))), 2)}
+    return out
+
+
+# The fit past the forecast's end: tides and the wind.
+
+
+def wind_index(cfg: dict, g: grid.Grid) -> int | None:
+    """The box's water point nearest the place whose wind drives the extension's wind term."""
+    w = cfg.get("extension", {}).get("wind")
+    if not w:
+        return None
+    d = np.hypot((g.lon - w["lon"]) * np.cos(np.radians(w["lat"])), g.lat - w["lat"])
+    return int(np.argmin(np.where(g.mask, d, np.inf)))
+
+
+def fit(cfg: dict, work: Path, g: grid.Grid, m: mesh.Mesh, boxes: dict[int, Path], latest: int):
+    """The extension's fit (fdmr_plugins.fvcom.extend) on this mesh, made every
+    run (the mesh follows the bay's): the archive and the past output times
+    held, tides (those the record can tell apart, extend.resolvable) and the
+    wind at the region's place. Returns (fit, times, the wind there (n, 2),
+    the held-out check) or None if the record is too short."""
+    from fdmr_plugins.fvcom import extend
+
+    x = cfg["extension"]
+    files = {int(datetime.strptime(f.stem, "%Y%m%dT%H%MZ").replace(tzinfo=timezone.utc).timestamp()): f
+             for f in (work / "archive").glob("*.npz")}
+    files.update({t: p for t, p in boxes.items() if t <= latest})  # nowcasts only, as the archive
+    ts = np.array(sorted(files))
+    if not len(ts) or (ts[-1] - ts[0]) < x["min_days"] * DAY:
+        print(f"extension: {len(ts)} output times held; under {x['min_days']} days, not fitted", flush=True)
+        return None
+    wi = wind_index(cfg, g)
+    stack = {k: [] for k in ("u", "v", "level")}
+    wind = []
+    for t in ts:
+        with np.load(files[int(t)]) as d:
+            for k in stack:
+                stack[k].append(m.at_nodes(d[k]))
+            wind.append((float(d["wind_u"].ravel()[wi]), float(d["wind_v"].ravel()[wi])) if wi is not None else (np.nan, np.nan))
+    stack = {k: np.stack(v) for k, v in stack.items()}
+    wind = np.array(wind)
+    names = extend.resolvable((ts[-1] - ts[0]) / HOUR, cfg["output_every_h"])
+    q = np.zeros(len(ts))
+    w = x.get("wind")
+    stress = extend.pseudo_stress(wind[:, 0], wind[:, 1]) if w and np.isfinite(wind).all() else None
+    t0 = time.time()
+    f = extend.fit(ts, q, stack, names, wind=stress, memory_h=w["memory_h"] if stress is not None else None)
+    check = None
+    if stress is not None:
+        check = {"memory_h": w["memory_h"], "test_days": w.get("test_days", 28), "record_days": round(float((ts[-1] - ts[0]) / DAY), 1),
+                 "constituents": list(names),
+                 "scores": extend.held_out(ts, q, stack, stress, w["memory_h"], w.get("test_days", 28), names)}
+    print(f"extension: fitted {len(ts)} output times over {(ts[-1] - ts[0]) / DAY:.0f} days ({', '.join(names)}) in {time.time() - t0:.0f} s"
+          f"{' with the wind' if f.has_wind else ''}; median share of variance explained: "
+          + ", ".join(f"{k} {np.median(v):.3f}" for k, v in f.skill.items()), flush=True)
+    return f, ts, wind, check
+
+
+def held_wind(cfg: dict, g: grid.Grid, boxes: dict[int, Path]) -> tuple[np.ndarray, np.ndarray]:
+    """The model's own wind at the region's place at each output time held
+    (the past and the forecast): (times, (n, 2) m/s)."""
+    wi = wind_index(cfg, g)
+    ts = np.array(sorted(boxes))
+    w = np.full((len(ts), 2), np.nan)
+    for i, t in enumerate(ts):
+        with np.load(boxes[int(t)]) as d:
+            if wi is not None and "wind_u" in d.files:
+                w[i] = (float(d["wind_u"].ravel()[wi]), float(d["wind_v"].ravel()[wi]))
+    return ts, w
+
+
+def extension_hours(cfg: dict, f, held: dict[int, dict], wind_held: tuple[np.ndarray, np.ndarray], end: int,
+                    store_path: str | None) -> dict[int, dict[str, np.ndarray]]:
+    """Hours after the model's forecast to `end`, from the fit: the wind term
+    driven by the model's own wind over the hours held, then the Weather
+    Service's forecast at the same place, then the record's mean
+    (fdmr_runner.bay.wind_series); the recent non-tidal offset carried on
+    (extend.anomaly); joined to the forecast's last hour (extend.join).
+    Temperature and salinity held at the last hour."""
+    from fdmr_plugins.fvcom import extend
+
+    from .bay import forecast_wind, wind_series
+
+    last = max(held)
+    t = np.arange(last + HOUR, end, HOUR)
+    if not len(t):
+        return {}
+    q = np.zeros(len(t) + 1)
+    wl = lambda ts: None  # noqa: E731
+    if f.has_wind:
+        tw, ww = wind_held
+        ahead = forecast_wind(store_path, cfg["extension"]["wind"], t) if store_path else np.full((len(t), 2), np.nan)
+        rem = wind_series(f, ww, ahead, tw, t)
+        tt = np.concatenate([tw, t]).astype(float)
+        wl = lambda ts: np.column_stack([np.interp(ts, tt, rem[:, 0]), np.interp(ts, tt, rem[:, 1])])  # noqa: E731
+    t_all = np.concatenate([[last], t])
+    pred = f.predict(t_all, q, wl(t_all))
+    recent = [x for x in sorted(held) if x > last - ANOMALY_H * HOUR and all(k in held[x] for k in ("u", "v", "level"))]
+    tr = np.array(recent)
+    rec = {k: np.stack([held[x][k] for x in recent]) for k in ("u", "v", "level")}
+    off = extend.anomaly(f, tr, np.zeros(len(tr)), rec, wl(tr))
+    pred = {k: v + off[k][None, :] for k, v in pred.items()}
+    joined = extend.join(held[last], {k: v[0] for k, v in pred.items()}, {k: v[1:] for k, v in pred.items()}, (t - last) / HOUR)
+    keep = {k: held[last][k] for k in held[last] if k not in ("u", "v", "level")}
+    print(f"extension: {len(t)} hours to {stamp(int(t[-1]))}", flush=True)
+    return {int(x): {**{k: joined[k][i] for k in joined}, **keep} for i, x in enumerate(t)}
+
+
+# Checks.
+
+
+def buoy_checks(cfg: dict, m: mesh.Mesh, hours: dict[int, dict], now: int, store_path: str) -> list[dict]:
+    """The sea's surface temperature at each buoy in `[[checks.buoys]]` against
+    the model's top level at the nearest node, every past hour both have."""
+    from fdmr_store import Store
+
+    from .bay import compare_levels
+
+    past = sorted(t for t in hours if t <= now and "temperature_top" in hours[t])
+    out = []
+    if not past:
+        return out
+    store = Store(store_path)
+    for b in cfg.get("checks", {}).get("buoys", []):
+        d = fdmr_geo.distances_m(m.lon, m.lat, (b["lon"], b["lat"]))
+        k = int(np.argmin(d))
+        r = {"name": b["name"], "site": b["site"], "node_m": round(float(d[k]))}
+        if d[k] > b.get("near_m", 5000.0):
+            out.append({**r, "note": "no node near the buoy"})
+            continue
+        meas = {v.t // HOUR * HOUR: v.value for v in store.values(b["source"], b["site"], b.get("parameter", "water_temperature"),
+                                                                  past[0], past[-1] + HOUR, present=True)}
+        ts = [t for t in past if t in meas]
+        a = np.array([float(hours[t]["temperature_top"][k]) for t in ts])
+        g = np.array([meas[t] for t in ts])
+        if len(ts) < 24:
+            out.append({**r, "hours": len(ts)})
+            continue
+        lv = compare_levels(a, g)
+        r.update({"hours": len(ts), "model_mean": round(float(a.mean()), 2), "measured_mean": round(float(g.mean()), 2),
+                  "mean_difference": round(float((a - g).mean()), 2), "rms_difference": round(float(np.sqrt(((a - g) ** 2).mean())), 2),
+                  "correlation": lv.get("correlation")})
+        out.append(r)
+        print(f"buoy check, {b['name']}: {len(ts)} hours, model {r['model_mean']} against {r['measured_mean']} degC, "
+              f"RMS {r['rms_difference']}, correlation {r['correlation']}", flush=True)
+    store.close()
+    return out
+
+
+def sea_level_check(cfg: dict, region_dir: Path, g: grid.Grid, boxes: dict[int, Path], store_path: str) -> dict | None:
+    """The model's level averaged over the satellites' box (overlays.toml
+    [ocean_state.sea_level], fdmr_runner.ocean), day by day, against the
+    blended altimetry's daily sea level anomaly there: each about its own mean
+    over the days both have (the datums differ), their correlation and the
+    RMS of the difference."""
+    ov = region_dir / "overlays.toml"
+    sl = tomllib.loads(ov.read_text(encoding="utf-8")).get("ocean_state", {}).get("sea_level") if ov.exists() else None
+    if not sl:
+        return None
+    from fdmr_adapters.erddap import source
+    from fdmr_store import Store
+
+    w, s, e, n = sl["box"]
+    inbox = g.mask & (g.lon >= w) & (g.lon <= e) & (g.lat >= s) & (g.lat <= n)
+    if not inbox.any():
+        return {"note": "the satellites' box is outside the model's"}
+    daily: dict[int, list[float]] = {}
+    for t, p in boxes.items():
+        with np.load(p) as d:
+            daily.setdefault(t // DAY * DAY, []).append(float(np.nanmean(d["level"][inbox])))
+    model = {d: float(np.mean(v)) for d, v in daily.items() if len(v) >= 6}  # most of the day's output times
+    if not model:
+        return None
+    store = Store(store_path)
+    meas = {v.t // DAY * DAY: v.value for v in store.values(source(sl["server"]), sl["site"], "sea_level_anomaly", min(model), max(model) + DAY,
+                                                           present=True)}
+    store.close()
+    days = sorted(d for d in model if d in meas)
+    out = {"source": f"{sl['server']} {sl['dataset']} {sl['variable']}", "box": sl["box"], "days": len(days)}
+    if len(days) < 7:
+        return out
+    a, b = np.array([model[d] for d in days]), np.array([meas[d] for d in days])
+    da, db = a - a.mean(), b - b.mean()
+    out.update({"model_sd": round(float(da.std()), 3), "satellite_sd": round(float(db.std()), 3),
+                "correlation": round(float(np.corrcoef(da, db)[0, 1]), 3), "rms_difference": round(float(np.sqrt(np.mean((da - db) ** 2))), 3)})
+    print(f"sea level check: {len(days)} days, correlation {out['correlation']}, RMS {out['rms_difference']} m", flush=True)
+    return out
+
+
+# Publishing.
+
+
+def publish(cfg: dict, region_dir: Path, m: mesh.Mesh, edge_sets: dict, hours: dict[int, dict], now: int, latest: int,
+            out_root: Path, keep: int = 3, extras: dict | None = None) -> Path:
+    import fdmr_py
+
+    from fdmr_plugins.fvcom.fields import write_days
+
+    from .region import load_region
+
+    reach = cfg["reach"]
+    pub = out_root / stamp(latest)
+    if pub.exists():
+        shutil.rmtree(pub)
+    (pub / "geometry").mkdir(parents=True)
+    k = mesh.diffusivity(m, hours)
+    (pub / "geometry" / f"{reach}.json").write_text(json.dumps(mesh.geometry(m, reach, edge_sets, k), separators=(",", ":"), allow_nan=False),
+                                                    encoding="utf-8")
+    start, end = min(hours), max(hours) + HOUR
+    clean = {t: {kk: np.nan_to_num(v, nan=0.0).astype(np.float32) if kk in ("u", "v", "level") else v for kk, v in h.items()}
+             for t, h in hours.items()}
+    days, layered_days = write_days(clean, reach, pub / reach, start, end, depth=np.asarray(m.depth, dtype=np.float32))
+    reaches = load_region(region_dir).reaches
+    rc = next((r for r in reaches if r["id"] == reach), {})
+    solid, floor = writer.certainty_for(reaches, reach)
+    floor_at = float(rc.get("certainty", {}).get("floor_days", (end - now) / DAY)) * DAY  # falls to its floor by then
+    entry = {
+        "id": reach, "kind": rc.get("kind", "coastal-field"), "dims": 2, "elements": len(m.x), "layers": 1,
+        "fields": ["u", "v", "level"], "quality_fields": ["temperature", "salinity", "depth"], "bed_fields": ["depth"],
+        "time": {"start": utc(start), "step_s": HOUR, "days": days},
+        "now": utc(now // HOUR * HOUR),
+        "certainty": [round(fdmr_py.certainty_at(min(t - now, floor_at), solid, floor_at, floor), 4) for t in range(start, end, HOUR)],
+        "flow_source": f"{rc.get('flow_source', 'noaa-ofs')} cycle {stamp(latest)}",
+        **(extras or {}),
+    }
+    lc = cfg.get("layers")
+    if lc and layered_days:
+        entry["layered"] = {"file": "layers", "scheme": lc["scheme"], "bounds": [round(float(b), 6) for b in lc["bounds"]],
+                            "names": list(lc["names"]), "fields": ["temperature", "salinity"], "days": layered_days}
+    (pub / "reach.json").write_text(json.dumps(entry, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    writer.swap_link(out_root, pub.name)
+    writer.prune_folders(out_root, keep, pub.name)
+    return pub
+
+
+def main(argv: list[str] | None = None) -> int:
+    import resource
+
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("region")
+    ap.add_argument("work")
+    ap.add_argument("--publish", help="publish the reach into this folder (its `latest` link)")
+    ap.add_argument("--bay", help="the bay reach as published (its `latest`), to join to")
+    ap.add_argument("--store", help="the local store: the wind forecast and the checks' measurements")
+    ap.add_argument("--archive", action="store_true", help="also fetch the archive the extension is fitted to")
+    ap.add_argument("--days", type=int, help="days of the past (default: days_back in coast.toml)")
+    ap.add_argument("--end", type=int, default=14, help="days after today the reach runs to (default 14)")
+    args = ap.parse_args(argv)
+    region_dir, work = Path(args.region), Path(args.work)
+    cfg = load(region_dir)
+    if cfg is None:
+        print("no coast.toml in this region")
+        return 0
+    now = int(time.time())
+    latest = noaa_ofs.latest_cycle(cfg["ofs"], cfg["cycles"], now, cfg["forecast_hours"])
+    if latest is None:
+        print("no complete cycle in the last day")
+        return 1
+    print(f"latest cycle {stamp(latest)}", flush=True)
+    g = prepare_grid(cfg, work, latest)
+    bounds = np.asarray(cfg["layers"]["bounds"], dtype=float) if cfg.get("layers") else None
+    problems: list[dict] = []
+    extras: dict = {}
+    p = partner(Path(args.bay).resolve(), cfg["reach"]) if args.bay else None
+    m = mesh.build(g, p)
+    upper = cfg.get("upper_m")
+    if upper:
+        m.depth = np.minimum(m.depth, upper)
+    edge_sets = mesh.edges(m, p["id"] if p else None)
+    print(f"mesh: {len(m.x)} nodes, {len(m.tri)} triangles; edges: " + ", ".join(f"{k} {len(v)}" for k, v in edge_sets.items()), flush=True)
+    fetched = 0
+    if args.archive and "extension" in cfg:
+        t = time.time()
+        archive(cfg, work, g, now, latest)
+        print(f"archive in {time.time() - t:.0f} s", flush=True)
+    boxes, fetched = gather(cfg, work, g, now, latest, args.days or cfg.get("days_back", 14), bounds)
+    if not boxes:
+        print("no output times held")
+        return 1
+    ts = np.array(sorted(boxes))
+    at = {int(t): fields.on_mesh(m, dict(np.load(boxes[int(t)]))) for t in ts}
+    hours = fields.between(ts, at, np.arange(ts[0], ts[-1] + 1, HOUR))
+    water = f"the top {upper:g} m (or the whole depth where shallower)" if upper else "the whole depth"
+    assumed = [{"input": "the coastal model's own forecast", "how": f"its output every {cfg['output_every_h']} hours filled to each hour, "
+                f"the current and level by cubic spline, temperature and salinity by straight lines; current, temperature and salinity of {water}"}]
+    if "extension" in cfg:
+        try:
+            r = fit(cfg, work, g, m, boxes, latest)
+            if r is not None:
+                f, _, _, check = r
+                if check:
+                    extras["extension_check"] = check
+                from .delta import pst_midnight
+
+                end = pst_midnight(now) + args.end * DAY + HOUR
+                hours = {**hours, **extension_hours(cfg, f, hours, held_wind(cfg, g, boxes), end, args.store)}
+                extras["extension_from"] = utc(ts[-1] + HOUR)
+                assumed.append({"input": "the coast past the model's forecast", "how": f"from {extras['extension_from']}: tides"
+                                + (" and wind drift, driven by the Weather Service's forecast wind, then the record's mean wind" if f.has_wind else "")
+                                + ", fitted to the model's record; temperature and salinity held at its last forecast hour"})
+        except Exception as e:  # without the extension the coast still has the model's 72 hours
+            print(f"extension FAILED {e}", flush=True)
+            problems.append({"step": "extension", "error": str(e)[:300]})
+    if p is not None and len(m.join):
+        try:
+            from fdmr_plugins.fvcom.correct import match_crossings, seam
+
+            bay_hours = partner_fields(p)
+            jc = cfg.get("join", {})
+            cxy = join_crossings(m, jc.get("segment_m", 5000.0))
+            extras["overlap"] = overlap(m, p, hours, bay_hours, now)
+            td, Q = bay_flows(p, m, cxy, bay_hours)
+            tsj = np.array([t for t in sorted(hours) if td[0] <= t <= td[-1]])
+            mc = match_crossings(Plane(m.x, m.y, m.tri, m.depth), m.join.tolist(), m.open.tolist(), cxy,
+                                 {int(t): hours[int(t)] for t in tsj}, tsj, td, Q)
+            hours.update(mc["data"])
+            total = mc["compare"](mc["noaa"].sum(axis=1), mc["target"].sum(axis=1))
+            extras["join_correction"] = {
+                **{k.replace("noaa", "coast").replace("dsm2", "bay"): v for k, v in total.items()},
+                "crossings": len(mc["active"]), "largest_miss": round(float(np.abs(mc["after"] - mc["target"]).max()), 2),
+                "largest_added_speed": round(mc["added_speed"], 3)}
+            print(f"join correction: {len(mc['active'])} crossings matched hour by hour; before, net coast "
+                  f"{total.get('noaa_net')} m3/s, bay {total.get('dsm2_net')}; largest current added {mc['added_speed']:.3f} m/s", flush=True)
+            mine, theirs = join_nodes(p, m)
+            series = {}
+            for fld in ("temperature", "salinity"):
+                bt = np.array(sorted(t for t, h in bay_hours.items() if fld in h))
+                if len(bt):
+                    series[fld] = (bt, np.stack([bay_hours[int(t)][fld][theirs] for t in bt]))
+            sq = seam(hours, Plane(m.x, m.y, m.tri, m.depth), mine.tolist(), series, jc.get("seam_m", 5000.0))
+            extras["quality_seam"] = {k: {"mean_step_before": round(float(np.nanmean([x for x in v["step_before"] if x is not None] or [np.nan])), 2),
+                                          "mean_step_after": round(float(np.nanmean([x for x in v["step_after"] if x is not None] or [np.nan])), 2)}
+                                      for k, v in sq.items()}
+        except Exception as e:  # unjoined, the coast keeps the model's own flow
+            print(f"join FAILED {e}", flush=True)
+            problems.append({"step": "join", "error": str(e)[:300]})
+    if args.store:
+        try:
+            extras["buoy_checks"] = buoy_checks(cfg, m, hours, now, args.store)
+        except Exception as e:
+            print(f"buoy checks FAILED {e}", flush=True)
+            problems.append({"step": "buoy checks", "error": str(e)[:300]})
+        try:
+            sl = sea_level_check(cfg, region_dir, g, {t: pth for t, pth in boxes.items() if t <= now}, args.store)
+            if sl:
+                extras["sea_level_check"] = sl
+        except Exception as e:
+            print(f"sea level check FAILED {e}", flush=True)
+            problems.append({"step": "sea level check", "error": str(e)[:300]})
+    cc = cfg.get("currents_check")
+    if cc:
+        try:
+            from .bay import currents_check
+
+            res = currents_check(cfg, m, hours, now, cache=work / f"hfradar_{cc['dataset']}.npz", cc=cc)
+            extras["currents_check"] = res
+            print(f"currents check: {res}", flush=True)
+        except Exception as e:
+            print(f"currents check FAILED {e}", flush=True)
+            problems.append({"step": "currents check", "error": str(e)[:300]})
+    extras["assumptions"] = assumed
+    extras["fetched_mb"] = round(fetched / 1e6, 1)
+    if problems:
+        extras["problems"] = problems
+    if args.publish:
+        for h in hours.values():
+            h.pop("temperature_top", None)
+            h.pop("wind_u", None)
+            h.pop("wind_v", None)
+        pub = publish(cfg, region_dir, m, edge_sets, hours, now, latest, Path(args.publish), extras=extras)
+        size = sum(q.stat().st_size for q in pub.rglob("*") if q.is_file())
+        print(f"published {pub} ({size / 1e6:.1f} MB)")
+    print(f"peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e3:.0f} MB", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
