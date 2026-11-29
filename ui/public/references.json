@@ -583,7 +583,7 @@
     },
     {
      "file": "tools/validation/solver/README.md",
-     "line": 396,
+     "line": 397,
      "text": "The tract's own station.** CDEC's FRK stands in the tract's open water (ref:cdec, sensors 9 and 10, every 15 minutes)."
     }
    ]
@@ -773,7 +773,7 @@
     },
     {
      "file": "tools/validation/solver/README.md",
-     "line": 406,
+     "line": 407,
      "text": "The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):"
     }
    ]
@@ -931,7 +931,7 @@
     },
     {
      "file": "tools/validation/solver/README.md",
-     "line": 412,
+     "line": 413,
      "text": "The beds are mixed, not Egeria alone: in 2017 Egeria densa was at 70% of survey points and the native Potamogeton richardsonii at 80% (ref:caudill2019, Table 2)."
     }
    ]
@@ -1189,6 +1189,11 @@
      "file": "crates/fdmr-math/src/saint_venant/mod.rs",
      "line": 3,
      "text": "Holly and Verwey (1980, ref:cunge1980) and in the USGS's FOURPT"
+    },
+    {
+     "file": "docs/specification.md",
+     "line": 489,
+     "text": "Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi"
     }
    ]
   },
@@ -1563,7 +1568,7 @@
     },
     {
      "file": "docs/format.md",
-     "line": 99,
+     "line": 112,
      "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
     },
     {
@@ -1820,6 +1825,11 @@
    "citation": "Jones, P. W. (1999). First- and second-order conservative remapping schemes for grids in spherical coordinates. Monthly Weather Review 127(9), 2204-2210. https://doi.org/10.1175/1520-0493(1999)127<2204:FASOCR>2.0.CO;2",
    "used": [
     {
+     "file": "docs/format.md",
+     "line": 80,
+     "text": "`bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na"
+    },
+    {
      "file": "python/fdmr_plugins/layers.py",
      "line": 11,
      "text": "(1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter"
@@ -1940,7 +1950,7 @@
     },
     {
      "file": "tools/validation/solver/README.md",
-     "line": 402,
+     "line": 403,
      "text": "The map.** UC Davis CSTARS's July 2021 classification of the Delta from airborne imaging spectroscopy (ref:khanna2025delta): 2 m pixels, one class for submerged aquatic vegetation (SAV), 90.6% overall"
     },
     {
@@ -2602,7 +2612,7 @@
     },
     {
      "file": "tools/validation/solver/README.md",
-     "line": 399,
+     "line": 400,
      "text": "Its anemometer's height is published neither on CDEC's station page nor in CEMP's data package (ref:nelson2026cemp), so its speed cannot be brought to 10 m. It is run as measured, as a check on what a"
     }
    ]
@@ -2703,7 +2713,7 @@
     },
     {
      "file": "tools/validation/solver/README.md",
-     "line": 391,
+     "line": 392,
      "text": "Stockton airport.** The nearest station already in the store is Stockton airport's ASOS (GHCNh USW00023237, ref:ghcnh), 37 km east-southeast of the tract."
     }
    ]
@@ -3278,7 +3288,7 @@
    "used": [
     {
      "file": "tools/validation/solver/README.md",
-     "line": 395,
+     "line": 396,
      "text": "Its height.** Federal standards site wind sensors at 10 m. ASOS sensors are typically at 33 or 27 ft, by site (ref:noaa1998asos, section 3.2). Stockton's own height is not published, so it is taken as"
     }
    ]
@@ -3661,7 +3671,7 @@
     },
     {
      "file": "tools/validation/solver/README.md",
-     "line": 406,
+     "line": 407,
      "text": "The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):"
     }
    ]
@@ -3972,6 +3982,11 @@
    "checked": "PDF read 29 Nov 2026: title page, authors, and the derived-threshold regression (Figure 3 and its text)",
    "citation": "Sweet, W. V., Dusek, G., Obeysekera, J., and Marra, J. J. (2018). Patterns and Projections of High Tide Flooding Along the U.S. Coastline Using a Common Impact Threshold. NOAA Technical Report NOS CO-OPS 086, National Ocean Service, Silver Spring, MD. https://tidesandcurrents.noaa.gov/publications/techrpt86_PaP_of_HTFlooding.pdf",
    "used": [
+    {
+     "file": "docs/specification.md",
+     "line": 247,
+     "text": "The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N"
+    },
     {
      "file": "regions/sf-bay-delta/flood_stages.toml",
      "line": 54,
@@ -4799,7 +4814,7 @@
     },
     {
      "file": "tools/validation/solver/README.md",
-     "line": 388,
+     "line": 389,
      "text": "The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio"
     }
    ]

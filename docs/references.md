@@ -253,7 +253,7 @@ Used in:
 - `regions/sf-bay-delta/blocks/san_joaquin.toml:28`: temperature_stations = { file = "region.toml", at = "stations[reach=san_joaquin]", source = ["ref:cdec", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/stanislaus.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=stanislaus]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
 - `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
-- `tools/validation/solver/README.md:396`: The tract's own station.** CDEC's FRK stands in the tract's open water (ref:cdec, sensors 9 and 10, every 15 minutes).
+- `tools/validation/solver/README.md:397`: The tract's own station.** CDEC's FRK stands in the tract's open water (ref:cdec, sensors 9 and 10, every 15 minutes).
 
 ## dsm2
 
@@ -316,7 +316,7 @@ Used in:
 
 - `regions/sf-bay-delta/vegetation.toml:14`: Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation): stem diameter D 0.02 m,
 - `regions/sf-bay-delta/vegetation.toml:23`: drag = { value = 0.06, unit = "1/m", source = ["ref:dwr_bdschism_vegetation", "ref:schism_vegetation"] }  # 0.02 m x 30 per m2 x 0.20 / 2
-- `tools/validation/solver/README.md:406`: The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):
+- `tools/validation/solver/README.md:407`: The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):
 
 ## hartman2024edb
 
@@ -398,7 +398,7 @@ Checked: Crossref record of the DOI; the paper read (open access), Table 2, 29 N
 Used in:
 
 - `regions/sf-bay-delta/vegetation.toml:8`: 70% of points and the native Potamogeton richardsonii at 80% (ref:caudill2019,
-- `tools/validation/solver/README.md:412`: The beds are mixed, not Egeria alone: in 2017 Egeria densa was at 70% of survey points and the native Potamogeton richardsonii at 80% (ref:caudill2019, Table 2).
+- `tools/validation/solver/README.md:413`: The beds are mixed, not Egeria alone: in 2017 Egeria densa was at 70% of survey points and the native Potamogeton richardsonii at 80% (ref:caudill2019, Table 2).
 
 ## cencoos
 
@@ -511,6 +511,7 @@ Checked: Open Library edition record OL4421427M (authors, publisher, year, pages
 Used in:
 
 - `crates/fdmr-math/src/saint_venant/mod.rs:3`: Holly and Verwey (1980, ref:cunge1980) and in the USGS's FOURPT
+- `docs/specification.md:489`: Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi
 
 ## cuthill1969
 
@@ -675,7 +676,7 @@ Used in:
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
 - `crates/fdmr-py/src/lib.rs:109`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
-- `docs/format.md:99`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
+- `docs/format.md:112`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
 - `python/fdmr_plugins/fvcom/correct.py:128`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `python/fdmr_plugins/registry.py:165`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
 - `python/fdmr_runner/delta.py:306`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
@@ -795,6 +796,7 @@ Checked: Crossref record of the DOI, 28 Nov 2026
 
 Used in:
 
+- `docs/format.md:80`: `bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na
 - `python/fdmr_plugins/layers.py:11`: (1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter
 - `python/fdmr_plugins/registry.py:198`: "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), "
 - `tools/validation/bay_layers/README.md:3`: The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel
@@ -848,7 +850,7 @@ Checked: DataCite record of the DOI and the package's EML read; the zip download
 Used in:
 
 - `regions/sf-bay-delta/vegetation.toml:6`: Delta maps (ref:khanna2025delta), which do not tell species apart. In
-- `tools/validation/solver/README.md:402`: The map.** UC Davis CSTARS's July 2021 classification of the Delta from airborne imaging spectroscopy (ref:khanna2025delta): 2 m pixels, one class for submerged aquatic vegetation (SAV), 90.6% overall
+- `tools/validation/solver/README.md:403`: The map.** UC Davis CSTARS's July 2021 classification of the Delta from airborne imaging spectroscopy (ref:khanna2025delta): 2 m pixels, one class for submerged aquatic vegetation (SAV), 90.6% overall
 - `tools/validation/solver/vegetation.py:3`: maps of the Delta from airborne imaging spectroscopy (ref:khanna2025delta).
 
 ## kundu1976
@@ -1120,7 +1122,7 @@ Used in:
 - `regions/sf-bay-delta/experiments.toml:286`: 121.5981 W; edi.1177.9 StationMetadata, ref:nelson2026cemp), which DSM2
 - `tools/validation/experiments/prepare_edi.py:18`: edi.1177.9 (ref:nelson2026cemp, CC BY 4.0): 15-minute specific conductance
 - `tools/validation/experiments/results.md:61`: Salinity comes from DWR's continuous stations, edi.2385.1 (ref:frantzich2026ncro), and from the CEMP stations at Franks Tract and Threemile Slough, edi.1177.9 (ref:nelson2026cemp).
-- `tools/validation/solver/README.md:399`: Its anemometer's height is published neither on CDEC's station page nor in CEMP's data package (ref:nelson2026cemp), so its speed cannot be brought to 10 m. It is run as measured, as a check on what a
+- `tools/validation/solver/README.md:400`: Its anemometer's height is published neither on CDEC's station page nor in CEMP's data package (ref:nelson2026cemp), so its speed cannot be brought to 10 m. It is run as measured, as a check on what a
 
 ## cpc_enso
 
@@ -1160,7 +1162,7 @@ Used in:
 - `regions/sf-bay-delta/blocks/san_joaquin.toml:27`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
 - `regions/sf-bay-delta/blocks/stanislaus.toml:27`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
 - `regions/sf-bay-delta/blocks/tuolumne.toml:27`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
-- `tools/validation/solver/README.md:391`: Stockton airport.** The nearest station already in the store is Stockton airport's ASOS (GHCNh USW00023237, ref:ghcnh), 37 km east-southeast of the tract.
+- `tools/validation/solver/README.md:392`: Stockton airport.** The nearest station already in the store is Stockton airport's ASOS (GHCNh USW00023237, ref:ghcnh), 37 km east-southeast of the tract.
 
 ## ndbc
 
@@ -1348,7 +1350,7 @@ Checked: PDF read, 29 Nov 2026
 
 Used in:
 
-- `tools/validation/solver/README.md:395`: Its height.** Federal standards site wind sensors at 10 m. ASOS sensors are typically at 33 or 27 ft, by site (ref:noaa1998asos, section 3.2). Stockton's own height is not published, so it is taken as
+- `tools/validation/solver/README.md:396`: Its height.** Federal standards site wind sensors at 10 m. ASOS sensors are typically at 33 or 27 ft, by site (ref:noaa1998asos, section 3.2). Stockton's own height is not published, so it is taken as
 
 ## okubo1971
 
@@ -1522,7 +1524,7 @@ Used in:
 
 - `regions/sf-bay-delta/vegetation.toml:12`: 1/m, the flow losing alpha |u| u (ref:schism_vegetation), applied over the
 - `regions/sf-bay-delta/vegetation.toml:23`: drag = { value = 0.06, unit = "1/m", source = ["ref:dwr_bdschism_vegetation", "ref:schism_vegetation"] }  # 0.02 m x 30 per m2 x 0.20 / 2
-- `tools/validation/solver/README.md:406`: The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):
+- `tools/validation/solver/README.md:407`: The drag.** It is DWR's own for Franks Tract in Bay-Delta SCHISM (ref:dwr_bdschism_vegetation), in SCHISM's form α = D N C_D / 2 per unit depth (ref:schism_vegetation):
 
 ## schoellhamer2017
 
@@ -1682,6 +1684,7 @@ Checked: PDF read 29 Nov 2026: title page, authors, and the derived-threshold re
 
 Used in:
 
+- `docs/specification.md:247`: The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N
 - `regions/sf-bay-delta/flood_stages.toml:54`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
 - `regions/sf-bay-delta/flood_stages.toml:75`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
 - `regions/sf-bay-delta/flood_stages.toml:96`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
@@ -2010,7 +2013,7 @@ Checked: Crossref record of the DOI; the abstract gives C10 = (0.8 + 0.065 U10) 
 Used in:
 
 - `crates/fdmr-math/src/shallow2d.rs:19`: drag coefficient of Wu (1982, ref:wu1982wind).
-- `tools/validation/solver/README.md:388`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
+- `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
 
 ## zhangshu2010
 

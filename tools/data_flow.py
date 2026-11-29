@@ -40,9 +40,10 @@ out: list[str] = []
 
 
 def text(x, y, s, size=12, fill=POLAR, weight="normal", anchor="start", mono=False, italic=False):
+    style = ' font-style="italic"' if italic else ""
     out.append(
         f'<text x="{x}" y="{y}" font-family="{MONO if mono else SANS}" font-size="{size}" fill="{fill}" '
-        f'font-weight="{weight}" text-anchor="{anchor}"{" font-style=\"italic\"" if italic else ""}>{escape(s)}</text>'
+        f'font-weight="{weight}" text-anchor="{anchor}"{style}>{escape(s)}</text>'
     )
 
 
