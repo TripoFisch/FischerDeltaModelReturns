@@ -955,10 +955,11 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/land.py:37](../python/fdmr_runner/land.py#L37) | `POINT_SPACING_M` | `200.0` | centreline points kept for the bands, about this far apart |
 | [python/fdmr_runner/land.py:43](../python/fdmr_runner/land.py#L43) | `DAY_HOURS` | `(8, 17)` | Local solar hours counted as day and as night when comparing the land's temperature with the airport's (FDMR's choice: well clear of the hours around sunrise and sunset, when the land heats and cools fastest). from 08:00 to 17:00 local solar time |
 | [python/fdmr_runner/land.py:44](../python/fdmr_runner/land.py#L44) | `NIGHT_HOURS` | `(20, 5)` | from 20:00 to 05:00 |
-| [python/fdmr_runner/ledger.py:42](../python/fdmr_runner/ledger.py#L42) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/ledger.py:45](../python/fdmr_runner/ledger.py#L45) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
-| [python/fdmr_runner/ledger.py:46](../python/fdmr_runner/ledger.py#L46) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:48](../python/fdmr_runner/ledger.py#L48) | `MODEL_NEAR_KM` | `1.0` | km: a station is compared with a reach it stands within this of (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:45](../python/fdmr_runner/ledger.py#L45) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/ledger.py:48](../python/fdmr_runner/ledger.py#L48) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
+| [python/fdmr_runner/ledger.py:49](../python/fdmr_runner/ledger.py#L49) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:51](../python/fdmr_runner/ledger.py#L51) | `MODEL_NEAR_KM` | `1.0` | km: a station is compared with a reach it stands within this of (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:484](../python/fdmr_runner/ledger.py#L484) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
 | [python/fdmr_runner/levels.py:32](../python/fdmr_runner/levels.py#L32) | `WINDOW_DAYS` | `7` | days of the cycle's measured past checked (FDMR's choice) |
 | [python/fdmr_runner/levels.py:33](../python/fdmr_runner/levels.py#L33) | `MODEL_NEAR_KM` | `1.0` | km: a station is checked against a reach it stands within this of (FDMR's choice) |
 | [python/fdmr_runner/levels.py:34](../python/fdmr_runner/levels.py#L34) | `MAX_LAG_S` | `3 * 3600` | s: the largest shift searched when lining the tides up, 3 hours (FDMR's choice) |
@@ -966,9 +967,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/lock.py:29](../python/fdmr_runner/lock.py#L29) | `EXPERIMENT_NICE` | `15` |  |
 | [python/fdmr_runner/lock.py:30](../python/fdmr_runner/lock.py#L30) | `WAIT_S` | `30 * 60` | half an hour: longer than a Delta cycle (about 15 min), shorter than an hour of hourly cycles queueing |
 | [python/fdmr_runner/lock.py:31](../python/fdmr_runner/lock.py#L31) | `POLL_S` | `5.0` |  |
-| [python/fdmr_runner/nightly.py:43](../python/fdmr_runner/nightly.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/nightly.py:44](../python/fdmr_runner/nightly.py#L44) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
-| [python/fdmr_runner/nightly.py:45](../python/fdmr_runner/nightly.py#L45) | `TAIL_LINES` | `60` | each step's last lines of output kept in the log: enough for every check's result (FDMR's choice) |
+| [python/fdmr_runner/nightly.py:46](../python/fdmr_runner/nightly.py#L46) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/nightly.py:47](../python/fdmr_runner/nightly.py#L47) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
+| [python/fdmr_runner/nightly.py:48](../python/fdmr_runner/nightly.py#L48) | `TAIL_LINES` | `60` | each step's last lines of output kept in the log: enough for every check's result (FDMR's choice) |
 | [python/fdmr_runner/ocean.py:26](../python/fdmr_runner/ocean.py#L26) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/ocean.py:27](../python/fdmr_runner/ocean.py#L27) | `ENSO_THRESHOLD` | `0.5` | degC: CPC's El Nino (+) and La Nina (-) threshold for the Oceanic Nino Index ([cpc_enso](references.md#cpc_enso)) |
 | [python/fdmr_runner/ocean.py:28](../python/fdmr_runner/ocean.py#L28) | `WEEKLY_AGE_DAYS` | `21` | a weekly Nino index older than this is not shown (FDMR's choice: three missed weeks) |
