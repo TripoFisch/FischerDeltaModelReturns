@@ -301,7 +301,7 @@
 <div class="editor">
   <div class="map" bind:this={mapEl} class:hidden={layout === "graph"}></div>
   {#if layout === "graph" && schematic}
-    <Schematic graph={schematic} {selected} {edited} colours={C} onpick={(b) => (selected = b)} onhover={(b) => (hover = b)} />
+    <Schematic graph={schematic} {selected} {edited} colours={C} right={selected ? Math.min(450, innerWidth / 3) : 0} onpick={(b) => (selected = b)} onhover={(b) => (hover = b)} />
   {/if}
 
   <div class="left">

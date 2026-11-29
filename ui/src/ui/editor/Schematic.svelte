@@ -10,8 +10,10 @@
     colours: { line: string; node: string; mesh: string; pick: string; edit: string };
     onpick: (block: string | null) => void;
     onhover: (block: string | null) => void;
+    /** Screen pixels the drawer takes on the right, when one is open. */
+    right?: number;
   }
-  let { graph, selected, edited, colours, onpick, onhover }: Props = $props();
+  let { graph, selected, edited, colours, onpick, onhover, right = 0 }: Props = $props();
 
   const xs = $derived(graph.nodes.map((n) => n.x)), ys = $derived(graph.nodes.map((n) => n.y));
   const bounds = $derived([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]);
@@ -19,13 +21,13 @@
   let view = $state<{ cx: number; cy: number; w: number } | null>(null);
   let el: SVGSVGElement;
   let box = $state({ w: 1000, h: 700 });
-  // The whole graph in the space the panels leave: 380 px on the left, 140 at the foot.
+  // The whole graph in the space the panels leave: 400 px on the left, the drawer's on the right, 170 at the foot.
   const fit = $derived.by(() => {
     const bw = bounds[2] - bounds[0], bh = bounds[3] - bounds[1];
-    const freeW = Math.max(200, box.w - 400), freeH = Math.max(200, box.h - 170);
+    const freeW = Math.max(200, box.w - 400 - right), freeH = Math.max(200, box.h - 170);
     const kmPerPx = Math.max(bw / freeW, bh / freeH) * 1.08;
     const w = kmPerPx * box.w;
-    return { cx: (bounds[0] + bounds[2]) / 2 - (400 / 2) * kmPerPx, cy: (bounds[1] + bounds[3]) / 2 + (170 / 2 - 12) * kmPerPx, w };
+    return { cx: (bounds[0] + bounds[2]) / 2 - ((400 - right) / 2) * kmPerPx, cy: (bounds[1] + bounds[3]) / 2 + (170 / 2 - 12) * kmPerPx, w };
   });
   const v = $derived(view ?? fit);
   const h = $derived(v.w * (box.h / box.w));
