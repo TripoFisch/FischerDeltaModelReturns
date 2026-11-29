@@ -81,8 +81,14 @@ reaches = ["delta", "bay"]
 # In the estuary from spring through autumn (Kelly et al. 2007,
 # ref:kelly2007); in the lower estuary more often February-March and
 # June-September, present all months (Chapman et al. 2019, ref:chapman2019).
-# FDMR flags April-October, and February-March.
-months = [2, 3, 4, 5, 6, 7, 8, 9, 10]
+# Adult spawners pass through the Delta and Bay in winter too: 151 tagged
+# fish, 2006-2018, entered the Sacramento River on 22 Mar +- 22 days (10 Feb
+# to 14 Jun), and 68% left their holding reaches late, on 14 Dec +- 37 days
+# (22 Sep to 24 Mar), the rest on 12 Jun +- 31 days (Colborne et al. 2022,
+# ref:colborne2022, results, "Timing and duration of migration"; read from
+# its preprint). So since 29 Nov 2026 (#25) every month is flagged; before,
+# November to January were not, and late out-migrants were missed.
+months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 # The ranges they were tracked in (Kelly et al. 2007; Moser and Lindley 2007,
 # as compiled by Heublein et al. 2017, p. 21): 11.9-21.9 degC, 8.8-32.1 ppt.
 # Ranges observed, not preferences: Kelly et al. found "no apparent

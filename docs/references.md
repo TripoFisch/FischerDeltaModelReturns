@@ -662,6 +662,18 @@ Used in:
 - `python/fdmr_plugins/registry.py:51`: "Lag-and-route as in standard hydrological routing texts (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988)",
 - `python/fdmr_plugins/registry.py:69`: "days after each fit, which it never saw (fdmr_runner.ledger); the travel-time law as lag-and-route (ref:chow1988)",
 
+## colborne2022
+
+Colborne, S. F., Sheppard, L. W., O'Donnell, D. R., Reuman, D. C., Walter, J. A., Singer, G. P., Kelly, J. T., Thomas, M. J., and Rypel, A. L. (2022). Intraspecific variation in migration timing of green sturgeon in the Sacramento River system. Ecosphere 13(6), e4139. https://doi.org/10.1002/ecs2.4139
+
+*Green sturgeon in-migration and out-migration timing from acoustic telemetry, 2006-2018; read from its preprint (bioRxiv, doi:10.1101/2021.12.03.471146), the journal page not being reachable. Its detections are on Dryad (doi:10.5061/dryad.jh9w0vtdm, CC0), which refuses automated downloads.*
+
+Checked: Crossref record of the DOI; preprint read, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/fishing.toml:88`: ref:colborne2022, results, "Timing and duration of migration"; read from
+
 ## cunge1980
 
 Cunge, J. A., Holly, F. M., Jr. and Verwey, A. (1980). Practical Aspects of Computational River Hydraulics. Pitman Advanced Publishing Program, Boston; xvi + 420 pp. (Monographs and Surveys in Water Resources Engineering 3). ISBN 0-273-08442-9. https://openlibrary.org/isbn/0273084429
