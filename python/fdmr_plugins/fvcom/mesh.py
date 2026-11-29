@@ -62,6 +62,14 @@ class Coarse:
     node_area: np.ndarray  # m2 of each fine node's control area
     node_depth: np.ndarray | None = None  # m, NOAA's own depth at each coarse node's fine node (not the patch mean)
     el_near: np.ndarray | None = None  # for a node owning no fine triangle, the one nearest it; else -1
+    el_depth: np.ndarray | None = None  # m, each fine triangle's still depth (the mean of its nodes'), for the views (#111)
+    el_nodes: np.ndarray | None = None  # each fine triangle's three nodes
+
+    def with_triangles(self, fine: Fine) -> None:
+        """Keep the fine triangles' nodes and still depths (for the currents'
+        views, fdmr_plugins.fvcom.fields.views_of), in a mesh made without them."""
+        self.el_nodes = fine.tri.astype(np.int32)
+        self.el_depth = fine.depth[fine.tri].mean(axis=1).astype(np.float32)
 
     def save(self, path: Path) -> None:
         np.savez_compressed(path, **self.__dict__)
@@ -345,6 +353,7 @@ def coarsen(fine: Fine, keep: np.ndarray, k: float, min_m: float, max_m: float, 
     c = Coarse(fine_node=pick, lon=fine.lon[pick], lat=fine.lat[pick], x=x, y=y, tri=tri,
                depth=np.zeros(len(pick)), el_owner=el_owner, node_owner=node_owner,
                el_area=tri_area(fine.x, fine.y, fine.tri), node_area=fine.node_area, node_depth=fine.depth[pick], el_near=el_near)
+    c.with_triangles(fine)
     c.depth = node_mean(c, fine.depth)
     return c
 

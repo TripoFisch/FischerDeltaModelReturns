@@ -6,6 +6,13 @@ Temperature and salinity are depth-averaged the same way, and also given in
 the region's published layers (issue #122): NOAA's sigma layers remapped to
 them conservatively (fdmr_plugins.layers), so the published layers' depth
 mean is the depth-averaged field exactly.
+
+Currents are also given in two views over the depth (issue #111): the surface
+(the source model's layers within the top `surface_m`, or its top layer where
+that is thicker) and the near bed (its bottom layer), each a thickness-weighted
+mean of its layers, then averaged over the coarse node's patch as the depth
+means are. A floating parcel moves in the surface view, a sinking one near the
+bed, a dissolved one in the depth mean.
 """
 
 from __future__ import annotations
@@ -72,6 +79,43 @@ def layers_of(layout: Layout, block: bytes, block_start: int, c: Coarse, sigma: 
     return out
 
 
+VIEWS = ("surface", "bed")  # the views published beside the depth mean (#111), surface first
+
+
+def view_weights(sigma: np.ndarray, depth: np.ndarray, surface_m: float) -> np.ndarray:
+    """Each source layer's weight in the surface view, for columns of the
+    given total depth (m): the layers' overlap with the top `surface_m`, or
+    with the top layer where that is thicker, normalised. `sigma`: the layers'
+    interfaces as fractions of the depth, surface 0 to bed 1. (columns, layers)."""
+    top, bot = np.asarray(sigma[:-1], dtype=float), np.asarray(sigma[1:], dtype=float)
+    s = np.clip(np.maximum(surface_m / np.maximum(np.asarray(depth, dtype=float), 1e-6), bot[0]), 0.0, 1.0)
+    w = np.clip(np.minimum(bot[None, :], s[:, None]) - top[None, :], 0.0, None)
+    return w / w.sum(axis=1, keepdims=True)
+
+
+def views_of(u_layers: np.ndarray, v_layers: np.ndarray, el_depth: np.ndarray, c: Coarse, sigma: np.ndarray,
+             surface_m: float) -> dict[str, np.ndarray]:
+    """The currents in the surface and near-bed views on the coarse mesh
+    (`u_views`, `v_views`: (2, nodes), VIEWS' order), from the source model's
+    layered currents at its triangles (layers, triangles) and each triangle's
+    total depth (m)."""
+    w = view_weights(sigma, el_depth, surface_m)
+    out = {}
+    for key, f in (("u_views", u_layers), ("v_views", v_layers)):
+        f = np.asarray(f, dtype=float)
+        surface = (w * f.T).sum(axis=1)
+        out[key] = np.stack([element_mean(c, surface), element_mean(c, f[-1])]).astype(np.float32)
+    return out
+
+
+def element_depth(c: Coarse, zeta: np.ndarray) -> np.ndarray:
+    """Each source triangle's total depth (m): its still depth (`el_depth`) plus
+    the mean of its nodes' level, where the mesh knows its triangles' depths."""
+    if c.el_depth is None or c.el_nodes is None:
+        raise ValueError("the coarse mesh does not hold its source triangles' depths")
+    return np.clip(c.el_depth + np.asarray(zeta, dtype=float)[c.el_nodes].mean(axis=1), 0.0, None)
+
+
 def wind_of(layout: Layout, block: bytes, block_start: int, c: Coarse) -> dict[str, np.ndarray]:
     """NOAA's wind at 10 m on the coarse mesh (m/s, eastward and northward),
     from a byte block holding WIND_VARS."""
@@ -80,25 +124,61 @@ def wind_of(layout: Layout, block: bytes, block_start: int, c: Coarse) -> dict[s
 
 
 def hour(layout: Layout, block: bytes, block_start: int, c: Coarse, quality: bool = True,
-         layers: tuple[np.ndarray, np.ndarray] | None = None) -> tuple[int, dict[str, np.ndarray]]:
+         layers: tuple[np.ndarray, np.ndarray] | None = None,
+         views: tuple[np.ndarray, float] | None = None) -> tuple[int, dict[str, np.ndarray]]:
     """(time, fields on the coarse mesh) from a byte block of one hourly file;
     without `quality`, only the flow (u, v, level). With `layers` (FVCOM's own
     sigma interfaces and the published ones), temperature and salinity in the
-    published layers too (`layers_of`)."""
+    published layers too (`layers_of`); with `views` (FVCOM's sigma
+    interfaces and the surface view's depth, m), the currents in the views
+    (`views_of`)."""
     when = when_of(layout, block, block_start)
-    u = layout.decode("u", block, block_start)[0].mean(axis=0)
-    v = layout.decode("v", block, block_start)[0].mean(axis=0)
+    ul = layout.decode("u", block, block_start)[0]
+    vl = layout.decode("v", block, block_start)[0]
+    zeta = layout.decode("zeta", block, block_start)[0]
     out = {
-        "u": element_mean(c, u).astype(np.float32),
-        "v": element_mean(c, v).astype(np.float32),
-        "level": node_mean(c, layout.decode("zeta", block, block_start)[0]).astype(np.float32),
+        "u": element_mean(c, ul.mean(axis=0)).astype(np.float32),
+        "v": element_mean(c, vl.mean(axis=0)).astype(np.float32),
+        "level": node_mean(c, zeta).astype(np.float32),
     }
+    if views is not None:
+        out.update(views_of(ul, vl, element_depth(c, zeta), c, *views))
     if quality:
         out["temperature"] = node_mean(c, layout.decode("temp", block, block_start)[0].mean(axis=0)).astype(np.float32)
         out["salinity"] = node_mean(c, layout.decode("salinity", block, block_start)[0].mean(axis=0)).astype(np.float32)
         if layers is not None:
             out.update(layers_of(layout, block, block_start, c, *layers))
     return when, out
+
+
+def write_views(hours: dict[int, dict[str, np.ndarray]], reach: str, out_dir: Path, start: int, end: int,
+                step: int = 3600) -> list[str]:
+    """`<day>.views.fdf` for each day whose every hour held holds the currents
+    in the views (`u_views`, `v_views`): a 3D field file (dims 3), its layers
+    the VIEWS, surface first, holding u and v (m/s). Days past the hours that
+    have them (the extension past the source's forecast) get none: a reader
+    moves parcels there on the depth mean. Returns the days written."""
+    import fdmr_py
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = []
+    for d0 in range(start // 86_400 * 86_400, end, 86_400):
+        ts = []
+        t = max(d0, start)
+        t += (-t) % step
+        while t < min(d0 + 86_400, end) and t in hours:
+            ts.append(t)
+            t += step
+        if not ts or not all("u_views" in hours[t] and "v_views" in hours[t] for t in ts):
+            continue
+        nl, n = hours[ts[0]]["u_views"].shape
+        if not all(hours[t]["u_views"].shape == (nl, n) == hours[t]["v_views"].shape for t in ts):
+            continue
+        name = datetime.fromtimestamp(d0, timezone.utc).strftime("%Y-%m-%d")
+        fdmr_py.write_field_file(str(out_dir / f"{name}.views.fdf"), f"{reach}:views", 3, n, nl, len(ts), ts[0], step,
+                                 [(f, "m/s", True, np.stack([hours[t][f"{f}_views"] for t in ts]).ravel().tolist()) for f in ("u", "v")])
+        out.append(name)
+    return out
 
 
 def write_days(hours: dict[int, dict[str, np.ndarray]], reach: str, out_dir: Path, start: int, end: int, step: int = 3600,

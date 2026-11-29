@@ -152,6 +152,22 @@ scheme = "sigma"
 bounds = [0.0, 0.333333, 0.666667, 1.0]
 names = ["surface", "middle", "bed"]
 
+# The currents in views over the depth as well as depth-averaged (issue #111):
+# the surface view and the near-bed view, from NOAA's 20 sigma layers
+# (fdmr_plugins.fvcom.fields.views_of). A floating parcel (an oil, floating
+# debris) moves in the surface view, a sinking one in the near-bed view, a
+# dissolved one in the depth mean. The surface view is the top 2 m, or NOAA's
+# top layer where the water is deeper than 40 m and that layer is thicker.
+# FDMR's choice, with its reasons: what floats rides the top metre or so; the
+# HF radar the view is checked against measures the top 0.3-1 m (its 500 m to
+# 2 km products, #105); and 2 m takes in that much while staying well above the
+# bed wherever the water is more than a few metres deep. In the Bay's shallows (under 2 m) the surface view is the
+# whole water column. The near-bed view is NOAA's bottom sigma layer, a
+# twentieth of the depth: under 0.5 m on the flats, 5 m in the Gate. Mixing
+# between the views is #112's (3.0): a parcel stays in its view.
+[views]
+surface_m = 2.0
+
 # Salinity and temperature: NOAA's, corrected each day by the stations'
 # measured misfit (fdmr_runner.bay.correct_quality). NOAA's Bay reads far too
 # salty from Carquinez Strait into Suisun Bay (31 psu at Martinez against 14

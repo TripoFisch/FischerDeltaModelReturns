@@ -705,6 +705,8 @@ def publish(
         index["format_version"] = [1, 1]
     if any(r.get("layered") for r in index["reaches"]):
         index["format_version"] = [1, 2]  # 1.2: a reach's fields in layers too (#122)
+    if any(r.get("views") for r in index["reaches"]):
+        index["format_version"] = [1, 3]  # 1.3: a mesh reach's currents in views over the depth (#111)
     if hindcast:
         index["hindcast"] = {"as_of": utc(now), "inputs": forecast.HINDCAST_NOTE}
     # What is drawn over the water: X2, the stations' readings (fdmr_runner.overlays).

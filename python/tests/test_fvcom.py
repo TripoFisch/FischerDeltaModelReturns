@@ -493,3 +493,32 @@ def test_the_source_values_before_a_correction_go_in_the_quality_file(tmp_path):
     got = {name: vals for name, _, vals in fdmr_py.read_field_file(str(tmp_path / f"{days[0]}.quality.fdf"))[7]}
     assert set(got) == {"temperature", "salinity", "temperature_source", "salinity_source"}
     assert abs(got["salinity_source"][0] - 22.0) < 0.01 and abs(got["temperature"][0] - 15.0) < 0.01
+
+
+def test_the_surface_view_is_the_top_two_metres_or_the_top_layer():
+    from fdmr_plugins.fvcom import fields as ff
+
+    sigma = np.linspace(0, 1, 21)  # NOAA's 20 even layers
+    w = ff.view_weights(sigma, np.array([10.0, 100.0, 1.0]), 2.0)
+    assert np.allclose(w[0, :4], 0.25) and np.allclose(w[0, 4:], 0)  # 10 m deep: the top 4 half-metre layers
+    assert w[1, 0] == pytest.approx(1.0) and np.allclose(w[1, 1:], 0)  # 100 m: the top layer (5 m) alone
+    assert np.allclose(w[2], 1 / 20)  # 1 m deep: the whole column
+    w = ff.view_weights(sigma, np.array([16.0]), 2.0)  # the top 2 m of 16: layers of 0.8 m, two and a quarter of them
+    assert np.allclose(w[0, :3], np.array([0.8, 0.8, 0.4]) / 2.0) and w.sum() == pytest.approx(1.0)
+
+
+def test_the_views_follow_the_layers_and_keep_the_bed_layer():
+    from fdmr_plugins.fvcom import fields as ff
+
+    fine = grid_mesh(4, 4, 100.0)
+    nt = len(fine.tri)
+    c = mesh.Coarse(fine_node=np.arange(len(fine.x)), lon=fine.lon, lat=fine.lat, x=fine.x, y=fine.y, tri=fine.tri.copy(),
+                    depth=fine.depth, el_owner=np.arange(nt) % len(fine.x), node_owner=np.arange(len(fine.x)),
+                    el_area=mesh.tri_area(fine.x, fine.y, fine.tri), node_area=fine.node_area)
+    sigma = np.linspace(0, 1, 21)
+    # A current falling linearly from 1 m/s at the top layer to 0.05 at the bottom one, the same everywhere.
+    prof = np.linspace(1.0, 0.05, 20)[:, None] * np.ones((1, nt))
+    v = ff.views_of(prof, -prof, np.full(nt, 10.0), c, sigma, 2.0)
+    owned = np.bincount(c.el_owner, minlength=len(c.x)) > 0
+    assert np.allclose(v["u_views"][0][owned], prof[:4, 0].mean(), atol=1e-5)
+    assert np.allclose(v["u_views"][1][owned], 0.05, atol=1e-5) and np.allclose(v["v_views"][1][owned], -0.05, atol=1e-5)

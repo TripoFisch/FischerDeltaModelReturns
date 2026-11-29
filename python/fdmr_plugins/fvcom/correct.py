@@ -190,6 +190,9 @@ def match_crossings(coarse, join_edges: list[list[int]], open_edges: list[list[i
         added_speed = max(added_speed, float(np.hypot(du, dv).max()))
         d["u"] = (d["u"] + du).astype(np.float32)
         d["v"] = (d["v"] + dv).astype(np.float32)
+        if "u_views" in d:  # the same added flow in every view (#111): it is depth-uniform
+            d["u_views"] = (d["u_views"] + du[None, :]).astype(np.float32)
+            d["v_views"] = (d["v_views"] + dv[None, :]).astype(np.float32)
         data[tt] = d
     after = np.array([by_crossing(edge_flux(coarse, en, data[tt]["u"], data[tt]["v"], data[tt]["level"])) for tt in ts])
     # Away from the record's ends, where the tidal filter holds its edge values.

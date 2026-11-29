@@ -87,6 +87,9 @@ def prepare(cfg: dict, work: Path, cycle: int) -> tuple[Layout, mesh.Coarse, dic
     else:
         coarse = build_mesh(cfg, template)
         coarse.save(mesh_file)
+    if cfg.get("views") and coarse.el_depth is None:  # a mesh made before the views (#111): same mesh, its triangles kept
+        coarse.with_triangles(mesh.read_fine(template))
+        coarse.save(mesh_file)
         made_with.write_text(settings, encoding="utf-8")
         # Everything held at the old mesh's nodes: hours, forecasts, the archive
         # the extension is fitted to, and the fit itself.
@@ -135,11 +138,21 @@ def save_hour(path: Path, f: dict) -> None:
     tmp.replace(path)
 
 
+def view_scheme(cfg: dict, work: Path) -> tuple[np.ndarray, float] | None:
+    """NOAA's own sigma interfaces and the surface view's depth (bay.toml
+    [views], issue #111), or None for a Bay published without views."""
+    vc = cfg.get("views")
+    if not vc:
+        return None
+    return fields.sigma_interfaces(work / "template.nc"), float(vc["surface_m"])
+
+
 def fetch_hour(cfg: dict, layout: Layout, coarse: mesh.Coarse, t: int, source: tuple[int, str, int], path: Path, quality: bool = True,
-               layers: tuple[np.ndarray, np.ndarray] | None = None) -> str:
+               layers: tuple[np.ndarray, np.ndarray] | None = None, views: tuple[np.ndarray, float] | None = None) -> str:
     url = noaa_ofs.file_url(cfg["ofs"], *source)
     lo, hi = layout.span() if quality else layout.span(fields.FLOW_VARS)
-    when, f = fields.hour(layout, noaa_ofs.fetch_range(url, lo, hi), lo, coarse, quality, layers if quality else None)
+    when, f = fields.hour(layout, noaa_ofs.fetch_range(url, lo, hi), lo, coarse, quality, layers if quality else None,
+                          views if quality else None)
     if when != t:
         raise ValueError(f"{url} holds {stamp(when)}, not {stamp(t)}: the file layout may have changed")
     if all(n in layout.vars for n in fields.WIND_VARS):
@@ -170,8 +183,28 @@ def add_layers(cfg: dict, layout: Layout, coarse: mesh.Coarse, t: int, source: t
     save_hour(path, f)
 
 
+def add_views(cfg: dict, layout: Layout, coarse: mesh.Coarse, t: int, source: tuple[int, str, int], path: Path,
+              views: tuple[np.ndarray, float]) -> None:
+    """A kept hour given the currents' views (#111): only the flow fetched
+    again, the rest kept as it is."""
+    url = noaa_ofs.file_url(cfg["ofs"], *source)
+    lo, hi = layout.span(fields.FLOW_VARS)
+    when, f = fields.hour(layout, noaa_ofs.fetch_range(url, lo, hi), lo, coarse, False, None, views)
+    if when != t:
+        raise ValueError(f"{url} does not hold {stamp(t)}: the file layout may have changed")
+    with np.load(path) as d:
+        kept = {k: d[k] for k in d.files}
+    kept.update({k: f[k] for k in ("u_views", "v_views")})
+    save_hour(path, kept)
+
+
+def has_views(path: Path) -> bool:
+    with np.load(path) as d:
+        return "u_views" in d.files
+
+
 def gather(cfg: dict, work: Path, layout: Layout, coarse: mesh.Coarse, now: int, latest: int, days: int,
-           layers: tuple[np.ndarray, np.ndarray] | None = None) -> dict[int, Path]:
+           layers: tuple[np.ndarray, np.ndarray] | None = None, views: tuple[np.ndarray, float] | None = None) -> dict[int, Path]:
     """Every hour from `days` back to the end of the latest forecast, fetched if
     missing; with `layers`, a kept hour without the published layers (kept
     before they were published, or in another scheme) is given them."""
@@ -180,25 +213,30 @@ def gather(cfg: dict, work: Path, layout: Layout, coarse: mesh.Coarse, now: int,
     fc_dir.mkdir(parents=True, exist_ok=True)
     start = (now - days * DAY) // HOUR * HOUR
     want: dict[int, Path] = {}
-    todo, upgrade = [], []
+    todo, upgrade, viewless = [], [], []
     for t in range(start, latest + cfg["forecast_hours"] * HOUR + 1, HOUR):
         path = (hours_dir if t <= latest else fc_dir) / f"{stamp(t)}.npz"
         want[t] = path
         if not path.exists():
             todo.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest), path))
-        elif layers is not None and not has_layers(path, layers[1]):
-            upgrade.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest), path))
+        else:
+            if layers is not None and not has_layers(path, layers[1]):
+                upgrade.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest), path))
+            if views is not None and not has_views(path):
+                viewless.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest), path))
     failed = 0
     with ThreadPoolExecutor(4) as pool:
-        futures = {pool.submit(fetch_hour, cfg, layout, coarse, t, src, p, True, layers): t for t, src, p in todo}
+        futures = {pool.submit(fetch_hour, cfg, layout, coarse, t, src, p, True, layers, views): t for t, src, p in todo}
         futures.update({pool.submit(add_layers, cfg, layout, coarse, t, src, p, layers): t for t, src, p in upgrade})
+    with ThreadPoolExecutor(4) as pool:  # after the layers: both rewrite the same files
+        futures.update({pool.submit(add_views, cfg, layout, coarse, t, src, p, views): t for t, src, p in viewless})
         for fut, t in futures.items():
             try:
                 fut.result()
             except Exception as e:  # one missing hour must not stop the rest
                 failed += 1
                 print(f"{stamp(t)} FAILED {e}", flush=True)
-    print(f"hours: {len(want)} wanted, {len(todo)} fetched and {len(upgrade)} given layers, {failed} failed", flush=True)
+    print(f"hours: {len(want)} wanted, {len(todo)} fetched, {len(upgrade)} given layers and {len(viewless)} given views, {failed} failed", flush=True)
     # Older forecasts and hours long past are not needed again.
     for old in (work / "forecast").iterdir():
         if old != fc_dir:
@@ -679,7 +717,7 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
     share = ok.mean(axis=0)
     cells = [(iy, ix) for iy, ix in zip(*np.where(share >= 0.5))]
     near_m = cc.get("near_m", 400.0)
-    pairs_r, pairs_m, used, where = [], [], set(), []
+    pairs_r, pairs_m, used, where, pairs_s = [], [], set(), [], []
     node_of = {}
     for iy, ix in cells:
         d = np.hypot((coarse.lon - r.lon[ix]) * np.cos(np.radians(r.lat[iy])), coarse.lat - r.lat[iy]) * fdmr_geo.M_PER_DEG
@@ -700,6 +738,8 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
             if ok[i, iy, ix]:
                 pairs_r.append(complex(r.u[i, iy, ix], r.v[i, iy, ix]))
                 pairs_m.append(complex(float(h["u"][k]), float(h["v"][k])))
+                # The surface view (#111), where the hour has it: what the radar sees.
+                pairs_s.append(complex(float(h["u_views"][0][k]), float(h["v_views"][0][k])) if "u_views" in h else np.nan)
                 used.add(tt)
                 where.append((r.lat[iy], r.lon[ix]))
     if not pairs_r:
@@ -707,7 +747,11 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
     from fdmr_plugins.fvcom.correct import vector_skill
 
     wr, wm, at = np.array(pairs_r), np.array(pairs_m), np.array(where)
+    ws = np.array(pairs_s, dtype=complex)
+    has_s = np.isfinite(ws)
     out = {"cells": len(node_of), "hours": len(used), **vector_skill(wr, wm), "source": f"{cc['server']} {cc['dataset']}"}
+    if has_s.sum() >= 24:  # the surface view against the same radar, beside the depth mean's (#111)
+        out["surface_view"] = vector_skill(wr[has_s], ws[has_s])
     if cc.get("name"):
         out = {"name": cc["name"], **out}
     regions = []
@@ -715,7 +759,10 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
         s_, n_, w_, e_ = g["box"]
         sel = (at[:, 0] >= s_) & (at[:, 0] <= n_) & (at[:, 1] >= w_) & (at[:, 1] <= e_)
         cells = sum(1 for (iy, ix) in node_of if s_ <= r.lat[iy] <= n_ and w_ <= r.lon[ix] <= e_)
-        regions.append({"name": g["name"], "cells": cells, **(vector_skill(wr[sel], wm[sel]) if sel.sum() >= 24 else {"pairs": int(sel.sum())})})
+        r_ = {"name": g["name"], "cells": cells, **(vector_skill(wr[sel], wm[sel]) if sel.sum() >= 24 else {"pairs": int(sel.sum())})}
+        if (sel & has_s).sum() >= 24:
+            r_["surface_view"] = vector_skill(wr[sel & has_s], ws[sel & has_s])
+        regions.append(r_)
     if regions:
         out["regions"] = regions
     return out
@@ -884,6 +931,7 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
     (pub / "geometry" / f"{reach}.json").write_text(json.dumps(mesh.geometry(coarse, reach, edges, k), separators=(",", ":"), allow_nan=False), encoding="utf-8")
     start, end = min(data), max(data) + HOUR
     days, layered_days = fields.write_days(data, reach, pub / reach, start, end, depth=np.asarray(coarse.depth, dtype=np.float32))
+    view_days = fields.write_views(data, reach, pub / reach, start, end) if cfg.get("views") else []
     reaches = load_region(region_dir).reaches
     rc = next((r for r in reaches if r["id"] == reach), {})
     solid, floor = writer.certainty_for(reaches, reach)  # region.toml only (#77)
@@ -907,6 +955,13 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
         # scheme, its layers' names, and the days with a layers file.
         entry["layered"] = {"file": "layers", "scheme": lc["scheme"], "bounds": [round(float(b), 6) for b in lc["bounds"]],
                             "names": list(lc["names"]), "fields": list(fields.LAYERED), "days": layered_days}
+    vc = cfg.get("views")
+    if vc and view_days:
+        # The currents in views over the depth (format 1.3, issue #111): the
+        # views' names, surface first, and the days with a views file. The
+        # depth mean is the reach's own day file.
+        entry["views"] = {"file": "views", "names": list(fields.VIEWS), "fields": ["u", "v"], "days": view_days,
+                          "surface_m": float(vc["surface_m"]), "bed": "the source model's bottom layer"}
     (pub / "reach.json").write_text(json.dumps(entry, separators=(",", ":")), encoding="utf-8")
     writer.swap_link(out_root, pub.name)
     writer.prune_folders(out_root, keep, pub.name)
@@ -947,7 +1002,8 @@ def main(argv: list[str] | None = None) -> int:
         archive(cfg, work, layout, coarse, latest, x["fit_days"], x["fit_every_h"])
         print(f"archive in {time.time() - t:.0f} s", flush=True)
     t = time.time()
-    hours = gather(cfg, work, layout, coarse, now, latest, args.days or cfg.get("days_back", 14), layer_scheme(cfg, work))
+    hours = gather(cfg, work, layout, coarse, now, latest, args.days or cfg.get("days_back", 14), layer_scheme(cfg, work),
+                   view_scheme(cfg, work))
     print(f"gathered in {time.time() - t:.0f} s", flush=True)
     # The radar's fetch waits on ERDDAP (#129): run it beside the corrections.
     radar_job = None
