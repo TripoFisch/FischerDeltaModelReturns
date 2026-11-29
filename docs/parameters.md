@@ -885,9 +885,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/lock.py:29](../python/fdmr_runner/lock.py#L29) | `EXPERIMENT_NICE` | `15` |  |
 | [python/fdmr_runner/lock.py:30](../python/fdmr_runner/lock.py#L30) | `WAIT_S` | `30 * 60` | half an hour: longer than a Delta cycle (about 15 min), shorter than an hour of hourly cycles queueing |
 | [python/fdmr_runner/lock.py:31](../python/fdmr_runner/lock.py#L31) | `POLL_S` | `5.0` |  |
-| [python/fdmr_runner/nightly.py:39](../python/fdmr_runner/nightly.py#L39) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/nightly.py:40](../python/fdmr_runner/nightly.py#L40) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
-| [python/fdmr_runner/nightly.py:41](../python/fdmr_runner/nightly.py#L41) | `TAIL_LINES` | `60` | each step's last lines of output kept in the log: enough for every check's result (FDMR's choice) |
+| [python/fdmr_runner/nightly.py:43](../python/fdmr_runner/nightly.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/nightly.py:44](../python/fdmr_runner/nightly.py#L44) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
+| [python/fdmr_runner/nightly.py:45](../python/fdmr_runner/nightly.py#L45) | `TAIL_LINES` | `60` | each step's last lines of output kept in the log: enough for every check's result (FDMR's choice) |
 | [python/fdmr_runner/ocean.py:26](../python/fdmr_runner/ocean.py#L26) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/ocean.py:27](../python/fdmr_runner/ocean.py#L27) | `ENSO_THRESHOLD` | `0.5` | degC: CPC's El Nino (+) and La Nina (-) threshold for the Oceanic Nino Index ([cpc_enso](references.md#cpc_enso)) |
 | [python/fdmr_runner/ocean.py:28](../python/fdmr_runner/ocean.py#L28) | `WEEKLY_AGE_DAYS` | `21` | a weekly Nino index older than this is not shown (FDMR's choice: three missed weeks) |

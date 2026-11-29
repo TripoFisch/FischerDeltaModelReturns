@@ -14,7 +14,11 @@ Each night (00:00 Pacific Standard Time, runner/schedule):
    forecast.cnrfc_forecast), and every other forecast input is held. The Bay and the canals are not
    hindcast yet. Its predictions go into the prediction ledger as `hindcast`.
 2. The ledger scored, live and hindcast apart, each against persistence.
-3. The night's log, DATA_ROOT/publish/<region>/nightly/<date>.json, and the
+3. How each day's forecast of each later day did, per check point, against
+   persistence and the source model (ledger.forecast_days):
+   DATA_ROOT/publish/<region>/validation/forecasts.json, for the validation
+   review page (#103, #131).
+4. The night's log, DATA_ROOT/publish/<region>/nightly/<date>.json, and the
    list of logs, nightly/index.json, served beside the cycles (nightly.html).
 
 Data measured before the hindcast's time but fetched or revised after it is
@@ -98,6 +102,18 @@ def main(argv: list[str] | None = None) -> int:
     store = Store(args.store)
     db = ledger.connect(Path(args.store).parent / "ledger" / f"{region.id}.sqlite")
     score = ledger.score(db, store, now)
+    # How each day's forecast of each later day did, per check point, against
+    # persistence and the source model: for the validation review page (#103, #131).
+    val = data / "publish" / region.id / "validation"
+    try:
+        fc = ledger.forecast_days(db, store, now) | {"region": region.id}
+        val.mkdir(parents=True, exist_ok=True)
+        tmp = val / "forecasts.json.tmp"
+        tmp.write_text(json.dumps(fc, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+        tmp.replace(val / "forecasts.json")
+        steps.append({"step": "forecasts by issue and target day", "ok": True, "rows": len(fc["rows"])})
+    except Exception as e:  # noqa: BLE001 - the night's log is written whatever happens to this
+        steps.append({"step": "forecasts by issue and target day", "ok": False, "error": str(e)[:300]})
     db.close()
     store.close()
     live = data / "publish" / region.id / "current" / "index.json"

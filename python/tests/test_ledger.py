@@ -140,3 +140,34 @@ def test_a_ledger_without_relations_gains_the_column(tmp_path):
     old.close()
     db = ledger.connect(p)
     assert "relation" in [r[1] for r in db.execute("PRAGMA table_info(points)")]
+
+
+def test_the_source_model_is_scored_beside_ours_where_kept():
+    # A correction must beat the source it corrects (#103): ours 1 off, the source 2 off.
+    db = sqlite3.connect(":memory:")
+    db.executescript(ledger.SCHEMA)
+    db.execute("INSERT INTO points VALUES (1, 'bay', 'noaa', 'S', 'water_temperature', 'temperature', 3, 'Station', NULL)")
+    c0 = 1000 * HOUR
+    db.executemany("INSERT INTO predictions (cycle, point, t, value, source) VALUES (?,?,?,?,?)", [
+        (c0, 1, c0 + 1 * HOUR, 15.0, 16.0), (c0, 1, c0 + 2 * HOUR, 15.0, None)])
+    db.execute("INSERT INTO cycles (cycle, recorded, made) VALUES (?,?,?)", (c0, 0, ""))
+    store = Store()
+    store.put_values("noaa", "S", "water_temperature", "degC",
+                     [Value(c0, 14.0, None), Value(c0 + HOUR, 14.0, None), Value(c0 + 2 * HOUR, 14.0, None)])
+    d = ledger.by_lead_day(db, store, now=c0 + 3 * HOUR)[0]
+    assert d["model"]["n"] == 2 and d["source_model"]["n"] == 1 and d["source_model"]["bias"] == 2.0
+    assert d["skill_vs_source"] == 0.5  # on the one pair both have: 1 - 1/2
+    f = ledger.forecast_days(db, store, now=c0 + 3 * HOUR)
+    r = dict(zip(f["columns"], f["rows"][0]))
+    assert r["source_n"] == 1 and r["source_rmse"] == 2.0 and r["skill_vs_source"] == 0.5
+
+
+def test_a_ledger_without_the_source_column_gains_it(tmp_path):
+    p = tmp_path / "old.sqlite"
+    old = sqlite3.connect(str(p))
+    old.executescript(ledger.SCHEMA.replace("    source REAL,\n", ""))
+    old.execute("INSERT INTO predictions (cycle, kind, point, t, value) VALUES (1, 'live', 1, 2, 3.0)")
+    old.commit()
+    old.close()
+    db = ledger.connect(p)
+    assert db.execute("SELECT value, source FROM predictions").fetchall() == [(3.0, None)]
