@@ -84,6 +84,19 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:443`: "Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit "
 
+## barnard2006
+
+Barnard, P. L., Hanes, D. M., Kvitek, R. G., and Iampietro, P. J. (2006). Sand waves at the mouth of San Francisco Bay, California. U.S. Geological Survey Scientific Investigations Map 2944. https://pubs.usgs.gov/sim/2006/2944/
+
+*CSUMB multibeam of 2004-2005 over 154 square km on a 2 m grid: sand waves up to about 10 m high (map sheets only; the survey is in the CSMP Offshore of San Francisco grid, ref:csmp_ds781).*
+
+Checked: Publication page read, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/seabed.toml:57`: datum offset, and about the height of the sand waves at the Gate (ref:barnard2006).
+- `regions/sf-bay-delta/seabed.toml:154`: The Golden Gate sand waves (ref:barnard2006): the CSUMB survey is merged
+
 ## bashevkin2023
 
 Bashevkin, S. M., Hartman, R., Thomas, M., Barros, A., Burdi, C. E., Hennessy, A., Tempel, T., Kayfetz, K., Alstad, K., and Pien, C. (2023). Interagency Ecological Program: Zooplankton abundance in the Upper San Francisco Estuary from 1972-2021, an integration of 7 long-term monitoring programs, ver 4. Environmental Data Initiative; package edi.539.4; Creative Commons Attribution (CC BY 4.0). https://doi.org/10.6073/pasta/8b646dfbeb625e308212a39f1e46f69b
@@ -378,6 +391,18 @@ Used in:
 - `regions/sf-bay-delta/blocks/delta.toml:171`: supplied = { discharge = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/experiments.toml:2`: Delta, each run on DWR's historical inputs (ref:dwr2026dsm2input) once as it
 
+## dwr_baydelta_dem
+
+California Department of Water Resources, Bay-Delta Office, Delta Modeling Section (2025). San Francisco Bay and Sacramento-San Joaquin Delta DEM for Modeling, Version 4.3. California Natural Resources Agency Open Data. https://data.cnra.ca.gov/dataset/san-francisco-bay-and-sacramento-san-joaquin-delta-dem-for-modeling-version-4-3
+
+*The Delta at 10 m (dem_delta_10m_20250312.zip, 70 MB), NAVD88, built on the USGS Bay-Delta DEM (ref:fregoso2017) with DWR's later surveys. The catalogue gives no licence for 4.3; 4.2 is Creative Commons Attribution, so credited as that asks.*
+
+Checked: CNRA CKAN record (package_search) and resource sizes, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/seabed.toml:125`: ref = "dwr_baydelta_dem"  # ref:dwr_baydelta_dem
+
 ## dwr_bdschism_vegetation
 
 California Department of Water Resources, Delta Modeling Section (2020). Bay-Delta SCHISM: vegetation, and the bay_delta templates (sav_density.yaml, sav_diameter.yaml, sav_height.yaml, main_bay_delta.yaml). https://cadwrdeltamodeling.github.io/BayDeltaSCHISM/topics/vegetation.html
@@ -447,6 +472,18 @@ Checked: Text of the section read, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/fishing.toml:79`: status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show
+
+## ncei_sfbay_dem
+
+Carignan, K. S., Taylor, L. A., Eakins, B. W., Friday, D. Z., Grothe, P. R., and Love, M. (2011). Digital elevation models of central California and San Francisco Bay: procedures, data sources and analysis. NOAA Technical Memorandum NESDIS NGDC-52. https://www.ngdc.noaa.gov/mgg/dat/dems/regional_tr/san_francisco_13_navd88_2010.pdf
+
+*The San Francisco Bay 1/3 arc-second DEMs (about 10 m; MHW and NAVD 88 versions, 785 MB netCDF each; -123.30 to -121.85, 37.32 to 38.48 N, no Delta past Suisun Bay) and the Central California 1 arc-second DEM. The 1/3 arc-second grid is confirmed, not used: BlueTopo is newer over the same water.*
+
+Checked: Report and both files (HTTP 200, size), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/seabed.toml:149`: NCEI San Francisco Bay 1/3 arc-second (ref:ncei_sfbay_dem): 10 m, 2010;
 
 ## ccwd2014
 
@@ -615,7 +652,7 @@ Checked: Open Library edition record OL4421427M (authors, publisher, year, pages
 Used in:
 
 - `crates/fdmr-math/src/saint_venant/mod.rs:3`: Holly and Verwey (1980, ref:cunge1980) and in the USGS's FOURPT
-- `docs/specification.md:489`: Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi
+- `docs/specification.md:491`: Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi
 
 ## cuthill1969
 
@@ -626,6 +663,19 @@ Checked: Crossref record of the DOI, 28 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/saint_venant/banded.rs:4`: ref:cuthill1969). Row interchanges widen the upper band by the lower
+
+## dartnell2014
+
+Dartnell, P., Cochrane, G. R., and Finlayson, D. P. (2014). Bathymetry, acoustic backscatter, and seafloor character of Farallon Escarpment and Rittenburg Bank, northern California. U.S. Geological Survey Open-File Report 2014-1234. https://pubs.usgs.gov/of/2014/1234/
+
+*Reson 7111 multibeam from NOAA R/V Fulmar, September 2011: the Farallon Escarpment at 10 m (6.7 MB zip) and Rittenburg Bank at 2 m (18 MB), NAD83(CORS96) UTM 10, NAVD88; -123.43 to -123.07, 37.65 to 37.92 N, the shelf break west of the Farallones. Public domain.*
+
+Checked: Data catalog and metadata read; zips HTTP 200, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/seabed.toml:91`: ref = "dartnell2014"  # ref:dartnell2014
+- `regions/sf-bay-delta/seabed.toml:102`: ref = "dartnell2014"  # ref:dartnell2014
 
 ## delong1997fourpt
 
@@ -806,6 +856,18 @@ Used in:
 - `tools/validation/experiments/prepare_edi.py:15`: edi.2385.1 (ref:frantzich2026ncro, CC0): 15-minute specific conductance
 - `tools/validation/experiments/results.md:61`: Salinity comes from DWR's continuous stations, edi.2385.1 (ref:frantzich2026ncro), and from the CEMP stations at Franks Tract and Threemile Slough, edi.1177.9 (ref:nelson2026cemp).
 
+## fregoso2017
+
+Fregoso, T. A., Wang, R.-F., Ateljevich, E., and Jaffe, B. E. (2017). San Francisco Bay-Delta bathymetric/topographic digital elevation model (DEM). U.S. Geological Survey data release (with Open-File Report 2017-1067). https://doi.org/10.5066/F7GH9G27
+
+*10 m, NAD83 UTM 10, NAVD88; -122.768 to -121.199, 37.364 to 38.800 N: the Bay, the whole Delta and the Gate. Public domain. ScienceBase refuses scripted downloads (HTTP 403), so DWR's 4.3, built on it, is used (ref:dwr_baydelta_dem).*
+
+Checked: USGS CMGDS metadata page read; ScienceBase download refused (403) to curl and Python, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/seabed.toml:151`: USGS Bay-Delta 10 m DEM (Fregoso et al. 2017, ref:fregoso2017) and the
+
 ## gensen2022
 
 Gensen, M. R. A., Warmink, J. J., Huthoff, F., and Hulscher, S. J. M. H. (2022). Human interventions in a bifurcating river system. Journal of Flood Risk Management 15(1), e12762. https://doi.org/10.1111/jfr3.12762
@@ -830,7 +892,7 @@ Used in:
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
 - `crates/fdmr-py/src/lib.rs:109`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
-- `docs/format.md:114`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
+- `docs/format.md:119`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
 - `python/fdmr_plugins/fvcom/correct.py:128`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `python/fdmr_plugins/measures.py:43`: ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),
 - `python/fdmr_plugins/measures.py:236`: """Godin's filter (ref:godin1972), the engine's own (fdmr_py.godin): the
@@ -840,6 +902,18 @@ Used in:
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `python/fdmr_runner/shadow.py:65`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
 - `regions/sf-bay-delta/dsm2.toml:332`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
+
+## csmp_ds781
+
+Golden, N. E., and Cochrane, G. R. (compilers); U.S. Geological Survey and California State University Monterey Bay Seafloor Mapping Lab (2013). California Seafloor Mapping Program data catalog: bathymetry, backscatter and seafloor character of California's state waters. U.S. Geological Survey Data Series 781. https://pubs.usgs.gov/ds/781/
+
+*2 m multibeam bathymetry, GeoTIFF, UTM zone 10, NAD83 and NAVD88 (Offshore of Half Moon Bay's metadata says WGS84), state waters only (3 nmi). Blocks used: Offshore of San Francisco (OFR 2015-1068, holding the CSUMB Golden Gate survey), Pacifica (OFR 2014-1260), Half Moon Bay (OFR 2014-1214), Bolinas (OFR 2015-1135), Drakes Bay (OFR 2015-1041), Point Reyes (OFR 2015-1114), Tomales Point (OFR 2015-1088): 36-117 MB a block. Public domain; not for navigation.*
+
+Checked: Each block's data catalog page and zip (HTTP 200, size), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/seabed.toml:73`: ref = "csmp_ds781"  # ref:csmp_ds781
 
 ## gundlach1987
 
@@ -962,6 +1036,19 @@ Used in:
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/region.toml:59`: Huyskens and Barneveld's 1994 calibration (ref:huyskens1994), before Room
 
+## iho_s57
+
+International Hydrographic Organization (2000). IHO Transfer Standard for Digital Hydrographic Data, S-57 Edition 3.1, Appendix A: IHO Object Catalogue. International Hydrographic Bureau, Monaco. https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf
+
+*The object classes (TSSLPT, PRCARE, ACHARE, FAIRWY, DRGARE, WRECKS, OBSTRN and the rest) and their attributes' coded values, as GDAL's S-57 driver carries them (s57objectclasses.csv, s57attributes.csv).*
+
+Checked: Class codes checked against GDAL's s57objectclasses.csv and the cells read, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/charts.toml:19`: and coded attributes are S-57's (ref:iho_s57). NOAA's Environmental
+- `tools/enc.py:45`: Coded S-57 attribute values in words (IHO S-57 Edition 3.1, Appendix A, ref:iho_s57,
+
 ## jassby1995
 
 Jassby, A. D., Kimmerer, W. J., Monismith, S. G., Armor, C., Cloern, J. E., Powell, T. M., Schubel, J. R., and Vendlinski, T. J. (1995). Isohaline position as a habitat indicator for estuarine populations. Ecological Applications 5(1), 272-289. https://doi.org/10.2307/1942069
@@ -1008,7 +1095,7 @@ Checked: Crossref record of the DOI, 28 Nov 2026
 
 Used in:
 
-- `docs/format.md:80`: `bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na
+- `docs/format.md:81`: `bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na
 - `python/fdmr_plugins/layers.py:11`: (1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter
 - `python/fdmr_plugins/registry.py:241`: "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), "
 - `tools/validation/bay_layers/README.md:3`: The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel
@@ -1431,6 +1518,18 @@ Used in:
 - `regions/sf-bay-delta/blocks/tuolumne.toml:27`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
 - `tools/validation/solver/README.md:392`: Stockton airport.** The nearest station already in the store is Stockton airport's ASOS (GHCNh USW00023237, ref:ghcnh), 37 km east-southeast of the tract.
 
+## ncei_cudem
+
+NOAA National Centers for Environmental Information, and CIRES (2014). Continuously Updated Digital Elevation Model (CUDEM): 1/9 arc-second resolution bathymetric-topographic tiles. NOAA NCEI; NOAA Digital Coast (dataset 8483). https://doi.org/10.25921/ds9v-ky35
+
+*About 3 m (0.0000309 degrees), NAD83, NAVD88, 0.25 degree GeoTIFF tiles of 124-223 MB; the San Francisco tiles are versions 2022v1 and 2023v1, Marin and Point Reyes 2025v1. No tile at the Farallones (37.50-37.75 N, -123.25 to -122.75) and none east of -121.75. Not subject to copyright in the US. Confirmed, not used (regions/sf-bay-delta/seabed.toml says why).*
+
+Checked: Tile index and URL list on the NOAA coastal lidar bucket, metadata XML, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/seabed.toml:144`: NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a
+
 ## ndbc
 
 NOAA National Data Buoy Center (2026). Real-time station data (standard meteorological files). https://www.ndbc.noaa.gov/
@@ -1457,6 +1556,18 @@ Used in:
 - `python/fdmr_runner/flood_build.py:13`: NOAA's NCAT (VERTCON; ref:ngs_ncat). On a network reach, the gauge's
 - `regions/sf-bay-delta/flood_stages.toml:10`: gauge stated on NGVD29, NOAA's NCAT shift (VERTCON, ref:ngs_ncat) at the
 
+## ncei_central_california_dem
+
+NOAA National Geophysical Data Center (now NCEI) (2010). Central California 1 arc-second NAVD 88 coastal digital elevation model. NOAA National Centers for Environmental Information, tsunami inundation DEMs. https://www.ngdc.noaa.gov/thredds/fileServer/regional/central_california_1_navd88_2010.nc
+
+*About 30 m, WGS84, NAVD88; -124.0 to -121.85, 37.0 to 38.75 N: the Farallones and the shelf break. netCDF, 195 MB. A MHW version is also published. How it was made: ref:ncei_sfbay_dem. Not subject to copyright in the US; not for navigation.*
+
+Checked: NCEI metadata (the MHW twin, gov.noaa.ngdc.mgg.dem:739) and file (HTTP 200, size), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/seabed.toml:135`: ref = "ncei_central_california_dem"  # ref:ncei_central_california_dem
+
 ## noaa_coops
 
 NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). CO-OPS Data API: tide predictions, water levels, water temperature, wind and air pressure. https://api.tidesandcurrents.noaa.gov/api/prod/
@@ -1468,6 +1579,19 @@ Used in:
 - `python/fdmr_adapters/noaa_tides.py:15`: References: ref:noaa_coops (references.toml).
 - `regions/sf-bay-delta/blocks/bay.toml:26`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/delta.toml:28`: live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
+
+## noaa_coops_datums
+
+NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). Datums for station 9414290, San Francisco, CA (epoch 1983-2001). NOAA Tides and Currents, metadata API. https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric
+
+*Above station datum, m: MHHW 3.602, MHW 3.416, MSL 2.773, MLLW 1.822, NAVD88 1.804; so MLLW is 0.018 m and MSL 0.969 m above NAVD88 at the Gate.*
+
+Checked: Read from the API, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/seabed.toml:14`: (ref:noaa_coops_datums); in the Delta the tidal datums stand well apart
+- `regions/sf-bay-delta/seabed.toml:54`: above NAVD88 at the Gate (ref:noaa_coops_datums), so the survey's depth
 
 ## noaa_coops_mdapi
 
@@ -1607,6 +1731,55 @@ Used in:
 - `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
 - `regions/sf-bay-delta/blocks/yuba.toml:25`: release_rule = { file = "region.toml", at = "gauges[reach=yuba,role=release].release_rule", source = "ref:cnrfc" }
 
+## noaa_bluetopo
+
+NOAA Office of Coast Survey (2026). BlueTopo: a compilation of the best available public bathymetry. NOAA Office of Coast Survey, National Bathymetric Source; AWS Open Data (noaa-ocs-nationalbathymetry-pds). https://nauticalcharts.noaa.gov/data/bluetopo_specs.html
+
+*Tiles of elevation, uncertainty and contributing survey, UTM on NAD83(2011), NAVD88; nominally 4 m here (one 16 m tile), the Bay and offshore past the Farallones to about -123.375; 39 tiles in the Delta not yet delivered (Nov 2026). 221 tiles, 1.43 GB, in the region's box. CC0 1.0; credit asked as 'NOAA Office of Coast Survey BlueTopo product'. On the slope the grid is built from coarse surveys (mean uncertainty near 100 m in one tile read).*
+
+Checked: Specification page, tile scheme BlueTopo_Tile_Scheme_20261127_165118.gpkg and one tile's GeoTIFF tags read, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/seabed.toml:113`: ref = "noaa_bluetopo"  # ref:noaa_bluetopo
+
+## noaa_enc
+
+NOAA Office of Coast Survey (2026). NOAA Electronic Navigational Charts (ENC), S-57, and the ENC product catalogue. NOAA Office of Coast Survey. https://www.charts.noaa.gov/ENCs/ENCs.shtml
+
+*US Government works, free to use and redistribute (the cells' USERAGREEMENT.TXT); redistributed ENC data are not official NOAA ENCs and not for navigation. Each cell's edition, update and dates from the catalogue (https://www.charts.noaa.gov/ENCs/ENCProdCat.xml). The San Francisco approaches were reschemed onto NOAA's regular grid (US3CA1Gx, US4CA1Ax and 2Bx-2Dx, US5OAKxx); US3CA14M, US4CA11M and US5CA16M are cancelled.*
+
+Checked: Catalogue (28 Nov 2026 edition) read and each cell's zip fetched and read, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/charts.toml:6`: NOAA's electronic navigational charts (S-57), public domain, ref:noaa_enc.
+- `tools/enc.py:23`: domain (references.toml, ref:noaa_enc); not for navigation. Needs pyogrio
+
+## onms_gfnms
+
+NOAA Office of National Marine Sanctuaries (2015). Greater Farallones National Marine Sanctuary boundary (GIS polygon). NOAA Office of National Marine Sanctuaries, GIS data. https://sanctuaries.noaa.gov/library/imast_gis.html
+
+*gfnms_py2.zip (2.4 MB): shapefile and KML of 10 Jun 2015, NAD83 geographic, 3,295 square miles: the boundary as expanded in 2015 (formerly the Gulf of the Farallones sanctuary). 'Not for legal use'; a US Government work. Cordell Bank (cbnms_py2.zip) and Monterey Bay (mbnms_py2.zip) are on the same page.*
+
+Checked: File fetched and read, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/charts.toml:71`: boundary file, ref:onms_gfnms. Its shapefile is dated 10 Jun 2015 and its
+
+## noaa_esi_centralcal
+
+NOAA Office of Response and Restoration (2006). Sensitivity of Coastal Environments and Wildlife to Spilled Oil: Central California (Environmental Sensitivity Index, second edition). NOAA Office of Response and Restoration, ESI maps and GIS data. https://response.restoration.noaa.gov/oil-and-chemical-spills/oil-spills/download-esi-maps-and-gis-data
+
+*Shoreline classes used: 1A, 1B, 2A, 3A, 4, 5, 6A, 6B, 6D, 7, 8A, 8B, 8C, 9A, 10A, 10B, 10D; -123.5 to -120.375, 34.217 to 38.125 N: Point Reyes to Pescadero. File geodatabase (CentralCal_2006_GDB.zip, 15.6 MB) and shapefiles (32 MB). The Bay's own atlas is San Francisco Bay 1998. No use constraints, but not for navigation. For the phase 5 wreck's stranding (#114); not drawn yet.*
+
+Checked: Download page and metadata PDF read; files HTTP 200, 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/charts.toml:20`: Sensitivity Index shoreline for this coast (ref:noaa_esi_centralcal) is
+
 ## adios_ec00507
 
 NOAA Office of Response and Restoration; Environment and Climate Change Canada (2021). ADIOS Oil Database record EC00507: Alaska North Slope [2002]. NOAA ADIOS Oil Database, from ECCC's Crude Oil and Petroleum Product Database. https://adios.orr.noaa.gov/oils/EC00507
@@ -1700,6 +1873,7 @@ Used in:
 - `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/region.toml:82`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
 - `regions/sf-bay-delta/dsm2.toml:491`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
+- `tools/seabed.py:22`: Which pixels are water comes from the basemap's own OpenStreetMap water (ref:osm; the
 
 ## opera_dswx_s1
 
@@ -2029,7 +2203,7 @@ Checked: PDF read 29 Nov 2026: title page, authors, and the derived-threshold re
 
 Used in:
 
-- `docs/specification.md:247`: The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N
+- `docs/specification.md:249`: The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N
 - `regions/sf-bay-delta/flood_stages.toml:54`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
 - `regions/sf-bay-delta/flood_stages.toml:75`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
 - `regions/sf-bay-delta/flood_stages.toml:96`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
@@ -2246,6 +2420,18 @@ Used in:
 - `tools/validation/checks.toml:98`: data = "USGS field measurements (ref:usgs_waterdata)"
 - `tools/validation/storm_inflow/README.md:19`: 1. **Length and travel time.** L from the reach's geometry. Travel time T = L / (1.5 v): the model's own wave speed (`WAVE_TO_WATER`), with v the water's speed at the stretch's median storm flow, from
 - `tools/validation/storm_inflow/rank.py:15`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
+
+## usgs_coned_sfbay
+
+U.S. Geological Survey, Earth Resources Observation and Science Center (2013). Topobathymetric Elevation Model of San Francisco Bay Area, California (CoNED). U.S. Geological Survey Coastal National Elevation Database. https://www.usgs.gov/land-resources/eros/coned/science/topobathymetric-elevation-model-san-francisco-bay-area-california
+
+*2 m, NAD83 UTM 10, NAVD88 (as for all CoNED models), 42 sources 1922-2010; -123.298 to -121.851, 37.320 to 38.473 N, so no Delta. One 12.4 GB zip. Public domain. Confirmed, not used.*
+
+Checked: Programme page, FGDC metadata and the zip's size (HTTP HEAD), 29 Nov 2026
+
+Used in:
+
+- `regions/sf-bay-delta/seabed.toml:147`: USGS CoNED San Francisco Bay topobathy (ref:usgs_coned_sfbay): 2 m, one
 
 ## hfradar
 

@@ -1,0 +1,155 @@
+# The seabed on the map (#107): which surveys make the one depth surface,
+# where each zoom stops, and the isobaths. Built off-cycle by tools/seabed.py
+# into basemap/sf-bay-delta.seabed.pmtiles, .isobaths.pmtiles and
+# .seabed.json, served beside the basemap (docs/format.md, the seabed):
+#
+#   python tools/seabed.py regions/sf-bay-delta OUT_DIR --mesh bay.json
+#
+# Sources were confirmed on 29 Nov 2026 (#105, item 7): coverage, resolution,
+# datum and licence of each are in its references.toml entry.
+
+# One vertical datum for the whole surface. Every source used is on NAVD88
+# already (to_datum_m 0). Near the Golden Gate (NOAA 9414290, epoch
+# 1983-2001) MLLW, the charts' datum, is 0.018 m above NAVD88 and MSL 0.969 m
+# (ref:noaa_coops_datums); in the Delta the tidal datums stand well apart
+# from NAVD88, so a depth there is given on NAVD88 only.
+datum = "NAVD88"
+datum_note = "Depths are below NAVD88. At the Golden Gate the charts' datum, mean lower low water, is 0.02 m above it; in the Delta the tidal datums differ from NAVD88 by more."
+
+# West, south, east, north (degrees): the Delta to past the shelf break.
+bbox = [-123.75, 37.2, -121.2, 38.7]
+minzoom = 6  # the shallowest zoom made: the whole region in a few tiles
+
+# The readout's second figure: the depth below the charts' datum near the Gate.
+[readout]
+chart_datum = "MLLW"
+to_chart_datum_m = 0.018
+where = "the Golden Gate"
+
+# Where each zoom stops (decided 27 Nov 2026, #107): 3 m sources to zoom 16
+# (1.9 m pixels here) at the Gate and the Bar; 10 m to the 3 nautical mile
+# state limit, the Bay and the Delta at zoom 14 (7.5 m); 30 m beyond at zoom 12
+# (30 m). A tile belongs to the deepest zone it touches.
+[[zones]]
+name = "Golden Gate and the San Francisco Bar"
+bbox = [-122.70, 37.72, -122.40, 37.84]
+maxzoom = 16
+
+[[zones]]
+name = "The Bay, the Delta and the coast to the 3 nmi limit"
+bbox = [-123.10, 37.35, -121.20, 38.70]
+maxzoom = 14
+
+[[zones]]
+name = "The Gulf of the Farallones and the shelf break"
+bbox = [-123.75, 37.20, -121.20, 38.70]
+maxzoom = 12
+
+[isobaths]
+depths_m = [5, 10, 20, 50, 100, 200, 500, 1000]  # below NAVD88; the 500 and 1000 m lines past the shelf break
+zooms = [7, 14]
+
+# The model's own bed (the Bay reach's coarse mesh, depth_m) set against the
+# survey. NOAA's SFBOFS gives its depth below mean sea level; MSL is 0.969 m
+# above NAVD88 at the Gate (ref:noaa_coops_datums), so the survey's depth
+# below NAVD88 less 0.969 m is its depth below the model's datum. Triangles
+# whose mean bed differs by more than the margin are drawn: 2 m, twice that
+# datum offset, and about the height of the sand waves at the Gate (ref:barnard2006).
+[model_bed]
+reach = "bay"
+to_model_datum_m = -0.969
+margin_m = 2.0
+zoom = 12  # the survey read at 30 m pixels: a mesh node stands for hundreds of metres of bed
+note = "NOAA's SFBOFS mesh as coarsened for the browser (fdmr_plugins.fvcom.mesh); its depth on mean sea level."
+
+# The sources, in the order they win where they overlap (`credit` is the
+# short form the map's attribution shows; the full one is in references.toml): the finest surveys
+# first. BlueTopo's tiles are on a 4 m grid but are built from whatever
+# surveys there are, coarse on the slope (uncertainty near 100 m there), so
+# it comes after the USGS multibeam; NCEI's 1 arc-second grid fills the rest.
+
+[[sources]]
+id = "csmp"
+ref = "csmp_ds781"  # ref:csmp_ds781
+title = "California Seafloor Mapping Program, 2 m multibeam"
+credit = "USGS/CSUMB Seafloor Mapping Program"
+resolution_m = 2
+datum = "NAVD88"
+member = "*.tif"
+files = [
+  "https://pubs.usgs.gov/ds/781/OffshoreSanFrancisco/data/Bathymetry_OffshoreSanFrancisco.zip",
+  "https://pubs.usgs.gov/ds/781/OffshorePacifica/data/Bathymetry_OffshorePacifica.zip",
+  "https://pubs.usgs.gov/ds/781/OffshoreHalfMoonBay/data/Bathymetry_OffshoreHalfMoonBay.zip",
+  "https://pubs.usgs.gov/ds/781/OffshoreBolinas/data/Bathymetry_OffshoreBolinas.zip",
+  "https://pubs.usgs.gov/ds/781/DrakesBay/data/Bathymetry_DrakesBay.zip",
+  "https://pubs.usgs.gov/ds/781/OffshorePointReyes/data/Bathymetry_OffshorePointReyes.zip",
+  "https://pubs.usgs.gov/ds/781/OffshoreTomalesPoint/data/Bathymetry_OffshoreTomalesPoint.zip",
+]
+
+[[sources]]
+id = "rittenburg"
+ref = "dartnell2014"  # ref:dartnell2014
+title = "USGS multibeam of Rittenburg Bank, 2 m"
+credit = "USGS OFR 2014-1234"
+resolution_m = 2
+datum = "NAVD88"
+member = "*.asc"  # an Esri ASCII grid
+files = ["https://pubs.usgs.gov/of/2014/1234/data/USGS_rittenburgbank_bathy_2m.zip"]
+crs = "EPSG:26910"  # NAD83 UTM zone 10 (the metadata's NAD83(CORS96)); its .prj is not one GDAL reads
+
+[[sources]]
+id = "escarpment"
+ref = "dartnell2014"  # ref:dartnell2014
+title = "USGS multibeam of the Farallon Escarpment, 10 m"
+credit = "USGS OFR 2014-1234"
+resolution_m = 10
+datum = "NAVD88"
+member = "*.asc"  # an Esri ASCII grid
+files = ["https://pubs.usgs.gov/of/2014/1234/data/USGS_escarpment_bathy_10m.zip"]
+crs = "EPSG:26910"  # NAD83 UTM zone 10 (the metadata's NAD83(CORS96)); its .prj is not one GDAL reads
+
+[[sources]]
+id = "bluetopo"
+ref = "noaa_bluetopo"  # ref:noaa_bluetopo
+title = "NOAA BlueTopo, 4 m grid of the best surveys"
+credit = "NOAA Office of Coast Survey BlueTopo product"
+resolution_m = 4
+datum = "NAVD88"
+# The tiles in the region's box, from NOAA's latest tile scheme (tools/seabed.py).
+bluetopo = "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/"
+crs = "EPSG:26910"  # NAD83 UTM zone 10: the tiles' own compound CRS (with NAVD88) reads as none through rasterio
+files = []
+
+[[sources]]
+id = "dwr_delta"
+ref = "dwr_baydelta_dem"  # ref:dwr_baydelta_dem
+title = "DWR Bay-Delta DEM for modeling 4.3, the Delta at 10 m"
+credit = "DWR Bay-Delta DEM 4.3"
+resolution_m = 10
+datum = "NAVD88"
+member = "*.tif"
+files = ["https://data.cnra.ca.gov/dataset/f902e012-7d8d-429c-8a1a-2bf5b4312532/resource/d10040a8-4880-4f0e-90e7-86f57556bd9d/download/dem_delta_10m_20250312.zip"]
+
+[[sources]]
+id = "ncei_central_california"
+ref = "ncei_central_california_dem"  # ref:ncei_central_california_dem
+title = "NCEI Central California 1 arc-second coastal DEM"
+credit = "NOAA NCEI coastal DEM"
+resolution_m = 30
+datum = "NAVD88"
+files = ["https://www.ngdc.noaa.gov/thredds/fileServer/regional/central_california_1_navd88_2010.nc"]
+
+# Confirmed but not used (#105, item 7): each is finer than what covers it
+# above only where those already reach, or cannot be fetched by a script.
+# - NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a
+#   0.25 degree tile (about 1 GB for the Bay and Gate alone), with no tile at
+#   the Farallones and none east of -121.75. BlueTopo and CSMP cover it.
+# - USGS CoNED San Francisco Bay topobathy (ref:usgs_coned_sfbay): 2 m, one
+#   12.4 GB zip from 2013; it stops at -121.85, short of the Delta.
+# - NCEI San Francisco Bay 1/3 arc-second (ref:ncei_sfbay_dem): 10 m, 2010;
+#   BlueTopo is newer over the same water.
+# - USGS Bay-Delta 10 m DEM (Fregoso et al. 2017, ref:fregoso2017) and the
+#   1 m Bay DEMs: ScienceBase refuses scripted downloads. DWR's 4.3 builds on
+#   the former.
+# - The Golden Gate sand waves (ref:barnard2006): the CSUMB survey is merged
+#   into the CSMP Offshore of San Francisco grid above.

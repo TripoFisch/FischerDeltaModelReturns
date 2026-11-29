@@ -81,6 +81,8 @@ export interface Index {
   overlays?: string;
   /** The cycle's flood-stage file (flood.json), where the region has stages. */
   flood?: string;
+  /** The region's charted features (charts.json, tools/enc.py), copied beside the index, where it has them. */
+  charts?: string;
 }
 
 /** One stretch element's category over its reach's steps: [step, category]

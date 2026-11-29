@@ -756,6 +756,12 @@ def publish(
         except Exception as e:  # the water is published whatever happens to its flood stages
             print(f"flood FAILED {e}", flush=True)
             problems.append({"step": "flood stages", "error": str(e)[:300]})
+    # The region's charted features (tools/enc.py, #108): built off-cycle into
+    # its region data, copied as they are, so the viewer reads them with the rest.
+    charts = Path(region_dir) / "charts.json"
+    if not hindcast and charts.exists():
+        shutil.copyfile(charts, cdir / "charts.json")
+        index["charts"] = "charts.json"
     # The last fetch's own account of what it could not get (fdmr_runner.fetch).
     # Both are kept beside the store; a store in memory has neither, nor a ledger.
     beside = store.folder

@@ -1389,6 +1389,159 @@ url = "https://www.weather.gov/media/asos/aum-toc.pdf"
 note = "Section 3.2, Wind (p. 14): federal standards site wind sensors at 10 m; typical ASOS wind sensor heights are 33 or 27 feet, by site."
 checked = "PDF read, 29 Nov 2026"
 
+# ---- The seabed and the charts (#105 items 7 and 8, #107, #108), each
+# confirmed from its publisher's own pages and files on 29 Nov 2026.
+
+[csmp_ds781]
+authors = "Golden, N. E., and Cochrane, G. R. (compilers); U.S. Geological Survey and California State University Monterey Bay Seafloor Mapping Lab"
+year = 2013
+title = "California Seafloor Mapping Program data catalog: bathymetry, backscatter and seafloor character of California's state waters"
+kind = "data"
+in = "U.S. Geological Survey Data Series 781"
+url = "https://pubs.usgs.gov/ds/781/"
+note = "2 m multibeam bathymetry, GeoTIFF, UTM zone 10, NAD83 and NAVD88 (Offshore of Half Moon Bay's metadata says WGS84), state waters only (3 nmi). Blocks used: Offshore of San Francisco (OFR 2015-1068, holding the CSUMB Golden Gate survey), Pacifica (OFR 2014-1260), Half Moon Bay (OFR 2014-1214), Bolinas (OFR 2015-1135), Drakes Bay (OFR 2015-1041), Point Reyes (OFR 2015-1114), Tomales Point (OFR 2015-1088): 36-117 MB a block. Public domain; not for navigation."
+checked = "Each block's data catalog page and zip (HTTP 200, size), 29 Nov 2026"
+
+[dartnell2014]
+authors = "Dartnell, P., Cochrane, G. R., and Finlayson, D. P."
+year = 2014
+title = "Bathymetry, acoustic backscatter, and seafloor character of Farallon Escarpment and Rittenburg Bank, northern California"
+kind = "report"
+in = "U.S. Geological Survey Open-File Report 2014-1234"
+url = "https://pubs.usgs.gov/of/2014/1234/"
+note = "Reson 7111 multibeam from NOAA R/V Fulmar, September 2011: the Farallon Escarpment at 10 m (6.7 MB zip) and Rittenburg Bank at 2 m (18 MB), NAD83(CORS96) UTM 10, NAVD88; -123.43 to -123.07, 37.65 to 37.92 N, the shelf break west of the Farallones. Public domain."
+checked = "Data catalog and metadata read; zips HTTP 200, 29 Nov 2026"
+
+[noaa_bluetopo]
+authors = "NOAA Office of Coast Survey"
+year = 2026
+title = "BlueTopo: a compilation of the best available public bathymetry"
+kind = "data"
+in = "NOAA Office of Coast Survey, National Bathymetric Source; AWS Open Data (noaa-ocs-nationalbathymetry-pds)"
+url = "https://nauticalcharts.noaa.gov/data/bluetopo_specs.html"
+note = "Tiles of elevation, uncertainty and contributing survey, UTM on NAD83(2011), NAVD88; nominally 4 m here (one 16 m tile), the Bay and offshore past the Farallones to about -123.375; 39 tiles in the Delta not yet delivered (Nov 2026). 221 tiles, 1.43 GB, in the region's box. CC0 1.0; credit asked as 'NOAA Office of Coast Survey BlueTopo product'. On the slope the grid is built from coarse surveys (mean uncertainty near 100 m in one tile read)."
+checked = "Specification page, tile scheme BlueTopo_Tile_Scheme_20261127_165118.gpkg and one tile's GeoTIFF tags read, 29 Nov 2026"
+
+[dwr_baydelta_dem]
+authors = "California Department of Water Resources, Bay-Delta Office, Delta Modeling Section"
+year = 2025
+title = "San Francisco Bay and Sacramento-San Joaquin Delta DEM for Modeling, Version 4.3"
+kind = "data"
+in = "California Natural Resources Agency Open Data"
+url = "https://data.cnra.ca.gov/dataset/san-francisco-bay-and-sacramento-san-joaquin-delta-dem-for-modeling-version-4-3"
+note = "The Delta at 10 m (dem_delta_10m_20250312.zip, 70 MB), NAVD88, built on the USGS Bay-Delta DEM (ref:fregoso2017) with DWR's later surveys. The catalogue gives no licence for 4.3; 4.2 is Creative Commons Attribution, so credited as that asks."
+checked = "CNRA CKAN record (package_search) and resource sizes, 29 Nov 2026"
+
+[ncei_central_california_dem]
+authors = "NOAA National Geophysical Data Center (now NCEI)"
+year = 2010
+title = "Central California 1 arc-second NAVD 88 coastal digital elevation model"
+kind = "data"
+in = "NOAA National Centers for Environmental Information, tsunami inundation DEMs"
+url = "https://www.ngdc.noaa.gov/thredds/fileServer/regional/central_california_1_navd88_2010.nc"
+note = "About 30 m, WGS84, NAVD88; -124.0 to -121.85, 37.0 to 38.75 N: the Farallones and the shelf break. netCDF, 195 MB. A MHW version is also published. How it was made: ref:ncei_sfbay_dem. Not subject to copyright in the US; not for navigation."
+checked = "NCEI metadata (the MHW twin, gov.noaa.ngdc.mgg.dem:739) and file (HTTP 200, size), 29 Nov 2026"
+
+[ncei_sfbay_dem]
+authors = "Carignan, K. S., Taylor, L. A., Eakins, B. W., Friday, D. Z., Grothe, P. R., and Love, M."
+year = 2011
+title = "Digital elevation models of central California and San Francisco Bay: procedures, data sources and analysis"
+kind = "report"
+in = "NOAA Technical Memorandum NESDIS NGDC-52"
+url = "https://www.ngdc.noaa.gov/mgg/dat/dems/regional_tr/san_francisco_13_navd88_2010.pdf"
+note = "The San Francisco Bay 1/3 arc-second DEMs (about 10 m; MHW and NAVD 88 versions, 785 MB netCDF each; -123.30 to -121.85, 37.32 to 38.48 N, no Delta past Suisun Bay) and the Central California 1 arc-second DEM. The 1/3 arc-second grid is confirmed, not used: BlueTopo is newer over the same water."
+checked = "Report and both files (HTTP 200, size), 29 Nov 2026"
+
+[ncei_cudem]
+authors = "NOAA National Centers for Environmental Information, and CIRES"
+year = 2014
+title = "Continuously Updated Digital Elevation Model (CUDEM): 1/9 arc-second resolution bathymetric-topographic tiles"
+kind = "data"
+in = "NOAA NCEI; NOAA Digital Coast (dataset 8483)"
+doi = "10.25921/ds9v-ky35"
+note = "About 3 m (0.0000309 degrees), NAD83, NAVD88, 0.25 degree GeoTIFF tiles of 124-223 MB; the San Francisco tiles are versions 2022v1 and 2023v1, Marin and Point Reyes 2025v1. No tile at the Farallones (37.50-37.75 N, -123.25 to -122.75) and none east of -121.75. Not subject to copyright in the US. Confirmed, not used (regions/sf-bay-delta/seabed.toml says why)."
+checked = "Tile index and URL list on the NOAA coastal lidar bucket, metadata XML, 29 Nov 2026"
+
+[usgs_coned_sfbay]
+authors = "U.S. Geological Survey, Earth Resources Observation and Science Center"
+year = 2013
+title = "Topobathymetric Elevation Model of San Francisco Bay Area, California (CoNED)"
+kind = "data"
+in = "U.S. Geological Survey Coastal National Elevation Database"
+url = "https://www.usgs.gov/land-resources/eros/coned/science/topobathymetric-elevation-model-san-francisco-bay-area-california"
+note = "2 m, NAD83 UTM 10, NAVD88 (as for all CoNED models), 42 sources 1922-2010; -123.298 to -121.851, 37.320 to 38.473 N, so no Delta. One 12.4 GB zip. Public domain. Confirmed, not used."
+checked = "Programme page, FGDC metadata and the zip's size (HTTP HEAD), 29 Nov 2026"
+
+[fregoso2017]
+authors = "Fregoso, T. A., Wang, R.-F., Ateljevich, E., and Jaffe, B. E."
+year = 2017
+title = "San Francisco Bay-Delta bathymetric/topographic digital elevation model (DEM)"
+kind = "data"
+in = "U.S. Geological Survey data release (with Open-File Report 2017-1067)"
+doi = "10.5066/F7GH9G27"
+note = "10 m, NAD83 UTM 10, NAVD88; -122.768 to -121.199, 37.364 to 38.800 N: the Bay, the whole Delta and the Gate. Public domain. ScienceBase refuses scripted downloads (HTTP 403), so DWR's 4.3, built on it, is used (ref:dwr_baydelta_dem)."
+checked = "USGS CMGDS metadata page read; ScienceBase download refused (403) to curl and Python, 29 Nov 2026"
+
+[barnard2006]
+authors = "Barnard, P. L., Hanes, D. M., Kvitek, R. G., and Iampietro, P. J."
+year = 2006
+title = "Sand waves at the mouth of San Francisco Bay, California"
+kind = "report"
+in = "U.S. Geological Survey Scientific Investigations Map 2944"
+url = "https://pubs.usgs.gov/sim/2006/2944/"
+note = "CSUMB multibeam of 2004-2005 over 154 square km on a 2 m grid: sand waves up to about 10 m high (map sheets only; the survey is in the CSMP Offshore of San Francisco grid, ref:csmp_ds781)."
+checked = "Publication page read, 29 Nov 2026"
+
+[noaa_coops_datums]
+authors = "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)"
+year = 2026
+title = "Datums for station 9414290, San Francisco, CA (epoch 1983-2001)"
+kind = "data"
+in = "NOAA Tides and Currents, metadata API"
+url = "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric"
+note = "Above station datum, m: MHHW 3.602, MHW 3.416, MSL 2.773, MLLW 1.822, NAVD88 1.804; so MLLW is 0.018 m and MSL 0.969 m above NAVD88 at the Gate."
+checked = "Read from the API, 29 Nov 2026"
+
+[noaa_enc]
+authors = "NOAA Office of Coast Survey"
+year = 2026
+title = "NOAA Electronic Navigational Charts (ENC), S-57, and the ENC product catalogue"
+kind = "data"
+in = "NOAA Office of Coast Survey"
+url = "https://www.charts.noaa.gov/ENCs/ENCs.shtml"
+note = "US Government works, free to use and redistribute (the cells' USERAGREEMENT.TXT); redistributed ENC data are not official NOAA ENCs and not for navigation. Each cell's edition, update and dates from the catalogue (https://www.charts.noaa.gov/ENCs/ENCProdCat.xml). The San Francisco approaches were reschemed onto NOAA's regular grid (US3CA1Gx, US4CA1Ax and 2Bx-2Dx, US5OAKxx); US3CA14M, US4CA11M and US5CA16M are cancelled."
+checked = "Catalogue (28 Nov 2026 edition) read and each cell's zip fetched and read, 29 Nov 2026"
+
+[iho_s57]
+authors = "International Hydrographic Organization"
+year = 2000
+title = "IHO Transfer Standard for Digital Hydrographic Data, S-57 Edition 3.1, Appendix A: IHO Object Catalogue"
+kind = "standard"
+in = "International Hydrographic Bureau, Monaco"
+url = "https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf"
+note = "The object classes (TSSLPT, PRCARE, ACHARE, FAIRWY, DRGARE, WRECKS, OBSTRN and the rest) and their attributes' coded values, as GDAL's S-57 driver carries them (s57objectclasses.csv, s57attributes.csv)."
+checked = "Class codes checked against GDAL's s57objectclasses.csv and the cells read, 29 Nov 2026"
+
+[onms_gfnms]
+authors = "NOAA Office of National Marine Sanctuaries"
+year = 2015
+title = "Greater Farallones National Marine Sanctuary boundary (GIS polygon)"
+kind = "data"
+in = "NOAA Office of National Marine Sanctuaries, GIS data"
+url = "https://sanctuaries.noaa.gov/library/imast_gis.html"
+note = "gfnms_py2.zip (2.4 MB): shapefile and KML of 10 Jun 2015, NAD83 geographic, 3,295 square miles: the boundary as expanded in 2015 (formerly the Gulf of the Farallones sanctuary). 'Not for legal use'; a US Government work. Cordell Bank (cbnms_py2.zip) and Monterey Bay (mbnms_py2.zip) are on the same page."
+checked = "File fetched and read, 29 Nov 2026"
+
+[noaa_esi_centralcal]
+authors = "NOAA Office of Response and Restoration"
+year = 2006
+title = "Sensitivity of Coastal Environments and Wildlife to Spilled Oil: Central California (Environmental Sensitivity Index, second edition)"
+kind = "data"
+in = "NOAA Office of Response and Restoration, ESI maps and GIS data"
+url = "https://response.restoration.noaa.gov/oil-and-chemical-spills/oil-spills/download-esi-maps-and-gis-data"
+note = "Shoreline classes used: 1A, 1B, 2A, 3A, 4, 5, 6A, 6B, 6D, 7, 8A, 8B, 8C, 9A, 10A, 10B, 10D; -123.5 to -120.375, 34.217 to 38.125 N: Point Reyes to Pescadero. File geodatabase (CentralCal_2006_GDB.zip, 15.6 MB) and shapefiles (32 MB). The Bay's own atlas is San Francisco Bay 1998. No use constraints, but not for navigation. For the phase 5 wreck's stranding (#114); not drawn yet."
+checked = "Download page and metadata PDF read; files HTTP 200, 29 Nov 2026"
+
 [fingas2013]
 authors = "Fingas, M. F."
 year = 2013
