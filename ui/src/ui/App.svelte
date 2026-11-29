@@ -558,7 +558,7 @@
     <div>
       <h1>{text.title}</h1>
       <p class="disclaimer">{text.disclaimer}</p>
-      <p class="pages"><a href={`review.html?region=${region}`}>{text.review_nav}</a> <a href={`editor.html?region=${region}`}>{text.editor_nav}</a></p>
+      <p class="pages"><a href={`validation/?region=${region}`}>{text.review_nav}</a> <a href={`editor/?region=${region}`}>{text.editor_nav}</a></p>
     </div>
   </header>
 

@@ -151,13 +151,16 @@ With temperature or salinity chosen, an "In the Bay, at" control picks the Bay's
 - Chart overlays (issue #108): from NOAA's electronic navigational charts (tools/enc.py), the shipping lanes and precautionary area, anchorages and the main channel; wrecks and obstructions, each with what its chart says of it; and the marine sanctuary's boundary. Each feature names its chart's edition. Not for navigation.
 - Map style: dark, or light (issue #107), the visitor's choice, kept between visits. Aerial imagery is not built.
 
-Two pages beside the map, one per region (issue #131):
-- **How the forecasts did** (`review.html`). Each night's scores of every day's forecast of every later day, at every check point (`validation/forecasts.json`), are drawn as a matrix of the day made against the day forecast. Each square is coloured by skill against persistence, or against the source model where the reach publishes one, or by bias or RMS error. The page also shows skill by how far ahead, station by station, and which model version made each day's forecasts. Below these are the experiments, each station run as it was and without the intervention against the measurements, and the region's other checks, its dye clouds among them.
-- **The model editor** (`editor.html`). The model alone, as its lines, junctions and meshes, with no basemap and no water moving. Picking a block opens its descriptor:
+Two pages per region, beside its map and linked from the map's header (issue #131; decided by the owner 29 Nov 2026). Each loads only its own region's files.
+- **How the forecasts did** (`/sturgeon/<region>/validation/`). Each night's scores of every day's forecast of every later day, at every check point (`validation/forecasts.json`), are drawn as a matrix of the day made against the day forecast. Each square is coloured by skill against persistence, or against the source model where the reach publishes one, or by bias or RMS error. The page also shows skill by how far ahead, station by station, and which model version made each day's forecasts. Below these are the experiments, each station run as it was and without the intervention against the measurements, and the region's other checks, its dye clouds among them.
+- **The model editor** (`/sturgeon/<region>/editor/`). The model alone, with no basemap and no water moving. Its layout is geographic, the lines, junctions and meshes where they are; a toggle switches it to a schematic graph, pushed apart where it crowds (the Delta's interior). Picking a block opens its descriptor:
   - For each process, the law it uses, which can be changed to another the maths register allows for that kind of water.
   - Every value, shown with its source; editing one marks it as a departure.
   - Where each port's inputs come from.
-  Edits are saved as a what-if specification (docs/format.md, "Model edits"). Running one waits on run-on-request (#130), and the page says so.
+  What anyone can do with the edits, all in their own browser:
+  - save them as a what-if file (docs/format.md, "Model edits");
+  - propose them as a change: a patch to the region's data, ready for a pull request, every changed value noted with its old value and sources.
+  Only the owner, with a key kept in their browser, can send a what-if to the runner, which runs it as its own file set beside the live forecast (#130). The public puts no load on the runner.
 
 The legend follows the choice of colour. Everything in the forecast fades as certainty fades, whatever it is coloured by.
 

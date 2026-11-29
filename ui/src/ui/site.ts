@@ -1,17 +1,47 @@
-// What the review page and the model editor share with the map (#131): the
-// region a page shows (?region=, or the deployment's first, as App.svelte),
-// where its published files are, and the on-screen words. Display only.
+// What the validation page and the model editor share with the map (#131):
+// the region a page shows, where the app's and the region's published files
+// are, and the on-screen words. Display only.
+//
+// Each page lives in its own folder beside the map (`validation/`,
+// `editor/`), so a region's pages are /sturgeon/<region>/validation/ and
+// /sturgeon/<region>/editor/. The page's <meta name="fdmr-root"> says where
+// the app's root is from there.
 
 import text from "../../../text/en.json";
 
 export const params = new URLSearchParams(location.search);
-export const region = params.get("region") ?? "sf-bay-delta";
+const rootMeta = document.querySelector('meta[name="fdmr-root"]')?.getAttribute("content") ?? "./";
+/** The app's root folder: where index.html, blocks.json and data/ are. */
+export const ROOT = new URL(rootMeta, location.href).href;
+
+/** The page's own folder name and the path segment before it: /sturgeon/<segment>/<page>/. */
+function pathSegment(): string | null {
+  const parts = location.pathname.split("/").filter(Boolean);
+  const depth = rootMeta.split("/").filter((p) => p === "..").length;
+  return parts.length > depth ? parts[parts.length - 1 - depth] : null;
+}
+
+/** The region shown: ?region=, else the one the deployment's path names (settleRegion), else the first. */
+export let region = params.get("region") ?? "sf-bay-delta";
+
+/** Settle the region from the path where the address gives none: the segment
+ * before the page is a region's id, or the end of one (bay-delta for sf-bay-delta). */
+export function settleRegion(ids: string[]): string {
+  if (params.get("region")) return region;
+  const seg = pathSegment();
+  const hit = seg ? ids.find((id) => id === seg) ?? ids.find((id) => id.endsWith(`-${seg}`)) : undefined;
+  if (hit) region = hit;
+  return region;
+}
 
 /** A published file of this region: data/<region>/<path>. */
-export const data = (path: string) => new URL(`data/${region}/${path}`, location.href).href;
+export const data = (path: string) => new URL(`data/${region}/${path}`, ROOT).href;
 
-/** A file the app itself carries (ui/public): blocks.json, validation.json, references.html. */
-export const own = (path: string) => new URL(path, location.href).href;
+/** A file the app itself carries (ui/public, or region-data/): blocks.json, validation.json, references.html. */
+export const own = (path: string) => new URL(path, ROOT).href;
+
+/** Another of the app's pages, for this region. */
+export const page = (path: string) => `${new URL(path, ROOT).href}?region=${encodeURIComponent(region)}`;
 
 export async function json<T>(url: string): Promise<T | null> {
   try {
@@ -30,7 +60,7 @@ export function t(key: string, fill: Record<string, string | number> = {}): stri
   return s;
 }
 
-/** A link to the same page for another region. */
+/** The same page for another region. */
 export const regionLink = (id: string) => {
   const q = new URLSearchParams(location.search);
   q.set("region", id);
