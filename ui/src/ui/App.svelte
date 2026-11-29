@@ -4,7 +4,7 @@
   import { onMount } from "svelte";
   import type { Map } from "maplibre-gl";
   import { connect } from "../compute-interface/connect";
-  import type { Frame, Layer, MassBalance, Ready, SubstanceFrame, Words } from "../compute-interface/messages";
+  import type { Frame, Layer, MassBalance, Phases, Ready, SubstanceFrame, Words } from "../compute-interface/messages";
   import text from "../../../text/en.json";
   import type { Catchment, FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
   import { Reach } from "./reach";
@@ -79,6 +79,17 @@
       }
     }
   }
+  /** The release run again from each quarter of a tide (#114), once asked for. */
+  let phases = $state<Phases | null>(null);
+  let phasesRunning = $state(false);
+  function comparePhases() {
+    phasesRunning = true;
+    phases = null;
+    engine.send({ type: "phases", hours: 48 });
+  }
+  $effect(() => {
+    if (phases) phasesRunning = false;
+  });
   /** What a release does in the water (#111): 0 as its substance does, 1 dissolves, 2 floats, 3 sinks. */
   let behaves = $state(0);
   // Phones get the depth mean only (decided 27 Nov 2026, #111): the views' files are too heavy there.
@@ -533,6 +544,7 @@
         ready = r;
         t = r.now;
       } else if (r.type === "frame") onFrame(r);
+      else if (r.type === "phases") phases = r;
       else error = r.message;
     });
     try {
@@ -734,6 +746,22 @@
         </div>
         {#if b.arrivals.length}
           <div class="balance">{text.first_ashore}: {#each b.arrivals as a, i}{i ? " · " : ""}{a.beach} {fmt(a.t)} ({a.kg.toFixed(1)} kg){/each}</div>
+        {/if}
+        {#if releasedDef?.floats && b.mouth && !phone}
+          <div class="balance">
+            <button onclick={comparePhases} disabled={phasesRunning}>{phasesRunning ? text.phases_running : text.phases_run}</button>
+            {#if phases}
+              <table class="phases">
+                <thead><tr><th>{text.phases_start}</th><th>{text.mass_afloat}</th><th>{text.mass_to_air}</th><th>{text.mass_ashore}</th><th>{text.mass_entered.replace("{mouth}", b.mouth)}</th><th>{text.mass_to_ocean}</th><th>{text.first_ashore}</th></tr></thead>
+                <tbody>
+                {#each phases.rows as p}
+                  <tr><td>{fmt(p.start)}</td><td>{p.afloat.toFixed(0)}</td><td>{p.toAir.toFixed(0)}</td><td>{p.ashore.toFixed(0)}</td><td>{p.entered.toFixed(0)}</td><td>{p.toOcean.toFixed(0)}</td><td>{p.first ? `${p.first.beach}, ${fmt(p.first.t)}` : "-"}</td></tr>
+                {/each}
+                </tbody>
+              </table>
+              <span class="unit">{text.phases_note.replace("{hours}", String(phases.hours))}</span>
+            {/if}
+          </div>
         {/if}
         {#if substance && releasedDef}
           {@const s = substance}

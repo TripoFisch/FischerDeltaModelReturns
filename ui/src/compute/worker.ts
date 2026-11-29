@@ -1266,6 +1266,28 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         for (const net of nets) net.engine?.set_net_flow(netFlow);
         for (const m of meshes) m.engine?.set_net_flow(netFlow);
         break;
+      case "phases": {
+        // The mesh release run again from each quarter of the M2 tide (12.42 h) after its start (#114).
+        const m = meshes.find((x) => x.releases.length);
+        if (!m) break;
+        const saved = m.releases.map((x) => ({ ...x }));
+        const t0 = Math.min(...saved.map((x) => x.start));
+        const now = engine ? engine.time() : t0;
+        const rows = [];
+        for (let k = 0; k < 4; k++) {
+          const dt = (k * 12.4206 * 3600) / 4;
+          m.releases = saved.map((x) => ({ ...x, start: x.start + dt }));
+          build(t0 + dt);
+          run(t0 + dt + r.hours * 3600);
+          const b = massBalance(region!);
+          rows.push({ start: t0 + dt, afloat: b.afloat, toAir: b.toAir, ashore: b.ashore.reduce((a, v) => a + v, 0),
+            inside: b.inside, entered: b.entered, toOcean: b.toOcean, first: b.arrivals[0] ? { beach: b.arrivals[0].beach, t: b.arrivals[0].t } : null });
+        }
+        m.releases = saved;
+        build(now);
+        post({ type: "phases", hours: r.hours, rows });
+        break;
+      }
       case "view":
         particleView = r.view;
         if (particleView !== 1) await loadViews();

@@ -48,6 +48,8 @@ export type Request = { seq?: number } & (
   /** The currents the flow particles move in, in a mesh reach that publishes
    * views (#111): 1 the depth mean, 2 the surface, 3 near the bed. */
   | { type: "view"; view: number }
+  /** The release on a mesh run again from each quarter of a tide (#114), `hours` each: which tide is worst. */
+  | { type: "phases"; hours: number }
   /** Show this part of the substance released (its `parts`, by `engine` number). */
   | { type: "part"; part: number }
   | { type: "clear" }
@@ -344,4 +346,12 @@ export interface Failed {
   message: string;
 }
 
-export type Reply = Ready | Frame | Failed;
+/** The release run again from each quarter of a tide (#114): what became of it after `hours`. */
+export interface Phases {
+  type: "phases";
+  hours: number;
+  rows: { start: number; afloat: number; toAir: number; ashore: number; inside: number; entered: number; toOcean: number;
+    first: { beach: string; t: number } | null }[];
+}
+
+export type Reply = Ready | Frame | Failed | Phases;
