@@ -7,14 +7,16 @@
   // specification (docs/format.md, "Model edits"): anyone can download it, or
   // turn it into a patch to the region's data for a pull request; only the
   // owner, with a key kept in this browser, can send it to the runner, which
-  // runs it beside the live forecast (#130 builds that side).
+  // runs it beside the live forecast (#130, fdmr_runner.whatif). Events (a
+  // dam's release set, an island's levee breached) are added here too: they
+  // change no block, and run only as a what-if.
   import { onMount } from "svelte";
   import { Map as MapLibre, setWorkerUrl, type ExpressionSpecification, type GeoJSONSource } from "maplibre-gl";
   import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
   import "maplibre-gl/dist/maplibre-gl.css";
   import type { LineGeometry, MeshGeometry, NetworkGeometry } from "../../compute-interface/format";
   import { data, json, own, page, region, regionLink, settleRegion, sourceLink, t, type ModelVersion } from "../site";
-  import { choices, editKey, features, whatIf, type Block, type Blocks, type Edit, type Feature, type ValueRow } from "./model";
+  import { choices, editKey, features, islands as readIslands, isScenario, releaseReaches, whatIf, type Block, type Blocks, type Edit, type Feature, type Island, type ValueRow } from "./model";
   import { proposal } from "./patch";
   import { graph as toGraph, relax, type Graph } from "./schematic";
   import Schematic from "./Schematic.svelte";
@@ -45,10 +47,40 @@
   let keyOpen = $state(false);
   let keyDraft = $state("");
   let sending = $state<string | null>(null);
+  let problems = $state<string[]>([]);
+  // Events a what-if can add (#130): the reaches whose dam release can be set, and the islands whose levee can be breached.
+  let releasable = $state<{ reach: string; gauge: string }[]>([]);
+  let breachable = $state<Island[]>([]);
+  // Number fields bind as numbers (null when blank), times as "YYYY-MM-DDTHH:MM" read as UTC.
+  let release = $state<{ reach: string; flow: number | null; from: string; to: string }>({ reach: "", flow: null, from: "", to: "" });
+  let breach = $state<{ island: string; at: string; width: number | null; invert: number | null }>({ island: "", at: "", width: null, invert: null });
+  // The what-ifs the runner has published for this region (data/<region>/whatif/index.json), newest first.
+  let runs = $state<{ id: string; title: string; finished?: string; edits?: number }[]>([]);
+  // The what-if sent last from this browser, followed until it is done (its status is public, by its id).
+  interface Job {
+    id: string;
+    statusUrl: string;
+    title: string;
+    status: string;
+    started?: string;
+    finished?: string;
+    seconds?: number;
+    published?: string;
+    error?: string;
+    outcomes?: { edit: string; made: boolean; how?: string; why?: string }[];
+    checked?: string;
+  }
+  let job = $state<Job | null>(null);
+  const JOB = () => `fdmr-whatif-job-${region}`;
+  // The left column stops above the bar at the foot, however tall the bar grows.
+  let footHeight = $state(108);
+  const POLL_MS = 45_000; // the runner asks for a check every 30 to 60 s: a run that reaches the Delta takes up to an hour
 
   const regionBlocks = $derived(blocks?.regions[region]?.blocks ?? []);
   const block = $derived(regionBlocks.find((b) => b.id === selected) ?? null);
-  const edited = $derived(new Set(Object.values(edits).map((e) => e.block)));
+  // A block edited, or the reach whose dam release an event sets.
+  const reachBlock = $derived(new Map(regionBlocks.filter((b) => b.reach).map((b) => [b.reach!, b.id])));
+  const edited = $derived(new Set(Object.values(edits).flatMap((e) => (!isScenario(e) ? [e.block] : e.change === "dam-release" ? [reachBlock.get(e.reach) ?? ""] : []))));
   const count = $derived(Object.keys(edits).length);
 
   // The palette's instrument colours: the model in Dolphin grey on Obsidian,
@@ -90,9 +122,11 @@
     settleRegion(Object.keys(b?.regions ?? {}));
     edits = JSON.parse(localStorage.getItem(store()) ?? "{}");
     editsLoaded = true;
-    const ix = await json<{ cycle: string; model_version: ModelVersion; reaches: { id: string; kind?: string; dims?: number }[] }>(data("current/index.json"));
+    const ix = await json<{ cycle: string; model_version: ModelVersion; reaches: { id: string; kind?: string; dims?: number }[]; handoffs?: { from: string; to: string; at_m?: number }[] }>(data("current/index.json"));
     blocks = b;
     index = ix;
+    resumeJob();
+    void loadEvents(ix);
     if (!b || !b.regions[region]) {
       problem = t("editor_no_blocks");
       return;
@@ -265,25 +299,130 @@
     download(name, out.text, "text/x-diff");
     saved = t("editor_proposed", { name, n: out.applied, m: out.manual.length });
   }
-  // The runner's endpoint for a what-if (#130 defines its side): POST the specification, the owner's key as a bearer token.
+  // --- Events (#130) ---------------------------------------------------------------------------
+  /** What the region lets a what-if do to it: its release reaches (region.toml) and its islands (islands.toml). */
+  async function loadEvents(ix: { cycle?: string; handoffs?: { from: string; to: string; at_m?: number }[] } | null) {
+    const text = async (p: string) => {
+      try {
+        const r = await fetch(own(p), { cache: "no-store" });
+        return r.ok ? await r.text() : null;
+      } catch {
+        return null;
+      }
+    };
+    const [rt, it, list] = await Promise.all([
+      text(`region-data/${region}/region.toml`),
+      text(`region-data/${region}/islands.toml`),
+      json<{ whatifs?: { id: string; title: string; finished?: string; edits?: number }[] }>(data("whatif/index.json")),
+    ]);
+    const joins = new Set((ix?.handoffs ?? []).filter((h) => h.at_m !== undefined).map((h) => h.from));
+    releasable = rt ? releaseReaches(rt, joins) : [];
+    breachable = it ? readIslands(it) : [];
+    runs = list?.whatifs ?? [];
+    const from = (ix?.cycle ?? new Date().toISOString()).slice(0, 16);
+    release = { reach: releasable[0]?.reach ?? "", flow: null, from, to: "" };
+    breach = { island: breachable[0]?.id ?? "", at: from, width: null, invert: null };
+  }
+  /** A time typed as UTC (datetime-local, read as UTC) in the specification's form. */
+  const utc = (v: string) => (v ? `${v.slice(0, 16)}Z` : "");
+  const given = (v: number | null | undefined) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
+  function addRelease() {
+    const flow = given(release.flow);
+    if (!release.reach || !release.from || flow === undefined || flow < 0 || flow > 20_000) return;
+    const e: Edit = { change: "dam-release", reach: release.reach, flow_m3s: flow, from: utc(release.from), to: release.to ? utc(release.to) : null };
+    edits = { ...edits, [editKey(e)]: e };
+  }
+  function addBreach() {
+    if (!breach.island || !breach.at) return;
+    const w = given(breach.width), z = given(breach.invert);
+    const e: Edit = { change: "levee-breach", island: breach.island, at: utc(breach.at), ...(w !== undefined && w > 0 ? { width_m: w } : {}), ...(z !== undefined ? { invert_m: z } : {}) };
+    edits = { ...edits, [editKey(e)]: e };
+  }
+  const islandName = (id: string) => breachable.find((i) => i.id === id)?.name ?? id;
+  const breachIsland = $derived(breachable.find((i) => i.id === breach.island));
+
+  // --- Sending to the runner (#130, docs/format.md "Model edits") -------------------------------
+  // POST the specification with the owner's key as a bearer token; the runner queues it and says where its status is.
   const ENDPOINT = own("runner/whatif");
   async function send() {
     if (!blocks || !ownerKey) return;
     const spec = whatIf(region, title.trim() || t("editor_untitled"), blocks, { cycle: index?.cycle, model_version: index?.model_version }, Object.values(edits));
     sending = t("editor_sending");
+    problems = [];
     try {
       const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${ownerKey}` }, body: JSON.stringify(spec) });
-      if (r.status === 404 || r.status === 405) sending = t("editor_send_not_yet");
-      else if (r.status === 401 || r.status === 403) sending = t("editor_send_refused");
-      else if (!r.ok) sending = t("editor_send_failed", { status: r.status });
-      else {
-        const body = (await r.json().catch(() => ({}))) as { id?: string; status?: string };
-        sending = t("editor_sent", { id: body.id ?? "?", status: body.status ?? "queued" });
-      }
+      const body = (await r.json().catch(() => ({}))) as { id?: string; status?: string; status_url?: string; error?: string; problems?: string[] };
+      if (r.status === 202 && body.id) {
+        sending = null;
+        follow({ id: body.id, statusUrl: body.status_url ?? `runner/whatif/${body.id}`, title: spec.title, status: body.status ?? "queued" });
+      } else if (r.status === 400) {
+        sending = t("editor_send_invalid");
+        problems = body.problems?.length ? body.problems : [body.error ?? String(r.status)];
+      } else if (r.status === 401 || r.status === 403) sending = t("editor_send_refused");
+      else if (r.status === 404 || r.status === 405) sending = t("editor_send_not_yet");
+      else if (r.status === 411 || r.status === 413) sending = t("editor_send_too_big");
+      else if (r.status === 429) sending = t("editor_send_busy");
+      else sending = t("editor_send_failed", { status: r.status });
     } catch {
-      sending = t("editor_send_not_yet");
+      sending = t("editor_send_unreached");
     }
   }
+  let pollTimer: ReturnType<typeof setTimeout> | null = null;
+  /** Follow a what-if sent: kept in this browser, so a reload carries on following it. */
+  function follow(j: Job) {
+    job = j;
+    localStorage.setItem(JOB(), JSON.stringify(j));
+    if (pollTimer) clearTimeout(pollTimer);
+    if (j.status === "queued" || j.status === "running") pollTimer = setTimeout(check, POLL_MS);
+  }
+  async function check() {
+    pollTimer = null;
+    if (!job) return;
+    const r = await fetch(own(job.statusUrl), { cache: "no-store" }).catch(() => null);
+    if (r?.status === 404) {
+      follow({ ...job, status: "lost" });
+      return;
+    }
+    const s = r?.ok ? ((await r.json().catch(() => null)) as Record<string, unknown> | null) : null;
+    if (!s) {
+      follow(job); // not reached this time: ask again later
+      return;
+    }
+    const str = (k: string) => (typeof s[k] === "string" ? (s[k] as string) : undefined);
+    follow({
+      ...job,
+      status: str("status") ?? job.status,
+      started: str("started"),
+      finished: str("finished"),
+      seconds: typeof s.seconds === "number" ? s.seconds : undefined,
+      published: str("published"),
+      error: str("error"),
+      outcomes: Array.isArray(s.edits) ? (s.edits as Job["outcomes"]) : job.outcomes,
+      checked: new Date().toISOString().slice(11, 16),
+    });
+    if (job?.status === "done") {
+      const list = await json<{ whatifs?: { id: string; title: string; finished?: string; edits?: number }[] }>(data("whatif/index.json"));
+      runs = list?.whatifs ?? runs;
+    }
+  }
+  function resumeJob() {
+    try {
+      const j = JSON.parse(localStorage.getItem(JOB()) ?? "null") as Job | null;
+      if (j?.id && j.statusUrl) {
+        job = j;
+        if (j.status === "queued" || j.status === "running") void check();
+      }
+    } catch {
+      localStorage.removeItem(JOB());
+    }
+  }
+  function dismissJob() {
+    if (pollTimer) clearTimeout(pollTimer);
+    job = null;
+    localStorage.removeItem(JOB());
+  }
+  /** The map, opened on a what-if's file set. */
+  const whatifLink = (id: string) => `${page("")}&whatif=${encodeURIComponent(id)}`;
   function saveKey() {
     ownerKey = keyDraft.trim();
     if (ownerKey) localStorage.setItem(KEY, ownerKey);
@@ -292,8 +431,11 @@
     keyOpen = false;
   }
   const blockName = (id: string) => regionBlocks.find((b) => b.id === id)?.name ?? id;
+  const when = (iso: string) => iso.replace("T", " ").replace(/Z$/, " UTC");
   const editText = (e: Edit) =>
-    e.change === "law" ? t("editor_edit_law", { process: e.process, from: e.published, to: e.to })
+    e.change === "dam-release" ? t("editor_edit_release", { flow: e.flow_m3s.toLocaleString("en-US"), from: when(e.from), to: e.to ? when(e.to) : t("editor_release_to_end") })
+    : e.change === "levee-breach" ? t("editor_edit_breach", { at: when(e.at) }) + (e.width_m !== undefined || e.invert_m !== undefined ? ` (${[e.width_m !== undefined ? `${e.width_m} m wide` : "", e.invert_m !== undefined ? `bottom ${e.invert_m} m` : ""].filter(Boolean).join(", ")})` : "")
+    : e.change === "law" ? t("editor_edit_law", { process: e.process, from: e.published, to: e.to })
     : e.change === "value" ? t("editor_edit_value", { name: e.name })
     : t("editor_edit_port", { port: e.port, q: e.quantity, to: e.to });
 </script>
@@ -304,7 +446,7 @@
     <Schematic graph={schematic} {selected} {edited} colours={C} right={selected ? Math.min(450, innerWidth / 3) : 0} onpick={(b) => (selected = b)} onhover={(b) => (hover = b)} />
   {/if}
 
-  <div class="left">
+  <div class="left" style:bottom={`${footHeight + 22}px`}>
   <header class="card">
     <h1>{t("editor_title")}</h1>
     <p>{t("editor_intro")}</p>
@@ -334,6 +476,51 @@
       {/each}
     </ul>
   </nav>
+
+  {#if releasable.length || breachable.length || runs.length}
+    <section class="events card" aria-label={t("editor_events")}>
+      {#if releasable.length || breachable.length}
+        <h2>{t("editor_events")}</h2>
+        <p class="hint">{t("editor_events_hint")}</p>
+      {/if}
+      {#if releasable.length}
+        <details>
+          <summary>{t("editor_release")}</summary>
+          <div class="form">
+            <label>{t("editor_release_reach")}
+              <select bind:value={release.reach}>{#each releasable as r}<option value={r.reach}>{blockName(reachBlock.get(r.reach) ?? r.reach)} ({r.gauge})</option>{/each}</select></label>
+            <label>{t("editor_release_flow")}<input type="number" min="0" max="20000" step="any" bind:value={release.flow} /></label>
+            <label>{t("editor_release_from")}<input type="datetime-local" bind:value={release.from} /></label>
+            <label>{t("editor_release_to")}<input type="datetime-local" bind:value={release.to} /></label>
+            <button onclick={addRelease} disabled={given(release.flow) === undefined || !release.from}>{t("editor_release_add")}</button>
+          </div>
+          <p class="hint">{t("editor_release_note")}</p>
+        </details>
+      {/if}
+      {#if breachable.length}
+        <details>
+          <summary>{t("editor_breach")}</summary>
+          <div class="form">
+            <label>{t("editor_breach_island")}
+              <select bind:value={breach.island}>{#each breachable as i}<option value={i.id}>{i.name}</option>{/each}</select></label>
+            <label>{t("editor_breach_at")}<input type="datetime-local" bind:value={breach.at} /></label>
+            <label>{t("editor_breach_width")}<input type="number" min="1" step="any" bind:value={breach.width} placeholder={breachIsland?.width_m !== undefined ? String(breachIsland.width_m) : ""} /></label>
+            <label>{t("editor_breach_invert")}<input type="number" step="any" bind:value={breach.invert} placeholder={breachIsland?.invert_m !== undefined ? String(breachIsland.invert_m) : ""} /></label>
+            <button onclick={addBreach} disabled={!breach.at}>{t("editor_breach_add")}</button>
+          </div>
+          <p class="hint">{t("editor_breach_note")}</p>
+        </details>
+      {/if}
+      {#if runs.length}
+        <h2>{t("editor_runs")}</h2>
+        <ul class="runs">
+          {#each runs.slice(0, 5) as w (w.id)}
+            <li><a href={whatifLink(w.id)}>{w.title || w.id}</a>{#if w.finished}<small>{when(w.finished)}</small>{/if}</li>
+          {/each}
+        </ul>
+      {/if}
+    </section>
+  {/if}
   </div>
 
   {#if hover && hover !== selected}
@@ -424,13 +611,16 @@
     </aside>
   {/if}
 
-  <footer class="bar card">
+  <footer class="bar card" bind:clientHeight={footHeight}>
     <div class="count">
       {#if count}
         <b>{t("editor_count", { n: count })}</b>
         <ul class="edits">
           {#each Object.entries(edits) as [k, e] (k)}
-            <li><button class="link" onclick={() => pickBlock(e.block)}>{blockName(e.block)}</button>: {editText(e)} <button class="x" onclick={() => undo(k)} aria-label={t("editor_undo")}>×</button></li>
+            <li>
+              {#if !isScenario(e)}<button class="link" onclick={() => pickBlock(e.block)}>{blockName(e.block)}</button>{:else if e.change === "dam-release"}<button class="link" onclick={() => pickBlock(reachBlock.get(e.reach) ?? e.reach)}>{blockName(reachBlock.get(e.reach) ?? e.reach)}</button>{:else}<b>{islandName(e.island)}</b>{/if}: {editText(e)}
+              <button class="x" onclick={() => undo(k)} aria-label={t("editor_undo")}>×</button>
+            </li>
           {/each}
         </ul>
       {:else}
@@ -444,8 +634,34 @@
       {#if ownerKey}<button class="send" disabled={!count} onclick={send}>{t("editor_send")}</button>{/if}
       {#if count}<button onclick={() => (edits = {})}>{t("editor_clear")}</button>{/if}
     </div>
+    {#if job}
+      <div class="job" aria-live="polite">
+        <p>
+          <b>{t("editor_job", { title: job.title, id: job.id })}</b>
+          {#if job.status === "queued"}{t("editor_job_queued")}
+          {:else if job.status === "running"}{t("editor_job_running", { started: job.started ? when(job.started) : "" })}
+          {:else if job.status === "done"}{t("editor_job_done", { min: job.seconds !== undefined ? Math.max(1, Math.round(job.seconds / 60)) : "?" })} <a href={whatifLink(job.id)}>{t("editor_job_open")}</a>
+          {:else if job.status === "failed"}{t("editor_job_failed", { error: job.error ?? "" })}
+          {:else if job.status === "lost"}{t("editor_job_lost")}
+          {:else}{job.status}{/if}
+          {#if job.checked && (job.status === "queued" || job.status === "running")}<small>{t("editor_job_checked", { at: job.checked })}</small>{/if}
+          <button class="link" onclick={dismissJob}>{t("editor_job_dismiss")}</button>
+        </p>
+        {#if job.outcomes?.length && job.status !== "queued" && job.status !== "running"}
+          <ul class="outcomes">
+            {#each job.outcomes as o}<li class:not={!o.made}><b>{o.made ? t("editor_job_made") : t("editor_job_not_made")}</b> {o.edit}{o.how || o.why ? `: ${o.how ?? o.why}` : ""}</li>{/each}
+          </ul>
+        {/if}
+      </div>
+    {/if}
+    {#if problems.length}
+      <div class="problems" role="alert">
+        <p>{sending}</p>
+        <ul>{#each problems as p}<li>{p}</li>{/each}</ul>
+      </div>
+    {/if}
     <p class="note">
-      {sending ?? saved ?? (ownerKey ? t("editor_run_note_owner") : t("editor_run_note"))}
+      {(problems.length ? null : sending) ?? saved ?? (ownerKey ? t("editor_run_note_owner") : t("editor_run_note"))}
       {#if !keyOpen}
         <button class="link" onclick={() => (keyOpen = true)}>{ownerKey ? t("editor_key_change") : t("editor_key_owner")}</button>
       {:else}
@@ -468,6 +684,25 @@
   .layout button { font: inherit; font-size: 0.8rem; background: transparent; color: var(--ink); border: 0; padding: 0.25rem 0.7rem; cursor: pointer; }
   .layout button.on { background: var(--chosen); }
   .key { display: inline-flex; gap: 0.4rem; align-items: center; margin-left: 0.6rem; }
+  .events { align-self: flex-start; width: 17rem; box-sizing: border-box; flex: 0 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+  .events h2 { font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); margin: 0.2rem 0 0.3rem; }
+  .events details { margin: 0.35rem 0; }
+  .events summary { cursor: pointer; font-size: 0.85rem; }
+  .events .form { display: grid; gap: 0.35rem; margin: 0.45rem 0 0.2rem; font-size: 0.8rem; }
+  .events .form label { display: grid; gap: 0.15rem; }
+  .events .form input, .events .form select { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; background: var(--ground); color: var(--ink); border: 1px solid var(--dolphin-500); border-radius: 4px; padding: 0.2rem 0.35rem; }
+  .events .form button { justify-self: start; }
+  .runs { list-style: none; padding: 0; margin: 0.3rem 0 0; font-size: 0.8rem; }
+  .runs li { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.12rem 0; }
+  .runs small { color: var(--ink-muted, inherit); opacity: 0.7; }
+  .job { font-size: 0.82rem; margin: 0.3rem 0; }
+  .job p { margin: 0; }
+  .job small { opacity: 0.7; margin-left: 0.4rem; }
+  .outcomes, .problems ul { margin: 0.25rem 0 0.3rem; padding-left: 1.1rem; font-size: 0.8rem; }
+  .outcomes li.not b { color: #fa742a; }
+  .problems { font-size: 0.82rem; margin: 0.3rem 0; }
+  .problems p { margin: 0; }
+  .problems ul { color: #fa742a; }
   .key input { width: 14rem; font: inherit; font-size: 0.8rem; background: var(--dolphin-600); color: var(--ink); border: 1px solid var(--dolphin-500); border-radius: 4px; padding: 0.2rem 0.4rem; }
   button.send { border-color: var(--cadmium-signal); }
   .card { background: var(--ground-veil); border: 1px solid var(--dolphin-600); border-radius: 8px; padding: 0.7rem 0.9rem; }
@@ -479,7 +714,7 @@
   nav a.on { color: var(--ink); border-bottom: 2px solid var(--phosphor-gridline); }
   nav a:hover { text-decoration: underline; }
   .problem { color: var(--warn-on-dark) !important; }
-  .list { min-height: 0; overflow-y: auto; align-self: flex-start; max-width: 17rem; }
+  .list { min-height: min(9rem, 100%); flex: 0 1 auto; overflow-y: auto; align-self: flex-start; max-width: 17rem; }
   .list h2, .drawer h3 { font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); margin: 0 0 0.4rem; }
   .list ul { list-style: none; margin: 0; padding: 0; }
   .list button { width: 100%; text-align: left; font: inherit; font-size: 0.82rem; color: var(--ink); background: transparent; border: 0; border-left: 3px solid transparent; padding: 0.25rem 0.5rem; cursor: pointer; display: flex; justify-content: space-between; gap: 0.5rem; }
@@ -493,7 +728,7 @@
   .drawer h3 { margin-top: 1.3rem; }
   .close { position: absolute; top: 0.5rem; right: 0.6rem; font-size: 1.3rem; background: none; border: 0; color: var(--ink-muted); cursor: pointer; }
   .meta { font-size: 0.78rem; color: var(--ink-muted); margin: 0 0 0.3rem; overflow-wrap: anywhere; }
-  .meta a, .src a { color: var(--link-on-dark); }
+  .meta a, .src a, .job a, .runs a { color: var(--link-on-dark); }
   .hint { font-size: 0.76rem; color: var(--ink-muted); margin: 0 0 0.5rem; line-height: 1.4; }
   .law, .value, .supplied { border-left: 3px solid var(--dolphin-600); padding: 0.35rem 0 0.35rem 0.6rem; margin: 0 0 0.5rem; }
   .law.changed, .value.changed, .supplied.changed { border-left-color: var(--cadmium-signal-light); }

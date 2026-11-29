@@ -347,7 +347,7 @@ Only the owner can send it to the runner. The owner's key is entered once in the
 
 | The runner answers | Meaning | What the editor shows |
 |---|---|---|
-| `202` with `{"id", "status": "queued", "status_url"}` | Queued | That id and status |
+| `202` with `{"id", "status": "queued", "status_url"}` | Queued | That it is waiting, then follows it (below) |
 | `400` with `{"error", "problems": [...]}` | The specification is not valid | Its problems |
 | `401` or `403` | The key is missing or refused | That the key is refused |
 | `404` or `405` | No such endpoint | That the runner does not take what-ifs |
@@ -357,6 +357,19 @@ Only the owner can send it to the runner. The owner's key is entered once in the
 `GET runner/whatif/<id>` (`status_url`, relative to the app's root) gives the job's status; anyone may read it. Its fields are `id`, `status` (`queued`, `running`, `done`, `failed`), `region`, `title`, `received`, `edits` (how many), and then `started`; `finished` and `seconds`; with `done`, `published` (the file set's folder, relative to the app's root, such as `data/sf-bay-delta/whatif/<id>/current/`) and `edits` (each edit's outcome, below); with `failed`, `error`.
 
 Jobs run one at a time, the oldest first, every five minutes at most, and only while no cycle is running. One that reaches the Delta runs the Delta again, which takes up to an hour.
+
+**Following a what-if.** The editor follows the what-if it sent last, and keeps its id and `status_url` in that browser, so a reload carries on following it.
+- **While it waits or runs:** the editor asks for its status every 45 seconds.
+- **Once it is done:** the editor shows each edit's outcome, made or not and how or why, and links to the map at `?whatif=<id>`.
+- **If it fails:** the editor shows its `error`.
+
+The editor also lists the region's published what-ifs (`data/<region>/whatif/index.json`), each linked to the map.
+
+**Events in the editor.** The editor offers the two scenarios as events: a dam's release, and an island's levee breach. They change no block.
+- **Which reaches can take a release:** the editor reads them from the region's `region.toml`, by the runner's own rule. That is a river reach with a release gauge (`role = "release"`) that does not join another river.
+- **Which islands can be breached:** those in `islands.toml`. A breach's width and bottom default to the island's own.
+- **When each happens:** times are typed in UTC.
+- **"Propose as a change":** an event has no place in the region's data, so the patch lists it at the top for doing by hand.
 
 ## What-ifs (#130)
 
