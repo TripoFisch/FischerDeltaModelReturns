@@ -12,9 +12,11 @@ storm runoff of its catchment (fdmr_plugins.river_routing.runoff) from:
 - past the last day posted, the rain the Weather Service forecasts for the
   cell at its centre (fdmr_adapters.noaa_weather), hour by hour; beyond the
   forecast, no rain (a hindcast has no archived forecast, so none either);
-- how wet its root zone is against its own climate at each storm's start:
-  SMAP Level 4's percentile (fdmr_adapters.smap), its latest within
-  WETNESS_AGE_S before; none, the average condition.
+- the average antecedent condition (ARC II) for every storm. Setting each
+  storm's curve number from SMAP's root-zone wetness percentile
+  (runoff.cn_for_wetness) was judged on 130 held-out storms and made the
+  estimate worse (tools/validation/virtual_gauges/results.md), so it is not
+  used.
 
 Where the catchment has a real gauge (`measured`), its record is used up to
 its last reading and the estimate after, joined over a day as the rivers'
@@ -29,7 +31,7 @@ import time
 import tomllib
 from pathlib import Path
 
-from fdmr_adapters import nws_precip, smap
+from fdmr_adapters import nws_precip
 from fdmr_adapters.noaa_weather import NWS_FORECAST
 from fdmr_plugins.river_routing import runoff
 from fdmr_plugins.river_routing.wave import regular
@@ -40,7 +42,6 @@ from . import forecast
 HOUR = 3600
 DAY = 86_400
 SPIN_UP_S = 10 * DAY  # rain this long before the window: a storm already under way, and the hydrograph's tail
-WETNESS_AGE_S = 10 * DAY  # SMAP runs about two days behind: its latest reading this old still stands for the ground
 RADIUS_M = 1500.0  # a catchment's grid cells: those within this of one of its 2 km sample points
 BLEND_S = DAY  # measured to estimate, joined over a day (the rivers' forecasts' rule)
 
@@ -62,7 +63,7 @@ def site(g: dict) -> str:
 
 
 def areas(region_dir: Path) -> list[dict]:
-    """The catchments, as areas for the gridded rain and soil moisture."""
+    """The catchments, as areas for the gridded rain."""
     return [{"site": site(g), "points": g["catchment"]["points"], "radius_m": RADIUS_M, "nearest": True} for g in load(region_dir)]
 
 
@@ -100,27 +101,14 @@ def hourly_rain(store: Store, g: dict, start: int, hours: int, now: int, use_for
     return rain, measured_end, forecast_end
 
 
-def wetness(store: Store, g: dict, t: int) -> tuple[float | None, int | None]:
-    """The root zone's wetness percentile at or before t (and when), if recent."""
-    vs = [v for v in store.values(smap.SOURCE, site(g), "soil_moisture_rootzone_percentile", t - WETNESS_AGE_S, t + 1) if v.value is not None]
-    return (vs[-1].value, vs[-1].t) if vs else (None, None)
-
-
 def estimate(store: Store, g: dict, start: int, hours: int, now: int, use_forecast: bool = True) -> tuple[list[float], dict]:
     """The catchment's estimated storm flow (m3/s) in each hour from `start`, and what it rests on."""
     c = g["catchment"]
     lead = SPIN_UP_S // HOUR
     rain, m_end, f_end = hourly_rain(store, g, start - SPIN_UP_S, hours + lead, now, use_forecast)
-    used: list[tuple[float | None, int | None]] = []
-
-    def retention_at(i: int) -> float:
-        p, t = wetness(store, g, start - SPIN_UP_S + i * HOUR)
-        used.append((p, t))
-        return runoff.retention_mm(runoff.cn_for_wetness(c["cn"]["dry"], c["cn"]["average"], c["cn"]["wet"], p))
-
-    q = runoff.flow_m3s(runoff.storm_runoff(rain, retention_at), c["area_km2"], c["lag_h"])
-    return q[lead:], {"rain_measured_to": m_end, "rain_forecast_to": f_end, "storms": len(used),
-                      "wetness": [p for p, _ in used]}
+    s = runoff.retention_mm(c["cn"]["average"])  # the average condition: see the module's note
+    q = runoff.flow_m3s(runoff.storm_runoff(rain, lambda i: s), c["area_km2"], c["lag_h"])
+    return q[lead:], {"rain_measured_to": m_end, "rain_forecast_to": f_end}
 
 
 def series(store: Store, g: dict, t0: int, step: int, n: int, now: int, hindcast: bool = False) -> tuple[list[float], dict]:
@@ -134,8 +122,7 @@ def series(store: Store, g: dict, t0: int, step: int, n: int, now: int, hindcast
            f"{g['catchment']['area_km2']:.0f} km² from the Weather Service's measured rain"
            + (f" to {time.strftime('%d %b %H:%M', time.gmtime(basis['rain_measured_to']))} UTC" if basis["rain_measured_to"] else " (none in the store)")
            + (f", its forecast rain to {time.strftime('%d %b %H:%M', time.gmtime(basis['rain_forecast_to']))} UTC" if basis["rain_forecast_to"] else ", no rain forecast")
-           + ", then no rain; ground wetness from SMAP's root-zone percentile at each storm's start"
-           + ("" if any(p is not None for p in basis["wetness"]) or not basis["storms"] else " (none recent: the average condition)"))
+           + f", then no rain; the average ground condition (curve number {g['catchment']['cn']['average']:.0f})")
     entry = {"input": f"virtual gauge {g['name']}", "how": how, "estimate": True}
     if m:
         vals = store.values(m["source"], m["site"], m.get("parameter", "discharge"), t0, now + step)

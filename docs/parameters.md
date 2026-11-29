@@ -964,9 +964,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/soil.py:55](../python/fdmr_runner/soil.py#L55) | `SAMPLE_GRID` | `(3, 2)` | OpenET samples across an area: columns, rows |
 | [python/fdmr_runner/soil.py:56](../python/fdmr_runner/soil.py#L56) | `SAMPLE_SIZE` | `(0.10, 0.08)` | degrees of longitude, latitude: about 8.8 by 8.9 km, 19,000 acres (OpenET allows 50,000 a query) |
 | [python/fdmr_runner/trial.py:38](../python/fdmr_runner/trial.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/virtual.py:40](../python/fdmr_runner/virtual.py#L40) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/virtual.py:41](../python/fdmr_runner/virtual.py#L41) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/virtual.py:44](../python/fdmr_runner/virtual.py#L44) | `RADIUS_M` | `1500.0` | a catchment's grid cells: those within this of one of its 2 km sample points |
+| [python/fdmr_runner/virtual.py:42](../python/fdmr_runner/virtual.py#L42) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/virtual.py:43](../python/fdmr_runner/virtual.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/virtual.py:45](../python/fdmr_runner/virtual.py#L45) | `RADIUS_M` | `1500.0` | a catchment's grid cells: those within this of one of its 2 km sample points |
 | [python/fdmr_runner/water_audit.py:43](../python/fdmr_runner/water_audit.py#L43) | `SAMPLES` | `60` | points inside each area: its coverage to within a few per cent |
 | [python/fdmr_runner/water_audit.py:44](../python/fdmr_runner/water_audit.py#L44) | `MIN_HALF_WIDTH_M` | `30.0` | a channel or river with no published width counts as 60 m wide |
 | [python/fdmr_runner/water_audit.py:45](../python/fdmr_runner/water_audit.py#L45) | `LINE_SLACK_M` | `30.0` | mapped banks and modelled lines differ by about this much |
@@ -1030,12 +1030,12 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/river_routing/heat.py:43](../python/fdmr_plugins/river_routing/heat.py#L43) | `WIND_7M` | `(7.0 / 10.0) ** (1 / 7)` | wind measured 10 m up, at 7 m (one-seventh power law) |
 | [python/fdmr_plugins/river_routing/heat.py:44](../python/fdmr_plugins/river_routing/heat.py#L44) | `GSC` | `1367.0` | W/m2, solar constant |
 | [python/fdmr_plugins/river_routing/model.py:26](../python/fdmr_plugins/river_routing/model.py#L26) | `WAVE_TO_WATER` | `1.5` | a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, [chow1959](references.md#chow1959)); refitted nightly per segment |
-| [python/fdmr_plugins/river_routing/runoff.py:41](../python/fdmr_plugins/river_routing/runoff.py#L41) | `IA_RATIO` | `0.2` | Ia = 0.2 S (NEH 630.10 eq. 10-10): the curve numbers are made for it |
-| [python/fdmr_plugins/river_routing/runoff.py:42](../python/fdmr_plugins/river_routing/runoff.py#L42) | `DRY_GAP_H` | `24` | hours without rain that end a storm (FDMR's choice: a day, the rain record's own step) |
-| [python/fdmr_plugins/river_routing/runoff.py:44](../python/fdmr_plugins/river_routing/runoff.py#L44) | `TRIANGLE_BASE` | `2.67` | the triangular unit hydrograph's base over its time to peak (NEH 630.16 appendix 16A) |
-| [python/fdmr_plugins/river_routing/runoff.py:45](../python/fdmr_plugins/river_routing/runoff.py#L45) | `CN_LAG_RANGE` | `(50.0, 95.0)` | the lag equation's curve numbers (NEH 630.15, after Mockus 1961) |
-| [python/fdmr_plugins/river_routing/runoff.py:46](../python/fdmr_plugins/river_routing/runoff.py#L46) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
-| [python/fdmr_plugins/river_routing/runoff.py:47](../python/fdmr_plugins/river_routing/runoff.py#L47) | `MM_IN` | `25.4` |  |
+| [python/fdmr_plugins/river_routing/runoff.py:43](../python/fdmr_plugins/river_routing/runoff.py#L43) | `IA_RATIO` | `0.2` | Ia = 0.2 S (NEH 630.10 eq. 10-10): the curve numbers are made for it |
+| [python/fdmr_plugins/river_routing/runoff.py:44](../python/fdmr_plugins/river_routing/runoff.py#L44) | `DRY_GAP_H` | `24` | hours without rain that end a storm (FDMR's choice: a day, the rain record's own step) |
+| [python/fdmr_plugins/river_routing/runoff.py:46](../python/fdmr_plugins/river_routing/runoff.py#L46) | `TRIANGLE_BASE` | `2.67` | the triangular unit hydrograph's base over its time to peak (NEH 630.16 appendix 16A) |
+| [python/fdmr_plugins/river_routing/runoff.py:47](../python/fdmr_plugins/river_routing/runoff.py#L47) | `CN_LAG_RANGE` | `(50.0, 95.0)` | the lag equation's curve numbers (NEH 630.15, after Mockus 1961) |
+| [python/fdmr_plugins/river_routing/runoff.py:48](../python/fdmr_plugins/river_routing/runoff.py#L48) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
+| [python/fdmr_plugins/river_routing/runoff.py:49](../python/fdmr_plugins/river_routing/runoff.py#L49) | `MM_IN` | `25.4` |  |
 | [python/fdmr_plugins/river_routing/storage.py:29](../python/fdmr_plugins/river_routing/storage.py#L29) | `HEAD_OFF_M` | `0.01` | m: below this velocity head the groyne fields' eddies do not exchange (van Mazijk 1996, p. 217) |
 | [python/fdmr_plugins/river_routing/storage.py:30](../python/fdmr_plugins/river_routing/storage.py#L30) | `HEAD_ON_M` | `0.02` | m: above this they exchange fully (van Mazijk 1996, p. 217) |
 | [python/fdmr_adapters/cdec.py:32](../python/fdmr_adapters/cdec.py#L32) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |

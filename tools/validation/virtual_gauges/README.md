@@ -4,17 +4,17 @@ The region's virtual gauges (`regions/sf-bay-delta/virtual_gauges.toml`, built i
 
 - the NRCS curve-number runoff of each storm's rain (NEH 630 chapter 10, ref:nrcs2004neh630ch10);
 - each catchment's curve numbers for dry, average and wet conditions from GCN250 (ref:gcn250);
-- each storm's curve number set by SMAP's root-zone wetness percentile at its start (ref:smap_l4), lognormal in S between the dry and wet conditions' 10 and 90 percent points, as chapter 10 describes the storm-to-storm spread;
+- the average antecedent condition for every storm. Also tried here, and not used because it did worse: each storm's curve number set by SMAP's root-zone wetness percentile at its start (ref:smap_l4), lognormal in S between the dry and wet conditions' 10 and 90 percent points, as chapter 10 describes the storm-to-storm spread;
 - the watershed lag and the triangular unit hydrograph (chapters 15 and 16, ref:nrcs2010neh630ch15, ref:nrcs2007neh630ch16).
 
 Nothing in it is fitted, so every storm is held out. `holdout.py` judges it on rain-fed, unregulated creeks with a USGS gauge at their foot (`catchments.toml`), the kind of land the virtual gauges stand for. Dry Creek near Galt, one of the five, is among them: its gauge reports again from June 2025. Beside it is NOAA's National Water Model (v3.0 retrospective, ref:nwm_retro3), which gives every NHDPlus flowline a flow, for the storms its record covers (to January 2023).
 
 ```
 python -I tools/validation/virtual_gauges/holdout.py [--cache DIR] [--smap smap.csv]
-python -I tools/validation/virtual_gauges/smap_at_storms.py smap.csv     # needs an Earthdata token: the runner
+python -I tools/validation/virtual_gauges/smap_at_storms.py smap.csv     # needs an Earthdata token: run on the runner (29 Nov 2026: 1,202 samples; Black Creek, smaller than a SMAP cell, got none)
 ```
 
-`holdout.py` prints the tables in `results.md`. Without `--smap`, every storm takes the average condition (ARC II).
+`holdout.py` prints the tables in `results.md`. Without `--smap`, every storm takes the average condition (ARC II), the method as run; `--smap tools/validation/virtual_gauges/smap_storms.csv` (the runner's samples, kept here) gives the SMAP variant.
 
 ## What is compared
 

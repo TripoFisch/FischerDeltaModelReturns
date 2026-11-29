@@ -99,15 +99,14 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                     "fdmr_plugins.river_routing.storage, fdmr_runner.publish storage_field, crates/fdmr-compute river.rs, crates/fdmr-math parcel.rs")],
         "ungauged-inflow": [Maths("nrcs-curve-number-virtual-gauge",
                                   "Where the region names one, a virtual gauge: an ungauged catchment's storm runoff added where it joins below "
-                                  "the reach's last gauge, an estimate labelled as one. Direct runoff by the curve number on the rain measured "
-                                  "(and then forecast) over it, each storm's curve number set by the root zone's wetness percentile at its start "
-                                  "(between the dry and wet conditions' 10 and 90 percent points, lognormal in S); spread by the watershed lag "
-                                  "and the triangular unit hydrograph; storm runoff only. Nothing where the region names none",
-                                  "NRCS NEH 630 chapter 10 (runoff equation, curve-number variability; ref:nrcs2004neh630ch10), chapter 15 "
-                                  "(watershed lag; ref:nrcs2010neh630ch15), chapter 16 (unit hydrograph; ref:nrcs2007neh630ch16); curve numbers "
-                                  "GCN250 (ref:gcn250); wetness SMAP L4 (ref:smap_l4); rain ref:nws_precip. That the storm's curve number ranks as "
-                                  "the root zone's wetness: empirical, FDMR, judged on held-out storms with nothing fitted "
-                                  "(tools/validation/virtual_gauges)",
+                                  "the reach's last gauge, an estimate labelled as one. Direct runoff by the curve number, at the average "
+                                  "antecedent condition, on the rain measured (and then forecast) over it; spread by the watershed lag and the "
+                                  "triangular unit hydrograph; storm runoff only. Nothing where the region names none",
+                                  "NRCS NEH 630 chapter 10 (runoff equation; ref:nrcs2004neh630ch10), chapter 15 (watershed lag; "
+                                  "ref:nrcs2010neh630ch15), chapter 16 (unit hydrograph; ref:nrcs2007neh630ch16); curve numbers GCN250 "
+                                  "(ref:gcn250); rain ref:nws_precip. Judged on 130 held-out storms beside the National Water Model "
+                                  "(tools/validation/virtual_gauges); setting each storm's curve number from SMAP's wetness (ref:smap_l4) "
+                                  "was tried there and made it worse",
                                   "fdmr_plugins.river_routing.runoff, fdmr_runner.virtual, fdmr_plugins.river_routing.model build (inflows)")],
         "release": [Maths("held-or-rule",
                           "A dam's release ahead: the River Forecast Center's forecast where given; else following its release forecast "
@@ -344,7 +343,6 @@ CHECKS: dict[str, tuple[str, ...]] = {
     "nrcs-curve-number-virtual-gauge": (
         "python/tests/test_runoff.py::test_runoff_equation_as_the_handbook_gives_it",
         "python/tests/test_runoff.py::test_no_runoff_below_the_initial_abstraction_and_a_storm_accumulates",
-        "python/tests/test_runoff.py::test_wetness_moves_the_curve_number_between_the_conditions",
         "python/tests/test_runoff.py::test_the_unit_hydrograph_keeps_the_water_and_peaks_at_its_time_to_peak",
         "python/tests/test_runoff.py::test_an_inflow_joins_below_the_last_gauge",
         "python/tests/test_runoff.py::test_an_inflow_above_the_last_gauge_is_refused",

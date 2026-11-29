@@ -18,9 +18,11 @@ The NRCS curve-number method, as the National Engineering Handbook gives it:
   ARC II's toward ARC I's or ARC III's in proportion to the normal quantile
   of that percentile, reaching them at 10 and 90. Wetness unknown: ARC II.
   The three curve numbers are each catchment's, from GCN250 (ref:gcn250).
-  That the storm's curve number ranks as the root zone's wetness is this
-  method's one assumption: FDMR's, judged on held-out storms
-  (tools/validation/virtual_gauges), nothing fitted.
+  That the storm's curve number ranks as the root zone's wetness was FDMR's
+  assumption, judged on 130 held-out storms with nothing fitted: it made the
+  estimate worse than the average condition alone
+  (tools/validation/virtual_gauges/results.md), so the runner uses the
+  average condition (fdmr_runner.virtual). cn_for_wetness stays for that test.
 - Its timing: the watershed lag method (NEH 630, chapter 15, eq. 15-4a;
   ref:nrcs2010neh630ch15), L = l^0.8 (S + 1)^0.7 / (1900 Y^0.5) hours, with
   l the longest flow path (ft), Y the mean land slope (%), S from ARC II's

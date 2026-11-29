@@ -462,10 +462,9 @@ def plan_land(r: Run) -> None:
             area = next((a for a in areas if a["site"] == f"area:{name}"), None)
             for sample in soil.openet_samples(area) if area else []:
                 r.attempt(f"openet {sample['site']}", lambda sample=sample: OpenEtAdapter(r.store).fetch(sample, int(r.now - OPENET_DAYS * DAY), int(r.now)))
-    vareas = virtual.areas(r.region_dir)  # the virtual gauges' catchments (#116): their rain, wetness and forecast rain
+    vareas = virtual.areas(r.region_dir)  # the virtual gauges' catchments (#116): their rain and forecast rain
     if vareas:
         vsince = int(r.now - VIRTUAL_DAYS * DAY)
-        r.attempt("smap catchments", lambda: SmapAdapter(r.store).fetch(vareas, vsince, int(r.now)))
         r.attempt("nws precipitation catchments", lambda: NwsPrecipAdapter(r.store).fetch(vareas, vsince, int(r.now)))
         wx = NoaaWeatherAdapter(r.store)
         for f in virtual.forecast_cells(r.region_dir):

@@ -335,8 +335,18 @@ def main() -> int:
         print(row([name, f"{c['area_km2']:.0f}", f"{cn['dry']:.0f} / {cn['average']:.0f} / {cn['wet']:.0f}", f"{c['lag_h']:.1f}",
                    *summary(mine), *summary(theirs), *summary(mine_n)]))
     print(row(["All", "", "", "", *summary(pooled), *summary(pooled_nwm), *summary([p for *_, mn, _ in rows for p in mn])]))
+    both = [(e, n, m) for *_, theirs, mine_n, _ in rows for (n, m), (e, _) in zip(theirs, mine_n) if m > 0]
+
+    def closer(pairs) -> str:  # nearer the measured than leaving the water out (a 100% error)
+        pairs = [(a, b) for a, b in pairs if b > 0]
+        return f"{sum(1 for a, b in pairs if abs(a - b) < b) / len(pairs):.0%} of {len(pairs)}" if pairs else "-"
+
+    print(f"\nCloser to the measured storm water than leaving it out: the estimate in {closer(pooled)} storms; "
+          f"the National Water Model in {closer(pooled_nwm)}; the estimate on the same storms in {closer([(e, m) for e, _, m in both])}. "
+          f"The estimate is nearer than the National Water Model in "
+          f"{sum(1 for e, n, m in both if abs(e - m) < abs(n - m)) / len(both):.0%} of those.")
     if wet:
-        print("\nWith the average condition only (no SMAP): " + row(summary(pooled_avg)))
+        print("\nWith the average condition only (no SMAP): " + row(summary(pooled_avg)) + f" closer than leaving it out in {closer(pooled_avg)} storms.")
     print("\n| Catchment | Storm (its first day over the percentile) | Days | Measured (hm³) | Estimated (hm³) | NWM (hm³) | Wetness percentile at its start |")
     print("| --- | --- | --- | --- | --- | --- | --- |")
     print("\n".join(storm_rows))

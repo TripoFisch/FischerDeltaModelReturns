@@ -1,0 +1,180 @@
+# Virtual gauges: the held-out test (#116, 29 Nov 2026)
+
+`python -I tools/validation/virtual_gauges/holdout.py` on eight gauged, unregulated, rain-fed creeks, water years 2017 to 2026: 130 storms, none of which set anything in the method. The National Water Model's v3.0 retrospective, forced like ours by observed rain, covers the 65 storms before February 2023. A storm's water is the gauge's daily flow above its pre-storm base, summed over the storm.
+
+## The answer
+
+- **The virtual gauges bring the Delta's inflow nearer than leaving the water out, but not by much, and they run high.** In 69% of the storms the estimate is nearer the measured storm water than nothing (which is a 100% error every storm). Its median error is 62%, and its median is 1.46 times the measured. It is worst where it was most needed to be right: Dry Creek near Galt, the Mokelumne's own virtual catchment, is 3.7 times over in the four storms its gauge has reported since June 2025. Del Puerto Creek (2.7) and urban Arcade Creek (2.0) also run high. The Coast Range creeks and Black Creek, beside the Calaveras, come within a third to a half (median error).
+- **SMAP's wetness made it worse.** Setting each storm's curve number from SMAP's root-zone wetness percentile, between GCN250's dry and wet curve numbers, raised the median to 1.62 and the median error to 70%. Most storms come on ground SMAP calls wetter than usual for the time of year, which moves the curve number up where it was already too high. So the runner uses the average condition (ARC II) alone. SMAP's wetness is not used.
+- **NOAA's National Water Model does much better.** On its 65 storms its median is 1.00, 82% within a factor of two, median error 38%, nearer than nothing in 98% of them. Ours on the same storms: 1.64, 63%, 70%, and 68%. Ours is the nearer of the two in only 22% of them.
+
+**Going on:** the curve-number virtual gauges are live, as estimates labelled as such, because they beat leaving the water out in most storms. They are not the best estimate to hand: the National Water Model's flow at each catchment's outlet is. **Recommended next:** take the virtual gauges' storm flow from the National Water Model's operational analysis and forecasts (NOAA's National Water Prediction Service gives both for any NHDPlus flowline, by its COMID), keeping this method as the fallback where it has none. Two things to settle there first:
+- The model's own base flow can be far off a small creek's: on 29 Nov 2026 it gave Dry Creek 18 cfs against the gauge's 0.2. Its storm flow above its own pre-storm base, as tested here, would be the safer part to add.
+- Its forecast is not its retrospective, so it needs judging the same way, on storms it forecast.
+
+## Each catchment, the method as run (the average condition)
+
+| Catchment | Area (km²) | CN dry / average / wet | Lag (h) | Storms | Estimated over measured, median | Within a factor of two | Median error | NWM: storms | over measured | within ×2 | median error | Ours on those storms: storms | over measured | within ×2 | median error |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dry Creek near Galt (the Mokelumne's virtual gauge, gauged again from June 2025) | 843 | 59 / 77 / 89 | 7.9 | 4 | 3.72 | 0% | 272% | 0 | - | - | - | 0 | - | - | - |
+| Black Creek near Copperopolis (Sierra foothills, beside the Calaveras) | 38 | 58 / 76 / 89 | 1.6 | 19 | 0.82 | 68% | 36% | 10 | 1.34 | 90% | 47% | 10 | 0.99 | 60% | 50% |
+| Del Puerto Creek near Patterson (the San Joaquin's west side) | 190 | 60 / 78 / 90 | 2.9 | 10 | 2.74 | 40% | 174% | 4 | 0.39 | 25% | 61% | 4 | 1.91 | 50% | 91% |
+| Arcade Creek near Del Paso Heights (valley floor, mostly urban) | 98 | 74 / 87 / 95 | 6.7 | 31 | 2.00 | 48% | 100% | 19 | 1.53 | 100% | 53% | 19 | 1.92 | 53% | 92% |
+| Cosumnes River at Michigan Bar (foothills to the Sierra, unregulated) | 1384 | 53 / 72 / 86 | 9.0 | 12 | 1.36 | 75% | 36% | 8 | 0.85 | 75% | 20% | 8 | 1.36 | 75% | 36% |
+| Arroyo Hondo near San Jose (interior Coast Range) | 200 | 58 / 76 / 88 | 3.1 | 19 | 0.87 | 74% | 33% | 9 | 0.66 | 67% | 34% | 9 | 0.92 | 67% | 33% |
+| Napa River near Napa (Coast Range) | 573 | 57 / 75 / 88 | 4.6 | 17 | 1.51 | 76% | 51% | 7 | 0.92 | 71% | 8% | 7 | 1.52 | 71% | 52% |
+| Alameda Creek above the diversion dam near Sunol (interior Coast Range) | 87 | 58 / 76 / 89 | 1.9 | 18 | 0.64 | 72% | 41% | 8 | 0.79 | 88% | 21% | 8 | 0.64 | 75% | 39% |
+| All |  |  |  | 130 | 1.46 | 62% | 62% | 65 | 1.00 | 82% | 38% | 65 | 1.64 | 63% | 70% |
+
+Closer to the measured storm water than leaving it out: the estimate in 69% of 130 storms; the National Water Model in 98% of 65; the estimate on the same storms in 68% of 65. The estimate is nearer than the National Water Model in 22% of those.
+
+| Catchment | Storm (its first day over the percentile) | Days | Measured (hm³) | Estimated (hm³) | NWM (hm³) | Wetness percentile at its start |
+| --- | --- | --- | --- | --- | --- | --- |
+| Dry Creek near Galt | 25 Dec 2025 | 5 | 5.12 | 36.09 | - | - |
+| Dry Creek near Galt | 04 Jan 2026 | 7 | 15.15 | 37.20 | - | - |
+| Dry Creek near Galt | 16 Feb 2026 | 10 | 24.63 | 49.40 | - | - |
+| Dry Creek near Galt | 22 Apr 2026 | 5 | 2.32 | 11.54 | - | - |
+| Black Creek near Copperopolis | 20 Jan 2017 | 8 | 2.12 | 1.46 | 2.29 | - |
+| Black Creek near Copperopolis | 06 Feb 2017 | 10 | 5.60 | 2.34 | 3.34 | - |
+| Black Creek near Copperopolis | 20 Feb 2017 | 7 | 3.56 | 0.87 | 1.99 | - |
+| Black Creek near Copperopolis | 22 Mar 2018 | 5 | 0.50 | 0.39 | 0.88 | - |
+| Black Creek near Copperopolis | 07 Apr 2018 | 5 | 0.34 | 0.40 | 0.48 | - |
+| Black Creek near Copperopolis | 29 Nov 2018 | 5 | 0.66 | 1.25 | 0.33 | - |
+| Black Creek near Copperopolis | 28 Jan 2021 | 6 | 0.74 | 3.59 | 1.38 | - |
+| Black Creek near Copperopolis | 30 Dec 2022 | 7 | 2.86 | 4.04 | 4.89 | - |
+| Black Creek near Copperopolis | 09 Jan 2023 | 6 | 1.91 | 1.58 | 2.47 | - |
+| Black Creek near Copperopolis | 16 Jan 2023 | 5 | 0.37 | 3.00 | 2.55 | - |
+| Black Creek near Copperopolis | 27 Feb 2023 | 7 | 1.79 | 2.45 | - | - |
+| Black Creek near Copperopolis | 09 Mar 2023 | 11 | 6.49 | 4.15 | - | - |
+| Black Creek near Copperopolis | 19 Feb 2024 | 5 | 0.74 | 0.62 | - | - |
+| Black Creek near Copperopolis | 13 Feb 2025 | 6 | 1.19 | 0.78 | - | - |
+| Black Creek near Copperopolis | 17 Mar 2025 | 5 | 0.49 | 0.09 | - | - |
+| Black Creek near Copperopolis | 16 Nov 2025 | 6 | 1.25 | 4.58 | - | - |
+| Black Creek near Copperopolis | 24 Dec 2025 | 6 | 1.49 | 1.18 | - | - |
+| Black Creek near Copperopolis | 01 Jan 2026 | 9 | 2.37 | 1.62 | - | - |
+| Black Creek near Copperopolis | 16 Feb 2026 | 8 | 2.56 | 2.80 | - | - |
+| Del Puerto Creek near Patterson | 19 Jan 2017 | 11 | 5.21 | 8.54 | 2.48 | - |
+| Del Puerto Creek near Patterson | 07 Feb 2017 | 25 | 10.91 | 19.40 | 11.03 | - |
+| Del Puerto Creek near Patterson | 26 Dec 2021 | 5 | 0.79 | 4.72 | 0.00 | - |
+| Del Puerto Creek near Patterson | 31 Dec 2022 | 27 | 13.74 | 27.99 | 4.04 | - |
+| Del Puerto Creek near Patterson | 01 Mar 2023 | 5 | 0.40 | 2.39 | - | - |
+| Del Puerto Creek near Patterson | 10 Mar 2023 | 10 | 2.10 | 7.20 | - | - |
+| Del Puerto Creek near Patterson | 21 Mar 2023 | 8 | 1.01 | 1.24 | - | - |
+| Del Puerto Creek near Patterson | 29 Mar 2023 | 5 | 0.11 | 0.15 | - | - |
+| Del Puerto Creek near Patterson | 22 Jan 2024 | 5 | 0.60 | 4.25 | - | - |
+| Del Puerto Creek near Patterson | 04 Feb 2024 | 9 | 3.13 | 11.98 | - | - |
+| Arcade Creek near Del Paso Heights | 06 Feb 2017 | 8 | 3.97 | 7.62 | 6.07 | - |
+| Arcade Creek near Del Paso Heights | 20 Feb 2017 | 6 | 2.39 | 5.15 | 2.98 | - |
+| Arcade Creek near Del Paso Heights | 07 Apr 2017 | 6 | 1.59 | 3.48 | 2.98 | - |
+| Arcade Creek near Del Paso Heights | 16 Nov 2017 | 5 | 1.06 | 2.37 | 0.80 | - |
+| Arcade Creek near Del Paso Heights | 08 Jan 2018 | 6 | 2.92 | 5.57 | 4.04 | - |
+| Arcade Creek near Del Paso Heights | 01 Mar 2018 | 5 | 1.40 | 2.38 | 2.10 | - |
+| Arcade Creek near Del Paso Heights | 16 Mar 2018 | 5 | 1.05 | 2.16 | 1.33 | - |
+| Arcade Creek near Del Paso Heights | 21 Mar 2018 | 6 | 1.85 | 2.35 | 2.54 | - |
+| Arcade Creek near Del Paso Heights | 06 Apr 2018 | 5 | 1.49 | 2.20 | 2.27 | - |
+| Arcade Creek near Del Paso Heights | 29 Nov 2018 | 5 | 0.96 | 1.94 | 1.39 | - |
+| Arcade Creek near Del Paso Heights | 17 Dec 2018 | 5 | 1.03 | 1.69 | 1.70 | - |
+| Arcade Creek near Del Paso Heights | 28 Jan 2021 | 5 | 1.60 | 3.48 | 2.46 | - |
+| Arcade Creek near Del Paso Heights | 24 Oct 2021 | 6 | 5.70 | 16.48 | 8.47 | - |
+| Arcade Creek near Del Paso Heights | 13 Dec 2021 | 6 | 2.89 | 6.38 | 4.56 | - |
+| Arcade Creek near Del Paso Heights | 23 Dec 2021 | 9 | 3.98 | 6.15 | 5.23 | - |
+| Arcade Creek near Del Paso Heights | 04 Dec 2022 | 5 | 1.52 | 3.23 | 2.44 | - |
+| Arcade Creek near Del Paso Heights | 10 Dec 2022 | 5 | 1.38 | 2.35 | 2.33 | - |
+| Arcade Creek near Del Paso Heights | 27 Dec 2022 | 18 | 10.61 | 18.14 | 18.76 | - |
+| Arcade Creek near Del Paso Heights | 14 Jan 2023 | 5 | 1.95 | 3.66 | 3.31 | - |
+| Arcade Creek near Del Paso Heights | 10 Mar 2023 | 9 | 2.30 | 4.12 | - | - |
+| Arcade Creek near Del Paso Heights | 05 Feb 2024 | 5 | 1.82 | 3.81 | - | - |
+| Arcade Creek near Del Paso Heights | 19 Feb 2024 | 5 | 1.93 | 3.73 | - | - |
+| Arcade Creek near Del Paso Heights | 22 Nov 2024 | 6 | 2.42 | 6.18 | - | - |
+| Arcade Creek near Del Paso Heights | 14 Dec 2024 | 5 | 1.73 | 3.45 | - | - |
+| Arcade Creek near Del Paso Heights | 04 Feb 2025 | 6 | 2.54 | 5.04 | - | - |
+| Arcade Creek near Del Paso Heights | 13 Feb 2025 | 5 | 1.22 | 1.68 | - | - |
+| Arcade Creek near Del Paso Heights | 13 Nov 2025 | 5 | 1.50 | 2.40 | - | - |
+| Arcade Creek near Del Paso Heights | 25 Dec 2025 | 6 | 1.69 | 4.27 | - | - |
+| Arcade Creek near Del Paso Heights | 04 Jan 2026 | 5 | 2.13 | 5.12 | - | - |
+| Arcade Creek near Del Paso Heights | 16 Feb 2026 | 6 | 2.72 | 6.05 | - | - |
+| Arcade Creek near Del Paso Heights | 21 Apr 2026 | 5 | 1.45 | 3.66 | - | - |
+| Cosumnes River at Michigan Bar | 19 Jan 2017 | 9 | 56.44 | 112.82 | 51.00 | - |
+| Cosumnes River at Michigan Bar | 06 Feb 2017 | 12 | 296.67 | 261.62 | 238.79 | - |
+| Cosumnes River at Michigan Bar | 20 Feb 2017 | 9 | 81.45 | 111.16 | 76.96 | - |
+| Cosumnes River at Michigan Bar | 14 Mar 2018 | 7 | 44.84 | 95.39 | 14.41 | - |
+| Cosumnes River at Michigan Bar | 22 Mar 2018 | 6 | 56.22 | 60.79 | 67.03 | - |
+| Cosumnes River at Michigan Bar | 07 Apr 2018 | 5 | 24.25 | 26.93 | 29.39 | - |
+| Cosumnes River at Michigan Bar | 25 Oct 2021 | 5 | 25.83 | 237.51 | 9.34 | - |
+| Cosumnes River at Michigan Bar | 30 Dec 2022 | 24 | 473.68 | 641.35 | 362.62 | - |
+| Cosumnes River at Michigan Bar | 10 Mar 2023 | 15 | 196.19 | 177.20 | - | - |
+| Cosumnes River at Michigan Bar | 02 Mar 2024 | 5 | 38.03 | 84.56 | - | - |
+| Cosumnes River at Michigan Bar | 13 Feb 2025 | 6 | 41.84 | 52.94 | - | - |
+| Cosumnes River at Michigan Bar | 04 Jan 2026 | 6 | 42.86 | 83.69 | - | - |
+| Arroyo Hondo near San Jose | 20 Jan 2017 | 9 | 14.59 | 9.31 | 13.85 | - |
+| Arroyo Hondo near San Jose | 07 Feb 2017 | 9 | 14.15 | 12.98 | 15.03 | - |
+| Arroyo Hondo near San Jose | 17 Feb 2017 | 10 | 17.13 | 13.25 | 14.96 | - |
+| Arroyo Hondo near San Jose | 28 Jan 2021 | 5 | 2.80 | 13.01 | 1.80 | - |
+| Arroyo Hondo near San Jose | 25 Oct 2021 | 5 | 2.07 | 7.57 | 0.19 | - |
+| Arroyo Hondo near San Jose | 14 Dec 2021 | 5 | 2.83 | 6.33 | 0.03 | - |
+| Arroyo Hondo near San Jose | 23 Dec 2021 | 9 | 11.55 | 10.01 | 7.60 | - |
+| Arroyo Hondo near San Jose | 10 Dec 2022 | 6 | 5.47 | 6.37 | 1.71 | - |
+| Arroyo Hondo near San Jose | 30 Dec 2022 | 23 | 65.73 | 43.99 | 62.05 | - |
+| Arroyo Hondo near San Jose | 28 Feb 2023 | 6 | 6.82 | 5.14 | - | - |
+| Arroyo Hondo near San Jose | 10 Mar 2023 | 10 | 9.50 | 5.24 | - | - |
+| Arroyo Hondo near San Jose | 22 Mar 2023 | 6 | 6.59 | 1.85 | - | - |
+| Arroyo Hondo near San Jose | 22 Jan 2024 | 5 | 4.30 | 5.56 | - | - |
+| Arroyo Hondo near San Jose | 04 Feb 2024 | 7 | 11.01 | 13.66 | - | - |
+| Arroyo Hondo near San Jose | 02 Mar 2024 | 5 | 4.56 | 2.29 | - | - |
+| Arroyo Hondo near San Jose | 13 Feb 2025 | 6 | 10.19 | 7.39 | - | - |
+| Arroyo Hondo near San Jose | 18 Mar 2025 | 5 | 1.61 | 0.11 | - | - |
+| Arroyo Hondo near San Jose | 04 Jan 2026 | 5 | 3.44 | 5.15 | - | - |
+| Arroyo Hondo near San Jose | 17 Feb 2026 | 7 | 8.32 | 9.02 | - | - |
+| Napa River near Napa | 19 Jan 2017 | 10 | 52.61 | 59.87 | 53.73 | - |
+| Napa River near Napa | 06 Feb 2017 | 10 | 86.68 | 112.08 | 79.32 | - |
+| Napa River near Napa | 18 Feb 2017 | 9 | 42.17 | 55.97 | 42.50 | - |
+| Napa River near Napa | 22 Mar 2018 | 5 | 9.27 | 18.31 | 6.74 | - |
+| Napa River near Napa | 24 Oct 2021 | 6 | 17.44 | 127.33 | 2.15 | - |
+| Napa River near Napa | 31 Dec 2022 | 5 | 9.78 | 37.94 | 3.87 | - |
+| Napa River near Napa | 05 Jan 2023 | 16 | 99.02 | 150.80 | 91.54 | - |
+| Napa River near Napa | 10 Mar 2023 | 10 | 55.26 | 83.32 | - | - |
+| Napa River near Napa | 22 Mar 2023 | 5 | 11.66 | 14.25 | - | - |
+| Napa River near Napa | 22 Jan 2024 | 5 | 12.75 | 22.34 | - | - |
+| Napa River near Napa | 04 Feb 2024 | 6 | 27.64 | 41.62 | - | - |
+| Napa River near Napa | 19 Feb 2024 | 6 | 28.48 | 25.11 | - | - |
+| Napa River near Napa | 21 Nov 2024 | 7 | 35.40 | 140.84 | - | - |
+| Napa River near Napa | 14 Dec 2024 | 5 | 17.02 | 24.53 | - | - |
+| Napa River near Napa | 04 Feb 2025 | 8 | 61.29 | 73.75 | - | - |
+| Napa River near Napa | 13 Feb 2025 | 6 | 17.27 | 16.93 | - | - |
+| Napa River near Napa | 03 Jan 2026 | 8 | 23.83 | 48.96 | - | - |
+| Alameda Creek above the diversion dam near Sunol | 20 Jan 2017 | 9 | 6.08 | 3.57 | 6.43 | - |
+| Alameda Creek above the diversion dam near Sunol | 07 Feb 2017 | 9 | 7.48 | 4.71 | 5.76 | - |
+| Alameda Creek above the diversion dam near Sunol | 17 Feb 2017 | 11 | 8.88 | 4.79 | 7.13 | - |
+| Alameda Creek above the diversion dam near Sunol | 22 Mar 2018 | 5 | 1.15 | 0.22 | 1.15 | - |
+| Alameda Creek above the diversion dam near Sunol | 28 Jan 2021 | 5 | 0.86 | 4.27 | 0.60 | - |
+| Alameda Creek above the diversion dam near Sunol | 23 Dec 2021 | 9 | 5.51 | 3.60 | 3.89 | - |
+| Alameda Creek above the diversion dam near Sunol | 11 Dec 2022 | 5 | 1.77 | 2.16 | 0.51 | - |
+| Alameda Creek above the diversion dam near Sunol | 27 Dec 2022 | 26 | 27.72 | 18.17 | 25.18 | - |
+| Alameda Creek above the diversion dam near Sunol | 28 Feb 2023 | 6 | 2.70 | 2.15 | - | - |
+| Alameda Creek above the diversion dam near Sunol | 10 Mar 2023 | 9 | 5.29 | 3.14 | - | - |
+| Alameda Creek above the diversion dam near Sunol | 21 Mar 2023 | 7 | 2.02 | 0.53 | - | - |
+| Alameda Creek above the diversion dam near Sunol | 22 Jan 2024 | 5 | 2.38 | 2.54 | - | - |
+| Alameda Creek above the diversion dam near Sunol | 04 Feb 2024 | 6 | 4.17 | 2.99 | - | - |
+| Alameda Creek above the diversion dam near Sunol | 02 Mar 2024 | 5 | 2.14 | 0.73 | - | - |
+| Alameda Creek above the diversion dam near Sunol | 13 Feb 2025 | 6 | 5.37 | 2.73 | - | - |
+| Alameda Creek above the diversion dam near Sunol | 17 Mar 2025 | 6 | 0.46 | 0.11 | - | - |
+| Alameda Creek above the diversion dam near Sunol | 04 Jan 2026 | 5 | 1.38 | 2.14 | - | - |
+| Alameda Creek above the diversion dam near Sunol | 17 Feb 2026 | 7 | 3.09 | 3.79 | - | - |
+
+## With SMAP's wetness setting each storm's curve number (tried, not used)
+
+| Catchment | Area (km²) | CN dry / average / wet | Lag (h) | Storms | Estimated over measured, median | Within a factor of two | Median error | NWM: storms | over measured | within ×2 | median error | Ours on those storms: storms | over measured | within ×2 | median error |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dry Creek near Galt (the Mokelumne's virtual gauge, gauged again from June 2025) | 843 | 59 / 77 / 89 | 7.9 | 4 | 4.18 | 25% | 318% | 0 | - | - | - | 0 | - | - | - |
+| Black Creek near Copperopolis (Sierra foothills, beside the Calaveras) | 38 | 58 / 76 / 89 | 1.6 | 19 | 0.82 | 68% | 36% | 10 | 1.34 | 90% | 47% | 10 | 0.99 | 60% | 50% |
+| Del Puerto Creek near Patterson (the San Joaquin's west side) | 190 | 60 / 78 / 90 | 2.9 | 10 | 5.45 | 0% | 445% | 4 | 0.39 | 25% | 61% | 4 | 3.10 | 0% | 210% |
+| Arcade Creek near Del Paso Heights (valley floor, mostly urban) | 98 | 74 / 87 / 95 | 6.7 | 31 | 2.07 | 42% | 107% | 19 | 1.53 | 100% | 53% | 19 | 2.06 | 47% | 106% |
+| Cosumnes River at Michigan Bar (foothills to the Sierra, unregulated) | 1384 | 53 / 72 / 86 | 9.0 | 12 | 1.78 | 58% | 78% | 8 | 0.85 | 75% | 20% | 8 | 1.75 | 62% | 75% |
+| Arroyo Hondo near San Jose (interior Coast Range) | 200 | 58 / 76 / 88 | 3.1 | 19 | 1.17 | 79% | 21% | 9 | 0.66 | 67% | 34% | 9 | 1.31 | 67% | 31% |
+| Napa River near Napa (Coast Range) | 573 | 57 / 75 / 88 | 4.6 | 17 | 1.74 | 65% | 74% | 7 | 0.92 | 71% | 8% | 7 | 1.60 | 71% | 60% |
+| Alameda Creek above the diversion dam near Sunol (interior Coast Range) | 87 | 58 / 76 / 89 | 1.9 | 18 | 0.94 | 78% | 10% | 8 | 0.79 | 88% | 21% | 8 | 0.95 | 75% | 12% |
+| All |  |  |  | 130 | 1.62 | 57% | 70% | 65 | 1.00 | 82% | 38% | 65 | 1.63 | 57% | 76% |
+
+
+Closer to the measured storm water than leaving it out: the estimate in 62% of 130 storms; the National Water Model in 98% of 65; the estimate on the same storms in 62% of 65. The estimate is nearer than the National Water Model in 28% of those.
+With the average condition only (no SMAP): | 130 | 1.46 | 62% | 62% | closer than leaving it out in 69% of 130 storms.
