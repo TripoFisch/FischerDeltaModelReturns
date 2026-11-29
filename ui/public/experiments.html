@@ -10,14 +10,15 @@
   measured. Reads data/<region>/experiments/index.json and <name>.json.
   Plain, for checking. Computes nothing. ?region=
 -->
+<link rel="stylesheet" href="palette.css">
 <style>
-  body { font: 13px/1.35 ui-monospace, Menlo, Consolas, monospace; margin: 12px; color: #111; background: #fff; }
-  h1 { font-size: 16px; } h2 { font-size: 14px; margin-top: 24px; border-top: 2px solid #000; padding-top: 6px; }
-  table { border-collapse: collapse; margin: 4px 0 10px; } td, th { border: 1px solid #999; padding: 2px 6px; text-align: right; vertical-align: top; }
-  th { background: #eee; } td.l, th.l { text-align: left; } p { max-width: 980px; } .note { color: #555; } .closer { background: #e8f4e8; }
+  body { font: 13px/1.35 ui-monospace, Menlo, Consolas, monospace; margin: 12px; color: var(--page-ink); background: var(--page-ground); }
+  h1 { font-size: 16px; } h2 { font-size: 14px; margin-top: 24px; border-top: 2px solid var(--page-rule); padding-top: 6px; }
+  table { border-collapse: collapse; margin: 4px 0 10px; } td, th { border: 1px solid var(--page-line); padding: 2px 6px; text-align: right; vertical-align: top; }
+  th { background: var(--page-head); } td.l, th.l { text-align: left; } p { max-width: 980px; } .note { color: var(--page-ink-muted); } .closer { background: var(--page-good); }
 </style>
 </head>
-<body>
+<body class="page">
 <h1>Sturgeon: experiments</h1>
 <p class="note" id="about">Part of the model's validation and calibration: things people actually did to the Delta, and what the model says they did. The experiments are defined in <a href="https://github.com/gavinfischer-keenan/FischerDeltaModelReturns/blob/main/regions/{region}/experiments.toml">the region's experiments file</a> and written up, run by run, in <a href="https://github.com/gavinfischer-keenan/FischerDeltaModelReturns/blob/main/tools/validation/experiments/results.md">the validation record</a>. Each experiment is a past period run on DWR's historical inputs twice: once as it was, and once with the intervention taken away (one gate setting changed in the run's own copy of DWR's gate file; every other input unchanged). The model's predicted effect is the second run less the first. Both runs are scored against what was measured: <b>mean diff.</b> is model less measured, <b>abs. diff.</b> the mean absolute difference of daily means, over the days the intervention was in place. The shaded run is the one closer to the measurements. Where the agencies published their own model's runs with and without, its effect is shown beside ours. What this tests: the Delta's flow and salinity as the map shows them, computed by DWR's DSM2 on our runner. It does not test the spreading maths we wrote ourselves; measured dye clouds do that. Salinity is EC in µS/cm, net flow is tidally filtered (Godin) in m³/s. See also <a href="check.html">every check</a>, <a href="assumptions.html">every assumption</a>, <a href="blocks.html">the blocks and their laws</a> and <a href="references.html">every source</a>.</p>
 <div id="out">Loading…</div>

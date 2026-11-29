@@ -11,6 +11,7 @@ import { Popup, type GeoJSONSource, type Map } from "maplibre-gl";
 import type { FloodFile, FloodGauge, FloodLand } from "../compute-interface/format";
 import { FLOOD_SHORE } from "./layers";
 import { whenLoaded } from "./map";
+import { paletteColour } from "./palette";
 
 /** A stretch element's bank on one side (-1 left, 1 right), as (lon, lat) points; null where it is not drawn. */
 export type BankLine = (element: number, side: -1 | 1) => [number, number][] | null;
@@ -53,7 +54,7 @@ export class FloodLayer {
       });
       map.addLayer({
         id: "flood-gauges", type: "circle", source: "flood-gauges", layout: { visibility: "none" },
-        paint: { "circle-radius": 5, "circle-color": shoreColour, "circle-stroke-color": "#0d1726", "circle-stroke-width": 1.5 },
+        paint: { "circle-radius": 5, "circle-color": shoreColour, "circle-stroke-color": paletteColour("--ground"), "circle-stroke-width": 1.5 },
       });
       const popup = new Popup({ closeButton: true, maxWidth: "24rem" });
       map.on("click", "flood-gauges", (e) => {

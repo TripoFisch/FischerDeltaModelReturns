@@ -26,6 +26,7 @@ import type { MeshGeometry, NetworkGeometry } from "../compute-interface/format"
 import type { MeshPlace } from "./mesh";
 import type { NetworkPlace } from "./network";
 import type { Reach } from "./reach";
+import { paletteColour } from "./palette";
 
 const MAX_DRAWN_PARCELS = 4000;
 
@@ -48,7 +49,7 @@ export function whenLoaded(map: Map, fn: () => void): void {
 
 let drawnCertainty = 1;
 let drawnRings = false;
-const RING = "#ff2fd1";
+const RING = paletteColour("--cadmium-signal-light"); // the release ring, in the palette's accent
 
 export function createMap(container: HTMLElement, reach: Reach, region: string): Map {
   // Fonts, icons and tiles all come from our own server: nothing from a third party.

@@ -10,14 +10,15 @@
   published beside its data), then what each reach of the current cycle
   published (#89).
 -->
+<link rel="stylesheet" href="palette.css">
 <style>
-  body { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; margin: 12px; color: #111; background: #fff; }
-  h1 { font-size: 16px; } h2 { font-size: 14px; margin-top: 26px; border-top: 2px solid #000; padding-top: 6px; }
-  table { border-collapse: collapse; margin: 4px 0 10px; } td, th { border: 1px solid #999; padding: 3px 6px; text-align: left; vertical-align: top; }
-  th { background: #eee; } p { max-width: 1000px; } code { background: #f3f3f3; } .note { color: #555; }
+  body { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; margin: 12px; color: var(--page-ink); background: var(--page-ground); }
+  h1 { font-size: 16px; } h2 { font-size: 14px; margin-top: 26px; border-top: 2px solid var(--page-rule); padding-top: 6px; }
+  table { border-collapse: collapse; margin: 4px 0 10px; } td, th { border: 1px solid var(--page-line); padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: var(--page-head); } p { max-width: 1000px; } code { background: var(--page-code); } .note { color: var(--page-ink-muted); }
 </style>
 </head>
-<body>
+<body class="page">
 <h1>Sturgeon: every assumption the model makes about data it does not have</h1>
 <p class="note">Which law each block uses, every value with its source, and where each port's quantities come from: <a href="blocks.html">the blocks</a>. See also <a href="check.html">every check</a> and <a href="references.html">every source</a>.</p>
 <div id="written">Loading…</div>

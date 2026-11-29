@@ -5,6 +5,7 @@
 
 import { Popup, type GeoJSONSource, type Map } from "maplibre-gl";
 import { whenLoaded } from "./map";
+import { paletteColour } from "./palette";
 
 export interface Isohaline {
   id: string;
@@ -73,11 +74,17 @@ export interface Overlays {
 export type OverlayKind = "x2" | "stations" | "structures" | "landmarks";
 
 /** Each kind's colour (also the legend's). */
-export const STRUCTURE_COLOUR: Record<Structure["kind"], string> = { dam: "#f4a261", pumps: "#ef476f", gate: "#b388eb" };
+// Symbols in the app's palette (palette.css): dams pale, pumps the accent, gates the focus green.
+export const STRUCTURE_COLOUR: Record<Structure["kind"], string> = {
+  dam: paletteColour("--dolphin-200"),
+  pumps: paletteColour("--cadmium-signal"),
+  gate: paletteColour("--reticle-glow"),
+};
 
-const X2_COLOUR = "#ffd23f";
-const STATION_COLOUR = "#7fdbca";
-const LANDMARK_COLOUR = "#e8eef5";
+const X2_COLOUR = paletteColour("--cadmium-signal-light");
+const STATION_COLOUR = paletteColour("--station");
+const LANDMARK_COLOUR = paletteColour("--ink");
+const HALO = paletteColour("--ground");
 const FONT = ["Noto Sans Medium"];
 
 /** Where an isohaline is at time t: km and a point on the axis, or which side of it, past or future held. */
@@ -115,7 +122,7 @@ export function addOverlays(map: Map, ov: Overlays, describe: (s: Station) => st
       type: "symbol",
       source: "x2",
       layout: { visibility: "none", "text-field": ["get", "label"], "text-font": FONT, "text-size": 12, "text-offset": [0, -1.2], "symbol-placement": "point" },
-      paint: { "text-color": X2_COLOUR, "text-halo-color": "#0d1726", "text-halo-width": 1.5 },
+      paint: { "text-color": X2_COLOUR, "text-halo-color": HALO, "text-halo-width": 1.5 },
     });
     map.addSource("stations", {
       type: "geojson",
@@ -129,7 +136,7 @@ export function addOverlays(map: Map, ov: Overlays, describe: (s: Station) => st
       type: "circle",
       source: "stations",
       layout: { visibility: "none" },
-      paint: { "circle-radius": 5, "circle-color": "#0d1726", "circle-stroke-color": STATION_COLOUR, "circle-stroke-width": 2 },
+      paint: { "circle-radius": 5, "circle-color": HALO, "circle-stroke-color": STATION_COLOUR, "circle-stroke-width": 2 },
     });
     map.addLayer({
       id: "station-labels",
@@ -137,7 +144,7 @@ export function addOverlays(map: Map, ov: Overlays, describe: (s: Station) => st
       source: "stations",
       minzoom: 9,
       layout: { visibility: "none", "text-field": ["get", "site"], "text-font": FONT, "text-size": 11, "text-offset": [0, 1.1], "text-anchor": "top" },
-      paint: { "text-color": STATION_COLOUR, "text-halo-color": "#0d1726", "text-halo-width": 1.5 },
+      paint: { "text-color": STATION_COLOUR, "text-halo-color": HALO, "text-halo-width": 1.5 },
     });
     const popup = new Popup({ closeButton: true, maxWidth: "22rem" });
     map.on("click", "stations", (e) => {
@@ -168,7 +175,7 @@ export function addOverlays(map: Map, ov: Overlays, describe: (s: Station) => st
       paint: {
         "circle-radius": 7,
         // A closed gate is drawn hollow, an open one (or a dam or pumps) filled.
-        "circle-color": ["case", ["==", ["get", "open"], false], "#0d1726", kindColour] as unknown as string,
+        "circle-color": ["case", ["==", ["get", "open"], false], HALO, kindColour] as unknown as string,
         "circle-stroke-color": kindColour,
         "circle-stroke-width": 2.5,
       },
@@ -179,7 +186,7 @@ export function addOverlays(map: Map, ov: Overlays, describe: (s: Station) => st
       source: "structures",
       minzoom: 8,
       layout: { visibility: "none", "text-field": ["get", "name"], "text-font": FONT, "text-size": 11, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 12 },
-      paint: { "text-color": kindColour, "text-halo-color": "#0d1726", "text-halo-width": 1.5 },
+      paint: { "text-color": kindColour, "text-halo-color": HALO, "text-halo-width": 1.5 },
     });
     map.on("click", "structures", (e) => {
       const f = e.features?.[0];
@@ -201,7 +208,7 @@ export function addOverlays(map: Map, ov: Overlays, describe: (s: Station) => st
         type: "circle",
         source: "landmarks",
         layout: { visibility: "none" },
-        paint: { "circle-radius": 3, "circle-color": LANDMARK_COLOUR, "circle-stroke-color": "#0d1726", "circle-stroke-width": 1.5 },
+        paint: { "circle-radius": 3, "circle-color": LANDMARK_COLOUR, "circle-stroke-color": HALO, "circle-stroke-width": 1.5 },
       },
       "stations",
     );
@@ -220,7 +227,7 @@ export function addOverlays(map: Map, ov: Overlays, describe: (s: Station) => st
           "text-max-width": 14,
           "text-optional": true,
         },
-        paint: { "text-color": LANDMARK_COLOUR, "text-halo-color": "#0d1726", "text-halo-width": 1.5 },
+        paint: { "text-color": LANDMARK_COLOUR, "text-halo-color": HALO, "text-halo-width": 1.5 },
       },
       "stations",
     );

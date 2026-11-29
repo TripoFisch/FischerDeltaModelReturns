@@ -9,14 +9,15 @@
   current cycle (data/<region>/current/fishing.json). Plain, for checking.
   Computes nothing. ?region=
 -->
+<link rel="stylesheet" href="palette.css">
 <style>
-  body { font: 13px/1.35 ui-monospace, Menlo, Consolas, monospace; margin: 12px; color: #111; background: #fff; }
-  h1 { font-size: 16px; } h2 { font-size: 14px; margin-top: 24px; border-top: 2px solid #000; padding-top: 6px; }
-  table { border-collapse: collapse; margin: 4px 0 10px; } td, th { border: 1px solid #999; padding: 2px 6px; text-align: right; vertical-align: top; }
-  th { background: #eee; } td.l, th.l { text-align: left; } p { max-width: 980px; } .note { color: #555; } .warn { background: #fdd; }
+  body { font: 13px/1.35 ui-monospace, Menlo, Consolas, monospace; margin: 12px; color: var(--page-ink); background: var(--page-ground); }
+  h1 { font-size: 16px; } h2 { font-size: 14px; margin-top: 24px; border-top: 2px solid var(--page-rule); padding-top: 6px; }
+  table { border-collapse: collapse; margin: 4px 0 10px; } td, th { border: 1px solid var(--page-line); padding: 2px 6px; text-align: right; vertical-align: top; }
+  th { background: var(--page-head); } td.l, th.l { text-align: left; } p { max-width: 980px; } .note { color: var(--page-ink-muted); } .warn { background: var(--page-bad); }
 </style>
 </head>
-<body>
+<body class="page">
 <h1>Sturgeon: the sturgeon forecast</h1>
 <p class="note" id="about">Where, day by day over the forecast, the water the model predicts suits the estuary's sturgeon, from published evidence only: each number in the rules comes from a paper or agency report, cited in <a href="https://github.com/gavinfischer-keenan/FischerDeltaModelReturns/blob/main/regions/{region}/fishing.toml">the region's rules</a> and listed on the <a href="references.html">references</a> page. <b>Partly checked</b>: its rules against CDFW's trammel-net survey (Stompe and Hobbs 2024; August to October, salinity measured only in 2021-2022). Catch fell above 16 psu, as the scores do, but there salinity follows place; nothing below 8 psu could be tested. The daily forecast itself is not yet scored against catches. Not used, for lack of any quantified relation: turbidity, tide and current. See also <a href="check.html">every check</a>, <a href="assumptions.html">every assumption</a> and <a href="blocks.html">the blocks and their laws</a>.</p>
 <div id="out">Loading…</div>

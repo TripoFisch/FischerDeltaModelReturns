@@ -11,16 +11,17 @@
   written by tools/check_contract.py from regions/<id>/blocks/*.toml, which it
   checks first. Computes nothing.
 -->
+<link rel="stylesheet" href="palette.css">
 <style>
-  body { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; margin: 12px; color: #111; background: #fff; }
-  h1 { font-size: 16px; } h2 { font-size: 14px; margin-top: 26px; border-top: 2px solid #000; padding-top: 6px; }
+  body { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; margin: 12px; color: var(--page-ink); background: var(--page-ground); }
+  h1 { font-size: 16px; } h2 { font-size: 14px; margin-top: 26px; border-top: 2px solid var(--page-rule); padding-top: 6px; }
   h3 { font-size: 13px; margin: 12px 0 2px; }
-  table { border-collapse: collapse; margin: 4px 0 10px; } td, th { border: 1px solid #999; padding: 3px 6px; text-align: left; vertical-align: top; }
-  th { background: #eee; } p { max-width: 1000px; } code { background: #f3f3f3; } .note { color: #555; } :target { background: #ffd; }
+  table { border-collapse: collapse; margin: 4px 0 10px; } td, th { border: 1px solid var(--page-line); padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: var(--page-head); } p { max-width: 1000px; } code { background: var(--page-code); } .note { color: var(--page-ink-muted); } :target { background: var(--page-mark); }
   td.w { max-width: 520px; } abbr { text-decoration: underline dotted; cursor: help; }
 </style>
 </head>
-<body>
+<body class="page">
 <h1>Sturgeon: the blocks the model is built from</h1>
 <p class="note" id="about">The model is built from blocks, one for each kind of water, joined at ports, as <a href="https://github.com/gavinfischer-keenan/FischerDeltaModelReturns/blob/main/docs/contract.md">the block contract</a> sets out. Each block below is read from its descriptor in <a href="https://github.com/gavinfischer-keenan/FischerDeltaModelReturns/tree/main/regions/{region}/blocks">the region's blocks folder</a>: its type, the law it uses for each process (each from <a href="https://github.com/gavinfischer-keenan/FischerDeltaModelReturns/blob/main/docs/maths.md">the maths register</a>), every value with its source, and what crosses each port. A port names the other side, which side sets what (<b>takes-level</b>: given the level, returns the flow; <b>takes-flow</b>: given the flow), and where a quantity comes from when it is not the other side (<b>supplied by</b>). Every join is one-way so far: no level is handed back. Every descriptor is checked by <code>tools/check_contract.py</code> against the contract and the register before this page's data is written. See also <a href="check.html">every check</a>, <a href="assumptions.html">every assumption</a> and <a href="references.html">every source</a>.</p>
 <div id="out">Loading…</div>
