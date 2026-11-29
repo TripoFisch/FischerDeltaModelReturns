@@ -5,6 +5,144 @@
    "name": "Rhine-Meuse delta, Lobith and Eijsden to the North Sea",
    "blocks": [
     {
+     "id": "bovenrijn",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "bovenrijn",
+     "name": "Boven-Rijn, Lobith to the Pannerdensche Kop",
+     "kind": "river-routing",
+     "file": "regions/rhine-meuse/blocks/bovenrijn.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:pdok_nwb_vaarwegen"
+       ],
+       "file": "regions/rhine-meuse/bovenrijn.json"
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:rws_ddapi"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=bovenrijn]",
+       "summary": "9 entries: reach, site, name, role, source, lon, lat, forecast, channel"
+      },
+      {
+       "name": "channel",
+       "sources": [
+        "ref:visser2000",
+        "ref:huyskens1994"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=bovenrijn].channel",
+       "value": {
+        "width_m": 340,
+        "slope": 8.8e-05,
+        "chezy": 53
+       }
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=bovenrijn].certainty",
+       "value": {
+        "solid_days": 1,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:rws-lobith.bovenrijn.tolkamer",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Rhine at Lobith"
+      },
+      {
+       "id": "waal",
+       "joins": "waal:join:bovenrijn",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The split: the share of the water measured at Millingen aan de Rijn enters this branch (region.toml handoffs).",
+       "other": {
+        "block": "waal",
+        "port": "bovenrijn"
+       }
+      },
+      {
+       "id": "pannerdensch",
+       "joins": "pannerdensch:join:bovenrijn",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The split: the share of the water measured at Pannerden enters this branch (region.toml handoffs).",
+       "other": {
+        "block": "pannerdensch",
+        "port": "bovenrijn"
+       }
+      }
+     ]
+    },
+    {
      "id": "ijssel",
      "type": "river-reach",
      "dims": 1,
@@ -138,6 +276,160 @@
         "parcels"
        ],
        "note": "The Ketelmeer."
+      },
+      {
+       "id": "pannerdensch",
+       "kind": "join",
+       "joins": "pannerdensch:port:ijssel",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Its share of the water above the split; the flow is this branch's own gauged release.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:rws-westervoort.1"
+        ]
+       },
+       "other": {
+        "block": "pannerdensch",
+        "port": "ijssel"
+       }
+      }
+     ]
+    },
+    {
+     "id": "maas",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "maas",
+     "name": "Meuse, Eijsden to the Lith weir",
+     "kind": "river-routing",
+     "file": "regions/rhine-meuse/blocks/maas.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:osm",
+        "ref:pdok_nwb_vaarwegen"
+       ],
+       "file": "regions/rhine-meuse/maas.json"
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:rws_ddapi"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=maas]",
+       "summary": "3 entries: Meuse at Eijsden (entering the Netherlands), Meuse at Venlo, Meuse at Megen"
+      },
+      {
+       "name": "channel",
+       "sources": [
+        "ref:pdok_top10nl",
+        "ref:rws_ddapi",
+        "ref:vanmierlo2008jamm"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=maas].channel",
+       "value": [
+        {
+         "width_m": 135,
+         "slope": 0.000124,
+         "chezy": 38
+        },
+        {
+         "width_m": 132,
+         "slope": 1.95e-05,
+         "chezy": 46
+        },
+        {
+         "width_m": 155,
+         "slope": 9.35e-06,
+         "chezy": 41
+        }
+       ]
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=maas].certainty",
+       "value": {
+        "solid_days": 1,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:rws-eijsden.grens",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Meuse at Eijsden"
+      },
+      {
+       "id": "mouth",
+       "joins": "boundary:outflow:maas-below-lith",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The Lith weir: tidal below."
       }
      ]
     },
@@ -281,6 +573,203 @@
         "parcels"
        ],
        "note": "The Hagestein weir: tidal below, not yet modelled."
+      },
+      {
+       "id": "pannerdensch",
+       "kind": "join",
+       "joins": "pannerdensch:port:nederrijn",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Its share of the water above the split; the flow is this branch's own gauged release.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:rws-arnhem.nederrijn"
+        ]
+       },
+       "other": {
+        "block": "pannerdensch",
+        "port": "nederrijn"
+       }
+      }
+     ]
+    },
+    {
+     "id": "pannerdensch",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "pannerdensch",
+     "name": "Pannerdensch Kanaal, the Pannerdensche Kop to the IJsselkop",
+     "kind": "river-routing",
+     "file": "regions/rhine-meuse/blocks/pannerdensch.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:pdok_nwb_vaarwegen"
+       ],
+       "file": "regions/rhine-meuse/pannerdensch.json"
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:rws_ddapi"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=pannerdensch]",
+       "value": {
+        "reach": "pannerdensch",
+        "site": "pannerden.pannerdenschkanaal",
+        "name": "Pannerdensch Kanaal at Pannerden",
+        "role": "release",
+        "source": "rws",
+        "lon": 6.03778,
+        "lat": 51.87475,
+        "channel": {
+         "width_m": 140,
+         "slope": 7.3e-05,
+         "chezy": 46
+        }
+       }
+      },
+      {
+       "name": "channel",
+       "sources": [
+        "ref:visser2000",
+        "ref:huyskens1994"
+       ],
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "gauges[reach=pannerdensch].channel",
+       "value": {
+        "width_m": 140,
+        "slope": 7.3e-05,
+        "chezy": 46
+       }
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/rhine-meuse/region.toml",
+       "at": "reaches[id=pannerdensch].certainty",
+       "value": {
+        "solid_days": 1,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:rws-pannerden.pannerdenschkanaal",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Pannerdensch Kanaal at Pannerden"
+      },
+      {
+       "id": "bovenrijn",
+       "kind": "join",
+       "joins": "bovenrijn:port:pannerdensch",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Its share of the water above the split; the flow is this branch's own gauged release.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:rws-pannerden.pannerdenschkanaal"
+        ]
+       },
+       "other": {
+        "block": "bovenrijn",
+        "port": "pannerdensch"
+       }
+      },
+      {
+       "id": "nederrijn",
+       "joins": "nederrijn:join:pannerdensch",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The split: the share of the water measured at Arnhem enters this branch (region.toml handoffs).",
+       "other": {
+        "block": "nederrijn",
+        "port": "pannerdensch"
+       }
+      },
+      {
+       "id": "ijssel",
+       "joins": "ijssel:join:pannerdensch",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "The split: the share of the water measured at Westervoort enters this branch (region.toml handoffs).",
+       "other": {
+        "block": "ijssel",
+        "port": "pannerdensch"
+       }
       }
      ]
     },
@@ -418,6 +907,29 @@
         "parcels"
        ],
        "note": "Where the Waal becomes the Boven-Merwede, at Gorinchem: tidal below, not yet modelled."
+      },
+      {
+       "id": "bovenrijn",
+       "kind": "join",
+       "joins": "bovenrijn:port:waal",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Its share of the water above the split; the flow is this branch's own gauged release.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:rws-millingenaanderijn"
+        ]
+       },
+       "other": {
+        "block": "bovenrijn",
+        "port": "waal"
+       }
       }
      ]
     }
@@ -758,8 +1270,9 @@
        }
       },
       {
-       "id": "open_sea",
-       "joins": "boundary:tide:noaa-sfbofs",
+       "id": "coast",
+       "kind": "edge",
+       "joins": "coast:edge:bay",
        "role": "takes-level",
        "layers": {
         "scheme": "sigma",
@@ -771,12 +1284,16 @@
         ]
        },
        "quantities": [
-        "level",
+        "discharge",
         "salinity",
         "temperature",
         "parcels"
        ],
-       "note": "West of the Golden Gate (bay.toml [mesh.open_sea]): NOAA's own model sets the water here; parcels that cross leave the model."
+       "note": "A line 7.5 km inside NOAA's open boundary (coast.toml [join]): the mesh ends there and the coastal reach carries on, node for node. The coast's flow across the line is made the Bay's, part by part, hour by hour, and its water meets the Bay's along it; NOAA's own boundary (an arc from Point Reyes past the Farallones, where NOAA sets only the level) lies inside the coast's water.",
+       "other": {
+        "block": "coast",
+        "port": "bay"
+       }
       }
      ]
     },
@@ -1495,6 +2012,201 @@
         "parcels"
        ],
        "note": "Carried on into napa and solano counties' supplies."
+      }
+     ]
+    },
+    {
+     "id": "coast",
+     "type": "shelf",
+     "dims": 2,
+     "contract": "0.1",
+     "reach": "coast",
+     "name": "The coast, Pescadero to Bodega Bay, out past the shelf break",
+     "kind": "coastal-field",
+     "file": "regions/sf-bay-delta/blocks/coast.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "noaa-roms-forecast"
+      },
+      {
+       "process": "time-steps",
+       "name": "spline-between-outputs"
+      },
+      {
+       "process": "join-correction",
+       "name": "mesh-join-match"
+      },
+      {
+       "process": "extension",
+       "name": "tides-plus-wind-fit"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "layer-remap",
+       "name": "conservative-overlap"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "forecast_hours",
+       "sources": [
+        "ref:wcofs"
+       ],
+       "unit": "h",
+       "file": "regions/sf-bay-delta/coast.toml",
+       "at": "forecast_hours",
+       "value": 72
+      },
+      {
+       "name": "box",
+       "sources": [
+        "regions/sf-bay-delta/coast.toml"
+       ],
+       "note": "Pescadero to past Bodega Bay, out past the shelf break",
+       "file": "regions/sf-bay-delta/coast.toml",
+       "at": "box",
+       "value": [
+        37.2,
+        38.3,
+        -123.7,
+        -122.3
+       ]
+      },
+      {
+       "name": "upper_m",
+       "sources": [
+        "regions/sf-bay-delta/coast.toml"
+       ],
+       "unit": "m",
+       "note": "the water carried: the top 100 m, or the whole depth where shallower",
+       "file": "regions/sf-bay-delta/coast.toml",
+       "at": "upper_m",
+       "value": 100.0
+      },
+      {
+       "name": "join",
+       "sources": [
+        "regions/sf-bay-delta/coast.toml"
+       ],
+       "note": "the line inside NOAA's Bay model's open boundary, and how it is matched",
+       "file": "regions/sf-bay-delta/coast.toml",
+       "at": "join",
+       "value": {
+        "partner": "bay",
+        "inside_m": 7500.0,
+        "segment_m": 15000.0,
+        "seam_m": 5000.0
+       }
+      },
+      {
+       "name": "extension",
+       "sources": [
+        "ref:wcofs",
+        "ref:nws_api"
+       ],
+       "file": "regions/sf-bay-delta/coast.toml",
+       "at": "extension",
+       "value": {
+        "fit_days": 365,
+        "min_days": 28,
+        "wind": {
+         "name": "San Francisco buoy, 18 nmi west (NDBC 46026)",
+         "lon": -122.838,
+         "lat": 37.75,
+         "forecast": {
+          "office": "MTR",
+          "x": 70,
+          "y": 107
+         },
+         "memory_h": 12.0,
+         "test_days": 28
+        }
+       }
+      },
+      {
+       "name": "layers",
+       "sources": [
+        "regions/sf-bay-delta/coast.toml"
+       ],
+       "note": "thirds of the water carried, as the Bay's",
+       "file": "regions/sf-bay-delta/coast.toml",
+       "at": "layers",
+       "value": {
+        "scheme": "sigma",
+        "bounds": [
+         0.0,
+         0.333333,
+         0.666667,
+         1.0
+        ],
+        "names": [
+         "surface",
+         "middle",
+         "bed"
+        ]
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "bay",
+       "kind": "edge",
+       "joins": "bay:edge:coast",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "sigma",
+        "bounds": [
+         0.0,
+         0.333333,
+         0.666667,
+         1.0
+        ]
+       },
+       "quantities": [
+        "discharge",
+        "salinity",
+        "temperature",
+        "parcels"
+       ],
+       "note": "The line 7.5 km inside NOAA's Bay model's open boundary: the two meshes meet there node for node (fdmr_plugins.meshjoin).",
+       "other": {
+        "block": "bay",
+        "port": "coast"
+       }
+      },
+      {
+       "id": "open_sea",
+       "joins": "boundary:outflow:noaa-wcofs",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "sigma",
+        "bounds": [
+         0.0,
+         0.333333,
+         0.666667,
+         1.0
+        ]
+       },
+       "quantities": [
+        "level",
+        "salinity",
+        "temperature",
+        "parcels"
+       ],
+       "note": "The box's edge (coast.toml box): NOAA's West Coast model sets the water there; parcels that cross leave the model, out to the ocean."
       }
      ]
     },
@@ -4201,6 +4913,15 @@
     "chow1988"
    ]
   },
+  "mesh-join-match": {
+   "kind": "coastal-field",
+   "what": "The coastal mesh's flow across its join with the bay mesh, part by part, made the bay's each hour",
+   "source": "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential (zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
+   "refs": [
+    "chow1959",
+    "sherman1978"
+   ]
+  },
   "network-outflow-match": {
    "kind": "2d-field",
    "what": "The mesh's net flow across its join made to carry the network's",
@@ -4219,6 +4940,18 @@
     "chen2003fvcom"
    ],
    "external": "NOAA's SFBOFS (FVCOM)"
+  },
+  "noaa-roms-forecast": {
+   "kind": "coastal-field",
+   "what": "NOAA's operational ROMS forecast for the coast, cut to the region's box: each water cell split into two triangles; the current, temperature and salinity of the water carried (the top `upper_m`, or the whole depth where shallower), each s-level weighted by its share of it; temperature and salinity also in the region's layers (layer-remap)",
+   "source": "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)",
+   "refs": [
+    "wcofs",
+    "kurapov2022",
+    "shchepetkin2005",
+    "roms_set_depth"
+   ],
+   "external": "NOAA's WCOFS (ROMS)"
   },
   "partition-settle-scour": {
    "kind": "1d-tidal-network",
@@ -4244,6 +4977,14 @@
    "source": "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
    "refs": [
     "unesco1981"
+   ]
+  },
+  "spline-between-outputs": {
+   "kind": "coastal-field",
+   "what": "The model's 3-hourly output filled to every hour: the current and level by a not-a-knot cubic spline through the output times, temperature, salinity and wind by straight lines",
+   "source": "Cubic spline interpolation (de Boor 1978, ref:deboor1978); checked against the model's own hourly level (2.2 cm mean miss against a tide of 0.59 m, 29 Nov 2026)",
+   "refs": [
+    "deboor1978"
    ]
   },
   "station-misfit-spread": {
@@ -4274,6 +5015,17 @@
     "winant1987",
     "largier1993",
     "large1981",
+    "csanady1982"
+   ]
+  },
+  "tides-plus-wind-fit": {
+   "kind": "coastal-field",
+   "what": "Past the model's 72 hours: at each node a least-squares fit of the tidal constituents the record can tell apart and of the wind's remembered pseudo-stress",
+   "source": "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002); Rayleigh's criterion (Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
+   "refs": [
+    "pawlowicz2002",
+    "godin1972",
+    "largier1993",
     "csanady1982"
    ]
   },
@@ -4410,6 +5162,14 @@
      "refs": []
     }
    ],
+   "ungauged-inflow": [
+    {
+     "name": "nrcs-curve-number-virtual-gauge",
+     "what": "Where the region names one, a virtual gauge: an ungauged catchment's storm runoff added where it joins below the reach's last gauge, an estimate labelled as one. Direct runoff by the curve number, at the average antecedent condition, on the rain measured (and then forecast) over it; spread by the watershed lag and the triangular unit hydrograph; storm runoff only. Nothing where the region names none",
+     "source": "NRCS NEH 630 chapter 10 (runoff equation; ref:nrcs2004neh630ch10), chapter 15 (watershed lag; ref:nrcs2010neh630ch15), chapter 16 (unit hydrograph; ref:nrcs2007neh630ch16); curve numbers GCN250 (ref:gcn250); rain ref:nws_precip. Judged on 130 held-out storms beside the National Water Model (tools/validation/virtual_gauges); setting each storm's curve number from SMAP's wetness (ref:smap_l4) was tried there and made it worse",
+     "refs": []
+    }
+   ],
    "release": [
     {
      "name": "held-or-rule",
@@ -4429,7 +5189,7 @@
     },
     {
      "name": "saint-venant-preissmann",
-     "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver)",
+     "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; a network built from open data, #23: fdmr_plugins.open_network)",
      "source": "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input)",
      "refs": []
     }
@@ -4501,6 +5261,22 @@
      "source": "Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law (ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)",
      "refs": []
     }
+   ],
+   "uptake-by-place": [
+    {
+     "name": "areal-first-order",
+     "what": "A substance taken up at its own areal rate for the kind of place it is in (a channel, a tidal wetland, a flooded island, a forebay: the region's places.toml), over the water's depth there; a river carries it through",
+     "source": "The first-order areal model of free-water-surface treatment wetlands, Kadlec and Wallace 2009 (ref:kadlec2009); each substance's rate and theta in substances/substances.toml",
+     "refs": []
+    }
+   ],
+   "pool-settling": [
+    {
+     "name": "settle-without-scour",
+     "what": "A parcel bound to the mud settles in a pool (a flooded island, a wetland, a forebay) at the mud's settling velocity over the pool's depth, and stays: DSM2's sediment run has no bed in the pools to scour it from",
+     "source": "Settling at ws / depth as the channels' (ref:achete2015); burial by accretion over the mixed layer where a region gives one (none yet)",
+     "refs": []
+    }
    ]
   },
   "2d-field": {
@@ -4533,6 +5309,40 @@
      "name": "station-misfit-spread",
      "what": "Each station's daily misfit spread along the water by inverse distance squared; left-out checks",
      "source": "Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m softening empirical, FDMR: judged every cycle on stations left out of the spread (fdmr_runner.bay)",
+     "refs": []
+    }
+   ]
+  },
+  "coastal-field": {
+   "flow": [
+    {
+     "name": "noaa-roms-forecast",
+     "what": "NOAA's operational ROMS forecast for the coast, cut to the region's box: each water cell split into two triangles; the current, temperature and salinity of the water carried (the top `upper_m`, or the whole depth where shallower), each s-level weighted by its share of it; temperature and salinity also in the region's layers (layer-remap)",
+     "source": "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)",
+     "refs": []
+    }
+   ],
+   "time-steps": [
+    {
+     "name": "spline-between-outputs",
+     "what": "The model's 3-hourly output filled to every hour: the current and level by a not-a-knot cubic spline through the output times, temperature, salinity and wind by straight lines",
+     "source": "Cubic spline interpolation (de Boor 1978, ref:deboor1978); checked against the model's own hourly level (2.2 cm mean miss against a tide of 0.59 m, 29 Nov 2026)",
+     "refs": []
+    }
+   ],
+   "join-correction": [
+    {
+     "name": "mesh-join-match",
+     "what": "The coastal mesh's flow across its join with the bay mesh, part by part, made the bay's each hour",
+     "source": "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential (zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
+     "refs": []
+    }
+   ],
+   "extension": [
+    {
+     "name": "tides-plus-wind-fit",
+     "what": "Past the model's 72 hours: at each node a least-squares fit of the tidal constituents the record can tell apart and of the wind's remembered pseudo-stress",
+     "source": "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002); Rayleigh's criterion (Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
      "refs": []
     }
    ]
@@ -4643,6 +5453,30 @@
      "name": "mancini-dark",
      "what": "Faecal bacteria die-off, (0.8 + 0.006 % seawater) 1.07^(T - 20) per day: in the dark, as the light term needs the water's light extinction, which no region gives yet",
      "source": "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
+     "refs": []
+    }
+   ],
+   "partition-by-organic-carbon": [
+    {
+     "name": "koc-foc",
+     "what": "A pesticide's partition coefficient from its organic-carbon one: Kd = Koc foc, with foc the organic share of the suspended mud",
+     "source": "Each pesticide's Koc from the Pesticide Properties DataBase (ref:ppdb_bifenthrin, ref:ppdb_chlorpyrifos); foc the region's (its places.toml)",
+     "refs": []
+    }
+   ],
+   "risk-to-fish": [
+    {
+     "name": "bioaccumulation-factor",
+     "what": "Where the sturgeon forecast puts its fish today, the highest of the substance's dissolved concentration: in their tissue, a field bioaccumulation factor times the share of it in the form fish take up (the most a fish living long there would reach), or in the water, each against its criterion",
+     "source": "Mercury: EPA's trophic level 4 factor for dissolved methylmercury and its 0.3 mg/kg criterion (ref:epa2001mehg), the share methylated and any stricter objective the region's; copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish benchmarks (ref:epa_opp_benchmarks)",
+     "refs": []
+    }
+   ],
+   "cleanup": [
+    {
+     "name": "boom-and-skimmers",
+     "what": "A containment boom holds a floating release where it is made while the current there stays below its escape speed; skimmers recover 20% of their rated throughput as oil, shared over the whole slick each exchange window",
+     "source": "The escape speed of most booms, 0.35 m/s (ITOPF 2011, ref:itopf2011booms); the US Coast Guard's effective daily recovery capacity (ref:cfr33part154)",
      "refs": []
     }
    ],

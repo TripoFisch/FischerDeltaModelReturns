@@ -165,6 +165,44 @@ export function createMap(container: HTMLElement, reach: Reach, region: string, 
 // address held a view or the visitor has moved the map since.
 let viewBounds: [number, number, number, number] | null = null;
 let viewTouched = /[#&]view=/.test(location.hash);
+// A view put in the address of a page already open (a link pasted into the same tab)
+// arrives as a hashchange, not a new load: it wins too (#142). The map's own address
+// updates use history.replaceState, which fires no hashchange, so they do not count.
+addEventListener("hashchange", () => {
+  if (/[#&]view=/.test(location.hash)) viewTouched = true;
+});
+
+/** Keep every popup clear of a panel over the map (#141): MapLibre keeps a popup inside
+ * the map, but a panel laid over the map's foot hides part of it there. When a popup
+ * opens (any overlay's: they all add a .maplibregl-popup to the map):
+ * - hung below its point (a point near the top), it is cut to the room above the panel
+ *   and scrolls within, since moving the map would push the point off the top;
+ * - above its point, the map is moved up just enough that it ends above the panel. */
+export function keepPopupsClear(map: Map, panel: () => Element | null): void {
+  const GAP = 10;
+  const check = (popup: Element) =>
+    requestAnimationFrame(() => {
+      const p = panel()?.getBoundingClientRect();
+      const content = popup.querySelector<HTMLElement>(".maplibregl-popup-content");
+      const r = popup.getBoundingClientRect();
+      const top = map.getContainer().getBoundingClientRect().top;
+      if (!p || !content || !r.height) return;
+      const over = r.bottom + GAP - p.top;
+      if (over <= 0) return;
+      if (/maplibregl-popup-anchor-top/.test(popup.className)) {
+        const room = p.top - GAP - content.getBoundingClientRect().top;
+        content.style.boxSizing = "border-box"; // the cap includes the content's padding
+        content.style.maxHeight = `${Math.max(80, room)}px`;
+        content.style.overflowY = "auto";
+        return;
+      }
+      // Never past the top of the map: a tall popup is shown from its top down.
+      map.panBy([0, Math.min(over, r.top - top - GAP)], { duration: 250 });
+    });
+  new MutationObserver((changes) => {
+    for (const c of changes) for (const n of c.addedNodes) if (n instanceof Element && n.classList.contains("maplibregl-popup")) check(n);
+  }).observe(map.getContainer(), { childList: true });
+}
 
 /** Widen the first view to take in these points (drawing only). */
 export function widenView(map: Map, lons: number[], lats: number[]): void {

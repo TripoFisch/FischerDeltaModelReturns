@@ -14,7 +14,11 @@
 //! - what left a network for a mesh, at a junction or a cut, enters the mesh
 //!   at that crossing's place on the mesh;
 //! - what crossed a mesh's handoff edge enters the network that edge hands
-//!   to, at the crossing of that join nearest where it crossed.
+//!   to, at the crossing of that join nearest where it crossed;
+//! - what crossed a mesh's handoff edge toward another mesh (two meshes
+//!   meeting along a line, node for node: a bay and its coast, #113) enters
+//!   that mesh at the same point, or within `JOIN_NEAR_M` of it where the
+//!   two meshes' coastlines differ at the line's ends.
 //!
 //! The joins are given as plain data (which reach, which junction, cut or
 //! outlet, and where); the region knows nothing of ids or files. Mass handed
@@ -29,7 +33,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use fdmr_math::fate::{Part, Weathering, BANK_TYPES};
+use fdmr_math::fate::{self, Part, Weathering, BANK_TYPES};
 
 use crate::mesh::{MeshFate, MeshTracer};
 use crate::network::{NetRelease, NetworkTracer, Place, Via};
@@ -42,6 +46,13 @@ pub type Shared<T> = Rc<RefCell<T>>;
 /// handed back waits at most this long at the join.
 pub const EXCHANGE_S: f64 = 300.0;
 
+/// How far from where it crossed a parcel passing from one mesh to another
+/// may enter it, m: the meshes meet node for node along their line, so only
+/// at its ends, where each draws its own coastline, is the crossing point
+/// off the other mesh (by up to a cell of the coarser one, under 4 km where
+/// a 3.9 km coastal grid meets a bay mesh).
+pub const JOIN_NEAR_M: f64 = 5000.0;
+
 /// Where what passes the end of a river reach goes.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum RiverEnd {
@@ -51,6 +62,16 @@ pub enum RiverEnd {
     River { to: usize, at_m: f64 },
     /// Into network `to`, at the head of channel `channel`.
     Network { to: usize, channel: usize },
+    /// Where a river divides in two: a share `share_a` (0 to 1) of what passes
+    /// enters river `a` at `a_at_m` m along it, the rest river `b` at `b_at_m`,
+    /// each parcel cut in two by mass (the measured split of the water).
+    Split {
+        a: usize,
+        a_at_m: f64,
+        b: usize,
+        b_at_m: f64,
+        share_a: f64,
+    },
     /// The river hands on to a reach that is not here: lost at the join.
     Lost,
 }
@@ -88,6 +109,8 @@ struct MeshReach {
     tracer: Shared<MeshTracer>,
     /// The network each handoff edge (by id) passes to.
     edges: HashMap<u32, usize>,
+    /// The mesh each handoff edge (by id) passes to, where it meets another mesh.
+    meshes: HashMap<u32, usize>,
     /// For each network, its crossings into this mesh, in order: what crosses
     /// back goes in at the nearest (the first of equals).
     back: HashMap<usize, Vec<(Entry, f64, f64)>>,
@@ -124,6 +147,12 @@ pub struct RegionBalance {
     pub afloat: f64,
     /// Stranded on a network's banks, by bank type.
     pub ashore: [f64; BANK_TYPES],
+    /// Taken up where it was, by the kind of place (a network's channels and pools).
+    pub uptake: f64,
+    /// Settled in a network's pools and buried under the bed.
+    pub buried: f64,
+    /// Skimmed off the surface (`Region::set_skimming`).
+    pub recovered: f64,
 }
 
 impl RegionBalance {
@@ -143,6 +172,9 @@ impl RegionBalance {
             + self.lost_at_join
             + self.to_air
             + self.ashore.iter().sum::<f64>()
+            + self.uptake
+            + self.buried
+            + self.recovered
     }
 }
 
@@ -156,6 +188,9 @@ pub struct Region {
     /// off the total once.
     handed_in: f64,
     lost_at_join: f64,
+    /// Skimmers at work from this time, s, recovering this much, kg/s (`set_skimming`).
+    skim_from: f64,
+    skim_capacity: f64,
 }
 
 impl Region {
@@ -188,6 +223,7 @@ impl Region {
         self.meshes.push(MeshReach {
             tracer: m,
             edges: HashMap::new(),
+            meshes: HashMap::new(),
             back: HashMap::new(),
         });
         self.meshes.len() - 1
@@ -230,6 +266,12 @@ impl Region {
         self.meshes[mesh].edges.insert(edge, net);
     }
 
+    /// Mesh `mesh`'s handoff edge `edge` (its id) passes to mesh `to`, at the
+    /// same point (the two meshes meet along a line, in one plane).
+    pub fn set_mesh_edge(&mut self, mesh: usize, edge: u32, to: usize) {
+        self.meshes[mesh].meshes.insert(edge, to);
+    }
+
     /// A crossing of the join between network `net` and mesh `mesh`, at (x, y)
     /// on the mesh: what crosses back from the mesh nearest it enters `net` there.
     pub fn add_crossing_back(&mut self, mesh: usize, net: usize, at: Entry, x: f64, y: f64) {
@@ -254,6 +296,7 @@ impl Region {
         let mut now = self.time();
         while now < to {
             let t = to.min(now + EXCHANGE_S);
+            self.share_skimming(now, t - now);
             // Rivers first, upstream ones first, each into what it joins.
             for i in 0..self.rivers.len() {
                 let out = {
@@ -282,8 +325,12 @@ impl Region {
                     m.take_handed()
                 };
                 for (fate, mass, hl) in handed {
-                    if let MeshFate::Handoff { id, x, y, .. } = fate {
-                        self.receive_from_mesh(i, id, x, y, mass, hl);
+                    if let MeshFate::Handoff { id, x, y, t } = fate {
+                        if let Some(&to) = self.meshes[i].meshes.get(&id) {
+                            self.mesh_to_mesh(to, x, y, t, mass, hl);
+                        } else {
+                            self.receive_from_mesh(i, id, x, y, mass, hl);
+                        }
                     }
                 }
             }
@@ -324,6 +371,21 @@ impl Region {
                         .0
                         .borrow_mut()
                         .take_parcel(at_m, t, mass, hl);
+                    self.handed_in += mass;
+                }
+                RiverEnd::Split {
+                    a,
+                    a_at_m,
+                    b,
+                    b_at_m,
+                    share_a,
+                } => {
+                    let f = share_a.clamp(0.0, 1.0);
+                    for (to, at_m, m) in [(a, a_at_m, mass * f), (b, b_at_m, mass * (1.0 - f))] {
+                        if m > 0.0 {
+                            self.rivers[to].0.borrow_mut().take_parcel(at_m, t, m, hl);
+                        }
+                    }
                     self.handed_in += mass;
                 }
                 RiverEnd::Network { to, channel } => {
@@ -419,6 +481,23 @@ impl Region {
         self.handed_in += mass;
     }
 
+    /// What crossed from one mesh into mesh `to` at (x, y), at time t: there,
+    /// or at the nearest place on it within `JOIN_NEAR_M`; else lost at the join.
+    fn mesh_to_mesh(&mut self, to: usize, x: f64, y: f64, t: f64, mass: f64, hl: Weathering) {
+        let taken = {
+            let mut m = self.meshes[to].tracer.borrow_mut();
+            match m.locate_near(x, y, JOIN_NEAR_M) {
+                Some((_, px, py)) => m.take_parcel(px, py, mass, t, hl),
+                None => false,
+            }
+        };
+        if taken {
+            self.handed_in += mass;
+        } else {
+            self.lost_at_join += mass;
+        }
+    }
+
     /// Flow particles that crossed a join carry on in the other reach, one for
     /// one, through the same crossing as water does (each reach gives up its
     /// oldest to take one in, so its number stays the same): what leaves the
@@ -442,6 +521,13 @@ impl Region {
         for i in 0..self.meshes.len() {
             let handed = self.meshes[i].tracer.borrow_mut().take_handed_particles();
             for (edge, x, y) in handed {
+                if let Some(&to) = self.meshes[i].meshes.get(&edge) {
+                    let mut m = self.meshes[to].tracer.borrow_mut();
+                    if let Some((_, px, py)) = m.locate_near(x, y, JOIN_NEAR_M) {
+                        m.take_particle(px, py);
+                    }
+                    continue;
+                }
                 let Some((net, at)) = self.crossing_in(i, edge, x, y) else {
                     continue;
                 };
@@ -473,6 +559,7 @@ impl Region {
             b.decayed += r.decayed;
             b.to_air += r.to_air;
             b.afloat += r.afloat;
+            b.recovered += r.recovered;
         }
         for n in &self.networks {
             let r = n.tracer.borrow().balance();
@@ -480,6 +567,9 @@ impl Region {
             b.decayed += r.decayed;
             b.on_bed += r.on_bed;
             b.to_air += r.to_air;
+            b.uptake += r.uptake;
+            b.buried += r.buried;
+            b.recovered += r.recovered;
             for (k, m) in r.ashore.iter().enumerate() {
                 b.ashore[k] += m;
             }
@@ -504,6 +594,7 @@ impl Region {
             b.mesh_to_sea += r.to_sea;
             b.to_air += r.to_air;
             b.afloat += r.afloat;
+            b.recovered += r.recovered;
         }
         b
     }
@@ -529,6 +620,36 @@ impl Region {
             .map(|m| m.tracer.borrow().in_water_part(part))
             .sum();
         r + n + m
+    }
+
+    /// Skimmers recover floating oil from `start`, s, at `capacity` kg/s (0 for
+    /// none) wherever it is afloat: each exchange window, what the capacity can
+    /// take is shared over the whole slick (`fdmr_math::fate::skim_rate`).
+    pub fn set_skimming(&mut self, start: f64, capacity: f64) {
+        self.skim_from = start;
+        self.skim_capacity = if capacity.is_finite() {
+            capacity.max(0.0)
+        } else {
+            0.0
+        };
+    }
+
+    /// Set every reach's skimming rate for the window from `now`, `dt` s long.
+    fn share_skimming(&mut self, now: f64, dt: f64) {
+        let rate = if self.skim_capacity > 0.0 && now >= self.skim_from {
+            fate::skim_rate(self.skim_capacity, self.balance().afloat, dt)
+        } else {
+            0.0
+        };
+        for (e, _) in &self.rivers {
+            e.borrow_mut().set_skim(rate);
+        }
+        for n in &self.networks {
+            n.tracer.borrow_mut().set_skim(rate);
+        }
+        for m in &self.meshes {
+            m.tracer.borrow_mut().set_skim(rate);
+        }
     }
 
     /// Every reach shows `part` of what was released.
@@ -747,6 +868,135 @@ mod tests {
         m
     }
 
+    /// A strip of water 1000 m long and 200 m wide from x0, land along its
+    /// sides, a uniform current u; its west end (x0) a handoff edge `west` or
+    /// land, its east end a handoff edge `east` or the open sea.
+    fn strip(x0: f64, u: f32, west: Option<u32>, east: Option<u32>) -> MeshTracer {
+        let (nx, ny) = (11usize, 3usize);
+        let (mut x, mut y) = (Vec::new(), Vec::new());
+        for j in 0..ny {
+            for i in 0..nx {
+                #[allow(clippy::cast_precision_loss)]
+                {
+                    x.push(x0 + i as f64 * 100.0);
+                    y.push(j as f64 * 100.0);
+                }
+            }
+        }
+        let id = |i: usize, j: usize| j * nx + i;
+        let mut tri = Vec::new();
+        for j in 0..ny - 1 {
+            for i in 0..nx - 1 {
+                tri.push([id(i, j), id(i + 1, j), id(i + 1, j + 1)]);
+                tri.push([id(i, j), id(i + 1, j + 1), id(i, j + 1)]);
+            }
+        }
+        let n = x.len();
+        let side = |i: usize| (0..ny - 1).map(move |j| (id(i, j), id(i, j + 1)));
+        let mut handoff: Vec<(usize, usize, u32)> = Vec::new();
+        if let Some(w) = west {
+            handoff.extend(side(0).map(|(a, b)| (a, b, w)));
+        }
+        if let Some(e) = east {
+            handoff.extend(side(nx - 1).map(|(a, b)| (a, b, e)));
+        }
+        let topo = MeshTopology {
+            depth: vec![5.0; n],
+            x,
+            y,
+            tri,
+            open: if east.is_none() {
+                side(nx - 1).collect()
+            } else {
+                vec![]
+            },
+            handoff,
+        };
+        let mut m = MeshTracer::new(topo, 0.0, 3, 0.0);
+        let steps = 25;
+        let len = n * steps as usize;
+        m.load_day(&file(
+            "strip",
+            2,
+            3600,
+            steps,
+            u32::try_from(n).unwrap(),
+            vec![
+                ("u", vec![u; len]),
+                ("v", vec![0.0; len]),
+                ("level", vec![0.0; len]),
+            ],
+        ))
+        .unwrap();
+        m
+    }
+
+    #[test]
+    fn a_parcel_crosses_from_one_mesh_to_the_other_and_back() {
+        // Out: a bay strip hands on east to a coastal strip that ends at the
+        // sea. The coast's west end lies half a metre off the bay's east end,
+        // as rounding can leave it: it still takes everything in.
+        let (bay, coast) = (
+            shared(strip(0.0, 0.1, None, Some(5))),
+            shared(strip(1000.5, 0.1, Some(9), None)),
+        );
+        bay.borrow_mut().add_release(MeshRelease {
+            x: 500.0,
+            y: 100.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 40,
+        });
+        let mut region = Region::new();
+        let bi = region.add_mesh(bay.clone());
+        let ci = region.add_mesh(coast.clone());
+        region.set_mesh_edge(bi, 5, ci);
+        region.set_mesh_edge(ci, 9, bi);
+        region.step_to(30_000.0);
+        let bal = region.balance();
+        assert!(
+            close(bal.released, 1.0) && close(bal.accounted(), 1.0),
+            "{bal:?}"
+        );
+        assert!(
+            close(bal.mesh_to_sea, 1.0) && bal.lost_at_join.abs() < 1e-12,
+            "{bal:?}"
+        );
+        assert!(close(coast.borrow().balance().released, 1.0));
+        // Back: the current turned, what the coast holds crosses into the bay,
+        // whose west end is shore: it stays there.
+        let (bay, coast) = (
+            shared(strip(0.0, -0.1, None, Some(5))),
+            shared(strip(1000.0, -0.1, Some(9), None)),
+        );
+        coast.borrow_mut().add_release(MeshRelease {
+            x: 1500.0,
+            y: 100.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 2.0,
+            weathering: Weathering::default(),
+            parcels: 40,
+        });
+        let mut region = Region::new();
+        let bi = region.add_mesh(bay.clone());
+        let ci = region.add_mesh(coast.clone());
+        region.set_mesh_edge(bi, 5, ci);
+        region.set_mesh_edge(ci, 9, bi);
+        region.step_to(30_000.0);
+        let bal = region.balance();
+        assert!(
+            close(bal.released, 2.0) && close(bal.accounted(), 2.0),
+            "{bal:?}"
+        );
+        assert!(
+            close(bal.in_water, 2.0) && close(bay.borrow().balance().released, 2.0),
+            "{bal:?}"
+        );
+    }
+
     fn close(a: f64, b: f64) -> bool {
         (a - b).abs() < 1e-9
     }
@@ -889,5 +1139,42 @@ mod tests {
         // Released 2.5 km along, at 1 m/s nothing has reached the main river's end yet.
         assert!(m.past_end < 1e-12, "{m:?}");
         let _ = mi;
+    }
+
+    #[test]
+    fn a_river_divides_by_its_measured_share() {
+        let (up, a, b) = (shared(river()), shared(river()), shared(river()));
+        up.borrow_mut().add_release(Release {
+            x: 0.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 100,
+        });
+        let mut region = Region::new();
+        let ui = region.add_river(up.clone());
+        let ai = region.add_river(a.clone());
+        let bi = region.add_river(b.clone());
+        region.set_river_end(
+            ui,
+            RiverEnd::Split {
+                a: ai,
+                a_at_m: 0.0,
+                b: bi,
+                b_at_m: 0.0,
+                share_a: 0.65,
+            },
+        );
+        region.step_to(6_000.0);
+        let bal = region.balance();
+        assert!(close(bal.accounted(), 1.0), "{bal:?}");
+        let passed = up.borrow().mass_balance().past_end;
+        let (ma, mb) = (a.borrow().mass_balance(), b.borrow().mass_balance());
+        assert!(passed > 0.5, "{passed}");
+        assert!(
+            close(ma.released, 0.65 * passed) && close(mb.released, 0.35 * passed),
+            "{ma:?} {mb:?}"
+        );
     }
 }

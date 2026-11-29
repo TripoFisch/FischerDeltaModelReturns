@@ -11,13 +11,17 @@ and its rules are checked against survey catches by hand, not fitted to them
 
 Per species (each table of fishing.toml with a `kind`) and day:
 - a target species (`kind = "target"`, such as white sturgeon): a score 0-100 for every element of the
-  listed reaches, season x salinity band (0 in a closed month); elements whose
-  temperature is outside the range fish were caught in are listed, not scored
-  down; listed rivers whose day's mean flow rises by the given amount over the
-  day before, in the migration months, are flagged;
+  listed reaches: the season (the month's share of catch, `monthly_catch_percent`,
+  or 1 in its `months`; 0 in a closed month) times the salinity band
+  (`salinity_bands`) and the temperature band (`temperature_bands`), each where
+  the species has them. A river reach publishes no salinity: its water is fresh
+  and is scored as 0 psu. Elements whose temperature is outside the range fish
+  were caught in are listed, not scored down; listed rivers whose day's mean
+  flow rises by the given amount over the day before, in the migration
+  months, are flagged;
 - a protected species (`kind = "protected"`, such as green sturgeon): the elements where it is found in the
-  season and the temperature and salinity ranges it has been tracked in, to
-  avoid.
+  season and the temperature range (and salinity range, where it has one) it
+  has been tracked in, to avoid.
 """
 
 from __future__ import annotations
@@ -53,16 +57,28 @@ def daily(cdir: Path, reach: str, day: str, field: str, quality: bool = True) ->
     return None
 
 
-def salinity_score(s: np.ndarray, bands: list[dict], migrating: bool) -> np.ndarray:
-    """Each element's score for its salinity: the first band it is below.
-    The bands must be in order of their upper bounds (`below`), lowest first."""
+def band_score(s: np.ndarray, bands: list[dict], migrating: bool, what: str = "salinity_bands") -> np.ndarray:
+    """Each element's score for its salinity or temperature: the first band it
+    is below. The bands must be in order of their upper bounds (`below`), lowest first."""
     if any(a["below"] >= b["below"] for a, b in zip(bands, bands[1:])):
-        raise ValueError("fishing.toml: salinity_bands must be in rising order of `below`")
+        raise ValueError(f"fishing.toml: {what} must be in rising order of `below`")
     out = np.full(s.shape, np.nan)
     for b in reversed(bands):  # the lowest band that holds wins
         v = b.get("score_in_migration", b["score"]) if migrating else b["score"]
         out = np.where(s < b["below"], v, out)
     return np.where(np.isfinite(s), out, np.nan)
+
+
+salinity_score = band_score
+
+
+def season_of(w: dict, month: int) -> float:
+    """The month's season factor: its share of catch over the largest month's, or 1 in the species' months; 0 when closed."""
+    if month in w.get("closed_months", []):
+        return 0.0
+    if "monthly_catch_percent" in w:
+        return w["monthly_catch_percent"][month - 1] / max(w["monthly_catch_percent"])
+    return 1.0 if month in w["months"] else 0.0
 
 
 def element_places(cdir: Path, reach: str) -> list[tuple[float, float]] | None:
@@ -100,30 +116,35 @@ def forecast(region_dir: Path, cdir: Path, index: dict) -> dict | None:
 
 def target(w: dict, cdir: Path, reaches: dict, days: list[str], places: dict) -> dict:
     """A species fished for: each day's scores, best places and run cues."""
-    peak = max(w["monthly_catch_percent"])
     sp: dict = {"name": w["name"], "status": w["status"], "kind": "target", "days": []}
     for day in days:
         month = int(day[5:7])
-        season = 0.0 if month in w["closed_months"] else w["monthly_catch_percent"][month - 1] / peak
-        migrating = month in w["migration_months"]
-        entry = {"date": day, "season": round(season, 3), "closed": month in w["closed_months"], "reaches": {}, "outside_caught_temperature": {}, "migration": []}
+        season = season_of(w, month)
+        migrating = month in w.get("migration_months", [])
+        entry = {"date": day, "season": round(season, 3), "closed": month in w.get("closed_months", []), "reaches": {}, "outside_caught_temperature": {}, "migration": []}
         best = []
         for reach in w["reaches"]:
             if reach not in reaches:
                 continue
             s, t = daily(cdir, reach, day, "salinity"), daily(cdir, reach, day, "temperature")
-            if s is None:
+            if s is None and t is not None and reaches[reach].get("kind") == "river-routing":
+                s = np.zeros_like(t)  # a river's water is fresh: it publishes no salinity
+            if (s is None and "salinity_bands" in w) or (t is None and "temperature_bands" in w) or (s is None and t is None):
                 continue
-            score = season * salinity_score(s, w["salinity_bands"], migrating)
+            score = np.full((s if s is not None else t).shape, season)
+            if "salinity_bands" in w:
+                score = score * band_score(s, w["salinity_bands"], migrating)
+            if "temperature_bands" in w:
+                score = score * band_score(t, w["temperature_bands"], migrating, "temperature_bands")
             entry["reaches"][reach] = [None if not np.isfinite(v) else int(round(100 * v)) for v in score]
-            if t is not None:
+            if t is not None and "caught_temperature_c" in w:
                 lo, hi = w["caught_temperature_c"]
                 entry["outside_caught_temperature"][reach] = int(np.sum((t < lo) | (t > hi)))
             pl = places.get(reach)
             for i in np.argsort(-np.nan_to_num(score, nan=-1))[:10]:
                 if np.isfinite(score[i]):
                     best.append({"reach": reach, "element": int(i), "score": int(round(100 * score[i])),
-                                 "salinity": round(float(s[i]), 2), "temperature": None if t is None else round(float(t[i]), 1),
+                                 "salinity": None if s is None else round(float(s[i]), 2), "temperature": None if t is None else round(float(t[i]), 1),
                                  **({"lon": pl[i][0], "lat": pl[i][1]} if pl and i < len(pl) else {})})
         entry["best"] = sorted(best, key=lambda b: -b["score"])[:10]
         # The bands are coarse, so many places share a score: say how many.
@@ -153,9 +174,13 @@ def protected(g: dict, cdir: Path, reaches: dict, days: list[str], places: dict)
             if reach not in reaches or month not in g["months"]:
                 continue
             s, t = daily(cdir, reach, day, "salinity"), daily(cdir, reach, day, "temperature")
-            if s is None or t is None:
+            if s is None and t is not None and reaches[reach].get("kind") == "river-routing":
+                s = np.zeros_like(t)  # a river's water is fresh: it publishes no salinity
+            if t is None or (s is None and "salinity_psu" in g):
                 continue
-            inside = (s >= g["salinity_psu"][0]) & (s <= g["salinity_psu"][1]) & (t >= g["temperature_c"][0]) & (t <= g["temperature_c"][1])
+            inside = (t >= g["temperature_c"][0]) & (t <= g["temperature_c"][1])
+            if "salinity_psu" in g:  # a range only where the species has one
+                inside &= (s >= g["salinity_psu"][0]) & (s <= g["salinity_psu"][1])
             entry["reaches"][reach] = [int(i) for i in np.flatnonzero(inside)]
         sp["days"].append(entry)
     return sp

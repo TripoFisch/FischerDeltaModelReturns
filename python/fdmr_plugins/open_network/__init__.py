@@ -1,0 +1,231 @@
+"""The open-data network driver (#23): a channel network built from open data
+(`fdmr_runner.network_build`) as our solver's network, forcing and start,
+with its gates operated by their published rules.
+
+A driver translates one source's inputs into the block contract's language
+(docs/contract.md), as the DSM2 driver does for DWR's inputs
+(`fdmr_plugins.dsm2.driver`, #126): SI units, levels on the network's stated
+datum, times in seconds since 1970 UTC, the network and run of
+`fdmr_plugins.tidal_network`. Nothing past this edge sees where they came from.
+
+**What is read** (the region's `<network>.toml` and the built `<network>.json`):
+
+- **Channels**: each built channel, its length and its section at every
+  computational point, joined at its two junctions, with the network's
+  Manning's n.
+- **Junctions**: a `stage` junction's level is set from its station's
+  measured level (its forecast after the last reading, where it has one); an
+  `inflow` junction takes its gauge's discharge (`lag_h` later, for a gauge
+  upstream of the junction). Each series is read through
+  `series(source, site, quantity, t0, t1)` (the local store, or the agency
+  directly) and taken at each step's end, linear between readings (across a
+  gap of at most `GAP_S`), a flow
+  weighted over the step as the scheme applies it (theta at the step's end,
+  the rest at its start).
+- **Gates**: each joins two junctions as a structure of devices
+  (`fdmr_math::saint_venant::Gate`), its settings set before each step by its
+  rule (`rules`).
+- **The start**: every node and point at the mean of the set levels over the
+  first day, at rest; the run's first `spin_up_s` settle it and are not
+  judged.
+- **Stations**: each placed on its channel's nearest computational point.
+"""
+
+from __future__ import annotations
+
+import math
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+import fdmr_geo
+from fdmr_plugins.tidal_network import Network, Run, points_from
+
+from . import rules as gate_rules
+
+GAP_S = {"water_level": 6 * 3600, "discharge": 72 * 3600}  # the longest gap in readings drawn across (FDMR's choice: a tide's level cannot be guessed over half a day; a river's flow changes over days, and a gauge may be out for a day or two)
+SPIN_UP_S = 2 * 86_400  # a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide)
+
+
+@dataclass
+class Gate:
+    id: str
+    from_node: int
+    to_node: int
+    cfg: dict
+    devices: list  # the binding's device specs at the start
+    rule: object
+
+
+@dataclass
+class Driven:
+    """A network driven over a window: the solver's network and run, its gates
+    and their rules, and where each station lies."""
+
+    net: Network
+    run: Run
+    gates: list[Gate]
+    stations: dict  # site -> (channel, point index)
+    datum: str
+    notes: list[str] = field(default_factory=list)
+    series: dict = field(default_factory=dict)  # every series read, by (site, quantity): (times, values)
+
+
+def load(region_dir: Path, name: str) -> tuple[dict, dict]:
+    import json
+
+    cfg = tomllib.loads((Path(region_dir) / f"{name}.toml").read_text(encoding="utf-8"))
+    built = json.loads((Path(region_dir) / f"{name}.json").read_text(encoding="utf-8"))
+    return cfg, built
+
+
+def on_steps(times: np.ndarray, series: list[tuple[int, float]], what: str, max_gap_s: float = 6 * 3600) -> np.ndarray:
+    """A series at the given times, linear between readings; a gap longer than
+    `max_gap_s` about any time, or a time outside the readings, is refused."""
+    if not series:
+        raise ValueError(f"{what}: no readings")
+    t = np.array([s[0] for s in series], dtype=float)
+    v = np.array([s[1] for s in series], dtype=float)
+    if times[0] < t[0] - max_gap_s or times[-1] > t[-1] + max_gap_s:
+        raise ValueError(f"{what}: readings cover {t[0]:.0f}-{t[-1]:.0f}, the run {times[0]:.0f}-{times[-1]:.0f}")
+    i = np.searchsorted(t, times)
+    gap = t[np.clip(i, 0, len(t) - 1)] - t[np.clip(i - 1, 0, len(t) - 1)]
+    if (gap > max_gap_s).any():
+        raise ValueError(f"{what}: a gap of {gap.max() / 3600:.1f} h in the readings")
+    return np.interp(times, t, v)
+
+
+def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: float | None = None) -> Driven:
+    """The network over `steps` of its time step from `start` (UTC), its
+    forcing read through `series`."""
+    cfg, built = load(region_dir, name)
+    net_cfg = cfg["network"]
+    dt, theta = float(net_cfg["dt_s"]), float(net_cfg["theta"])
+    n = float(manning if manning is not None else net_cfg["manning"])
+    junctions = [j["id"] for j in cfg["junctions"]]
+    node = {j: k for k, j in enumerate(junctions)}
+    channels = []
+    for c in built["channels"]:
+        secs = [(s["z"], s["w"], s["p"]) for s in c["sections"]]
+        channels.append((node[c["from"]], node[c["to"]], float(c["length_m"]), n, secs))
+    times = start + dt * np.arange(steps + 1, dtype=np.int64)
+    read: dict = {}
+
+    def get(src: dict, quantity: str) -> np.ndarray:
+        lag = int(src.get("lag_h", 0) * 3600)  # a gauge upstream: its readings arrive this much later
+        rows = series(src["source"], src["site"], quantity, int(times[0]) - 2 * 86_400 - lag, int(times[-1]) + 3600 - lag)
+        rows = [(t + lag, v) for t, v in rows]
+        if src.get("forecast"):
+            last = rows[-1][0] if rows else -1
+            rows = rows + [r for r in series(src["source"], src["site"], f"{quantity}_forecast", last, int(times[-1]) + 3600)
+                           if r[0] > last]
+        read[(src["site"], quantity)] = rows
+        return on_steps(times, rows, f"{src['site']} {quantity}", GAP_S[quantity])
+
+    stage, inflow, notes = [], [], []
+    for j in cfg["junctions"]:
+        if "stage" in j:
+            stage.append((node[j["id"]], get(j["stage"], "water_level")[1:].tolist()))
+        if "inflow" in j:
+            q = get(j["inflow"], "discharge")
+            inflow.append((node[j["id"]], (theta * q[1:] + (1 - theta) * q[:-1]).tolist()))
+    notes.append(f"levels set at {len(stage)} junctions and river discharges at {len(inflow)}, Rijkswaterstaat's measured readings")
+
+    gates = []
+    for k, g in enumerate(cfg.get("gates", [])):
+        rule = gate_rules.make(g, series, times)
+        gates.append(Gate(g["id"], node[g["from"]], node[g["to"]], g, rule.devices(), rule))
+
+    z0 = float(np.mean([np.mean(s[: max(1, int(86_400 / dt))]) for _, s in stage])) if stage else 0.0
+    chan_init = [([z0] * len(c[4]), [0.0] * len(c[4])) for c in channels]
+    el_init = [[0.0] * (1 + len(g.devices)) for g in gates]
+    net = Network(len(junctions), channels, [], [], junctions, [c["id"] for c in built["channels"]], [], [g.id for g in gates])
+    run = Run(int(start), dt, steps, theta, stage, inflow, [], ([z0] * len(junctions), chan_init, el_init))
+
+    stations = {}
+    for s in cfg.get("stations", []):
+        best = None
+        for ci, c in enumerate(built["channels"]):
+            line = [tuple(p) for p in c["coords"]]
+            _, _, off, along_m = fdmr_geo.nearest_on_line(line, (s["lon"], s["lat"]))
+            if best is None or off < best[0]:
+                m = len(c["sections"])
+                best = (off, ci, int(round(along_m / fdmr_geo.along(line)[-1] * (m - 1))))
+        if best[0] > 1500:
+            raise ValueError(f"station {s['site']} is {best[0]:.0f} m from every channel")
+        stations[s["site"]] = (best[1], best[2])
+    return Driven(net, run, gates, stations, built["datum"], notes, read)
+
+
+def solver(d: Driven, tolerance: float = 1e-4):
+    import fdmr_py
+
+    gates = [(g.from_node, g.to_node, g.devices, 0) for g in d.gates]
+    return fdmr_py.SaintVenant(d.net.nodes, d.net.channels, [], [], [], d.run.initial, d.run.dt, d.run.steps,
+                               d.run.theta, tolerance, d.run.stage, d.run.inflow, [], gates, [])
+
+
+def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, series=None) -> dict:
+    """Run our solver over the window, each gate set by its rule before each
+    step from the water of the step before. Returns, every `every` steps,
+    the times, node levels (records, nodes), channel end flows (records,
+    channels, 2), each station's level, and each gate's settings. With
+    `salt` (the network's `[salt]`, its series read through `series`), the
+    substance is carried on the water too (`salt.Salt`) and each station's
+    concentration returned (`stations_c`)."""
+    sv = solver(d)
+    carry = None
+    if salt is not None:
+        from .salt import Salt
+
+        p0 = points_from(np.array([sv.points()]), d.net.channels)
+        carry = Salt(d, salt, series, p0.volume[0])
+        sizes = [2 + len(g.devices) for g in d.gates]  # each gate's flow, its devices' flows, the water it holds
+        first = np.concatenate([[0], np.cumsum(sizes)[:-1]]).astype(int)
+        at_c = {s: np.empty(d.run.steps // every) for s in d.stations}
+    n_rec = d.run.steps // every
+    times = np.empty(n_rec, dtype=np.int64)
+    zs = np.empty((n_rec, d.net.nodes))
+    qs = np.empty((n_rec, len(d.net.channels), 2))
+    at = {s: np.empty(n_rec) for s in d.stations}
+    settings = {g.id: [] for g in d.gates}
+    levels = {s: float(d.run.initial[0][0]) for s in d.stations}
+    node_z = list(d.run.initial[0])
+    for i in range(d.run.steps):
+        t = d.run.t0 + (i + 1) * d.run.dt
+        params = []
+        for k, g in enumerate(d.gates):
+            vals = g.rule.settings(t, node_z, levels, g)
+            params += [(k, j, v) for j, v in enumerate(vals)]
+            if (i + 1) % every == 0:
+                settings[g.id].append(vals)
+        sv.step(params, [])
+        node_z = sv.node_levels()
+        pts = points_from(np.array([sv.points()]), d.net.channels)
+        for s, (c, p) in d.stations.items():
+            levels[s] = float(pts.z[c][0, p])
+        if carry is not None:
+            e = np.array(sv.elements())
+            carry.step(i, pts.volume[0], np.array(sv.end_flows()).reshape(-1, 2), [float(e[k]) for k in first])
+        if (i + 1) % every == 0:
+            r = (i + 1) // every - 1
+            times[r] = t
+            zs[r] = node_z
+            qs[r] = np.array(sv.end_flows()).reshape(-1, 2)
+            for s in d.stations:
+                at[s][r] = levels[s]
+                if carry is not None:
+                    at_c[s][r] = carry.at(*d.stations[s])
+        if watch is not None:
+            watch(i, sv)
+    out = {"times": times, "node_z": zs, "end_q": qs, "stations": at, "gates": settings}
+    if carry is not None:
+        out["stations_c"] = at_c
+        out["salt_substeps"] = carry.tr.substeps
+    return out
+
+
+def spin_up_steps(d: Driven) -> int:
+    return int(math.ceil(SPIN_UP_S / d.run.dt))

@@ -1,0 +1,430 @@
+# The Rhine-Meuse delta's tidal branches as a channel network for our own
+# solver (issue #23): no open model of them can be had (Rijkswaterstaat's
+# D-Flow FM schematizations are released only on request), so this one is
+# built from open data (fdmr_runner.network_build) and driven by
+# Rijkswaterstaat's live levels and discharges (fdmr_plugins.open_network).
+# Data only.
+#
+# Lines: Rijkswaterstaat's waterway network (NWB Vaarwegen on PDOK, CC0;
+# ref:pdok_nwb_vaarwegen), each channel walked from junction to junction.
+# Sections: Rijkswaterstaat's measured 1 m bed levels (CC0; ref:rws_bodemhoogte),
+# sampled across each channel. Levels on NAP; times UTC.
+#
+# Left out, each stated: the port basins (Botlek, Europoort, Maasvlakte, the
+# Rotterdam harbours) and the Hartelkanaal, which add storage but carry little
+# through-flow; the Volkerak (behind its locks) and the abstractions from the
+# Hollandsche IJssel and at the Volkerak locks, 30 and 50 m3/s in LPH'84's
+# reckoning (ref:rws1984lph); the Biesbosch's creeks beside the Nieuwe Merwede;
+# the floodplains above the surveyed banks (the sections rise as walls).
+
+[network]
+datum = "NAP"
+source = "Rijkswaterstaat NWB Vaarwegen (lines) and bodemhoogte 1 m (bed levels), both CC0"
+dx_m = 1500        # computational points at most this far apart (FDMR's choice: 50 or more a tidal wavelength of about 400 km)
+half_m = 700       # a transect reaches this far either side of the line, m: wider than the widest river channel here (FDMR's choice)
+step_m = 20        # sampled every 20 m across (FDMR's choice: a channel 200 m wide has ten samples)
+top = 3.0          # sections' tables run to NAP +3 m, above the highest tides in the window checked (FDMR's choice)
+dt_s = 300         # the solver's time step, s (FDMR's choice)
+theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
+# Manning's n, one for every channel: empirical, fitted to the tide measured
+# at the stations below over 30 Oct-13 Nov 2026 (the RMSE with each station's
+# mean removed, the median over the stations; n tried 0.018-0.040) and judged
+# on 13-27 Nov 2026, held out (tools/validation/rhine_meuse_tidal). The fit is
+# weakly held: the tide's RMSE is 0.062-0.067 m for n from 0.026 to 0.038, and
+# 0.038 damps the tide's range at Rotterdam to 0.82 of the measured.
+manning = 0.038
+
+# Chloride on the network's own water (fdmr_plugins.open_network.salt, the
+# transport block of #124). The sea's: Hoek van Holland's measured chloride,
+# the mean over its sensors' depths (2.5, 4.5 and 9 m down), at both the
+# Nieuwe Waterweg's mouth and outside the Haringvliet sluices (no station
+# outside the sluices gave readings in Nov 2026). The rivers': 107 mg/L,
+# Kinderdijk's 5th percentile over the training fortnight, the river's own
+# water there between the salt's pulses (Rijkswaterstaat measures no live
+# chloride upstream). One dispersion length for every channel: empirical,
+# fitted on the training fortnight's chloride and checked on the held-out one
+# (tools/validation/rhine_meuse_tidal).
+[salt]
+cell_m = 500
+dispersion_m = 3000   # fitted: of 1, 2, 3, 5, 10 and 30 km, the lowest median RMSE of the training fortnight's chloride
+boundary = { "hoek-van-holland" = { source = "rws", site = "hoekvanholland" }, "haringvliet-sea" = { source = "rws", site = "hoekvanholland" } }
+rivers = { hagestein = { value = 107 }, gorinchem = { value = 107 }, heusden = { value = 107 } }
+
+# Junctions (lon, lat): where the branches meet, at the ends of the waterway
+# network's sections. `stage`: the level is set there, from the station named
+# (Rijkswaterstaat, measured, then its forecast); `inflow`: a river's water
+# enters there, its discharge from the gauge named.
+[[junctions]]
+id = "hoek-van-holland"
+lon = 4.1198
+lat = 51.9769
+stage = { source = "rws", site = "hoekvanholland", forecast = true }
+
+[[junctions]]
+id = "maeslant"
+lon = 4.1640
+lat = 51.9550
+
+[[junctions]]
+id = "maeslant-inner"   # the barrier's river side, the same place: the gate joins the two
+lon = 4.1640
+lat = 51.9550
+
+[[junctions]]
+id = "botlek"
+lon = 4.3200
+lat = 51.8940
+
+[[junctions]]
+id = "kinderdijk"
+lon = 4.6190
+lat = 51.8890
+
+[[junctions]]
+id = "hagestein"
+lon = 5.0910
+lat = 51.9930
+inflow = { source = "rws", site = "hagestein.boven" }
+
+[[junctions]]
+id = "dordrecht"
+lon = 4.6710
+lat = 51.8200
+
+[[junctions]]
+id = "merwedekop"
+lon = 4.8830
+lat = 51.8180
+
+[[junctions]]
+id = "gorinchem"
+lon = 5.0020
+lat = 51.8290
+# The Waal's discharge at Millingen, 27 h later: its travel time to Gorinchem, from the lag of
+# Tiel's flow behind Millingen's (12-18 h over 46.5 km, the best correlation of their 6-hour
+# changes over Jan-Oct 2026, Rijkswaterstaat's readings) scaled to the 83.4 km to Gorinchem.
+# Tiel's own discharge was out for 8 days in Nov 2026; Millingen's is the Waal reach's release.
+inflow = { source = "rws", site = "millingenaanderijn", lag_h = 27 }
+
+[[junctions]]
+id = "spui-top"
+lon = 4.4320
+lat = 51.8370
+
+[[junctions]]
+id = "kil-top"
+lon = 4.6310
+lat = 51.8000
+
+[[junctions]]
+id = "kil-bottom"
+lon = 4.6210
+lat = 51.7200
+
+[[junctions]]
+id = "hollandsch-diep-east"
+lon = 4.6860
+lat = 51.7260
+
+[[junctions]]
+id = "heusden"
+lon = 5.0540
+lat = 51.7230
+inflow = { source = "rws", site = "megen.maas" }
+
+[[junctions]]
+id = "haringvliet-east"
+lon = 4.4013
+lat = 51.7134
+
+[[junctions]]
+id = "spui-mouth"   # on the Haringvliet's fairway off the Spui's mouth, the water between some 3 km wide
+lon = 4.2383
+lat = 51.7615
+
+[[junctions]]
+id = "tiengemeten-west"   # where the fairways north and south of Tiengemeten meet again
+lon = 4.1977
+lat = 51.7777
+
+[[junctions]]
+id = "haringvliet-sluices"   # the sluices' inner side (the waterway network's Haringvliet stops 1.6 km short: crossed straight)
+lon = 4.0560
+lat = 51.8320
+
+[[junctions]]
+id = "haringvliet-sea"   # the sea outside the sluices: Stellendam's outer harbour (the station "buiten" at the sluices gave no readings in Nov 2026)
+lon = 4.0334
+lat = 51.8270
+stage = { source = "rws", site = "stellendam.buitenhaven" }
+
+# Channels: from one junction to another, along the waterways named (NWB's
+# names). `half_m` and `step_m` where a water is wider than the default reaches.
+[[channels]]
+id = "nieuwe-waterweg-mouth"
+names = ["Nieuwe Waterweg", "Maasmond"]
+from = "hoek-van-holland"
+to = "maeslant"
+
+[[channels]]
+id = "nieuwe-waterweg"
+names = ["Nieuwe Waterweg", "Het Scheur"]
+from = "maeslant-inner"
+to = "botlek"
+
+[[channels]]
+id = "nieuwe-maas"
+names = ["Nieuwe Maas"]
+from = "botlek"
+to = "kinderdijk"
+
+[[channels]]
+id = "lek"
+names = ["Lek"]
+from = "kinderdijk"
+to = "hagestein"
+
+[[channels]]
+id = "noord"
+names = ["Noord"]
+from = "kinderdijk"
+to = "dordrecht"
+
+[[channels]]
+id = "oude-maas-west"
+names = ["Oude Maas", "Botlek"]
+from = "botlek"
+to = "spui-top"
+
+[[channels]]
+id = "oude-maas-middle"
+names = ["Oude Maas"]
+from = "spui-top"
+to = "kil-top"
+
+[[channels]]
+id = "oude-maas-east"
+names = ["Oude Maas"]
+from = "kil-top"
+to = "dordrecht"
+
+[[channels]]
+id = "beneden-merwede"
+names = ["Beneden-Merwede"]
+from = "dordrecht"
+to = "merwedekop"
+
+[[channels]]
+id = "boven-merwede"
+names = ["Boven-Merwede", "Boven Merwede"]
+from = "merwedekop"
+to = "gorinchem"
+
+[[channels]]
+id = "nieuwe-merwede"
+names = ["Nieuwe Merwede"]
+from = "merwedekop"
+to = "hollandsch-diep-east"
+
+[[channels]]
+id = "bergsche-maas"
+names = ["Bergsche Maas", "Amer"]
+from = "hollandsch-diep-east"
+to = "heusden"
+
+[[channels]]
+id = "dordtsche-kil"
+names = ["Dordtsche Kil"]
+from = "kil-top"
+to = "kil-bottom"
+
+[[channels]]
+id = "hollandsch-diep-east"
+names = ["Hollandsch Diep"]
+from = "hollandsch-diep-east"
+to = "kil-bottom"
+half_m = 1500
+step_m = 50
+
+[[channels]]
+id = "hollandsch-diep-west"
+names = ["Hollandsch Diep"]
+from = "kil-bottom"
+to = "haringvliet-east"
+half_m = 1500
+step_m = 50
+
+[[channels]]
+id = "spui"
+names = ["Spui"]
+from = "spui-top"
+to = "spui-mouth"
+
+# The Haringvliet runs either side of the island of Tiengemeten: two channels.
+[[channels]]
+id = "haringvliet-north"
+names = ["Haringvliet", "Hitsertsche- of Vuile Gat"]
+join_m = 700   # the network's pieces leave a gap of 600 m at the Hollandsch Diep's end, crossed straight
+from = "haringvliet-east"
+to = "spui-mouth"
+half_m = 2500
+step_m = 50
+
+[[channels]]
+id = "haringvliet-tiengemeten"
+names = ["Haringvliet", "Haringvliet, bezuiden 't eiland Tiengemeten"]
+from = "haringvliet-east"
+to = "tiengemeten-west"
+half_m = 2500
+step_m = 50
+
+[[channels]]
+id = "haringvliet-middle"
+names = ["Haringvliet"]
+from = "spui-mouth"
+to = "tiengemeten-west"
+half_m = 2500
+step_m = 50
+
+[[channels]]
+id = "haringvliet-west"
+names = ["Haringvliet", "Haringvliet, Aardappelengat", "Haringvliet, Droogte voor de Hoorn"]
+from = "tiengemeten-west"
+to = "haringvliet-sluices"
+half_m = 2500
+step_m = 50
+
+# Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):
+# each joins two junctions, its devices' settings set each step by its rule
+# (fdmr_plugins.open_network.rules).
+#
+# The Haringvliet sluices: 17 openings, each 56.5 m wide (Rijkswaterstaat,
+# ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84
+# (Rijkswaterstaat 1984, ref:rws1984lph, p. 6 and appendix 2): the opening is
+# set from the Rhine's discharge at Lobith a day to a day and a half before,
+# and passes water only out to sea, only while the sea is lower than the
+# Haringvliet: closed below 1100 m3/s (but for culverts of about 10 m3/s, left
+# out), 25 m2 to 1700 m3/s, then the area of appendix 2's curve (read off it,
+# +-50 m2), fully open from 9500 m3/s. Since 2019 the sluices also stand ajar
+# on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,
+# a-h): from 1500 m3/s, the flood opening by that table's maxima. Not
+# represented: the Kier's larger ebb openings between 1400 and 3000 m3/s,
+# given only as a figure. The sill at NAP -5.5 m: LPH'84's full opening, about
+# 5600 m2 over the 960.5 m, is 5.8 m deep at the mean level of about NAP +0.3 m.
+# The flow coefficient 0.6: a sluice gate's in free flow (Chow 1959, ch. 17,
+# ref:chow1959).
+[[gates]]
+id = "haringvliet-sluices"
+from = "haringvliet-sluices"   # the Haringvliet side
+to = "haringvliet-sea"
+width_m = 960.5
+sill = -5.5
+coef = 0.6
+rule = "lph84-kier"
+discharge = { source = "rws", site = "lobith.bovenrijn.tolkamer", lag_h = [24, 36] }
+ebb_area = [[1100, 25], [1700, 25], [2000, 100], [2500, 330], [3000, 600], [3500, 900], [4000, 1200], [5000, 1520], [6000, 1850], [7000, 2200], [8000, 2750], [9000, 3500], [9500, 4500], [9501, 5600]]
+flood_area = [[1500, 123], [1800, 302], [2800, 401], [3000, 700], [3600, 900], [4200, 1100], [4400, 1200]]
+
+# The Maeslant barrier: open, its two sides one water, until the water at
+# Rotterdam reaches NAP +3.0 m or at Dordrecht NAP +2.9 m, its closing levels
+# (Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls
+# below the river behind it.
+[[gates]]
+id = "maeslant"
+from = "maeslant-inner"
+to = "maeslant"
+width_m = 360
+sill = -17.0
+coef = 1.0
+rule = "close-at-level"
+close_at = [{ station = "rotterdam.nieuwemaas.boerengat", level = 3.0 }, { station = "dordrecht.oudemaas.benedenmerwede", level = 2.9 }]
+
+# Stations checked (Rijkswaterstaat, measured water level; chloride where it
+# is measured, `level = false` where only chloride is), each placed on its
+# channel's nearest computational point. Stations listed in the catalogue that
+# gave no readings in Nov 2026 are left out (Puttershoek, Sliedrecht,
+# 's-Gravendeel, the sluices' inner station, Maassluis's chloride).
+[[stations]]
+site = "maassluis"
+lon = 4.2498
+lat = 51.9175
+
+[[stations]]
+site = "vlaardingen"
+lon = 4.349
+lat = 51.8996
+
+[[stations]]
+site = "rotterdam.nieuwemaas.boerengat"
+lon = 4.5003
+lat = 51.9184
+
+[[stations]]
+site = "krimpenaandelek.lek"
+lon = 4.6289
+lat = 51.8907
+
+[[stations]]
+site = "schoonhoven"
+lon = 4.85
+lat = 51.942
+
+[[stations]]
+site = "spijkenisse.oudemaas"
+lon = 4.334
+lat = 51.8617
+
+[[stations]]
+site = "heinenoord.goidschalxoord"
+lon = 4.4516
+lat = 51.8303
+
+[[stations]]
+site = "dordrecht.oudemaas.benedenmerwede"
+lon = 4.671
+lat = 51.82
+
+[[stations]]
+site = "moerdijk"
+lon = 4.615
+lat = 51.712
+
+[[stations]]
+site = "hellevoetsluis"
+lon = 4.1282
+lat = 51.8197
+
+[[stations]]
+site = "rotterdam.lekhaven"
+lon = 4.4296
+lat = 51.9041
+level = false
+chloride = true
+
+[[stations]]
+site = "rotterdam.brienenoordbrug"
+lon = 4.5425
+lat = 51.9053
+level = false
+chloride = true
+
+[[stations]]
+site = "kinderdijk.lek"
+lon = 4.626
+lat = 51.8883
+level = false
+chloride = true
+
+[[stations]]
+site = "spijkenisse.beerenplaat"
+lon = 4.4209
+lat = 51.8396
+level = false
+chloride = true
+
+[[stations]]
+site = "stellendam.binnen"
+lon = 4.05
+lat = 51.8267
+level = false
+chloride = true

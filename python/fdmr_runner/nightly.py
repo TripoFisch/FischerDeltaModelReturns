@@ -49,7 +49,7 @@ TAIL_LINES = 60  # each step's last lines of output kept in the log: enough for 
 
 
 # Kinds of reach the nightly hindcast does not rerun yet (#66: named by the region, not here).
-NOT_HINDCAST = ("2d-field", "canal-network")
+NOT_HINDCAST = ("2d-field", "coastal-field", "canal-network")
 
 def run(cmd: list[str], log: list[dict], what: str) -> bool:
     t0 = time.time()

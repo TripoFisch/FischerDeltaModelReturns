@@ -1,0 +1,60 @@
+# Virtual gauges: estimated storm inflow from ungauged catchments, placed where
+# each joins (issue #116; fdmr_runner.virtual; the method in
+# fdmr_plugins.river_routing.runoff). The catchments are the ones the
+# false-precision test passed (tools/validation/storm_inflow): 100 km2 or more,
+# entering below the last gauge of a reach that runs into the Delta, where no
+# gauge downstream ever measures their water. Everywhere else the gauges hold
+# it.
+#
+#   outlet      the NHDPlus V2 flowline (COMID) the catchment drains through,
+#               or a USGS gauge (`usgs_site`) whose flowline it is
+#   reach       the river-routing reach it joins, at `join_km` along it
+#   delta_input the Delta model's boundary flow (dsm2.toml path) it joins
+#   measured    a real gauge on the catchment, where one reports: its record
+#               is used up to its last reading, the estimate after
+#
+# Each catchment's land, curve numbers, lag and forecast cell are built from
+# public data into catchments.json by tools/catchments.py.
+
+[[gauge]]
+id = "dry-creek-mokelumne"
+name = "Dry Creek, into the Mokelumne"
+outlet = { comid = 3953331 }   # Dry Creek at the gauge near Galt (USGS 11329500, 839 km2; NLDI files the gauge on a 16 km2 side flowline beside it)
+reach = "mokelumne"
+join_km = 57.5   # where NHDPlus joins it to the Mokelumne, near Thornton (tools/validation/storm_inflow)
+delta_input = "/FILL+CHAN/RMKL070/FLOW//15MIN/"
+measured = { source = "usgs", site = "11329500" }   # reporting again from June 2025
+
+[[gauge]]
+id = "calaveras-stockton"
+name = "Valley-floor drainage into the Calaveras at Stockton"
+outlet = { comid = 24703576 }   # NHDPlus V2 (ref:nhdplus), unnamed there; it leaves the Calaveras's own channel by a side path, so only its own land counts
+reach = "calaveras"
+join_km = 59.9   # where its flowline meets the Calaveras's main stem (NHDPlus V2, ref:nhdplus; tools/validation/storm_inflow)
+delta_input = "/FILL+CHAN/RCAL009/FLOW//15MIN/"
+
+[[gauge]]
+id = "laguna-creek"
+name = "Laguna Creek, into the Cosumnes"
+outlet = { comid = 3952113 }   # NHDPlus V2 (ref:nhdplus): Laguna Creek and the land beside it, 397 km2 divergence-routed
+reach = "cosumnes"
+join_km = 49.45   # where its flowline meets the Cosumnes's main stem, 9.9 km below McConnell (NHDPlus V2)
+delta_input = "/FILL+CHAN/RCSM075/FLOW//15MIN/"
+
+[[gauge]]
+id = "badger-creek"
+name = "Badger Creek, into the Cosumnes"
+outlet = { comid = 3951897 }   # NHDPlus V2 (ref:nhdplus): Badger Creek, 100 km2
+reach = "cosumnes"
+join_km = 44.03   # where it meets the Cosumnes, 4.5 km below McConnell (NHDPlus V2)
+delta_input = "/FILL+CHAN/RCSM075/FLOW//15MIN/"
+
+[[gauge]]
+id = "dry-creek-putah"
+name = "Dry Creek, into Putah Creek"
+outlet = { comid = 15036559 }   # NHDPlus V2 (ref:nhdplus): Dry Creek near Winters, 133 km2
+reach = "putah"
+join_km = 3.79   # where it meets Putah Creek, below the Putah Diversion Dam (NHDPlus V2)
+# Putah Creek reaches the Delta in the Yolo Bypass, whose inflow the Delta
+# model takes at Woodland.
+delta_input = "/FILL+CHAN/BYOLO040/FLOW//15MIN/"
