@@ -4410,6 +4410,14 @@
      "refs": []
     }
    ],
+   "ungauged-inflow": [
+    {
+     "name": "nrcs-curve-number-virtual-gauge",
+     "what": "Where the region names one, a virtual gauge: an ungauged catchment's storm runoff added where it joins below the reach's last gauge, an estimate labelled as one. Direct runoff by the curve number, at the average antecedent condition, on the rain measured (and then forecast) over it; spread by the watershed lag and the triangular unit hydrograph; storm runoff only. Nothing where the region names none",
+     "source": "NRCS NEH 630 chapter 10 (runoff equation; ref:nrcs2004neh630ch10), chapter 15 (watershed lag; ref:nrcs2010neh630ch15), chapter 16 (unit hydrograph; ref:nrcs2007neh630ch16); curve numbers GCN250 (ref:gcn250); rain ref:nws_precip. Judged on 130 held-out storms beside the National Water Model (tools/validation/virtual_gauges); setting each storm's curve number from SMAP's wetness (ref:smap_l4) was tried there and made it worse",
+     "refs": []
+    }
+   ],
    "release": [
     {
      "name": "held-or-rule",

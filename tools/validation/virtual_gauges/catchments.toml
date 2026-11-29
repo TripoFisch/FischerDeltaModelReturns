@@ -1,0 +1,54 @@
+# The held-out test's catchments (holdout.py): unregulated, rain-fed creeks
+# with a USGS gauge at their foot, the virtual gauges' kind of land, from the
+# Sierra foothills beside the Mokelumne and Calaveras to the valley floor and
+# the interior Coast Ranges. Built by tools/catchments.py into catchments.json
+# beside this file, as the region's are. None of them set anything in the
+# method: every storm on every one is held out.
+
+[[gauge]]
+id = "dry-creek-galt"
+name = "Dry Creek near Galt (the Mokelumne's virtual gauge, gauged again from June 2025)"
+outlet = { comid = 3953331 }
+usgs_site = "11329500"
+
+[[gauge]]
+id = "black-creek"
+name = "Black Creek near Copperopolis (Sierra foothills, beside the Calaveras)"
+outlet = { usgs_site = "11299600" }
+usgs_site = "11299600"
+
+[[gauge]]
+id = "del-puerto"
+name = "Del Puerto Creek near Patterson (the San Joaquin's west side)"
+outlet = { usgs_site = "11274630" }
+usgs_site = "11274630"
+
+[[gauge]]
+id = "arcade"
+name = "Arcade Creek near Del Paso Heights (valley floor, mostly urban)"
+outlet = { usgs_site = "11447360" }
+usgs_site = "11447360"
+
+[[gauge]]
+id = "cosumnes-michigan-bar"
+name = "Cosumnes River at Michigan Bar (foothills to the Sierra, unregulated)"
+outlet = { usgs_site = "11335000" }
+usgs_site = "11335000"
+
+[[gauge]]
+id = "arroyo-hondo"
+name = "Arroyo Hondo near San Jose (interior Coast Range)"
+outlet = { usgs_site = "11173200" }
+usgs_site = "11173200"
+
+[[gauge]]
+id = "napa"
+name = "Napa River near Napa (Coast Range)"
+outlet = { usgs_site = "11458000" }
+usgs_site = "11458000"
+
+[[gauge]]
+id = "alameda-sunol"
+name = "Alameda Creek above the diversion dam near Sunol (interior Coast Range)"
+outlet = { usgs_site = "11172945" }
+usgs_site = "11172945"

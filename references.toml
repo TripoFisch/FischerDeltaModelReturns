@@ -418,6 +418,57 @@ doi = "10.15447/sfews.2018v16iss2art6"
 note = "DSM2 reproduces total flows but not the tides' harmonics or their modulation of subtidal flow, which affects flow splits at junctions. Appendix C: its points are too far apart for the waves made between junctions (wave resolution near Nyquist), so it needs theta = 0.6 to stay steady and resolves weakly nonlinear effects such as tidal residual flows poorly; suggests about 200 m and 20 s (#41)."
 checked = "PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conclusions and appendix C"
 
+[nrcs2004neh630ch10]
+authors = "Mockus, V. and Hjelmfelt, A.T. (USDA Natural Resources Conservation Service)"
+year = 2004
+title = "National Engineering Handbook, Part 630 Hydrology, Chapter 10: Estimation of Direct Runoff from Storm Rainfall (210-VI-NEH, July 2004)"
+kind = "report"
+in = "U.S. Department of Agriculture, Natural Resources Conservation Service"
+url = "https://directives.nrcs.usda.gov/sites/default/files2/1712930608/7300.pdf"
+note = "The runoff equation Q = (P - 0.2S)^2 / (P + 0.8S) (eqs. 10-10, 10-11) and CN = 25400 / (S + 254) with S in mm (eq. 10-13); 630.1001(d), curve number variability: the storm-to-storm spread lognormal in S, ARC II its median, ARC I and III about its 10 and 90 percent extremes (figure 10-4, after Hjelmfelt 1991)."
+checked = "The chapter read (pp. 10-3 to 10-8), 29 Nov 2026"
+
+[nrcs2010neh630ch15]
+authors = "Woodward, D.E. (USDA Natural Resources Conservation Service)"
+year = 2010
+title = "National Engineering Handbook, Part 630 Hydrology, Chapter 15: Time of Concentration (210-VI-NEH, May 2010)"
+kind = "report"
+in = "U.S. Department of Agriculture, Natural Resources Conservation Service"
+url = "https://directives.nrcs.usda.gov/sites/default/files2/1712930617/14081.pdf"
+note = "The watershed lag method (Mockus 1961), eq. 15-4a: L = l^0.8 (S + 1)^0.7 / (1900 Y^0.5), L in hours, l the longest flow path in ft, Y the mean land slope in percent, S = 1000/CN - 10 in inches; CN below 50 or above 95 not to be used; developed on watersheds up to 9.2 square miles, perhaps 19 (p. 15-6)."
+checked = "The chapter read (pp. 15-5 and 15-6), 29 Nov 2026"
+
+[nrcs2007neh630ch16]
+authors = "Woodward, D.E. and Hoeft, C.C. (USDA Natural Resources Conservation Service)"
+year = 2007
+title = "National Engineering Handbook, Part 630 Hydrology, Chapter 16: Hydrographs (210-VI-NEH, March 2007)"
+kind = "report"
+in = "U.S. Department of Agriculture, Natural Resources Conservation Service"
+url = "https://directives.nrcs.usda.gov/sites/default/files2/1720461096/Chapter%2016%20-%20Hydrographs.pdf"
+note = "Appendix 16A: time to peak Tp = D/2 + L (eq. 16A-7); the dimensionless unit hydrograph's equivalent triangle, falling over 1.67 Tp, its base 2.67 Tp (figure 16A-1)."
+checked = "The chapter read (example 16-1 and appendix 16A), 29 Nov 2026"
+
+[gcn250]
+authors = "Jaafar, H.H., Ahmad, F.A. and El Beyrouthy, N."
+year = 2019
+title = "GCN250, new global gridded curve numbers for hydrologic modeling and design"
+kind = "paper"
+in = "Scientific Data 6, 145"
+doi = "10.1038/s41597-019-0155-x"
+url = "https://doi.org/10.6084/m9.figshare.7756202.v1"
+note = "Curve numbers at about 250 m for dry, average and wet antecedent runoff conditions (GCN250_ARCI, ARCII, ARCIII), from the ESA CCI 2015 land cover and the HYSOGs250m hydrologic soil groups; CC BY 4.0, read from figshare (files 15377357, 15377363, 15377342)."
+checked = "figshare record 7756202 and its files, 29 Nov 2026"
+
+[nwm_retro3]
+authors = "NOAA Office of Water Prediction"
+year = 2023
+title = "National Water Model CONUS Retrospective Dataset, version 3.0 (hourly channel output, February 1979 to January 2023)"
+kind = "data"
+in = "NOAA, Registry of Open Data on AWS (noaa-nwm-retrospective-3-0-pds)"
+url = "https://registry.opendata.aws/nwm-archive/"
+note = "Read as the zarr store CONUS/zarr/chrtout.zarr: streamflow (m3/s, scale factor 0.01) by hour since 1979-02-01 01:00 and NHDPlus V2.1 flowline (feature_id), in chunks of 672 hours by 30,000 flowlines; for comparison only (tools/validation/virtual_gauges)."
+checked = "The store's metadata and chunks read, 29 Nov 2026"
+
 [usgs_wdr1983]
 authors = "Anderson, S., Markham, K.L., Piro, V., Shelton, W.F. and Grillo, D.A. (U.S. Geological Survey)"
 year = 1985

@@ -38,6 +38,7 @@ PLAUSIBLE: dict[str, tuple[float, float]] = {
     "wind_direction": (0.0, 360.0),  # degrees from north, by definition
     "cloud_cover": (0.0, 1.0),  # fraction of the sky, by definition
     "air_pressure": (850.0, 1090.0),  # hPa
+    "precipitation": (0.0, 200.0),  # mm in an hour: the US hourly record is about 300 mm, a forecast's far less
     "water_temperature": (-2.0, 40.0),  # degC: sea water freezes near -1.9
     "salinity": (0.0, 42.0),  # psu
     "water_level": (-5.0, 10.0),  # m, on a tide station's datum

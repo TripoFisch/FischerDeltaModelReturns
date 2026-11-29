@@ -932,6 +932,21 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`vegetation[1]`** | | Submerged aquatic vegetation (SAV): the one SAV class of UC Davis CSTARS's Delta maps ([khanna2025delta](references.md#khanna2025delta)), which do not tell species apart. In Franks Tract the beds are mixed: in 2017 rake surveys found Egeria densa at 70% of points and the native Potamogeton richardsonii at 80% ([caudill2019](references.md#caudill2019), Table 2), so the drag is the bed's, not a species'.  The drag per unit depth is SCHISM's vegetation term, alpha = D N Cd / 2 in 1/m, the flow losing alpha \|u\| u ([schism_vegetation](references.md#schism_vegetation)), applied over the whole depth as SCHISM does in a 2D cell. The values are DWR's for Franks Tract in Bay-Delta SCHISM ([dwr_bdschism_vegetation](references.md#dwr_bdschism_vegetation)): stem diameter D 0.02 m, drag coefficient Cd 0.20, and stem density N 30 per m2, their densest bed (a July 2021 vegetation index, mNDVI, of 0.7 or more). So full cover is DWR's densest bed: 0.02 x 30 x 0.20 / 2 = 0.06 1/m. DWR call these "effective" values, set with their model, not measured stems. Their 3D model applies the drag only within a canopy 0.25 to 1 m tall, so over the whole depth this is an upper bound. |
 | [23](../regions/sf-bay-delta/vegetation.toml#L23) | `vegetation[1]`<br>`drag.value` | `0.06` | 0.02 m x 30 per m2 x 0.20 / 2 |
 
+### virtual_gauges.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [22](../regions/sf-bay-delta/virtual_gauges.toml#L22) | `gauge[1]`<br>`outlet.comid` | `3953331` | Dry Creek at the gauge near Galt (USGS 11329500, 839 km2; NLDI files the gauge on a 16 km2 side flowline beside it) |
+| [24](../regions/sf-bay-delta/virtual_gauges.toml#L24) | `gauge[1]`<br>`join_km` | `57.5` | where NHDPlus joins it to the Mokelumne, near Thornton (tools/validation/storm_inflow) |
+| [31](../regions/sf-bay-delta/virtual_gauges.toml#L31) | `gauge[2]`<br>`outlet.comid` | `24703576` | NHDPlus V2 ([nhdplus](references.md#nhdplus)), unnamed there; it leaves the Calaveras's own channel by a side path, so only its own land counts |
+| [33](../regions/sf-bay-delta/virtual_gauges.toml#L33) | `gauge[2]`<br>`join_km` | `59.9` | where its flowline meets the Calaveras's main stem (NHDPlus V2, [nhdplus](references.md#nhdplus); tools/validation/storm_inflow) |
+| [39](../regions/sf-bay-delta/virtual_gauges.toml#L39) | `gauge[3]`<br>`outlet.comid` | `3952113` | NHDPlus V2 ([nhdplus](references.md#nhdplus)): Laguna Creek and the land beside it, 397 km2 divergence-routed |
+| [41](../regions/sf-bay-delta/virtual_gauges.toml#L41) | `gauge[3]`<br>`join_km` | `49.45` | where its flowline meets the Cosumnes's main stem, 9.9 km below McConnell (NHDPlus V2) |
+| [47](../regions/sf-bay-delta/virtual_gauges.toml#L47) | `gauge[4]`<br>`outlet.comid` | `3951897` | NHDPlus V2 ([nhdplus](references.md#nhdplus)): Badger Creek, 100 km2 |
+| [49](../regions/sf-bay-delta/virtual_gauges.toml#L49) | `gauge[4]`<br>`join_km` | `44.03` | where it meets the Cosumnes, 4.5 km below McConnell (NHDPlus V2) |
+| [55](../regions/sf-bay-delta/virtual_gauges.toml#L55) | `gauge[5]`<br>`outlet.comid` | `15036559` | NHDPlus V2 ([nhdplus](references.md#nhdplus)): Dry Creek near Winters, 133 km2 |
+| [57](../regions/sf-bay-delta/virtual_gauges.toml#L57) | `gauge[5]`<br>`join_km` | `3.79` | where it meets Putah Creek, below the Putah Diversion Dam (NHDPlus V2) |
+
 ## Region test-colorado
 
 ### region.toml
@@ -972,10 +987,11 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/fetch.py:89](../python/fdmr_runner/fetch.py#L89) | `SWOT_EVERY_S` | `12 * 3600` | SWOT's passes come days apart: asked at most twice a day |
 | [python/fdmr_runner/fetch.py:90](../python/fdmr_runner/fetch.py#L90) | `SWOT_DAYS` | `60` |  |
 | [python/fdmr_runner/fetch.py:91](../python/fdmr_runner/fetch.py#L91) | `LAND_DAYS` | `14` | soil moisture, rain and snowmelt: the last fortnight |
-| [python/fdmr_runner/fetch.py:92](../python/fdmr_runner/fetch.py#L92) | `OPENET_DAYS` | `60` |  |
-| [python/fdmr_runner/fetch.py:93](../python/fdmr_runner/fetch.py#L93) | `SEA_LEVEL_DAYS` | `40` |  |
-| [python/fdmr_runner/fetch.py:94](../python/fdmr_runner/fetch.py#L94) | `SEA_LEVEL_ASK_DAYS` | `10` | the server refuses a longer window over a box |
-| [python/fdmr_runner/fetch.py:95](../python/fdmr_runner/fetch.py#L95) | `NWS_OBSERVED_DAYS` | `7` | the Weather Service's observations: its last week |
+| [python/fdmr_runner/fetch.py:92](../python/fdmr_runner/fetch.py#L92) | `VIRTUAL_DAYS` | `40` | the virtual gauges' catchments: the Delta's 28 days back and a day, and their runoff's spin-up (fdmr_runner.virtual) |
+| [python/fdmr_runner/fetch.py:93](../python/fdmr_runner/fetch.py#L93) | `OPENET_DAYS` | `60` |  |
+| [python/fdmr_runner/fetch.py:94](../python/fdmr_runner/fetch.py#L94) | `SEA_LEVEL_DAYS` | `40` |  |
+| [python/fdmr_runner/fetch.py:95](../python/fdmr_runner/fetch.py#L95) | `SEA_LEVEL_ASK_DAYS` | `10` | the server refuses a longer window over a box |
+| [python/fdmr_runner/fetch.py:96](../python/fdmr_runner/fetch.py#L96) | `NWS_OBSERVED_DAYS` | `7` | the Weather Service's observations: its last week |
 | [python/fdmr_runner/fishing.py:38](../python/fdmr_runner/fishing.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/flood.py:48](../python/fdmr_runner/flood.py#L48) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_runner/flood.py:50](../python/fdmr_runner/flood.py#L50) | `STRETCH_M` | `5000.0` | m along the water a gauge's stages stand for, nearest gauge first (FDMR's choice, listed on the assumptions page) |
@@ -1046,6 +1062,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/soil.py:55](../python/fdmr_runner/soil.py#L55) | `SAMPLE_GRID` | `(3, 2)` | OpenET samples across an area: columns, rows |
 | [python/fdmr_runner/soil.py:56](../python/fdmr_runner/soil.py#L56) | `SAMPLE_SIZE` | `(0.10, 0.08)` | degrees of longitude, latitude: about 8.8 by 8.9 km, 19,000 acres (OpenET allows 50,000 a query) |
 | [python/fdmr_runner/trial.py:38](../python/fdmr_runner/trial.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/virtual.py:42](../python/fdmr_runner/virtual.py#L42) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/virtual.py:43](../python/fdmr_runner/virtual.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/virtual.py:45](../python/fdmr_runner/virtual.py#L45) | `RADIUS_M` | `1500.0` | a catchment's grid cells: those within this of one of its 2 km sample points |
 | [python/fdmr_runner/water_audit.py:53](../python/fdmr_runner/water_audit.py#L53) | `SAMPLES` | `60` | points inside each area: its coverage to within a few per cent |
 | [python/fdmr_runner/water_audit.py:54](../python/fdmr_runner/water_audit.py#L54) | `MIN_HALF_WIDTH_M` | `30.0` | a channel or river with no published width counts as 60 m wide |
 | [python/fdmr_runner/water_audit.py:55](../python/fdmr_runner/water_audit.py#L55) | `LINE_SLACK_M` | `30.0` | mapped banks and modelled lines differ by about this much |
@@ -1120,6 +1139,12 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/river_routing/heat.py:43](../python/fdmr_plugins/river_routing/heat.py#L43) | `WIND_7M` | `(7.0 / 10.0) ** (1 / 7)` | wind measured 10 m up, at 7 m (one-seventh power law) |
 | [python/fdmr_plugins/river_routing/heat.py:44](../python/fdmr_plugins/river_routing/heat.py#L44) | `GSC` | `1367.0` | W/m2, solar constant |
 | [python/fdmr_plugins/river_routing/model.py:26](../python/fdmr_plugins/river_routing/model.py#L26) | `WAVE_TO_WATER` | `1.5` | a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, [chow1959](references.md#chow1959)); refitted nightly per segment |
+| [python/fdmr_plugins/river_routing/runoff.py:43](../python/fdmr_plugins/river_routing/runoff.py#L43) | `IA_RATIO` | `0.2` | Ia = 0.2 S (NEH 630.10 eq. 10-10): the curve numbers are made for it |
+| [python/fdmr_plugins/river_routing/runoff.py:44](../python/fdmr_plugins/river_routing/runoff.py#L44) | `DRY_GAP_H` | `24` | hours without rain that end a storm (FDMR's choice: a day, the rain record's own step) |
+| [python/fdmr_plugins/river_routing/runoff.py:46](../python/fdmr_plugins/river_routing/runoff.py#L46) | `TRIANGLE_BASE` | `2.67` | the triangular unit hydrograph's base over its time to peak (NEH 630.16 appendix 16A) |
+| [python/fdmr_plugins/river_routing/runoff.py:47](../python/fdmr_plugins/river_routing/runoff.py#L47) | `CN_LAG_RANGE` | `(50.0, 95.0)` | the lag equation's curve numbers (NEH 630.15, after Mockus 1961) |
+| [python/fdmr_plugins/river_routing/runoff.py:48](../python/fdmr_plugins/river_routing/runoff.py#L48) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
+| [python/fdmr_plugins/river_routing/runoff.py:49](../python/fdmr_plugins/river_routing/runoff.py#L49) | `MM_IN` | `25.4` |  |
 | [python/fdmr_plugins/river_routing/storage.py:29](../python/fdmr_plugins/river_routing/storage.py#L29) | `HEAD_OFF_M` | `0.01` | m: below this velocity head the groyne fields' eddies do not exchange (van Mazijk 1996, p. 217) |
 | [python/fdmr_plugins/river_routing/storage.py:30](../python/fdmr_plugins/river_routing/storage.py#L30) | `HEAD_ON_M` | `0.02` | m: above this they exchange fully (van Mazijk 1996, p. 217) |
 | [python/fdmr_plugins/transport/__init__.py:54](../python/fdmr_plugins/transport/__init__.py#L54) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
