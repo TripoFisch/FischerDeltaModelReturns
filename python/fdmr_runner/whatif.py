@@ -78,8 +78,8 @@ CODE = Path(os.environ.get("FDMR_ROOT", Path(__file__).resolve().parents[2]))  #
 KEY_FILE = Path(os.environ.get("FDMR_WHATIF_KEY", Path.home() / ".config" / "fdmr" / "whatif-key.sha256"))
 JOBS = DATA / "whatif"  # one folder per job: spec.json, status.json, log.txt, work/
 MAX_BODY = 1 << 20  # bytes
-MAX_QUEUED = 5
-KEEP = 10  # what-if file sets kept per region, the newest
+MAX_QUEUED = 5  # what-ifs waiting at most: the owner's own, one runs at a time (FDMR's choice)
+KEEP = 10  # what-if file sets kept per region, the newest (FDMR's choice)
 ID = re.compile(r"^[0-9]{8}T[0-9]{4}Z-[0-9a-f]{6}$")
 CHANGES = ("value", "law", "port", "dam-release", "levee-breach")
 # A law the runner can change, where it reads it: (block kind, process) -> how.

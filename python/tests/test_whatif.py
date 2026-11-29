@@ -266,3 +266,39 @@ def test_a_release_is_changed_only_where_its_change_can_be_carried_on():
     assert [r.reach for r in releases] == ["river"] and releases[0].end is None
     assert [o["made"] for o in out] == [True, False, False, False]
     assert "joins river" in out[1]["why"] and "islands.toml" in out[3]["why"]
+
+
+def test_a_breach_takes_its_island_from_the_regions_islands_file(tmp_path):
+    region = tmp_path / "region"
+    shutil.copytree(ROOT / "regions" / "test-colorado", region)
+    (region / "islands.toml").write_text('''
+[island.low_tract]
+name = "Low Tract"
+area_m2 = { value = 2.5e7, source = "ref:dwr2026dsm2input" }
+floor_m = { value = -4.0, source = "ref:dwr2026dsm2input" }
+centre = { lon = -121.5, lat = 38.0 }
+[island.low_tract.breach]
+node = 120
+width_m = { value = 100.0, source = "ref:dwr2026dsm2input" }
+invert_m = { value = -2.0, source = "ref:dwr2026dsm2input" }
+coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
+''', encoding="utf-8")
+    edits = [{"change": "levee-breach", "island": "low_tract", "at": "2026-12-01T12:00Z", "width_m": 150}]
+    _, breaches, out = whatif.scenario_of(region, edits)
+    (b,) = breaches
+    assert out[0]["made"] and b["name"] == "whatif_low_tract" and b["width_m"] == 150.0 and b["invert_m"] == -2.0
+    assert b["levels"] == [-4.0] and b["areas"] == [2.5e7] and b["node"] == 120 and b["at"] == scenario.stamp("2026-12-01T12:00Z")
+    from fdmr_plugins.dsm2 import breach
+
+    breach.tables([breach.Breach(**{k: tuple(v) if isinstance(v, list) else v for k, v in b.items() if k != "centre"})])
+
+
+def test_the_regions_breach_site_is_dwrs_own_reservoir_for_the_2004_flood():
+    from fdmr_plugins.dsm2 import breach
+    from fdmr_plugins.dsm2.network import FT
+
+    _, (b,), out = whatif.scenario_of(ROOT / "regions" / "sf-bay-delta",
+                                      [{"change": "levee-breach", "island": "jones_tract", "at": "2026-12-01T12:00Z"}])
+    assert out[0]["made"] and b["node"] == 118 and b["width_m"] == pytest.approx(300 * FT)
+    grid, _, _ = breach.tables([breach.Breach(**{k: tuple(v) if isinstance(v, list) else v for k, v in b.items() if k != "centre"})])
+    assert "whatif_jones_tract  522.72" in grid  # million ft2, as DWR's run took it (ref:mierzwa2005jones)

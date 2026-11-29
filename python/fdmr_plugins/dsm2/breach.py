@@ -32,9 +32,9 @@ from pathlib import Path
 
 from .network import ACRE, FT
 
-PST = 8 * 3600
+PST = 8 * 3600  # s: DSM2's clock is Pacific Standard Time all year
 FILE = "whatif_breach.inp"
-TOP_M = 10.0  # m NAVD88: the basin's table is carried up to here, above any Delta tide
+TOP_M = 10.0  # m NAVD88: the basin's table is carried up to here, above any tide it meets (FDMR's choice)
 
 
 @dataclass(frozen=True)

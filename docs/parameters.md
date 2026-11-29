@@ -871,6 +871,18 @@ Every number the model is set with: in each region's settings and among the mode
 | [786](../regions/sf-bay-delta/flood_stages.toml#L786) | `gauges[42]`<br>`navd88_m` | `0.0` |  |
 | [787](../regions/sf-bay-delta/flood_stages.toml#L787) | `gauges[42]`<br>`highest_crest_ft` | `59.88` |  |
 
+### islands.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`island.jones_tract`** | | Upper and Lower Jones Tract, which flooded together through one breach on 3 June 2004: Upper Jones's west levee on Middle River, near Woodward Island ([dwr2009jonestract](references.md#dwr2009jonestract), pp. 1-1 to 1-2). They are one basin here, as in DWR's DSM2 run of the flood ([mierzwa2005jones](references.md#mierzwa2005jones), Fig. 3.3: one reservoir, 522.72 million ft2, bottom -14.0 ft NGVD, at node 118). 12,000 acres (Upper 6,200, Lower 5,800; [dwr2009jonestract](references.md#dwr2009jonestract) p. 1-2); it took in about 150 to 200 thousand acre-feet in three days, at 12 to 16 ft deep (p. 1-4).  Checked on our own solver alone (29 Nov 2026), the breach's node held to Middle River's tide in June 2004 (-1 to 4 ft NGVD, [mierzwa2005jones](references.md#mierzwa2005jones) section 3.6): it takes in 179 thousand acre-feet in three days and 186 by the fourth, then rises and falls 0.25 m with each tide, against 150 to 200 in three days and about 1 ft ([dwr2009jonestract](references.md#dwr2009jonestract) p. 1-4). Its first day's inflow, 49,000 cfs, is above DWR's run's 31,600 ([mierzwa2005jones](references.md#mierzwa2005jones)): a held tide does not draw down, as the Delta's channels did (by more than 1 ft on the San Joaquin, [dwr2009jonestract](references.md#dwr2009jonestract) p. 1-5). A whole-Delta hindcast of 2004 is the check still to make. |
+| [31](../regions/sf-bay-delta/islands.toml#L31) | `island.jones_tract`<br>`area_m2.value` | `48562471.0` |  |
+| [34](../regions/sf-bay-delta/islands.toml#L34) | `island.jones_tract`<br>`floor_m.value` | `-3.593` | -14.0 ft NGVD29 ([mierzwa2005jones](references.md#mierzwa2005jones)) = -4.267 m; NCAT's shift at the tract's middle (37.939 N, 121.496 W) is +0.674 m ([ngs_ncat](references.md#ngs_ncat), 29 Nov 2026). |
+| [42](../regions/sf-bay-delta/islands.toml#L42) | `island.jones_tract.breach`<br>`width_m.value` | `91.44` | DWR's node for the breach ([mierzwa2005jones](references.md#mierzwa2005jones)); in the published grid it lies 187 m from DWR's record of the 2004 break (37.92185 N, 121.51842 W, [dwr_levee_breaks](references.md#dwr_levee_breaks)). |
+| [45](../regions/sf-bay-delta/islands.toml#L45) | `island.jones_tract.breach`<br>`invert_m.value` | `-3.593` | The breach scoured a hole 50 ft deep in its middle ([dwr2009jonestract](references.md#dwr2009jonestract), p. 1-6), below the island's floor: its bottom is taken at the floor. |
+| [50](../regions/sf-bay-delta/islands.toml#L50) | `island.jones_tract.breach`<br>`coef.value` | `0.4` | DWR's coefficient for its own breached-levee weirs in the Delta (Decker Island's, oprule_hist_restoration.inp and gate_std_delta_grid.inp in [dwr2026dsm2input](references.md#dwr2026dsm2input)). Not yet checked against the 2004 flood (DWR's run calibrated a reservoir connection instead, coefficient 2000). |
+| [51](../regions/sf-bay-delta/islands.toml#L51) | `island.jones_tract.breach`<br>`open_min.value` | `60` | DWR's coefficient for its own breached-levee weirs in the Delta (Decker Island's, oprule_hist_restoration.inp and gate_std_delta_grid.inp in [dwr2026dsm2input](references.md#dwr2026dsm2input)). Not yet checked against the 2004 flood (DWR's run calibrated a reservoir connection instead, coefficient 2000). |
+
 ### offshore_sources.toml
 
 | Where | Setting | Value | Note and source |
@@ -1090,9 +1102,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/coast.py:52](../python/fdmr_runner/coast.py#L52) | `ROMS_EPOCH` | `1_451_606_400` | 2016-01-01T00:00Z: WCOFS's ocean_time is "seconds since 2016-01-01 00:00:00" (its files, read 29 Nov 2026) |
 | [python/fdmr_runner/coast.py:54](../python/fdmr_runner/coast.py#L54) | `ARCHIVE_AFTER_DAYS` | `25` | older than this, an output time is asked of NCEI's archive (CO-OPS keeps about 30 days, #105) |
 | [python/fdmr_runner/coast.py:55](../python/fdmr_runner/coast.py#L55) | `ANOMALY_H` | `72` | hours before the forecast's end over which the extension's non-tidal offset is taken (as the bay's) |
-| [python/fdmr_runner/delta.py:48](../python/fdmr_runner/delta.py#L48) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
-| [python/fdmr_runner/delta.py:49](../python/fdmr_runner/delta.py#L49) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/delta.py:52](../python/fdmr_runner/delta.py#L52) | `BLEND` | `96` | forecasts join the measured series over a day |
+| [python/fdmr_runner/delta.py:53](../python/fdmr_runner/delta.py#L53) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
+| [python/fdmr_runner/delta.py:54](../python/fdmr_runner/delta.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/delta.py:57](../python/fdmr_runner/delta.py#L57) | `BLEND` | `96` | forecasts join the measured series over a day |
 | [python/fdmr_runner/experiment.py:58](../python/fdmr_runner/experiment.py#L58) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/experiment.py:59](../python/fdmr_runner/experiment.py#L59) | `STEP` | `900` | s: DWR's station output, 15 minutes |
 | [python/fdmr_runner/experiment.py:60](../python/fdmr_runner/experiment.py#L60) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |
@@ -1174,6 +1186,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/releases.py:36](../python/fdmr_runner/releases.py#L36) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/releases.py:39](../python/fdmr_runner/releases.py#L39) | `REPORT_AGE_DAYS` | `4` | the flood-control report and the release, daily, still used this old: a long weekend (FDMR's choice) |
 | [python/fdmr_runner/releases.py:40](../python/fdmr_runner/releases.py#L40) | `STORAGE_AGE_DAYS` | `2` | the reservoir's storage, reported hourly or daily, still used this old (FDMR's choice) |
+| [python/fdmr_runner/scenario.py:35](../python/fdmr_runner/scenario.py#L35) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/shadow.py:50](../python/fdmr_runner/shadow.py#L50) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/shadow.py:51](../python/fdmr_runner/shadow.py#L51) | `EC_STEP` | `900` | s: DWR's study writes its stations' EC every 15 minutes (output.STATION_INTERVAL) |
 | [python/fdmr_runner/soil.py:33](../python/fdmr_runner/soil.py#L33) | `POINT_SPACING_M` | `2_000.0` | centreline points kept for a corridor: far closer than its 9 km cells |
@@ -1199,10 +1212,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/water_extent.py:33](../python/fdmr_runner/water_extent.py#L33) | `MIN_SEEN` | `0.2` | a pass counts only if it saw at least this share of the area (FDMR's choice) |
 | [python/fdmr_runner/water_extent.py:34](../python/fdmr_runner/water_extent.py#L34) | `MAX_PATCHES` | `10` | the largest this many patches of new water are listed per pass (FDMR's choice) |
 | [python/fdmr_runner/water_extent.py:35](../python/fdmr_runner/water_extent.py#L35) | `PASS_S` | `3600` | tiles within this of each other, s, are one radar pass (FDMR's choice: a pass takes minutes) |
+| [python/fdmr_runner/whatif.py:81](../python/fdmr_runner/whatif.py#L81) | `MAX_QUEUED` | `5` | what-ifs waiting at most: the owner's own, one runs at a time (FDMR's choice) |
+| [python/fdmr_runner/whatif.py:82](../python/fdmr_runner/whatif.py#L82) | `KEEP` | `10` | what-if file sets kept per region, the newest (FDMR's choice) |
 | [python/fdmr_runner/writer.py:21](../python/fdmr_runner/writer.py#L21) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/canal/__init__.py:26](../python/fdmr_plugins/canal/__init__.py#L26) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/canal/__init__.py:27](../python/fdmr_plugins/canal/__init__.py#L27) | `INCH` | `0.0254` | unit: metres in an inch (exact) |
 | [python/fdmr_plugins/canal/__init__.py:30](../python/fdmr_plugins/canal/__init__.py#L30) | `SEGMENT_M` | `1000.0` | the longest channel a canal is cut into, so quality can change along it |
+| [python/fdmr_plugins/dsm2/breach.py:35](../python/fdmr_plugins/dsm2/breach.py#L35) | `PST` | `8 * 3600` | s: DSM2's clock is Pacific Standard Time all year |
+| [python/fdmr_plugins/dsm2/breach.py:37](../python/fdmr_plugins/dsm2/breach.py#L37) | `TOP_M` | `10.0` | m NAVD88: the basin's table is carried up to here, above any tide it meets (FDMR's choice) |
 | [python/fdmr_plugins/dsm2/drains.py:38](../python/fdmr_plugins/dsm2/drains.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/drains.py:39](../python/fdmr_plugins/dsm2/drains.py#L39) | `PST` | `8 * 3600` | DWR's series are in PST |
 | [python/fdmr_plugins/dsm2/drains.py:40](../python/fdmr_plugins/dsm2/drains.py#L40) | `WINDOW_MONTHS` | `6` | Rath et al.'s salt-balance window (section 3.3) |
