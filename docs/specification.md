@@ -869,7 +869,16 @@ The pollutant is carried as thousands of parcels, each holding a share of the re
 - **Concentration.** Mass in the parcels within a stretch of channel, divided by the water volume of that stretch.
 - **Mass balance.** Released mass equals mass in the water plus mass exported plus mass out to the ocean (past the coastal reach's box) plus mass decayed, checked every step.
 
-In version 1 the engine runs in a background thread of the visitor's browser, apart from the UI (section 4.2), so the map stays responsive. Parcel count is set by device capability: about 20,000 on a phone to start, more on a desktop. The parcel count and the number of flow particles are tuned in Phase 4 by measured frame rate.
+In version 1 the engine runs in a background thread of the visitor's browser, apart from the UI (section 4.2), so the map stays responsive.
+
+The engine fetches each reach's day files a day at a time, not the whole cycle (#133):
+- **On opening:** the days around the time shown come first, so the map draws once they are in.
+- **As the time moves:** the days just ahead are fetched. Playing waits at a day that has not come in yet.
+- **After a jump in time:** the engines keep only a few days.
+- **Every day of a reach:** fetched only where what is shown needs them all. These are net flow (the tide filtered out over every day, for the Delta and the Bay) and the water level less its mean.
+- **A release:** brings in the days from its start, since it is replayed from there.
+
+Parcel count is set by device capability: about 20,000 on a phone to start, more on a desktop. The parcel count and the number of flow particles are tuned in Phase 4 by measured frame rate.
 
 ### 8.2 Forecast horizon
 
