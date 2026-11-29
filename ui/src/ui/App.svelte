@@ -198,8 +198,8 @@
     const datum = charts?.sounding_datum ?? "";
     if (typeof p.VALSOU === "number") row(text.chart_depth_over, `<b>${m1(p.VALSOU)}</b> ${text.chart_below.replace("{datum}", datum)}`);
     if (typeof p.DRVAL1 === "number" && cls === "DRGARE") row(text.chart_dredged, `<b>${m1(p.DRVAL1)}</b> ${text.chart_below.replace("{datum}", datum)}`);
-    for (const k of ["CATWRK", "CATOBS", "WATLEV", "QUASOU", "TECSOU", "CATACH", "TRAFIC", "RESTRN"]) if (p[`${k}_text`]) row(k, esc(String(p[`${k}_text`])));
-    if (typeof p.ORIENT === "number") row("ORIENT", `${p.ORIENT}°`);
+    for (const k of ["CATWRK", "CATOBS", "WATLEV", "QUASOU", "TECSOU", "CATACH", "TRAFIC", "RESTRN"]) if (p[`${k}_text`]) row(key(`chart_attr_${k}`), esc(String(p[`${k}_text`])));
+    if (typeof p.ORIENT === "number") row(key("chart_attr_ORIENT"), `${p.ORIENT}°`);
     if (p.SORDAT) row(text.chart_surveyed, esc(String(p.SORDAT)));
     const from = cell
       ? text.chart_from.replace("{cell}", cell.name).replace("{title}", esc(cell.title)).replace("{scale}", cell.scale.toLocaleString("en-US")).replace("{edition}", String(cell.edition)).replace("{update}", String(cell.update)).replace("{issued}", cell.issued)
