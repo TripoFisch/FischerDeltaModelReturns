@@ -1,0 +1,138 @@
+"""Our own advection-dispersion block (fdmr_plugins.transport, #124), on the
+standard problems: water of one concentration stays so, mass is kept,
+a front travels at the water's speed without overshoot, a pulse spreads as
+its dispersion coefficient says, junctions mix by flow, pools are well mixed,
+and a level boundary's inflow carries its concentration."""
+
+import numpy as np
+import pytest
+
+from fdmr_plugins.transport import Network, Transport, Water
+
+
+def line(n_channels=1, length=10_000.0, lam=0.0, cell=100.0, **kw):
+    """Channels end to end, nodes 0, 1, ..., n."""
+    return Network(n_channels + 1, list(range(n_channels)), list(range(1, n_channels + 1)), [length] * n_channels,
+                   [lam] * n_channels, cell_length=cell, **kw)
+
+
+def steady(net, q, area, dt, nodes_in=None, load=None, **kw):
+    v = np.array([area * L for L in net.length])
+    return Water(dt, v, np.tile([q, q], (len(net.length), 1)), node_inflow=nodes_in, node_load=load, **kw)
+
+
+def test_one_concentration_stays_so():
+    net = line(2, lam=100.0, cell=200.0)
+    tr = Transport(net, np.full(2, 1000.0 * 10_000), conc=5.0)
+    inflow = np.zeros(3)
+    inflow[0], inflow[2] = 20.0, -20.0
+    load = np.zeros(3)
+    load[0] = 20.0 * 5.0
+    rng = np.random.default_rng(3)
+    for _ in range(50):
+        q = 20.0 + rng.normal(0, 5)
+        w = Water(300.0, np.full(2, 1000.0 * 10_000), np.array([[20.0, q], [q, 20.0]]), node_inflow=inflow, node_load=load)
+        # The channels' water changes as their end flows say.
+        w.volume = tr.v.reshape(2, -1).sum(axis=1) + 300.0 * np.array([20.0 - q, q - 20.0])
+        tr.step(w)
+    assert np.allclose(tr.c, 5.0) and np.allclose(tr.cn, 5.0)
+
+
+def test_mass_is_kept():
+    net = line(1, lam=50.0)
+    tr = Transport(net, np.array([1000.0 * 10_000]))
+    tr.c[40:60] = 100.0
+    m0 = tr.mass()
+    for _ in range(100):  # the tide back and forth, nothing in or out at the ends
+        tr.step(Water(300.0, np.array([1000.0 * 10_000]), np.array([[0.0, 0.0]])))
+    assert tr.mass() == pytest.approx(m0, rel=1e-12)
+
+
+def test_a_front_travels_at_the_waters_speed_without_overshoot():
+    net = line(1, length=20_000.0, cell=100.0)
+    area, q, dt = 500.0, 250.0, 60.0  # 0.5 m/s
+    tr = Transport(net, np.array([area * 20_000.0]))
+    inflow = np.array([q, -q])
+    load = np.array([q * 1.0, 0.0])
+    for _ in range(300):  # 5 hours: the front 9 km down
+        tr.step(steady(net, q, area, dt, inflow, load))
+    x = (np.arange(net.cells) + 0.5) * 100.0
+    c = tr.channel_conc(0)
+    assert c.max() <= 1.0 + 1e-9 and c.min() >= -1e-9
+    half = x[np.argmin(np.abs(c - 0.5))]
+    assert half == pytest.approx(9000.0, abs=300.0)
+    width = x[np.argmin(np.abs(c - 0.1))] - x[np.argmin(np.abs(c - 0.9))]
+    assert width < 1500.0  # limited advection keeps the front sharp: upwind alone spreads it about twice as far
+
+
+def test_a_pulse_spreads_as_its_dispersion_says():
+    # K = lambda |u|: lambda 200 m at 0.5 m/s is 100 m2/s; variance grows by 2 K t.
+    net = line(1, length=40_000.0, lam=200.0, cell=100.0)
+    area, q, dt = 500.0, 250.0, 60.0
+    tr = Transport(net, np.array([area * 40_000.0]))
+    x = (np.arange(net.cells) + 0.5) * 100.0
+    tr.c = np.exp(-0.5 * ((x - 8000.0) / 500.0) ** 2)
+
+    def moments():
+        m = tr.c.sum()
+        mu = (tr.c * x).sum() / m
+        return m, mu, (tr.c * (x - mu) ** 2).sum() / m
+
+    m0, mu0, var0 = moments()
+    t = 600 * dt
+    for _ in range(600):
+        tr.step(steady(net, q, area, dt, np.array([q, -q]), np.zeros(2)))
+    m1, mu1, var1 = moments()
+    assert m1 == pytest.approx(m0, rel=1e-6)
+    assert mu1 - mu0 == pytest.approx(0.5 * t, rel=0.02)
+    k = (var1 - var0) / (2 * t)
+    assert k == pytest.approx(100.0, rel=0.15)  # what the scheme itself adds is under 15% of it
+
+
+def test_a_junction_mixes_by_flow():
+    # Two channels into node 2, one out: 30 m3/s at 10 and 10 m3/s at 50 make 20.
+    net = Network(4, [0, 1, 2], [2, 2, 3], [2000.0] * 3, [0.0] * 3, cell_length=100.0)
+    v = np.full(3, 100.0 * 2000.0)
+    tr = Transport(net, v)
+    inflow = np.array([30.0, 10.0, 0.0, -40.0])
+    load = np.array([300.0, 500.0, 0.0, 0.0])
+    for _ in range(1500):  # well past the slower channel's 20,000 s
+        tr.step(Water(60.0, v, np.array([[30.0, 30.0], [10.0, 10.0], [40.0, 40.0]]), node_inflow=inflow, node_load=load))
+    assert tr.cn[2] == pytest.approx(20.0, rel=1e-6) and tr.channel_conc(2)[-1] == pytest.approx(20.0, rel=1e-6)
+
+
+def test_a_pool_is_well_mixed_and_a_level_boundary_brings_its_concentration():
+    # Node 0 a level boundary at 30; water flows in from it, through the channel, into a pool off node 1.
+    net = line(1, length=2000.0, cell=100.0, pools=1, openings=[(0, 1)], boundary_nodes=[0])
+    v = np.array([100.0 * 2000.0])
+    tr = Transport(net, v, pool_volume=np.array([1e6]))
+    cb = np.array([30.0, 0.0])
+    vp = 1e6
+    for _ in range(600):
+        vp += 60.0 * 10.0
+        tr.step(Water(60.0, v, np.array([[10.0, 10.0]]), pool_volume=np.array([vp]), opening_flow=np.array([10.0]),
+                      boundary_conc=cb))
+    # In 36,000 s the pool has taken 0.36 hm3: the channel's first 0.2 hm3 at 0, then 0.16 hm3 at 30.
+    expected = 30.0 * (600 * 600.0 - 2e5) / vp
+    assert tr.cp[0] == pytest.approx(expected, rel=0.2)
+    assert tr.mass() == pytest.approx(tr.inn - tr.out, rel=1e-9)
+
+
+def test_an_unknown_scheme_is_refused():
+    with pytest.raises(ValueError):
+        Transport(line(), np.array([1.0]), scheme="spectral")
+
+
+def test_a_land_unit_returns_the_salt_it_took_a_window_later():
+    from fdmr_plugins.transport.land import WINDOW_S, SaltBalance
+
+    dt = 3600.0
+    law = SaltBalance(1, dt)
+    steps = int(WINDOW_S // dt)
+    # It takes 2 m3/s at 10 and returns 1 m3/s: given 1, the drain should carry 20.
+    for _ in range(steps):
+        c = law.conc(np.array([1.0]), np.array([2.0]), np.array([10.0]), np.array([1.0]))
+    assert c[0] == 1.0  # the first window keeps the given salinity
+    for _ in range(3):
+        c = law.conc(np.array([1.0]), np.array([2.0]), np.array([10.0]), np.array([1.0]))
+    assert c[0] == pytest.approx(20.0)

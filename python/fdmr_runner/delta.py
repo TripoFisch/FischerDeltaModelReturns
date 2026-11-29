@@ -37,7 +37,7 @@ from statistics import mean
 from fdmr_adapters import cnrfc, ndbc, noaa_tides
 from fdmr_adapters.noaa_tides import PARAMETER as TIDE
 from fdmr_adapters.units import CFS, FT
-from fdmr_plugins.dsm2 import dss, gates, output, study
+from fdmr_plugins.dsm2 import dss, gates, ours, output, study
 from fdmr_plugins.river_routing.calibration import running_mean
 from fdmr_plugins.river_routing.model import filled
 from fdmr_store import Store
@@ -295,6 +295,12 @@ def check(store: Store, run_dir: Path, cfg: dict, c: dict, start: int, end: int,
         r = c["relation"]
         meas = [None if v is None else ssc_from_turbidity(v, r["a"], r["b"]) for v in grid(store, c, first, n)]
         return _compare(c, m.sampled(first, n, STEP), meas)
+    if kind == "flow" and ours.made_by(run_dir) == "ours":
+        # Our solver's flows (#126): the station's flow from the tidefile, as the shadow reads it.
+        q = output.tidefile_output_flow(output.tidefile(run_dir), c["output"])
+        if q is None:
+            raise ValueError(f"{c['output']} is not one of the study's flow stations")
+        return _compare(c, q.sampled(first, n, STEP), grid(store, c, first, n))
     model = output.station_series(run_dir, str(DSM2_ROOT / "bin" / "dsstool"), cfg["output_a"], kind, c["output"], first, n)
     return _compare(c, model, grid(store, c, first, n))
 
@@ -528,8 +534,22 @@ def main(argv: list[str] | None = None) -> int:
         ch = [c * CFS for c in dp["change"] if c != 0.0]
         print(f"island water use: {dp['series']} series follow {dcfg['source']} {dcfg['parameter']} on {dp['days']} days"
               + (f"; net use changed by {mean(ch):+.1f} m3/s on average ({min(ch):+.1f} to {max(ch):+.1f})" if ch else ""), flush=True)
-    secs = study.run_hydro(settings, run_dir)
-    print(f"hydro: {args.days + args.ahead} days in {secs:.0f} s")
+    if cfg.get("flows") == "ours":  # our own solver from DWR's inputs (#126); HYDRO's whole run if it fails
+        try:
+            made = ours.run(settings, run_dir)
+            print(f"our solver: {args.days + args.ahead} days, {made['seconds']}", flush=True)
+            assumed.append({"input": "flows", "how": "our own solver (fdmr_math::saint_venant) from DWR's inputs, DWR's gates "
+                                                     "operated by DWR's rules; HYDRO writes only the tidefile's layout (#126)"})
+        except Exception as e:  # noqa: BLE001  the cycle publishes HYDRO's flows instead
+            print(f"our solver FAILED, HYDRO instead: {type(e).__name__}: {e}", flush=True)
+            problems.append({"step": "our solver (flows)", "error": f"{type(e).__name__}: {e}"[:300]})
+            (run_dir / ours.MARK).unlink(missing_ok=True)
+            output.tidefile(run_dir).with_name("hydro_layout.h5").unlink(missing_ok=True)
+            secs = study.run_hydro(settings, run_dir)
+            print(f"hydro: {args.days + args.ahead} days in {secs:.0f} s")
+    else:
+        secs = study.run_hydro(settings, run_dir)
+        print(f"hydro: {args.days + args.ahead} days in {secs:.0f} s")
     # After HYDRO, every QUAL run and GTM only read its tidefile and write
     # files of their own: each study is written first, then they run side by
     # side (#37). jobs: (program, main, unlimited stack, label, required).
