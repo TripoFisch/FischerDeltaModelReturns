@@ -464,6 +464,17 @@ site = "JER"
 duration = "E"
 parameter = "specific_conductance"
 
+# Our own solver beside HYDRO in every live Delta cycle (fdmr_runner.shadow,
+# #120): over the run's last `days` days, from HYDRO's state there, with DWR's
+# gates operated by DWR's rules, then DWR's QUAL on its flows, compared with
+# HYDRO's at every check above and published as shadow.json. HYDRO stays the
+# published model. 14 days: the run's forecast (`--ahead`). Measured on the
+# runner (29 Nov 2026, tools/validation/solver/README.md): 73 s, and at most
+# 0.84 GB held, so the cycle stays well inside the container's 8 GB. No
+# table, no shadow.
+[shadow]
+days = 14
+
 # Where a pool lies, for drawing its water, where the junctions it joins do not
 # say: a pool joined at one point on its edge would otherwise be drawn about
 # that point, half off its water. Each is the centroid of the USGS National

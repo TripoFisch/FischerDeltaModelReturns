@@ -149,11 +149,15 @@ def _blend(prev: np.ndarray, now: np.ndarray, theta: float) -> np.ndarray:
     return out
 
 
-def from_solver(template: Path, net, run, e: np.ndarray, points) -> Records:
+def from_solver(template: Path, net, run, e: np.ndarray, points, pool_sizes: list[int] | None = None) -> Records:
     """Our solver's records over a window (`network.read`, then
-    `network.simulate(..., every=1, points=True)`): e is the elements'
-    unknowns at each step, `points` the channels' state at the start and at
-    each step. The template is the HYDRO tidefile the network was read from."""
+    `network.simulate(..., every=1, points=True)`, or with gates operated
+    `operate.simulate(..., points=True)`): e is the elements' unknowns at
+    each step, `points` the channels' state at the start and at each step.
+    The template is the HYDRO tidefile the network was read from.
+    `pool_sizes`: each pool's unknowns, where its gated openings add their
+    devices' flows (`operate.pool_sizes`); none, its level and its
+    openings' flows."""
     import h5py
 
     if net.flooded:
@@ -187,13 +191,13 @@ def from_solver(template: Path, net, run, e: np.ndarray, points) -> Records:
     into = np.zeros((n, n_conn))  # each connection's flow into its reservoir, at the record's time
     off = 0
     for p, pool in enumerate(net.pools):
-        k = len(pool[1])
+        size = pool_sizes[p] if pool_sizes else 1 + len(pool[1])
         pool_level[0, p] = start[p][0]
         pool_level[1:, p] = e[:, off]
         for j, col in enumerate(net.pool_columns[p]):
             into[0, col] = start[p][1 + j]
             into[1:, col] = e[:, off + 1 + j]
-        off += 1 + k + 1  # its unknowns, then the water it holds
+        off += size + 1  # its unknowns, then the water it holds
 
     # The external flows as applied: weighted at nodes, as taken into pools.
     qx = run.qext

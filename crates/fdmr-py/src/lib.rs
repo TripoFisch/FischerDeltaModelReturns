@@ -716,6 +716,13 @@ impl SaintVenant {
         self.run.net.element_summary(&self.run.state)
     }
 
+    /// Every channel's state now, as `saint_venant_run` gives it with
+    /// `points` (`channel_state`): for a tidefile written from a stepped
+    /// run (#120).
+    fn points(&self) -> Vec<f64> {
+        channel_state(&self.run.net, &self.run.state)
+    }
+
     /// Channel `c`'s points: levels (m), flows (m³/s) and areas (m²).
     fn channel(&self, c: usize) -> PyResult<(Vec<f64>, Vec<f64>, Vec<f64>)> {
         let ch = self

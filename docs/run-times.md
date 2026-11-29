@@ -150,6 +150,7 @@ Neither is taken.
 - **Publishing costs about an hour a day.** It runs in every cycle, so it is the second target.
 - **GTM sediment, at 197 s, is the slowest single computation.** It takes longer than HYDRO in the Delta cycle. Section "GTM sediment" above has where its time goes; a patch that changes no result took it to 170 s.
 - **Memory.** The Delta cycle peaks at 6.0 GB of the container's 8 GB, and `/tmp` is in RAM as well. Speeding things up must not raise that peak, for example by running DSM2 modules side by side.
+- **The shadow (#120, 29 Nov 2026).** Our own solver beside HYDRO over the run's last 14 days, then QUAL on its flows, adds a step of 73 s to each Delta cycle (rules 8 s, solver 27 s, tidefile 2 s, QUAL 35 s, comparison 2 s), its process at most 838 MB, after the DSM2 programs have finished (tools/validation/solver/README.md).
 
 ## Experiments
 

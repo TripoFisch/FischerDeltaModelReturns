@@ -185,6 +185,28 @@ async function get(name) {
     if (!keys.length) continue;
     h += `<h3>${esc(r.id)} (${esc(r.kind)})</h3>` + keys.map((k) => `<h3>${esc(r.id)} · ${esc(k)}</h3>` + anything(r[k])).join("");
   }
+
+  // Our own solver run beside HYDRO over the Delta run's last days (#120).
+  h += "<h2>7. Our own solver beside HYDRO (shadow.json)</h2>";
+  const sh = await get("shadow.json");
+  if (sh) {
+    const w = sh.window || {};
+    h += `<p>DSM2 run ${esc(sh.run)}, reach ${esc(sh.reach)}: our solver over ${esc(w.start || "")} to ${esc(w.end || "")} (${fmt(sh.days)} days, ${fmt(w.step_s)} s steps), from HYDRO's state at the start, with DWR's gates operated by DWR's own rules; then DWR's QUAL (salinity) on its flows. HYDRO is the published model. <b>${sh.ok ? "Ran" : "Failed"}</b> in ${fmt(sh.seconds.total)} s; largest memory held ${fmt(sh.peak_mb)} MB.</p>`;
+    if (sh.error) h += `<p class="bad">${esc(sh.error)}</p>`;
+    h += table([sh.seconds]);
+    if (sh.network) h += table([sh.network]);
+    if (sh.overall) {
+      h += `<p>Every channel end (${fmt(sh.overall.channel_ends)}), ours against HYDRO's: RMS difference of the level (m), and of the flow as a share of HYDRO's tidal spread there.</p>`;
+      h += table(Object.entries(sh.overall).filter(([, v]) => v && typeof v === "object").map(([k, v]) => ({ measure: k, ...v })),
+        ["measure", "median", ["p90", "90th percentile"], ["max", "largest"], ["max_channel", "at channel"]]);
+    }
+    if (sh.checks) {
+      h += "<p>At each of the cycle's checks, over the window: means, and ours less HYDRO's. Net: the mean of each flow after Godin's tidal filter.</p>";
+      h += table(sh.checks, ["kind", "name", "at", "unit", "values", ["hydro_mean", "HYDRO mean"], ["ours_mean", "ours mean"],
+        ["mean_difference", "mean difference"], ["rms_difference", "RMS difference"], ["hydro_net", "HYDRO net"], ["ours_net", "ours net"],
+        ["net_difference", "net difference"], "error"], (r) => !!r.error);
+    }
+  } else h += "<p class='note'>(no shadow.json in this cycle)</p>";
   document.getElementById("out").innerHTML = h;
 })().catch((e) => { document.getElementById("out").textContent = "Failed: " + e; });
 </script>

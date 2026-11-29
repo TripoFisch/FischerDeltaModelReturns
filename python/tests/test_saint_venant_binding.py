@@ -99,3 +99,22 @@ def test_each_channels_state_comes_back_with_points_and_its_water_follows_its_en
         [(1, tide)], [(0, [20.0] * steps)], [],
     )
     assert none == []
+
+
+def test_a_stepped_run_gives_the_same_points_as_a_whole_run():
+    # The same channel stepped from Python (#120, the shadow's tidefile):
+    # its points after each step are the whole run's, to the last bit.
+    m, length, theta, dt, steps = 5, 4000.0, 0.6, 300.0, 12
+    sec = ([-5.0, 5.0], [50.0, 50.0], [50.0, 70.0])
+    chan = (0, 1, length, 0.03, [sec] * m)
+    tide = [0.5 * math.sin(2 * math.pi * 300.0 * (i + 1) / 44_712.0) for i in range(steps)]
+    start = ([0.0, 0.0], [([0.0] * m, [20.0] * m)], [])
+    _, _, _, p = fdmr_py.saint_venant_run(
+        2, [chan], [], [], [], start, dt, steps, 1, theta, 1e-10, [(1, tide)], [(0, [20.0] * steps)], [], points=True,
+    )
+    sv = fdmr_py.SaintVenant(2, [chan], [], [], [], start, dt, steps, theta, 1e-10, [(1, tide)], [(0, [20.0] * steps)], [])
+    got = [sv.points()]
+    for _ in range(steps):
+        sv.step([], [])
+        got.append(sv.points())
+    assert got == p

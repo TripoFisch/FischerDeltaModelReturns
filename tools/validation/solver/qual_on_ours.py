@@ -26,7 +26,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import shutil
 import time
 import tomllib
 from concurrent.futures import ThreadPoolExecutor
@@ -46,16 +45,7 @@ REGION = Path(__file__).resolve().parents[3] / "regions" / "sf-bay-delta"
 
 def qual_folder(run_dir: Path, folder: Path, end: int, rows: list[tuple[str, str, str]]) -> None:
     """A copy of the run's QUAL setup in `folder`, ending at `end`, reading the tidefiles `rows`."""
-    shutil.rmtree(folder, ignore_errors=True)
-    (folder / "output").mkdir(parents=True)
-    ed, et = study.dsm2_date(end)
-    tmp = folder / "t"  # short: QUAL fails on a long temp_dir (study.RunSettings)
-    tmp.mkdir()
-    cfg = (run_dir / "config.inp").read_text(encoding="utf-8")
-    cfg = inp.set_envvars(cfg, {"STUDYDIR": str(folder), "END_DATE": ed, "END_TIME": et, "TEMPDIR": str(tmp)})
-    (folder / "config.inp").write_text(cfg, encoding="utf-8", newline="")
-    main = study.with_tidefiles((run_dir / "qual_ec.inp").read_text(encoding="utf-8"), rows)
-    (folder / "qual_ec.inp").write_text(main, encoding="utf-8", newline="")
+    study.qual_copy(run_dir, folder, "qual_ec.inp", rows, folder / "t", end)
 
 
 def ec_stations(folder: Path) -> list[str]:

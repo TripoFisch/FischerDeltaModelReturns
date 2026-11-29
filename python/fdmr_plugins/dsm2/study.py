@@ -673,6 +673,30 @@ def with_tidefiles(text: str, rows: Sequence[tuple[str, str, str]]) -> str:
     return "\n".join(out) + "\n"
 
 
+def qual_copy(run_dir: Path, folder: Path, main: str, rows: Sequence[tuple[str, str, str]], temp_dir: Path,
+              end: int | None = None) -> None:
+    """A copy of a finished run's QUAL setup in `folder`, to run QUAL again
+    there on other tidefiles (`rows`, as `with_tidefiles` takes them), its
+    output in `folder`/output (#120): the run's config.inp with STUDYDIR at
+    the folder (its inputs keep their own paths), `end` (UTC) for its end if
+    given, and `temp_dir` for QUAL's temporary files (kept short: QUAL fails
+    on a long one), and the run's copy of `main`."""
+    import re
+    import shutil
+
+    shutil.rmtree(folder, ignore_errors=True)
+    (folder / "output").mkdir(parents=True)
+    Path(temp_dir).mkdir(parents=True, exist_ok=True)
+    new = {"STUDYDIR": str(folder), "TEMPDIR": str(temp_dir)}
+    if end is not None:
+        new["END_DATE"], new["END_TIME"] = dsm2_date(end)
+    cfg = inp.set_envvars((run_dir / "config.inp").read_text(encoding="utf-8"), new)
+    (folder / "config.inp").write_text(cfg, encoding="utf-8", newline="")
+    text = with_tidefiles((run_dir / main).read_text(encoding="utf-8"), rows)
+    text = re.sub(r"(?m)^(\s*temp_dir\s+)\S+", lambda m: m.group(1) + str(temp_dir), text)
+    (folder / main).write_text(text, encoding="utf-8", newline="")
+
+
 def _unlimited_stack() -> None:
     import resource
 

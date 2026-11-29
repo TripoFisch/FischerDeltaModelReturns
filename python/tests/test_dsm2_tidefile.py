@@ -124,3 +124,38 @@ def test_qual_reads_the_tidefiles_given_in_turn():
     rows = [r for k, _, rs in inp.blocks(new) if k == "TIDEFILE" for r in rs]
     assert rows == [["runtime", "01AUG2023", "/a.h5"], ["prev", "length", "/b.h5"]]
     assert "PARAMETER" in new
+
+
+def test_an_operated_pools_records_skip_its_devices(tmp_path):
+    # Operated gates (#120): a gated opening's devices add unknowns after the
+    # pool's openings, so the next pool's level is found past them.
+    template(tmp_path / "hydro.h5")
+    steps, m = 2, 2
+    n = steps + 1
+    pts = Points([np.zeros((n, m))] * NCH, [np.zeros((n, m))] * NCH, np.ones((n, NCH, 2)), np.ones((n, NCH)))
+    net = SimpleNamespace(flooded=[], channel_ids=[7, 9], channels=[(0, 1, 304.8, 0.03, []), (1, 2, 609.6, 0.03, [])],
+                          pools=[((None, None), [(0, 0.0, 0.0, -1, [])], -1), ((None, None), [], -1)], pool_columns=[[0], []])
+    run = SimpleNamespace(qext=np.zeros((n, NQ)), steps=steps, dt=300.0, theta=0.6,
+                          initial=([], [], [[0.5, 4.0, 1.0, 3.0], [2.0]]))
+    # Pool 0: level, opening flow, two devices' flows, water; pool 1: level, water.
+    e = np.array([[0.6, 8.0, 5.0, 3.0, 99.0, 2.1, 50.0], [0.7, 12.0, 7.0, 5.0, 99.0, 2.2, 50.0]])
+    rec = tidefile.from_solver(tmp_path / "hydro.h5", net, run, e, pts, pool_sizes=[4, 1])
+    assert np.allclose(rec.pool_level[:, 0], [0.5, 0.6, 0.7]) and np.allclose(rec.pool_level[:, 1], [2.0, 2.1, 2.2])
+    assert np.allclose(rec.pool_flow_now[:, 0], [-4.0, -8.0, -12.0])
+
+
+def test_a_flow_output_station_is_read_from_any_tidefile(tmp_path):
+    from fdmr_plugins.dsm2 import output
+
+    template(tmp_path / "hydro.h5")
+    with h5py.File(tmp_path / "hydro.h5", "a") as f:
+        f["hydro/input/output_channel"] = np.array(
+            [(b"MID", 7, b"250", b"flow"), (b"MID", 7, b"250", b"stage"), (b"END", 9, b"length", b"flow")],
+            dtype=[("name", "S32"), ("chan_no", "<i4"), ("distance", "S8"), ("variable", "S16")])
+        q = f["hydro/data/inst flow"][:].astype(float) * 0.3048**3
+        ends = f["hydro/data/channel flow"][:, 1, :].astype(float).mean(axis=1) * 0.3048**3
+    mid = output.tidefile_output_flow(tmp_path / "hydro.h5", "mid")
+    assert mid.step == 300 and np.allclose(mid.values, 0.5 * q[:, 0] + 0.5 * q[:, 1])
+    assert np.allclose(output.tidefile_output_flow(tmp_path / "hydro.h5", "END").values, q[:, 4])
+    assert output.tidefile_output_flow(tmp_path / "hydro.h5", "NONE") is None
+    assert np.allclose(output.tidefile_channel_flow(tmp_path / "hydro.h5", 9).values, ends)

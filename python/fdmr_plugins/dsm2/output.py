@@ -77,10 +77,15 @@ def channel_flow(run_dir: Path, channel: int) -> Series | None:
     """A channel's flow (m3/s, the mean of its two ends, positive from its
     upstream node to its downstream one), from HYDRO's tidefile; None if the
     tidefile or the channel is not there."""
+    return tidefile_channel_flow(tidefile(run_dir), channel)
+
+
+def tidefile_channel_flow(path: Path, channel: int) -> Series | None:
+    """`channel_flow` from any tidefile in DSM2's format (HYDRO's, or one
+    written from our solver, tidefile.py)."""
     import h5py
 
-    path = tidefile(run_dir)
-    if not path.exists():
+    if not Path(path).exists():
         return None
     with h5py.File(path, "r") as f:
         nums = list(f["hydro/geometry/channel_number"][:])
@@ -88,6 +93,34 @@ def channel_flow(run_dir: Path, channel: int) -> Series | None:
             return None
         ds = f["hydro/data/channel flow"]
         return _series(ds, ds[:, nums.index(channel), :].mean(axis=1) / TO_CFS)
+
+
+def tidefile_output_flow(path: Path, station: str) -> Series | None:
+    """The flow (m3/s) at one of DWR's flow output stations (its study's
+    OUTPUT_CHANNEL table, as HYDRO echoed it: a channel and a distance along
+    it), from a tidefile's flows at the time of each record at HYDRO's
+    computational points, drawn linearly between the two either side of the
+    distance; None if the station or its channel is not there."""
+    import h5py
+
+    with h5py.File(path, "r") as f:
+        inp, geo = f["hydro/input"], f["hydro/geometry"]
+        row = next((r for r in inp["output_channel"][:] if r["name"].decode().strip().upper() == station.upper()
+                    and r["variable"].decode().strip().lower() == "flow"), None)
+        nums = list(geo["channel_number"][:])
+        if row is None or int(row["chan_no"]) not in nums:
+            return None
+        k = nums.index(int(row["chan_no"]))
+        where = row["distance"].decode().strip().lower()
+        d = float(inp["channel"][k]["length"]) if where == "length" else float(where)
+        pts = sorted((float(r["distance"]), int(r["comp_index"]) - 1) for r in geo["hydro_comp_point"][:] if int(r["channel"]) == k + 1)
+        x = [p[0] for p in pts]
+        j = min(max(int(np.searchsorted(x, d, side="right")) - 1, 0), len(x) - 2)
+        w = min(max((d - x[j]) / (x[j + 1] - x[j]), 0.0), 1.0)
+        ds = f["hydro/data/inst flow"]
+        a, b = pts[j][1], pts[j + 1][1]
+        q = (1 - w) * ds[:, a].astype(float) + w * ds[:, b].astype(float)
+        return _series(ds, q / TO_CFS)
 
 
 def channel_concentration(h5_path: Path, constituent: str, channel: int) -> Series | None:

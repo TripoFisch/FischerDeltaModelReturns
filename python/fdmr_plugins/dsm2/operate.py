@@ -386,6 +386,7 @@ def prepare(tidefile: Path, net: Network, run: Run, first: int, tool: str) -> tu
     index = {n: i for i, n in enumerate(net.node_ids)}
     inflow = {nd: np.array(s) for nd, s in run.inflow}
     op.controlled = {}
+    op.qext_columns = qcol  # each flow's column in the tidefile's external flows
     for name, j in qcol.items():
         if j not in qnode:
             raise oprule.RuleError(f"{name}: a rule sets a flow that is not at a node")
@@ -394,12 +395,18 @@ def prepare(tidefile: Path, net: Network, run: Run, first: int, tool: str) -> tu
         op.controlled[name] = nd
 
     net2 = Network(net.nodes, net.channels, pools, [], net.node_ids, net.channel_ids, net.pool_names, [],
-                   list(net.flooded), list(net.flooded_names))
+                   list(net.flooded), list(net.flooded_names), list(net.pool_columns))
     run2 = Run(run.t0, run.dt, run.steps, run.theta, run.stage, [(nd, s.tolist()) for nd, s in inflow.items()], params,
-               (run.initial[0], run.initial[1], el), run.truth_flow, run.truth_stage, run.truth_pool)
+               (run.initial[0], run.initial[1], el), run.truth_flow, run.truth_stage, run.truth_pool, run.qext)
     specs = {"gates": gates, "pool_gates": pool_gates, "gate_elements": [(n_pools + k, n) for k, n in enumerate(gate_names)],
              "pool_gate_settings": pool_gate_names}
     return net2, run2, op, specs
+
+
+def pool_sizes(net: Network, specs: dict) -> list[int]:
+    """Each pool's unknowns in the operated network: its level, its
+    openings' flows, and each gated opening's devices' flows."""
+    return [1 + len(p[1]) + sum(len(g[2]) for g in specs["pool_gates"] if g[0] == k) for k, p in enumerate(net.pools)]
 
 
 def _device_specs(g: GateRow) -> list[tuple]:
@@ -442,18 +449,35 @@ def run_up(op: Operated, tidefile: Path, until: int, watch=None) -> HydroWater:
     return water
 
 
-def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None):
+def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points: bool = False):
     """Run our solver (`op.sv`, from `solver`) over the window with DWR's
     gates operated by DWR's rules (run up by `run_up`) on our own water.
     Returns node levels (steps, nodes), channel end flows (steps, channels,
     2) and the elements' summaries, as `network.simulate` does;
-    `watch(step, water)` is called after each step."""
+    `watch(step, water)` is called after each step.
+
+    With `points`, also every channel's `network.Points`, the start first,
+    gathered step by step as 32-bit floats (what a tidefile holds: 14 days
+    of the Delta is about 115 MB so, against several GB as Python lists);
+    and `run.qext` becomes a copy in which each flow the rules set is the
+    flow handed to the solver, for the tidefile written from it
+    (tidefile.from_solver)."""
+    from .network import points_from
+
     sv = op.sv
     water = OurWater(op, sv)
     op.rules.model = water
     theta = run.theta
     before = {name: op.variables[("ext_flow", name)].value for name in op.controlled}
-    zs, qs, es = [], [], []
+    zs = np.empty((run.steps, len(run.initial[0])))
+    qs = np.empty((run.steps, 2 * len(run.initial[1])))
+    es: np.ndarray | None = None
+    flat: np.ndarray | None = None
+    if points:
+        p0 = sv.points()
+        flat = np.empty((run.steps + 1, len(p0)), dtype=np.float32)
+        flat[0] = p0
+        run.qext = np.array(run.qext, dtype=float)
     for i in range(run.steps):
         water.k = first + 1 + i
         op.rules.before_step()
@@ -465,13 +489,22 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None):
         inflow = []
         for name, nd in op.controlled.items():
             now = op.variables[("ext_flow", name)].value
-            inflow.append((nd, (theta * now + (1.0 - theta) * before[name]) * CFS))
+            given = (theta * now + (1.0 - theta) * before[name]) * CFS
+            inflow.append((nd, given))
             before[name] = now
+            if points:
+                run.qext[i + 1, op.qext_columns[name]] = given
         sv.step(params, inflow)
         op.rules.after_step()
-        zs.append(sv.node_levels())
-        qs.append(sv.end_flows())
-        es.append(sv.elements())
+        zs[i] = sv.node_levels()
+        qs[i] = sv.end_flows()
+        e = sv.elements()
+        if es is None:
+            es = np.empty((run.steps, len(e)))
+        es[i] = e
+        if points:
+            flat[i + 1] = sv.points()
         if watch is not None:
             watch(i, water)
-    return np.array(zs), np.array(qs).reshape(run.steps, -1, 2), np.array(es)
+    out = zs, qs.reshape(run.steps, -1, 2), es
+    return (*out, points_from(flat, op.sections)) if points else out

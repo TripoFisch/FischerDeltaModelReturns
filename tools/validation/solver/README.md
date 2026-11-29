@@ -312,3 +312,73 @@ At every gated channel the flow's RMS difference is 0.4–6.4% of its tidal spre
 **Not converging, either way (for #120's convergence work).**
 - **1 July 2021, 85 days.** Operated, our solver stops at step 24,009, the step where the replayed run stopped (Newton's last change 1.4 cm after 40 iterations). A sharp step in a replayed gate's flow is not the cause.
 - **The 2018 run** stops at step 887 of a window from 2 August (5 August, 01:55) and at step 3,170 of one from 6 August (17 August, 00:10). It stops at the same step whether gates are operated or replayed.
+
+## 29 November 2026: #120, our solver beside HYDRO in every live Delta cycle (`fdmr_runner.shadow`)
+
+**What was built.** HYDRO stays the published model (switching it off is #126). After each live Delta cycle's DSM2 run is published, `runner/schedule/cycle.sh` runs the shadow as a step of its own:
+- **Our solver** runs the run's last `[shadow] days` (dsm2.toml: 14, the forecast), from HYDRO's state at the window's start, with DWR's 26 gates operated by DWR's 87 rules (`operate.py`, run up to the window on HYDRO's water).
+- **A tidefile** with HYDRO's records before the window and ours in it (`tidefile.write(..., keep_before=True)`), and DWR's salinity QUAL on it, in the run's folder (`shadow/qual`).
+- **The comparison** at every check the cycle makes (8 flow, 11 net-flow and 5 EC checks) and at every channel end, written to `shadow.json` beside the published reach (docs/format.md) and laid out on check.html (section 7). Both models are read the same way: flows from each tidefile, EC from each QUAL run's station output.
+- **It never breaks the cycle.** A failure is caught and written to shadow.json, and the step is recorded as failed in `cycle_steps`, so in the cycle's problems; the cycle's own status is untouched, and a 15-minute `timeout` stops a hang. The published run waits on nothing: the shadow starts after the Delta's, canals' and Bay's steps. The nightly hindcast is not shadowed.
+- **Memory.** The channels' state is gathered step by step into one float32 array (`SaintVenant.points`, `operate.simulate(..., points=True)`), about 115 MB for 14 days, in place of 36 million Python numbers.
+
+**The end-to-end test, once on CT 705** (29 Nov 2026, 07:53 UTC): `fdmr_runner.delta` from a scratch copy, on a read-only snapshot of the live store, into scratch work and publish folders, then the shadow, each timed by `fdmr_runner.stepstat` as cycle.sh times them; under the experiment lock, niced. The window: 28 Nov 08:00 to 12 Dec 08:00 UTC, 4,032 steps of 5 minutes.
+
+| Step | Time |
+|---|---|
+| The Delta's run (HYDRO 113 s, then QUAL, temperature and GTM side by side 172 s, publish) | 311 s, largest process 748 MB |
+| **The shadow, whole** | **73 s**, its process at most 838 MB |
+| DWR's rules run up to the window on HYDRO's water (120 days) | 8 s |
+| Our solver, 14 days, gates operated | 27 s |
+| The tidefile (1.5 GB) | 2 s |
+| QUAL, salinity, the run's whole 134 days | 35 s |
+| The comparison | 2 s |
+
+**Memory.** The container's memory in use (`free`, every 5 s, with another agent's 1.2 GB job running) went from 1.5 GB before the shadow to 2.35 GB at most; at least 5.8 GB stayed available. The shadow runs after the DSM2 programs have finished, so its 0.85 GB comes on top of nothing else of the cycle's.
+
+**Every channel end** (1,102), ours against HYDRO's:
+
+| Measure | Median | 90th percentile | Largest |
+|---|---|---|---|
+| Level, RMS difference | 0.8 mm | 1.5 mm | 6.6 cm (channel 455, Suisun Marsh) |
+| Flow, RMS difference over HYDRO's tidal spread | 1.7% | 2.6% | 13.9% (channel 146) |
+
+**At the cycle's checks** (m³/s; EC µS/cm), ours less HYDRO's over the window. Net: the mean after Godin's filter.
+
+| Check | Kind | HYDRO mean | Ours mean | Mean difference | RMS difference | HYDRO net | Ours net |
+|---|---|---|---|---|---|---|---|
+| Sacramento R at Rio Vista (RSAC101) | flow | 223.2 | 223.2 | +0.03 | 4.67 | 218.0 | 218.1 |
+| San Joaquin R at Jersey Point (RSAN018) | flow | −10.3 | −10.8 | −0.46 | 6.59 | −24.6 | −25.0 |
+| Sacramento R above the Delta Cross Channel (421) | flow | 185.6 | 185.6 | −0.07 | 0.30 | 188.2 | 188.1 |
+| Delta Cross Channel (365, closed) | flow | 0.01 | 0.01 | 0.00 | 0.02 | 0.0 | 0.0 |
+| Georgiana Slough (366) | flow | 76.3 | 76.2 | −0.04 | 0.21 | 77.1 | 77.1 |
+| Sacramento R below Georgiana Slough (423) | flow | 108.9 | 108.9 | −0.03 | 0.37 | 110.6 | 110.5 |
+| Sutter Slough (379) | flow | 64.7 | 64.9 | +0.15 | 0.29 | 66.1 | 66.3 |
+| Steamboat Slough (383) | flow | 53.3 | 53.2 | −0.07 | 0.17 | 54.3 | 54.2 |
+| Old River at Bacon Island (106) | net | −90.8 | −89.4 | +1.36 | 1.81 | −92.8 | −91.5 |
+| Middle River (144) | net | −67.8 | −70.9 | −3.10 | 3.74 | −68.8 | −71.9 |
+| Old River near Byron (90) | net | −106.1 | −106.0 | +0.09 | 0.87 | −107.7 | −107.7 |
+| Old River near the Delta-Mendota Canal (79) | net | 3.0 | 3.0 | +0.03 | 0.24 | 2.8 | 2.8 |
+| Grant Line Canal (213) | net | 27.1 | 27.0 | −0.07 | 0.39 | 26.4 | 26.4 |
+| Dutch Slough (274) | net | −4.3 | −4.3 | +0.02 | 0.46 | −5.0 | −5.0 |
+| San Joaquin River at Jersey Point (83) | net | −10.3 | −10.7 | −0.45 | 6.59 | −24.5 | −25.0 |
+| Threemile Slough (310) | net | −85.0 | −84.6 | +0.31 | 2.96 | −90.2 | −89.8 |
+| Sacramento River at Rio Vista (430) | net | 223.2 | 223.2 | +0.04 | 4.69 | 218.1 | 218.2 |
+| Sacramento River below Walnut Grove (422) | net | 185.4 | 185.3 | −0.07 | 0.33 | 187.9 | 187.8 |
+| Sacramento River below Georgiana Slough (423) | net | 108.9 | 108.9 | −0.03 | 0.37 | 110.6 | 110.5 |
+| Port Chicago (RSAC064) | EC | 17,914 | 17,878 | −35.5 | 51.0 | | |
+| Collinsville (RSAC081) | EC | 7,122 | 7,111 | −11.3 | 27.1 | | |
+| Emmaton (RSAC092) | EC | 1,935 | 1,929 | −6.2 | 27.0 | | |
+| Antioch (RSAN007) | EC | 5,239 | 5,238 | −0.8 | 36.4 | | |
+| Jersey Point (RSAN018) | EC | 1,552 | 1,551 | −0.6 | 10.2 | | |
+
+**What it shows.**
+- **On a live run, with gates operated, our solver is HYDRO's to 1 mm of level and 2% of tidal flow at the median channel end,** as on the 2021 and 2023 windows above. The gauged net flows are within 0.45 m³/s of HYDRO's, except at Old and Middle rivers.
+- **Middle River carries 3.1 m³/s (4.6%) more toward the pumps, and Old River at Bacon Island 1.4 m³/s less.** Together they are HYDRO's within 1.7 m³/s. The 2023 window split them the same way (Middle R −93.8 against −90.7, Old R −122.5 against −123.9), so it is a standing difference in how the two models divide the pumps' pull there, for #120's list.
+- **EC's mean is HYDRO's within 0.35% at all five stations** (−36 to −1 µS/cm).
+- **QUAL's own water-budget check of the tidefile** gives 7.4% at channel 458 (on HYDRO's own tidefile, 0.003% at the worst channel). That is the switch at the window's start, where our points take levels drawn between HYDRO's channel ends, and channel 458's sections hold water HYDRO's do not (above).
+- **The window is the forecast alone** (the run looks 14 days ahead), so its inputs are forecast or held. A longer `days` would take in measured days too; time and memory grow with it, and at 73 s and 0.84 GB there is room.
+
+```sh
+python -m fdmr_runner.shadow regions/sf-bay-delta RUNS_DIR PUBLISHED_DIR/latest   # as cycle.sh runs it
+```

@@ -44,7 +44,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 666,
+     "line": 677,
      "text": "Jaffe (2015, ref:achete2015, section 3.1 and table 1),"
     },
     {
@@ -228,7 +228,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 540,
+     "line": 551,
      "text": "ref:brown1987qual2e)."
     }
    ]
@@ -408,12 +408,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 707,
+     "line": 718,
      "text": "DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 719,
+     "line": 730,
      "text": "DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above)."
     }
    ]
@@ -1505,6 +1505,11 @@
      "text": "Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal"
     },
     {
+     "file": "docs/format.md",
+     "line": 99,
+     "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
+    },
+    {
      "file": "python/fdmr_plugins/fvcom/correct.py",
      "line": 128,
      "text": "(Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press)."
@@ -1528,6 +1533,11 @@
      "file": "python/fdmr_runner/isohaline.py",
      "line": 13,
      "text": "Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's"
+    },
+    {
+     "file": "python/fdmr_runner/shadow.py",
+     "line": 65,
+     "text": "one's net flow, the mean of its Godin-filtered series (ref:godin1972,"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
@@ -3241,7 +3251,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 478,
+     "line": 489,
      "text": "hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)"
     }
    ]
@@ -3292,7 +3302,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 673,
+     "line": 684,
      "text": "in Partheniades' form (ref:partheniades1965)"
     },
     {
@@ -3532,7 +3542,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 689,
+     "line": 700,
      "text": "(ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa"
     }
    ]
@@ -4086,12 +4096,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 471,
+     "line": 482,
      "text": "2026; ref:nhd)."
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 479,
+     "line": 490,
      "text": "or the NHD waterbody holding a point (ref:nhd). The tool prints each one's"
     }
    ]
@@ -4618,7 +4628,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 702,
+     "line": 713,
      "text": "Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section"
     }
    ]

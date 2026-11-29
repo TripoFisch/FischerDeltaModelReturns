@@ -366,15 +366,25 @@ def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4, po
         return out
     flat = np.array(p)
     del p
+    return (*out, points_from(flat, net.channels))
+
+
+def points_from(flat: np.ndarray, channels: list) -> Points:
+    """`Points` from the binding's channel state, one row per record (each
+    channel's point levels, then its point flows, then its two end areas
+    and the water it holds). The channels are views into `flat`, so a
+    float32 array (the shadow's, fdmr_runner.shadow) stays float32."""
     zs, qs, ends, off = [], [], [], 0
-    for c in net.channels:
+    for c in channels:
         m = len(c[4])
         zs.append(flat[:, off:off + m])
         qs.append(flat[:, off + m:off + 2 * m])
         ends.append(flat[:, off + 2 * m:off + 2 * m + 3])
         off += 2 * m + 3
+    if off != flat.shape[1]:
+        raise ValueError(f"the channel state has {flat.shape[1]} values a record, the channels {off}")
     ends = np.stack(ends, axis=1)  # (records, channels, 3)
-    return (*out, Points(zs, qs, ends[:, :, :2], ends[:, :, 2]))
+    return Points(zs, qs, ends[:, :, :2], ends[:, :, 2])
 
 
 def add_facing(net: Network, geometry: dict, pool_water: dict) -> list:

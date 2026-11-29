@@ -8,7 +8,7 @@
 #   cycle.sh delta     the same as hourly, plus a DSM2 run for every region that
 #                      has one (regions/<id>/dsm2.toml) and NOAA's latest Bay
 #                      forecast for every region with a bay (regions/<id>/bay.toml),
-#                      every 6 hours
+#                      every 6 hours, and our own solver beside HYDRO (the shadow)
 #
 # Every publish includes the region's latest DSM2 run, its export canals and
 # its Bay forecast, as reaches of their own. A region's failure does not stop
@@ -85,6 +85,16 @@ for region in $REGIONS; do
     mkdir -p "$bay/published"
     step bay "$PY" -m fdmr_runner.bay "$rdir" "$bay" --publish "$bay/published" --archive \
       --store "$store" --delta "$delta/published/latest"
+  fi
+  # Our own solver beside HYDRO over the run's last days (fdmr_runner.shadow,
+  # #120): after everything the published run needs, and never failing the
+  # cycle. A failure is recorded in the steps, so in the cycle's problems.
+  # It took 73 s on CT 705 (29 Nov 2026); 15 minutes keeps a hang from
+  # holding the cycle past its unit's timeout.
+  if [ "$MODE" = delta ] && [ -f "$rdir/dsm2.toml" ] && [ -e "$delta/published/latest" ]; then
+    echo "== $region: shadow (our solver beside HYDRO)"
+    "$PY" -m fdmr_runner.stepstat "$steps.tmp" shadow -- \
+      timeout 900 "$PY" -m fdmr_runner.shadow "$rdir" "$delta/runs" "$delta/published/latest" || true
   fi
   printf ']' >> "$steps.tmp" && mv "$steps.tmp" "$steps"
   # The reaches published on their own schedule, for every region that has
