@@ -14,7 +14,7 @@ use std::io::{BufReader, BufWriter};
 use fdmr_format::{Encoding, Field, FieldFile};
 use fdmr_math::saint_venant::{
     Basin, Channel, Element, Facing, Flooded, Forcing, Link, Network, Opening, Pool, Section,
-    Settings,
+    Settings, State,
 };
 use fdmr_math::shallow2d::{Breach, Grid, Side};
 use fdmr_math::{certainty, dispersion, geometry, routing, salinity, signal};
@@ -249,16 +249,37 @@ type FloodedSpec = (
 type Initial = (Vec<f64>, Vec<(Vec<f64>, Vec<f64>)>, Vec<Vec<f64>>);
 /// A node and its series, one value per step.
 type NodeSeries = Vec<(usize, Vec<f64>)>;
-/// Every `every` steps: node levels, each channel's end flows (up, down), and
-/// each element's unknowns followed by the water it holds (m³).
-type RunOutput = (Vec<Vec<f64>>, Vec<Vec<f64>>, Vec<Vec<f64>>);
+/// Every `every` steps: node levels, each channel's end flows (up, down),
+/// each element's unknowns followed by the water it holds (m³), and, with
+/// `points`, each channel's state (`channel_state`), the start's first.
+type RunOutput = (Vec<Vec<f64>>, Vec<Vec<f64>>, Vec<Vec<f64>>, Vec<Vec<f64>>);
+
+/// Every channel's state, one after another: each point's level, then each
+/// point's flow, then the area at its two ends and the water it holds
+/// (`Network::channel_volumes`), for a transport model to be handed (#120).
+fn channel_state(net: &Network, s: &State) -> Vec<f64> {
+    let volumes = net.channel_volumes(s);
+    let mut out = Vec::new();
+    for (c, ch) in net.channels().iter().enumerate() {
+        let m = ch.sections.len();
+        out.extend_from_slice(&s.z[c]);
+        out.extend_from_slice(&s.q[c]);
+        out.push(ch.sections[0].props(s.z[c][0]).area);
+        out.push(ch.sections[m - 1].props(s.z[c][m - 1]).area);
+        out.push(volumes[c]);
+    }
+    out
+}
 
 /// Run a channel network (`fdmr_math::saint_venant`) for `steps` steps of `dt`
 /// s. Elements are the pools, then one link per `links` entry (from node, to
 /// node; its flow is its parameter 0). `stage` sets nodes' levels, `inflow`
 /// brings flow to nodes (several entries for one node add), `params` gives
-/// (element, parameter, series). All series hold a value per step.
+/// (element, parameter, series). All series hold a value per step. With
+/// `points`, every channel's state is returned too, at the start and every
+/// `every` steps; without, that list is empty.
 #[pyfunction]
+#[pyo3(signature = (nodes, channels, pools, links, flooded, initial, dt, steps, every, theta, tolerance, stage, inflow, params, points=false))]
 #[allow(
     clippy::too_many_arguments,
     clippy::type_complexity,
@@ -279,6 +300,7 @@ fn saint_venant_run(
     stage: NodeSeries,
     inflow: NodeSeries,
     params: Vec<(usize, usize, Vec<f64>)>,
+    points: bool,
 ) -> PyResult<RunOutput> {
     let err = PyValueError::new_err;
     let mut chans = Vec::with_capacity(channels.len());
@@ -424,6 +446,10 @@ fn saint_venant_run(
     };
     let every = every.max(1);
     let (mut out_z, mut out_q, mut out_e) = (Vec::new(), Vec::new(), Vec::new());
+    let mut out_p = Vec::new();
+    if points {
+        out_p.push(channel_state(&net, &s));
+    }
     for i in 0..steps {
         f.stage.iter_mut().for_each(|x| *x = None);
         for (n, v) in &stage {
@@ -442,9 +468,12 @@ fn saint_venant_run(
             out_z.push(s.node_z.clone());
             out_q.push(s.q.iter().flat_map(|q| [q[0], q[q.len() - 1]]).collect());
             out_e.push(net.element_summary(&s));
+            if points {
+                out_p.push(channel_state(&net, &s));
+            }
         }
     }
-    Ok((out_z, out_q, out_e))
+    Ok((out_z, out_q, out_e, out_p))
 }
 
 #[pymodule]

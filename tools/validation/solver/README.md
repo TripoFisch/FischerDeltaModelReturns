@@ -150,3 +150,70 @@ The finest setting, 200 m, 20 s and θ 0.52 (7,326 points), stopped converging a
 | Fisherman's Cut | −16.5 | −10.9 | −11.0 | −10.4 | −10.7 |
 
 **What it shows.** Wider, measured breaches move the gauges by about 1 m³/s. That was the last hypothesis for #41 that a run could test. #41 and #42 are closed as known misfits, shown on the experiments page.
+
+## 29 November 2026: #120, DWR's QUAL on our flows (`qual_on_ours.py`)
+
+**What was built.** `fdmr_plugins.dsm2.tidefile` writes a tidefile in DSM2's format from our solver, so that DWR's QUAL (and GTM) run on our flows. Its docstring says what QUAL and GTM read, from DSM2 v8.5.1's source (ref:dsm2):
+- **Copied unchanged:** HYDRO's input tables and geometry.
+- **Replaced by ours:** each channel end's level, flow and area, each channel's water, the pools' levels and flows, the external flows, and the computational points' levels and flows.
+- **Weighted as HYDRO's are:** the flows are weighted theta at a step's end and 1 − theta at its start. On that weighting each channel's water changes by exactly its end flows (in our tidefile, to 1.5 × 10⁻⁷ of the channel's water at any step).
+
+**The window.** The Suisun gates experiment's run, 1–15 August 2023, gates replayed. Three QUAL runs from QUAL's start, 2 December 2022, each on one tidefile:
+- **base:** HYDRO's tidefile;
+- **identity:** HYDRO's records to 1 August, then HYDRO's own records over the window, read and written again by the writer;
+- **ours:** HYDRO's records to 1 August, then our solver's (network.read and simulate, as `match_dsm2.py` runs them).
+
+So QUAL enters the window with the same salt in every run, and only the window's flows differ.
+
+**The identity test.** The identity run's EC equals the base run's exactly (0 µS/cm) at all 179 of DWR's EC output stations, every 15 minutes.
+
+**The real test.** EC at DWR's stations, ours less HYDRO's, over the 14 days (1,343 values of 15 minutes each), µS/cm:
+
+| Station | Mean EC, HYDRO | Mean difference | Mean of the size of the difference | Largest |
+|---|---|---|---|---|
+| MRZ, Martinez | 20,240 | +2.7 | 36.0 | 2,341 |
+| BENBR, Benicia Bridge | 17,886 | −5.4 | 64.5 | 1,799 |
+| PCT, Port Chicago | 12,446 | −27.6 | 32.5 | 228 |
+| MAL, Mallard Island | 6,712 | −5.2 | 10.2 | 150 |
+| CLL, Collinsville | 3,638 | −3.9 | 6.9 | 133 |
+| ANC, Antioch | 2,363 | +2.0 | 12.3 | 122 |
+| EMM, Emmaton | 742 | −3.2 | 5.7 | 100 |
+| JER, Jersey Point | 481 | +0.4 | 1.3 | 54 |
+| RSL, Rock Slough | 220 | 0.0 | 0.1 | 1 |
+| CLC, Clifton Court | 195 | −0.1 | 0.3 | 51 |
+| BAC, Old River at Bacon Island | 190 | +0.3 | 0.3 | 1 |
+| BDL (Suisun Marsh) | 7,138 | −3.1 | 20.2 | 76 |
+| GZB (Suisun Marsh) | 10,956 | +18.9 | 24.4 | 117 |
+| HUN (Suisun Marsh) | 10,363 | +5.1 | 10.0 | 619 |
+| VOL (Suisun Marsh) | 4,952 | −32.8 | 55.4 | 362 |
+| TEA (Suisun Marsh, the worst mean) | 5,308 | −55.6 | 89.1 | 589 |
+
+Over all 179 stations:
+- **The mean of the size of the difference** is a median 0.2% of the station's mean EC, 0.7% at the 90th percentile, 89 µS/cm at the most.
+- **The mean difference** is −56 to +19 µS/cm.
+- **The largest single differences** are single 15-minute values on steep tidal fronts, where EC changes by thousands in a step. At Martinez, HYDRO's EC went from 23,006 to 27,336 in the value that differs by 2,341, so a front a few minutes earlier or later explains it. At the 11 stations checked value by value, 0 to 11 of the 1,343 values differ by more than a tenth of the station's mean EC (11 at FMB, in Suisun Marsh).
+- **Suisun Marsh carries the largest mean differences.** That is where our levels differ most from HYDRO's (8 cm, above).
+
+**QUAL's own check of the tidefile's water budget** (each channel's water against its integrated end flows over the whole run): base and identity 0.018% at the worst channel; ours 3.7%, at channel 458. That is the switch on 1 August, not the window:
+- At the window's start our solver's points take levels drawn linearly between HYDRO's channel ends (network.read).
+- So each channel's water there differs from HYDRO's: under 10⁻⁷ at the median channel, 3.6% at channel 458.
+- Run live, our solver carries its own state throughout, and there is no switch.
+
+**Also found: channel 458's sections hold water HYDRO's do not.**
+- **The numbers.** At the window's start, our end areas at HYDRO's own levels are HYDRO's to 4 × 10⁻⁸ at the median channel end. At channel 458's upstream end ours is 7.3% larger.
+- **Why.** DWR's virtual cross-section there gives a width of 101 ft at −3.5 ft but no area below it, down to −9.5 ft. Our sections integrate the width, and so they find 28 m² that HYDRO's table does not have.
+- **Elsewhere.** Only channel 821 (1.6%) is like it.
+- **What it touches.** Channel 458 is in Suisun Marsh, beside the 8 cm channels (455, 456 and 482). It goes on #120's list for the worst channels.
+
+**Speed.** Our solver ran the 14 days in 34 s with every channel's state kept. Writing a tidefile with HYDRO's records ahead of ours took 15 s. QUAL took 78–88 s for each run.
+
+**What remains for going live on this tidefile:**
+- **GTM is untested on it.** The writer writes everything GTM reads (the values at HYDRO's computational points), but GTM takes one tidefile over its whole run, so testing it needs our solver over GTM's whole run.
+- **QUAL cannot chain tidefiles.** Its TIDEFILE table is keyed by start and sorted as text, so "prev" comes before "runtime" and is refused. A tidefile whose first records are HYDRO's carries the switch instead (`tidefile.write(..., keep_before=True)`).
+- **Memory.** Every channel's state comes back from the binding as Python lists, about 36 million numbers over 14 days. A longer live run needs it in pieces.
+- **The gates are replayed.** The writer does not depend on how gate flows arise: a gated channel end's flow is the gate's.
+
+```sh
+cd python && flock -w 3000 /srv/fdmr-data/.experiment.lock nice -n 15 \
+  python ../tools/validation/solver/qual_on_ours.py RUN_DIR 2023-08-01 14 --work WORK --json out.json
+```

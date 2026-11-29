@@ -411,10 +411,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/fields.py:41](../python/fdmr_plugins/dsm2/fields.py#L41) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/dsm2/fields.py:43](../python/fdmr_plugins/dsm2/fields.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/grid.py:17](../python/fdmr_plugins/dsm2/grid.py#L17) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
-| [python/fdmr_plugins/dsm2/network.py:34](../python/fdmr_plugins/dsm2/network.py#L34) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
-| [python/fdmr_plugins/dsm2/network.py:36](../python/fdmr_plugins/dsm2/network.py#L36) | `ACRE` | `4046.8564224` |  |
-| [python/fdmr_plugins/dsm2/network.py:37](../python/fdmr_plugins/dsm2/network.py#L37) | `MIN_BASIN_AREA` | `1.0` | m2: a basin's table may start at no area; the solver needs some |
-| [python/fdmr_plugins/dsm2/network.py:38](../python/fdmr_plugins/dsm2/network.py#L38) | `BREACH_REACH` | `300.0` | m: the sounded water round an opening's node that gives its depth (#121) |
+| [python/fdmr_plugins/dsm2/network.py:35](../python/fdmr_plugins/dsm2/network.py#L35) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
+| [python/fdmr_plugins/dsm2/network.py:37](../python/fdmr_plugins/dsm2/network.py#L37) | `ACRE` | `4046.8564224` |  |
+| [python/fdmr_plugins/dsm2/network.py:38](../python/fdmr_plugins/dsm2/network.py#L38) | `MIN_BASIN_AREA` | `1.0` | m2: a basin's table may start at no area; the solver needs some |
+| [python/fdmr_plugins/dsm2/network.py:39](../python/fdmr_plugins/dsm2/network.py#L39) | `BREACH_REACH` | `300.0` | m: the sounded water round an opening's node that gives its depth (#121) |
 | [python/fdmr_plugins/dsm2/output.py:24](../python/fdmr_plugins/dsm2/output.py#L24) | `TO_CFS` | `1 / 0.3048**3` | cfs per m3/s (an international foot is 0.3048 m, exact) |
 | [python/fdmr_plugins/dsm2/study.py:44](../python/fdmr_plugins/dsm2/study.py#L44) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/study.py:189](../python/fdmr_plugins/dsm2/study.py#L189) | `US_FT` | `1200 / 3937` | m per US survey foot |
