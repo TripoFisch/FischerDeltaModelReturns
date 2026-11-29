@@ -78,6 +78,66 @@ def test_each_issue_day_names_the_model_versions_that_ran_it():
     assert got == {"1970-02-11": {"live": [v1, v2], "hindcast": [v1]}}
 
 
+def test_model_versions_are_read_from_the_record_as_it_is_kept():
+    import json
+    import zlib
+
+    db = sqlite3.connect(":memory:")
+    db.executescript(ledger.SCHEMA)
+    c0 = 1000 * HOUR
+    v = {"code": "aaa", "region": "r1", "calibration": "c1"}
+    # record() keeps how the cycle was made compressed, as hex.
+    kept = zlib.compress(json.dumps(ledger.made_of({"model_version": v, "reaches": []})).encode()).hex()
+    db.execute("INSERT INTO cycles (cycle, kind, recorded, made) VALUES (?,?,?,?)", (c0, "live", 0, kept))
+    assert ledger.versions_by_day(db, c0 - HOUR, c0 + HOUR) == {"1970-02-11": {"live": [v]}}
+
+
+def test_each_scored_station_has_its_hourly_series():
+    db = sqlite3.connect(":memory:")
+    db.executescript(ledger.SCHEMA)
+    db.execute("INSERT INTO points VALUES (1, 'river', 'usgs', 'G', 'water_temperature', 'temperature', 3, 'Gauge', NULL)")
+    db.execute("INSERT INTO points VALUES (2, 'river', 'usgs', 'H', 'water_temperature', 'temperature', 4, 'Unread', NULL)")
+    day = 86_400
+    d0 = 40 * day  # 1970-02-10 00:00 UTC
+    c1, c2, c3 = d0 + HOUR, d0 + 7 * HOUR, d0 + day + HOUR  # two cycles the first day, one the next
+    rows = []
+    for c in (c1, c2, c3):
+        rows += [(c, "live", 1, c + h * HOUR, 10.0 + 0.1 * h, 9.0) for h in range(0, 3)]
+    rows += [(c1, "live", 2, c1, 5.0, None)]  # a station with no readings: not scored
+    rows += [(c1, "hindcast", 1, c1 + HOUR, 11.0, None)]
+    db.executemany("INSERT INTO predictions (cycle, kind, point, t, value, source) VALUES (?,?,?,?,?,?)", rows)
+    store = Store()
+    # A reading every hour from before the first cycle, rising 0.05 an hour; one hour missing.
+    store.put_values("usgs", "G", "water_temperature", "degC",
+                     [Value(d0 - 2 * HOUR + k * HOUR, 10.0 + 0.05 * k, None) for k in range(40) if k != 10])
+    now = d0 + 30 * HOUR
+    s = ledger.station_series(db, store, now, days=2)
+    assert s["format"] == "fdmr-station-series" and s["step"] == HOUR and s["leads_h"][:3] == [0, 1, 2]
+    assert [p["site"] for p in s["points"]] == ["G"]  # H has no readings
+    p = s["points"][0]
+
+    def whole(xs):  # each list is given as changes: added up
+        out, acc = [], 0
+        for x in xs:
+            acc += x or 0
+            out.append(None if x is None else acc)
+        return out
+
+    assert ledger._changes([5, None, 7, 6]) == [5, None, 2, -1] and whole([5, None, 2, -1]) == [5, None, 7, 6]
+    # Spread 9.0 (the source model) to 11.95, over 200 steps: 0.0148, kept to 0.01.
+    assert p["q"] == 0.01 and ledger._quantum(np.array([0.0, 50.0])) == 0.2 and ledger._quantum(np.array([3.0, 3.0])) == 0.001
+    assert s["start"] == now - 2 * day and len(p["measured"]) == s["hours"] == 49
+    measured = whole(p["measured"])
+    at = lambda t: measured[(t - s["start"]) // HOUR]  # noqa: E731
+    assert at(d0) == 1010 and at(d0 + 8 * HOUR) is None  # 10.10; the missing hour
+    # The first cycle of each day only, per kind; persistence the reading at its time.
+    assert [(f["kind"], f["cycle"]) for f in p["forecasts"]] == [("hindcast", c1), ("live", c1), ("live", c3)]
+    live = p["forecasts"][1]
+    assert live["issue_day"] == "1970-02-10" and whole(live["values"]) == [1000, 1010, 1020] and whole(live["source_less_forecast"]) == [-100, -110, -120]
+    assert live["persistence"] == 1015  # 10.15 at 01:00
+    assert whole(p["forecasts"][0]["values"]) == [None, 1100] and "source_less_forecast" not in p["forecasts"][0]
+
+
 def test_lead_bands_cover_every_kept_lead():
     assert all(ledger._band(lead) for lead in ledger.LEADS_S)
     assert ledger._band(0) == "0-6 h" and ledger._band(15 * 24 * HOUR) == "5-15 days"

@@ -112,6 +112,13 @@ for region in $REGIONS; do
     step coast "$PY" -m fdmr_runner.coast "$rdir" "$coast" --publish "$coast/published" --archive --archive-limit 64 \
       --store "$store" --bay "$bay/published/latest"
   fi
+  # What the Bay draws in from the sea and what leaves for good (#110):
+  # parcel runs on the Bay's published fields, nightly; the next Bay publish
+  # carries the result (exchange.json in its work dir).
+  if [ "$MODE" = nightly ] && [ -f "$rdir/exchange.toml" ] && [ -e "$bay/published/latest" ]; then
+    echo "== $region: exchange at the mouth (parcels)"
+    step exchange "$PY" -m fdmr_runner.exchange "$rdir" "$bay" --store "$store"
+  fi
   # Our own solver beside HYDRO over the run's last days (fdmr_runner.shadow,
   # #120): after everything the published run needs, and never failing the
   # cycle. A failure is recorded in the steps, so in the cycle's problems.

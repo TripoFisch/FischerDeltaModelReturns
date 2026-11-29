@@ -138,6 +138,10 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
                 if not str(em.get("source", "")).startswith("ref:"):
                     problems.append(f"{sid}.emulsion: no source")
                 d["emulsion"] = {"onset": em["onset"], "y_max": em["y_max"]}
+            if wd := s.get("windage"):
+                if not str(wd.get("source", "")).startswith("ref:"):
+                    problems.append(f"{sid}.windage: no source")
+                d["windage"] = [float(wd["range"][0]), float(wd["range"][1])]
             d["carrier"] = {"id": "oil", "oxygen": 0.0}
             d["parts"] = [{"id": "oil", "name": "Oil", "unit": "kg", "engine": 0, "display": 1.0}]
         else:

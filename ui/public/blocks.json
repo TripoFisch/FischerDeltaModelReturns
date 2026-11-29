@@ -5556,6 +5556,22 @@
      "refs": []
     }
    ],
+   "floating": [
+    {
+     "name": "windage-stokes-stranding",
+     "what": "What floats on the mesh: the surface current, plus its windage of the wind at 10 m (each parcel its own in its substance's range), plus the waves' surface Stokes drift on the sea's side of the mouth; it strands where it meets a typed shore with its substance's share, and refloats at its half-life",
+     "source": "Windage 1-4% as NOAA's GNOME (Zelenke et al. 2012, ref:zelenke2012); Stokes drift of a narrow-banded sea (Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding and removal rates (substances/substances.toml, ref:etkin2007)",
+     "refs": []
+    }
+   ],
+   "exchange": [
+    {
+     "name": "parcel-exchange",
+     "what": "At the mouth: each ebb's water followed through the next floods (the return fraction); each flood's water traced back in time (its catchment); each bay's water traced back to where it entered (its age); beside the ocean's share from salinity",
+     "source": "Jet-sink exchange at a tidal inlet (Stommel and Farmer 1952, as Fischer et al. 1979, ch. 7, give it, ref:fischer1979); backward tracking with the advection reversed and the random walk's drift kept (Anderson 1982, ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
+     "refs": []
+    }
+   ],
    "quality-correction": [
     {
      "name": "station-misfit-spread",

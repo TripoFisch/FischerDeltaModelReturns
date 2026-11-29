@@ -13,7 +13,7 @@
 // parcel belongs to one reach at a time, with its mass, so the total balances.
 
 import init, { Engine, MeshEngine, NetworkEngine, Region, Substance, arrhenius, bacteria_die_off, burial_rate, effective_recovery, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
-import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry } from "../compute-interface/format";
+import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry, type Waves } from "../compute-interface/format";
 import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Places, Reply, Request, Risk, SubstanceDef, SubstanceFrame, SubstanceLibrary, Words } from "../compute-interface/messages";
 
 interface MeshRelease {
@@ -25,6 +25,8 @@ interface MeshRelease {
   mass: number;
   substance: Substance;
   parcels: number;
+  /** The currents it moves in (#111; the release message's `view`). */
+  view: number;
 }
 interface RiverRelease {
   x: number;
@@ -195,8 +197,19 @@ interface Mesh {
   /** Its fields in layers, where it publishes them (index.json `layered`), and their day files once a layer is shown. */
   layered: { fields: string[]; days: string[]; count: number } | null;
   layers: Uint8Array[] | null;
+  /** The days it publishes its currents in views (index.json `views`, #111), and their files once needed. */
+  viewDays: string[] | null;
+  views: Uint8Array[] | null;
+  /** What floats needs (#114): the wind's days and files, the waves' file, and its typed shores. */
+  windDays: string[] | null;
+  wind: Uint8Array[] | null;
+  wavesFile: string | null;
+  waves: Waves | null;
+  shores: { edges: Uint32Array; types: Uint8Array } | null;
 }
 const meshes: Mesh[] = [];
+/** The currents the flow particles move in (1 the depth mean, 2 the surface, 3 near the bed, #111). */
+let particleView = 1;
 /** The depth layer shown, counted from the surface; null for the depth mean. */
 let depth: number | null = null;
 
@@ -338,6 +351,7 @@ function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["
   const s = new Substance(k > 0 ? Math.LN2 / k : NaN);
   if (def.evaporation) s.evaporates(def.evaporation.law === "logarithmic", def.evaporation.a, def.evaporation.b, T, def.evaporation.most);
   if (def.floats) s.floats();
+  if (def.floats && def.windage) s.windage(def.windage[0], def.windage[1]);
   // Uptake by place: each kind's areal rate at the water's temperature, m/s.
   for (const [id, a] of Object.entries(def.areal ?? {})) {
     const k = placeKind(id);
@@ -438,7 +452,8 @@ async function open(cycle: string, reach: string, n: number, substances?: string
   const meshReaches = ix.reaches.filter((r) => r.dims === 2);
   // The depth layers a mesh reach publishes (the first such reach's names: one scheme is shown at a time).
   const depthLayers = meshReaches.find((r) => r.layered?.names.length)?.layered?.names ?? [];
-  post({ type: "ready", start, end, now, timezone: ix.timezone ?? "UTC", length: engine!.length(), certainty, step, networks: netReaches.map((r) => r.id), meshes: meshReaches.map((r) => r.id), lines: lineReaches.map((r) => r.id), depthLayers, library, banksTyped: false });
+  const views = meshReaches.some((r) => r.views?.days.length);
+  post({ type: "ready", start, end, now, timezone: ix.timezone ?? "UTC", length: engine!.length(), certainty, step, networks: netReaches.map((r) => r.id), meshes: meshReaches.map((r) => r.id), lines: lineReaches.map((r) => r.id), depthLayers, views, library, banksTyped: meshReaches.some((r) => (r.shores ?? 0) > 0) });
   frame();
   // Network and mesh reaches load in the background: the river is ready to play first.
   for (const r of lineReaches) void loadLine(cycle, r.id, r.time?.days ?? ix.time.days);
@@ -580,9 +595,17 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
       return l ? { fields: l.fields, days: l.days, count: l.names.length } : null;
     })(),
     layers: null,
+    viewDays: index?.reaches.find((r) => r.id === id)?.views?.days ?? null,
+    views: null,
+    windDays: index?.reaches.find((r) => r.id === id)?.wind?.days ?? null,
+    wind: null,
+    wavesFile: index?.reaches.find((r) => r.id === id)?.waves ?? null,
+    waves: null,
+    shores: g.shores && library ? shoreTypes(g.shores) : null,
   });
   if (QUALITY_LAYERS.has(layer)) await loadQuality();
   if (depth !== null) await loadLayers();
+  if (particleView !== 1) await loadViews();
   rebuildSoon();
 }
 
@@ -591,6 +614,48 @@ async function loadLayers(): Promise<void> {
   await Promise.all(meshes.filter((m) => m.layered && !m.layers).map(async (m) => {
     m.layers = present(await Promise.all(m.layered!.days.map((d) => bytes(`${cycleUrl}/${m.id}/${d}.layers.fdf`))));
     for (const b of m.layers) m.engine?.load_layers(b);
+  }));
+}
+
+/** A mesh's typed shores as the engine takes them: node pairs, and each one's bank type by its place in the library. */
+function shoreTypes(sh: { edges: [number, number][]; types: string[] }): { edges: Uint32Array; types: Uint8Array } {
+  const order = new Map(library!.bank_types.map((b, i) => [b.id, i]));
+  const keep = sh.types.map((t, i) => [i, order.get(t)] as const).filter(([, k]) => k !== undefined) as [number, number][];
+  return { edges: Uint32Array.from(keep.flatMap(([i]) => sh.edges[i])), types: Uint8Array.from(keep.map(([, k]) => k)) };
+}
+
+/** Fetch what floating parcels need on each mesh (#114): the wind files and the waves, once a floating release needs them. */
+async function loadFloating(): Promise<void> {
+  await Promise.all(meshes.map(async (m) => {
+    if (m.windDays?.length && !m.wind) {
+      m.wind = present(await Promise.all(m.windDays.map((d) => bytes(`${cycleUrl}/${m.id}/${d}.wind.fdf`))));
+      for (const b of m.wind) m.engine?.load_wind(b);
+    }
+    if (m.wavesFile && !m.waves) {
+      m.waves = (await fetch(`${cycleUrl}/${m.id}/${m.wavesFile}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)) as Waves | null;
+      if (m.waves) setWaves(m, m.engine);
+    }
+  }));
+}
+
+/** Give an engine its mesh's waves' Stokes drift (#114). */
+function setWaves(m: Mesh, e: MeshEngine | null): void {
+  const w = m.waves;
+  if (!w || !e) return;
+  const ok = w.stokes_u.map((u, i) => u !== null && w.stokes_v[i] !== null);
+  const t = w.stokes_u.map((_, i) => w.t0 + i * w.step_s).filter((_, i) => ok[i]);
+  const mask = new Uint8Array(m.x.length);
+  for (const k of w.nodes) mask[k] = 1;
+  e.set_stokes(Float64Array.from(t), Float64Array.from(w.stokes_u.filter((_, i) => ok[i]) as number[]),
+    Float64Array.from(w.stokes_v.filter((_, i) => ok[i]) as number[]), mask);
+}
+
+/** Fetch the views files of every mesh publishing them and not holding them yet (#111), and load them:
+ * only once a release or the flow particles need the surface or near-bed currents. */
+async function loadViews(): Promise<void> {
+  await Promise.all(meshes.filter((m) => m.viewDays?.length && !m.views).map(async (m) => {
+    m.views = present(await Promise.all(m.viewDays!.map((d) => bytes(`${cycleUrl}/${m.id}/${d}.views.fdf`))));
+    for (const b of m.views) m.engine?.load_views(b);
   }));
 }
 
@@ -798,9 +863,14 @@ function build(t: number): void {
     const me = new MeshEngine(m.x, m.y, m.depth, m.triangles, m.open, m.handoff, m.handoffId, first, 2028, MESH_DIFFUSIVITY);
     if (m.diffusivity) me.set_node_diffusivity(m.diffusivity);
     for (const b of m.days) me.load_day(b);
-    for (const r of m.releases) me.add_release(r.triangle, r.w1, r.w2, r.start, r.duration, r.mass, r.substance, r.parcels);
+    for (const r of m.releases) me.add_release(r.triangle, r.w1, r.w2, r.start, r.duration, r.mass, r.substance, r.parcels, r.view);
     for (const b of m.quality ?? []) me.load_quality(b);
     for (const b of m.layers ?? []) me.load_layers(b);
+    for (const b of m.views ?? []) me.load_views(b);
+    me.set_particle_view(particleView);
+    for (const b of m.wind ?? []) me.load_wind(b);
+    setWaves(m, me);
+    if (m.shores) me.set_shores(m.shores.edges, m.shores.types);
     if (netFlow) me.set_net_flow(true);
     m.engine = me;
   }
@@ -1131,7 +1201,11 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         const net = r.network ? nets.find((n) => n.id === r.network!.id) : undefined;
         const mesh = r.mesh ? meshes.find((m) => m.id === r.mesh!.id) : undefined;
         if (r.mesh && mesh) {
-          mesh.releases.push({ ...base, triangle: r.mesh.triangle, w1: r.mesh.w1, w2: r.mesh.w2, parcels: PARCELS_PER_RELEASE });
+          const view = r.view ?? 0;
+          // The surface or near-bed currents, where the mesh has them: loaded once a release needs them (#111).
+          if (view === 2 || view === 3 || (view === 0 && def?.floats)) await loadViews();
+          if (def?.floats) await loadFloating(); // the wind and the waves it moves with (#114)
+          mesh.releases.push({ ...base, triangle: r.mesh.triangle, w1: r.mesh.w1, w2: r.mesh.w2, parcels: PARCELS_PER_RELEASE, view });
         } else if (r.line && lines.some((l) => l.id === r.line!.id)) {
           const l = lines.find((l) => l.id === r.line!.id)!;
           l.releases.push({ ...base, x: r.line.x });
@@ -1153,6 +1227,11 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         // The river above the Delta has no tide: its flow is the same either way.
         for (const net of nets) net.engine?.set_net_flow(netFlow);
         for (const m of meshes) m.engine?.set_net_flow(netFlow);
+        break;
+      case "view":
+        particleView = r.view;
+        if (particleView !== 1) await loadViews();
+        for (const m of meshes) m.engine?.set_particle_view(particleView);
         break;
       case "layer":
         layer = r.layer;
