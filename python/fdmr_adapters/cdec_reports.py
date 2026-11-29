@@ -31,12 +31,11 @@ from collections.abc import Callable
 from fdmr_store import Store, Value
 
 from . import http
+from .units import AF, PST
 
 SOURCE = "cdec"
 URL = "https://cdec.water.ca.gov/reportapp/javareports?name={name}"
-AF = 1_233.48184  # m3
 INCH = 25.4  # mm
-PST = 8 * 3600
 
 
 def _get(url: str) -> str:

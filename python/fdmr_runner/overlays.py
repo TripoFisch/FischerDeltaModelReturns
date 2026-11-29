@@ -37,7 +37,7 @@ from . import delta, isohaline
 
 LATEST_S = 26 * 3600  # a reading older than this is not "latest"
 # Days are the source's own: its offset from UTC, s (a source not listed keeps UTC days).
-DAY_OFFSET = {cdec.SOURCE: cdec.PST_TO_UTC}
+DAY_OFFSET = {cdec.SOURCE: cdec.PST}
 
 # What a station overlay shows, in this order, and the network field (if any)
 # that the model computes for it.
@@ -134,7 +134,7 @@ def measured_crossings(store: Store, source: str, sites: dict[str, float], param
     for d in range((start - off) // 86_400 * 86_400 + 86_400 + off, end - 86_400 + 1, 86_400):
         means = []
         for s in order:
-            vs = [v.value for v in store.values(source, s, parameter, d, d + 86_400) if v.value is not None]
+            vs = [v.value for v in store.values(source, s, parameter, d, d + 86_400, present=True)]
             means.append(float(np.mean(vs)) if len(vs) >= MIN_DAY_HOURS else math.nan)
         km, why = isohaline.crossing(np.array([sites[s] for s in order]), np.array(means), threshold)
         out.append({"day": datetime.fromtimestamp(d - off, timezone.utc).strftime("%Y-%m-%d"),
@@ -229,7 +229,7 @@ def stations(cfg: dict, cdir: Path, index: dict, store: Store, now: int, lookups
             if d <= MODEL_NEAR_KM and (near is None or d < near[2]):
                 near = (lk, c, d)
         for p, field in SHOWN.items():
-            vs = [v for v in store.values(station_source(cfg, st), st["site"], p, now - LATEST_S, now + 1) if v.value is not None]
+            vs = store.values(station_source(cfg, st), st["site"], p, now - LATEST_S, now + 1, present=True)
             if not vs:
                 continue
             v = vs[-1]
@@ -280,8 +280,8 @@ def tide_residual(cfg: dict, store: Store, now: int) -> list[dict]:
     for s in cfg.get("stations", []):
         if s.get("source") != TIDES or "water_level" not in s.get("products", []):
             continue
-        obs = [(v.t, v.value) for v in store.values(TIDES, s["site"], "water_level", t0, now + 1) if v.value is not None]
-        pred = [(v.t, v.value) for v in store.values(TIDES, s["site"], PREDICTION, t0 - 3600, now + 3600) if v.value is not None]
+        obs = [(v.t, v.value) for v in store.values(TIDES, s["site"], "water_level", t0, now + 1, present=True)]
+        pred = [(v.t, v.value) for v in store.values(TIDES, s["site"], PREDICTION, t0 - 3600, now + 3600, present=True)]
         if len(obs) < 24 or len(pred) < 24:
             continue
         ot, ov = np.array(obs).T
@@ -341,7 +341,7 @@ def satellite_temperature(cfg: dict, cache: Path, lookups: list[NetworkValues], 
     for st in cfg.get("stations", []):
         src = station_source(cfg, st)
         for tl in tiles:
-            vs = [v for v in store.values(src, st["site"], "water_temperature", tl.t - reading_s, tl.t + reading_s) if v.value is not None]
+            vs = store.values(src, st["site"], "water_temperature", tl.t - reading_s, tl.t + reading_s, present=True)
             if not vs:
                 continue
             s = tl.near(st["lon"], st["lat"])
@@ -393,7 +393,7 @@ def gate_state(store: Store, source: str, site: str, rule: dict, now: int) -> di
     """Open or closed now, from the flow through the gate over the last three
     days, by the rule the Delta model uses (fdmr_plugins.dsm2.gates, with
     the gate's own settings from dsm2.toml)."""
-    vals = [(v.t, v.value) for v in store.values(source, site, rule["parameter"], now - GATE_DAYS * 86_400, now + 1) if v.value is not None]
+    vals = [(v.t, v.value) for v in store.values(source, site, rule["parameter"], now - GATE_DAYS * 86_400, now + 1, present=True)]
     states = gates.states_by_rule(vals, rule)
     if not states:
         return None
@@ -414,7 +414,7 @@ def structures(cfg: dict, store: Store, now: int, units: dict, live_gates: list[
         readings = {}
         for p in s.get("show", []):
             age = DAILY_AGE_DAYS * 86_400 if p in s.get("daily", []) else max_age
-            vs = [v for v in store.values(src, s["site"], p, now - age, now + 1) if v.value is not None]
+            vs = store.values(src, s["site"], p, now - age, now + 1, present=True)
             if vs:
                 units[p] = store.unit(src, s["site"], p) or ""
                 readings[p] = {"v": round(vs[-1].value, 3), "t": vs[-1].t}
@@ -438,18 +438,14 @@ def structures(cfg: dict, store: Store, now: int, units: dict, live_gates: list[
     return out
 
 
-def _latest(store: Store, src: str, site: str, p: str, t0: int, t1: int) -> float | None:
-    vs = [v for v in store.values(src, site, p, t0, t1) if v.value is not None]
-    return vs[-1].value if vs else None
-
-
 def storage(store: Store, src: str, site: str, held: float | None, now: int) -> dict | None:
     """A reservoir's storage against its capacity and the historical average
     for the date (DWR's daily reservoir report, fdmr_adapters.cdec_reports)."""
-    cap = _latest(store, src, site, "reservoir_capacity", now - 3 * 86_400, now + 1)
-    avg = _latest(store, src, site, "reservoir_storage_average", now - 3 * 86_400, now + 1)
+    cap = store.last_value(src, site, "reservoir_capacity", now - 3 * 86_400, now + 1)
+    avg = store.last_value(src, site, "reservoir_storage_average", now - 3 * 86_400, now + 1)
     if cap is None:
         return None
+    cap, avg = cap.value, avg and avg.value
     out = {"capacity_m3": round(cap), **({"average_m3": round(avg)} if avg else {})}
     if held is not None:
         out["percent_full"] = round(100 * held / cap, 1)
@@ -464,15 +460,15 @@ def snowpack(store: Store, src: str, group: str, now: int) -> dict | None:
     from fdmr_adapters.cdec_reports import slug
 
     site = slug(group)
-    swe = _latest(store, src, site, "snow_water_equivalent", now - 3 * 86_400, now + 1)
+    swe = store.last_value(src, site, "snow_water_equivalent", now - 3 * 86_400, now + 1)
     if swe is None:
         return None
-    week = _latest(store, src, site, "snow_water_equivalent", now - 10 * 86_400, now - 7 * 86_400 + 1)
-    pct = _latest(store, src, site, "snow_percent_april1", now - 3 * 86_400, now + 1)
-    n = _latest(store, src, site, "snow_stations", now - 3 * 86_400, now + 1)
-    return {"group": group, "site": site, "stations": int(n or 0), "swe_mm": round(swe, 1),
-            **({"percent_april1": round(pct, 1)} if pct is not None else {}),
-            **({"change_7d_mm": round(swe - week, 1)} if week is not None else {})}
+    week = store.last_value(src, site, "snow_water_equivalent", now - 10 * 86_400, now - 7 * 86_400 + 1)
+    pct = store.last_value(src, site, "snow_percent_april1", now - 3 * 86_400, now + 1)
+    n = store.last_value(src, site, "snow_stations", now - 3 * 86_400, now + 1)
+    return {"group": group, "site": site, "stations": int(n.value if n else 0), "swe_mm": round(swe.value, 1),
+            **({"percent_april1": round(pct.value, 1)} if pct else {}),
+            **({"change_7d_mm": round(swe.value - week.value, 1)} if week else {})}
 
 
 def nearest_element(geo: dict, lon: float, lat: float) -> tuple[int, float]:
@@ -546,9 +542,10 @@ def build(region_dir: Path, cdir: Path, index: dict, store: Store, now: int) -> 
     lookups = model_lookups(cdir, index)
     st, units = stations(cfg, cdir, index, store, now, lookups)
     sat = None
-    if cfg.get("satellite_temperature") and store.path.name != ":memory:":
+    beside = store.folder  # the satellites' tile caches are kept beside the store; one in memory has none
+    if cfg.get("satellite_temperature") and beside:
         try:  # a check; the overlays are published whatever it says
-            sat = satellite_temperature(cfg, store.path.parent / cfg["satellite_temperature"]["cache"], lookups, store, now)
+            sat = satellite_temperature(cfg, beside / cfg["satellite_temperature"]["cache"], lookups, store, now)
         except Exception as e:
             print(f"satellite temperature check FAILED {e}", flush=True)
     lt = None
@@ -578,11 +575,11 @@ def build(region_dir: Path, cdir: Path, index: dict, store: Store, now: int) -> 
     except Exception as e:
         print(f"level checks FAILED {e}", flush=True)
     wx = None
-    if cfg.get("water_extent") and store.path.name != ":memory:":
+    if cfg.get("water_extent") and beside:
         try:  # a sign to look at; the overlays are published whatever it says
             from . import water_extent
 
-            wx = water_extent.summary(cfg, store.path.parent / cfg["water_extent"].get("cache", "opera"), now)
+            wx = water_extent.summary(cfg, beside / cfg["water_extent"].get("cache", "opera"), now)
         except Exception as e:
             print(f"water extent FAILED {e}", flush=True)
     oc = None
@@ -602,20 +599,3 @@ def build(region_dir: Path, cdir: Path, index: dict, store: Store, now: int) -> 
             **({"soil_moisture": sm} if sm and sm["areas"] else {}),
             "structures": structures(cfg, store, now, units, (delta.load(region_dir) or {}).get("live_gate", [])),
             "landmarks": landmarks(cfg, cdir, index), "units": units}
-
-
-def fetch_groups(cfg: dict) -> list[tuple[str, list[str], list[str]]]:
-    """What to ask CDEC for the overlays: (duration, sites, parameters) groups,
-    one request each, stations and structures alike."""
-    groups: dict[tuple[str, tuple[str, ...]], list[str]] = {}
-    for s in cfg.get("stations", []):
-        if station_source(cfg, s) == cdec.SOURCE:
-            groups.setdefault((s.get("duration", "H"), tuple(p for p in SHOWN if p in cdec.SENSORS)), []).append(s["site"])
-    for s in cfg.get("structures", []):
-        if station_source(cfg, s) == cdec.SOURCE:
-            daily = set(s.get("daily", []))  # series this one reports daily only
-            for dur, ps in ((s.get("duration", "H"), tuple(p for p in s.get("show", []) if p not in daily)),
-                            ("D", tuple(p for p in s.get("show", []) if p in daily))):
-                if ps:
-                    groups.setdefault((dur, ps), []).append(s["site"])
-    return [(d, sites, list(ps)) for (d, ps), sites in sorted(groups.items())]

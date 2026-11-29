@@ -2,7 +2,7 @@
 
 from urllib.parse import parse_qs, urlparse
 
-from fdmr_adapters import nhd
+from fdmr_adapters import lines, nhd
 
 
 def fake(features):
@@ -21,7 +21,7 @@ def test_named_pieces_join_where_they_meet_and_walk_start_to_end():
     get, seen = fake([canal, drain])
     pieces = nhd.flowlines(["Tule Canal", "Toe Drain"], (-121.75, 38.4, -121.55, 38.8), get=get)
     assert seen["query"]["where"] == ["gnis_name='Tule Canal' OR gnis_name='Toe Drain'"]
-    line = nhd.line_between(pieces, (-121.6441, 38.6777), (-121.5887, 38.4749))
+    line = lines.line_between(pieces, (-121.6441, 38.6777), (-121.5887, 38.4749))
     assert line[0] == (-121.64, 38.68) and line[-1] == (-121.589, 38.475) and len(line) == 5
 
 

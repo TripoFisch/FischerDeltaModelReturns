@@ -1,4 +1,4 @@
-from fdmr_runner import overlays
+from fdmr_runner import fetch, overlays
 from fdmr_store import Store, Value
 
 DAY = 86_400
@@ -6,7 +6,7 @@ DAY = 86_400
 
 def test_daily_series_are_asked_for_apart():
     cfg = {"default_source": "cdec", "structures": [{"site": "DNP", "duration": "H", "show": ["reservoir_storage", "reservoir_inflow"], "daily": ["reservoir_inflow"]}]}
-    assert overlays.fetch_groups(cfg) == [("D", ["DNP"], ["reservoir_inflow"]), ("H", ["DNP"], ["reservoir_storage"])]
+    assert fetch.cdec_groups(cfg) == [("D", ["DNP"], ["reservoir_inflow"]), ("H", ["DNP"], ["reservoir_storage"])]
 
 
 def test_a_dam_shows_how_full_it_is_and_its_basins_snow():

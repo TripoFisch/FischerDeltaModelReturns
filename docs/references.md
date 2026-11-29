@@ -17,7 +17,7 @@ Used in:
 - `python/fdmr_plugins/dsm2/sediment.py:16`: Roelvink and Jaffe (2015, ref:achete2015), whose calibrated values the region gives
 - `python/fdmr_plugins/registry.py:125`: "Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 "
 - `python/fdmr_plugins/registry.py:133`: "(ref:achete2015, runner/dsm2/gtm-sediment.patch)",
-- `python/fdmr_runner/delta.py:170`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
+- `python/fdmr_runner/delta.py:171`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
 - `regions/sf-bay-delta/blocks/delta.toml:38`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
 - `regions/sf-bay-delta/blocks/delta.toml:40`: turbidity_to_ssc = { file = "dsm2.toml", at = "sediment.water", source = "ref:achete2015" }
 - `regions/sf-bay-delta/dsm2.toml:687`: Jaffe (2015, ref:achete2015, section 3.1 and table 1),
@@ -628,7 +628,7 @@ Used in:
 - `crates/fdmr-py/src/lib.rs:109`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
 - `python/fdmr_plugins/fvcom/correct.py:128`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `python/fdmr_plugins/registry.py:166`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
-- `python/fdmr_runner/delta.py:308`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
+- `python/fdmr_runner/delta.py:306`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
 - `python/fdmr_runner/experiment.py:13`: (ref:godin1972), then each day's mean, as the agencies filter their gauges.
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `regions/sf-bay-delta/dsm2.toml:332`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
@@ -681,7 +681,7 @@ Checked: DataCite record of the DOI and NASA CMR collection ECO_L2T_LSTE version
 Used in:
 
 - `python/fdmr_adapters/ecostress.py:31`: References: ref:ecostress_lst (references.toml).
-- `python/fdmr_runner/land.py:131`: return {"source": "NASA ECOSTRESS ECO_L2T_LSTE v003 (LP DAAC), land surface temperature",  # ref:ecostress_lst "days": days,
+- `python/fdmr_runner/land.py:118`: return {"source": "NASA ECOSTRESS ECO_L2T_LSTE v003 (LP DAAC), land surface temperature",  # ref:ecostress_lst "days": days,
 
 ## huyskens1994
 
@@ -1056,7 +1056,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_adapters/noaa_weather.py:20`: References: ref:nws_api, ref:ghcnh (references.toml).
+- `python/fdmr_adapters/noaa_weather.py:24`: References: ref:nws_api, ref:ghcnh (references.toml).
 - `regions/sf-bay-delta/blocks/american.toml:28`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
 - `regions/sf-bay-delta/blocks/calaveras.toml:28`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
 - `regions/sf-bay-delta/blocks/delta.toml:35`: weather = { file = "dsm2.toml", at = "temperature.stations", source = ["ref:ghcnh", "ref:nws_api", "ref:ndbc"] }
@@ -1111,7 +1111,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_adapters/noaa_weather.py:20`: References: ref:nws_api, ref:ghcnh (references.toml).
+- `python/fdmr_adapters/noaa_weather.py:24`: References: ref:nws_api, ref:ghcnh (references.toml).
 - `regions/sf-bay-delta/blocks/american.toml:28`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
 - `regions/sf-bay-delta/blocks/calaveras.toml:28`: weather = { file = "region.toml", at = "river_temperature.weather", source = ["ref:ghcnh", "ref:nws_api"] }
 - `regions/sf-bay-delta/blocks/delta.toml:35`: weather = { file = "dsm2.toml", at = "temperature.stations", source = ["ref:ghcnh", "ref:nws_api", "ref:ndbc"] }
@@ -1139,7 +1139,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_adapters/cnrfc.py:11`: References: ref:cnrfc (references.toml).
+- `python/fdmr_adapters/cnrfc.py:15`: References: ref:cnrfc (references.toml).
 - `python/fdmr_plugins/registry.py:103`: "US Army Corps of Engineers daily Flood Control Requirements (ref:usace_fcr); NOAA CNRFC (ref:cnrfc)", "fdmr_runner.releases")],
 - `python/fdmr_runner/releases.py:6`: `release_forecast`: the River Forecast Center (ref:cnrfc) publishes a release forecast
 - `regions/sf-bay-delta/blocks/american.toml:26`: release_rule = { file = "region.toml", at = "gauges[reach=american,role=release].release_rule", source = ["ref:usace_fcr", "ref:cnrfc", "ref:cdec"] }
@@ -1249,7 +1249,7 @@ Checked: DataCite record of the DOI and NASA CMR collection SPL4SMGP version 008
 Used in:
 
 - `python/fdmr_adapters/smap.py:19`: References: ref:smap_l4 (references.toml).
-- `python/fdmr_runner/soil.py:148`: return {"source": "NASA SMAP Level 4 SPL4SMGP v008 (NSIDC DAAC)",  # ref:smap_l4 "corridor_m": float(load(region_dir).get("corridor_m", 10_000.0)),
+- `python/fdmr_runner/soil.py:131`: return {"source": "NASA SMAP Level 4 SPL4SMGP v008 (NSIDC DAAC)",  # ref:smap_l4 "corridor_m": float(load(region_dir).get("corridor_m", 10_000.0)),
 
 ## pdok_nwb_vaarwegen
 

@@ -7,87 +7,19 @@
 //! Releases 1 kg over DURATION s from START (s since 1970) at the upstream end
 //! of channel index CHANNEL, with DISPERSION m²/s, and prints every 15 minutes
 //! for HOURS hours the time and the share of the release in each WATCH channel
-//! index. TOPOLOGY is as for the `delta_release` example.
+//! index. TOPOLOGY is a plain text layout of the network (examples/topology).
 
 use std::{env, fs};
 
-use fdmr_compute::network::{NetRelease, NetworkTracer, Place, Topology};
+use fdmr_compute::network::{NetRelease, NetworkTracer, Place};
 
-fn numbers<T: std::str::FromStr>(line: &str, skip: usize) -> Vec<T>
-where
-    T::Err: std::fmt::Debug,
-{
-    line.split_whitespace()
-        .skip(skip)
-        .map(|x| x.parse().unwrap())
-        .collect()
-}
-
-fn topology(text: &str) -> Topology {
-    let mut lines = text.lines();
-    let mut count = |key: &str| -> (usize, Vec<String>) {
-        let l = lines.next().unwrap();
-        assert!(l.starts_with(key), "expected {key}, got {l}");
-        let n: usize = l.split_whitespace().nth(1).unwrap().parse().unwrap();
-        let body = (0..if key == "nodes" || key == "pools" {
-            0
-        } else {
-            n
-        })
-            .map(|_| lines.next().unwrap().to_string())
-            .collect();
-        (n, body)
-    };
-    let (_, chans) = count("channels");
-    let (nodes, _) = count("nodes");
-    let sea_line = lines.next().unwrap().to_string();
-    let mut lines2 = lines;
-    let pools: usize = lines2
-        .next()
-        .unwrap()
-        .split_whitespace()
-        .nth(1)
-        .unwrap()
-        .parse()
-        .unwrap();
-    let nl: usize = lines2
-        .next()
-        .unwrap()
-        .split_whitespace()
-        .nth(1)
-        .unwrap()
-        .parse()
-        .unwrap();
-    let links: Vec<Vec<usize>> = (0..nl)
-        .map(|_| numbers(lines2.next().unwrap(), 0))
-        .collect();
-    let mut t = Topology {
-        up: Vec::new(),
-        down: Vec::new(),
-        length: Vec::new(),
-        nodes,
-        sea: numbers(&sea_line, 1),
-        pools,
-        link_pool: links.iter().map(|v| v[0]).collect(),
-        link_node: links.iter().map(|v| v[1]).collect(),
-    };
-    for c in &chans {
-        let v: Vec<f64> = numbers(c, 0);
-        #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-        {
-            t.up.push(v[0] as usize);
-            t.down.push(v[1] as usize);
-        }
-        t.length.push(v[2]);
-    }
-    t
-}
+mod topology;
 
 // File names are our own, always lower case.
 #[allow(clippy::case_sensitive_file_extension_comparisons)]
 fn main() {
     let a: Vec<String> = env::args().collect();
-    let topo = topology(&fs::read_to_string(&a[1]).unwrap());
+    let topo = topology::parse(&fs::read_to_string(&a[1]).unwrap());
     let channel: usize = a[3].parse().unwrap();
     let start: f64 = a[4].parse().unwrap();
     let duration: f64 = a[5].parse().unwrap();

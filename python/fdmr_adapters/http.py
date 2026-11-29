@@ -76,8 +76,10 @@ def _timed_out(e: Exception) -> bool:
 def request(url: str, *, method: str = "GET", data: bytes | None = None, headers: dict[str, str] | None = None,
             accept: str | None = None, bearer: str | None = None, byte_range: tuple[int, int] | None = None,
             timeout: float = 60.0, retries: int = RETRIES, backoff_s: float = BACKOFF_S,
-            max_wait_s: float = MAX_WAIT_S, sleep=time.sleep) -> bytes:
-    """The reply's body (empty for "204 No Content"), by the policy above."""
+            max_wait_s: float = MAX_WAIT_S, sleep=time.sleep, reply_headers: dict[str, str] | None = None) -> bytes:
+    """The reply's body (empty for "204 No Content"), by the policy above.
+    Given a dict as `reply_headers`, the reply's headers are put in it, their
+    names in lower case."""
     h = {"User-Agent": USER_AGENT, **(headers or {})}
     if accept:
         h["Accept"] = accept
@@ -91,6 +93,8 @@ def request(url: str, *, method: str = "GET", data: bytes | None = None, headers
             if bearer:
                 req.add_unredirected_header("Authorization", f"Bearer {bearer}")  # not passed on to a redirect's host
             with urllib.request.urlopen(req, timeout=timeout) as r:
+                if reply_headers is not None:
+                    reply_headers.update({k.lower(): v for k, v in r.headers.items()})
                 return b"" if getattr(r, "status", 200) == 204 else r.read()
         except urllib.error.HTTPError as e:
             if e.code not in RETRIED:

@@ -24,18 +24,16 @@ from __future__ import annotations
 import io
 import time
 import urllib.parse
-from calendar import timegm
 from pathlib import Path
-from urllib.parse import urlencode
 
 import numpy as np
 
-from . import http
+from . import cmr, http
+from .areas import extent
 from .areas import members as _members
-from .http import HttpJsonClient, JsonClient
+from .units import iso_utc
 
 SOURCE = "smap"
-CMR = "https://cmr.earthdata.nasa.gov/search/granules.json"
 SHORT_NAME, VERSION = "SPL4SMGP", "008"
 TOKEN_FILE = Path.home() / ".config" / "fdmr" / "earthdata-token"
 FIELDS = {  # SMAP's name: (ours, unit)
@@ -49,19 +47,13 @@ PER_RUN = 48  # three-hour periods read per fetch at most (six days)
 FILL = -9000.0  # SMAP marks no value with -9999
 
 
-def search(start: int, end: int, client: JsonClient | None = None) -> list[dict]:
+def search(start: int, end: int, client: cmr.Client | None = None) -> list[dict]:
     """Periods between two times: each one's middle `t` and its OPeNDAP `url`."""
-    client = client or HttpJsonClient()
-    stamp = lambda x: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(x))  # noqa: E731
-    q = urlencode({"short_name": SHORT_NAME, "version": VERSION, "temporal": f"{stamp(start)},{stamp(end)}",
-                   "page_size": 500, "sort_key": "start_date"})
     out = []
-    for e in client.get_json(f"{CMR}?{q}")["feed"]["entry"]:
+    for e in cmr.search({"short_name": SHORT_NAME, "version": VERSION, "sort_key": "start_date"}, start, end, client):
         url = next((lk["href"] for lk in e.get("links", []) if "opendap" in lk["href"]), None)
         if url:
-            t0 = timegm(time.strptime(e["time_start"][:19], "%Y-%m-%dT%H:%M:%S"))
-            t1 = timegm(time.strptime(e["time_end"][:19], "%Y-%m-%dT%H:%M:%S"))
-            out.append({"t": (t0 + t1) // 2, "url": url})
+            out.append({"t": (iso_utc(e["time_start"]) + iso_utc(e["time_end"])) // 2, "url": url})
     return out
 
 
@@ -92,7 +84,7 @@ def members(lat: np.ndarray, lon: np.ndarray, area: dict) -> np.ndarray:
 
 
 class SmapAdapter:
-    def __init__(self, store, token: str | None = None, get=_get, client: JsonClient | None = None) -> None:
+    def __init__(self, store, token: str | None = None, get=_get, client: cmr.Client | None = None) -> None:
         self.store = store
         self.token = token if token is not None else TOKEN_FILE.read_text(encoding="utf-8").strip()
         self.get = get
@@ -122,10 +114,9 @@ class SmapAdapter:
         if not todo:
             return 0
         lat, lon = self.axes(todo[0]["url"])
-        pts = [p for a in areas for p in (a.get("points") or [(a["box"][0], a["box"][1]), (a["box"][2], a["box"][3])])]
-        margin = 0.15
-        rows = np.nonzero((lat >= min(p[1] for p in pts) - margin) & (lat <= max(p[1] for p in pts) + margin))[0]
-        cols = np.nonzero((lon >= min(p[0] for p in pts) - margin) & (lon <= max(p[0] for p in pts) + margin))[0]
+        w, s, e, n = extent(areas)
+        rows = np.nonzero((lat >= s) & (lat <= n))[0]
+        cols = np.nonzero((lon >= w) & (lon <= e))[0]
         r0, r1, c0, c1 = int(rows.min()), int(rows.max()), int(cols.min()), int(cols.max())
         masks = {a["site"]: members(lat[r0:r1 + 1], lon[c0:c1 + 1], a) for a in areas}
         ce = ";".join(f"/Geophysical_Data/{v}[{r0}:1:{r1}][{c0}:1:{c1}]" for v in FIELDS)

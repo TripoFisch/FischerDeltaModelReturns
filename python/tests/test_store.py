@@ -20,6 +20,14 @@ def test_range_is_half_open(store):
     assert [v.t for v in store.values("usgs", "1", "discharge", 100, 300)] == [100, 200]
 
 
+def test_present_values_and_the_last_value_skip_gaps(store):
+    store.put_values("usgs", "1", "discharge", "m3/s", [Value(100, 1.0), Value(200, None), Value(300, 3.0), Value(400, None)])
+    assert [v.t for v in store.values("usgs", "1", "discharge", 0, 1000, present=True)] == [100, 300]
+    assert store.last_value("usgs", "1", "discharge", 0, 1000) == Value(300, 3.0)
+    assert store.last_value("usgs", "1", "discharge", 0, 300) == Value(100, 1.0)  # half open, as values
+    assert store.last_value("usgs", "1", "discharge", 400, 1000) is None
+
+
 def test_later_revision_replaces_earlier(store):
     store.put_values("usgs", "1", "discharge", "m3/s", [Value(100, 1.0, "Provisional")])
     store.put_values("usgs", "1", "discharge", "m3/s", [Value(100, 1.5, "Approved")])

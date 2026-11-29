@@ -12,13 +12,14 @@ def test_archive_rows_give_si_values_and_the_most_covered_layer():
     lines = [
         HEAD,
         "USW1|2026-11-21T15:52:00|3.0|2.5||1021.0|1.5|SCT:04;|BKN:07;",
-        "USW1|2026-11-21T16:52:00|4.0|||1020.5|0.0|VV:09;|",
+        "USW1|2026-11-21T16:52:00|4.0||1018.6|1020.5|0.0|VV:09;|",
         "USW1|2026-11-21T17:52:00|99.0||||||",  # no temperature that hot: dropped
     ]
     d = nw.parse_ghcnh(lines)
     t = timegm((2026, 11, 21, 15, 52, 0))
     assert d["air_temperature"] == {t: 3.0, t + 3600: 4.0}
-    assert d["air_pressure"][t] == 1021.0  # the altimeter, where the station's own pressure is missing
+    # The station's own pressure only: never the altimeter setting in its place (#102).
+    assert d["air_pressure"] == {t + 3600: 1018.6}
     assert d["cloud_cover"][t] == pytest.approx(7 / 8) and d["cloud_cover"][t + 3600] == 1.0  # fog hides the sky
     assert t + 3600 not in d["dew_point"]
     assert nw.parse_ghcnh(lines, since=t + 1)["air_temperature"] == {t + 3600: 4.0}
@@ -58,7 +59,7 @@ def test_archive_fetches_a_file_per_year():
 
     def get_text(url):
         urls.append(url)
-        return [HEAD, "USW1|2026-01-01T00:52:00|5.0|1.0||1020.0|2.0|CLR:00;|"]
+        return [HEAD, "USW1|2026-01-01T00:52:00|5.0|1.0|1017.0|1020.0|2.0|CLR:00;|"]
 
     a = nw.NoaaWeatherAdapter(store, client=None, get_text=get_text)
     n = a.fetch_archive("USW1", timegm((2025, 12, 20, 0, 0, 0)), timegm((2026, 1, 2, 0, 0, 0)))

@@ -9,7 +9,9 @@ half a cycle (a cycle published again with the same "now" is <cycle>.r2). Older 
 `--keep` are removed; a browser still reading one has had an hour to finish.
 
 After now, each main gauge follows its river forecast (fdmr_runner.forecast);
-the dam release, which has no forecast, is held. Every step carries the reach's
+a dam release with no forecast follows its reservoir's release rule where the
+region gives one (fdmr_runner.releases); a gauge with neither is held at its
+last value. Every step carries the reach's
 certainty: 1 to the end of the solid forecast, then falling to the floor at the
 end (specification 8.2).
 """
@@ -140,12 +142,12 @@ def segment_slopes(gauges, chainage, store, datums, t0, now, bed_slope: float | 
     region's datum (Rijkswaterstaat's, in m NAP)."""
     def surface(g):
         if g.source == rws.SOURCE:
-            wl = [v.value for v in store.values(rws.SOURCE, g.site, "water_level", t0, now + STEP) if v.value is not None]
+            wl = [v.value for v in store.values(rws.SOURCE, g.site, "water_level", t0, now + STEP, present=True)]
             return sorted(wl)[len(wl) // 2] if wl else None
         d = datums.get(g.site)
         if d is None:
             return None
-        gh = [v.value for v in store.values(SOURCE, g.site, "gage_height", t0, now + STEP) if v.value is not None]
+        gh = [v.value for v in store.values(SOURCE, g.site, "gage_height", t0, now + STEP, present=True)]
         return d + sorted(gh)[len(gh) // 2] if gh else None
     return _fields.segment_slopes(gauges, chainage, surface, bed_slope)
 
@@ -418,7 +420,7 @@ def river_temperature(region_dir: Path, region, store: Store, reach: str, line: 
     i_now = (now - t0) // STEP
 
     def measured(source: str, site: str, duration_cut: int) -> np.ndarray:
-        vs = [(v.t, v.value) for v in store.values(source, site, TEMPERATURE, t0 - DAY, duration_cut + 1) if v.value is not None]
+        vs = [(v.t, v.value) for v in store.values(source, site, TEMPERATURE, t0 - DAY, duration_cut + 1, present=True)]
         g = forecast.on_grid(vs, t0, STEP, n, max_gap_s=6 * 3600)
         return np.array([np.nan if v is None else v for v in g], dtype=float)
 
@@ -478,7 +480,7 @@ def swot_checks(region_dir: Path, store: Store, reach: str, line: Centreline, el
     mids = np.array([e.mid for e in els])
     rows = []
     for r in rs["reaches"]:
-        vs = [v.value for v in store.values(swot.SOURCE, r["id"], "width", now - 60 * 86_400, now + 1) if v.value is not None]
+        vs = [v.value for v in store.values(swot.SOURCE, r["id"], "width", now - 60 * 86_400, now + 1, present=True)]
         if len(vs) < 2:
             continue
         x, off = on_centreline(line, r["lon"], r["lat"])
@@ -515,10 +517,6 @@ def join_at(cdir: Path, a: str, b: str) -> float:
     return round(at, 1)
 
 
-class _Skip(Exception):
-    """Leaves out a step a hindcast does not take."""
-
-
 def model_version(region_dir: Path, calibration: dict | None) -> dict:
     """What this cycle ran with, as short fingerprints (#9): the code (every
     module of the Python packages and the compiled engine), the region's
@@ -548,7 +546,6 @@ def publish(
     store: Store,
     out_dir: Path,
     days: int,
-    reach: str | None = None,
     datums: dict[str, float | None] | None = None,
     ahead: int = 14,
     calibration: dict | None = None,
@@ -575,8 +572,8 @@ def publish(
             if over and r.get("kind") in registry.REGISTER:
                 r["maths"] = {**(r.get("maths") or {}), **over}
                 registry.choices(r["kind"], r["maths"])  # an unknown or unregistered choice stops the trial
-    if reach is None:  # the main reach: the region's first river-routing reach
-        reach = next(r["id"] for r in region.reaches if r.get("kind") == "river-routing")
+    # The main reach: the region's first river-routing reach.
+    reach = next(r["id"] for r in region.reaches if r.get("kind") == "river-routing")
     gauges, _ = river_chain(region_dir, reach)
     hindcast = as_of is not None
 
@@ -705,20 +702,17 @@ def publish(
     if hindcast:
         index["hindcast"] = {"as_of": utc(now), "inputs": forecast.HINDCAST_NOTE}
     # What is drawn over the water: X2, the stations' readings (fdmr_runner.overlays).
-    try:
-        if hindcast:
-            raise _Skip
-        from . import overlays
+    if not hindcast:
+        try:
+            from . import overlays
 
-        ov = overlays.build(region_dir, cdir, index, store, int(time.time()))
-        if ov is not None:
-            (cdir / "overlays.json").write_text(json.dumps(ov, separators=(",", ":"), allow_nan=False), encoding="utf-8")
-            index["overlays"] = "overlays.json"
-    except _Skip:
-        pass
-    except Exception as e:  # the water is published whatever happens to its overlays
-        print(f"overlays FAILED {e}", flush=True)
-        problems.append({"step": "overlays", "error": str(e)[:300]})
+            ov = overlays.build(region_dir, cdir, index, store, int(time.time()))
+            if ov is not None:
+                (cdir / "overlays.json").write_text(json.dumps(ov, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+                index["overlays"] = "overlays.json"
+        except Exception as e:  # the water is published whatever happens to its overlays
+            print(f"overlays FAILED {e}", flush=True)
+            problems.append({"step": "overlays", "error": str(e)[:300]})
     # The sturgeon forecast (fdmr_runner.fishing, issue #19): the region's
     # published-evidence rules applied to this cycle's water.
     if not hindcast:
@@ -744,11 +738,13 @@ def publish(
             print(f"blooms FAILED {e}", flush=True)
             problems.append({"step": "bloom forecast", "error": str(e)[:300]})
     # The last fetch's own account of what it could not get (fdmr_runner.fetch).
-    fs = store.path.parent / f"fetch-status-{index['region']}.json" if store.path.name != ":memory:" else None
+    # Both are kept beside the store; a store in memory has neither, nor a ledger.
+    beside = store.folder
+    fs = beside / f"fetch-status-{index['region']}.json" if beside else None
     if fs and fs.exists():
         index["fetch_status"] = json.loads(fs.read_text(encoding="utf-8"))
     # The cycle's own steps before this one, as cycle.sh recorded them (runner/schedule).
-    cs = store.path.parent / f"cycle-steps-{index['region']}.json" if store.path.name != ":memory:" else None
+    cs = beside / f"cycle-steps-{index['region']}.json" if beside else None
     if cs and cs.exists() and not hindcast:
         try:
             steps = json.loads(cs.read_text(encoding="utf-8"))
@@ -758,11 +754,11 @@ def publish(
             problems.append({"step": "cycle steps", "error": f"unreadable: {e}"})
     # The prediction ledger (fdmr_runner.ledger): this cycle's predictions kept
     # when due, and every kept prediction scored against what was measured.
-    if store.path.name != ":memory:" and not hindcast:
+    if beside and not hindcast:
         try:
             from . import ledger
 
-            skill = ledger.run(region_dir, cdir, index, store, store.path.parent / "ledger" / f"{index['region']}.sqlite", int(time.time()))
+            skill = ledger.run(region_dir, cdir, index, store, beside / "ledger" / f"{index['region']}.sqlite", int(time.time()))
             (cdir / "skill.json").write_text(json.dumps(skill, separators=(",", ":"), allow_nan=False), encoding="utf-8")
             index["skill"] = "skill.json"
             print(f"ledger: kept {skill['kept_this_cycle']} values; {skill['cycles']} cycles scored", flush=True)

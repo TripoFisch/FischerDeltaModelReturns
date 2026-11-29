@@ -723,19 +723,6 @@ impl MeshTracer {
             })
             .collect()
     }
-
-    /// Speed at every node at the current time, m/s (for colouring the water).
-    #[must_use]
-    pub fn speeds(&self) -> Vec<f32> {
-        self.conditions(self.time).map_or_else(Vec::new, |now| {
-            #[allow(clippy::cast_possible_truncation)]
-            now.u
-                .iter()
-                .zip(&now.v)
-                .map(|(u, v)| u.hypot(*v) as f32)
-                .collect()
-        })
-    }
 }
 
 #[cfg(test)]

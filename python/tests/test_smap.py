@@ -38,8 +38,8 @@ def test_fetch_reads_only_the_areas_cells_and_stores_each_period():
     asked = []
 
     class Client:
-        def get_json(self, url):
-            return {"feed": {"entry": [{"time_start": "2026-11-24T21:00:00Z", "time_end": "2026-11-25T00:00:00Z", "links": [{"href": "https://opendap.earthdata.example/g1"}]}]}}
+        def get_page(self, url, search_after):
+            return {"feed": {"entry": [{"time_start": "2026-11-24T21:00:00Z", "time_end": "2026-11-25T00:00:00Z", "links": [{"href": "https://opendap.earthdata.example/g1"}]}]}}, None
 
     def get(url, token):
         asked.append(url)

@@ -16,9 +16,9 @@ def test_ocean_file_rows_become_temperature_and_salinity_oldest_first():
 
 def test_overlay_fetch_asks_cdec_only_for_its_own_sensors():
     from fdmr_adapters import cdec
-    from fdmr_runner import overlays
+    from fdmr_runner import fetch
 
-    groups = overlays.fetch_groups({"default_source": "cdec", "stations": [{"site": "ABC"}, {"site": "SCQC1", "source": "ndbc"}]})
+    groups = fetch.cdec_groups({"default_source": "cdec", "stations": [{"site": "ABC"}, {"site": "SCQC1", "source": "ndbc"}]})
     assert groups and all(p in cdec.SENSORS for _, _, ps in groups for p in ps)
     assert all("SCQC1" not in sites for _, sites, _ in groups)
 

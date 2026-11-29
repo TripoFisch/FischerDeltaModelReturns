@@ -14,12 +14,12 @@ References: ref:openet, and the method: ref:melton2022openet (references.toml).
 from __future__ import annotations
 
 import time
-from calendar import timegm
 from pathlib import Path
 
 from fdmr_store import Store, Value
 
 from . import http
+from .units import iso_utc
 
 SOURCE = "openet"
 URL = "https://openet-api.org/raster/timeseries/polygon"
@@ -53,5 +53,5 @@ class OpenEtAdapter:
         rows = self.post({"date_range": [day(t0), day(end)], "interval": "daily", "geometry": outline(area),
                           "model": "Ensemble", "variable": "ET", "reference_et": "gridMET", "reducer": "mean",
                           "units": "mm", "file_format": "JSON"}, self.key)
-        vals = [Value(timegm(time.strptime(r["time"][:10], "%Y-%m-%d")), float(r["et"]), None) for r in rows if r.get("et") is not None]
+        vals = [Value(iso_utc(r["time"][:10]), float(r["et"]), None) for r in rows if r.get("et") is not None]
         return self.store.put_values(SOURCE, area["site"], "evapotranspiration", "mm", vals) if vals else 0

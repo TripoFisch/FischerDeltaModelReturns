@@ -77,6 +77,14 @@ def test_fetch_many_splits_stations_and_sensors():
     assert "Stations=MAL,HOL" in client.urls[0] and "SensorNums=100,61,27" in client.urls[0]
 
 
+def test_fetch_many_refuses_two_parameters_on_one_sensor_number():
+    # reservoir_outflow and net_outflow are both sensor 23: the rows could not say which.
+    client = Client([[]])
+    with pytest.raises(ValueError, match="net_outflow, reservoir_outflow"):
+        cdec.CdecAdapter(Store(), client).fetch_many(["DTO", "ORO"], ["reservoir_outflow", "net_outflow"], 0, 86_400)
+    assert client.urls == []
+
+
 def test_end_asks_for_the_whole_last_day():
     # 25 Nov 2026 13:00 PST: CDEC must be asked to the 26th, or the 25th's
     # readings after midnight are never returned.

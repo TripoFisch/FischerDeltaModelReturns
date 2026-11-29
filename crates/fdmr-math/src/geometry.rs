@@ -65,52 +65,6 @@ pub fn fit_power_law(q: &[f64], y: &[f64]) -> Option<Fit> {
     })
 }
 
-/// A cross-section's shape as a function of flow.
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct HydraulicGeometry {
-    /// Cross-section area, m², against flow, m³/s.
-    pub area: PowerLaw,
-    /// Top width, m, against flow, m³/s.
-    pub width: PowerLaw,
-}
-
-impl HydraulicGeometry {
-    /// Fit from field measurements: flow (m³/s), area (m²) and width (m).
-    #[must_use]
-    pub fn fit(flow: &[f64], area: &[f64], width: &[f64]) -> Option<(Self, Fit, Fit)> {
-        let fa = fit_power_law(flow, area)?;
-        let fw = fit_power_law(flow, width)?;
-        Some((
-            Self {
-                area: fa.law,
-                width: fw.law,
-            },
-            fa,
-            fw,
-        ))
-    }
-
-    #[must_use]
-    pub fn area(&self, q: f64) -> f64 {
-        self.area.eval(q)
-    }
-    #[must_use]
-    pub fn width(&self, q: f64) -> f64 {
-        self.width.eval(q)
-    }
-    /// Mean depth = area / width, m.
-    #[must_use]
-    pub fn depth(&self, q: f64) -> f64 {
-        self.area(q) / self.width(q)
-    }
-    /// Mean water velocity = flow / area, m/s: the speed a pollutant travels at
-    /// (specification section 7.1), not the speed of a flood wave.
-    #[must_use]
-    pub fn velocity(&self, q: f64) -> f64 {
-        q / self.area(q)
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -130,20 +84,5 @@ mod tests {
         assert!(fit_power_law(&[100.0, 100.0], &[1.0, 2.0]).is_none());
         let f = fit_power_law(&[-1.0, 10.0, 100.0], &[5.0, 2.0, 4.0]).unwrap();
         assert_eq!(f.n, 2);
-    }
-
-    #[test]
-    fn velocity_depth_and_width_are_consistent() {
-        // Exponents that obey continuity: width b + depth f + velocity m = 1.
-        let g = HydraulicGeometry {
-            area: PowerLaw { a: 2.0, b: 0.7 },
-            width: PowerLaw { a: 8.0, b: 0.25 },
-        };
-        let q = 300.0;
-        let (a, w, d, u) = (g.area(q), g.width(q), g.depth(q), g.velocity(q));
-        assert!((w * d - a).abs() < 1e-9 * a);
-        assert!((u * a - q).abs() < 1e-9 * q);
-        // Velocity grows with flow here, as exponent 1 - 0.7 = 0.3.
-        assert!(g.velocity(600.0) > u);
     }
 }

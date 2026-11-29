@@ -43,21 +43,6 @@ from fdmr_plugins.fvcom.mesh import Locator
 STEP_DEG = 0.0002  # sample channel lines about every 20 m to find where they enter the mesh
 
 
-def _midpoint(line: list[list[float]]) -> tuple[float, float]:
-    """The point halfway along a polyline (lon, lat), by length in degrees scaled for latitude."""
-    pts = np.asarray(line, dtype=float)
-    k = np.cos(np.radians(pts[:, 1].mean()))
-    seg = np.hypot(np.diff(pts[:, 0]) * k, np.diff(pts[:, 1]))
-    if seg.sum() == 0:
-        return float(pts[0, 0]), float(pts[0, 1])
-    s = np.concatenate([[0], np.cumsum(seg)])
-    half = s[-1] / 2
-    i = min(int(np.searchsorted(s, half)) - 1, len(seg) - 1)
-    i = max(i, 0)
-    f = (half - s[i]) / seg[i] if seg[i] > 0 else 0.0
-    return float(pts[i, 0] + f * (pts[i + 1, 0] - pts[i, 0])), float(pts[i, 1] + f * (pts[i + 1, 1] - pts[i, 1]))
-
-
 def sample(line: list[list[float]]) -> tuple[np.ndarray, np.ndarray]:
     """Points along a polyline about every STEP_DEG, and each one's place along
     it (0 at its first point, 1 at its last, by length)."""

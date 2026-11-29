@@ -49,7 +49,7 @@ In the model runner, as the `fdmr` user:
 ./build_dsm2.sh heclib dsm2     # chosen stages only
 ```
 
-Stages: `sources`, `heclib`, `klu`, `loki`, `hdf5`, `boost`, `dsm2`. Each stage skips itself when its output exists; delete that output to rebuild it. Everything goes under `/srv/fdmr-data/dsm2`, or `$FDMR_DSM2_ROOT` if set.
+Stages: `sources`, `heclib`, `klu`, `loki`, `hdf5`, `boost`, `dsm2`, `dsstool`. Each stage skips itself when its output exists; delete that output to rebuild it. Everything goes under `/srv/fdmr-data/dsm2`, or `$FDMR_DSM2_ROOT` if set.
 
 ## Requirements
 

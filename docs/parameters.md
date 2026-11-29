@@ -315,36 +315,35 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/canals.py:32](../python/fdmr_runner/canals.py#L32) | `SNAP_M` | `30.0` | ends of a source's pieces closer than this join |
 | [python/fdmr_runner/canals.py:35](../python/fdmr_runner/canals.py#L35) | `STEP_S` | `3600` | Published steps, s. The pumping behind the flow is measured daily and the water's quality changes over hours, so hourly is ample and keeps the files small. |
 | [python/fdmr_runner/canals.py:37](../python/fdmr_runner/canals.py#L37) | `BOX_DEG` | `0.2` | NHD is searched in the box around a canal's points, widened by this |
-| [python/fdmr_runner/delta.py:47](../python/fdmr_runner/delta.py#L47) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
-| [python/fdmr_runner/delta.py:48](../python/fdmr_runner/delta.py#L48) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/delta.py:51](../python/fdmr_runner/delta.py#L51) | `BLEND` | `96` | forecasts join the measured series over a day |
-| [python/fdmr_runner/delta.py:250](../python/fdmr_runner/delta.py#L250) | `TO_DSS_M3S_CFS` | `0.3048**3` | m3/s per cfs |
+| [python/fdmr_runner/delta.py:48](../python/fdmr_runner/delta.py#L48) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
+| [python/fdmr_runner/delta.py:49](../python/fdmr_runner/delta.py#L49) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/delta.py:52](../python/fdmr_runner/delta.py#L52) | `BLEND` | `96` | forecasts join the measured series over a day |
 | [python/fdmr_runner/experiment.py:57](../python/fdmr_runner/experiment.py#L57) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/experiment.py:58](../python/fdmr_runner/experiment.py#L58) | `STEP` | `900` | s: DWR's station output, 15 minutes |
 | [python/fdmr_runner/experiment.py:59](../python/fdmr_runner/experiment.py#L59) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |
-| [python/fdmr_runner/fetch.py:74](../python/fdmr_runner/fetch.py#L74) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/fetch.py:80](../python/fdmr_runner/fetch.py#L80) | `MIN_FRESH_S` | `2 * 3600` | an hourly source is not asked again within this, whatever --fresh says |
-| [python/fdmr_runner/fetch.py:81](../python/fdmr_runner/fetch.py#L81) | `ARCHIVE_EVERY_S` | `20 * 3600` | a source updated about daily is asked at most this often |
-| [python/fdmr_runner/fetch.py:82](../python/fdmr_runner/fetch.py#L82) | `OBSERVED_DAYS` | `21` | the map's and the Bay's stations: the last three weeks |
-| [python/fdmr_runner/fetch.py:83](../python/fdmr_runner/fetch.py#L83) | `TIDE_LEVEL_DAYS` | `35` | a tide gauge's levels: 30 days of tide residual, and some |
-| [python/fdmr_runner/fetch.py:84](../python/fdmr_runner/fetch.py#L84) | `SWOT_EVERY_S` | `12 * 3600` | SWOT's passes come days apart: asked at most twice a day |
-| [python/fdmr_runner/fetch.py:85](../python/fdmr_runner/fetch.py#L85) | `SWOT_DAYS` | `60` |  |
-| [python/fdmr_runner/fetch.py:86](../python/fdmr_runner/fetch.py#L86) | `LAND_DAYS` | `14` | soil moisture, rain and snowmelt: the last fortnight |
-| [python/fdmr_runner/fetch.py:87](../python/fdmr_runner/fetch.py#L87) | `OPENET_DAYS` | `60` |  |
-| [python/fdmr_runner/fetch.py:88](../python/fdmr_runner/fetch.py#L88) | `SEA_LEVEL_DAYS` | `40` |  |
-| [python/fdmr_runner/fetch.py:89](../python/fdmr_runner/fetch.py#L89) | `SEA_LEVEL_ASK_DAYS` | `10` | the server refuses a longer window over a box |
-| [python/fdmr_runner/fetch.py:90](../python/fdmr_runner/fetch.py#L90) | `NWS_OBSERVED_DAYS` | `7` | the Weather Service's observations: its last week |
+| [python/fdmr_runner/fetch.py:79](../python/fdmr_runner/fetch.py#L79) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/fetch.py:85](../python/fdmr_runner/fetch.py#L85) | `MIN_FRESH_S` | `2 * 3600` | an hourly source is not asked again within this, whatever --fresh says |
+| [python/fdmr_runner/fetch.py:86](../python/fdmr_runner/fetch.py#L86) | `ARCHIVE_EVERY_S` | `20 * 3600` | a source updated about daily is asked at most this often |
+| [python/fdmr_runner/fetch.py:87](../python/fdmr_runner/fetch.py#L87) | `OBSERVED_DAYS` | `21` | the map's and the Bay's stations: the last three weeks |
+| [python/fdmr_runner/fetch.py:88](../python/fdmr_runner/fetch.py#L88) | `TIDE_LEVEL_DAYS` | `35` | a tide gauge's levels: 30 days of tide residual, and some |
+| [python/fdmr_runner/fetch.py:89](../python/fdmr_runner/fetch.py#L89) | `SWOT_EVERY_S` | `12 * 3600` | SWOT's passes come days apart: asked at most twice a day |
+| [python/fdmr_runner/fetch.py:90](../python/fdmr_runner/fetch.py#L90) | `SWOT_DAYS` | `60` |  |
+| [python/fdmr_runner/fetch.py:91](../python/fdmr_runner/fetch.py#L91) | `LAND_DAYS` | `14` | soil moisture, rain and snowmelt: the last fortnight |
+| [python/fdmr_runner/fetch.py:92](../python/fdmr_runner/fetch.py#L92) | `OPENET_DAYS` | `60` |  |
+| [python/fdmr_runner/fetch.py:93](../python/fdmr_runner/fetch.py#L93) | `SEA_LEVEL_DAYS` | `40` |  |
+| [python/fdmr_runner/fetch.py:94](../python/fdmr_runner/fetch.py#L94) | `SEA_LEVEL_ASK_DAYS` | `10` | the server refuses a longer window over a box |
+| [python/fdmr_runner/fetch.py:95](../python/fdmr_runner/fetch.py#L95) | `NWS_OBSERVED_DAYS` | `7` | the Weather Service's observations: its last week |
 | [python/fdmr_runner/fishing.py:34](../python/fdmr_runner/fishing.py#L34) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/geometry.py:31](../python/fdmr_runner/geometry.py#L31) | `MAX_SNAP_M` | `300` | a station placed by its coordinates must lie this close to the river |
-| [python/fdmr_runner/geometry.py:37](../python/fdmr_runner/geometry.py#L37) | `TRACE_KM` | `1500` | Building a reach's centreline from the national hydrography (NLDI), once, when a region is set up (FDMR's choices, generous: a trace past the river's end is cut where the reach ends). how far downstream a reach's line is traced, km |
-| [python/fdmr_runner/geometry.py:38](../python/fdmr_runner/geometry.py#L38) | `JOIN_TRACE_KM` | `400` | how far downstream a tributary is traced to find where it joins, km |
-| [python/fdmr_runner/geometry.py:39](../python/fdmr_runner/geometry.py#L39) | `JOIN_AFTER_M` | `500` | a tributary joins no nearer its own start than this, m |
-| [python/fdmr_runner/geometry.py:40](../python/fdmr_runner/geometry.py#L40) | `JOIN_WITHIN_M` | `150` | it joins where it comes within this of the reach's centreline, m |
+| [python/fdmr_runner/geometry.py:32](../python/fdmr_runner/geometry.py#L32) | `MAX_SNAP_M` | `300` | a station placed by its coordinates must lie this close to the river |
+| [python/fdmr_runner/geometry.py:38](../python/fdmr_runner/geometry.py#L38) | `TRACE_KM` | `1500` | Building a reach's centreline from the national hydrography (NLDI), once, when a region is set up (FDMR's choices, generous: a trace past the river's end is cut where the reach ends). how far downstream a reach's line is traced, km |
+| [python/fdmr_runner/geometry.py:39](../python/fdmr_runner/geometry.py#L39) | `JOIN_TRACE_KM` | `400` | how far downstream a tributary is traced to find where it joins, km |
+| [python/fdmr_runner/geometry.py:40](../python/fdmr_runner/geometry.py#L40) | `JOIN_AFTER_M` | `500` | a tributary joins no nearer its own start than this, m |
+| [python/fdmr_runner/geometry.py:41](../python/fdmr_runner/geometry.py#L41) | `JOIN_WITHIN_M` | `150` | it joins where it comes within this of the reach's centreline, m |
 | [python/fdmr_runner/handoff.py:43](../python/fdmr_runner/handoff.py#L43) | `STEP_DEG` | `0.0002` | sample channel lines about every 20 m to find where they enter the mesh |
-| [python/fdmr_runner/land.py:38](../python/fdmr_runner/land.py#L38) | `MATCH_S` | `600` | a band and its airport count as the same pass within this |
-| [python/fdmr_runner/land.py:39](../python/fdmr_runner/land.py#L39) | `POINT_SPACING_M` | `200.0` | centreline points kept for the bands, about this far apart |
-| [python/fdmr_runner/land.py:45](../python/fdmr_runner/land.py#L45) | `DAY_HOURS` | `(8, 17)` | Local solar hours counted as day and as night when comparing the land's temperature with the airport's (FDMR's choice: well clear of the hours around sunrise and sunset, when the land heats and cools fastest). from 08:00 to 17:00 local solar time |
-| [python/fdmr_runner/land.py:46](../python/fdmr_runner/land.py#L46) | `NIGHT_HOURS` | `(20, 5)` | from 20:00 to 05:00 |
+| [python/fdmr_runner/land.py:36](../python/fdmr_runner/land.py#L36) | `MATCH_S` | `600` | a band and its airport count as the same pass within this |
+| [python/fdmr_runner/land.py:37](../python/fdmr_runner/land.py#L37) | `POINT_SPACING_M` | `200.0` | centreline points kept for the bands, about this far apart |
+| [python/fdmr_runner/land.py:43](../python/fdmr_runner/land.py#L43) | `DAY_HOURS` | `(8, 17)` | Local solar hours counted as day and as night when comparing the land's temperature with the airport's (FDMR's choice: well clear of the hours around sunrise and sunset, when the land heats and cools fastest). from 08:00 to 17:00 local solar time |
+| [python/fdmr_runner/land.py:44](../python/fdmr_runner/land.py#L44) | `NIGHT_HOURS` | `(20, 5)` | from 20:00 to 05:00 |
 | [python/fdmr_runner/ledger.py:42](../python/fdmr_runner/ledger.py#L42) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/ledger.py:45](../python/fdmr_runner/ledger.py#L45) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
 | [python/fdmr_runner/ledger.py:46](../python/fdmr_runner/ledger.py#L46) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
@@ -377,18 +376,18 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/pool_water.py:36](../python/fdmr_runner/pool_water.py#L36) | `POINT_SPACING_M` | `60.0` | one point per 60 m x 60 m: dots on water, never more than the eye resolves |
 | [python/fdmr_runner/pool_water.py:37](../python/fdmr_runner/pool_water.py#L37) | `MAX_POINTS` | `1500` | per pool: plenty for the particles a pool holds (8 per km2, worker.ts) |
 | [python/fdmr_runner/pool_water.py:39](../python/fdmr_runner/pool_water.py#L39) | `OUTLINE_TOLERANCE_M` | `15.0` | an outline's simplified line keeps within this of the source's |
-| [python/fdmr_runner/publish.py:49](../python/fdmr_runner/publish.py#L49) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
-| [python/fdmr_runner/publish.py:50](../python/fdmr_runner/publish.py#L50) | `STALE_REACH_S` | `13 * 3600` | a linked reach (the Delta, the Bay) older than this, two missed 6-hourly runs, is reported (FDMR's choice) |
-| [python/fdmr_runner/publish.py:51](../python/fdmr_runner/publish.py#L51) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/publish.py:51](../python/fdmr_runner/publish.py#L51) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
+| [python/fdmr_runner/publish.py:52](../python/fdmr_runner/publish.py#L52) | `STALE_REACH_S` | `13 * 3600` | a linked reach (the Delta, the Bay) older than this, two missed 6-hourly runs, is reported (FDMR's choice) |
+| [python/fdmr_runner/publish.py:53](../python/fdmr_runner/publish.py#L53) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/reach_slope.py:26](../python/fdmr_runner/reach_slope.py#L26) | `SNAP_EVERY_M` | `1500.0` | a point every 1.5 km along a named-flowline reach: NHDPlus flowlines are a few km long |
 | [python/fdmr_runner/releases.py:36](../python/fdmr_runner/releases.py#L36) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/releases.py:39](../python/fdmr_runner/releases.py#L39) | `REPORT_AGE_DAYS` | `4` | the flood-control report and the release, daily, still used this old: a long weekend (FDMR's choice) |
 | [python/fdmr_runner/releases.py:40](../python/fdmr_runner/releases.py#L40) | `STORAGE_AGE_DAYS` | `2` | the reservoir's storage, reported hourly or daily, still used this old (FDMR's choice) |
-| [python/fdmr_runner/soil.py:35](../python/fdmr_runner/soil.py#L35) | `POINT_SPACING_M` | `2_000.0` | centreline points kept for a corridor: far closer than its 9 km cells |
-| [python/fdmr_runner/soil.py:36](../python/fdmr_runner/soil.py#L36) | `FRESH_S` | `4 * 86_400` | SMAP's Level 4 runs about two days behind |
-| [python/fdmr_runner/soil.py:39](../python/fdmr_runner/soil.py#L39) | `OPENET_AGE_DAYS` | `45` | OpenET's evapotranspiration runs days to weeks behind: shown up to this old (FDMR's choice) |
-| [python/fdmr_runner/soil.py:67](../python/fdmr_runner/soil.py#L67) | `SAMPLE_GRID` | `(3, 2)` | OpenET samples across an area: columns, rows |
-| [python/fdmr_runner/soil.py:68](../python/fdmr_runner/soil.py#L68) | `SAMPLE_SIZE` | `(0.10, 0.08)` | degrees of longitude, latitude: about 8.8 by 8.9 km, 19,000 acres (OpenET allows 50,000 a query) |
+| [python/fdmr_runner/soil.py:33](../python/fdmr_runner/soil.py#L33) | `POINT_SPACING_M` | `2_000.0` | centreline points kept for a corridor: far closer than its 9 km cells |
+| [python/fdmr_runner/soil.py:34](../python/fdmr_runner/soil.py#L34) | `FRESH_S` | `4 * 86_400` | SMAP's Level 4 runs about two days behind |
+| [python/fdmr_runner/soil.py:37](../python/fdmr_runner/soil.py#L37) | `OPENET_AGE_DAYS` | `45` | OpenET's evapotranspiration runs days to weeks behind: shown up to this old (FDMR's choice) |
+| [python/fdmr_runner/soil.py:55](../python/fdmr_runner/soil.py#L55) | `SAMPLE_GRID` | `(3, 2)` | OpenET samples across an area: columns, rows |
+| [python/fdmr_runner/soil.py:56](../python/fdmr_runner/soil.py#L56) | `SAMPLE_SIZE` | `(0.10, 0.08)` | degrees of longitude, latitude: about 8.8 by 8.9 km, 19,000 acres (OpenET allows 50,000 a query) |
 | [python/fdmr_runner/trial.py:38](../python/fdmr_runner/trial.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/water_audit.py:43](../python/fdmr_runner/water_audit.py#L43) | `SAMPLES` | `60` | points inside each area: its coverage to within a few per cent |
 | [python/fdmr_runner/water_audit.py:44](../python/fdmr_runner/water_audit.py#L44) | `MIN_HALF_WIDTH_M` | `30.0` | a channel or river with no published width counts as 60 m wide |
@@ -447,19 +446,16 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/river_routing/model.py:26](../python/fdmr_plugins/river_routing/model.py#L26) | `WAVE_TO_WATER` | `1.5` | a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, [chow1959](references.md#chow1959)); refitted nightly per segment |
 | [python/fdmr_plugins/river_routing/storage.py:29](../python/fdmr_plugins/river_routing/storage.py#L29) | `HEAD_OFF_M` | `0.01` | m: below this velocity head the groyne fields' eddies do not exchange (van Mazijk 1996, p. 217) |
 | [python/fdmr_plugins/river_routing/storage.py:30](../python/fdmr_plugins/river_routing/storage.py#L30) | `HEAD_ON_M` | `0.02` | m: above this they exchange fully (van Mazijk 1996, p. 217) |
-| [python/fdmr_adapters/cdec.py:31](../python/fdmr_adapters/cdec.py#L31) | `PST_TO_UTC` | `8 * 3600` |  |
 | [python/fdmr_adapters/cdec.py:32](../python/fdmr_adapters/cdec.py#L32) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |
-| [python/fdmr_adapters/cdec.py:33](../python/fdmr_adapters/cdec.py#L33) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
-| [python/fdmr_adapters/cdec.py:50](../python/fdmr_adapters/cdec.py#L50) | `MISSING` | `(-9999, -9998, -9997)` | CDEC's markers for a reading that is missing or not reported (seen live: -9999, and -9997 at the Tuolumne below La Grange, 26 Nov 2026). Flow sensors allow negative values (tidal channels run both ways), so the range check alone does not catch them. |
-| [python/fdmr_adapters/cdec_reports.py:37](../python/fdmr_adapters/cdec_reports.py#L37) | `AF` | `1_233.48184` | m3 |
+| [python/fdmr_adapters/cdec.py:48](../python/fdmr_adapters/cdec.py#L48) | `MISSING` | `(-9999, -9998, -9997)` | CDEC's markers for a reading that is missing or not reported (seen live: -9999, and -9997 at the Tuolumne below La Grange, 26 Nov 2026). Flow sensors allow negative values (tidal channels run both ways), so the range check alone does not catch them. |
 | [python/fdmr_adapters/cdec_reports.py:38](../python/fdmr_adapters/cdec_reports.py#L38) | `INCH` | `25.4` | mm |
-| [python/fdmr_adapters/cdec_reports.py:39](../python/fdmr_adapters/cdec_reports.py#L39) | `PST` | `8 * 3600` |  |
-| [python/fdmr_adapters/cnrfc.py:32](../python/fdmr_adapters/cnrfc.py#L32) | `KCFS` | `1000 * 0.3048**3` | thousand cubic feet per second, in m3/s |
-| [python/fdmr_adapters/ecostress.py:55](../python/fdmr_adapters/ecostress.py#L55) | `MIN_LAND_PIXELS` | `100` | about half a square kilometre of clear land |
-| [python/fdmr_adapters/ecostress.py:57](../python/fdmr_adapters/ecostress.py#L57) | `CLOUD_BUFFER` | `5` | pixels (350 m) kept clear of any flagged cloud |
-| [python/fdmr_adapters/ecostress.py:58](../python/fdmr_adapters/ecostress.py#L58) | `PER_RUN` | `12` | new tiles downloaded per fetch at most, newest first, so a backlog never holds up a cycle |
-| [python/fdmr_adapters/ecostress.py:59](../python/fdmr_adapters/ecostress.py#L59) | `KELVIN` | `273.15` |  |
-| [python/fdmr_adapters/ecostress.py:117](../python/fdmr_adapters/ecostress.py#L117) | `RETRY_WAITS_S` | `(5, 20)` | waits before each retry of a download the server failed |
+| [python/fdmr_adapters/cmr.py:23](../python/fdmr_adapters/cmr.py#L23) | `PAGE_SIZE` | `500` | granules an answer holds (CMR allows up to 2,000) |
+| [python/fdmr_adapters/cmr.py:24](../python/fdmr_adapters/cmr.py#L24) | `MAX_PAGES` | `100` | a search running past this many pages stops with an error rather than running on (FDMR's choice) |
+| [python/fdmr_adapters/ecostress.py:52](../python/fdmr_adapters/ecostress.py#L52) | `MIN_LAND_PIXELS` | `100` | about half a square kilometre of clear land |
+| [python/fdmr_adapters/ecostress.py:54](../python/fdmr_adapters/ecostress.py#L54) | `CLOUD_BUFFER` | `5` | pixels (350 m) kept clear of any flagged cloud |
+| [python/fdmr_adapters/ecostress.py:55](../python/fdmr_adapters/ecostress.py#L55) | `PER_RUN` | `12` | new tiles downloaded per fetch at most, newest first, so a backlog never holds up a cycle |
+| [python/fdmr_adapters/ecostress.py:56](../python/fdmr_adapters/ecostress.py#L56) | `KELVIN` | `273.15` |  |
+| [python/fdmr_adapters/ecostress.py:111](../python/fdmr_adapters/ecostress.py#L111) | `RETRY_WAITS_S` | `(5, 20)` | waits before each retry of a download the server failed |
 | [python/fdmr_adapters/geojson.py:14](../python/fdmr_adapters/geojson.py#L14) | `TIMEOUT_S` | `180` | a whole state's centrelines can be tens of megabytes |
 | [python/fdmr_adapters/http.py:33](../python/fdmr_adapters/http.py#L33) | `RETRIED` | `(429, 500, 502, 503, 504)` | answers worth asking again |
 | [python/fdmr_adapters/http.py:34](../python/fdmr_adapters/http.py#L34) | `RETRIES` | `3` | tries after the first (FDMR's choice) |
@@ -468,21 +464,17 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/http.py:37](../python/fdmr_adapters/http.py#L37) | `MAX_TIMEOUTS` | `1` | after a timeout one more try, then give up: a server that does not answer costs a whole timeout each try (FDMR's choice) |
 | [python/fdmr_adapters/nhdplus.py:17](../python/fdmr_adapters/nhdplus.py#L17) | `BATCH` | `80` | COMIDs per request: the filter goes in the URL |
 | [python/fdmr_adapters/noaa_ofs.py:31](../python/fdmr_adapters/noaa_ofs.py#L31) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_adapters/noaa_tides.py:33](../python/fdmr_adapters/noaa_tides.py#L33) | `CHUNK_DAYS` | `30` | the API serves 15-minute predictions, and 6-minute readings, a month at a time |
+| [python/fdmr_adapters/noaa_tides.py:32](../python/fdmr_adapters/noaa_tides.py#L32) | `CHUNK_DAYS` | `30` | the API serves 15-minute predictions, and 6-minute readings, a month at a time |
 | [python/fdmr_adapters/nws_precip.py:27](../python/fdmr_adapters/nws_precip.py#L27) | `INCH_MM` | `25.4` |  |
 | [python/fdmr_adapters/nws_precip.py:28](../python/fdmr_adapters/nws_precip.py#L28) | `EARTH_R` | `6_371_200.0` | the grid's own sphere (its crs attribute) |
-| [python/fdmr_adapters/opera.py:36](../python/fdmr_adapters/opera.py#L36) | `NOT_SEEN` | `255` |  |
-| [python/fdmr_adapters/opera.py:37](../python/fdmr_adapters/opera.py#L37) | `PER_RUN` | `24` | tiles downloaded per fetch at most, newest first |
-| [python/fdmr_adapters/rws.py:52](../python/fdmr_adapters/rws.py#L52) | `BAD_QUALITY` | `50` | codes above this are gaps |
-| [python/fdmr_adapters/smap.py:48](../python/fdmr_adapters/smap.py#L48) | `PER_RUN` | `48` | three-hour periods read per fetch at most (six days) |
-| [python/fdmr_adapters/smap.py:49](../python/fdmr_adapters/smap.py#L49) | `FILL` | `-9000.0` | SMAP marks no value with -9999 |
+| [python/fdmr_adapters/opera.py:32](../python/fdmr_adapters/opera.py#L32) | `NOT_SEEN` | `255` |  |
+| [python/fdmr_adapters/opera.py:33](../python/fdmr_adapters/opera.py#L33) | `PER_RUN` | `24` | tiles downloaded per fetch at most, newest first |
+| [python/fdmr_adapters/rws.py:53](../python/fdmr_adapters/rws.py#L53) | `BAD_QUALITY` | `50` | codes above this are gaps |
+| [python/fdmr_adapters/smap.py:46](../python/fdmr_adapters/smap.py#L46) | `PER_RUN` | `48` | three-hour periods read per fetch at most (six days) |
+| [python/fdmr_adapters/smap.py:47](../python/fdmr_adapters/smap.py#L47) | `FILL` | `-9000.0` | SMAP marks no value with -9999 |
 | [python/fdmr_adapters/snodas.py:38](../python/fdmr_adapters/snodas.py#L38) | `NO_DATA` | `-9999` |  |
-| [python/fdmr_adapters/usace_spk.py:32](../python/fdmr_adapters/usace_spk.py#L32) | `AF` | `1_233.48184` |  |
-| [python/fdmr_adapters/usace_spk.py:33](../python/fdmr_adapters/usace_spk.py#L33) | `PST` | `8 * 3600` |  |
-| [python/fdmr_adapters/usbr_cvo.py:34](../python/fdmr_adapters/usbr_cvo.py#L34) | `PST_TO_UTC` | `8 * 3600` |  |
-| [python/fdmr_adapters/usbr_cvo.py:35](../python/fdmr_adapters/usbr_cvo.py#L35) | `CFS` | `0.3048**3` |  |
-| [python/fdmr_adapters/usgs.py:40](../python/fdmr_adapters/usgs.py#L40) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
-| [python/fdmr_adapters/usgs.py:57](../python/fdmr_adapters/usgs.py#L57) | `PST_TO_UTC` | `8 * 3600` |  |
+| [python/fdmr_adapters/units.py:21](../python/fdmr_adapters/units.py#L21) | `FT` | `0.3048` | m in an international foot, exact (1959) |
+| [python/fdmr_adapters/units.py:25](../python/fdmr_adapters/units.py#L25) | `PST` | `8 * 3600` | s that Pacific Standard Time runs behind UTC |
 | [crates/fdmr-compute/src/lib.rs:29](../crates/fdmr-compute/src/lib.rs#L29) | `MAX_DT` | `60.0` | Largest time step the engine takes, s. |
 | [crates/fdmr-compute/src/mesh/mod.rs:39](../crates/fdmr-compute/src/mesh/mod.rs#L39) | `MIN_DEPTH` | `0.1` | Water shallower than this, m, does not move parcels (dry or drying). |
 | [crates/fdmr-compute/src/network/pools.rs:98](../crates/fdmr-compute/src/network/pools.rs#L98) | `M_PER_DEG` | `111_195.0` | Metres per degree of latitude (mean Earth radius 6371 km). |

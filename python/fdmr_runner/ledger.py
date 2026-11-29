@@ -268,7 +268,7 @@ def score(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAY
         preds = db.execute("SELECT cycle, kind, t, value FROM predictions WHERE point=? AND t>=? AND t<=?", (pid, t_from, now)).fetchall()
         if not preds:
             continue
-        vs = [(v.t, v.value) for v in store.values(source, site, parameter, t_from - 30 * 86_400, now + MATCH_S) if v.value is not None]
+        vs = [(v.t, v.value) for v in store.values(source, site, parameter, t_from - 30 * 86_400, now + MATCH_S, present=True)]
         if not vs:
             continue
         mt = np.array([t for t, _ in vs])

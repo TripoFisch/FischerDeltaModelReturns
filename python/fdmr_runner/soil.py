@@ -22,14 +22,12 @@ ground and heavy rain or melt, before any use as an input.
 
 from __future__ import annotations
 
-import json
-import math
 from pathlib import Path
 
 from fdmr_adapters import nws_precip, openet, smap, snodas
 from fdmr_store import Store
 
-from .region import load_region
+from .region import load_region, river_points
 
 SOURCE = smap.SOURCE
 POINT_SPACING_M = 2_000.0  # centreline points kept for a corridor: far closer than its 9 km cells
@@ -47,17 +45,7 @@ def areas(region_dir: Path) -> list[dict]:
     if not cfg:
         return []
     out = []
-    reaches = [r["id"] for r in load_region(region_dir).reaches if r.get("kind") == "river-routing"]
-    for reach in reaches:
-        path = region_dir / f"{reach}.json"
-        if not path.exists():
-            continue
-        c = json.loads(path.read_text(encoding="utf-8"))
-        keep, last = [], -math.inf
-        for (lo, la), x in zip(c["coords"], c["chainage_m"]):
-            if x - last >= POINT_SPACING_M:
-                keep.append((lo, la))
-                last = x
+    for reach, keep in river_points(region_dir, POINT_SPACING_M).items():
         out.append({"site": f"river:{reach}", "points": keep, "radius_m": float(cfg.get("corridor_m", 10_000.0))})
     for a in cfg.get("areas", []):
         out.append({"site": f"area:{a['name']}", "box": list(a["box"])})
@@ -83,13 +71,8 @@ def openet_samples(area: dict) -> list[dict]:
     return out
 
 
-def _latest(store: Store, site: str, p: str, t0: int, t1: int):
-    vs = [v for v in store.values(SOURCE, site, p, t0, t1) if v.value is not None]
-    return vs[-1] if vs else None
-
-
 def _sum(store: Store, source: str, site: str, p: str, t0: int, t1: int) -> tuple[float, int]:
-    vs = [v.value for v in store.values(source, site, p, t0, t1) if v.value is not None]
+    vs = [v.value for v in store.values(source, site, p, t0, t1, present=True)]
     return float(sum(vs)), len(vs)
 
 
@@ -131,16 +114,16 @@ def summary(region_dir: Path, store: Store, now: int) -> dict | None:
         return None
     rows = []
     for a in al:
-        rz = _latest(store, a["site"], "soil_moisture_rootzone", now - FRESH_S, now + 1)
+        rz = store.last_value(SOURCE, a["site"], "soil_moisture_rootzone", now - FRESH_S, now + 1)
         if rz is None:
             continue
         row = {"site": a["site"], "t": rz.t, "rootzone": round(rz.value, 3)}
         for p, k, nd in (("soil_moisture_surface", "surface", 3), ("soil_wetness_rootzone", "wetness", 3),
                          ("soil_moisture_rootzone_percentile", "percentile", 1)):
-            v = _latest(store, a["site"], p, rz.t, rz.t + 1)
+            v = store.last_value(SOURCE, a["site"], p, rz.t, rz.t + 1)
             if v is not None:
                 row[k] = round(v.value, nd)
-        week = _latest(store, a["site"], "soil_moisture_rootzone", rz.t - 7 * 86_400 - 3 * 3600, rz.t - 7 * 86_400 + 1)
+        week = store.last_value(SOURCE, a["site"], "soil_moisture_rootzone", rz.t - 7 * 86_400 - 3 * 3600, rz.t - 7 * 86_400 + 1)
         if week is not None:
             row["rootzone_change_7d"] = round(rz.value - week.value, 3)
         row.update(water_in(store, a["site"], now))

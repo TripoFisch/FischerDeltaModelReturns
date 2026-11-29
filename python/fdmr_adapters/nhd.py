@@ -17,7 +17,7 @@ from __future__ import annotations
 import urllib.parse
 
 from . import http
-from .lines import keyed, line_between  # noqa: F401  (line_between: the walk along the pieces)
+from .lines import keyed
 
 URL = "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6/query"
 # Waterbody - Large Scale: lakes, ponds, reservoirs, flooded areas, as outlines.

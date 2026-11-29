@@ -158,16 +158,14 @@ def cnrfc_forecast(store, fc: dict, t0: int, step: int, n: int, now: int, end: i
     step, n), or None: live, the latest fetched; in a hindcast, the issue that
     was in force at `now`, if it was archived (`fc["group"]`). One rule for
     the rivers and the Delta (#74)."""
-    from pathlib import Path
-
     from fdmr_adapters import cnrfc
 
     if not hindcast:
         fv = store.values(cnrfc.SOURCE, fc["point"], "discharge", now - 86_400, end + 86_400)
         return on_grid([(v.t, v.value) for v in fv], t0, step, n) if fv else None
-    if store.path.name == ":memory:" or not fc.get("group"):
+    if store.folder is None or not fc.get("group"):  # the archive is kept beside the store
         return None
-    zb = cnrfc.archived_issue(Path(store.path).parent / "cnrfc-issues", fc["group"], now)
+    zb = cnrfc.archived_issue(store.folder / "cnrfc-issues", fc["group"], now)
     if not zb:
         return None
     _, got = cnrfc.parse(zb, [fc["point"]])

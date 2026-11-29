@@ -37,6 +37,7 @@ from datetime import datetime, timedelta, timezone
 from fdmr_store import Store, Value
 
 from . import http
+from .units import iso_utc
 
 BASE = "https://ddapi20-waterwebservices.rijkswaterstaat.nl"
 SOURCE = "rws"
@@ -61,10 +62,6 @@ def stamp(t: int) -> str:
     return datetime.fromtimestamp(t, MET).strftime("%Y-%m-%dT%H:%M:%S.000+01:00")
 
 
-def to_epoch(s: str) -> int:
-    return int(datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp())
-
-
 def parse(reply: dict | None, factor: float, depth_cm: float | None = None) -> list[Value]:
     """The usable values of an OphalenWaarnemingen reply, in time order."""
     if not reply:
@@ -86,7 +83,7 @@ def parse(reply: dict | None, factor: float, depth_cm: float | None = None) -> l
                         continue
                 except (TypeError, ValueError):
                     continue
-            t = to_epoch(m["Tijdstip"])
+            t = iso_utc(m["Tijdstip"])
             out[t] = Value(t=t, value=float(v) * factor, qualifier=f"{md.get('Statuswaarde', '')}:{code}")
     return [out[t] for t in sorted(out)]
 
