@@ -242,6 +242,18 @@ Where a network reach meets a mesh reach that covers some of its water (the Delt
 
 The model runner makes the mesh's flow through its edges by each cut equal the network's flow in that channel at the cut, hour by hour, and the mesh's water quality meet the network's there (specification 7.4; published as the mesh reach's `outflow_correction` and `quality_seam`).
 
+Where two mesh reaches meet along a line (the Bay and the coast, #113; `fdmr_plugins.meshjoin`), each mesh's geometry lists its edges on the line under the other's id, and the two lists are the same edges, node for node, in one plane (the coastal mesh's `x`, `y` are the Bay mesh's own coordinates). The join is listed for the record:
+
+```json
+{ "from": "bay", "to": "coast", "meshes": true, "edges": 65, "shared": 62 }
+```
+
+- `edges`: the inner mesh's edges on the line; `shared`: those the outer mesh has too, at the same places. At the line's ends, where each model draws its own coastline, an edge may have no partner: what crosses it enters the other mesh at the nearest place on it, within 5 km.
+
+A parcel or flow particle crossing an edge on the line enters the other mesh at the same point. The model runner makes the outer mesh's flow across each part of the line the inner's, hour by hour, and its water quality meet the inner's along it (specification 7.4; published as the coastal reach's `join_correction`, `quality_seam` and `overlap`).
+
+A coastal reach (kind `coastal-field`) is a mesh reach like the Bay's. Its `u`, `v`, `temperature` and `salinity` are those of the water carried, the top 100 m or the whole depth where shallower (regions/<id>/coast.toml `upper_m`), and its `depth_m` and `depth` that water's depth; its layers are thirds of that water. Its fields are its model's 3-hourly output filled to each hour (`fdmr_plugins.roms.fields`).
+
 Where a network's pumps feed canals (a reach of kind `canal-network`), the join lists `outlets` instead:
 
 ```json

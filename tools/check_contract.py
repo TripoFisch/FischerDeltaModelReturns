@@ -57,6 +57,7 @@ EXTERNAL_MODELS = {
     "dsm2-qual-heat": "California DWR's DSM2 QUAL",
     "gtm-cohesive-settled-bed": "California DWR's DSM2 GTM, with FDMR's sediment patch",
     "noaa-fvcom-forecast": "NOAA's SFBOFS (FVCOM)",
+    "noaa-roms-forecast": "NOAA's WCOFS (ROMS)",
 }
 
 # A reach's kind (region.toml) and the block type it is (docs/contract.md, section 6).
@@ -64,6 +65,7 @@ KIND_TYPE = {
     "river-routing": "river-reach",
     "1d-tidal-network": "tidal-network",
     "2d-field": "bay",
+    "coastal-field": "shelf",
     "canal-network": "canal",
 }
 

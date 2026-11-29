@@ -215,6 +215,35 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                      "softening empirical, FDMR: judged every cycle on stations left out of the spread (fdmr_runner.bay)",
                                      "fdmr_runner.bay correct_quality, fdmr_plugins.fvcom.correct")],
     },
+    # A coastal ROMS model's output as a mesh reach, joined inside a bay mesh's
+    # open boundary (issue #113).
+    "coastal-field": {
+        "flow": [Maths("noaa-roms-forecast",
+                       "NOAA's operational ROMS forecast for the coast, cut to the region's box: each water cell split into two "
+                       "triangles; the current, temperature and salinity of the water carried (the top `upper_m`, or the whole "
+                       "depth where shallower), each s-level weighted by its share of it; temperature and salinity also in the "
+                       "region's layers (layer-remap)",
+                       "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
+                       "s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)",
+                       "fdmr_plugins.roms")],
+        "time-steps": [Maths("spline-between-outputs",
+                             "The model's 3-hourly output filled to every hour: the current and level by a not-a-knot cubic spline "
+                             "through the output times, temperature, salinity and wind by straight lines",
+                             "Cubic spline interpolation (de Boor 1978, ref:deboor1978); checked against the model's own hourly level "
+                             "(2.2 cm mean miss against a tide of 0.59 m, 29 Nov 2026)",
+                             "fdmr_plugins.roms.fields between")],
+        "join-correction": [Maths("mesh-join-match",
+                                  "The coastal mesh's flow across its join with the bay mesh, part by part, made the bay's each hour",
+                                  "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
+                                  "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
+                                  "fdmr_plugins.meshjoin, fdmr_plugins.fvcom.correct match_crossings")],
+        "extension": [Maths("tides-plus-wind-fit",
+                            "Past the model's 72 hours: at each node a least-squares fit of the tidal constituents the record can tell "
+                            "apart and of the wind's remembered pseudo-stress",
+                            "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002); Rayleigh's criterion "
+                            "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
+                            "fdmr_plugins.fvcom.extend")],
+    },
     "canal-network": {
         "flow": [Maths("export-carried", "The network's own export at the intake, the same all along the canal",
                        "Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)", "fdmr_plugins.canal, fdmr_runner.canals")],
@@ -468,6 +497,26 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "check: the Bay's currents, levels, salinity and temperature against stations, each cycle (check.html)",
     ),
     "network-outflow-match": ("python/tests/test_fvcom.py::test_the_outflow_correction_in_a_channel_is_q_over_the_cross_section",),
+    "noaa-roms-forecast": (
+        "python/tests/test_roms.py::test_s_levels_follow_roms_transforms",
+        "python/tests/test_roms.py::test_the_water_carried_is_the_depth_mean_where_shallow",
+        "python/tests/test_roms.py::test_a_current_on_the_faces_is_turned_east_and_north",
+        "python/tests/test_roms.py::test_each_water_cell_is_two_triangles",
+        "check: the coast's sea temperature against NDBC 46026, 46012 and 46013, currents against HF radar, level against "
+        "the satellites' sea level, each cycle (coast reach.json)",
+    ),
+    "spline-between-outputs": (
+        "python/tests/test_roms.py::test_hours_between_outputs_follow_a_tide",
+    ),
+    "mesh-join-match": (
+        "python/tests/test_roms.py::test_the_meshes_meet_node_for_node_along_the_join",
+        "python/tests/test_roms.py::test_the_outer_mesh_carries_the_inner_meshs_flow_across_the_join",
+        "crates/fdmr-compute/src/region.rs::a_parcel_crosses_from_one_mesh_to_the_other_and_back",
+    ),
+    "tides-plus-wind-fit": (
+        "python/tests/test_roms.py::test_a_short_record_fits_only_the_tides_it_can_tell_apart",
+        "python/tests/test_fvcom.py::test_the_extension_joins_the_forecast_without_a_jump",
+    ),
     "tides-plus-outflow-fit": (
         "python/tests/test_fvcom.py::test_the_fit_recovers_tides_and_drift_from_two_hourly_samples",
         "python/tests/test_fvcom.py::test_the_extension_joins_the_forecast_without_a_jump",

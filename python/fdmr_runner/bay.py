@@ -868,6 +868,46 @@ def extension_hours(cfg: dict, fit: extend.Fit, hours: dict[int, Path], latest: 
     return {int(tt): {**{k: joined[k][i] for k in joined}, **held} for i, tt in enumerate(t)}
 
 
+def coast_join(region_dir: Path) -> dict | None:
+    """The coastal reach's join, if the region has one (coast.toml [join],
+    with the coastal reach's id as `to`)."""
+    p = Path(region_dir) / "coast.toml"
+    if not p.exists():
+        return None
+    c = tomllib.loads(p.read_text(encoding="utf-8"))
+    return {**c["join"], "to": c["reach"]} if "join" in c else None
+
+
+def cut_for_coast(coarse: mesh.Coarse, edges: dict, hours: dict[int, Path | dict], join: dict) -> tuple[mesh.Coarse, dict, dict, dict]:
+    """The mesh, its edges and its hours cut `join["inside_m"]` inside its open
+    boundary (fdmr_plugins.meshjoin.cut_inside): what is left, its edges
+    renumbered, and the edges the cut makes keyed by the coastal reach's id,
+    to which they pass what crosses them; with a summary."""
+    from fdmr_plugins import meshjoin
+
+    keep = meshjoin.cut_inside(coarse.x, coarse.y, coarse.tri, edges["open"], join["inside_m"])
+    line = meshjoin.join_edges(coarse.tri, keep)
+    cut, used = mesh.subset(coarse, keep)
+    remap = np.full(len(coarse.x), -1)
+    remap[used] = np.arange(len(used))
+    bound = {tuple(e) for e in meshjoin.boundary_edges(cut.tri).tolist()}
+    out: dict = {}
+    for k, es in edges.items():  # each set's edges still on the cut mesh's boundary
+        r = remap[np.asarray(es, dtype=int).reshape(-1, 2)]
+        out[k] = [e for e in r.tolist() if tuple(sorted(e)) in bound]
+    out[join["to"]] = remap[line].tolist()
+    n = len(coarse.x)
+    data = {}
+    for t, p in hours.items():
+        h = p if isinstance(p, dict) else dict(np.load(p))
+        data[t] = {k: (v[..., used] if isinstance(v, np.ndarray) and v.ndim >= 1 and v.shape[-1] == n else v) for k, v in h.items()}
+    summary = {"inside_m": join["inside_m"], "nodes_kept": int(len(used)), "nodes_before": n, "triangles_kept": int(keep.sum()),
+               "triangles_before": int(len(coarse.tri)), "join_edges": int(len(line))}
+    print(f"cut for the coast: {join['inside_m']:g} m inside the open boundary; {len(used)} of {n} nodes kept, "
+          f"{len(line)} edges on the join", flush=True)
+    return cut, out, data, summary
+
+
 def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours: dict[int, Path | dict], now: int, latest: int, out_root: Path,
             keep: int = 3, extras: dict | None = None) -> Path:
     import fdmr_py
@@ -1052,6 +1092,17 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # a check; the currents are published whatever it says
             print(f"currents check FAILED {e}", flush=True)
             problems.append({"step": "currents check", "error": str(e)[:300]})
+    if hours and coast_join(region_dir):
+        # Past the line where the coastal reach takes over (#113), the water is
+        # its: the published mesh ends there, every check above having judged
+        # NOAA's whole mesh.
+        try:
+            coarse, edges, hours, extras["coast_cut"] = cut_for_coast(coarse, edges, hours, coast_join(region_dir))
+            assumed.append({"input": "the Bay mesh's ocean edge", "how": f"cut {extras['coast_cut']['inside_m'] / 1000:g} km inside NOAA's open "
+                            f"boundary; the coastal reach carries the water beyond it"})
+        except Exception as e:  # uncut, the Bay keeps NOAA's whole ocean part and its open boundary
+            print(f"cut for the coast FAILED {e}", flush=True)
+            problems.append({"step": "cut for the coast", "error": str(e)[:300]})
     extras["assumptions"] = assumed
     if problems:
         extras["problems"] = problems

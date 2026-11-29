@@ -14,7 +14,11 @@
 //! - what left a network for a mesh, at a junction or a cut, enters the mesh
 //!   at that crossing's place on the mesh;
 //! - what crossed a mesh's handoff edge enters the network that edge hands
-//!   to, at the crossing of that join nearest where it crossed.
+//!   to, at the crossing of that join nearest where it crossed;
+//! - what crossed a mesh's handoff edge toward another mesh (two meshes
+//!   meeting along a line, node for node: a bay and its coast, #113) enters
+//!   that mesh at the same point, or within `JOIN_NEAR_M` of it where the
+//!   two meshes' coastlines differ at the line's ends.
 //!
 //! The joins are given as plain data (which reach, which junction, cut or
 //! outlet, and where); the region knows nothing of ids or files. Mass handed
@@ -41,6 +45,13 @@ pub type Shared<T> = Rc<RefCell<T>>;
 /// Reaches pass parcels to each other this often, s of model time. A parcel
 /// handed back waits at most this long at the join.
 pub const EXCHANGE_S: f64 = 300.0;
+
+/// How far from where it crossed a parcel passing from one mesh to another
+/// may enter it, m: the meshes meet node for node along their line, so only
+/// at its ends, where each draws its own coastline, is the crossing point
+/// off the other mesh (by up to a cell of the coarser one, under 4 km where
+/// a 3.9 km coastal grid meets a bay mesh).
+pub const JOIN_NEAR_M: f64 = 5000.0;
 
 /// Where what passes the end of a river reach goes.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -98,6 +109,8 @@ struct MeshReach {
     tracer: Shared<MeshTracer>,
     /// The network each handoff edge (by id) passes to.
     edges: HashMap<u32, usize>,
+    /// The mesh each handoff edge (by id) passes to, where it meets another mesh.
+    meshes: HashMap<u32, usize>,
     /// For each network, its crossings into this mesh, in order: what crosses
     /// back goes in at the nearest (the first of equals).
     back: HashMap<usize, Vec<(Entry, f64, f64)>>,
@@ -210,6 +223,7 @@ impl Region {
         self.meshes.push(MeshReach {
             tracer: m,
             edges: HashMap::new(),
+            meshes: HashMap::new(),
             back: HashMap::new(),
         });
         self.meshes.len() - 1
@@ -250,6 +264,12 @@ impl Region {
     /// Mesh `mesh`'s handoff edge `edge` (its id) passes to network `net`.
     pub fn set_edge(&mut self, mesh: usize, edge: u32, net: usize) {
         self.meshes[mesh].edges.insert(edge, net);
+    }
+
+    /// Mesh `mesh`'s handoff edge `edge` (its id) passes to mesh `to`, at the
+    /// same point (the two meshes meet along a line, in one plane).
+    pub fn set_mesh_edge(&mut self, mesh: usize, edge: u32, to: usize) {
+        self.meshes[mesh].meshes.insert(edge, to);
     }
 
     /// A crossing of the join between network `net` and mesh `mesh`, at (x, y)
@@ -305,8 +325,12 @@ impl Region {
                     m.take_handed()
                 };
                 for (fate, mass, hl) in handed {
-                    if let MeshFate::Handoff { id, x, y, .. } = fate {
-                        self.receive_from_mesh(i, id, x, y, mass, hl);
+                    if let MeshFate::Handoff { id, x, y, t } = fate {
+                        if let Some(&to) = self.meshes[i].meshes.get(&id) {
+                            self.mesh_to_mesh(to, x, y, t, mass, hl);
+                        } else {
+                            self.receive_from_mesh(i, id, x, y, mass, hl);
+                        }
                     }
                 }
             }
@@ -457,6 +481,23 @@ impl Region {
         self.handed_in += mass;
     }
 
+    /// What crossed from one mesh into mesh `to` at (x, y), at time t: there,
+    /// or at the nearest place on it within `JOIN_NEAR_M`; else lost at the join.
+    fn mesh_to_mesh(&mut self, to: usize, x: f64, y: f64, t: f64, mass: f64, hl: Weathering) {
+        let taken = {
+            let mut m = self.meshes[to].tracer.borrow_mut();
+            match m.locate_near(x, y, JOIN_NEAR_M) {
+                Some((_, px, py)) => m.take_parcel(px, py, mass, t, hl),
+                None => false,
+            }
+        };
+        if taken {
+            self.handed_in += mass;
+        } else {
+            self.lost_at_join += mass;
+        }
+    }
+
     /// Flow particles that crossed a join carry on in the other reach, one for
     /// one, through the same crossing as water does (each reach gives up its
     /// oldest to take one in, so its number stays the same): what leaves the
@@ -480,6 +521,13 @@ impl Region {
         for i in 0..self.meshes.len() {
             let handed = self.meshes[i].tracer.borrow_mut().take_handed_particles();
             for (edge, x, y) in handed {
+                if let Some(&to) = self.meshes[i].meshes.get(&edge) {
+                    let mut m = self.meshes[to].tracer.borrow_mut();
+                    if let Some((_, px, py)) = m.locate_near(x, y, JOIN_NEAR_M) {
+                        m.take_particle(px, py);
+                    }
+                    continue;
+                }
                 let Some((net, at)) = self.crossing_in(i, edge, x, y) else {
                     continue;
                 };
@@ -818,6 +866,135 @@ mod tests {
         ))
         .unwrap();
         m
+    }
+
+    /// A strip of water 1000 m long and 200 m wide from x0, land along its
+    /// sides, a uniform current u; its west end (x0) a handoff edge `west` or
+    /// land, its east end a handoff edge `east` or the open sea.
+    fn strip(x0: f64, u: f32, west: Option<u32>, east: Option<u32>) -> MeshTracer {
+        let (nx, ny) = (11usize, 3usize);
+        let (mut x, mut y) = (Vec::new(), Vec::new());
+        for j in 0..ny {
+            for i in 0..nx {
+                #[allow(clippy::cast_precision_loss)]
+                {
+                    x.push(x0 + i as f64 * 100.0);
+                    y.push(j as f64 * 100.0);
+                }
+            }
+        }
+        let id = |i: usize, j: usize| j * nx + i;
+        let mut tri = Vec::new();
+        for j in 0..ny - 1 {
+            for i in 0..nx - 1 {
+                tri.push([id(i, j), id(i + 1, j), id(i + 1, j + 1)]);
+                tri.push([id(i, j), id(i + 1, j + 1), id(i, j + 1)]);
+            }
+        }
+        let n = x.len();
+        let side = |i: usize| (0..ny - 1).map(move |j| (id(i, j), id(i, j + 1)));
+        let mut handoff: Vec<(usize, usize, u32)> = Vec::new();
+        if let Some(w) = west {
+            handoff.extend(side(0).map(|(a, b)| (a, b, w)));
+        }
+        if let Some(e) = east {
+            handoff.extend(side(nx - 1).map(|(a, b)| (a, b, e)));
+        }
+        let topo = MeshTopology {
+            depth: vec![5.0; n],
+            x,
+            y,
+            tri,
+            open: if east.is_none() {
+                side(nx - 1).collect()
+            } else {
+                vec![]
+            },
+            handoff,
+        };
+        let mut m = MeshTracer::new(topo, 0.0, 3, 0.0);
+        let steps = 25;
+        let len = n * steps as usize;
+        m.load_day(&file(
+            "strip",
+            2,
+            3600,
+            steps,
+            u32::try_from(n).unwrap(),
+            vec![
+                ("u", vec![u; len]),
+                ("v", vec![0.0; len]),
+                ("level", vec![0.0; len]),
+            ],
+        ))
+        .unwrap();
+        m
+    }
+
+    #[test]
+    fn a_parcel_crosses_from_one_mesh_to_the_other_and_back() {
+        // Out: a bay strip hands on east to a coastal strip that ends at the
+        // sea. The coast's west end lies half a metre off the bay's east end,
+        // as rounding can leave it: it still takes everything in.
+        let (bay, coast) = (
+            shared(strip(0.0, 0.1, None, Some(5))),
+            shared(strip(1000.5, 0.1, Some(9), None)),
+        );
+        bay.borrow_mut().add_release(MeshRelease {
+            x: 500.0,
+            y: 100.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 40,
+        });
+        let mut region = Region::new();
+        let bi = region.add_mesh(bay.clone());
+        let ci = region.add_mesh(coast.clone());
+        region.set_mesh_edge(bi, 5, ci);
+        region.set_mesh_edge(ci, 9, bi);
+        region.step_to(30_000.0);
+        let bal = region.balance();
+        assert!(
+            close(bal.released, 1.0) && close(bal.accounted(), 1.0),
+            "{bal:?}"
+        );
+        assert!(
+            close(bal.mesh_to_sea, 1.0) && bal.lost_at_join.abs() < 1e-12,
+            "{bal:?}"
+        );
+        assert!(close(coast.borrow().balance().released, 1.0));
+        // Back: the current turned, what the coast holds crosses into the bay,
+        // whose west end is shore: it stays there.
+        let (bay, coast) = (
+            shared(strip(0.0, -0.1, None, Some(5))),
+            shared(strip(1000.0, -0.1, Some(9), None)),
+        );
+        coast.borrow_mut().add_release(MeshRelease {
+            x: 1500.0,
+            y: 100.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 2.0,
+            weathering: Weathering::default(),
+            parcels: 40,
+        });
+        let mut region = Region::new();
+        let bi = region.add_mesh(bay.clone());
+        let ci = region.add_mesh(coast.clone());
+        region.set_mesh_edge(bi, 5, ci);
+        region.set_mesh_edge(ci, 9, bi);
+        region.step_to(30_000.0);
+        let bal = region.balance();
+        assert!(
+            close(bal.released, 2.0) && close(bal.accounted(), 2.0),
+            "{bal:?}"
+        );
+        assert!(
+            close(bal.in_water, 2.0) && close(bay.borrow().balance().released, 2.0),
+            "{bal:?}"
+        );
     }
 
     fn close(a: f64, b: f64) -> bool {

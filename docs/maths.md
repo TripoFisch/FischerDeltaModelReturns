@@ -92,6 +92,24 @@ Standard problems passed:
 - **tides-plus-outflow-fit**: `test_the_fit_recovers_tides_and_drift_from_two_hourly_samples` (python/tests/test_fvcom.py); `test_the_extension_joins_the_forecast_without_a_jump` (python/tests/test_fvcom.py); `test_the_remembered_stress_follows_a_slab_with_friction` (python/tests/test_fvcom.py); `test_the_fit_finds_the_winds_drift_and_the_held_out_weeks_show_it` (python/tests/test_fvcom.py); `test_past_the_wind_forecast_the_regressor_relaxes_to_the_mean` (python/tests/test_fvcom.py)
 - **station-misfit-spread**: `test_misfits_spread_through_the_water_not_across_land` (python/tests/test_fvcom.py)
 
+## coastal-field
+
+
+
+| Part | Maths | What it does | Source | Code |
+| --- | --- | --- | --- | --- |
+| flow | **noaa-roms-forecast** | NOAA's operational ROMS forecast for the coast, cut to the region's box: each water cell split into two triangles; the current, temperature and salinity of the water carried (the top `upper_m`, or the whole depth where shallower), each s-level weighted by its share of it; temperature and salinity also in the region's layers (layer-remap) | NOAA CO-OPS operational forecast system ([wcofs](references.md#wcofs); Kurapov et al. 2022, [kurapov2022](references.md#kurapov2022)); ROMS's grid and s-coordinates (Shchepetkin and McWilliams 2005, [shchepetkin2005](references.md#shchepetkin2005); ROMS's set_depth, [roms_set_depth](references.md#roms_set_depth)) | `fdmr_plugins.roms` |
+| time-steps | **spline-between-outputs** | The model's 3-hourly output filled to every hour: the current and level by a not-a-knot cubic spline through the output times, temperature, salinity and wind by straight lines | Cubic spline interpolation (de Boor 1978, [deboor1978](references.md#deboor1978)); checked against the model's own hourly level (2.2 cm mean miss against a tide of 0.59 m, 29 Nov 2026) | `fdmr_plugins.roms.fields between` |
+| join-correction | **mesh-join-match** | The coastal mesh's flow across its join with the bay mesh, part by part, made the bay's each hour | Continuity across the join ([chow1959](references.md#chow1959)); the least change that does it, the gradient of a potential (zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, [sherman1978](references.md#sherman1978)) | `fdmr_plugins.meshjoin, fdmr_plugins.fvcom.correct match_crossings` |
+| extension | **tides-plus-wind-fit** | Past the model's 72 hours: at each node a least-squares fit of the tidal constituents the record can tell apart and of the wind's remembered pseudo-stress | Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; [pawlowicz2002](references.md#pawlowicz2002)); Rayleigh's criterion (Godin 1972, [godin1972](references.md#godin1972)); the wind term as the bay's ([largier1993](references.md#largier1993); [csanady1982](references.md#csanady1982)) | `fdmr_plugins.fvcom.extend` |
+
+Standard problems passed:
+
+- **noaa-roms-forecast**: `test_s_levels_follow_roms_transforms` (python/tests/test_roms.py); `test_the_water_carried_is_the_depth_mean_where_shallow` (python/tests/test_roms.py); `test_a_current_on_the_faces_is_turned_east_and_north` (python/tests/test_roms.py); `test_each_water_cell_is_two_triangles` (python/tests/test_roms.py); the coast's sea temperature against NDBC 46026, 46012 and 46013, currents against HF radar, level against the satellites' sea level, each cycle (coast reach.json)
+- **spline-between-outputs**: `test_hours_between_outputs_follow_a_tide` (python/tests/test_roms.py)
+- **mesh-join-match**: `test_the_meshes_meet_node_for_node_along_the_join` (python/tests/test_roms.py); `test_the_outer_mesh_carries_the_inner_meshs_flow_across_the_join` (python/tests/test_roms.py); `a_parcel_crosses_from_one_mesh_to_the_other_and_back` (crates/fdmr-compute/src/region.rs)
+- **tides-plus-wind-fit**: `test_a_short_record_fits_only_the_tides_it_can_tell_apart` (python/tests/test_roms.py); `test_the_extension_joins_the_forecast_without_a_jump` (python/tests/test_fvcom.py)
+
 ## canal-network
 
 Export canals, carried from their intake

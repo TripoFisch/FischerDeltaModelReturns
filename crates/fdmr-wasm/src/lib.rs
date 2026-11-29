@@ -845,6 +845,12 @@ impl Region {
         self.core.set_edge(mesh as usize, edge, net as usize);
     }
 
+    /// Mesh `mesh`'s handoff edge `edge` (its id) passes to mesh `to`, at the
+    /// same point: two meshes meeting along a line (#113).
+    pub fn mesh_edge(&mut self, mesh: u32, edge: u32, to: u32) {
+        self.core.set_mesh_edge(mesh as usize, edge, to as usize);
+    }
+
     /// A crossing of the join between network `net` and mesh `mesh` at (x, y)
     /// on the mesh, back into `net` at junction `index` (`cut` false) or
     /// through cut `index` (`cut` true). What crosses back enters at the nearest.
