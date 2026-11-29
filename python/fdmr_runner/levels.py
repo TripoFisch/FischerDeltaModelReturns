@@ -101,7 +101,7 @@ def level_checks(cfg: dict, cdir: Path, index: dict, store: Store, now: int) -> 
         keep = (ts >= t_from) & (ts <= now)
         if not keep.any():
             continue
-        vals = [(x.t, x.value) for x in store.values(src, st["site"], "gage_height", t_from - 3600, now + 1) if x.value is not None]
+        vals = [(x.t, x.value) for x in store.values(src, st["site"], "gage_height", t_from - 3600, now + 1, present=True)]
         if len(vals) < 8:
             continue
         g0 = int(ts[keep][0])

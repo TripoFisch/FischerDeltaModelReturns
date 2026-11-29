@@ -25,13 +25,11 @@ from urllib.parse import urlencode
 from fdmr_store import Store, Value
 
 from .http import HttpJsonClient, JsonClient
+from .units import AF, CFS, FT, PST
 
 BASE = "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet"
 SOURCE = "cdec"
-PST_TO_UTC = 8 * 3600
 CHUNK_DAYS = 90  # one request per 90 days keeps each answer small
-FT = 0.3048
-CFS = FT**3
 
 
 @dataclass(frozen=True)
@@ -76,19 +74,19 @@ SENSORS = {
     # dry summer more can be pumped and used than flows in, so it may be negative.
     "net_outflow": Sensor(23, "m3/s", {"CFS": lambda q: q * CFS}, (-2_000.0, 20_000.0), 20_000.0),
     # Water held behind a dam: m3 (CDEC reports acre-feet; 1 acre-foot is 1,233.48 m3).
-    "reservoir_storage": Sensor(15, "m3", {"AF": lambda v: v * 1_233.48184}, (0.0, 1.0e11), 1.0e11),
+    "reservoir_storage": Sensor(15, "m3", {"AF": lambda v: v * AF}, (0.0, 1.0e11), 1.0e11),
     "reservoir_inflow": Sensor(76, "m3/s", {"CFS": lambda q: q * CFS}, (-1_000.0, 20_000.0), 20_000.0),
 }
 
 
 def to_utc(date: str) -> int:
     """A CDEC time such as "2026-7-9 23:15" (Pacific Standard Time) as seconds since 1970 UTC."""
-    return timegm(strptime(date.strip(), "%Y-%m-%d %H:%M")) + PST_TO_UTC
+    return timegm(strptime(date.strip(), "%Y-%m-%d %H:%M")) + PST
 
 
 def day(t: int) -> str:
     """The calendar day (CDEC's own time) holding t, as CDEC's Start and End take it."""
-    return datetime.fromtimestamp(t - PST_TO_UTC, timezone.utc).strftime("%Y-%m-%d")
+    return datetime.fromtimestamp(t - PST, timezone.utc).strftime("%Y-%m-%d")
 
 
 def end_day(t: int) -> str:
@@ -145,8 +143,18 @@ class CdecAdapter:
         per chunk of days: CDEC answers for every station and sensor asked at
         once. Stores each series as `fetch_values` does; returns how many
         readings were kept per (station, parameter). A sensor a station lacks
-        is simply absent."""
-        by_number = {SENSORS[p].number: p for p in parameters}
+        is simply absent.
+
+        CDEC's rows name only the sensor number, and two parameters may share
+        one (reservoir_outflow and net_outflow are both 23, with different
+        plausible ranges), so a request asks each number for one parameter
+        only: one that would ask a number twice is refused (#102)."""
+        wanted = [(SENSORS[p].number, p) for p in parameters]
+        numbers = [n for n, _ in wanted]
+        twice = sorted(p for n, p in wanted if numbers.count(n) > 1)
+        if twice:
+            raise ValueError(f"CDEC: one sensor number asked for more than one parameter in one request: {', '.join(twice)}")
+        by_number = dict(wanted)
         raw: dict[tuple[str, str], dict[int, Value]] = {}
         t = start
         while t < end:

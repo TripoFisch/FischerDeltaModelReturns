@@ -39,10 +39,6 @@ DAY = 86_400
 REPORT_AGE_DAYS = 4  # the flood-control report and the release, daily, still used this old: a long weekend (FDMR's choice)
 STORAGE_AGE_DAYS = 2  # the reservoir's storage, reported hourly or daily, still used this old (FDMR's choice)
 
-def _latest(store: Store, src: str, site: str, p: str, t0: int, t1: int):
-    vs = [v for v in store.values(src, site, p, t0, t1) if v.value is not None]
-    return vs[-1] if vs else None
-
 
 def _forecast_grid(store: Store, point: str, t0: int, step: int, n: int, now: int) -> np.ndarray | None:
     fv = store.values(cnrfc.SOURCE, point, "discharge", now - DAY, t0 + (n + 1) * step)
@@ -69,9 +65,9 @@ def rule_forecast(store: Store, rule: dict, gauge_now: float, t0: int, step: int
                      "largest_rise_m3s": round(float(rises), 2)}
     site = rule["reservoir"]
     # Where the reservoir's figures come from: the rule says (region.toml), not the engine (#66).
-    toc = _latest(store, rule["flood_pool_source"], site, "top_of_conservation", now - REPORT_AGE_DAYS * DAY, now + 1)
-    storage = _latest(store, rule["reservoir_source"], site, "reservoir_storage", now - STORAGE_AGE_DAYS * DAY, now + 1)
-    release = _latest(store, rule["reservoir_source"], site, "reservoir_outflow", now - REPORT_AGE_DAYS * DAY, now + 1)
+    toc = store.last_value(rule["flood_pool_source"], site, "top_of_conservation", now - REPORT_AGE_DAYS * DAY, now + 1)
+    storage = store.last_value(rule["reservoir_source"], site, "reservoir_storage", now - STORAGE_AGE_DAYS * DAY, now + 1)
+    release = store.last_value(rule["reservoir_source"], site, "reservoir_outflow", now - REPORT_AGE_DAYS * DAY, now + 1)
     inflow = _forecast_grid(store, rule["inflow"]["point"], t0, step, n, now)
     if toc is None or storage is None or release is None or inflow is None:
         missing = [k for k, v in (("top of conservation", toc), ("storage", storage), ("release", release), ("inflow forecast", inflow)) if v is None]

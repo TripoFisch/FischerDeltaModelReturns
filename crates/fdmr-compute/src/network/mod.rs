@@ -476,7 +476,6 @@ impl NetworkTracer {
             #[allow(clippy::cast_precision_loss)]
             let born = r.start + r.duration * (i as f64 + 0.5) / n as f64;
             // Bound and dissolved parcels interleaved over the release's duration.
-            #[allow(clippy::cast_precision_loss)]
             let bound = nb > 0 && ((i + 1) * nb / n) > (i * nb / n);
             self.parcels.push(Parcel {
                 place: r.at,

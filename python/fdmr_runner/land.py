@@ -23,8 +23,6 @@ stretch, a lead for the heat model's tuning (#9), not a correction.
 
 from __future__ import annotations
 
-import json
-import math
 from pathlib import Path
 
 import fdmr_geo
@@ -32,7 +30,7 @@ import numpy as np
 
 from fdmr_store import Store
 
-from .region import load_region
+from .region import load_region, river_points
 
 SOURCE, PARAMETER = "ecostress", "land_surface_temperature"
 MATCH_S = 600  # a band and its airport count as the same pass within this
@@ -60,19 +58,8 @@ def places(region_dir: Path) -> list[dict]:
     if not got:
         return []
     land, zones = got
-    reaches = [r["id"] for r in load_region(region_dir).reaches if r.get("kind") == "river-routing"]
     out = []
-    for reach in reaches:
-        path = region_dir / f"{reach}.json"
-        if not path.exists():
-            continue
-        c = json.loads(path.read_text(encoding="utf-8"))
-        coords, ch = c["coords"], c["chainage_m"]
-        keep, last = [], -math.inf
-        for (lo, la), x in zip(coords, ch):
-            if x - last >= POINT_SPACING_M:
-                keep.append((lo, la))
-                last = x
+    for reach, keep in river_points(region_dir, POINT_SPACING_M).items():
         # Each point takes the nearest zone, as the heat model's elements do.
         by_zone: dict[int, list] = {}
         for lo, la in keep:
@@ -105,7 +92,7 @@ def contrast(region_dir: Path, store: Store, now: int) -> dict | None:
     days = int(land.get("days", 14))
     t0 = now - days * 86_400
     lon_of = {z["name"]: z["lon"] for z in zones}
-    airports = {z["name"]: [(v.t, v.value) for v in store.values(SOURCE, f"airport:{z['name']}", PARAMETER, t0, now + 1) if v.value is not None]
+    airports = {z["name"]: [(v.t, v.value) for v in store.values(SOURCE, f"airport:{z['name']}", PARAMETER, t0, now + 1, present=True)]
                 for z in zones}
     rows = []
     for p in places(region_dir):

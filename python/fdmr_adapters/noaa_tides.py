@@ -17,14 +17,13 @@ References: ref:noaa_coops (references.toml).
 
 from __future__ import annotations
 
-from calendar import timegm
 from datetime import datetime, timezone
-from time import strptime
 from urllib.parse import urlencode
 
 from fdmr_store import Store, Value
 
 from .http import HttpJsonClient, JsonClient
+from .units import PLAUSIBLE, iso_utc
 
 BASE = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
 SOURCE = "noaa-tides"
@@ -33,10 +32,10 @@ WATER_TEMPERATURE = "water_temperature"
 CHUNK_DAYS = 30  # the API serves 15-minute predictions, and 6-minute readings, a month at a time
 # A product: each reading's field, our parameter, its unit and the plausible range.
 OBSERVED = {
-    "water_temperature": [("v", "water_temperature", "degC", (-2.0, 40.0))],
-    "water_level": [("v", "water_level", "m", (-5.0, 10.0))],
-    "air_pressure": [("v", "air_pressure", "hPa", (850.0, 1090.0))],
-    "wind": [("s", "wind_speed", "m/s", (0.0, 60.0)), ("d", "wind_direction", "deg", (0.0, 360.0)), ("g", "wind_gust", "m/s", (0.0, 80.0))],
+    "water_temperature": [("v", "water_temperature", "degC", PLAUSIBLE["water_temperature"])],
+    "water_level": [("v", "water_level", "m", PLAUSIBLE["water_level"])],
+    "air_pressure": [("v", "air_pressure", "hPa", PLAUSIBLE["air_pressure"])],
+    "wind": [("s", "wind_speed", "m/s", PLAUSIBLE["wind_speed"]), ("d", "wind_direction", "deg", PLAUSIBLE["wind_direction"]), ("g", "wind_gust", "m/s", PLAUSIBLE["wind_gust"])],
 }
 
 
@@ -61,7 +60,7 @@ class NoaaTidesAdapter:
             if "error" in page:
                 raise ValueError(f"NOAA tides {station}: {page['error'].get('message', page['error'])}")
             for p in page.get("predictions", []):
-                ts = timegm(strptime(p["t"], "%Y-%m-%d %H:%M"))
+                ts = iso_utc(p["t"])
                 vals[ts] = Value(ts, float(p["v"]), "MLLW")
             t = t1 + 86_400
         return self.store.put_values(SOURCE, station, PARAMETER, "m", [vals[k] for k in sorted(vals)])
@@ -83,7 +82,7 @@ class NoaaTidesAdapter:
             if "error" in page:
                 raise ValueError(f"NOAA {station} {product}: {page['error'].get('message', page['error'])}")
             for row in page.get("data", []):
-                ts = timegm(strptime(row["t"], "%Y-%m-%d %H:%M"))
+                ts = iso_utc(row["t"])
                 for f, p, _, (lo, hi) in fields:
                     if row.get(f) in (None, ""):
                         continue

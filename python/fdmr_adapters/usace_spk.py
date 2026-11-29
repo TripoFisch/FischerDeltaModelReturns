@@ -26,11 +26,10 @@ from calendar import timegm
 from fdmr_store import Store, Value
 
 from . import http
+from .units import AF, PST
 
 SOURCE = "usace-spk"
 URL = "https://www.spk-wc.usace.army.mil/fcgi-bin/midnight.py?days=0&report=FCR"
-AF = 1_233.48184
-PST = 8 * 3600
 
 
 def _get(url: str) -> str:

@@ -20,7 +20,6 @@ FT = 0.3048
 _A, _F, _K0 = 6378137.0, 1 / 298.257222101, 0.9996
 _N = _F / (2 - _F)
 _AA = _A / (1 + _N) * (1 + _N**2 / 4 + _N**4 / 64)
-_ALPHA = (_N / 2 - 2 * _N**2 / 3 + 5 * _N**3 / 16, 13 * _N**2 / 48 - 3 * _N**3 / 5, 61 * _N**3 / 240)
 _BETA = (_N / 2 - 2 * _N**2 / 3 + 37 * _N**3 / 96, _N**2 / 48 + _N**3 / 15, 17 * _N**3 / 480)
 _DELTA = (2 * _N - 2 * _N**2 / 3 - 2 * _N**3, 7 * _N**2 / 3 - 8 * _N**3 / 5, 56 * _N**3 / 15)
 
@@ -34,17 +33,6 @@ def utm_to_lonlat(x: float, y: float, zone: int) -> tuple[float, float]:
     lat = chi + sum(d * math.sin(2 * j * chi) for j, d in enumerate(_DELTA, 1))
     lon0 = math.radians(zone * 6 - 183)
     return math.degrees(lon0 + math.atan2(math.sinh(ep), math.cos(xp))), math.degrees(lat)
-
-
-def lonlat_to_utm(lon: float, lat: float, zone: int) -> tuple[float, float]:
-    """(longitude, latitude) degrees to northern-hemisphere UTM metres."""
-    phi, lam = math.radians(lat), math.radians(lon - (zone * 6 - 183))
-    e = math.sqrt(_F * (2 - _F))
-    t = math.sinh(math.atanh(math.sin(phi)) - e * math.atanh(e * math.sin(phi)))
-    xi, eta = math.atan2(t, math.cos(lam)), math.atanh(math.sin(lam) / math.sqrt(1 + t * t))
-    x = eta + sum(a * math.cos(2 * j * xi) * math.sinh(2 * j * eta) for j, a in enumerate(_ALPHA, 1))
-    y = xi + sum(a * math.sin(2 * j * xi) * math.cosh(2 * j * eta) for j, a in enumerate(_ALPHA, 1))
-    return 500_000.0 + _K0 * _AA * x, _K0 * _AA * y
 
 
 @dataclass(frozen=True)

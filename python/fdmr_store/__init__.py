@@ -86,6 +86,13 @@ class Store:
         self._db = sqlite3.connect(str(path), check_same_thread=False)
         self._db.executescript(SCHEMA)
 
+    @property
+    def folder(self) -> Path | None:
+        """The folder holding the store's file, where the runner keeps its
+        files beside it (caches, archives, its accounts); None for a store
+        held in memory, which has none."""
+        return None if self.path.name == ":memory:" else self.path.parent
+
     @_locked
     def close(self) -> None:
         self._db.close()
@@ -123,16 +130,29 @@ class Store:
         return len(rows)
 
     @_locked
-    def values(self, source: str, site: str, parameter: str, start: int, end: int) -> list[Value]:
-        """Values with start <= t < end, in time order."""
+    def values(self, source: str, site: str, parameter: str, start: int, end: int, present: bool = False) -> list[Value]:
+        """Values with start <= t < end, in time order; with `present`, only
+        those that hold a value (not None)."""
         return [
             Value(t, v, q)
             for t, v, q in self._db.execute(
                 "SELECT o.t, o.value, o.qualifier FROM obs o JOIN series s ON s.id = o.series_id "
-                "WHERE s.source=? AND s.site=? AND s.parameter=? AND o.t >= ? AND o.t < ? ORDER BY o.t",
+                "WHERE s.source=? AND s.site=? AND s.parameter=? AND o.t >= ? AND o.t < ?"
+                + (" AND o.value IS NOT NULL" if present else "") + " ORDER BY o.t",
                 (source, site, parameter, start, end),
             )
         ]
+
+    @_locked
+    def last_value(self, source: str, site: str, parameter: str, start: int, end: int) -> Value | None:
+        """The latest value with start <= t < end that holds a value (not None), or None."""
+        row = self._db.execute(
+            "SELECT o.t, o.value, o.qualifier FROM obs o JOIN series s ON s.id = o.series_id "
+            "WHERE s.source=? AND s.site=? AND s.parameter=? AND o.t >= ? AND o.t < ? AND o.value IS NOT NULL "
+            "ORDER BY o.t DESC LIMIT 1",
+            (source, site, parameter, start, end),
+        ).fetchone()
+        return Value(*row) if row else None
 
     @_locked
     def unit(self, source: str, site: str, parameter: str) -> str | None:

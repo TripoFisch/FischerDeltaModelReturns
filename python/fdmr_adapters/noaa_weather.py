@@ -14,8 +14,12 @@ Three feeds, each stored in SI units under its own source:
 
 Parameters: air_temperature and dew_point (degC), wind_speed (m/s, at 10 m),
 cloud_cover (fraction of the sky, 0 to 1) and air_pressure (hPa; the forecast
-has none). Airport sky reports reach about 3.7 km (12,000 ft) up, so higher
-cloud is missed in the observations.
+has none). The archive's air_pressure is its station-level pressure, the
+air's own pressure at the station, and only that: the altimeter setting and
+the sea-level pressure are reduced to sea level, and differ from it by the
+station's height (about 1.2 hPa for each 10 m), so an hour without a station
+pressure has none rather than one of theirs (#102). Airport sky reports reach
+about 3.7 km (12,000 ft) up, so higher cloud is missed in the observations.
 
 References: ref:nws_api, ref:ghcnh (references.toml).
 """
@@ -24,16 +28,15 @@ from __future__ import annotations
 
 import csv
 import io
-from calendar import timegm
 from collections.abc import Iterable, Iterator
 from datetime import datetime, timezone
-from time import strptime
 from urllib.parse import urlencode
 
 from fdmr_store import Store, Value
 
 from . import http
 from .http import HttpJsonClient, JsonClient
+from .units import PLAUSIBLE, iso_utc
 
 GHCNH = "ghcnh"
 NWS = "nws"
@@ -42,10 +45,6 @@ GHCNH_URL = "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/
 NWS_API = "https://api.weather.gov"
 
 UNITS = {"air_temperature": "degC", "dew_point": "degC", "wind_speed": "m/s", "cloud_cover": "1", "air_pressure": "hPa"}
-PLAUSIBLE = {
-    "air_temperature": (-40.0, 55.0), "dew_point": (-50.0, 40.0), "wind_speed": (0.0, 60.0),
-    "cloud_cover": (0.0, 1.0), "air_pressure": (850.0, 1090.0),
-}
 # Sky cover in eighths of the sky (oktas), as the Weather Service's layer amounts.
 AMOUNT = {"SKC": 0.0, "CLR": 0.0, "FEW": 1.5 / 8, "SCT": 3.5 / 8, "BKN": 6 / 8, "OVC": 1.0, "VV": 1.0}
 
@@ -94,15 +93,14 @@ def parse_ghcnh(lines: Iterable[str], since: int = 0) -> dict[str, dict[int, flo
     for r in rows:
         if len(r) < len(head) // 2:
             continue
-        t = timegm(strptime(r[col["DATE"]], "%Y-%m-%dT%H:%M:%S"))
+        t = iso_utc(r[col["DATE"]])
         if t < since:
             continue
-        p = get(r, "station_level_pressure") or get(r, "altimeter") or get(r, "sea_level_pressure")
         vals = {
             "air_temperature": get(r, "temperature"),
             "dew_point": get(r, "dew_point_temperature"),
             "wind_speed": get(r, "wind_speed"),
-            "air_pressure": p,
+            "air_pressure": get(r, "station_level_pressure"),  # station pressure only (above)
             "cloud_cover": ghcnh_cloud(r[i] for i in sky if i < len(r) and r[i]),
         }
         for k, v in vals.items():
@@ -121,7 +119,7 @@ def parse_nws_observations(features: list[dict]) -> dict[str, dict[int, float]]:
     out: dict[str, dict[int, float]] = {p: {} for p in UNITS}
     for f in features:
         p = f["properties"]
-        t = int(datetime.fromisoformat(p["timestamp"]).timestamp())
+        t = iso_utc(p["timestamp"])
         val = lambda k: (p.get(k) or {}).get("value")  # noqa: E731
         wind = val("windSpeed")
         pres = val("barometricPressure")
@@ -160,7 +158,7 @@ def expand_hourly(values: list[dict]) -> Iterator[tuple[int, float]]:
         if e.get("value") is None:
             continue
         start, dur = e["validTime"].split("/")
-        t0 = int(datetime.fromisoformat(start).timestamp())
+        t0 = iso_utc(start)
         for k in range(_duration_h(dur)):
             yield t0 + k * 3600, float(e["value"])
 

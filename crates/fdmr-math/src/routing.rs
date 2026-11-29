@@ -7,7 +7,7 @@
 //! constant sets the smoothing.
 //!
 //! This is the wave, not the water. The water, and anything dissolved in it,
-//! travels more slowly, at Q/A (see `geometry::HydraulicGeometry::velocity`).
+//! travels more slowly, at Q/A, the flow over the cross-section's area.
 
 /// A segment's routing parameters as functions of flow: y = a·Qᵇ, in seconds.
 #[derive(Debug, Clone, Copy, PartialEq)]

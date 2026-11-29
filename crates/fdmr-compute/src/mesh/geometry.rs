@@ -7,11 +7,6 @@
 use super::*;
 
 impl MeshTracer {
-    #[must_use]
-    pub fn triangles(&self) -> usize {
-        self.topo.tri.len()
-    }
-
     /// The triangle holding a point, if any.
     #[must_use]
     pub fn locate(&self, x: f64, y: f64) -> Option<usize> {

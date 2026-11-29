@@ -17,7 +17,7 @@ use fdmr_math::saint_venant::{
     Settings,
 };
 use fdmr_math::shallow2d::{Breach, Grid, Side};
-use fdmr_math::{certainty, decay, dispersion, geometry, routing, salinity, signal};
+use fdmr_math::{certainty, dispersion, geometry, routing, salinity, signal};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 
@@ -154,22 +154,10 @@ fn fickian_distance(velocity: f64, length: f64, hydraulic_radius: f64, shear_vel
     dispersion::fickian_distance(velocity, length, hydraulic_radius, shear_velocity)
 }
 
-/// Dispersion from the change of temporal moments between two stations, m²/s.
-#[pyfunction]
-fn change_of_moment_k(velocity: f64, mean_1: f64, var_1: f64, mean_2: f64, var_2: f64) -> f64 {
-    dispersion::change_of_moment_k(velocity, mean_1, var_1, mean_2, var_2)
-}
-
 /// Fit y = a·Qᵇ. Returns (a, b, r², n) or None.
 #[pyfunction]
 fn fit_power_law(q: Vec<f64>, y: Vec<f64>) -> Option<(f64, f64, f64, usize)> {
     geometry::fit_power_law(&q, &y).map(|f| (f.law.a, f.law.b, f.r2, f.n))
-}
-
-/// Centroid time (s) and variance (s²) of a sampled signal, or None.
-#[pyfunction]
-fn temporal_moments(values: Vec<f64>, t0: f64, step: f64) -> Option<(f64, f64)> {
-    signal::temporal_moments(&values, t0, step)
 }
 
 /// Lag (s) by which `downstream` follows `upstream`, or None.
@@ -211,13 +199,6 @@ fn route(
         atten_b,
     };
     routing::route(&inflow, step, &seg)
-}
-
-/// Fraction of mass left after `dt` s for a half-life in s (None: no decay).
-#[pyfunction]
-#[pyo3(signature = (dt, half_life=None))]
-fn remaining_fraction(dt: f64, half_life: Option<f64>) -> f64 {
-    decay::remaining_fraction(dt, half_life)
 }
 
 /// Certainty of a reach's flow `t` s after now (negative for the past): 1 to the
@@ -477,13 +458,10 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     // Elder's lateral mixing coefficient, as the engine uses it: written once (#70).
     m.add("ELDER_LATERAL", dispersion::ELDER_LATERAL)?;
     m.add_function(wrap_pyfunction!(fickian_distance, m)?)?;
-    m.add_function(wrap_pyfunction!(change_of_moment_k, m)?)?;
     m.add_function(wrap_pyfunction!(fit_power_law, m)?)?;
-    m.add_function(wrap_pyfunction!(temporal_moments, m)?)?;
     m.add_function(wrap_pyfunction!(lag_by_cross_correlation, m)?)?;
     m.add_function(wrap_pyfunction!(cross_correlation_peak, m)?)?;
     m.add_function(wrap_pyfunction!(route, m)?)?;
-    m.add_function(wrap_pyfunction!(remaining_fraction, m)?)?;
     m.add_function(wrap_pyfunction!(certainty_at, m)?)?;
     m.add_function(wrap_pyfunction!(practical_salinity, m)?)?;
     m.add_function(wrap_pyfunction!(write_field_file, m)?)?;

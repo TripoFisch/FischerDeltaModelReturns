@@ -16,6 +16,8 @@ with `depth_for` (the sensor's depth, for the quantities it applies to).
 
 from __future__ import annotations
 
+import json
+import math
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -132,3 +134,22 @@ def load_region(path: str | Path) -> Region:
         basemap=d.get("basemap"),
         guard=d.get("guard", {}),
     )
+
+
+def river_points(region_dir: str | Path, spacing_m: float) -> dict[str, list[tuple[float, float]]]:
+    """Each river-routing reach's centreline (<reach>.json beside region.toml)
+    as points along it at least `spacing_m` apart, by reach; a reach whose
+    centreline is not there is left out."""
+    out = {}
+    for r in load_region(region_dir).reaches:
+        path = Path(region_dir) / f"{r['id']}.json"
+        if r.get("kind") != "river-routing" or not path.exists():
+            continue
+        c = json.loads(path.read_text(encoding="utf-8"))
+        keep, last = [], -math.inf
+        for (lo, la), x in zip(c["coords"], c["chainage_m"]):
+            if x - last >= spacing_m:
+                keep.append((lo, la))
+                last = x
+        out[r["id"]] = keep
+    return out

@@ -27,12 +27,11 @@ from datetime import datetime, timezone
 from fdmr_store import Store, Value
 
 from . import http
+from .units import CFS, PST
 
 BASE = "https://www.usbr.gov/mp/cvo/vungvari/"
 SOURCE = "usbr-cvo"
 SITE = "DOUT"  # the Delta Outflow Computation
-PST_TO_UTC = 8 * 3600
-CFS = 0.3048**3
 
 # The computation's columns, in order, for a complete day's row (22 numbers),
 # named by role: the northern river's inflow (the previous day's), a
@@ -69,7 +68,7 @@ def parse(text: str) -> dict[int, dict[str, float]]:
             neg = s.startswith("(") or s.startswith("-")
             vals.append((-1 if neg else 1) * float(s.strip("()%-").replace(",", "")))
         mm, dd, yy = int(m.group(1)), int(m.group(2)), 2000 + int(m.group(3))
-        out[timegm((yy, mm, dd, 0, 0, 0)) + PST_TO_UTC] = dict(zip(COLUMNS, vals))
+        out[timegm((yy, mm, dd, 0, 0, 0)) + PST] = dict(zip(COLUMNS, vals))
     return out
 
 
@@ -90,9 +89,9 @@ class UsbrCvoAdapter:
 
     def fetch_month(self, year: int, month: int, now: int) -> int:
         """Store one month's daily values; returns how many days."""
-        d = datetime.fromtimestamp(now - PST_TO_UTC, timezone.utc)
+        d = datetime.fromtimestamp(now - PST, timezone.utc)
         rows = parse(pdf_text(self.get(month_url(year, month, (d.year, d.month) == (year, month)))))
-        rows = {t: r for t, r in rows.items() if datetime.fromtimestamp(t - PST_TO_UTC, timezone.utc).month == month}
+        rows = {t: r for t, r in rows.items() if datetime.fromtimestamp(t - PST, timezone.utc).month == month}
         for p in STORED:
             self.store.put_values(SOURCE, SITE, p, "m3/s", [Value(t, rows[t][p] * CFS, "preliminary") for t in sorted(rows)])
         return len(rows)

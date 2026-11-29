@@ -36,6 +36,7 @@ from statistics import mean
 
 from fdmr_adapters import cnrfc, ndbc, noaa_tides
 from fdmr_adapters.noaa_tides import PARAMETER as TIDE
+from fdmr_adapters.units import CFS, FT
 from fdmr_plugins.dsm2 import dss, gates, output, study
 from fdmr_plugins.river_routing.calibration import running_mean
 from fdmr_plugins.river_routing.model import filled
@@ -46,7 +47,7 @@ from . import DATA, writer
 
 STEP = 900  # s: the published time step, 15 minutes (docs/format.md)
 DAY = 86_400
-TO_DSS = {"CFS": 1 / 0.3048**3, "FEET": 1 / 0.3048, "UMHOS/CM": 1.0}  # from the store's units
+TO_DSS = {"CFS": 1 / CFS, "FEET": 1 / FT, "UMHOS/CM": 1.0}  # from the store's units
 DSM2_ROOT = DATA / "dsm2"  # DWR's DSM2, built by runner/dsm2/build_dsm2.sh
 BLEND = 96  # forecasts join the measured series over a day
 
@@ -75,7 +76,7 @@ def forecasts(region_dir: Path) -> list[dict]:
 def grid(store: Store, f: dict, t0: int, n: int, cutoff: int | None = None) -> list[float | None]:
     """A series on the 15-minute grid from t0, as measured up to `cutoff`."""
     end = t0 + (n + 1) * STEP if cutoff is None else min(cutoff + 1, t0 + (n + 1) * STEP)
-    vals = [v for v in store.values(f["source"], f["site"], f["parameter"], t0 - 3 * DAY, end) if v.value is not None]
+    vals = store.values(f["source"], f["site"], f["parameter"], t0 - 3 * DAY, end, present=True)
     g0 = t0 - 3 * DAY
     m = n + 3 * 96
     if f.get("duration") == "D":
@@ -192,7 +193,7 @@ def weather(store: Store, tcfg: dict, t0: int, n: int, now: int, use_forecast: b
             pts = {}
             for src, key in ((nw.GHCNH, "ghcnh"), (nw.NWS, "nws"), (ndbc.SOURCE, ndbc.SOURCE)):  # an NDBC weather station too
                 if key in s:
-                    pts.update({v.t: v.value for v in store.values(src, s[key], p, t0 - DAY, now + 1) if v.value is not None})
+                    pts.update({v.t: v.value for v in store.values(src, s[key], p, t0 - DAY, now + 1, present=True)})
             per.append(on_grid(sorted(pts.items()), t0, STEP, i_cut + 1, max_gap_s=6 * 3600))
         g: list[float | None] = []
         for i in range(i_cut + 1):
@@ -234,7 +235,7 @@ def resample(series: list[float], step: int) -> list[float]:
 
 def gate_setting(store: Store, g: dict, t0: int, now: int) -> study.LiveSetting:
     """A gate's position from its measured flow up to now, held after."""
-    vals = [(v.t, v.value) for v in store.values(g["source"], g["site"], g["parameter"], t0 - 2 * DAY, now + 1) if v.value is not None]
+    vals = [(v.t, v.value) for v in store.values(g["source"], g["site"], g["parameter"], t0 - 2 * DAY, now + 1, present=True)]
     states = gates.states_by_rule(vals, g)
     if not states:
         raise ValueError(f"no data for gate feed {g['source']} {g['site']}")
@@ -247,15 +248,12 @@ def gate_setting(store: Store, g: dict, t0: int, now: int) -> study.LiveSetting:
     return study.LiveSetting(g["path"], g.get("units", "UNSPECIF"), pts)
 
 
-TO_DSS_M3S_CFS = 0.3048**3  # m3/s per cfs
-
-
 def live_depletion(store: Store, dcfg: dict, start: int, end: int, now: int) -> dict[int, float]:
     """Each day's island water use (m3/s, by day's start) from the live
     source: as reported for the days it covers; on later days, the last day
     reported without rain (a value at or above zero, the depletion alone), as
     rain is not forecast here. Days before the record keep the reference."""
-    vals = [(v.t, v.value) for v in store.values(dcfg["source"], dcfg["site"], dcfg["parameter"], start, now + 1) if v.value is not None]
+    vals = [(v.t, v.value) for v in store.values(dcfg["source"], dcfg["site"], dcfg["parameter"], start, now + 1, present=True)]
     days = {t: v for t, v in vals}
     if not vals:
         return days
@@ -323,7 +321,7 @@ def net_check(store: Store, run_dir: Path, c: dict, start: int, end: int) -> dic
         sel = (tq >= d) & (tq < d + DAY)
         ok = sel & np.isfinite(qf)
         model = float(qf[ok].mean()) if ok.sum() >= per_hour * 18 else None
-        vs = [v for v in store.values(c["source"], c["site"], c["parameter"], d, d + DAY - 1) if v.value is not None]
+        vs = store.values(c["source"], c["site"], c["parameter"], d, d + DAY - 1, present=True)
         if c.get("duration") == "D":
             meas = vs[0].value if vs else None
         else:
@@ -514,7 +512,7 @@ def main(argv: list[str] | None = None) -> int:
     if dcfg:
         days = live_depletion(store, dcfg, t0 - DAY, end + 2 * DAY, now)
         depletion = study.Depletion(dcfg["file"], tuple(dcfg["use"]), tuple(dcfg["returns"]),
-                                    {t: v / TO_DSS_M3S_CFS for t, v in days.items()}, dcfg.get("add_use", ""),
+                                    {t: v / CFS for t, v in days.items()}, dcfg.get("add_use", ""),
                                     dcfg.get("wetter", True), tuple(dcfg.get("rain_months", ())))
     settings = study.RunSettings(
         study=root / "inputs" / cfg["inputs"] / cfg["study"],
@@ -531,7 +529,7 @@ def main(argv: list[str] | None = None) -> int:
     assumed.append({"input": "island water use", "how": (f"DWR's averages, {dp['series']} series moved with {dcfg['source']} {dcfg['parameter']}"
                                                          if dp.get("series") else "DWR's averages")})
     if dp.get("series"):
-        ch = [c * TO_DSS_M3S_CFS for c in dp["change"] if c != 0.0]
+        ch = [c * CFS for c in dp["change"] if c != 0.0]
         print(f"island water use: {dp['series']} series follow {dcfg['source']} {dcfg['parameter']} on {dp['days']} days"
               + (f"; net use changed by {mean(ch):+.1f} m3/s on average ({min(ch):+.1f} to {max(ch):+.1f})" if ch else ""), flush=True)
     secs = study.run_hydro(settings, run_dir)

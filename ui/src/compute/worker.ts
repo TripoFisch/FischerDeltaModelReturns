@@ -618,7 +618,7 @@ function reachCertainty(id: string, t: number): number {
   return r.certainty[i] ?? 1;
 }
 
-/** The three tiers of section 3.4, as in fdmr-math's certainty::words. */
+/** The three tiers of the specification's section 3.4: measured, then forecast or rough guide by certainty. */
 function words(c: number, t: number): Words {
   if (t <= now) return "measured";
   return c >= 0.5 ? "forecast" : "rough_guide";

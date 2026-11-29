@@ -30,11 +30,6 @@ CHANGE_DAYS = 28  # the weekly index's change is over four weeks, the week found
 ONI_AGE_DAYS = 150  # the Oceanic Nino Index, a three-month mean issued monthly, is shown up to this old (FDMR's choice)
 
 
-def _latest(store: Store, src: str, site: str, p: str, t0: int, t1: int):
-    vs = [v for v in store.values(src, site, p, t0, t1) if v.value is not None]
-    return vs[-1] if vs else None
-
-
 def summary(cfg: dict, store: Store, now: int) -> dict | None:
     oc = cfg.get("ocean_state")
     if not oc:
@@ -43,11 +38,11 @@ def summary(cfg: dict, store: Store, now: int) -> dict | None:
     if oc.get("enso"):
         weekly = {}
         for r in REGIONS:
-            v = _latest(store, CPC, r, "sst_anomaly", now - WEEKLY_AGE_DAYS * DAY, now + 1)
+            v = store.last_value(CPC, r, "sst_anomaly", now - WEEKLY_AGE_DAYS * DAY, now + 1)
             if v:
-                before = _latest(store, CPC, r, "sst_anomaly", v.t - (CHANGE_DAYS + 3) * DAY, v.t - (CHANGE_DAYS - 1) * DAY)
+                before = store.last_value(CPC, r, "sst_anomaly", v.t - (CHANGE_DAYS + 3) * DAY, v.t - (CHANGE_DAYS - 1) * DAY)
                 weekly[r] = {"week": v.t, "anomaly_c": v.value, **({"change_4w_c": round(v.value - before.value, 2)} if before else {})}
-        oni = _latest(store, CPC, "oni", "sst_anomaly", now - ONI_AGE_DAYS * DAY, now + 1)
+        oni = store.last_value(CPC, "oni", "sst_anomaly", now - ONI_AGE_DAYS * DAY, now + 1)
         if weekly or oni:
             out["enso"] = {"source": "NOAA Climate Prediction Center (weekly Nino indices, 1991-2020 base; Oceanic Nino Index)",
                            "weekly": weekly, "threshold_c": ENSO_THRESHOLD,
@@ -57,9 +52,9 @@ def summary(cfg: dict, store: Store, now: int) -> dict | None:
         from fdmr_adapters.erddap import source
 
         src = source(sl["server"])
-        v = _latest(store, src, sl["site"], "sea_level_anomaly", now - 10 * DAY, now + 1)
+        v = store.last_value(src, sl["site"], "sea_level_anomaly", now - 10 * DAY, now + 1)
         if v:
-            month = [x.value for x in store.values(src, sl["site"], "sea_level_anomaly", v.t - 30 * DAY, v.t + 1) if x.value is not None]
+            month = [x.value for x in store.values(src, sl["site"], "sea_level_anomaly", v.t - 30 * DAY, v.t + 1, present=True)]
             out["sea_level"] = {"source": f"{sl['server']} {sl['dataset']} {sl['variable']}", "box": sl["box"], "day": v.t,
                                 "anomaly_m": round(v.value, 3), "mean_30d_m": round(sum(month) / len(month), 3), "days": len(month)}
     return out or None

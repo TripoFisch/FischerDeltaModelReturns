@@ -8,6 +8,10 @@ flow at the point, matching the USGS gauges there; others (local inflows, SQIN)
 are not used. Values are stored in m3/s, each tagged with the issue it came
 from, so a later issue replaces an earlier one hour by hour.
 
+The CSV's times carry no zone and are taken as UTC: checked against the
+USGS gauge at Bend Bridge, whose reading at 18:00 UTC on 24 Nov 2026
+matches the forecast's 18:00 row (tests/test_cnrfc.py).
+
 References: ref:cnrfc (references.toml).
 """
 
@@ -25,11 +29,11 @@ from time import strptime
 from fdmr_store import Store, Value
 
 from . import http
+from .units import KCFS, iso_utc
 
 BASE = "https://www.cnrfc.noaa.gov"
 INDEX = f"{BASE}/deterministicHourlyProductCSV.php"
 SOURCE = "cnrfc"
-KCFS = 1000 * 0.3048**3  # thousand cubic feet per second, in m3/s
 
 
 def _get(url: str) -> bytes:
@@ -61,7 +65,7 @@ def parse(zip_bytes: bytes, points: Iterable[str]) -> tuple[str, dict[str, list[
     for r in rows[2:]:
         if not r or not r[0].strip():
             continue
-        t = timegm(strptime(r[0].strip(), "%Y-%m-%d %H:%M:%S"))
+        t = iso_utc(r[0])
         for p, i in cols.items():
             if i < len(r) and r[i].strip():
                 out[p].append(Value(t, float(r[i]) * KCFS, issue))

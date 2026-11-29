@@ -13,13 +13,13 @@ from __future__ import annotations
 
 import os
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 
 from fdmr_store import ChannelMeasurement, Store, Value
 
 from .http import HttpJsonClient, JsonClient
+from .units import CFS, FT, PST, iso_utc
 
 BASE = "https://api.waterdata.usgs.gov/ogcapi/v0"
 SOURCE = "usgs"
@@ -37,8 +37,6 @@ def api_key() -> str | None:
         key = API_KEY_FILE.read_text(encoding="utf-8").strip()
     return key or None
 
-FT = 0.3048
-CFS = FT**3
 
 # Standard parameter name -> (USGS parameter code, SI unit, factor from the USGS unit)
 PARAMETERS: dict[str, tuple[str, str, dict[str, float]]] = {
@@ -54,20 +52,11 @@ PARAMETERS: dict[str, tuple[str, str, dict[str, float]]] = {
     "turbidity_fnu": ("63680", "FNU", {"_FNU": 1.0, "FNU": 1.0}),
     "suspended_sediment": ("80300", "mg/L", {"mg/l": 1.0, "mg/L": 1.0}),
 }
-PST_TO_UTC = 8 * 3600
 
 LENGTH = {"ft": FT, "m": 1.0}
 AREA = {"ft^2": FT**2, "m^2": 1.0}
 SPEED = {"ft/s": FT, "m/s": 1.0}
 FLOW = {"ft^3/s": CFS, "m^3/s": 1.0}
-
-
-def to_epoch(iso: str) -> int:
-    """ISO 8601 time to epoch seconds. Times without a zone are UTC."""
-    dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    return int(dt.timestamp())
 
 
 def _num(props: dict, key: str, units: dict[str, float]) -> float | None:
@@ -129,7 +118,7 @@ class UsgsAdapter:
             end = p.get("end_utc") or p.get("end")
             # "00011" is the instantaneous statistic: continuous values, not daily means.
             if p.get("statistic_id") == "00011" and p.get("parameter_code") in codes and end:
-                if to_epoch(end) >= cutoff:
+                if iso_utc(end) >= cutoff:
                     found.add(codes[p["parameter_code"]])
         return found
 
@@ -189,7 +178,7 @@ class UsgsAdapter:
             raw = p.get("value")
             values.append(
                 Value(
-                    t=to_epoch(p["time"]),
+                    t=iso_utc(p["time"]),
                     value=None if raw in (None, "") else float(raw) * factors[unit],
                     qualifier=p.get("approval_status"),
                 )
@@ -211,8 +200,8 @@ class UsgsAdapter:
             if unit not in factors:
                 raise ValueError(f"unexpected unit {unit!r} for {parameter} at {site}")
             raw = p.get("value")
-            day = datetime.strptime(p["time"][:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
-            values.append(Value(t=int(day.timestamp()) + PST_TO_UTC,
+            day = iso_utc(p["time"][:10])
+            values.append(Value(t=day + PST,
                                 value=None if raw in (None, "") else float(raw) * factors[unit],
                                 qualifier=p.get("approval_status")))
         return self.store.put_values(SOURCE, site, parameter, si_unit, values)
@@ -227,7 +216,7 @@ class UsgsAdapter:
                 continue
             ms.append(
                 ChannelMeasurement(
-                    t=to_epoch(p["time"]),
+                    t=iso_utc(p["time"]),
                     flow=flow,
                     area=_num(p, "channel_area", AREA),
                     width=_num(p, "channel_width", LENGTH),

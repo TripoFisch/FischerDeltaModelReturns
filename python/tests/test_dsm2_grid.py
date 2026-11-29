@@ -2,24 +2,26 @@ import json
 
 import pytest
 
+import fdmr_geo
 from fdmr_plugins.dsm2 import grid
 from fdmr_runner.publish import add_reach
 
 
 def test_utm_round_trip_and_central_meridian():
-    x, y = grid.lonlat_to_utm(-123.0, 38.0, 10)
-    assert x == pytest.approx(500_000.0, abs=1e-6)
+    # The forward series is fdmr_geo's, on WGS84; GRS80's flattening differs
+    # from it by 2e-11, a tenth of a millimetre here.
+    assert grid.utm_to_lonlat(500_000.0, 4_200_000.0, 10)[0] == pytest.approx(-123.0, abs=1e-12)
     for lon, lat in [(-121.5, 38.05), (-122.4, 37.8), (-120.9, 39.0)]:
-        x, y = grid.lonlat_to_utm(lon, lat, 10)
-        back = grid.utm_to_lonlat(x, y, 10)
-        assert back[0] == pytest.approx(lon, abs=1e-9) and back[1] == pytest.approx(lat, abs=1e-9)
+        x, y = fdmr_geo.utm(lon, lat, 10)
+        back = grid.utm_to_lonlat(float(x), float(y), 10)
+        assert back[0] == pytest.approx(lon, abs=1e-8) and back[1] == pytest.approx(lat, abs=1e-8)
 
 
 def test_utm_scale_is_right():
     # One degree of latitude near 38 N is about 111 km.
-    _, y0 = grid.lonlat_to_utm(-123.0, 37.5, 10)
-    _, y1 = grid.lonlat_to_utm(-123.0, 38.5, 10)
-    assert 110_900 < (y1 - y0) / 0.9996 < 111_100
+    _, lat0 = grid.utm_to_lonlat(500_000.0, 4_150_000.0, 10)
+    _, lat1 = grid.utm_to_lonlat(500_000.0, 4_150_000.0 + 0.9996 * 111_000, 10)
+    assert 111_000 / 111_100 < lat1 - lat0 < 111_000 / 110_900
 
 
 def test_lines_run_from_the_upstream_junction_and_meet_both():

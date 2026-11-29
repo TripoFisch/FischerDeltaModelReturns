@@ -17,10 +17,7 @@ References: ref:opera_dswx_s1 (references.toml).
 
 from __future__ import annotations
 
-import time
-from calendar import timegm
 from pathlib import Path
-from urllib.parse import urlencode
 
 import numpy as np
 
@@ -28,30 +25,26 @@ from fdmr_geo import utm
 from fdmr_store.tiles import TileCache
 
 from .ecostress import TOKEN_FILE, _download, read_tif
-from . import http
-from .http import HttpJsonClient, JsonClient
+from . import cmr, http
+from .units import iso_utc
 
-CMR = "https://cmr.earthdata.nasa.gov/search/granules.json"
 S1 = "OPERA_L3_DSWX-S1_V1"
 NOT_SEEN = 255
 PER_RUN = 24  # tiles downloaded per fetch at most, newest first
 
 
-def search(short_name: str, box: tuple[float, float, float, float], start: int, end: int, client: JsonClient | None = None) -> list[dict]:
+def search(short_name: str, box: tuple[float, float, float, float], start: int, end: int, client: cmr.Client | None = None) -> list[dict]:
     """Passes over a box: {id, tile, t (acquisition), url of B01_WTR}, the latest
     processing of each tile and acquisition."""
-    client = client or HttpJsonClient()
-    stamp = lambda x: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(x))  # noqa: E731
-    q = urlencode({"short_name": short_name, "bounding_box": ",".join(str(v) for v in box),
-                   "temporal": f"{stamp(start)},{stamp(end)}", "page_size": 500, "sort_key": "-start_date"})
+    params = {"short_name": short_name, "bounding_box": ",".join(str(v) for v in box), "sort_key": "-start_date"}
     best: dict[tuple[str, int], dict] = {}
-    for e in client.get_json(f"{CMR}?{q}")["feed"]["entry"]:
+    for e in cmr.search(params, start, end, client):
         url = next((lk["href"] for lk in e.get("links", []) if lk["href"].startswith("https") and lk["href"].endswith("_B01_WTR.tif")), None)
         parts = e["title"].split("_")  # OPERA_L3_DSWx-S1_T10SEG_<acquired>_<processed>_...
         if not url or len(parts) < 6:
             continue
         tile, acquired, processed = parts[3], parts[4], parts[5]
-        t = timegm(time.strptime(acquired, "%Y%m%dT%H%M%SZ"))
+        t = iso_utc(acquired)  # ISO 8601's basic form, 20261125T140000Z
         key = (tile, t)
         if key not in best or processed > best[key]["processed"]:
             best[key] = {"id": f"{tile}_{acquired}", "tile": tile, "t": t, "url": url, "processed": processed}
@@ -80,7 +73,7 @@ def classify(wtr: np.ndarray) -> np.ndarray:
 
 
 class OperaAdapter:
-    def __init__(self, cache: Path, token: str | None = None, download=_download, client: JsonClient | None = None) -> None:
+    def __init__(self, cache: Path, token: str | None = None, download=_download, client: cmr.Client | None = None) -> None:
         self.tiles = TileCache(cache)
         self.token = token if token is not None else TOKEN_FILE.read_text(encoding="utf-8").strip()
         self.download = download

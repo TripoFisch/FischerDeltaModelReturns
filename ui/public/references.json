@@ -29,7 +29,7 @@
     },
     {
      "file": "python/fdmr_runner/delta.py",
-     "line": 170,
+     "line": 171,
      "text": "how += f\"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)\""
     },
     {
@@ -1467,7 +1467,7 @@
     },
     {
      "file": "python/fdmr_runner/delta.py",
-     "line": 308,
+     "line": 306,
      "text": "Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily"
     },
     {
@@ -1577,7 +1577,7 @@
     },
     {
      "file": "python/fdmr_runner/land.py",
-     "line": 131,
+     "line": 118,
      "text": "return {\"source\": \"NASA ECOSTRESS ECO_L2T_LSTE v003 (LP DAAC), land surface temperature\",  # ref:ecostress_lst \"days\": days,"
     }
    ]
@@ -1631,6 +1631,16 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 165,
      "text": "\"Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm \""
+    },
+    {
+     "file": "python/fdmr_runner/overlays.py",
+     "line": 130,
+     "text": "X2 as Jassby et al. 1995 define it (ref:jassby1995).\"\"\""
+    },
+    {
+     "file": "python/fdmr_runner/overlays.py",
+     "line": 130,
+     "text": "X2 as Jassby et al. 1995 define it (ref:jassby1995).\"\"\""
     },
     {
      "file": "python/fdmr_runner/overlays.py",
@@ -2450,7 +2460,7 @@
    "used": [
     {
      "file": "python/fdmr_adapters/noaa_weather.py",
-     "line": 20,
+     "line": 24,
      "text": "References: ref:nws_api, ref:ghcnh (references.toml)."
     },
     {
@@ -2593,7 +2603,7 @@
    "used": [
     {
      "file": "python/fdmr_adapters/noaa_weather.py",
-     "line": 20,
+     "line": 24,
      "text": "References: ref:nws_api, ref:ghcnh (references.toml)."
     },
     {
@@ -2667,7 +2677,7 @@
    "used": [
     {
      "file": "python/fdmr_adapters/cnrfc.py",
-     "line": 11,
+     "line": 15,
      "text": "References: ref:cnrfc (references.toml)."
     },
     {
@@ -2960,7 +2970,7 @@
     },
     {
      "file": "python/fdmr_runner/soil.py",
-     "line": 148,
+     "line": 131,
      "text": "return {\"source\": \"NASA SMAP Level 4 SPL4SMGP v008 (NSIDC DAAC)\",  # ref:smap_l4 \"corridor_m\": float(load(region_dir).get(\"corridor_m\", 10_000.0)),"
     }
    ]
@@ -3233,7 +3243,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/dsm2/network.py",
-     "line": 287,
+     "line": 289,
      "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
     },
     {

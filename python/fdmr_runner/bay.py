@@ -175,7 +175,7 @@ def daily_outflow(store_path: str, o: dict, t0: int, t1: int) -> tuple[list[tupl
     from fdmr_store import Store
 
     s = Store(store_path)
-    vals = [(v.t, v.value) for v in s.values(o["source"], o["site"], o["parameter"], t0 - 2 * DAY, t1 + 1) if v.value is not None]
+    vals = [(v.t, v.value) for v in s.values(o["source"], o["site"], o["parameter"], t0 - 2 * DAY, t1 + 1, present=True)]
     s.close()
     if not vals:
         raise ValueError(f"no outflow record for {o['site']}")
@@ -384,7 +384,7 @@ def outflow_checks(cfg: dict, delta_dir: Path, jn: dict, store_path: str, now: i
                 dry[v.t] = v.value >= 0
     out = []
     for c in cfg.get("outflow_checks", []):
-        meas = {v.t: v.value for v in store.values(c["source"], c["site"], c["parameter"], days.start, days.stop) if v.value is not None}
+        meas = {v.t: v.value for v in store.values(c["source"], c["site"], c["parameter"], days.start, days.stop, present=True)}
         r = {"name": c["name"], "site": c["site"], **compare_days(model, meas, dry)}
         out.append(r)
         a = r["all"]
@@ -452,7 +452,7 @@ def station_daily(store, st: dict, params: list[str], to_value, days: list[int])
     for i, d in enumerate(days):
         means = []
         for p in params:
-            vs = [(v.t, v.value) for v in store.values(st["source"], st["site"], p, d, d + DAY - 1) if v.value is not None]
+            vs = [(v.t, v.value) for v in store.values(st["source"], st["site"], p, d, d + DAY - 1, present=True)]
             if len({t // HOUR for t, _ in vs}) >= 18:
                 means.append(float(np.mean(to_value(np.array([v for _, v in vs])))))
         if means:
@@ -712,12 +712,16 @@ def main(argv: list[str] | None = None) -> int:
             ov = overlap(coarse, edges, hours, Path(args.delta).resolve(), cfg["reach"], now)
             if ov:
                 extras["overlap"] = ov
-            if args.store and cfg.get("outflow_checks"):
-                jn = join_of(Path(args.delta).resolve(), coarse, cfg["reach"], edges)
-                extras["outflow_checks"] = outflow_checks(cfg, Path(args.delta).resolve(), jn, args.store, now)
         except Exception as e:
             print(f"overlap FAILED {e}", flush=True)
             problems.append({"step": "overlap", "error": str(e)[:300]})
+        if args.store and cfg.get("outflow_checks"):
+            try:
+                jn = join_of(Path(args.delta).resolve(), coarse, cfg["reach"], edges)
+                extras["outflow_checks"] = outflow_checks(cfg, Path(args.delta).resolve(), jn, args.store, now)
+            except Exception as e:
+                print(f"outflow checks FAILED {e}", flush=True)
+                problems.append({"step": "outflow checks", "error": str(e)[:300]})
     if args.store and "extension" in cfg and hours:
         try:
             fit = refit(cfg, work, args.store, now)

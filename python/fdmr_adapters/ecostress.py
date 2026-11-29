@@ -36,19 +36,16 @@ from __future__ import annotations
 import io
 import math
 import time
-from calendar import timegm
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import urlencode
 
 import numpy as np
 from fdmr_geo import utm
 from fdmr_store.tiles import TileCache
 
-from . import http
-from .http import HttpJsonClient, JsonClient
+from . import cmr, http
+from .units import iso_utc
 
-CMR = "https://cmr.earthdata.nasa.gov/search/granules.json"
 SHORT_NAME, VERSION = "ECO_L2T_LSTE", "003"
 LAYERS = ("water", "cloud", "QC", "WST", "LST")
 NEEDED = ("water", "cloud", "QC")  # a pass without these is not used
@@ -94,15 +91,12 @@ def water_pixels(water: np.ndarray, cloud: np.ndarray, qc: np.ndarray | None, ws
     return ok
 
 
-def search(box: tuple[float, float, float, float], start: int, end: int, client: JsonClient | None = None) -> list[dict]:
+def search(box: tuple[float, float, float, float], start: int, end: int, client: cmr.Client | None = None) -> list[dict]:
     """Passes over a box (west, south, east, north) between two times: each
     tile's `id`, pass time `t` (s) and its layers' download `urls`."""
-    client = client or HttpJsonClient()
-    stamp = lambda x: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(x))
-    q = urlencode({"short_name": SHORT_NAME, "version": VERSION, "bounding_box": ",".join(str(v) for v in box),
-                   "temporal": f"{stamp(start)},{stamp(end)}", "page_size": 500, "sort_key": "start_date"})
+    params = {"short_name": SHORT_NAME, "version": VERSION, "bounding_box": ",".join(str(v) for v in box), "sort_key": "start_date"}
     out = []
-    for e in client.get_json(f"{CMR}?{q}")["feed"]["entry"]:
+    for e in cmr.search(params, start, end, client):
         urls = {}
         for link in e.get("links", []):
             h = link["href"]
@@ -110,7 +104,7 @@ def search(box: tuple[float, float, float, float], start: int, end: int, client:
                 if h.startswith("https") and h.endswith(f"_{layer}.tif"):
                     urls[layer] = h
         if all(k in urls for k in NEEDED):
-            out.append({"id": e["title"], "t": timegm(time.strptime(e["time_start"][:19], "%Y-%m-%dT%H:%M:%S")), "urls": urls})
+            out.append({"id": e["title"], "t": iso_utc(e["time_start"]), "urls": urls})
     return out
 
 
@@ -144,7 +138,7 @@ class EcostressAdapter:
     and the pass time `t`. A pass with no clear water is marked `none`, and
     one whose land was taken, `land`."""
 
-    def __init__(self, cache: Path, token: str | None = None, download=_download, client: JsonClient | None = None) -> None:
+    def __init__(self, cache: Path, token: str | None = None, download=_download, client: cmr.Client | None = None) -> None:
         self.tiles = TileCache(cache)
         self.token = token if token is not None else TOKEN_FILE.read_text(encoding="utf-8").strip()
         self.download = download

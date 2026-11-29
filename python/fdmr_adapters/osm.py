@@ -21,7 +21,6 @@ import urllib.parse
 import urllib.request
 
 from .http import USER_AGENT
-from .lines import line_between  # noqa: F401  (the walk along the ways)
 
 SERVERS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 ATTRIBUTION = "© OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)"

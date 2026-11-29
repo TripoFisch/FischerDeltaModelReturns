@@ -12,13 +12,12 @@ References: ref:swot_riversp (references.toml).
 
 from __future__ import annotations
 
-from calendar import timegm
-from time import strptime
 from urllib.parse import urlencode
 
 from fdmr_store import Store, Value
 
 from .http import HttpJsonClient, JsonClient
+from .units import iso_utc
 
 SOURCE = "swot"
 URL = "https://soto.podaac.earthdatacloud.nasa.gov/hydrocron/v1/timeseries"
@@ -34,7 +33,7 @@ def parse(csv_text: str) -> dict[str, list[Value]]:
         r = ln.split(",")
         if r[col["time_str"]] in ("", "no_data") or int(float(r[col["reach_q"]])) > 1:
             continue
-        t = timegm(strptime(r[col["time_str"]][:19], "%Y-%m-%dT%H:%M:%S"))
+        t = iso_utc(r[col["time_str"]])
         for f in FIELDS:
             v = float(r[col[f]])
             if v > -1e9:  # fill: -999999999999

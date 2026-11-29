@@ -22,6 +22,7 @@ import time
 from pathlib import Path
 
 import fdmr_geo
+from fdmr_adapters.lines import line_between
 from fdmr_adapters.nldi import NldiAdapter
 from fdmr_plugins.river_routing.centreline import chain
 
@@ -226,7 +227,7 @@ def main(argv: list[str] | None = None) -> int:
 
         ln = cfg["line"]
         rel = next(g for g in load_region(args.region).gauges_for(args.reach) if g.role == "release")
-        coords = osm.line_between(osm.ways(ln["names"], tuple(ln["bbox"])), (rel.lon, rel.lat), tuple(ln["end"]))
+        coords = line_between(osm.ways(ln["names"], tuple(ln["bbox"])), (rel.lon, rel.lat), tuple(ln["end"]))
         out = build_from_line(Path(args.region), args.reach, coords, f"OpenStreetMap waterways {', '.join(ln['names'])}; {osm.ATTRIBUTION}",
                               max_snap_m=ln.get("max_snap_m", MAX_SNAP_M))
         out["licence"] = "ODbL 1.0: this line is derived from OpenStreetMap"
@@ -243,7 +244,7 @@ def main(argv: list[str] | None = None) -> int:
         ln = cfg["line"]
         rel = next(g for g in load_region(args.region).gauges_for(args.reach) if g.role == "release")
         bridges: list = []
-        coords = pdok.line_between(pdok.sections(ln["names"]), (rel.lon, rel.lat), tuple(ln["end"]),
+        coords = line_between(pdok.sections(ln["names"]), (rel.lon, rel.lat), tuple(ln["end"]),
                                    join_m=ln.get("join_m", 25.0), bridges=bridges)
         out = build_from_line(Path(args.region), args.reach, coords, f"Rijkswaterstaat NWB Vaarwegen {', '.join(ln['names'])}; {pdok.ATTRIBUTION}",
                               max_snap_m=ln.get("max_snap_m", MAX_SNAP_M))
@@ -260,7 +261,7 @@ def main(argv: list[str] | None = None) -> int:
         rel = next(g for g in load_region(args.region).gauges_for(args.reach) if g.role == "release")
         start = tuple(ln.get("start", (rel.lon, rel.lat)))
         bridges = []
-        coords = nhd.line_between(nhd.flowlines(ln["names"], tuple(ln["bbox"])), start, tuple(ln["end"]),
+        coords = line_between(nhd.flowlines(ln["names"], tuple(ln["bbox"])), start, tuple(ln["end"]),
                                   join_m=ln.get("join_m", 25.0), bridges=bridges)
         out = build_from_line(Path(args.region), args.reach, coords, f"NHD flowlines {', '.join(ln['names'])}; {nhd.ATTRIBUTION}",
                               max_snap_m=ln.get("max_snap_m", MAX_SNAP_M))

@@ -1,4 +1,4 @@
-from fdmr_adapters import osm
+from fdmr_adapters import lines, osm
 
 
 def test_shortest_path_along_joined_ways_ignores_direction_and_side_branches():
@@ -8,7 +8,7 @@ def test_shortest_path_along_joined_ways_ignores_direction_and_side_branches():
         [(5, 5.04, 52.0), (4, 5.03, 52.0), (3, 5.02, 52.0)],  # drawn the other way
         [(3, 5.02, 52.0), (9, 5.02, 52.1)],  # a side arm
     ]
-    line = osm.line_between(segs, (4.999, 52.0), (5.041, 52.0))
+    line = lines.line_between(segs, (4.999, 52.0), (5.041, 52.0))
     assert line == [(5.00, 52.0), (5.01, 52.0), (5.02, 52.0), (5.03, 52.0), (5.04, 52.0)]
 
 

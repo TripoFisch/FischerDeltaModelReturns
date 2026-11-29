@@ -1,4 +1,8 @@
-"""Fetch a region's gauge data into the local store.
+"""Fetch a region's data into the local store: its river gauges and their
+forecasts, and whatever else its settings ask for (the map's stations and
+structures, SWOT's river widths, the satellites' passes, the land and soil,
+the ocean, the agencies' daily reports, the network and mesh runs' feeds
+(fdmr_runner.delta, bay), the weather and the island water use).
 
     python -m fdmr_runner.fetch REGION_DIR STORE_FILE [--days 365]
 
@@ -38,6 +42,7 @@ from typing import Callable
 
 from fdmr_adapters import erddap, http
 from fdmr_adapters.areas import extent
+from fdmr_adapters.cdec import SENSORS as CDEC_SENSORS
 from fdmr_adapters.cdec import SOURCE as CDEC
 from fdmr_adapters.cdec import CdecAdapter
 from fdmr_adapters.cdec_reports import CdecReports
@@ -363,6 +368,23 @@ def plan_swot(r: Run) -> None:
             r.attempt(f"swot {x['id']}", lambda x=x, sw=sw: sw.fetch(x["id"], iso(r.now - SWOT_DAYS * DAY), iso(r.now)))
 
 
+def cdec_groups(cfg: dict) -> list[tuple[str, list[str], list[str]]]:
+    """What to ask CDEC for the map (overlays.toml): (duration, sites,
+    parameters) groups, one request each, stations and structures alike."""
+    groups: dict[tuple[str, tuple[str, ...]], list[str]] = {}
+    for s in cfg.get("stations", []):
+        if overlays.station_source(cfg, s) == CDEC:
+            groups.setdefault((s.get("duration", "H"), tuple(p for p in overlays.SHOWN if p in CDEC_SENSORS)), []).append(s["site"])
+    for s in cfg.get("structures", []):
+        if overlays.station_source(cfg, s) == CDEC:
+            daily = set(s.get("daily", []))  # series this one reports daily only
+            for dur, ps in ((s.get("duration", "H"), tuple(p for p in s.get("show", []) if p not in daily)),
+                            ("D", tuple(p for p in s.get("show", []) if p in daily))):
+                if ps:
+                    groups.setdefault((dur, ps), []).append(s["site"])
+    return [(d, sites, list(ps)) for (d, ps), sites in sorted(groups.items())]
+
+
 def plan_map_stations(r: Run) -> None:
     """What the map shows (overlays.toml): the stations of agencies other than CDEC, and CDEC's stations, dams, pumps and
     gates in one request per duration and set of sensors (those with readings
@@ -390,7 +412,7 @@ def plan_map_stations(r: Run) -> None:
         elif src.startswith("erddap:"):
             f0 = window(r.store.coverage(src, s["site"], "water_temperature"), back, slack=None)
             r.attempt(f"erddap {s['site']}", lambda s=s, f0=f0: erddap.ErddapAdapter(r.store, s["server"]).fetch(s["site"], iso(f0), ["water_temperature", "salinity"]))
-    for dur, group, shown in overlays.fetch_groups(o):
+    for dur, group, shown in cdec_groups(o):
         ends = {}
         for site in group:
             covs = [c for c in (r.store.coverage(CDEC, site, p) for p in shown) if c]

@@ -85,7 +85,7 @@ def passes(box, start: int, end: int, cloud: float) -> list[dict]:
 
 
 def station_reading(store: Store, site: str, param: str, t: int) -> float | None:
-    vals = [v for v in store.values("cdec", site, param, t - MATCH_S, t + MATCH_S) if v.value is not None]
+    vals = store.values("cdec", site, param, t - MATCH_S, t + MATCH_S, present=True)
     if not vals:
         return None
     return min(vals, key=lambda v: abs(v.t - t)).value

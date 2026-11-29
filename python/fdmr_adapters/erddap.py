@@ -18,17 +18,16 @@ from __future__ import annotations
 import csv
 import io
 import urllib.error
-from calendar import timegm
-from time import strptime
 from urllib.parse import quote
 
 from fdmr_store import Store, Value
 
 from . import http
+from .units import PLAUSIBLE, iso_utc
 
 VARIABLES = {
-    "water_temperature": ("sea_water_temperature", "degC", (-2.0, 40.0)),
-    "salinity": ("sea_water_practical_salinity", "psu", (0.0, 42.0)),
+    "water_temperature": ("sea_water_temperature", "degC", PLAUSIBLE["water_temperature"]),
+    "salinity": ("sea_water_practical_salinity", "psu", PLAUSIBLE["salinity"]),
 }
 
 
@@ -44,7 +43,7 @@ def parse(text: str) -> dict[str, list[Value]]:
     for r in rows[2:]:
         rec = dict(zip(head, r))
         try:
-            t = timegm(strptime(rec["time"][:19], "%Y-%m-%dT%H:%M:%S"))
+            t = iso_utc(rec["time"])
         except (KeyError, ValueError):
             continue
         for p, (name, _, (lo, hi)) in VARIABLES.items():
@@ -98,7 +97,7 @@ class ErddapAdapter:
         sums: dict[int, list[float]] = {}
         for r in rows[2:]:
             if len(r) > col and r[col] not in ("", "NaN"):
-                t = timegm(strptime(r[0][:19], "%Y-%m-%dT%H:%M:%S"))
+                t = iso_utc(r[0])
                 sums.setdefault(t, []).append(float(r[col]))
         vals = [Value(t, sum(v) / len(v), None) for t, v in sorted(sums.items())]
         return self.store.put_values(source(self.server), site, parameter, unit, vals) if vals else 0

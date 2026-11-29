@@ -16,7 +16,6 @@ from __future__ import annotations
 import urllib.parse
 
 from . import http
-from .lines import line_between  # noqa: F401  (the walk along the sections)
 
 BASE = "https://api.pdok.nl/rws/nationaal-wegenbestand-vaarwegen/ogc/v1/collections"
 ATTRIBUTION = "Rijkswaterstaat, NWB Vaarwegen (PDOK), CC0 1.0"

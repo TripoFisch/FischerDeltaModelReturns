@@ -23,17 +23,18 @@ from collections.abc import Iterable
 from fdmr_store import Store, Value
 
 from . import http
+from .units import PLAUSIBLE
 
 SOURCE = "ndbc"
 URL = "https://www.ndbc.noaa.gov/data/realtime2/{station}.ocean"
-COLUMNS = {"water_temperature": ("OTMP", "degC", (-2.0, 40.0)), "salinity": ("SAL", "psu", (0.0, 42.0))}
+COLUMNS = {"water_temperature": ("OTMP", "degC", PLAUSIBLE["water_temperature"]), "salinity": ("SAL", "psu", PLAUSIBLE["salinity"])}
 # The standard meteorological file (`.txt`): weather, in the weather adapter's parameter names.
 MET_URL = "https://www.ndbc.noaa.gov/data/realtime2/{station}.txt"
 MET_COLUMNS = {
-    "air_temperature": ("ATMP", "degC", (-40.0, 55.0)), "dew_point": ("DEWP", "degC", (-50.0, 40.0)),
-    "wind_speed": ("WSPD", "m/s", (0.0, 60.0)), "air_pressure": ("PRES", "hPa", (850.0, 1090.0)),
-    "wind_direction": ("WDIR", "deg", (0.0, 360.0)), "wind_gust": ("GST", "m/s", (0.0, 80.0)),
-    "water_temperature": ("WTMP", "degC", (-2.0, 40.0)),  # a buoy's sea-surface temperature
+    "air_temperature": ("ATMP", "degC", PLAUSIBLE["air_temperature"]), "dew_point": ("DEWP", "degC", PLAUSIBLE["dew_point"]),
+    "wind_speed": ("WSPD", "m/s", PLAUSIBLE["wind_speed"]), "air_pressure": ("PRES", "hPa", PLAUSIBLE["air_pressure"]),
+    "wind_direction": ("WDIR", "deg", PLAUSIBLE["wind_direction"]), "wind_gust": ("GST", "m/s", PLAUSIBLE["wind_gust"]),
+    "water_temperature": ("WTMP", "degC", PLAUSIBLE["water_temperature"]),  # a buoy's sea-surface temperature
 }
 
 

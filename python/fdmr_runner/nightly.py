@@ -94,10 +94,12 @@ def main(argv: list[str] | None = None) -> int:
         hindcast = {"as_of": index["now"], "cycle": index["cycle"], "kept": kept, "reaches": [r["id"] for r in index["reaches"]],
                     "inputs": index.get("hindcast", {}).get("inputs", ""), "not_hindcast": [r.get("name", r["id"]) for r in region.reaches if r.get("kind") in NOT_HINDCAST]}
         db.close()
+        store.close()
     store = Store(args.store)
     db = ledger.connect(Path(args.store).parent / "ledger" / f"{region.id}.sqlite")
     score = ledger.score(db, store, now)
     db.close()
+    store.close()
     live = data / "publish" / region.id / "current" / "index.json"
     version = json.loads(live.read_text(encoding="utf-8")).get("model_version") if live.exists() else None
     day = region.local_date(now)

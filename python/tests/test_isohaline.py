@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 import fdmr_py
-from fdmr_runner import isohaline
+from fdmr_runner import fetch, isohaline
 
 
 def straight_net():
@@ -111,7 +111,7 @@ def test_gate_state_and_structure_readings():
     # A daily value a day and more old is still the latest.
     assert got["banks"]["readings"]["pumping"]["v"] == 146.3 and got["banks"]["daily"]
     assert units == {"discharge": "m3/s", "pumping": "m3/s"}
-    groups = overlays.fetch_groups(cfg)
+    groups = fetch.cdec_groups(cfg)
     assert groups == [("D", ["HRO"], ["pumping"]), ("H", ["DLC"], ["discharge"])]
     # Without the model's rule, no state is claimed.
     assert "state" not in overlays.structures(cfg, store, now, {})[0]
