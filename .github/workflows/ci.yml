@@ -48,6 +48,9 @@ jobs:
       - run: ruff check --select F,E9 . ../tools
       # -rs: every skipped test says why, in the log.
       - run: python -m pytest -q -rs
+      # The Rhine dye clouds through the engine's own parcel steps (#127):
+      # results.json must be what the engine gives now.
+      - run: python ../tools/validation/rhine_dye/simulate.py --check
 
   rust:
     name: Rust (math library, published format)

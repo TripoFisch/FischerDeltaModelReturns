@@ -17,7 +17,7 @@ use fdmr_math::saint_venant::{
     Section, Settings, Shape, State, Structure,
 };
 use fdmr_math::shallow2d::{Breach, Grid, Side, Vegetation};
-use fdmr_math::{certainty, dispersion, geometry, routing, salinity, signal};
+use fdmr_math::{certainty, dispersion, geometry, parcel, routing, salinity, signal};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 
@@ -152,6 +152,112 @@ fn fischer_ks(
 #[pyfunction]
 fn fickian_distance(velocity: f64, length: f64, hydraulic_radius: f64, shear_velocity: f64) -> f64 {
     dispersion::fickian_distance(velocity, length, hydraulic_radius, shear_velocity)
+}
+
+/// The engine's seeded random number generator (`fdmr_math::rng`), for the
+/// parcel steps below: the same seed gives the same draws as in Rust.
+#[pyclass(name = "Rng")]
+struct PyRng(fdmr_math::rng::Rng);
+
+#[pymethods]
+impl PyRng {
+    #[new]
+    fn new(seed: u64) -> Self {
+        Self(fdmr_math::rng::Rng::new(seed))
+    }
+
+    /// Uniform in [0, 1).
+    fn uniform(&mut self) -> f64 {
+        self.0.uniform()
+    }
+
+    /// Standard normal.
+    fn normal(&mut self) -> f64 {
+        self.0.normal()
+    }
+}
+
+/// The strength c of the cross-channel velocity profile (`dispersion::shear_profile_c`).
+#[pyfunction]
+fn shear_profile_c() -> f64 {
+    dispersion::shear_profile_c()
+}
+
+/// One step by the shear across a channel (`parcel::step_shear`): returns
+/// (chainage m, place across −1 to 1).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn step_shear(
+    x: f64,
+    lat: f64,
+    u: f64,
+    c: f64,
+    eps: f64,
+    width: f64,
+    dt: f64,
+    mut rng: PyRefMut<'_, PyRng>,
+) -> (f64, f64) {
+    parcel::step_shear(x, lat, u, c, eps, width, dt, &mut rng.0)
+}
+
+/// Whether a parcel is in dead-zone storage after a step (`parcel::dead_zone_switch`).
+#[pyfunction]
+fn dead_zone_switch(stored: bool, beta: f64, dt: f64, mut rng: PyRefMut<'_, PyRng>) -> bool {
+    parcel::dead_zone_switch(stored, beta, dt, &mut rng.0)
+}
+
+/// N parcels moved `steps` steps through a uniform reach in the engine's
+/// order (`parcel::move_in_reach`): returns their (chainages, places across,
+/// stored), the three lists the same length.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn move_in_reach(
+    mut x: Vec<f64>,
+    mut lat: Vec<f64>,
+    mut stored: Vec<bool>,
+    u: f64,
+    width: f64,
+    eps: f64,
+    beta: f64,
+    dt: f64,
+    steps: u32,
+    seed: u64,
+) -> PyResult<(Vec<f64>, Vec<f64>, Vec<bool>)> {
+    if lat.len() != x.len() || stored.len() != x.len() {
+        return Err(PyValueError::new_err("x, lat and stored must be the same length"));
+    }
+    parcel::move_in_reach(
+        &mut x,
+        &mut lat,
+        &mut stored,
+        u,
+        width,
+        eps,
+        beta,
+        dt,
+        steps,
+        seed,
+    );
+    Ok((x, lat, stored))
+}
+
+/// When parcels released at the top of a uniform reach at the times
+/// `release`, s, reach its end (`parcel::reach_arrivals`), s; NaN if not by
+/// `t_end`.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn reach_arrivals(
+    release: Vec<f64>,
+    length: f64,
+    u: f64,
+    width: f64,
+    eps: f64,
+    beta: f64,
+    dt: f64,
+    t_end: f64,
+    seed: u64,
+) -> Vec<f64> {
+    parcel::reach_arrivals(&release, length, u, width, eps, beta, dt, t_end, seed)
 }
 
 /// Fit y = a·Qᵇ. Returns (a, b, r², n) or None.
@@ -784,6 +890,14 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     // Elder's lateral mixing coefficient, as the engine uses it: written once (#70).
     m.add("ELDER_LATERAL", dispersion::ELDER_LATERAL)?;
     m.add_function(wrap_pyfunction!(fickian_distance, m)?)?;
+    // The parcel physics the river tracer runs, so checks drive the engine (#127).
+    m.add_class::<PyRng>()?;
+    m.add("DEAD_ZONE_EXCHANGE", dispersion::DEAD_ZONE_EXCHANGE)?;
+    m.add_function(wrap_pyfunction!(shear_profile_c, m)?)?;
+    m.add_function(wrap_pyfunction!(step_shear, m)?)?;
+    m.add_function(wrap_pyfunction!(dead_zone_switch, m)?)?;
+    m.add_function(wrap_pyfunction!(move_in_reach, m)?)?;
+    m.add_function(wrap_pyfunction!(reach_arrivals, m)?)?;
     m.add_function(wrap_pyfunction!(fit_power_law, m)?)?;
     m.add_function(wrap_pyfunction!(lag_by_cross_correlation, m)?)?;
     m.add_function(wrap_pyfunction!(cross_correlation_peak, m)?)?;

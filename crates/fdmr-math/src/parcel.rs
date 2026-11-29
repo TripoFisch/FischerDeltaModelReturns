@@ -94,6 +94,125 @@ pub fn dead_zone_switch(stored: bool, beta: f64, dt: f64, rng: &mut Rng) -> bool
     }
 }
 
+/// Dead-zone storage for one step, as the engine takes it before a parcel
+/// moves: where the reach's storage ratio β > 0, `dead_zone_switch`, and a
+/// parcel let out takes a new place across the channel, anywhere in the flow
+/// (one more uniform draw). Where β ≤ 0 there is no storage and the parcel is
+/// in the flow. Returns (stored, place across).
+#[must_use]
+pub fn storage_step(stored: bool, lat: f64, beta: f64, dt: f64, rng: &mut Rng) -> (bool, f64) {
+    if beta <= 0.0 {
+        return (false, lat);
+    }
+    let now = dead_zone_switch(stored, beta, dt, rng);
+    let lat = if stored && !now {
+        rng.uniform() * 2.0 - 1.0
+    } else {
+        lat
+    };
+    (now, lat)
+}
+
+/// One step of a parcel in a reach with shear, lateral mixing and dead-zone
+/// storage, in the engine's order: `storage_step` first; a stored parcel is
+/// held where it is; one in the flow moves by `step_shear`; the top of the
+/// reach (x = 0) reflects. Returns (chainage, place across, stored).
+#[must_use]
+#[allow(clippy::too_many_arguments)]
+pub fn step_in_reach(
+    x: f64,
+    lat: f64,
+    stored: bool,
+    u: f64,
+    c: f64,
+    eps: f64,
+    width: f64,
+    beta: f64,
+    dt: f64,
+    rng: &mut Rng,
+) -> (f64, f64, bool) {
+    let (stored, lat) = storage_step(stored, lat, beta, dt, rng);
+    if stored {
+        return (x, lat, true);
+    }
+    let (x, lat) = step_shear(x, lat, u, c, eps, width, dt, rng);
+    (x.abs(), lat, false)
+}
+
+/// N parcels moved `steps` steps of `dt`, s, by `step_in_reach` through a
+/// uniform reach: velocity U, m/s, width W, m, lateral mixing ε, m²/s, and
+/// storage ratio β (0 for none), with the shear profile's strength
+/// `dispersion::shear_profile_c`. Parcels are taken one after another, each
+/// for all its steps, from one generator seeded with `seed`. The lists are
+/// updated in place.
+#[allow(clippy::too_many_arguments)]
+pub fn move_in_reach(
+    x: &mut [f64],
+    lat: &mut [f64],
+    stored: &mut [bool],
+    u: f64,
+    width: f64,
+    eps: f64,
+    beta: f64,
+    dt: f64,
+    steps: u32,
+    seed: u64,
+) {
+    let c = crate::dispersion::shear_profile_c();
+    let mut rng = Rng::new(seed);
+    for ((px, pl), ps) in x.iter_mut().zip(lat.iter_mut()).zip(stored.iter_mut()) {
+        for _ in 0..steps {
+            (*px, *pl, *ps) = step_in_reach(*px, *pl, *ps, u, c, eps, width, beta, dt, &mut rng);
+        }
+    }
+}
+
+/// When parcels released at the top of a uniform reach (x = 0) reach its end,
+/// `length` m down, s: each released at its time in `release`, s, in the flow
+/// and anywhere across it (as the engine releases a parcel), then moved by
+/// `step_in_reach` in steps of `dt` until it passes the end. The arrival is
+/// interpolated within the step, as the engine times a parcel leaving its
+/// reach. NaN for a parcel still in the reach at `t_end`, s. Velocity U,
+/// width W, lateral mixing ε and storage ratio β as `move_in_reach`.
+#[must_use]
+#[allow(clippy::too_many_arguments)]
+pub fn reach_arrivals(
+    release: &[f64],
+    length: f64,
+    u: f64,
+    width: f64,
+    eps: f64,
+    beta: f64,
+    dt: f64,
+    t_end: f64,
+    seed: u64,
+) -> Vec<f64> {
+    let c = crate::dispersion::shear_profile_c();
+    let mut rng = Rng::new(seed);
+    release
+        .iter()
+        .map(|&t0| {
+            let (mut x, mut lat, mut stored) = (0.0, rng.uniform() * 2.0 - 1.0, false);
+            let mut t = t0;
+            while t < t_end {
+                let (nx, nl, ns) =
+                    step_in_reach(x, lat, stored, u, c, eps, width, beta, dt, &mut rng);
+                if nx >= length {
+                    let frac = if nx > x {
+                        ((length - x) / (nx - x)).clamp(0.0, 1.0)
+                    } else {
+                        1.0
+                    };
+                    return t + dt * frac;
+                }
+                (x, lat, stored) = (nx, nl, ns);
+                t += dt;
+            }
+            f64::NAN
+        })
+        .collect()
+}
+
 /// The random part of a step on a mesh, m in x and in y: √(2 K dt) N(0,1) in
 /// each, with the drift that keeps a well-mixed tracer mixed where K or the
 /// depth H changes, ∇K + K ∇H / H (Dimou and Adams 1993, ref:dimou1993;
@@ -254,6 +373,49 @@ mod tests {
             (stored - share).abs() < 0.02,
             "stored share {stored} against {share}"
         );
+    }
+
+    #[test]
+    fn storage_step_is_the_switch_then_a_new_place_across() {
+        // No storage where β ≤ 0, and no draw taken.
+        let mut rng = Rng::new(5);
+        let (s, l) = storage_step(true, 0.4, 0.0, 60.0, &mut rng);
+        assert!(!s && l.to_bits() == 0.4_f64.to_bits());
+        assert_eq!(rng.next_u64(), Rng::new(5).next_u64());
+        // A stored parcel with a huge rate out (tiny β) is let out, somewhere new.
+        let mut rng = Rng::new(6);
+        let (s, l) = storage_step(true, 0.4, 1e-12, 60.0, &mut rng);
+        assert!(!s && (-1.0..=1.0).contains(&l) && (l - 0.4).abs() > 1e-12);
+    }
+
+    #[test]
+    fn reach_arrivals_lag_by_beta() {
+        // A uniform reach long enough for Taylor's regime: with storage the
+        // cloud's centroid arrives (1 + β) times later in the long run.
+        let (u, w, eps, l, dt) = (1.0, 100.0, 0.5, 200_000.0, 60.0);
+        let release = vec![0.0; 4_000];
+        let free = reach_arrivals(&release, l, u, w, eps, 0.0, dt, 1e7, 1);
+        let held = reach_arrivals(&release, l, u, w, eps, 0.25, dt, 1e7, 1);
+        let (mf, _) = mean_var(&free);
+        let (mh, _) = mean_var(&held);
+        assert!((mf / (l / u) - 1.0).abs() < 0.01, "free centroid {mf}");
+        // Over τ = β/(a(1+β)) = 20,000 s the store fills; by 200,000 s the lag
+        // is β minus the start-up β τ/(1+β)/t.
+        let tau = 0.25 / (DEAD_ZONE_EXCHANGE * 1.25);
+        let expected = (l / u) * 1.25 - 0.25 * tau;
+        assert!((mh / expected - 1.0).abs() < 0.02, "held {mh} against {expected}");
+        // move_in_reach takes the same steps: one parcel from the same seed.
+        let (mut x, mut lat, mut st) = (vec![0.0], vec![0.3], vec![false]);
+        move_in_reach(&mut x, &mut lat, &mut st, u, w, eps, 0.25, dt, 10, 9);
+        let mut rng = Rng::new(9);
+        let c = crate::dispersion::shear_profile_c();
+        let mut p = (0.0, 0.3, false);
+        for _ in 0..10 {
+            p = step_in_reach(p.0, p.1, p.2, u, c, eps, w, 0.25, dt, &mut rng);
+        }
+        assert_eq!(x[0].to_bits(), p.0.to_bits());
+        assert_eq!(lat[0].to_bits(), p.1.to_bits());
+        assert_eq!(st[0], p.2);
     }
 
     #[test]
