@@ -132,6 +132,12 @@ When the water is coloured by something other than contaminant, any active plume
 
 With temperature or salinity chosen, an "In the Bay, at" control picks the Bay's whole depth (its mean, the default) or its top, middle or bottom third (issue #122). Outside the Bay the map shows the whole depth.
 
+A spill at sea (issue #114): placing a release offers, beside a click on the water, the region's places at sea (a wreck, the bar's channel, where the lanes meet). What floats there rides the surface current, plus its windage of the wind (1-4%, as NOAA's GNOME) and the waves' Stokes drift on the open coast; it evaporates as its oil does, and strands where it meets a shore NOAA's Environmental Sensitivity Index types, refloating at that shore type's rate; the mass balance shows what is ashore by shore type.
+
+"Where the flood comes from" shows where the water each flood carries in through the Golden Gate was 6, 12 or 24 hours before (issue #110): parcel runs on the Bay's published fields, traced back in time each night (`fdmr_runner.exchange`), with how much of it was out past the model's open sea. The same runs give each ebb's return fraction (the share of its water back inside after one, two and three floods), each bay's water age, and the ocean's share of each bay from its salinity beside the parcels' share, on the check page.
+
+A "Currents in the Bay, at" control moves the flow particles on the Bay's surface currents (the top 2 m), its depth mean (the default) or its currents near the bed (issue #111). A release in the Bay floats, dissolves or sinks: a floating one rides the surface currents, a sinking one the near-bed currents, a dissolved one the depth mean; by default it does what its substance does. These views exist for NOAA's own forecast hours; past them every parcel moves on the depth mean. On a phone the Bay's currents are its depth mean only, and the control says so.
+
 **Show the flow as** (one at a time)
 
 | Choice | What it shows |
@@ -486,7 +492,7 @@ Model kinds and math components are plug-ins behind fixed interfaces, so new one
 
 **Ready for 3D from the start.** So that a 3D plug-in does not mean a rewrite, version 1 builds in the depth axis even though nothing uses it yet:
 
-- The published format allows a depth dimension, in layers. 1D and 2D reaches have one layer; the Bay's temperature and salinity are also published in three layers, the thirds of the depth, as a 3D field file beside its 2D ones (`<day>.layers.fdf`, format 1.2, issue #122).
+- The published format allows a depth dimension, in layers. 1D and 2D reaches have one layer; the Bay's temperature and salinity are also published in three layers, the thirds of the depth, as a 3D field file beside its 2D ones (`<day>.layers.fdf`, format 1.2, issue #122), and its currents in two views, the surface and the near bed (`<day>.views.fdf`, format 1.3, issue #111). A parcel moves in its own view; mixing between views waits for #112.
 - A parcel has a depth coordinate. In 1D and 2D reaches it stays undefined and is ignored.
 - The math library separates horizontal movement from vertical mixing, so a vertical-mixing component can be added on its own.
 - The display can show a depth-averaged view, which is all version 1 needs, and later the surface, the bed or a chosen depth, or a slice through the water. The Bay's temperature and salinity can be shown in its top, middle or bottom third, by the viewer's "In the Bay, at" control (issue #122).

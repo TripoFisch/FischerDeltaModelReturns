@@ -35,6 +35,10 @@ MET_COLUMNS = {
     "wind_speed": ("WSPD", "m/s", PLAUSIBLE["wind_speed"]), "air_pressure": ("PRES", "hPa", PLAUSIBLE["air_pressure"]),
     "wind_direction": ("WDIR", "deg", PLAUSIBLE["wind_direction"]), "wind_gust": ("GST", "m/s", PLAUSIBLE["wind_gust"]),
     "water_temperature": ("WTMP", "degC", PLAUSIBLE["water_temperature"]),  # a buoy's sea-surface temperature
+    # A wave buoy's waves (#114): significant height, average period, the direction they come from.
+    "wave_height": ("WVHT", "m", PLAUSIBLE["wave_height"]),
+    "wave_period_mean": ("APD", "s", PLAUSIBLE["wave_period_mean"]),
+    "wave_direction": ("MWD", "deg", PLAUSIBLE["wave_direction"]),
 }
 
 
