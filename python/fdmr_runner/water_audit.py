@@ -494,7 +494,10 @@ def main(argv: list[str] | None = None) -> int:
     a = audit(Path(args.cycle), extent_of=set(args.extent_of.split(",")) if args.extent_of else None)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(report(a, region_dir.name), encoding="utf-8")
-    (region_dir / "uncovered_water.json").write_text(json.dumps(a, separators=(",", ":")) + "\n", encoding="utf-8")
+    # Kept beside the region for the map's grey dots (publish; `dots`): the
+    # areas listed one by one, with their samples; the smaller ones are in the totals.
+    keep = {**a, "uncovered": [r for r in a["uncovered"] if r["area_m2"] >= LISTED_M2]}
+    (region_dir / "uncovered_water.json").write_text(json.dumps(keep, separators=(",", ":")) + "\n", encoding="utf-8")
     for k, t in a["kinds"].items():
         print(f"{LABEL[k]}: {t['count']} areas, {t['area_m2'] / 1e6:.1f} km2, {t['covered_m2'] / 1e6:.1f} covered")
     print(f"uncovered areas: {len(a['uncovered'])}")

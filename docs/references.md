@@ -875,7 +875,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/fvcom/correct.py:329`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
-- `python/fdmr_runner/bay.py:650`: correlation (Kundu 1976, ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's
+- `python/fdmr_runner/bay.py:651`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
 
 ## kurobe2022
 
@@ -1421,7 +1421,7 @@ Used in:
 - `python/fdmr_runner/water_audit.py:446`: f"(ref:osm; {a['attribution']}), in the box {', '.join(f'{x:.3f}' for x in a['bbox'])} (west, south, east, north).",
 - `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/region.toml:82`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
-- `regions/sf-bay-delta/bay.toml:107`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
+- `regions/sf-bay-delta/bay.toml:109`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
 - `regions/sf-bay-delta/dsm2.toml:491`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 
 ## opera_dswx_s1
@@ -1756,7 +1756,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/bay.toml:441`: ref:terrill2006). It covers the
+- `regions/sf-bay-delta/bay.toml:443`: ref:terrill2006). It covers the
 
 ## tom2023csdp
 
@@ -1940,7 +1940,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/hfradar.py:9`: References: ref:hfradar (references.toml).
-- `regions/sf-bay-delta/bay.toml:440`: for legal use"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,
+- `regions/sf-bay-delta/bay.toml:442`: for legal use"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,
 
 ## unesco1981
 
