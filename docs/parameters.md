@@ -125,7 +125,7 @@ Every number the model is set with: in each region's settings and among the mode
 | Where | Setting | Value | Note and source |
 | --- | --- | --- | --- |
 | | **`boundaries[1]`** | | The Greater Farallones National Marine Sanctuary (the Gulf of the Farallones sanctuary, expanded in 2015): NOAA Office of National Marine Sanctuaries' boundary file, [onms_gfnms](references.md#onms_gfnms). Its shapefile is dated 10 Jun 2015 and its area (3,295 sq mi) is the expanded one. |
-| [75](../regions/sf-bay-delta/charts.toml#L75) | `boundaries[1]`<br>`simplify_deg` | `0.0005` | about 50 m |
+| [78](../regions/sf-bay-delta/charts.toml#L78) | `boundaries[1]`<br>`simplify_deg` | `0.0005` | about 50 m |
 
 ### dsm2.toml
 

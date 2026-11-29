@@ -47,6 +47,9 @@ id = "lanes"
 # Traffic lanes (TSSLPT, the lane's name in INFORM), separation zones (TSEZNE)
 # and lines (TSELNE), the scheme's boundary (TSSBND), the precautionary area (PRCARE).
 classes = ["TSSLPT", "TSEZNE", "TSELNE", "TSSBND", "PRCARE"]
+# Whole from the one cell that charts the whole scheme: the more detailed
+# cells chart it in pieces whose edges differ slightly, and their seams show.
+cells = ["US3CA1GE"]
 
 [[layers]]
 id = "anchorages"

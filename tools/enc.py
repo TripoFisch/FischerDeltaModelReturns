@@ -5,8 +5,8 @@ data, every feature credited with its chart and edition.
     python tools/enc.py REGION_DIR [--cache DIR]
 
 Reads the region's `charts.toml`: which ENC cells (S-57), which object
-classes go in which layer, and any boundary files besides (such as a marine
-sanctuary's). Writes REGION_DIR/charts.json:
+classes go in which layer (and, where a layer names them, from which cells
+only), and any boundary files besides (such as a marine sanctuary's). Writes REGION_DIR/charts.json:
 
     {"cells": [{"name", "title", "scale", "status", "edition", "update", "edition_date", "issued"}, ...],
      "layers": {"<layer id>": GeoJSON FeatureCollection, ...},
@@ -219,6 +219,8 @@ def build(region: Path, cache: Path) -> dict:
         out = []
         taken = None  # coverage of the more detailed cells already read
         for ident, feats, cover in read:
+            if layer.get("cells") and ident["name"] not in layer["cells"]:
+                continue  # this layer is taken from the cells it names only
             for cls in layer["classes"]:
                 for geom, attrs in feats.get(cls, []):
                     if clip is not None and not geom.intersects(clip):
@@ -239,7 +241,7 @@ def build(region: Path, cache: Path) -> dict:
                     out.append({"type": "Feature", "geometry": mapping(_round(geom)), "properties": properties(cls, ident["name"], attrs)})
             if cover is not None:
                 taken = cover if taken is None else shapely.union(taken, cover)
-        layers[layer["id"]] = {"type": "FeatureCollection", "features": out}
+        layers[layer["id"]] = {"type": "FeatureCollection", "features": merge(out)}
         print(f"layer {layer['id']}: {len(out)} features", flush=True)
     for extra in cfg.get("boundaries", []):
         layers[extra["id"]] = boundary(extra, cache, clip)
@@ -252,6 +254,40 @@ def build(region: Path, cache: Path) -> dict:
         "credits": cfg.get("credits", []),
         "notes": cfg.get("notes", ""),
     }
+
+
+# What makes two pieces one charted object: a lane or area charted on several
+# cells is cut where a more detailed cell covers (build), and is put back
+# together here, so its outline has no seams where the cells meet.
+SAME = ("class", "OBJNAM", "INFORM", "ORIENT", "CATTSS", "CATACH", "DRVAL1", "DRVAL2", "TRAFIC", "RESTRN", "CATOBS", "CATWRK", "VALSOU")
+
+
+def merge(features: list[dict]) -> list[dict]:
+    """Join the pieces of each line or area charted on more than one cell; the
+    joined feature keeps the most detailed cell's attributes and names every cell."""
+    from shapely.geometry import mapping, shape
+    from shapely.ops import linemerge, unary_union
+
+    groups: dict[tuple, list[dict]] = {}
+    out = []
+    for f in features:
+        if f["geometry"]["type"] in ("Point", "MultiPoint"):
+            out.append(f)
+            continue
+        key = (f["geometry"]["type"].replace("Multi", ""),) + tuple(json.dumps(f["properties"].get(k)) for k in SAME)
+        groups.setdefault(key, []).append(f)
+    for fs in groups.values():
+        if len(fs) == 1:
+            out.append(fs[0])
+            continue
+        geoms = [shape(f["geometry"]) for f in fs]
+        g = unary_union(geoms)
+        if g.geom_type in ("MultiLineString",):
+            g = linemerge(g)
+        props = dict(fs[0]["properties"])  # the first is the most detailed cell's (build reads them so)
+        props["cells"] = sorted({f["properties"]["cell"] for f in fs})
+        out.append({"type": "Feature", "geometry": mapping(_round(g)), "properties": props})
+    return out
 
 
 def boundary(extra: dict, cache: Path, clip) -> dict:
