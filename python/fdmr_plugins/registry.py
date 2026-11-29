@@ -183,6 +183,13 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                             "stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); "
                             "its memory empirical, FDMR: scored on held-out weeks every refit",
                             "fdmr_plugins.fvcom.extend")],
+        "floating": [Maths("windage-stokes-stranding", "What floats on the mesh: the surface current, plus its windage of the wind at "
+                           "10 m (each parcel its own in its substance's range), plus the waves' surface Stokes drift on the sea's side of "
+                           "the mouth; it strands where it meets a typed shore with its substance's share, and refloats at its half-life",
+                           "Windage 1-4% as NOAA's GNOME (Zelenke et al. 2012, ref:zelenke2012); Stokes drift of a narrow-banded sea "
+                           "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
+                           "and removal rates (substances/substances.toml, ref:etkin2007)",
+                           "crates/fdmr-compute mesh/mod.rs advance_floating, strands; fdmr_runner.waves")],
         "exchange": [Maths("parcel-exchange", "At the mouth: each ebb's water followed through the next floods (the return fraction); each "
                            "flood's water traced back in time (its catchment); each bay's water traced back to where it entered (its age); "
                            "beside the ocean's share from salinity",
@@ -423,6 +430,11 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_fvcom.py::test_past_the_wind_forecast_the_regressor_relaxes_to_the_mean",
     ),
     "station-misfit-spread": ("python/tests/test_fvcom.py::test_misfits_spread_through_the_water_not_across_land",),
+    "windage-stokes-stranding": (
+        "crates/fdmr-compute/src/mesh/mod.rs::what_floats_moves_with_the_wind_and_the_waves_and_strands_on_a_typed_shore",
+        "python/tests/test_waves.py::test_the_surface_stokes_drift_of_a_narrow_banded_sea",
+        "python/tests/test_waves.py::test_a_land_edge_takes_the_class_of_the_shoreline_nearest_it",
+    ),
     "parcel-exchange": (
         "python/tests/test_exchange.py::test_a_pure_tide_brings_the_ebb_back_and_a_strong_drift_does_not",
         "python/tests/test_exchange.py::test_the_waters_age_is_how_long_since_it_left_the_sea",

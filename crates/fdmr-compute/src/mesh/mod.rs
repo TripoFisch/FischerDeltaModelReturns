@@ -58,6 +58,36 @@ pub enum MeshFate {
     },
 }
 
+/// Where a move first met the land: the triangle, the point just inside it,
+/// and the land edge's nodes.
+#[derive(Debug, Clone, Copy)]
+pub(super) struct ShoreHit {
+    pub(super) t: usize,
+    pub(super) x: f64,
+    pub(super) y: f64,
+    pub(super) a: usize,
+    pub(super) b: usize,
+}
+
+/// What moves a floating parcel besides the current (issue #114), at the
+/// nodes at one moment: the wind at 10 m and the waves' surface Stokes drift, m/s.
+struct Drift {
+    wind_u: Vec<f64>,
+    wind_v: Vec<f64>,
+    stokes_u: Vec<f64>,
+    stokes_v: Vec<f64>,
+}
+
+/// The waves' surface Stokes drift through time, the same over the nodes it
+/// reaches (`set_stokes`).
+#[derive(Default)]
+struct Stokes {
+    t: Vec<f64>,
+    u: Vec<f64>,
+    v: Vec<f64>,
+    nodes: Vec<bool>,
+}
+
 /// Which of the mesh's currents over the depth a parcel moves in (docs/format.md,
 /// a mesh reach's `views`, issue #111): the depth mean (the day file's `u`,
 /// `v`), or the surface or near-bed view where the reach publishes them and
@@ -117,6 +147,10 @@ struct Parcel {
     view: View,
     /// When it left the mesh (to sea or handed on), s; NaN while it is in the water.
     left: f64,
+    /// Stranded on a shore of this bank type (a floating substance, #114).
+    ashore: Option<u8>,
+    /// The share of the wind it moves with, drawn from its substance's range.
+    windage: f32,
 }
 
 /// [released, in the water, out to sea, handed on, broken down], kg.
@@ -131,6 +165,8 @@ pub struct MeshBalance {
     pub to_air: f64,
     /// Of `in_water`, what floats (an oil's slick).
     pub afloat: f64,
+    /// Stranded on the mesh's shores, by bank type (#114).
+    pub ashore: [f64; fdmr_math::fate::BANK_TYPES],
 }
 
 /// Fields at the nodes at one moment.
@@ -171,6 +207,11 @@ pub struct MeshTracer {
     views: Series,
     /// The view the flow particles move in.
     particle_view: View,
+    /// The wind at 10 m (`<day>.wind.fdf`: `wind_u`, `wind_v` at the nodes), for windage.
+    wind: Series,
+    stokes: Stokes,
+    /// The bank type of each land edge that has one, by its sorted node pair (`set_shores`).
+    shores: std::collections::HashMap<(usize, usize), u8>,
     diffusivity: f64,
     /// K at each node, m²/s, where it varies over the mesh (`set_node_diffusivity`).
     node_k: Option<Vec<f64>>,
@@ -241,6 +282,9 @@ impl MeshTracer {
             layered: Series::default(),
             views: Series::default(),
             particle_view: View::Mean,
+            wind: Series::default(),
+            stokes: Stokes::default(),
+            shores: std::collections::HashMap::new(),
             diffusivity,
             node_k: None,
             time: start_time,
@@ -278,14 +322,26 @@ impl MeshTracer {
     pub fn balance(&self) -> MeshBalance {
         let mut b = self.balance;
         let held = |p: &&Parcel| p.born <= self.time && matches!(p.place, MeshPlace::In(..));
-        b.in_water = self.parcels.iter().filter(held).map(|p| p.mass).sum();
+        b.in_water = self
+            .parcels
+            .iter()
+            .filter(held)
+            .filter(|p| p.ashore.is_none())
+            .map(|p| p.mass)
+            .sum();
         b.afloat = self
             .parcels
             .iter()
             .filter(held)
-            .filter(|p| p.weathering.floats)
+            .filter(|p| p.weathering.floats && p.ashore.is_none())
             .map(|p| p.mass)
             .sum();
+        b.ashore = [0.0; fdmr_math::fate::BANK_TYPES];
+        for p in self.parcels.iter().filter(held) {
+            if let Some(ty) = p.ashore {
+                b.ashore[usize::from(ty)] += p.mass;
+            }
+        }
         b
     }
 
@@ -344,9 +400,17 @@ impl MeshTracer {
         let n = r.parcels.max(1);
         #[allow(clippy::cast_precision_loss)]
         let each = r.mass / n as f64;
+        let [lo, hi] = r.weathering.windage;
         for i in 0..n {
             #[allow(clippy::cast_precision_loss)]
             let born = r.start + r.duration * (i as f64 + 0.5) / n as f64;
+            // Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012).
+            #[allow(clippy::cast_possible_truncation)]
+            let windage = if r.weathering.floats {
+                lo + (hi - lo) * self.rng.uniform() as f32
+            } else {
+                0.0
+            };
             self.parcels.push(Parcel {
                 place: MeshPlace::In(t, r.x, r.y),
                 mass: each,
@@ -355,6 +419,8 @@ impl MeshTracer {
                 counted: false,
                 view,
                 left: f64::NAN,
+                ashore: None,
+                windage,
             });
         }
         true
@@ -383,6 +449,8 @@ impl MeshTracer {
             counted: true,
             view: View::of(&weathering),
             left: f64::NAN,
+            ashore: None,
+            windage: f32::midpoint(weathering.windage[0], weathering.windage[1]),
         });
         true
     }
@@ -494,6 +562,76 @@ impl MeshTracer {
         Ok(())
     }
 
+    /// Load one day's wind file (`<day>.wind.fdf`: `wind_u`, `wind_v`, m/s, at
+    /// 10 m at the nodes), for what floats (#114).
+    ///
+    /// # Errors
+    /// If the file is not a node file for this mesh with the wind.
+    pub fn load_wind(&mut self, bytes: &[u8]) -> Result<(), FormatError> {
+        self.wind.load_day(bytes, &["wind_u", "wind_v"])?;
+        if self.wind.elements != self.topo.x.len() {
+            return Err(FormatError::Invalid(
+                "wind file does not match the mesh".into(),
+            ));
+        }
+        Ok(())
+    }
+
+    /// The waves' surface Stokes drift (m/s, east and north) at times `t`
+    /// (ascending), the same at every node flagged in `nodes` (the open
+    /// coast's, where the swell is), none elsewhere (#114).
+    pub fn set_stokes(&mut self, t: Vec<f64>, u: Vec<f64>, v: Vec<f64>, nodes: Vec<bool>) {
+        self.stokes = Stokes { t, u, v, nodes };
+    }
+
+    /// The bank type of each typed land edge: node pairs and types (an index
+    /// below `BANK_TYPES` into a floating substance's shores).
+    pub fn set_shores(&mut self, edges: &[(usize, usize, u8)]) {
+        self.shores = edges
+            .iter()
+            .map(|&(a, b, ty)| ((a.min(b), a.max(b)), ty))
+            .collect();
+    }
+
+    /// The wind and the waves' drift at the nodes at `t`; zero where either is not known.
+    fn drift(&self, t: f64) -> Drift {
+        let n = self.topo.x.len();
+        let covered =
+            self.wind.start().is_some_and(|a| a <= t) && self.wind.end().is_some_and(|b| t <= b);
+        let w = |name: &str| {
+            covered
+                .then(|| self.wind.at(t, name))
+                .flatten()
+                .map_or_else(
+                    || vec![0.0; n],
+                    |v| {
+                        v.into_iter()
+                            .map(|x| if x.is_nan() { 0.0 } else { x })
+                            .collect()
+                    },
+                )
+        };
+        let (wind_u, wind_v) = (w("wind_u"), w("wind_v"));
+        let s = &self.stokes;
+        let (su, sv) = if s.t.len() >= 2 && t >= s.t[0] && t <= s.t[s.t.len() - 1] {
+            let k = s.t.partition_point(|&x| x <= t).clamp(1, s.t.len() - 1);
+            let f = (t - s.t[k - 1]) / (s.t[k] - s.t[k - 1]).max(1e-9);
+            (
+                s.u[k - 1] + f * (s.u[k] - s.u[k - 1]),
+                s.v[k - 1] + f * (s.v[k] - s.v[k - 1]),
+            )
+        } else {
+            (0.0, 0.0)
+        };
+        let on = |i: usize| s.nodes.get(i).copied().unwrap_or(false);
+        Drift {
+            wind_u,
+            wind_v,
+            stokes_u: (0..n).map(|i| if on(i) { su } else { 0.0 }).collect(),
+            stokes_v: (0..n).map(|i| if on(i) { sv } else { 0.0 }).collect(),
+        }
+    }
+
     /// The view the flow particles move in (in net-flow mode they keep to the
     /// depth mean's tidal mean).
     pub fn set_particle_view(&mut self, view: View) {
@@ -565,18 +703,51 @@ impl MeshTracer {
     /// One step of `dt` s from `place`: midpoint flow step, the K∇H/H drift and
     /// the random step (none when `k` is 0).
     fn advance(&mut self, place: MeshPlace, dt: f64, now: &Now, k: f64, time: f64) -> MeshPlace {
+        self.advance_floating(place, dt, now, k, time, None, &mut None)
+    }
+
+    /// `advance`, for a floating parcel moving with `windage` of the wind and
+    /// the waves' drift besides the current (`drift`), noting where it first
+    /// met the land (`hit`).
+    #[allow(clippy::too_many_arguments)]
+    fn advance_floating(
+        &mut self,
+        place: MeshPlace,
+        dt: f64,
+        now: &Now,
+        k: f64,
+        time: f64,
+        drift: Option<(&Drift, f64)>,
+        hit: &mut Option<ShoreHit>,
+    ) -> MeshPlace {
+        let extra = |s: &Self, t: usize, x: f64, y: f64| -> (f64, f64) {
+            let Some((d, windage)) = drift else {
+                return (0.0, 0.0);
+            };
+            let l = s.bary(t, x, y);
+            let n = s.topo.tri[t];
+            let at = |f: &[f64]| l[0] * f[n[0]] + l[1] * f[n[1]] + l[2] * f[n[2]];
+            (
+                windage * at(&d.wind_u) + at(&d.stokes_u),
+                windage * at(&d.wind_v) + at(&d.stokes_v),
+            )
+        };
         let MeshPlace::In(t, x, y) = place else {
             return place;
         };
-        let s1 = self.sample(now, t, x, y);
+        let mut s1 = self.sample(now, t, x, y);
         if s1.h < MIN_DEPTH {
             return place;
         }
+        let (e1u, e1v) = extra(self, t, x, y);
+        s1.u += e1u;
+        s1.v += e1v;
         let half = self.walk(t, x, y, s1.u * dt / 2.0, s1.v * dt / 2.0, time);
         let (u, v) = match half {
             MeshPlace::In(t2, x2, y2) => {
                 let s2 = self.sample(now, t2, x2, y2);
-                (s2.u, s2.v)
+                let (e2u, e2v) = extra(self, t2, x2, y2);
+                (s2.u + e2u, s2.v + e2v)
             }
             MeshPlace::Gone(_) => (s1.u, s1.v),
         };
@@ -591,7 +762,39 @@ impl MeshTracer {
             dx += rx;
             dy += ry;
         }
-        self.walk(t, x, y, dx, dy, time)
+        self.walk_hit(t, x, y, dx, dy, time, hit)
+    }
+
+    /// What a forward step needs besides the depth mean, made once a step
+    /// and only where some parcel needs it: the surface and near-bed currents
+    /// (#111), and the wind and the waves for what floats (#114).
+    fn step_fields(&self, mid: f64) -> (Option<Now>, Option<Now>, Option<Drift>) {
+        let live = |f: &dyn Fn(&Parcel) -> bool| {
+            self.parcels
+                .iter()
+                .any(|p| f(p) && matches!(p.place, MeshPlace::In(..)))
+        };
+        let surface = if live(&|p| p.view == View::Surface) {
+            self.conditions_for(mid, View::Surface)
+        } else {
+            None
+        };
+        let bed = if live(&|p| p.view == View::Bed) {
+            self.conditions_for(mid, View::Bed)
+        } else {
+            None
+        };
+        let drift = live(&|p| p.weathering.floats).then(|| self.drift(mid));
+        (surface, bed, drift)
+    }
+
+    /// Whether what floats, meeting the land at `h`, strands there: with the
+    /// share its substance gives the edge's bank type (`set_shores`); its type
+    /// and place if it does.
+    fn strands(&mut self, w: &Weathering, h: ShoreHit) -> Option<(u8, MeshPlace)> {
+        let &ty = self.shores.get(&(h.a.min(h.b), h.a.max(h.b)))?;
+        let stick = f64::from(w.shores[usize::from(ty)].stick.clamp(0.0, 1.0));
+        (stick > 0.0 && self.rng.uniform() < stick).then_some((ty, MeshPlace::In(h.t, h.x, h.y)))
     }
 
     /// Run on to time `t`, in steps of at most a minute.
@@ -602,23 +805,8 @@ impl MeshTracer {
                 self.time += dt;
                 continue;
             };
-            // Each view's currents, made once a step for the parcels in it.
             let mid = self.time + dt / 2.0;
-            let in_view = |v: View| {
-                self.parcels
-                    .iter()
-                    .any(|p| p.view == v && matches!(p.place, MeshPlace::In(..)))
-            };
-            let surface = if in_view(View::Surface) {
-                self.conditions_for(mid, View::Surface)
-            } else {
-                None
-            };
-            let bed = if in_view(View::Bed) {
-                self.conditions_for(mid, View::Bed)
-            } else {
-                None
-            };
+            let (surface, bed, drift) = self.step_fields(mid);
             let k = self.diffusivity;
             for i in 0..self.parcels.len() {
                 let p = self.parcels[i];
@@ -634,12 +822,43 @@ impl MeshTracer {
                     self.balance.released += p.mass;
                     true
                 };
+                // Stranded on a shore (#114): it stays until the water takes it
+                // back, at its bank type's refloat half-life.
+                if let Some(ty) = p.ashore {
+                    let r = p.weathering.shores[usize::from(ty)].refloat_rate();
+                    let back = r > 0.0 && self.rng.uniform() < 1.0 - (-r * step).exp();
+                    self.parcels[i] = Parcel {
+                        mass,
+                        counted,
+                        ashore: if back { None } else { Some(ty) },
+                        ..p
+                    };
+                    continue;
+                }
                 let here = match p.view {
                     View::Surface => surface.as_ref().unwrap_or(&now),
                     View::Bed => bed.as_ref().unwrap_or(&now),
                     View::Mean => &now,
                 };
-                let place = self.advance(p.place, step, here, k, self.time + dt);
+                let mut hit = None;
+                let mut place = match (p.weathering.floats, drift.as_ref()) {
+                    (true, Some(d)) => self.advance_floating(
+                        p.place,
+                        step,
+                        here,
+                        k,
+                        self.time + dt,
+                        Some((d, f64::from(p.windage))),
+                        &mut hit,
+                    ),
+                    _ => self.advance(p.place, step, here, k, self.time + dt),
+                };
+                // Meeting a typed shore, what floats strands there (#114).
+                let ashore = hit.and_then(|h| self.strands(&p.weathering, h));
+                if let Some((_, at)) = ashore {
+                    place = at;
+                }
+                let ashore = ashore.map(|(ty, _)| ty);
                 match place {
                     MeshPlace::Gone(MeshFate::ToSea) => self.balance.to_sea += mass,
                     MeshPlace::Gone(fate @ MeshFate::Handoff { .. }) => {
@@ -658,6 +877,7 @@ impl MeshTracer {
                     mass,
                     counted,
                     left,
+                    ashore,
                     ..p
                 };
             }
@@ -1424,6 +1644,118 @@ mod tests {
         assert!(
             fate == 0 && left > 0.0 && left < 24.0 * 3600.0,
             "{fate} {left}"
+        );
+    }
+
+    /// A wind file: `wu`, `wv` m/s everywhere for `steps` hours.
+    fn wind_day(n: usize, wu: f32, wv: f32, steps: u32) -> Vec<u8> {
+        let f = |name: &str, val: f32| Field {
+            name: name.into(),
+            unit: "m/s".into(),
+            encoding: Encoding::F32,
+            values: vec![val; n * steps as usize],
+        };
+        let file = FieldFile {
+            reach: "test:wind".into(),
+            dims: 2,
+            elements: u32::try_from(n).unwrap(),
+            layers: 1,
+            steps,
+            t0: 0,
+            step_s: 3600,
+            fields: vec![f("wind_u", wu), f("wind_v", wv)],
+        };
+        let mut b = Vec::new();
+        file.write_to(&mut b).unwrap();
+        b
+    }
+
+    fn oil(windage: f32, shore: fdmr_math::fate::Shore) -> Weathering {
+        let mut shores = [fdmr_math::fate::Shore::default(); fdmr_math::fate::BANK_TYPES];
+        shores[3] = shore;
+        Weathering {
+            floats: true,
+            windage: [windage, windage],
+            shores,
+            ..Weathering::default()
+        }
+    }
+
+    #[test]
+    fn what_floats_moves_with_the_wind_and_the_waves_and_strands_on_a_typed_shore() {
+        use fdmr_math::fate::Shore;
+        let release = |w: Weathering| MeshRelease {
+            x: 300.0,
+            y: 100.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: w,
+            parcels: 1,
+        };
+        // Still water, a 10 m/s east wind: 3% windage moves it 0.3 m/s east.
+        let mut t = tracer(0.0, 0.0, 0.0);
+        let n = t.node_count();
+        t.load_wind(&wind_day(n, 10.0, 0.0, 3)).unwrap();
+        assert!(t.add_release(release(oil(0.03, Shore::default()))));
+        assert!(t.add_release(release(Weathering::default()))); // dissolved: no windage
+        t.step_to(1000.0);
+        let s = t.parcel_states();
+        assert!(
+            (s[0].0 - 600.0).abs() < 1e-3 && (s[1].0 - 300.0).abs() < 1e-9,
+            "{s:?}"
+        );
+        // The waves' drift, 5 cm/s east, where the nodes are flagged.
+        let mut t = tracer(0.0, 0.0, 0.0);
+        t.set_stokes(
+            vec![0.0, 7200.0],
+            vec![0.05, 0.05],
+            vec![0.0, 0.0],
+            vec![true; n],
+        );
+        assert!(t.add_release(release(oil(0.0, Shore::default()))));
+        t.step_to(1000.0);
+        assert!((t.parcel_states()[0].0 - 350.0).abs() < 1e-3);
+        // A north wind against the wall at y = 0 (bank type 3, it sticks every time): ashore, all of it.
+        let mut t = tracer(0.0, 0.0, 0.0);
+        t.load_wind(&wind_day(n, 0.0, -10.0, 3)).unwrap();
+        let wall: Vec<(usize, usize, u8)> = (0..10).map(|i| (i, i + 1, 3)).collect();
+        t.set_shores(&wall);
+        assert!(t.add_release(MeshRelease {
+            parcels: 50,
+            ..release(oil(
+                0.03,
+                Shore {
+                    stick: 1.0,
+                    refloat: 0.0
+                }
+            ))
+        }));
+        t.step_to(2000.0); // 0.3 m/s south: 100 m to the wall in about 330 s
+        let b = t.balance();
+        assert!(
+            (b.ashore[3] - 1.0).abs() < 1e-9 && b.in_water.abs() < 1e-9,
+            "{b:?}"
+        );
+        // Taken back at a half-life of 600 s, they float again and strand again: about as much ashore as afloat.
+        let mut t = tracer(0.0, 0.0, 0.0);
+        t.load_wind(&wind_day(n, 0.0, -10.0, 3)).unwrap();
+        t.set_shores(&wall);
+        assert!(t.add_release(MeshRelease {
+            parcels: 400,
+            ..release(oil(
+                0.03,
+                Shore {
+                    stick: 1.0,
+                    refloat: 600.0
+                }
+            ))
+        }));
+        t.step_to(7000.0);
+        let b = t.balance();
+        assert!(
+            b.ashore[3] > 0.5 && b.in_water > 0.0 && (b.ashore[3] + b.in_water - 1.0).abs() < 1e-9,
+            "{b:?}"
         );
     }
 

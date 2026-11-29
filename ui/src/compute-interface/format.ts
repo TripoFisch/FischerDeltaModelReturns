@@ -31,6 +31,12 @@ export interface ReachEntry {
   views?: { file: string; names: string[]; fields: string[]; days: string[]; surface_m: number; bed: string };
   /** Its exchange at the mouth (#110): a file in the reach's own folder. */
   exchange?: string;
+  /** The wind at 10 m at its nodes (#114): the days with a wind file. */
+  wind?: { file: string; fields: string[]; days: string[] };
+  /** The waves' Stokes drift on its open coast (#114): a file in the reach's own folder. */
+  waves?: string;
+  /** How many of its land edges have a bank type (#114): what floats can strand on them. */
+  shores?: number;
 }
 
 /** Where each flood's water was before it crossed the mouth (exchange.json `catchment`, #110). */
@@ -205,6 +211,18 @@ export interface MeshGeometry {
   edges: Record<string, [number, number][]>;
   /** Each node's horizontal diffusivity, m²/s, where published (#10). */
   diffusivity_m2s?: number[];
+  /** Typed land edges and each one's bank type (substances/banks.toml id), where the region gives them (#114). */
+  shores?: { edges: [number, number][]; types: string[] };
+}
+
+/** The waves' surface Stokes drift on a mesh's open coast (`<reach>/waves.json`, #114). */
+export interface Waves {
+  t0: number;
+  step_s: number;
+  stokes_u: (number | null)[];
+  stokes_v: (number | null)[];
+  source: string[];
+  nodes: number[];
 }
 
 /** Why this reader cannot read an index (not this format, or a major

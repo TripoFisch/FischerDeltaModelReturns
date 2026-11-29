@@ -4528,6 +4528,14 @@
      "refs": []
     }
    ],
+   "floating": [
+    {
+     "name": "windage-stokes-stranding",
+     "what": "What floats on the mesh: the surface current, plus its windage of the wind at 10 m (each parcel its own in its substance's range), plus the waves' surface Stokes drift on the sea's side of the mouth; it strands where it meets a typed shore with its substance's share, and refloats at its half-life",
+     "source": "Windage 1-4% as NOAA's GNOME (Zelenke et al. 2012, ref:zelenke2012); Stokes drift of a narrow-banded sea (Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding and removal rates (substances/substances.toml, ref:etkin2007)",
+     "refs": []
+    }
+   ],
    "exchange": [
     {
      "name": "parcel-exchange",

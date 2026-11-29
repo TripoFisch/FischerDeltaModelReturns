@@ -58,6 +58,14 @@ Every number the model is set with: in each region's settings and among the mode
 
 ## Region sf-bay-delta
 
+### banks.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`esi`** | | The mesh's shores (#114): NOAA's ESI shoreline classes for the Bay, from CDFW's statewide layer ([cdfw_ds3115](references.md#cdfw_ds3115), CC BY 4.0), fetched off-cycle by tools/esi_shoreline.py into shoreline_esi.json (each line's seaward class, where a slick meets the shore first), simplified to within 0.0001 degrees (about 10 m). The box is the Bay mesh's. Each of the mesh's land edges takes the class of the shoreline nearest its middle, within `near_m`; the class gives its bank type (substances/banks.toml `esi`); a class no bank type lists, or a shore no line comes near, is untyped and nothing strands there. |
+| [37](../regions/sf-bay-delta/banks.toml#L37) | `esi`<br>`simplify_deg` | `0.0001` |  |
+| [38](../regions/sf-bay-delta/banks.toml#L38) | `esi`<br>`near_m` | `300.0` |  |
+
 ### bay.toml
 
 | Where | Setting | Value | Note and source |
@@ -94,11 +102,11 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`views`** | | The currents in views over the depth as well as depth-averaged (issue #111): the surface view and the near-bed view, from NOAA's 20 sigma layers (fdmr_plugins.fvcom.fields.views_of). A floating parcel (an oil, floating debris) moves in the surface view, a sinking one in the near-bed view, a dissolved one in the depth mean. The surface view is the top 2 m, or NOAA's top layer where the water is deeper than 40 m and that layer is thicker. FDMR's choice, with its reasons: what floats rides the top metre or so; the HF radar the view is checked against measures the top 0.3-1 m (its 500 m to 2 km products, #105); and 2 m takes in that much while staying well above the bed wherever the water is more than a few metres deep. In the Bay's shallows (under 2 m) the surface view is the whole water column. The near-bed view is NOAA's bottom sigma layer, a twentieth of the depth: under 0.5 m on the flats, 5 m in the Gate. Mixing between the views is #112's (3.0): a parcel stays in its view. |
 | [169](../regions/sf-bay-delta/bay.toml#L169) | `views`<br>`surface_m` | `2.0` |  |
 | | **`quality`** | | Salinity and temperature: NOAA's, corrected each day by the stations' measured misfit (fdmr_runner.bay.correct_quality). NOAA's Bay reads far too salty from Carquinez Strait into Suisun Bay (31 psu at Martinez against 14 measured, issue #6). Each day, at each station, the measured daily mean less NOAA's at the station's node is spread over the mesh along the water, weighted by inverse distance squared; past the last measured day each station's mean misfit over its last three days is held. The summary in the index gives each station's mean misfit, and the miss left there when the correction is made from the other stations alone.  Measured values are depth means where a station has two sensors (the mean of the upper and lower), like the model's depth-averaged fields. Conductance is turned to salinity by PSS-78. Stations and sensors: USGS's San Francisco Bay continuous network and CDEC, checked 25 Nov 2026; coordinates from USGS monitoring-locations and CDEC station pages. |
-| [187](../regions/sf-bay-delta/bay.toml#L187) | `quality`<br>`near_m` | `2000.0` | a station further than this from every node is not used |
+| [200](../regions/sf-bay-delta/bay.toml#L200) | `quality`<br>`near_m` | `2000.0` | a station further than this from every node is not used |
 | | **`currents_check`** | | The mesh's currents checked against measured surface currents (issue #8): the US IOOS high-frequency radar network's 500 m West Coast product, hourly, through NOAA CoastWatch's ERDDAP (checked 26 Nov 2026: current to within hours; licence "may be used and redistributed for free but is not intended for legal use"; [hfradar](references.md#hfradar); Terrill et al. 2006, Proc. MTS/IEEE Oceans, [terrill2006](references.md#terrill2006)). It covers the Central Bay and the Golden Gate, 37.79-37.90 N; San Pablo Bay has none. Box: south, north, west, east (degrees). |
-| [472](../regions/sf-bay-delta/bay.toml#L472) | `currents_check`<br>`near_m` | `400.0` |  |
+| [485](../regions/sf-bay-delta/bay.toml#L485) | `currents_check`<br>`near_m` | `400.0` |  |
 | | **`currents_checks[1]`** | | The same check offshore (issue #106), now that the mesh reaches NOAA's own ocean edge: the network's 2 km West Coast product ([hfradar_w2](references.md#hfradar_w2); the top metre), whose cells cover the Gulf of the Farallones out past the mesh (#105, checked 29 Nov 2026: over the last 48 hours, 769 of its cells in 37.3-38.2 N, -123.6 to -122.5 W held data at least half the hours, out to -123.59). Its 6 km product was not being served that day; the 1 km product reaches only 12 km out (-122.85). NOAA imposes no current at its open boundary, so its offshore currents that are not tide are its own (#105, [sfbofs_ctl](references.md#sfbofs_ctl)): this check is what judges them. Scored as a whole and in three boxes (south, north, west, east): the Gate and its bar, the Gulf, and the water within about 15 km of NOAA's boundary. A cell counts if a mesh node lies within `near_m`, half the cell. |
-| [491](../regions/sf-bay-delta/bay.toml#L491) | `currents_checks[1]`<br>`near_m` | `1000.0` |  |
+| [504](../regions/sf-bay-delta/bay.toml#L504) | `currents_checks[1]`<br>`near_m` | `1000.0` |  |
 
 ### blooms.toml
 
@@ -1086,9 +1094,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/extend.py:70](../python/fdmr_plugins/fvcom/extend.py#L70) | `S_SCALE` | `100.0` | pseudo-stress in hundreds of m2/s2 (a 10 m/s wind), likewise |
 | [python/fdmr_plugins/fvcom/mesh.py:218](../python/fdmr_plugins/fvcom/mesh.py#L218) | `HOLE_NODES` | `5` | nodes kept round each island's shore (FDMR's choice: the fewest that close a ring of triangles round it) |
 | [python/fdmr_plugins/fvcom/mesh.py:219](../python/fdmr_plugins/fvcom/mesh.py#L219) | `REPAIR_ROUNDS` | `4` | times the mesh is made again with missed narrow water given NOAA's own nodes |
-| [python/fdmr_plugins/fvcom/mesh.py:419](../python/fdmr_plugins/fvcom/mesh.py#L419) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
-| [python/fdmr_plugins/fvcom/mesh.py:420](../python/fdmr_plugins/fvcom/mesh.py#L420) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
-| [python/fdmr_plugins/fvcom/mesh.py:421](../python/fdmr_plugins/fvcom/mesh.py#L421) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/fvcom/mesh.py:460](../python/fdmr_plugins/fvcom/mesh.py#L460) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
+| [python/fdmr_plugins/fvcom/mesh.py:461](../python/fdmr_plugins/fvcom/mesh.py#L461) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/river_routing/calibration.py:30](../python/fdmr_plugins/river_routing/calibration.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/river_routing/calibration.py:31](../python/fdmr_plugins/river_routing/calibration.py#L31) | `SCALE_LIMITS` | `(0.3, 3.0)` | a correction outside this says the data is wrong, not the river |
 | [python/fdmr_plugins/river_routing/calibration.py:32](../python/fdmr_plugins/river_routing/calibration.py#L32) | `MAX_SPREAD` | `0.4` | the middle half of the events must lie within this fraction of their median |
@@ -1159,8 +1167,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/fate.rs:35](../crates/fdmr-math/src/fate.rs#L35) | `DAY` | `86_400.0` | Seconds in a day. |
 | [crates/fdmr-math/src/fate.rs:113](../crates/fdmr-math/src/fate.rs#L113) | `COMPANIONS` | `2` | The most companions a parcel carries. |
 | [crates/fdmr-math/src/fate.rs:116](../crates/fdmr-math/src/fate.rs#L116) | `BANK_TYPES` | `8` | The most bank types a region may give (`Weathering::shores`). |
-| [crates/fdmr-math/src/fate.rs:332](../crates/fdmr-math/src/fate.rs#L332) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
-| [crates/fdmr-math/src/fate.rs:353](../crates/fdmr-math/src/fate.rs#L353) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
+| [crates/fdmr-math/src/fate.rs:336](../crates/fdmr-math/src/fate.rs#L336) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
+| [crates/fdmr-math/src/fate.rs:357](../crates/fdmr-math/src/fate.rs#L357) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
 | [crates/fdmr-math/src/saint_venant/flooded.rs:26](../crates/fdmr-math/src/saint_venant/flooded.rs#L26) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
 | [crates/fdmr-math/src/saint_venant/gate.rs:60](../crates/fdmr-math/src/saint_venant/gate.rs#L60) | `DEVICE_SETTINGS` | `8` | How many parameters each device takes when its settings are given. |
 | [crates/fdmr-math/src/saint_venant/mod.rs:220](../crates/fdmr-math/src/saint_venant/mod.rs#L220) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
@@ -1181,4 +1189,4 @@ Every number the model is set with: in each region's settings and among the mode
 | [ui/src/compute/worker.ts:67](../ui/src/compute/worker.ts#L67) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
 | [ui/src/compute/worker.ts:83](../ui/src/compute/worker.ts#L83) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
 | [ui/src/compute/worker.ts:86](../ui/src/compute/worker.ts#L86) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
-| [ui/src/compute/worker.ts:217](../ui/src/compute/worker.ts#L217) | `DAY` | `86_400` |  |
+| [ui/src/compute/worker.ts:223](../ui/src/compute/worker.ts#L223) | `DAY` | `86_400` |  |

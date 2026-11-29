@@ -30,7 +30,14 @@ impl MeshTracer {
     }
 
     /// Follow a straight move from (x, y) in triangle `t` by (dx, dy).
-    pub(super) fn walk(
+    pub(super) fn walk(&self, t: usize, x: f64, y: f64, dx: f64, dy: f64, time: f64) -> MeshPlace {
+        self.walk_hit(t, x, y, dx, dy, time, &mut None)
+    }
+
+    /// `walk`, also giving where it first met the land, if it did: the
+    /// triangle, the point just inside it, and the land edge's two nodes.
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn walk_hit(
         &self,
         mut t: usize,
         mut x: f64,
@@ -38,6 +45,7 @@ impl MeshTracer {
         mut dx: f64,
         mut dy: f64,
         time: f64,
+        hit: &mut Option<ShoreHit>,
     ) -> MeshPlace {
         let mut bounces = 0;
         for _ in 0..10_000 {
@@ -112,6 +120,9 @@ impl MeshTracer {
                     let c = self.centroid(t);
                     x = cx + (c.0 - cx) * 1e-6;
                     y = cy + (c.1 - cy) * 1e-6;
+                    if hit.is_none() {
+                        *hit = Some(ShoreHit { t, x, y, a, b });
+                    }
                     if bounces > 8 {
                         return MeshPlace::In(t, x, y);
                     }

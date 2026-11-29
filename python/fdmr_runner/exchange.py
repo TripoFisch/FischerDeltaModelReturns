@@ -83,6 +83,16 @@ class Mesh:
         self.days = [pub / self.reach / f"{d}.fdf" for d in entry["time"]["days"]]
         self.days = [d for d in self.days if d.exists()]
 
+    @classmethod
+    def from_arrays(cls, x, y, lon, lat, tri) -> Mesh:
+        """A mesh from its arrays alone (no published fields), for its sides."""
+        m = cls.__new__(cls)
+        m.x, m.y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+        m.lon, m.lat = np.asarray(lon, dtype=float), np.asarray(lat, dtype=float)
+        m.tri = np.asarray(tri, dtype=np.int64).reshape(-1, 3)
+        m.depth, m.edges, m.k, m.days = np.zeros(len(m.x)), {}, None, []
+        return m
+
     def lonlat_to_xy(self, lon: float, lat: float) -> tuple[float, float]:
         """A point's mesh coordinates, from the nearest nodes' (the mesh's own projection, locally linear)."""
         d = np.hypot((self.lon - lon) * np.cos(np.radians(lat)), self.lat - lat)

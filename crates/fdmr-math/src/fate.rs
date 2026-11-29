@@ -163,6 +163,10 @@ pub struct Weathering {
     pub floats: bool,
     /// What it does at each bank type, for a floating substance (`Shore`).
     pub shores: [Shore; BANK_TYPES],
+    /// The share of the wind at 10 m a floating parcel moves with besides the
+    /// surface current (windage, issue #114), as the low and high ends of a
+    /// range each parcel draws its own from (0, 0 for none).
+    pub windage: [f32; 2],
     /// When its mass was released, s; set when its first parcel is made
     /// (`released_at`), and kept as it passes from reach to reach.
     pub origin: Option<f64>,

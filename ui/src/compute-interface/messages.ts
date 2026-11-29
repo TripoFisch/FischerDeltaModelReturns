@@ -228,6 +228,8 @@ export interface SubstanceDef {
   amount: { unit: string; default: number };
   density_kg_m3?: number;
   floats: boolean;
+  /** What floats moves with this share of the wind besides the current, each parcel its own in the range (#114). */
+  windage?: [number, number];
   evaporation?: { law: "logarithmic" | "square-root"; a: number; b: number; most: number };
   /** The share evaporated at which it starts forming an emulsion, and the most water that emulsion holds. */
   emulsion?: { onset: number; y_max: number };

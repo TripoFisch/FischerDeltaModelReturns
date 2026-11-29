@@ -964,8 +964,24 @@ def extension_hours(cfg: dict, fit: extend.Fit, hours: dict[int, Path], latest: 
     return {int(tt): {**{k: joined[k][i] for k in joined}, **held} for i, tt in enumerate(t)}
 
 
+def shore_types(region_dir: Path, coarse: mesh.Coarse, edges: dict) -> dict | None:
+    """The mesh's land edges' bank types (#114), from the region's shoreline
+    classes (banks.toml [esi], shoreline_esi.json) and the model-wide bank
+    types (substances/banks.toml), or None where the region has none."""
+    cfg_f, lines_f = Path(region_dir) / "banks.toml", Path(region_dir) / "shoreline_esi.json"
+    banks_f = Path(region_dir).resolve().parent.parent / "substances" / "banks.toml"
+    if not (cfg_f.exists() and lines_f.exists() and banks_f.exists()):
+        return None
+    esi = tomllib.loads(cfg_f.read_text(encoding="utf-8")).get("esi")
+    if not esi:
+        return None
+    to_bank = {c: b["id"] for b in tomllib.loads(banks_f.read_text(encoding="utf-8"))["bank"] for c in b.get("esi", [])}
+    lines = json.loads(lines_f.read_text(encoding="utf-8"))["lines"]
+    return mesh.shore_types(coarse, edges, lines, to_bank, float(esi.get("near_m", 300.0)))
+
+
 def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours: dict[int, Path | dict], now: int, latest: int, out_root: Path,
-            keep: int = 3, extras: dict | None = None) -> Path:
+            keep: int = 3, extras: dict | None = None, store_path: str | None = None) -> Path:
     import fdmr_py
 
     from .region import load_region
@@ -977,7 +993,9 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
     (pub / "geometry").mkdir(parents=True)
     data = {t: (p if isinstance(p, dict) else dict(np.load(p))) for t, p in sorted(hours.items())}
     k = mesh.diffusivity(coarse, data)  # each node's own mixing (#10), from the hours published
-    (pub / "geometry" / f"{reach}.json").write_text(json.dumps(mesh.geometry(coarse, reach, edges, k), separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    shores = shore_types(region_dir, coarse, edges)
+    extras = {**(extras or {}), **({"shores": len(shores["edges"])} if shores and shores["edges"] else {})}
+    (pub / "geometry" / f"{reach}.json").write_text(json.dumps(mesh.geometry(coarse, reach, edges, k, shores), separators=(",", ":"), allow_nan=False), encoding="utf-8")
     start, end = min(data), max(data) + HOUR
     days, layered_days = fields.write_days(data, reach, pub / reach, start, end, depth=np.asarray(coarse.depth, dtype=np.float32))
     view_days = fields.write_views(data, reach, pub / reach, start, end) if cfg.get("views") else []
@@ -1010,6 +1028,23 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
     if ex.exists():
         shutil.copyfile(ex, pub / reach / "exchange.json")
         entry["exchange"] = "exchange.json"
+    # What floats needs besides the currents (#114): the wind the source model
+    # was driven by, and the waves' Stokes drift on the open coast.
+    wind_days = fields.write_wind(data, reach, pub / reach, start, end)
+    if wind_days:
+        entry["wind"] = {"file": "wind", "fields": ["wind_u", "wind_v"], "days": wind_days}
+    wc = cfg.get("waves")
+    if wc and store_path:
+        from . import waves
+
+        try:
+            w = waves.series(store_path, wc, start, end)
+            if w:
+                w["nodes"] = waves.sea_nodes(region_dir, coarse.lon, coarse.lat, coarse.x, coarse.y, coarse.tri)
+                (pub / reach / "waves.json").write_text(json.dumps(w, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+                entry["waves"] = "waves.json"
+        except Exception as e:  # the currents are published whatever happens to the waves
+            print(f"waves FAILED {e}", flush=True)
     vc = cfg.get("views")
     if vc and view_days:
         # The currents in views over the depth (format 1.3, issue #111): the
@@ -1173,7 +1208,7 @@ def main(argv: list[str] | None = None) -> int:
     if problems:
         extras["problems"] = problems
     if args.publish:
-        pub = publish(cfg, region_dir, coarse, edges, hours, now, latest, Path(args.publish), extras=extras)
+        pub = publish(cfg, region_dir, coarse, edges, hours, now, latest, Path(args.publish), extras=extras, store_path=args.store)
         size = sum(p.stat().st_size for p in pub.rglob("*") if p.is_file())
         print(f"published {pub} ({size / 1e6:.1f} MB)")
     return 0

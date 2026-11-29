@@ -168,6 +168,19 @@ names = ["surface", "middle", "bed"]
 [views]
 surface_m = 2.0
 
+# The waves, for what floats (issue #114): its surface Stokes drift
+# (fdmr_runner.waves; Kenyon 1969, ref:kenyon1969) on the sea's side of the
+# Golden Gate (exchange.toml [mouth]), where the swell is. Measured at the San
+# Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142: significant height,
+# average period, the direction they come from, every 30 minutes in NDBC's
+# standard file, fetched for its sea temperature already), then NOAA's
+# WaveWatch III forecast at the nearest point of its global 0.5-degree grid
+# (ref:ww3_global_erddap, PacIOOS's ERDDAP; about six days ahead), 37.5 N,
+# 123.0 W, 17 km off the Bar (#105, checked 29 Nov 2026).
+[waves]
+buoy = { source = "ndbc", site = "46237" }
+forecast = { server = "https://pae-paha.pacioos.hawaii.edu/erddap", dataset = "ww3_global", lat = 37.5, lon = 237.0 }
+
 # Salinity and temperature: NOAA's, corrected each day by the stations'
 # measured misfit (fdmr_runner.bay.correct_quality). NOAA's Bay reads far too
 # salty from Carquinez Strait into Suisun Bay (31 psu at Martinez against 14

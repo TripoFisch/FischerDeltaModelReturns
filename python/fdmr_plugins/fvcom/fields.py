@@ -181,6 +181,32 @@ def write_views(hours: dict[int, dict[str, np.ndarray]], reach: str, out_dir: Pa
     return out
 
 
+def write_wind(hours: dict[int, dict[str, np.ndarray]], reach: str, out_dir: Path, start: int, end: int,
+               step: int = 3600) -> list[str]:
+    """`<day>.wind.fdf` (#114): the wind at 10 m at the nodes (`wind_u`,
+    `wind_v`, m/s), the source model's own, for each day's run of hours from
+    its start that hold it. Returns the days written."""
+    import fdmr_py
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = []
+    for d0 in range(start // 86_400 * 86_400, end, 86_400):
+        ts = []
+        t = max(d0, start)
+        t += (-t) % step
+        while t < min(d0 + 86_400, end) and t in hours and "wind_u" in hours[t] and "wind_v" in hours[t]:
+            ts.append(t)
+            t += step
+        if not ts:
+            continue
+        n = len(hours[ts[0]]["wind_u"])
+        name = datetime.fromtimestamp(d0, timezone.utc).strftime("%Y-%m-%d")
+        fdmr_py.write_field_file(str(out_dir / f"{name}.wind.fdf"), f"{reach}:wind", 2, n, 1, len(ts), ts[0], step,
+                                 [(f, "m/s", True, np.stack([hours[t][f] for t in ts]).ravel().tolist()) for f in ("wind_u", "wind_v")])
+        out.append(name)
+    return out
+
+
 def write_days(hours: dict[int, dict[str, np.ndarray]], reach: str, out_dir: Path, start: int, end: int, step: int = 3600,
                depth: np.ndarray | None = None) -> tuple[list[str], list[str]]:
     """Day files from hourly fields (time -> fields), for every whole hour in
