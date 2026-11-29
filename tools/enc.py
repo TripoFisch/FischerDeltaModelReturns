@@ -42,7 +42,7 @@ ENC_URL = "https://charts.noaa.gov/ENCs/{cell}.zip"
 CATALOGUE_URL = "https://www.charts.noaa.gov/ENCs/ENCProdCat.xml"
 AGENT = "fdmr-tools/0.1 (+https://github.com/TripoFisch/FischerDeltaModelReturns)"
 
-# Coded S-57 attribute values in words (IHO S-57 Edition 3.1, Appendix A,
+# Coded S-57 attribute values in words (IHO S-57 Edition 3.1, Appendix A, ref:iho_s57,
 # the Object Catalogue's attribute list), for the classes the map shows.
 WORDS: dict[str, dict[int, str]] = {
     "CATWRK": {1: "non-dangerous wreck", 2: "dangerous wreck", 3: "distributed remains of wreck", 4: "wreck showing mast(s)", 5: "wreck showing any portion of hull or superstructure"},
@@ -300,7 +300,7 @@ def main(argv: list[str] | None = None) -> int:
     cache = Path(args.cache) if args.cache else Path.home() / ".cache" / "fdmr-charts"
     doc = build(region, cache)
     out = region / "charts.json"
-    out.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{out}: {out.stat().st_size / 1e3:.0f} kB", flush=True)
     return 0
 

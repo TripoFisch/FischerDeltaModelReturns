@@ -15,7 +15,10 @@
 #   the anchorages; US4CA2BJ has the Bar channel (FAIRWY "San Francisco Bay
 #   Main Ship Channel Entrance" and its four dredged quarter-reaches, DRGARE).
 # - The band 5 cells (1:22,000) carry the Bar channel and the Gate in detail.
-# Where cells overlap, the larger scale wins (tools/enc.py).
+# Where cells overlap, the larger scale wins (tools/enc.py). Object classes
+# and coded attributes are S-57's (ref:iho_s57). NOAA's Environmental
+# Sensitivity Index shoreline for this coast (ref:noaa_esi_centralcal) is
+# for the wreck scenario's stranding (#114), not drawn here.
 cells = [
   "US3CA1GE",  # North Pacific Ocean - Approaches to San Francisco Bay, 1:180,000
   "US4CA2BH",  # Gulf of the Farallones - Farallon Islands, 1:90,000
