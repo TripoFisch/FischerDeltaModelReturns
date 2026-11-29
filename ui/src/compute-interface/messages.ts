@@ -8,7 +8,8 @@ export type Layer = "plain" | "contaminant" | "speed" | "temperature" | "salinit
 /** Requests from the UI to the compute engine. Times are seconds since 1970 UTC.
  * Each carries a number (`seq`, set by connect()) that the frame answering it repeats. */
 export type Request = { seq?: number } & (
-  | { type: "open"; cycle: string; reach: string; particles: number }
+  /** `substances`: the substance library's URL (substances.json, #32). */
+  | { type: "open"; cycle: string; reach: string; particles: number; substances?: string }
   | { type: "seek"; t: number }
   | { type: "advance"; to: number }
   | { type: "drift"; dt: number }
@@ -27,7 +28,16 @@ export type Request = { seq?: number } & (
       halfLife: number | null; // s
       /** Sticks to suspended sediment: its partition coefficient, L/kg (a network reach with a sediment run). */
       kd?: number | null;
+      /** A substance from the library (#32) instead of a plain tracer: its id,
+       * and the amount in the library's unit for it (`amount.unit`), which
+       * replaces `mass`; `halfLife` and `kd` are then the library's. A
+       * release of another substance than the last clears the releases first:
+       * one substance at a time. */
+      substance?: string;
+      amount?: number;
     }
+  /** Show this part of the substance released (its `parts`, by `engine` number). */
+  | { type: "part"; part: number }
   | { type: "clear" }
   | { type: "layer"; layer: Layer }
   /** Show a mesh's layered fields in one depth layer (counted from the surface, as
@@ -119,6 +129,32 @@ export interface MassBalance {
   onBed: number;
   /** Lost at a join between reaches: handed on where no reach could take it. */
   lostAtJoin: number;
+  /** Evaporated (an oil). */
+  toAir: number;
+  /** Of `inWater`, what floats (an oil's slick). */
+  afloat: number;
+  /** Stranded on the banks, by bank type (the library's `bank_types` order). */
+  ashore: number[];
+}
+
+/** The substance released (#32), at the frame's time. */
+export interface SubstanceFrame {
+  id: string;
+  /** In the water now, of each of its parts (the library's `parts`, in order), in each part's unit. */
+  parts: number[];
+  /** The water where it was first released, from which its rates were worked
+   * out (NaN where the model does not know it; `assumed` names what was taken
+   * instead: "temperature" for the library's fallback, "no_depth" for no oxygen sag). */
+  water: { speed: number; depth: number; temperature: number; salinity: number };
+  assumed: string[];
+  /** The rates it was given, 1/day, by name (breakdown, reaeration, a companion's id). */
+  rates: Record<string, number>;
+  /** The share of the first release evaporated by now (an oil), and when it
+   * has weathered enough to start forming an emulsion (null: it never does). */
+  evaporated: number | null;
+  emulsionFrom: number | null;
+  /** Oxygen at saturation where it was released, mg/L (fresh water), for a substance that takes oxygen. */
+  saturation: number | null;
 }
 
 /** A snapshot of the water at one moment. */
@@ -159,9 +195,45 @@ export interface Frame {
   /** For the latest river release, how far below it Fischer's dispersion
    * holds, m (published per element); null for none or a network or mesh release. */
   fickianM: number | null;
+  /** The substance released, if one from the library was (#32). */
+  substance?: SubstanceFrame;
 }
 
 export type Words = "measured" | "forecast" | "rough_guide";
+
+/** The substance library (ui/public/substances.json, written by tools/substances.py
+ * from substances/*.toml, #32). Every number there carries its source. */
+export interface SubstanceLibrary {
+  version: number;
+  /** The bank types, in the order the engine numbers them. */
+  bank_types: { id: string; name: string; esi: string[]; source: string[] }[];
+  /** What is taken where the model does not know the water's temperature. */
+  fallback: { temperature_c: number; note: string };
+  substances: SubstanceDef[];
+}
+
+export interface SubstanceDef {
+  id: string;
+  name: string;
+  kind: "oil" | "sewage" | "nutrient";
+  note: string;
+  /** What the visitor gives: a volume, m³ (of the oil, or of the effluent). */
+  amount: { unit: string; default: number };
+  density_kg_m3?: number;
+  floats: boolean;
+  evaporation?: { law: "logarithmic" | "square-root"; a: number; b: number; most: number };
+  /** The share evaporated at which it starts forming an emulsion, and the most water that emulsion holds. */
+  emulsion?: { onset: number; y_max: number };
+  /** The carrier: what the parcels carry. Its concentration in the release (mg/L) where the amount is a volume of effluent. */
+  carrier: { id: string; mg_per_l?: number; oxygen: number; breakdown?: { k20_per_day: number; theta: number } };
+  companions: { id: string; per_l: number; law: "first-order" | "bacteria"; k20_per_day?: number; theta?: number; oxygen: number }[];
+  reaeration?: { theta: number };
+  /** By bank type id: the share of meetings at which it strands, and its refloat half-life, hours (null: it stays). */
+  shores: Record<string, { stick: number; refloat_hours: number | null }>;
+  /** What can be shown and balanced: `engine` 0 the carrier, 1 and 2 the companions, 4 the oxygen deficit. */
+  parts: { id: string; name: string; unit: string; engine: number; display: number }[];
+  sources: string[];
+}
 
 export interface Ready {
   type: "ready";
@@ -183,6 +255,10 @@ export interface Ready {
   /** The depth layers a mesh publishes its temperature and salinity in, surface
    * first, by the names its region gives them; empty where none does. */
   depthLayers: string[];
+  /** The substance library (substances.json, #32), or null where it did not load. */
+  library: SubstanceLibrary | null;
+  /** Whether any reach here has typed banks (where a floating substance can strand). */
+  banksTyped: boolean;
 }
 
 export interface Failed {

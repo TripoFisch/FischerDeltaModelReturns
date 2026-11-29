@@ -23,6 +23,8 @@ pub mod region;
 pub mod river;
 mod series;
 
+pub use fdmr_math::fate;
+pub use fdmr_math::fate::{Part, Weathering};
 pub use river::{EngineError, MassBalance, Release, RiverTracer};
 
 /// Largest time step the engine takes, s.

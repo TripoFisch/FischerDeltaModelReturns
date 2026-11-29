@@ -12,6 +12,7 @@
 use std::{env, fs};
 
 use fdmr_compute::network::{NetRelease, NetworkTracer, Place};
+use fdmr_compute::Weathering;
 
 mod topology;
 
@@ -50,7 +51,7 @@ fn main() {
         start,
         duration,
         mass: 1.0,
-        half_life: None,
+        weathering: Weathering::default(),
         parcels,
     });
     #[allow(clippy::cast_precision_loss)]
