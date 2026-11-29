@@ -112,8 +112,8 @@ def test_split_share_is_the_days_mean_at_each_branch():
     now = 100 * DAY
     hours = range(now - 2 * DAY, now + 1, 3600)
     s = FakeStore({"a": [(t, 1500.0 if t > now - DAY else 3000.0) for t in hours], "b": [(t, 500.0) for t in hours]})
-    cfg = {"site": "a", "of": ["a", "b"]}
+    cfg = {"source": "x", "site": "a", "of": ["a", "b"]}
     assert split_share(s, cfg, now) == pytest.approx(0.75)
-    assert split_share(s, {"site": "b", "of": ["a", "b"]}, now) == pytest.approx(0.25)
+    assert split_share(s, {"source": "x", "site": "b", "of": ["a", "b"]}, now) == pytest.approx(0.25)
     with pytest.raises(ValueError):
         split_share(FakeStore({"a": [(now, 1.0)]}), cfg, now)

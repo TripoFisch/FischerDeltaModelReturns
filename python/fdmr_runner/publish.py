@@ -512,7 +512,7 @@ def split_share(store: Store, cfg: dict, now: int) -> float:
     day, a gauge's latest week serves."""
     means = {}
     for site in cfg["of"]:
-        vals = store.values(cfg.get("source", "rws"), site, cfg.get("parameter", "discharge"), now - SPLIT_LOOK_S, now + 1)
+        vals = store.values(cfg["source"], site, cfg.get("parameter", "discharge"), now - SPLIT_LOOK_S, now + 1)
         if not vals:
             raise ValueError(f"{site} has given no discharge in {SPLIT_LOOK_S // DAY} days")
         last = vals[-1].t
