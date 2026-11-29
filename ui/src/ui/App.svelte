@@ -13,6 +13,7 @@
   import { addCharts, chartParts, restyleCharts, showCharts, type ChartCell, type ChartPart, type Charts } from "./charts";
   import { MeshPlace } from "./mesh";
   import { FLOOD_SHORE, legend } from "./layers";
+  import { regionWord } from "./regionText";
   import { NetworkPlace, ownPart } from "./network";
   import { FloodLayer, type BankLine } from "./flood";
   import { addOverlays, drawIsohaline, isohalineAt, showOverlay, STRUCTURE_COLOUR, type Overlays, type Station, type Structure } from "./overlays";
@@ -809,7 +810,7 @@
           <div class="legend">
             <div class="bar" style={`background: ${lg.gradient}`}></div>
             <div class="ticks">{#each lg.ticks as [x, label]}<span style={`left: ${(x * 100).toFixed(1)}%`}>{label}</span>{/each}</div>
-            <span class="unit">{lg.unit}{layer === "level" ? ` · ${text.legend_river_grey}` : ""}{layer === "temperature" ? ` · ${text.legend_river_temperature}` : ""}{layer === "salinity" ? ` · ${text.legend_rivers_fresh} · ${text.legend_salinity_bay}` : ""}{layer === "sediment" ? ` · ${text.legend_sediment}` : ""}{layer === "depth" ? ` · ${text.legend_depth}` : ""}{layer === "level" && floodFile ? ` · ${text.legend_flood_red}` : ""}</span>
+            <span class="unit">{lg.unit}{regionWord(region, `legend_${layer}`) ? ` · ${regionWord(region, `legend_${layer}`)}` : ""}{layer === "level" && floodFile ? ` · ${text.legend_flood_red}` : ""}</span>
           </div>
         {:else if layer === "plain"}
           <span class="unit">{text.legend_plain}{floodFile ? ` ${text.legend_flood_red}` : ""}</span>
