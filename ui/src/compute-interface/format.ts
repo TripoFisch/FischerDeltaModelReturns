@@ -81,6 +81,15 @@ export interface Index {
   overlays?: string;
   /** The cycle's flood-stage file (flood.json), where the region has stages. */
   flood?: string;
+  /** Water no reach carries (unmodelled_water.json, #117): points to show as grey dots. */
+  unmodelled_water?: string;
+}
+
+/** Water no reach carries (unmodelled_water.json): representative points, lon and lat. */
+export interface UnmodelledWater {
+  points: [number, number][];
+  built?: string;
+  attribution?: string;
 }
 
 /** One stretch element's category over its reach's steps: [step, category]

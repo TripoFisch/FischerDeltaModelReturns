@@ -6,9 +6,9 @@
   import { connect } from "../compute-interface/connect";
   import type { Frame, Layer, MassBalance, Ready, Words } from "../compute-interface/messages";
   import text from "../../../text/en.json";
-  import type { FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry } from "../compute-interface/format";
+  import type { FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
   import { Reach } from "./reach";
-  import { addMesh, addPoolWater, createMap, drawFrame, widenView } from "./map";
+  import { addMesh, addPoolWater, addUnmodelledWater, createMap, drawFrame, widenView } from "./map";
   import { MeshPlace } from "./mesh";
   import { FLOOD_SHORE, legend } from "./layers";
   import { NetworkPlace, ownPart } from "./network";
@@ -327,6 +327,12 @@
             });
           })
           .catch((e) => console.warn("overlays not shown:", e)); // the water is shown whether or not its overlays load
+        // Water no reach carries, as grey dots (unmodelled_water.json, #117), likewise.
+        ix.then((x) => (x.unmodelled_water ? fetch(`${cycle}/${x.unmodelled_water}`).then((o) => o.json()) : null))
+          .then((w: UnmodelledWater | null) => {
+            if (w) addUnmodelledWater(map, w);
+          })
+          .catch((e) => console.warn("unmodelled water not shown:", e));
         // The water against its flood stages (flood.json, #48), likewise.
         ix.then((x) => (x.flood ? fetch(`${cycle}/${x.flood}`).then((o) => o.json()) : null))
           .then((fl: FloodFile | null) => {

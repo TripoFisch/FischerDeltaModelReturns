@@ -12,6 +12,14 @@ region's extent (its published reaches, padded):
 - marsh: natural=wetland with wetland=saltmarsh, marsh, reedbed or swamp;
 - salt ponds: landuse=salt_pond.
 
+The Bay and its tidal arms are not water areas in OpenStreetMap but the sea,
+bounded by its coastline (natural=coastline ways, land on their left). So the
+sea is checked on its own (`coastline`, issue #117): points on a grid of
+COAST_GRID_M within COAST_BAND_M of the coastline are sea or land by which side
+of the nearest coastline they lie (at a corner, by both of its sides), and the
+sea's points no reach covers are gathered into pieces, as are the land's points
+inside a mesh. Pieces of at least LISTED_M2 are listed.
+
 Each area is sampled at SAMPLES points inside it (an odd number of edge
 crossings; a relation's member ways need not be joined into rings). Its area
 is its box's times the share of the box's points inside. A sample is covered
@@ -215,6 +223,162 @@ class Coverage:
         return out
 
 
+COAST_GRID_M = 100.0  # the sea is checked on a grid this fine: a piece of 5 ha is five points
+COAST_BAND_M = 3000.0  # within this of the coastline: the Bay's shores and the open coast's
+
+
+def coast_segments(ways: list[np.ndarray]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """The coastline's segments (x0, y0, x1, y1, in metres about the first
+    point's latitude), each segment's next one along its way (-1 at a way's
+    end), and its previous one."""
+    segs, nxt, prv = [], [], []
+    n = 0
+    for w in ways:
+        if len(w) < 2:
+            continue
+        k = len(w) - 1
+        segs.append(np.column_stack([w[:-1], w[1:]]))
+        idx = np.arange(n, n + k)
+        nxt.append(np.where(np.arange(k) < k - 1, idx + 1, -1))
+        prv.append(np.where(np.arange(k) > 0, idx - 1, -1))
+        n += k
+    if not segs:
+        return np.zeros((0, 4)), np.zeros(0, np.int64), np.zeros(0, np.int64)
+    return np.concatenate(segs), np.concatenate(nxt), np.concatenate(prv)
+
+
+def sea_side(px: np.ndarray, py: np.ndarray, segs: np.ndarray, nxt: np.ndarray, prv: np.ndarray, k: int = 12) -> tuple[np.ndarray, np.ndarray]:
+    """For each point (same units as segs): whether it is on the sea's side of
+    the nearest coastline (land is on a coastline's left), and its distance to
+    it. Where the nearest point is a corner, both segments there decide: on a
+    left turn the land is the corner's inside (land if left of both), on a
+    right turn its outside (land if left of either)."""
+    from scipy.spatial import cKDTree
+
+    mid = np.column_stack([(segs[:, 0] + segs[:, 2]) / 2, (segs[:, 1] + segs[:, 3]) / 2])
+    k = min(k, len(segs))
+    _, cand = cKDTree(mid).query(np.column_stack([px, py]), k=k)
+    cand = np.asarray(cand).reshape(len(px), k)
+    x0, y0, x1, y1 = (segs[cand, i] for i in range(4))
+    dx, dy = x1 - x0, y1 - y0
+    L2 = dx * dx + dy * dy
+    with np.errstate(divide="ignore", invalid="ignore"):
+        f = np.clip(np.where(L2 > 0, ((px[:, None] - x0) * dx + (py[:, None] - y0) * dy) / L2, 0.0), 0.0, 1.0)
+    d = np.hypot(x0 + f * dx - px[:, None], y0 + f * dy - py[:, None])
+    j = np.argmin(d, axis=1)
+    rows = np.arange(len(px))
+    seg, fj, dist = cand[rows, j], f[rows, j], d[rows, j]
+
+    def is_left(s: np.ndarray, sub: np.ndarray) -> np.ndarray:
+        return (segs[s, 2] - segs[s, 0]) * (py[sub] - segs[s, 1]) - (segs[s, 3] - segs[s, 1]) * (px[sub] - segs[s, 0]) > 0
+
+    land = is_left(seg, rows)
+    # At a corner: the segment into it, then the one out of it.
+    for at, first, second in ((fj >= 1.0, seg, nxt[seg]), (fj <= 0.0, prv[seg], seg)):
+        sub = np.flatnonzero(at & (first >= 0) & (second >= 0))
+        if not len(sub):
+            continue
+        a, b = first[sub], second[sub]
+        turn = (segs[a, 2] - segs[a, 0]) * (segs[b, 3] - segs[b, 1]) - (segs[a, 3] - segs[a, 1]) * (segs[b, 2] - segs[b, 0])
+        l1, l2 = is_left(a, sub), is_left(b, sub)
+        land[sub] = np.where(turn > 0, l1 & l2, l1 | l2)
+    return ~land, dist
+
+
+def pieces(ix: np.ndarray, iy: np.ndarray) -> np.ndarray:
+    """Labels of grid points (integer cell indices) joined side to side."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+
+    key = {(int(a), int(b)): i for i, (a, b) in enumerate(zip(ix, iy))}
+    rows, cols = [], []
+    for i, (a, b) in enumerate(zip(ix.tolist(), iy.tolist())):
+        for nb in ((a + 1, b), (a, b + 1)):
+            j = key.get(nb)
+            if j is not None:
+                rows.append(i)
+                cols.append(j)
+    n = len(ix)
+    _, lab = connected_components(coo_matrix((np.ones(len(rows)), (rows, cols)), shape=(n, n)), directed=False)
+    return lab
+
+
+def coastline(cov: "Coverage", get=osm.query) -> dict:
+    """The sea inside the coastline against the model's water (the module's
+    docstring): the sea's area near the coast, how much a reach covers, the
+    uncovered pieces, and the land the mesh covers."""
+    w, s, e, n = cov.bbox()
+    d = get(f'[out:json][timeout:300];way["natural"="coastline"]({s},{w},{n},{e});out geom;')
+    ways = [np.array([(g["lon"], g["lat"]) for g in el["geometry"]]) for el in d.get("elements", []) if el.get("geometry")]
+    if not ways:
+        return {}
+    lat0 = (s + n) / 2
+    kx, ky = math.cos(math.radians(lat0)) * M_PER_DEG, M_PER_DEG
+    segs, nxt, prv = coast_segments([np.column_stack([(a[:, 0] - w) * kx, (a[:, 1] - s) * ky]) for a in ways])
+    gx = np.arange(0.0, (e - w) * kx, COAST_GRID_M)
+    gy = np.arange(0.0, (n - s) * ky, COAST_GRID_M)
+    X, Y = np.meshgrid(gx, gy)
+    px, py = X.ravel(), Y.ravel()
+    ix, iy = (px // COAST_GRID_M).astype(np.int64), (py // COAST_GRID_M).astype(np.int64)
+    sea = np.zeros(len(px), bool)
+    dist = np.full(len(px), np.inf)
+    for i in range(0, len(px), 200_000):
+        sl = slice(i, i + 200_000)
+        sea[sl], dist[sl] = sea_side(px[sl], py[sl], segs, nxt, prv)
+    near = dist <= COAST_BAND_M
+    lon, lat = px / kx + w, py / ky + s
+    cell = COAST_GRID_M ** 2
+    out: dict = {"grid_m": COAST_GRID_M, "band_m": COAST_BAND_M, "ways": len(ways)}
+    ws = np.flatnonzero(near & sea)
+    cov_w = cov.covered(np.column_stack([lon[ws], lat[ws]]))
+    out["sea_m2"] = round(len(ws) * cell)
+    out["sea_covered_m2"] = round(int(cov_w.sum()) * cell)
+    un = ws[~cov_w]
+    out["uncovered"] = listed_pieces(un, ix, iy, lon, lat, cell)
+    ls = np.flatnonzero(near & ~sea)
+    wet = cov.in_mesh(np.column_stack([lon[ls], lat[ls]])) if len(ls) else np.zeros(0, bool)
+    out["land_in_mesh_m2"] = round(int(wet.sum()) * cell)
+    out["land_in_mesh"] = listed_pieces(ls[wet], ix, iy, lon, lat, cell)
+    return out
+
+
+def listed_pieces(idx: np.ndarray, ix: np.ndarray, iy: np.ndarray, lon: np.ndarray, lat: np.ndarray, cell: float) -> list[dict]:
+    """The grid points `idx` as pieces of LISTED_M2 or more: area, centre, and
+    a few of its points (for the map), largest first."""
+    if not len(idx):
+        return []
+    lab = pieces(ix[idx], iy[idx])
+    out = []
+    for k in np.unique(lab):
+        m = idx[lab == k]
+        if len(m) * cell < LISTED_M2:
+            continue
+        step = max(1, len(m) // SAMPLES)
+        out.append({"area_m2": round(len(m) * cell), "lon": round(float(lon[m].mean()), 5), "lat": round(float(lat[m].mean()), 5),
+                    "samples": [[round(float(lon[i]), 5), round(float(lat[i]), 5)] for i in m[::step][:SAMPLES]]})
+    return sorted(out, key=lambda r: -r["area_m2"])
+
+
+DOT_M2 = 40_000.0  # one grey dot on the map for each 4 ha of water no reach carries (FDMR's choice: a scatter, not a fill)
+DOTS_MIN = 3  # at least this many for each area listed
+
+
+def dots(a: dict) -> list[list[float]]:
+    """Representative points of the water no reach carries (issue #117), for
+    the map to show as grey dots so it is not taken for dry land: from each
+    uncovered area of LISTED_M2 or more, and each piece of the sea no reach
+    covers, one point per DOT_M2 of its area (at least DOTS_MIN), from its
+    samples."""
+    out: list[list[float]] = []
+    pieces = [r for r in a.get("uncovered", []) if r.get("area_m2", 0) >= LISTED_M2 and r.get("samples")]
+    pieces += (a.get("coastline") or {}).get("uncovered", [])
+    for r in pieces:
+        s = r["samples"]
+        n = min(len(s), max(DOTS_MIN, int(r["area_m2"] * (1 - r.get("covered", 0)) / DOT_M2)))
+        out += [list(p) for p in s[:: max(1, len(s) // n)][:n]]
+    return out
+
+
 # Land the mesh may treat as water: mapped islands inside its extent.
 ISLANDS = ['way["place"~"^(island|islet)$"]', 'relation["place"~"^(island|islet)$"]']
 
@@ -270,8 +434,9 @@ def audit(cycle: Path, get=osm.query, seed: int = 2026, extent_of: set[str] | No
                 islands.append({"osm": f"{el['type']}/{el['id']}", "name": el.get("tags", {}).get("name"), "area_m2": round(area),
                                 "in_mesh": round(wet, 2), "lon": round(float(pts[:, 0].mean()), 5), "lat": round(float(pts[:, 1].mean()), 5)})
         islands.sort(key=lambda r: -r["area_m2"])
+    coast = coastline(cov, get) if len(cov.tri) else {}
     return {"built": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "cycle": cycle.name, "bbox": [w, s, e, n],
-            "kinds": kinds, "uncovered": areas, "islands_in_mesh": islands, "attribution": osm.ATTRIBUTION}
+            "kinds": kinds, "uncovered": areas, "islands_in_mesh": islands, "coastline": coast, "attribution": osm.ATTRIBUTION}
 
 
 def report(a: dict, region: str) -> str:
@@ -300,6 +465,21 @@ def report(a: dict, region: str) -> str:
     for r in isl:
         out.append(f"| {r['name'] or ''} | {km2(r['area_m2'])} | {r['in_mesh']:.0%} | {r['lon']}, {r['lat']} | "
                    f"[{r['osm']}](https://www.openstreetmap.org/{r['osm']}) |")
+    c = a.get("coastline") or {}
+    if c:
+        out += ["", "## The sea inside the coastline", "",
+                f"OpenStreetMap maps the Bay and its tidal arms as sea, bounded by its coastline ({c['ways']} ways here), not as water",
+                f"areas. Points every {c['grid_m']:.0f} m within {c['band_m'] / 1000:.0f} km of it are sea or land by which side of the",
+                "nearest coastline they lie.", "",
+                "| | km² |", "|---|---|",
+                f"| Sea near the coast | {km2(c['sea_m2'])} |", f"| Covered by a reach | {km2(c['sea_covered_m2'])} |",
+                f"| Not covered | {km2(c['sea_m2'] - c['sea_covered_m2'])} |", f"| Land inside the mesh | {km2(c['land_in_mesh_m2'])} |", "",
+                f"### Sea no reach covers, pieces of 5 ha or more ({len(c['uncovered'])})", "",
+                "| Area, km² | Where (lon, lat) |", "|---|---|"]
+        out += [f"| {km2(r['area_m2'])} | {r['lon']}, {r['lat']} |" for r in c["uncovered"]]
+        out += ["", f"### Land inside the mesh, pieces of 5 ha or more ({len(c['land_in_mesh'])})", "",
+                "| Area, km² | Where (lon, lat) |", "|---|---|"]
+        out += [f"| {km2(r['area_m2'])} | {r['lon']}, {r['lat']} |" for r in c["land_in_mesh"]]
     return "\n".join(out) + "\n"
 
 

@@ -22,7 +22,7 @@ setWorkerUrl(mapWorkerUrl);
 addProtocol("pmtiles", new Protocol().tile);
 import type { Frame } from "../compute-interface/messages";
 import { colour, fade, FLOOD_OVER, FLOOD_WATER } from "./layers";
-import type { MeshGeometry, NetworkGeometry } from "../compute-interface/format";
+import type { MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
 import type { MeshPlace } from "./mesh";
 import type { NetworkPlace } from "./network";
 import type { Reach } from "./reach";
@@ -185,6 +185,30 @@ export function addPoolWater(map: Map, id: string, g: NetworkGeometry): void {
     });
     map.addLayer(
       { id: src, type: "fill", source: src, paint: { "fill-color": "#1f3b5c", "fill-opacity": 0.45, "fill-antialias": false } },
+      map.getLayer("flow") ? "flow" : undefined,
+    );
+  };
+  whenLoaded(map, add);
+}
+
+/** Water no reach carries (#117) as small grey dots under the particles, so
+ * that it is not taken for dry land, nor for water the model follows. */
+export function addUnmodelledWater(map: Map, w: UnmodelledWater): void {
+  if (!w.points.length) return;
+  const add = () => {
+    if (map.getSource("unmodelled-water")) return;
+    map.addSource("unmodelled-water", {
+      type: "geojson",
+      data: {
+        type: "FeatureCollection",
+        features: w.points.map(([lon, lat]) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [lon, lat] } })),
+      },
+    });
+    map.addLayer(
+      {
+        id: "unmodelled-water", type: "circle", source: "unmodelled-water",
+        paint: { "circle-color": "#8a8f96", "circle-opacity": 0.55, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1, 13, 2.5] },
+      },
       map.getLayer("flow") ? "flow" : undefined,
     );
   };
