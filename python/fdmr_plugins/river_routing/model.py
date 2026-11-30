@@ -24,6 +24,11 @@ from dataclasses import dataclass
 from .channel import ChannelShape, between
 
 WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment
+# m3/s: the least flow a wave is timed at. A dry gauge (Cache Creek at Yolo in autumn) has no flow, so
+# no velocity and no area, and timing the wave by it divided by zero once the reach ran on past that
+# gauge (#187, 30 Nov 2026). At this flow the wave is merely slow; the water itself is still the
+# gauges' (FDMR's choice).
+MIN_WAVE_FLOW = 0.01
 
 
 @dataclass(frozen=True)
@@ -114,7 +119,7 @@ def _waves(els: list[Element], gs: Sequence[GaugeRecord], flows: list[list[float
     from_first = [0.0] * len(els)
     seg_total: dict[int, float] = {}
     for idx, (k, f, shape) in enumerate(place):
-        q = typical[k] * (1 - f) + typical[min(k + 1, len(gs) - 1)] * f
+        q = max(MIN_WAVE_FLOW, typical[k] * (1 - f) + typical[min(k + 1, len(gs) - 1)] * f)
         c = WAVE_TO_WATER * shape.velocity(q) * wf[k]
         dt = els[idx].length / c * ws[k]
         prev = travel_to[idx - 1] if idx > 0 and place[idx - 1][0] == k else 0.0

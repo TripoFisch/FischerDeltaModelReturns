@@ -46,3 +46,13 @@ def test_water_factor_speeds_the_water_and_keeps_the_flow():
     u = 200.0 / SHAPE.area(200.0)
     assert f.flow[3][4] == pytest.approx(200.0)
     assert f.velocity[3][4] == pytest.approx(1.25 * u)
+
+
+def test_a_reach_running_on_past_a_dry_gauge_is_built():
+    # Cache Creek at Yolo in autumn: the last gauge reads nothing and the reach runs on 2.4 km to its
+    # handoff (#187). Timing the wave at no flow divided by zero; it is timed at MIN_WAVE_FLOW instead.
+    g = [model.GaugeRecord(0.0, SHAPE, [5.0] * 20), model.GaugeRecord(20_000.0, SHAPE, [0.0] * 20)]
+    f = model.build(22_400.0, g, 0, STEP)
+    assert len(f.elements) > 0
+    assert all(q >= 0 and q == q for row in f.flow for q in row)  # no NaN
+    assert f.flow[-1][-1] <= 0.01  # past the dry gauge the water is still the gauge's (the model floors flow at 0.001)
