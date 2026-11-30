@@ -255,7 +255,9 @@ def partner_fields(p: dict) -> dict[int, dict[str, np.ndarray]]:
 
     out: dict[int, dict[str, np.ndarray]] = {}
     for f in sorted((p["dir"] / p["id"]).glob("*.fdf")):
-        if f.name.endswith(".layers.fdf"):  # per layer: the depth means are enough here
+        # Per layer, per view (surface and bed, #111) or not on the nodes: the
+        # depth means in the day's own file are enough here.
+        if not f.name[:-4].replace("-", "").isdigit():
             continue
         _, _, n, _, steps, t0, step, flds = fdmr_py.read_field_file(str(f))
         for name, _, vals in flds:
