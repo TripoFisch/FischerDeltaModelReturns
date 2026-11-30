@@ -267,8 +267,25 @@ The compute worker's memory, measured in headless Chromium 141 on the live Bay-D
 
 - **Scrubbing** was already bounded before: each jump made fresh engines and let go of the files outside a few days (#133). It now holds three days of files behind the time shown as well, about 12 MB more, so that scrubbing back does not wait for them.
 - **Playing** let every day pile up twice, as the fetched file and as the engine's own copy, twice its size. Now the files are held three days either side of the time shown, and the engines keep only the days from just before it.
-- **A release** keeps its days' files from its start, about 4 MB a day, since it is replayed from there. Its engines still grew while it played, from 46 MB to 147 MB in ten days. Every crossing of a join between two meshes adds a parcel record and keeps the one that left. At the Golden Gate a parcel near the join crosses back and forth, so the records pile up: 1,000 parcels by a join made 40,000 records in a day in a test. This is not the day files. It wants its own change: let go of the records of parcels that have left.
+- **A release** keeps its days' files from its start, about 4 MB a day, since it is replayed from there. Its engines still grew while it played, from 46 MB to 147 MB in ten days. Every crossing of a join between two meshes adds a parcel record and keeps the one that left. At the Golden Gate a parcel near the join crosses back and forth, so the records pile up: 1,000 parcels by a join made 40,000 records in a day in a test. This is not the day files. It wants its own change: let go of the records of parcels that have left (done in #188, below).
 - The renderer's whole resident memory, page included, reached 720 MB before and 445 MB after over the play through the window.
+
+## A release's engines while it plays (#188, 30 Nov 2026)
+
+Each time a parcel crossed a join between reaches (two meshes, a network and a mesh, a river and what it feeds), the reach it entered made a record for it and the reach it left kept its old one, marked gone. Now the region lets go of the records of parcels that have left a reach after each exchange (every 300 s of model time). What they carried was already in each reach's running totals, so the mass balance is the same to the last digit; a mesh keeps where each first stranded, for the beach arrivals. A Rust test of a tide across a join between two meshes shows the cause: 200 parcels left 2,408 records after a day, and now never more than 200.
+
+Measured as in #182 (headless Chromium, the live cycle of 30 Nov 2026), on its release alone: 20,000 parcels of a plain tracer released in the Bay off Alcatraz, a day into the window, played 10 days, nothing played or scrubbed before it.
+
+| | Before (main) | After (#188) |
+| --- | --- | --- |
+| The engines (WebAssembly memory) at the release | 48 MB | 48 MB |
+| The engines after 10 days | 147 MB, from day 7 on: 79, 102, 147 MB | 48 MB, flat |
+| The worker, files included, at most | 206 MB | 107 MB |
+| The renderer's resident memory, at most | 435 MB | 365 MB |
+
+The mass balance read the same on every day before and after (1,000.0 kg released, all of it accounted for), and so did the parcels in each mesh: the run itself is unchanged.
+
+The same with 50 m³ of IFO 180 (48,320 kg, floating, stranding on the shores): the engines went from 67 MB at the release to 119 MB after 10 days before, and to 89 MB now (the strandings kept, and the wind's days). The mass balance closed at 48,320.0 kg on every reading, before and after, with the same 14 beaches reached. The worker as a whole still grows while such a release plays, by its days' files (#182: kept from the release's start), to at most 220 MB, against 250 MB before.
 
 ## What-ifs (#130)
 
