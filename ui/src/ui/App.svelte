@@ -478,6 +478,57 @@
     request({ type: "seek", t: to });
   }
 
+  /** Play from wherever the dot is (pause if playing). From "Now" it plays the
+   * forecast on from now; at the end of the timeline it starts again from the
+   * beginning. */
+  function togglePlay() {
+    if (!ready) return;
+    if (playing) {
+      playing = false;
+      return;
+    }
+    let from = t;
+    if (from >= ready.end - 900) {
+      from = ready.start;
+      t = from;
+      request({ type: "seek", t: from });
+    } else if (mode === "now") {
+      request({ type: "seek", t: from }); // leave the drift where the dot is
+    }
+    mode = from >= ready.now ? "next" : "past";
+    playing = true;
+  }
+
+  // The timeline's days (midnight in the region's own time zone), for the ticks
+  // and dates over the slider: one tick a day, labels thinned to fit.
+  let timeW = $state(0);
+  const dayTicks = $derived.by(() => {
+    if (!ready) return [] as { t: number; pct: number; day: string; month: string }[];
+    const r = ready;
+    const span = r.end - r.start;
+    if (span <= 0) return [];
+    const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: r.timezone ?? "UTC", year: "numeric", month: "2-digit", day: "2-digit" });
+    const out: { t: number; pct: number; day: string; month: string }[] = [];
+    let prev = ymd.format(new Date(r.start * 1000));
+    // Step by the quarter hour from a whole hour: every zone's midnight falls on one.
+    for (let s = Math.ceil(r.start / 900) * 900; s <= r.end; s += 900) {
+      const d = ymd.format(new Date(s * 1000));
+      if (d !== prev) {
+        prev = d;
+        const date = new Date(s * 1000);
+        out.push({
+          t: s,
+          pct: ((s - r.start) / span) * 100,
+          day: date.toLocaleDateString(undefined, { day: "numeric", timeZone: r.timezone ?? "UTC" }),
+          month: date.toLocaleDateString(undefined, { month: "short", timeZone: r.timezone ?? "UTC" }),
+        });
+      }
+    }
+    return out;
+  });
+  // Every n-th day labelled, so labels keep about 30 px apart.
+  const labelEvery = $derived(dayTicks.length && timeW ? Math.max(1, Math.ceil((dayTicks.length * 30) / timeW)) : 1);
+
   // The slider's track, shaded by certainty: full colour where measured, fading
   // through the forecast (specification 3.4). Display only: the values come
   // from the compute engine.
@@ -847,23 +898,28 @@
       <div class="strip" role="group" aria-label={text.time_bar} bind:clientHeight={stripH}>
         <div class="modes">
           <button class:on={mode === "now"} aria-pressed={mode === "now"} onclick={() => setMode("now")}>{text.mode_now}</button>
-          <button class:on={mode === "past"} aria-pressed={mode === "past"} onclick={() => setMode("past")}>{text.mode_past}</button>
-          <button class:on={mode === "next"} aria-pressed={mode === "next"} disabled={!forecastAhead} title={forecastAhead ? "" : text.mode_next_soon} onclick={() => setMode("next")}>{text.mode_next}</button>
+          <button class="playbtn" class:on={playing} aria-pressed={playing} aria-label={playing ? text.pause : text.play} title={playing ? text.pause : text.play} onclick={togglePlay}>
+            {#if playing}<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" fill="currentColor" /><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor" /></svg>
+            {:else}<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor" /></svg>{/if}
+          </button>
         </div>
-        <div class="time">
+        <div class="time" bind:clientWidth={timeW}>
+          <!-- One tick a day (the region's midnight), dates above, and where now is. -->
+          <div class="days" aria-hidden="true">
+            {#each dayTicks as d, i}
+              <span class="tick" style="left: {d.pct}%"></span>
+              {#if i % labelEvery === 0}<span class="date" style="left: {d.pct}%">{i === 0 || d.day === "1" ? `${d.month} ${d.day}` : d.day}</span>{/if}
+            {/each}
+            <span class="nowmark" style="left: {((ready.now - ready.start) / Math.max(1, ready.end - ready.start)) * 100}%" title={text.mode_now}></span>
+          </div>
           <input type="range" aria-label={text.time_slider} aria-valuetext={fmt(t)} min={ready.start} max={ready.end} step="900" value={t} oninput={scrub} style={track(ready)} />
         </div>
         <span class="when" class:faint={words === "rough_guide"}>{fmt(t)} · {text[words]}</span>
-        {#if mode !== "now"}
-          <div class="play">
-            <button onclick={() => (playing = !playing)}>{playing ? text.pause : text.play}</button>
-            <label><span class="speed">{text.speed}</span>
-              <select bind:value={hoursPerSecond}>
-                {#each [0.5, 1, 2, 6, 12] as h}<option value={h}>{h} {text.hours_per_second}</option>{/each}
-              </select>
-            </label>
-          </div>
-        {/if}
+        <label class="play"><span class="speed">{text.speed}</span>
+          <select bind:value={hoursPerSecond} title={text.speed}>
+            {#each [0.5, 1, 2, 6, 12] as h}<option value={h}>{h} {text.hours_per_second}</option>{/each}
+          </select>
+        </label>
         <div class="actions">
           <button class="add" onclick={startPlacing} disabled={placing || draft !== null}>{text.add_pollutant}</button>
           <button bind:this={menuButton} class="menu-button" class:on={menuOpen} aria-expanded={menuOpen} aria-controls="display-menu" aria-label={menuOpen ? text.menu_hide : text.menu_show} title={menuOpen ? text.menu_hide : text.menu_show} onclick={() => setMenu(!menuOpen)}>
@@ -1171,8 +1227,14 @@
   .strip { background: var(--ground-veil-strong); padding: 6px 10px; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
   .error { color: var(--warn-on-dark); }
   .modes, .play, .actions, .release { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-  .time { flex: 1 1 14rem; display: flex; align-items: center; min-width: 8rem; }
-  .time input { flex: 1; min-width: 0; appearance: none; height: 6px; border-radius: 3px; margin: 0; }
+  .time { flex: 1 1 14rem; display: flex; flex-direction: column; justify-content: center; min-width: 8rem; }
+  .time input { width: 100%; min-width: 0; appearance: none; height: 6px; border-radius: 3px; margin: 0; }
+  /* Days over the slider: inset by half the thumb, so a tick sits where the thumb would. */
+  .days { position: relative; height: 15px; margin: 0 8px 2px; font-size: 0.68rem; line-height: 1; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .days .tick { position: absolute; bottom: -5px; width: 1px; height: 6px; background: currentColor; opacity: 0.7; transform: translateX(-0.5px); }
+  .days .date { position: absolute; bottom: 3px; transform: translateX(-50%); white-space: nowrap; }
+  .days .nowmark { position: absolute; bottom: -6px; width: 2px; height: 9px; background: var(--reticle-glow); transform: translateX(-1px); border-radius: 1px; }
+  .playbtn { display: inline-flex; align-items: center; justify-content: center; min-width: 2.2rem; }
   .when { font-size: 0.8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .actions { margin-left: auto; }
   .menu-button { display: inline-flex; gap: 6px; align-items: center; }
