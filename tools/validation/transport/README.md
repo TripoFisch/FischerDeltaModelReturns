@@ -164,3 +164,57 @@ What the table says:
   same to worse). It does not reach the Suisun sloughs'
   error.
 - Recorded as a misfit (label `misfit`) until the 200 m runs say otherwise.
+
+## Our block against QUAL: the four experiments at 200 m (29 November 2026)
+
+Runner job runner_jobs_12, branch `claude/land-drains-128` at 8b638da (200 m cells), the same command with
+`--transport prescribed,salt-balance,soil-store`. Judged days as built, the 5% rule on the mean absolute difference
+against QUAL's:
+
+| Experiment | Prescribed (better / same / worse) | Salt balance | Soil store |
+|---|---|---|---|
+| false-river-barrier-2015 | 7 / 2 / 0 | 3 / 6 / 0 | 0 / 4 / 5 |
+| false-river-barrier-2021 | 4 / 2 / 4 | 4 / 0 / 6 | 0 / 0 / 10 |
+| suisun-gates-2018 | 7 / 4 / 2 | 7 / 5 / 1 | 0 / 0 / 13 |
+| suisun-gates-2023 | 2 / 6 / 5 | 2 / 8 / 3 | 2 / 7 / 4 |
+| **All 45** | **20 / 14 / 11** | **16 / 19 / 10** | **2 / 11 / 32** |
+
+- **At 200 m the `prescribed` block is no worse than QUAL at 34 of 45** (at 500 m, 15 of 45). The 11 it is worse
+  at: the interior Delta of 2021 (FAL, DSJ, FCT, TWI: 17 to 27% above QUAL's MAE), and by 5 to 10% Beldon Landing
+  and Rio Vista in 2018 and 2023 and Montezuma, Nurse Slough and SSI in 2023. The misfit is #156.
+- **The soil store ran away**, to 10^9 to 10^14 uS/cm at some drains, and salt balance to 10^6 at a handful. The
+  cause was the block's, not the laws': a node's flows from outside were netted, so at a node with a drain and a
+  diversion the diversion's salt stayed in the channel (net inflow) or the drain's was dropped (net outflow), while
+  the land counted what it took at the node's concentration. A law that feeds the node's salt back to the node then
+  makes salt each cycle. Fixed on `claude/land-drains-128`: the block takes inflows and outflows from outside apart
+  (`Water.node_outflow`, `pool_outflow`), as QUAL does
+  (`test_a_drain_and_a_diversion_at_one_node_each_carry_their_own_salt`). The fix moves `prescribed` too, at every
+  node with island water use, so these counts are before it; the experiments are to be run again on it.
+- **Verdict for #124: QUAL stays live, and `prescribed` stays the block's default land law** (the soil store is worse
+  at 32 of 45 here, and the drain check, #128, waits on the fixed runs). The misfit is #156.
+
+## Our block against QUAL: the live EC checks (29 November 2026)
+
+Run 20261129T1825Z, every 15 minutes from 7 days after the run's start (2 August 2026) to the cycle's time, against
+the gauges. Our block ran on HYDRO's tidefile and on our own solver's (driver_126.py --keep), at 500 m and 150 m
+cells, with each land law. "Ours" is the block on our solver's flows with the `prescribed` law; on HYDRO's flows
+its MAE is within 0.5% of these everywhere. µS/cm.
+
+| Station | QUAL bias | QUAL MAE | QUAL KGE | 500 m MAE | 500 m | 150 m bias | 150 m MAE | 150 m KGE | 150 m | 150 m soil store MAE |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sacramento R at Port Chicago (RSAC064) | -1804 | 1985 | 0.79 | 1966 | same | -1810 | 1989 | 0.79 | same | 1988 |
+| Sacramento R at Collinsville (RSAC081) | 693 | 1142 | 0.82 | 1311 | worse | 732 | 1160 | 0.82 | same | 1160 |
+| Sacramento R at Emmaton (RSAC092) | 581 | 694 | 0.28 | 948 | worse | 596 | 772 | 0.20 | worse | 772 |
+| San Joaquin R at Antioch (RSAN007) | 1052 | 1143 | 0.58 | 1643 | worse | 1114 | 1187 | 0.56 | same | 1188 |
+| San Joaquin R at Jersey Point (RSAN018) | 207 | 306 | 0.56 | 673 | worse | 234 | 327 | 0.51 | worse | 326 |
+
+- **The cell length is most of the difference.** At 500 m ours is worse at four of five stations (Jersey Point's MAE
+  twice QUAL's); at 150 m it is the same as QUAL at three and worse at two, Emmaton by 11% and Jersey Point by 7%.
+  It is still a little saltier than QUAL everywhere except Port Chicago, and QUAL is itself too salty at the four
+  stations upstream of Port Chicago.
+- **The land laws do not move the main channels**: salt balance is identical to `prescribed` here (the run is shorter
+  than its first six-month window, whose ratio is 1), and the soil store's MAE is within 0.2% of `prescribed`'s.
+  Over the run the land units took 1.43e12 µS/cm·m³ of salt and returned 0.57e12: the dry season's salt is held
+  in the root zones, as the law means it to be, for the winter's drainage to return.
+- **Persistence** (#124's bar) is judged at the Rush Ranch sloughs in Suisun Marsh, which are not among these
+  checks. It waits for the block to publish beside QUAL in the ledger.

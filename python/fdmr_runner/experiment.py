@@ -235,7 +235,8 @@ def run_scenario(cfg: dict, exp: dict, scen: dict, run_dir: Path, lock: str | No
                                                cfg.get("transport_cell_length"))
             (run_dir.parent / f"transport_{law}.json").write_text(json.dumps({"series": series, "check": check}))
             lap(f"transport_{law}")
-            print(f"  our transport ({law}): {phases[f'transport_{law}']:.0f} s, {check}", flush=True)
+            shown = {k: v for k, v in check.items() if k != "drains"}
+            print(f"  our transport ({law}): {phases[f'transport_{law}']:.0f} s, {shown}", flush=True)
         passes = int(cfg.get("drain_balance", 0))
         if passes:  # the land drains' salt balanced by passes (#43, fdmr_plugins.dsm2.drains)
             drains.own_files(run_dir, config)
@@ -319,9 +320,14 @@ def transport_stations(exp: dict, run_dir: Path, start: int, land: str = "prescr
             sts.append(found[0])
         keys.append(f"{st['name']}/{st['quantity']}")
     first = qual_driver.record_of(g, t_q)
-    rec, out, _, check = qual_driver.run(tf, src, g, first, last, sts, c0, land=land, stores=stores)
+    rows: list = []
+    rec, out, _, check = qual_driver.run(tf, src, g, first, last, sts, c0, land=land, stores=stores, drains=rows)
     t1 = g.t0 + int(rec[1]) * g.dt  # the first 15-minute value after QUAL's start, as read_stations reads QUAL's
     series = {k: {d: round(v, 3) for d, v in daily(list(out[1:, j]), t1).items()} for j, k in enumerate(keys)}
+    dr = np.array(rows)
+    # Each land drain's daily mean (#128): what it returned, to score against the drains' grab samples.
+    check["drains"] = {n: {d: round(v, 1) for d, v in daily(list(dr[1:, j]), t1).items()}
+                       for j, n in enumerate(qual_driver.drain_names(g))}
     return series, {k: (round(v, 1) if isinstance(v, float) else v) for k, v in check.items()}
 
 

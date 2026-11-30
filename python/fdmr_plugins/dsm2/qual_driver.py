@@ -158,9 +158,14 @@ def land_units(g: Grid) -> list[tuple[int, int, list[int]]]:
     return out
 
 
+def drain_names(g: Grid) -> list[str]:
+    """The land drains `run` records with `drains`, in its order."""
+    return [n for n in g.qext_names if n.startswith("dicu_drain_")]
+
+
 def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: list, conc0: float = 0.0,
         scheme: str = "tvd-van-leer", every: int = 3, progress=None, land: str = "prescribed",
-        stores: dict[int, float] | None = None):
+        stores: dict[int, float] | None = None, drains: list | None = None):
     """Carry the substance from record `first` to `last`, sampling each
     station every `every` records (15 minutes) at the record's time.
     Stations: (name, channel index, distance m) or (name, "pool", pool index).
@@ -168,7 +173,8 @@ def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: 
     "prescribed", DWR's series, "salt-balance", or "soil-store" with `stores`,
     each land unit's root-zone store in m3 by the DSM2 node it drains to
     (`fdmr_plugins.transport.land.load_units`; a unit with none keeps its
-    given series). Returns (record numbers
+    given series). `drains`, a list: each sample's concentration in every
+    land drain (`drain_names`), appended as the stations' are. Returns (record numbers
     sampled, (samples, stations) concentrations, the block, a mass check)."""
     import h5py
 
@@ -189,6 +195,10 @@ def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: 
     u_node = np.array([u[0] for u in units], dtype=int)
     u_drain = np.array([u[1] for u in units], dtype=int)
     nq = len(g.qext_names)
+    take = np.zeros((len(units), nq))  # each unit's diversion and seepage columns
+    for k_u, (_, _, t) in enumerate(units):
+        take[k_u, t] = 1.0
+    all_drains = np.array([j for j, n in enumerate(g.qext_names) if n.startswith("dicu_drain_")], dtype=int)
     node_q = g.qext_at[~g.qext_pool]
     pool_q = g.qext_at[g.qext_pool]
     conc = np.zeros((last + 1, nq))
@@ -218,19 +228,25 @@ def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: 
                 r = k + i
                 cr = conc[r]
                 if law is not None:
-                    taken = np.array([-qx[i, t].sum() for _, _, t in units])
+                    taken = -(take @ qx[i])
                     cr = cr.copy()
                     cr[u_drain] = law.conc(cr[u_drain], taken, tr.cn[u_node], qx[i, u_drain])
                 qn, qp = qx[i, ~g.qext_pool], qx[i, g.qext_pool]
                 cn, cp = cr[~g.qext_pool], cr[g.qext_pool]
+                # Inflows and outflows from outside apart, not netted at their node (#128).
                 w = Water(float(g.dt), vol[i], fl[i], pool_volume(g.vol_tables, hp[i]), rf[i],
-                          np.bincount(node_q, qn, net.nodes), np.bincount(node_q, np.maximum(qn, 0.0) * cn, net.nodes),
-                          np.bincount(pool_q, qp, net.pools), np.bincount(pool_q, np.maximum(qp, 0.0) * cp, net.pools),
-                          bound[r])
+                          np.bincount(node_q, np.maximum(qn, 0.0), net.nodes),
+                          np.bincount(node_q, np.maximum(qn, 0.0) * cn, net.nodes),
+                          np.bincount(pool_q, np.maximum(qp, 0.0), net.pools),
+                          np.bincount(pool_q, np.maximum(qp, 0.0) * cp, net.pools),
+                          bound[r], np.bincount(node_q, np.maximum(-qn, 0.0), net.nodes),
+                          np.bincount(pool_q, np.maximum(-qp, 0.0), net.pools))
                 tr.step(w)
                 if (r - first) % every == 0:
                     rec.append(r)
                     out.append([tr.cp[s[2]] if s[1] == "pool" else tr.at(s[1], s[2]) for s in stations])
+                    if drains is not None:
+                        drains.append(cr[all_drains].copy())
             if progress is not None:
                 progress(b - 1)
             k = b
