@@ -1,4 +1,4 @@
-# Published flow-field format, version 1.2
+# Published flow-field format, version 1.3
 
 The model runner writes this format and the compute engine reads it (specification sections 4.2 and 8.3). It names no place: every region and every model kind uses it unchanged.
 
@@ -13,7 +13,9 @@ For one region and one model cycle:
   index.json                  what is published, and how certain it is
   geometry/<reach>.json       where each reach's elements lie
   <reach>/<YYYY-MM-DD>.fdf    one binary field file per reach per day
-  <reach>/<YYYY-MM-DD>.*.fdf  a reach's other field files that day: .quality, .nodes, .links, .layers
+  <reach>/<YYYY-MM-DD>.*.fdf  a reach's other field files that day: .quality, .nodes, .links, .layers, .views, .wind
+  <reach>/exchange.json       a mesh reach's exchange at its mouth, worked out nightly (fdmr_runner.exchange)
+  <reach>/waves.json          a mesh reach's waves and their Stokes drift (fdmr_runner.bay, fdmr_runner.coast)
   overlays.json               the map's stations and structures, and the checks against them (fdmr_runner.overlays)
   fishing.json                the sturgeon forecast (fdmr_runner.fishing)
   blooms.json                 the bloom forecast (fdmr_runner.blooms)
@@ -21,6 +23,8 @@ For one region and one model cycle:
   charts.json                 the region's charted features, copied from its region data (tools/enc.py)
   flood_land.json             the land beside the water, copied from the region (fdmr_runner.flood_build)
   places.json                 the kind of place each network's channels and pools are (fdmr_runner.publish places_json)
+  spills.json                 the region's places to start a spill at sea and its named beaches (spills.toml)
+  unmodelled_water.json       water no reach carries, for grey dots (fdmr_runner.water_audit)
   skill.json                  the prediction ledger's scores (fdmr_runner.ledger)
   shadow.json                 our own solver beside DSM2's HYDRO (fdmr_runner.shadow)
 ```

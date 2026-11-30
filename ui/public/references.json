@@ -660,6 +660,11 @@
    "citation": "California Department of Fish and Wildlife, from NOAA's Environmental Sensitivity Index (2023). Shoreline Types - R7 [ds3115]. CDFW BIOS; CC BY 4.0. https://services2.arcgis.com/Uq9r85Potqm3MfRV/ArcGIS/rest/services/biosds3115_fnu/FeatureServer/0",
    "used": [
     {
+     "file": "docs/specification.md",
+     "line": 676,
+     "text": "| Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); "
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 233,
      "text": "\"(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding \""
@@ -667,7 +672,7 @@
     {
      "file": "regions/sf-bay-delta/assumptions.html",
      "line": 116,
-     "text": "<tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td><b>None is assigned yet</b>, so no oil strands in this region: what meets the sh"
+     "text": "<tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td>On the Bay's and the coast's meshes, each land edge takes its type from NOAA's E"
     },
     {
      "file": "regions/sf-bay-delta/banks.toml",
@@ -2417,7 +2422,7 @@
     },
     {
      "file": "docs/specification.md",
-     "line": 513,
+     "line": 520,
      "text": "Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi"
     },
     {
@@ -3177,7 +3182,7 @@
     },
     {
      "file": "docs/format.md",
-     "line": 153,
+     "line": 157,
      "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
     },
     {
@@ -3838,7 +3843,7 @@
    "used": [
     {
      "file": "docs/format.md",
-     "line": 82,
+     "line": 86,
      "text": "`bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na"
     },
     {
@@ -5367,6 +5372,11 @@
    "citation": "NOAA National Centers for Environmental Information (NCEI) (2026). NCEI THREDDS: archive of WCOFS model files by OPeNDAP (2021 onward; nowcast fields, about 10 days behind). https://www.ncei.noaa.gov/thredds/catalog/model-wcofs-files/catalog.html",
    "used": [
     {
+     "file": "docs/specification.md",
+     "line": 673,
+     "text": "| Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da"
+    },
+    {
      "file": "python/fdmr_runner/coast.py",
      "line": 53,
      "text": "ARCHIVE = \"https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files\"  # NCEI's OPeNDAP archive: YYYY/MM/<file> (ref:wcofs_ncei)"
@@ -5424,6 +5434,11 @@
    "checked": "Read live by the model runner, 26 Nov 2026",
    "citation": "NOAA National Data Buoy Center (2026). Real-time station data (standard meteorological files). https://www.ndbc.noaa.gov/",
    "used": [
+    {
+     "file": "docs/specification.md",
+     "line": 674,
+     "text": "| Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats"
+    },
     {
      "file": "python/fdmr_adapters/ndbc.py",
      "line": 15,
@@ -5720,6 +5735,11 @@
    "citation": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). West Coast Operational Forecast System (WCOFS), ROMS field, surface (2ds) and regular-grid files, on the NOAA Open Data Dissemination program (AWS). https://noaa-nos-ofs-pds.s3.amazonaws.com/index.html#wcofs/",
    "used": [
     {
+     "file": "docs/specification.md",
+     "line": 673,
+     "text": "| Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da"
+    },
+    {
      "file": "python/fdmr_adapters/noaa_ofs.py",
      "line": 28,
      "text": "References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml)."
@@ -5762,6 +5782,11 @@
    "citation": "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). CO-OPS THREDDS: WCOFS model files by OPeNDAP (about the last 30 days). https://opendap.co-ops.nos.noaa.gov/thredds/catalog/NOAA/WCOFS/MODELS/catalog.html",
    "used": [
     {
+     "file": "docs/specification.md",
+     "line": 673,
+     "text": "| Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da"
+    },
+    {
      "file": "python/fdmr_adapters/noaa_ofs.py",
      "line": 28,
      "text": "References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml)."
@@ -5789,6 +5814,11 @@
    "checked": "Read by fdmr_runner.flood_build for every gauge on the Bay-Delta's model water, 29 Nov 2026 (for example RVBC1, Rio Vista: action 7.4, minor 11.9, moderate 20.4, major 21.4 ft, NAVD88)",
    "citation": "NOAA National Weather Service (2026). National Water Prediction Service (NWPS) API: gauge metadata (flood categories, datums, historic crests), ratings and observed stage. https://api.water.noaa.gov/nwps/v1/docs/",
    "used": [
+    {
+     "file": "docs/specification.md",
+     "line": 675,
+     "text": "| Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana"
+    },
     {
      "file": "python/fdmr_adapters/nwps.py",
      "line": 14,
@@ -6099,6 +6129,11 @@
    "citation": "NOAA National Weather Service (2026). Daily precipitation analysis (radar estimates adjusted to gauges), with the PRISM 1991-2020 normal. https://water.noaa.gov/resources/downloads/precip/stageIV/",
    "used": [
     {
+     "file": "docs/specification.md",
+     "line": 675,
+     "text": "| Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana"
+    },
+    {
      "file": "python/fdmr_adapters/nws_precip.py",
      "line": 11,
      "text": "References: ref:nws_precip (references.toml)."
@@ -6253,6 +6288,11 @@
    "checked": "Catalogue (28 Nov 2026 edition) read and each cell's zip fetched and read, 29 Nov 2026",
    "citation": "NOAA Office of Coast Survey (2026). NOAA Electronic Navigational Charts (ENC), S-57, and the ENC product catalogue. NOAA Office of Coast Survey. https://www.charts.noaa.gov/ENCs/ENCs.shtml",
    "used": [
+    {
+     "file": "docs/specification.md",
+     "line": 676,
+     "text": "| Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); "
+    },
     {
      "file": "regions/sf-bay-delta/charts.toml",
      "line": 6,
@@ -6488,6 +6528,11 @@
    "checked": "Read for the five virtual-gauge outlets, 29 Nov 2026 (for example COMID 3953331, Dry Creek: analysis 18.4 ft3/s, issued 17:00 UTC)",
    "citation": "NOAA Office of Water Prediction (2026). National Water Model, operational (version 3.0): hourly analysis and forecasts of flow for every NHDPlus V2 flowline. NOAA, through the National Water Prediction Service API (ref:nwps), reaches/{COMID}/streamflow. https://water.noaa.gov/about/nwm",
    "used": [
+    {
+     "file": "docs/specification.md",
+     "line": 675,
+     "text": "| Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana"
+    },
     {
      "file": "python/fdmr_adapters/nwps.py",
      "line": 4,
@@ -6759,6 +6804,11 @@
    "checked": "Metadata read 29 Nov 2026",
    "citation": "Pacific Islands Ocean Observing System (PacIOOS); NOAA NCEP (2026). WaveWatch III Global Wave Model, 0.5 degree (ERDDAP dataset ww3_global). https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.html",
    "used": [
+    {
+     "file": "docs/specification.md",
+     "line": 674,
+     "text": "| Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats"
+    },
     {
      "file": "python/fdmr_adapters/ww3.py",
      "line": 12,
@@ -7824,7 +7874,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 270,
+     "line": 274,
      "text": "The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N"
     },
     {
