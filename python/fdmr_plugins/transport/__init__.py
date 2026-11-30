@@ -47,7 +47,7 @@ parcels to HYDRO's volume each step (qual/qual.f90).
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import KW_ONLY, dataclass, field
 
 import numpy as np
 
@@ -108,6 +108,9 @@ class Water:
     dt: float
     volume: np.ndarray  # per channel, m3, at the step's end
     q_end: np.ndarray  # (channels, 2): the flow at each end, positive from up to down
+    # The rest by name only: given by position, a field added later shifts the others
+    # (the boundary's concentrations once went in as the nodes' outflows, #128).
+    _: KW_ONLY
     pool_volume: np.ndarray | None = None  # per pool, m3, at the step's end
     opening_flow: np.ndarray | None = None  # per opening, into its pool
     node_inflow: np.ndarray | None = None  # per node, flows from outside (+ in, - out), summed

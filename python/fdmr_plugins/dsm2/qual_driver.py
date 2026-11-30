@@ -234,13 +234,17 @@ def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: 
                 qn, qp = qx[i, ~g.qext_pool], qx[i, g.qext_pool]
                 cn, cp = cr[~g.qext_pool], cr[g.qext_pool]
                 # Inflows and outflows from outside apart, not netted at their node (#128).
-                w = Water(float(g.dt), vol[i], fl[i], pool_volume(g.vol_tables, hp[i]), rf[i],
-                          np.bincount(node_q, np.maximum(qn, 0.0), net.nodes),
-                          np.bincount(node_q, np.maximum(qn, 0.0) * cn, net.nodes),
-                          np.bincount(pool_q, np.maximum(qp, 0.0), net.pools),
-                          np.bincount(pool_q, np.maximum(qp, 0.0) * cp, net.pools),
-                          bound[r], np.bincount(node_q, np.maximum(-qn, 0.0), net.nodes),
-                          np.bincount(pool_q, np.maximum(-qp, 0.0), net.pools))
+                # By name: Water's fields grew (#128), and given by position the boundary's
+                # concentrations went in as the nodes' outflows.
+                w = Water(float(g.dt), vol[i], fl[i],
+                          pool_volume=pool_volume(g.vol_tables, hp[i]), opening_flow=rf[i],
+                          node_inflow=np.bincount(node_q, np.maximum(qn, 0.0), net.nodes),
+                          node_load=np.bincount(node_q, np.maximum(qn, 0.0) * cn, net.nodes),
+                          pool_inflow=np.bincount(pool_q, np.maximum(qp, 0.0), net.pools),
+                          pool_load=np.bincount(pool_q, np.maximum(qp, 0.0) * cp, net.pools),
+                          node_outflow=np.bincount(node_q, np.maximum(-qn, 0.0), net.nodes),
+                          pool_outflow=np.bincount(pool_q, np.maximum(-qp, 0.0), net.pools),
+                          boundary_conc=bound[r])
                 tr.step(w)
                 if (r - first) % every == 0:
                     rec.append(r)
