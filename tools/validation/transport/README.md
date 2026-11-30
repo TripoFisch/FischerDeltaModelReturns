@@ -165,6 +165,34 @@ What the table says:
   error.
 - Recorded as a misfit (label `misfit`) until the 200 m runs say otherwise.
 
+## Our block against QUAL: the four experiments at 200 m (29 November 2026)
+
+Runner job runner_jobs_12, branch `claude/land-drains-128` at 8b638da (200 m cells), the same command with
+`--transport prescribed,salt-balance,soil-store`. Judged days as built, the 5% rule on the mean absolute difference
+against QUAL's:
+
+| Experiment | Prescribed (better / same / worse) | Salt balance | Soil store |
+|---|---|---|---|
+| false-river-barrier-2015 | 7 / 2 / 0 | 3 / 6 / 0 | 0 / 4 / 5 |
+| false-river-barrier-2021 | 4 / 2 / 4 | 4 / 0 / 6 | 0 / 0 / 10 |
+| suisun-gates-2018 | 7 / 4 / 2 | 7 / 5 / 1 | 0 / 0 / 13 |
+| suisun-gates-2023 | 2 / 6 / 5 | 2 / 8 / 3 | 2 / 7 / 4 |
+| **All 45** | **20 / 14 / 11** | **16 / 19 / 10** | **2 / 11 / 32** |
+
+- **At 200 m the `prescribed` block is no worse than QUAL at 34 of 45** (at 500 m, 15 of 45). The 11 it is worse
+  at: the interior Delta of 2021 (FAL, DSJ, FCT, TWI: 17 to 27% above QUAL's MAE), and by 5 to 10% Beldon Landing
+  and Rio Vista in 2018 and 2023 and Montezuma, Nurse Slough and SSI in 2023. The misfit is #156.
+- **The soil store ran away**, to 10^9 to 10^14 uS/cm at some drains, and salt balance to 10^6 at a handful. The
+  cause was the block's, not the laws': a node's flows from outside were netted, so at a node with a drain and a
+  diversion the diversion's salt stayed in the channel (net inflow) or the drain's was dropped (net outflow), while
+  the land counted what it took at the node's concentration. A law that feeds the node's salt back to the node then
+  makes salt each cycle. Fixed on `claude/land-drains-128`: the block takes inflows and outflows from outside apart
+  (`Water.node_outflow`, `pool_outflow`), as QUAL does
+  (`test_a_drain_and_a_diversion_at_one_node_each_carry_their_own_salt`). The fix moves `prescribed` too, at every
+  node with island water use, so these counts are before it; the experiments are to be run again on it.
+- **Verdict for #124: QUAL stays live, and `prescribed` stays the block's default land law** (the soil store is worse
+  at 32 of 45 here, and the drain check, #128, waits on the fixed runs). The misfit is #156.
+
 ## Our block against QUAL: the live EC checks (29 November 2026)
 
 Run 20261129T1825Z, every 15 minutes from 7 days after the run's start (2 August 2026) to the cycle's time, against

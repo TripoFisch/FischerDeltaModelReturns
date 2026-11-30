@@ -114,6 +114,12 @@ class Water:
     node_load: np.ndarray | None = None  # per node, what the inflows from outside carry, sum of q c (m3/s x conc)
     pool_inflow: np.ndarray | None = None  # per pool, flows from outside
     pool_load: np.ndarray | None = None
+    # Per node and pool, flows to outside (>= 0), summed apart from the inflows. Given, the
+    # inflows above are the inflows alone: a drain and a diversion at one node each count, the
+    # drain bringing its salt and the diversion taking the node's (as QUAL does), rather than
+    # netted into one flow that carries only one of them (#128).
+    node_outflow: np.ndarray | None = None
+    pool_outflow: np.ndarray | None = None
     boundary_conc: np.ndarray | None = None  # per node, the concentration water entering at a set level carries
 
 
@@ -173,6 +179,8 @@ class Transport:
         n_load = np.zeros(net.nodes) if w.node_load is None else np.asarray(w.node_load, dtype=float)
         p_in = np.zeros(net.pools) if w.pool_inflow is None else np.asarray(w.pool_inflow, dtype=float)
         p_load = np.zeros(net.pools) if w.pool_load is None else np.asarray(w.pool_load, dtype=float)
+        n_out = np.zeros(net.nodes) if w.node_outflow is None else np.asarray(w.node_outflow, dtype=float)
+        p_out = np.zeros(net.pools) if w.pool_outflow is None else np.asarray(w.pool_outflow, dtype=float)
         cb = np.zeros(net.nodes) if w.boundary_conc is None else np.asarray(w.boundary_conc, dtype=float)
 
         # What leaves each cell and pool over the step (flows and exchanges), for the substeps.
@@ -200,7 +208,7 @@ class Transport:
         o_node = np.where(of < 0, -of, 0.0)  # pool -> node
         o_pool = np.where(of > 0, of, 0.0)  # node -> pool
         w_in = np.bincount(end_node, np.maximum(q_into_node, 0.0), net.nodes) + np.maximum(n_in, 0.0)
-        w_out = np.bincount(end_node, np.maximum(-q_into_node, 0.0), net.nodes) + np.maximum(-n_in, 0.0)
+        w_out = np.bincount(end_node, np.maximum(-q_into_node, 0.0), net.nodes) + np.maximum(-n_in, 0.0) + n_out
         if net.pools:
             w_in += np.bincount(net.open_node, o_node, net.nodes)
             w_out += np.bincount(net.open_node, o_pool, net.nodes)
@@ -249,14 +257,14 @@ class Transport:
             if net.pools:
                 vp_a = np.maximum(vp0 + (vp1 - vp0) * (k / s), MIN_VOLUME)
                 dp = np.bincount(net.open_pool, o_pool * self.cn[net.open_node] - o_node * self.cp[net.open_pool], net.pools)
-                dp += np.where(p_in > 0, p_load, p_in * self.cp)
+                dp += np.where(p_in > 0, p_load, p_in * self.cp) - p_out * self.cp
                 self.inn += h * float(np.where(p_in > 0, p_load, 0.0).sum())
-                self.out += h * float(np.where(p_in < 0, -p_in * self.cp, 0.0).sum())
+                self.out += h * float((np.where(p_in < 0, -p_in * self.cp, 0.0) + p_out * self.cp).sum())
                 mp = self.cp * vp_a + h * dp
                 vp_b = np.maximum(vp0 + (vp1 - vp0) * ((k + 1) / s), MIN_VOLUME)
                 self.cp = mp / vp_b
             self.inn += h * float((np.where(n_in > 0, n_load, 0.0) + b_in * cb).sum())
-            self.out += h * float(((np.maximum(-n_in, 0.0) + b_out) * self.cn).sum())
+            self.out += h * float(((np.maximum(-n_in, 0.0) + n_out + b_out) * self.cn).sum())
             v_b = np.maximum(v0 + (v1 - v0) * ((k + 1) / s), MIN_VOLUME)
             self.c = m / v_b
         # The step's end: the driver's volumes, concentrations kept.

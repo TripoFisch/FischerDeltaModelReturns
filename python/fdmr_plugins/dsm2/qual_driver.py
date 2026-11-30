@@ -233,10 +233,14 @@ def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: 
                     cr[u_drain] = law.conc(cr[u_drain], taken, tr.cn[u_node], qx[i, u_drain])
                 qn, qp = qx[i, ~g.qext_pool], qx[i, g.qext_pool]
                 cn, cp = cr[~g.qext_pool], cr[g.qext_pool]
+                # Inflows and outflows from outside apart, not netted at their node (#128).
                 w = Water(float(g.dt), vol[i], fl[i], pool_volume(g.vol_tables, hp[i]), rf[i],
-                          np.bincount(node_q, qn, net.nodes), np.bincount(node_q, np.maximum(qn, 0.0) * cn, net.nodes),
-                          np.bincount(pool_q, qp, net.pools), np.bincount(pool_q, np.maximum(qp, 0.0) * cp, net.pools),
-                          bound[r])
+                          np.bincount(node_q, np.maximum(qn, 0.0), net.nodes),
+                          np.bincount(node_q, np.maximum(qn, 0.0) * cn, net.nodes),
+                          np.bincount(pool_q, np.maximum(qp, 0.0), net.pools),
+                          np.bincount(pool_q, np.maximum(qp, 0.0) * cp, net.pools),
+                          bound[r], np.bincount(node_q, np.maximum(-qn, 0.0), net.nodes),
+                          np.bincount(pool_q, np.maximum(-qp, 0.0), net.pools))
                 tr.step(w)
                 if (r - first) % every == 0:
                     rec.append(r)

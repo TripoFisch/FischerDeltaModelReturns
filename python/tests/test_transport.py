@@ -182,3 +182,17 @@ def test_the_regions_land_units_have_a_store_each():
     # DeltaCD's 680,266 acres of Delta subareas and 114,242 of Suisun Marsh, a quarter-metre store or so each.
     total = sum(stores.values())
     assert 0.2 * 794_508 * 4046.86 < total < 0.4 * 794_508 * 4046.86
+
+
+def test_a_drain_and_a_diversion_at_one_node_each_carry_their_own_salt():
+    """A drain bringing 2 m3/s at 100 and a diversion taking 2 m3/s at one node:
+    the drain's salt mixes in and the diversion takes the node's water, as
+    QUAL has it, rather than the two netted into nothing (#128)."""
+    net = line(1, length=2_000.0, cell=200.0)
+    area, q, dt = 100.0, 10.0, 60.0
+    tr = Transport(net, np.array([area * 2_000.0]), conc=1.0)
+    for _ in range(2000):
+        tr.step(steady(net, q, area, dt, np.array([q, 2.0]), np.array([q * 1.0, 2.0 * 100.0]),
+                       node_outflow=np.array([0.0, q + 2.0])))
+    assert tr.cn[1] == pytest.approx((q * 1.0 + 2.0 * 100.0) / (q + 2.0), rel=1e-6)
+    assert tr.mass() - tr.inn + tr.out == pytest.approx(1.0 * area * 2_000.0, rel=1e-9)
