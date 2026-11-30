@@ -36,7 +36,10 @@ DSWx-S1, the radar water maps of #14, begin in August 2024. February 2025 is the
 1. `check.py`: the tract's block alone, every bank face on Benson's Ferry's measured stage (`stage_ben.json`), 20 January to 15 March 2025, 5-minute steps.
 2. `fetch_water.py` (on the runner, which holds the Earthdata token): the radar's passes over the north Delta.
 3. `check.py --water`: the tract's water extent against the radar's, pass by pass: water area, hits, misses, false alarms and the critical success index.
-4. `network.py` (on the runner): our solver on DWR's historical inputs for 1 January to 15 March 2025, with and without the ground. It reports the tract's water, our level at the weir's node against Benson's Ferry, and the channels whose daily flow changed most.
+4. `network.py` (on the runner): our solver on DWR's historical inputs, with and without the ground. It reports the tract's water, our level at the weir's node against Benson's Ferry, and the channels whose daily flow changed most.
+   - **It runs 15 January to 21 March 2024, not February 2025.** DWR's historical inputs end in December 2024 (ref:dwr2026dsm2input). A run for 2025 stopped at once on a daily island diversion that held no values.
+   - 2024 is the latest flood inside the inputs, and the nearest to February 2025's: Benson's Ferry rose over the weir to 2.5 m (7 February), 2.8 m (21 February) and 3.3 m (4 March), against 3.7 m in 2025 (`stage_ben_2024.json`).
+   - The radar's maps begin in August 2024, so this run is not scored against them.
 
 The forced run takes about 6 minutes, so CI does not rerun it; `check.py --check` compares a rerun with `results.json`.
 

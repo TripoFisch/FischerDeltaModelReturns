@@ -1,26 +1,37 @@
-"""Flooded ground in the Delta's network, February 2025 (#125): our solver on
-DWR's historical inputs, once without the ground beside the water and once
-with it (regions/sf-bay-delta/ground.toml), and what changes downstream.
+"""Flooded ground in the Delta's network, February and March 2024 (#125): our
+solver on DWR's historical inputs, once without the ground beside the water
+and once with it (regions/sf-bay-delta/ground.toml), and what changes
+downstream.
 
-1. A run folder of DWR's historical study (ref:dwr2026dsm2input) for
-   1 January to 15 March 2025, built as the experiments build theirs
-   (fdmr_runner.experiment); HYDRO is not run.
+The period. DWR's historical inputs (ref:dwr2026dsm2input) run from September
+2014 to December 2024, so February 2025's flood, which check.py drives the
+tract through on the measured stage, is past them. A run on them stopped at
+once, on a daily island diversion that held no values (29 Nov 2026). This
+run is the flood of 2024 instead, the latest inside the inputs and the
+nearest in size to February 2025's. Benson's Ferry rose over the tract's weir
+three times: to 2.5 m on 7 February, 2.8 m on 21 February and 3.3 m on
+4 March (February 2025: 3.7 m). It is before the radar's maps begin (August
+2024), so the network run is not scored against them; check.py is.
+
+1. A run folder of DWR's historical study for 15 January to 21 March 2024,
+   built as the experiments build theirs (fdmr_runner.experiment); HYDRO is
+   not run.
 2. Our solver from DWR's inputs through the DSM2 driver (#126), DWR's gates
    operated by DWR's rules on our own water: once as DWR's network is, once
    with each area of ground added as a flooded-area block on its banks
    (fdmr_plugins.tidal_network.add_ground), each bank face on its own node's
    level.
 3. Reported: the ground's water (held, and in and out over its banks), our
-   level at the weir's node against Benson's Ferry's measured stage, and each
+   level at the weir's node against Benson's Ferry's measured stage
+   (stage_ben_2024.json, written by `python network.py --fetch`), and each
    channel's daily net flow with the ground against without: the channels
-   whose flow changed most. With --water (fetch_water.py's passes), the
-   ground's water extent against the radar's, as check.py scores it.
+   whose flow changed most.
 
 On the runner (it needs DWR's DSM2 tools and inputs), from python/; about 30
 minutes and 4 GB:
 
     python ../tools/validation/flooded_ground/network.py ../regions/sf-bay-delta \
-        --work /srv/fdmr-data/scratch/flooded-125 [--water /tmp/water_125.npz] --json /tmp/network_125.json
+        --work /srv/fdmr-data/scratch/flooded-125 --json /tmp/network_125.json
 """
 
 from __future__ import annotations
@@ -47,7 +58,9 @@ from fdmr_runner import experiment  # noqa: E402
 import check  # noqa: E402  (this folder's)
 
 DAY = 86_400
-START, END = "2025-01-01", "2025-03-16"
+START, END = "2024-01-15", "2024-03-22"  # the run, [START, END), whole PST days
+INPUTS_END = "2025-01-01"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)
+STAGE = HERE / "stage_ben_2024.json"  # Benson's Ferry over the run (check.fetch)
 WEIR_NODE = 257  # the Mokelumne below the Cosumnes, where Benson's Ferry stands
 
 
@@ -76,11 +89,15 @@ def daily_net(q: np.ndarray, t0: int, dt: float) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    if (sys.argv[1:] if argv is None else argv)[:1] == ["--fetch"]:
+        check.fetch(START, END, STAGE)
+        return 0
     ap.add_argument("region", type=Path)
     ap.add_argument("--work", type=Path, required=True)
-    ap.add_argument("--water", type=Path)
     ap.add_argument("--json", type=Path, required=True)
     a = ap.parse_args(argv)
+    if END >= INPUTS_END:  # study.build reads a day past the run's end too
+        sys.exit(f"the run ends {END}, past DWR's historical inputs (to {INPUTS_END})")
     clock = {}
     t = time.time()
     s = settings(a.region)
@@ -135,14 +152,15 @@ def main(argv: list[str] | None = None) -> int:
                           "wet_km2": round(wet.sum() * block.dx ** 2 / 1e6, 3), "wet": wet})
         rec = {"name": name, "peak_m3": round(float(held.max())), "peak_on": datetime.fromtimestamp(int(times[held.argmax()]), timezone.utc).isoformat(),
                "inflow_peak_m3s": round(float(inflow.max()), 1), "outflow_peak_m3s": round(float(-inflow.min()), 1),
-               "budget_m3": round(float(held[-1] - held[0] - dt * inflow[1:].sum()))}
-        if a.water:
-            rec["passes"] = check.score({"block": block, "hours": hours}, check.radar_cells(block, a.water))
+               "budget_m3": round(float(held[-1] - held[0] - dt * inflow[1:].sum())),
+               # At each PST day's end, by the day it ends.
+               "daily": {datetime.fromtimestamp(h["t"] - 8 * 3600 - 1, timezone.utc).strftime("%Y-%m-%d"):
+                         {"volume_m3": h["volume_m3"], "wet_km2": h["wet_km2"]} for h in hours[23::24]}}
         areas.append(rec)
 
     # Our level at the weir's node against Benson's Ferry's measured stage.
     node = list(net.node_ids).index(WEIR_NODE)
-    st = json.loads(check.STAGE.read_text(encoding="utf-8"))["values"]
+    st = json.loads(STAGE.read_text(encoding="utf-8"))["values"]
     ts, zs = np.array([v[0] for v in st], float), np.array([v[1] for v in st], float)
     times = start + dt * np.arange(1, steps + 1)
     sel = (times >= ts[0]) & (times <= ts[-1])
@@ -158,9 +176,7 @@ def main(argv: list[str] | None = None) -> int:
     a.json.write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in out.items() if k != "ground"}, indent=1, default=float))
     for r in areas:
-        print({k: v for k, v in r.items() if k != "passes"})
-        for p in r.get("passes", []):
-            print(p)
+        print({k: v for k, v in r.items() if k != "daily"})
     return 0
 
 

@@ -468,7 +468,7 @@ Used in:
 - `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
 - `tools/validation/checks.toml:104`: data = "USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)"
 - `tools/validation/flooded_ground/check.py:7`: zero; ref:cdec), hourly, every bank face given that level. The block runs on
-- `tools/validation/flooded_ground/check.py:75`: " from CDEC (ref:cdec). Times s since 1970 UTC.", "station": STATION, "values": vals}) + "\n", encoding="utf-8")
+- `tools/validation/flooded_ground/check.py:76`: " from CDEC (ref:cdec). Times s since 1970 UTC.", "station": STATION, "values": vals}) + "\n", encoding="utf-8")
 - `tools/validation/solver/README.md:397`: The tract's own station.** CDEC's FRK stands in the tract's open water (ref:cdec, sensors 9 and 10, every 15 minutes).
 - `tools/validation/storm_inflow/README.md:21`: 3. **The ungauged inflow in past storms.** Daily discharge, water years 2017 to 2026 (USGS daily means; CDEC, ref:cdec, hourly or event values averaged to days). A storm is a run of days with the stre
 - `tools/validation/storm_inflow/rank.py:15`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
@@ -553,7 +553,9 @@ Used in:
 - `regions/sf-bay-delta/islands.toml:49`: ref:dwr2026dsm2input). Not yet checked against the 2004 flood (DWR's run
 - `regions/sf-bay-delta/islands.toml:51`: coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/islands.toml:52`: open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "as DWR ramps Decker Island's breaches open (120 min there); FDMR's choice of an hour for a failure" }
-- `tools/validation/flooded_ground/network.py:5`: 1. A run folder of DWR's historical study (ref:dwr2026dsm2input) for
+- `tools/validation/flooded_ground/README.md:40`: It runs 15 January to 21 March 2024, not February 2025.** DWR's historical inputs end in December 2024 (ref:dwr2026dsm2input). A run for 2025 stopped at once on a daily island diversion that held no v
+- `tools/validation/flooded_ground/network.py:6`: The period. DWR's historical inputs (ref:dwr2026dsm2input) run from September
+- `tools/validation/flooded_ground/network.py:62`: INPUTS_END = "2025-01-01"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)
 
 ## dwr_swp_delta
 
