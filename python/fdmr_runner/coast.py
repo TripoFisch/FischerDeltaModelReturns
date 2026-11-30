@@ -552,6 +552,14 @@ def sea_level_check(cfg: dict, region_dir: Path, g: grid.Grid, boxes: dict[int, 
 # Publishing.
 
 
+def for_checks_only(hours: dict[int, dict]) -> None:
+    """Drops from each hour what only the checks read (the top layer's
+    temperature), in place. The wind stays: `publish` writes it for what
+    floats (#114)."""
+    for h in hours.values():
+        h.pop("temperature_top", None)
+
+
 def publish(cfg: dict, region_dir: Path, m: mesh.Mesh, edge_sets: dict, hours: dict[int, dict], now: int, latest: int,
             out_root: Path, keep: int = 3, extras: dict | None = None, store_path: str | None = None) -> Path:
     import fdmr_py
@@ -774,10 +782,7 @@ def main(argv: list[str] | None = None) -> int:
     if problems:
         extras["problems"] = problems
     if args.publish:
-        for h in hours.values():
-            h.pop("temperature_top", None)
-            h.pop("wind_u", None)
-            h.pop("wind_v", None)
+        for_checks_only(hours)
         pub = publish(cfg, region_dir, m, edge_sets, hours, now, latest, Path(args.publish), extras=extras, store_path=args.store)
         size = sum(q.stat().st_size for q in pub.rglob("*") if q.is_file())
         print(f"published {pub} ({size / 1e6:.1f} MB)")
