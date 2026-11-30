@@ -5,7 +5,9 @@ and every file read back. The safety net for changes to the publish path."""
 import json
 import math
 import os
+import re
 import time
+import tomllib
 from pathlib import Path
 
 import fdmr_py
@@ -75,6 +77,27 @@ def test_a_cycle_is_published_whole(cycle):
         assert all(v > 0 for v in got["flow"][1]) and all(v > 0 for v in got["dispersion"][1])
         steps += k
     assert steps == n
+
+
+def test_the_release_published_is_the_package_version(cycle):
+    """index.json names the release that made it (#171): the installed fdmr
+    package's version, which is every version string the repository carries,
+    so the three can't drift apart."""
+    from importlib import metadata
+
+    _, _, cdir = cycle
+    index = json.loads((cdir / "index.json").read_text(encoding="utf-8"))
+    assert index["release"] == metadata.version("fdmr") == publish.release()
+    root = Path(__file__).resolve().parents[2]
+
+    def toml(path: str) -> dict:
+        return tomllib.loads((root / path).read_text(encoding="utf-8"))
+
+    assert toml("python/pyproject.toml")["project"]["version"] == index["release"]
+    assert toml("crates/fdmr-py/pyproject.toml")["project"]["version"] == index["release"]
+    assert toml("Cargo.toml")["workspace"]["package"]["version"] == index["release"]
+    assert json.loads((root / "ui" / "package.json").read_text(encoding="utf-8"))["version"] == index["release"]
+    assert re.fullmatch(r"\d+\.\d+\.\d+", index["release"])
 
 
 def test_the_flow_follows_the_gauges(cycle):

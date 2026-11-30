@@ -16,10 +16,11 @@
   import Experiments from "./Experiments.svelte";
   import Checks from "./Checks.svelte";
   import Series from "./Series.svelte";
+  import Version from "../Version.svelte";
 
   let forecasts = $state<Forecasts | null>(null);
   let all = $state<Row[]>([]);
-  let index = $state<{ cycle?: string; model_version?: ModelVersion } | null>(null);
+  let index = $state<{ cycle?: string; model_version?: ModelVersion; release?: string } | null>(null);
   let experiments = $state<Experiment[]>([]);
   let checks = $state<RegionChecks | null>(null);
   let regions = $state<[string, string][]>([]);
@@ -46,7 +47,7 @@
     settleRegion(Object.keys(blocks?.regions ?? {}));
     const [f, ix, exps, val] = await Promise.all([
       json<Forecasts>(data("validation/forecasts.json")),
-      json<{ cycle: string; model_version: ModelVersion }>(data("current/index.json")),
+      json<{ cycle: string; model_version: ModelVersion; release?: string }>(data("current/index.json")),
       json<{ experiments: { name: string }[] }>(data("experiments/index.json")),
       json<{ regions: Record<string, RegionChecks> }>(own("validation.json")),
     ]);
@@ -157,6 +158,7 @@
     <p>{t("review_intro")}</p>
     {#if index?.model_version}
       <p class="version">
+        {#if index.release}<Version release={index.release} /> ·{/if}
         {t("review_version_now", { cycle: index.cycle ?? "", v: short(index.model_version) })}
         {#if versions.length > 1}
           {t("review_versions_window", { n: versions.length })}

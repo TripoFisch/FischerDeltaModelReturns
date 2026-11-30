@@ -600,6 +600,21 @@ def model_version(region_dir: Path, calibration: dict | None) -> dict:
             "calibration": hashlib.sha256(json.dumps(calibration or {}, sort_keys=True).encode()).hexdigest()[:12]}
 
 
+def release() -> str | None:
+    """The release this code is (#171), such as "1.1.0": the installed fdmr
+    package's version, which is python/pyproject.toml's. Run from a source
+    tree that was never installed, that file's own; None if neither says."""
+    from importlib import metadata
+
+    try:
+        return metadata.version("fdmr")
+    except metadata.PackageNotFoundError:
+        source = Path(__file__).resolve().parents[1] / "pyproject.toml"
+        if source.exists():
+            return tomllib.loads(source.read_text(encoding="utf-8"))["project"]["version"]
+        return None
+
+
 def cycle_times(region_dir: Path, region, store: Store, days: int, ahead: int, as_of: int | None = None) -> tuple:
     """A cycle's main reach (the region's first river-routing reach), its
     "now" (the latest time every main gauge of that reach has reported, or
@@ -728,6 +743,7 @@ def publish(
         "region": region.id,
         "timezone": region.timezone,  # the region's own clock, for the page's dates (#67)
         "model_version": model_version(region_dir, calibration),
+        **({"release": v} if (v := release()) else {}),  # the release that made it, beside its fingerprints (#171)
         "cycle": utc(now),
         "created": utc(time.time()),
         "time": {"start": utc(t0), "step_s": STEP, "days": day_names},

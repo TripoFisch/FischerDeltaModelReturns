@@ -129,7 +129,7 @@ The cycle's `overlays.json` lists the map's stations, from any agency (`source`)
 
 Each reach's entry may carry `assumptions` (issue #22): how each of its inputs was carried past its last reading in this cycle, each with `input`, `how` and, where known, `last_reading` (UTC seconds) and `daily_held_flat` (a daily figure held through its day). A release made by a rule (fdmr_runner.releases) adds, for the flood-control rule, `reservoir`, `flood_space_m3` now, `least_flood_space_m3` over the forecast, `inflow_forecast`, `top_of_conservation_from` and, if storage reaches the top, `reaches_top_at`; for an upstream release forecast, `largest_rise_m3s`. The index's `fetch_status` is the last fetch's own account: `attempts`, `failures` and each `failed` source with its error.
 
-The index's `model_version` fingerprints what the cycle ran with (issue #9): `code` (every module of the Python packages and the compiled engine), `region` (the region's package) and `calibration`, each the first 12 hex digits of a SHA-256. A hindcast's index adds `hindcast`: `as_of` and how its forecasts were taken (held: past forecast issues are not kept).
+The index's `model_version` fingerprints what the cycle ran with (issue #9): `code` (every module of the Python packages and the compiled engine), `region` (the region's package) and `calibration`, each the first 12 hex digits of a SHA-256. Beside it, `release` names the release that made the cycle, such as `"1.1.0"` (issue #171): the installed `fdmr` package's version, which python/pyproject.toml, Cargo.toml and ui/package.json all carry; the viewer, the validation page and the model editor show it, linked to its release on GitHub (tag `v<release>`). A hindcast's index adds `hindcast`: `as_of` and how its forecasts were taken (held: past forecast issues are not kept).
 
 The cycle's `charts.json` (index `charts`, where the region has `charts.toml`; tools/enc.py, issue #108) is the region's own file, built off-cycle from NOAA's electronic navigational charts and copied as it is. `cells`: each chart cell read (`name`, `title`, `scale`, `status`, `edition`, `update`, `edition_date`, `issued`, from NOAA's ENC catalogue, and `file_scale`, the cell's own compilation scale). `layers`: GeoJSON feature collections by the region's layer ids (for the Bay-Delta: `lanes`, `anchorages`, `channel`, `wrecks`, `sanctuary`). Each feature has `class` (its S-57 object class, or `boundary` for a file the region adds), `cell` (the chart it is from) and the chart's attributes for it (such as `OBJNAM`, `INFORM`, `VALSOU`, m below `sounding_datum`), coded values with their words beside them (`CATWRK` and `CATWRK_text`). Where cells overlap, the larger scale's features are kept. `credits` and `notes` say whose they are; the charts are not for navigation.
 
@@ -305,11 +305,11 @@ Only the owner can send it to the runner. The owner's key is entered once in the
 
 ```
 {"format": "fdmr-model-edit", "version": [0, 1], "region": "sf-bay-delta", "title": "...", "created": "2026-11-29T19:36Z",
- "base": {"cycle": "2026-11-29T19:00Z", "model_version": {"code", "region", "calibration"}, "contract": "0.1"},
+ "base": {"cycle": "2026-11-29T19:00Z", "model_version": {"code", "region", "calibration"}, "release": "1.1.0", "contract": "0.1"},
  "edits": [...], "run": "Not run: ..."}
 ```
 
-**`base`** is the published model the edits start from: the cycle the editor drew, its `model_version`, and the block contract's version.
+**`base`** is the published model the edits start from: the cycle the editor drew, its `model_version` and `release` (where its index gives one), and the block contract's version.
 
 **`edits`.** Each names:
 - its `block` (the descriptor's id);
