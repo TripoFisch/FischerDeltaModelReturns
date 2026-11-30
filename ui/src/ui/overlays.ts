@@ -85,9 +85,9 @@ export const STRUCTURE_COLOUR: Record<Structure["kind"], string> = {
   virtual: paletteColour("--dolphin-400"),
 };
 
-const X2_COLOUR = paletteColour("--cadmium-signal-light");
-const STATION_COLOUR = paletteColour("--station");
-const LANDMARK_COLOUR = paletteColour("--ink");
+export const X2_COLOUR = paletteColour("--cadmium-signal-light");
+export const STATION_COLOUR = paletteColour("--station");
+export const LANDMARK_COLOUR = paletteColour("--ink");
 const HALO = paletteColour("--ground");
 const FONT = ["Noto Sans Medium"];
 

@@ -10,7 +10,10 @@
 import type { Layer } from "../compute-interface/messages";
 
 export const NEUTRAL = "#cfe6ff"; // plain water
-const MISSING = "#8a96a6"; // a field this part of the system does not have
+export const MISSING = "#8a96a6"; // a field this part of the system does not have
+
+/** A release's concentration, log10 of mg/L: the low end is still a strong colour (spec 8.4). */
+export const POLLUTANT_STOPS: [number, string][] = [[-6, "#5b2a86"], [-4, "#b5338a"], [-2, "#f26a4f"], [0, "#fde74c"]];
 
 type Stops = [number, string][];
 
