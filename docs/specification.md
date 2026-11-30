@@ -913,10 +913,10 @@ In version 1 the engine runs in a background thread of the visitor's browser, ap
 
 The engine fetches each reach's day files a day at a time, not the whole cycle (#133):
 - **On opening:** the days around the time shown come first, so the map draws once they are in.
-- **As the time moves:** the days just ahead are fetched. Playing waits at a day that has not come in yet.
-- **After a jump in time:** the engines keep only a few days.
-- **Every day of a reach:** fetched only where what is shown needs them all. These are net flow (the tide filtered out over every day, for the Delta and the Bay) and the water level less its mean.
-- **A release:** brings in the days from its start, since it is replayed from there.
+- **As the time moves:** the days just ahead are fetched, then the day before. Playing waits at a day that has not come in yet.
+- **Only a window is held** (#182): the files of three days either side of the time shown, fetched again when the time comes back to them; the engines' own copies only from just before the time shown. This holds whether the time moves by playing or by a jump.
+- **Every day of a reach:** fetched and held only where what is shown needs them all. These are net flow (the tide filtered out over every day, for the Delta and the Bay) and the water level less its mean.
+- **A release:** brings in the days from its start, since it is replayed from there. Those days' files stay until it is cleared.
 
 Parcel count is set by device capability: about 20,000 on a phone to start, more on a desktop. The parcel count and the number of flow particles are tuned in Phase 4 by measured frame rate.
 

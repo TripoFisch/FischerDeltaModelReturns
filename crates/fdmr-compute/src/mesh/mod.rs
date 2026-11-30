@@ -330,6 +330,24 @@ impl MeshTracer {
         Ok(())
     }
 
+    /// Let go of the day files that end at or before `t`, s (#182): the water
+    /// quality's, layers', views' and wind's always, the flow's where `flow`
+    /// (not where what is shown needs every day held: net flow, or the level
+    /// less its mean).
+    pub fn forget_before(&mut self, t: f64, flow: bool) {
+        if flow && self.fields.forget_before(t) {
+            self.net.invalidate();
+        }
+        for s in [
+            &mut self.quality,
+            &mut self.layered,
+            &mut self.views,
+            &mut self.wind,
+        ] {
+            s.forget_before(t);
+        }
+    }
+
     #[must_use]
     pub fn time(&self) -> f64 {
         self.time

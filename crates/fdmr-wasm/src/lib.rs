@@ -48,6 +48,12 @@ impl Engine {
         Ok(())
     }
 
+    /// Let go of the day files that end at or before `t`, s, the flow's too
+    /// where `flow`: the viewer holds only a window of days (#182).
+    pub fn forget_before(&mut self, t: f64, flow: bool) {
+        self.core.borrow_mut().forget_before(t, flow);
+    }
+
     /// Load one day's field file, as fetched.
     ///
     /// # Errors
@@ -222,6 +228,12 @@ impl NetworkEngine {
                 dispersion,
             )),
         }
+    }
+
+    /// Let go of the day files that end at or before `t`, s, the flow's too
+    /// where `flow`: the viewer holds only a window of days (#182).
+    pub fn forget_before(&mut self, t: f64, flow: bool) {
+        self.core.borrow_mut().forget_before(t, flow);
     }
 
     /// Load one day's channel file.
@@ -569,6 +581,12 @@ impl MeshEngine {
                 diffusivity,
             )),
         }
+    }
+
+    /// Let go of the day files that end at or before `t`, s, the flow's too
+    /// where `flow`: the viewer holds only a window of days (#182).
+    pub fn forget_before(&mut self, t: f64, flow: bool) {
+        self.core.borrow_mut().forget_before(t, flow);
     }
 
     /// Load one day's file.
