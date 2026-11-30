@@ -22,8 +22,9 @@ For each storm (a run of days with the gauge above its 98th percentile, from a d
 
 ## The National Water Model, as the virtual gauges now take it (#151)
 
-The virtual gauges take the National Water Model's flow at each catchment's outlet first (`fdmr_runner.virtual`), its storm part above its own least of the 72 hours before, and the curve number only where the model has nothing. `holdout.py` judges that rule on the retrospective's storms. `operational.py` judges the operational analysis on water year 2026's storms, read from NOAA's public archive on Google Cloud a range at a time (each hour's file's metadata and its one flow chunk, about 2.6 MB of 13 MB), both as published and less its nudge: the analysis pulls the flow toward the gauges it assimilates, which an ungauged creek does not have.
+The virtual gauges take the National Water Model's flow at each catchment's outlet first (`fdmr_runner.virtual`), its storm part above its own least of the 72 hours before, and the curve number only where the model has nothing. `holdout.py` judges that rule on the retrospective's storms. `operational.py` judges the operational analysis on water year 2026's storms, read from NOAA's public archive on Google Cloud a range at a time (each hour's file's metadata and its one flow chunk, about 2.6 MB of 13 MB), both as published and less its nudge: the analysis pulls the flow toward the gauges it assimilates, which an ungauged creek does not have. `forecast.py` judges the 18-hour short-range forecast: it reads the forecasts issued at 00:00 and 12:00 UTC on each storm day since October 2024 and sets their storm water over the next 18 hours against the gauge's, against holding the analysis's storm flow flat, and against leaving the water out.
 
 ```
 python -I tools/validation/virtual_gauges/operational.py [--cache DIR] [--every 6] [--since 2025-10-01]
+python -I tools/validation/virtual_gauges/forecast.py [--cache DIR] [--since 2024-10-01] [--every 3]
 ```
