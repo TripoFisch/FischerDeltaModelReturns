@@ -3,7 +3,8 @@
 # One at a time under the experiments' lock, never the cycle's, and only while
 # no cycle runs; at low priority and inside its own memory limit. A cycle can
 # still start while one runs (a Delta cycle with the coast peaks near 4.5 GB of
-# the container's 8 GB, a breach what-if near 4.3 GB), so if the container
+# the container's 8 GB; a breach what-if needs more than 4.5 GB: twice killed at
+# that limit on 30 Nov 2026, at 4.3 GB plus swap), so if the container
 # runs short the kernel is told to kill the what-if, never the cycle
 # (OOMScoreAdjust); the next turn marks it failed, to be sent again.
 # A what-if that reaches the Delta runs it again on our own solver (#126).
@@ -19,7 +20,7 @@ WorkingDirectory=/home/fdmr/fdmr/python
 ExecStart=/home/fdmr/venv/bin/python -m fdmr_runner.whatif work --once
 Nice=15
 IOSchedulingClass=idle
-MemoryHigh=3800M
-MemoryMax=4500M
+MemoryHigh=5500M
+MemoryMax=6200M
 OOMScoreAdjust=900
 TimeoutStartSec=3h
