@@ -606,6 +606,16 @@ def _no_cycle(lock: Path):
         yield True
 
 
+def _mark_stopped(jobs: Path) -> None:
+    """A job still "running" while the experiments' lock is free (the caller
+    holds it) was stopped from outside: marked failed, to be sent again."""
+    for p in sorted(jobs.glob("*/status.json")):
+        if (st := json.loads(p.read_text(encoding="utf-8"))).get("status") == "running":
+            _set(st["id"], jobs, status="failed", finished=utc(time.time()),
+                 error="stopped before it finished: most likely out of memory while a cycle ran beside it "
+                       "(the runner gives way to its cycles), or the runner restarted. Send it again.")
+
+
 def work_once(jobs: Path = JOBS, runner=run_job) -> str | None:
     """Run the oldest waiting what-if, if any, when no cycle is running and
     no experiment or other what-if holds the experiments' lock. Returns its id."""
@@ -613,6 +623,10 @@ def work_once(jobs: Path = JOBS, runner=run_job) -> str | None:
 
     waiting = queued(jobs)
     if not waiting:
+        # Nothing to start, but one killed from outside must still be marked,
+        # or it says "running" for ever (the breach what-if of 30 Nov 2026).
+        with contextlib.suppress(TimeoutError), held(EXPERIMENT_LOCK, wait_s=0, what="what-if sweep"):
+            _mark_stopped(jobs)
         return None
     with _no_cycle(CYCLE_LOCK) as free:
         if not free:
@@ -622,11 +636,7 @@ def work_once(jobs: Path = JOBS, runner=run_job) -> str | None:
         with held(EXPERIMENT_LOCK, wait_s=60, what="what-if"):
             with contextlib.suppress(OSError):
                 os.nice(max(0, EXPERIMENT_NICE - os.nice(0)))
-            # One still "running" while this lock is free was stopped from outside (its unit's memory or time limit).
-            for p in sorted(jobs.glob("*/status.json")):
-                if (st := json.loads(p.read_text(encoding="utf-8"))).get("status") == "running":
-                    _set(st["id"], jobs, status="failed", finished=utc(time.time()),
-                         error="stopped before it finished: its unit's memory or time limit, or the runner restarted")
+            _mark_stopped(jobs)
             jid = queued(jobs)[0] if queued(jobs) else None
             if jid is None:
                 return None

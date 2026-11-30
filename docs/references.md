@@ -534,11 +534,11 @@ Used in:
 - `python/fdmr_plugins/registry.py:171`: "DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily "
 - `python/fdmr_plugins/transport/__init__.py:29`: ref:dwr2026dsm2input): a dispersion coefficient K = lambda |u|. No
 - `python/fdmr_plugins/transport/land.py:10`: inputs give each drain a fixed seasonal cycle (ref:dwr2026dsm2input), as
-- `python/tests/test_whatif.py:277`: area_m2 = { value = 2.5e7, source = "ref:dwr2026dsm2input" }
-- `python/tests/test_whatif.py:278`: floor_m = { value = -4.0, source = "ref:dwr2026dsm2input" }
-- `python/tests/test_whatif.py:282`: width_m = { value = 100.0, source = "ref:dwr2026dsm2input" }
-- `python/tests/test_whatif.py:283`: invert_m = { value = -2.0, source = "ref:dwr2026dsm2input" }
-- `python/tests/test_whatif.py:284`: coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:286`: area_m2 = { value = 2.5e7, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:287`: floor_m = { value = -4.0, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:291`: width_m = { value = 100.0, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:292`: invert_m = { value = -2.0, source = "ref:dwr2026dsm2input" }
+- `python/tests/test_whatif.py:293`: coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/blocks/delta.toml:24`: inputs = { file = "dsm2.toml", at = "inputs", source = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/blocks/delta.toml:26`: reference_year = { file = "dsm2.toml", at = "reference_year", source = "ref:dwr2026dsm2input", note = "every input with no live feed takes DWR's values for the same day of this year" }
 - `regions/sf-bay-delta/blocks/delta.toml:31`: island_water_use = { file = "dsm2.toml", at = "depletion", source = ["ref:usbr_cvo", "ref:dwr2026dsm2input"] }
@@ -1935,7 +1935,7 @@ Used in:
 - `python/fdmr_adapters/nhdplus.py:6`: References: ref:nhdplus (references.toml).
 - `python/fdmr_runner/reach_slope.py:1`: """A river reach's bed slope from NHDPlus Version 2 (ref:nhdplus): the
 - `python/fdmr_runner/reach_slope.py:74`: f"{s['km']:.1f} km down from COMID {s['top_comid']} (reach {s['length_km']:.1f} km; ref:nhdplus), read {date.today()}")
-- `python/tests/test_whatif.py:178`: "at": "reaches[id=river].bed_slope", "sources": ["ref:nhdplus"], "published": 1, "to": 0.0005},
+- `python/tests/test_whatif.py:187`: "at": "reaches[id=river].bed_slope", "sources": ["ref:nhdplus"], "published": 1, "to": 0.0005},
 - `regions/sf-bay-delta/blocks/american.toml:23`: line = { file = "american.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/american.toml:24`: bed_slope = { file = "region.toml", at = "reaches[id=american].bed_slope", unit = "1", source = "ref:nhdplus" }
 - `regions/sf-bay-delta/blocks/bear.toml:22`: line = { file = "bear.json", source = ["ref:nldi", "ref:nhdplus"] }
@@ -2035,7 +2035,7 @@ Checked: Text read from the PDF, 29 Nov 2026
 
 Used in:
 
-- `python/tests/test_whatif.py:304`: assert "whatif_jones_tract  522.72" in grid  # million ft2, as DWR's run took it (ref:mierzwa2005jones)
+- `python/tests/test_whatif.py:313`: assert "whatif_jones_tract  522.72" in grid  # million ft2, as DWR's run took it (ref:mierzwa2005jones)
 - `regions/sf-bay-delta/islands.toml:16`: DWR's DSM2 run of the flood (ref:mierzwa2005jones, Fig. 3.3: one reservoir,
 - `regions/sf-bay-delta/islands.toml:22`: Middle River's tide in June 2004 (-1 to 4 ft NGVD, ref:mierzwa2005jones
 - `regions/sf-bay-delta/islands.toml:26`: inflow, 49,000 cfs, is above DWR's run's 31,600 (ref:mierzwa2005jones): a

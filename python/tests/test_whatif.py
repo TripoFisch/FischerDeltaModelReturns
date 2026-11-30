@@ -160,6 +160,15 @@ def test_no_job_starts_while_a_cycle_runs_and_a_killed_one_is_marked_failed(lock
     assert whatif.status(jid, jobs)["status"] == "failed" and "stopped" in whatif.status(jid, jobs)["error"]
 
 
+def test_a_killed_job_is_marked_failed_even_with_nothing_waiting(locks):
+    jobs = locks / "jobs"
+    jid = whatif.enqueue(spec(), jobs)["id"]
+    whatif._set(jid, jobs, status="running")  # killed by the kernel, nothing else queued
+    assert whatif.work_once(jobs, lambda j, jobs: {}) is None
+    st = whatif.status(jid, jobs)
+    assert st["status"] == "failed" and "Send it again" in st["error"]
+
+
 # --- The edits -----------------------------------------------------------------------------------
 
 def test_locate_finds_a_value_as_the_editor_does():
