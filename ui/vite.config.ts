@@ -45,12 +45,13 @@ export default defineConfig({
     target: "es2022",
     outDir: "dist",
     emptyOutDir: true,
-    // The map, and each region's own review page and model editor (#131).
+    // The map, each region's own review page and model editor (#131), and its help on settings.
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
         validation: resolve(__dirname, "validation/index.html"),
         editor: resolve(__dirname, "editor/index.html"),
+        help: resolve(__dirname, "help/index.html"),
       },
     },
   },

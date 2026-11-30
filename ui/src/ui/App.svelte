@@ -18,6 +18,7 @@
   import { FloodLayer, LAND as FLOOD_LAND, type BankLine } from "./flood";
   import { addOverlays, drawIsohaline, isohalineAt, showOverlay, STRUCTURE_COLOUR, type Overlays, type Station, type Structure } from "./overlays";
   import Version from "./Version.svelte";
+  import { certaintyTrack, SPEEDS } from "./timeline";
 
   const params = new URLSearchParams(location.search);
   const region = params.get("region") ?? "sf-bay-delta";
@@ -50,6 +51,8 @@
   const LAYERS: Layer[] = ["plain", "contaminant", "speed", "temperature", "salinity", "sediment", "level", "depth"];
   let layer = $state<Layer>("plain");
   const key = (k: string) => (text as Record<string, string>)[k] ?? k;
+  /** A control's tooltip by its key, or none where the text has none. */
+  const tip = (k: string): string | undefined => (text as Record<string, string>)[k];
   function setLayer(l: Layer) {
     layer = l;
     engine.send({ type: "layer", layer: l });
@@ -154,6 +157,8 @@
     groupOpen[g] = open;
     keep(GROUPS_KEY, JSON.stringify(groupOpen));
   }
+  /** The help page (a key to every setting), at one setting's entry. */
+  const helpPage = (entry = "") => `help/?region=${encodeURIComponent(region)}${entry ? `#${entry}` : ""}`;
   /** The "i" opened, by its id: a note shown in place of a paragraph. */
   let openInfo = $state<string | null>(null);
   function onKey(e: KeyboardEvent) {
@@ -530,22 +535,8 @@
   const labelEvery = $derived(dayTicks.length && timeW ? Math.max(1, Math.ceil((dayTicks.length * 30) / timeW)) : 1);
 
   // The slider's track, shaded by certainty: full colour where measured, fading
-  // through the forecast (specification 3.4). Display only: the values come
-  // from the compute engine.
-  function track(r: Ready): string {
-    const span = r.end - r.start;
-    if (span <= 0) return "";
-    const pct = (s: number) => ((s - r.start) / span) * 100;
-    const stops = [`var(--phosphor-gridline) 0%`, `var(--phosphor-gridline) ${pct(r.now).toFixed(2)}%`];
-    const every = Math.max(1, Math.floor(r.certainty.length / 40));
-    for (let i = 0; i < r.certainty.length; i += every) {
-      const s = r.start + i * r.step;
-      if (s <= r.now) continue;
-      const a = 0.15 + 0.85 * r.certainty[i];
-      stops.push(`rgba(86, 158, 86, ${a.toFixed(2)}) ${pct(s).toFixed(2)}%`); // Phosphor Gridline, fading with certainty
-    }
-    return `background: linear-gradient(to right, ${stops.join(", ")});`;
-  }
+  // through the forecast (specification 3.4; timeline.ts).
+  const track = (r: Ready) => certaintyTrack(r.start, r.end, r.now, r.step, r.certainty);
   const forecastAhead = $derived(ready !== null && ready.end > ready.now);
 
   function scrub(e: Event) {
@@ -789,8 +780,12 @@
 {#snippet info(id: string, what: string, body: string, alert: boolean = false)}
   <button type="button" class="i" class:alert class:on={openInfo === id} aria-label={text.info_about.replace("{what}", what)} aria-expanded={openInfo === id} aria-controls={`info-${id}`} title={body} onclick={() => (openInfo = openInfo === id ? null : id)}>i</button>
 {/snippet}
-{#snippet note(id: string, body: string)}
-  <p class="tip" id={`info-${id}`} hidden={openInfo !== id}>{body}</p>
+<!-- A box in the menu, its tooltip saying what it shows and why to turn it on. -->
+{#snippet check(label: string, tipText: string, on: boolean, change: (on: boolean) => void)}
+  <label title={tipText}><input type="checkbox" title={tipText} checked={on} onchange={(e) => change((e.target as HTMLInputElement).checked)} /> {label}</label>
+{/snippet}
+{#snippet note(id: string, body: string, help: string | null = null)}
+  <p class="tip" id={`info-${id}`} hidden={openInfo !== id}>{body}{#if help} <a href={helpPage(help)} target="_blank" rel="noopener" title={text.tip_help}>{text.help_more}</a>{/if}</p>
 {/snippet}
 
 <div class="app" class:menu-open={menuOpen && ready !== null} style={`--strip-h: ${stripH}px; --dock-h: ${dockH}px`}>
@@ -897,7 +892,7 @@
       <!-- The time strip: always there, menu open or hidden. -->
       <div class="strip" role="group" aria-label={text.time_bar} bind:clientHeight={stripH}>
         <div class="modes">
-          <button class:on={mode === "now"} aria-pressed={mode === "now"} onclick={() => setMode("now")}>{text.mode_now}</button>
+          <button class:on={mode === "now"} aria-pressed={mode === "now"} title={text.tip_mode_now} onclick={() => setMode("now")}>{text.mode_now}</button>
           <button class="playbtn" class:on={playing} aria-pressed={playing} aria-label={playing ? text.pause : text.play} title={playing ? text.pause : text.play} onclick={togglePlay}>
             {#if playing}<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" fill="currentColor" /><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor" /></svg>
             {:else}<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor" /></svg>{/if}
@@ -912,16 +907,16 @@
             {/each}
             <span class="nowmark" style="left: {((ready.now - ready.start) / Math.max(1, ready.end - ready.start)) * 100}%" title={text.mode_now}></span>
           </div>
-          <input type="range" aria-label={text.time_slider} aria-valuetext={fmt(t)} min={ready.start} max={ready.end} step="900" value={t} oninput={scrub} style={track(ready)} />
+          <input type="range" aria-label={text.time_slider} title={text.tip_time_slider} aria-valuetext={fmt(t)} min={ready.start} max={ready.end} step="900" value={t} oninput={scrub} style={track(ready)} />
         </div>
         <span class="when" class:faint={words === "rough_guide"}>{fmt(t)} · {text[words]}</span>
         <label class="play"><span class="speed">{text.speed}</span>
-          <select bind:value={hoursPerSecond} title={text.speed}>
-            {#each [0.5, 1, 2, 6, 12] as h}<option value={h}>{h} {text.hours_per_second}</option>{/each}
+          <select bind:value={hoursPerSecond} title={text.tip_speed}>
+            {#each SPEEDS as h}<option value={h}>{h} {text.hours_per_second}</option>{/each}
           </select>
         </label>
         <div class="actions">
-          <button class="add" onclick={startPlacing} disabled={placing || draft !== null}>{text.add_pollutant}</button>
+          <button class="add" title={text.tip_add_pollutant} onclick={startPlacing} disabled={placing || draft !== null}>{text.add_pollutant}</button>
           <button bind:this={menuButton} class="menu-button" class:on={menuOpen} aria-expanded={menuOpen} aria-controls="display-menu" aria-label={menuOpen ? text.menu_hide : text.menu_show} title={menuOpen ? text.menu_hide : text.menu_show} onclick={() => setMenu(!menuOpen)}>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z" /><path d="m2 12 10 5 10-5" /><path d="m2 16 10 5 10-5" /></svg>
             <span>{text.menu_button}</span>
@@ -934,15 +929,16 @@
     <aside id="display-menu" class="drawer" aria-label={text.menu_label} hidden={!menuOpen}>
       <div class="drawer-head">
         <h2>{text.menu_button}</h2>
+        <a class="help" href={helpPage()} target="_blank" rel="noopener" title={text.tip_help}>{text.help_button}</a>
         <button class="close" aria-label={text.menu_hide} title={text.menu_hide} onclick={() => { setMenu(false); menuButton?.focus(); }}>×</button>
       </div>
 
       {#if balance && balance.released > 0}
         {@const b = balance}
         <details open={groupOpen.pollutant} ontoggle={(e) => setGroup("pollutant", e.currentTarget.open)}>
-          <summary>{text.group_pollutant}</summary>
+          <summary title={text.tip_group_pollutant}>{text.group_pollutant}</summary>
           <div class="group">
-            <div><button onclick={() => request({ type: "clear" })}>{text.clear}</button></div>
+            <div><button title={text.tip_clear} onclick={() => request({ type: "clear" })}>{text.clear}</button></div>
             <div class="balance">
               {text.mass_in_water}: {b.inWater.toFixed(1)} kg
               {#if b.inCanals > 0} · {text.mass_in_canals}: {b.inCanals.toFixed(1)} kg{/if}
@@ -968,7 +964,7 @@
             {/if}
             {#if releasedDef?.floats && b.mouth && !phone}
               <div class="balance">
-                <button onclick={comparePhases} disabled={phasesRunning}>{phasesRunning ? text.phases_running : text.phases_run}</button>
+                <button title={text.tip_phases_run} onclick={comparePhases} disabled={phasesRunning}>{phasesRunning ? text.phases_running : text.phases_run}</button>
                 {#if phases}
                   <div class="wide">
                     <table class="phases">
@@ -993,7 +989,7 @@
                   · {text.substance_in_water}:
                   {#each d.parts as p, i}{i ? ", " : ""}{p.name} {amountOf(s.parts[i], p.unit)}{/each}
                   · <label>{text.substance_show}
-                    <select value={String(part)} onchange={(e) => showPart(Number((e.target as HTMLSelectElement).value))}>
+                    <select value={String(part)} title={text.tip_substance_show} onchange={(e) => showPart(Number((e.target as HTMLSelectElement).value))}>
                       {#each d.parts as p}<option value={String(p.engine)}>{p.name}</option>{/each}
                     </select>
                   </label>
@@ -1023,18 +1019,18 @@
               {/if}
             {/if}
             {#if fickianM !== null}
-              <div class="balance">{text.fickian_note.replace("{km}", fickianM >= 10_000 ? (fickianM / 1000).toFixed(0) : (fickianM / 1000).toFixed(1))}</div>
+              <div class="balance">{text.fickian_note.replace("{km}", fickianM >= 10_000 ? (fickianM / 1000).toFixed(0) : (fickianM / 1000).toFixed(1))} <a href={helpPage("pollutant")} target="_blank" rel="noopener" title={text.tip_help}>{text.help_more}</a></div>
             {/if}
           </div>
         </details>
       {/if}
 
       <details open={groupOpen.water} ontoggle={(e) => setGroup("water", e.currentTarget.open)}>
-        <summary>{text.group_water}</summary>
+        <summary title={text.tip_group_water}>{text.group_water}</summary>
         <div class="group">
-          <label class="field">{text.colour_by}
-            <select value={layer} onchange={(e) => setLayer((e.target as HTMLSelectElement).value as Layer)}>
-              {#each LAYERS as l}<option value={l}>{key(`layer_${l}`)}</option>{/each}
+          <label class="field" title={text.tip_colour_by}>{text.colour_by}
+            <select value={layer} title={tip(`tip_layer_${layer}`)} onchange={(e) => setLayer((e.target as HTMLSelectElement).value as Layer)}>
+              {#each LAYERS as l}<option value={l} title={tip(`tip_layer_${l}`)}>{key(`layer_${l}`)}</option>{/each}
             </select>
           </label>
           {#if legend(layer)}
@@ -1049,81 +1045,81 @@
           {/if}
           {#if ready.depthLayers.length && (layer === "temperature" || layer === "salinity")}
             <div class="row">
-              <label class="field">{text.depth_in_bay}
-                <select value={depth === null ? "" : String(depth)} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setDepth(v === "" ? null : Number(v)); }}>
-                  <option value="">{text.depth_mean}</option>
-                  {#each ready.depthLayers as name, k}<option value={String(k)}>{key(`depth_${name}`)}</option>{/each}
+              <label class="field" title={text.tip_depth_in_bay}>{text.depth_in_bay}
+                <select value={depth === null ? "" : String(depth)} title={depth === null ? text.tip_depth_mean : tip(`tip_depth_${ready.depthLayers[depth]}`)} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setDepth(v === "" ? null : Number(v)); }}>
+                  <option value="" title={text.tip_depth_mean}>{text.depth_mean}</option>
+                  {#each ready.depthLayers as name, k}<option value={String(k)} title={tip(`tip_depth_${name}`)}>{key(`depth_${name}`)}</option>{/each}
                 </select>
               </label>
               {#if depth !== null}{@render info("depth", text.depth_in_bay, text.depth_note)}{/if}
             </div>
-            {#if depth !== null}{@render note("depth", text.depth_note)}{/if}
+            {#if depth !== null}{@render note("depth", text.depth_note, "depth_in_bay")}{/if}
           {/if}
           {#if ready.views && !phone}
             <div class="row">
-              <label class="field">{text.currents_in_bay}
-                <select value={currents} onchange={(e) => setCurrents(Number((e.target as HTMLSelectElement).value))}>
-                  <option value={1}>{text.currents_mean}</option>
-                  <option value={2}>{text.currents_surface}</option>
-                  <option value={3}>{text.currents_bed}</option>
+              <label class="field" title={text.tip_currents_in_bay}>{text.currents_in_bay}
+                <select value={currents} title={[text.tip_currents_mean, text.tip_currents_surface, text.tip_currents_bed][currents - 1]} onchange={(e) => setCurrents(Number((e.target as HTMLSelectElement).value))}>
+                  <option value={1} title={text.tip_currents_mean}>{text.currents_mean}</option>
+                  <option value={2} title={text.tip_currents_surface}>{text.currents_surface}</option>
+                  <option value={3} title={text.tip_currents_bed}>{text.currents_bed}</option>
                 </select>
               </label>
               {#if currents !== 1}{@render info("currents", text.currents_in_bay, text.currents_note)}{/if}
             </div>
-            {#if currents !== 1}{@render note("currents", text.currents_note)}{/if}
+            {#if currents !== 1}{@render note("currents", text.currents_note, "currents")}{/if}
           {:else if ready.views && phone}
             <span class="unit">{text.currents_not_on_phone}</span>
           {/if}
           <div class="row" role="radiogroup" aria-label={text.flow_as}>
-            <span class="label">{text.flow_as}</span>
-            <label><input type="radio" name="flow" checked={!netFlow} onchange={() => setFlow(false)} /> {text.flow_moment}</label>
-            <label><input type="radio" name="flow" checked={netFlow} onchange={() => setFlow(true)} /> {text.flow_net}</label>
+            <span class="label" title={text.tip_flow_as}>{text.flow_as}</span>
+            <label title={text.tip_flow_moment}><input type="radio" name="flow" title={text.tip_flow_moment} checked={!netFlow} onchange={() => setFlow(false)} /> {text.flow_moment}</label>
+            <label title={text.tip_flow_net}><input type="radio" name="flow" title={text.tip_flow_net} checked={netFlow} onchange={() => setFlow(true)} /> {text.flow_net}</label>
             {#if netFlow}{@render info("flow", text.flow_net, text.flow_net_note)}{/if}
           </div>
-          {#if netFlow}{@render note("flow", text.flow_net_note)}{/if}
+          {#if netFlow}{@render note("flow", text.flow_net_note, "flow")}{/if}
         </div>
       </details>
 
       {#if overlays || floodFile}
         <details open={groupOpen.show} ontoggle={(e) => setGroup("show", e.currentTarget.open)}>
-          <summary>{text.overlays}</summary>
+          <summary title={text.tip_group_show}>{text.overlays}</summary>
           <div class="group">
             <div class="checks">
-              {#if x2}<label><input type="checkbox" checked={showX2} onchange={(e) => toggle("x2", (e.target as HTMLInputElement).checked)} /> {text.overlay_x2}</label>{/if}
-              {#if overlays}<label><input type="checkbox" checked={showStations} onchange={(e) => toggle("stations", (e.target as HTMLInputElement).checked)} /> {text.overlay_stations}</label>{/if}
-              {#if overlays?.landmarks?.length}<label><input type="checkbox" checked={showLandmarks} onchange={(e) => toggle("landmarks", (e.target as HTMLInputElement).checked)} /> {text.overlay_landmarks}</label>{/if}
-              {#if overlays?.structures?.length}<label><input type="checkbox" checked={showStructures} onchange={(e) => toggle("structures", (e.target as HTMLInputElement).checked)} /> {text.overlay_structures}</label>{/if}
-              {#if floodFile}<label><input type="checkbox" checked={showFlood} onchange={(e) => toggleFlood((e.target as HTMLInputElement).checked)} /> {text.overlay_flood}</label>{/if}
+              {#if x2}{@render check(text.overlay_x2, text.tip_x2, showX2, (on) => toggle("x2", on))}{/if}
+              {#if overlays}{@render check(text.overlay_stations, text.tip_stations, showStations, (on) => toggle("stations", on))}{/if}
+              {#if overlays?.landmarks?.length}{@render check(text.overlay_landmarks, text.tip_landmarks, showLandmarks, (on) => toggle("landmarks", on))}{/if}
+              {#if overlays?.structures?.length}{@render check(text.overlay_structures, text.tip_structures, showStructures, (on) => toggle("structures", on))}{/if}
+              {#if floodFile}{@render check(text.overlay_flood, text.tip_flood, showFlood, toggleFlood)}{/if}
             </div>
             {#if catchment}
               <div class="row">
-                <label class="field">{text.catchment}
-                  <select value={catchmentLag === null ? "" : String(catchmentLag)} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setCatchmentLag(v === "" ? null : Number(v)); }}>
-                    <option value="">{text.catchment_off}</option>
-                    {#each catchment.c.lags_h ?? [] as lag}<option value={String(lag)}>{text.catchment_lag.replace("{h}", String(lag))}</option>{/each}
+                <label class="field" title={text.tip_catchment}>{text.catchment}
+                  <select value={catchmentLag === null ? "" : String(catchmentLag)} title={catchmentLag === null ? text.tip_catchment : text.tip_catchment_lag.replace("{h}", String(catchmentLag))} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setCatchmentLag(v === "" ? null : Number(v)); }}>
+                    <option value="" title={text.tip_catchment_off}>{text.catchment_off}</option>
+                    {#each catchment.c.lags_h ?? [] as lag}<option value={String(lag)} title={text.tip_catchment_lag.replace("{h}", String(lag))}>{text.catchment_lag.replace("{h}", String(lag))}</option>{/each}
                   </select>
                 </label>
                 {#if catchmentNote}{@render info("catchment", text.catchment, catchmentNote)}{/if}
               </div>
-              {#if catchmentNote}{@render note("catchment", catchmentNote)}{/if}
+              {#if catchmentNote}{@render note("catchment", catchmentNote, "catchment")}{/if}
             {/if}
             {#if showX2 && x2Now}
               <div class="row">
-                <span class="unit">{#if x2Now.km !== null}{text.x2_at.replace("{km}", x2Now.km.toFixed(1))}{:else}{key(`x2_${x2Now.outside}`)}{/if}</span>
+                <span class="unit">{#if x2Now.km !== null}{text.x2_at.replace("{km}", x2Now.km.toFixed(1))}{:else}{key(`x2_${x2Now.outside}`)}{/if} <a href={helpPage("x2")} target="_blank" rel="noopener" title={text.tip_help}>{text.help_more}</a></span>
                 {#if x2Check}{@render info("x2", text.overlay_x2, x2Check)}{/if}
               </div>
-              {#if x2Check}{@render note("x2", x2Check)}{/if}
+              {#if x2Check}{@render note("x2", x2Check, "x2")}{/if}
             {/if}
             {#if showStations}
               <div class="row"><span class="unit">{text.overlay_stations}</span>{@render info("stations", text.overlay_stations, text.stations_note)}</div>
-              {@render note("stations", text.stations_note)}
+              {@render note("stations", text.stations_note, "stations")}
             {/if}
             {#if showStructures}
               <div class="row">
                 <span class="legend swatches">{#each Object.entries(STRUCTURE_COLOUR) as [k, c]}<span><i style={`background: ${c}`}></i>{key(`structure_${k}`)}</span>{/each}</span>
                 {@render info("structures", text.overlay_structures, text.structures_note)}
               </div>
-              {@render note("structures", text.structures_note)}
+              {@render note("structures", text.structures_note, "structures")}
             {/if}
             {#if floodFile && showFlood}
               {@const floodNote = text.flood_note.replace("{km}", String(Math.round(floodFile.stretch_m / 1000)))}
@@ -1131,13 +1127,13 @@
                 <span class="legend swatches">{#each FLOOD_SHORE as c, k}<span><i style={`background: ${c}`}></i>{key(`flood_cat_${k}`)}</span>{/each}</span>
                 {@render info("flood", text.overlay_flood, floodNote)}
               </div>
-              {@render note("flood", floodNote)}
+              {@render note("flood", floodNote, "flood")}
               {#if floodFile.land?.cells.length}
                 <div class="row">
                   <span class="legend swatches"><span class:alert={landNow > 0}><i class="sq" style={`background: ${FLOOD_LAND}`}></i>{text.flood_land_short}</span></span>
                   {@render info("land", text.flood_land_short, text.flood_land_note, landNow > 0)}
                 </div>
-                {@render note("land", text.flood_land_note)}
+                {@render note("land", text.flood_land_note, "flood")}
               {/if}
             {/if}
           </div>
@@ -1146,13 +1142,13 @@
 
       {#if seabed}
         <details open={groupOpen.seabed} ontoggle={(e) => setGroup("seabed", e.currentTarget.open)}>
-          <summary>{text.seabed}</summary>
+          <summary title={text.tip_group_seabed}>{text.seabed}</summary>
           <div class="group">
             <div class="checks">
-              <label><input type="checkbox" checked={seabedOn.relief} onchange={(e) => toggleSeabed("relief", (e.target as HTMLInputElement).checked)} /> {text.seabed_relief}</label>
-              <label><input type="checkbox" checked={seabedOn.shade} onchange={(e) => toggleSeabed("shade", (e.target as HTMLInputElement).checked)} /> {text.seabed_shade}</label>
-              <label><input type="checkbox" checked={seabedOn.isobaths} onchange={(e) => toggleSeabed("isobaths", (e.target as HTMLInputElement).checked)} /> {text.seabed_isobaths}</label>
-              {#if seabed.model_bed?.features.length}<label><input type="checkbox" checked={seabedOn.model_bed} onchange={(e) => toggleSeabed("model_bed", (e.target as HTMLInputElement).checked)} /> {text.seabed_model_bed}</label>{/if}
+              {@render check(text.seabed_relief, text.tip_seabed_relief, seabedOn.relief, (on) => toggleSeabed("relief", on))}
+              {@render check(text.seabed_shade, text.tip_seabed_shade, seabedOn.shade, (on) => toggleSeabed("shade", on))}
+              {@render check(text.seabed_isobaths, text.tip_seabed_isobaths, seabedOn.isobaths, (on) => toggleSeabed("isobaths", on))}
+              {#if seabed.model_bed?.features.length}{@render check(text.seabed_model_bed, text.tip_seabed_model_bed, seabedOn.model_bed, (on) => toggleSeabed("model_bed", on))}{/if}
             </div>
             {#if seabedOn.relief}
               <span class="legend swatches">{#each seabedLegend(flavor) as [d, c]}<span><i class="sq" style={`background: ${c}`}></i>{d}</span>{/each}<span class="unit">{text.seabed_legend}</span></span>
@@ -1162,7 +1158,7 @@
                 <span class="unit">{depthHere ? depthText(depthHere) : text.seabed_readout_none}</span>
                 {@render info("seabed", text.seabed, text.seabed_note)}
               </div>
-              {@render note("seabed", text.seabed_note)}
+              {@render note("seabed", text.seabed_note, "seabed_relief")}
             {/if}
             {#if seabedOn.model_bed && seabed.model_bed}
               {@const bedNote = text.seabed_model_bed_note.replace("{margin}", String(seabed.model_bed.margin_m))}
@@ -1170,7 +1166,7 @@
                 <span class="legend swatches"><span><i class="sq" style={`background: ${MODEL_BED_COLOUR.deeper}`}></i>{text.seabed_deeper}</span><span><i class="sq" style={`background: ${MODEL_BED_COLOUR.shallower}`}></i>{text.seabed_shallower}</span></span>
                 {@render info("bed", text.seabed_model_bed, bedNote)}
               </div>
-              {@render note("bed", bedNote)}
+              {@render note("bed", bedNote, "seabed_model_bed")}
             {/if}
           </div>
         </details>
@@ -1178,23 +1174,23 @@
 
       {#if charts}
         <details open={groupOpen.charts} ontoggle={(e) => setGroup("charts", e.currentTarget.open)}>
-          <summary>{text.charts}</summary>
+          <summary title={text.tip_group_charts}>{text.charts}</summary>
           <div class="group">
             <div class="checks">
-              {#each chartParts(charts) as cp}<label><input type="checkbox" checked={chartOn[cp]} onchange={(e) => toggleChart(cp, (e.target as HTMLInputElement).checked)} /> {key(`chart_${cp}`)}</label>{/each}
+              {#each chartParts(charts) as cp}{@render check(key(`chart_${cp}`), key(`tip_chart_${cp}`), chartOn[cp], (on) => toggleChart(cp, on))}{/each}
               {#if chartOn.lanes || chartOn.wrecks || chartOn.sanctuary}{@render info("charts", text.charts, text.chart_note)}{/if}
             </div>
-            {#if chartOn.lanes || chartOn.wrecks || chartOn.sanctuary}{@render note("charts", text.chart_note)}{/if}
+            {#if chartOn.lanes || chartOn.wrecks || chartOn.sanctuary}{@render note("charts", text.chart_note, "g-charts")}{/if}
           </div>
         </details>
       {/if}
 
       <details open={groupOpen.style} ontoggle={(e) => setGroup("style", e.currentTarget.open)}>
-        <summary>{text.map_style}</summary>
+        <summary title={text.tip_group_style}>{text.map_style}</summary>
         <div class="group">
           <div class="checks" role="radiogroup" aria-label={text.map_style}>
-            <label><input type="radio" name="map-style" checked={flavor === "dark"} onchange={() => setStyle("dark")} /> {text.map_dark}</label>
-            <label><input type="radio" name="map-style" checked={flavor === "light"} onchange={() => setStyle("light")} /> {text.map_light}</label>
+            <label title={text.tip_map_dark}><input type="radio" name="map-style" title={text.tip_map_dark} checked={flavor === "dark"} onchange={() => setStyle("dark")} /> {text.map_dark}</label>
+            <label title={text.tip_map_light}><input type="radio" name="map-style" title={text.tip_map_light} checked={flavor === "light"} onchange={() => setStyle("light")} /> {text.map_light}</label>
           </div>
         </div>
       </details>
@@ -1250,6 +1246,9 @@
   .drawer[hidden] { display: none; }
   .drawer-head { display: flex; justify-content: space-between; align-items: center; position: sticky; top: -4px; background: var(--ground); margin: -4px -12px 0; padding: 6px 8px 6px 12px; z-index: 1; }
   .drawer-head h2 { font-size: 0.95rem; margin: 0; }
+  .drawer-head .help { margin: 0 8px 0 auto; font-size: 0.78rem; text-decoration: none; border: 1px solid var(--control-edge); background: var(--control); border-radius: 6px; padding: 3px 8px; white-space: nowrap; }
+  .drawer-head .help:hover { text-decoration: underline; }
+  .drawer-head .help:focus-visible { outline: 2px solid var(--chosen-edge); outline-offset: 1px; }
   .close { font-size: 1.1rem; line-height: 1; padding: 2px 8px; }
   details { border-top: 1px solid var(--control); }
   summary { cursor: pointer; font-weight: 600; padding: 8px 0; list-style: none; display: flex; align-items: center; gap: 6px; }

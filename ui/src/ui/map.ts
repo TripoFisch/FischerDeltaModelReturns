@@ -22,7 +22,7 @@ setWorkerUrl(mapWorkerUrl);
 // The basemap is one PMTiles file on our own server, read in pieces (specification 5.1).
 addProtocol("pmtiles", new Protocol().tile);
 import type { Frame } from "../compute-interface/messages";
-import { colour, fade, FLOOD_OVER, FLOOD_WATER } from "./layers";
+import { colour, fade, FLOOD_OVER, FLOOD_WATER, POLLUTANT_STOPS } from "./layers";
 import type { Catchment, MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
 import type { MeshPlace } from "./mesh";
 import type { NetworkPlace } from "./network";
@@ -34,9 +34,6 @@ const MAX_DRAWN_PARCELS = 4000;
 // enough to read the currents, sparse enough that the open coast stays dark at a
 // regional zoom. Zoomed in, every particle is drawn.
 const PX_PER_MESH_PARTICLE = 64;
-
-// Concentration on a log scale; the low end is still a strong colour (spec 8.4).
-const POLLUTANT_STOPS: [number, string][] = [[-6, "#5b2a86"], [-4, "#b5338a"], [-2, "#f26a4f"], [0, "#fde74c"]];
 
 function pollutantColour(certainty: number): ExpressionSpecification {
   return ["interpolate", ["linear"], ["get", "c"], ...POLLUTANT_STOPS.flatMap(([v, h]) => [v, fade(h, certainty)])] as ExpressionSpecification;
@@ -54,7 +51,7 @@ export function whenLoaded(map: Map, fn: () => void): void {
 
 let drawnCertainty = 1;
 let drawnRings = false;
-const RING = paletteColour("--cadmium-signal-light"); // the release ring, in the palette's accent
+export const RING = paletteColour("--cadmium-signal-light"); // the release ring, in the palette's accent
 
 /** The basemap's two styles: dark (the default) and light. */
 export type Flavor = "dark" | "light";
@@ -79,7 +76,7 @@ function basemapStyle(region: string, flavor: Flavor): StyleSpecification {
 }
 
 // Plain water's particles: pale on the dark map, a deep blue on the light one.
-const PLAIN: Record<Flavor, string> = { dark: "#cfe6ff", light: "#1f5f99" };
+export const PLAIN: Record<Flavor, string> = { dark: "#cfe6ff", light: "#1f5f99" };
 
 /** Change the basemap's style and keep everything the app has added: layers
  * marked as under the labels (the seabed, the charts' areas) go back just
@@ -275,6 +272,11 @@ export function addPoolWater(map: Map, id: string, g: NetworkGeometry): void {
   whenLoaded(map, add);
 }
 
+/** Water no reach carries: its dots' grey. */
+export const UNMODELLED = "#8a8f96";
+/** Where the flood tide's water was (#110): from the least of it to the most. */
+export const CATCHMENT: [string, string] = ["#fde68a", "#b91c1c"];
+
 /** Water no reach carries (#117) as small grey dots under the particles, so
  * that it is not taken for dry land, nor for water the model follows. */
 export function addUnmodelledWater(map: Map, w: UnmodelledWater): void {
@@ -291,7 +293,7 @@ export function addUnmodelledWater(map: Map, w: UnmodelledWater): void {
     map.addLayer(
       {
         id: "unmodelled-water", type: "circle", source: "unmodelled-water",
-        paint: { "circle-color": "#8a8f96", "circle-opacity": 0.55, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1, 13, 2.5] },
+        paint: { "circle-color": UNMODELLED, "circle-opacity": 0.55, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1, 13, 2.5] },
       },
       map.getLayer("flow") ? "flow" : undefined,
     );
@@ -320,7 +322,7 @@ export function showCatchment(map: Map, g: MeshGeometry, c: Catchment | null, la
       {
         id: "catchment", type: "circle", source: "catchment",
         paint: {
-          "circle-color": ["interpolate", ["linear"], ["get", "s"], 0, "#fde68a", 1, "#b91c1c"],
+          "circle-color": ["interpolate", ["linear"], ["get", "s"], 0, CATCHMENT[0], 1, CATCHMENT[1]],
           "circle-opacity": 0.7,
           "circle-radius": ["interpolate", ["linear"], ["get", "s"], 0, 2, 1, 7],
         },

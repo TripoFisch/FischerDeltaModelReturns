@@ -34,7 +34,7 @@ export type ChartPart = "lanes" | "wrecks" | "sanctuary";
 const PARTS: Record<ChartPart, string[]> = { lanes: ["lanes", "anchorages", "channel"], wrecks: ["wrecks"], sanctuary: ["sanctuary"] };
 
 // Charts draw traffic schemes and limits in magenta; so do we, a shade for each style.
-const INK: Record<Flavor, { magenta: string; danger: string; quiet: string; teal: string; halo: string; text: string }> = {
+export const CHART_INK: Record<Flavor, { magenta: string; danger: string; quiet: string; teal: string; halo: string; text: string }> = {
   dark: { magenta: "#e07bd0", danger: "#ff6a4d", quiet: "#c7cfd6", teal: "#84bec4", halo: "#10171a", text: "#f2f6f8" },
   light: { magenta: "#a0288f", danger: "#c2320f", quiet: "#4a5660", teal: "#2b7a82", halo: "#f2f6f8", text: "#10171a" },
 };
@@ -47,7 +47,7 @@ const all = (...f: ExpressionSpecification[]) => ["all", ...f] as unknown as Exp
 
 /** Every layer this adds, by toggle, and their paint for each style. */
 function layerSpecs(f: Flavor) {
-  const k = INK[f];
+  const k = CHART_INK[f];
   return {
     lanes: [
       // Areas, under the basemap's roads and names.
