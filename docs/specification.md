@@ -364,7 +364,9 @@ What this adds for the user:
 
 - into the Sacramento: the American from Nimbus Dam, and the Feather from Thermalito, with the Yuba from Englebright Dam and the Bear from below Camp Far West Dam joining it;
 - into the Delta, at the junction where DSM2 takes its inflow: the Mokelumne from Camanche Dam, the Cosumnes from Michigan Bar, the Calaveras from New Hogan Dam, and the San Joaquin, with the Tuolumne from La Grange Dam, the Stanislaus from Goodwin Dam and the Merced from Crocker-Huffman Dam joining it;
-- Cache Creek from Clear Lake, which stops above its settling basin: the Yolo Bypass it drains into is not modelled yet.
+- Cache Creek from Clear Lake, which stopped above its settling basin while the Yolo Bypass it drains into was not modelled; since #187 it runs on through the basin to the Yolo Bypass reach's top at Woodland.
+
+Each river is drawn to where it hands its water on and no further (#187): the Sacramento is routed on to its Freeport gauge but drawn only to DSM2's node 330 in Sacramento, where DWR's grid begins and takes Freeport's flow, so the Delta's channels below it are not drawn twice.
 
 A dam's release is the reach's upstream flow, as Keswick's is. Where USGS has no live gauge, the dam operator's or DWR's station on CDEC serves: Thermalito's total release, Englebright's, Camanche's and New Hogan's outflows, and DWR's river stations. Each such station is placed on the river by the USGS site at the same place, whose field measurements give the channel's shape, or by its own coordinates, checked to lie on the river. The San Joaquin starts above the Merced, not at Friant: below Friant the river is diverted at Mendota Pool and Sack Dam and runs nearly dry, so the water reaching the Merced is not Friant's. Putah Creek waits for a live gauge below the Putah Diversion Dam. A tributary's water joins the river it flows into part way along it (section 7.4).
 

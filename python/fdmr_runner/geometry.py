@@ -9,7 +9,12 @@ Writes REGION_DIR/<reach>.json: the main stem's centreline from the release
 gauge to just past the last main gauge, distance along it ("chainage", m),
 each main gauge's chainage, and where each tributary joins. A reach whose
 region.toml entry gives a `mouth` (lon, lat) runs on to the main stem's point
-nearest it instead, where it hands on to the next reach (`model_length_m`).
+nearest it instead, where it hands on to the next reach (`model_length_m`);
+with `mouth_bridge_m`, a mouth off the main stem (the next reach's top across
+a floodway, #187) is reached by a straight line from that point, if no
+farther than that. A reach whose entry gives a `top` (lon, lat) starts at the
+line's point nearest it, above its release gauge (a river's split, where no
+dam is: `dam` does the same on the national network).
 """
 
 from __future__ import annotations
@@ -116,16 +121,23 @@ def build(region_dir: Path, reach: str, extra_km: float, nldi: NldiAdapter, paus
                 break
         else:
             raise ValueError(f"{reach} does not reach {cfg['joins']}")
+    bridge = None
     if mouth:
         k = math.cos(math.radians(mouth[1]))
         near = min(range(len(line.coords)), key=lambda i: math.hypot((line.coords[i][0] - mouth[0]) * k, line.coords[i][1] - mouth[1]))
         end = line.chainage[near] - start
+        off = math.hypot((line.coords[near][0] - mouth[0]) * k, line.coords[near][1] - mouth[1]) * fdmr_geo.M_PER_DEG
+        if cfg.get("mouth_bridge_m") and off > MAX_SNAP_M:
+            if off > cfg["mouth_bridge_m"]:
+                raise ValueError(f"{reach}'s mouth is {off:.0f} m from its main stem, beyond its mouth_bridge_m")
+            bridge = off
     coords, chainage = [], []
     for xy, s in zip(line.coords, line.chainage):
         s -= start
         if 0 <= s <= end:
             coords.append([round(xy[0], 6), round(xy[1], 6)])
             chainage.append(round(s, 1))
+    bridged = bridge_to(coords, chainage, mouth, bridge)
     return {
         "reach": reach,
         "source": "USGS NLDI, NHDPlus main stem",
@@ -137,7 +149,20 @@ def build(region_dir: Path, reach: str, extra_km: float, nldi: NldiAdapter, paus
         **({"dam": cfg["dam"]} if cfg.get("dam") else {}),
         "tributary_joins_m": {k: round(v, 1) for k, v in sorted(joins.items(), key=lambda kv: kv[1])},
         **({"model_length_m": chainage[-1]} if mouth else {}),
+        **({"bridged_gaps": bridged} if bridged else {}),
     }
+
+
+def bridge_to(coords: list[list[float]], chainage: list[float], mouth, off: float | None) -> list[dict]:
+    """The line carried on straight from its last point to `mouth`, `off` m
+    away, when `off` is given: the mouth's point and chainage appended, and
+    the crossing as a bridged gap ({lon, lat, m}, where it starts)."""
+    if not off:
+        return []
+    start = coords[-1]
+    coords.append([round(mouth[0], 6), round(mouth[1], 6)])
+    chainage.append(round(chainage[-1] + off, 1))
+    return [{"lon": start[0], "lat": start[1], "m": round(off, 1)}]
 
 
 def along(coords: list[tuple[float, float]]) -> list[float]:
@@ -154,7 +179,8 @@ def build_from_line(region_dir: Path, reach: str, coords: list[tuple[float, floa
     (outside the United States, where there is no NLDI): each release and main
     gauge placed at the line's point nearest its coordinates (`lon`, `lat` in
     region.toml), checked to lie within `max_snap_m`; the reach runs from its
-    release gauge to the line's end, or to the point nearest its `mouth`."""
+    release gauge, or from the point nearest its `top`, to the line's end, or
+    to the point nearest its `mouth`."""
     region = load_region(region_dir)
     cfg = next((r for r in region.reaches if r["id"] == reach), {})
     chain_m = along(coords)
@@ -175,6 +201,11 @@ def build_from_line(region_dir: Path, reach: str, coords: list[tuple[float, floa
         at[g.site] = chain_m[i]
     release = next(g for g in gauges if g.role == "release")
     start = at[release.site]
+    if cfg.get("top"):
+        i, off = nearest(*cfg["top"])
+        if off > max_snap_m:
+            raise ValueError(f"{reach}'s top is {off:.0f} m from the line: check its coordinates or the line")
+        start = chain_m[i]
     end = chain_m[-1]
     if cfg.get("mouth"):
         end = chain_m[nearest(*cfg["mouth"])[0]]
@@ -189,7 +220,8 @@ def build_from_line(region_dir: Path, reach: str, coords: list[tuple[float, floa
         "reach": reach, "source": source, "built": time.strftime("%Y-%m-%d", time.gmtime()),
         "length_m": out_s[-1], "coords": out_c, "chainage_m": out_s,
         "gauges_m": {k: round(v - start, 1) for k, v in sorted(at.items(), key=lambda kv: kv[1])},
-        "tributary_joins_m": {}, **({"model_length_m": out_s[-1]} if cfg.get("mouth") else {}),
+        "tributary_joins_m": {}, **({"top": cfg["top"]} if cfg.get("top") else {}),
+        **({"model_length_m": out_s[-1]} if cfg.get("mouth") else {}),
     }
 
 
@@ -230,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
 
         ln = cfg["line"]
         rel = next(g for g in load_region(args.region).gauges_for(args.reach) if g.role == "release")
-        coords = line_between(osm.ways(ln["names"], tuple(ln["bbox"])), (rel.lon, rel.lat), tuple(ln["end"]))
+        coords = line_between(osm.ways(ln["names"], tuple(ln["bbox"])), tuple(cfg.get("top") or (rel.lon, rel.lat)), tuple(ln["end"]))
         out = build_from_line(Path(args.region), args.reach, coords, f"OpenStreetMap waterways {', '.join(ln['names'])}; {osm.ATTRIBUTION}",
                               max_snap_m=ln.get("max_snap_m", MAX_SNAP_M))
         out["licence"] = "ODbL 1.0: this line is derived from OpenStreetMap"
@@ -247,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
         ln = cfg["line"]
         rel = next(g for g in load_region(args.region).gauges_for(args.reach) if g.role == "release")
         bridges: list = []
-        coords = line_between(pdok.sections(ln["names"]), (rel.lon, rel.lat), tuple(ln["end"]),
+        coords = line_between(pdok.sections(ln["names"]), tuple(cfg.get("top") or (rel.lon, rel.lat)), tuple(ln["end"]),
                                    join_m=ln.get("join_m", 25.0), bridges=bridges)
         out = build_from_line(Path(args.region), args.reach, coords, f"Rijkswaterstaat NWB Vaarwegen {', '.join(ln['names'])}; {pdok.ATTRIBUTION}",
                               max_snap_m=ln.get("max_snap_m", MAX_SNAP_M))

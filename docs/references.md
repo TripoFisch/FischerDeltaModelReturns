@@ -1608,7 +1608,7 @@ Used in:
 - `regions/rhine-meuse/blocks/pannerdensch.toml:24`: channel = { file = "region.toml", at = "gauges[reach=pannerdensch].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/region.toml:59`: Huyskens and Barneveld's 1994 calibration (ref:huyskens1994), before Room
-- `regions/rhine-meuse/region.toml:266`: ref:huyskens1994: table 3.24; tables 3.18 and 3.22).
+- `regions/rhine-meuse/region.toml:282`: ref:huyskens1994: table 3.24; tables 3.18 and 3.22).
 
 ## iho_s57
 
@@ -1717,7 +1717,7 @@ Used in:
 
 - `python/fdmr_adapters/top10nl.py:13`: References: ref:pdok_top10nl (references.toml).
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
-- `regions/rhine-meuse/region.toml:161`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
+- `regions/rhine-meuse/region.toml:177`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
 
 ## kadlec2016
 
@@ -2019,7 +2019,7 @@ Checked: The dissertation read (pp. 24 and 31), 27 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/blocks/putah.toml:25`: channel = { file = "region.toml", at = "gauges[reach=putah].channel", source = "ref:mcconnell2023" }
-- `regions/sf-bay-delta/region.toml:673`: Lower Putah Creek's channel (McConnell 2023, ref:mcconnell2023, UC Davis):
+- `regions/sf-bay-delta/region.toml:688`: Lower Putah Creek's channel (McConnell 2023, ref:mcconnell2023, UC Davis):
 
 ## mcenroe1985
 
@@ -2072,19 +2072,19 @@ Used in:
 - `regions/sf-bay-delta/blocks/yuba.toml:22`: line = { file = "yuba.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/yuba.toml:23`: bed_slope = { file = "region.toml", at = "reaches[id=yuba].bed_slope", unit = "1", source = "ref:nhdplus" }
 - `regions/sf-bay-delta/region.toml:13`: bed_slope = 3.56e-4   # NHDPlus V2 slope, length-weighted over 257 flowlines, 411.5 km down from COMID 2495224 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
-- `regions/sf-bay-delta/region.toml:54`: bed_slope = 7.70e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 36.5 km down from COMID 948021150 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
-- `regions/sf-bay-delta/region.toml:64`: bed_slope = 2.66e-4   # NHDPlus V2 slope, length-weighted over 98 flowlines, 95.3 km down from COMID 7972411 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
-- `regions/sf-bay-delta/region.toml:76`: bed_slope = 1.97e-3   # NHDPlus V2 slope, length-weighted over 112 flowlines, 37.7 km down from COMID 8062589 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
-- `regions/sf-bay-delta/region.toml:84`: bed_slope = 9.29e-4   # NHDPlus V2 slope, length-weighted over 10 flowlines, 19.3 km down from COMID 948020363 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
-- `regions/sf-bay-delta/region.toml:92`: bed_slope = 5.04e-4   # NHDPlus V2 slope, length-weighted over 16 flowlines, 61.7 km down from COMID 3953347 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
-- `regions/sf-bay-delta/region.toml:100`: bed_slope = 9.95e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 56.4 km down from COMID 20192498 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
-- `regions/sf-bay-delta/region.toml:109`: bed_slope = 2.28e-3   # NHDPlus V2 slope, length-weighted over 44 flowlines, 69.2 km down from COMID 17067102 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
-- `regions/sf-bay-delta/region.toml:118`: bed_slope = 1.49e-4   # NHDPlus V2 slope, length-weighted over 58 flowlines, 76.8 km down from COMID 2829236 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
-- `regions/sf-bay-delta/region.toml:132`: bed_slope = 8.60e-4   # NHDPlus V2 slope, length-weighted over 60 flowlines, 85.4 km down from COMID 2823750 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
-- `regions/sf-bay-delta/region.toml:141`: bed_slope = 7.99e-4   # NHDPlus V2 slope, length-weighted over 56 flowlines, 92.4 km down from COMID 348551 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give no
-- `regions/sf-bay-delta/region.toml:150`: bed_slope = 8.96e-4   # NHDPlus V2 slope, length-weighted over 35 flowlines, 82.7 km down from COMID 2824488 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
-- `regions/sf-bay-delta/region.toml:159`: bed_slope = 3.15e-3   # NHDPlus V2 slope, length-weighted over 110 flowlines, 123.3 km down from COMID 8009269 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
-- `regions/sf-bay-delta/region.toml:192`: bed_slope = 8.34e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 42.9 km down from COMID 948020626 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
+- `regions/sf-bay-delta/region.toml:62`: bed_slope = 7.70e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 36.5 km down from COMID 948021150 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
+- `regions/sf-bay-delta/region.toml:72`: bed_slope = 2.66e-4   # NHDPlus V2 slope, length-weighted over 98 flowlines, 95.3 km down from COMID 7972411 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
+- `regions/sf-bay-delta/region.toml:84`: bed_slope = 1.97e-3   # NHDPlus V2 slope, length-weighted over 112 flowlines, 37.7 km down from COMID 8062589 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
+- `regions/sf-bay-delta/region.toml:92`: bed_slope = 9.29e-4   # NHDPlus V2 slope, length-weighted over 10 flowlines, 19.3 km down from COMID 948020363 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
+- `regions/sf-bay-delta/region.toml:100`: bed_slope = 5.04e-4   # NHDPlus V2 slope, length-weighted over 16 flowlines, 61.7 km down from COMID 3953347 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
+- `regions/sf-bay-delta/region.toml:108`: bed_slope = 9.95e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 56.4 km down from COMID 20192498 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
+- `regions/sf-bay-delta/region.toml:117`: bed_slope = 2.28e-3   # NHDPlus V2 slope, length-weighted over 44 flowlines, 69.2 km down from COMID 17067102 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
+- `regions/sf-bay-delta/region.toml:126`: bed_slope = 1.49e-4   # NHDPlus V2 slope, length-weighted over 58 flowlines, 76.8 km down from COMID 2829236 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
+- `regions/sf-bay-delta/region.toml:140`: bed_slope = 8.60e-4   # NHDPlus V2 slope, length-weighted over 60 flowlines, 85.4 km down from COMID 2823750 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
+- `regions/sf-bay-delta/region.toml:149`: bed_slope = 7.99e-4   # NHDPlus V2 slope, length-weighted over 56 flowlines, 92.4 km down from COMID 348551 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give no
+- `regions/sf-bay-delta/region.toml:158`: bed_slope = 8.96e-4   # NHDPlus V2 slope, length-weighted over 35 flowlines, 82.7 km down from COMID 2824488 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
+- `regions/sf-bay-delta/region.toml:167`: bed_slope = 3.15e-3   # NHDPlus V2 slope, length-weighted over 110 flowlines, 123.3 km down from COMID 8009269 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
+- `regions/sf-bay-delta/region.toml:207`: bed_slope = 8.34e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 42.9 km down from COMID 948020626 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
 - `regions/sf-bay-delta/virtual_gauges.toml:31`: outlet = { comid = 24703576 }   # NHDPlus V2 (ref:nhdplus), unnamed there; it leaves the Calaveras's own channel by a side path, so only its own land counts
 - `regions/sf-bay-delta/virtual_gauges.toml:33`: join_km = 59.9   # where its flowline meets the Calaveras's main stem (NHDPlus V2, ref:nhdplus; tools/validation/storm_inflow)
 - `regions/sf-bay-delta/virtual_gauges.toml:39`: outlet = { comid = 3952113 }   # NHDPlus V2 (ref:nhdplus): Laguna Creek and the land beside it, 397 km2 divergence-routed
@@ -2862,7 +2862,7 @@ Used in:
 - `regions/rhine-meuse/blocks/maas.toml:22`: line = { file = "maas.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/region.toml:82`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
-- `regions/rhine-meuse/region.toml:153`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
+- `regions/rhine-meuse/region.toml:163`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
 - `regions/sf-bay-delta/bay.toml:112`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
 - `regions/sf-bay-delta/dsm2.toml:498`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 - `tools/seabed.py:22`: Which pixels are water comes from the basemap's own OpenStreetMap water (ref:osm; the
@@ -3051,7 +3051,7 @@ Used in:
 - `regions/rhine-meuse/blocks/tidal.toml:25`: salt = { file = "tidal.toml", at = "salt", source = ["ref:rws_ddapi", "tools/validation/rhine_meuse_tidal"], note = "the dispersion length empirical, as Manning's n" }
 - `regions/rhine-meuse/blocks/waal.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=waal]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/region.toml:5`: from Rijkswaterstaat's open data (ref:rws_ddapi; fdmr_adapters.rws).
-- `regions/rhine-meuse/region.toml:163`: stations about the gauge with no weir between (ref:rws_ddapi), the median
+- `regions/rhine-meuse/region.toml:179`: stations about the gauge with no weir between (ref:rws_ddapi), the median
 - `tools/validation/checks.toml:55`: data = "Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)"
 - `tools/validation/checks.toml:67`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
 - `tools/validation/checks.toml:79`: data = "Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)"
@@ -3569,7 +3569,7 @@ Checked: Read by the model runner along the Yolo reach's line, 28 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/blocks/yolo.toml:23`: bed_slope = { file = "region.toml", at = "reaches[id=yolo].bed_slope", unit = "1", source = "ref:usgs3dep" }
-- `regions/sf-bay-delta/region.toml:169`: bed_slope = 1.1e-4   # the Toe Drain's water surface from 3.89 m at its top to 1.23 m at its foot over 23.4 km, USGS 3DEP elevations along the reach's line (ref:usgs3dep, read 28 Nov 2026). The DEM is
+- `regions/sf-bay-delta/region.toml:184`: bed_slope = 1.1e-4   # the Toe Drain's water surface from 3.89 m at its top to 1.23 m at its foot over 23.4 km, USGS 3DEP elevations along the reach's line (ref:usgs3dep, read 28 Nov 2026). The DEM is
 - `tools/catchments.py:23`: (ref:usgs3dep) at the points;
 - `tools/catchments.py:221`: "USGS 3DEP 1 arc-second (ref:usgs3dep); Weather Service points (ref:nws_api)", "catchments": {}}
 
@@ -3815,8 +3815,8 @@ Used in:
 - `regions/rhine-meuse/blocks/nederrijn.toml:26`: groyne_fields = { file = "region.toml", at = "reaches[id=nederrijn].groyne_fields", source = "ref:vanmazijk1996" }
 - `regions/rhine-meuse/blocks/waal.toml:26`: groyne_fields = { file = "region.toml", at = "reaches[id=waal].groyne_fields", source = "ref:vanmazijk1996" }
 - `regions/rhine-meuse/region.toml:71`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
-- `regions/rhine-meuse/region.toml:89`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
-- `regions/rhine-meuse/region.toml:102`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
+- `regions/rhine-meuse/region.toml:96`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
+- `regions/rhine-meuse/region.toml:112`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
 - `tools/validation/checks.toml:31`: data = "June 1991 rhodamine release, Bimmen to Vuren (Waal) and Hagestein (Lek), digitized from ref:vanmazijk1996 Figs 4.4.20-4.4.21"
 - `tools/validation/checks.toml:43`: data = "15 reach-releases on the Waal, Nederrijn-Lek and IJssel, 1986-1991, ref:vanmazijk1996 Tables 4.4.6-4.4.7"
 - `tools/validation/rhine_dye/README.md:64`: Data** (van Mazijk 1996, ref:vanmazijk1996, read from the scan):
@@ -3834,7 +3834,7 @@ Checked: The report read: section 3.4 and table 3.5, 29 Nov 2026
 Used in:
 
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
-- `regions/rhine-meuse/region.toml:290`: ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis
+- `regions/rhine-meuse/region.toml:306`: ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis
 
 ## vanrijn1984
 
@@ -3874,10 +3874,10 @@ Used in:
 - `regions/rhine-meuse/blocks/nederrijn.toml:25`: channel = { file = "region.toml", at = "gauges[reach=nederrijn].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/pannerdensch.toml:24`: channel = { file = "region.toml", at = "gauges[reach=pannerdensch].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
-- `regions/rhine-meuse/region.toml:117`: bed_slope = 0.88e-4   # the Boven-Rijn's bed slope (Visser 2000, ref:visser2000, p. 51, citing Rijkswaterstaat 2000): one gauge only, so the slope its gauges cannot give (#79)
-- `regions/rhine-meuse/region.toml:127`: bed_slope = 0.73e-4   # the Pannerdensch Kanaal's bed slope (Visser 2000, ref:visser2000, p. 47): one gauge only (#79)
-- `regions/rhine-meuse/region.toml:186`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
-- `regions/rhine-meuse/region.toml:263`: The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,
+- `regions/rhine-meuse/region.toml:127`: bed_slope = 0.88e-4   # the Boven-Rijn's bed slope (Visser 2000, ref:visser2000, p. 51, citing Rijkswaterstaat 2000): one gauge only, so the slope its gauges cannot give (#79)
+- `regions/rhine-meuse/region.toml:137`: bed_slope = 0.73e-4   # the Pannerdensch Kanaal's bed slope (Visser 2000, ref:visser2000, p. 47): one gauge only (#79)
+- `regions/rhine-meuse/region.toml:202`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
+- `regions/rhine-meuse/region.toml:279`: The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,
 
 ## vreugdenhil1994
 

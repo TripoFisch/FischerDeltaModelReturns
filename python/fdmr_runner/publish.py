@@ -64,6 +64,28 @@ def stamp(t: str) -> int:
     return int(datetime.strptime(t, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).timestamp())
 
 
+DRAWN_TO_WITHIN_M = 1000.0  # a reach's `drawn_to` point must lie this close to its line (FDMR's choice: a node of another model's grid beside the river)
+
+
+def drawn_elements(line: Centreline, elements: list[model.Element], drawn_to: list[float] | None) -> int:
+    """How many of a river reach's elements, from its top, are published and
+    drawn (#187): all of them, or, where the region gives the reach a
+    `drawn_to` point (region.toml), those down to the element holding the
+    line's point nearest it. A reach routed on to a gauge that lies below
+    the place it hands its water over (another model's inflow junction,
+    above the gauge whose flow that model takes) stops there, so the water
+    the next reach carries is not drawn twice; its parcels leave the last
+    element there and are handed over."""
+    if not drawn_to:
+        return len(elements)
+    from fdmr_plugins.river_routing.centreline import nearest
+
+    s, off = nearest(line, drawn_to[0], drawn_to[1])
+    if off > DRAWN_TO_WITHIN_M:
+        raise ValueError(f"drawn_to {drawn_to} is {off:.0f} m from the reach's line")
+    return next((i + 1 for i, e in enumerate(elements) if s < e.end), len(elements))
+
+
 def element_lines(line: Centreline, elements: list[model.Element], max_points: int = 16) -> list[list[list[float]]]:
     """A short polyline per element, for drawing: its ends and up to `max_points` points between."""
     out = []
@@ -343,15 +365,17 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
         print(f"{reach}: temperature FAILED {e}", flush=True)
         if problems is not None:
             problems.append({"step": f"{reach} temperature", "error": str(e)[:300]})
+    # Routed to its last gauge, published and drawn only to where it hands its water over (#187).
+    k = drawn_elements(line, field.elements, next((r.get("drawn_to") for r in region.reaches if r["id"] == reach), None))
     if done is not None:
         import numpy as np
 
-        done[reach] = (np.array([row[-1] for row in field.flow]), None if temperature is None else temperature[:, -1])
+        done[reach] = (np.array([row[k - 1] for row in field.flow]), None if temperature is None else temperature[:, k - 1])
 
     (cdir / reach).mkdir(parents=True, exist_ok=True)
-    els = field.elements
-    widths = element_widths(field, records)
-    fickian = element_fickian(field, records, slopes)
+    all_widths = element_widths(field, records)
+    els, widths = field.elements[:k], all_widths[:k]
+    fickian = element_fickian(field, records, slopes)[:k]
     (cdir / "geometry" / f"{reach}.json").write_text(json.dumps({
         "reach": reach,
         "dims": 1,
@@ -365,8 +389,11 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
     import numpy as np
 
     # Each field as one array, read a day at a time below (#35).
-    arrays = {id(m): np.asarray(m, dtype=float) for m in (field.flow, field.area, field.velocity, dispersion, lateral, storage)
+    arrays = {id(m): np.asarray(m, dtype=float)[:, :k] for m in (field.flow, field.area, field.velocity, dispersion, lateral, storage)
               if m is not None}
+    if temperature is not None:
+        temperature = np.asarray(temperature)[:, :k]
+        temp_source = None if temp_source is None else np.asarray(temp_source)[:, :k]
     lengths = np.array([e.length for e in els])
     for name, d0, i0, i1 in river_days(t0, end, n):
         flat = lambda m: arrays[id(m)][i0:i1].ravel().tolist()  # noqa: E731  (step by step, every element)
@@ -400,7 +427,8 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
         "certainty": certainty,
         **({"quality_fields": ["temperature"], "temperature_checks": temp_checks} if temperature is not None else {}),
         **({"source_fields": {"temperature": "temperature_source"}} if temp_source is not None else {}),
-        **({"swot_checks": sw} if (sw := swot_checks(region_dir, store, reach, line, els, widths, now)) else {}),
+        # Against the whole routed reach, drawn or not: a check of the routing.
+        **({"swot_checks": sw} if (sw := swot_checks(region_dir, store, reach, line, field.elements, all_widths, now)) else {}),
         "assumptions": assumed,
     }
     return entry, [(src, x[1]) for src, x in issues if x], readings

@@ -165,7 +165,8 @@ def check_points(region_dir: Path, cdir: Path, index: dict, store: Store) -> lis
         if x is None:
             continue
         els = json.loads((cdir / "geometry" / f"{g.reach}.json").read_text(encoding="utf-8"))["elements"]
-        k = next((i for i, e in enumerate(els) if e["start_m"] <= x < e["end_m"]), len(els) - 1 if x >= els[-1]["end_m"] - 1 else None)
+        # A gauge below where the reach is drawn to (region.toml `drawn_to`, #187) is not on it.
+        k = next((i for i, e in enumerate(els) if e["start_m"] <= x < e["end_m"]), len(els) - 1 if abs(x - els[-1]["end_m"]) <= 1 else None)
         if k is not None:
             points.append({"reach": g.reach, "source": g.source, "site": g.site, "parameter": g.parameter,
                            "field": "flow", "element": k, "name": g.name})
