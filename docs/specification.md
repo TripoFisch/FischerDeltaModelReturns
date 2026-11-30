@@ -167,6 +167,7 @@ Two pages per region, beside its map and linked from the map's header (issue #13
   - For each process, the law it uses, which can be changed to another the maths register allows for that kind of water.
   - Every value, shown with its source; editing one marks it as a departure.
   - Where each port's inputs come from.
+  Below the block (#177), any part can be picked, in either layout or by a search box (a name, "channel 121", "node 330"), and shows what it is and its own values, read-only: a network's channel (its number, length, width, Manning's n, dispersion length, bed at each end, and its two junctions), a junction (the channels it joins, its pools, exports and gates), a pool (its area and bottom), a river's element (its place along the river, width and shape). Every interface between blocks (region.toml `[[handoffs]]`) is drawn as its own mark, labelled with its kind and place, and picking one shows what crosses it, by the block contract's ports on each side. A join whose two reaches' drawn ends lie more than 2 km apart, or where one runs on past the other, is flagged. Editing a part, and carving one out as a block of its own, is #178.
   Beside the blocks are events, which change no block and run only as a what-if (#130): a dam's release set to a flow over a time, and an island's levee breached.
   What anyone can do with the edits, all in their own browser:
   - save them as a what-if file (docs/format.md, "Model edits");

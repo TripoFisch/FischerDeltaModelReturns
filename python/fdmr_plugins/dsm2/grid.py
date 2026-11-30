@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 FT = 0.3048
@@ -91,9 +91,10 @@ def load(shapefile_prefix: str, channels: Sequence[tuple[int, int, int, float]],
 
 
 def geometry(reach: str, channels: Sequence[Channel], nodes: dict[int, tuple[float, float]], max_points: int = 24,
-             widths: Sequence[float] | None = None) -> dict:
+             widths: Sequence[float] | None = None, params: Sequence[dict] | None = None) -> dict:
     """The published geometry of a network reach (docs/format.md). `widths`:
-    each channel's water-surface width, m, in `channels` order (`read_widths`)."""
+    each channel's water-surface width, m, in `channels` order (`read_widths`).
+    `params`: each channel's own values (`read_params`), in the same order."""
     def thin(line):
         if len(line) <= max_points:
             return line
@@ -107,7 +108,8 @@ def geometry(reach: str, channels: Sequence[Channel], nodes: dict[int, tuple[flo
         "network": True,
         "elements": [
             {"id": c.number, "up": c.up, "down": c.down, "start_m": 0.0, "end_m": round(c.length_m, 1),
-             **({"width_m": round(widths[i], 1)} if widths is not None else {})}
+             **({"width_m": round(widths[i], 1)} if widths is not None else {}),
+             **(params[i] if params is not None else {})}
             for i, c in enumerate(channels)
         ],
         "nodes": [{"id": n, "lon": nodes[n][0], "lat": nodes[n][1]} for n in used if n in nodes],
@@ -124,6 +126,45 @@ class Extras:
     stage_nodes: list[int]  # junctions where the sea sets the water level
     flow_nodes: list[int]  # junctions where a river or boundary flow enters or leaves
     external: list[dict]  # {name, node | pool}: every external flow, in HYDRO's order
+    gates: list[dict] = field(default_factory=list)  # {name, node, channel | pool}: every gate, in HYDRO's order
+
+
+def read_gates(tidefile: Path) -> list[dict]:
+    """Every gate in HYDRO's input echo: its name, the junction it stands at,
+    and the channel end or reservoir it closes (fdmr_plugins.dsm2.network
+    reads the same table to run them)."""
+    import h5py
+
+    with h5py.File(tidefile, "r") as f:
+        if "hydro/input/gate" not in f:
+            return []
+        rows = f["hydro/input/gate"][:]
+    name = lambda b: b.decode().strip() if isinstance(b, bytes) else str(b).strip()  # noqa: E731
+    out = []
+    for g in rows:
+        on = name(g["from_obj"]).lower()
+        at = name(g["from_identifier"])
+        out.append({"name": name(g["name"]), "node": int(g["to_node"]),
+                    **({"channel": int(at)} if on == "channel" else {"pool": at.lower()})})
+    return out
+
+
+def read_params(tidefile: Path) -> list[dict]:
+    """Each channel's own values, in HYDRO's order, for the published geometry
+    (#177): `manning`, Manning's n; `dispersion_m`, DWR's dispersion length
+    (QUAL's lambda, K = lambda |u|; ft in HYDRO's table); and `bottom_m`, the
+    bed's elevation at its upstream and downstream ends (ft in the tidefile)."""
+    import h5py
+
+    with h5py.File(tidefile, "r") as f:
+        t = f["hydro/input/channel"][:]
+        order = [int(n) for n in f["hydro/geometry/channel_number"][:]]
+        bottom = f["hydro/geometry/channel_bottom"][:]  # (2, channels), ft, in HYDRO's order
+    by_number = {int(r["chan_no"]): r for r in t}
+    return [{"manning": round(float(by_number[n]["manning"]), 4),
+             "dispersion_m": round(float(by_number[n]["dispersion"]) * FT, 1),
+             "bottom_m": [round(float(bottom[0][i]) * FT, 2), round(float(bottom[1][i]) * FT, 2)]}
+            for i, n in enumerate(order)]
 
 
 def read_extras(tidefile: Path) -> Extras:
@@ -142,7 +183,7 @@ def read_extras(tidefile: Path) -> Extras:
         for r in f["hydro/geometry/qext"][:]:
             at = name(r["attach_obj_name"])
             ext.append({"name": name(r["name"]), "node": int(at)} if int(r["attached_obj_type"]) == 2 else {"name": name(r["name"]), "pool": at})
-    return Extras(pools, links, stage, flow_nodes, ext)
+    return Extras(pools, links, stage, flow_nodes, ext, read_gates(tidefile))
 
 
 def add_extras(geo: dict, extras: Extras, nodes: dict[int, tuple[float, float]], exports: dict[str, str],
@@ -176,6 +217,7 @@ def add_extras(geo: dict, extras: Extras, nodes: dict[int, tuple[float, float]],
         {"name": e["name"], "label": exports[e["name"]], **({"node": e["node"]} if "node" in e else {"pool": e["pool"]})}
         for e in extras.external if e["name"] in exports
     ]
+    geo["gates"] = extras.gates
     return geo
 
 

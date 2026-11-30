@@ -200,9 +200,10 @@ export interface LineGeometry {
 
 /** A channel network (dims 1, `network`: true). Junctions are by id. */
 export interface NetworkGeometry {
-  /** `width_m`: the channel's mean water-surface width. */
-  elements: { id: number; up: number; down: number; end_m: number; width_m?: number }[];
-  nodes: { id: number; lon: number; lat: number; kind?: string }[];
+  /** `width_m`: the channel's mean water-surface width. `manning`, `dispersion_m`, `bottom_m` (up and down ends): the
+   * channel's own values, where published (#177). `name`: the network's own name for it, where it has one. */
+  elements: { id: number; up: number; down: number; start_m?: number; end_m: number; width_m?: number; name?: string; manning?: number; dispersion_m?: number; bottom_m?: [number, number] }[];
+  nodes: { id: number; lon: number; lat: number; kind?: string; name?: string }[];
   lines: [number, number][][];
   /** `lon`, `lat`: where the pool lies, if published. `points`: places spread
    * evenly over its mapped water, if published. */
@@ -210,6 +211,8 @@ export interface NetworkGeometry {
     id: string;
     nodes: number[];
     area_m2: number;
+    /** Its bottom's elevation, m. */
+    bottom_m?: number;
     lon?: number;
     lat?: number;
     points?: [number, number][];
@@ -217,7 +220,9 @@ export interface NetworkGeometry {
     outline?: [number, number][][];
   }[];
   links?: { pool: string; node: number }[];
-  exports?: { name: string; node?: number; pool?: string }[];
+  exports?: { name: string; label?: string; node?: number; pool?: string }[];
+  /** Each gate at its junction, and the channel end or pool it closes (#177); listed and empty: no gates. */
+  gates?: { name: string; node: number; channel?: number; pool?: string }[];
 }
 
 /** A triangular mesh (dims 2). */

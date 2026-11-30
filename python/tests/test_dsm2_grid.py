@@ -68,6 +68,45 @@ def test_geometry_carries_channel_widths_when_given():
     assert g["elements"][0]["width_m"] == 123.4
 
 
+def _tidefile(path):
+    """A tidefile's channel table, bed, and gate table, as HYDRO echoes them: channels in HYDRO's order 7, 3."""
+    import h5py
+    import numpy as np
+
+    ch = np.array([(3, 1000.0, 0.025, 1200.0, 20, 21), (7, 500.0, 0.032, 800.0, 21, 22)],
+                  dtype=[("chan_no", "i4"), ("length", "f8"), ("manning", "f8"), ("dispersion", "f8"), ("upnode", "i4"), ("downnode", "i4")])
+    gate = np.array([(b"delta_cross_channel", b"channel", b"7", 21), (b"clifton_court_gate", b"reservoir", b"CLIFTON_COURT", 72)],
+                    dtype=[("name", "S32"), ("from_obj", "S16"), ("from_identifier", "S32"), ("to_node", "i4")])
+    with h5py.File(path, "w") as f:
+        f.create_dataset("hydro/input/channel", data=ch)
+        f.create_dataset("hydro/geometry/channel_number", data=np.array([7, 3]))
+        f.create_dataset("hydro/geometry/channel_bottom", data=np.array([[-10.0, -4.0], [-12.0, -6.0]]))  # (2, channels), ft
+        f.create_dataset("hydro/input/gate", data=gate)
+
+
+def test_each_channel_carries_its_own_manning_dispersion_and_bed(tmp_path):
+    _tidefile(tmp_path / "hydro.h5")
+    p = grid.read_params(tmp_path / "hydro.h5")
+    # HYDRO's order, channel 7 first; dispersion and bed from feet.
+    assert p[0] == {"manning": 0.032, "dispersion_m": 243.8, "bottom_m": [-3.05, -3.66]}
+    assert p[1] == {"manning": 0.025, "dispersion_m": 365.8, "bottom_m": [-1.22, -1.83]}
+    ch = [grid.Channel(7, 21, 22, 152.4, [(0.0, 0.0), (0.01, 0.0)])]
+    g = grid.geometry("net", ch, {21: (0.0, 0.0), 22: (0.01, 0.0)}, params=p[:1])
+    assert g["elements"][0]["manning"] == 0.032 and g["elements"][0]["bottom_m"] == [-3.05, -3.66]
+
+
+def test_gates_are_listed_at_their_junctions(tmp_path):
+    _tidefile(tmp_path / "hydro.h5")
+    assert grid.read_gates(tmp_path / "hydro.h5") == [
+        {"name": "delta_cross_channel", "node": 21, "channel": 7},
+        {"name": "clifton_court_gate", "node": 72, "pool": "clifton_court"},
+    ]
+    ex = grid.Extras(pools=[], links=[], stage_nodes=[], flow_nodes=[], external=[], gates=grid.read_gates(tmp_path / "hydro.h5"))
+    ch = [grid.Channel(7, 21, 22, 152.4, [(0.0, 0.0), (0.01, 0.0)])]
+    nodes = {21: (0.0, 0.0), 22: (0.01, 0.0)}
+    assert grid.add_extras(grid.geometry("net", ch, nodes), ex, nodes, {})["gates"][0]["channel"] == 7
+
+
 def test_a_pool_carries_its_centre_when_given():
     ex = grid.Extras(pools=[{"id": "fore", "area_m2": 1e6, "bottom_m": -2.0}], links=[{"pool": "fore", "node": 10}],
                      stage_nodes=[], flow_nodes=[], external=[])

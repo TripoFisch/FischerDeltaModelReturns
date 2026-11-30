@@ -158,7 +158,9 @@ def geometry(reach: str, cfg: dict, built: dict, mean_level: np.ndarray) -> tupl
         elements.append({"id": k + 1, "name": c["id"], "up": ids[c["from"]], "down": ids[c["to"]], "start_m": 0.0,
                          "end_m": c["length_m"], "width_m": round(float(np.mean(widths)), 1)})
         lines.append(c["coords"])
-    return {"reach": reach, "dims": 1, "network": True, "elements": elements, "nodes": nodes, "lines": lines}, ids
+    # Each gate at the junction on its network side (#177): the sluices, or a barrier shut only in storms.
+    gates = [{"name": g["id"], "node": ids[g["from"]]} for g in cfg.get("gates", []) if g.get("from") in ids]
+    return {"reach": reach, "dims": 1, "network": True, "elements": elements, "nodes": nodes, "lines": lines, "gates": gates}, ids
 
 
 def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:

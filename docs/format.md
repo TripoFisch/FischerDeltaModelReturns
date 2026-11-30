@@ -196,6 +196,7 @@ A channel network, such as a tidal delta, is many short channels meeting at junc
 - `up` and `down` are junction ids. Flow is positive from `up` to `down`.
 - `start_m` is 0 and `end_m` is the channel's length.
 - `width_m` (optional) is the channel's mean water-surface width: for DSM2, each of its cross-sections' width at the channel's mean wetted area over the run's last week, averaged along it. A reader spreads the channel's flow particles across it, and seeds them evenly over the water's surface, as on a mesh, so that particles are as dense on both sides of a join.
+- `manning`, `dispersion_m` and `bottom_m` (optional, issue #177) are the channel's own values in the flow source, for the model editor to show: Manning's n; the dispersion length, m (DWR's per-channel lambda, a dispersion coefficient K = lambda |u|); and the bed's elevation at the upstream and downstream ends, m, on the level's datum. A network whose every channel shares one value publishes none, and its block's descriptor gives it.
 - `nodes` gives each junction's position. A junction may carry a `kind`:
   - `stage_boundary` is where the sea sets the level; water leaving there goes to sea;
   - `flow_boundary` is where a river or boundary flow enters or leaves.
@@ -213,6 +214,7 @@ A network may also have pools: well-mixed bodies of water, such as flooded islan
 - A pool may carry `points`, places spread evenly over its mapped water, and `outline`, that water's outline (rings of longitude and latitude, simplified to within 15 m), so a reader draws what is in the pool on its water, and the water itself where a basemap shows land (a flooded island the basemap predates).
 - `links` lists every pool's connections to junctions. Their order is the order of the link field file below.
 - `exports` names the external flows that are exports: water pumped out of the network. Each sits at a `node` or in a `pool`.
+- `gates` (optional, issue #177) lists the network's gates, for the model editor to show: each with its `name`, the junction it stands at (`node`), and the `channel` end or `pool` it closes, where it closes one. A network with `gates` and none listed has no gates.
 
 Each day of a network reach then has two more field files beside `<day>.fdf`:
 

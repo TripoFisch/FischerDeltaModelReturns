@@ -21,6 +21,8 @@
   import { graph as toGraph, relax, type Graph } from "./schematic";
   import Schematic from "./Schematic.svelte";
   import Version from "../Version.svelte";
+  import { handoffPlaces, interfaces, parseKey, partBounds, partKey, partShape, search, searchIndex, tomlNumber, type Found, type Handoff, type Iface, type PartRef, type Reach } from "./parts";
+  import { describe, ifaceLabel, placeShort, type Every } from "./describe";
 
   setWorkerUrl(mapWorkerUrl);
 
@@ -41,7 +43,19 @@
   // Geographic, or the schematic graph for dense parts.
   let layout = $state<"map" | "graph">("map");
   let schematic = $state<Graph | null>(null);
-  let reachGeoms: { block: string; kind: string; g: LineGeometry | NetworkGeometry | MeshGeometry }[] = [];
+  let reaches: Reach[] = [];
+  // Below the block (#177): the part picked, the interfaces between blocks, and the search.
+  let part = $state<PartRef | null>(null);
+  let ifaces = $state<Iface[]>([]);
+  let kinds = $state<Record<string, { channels?: string; pools?: Record<string, string> }>>({});
+  let found = $state<Found[]>([]);
+  let searchIdx: Found[] = [];
+  let query = $state("");
+  let searchOpen = $state(false);
+  let active = $state(0);
+  let focus = $state<{ key: string; n: number } | null>(null);
+  let hoverText = $state<string | null>(null);
+  let every = $state<Every>({});
   // The owner's key for sending a what-if to the runner: kept in this browser only, never sent anywhere else.
   const KEY = "fdmr-owner-key";
   let ownerKey = $state(localStorage.getItem(KEY) ?? "");
@@ -79,6 +93,10 @@
 
   const regionBlocks = $derived(blocks?.regions[region]?.blocks ?? []);
   const block = $derived(regionBlocks.find((b) => b.id === selected) ?? null);
+  const picked = $derived(part ? partKey(part) : null);
+  const desc = $derived(part ? describe(part, reaches, ifaces, regionBlocks, blocks, t, kinds, every) : null);
+  const labels = $derived(new Map(ifaces.map((i) => [i.id, ifaceLabel(i, t)])));
+  const unjoined = $derived(ifaces.filter((i) => i.gap_km !== undefined || i.overlap_km !== undefined));
   // A block edited, or the reach whose dam release an event sets.
   const reachBlock = $derived(new Map(regionBlocks.filter((b) => b.reach).map((b) => [b.reach!, b.id])));
   const edited = $derived(new Set(Object.values(edits).flatMap((e) => (!isScenario(e) ? [e.block] : e.change === "dam-release" ? [reachBlock.get(e.reach) ?? ""] : []))));
@@ -86,19 +104,58 @@
 
   // The palette's instrument colours: the model in Dolphin grey on Obsidian,
   // the block picked in Reticle Glow, a block edited in Cadmium.
-  const C = { ground: "#10171a", line: "#8e99a0", node: "#525d64", mesh: "#84bec4", pick: "#97c798", edit: "#fa742a" };
+  // Interfaces in Dolphin 100, their joins in Dolphin 300, a join whose ends do not meet in Cadmium Signal.
+  const C = { ground: "#10171a", line: "#8e99a0", node: "#525d64", mesh: "#84bec4", pick: "#97c798", edit: "#fa742a", iface: "#e3e8eb", join: "#b4bec4", warn: "#d4501e" };
+  const FONT = ["Noto Sans Regular"];
   const extent = new Map<string, [number, number, number, number]>();
   // Room for the left column, the drawer and the bar at the foot.
   const PAD = { top: 40, bottom: 150, left: 400, right: 60 };
+  /** Room for the panels on this screen: on a phone the left column is hidden, and the drawer takes the foot. */
+  const pad = () => (innerWidth > 760 ? { ...PAD, right: Math.min(470, innerWidth / 3) } : { top: 40, bottom: Math.min(360, innerHeight / 2), left: 20, right: 20 });
   function pickBlock(id: string) {
     selected = id;
+    part = null;
     const b = extent.get(id);
-    if (map && b) map.fitBounds(b, { padding: { ...PAD, right: Math.min(470, innerWidth / 3) }, maxZoom: 12, duration: 600 });
+    if (map && b) map.fitBounds(b, { padding: pad(), maxZoom: 12, duration: 600 });
+  }
+  /** Pick a part (#177): it and its block, and bring it into view in either layout. */
+  function pickPart(p: PartRef, zoom = true) {
+    part = p;
+    selected = p.type === "interface" ? null : (reaches.find((r) => r.id === p.reach)?.block ?? null);
+    if (!zoom) return;
+    focus = { key: partKey(p), n: (focus?.n ?? 0) + 1 };
+    const b = partBounds(p, reaches, ifaces);
+    if (map && b && layout === "map") {
+      const span = Math.max(b[2] - b[0], b[3] - b[1]);
+      map.fitBounds(span < 1e-4 ? [b[0] - 0.01, b[1] - 0.01, b[2] + 0.01, b[3] + 0.01] : b, { padding: pad(), maxZoom: p.type === "node" ? 13.5 : 13, duration: 600 });
+    }
+  }
+  function pickFound(f: Found) {
+    searchOpen = false;
+    if (f.part) pickPart(f.part);
+    else if (f.block) pickBlock(f.block);
+  }
+  function searchKey(e: KeyboardEvent) {
+    if (e.key === "ArrowDown") active = Math.min(found.length - 1, active + 1);
+    else if (e.key === "ArrowUp") active = Math.max(0, active - 1);
+    else if (e.key === "Escape") searchOpen = false;
+    else if (e.key === "Enter" && found[active]) pickFound(found[active]);
+    else return;
+    e.preventDefault();
+  }
+  $effect(() => {
+    found = search(searchIdx, query);
+    active = 0;
+  });
+  function unpick() {
+    selected = null;
+    part = null;
   }
   const BASE = own("");
 
+  // With a part picked, its block is drawn only a shade lighter, so the part itself stands out in Reticle Glow.
   function colourBy(normal: string): ExpressionSpecification {
-    return ["case", ["==", ["get", "block"], selected ?? ""], C.pick, ["in", ["get", "block"], ["literal", [...edited]]], C.edit, normal] as unknown as ExpressionSpecification;
+    return ["case", ["==", ["get", "block"], selected ?? ""], part ? C.join : C.pick, ["in", ["get", "block"], ["literal", [...edited]]], C.edit, normal] as unknown as ExpressionSpecification;
   }
   function restyle() {
     if (!map?.getLayer("lines")) return;
@@ -111,7 +168,13 @@
   $effect(() => {
     void selected;
     void edited;
+    void part;
     restyle();
+  });
+  // The part picked, drawn over the model.
+  $effect(() => {
+    const shape = part ? partShape(part, reaches, ifaces) : null;
+    (map?.getSource("picked") as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features: shape ? [{ type: "Feature", geometry: shape, properties: {} }] : [] });
   });
   $effect(() => {
     if (editsLoaded) localStorage.setItem(store(), JSON.stringify(edits));
@@ -123,11 +186,12 @@
     settleRegion(Object.keys(b?.regions ?? {}));
     edits = JSON.parse(localStorage.getItem(store()) ?? "{}");
     editsLoaded = true;
-    const ix = await json<{ cycle: string; model_version: ModelVersion; release?: string; reaches: { id: string; kind?: string; dims?: number }[]; handoffs?: { from: string; to: string; at_m?: number }[] }>(data("current/index.json"));
+    const ix = await json<{ cycle: string; model_version: ModelVersion; release?: string; reaches: { id: string; kind?: string; dims?: number }[]; handoffs?: Handoff[]; places?: string }>(data("current/index.json"));
     blocks = b;
     index = ix;
     resumeJob();
-    void loadEvents(ix);
+    const regionToml = await text(`region-data/${region}/region.toml`);
+    void loadEvents(ix, regionToml);
     if (!b || !b.regions[region]) {
       problem = t("editor_no_blocks");
       return;
@@ -138,9 +202,16 @@
     }
     const byReach = new Map(b.regions[region].blocks.filter((x) => x.reach).map((x) => [x.reach!, x.id]));
     const geoms = await Promise.all(ix.reaches.map(async (r) => [r, await json<LineGeometry | NetworkGeometry | MeshGeometry>(data(`current/geometry/${r.id}.json`))] as const));
+    // The kind of place each network's channels and pools are (places.json, #32), where published.
+    if (ix.places) kinds = (await json<{ reaches?: typeof kinds }>(data(`current/${ix.places}`)))?.reaches ?? {};
     const feats: Feature[] = [];
-    for (const [r, g] of geoms) if (g && byReach.has(r.id)) feats.push(...features(byReach.get(r.id)!, r.kind ?? "", g));
-    reachGeoms = geoms.filter(([r, g]) => g && byReach.has(r.id)).map(([r, g]) => ({ block: byReach.get(r.id)!, kind: r.kind ?? "", g: g! }));
+    for (const [r, g] of geoms) if (g && byReach.has(r.id)) feats.push(...features(byReach.get(r.id)!, r.id, r.kind ?? "", g));
+    reaches = geoms.filter(([r, g]) => g && byReach.has(r.id)).map(([r, g]) => ({ id: r.id, block: byReach.get(r.id)!, kind: r.kind ?? "", g: g! }));
+    // The interfaces between blocks (#177): the region's handoffs, as index.json publishes them.
+    ifaces = interfaces(ix.handoffs ?? [], reaches, handoffPlaces(regionToml ?? ""), b.regions[region].blocks);
+    searchIdx = searchIndex(reaches, ifaces, b.regions[region].blocks, { block: t("editor_search_block"), channel: t("editor_search_channel"), node: t("editor_search_node"), pool: t("editor_search_pool"), iface: t("editor_search_iface") });
+    found = search(searchIdx, query);
+    void loadEvery(b.regions[region].blocks);
     // Each block's extent, to fit the view to it when it is picked, and the whole model's.
     for (const [r, g] of geoms) {
       const id = byReach.get(r.id);
@@ -153,45 +224,122 @@
     const whole: [number, number, number, number] | undefined = all.length
       ? [Math.min(...all.map((b) => b[0])), Math.min(...all.map((b) => b[1])), Math.max(...all.map((b) => b[2])), Math.max(...all.map((b) => b[3]))]
       : undefined;
+    // Each interface's marks: a point where it is (its label there), the line it runs along, and the join drawn from the giving reach's end.
+    const marks: GeoJSON.Feature[] = [];
+    for (const i of ifaces) {
+      const flagged = i.gap_km !== undefined || i.overlap_km !== undefined;
+      const place = placeShort(i.place);
+      const label = (flagged ? "⚠ " : "") + ifaceLabel(i, t) + (place ? `\n${place}` : "");
+      for (const m of i.marks) {
+        const props = { iface: i.id, flagged, label: m.export ? `${ifaceLabel(i, t)}: ${m.export}` : label };
+        marks.push({ type: "Feature", geometry: { type: "Point", coordinates: m.at }, properties: { ...props, what: "mark" } });
+        if (m.geometry.type === "MultiLineString") marks.push({ type: "Feature", geometry: m.geometry, properties: { ...props, what: "line" } });
+        if (m.join) marks.push({ type: "Feature", geometry: { type: "LineString", coordinates: m.join }, properties: { ...props, what: "join" } });
+      }
+    }
     map = new MapLibre({
       container: mapEl,
       style: { version: 8, glyphs: `${BASE}basemap/assets/fonts/{fontstack}/{range}.pbf`, sources: {}, layers: [{ id: "ground", type: "background", paint: { "background-color": C.ground } }] },
       bounds: whole,
-      fitBoundsOptions: { padding: PAD },
+      fitBoundsOptions: { padding: innerWidth > 760 ? PAD : { top: 150, bottom: 140, left: 10, right: 10 } },
       attributionControl: false,
     });
     map.on("load", () => {
       const m = map!;
       m.addSource("model", { type: "geojson", data: { type: "FeatureCollection", features: feats } });
-      const part = (...p: string[]) => ["in", ["get", "part"], ["literal", p]] as unknown as ExpressionSpecification;
-      m.addLayer({ id: "mesh-fill", type: "fill", source: "model", filter: part("mesh", "pool"), paint: { "fill-color": C.mesh, "fill-opacity": 0.04 } });
-      m.addLayer({ id: "mesh-wire", type: "line", source: "model", filter: part("mesh"), paint: { "line-color": C.mesh, "line-width": 0.4, "line-opacity": 0.32 } });
-      m.addLayer({ id: "pools", type: "line", source: "model", filter: part("pool"), paint: { "line-color": C.mesh, "line-width": 1 } });
+      m.addSource("ifaces", { type: "geojson", data: { type: "FeatureCollection", features: marks } });
+      m.addSource("picked", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      const isPart = (...p: string[]) => ["in", ["get", "part"], ["literal", p]] as unknown as ExpressionSpecification;
+      const what = (w: string) => ["==", ["get", "what"], w] as unknown as ExpressionSpecification;
+      const warn = (normal: string) => ["case", ["get", "flagged"], C.warn, normal] as unknown as ExpressionSpecification;
+      const zoomed = (a: number, b: number) => ["interpolate", ["linear"], ["zoom"], 7, a, 12, b] as unknown as ExpressionSpecification;
+      m.addLayer({ id: "mesh-fill", type: "fill", source: "model", filter: isPart("mesh", "pool"), paint: { "fill-color": C.mesh, "fill-opacity": 0.04 } });
+      m.addLayer({ id: "mesh-wire", type: "line", source: "model", filter: isPart("mesh"), paint: { "line-color": C.mesh, "line-width": 0.4, "line-opacity": 0.32 } });
+      m.addLayer({ id: "pools", type: "line", source: "model", filter: isPart("pool"), paint: { "line-color": C.mesh, "line-width": 1 } });
       m.addLayer({
-        id: "lines", type: "line", source: "model", filter: part("river", "channel", "canal"), layout: { "line-join": "round", "line-cap": "round" },
+        id: "lines", type: "line", source: "model", filter: isPart("river", "channel", "canal"), layout: { "line-join": "round", "line-cap": "round" },
         paint: {
           "line-color": C.line,
           "line-width": ["interpolate", ["linear"], ["zoom"], 7, ["match", ["get", "part"], "river", 1.6, 0.9], 12, ["match", ["get", "part"], "river", 3, 2]] as unknown as ExpressionSpecification,
           "line-dasharray": ["match", ["get", "part"], "canal", ["literal", [2, 1]], ["literal", [1, 0]]] as unknown as ExpressionSpecification,
         },
       });
-      m.addLayer({ id: "nodes", type: "circle", source: "model", filter: part("node"), paint: { "circle-color": C.node, "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 1, 12, 3] as unknown as ExpressionSpecification } });
+      m.addLayer({ id: "nodes", type: "circle", source: "model", filter: isPart("node"), paint: { "circle-color": C.node, "circle-radius": zoomed(1, 3) } });
+      // Every pool as a ring where it lies, so the ones with no mapped outline can be seen and picked too.
+      m.addLayer({ id: "pool-points", type: "circle", source: "model", filter: isPart("pool-point"), paint: { "circle-color": C.mesh, "circle-opacity": 0.25, "circle-radius": zoomed(3.5, 7), "circle-stroke-color": C.mesh, "circle-stroke-width": 1.2 } });
+      // The interfaces (#177): joins dashed, lines along a mesh's edge, and a mark with its label at each.
+      m.addLayer({ id: "iface-joins", type: "line", source: "ifaces", filter: what("join"), paint: { "line-color": warn(C.join), "line-width": 1.6, "line-dasharray": [3, 2] } });
+      m.addLayer({ id: "iface-lines", type: "line", source: "ifaces", filter: what("line"), layout: { "line-cap": "round" }, paint: { "line-color": warn(C.iface), "line-width": 3, "line-opacity": 0.85 } });
+      m.addLayer({ id: "picked-fill", type: "fill", source: "picked", filter: ["==", ["geometry-type"], "Polygon"] as unknown as ExpressionSpecification, paint: { "fill-color": C.pick, "fill-opacity": 0.35 } });
+      m.addLayer({ id: "picked-line", type: "line", source: "picked", filter: ["!=", ["geometry-type"], "Point"] as unknown as ExpressionSpecification, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": C.pick, "line-width": 5 } });
+      m.addLayer({ id: "picked-point", type: "circle", source: "picked", filter: ["==", ["geometry-type"], "Point"] as unknown as ExpressionSpecification, paint: { "circle-color": C.pick, "circle-radius": 8, "circle-stroke-color": C.ground, "circle-stroke-width": 2 } });
+      m.addLayer({ id: "iface-points", type: "circle", source: "ifaces", filter: what("mark"), paint: { "circle-color": warn(C.iface), "circle-radius": zoomed(4.5, 7), "circle-stroke-color": C.ground, "circle-stroke-width": 1.5 } }, "picked-fill");
+      m.addLayer({
+        id: "iface-labels", type: "symbol", source: "ifaces", filter: what("mark"),
+        layout: { "text-field": ["get", "label"], "text-font": FONT, "text-size": 11, "text-offset": [0.8, 0], "text-anchor": "left", "text-max-width": 18, "text-optional": true },
+        paint: { "text-color": warn(C.iface), "text-halo-color": C.ground, "text-halo-width": 1.5 },
+      });
       // A wide, invisible line over the thin ones, so a channel is easy to pick.
-      m.addLayer({ id: "hit", type: "line", source: "model", filter: part("river", "channel", "canal"), paint: { "line-color": "#000", "line-opacity": 0, "line-width": 12 } });
+      m.addLayer({ id: "hit", type: "line", source: "model", filter: isPart("river", "channel", "canal"), paint: { "line-color": "#000", "line-opacity": 0, "line-width": 12 } }, "iface-joins");
       restyle();
       drawing = false;
-      const at = (p: { x: number; y: number }) => {
-        const f = m.queryRenderedFeatures([[p.x - 4, p.y - 4], [p.x + 4, p.y + 4]], { layers: ["hit", "nodes", "pools", "mesh-fill"] })[0];
-        return (f?.properties as { block?: string } | undefined)?.block ?? null;
+      // The part under the pointer: an interface first, then a junction, a pool, a channel or element, and a mesh last.
+      const order = ["iface-points", "iface-lines", "nodes", "pool-points", "hit", "iface-joins", "pools", "mesh-fill"];
+      const at = (pt: { x: number; y: number }) => {
+        const fs = m.queryRenderedFeatures([[pt.x - 5, pt.y - 5], [pt.x + 5, pt.y + 5]], { layers: order });
+        fs.sort((a, b) => order.indexOf(a.layer.id) - order.indexOf(b.layer.id));
+        const pr = (fs[0]?.properties ?? {}) as { block?: string; key?: string; iface?: string };
+        const p: PartRef | null = pr.iface ? { type: "interface", id: pr.iface } : pr.key ? parseKey(pr.key) : null;
+        return { block: pr.block ?? null, part: p, text: p ? partText(p, pr.block) : pr.block ? blockName(pr.block) : null };
       };
-      m.on("click", (e) => (selected = at(e.point)));
-      m.on("mousemove", (e) => {
-        hover = at(e.point);
-        m.getCanvas().style.cursor = hover ? "pointer" : "";
+      m.on("click", (e) => {
+        const hit = at(e.point);
+        if (hit.part) pickPart(hit.part, false);
+        else {
+          part = null;
+          selected = hit.block;
+        }
       });
-      void (m.getSource("model") as GeoJSONSource);
+      m.on("mousemove", (e) => {
+        const hit = at(e.point);
+        hover = hit.block;
+        hoverText = hit.text;
+        m.getCanvas().style.cursor = hit.text ? "pointer" : "";
+      });
+      // A part picked before the map was ready: draw it now (the effect that draws it runs again).
+      if (part) part = { ...part };
     });
   });
+
+  /** What a network's block sets once for every channel, where its geometry gives no channel its own (Rhine–Meuse:
+   * one Manning's n, one dispersion length): from its descriptor, or the section of the region's file it names. */
+  async function loadEvery(list: Block[]) {
+    const out: Every = {};
+    for (const r of reaches) {
+      const blk = list.find((x) => x.id === r.block);
+      if (!blk || !("nodes" in r.g)) continue;
+      const num = (name: string) => blk.values.find((v) => v.name === name && typeof v.value === "number")?.value as number | undefined;
+      const e: Every[string] = { manning: num("manning"), dispersion_m: num("dispersion_m") };
+      const holder = blk.values.find((v) => v.file?.endsWith(".toml") && v.at && /\bdispersion_m\b/.test(v.summary ?? ""));
+      if (e.dispersion_m === undefined && holder?.file && holder.at) {
+        const file = await text(holder.file.replace(/^regions\//, "region-data/"));
+        if (file) e.dispersion_m = tomlNumber(file, holder.at, "dispersion_m");
+      }
+      out[r.id] = e;
+    }
+    every = out;
+  }
+
+  /** A part's short name, for the pointer's label. */
+  function partText(p: PartRef, block?: string): string {
+    if (p.type === "interface") return labels.get(p.id) ?? p.id;
+    const g = reaches.find((x) => x.id === p.reach)?.g;
+    const of = block ? `${blockName(block)}: ` : "";
+    if (p.type === "channel" && g && "nodes" in g) return of + t("editor_part_channel", { id: g.elements[p.index]?.id ?? "" });
+    if (p.type === "node") return of + t("editor_part_node", { id: p.id });
+    if (p.type === "pool") return of + p.id.replace(/_/g, " ");
+    return of + t("editor_part_element", { i: p.index + 1 });
+  }
 
   // --- Edits ----------------------------------------------------------------------------------
 
@@ -269,12 +417,27 @@
     saved = t("editor_saved", { name });
   }
   function showGraph() {
-    if (!schematic && reachGeoms.length) {
-      const g = toGraph(reachGeoms);
+    if (!schematic && reaches.length) {
+      const g = toGraph(reaches, ifaces);
       relax(g);
       schematic = g;
     }
     layout = "graph";
+    if (part) focus = { key: partKey(part), n: (focus?.n ?? 0) + 1 };
+  }
+  function showMap() {
+    layout = "map";
+    const b = part ? partBounds(part, reaches, ifaces) : null;
+    if (map && b) map.fitBounds(b, { padding: pad(), maxZoom: 13, duration: 0 });
+  }
+  /** One of the region's own settings files (region-data/), as text. */
+  async function text(p: string): Promise<string | null> {
+    try {
+      const r = await fetch(own(p), { cache: "no-store" });
+      return r.ok ? await r.text() : null;
+    } catch {
+      return null;
+    }
   }
   function download(name: string, text: string, type: string) {
     const url = URL.createObjectURL(new Blob([text], { type }));
@@ -302,17 +465,8 @@
   }
   // --- Events (#130) ---------------------------------------------------------------------------
   /** What the region lets a what-if do to it: its release reaches (region.toml) and its islands (islands.toml). */
-  async function loadEvents(ix: { cycle?: string; handoffs?: { from: string; to: string; at_m?: number }[] } | null) {
-    const text = async (p: string) => {
-      try {
-        const r = await fetch(own(p), { cache: "no-store" });
-        return r.ok ? await r.text() : null;
-      } catch {
-        return null;
-      }
-    };
-    const [rt, it, list] = await Promise.all([
-      text(`region-data/${region}/region.toml`),
+  async function loadEvents(ix: { cycle?: string; handoffs?: Handoff[] } | null, rt: string | null) {
+    const [it, list] = await Promise.all([
       text(`region-data/${region}/islands.toml`),
       json<{ whatifs?: { id: string; title: string; finished?: string; edits?: number }[] }>(data("whatif/index.json")),
     ]);
@@ -444,7 +598,8 @@
 <div class="editor">
   <div class="map" bind:this={mapEl} class:hidden={layout === "graph"}></div>
   {#if layout === "graph" && schematic}
-    <Schematic graph={schematic} {selected} {edited} colours={C} right={selected ? Math.min(450, innerWidth / 3) : 0} onpick={(b) => (selected = b)} onhover={(b) => (hover = b)} />
+    <Schematic graph={schematic} {selected} {picked} {edited} colours={C} {labels} {focus} right={(selected || part) && innerWidth > 760 ? Math.min(450, innerWidth / 3) : 0}
+      onpick={(b, p) => (p ? pickPart(p, false) : ((part = null), (selected = b)))} onhover={(text) => (hoverText = text)} />
   {/if}
 
   <div class="left" style:bottom={`${footHeight + 22}px`}>
@@ -459,11 +614,33 @@
       {/each}
     </nav>
     <div class="layout" role="radiogroup" aria-label={t("editor_layout")}>
-      <button role="radio" aria-checked={layout === "map"} class:on={layout === "map"} onclick={() => (layout = "map")}>{t("editor_layout_map")}</button>
+      <button role="radio" aria-checked={layout === "map"} class:on={layout === "map"} onclick={showMap}>{t("editor_layout_map")}</button>
       <button role="radio" aria-checked={layout === "graph"} class:on={layout === "graph"} disabled={drawing} onclick={showGraph}>{t("editor_layout_graph")}</button>
     </div>
     {#if index?.release || index?.model_version}<p class="release"><Version release={index.release} version={index.model_version} /></p>{/if}
+    <div class="search">
+      <input type="search" bind:value={query} placeholder={t("editor_search_placeholder")} aria-label={t("editor_search_placeholder")} disabled={drawing}
+        role="combobox" aria-expanded={searchOpen && found.length > 0} aria-controls="editor-found" aria-autocomplete="list"
+        onfocus={() => (searchOpen = true)} oninput={() => (searchOpen = true)} onkeydown={searchKey} />
+      {#if searchOpen && query.trim()}
+        {#if found.length}
+          <ul class="found" id="editor-found" role="listbox">
+            {#each found as f, i}
+              <li role="option" aria-selected={i === active}>
+                <button class:on={i === active} onclick={() => pickFound(f)} onmouseenter={() => (active = i)}>{f.label}<small>{f.what}</small></button>
+              </li>
+            {/each}
+          </ul>
+        {:else if !drawing}
+          <p class="hint none">{t("editor_search_none")}</p>
+        {/if}
+      {/if}
+    </div>
     {#if problem}<p class="problem">{problem}</p>{:else if drawing}<p>{t("editor_drawing")}</p>{:else if layout === "graph"}<p>{t("editor_graph_note")}</p>{/if}
+    {#if unjoined.length}
+      <p class="unjoined">⚠ {t("editor_unjoined", { n: unjoined.length })}
+        {#each unjoined as i, k}<button class="link" onclick={() => pickPart({ type: "interface", id: i.id })}>{i.from} → {i.to}</button>{k < unjoined.length - 1 ? ", " : ""}{/each}</p>
+    {/if}
   </header>
 
   <nav class="list card" aria-label={t("editor_blocks")}>
@@ -477,6 +654,19 @@
         </li>
       {/each}
     </ul>
+    {#if ifaces.length}
+      <h2 class="ifaces">{t("editor_ifaces", { n: ifaces.length })}</h2>
+      <p class="hint">{t("editor_ifaces_hint")}</p>
+      <ul>
+        {#each ifaces as i (i.id)}
+          <li>
+            <button class:on={picked === `iface:${i.id}`} class:flag={i.gap_km !== undefined || i.overlap_km !== undefined} onclick={() => pickPart({ type: "interface", id: i.id })}>
+              {i.gap_km !== undefined || i.overlap_km !== undefined ? "⚠ " : ""}{i.from} → {i.to}<small>{t(`editor_iface_${i.kind}_short`)}</small>
+            </button>
+          </li>
+        {/each}
+      </ul>
+    {/if}
   </nav>
 
   {#if releasable.length || breachable.length || runs.length}
@@ -525,13 +715,48 @@
   {/if}
   </div>
 
-  {#if hover && hover !== selected}
+  {#if hoverText}
+    <p class="hovering">{hoverText}</p>
+  {:else if hover && hover !== selected}
     <p class="hovering">{blockName(hover)}</p>
   {/if}
 
-  {#if block}
-    <aside class="drawer" aria-label={block.name ?? block.id}>
-      <button class="close" onclick={() => (selected = null)} aria-label={t("editor_close")}>×</button>
+  {#if block || desc}
+    <aside class="drawer" aria-label={desc?.title ?? block?.name ?? block?.id} style:bottom={`${footHeight + 22}px`}>
+      <button class="close" onclick={unpick} aria-label={t("editor_close")}>×</button>
+      {#if desc}
+        <section class="part">
+          <p class="kicker">{t(part?.type === "interface" ? "editor_iface_picked" : "editor_part_picked")}</p>
+          <h2>{desc.title}</h2>
+          <p class="meta">{desc.sub}</p>
+          <dl class="rows">
+            {#each desc.rows as r}
+              <div class:missing={r.missing} class:warn={r.warn}>
+                <dt>{r.label}</dt>
+                <dd>
+                  {#if r.links?.length}{#each r.links as l}<button class="chip" onclick={() => pickPart(l.part)}>{l.text}</button>{/each}{/if}
+                  {#if r.value}<span>{r.value}</span>{/if}
+                </dd>
+              </div>
+            {/each}
+          </dl>
+          <p class="hint">{t("editor_part_readonly")}</p>
+        </section>
+      {/if}
+      {#if block}
+        {#if desc}
+          <details class="whole">
+            <summary>{t("editor_part_block", { name: block.name ?? block.id })}</summary>
+            {@render blockBody(block)}
+          </details>
+        {:else}
+          {@render blockBody(block)}
+        {/if}
+      {/if}
+    </aside>
+  {/if}
+
+  {#snippet blockBody(block: Block)}
       <h2>{block.name ?? block.id}</h2>
       <p class="meta">{block.type}, {block.dims}D{block.kind ? `, ${block.kind}` : ""}.
         <a href={sourceLink(block.file).href}>{block.file}</a></p>
@@ -610,8 +835,7 @@
           </div>
         {/each}
       {/if}
-    </aside>
-  {/if}
+  {/snippet}
 
   <footer class="bar card" bind:clientHeight={footHeight}>
     <div class="count">
@@ -726,7 +950,7 @@
   .list button.on { border-left-color: var(--reticle-glow); background: rgba(151, 199, 152, 0.12); }
   .list button.edited { border-left-color: var(--cadmium-signal-light); }
   .hovering { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: var(--ground-veil); padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.85rem; margin: 0; pointer-events: none; }
-  .drawer { position: absolute; top: 12px; right: 12px; bottom: 130px; width: min(27rem, calc(100% - 24px)); overflow-y: auto; background: var(--ground-veil-strong); border: 1px solid var(--dolphin-600); border-radius: 8px; padding: 0.9rem 1rem 1.2rem; }
+  .drawer { position: absolute; top: 12px; right: 12px; width: min(27rem, calc(100% - 24px)); overflow-y: auto; background: var(--ground-veil-strong); border: 1px solid var(--dolphin-600); border-radius: 8px; padding: 0.9rem 1rem 1.2rem; }
   .drawer h2 { font-size: 1.1rem; margin: 0 2rem 0.3rem 0; }
   .drawer h3 { margin-top: 1.3rem; }
   .close { position: absolute; top: 0.5rem; right: 0.6rem; font-size: 1.3rem; background: none; border: 0; color: var(--ink-muted); cursor: pointer; }
@@ -763,9 +987,34 @@
   .link { font: inherit; background: none; border: 0; padding: 0; color: var(--link-on-dark); cursor: pointer; text-decoration: underline; }
   .x { background: none; border: 0; color: var(--ink-muted); cursor: pointer; }
   button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--chosen-edge); outline-offset: 1px; }
+  .search { position: relative; margin: 0.45rem 0 0.2rem; }
+  .search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 0.84rem; background: var(--dolphin-600); color: var(--ink); border: 1px solid var(--dolphin-500); border-radius: 6px; padding: 0.3rem 0.5rem; }
+  .found { position: absolute; z-index: 3; left: 0; right: 0; top: calc(100% + 2px); list-style: none; margin: 0; padding: 0.2rem 0; background: var(--ground); border: 1px solid var(--dolphin-500); border-radius: 6px; max-height: 18rem; overflow-y: auto; }
+  .found button { width: 100%; text-align: left; font: inherit; font-size: 0.82rem; color: var(--ink); background: transparent; border: 0; padding: 0.3rem 0.6rem; cursor: pointer; display: flex; justify-content: space-between; gap: 0.6rem; }
+  .found button small { color: var(--ink-muted); font-size: 0.72rem; text-align: right; }
+  .found button.on { background: var(--dolphin-600); }
+  .hint.none { margin: 0.3rem 0 0; }
+  .unjoined { color: var(--warn-on-dark) !important; font-size: 0.78rem !important; margin: 0.4rem 0 0 !important; }
+  .unjoined .link { color: var(--warn-on-dark); }
+  .list h2.ifaces { margin-top: 0.8rem; }
+  .list button.flag { color: var(--warn-on-dark); }
+  .part { border-bottom: 1px solid var(--dolphin-600); padding-bottom: 0.6rem; margin-bottom: 0.6rem; }
+  .kicker { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--reticle-glow); margin: 0 0 0.2rem; }
+  .rows { margin: 0.5rem 0; display: grid; gap: 0.15rem; }
+  .rows > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.6rem; font-size: 0.8rem; padding: 0.22rem 0; border-top: 1px solid rgba(53, 64, 71, 0.6); }
+  .rows dt { color: var(--ink-muted); }
+  .rows dd { margin: 0; overflow-wrap: anywhere; line-height: 1.4; }
+  .rows .missing dd { color: var(--dolphin-400); font-style: italic; }
+  .rows .warn dd { color: var(--warn-on-dark); }
+  .chip { font: inherit; font-size: 0.76rem; background: var(--dolphin-600); color: var(--link-on-dark); border: 1px solid var(--dolphin-500); border-radius: 4px; padding: 0 0.35rem; margin: 0 0.3rem 0.2rem 0; cursor: pointer; }
+  .whole > summary { cursor: pointer; font-size: 0.86rem; color: var(--ink-muted); margin: 0.2rem 0 0.6rem; }
   @media (max-width: 760px) {
     .list { display: none; }
     .bar { grid-template-columns: 1fr; }
-    .drawer { bottom: 190px; }
+    .drawer { top: auto; max-height: 45%; box-sizing: border-box; background: var(--ground); }
+    .save { flex-wrap: wrap; }
+    .rows > div { grid-template-columns: 7.5rem 1fr; }
+    .left { width: calc(100% - 24px); }
+    header p:not(.problem):not(.unjoined) { display: none; }
   }
 </style>
