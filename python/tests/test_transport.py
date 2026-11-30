@@ -196,3 +196,10 @@ def test_a_drain_and_a_diversion_at_one_node_each_carry_their_own_salt():
                        node_outflow=np.array([0.0, q + 2.0])))
     assert tr.cn[1] == pytest.approx((q * 1.0 + 2.0 * 100.0) / (q + 2.0), rel=1e-6)
     assert tr.mass() - tr.inn + tr.out == pytest.approx(1.0 * area * 2_000.0, rel=1e-9)
+
+
+def test_waters_optional_fields_go_by_name():
+    """A step's optional flows are named, not placed: positionally, one
+    per-node array went in for another and a run failed (#173)."""
+    with pytest.raises(TypeError):
+        Water(60.0, np.ones(1), np.zeros((1, 2)), None, None, np.zeros(2))
