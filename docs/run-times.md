@@ -254,6 +254,22 @@ On the runner, in the first live hourly cycle (29 Nov 2026, 23:20 UTC), the solv
 
 With the Bay mesh rebuilt to 8,429 nodes (#106, #117), the Bay's flow files for the whole window came to about 35 MB before gzip, against 23 MB before. The viewer now fetches each reach's days as the time shown needs them: the days around the time shown first, then the days just ahead. Every day of a reach is fetched only for what needs them all: net flow and the water level less its mean (specification 8.1).
 
+## The browser's memory over the whole window (#182, 30 Nov 2026)
+
+The compute worker's memory, measured in headless Chromium 141 on the live Bay-Delta cycle of 30 Nov 2026 (29 days, 16 Nov to 14 Dec; the main river, its tributaries, the Delta, the canals, the Bay and the coast, all loaded; the plain layer). It is the worker's JavaScript heap plus every ArrayBuffer it holds, the fetched day files and the WebAssembly memory of the engines (CDP `Runtime.getHeapUsage`, its `usedSize` and `backingStorageSize`). The WebAssembly memory never shrinks: what the engines free is used again, so it is the engines' high-water mark.
+
+| | Before (main) | After (#182) |
+| --- | --- | --- |
+| Opened, every reach in | 56 MB | 60 MB |
+| Scrubbing the window, a jump every 6 hours | at most 66 MB | at most 74 MB |
+| Playing through the whole window | 348 MB at the end, and growing by about 11.5 MB a day: the engines' copies 226 MB, the files 115 MB | at most 71 MB, flat: the engines' copies 39 MB, the files at most 26 MB |
+| A release in the Bay, played 10 days | 286 MB | 206 MB: its days' files 53 MB, kept until it is cleared; the engines 147 MB |
+
+- **Scrubbing** was already bounded before: each jump made fresh engines and let go of the files outside a few days (#133). It now holds three days of files behind the time shown as well, about 12 MB more, so that scrubbing back does not wait for them.
+- **Playing** let every day pile up twice, as the fetched file and as the engine's own copy, twice its size. Now the files are held three days either side of the time shown, and the engines keep only the days from just before it.
+- **A release** keeps its days' files from its start, about 4 MB a day, since it is replayed from there. Its engines still grew while it played, from 46 MB to 147 MB in ten days. Every crossing of a join between two meshes adds a parcel record and keeps the one that left. At the Golden Gate a parcel near the join crosses back and forth, so the records pile up: 1,000 parcels by a join made 40,000 records in a day in a test. This is not the day files. It wants its own change: let go of the records of parcels that have left.
+- The renderer's whole resident memory, page included, reached 720 MB before and 445 MB after over the play through the window.
+
 ## What-ifs (#130)
 
 A what-if reruns the cycle's own steps on a copy of the region's data: the rivers always, the Delta only where the what-if reaches it, the rest linked in from the live cycle (docs/format.md, "What-ifs"). It runs at low priority, one at a time, inside 6.2 GB (`MemoryMax`; 5.5 GB `MemoryHigh`; the Jones Tract breach was stopped at 4.5), and only while no cycle is running. Its time is recorded in its job (`fdmr_runner.whatif list`); none is measured here yet.
