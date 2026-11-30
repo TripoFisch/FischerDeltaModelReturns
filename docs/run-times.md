@@ -2,10 +2,12 @@
 
 What takes the time on the runner (CT 705), measured on 27 November 2026, to choose what to speed up first. The ranking below is from before any change; the results of the first changes follow it. Each cycle now records, for every step before publish, its time and peak memory (`cycle_steps` in each cycle's index.json, written by `fdmr_runner.stepstat`). Wall-clock times come from the cycles' systemd journal; an experiment's phases come from its own record (`runs[].phases` in `data/sf-bay-delta/experiments/<name>.json`).
 
-**The steps a cycle records now** (`runner/schedule/cycle.sh`), in order:
-- **hourly:** `fetch`;
-- **delta:** `fetch`, `dsm2` (HYDRO, then QUAL's salinity and temperature and GTM's sediment side by side), `canals`, `bay`, `shadow` (our own solver beside HYDRO, #120);
-- **nightly:** `fetch` and `calibrate`.
+**The steps a cycle records now** (`runner/schedule/cycle.sh`, 30 Nov 2026), in order:
+- **hourly:** `fetch`, and `network` where a region has a network built from open data (the Rhine-Meuse's, #152);
+- **delta:** `fetch`, `network`, `dsm2` (HYDRO, then QUAL's salinity and temperature and GTM's sediment side by side), `canals`, `bay`, `coast` (NOAA's West Coast model joined to the Bay, #113), `shadow` (our own solver beside HYDRO, #120);
+- **nightly:** `fetch`, `calibrate`, `network` and `exchange` (parcels at the Golden Gate, #110).
+
+Each runs only for a region set up for it.
 
 Publish follows them, and in the nightly cycle the nightly regime (the hindcast, the ledger's scores and the log); neither is in `cycle_steps`.
 
@@ -136,7 +138,8 @@ Neither is taken.
 
 - **The waste.** The radar hours were fetched afresh four times a day, though only the latest few were new.
 - **The fix.** `hfradar.fetch_cached` keeps them in the Bay folder (`hfradar.npz`). It asks only for the hours since the newest held, plus the last 6 again, since late radar data fill in.
-- **Measured afterwards (29 Nov, 12:41 UTC).** On a copy of the live cache (338 hours held, the newest 5.7 h old), the cached fetch asked for 11 hours rather than 338, and still took 138 s. The time is the server's: CoastWatch's ERDDAP takes about two minutes to answer a query on this dataset, however few hours it asks for. The cache saves the download but not the wait. Running the currents check off the Bay step's path is #129 (2.0).
+- **Measured afterwards (29 Nov, 12:41 UTC).** On a copy of the live cache (338 hours held, the newest 5.7 h old), the cached fetch asked for 11 hours rather than 338, and still took 138 s. The time is the server's: CoastWatch's ERDDAP takes about two minutes to answer a query on this dataset, however few hours it asks for. The cache saves the download but not the wait.
+- **Off the critical path (#129, 29 Nov 2026).** The radar fetch now starts in a thread as soon as the Bay's hours are gathered, and the currents check waits for it only after the overlap, extension and corrections. Each cycle logs the wait that is left. In the 00:20 UTC Delta cycle on 30 Nov 2026 it read "radar waited on for 0 s after the corrections". When CoastWatch is reloading its datasets (a 404), the check records the failure and the cycle carries on.
 - **The first layered cycle (#122, 29 Nov 12:27 UTC).** The Bay step took 6 min 14 s, against about 3 min before. It re-fetched NOAA's hours once, for the layers.
 
 **The nightly hindcast.** The Delta hindcast took 337 s on 28 Nov. After HYDRO, its four runs side by side took:
@@ -226,4 +229,32 @@ The elevation tiles by zoom (Terrarium PNG, water only, elevations to 0.1 m):
 | publish (the region) | 5.1 s | 134 MB | all seven reaches, the tidal network linked in |
 
 Its fetch adds ten Rijkswaterstaat stations (five levels, five chloride) to the region's hourly fetch: about ten more requests an hour, each from where the store's record ends.
+
+On the runner, in the first live hourly cycle (29 Nov 2026, 23:20 UTC), the solver took 5.9 s.
+
+## The coast past the Bay (#113, 29 Nov 2026)
+
+`fdmr_runner.coast` runs in each Delta cycle after the Bay. NOAA's West Coast model (WCOFS) runs once a day, so most runs only rejoin the coast to the Bay's newest hours.
+
+| What | Size or time |
+|---|---|
+| One output time, the region's box cut by OPeNDAP (3D current, temperature, salinity) | 1.22 MB, against 354 MB for the whole file |
+| A day of output times | 39 MB |
+| The 14 days, the first time | 117 MB |
+| The step, measured locally against NOAA's live servers | 1.5 minutes, 0.27 GB peak |
+| The published reach, before gzip | about 0.7 MB a day (19 MB for 28 days) |
+
+**The archive.** The extension past 72 hours is fitted to a year of output times: 0.63 MB each, 1.8 GB for the year. It is fetched once by hand, newest first, outside the cycle (runner/README.md): about 40 output times a minute from CO-OPS's 30 days, 4.5 a minute from NCEI's archive. After that each run adds at most 64 output times. On the runner it holds 2,849 output times; 72 that NCEI does not have are kept in `missing.txt`, so they are not asked for every cycle.
+
+## The exchange at the Golden Gate (#110, 30 Nov 2026)
+
+`fdmr_runner.exchange` runs nightly on the Bay's published fields: 1,000 parcels per ebb for the return fraction, 500 per flood for the flood's catchment, and 500 per bay for the water age. Its first run, by hand on 30 Nov 2026, took 85 s for 24 ebbs, 14 floods and 4 bays.
+
+## The browser: each reach's days as needed (#133, 29 Nov 2026)
+
+With the Bay mesh rebuilt to 8,429 nodes (#106, #117), the Bay's flow files for the whole window came to about 35 MB before gzip, against 23 MB before. The viewer now fetches each reach's days as the time shown needs them: the days around the time shown first, then the days just ahead. Every day of a reach is fetched only for what needs them all: net flow and the water level less its mean (specification 8.1).
+
+## What-ifs (#130)
+
+A what-if reruns the cycle's own steps on a copy of the region's data: the rivers always, the Delta only where the what-if reaches it, the rest linked in from the live cycle (docs/format.md, "What-ifs"). It runs at low priority, one at a time, inside 4.5 GB, and only while no cycle is running. Its time is recorded in its job (`fdmr_runner.whatif list`); none is measured here yet.
 

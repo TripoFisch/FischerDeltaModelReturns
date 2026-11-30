@@ -308,8 +308,9 @@ Checked: Feature service queried for the Bay and the Delta, 29 Nov 2026
 
 Used in:
 
+- `docs/specification.md:676`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); 
 - `python/fdmr_plugins/registry.py:233`: "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
-- `regions/sf-bay-delta/assumptions.html:116`: <tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td><b>None is assigned yet</b>, so no oil strands in this region: what meets the sh
+- `regions/sf-bay-delta/assumptions.html:116`: <tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td>On the Bay's and the coast's meshes, each land edge takes its type from NOAA's E
 - `regions/sf-bay-delta/banks.toml:11`: them (ref:cdfw_ds3115). Each class maps to a bank type directly
 - `regions/sf-bay-delta/banks.toml:26`: CDFW's statewide layer (ref:cdfw_ds3115, CC BY 4.0), fetched off-cycle by
 - `regions/sf-bay-delta/banks.toml:35`: ref = "ref:cdfw_ds3115"
@@ -997,7 +998,7 @@ Checked: Open Library edition record OL4421427M (authors, publisher, year, pages
 Used in:
 
 - `crates/fdmr-math/src/saint_venant/mod.rs:3`: Holly and Verwey (1980, ref:cunge1980) and in the USGS's FOURPT
-- `docs/specification.md:513`: Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi
+- `docs/specification.md:520`: Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi
 - `python/fdmr_plugins/registry.py:130`: "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and "
 
 ## cuthill1969
@@ -1307,7 +1308,7 @@ Used in:
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
 - `crates/fdmr-py/src/lib.rs:110`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
-- `docs/format.md:153`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
+- `docs/format.md:157`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
 - `python/fdmr_plugins/fvcom/correct.py:128`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `python/fdmr_plugins/fvcom/extend.py:78`: ref:godin1972), so of two closer than that the smaller (later in `names`)
 - `python/fdmr_plugins/measures.py:43`: ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),
@@ -1592,7 +1593,7 @@ Checked: Crossref record of the DOI, 28 Nov 2026
 
 Used in:
 
-- `docs/format.md:82`: `bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na
+- `docs/format.md:86`: `bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na
 - `python/fdmr_plugins/layers.py:11`: (1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter
 - `python/fdmr_plugins/registry.py:384`: "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), "
 - `tools/validation/bay_layers/README.md:3`: The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel
@@ -2218,6 +2219,7 @@ Checked: OPeNDAP subset of fields.n003 of 29 Nov 2025 read, 29 Nov 2026 (0.50 MB
 
 Used in:
 
+- `docs/specification.md:673`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
 - `python/fdmr_runner/coast.py:53`: ARCHIVE = "https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files"  # NCEI's OPeNDAP archive: YYYY/MM/<file> (ref:wcofs_ncei)
 - `regions/sf-bay-delta/coast.toml:12`: and before that from NCEI's archive (ref:wcofs_ncei): measured 29 Nov 2026,
 
@@ -2251,6 +2253,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
+- `docs/specification.md:674`: | Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats
 - `python/fdmr_adapters/ndbc.py:15`: References: ref:ndbc (references.toml).
 - `regions/sf-bay-delta/blocks/bay.toml:26`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/delta.toml:33`: weather = { file = "dsm2.toml", at = "temperature.stations", source = ["ref:ghcnh", "ref:nws_api", "ref:ndbc"] }
@@ -2393,6 +2396,7 @@ Checked: Headers read by byte range, 29 Nov 2026
 
 Used in:
 
+- `docs/specification.md:673`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
 - `python/fdmr_adapters/noaa_ofs.py:28`: References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml).
 - `python/fdmr_plugins/registry.py:256`: "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
 - `regions/sf-bay-delta/blocks/coast.toml:22`: forecast_hours = { file = "coast.toml", at = "forecast_hours", unit = "h", source = "ref:wcofs" }
@@ -2408,6 +2412,7 @@ Checked: OPeNDAP subsets of a fields and a 2ds file read 29 Nov 2026
 
 Used in:
 
+- `docs/specification.md:673`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
 - `python/fdmr_adapters/noaa_ofs.py:28`: References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml).
 - `regions/sf-bay-delta/coast.toml:11`: OPeNDAP, from CO-OPS's THREDDS (ref:wcofs_thredds, about the last 30 days)
 - `regions/sf-bay-delta/offshore_sources.toml:42`: OPeNDAP from CO-OPS's THREDDS (ref:wcofs_thredds; about the last 30 days,
@@ -2422,6 +2427,7 @@ Checked: Read by fdmr_runner.flood_build for every gauge on the Bay-Delta's mode
 
 Used in:
 
+- `docs/specification.md:675`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
 - `python/fdmr_adapters/nwps.py:14`: References: ref:nwps (references.toml). Public domain (NOAA).
 - `python/fdmr_plugins/registry.py:108`: "NOAA National Water Model (ref:nwm), through the NWPS (ref:nwps); NRCS NEH 630 chapter 10 (runoff equation; "
 - `python/fdmr_runner/flood_build.py:8`: `stages` asks the Weather Service (NWPS, ref:nwps) for every gauge in the box,
@@ -2497,6 +2503,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
+- `docs/specification.md:675`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
 - `python/fdmr_adapters/nws_precip.py:11`: References: ref:nws_precip (references.toml).
 - `python/fdmr_plugins/registry.py:110`: "ref:nrcs2007neh630ch16); curve numbers GCN250 (ref:gcn250); rain ref:nws_precip. The storm-part rule empirical, "
 - `tools/validation/virtual_gauges/README.md:21`: For each storm (a run of days with the gauge above its 98th percentile, from a day before to three after): the storm water at the gauge, its daily flow above the least of the three days before, agains
@@ -2551,6 +2558,7 @@ Checked: Catalogue (28 Nov 2026 edition) read and each cell's zip fetched and re
 
 Used in:
 
+- `docs/specification.md:676`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); 
 - `regions/sf-bay-delta/charts.toml:6`: NOAA's electronic navigational charts (S-57), public domain, ref:noaa_enc.
 - `tools/enc.py:23`: domain (references.toml, ref:noaa_enc); not for navigation. Needs pyogrio
 
@@ -2672,6 +2680,7 @@ Checked: Read for the five virtual-gauge outlets, 29 Nov 2026 (for example COMID
 
 Used in:
 
+- `docs/specification.md:675`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
 - `python/fdmr_adapters/nwps.py:4`: at any NHDPlus flowline, its analysis and short-range forecast (ref:nwm).
 - `python/fdmr_plugins/registry.py:108`: "NOAA National Water Model (ref:nwm), through the NWPS (ref:nwps); NRCS NEH 630 chapter 10 (runoff equation; "
 - `python/fdmr_runner/virtual.py:10`: fdmr_adapters.nwps, ref:nwm): its analysis, then its short-range forecast
@@ -2783,6 +2792,7 @@ Checked: Metadata read 29 Nov 2026
 
 Used in:
 
+- `docs/specification.md:674`: | Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats
 - `python/fdmr_adapters/ww3.py:12`: References: ref:ww3_global_erddap (references.toml).
 - `regions/sf-bay-delta/bay.toml:178`: (ref:ww3_global_erddap, PacIOOS's ERDDAP; about six days ahead), 37.5 N,
 - `regions/sf-bay-delta/offshore_sources.toml:82`: 384 h; the global 0.5 degree WW3 on ERDDAP (ref:ww3_global_erddap) only as an
@@ -3256,7 +3266,7 @@ Checked: PDF read 29 Nov 2026: title page, authors, and the derived-threshold re
 
 Used in:
 
-- `docs/specification.md:270`: The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N
+- `docs/specification.md:274`: The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N
 - `regions/sf-bay-delta/flood_stages.toml:54`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
 - `regions/sf-bay-delta/flood_stages.toml:75`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,
 - `regions/sf-bay-delta/flood_stages.toml:96`: Sweet et al. (2018, ref:sweet2018htf): minor 1.04 GT + 0.50 m above MLLW,

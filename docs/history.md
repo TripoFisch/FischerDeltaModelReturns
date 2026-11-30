@@ -1,6 +1,6 @@
 # History: the build plan, and what became of it
 
-The build plan was written on 24 November 2026, before any code, to build the [specification](specification.md). Notes were added to it as each piece was built. It is kept here as the record of how the build went, and it is no longer updated. Where it disagrees with the specification or the code, they are right. The remaining work is tracked in the repository's issues, by milestone (1.0, then 2.0).
+The build plan was written on 24 November 2026, before any code, to build the [specification](specification.md). Notes were added to it as each piece was built. It is kept here as the record of how the build went, and it is no longer updated. Where it disagrees with the specification or the code, they are right. The remaining work is tracked in the repository's issues, by milestone. Milestone 1.0 shipped as release 1.0 (tag v1.0.0), and milestone 2.0 as release 1.1 (tag v1.1.0, [release notes](release-1.1.md)); what is left is milestone 3.0.
 
 Since it was written:
 
@@ -13,7 +13,11 @@ Since it was written:
   - the second region, the Rhine-Meuse delta (issue #23);
   - water levels against flood stage (issue #48): the water's depth, sourced flood stages, red water and shore colours, and a map of the land lower than the water.
 
-  Of the rest, bioaccumulation (with #32) and flooded ground that the model carries as water (#125) are in the 2.0 milestone.
+  Of the rest, milestone 2.0 (release 1.1) built:
+  - bioaccumulation, as the risk to the forecast's fish, with the substance library (#32);
+  - the what-ifs of section 7.6, for the owner, sent from a model editor (#130, #131);
+  - the coast past the Golden Gate (#104 to #114);
+  - flooded ground that the model carries as water, as blocks of our own solver, not yet live (#125).
 
 ## 1. How the build runs
 

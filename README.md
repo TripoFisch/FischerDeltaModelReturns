@@ -1,8 +1,8 @@
 # Fischer Delta Model Returns
 
-Where water goes from Shasta Dam to the Golden Gate: now, over the last 14 days and over the next 14, shown as moving particles on a map. A free visualization, called **Sturgeon** on TripoFisch.
+Where water goes from Shasta Dam through the Delta and the Bay, out past the Golden Gate to the shelf break: now, over the last 14 days and over the next 14, shown as moving particles on a map. A free visualization, called **Sturgeon** on TripoFisch.
 
-**Live site: [tripofisch.com/sturgeon](https://tripofisch.com/sturgeon/)** (the project's page; the interactive viewer launches from it). The engine serves any geography: a second region, the Rhine-Meuse delta, runs at [tripofisch.com/sturgeon/rhine-meuse/](https://tripofisch.com/sturgeon/rhine-meuse/).
+**Live site: [tripofisch.com/sturgeon](https://tripofisch.com/sturgeon/)** (the project's page; the interactive viewer launches from it). The Bay-Delta's map is at [tripofisch.com/sturgeon/bay-delta/](https://tripofisch.com/sturgeon/bay-delta/). The engine serves any geography: a second region, the Rhine-Meuse delta, runs at [tripofisch.com/sturgeon/rhine-meuse/](https://tripofisch.com/sturgeon/rhine-meuse/). Each region also has a page of how its forecasts did (`validation/`) and a model editor (`editor/`), linked from its map.
 
 ![How the data flows, from public data services through the model runner to a visitor's screen](docs/data-flow.svg)
 
@@ -23,9 +23,10 @@ Then, as needed:
 - [The block contract](docs/contract.md) (draft): what crosses between the model's blocks, depth included, and how it is extended; its registry of quantities is `contract/quantities.toml`.
 - [Run times](docs/run-times.md): what each part costs on the model runner.
 - [History](docs/history.md): the build plan of 24 November 2026, and notes on how each piece was built.
+- Release notes: [1.0](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v1.0.0) and the draft for [1.1](docs/release-1.1.md).
 - [runner/README.md](runner/README.md): setting up and updating the model runner. [runner/dsm2/README.md](runner/dsm2/README.md): building DWR's DSM2 on Linux.
 
-The remaining work is in the repository's issues, by milestone (1.0, then 2.0).
+The remaining work is in the repository's issues, by milestone. Milestone 2.0 is release 1.1 (tag v1.1.0); what is left is in milestone 3.0.
 
 ## Layout
 
@@ -39,13 +40,15 @@ The code is built from separate modules with explicit seams (specification secti
 | `crates/fdmr-wasm` | The compute engine compiled to WebAssembly, for the viewer's web worker | Rust |
 | `crates/fdmr-py` | Python bindings to the math library and the format (`fdmr_py`) | Rust |
 | `python/` | Model runner (`fdmr_runner`), model-kind plug-ins (`fdmr_plugins`), data adapters (`fdmr_adapters`), local data store (`fdmr_store`), geography helpers (`fdmr_geo`) | Python |
-| `ui/src` | The viewer: the compute interface and format types (`compute-interface`), the engine's web worker (`compute`), and the display only (`ui`) | TypeScript, Svelte |
-| `ui/public` | The reading pages beside the map: assumptions, checks, references, the sturgeon forecast, experiments, nightly runs | HTML, JavaScript |
+| `ui/src` | The viewer: the compute interface and format types (`compute-interface`), the engine's web worker (`compute`), and the display only (`ui`, with the validation page in `ui/review` and the model editor in `ui/editor`) | TypeScript, Svelte |
+| `ui/validation`, `ui/editor` | The entry pages of each region's validation page and model editor | HTML |
+| `ui/public` | The reading pages beside the map: assumptions, checks, references, the sturgeon forecast, experiments, nightly runs; the substance library's and the review page's data | HTML, JavaScript, JSON |
 | `regions/` | Region packages: data only | TOML, JSON |
+| `substances/` | The substance library, bank types and kinds of place, shared by every region (`tools/substances.py` checks it) | TOML |
 | `text/` | On-screen words: data only | JSON |
 | `runner/dsm2` | Builds DWR's DSM2 natively on Linux, with our two published GTM patches | Shell, Fortran |
-| `runner/schedule` | The model runner's cycles (systemd timers): rivers hourly, Delta and Bay every 6 hours, a nightly hindcast | Shell |
-| `runner/web` | The viewer's web server (Caddy) on the model runner, behind tripofisch.com/sturgeon/; `deploy_app.sh` puts a new viewer build live | Caddyfile, shell |
+| `runner/schedule` | The model runner's cycles (systemd timers): rivers and the Rhine-Meuse tidal network hourly; the Delta, the Bay and the coast every 6 hours; a nightly hindcast; the queue of what-ifs | Shell |
+| `runner/web` | The viewer's web server (Caddy) on the model runner, behind tripofisch.com/sturgeon/, with the owner's what-ifs at `/runner/`; `deploy_app.sh` puts a new viewer build live | Caddyfile, shell |
 | `tools/` | Documentation generators, the seam check, a development server, and validation studies (`tools/validation`) | Python |
 | `contract/` | The block contract's registry of quantities ([docs/contract.md](docs/contract.md)) | TOML |
 | `references.toml` | Every source, once, in full; cited in the code by its key (`ref:<key>`) | TOML |
@@ -76,12 +79,17 @@ python -I tools/references.py --check   # every ref:<key> names a reference, eve
 python tools/maths_doc.py --check       # docs/maths.md matches the register of maths
 python tools/params_doc.py --check      # docs/parameters.md matches the code and regions
 python -I tools/check_contract.py --check  # every block keeps the block contract; ui/public/blocks.json is current
+python -I tools/substances.py --check   # the substance library: every number sourced; ui/public/substances.json is current
+python -I tools/review_data.py --check  # the validation page's catalogue of checks, ui/public/validation.json
 python tools/data_flow.py --check       # docs/data-flow.svg matches its drawing
 python tools/validation_doc.py --check  # docs/validation/*.md match their checks' files (needs numpy)
 find runner -name '*.sh' -exec shellcheck -S warning {} +
 
 # Python
 cd python && ruff check --select F,E9 . ../tools && python -m pytest -q -rs && cd ..
+python tools/validation/rhine_dye/simulate.py --check      # the dye clouds on the engine (#127)
+python tools/validation/maryland_dye/check_curves.py       # the Maryland dye curves as read (#31)
+python tools/validation/maryland_dye/simulate.py --check   # and on the engine
 
 # Rust
 cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --release
