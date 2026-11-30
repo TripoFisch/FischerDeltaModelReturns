@@ -9,6 +9,28 @@ import { metres } from "./reach";
 export class MeshPlace {
   constructor(readonly id: string, readonly geometry: MeshGeometry) {}
 
+  private waterArea?: { m2: number; lat: number };
+
+  /** The mesh's water, m² (its triangles' areas summed), and its middle latitude: for
+   * thinning its particles to the screen it covers (map.ts drawFrame). */
+  area(): { m2: number; lat: number } {
+    if (!this.waterArea) {
+      const g = this.geometry;
+      let m2 = 0;
+      let latSum = 0;
+      for (const [a, b, c] of g.triangles) {
+        const ab = metres([g.lon[a], g.lat[a]], [g.lon[b], g.lat[b]]);
+        const ac = metres([g.lon[a], g.lat[a]], [g.lon[c], g.lat[c]]);
+        const bc = metres([g.lon[b], g.lat[b]], [g.lon[c], g.lat[c]]);
+        const s = (ab + ac + bc) / 2;
+        m2 += Math.sqrt(Math.max(0, s * (s - ab) * (s - ac) * (s - bc))); // Heron
+      }
+      for (let i = 0; i < g.lat.length; i++) latSum += g.lat[i];
+      this.waterArea = { m2, lat: g.lat.length ? latSum / g.lat.length : 0 };
+    }
+    return this.waterArea;
+  }
+
   /** The water nearest a point off the mesh: just inside a triangle at the nearest node. */
   nearest(lon: number, lat: number): { triangle: number; w1: number; w2: number; metres: number } {
     const g = this.geometry;

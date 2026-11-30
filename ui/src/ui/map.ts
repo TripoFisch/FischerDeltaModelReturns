@@ -30,6 +30,10 @@ import type { Reach } from "./reach";
 import { paletteColour } from "./palette";
 
 const MAX_DRAWN_PARCELS = 4000;
+// Screen pixels of a mesh's water per flow particle drawn (about one per 8 x 8 px):
+// enough to read the currents, sparse enough that the open coast stays dark at a
+// regional zoom. Zoomed in, every particle is drawn.
+const PX_PER_MESH_PARTICLE = 64;
 
 // Concentration on a log scale; the low end is still a strong colour (spec 8.4).
 const POLLUTANT_STOPS: [number, string][] = [[-6, "#5b2a86"], [-4, "#b5338a"], [-2, "#f26a4f"], [0, "#fde74c"]];
@@ -387,7 +391,14 @@ export function drawFrame(
     const mesh = meshes.find((x) => x.id === mf.id);
     if (!mesh) continue;
     const meshCol = paint(mf.particleValue, mf.certainty);
-    for (let i = 0; i < mf.particleTriangle.length; i++) {
+    // At most one particle per PX_PER_MESH_PARTICLE of the screen the mesh's water covers:
+    // zoomed out, the coast's thousands otherwise merge into one pale block (#176). The
+    // same particles are kept each frame (every k-th), so they still flow.
+    const { m2, lat } = mesh.area();
+    const mpp = (40075016.686 * Math.cos((lat * Math.PI) / 180)) / (512 * 2 ** map.getZoom());
+    const room = m2 / (mpp * mpp) / PX_PER_MESH_PARTICLE;
+    const keepEvery = Math.max(1, Math.ceil(mf.particleTriangle.length / Math.max(1, room)));
+    for (let i = 0; i < mf.particleTriangle.length; i += keepEvery) {
       pts.push({
         type: "Feature",
         properties: { s: mf.particleSpeed[i], col: meshCol(i) },
