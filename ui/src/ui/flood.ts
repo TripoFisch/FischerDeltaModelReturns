@@ -17,7 +17,7 @@ import { paletteColour } from "./palette";
 export type BankLine = (element: number, side: -1 | 1) => [number, number][] | null;
 
 const UNKNOWN = "#8a96a6";
-const LAND = "#3d8fd1";
+export const LAND = "#3d8fd1";
 const LAYERS = ["flood-land", "flood-banks", "flood-gauges"];
 const empty: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 

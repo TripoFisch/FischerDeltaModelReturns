@@ -15,8 +15,9 @@
   import { FLOOD_SHORE, legend } from "./layers";
   import { regionWord } from "./regionText";
   import { NetworkPlace, ownPart } from "./network";
-  import { FloodLayer, type BankLine } from "./flood";
+  import { FloodLayer, LAND as FLOOD_LAND, type BankLine } from "./flood";
   import { addOverlays, drawIsohaline, isohalineAt, showOverlay, STRUCTURE_COLOUR, type Overlays, type Station, type Structure } from "./overlays";
+  import Version from "./Version.svelte";
 
   const params = new URLSearchParams(location.search);
   const region = params.get("region") ?? "sf-bay-delta";
@@ -25,6 +26,9 @@
   // Absolute, because the compute engine's worker resolves URLs from its own script's folder.
   const cycle = new URL(whatifId ? `data/${region}/whatif/${whatifId}/current` : `data/${region}/current`, location.href).href;
   let whatif = $state<WhatIfAbout | null>(null);
+  /** The release and build that made this cycle (index.json, #171). */
+  let releaseName = $state<string | null>(null);
+  let modelVersion = $state<Index["model_version"] | null>(null);
   const FLOW_PARTICLES = 3000;
   const NOW_SPEEDUP = 900; // in "Now", 1 s on screen shows 15 min of the water's motion
 
@@ -65,6 +69,11 @@
   /** Where the flood's water came from (#110): the mesh, its catchment, and the lag shown (h), or null when hidden. */
   let catchment = $state<{ g: MeshGeometry; c: Catchment } | null>(null);
   let catchmentLag = $state<number | null>(null);
+  const catchmentNote = $derived(
+    catchment && catchmentLag !== null
+      ? text.catchment_note.replace("{floods}", String(catchment.c.floods)).replace("{beyond}", String(Math.round(100 * (catchment.c.beyond_open_sea?.[String(catchmentLag)] ?? 0))))
+      : null,
+  );
   function setCatchmentLag(lag: number | null) {
     catchmentLag = lag;
     if (map && catchment) showCatchment(map, catchment.g, catchment.c, lag);
@@ -108,6 +117,62 @@
   let behaves = $state(0);
   // Phones get the depth mean only (decided 27 Nov 2026, #111): the views' files are too heavy there.
   const phone = typeof matchMedia !== "undefined" && matchMedia("(max-width: 700px), (pointer: coarse)").matches;
+  // The display menu (#176): a drawer at the side, a sheet from the foot on a
+  // narrow screen. Open or hidden is kept between visits, as is each group's
+  // folding; at first it is open where there is room for it.
+  const MENU_KEY = "fdmr-menu-open";
+  const GROUPS_KEY = "fdmr-menu-groups";
+  const narrow = typeof matchMedia !== "undefined" && matchMedia("(max-width: 700px)").matches;
+  function stored(k: string): string | null {
+    try {
+      return localStorage.getItem(k);
+    } catch {
+      return null;
+    }
+  }
+  function keep(k: string, v: string) {
+    try {
+      localStorage.setItem(k, v);
+    } catch {
+      // a browser that keeps nothing still shows the menu
+    }
+  }
+  let menuOpen = $state(stored(MENU_KEY) === null ? !narrow : stored(MENU_KEY) === "1");
+  let menuButton = $state<HTMLButtonElement | null>(null);
+  function setMenu(open: boolean, remember = true) {
+    menuOpen = open;
+    if (remember) keep(MENU_KEY, open ? "1" : "0");
+  }
+  type Group = "pollutant" | "water" | "show" | "seabed" | "charts" | "style";
+  const groupOpen = $state<Record<Group, boolean>>({ pollutant: true, water: true, show: true, seabed: false, charts: false, style: false });
+  try {
+    Object.assign(groupOpen, JSON.parse(stored(GROUPS_KEY) ?? "{}"));
+  } catch {
+    // an unreadable record leaves the groups as they start
+  }
+  function setGroup(g: Group, open: boolean) {
+    groupOpen[g] = open;
+    keep(GROUPS_KEY, JSON.stringify(groupOpen));
+  }
+  /** The "i" opened, by its id: a note shown in place of a paragraph. */
+  let openInfo = $state<string | null>(null);
+  function onKey(e: KeyboardEvent) {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    if (openInfo) {
+      openInfo = null;
+    } else if (menuOpen) {
+      setMenu(false);
+      menuButton?.focus();
+    }
+  }
+  /** Start placing a release; on a narrow screen the sheet steps aside for the map, without being remembered. */
+  function startPlacing() {
+    placing = true;
+    if (narrow && menuOpen) setMenu(false, false);
+  }
+  /** The time strip's height and the whole foot's (with a release being placed), px: the menu and the map's own controls keep clear of them. */
+  let stripH = $state(0);
+  let dockH = $state(0);
   let overlays = $state<Overlays | null>(null);
   let showX2 = $state(false);
   let showStations = $state(false);
@@ -116,6 +181,13 @@
   const x2 = $derived(overlays?.isohalines.find((h) => h.id === "x2") ?? null);
   const x2Now = $derived(x2 ? isohalineAt(x2, t) : null);
   const x2Label = (km: number) => `X2 · ${km.toFixed(1)} km`;
+  /** How X2 matched the stations' over the past days, for its "i". */
+  const x2Check = $derived.by(() => {
+    const c = x2?.check;
+    if (c?.mean_difference_km == null) return null;
+    const days = c.days.filter((d) => d.km !== null && d.model_km != null).length;
+    return text.x2_check.replace("{mean}", Math.abs(c.mean_difference_km).toFixed(1)).replace("{largest}", (c.largest_difference_km ?? 0).toFixed(1)).replace("{days}", String(days));
+  });
   function toggle(kind: "x2" | "stations" | "structures" | "landmarks", on: boolean) {
     if (kind === "x2") showX2 = on;
     else if (kind === "stations") showStations = on;
@@ -478,6 +550,7 @@
     if (chosen && substance?.id !== chosen.id) part = 0;
     draft = null;
     if (layer !== "contaminant") setLayer("contaminant"); // the plume's own colours (spec 3.5)
+    setGroup("pollutant", true); // its account, at the top of the menu
     if (mode === "now") {
       mode = back ? "past" : "next";
       playing = true;
@@ -583,12 +656,14 @@
       // The main reach: the cycle's first river-routing reach (the publisher's own choice).
       const index = (await fetch(`${cycle}/index.json`, { cache: "no-store" }).then((r) => r.json())) as Index;
       whatif = index.whatif ?? null;
+      releaseName = index.release ?? null;
+      modelVersion = index.model_version ?? null;
       const main = (index.reaches.find((x) => x.kind === "river-routing") ?? index.reaches[0]).id;
       const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
       reach = new Reach(geometry);
       map = createMap(mapEl, reach, region, flavor);
-      // Every overlay's popup kept clear of the panel at the foot (#141).
-      keepPopupsClear(map, () => document.querySelector(".panel"));
+      // Every overlay's popup kept clear of the controls at the foot (#141).
+      keepPopupsClear(map, () => document.querySelector(".dock"));
       // The seabed, where the region has one built (basemap/<region>.seabed.*).
       addSeabed(map, BASE, region, flavor, describeBed)
         .then((info) => {
@@ -657,7 +732,17 @@
   });
 </script>
 
-<div class="app">
+<svelte:window onkeydown={onKey} />
+
+<!-- An "i": a short note opened in place, instead of a paragraph always shown (#176). -->
+{#snippet info(id: string, what: string, body: string, alert: boolean = false)}
+  <button type="button" class="i" class:alert class:on={openInfo === id} aria-label={text.info_about.replace("{what}", what)} aria-expanded={openInfo === id} aria-controls={`info-${id}`} title={body} onclick={() => (openInfo = openInfo === id ? null : id)}>i</button>
+{/snippet}
+{#snippet note(id: string, body: string)}
+  <p class="tip" id={`info-${id}`} hidden={openInfo !== id}>{body}</p>
+{/snippet}
+
+<div class="app" class:menu-open={menuOpen && ready !== null} style={`--strip-h: ${stripH}px; --dock-h: ${dockH}px`}>
   <div class="map" bind:this={mapEl} class:placing></div>
 
   <header>
@@ -666,6 +751,7 @@
       <h1>{text.title}</h1>
       <p class="disclaimer">{text.disclaimer}</p>
       <p class="pages"><a href={`validation/?region=${region}`}>{text.review_nav}</a> <a href={`editor/?region=${region}`}>{text.editor_nav}</a></p>
+      {#if releaseName || modelVersion}<p class="release-line"><Version release={releaseName} version={modelVersion} /></p>{/if}
       {#if whatifId}
         <div class="whatif">
           <strong>{text.whatif_banner.replace("{title}", whatif?.title || whatifId)}</strong>
@@ -682,344 +768,468 @@
   </header>
 
   {#if error}
-    <div class="panel error">{text.error} {error}</div>
+    <div class="dock"><div class="strip error" role="alert">{text.error} {error}</div></div>
   {:else if !ready}
-    <div class="panel">{text.loading}</div>
+    <div class="dock"><div class="strip" role="status">{text.loading}</div></div>
   {:else}
-    <div class="panel controls">
-      <div class="modes">
-        <button class:on={mode === "now"} onclick={() => setMode("now")}>{text.mode_now}</button>
-        <button class:on={mode === "past"} onclick={() => setMode("past")}>{text.mode_past}</button>
-        <button class:on={mode === "next"} disabled={!forecastAhead} title={forecastAhead ? "" : text.mode_next_soon} onclick={() => setMode("next")}>{text.mode_next}</button>
-      </div>
-      <div class="time">
-        <input type="range" min={ready.start} max={ready.end} step="900" value={t} oninput={scrub} style={track(ready)} />
-        <span class="when" class:faint={words === "rough_guide"}>{fmt(t)} · {text[words]}</span>
-      </div>
-      {#if mode !== "now"}
-        <div class="play">
-          <button onclick={() => (playing = !playing)}>{playing ? text.pause : text.play}</button>
-          <label>{text.speed}
-            <select bind:value={hoursPerSecond}>
-              {#each [0.5, 1, 2, 6, 12] as h}<option value={h}>{h} {text.hours_per_second}</option>{/each}
-            </select>
-          </label>
-        </div>
-      {/if}
-      <div class="release">
-        {#if draft}
-          {#if ready.library}
-            <label>{text.release_substance}
-              <select bind:value={substanceId}>
-                <option value="">{text.release_plain_tracer}</option>
-                {#each ready.library.substances as s}<option value={s.id}>{s.name}</option>{/each}
-              </select>
-            </label>
-          {/if}
-          {#if chosen}
-            <label>{chosen.amount.unit === "kg" ? text.release_mass : chosen.kind === "oil" ? text.release_volume_oil : text.release_volume_effluent}{ongoing ? text.release_per_hour : ""} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
-            <label><input type="checkbox" bind:checked={ongoing} /> {text.release_ongoing}</label>
-            {#if ongoing}
-              <span class="note">{text.release_ongoing_note.replace("{hours}", String(ongoingHours())).replace("{total}", ((amount && amount > 0 ? amount : chosen.amount.default) * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " " + chosen.amount.unit)}</span>
-            {:else}
-              <label>{chosen.kind === "oil" ? text.release_continuous : text.release_outfall_hours} <input type="number" min="0" bind:value={continuousHours} /></label>
-            {/if}
-            {#if chosen.cleanup}
-              <label><input type="checkbox" bind:checked={boom} /> {text.cleanup_boom.replace("{ms}", chosen.cleanup.boom_m_s.toFixed(2))}</label>
-              <label><input type="checkbox" bind:checked={skim} /> {text.cleanup_skim}</label>
-              {#if skim}
-                <label>{text.cleanup_skim_rated} <input type="number" min="0" bind:value={skimRated} /></label>
-                <label>{text.cleanup_skim_delay} <input type="number" min="0" placeholder={text.cleanup_skim_delay_default} bind:value={skimDelay} /></label>
-                <span class="note">{text.cleanup_skim_note.replace("{pct}", (100 * chosen.cleanup.efficiency).toFixed(0))}</span>
-              {/if}
-            {/if}
-            <span class="note">{chosen.note} {chosen.floats && (phone || !ready.views) ? text.release_floats_depth_mean : ""} {substance && substance.id !== chosen.id ? text.release_one_at_a_time : ""}</span>
-          {:else}
-            <label>{text.release_mass}{ongoing ? text.release_per_hour : ""} <input type="number" min="0" bind:value={mass} /></label>
-            <label><input type="checkbox" bind:checked={ongoing} /> {text.release_ongoing}</label>
-            {#if ongoing}
-              <span class="note">{text.release_ongoing_note.replace("{hours}", String(ongoingHours())).replace("{total}", (mass * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " kg")}</span>
-            {:else}
-              <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
-            {/if}
-            <label>{text.release_half_life} <input type="number" min="0" bind:value={halfLifeHours} /></label>
-            <label>{text.release_kd} <input type="number" min="0" bind:value={kdLPerKg} /></label>
-            {#if substance}<span class="note">{text.release_one_at_a_time}</span>{/if}
-          {/if}
-          {#if draft.mesh && ready.views && !phone}
-            <label>{text.release_behaves}
-              <select bind:value={behaves}>
-                <option value={0}>{text.release_behaves_as_substance}</option>
-                <option value={2}>{text.release_floats}</option>
-                <option value={1}>{text.release_dissolves}</option>
-                <option value={3}>{text.release_sinks}</option>
-              </select>
-            </label>
-          {/if}
-          {#if mode === "now"}<span class="note">{forecastAhead ? text.release_plays_ahead : text.release_starts_back}</span>{/if}
-          <button class="go" onclick={release}>{text.release_go}</button>
-          <button onclick={() => (draft = null)}>{text.cancel}</button>
-        {:else if placing}
-          <span>{text.click_the_river}</span>
-          {#if spillSites.length}
-            <label>{text.spill_site}
-              <select onchange={(e) => placeAtSite(Number((e.target as HTMLSelectElement).value))}>
-                <option value="">{text.spill_site_choose}</option>
-                {#each spillSites as s, i}<option value={String(i)} disabled={siteOff[i]}>{siteOff[i] ? text.spill_site_off.replace("{name}", s.name) : s.name}</option>{/each}
-              </select>
-            </label>
-            {#if siteNote}<span class="note">{siteNote}</span>{/if}
-          {/if}
-          <button onclick={() => (placing = false)}>{text.cancel}</button>
-        {:else}
-          <button onclick={() => (placing = true)}>{text.add_pollutant}</button>
-          {#if balance && balance.released > 0}
-            <button onclick={() => request({ type: "clear" })}>{text.clear}</button>
-          {/if}
-        {/if}
-      </div>
-      {#if balance && balance.released > 0}
-        {@const b = balance}
-        <div class="balance">
-          {text.mass_in_water}: {b.inWater.toFixed(1)} kg
-          {#if b.inCanals > 0} · {text.mass_in_canals}: {b.inCanals.toFixed(1)} kg{/if}
-          {#if b.downCanals > 0} · {text.mass_down_canals}: {b.downCanals.toFixed(1)} kg{/if}
-          {#if b.pumped > 0} · {text.mass_pumped}: {b.pumped.toFixed(1)} kg{/if}
-          {#if b.diverted > 0} · {text.mass_diverted}: {b.diverted.toFixed(1)} kg{/if}
-          {#if b.toSea > 0} · {text.mass_to_sea}: {b.toSea.toFixed(1)} kg{/if}
-          {#if b.toOcean > 0} · {text.mass_to_ocean}: {b.toOcean.toFixed(1)} kg{/if}
-          {#if b.onBed > 0} · {text.mass_on_bed}: {b.onBed.toFixed(1)} kg{/if}
-          {#if b.lostAtJoin > 0} · {text.mass_lost_at_join}: {b.lostAtJoin.toFixed(1)} kg{/if}
-          {#if b.pastEnd > 0} · {text.mass_past_end}: {b.pastEnd.toFixed(1)} kg{/if}
-          · {releasedDef?.kind === "sewage" ? text.mass_oxidised : text.mass_decayed}: {b.decayed.toFixed(1)} kg
-          {#if b.toAir > 0} · {text.mass_to_air}: {b.toAir.toFixed(1)} kg{/if}
-          {#if releasedDef?.floats} · {text.mass_afloat}: {b.afloat.toFixed(1)} kg{/if}
-          {#each b.ashore as m, k}{#if m > 0} · {text.mass_ashore} ({ready.library?.bank_types[k]?.name ?? k}): {m.toFixed(1)} kg{/if}{/each}
-          {#if b.uptake > 0} · {text.mass_uptake}: {b.uptake.toFixed(1)} kg{/if}
-          {#if b.buried > 0} · {text.mass_buried}: {b.buried.toFixed(1)} kg{/if}
-          {#if b.recovered > 0} · {text.mass_recovered}: {b.recovered.toFixed(1)} kg{/if}
-          {#if b.mouth && b.entered > 0} · {text.mass_inside.replace("{mouth}", b.mouth)}: {b.inside.toFixed(1)} kg · {text.mass_entered.replace("{mouth}", b.mouth)}: {b.entered.toFixed(1)} kg{/if}
-        </div>
-        {#if b.arrivals.length}
-          <div class="balance">{text.first_ashore}: {#each b.arrivals as a, i}{i ? " · " : ""}{a.beach} {fmt(a.t)} ({a.kg.toFixed(1)} kg){/each}</div>
-        {/if}
-        {#if releasedDef?.floats && b.mouth && !phone}
-          <div class="balance">
-            <button onclick={comparePhases} disabled={phasesRunning}>{phasesRunning ? text.phases_running : text.phases_run}</button>
-            {#if phases}
-              <table class="phases">
-                <thead><tr><th>{text.phases_start}</th><th>{text.mass_afloat}</th><th>{text.mass_to_air}</th><th>{text.mass_ashore}</th><th>{text.mass_entered.replace("{mouth}", b.mouth)}</th><th>{text.mass_to_ocean}</th><th>{text.first_ashore}</th></tr></thead>
-                <tbody>
-                {#each phases.rows as p}
-                  <tr><td>{fmt(p.start)}</td><td>{p.afloat.toFixed(0)}</td><td>{p.toAir.toFixed(0)}</td><td>{p.ashore.toFixed(0)}</td><td>{p.entered.toFixed(0)}</td><td>{p.toOcean.toFixed(0)}</td><td>{p.first ? `${p.first.beach}, ${fmt(p.first.t)}` : "-"}</td></tr>
-                {/each}
-                </tbody>
-              </table>
-              <span class="unit">{text.phases_note.replace("{hours}", String(phases.hours))}</span>
-            {/if}
-          </div>
-        {/if}
-        {#if substance && releasedDef}
-          {@const s = substance}
-          {@const d = releasedDef}
-          <div class="balance">
-            <b>{d.name}</b>
-            {#if d.parts.length > 1}
-              · {text.substance_in_water}:
-              {#each d.parts as p, i}{i ? ", " : ""}{p.name} {amountOf(s.parts[i], p.unit)}{/each}
-              · <label>{text.substance_show}
-                <select value={String(part)} onchange={(e) => showPart(Number((e.target as HTMLSelectElement).value))}>
-                  {#each d.parts as p}<option value={String(p.engine)}>{p.name}</option>{/each}
+    <div class="dock" bind:clientHeight={dockH}>
+      {#if draft || placing}
+        <section class="panel release" aria-label={text.add_pollutant}>
+          {#if draft}
+            {#if ready.library}
+              <label>{text.release_substance}
+                <select bind:value={substanceId}>
+                  <option value="">{text.release_plain_tracer}</option>
+                  {#each ready.library.substances as s}<option value={s.id}>{s.name}</option>{/each}
                 </select>
               </label>
             {/if}
-            {#if s.evaporated !== null} · {text.substance_evaporated.replace("{pct}", (100 * s.evaporated).toFixed(0))}{/if}
-            {#if d.emulsion} · {s.emulsionFrom !== null && t >= s.emulsionFrom ? text.substance_emulsion_forming.replace("{pct}", (100 * d.emulsion.y_max).toFixed(0)) : s.emulsionFrom !== null ? text.substance_emulsion_from.replace("{when}", fmt(s.emulsionFrom)) : text.substance_emulsion_never}{/if}
-            {#if d.floats && !ready.banksTyped} · {text.substance_no_banks}{/if}
-            {#if s.skimFrom !== null} · {text.cleanup_skim_from.replace("{when}", fmt(s.skimFrom))}{/if}
-            {#if d.kd_l_kg || d.koc_l_kg} · {s.kd ? text.substance_kd.replace("{kd}", Math.round(s.kd).toLocaleString("en-US")) : text.substance_no_kd}{/if}
-          </div>
-          <div class="balance">
-            {text.substance_water}:
-            {Number.isFinite(s.water.temperature) ? `${s.water.temperature.toFixed(1)} °C` : text.substance_temperature_assumed.replace("{t}", String(ready.library?.fallback.temperature_c ?? 20))}{Number.isFinite(s.water.depth) ? `, ${s.water.depth.toFixed(1)} m ${text.substance_deep}` : ""}{Number.isFinite(s.water.speed) ? `, ${s.water.speed.toFixed(2)} m/s` : ""}{Number.isFinite(s.water.salinity) ? `, ${s.water.salinity.toFixed(1)} psu` : ""}
-            {#if Object.keys(s.rates).length} · {text.substance_rates}: {#each Object.entries(s.rates) as [k, v], i}{i ? ", " : ""}{rateOf(k, v)}{/each}{/if}
-            {#if s.saturation !== null} · {text.substance_saturation.replace("{mg}", s.saturation.toFixed(1))}{/if}
-            {#if s.assumed.includes("no_depth")} · {text.substance_no_sag}{/if}
-            · {text.substance_held}
-          </div>
-          {#if d.risk}
-            <div class="balance">
-              {text.risk_where_fish}:
-              {#each s.risk as r, i}{i ? "; " : ""}{r.species}: {r.value > 0 ? `${r.value.toPrecision(2)} ${r.unit}` : text.risk_none} {r.kind === "tissue" ? text.risk_in_tissue : text.risk_in_water} ({text.risk_against.replace("{c}", `${r.criterion} ${r.unit}`)}{r.value > r.criterion ? `, ${text.risk_over}` : ""}){/each}
-              {#if !s.risk.length}{text.risk_no_forecast}{/if}
-              {#if s.riskWhat} · {s.riskWhat}{/if}
-              {#if d.risk.tissue && !s.risk.some((r) => r.kind === "tissue")} · {text.risk_needs_share}{/if}
-            </div>
+            {#if chosen}
+              <label>{chosen.amount.unit === "kg" ? text.release_mass : chosen.kind === "oil" ? text.release_volume_oil : text.release_volume_effluent}{ongoing ? text.release_per_hour : ""} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
+              <label><input type="checkbox" bind:checked={ongoing} /> {text.release_ongoing}</label>
+              {#if ongoing}
+                <span class="note">{text.release_ongoing_note.replace("{hours}", String(ongoingHours())).replace("{total}", ((amount && amount > 0 ? amount : chosen.amount.default) * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " " + chosen.amount.unit)}</span>
+              {:else}
+                <label>{chosen.kind === "oil" ? text.release_continuous : text.release_outfall_hours} <input type="number" min="0" bind:value={continuousHours} /></label>
+              {/if}
+              {#if chosen.cleanup}
+                <label><input type="checkbox" bind:checked={boom} /> {text.cleanup_boom.replace("{ms}", chosen.cleanup.boom_m_s.toFixed(2))}</label>
+                <label><input type="checkbox" bind:checked={skim} /> {text.cleanup_skim}</label>
+                {#if skim}
+                  <label>{text.cleanup_skim_rated} <input type="number" min="0" bind:value={skimRated} /></label>
+                  <label>{text.cleanup_skim_delay} <input type="number" min="0" placeholder={text.cleanup_skim_delay_default} bind:value={skimDelay} /></label>
+                  <span class="note">{text.cleanup_skim_note.replace("{pct}", (100 * chosen.cleanup.efficiency).toFixed(0))}</span>
+                {/if}
+              {/if}
+              <span class="note">{chosen.note} {chosen.floats && (phone || !ready.views) ? text.release_floats_depth_mean : ""} {substance && substance.id !== chosen.id ? text.release_one_at_a_time : ""}</span>
+            {:else}
+              <label>{text.release_mass}{ongoing ? text.release_per_hour : ""} <input type="number" min="0" bind:value={mass} /></label>
+              <label><input type="checkbox" bind:checked={ongoing} /> {text.release_ongoing}</label>
+              {#if ongoing}
+                <span class="note">{text.release_ongoing_note.replace("{hours}", String(ongoingHours())).replace("{total}", (mass * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " kg")}</span>
+              {:else}
+                <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
+              {/if}
+              <label>{text.release_half_life} <input type="number" min="0" bind:value={halfLifeHours} /></label>
+              <label>{text.release_kd} <input type="number" min="0" bind:value={kdLPerKg} /></label>
+              {#if substance}<span class="note">{text.release_one_at_a_time}</span>{/if}
+            {/if}
+            {#if draft.mesh && ready.views && !phone}
+              <label>{text.release_behaves}
+                <select bind:value={behaves}>
+                  <option value={0}>{text.release_behaves_as_substance}</option>
+                  <option value={2}>{text.release_floats}</option>
+                  <option value={1}>{text.release_dissolves}</option>
+                  <option value={3}>{text.release_sinks}</option>
+                </select>
+              </label>
+            {/if}
+            {#if mode === "now"}<span class="note">{forecastAhead ? text.release_plays_ahead : text.release_starts_back}</span>{/if}
+            <button class="go" onclick={release}>{text.release_go}</button>
+            <button onclick={() => (draft = null)}>{text.cancel}</button>
+          {:else}
+            <span>{text.click_the_river}</span>
+            {#if spillSites.length}
+              <label>{text.spill_site}
+                <select onchange={(e) => placeAtSite(Number((e.target as HTMLSelectElement).value))}>
+                  <option value="">{text.spill_site_choose}</option>
+                  {#each spillSites as s, i}<option value={String(i)} disabled={siteOff[i]}>{siteOff[i] ? text.spill_site_off.replace("{name}", s.name) : s.name}</option>{/each}
+                </select>
+              </label>
+              {#if siteNote}<span class="note">{siteNote}</span>{/if}
+            {/if}
+            <button onclick={() => (placing = false)}>{text.cancel}</button>
           {/if}
-        {/if}
-        {#if fickianM !== null}
-          <div class="balance">{text.fickian_note.replace("{km}", fickianM >= 10_000 ? (fickianM / 1000).toFixed(0) : (fickianM / 1000).toFixed(1))}</div>
-        {/if}
+        </section>
       {/if}
-      <div class="layer">
-        <label>{text.colour_by}
-          <select value={layer} onchange={(e) => setLayer((e.target as HTMLSelectElement).value as Layer)}>
-            {#each LAYERS as l}<option value={l}>{key(`layer_${l}`)}</option>{/each}
-          </select>
-        </label>
-        {#if ready?.views && !phone}
-          <label>{text.currents_in_bay}
-            <select value={currents} onchange={(e) => setCurrents(Number((e.target as HTMLSelectElement).value))}>
-              <option value={1}>{text.currents_mean}</option>
-              <option value={2}>{text.currents_surface}</option>
-              <option value={3}>{text.currents_bed}</option>
-            </select>
-          </label>
-          {#if currents !== 1}<span class="unit">{text.currents_note}</span>{/if}
-        {:else if ready?.views && phone}
-          <span class="unit">{text.currents_not_on_phone}</span>
-        {/if}
-        {#if ready?.depthLayers.length && (layer === "temperature" || layer === "salinity")}
-          <label>{text.depth_in_bay}
-            <select value={depth === null ? "" : String(depth)} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setDepth(v === "" ? null : Number(v)); }}>
-              <option value="">{text.depth_mean}</option>
-              {#each ready.depthLayers as name, k}<option value={String(k)}>{key(`depth_${name}`)}</option>{/each}
-            </select>
-          </label>
-          {#if depth !== null}<span class="unit">{text.depth_note}</span>{/if}
-        {/if}
-        {#if legend(layer)}
-          {@const lg = legend(layer)!}
-          <div class="legend">
-            <div class="bar" style={`background: ${lg.gradient}`}></div>
-            <div class="ticks">{#each lg.ticks as [x, label]}<span style={`left: ${(x * 100).toFixed(1)}%`}>{label}</span>{/each}</div>
-            <span class="unit">{lg.unit}{regionWord(region, `legend_${layer}`) ? ` · ${regionWord(region, `legend_${layer}`)}` : ""}{layer === "level" && floodFile ? ` · ${text.legend_flood_red}` : ""}</span>
-          </div>
-        {:else if layer === "plain"}
-          <span class="unit">{text.legend_plain}{floodFile ? ` ${text.legend_flood_red}` : ""}</span>
-        {/if}
-      </div>
-      <div class="layer">
-        <span>{text.flow_as}</span>
-        <label><input type="radio" name="flow" checked={!netFlow} onchange={() => setFlow(false)} /> {text.flow_moment}</label>
-        <label><input type="radio" name="flow" checked={netFlow} onchange={() => setFlow(true)} /> {text.flow_net}</label>
-        {#if netFlow}<span class="unit">{text.flow_net_note}</span>{/if}
-      </div>
-      {#if overlays}
-        <div class="layer">
-          <span>{text.overlays}</span>
-          {#if x2}<label><input type="checkbox" checked={showX2} onchange={(e) => toggle("x2", (e.target as HTMLInputElement).checked)} /> {text.overlay_x2}</label>{/if}
-          {#if catchment}
-            <label>{text.catchment}
-              <select value={catchmentLag === null ? "" : String(catchmentLag)} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setCatchmentLag(v === "" ? null : Number(v)); }}>
-                <option value="">{text.catchment_off}</option>
-                {#each catchment.c.lags_h ?? [] as lag}<option value={String(lag)}>{text.catchment_lag.replace("{h}", String(lag))}</option>{/each}
+
+      <!-- The time strip: always there, menu open or hidden. -->
+      <div class="strip" role="group" aria-label={text.time_bar} bind:clientHeight={stripH}>
+        <div class="modes">
+          <button class:on={mode === "now"} aria-pressed={mode === "now"} onclick={() => setMode("now")}>{text.mode_now}</button>
+          <button class:on={mode === "past"} aria-pressed={mode === "past"} onclick={() => setMode("past")}>{text.mode_past}</button>
+          <button class:on={mode === "next"} aria-pressed={mode === "next"} disabled={!forecastAhead} title={forecastAhead ? "" : text.mode_next_soon} onclick={() => setMode("next")}>{text.mode_next}</button>
+        </div>
+        <div class="time">
+          <input type="range" aria-label={text.time_slider} aria-valuetext={fmt(t)} min={ready.start} max={ready.end} step="900" value={t} oninput={scrub} style={track(ready)} />
+        </div>
+        <span class="when" class:faint={words === "rough_guide"}>{fmt(t)} · {text[words]}</span>
+        {#if mode !== "now"}
+          <div class="play">
+            <button onclick={() => (playing = !playing)}>{playing ? text.pause : text.play}</button>
+            <label><span class="speed">{text.speed}</span>
+              <select bind:value={hoursPerSecond}>
+                {#each [0.5, 1, 2, 6, 12] as h}<option value={h}>{h} {text.hours_per_second}</option>{/each}
               </select>
             </label>
-            {#if catchmentLag !== null}<span class="unit">{text.catchment_note.replace("{floods}", String(catchment.c.floods)).replace("{beyond}", String(Math.round(100 * (catchment.c.beyond_open_sea?.[String(catchmentLag)] ?? 0))))}</span>{/if}
-          {/if}
-          <label><input type="checkbox" checked={showStations} onchange={(e) => toggle("stations", (e.target as HTMLInputElement).checked)} /> {text.overlay_stations}</label>
-          {#if overlays.landmarks?.length}<label><input type="checkbox" checked={showLandmarks} onchange={(e) => toggle("landmarks", (e.target as HTMLInputElement).checked)} /> {text.overlay_landmarks}</label>{/if}
-          {#if overlays.structures?.length}<label><input type="checkbox" checked={showStructures} onchange={(e) => toggle("structures", (e.target as HTMLInputElement).checked)} /> {text.overlay_structures}</label>{/if}
-          {#if showX2 && x2Now}
-            <span class="unit">
-              {#if x2Now.km !== null}{text.x2_at.replace("{km}", x2Now.km.toFixed(1))}{:else}{key(`x2_${x2Now.outside}`)}{/if}
-              {#if x2?.check?.mean_difference_km != null} · {text.x2_check.replace("{mean}", Math.abs(x2.check.mean_difference_km).toFixed(1)).replace("{largest}", (x2.check.largest_difference_km ?? 0).toFixed(1)).replace("{days}", String(x2.check.days.filter((d) => d.km !== null && d.model_km != null).length))}{/if}
-            </span>
-          {/if}
-          {#if showStations}<span class="unit">{text.stations_note}</span>{/if}
-          {#if showStructures}
-            <span class="legend swatches">
-              {#each Object.entries(STRUCTURE_COLOUR) as [k, c]}<span><i style={`background: ${c}`}></i>{key(`structure_${k}`)}</span>{/each}
-              <span class="unit">{text.structures_note}</span>
-            </span>
-          {/if}
+          </div>
+        {/if}
+        <div class="actions">
+          <button class="add" onclick={startPlacing} disabled={placing || draft !== null}>{text.add_pollutant}</button>
+          <button bind:this={menuButton} class="menu-button" class:on={menuOpen} aria-expanded={menuOpen} aria-controls="display-menu" aria-label={menuOpen ? text.menu_hide : text.menu_show} title={menuOpen ? text.menu_hide : text.menu_show} onclick={() => setMenu(!menuOpen)}>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z" /><path d="m2 12 10 5 10-5" /><path d="m2 16 10 5 10-5" /></svg>
+            <span>{text.menu_button}</span>
+          </button>
         </div>
-      {/if}
-      {#if floodFile}
-        <div class="layer">
-          <label><input type="checkbox" checked={showFlood} onchange={(e) => toggleFlood((e.target as HTMLInputElement).checked)} /> {text.overlay_flood}</label>
-          {#if showFlood}
-            <span class="legend swatches">
-              {#each FLOOD_SHORE as c, k}<span><i style={`background: ${c}`}></i>{key(`flood_cat_${k}`)}</span>{/each}
-              <span class="unit">{text.flood_note.replace("{km}", String(Math.round(floodFile.stretch_m / 1000)))}</span>
-              {#if floodFile.land?.cells.length}<span class="unit" class:alert={landNow > 0}>{text.flood_land_note}</span>{/if}
-            </span>
-          {/if}
-        </div>
-      {/if}
-      {#if seabed}
-        <div class="layer">
-          <span>{text.seabed}</span>
-          <label><input type="checkbox" checked={seabedOn.relief} onchange={(e) => toggleSeabed("relief", (e.target as HTMLInputElement).checked)} /> {text.seabed_relief}</label>
-          <label><input type="checkbox" checked={seabedOn.shade} onchange={(e) => toggleSeabed("shade", (e.target as HTMLInputElement).checked)} /> {text.seabed_shade}</label>
-          <label><input type="checkbox" checked={seabedOn.isobaths} onchange={(e) => toggleSeabed("isobaths", (e.target as HTMLInputElement).checked)} /> {text.seabed_isobaths}</label>
-          {#if seabed.model_bed?.features.length}<label><input type="checkbox" checked={seabedOn.model_bed} onchange={(e) => toggleSeabed("model_bed", (e.target as HTMLInputElement).checked)} /> {text.seabed_model_bed}</label>{/if}
-          {#if seabedOn.relief}
-            <span class="legend swatches">{#each seabedLegend(flavor) as [d, c]}<span><i class="sq" style={`background: ${c}`}></i>{d}</span>{/each}<span class="unit">{text.seabed_legend}</span></span>
-          {/if}
-          {#if seabedOn.relief || seabedOn.shade || seabedOn.isobaths}
-            <span class="unit">{depthHere ? depthText(depthHere) : text.seabed_readout_none} · {text.seabed_note}</span>
-          {/if}
-          {#if seabedOn.model_bed && seabed.model_bed}
-            <span class="legend swatches"><span><i class="sq" style={`background: ${MODEL_BED_COLOUR.deeper}`}></i>{text.seabed_deeper}</span><span><i class="sq" style={`background: ${MODEL_BED_COLOUR.shallower}`}></i>{text.seabed_shallower}</span><span class="unit">{text.seabed_model_bed_note.replace("{margin}", String(seabed.model_bed.margin_m))}</span></span>
-          {/if}
-        </div>
-      {/if}
-      {#if charts}
-        <div class="layer">
-          <span>{text.charts}</span>
-          {#each chartParts(charts) as part}<label><input type="checkbox" checked={chartOn[part]} onchange={(e) => toggleChart(part, (e.target as HTMLInputElement).checked)} /> {key(`chart_${part}`)}</label>{/each}
-          {#if chartOn.lanes || chartOn.wrecks || chartOn.sanctuary}<span class="unit">{text.chart_note}</span>{/if}
-        </div>
-      {/if}
-      <div class="layer">
-        <span>{text.map_style}</span>
-        <label><input type="radio" name="map-style" checked={flavor === "dark"} onchange={() => setStyle("dark")} /> {text.map_dark}</label>
-        <label><input type="radio" name="map-style" checked={flavor === "light"} onchange={() => setStyle("light")} /> {text.map_light}</label>
       </div>
-      <div class="updated">{text.updated}: {fmt(ready.now)}</div>
     </div>
+
+    <!-- The display menu (#176): every display choice, by group, each group folding. -->
+    <aside id="display-menu" class="drawer" aria-label={text.menu_label} hidden={!menuOpen}>
+      <div class="drawer-head">
+        <h2>{text.menu_button}</h2>
+        <button class="close" aria-label={text.menu_hide} title={text.menu_hide} onclick={() => { setMenu(false); menuButton?.focus(); }}>×</button>
+      </div>
+
+      {#if balance && balance.released > 0}
+        {@const b = balance}
+        <details open={groupOpen.pollutant} ontoggle={(e) => setGroup("pollutant", e.currentTarget.open)}>
+          <summary>{text.group_pollutant}</summary>
+          <div class="group">
+            <div><button onclick={() => request({ type: "clear" })}>{text.clear}</button></div>
+            <div class="balance">
+              {text.mass_in_water}: {b.inWater.toFixed(1)} kg
+              {#if b.inCanals > 0} · {text.mass_in_canals}: {b.inCanals.toFixed(1)} kg{/if}
+              {#if b.downCanals > 0} · {text.mass_down_canals}: {b.downCanals.toFixed(1)} kg{/if}
+              {#if b.pumped > 0} · {text.mass_pumped}: {b.pumped.toFixed(1)} kg{/if}
+              {#if b.diverted > 0} · {text.mass_diverted}: {b.diverted.toFixed(1)} kg{/if}
+              {#if b.toSea > 0} · {text.mass_to_sea}: {b.toSea.toFixed(1)} kg{/if}
+              {#if b.toOcean > 0} · {text.mass_to_ocean}: {b.toOcean.toFixed(1)} kg{/if}
+              {#if b.onBed > 0} · {text.mass_on_bed}: {b.onBed.toFixed(1)} kg{/if}
+              {#if b.lostAtJoin > 0} · {text.mass_lost_at_join}: {b.lostAtJoin.toFixed(1)} kg{/if}
+              {#if b.pastEnd > 0} · {text.mass_past_end}: {b.pastEnd.toFixed(1)} kg{/if}
+              · {releasedDef?.kind === "sewage" ? text.mass_oxidised : text.mass_decayed}: {b.decayed.toFixed(1)} kg
+              {#if b.toAir > 0} · {text.mass_to_air}: {b.toAir.toFixed(1)} kg{/if}
+              {#if releasedDef?.floats} · {text.mass_afloat}: {b.afloat.toFixed(1)} kg{/if}
+              {#each b.ashore as m, k}{#if m > 0} · {text.mass_ashore} ({ready.library?.bank_types[k]?.name ?? k}): {m.toFixed(1)} kg{/if}{/each}
+              {#if b.uptake > 0} · {text.mass_uptake}: {b.uptake.toFixed(1)} kg{/if}
+              {#if b.buried > 0} · {text.mass_buried}: {b.buried.toFixed(1)} kg{/if}
+              {#if b.recovered > 0} · {text.mass_recovered}: {b.recovered.toFixed(1)} kg{/if}
+              {#if b.mouth && b.entered > 0} · {text.mass_inside.replace("{mouth}", b.mouth)}: {b.inside.toFixed(1)} kg · {text.mass_entered.replace("{mouth}", b.mouth)}: {b.entered.toFixed(1)} kg{/if}
+            </div>
+            {#if b.arrivals.length}
+              <div class="balance">{text.first_ashore}: {#each b.arrivals as a, i}{i ? " · " : ""}{a.beach} {fmt(a.t)} ({a.kg.toFixed(1)} kg){/each}</div>
+            {/if}
+            {#if releasedDef?.floats && b.mouth && !phone}
+              <div class="balance">
+                <button onclick={comparePhases} disabled={phasesRunning}>{phasesRunning ? text.phases_running : text.phases_run}</button>
+                {#if phases}
+                  <div class="wide">
+                    <table class="phases">
+                      <thead><tr><th>{text.phases_start}</th><th>{text.mass_afloat}</th><th>{text.mass_to_air}</th><th>{text.mass_ashore}</th><th>{text.mass_entered.replace("{mouth}", b.mouth)}</th><th>{text.mass_to_ocean}</th><th>{text.first_ashore}</th></tr></thead>
+                      <tbody>
+                      {#each phases.rows as p}
+                        <tr><td>{fmt(p.start)}</td><td>{p.afloat.toFixed(0)}</td><td>{p.toAir.toFixed(0)}</td><td>{p.ashore.toFixed(0)}</td><td>{p.entered.toFixed(0)}</td><td>{p.toOcean.toFixed(0)}</td><td>{p.first ? `${p.first.beach}, ${fmt(p.first.t)}` : "-"}</td></tr>
+                      {/each}
+                      </tbody>
+                    </table>
+                  </div>
+                  <span class="unit">{text.phases_note.replace("{hours}", String(phases.hours))}</span>
+                {/if}
+              </div>
+            {/if}
+            {#if substance && releasedDef}
+              {@const s = substance}
+              {@const d = releasedDef}
+              <div class="balance">
+                <b>{d.name}</b>
+                {#if d.parts.length > 1}
+                  · {text.substance_in_water}:
+                  {#each d.parts as p, i}{i ? ", " : ""}{p.name} {amountOf(s.parts[i], p.unit)}{/each}
+                  · <label>{text.substance_show}
+                    <select value={String(part)} onchange={(e) => showPart(Number((e.target as HTMLSelectElement).value))}>
+                      {#each d.parts as p}<option value={String(p.engine)}>{p.name}</option>{/each}
+                    </select>
+                  </label>
+                {/if}
+                {#if s.evaporated !== null} · {text.substance_evaporated.replace("{pct}", (100 * s.evaporated).toFixed(0))}{/if}
+                {#if d.emulsion} · {s.emulsionFrom !== null && t >= s.emulsionFrom ? text.substance_emulsion_forming.replace("{pct}", (100 * d.emulsion.y_max).toFixed(0)) : s.emulsionFrom !== null ? text.substance_emulsion_from.replace("{when}", fmt(s.emulsionFrom)) : text.substance_emulsion_never}{/if}
+                {#if d.floats && !ready.banksTyped} · {text.substance_no_banks}{/if}
+                {#if s.skimFrom !== null} · {text.cleanup_skim_from.replace("{when}", fmt(s.skimFrom))}{/if}
+                {#if d.kd_l_kg || d.koc_l_kg} · {s.kd ? text.substance_kd.replace("{kd}", Math.round(s.kd).toLocaleString("en-US")) : text.substance_no_kd}{/if}
+              </div>
+              <div class="balance">
+                {text.substance_water}:
+                {Number.isFinite(s.water.temperature) ? `${s.water.temperature.toFixed(1)} °C` : text.substance_temperature_assumed.replace("{t}", String(ready.library?.fallback.temperature_c ?? 20))}{Number.isFinite(s.water.depth) ? `, ${s.water.depth.toFixed(1)} m ${text.substance_deep}` : ""}{Number.isFinite(s.water.speed) ? `, ${s.water.speed.toFixed(2)} m/s` : ""}{Number.isFinite(s.water.salinity) ? `, ${s.water.salinity.toFixed(1)} psu` : ""}
+                {#if Object.keys(s.rates).length} · {text.substance_rates}: {#each Object.entries(s.rates) as [k, v], i}{i ? ", " : ""}{rateOf(k, v)}{/each}{/if}
+                {#if s.saturation !== null} · {text.substance_saturation.replace("{mg}", s.saturation.toFixed(1))}{/if}
+                {#if s.assumed.includes("no_depth")} · {text.substance_no_sag}{/if}
+                · {text.substance_held}
+              </div>
+              {#if d.risk}
+                <div class="balance">
+                  {text.risk_where_fish}:
+                  {#each s.risk as r, i}{i ? "; " : ""}{r.species}: {r.value > 0 ? `${r.value.toPrecision(2)} ${r.unit}` : text.risk_none} {r.kind === "tissue" ? text.risk_in_tissue : text.risk_in_water} ({text.risk_against.replace("{c}", `${r.criterion} ${r.unit}`)}{r.value > r.criterion ? `, ${text.risk_over}` : ""}){/each}
+                  {#if !s.risk.length}{text.risk_no_forecast}{/if}
+                  {#if s.riskWhat} · {s.riskWhat}{/if}
+                  {#if d.risk.tissue && !s.risk.some((r) => r.kind === "tissue")} · {text.risk_needs_share}{/if}
+                </div>
+              {/if}
+            {/if}
+            {#if fickianM !== null}
+              <div class="balance">{text.fickian_note.replace("{km}", fickianM >= 10_000 ? (fickianM / 1000).toFixed(0) : (fickianM / 1000).toFixed(1))}</div>
+            {/if}
+          </div>
+        </details>
+      {/if}
+
+      <details open={groupOpen.water} ontoggle={(e) => setGroup("water", e.currentTarget.open)}>
+        <summary>{text.group_water}</summary>
+        <div class="group">
+          <label class="field">{text.colour_by}
+            <select value={layer} onchange={(e) => setLayer((e.target as HTMLSelectElement).value as Layer)}>
+              {#each LAYERS as l}<option value={l}>{key(`layer_${l}`)}</option>{/each}
+            </select>
+          </label>
+          {#if legend(layer)}
+            {@const lg = legend(layer)!}
+            <div class="legend">
+              <div class="bar" style={`background: ${lg.gradient}`}></div>
+              <div class="ticks">{#each lg.ticks as [x, label]}<span style={`left: ${(x * 100).toFixed(1)}%`}>{label}</span>{/each}</div>
+              <span class="unit">{lg.unit}{regionWord(region, `legend_${layer}`) ? ` · ${regionWord(region, `legend_${layer}`)}` : ""}{layer === "level" && floodFile ? ` · ${text.legend_flood_red}` : ""}</span>
+            </div>
+          {:else if layer === "plain"}
+            <span class="unit">{text.legend_plain}{floodFile ? ` ${text.legend_flood_red}` : ""}</span>
+          {/if}
+          {#if ready.depthLayers.length && (layer === "temperature" || layer === "salinity")}
+            <div class="row">
+              <label class="field">{text.depth_in_bay}
+                <select value={depth === null ? "" : String(depth)} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setDepth(v === "" ? null : Number(v)); }}>
+                  <option value="">{text.depth_mean}</option>
+                  {#each ready.depthLayers as name, k}<option value={String(k)}>{key(`depth_${name}`)}</option>{/each}
+                </select>
+              </label>
+              {#if depth !== null}{@render info("depth", text.depth_in_bay, text.depth_note)}{/if}
+            </div>
+            {#if depth !== null}{@render note("depth", text.depth_note)}{/if}
+          {/if}
+          {#if ready.views && !phone}
+            <div class="row">
+              <label class="field">{text.currents_in_bay}
+                <select value={currents} onchange={(e) => setCurrents(Number((e.target as HTMLSelectElement).value))}>
+                  <option value={1}>{text.currents_mean}</option>
+                  <option value={2}>{text.currents_surface}</option>
+                  <option value={3}>{text.currents_bed}</option>
+                </select>
+              </label>
+              {#if currents !== 1}{@render info("currents", text.currents_in_bay, text.currents_note)}{/if}
+            </div>
+            {#if currents !== 1}{@render note("currents", text.currents_note)}{/if}
+          {:else if ready.views && phone}
+            <span class="unit">{text.currents_not_on_phone}</span>
+          {/if}
+          <div class="row" role="radiogroup" aria-label={text.flow_as}>
+            <span class="label">{text.flow_as}</span>
+            <label><input type="radio" name="flow" checked={!netFlow} onchange={() => setFlow(false)} /> {text.flow_moment}</label>
+            <label><input type="radio" name="flow" checked={netFlow} onchange={() => setFlow(true)} /> {text.flow_net}</label>
+            {#if netFlow}{@render info("flow", text.flow_net, text.flow_net_note)}{/if}
+          </div>
+          {#if netFlow}{@render note("flow", text.flow_net_note)}{/if}
+        </div>
+      </details>
+
+      {#if overlays || floodFile}
+        <details open={groupOpen.show} ontoggle={(e) => setGroup("show", e.currentTarget.open)}>
+          <summary>{text.overlays}</summary>
+          <div class="group">
+            <div class="checks">
+              {#if x2}<label><input type="checkbox" checked={showX2} onchange={(e) => toggle("x2", (e.target as HTMLInputElement).checked)} /> {text.overlay_x2}</label>{/if}
+              {#if overlays}<label><input type="checkbox" checked={showStations} onchange={(e) => toggle("stations", (e.target as HTMLInputElement).checked)} /> {text.overlay_stations}</label>{/if}
+              {#if overlays?.landmarks?.length}<label><input type="checkbox" checked={showLandmarks} onchange={(e) => toggle("landmarks", (e.target as HTMLInputElement).checked)} /> {text.overlay_landmarks}</label>{/if}
+              {#if overlays?.structures?.length}<label><input type="checkbox" checked={showStructures} onchange={(e) => toggle("structures", (e.target as HTMLInputElement).checked)} /> {text.overlay_structures}</label>{/if}
+              {#if floodFile}<label><input type="checkbox" checked={showFlood} onchange={(e) => toggleFlood((e.target as HTMLInputElement).checked)} /> {text.overlay_flood}</label>{/if}
+            </div>
+            {#if catchment}
+              <div class="row">
+                <label class="field">{text.catchment}
+                  <select value={catchmentLag === null ? "" : String(catchmentLag)} onchange={(e) => { const v = (e.target as HTMLSelectElement).value; setCatchmentLag(v === "" ? null : Number(v)); }}>
+                    <option value="">{text.catchment_off}</option>
+                    {#each catchment.c.lags_h ?? [] as lag}<option value={String(lag)}>{text.catchment_lag.replace("{h}", String(lag))}</option>{/each}
+                  </select>
+                </label>
+                {#if catchmentNote}{@render info("catchment", text.catchment, catchmentNote)}{/if}
+              </div>
+              {#if catchmentNote}{@render note("catchment", catchmentNote)}{/if}
+            {/if}
+            {#if showX2 && x2Now}
+              <div class="row">
+                <span class="unit">{#if x2Now.km !== null}{text.x2_at.replace("{km}", x2Now.km.toFixed(1))}{:else}{key(`x2_${x2Now.outside}`)}{/if}</span>
+                {#if x2Check}{@render info("x2", text.overlay_x2, x2Check)}{/if}
+              </div>
+              {#if x2Check}{@render note("x2", x2Check)}{/if}
+            {/if}
+            {#if showStations}
+              <div class="row"><span class="unit">{text.overlay_stations}</span>{@render info("stations", text.overlay_stations, text.stations_note)}</div>
+              {@render note("stations", text.stations_note)}
+            {/if}
+            {#if showStructures}
+              <div class="row">
+                <span class="legend swatches">{#each Object.entries(STRUCTURE_COLOUR) as [k, c]}<span><i style={`background: ${c}`}></i>{key(`structure_${k}`)}</span>{/each}</span>
+                {@render info("structures", text.overlay_structures, text.structures_note)}
+              </div>
+              {@render note("structures", text.structures_note)}
+            {/if}
+            {#if floodFile && showFlood}
+              {@const floodNote = text.flood_note.replace("{km}", String(Math.round(floodFile.stretch_m / 1000)))}
+              <div class="row">
+                <span class="legend swatches">{#each FLOOD_SHORE as c, k}<span><i style={`background: ${c}`}></i>{key(`flood_cat_${k}`)}</span>{/each}</span>
+                {@render info("flood", text.overlay_flood, floodNote)}
+              </div>
+              {@render note("flood", floodNote)}
+              {#if floodFile.land?.cells.length}
+                <div class="row">
+                  <span class="legend swatches"><span class:alert={landNow > 0}><i class="sq" style={`background: ${FLOOD_LAND}`}></i>{text.flood_land_short}</span></span>
+                  {@render info("land", text.flood_land_short, text.flood_land_note, landNow > 0)}
+                </div>
+                {@render note("land", text.flood_land_note)}
+              {/if}
+            {/if}
+          </div>
+        </details>
+      {/if}
+
+      {#if seabed}
+        <details open={groupOpen.seabed} ontoggle={(e) => setGroup("seabed", e.currentTarget.open)}>
+          <summary>{text.seabed}</summary>
+          <div class="group">
+            <div class="checks">
+              <label><input type="checkbox" checked={seabedOn.relief} onchange={(e) => toggleSeabed("relief", (e.target as HTMLInputElement).checked)} /> {text.seabed_relief}</label>
+              <label><input type="checkbox" checked={seabedOn.shade} onchange={(e) => toggleSeabed("shade", (e.target as HTMLInputElement).checked)} /> {text.seabed_shade}</label>
+              <label><input type="checkbox" checked={seabedOn.isobaths} onchange={(e) => toggleSeabed("isobaths", (e.target as HTMLInputElement).checked)} /> {text.seabed_isobaths}</label>
+              {#if seabed.model_bed?.features.length}<label><input type="checkbox" checked={seabedOn.model_bed} onchange={(e) => toggleSeabed("model_bed", (e.target as HTMLInputElement).checked)} /> {text.seabed_model_bed}</label>{/if}
+            </div>
+            {#if seabedOn.relief}
+              <span class="legend swatches">{#each seabedLegend(flavor) as [d, c]}<span><i class="sq" style={`background: ${c}`}></i>{d}</span>{/each}<span class="unit">{text.seabed_legend}</span></span>
+            {/if}
+            {#if seabedOn.relief || seabedOn.shade || seabedOn.isobaths}
+              <div class="row">
+                <span class="unit">{depthHere ? depthText(depthHere) : text.seabed_readout_none}</span>
+                {@render info("seabed", text.seabed, text.seabed_note)}
+              </div>
+              {@render note("seabed", text.seabed_note)}
+            {/if}
+            {#if seabedOn.model_bed && seabed.model_bed}
+              {@const bedNote = text.seabed_model_bed_note.replace("{margin}", String(seabed.model_bed.margin_m))}
+              <div class="row">
+                <span class="legend swatches"><span><i class="sq" style={`background: ${MODEL_BED_COLOUR.deeper}`}></i>{text.seabed_deeper}</span><span><i class="sq" style={`background: ${MODEL_BED_COLOUR.shallower}`}></i>{text.seabed_shallower}</span></span>
+                {@render info("bed", text.seabed_model_bed, bedNote)}
+              </div>
+              {@render note("bed", bedNote)}
+            {/if}
+          </div>
+        </details>
+      {/if}
+
+      {#if charts}
+        <details open={groupOpen.charts} ontoggle={(e) => setGroup("charts", e.currentTarget.open)}>
+          <summary>{text.charts}</summary>
+          <div class="group">
+            <div class="checks">
+              {#each chartParts(charts) as cp}<label><input type="checkbox" checked={chartOn[cp]} onchange={(e) => toggleChart(cp, (e.target as HTMLInputElement).checked)} /> {key(`chart_${cp}`)}</label>{/each}
+              {#if chartOn.lanes || chartOn.wrecks || chartOn.sanctuary}{@render info("charts", text.charts, text.chart_note)}{/if}
+            </div>
+            {#if chartOn.lanes || chartOn.wrecks || chartOn.sanctuary}{@render note("charts", text.chart_note)}{/if}
+          </div>
+        </details>
+      {/if}
+
+      <details open={groupOpen.style} ontoggle={(e) => setGroup("style", e.currentTarget.open)}>
+        <summary>{text.map_style}</summary>
+        <div class="group">
+          <div class="checks" role="radiogroup" aria-label={text.map_style}>
+            <label><input type="radio" name="map-style" checked={flavor === "dark"} onchange={() => setStyle("dark")} /> {text.map_dark}</label>
+            <label><input type="radio" name="map-style" checked={flavor === "light"} onchange={() => setStyle("light")} /> {text.map_light}</label>
+          </div>
+        </div>
+      </details>
+
+      <p class="updated">{text.updated}: {fmt(ready.now)}</p>
+    </aside>
   {/if}
 </div>
 
 <style>
   :global(html, body, #app) { margin: 0; height: 100%; font-family: system-ui, sans-serif; color: var(--ink); background: var(--ground); }
-  .app { position: relative; height: 100%; }
+  .app { position: relative; height: 100%; overflow: hidden; --drawer-w: 21rem; }
   .map { position: absolute; inset: 0; }
   .map.placing { cursor: crosshair; }
   header { position: absolute; top: 12px; left: 12px; background: var(--ground-veil); padding: 8px 12px; border-radius: 8px; max-width: 28rem; display: flex; gap: 10px; align-items: center; }
   .logo { width: 48px; height: 48px; border-radius: 50%; background: var(--polar-cathode); flex: none; }
   h1 { font-size: 1.05rem; margin: 0; }
   .disclaimer { font-size: 0.75rem; opacity: 0.8; margin: 4px 0 0; }
-  .pages { font-size: 0.75rem; margin: 4px 0 0; display: flex; gap: 0.9rem; }
+  .pages { font-size: 0.75rem; margin: 4px 0 0; display: flex; gap: 0.9rem; flex-wrap: wrap; }
+  .release-line { font-size: 0.72rem; margin: 3px 0 0; opacity: 0.9; }
   .whatif { font-size: 0.75rem; margin: 6px 0 0; padding: 4px 6px; border-left: 3px solid var(--warn-on-dark); }
   .whatif a { margin-left: 0.6rem; }
   .whatif ul { margin: 2px 0 0; padding-left: 1rem; max-height: 6rem; overflow: auto; }
   .whatif .not, .whatif .assume { opacity: 0.75; }
-  .panel { position: absolute; left: 12px; right: 12px; bottom: 12px; background: var(--ground-veil-strong); padding: 10px 12px; border-radius: 8px; display: grid; gap: 8px; font-size: 0.85rem; }
+
+  /* The foot: a release being placed, over the time strip. */
+  header, .dock, .drawer { z-index: 3; } /* over the map's own controls */
+  .dock { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; pointer-events: none; }
+  .dock > * { pointer-events: auto; }
+  .strip { background: var(--ground-veil-strong); padding: 6px 10px; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
   .error { color: var(--warn-on-dark); }
-  .modes, .play, .release { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-  .time { display: flex; gap: 10px; align-items: center; }
-  .time input { flex: 1; appearance: none; height: 6px; border-radius: 3px; }
-  .when { min-width: 14rem; }
+  .modes, .play, .actions, .release { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .time { flex: 1 1 14rem; display: flex; align-items: center; min-width: 8rem; }
+  .time input { flex: 1; min-width: 0; appearance: none; height: 6px; border-radius: 3px; margin: 0; }
+  .when { font-size: 0.8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .actions { margin-left: auto; }
+  .menu-button { display: inline-flex; gap: 6px; align-items: center; }
+  .menu-button svg { flex: none; }
+  .panel { background: var(--ground-veil-strong); padding: 10px 12px; border-radius: 8px; max-height: 38vh; overflow-y: auto; box-sizing: border-box; }
+  .release { align-self: flex-start; max-width: min(60rem, 100%); }
+  .release label, .release select { max-width: 100%; }
+  .app.menu-open .release { max-width: min(60rem, calc(100% - var(--drawer-w) - 12px)); }
   .faint { opacity: 0.7; }
-  button { background: var(--control); color: inherit; border: 1px solid var(--control-edge); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+
+  /* The display menu: a drawer at the right, above the strip. */
+  .drawer { position: absolute; top: 12px; right: 12px; max-height: calc(100% - var(--strip-h) - 32px); width: var(--drawer-w); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; background: var(--ground-veil-strong); border-radius: 8px; padding: 4px 12px 10px; font-size: 0.85rem; }
+  .drawer[hidden] { display: none; }
+  .drawer-head { display: flex; justify-content: space-between; align-items: center; position: sticky; top: -4px; background: var(--ground); margin: -4px -12px 0; padding: 6px 8px 6px 12px; z-index: 1; }
+  .drawer-head h2 { font-size: 0.95rem; margin: 0; }
+  .close { font-size: 1.1rem; line-height: 1; padding: 2px 8px; }
+  details { border-top: 1px solid var(--control); }
+  summary { cursor: pointer; font-weight: 600; padding: 8px 0; list-style: none; display: flex; align-items: center; gap: 6px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: ""; width: 0; height: 0; border-left: 5px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent; transition: transform 0.15s; opacity: 0.8; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  summary:focus-visible { outline: 2px solid var(--chosen-edge); outline-offset: 1px; }
+  .group { display: grid; gap: 8px; padding: 0 0 12px; }
+  .field { display: grid; gap: 3px; flex: 1; min-width: 0; }
+  .field select { width: 100%; padding: 3px 4px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row .field + .i { align-self: flex-end; margin-bottom: 3px; }
+  .row > .label { flex-basis: 100%; }
+  .row > .unit { flex: 1; }
+  .checks { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  .checks label, .row label { display: inline-flex; gap: 4px; align-items: center; }
+  .row label.field { display: grid; }
+  .updated { font-size: 0.72rem; opacity: 0.75; margin: 4px 0 0; border-top: 1px solid var(--control); padding-top: 8px; }
+  .wide { overflow-x: auto; }
+
+  /* An "i" and its note. */
+  .i { width: 1.3rem; height: 1.3rem; flex: none; padding: 0; border-radius: 50%; font: italic 700 0.78rem/1 Georgia, "Times New Roman", serif; display: inline-flex; align-items: center; justify-content: center; }
+  .i.on { background: var(--chosen); border-color: var(--chosen-edge); }
+  .i.alert { border-color: var(--warn-on-dark); color: var(--warn-on-dark); }
+  .tip { margin: 0; font-size: 0.75rem; line-height: 1.4; background: var(--control); border-radius: 6px; padding: 6px 8px; }
+  .tip[hidden] { display: none; }
+
+  button { background: var(--control); color: inherit; border: 1px solid var(--control-edge); border-radius: 6px; padding: 4px 10px; cursor: pointer; font: inherit; }
   button.on, button.go { background: var(--chosen); border-color: var(--chosen-edge); }
-  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--chosen-edge); outline-offset: 1px; }
-  select, input[type="number"] { background: var(--control); color: var(--ink); border: 1px solid var(--control-edge); border-radius: 4px; }
-  :global(.panel a), :global(header a), :global(.maplibregl-popup-content a) { color: var(--link-on-dark); }
+  button:focus-visible, select:focus-visible, input:focus-visible, :global(header a:focus-visible) { outline: 2px solid var(--chosen-edge); outline-offset: 1px; }
+  select, input[type="number"] { background: var(--control); color: var(--ink); border: 1px solid var(--control-edge); border-radius: 4px; font: inherit; }
+  :global(.panel a), :global(header a), :global(.drawer a), :global(.maplibregl-popup-content a) { color: var(--link-on-dark); }
   button:disabled { opacity: 0.45; cursor: default; }
   input[type="number"] { width: 5rem; }
-  .balance, .updated, .note { font-size: 0.75rem; opacity: 0.85; }
-  .layer { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .legend { display: grid; gap: 2px; min-width: 14rem; flex: 1; max-width: 26rem; }
+  .balance, .note { font-size: 0.75rem; opacity: 0.85; }
+  .legend { display: grid; gap: 2px; min-width: 0; }
   .legend .bar { height: 8px; border-radius: 4px; }
-  .legend .ticks { position: relative; height: 1em; font-size: 0.7rem; }
+  .legend .ticks { position: relative; height: 1em; font-size: 0.7rem; margin: 0 0.8rem; }
   .legend .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-  .unit { font-size: 0.7rem; opacity: 0.8; }
-  .unit.alert { opacity: 1; color: var(--warn-on-dark); font-weight: 600; }
-  .swatches { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.75rem; }
+  .unit { font-size: 0.72rem; opacity: 0.8; }
+  .alert { color: var(--warn-on-dark); font-weight: 600; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.75rem; flex: 1; }
   :global(.station table) { border-collapse: collapse; margin-top: 4px; font-size: 0.8rem; }
   :global(.station td) { padding: 1px 6px 1px 0; }
   :global(.station .site), :global(.station .age), :global(.station .model), :global(.station p) { opacity: 0.7; font-size: 0.75rem; }
@@ -1029,4 +1239,32 @@
   :global(.maplibregl-popup-tip) { border-top-color: var(--ground) !important; border-bottom-color: var(--ground) !important; }
   .swatches i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
   .swatches i.sq { border-radius: 2px; }
+  .phases { border-collapse: collapse; font-size: 0.72rem; margin: 4px 0; }
+  .phases th, .phases td { padding: 1px 6px 1px 0; text-align: left; }
+
+  /* The map's own controls kept clear of the strip and the drawer. */
+  .app :global(.maplibregl-ctrl-bottom-right), .app :global(.maplibregl-ctrl-bottom-left) { bottom: calc(var(--strip-h) + 16px); }
+  .app.menu-open :global(.maplibregl-ctrl-top-right), .app.menu-open :global(.maplibregl-ctrl-bottom-right) { right: calc(var(--drawer-w) + 12px); }
+
+  /* A phone: the menu is a sheet from the foot, over the strip; the strip folds into rows. */
+  @media (max-width: 700px) {
+    header { top: 8px; left: 8px; box-sizing: border-box; max-width: calc(100% - 64px); padding: 6px 10px; gap: 8px; }
+    .logo { width: 34px; height: 34px; }
+    h1 { font-size: 0.95rem; }
+    .disclaimer, .pages { font-size: 0.7rem; }
+    .dock { left: 8px; right: 8px; bottom: 8px; gap: 6px; }
+    .strip { padding: 6px 8px; gap: 6px 8px; }
+    .modes { flex: 1 1 100%; flex-wrap: nowrap; }
+    .modes button { flex: 1; padding: 4px 4px; white-space: nowrap; }
+    .time { flex: 1 1 100%; order: 1; }
+    .when { order: 2; font-size: 0.72rem; white-space: normal; flex: 1 1 8rem; }
+    .play { order: 3; }
+    .speed { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .actions { order: 4; }
+    .release, .app.menu-open .release { max-width: 100%; max-height: 40vh; }
+    .drawer { top: auto; left: 8px; right: 8px; width: auto; bottom: calc(var(--dock-h) + 14px); max-height: min(46vh,calc(100% - var(--dock-h) - 24px)); border-radius: 12px; }
+    .app.menu-open :global(.maplibregl-ctrl-top-right) { right: 0; }
+    .app.menu-open :global(.maplibregl-ctrl-bottom-right) { right: 0; }
+    .app :global(.maplibregl-ctrl-bottom-right), .app :global(.maplibregl-ctrl-bottom-left) { bottom: calc(var(--dock-h) + 10px); }
+  }
 </style>
