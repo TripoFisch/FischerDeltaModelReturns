@@ -20,13 +20,14 @@
   import { proposal } from "./patch";
   import { graph as toGraph, relax, type Graph } from "./schematic";
   import Schematic from "./Schematic.svelte";
+  import Version from "../Version.svelte";
 
   setWorkerUrl(mapWorkerUrl);
 
   let mapEl: HTMLDivElement;
   let map: MapLibre | null = null;
   let blocks = $state<Blocks | null>(null);
-  let index = $state<{ cycle?: string; model_version?: ModelVersion } | null>(null);
+  let index = $state<{ cycle?: string; model_version?: ModelVersion; release?: string } | null>(null);
   let problem = $state<string | null>(null);
   let drawing = $state(true);
   let selected = $state<string | null>(null);
@@ -122,7 +123,7 @@
     settleRegion(Object.keys(b?.regions ?? {}));
     edits = JSON.parse(localStorage.getItem(store()) ?? "{}");
     editsLoaded = true;
-    const ix = await json<{ cycle: string; model_version: ModelVersion; reaches: { id: string; kind?: string; dims?: number }[]; handoffs?: { from: string; to: string; at_m?: number }[] }>(data("current/index.json"));
+    const ix = await json<{ cycle: string; model_version: ModelVersion; release?: string; reaches: { id: string; kind?: string; dims?: number }[]; handoffs?: { from: string; to: string; at_m?: number }[] }>(data("current/index.json"));
     blocks = b;
     index = ix;
     resumeJob();
@@ -262,7 +263,7 @@
   }
   function save() {
     if (!blocks) return;
-    const spec = whatIf(region, title.trim() || t("editor_untitled"), blocks, { cycle: index?.cycle, model_version: index?.model_version }, Object.values(edits));
+    const spec = whatIf(region, title.trim() || t("editor_untitled"), blocks, { cycle: index?.cycle, model_version: index?.model_version, release: index?.release }, Object.values(edits));
     const name = `whatif-${region}-${stamp()}.json`;
     download(name, JSON.stringify(spec, null, 1) + "\n", "application/json");
     saved = t("editor_saved", { name });
@@ -346,7 +347,7 @@
   const ENDPOINT = own("runner/whatif");
   async function send() {
     if (!blocks || !ownerKey) return;
-    const spec = whatIf(region, title.trim() || t("editor_untitled"), blocks, { cycle: index?.cycle, model_version: index?.model_version }, Object.values(edits));
+    const spec = whatIf(region, title.trim() || t("editor_untitled"), blocks, { cycle: index?.cycle, model_version: index?.model_version, release: index?.release }, Object.values(edits));
     sending = t("editor_sending");
     problems = [];
     try {
@@ -461,6 +462,7 @@
       <button role="radio" aria-checked={layout === "map"} class:on={layout === "map"} onclick={() => (layout = "map")}>{t("editor_layout_map")}</button>
       <button role="radio" aria-checked={layout === "graph"} class:on={layout === "graph"} disabled={drawing} onclick={showGraph}>{t("editor_layout_graph")}</button>
     </div>
+    {#if index?.release || index?.model_version}<p class="release"><Version release={index.release} version={index.model_version} /></p>{/if}
     {#if problem}<p class="problem">{problem}</p>{:else if drawing}<p>{t("editor_drawing")}</p>{:else if layout === "graph"}<p>{t("editor_graph_note")}</p>{/if}
   </header>
 
@@ -713,6 +715,7 @@
   nav a { color: var(--link-on-dark); font-size: 0.82rem; margin-right: 0.8rem; text-decoration: none; }
   nav a.on { color: var(--ink); border-bottom: 2px solid var(--phosphor-gridline); }
   nav a:hover { text-decoration: underline; }
+  .release { --version-link: var(--link-on-dark); font-size: 0.78rem !important; margin: 0.4rem 0 0 !important; }
   .problem { color: var(--warn-on-dark) !important; }
   .list { min-height: min(9rem, 100%); flex: 0 1 auto; overflow-y: auto; align-self: flex-start; max-width: 17rem; }
   .list h2, .drawer h3 { font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); margin: 0 0 0.4rem; }

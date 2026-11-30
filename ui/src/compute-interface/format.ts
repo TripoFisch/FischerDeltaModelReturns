@@ -95,6 +95,10 @@ export interface Index {
   format: string;
   format_version: [number, number];
   timezone?: string;
+  /** What the cycle ran with (#9): short fingerprints of the code, the region and the calibration. */
+  model_version?: { code: string; region: string; calibration: string };
+  /** The release that made the cycle, such as "1.1.0" (#171). */
+  release?: string;
   time: TimeAxis;
   now: string;
   reaches: ReachEntry[];

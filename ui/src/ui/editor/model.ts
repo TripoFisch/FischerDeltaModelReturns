@@ -177,13 +177,13 @@ export interface WhatIf {
   region: string;
   title: string;
   created: string;
-  base: { cycle?: string; model_version?: ModelVersion; contract: string };
+  base: { cycle?: string; model_version?: ModelVersion; release?: string; contract: string };
   edits: (Edit & { descriptor?: string; departs: boolean })[];
   run: string;
 }
 
 /** The what-if specification for a set of edits (docs/format.md, "Model edits"). */
-export function whatIf(region: string, title: string, blocks: Blocks, base: { cycle?: string; model_version?: ModelVersion }, edits: Edit[]): WhatIf {
+export function whatIf(region: string, title: string, blocks: Blocks, base: { cycle?: string; model_version?: ModelVersion; release?: string }, edits: Edit[]): WhatIf {
   const byId = new Map(blocks.regions[region]?.blocks.map((b) => [b.id, b]) ?? []);
   return {
     format: "fdmr-model-edit",
