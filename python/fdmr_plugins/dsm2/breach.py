@@ -128,13 +128,16 @@ def add(run_dir: Path, mains: list[str], breaches: list[Breach]) -> list[dict]:
     files["grid"].write_text(grid, encoding="utf-8")
     files["ic"].write_text(start, encoding="utf-8")
     files["oprule"].write_text(rules, encoding="utf-8")
-    for k, main in enumerate(mains):
-        p = run_dir / main
-        text = _with_file(p.read_text(encoding="utf-8"), "GRID", str(files["grid"]))
-        if k == 0:  # HYDRO's: where it starts and when the breach opens
-            text = _with_file(text, "INITIAL_CONDITION", str(files["ic"]))
-            text = _with_file(text, "OPERATION", str(files["oprule"]))
-        p.write_text(text, encoding="utf-8")
+    # HYDRO's main only: QUAL and GTM take the grid, the island and its gate
+    # included, from HYDRO's tidefile, and refuse a GRID block of their own
+    # ("Keyword/table not allowed in context ... GRID", the first breach
+    # what-if, 30 Nov 2026). `mains` is kept for the callers; the rest are
+    # left as they are.
+    p = run_dir / mains[0]
+    text = _with_file(p.read_text(encoding="utf-8"), "GRID", str(files["grid"]))
+    text = _with_file(text, "INITIAL_CONDITION", str(files["ic"]))
+    text = _with_file(text, "OPERATION", str(files["oprule"]))
+    p.write_text(text, encoding="utf-8")
     return [{"input": f"what-if: {b.name}'s levee breached",
              "how": f"from {datetime.fromtimestamp(b.at, timezone.utc):%Y-%m-%dT%H:%MZ}, opened over {b.open_min} min: "
                     f"a breach {b.width_m:g} m wide to {b.invert_m:g} m NAVD88 at DSM2 node {b.node}, weir coefficient "

@@ -18,7 +18,8 @@ B = breach.Breach("whatif_upper_jones", (-4.0,), (2.5e7,), 120, 100.0, -2.0, 0.4
 def study(tmp_path: Path) -> Path:
     """A main file as study.build leaves it, then the breach added."""
     (tmp_path / "hydro.inp").write_text("GRID\nEND\n\nINITIAL_CONDITION\nEND\n\nOPERATION\nEND\n", encoding="utf-8")
-    (tmp_path / "qual_ec.inp").write_text("GRID\nEND\n", encoding="utf-8")
+    # As DWR's qual_ec.inp is: no GRID block (QUAL takes its grid from the tidefile).
+    (tmp_path / "qual_ec.inp").write_text("TIDEFILE\nEND\n", encoding="utf-8")
     notes = breach.add(tmp_path, ["hydro.inp", "qual_ec.inp"], [B])
     assert "whatif_upper_jones" in notes[0]["input"] and "100 m wide" in notes[0]["how"]
     return tmp_path
@@ -42,9 +43,8 @@ def test_the_tables_read_as_hydro_reads_them(tmp_path):
     rules = inputs.rows("OPERATING_RULE")
     assert [r["NAME"] for r in rules] == ["whatif_upper_jones_breach_opens"]
     assert all("DATETIME >= 03JUN2026 12:00" in r["TRIGGER"] for r in rules)
-    # QUAL's main takes the grid only (its grid must match the tidefile's).
-    q = driver.read(tmp_path / "qual_ec.inp")
-    assert q.rows("RESERVOIR") and not q.rows("OPERATING_RULE") and not q.rows("RESERVOIR_IC")
+    # QUAL's main is left alone: it takes the island from HYDRO's tidefile and refuses a GRID block.
+    assert (tmp_path / "qual_ec.inp").read_text(encoding="utf-8") == "TIDEFILE\nEND\n"
 
 
 def test_the_rule_opens_the_breach_at_its_time_over_its_ramp(tmp_path):
