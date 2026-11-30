@@ -354,6 +354,21 @@ impl RiverTracer {
         self.handed_in.push((t, x, mass, weathering));
     }
 
+    /// Let go of the records of the parcels that have passed the end of the
+    /// reach (#188): what each carried is already on the books, and handed on
+    /// (`take_outflow`). A region calls this after each exchange
+    /// (`MeshTracer::forget_gone`); the parcels still here keep their order,
+    /// and the run is the same as without it.
+    pub fn forget_gone(&mut self) {
+        self.parcels.retain(|p| p.in_water);
+    }
+
+    /// How many parcel records the reach holds (`forget_gone`).
+    #[must_use]
+    pub fn records(&self) -> usize {
+        self.parcels.len()
+    }
+
     /// Add a release. Returns its index.
     pub fn add_release(&mut self, r: Release) -> usize {
         self.releases.push((r, 0));

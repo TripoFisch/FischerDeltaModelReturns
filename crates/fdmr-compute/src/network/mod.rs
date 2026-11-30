@@ -580,6 +580,21 @@ impl NetworkTracer {
         self.balance = NetBalance::default();
     }
 
+    /// Let go of the records of the parcels that have left the network
+    /// (exported, diverted, out to sea or handed on, #188): what each carried
+    /// is already on the books. A region calls this after each exchange
+    /// (`MeshTracer::forget_gone`); the parcels still here keep their order,
+    /// and the run is the same as without it.
+    pub fn forget_gone(&mut self) {
+        self.parcels.retain(|p| !matches!(p.place, Place::Gone(_)));
+    }
+
+    /// How many parcel records the network holds (`forget_gone`).
+    #[must_use]
+    pub fn records(&self) -> usize {
+        self.parcels.len()
+    }
+
     /// Run on to time `t`, in steps of at most a minute.
     #[allow(clippy::too_many_lines)]
     pub fn step_to(&mut self, t: f64) {

@@ -26,6 +26,13 @@
 //! never dropped. Mass passed from one reach to another is counted as released
 //! once, in the reach it was first released into.
 //!
+//! A parcel that has left a reach (handed on, out to sea, pumped out) is let
+//! go of there after each exchange (#188): what it carried is on the books
+//! already, and where it first stranded on a mesh's shore is kept. A parcel
+//! crossing a join to and fro (in the mouth of a bay, with every tide) is then
+//! held once, in the reach it is in, and the reaches hold no more records
+//! than there are parcels about.
+//!
 //! The reaches are shared (`Shared`): the region steps them, and whoever made
 //! them (the browser's worker) still reads them to draw.
 
@@ -194,6 +201,10 @@ pub struct Region {
     /// Skimmers at work from this time, s, recovering this much, kg/s (`set_skimming`).
     skim_from: f64,
     skim_capacity: f64,
+    /// Keep the records of the parcels that have left (`forget_gone`), to
+    /// check that letting go of them changes nothing.
+    #[cfg(test)]
+    keep_gone: bool,
 }
 
 impl Region {
@@ -338,11 +349,30 @@ impl Region {
                 }
             }
             self.exchange_particles();
+            self.forget_gone();
             let later = self.time();
             if later <= now {
                 break; // a reach that cannot go on would hold the rest forever
             }
             now = later;
+        }
+    }
+
+    /// Every reach lets go of the records of the parcels that have left it
+    /// (#188), now that what they carried has been handed on.
+    fn forget_gone(&mut self) {
+        #[cfg(test)]
+        if self.keep_gone {
+            return;
+        }
+        for (e, _) in &self.rivers {
+            e.borrow_mut().forget_gone();
+        }
+        for n in &self.networks {
+            n.tracer.borrow_mut().forget_gone();
+        }
+        for m in &self.meshes {
+            m.tracer.borrow_mut().forget_gone();
         }
     }
 
@@ -541,6 +571,24 @@ impl Region {
                 };
             }
         }
+    }
+
+    /// How many parcel records the reaches hold together (#188): about the
+    /// parcels there are, however often they have crossed a join.
+    #[must_use]
+    pub fn records(&self) -> usize {
+        let r: usize = self.rivers.iter().map(|(e, _)| e.borrow().records()).sum();
+        let n: usize = self
+            .networks
+            .iter()
+            .map(|n| n.tracer.borrow().records())
+            .sum();
+        let m: usize = self
+            .meshes
+            .iter()
+            .map(|m| m.tracer.borrow().records())
+            .sum();
+        r + n + m
     }
 
     /// Each mesh's strandings (`MeshTracer::strandings`, #114): per mesh, in
@@ -896,6 +944,18 @@ mod tests {
     /// sides, a uniform current u; its west end (x0) a handoff edge `west` or
     /// land, its east end a handoff edge `east` or the open sea.
     fn strip(x0: f64, u: f32, west: Option<u32>, east: Option<u32>) -> MeshTracer {
+        strip_with(x0, &|_| u, west, east, east.is_none())
+    }
+
+    /// `strip`, its current `u(k)` at hour k (25 hours), its east end the
+    /// open sea where `sea`, else handoff edge `east` or land.
+    fn strip_with(
+        x0: f64,
+        u: &dyn Fn(u32) -> f32,
+        west: Option<u32>,
+        east: Option<u32>,
+        sea: bool,
+    ) -> MeshTracer {
         let (nx, ny) = (11usize, 3usize);
         let (mut x, mut y) = (Vec::new(), Vec::new());
         for j in 0..ny {
@@ -929,27 +989,20 @@ mod tests {
             x,
             y,
             tri,
-            open: if east.is_none() {
-                side(nx - 1).collect()
-            } else {
-                vec![]
-            },
+            open: if sea { side(nx - 1).collect() } else { vec![] },
             handoff,
         };
         let mut m = MeshTracer::new(topo, 0.0, 3, 0.0);
         let steps = 25;
         let len = n * steps as usize;
+        let us: Vec<f32> = (0..steps).flat_map(|k| vec![u(k); n]).collect();
         m.load_day(&file(
             "strip",
             2,
             3600,
             steps,
             u32::try_from(n).unwrap(),
-            vec![
-                ("u", vec![u; len]),
-                ("v", vec![0.0; len]),
-                ("level", vec![0.0; len]),
-            ],
+            vec![("u", us), ("v", vec![0.0; len]), ("level", vec![0.0; len])],
         ))
         .unwrap();
         m
@@ -1025,8 +1078,89 @@ mod tests {
         (a - b).abs() < 1e-9
     }
 
+    /// A tide by the join: 0.3 m/s at its strongest, turning every two hours.
+    fn tide(k: u32) -> f32 {
+        [0.0, 0.3, 0.0, -0.3][(k % 4) as usize]
+    }
+
+    /// A bay (x 0 to 1000) and a coast (1000 to 2000) meeting at x = 1000,
+    /// their other ends land, with the tide: a release in the bay at x = 500
+    /// over two hours, 200 parcels of `w`, crosses the join to and fro.
+    fn bouncing(keep_gone: bool, w: Weathering) -> (Region, Shared<MeshTracer>) {
+        let bay = shared(strip_with(0.0, &tide, None, Some(5), false));
+        let coast = shared(strip_with(1000.0, &tide, Some(9), None, false));
+        bay.borrow_mut().add_release(MeshRelease {
+            x: 500.0,
+            y: 100.0,
+            start: 0.0,
+            duration: 7200.0,
+            mass: 1.0,
+            weathering: w,
+            parcels: 200,
+        });
+        let mut region = Region::new();
+        region.keep_gone = keep_gone;
+        let bi = region.add_mesh(bay.clone());
+        let ci = region.add_mesh(coast);
+        region.set_mesh_edge(bi, 5, ci);
+        region.set_mesh_edge(ci, 9, bi);
+        (region, bay)
+    }
+
+    #[test]
+    fn parcels_crossing_a_join_to_and_fro_do_not_pile_up_records() {
+        // #188: each crossing made a new record in the other mesh and left
+        // the old one behind; now only the parcels about are held.
+        let w = Weathering::decaying(Some(50_000.0));
+        let (mut kept, _) = bouncing(true, w);
+        let (mut region, bay) = bouncing(false, w);
+        let mut most = 0;
+        for k in 1..=48 {
+            let t = f64::from(k) * 1800.0;
+            kept.step_to(t);
+            region.step_to(t);
+            most = most.max(region.records());
+            assert!(region.records() <= 200, "{t}: {}", region.records());
+            // Letting go changes nothing: the same run, the same books.
+            assert_eq!(region.balance(), kept.balance(), "{t}");
+            // The mass balance closes on every reading, and once all is
+            // released (two hours in), on the same total.
+            let bal = region.balance();
+            assert!(close(bal.accounted(), bal.released), "{t}: {bal:?}");
+            assert!(t < 7200.0 || close(bal.released, 1.0), "{t}: {bal:?}");
+        }
+        let bal = region.balance();
+        assert!(bal.decayed > 0.5 && bal.in_water > 0.1, "{bal:?}");
+        assert!(bal.lost_at_join.abs() < 1e-12, "{bal:?}");
+        // They did cross, again and again: what the bay handed on was many
+        // times what was released (less what broke down on the way).
+        assert!(bay.borrow().balance().handed_on > 2.0, "{bal:?}");
+        // Kept, the records grow with every crossing; let go, they stay at
+        // the parcels released.
+        assert!(kept.records() > 2000, "{}", kept.records());
+        assert_eq!(most, 200);
+    }
+
     #[test]
     fn mass_is_conserved_from_the_river_through_the_delta_to_the_bay_and_the_canal() {
+        let kept = the_river_through_the_delta_to_the_bay_and_the_canal(true);
+        let let_go = the_river_through_the_delta_to_the_bay_and_the_canal(false);
+        // Letting go of the parcels that left a reach (#188) changes nothing
+        // but the records held: no more than the 400 parcels released.
+        for ((a, na), (b, nb)) in kept.iter().zip(&let_go) {
+            assert_eq!(a, b);
+            assert!(*nb <= 400 && na >= nb, "{na} {nb}");
+        }
+        assert!(kept[2].1 > let_go[2].1 + 400, "{kept:?} {let_go:?}");
+    }
+
+    /// The run of `mass_is_conserved_from_the_river_through_the_delta_to_the_bay_and_the_canal`,
+    /// keeping the records of the parcels that left a reach or not: each
+    /// reading's balance and the records held.
+    fn the_river_through_the_delta_to_the_bay_and_the_canal(
+        keep_gone: bool,
+    ) -> Vec<(RegionBalance, usize)> {
+        let mut out = Vec::new();
         let r = shared(river());
         r.borrow_mut().add_release(Release {
             x: 500.0,
@@ -1038,6 +1172,7 @@ mod tests {
         });
         let (d, c, b) = (shared(delta()), shared(canal()), shared(bay(0.1)));
         let mut region = Region::new();
+        region.keep_gone = keep_gone;
         let ri = region.add_river(r.clone());
         let di = region.add_network(d.clone(), false);
         let ci = region.add_network(c.clone(), true);
@@ -1064,10 +1199,12 @@ mod tests {
                     d.borrow().balance().released
                 ));
             }
+            out.push((bal, region.records()));
         }
         assert!(close(region.time(), 40_000.0));
         // The reaches are the maker's to read as well.
         assert!(c.borrow().balance().released > 0.0 && b.borrow().balance().released > 0.0);
+        out
     }
 
     #[test]

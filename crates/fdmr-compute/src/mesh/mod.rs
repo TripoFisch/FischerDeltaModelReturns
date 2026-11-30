@@ -231,6 +231,9 @@ pub struct MeshTracer {
     time: f64,
     rng: Rng,
     parcels: Vec<Parcel>,
+    /// Where and when each parcel whose record was let go (`forget_gone`)
+    /// first stranded, with its mass when it left: (x, y, t, kg).
+    left_strandings: Vec<(f64, f64, f64, f64)>,
     /// The flow particles: each one's place, age and life, s (`crate::PARTICLE_LIFE_S`).
     flow: FlowParticles<MeshPlace>,
     /// Flow particles that crossed a handoff edge: (handoff id, x, y).
@@ -306,6 +309,7 @@ impl MeshTracer {
             time: start_time,
             rng: Rng::new(seed),
             parcels: Vec::new(),
+            left_strandings: Vec::new(),
             flow: FlowParticles::default(),
             handed_particles: Vec::new(),
             balance: MeshBalance::default(),
@@ -553,8 +557,36 @@ impl MeshTracer {
 
     pub fn clear_releases(&mut self) {
         self.parcels.clear();
+        self.left_strandings.clear();
         self.handed.clear();
         self.balance = MeshBalance::default();
+    }
+
+    /// Let go of the records of the parcels that have left the mesh, out to
+    /// sea or handed on (#188). What each carried is already on the books
+    /// (`balance` keeps its totals apart from the records), and where one
+    /// first stranded is kept (`strandings`). A region calls this after each
+    /// exchange, so that a parcel crossing a join to and fro is held once, in
+    /// the reach it is in, and not once for every crossing. The parcels still
+    /// here keep their order, and the run is the same as without it.
+    pub fn forget_gone(&mut self) {
+        let left = &mut self.left_strandings;
+        self.parcels.retain(|p| {
+            let gone = matches!(p.place, MeshPlace::Gone(_));
+            if gone {
+                if let Some((x, y, t)) = p.first_ashore {
+                    left.push((x, y, t, p.mass));
+                }
+            }
+            !gone
+        });
+    }
+
+    /// How many parcel records the mesh holds: those here, those still to
+    /// be released, and those that have left and not been let go (`forget_gone`).
+    #[must_use]
+    pub fn records(&self) -> usize {
+        self.parcels.len()
     }
 
     /// The fields at `t`, or `None` outside the days held: past the end of the
@@ -692,13 +724,16 @@ impl MeshTracer {
     }
 
     /// Each parcel that has stranded, where and when it first did, with its
-    /// mass now: (x, y, t, kg).
+    /// mass now (or when it left the mesh): (x, y, t, kg). Those whose
+    /// records were let go (`forget_gone`) first, in the order they were,
+    /// then those still held.
     #[must_use]
     pub fn strandings(&self) -> Vec<(f64, f64, f64, f64)> {
-        self.parcels
+        let held = self
+            .parcels
             .iter()
-            .filter_map(|p| p.first_ashore.map(|(x, y, t)| (x, y, t, p.mass)))
-            .collect()
+            .filter_map(|p| p.first_ashore.map(|(x, y, t)| (x, y, t, p.mass)));
+        self.left_strandings.iter().copied().chain(held).collect()
     }
 
     fn in_mouth(&self, place: MeshPlace) -> bool {
@@ -1124,9 +1159,14 @@ impl MeshTracer {
         }
     }
 
-    /// Each parcel, in the order released: where it is (x, y; NaN once gone),
-    /// what became of it (-1 in the water, 0 out to sea, 1 + id handed on by
-    /// that handoff), and when it left (NaN while in the water).
+    /// Each parcel held, in the order released or taken in: where it is (x,
+    /// y; NaN once gone), what became of it (-1 in the water, 0 out to sea,
+    /// 1 + id handed on by that handoff), and when it left (NaN while in the
+    /// water). A parcel that has left is held until `forget_gone` lets go of
+    /// it (#188): a mesh run alone (as the exchange measures run it) never
+    /// does, so there the i-th state is always the i-th parcel added; in a
+    /// region, which lets go after each exchange, only those in the water
+    /// (and still to be released) are held.
     #[must_use]
     pub fn parcel_states(&self) -> Vec<(f64, f64, i64, f64)> {
         self.parcels
@@ -1997,6 +2037,65 @@ mod tests {
             s.len() == 1 && s[0].1.abs() < 1.0 && s[0].2 > 300.0 && s[0].2 < 400.0,
             "{s:?}"
         );
+    }
+
+    #[test]
+    fn letting_go_of_parcels_that_left_keeps_where_they_stranded() {
+        use fdmr_math::fate::Shore;
+        // #188: oil carried west to the handoff at x = 0 and south against a
+        // typed wall at y = 0, stranding there and floating off again.
+        let mut t = tracer(-0.1, -0.05, 0.0);
+        t.set_shores(&(0..10).map(|i| (i, i + 1, 3)).collect::<Vec<_>>());
+        assert!(t.add_release(MeshRelease {
+            x: 500.0,
+            y: 100.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: oil(
+                0.0,
+                Shore {
+                    stick: 0.3,
+                    refloat: 60.0
+                }
+            ),
+            parcels: 20,
+        }));
+        // Part way: some ashore, some gone. Letting go keeps every stranding,
+        // those ashore now and those that left, and changes no total.
+        let mut part = None;
+        for k in 1..=80 {
+            t.step_to(f64::from(k) * 1000.0);
+            let b = t.balance();
+            if b.ashore[3] > 0.0 && b.handed_on > 0.0 && part.is_none() {
+                part = Some(k);
+                let s = t.strandings();
+                t.forget_gone();
+                assert_eq!(t.balance(), b);
+                assert!(t.records() < 20, "{}", t.records());
+                let mut after = t.strandings();
+                let mut s = s;
+                let key = |a: &(f64, f64, f64, f64), b: &(f64, f64, f64, f64)| a.2.total_cmp(&b.2);
+                s.sort_by(key);
+                after.sort_by(key);
+                assert_eq!(s, after);
+            }
+        }
+        assert!(part.is_some());
+        let b = t.balance();
+        assert!((b.handed_on - 1.0).abs() < 1e-9, "{b:?}");
+        // All gone; their records let go, every one's first stranding kept,
+        // on the wall, with the mass it carried out.
+        let s = t.strandings();
+        t.forget_gone();
+        assert_eq!(t.records(), 0);
+        assert_eq!(t.strandings(), s);
+        assert!(
+            s.len() == 20 && s.iter().all(|p| p.1.abs() < 1.0 && p.2 > 0.0),
+            "{s:?}"
+        );
+        assert!((s.iter().map(|p| p.3).sum::<f64>() - 1.0).abs() < 1e-9);
+        assert_eq!(t.parcel_states().len(), 0);
     }
 
     #[test]
