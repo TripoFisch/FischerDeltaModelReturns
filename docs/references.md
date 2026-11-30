@@ -2675,6 +2675,7 @@ Used in:
 - `python/fdmr_adapters/nwps.py:4`: at any NHDPlus flowline, its analysis and short-range forecast (ref:nwm).
 - `python/fdmr_plugins/registry.py:108`: "NOAA National Water Model (ref:nwm), through the NWPS (ref:nwps); NRCS NEH 630 chapter 10 (runoff equation; "
 - `python/fdmr_runner/virtual.py:10`: fdmr_adapters.nwps, ref:nwm): its analysis, then its short-range forecast
+- `tools/validation/virtual_gauges/forecast.py:1`: """The National Water Model's 18-hour forecast (short range, ref:nwm), as the
 - `tools/validation/virtual_gauges/operational.py:1`: """The operational National Water Model (ref:nwm), as the virtual gauges now
 
 ## noaa1998asos
@@ -3493,6 +3494,7 @@ Used in:
 - `tools/validation/maryland_dye/README.md:36`: NWIS** (ref:usgs_waterdata) daily discharge agrees with the printed discharges at the gauges, for example the Monocacy at Jug Bridge (01643000): 724 cfs against 728 cfs on 7 Jun 1968, and 110 against 
 - `tools/validation/storm_inflow/README.md:19`: 1. **Length and travel time.** L from the reach's geometry. Travel time T = L / (1.5 v): the model's own wave speed (`WAVE_TO_WATER`), with v the water's speed at the stretch's median storm flow, from
 - `tools/validation/storm_inflow/rank.py:15`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
+- `tools/validation/virtual_gauges/forecast.py:15`: the measured storm water: the gauge's 15-minute flow (ref:usgs_waterdata)
 - `tools/validation/virtual_gauges/holdout.py:13`: the storm water measured: the gauge's daily mean (ref:usgs_waterdata) above
 
 ## usgs_gnis

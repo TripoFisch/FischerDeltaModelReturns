@@ -13,9 +13,9 @@ The virtual gauges now take the National Water Model's flow at each catchment's 
 
 - **The storm-part rule costs nothing.** On the retrospective's storms the rule gives a median error of 38%, the same as the storm water measured above a fixed pre-storm base (below), and it removes the model's base flow between storms.
 - **The live analysis is better still.** The five virtual catchments have no gauge for the model to assimilate, so the fair figure is its flow less its nudge. That changes little: 16% median error over this past winter's 19 storms. At Dry Creek near Galt, which the model does not assimilate (its nudge is zero), it is 0.80 times the measured over the four storms, median error 54%: low in the first storm of the season (0.85 hm³ against 5.12) and within a third in the next two.
-- **Not tested:** the 18-hour forecast itself. The archive holds it, but judging it needs a forecast issue per storm; the analysis is what the virtual gauges carry for every hour up to now.
+- **The 18-hour forecast is worth carrying, and it is the weakest link.** It was judged on 338 forecast issues: 00:00 and 12:00 UTC on each storm day since October 2024 (`forecast.py`, tables at the end). Over the 18 hours after each issue it gives 0.74 of the measured storm water by volume, with an error of 49% of it. Holding the analysis's storm flow at the issue for the 18 hours gives an error of 51%; leaving the water out, 100%. In the quarter of issues with the most water to come, it is nearer than leaving it out every time: median 0.71 of the measured, error 35%, and nearer than holding in 63%. Issue by issue it is wide: 47% are within ×2. Dry Creek near Galt, which the model does not assimilate, gives 1.03, 42% and 67%. Two creeks show an offset where the forecast meets the analysis, and taking off the nudge does not remove it. At Arcade Creek the forecast's first hours run 1.6 times the analysis at the median issue, and it gives 2.7 times the measured storm water. At Michigan Bar they run 0.6 times, and it gives a quarter to a third. These are 18-hour windows, not whole storms, so the figures do not compare with the analysis's above.
 
-`python -I tools/validation/virtual_gauges/operational.py` reads the operational archive (gs://national-water-model, public) a range at a time; its tables are at the end.
+`python -I tools/validation/virtual_gauges/operational.py` and `forecast.py` read the operational archive (gs://national-water-model, public) a range at a time; their tables are at the end.
 
 ## Before: the curve number alone (#116)
 
@@ -29,7 +29,7 @@ The virtual gauges now take the National Water Model's flow at each catchment's 
 
 **Then (#116):** the curve-number virtual gauges went live as estimates, because they beat leaving the water out in most storms. **Recommended then, and done since (#151):** take the virtual gauges' storm flow from the National Water Model's operational analysis and forecasts (NOAA's National Water Prediction Service gives both for any NHDPlus flowline, by its COMID), keeping this method as the fallback where it has none. Two things to settle there first:
 - The model's own base flow can be far off a small creek's: on 29 Nov 2026 it gave Dry Creek 18 cfs against the gauge's 0.2. Its storm flow above its own pre-storm base, as tested here, would be the safer part to add.
-- Its forecast is not its retrospective, so it needs judging the same way, on storms it forecast.
+- Its forecast is not its retrospective, so it needs judging the same way, on storms it forecast. (Done: `operational.py` for the analysis, `forecast.py` for the 18-hour forecast.)
 
 ## Each catchment: the curve number at the average condition (now the fallback)
 
@@ -260,3 +260,39 @@ Less its nudge: the model's own flow, as at an ungauged creek
 | Napa River near Napa | 03 Jan 2026 | 23.83 | 16.70 | 16.15 |
 | Alameda Creek above the diversion dam near Sunol | 04 Jan 2026 | 1.38 | 1.26 | 1.55 |
 | Alameda Creek above the diversion dam near Sunol | 17 Feb 2026 | 3.09 | 2.43 | 2.59 |
+
+## The operational 18-hour forecast, October 2024 to April 2026 (forecast.py)
+
+Each issue is a short-range forecast issued at 00:00 or 12:00 UTC on a storm day, read at leads of 3 to 18 hours. Its storm water is each lead's flow above the least of the analysis over the 72 hours before the issue and of the forecast since, as `fdmr_runner.virtual` takes it. The measured storm water is the gauge's hourly flow over the same 18 hours, above its own least of the 72 hours before. "Held" carries the analysis's storm flow at the issue flat for the 18 hours. Issues with no measured storm water to come are dropped. The forecasts start from the analysis, so at the assimilated gauges they start nearer the truth than an ungauged creek's would. Dry Creek near Galt is not assimilated.
+
+As published
+
+| Catchment | Issues | Forecast over measured, median | Within ×2 | Median error | Nearer than leaving it out | Held: median error | Forecast nearer than held |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Dry Creek near Galt (the Mokelumne's virtual gauge, gauged again from June 2025) | 40 | 1.03 | 42% | 67% | 75% | 84% | 62% |
+| Black Creek near Copperopolis (Sierra foothills, beside the Calaveras) | 62 | 0.97 | 52% | 58% | 71% | 75% | 45% |
+| Arcade Creek near Del Paso Heights (valley floor, mostly urban) | 79 | 2.72 | 32% | 172% | 35% | 100% | 43% |
+| Cosumnes River at Michigan Bar (foothills to the Sierra, unregulated) | 21 | 0.22 | 5% | 80% | 81% | 57% | 33% |
+| Arroyo Hondo near San Jose (interior Coast Range) | 39 | 1.02 | 67% | 34% | 74% | 59% | 64% |
+| Napa River near Napa (Coast Range) | 53 | 0.81 | 66% | 38% | 85% | 54% | 62% |
+| Alameda Creek above the diversion dam near Sunol (interior Coast Range) | 44 | 1.27 | 52% | 53% | 68% | 69% | 52% |
+| All | 338 | 1.09 | 47% | 68% | 66% | 75% | 52% |
+| The quarter of issues with the most storm water to come | 84 | 0.71 | 65% | 36% | 100% | 56% | 67% |
+
+By volume, all issues: forecast 0.73 of the measured, error 50% of it; held 55%; left out 100%.
+
+The analysis less its nudge, as at an ungauged creek
+
+| Catchment | Issues | Forecast over measured, median | Within ×2 | Median error | Nearer than leaving it out | Held: median error | Forecast nearer than held |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Dry Creek near Galt (the Mokelumne's virtual gauge, gauged again from June 2025) | 40 | 1.03 | 42% | 67% | 75% | 84% | 62% |
+| Black Creek near Copperopolis (Sierra foothills, beside the Calaveras) | 62 | 0.94 | 48% | 64% | 71% | 78% | 47% |
+| Arcade Creek near Del Paso Heights (valley floor, mostly urban) | 79 | 2.71 | 32% | 171% | 35% | 100% | 43% |
+| Cosumnes River at Michigan Bar (foothills to the Sierra, unregulated) | 21 | 0.33 | 10% | 71% | 81% | 31% | 24% |
+| Arroyo Hondo near San Jose (interior Coast Range) | 39 | 0.95 | 67% | 30% | 74% | 64% | 62% |
+| Napa River near Napa (Coast Range) | 53 | 0.81 | 68% | 33% | 87% | 51% | 58% |
+| Alameda Creek above the diversion dam near Sunol (interior Coast Range) | 44 | 1.23 | 50% | 51% | 68% | 77% | 52% |
+| All | 338 | 1.09 | 47% | 67% | 66% | 78% | 51% |
+| The quarter of issues with the most storm water to come | 84 | 0.71 | 67% | 35% | 100% | 49% | 63% |
+
+By volume, all issues: forecast 0.74 of the measured, error 49% of it; held 51%; left out 100%.
