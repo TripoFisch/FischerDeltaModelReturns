@@ -200,6 +200,9 @@ def status(jid: str, jobs: Path = JOBS) -> dict | None:
 
 def _set(jid: str, jobs: Path, **change) -> dict:
     s = {**(status(jid, jobs) or {}), **change}
+    if change.get("status") == "running":  # a new attempt: nothing kept from an earlier one's end
+        for k in ("finished", "seconds", "error", "published", "cycle"):
+            s.pop(k, None)
     _write(jobs / jid / "status.json", s)
     return s
 

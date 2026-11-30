@@ -160,6 +160,16 @@ def test_no_job_starts_while_a_cycle_runs_and_a_killed_one_is_marked_failed(lock
     assert whatif.status(jid, jobs)["status"] == "failed" and "stopped" in whatif.status(jid, jobs)["error"]
 
 
+def test_a_job_sent_again_keeps_nothing_from_its_failed_attempt(locks):
+    jobs = locks / "jobs"
+    jid = whatif.enqueue(spec(), jobs)["id"]
+    whatif._set(jid, jobs, status="failed", error="qual failed", finished="x", seconds=1)
+    whatif._set(jid, jobs, status="queued")
+    assert whatif.work_once(jobs, lambda j, jobs: {"published": "p"}) == jid
+    st = whatif.status(jid, jobs)
+    assert st["status"] == "done" and "error" not in st and st["published"] == "p"
+
+
 def test_a_killed_job_is_marked_failed_even_with_nothing_waiting(locks):
     jobs = locks / "jobs"
     jid = whatif.enqueue(spec(), jobs)["id"]
