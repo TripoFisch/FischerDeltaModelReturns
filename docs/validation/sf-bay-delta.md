@@ -507,27 +507,31 @@ Results kept as prose in [tools/validation/solver/README.md](../../tools/validat
 - **Run:** python -m fdmr_runner.experiment ... --transport prescribed,salt-balance,soil-store on the runner (writes each drain's daily salinity), then python tools/validation/land_drains/drains_128.py score WORK.
 - **Results:** [tools/validation/land_drains/results.json](../../tools/validation/land_drains/results.json).
 
-Scored 2026-11-29 on the experiments' as-built runs. uS/cm.
-
-The prescribed law only: it is DWR's own drain series, so its scores do not depend on our transport block. The salt-balance and soil-store laws were run before d216bec fixed how the block takes a node's inflows and outflows; they are scored on the fixed block in #173.
+Scored 2026-11-30 on the experiments' as-built runs. uS/cm.
 
 **Same days** (Mayberry Farms, Sherman Island, 2014-15; Arbor Road, 2022-23): each sample against that day's drain.
 
 | Law | n | Bias | RMSE | r | KGE | Willmott d | Measured mean | Modelled mean |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | prescribed | 34 | -2315 | 3148 | 0.100 | -0.356 | 0.433 | 3516 | 1202 |
+| salt-balance | 34 | -1167 | 2885 | 0.168 | 0.101 | 0.525 | 3516 | 2349 |
+| soil-store | 34 | -1516 | 1970 | 0.873 | 0.355 | 0.694 | 3516 | 2000 |
 
 **Season by island** (MWQI, 1985-2004): each island's median in a calendar month against its modelled drain's mean over that month in the four runs.
 
 | Law | Islands | n | Bias | RMSE | r | KGE | Willmott d | Measured mean | Modelled mean |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | prescribed | 30 | 268 | -46.0 | 888 | 0.226 | 0.118 | 0.404 | 970 | 924 |
+| salt-balance | 30 | 268 | -292 | 815 | 0.467 | 0.247 | 0.583 | 970 | 678 |
+| soil-store | 30 | 268 | -353 | 836 | 0.468 | 0.187 | 0.550 | 970 | 617 |
 
 **Suisun's managed wetlands, 2018**: the share of their area whose drain's monthly mean is above 2 ppt / above 9 ppt, against USGS's bounds across 2016-2019 (May: 81-95% / 5-21%; April to July: 64-100% / at most 42%).
 
 | Law | April | May | July | May within | April-July within |
 | --- | --- | --- | --- | --- | --- |
 | prescribed | 0% / 0% | 0% / 0% | 0% / 0% | no | no |
+| salt-balance | 0% / 0% | 0% / 0% | 25% / 0% | no | no |
+| soil-store | 13% / 0% | 13% / 0% | 39% / 2% | no | no |
 
 ## Misfits recorded, not tuned away
 
