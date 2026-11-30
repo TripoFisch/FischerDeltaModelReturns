@@ -47,16 +47,27 @@ def ways(names: list[str], bbox: tuple[float, float, float, float], get=query) -
     """The named waterways inside bbox (west, south, east, north), each as its
     nodes (id, lon, lat) in order. A river mapped as a waterway relation marks
     its main stream apart from side channels of the same name: its main stream
-    is taken where there is one, else every way of the name."""
+    is taken where there is one, else every way of the name (name by name: one
+    river's relation does not stand for another's ways, #187)."""
     w, s, e, n = bbox
-    rx = "^(" + "|".join(x.replace("(", "\\(").replace(")", "\\)") for x in names) + ")$"
-    d = get(f'[out:json][timeout:120];relation["type"="waterway"]["name"~"{rx}"]({s},{w},{n},{e})->.r;'
+
+    def rx(xs):
+        return "^(" + "|".join(x.replace("(", "\\(").replace(")", "\\)") for x in xs) + ")$"
+
+    d = get(f'[out:json][timeout:120];relation["type"="waterway"]["name"~"{rx(names)}"]({s},{w},{n},{e})->.r;'
             f'way(r.r:"main_stream")({s},{w},{n},{e});out geom;')
-    if not d.get("elements"):
-        d = get(f'[out:json][timeout:120];way["waterway"~"^(river|canal)$"]["name"~"{rx}"]({s},{w},{n},{e});out geom;')
-    out = []
-    for el in d.get("elements", []):
+    els = list(d.get("elements", []))
+    found = {el.get("tags", {}).get("name") for el in els}
+    missing = names if not els else [x for x in names if x not in found and None not in found]
+    if missing:
+        more = get(f'[out:json][timeout:120];way["waterway"~"^(river|canal)$"]["name"~"{rx(missing)}"]({s},{w},{n},{e});out geom;')
+        els += more.get("elements", [])
+    out, seen = [], set()
+    for el in els:
         if el.get("type") == "way" and el.get("geometry") and el.get("nodes"):
+            if el.get("id") is not None and el["id"] in seen:
+                continue
+            seen.add(el.get("id"))
             out.append([(nid, g["lon"], g["lat"]) for nid, g in zip(el["nodes"], el["geometry"])])
     return out
 

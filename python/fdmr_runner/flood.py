@@ -345,16 +345,21 @@ def land_flooded(region_dir: Path, navd: dict, geo_of, gaps: list[dict]) -> dict
     """Each land cell, by its index in flood_land.json, and the steps it is
     lower than the water beside a stretch over flood stage. Each cell names
     the stretch element it lies beside (its nearest, when the overlay was
-    built), so the overlay holds only for the geometry it was built on."""
+    built), so the overlay holds only for the geometry it was built on: a
+    reach whose geometry has changed since has none of its cells shown, the
+    rest are (until the overlay is built again, fdmr_runner.flood_build land)."""
     land = load_land(region_dir)
     if not land or not navd:
         return None
+    stale = set()
     for rid, n in land.get("elements", {}).items():
         if len(geo_of(rid)["lines"]) != n:
             gaps.append({"reach": rid, "why": "the land overlay was built on another geometry of this reach: not shown"})
-            return None
+            stale.add(rid)
     shown = []
     for i, (_, ri, k, z, *_box) in enumerate(land["cells"]):
+        if land["reaches"][ri] in stale:
+            continue
         got = navd.get((land["reaches"][ri], k))
         if got is None:
             continue

@@ -74,15 +74,22 @@ groyne_fields = { source = "rws", site = "lobith.bovenrijn.tolkamer", beta = [[9
 
 [[reaches]]
 id = "nederrijn"
-name = "Nederrijn and Lek, Arnhem to Hagestein"
+name = "Nederrijn and Lek, the IJsselkop to Hagestein"
 kind = "river-routing"
 # Rijkswaterstaat's network follows the shipping route, which leaves the river
 # through the lock channels beside the Driel, Amerongen and Hagestein weirs (gaps
 # of 2.2-2.8 km, and crossing them straight takes the line 1.4 km off the Driel
 # gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
 # ODbL, so its .json is too), still checked against Rijkswaterstaat's kilometres.
-line = { source = "osm", names = ["Nederrijn", "Lek"], end = [5.1352, 51.9895], bbox = [5.05, 51.9, 6.0, 52.05], max_snap_m = 600, km_markers = "pdok" }
-mouth = [5.1352, 51.9895]  # the Hagestein weir: tidal below
+# It starts at the IJsselkop, where the Pannerdensch Kanaal hands it its share
+# (`top`), 3.9 km above its first gauge at Arnhem, whose flow it carries there;
+# and it runs on 3 km below the Hagestein weir to the tidal network's
+# "hagestein" junction (tidal.toml), where the network's Lek begins, so no
+# stretch between the reaches is left undrawn (#187). Moving that junction up to
+# the weir, where the tide begins, needs the network built again (network_build).
+line = { source = "osm", names = ["Nederrijn", "Lek"], end = [5.091, 51.993], bbox = [5.05, 51.9, 6.0, 52.05], max_snap_m = 600, km_markers = "pdok" }
+top = [5.953, 51.9507]     # the IJsselkop (the Pannerdensch Kanaal's mouth)
+mouth = [5.091, 51.993]    # the tidal network's "hagestein" junction, below the weir
 certainty = { solid_days = 1, floor = 0.2 }
 maths = { channel = "wide-channel-uniform-flow" }   # no field measurements here (the registered alternative)
 # Groyne fields (issue #27; fdmr_plugins.river_routing.storage): the branch's dead-zone ratio beta and its mean
@@ -92,9 +99,12 @@ groyne_fields = { source = "rws", site = "lobith.bovenrijn.tolkamer", beta = [[9
 
 [[reaches]]
 id = "ijssel"
-name = "IJssel, Westervoort to the Ketelmeer"
+name = "IJssel, the IJsselkop to the Ketelmeer"
 kind = "river-routing"
+# From the IJsselkop, where the Pannerdensch Kanaal hands it its share (`top`),
+# 2.3 km above its first gauge at Westervoort, whose flow it carries there (#187).
 line = { source = "pdok", names = ["Geldersche IJssel"], end = [5.84, 52.59], bbox = [5.75, 51.9, 6.3, 52.65], max_snap_m = 600 }
+top = [5.953, 51.9507]     # the IJsselkop (the Pannerdensch Kanaal's mouth)
 mouth = [5.84, 52.59]      # the Ketelmeer
 certainty = { solid_days = 1, floor = 0.2 }
 maths = { channel = "wide-channel-uniform-flow" }   # no field measurements here (the registered alternative)
@@ -146,14 +156,20 @@ parts = ["flow", "salinity", "salinity-from-chloride", "particles", "decay"]
 
 [[reaches]]
 id = "maas"
-name = "Meuse, Eijsden to the Lith weir"
+name = "Meuse, Eijsden to Heusden"
 kind = "river-routing"
 # The Meuse is not navigable along the Grensmaas (shipping takes the Julianakanaal
 # beside it) and Rijkswaterstaat's network follows the lock channels beside its
 # weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
 # is too), checked against Rijkswaterstaat's river kilometres.
-line = { source = "osm", names = ["Maas"], end = [5.444, 51.8105], bbox = [5.4, 50.74, 6.25, 51.86], max_snap_m = 600, km_markers = "pdok" }
-mouth = [5.444, 51.8105]   # the Lith weir: tidal below
+# It runs on below the Lith weir, where the tide begins, to the tidal network's
+# "heusden" junction (tidal.toml), where the network's Meuse (the Bergsche Maas)
+# begins and takes Megen's flow, as this reach does: so the river between, not
+# in the network, is carried and drawn, not left undrawn (#187). Below Lith the
+# small tide (since the Haringvliet's sluices) is not represented; moving the
+# network's top up to the weir needs it built again (network_build).
+line = { source = "osm", names = ["Maas", "Bergsche Maas"], end = [5.054, 51.723], bbox = [5.0, 50.74, 6.25, 51.86], max_snap_m = 600, km_markers = "pdok" }
+mouth = [5.054, 51.723]    # the tidal network's "heusden" junction
 certainty = { solid_days = 1, floor = 0.2 }   # as the Rhine branches: Rijkswaterstaat's discharge forecasts reach about a day ahead
 maths = { channel = "wide-channel-uniform-flow" }   # no field measurements here (the registered alternative)
 # Width and slope measured (fdmr_runner.channel_measure, written to maas.json
@@ -547,14 +563,14 @@ node = 9
 [[handoffs]]
 from = "nederrijn"
 to = "tidal"
-at = "the Hagestein weir: the Lek below it"
+at = "the Lek below the Hagestein weir, at Vianen"
 junction = "hagestein"
 node = 6
 
 [[handoffs]]
 from = "maas"
 to = "tidal"
-at = "the Lith weir to Heusden: the network's Meuse begins at Heusden (the 25 km between are not modelled)"
+at = "Heusden, where the network's Meuse, the Bergsche Maas, begins"
 junction = "heusden"
 node = 14
 

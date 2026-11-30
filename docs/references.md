@@ -364,7 +364,7 @@ Checked: Feature service queried for the Bay and the Delta, 29 Nov 2026
 
 Used in:
 
-- `docs/specification.md:679`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); 
+- `docs/specification.md:681`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); 
 - `python/fdmr_plugins/registry.py:233`: "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
 - `regions/sf-bay-delta/assumptions.html:116`: <tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td>On the Bay's and the coast's meshes, each land edge takes its type from NOAA's E
 - `regions/sf-bay-delta/banks.toml:11`: them (ref:cdfw_ds3115). Each class maps to a bank type directly
@@ -1090,7 +1090,7 @@ Checked: Open Library edition record OL4421427M (authors, publisher, year, pages
 Used in:
 
 - `crates/fdmr-math/src/saint_venant/mod.rs:3`: Holly and Verwey (1980, ref:cunge1980) and in the USGS's FOURPT
-- `docs/specification.md:523`: Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi
+- `docs/specification.md:525`: Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi
 - `python/fdmr_plugins/registry.py:130`: "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and "
 
 ## cuthill1969
@@ -1608,7 +1608,7 @@ Used in:
 - `regions/rhine-meuse/blocks/pannerdensch.toml:24`: channel = { file = "region.toml", at = "gauges[reach=pannerdensch].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/region.toml:59`: Huyskens and Barneveld's 1994 calibration (ref:huyskens1994), before Room
-- `regions/rhine-meuse/region.toml:266`: ref:huyskens1994: table 3.24; tables 3.18 and 3.22).
+- `regions/rhine-meuse/region.toml:282`: ref:huyskens1994: table 3.24; tables 3.18 and 3.22).
 
 ## iho_s57
 
@@ -1716,7 +1716,7 @@ Used in:
 
 - `python/fdmr_adapters/top10nl.py:13`: References: ref:pdok_top10nl (references.toml).
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
-- `regions/rhine-meuse/region.toml:161`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
+- `regions/rhine-meuse/region.toml:177`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
 
 ## kadlec2016
 
@@ -2018,7 +2018,7 @@ Checked: The dissertation read (pp. 24 and 31), 27 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/blocks/putah.toml:25`: channel = { file = "region.toml", at = "gauges[reach=putah].channel", source = "ref:mcconnell2023" }
-- `regions/sf-bay-delta/region.toml:673`: Lower Putah Creek's channel (McConnell 2023, ref:mcconnell2023, UC Davis):
+- `regions/sf-bay-delta/region.toml:688`: Lower Putah Creek's channel (McConnell 2023, ref:mcconnell2023, UC Davis):
 
 ## mcenroe1985
 
@@ -2071,19 +2071,19 @@ Used in:
 - `regions/sf-bay-delta/blocks/yuba.toml:22`: line = { file = "yuba.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/yuba.toml:23`: bed_slope = { file = "region.toml", at = "reaches[id=yuba].bed_slope", unit = "1", source = "ref:nhdplus" }
 - `regions/sf-bay-delta/region.toml:13`: bed_slope = 3.56e-4   # NHDPlus V2 slope, length-weighted over 257 flowlines, 411.5 km down from COMID 2495224 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
-- `regions/sf-bay-delta/region.toml:54`: bed_slope = 7.70e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 36.5 km down from COMID 948021150 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
-- `regions/sf-bay-delta/region.toml:64`: bed_slope = 2.66e-4   # NHDPlus V2 slope, length-weighted over 98 flowlines, 95.3 km down from COMID 7972411 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
-- `regions/sf-bay-delta/region.toml:76`: bed_slope = 1.97e-3   # NHDPlus V2 slope, length-weighted over 112 flowlines, 37.7 km down from COMID 8062589 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
-- `regions/sf-bay-delta/region.toml:84`: bed_slope = 9.29e-4   # NHDPlus V2 slope, length-weighted over 10 flowlines, 19.3 km down from COMID 948020363 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
-- `regions/sf-bay-delta/region.toml:92`: bed_slope = 5.04e-4   # NHDPlus V2 slope, length-weighted over 16 flowlines, 61.7 km down from COMID 3953347 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
-- `regions/sf-bay-delta/region.toml:100`: bed_slope = 9.95e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 56.4 km down from COMID 20192498 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
-- `regions/sf-bay-delta/region.toml:109`: bed_slope = 2.28e-3   # NHDPlus V2 slope, length-weighted over 44 flowlines, 69.2 km down from COMID 17067102 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
-- `regions/sf-bay-delta/region.toml:118`: bed_slope = 1.49e-4   # NHDPlus V2 slope, length-weighted over 58 flowlines, 76.8 km down from COMID 2829236 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
-- `regions/sf-bay-delta/region.toml:132`: bed_slope = 8.60e-4   # NHDPlus V2 slope, length-weighted over 60 flowlines, 85.4 km down from COMID 2823750 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
-- `regions/sf-bay-delta/region.toml:141`: bed_slope = 7.99e-4   # NHDPlus V2 slope, length-weighted over 56 flowlines, 92.4 km down from COMID 348551 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give no
-- `regions/sf-bay-delta/region.toml:150`: bed_slope = 8.96e-4   # NHDPlus V2 slope, length-weighted over 35 flowlines, 82.7 km down from COMID 2824488 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
-- `regions/sf-bay-delta/region.toml:159`: bed_slope = 3.15e-3   # NHDPlus V2 slope, length-weighted over 110 flowlines, 123.3 km down from COMID 8009269 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
-- `regions/sf-bay-delta/region.toml:192`: bed_slope = 8.34e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 42.9 km down from COMID 948020626 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
+- `regions/sf-bay-delta/region.toml:62`: bed_slope = 7.70e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 36.5 km down from COMID 948021150 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
+- `regions/sf-bay-delta/region.toml:72`: bed_slope = 2.66e-4   # NHDPlus V2 slope, length-weighted over 98 flowlines, 95.3 km down from COMID 7972411 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
+- `regions/sf-bay-delta/region.toml:84`: bed_slope = 1.97e-3   # NHDPlus V2 slope, length-weighted over 112 flowlines, 37.7 km down from COMID 8062589 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
+- `regions/sf-bay-delta/region.toml:92`: bed_slope = 9.29e-4   # NHDPlus V2 slope, length-weighted over 10 flowlines, 19.3 km down from COMID 948020363 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
+- `regions/sf-bay-delta/region.toml:100`: bed_slope = 5.04e-4   # NHDPlus V2 slope, length-weighted over 16 flowlines, 61.7 km down from COMID 3953347 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
+- `regions/sf-bay-delta/region.toml:108`: bed_slope = 9.95e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 56.4 km down from COMID 20192498 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
+- `regions/sf-bay-delta/region.toml:117`: bed_slope = 2.28e-3   # NHDPlus V2 slope, length-weighted over 44 flowlines, 69.2 km down from COMID 17067102 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
+- `regions/sf-bay-delta/region.toml:126`: bed_slope = 1.49e-4   # NHDPlus V2 slope, length-weighted over 58 flowlines, 76.8 km down from COMID 2829236 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
+- `regions/sf-bay-delta/region.toml:140`: bed_slope = 8.60e-4   # NHDPlus V2 slope, length-weighted over 60 flowlines, 85.4 km down from COMID 2823750 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
+- `regions/sf-bay-delta/region.toml:149`: bed_slope = 7.99e-4   # NHDPlus V2 slope, length-weighted over 56 flowlines, 92.4 km down from COMID 348551 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give no
+- `regions/sf-bay-delta/region.toml:158`: bed_slope = 8.96e-4   # NHDPlus V2 slope, length-weighted over 35 flowlines, 82.7 km down from COMID 2824488 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
+- `regions/sf-bay-delta/region.toml:167`: bed_slope = 3.15e-3   # NHDPlus V2 slope, length-weighted over 110 flowlines, 123.3 km down from COMID 8009269 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
+- `regions/sf-bay-delta/region.toml:207`: bed_slope = 8.34e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 42.9 km down from COMID 948020626 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
 - `regions/sf-bay-delta/virtual_gauges.toml:31`: outlet = { comid = 24703576 }   # NHDPlus V2 (ref:nhdplus), unnamed there; it leaves the Calaveras's own channel by a side path, so only its own land counts
 - `regions/sf-bay-delta/virtual_gauges.toml:33`: join_km = 59.9   # where its flowline meets the Calaveras's main stem (NHDPlus V2, ref:nhdplus; tools/validation/storm_inflow)
 - `regions/sf-bay-delta/virtual_gauges.toml:39`: outlet = { comid = 3952113 }   # NHDPlus V2 (ref:nhdplus): Laguna Creek and the land beside it, 397 km2 divergence-routed
@@ -2327,7 +2327,7 @@ Checked: OPeNDAP subset of fields.n003 of 29 Nov 2025 read, 29 Nov 2026 (0.50 MB
 
 Used in:
 
-- `docs/specification.md:676`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
+- `docs/specification.md:678`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
 - `python/fdmr_runner/coast.py:53`: ARCHIVE = "https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files"  # NCEI's OPeNDAP archive: YYYY/MM/<file> (ref:wcofs_ncei)
 - `regions/sf-bay-delta/coast.toml:12`: and before that from NCEI's archive (ref:wcofs_ncei): measured 29 Nov 2026,
 
@@ -2361,7 +2361,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
-- `docs/specification.md:677`: | Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats
+- `docs/specification.md:679`: | Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats
 - `python/fdmr_adapters/ndbc.py:15`: References: ref:ndbc (references.toml).
 - `regions/sf-bay-delta/blocks/bay.toml:26`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/delta.toml:33`: weather = { file = "dsm2.toml", at = "temperature.stations", source = ["ref:ghcnh", "ref:nws_api", "ref:ndbc"] }
@@ -2504,7 +2504,7 @@ Checked: Headers read by byte range, 29 Nov 2026
 
 Used in:
 
-- `docs/specification.md:676`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
+- `docs/specification.md:678`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
 - `python/fdmr_adapters/noaa_ofs.py:28`: References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml).
 - `python/fdmr_plugins/registry.py:256`: "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
 - `regions/sf-bay-delta/blocks/coast.toml:22`: forecast_hours = { file = "coast.toml", at = "forecast_hours", unit = "h", source = "ref:wcofs" }
@@ -2520,7 +2520,7 @@ Checked: OPeNDAP subsets of a fields and a 2ds file read 29 Nov 2026
 
 Used in:
 
-- `docs/specification.md:676`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
+- `docs/specification.md:678`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
 - `python/fdmr_adapters/noaa_ofs.py:28`: References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml).
 - `regions/sf-bay-delta/coast.toml:11`: OPeNDAP, from CO-OPS's THREDDS (ref:wcofs_thredds, about the last 30 days)
 - `regions/sf-bay-delta/offshore_sources.toml:42`: OPeNDAP from CO-OPS's THREDDS (ref:wcofs_thredds; about the last 30 days,
@@ -2535,7 +2535,7 @@ Checked: Read by fdmr_runner.flood_build for every gauge on the Bay-Delta's mode
 
 Used in:
 
-- `docs/specification.md:678`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
+- `docs/specification.md:680`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
 - `python/fdmr_adapters/nwps.py:14`: References: ref:nwps (references.toml). Public domain (NOAA).
 - `python/fdmr_plugins/registry.py:108`: "NOAA National Water Model (ref:nwm), through the NWPS (ref:nwps); NRCS NEH 630 chapter 10 (runoff equation; "
 - `python/fdmr_runner/flood_build.py:8`: `stages` asks the Weather Service (NWPS, ref:nwps) for every gauge in the box,
@@ -2611,7 +2611,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
-- `docs/specification.md:678`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
+- `docs/specification.md:680`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
 - `python/fdmr_adapters/nws_precip.py:11`: References: ref:nws_precip (references.toml).
 - `python/fdmr_plugins/registry.py:110`: "ref:nrcs2007neh630ch16); curve numbers GCN250 (ref:gcn250); rain ref:nws_precip. The storm-part rule empirical, "
 - `tools/validation/virtual_gauges/README.md:21`: For each storm (a run of days with the gauge above its 98th percentile, from a day before to three after): the storm water at the gauge, its daily flow above the least of the three days before, agains
@@ -2666,7 +2666,7 @@ Checked: Catalogue (28 Nov 2026 edition) read and each cell's zip fetched and re
 
 Used in:
 
-- `docs/specification.md:679`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); 
+- `docs/specification.md:681`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); 
 - `regions/sf-bay-delta/charts.toml:6`: NOAA's electronic navigational charts (S-57), public domain, ref:noaa_enc.
 - `tools/enc.py:23`: domain (references.toml, ref:noaa_enc); not for navigation. Needs pyogrio
 
@@ -2788,7 +2788,7 @@ Checked: Read for the five virtual-gauge outlets, 29 Nov 2026 (for example COMID
 
 Used in:
 
-- `docs/specification.md:678`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
+- `docs/specification.md:680`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
 - `python/fdmr_adapters/nwps.py:4`: at any NHDPlus flowline, its analysis and short-range forecast (ref:nwm).
 - `python/fdmr_plugins/registry.py:108`: "NOAA National Water Model (ref:nwm), through the NWPS (ref:nwps); NRCS NEH 630 chapter 10 (runoff equation; "
 - `python/fdmr_runner/virtual.py:10`: fdmr_adapters.nwps, ref:nwm): its analysis, then its short-range forecast
@@ -2861,7 +2861,7 @@ Used in:
 - `regions/rhine-meuse/blocks/maas.toml:22`: line = { file = "maas.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/region.toml:82`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
-- `regions/rhine-meuse/region.toml:153`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
+- `regions/rhine-meuse/region.toml:163`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
 - `regions/sf-bay-delta/bay.toml:112`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
 - `regions/sf-bay-delta/dsm2.toml:498`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 - `tools/seabed.py:22`: Which pixels are water comes from the basemap's own OpenStreetMap water (ref:osm; the
@@ -2900,7 +2900,7 @@ Checked: Metadata read 29 Nov 2026
 
 Used in:
 
-- `docs/specification.md:677`: | Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats
+- `docs/specification.md:679`: | Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats
 - `python/fdmr_adapters/ww3.py:12`: References: ref:ww3_global_erddap (references.toml).
 - `regions/sf-bay-delta/bay.toml:178`: (ref:ww3_global_erddap, PacIOOS's ERDDAP; about six days ahead), 37.5 N,
 - `regions/sf-bay-delta/offshore_sources.toml:82`: 384 h; the global 0.5 degree WW3 on ERDDAP (ref:ww3_global_erddap) only as an
@@ -3050,7 +3050,7 @@ Used in:
 - `regions/rhine-meuse/blocks/tidal.toml:25`: salt = { file = "tidal.toml", at = "salt", source = ["ref:rws_ddapi", "tools/validation/rhine_meuse_tidal"], note = "the dispersion length empirical, as Manning's n" }
 - `regions/rhine-meuse/blocks/waal.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=waal]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/region.toml:5`: from Rijkswaterstaat's open data (ref:rws_ddapi; fdmr_adapters.rws).
-- `regions/rhine-meuse/region.toml:163`: stations about the gauge with no weir between (ref:rws_ddapi), the median
+- `regions/rhine-meuse/region.toml:179`: stations about the gauge with no weir between (ref:rws_ddapi), the median
 - `tools/validation/checks.toml:55`: data = "Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)"
 - `tools/validation/checks.toml:67`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
 - `tools/validation/checks.toml:79`: data = "Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)"
@@ -3568,7 +3568,7 @@ Checked: Read by the model runner along the Yolo reach's line, 28 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/blocks/yolo.toml:23`: bed_slope = { file = "region.toml", at = "reaches[id=yolo].bed_slope", unit = "1", source = "ref:usgs3dep" }
-- `regions/sf-bay-delta/region.toml:169`: bed_slope = 1.1e-4   # the Toe Drain's water surface from 3.89 m at its top to 1.23 m at its foot over 23.4 km, USGS 3DEP elevations along the reach's line (ref:usgs3dep, read 28 Nov 2026). The DEM is
+- `regions/sf-bay-delta/region.toml:184`: bed_slope = 1.1e-4   # the Toe Drain's water surface from 3.89 m at its top to 1.23 m at its foot over 23.4 km, USGS 3DEP elevations along the reach's line (ref:usgs3dep, read 28 Nov 2026). The DEM is
 - `tools/catchments.py:23`: (ref:usgs3dep) at the points;
 - `tools/catchments.py:221`: "USGS 3DEP 1 arc-second (ref:usgs3dep); Weather Service points (ref:nws_api)", "catchments": {}}
 
@@ -3814,8 +3814,8 @@ Used in:
 - `regions/rhine-meuse/blocks/nederrijn.toml:26`: groyne_fields = { file = "region.toml", at = "reaches[id=nederrijn].groyne_fields", source = "ref:vanmazijk1996" }
 - `regions/rhine-meuse/blocks/waal.toml:26`: groyne_fields = { file = "region.toml", at = "reaches[id=waal].groyne_fields", source = "ref:vanmazijk1996" }
 - `regions/rhine-meuse/region.toml:71`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
-- `regions/rhine-meuse/region.toml:89`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
-- `regions/rhine-meuse/region.toml:102`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
+- `regions/rhine-meuse/region.toml:96`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
+- `regions/rhine-meuse/region.toml:112`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
 - `tools/validation/checks.toml:31`: data = "June 1991 rhodamine release, Bimmen to Vuren (Waal) and Hagestein (Lek), digitized from ref:vanmazijk1996 Figs 4.4.20-4.4.21"
 - `tools/validation/checks.toml:43`: data = "15 reach-releases on the Waal, Nederrijn-Lek and IJssel, 1986-1991, ref:vanmazijk1996 Tables 4.4.6-4.4.7"
 - `tools/validation/rhine_dye/README.md:64`: Data** (van Mazijk 1996, ref:vanmazijk1996, read from the scan):
@@ -3833,7 +3833,7 @@ Checked: The report read: section 3.4 and table 3.5, 29 Nov 2026
 Used in:
 
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
-- `regions/rhine-meuse/region.toml:290`: ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis
+- `regions/rhine-meuse/region.toml:306`: ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis
 
 ## vanrijn1984
 
@@ -3873,10 +3873,10 @@ Used in:
 - `regions/rhine-meuse/blocks/nederrijn.toml:25`: channel = { file = "region.toml", at = "gauges[reach=nederrijn].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/pannerdensch.toml:24`: channel = { file = "region.toml", at = "gauges[reach=pannerdensch].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
-- `regions/rhine-meuse/region.toml:117`: bed_slope = 0.88e-4   # the Boven-Rijn's bed slope (Visser 2000, ref:visser2000, p. 51, citing Rijkswaterstaat 2000): one gauge only, so the slope its gauges cannot give (#79)
-- `regions/rhine-meuse/region.toml:127`: bed_slope = 0.73e-4   # the Pannerdensch Kanaal's bed slope (Visser 2000, ref:visser2000, p. 47): one gauge only (#79)
-- `regions/rhine-meuse/region.toml:186`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
-- `regions/rhine-meuse/region.toml:263`: The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,
+- `regions/rhine-meuse/region.toml:127`: bed_slope = 0.88e-4   # the Boven-Rijn's bed slope (Visser 2000, ref:visser2000, p. 51, citing Rijkswaterstaat 2000): one gauge only, so the slope its gauges cannot give (#79)
+- `regions/rhine-meuse/region.toml:137`: bed_slope = 0.73e-4   # the Pannerdensch Kanaal's bed slope (Visser 2000, ref:visser2000, p. 47): one gauge only (#79)
+- `regions/rhine-meuse/region.toml:202`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
+- `regions/rhine-meuse/region.toml:279`: The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,
 
 ## vreugdenhil1994
 

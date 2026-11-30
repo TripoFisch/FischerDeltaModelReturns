@@ -15,6 +15,14 @@ name = "Sacramento River, Keswick Dam to Sacramento"
 kind = "river-routing"
 release_temperature = { source = "cdec", site = "KWK", duration = "H" }   # Keswick's release (CDEC KWK, hourly)
 certainty = { solid_days = 5, floor = 0.2 }   # certainty 1 for 5 days, about as far as the river flow forecasts reach (never past what they actually cover), then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2)
+# Routed on to Freeport, its last gauge, but published and drawn only to DSM2's
+# node 330 (#187). DWR's grid (dsm2.toml `grid`, its nodes shapefile) begins the
+# Sacramento there, in Sacramento 0.24 km below the American's mouth, and puts
+# the Freeport gauge's flow in there (its boundary flow "sac", DSS path RSAC155);
+# Freeport itself lies 19 km down DWR's channels, in channel 414. Below node 330
+# the Delta's own channels carry the water, so the river's line and parcels stop
+# at the element holding node 330, and its parcels are handed over there.
+drawn_to = [-121.50844, 38.59572]   # DSM2 node 330
 
 [[reaches]]
 id = "delta"
@@ -157,11 +165,18 @@ certainty = { solid_days = 5, floor = 0.2 }
 [[reaches]]
 id = "cache"
 bed_slope = 3.15e-3   # NHDPlus V2 slope, length-weighted over 110 flowlines, 123.3 km down from COMID 8009269 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
-name = "Cache Creek, Clear Lake to Yolo"
+name = "Cache Creek, Clear Lake to the Yolo Bypass"
 kind = "river-routing"
-# Ends past the Yolo gauge, above the Cache Creek Settling Basin, whose outlet
-# drains into the Yolo Bypass just above the Woodland gauge: its water is
-# handed on to the bypass reach there (issue #15).
+# Runs on past the Yolo gauge through the Cache Creek Settling Basin to the
+# Yolo Bypass reach's top, the Woodland gauge on the Tule Canal, where its
+# water is handed on (issues #15, #187). NLDI's main stem leaves the basin's
+# outlet and turns south down the bypass's west side; the last 2.4 km east
+# across the bypass to the Tule Canal, where NHD maps an unnamed stream from
+# the outlet, is drawn straight (`mouth_bridge_m`). Below the Yolo gauge the
+# creek is routed on the gauge's flow, the basin as channel: its storage, which
+# holds a flood back, is not represented.
+mouth = [-121.644339, 38.677487]   # the Yolo reach's top, the Woodland gauge (USGS 11453000)
+mouth_bridge_m = 3000
 certainty = { solid_days = 5, floor = 0.2 }
 
 [[reaches]]
@@ -208,8 +223,8 @@ maths = { channel = "wide-channel-uniform-flow" }   # no field measurements here
 [[handoffs]]
 from = "river"
 to = "delta"
-at = "Sacramento River inflow to DSM2"
-node = 330   # DSM2's junction where the Sacramento enters, at Freeport (its boundary flow "sac")
+at = "Sacramento River inflow to DSM2, in Sacramento below the American's mouth"
+node = 330   # DSM2's junction where the Sacramento enters, in Sacramento (its boundary flow "sac", the Freeport gauge's flow); the river is drawn to here (its `drawn_to`)
 
 [[handoffs]]
 from = "yolo"
@@ -225,7 +240,7 @@ at = "Putah Creek's end in the toe drain, east of Davis"
 [[handoffs]]
 from = "cache"
 to = "yolo"
-at = "the Cache Creek Settling Basin's outlet, above Woodland"
+at = "the Yolo Bypass at Woodland, across the bypass from the Cache Creek Settling Basin's outlet"
 
 [[handoffs]]
 from = "delta"
