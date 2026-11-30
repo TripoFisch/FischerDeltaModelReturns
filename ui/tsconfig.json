@@ -12,5 +12,7 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable", "WebWorker"],
     "types": ["svelte", "geojson", "vite/client"]
   },
-  "include": ["src/**/*.ts", "src/**/*.svelte", "src/**/*.d.ts"]
+  "include": ["src/**/*.ts", "src/**/*.svelte", "src/**/*.d.ts"],
+  // Tests run under Node's own runner (node --test), which strips the types itself.
+  "exclude": ["src/**/*.test.ts"]
 }

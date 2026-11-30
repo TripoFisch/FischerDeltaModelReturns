@@ -90,6 +90,21 @@ impl Series {
         self.days.is_empty()
     }
 
+    /// Let go of the days that end at or before `t`, s: the viewer holds
+    /// only a window of days about the time shown (#182). Whether any went.
+    pub(crate) fn forget_before(&mut self, t: f64) -> bool {
+        let held = self.days.len();
+        #[allow(clippy::cast_precision_loss)]
+        self.days
+            .retain(|d| d.t0 as f64 + f64::from(d.step_s) * f64::from(d.steps) > t);
+        if self.days.len() == held {
+            return false;
+        }
+        self.days.shrink_to_fit();
+        self.means.get_mut().clear();
+        true
+    }
+
     /// The day and step at or before `t`, and how far to the next step (0..1).
     fn locate(&self, t: f64) -> Option<(usize, usize, f64)> {
         #[allow(clippy::cast_precision_loss)]
@@ -324,6 +339,48 @@ mod tests {
         // A field the days do not hold is missing, not a panic (a layer
         // asking a reach for a field it does not publish).
         assert!(m.at(2.5 * 86_400.0, "ssc").is_none());
+    }
+
+    #[test]
+    fn forgetting_lets_go_of_the_days_ended_and_keeps_the_rest() {
+        // Three days of two hourly steps, each element at its day's number.
+        let mut s = Series::default();
+        for d in 0..3i64 {
+            let f = FieldFile {
+                reach: "test".into(),
+                dims: 1,
+                elements: 1,
+                layers: 1,
+                steps: 2,
+                t0: d * 7200,
+                step_s: 3600,
+                fields: vec![Field {
+                    name: "level".into(),
+                    unit: "m".into(),
+                    encoding: Encoding::F32,
+                    #[allow(clippy::cast_precision_loss)]
+                    values: vec![d as f32; 2],
+                }],
+            };
+            let mut b = Vec::new();
+            f.write_to(&mut b).unwrap();
+            s.load_day(&b, &[]).unwrap();
+        }
+        // The mean over the three days, kept until a day goes.
+        assert_eq!(s.field_at(9000.0, "level", true).unwrap(), vec![0.0]);
+        // A day still running at t stays: nothing goes.
+        assert!(!s.forget_before(7199.0));
+        assert_eq!(s.start(), Some(0.0));
+        // The first day ends at 7200 s: it goes, the second and third stay.
+        assert!(s.forget_before(7200.0));
+        assert_eq!(s.start(), Some(7200.0));
+        assert_eq!(s.at(9000.0, "level").unwrap(), vec![1.0]);
+        // The mean is over the days held now.
+        assert_eq!(s.field_at(9000.0, "level", true).unwrap(), vec![-0.5]);
+        // Before the first day held, nothing.
+        assert!(s.at(3600.0, "level").is_none());
+        assert!(s.forget_before(1e9));
+        assert!(s.is_empty());
     }
 
     #[test]

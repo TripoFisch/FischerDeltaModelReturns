@@ -342,6 +342,20 @@ impl NetworkTracer {
         Ok(())
     }
 
+    /// Let go of the day files that end at or before `t`, s (#182): the water
+    /// quality's always, the flow's where `flow` (not where what is shown
+    /// needs every day held: net flow, or the level less its mean).
+    pub fn forget_before(&mut self, t: f64, flow: bool) {
+        if flow {
+            let gone =
+                [&mut self.channels, &mut self.nodes, &mut self.links].map(|s| s.forget_before(t));
+            if gone.contains(&true) {
+                self.net.invalidate();
+            }
+        }
+        self.quality.forget_before(t);
+    }
+
     /// Load one day's junction and pool file (`export`, `withdrawal`, `volume`).
     ///
     /// # Errors

@@ -165,6 +165,16 @@ impl RiverTracer {
         self.widths = Some(widths.iter().map(|w| w.max(1.0)).collect());
     }
 
+    /// Let go of the day files that end at or before `t`, s (#182): the water
+    /// quality's always, the flow's where `flow` (not where what is shown
+    /// needs every day held, as the level less its mean).
+    pub fn forget_before(&mut self, t: f64, flow: bool) {
+        if flow {
+            self.fields.forget_before(t);
+        }
+        self.quality.forget_before(t);
+    }
+
     /// Load one day's water-quality file (such as `temperature`, per element),
     /// to show it.
     ///

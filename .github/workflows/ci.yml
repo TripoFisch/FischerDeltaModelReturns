@@ -93,6 +93,9 @@ jobs:
         working-directory: ui
       - run: npx svelte-check --tsconfig ./tsconfig.json
         working-directory: ui
+      # The worker's own tests, under Node's runner (the window of days held, #182).
+      - run: node --experimental-strip-types --test src/compute/days.test.ts
+        working-directory: ui
       - run: npx vite build
         working-directory: ui
       # The built viewer, engine included, for checking a branch's viewer locally without Rust.
