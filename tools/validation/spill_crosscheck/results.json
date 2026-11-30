@@ -53,6 +53,6 @@
   }
  },
  "hours": 12,
- "note": "    python tools/validation/spill_crosscheck/run.py OPENDRIFT_PYTHON",
+ "note": "Each case is a parcel moved through a field whose answer is known exactly, on our engine (fdmr_py.MeshParcels: the browser's own mesh tracer, its windage and Stokes drift) and on OpenDrift's OceanDrift (Dagestad et al. 2018, ref:dagestad2018), run as a separate program (theirs.py, in OPENDRIFT_PYTHON's own environment: OpenDrift is GPL version 2 only, which cannot be combined with our GPL-3 code, so it is only ever run beside it, specification 9.4). The same fields, wind and drift factor go to both, with no diffusion. Writes results.json here and ui/public/spill_crosscheck.json for the check page: each case's end point from each, its distance from the exact answer, and their distance from each other.",
  "opendrift": "1.14.11"
 }
