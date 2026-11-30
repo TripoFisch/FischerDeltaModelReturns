@@ -12,14 +12,18 @@ Sturgeon 1.1 shows where water goes, now, over the last 14 days and over the nex
   - A DSM2 driver reads DWR's study as HYDRO reads it and builds our solver's network, gates, 87 operating rules and forcing, with no tidefile. Every table matches HYDRO's own echo row for row, and all 243,915 virtual cross-section rows are within 6e-11 ft.
   - Over a whole live run (1 August to 13 December 2026), 22 of the cycle's 24 gauge checks are within 5% of HYDRO's fit. Middle River's net flow is 7% better, but Old River's at Bacon Island is 5.6% worse.
   - So HYDRO stays published. The switch is one setting (`dsm2.toml` `flows = "ours"`), left off until the Old and Middle River split is fixed (#143).
-- **Salinity on our own transport blocks** (#124). TBD-124
-- **Land units as blocks** (#128). TBD-128
-- **Flooded ground** (#125). Ground beside the water becomes water once the level is over its bank, and our solver's network carries on with it.
-  - Each bank is a broad-crested weir (Henderson). Ground behind a bank stays dry until the bank is overtopped.
-  - The ground and its banks come from USGS 3DEP. The first area is McCormack-Williamson Tract, 4.4 km² beside the Mokelumne.
-  - On DWR's inputs for the flood of March 2024, the tract carries about 90 m³/s across itself at the peak. The flood's peak at Benson's Ferry falls by 0.38 m, nearer the gauge, though still 0.7 m over it (#175).
-  - The radar water maps saw no over-bank flood beside the network in February 2025, so that test could not be made.
-  - The ground is not yet in salinity, particles or the published flows (#174).
+- **Salinity on our own transport blocks** (#124). Our transport block carries salt on our solver's flows, beside DWR's QUAL, on 200 m cells.
+  - At 500 m cells numerical dispersion made it worse than QUAL on 30 of 45 judged days. At 200 m it is no worse than QUAL on 34 of 45, over four past barrier and gate experiments.
+  - QUAL stays the published salinity. The remaining misfit, saltier than QUAL in the interior Delta, is recorded (#156).
+  - A node's inflows and outflows are now taken apart, as QUAL does: where a drain and a diversion shared a node, the block had been making salt.
+- **Land units as blocks** (#128). Each DSM2 node's farmed and managed land is a block with its own root-zone store, from DWR's DeltaCD and DETAW, with three laws for what its drains return: `prescribed` (the default, DWR's own drain series), `salt-balance` and `soil-store`.
+  - Scored against DWR's drain grab samples and USGS's Suisun wetland surveys: across 30 islands the seasonal mean is about right (bias −46 µS/cm), but its pattern is weak (r 0.23).
+  - Sherman Island's drains read about a third of their measured salinity. Suisun's managed wetlands stay fresher than USGS saw.
+  - The other two laws are scored on the fixed block in 3.0 (#173).
+- **Flooded ground** (#125). Ground beside the water becomes water once the level outside tops its bank (a broad-crested weir on each bank face), and our solver's network carries on with it. The ground and banks come from USGS 3DEP.
+  - On the March 2024 flood, McCormack-Williamson Tract filled on the first day and held 7.4 million m³ at the peak, with its budget closing to 2,292 m³. At the flood's peak it carried about 90 m³/s from the Mokelumne side to the Snodgrass Slough side.
+  - The peak at Benson's Ferry came down from 4.40 m to 4.02 m (measured 3.31 m; the remaining 0.7 m is #175).
+  - It is in flow only. Salinity, particles and the published model follow in 3.0 (#174).
 - **The Bay mesh rebuilt** (#106, #117, #47, #133).
   - It runs out to NOAA's own ocean edge near the Farallones, with 8,429 nodes. Narrow tidal water keeps NOAA's own nodes: the Oakland Estuary and Tidal Canal, the tidal Petaluma, and the marsh and South Bay sloughs. Every island stays a hole.
   - NOAA's water that the coarse mesh misses fell from 29 km² to 2 km². Water no reach carries is drawn as grey dots.
@@ -59,8 +63,11 @@ Sturgeon 1.1 shows where water goes, now, over the last 14 days and over the nex
   - Green sturgeon are flagged all year. Striped bass, American shad and fall-run Chinook were added, with winter- and spring-run Chinook listed to avoid.
 - **Fixes.**
   - The HF-radar fetch no longer holds up the Bay step (#129).
+  - The coast's archive asks only once for a time NOAA doesn't hold, which had run a Delta cycle past its time limit. The coast's join to the Bay reads the Bay's depth means, not its surface and bed views, and the coast now publishes its wind.
+  - A what-if killed from outside is marked failed, and if the runner runs short of memory the kernel stops a what-if, never a cycle.
   - Map popups stay clear of the bottom panel, and a shared `#view=` link holds (#141, #142).
   - Each region's legend says what its own layers show (#155).
+- **The website.** [Architecture](https://tripofisch.com/sturgeon/architecture/) is a new page, with diagrams at every level from the whole system down to one law, and how to change the maths: in the editor, in a region's settings, or as your own plug-in. The maths pages match the code. The [history](https://tripofisch.com/sturgeon/history/) of Hugo B. Fischer and his model is written out in full.
 - **Documents.** The documents were checked against the code on main. The data-flow diagram shows the coast, the tidal network and the what-ifs. Version strings are 1.1.0.
 
 ## Known misfits / next
@@ -76,6 +83,9 @@ These are filed in [milestone 3.0](https://github.com/TripoFisch/FischerDeltaMod
 - **The exchange:** water age needs a longer record than 14 days (#167). The exchange should run on the Bay and the coast together (#161). "Come into the Bay" can count a round trip twice (#162).
 - **What-ifs:** more breach sites (#157); a hindcast of the 2004 Jones Tract flood (#158); river breaches and a menu for visitors (#159); outfalls large against their channel (#160).
 - **Virtual gauges:** match the National Water Model's forecast to its analysis where they join (#166).
+- **Flooded ground and land units:** flooded ground in salinity and particles (#174), the level at Benson's Ferry (#175), banks from levee surveys (#164), and the drain laws on the fixed block (#173).
+- **From Hugo B. Fischer's own record:** his 1977 Dutch Slough barrier as an experiment (#170), his model's 2005 Mossdale tracer releases as a cross-check (#169), and Little Franks Tract's 2020 survey (#168).
+- **Model version selection** (#172), so that later updates can run beside the one people rely on.
 - **Also next:** full 3D parcel tracking on a compute server (#109, #112).
 
 Full list: [the 2.0 milestone](https://github.com/TripoFisch/FischerDeltaModelReturns/milestone/3?closed=1).
