@@ -63,17 +63,18 @@ def utc(s: str) -> int:
     return int(datetime.fromisoformat(s).replace(tzinfo=timezone.utc).timestamp())
 
 
-def fetch() -> None:
-    q = urlencode({"Stations": STATION, "SensorNums": 1, "dur_code": "H", "Start": START, "End": END})
+def fetch(start: str = START, end: str = END, path: Path = STAGE) -> None:
+    """Benson's Ferry's hourly stage over [start, end] into `path`."""
+    q = urlencode({"Stations": STATION, "SensorNums": 1, "dur_code": "H", "Start": start, "End": end})
     with urllib.request.urlopen(f"{BASE}?{q}", timeout=120) as r:
         rows = json.load(r)
     vals = [[to_utc(r["date"]), round(r["value"] * FT, 4)] for r in rows
             if r.get("value") is not None and r["value"] > -9000 and (r.get("units") or "").strip() == "FEET"]
-    STAGE.write_text(json.dumps({
+    path.write_text(json.dumps({
         "about": "Mokelumne River at Benson's Ferry (CDEC BEN, sensor 1, river stage, hourly), m on NAVD88 "
                  "(CDEC: zero datum 0.0 ft NAVD 88), read " + datetime.now(timezone.utc).strftime("%d %b %Y") +
                  " from CDEC (ref:cdec). Times s since 1970 UTC.", "station": STATION, "values": vals}) + "\n", encoding="utf-8")
-    print(f"{len(vals)} readings written to {STAGE.name}")
+    print(f"{len(vals)} readings written to {path.name}")
 
 
 def flooded_cells(bed: np.ndarray, dx: float, volume: float) -> tuple[float, np.ndarray]:

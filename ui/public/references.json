@@ -1077,7 +1077,7 @@
     },
     {
      "file": "tools/validation/flooded_ground/check.py",
-     "line": 75,
+     "line": 76,
      "text": "\" from CDEC (ref:cdec). Times s since 1970 UTC.\", \"station\": STATION, \"values\": vals}) + \"\\n\", encoding=\"utf-8\")"
     },
     {
@@ -1418,9 +1418,19 @@
      "text": "open_min = { value = 60, source = \"ref:dwr2026dsm2input\", note = \"as DWR ramps Decker Island's breaches open (120 min there); FDMR's choice of an hour for a failure\" }"
     },
     {
+     "file": "tools/validation/flooded_ground/README.md",
+     "line": 40,
+     "text": "It runs 15 January to 21 March 2024, not February 2025.** DWR's historical inputs end in December 2024 (ref:dwr2026dsm2input). A run for 2025 stopped at once on a daily island diversion that held no v"
+    },
+    {
      "file": "tools/validation/flooded_ground/network.py",
-     "line": 5,
-     "text": "1. A run folder of DWR's historical study (ref:dwr2026dsm2input) for"
+     "line": 6,
+     "text": "The period. DWR's historical inputs (ref:dwr2026dsm2input) run from September"
+    },
+    {
+     "file": "tools/validation/flooded_ground/network.py",
+     "line": 62,
+     "text": "INPUTS_END = \"2025-01-01\"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)"
     }
    ]
   },
