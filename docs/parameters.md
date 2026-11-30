@@ -1324,8 +1324,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/canal/__init__.py:26](../python/fdmr_plugins/canal/__init__.py#L26) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/canal/__init__.py:27](../python/fdmr_plugins/canal/__init__.py#L27) | `INCH` | `0.0254` | unit: metres in an inch (exact) |
 | [python/fdmr_plugins/canal/__init__.py:30](../python/fdmr_plugins/canal/__init__.py#L30) | `SEGMENT_M` | `1000.0` | the longest channel a canal is cut into, so quality can change along it |
-| [python/fdmr_plugins/dsm2/breach.py:35](../python/fdmr_plugins/dsm2/breach.py#L35) | `PST` | `8 * 3600` | s: DSM2's clock is Pacific Standard Time all year |
-| [python/fdmr_plugins/dsm2/breach.py:37](../python/fdmr_plugins/dsm2/breach.py#L37) | `TOP_M` | `10.0` | m NAVD88: the basin's table is carried up to here, above any tide it meets (FDMR's choice) |
+| [python/fdmr_plugins/dsm2/breach.py:36](../python/fdmr_plugins/dsm2/breach.py#L36) | `PST` | `8 * 3600` | s: DSM2's clock is Pacific Standard Time all year |
+| [python/fdmr_plugins/dsm2/breach.py:38](../python/fdmr_plugins/dsm2/breach.py#L38) | `TOP_M` | `10.0` | m NAVD88: the basin's table is carried up to here, above any tide it meets (FDMR's choice) |
+| [python/fdmr_plugins/dsm2/breach.py:42](../python/fdmr_plugins/dsm2/breach.py#L42) | `START_DEPTH_M` | `0.15` | m: the water the island starts with. QUAL stops on a reservoir at its floor ("HAS NEGATIVE DEPTH", the first breach what-if, 30 Nov 2026); a layer this thin holds 0.15 m x its area, small beside what a breach lets in (FDMR's choice, listed with the run's assumptions). |
 | [python/fdmr_plugins/dsm2/drains.py:38](../python/fdmr_plugins/dsm2/drains.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/drains.py:39](../python/fdmr_plugins/dsm2/drains.py#L39) | `PST` | `8 * 3600` | DWR's series are in PST |
 | [python/fdmr_plugins/dsm2/drains.py:40](../python/fdmr_plugins/dsm2/drains.py#L40) | `WINDOW_MONTHS` | `6` | Rath et al.'s salt-balance window (section 3.3) |

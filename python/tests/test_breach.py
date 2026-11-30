@@ -39,7 +39,7 @@ def test_the_tables_read_as_hydro_reads_them(tmp_path):
     assert float(dev["WIDTH"]) * FT == pytest.approx(100.0, abs=1e-3) and float(dev["ELEV"]) * FT == pytest.approx(-2.0, abs=1e-3)
     assert float(dev["CF_FROM_NODE"]) == 0.0 and float(dev["CF_TO_NODE"]) == 0.0  # shut until the rule opens it
     (ic,) = inputs.rows("RESERVOIR_IC")
-    assert float(ic["STAGE"]) * FT == pytest.approx(-4.0, abs=1e-3)  # dry: at its floor
+    assert float(ic["STAGE"]) * FT == pytest.approx(-4.0 + breach.START_DEPTH_M, abs=1e-3)  # nearly dry: QUAL refuses zero depth
     rules = inputs.rows("OPERATING_RULE")
     assert [r["NAME"] for r in rules] == ["whatif_upper_jones_breach_opens"]
     assert all("DATETIME >= 03JUN2026 12:00" in r["TRIGGER"] for r in rules)

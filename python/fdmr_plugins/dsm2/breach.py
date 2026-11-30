@@ -6,7 +6,8 @@ a restoration site's breached levees (Decker Island's and Tule Red's weirs
 in DWR's historical inputs, `oprule_hist_restoration.inp`; ref:dwr2026dsm2input):
 
 - the island is a reservoir (RESERVOIR, RESERVOIR_VOL: its area against
-  level), starting at its floor, dry (RESERVOIR_IC);
+  level), starting nearly dry: a thin layer, START_DEPTH_M, over its floor
+  (RESERVOIR_IC), since QUAL refuses a reservoir at zero depth;
 - the breach is a gate from the reservoir to the channel's node with one
   weir device as wide as the breach, its crest at the breach's invert
   (GATE, GATE_WEIR_DEVICE), its flow coefficients nought until the breach;
@@ -35,6 +36,10 @@ from .network import ACRE, FT
 PST = 8 * 3600  # s: DSM2's clock is Pacific Standard Time all year
 FILE = "whatif_breach.inp"
 TOP_M = 10.0  # m NAVD88: the basin's table is carried up to here, above any tide it meets (FDMR's choice)
+# m: the water the island starts with. QUAL stops on a reservoir at its floor ("HAS NEGATIVE
+# DEPTH", the first breach what-if, 30 Nov 2026); a layer this thin holds 0.15 m x its area,
+# small beside what a breach lets in (FDMR's choice, listed with the run's assumptions).
+START_DEPTH_M = 0.15
 
 
 @dataclass(frozen=True)
@@ -94,7 +99,7 @@ def tables(breaches: list[Breach]) -> tuple[str, str, str]:
              for b in breaches]
     grid += ["END", ""]
     start = [head, "RESERVOIR_IC", "RES_NAME  STAGE"]
-    start += [f"{b.name}  {b.floor() / FT:.3f}" for b in breaches]  # dry: at its floor
+    start += [f"{b.name}  {(b.floor() + START_DEPTH_M) / FT:.3f}" for b in breaches]  # nearly dry
     start += ["END", ""]
     rules = [head, "OPERATING_RULE", "NAME  ACTION  TRIGGER"]
     for b in breaches:
@@ -141,5 +146,5 @@ def add(run_dir: Path, mains: list[str], breaches: list[Breach]) -> list[dict]:
     return [{"input": f"what-if: {b.name}'s levee breached",
              "how": f"from {datetime.fromtimestamp(b.at, timezone.utc):%Y-%m-%dT%H:%MZ}, opened over {b.open_min} min: "
                     f"a breach {b.width_m:g} m wide to {b.invert_m:g} m NAVD88 at DSM2 node {b.node}, weir coefficient "
-                    f"{b.coef:g}; the island starts dry at {b.floor():g} m, {b.areas[-1] / 1e6:.2f} km2"}
+                    f"{b.coef:g}; the island starts nearly dry, {START_DEPTH_M:g} m over its floor at {b.floor():g} m, {b.areas[-1] / 1e6:.2f} km2"}
             for b in breaches]
