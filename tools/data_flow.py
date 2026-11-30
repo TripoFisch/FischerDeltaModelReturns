@@ -118,10 +118,10 @@ def draw() -> str:
     column_head(30, 270, 1, "Public data services", "references.md, kind data")
     src = [
         ("Gauges and stations", ["USGS, CDEC, NOAA CO-OPS,", "NDBC, Rijkswaterstaat"]),
-        ("Forecasts", ["CNRFC rivers, NWS weather", "and rain, NOAA SFBOFS (Bay)"]),
+        ("Forecasts", ["CNRFC rivers, NWS weather and rain,", "NWM, NOAA SFBOFS and WCOFS"]),
         ("Operations", ["USACE flood control, USBR CVO,", "DWR's reports (via CDEC)"]),
         ("Satellites", ["ECOSTRESS, SMAP, OPERA, SNODAS,", "OpenET, SWOT, HF radar"]),
-        ("Ocean and land", ["CPC ENSO, CoastWatch sea level,", "USGS 3DEP, NHDPlus, OSM, PDOK"]),
+        ("Ocean and land", ["CPC ENSO, CoastWatch, WW3 waves,", "USGS 3DEP, NHDPlus, OSM, PDOK"]),
         ("Flood stages", ["NWS NWPS, NOAA flood levels and", "high-tide flooding thresholds"]),
     ]
     y = 140
@@ -158,7 +158,7 @@ def draw() -> str:
         ("snodas  openet  swot", "code"),
         ("hfradar  cpc  erddap", "code"),
         ("usgs3dep  nhdplus  osm", "code"),
-        ("pdok  nwps  ncat", "code"),
+        ("pdok  nwps  ncat  ww3", "code"),
         ("", "body"),
         ("run by fdmr_runner.fetch: a", "muted"),
         ("failed fetch is named, the", "muted"),
@@ -185,7 +185,7 @@ def draw() -> str:
         ("fdmr_plugins.river_routing", "code"),
         ("each river from its dam: travel", "body"),
         ("times, heat budget; recalibrated", "body"),
-        ("nightly (fdmr_runner.calibrate)", "muted"),
+        ("nightly; virtual gauges (#116)", "muted"),
     ], tag="hourly")
     box(bx, 266, bw, 120, "Delta: DSM2", [
         ("fdmr_runner.delta, plugins.dsm2", "code"),
@@ -194,26 +194,26 @@ def draw() -> str:
         ("GTM: suspended sediment", "body"),
         ("DWR's study, live inputs", "muted"),
     ], tag="6-hourly")
-    box(bx, 400, bw, 136, "Our solver, beside HYDRO", [
-        ("fdmr_runner.shadow", "code"),
-        ("Saint-Venant in fdmr-math, the", "body"),
-        ("gates and 87 operating rules;", "body"),
-        ("its tidefile run through QUAL;", "body"),
-        ("compared, not published (#120)", "body"),
-        ("2.0: switch HYDRO off (#126)", "muted"),
-    ], stroke=CADMIUM_LIGHT, title_fill=CADMIUM_LIGHT, tag="shadow")
+    box(bx, 400, bw, 136, "Our solver", [
+        ("fdmr_runner.shadow, network_run", "code"),
+        ("Saint-Venant in fdmr-math. Delta:", "body"),
+        ("beside HYDRO, DWR's gates and 87", "body"),
+        ("rules, compared, not published", "body"),
+        ("Rhine-Meuse tidal network:", "body"),
+        ("published hourly (#152)", "muted"),
+    ], stroke=CADMIUM_LIGHT, title_fill=CADMIUM_LIGHT, tag="shadow, live")
     arrow([(bx + 60, 386), (bx + 60, 400)], CADMIUM_LIGHT, marker="o")
     text(bx + 70, 396, "same inputs; HYDRO's results to compare", 10.5, CADMIUM_LIGHT, italic=True)
     box(bx, 550, bw, 74, "Export canals", [
         ("fdmr_runner.canals", "code"),
         ("the pumps' canals, from the Delta", "body"),
     ], tag="6-hourly")
-    box(bx, 638, bw, 120, "Bay: NOAA SFBOFS", [
-        ("fdmr_runner.bay, plugins.fvcom", "code"),
-        ("net flow made the Delta's, carried", "body"),
-        ("past 48 h, quality corrected;", "body"),
-        ("three depth layers (#122)", "body"),
-        ("checked against HF radar", "muted"),
+    box(bx, 638, bw, 120, "Bay and coast: NOAA", [
+        ("fdmr_runner.bay, fdmr_runner.coast", "code"),
+        ("SFBOFS, its net flow the Delta's;", "body"),
+        ("WCOFS past it, mesh to mesh (#113);", "body"),
+        ("depth layers, surface and bed views", "body"),
+        ("checked against HF radar, buoys", "muted"),
     ], tag="6-hourly")
     box(bx, 772, bw, 100, "Flood stages", [
         ("fdmr_runner.flood", "code"),
@@ -240,7 +240,7 @@ def draw() -> str:
         ("", "body"),
         ("files through", "body"),
         ("crates/fdmr-format", "code"),
-        ("(.fdf, version 1.2)", "muted"),
+        ("(.fdf, version 1.3)", "muted"),
     ], fill=CATHODE_FOREST, stroke=PHOSPHOR)
     for cy in (202, 326, 468, 587, 698, 822):
         arrow([(bx + bw, cy), (px - 2, cy)], CADMIUM_LIGHT if cy == 468 else DOLPHIN_300, marker="o" if cy == 468 else "a")
@@ -265,7 +265,10 @@ def draw() -> str:
         ("<reach>/<day>.fdf", "code"),
         ("  flows, levels, quality", "body"),
         ("bay/<day>.layers.fdf", "code"),
-        ("  surface, middle, bed", "body"),
+        ("  surface, middle, bed thirds", "body"),
+        ("bay/<day>.views.fdf, .wind.fdf", "code"),
+        ("  currents at the surface, the bed", "body"),
+        ("bay/exchange.json (nightly)", "code"),
         ("overlays.json", "code"),
         ("  stations, satellites, dams", "body"),
         ("flood.json, flood_land.json", "code"),
@@ -286,7 +289,7 @@ def draw() -> str:
         ("fdmr_runner.nightly", "code"),
         ("rerun as of 5 days ago with what", "body"),
         ("was known then; scored against", "body"),
-        ("persistence; nightly/<date>.json", "body"),
+        ("persistence; validation/*.json", "body"),
     ], tag="nightly")
     arrow([(1318, 808), (1318, 762)])
     arrow([(1420, 628), (1420, 576)], label="scores", at=(1412, 606), anchor="end")
@@ -295,7 +298,7 @@ def draw() -> str:
     column_head(1500, 275, 5, "Seen", "tripofisch.com/sturgeon/")
     box(1500, 140, 275, 80, "Caddy on CT 705, port 8091", [
         ("runner/web, deploy_app.sh", "code"),
-        ("serves the viewer and the files", "body"),
+        ("the viewer, the files, what-ifs", "body"),
     ])
     arrow([(1450, 180), (1498, 180)])
     box(1500, 246, 275, 70, "Web edge, CT 703", [
@@ -317,16 +320,19 @@ def draw() -> str:
         ("ui/src/ui (Svelte, MapLibre)", "code"),
         ("particles, colour by speed, salt,", "body"),
         ("temperature, mud, level, depth;", "body"),
-        ("flood stages; the Bay at a depth", "body"),
+        ("flood stages; the Bay at a depth;", "body"),
+        ("seabed and charts (#107, #108)", "body"),
         ("the 14 days before and after now", "muted"),
     ])
     box(1514, 690, 247, 172, "Reading pages", [
-        ("ui/public/*.html", "code"),
+        ("ui/public, validation, editor", "code"),
         ("check: each cycle's checks and", "body"),
         ("  the shadow beside HYDRO", "body"),
-        ("assumptions, experiments,", "body"),
-        ("nightly, blocks, references,", "body"),
-        ("the sturgeon forecast, blooms", "body"),
+        ("validation: each forecast scored", "body"),
+        ("editor: the model, what-ifs (#131)", "body"),
+        ("assumptions, experiments, nightly,", "body"),
+        ("blocks, references, the sturgeon", "body"),
+        ("forecast, blooms", "body"),
     ])
     box(1514, 880, 247, 106, "A person reads them", [
         ("Nothing tunes itself. A change is", "body"),
@@ -342,7 +348,7 @@ def draw() -> str:
     out.append(f'<line x1="30" y1="{ly - 22}" x2="{W - 30}" y2="{ly - 22}" stroke="{DOLPHIN_600}"/>')
     lx = 30
     for colour, dash, words in ((DOLPHIN_300, None, "data"),(RETICLE, None, "set-up (data only)"),
-                                (CADMIUM_LIGHT, None, "our own solver, in shadow"), (CADMIUM_LIGHT, "7 5", "a change by hand")):
+                                (CADMIUM_LIGHT, None, "our own solver"), (CADMIUM_LIGHT, "7 5", "a change by hand")):
         da = f' stroke-dasharray="{dash}"' if dash else ""
         out.append(f'<line x1="{lx}" y1="{ly}" x2="{lx + 34}" y2="{ly}" stroke="{colour}" stroke-width="2"{da}/>')
         text(lx + 42, ly + 4, words, 12, DOLPHIN_300)

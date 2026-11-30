@@ -520,7 +520,7 @@ def main(argv: list[str] | None = None) -> int:
             how += f" + virtual gauge {vg['id']}"
         # A what-if's changed release, carried down the river to this input (#130).
         for a in whatif.get("added", []):
-            if (a.source, a.site) == (f["source"], f["site"]) and f["parameter"] == "discharge":
+            if (a.source, a.site, a.parameter) == (f["source"], f["site"], f["parameter"]):
                 series = [v + x for v, x in zip(series, a.on(t0, STEP, n))]
                 how += " + the what-if's changed release, carried down the river"
         values = resample([v * TO_DSS[f["units"]] for v in series], dss.interval(f["path"]))

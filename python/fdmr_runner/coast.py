@@ -192,10 +192,16 @@ def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, limit: i
     adir = work / "archive"
     adir.mkdir(parents=True, exist_ok=True)
     x = cfg["extension"]
+    # Times neither server holds (NCEI's archive has gaps): asked once, then
+    # left as gaps, since each one costs minutes of waiting on two servers and
+    # asking them again every cycle ran the 00:20 cycle of 30 Nov 2026 past
+    # its 50 minutes.
+    gone_file = adir / "missing.txt"
+    gone = set(gone_file.read_text().split()) if gone_file.exists() else set()
     todo = []
     for t in output_times(cfg, latest - x["fit_days"] * DAY, latest):
         path, held = adir / f"{stamp(t)}.npz", work / "boxes" / f"{stamp(t)}.npz"
-        if path.exists():
+        if path.exists() or stamp(t) in gone:
             continue
         if held.exists():  # a past output time already held whole: its flow and wind, kept
             with np.load(held) as d:
@@ -212,6 +218,7 @@ def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, limit: i
                 got += fut.result()
             except Exception as e:  # a missing time leaves a gap, not a stop
                 failed += 1
+                gone.add(stamp(t))
                 print(f"archive {stamp(t)} FAILED {e}", flush=True)
             if k % 200 == 199:
                 print(f"archive: {k + 1} of {len(todo)}", flush=True)
@@ -219,6 +226,7 @@ def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, limit: i
     for p in adir.glob("*.npz"):
         if p.stem < first:
             p.unlink()
+    gone_file.write_text("".join(f"{s}\n" for s in sorted(gone) if s >= first))
     held = len(list(adir.glob("*.npz")))
     print(f"archive: {len(todo) - failed} fetched ({got / 1e6:.1f} MB), {failed} failed, {held} held", flush=True)
     return held
@@ -247,11 +255,11 @@ def partner_fields(p: dict) -> dict[int, dict[str, np.ndarray]]:
 
     out: dict[int, dict[str, np.ndarray]] = {}
     for f in sorted((p["dir"] / p["id"]).glob("*.fdf")):
-        if f.name.endswith(".layers.fdf"):  # per layer: the depth means are enough here
-            continue
         _, _, n, _, steps, t0, step, flds = fdmr_py.read_field_file(str(f))
         for name, _, vals in flds:
-            if name not in ("u", "v", "level", "temperature", "salinity"):
+            # Per layer, or per view (surface and bed, #111): more than one value
+            # a node, and the depth means are enough here.
+            if name not in ("u", "v", "level", "temperature", "salinity") or len(vals) != steps * n:
                 continue
             a = np.asarray(vals, dtype=np.float32).reshape(steps, n)
             for i in range(steps):
@@ -544,6 +552,14 @@ def sea_level_check(cfg: dict, region_dir: Path, g: grid.Grid, boxes: dict[int, 
 # Publishing.
 
 
+def for_checks_only(hours: dict[int, dict]) -> None:
+    """Drops from each hour what only the checks read (the top layer's
+    temperature), in place. The wind stays: `publish` writes it for what
+    floats (#114)."""
+    for h in hours.values():
+        h.pop("temperature_top", None)
+
+
 def publish(cfg: dict, region_dir: Path, m: mesh.Mesh, edge_sets: dict, hours: dict[int, dict], now: int, latest: int,
             out_root: Path, keep: int = 3, extras: dict | None = None, store_path: str | None = None) -> Path:
     import fdmr_py
@@ -766,10 +782,7 @@ def main(argv: list[str] | None = None) -> int:
     if problems:
         extras["problems"] = problems
     if args.publish:
-        for h in hours.values():
-            h.pop("temperature_top", None)
-            h.pop("wind_u", None)
-            h.pop("wind_v", None)
+        for_checks_only(hours)
         pub = publish(cfg, region_dir, m, edge_sets, hours, now, latest, Path(args.publish), extras=extras, store_path=args.store)
         size = sum(q.stat().st_size for q in pub.rglob("*") if q.is_file())
         print(f"published {pub} ({size / 1e6:.1f} MB)")

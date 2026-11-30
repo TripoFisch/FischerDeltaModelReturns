@@ -61,7 +61,11 @@ Three systemd timers run `runner/schedule/cycle.sh` as the `fdmr` user, for
 each region in turn. A region's failure does not stop the next.
 
 - **hourly**, at 20 past each hour except 00, 06, 12 and 18 UTC: fetch the
-  gauges and forecasts, then publish.
+  gauges and forecasts, then, for a region whose `region.toml` names a
+  `network` built from open data (the Rhine-Meuse's tidal branches, #152),
+  our own solver on the store's readings (`fdmr_runner.network_run`, stopped
+  after 10 minutes), then publish. Virtual gauges' storm inflow
+  (`virtual_gauges.toml`, #116, #151) is worked out in the publish.
 - **delta**, at 20 past 00, 06, 12 and 18 UTC: the same, and for a region
   with DSM2 (`regions/<id>/dsm2.toml`) its DSM2 run (HYDRO, then QUAL's
   salinity and temperature and GTM's sediment side by side), the export
@@ -75,14 +79,23 @@ each region in turn. A region's failure does not stop the next.
   fit starts once 28 days are in): `nice ~/venv/bin/python -m fdmr_runner.coast ~/fdmr/regions/<id>
   /srv/fdmr-data/coast/<id> --archive` (no `--publish`). Then the shadow: our own
   solver beside HYDRO, with QUAL on its flows (`fdmr_runner.shadow`, #120).
-  HYDRO stays the published model. The shadow is stopped after 15 minutes
+  HYDRO stays the published model: `dsm2.toml` `flows = "hydro"`. Setting it
+  to `"ours"` publishes our solver's flows from DWR's own inputs, through the
+  DSM2 driver (#126), with HYDRO run over the first day only for the
+  tidefile layout QUAL and GTM read; it is left off until Old and Middle
+  River's split is fixed (#143). The shadow is stopped after 15 minutes
   (`timeout 900`) and never fails the cycle; a failure is recorded in the
   cycle's steps.
 - **nightly**, at 08:05 UTC (00:05 Pacific Standard Time): the same as
-  hourly, with the channel measurements and recalibration, then the nightly
-  regime (`fdmr_runner.nightly`): a hindcast of the Delta and the rivers,
-  the prediction ledger's scores, and the night's log. The Delta hindcast
-  keeps GTM's sediment run, which the ledger scores (#40).
+  hourly, with the channel measurements and recalibration; for a region with
+  `exchange.toml`, the parcel runs at the Golden Gate on the Bay's published
+  fields (`fdmr_runner.exchange`, #110: 85 s by hand on 30 Nov 2026), which
+  the Bay's next publish carries; then the nightly regime
+  (`fdmr_runner.nightly`): a hindcast of the Delta and the rivers, the
+  prediction ledger's scores, each day's forecast of each later day and each
+  station's hourly series for the validation page (`validation/forecasts.json`,
+  `series.json`, #103, #146), and the night's log. The Delta hindcast keeps
+  GTM's sediment run, which the ledger scores (#40).
 
 A cycle waits for the one before it on the cycle lock,
 `/srv/fdmr-data/.cycle.lock`, for at most 25 minutes. Each step's time and
@@ -119,16 +132,19 @@ editor's "Owner's key"; it stays in that browser's localStorage. Until a key
 is set, every request is refused (403). The service reads the hash on every
 request, so a new key works at once.
 
-Breach sites are the region's `islands.toml`; a release can be changed on
-any river reach that does not join another river reach (the Sacramento from
-Keswick: its change is carried on into the Delta at Freeport).
+Breach sites are the region's `islands.toml` (Jones Tract, as DWR ran its
+2004 flood); a release can be changed on any river reach that does not join
+another river reach (the Sacramento from Keswick: its change is carried on
+into the Delta at Freeport). The newest ten what-ifs are kept per region.
 
 ## Every update
 
 Change the code only between cycles, holding the cycle lock, so a running
 cycle never imports a mix of old and new: `flock /srv/fdmr-data/.cycle.lock
-git pull` in `~/fdmr`. Then `sh ~/fdmr/runner/update.sh`. It replaces the
-Python binding under the same lock, then rebuilds the engine's WebAssembly and
+git pull` in `~/fdmr`. Then `sh ~/fdmr/runner/update.sh`. It reinstalls the
+project's own Python packages and the binding under the same lock (so a
+package added since the first install is importable everywhere), then
+rebuilds the engine's WebAssembly and
 the viewer, and puts the viewer live (`runner/web/deploy_app.sh`). It stops at
 the first step that fails, before anything is put live. The cycles pick up the
 new Python code on their next run. After a change to the schedule or the web
@@ -136,4 +152,10 @@ server, run their install script again as root.
 
 Credentials (never in this repository): NASA Earthdata's token in
 `~/.config/fdmr/earthdata-token`, OpenET's key and USGS's key where their
-adapters say.
+adapters say, and the hash of the owner's what-if key (above).
+
+**Built off-cycle, by hand** (tools/README.md): the seabed's tiles and the
+charts (#107, #108), whose large files go beside the basemap in
+`/srv/fdmr-data/basemap/`; the shore types (`tools/esi_shoreline.py`), the
+virtual gauges' catchments (`tools/catchments.py`) and the Delta's land units
+(`tools/land_units.py`), which go into region data.

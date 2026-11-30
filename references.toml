@@ -502,6 +502,16 @@ url = "https://doi.org/10.6084/m9.figshare.7756202.v1"
 note = "Curve numbers at about 250 m for dry, average and wet antecedent runoff conditions (GCN250_ARCI, ARCII, ARCIII), from the ESA CCI 2015 land cover and the HYSOGs250m hydrologic soil groups; CC BY 4.0, read from figshare (files 15377357, 15377363, 15377342)."
 checked = "figshare record 7756202 and its files, 29 Nov 2026"
 
+[nwm]
+authors = "NOAA Office of Water Prediction"
+year = 2026
+title = "National Water Model, operational (version 3.0): hourly analysis and forecasts of flow for every NHDPlus V2 flowline"
+kind = "data"
+in = "NOAA, through the National Water Prediction Service API (ref:nwps), reaches/{COMID}/streamflow"
+url = "https://water.noaa.gov/about/nwm"
+note = "The analysis (analysis_assimilation, the last 48 hours) and the short-range forecast (short_range, 18 hours ahead), hourly, ft3/s, by NHDPlus V2 COMID; the medium-range series came back empty for the region's virtual-gauge flowlines, 29 Nov 2026."
+checked = "Read for the five virtual-gauge outlets, 29 Nov 2026 (for example COMID 3953331, Dry Creek: analysis 18.4 ft3/s, issued 17:00 UTC)"
+
 [nwm_retro3]
 authors = "NOAA Office of Water Prediction"
 year = 2023
@@ -2541,6 +2551,24 @@ in = "Zenodo, licensed CC BY-NC 4.0"
 doi = "10.5281/zenodo.15794259"
 note = "A digital copy of the same USGS dye tables, among others. Its licence forbids commercial use, so it is used only to check the reading of ref:nordin1974 (tools/validation/maryland_dye/README.md), never as data."
 checked = "Zenodo record of the DOI, 29 Nov 2026"
+
+[henderson1966]
+authors = "Henderson, F. M."
+year = 1966
+title = "Open Channel Flow"
+kind = "book"
+in = "Macmillan, New York; xxii + 522 pp."
+url = "https://openlibrary.org/books/OL5981668M"
+checked = "Open Library edition record OL5981668M (author, publisher, place, year, pages; LCCN 66010695), 29 Nov 2026"
+note = "The broad-crested weir: flow critical over the crest, q = sqrt(g) (2H/3)^(3/2) (fdmr_math::shallow2d, a bank's crest; #125)."
+
+[usace2025hecras]
+authors = "US Army Corps of Engineers, Hydrologic Engineering Center"
+year = 2025
+title = "HEC-RAS Hydraulic Reference Manual, version 7.0: Energy Loss Coefficients (Table 3-1, Manning's n values, excerpts from Chow 1959)"
+kind = "report"
+url = "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/latest/basic-data-requirements/geometric-data/energy-loss-coefficients"
+checked = "Read 29 Nov 2026: flood plains, pasture with high grass 0.030 / 0.035 / 0.050 and cultivated mature row crops 0.025 / 0.035 / 0.045 (minimum / normal / maximum), attributed to Chow 1959"
 
 [dwr2009jonestract]
 authors = "California Department of Water Resources, Division of Environmental Services"

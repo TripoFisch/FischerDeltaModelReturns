@@ -96,7 +96,8 @@ def ours(case: dict, work: Path) -> list[float]:
 
 def main(argv: list[str]) -> int:
     od_python = argv[0]
-    out = {"cases": {}, "hours": HOURS, "note": __doc__.split("\n\n")[1].replace("\n", " ")}
+    # The method for the check page: the docstring's paragraph after its usage line.
+    out = {"cases": {}, "hours": HOURS, "note": " ".join(__doc__.split("\n\n")[2].split())}
     with tempfile.TemporaryDirectory() as d:
         work = Path(d)
         spec = {"cases": CASES, "lat0": LAT0, "lon0": LON0, "hours": HOURS, "t0": T0, "period": PERIOD}

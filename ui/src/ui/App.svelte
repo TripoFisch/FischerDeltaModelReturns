@@ -73,6 +73,7 @@
   let spillSites = $state<{ name: string; lon: number; lat: number; source: string }[]>([]);
   function placeAtSite(i: number) {
     const s = spillSites[i];
+    siteNote = null;
     if (!s) return;
     for (const m of meshes) {
       const at = m.locate(s.lon, s.lat);
@@ -82,7 +83,16 @@
         return;
       }
     }
+    siteNote = meshesLoaded < meshesWanted ? text.spill_site_loading : text.spill_site_off_note;
   }
+  /** The mesh reaches loaded so far, of those the cycle has: a sea site no mesh holds is beyond this cycle's water. */
+  let meshesLoaded = $state(0);
+  let meshesWanted = $state(0);
+  let siteNote = $state<string | null>(null);
+  const siteOff = $derived.by(() => {
+    if (meshesLoaded < meshesWanted) return spillSites.map(() => false);
+    return spillSites.map((s) => !meshes.some((m) => m.locate(s.lon, s.lat)));
+  });
   /** The release run again from each quarter of a tide (#114), once asked for. */
   let phases = $state<Phases | null>(null);
   let phasesRunning = $state(false);
@@ -545,12 +555,14 @@
             addBanks(id, networkBank(place));
           });
         }
+        meshesWanted = r.meshes.length;
         for (const id of r.meshes) {
           fetch(`${cycle}/geometry/${id}.json`)
             .then((x) => x.json())
             .then((g: MeshGeometry) => {
               addMesh(map, id, g);
               meshes.push(new MeshPlace(id, g));
+              meshesLoaded++;
               widenView(map, g.lon, g.lat);
               // Its exchange at the mouth, where it publishes one (#110): the flood's catchment, shown on request.
               ix.then((x) => x.reaches.find((e) => e.id === id)?.exchange)
@@ -753,9 +765,10 @@
             <label>{text.spill_site}
               <select onchange={(e) => placeAtSite(Number((e.target as HTMLSelectElement).value))}>
                 <option value="">{text.spill_site_choose}</option>
-                {#each spillSites as s, i}<option value={String(i)}>{s.name}</option>{/each}
+                {#each spillSites as s, i}<option value={String(i)} disabled={siteOff[i]}>{siteOff[i] ? text.spill_site_off.replace("{name}", s.name) : s.name}</option>{/each}
               </select>
             </label>
+            {#if siteNote}<span class="note">{siteNote}</span>{/if}
           {/if}
           <button onclick={() => (placing = false)}>{text.cancel}</button>
         {:else}

@@ -22,52 +22,73 @@ The picture is drawn by `tools/data_flow.py` (`--check` in CI keeps it
 current). Read left to right:
 
 1. **Public data services.** Gauges, forecasts, operations, satellites, the
-   ocean and land, and flood stages. Every one is in
+   ocean, waves and land, and flood stages. Every one is in
    [references.md](references.md).
 2. **Gather.** One adapter per service (`python/fdmr_adapters`) turns what it
    reads into SI units and names its source. Every value lands in the local
    store with its time and source.
 3. **Model runner.** Each kind of water runs as its own block, set up by its
    region package and computed by the math library:
-   - the rivers from their dams;
+   - the rivers from their dams, with virtual gauges where ungauged
+     catchments bring storm water in (#116, #151);
    - the Delta on DWR's DSM2;
    - the export canals;
-   - the Bay from NOAA's SFBOFS;
+   - the Bay from NOAA's SFBOFS, with its surface and near-bed currents
+     beside the depth mean (#111), and NOAA's wind and the waves for what
+     floats (#114);
+   - the coast past it, from NOAA's West Coast model (WCOFS), joined to the
+     Bay mesh to mesh, past the Farallones to the shelf break (#113);
+   - the Rhine-Meuse's tidal branches, a network built from open data and
+     run on our own solver (#23, #152);
    - the flood stages.
 
-   Our own Saint-Venant solver runs beside DSM2's HYDRO, as a shadow. It is
-   compared every cycle and not published (#120); switching HYDRO off is
-   2.0 (#126). Publish joins every reach at its hand-offs and writes the
+   In the Delta our own Saint-Venant solver runs beside DSM2's HYDRO, as a
+   shadow. It is compared every cycle and not published (#120). DWR's own
+   inputs now reach our solver through a driver of ours (#126), and
+   publishing its flows is one setting (`dsm2.toml` `flows`), left off: one
+   check of 24, Old River's net flow at Bacon Island, is 5.6% worse than
+   HYDRO's (#143). Publish joins every reach at its hand-offs and writes the
    cycle.
 4. **Published.** One folder per cycle, with `current` pointing at the
    newest. Every prediction is also kept in the prediction ledger and scored
    when its measurement arrives. Nightly, the model is rerun as of five days
-   before and scored against persistence.
+   before and scored against persistence, and each day's forecast of each
+   later day is written out for the validation page (#103, #146). A what-if
+   the owner sends is published as its own file set beside the cycles (#130).
 5. **Seen.** The model runner's Caddy serves the viewer and the files, and
    the web edge routes to it. In the browser, a web worker moves particles on
-   the published flows and the map only draws. The reading pages show every
-   check. A person reads them, and any change is made by hand.
+   the published flows, fetching each reach's days as the time shown needs
+   them (#133), and the map only draws. The reading pages, and each region's
+   validation page and model editor (#131), show every check. A person reads
+   them, and any change is made by hand.
 
 ## 2. One cycle
 
 What runs, in order, at each cycle. Three timers run `cycle.sh`: hourly (the
-rivers), every six hours (adds the Delta, its export canals and the Bay) and
-nightly (adds channel measurements, river calibration and the nightly regime).
-A cycle that is still running when the next is due makes the next wait.
+rivers, and a network built from open data where a region has one: the
+Rhine-Meuse's tidal branches), every six hours (adds the Delta, its export
+canals, the Bay and the coast) and nightly (adds channel measurements, river
+calibration, the exchange at the Golden Gate and the nightly regime). A
+cycle that is still running when the next is due makes the next wait.
 
 ```mermaid
 flowchart TD
   t["systemd timers<br/>hourly / delta every 6 h / nightly 00:05 PST<br/>each region in turn: sf-bay-delta, test-colorado, rhine-meuse"] --> fe
   fe["fetch<br/>fdmr_runner.fetch: every adapter the region uses;<br/>a failed fetch is named in fetch-status, the rest carry on"] --> n1{nightly?}
   n1 -- yes --> ca["calibrate rivers<br/>fdmr_runner.calibrate: wave travel times<br/>measured between gauges (section 4)"]
-  n1 -- no --> d1{delta cycle,<br/>with DSM2?}
-  ca --> d1
+  n1 -- no --> nw{a network<br/>from open data?}
+  ca --> nw
+  nw -- yes --> nr["our solver on the store's readings:<br/>the Rhine-Meuse tidal branches, chloride carried<br/>fdmr_runner.network_run (#152)"] --> d1
+  nw -- no --> d1{delta cycle,<br/>with DSM2?}
   d1 -- yes --> h["DSM2 HYDRO: flows and levels<br/>fdmr_runner.delta on DWR's study, live inputs"]
   h --> q1["QUAL: salinity (EC)"] --> q3["QUAL: water temperature on live weather"] --> gt["GTM: suspended sediment<br/>fdmr_plugins.dsm2.sediment"]
-  gt --> cn["export canals<br/>fdmr_runner.canals"] --> by["Bay: NOAA SFBOFS, net flow made the Delta's,<br/>carried past 48 h by tides plus outflow, quality corrected,<br/>three depth layers; HF radar check<br/>fdmr_runner.bay"]
-  by --> sh["shadow: our solver beside HYDRO, 21 days<br/>gates and operating rules, tidefile, QUAL on it,<br/>compared in shadow.json; never stops the cycle<br/>fdmr_runner.shadow"]
-  d1 -- no --> pu
-  sh --> pu["publish<br/>rivers routed with their heat budget; every reach joined;<br/>flood stages and the land below the water (fdmr_runner.flood);<br/>overlays; assumptions; the maths each reach ran;<br/>the sturgeon forecast (fdmr_runner.fishing), blooms"]
+  gt --> cn["export canals<br/>fdmr_runner.canals"] --> by["Bay: NOAA SFBOFS, net flow made the Delta's,<br/>carried past 48 h by tides, outflow and wind, quality corrected;<br/>depth layers, surface and bed views, wind and waves;<br/>HF radar check beside it<br/>fdmr_runner.bay"]
+  by --> co["coast: NOAA WCOFS cut by OPeNDAP, joined to the Bay<br/>mesh to mesh 7.5 km inside its open boundary,<br/>carried past 72 h by tides and wind<br/>fdmr_runner.coast (#113)"]
+  co --> sh["shadow: our solver beside HYDRO, 21 days<br/>gates and operating rules, tidefile, QUAL on it,<br/>compared in shadow.json; never stops the cycle<br/>fdmr_runner.shadow"]
+  d1 -- no --> n3{nightly?}
+  n3 -- yes --> xg["exchange at the Golden Gate: parcels on the Bay's<br/>published fields, return fraction, the flood's catchment,<br/>water age; the Bay's next publish carries it<br/>fdmr_runner.exchange (#110)"] --> pu
+  n3 -- no --> pu
+  sh --> pu["publish<br/>rivers routed with their heat budget and virtual gauges;<br/>every reach joined; flood stages and the land below the water<br/>(fdmr_runner.flood); overlays and charts; assumptions;<br/>the maths each reach ran; the sturgeon forecast<br/>(fdmr_runner.fishing), blooms"]
   pu --> le["ledger: this cycle's predictions kept"]
   le --> n2{nightly?}
   n2 -- yes --> ni["nightly regime<br/>fdmr_runner.nightly (section 3)"]
@@ -75,11 +96,25 @@ flowchart TD
   ni --> done
 ```
 
+The chart follows the Bay-Delta. Each step runs only where the region is set
+up for it: the coast where it has `coast.toml`, the exchange where it has
+`exchange.toml` and a Bay already published.
+
+**What-ifs** run outside the cycles (#130). The owner sends one from the
+model editor to `fdmr_runner.whatif serve`. A timer runs the oldest waiting
+one every five minutes, while no cycle is running, under the experiments'
+lock and at low priority. It reruns the cycle's own steps on a copy of the
+region's data with the change made, and publishes the result under
+`whatif/<id>/`, which the map opens at `?whatif=<id>`.
+
 ## 3. Validation
 
 How the model is checked, and how a change to it is made. Every published
 prediction is kept, scored when the measurement arrives, and set against
-persistence (the last reading, held). Nightly, the model is rerun as of five
+persistence (the last reading, held) and, where a reach corrects a source
+model (NOAA's Bay salinity and temperature, the rivers' temperature),
+against that model as it came. Every check uses one set of standard
+measures (`fdmr_plugins.measures`, #103). Nightly, the model is rerun as of five
 days before, with only what was measured before then and the river forecasts
 issued before then (where they were kept; other forecasts are held). One
 honest limit: a measurement revised or filled in later is used as revised,
@@ -94,11 +129,16 @@ flowchart TD
   me["measurements as they arrive<br/>(local store)"] --> sc
   led --> sc["score: measured less predicted, by lead time;<br/>RMS against persistence's RMS on the same pairs;<br/>skill = 1 - RMS / RMS persistence"]
   sc --> lg["nightly log<br/>publish/&lt;region&gt;/nightly/&lt;date&gt;.json"]
+  sc --> fd["each day's forecast of each later day, and each<br/>station hour by hour: validation/forecasts.json,<br/>series.json (#103, #146)"]
+  fd --> vp["validation page, per region<br/>/sturgeon/&lt;region&gt;/validation/ (#131)"]
   sc --> pg["check pages<br/>check.html, nightly.html, assumptions.html, experiments.html"]
-  cyc["each cycle's own checks<br/>DSM2 against stations (flow, EC, temperature, SSC);<br/>Bay against stations and HF radar; X2;<br/>our solver against HYDRO (shadow.json)"] --> pg
+  cyc["each cycle's own checks<br/>DSM2 against stations (flow, EC, temperature, SSC);<br/>Bay against stations, bottom sensors and HF radar;<br/>X2 at the surface and the bed; the coast against buoys,<br/>radar and satellite sea level; the Rhine-Meuse network<br/>against its stations; our solver against HYDRO (shadow.json)"] --> pg
+  rep["validation reports, by region<br/>docs/validation/*.md from tools/validation/checks.toml:<br/>standard measures, held out or not, beside published skill"] --> vp
   ex["experiments: past barriers and gate changes rerun<br/>fdmr_runner.experiment; known misfits documented"] --> pg
+  ex --> vp
   lg --> pe(["a person reads them"])
   pg --> pe
+  vp --> pe
   pe --> ch["a change, by hand: named, sourced,<br/>in the code and its history"]
   ch -.-> cy
 ```
@@ -118,15 +158,23 @@ flowchart TD
 - **Every input past its last reading** is carried on in a named way (held,
   held at its 25-hour mean, its own forecast, a release rule) and each
   cycle's `index.json` says which, input by input (`reaches[].assumptions`).
+- **An edit in the model editor changes nothing live** (#131). It stays in
+  the visitor's browser, or becomes a what-if file or a proposed patch to
+  the region's data. A what-if the owner sends runs as its own file set and
+  goes into no ledger (#130).
 
 ## 5. Where it runs
 
 ```mermaid
 flowchart LR
   inet(["the internet"]) --> e["CT 703 web edge<br/>tripofisch.com routes"] -->|"/sturgeon/bay-delta/, /sturgeon/rhine-meuse/"| cad["Caddy :8091 on CT 705<br/>runner/web"]
-  cad --> app["the viewer's build<br/>(deploy_app.sh)"]
+  cad --> app["the viewer's build: map, validation page, editor<br/>(deploy_app.sh)"]
   cad --> pubd[("/srv/fdmr-data/publish")]
+  cad -->|"/runner/, the owner's key only"| wi["what-if endpoint :8092<br/>fdmr_runner.whatif serve"]
+  wi --> wq[("/srv/fdmr-data/whatif<br/>the queue")]
   tm["systemd timers on CT 705<br/>runner/schedule"] --> run["model runner<br/>~/fdmr, ~/venv"] --> pubd
+  tm --> ww["what-if worker, every 5 minutes<br/>fdmr_runner.whatif work"]
+  wq --> ww --> pubd
   run --> dsm[("/srv/fdmr-data/dsm2<br/>DSM2 built from source")]
 ```
 

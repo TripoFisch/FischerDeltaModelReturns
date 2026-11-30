@@ -249,11 +249,12 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
             fc = forecast.on_grid([(v.t, v.value) for v in fv if v.t > now - 3 * 3600], t0, STEP, n) if fv else None
         rule_rec = None
         if fc is None and g.role == "release" and g.release_rule and not hindcast:
-            from . import releases
+            # Not `releases`: that name is this function's what-if changes (#130).
+            from . import releases as release_rules
 
             m_now = next((v for v in reversed(measured) if v is not None), None)
             if m_now is not None:
-                fc, rule_rec = releases.rule_forecast(store, g.release_rule, m_now, t0, STEP, n, i_now, now)
+                fc, rule_rec = release_rules.rule_forecast(store, g.release_rule, m_now, t0, STEP, n, i_now, now)
         flow, fc_end = forecast.extend(measured, fc, i_now, n, BLEND_S // STEP)
         if fc is not None and rule_rec is None:
             fc_ends.append(fc_end)

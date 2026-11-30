@@ -428,7 +428,7 @@ fn flooded(node: usize, n: usize, dx: f64, depth: f64, breach_cells: usize) -> B
         .collect();
     Box::new(Flooded {
         grid,
-        breaches: vec![Breach { node, faces }],
+        breaches: vec![Breach::open(node, faces)],
         wind: None,
     })
 }
@@ -463,6 +463,92 @@ fn a_network_with_a_flooded_basin_keeps_its_water_budget() {
     assert!(
         (held - balance).abs() < 1e-6 * dt * 288.0 * 40.0,
         "held {held}, came in less went out {balance}"
+    );
+}
+
+/// Ground beside a river (#125): `n` x `n` cells of 100 m, its ground at
+/// 1.5 m, behind a bank 3 m high along its west side, joined to `node`.
+fn floodplain(node: usize, n: usize) -> Box<dyn Element> {
+    use crate::shallow2d::{Breach, Grid, Side};
+    let grid = Grid {
+        nx: n,
+        ny: n,
+        dx: 100.0,
+        bed: vec![Some(1.5); n * n],
+        manning: vec![0.05; n * n],
+        kind: vec![None; n * n],
+        cover: vec![0.0; n * n],
+        vegetation: Vec::new(),
+    };
+    let faces: Vec<_> = (0..n).map(|j| (j * n, Side::West)).collect();
+    let crest = vec![3.0; n];
+    Box::new(Flooded {
+        grid,
+        breaches: vec![Breach { node, faces, crest }],
+        wind: None,
+    })
+}
+
+/// A flood down two reaches to a fixed level: the downstream reach's
+/// outflow at each step, and the water the ground holds at each step (zero
+/// without ground).
+fn flood_through(with_ground: bool) -> (Vec<f64>, Vec<f64>, f64, f64) {
+    let channels = vec![sloping(0, 1, 11), sloping(1, 2, 11)];
+    let elements = if with_ground {
+        vec![floodplain(1, 15)]
+    } else {
+        vec![]
+    };
+    let net = Network::new(3, channels, elements).unwrap();
+    let mut s = net.at_rest(2.0);
+    let set = Settings {
+        theta: 0.6,
+        tolerance: 1e-9,
+        max_iterations: 40,
+    };
+    let dt = 300.0;
+    let mut f = Forcing::none(3);
+    f.stage[2] = Some(2.0);
+    let v0 = net.volume(&s);
+    let (mut balance, mut prev) = (0.0, 0.0);
+    let (mut out, mut ground) = (Vec::new(), Vec::new());
+    for i in 1..=576 {
+        // 40 m³/s, rising to 400 over a day and falling back over the next.
+        let t = dt * f64::from(i) / 86_400.0;
+        f.inflow[0] = 40.0 + 360.0 * (PI * t.min(2.0) / 2.0).sin().powi(2);
+        net.step(&mut s, dt, &f, &set).unwrap();
+        let now = f.inflow[0] - s.q[1][10];
+        balance += dt * (set.theta * now + (1.0 - set.theta) * prev);
+        prev = now;
+        out.push(s.q[1][10]);
+        ground.push(if with_ground {
+            net.element_summary(&s)[1]
+        } else {
+            0.0
+        });
+    }
+    (out, ground, net.volume(&s) - v0, balance)
+}
+
+#[test]
+fn a_river_over_its_bank_floods_the_ground_and_the_flood_downstream_is_lower() {
+    let (out, ground, held, balance) = flood_through(true);
+    let (bare, _, _, _) = flood_through(false);
+    // Below the bank, nothing goes onto the ground.
+    assert!(ground[..12].iter().all(|v| v.abs() < f64::EPSILON));
+    let most = ground.iter().copied().fold(0.0, f64::max);
+    assert!(most > 1e6, "the ground took {most} m³");
+    // What came in less what left is what the channels and the ground hold.
+    assert!(
+        (held - balance).abs() < 1e-6 * 300.0 * 576.0 * 400.0,
+        "held {held}, came in less went out {balance}"
+    );
+    let peak = |q: &[f64]| q.iter().copied().fold(f64::MIN, f64::max);
+    assert!(
+        peak(&out) < peak(&bare) - 5.0,
+        "the flood's peak downstream {} with the ground, {} without",
+        peak(&out),
+        peak(&bare)
     );
 }
 
