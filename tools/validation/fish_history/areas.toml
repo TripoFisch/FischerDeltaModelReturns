@@ -1,0 +1,127 @@
+# Where a fish sample was taken, for the fish importers (#183): coarse areas of
+# the San Francisco Estuary and the model reach (regions/sf-bay-delta/region.toml)
+# each lies in. Boxes, not shorelines, so a point near a boundary may be named
+# for the next area: good enough to say "San Pablo Bay" or "the Delta", not to
+# pick a channel. The first box holding a point wins. A point in no box is put
+# on the nearest river reach (its line in regions/sf-bay-delta/<reach>.json)
+# within `river_within_m`; otherwise its area is "outside".
+#
+# The Bay reach is Suisun Bay to the Golden Gate; the Delta reach runs to
+# Chipps Island and includes Suisun Marsh (region.toml). So Suisun Marsh's box
+# (its sloughs, north of Grizzly Bay at about 38.155 N) is the Delta's.
+#
+# box = [west longitude, south latitude, east longitude, north latitude], WGS84.
+
+river_within_m = 2000.0
+river_reaches = ["river", "american", "feather", "yuba", "bear", "mokelumne", "cosumnes", "calaveras", "san_joaquin",
+                 "tuolumne", "stanislaus", "merced", "cache", "yolo", "putah"]
+
+[[area]]
+id = "coast"
+name = "Outside the Golden Gate"
+reach = "coast"
+box = [-123.60, 37.00, -122.53, 38.40]
+
+[[area]]
+id = "south_bay"
+name = "South Bay"
+reach = "bay"
+box = [-122.53, 37.35, -121.85, 37.70]
+
+[[area]]
+id = "central_bay"
+name = "Central Bay"
+reach = "bay"
+box = [-122.53, 37.70, -122.24, 37.95]
+
+[[area]]
+id = "san_pablo_bay"
+name = "San Pablo Bay"
+reach = "bay"
+box = [-122.53, 37.95, -122.24, 38.25]
+
+[[area]]
+id = "carquinez_strait"
+name = "Carquinez Strait"
+reach = "bay"
+box = [-122.24, 37.98, -122.12, 38.10]
+
+[[area]]
+id = "suisun_marsh"
+name = "Suisun Marsh"
+reach = "delta"
+box = [-122.15, 38.155, -121.85, 38.30]
+
+[[area]]
+id = "suisun_bay"
+name = "Suisun Bay"
+reach = "bay"
+box = [-122.12, 38.00, -121.905, 38.155]
+
+[[area]]
+id = "west_delta"
+name = "West Delta and the confluence"
+reach = "delta"
+box = [-121.905, 37.95, -121.60, 38.12]
+
+[[area]]
+id = "north_delta"
+name = "North Delta, Cache Slough and the Sacramento to the American"
+reach = "delta"
+box = [-121.905, 38.12, -121.40, 38.60]
+
+[[area]]
+id = "central_south_delta"
+name = "Central and South Delta"
+reach = "delta"
+box = [-121.60, 37.60, -121.20, 38.12]
+
+# The Central Valley Angler Survey's sections (SurveySectionDescriptions.csv in
+# its data, ref:cdfw_cvas), each with the areas and reaches it spans. Section 1
+# runs from the Carquinez Bridge to Rio Vista, so it is both the Bay's and the
+# Delta's. Sections not listed have no place in the model.
+[cvas_sections]
+"1" = { area = "carquinez_to_rio_vista", name = "Carquinez Bridge to Rio Vista", reaches = ["bay", "delta"] }
+"1.1" = { area = "suisun_bay", name = "Suisun Bay", reaches = ["bay"] }
+"1.2" = { area = "carquinez_strait", name = "Carquinez Strait", reaches = ["bay"] }
+"2" = { area = "north_delta", name = "Rio Vista to the American River", reaches = ["delta"] }
+"3" = { area = "sacramento_river", name = "Sacramento River, American River to Knights Landing", reaches = ["river"] }
+"4" = { area = "sacramento_river", name = "Sacramento River, Knights Landing to Colusa", reaches = ["river"] }
+"5" = { area = "sacramento_river", name = "Sacramento River, Colusa to Hamilton City", reaches = ["river"] }
+"6" = { area = "sacramento_river", name = "Sacramento River, Hamilton City to Red Bluff", reaches = ["river"] }
+"7" = { area = "sacramento_river", name = "Sacramento River, Red Bluff to Balls Ferry", reaches = ["river"] }
+"8" = { area = "sacramento_river", name = "Sacramento River, Balls Ferry to ACID Dam", reaches = ["river"] }
+"9" = { area = "american_river", name = "American River, Discovery Park to I-80", reaches = ["american"] }
+"10" = { area = "american_river", name = "American River, I-80 to Sailor Bar", reaches = ["american"] }
+"10.1" = { area = "american_river", name = "American River, Nimbus Basin", reaches = ["american"] }
+"11.1" = { area = "feather_river", name = "Feather River, the Sacramento to Shanghai Rapids", reaches = ["feather"] }
+"11.2" = { area = "feather_river", name = "Feather River, Shanghai Rapids to Sunset Pumps", reaches = ["feather"] }
+"12" = { area = "feather_river", name = "Feather River, Palm Avenue Riffle to Table Mountain", reaches = ["feather"] }
+"12.1" = { area = "feather_river", name = "Feather River, Thermalito Afterbay Outlet", reaches = ["feather"] }
+"12.2" = { area = "feather_river", name = "Feather River, Sunset Pumps to Palm Avenue Riffle", reaches = ["feather"] }
+"13" = { area = "yuba_river", name = "Yuba River, the Feather to Daguerre Point Dam", reaches = ["yuba"] }
+"14" = { area = "yuba_river", name = "Yuba River, above Daguerre Point Dam", reaches = ["yuba"] }
+"16" = { area = "north_delta", name = "Mokelumne River, South Fork", reaches = ["delta"] }
+"17" = { area = "north_delta", name = "Mokelumne River, North Fork", reaches = ["delta"] }
+"19" = { area = "mokelumne_river", name = "Mokelumne River, below Camanche Dam", reaches = ["mokelumne"] }
+"20" = { area = "calaveras_river", name = "Calaveras River, below New Hogan Dam", reaches = ["calaveras"] }
+
+# The Bay Study's own "Bay" codes (its catch matrices' metadata), with the reach
+# each lies in.
+[baystudy_bays]
+1 = { area = "south_bay", reach = "bay" }
+2 = { area = "central_bay", reach = "bay" }
+3 = { area = "san_pablo_bay", reach = "bay" }
+4 = { area = "suisun_bay", reach = "bay" }
+5 = { area = "west_delta", reach = "delta" }
+6 = { area = "lower_sacramento", reach = "delta" }
+7 = { area = "lower_san_joaquin", reach = "delta" }
+
+# The food-web synthesis group's regions (ref:swg21_foodwebs), which cover
+# Bay Study stations. "Far West" is Suisun Bay and the water west of it (its
+# catch includes marine fish such as northern anchovy), so it is both reaches'.
+[swg21_regions]
+"Far West" = { area = "far_west", reaches = ["bay", "delta"] }
+"West" = { area = "west_delta", reaches = ["delta"] }
+"North" = { area = "north_delta", reaches = ["delta"] }
+"South" = { area = "central_south_delta", reaches = ["delta"] }

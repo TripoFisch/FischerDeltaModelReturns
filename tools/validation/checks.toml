@@ -14,6 +14,7 @@
 #   experiments tools/validation/snapshots/<region>.json, experiments
 #   maryland_dye tools/validation/maryland_dye/results.json
 #   land_drains tools/validation/land_drains/results.json
+#   fishing_history tools/validation/fish_history/results.json
 #   notes      the results file is prose: linked, not read
 #
 # A region with no regions/<id> folder is a validation river set: measured
@@ -206,3 +207,17 @@ period = "the experiments' runs, 2014 to 2023; MWQI's record compared by island 
 run = "python -m fdmr_runner.experiment ... --transport prescribed,salt-balance,soil-store on the runner (writes each drain's daily salinity), then python tools/validation/land_drains/drains_128.py score WORK"
 results = "tools/validation/land_drains/results.json"
 render = "land_drains"
+
+# ---- The fish surveys' and anglers' history (#183, #184) ----------------------
+
+[[check]]
+id = "bd-fishing-history"
+region = "sf-bay-delta"
+kind = "forecasts"
+quantity = "the fishing forecast's months, season factors and salinity and temperature bands against the surveys' presence by month, the water each catch was made in, and anglers' catch by month"
+data = "IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until its lead agrees"
+held_out = "yes: the rules come from the literature and the regulations, nothing in them was fitted to these data, and none was changed by them"
+period = "1959-2026 (the surveys); July 2009 to December 2016 (the anglers)"
+run = "python -I tools/validation/fish_history/ltmr.py --data DATA (and cvas.py), then rules_check.py (by hand; the tables stay outside the repository)"
+results = "tools/validation/fish_history/results.json"
+render = "fishing_history"

@@ -309,8 +309,79 @@ def render_notes(check: dict, snap: dict | None) -> list[str]:
     return [f"Results kept as prose in {rel(check['results'])}; not yet in the standard measures."]
 
 
+def _scored(s: dict | None) -> list[str]:
+    s = s or {}
+    return [cell(s.get(k)) for k in ("n", "bias", "rmse", "correlation", "willmott")]
+
+
+def render_fishing_history(check: dict, snap: dict | None) -> list[str]:
+    """The fishing rules against the surveys' history (tools/validation/fish_history/rules_check.py).
+    Observed: the history, relative to its best month or band; modelled: the rule, likewise."""
+    path = ROOT / check["results"]
+    if not path.exists():
+        return ["No results file yet."]
+    res = json.loads(path.read_text(encoding="utf-8"))
+    rows = []
+    for key, r in res["species"].items():
+        if r.get("not_tested"):
+            rows.append([r["name"], "not tested", r["not_tested"], *["–"] * 5])
+            continue
+        p = r.get("presence", {})
+        for k, what in (("fo", "presence by month, all sizes"), ("fo_adult_size", "presence by month, adult-size")):
+            q = p.get(k)
+            if q:
+                rows.append([r["name"], what, f"{q.get('samples_with_catch', 0)} samples with it" + (": too few" if q.get("too_few") else ""),
+                             *_scored(q.get("against_rule"))])
+        for which in ("salinity_bands", "temperature_bands"):
+            for stage, b in r.get(which, {}).items():
+                for g, gg in b["groups"].items():
+                    rows.append([r["name"], f"{which.split('_')[0]} bands, {stage}, {g}",
+                                 f"{gg['samples_with_catch']} samples with it" + (": too few" if gg.get("too_few") else ""),
+                                 *_scored(gg.get("against_rule"))])
+        for stage, g in r.get("ranges", {}).items():
+            rows.append([r["name"], f"flagged ranges, {stage}", f"{cell(g['fish'])} fish: {cell(g['share_of_fish_inside'])} inside "
+                         f"(samples: {cell(g['share_of_samples_inside'])})", *["–"] * 5])
+        if r.get("caught_temperature"):
+            c = r["caught_temperature"]
+            rows.append([r["name"], "caught temperatures", f"{cell(c['fish'])} fish, {cell(c['share_of_fish_outside'])} outside "
+                         f"{c['range'][0]}-{c['range'][1]} °C", *["–"] * 5])
+    out = [f"Made {res['made']} by `{res['by']}` from {', '.join(linked(fish_ref(s)) for s in res['sources'])}. "
+           "Observed: the history, each month or band relative to its best; modelled: the rule, likewise "
+           "(the season factor, 1 in a rule month, the band's score).", "",
+           *table(["Species", "Comparison", "Data", "n", "Bias", "RMSE", "r", "Willmott d"], rows), ""]
+    for w in res.get("withheld", []):
+        out.append(f"- **Withheld:** what is made from {linked(fish_ref(w['source']))} ({w['terms']}): kept outside the repository.")
+    if res.get("findings"):
+        out += ["", "Where a rule and the history disagree:", ""]
+        out += [f"- {f['species'].replace('_', ' ')}, {f['check']}: {f['text']}." for f in res["findings"]]
+    return out
+
+
+def fish_ref(source: str) -> str:
+    return {"ltmrdata-github": "ref:ltmrdata", "cdfw-cvas": "ref:cdfw_cvas", "cdfw-bay-study": "ref:cdfw_baystudy",
+            "swg21-foodwebs-baystudy": "ref:swg21_foodwebs", "ceden-tissue": "ref:ceden_tissue"}.get(source, source)
+
+
+def render_survey_wq(check: dict, snap: dict | None) -> list[str]:
+    """The model's temperature and salinity at the surveys' samples (tools/validation/survey_wq/compare.py)."""
+    path = ROOT / check["results"]
+    if not path.exists():
+        return ["Not yet run on the runner: the observation side is built (`observations.py`); the comparison runs where "
+                "the published cycles and hindcasts are kept (its README gives the command)."]
+    res = json.loads(path.read_text(encoding="utf-8"))
+    rows = [[r["kind"], r["quantity"], f"{r['position']} ({r['model_layer']})", r["reach"], *_scored(r)] for r in res.get("by_reach", [])]
+    out = [f"Made {res['made']}: {res['readings']} readings in the {res['cycles']} cycles' period "
+           f"({' to '.join(res['cycles_period'] or ['none'])}), {res['pairs']} pairs. Modelled less observed, °C and psu.", ""]
+    if rows:
+        out += table(["Cycle", "Quantity", "Position", "Reach", "n", "Bias", "RMSE", "r", "Willmott d"], rows)
+    else:
+        out.append("No reading falls in the model's history yet.")
+    return out
+
+
 RENDER = {"dye": render_dye, "maryland_dye": render_maryland_dye, "lag_rule": render_lag_rule, "lead_days": render_lead_days, "stations": render_stations,
-          "experiments": render_experiments, "land_drains": render_land_drains, "notes": render_notes}
+          "experiments": render_experiments, "land_drains": render_land_drains, "notes": render_notes,
+          "fishing_history": render_fishing_history, "survey_wq": render_survey_wq}
 
 
 # ---- The report --------------------------------------------------------------------------

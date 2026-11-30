@@ -14,6 +14,8 @@ scipy>=1.11       # as python/pyproject.toml
 statsmodels       # cdfw_sturgeon/analyze.py (negative binomial models)
 patsy             # statsmodels' formula interface
 gsw               # cdfw_sturgeon/build_sets.py (practical salinity)
+pyreadr           # fish_history/ltmr.py: LTMRdata's .rda files, read as data (#183)
+openpyxl          # fish_history/baystudy.py: the Bay Study's catch matrices (#183)
 Pillow            # rhine_dye/digitize.py
 h5py>=3.12        # as python/pyproject.toml
 # The seabed and the charts (tools/seabed.py, tools/enc.py, tools/tiles.py, #107, #108).
