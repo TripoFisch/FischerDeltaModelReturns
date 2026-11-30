@@ -7,7 +7,9 @@ license = { text = "GPL-3.0-or-later" }
 dependencies = ["h5py>=3.12", "pypdf>=5", "pyshp>=2.3", "scipy>=1.11", "tifffile>=2024.1"]  # DSM2 and NOAA output (HDF5), Reclamation's Delta Outflow Computation (PDF), DSM2 grid (shapefiles), mesh coarsening, satellite tiles (GeoTIFF)
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
+# pandas, pyreadr and openpyxl: the fish importers' tests (tools/validation/fish_history, #183), which read
+# R data files and spreadsheets; the importers themselves are tools, not part of the package.
+test = ["pytest>=8", "pandas>=2.2", "pyreadr>=0.5", "openpyxl>=3.1"]
 
 [build-system]
 requires = ["setuptools>=68"]

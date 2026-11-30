@@ -1311,6 +1311,59 @@ in = "Federal Register 71, 17757; 7 April 2006"
 url = "https://www.federalregister.gov/citation/71-FR-17757"
 checked = "Federal Register citation confirmed, 26 Nov 2026"
 
+# The fish surveys' and anglers' history (#183, #184): read by the importers in
+# tools/validation/fish_history from a data folder outside the repository.
+
+[cdfw_cvas]
+authors = "California Department of Fish and Wildlife"
+year = 2016
+title = "Central Valley Angler Survey database (DMP000421): monthly angler effort and catch by survey section, July 2009 to December 2016"
+kind = "data"
+in = "California Natural Resources Agency Open Data; listed as Creative Commons Attribution, its metadata asking users to contact the project's lead before use"
+url = "https://data.cnra.ca.gov/dataset/central-valley-angler-survey-database"
+note = "Expanded monthly estimates of angler-hours and of fish kept and released, per section from Carquinez Strait up the Sacramento, American, Feather, Yuba, Mokelumne and Calaveras. Read by tools/validation/fish_history/cvas.py; what is made from it stays out of the repository until the project's lead agrees."
+checked = "Downloaded from the portal and its tables and metadata worksheet read, 30 Nov 2026"
+
+[ltmrdata]
+authors = "Bashevkin, S. M., Nguyen, T. X., Macfarlane, C., Tham, E. J., Mitchell, L., and Khanna, S."
+year = 2026
+title = "LTMRdata: an R package to integrate data from 10 fish surveys in the San Francisco Estuary, v2.2.1"
+kind = "data"
+in = "GitHub, sbashevkin/LTMRdata, commit 3e1b1a3 (18 Sep 2026); its data published as Interagency Ecological Program et al., EDI package edi.1075.1, doi:10.6073/pasta/0cdf7e5e954be1798ab9bf4f23816e83, CC BY 4.0 (the code is GPL-3.0)"
+url = "https://github.com/sbashevkin/LTMRdata"
+note = "The Bay Study, DJFMP, EDSM, FMWT, SKT, SLS, STN, Suisun Marsh, 20-mm and salvage surveys in common columns: each sample's place, time (stored in UTC), temperature and salinity, and its catch by taxon and length. Its .rda files are read as data (pyreadr); none of its R code is run."
+checked = "The package's CITATION.cff and README read, and its data files read, 30 Nov 2026"
+
+[cdfw_baystudy]
+authors = "California Department of Fish and Wildlife, Bay-Delta Region"
+year = 2026
+title = "San Francisco Bay Study fish catch matrices, midwater and otter trawls, 1980-2025"
+kind = "data"
+in = "CDFW public file library (BayStudy/CatchMatrices); the survey is also published on EDI (edi.2143.4) under CC BY 4.0"
+url = "https://filelib.wildlife.ca.gov/Public/BayStudy/"
+note = "One row per tow: date, station, embayment, time, depth, the midwater trawl's surface and column-average temperature and salinity, the otter trawl's bottom temperature and salinity, and catch by species and age class. Read by tools/validation/fish_history/baystudy.py."
+checked = "The matrices and their metadata sheets read, 30 Nov 2026"
+
+[swg21_foodwebs]
+authors = "Delta Stewardship Council, food-web synthesis working group (swg-21-foodwebs)"
+year = 2023
+title = "Monthly regional averages of the Bay Study's fish catch per tow (fish_BayStudy_monthly.csv)"
+kind = "data"
+in = "GitHub, Delta-Stewardship-Council/swg-21-foodwebs, commit c7e335e; no licence stated"
+url = "https://github.com/Delta-Stewardship-Council/swg-21-foodwebs/blob/main/data/monthly_averages/fish_BayStudy_monthly.csv"
+note = "Catch per tow by region, month, gear and age group since 1980, for American shad, striped bass and other fish. No licence: used for internal checks only (tools/validation/fish_history/swg21.py); nothing made from it is published without the group's leave."
+checked = "The file and its repository read, 30 Nov 2026"
+
+[ceden_tissue]
+authors = "California State Water Resources Control Board"
+year = 2026
+title = "Surface Water - Aquatic Organism Tissue Sample Results (CEDEN), extract of 3 Nov 2026"
+kind = "data"
+in = "California Open Data Portal (data.ca.gov); no licence field set"
+url = "https://data.ca.gov/dataset/surface-water-aquatic-organism-tissue-sample-results"
+note = "Every tissue chemistry result in CEDEN, 1977-2024, including SFEI's Regional Monitoring Program sport fish surveys of the Bay. Read as a stream from its zip by tools/validation/fish_history/ceden_tissue.py: mercury and PCBs in the Bay's and the Delta's striped bass, white sturgeon, Chinook and shad."
+checked = "The data dictionary and the CSV's columns read, 30 Nov 2026"
+
 [rws_ddapi]
 authors = "Rijkswaterstaat"
 year = 2026
