@@ -396,7 +396,7 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
     mapped = json.loads(pw.read_text(encoding="utf-8"))["pools"] if pw.exists() else {}
     water = {k: v["points"] for k, v in mapped.items()} or None
     outlines = {k: v["outline"] for k, v in mapped.items() if v.get("outline")}
-    geo = grid.add_extras(grid.geometry(reach, channels, nodes, widths=grid.read_widths(tidefile)), extras, nodes, exports,
+    geo = grid.add_extras(grid.geometry(reach, channels, nodes, widths=grid.read_widths(tidefile), params=grid.read_params(tidefile)), extras, nodes, exports,
                           centres=cfg.get("pool_centres"), water=water, outlines=outlines)
     (pub / "geometry" / f"{reach}.json").write_text(json.dumps(geo, separators=(",", ":")), encoding="utf-8")
     start = (now - 14 * DAY) // DAY * DAY

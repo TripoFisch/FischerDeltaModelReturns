@@ -149,6 +149,8 @@ def test_a_network_runs_from_the_store_and_publishes_a_reach(region, tmp_path):
     assert set(ids) == {"sea", "barrier", "head"} and g["elements"][1]["up"] == ids["barrier"]
     assert {n["name"]: n.get("kind") for n in g["nodes"]} == {"sea": "stage_boundary", "barrier": None, "head": "flow_boundary"}
     assert g["elements"][0]["width_m"] == pytest.approx(300.0)
+    # The barrier is listed at its junction, for the model editor (#177).
+    assert g["gates"] == [{"name": "barrier", "node": ids["barrier"]}]
     day = e["time"]["days"][-2]
     _, _, n, _, steps, _, step, fields = fdmr_py.read_field_file(str(pub / "net" / f"{day}.fdf"))
     f = {name: np.array(v).reshape(steps, n) for name, _, v in fields}

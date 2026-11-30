@@ -33,6 +33,8 @@ export interface PortRow {
   quantities?: string[];
   supplied?: Record<string, string>;
   note?: string;
+  /** The port on the other side of the join (check_contract.py). */
+  other?: { block: string; port: string };
 }
 export interface Block {
   id: string;
@@ -57,6 +59,8 @@ export interface Blocks {
   contract: string;
   regions: Record<string, { name: string; blocks: Block[] }>;
   laws: Record<string, { kind?: string; what?: string; source?: string; external?: string }>;
+  /** The contract's quantities (docs/contract.md, section 7). */
+  quantities?: Record<string, { unit?: string; kind?: string; meaning?: string }>;
   register: Record<string, Record<string, Law[]>>;
   profiles: string[];
 }
@@ -74,11 +78,13 @@ export function choices(b: Blocks, block: Block, row: LawRow): Law[] {
 
 // --- Geometry: every reach as features tagged with its block ----------------------------------
 
-export type Feature = GeoJSON.Feature<GeoJSON.Geometry, { block: string; part: string; label?: string }>;
+/** A feature of the drawn model: its block, what kind of part it is, and (below the block, #177) which part, by `key` (parts.ts partKey). */
+export type Feature = GeoJSON.Feature<GeoJSON.Geometry, { block: string; part: string; reach: string; key?: string; label?: string }>;
 
-export function features(block: string, kind: string, g: LineGeometry | NetworkGeometry | MeshGeometry): Feature[] {
+/** Every part of a reach as its own feature, so a click picks the part as well as its block. */
+export function features(block: string, reach: string, kind: string, g: LineGeometry | NetworkGeometry | MeshGeometry): Feature[] {
   const out: Feature[] = [];
-  const f = (geometry: GeoJSON.Geometry, part: string, label?: string): Feature => ({ type: "Feature", geometry, properties: { block, part, label } });
+  const f = (geometry: GeoJSON.Geometry, part: string, key?: string, label?: string): Feature => ({ type: "Feature", geometry, properties: { block, part, reach, key, label } });
   if ("triangles" in g) {
     // A mesh: its triangles as faint wire, and one outline of each triangle for picking.
     out.push(f({
@@ -88,14 +94,26 @@ export function features(block: string, kind: string, g: LineGeometry | NetworkG
     return out;
   }
   if ("nodes" in g) {
-    out.push(f({ type: "MultiLineString", coordinates: g.lines.filter((l) => l.length > 1) }, kind === "canal-network" ? "canal" : "channel"));
-    out.push(f({ type: "MultiPoint", coordinates: g.nodes.map((n) => [n.lon, n.lat]) }, "node"));
+    const part = kind === "canal-network" ? "canal" : "channel";
+    g.lines.forEach((l, i) => {
+      if (l.length > 1) out.push(f({ type: "LineString", coordinates: l }, part, `channel:${reach}:${i}`));
+    });
+    for (const n of g.nodes) out.push(f({ type: "Point", coordinates: [n.lon, n.lat] }, "node", `node:${reach}:${n.id}`));
     for (const p of g.pools ?? []) {
-      if (p.outline?.length) out.push(f({ type: "MultiPolygon", coordinates: p.outline.map((r) => [[...r, r[0]]]) }, "pool", p.id));
+      if (p.outline?.length) out.push(f({ type: "MultiPolygon", coordinates: p.outline.map((r) => [[...r, r[0]]]) }, "pool", `pool:${reach}:${p.id}`, p.id));
+      // Every pool also as a point where it lies, outlined or not, so each can be seen and picked.
+      const at = p.lon !== undefined && p.lat !== undefined ? [p.lon, p.lat]
+        : (() => {
+            const ns = g.nodes.filter((n) => p.nodes.includes(n.id));
+            return ns.length ? [ns.reduce((s, n) => s + n.lon, 0) / ns.length, ns.reduce((s, n) => s + n.lat, 0) / ns.length] : null;
+          })();
+      if (at) out.push(f({ type: "Point", coordinates: at }, "pool-point", `pool:${reach}:${p.id}`, p.id));
     }
     return out;
   }
-  out.push(f({ type: "MultiLineString", coordinates: g.lines.filter((l) => l.length > 1) }, "river"));
+  g.lines.forEach((l, i) => {
+    if (l.length > 1) out.push(f({ type: "LineString", coordinates: l }, "river", `element:${reach}:${i}`));
+  });
   return out;
 }
 
