@@ -908,7 +908,7 @@
           <div class="days" aria-hidden="true">
             {#each dayTicks as d, i}
               <span class="tick" style="left: {d.pct}%"></span>
-              {#if i % labelEvery === 0}<span class="date" style="left: {d.pct}%">{i === 0 || d.day === "1" ? `${d.month} ${d.day}` : d.day}</span>{/if}
+              {#if i % labelEvery === 0}<span class="date" style="left: {d.pct}%">{i === 0 || dayTicks[i - labelEvery]?.month !== d.month ? `${d.month} ${d.day}` : d.day}</span>{/if}
             {/each}
             <span class="nowmark" style="left: {((ready.now - ready.start) / Math.max(1, ready.end - ready.start)) * 100}%" title={text.mode_now}></span>
           </div>
