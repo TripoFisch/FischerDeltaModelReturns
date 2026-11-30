@@ -192,10 +192,16 @@ def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, limit: i
     adir = work / "archive"
     adir.mkdir(parents=True, exist_ok=True)
     x = cfg["extension"]
+    # Times neither server holds (NCEI's archive has gaps): asked once, then
+    # left as gaps, since each one costs minutes of waiting on two servers and
+    # asking them again every cycle ran the 00:20 cycle of 30 Nov 2026 past
+    # its 50 minutes.
+    gone_file = adir / "missing.txt"
+    gone = set(gone_file.read_text().split()) if gone_file.exists() else set()
     todo = []
     for t in output_times(cfg, latest - x["fit_days"] * DAY, latest):
         path, held = adir / f"{stamp(t)}.npz", work / "boxes" / f"{stamp(t)}.npz"
-        if path.exists():
+        if path.exists() or stamp(t) in gone:
             continue
         if held.exists():  # a past output time already held whole: its flow and wind, kept
             with np.load(held) as d:
@@ -212,6 +218,7 @@ def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, limit: i
                 got += fut.result()
             except Exception as e:  # a missing time leaves a gap, not a stop
                 failed += 1
+                gone.add(stamp(t))
                 print(f"archive {stamp(t)} FAILED {e}", flush=True)
             if k % 200 == 199:
                 print(f"archive: {k + 1} of {len(todo)}", flush=True)
@@ -219,6 +226,7 @@ def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, limit: i
     for p in adir.glob("*.npz"):
         if p.stem < first:
             p.unlink()
+    gone_file.write_text("".join(f"{s}\n" for s in sorted(gone) if s >= first))
     held = len(list(adir.glob("*.npz")))
     print(f"archive: {len(todo) - failed} fetched ({got / 1e6:.1f} MB), {failed} failed, {held} held", flush=True)
     return held
