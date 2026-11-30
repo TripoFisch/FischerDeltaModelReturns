@@ -15,6 +15,7 @@
 #   maryland_dye tools/validation/maryland_dye/results.json
 #   land_drains tools/validation/land_drains/results.json
 #   fishing_history tools/validation/fish_history/results.json
+#   survey_wq  tools/validation/survey_wq/results.json (written on the runner)
 #   notes      the results file is prose: linked, not read
 #
 # A region with no regions/<id> folder is a validation river set: measured
@@ -221,3 +222,15 @@ period = "1959-2026 (the surveys); July 2009 to December 2016 (the anglers)"
 run = "python -I tools/validation/fish_history/ltmr.py --data DATA (and cvas.py), then rules_check.py (by hand; the tables stay outside the repository)"
 results = "tools/validation/fish_history/results.json"
 render = "fishing_history"
+
+[[check]]
+id = "bd-survey-water"
+region = "sf-bay-delta"
+kind = "tidal network, Bay mesh"
+quantity = "temperature and salinity at each fish survey sample's place and hour: surface, column and bottom"
+data = "the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)"
+held_out = "yes: no correction uses these readings"
+period = "where the runner's published cycles and hindcasts overlap the surveys"
+run = "python -I tools/validation/survey_wq/observations.py (by hand, from the fish importers' tables), then compare.py on the runner"
+results = "tools/validation/survey_wq/results.json"
+render = "survey_wq"
