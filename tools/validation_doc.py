@@ -291,6 +291,7 @@ def render_land_drains(check: dict, snap: dict | None) -> list[str]:
                            "yes" if u["within"]["Apr-Jul"] else "no"])
     head = ["Law", "n", "Bias", "RMSE", "r", "KGE", "Willmott d", "Measured mean", "Modelled mean"]
     out = [f"Scored {res.get('made', '')} on the experiments' as-built runs. uS/cm.", "",
+           *([res["note"], ""] if res.get("note") else []),
            "**Same days** (Mayberry Farms, Sherman Island, 2014-15; Arbor Road, 2022-23): each sample against that day's drain.", "",
            *table(head, same), "",
            "**Season by island** (MWQI, 1985-2004): each island's median in a calendar month against its modelled drain's "

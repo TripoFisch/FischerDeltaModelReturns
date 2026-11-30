@@ -36,7 +36,7 @@ filtered (Godin's filter, [godin1972](../references.md#godin1972)) and raw are r
 | [bd-blooms](#bd-blooms) | forecasts | the bloom forecast's classes against cyanobacteria surveys | yes: the class boundaries come from the literature, not these data | 2007-2021 | [tools/validation/blooms/results.md](../../tools/validation/blooms/results.md) |
 | [bd-sturgeon](#bd-sturgeon) | forecasts | the fishing forecast's salinity and temperature bands against trammel-net catches | see the notes | 2006-2022 | [tools/validation/cdfw_sturgeon/results.md](../../tools/validation/cdfw_sturgeon/results.md) |
 | [bd-solver-shadow](#bd-solver-shadow) | tidal network | our own solver's levels, flows and QUAL's EC on its flows, against DSM2's HYDRO | not a measurement check: model against model, each cycle | the shadow's window, each cycle | [tools/validation/solver/README.md](../../tools/validation/solver/README.md) |
-| [delta-land-drains](#delta-land-drains) | tidal network | the salinity of what the land's drains return, under each land law (prescribed, salt balance, soil store) | the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, [dwr_deltacd](../references.md#dwr_deltacd)). The prescribed series: no, DWR made its seasonal drain salinity from MWQI's samples | the experiments' runs, 2014 to 2023; MWQI's record compared by island and calendar month | `tools/validation/land_drains/results.json` (not yet) |
+| [delta-land-drains](#delta-land-drains) | tidal network | the salinity of what the land's drains return, under each land law (prescribed, salt balance, soil store) | the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, [dwr_deltacd](../references.md#dwr_deltacd)). The prescribed series: no, DWR made its seasonal drain salinity from MWQI's samples | the experiments' runs, 2014 to 2023; MWQI's record compared by island and calendar month | [tools/validation/land_drains/results.json](../../tools/validation/land_drains/results.json) |
 
 **No check yet** for: canals, particle spreading.
 
@@ -505,9 +505,29 @@ Results kept as prose in [tools/validation/solver/README.md](../../tools/validat
 - **Held out:** the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, [dwr_deltacd](../references.md#dwr_deltacd)). The prescribed series: no, DWR made its seasonal drain salinity from MWQI's samples.
 - **Period:** the experiments' runs, 2014 to 2023; MWQI's record compared by island and calendar month.
 - **Run:** python -m fdmr_runner.experiment ... --transport prescribed,salt-balance,soil-store on the runner (writes each drain's daily salinity), then python tools/validation/land_drains/drains_128.py score WORK.
-- **Results:** `tools/validation/land_drains/results.json` (not yet).
+- **Results:** [tools/validation/land_drains/results.json](../../tools/validation/land_drains/results.json).
 
-No results yet: the experiments' runs that record the drains have not been scored.
+Scored 2026-11-29 on the experiments' as-built runs. uS/cm.
+
+The prescribed law only: it is DWR's own drain series, so its scores do not depend on our transport block. The salt-balance and soil-store laws were run before d216bec fixed how the block takes a node's inflows and outflows; they are scored on the fixed block in #173.
+
+**Same days** (Mayberry Farms, Sherman Island, 2014-15; Arbor Road, 2022-23): each sample against that day's drain.
+
+| Law | n | Bias | RMSE | r | KGE | Willmott d | Measured mean | Modelled mean |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| prescribed | 34 | -2315 | 3148 | 0.100 | -0.356 | 0.433 | 3516 | 1202 |
+
+**Season by island** (MWQI, 1985-2004): each island's median in a calendar month against its modelled drain's mean over that month in the four runs.
+
+| Law | Islands | n | Bias | RMSE | r | KGE | Willmott d | Measured mean | Modelled mean |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| prescribed | 30 | 268 | -46.0 | 888 | 0.226 | 0.118 | 0.404 | 970 | 924 |
+
+**Suisun's managed wetlands, 2018**: the share of their area whose drain's monthly mean is above 2 ppt / above 9 ppt, against USGS's bounds across 2016-2019 (May: 81-95% / 5-21%; April to July: 64-100% / at most 42%).
+
+| Law | April | May | July | May within | April-July within |
+| --- | --- | --- | --- | --- | --- |
+| prescribed | 0% / 0% | 0% / 0% | 0% / 0% | no | no |
 
 ## Misfits recorded, not tuned away
 

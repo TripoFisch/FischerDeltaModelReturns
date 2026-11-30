@@ -345,7 +345,7 @@ Only the owner can send it to the runner. The owner's key is entered once in the
   - `at`: when the levee fails, UTC;
   - `width_m`, `invert_m` (optional): the breach's width and the level of its bottom, m NAVD88, in place of the island's own.
 
-  The island is added to the Delta's run as DWR adds its own restoration breaches: a basin with its area against level, starting dry at its floor, behind a weir that opens at `at` (fdmr_plugins.dsm2.breach). It fills through the breach, then takes and gives water on every tide. A breach runs on our own solver.
+  The island is added to the Delta's run as DWR adds its own restoration breaches: a basin with its area against level, starting nearly dry, 0.15 m over its floor (`START_DEPTH_M`), behind a weir that opens at `at` (fdmr_plugins.dsm2.breach). It fills through the breach, then takes and gives water on every tide. A breach runs on our own solver.
 
 **Sending to the runner.** The editor POSTs the specification to `runner/whatif`, relative to the app's root: `/sturgeon/<region>/runner/whatif`. It sends `Content-Type: application/json` and `Authorization: Bearer <owner's key>`. The runner's side is `fdmr_runner.whatif`, behind the viewer's Caddy (runner/web/Caddyfile).
 

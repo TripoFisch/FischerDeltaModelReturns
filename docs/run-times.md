@@ -256,5 +256,5 @@ With the Bay mesh rebuilt to 8,429 nodes (#106, #117), the Bay's flow files for 
 
 ## What-ifs (#130)
 
-A what-if reruns the cycle's own steps on a copy of the region's data: the rivers always, the Delta only where the what-if reaches it, the rest linked in from the live cycle (docs/format.md, "What-ifs"). It runs at low priority, one at a time, inside 4.5 GB, and only while no cycle is running. Its time is recorded in its job (`fdmr_runner.whatif list`); none is measured here yet.
+A what-if reruns the cycle's own steps on a copy of the region's data: the rivers always, the Delta only where the what-if reaches it, the rest linked in from the live cycle (docs/format.md, "What-ifs"). It runs at low priority, one at a time, inside 6.2 GB (`MemoryMax`; 5.5 GB `MemoryHigh`; the Jones Tract breach was stopped at 4.5), and only while no cycle is running. Its time is recorded in its job (`fdmr_runner.whatif list`); none is measured here yet.
 

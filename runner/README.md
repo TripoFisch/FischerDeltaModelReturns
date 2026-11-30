@@ -115,7 +115,7 @@ The owner's what-ifs, sent from the model editor, are taken by
 Caddy's `/runner/`) and queued in `/srv/fdmr-data/whatif`;
 `fdmr-whatif-work.timer` runs the oldest waiting one every 5 minutes, if no
 cycle is running, under the experiments' lock, at low priority and inside
-4.5 GB (`MemoryMax`). Each is published to
+6.2 GB (`MemoryMax`, with `MemoryHigh` 5.5 GB). Each is published to
 `/srv/fdmr-data/publish/<region>/whatif/<id>/`, which the viewer opens at
 `?whatif=<id>`. `~/venv/bin/python -m fdmr_runner.whatif list` shows the jobs.
 

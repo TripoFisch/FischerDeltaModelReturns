@@ -156,14 +156,13 @@ What the table says:
   | 50 m | 930 | 13 | 157 | 2146 | 182 |
 
   So 500 m was not converged; 200 m is within about 1% of 50 m at Antioch. **The block's cells are now 200 m by
-  default** (`fdmr_plugins.transport.CELL_LENGTH`), and the experiments are to be run again at 200 m with the
-  `prescribed` and `soil-store` (#128) laws.
+  default** (`fdmr_plugins.transport.CELL_LENGTH`); the experiments at 200 m with all three land laws are below.
 - **The salt-balance law helps a little in the south and central Delta, not enough**: its mean absolute difference is
   5 to 10% below `prescribed`'s at Bacon Island, Holland Cut, Old River at San Joaquin and Franks Tract, 38% at
   Mildred Island (2021), and within 3% elsewhere; its one changed verdict is for the worse (Beldon Landing, 2018,
   same to worse). It does not reach the Suisun sloughs'
   error.
-- Recorded as a misfit (label `misfit`) until the 200 m runs say otherwise.
+- Recorded as misfit #156.
 
 ## Our block against QUAL: the four experiments at 200 m (29 November 2026)
 
@@ -189,9 +188,10 @@ against QUAL's:
   makes salt each cycle. Fixed on `claude/land-drains-128`: the block takes inflows and outflows from outside apart
   (`Water.node_outflow`, `pool_outflow`), as QUAL does
   (`test_a_drain_and_a_diversion_at_one_node_each_carry_their_own_salt`). The fix moves `prescribed` too, at every
-  node with island water use, so these counts are before it; the experiments are to be run again on it.
+  node with island water use, so these counts are before it; the experiments' rerun on it is #173.
 - **Verdict for #124: QUAL stays live, and `prescribed` stays the block's default land law** (the soil store is worse
-  at 32 of 45 here, and the drain check, #128, waits on the fixed runs). The misfit is #156.
+  at 32 of 45 here). The misfit is #156. #128 closed on the `prescribed` drain scores; salt balance and the soil
+  store on the fixed block are #173.
 
 ## Our block against QUAL: the live EC checks (29 November 2026)
 

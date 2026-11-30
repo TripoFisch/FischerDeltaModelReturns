@@ -118,7 +118,7 @@ A block type is a kind of water with a fixed set of processes it needs laws for.
 | `estuary-1d-layered` | 1 | two-layer flow, interfacial friction, entrainment | a salt wedge in a narrow channel (the Rhine's Nieuwe Waterweg) |
 | `bay` | 2 or 3 | currents, tides, wind, stratification, waves | the Bay today (NOAA's model, corrected) |
 | `shelf` | 2 or 3 | currents, upwelling, the coast's own tide | outside the Golden Gate (#104 to #114): today the coast past the Bay, NOAA's West Coast model (#113), its upper water in 2D, joined to the Bay's mesh along a line |
-| `floodplain` | 2 | inundation, storage, infiltration | 2.0 (#125) |
+| `floodplain` | 2 | inundation, storage, infiltration | ground beside the network, as `flooded-area` blocks that take water over their banks (#125); in our solver's runs, not live |
 | `atmosphere` | 2 | wind stress, heat, rain, evaporation | a boundary block |
 | `bed` | 2 | settled sediment, erosion, consolidation, pollutants bound to it | under any water block |
 | `biota` | 0 or 1 | uptake, loss, growth | bioaccumulation, blooms (#32) |
@@ -211,6 +211,7 @@ Block descriptors and their checker (#119):
 - **`supplied`** on a port names where a quantity comes from when it is not the other side: a boundary, or a source. Many of the Delta's inflows are like this: DSM2 takes its flow from the gauge, and the river hands on only its parcels.
 - **The first layered ports** (#122) are the Bay's: its temperature and salinity in the layers `bay.toml` [layers] gives (surface, middle and bed thirds), made from NOAA's 20 sigma layers by the same remapping law (`conservative-overlap`, `fdmr_plugins.layers`). Its currents are depth-averaged, spread evenly over the layers (`laws.vertical`). The Delta's side of its join stays single-layer: the Bay's port names the remapping, and the Delta's value meets every layer as the well-mixed profile gives it (`fdmr_plugins.fvcom.correct.seam`).
 - **Every join is one-way so far.** The side the water leaves declares `takes-level` and the side it enters `takes-flow`, but no level is handed back to a river, the Delta or a canal.
+- **Our transport block's step** (`fdmr_plugins.transport.Water`) is the contract between a flow solver and the transport block: each step's volumes, end flows, and the flows to and from outside at each node and pool. Inflows and outflows are given apart (`node_inflow` with its `node_load`, and `node_outflow`), so a drain and a diversion at one node each carry their own salt, as in QUAL. Its fields after `q_end` are given by name only. The land units (`fdmr_plugins.transport.land`, the region's `land.toml` and `land_units.json`) join the block through it, in the experiments only (#124, #128).
 - **The checker**, `tools/check_contract.py`, validates every descriptor against this document, the registry, the maths register and `references.toml`, and writes `ui/public/blocks.json` for the blocks page (`blocks.html`). It runs in CI.
 - **Quantities the registry lacks** are FDMR's extensions, `contract/x-fdmr.toml`: the dew point and cloud cover the heat budgets take from the weather.
 
@@ -218,5 +219,6 @@ What does not exist yet:
 - ports' `where`, `normal` and `time` in the descriptors (the joins' places are worked out from the geometry at run time);
 - units on ports: a port's quantities take the registry's units, so the checker has none to compare;
 - layers anywhere but the Bay's temperature and salinity (its currents, and every other block, are depth-averaged);
-- descriptors for gates (`structure`) and flooded areas (`flooded-area`). Both are built in our solver, but neither is part of the published model. DWR's gates run inside the Delta block's DSM2 run, as its values (`gate_rule`, `fixed_gates`), and in our solver beside it (the shadow, #120). Franks Tract's 2D block runs only in the solver's tests and validation (#121). Both become blocks of their own when our solver is the published model (#126);
+- descriptors for gates (`structure`) and flooded areas (`flooded-area`). Both are built in our solver, but neither is part of the published model. DWR's gates run inside the Delta block's DSM2 run, as its values (`gate_rule`, `fixed_gates`), and in our solver beside it (the shadow, #120). Franks Tract's 2D block runs in the solver's tests and validation (#121), and flooded ground beside the network in the #125 network run. Both become blocks of their own when our solver is the published model, which waits on #143;
+- descriptors for land units (`land-unit`) and our own transport block: both run only in the experiments (#124, #128);
 - interval totals at the joins between our blocks (the Delta-to-Bay join corrects flows hour by hour instead).
