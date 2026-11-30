@@ -151,6 +151,12 @@ Used in:
 
 - `tools/validation/checks.toml:219`: data = "IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until
 - `tools/validation/checks.toml:231`: data = "the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)"
+- `tools/validation/fish_history/README.md:11`: | `ltmrdata-github` (ref:ltmrdata) | IEP's ten fish surveys in common columns, 1959-2026: each sample's place, time, temperature and salinity, and its catch by taxon and length | CC BY 4.0 (edi.1075.1
+- `tools/validation/fish_history/fish.py:54`: "ltmrdata-github": {"ref": "ref:ltmrdata", "publish": True,
+- `tools/validation/fish_history/ltmr.py:2`: (#183; ref:ltmrdata): ten surveys in common columns (Bay Study, DJFMP, EDSM,
+- `tools/validation/fish_history/rules_check.py:8`: surveys, ref:ltmrdata, but salvage, which is not a place's catch): the
+- `tools/validation/survey_wq/README.md:10`: FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh**, through LTMRdata (ref:ltmrdata): surface, and bottom where the survey measures it (DJFMP, EDSM, SLS).
+- `tools/validation/survey_wq/observations.py:10`: the other surveys through LTMRdata (ref:ltmrdata): FMWT, STN, SKT, SLS,
 - `tools/validation_doc.py:361`: return {"ltmrdata-github": "ref:ltmrdata", "cdfw-cvas": "ref:cdfw_cvas", "cdfw-bay-study": "ref:cdfw_baystudy",
 
 ## bergsutula2015
@@ -276,6 +282,11 @@ Checked: Downloaded from the portal and its tables and metadata worksheet read, 
 Used in:
 
 - `tools/validation/checks.toml:219`: data = "IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until
+- `tools/validation/fish_history/README.md:13`: | `cdfw-cvas` (ref:cdfw_cvas) | The Central Valley Angler Survey, July 2009 to December 2016: monthly angler-hours and fish kept and released by river section | Its metadata asks users to contact the 
+- `tools/validation/fish_history/areas.toml:80`: its data, ref:cdfw_cvas), each with the areas and reaches it spans. Section 1
+- `tools/validation/fish_history/cvas.py:1`: """Import CDFW's Central Valley Angler Survey (#183; ref:cdfw_cvas): monthly
+- `tools/validation/fish_history/fish.py:52`: "cdfw-cvas": {"ref": "ref:cdfw_cvas", "publish": False,
+- `tools/validation/fish_history/rules_check.py:13`: (ref:cdfw_cvas, 2009-2016): catch (kept and released) per angler-hour and
 - `tools/validation_doc.py:361`: return {"ltmrdata-github": "ref:ltmrdata", "cdfw-cvas": "ref:cdfw_cvas", "cdfw-bay-study": "ref:cdfw_baystudy",
 
 ## cdfw2026chinook
@@ -336,6 +347,11 @@ Checked: The matrices and their metadata sheets read, 30 Nov 2026
 Used in:
 
 - `tools/validation/checks.toml:231`: data = "the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)"
+- `tools/validation/fish_history/README.md:12`: | `cdfw-bay-study` (ref:cdfw_baystudy) | The Bay Study's catch matrices, 1980-2025: every tow, with the midwater trawl's surface and column-average water and the otter trawl's bottom water, and catch 
+- `tools/validation/fish_history/baystudy.py:2`: ref:cdfw_baystudy): every midwater (MWT) and otter trawl (OT) tow,
+- `tools/validation/fish_history/fish.py:56`: "cdfw-bay-study": {"ref": "ref:cdfw_baystudy", "publish": True,
+- `tools/validation/survey_wq/README.md:9`: The Bay Study** (ref:cdfw_baystudy), from CDFW's own matrices: the midwater trawl's surface and column-average readings, and the otter trawl's bottom readings (LTMRdata keeps only the surface).
+- `tools/validation/survey_wq/observations.py:7`: the Bay Study (ref:cdfw_baystudy), from CDFW's own matrices: the midwater
 - `tools/validation_doc.py:361`: return {"ltmrdata-github": "ref:ltmrdata", "cdfw-cvas": "ref:cdfw_cvas", "cdfw-bay-study": "ref:cdfw_baystudy",
 
 ## cdfw_ds3115
@@ -764,6 +780,8 @@ Checked: Text of the section read (research session), 29 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/fishing.toml:109`: status = "introduced 1879, not listed; open all year except where special regulations close it, 2 fish a day, 18 inches total length at least (14 CCR 5.75, ref:ccr14_575)"
+- `tools/validation/fish_history/README.md:35`: Life stage: the Bay Study's own age classes where it gives them; otherwise by fork length against `fish.LIFE_STAGE_MM` (striped bass's legal minimum, ref:ccr14_575; white sturgeon's 40 inches; the oth
+- `tools/validation/fish_history/fish.py:81`: inches (ref:ccr14_575, total length, so a little generous on fork length).
 
 ## ccr14_581
 
@@ -810,6 +828,9 @@ Checked: The data dictionary and the CSV's columns read, 30 Nov 2026
 
 Used in:
 
+- `tools/validation/fish_history/README.md:15`: | `ceden-tissue` (ref:ceden_tissue) | Mercury and PCBs in the Bay's and the Delta's sport fish | No licence field: **nothing committed** |
+- `tools/validation/fish_history/ceden_tissue.py:1`: """Import CEDEN's fish tissue chemistry (#183; ref:ceden_tissue): mercury and
+- `tools/validation/fish_history/fish.py:60`: "ceden-tissue": {"ref": "ref:ceden_tissue", "publish": False,
 - `tools/validation_doc.py:362`: "swg21-foodwebs-baystudy": "ref:swg21_foodwebs", "ceden-tissue": "ref:ceden_tissue"}.get(source, source)
 
 ## ncei_sfbay_dem
@@ -1142,6 +1163,10 @@ Checked: The file and its repository read, 30 Nov 2026
 
 Used in:
 
+- `tools/validation/fish_history/README.md:14`: | `swg21-foodwebs-baystudy` (ref:swg21_foodwebs) | Monthly regional Bay Study catch per tow, by gear and age group, 1980-2020 | No licence: internal checks only; **nothing committed** |
+- `tools/validation/fish_history/areas.toml:120`: The food-web synthesis group's regions (ref:swg21_foodwebs), which cover
+- `tools/validation/fish_history/fish.py:58`: "swg21-foodwebs-baystudy": {"ref": "ref:swg21_foodwebs", "publish": False,
+- `tools/validation/fish_history/swg21.py:2`: Bay Study averages (#183; ref:swg21_foodwebs): catch per tow by region,
 - `tools/validation_doc.py:362`: "swg21-foodwebs-baystudy": "ref:swg21_foodwebs", "ceden-tissue": "ref:ceden_tissue"}.get(source, source)
 
 ## dijkstra1959

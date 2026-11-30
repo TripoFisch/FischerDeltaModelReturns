@@ -325,6 +325,36 @@
      "text": "data = \"the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)\""
     },
     {
+     "file": "tools/validation/fish_history/README.md",
+     "line": 11,
+     "text": "| `ltmrdata-github` (ref:ltmrdata) | IEP's ten fish surveys in common columns, 1959-2026: each sample's place, time, temperature and salinity, and its catch by taxon and length | CC BY 4.0 (edi.1075.1"
+    },
+    {
+     "file": "tools/validation/fish_history/fish.py",
+     "line": 54,
+     "text": "\"ltmrdata-github\": {\"ref\": \"ref:ltmrdata\", \"publish\": True,"
+    },
+    {
+     "file": "tools/validation/fish_history/ltmr.py",
+     "line": 2,
+     "text": "(#183; ref:ltmrdata): ten surveys in common columns (Bay Study, DJFMP, EDSM,"
+    },
+    {
+     "file": "tools/validation/fish_history/rules_check.py",
+     "line": 8,
+     "text": "surveys, ref:ltmrdata, but salvage, which is not a place's catch): the"
+    },
+    {
+     "file": "tools/validation/survey_wq/README.md",
+     "line": 10,
+     "text": "FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh**, through LTMRdata (ref:ltmrdata): surface, and bottom where the survey measures it (DJFMP, EDSM, SLS)."
+    },
+    {
+     "file": "tools/validation/survey_wq/observations.py",
+     "line": 10,
+     "text": "the other surveys through LTMRdata (ref:ltmrdata): FMWT, STN, SKT, SLS,"
+    },
+    {
      "file": "tools/validation_doc.py",
      "line": 361,
      "text": "return {\"ltmrdata-github\": \"ref:ltmrdata\", \"cdfw-cvas\": \"ref:cdfw_cvas\", \"cdfw-bay-study\": \"ref:cdfw_baystudy\","
@@ -608,6 +638,31 @@
      "text": "data = \"IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until"
     },
     {
+     "file": "tools/validation/fish_history/README.md",
+     "line": 13,
+     "text": "| `cdfw-cvas` (ref:cdfw_cvas) | The Central Valley Angler Survey, July 2009 to December 2016: monthly angler-hours and fish kept and released by river section | Its metadata asks users to contact the "
+    },
+    {
+     "file": "tools/validation/fish_history/areas.toml",
+     "line": 80,
+     "text": "its data, ref:cdfw_cvas), each with the areas and reaches it spans. Section 1"
+    },
+    {
+     "file": "tools/validation/fish_history/cvas.py",
+     "line": 1,
+     "text": "\"\"\"Import CDFW's Central Valley Angler Survey (#183; ref:cdfw_cvas): monthly"
+    },
+    {
+     "file": "tools/validation/fish_history/fish.py",
+     "line": 52,
+     "text": "\"cdfw-cvas\": {\"ref\": \"ref:cdfw_cvas\", \"publish\": False,"
+    },
+    {
+     "file": "tools/validation/fish_history/rules_check.py",
+     "line": 13,
+     "text": "(ref:cdfw_cvas, 2009-2016): catch (kept and released) per angler-hour and"
+    },
+    {
      "file": "tools/validation_doc.py",
      "line": 361,
      "text": "return {\"ltmrdata-github\": \"ref:ltmrdata\", \"cdfw-cvas\": \"ref:cdfw_cvas\", \"cdfw-bay-study\": \"ref:cdfw_baystudy\","
@@ -716,6 +771,31 @@
      "file": "tools/validation/checks.toml",
      "line": 231,
      "text": "data = \"the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)\""
+    },
+    {
+     "file": "tools/validation/fish_history/README.md",
+     "line": 12,
+     "text": "| `cdfw-bay-study` (ref:cdfw_baystudy) | The Bay Study's catch matrices, 1980-2025: every tow, with the midwater trawl's surface and column-average water and the otter trawl's bottom water, and catch "
+    },
+    {
+     "file": "tools/validation/fish_history/baystudy.py",
+     "line": 2,
+     "text": "ref:cdfw_baystudy): every midwater (MWT) and otter trawl (OT) tow,"
+    },
+    {
+     "file": "tools/validation/fish_history/fish.py",
+     "line": 56,
+     "text": "\"cdfw-bay-study\": {\"ref\": \"ref:cdfw_baystudy\", \"publish\": True,"
+    },
+    {
+     "file": "tools/validation/survey_wq/README.md",
+     "line": 9,
+     "text": "The Bay Study** (ref:cdfw_baystudy), from CDFW's own matrices: the midwater trawl's surface and column-average readings, and the otter trawl's bottom readings (LTMRdata keeps only the surface)."
+    },
+    {
+     "file": "tools/validation/survey_wq/observations.py",
+     "line": 7,
+     "text": "the Bay Study (ref:cdfw_baystudy), from CDFW's own matrices: the midwater"
     },
     {
      "file": "tools/validation_doc.py",
@@ -1898,6 +1978,16 @@
      "file": "regions/sf-bay-delta/fishing.toml",
      "line": 109,
      "text": "status = \"introduced 1879, not listed; open all year except where special regulations close it, 2 fish a day, 18 inches total length at least (14 CCR 5.75, ref:ccr14_575)\""
+    },
+    {
+     "file": "tools/validation/fish_history/README.md",
+     "line": 35,
+     "text": "Life stage: the Bay Study's own age classes where it gives them; otherwise by fork length against `fish.LIFE_STAGE_MM` (striped bass's legal minimum, ref:ccr14_575; white sturgeon's 40 inches; the oth"
+    },
+    {
+     "file": "tools/validation/fish_history/fish.py",
+     "line": 81,
+     "text": "inches (ref:ccr14_575, total length, so a little generous on fork length)."
     }
    ]
   },
@@ -1972,6 +2062,21 @@
    "checked": "The data dictionary and the CSV's columns read, 30 Nov 2026",
    "citation": "California State Water Resources Control Board (2026). Surface Water - Aquatic Organism Tissue Sample Results (CEDEN), extract of 3 Nov 2026. California Open Data Portal (data.ca.gov); no licence field set. https://data.ca.gov/dataset/surface-water-aquatic-organism-tissue-sample-results",
    "used": [
+    {
+     "file": "tools/validation/fish_history/README.md",
+     "line": 15,
+     "text": "| `ceden-tissue` (ref:ceden_tissue) | Mercury and PCBs in the Bay's and the Delta's sport fish | No licence field: **nothing committed** |"
+    },
+    {
+     "file": "tools/validation/fish_history/ceden_tissue.py",
+     "line": 1,
+     "text": "\"\"\"Import CEDEN's fish tissue chemistry (#183; ref:ceden_tissue): mercury and"
+    },
+    {
+     "file": "tools/validation/fish_history/fish.py",
+     "line": 60,
+     "text": "\"ceden-tissue\": {\"ref\": \"ref:ceden_tissue\", \"publish\": False,"
+    },
     {
      "file": "tools/validation_doc.py",
      "line": 362,
@@ -2718,6 +2823,26 @@
    "checked": "The file and its repository read, 30 Nov 2026",
    "citation": "Delta Stewardship Council, food-web synthesis working group (swg-21-foodwebs) (2023). Monthly regional averages of the Bay Study's fish catch per tow (fish_BayStudy_monthly.csv). GitHub, Delta-Stewardship-Council/swg-21-foodwebs, commit c7e335e; no licence stated. https://github.com/Delta-Stewardship-Council/swg-21-foodwebs/blob/main/data/monthly_averages/fish_BayStudy_monthly.csv",
    "used": [
+    {
+     "file": "tools/validation/fish_history/README.md",
+     "line": 14,
+     "text": "| `swg21-foodwebs-baystudy` (ref:swg21_foodwebs) | Monthly regional Bay Study catch per tow, by gear and age group, 1980-2020 | No licence: internal checks only; **nothing committed** |"
+    },
+    {
+     "file": "tools/validation/fish_history/areas.toml",
+     "line": 120,
+     "text": "The food-web synthesis group's regions (ref:swg21_foodwebs), which cover"
+    },
+    {
+     "file": "tools/validation/fish_history/fish.py",
+     "line": 58,
+     "text": "\"swg21-foodwebs-baystudy\": {\"ref\": \"ref:swg21_foodwebs\", \"publish\": False,"
+    },
+    {
+     "file": "tools/validation/fish_history/swg21.py",
+     "line": 2,
+     "text": "Bay Study averages (#183; ref:swg21_foodwebs): catch per tow by region,"
+    },
     {
      "file": "tools/validation_doc.py",
      "line": 362,
