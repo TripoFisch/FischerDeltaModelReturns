@@ -14,7 +14,12 @@ Sturgeon 1.1 shows where water goes, now, over the last 14 days and over the nex
   - So HYDRO stays published. The switch is one setting (`dsm2.toml` `flows = "ours"`), left off until the Old and Middle River split is fixed (#143).
 - **Salinity on our own transport blocks** (#124). TBD-124
 - **Land units as blocks** (#128). TBD-128
-- **Flooded ground** (#125). TBD-125
+- **Flooded ground** (#125). Ground beside the water becomes water once the level is over its bank, and our solver's network carries on with it.
+  - Each bank is a broad-crested weir (Henderson). Ground behind a bank stays dry until the bank is overtopped.
+  - The ground and its banks come from USGS 3DEP. The first area is McCormack-Williamson Tract, 4.4 km² beside the Mokelumne.
+  - On DWR's inputs for the flood of March 2024, the tract carries about 90 m³/s across itself at the peak. The flood's peak at Benson's Ferry falls by 0.38 m, nearer the gauge, though still 0.7 m over it (#175).
+  - The radar water maps saw no over-bank flood beside the network in February 2025, so that test could not be made.
+  - The ground is not yet in salinity, particles or the published flows (#174).
 - **The Bay mesh rebuilt** (#106, #117, #47, #133).
   - It runs out to NOAA's own ocean edge near the Farallones, with 8,429 nodes. Narrow tidal water keeps NOAA's own nodes: the Oakland Estuary and Tidal Canal, the tidal Petaluma, and the marsh and South Bay sloughs. Every island stays a hole.
   - NOAA's water that the coarse mesh misses fell from 29 km² to 2 km². Water no reach carries is drawn as grey dots.

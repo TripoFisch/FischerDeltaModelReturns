@@ -36,7 +36,7 @@ DSWx-S1, the radar water maps of #14, begin in August 2024. February 2025 is the
 1. `check.py`: the tract's block alone, every bank face on Benson's Ferry's measured stage (`stage_ben.json`), 20 January to 15 March 2025, 5-minute steps.
 2. `fetch_water.py` (on the runner, which holds the Earthdata token): the radar's passes over the north Delta.
 3. `check.py --water`: the tract's water extent against the radar's, pass by pass: water area, hits, misses, false alarms and the critical success index.
-4. `network.py` (on the runner): our solver on DWR's historical inputs, with and without the ground. It reports the tract's water, our level at the weir's node against Benson's Ferry, and the channels whose daily flow changed most.
+4. `network.py` (on the runner; `network.json`): our solver on DWR's historical inputs, with and without the ground. It reports the tract's water, our level at the weir's node against Benson's Ferry, and the channels whose daily flow changed most.
    - **It runs 15 January to 21 March 2024, not February 2025.** DWR's historical inputs end in December 2024 (ref:dwr2026dsm2input). A run for 2025 stopped at once on a daily island diversion that held no values.
    - 2024 is the latest flood inside the inputs, and the nearest to February 2025's: Benson's Ferry rose over the weir to 2.5 m (7 February), 2.8 m (21 February) and 3.3 m (4 March), against 3.7 m in 2025 (`stage_ben_2024.json`).
    - The radar's maps begin in August 2024, so this run is not scored against them.
@@ -108,6 +108,51 @@ The low crests are false: DWR's channel lines, buffered to their widths, lie ove
 
 The McCormack-Williamson block's crests were checked by eye against 3DEP's profiles: levees of 4 to 5 m, the north-east corner at 1.2 to 1.7 m. Two of its faces are known wrong: the 1.4 m face beside Snodgrass Slough (a toe ditch), and the 0.8 m face at its east tip. 3DEP's water inside the tract runs to the river there, perhaps the restoration's opening.
 
+### 29 November 2026: the network run, 15 January to 21 March 2024 (`network.py`, `network.json`)
+
+Our solver on DWR's historical inputs, with DWR's gates operated by DWR's rules, 5-minute steps, run twice: once as DWR's network is, once with McCormack-Williamson Tract's block on its 114 bank faces, each on its own node's level. On the runner (runner_jobs_14, main 7a676aa) it took 99 s without the ground and 774 s with it.
+
+**The tract's water.**
+- It starts dry. By the end of the first day it holds 3.1 million m³ over 4.2 km²: the low faces at the east tip (0.8 m) and the north-east corner (1.2 to 1.7 m) are below the tide's high water at Benson's Ferry (1.5 m that day).
+- It stays wet for the whole run, 4.1 to 4.4 km², holding 2.7 to 4.9 million m³ at each day's end. As a tidal pool would, it fills and drains with each tide.
+- It held most at the flood's peak: 7.4 million m³ at 18:35 UTC on 2 March. Over its banks it took in up to 221 m³/s and gave back up to 130 m³/s.
+- Its water budget closes to 2,292 m³: what it holds at the end, less at the start, less what crossed its banks.
+
+So in the network the tract is the open water the radar sees all year. That depends on its two low faces, which are the method's least certain (above).
+
+**Our level at the weir's node (257) against Benson's Ferry's measured stage** (`stage_ben_2024.json`):
+
+| | Peak, model | Peak, measured | Mean difference | RMS difference |
+|---|---|---|---|---|
+| DWR's network | 4.40 m | 3.31 m | -0.21 m | 0.44 m |
+| With the ground | 4.02 m | 3.31 m | -0.20 m | 0.40 m |
+
+The ground takes 0.38 m off the flood's peak at the gauge and a tenth off the RMS difference. The model is still 0.7 m over the gauge at the peak, though 0.2 m low over the run as a whole: #175.
+
+**The channels whose daily mean flow changed most** with the ground (`network.json`):
+
+| Channels (DWR's) | Where | Largest change | On | Mean without |
+|---|---|---|---|---|
+| 335, 336 | the Mokelumne along the tract's east side | -89 m³/s | 2 March | 59 m³/s |
+| 330, 331 | the Snodgrass Slough side, west of the tract | +77 to +90 m³/s | 2 March | 2 m³/s |
+| 333 | the cut between the two at the tract's south end | +67 m³/s | 2 March | -23 m³/s |
+| 332 | below the tract on its west side | +23 m³/s | 2 March | 24 m³/s |
+| 357 to 360 | the river south of the tract, to 38.18 N | +15 m³/s | 3 March | 38 m³/s |
+| 437, 441 | Suisun Bay | -17 m³/s | 19 February | 1,760 to 1,840 m³/s |
+
+**At the flood's peak the tract carries the flood across itself.** On 2 March about 90 m³/s, as a day's mean, leaves the Mokelumne on its east side and comes out on its west side. The river below takes 15 m³/s more the next day, as the tract drains. In Suisun Bay the change is 1%. Nothing else in the network changed by more than that.
+
+**Verdict on #125.** The ground beside the water becomes water once the level outside is over its bank, and the network carries on with it:
+- the maths: a weir over each bank, ground dry until it is overtopped;
+- the region's data: the ground and its banks, from USGS 3DEP;
+- the network's flows change downstream, and the flood's peak at the gauge is lower, nearer the measured.
+
+What is not done goes to 3.0:
+- salinity and particles through the ground (#174);
+- a test against a real over-bank flood the radar saw: none happened beside the network in February 2025, and the tract is tidal water all year (#163);
+- banks for the other tracts (#164);
+- the rest of the flood's misfit at Benson's Ferry (#175).
+
 ## What follows
 
 - **McCormack-Williamson Tract is open water all year** in the radar, and DWR's grid has nothing there: a tidal pool missing from the network (#163).
@@ -115,5 +160,6 @@ The McCormack-Williamson block's crests were checked by eye against 3DEP's profi
 - **DSWx-S1 misses water flowing over the bypasses' vegetated floodplains** (above). A flood's extent there needs another map, such as optical passes on clear days after a peak (DSWx-HLS).
 - **The ground is not in the published model:**
   - the Delta's published flows are still HYDRO's (#126);
-  - a tidefile, which QUAL and the published fields read, cannot carry a 2D block (fdmr_plugins.dsm2.tidefile);
-  - so salinity on flows with flooded ground waits on our own transport block (#124), and so do particles.
+  - a tidefile, which QUAL, our transport block (#124) and the published fields read, cannot carry a 2D block (fdmr_plugins.dsm2.tidefile);
+  - so salinity and particles on flows with flooded ground need transport that reads our solver's records directly. The block's cost also needs cutting: 774 s against 99 s for the 10-week run (#174).
+- **Our level at Benson's Ferry is 0.7 m high at the March 2024 flood's peak**, even with the ground (#175).
