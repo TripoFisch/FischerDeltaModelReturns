@@ -453,21 +453,32 @@ impl Run {
         params: Vec<(usize, usize, Vec<f64>)>,
         gates: Vec<GateSpec>,
         pool_gates: Vec<PoolGateSpec>,
+        midpoints: Vec<Vec<SectionSpec>>,
     ) -> PyResult<Self> {
         let err = PyValueError::new_err;
+        if !midpoints.is_empty() && midpoints.len() != channels.len() {
+            return Err(PyValueError::new_err(
+                "midpoints: one list per channel, or none",
+            ));
+        }
+        let mut mids = midpoints.into_iter();
         let mut chans = Vec::with_capacity(channels.len());
         for (i, (up, down, length, manning, secs)) in channels.into_iter().enumerate() {
-            let sections = secs
-                .into_iter()
-                .map(|(z, w, p)| Section::new(z, w, p))
-                .collect::<Result<Vec<_>, _>>()
-                .map_err(|e| err(format!("channel {i}: {e}")))?;
+            let build = |secs: Vec<SectionSpec>| {
+                secs.into_iter()
+                    .map(|(z, w, p)| Section::new(z, w, p))
+                    .collect::<Result<Vec<_>, _>>()
+                    .map_err(|e| err(format!("channel {i}: {e}")))
+            };
+            let sections = build(secs)?;
+            let midpoints = build(mids.next().unwrap_or_default())?;
             chans.push(Channel {
                 up,
                 down,
                 length,
                 manning,
                 sections,
+                midpoints,
             });
         }
         let mut pool_list = Vec::with_capacity(pools.len());
@@ -716,9 +727,13 @@ impl Run {
 /// parameter, series). All series hold a value per step. `pool_gates` makes
 /// pools' openings gates. With `points`, every channel's state is returned
 /// too, at the start and every `every` steps; without, that list is empty.
+/// `midpoints` gives each channel a section at the middle of each reach
+/// between its points (`Channel::midpoints`), or none (empty), for every
+/// channel or for none.
 #[pyfunction]
 #[pyo3(signature = (nodes, channels, pools, links, flooded, initial, dt, steps, every, theta, tolerance,
-                    stage, inflow, params, points = false, gates = Vec::new(), pool_gates = Vec::new()))]
+                    stage, inflow, params, points = false, gates = Vec::new(), pool_gates = Vec::new(),
+                    midpoints = Vec::new()))]
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 fn saint_venant_run(
     nodes: usize,
@@ -738,10 +753,11 @@ fn saint_venant_run(
     points: bool,
     gates: Vec<GateSpec>,
     pool_gates: Vec<PoolGateSpec>,
+    midpoints: Vec<Vec<SectionSpec>>,
 ) -> PyResult<RunOutput> {
     let mut run = Run::build(
         nodes, channels, pools, links, flooded, initial, dt, steps, theta, tolerance, stage,
-        inflow, params, gates, pool_gates,
+        inflow, params, gates, pool_gates, midpoints,
     )?;
     let every = every.max(1);
     let (mut out_z, mut out_q, mut out_e) = (Vec::new(), Vec::new(), Vec::new());
@@ -966,7 +982,8 @@ struct SaintVenant {
 impl SaintVenant {
     #[new]
     #[pyo3(signature = (nodes, channels, pools, links, flooded, initial, dt, steps, theta, tolerance,
-                        stage, inflow, params, gates = Vec::new(), pool_gates = Vec::new()))]
+                        stage, inflow, params, gates = Vec::new(), pool_gates = Vec::new(),
+                        midpoints = Vec::new()))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         nodes: usize,
@@ -984,11 +1001,12 @@ impl SaintVenant {
         params: Vec<(usize, usize, Vec<f64>)>,
         gates: Vec<GateSpec>,
         pool_gates: Vec<PoolGateSpec>,
+        midpoints: Vec<Vec<SectionSpec>>,
     ) -> PyResult<Self> {
         Ok(Self {
             run: Run::build(
                 nodes, channels, pools, links, flooded, initial, dt, steps, theta, tolerance,
-                stage, inflow, params, gates, pool_gates,
+                stage, inflow, params, gates, pool_gates, midpoints,
             )?,
         })
     }

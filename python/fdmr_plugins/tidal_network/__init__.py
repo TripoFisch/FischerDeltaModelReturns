@@ -32,6 +32,23 @@ class Network:
     flooded_names: list = field(default_factory=list)
     # Per pool, its openings' columns in a reference run's record (a driver's own).
     pool_columns: list = field(default_factory=list)
+    # Per channel, a section at the middle of each reach between its points
+    # (one fewer than its sections), or [] for none; or [] for every channel.
+    # A reach with one is integrated at its ends and its middle, as DSM2's
+    # HYDRO integrates its reaches (`fdmr_math::saint_venant::Channel`, #143).
+    midpoints: list = field(default_factory=list)
+
+
+def hydro_grid(virtual: list) -> tuple[list, list]:
+    """A channel's virtual cross-sections as HYDRO computes on them (#143):
+    its computational points at every other one, from the first, and the
+    ones between them at its reaches' middles. DSM2 makes two virtual
+    sections to each reach (`sections.virtual`) and integrates each reach at
+    its ends and its middle (hydrolib/floweq1d.f90, three quadrature points
+    by default, common/common_vars.f90; ref:dsm2)."""
+    if len(virtual) % 2 == 0 or len(virtual) < 3:
+        raise ValueError(f"{len(virtual)} virtual sections: HYDRO makes an odd number, at least 3")
+    return virtual[::2], virtual[1::2]
 
 
 @dataclass
@@ -49,8 +66,9 @@ class Run:
     truth_flow: np.ndarray | None = None  # (steps, channels, 2) m3/s, the reference's end flows
     truth_stage: np.ndarray | None = None  # (steps, channels, 2) m
     truth_pool: np.ndarray | None = None  # (steps, pools) m
-    # Every external flow as given, one by one in the driver's order (steps + 1,
-    # flows), m3/s, the start first: what the inflows above sum.
+    # Every external flow at each record's time, one by one in the driver's
+    # order (steps + 1, flows), m3/s, the start first: what the inflows and
+    # pools' flows above are made from (#138).
     qext: np.ndarray | None = None
 
 
@@ -89,15 +107,29 @@ def refine(net: Network, run: Run, max_dx: float | None = None, substeps: int = 
     from its two nearest; each step is cut into `substeps`, with the
     forcing drawn linearly between its records; `theta` replaces the run's
     time weighting. Run with `simulate(..., every=substeps)` to come back to
-    the run's own records."""
-    channels, inits = [], []
-    for (up, down, length, n, secs), (zs, qs) in zip(net.channels, run.initial[1]):
+    the run's own records. A channel given middle sections (`Network.midpoints`)
+    keeps them where it is not refined; where it is, they join its points'
+    sections first, each at its reach's middle, and the finer points are mixed from all of them."""
+    channels, inits, mids = [], [], []
+    for k, ((up, down, length, n, secs), (zs, qs)) in enumerate(zip(net.channels, run.initial[1])):
+        mid = net.midpoints[k] if net.midpoints else []
         m = len(secs)
         m2 = max(m, int(np.ceil(length / max_dx)) + 1) if max_dx else m
         if m2 == m:
             channels.append((up, down, length, n, secs))
             inits.append((zs, qs))
+            mids.append(mid)
             continue
+        mids.append([])
+        if mid:
+            # Every section in order along the channel, points and middles alike.
+            both = [None] * (2 * m - 1)
+            both[::2], both[1::2] = secs, mid
+            t0 = np.linspace(0.0, 1.0, m)
+            zs = np.interp(np.linspace(0.0, 1.0, 2 * m - 1), t0, zs).tolist()
+            qs = np.interp(np.linspace(0.0, 1.0, 2 * m - 1), t0, qs).tolist()
+            secs, m = both, 2 * m - 1
+            m2 = max(m2, m)
         t, t2 = np.linspace(0.0, 1.0, m), np.linspace(0.0, 1.0, m2)
         new = []
         for f in t2:
@@ -116,7 +148,8 @@ def refine(net: Network, run: Run, max_dx: float | None = None, substeps: int = 
         return (prev[:, None] + (a - prev)[:, None] * frac[None, :]).ravel().tolist()
 
     net2 = Network(net.nodes, channels, net.pools, net.links, net.node_ids, net.channel_ids, net.pool_names, net.gate_names,
-                   list(net.flooded), list(net.flooded_names), list(net.pool_columns))
+                   list(net.flooded), list(net.flooded_names), list(net.pool_columns),
+                   mids if any(mids) else [])
     run2 = Run(
         run.t0, run.dt / k, run.steps * k, run.theta if theta is None else theta,
         [(nd, finer(s)) for nd, s in run.stage], [(nd, finer(s)) for nd, s in run.inflow],
@@ -171,7 +204,7 @@ def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4, po
 
     z, q, e, p = fdmr_py.saint_venant_run(
         net.nodes, net.channels, net.pools, net.links, net.flooded, run.initial, run.dt, run.steps, every,
-        run.theta, tolerance, run.stage, run.inflow, run.params, points=points,
+        run.theta, tolerance, run.stage, run.inflow, run.params, points=points, midpoints=net.midpoints,
     )
     out = np.array(z), np.array(q).reshape(len(q), -1, 2), np.array(e)
     if not points:

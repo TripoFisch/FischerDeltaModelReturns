@@ -107,9 +107,13 @@ def test_our_solvers_values_are_averaged_and_signed_as_hydros(tmp_path):
     assert np.allclose(rec.pool_level[:, 0], [0.5, 0.6, 0.7, 0.8])
     assert np.allclose(rec.pool_flow_now[:, 0], [-4.0, -8.0, -12.0, -16.0])
     assert np.allclose(rec.pool_flow[1:, 0], -(theta * np.array([8.0, 12.0, 16.0]) + (1 - theta) * np.array([4.0, 8.0, 12.0])))
-    # A node's external flow is weighted; one straight into a pool is the step's end value.
-    assert np.allclose(rec.qext[1:, 0], theta * qext[1:, 0] + (1 - theta) * qext[:-1, 0])
-    assert np.allclose(rec.qext[:, 1], qext[:, 1])
+    # External flows (#138): `run.qext` holds them at each record's time. Each,
+    # at a node or into a pool, is weighted once for the interval's mean, and
+    # kept as it is for the record's time.
+    for j in range(NQ):
+        assert np.allclose(rec.qext[1:, j], theta * qext[1:, j] + (1 - theta) * qext[:-1, j])
+        assert np.allclose(rec.qext_now[:, j], qext[:, j])
+    assert np.allclose(rec.qext[0], qext[0])
     # Computational points by distance: channel 0's middle point is at 500 of 1000 ft.
     assert np.allclose(rec.point_level[:, 1], zs[0][:, 1]) and np.allclose(rec.point_flow[:, 4], qs[1][:, 2])
     tidefile.write(tmp_path / "hydro.h5", tmp_path / "ours.h5", 0, rec, "ours")
