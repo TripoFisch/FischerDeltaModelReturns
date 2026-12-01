@@ -72,7 +72,8 @@ def experiments(region: Path, work: Path) -> tuple[list[dict], dict]:
             if not (folder / "daily.json").exists():
                 continue
             qual = json.loads((folder / "daily.json").read_text())
-            ours = {f.stem[len("transport_"):]: json.loads(f.read_text()) for f in sorted(folder.glob("transport_*.json"))}
+            # Each land law's, and each law run with another of the block's schemes (law_scheme, #156).
+            ours = {p.stem[len("transport_"):]: json.loads(p.read_text()) for p in sorted(folder.glob("transport_*.json"))}
             for st in exp["station"]:
                 if st["quantity"] != "ec":
                     continue
@@ -89,7 +90,7 @@ def experiments(region: Path, work: Path) -> tuple[list[dict], dict]:
                     row[law] = scores([ser.get(d, np.nan) for d in days], [meas[d] for d in days])
                     row[f"{law}_verdict"] = verdict(row["qual"], row[law])
                     if row["as_built"]:
-                        totals[law][row[f"{law}_verdict"]] += 1
+                        totals.setdefault(law, Counter())[row[f"{law}_verdict"]] += 1
                     row[f"{law}_mass_check"] = {k: v for k, v in (o.get("check") or {}).items()
                                                 if k not in ("drains", "land_store_end")}
                 rows.append(row)
@@ -97,7 +98,7 @@ def experiments(region: Path, work: Path) -> tuple[list[dict], dict]:
 
 
 def live(region: Path, run: Path, store_path: Path, tidefiles: list[Path], cell_length: float = 200.0,
-         lands: tuple[str, ...] = ("prescribed",)) -> tuple[list[dict], dict]:
+         lands: tuple[str, ...] = ("prescribed",), schemes: tuple[str, ...] = ("tvd-van-leer",)) -> tuple[list[dict], dict]:
     from fdmr_plugins.dsm2 import output, qual_driver
     from fdmr_plugins.transport import land as land_laws
     from fdmr_runner import delta
@@ -123,10 +124,12 @@ def live(region: Path, run: Path, store_path: Path, tidefiles: list[Path], cell_
         sts = qual_driver.stations_from(main, g, [c["output"] for c in checks])
         t_q, c0 = qual_driver.qual_start(main)
         for law in lands:
-            rec, out, _, check = qual_driver.run(tf, src, g, qual_driver.record_of(g, t_q), last, sts, c0,
-                                                 land=law, stores=stores, sources=own.get(law))
-            key = label if law == "prescribed" else f"{label}_{law}"
-            results[key] = (g.t0 + rec * g.dt, out, [s[0] for s in sts], check)
+            for scheme in schemes:
+                rec, out, _, check = qual_driver.run(tf, src, g, qual_driver.record_of(g, t_q), last, sts, c0,
+                                                     land=law, stores=stores, sources=own.get(law), scheme=scheme)
+                key = label if law == "prescribed" else f"{label}_{law}"
+                key = key if scheme == "tvd-van-leer" else f"{key}_{scheme}"
+                results[key] = (g.t0 + rec * g.dt, out, [s[0] for s in sts], check)
     # The run's start, as fdmr_runner.delta checks; plain ints (the store's queries do not take numpy's).
     start = int(next(iter(results.values()))[0][0]) - DAY + 7 * DAY
     first, n = start + STEP, int((now // STEP * STEP - start) // STEP)
@@ -161,6 +164,8 @@ def main() -> None:
     ap.add_argument("--tidefile", type=Path, action="append", default=[], help="another tidefile of the run's flows (ours)")
     ap.add_argument("--cell-length", type=float, default=200.0, help="m: the block's target cell length")
     ap.add_argument("--land", default="prescribed", help="live: the land laws, comma separated: " + ", ".join(LAWS))
+    ap.add_argument("--schemes", default="tvd-van-leer",
+                    help="live: the block's advection schemes, comma separated (fdmr_plugins.transport.SCHEMES, #156)")
     ap.add_argument("--json", type=Path)
     a = ap.parse_args()
     res: dict = {}
@@ -170,11 +175,13 @@ def main() -> None:
         for r in rows:
             if r["as_built"]:
                 print(r["experiment"], r["station"], "qual", r["qual"].get("mae"), r["qual"].get("kge"),
-                      *[(law, r.get(law, {}).get("mae"), r.get(law, {}).get("kge"), r.get(f"{law}_verdict")) for law in LAWS])
+                      *[(law, r.get(law, {}).get("mae"), r.get(law, {}).get("kge"), r.get(f"{law}_verdict"))
+                        for law in totals if law in r])
         print("as built, judged days:", totals)
     if a.run and a.store:
         rows, checks = live(a.region, a.run, a.store, a.tidefile, a.cell_length,
-                            tuple(x.strip() for x in a.land.split(",") if x.strip()))
+                            tuple(x.strip() for x in a.land.split(",") if x.strip()),
+                            tuple(x.strip() for x in a.schemes.split(",") if x.strip()))
         res["live"] = {"run": a.run.name, "cell_length_m": a.cell_length, "checks": rows, "mass_checks": checks}
         for r in rows:
             print(json.dumps(r))

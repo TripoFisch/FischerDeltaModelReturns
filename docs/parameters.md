@@ -1486,7 +1486,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/oprule.py:45](../python/fdmr_plugins/dsm2/oprule.py#L45) | `PST` | `8 * 3600` | s: DSM2's clock is Pacific Standard Time all year |
 | [python/fdmr_plugins/dsm2/ours.py:36](../python/fdmr_plugins/dsm2/ours.py#L36) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/output.py:24](../python/fdmr_plugins/dsm2/output.py#L24) | `TO_CFS` | `1 / 0.3048**3` | cfs per m3/s (an international foot is 0.3048 m, exact) |
-| [python/fdmr_plugins/dsm2/qual_driver.py:42](../python/fdmr_plugins/dsm2/qual_driver.py#L42) | `CHUNK` | `2016` | records read at a time (a week of 5-minute records) |
+| [python/fdmr_plugins/dsm2/qual_driver.py:44](../python/fdmr_plugins/dsm2/qual_driver.py#L44) | `CHUNK` | `2016` | records read at a time (a week of 5-minute records) |
 | [python/fdmr_plugins/dsm2/sections.py:39](../python/fdmr_plugins/dsm2/sections.py#L39) | `MAX_LAYER_HEIGHT` | `100.0` | ft: every channel's levels reach at least this ([dsm2](references.md#dsm2), common_xsect.F90) |
 | [python/fdmr_plugins/dsm2/sections.py:40](../python/fdmr_plugins/dsm2/sections.py#L40) | `AREA_PRECISION` | `0.0001` | ft2: DWR's area is replaced by the trapezoids' where it differs by more ([dsm2](references.md#dsm2), process_channel.f90) |
 | [python/fdmr_plugins/dsm2/study.py:44](../python/fdmr_plugins/dsm2/study.py#L44) | `DAY` | `86_400` | unit: seconds in a day |
@@ -1544,13 +1544,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/roms/mesh.py:34](../python/fdmr_plugins/roms/mesh.py#L34) | `MAX_EDGE` | `1.6` | cells: a longer edge bridges land (FDMR's choice: a cell's diagonal is 1.41) |
 | [python/fdmr_plugins/roms/mesh.py:35](../python/fdmr_plugins/roms/mesh.py#L35) | `MARGIN` | `0.5` | cells: grid points nearer the join than this are left out (FDMR's choice: no slivers) |
 | [python/fdmr_plugins/tidal_network/__init__.py:20](../python/fdmr_plugins/tidal_network/__init__.py#L20) | `MIN_START_SLOPE` | `1e-4` | the least bed slope a river's start takes its uniform flow down (FDMR's choice: where its bed rises or is level) |
-| [python/fdmr_plugins/transport/__init__.py:59](../python/fdmr_plugins/transport/__init__.py#L59) | `CELL_LENGTH` | `200.0` | cuts back), as large as DWR's lambda \|u\| at 500 m. On the first week of a live run from QUAL's start (run 20261129T1222Z), Antioch read 1063, 965, 942, 936 and 930 uS/cm at 500, 300, 200, 150 and 50 m, Jersey Point 48, 24, 17, 15 and 13: 200 m is within about 1% of 50 m at Antioch, at 4.6 times 500 m's cost (150 m: 10 times). tools/validation/transport/README.md, #124. |
-| [python/fdmr_plugins/transport/__init__.py:60](../python/fdmr_plugins/transport/__init__.py#L60) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
-| [python/fdmr_plugins/transport/__init__.py:61](../python/fdmr_plugins/transport/__init__.py#L61) | `MAX_SUBSTEPS` | `400` |  |
-| [python/fdmr_plugins/transport/__init__.py:62](../python/fdmr_plugins/transport/__init__.py#L62) | `MIN_VOLUME` | `1.0` | m3: a cell or pool with less is not divided by |
+| [python/fdmr_plugins/transport/__init__.py:77](../python/fdmr_plugins/transport/__init__.py#L77) | `CELL_LENGTH` | `200.0` | The target cell length. Upwind's own dispersion, about u dx / 2, is DWR's lambda \|u\| at 500 m (#124). With fixed sources (#156), 200 m is within 0.8% of 50 m at every EC station; on the real sources, 0.9 to 2.5% above QUAL in the interior, and 100 m within 0.5% at six times the cost. 200 m stays the default. tools/validation/transport/README.md. |
+| [python/fdmr_plugins/transport/__init__.py:78](../python/fdmr_plugins/transport/__init__.py#L78) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
+| [python/fdmr_plugins/transport/__init__.py:79](../python/fdmr_plugins/transport/__init__.py#L79) | `MAX_SUBSTEPS` | `400` |  |
+| [python/fdmr_plugins/transport/__init__.py:80](../python/fdmr_plugins/transport/__init__.py#L80) | `MIN_VOLUME` | `1.0` | m3: a cell or pool with less is not divided by |
 | [python/fdmr_plugins/transport/land.py:57](../python/fdmr_plugins/transport/land.py#L57) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
 | [python/fdmr_plugins/transport/land.py:134](../python/fdmr_plugins/transport/land.py#L134) | `ACRE_M2` | `4046.8564224` |  |
 | [python/fdmr_plugins/transport/land.py:135](../python/fdmr_plugins/transport/land.py#L135) | `YEAR_S` | `365.25 * 86_400.0` |  |
+| [python/fdmr_plugins/transport/state.py:58](../python/fdmr_plugins/transport/state.py#L58) | `CHUNK` | `4096` | records blended at a time, so no whole-run temporaries are made |
 | [python/fdmr_adapters/cdec.py:32](../python/fdmr_adapters/cdec.py#L32) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |
 | [python/fdmr_adapters/cdec.py:48](../python/fdmr_adapters/cdec.py#L48) | `MISSING` | `(-9999, -9998, -9997)` | CDEC's markers for a reading that is missing or not reported (seen live: -9999, and -9997 at the Tuolumne below La Grange, 26 Nov 2026). Flow sensors allow negative values (tidal channels run both ways), so the range check alone does not catch them. |
 | [python/fdmr_adapters/cdec_reports.py:38](../python/fdmr_adapters/cdec_reports.py#L38) | `INCH` | `25.4` | mm |

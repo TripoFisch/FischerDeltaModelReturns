@@ -63,6 +63,8 @@ The mean over each station's sensor depths, after a week settling from the river
 
 **What it shows.** The salt's rise and fall from day to day is right: the daily means correlate at 0.83-0.99. Its strength is a one-dimensional model's. In the Nieuwe Waterweg and the Nieuwe Maas the salt comes in as a wedge under the river's water. One dispersion length spreads it along the channel instead, too weak at its head (Lekhaven) and too strong upstream (Brienenoord, Kinderdijk).
 
+**Rerun with the transport block limited through the junctions (#156, 30 Nov 2026).** The block no longer smears salt where a junction only passes water on. At n = 0.038 the fit over 1, 2, 3 and 5 km still chose 3 km (the training fortnight's median RMSE 884 mg/L, as before). Each held-out station's RMSE moved by 0.4% or less (Lekhaven 2428, Brienenoord 1135, Kinderdijk 456, Beerenplaat 1042, Stellendam 4329). The table above is from before; the dispersion length stands.
+
 **Stellendam fails.** On the Kier's flood openings, from a Lobith flow of 1500 m³/s, the sea's water enters the network's node behind the sluices whole. There, in the delta, it mixes into the Haringvliet's deep scour holes before the station.
 
 ## Cost

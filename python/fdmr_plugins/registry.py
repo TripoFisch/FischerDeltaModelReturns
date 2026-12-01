@@ -137,14 +137,18 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
         "salinity": [Maths("dsm2-qual-ec", "Advection-dispersion of conductance (EC) along the channels and through junctions and reservoirs",
                            "California DWR, DSM2 QUAL (ref:dsm2)", "fdmr_plugins.dsm2.study"),
                      Maths("network-advection-dispersion",
-                           "Our own (#124): EC carried on a tidefile's flows (HYDRO's or our solver's) in equal cells along each "
+                           "Our own (#124, #156): EC carried on a tidefile's flows (HYDRO's or our solver's), or on our solver's "
+                           "own water with no tidefile, in equal cells along each "
                            "channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection "
-                           "flux-limited (van Leer's limiter in Sweby's form); dispersion as QUAL's exchange flow lambda |Q| / dx "
+                           "flux-limited (van Leer's limiter in Sweby's form) within each channel and through a junction that only "
+                           "passes water on, so that it smears no salt of its own; dispersion as QUAL's exchange flow lambda |Q| / dx "
                            "between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; "
                            "pools well mixed; QUAL's own inflow concentrations",
                            "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
-                           "values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)",
-                           "fdmr_plugins.transport, fdmr_plugins.dsm2.qual_driver")],
+                           "values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input); the variance budget that tells the "
+                           "scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as "
+                           "Schlichting et al. 2023 (ref:schlichting2023)",
+                           "fdmr_plugins.transport, fdmr_plugins.transport.state, fdmr_plugins.dsm2.qual_driver")],
         "land-return-salinity": [Maths("prescribed",
                                        "What the land's drains return carries the given series, whatever the land took in "
                                        "(DWR's fixed seasonal cycles for island drainage and managed wetlands)",
@@ -529,6 +533,16 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_transport.py::test_a_pulse_spreads_as_its_dispersion_says",
         "python/tests/test_transport.py::test_a_junction_mixes_by_flow",
         "python/tests/test_transport.py::test_a_pool_is_well_mixed_and_a_level_boundary_brings_its_concentration",
+        "python/tests/test_transport.py::test_a_pulse_crosses_a_junction_as_if_it_were_not_there",
+        "python/tests/test_transport.py::test_the_variance_budget_closes_and_tells_the_schemes_mixing_from_dispersion",
+        "python/tests/test_transport.py::test_dispersion_takes_its_share_and_the_rest_is_the_schemes",
+        "python/tests/test_transport.py::test_a_junction_that_only_passes_water_on_mixes_nothing_of_its_own",
+        "python/tests/test_transport_state.py::test_the_variance_budget_comes_through_the_driver",
+        "python/tests/test_transport_state.py::test_one_concentration_stays_so_on_our_solvers_water",
+        "python/tests/test_transport_state.py::test_salt_from_the_sea_is_all_accounted_for_on_our_solvers_water",
+        "python/tests/test_transport_state.py::test_one_water_then_another_carries_on_as_one",
+        "python/tests/test_transport_state.py::test_the_blocks_output_reads_as_quals",
+        "python/tests/test_dsm2_driver.py::test_our_transport_block_runs_on_the_drivers_own_water",
     ),
     "prescribed": ("python/tests/test_transport.py::test_a_land_unit_returns_the_salt_it_took_a_window_later",),
     "salt-balance": ("python/tests/test_transport.py::test_a_land_unit_returns_the_salt_it_took_a_window_later",),

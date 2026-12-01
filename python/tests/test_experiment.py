@@ -127,3 +127,16 @@ def test_a_series_step_is_read_from_its_interval():
     assert [output.interval_s(x) for x in (b"5min", "15min", b"1hour", "1day")] == [300, 900, 3600, 86_400]
     with pytest.raises(ValueError):
         output.interval_s("1mon")
+
+
+def test_a_transport_item_takes_a_land_law_its_own_salt_and_a_scheme():
+    assert ex.transport_item("prescribed") == ("prescribed", None, "prescribed")
+    assert ex.transport_item("prescribed:tvd-van-leer-inner") == (
+        "prescribed", "tvd-van-leer-inner", "prescribed_tvd-van-leer-inner")
+    assert ex.transport_item("soil-store+groundwater:tvd-van-leer") == (
+        "soil-store+groundwater", "tvd-van-leer", "soil-store+groundwater_tvd-van-leer")
+    assert ex.transport_item("soil-store+groundwater") == ("soil-store+groundwater", None, "soil-store+groundwater")
+    with pytest.raises(ValueError):
+        ex.transport_item("soil-store:no-such-scheme")
+    with pytest.raises(ValueError):
+        ex.transport_item("prescribed+peat:tvd-van-leer")

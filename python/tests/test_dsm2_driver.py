@@ -312,3 +312,34 @@ def test_a_run_folder_says_whose_flows_it_holds(tmp_path):
     (tmp_path / ours.MARK).write_text("{}")
     assert ours.made_by(tmp_path) == "ours"
     assert ours._when("01AUG2026", "0000") == T0
+
+
+def test_our_transport_block_runs_on_the_drivers_own_water(study):
+    # DWR's inputs to our solver to our transport block, with no tidefile (#156): the gate's
+    # own node is one with its junction, and water of one concentration stays so through the
+    # channels, the operated gates, the pond and its pump, every step of a day.
+    from fdmr_plugins.dsm2 import operate, qual_driver
+    from fdmr_plugins.transport import state
+
+    inputs = driver.read(study)
+    steps = 288
+    d = driver.drive(inputs, T0, steps, Reader())
+    _, _, e, pts = driver.run(d, points=True)
+    flows = qual_driver.flows_of(inputs)
+    assert [f[0] for f in flows] == d.flow_names and flows[2] == ("pump", "pond", True)
+    assert qual_driver.dispersion_of(inputs) == {1: 360.0, 2: 360.0}
+    water = state.from_solver(d.net_op, d.run_op, e, pts, operate.pool_sizes(d.net_op, d.specs), [-1, -1, 0],
+                              dtype=np.float64)
+    g = qual_driver.solver_grid(d.net_op, d.run_op, qual_driver.dispersion_of(inputs), flows, 500.0,
+                                gates=d.specs["gates"])
+    assert sorted(g.node_ids) == [1, 2, 3] and g.net.cells == 6 + 2
+    n = steps + 1
+    src = qual_driver.Sources({f[0]: np.full(n, 300.0) for f in flows}, {g.net.boundary_nodes[0]: np.full(n, 300.0)}, [])
+    sts = [("c1", 0, 5000.0), ("pond", "pool", 0)]
+    _, out, tr, check = qual_driver.run(water, src, g, 0, steps, sts, 300.0, every=1)
+    assert np.abs(out - 300.0).max() < 1e-6 * 300.0
+    # DWR's starting flows do not balance at the junction (0.08 m3/s here), and the first step's
+    # mean leans on them; from the first step's end every node balances, to the 32-bit points.
+    assert abs(check["unaccounted"]) < 1e-4 * check["in"]
+    _, _, _, check = qual_driver.run(water, src, g, 1, steps, sts, 300.0, every=1)
+    assert abs(check["unaccounted"]) < 1e-7 * check["in"]

@@ -7,7 +7,8 @@ is carried as if it were a concentration, as DWR's QUAL carries it), times in
 seconds. A driver hands it the network and, step by step, the water: each
 channel's volume and end flows, each pool's volume and opening flows, the
 flows from outside and what they carry (`fdmr_plugins.dsm2.qual_driver`
-reads them from a tidefile, HYDRO's or our solver's).
+reads them from a tidefile, HYDRO's or our solver's, or takes our solver's
+own water with no tidefile, `fdmr_plugins.transport.state`, #156).
 
 **The laws**, each registered (fdmr_plugins.registry, 1d-tidal-network):
 
@@ -20,8 +21,19 @@ reads them from a tidefile, HYDRO's or our solver's).
   downwind one, (1 - C)/2 phi(r) (c_down - c_up), with C the Courant number
   and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited
   form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
-  making new highs or lows; next to a channel's end, where no second cell
-  upwind exists, the flux is the upwind cell's alone (first order).
+  making new highs or lows. It is limited through the junctions too (#156):
+  where a channel's end is all the water a node takes in, what leaves it is
+  limited toward the water the node passes on (the channels it flows into,
+  by flow); and next to a channel's end the cell one further upwind is the
+  water arriving at the node (the channels and inflows feeding it, by
+  flow). So a junction that only passes water on is a point on the channel,
+  as it is to the water. Where waters meet at a node, what leaves each
+  channel is still its own water, not yet the mix, and is its end cell's.
+  As #124 built it, the block was limited within each channel only and
+  upwind at its ends (`tvd-van-leer-inner`): that smeared salt at every
+  junction. On the Delta's flows at 200 m it read 2 to 3.6% saltier in the
+  interior than the block converges to with smaller cells; limited through
+  the junctions, it is within 0.8% (tools/validation/transport/README.md).
 - **Dispersion** (`dwr-dispersion-length`): between two neighbouring cells of
   a channel an exchange flow E = lambda |Q| / dx (m3/s) mixes them, lambda the
   channel's dispersion length, as QUAL mixes its parcels (qual/route.f90,
@@ -37,6 +49,13 @@ reads them from a tidefile, HYDRO's or our solver's).
   (a tide) carries the boundary's concentration; water leaving carries the
   node's mix.
 
+**The variance budget** (`variance=True`, #156): the substance's variance
+each cell loses to the scheme's own mixing and to dispersion, and each node
+to mixing its waters (Burchard and Rennau 2008, ref:burchard2008; online,
+as Schlichting et al. 2023, ref:schlichting2023). It closes to rounding. A
+limited scheme can steepen a gradient, so a cell's scheme mixing may be
+below 0 (the limiter is locally anti-diffusive).
+
 **Time.** A step's flows are its interval means. Within a step the volumes
 change linearly and the step is cut into substeps short enough that no cell
 or pool loses more than 90% of its water to the flows and exchanges in one
@@ -51,15 +70,17 @@ from dataclasses import KW_ONLY, dataclass, field
 
 import numpy as np
 
-# The target cell length. The scheme adds dispersion of its own (about u dx / 2 where its limiter
-# cuts back), as large as DWR's lambda |u| at 500 m. On the first week of a live run from QUAL's
-# start (run 20261129T1222Z), Antioch read 1063, 965, 942, 936 and 930 uS/cm at 500, 300, 200, 150
-# and 50 m, Jersey Point 48, 24, 17, 15 and 13: 200 m is within about 1% of 50 m at Antioch, at
-# 4.6 times 500 m's cost (150 m: 10 times). tools/validation/transport/README.md, #124.
+# The target cell length. Upwind's own dispersion, about u dx / 2, is DWR's lambda |u| at 500 m (#124).
+# With fixed sources (#156), 200 m is within 0.8% of 50 m at every EC station; on the real
+# sources, 0.9 to 2.5% above QUAL in the interior, and 100 m within 0.5% at six times the cost. 200 m
+# stays the default. tools/validation/transport/README.md.
 CELL_LENGTH = 200.0
 COURANT = 0.9  # the most of a cell's water the flows and exchanges may take in one substep
 MAX_SUBSTEPS = 400
 MIN_VOLUME = 1.0  # m3: a cell or pool with less is not divided by
+# The advection schemes: limited through the junctions (the block's), limited within each channel only
+# and upwind at its ends (the block as #124 built it, kept for comparison, #156), and upwind throughout.
+SCHEMES = ("tvd-van-leer", "tvd-van-leer-inner", "upwind")
 
 
 @dataclass
@@ -95,6 +116,10 @@ class Network:
         self.left_left = np.where(left - 1 >= self.first[self.face_channel], left - 1, -1)
         self.right_right = np.where(left + 2 <= last[self.face_channel], left + 2, -1)
         self.last = last
+        # Each channel end's cell and the one next to it inside the channel: ups, then downs.
+        self.end_node = np.concatenate([self.up, self.down])
+        self.end_cell = np.concatenate([self.first, last])
+        self.end_next = np.concatenate([self.first + 1, last - 1])
         self.open_pool = np.array([p for p, _ in self.openings], dtype=int)
         self.open_node = np.array([n for _, n in self.openings], dtype=int)
         self.is_boundary = np.zeros(self.nodes, dtype=bool)
@@ -135,8 +160,8 @@ class Transport:
     """A substance in the network's cells, nodes and pools."""
 
     def __init__(self, net: Network, volume: np.ndarray, pool_volume: np.ndarray | None = None,
-                 conc: float = 0.0, scheme: str = "tvd-van-leer") -> None:
-        if scheme not in ("tvd-van-leer", "upwind"):
+                 conc: float = 0.0, scheme: str = "tvd-van-leer", variance: bool = False) -> None:
+        if scheme not in SCHEMES:
             raise ValueError(f"no advection scheme {scheme!r}")
         self.net, self.scheme = net, scheme
         self.v = (np.asarray(volume, dtype=float) / net.n)[net.channel_of]
@@ -147,6 +172,12 @@ class Transport:
         self.substeps = 0  # the most substeps a step has needed
         self.out = 0.0  # mass that has left: through level boundaries and outflows to outside
         self.inn = 0.0  # mass that has come in
+        # The variance budget (`variance`): the substance's variance (conc^2 m3) each cell has lost
+        # to the scheme's own mixing and to dispersion, and each node to the mixing of its waters.
+        self.variance = variance
+        self.mix_scheme = np.zeros(net.cells)
+        self.mix_dispersion = np.zeros(net.cells)
+        self.mix_junction = np.zeros(net.nodes)
 
     def mass(self) -> float:
         return float((self.c * self.v).sum() + (self.cp * self.vp).sum())
@@ -165,6 +196,67 @@ class Transport:
         cc = self.channel_conc(c)
         return float(np.interp(x, np.concatenate([[0.0], xs, [ln]]),
                                np.concatenate([[self.cn[net.up[c]]], cc, [self.cn[net.down[c]]]])))
+
+    def _budget(self, h, qf, qu, qd, up_c, dn_c, w_face, flux_c, ex, c_end, dn, w_end, face_end, q_into_node,
+                ext, n_in, n_load, b_in, cb, o_node, w_in_all, mixed, v_a, v_b) -> None:
+        """One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as
+        Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell
+        is what advection alone takes from the square of the concentration, carried by the same
+        scheme, beyond what it takes from the concentration squared: (A(c^2) - A(c)^2), each face's
+        square carried with the face's own weights. It is never below 0 where a face is a weighted
+        mean of its two cells. Dispersion's is what its exchanges take; a node's, what its waters
+        bring of the square less the mix's square. With what crosses the boundaries, the three
+        close the budget of the square to rounding."""
+        net = self.net
+        n_c = len(net.n)
+        c2 = self.c ** 2
+        sq_face = up_c ** 2 + w_face * (dn_c ** 2 - up_c ** 2)
+        sq_end = c_end ** 2 + w_end * (dn ** 2 - c_end ** 2)
+        dm, dm2 = np.zeros(net.cells), np.zeros(net.cells)
+        for d, fl in ((dm, qf * flux_c), (dm2, qf * sq_face)):
+            np.add.at(d, net.face_left, -fl)
+            np.add.at(d, net.face_right, fl)
+        cn, sq_n = self.cn, self.cn ** 2
+        for d, f_end, node_v in ((dm, face_end, cn), (dm2, sq_end, sq_n)):
+            d[net.first] += np.where(qu > 0, qu * node_v[net.up], qu * f_end[:n_c])
+            d[net.last] -= np.where(qd > 0, qd * f_end[n_c:], qd * node_v[net.down])
+        c_adv = (self.c * v_a + h * dm) / v_b
+        c2_adv = (c2 * v_a + h * dm2) / v_b
+        self.mix_scheme += v_b * (c2_adv - c_adv ** 2)
+        # Dispersion: the variance its step takes from the cell beyond what its exchanges carry of
+        # the square in and out (about 2 E (c_left - c_right)^2 per face, a half to each cell;
+        # exactly what the explicit step takes, so the budget closes).
+        cl, cr_ = self.c[net.face_left], self.c[net.face_right]
+        de, de2 = np.zeros(net.cells), np.zeros(net.cells)
+        for d, fl in ((de, ex * (cl - cr_)), (de2, ex * (cl ** 2 - cr_ ** 2))):
+            np.add.at(d, net.face_left, -fl)
+            np.add.at(d, net.face_right, fl)
+        c_new = c_adv + h * de / v_b
+        self.mix_dispersion += v_b * c_adv ** 2 + h * de2 - v_b * c_new ** 2
+        # A channel's end face mixes as an interior face does: what it carries of the square beyond
+        # its value squared is the scheme's, here put to the cell the water leaves.
+        q_out = np.maximum(q_into_node, 0.0)
+        np.add.at(self.mix_scheme, net.end_cell, h * q_out * (sq_end - face_end ** 2))
+        # A node mixing its waters: what arrives, as its square (channels' faces, outside's and pools'
+        # waters; an outside inflow's from the mix of a node's inflows, a little under if they
+        # differ), less the mix's square.
+        ext_in = np.where(n_in > 0, n_in, 0.0)
+        c_ext = np.where(ext_in > 0, np.where(n_in > 0, n_load, 0.0) / np.where(ext_in > 0, ext_in, 1.0), 0.0)
+        sq_in = np.bincount(net.end_node, q_out * face_end ** 2, net.nodes)
+        sq_in += ext_in * c_ext ** 2 + b_in * cb ** 2
+        if net.pools:
+            sq_in += np.bincount(net.open_node, o_node * self.cp[net.open_pool] ** 2, net.nodes)
+        self.mix_junction += np.where(mixed, h * (sq_in - w_in_all * sq_n), 0.0)
+
+    def channel_mixing(self) -> dict:
+        """The variance budget so far, per channel: what the scheme and dispersion took in its
+        cells (conc^2 m3), and the scheme's share of the two."""
+        net = self.net
+        scheme = np.bincount(net.channel_of, self.mix_scheme, len(net.n))
+        disp = np.bincount(net.channel_of, self.mix_dispersion, len(net.n))
+        total = scheme + disp
+        return {"scheme": scheme, "dispersion": disp,
+                "scheme_share": np.where(total > 0, scheme / np.where(total > 0, total, 1.0), 0.0)}
 
     def step(self, w: Water) -> int:
         """Carry the substance over one step; returns the substeps used."""
@@ -205,9 +297,10 @@ class Transport:
         h = w.dt / s
 
         # Channel ends at nodes: flow into the node from the cell, and out of it.
-        end_node = np.concatenate([net.up, net.down])
-        end_cell = np.concatenate([net.first, net.last])
+        end_node, end_cell = net.end_node, net.end_cell
         q_into_node = np.concatenate([-qu, qd])  # + into the node
+        q_from_node = np.maximum(-q_into_node, 0.0)  # into the channel from the node
+        w_rec = np.bincount(end_node, q_from_node, net.nodes)  # what the node passes on into channels
         o_node = np.where(of < 0, -of, 0.0)  # pool -> node
         o_pool = np.where(of > 0, of, 0.0)  # node -> pool
         w_in = np.bincount(end_node, np.maximum(q_into_node, 0.0), net.nodes) + np.maximum(n_in, 0.0)
@@ -220,16 +313,44 @@ class Transport:
         b_out = np.where(net.is_boundary, np.maximum(w_in - w_out, 0.0), 0.0)
         w_in_all = w_in + b_in
 
-        tvd = self.scheme == "tvd-van-leer"
+        tvd = self.scheme in ("tvd-van-leer", "tvd-van-leer-inner")
+        across = self.scheme == "tvd-van-leer"  # limited through the junctions too
+        n_c = len(net.n)
         for k in range(s):
             a = (k + 0.5) / s
             v_mid = np.maximum(v0 + (v1 - v0) * a, MIN_VOLUME)
-            # Node mixes, from this substep's upwind concentrations.
-            load = np.bincount(end_node, np.maximum(q_into_node, 0.0) * self.c[end_cell], net.nodes)
-            load += np.where(n_in > 0, n_load, 0.0) + b_in * cb
+            c_end = self.c[end_cell]
+            ext = np.where(n_in > 0, n_load, 0.0) + b_in * cb
             if net.pools:
-                load += np.bincount(net.open_node, o_node * self.cp[net.open_pool], net.nodes)
+                ext = ext + np.bincount(net.open_node, o_node * self.cp[net.open_pool], net.nodes)
             mixed = w_in_all > 1e-9
+            # What leaves a channel at an end is its end cell's water, limited toward the water
+            # downstream of the node (the cells the node passes water on to, by flow) as an interior
+            # face is limited toward its downstream cell, where this end is all the node takes in;
+            # otherwise the end cell's own. And next to a channel's end, the cell one further
+            # upwind is the water arriving at the node (its feeding cells and inflows, by flow).
+            face_end = c_end
+            w_end, dn = np.zeros_like(c_end), c_end
+            if across:
+                rec = np.bincount(end_node, q_from_node * c_end, net.nodes)
+                has_dn = w_rec > 1e-9
+                c_dn = np.where(has_dn, rec / np.where(has_dn, w_rec, 1.0), 0.0)
+                load_cells = np.bincount(end_node, np.maximum(q_into_node, 0.0) * c_end, net.nodes) + ext
+                c_arriving = np.where(mixed, load_cells / np.where(mixed, w_in_all, 1.0), self.cn)
+                out = q_into_node > 0
+                # Only where this end is all the node takes in: at a node where waters meet, what
+                # leaves a channel is still its own water, not yet the mix downstream. Limited toward
+                # the mix there, the block read 2 to 2.4% fresher at 200 m than it converges to (#156).
+                alone = out & (q_into_node >= (1.0 - 1e-9) * w_in_all[end_node])
+                dn = np.where(has_dn[end_node] & alone, c_dn[end_node], c_end)
+                jump = dn - c_end
+                big = np.abs(jump) > 1e-12
+                r = np.where(big, (c_end - self.c[net.end_next]) / np.where(big, jump, 1.0), 0.0)
+                cr = np.minimum(np.abs(q_into_node) * h / v_mid[end_cell], 1.0)
+                w_end = np.where(out, 0.5 * (1.0 - cr) * _limiter(r), 0.0)
+                face_end = c_end + w_end * jump
+            # Node mixes, from this substep's faces.
+            load = np.bincount(end_node, np.maximum(q_into_node, 0.0) * face_end, net.nodes) + ext
             self.cn = np.where(mixed, load / np.where(mixed, w_in_all, 1.0), self.cn)
 
             # Interior faces: limited advection and exchange.
@@ -241,20 +362,31 @@ class Transport:
                 uu = np.where(pos, net.left_left, net.right_right)
                 has = uu >= 0
                 uu_c = np.where(has, self.c[np.where(has, uu, 0)], up_c)
+                if across:  # next to an end: the water arriving at that end's node
+                    at_node = np.where(pos, net.up[net.face_channel], net.down[net.face_channel])
+                    uu_c = np.where(has, uu_c, c_arriving[at_node])
+                    has = np.ones_like(has)
                 jump = dn_c - up_c
                 safe = np.where(np.abs(jump) > 1e-12, jump, 1.0)
                 r = np.where(np.abs(jump) > 1e-12, (up_c - uu_c) / safe, 0.0)
                 v_up = np.where(pos, v_mid[net.face_left], v_mid[net.face_right])
                 cr = np.minimum(np.abs(qf) * h / v_up, 1.0)
-                flux_c = up_c + np.where(has, 0.5 * (1.0 - cr) * _limiter(r) * jump, 0.0)
+                w_face = np.where(has, 0.5 * (1.0 - cr) * _limiter(r), 0.0)
+                flux_c = up_c + w_face * jump
+            if self.variance:
+                v_a = np.maximum(v0 + (v1 - v0) * (k / s), MIN_VOLUME)
+                v_b = np.maximum(v0 + (v1 - v0) * ((k + 1) / s), MIN_VOLUME)
+                self._budget(h, qf, qu, qd, up_c, dn_c, w_face if tvd else np.zeros_like(qf), flux_c, ex,
+                             c_end, dn, w_end, face_end, q_into_node, ext, n_in, n_load, b_in, cb, o_node,
+                             w_in_all, mixed, v_a, v_b)
             f = qf * flux_c + ex * (self.c[net.face_left] - self.c[net.face_right])  # left -> right
             dm = np.zeros(net.cells)
             np.add.at(dm, net.face_left, -f)
             np.add.at(dm, net.face_right, f)
             # Channel ends.
-            c_first, c_last = self.c[net.first], self.c[net.last]
-            dm[net.first] += np.where(qu > 0, qu * self.cn[net.up], qu * c_first)
-            dm[net.last] -= np.where(qd > 0, qd * c_last, qd * self.cn[net.down])
+            f_first, f_last = face_end[:n_c], face_end[n_c:]
+            dm[net.first] += np.where(qu > 0, qu * self.cn[net.up], qu * f_first)
+            dm[net.last] -= np.where(qd > 0, qd * f_last, qd * self.cn[net.down])
             m = self.c * np.maximum(v0 + (v1 - v0) * (k / s), MIN_VOLUME) + h * dm
             # Pools.
             if net.pools:
