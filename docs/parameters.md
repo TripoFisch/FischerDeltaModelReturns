@@ -1305,8 +1305,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/delta.py:57](../python/fdmr_runner/delta.py#L57) | `BLEND` | `96` | forecasts join the measured series over a day |
 | [python/fdmr_runner/exchange.py:60](../python/fdmr_runner/exchange.py#L60) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/exchange.py:61](../python/fdmr_runner/exchange.py#L61) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/exchange.py:661](../python/fdmr_runner/exchange.py#L661) | `AREAS` | `8` | fdmr_math::visits::AREAS: area 0 the estuary, 1 to 7 its bays |
-| [python/fdmr_runner/exchange.py:662](../python/fdmr_runner/exchange.py#L662) | `LUNAR_DAY_H` | `24.84` | two periods of the M2 tide, 12.42 h each ([fischer1979](references.md#fischer1979)) |
+| [python/fdmr_runner/exchange.py:694](../python/fdmr_runner/exchange.py#L694) | `AREAS` | `8` | fdmr_math::visits::AREAS: area 0 the estuary, 1 to 7 its bays |
+| [python/fdmr_runner/exchange.py:695](../python/fdmr_runner/exchange.py#L695) | `LUNAR_DAY_H` | `24.84` | two periods of the M2 tide, 12.42 h each ([fischer1979](references.md#fischer1979)) |
 | [python/fdmr_runner/experiment.py:58](../python/fdmr_runner/experiment.py#L58) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/experiment.py:59](../python/fdmr_runner/experiment.py#L59) | `STEP` | `900` | s: DWR's station output, 15 minutes |
 | [python/fdmr_runner/experiment.py:60](../python/fdmr_runner/experiment.py#L60) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |

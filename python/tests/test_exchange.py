@@ -204,7 +204,7 @@ def test_the_waters_age_reaches_back_into_the_archive(tmp_path, monkeypatch):
     m = exchange.Mesh(pub)
     # The runner's whole mesh: two more nodes than published, past its sea end, listed first.
     extra_x, extra_y = np.array([2100.0, 2100.0]), np.array([0.0, 400.0])
-    np.savez(tmp_path / "mesh.npz", x=np.r_[extra_x, m.x], y=np.r_[extra_y, m.y])
+    np.savez(tmp_path / "mesh.npz", x=np.r_[extra_x, m.x], y=np.r_[extra_y, m.y], tri=m.tri + 2)
     (tmp_path / "archive").mkdir()
     n = len(m.x) + 2
     for t in range(T0 - 10 * 86_400, T0, 7200):
@@ -248,7 +248,7 @@ def test_the_archive_is_given_the_measured_outflow(tmp_path):
     g["edges"]["delta"] = [[j * nx, (j + 1) * nx] for j in range(4)]
     gp.write_text(json.dumps(g))
     m = exchange.Mesh(pub)
-    np.savez(tmp_path / "mesh.npz", x=m.x, y=m.y)
+    np.savez(tmp_path / "mesh.npz", x=m.x, y=m.y, tri=m.tri)
     (tmp_path / "archive").mkdir()
     n = len(m.x)
     for t in range(T0 - 6 * 86_400, T0, 7200):
@@ -261,3 +261,38 @@ def test_the_archive_is_given_the_measured_outflow(tmp_path):
     assert (steps, step) == (12, 7200)
     u = np.asarray(dict((f[0], f[2]) for f in flds)["u"]).reshape(steps, n)
     assert float(np.median(u)) == pytest.approx(10 / 4000, rel=0.1)
+
+
+def test_the_archive_is_taken_at_the_published_nodes_from_another_mesh(tmp_path):
+    # #167 on the runner: the archive is held at the runner's whole mesh, whose x and y the published geometry
+    # rounds to 0.1 m, and a published mesh need not keep its nodes at all. A field linear in x and y is taken
+    # at the published nodes exactly, from an archive on a grid of other nodes (offset 37 m and 23 m, 150 m
+    # apart); the archive's own nodes, 0.04 m off, are copied; a point past the archive's mesh takes the
+    # nearest node's value.
+    gx, gy = np.meshgrid(np.arange(-113.0, 2200.0, 150.0), np.arange(-127.0, 600.0, 150.0))
+    ax, ay = gx.ravel(), gy.ravel()
+    nx = gx.shape[1]
+    q = [(j * nx + i) for j in range(gx.shape[0] - 1) for i in range(nx - 1)]
+    atri = np.array([t for k in q for t in ([k, k + 1, k + nx + 1], [k, k + nx + 1, k + nx])])
+    px, py = np.array([ax[7] + 0.04, 512.3, 1999.9, 3000.0]), np.array([ay[7] - 0.03, 101.1, 433.3, 0.0])
+    nodes, w, how = exchange.archive_weights(ax, ay, atri, px, py)
+    assert how == {"same": 1, "inside": 2, "outside": 1, "outside_max_m": pytest.approx(np.hypot(3000 - ax.max(), 23.0))}
+    assert w.sum(axis=1) == pytest.approx(np.ones(4)) and (w >= -1e-12).all()
+    f = 0.3 + 1e-4 * ax - 2e-4 * ay
+    got = (f[nodes] * w).sum(axis=1)
+    assert got[:3] == pytest.approx([f[7], 0.3 + 1e-4 * 512.3 - 2e-4 * 101.1, 0.3 + 1e-4 * 1999.9 - 2e-4 * 433.3])
+    assert got[3] == pytest.approx(f[np.argmin(np.hypot(ax - 3000, ay))])
+    # Through the history the age runs over: the published channel's level, from that archive.
+    pub, _, _ = channel_reach(tmp_path, 0.0, 0.0)
+    m = exchange.Mesh(pub)
+    np.savez(tmp_path / "mesh.npz", x=ax, y=ay, tri=atri)
+    (tmp_path / "archive").mkdir()
+    for t in range(T0 - 2 * 86_400, T0, 7200):
+        np.savez(tmp_path / "archive" / f"{exchange.utc(t)[:13].replace('-', '').replace(':', '')}00Z.npz",
+                 u=np.zeros(len(ax), np.float32), v=np.zeros(len(ax), np.float32), level=f.astype(np.float32))
+    paths = exchange.history(m, tmp_path, tmp_path / "h", 2.0, 2.0, 12.0)
+    assert len(paths) == 2
+    _, _, _, _, steps, _, _, flds = fdmr_py.read_field_file(str(paths[0]))
+    n = len(m.x)
+    level = np.asarray(dict((f_[0], f_[2]) for f_ in flds)["level"]).reshape(steps, n)
+    assert level[0] == pytest.approx(0.3 + 1e-4 * m.x - 2e-4 * m.y, abs=1e-5)

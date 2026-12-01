@@ -504,14 +504,48 @@ def age(m: Mesh, ts: np.ndarray, level: np.ndarray, side: np.ndarray, bays: list
     return out
 
 
+def archive_weights(ax: np.ndarray, ay: np.ndarray, atri: np.ndarray, px: np.ndarray, py: np.ndarray,
+                    same_m: float = 0.5) -> tuple[np.ndarray, np.ndarray, dict]:
+    """How to take a field held at another mesh's nodes (ax, ay, triangles
+    atri) at the points px, py: for each point three of its nodes (n, 3) and
+    their weights (n, 3), summing to 1. A point within `same_m` of one of its
+    nodes takes that node's value (the published geometry rounds x and y to
+    0.1 m, so the same node is at most 0.07 m off); one inside a triangle,
+    linear in it (barycentric weights); one outside the mesh, the nearest
+    node's. With how many points took each."""
+    from scipy.spatial import cKDTree
+
+    from fdmr_plugins.fvcom.mesh import Locator
+
+    px, py = np.asarray(px, dtype=float), np.asarray(py, dtype=float)
+    n = len(px)
+    nodes, w = np.zeros((n, 3), dtype=np.int64), np.zeros((n, 3))
+    dist, near = cKDTree(np.c_[ax, ay]).query(np.c_[px, py])
+    same = dist <= same_m
+    el = np.where(same, -1, Locator(ax, ay, atri).find(px, py))
+    inside = el >= 0
+    t = atri[el[inside]]
+    x1, y1, x2, y2, x3, y3 = ax[t[:, 0]], ay[t[:, 0]], ax[t[:, 1]], ay[t[:, 1]], ax[t[:, 2]], ay[t[:, 2]]
+    d = (y2 - y3) * (x1 - x3) + (x3 - x2) * (y1 - y3)
+    a = ((y2 - y3) * (px[inside] - x3) + (x3 - x2) * (py[inside] - y3)) / d
+    b = ((y3 - y1) * (px[inside] - x3) + (x1 - x3) * (py[inside] - y3)) / d
+    nodes[inside], w[inside] = t, np.c_[a, b, 1 - a - b]
+    one = ~inside
+    nodes[one, 0], w[one, 0] = near[one], 1.0
+    outside = one & ~same
+    return nodes, w, {"same": int(same.sum()), "inside": int(inside.sum()), "outside": int(outside.sum()),
+                      "outside_max_m": float(dist[outside].max()) if outside.any() else 0.0}
+
+
 def history(m: Mesh, work: Path, out_dir: Path, record_days: float, step_h: float, max_gap_h: float,
             outflow: tuple[np.ndarray, np.ndarray] | None = None) -> list[Path]:
     """The estuary's record before its published days, from the archive its
     runner keeps (issue #167): WORK_DIR/archive holds a nowcast every
     `step_h` hours on the whole mesh (fdmr_runner.bay, for its extension's
-    fit), WORK_DIR/mesh.npz that mesh's nodes. Each archived time is taken
-    at the published mesh's nodes (the same nodes, found by position, as
-    the cut for the coast keeps them), over the `record_days` before the
+    fit), WORK_DIR/mesh.npz that mesh's nodes and triangles. Each archived
+    time is taken at the published mesh's nodes (`archive_weights`: linear
+    in the archive mesh's triangles, which is a copy where the published
+    mesh keeps the archive's own nodes), over the `record_days` before the
     first published day, gaps up to `max_gap_h` filled linearly; the record
     starts after any longer gap. Written as day files in `out_dir`
     (fdmr_py.write_field_file), oldest first.
@@ -531,13 +565,11 @@ def history(m: Mesh, work: Path, out_dir: Path, record_days: float, step_h: floa
     if not files or not mesh_f.exists() or not m.days:
         return []
     with np.load(mesh_f) as c:
-        cx, cy = c["x"], c["y"]
-    where = {(round(float(a), 2), round(float(b), 2)): k for k, (a, b) in enumerate(zip(cx, cy))}
-    nodes = np.array([where.get((round(float(a), 2), round(float(b), 2)), -1) for a, b in zip(m.x, m.y)])
-    if (nodes < 0).any():
-        print(f"exchange: {int((nodes < 0).sum())} published nodes are not in the archive's mesh: no record before "
-              "the published days", flush=True)
-        return []
+        cx, cy, ctri = np.asarray(c["x"], dtype=float), np.asarray(c["y"], dtype=float), np.asarray(c["tri"], dtype=np.int64)
+    nodes, weights, how = archive_weights(cx, cy, ctri, m.x, m.y)
+    print(f"exchange: the archive's mesh at the {len(m.x)} published nodes: {how['same']} its own nodes, "
+          f"{how['inside']} inside its triangles, {how['outside']} outside it (the nearest node's value, "
+          f"at most {how['outside_max_m']:.0f} m away)", flush=True)
     _, _, _, _, _, first, _, _ = fdmr_py.read_field_file(str(sorted(m.days)[0]))
     step = int(step_h * HOUR)
     t_of = {int(datetime.strptime(f.stem, "%Y%m%dT%H%MZ").replace(tzinfo=timezone.utc).timestamp()): f for f in files}
@@ -557,7 +589,8 @@ def history(m: Mesh, work: Path, out_dir: Path, record_days: float, step_h: floa
 
     def at(t: int) -> dict[str, np.ndarray]:
         with np.load(t_of[t]) as d:
-            return {k: np.asarray(d[k], dtype=np.float32)[nodes] for k in ("u", "v", "level")}
+            return {k: (np.asarray(d[k], dtype=np.float64)[nodes] * weights).sum(axis=1).astype(np.float32)
+                    for k in ("u", "v", "level")}
 
     def fields_at(t: int, cache: dict) -> dict[str, np.ndarray]:
         k = int(np.searchsorted(held, t))
