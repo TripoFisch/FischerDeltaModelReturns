@@ -1,4 +1,6 @@
-# One model-runner cycle: `hourly`, `delta` or `nightly` (runner/schedule/cycle.sh).
+# One model-runner cycle: `hourly`, `delta` or `nightly` (runner/schedule/cycle.sh),
+# for one region as `<kind>:<region>` (its timers, generated from its
+# region.toml's [schedule] by fdmr_runner.schedule), or for every region.
 # Low priority on top of the container's own limits: the host's other work comes first.
 # A cycle systemd has to end (a timeout, a crash) is recorded for check.html
 # by fdmr-cycle-failed@.service (#55).

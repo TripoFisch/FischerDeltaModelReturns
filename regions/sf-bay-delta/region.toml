@@ -1120,3 +1120,13 @@ words = [
   "Chipps", "Golden Gate", "Vernalis", "Rio Vista", "Freeport", "Mallard",
   "Montezuma", "Jones Tract", "Grizzly Bay", "Honker Bay", "sfbofs",
 ]
+
+# This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from
+# the other regions' since 1 Dec 2026). The 6-hourly cycle runs DSM2, the Bay
+# and the coast as well (about 22 minutes); in its hours the hourly one is
+# skipped (one fetch, not two, #86). The nightly runs at 00:05 Pacific
+# Standard Time (#9).
+[schedule]
+hourly = { minute = 20, skip_hours = [0, 6, 12, 18] }
+delta = { minute = 20, hours = [0, 6, 12, 18] }
+nightly = { minute = 5, hours = [8] }

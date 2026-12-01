@@ -26,21 +26,31 @@
 # (publish copies them into the cycle's index.json and reports a failed one);
 # and each mode's last run, in $DATA/publish/cycle-runs.json, served beside the
 # cycles for check.html.
+#
+# Each region runs at its own times (its region.toml's [schedule],
+# fdmr_runner.schedule, 1 Dec 2026): its timers start this script as
+# `cycle.sh MODE:REGION`, for that region alone. `cycle.sh MODE` on its own
+# runs every region in turn, as before (by hand).
 set -u
-MODE=${1:-hourly}
+RUN=${1:-hourly}
+MODE=${RUN%%:*}
 ROOT=${FDMR_ROOT:-$HOME/fdmr}
 DATA=${FDMR_DATA:-/srv/fdmr-data}
 PY=${FDMR_PYTHON:-$HOME/venv/bin/python}
 REGIONS=${FDMR_REGIONS:-"sf-bay-delta test-colorado rhine-meuse"}
+case "$RUN" in
+  *:*) REGIONS=${RUN#*:}
+       [ -f "$ROOT/regions/$REGIONS/region.toml" ] || { echo "no region $REGIONS" >&2; exit 2; } ;;
+esac
 
 WAIT=${FDMR_LOCK_WAIT:-1500}  # 25 min: inside the unit's 50 min (fdmr-cycle@.service)
 exec 9>"$DATA/.cycle.lock"
 asked=$(date +%s)
 if ! flock -w "$WAIT" 9; then
-  echo "$MODE: waited $WAIT s for the cycle lock: not run" >&2
+  echo "$RUN: waited $WAIT s for the cycle lock: not run" >&2
   exit 75
 fi
-echo "$MODE: waited $(( $(date +%s) - asked )) s for the cycle lock"
+echo "$RUN: waited $(( $(date +%s) - asked )) s for the cycle lock"
 
 case "$MODE" in
   hourly|delta) FETCH="--days 16 --no-measurements" ;;
@@ -157,6 +167,7 @@ for region in $REGIONS; do
   fi
 done
 
-# This mode's last run, beside the published cycles.
-"$PY" -m fdmr_runner.cycle_runs "$DATA/publish/cycle-runs.json" "$MODE" "$started" "$status" || true
+# This run's last outcome, beside the published cycles: by MODE:REGION for a
+# region's own cycle, by MODE for every region's.
+"$PY" -m fdmr_runner.cycle_runs "$DATA/publish/cycle-runs.json" "$RUN" "$started" "$status" || true
 exit $status

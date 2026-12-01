@@ -95,7 +95,7 @@ class Region:
 
 
 SECTIONS = {"id", "name", "timezone", "gauge_source", "reaches", "gauges", "stations", "handoffs", "river_temperature",
-            "river_swot", "soil_moisture", "basemap", "guard", "versions"}
+            "river_swot", "soil_moisture", "basemap", "guard", "versions", "schedule"}
 STATION_KEYS = {"source", "site", "name", "quantities", "reach", "lon", "lat", "duration", "forecasts",
                 "depth_cm", "depth_for"}
 
@@ -141,6 +141,9 @@ def load_region(path: str | Path) -> Region:
     unknown = set(d) - SECTIONS
     if unknown:
         raise ValueError(f"{p}: unknown settings {sorted(unknown)}")
+    if "schedule" in d:  # the region's own cycle times (fdmr_runner.schedule), checked here too
+        from fdmr_runner.schedule import region_schedule
+        region_schedule(p)
     for s in d.get("stations", []):
         odd = set(s) - STATION_KEYS
         if odd or not {"source", "site", "name", "quantities"} <= set(s):

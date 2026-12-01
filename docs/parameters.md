@@ -92,6 +92,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [338](../regions/rhine-meuse/region.toml#L338) | `gauges[12]`<br>`channel.width_m` | `155` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
 | [338](../regions/rhine-meuse/region.toml#L338) | `gauges[12]`<br>`channel.slope` | `9.35e-06` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
 | [338](../regions/rhine-meuse/region.toml#L338) | `gauges[12]`<br>`channel.chezy` | `41` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
+| | **`schedule`** | | This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from the other regions' since 1 Dec 2026). It has no DSM2, Bay or coast, so an hourly cycle does all its 6-hourly work too (about 1.5 minutes). The nightly runs at 00:05 Amsterdam time in winter (CET; 01:05 in summer). |
+| [589](../regions/rhine-meuse/region.toml#L589) | `schedule`<br>`hourly.minute` | `50` |  |
+| [590](../regions/rhine-meuse/region.toml#L590) | `schedule`<br>`nightly.minute` | `5` |  |
+| [590](../regions/rhine-meuse/region.toml#L590) | `schedule`<br>`nightly.hours` | `[23]` |  |
 
 ### tidal.toml
 
@@ -1098,6 +1102,13 @@ Every number the model is set with: in each region's settings and among the mode
 | [985](../regions/sf-bay-delta/region.toml#L985) | `river_temperature.land`<br>`band_m` | `1000.0` |  |
 | [986](../regions/sf-bay-delta/region.toml#L986) | `river_temperature.land`<br>`airport_m` | `2000.0` |  |
 | [987](../regions/sf-bay-delta/region.toml#L987) | `river_temperature.land`<br>`days` | `14` |  |
+| | **`schedule`** | | This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from the other regions' since 1 Dec 2026). The 6-hourly cycle runs DSM2, the Bay and the coast as well (about 22 minutes); in its hours the hourly one is skipped (one fetch, not two, #86). The nightly runs at 00:05 Pacific Standard Time (#9). |
+| [1130](../regions/sf-bay-delta/region.toml#L1130) | `schedule`<br>`hourly.minute` | `20` |  |
+| [1130](../regions/sf-bay-delta/region.toml#L1130) | `schedule`<br>`hourly.skip_hours` | `[0, 6, 12, 18]` |  |
+| [1131](../regions/sf-bay-delta/region.toml#L1131) | `schedule`<br>`delta.minute` | `20` |  |
+| [1131](../regions/sf-bay-delta/region.toml#L1131) | `schedule`<br>`delta.hours` | `[0, 6, 12, 18]` |  |
+| [1132](../regions/sf-bay-delta/region.toml#L1132) | `schedule`<br>`nightly.minute` | `5` |  |
+| [1132](../regions/sf-bay-delta/region.toml#L1132) | `schedule`<br>`nightly.hours` | `[8]` |  |
 
 ### seabed.toml
 
@@ -1177,6 +1188,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [21](../regions/test-colorado/region.toml#L21) | `reaches[1]`<br>`bed_slope` | `0.00147` | NHDPlus V2 slope, length-weighted over 193 flowlines, 144.8 km down from COMID 20733845 (fdmr_runner.reach_slope, [nhdplus](references.md#nhdplus), read 28 Nov 2026): the slope where the gauges give none (#79) |
 | [24](../regions/test-colorado/region.toml#L24) | `reaches[1]`<br>`certainty.solid_days` | `5` | as the Sacramento's: about as far as the river forecasts reach, then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
 | [24](../regions/test-colorado/region.toml#L24) | `reaches[1]`<br>`certainty.floor` | `0.2` | as the Sacramento's: about as far as the river forecasts reach, then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
+| | **`schedule`** | | This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from the other regions' since 1 Dec 2026): about 15 seconds a cycle. The nightly runs at 00:05 Arizona time (MST all year). |
+| [63](../regions/test-colorado/region.toml#L63) | `schedule`<br>`hourly.minute` | `56` |  |
+| [64](../regions/test-colorado/region.toml#L64) | `schedule`<br>`nightly.minute` | `5` |  |
+| [64](../regions/test-colorado/region.toml#L64) | `schedule`<br>`nightly.hours` | `[7]` |  |
 
 ## The model's own constants
 
