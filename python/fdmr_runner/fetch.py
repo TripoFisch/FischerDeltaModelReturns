@@ -49,6 +49,8 @@ from fdmr_adapters.cdec_reports import CdecReports
 from fdmr_adapters.cnrfc import SOURCE as CNRFC
 from fdmr_adapters.cnrfc import CnrfcAdapter
 from fdmr_adapters.cpc import CpcAdapter
+from fdmr_adapters.cwms import SOURCE as CWMS
+from fdmr_adapters.cwms import CwmsAdapter
 from fdmr_adapters.ecostress import EcostressAdapter, LandAsk
 from fdmr_adapters.ndbc import SOURCE as NDBC
 from fdmr_adapters.ndbc import NdbcAdapter
@@ -94,6 +96,7 @@ OPENET_DAYS = 60
 SEA_LEVEL_DAYS = 40
 SEA_LEVEL_ASK_DAYS = 10  # the server refuses a longer window over a box
 NWS_OBSERVED_DAYS = 7  # the Weather Service's observations: its last week
+PREDICTIONS_AHEAD_S = 3 * DAY  # a region station's tide predictions are kept this far ahead (a network's run reaches 2 days past now)
 
 # The host each fetch goes to, by the first word of its label: one queue each,
 # run side by side. A label that starts with a site number is USGS's.
@@ -101,7 +104,8 @@ HOSTS = {"cdec": "cdec.water.ca.gov", "noaa": "tidesandcurrents.noaa.gov", "nws"
          "ghcnh": "ncei.noaa.gov", "ndbc": "ndbc.noaa.gov", "erddap": "erddap", "sea": "erddap",
          "ecostress": "earthdata", "opera": "earthdata", "smap": "earthdata", "swot": "earthdata",
          "openet": "openet", "snodas": "nsidc", "cpc": "cpc.ncep.noaa.gov", "usace": "usace",
-         "usbr-cvo": "usbr.gov", "cnrfc": "cnrfc.noaa.gov", "rws": "rijkswaterstaat"}
+         "usbr-cvo": "usbr.gov", "cnrfc": "cnrfc.noaa.gov", "rws": "rijkswaterstaat",
+         "cwms": "cwms-data.usace.army.mil"}
 
 
 def host_of(label: str) -> str:
@@ -341,7 +345,9 @@ def plan_gauges(r: Run, series: UsgsSeries) -> None:
 
 def plan_stations(r: Run) -> None:
     """The region's measuring stations (region.toml [[stations]]), each by its
-    agency, from where the store's copy ends. Rijkswaterstaat's are plan_rws's."""
+    agency, from where the store's copy ends (USGS's, CDEC's and NOAA's tide
+    stations, a level on the station's `datum`; the Corps' CWMS series, its
+    site the series' own name). Rijkswaterstaat's are plan_rws's."""
     if not r.gauges_too:
         return
     for s in r.region.stations:
@@ -356,6 +362,35 @@ def plan_stations(r: Run) -> None:
                     continue
                 f0 = window(cov, r.start)
                 r.attempt(f"cdec {s['site']} {p}", lambda s=s, p=p, f0=f0: r.cdec.fetch_values(s["site"], p, int(f0), int(r.now), duration=s.get("duration", "H")))
+        elif s["source"] == TIDES:  # NOAA CO-OPS (#194): its readings by product, and its tide predictions ahead
+            tides, datum = NoaaTidesAdapter(r.store), s.get("datum", "MLLW")
+            for p in s["quantities"]:
+                if p == TIDE:
+                    f0 = predictions_from(r.store.coverage(TIDES, s["site"], TIDE), r.now, r.now - r.start, r.now - r.start + DAY,
+                                          PREDICTIONS_AHEAD_S)
+                    if f0 is not None:
+                        r.attempt(f"noaa {s['site']} {TIDE}", lambda s=s, f0=f0, datum=datum: tides.fetch_predictions(
+                            s["site"], int(f0), int(r.now + PREDICTIONS_AHEAD_S + 4 * DAY), datum=datum))
+                    continue
+                if p not in OBSERVED:
+                    raise ValueError(f"station {s['site']}: NOAA tides measures {sorted(OBSERVED)} and predicts {TIDE}, not {p}")
+                cov = r.store.coverage(TIDES, s["site"], OBSERVED[p][0][1])
+                if held(cov, r.start, r.now - max(r.fresh_s, MIN_FRESH_S)):
+                    print(f"noaa {s['site']} {p:26s} held    {s['name']}", flush=True)
+                    continue
+                f0 = window(cov, r.start)
+                r.attempt(f"noaa {s['site']} {p}", lambda s=s, p=p, f0=f0, datum=datum: tides.fetch_observed(
+                    s["site"], p, int(f0), int(r.now), datum=datum))
+        elif s["source"] == CWMS:  # the Corps' series (#194): one quantity each, from where the store's copy ends
+            if len(s["quantities"]) != 1:
+                raise ValueError(f"station {s['site']}: a CWMS series is one quantity")
+            q = s["quantities"][0]
+            cov = r.store.coverage(CWMS, s["site"], q)
+            if held(cov, r.start, r.now - max(r.fresh_s, MIN_FRESH_S)):
+                print(f"cwms {s['site']} {q} held    {s['name']}", flush=True)
+                continue
+            f0 = window(cov, r.start, after=-6 * 3600)  # its last hours again: the Corps revises recent values
+            r.attempt(f"cwms {s['site']} {q}", lambda s=s, q=q, f0=f0: CwmsAdapter(r.store).fetch(s["site"], q, int(f0), int(r.now)))
 
 
 def plan_swot(r: Run) -> None:

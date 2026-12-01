@@ -37,3 +37,20 @@ def test_long_spans_come_a_month_at_a_time():
 def test_an_error_answer_is_raised():
     with pytest.raises(ValueError):
         NoaaTidesAdapter(Store(), Client([{"error": {"message": "No data was found"}}])).fetch_predictions("1", 0, 10)
+
+
+def test_levels_on_another_datum_are_asked_for_and_kept_with_it():
+    """#194: a river's MLLW changes along it, so a network's levels are asked
+    on NAVD88; each level keeps its datum, and a series is never mixed."""
+    store = Store()
+    t0 = timegm((2026, 11, 25, 0, 0, 0))
+    page = {"data": [{"t": "2026-11-25 00:00", "v": "1.234"}]}
+    client = Client([page, {"predictions": [{"t": "2026-11-25 00:00", "v": "1.1"}]}])
+    a = NoaaTidesAdapter(store, client)
+    assert a.fetch_observed("9439040", "water_level", t0, t0, datum="NAVD") == 1
+    assert "datum=NAVD" in client.urls[0]
+    assert store.values("noaa-tides", "9439040", "water_level", 0, 2**62)[0].qualifier == "NAVD"
+    a.fetch_predictions("9439040", t0, t0, datum="NAVD")
+    assert "datum=NAVD" in client.urls[1]
+    with pytest.raises(ValueError, match="NAVD"):
+        a.fetch_observed("9439040", "water_level", t0, t0)  # MLLW asked of a NAVD series

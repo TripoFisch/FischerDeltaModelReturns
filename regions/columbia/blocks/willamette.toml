@@ -1,0 +1,43 @@
+# Willamette River, Salem to Willamette Falls: a river reach (region.toml, reach willamette).
+# Block descriptor (docs/contract.md, section 1). Its numbers stay in the region files; each value points at them.
+
+[block]
+id = "willamette"
+type = "river-reach"
+contract = "0.1"
+dims = 1
+reach = "willamette"
+
+[block.laws]
+flow = "gauge-blend-lag-route"
+channel = "power-law-hydraulic-geometry"
+"travel-time" = "measured-release-waves"
+dispersion = "cross-channel-shear"
+release = "held-or-rule"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+line = { file = "willamette.json", source = ["ref:nldi", "ref:nhdplus"] }
+gauges = { file = "region.toml", at = "gauges[reach=willamette]", source = "ref:usgs_waterdata" }
+certainty = { file = "region.toml", at = "reaches[id=willamette].certainty", source = "docs/specification.md", note = "set by hand (specification 8.2)" }
+
+# Ports. Every join is one-way today: the side the water leaves takes-level, the side
+# it enters takes-flow, and no level is handed back (docs/contract.md, section 9).
+
+[[block.port]]
+id = "release"
+joins = "boundary:inflow:usgs-14191000"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Willamette River at Salem"
+
+[[block.port]]
+id = "mouth"
+joins = "tidal:node:9"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Below Willamette Falls: into the tidal network's Willamette."

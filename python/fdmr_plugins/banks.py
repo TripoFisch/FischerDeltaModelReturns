@@ -1,7 +1,7 @@
 """A network channel's bank type from a region's shoreline survey (#139).
 
-Region-neutral: any network whose channels have centrelines (DWR's DSM2 grid,
-a network built from open data such as the Rhine-Meuse's or the Columbia's)
+Region-neutral: any network whose channels have centrelines (a model's own
+grid, or a network built from open data)
 and any shoreline survey given as classed lines (NOAA's ESI classes, or a
 region's own) mapped to the bank types of substances/banks.toml.
 

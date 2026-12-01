@@ -1,6 +1,288 @@
 {
  "contract": "0.1",
  "regions": {
+  "columbia": {
+   "name": "Columbia River estuary, Bonneville Dam and Willamette Falls to the sea",
+   "blocks": [
+    {
+     "id": "tidal",
+     "type": "tidal-network",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "tidal",
+     "name": "The tidal Columbia and Willamette, Bonneville Dam and Willamette Falls to the sea",
+     "kind": "1d-tidal-network",
+     "file": "regions/columbia/blocks/tidal.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "saint-venant-preissmann"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "network",
+       "sources": [
+        "ref:nhd",
+        "ref:ncei_cudem"
+       ],
+       "file": "regions/columbia/tidal.toml",
+       "at": "network",
+       "summary": "14 entries: datum, source, lines, bed, banks, bank_m, bbox, dx_m, half_m, step_m, top, dt_s, theta, manning"
+      },
+      {
+       "name": "sections",
+       "sources": [
+        "ref:ncei_cudem"
+       ],
+       "note": "each channel's line and its cross-sections, built by fdmr_runner.network_build",
+       "file": "regions/columbia/tidal.json"
+      },
+      {
+       "name": "manning",
+       "sources": [
+        "regions/rhine-meuse/tidal.toml"
+       ],
+       "note": "the Rhine-Meuse's fitted value, carried over unchanged as a held-out test",
+       "file": "regions/columbia/tidal.toml",
+       "at": "network.manning",
+       "value": 0.038
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/columbia/region.toml",
+       "at": "reaches[id=tidal].certainty",
+       "value": {
+        "solid_days": 2,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "sea",
+       "joins": "boundary:tide:noaa-9440581",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level"
+       ],
+       "note": "Cape Disappointment: its measured level on NAVD88, then its tide prediction moved by the day before's residual."
+      },
+      {
+       "id": "bonneville",
+       "joins": "boundary:inflow:usace-cwms-BON",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Below Bonneville Dam: the dam's hourly mean outflow (the Corps' CWMS)."
+      },
+      {
+       "id": "sandy",
+       "joins": "boundary:inflow:usgs-14142500",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "The Sandy at Troutdale: its flow below Bull Run."
+      },
+      {
+       "id": "clackamas",
+       "joins": "boundary:inflow:usgs-14211010",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "The Clackamas at its mouth: its flow near Oregon City."
+      },
+      {
+       "id": "lewis",
+       "joins": "boundary:inflow:usgs-14220500",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "The Lewis at its mouth: the Lewis at Ariel and its East Fork near Heisson (USGS 14222500), summed."
+      },
+      {
+       "id": "cowlitz",
+       "joins": "boundary:inflow:usgs-14243000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "The Cowlitz at Longview: its flow at Castle Rock."
+      },
+      {
+       "id": "9",
+       "kind": "node",
+       "joins": "willamette:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Willamette Falls. The flow is the sum of Newberg's and the Molalla's, the Pudding's and the Tualatin's (tidal.toml); the Willamette hands on its parcels.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-14197900"
+        ]
+       },
+       "other": {
+        "block": "willamette",
+        "port": "mouth"
+       }
+      }
+     ]
+    },
+    {
+     "id": "willamette",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "willamette",
+     "name": "Willamette River, Salem to Willamette Falls",
+     "kind": "river-routing",
+     "file": "regions/columbia/blocks/willamette.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/columbia/willamette.json"
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/columbia/region.toml",
+       "at": "gauges[reach=willamette]",
+       "summary": "6 entries: Willamette River at Salem, South Yamhill River at McMinnville, Willamette River at Newberg, Molalla River near Canby, Pudding River at Aurora, Tualatin River at West Linn"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/columbia/region.toml",
+       "at": "reaches[id=willamette].certainty",
+       "value": {
+        "solid_days": 1,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-14191000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Willamette River at Salem"
+      },
+      {
+       "id": "mouth",
+       "joins": "tidal:node:9",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Below Willamette Falls: into the tidal network's Willamette.",
+       "other": {
+        "block": "tidal",
+        "port": "9"
+       }
+      }
+     ]
+    }
+   ]
+  },
   "rhine-meuse": {
    "name": "Rhine-Meuse delta, Lobith and Eijsden to the North Sea",
    "blocks": [
@@ -826,17 +1108,7 @@
        ],
        "file": "regions/rhine-meuse/tidal.toml",
        "at": "network",
-       "value": {
-        "datum": "NAP",
-        "source": "Rijkswaterstaat NWB Vaarwegen (lines) and bodemhoogte 1 m (bed levels), both CC0",
-        "dx_m": 1500,
-        "half_m": 700,
-        "step_m": 20,
-        "top": 3.0,
-        "dt_s": 300,
-        "theta": 0.6,
-        "manning": 0.038
-       }
+       "summary": "11 entries: datum, source, lines, bed, dx_m, half_m, step_m, top, dt_s, theta, manning"
       },
       {
        "name": "sections",

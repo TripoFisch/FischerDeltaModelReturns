@@ -105,6 +105,17 @@ def station_checks(cfg: dict, store: Store, out: dict, now: int) -> list[dict]:
     return res
 
 
+def sea_forecast(stage: dict) -> tuple[dict, str]:
+    """Where the sea level's forecast comes from (the series that sets how far
+    a run reaches past now): the station's own `water_level_forecast`; or its
+    `forecast_from` station's, or the series that one names (`quantity`, such
+    as a tide prediction, #194)."""
+    other = stage.get("forecast_from")
+    if other and not stage.get("forecast"):
+        return other, other.get("quantity", "water_level_forecast")
+    return stage, "water_level_forecast"
+
+
 def network_reach(region) -> dict | None:
     return next((r for r in region.reaches if r.get("network")), None)
 
@@ -113,7 +124,7 @@ def first_reading(cfg: dict, store: Store, since: int) -> int:
     """The latest of the first readings since `since` among every series the
     network is driven by (a river's moved by its lag): where a run can start."""
     srcs = [(j["stage"], "water_level") for j in cfg["junctions"] if "stage" in j]
-    srcs += [(j["inflow"], "discharge") for j in cfg["junctions"] if "inflow" in j]
+    srcs += [(src, "discharge") for j in cfg["junctions"] for src in open_network.inflows(j)]
     srcs += [(g["discharge"], "discharge") for g in cfg.get("gates", []) if "discharge" in g]
     srcs += [(b, "chloride") for b in (cfg.get("salt") or {}).get("boundary", {}).values()]
     first = since
@@ -178,7 +189,8 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
     if latest is None:
         raise ValueError(f"no level at {sea['site']} in the store")
     now = latest[0] // STEP_S * STEP_S
-    fc = store.values(sea["source"], sea["site"], "water_level_forecast", now, now + AHEAD_S + 1, present=True)
+    fsrc, fq = sea_forecast(sea)
+    fc = store.values(fsrc["source"], fsrc["site"], fq, now, now + AHEAD_S + 1, present=True)
     end = max(now, min(now + AHEAD_S, fc[-1].t if fc else now) // STEP_S * STEP_S)
     start = (now - DAYS_BACK * DAY) // DAY * DAY
     salt = cfg.get("salt")

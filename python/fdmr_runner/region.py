@@ -10,8 +10,10 @@ Every region lists its measuring stations the same way, `[[stations]]`:
 `source` (the agency: an adapter's name), `site`, `name` and `quantities`
 (what it measures); optionally `reach`, `lon` and `lat` (where it is, on a
 river reach), `duration` (CDEC's: "H" hourly, "E" event, "D" daily),
-`forecasts` (the agency's own forecasts of those quantities) and `depth_cm`
-with `depth_for` (the sensor's depth, for the quantities it applies to).
+`forecasts` (the agency's own forecasts of those quantities), `depth_cm`
+with `depth_for` (the sensor's depth, for the quantities it applies to) and
+`datum` (the station's datum its levels are asked on, where the agency offers
+several: NOAA's tide stations, #194).
 """
 
 from __future__ import annotations
@@ -97,7 +99,7 @@ class Region:
 SECTIONS = {"id", "name", "timezone", "gauge_source", "reaches", "gauges", "stations", "handoffs", "river_temperature",
             "river_swot", "soil_moisture", "basemap", "guard", "versions", "schedule"}
 STATION_KEYS = {"source", "site", "name", "quantities", "reach", "lon", "lat", "duration", "forecasts",
-                "depth_cm", "depth_for"}
+                "depth_cm", "depth_for", "datum"}
 
 
 def _gauge_source(d: dict, g: dict) -> str:

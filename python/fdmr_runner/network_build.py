@@ -2,25 +2,43 @@
 model of the network can be had (issue #23): the network a region input
 driver (`fdmr_plugins.open_network`) runs.
 
-From the region's network file (`regions/<id>/<network>.toml`):
+From the region's network file (`regions/<id>/<network>.toml`), whose
+`[network]` names where its lines and bed levels come from (#180: nothing
+here assumes one country's data):
 
-- **Channels.** Each channel's line is its waterway's sections in a national
-  waterway network (Rijkswaterstaat's NWB Vaarwegen for the Netherlands,
-  `fdmr_adapters.pdok`), walked from the junction it starts at to the one it
-  ends at; computational points at most `dx_m` apart along it.
+- **Channels.** Each channel's line is its waterway in a waterway network
+  (`lines`, one of LINES: Rijkswaterstaat's NWB Vaarwegen, `pdok`; the USGS's
+  NHD flowlines by name, `nhd`; OpenStreetMap's waterways, `osm`), walked from
+  the junction it starts at to the one it ends at; computational points at
+  most `dx_m` apart along it. `nhd` and `osm` look inside the network's
+  `bbox` (west, south, east, north).
 - **Cross-sections.** At each point, a transect square to the line is
-  sampled every `step_m` for the measured bed level (Rijkswaterstaat's 1 m
-  bed levels, `fdmr_adapters.rws_bathymetry`). The survey covers the water
-  only, so the run of sampled bed holding the line's point is the channel,
-  from bank to bank (gaps up to GAP_M inside it, where a cell was not
-  surveyed, are filled between their ends). From that profile the section's
-  table: at each level, the width of bed below it and the wetted perimeter
-  along the bed. Above the profile's banks the section rises as walls
-  (`fdmr_plugins.tidal_network`). A transect with no survey takes its
-  channel's nearest surveyed section.
+  sampled every `step_m` for the bed level (`bed`, one of BEDS:
+  Rijkswaterstaat's 1 m bed levels, `rws_bathymetry`; NOAA NCEI's
+  topobathymetric elevation models, `ncei_dem`). Where the banks are depends
+  on what the bed source covers (`banks`):
+  - `survey` (a survey of the water only, as Rijkswaterstaat's): the run of
+    sampled bed holding the line's point is the channel, from bank to bank
+    (gaps up to GAP_M inside it, where a cell was not surveyed, are filled
+    between their ends);
+  - `land` (a topobathymetric model, land and water alike): walking out from
+    the line's point on each side, the channel ends where the ground stands
+    above the section's `top` for `bank_m` on end. Ground above `top` for
+    less than that (an island, a sand) stays in the profile, dry until the
+    water reaches it.
+  A channel may set its own `top` and `bank_m` (a river whose water stands
+  higher upstream), as it may its own `dx_m`, `half_m` and `step_m`.
+  From that profile the section's table: at each level, the width of bed
+  below it and the wetted perimeter along the bed. Above the profile's banks
+  the section rises as walls (`fdmr_plugins.tidal_network`). A transect with
+  no bed level near the line takes its channel's nearest one; a channel with
+  none at all may name a channel built before it, sharing a junction with it
+  (`sections_from`), whose section at that junction it takes throughout.
 
 The result, `regions/<id>/<network>.json`, holds each junction's place and
-each channel's line and sections, levels on the stated datum.
+each channel's line and sections, levels on the stated datum; each section
+with its width from bank to bank and its banks' offsets from the line
+(`banks_m`, left negative), which say where its water reaches.
 
     python -m fdmr_runner.network_build ../regions/rhine-meuse tidal
 """
@@ -44,6 +62,63 @@ SNAP_M = 100.0  # the run of bed nearest the line's point, if the point itself i
 LEVELS = 24  # rows in a section's table (FDMR's choice: rows every 0.5-1.5 m over a channel's depth)
 
 
+def _pdok_lines(names, a, b, join_m, bbox):
+    from fdmr_adapters import pdok
+    from fdmr_adapters.lines import line_between
+
+    return line_between(pdok.sections(names), a, b, join_m=join_m)
+
+
+def _nhd_lines(names, a, b, join_m, bbox):
+    from fdmr_adapters import nhd
+    from fdmr_adapters.lines import line_between
+
+    return line_between(nhd.flowlines(names, tuple(bbox)), a, b, join_m=join_m)
+
+
+def _osm_lines(names, a, b, join_m, bbox):
+    from fdmr_adapters import osm
+    from fdmr_adapters.lines import line_between
+
+    return line_between(osm.ways(names, tuple(bbox)), a, b, join_m=join_m)
+
+
+def _rws_bed(points):
+    from fdmr_adapters import rws_bathymetry
+
+    return rws_bathymetry.bed_levels(points)
+
+
+def _ncei_bed(points):
+    from fdmr_adapters import ncei_dem
+
+    return ncei_dem.bed_levels(points)
+
+
+# Where a network's lines and bed levels can come from (its `lines` and `bed`):
+# each a national adapter's, named by its source, never by a place (#180).
+LINES = {"pdok": _pdok_lines, "nhd": _nhd_lines, "osm": _osm_lines}
+BEDS = {"rws_bathymetry": _rws_bed, "ncei_dem": _ncei_bed}
+BANKS = ("survey", "land")
+
+
+def sources(net: dict) -> tuple[str, str, str]:
+    """The network's line source, bed source and banks rule, checked: each must
+    be named (no country's data is assumed)."""
+    lines, bed, banks = net.get("lines"), net.get("bed"), net.get("banks", "survey")
+    if lines not in LINES:
+        raise ValueError(f"[network] lines {lines!r}: one of {sorted(LINES)}")
+    if bed not in BEDS:
+        raise ValueError(f"[network] bed {bed!r}: one of {sorted(BEDS)}")
+    if banks not in BANKS:
+        raise ValueError(f"[network] banks {banks!r}: one of {list(BANKS)}")
+    if lines != "pdok" and "bbox" not in net:
+        raise ValueError(f"[network] lines {lines!r} needs the network's bbox (west, south, east, north)")
+    if banks == "land" and "bank_m" not in net:
+        raise ValueError('[network] banks "land" needs bank_m, how far the ground stays above top to be a bank')
+    return lines, bed, banks
+
+
 def transect(coords: list[tuple[float, float]], at_m: float, half_m: float, step_m: float) -> tuple[list[tuple[float, float]], np.ndarray]:
     """The points across the line at `at_m` along it, every `step_m` from
     -half_m to +half_m (left to right looking downstream), and their offsets."""
@@ -63,9 +138,14 @@ def transect(coords: list[tuple[float, float]], at_m: float, half_m: float, step
     return pts, off
 
 
-def channel_run(off: np.ndarray, z: list[float | None]) -> tuple[np.ndarray, np.ndarray] | None:
-    """The surveyed run of bed holding the line's point (offset 0), its
-    small holes filled: (offsets, bed levels), or None with no survey near."""
+def channel_run(off: np.ndarray, z: list[float | None], banks: str = "survey", top: float | None = None,
+                bank_m: float | None = None) -> tuple[np.ndarray, np.ndarray] | None:
+    """The run of bed holding the line's point (offset 0), its small holes
+    filled: (offsets, bed levels), or None with no bed level near. `banks`
+    (module docstring): "survey", the surveyed run; "land", out from the line's
+    point to where the ground stands above `top` for `bank_m` on end."""
+    if banks == "land":
+        return _land_run(off, z, float(top), float(bank_m))
     have = np.array([v is not None for v in z])
     if not have.any():
         return None
@@ -86,6 +166,44 @@ def channel_run(off: np.ndarray, z: list[float | None]) -> tuple[np.ndarray, np.
     if gap(best) > SNAP_M:
         return None
     i0, i1 = best
+    o, v = off[i0:i1 + 1], zz[i0:i1 + 1]
+    ok = ~np.isnan(v)
+    return o, np.interp(o, o[ok], v[ok])
+
+
+def _land_run(off: np.ndarray, z: list[float | None], top: float, bank_m: float) -> tuple[np.ndarray, np.ndarray] | None:
+    """A topobathymetric transect's channel: from the water nearest the line's
+    point out on each side to the first stretch of ground above `top` at least
+    `bank_m` long (or the transect's end); holes in the model (None) inside are
+    filled between their ends, and a hole longer than GAP_M ends the channel.
+    None if there is no ground below `top` within SNAP_M of the line."""
+    zz = np.array([v if v is not None else np.nan for v in z], dtype=float)
+    step = float(np.median(np.diff(off))) if len(off) > 1 else 1.0
+    wet = np.where(~np.isnan(zz) & (zz <= top))[0]
+    if not len(wet) or np.min(np.abs(off[wet])) > SNAP_M:
+        return None
+    centre = int(wet[np.argmin(np.abs(off[wet]))])
+
+    def edge(direction: int) -> int:
+        k, last_wet, high, hole = centre, centre, 0.0, 0.0
+        while 0 <= k + direction < len(off):
+            k += direction
+            v = zz[k]
+            if np.isnan(v):
+                hole += step
+                if hole > GAP_M:
+                    break
+                continue
+            hole = 0.0
+            if v > top:
+                high += step
+                if high >= bank_m:
+                    break
+            else:
+                high, last_wet = 0.0, k
+        return last_wet
+
+    i0, i1 = edge(-1), edge(+1)
     o, v = off[i0:i1 + 1], zz[i0:i1 + 1]
     ok = ~np.isnan(v)
     return o, np.interp(o, o[ok], v[ok])
@@ -120,18 +238,11 @@ def build(region_dir: Path, name: str, sections=None, waterways=None, only: list
     cfg = tomllib.loads((Path(region_dir) / f"{name}.toml").read_text(encoding="utf-8"))
     net = cfg["network"]
     junctions = {j["id"]: (j["lon"], j["lat"]) for j in cfg["junctions"]}
+    line_src, bed_src, banks = sources(net)
     if waterways is None:
-        from fdmr_adapters import pdok, rws_bathymetry
-        from fdmr_adapters.lines import line_between
-
-        sections = sections or rws_bathymetry.bed_levels
-
         def waterways(names, a, b, join_m=25.0):
-            return line_between(pdok.sections(names), a, b, join_m=join_m)
-    elif sections is None:
-        from fdmr_adapters import rws_bathymetry
-
-        sections = rws_bathymetry.bed_levels
+            return LINES[line_src](names, a, b, join_m, net.get("bbox"))
+    sections = sections or BEDS[bed_src]
     out = {"network": name, "datum": net["datum"], "source": net.get("source", ""),
            "junctions": {k: [round(v[0], 6), round(v[1], 6)] for k, v in junctions.items()}, "channels": []}
     done = json.loads(cache.read_text(encoding="utf-8")) if cache is not None and cache.exists() else {}
@@ -139,7 +250,9 @@ def build(region_dir: Path, name: str, sections=None, waterways=None, only: list
         if only and ch["id"] not in only:
             continue
         a, b = junctions[ch["from"]], junctions[ch["to"]]
-        key = json.dumps([ch, a, b, net["dx_m"], net.get("half_m"), net.get("step_m"), net["top"]], sort_keys=True)
+        top, bank_m = ch.get("top", net["top"]), ch.get("bank_m", net.get("bank_m"))
+        key = json.dumps([ch, a, b, net["dx_m"], net.get("half_m"), net.get("step_m"), net["top"], line_src, bed_src, banks,
+                          net.get("bank_m"), "banks_m"], sort_keys=True)
         if ch["id"] in done and done[ch["id"]]["key"] == key:
             out["channels"].append(done[ch["id"]]["channel"])
             continue
@@ -156,15 +269,28 @@ def build(region_dir: Path, name: str, sections=None, waterways=None, only: list
             # A junction's own point is a blend of its channels: the section is taken a little inside.
             at_s = min(max(at, min(dx / 4, 300.0)), length - min(dx / 4, 300.0))
             pts, off = transect(line, at_s, half, step)
-            run = channel_run(off, sections(pts))
+            run = channel_run(off, sections(pts), banks, top, bank_m)
             if run is None:
                 secs.append(None)
                 notes.append(round(at))
                 continue
-            z, w, p = table(run[0], run[1], net["top"])
-            secs.append({"at_m": round(at, 1), "z": z, "w": w, "p": p, "bank_to_bank_m": round(float(run[0][-1] - run[0][0]), 1)})
+            z, w, p = table(run[0], run[1], top)
+            secs.append({"at_m": round(at, 1), "z": z, "w": w, "p": p, "bank_to_bank_m": round(float(run[0][-1] - run[0][0]), 1),
+                         "banks_m": [round(float(run[0][0]), 1), round(float(run[0][-1]), 1)]})
+        if all(s is None for s in secs) and ch.get("sections_from"):
+            # No bed level anywhere along it (off the bed model's coverage): the
+            # section of the named channel nearest the junction the two share, said
+            # in `sections_from` and every point listed as unsurveyed.
+            donor = next((c for c in out["channels"] if c["id"] == ch["sections_from"]), None)
+            shared = {ch["from"], ch["to"]} & ({donor["from"], donor["to"]} if donor else set())
+            if not shared:
+                raise ValueError(f"channel {ch['id']}: sections_from {ch['sections_from']!r} is not a channel built before it"
+                                 " that shares a junction with it")
+            s0 = donor["sections"][0 if donor["from"] in shared else -1]
+            secs = [{**s0, "at_m": round(length * k / (m - 1), 1), "from_channel": donor["id"], "from_m": s0["at_m"]}
+                    for k in range(m)]
         if all(s is None for s in secs):
-            raise ValueError(f"channel {ch['id']}: no surveyed bed on any transect")
+            raise ValueError(f"channel {ch['id']}: no bed level near the line on any transect")
         for k, s in enumerate(secs):
             if s is None:
                 near = min((j for j in range(m) if secs[j] is not None), key=lambda j: abs(j - k))

@@ -1997,8 +1997,8 @@ title = "Continuously Updated Digital Elevation Model (CUDEM): 1/9 arc-second re
 kind = "data"
 in = "NOAA NCEI; NOAA Digital Coast (dataset 8483)"
 doi = "10.25921/ds9v-ky35"
-note = "About 3 m (0.0000309 degrees), NAD83, NAVD88, 0.25 degree GeoTIFF tiles of 124-223 MB; the San Francisco tiles are versions 2022v1 and 2023v1, Marin and Point Reyes 2025v1. No tile at the Farallones (37.50-37.75 N, -123.25 to -122.75) and none east of -121.75. Not subject to copyright in the US. Confirmed, not used (regions/sf-bay-delta/seabed.toml says why)."
-checked = "Tile index and URL list on the NOAA coastal lidar bucket, metadata XML, 29 Nov 2026"
+note = "About 3 m (0.0000309 degrees), NAD83, NAVD88, 0.25 degree GeoTIFF tiles of 124-223 MB; the San Francisco tiles are versions 2022v1 and 2023v1, Marin and Point Reyes 2025v1. No tile at the Farallones (37.50-37.75 N, -123.25 to -122.75) and none east of -121.75. Not subject to copyright in the US. Confirmed, not used in the Bay (regions/sf-bay-delta/seabed.toml says why). The Columbia's 17 tiles (ncei19_*_2024v1) cover its mouth to Bonneville Dam and the Willamette only north of about 45.50 N: its network's sections (#194), read through NCEI's mosaic image service held to the 1/9 arc-second tiles (fdmr_adapters.ncei_dem, https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer)."
+checked = "Tile index and URL list on the NOAA coastal lidar bucket, metadata XML, 29 Nov 2026; the mosaic service's getSamples read live at the Columbia's mouth, Portland and below Bonneville, 30 Nov 2026"
 
 [usgs_coned_sfbay]
 authors = "U.S. Geological Survey, Earth Resources Observation and Science Center"
@@ -2987,3 +2987,61 @@ in = "Journal of Physical Oceanography 40(8), 1835-1850"
 doi = "10.1175/2010JPO4374.1"
 note = "A Froude- and Reynolds-number entrainment law with weak entrainment below critical; its form and fitted constants used only as Krvavica et al. 2016 quote them (eq. 31, p. 18), its C(Re) not yet read. A candidate."
 checked = "Crossref record of the DOI, 1 Dec 2026"
+
+# ---- The Columbia River estuary (#194): its data inventory and region.
+
+[usace_cwms]
+authors = "U.S. Army Corps of Engineers"
+year = 2026
+title = "CWMS Data API (Corps Water Management System): time series, such as a dam's hourly mean outflow"
+kind = "data"
+url = "https://cwms-data.usace.army.mil/cwms-data/"
+note = "Provisional values, as the Corps' pages say. Bonneville's outflow is series NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV, in cfs, hourly, 1-2 hours behind (read 30 Nov 2026)."
+checked = "Read live, 30 Nov 2026 (no login; Accept: application/json;version=2)"
+
+[noaa_sscofs]
+authors = "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)"
+year = 2026
+title = "Salish Sea and Columbia River Operational Forecast System (SSCOFS), FVCOM field and station files, on the NOAA Open Data Dissemination program (AWS)"
+kind = "data"
+url = "https://noaa-nos-ofs-pds.s3.amazonaws.com/index.html#sscofs/"
+note = "FVCOM 4.4.7 (nosofs v3.6.18); 239,734 nodes, 433,410 elements, 10 sigma layers; four cycles a day (03, 09, 15, 21 UTC), 72-hour forecasts; its Columbia reaches Bonneville Dam. Keys sscofs/netcdf/YYYY/MM/DD/sscofs.tCCz.YYYYMMDD.fields.fHHH.nc, about 3.4 hours after the cycle (NOMADS about 1.8 hours)."
+checked = "Bucket listing and a cycle's files and run log read, 30 Nov 2026"
+
+[noaa_scn24_77]
+authors = "NOAA National Weather Service"
+year = 2024
+title = "Service Change Notice 24-77: implementation of the Salish Sea and Columbia River Operational Forecast System (SSCOFS) and retirement of the Columbia River Estuary Operational Forecast System (CREOFS)"
+kind = "web"
+url = "https://tidesandcurrents.noaa.gov/ofs/publications/scn24-77_nos_sscofs.pdf"
+note = "SSCOFS from on or about 9 Sep 2024; the SELFE-based CREOFS decommissioned (its last cycle on the open-data bucket is 16 Sep 2024 15z)."
+checked = "Read 30 Nov 2026"
+
+[karna2015]
+authors = "Kärnä, T., Baptista, A. M., Lopez, J. E., Turner, P. J., McNeil, C., and Sanford, T. B."
+year = 2015
+title = "Numerical modeling of circulation in high-energy estuaries: A Columbia River estuary benchmark"
+kind = "paper"
+in = "Ocean Modelling 88, 54-71"
+doi = "10.1016/j.ocemod.2015.01.001"
+note = "1-20 May and 25 Oct-3 Nov 2012 in SELFE alone, configurations compared; Tongue Point's level and near-bed salinity at SATURN-01, SATURN-03, JETTA and NCBN1; RMSE, bias, Murphy and Willmott scores. Its data: ref:karna2015data."
+checked = "Full text read (NOAA repository copy, noaa/59427), 30 Nov 2026"
+
+[karna2015data]
+authors = "Sanford, T. B., McNeil, C., Shcherbina, A. Y., Litchendorf, T. M., Kärnä, T., Lopez, J. E., and Baptista, A. M."
+year = 2015
+title = "CMOP 2012 AUV-WP Columbia River estuary benchmark data set"
+kind = "data"
+in = "Zenodo"
+doi = "10.5281/zenodo.13782"
+note = "CC BY-NC-SA 4.0: usable for validation with attribution, not for commercial use; four zip files of about 125 MB."
+checked = "Zenodo record 13782 read (title, creators, licence), 30 Nov 2026"
+
+[cmop_critfc]
+authors = "Columbia River Inter-Tribal Fish Commission (CRITFC), Coastal Margin Observation and Prediction program (CMOP)"
+year = 2026
+title = "CMOP observation network (SATURN) and the Virtual Columbia River forecasts"
+kind = "web"
+url = "https://cmop.critfc.org/"
+note = "CRITFC took on CMOP in 2020. No SATURN station could be confirmed live on 30 Nov 2026: the three CMOP data sets on NANOOS's ERDDAP end in Oct-Nov 2025. The f33 forecast still runs (experimental, for research and education)."
+checked = "Read 30 Nov 2026, with NANOOS ERDDAP (erddap.nanoos.org)"
