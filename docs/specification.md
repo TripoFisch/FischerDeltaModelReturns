@@ -773,6 +773,13 @@ HYDRO stays the published model.
 
 **The DSM2 driver and the switch (#126, 29 Nov 2026).** DWR's own inputs now reach our solver through a driver of ours (`fdmr_plugins.dsm2.driver`), with no tidefile. Over the whole live run of 20261129T1825Z (1 August to 13 December 2026, 38,592 steps), our solver from DWR's inputs matched our solver from HYDRO's tidefile to a median 0.1 mm in level and 0.01% of the tidal spread in flow. At the cycle's 24 checks against the gauges, 22 are within 5% of HYDRO's fit; Middle River's net flow is 7% better, but Old River's at Bacon Island is 5.6% worse, past the 5% the switch allows. The switch is one setting, `dsm2.toml` `flows = "ours"` (`fdmr_plugins.dsm2.ours`): HYDRO would then run over the first day only, to write the tidefile layout QUAL and GTM read, and if our solver failed HYDRO's whole run would be published instead. It is left at `"hydro"` until the Old and Middle River split is fixed (#143, 3.0). Table: `tools/validation/solver/README.md`.
 
+**The split's cause (#143, 30 Nov 2026).** HYDRO computes at every other one of its virtual cross-sections. It integrates each reach between two points at its two ends and its middle, where it uses the virtual section between them at the ends' mean level and flow (FOURPT's three-point quadrature). Our solver had made every virtual section a point of its own. It is now given HYDRO's grid and integrates each reach as HYDRO does (`fdmr_math::saint_venant::Channel::midpoints`, `fdmr_plugins.tidal_network.hydro_grid`). Over a week of the live run, with the gates replayed:
+- Old and Middle River's net flows came within 0.1 m³/s of HYDRO's, where they had differed by 1.4 and 2.8 m³/s.
+- Every gauged channel's net flow is within 0.1 m³/s of HYDRO's.
+- At the median channel end, the flow differs from HYDRO's by 0.6% of the tidal spread, where it differed by 1.1%.
+
+External flows are now kept at each record's time and weighted once in the tidefile (#138). The switch now waits on the check against the gauges over a whole live run.
+
 Salinity on our own transport block, and the land's returns as blocks, run beside QUAL in the experiments, not live (#124, #128; `tools/validation/transport`). QUAL stays live: our block reads 100 to 800 uS/cm saltier than QUAL in the interior Delta (#156).
 
 ### 7.3 Bay: Chipps Island to the Golden Gate
