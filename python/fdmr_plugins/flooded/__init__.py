@@ -36,6 +36,7 @@ import numpy as np
 KX, KY = 87_700.0, 111_000.0  # m per degree of longitude and latitude at 38 N
 DROP_M = 0.5  # m: water lies at least this below the bank passed to reach it (FDMR's choice)
 NEAR_M = 250.0  # m: water past a bank belongs to a channel whose mapped water is within this (FDMR's choice: DWR's grid lines lie up to about 150 m off their channels)
+INTO_WATER_M = 30.0  # m: a bank's walk goes this far into the mapped water before its crest is taken (FDMR's choice: about three 11 m ground cells, as a mapped outline may cover a levee's water side or crest)
 WEST, EAST, SOUTH, NORTH = 0, 1, 2, 3
 
 
@@ -280,7 +281,7 @@ def wind_series(times, speed, direction, t0: int, dt: float, steps: int) -> tupl
     return np.interp(ts, mid, he).tolist(), np.interp(ts, mid, hn).tolist(), covered, len(span)
 
 
-# The ground beside the water (#125): land a level over its bank floods.
+# The ground beside the water (#125, #164): land a level over its bank floods.
 
 
 @dataclass
@@ -288,7 +289,8 @@ class Ground:
     """Ground elevations, m, on a longitude and latitude grid: rows from north
     to south, cell centres at west + (c + 0.5) dlon, north - (r + 0.5) dlat
     (as fdmr_adapters.usgs3dep.grid gives them). For a block, its cells are
-    square on the ground: dlon KX = dlat KY (`square_cells`)."""
+    square on the ground: dlon kx = dlat KY (`square_cells`), with kx the
+    metres in a degree of longitude at the ground's middle latitude."""
 
     z: np.ndarray
     west: float
@@ -302,20 +304,32 @@ class Ground:
         lat = self.north - (np.arange(rows) + 0.5) * self.dlat
         return np.meshgrid(lon, lat)
 
-
-def square_cells(lat_cell_deg: float) -> tuple:
-    """A ground grid's (dlon, dlat) whose cells are square on the ground at the blocks' scale (KX, KY)."""
-    return lat_cell_deg * KY / KX, lat_cell_deg
-
-
-def _line_xy(line: list) -> np.ndarray:
-    return np.array([(lon * KX, lat * KY) for lon, lat in line], dtype=float)
+    @property
+    def kx(self) -> float:
+        """Metres in a degree of longitude at the ground's middle latitude."""
+        return metres_per_lon(self.north - self.z.shape[0] * self.dlat / 2)
 
 
-def _distance_and_along(x: np.ndarray, y: np.ndarray, line: list) -> tuple:
+def metres_per_lon(lat: float) -> float:
+    """Metres in a degree of longitude at a latitude (a sphere's, as KY is)."""
+    return KY * math.cos(math.radians(lat))
+
+
+def square_cells(lat_cell_deg: float, lat: float | None = None) -> tuple:
+    """A ground grid's (dlon, dlat) whose cells are square on the ground at
+    latitude `lat` (without one, at 38 N: KX)."""
+    kx = KX if lat is None else metres_per_lon(lat)
+    return lat_cell_deg * KY / kx, lat_cell_deg
+
+
+def _line_xy(line: list, kx: float = KX) -> np.ndarray:
+    return np.array([(lon * kx, lat * KY) for lon, lat in line], dtype=float)
+
+
+def _distance_and_along(x: np.ndarray, y: np.ndarray, line: list, kx: float = KX) -> tuple:
     """Each point's distance to a polyline, m, and how far along the line its
     nearest point lies, as a share of the line's length."""
-    p = _line_xy(line)
+    p = _line_xy(line, kx)
     if len(p) == 1:
         p = np.vstack([p, p])
     seg = np.diff(p, axis=0)
@@ -337,19 +351,70 @@ def river_cells(ground: Ground, channels: list, width: float | None = None) -> n
     """The ground cells that are river: within each channel's half-width of
     its line, or within `width` m of it if given (the line itself: a ground
     cell's width). `channels`: dicts with `line` [(lon, lat)] and `half_width` m."""
+    kx = ground.kx
     lon, lat = ground.centres()
-    x, y = lon * KX, lat * KY
+    x, y = lon * kx, lat * KY
     out = np.zeros(ground.z.shape, dtype=bool)
     for ch in channels:
-        p = _line_xy(ch["line"])
+        p = _line_xy(ch["line"], kx)
         half = ch["half_width"] if width is None else width
         pad = half + 50.0
         sel = (x >= p[:, 0].min() - pad) & (x <= p[:, 0].max() + pad) & (y >= p[:, 1].min() - pad) & (y <= p[:, 1].max() + pad)
         if not sel.any():
             continue
-        d, _ = _distance_and_along(x[sel], y[sel], ch["line"])
+        d, _ = _distance_and_along(x[sel], y[sel], ch["line"], kx)
         out[sel] |= d <= half
     return out
+
+
+def water_mask(ground: Ground, polygons: list) -> np.ndarray:
+    """The ground cells whose centres lie in mapped water: `polygons`, each a
+    list of rings of (lon, lat), the first its outline and the rest its holes
+    (a point inside an odd number of a polygon's rings is in it)."""
+    rows, cols = ground.z.shape
+    lat = ground.north - (np.arange(rows) + 0.5) * ground.dlat
+    out = np.zeros((rows, cols), dtype=bool)
+    for rings in polygons:
+        inside = np.zeros((rows, cols), dtype=bool)
+        lo, hi = min(min(p[1] for p in r) for r in rings), max(max(p[1] for p in r) for r in rings)
+        sel = np.where((lat >= lo) & (lat <= hi))[0]
+        for ring in rings:
+            a = np.asarray(ring, dtype=float)
+            if len(a) < 3:
+                continue
+            x0, y0, x1, y1 = a[:-1, 0], a[:-1, 1], a[1:, 0], a[1:, 1]
+            if not np.allclose(a[0], a[-1]):  # an open ring is closed
+                x0, y0 = np.append(x0, a[-1, 0]), np.append(y0, a[-1, 1])
+                x1, y1 = np.append(x1, a[0, 0]), np.append(y1, a[0, 1])
+            for r in sel:
+                yy = lat[r]
+                cross = (y0 > yy) != (y1 > yy)
+                if not cross.any():
+                    continue
+                xs = np.sort(x0[cross] + (yy - y0[cross]) * (x1[cross] - x0[cross]) / (y1[cross] - y0[cross]))
+                # Between the 1st and 2nd crossing, the 3rd and 4th, ...: inside this ring.
+                c = (xs - ground.west) / ground.dlon - 0.5
+                for a_, b_ in zip(c[0::2], c[1::2]):
+                    i0, i1 = max(int(np.ceil(a_)), 0), min(int(np.floor(b_)), cols - 1)
+                    if i1 >= i0:
+                        inside[r, i0:i1 + 1] ^= True
+        out |= inside
+    return out
+
+
+def network_water(ground: Ground, mapped: np.ndarray, channels: list, near_m: float = NEAR_M) -> np.ndarray:
+    """The mapped water that is the network's: each joined piece of
+    `mapped` (cells touching side or corner) with a cell within `near_m` of a
+    channel's line. A ditch inside a tract, cut off from the river by its
+    levee, is not; the river's water is, wherever the schematic line lies."""
+    from scipy.ndimage import label
+
+    lab, n = label(mapped, structure=np.ones((3, 3), dtype=bool))
+    if n == 0:
+        return mapped.copy()
+    near = river_cells(ground, channels, width=near_m)
+    keep = np.unique(lab[near & mapped])
+    return np.isin(lab, keep[keep > 0])
 
 
 def area_from_seed(ground: Ground, river: np.ndarray, seed: tuple, top: float) -> np.ndarray:
@@ -363,7 +428,9 @@ def area_from_seed(ground: Ground, river: np.ndarray, seed: tuple, top: float) -
     r = int((ground.north - seed[1]) / ground.dlat)
     c = int((seed[0] - ground.west) / ground.dlon)
     if not (0 <= r < lab.shape[0] and 0 <= c < lab.shape[1]) or lab[r, c] == 0:
-        raise ValueError(f"the seed {seed} is not on ground below {top} m")
+        what = "is on the network's mapped water" if (0 <= r < lab.shape[0] and 0 <= c < lab.shape[1]) and river[r, c] else \
+            f"is not on ground below {top} m"
+        raise ValueError(f"the seed {seed} {what}")
     area = lab == lab[r, c]
     if area[0, :].any() or area[-1, :].any() or area[:, 0].any() or area[:, -1].any():
         raise ValueError(f"the ground below {top} m from {seed} runs off the ground grid: no bank encloses it")
@@ -384,28 +451,38 @@ def _strips(side: int, i: int, j: int, m: int, n: int) -> list:
 
 
 def ground_block(ground: Ground, area: np.ndarray, channels: list, dx: float, manning: float,
-                 reach_m: float = 300.0, share: float = 0.5, name: str = "") -> Block:
+                 reach_m: float = 300.0, share: float = 0.5, name: str = "", water: np.ndarray | None = None) -> Block:
     """A flooded-area block for one area of ground (`area_from_seed`), on
     square cells of about `dx` m (whole numbers of ground cells):
 
     - its cells: those whose ground cells are at least `share` the area's;
       each cell's bed is the mean of its area's ground;
-    - its banks: each edge face of the block from which, looking out, water
-      lies within `reach_m`: ground outside the area at least DROP_M below
-      the highest ground passed on the way, with a channel's mapped water
-      within NEAR_M. That highest ground is the face's crest (where the
-      area's own ground runs to the water, as at a levee lowered to a weir,
-      it is that ground); its node is the nearer end of that channel. An
-      edge face with no water within reach is closed (higher ground, or
-      another area beyond a levee);
+    - its banks: each edge face of the block from which, looking out, the
+      network's water lies within `reach_m`. The highest ground passed on the
+      way is the face's crest (where the area's own ground runs to the water,
+      as at a levee lowered to a weir, it is that ground); its node is the
+      nearer end of the channel nearest that water. An edge face with no
+      water within reach is closed (higher ground, or another area beyond a
+      levee). The water is:
+      - with `water` (#164), the network's mapped water (`network_water`):
+        a step of the walk mostly on it. The crest is then the lowest way
+        across: of the lines of ground cells reaching that water (followed
+        INTO_WATER_M into it), the lowest of each line's highest ground (a
+        breach narrower than the face is taken as the face's width);
+      - without it (#125), found on the ground: a step mostly of ground
+        outside the area lying DROP_M or more below the bank passed, with a
+        channel's line within NEAR_M (which takes a tract's own low ground
+        for water where a schematic line lies over it);
     - Manning's n, one value over the ground.
 
     `channels`: dicts with `line`, `half_width` (m), `up` and `down` nodes."""
-    if abs(ground.dlon * KX - ground.dlat * KY) > 0.01 * ground.dlat * KY:
-        raise ValueError("the ground's cells are not square at the blocks' scale (square_cells)")
+    kx = ground.kx
+    if abs(ground.dlon * kx - ground.dlat * KY) > 0.01 * ground.dlat * KY:
+        raise ValueError("the ground's cells are not square at its latitude (square_cells)")
     m = max(1, round(dx / (ground.dlat * KY)))
     dx_m = m * ground.dlat * KY
     zs, ar = ground.z[::-1], area[::-1]  # rows from south to north
+    wet = None if water is None else water[::-1]
     ny, nx = zs.shape[0] // m, zs.shape[1] // m
     south = ground.north - zs.shape[0] * ground.dlat
     cells_in = np.zeros((ny, nx), dtype=bool)
@@ -421,8 +498,9 @@ def ground_block(ground: Ground, area: np.ndarray, channels: list, dx: float, ma
     lon, lat = ground.centres()
     lon, lat = lon[::-1], lat[::-1]
     reach = max(1, int(round(reach_m / (ground.dlat * KY))))
+    into_steps = max(1, int(round(INTO_WATER_M / (ground.dlat * KY))))
     nearest: dict = {}
-    boxes = [(_line_xy(ch["line"]), ch) for ch in channels]
+    boxes = [(_line_xy(ch["line"], kx), ch) for ch in channels]
     boxes = [(p[:, 0].min(), p[:, 0].max(), p[:, 1].min(), p[:, 1].max(), ch) for p, ch in boxes]
 
     def channel_at(r: int, c: int) -> tuple:
@@ -430,13 +508,13 @@ def ground_block(ground: Ground, area: np.ndarray, channels: list, dx: float, ma
         (its distance to the line less its half-width, m), and that channel's
         nearer end node."""
         if (r, c) not in nearest:
-            x, y = np.array([lon[r, c] * KX]), np.array([lat[r, c] * KY])
+            x, y = np.array([lon[r, c] * kx]), np.array([lat[r, c] * KY])
             best = (np.inf, None)
             for x0, x1, y0, y1, ch in boxes:
                 # A channel whose box lies farther than the best found cannot be nearer.
                 if max(x0 - x[0], x[0] - x1, y0 - y[0], y[0] - y1, 0.0) - ch["half_width"] >= best[0]:
                     continue
-                d, f = _distance_and_along(x, y, ch["line"])
+                d, f = _distance_and_along(x, y, ch["line"], kx)
                 gap = max(0.0, d[0] - ch["half_width"])
                 if gap < best[0]:
                     best = (gap, ch["up"] if f[0] < 0.5 else ch["down"])
@@ -454,30 +532,50 @@ def ground_block(ground: Ground, area: np.ndarray, channels: list, dx: float, ma
                 a, b = i + di, j + dj
                 if 0 <= a < nx and 0 <= b < ny and cells_in[b, a]:
                     continue
-                # Walk out a step (a row or column of the strip) at a time. The
-                # crest is the highest ground passed (a bank may cross the strip
-                # on a slant). Water is a step mostly of ground outside the area
-                # lying DROP_M or more below the crest, with a channel near: the
-                # river beyond a bank, or beyond a levee lowered to a weir (3DEP
-                # flattens water to its surface at the survey). A ditch in the
-                # area is the area's; low ground beyond a levee with no channel
-                # near is walked over. Mapped channel lines may lie well off
-                # their water, so the water is found on the ground.
-                # Water is judged against the bank as most of each step stands
-                # (its 80th percentile), so a few high cells do not make the
-                # area's own ground beyond them look like water.
-                crest, bank, hit = -np.inf, -np.inf, None
-                for strip in _strips(side, i, j, m, reach + m):
-                    strip = [(r, c) for r, c in strip if 0 <= r < rows_all and 0 <= c < cols_all]
+                # Walk out a step (a row or column of the strip) at a time.
+                crest, bank, hit, into = -np.inf, -np.inf, None, None
+                path_top = np.full(m, -np.inf)  # with mapped water: the highest ground on each line of cells so far
+                for strip in _strips(side, i, j, m, reach + m + into_steps):
+                    inside = [(0 <= r < rows_all and 0 <= c < cols_all) for r, c in strip]
+                    strip_all, strip = strip, [rc for rc, ok in zip(strip, inside) if ok]
                     zz = [zs[r, c] for r, c in strip if np.isfinite(zs[r, c])]
                     if not zz:
                         break
-                    low = [(r, c) for r, c in strip if not ar[r, c] and np.isfinite(zs[r, c]) and zs[r, c] <= bank - DROP_M]
-                    if 2 * len(low) > len(strip):
-                        here = low[len(low) // 2]
-                        if channel_at(*here)[0] <= NEAR_M:
-                            hit = here
-                            break
+                    if wet is not None:
+                        # The crest is the lowest way across the bank (#164): of the lines of
+                        # ground cells that reach the water, the lowest of each one's highest
+                        # ground. A gap narrower than the face, such as a breach, is so taken
+                        # as the face's own width; a bank on a slant is crossed by each line.
+                        # Each line is followed INTO_WATER_M into the water, since a mapped
+                        # outline can cover a levee's water side or its crest.
+                        for k, ((r, c), ok) in enumerate(zip(strip_all, inside)):
+                            if ok and np.isfinite(zs[r, c]):
+                                path_top[k] = max(path_top[k], zs[r, c])
+                        on = [(r, c) for r, c in strip if wet[r, c] and not ar[r, c]]
+                        if into is None and 2 * len(on) > len(strip):
+                            into, hit = into_steps, on[len(on) // 2]
+                        if into is not None:
+                            into -= 1
+                            if into < 0:
+                                reached = [k for k, ((r, c), ok) in enumerate(zip(strip_all, inside))
+                                           if ok and wet[r, c] and np.isfinite(path_top[k])]
+                                if reached:
+                                    crest = float(min(path_top[k] for k in reached))
+                                else:
+                                    hit = None
+                                break
+                        continue
+                    else:
+                        # Water on the ground (#125): judged against the bank as most of each step
+                        # stands (its 80th percentile), so a few high cells do not make the area's own
+                        # ground beyond them look like water. A ditch in the area is the area's; low
+                        # ground beyond a levee with no channel near is walked over.
+                        low = [(r, c) for r, c in strip if not ar[r, c] and np.isfinite(zs[r, c]) and zs[r, c] <= bank - DROP_M]
+                        if 2 * len(low) > len(strip):
+                            here = low[len(low) // 2]
+                            if channel_at(*here)[0] <= NEAR_M:
+                                hit = here
+                                break
                     crest = max(crest, max(zz))
                     bank = max(bank, float(np.percentile(zz, 80)))
                 if hit is None or not np.isfinite(crest):
@@ -488,11 +586,12 @@ def ground_block(ground: Ground, area: np.ndarray, channels: list, dx: float, ma
     found = [(node, [f for f, _ in fs], [c for _, c in fs]) for node, fs in sorted(faces_by_node.items())]
     crests = [c for _, _, cs in found for c in cs]
     label = f"{name}: " if name else ""
+    to_water = "the network's mapped water" if wet is not None else "the river"
     banks = (f"{label}{opened} faces on banks to {len(found)} nodes, crests {min(crests):.2f} to {max(crests):.2f} m, "
-             f"the highest 3DEP ground between each face and the river; {closed} edge faces closed") if crests else \
-        f"{label}no bank faces a river within {reach_m:.0f} m"
+             f"the highest ground between each face and {to_water}; {closed} edge faces closed") if crests else \
+        f"{label}no bank faces {to_water} within {reach_m:.0f} m"
     assumptions = [
-        f"{label}{int(cells_in.sum())} cells of {dx_m:.0f} m, each bed the mean of its 3DEP ground (ref:usgs3dep_image)",
+        f"{label}{int(cells_in.sum())} cells of {dx_m:.0f} m, each bed the mean of its ground",
         banks,
         f"{label}each bank face takes its nearest node's level: the level along a channel between its nodes is not drawn",
         f"{label}Manning's n {manning} over the whole ground",

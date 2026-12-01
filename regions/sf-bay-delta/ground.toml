@@ -6,11 +6,27 @@
 # 3DEP ground is read over; the block's cell size; Manning's n over it.
 #
 # Built: python -m fdmr_runner.ground_build regions/sf-bay-delta --grid <DWR's
-# grid shapefiles, dsm2.toml grid> --tidefile <a HYDRO tidefile>
+# grid shapefiles, dsm2.toml grid> (--tidefile <a HYDRO tidefile> | --study <a
+# study's hydro.inp>)
 #
 # Not yet part of the published model: the Delta's published flows are HYDRO's,
 # and our solver (which carries these blocks) runs beside it (#126). Tested on
 # the February 2025 flood (tools/validation/flooded_ground).
+
+# The ground: USGS 3DEP's bare earth (fdmr_runner.ground_build GROUND).
+ground = "usgs3dep"
+# The network's water (#164): USGS NHD High Resolution's open water, drawn as
+# outlines (rivers, canals, lakes; fdmr_plugins.flooded.ground MAPPED_WATER),
+# the pieces reaching DWR's channels. A bank's crest is the highest 3DEP ground
+# between the area and that water. DWR's schematic channel lines lie up to
+# about 150 m off their water, over tracts' own ground in places, so the water
+# is not taken from them (tools/validation/flooded_ground/README.md).
+water = "nhd"
+# m NAVD88: the level DWR's channel widths are read at when built from the
+# study's sections (--study): Benson's Ferry's mean stage over the dry autumn
+# of 2024, 1 September to 30 November, 1.46 m (CDEC BEN hourly, ref:cdec, read
+# 30 Nov 2026). The widths only choose each bank face's nearer channel end.
+width_level = 1.46
 
 # McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and
 # Snodgrass Slough: ground near 0 to 1.8 m NAVD88 in 3DEP, ringed by levees of
@@ -27,3 +43,44 @@ box = [-121.56, 38.19, -121.40, 38.30]
 dx = 100.0
 manning = 0.035
 manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). Not measured for the tract: its cover in February 2025 is not mapped here."
+
+# The tracts round McCormack-Williamson Tract (#164): ground behind levees
+# beside the Mokelumne below the Cosumnes, its forks and Snodgrass Slough. None
+# flooded over a bank in February 2025, when Benson's Ferry peaked at 3.68 m
+# NAVD88: the radar (OPERA DSWx-S1) saw no new water on them beyond fields wet
+# before the flood (tools/validation/flooded_ground/README.md). Each seed is on
+# the tract's own ground in 3DEP and each `top` a level between its floor and
+# its levees' crests, so the area is the tract's ground; Manning's n as for
+# McCormack-Williamson Tract.
+
+# New Hope Tract: between the Mokelumne below the Cosumnes (north), its South
+# Fork (west), DWR's channel 350 (south) and Interstate 5 (east).
+[[area]]
+name = "new_hope"
+seed = [-121.465, 38.225]
+top = 3.0
+box = [-121.58, 38.15, -121.38, 38.32]
+dx = 100.0
+manning = 0.035
+manning_source = "As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050)."
+
+# The ground north of the Mokelumne below the Cosumnes, between it, DWR's
+# channels 552 and 553 (north) and Interstate 5 (east).
+[[area]]
+name = "north_of_mokelumne"
+seed = [-121.455, 38.268]
+top = 3.0
+box = [-121.58, 38.15, -121.38, 38.32]
+dx = 100.0
+manning = 0.035
+manning_source = "As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050)."
+
+# The ground west of Snodgrass Slough, between it and the Sacramento River.
+[[area]]
+name = "west_of_snodgrass"
+seed = [-121.512, 38.256]
+top = 3.0
+box = [-121.58, 38.15, -121.38, 38.32]
+dx = 100.0
+manning = 0.035
+manning_source = "As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050)."
