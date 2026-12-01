@@ -31,6 +31,7 @@ filtered (Godin's filter, [godin1972](../references.md#godin1972)) and raw are r
 | [bd-ledger](#bd-ledger) | forecasts | flow, temperature, conductance, salinity and SSC at 89 check points, by lead day 1 to 15, against persistence | yes in time: each prediction is scored against readings taken after it was made. At lead 0 a station that feeds a correction (river temperature, the Bay's) is not held out | the ledger's last 30 days, live and hindcast cycles apart | [tools/validation/snapshots/sf-bay-delta.json](../../tools/validation/snapshots/sf-bay-delta.json) |
 | [bd-station-checks](#bd-station-checks) | tidal network, Bay mesh, river routing | each cycle's own checks: Delta flows and net flows, EC, temperature, SSC; the Bay's levels and salinity; river temperature | DSM2 and NOAA's forecast are run as their makers calibrated them, not fitted to these stations. River temperature is also scored left out: corrected from the other stations alone (left_out_*). The Bay's corrected fields use the stations they are checked at, so those are in sample | the last 14 days, each cycle | [tools/validation/snapshots/sf-bay-delta.json](../../tools/validation/snapshots/sf-bay-delta.json) |
 | [bd-experiments](#bd-experiments) | tidal network | EC and net flow (daily means) with and without four gate and barrier operations | the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, [dwr2022dsm2cal](../references.md#dwr2022dsm2cal)); 2015 is inside it | 2015, 2018, 2021 and 2023, half a year to a year each | [tools/validation/snapshots/sf-bay-delta.json](../../tools/validation/snapshots/sf-bay-delta.json) |
+| [bd-dye-backtrace-1997](#bd-dye-backtrace-1997) | tidal network | a dye release traced back from the stations that saw it (#196): when the water traced back passed the release place, and where it was at the release time, against the documented release; and the dye's arrival carried forward | yes: nothing was fitted to the release; the bars (a fifth of each station's travel time and distance) were set before the run | 28 April to 3 May 1997 | [tools/validation/backtrace/README.md](../../tools/validation/backtrace/README.md) |
 | [bd-channel-hinge](#bd-channel-hinge) | river routing | velocity and top width at USGS gauges, from the fitted channel shapes | the last two years of measurements; fitted on the ten before | twelve years per gauge | [tools/validation/channel_hinge/results.md](../../tools/validation/channel_hinge/results.md) |
 | [bd-bay-layers](#bd-bay-layers) | Bay mesh | salinity and temperature through the water column | yes: the profiles are not used by any correction | see the notes | [tools/validation/bay_layers/README.md](../../tools/validation/bay_layers/README.md) |
 | [bd-blooms](#bd-blooms) | forecasts | the bloom forecast's classes against cyanobacteria surveys | yes: the class boundaries come from the literature, not these data | 2007-2021 | [tools/validation/blooms/results.md](../../tools/validation/blooms/results.md) |
@@ -444,6 +445,17 @@ The cycle of 2026-11-29T18:15Z, as it published its checks (differences as each 
 | CSE | ec | 183 | 446 | 690 | 536 | 0.967 | 0.889 | 0.971 |
 | SSI | ec | 183 | 321 | 386 | 331 | 0.971 | 0.780 | 0.951 |
 | RVB | ec | 183 | 6.125 | 45.3 | 22.6 | 0.886 | -3.146 | 0.709 |
+
+### bd-dye-backtrace-1997
+
+- **Tests:** tidal network: a dye release traced back from the stations that saw it (#196): when the water traced back passed the release place, and where it was at the release time, against the documented release; and the dye's arrival carried forward.
+- **Data:** USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River ([oltmann1998dye](../references.md#oltmann1998dye)); DWR's historical DSM2 inputs for 1997 ([dwr2023dsm2input](../references.md#dwr2023dsm2input)).
+- **Held out:** yes: nothing was fitted to the release; the bars (a fifth of each station's travel time and distance) were set before the run.
+- **Period:** 28 April to 3 May 1997.
+- **Run:** python tools/validation/backtrace/oltmann_1997.py REGION WORK (runner; README.md).
+- **Results:** [tools/validation/backtrace/README.md](../../tools/validation/backtrace/README.md).
+
+Results kept as prose in [tools/validation/backtrace/README.md](../../tools/validation/backtrace/README.md); not yet in the standard measures.
 
 ### bd-channel-hinge
 

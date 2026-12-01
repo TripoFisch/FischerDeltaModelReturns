@@ -1068,6 +1068,168 @@ fn add_one(
     t.add_release_in(r, v)
 }
 
+/// Parcels in a channel network (`fdmr_compute::network::NetworkTracer`), the
+/// browser's network engine, forward or back in time, for runs on the runner
+/// (a documented release traced back from the stations that saw it, #196).
+/// Built as the browser builds it from a network reach's geometry: each
+/// channel's upstream and downstream junction (indices) and length (m), the
+/// junction count, the sea junctions, the pool count, and each link's pool
+/// and junction. `dispersion` in m²/s. A conservative tracer: no weathering.
+#[pyclass(unsendable)]
+struct NetworkParcels {
+    t: fdmr_compute::network::NetworkTracer,
+    length: Vec<f64>,
+}
+
+#[pymethods]
+impl NetworkParcels {
+    #[new]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        up: Vec<usize>,
+        down: Vec<usize>,
+        length: Vec<f64>,
+        nodes: usize,
+        sea: Vec<usize>,
+        pools: usize,
+        link_pool: Vec<usize>,
+        link_node: Vec<usize>,
+        start_time: f64,
+        seed: u64,
+        dispersion: f64,
+    ) -> PyResult<Self> {
+        if up.len() != down.len() || up.len() != length.len() || link_pool.len() != link_node.len()
+        {
+            return Err(PyValueError::new_err(
+                "one up, down and length per channel; one pool and junction per link",
+            ));
+        }
+        if up
+            .iter()
+            .chain(&down)
+            .chain(&sea)
+            .chain(&link_node)
+            .any(|&n| n >= nodes)
+            || link_pool.iter().any(|&q| q >= pools)
+        {
+            return Err(PyValueError::new_err("a junction or pool out of range"));
+        }
+        let topo = fdmr_compute::network::Topology {
+            up,
+            down,
+            length: length.clone(),
+            nodes,
+            sea,
+            pools,
+            link_pool,
+            link_node,
+        };
+        Ok(Self {
+            t: fdmr_compute::network::NetworkTracer::new(topo, start_time, seed, dispersion),
+            length,
+        })
+    }
+
+    /// Load one day's channel file (`<day>.fdf`), from its path.
+    fn load_channels(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_channels(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Load one day's junction and pool file (`<day>.nodes.fdf`), from its path.
+    fn load_nodes(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_nodes(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Load one day's link file (`<day>.links.fdf`), from its path.
+    fn load_links(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_links(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Release `mass` as `parcels` parcels in channel `channel` at `fraction`
+    /// along it (0 its upstream junction), all at `start` (s), unless
+    /// `duration` (s) spreads them.
+    #[pyo3(signature = (channel, fraction, start, mass, parcels, duration = 0.0))]
+    fn add_release(
+        &mut self,
+        channel: usize,
+        fraction: f64,
+        start: f64,
+        mass: f64,
+        parcels: usize,
+        duration: f64,
+    ) -> PyResult<()> {
+        let Some(&length) = self.length.get(channel) else {
+            return Err(PyValueError::new_err("no such channel"));
+        };
+        self.t.add_release(fdmr_compute::network::NetRelease {
+            at: fdmr_compute::network::Place::Channel(channel, fraction.clamp(0.0, 1.0) * length),
+            start,
+            duration,
+            mass,
+            weathering: fdmr_compute::Weathering::default(),
+            parcels,
+        });
+        Ok(())
+    }
+
+    fn set_time(&mut self, t: f64) {
+        self.t.set_time(t);
+    }
+
+    fn time(&self) -> f64 {
+        self.t.time()
+    }
+
+    /// Run forward to `t`.
+    fn step_to(&mut self, t: f64) {
+        self.t.step_to(t);
+    }
+
+    /// Run back in time to `t` (`fdmr_compute::backtrace`).
+    fn step_back_to(&mut self, t: f64) {
+        self.t.step_back_to(t);
+    }
+
+    /// The parcels in the water: each one's channel (pools follow the
+    /// channels: channels + pool) and fraction along it.
+    fn parcels(&self) -> (Vec<u32>, Vec<f32>) {
+        self.t.parcels()
+    }
+
+    /// The parcels traced back to a source since the last call, each as
+    /// (junction or pool, the number of junctions plus the pool's index; -1
+    /// the sea), the time it got there (s), and its mass. Forward, the
+    /// parcels that left by an export or the sea are not listed here.
+    fn came_from(&mut self) -> Vec<(i64, f64, f64)> {
+        use fdmr_compute::backtrace::Source;
+        self.t
+            .take_came_from()
+            .into_iter()
+            .map(|a| {
+                let at = match a.source {
+                    Source::Inflow(i) => i64::try_from(i).unwrap_or(i64::MAX),
+                    Source::Sea => -1,
+                };
+                (at, a.t, a.mass)
+            })
+            .collect()
+    }
+
+    /// The mass of the parcels in the water.
+    fn mass_in_water(&self) -> f64 {
+        self.t.mass_in_water()
+    }
+}
+
 /// Parcels on several mesh reaches joined edge to edge, run together as the
 /// browser runs them (`fdmr_compute::Region`): water that crosses a join
 /// carries on in the next mesh and can come back (issue #161). Each mesh is
@@ -1620,6 +1782,7 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<SaintVenant>()?;
     m.add_class::<MeshParcels>()?;
     m.add_class::<RegionParcels>()?;
+    m.add_class::<NetworkParcels>()?;
     m.add_function(wrap_pyfunction!(gate_device_flow, m)?)?;
     #[cfg(feature = "layered")]
     m.add_class::<PyLayered>()?;

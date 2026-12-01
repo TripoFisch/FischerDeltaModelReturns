@@ -136,6 +136,18 @@ results = "tools/validation/snapshots/sf-bay-delta.json"
 render = "experiments"
 
 [[check]]
+id = "bd-dye-backtrace-1997"
+region = "sf-bay-delta"
+kind = "tidal network"
+quantity = "a dye release traced back from the stations that saw it (#196): when the water traced back passed the release place, and where it was at the release time, against the documented release; and the dye's arrival carried forward"
+data = "USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr2023dsm2input)"
+held_out = "yes: nothing was fitted to the release; the bars (a fifth of each station's travel time and distance) were set before the run"
+period = "28 April to 3 May 1997"
+run = "python tools/validation/backtrace/oltmann_1997.py REGION WORK (runner; README.md)"
+results = "tools/validation/backtrace/README.md"
+render = "notes"
+
+[[check]]
 id = "bd-channel-hinge"
 region = "sf-bay-delta"
 kind = "river routing"
