@@ -1,8 +1,35 @@
-# The two-layer salt-wedge block: design
+# The layered salt-wedge block: design and prototype
 
-A design for the first two-layer block, an `estuary-1d-layered` block (contract section 6), tried on the Rhine-Meuse's Nieuwe Waterweg and Nieuwe Maas and then brought to the Bay-Delta (#179, the owner's decision of 1 Dec 2026). Nothing here runs yet. The data to test it are listed in section 10, with the script that fetches them.
+The first layered block, an `estuary-1d-layered` block (contract section 6), tried on the Rhine-Meuse's Nieuwe Waterweg and Nieuwe Maas and then brought to the Bay-Delta (#179, the owner's decision of 1 Dec 2026). The data to test it are listed in section 10, with the script that fetches them.
 
-Status: a design for the owner to settle. The open questions are in section 12. No prototype has been written: the choice of numerics (section 7) and its coupling to the network depend on questions 1 to 3.
+Status, 1 Dec 2026:
+- the owner has answered the open questions (section 0);
+- the block is built for any number of layers in the Rust solver, behind the feature `layered` (`fdmr_math::layered`);
+- it is coupled to the network in Python (`fdmr_plugins.layered`);
+- it has been run with 2 and 3 layers against the single-layer network (section 8, `tools/validation/salt_wedge/experiment.py`).
+
+It is not part of the published model.
+
+## 0. Decisions, 1 Dec 2026
+
+The owner's, through the 2.0 planning session:
+
+1. **Layers.** A three-layer form (bottom, middle, surface) is compared with two layers, because the wind can make the surface behave differently. The block takes any number of layers as a parameter, and the wind pushes its top layer (KNMI's hourly wind at Hoek van Holland). Two and three layers are compared on the same data, against Rijkswaterstaat's sensors at their own levels, with windy days scored apart.
+2. **Time step.** The block steps on its own short explicit step beside the network's 300 s step. It is coupled at the ports and iterated, so the water and salt crossing agree each network step (section 7). This is revisited only if the coupling misbehaves.
+3. **Friction and mixing.** Constants per block first, then experiments:
+   - first checked against the analytic arrested wedge (section 4); against Sargent and Jirka's laboratory wedges if that paper arrives;
+   - set on some years and scored on others, so the score stays a held-out test;
+   - later compared with Richardson-number laws.
+4. **The cut.** Decided from the data: cut where the water is mixed top to bottom (bottom/top ratio near 1) on nearly all days, by Rijkswaterstaat's sensors per station. Both cut points (Kinderdijk and below Rotterdam) are also run and compared. The rule and its result are in section 5.
+5. **Papers.** Arita and Jirka (1987, I and II), Sargent and Jirka (1987) and Ellison and Turner (1959) cannot be obtained, even by mail. Their laws are used only as open sources quote them, and each is cited so (section 4a). Fischer et al. (1979) will come later as page photos of the estuaries and reservoirs chapters, for a later pass.
+
+Our choices on the other open questions (section 12):
+
+- **Sublayers:** the block takes N layers. Fischer's sublayers (question 5) are the same idea, so no separate sublayer scheme.
+- **Port basins:** left out of the first runs, as the network leaves them out, so the layered and single-layer runs differ only in the layering. Adding them is the next experiment (question 7).
+- **Botlek:** one junction cell, so the surface and every interface have one level there (question 9).
+- **The sea's layers:** split midway between Hoek van Holland's sensors. The lowest layer takes the deepest sensor's (9 m below NAP) reading (question 10).
+- **Rijkswaterstaat or Deltares:** not yet asked for ship profiles. The fixed sensors are enough for the first comparison (question 11).
 
 ## 1. Why
 
@@ -66,7 +93,7 @@ Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-la
 
 ## 4. The equations
 
-Two layers along a channel. The **upper layer** (1) is the river's water with what it has entrained. The **lower layer** (2) is the wedge. Distance x runs along the channel; t is time.
+Two layers along a channel. The **upper layer** (1) is the river's water with what it has entrained. The **lower layer** (2) is the wedge. Distance x runs along the channel; t is time. The equations are written for two layers. The block carries them to N, as `fdmr_math::layered` states them: each interface has its own stress, entrainment and exchange, and each layer is pushed by the pressure at its own level.
 
 Per layer k:
 - A_k: its cross-sectional area;
@@ -115,6 +142,7 @@ Both densities vary with x and t, since entrainment and mixing change the layers
 - **w_e** moves water up and with it the lower layer's salt (Fischer's entrainment).
 - **k_s** is an exchange velocity that moves salt both ways without moving water: the mixing that leaves Lekhaven's lower sensor at about 1.5 times the upper one rather than at the sea's salinity.
 - With k_s = 0 the lower layer keeps the sea's salinity, Fischer's assumption (p. 5). Total salt is conserved by both terms.
+- **The wind** pushes the top layer: τ_w = ρ_air C_D |W| W along the channel, with Wu's drag coefficient, C_D = (0.8 + 0.065 W) × 10⁻³ (1982, ref:wu1982wind), as the flooded-area block takes it (`fdmr_math::shallow2d`). The wind is KNMI's hourly mean at Hoek van Holland (station 330, its anemometer 11.9 m up, ref:knmi_uurgegevens), not moved to 10 m.
 - K_k is each layer's along-channel dispersion. In the first version it is the network's law (QUAL's λ|Q|/dx, per layer).
 
 **The laws for w_e, k_s and c_i** are the block's open physics. No law for any of the three is established for a real estuary: Fischer said so of entrainment (p. 3), and Krvavica et al. had to fit c_i. The first version takes each as a constant per block, fitted on a training fortnight and judged on the next, as the network's Manning's n and dispersion length are:
@@ -125,7 +153,9 @@ Both densities vary with x and t, since entrainment and mixing change the layers
 | `entrainment-velocity` | w_e = E \|Δu\| | E fitted; the Duwamish's w_e was 9e-6 to 3e-5 m/s (Part II, p. 17) | ref:fischer1975pp917 |
 | `interfacial-salt-exchange` | k_s, a constant | fitted | (FDMR: Lekhaven's profiles) |
 
-Laws that depend on the layers' Richardson or Froude number are candidates once read: Ellison and Turner (1959, ref:ellison1959), and Arita and Jirka (1987, ref:arita1987), whose part I is titled for exactly these two laws. Both are behind paywalls and not yet read (question 6).
+Laws that depend on the layers' Richardson, Froude or Reynolds numbers are candidates, scored beside the constants (section 4a). Ellison and Turner (1959, ref:ellison1959) and Arita and Jirka (1987, ref:arita1987) cannot be obtained. Arita and Jirka's friction law is used as Krvavica et al. 2016 quote it.
+
+**Entrainment's momentum.** Krvavica et al. (2016, eqs. 17-18, p. 9-10, ref:krvavica2016efm) print +w_e u1 B_i in the upper layer's momentum and −w_e u2 B_i in the lower's, so the pair is not conserved between the layers. The block uses +w_e u2 B_i and −w_e u2 B_i: the entrained water arrives with the lower layer's velocity, and the two layers' momentum together is unchanged.
 
 **The toe.** Where the lower layer thins below a set thickness, the cell holds the upper layer alone. Its lower velocity is set to zero and its lower volume is kept, so mass is conserved. The lower layer's front advances only once it is thicker than the bed's step to the next cell (Krvavica et al., eqs. 27-28, p. 53, after Castro et al. 2005). The toe is then the last cell with a lower layer. It moves because the equations move it, not because a curve says so as in Fischer's model.
 
@@ -135,9 +165,69 @@ Laws that depend on the layers' Richardson or Froude number are candidates once 
 
 Adding friction in only those cells (Castro et al. 2011, in Krvavica et al., p. 53) is the numerical alternative. It keeps the system hyperbolic but mixes nothing, and Lekhaven's sensors show that the layers do mix.
 
+### 4a. Closure laws from the open literature
+
+**What the analytic and laboratory checks can and cannot show.** Krvavica et al. (2016, ref:krvavica2016efm) studied the Rječina's wedge in 22 steady surveys:
+- Schijf and Schönfeld's closed-form length overpredicted the field wedge by orders of magnitude, since it assumes a flat bed at the mouth's depth throughout (p. 14);
+- the single interface equation underestimated the interface's slope and cannot follow the bed or the width (p. 14);
+- with λi fitted per survey on the real sections, the two-layer equations matched the interface's depth to a mean RMSE of 0.11 m (pp. 14-15);
+- none of the published friction laws predicted the fitted λi (pp. 23-24).
+
+So the arrested wedge (below), and Sargent and Jirka's laboratory wedges if they ever come, verify the code only. Friction and entrainment are validated only against field data: Rijkswaterstaat's sensors, and ship profiles where there are any. The block carries the real bed and sections for that reason.
+
+**Field values of the interfacial friction**, a constant to start from:
+
+| Estuary | λi | Source |
+|---|---|---|
+| Rječina (microtidal), 22 surveys | 7.0e-5 to 1.6e-3 | Krvavica et al. 2016, Table 2, p. 16 |
+| Glomma | 1.1e-4 to 2.7e-4 (profile fits); (4.2 ± 1.4)e-4 (Reynolds stress) | Sørgård, Martinsen and Aas 1990, abstract (ref:sorgard1990) |
+| Fraser (macrotidal) | 5e-4 | MacDonald and Geyer 2004 (ref:macdonald2004), as quoted in Krvavica et al. 2016, p. 22 |
+| Jadro | 2e-3 | as quoted in Krvavica et al. 2016, p. 22 |
+
+The Nieuwe Waterweg is macrotidal, like the Fraser. The experiment starts at λi = 5e-4 and searches 1e-4, 5e-4 and 2e-3 (section 8).
+
+**Candidate laws.** Each is refitted or scored against the Rječina's 22 surveys by `tools/validation/salt_wedge/rjecina.py`. The two tables are kept as cited data in `rjecina_tables.json`, transcribed from the paper's pages; the transcription agrees with λi = (u*/Δu)² on every row to the table's rounding, 9% at most. The refits are in log space, with R² that of log E or log λi; the results are in `rjecina_fits.json`. The definitions, as Krvavica et al. give them (eqs. 2-5, pp. 3-4), are:
+- Re = u1 R1/ν, with R1 the upper layer's hydraulic radius;
+- Fd = u1/√(g' h1);
+- bulk Ri = g' h1/Δu²;
+- E = w_e/Δu.
+
+| Law | Form | On the Rječina |
+|---|---|---|
+| Grubert 1990 (ref:grubert1990), as quoted in Krvavica et al. 2016, p. 19 | E = 2.4 λ^(3/2)/Ri, λ = (2λi + λb)/2, valid 3.5 < Ri < 20 | half the observed E (median ratio 0.51); no skill in log E |
+| Krvavica et al.'s eq. 32 (p. 20), refitted | E = c Ri⁻² λ^(5/2) | c = 7.8e3, R² 0.63 (theirs 0.66) |
+| Stratification over shear (Krvavica et al., Fig. 11, p. 19), refitted | E = c (N²/(u*²/ν)²)^b, u*² = λi Δu² | c = 4.1e-5, b = −0.19, R² 0.74 (theirs 0.84, on other axes) |
+| Arita and Jirka 1987 (ref:arita1987), as quoted in Krvavica et al. 2016, eqs. 29-30, p. 15 | λi = 0.076 (1 − Ri/√(Ri² + 0.25²)) + (2/Re)(z1/δu), with δu/z1 = (500/Re)^½ + 0.25/√(Ri² + 0.25²) [1 − (500/Re)^½] | 1.8e-4 to 3.8e-4, half the fitted λi (median ratio 0.49); the authors state 5-8e-4 for this range (p. 21); no skill in log λi |
+| Krvavica et al.'s eq. 33 (p. 21), refitted | λi = c (Re Ri³)^0.9 | c = 1.8e-10, R² 0.78 (theirs 0.82); with the exponent free, 1.32 and R² 0.87. A site fit over a narrow Ri |
+| λi tied to E | λi = 2E (Arita and Jirka, as quoted, p. 21) | λi/E median 2.6 (1.1 to 11.5); Krvavica et al. give 2.8 |
+
+Two cautions carry over:
+- **Entrainment's response to the river's flow.** On the Rječina, entrainment rose with the river's flow. In tidal wedges a high flow damps tidal mixing instead (Krvavica et al., p. 17). So the Rječina's trend is not carried over: the Nieuwe Waterweg's entrainment is scored by discharge, and by ebb and flood.
+- **Which shear drives mixing.** In the Columbia, interfacial shear drove mixing on the ebb and bed shear on the flood (as quoted, p. 20). So a law for this estuary keeps the bed's stress in, as λ = (2λi + λb)/2 does.
+
+Cenedese and Adduce's law (2010, ref:cenedese2010; quoted as Krvavica et al.'s eq. 31, p. 18) is a candidate once its C(Re) is read. The Ellison-Turner form is not used until an open source states it with its constants.
+
+**Three layers: prior art and what the middle layer is.**
+- Krvavica et al. trace the two-layer line from Schijf and Schönfeld to "a three-layer model by including the interfacial layer" (p. 3). They close by asking for multilayer models where the interfacial layer grows at higher flows (p. 24).
+- That three-layer model is Sørgård's (1991, ref:sorgard1991): a fresh upper layer, a homogeneous saline lower layer and a mixing layer between them that thickens seaward, with wind, interfacial, bed and wall stress. Its interfacial stress had to be lowered once the mixing layer was in (its abstract).
+- In the laboratory, the centre of the shear layer lies above the density interface, the offset shrinking downstream (Yang, Tedford and Lawrence 2019, ref:yang2019wedge, abstract).
+
+So the owner's three-layer form has a physical reading: the middle layer is the shear and mixing layer between the zero-velocity line and the density interface. That gives the two forms different closures to compare:
+- **Two layers:** a bulk law (Grubert's, or the refitted eq. 32) from Ri and λ alone.
+- **Three layers:** the middle layer's thickness δ is the interfacial layer's. That makes possible:
+  - laws that need the interface's own stratification, such as the stratification-over-shear law, the best of those refitted above;
+  - Grubert's switch between one-way entrainment and two-way turbulent exchange at a shear-layer Richardson number Riδ = g' δ/Δu² of 1.2 (as quoted in Krvavica et al., p. 4);
+  - a marginal-stability closure, setting δ so that g' δ/Δu² ≈ 0.25 while mixing is active. In the Connecticut River's ebb mixing layer, the median gradient Richardson number was 0.25 (Holleman, Geyer and Ralston 2016, ref:holleman2016, abstract).
+
+The first runs (section 8) use the same constant laws for both, so the comparison isolates the layering. The laws above are the next runs.
+
+**Numerical mixing.** In a 3D model of the Connecticut River's wedge, numerical mixing was half to two thirds of the total (Ralston et al. 2017, ref:ralston2017mixing, abstract). The block carries salt along each layer first-order upwind, so it mixes numerically along the channel. Across an interface it moves salt only by its laws (entrainment, exchange, instability mixing). With those off, a tide sloshing two layers over an uneven bed for a day leaves each layer's salinity unchanged to round-off (`no_salt_crosses_an_interface_unless_a_law_moves_it`). So every unit of salt the block mixes between layers is a law's, and none is the scheme's.
+
+Not yet measured: how much the first-order smearing along each layer adds to the salt's reach, by halving the cells on the network's fortnights.
+
 ### The arrested wedge: the analytic check
 
-Take a flat, rectangular channel of depth H, the lower layer at rest, no entrainment, and a river's flow per unit width q. Then F0² = q² / (εgH³) is the densimetric Froude number of the river's flow over the full depth. The upper layer is critical at the mouth, h1 = H F0^(2/3) there (Schijf and Schönfeld, p. 324). Combining the two layers' momentum, with the surface's own slope left out (a rigid lid):
+Take a flat, rectangular channel of depth H, the lower layer at rest, no entrainment, and a river's flow per unit width q. Then F0² = q² / (εgH³) is the densimetric Froude number of the river's flow over the full depth. The upper layer is critical at the mouth, h1 = H F0^(2/3) there (Schijf and Schönfeld, p. 324). Combining the two layers' momentum, with the surface's own slope left out (a rigid lid; derived here, FDMR, 30 Nov 2026):
 
     dh1/dx = − c_i F1² H / (h2 (1 − F1²)),   F1² = q² / (εg h1³)
 
@@ -147,7 +237,18 @@ Integrated from the mouth to the toe, the wedge's length is
 
 This is Schijf and Schönfeld's (p. 324), with C_i² / g = 1 / (4 c_i). It is zero at F0 = 1, where the wedge is expelled.
 
-With the free surface kept, integrating the two momentum equations numerically (FDMR, 30 Nov 2026) gives a length within 0.6% of this for ε up to 0.0244 and F0 from 0.1 to 0.4. Our case: H = 16 m, ε = 0.0244 (Krvavica et al.'s r = 0.9756, p. 54), c_i = 1e-3 (their arrested-wedge test, p. 54), F0 = 0.2. Then L = 15 543 m, and 15 493 m with the surface kept. A prototype must give this length within 2% on a 100 m grid.
+**With the surface kept, the wedge is longer.** The closed form leaves out the surface's own slope. Kept, and with the depth held at the mouth, the surface rises landward along the wedge, so the toe stands in deeper water. Integrating Schijf and Schönfeld's two equations numerically (FDMR, 1 Dec 2026), at H = 16 m, F0 = 0.2 and c_i = 1e-3, the wedge is longer than the closed form by:
+- 3.2% for sea water of salinity 33 (ε = 0.025);
+- 1.5% for salinity 15;
+- 0.8% for salinity 8 (ε = 0.0062).
+
+An earlier check here held the depth at the toe instead, and found the opposite sign; the mouth is where the block's sea port holds the level.
+
+**The block's test** (`an_arrested_wedge_is_as_long_as_schijf_and_schonfeld_say`) uses salinity 8, F0 = 0.2, c_i = 1e-3 and H = 16 m. The closed form gives L = 15 543 m. On 100 m cells the block's toe (where the wedge is 1% of the depth) stands at 15 650 m, +0.7%. Where the wedge is a fifth of the depth, the block gives 10 750 m against the closed form's 10 608 m, +1.3%. The river's layer at the mouth is 5.84 m thick against the critical 5.47 m. The test holds the toe within 2% and the profile within 3%.
+
+At salinity 33, the closed form is not the right yardstick (it is 3.2% short of its own equations). Against the numerical integration with the surface kept, the block is within 0.1% at the toe and within 1% at every point of the profile. Halving the cells to 50 m changes the toe by less than 0.5%.
+
+The test's channel is wide (5 km), so its banks hold the river's layer by nothing worth counting. Bed friction (n = 0.025) damps the wedge's settling without changing its final length, since the wedge is still once settled. The sea port holds the river's layer at its critical thickness, Schijf and Schönfeld's condition at the mouth.
 
 ## 5. The block in the network
 
@@ -161,6 +262,28 @@ The block takes the channels the wedge reaches out of the network, carved as #17
 That is 51.7 km and one junction inside the block, at Botlek.
 
 The cuts are at existing network nodes (Kinderdijk and the Spui's top), so each port is "at a node" (#178), and the network's remaining channels are unchanged. #178's rule for placing them: a cut is placed upstream of the salt's historical drought maximum, so that no what-if pushes the wedge past it. What must stay inside is the *lower layer*. Salt in the upper layer crosses a single-layer seam correctly. Salt reached Kinderdijk (41 km) in Nov 2026 (95th percentile 1761 mg/L). Kinderdijk measures at one depth only, so its record cannot say whether that salt came as a wedge. Brienenoord's bridge (34.5 km) measures at two depths since 1985 and Lekhaven (24.5 km) at three since 1995 (section 10). In Aug 2022 Brienenoord's two sensors differed little (section 2): by then the salt was mostly mixed through the depth. So a lower layer reaching Kinderdijk is unlikely. Those two records, drought by drought, are the test of where the lower layer ends. If a what-if takes it past Kinderdijk, the cut moves up the Lek and the Noord (question 8).
+
+### The cut, from the data
+
+**The rule** (the owner's, item 4 of section 0), made exact:
+- a day is mixed top to bottom when the day's median, over readings taken at the same moment, of the deepest sensor's chloride over the shallowest's is at most 1.1;
+- a day counts with at least 72 paired readings (half a day's);
+- the cut goes where the water is mixed on at least 95% of days, June to October.
+
+The 1.1 and the 95% are FDMR's choices. `experiment.py cut` computes it, and its results are in `tools/validation/salt_wedge/results.json`.
+
+| Station (km from Hoek van Holland) | 2018: days, share mixed, median ratio | 2022: days, share mixed, median ratio |
+|---|---|---|
+| Hoek van Holland (0) | no record at two levels | 79, 0%, 1.58 |
+| Spijkenisse, Oude Maas bridge (21.0) | 87, 39%, 1.16 | 52, 4%, 1.39 |
+| Rotterdam, Lekhaven (24.5) | 37, 8%, 1.17 | 149, 7%, 1.18 |
+| Rotterdam, Brienenoordbrug (34.5) | 153, 92%, 1.05 | 124, 100%, 1.03 |
+
+**The result.** Brienenoord's bridge is the first station landward where the water is mixed on nearly all days: 96% of the two summers' 277 days together. Lekhaven, 10 km seaward, is mixed on fewer than one day in ten. So the data put the cut at Brienenoord, 34.5 km, "below Rotterdam" in the owner's words; the Kinderdijk node, 40.4 km, is the other run.
+
+On the Oude Maas, the Spijkenisse bridge is layered on most days and no station further up measures at two levels. So the cut stays at the Spui's top, 28.2 km.
+
+The experiment's runs at both cuts are scored on the same stations (section 8). Brienenoord's sensors then lie in the network at the Brienenoord cut, and in the block at the Kinderdijk cut.
 
 ### Its descriptor
 
@@ -240,15 +363,23 @@ At Hoek van Holland:
 
 ## 7. Numerics
 
-### The scheme
+### The scheme, as built
 
-The block uses an explicit finite-volume scheme on the two-layer system: Castro et al.'s Q-scheme (2004), as Krvavica et al. implement it with bed, bank and interfacial stress (2017, eqs. 11-25).
-- It treats the terms by which each layer's pressure acts on the other at the cell faces, with the fluxes: the coupling Castro et al. solved for two layers (2001, through Krvavica et al., p. 50).
-- Its source terms are upwinded, so water at rest stays at rest over an uneven bed (the C-property).
-- It is first order, and second order at steady state.
-- Its Roe matrix is decomposed numerically at each face (4 by 4). A closed form exists (Krvavica, Tuhtan and Jelenić 2018, ref:krvavica2018roe, not read) if that proves slow.
+The design first chose Castro et al.'s Q-scheme (2004), as Krvavica et al. implement it (2017, eqs. 11-25). With N layers it needs a 2N by 2N Roe matrix decomposed at every face and step, and its eigenvalues turn complex wherever the layers' shear is strong (Krvavica et al., p. 53).
 
-The salt in each layer is advected on the layer's own face fluxes. The scheme is the network's transport scheme: flux-limited (van Leer's limiter in Sweby's form, ref:vanleer1974, ref:sweby1984) with QUAL's dispersion per layer. Entrainment and exchange are applied cell by cell in the step.
+So the block uses instead the scheme of our own flooded-area block (`fdmr_math::shallow2d`), carried to layers:
+- **Arakawa's C grid:** each layer's area and salt at cell centres, its velocity on the faces between cells.
+- **Explicit stepping,** momentum first and then the areas with the new velocities. Momentum is carried by first-order upwind differences along each face's line.
+- **The pressure** on a layer at a face is the difference of the two columns' hydrostatic pressure at the layer's mean level. This is exact for the two-layer terms of section 4. It needs no eigenvalues, and still water over an uneven bed stays still to round-off (`still_layers_over_an_uneven_bed_stay_still`).
+- **A layer on one side of a face only** pushes where it stands above the other side's bed. Below, the bed holds it: the toe's rule of Krvavica et al. (p. 53).
+- **The stresses** between layers, on the banks and on the bed are taken implicitly, a tridiagonal system across the layers at each face. They use the layer's mean area on the face's two sides. Using the upwind side's area held the toe back: there that side's area is a film.
+- **A layer's flow** through a face uses the two sides' mean area where both hold the layer, and the upwind side's where only one does. With upwind areas everywhere, a flow that swings to and fro carried a net flow landward (from the thicker side on the flood, the thinner on the ebb), and the test's wedge crept 4% too long. A cell never gives a layer more water than it holds, so areas stay at or above zero.
+- **Water and salt are conserved to round-off:** everything that crosses a port is summed, in and out apart (`water_and_salt_crossing_the_ports_balance_what_the_block_holds`).
+- **The step** holds the fastest external wave to a Courant number of 0.7.
+
+The salt in each layer is carried upwind (first order) on the layer's face flows, with QUAL's dispersion λ|Q|/dx per layer. The design's flux limiter is left for later; numerical diffusion is the price meanwhile. Entrainment, exchange and the instability mixing are applied cell by cell after each substep.
+
+Where the layers' shear passes the long-wave limit, (Δu)² > g'(h_k + h_k+1), the cell is counted as unstable and its exchange is raised by `instability_exchange` (section 4).
 
 **Why not inside the network's Preissmann system** (a `shares` port, as #178 prefers):
 - an implicit two-layer Preissmann scheme can be written, but it does not capture internal jumps;
@@ -259,28 +390,31 @@ So the block steps apart from the network, as #178's notes allow where a finer b
 
 ### Grid and time step
 
-- **Grid:** cells of 100 m along the channels, 517 cells over the block's 51.7 km. Krvavica et al. used 10 m in a 1 km estuary (p. 54). The Nieuwe Waterweg's wedge is 10-20 km long and its toe moves about 9 km a tide, so 100 m puts 100 or more cells along it. The grid is to be checked by halving: the toe's excursion and the stations' scores must not change by more than a stated amount.
+- **Grid (the design):** cells of 100 m along the channels, 517 cells over the block's 51.7 km. The experiment's runs use 200 m (260 cells) to keep the fits' cost down. Krvavica et al. used 10 m in a 1 km estuary (p. 54). The Nieuwe Waterweg's wedge is 10-20 km long and its toe moves about 9 km a tide, so 100 m puts 100 or more cells along it. The grid is to be checked by halving: the toe's excursion and the stations' scores must not change by more than a stated amount.
 - **Time step:** the external wave limits it. The speed is √(gH) plus the flow, about 15 m/s in 19 m of water. At a Courant number of 0.8 on 100 m cells, the step is about 5 s, so about 55 substeps in each of the network's 300 s steps.
-- **Cost, estimated:** 517 cells × about 16 000 steps a day is about 8 million cell updates a simulated day, each with a 4×4 eigen-decomposition. That is of the order of 10 s of CPU per simulated day. It is to be measured and put in `docs/run-times.md` before the block is adopted (#179's requirement). It is an estimate here, not a measurement.
+- **Cost, measured:** on 200 m cells with 2 layers, coupled to the network, about 11 s of CPU per simulated day on one core of this development PC (WSL; 8 days in 88 s, 1 Dec 2026). The network's own share is under a second. The rest is the block, about two block steps per network step while the ports are iterated. It goes in `docs/run-times.md` once it is measured on the model runner.
 
-### Coupling to the network each step
+### Coupling to the network each step, as built
 
-The network steps every 300 s by Preissmann's scheme with Newton's method; the block steps every 5 s or so. At each landward port, within each network step:
+The network steps every 300 s by Preissmann's scheme with Newton's method; the block steps every 9 s or so (200 m cells). Within each network step (`fdmr_plugins.layered.Coupled`):
 
-1. **The block offers the network a relation, not a value.** Its outgoing characteristic gives the port's flow as a function of the node's level: Q = Q* + K (η − η*), with K = B_s c_e, the external wave's speed times the surface width. The network's Newton system takes this as an element at the node: a non-reflecting condition, as #178 asks for where a tide crosses a seam. Q* is the block's flow at the start of the step. η* is the node's level at the start of the step.
-2. The network solves its step. It gives the node's level at the step's end. The volume the network assumed crossed is V_net = Δt (θ Q^(n+1) + (1 − θ) Q^n).
-3. The block subcycles over the step with the port's level interpolated linearly between the step's start and end. It sums the volume V_blk and the salt mass crossing the port, each way apart.
-4. If |V_blk − V_net| is above a tolerance (proposed: 1e-6 of the step's tidal volume through the port), Q* is corrected by the difference over θΔt. Steps 2 and 3 are then repeated from the saved states, at most three times.
-5. **Whatever difference is left over is carried into the next step's Q*.** So no water is lost over a run: only its timing errs by at most a step.
+1. Both are saved (`save`, added to the solver's binding for this).
+2. The network steps with a guess of each port's flow as an inflow at its node (the block's flow over the step before).
+3. The block steps over the same 300 s, each landward port given its node's level going linearly from the step's start to the network's end, with all the water there in the top layer at the network's salinity.
+4. If any port's water differs from the guess by more than 1% of what crossed, both go back and step again with the guess moved 70% of the way to the block's flow. At most four tries are made; on the network's fortnights the mean was about two.
+5. **What still differs is carried:** the network takes it on top of its next step's flow. Over a run, the water the network took and the water the block passed differ only by the last step's carry (`test_coupled_ports_pass_the_water_the_network_takes`).
 
-The transport block takes each port's salt as interval totals:
-- the block's outflow carries its summed mass in;
-- what the block takes in carries out the network's concentration at the node at the step's start (upwind);
-- so the two sides agree exactly on what crossed.
+The design's characteristic relation (the port's flow as a function of the node's level inside the network's Newton system) was not needed for this. It is the next step if the iteration misbehaves.
+
+The transport block takes each port's salt as interval totals, inflow and outflow apart:
+- the block's outflow carries its summed salt in;
+- the network's outflow into the block carries the node's water;
+- they are given to the transport as separate terms (`node_inflow` with its load, `node_outflow`), as #173's fix requires.
 
 ### Conservation, checked
 
-- Volume and salt are each conserved by the block, junction included, to round-off. A test is required that holds the total, block and network together, through a fortnight.
+- Volume and salt are each conserved by the block, junction included, to round-off (the block's test).
+- Across a coupled port, the water agrees over a run up to the last step's carry (the coupling's test, against a toy network of two ponds).
 
 ## 8. Validation
 
@@ -312,11 +446,29 @@ Per station:
 - the page shows both, per station, with the stratification row empty for the single layer;
 - adopted by choice: the region's descriptor names the block where it wins.
 
-**Periods.**
-- The network's own fortnights (30 Oct-27 Nov 2026), so the two runs share their forcing.
-- The droughts of 2018 and 2022. The toe's farthest reach, the cuts' placing and the junction's split at Botlek are judged there.
-- A high flow, where the wedge should be pushed back toward the mouth.
-- De Nijs et al.'s survey (11 Apr 2006): the toe's tidal excursion, 11 to 20 km near the bed, at a Rhine flow of about 4000 m³/s. It checks the toe's motion on a day held out from every fit.
+**Periods, as run.** The owner asked for the constants to be set on some years and scored on others, for example set on 2018 and scored on 2022. The records decided otherwise:
+- Hoek van Holland's sensors, which give the block's sea its layers, have no readings at two levels in summer 2018 (only the 9 m sensor in September and October).
+- In 2022 they are complete in June and October and patchy in July to September.
+- The Waal's discharge at Millingen, the network's inflow there, starts only in late 2025. Before it, the experiment takes Tiel's discharge 12 h later (Tiel is 36.9 km above Gorinchem, Millingen 83.4 km: the region's 27 h lag scaled by the distance).
+
+So the constants are set on **1-15 Oct 2022** and scored on **13-27 Nov 2026**, the network check's own held-out fortnight. Both follow a 7-day spin-up from fresh water.
+
+The design's other periods are still to run:
+- the summer droughts (the toe's farthest reach), now the cut is settled;
+- a high flow;
+- de Nijs et al.'s survey of 11 Apr 2006 (a toe moving 11 to 20 km near the bed at a Rhine flow of about 4000 m³/s): within the sea's sensors' record (from 1989), and a held-out check of the toe's motion.
+
+The settings searched, one at a time in this order, the rest held (`GRID` in `experiment.py`), each kept at the value with the lowest median RMSE over the block's sensors on the training fortnight:
+- c_i in {1e-3, 3e-3, 1e-2};
+- k_s in {1e-5, 1e-4, 1e-3} m/s;
+- E in {0, 5e-5, 2e-4};
+- the instability exchange in {0, 1e-3, 1e-2} m/s.
+
+Manning's n stays the network's fitted 0.038, and the dispersion within each layer is left at 0.
+
+**Windy days** are the third of each fortnight's days with the most wind, by the day's mean speed at Hoek van Holland (FDMR's choice).
+
+RESULTS_TABLE
 
 ### The flag
 
@@ -383,20 +535,27 @@ A sample: Lekhaven on 20 Nov 2026 gave 145 readings at each of 2.5, 5 and 7 m be
 
 ## 11. Order of work
 
-1. The owner settles the open questions below.
-2. A prototype in the Rust solver behind a feature (`two-layer`, in `fdmr-math`), with the seven standard problems of section 8 as its tests, the arrested wedge first.
-3. The block on the Rhine-Meuse network, its ports and coupling, run on the network's fortnights and scored beside the single-layer run on the validation page.
-4. The drought and the survey checks; the cuts confirmed.
-5. Adoption by the owner's choice; then Carquinez and Suisun.
+Done (1 Dec 2026):
+1. The owner settled the open questions (section 0).
+2. The prototype in the Rust solver behind the feature `layered` (`fdmr-math`, on by default in `fdmr-py`). Its tests: the arrested wedge, still water over an uneven bed, conservation across the ports with every process on, and the wind on one layer and on the top of two.
+3. The block on the Rhine-Meuse network, coupled and iterated at its ports, run with 1, 2 and 3 layers beside the single-layer run, at both cuts (section 8).
+
+Next:
+4. The standard problems not yet written as tests: the wedge expelled at F0 ≥ 1, the internal wave's speed, the toe on a sloping bed, and a single layer matching the network's channel.
+5. The scores on the validation page (`validation/checks.toml`), and the run time on the model runner in `docs/run-times.md`.
+6. The droughts, a high flow and de Nijs et al.'s survey; the port basins as side basins; Richardson-number laws for c_i and E once the papers arrive.
+7. Adoption by the owner's choice; then Carquinez and Suisun.
 
 ## 12. Open questions for the owner
+
+Asked 30 Nov 2026; answered or decided 1 Dec 2026 (section 0). Kept as asked, for the record.
 
 1. **Dynamic two-layer, not Fischer's prescribed wedge.** This design solves the layers' momentum so that the wedge moves in what-ifs. Fischer's 1975 model prescribes the shape from measurements and is cheaper and well proven for transport. It cannot follow a changed channel or flow, by its own caveat (p. 8). Is the dynamic form the right first block?
 2. **Stepping apart from the network.** The block is explicit on about 5 s steps beside the network's implicit 300 s steps. It is joined by a characteristic relation and iterated interval totals (section 7), not solved inside one Newton system as #178 prefers. Is that acceptable for the first block?
 3. **Fitted, constant laws first.** c_i, E and k_s constant per block, fitted on a fortnight, as Manning's n is. Or should a Richardson-number law be in from the start? That waits on reading the papers (question 6).
 4. **Mixing where two layers cannot hold.** When the layers' shear passes the double-critical value, the block mixes them by a law (`instability-mixing`) and flags it, rather than adding friction (section 4). Its rate is a new fitted number. Agreed?
 5. **Sublayers.** Fischer split the upper layer into sublayers because it was itself stratified (p. 5). Lekhaven's sensors suggest both layers are graded here. Start with two layers and add sublayers if the stratification measure says so?
-6. **The papers behind paywalls.** Arita and Jirka (1987), Sargent and Jirka (1987), Ellison and Turner (1959), and Fischer et al. (1979, the stratified-flow chapters) hold the candidate entrainment and friction laws. Can the owner supply copies?
+6. **The papers behind paywalls.** Arita and Jirka (1987), Sargent and Jirka (1987), Ellison and Turner (1959), and Fischer et al. (1979, the stratified-flow chapters) hold the candidate entrainment and friction laws. Can the owner supply copies? *Outcome, 1 Dec 2026:* the first three cannot be obtained; their laws are used as open sources quote them (section 4a). Fischer et al. will come as page photos.
 7. **The port basins.** Schijf and Schönfeld put storing basins first among the Dutch estuaries' agents of salt intrusion (pp. 331-333), and #153 found the network's harbours missing. Should the block add the harbours as two-layer side basins in its first version, or after the plain block is scored?
 8. **The cuts.** Kinderdijk and the Spui's top, unless the drought records show the lower layer passing them; then the block grows up the Lek and the Noord. Or the opposite: Brienenoord's sensors in Aug 2022 suggest the salt above Lekhaven is mostly mixed through the depth, so the two-layer block might end below Rotterdam with the single-layer network above it. That is a shorter block, and a seam the salt does cross. Kinderdijk, and the drought records to decide?
 9. **The junction at Botlek.** A common interface level across the junction is the simplest rule. A sill or a depth change can hold the interface apart from one side to the other. Start with the common level?
@@ -411,7 +570,12 @@ A sample: Lekhaven on 20 Nov 2026 gave 145 readings at each of 2.5, 5 and 7 m be
 - ref:castro2004twolayer: Castro et al., 2004, the two-layer Q-scheme in irregular channels (through Krvavica et al.).
 - ref:krvavica2018roe: Krvavica, Tuhtan and Jelenić, 2018, a closed-form Roe matrix (not read).
 - ref:denijs2011: de Nijs, Pietrzak and Winterwerp, 2011, the Rotterdam Waterway's wedge surveyed.
-- ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read).
+- ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable).
+- ref:krvavica2016efm: Krvavica, Travaš and Ožanić, 2016, the Rječina's friction and entrainment, and the laws quoted from it.
+- ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read).
+- ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model.
+- ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing.
+- ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag.
 - ref:unesco1981: the equation of state.
 - ref:vanleer1974, ref:sweby1984: the flux limiter.
 - ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.

@@ -1,5 +1,7 @@
 # Salt at several depths along the Nieuwe Waterweg and the Nieuwe Maas (#179)
 
+Two scripts: `profiles.py` reads Rijkswaterstaat's sensors (below), and `experiment.py` runs the layered block on the Rhine-Meuse network against them (further below).
+
 The data the two-layer salt-wedge block (`docs/design/salt-wedge.md`) is to be tested against: Rijkswaterstaat's chloride and conductivity at fixed sensors set at several levels, read from its WaterWebservices API (DDAPI 2.0, ref:rws_ddapi). The API is public and needs no key.
 
 ```
@@ -21,3 +23,27 @@ How readings are read:
 The inventory's counts are per sensor: Lekhaven's three sensors each gave 145 readings on 20 Nov 2026, one every 10 minutes (checked by `fetch`).
 
 The parsing is tested offline in `python/tests/test_wedge_profiles.py`.
+
+## The experiment: 1, 2 and 3 layers against the single layer
+
+`experiment.py` (the design's sections 5 and 8) carves the Nieuwe Waterweg, the Nieuwe Maas and the western Oude Maas out of the network as the layered block (`fdmr_plugins.layered`, `fdmr_py.Layered`). It couples the block to the rest of the network each step and scores both against the sensors at their own levels.
+
+```
+python tools/validation/salt_wedge/experiment.py cut --cache <dir>
+python tools/validation/salt_wedge/experiment.py fit --train 2022-10-01 --test 2026-11-13 --days 14 --cut-km 34.5 --layers 2 --cache <dir> --out <file>
+python tools/validation/salt_wedge/experiment.py merge <file> ...
+```
+
+- **`cut`** applies the owner's cut rule to each station's June-October records.
+- **`fit`** sets the block's constants on the training fortnight, then scores the test fortnight, held out, at the Kinderdijk node and at each `--cut-km`. Give `--single` to score the single-layer network too, and `--layers 1` to run one layer unfitted. Runs for different layer counts can go side by side, each with its own `--cache` and `--out`.
+- **`merge`** gathers their files into `results.json`.
+
+It needs the model's package with `fdmr_py` built with its default `layered` feature, and the network (Rijkswaterstaat's API, KNMI's hourly wind). One 21-day run (7 days' spin-up and a fortnight) on 200 m cells takes 4-6 minutes of one core. A full `fit` for one layer count, 12 training runs and 2 test runs, takes about an hour, in under 1 GB of memory.
+
+## Candidate laws on the Rječina's surveys
+
+`rjecina.py` refits and scores the candidate interfacial-friction and entrainment laws (the design's section 4a) against Krvavica, Travaš and Ožanić's 22 steady surveys of the Rječina's wedge (2016, ref:krvavica2016efm, Tables 1 and 2):
+- the tables are cited data in `rjecina_tables.json`, transcribed from the paper's pages and checked by λi = (u*/Δu)² on every row;
+- the fits go to `rjecina_fits.json`.
+
+It needs numpy and nothing else, and runs in a second.
