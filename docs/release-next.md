@@ -27,6 +27,10 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
   - **The Cosumnes:** in our solver it now travels from 6.9 km below Michigan Bar to the Delta, instead of entering as Michigan Bar's flow at once. In March 2024 our level at Benson's Ferry peaked at 3.45 m against the gauge's 3.31 m, where before it read 4.39 m.
   - **Unchanged:** HYDRO's published flows.
 - **McCormack-Williamson Tract as a tidal pool** (#163, still off): rebuilt on the true ground. Its levees are whole in the lidar, the lowest stretches at 3.41–3.48 m, so the tract is counted once, as the pool when it's on and as flooded ground when it's off.
+- **Clifton Court Forebay guard** (#184):
+  - Old: the forebay's intake gates followed only DWR's recorded operations, whatever its level; the live cycle held them open at 5 gates × 7.02 ft. Exports and intake don't balance, a known error of DSM2 runs, and on the surveyed bed the forebay could run dry. The 2019 historical window stopped on 25 August 2019 when it did.
+  - New: if the forebay falls below −4.72 ft NAVD88 (half its surveyed bed dry), all 5 gates open to pass at least 12,000 cfs, the gates' design flow, and they return to DWR's own rules once it is back above −1.45 ft.
+  - Unchanged: pumping. A run whose forebay stays above −4.72 ft gives the same results as before.
 - **Land drains** (#191): the drain check scored every day of each experiment; it now scores only the judged days, leaving out the first months while the channels fill with salt. The default land law stays `prescribed`.
 
 ## New
