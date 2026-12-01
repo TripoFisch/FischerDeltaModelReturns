@@ -123,6 +123,22 @@ Used in:
 - `docs/design/salt-wedge.md:635`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable).
 - `tools/validation/salt_wedge/rjecina.py:15`: Arita and Jirka** (1987, ref:arita1987, as quoted in Krvavica et al. 2016,
 
+## dwr2001gmodel
+
+Ateljevich, E., and California Department of Water Resources, Delta Modeling Section (2001). Martinez EC boundary for DSM2 planning studies (the G-model): ec_boundary.py and planning_ec_mtz.py. GitHub, CADWRDeltaModeling/dsm2, dsm2_scripts. https://github.com/CADWRDeltaModeling/dsm2/tree/master/dsm2_scripts
+
+*DWR's estimate of Martinez's EC from the net Delta outflow (through the antecedent outflow g) and the tide, with its coefficients; written 2001, revised 2015 and 2017. Gives the 1977 Dutch Slough experiment its Martinez EC (#170), within 4% of EMP's samples at D6 on average.*
+
+Checked: Both scripts read from the repository, 1 Dec 2026
+
+Used in:
+
+- `tools/validation/history/README.md:67`: | Martinez's EC | DWR's G-model (ref:dwr2001gmodel), from Dayflow's net outflow and that tide | reconstructed |
+- `tools/validation/history/gmodel.py:5`: (ref:dwr2001gmodel: DWR's dsm2_scripts/ec_boundary.py, ECEst and gCalc, with
+- `tools/validation/history/prepare_1977.py:26`: Martinez's EC** (hourly.csv): DWR's G-model (ref:dwr2001gmodel), as DWR's
+- `tools/validation/history/prepare_1977.py:74`: NGVD = 2.68  # ft: NAVD88 less NGVD29 at Martinez, as DWR's planning script takes it (ref:dwr2001gmodel)
+- `tools/validation/history/prepare_1977.py:334`: "(ft NAVD88) and Martinez's EC by DWR's G-model (ref:dwr2001gmodel), uS/cm. PST. "
+
 ## ateljevich2014
 
 Ateljevich, E., Nam, K., Zhang, Y. J., Wang, R., and Shu, Q. (2014). Chapter 7: Bay-Delta SELFE Calibration Overview. Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 35th Annual Progress Report, California Department of Water Resources, June 2014. https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/dd_jardins/ddj%20AR-2014-All.pdf
@@ -455,6 +471,18 @@ Used in:
 - `regions/sf-bay-delta/canals.toml:52`: (Bulletin 200, Vol. II, p. 132, ref:dwr1974b200v2). Twelve radial-gate checks keep each pool
 - `regions/sf-bay-delta/canals.toml:140`: cylinder pipe" (DWR Bulletin 200, Vol. II, p. 24, ref:dwr1974b200v2).
 
+## dwr1978drought
+
+California Department of Water Resources (1978). The 1976-1977 California drought: a review. California Department of Water Resources, Sacramento, May 1978. https://cawaterlibrary.net/wp-content/uploads/2017/05/Drought-1976-77.pdf
+
+*DWR's field record of the drought. The Dutch Slough barrier, finished on 22 September 1977 and removed by 8 February 1978 (photograph p. 33); chloride in Dutch Slough and at Blind Point, October to December 1977 (Figure 17, p. 34); the barriers and the net flows they changed (Figure 18, p. 35).*
+
+Checked: As cited in issue #170 from the owner's reading; the figures' values not yet checked against the printed pages here, 1 Dec 2026
+
+Used in:
+
+- `tools/validation/history/README.md:53`: What happened.** DWR closed Dutch Slough with a rock barrier, finished on 22 September 1977 and removed by 8 February 1978 (DWR's review of the drought, ref:dwr1978drought, pp. 33-35). A False River b
+
 ## dwr2017b132
 
 California Department of Water Resources (2017). Management of the California State Water Project. Bulletin 132-16 (calendar year 2015), California Natural Resources Agency, Department of Water Resources, Sacramento; June 2017. https://water.ca.gov/-/media/DWR-Website/Web-Pages/Programs/State-Water-Project/Management/Bulletin-132/Bulletin-132/Files/Bulletin-132-16-r.pdf
@@ -544,6 +572,32 @@ Checked: Feature read from DWR's map service by the #130 session's research, 29 
 Used in:
 
 - `regions/sf-bay-delta/islands.toml:41`: ref:dwr_levee_breaks).
+
+## dwr2023dsm2input
+
+California Department of Water Resources (2023). DSM2 2023.01 historical update. California Natural Resources Agency Open Data, dataset DSM2. https://data.cnra.ca.gov/dataset/039928f9-5b4c-47e9-9953-69aa7bf1fd66/resource/440b59d7-a654-444b-8a39-77946fab7f89/download/dsm2_2023.01_historical_update.zip
+
+*DWR's historical DSM2 study for 1990 to 2021 (validated with DSM2 v8.2.2): boundary flows and salinity (hist.dss), gates (gates-v8.dss), channel depletion and the Suisun Marsh's. The Mossdale tracer experiments (#169) run 2000 and 2001 on it.*
+
+Checked: Resource listed in the CNRA dataset's CKAN record (283,413,972 bytes), and its period from DWR's own scripts run on its output (dsm2-vista getX2.bat, 01JAN1990-31DEC2021), 1 Dec 2026; the zip itself not yet opened
+
+Used in:
+
+- `tools/validation/history/README.md:27`: Inputs.** DWR's historical inputs for the year: the DSM2 2023.01 historical update, 1990 to 2021 (ref:dwr2023dsm2input). The region's own 2026 set begins in September 2014.
+
+## dwr2024dayflow
+
+California Department of Water Resources (2024). Dayflow: results 1970-1983. California Natural Resources Agency Open Data, dataset Dayflow. https://data.cnra.ca.gov/dataset/dayflow
+
+*DWR's daily water balance of the Delta: river inflows, exports, diversions, channel depletion and net Delta outflow, cfs. The 1977 Dutch Slough experiment's flows (#170), read through the portal's datastore API (resource a0a46a1d-bec5-4db9-b331-655e306860ba).*
+
+Checked: 1977 and 1978 rows read through the CKAN datastore API, 1 Dec 2026
+
+Used in:
+
+- `tools/validation/history/README.md:63`: | River inflows, exports, Contra Costa Canal | Dayflow, daily (ref:dwr2024dayflow) | measured, as DWR summed it |
+- `tools/validation/history/prepare_1977.py:8`: flows** (daily.csv): DWR's Dayflow, water years 1970-1983 (ref:dwr2024dayflow):
+- `tools/validation/history/prepare_1977.py:325`: f.write("# Dayflow (ref:dwr2024dayflow), cfs; EMP's C3 and C10 EC (ref:emp2024dwq), uS/cm, drawn between samples. "
 
 ## dwr_i17_swp
 
@@ -675,6 +729,8 @@ Used in:
 - `python/fdmr_plugins/dsm2/breach.py:156`: Lindsey Slough in ref:dwr2026dsm2input): a reservoir, its area against
 - `python/fdmr_plugins/dsm2/driver.py:53`: historical grid and its stage boundary are on NAVD88 (ref:dwr2026dsm2input),
 - `python/fdmr_plugins/dsm2/driver.py:76`: DATUM = "NAVD88"  # DWR's historical DSM2 grid (ref:dwr2026dsm2input)
+- `python/fdmr_plugins/dsm2/history.py:12`: (ref:dwr2026dsm2input): a gate from the channel to its node with one weir
+- `python/fdmr_plugins/dsm2/history.py:162`: is DWR's False River barrier's (ref:dwr2026dsm2input): a crest above
 - `python/fdmr_plugins/registry.py:133`: "rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 "
 - `python/fdmr_plugins/registry.py:148`: "values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input); the variance budget that tells the "
 - `python/fdmr_plugins/registry.py:155`: "DWR's DSM2 inputs (ref:dwr2026dsm2input), as QUAL takes them",
@@ -819,6 +875,22 @@ Used in:
 - `regions/sf-bay-delta/islands.toml:43`: width_m = { value = 91.44, source = "ref:dwr2009jonestract", note = "the 300-foot breach (p. iii, pp. 1-1, 1-6)" }
 - `regions/sf-bay-delta/islands.toml:44`: The breach scoured a hole 50 ft deep in its middle (ref:dwr2009jonestract,
 - `regions/sf-bay-delta/islands.toml:46`: invert_m = { value = -3.593, source = "ref:dwr2009jonestract", note = "at the island's floor: the breach scoured below it (p. 1-6)" }
+
+## emp2024dwq
+
+California Department of Water Resources, Environmental Monitoring Program (2024). Environmental Monitoring Program: discrete water quality data, 1975-2023. Environmental Data Initiative package edi.458; California Natural Resources Agency Open Data. https://data.cnra.ca.gov/dataset/environmental-monitoring-program-discrete-water-quality-data
+
+*DWR's grab samples across the Delta and Suisun Bay since 1975, about twice a month: surface specific conductance, chloride and more, with the time of each sample. The 1977 Dutch Slough experiment's samples and its Sacramento and San Joaquin boundary EC (#170).*
+
+Checked: 1976-1978 rows and the station list read through the CKAN datastore API, 1 Dec 2026
+
+Used in:
+
+- `tools/validation/history/README.md:65`: | Sacramento and San Joaquin EC | EMP's C3 and C10 grab samples, drawn between sample days (ref:emp2024dwq) | measured, interpolated |
+- `tools/validation/history/prepare_1977.py:15`: Vernalis) (ref:emp2024dwq), drawn linearly between the sample days;
+- `tools/validation/history/prepare_1977.py:34`: twice a month, at their own times (ref:emp2024dwq);
+- `tools/validation/history/prepare_1977.py:325`: f.write("# Dayflow (ref:dwr2024dayflow), cfs; EMP's C3 and C10 EC (ref:emp2024dwq), uS/cm, drawn between samples. "
+- `tools/validation/history/prepare_1977.py:366`: f.write("# Grab samples at their own times, PST: EMP surface EC (uS/cm, ref:emp2024dwq) and USGS Polaris "
 
 ## hartman2024edb
 
@@ -1225,6 +1297,20 @@ Used in:
 - `python/fdmr_plugins/registry.py:51`: "Lag-and-route as in standard hydrological routing texts (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988)",
 - `python/fdmr_plugins/registry.py:69`: "days after each fit, which it never saw (fdmr_runner.ledger); the travel-time law as lag-and-route (ref:chow1988)",
 
+## cloern2016wq
+
+Cloern, J. E., and Schraga, T. S. (2016). USGS measurements of water quality in San Francisco Bay (CA), 1969-2015 (ver. 4.0, March 2023). U.S. Geological Survey data release. https://doi.org/10.5066/F7TQ5ZPR
+
+*The R/V Polaris's cruises, station by station, depth by depth, with local time (PST or PDT). Its 1977 cruises are the 1977 Dutch Slough experiment's salinity samples (#170); those of 27 September 1977 match USGS Open-File Report 80-1191's Appendix C as issue #170 quotes it (33.1, 25.5, 18.4 and 10.1 at the Golden Gate, Martinez, Roe Island and Pittsburg).*
+
+Checked: ScienceBase record and its CSV read, 1 Dec 2026
+
+Used in:
+
+- `tools/validation/history/README.md:85`: USGS Polaris's salinity at 1 m** from Martinez to Rio Vista, on ten cruises over the run, among them 27 September, 10 November and 8 December 1977, and 4 January and 16 February 1978 (ref:cloern2016wq
+- `tools/validation/history/prepare_1977.py:35`: USGS R/V Polaris's salinity at 1 m on its cruises (ref:cloern2016wq), at
+- `tools/validation/history/prepare_1977.py:367`: "salinity at 1 m (psu, ref:cloern2016wq). Written by tools/validation/history/prepare_1977.py.\n")
+
 ## cdip142
 
 Coastal Data Information Program (CDIP), Scripps Institution of Oceanography (2026). Station 142 (NDBC 46237), San Francisco Bar: real-time directional waves, sea temperature and surface current. https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/realtime/142p1_rt.nc.html
@@ -1624,6 +1710,18 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:711`: "Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit "
 
+## fischer1983barriers
+
+Fischer, H. B. (1983). The effect of barriers on salinity intrusion into the Sacramento-San Joaquin Delta during the 1977 drought. University of California, Riverside, Water Resources Collections and Archives, WRCA 038, Box 1, item 4. https://cdn.calisphere.org/data/13030/xb/tf2779n5xb/files/tf2779n5xb.pdf
+
+*Hugo B. Fischer's own modelling of the 1977 barriers. Not yet obtained: if it is, it is a third comparison for the 1977 Dutch Slough experiment (#170), his model beside ours and DWR's observations. The url is the archive's finding aid.*
+
+Checked: Finding aid as cited in issue #170; the report itself not seen, 1 Dec 2026
+
+Used in:
+
+- `tools/validation/history/README.md:55`: Hugo B. Fischer modelled these barriers himself (ref:fischer1983barriers). His report has not been obtained; if it is, it gives a third comparison.
+
 ## fischer1975pp917
 
 Fischer, H. B. (Part I); Stoner, J. D., Haushild, W. L., and McConnell, J. B. (Part II) (1975). A numerical model of material transport in salt-wedge estuaries. Part I: Description of the model; Part II: Model computation of salinity and salt-wedge dissolved oxygen in the Duwamish River estuary, King County, Washington. U.S. Geological Survey Professional Paper 917, U.S. Government Printing Office, Washington; prepared in cooperation with the Municipality of Metropolitan Seattle. https://doi.org/10.3133/pp917
@@ -1788,6 +1886,7 @@ Used in:
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `python/fdmr_runner/shadow.py:71`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
 - `regions/sf-bay-delta/dsm2.toml:377`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
+- `tools/validation/history/prepare_1977.py:160`: """Godin's filter: running means over 24, 24 and 25 hours (ref:godin1972), held at the ends."""
 
 ## csmp_ds781
 
@@ -2399,6 +2498,23 @@ Used in:
 - `regions/sf-bay-delta/bay.toml:34`: off northern California (ref:largier1993); every refit scores it, and the
 - `regions/sf-bay-delta/coast.toml:163`: Memory 12 hours as the bay's (ref:largier1993); every run scores it on the
 
+## lee2025levels
+
+Lee, S. B., and Talke, S. A. (2025). Daily station water level in the Sacramento-San Joaquin Delta, 1915-2023. Zenodo, version 2. https://doi.org/10.5281/zenodo.15232603
+
+*Each day's highest and lowest water at 25 Delta gauges, m NAVD88, Pacific Standard Time; before October 1982 from DWR's recovered records. The 1977 Dutch Slough experiment's levels (#170): Benicia (the Martinez boundary's tide is fitted to it), Collinsville, Antioch and Rio Vista. Rio Vista's header gives its pre-1985 site at 38.58861 N, which is not at Rio Vista (likely 38.15861 N).*
+
+Checked: Zenodo record and the four stations' CSVs read, 1 Dec 2026
+
+Used in:
+
+- `tools/validation/history/README.md:66`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
+- `tools/validation/history/README.md:86`: The daily highest and lowest water** at Collinsville, Antioch and Rio Vista (ref:lee2025levels). Benicia is listed too, but the boundary's tide is fitted to it.
+- `tools/validation/history/prepare_1977.py:23`: recovered gauge record, ref:lee2025levels; 1.4 km from DSM2's boundary),
+- `tools/validation/history/prepare_1977.py:39`: gauge records (ref:lee2025levels), PST, NAVD88.
+- `tools/validation/history/prepare_1977.py:197`: """Each station's daily highest and lowest water over the tables' span (m NAVD88, PST; ref:lee2025levels)."""
+- `tools/validation/history/prepare_1977.py:404`: f.write("# Daily highest and lowest water, m NAVD88, PST, from DWR's recovered gauge records (ref:lee2025levels). "
+
 ## leggett1972
 
 Leggett, W. C., and Whitney, R. R. (1972). Water temperature and the migrations of American shad. Fishery Bulletin 70(3). https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/703/leggett.pdf
@@ -3000,6 +3116,9 @@ Used in:
 - `regions/columbia/tidal.toml:57`: Cape Disappointment's level (NOAA 9440581, on NAVD88, 6-minute; ref:noaa_coops),
 - `regions/sf-bay-delta/blocks/bay.toml:26`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/delta.toml:28`: live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
+- `tools/validation/history/README.md:66`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
+- `tools/validation/history/prepare_1977.py:18`: ref:noaa_coops; their gaps, all of January and February 1978 among them,
+- `tools/validation/history/prepare_1977.py:333`: f.write("# Golden Gate hourly height (NOAA 9414290, ref:noaa_coops), m NAVD88; Martinez's tide from it "
 
 ## noaa_coops_datums
 
@@ -3529,6 +3648,20 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:312`: "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
 - `regions/sf-bay-delta/fishing.toml:59`: et al. 2020, ref:patton2020, results p. 5) and adults tolerating 35 ppt
+
+## flowscience2005sjrg24
+
+Paulsen, S., Anderson, A., and Tanaka, N. (Flow Science Incorporated) (2005). Fischer Delta Model study: fate of a conservative tracer during water years 2000-2001. Flow Science report FSI 048007 for the San Joaquin River Group Authority, 2 June 2005; State Water Board exhibit SJRG-24, 2006 Bay-Delta Water Quality Control Plan review. https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/wq_control_plans/2006wqcp/exhibits/append2/sjrg/sjrg-24.pdf
+
+*The Fischer Delta Model (DELFLO and DELSAL), operated by Flow Science for Hugo B. Fischer, Inc., run with seven 24-hour conservative-tracer releases at Mossdale in April 2000 and April-May 2001: the share of each exported, diverted or passing seven places by 30 September (Table 2, p. 14; Table 3 with the tide a week later, p. 15). The Mossdale tracer experiments' comparison (#169).*
+
+Checked: Tables 2 and 3 and Figure 1 read from the printed pages (the owner's copy), 1 Dec 2026
+
+Used in:
+
+- `python/fdmr_plugins/dsm2/history.py:23`: Model's own measure in SJRG-24's Table 2 (ref:flowscience2005sjrg24).
+- `tools/validation/history/README.md:13`: What is compared.** SJRG-24 (Flow Science for the San Joaquin River Group Authority, 2 June 2005; ref:flowscience2005sjrg24) ran the Fischer Delta Model, the model this project revives, run by its own
+- `tools/validation/history/history_169_170.py:13`: ref:flowscience2005sjrg24), with the mean absolute difference in points.
 
 ## pawlowicz2002
 

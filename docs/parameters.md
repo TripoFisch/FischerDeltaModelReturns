@@ -427,6 +427,38 @@ Every number the model is set with: in each region's settings and among the mode
 | [378](../regions/sf-bay-delta/experiments.toml#L378) | `experiment.scenario[8]`<br>`override[3].value` | `1.0` | As DWR's inputs write the open spell from 11 June 2023: two radial gates open (1, at 0.667 both ways; gate 1 stayed shut all year), flashboards out (1), boat lock shut (0). Flashboards out until the repair closure of 6 November, since they went in early only for the action. |
 | [378](../regions/sf-bay-delta/experiments.toml#L378) | `experiment.scenario[8]`<br>`override[4].value` | `0.0` | As DWR's inputs write the open spell from 11 June 2023: two radial gates open (1, at 0.667 both ways; gate 1 stayed shut all year), flashboards out (1), boat lock shut (0). Flashboards out until the repair closure of 6 November, since they went in early only for the action. |
 
+### experiments_history.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [46](../regions/sf-bay-delta/experiments_history.toml#L46) | `experiment.scenario[2]`<br>`shift[1].days` | `7` |  |
+| [51](../regions/sf-bay-delta/experiments_history.toml#L51) | `experiment.release[1]`<br>`hours` | `24` |  |
+| [56](../regions/sf-bay-delta/experiments_history.toml#L56) | `experiment.release[2]`<br>`hours` | `24` |  |
+| [61](../regions/sf-bay-delta/experiments_history.toml#L61) | `experiment.release[3]`<br>`hours` | `24` |  |
+| [150](../regions/sf-bay-delta/experiments_history.toml#L150) | `experiment.scenario[4]`<br>`shift[1].days` | `7` |  |
+| [155](../regions/sf-bay-delta/experiments_history.toml#L155) | `experiment.release[4]`<br>`hours` | `24` |  |
+| [160](../regions/sf-bay-delta/experiments_history.toml#L160) | `experiment.release[5]`<br>`hours` | `24` |  |
+| [165](../regions/sf-bay-delta/experiments_history.toml#L165) | `experiment.release[6]`<br>`hours` | `24` |  |
+| [170](../regions/sf-bay-delta/experiments_history.toml#L170) | `experiment.release[7]`<br>`hours` | `24` |  |
+| [250](../regions/sf-bay-delta/experiments_history.toml#L250) | `experiment[3]`<br>`chloride.slope` | `0.322` | EMP's chloride against its EC, 352 samples in the western and central Delta, 1976-78 (prepare_1977.py, forcing_check.json; RMSE 134 mg/L): for setting the model beside chloride figures. |
+| [250](../regions/sf-bay-delta/experiments_history.toml#L250) | `experiment[3]`<br>`chloride.intercept` | `-112.5` | EMP's chloride against its EC, 352 samples in the western and central Delta, 1976-78 (prepare_1977.py, forcing_check.json; RMSE 134 mg/L): for setting the model beside chloride figures. |
+| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[1].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[2].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[3].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[4].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[5].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[6].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[7].value` | `1.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[8].value` | `1.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[9].value` | `1.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[10].value` | `1.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[11].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[12].value` | `2.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| | **`experiment.summary[1]`** | | Figure 17 (p. 34) as issue #170 reads it; not yet checked against the printed figure. |
+| [322](../regions/sf-bay-delta/experiments_history.toml#L322) | `experiment.summary[1]`<br>`observed` | `600.0` |  |
+| | **`experiment.summary[2]`** | | See the note on `experiment.summary[1]`. |
+| [331](../regions/sf-bay-delta/experiments_history.toml#L331) | `experiment.summary[2]`<br>`observed` | `1200.0` |  |
+
 ### fishing.toml
 
 | Where | Setting | Value | Note and source |
@@ -1371,9 +1403,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/exchange.py:61](../python/fdmr_runner/exchange.py#L61) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/exchange.py:694](../python/fdmr_runner/exchange.py#L694) | `AREAS` | `8` | fdmr_math::visits::AREAS: area 0 the estuary, 1 to 7 its bays |
 | [python/fdmr_runner/exchange.py:695](../python/fdmr_runner/exchange.py#L695) | `LUNAR_DAY_H` | `24.84` | two periods of the M2 tide, 12.42 h each ([fischer1979](references.md#fischer1979)) |
-| [python/fdmr_runner/experiment.py:58](../python/fdmr_runner/experiment.py#L58) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/experiment.py:59](../python/fdmr_runner/experiment.py#L59) | `STEP` | `900` | s: DWR's station output, 15 minutes |
-| [python/fdmr_runner/experiment.py:60](../python/fdmr_runner/experiment.py#L60) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |
+| [python/fdmr_runner/experiment.py:84](../python/fdmr_runner/experiment.py#L84) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/experiment.py:85](../python/fdmr_runner/experiment.py#L85) | `STEP` | `900` | s: DWR's station output, 15 minutes |
+| [python/fdmr_runner/experiment.py:86](../python/fdmr_runner/experiment.py#L86) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |
 | [python/fdmr_runner/fetch.py:81](../python/fdmr_runner/fetch.py#L81) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/fetch.py:87](../python/fdmr_runner/fetch.py#L87) | `MIN_FRESH_S` | `2 * 3600` | an hourly source is not asked again within this, whatever --fresh says |
 | [python/fdmr_runner/fetch.py:88](../python/fdmr_runner/fetch.py#L88) | `ARCHIVE_EVERY_S` | `20 * 3600` | a source updated about daily is asked at most this often |
@@ -1510,6 +1542,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/fields.py:41](../python/fdmr_plugins/dsm2/fields.py#L41) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/dsm2/fields.py:43](../python/fdmr_plugins/dsm2/fields.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/grid.py:17](../python/fdmr_plugins/dsm2/grid.py#L17) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
+| [python/fdmr_plugins/dsm2/history.py:41](../python/fdmr_plugins/dsm2/history.py#L41) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_plugins/dsm2/history.py:42](../python/fdmr_plugins/dsm2/history.py#L42) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_plugins/dsm2/history.py:229](../python/fdmr_plugins/dsm2/history.py#L229) | `CONC` | `1000.0` | the tracer's concentration in the inflow while released: arbitrary, shares are what count |
 | [python/fdmr_plugins/dsm2/network.py:40](../python/fdmr_plugins/dsm2/network.py#L40) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/dsm2/network.py:42](../python/fdmr_plugins/dsm2/network.py#L42) | `ACRE` | `4046.8564224` |  |
 | [python/fdmr_plugins/dsm2/network.py:43](../python/fdmr_plugins/dsm2/network.py#L43) | `MIN_BASIN_AREA` | `1.0` | m2: a basin's table may start at no area; the solver needs some |

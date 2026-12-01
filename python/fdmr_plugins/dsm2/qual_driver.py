@@ -266,7 +266,7 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
         scheme: str = "tvd-van-leer", every: int = 3, progress=None, land: str = "prescribed",
         stores: dict[int, float] | None = None, drains: list | None = None,
         sources: dict[int, float] | None = None, store_start: dict[int, float] | None = None,
-        fields: list | None = None, variance: bool = False):
+        fields: list | None = None, variance: bool = False, tally=None):
     """Carry the substance from record `first` to `last` of `water`, a
     tidefile (HYDRO's or our solver's) or our solver's own water
     (`fdmr_plugins.transport.state.State`, with `solver_grid`), sampling each
@@ -285,7 +285,10 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
     appended as the stations' are. `fields`, a list: each sample's (each
     channel's mean concentration, its salt over its water; each pool's), for
     `write_output`. `variance`: keep the block's variance budget
-    (`Transport.channel_mixing`; its totals go in the mass check). Returns
+    (`Transport.channel_mixing`; its totals go in the mass check). `tally`:
+    called after each record's step as tally(record, block, end flows m3/s
+    (channels, 2), external flows m3/s), to count where the substance went
+    (`history.Fluxes`, #169). Returns
     (record numbers sampled, (samples, stations) concentrations, the block, a
     mass check)."""
     from fdmr_plugins.transport.land import SaltBalance, SoilStore, parse_law
@@ -353,6 +356,8 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
                           pool_outflow=np.bincount(pool_q, np.maximum(-qp, 0.0), net.pools),
                           boundary_conc=bound[r])
                 tr.step(w)
+                if tally is not None:
+                    tally(r, tr, fl[i], qx[i])
                 if (r - first) % every == 0:
                     rec.append(r)
                     out.append([tr.cp[s[2]] if s[1] == "pool" else tr.at(s[1], s[2]) for s in stations])
