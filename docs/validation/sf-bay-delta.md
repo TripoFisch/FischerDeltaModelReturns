@@ -38,7 +38,7 @@ filtered (Godin's filter, [godin1972](../references.md#godin1972)) and raw are r
 | [bd-solver-shadow](#bd-solver-shadow) | tidal network | our own solver's levels, flows and QUAL's EC on its flows, against DSM2's HYDRO | not a measurement check: model against model, each cycle | the shadow's window, each cycle | [tools/validation/solver/README.md](../../tools/validation/solver/README.md) |
 | [delta-land-drains](#delta-land-drains) | tidal network | the salinity of what the land's drains return, under each land law (prescribed, salt balance, soil store) | the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, [dwr_deltacd](../references.md#dwr_deltacd)). The prescribed series: no, DWR made its seasonal drain salinity from MWQI's samples | the experiments' runs, 2014 to 2023; MWQI's record compared by island and calendar month | [tools/validation/land_drains/results.json](../../tools/validation/land_drains/results.json) |
 | [bd-fishing-history](#bd-fishing-history) | forecasts | the fishing forecast's months, season factors and salinity and temperature bands against the surveys' presence by month, the water each catch was made in, and anglers' catch by month | partly: since #190 (the owner's decision, 1 Dec 2026) striped bass's, American shad's and fall-run Chinook's month-by-month seasons and green sturgeon's salinity range are read from these surveys, so for them the check shows the rule follows the record, not a test; the rest (white sturgeon, every salinity and temperature band, green sturgeon's temperature range) come from the literature and the regulations, not from these data. The anglers' survey is not used for any rule | 1959-2026 (the surveys); July 2009 to December 2016 (the anglers) | [tools/validation/fish_history/results.json](../../tools/validation/fish_history/results.json) |
-| [bd-survey-water](#bd-survey-water) | tidal network, Bay mesh | temperature and salinity at each fish survey sample's place and hour: surface, column and bottom | yes: no correction uses these readings | where the runner's published cycles and hindcasts overlap the surveys | `tools/validation/survey_wq/results.json` (not yet) |
+| [bd-survey-water](#bd-survey-water) | tidal network, Bay mesh | temperature and salinity at each fish survey sample's place and hour: surface, column and bottom | yes: no correction uses these readings | where the runner's published cycles and hindcasts overlap the surveys; and the Delta's historical run on DWR's historical inputs, 1 Jan 2015 to 1 Dec 2024 (historical.py), 102,601 readings in the Delta | `tools/validation/survey_wq/results.json` (not yet) |
 
 **No check yet** for: canals, particle spreading.
 
@@ -610,11 +610,11 @@ Where a rule and the history disagree:
 - **Tests:** tidal network, Bay mesh: temperature and salinity at each fish survey sample's place and hour: surface, column and bottom.
 - **Data:** the surveys' own readings: the Bay Study's tows ([cdfw_baystudy](../references.md#cdfw_baystudy)) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata ([ltmrdata](../references.md#ltmrdata)).
 - **Held out:** yes: no correction uses these readings.
-- **Period:** where the runner's published cycles and hindcasts overlap the surveys.
-- **Run:** python -I tools/validation/survey_wq/observations.py (by hand, from the fish importers' tables), then compare.py on the runner.
+- **Period:** where the runner's published cycles and hindcasts overlap the surveys; and the Delta's historical run on DWR's historical inputs, 1 Jan 2015 to 1 Dec 2024 (historical.py), 102,601 readings in the Delta.
+- **Run:** python -I tools/validation/survey_wq/observations.py (by hand, from the fish importers' tables), then historical.py and compare.py on the runner.
 - **Results:** `tools/validation/survey_wq/results.json` (not yet).
 
-Not yet run on the runner: the observation side is built (`observations.py`); the comparison runs where the published cycles and hindcasts are kept (its README gives the command).
+Not yet run on the runner: the observation side is built (`observations.py`); the comparison runs where the published cycles and hindcasts are kept, and against the Delta's historical run on DWR's historical inputs, 2015-2024 (`historical.py`; its README gives the commands).
 
 ## Misfits recorded, not tuned away
 

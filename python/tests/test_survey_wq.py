@@ -89,3 +89,69 @@ def test_each_reading_meets_the_cycle_that_holds_its_hour_in_its_past(tmp_path):
     res = compare.summary(ps, obs, cyc, why, 1500.0)
     t = next(r for r in res["by_reach"] if r["quantity"] == "temperature" and r["position"] == "surface")
     assert t["n"] == 1 and t["bias"] == 0.0
+
+
+def test_historical_windows_and_their_index_are_scored_as_cycles(tmp_path):
+    pytest.importorskip("fdmr_py")
+    import compare
+    import historical
+
+    assert historical.windows("2015-01-01", "2016-06-01", 12) == [("2015-01-01", "2016-01-01"), ("2016-01-01", "2016-06-01")]
+    _cycle(tmp_path / "hist", "w", "2026-11-20T00:00Z", lambda k: float(k))
+    ix = historical.index_for("20261121T0000Z", int(datetime(2026, 11, 21, tzinfo=timezone.utc).timestamp()), "bay", [DAY], ("2026-11-20", "2026-11-21"), 120, "input-x")
+    (tmp_path / "hist" / "w" / "index.json").write_text(json.dumps(ix))
+    (tmp_path / "hist" / "w" / "bay" / "x.fdf").write_text("")
+    historical.keep_quality_only(tmp_path / "hist" / "w" / "bay")
+    assert [p.name for p in (tmp_path / "hist" / "w" / "bay").iterdir()] == [f"{DAY}.quality.fdf"]
+    cyc = compare.cycles([tmp_path / "hist"])
+    assert cyc[0]["kind"] == "historical"
+    obs = [{"survey": "EDSM", "sample_id": "a", "station": "x", "lon": "-122.021", "lat": "38.0705", "area": "suisun_bay", "reach": "bay",
+            "time_utc": f"{DAY}T17:10Z", "position": "surface", "temperature_c": "", "salinity_psu": "11.0"}]
+    ps, _ = compare.pairs(obs, cyc, 1500.0)
+    assert [(p["kind"], p["quantity"], p["modelled"]) for p in ps] == [("historical", "salinity", 11.0)]
+    res = compare.summary(ps, obs, cyc, {}, 1500.0)
+    assert res["cycles_period"] == [DAY, DAY] and res["kinds"] == ["historical"] and "r2" in res["by_reach"][0]
+
+
+def test_a_historical_window_is_published_whole_with_its_quality_days_only(tmp_path, monkeypatch):
+    """historical.run_window's plumbing, DSM2 itself stood in for (it runs on the runner)."""
+    pytest.importorskip("fdmr_py")
+    import historical
+    from fdmr_plugins.dsm2 import fields, grid, output, study
+    from fdmr_runner import experiment
+
+    def build(s, run_dir, start, end, live):
+        run_dir.mkdir(parents=True)
+        (run_dir / "config.inp").write_text("ENVVAR\nTEMPDIR x\nEND\n")
+        seen["span"] = (start, end)
+
+    def write_days(tidefile, reach, out_dir, start, end, qual_file=None):
+        out_dir.mkdir(parents=True)
+        for name in ("2016-01-01.fdf", "2016-01-01.quality.fdf", "2016-01-01.nodes.fdf"):
+            (out_dir / name).write_text("x")
+        return ["2016-01-01"]
+
+    seen: dict = {}
+    run = tmp_path / "work" / "run-x"
+    (run / "out").mkdir(parents=True)
+    for f in ("tide.h5", "ec.h5"):
+        (run / "out" / f).write_text("")
+    monkeypatch.setattr(experiment, "settings_for", lambda cfg: None)
+    monkeypatch.setattr(study, "build", build)
+    monkeypatch.setattr(study, "run_hydro", lambda s, d: 1.0)
+    monkeypatch.setattr(study, "run_qual", lambda s, d, m: 1.0)
+    monkeypatch.setattr(output, "files", lambda d: {"tidefile": run / "out" / "tide.h5", "ec": run / "out" / "ec.h5"})
+    monkeypatch.setattr(grid, "read_channels", lambda t: [])
+    monkeypatch.setattr(grid, "load", lambda p, c: ([], {}))
+    monkeypatch.setattr(grid, "geometry", lambda reach, c, n: {"network": True, "lines": []})
+    monkeypatch.setattr(fields, "write_days", write_days)
+    monkeypatch.setattr("fdmr_runner.delta.temp_dir", lambda: tmp_path)
+    cfg = {"grid": "g", "reach": "delta", "inputs": "input-x"}
+    pub = historical.run_window(cfg, ("2016-01-01", "2016-01-02"), 120, tmp_path / "work", tmp_path / "out", None, False)
+    a = experiment.midnight("2016-01-01")
+    assert seen["span"] == (a - 120 * 86_400, a + 2 * 86_400)  # from the spin-up to a day past the window
+    ix = json.loads((pub / "index.json").read_text())
+    assert ix["run_kind"] == "historical" and ix["reaches"][0]["time"]["days"] == ["2016-01-01"]
+    assert sorted(p.name for p in (pub / "delta").iterdir()) == ["2016-01-01.quality.fdf"]
+    assert not any(p.name.startswith(".") for p in (tmp_path / "out").iterdir())  # no part-written folder left
+    assert historical.run_window(cfg, ("2016-01-01", "2016-01-02"), 120, tmp_path / "work", tmp_path / "out", None, False) == pub

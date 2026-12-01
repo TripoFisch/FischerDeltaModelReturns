@@ -25,7 +25,8 @@ usage (on the runner, PYTHONPATH at a checkout's python/):
   compare.py OBS ROOT [ROOT ...] [--near-m 1500] [--json OUT] [--pairs OUT.csv]
 
 ROOT is searched for cycles (each folder with an index.json; what-ifs and
-validation folders skipped): the published cycles and the hindcasts.
+validation folders skipped): the published cycles and the hindcasts, and
+historical.py's windows of DWR's historical inputs (kind "historical").
 """
 
 from __future__ import annotations
@@ -76,7 +77,8 @@ def cycles(roots: list[Path]) -> list[dict]:
                 continue
             days = {r["id"]: set(r.get("time", {}).get("days", []) or ix.get("time", {}).get("days", [])) for r in ix.get("reaches", [])}
             layered = {r["id"] for r in ix.get("reaches", []) if r.get("layered")}
-            out.append({"dir": p.parent, "now": now, "kind": "hindcast" if ix.get("hindcast") else "live", "days": days,
+            kind = ix.get("run_kind") or ("hindcast" if ix.get("hindcast") else "live")  # "historical": historical.py's windows
+            out.append({"dir": p.parent, "now": now, "kind": kind, "days": days,
                         "layered": layered, "cycle": ix.get("cycle", "")})
     return sorted(out, key=lambda c: c["now"])
 
@@ -212,7 +214,10 @@ def pairs(obs: list[dict], cyc: list[dict], near_m: float) -> tuple[list[dict], 
 
 def score(ps: list[dict]) -> dict:
     s = measures.standard([p["observed"] for p in ps], [p["modelled"] for p in ps])
-    return {k: (round(s[k], 4) if isinstance(s.get(k), float) else s.get(k)) for k in (*MEASURES, "observed_mean", "modelled_mean")}
+    out = {k: (round(s[k], 4) if isinstance(s.get(k), float) else s.get(k)) for k in (*MEASURES, "observed_mean", "modelled_mean")}
+    # r squared, the measure MacWilliams et al. 2016 give for the same comparison (ref:macwilliams2016)
+    out["r2"] = round(s["correlation"] ** 2, 4) if isinstance(s.get("correlation"), float) else None
+    return out
 
 
 def summary(ps: list[dict], obs: list[dict], cyc: list[dict], why: dict, near_m: float) -> dict:
@@ -225,8 +230,10 @@ def summary(ps: list[dict], obs: list[dict], cyc: list[dict], why: dict, near_m:
     out = {"made": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "by": "tools/validation/survey_wq/compare.py",
            "near_m": near_m, "readings": len(obs),
            "readings_period": [min(o["time_utc"] for o in obs)[:10], max(o["time_utc"] for o in obs)[:10]] if obs else None,
-           "cycles": len(cyc), "cycles_period": [datetime.fromtimestamp(cyc[0]["now"], timezone.utc).strftime("%Y-%m-%d"),
-                                                  datetime.fromtimestamp(cyc[-1]["now"], timezone.utc).strftime("%Y-%m-%d")] if cyc else None,
+           "cycles": len(cyc), "kinds": sorted({c["kind"] for c in cyc}),
+           # the days the cycles hold (a historical window's are long before its "now")
+           "cycles_period": [min(d for c in cyc for ds in c["days"].values() for d in ds),
+                             max(d for c in cyc for ds in c["days"].values() for d in ds)] if any(c["days"] for c in cyc) else None,
            "pairs": len(ps), "unpaired": why}
     for name, g in groups.items():
         out[name] = [{"kind": k[0], "quantity": k[1], "position": k[2], "model_layer": k[3], name[3:]: k[4], **score(v)}
@@ -244,11 +251,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     obs = read_obs(a.obs)
     cyc = cycles(a.roots)
-    if cyc:
-        first, last = cyc[0]["now"], cyc[-1]["now"] + 16 * 86_400
-        obs_in = [o for o in obs if first - 16 * 86_400 <= utc(o["time_utc"]) <= last]
-    else:
-        obs_in = []
+    held = {d for c in cyc for ds in c["days"].values() for d in ds}  # the days some cycle holds
+    obs_in = [o for o in obs if o["time_utc"][:10] in held]
     ps, why = pairs(obs_in, cyc, a.near_m)
     res = summary(ps, obs_in, cyc, why, a.near_m)
     res["readings_all"] = len(obs)

@@ -1667,6 +1667,16 @@
      "file": "tools/validation/flooded_ground/network.py",
      "line": 62,
      "text": "INPUTS_END = \"2025-01-01\"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)"
+    },
+    {
+     "file": "tools/validation/survey_wq/README.md",
+     "line": 21,
+     "text": "The historical run: `historical.py` (#184, 1 Dec 2026).** DWR's historical inputs, which the experiments already run (ref:dwr2026dsm2input, September 2014 to December 2024), do meet the surveys. `hist"
+    },
+    {
+     "file": "tools/validation/survey_wq/historical.py",
+     "line": 4,
+     "text": "inputs (ref:dwr2026dsm2input) do: this runs the Delta reach on them, as the"
     }
    ]
   },
@@ -5004,6 +5014,36 @@
      "file": "tools/validation/experiments/results.md",
      "line": 199,
      "text": "Why the circulation can't form.** DSM2 takes the flow through each opening of a reservoir as Q = C √(2g Δh), with C = COEF_IN for flow into it and COEF_OUT for flow out (hydrolib/reservoirs.f90). With"
+    }
+   ]
+  },
+  {
+   "key": "macwilliams2016",
+   "authors": "MacWilliams, M. L., Bever, A. J., and Foresman, E.",
+   "year": 2016,
+   "title": "3-D simulations of the San Francisco Estuary with subgrid bathymetry to explore long-term trends in salinity distribution and fish abundance",
+   "kind": "paper",
+   "in": "San Francisco Estuary and Watershed Science 14(2), article 3",
+   "url": "https://escholarship.org/uc/item/5qj0k0m6",
+   "doi": "10.15447/sfews.2016v14iss2art3",
+   "note": "The benchmark for the survey-water check (#184): a 3-D model's surface salinity against the salinity measured at 5,542 times and places of the Fall Midwater Trawl, the Summer Townet Survey and the Bay Study, San Pablo Bay through the Delta, over 35 years (abstract). The r squared of 0.963 the owner's search gives for it is not yet read from the paper's text.",
+   "checked": "The abstract on eScholarship read, 1 Dec 2026; the full text not yet",
+   "citation": "MacWilliams, M. L., Bever, A. J., and Foresman, E. (2016). 3-D simulations of the San Francisco Estuary with subgrid bathymetry to explore long-term trends in salinity distribution and fish abundance. San Francisco Estuary and Watershed Science 14(2), article 3. https://doi.org/10.15447/sfews.2016v14iss2art3",
+   "used": [
+    {
+     "file": "tools/validation/survey_wq/README.md",
+     "line": 23,
+     "text": "What it is and is not: it scores the Delta's salinity, on DWR's measured boundaries, in the channels and sloughs between the stations, over ten years; it does not score the live forecast's inputs, and"
+    },
+    {
+     "file": "tools/validation/survey_wq/compare.py",
+     "line": 218,
+     "text": "r squared, the measure MacWilliams et al. 2016 give for the same comparison (ref:macwilliams2016)"
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 383,
+     "text": "f\"The benchmark: MacWilliams et al. 2016 ({linked('ref:macwilliams2016')}), a 3-D model's surface salinity against \""
     }
    ]
   },

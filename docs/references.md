@@ -636,6 +636,8 @@ Used in:
 - `tools/validation/flooded_ground/README.md:40`: It runs 15 January to 21 March 2024, not February 2025.** DWR's historical inputs end in December 2024 (ref:dwr2026dsm2input). A run for 2025 stopped at once on a daily island diversion that held no v
 - `tools/validation/flooded_ground/network.py:6`: The period. DWR's historical inputs (ref:dwr2026dsm2input) run from September
 - `tools/validation/flooded_ground/network.py:62`: INPUTS_END = "2025-01-01"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)
+- `tools/validation/survey_wq/README.md:21`: The historical run: `historical.py` (#184, 1 Dec 2026).** DWR's historical inputs, which the experiments already run (ref:dwr2026dsm2input, September 2014 to December 2024), do meet the surveys. `hist
+- `tools/validation/survey_wq/historical.py:4`: inputs (ref:dwr2026dsm2input) do: this runs the Delta reach on them, as the
 
 ## dwr_swp_delta
 
@@ -2078,6 +2080,20 @@ Checked: Read 28 Nov 2026: slide 27, Issues Remaining
 Used in:
 
 - `tools/validation/experiments/results.md:199`: Why the circulation can't form.** DSM2 takes the flow through each opening of a reservoir as Q = C √(2g Δh), with C = COEF_IN for flow into it and COEF_OUT for flow out (hydrolib/reservoirs.f90). With
+
+## macwilliams2016
+
+MacWilliams, M. L., Bever, A. J., and Foresman, E. (2016). 3-D simulations of the San Francisco Estuary with subgrid bathymetry to explore long-term trends in salinity distribution and fish abundance. San Francisco Estuary and Watershed Science 14(2), article 3. https://doi.org/10.15447/sfews.2016v14iss2art3
+
+*The benchmark for the survey-water check (#184): a 3-D model's surface salinity against the salinity measured at 5,542 times and places of the Fall Midwater Trawl, the Summer Townet Survey and the Bay Study, San Pablo Bay through the Delta, over 35 years (abstract). The r squared of 0.963 the owner's search gives for it is not yet read from the paper's text.*
+
+Checked: The abstract on eScholarship read, 1 Dec 2026; the full text not yet
+
+Used in:
+
+- `tools/validation/survey_wq/README.md:23`: What it is and is not: it scores the Delta's salinity, on DWR's measured boundaries, in the channels and sloughs between the stations, over ten years; it does not score the live forecast's inputs, and
+- `tools/validation/survey_wq/compare.py:218`: r squared, the measure MacWilliams et al. 2016 give for the same comparison (ref:macwilliams2016)
+- `tools/validation_doc.py:383`: f"The benchmark: MacWilliams et al. 2016 ({linked('ref:macwilliams2016')}), a 3-D model's surface salinity against "
 
 ## mancini1978
 
