@@ -488,6 +488,7 @@
   /** An amount in its unit: kg as kg or tonnes, a count in powers of ten. */
   function amountOf(v: number, unit: string): string {
     if (unit === "count") return v > 0 ? `${(v / 10 ** Math.floor(Math.log10(v))).toFixed(1)} × 10^${Math.floor(Math.log10(v))}` : "0";
+    if (unit === "m3") return `${v.toFixed(1)} m³`;
     return v >= 10_000 ? `${(v / 1000).toFixed(1)} t` : `${v.toFixed(1)} kg`;
   }
 
@@ -964,7 +965,7 @@
               </label>
             {/if}
             {#if chosen}
-              <label>{chosen.amount.unit === "kg" ? text.release_mass : chosen.kind === "oil" ? text.release_volume_oil : text.release_volume_effluent}{ongoing ? text.release_per_hour : ""} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
+              <label>{chosen.amount.unit === "kg" ? text.release_mass : chosen.kind === "sewage" ? text.release_volume_effluent : text.release_volume_oil}{ongoing ? text.release_per_hour : ""} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
               <label><input type="checkbox" bind:checked={ongoing} /> {text.release_ongoing}</label>
               {#if ongoing}
                 <span class="note">{text.release_ongoing_note.replace("{hours}", String(ongoingHours())).replace("{total}", ((amount && amount > 0 ? amount : chosen.amount.default) * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " " + chosen.amount.unit)}</span>

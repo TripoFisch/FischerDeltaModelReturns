@@ -441,6 +441,54 @@ impl MeshTracer {
     }
 
     /// The depth-averaged speed at a parcel's place, m/s (0 where it is gone).
+    /// The water a parcel is in now (#137): `water_here` where any parcel's
+    /// rates follow the water (`along`), and the wind where an oil that
+    /// forms an emulsion floats.
+    fn water_of(
+        &self,
+        now: &Now,
+        p: &Parcel,
+        along: Option<&[Option<Vec<f64>>; 3]>,
+        drift: Option<&Drift>,
+    ) -> fate::Water {
+        let mut water = along.map_or(fate::Water::UNKNOWN, |q| self.water_here(now, p.place, q));
+        if let (Some(_), Some(d), MeshPlace::In(tri, x, y)) =
+            (p.weathering.emulsion, drift, p.place)
+        {
+            let n = self.topo.tri[tri];
+            let l = self.bary(tri, x, y);
+            let at = |v: &[f64]| l[0] * v[n[0]] + l[1] * v[n[1]] + l[2] * v[n[2]];
+            water.wind = at(&d.wind_u).hypot(at(&d.wind_v));
+        }
+        water
+    }
+
+    /// The water where a parcel is now, for the rates along its path
+    /// (#137): its depth and speed, and the temperature, salinity and
+    /// suspended sediment of `q` (each node's, now) at its place in its
+    /// triangle. NaN for what is not known.
+    fn water_here(&self, now: &Now, place: MeshPlace, q: &[Option<Vec<f64>>; 3]) -> fate::Water {
+        let MeshPlace::In(tri, x, y) = place else {
+            return fate::Water::UNKNOWN;
+        };
+        let s = self.sample(now, tri, x, y);
+        let n = self.topo.tri[tri];
+        let l = self.bary(tri, x, y);
+        let at = |v: &Option<Vec<f64>>| {
+            v.as_ref().map_or(f64::NAN, |v| {
+                l[0] * v[n[0]] + l[1] * v[n[1]] + l[2] * v[n[2]]
+            })
+        };
+        fate::Water {
+            temperature: at(&q[0]),
+            salinity: at(&q[1]),
+            ssc: at(&q[2]),
+            depth: s.h,
+            speed: s.u.hypot(s.v),
+            wind: f64::NAN,
+        }
+    }
+
     fn speed_of(&self, now: &Now, place: MeshPlace) -> f64 {
         match place {
             MeshPlace::In(t, x, y) => {
@@ -1078,13 +1126,21 @@ impl MeshTracer {
             let mid = self.time + dt / 2.0;
             let (surface, bed, drift) = self.step_fields(mid);
             let k = self.diffusivity;
+            // The water at the nodes, where any parcel's rates follow it (#137).
+            let along = self
+                .parcels
+                .iter()
+                .any(|p| matches!(p.place, MeshPlace::In(..)) && p.weathering.laws.any())
+                .then(|| ["temperature", "salinity", "ssc"].map(|name| self.quality.at(mid, name)));
             for i in 0..self.parcels.len() {
                 let p = self.parcels[i];
                 if p.born > self.time + dt || !matches!(p.place, MeshPlace::In(..)) {
                     continue;
                 }
                 let step = (self.time + dt - p.born.max(self.time)).max(0.0);
-                let loss = p.weathering.step(p.mass, p.born.max(self.time), step);
+                let water = self.water_of(&now, &p, along.as_ref(), drift.as_ref());
+                let mut weathering = p.weathering;
+                let loss = weathering.advance(p.mass, p.born.max(self.time), step, &water);
                 self.balance.decayed += loss.decayed;
                 self.balance.to_air += loss.to_air;
                 let mut mass = loss.kept;
@@ -1100,7 +1156,6 @@ impl MeshTracer {
                 // Stranded on a shore (#114): it stays until the water takes it
                 // back, at its bank type's refloat half-life.
                 let end = self.time + dt;
-                let mut weathering = p.weathering;
                 if let Some(ty) = p.ashore {
                     let r = p.weathering.shores[usize::from(ty)].refloat_rate();
                     let back = r > 0.0 && self.rng.uniform() < 1.0 - (-r * step).exp();

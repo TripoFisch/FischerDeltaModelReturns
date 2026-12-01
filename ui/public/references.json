@@ -72,14 +72,34 @@
    "citation": "Allen, R. G., Pereira, L. S., Raes, D., and Smith, M. (1998). Crop Evapotranspiration: Guidelines for Computing Crop Water Requirements. FAO Irrigation and Drainage Paper 56, Food and Agriculture Organization of the United Nations, Rome. ISBN 92-5-104219-5. https://www.fao.org/4/x0490e/x0490e00.htm",
    "used": [
     {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 763,
+     "text": "The solar constant, W/m² (FAO-56, ref:allen1998fao56)."
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 771,
+     "text": "ref:allen1998fao56). 0 at night."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 76,
      "text": "\"FAO-56 clear-sky sunlight (ref:allen1998fao56)\","
     },
     {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 380,
+     "text": "\"8-7, k_l 0.042 cm2/cal (ref:bowie1985); FAO-56 clear-sky sunlight (ref:allen1998fao56); \""
+    },
+    {
      "file": "python/fdmr_plugins/river_routing/heat.py",
      "line": 18,
      "text": "the surface is FAO-56's clear-sky radiation (Allen et al. 1998, ref:allen1998fao56, Crop"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 152,
+     "text": "that moment (FAO-56, ref:allen1998fao56) and the sediment where the parcel"
     }
    ]
   },
@@ -97,28 +117,98 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 268,
+     "line": 290,
      "text": "suspended matter (Allison and Allison 2005, ref:allison2005, Table 5: the"
     },
     {
      "file": "substances/substances.toml",
-     "line": 291,
+     "line": 313,
      "text": "kd = { value = 50_119.0, source = \"ref:allison2005\" }  # 10^4.7 L/kg"
     },
     {
      "file": "substances/substances.toml",
-     "line": 292,
+     "line": 314,
      "text": "sources = [\"ref:allison2005\", \"ref:epa2002criteria\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 305,
+     "line": 327,
      "text": "kd = { value = 199_526.0, source = \"ref:allison2005\" }  # 10^5.3 L/kg, mercury(II)"
     },
     {
      "file": "substances/substances.toml",
-     "line": 306,
+     "line": 328,
      "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 337,
+     "text": "coefficients on suspended matter (ref:allison2005, Table 5, the median of"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 351,
+     "text": "kd = { value = 125_893.0, source = \"ref:allison2005\" }  # 10^5.1 L/kg"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 352,
+     "text": "sources = [\"ref:allison2005\", \"ref:epa_nrwqc_aquatic\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 365,
+     "text": "kd = { value = 100_000.0, source = \"ref:allison2005\" }  # 10^5.0 L/kg"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 366,
+     "text": "sources = [\"ref:allison2005\", \"ref:epa2016cd\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 378,
+     "text": "units of cadmium's, ref:allison2005), and none of them breaks down. Its"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 388,
+     "text": "kd = { value = 100_000.0, source = \"ref:allison2005\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 389,
+     "text": "sources = [\"ref:epa1992ironmtn\", \"ref:allison2005\", \"ref:epa2016cd\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 401,
+     "text": "k20_per_day = { value = 0.0, source = \"ref:allison2005\", note = \"a metal does not break down\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 402,
+     "text": "theta = { value = 1.0, source = \"ref:allison2005\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 403,
+     "text": "oxygen = { value = 0.0, source = \"ref:allison2005\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 410,
+     "text": "k20_per_day = { value = 0.0, source = \"ref:allison2005\", note = \"a metal does not break down\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 411,
+     "text": "theta = { value = 1.0, source = \"ref:allison2005\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 412,
+     "text": "oxygen = { value = 0.0, source = \"ref:allison2005\" }"
     }
    ]
   },
@@ -140,7 +230,7 @@
     },
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 1180,
+     "line": 1235,
      "text": "ref:anderson1982; the well-mixed condition, Thomson 1987,"
     },
     {
@@ -231,7 +321,7 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 483,
+     "line": 853,
      "text": "ref:arcement1989). The bank's n is its type's (substances/banks.toml); a"
     },
     {
@@ -342,8 +432,62 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 733,
+     "line": 762,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
+    }
+   ]
+  },
+  {
+   "key": "sfbrwqcb2015se",
+   "authors": "Baginska, B. (California Regional Water Quality Control Board, San Francisco Bay Region)",
+   "year": 2015,
+   "title": "Total Maximum Daily Load Selenium in North San Francisco Bay: Staff Report for Proposed Basin Plan Amendment",
+   "kind": "report",
+   "in": "San Francisco Bay Regional Water Quality Control Board, 18 November 2015 (Board agenda, Appendix C)",
+   "url": "https://www.waterboards.ca.gov/rwqcb2/board_info/agendas/2015/November/6_appendix_c.pdf",
+   "note": "Numeric targets (Table 5, p. 39): fish tissue 8.0 ug/g whole body dw and 11.3 ug/g muscle dw (white sturgeon); water 0.5 ug/L dissolved. Its own translation (Tables 7-8, p. 50) takes a diet of 40% clam (TTF 8) and 60% crustaceans (1.3) and a fish TTF of 1.1. North Bay dissolved selenium about 0.10-0.11 ug/L since 1999 (pp. 11-13); particulate about 10% of the total (p. 11).",
+   "checked": "Staff report read: sections 3-4 and Tables 4-8, 1 Dec 2026",
+   "citation": "Baginska, B. (California Regional Water Quality Control Board, San Francisco Bay Region) (2015). Total Maximum Daily Load Selenium in North San Francisco Bay: Staff Report for Proposed Basin Plan Amendment. San Francisco Bay Regional Water Quality Control Board, 18 November 2015 (Board agenda, Appendix C). https://www.waterboards.ca.gov/rwqcb2/board_info/agendas/2015/November/6_appendix_c.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 406,
+     "text": "\"Bay TMDL's target (ref:sfbrwqcb2015se); PFOS and PFOA: EPA's 2024 median field factors and \""
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 821,
+     "text": "\"Bay's clams lose it at 0.025/d (Schlekat et al. 2002, as the North Bay TMDL gives it, ref:sfbrwqcb2015se, \""
+    },
+    {
+     "file": "python/tests/test_places.py",
+     "line": 53,
+     "text": "criterion_mg_kg = { value = 8.0, source = \"ref:sfbrwqcb2015se\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 44,
+     "text": "1.1) holds about a third as much per µg/L (ref:sfbrwqcb2015se, Table 7);"
+    },
+    {
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 47,
+     "text": "(ref:sfbrwqcb2015se, Table 5)."
+    },
+    {
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 54,
+     "text": "criterion_mg_kg = { value = 8.0, source = \"ref:sfbrwqcb2015se\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 55,
+     "text": "criterion_ug_l = { value = 0.5, source = \"ref:sfbrwqcb2015se\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 420,
+     "text": "selenium is about 10% of the total in the North Bay, ref:sfbrwqcb2015se,"
     }
    ]
   },
@@ -541,87 +685,77 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 30,
+     "line": 34,
      "text": "Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 400,
+     "line": 719,
      "text": "(ref:bowie1985, p. 126; `arrhenius`)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 419,
+     "line": 738,
      "text": "Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 424,
+     "line": 743,
      "text": "1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 350,
+     "line": 351,
      "text": "\"Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 363,
+     "line": 365,
      "text": "\"(ref:bowie1985, p. 159)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 369,
+     "line": 371,
      "text": "\"(ref:bowie1985, p. 126)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 374,
-     "text": "\"Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)\","
-    },
-    {
-     "file": "python/fdmr_plugins/registry.py",
-     "line": 785,
-     "text": "\"sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the \""
+     "line": 380,
+     "text": "\"8-7, k_l 0.042 cm2/cal (ref:bowie1985); FAO-56 clear-sky sunlight (ref:allen1998fao56); \""
     },
     {
      "file": "substances/substances.toml",
-     "line": 119,
+     "line": 127,
      "text": "1968, in Bowie et al. 1985 p. 145, ref:bowie1985) with theta 1.047 (p. 141)."
     },
     {
      "file": "substances/substances.toml",
-     "line": 178,
-     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+     "line": 200,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\", \"ref:parker2012nh4\", \"ref:harwood2005\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 184,
+     "line": 206,
      "text": "k20_per_day = { value = 0.39, source = \"ref:bowie1985\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 185,
+     "line": 207,
      "text": "theta = { value = 1.047, source = \"ref:bowie1985\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 193,
-     "text": "k20_per_day = { value = 0.75, source = \"ref:bowie1985\", note = \"the geometric middle of the 0.1-5.7/d range for rivers (Table 3-22): a choice to replace with a local rate\" }"
-    },
-    {
-     "file": "substances/substances.toml",
-     "line": 194,
+     "line": 216,
      "text": "theta = { value = 1.085, source = \"ref:bowie1985\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 195,
+     "line": 217,
      "text": "oxygen = { value = 4.57, source = \"ref:bowie1985\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 204,
+     "line": 226,
      "text": "theta = { value = 1.024, source = \"ref:bowie1985\" }"
     }
    ]
@@ -639,7 +773,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 717,
+     "line": 746,
      "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
     }
    ]
@@ -658,17 +792,17 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 163,
+     "line": 185,
      "text": "amount = { unit = \"kg\", default = 22290.0 }  # ten empty 20-ft containers at 2,229 kg (ref:breivik2012)"
     },
     {
      "file": "substances/substances.toml",
-     "line": 168,
+     "line": 190,
      "text": "leeway = { range = [0.009, 0.018], source = \"ref:breivik2012\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 169,
+     "line": 191,
      "text": "sources = [\"ref:breivik2012\"]"
     }
    ]
@@ -872,12 +1006,12 @@
     },
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 35,
+     "line": 69,
      "text": "franks_tract = { kind = \"flooded-island\", source = \"ref:cdfw_frankstract\" }"
     },
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 36,
+     "line": 70,
      "text": "little_franks_tract = { kind = \"flooded-island\", source = \"ref:cdfw_frankstract\" }"
     }
    ]
@@ -1144,7 +1278,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 33,
+     "line": 67,
      "text": "yolo_flyway = { kind = \"tidal-wetland\", source = \"ref:dwr2018flyway\" }"
     }
    ]
@@ -1221,7 +1355,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 32,
+     "line": 66,
      "text": "tule_red = { kind = \"tidal-wetland\", source = \"ref:dwr2019tulered\" }"
     }
    ]
@@ -1920,7 +2054,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 38,
+     "line": 72,
      "text": "clifton_court = { kind = \"forebay\", source = \"ref:dwr_swp_delta\" }"
     }
    ]
@@ -2272,7 +2406,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 37,
+     "line": 71,
      "text": "mildred = { kind = \"flooded-island\", source = \"ref:dwr2018mildred\" }             # open water, surveyed as such"
     },
     {
@@ -2404,7 +2538,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 34,
+     "line": 68,
      "text": "decker_island = { kind = \"tidal-wetland\", source = \"ref:cnra2018decker\" }"
     }
    ]
@@ -2594,12 +2728,12 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 18,
+     "line": 32,
      "text": "trophic level 4 fish 150-500 mm long is 0.24 mg/kg (ref:cvrwqcb2010hg)."
     },
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 21,
+     "line": 35,
      "text": "criterion_mg_kg = { value = 0.24, source = \"ref:cvrwqcb2010hg\" }"
     }
    ]
@@ -2623,12 +2757,12 @@
     },
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 17,
+     "line": 31,
      "text": "(ref:cvrwqcb2010hgstaff, p. 7); the Delta's objective for methylmercury in"
     },
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 20,
+     "line": 34,
      "text": "water_share = { value = 0.02, source = \"ref:cvrwqcb2010hgstaff\" }"
     }
    ]
@@ -2836,22 +2970,27 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 22,
+     "line": 26,
      "text": "Chapra 1997, ref:chapra1997);"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 26,
+     "line": 30,
      "text": "Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 380,
+     "line": 521,
+     "text": "Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997)."
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 699,
      "text": "1997, ref:chapra1997)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 391,
+     "line": 710,
      "text": "its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997)."
     },
     {
@@ -2876,12 +3015,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 350,
+     "line": 351,
      "text": "\"Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 362,
+     "line": 364,
      "text": "\"Streeter-Phelps, Chapra 1997 Lectures 19-21 (ref:chapra1997); 4.57 g O2 per g N nitrified \""
     },
     {
@@ -2901,13 +3040,13 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 118,
+     "line": 126,
      "text": "ref:chapra1997), broken down at k1 = 0.39/d for raw wastewater (Fair et al."
     },
     {
      "file": "substances/substances.toml",
-     "line": 178,
-     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+     "line": 200,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\", \"ref:parker2012nh4\", \"ref:harwood2005\"]"
     }
    ]
   },
@@ -2925,17 +3064,17 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 28,
+     "line": 32,
      "text": "QUAL2K gives them (ref:chapra2008qual2k);"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 399,
+     "line": 718,
      "text": "ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 410,
+     "line": 729,
      "text": "(APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less."
     },
     {
@@ -2945,12 +3084,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 368,
+     "line": 370,
      "text": "\"O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 401,
+     "line": 420,
      "text": "\"APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)\","
     },
     {
@@ -2965,13 +3104,13 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 122,
+     "line": 130,
      "text": "(QUAL2K eq. 156, ref:chapra2008qual2k), theta 1.024 (Bowie et al. p. 126)."
     },
     {
      "file": "substances/substances.toml",
-     "line": 178,
-     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+     "line": 200,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\", \"ref:parker2012nh4\", \"ref:harwood2005\"]"
     }
    ]
   },
@@ -3006,12 +3145,12 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 467,
+     "line": 837,
      "text": "ref:chow1959), the hydraulic radius taken as the depth (a wide channel)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 482,
+     "line": 852,
      "text": "136, ref:chow1959; as Arcement and Schneider 1989 summarize it, p. 2,"
     },
     {
@@ -3126,6 +3265,51 @@
    ]
   },
   {
+   "key": "cloern1987",
+   "authors": "Cloern, J. E.",
+   "year": 1987,
+   "title": "Turbidity as a control on phytoplankton biomass and productivity in estuaries",
+   "kind": "paper",
+   "in": "Continental Shelf Research 7(11/12), 1367-1381",
+   "doi": "10.1016/0278-4343(87)90042-2",
+   "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/docs/cmnt091412/sldmwa/cloern_1987.pdf",
+   "note": "Light extinction (PAR) in San Francisco Bay against suspended particulate matter: kT = 0.77 + 0.06 SPM, kT in 1/m, SPM in mg/L; 417 profiles at about 30 sites, 1980; r2 0.91 (Fig. 2, p. 1370). The intercept is the water's own and its dissolved matter's; the slope the mud's specific attenuation, 0.06 m2/g.",
+   "checked": "Article read (a State Water Board exhibit copy), Fig. 2 checked on the page image, 1 Dec 2026",
+   "citation": "Cloern, J. E. (1987). Turbidity as a control on phytoplankton biomass and productivity in estuaries. Continental Shelf Research 7(11/12), 1367-1381. https://doi.org/10.1016/0278-4343(87)90042-2",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 381,
+     "text": "\"San Francisco Bay's extinction, ke = 0.77 + 0.06 SPM (Cloern 1987, ref:cloern1987)\","
+    },
+    {
+     "file": "python/tests/test_places.py",
+     "line": 46,
+     "text": "ke0 = { value = 0.77, source = \"ref:cloern1987\" }"
+    },
+    {
+     "file": "python/tests/test_places.py",
+     "line": 47,
+     "text": "ke_per_ssc = { value = 0.06, source = \"ref:cloern1987\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 21,
+     "text": "SPM (1/m, SPM in mg/L; ref:cloern1987, Fig. 2), applied in the Delta's"
+    },
+    {
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 27,
+     "text": "ke0 = { value = 0.77, source = \"ref:cloern1987\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 28,
+     "text": "ke_per_ssc = { value = 0.06, source = \"ref:cloern1987\" }"
+    }
+   ]
+  },
+  {
    "key": "cdip142",
    "authors": "Coastal Data Information Program (CDIP), Scripps Institution of Oceanography",
    "year": 2026,
@@ -3198,7 +3382,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 39,
+     "line": 73,
      "text": "discovery_bay = { kind = \"forebay\", source = \"ref:rd800\" }                       # the town's lakes and lagoons"
     }
    ]
@@ -3404,6 +3588,41 @@
    ]
   },
   {
+   "key": "dedominicis2013",
+   "authors": "De Dominicis, M., Pinardi, N., Zodiatis, G., and Lardner, R.",
+   "year": 2013,
+   "title": "MEDSLIK-II, a Lagrangian marine surface oil spill model for short-term forecasting - Part 1: Theory",
+   "kind": "paper",
+   "in": "Geoscientific Model Development 6, 1851-1869",
+   "doi": "10.5194/gmd-6-1851-2013",
+   "url": "https://gmd.copernicus.org/articles/6/1851/2013/gmd-6-1851-2013.pdf",
+   "note": "Emulsification by Mackay et al. (1979): d f_W / dt = C2 (W / W0 + 1)^2 (1 - C3 f_W), f_W the water fraction, W the wind at the slick (m/s), W0 1 m/s, C2 1.6e-6 /s, C3 1.333, the reciprocal of the most water (eq. B15, p. 1865; Table 2, p. 1863). No dissolution term.",
+   "checked": "Full text read (open access), appendix B and Table 2 checked on the page images, 1 Dec 2026",
+   "citation": "De Dominicis, M., Pinardi, N., Zodiatis, G., and Lardner, R. (2013). MEDSLIK-II, a Lagrangian marine surface oil spill model for short-term forecasting - Part 1: Theory. Geoscientific Model Development 6, 1851-1869. https://doi.org/10.5194/gmd-6-1851-2013",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 213,
+     "text": "ref:dedominicis2013, eq. B15 and Table 2, C2 = 1.6e-6 /s)."
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 388,
+     "text": "\"Mackay et al. 1979, as MEDSLIK-II gives it (De Dominicis et al. 2013, ref:dedominicis2013, \""
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 791,
+     "text": "\"and Shiu 1980's law unchecked; MEDSLIK-II has no dissolution term (ref:dedominicis2013)\","
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 36,
+     "text": "et al. 1979 as MEDSLIK-II gives it, ref:dedominicis2013), up to its"
+    }
+   ]
+  },
+  {
    "key": "denijs2011",
    "authors": "de Nijs, M. A. J., Pietrzak, J. D., and Winterwerp, J. C.",
    "year": 2011,
@@ -3524,7 +3743,7 @@
     },
     {
      "file": "docs/maths.md",
-     "line": 199,
+     "line": 201,
      "text": "| river-routing | lateral-mixing | **bend-mixing** | Fischer 1969 ([fischer1969](references.md#fischer1969)): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 ([baeklee2023](references.md#baeklee"
     },
     {
@@ -3534,7 +3753,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 736,
+     "line": 765,
      "text": "\"bend radius R. Deng et al.'s law (ref:deng2001), adopted for #145, raises the mixing with W/d and U/u* \""
     },
     {
@@ -3717,7 +3936,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 746,
+     "line": 775,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -3863,92 +4082,92 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 767,
-     "text": "\"Etkin et al. 2007 Tables 4-6, ref:etkin2007)\","
+     "line": 796,
+     "text": "\"in Etkin et al. 2007 Table 6, ref:etkin2007): marsh 0.006 / 0.030 / 0.040 m3/m2 for light (under 30 cS), \""
     },
     {
      "file": "substances/substances.toml",
-     "line": 36,
+     "line": 44,
      "text": "ref:etkin2007, Tables 4-6) and the water takes it back at the shore's"
     },
     {
      "file": "substances/substances.toml",
-     "line": 67,
+     "line": 75,
      "text": "\"marsh-edge\" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 68,
+     "line": 76,
      "text": "\"mudflat\" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 69,
+     "line": 77,
      "text": "\"sand-beach\" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 70,
+     "line": 78,
      "text": "\"gravel-bar\" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 87,
+     "line": 95,
      "text": "\"marsh-edge\" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 88,
+     "line": 96,
      "text": "\"mudflat\" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 89,
+     "line": 97,
      "text": "\"sand-beach\" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 90,
+     "line": 98,
      "text": "\"gravel-bar\" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 105,
+     "line": 113,
      "text": "\"marsh-edge\" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 106,
+     "line": 114,
      "text": "\"mudflat\" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 107,
+     "line": 115,
      "text": "\"sand-beach\" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 108,
+     "line": 116,
      "text": "\"gravel-bar\" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 148,
+     "line": 170,
      "text": "\"marsh-edge\" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 149,
+     "line": 171,
      "text": "\"mudflat\" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 150,
+     "line": 172,
      "text": "\"sand-beach\" = { stick = 1.0, removal_per_day = 0.25, range = [0.20, 0.30], source = \"ref:etkin2007\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 151,
+     "line": 173,
      "text": "\"gravel-bar\" = { stick = 1.0, removal_per_day = 0.15, range = [0.10, 0.20], source = \"ref:etkin2007\" }"
     }
    ]
@@ -3967,22 +4186,22 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 24,
+     "line": 28,
      "text": "(Fingas 2013, ref:fingas2013);"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 37,
+     "line": 41,
      "text": "How evaporation grows with time (Fingas 2013, ref:fingas2013): most oils"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 47,
+     "line": 51,
      "text": "water's temperature T, °C (Fingas 2013, ref:fingas2013), up to `most`."
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 355,
+     "line": 356,
      "text": "\"Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; each oil's a and b from NOAA's ADIOS Oil \""
     },
     {
@@ -3992,32 +4211,32 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 64,
+     "line": 72,
      "text": "sources = [\"ref:adios_ec00507\", \"ref:fingas2013\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 82,
+     "line": 90,
      "text": "about three times faster at 15 C (ref:fingas2013, Table 2): diesels differ."
     },
     {
      "file": "substances/substances.toml",
-     "line": 84,
+     "line": 92,
      "text": "sources = [\"ref:adios_ec00567\", \"ref:fingas2013\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 101,
+     "line": 109,
      "text": "evaporation = { law = \"logarithmic\", a = 13.2, b = 0.21, most = 1.0, source = \"ref:fingas2013\" }  # Table 2, p. 112"
     },
     {
      "file": "substances/substances.toml",
-     "line": 102,
+     "line": 110,
      "text": "sources = [\"ref:adios_ad02153\", \"ref:fingas2013\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 145,
+     "line": 167,
      "text": "sources = [\"ref:adios_ec01955\", \"ref:fingas2013\"]"
     }
    ]
@@ -4104,7 +4323,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 733,
+     "line": 762,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -4158,7 +4377,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/network/banks.rs",
-     "line": 65,
+     "line": 103,
      "text": "lateral mixing 0.6 d u* (Fischer et al. 1979, ref:fischer1979), u* by"
     },
     {
@@ -4168,17 +4387,17 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 32,
+     "line": 36,
      "text": "(`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 449,
+     "line": 819,
      "text": "channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 459,
+     "line": 829,
      "text": "1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear"
     },
     {
@@ -4246,7 +4465,7 @@
     },
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 1182,
+     "line": 1237,
      "text": "Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came"
     },
     {
@@ -4709,12 +4928,12 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 766,
-     "text": "\"how much oil a metre of shore holds, by shore type and oil viscosity (Gundlach 1987, ref:gundlach1987, in \""
+     "line": 795,
+     "text": "\"how much oil a square metre of shore holds by shore type and viscosity class (Gundlach 1987, ref:gundlach1987, \""
     },
     {
      "file": "substances/substances.toml",
-     "line": 35,
+     "line": 43,
      "text": "capacity, Gundlach 1987, ref:gundlach1987, as Etkin et al. 2007 give it,"
     }
    ]
@@ -4827,6 +5046,36 @@
      "file": "tools/validation/experiments/results.md",
      "line": 144,
      "text": "Data.** Measured salinity comes from edi.876.9 (ref:hartman2026smscg), as for 2018. Hunter Cut has only 32 days in the window and Volanti 65; the others have 82–84."
+    }
+   ]
+  },
+  {
+   "key": "harwood2005",
+   "authors": "Harwood, V. J., Levine, A. D., Scott, T. M., Chivukula, V., Lukasik, J., Farrah, S. R., and Rose, J. B.",
+   "year": 2005,
+   "title": "Validity of the indicator organism paradigm for pathogen reduction in reclaimed water and public health protection",
+   "kind": "paper",
+   "in": "Applied and Environmental Microbiology 71(6), 3163-3170",
+   "doi": "10.1128/AEM.71.6.3163-3170.2005",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1151840/",
+   "note": "Untreated wastewater at six plants in Arizona, California and Florida (n 30, sampled at peak flow): faecal coliforms and enterococci about 10^6 CFU/100 mL, total coliforms over 10^7 (Results, Fig. 1).",
+   "checked": "Full text read (open access), 1 Dec 2026",
+   "citation": "Harwood, V. J., Levine, A. D., Scott, T. M., Chivukula, V., Lukasik, J., Farrah, S. R., and Rose, J. B. (2005). Validity of the indicator organism paradigm for pathogen reduction in reclaimed water and public health protection. Applied and Environmental Microbiology 71(6), 3163-3170. https://doi.org/10.1128/AEM.71.6.3163-3170.2005",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 143,
+     "text": "California and Florida (Harwood et al. 2005, ref:harwood2005), the low end"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 200,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\", \"ref:parker2012nh4\", \"ref:harwood2005\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 222,
+     "text": "per_100ml = { value = 1.0e6, source = \"ref:harwood2005\", note = \"measured in untreated wastewater at six plants in Arizona, California and Florida; the low end of EPA's 10^6 to 10^9 (ref:epa2004cso)\" "
     }
    ]
   },
@@ -5061,6 +5310,35 @@
    ]
   },
   {
+   "key": "houtz2013afff",
+   "authors": "Houtz, E. F.",
+   "year": 2013,
+   "title": "Oxidative Measurement of Perfluoroalkyl Acid Precursors: Implications for Urban Runoff Management and Remediation of AFFF-Contaminated Groundwater and Soil",
+   "kind": "report",
+   "in": "PhD dissertation, University of California, Berkeley",
+   "url": "https://escholarship.org/uc/item/4jq0v5qp",
+   "note": "Archived 3M AFFF concentrates made 1988-2001 held 4.9 to 11.4 g/L of PFOS (section 3.3.1, p. 53; Table 3.1, p. 55); the same data as Houtz et al. 2013, Environmental Science and Technology 47, 8187. AFFF is used as 3 or 6 parts concentrate in 100 (MIL-F-24385F).",
+   "checked": "Dissertation read, chapter 3, 1 Dec 2026",
+   "citation": "Houtz, E. F. (2013). Oxidative Measurement of Perfluoroalkyl Acid Precursors: Implications for Urban Runoff Management and Remediation of AFFF-Contaminated Groundwater and Soil. PhD dissertation, University of California, Berkeley. https://escholarship.org/uc/item/4jq0v5qp",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 548,
+     "text": "g/L of PFOS (ref:houtz2013afff, p. 53); here the geometric middle, 7.47"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 562,
+     "text": "sources = [\"ref:houtz2013afff\", \"ref:epa2024pfos\", \"ref:oecd2002pfos\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 567,
+     "text": "mg_l = { value = 7470.0, source = \"ref:houtz2013afff\" }"
+    }
+   ]
+  },
+  {
    "key": "huyskens1994",
    "authors": "Huyskens, R. B. H., and Barneveld, H. J.",
    "year": 1994,
@@ -5147,17 +5425,17 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 396,
+     "line": 415,
      "text": "\"The escape speed of most booms, 0.35 m/s (ITOPF 2011, ref:itopf2011booms); the US Coast Guard's \""
     },
     {
      "file": "substances/substances.toml",
-     "line": 209,
+     "line": 231,
      "text": "whatever their skirt (ref:itopf2011booms, p. 3); skimmers recover 20% of"
     },
     {
      "file": "substances/substances.toml",
-     "line": 217,
+     "line": 239,
      "text": "boom_m_s = { value = 0.35, source = \"ref:itopf2011booms\" }"
     }
    ]
@@ -5258,7 +5536,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 722,
+     "line": 751,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -5282,7 +5560,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 409,
+     "line": 428,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -5316,7 +5594,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 409,
+     "line": 428,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -5402,17 +5680,17 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 256,
+     "line": 278,
      "text": "sources = [\"ref:kadlec2016\", \"ref:kadlec2009\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 263,
+     "line": 285,
      "text": "k20_m_yr = { value = 10.0, source = \"ref:kadlec2016\" }  # median of 282 wetlands, from Kadlec and Wallace 2009"
     },
     {
      "file": "substances/substances.toml",
-     "line": 264,
+     "line": 286,
      "text": "theta = { value = 1.012, source = \"ref:kadlec2016\" }    # \"minimal\": the median of six large systems"
     }
    ]
@@ -5432,7 +5710,7 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 180,
+     "line": 184,
      "text": "2009, ref:kadlec2009). 0 where it is not taken up."
     },
     {
@@ -5442,7 +5720,7 @@
     },
     {
      "file": "regions/sf-bay-delta/assumptions.html",
-     "line": 119,
+     "line": 120,
      "text": "<tr><td>6.4</td><td>Delta</td><td>Uptake by place</td><td>Each pool is a kind of place (<code>places.toml</code>): Liberty Island, Tule Red, Yolo Flyway Farms and Decker Island tidal wetlands; Franks "
     },
     {
@@ -5452,27 +5730,27 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 224,
+     "line": 246,
      "text": "treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009), applied here"
     },
     {
      "file": "substances/substances.toml",
-     "line": 239,
+     "line": 261,
      "text": "sources = [\"ref:kadlec2009\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 246,
+     "line": 268,
      "text": "k20_m_yr = { value = 30.6, source = \"ref:kadlec2009\" }  # Table 9.40, median of the wetlands' k20 for oxidised nitrogen"
     },
     {
      "file": "substances/substances.toml",
-     "line": 247,
+     "line": 269,
      "text": "theta = { value = 1.102, source = \"ref:kadlec2009\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 256,
+     "line": 278,
      "text": "sources = [\"ref:kadlec2016\", \"ref:kadlec2009\"]"
     }
    ]
@@ -5904,7 +6182,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 722,
+     "line": 751,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     },
     {
@@ -5914,7 +6192,7 @@
     },
     {
      "file": "regions/sf-bay-delta/places.toml",
-     "line": 31,
+     "line": 65,
      "text": "liberty = { kind = \"tidal-wetland\", source = \"ref:lacy2023\" }                     # a flooded tract restored to tidal shallows"
     }
    ]
@@ -6059,22 +6337,22 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 379,
+     "line": 394,
      "text": "\"Each pesticide's Koc from the Pesticide Properties DataBase (ref:ppdb_bifenthrin, \""
     },
     {
      "file": "substances/substances.toml",
-     "line": 330,
+     "line": 467,
      "text": "koc = { value = 236_610.0, source = \"ref:ppdb_bifenthrin\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 331,
+     "line": 468,
      "text": "sources = [\"ref:ppdb_bifenthrin\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 334,
+     "line": 471,
      "text": "half_life_days = { value = 161.0, source = \"ref:ppdb_bifenthrin\" }"
     }
    ]
@@ -6093,22 +6371,22 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 380,
+     "line": 395,
      "text": "\"ref:ppdb_chlorpyrifos); foc the region's (its places.toml)\","
     },
     {
      "file": "substances/substances.toml",
-     "line": 347,
+     "line": 484,
      "text": "koc = { value = 5_509.0, source = \"ref:ppdb_chlorpyrifos\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 348,
+     "line": 485,
      "text": "sources = [\"ref:ppdb_chlorpyrifos\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 351,
+     "line": 488,
      "text": "half_life_days = { value = 36.5, source = \"ref:ppdb_chlorpyrifos\" }"
     }
    ]
@@ -6198,28 +6476,28 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 30,
+     "line": 34,
      "text": "Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 423,
+     "line": 742,
      "text": "Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al."
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 374,
-     "text": "\"Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)\","
+     "line": 379,
+     "text": "\"Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eqs. 8-10 and 8-13 and Table \""
     },
     {
      "file": "substances/substances.toml",
-     "line": 123,
-     "text": "Bacteria die off by Mancini's law in the dark (ref:mancini1978): sunlight"
+     "line": 131,
+     "text": "Bacteria die off by Mancini's law (ref:mancini1978), faster in salt water,"
     },
     {
      "file": "substances/substances.toml",
-     "line": 178,
-     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+     "line": 200,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\", \"ref:parker2012nh4\", \"ref:harwood2005\"]"
     }
    ]
   },
@@ -6236,7 +6514,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 716,
+     "line": 745,
      "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
     }
    ]
@@ -6254,7 +6532,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 730,
+     "line": 759,
      "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
     }
    ]
@@ -6655,13 +6933,13 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 112,
+     "line": 120,
      "text": "ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,"
     },
     {
      "file": "substances/substances.toml",
-     "line": 178,
-     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+     "line": 200,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\", \"ref:parker2012nh4\", \"ref:harwood2005\"]"
     }
    ]
   },
@@ -6966,7 +7244,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 746,
+     "line": 775,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -7073,7 +7351,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 762,
+     "line": 789,
      "text": "\"under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's \""
     },
     {
@@ -8290,32 +8568,32 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 356,
+     "line": 357,
      "text": "\"Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 757,
-     "text": "\"evaporated, ref:adios_ec00507) and shown; NOAA's PyGNOME takes up water at 6 K U^2 / d_max (Lehr et al. 2002, \""
+     "line": 389,
+     "text": "\"eq. B15 and Table 2); onset and Y_max from NOAA's ADIOS Oil Database (ref:adios_ec00507)\","
     },
     {
      "file": "substances/substances.toml",
-     "line": 58,
+     "line": 66,
      "text": "density = { value = 866.3, unit = \"kg/m3\", source = \"ref:adios_ec00507\" }  # 0.8663 g/mL at 15 C"
     },
     {
      "file": "substances/substances.toml",
-     "line": 61,
+     "line": 69,
      "text": "evaporation = { law = \"logarithmic\", a = 2.86, b = 0.045, most = 1.0, source = \"ref:adios_ec00507\" }  # (2.86 + 0.045 T) ln t, as Fingas 2013 Table 2"
     },
     {
      "file": "substances/substances.toml",
-     "line": 63,
+     "line": 71,
      "text": "emulsion = { onset = 0.305, y_max = 0.73, source = \"ref:adios_ec00507\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 64,
+     "line": 72,
      "text": "sources = [\"ref:adios_ec00507\", \"ref:fingas2013\"]"
     }
    ]
@@ -8334,22 +8612,22 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 356,
+     "line": 357,
      "text": "\"Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table\","
     },
     {
      "file": "substances/substances.toml",
-     "line": 78,
+     "line": 86,
      "text": "density = { value = 831.0, unit = \"kg/m3\", source = \"ref:adios_ec00567\" }  # 0.831 g/mL at 15 C"
     },
     {
      "file": "substances/substances.toml",
-     "line": 83,
+     "line": 91,
      "text": "evaporation = { law = \"square-root\", a = 0.02, b = 0.013, most = 1.0, source = \"ref:adios_ec00567\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 84,
+     "line": 92,
      "text": "sources = [\"ref:adios_ec00567\", \"ref:fingas2013\"]"
     }
    ]
@@ -8368,17 +8646,17 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 139,
+     "line": 161,
      "text": "density = { value = 966.4, unit = \"kg/m3\", source = \"ref:adios_ec01955\" }  # 0.9664 g/mL at 15 C"
     },
     {
      "file": "substances/substances.toml",
-     "line": 144,
+     "line": 166,
      "text": "evaporation = { law = \"square-root\", a = -0.15, b = 0.013, most = 1.0, source = \"ref:adios_ec01955\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 145,
+     "line": 167,
      "text": "sources = [\"ref:adios_ec01955\", \"ref:fingas2013\"]"
     }
    ]
@@ -8397,12 +8675,12 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 98,
+     "line": 106,
      "text": "density = { value = 750.0, unit = \"kg/m3\", source = \"ref:adios_ad02153\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 102,
+     "line": 110,
      "text": "sources = [\"ref:adios_ad02153\", \"ref:fingas2013\"]"
     }
    ]
@@ -8509,7 +8787,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 739,
+     "line": 768,
      "text": "\"every Maryland dye cloud (ref:nordin1974) is more skewed than shear gives (measured 0.7-3.1, predicted \""
     },
     {
@@ -8546,6 +8824,54 @@
      "file": "tools/validation/maryland_dye/simulate.py",
      "line": 46,
      "text": "Each stream's three releases at the same sites (cases, ref:nordin1974"
+    }
+   ]
+  },
+  {
+   "key": "odonnell2014",
+   "authors": "O'Donnell, K.",
+   "year": 2014,
+   "title": "Nitrogen sources and transformations along the Sacramento River: linking wastewater effluent releases to downstream nitrate",
+   "kind": "report",
+   "in": "MS thesis, California State University, Sacramento",
+   "url": "https://hdl.handle.net/10211.3/131710",
+   "note": "Nitrification between Freeport and Walnut Grove from paired nitrate sensors, Sept 2013 to Sept 2014: 0.042 mg N/L/d on average (summer 0.045, winter 0.026), at 1.2-2.4 mg N/L of ammonium (Table 6, p. 39, and pp. 37-42); limited by the nitrifiers, not the ammonium.",
+   "checked": "Thesis read, 1 Dec 2026",
+   "citation": "O'Donnell, K. (2014). Nitrogen sources and transformations along the Sacramento River: linking wastewater effluent releases to downstream nitrate. MS thesis, California State University, Sacramento. https://hdl.handle.net/10211.3/131710",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 140,
+     "text": "ref:odonnell2014: 0.026-0.045 mg N/L/d at 1.2-2.4 mg N/L), so this is the"
+    }
+   ]
+  },
+  {
+   "key": "oecd2002pfos",
+   "authors": "OECD",
+   "year": 2002,
+   "title": "Hazard Assessment of Perfluorooctane Sulfonate (PFOS) and its Salts",
+   "kind": "report",
+   "in": "ENV/JM/RD(2002)17/FINAL, Organisation for Economic Co-operation and Development, Paris, 21 November 2002",
+   "url": "https://cdn.toxicdocs.org/gE/gEL6BNDYo6GRd5kO7oYN2RnRq/gEL6BNDYo6GRd5kO7oYN2RnRq.pdf",
+   "note": "PFOS does not hydrolyse, photolyse or biodegrade under environmental conditions (p. 8); its hydrolysis half-life is over 41 years at 25 C (p. 245).",
+   "checked": "Scan read, pp. 8 and 245 checked against the page images, 1 Dec 2026",
+   "citation": "OECD (2002). Hazard Assessment of Perfluorooctane Sulfonate (PFOS) and its Salts. ENV/JM/RD(2002)17/FINAL, Organisation for Economic Co-operation and Development, Paris, 21 November 2002. https://cdn.toxicdocs.org/gE/gEL6BNDYo6GRd5kO7oYN2RnRq/gEL6BNDYo6GRd5kO7oYN2RnRq.pdf",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 497,
+     "text": "photolysis or biodegradation is known (ref:oecd2002pfos, p. 8, a"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 515,
+     "text": "sources = [\"ref:epa2024pfos\", \"ref:oecd2002pfos\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 562,
+     "text": "sources = [\"ref:houtz2013afff\", \"ref:epa2024pfos\", \"ref:oecd2002pfos\"]"
     }
    ]
   },
@@ -8752,6 +9078,36 @@
    ]
   },
   {
+   "key": "parker2012nh4",
+   "authors": "Parker, A. E., Dugdale, R. C., and Wilkerson, F. P.",
+   "year": 2012,
+   "title": "Elevated ammonium concentrations from wastewater discharge depress primary productivity in the Sacramento River and the Northern San Francisco Estuary",
+   "kind": "paper",
+   "in": "Marine Pollution Bulletin 64(3), 574-586",
+   "doi": "10.1016/j.marpolbul.2011.12.016",
+   "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/docs/cmnt081712/srcsd/engle48parker.pdf",
+   "note": "Nitrification in the Sacramento River below the Sacramento Regional wastewater plant, March 2009 (water 14.2 C, p. 577): 4.0 umol N/L/d by the river's nitrate mass balance, at up to 40 umol/L of ammonium (pp. 576-579); 6.4 by a specific-rate factor. The authors call both crude (p. 582).",
+   "checked": "Article read (reprint), pp. 574-582, 1 Dec 2026",
+   "citation": "Parker, A. E., Dugdale, R. C., and Wilkerson, F. P. (2012). Elevated ammonium concentrations from wastewater discharge depress primary productivity in the Sacramento River and the Northern San Francisco Estuary. Marine Pollution Bulletin 64(3), 574-586. https://doi.org/10.1016/j.marpolbul.2011.12.016",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 136,
+     "text": "(Parker et al. 2012, ref:parker2012nh4: 4.0 umol N/L/d at 40 umol/L of"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 200,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\", \"ref:parker2012nh4\", \"ref:harwood2005\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 215,
+     "text": "k20_per_day = { value = 0.16, source = \"ref:parker2012nh4\", note = \"measured in the Sacramento River below Sacramento: 4.0 umol N/L/d at 40 umol/L of ammonium at 14.2 C, 0.10/d, taken to 20 C by theta"
+    }
+   ]
+  },
+  {
    "key": "partheniades1965",
    "authors": "Partheniades, E.",
    "year": 1965,
@@ -8860,6 +9216,66 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 20,
      "text": "technical reports (ref:schmalz2014; ref:peng2014). The notice names Foreman's"
+    }
+   ]
+  },
+  {
+   "key": "presser2013se",
+   "authors": "Presser, T. S., and Luoma, S. N.",
+   "year": 2013,
+   "title": "Ecosystem-scale selenium model for the San Francisco Bay-Delta Regional Ecosystem Restoration Implementation Plan",
+   "kind": "paper",
+   "in": "San Francisco Estuary and Watershed Science 11(1), article 2",
+   "doi": "10.15447/sfews.2013v11iss1art2",
+   "url": "https://escholarship.org/content/qt2td0b99t/qt2td0b99t.pdf",
+   "note": "Selenium up the food web from the dissolved: particulate over dissolved Kd (eq. 1, p. 13), then each link's trophic transfer factor (eqs. 7-10, p. 15). Kd used (Table 1, p. 25): Bay average 3,317 L/kg, Bay low flow 5,986, Delta average 3,680. TTFs (p. 27-28, Table 1): Corbula amurensis 17, a half clam, half crustacean diet 9.2, white sturgeon 1.3 (field 0.6-1.7). Table 2 (p. 26): 8 ug/g dw whole body in Bay sturgeon allows 0.202 ug/L dissolved at the average Kd. No sturgeon uptake or loss rate is given.",
+   "checked": "Full text read (open access), pp. 10-28 and Tables 1-2, 1 Dec 2026",
+   "citation": "Presser, T. S., and Luoma, S. N. (2013). Ecosystem-scale selenium model for the San Francisco Bay-Delta Regional Ecosystem Restoration Implementation Plan. San Francisco Estuary and Watershed Science 11(1), article 2. https://doi.org/10.15447/sfews.2013v11iss1art2",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 405,
+     "text": "\"Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North \""
+    },
+    {
+     "file": "python/tests/test_places.py",
+     "line": 50,
+     "text": "{ value = 3317.0, source = \"ref:presser2013se\", what = \"Kd\" },"
+    },
+    {
+     "file": "python/tests/test_places.py",
+     "line": 51,
+     "text": "{ value = 1.3, source = \"ref:presser2013se\", what = \"TTF\" },"
+    },
+    {
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 39,
+     "text": "Luoma's chain (ref:presser2013se, eq. 10 and Table 1): the Bay's average"
+    },
+    {
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 50,
+     "text": "{ value = 3317.0, source = \"ref:presser2013se\", what = \"particulate over dissolved, L/kg (the Bay's average)\" },"
+    },
+    {
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 51,
+     "text": "{ value = 9.2, source = \"ref:presser2013se\", what = \"particles to prey (half clams, half crustaceans)\" },"
+    },
+    {
+     "file": "regions/sf-bay-delta/places.toml",
+     "line": 52,
+     "text": "{ value = 1.3, source = \"ref:presser2013se\", what = \"prey to white sturgeon\" },"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 425,
+     "text": "transfer factor (Presser and Luoma 2013, ref:presser2013se, eq. 10). Every"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 439,
+     "text": "sources = [\"ref:presser2013se\", \"ref:epa2016se\"]"
     }
    ]
   },
@@ -9378,28 +9794,23 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 112,
+     "line": 120,
      "text": "ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,"
     },
     {
      "file": "substances/substances.toml",
-     "line": 178,
-     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\"]"
+     "line": 200,
+     "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\", \"ref:parker2012nh4\", \"ref:harwood2005\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 183,
+     "line": 205,
      "text": "bod5_mg_l = { value = 190.0, source = \"ref:rossman2016\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 191,
+     "line": 213,
      "text": "mg_l = { value = 25.0, source = \"ref:rossman2016\" }"
-    },
-    {
-     "file": "substances/substances.toml",
-     "line": 200,
-     "text": "per_100ml = { value = 1.0e5, source = \"ref:rossman2016\", note = \"the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6\" }"
     }
    ]
   },
@@ -9644,7 +10055,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 726,
+     "line": 755,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
     },
     {
@@ -10180,7 +10591,7 @@
     },
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 1181,
+     "line": 1236,
      "text": "ref:thomson1987; backward-time dispersion models, Flesch, Wilson and"
     },
     {
@@ -11096,12 +11507,12 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 347,
+     "line": 666,
      "text": "for its effective daily recovery capacity, ref:cfr33part154)."
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 397,
+     "line": 416,
      "text": "\"effective daily recovery capacity (ref:cfr33part154)\","
     },
     {
@@ -11111,17 +11522,17 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 211,
+     "line": 233,
      "text": "(ref:cfr33part154, Appendix C 6.2.1). The default wait before they work is"
     },
     {
      "file": "substances/substances.toml",
-     "line": 218,
+     "line": 240,
      "text": "efficiency = { value = 0.20, source = \"ref:cfr33part154\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 219,
+     "line": 241,
      "text": "skim_delay_h = { value = 12.0, source = \"ref:cfr33part154\" }"
     }
    ]
@@ -11140,27 +11551,27 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 388,
+     "line": 403,
      "text": "\"(ref:epa2001mehg), the share methylated and any stricter objective the region's; \""
     },
     {
      "file": "substances/substances.toml",
-     "line": 276,
+     "line": 298,
      "text": "methylmercury of its water (EPA's draft national factor, ref:epa2001mehg,"
     },
     {
      "file": "substances/substances.toml",
-     "line": 306,
+     "line": 328,
      "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 309,
+     "line": 332,
      "text": "factor_l_kg = { value = 2.7e6, source = \"ref:epa2001mehg\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 310,
+     "line": 333,
      "text": "criterion_mg_kg = { value = 0.3, source = \"ref:epa2001mehg\" }"
     }
    ]
@@ -11179,23 +11590,296 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 389,
-     "text": "\"copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish \""
+     "line": 408,
+     "text": "\"EPA's chronic criteria (ref:epa2002criteria, ref:epa_nrwqc_aquatic, ref:epa2016cd); \""
     },
     {
      "file": "substances/substances.toml",
-     "line": 282,
+     "line": 304,
      "text": "EPA's chronic criterion (ref:epa2002criteria), which is for hardness 100 mg/L."
     },
     {
      "file": "substances/substances.toml",
-     "line": 292,
+     "line": 314,
      "text": "sources = [\"ref:allison2005\", \"ref:epa2002criteria\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 295,
+     "line": 317,
      "text": "criterion_ug_l = { value = 9.0, source = \"ref:epa2002criteria\" }"
+    }
+   ]
+  },
+  {
+   "key": "epa2004cso",
+   "authors": "US Environmental Protection Agency",
+   "year": 2004,
+   "title": "Report to Congress on the Impacts and Control of CSOs and SSOs",
+   "kind": "report",
+   "in": "EPA 833-R-04-001, Office of Water, Washington DC",
+   "url": "https://19january2021snapshot.epa.gov/sites/static/files/2015-10/documents/csossortc2004_chapter04.pdf",
+   "note": "Faecal coliform in municipal discharges (Table 4.1, p. 4-3): untreated wastewater 10^6 to 10^9 per 100 mL; combined sewer overflows median 215,000 (n 603).",
+   "checked": "Chapter 4 read, 1 Dec 2026",
+   "citation": "US Environmental Protection Agency (2004). Report to Congress on the Impacts and Control of CSOs and SSOs. EPA 833-R-04-001, Office of Water, Washington DC. https://19january2021snapshot.epa.gov/sites/static/files/2015-10/documents/csossortc2004_chapter04.pdf",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 144,
+     "text": "of EPA's 10^6 to 10^9 for untreated wastewater (ref:epa2004cso, Table"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 222,
+     "text": "per_100ml = { value = 1.0e6, source = \"ref:harwood2005\", note = \"measured in untreated wastewater at six plants in Arizona, California and Florida; the low end of EPA's 10^6 to 10^9 (ref:epa2004cso)\" "
+    }
+   ]
+  },
+  {
+   "key": "epa2016cd",
+   "authors": "US Environmental Protection Agency",
+   "year": 2016,
+   "title": "Aquatic Life Ambient Water Quality Criteria - Cadmium - 2016",
+   "kind": "report",
+   "in": "EPA-820-R-16-002, Office of Water, Washington DC",
+   "url": "https://www.epa.gov/sites/default/files/2016-03/documents/cadmium-final-report-2016.pdf",
+   "note": "Table 1 (p. xv), dissolved cadmium at a hardness of 100 mg/L: the 2001 freshwater chronic criterion 0.25 ug/L (which applies again since the 2016 chronic value, 0.72 ug/L, was vacated in 2023); estuarine chronic 7.9 ug/L (2016).",
+   "checked": "Executive summary and Table 1 read, 1 Dec 2026",
+   "citation": "US Environmental Protection Agency (2016). Aquatic Life Ambient Water Quality Criteria - Cadmium - 2016. EPA-820-R-16-002, Office of Water, Washington DC. https://www.epa.gov/sites/default/files/2016-03/documents/cadmium-final-report-2016.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 408,
+     "text": "\"EPA's chronic criteria (ref:epa2002criteria, ref:epa_nrwqc_aquatic, ref:epa2016cd); \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 341,
+     "text": "ref:epa2016cd, Table 1). Neither builds up in fish as mercury and selenium"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 366,
+     "text": "sources = [\"ref:allison2005\", \"ref:epa2016cd\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 369,
+     "text": "criterion_ug_l = { value = 0.25, source = \"ref:epa2016cd\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 389,
+     "text": "sources = [\"ref:epa1992ironmtn\", \"ref:allison2005\", \"ref:epa2016cd\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 415,
+     "text": "criterion_ug_l = { value = 0.25, source = \"ref:epa2016cd\" }"
+    }
+   ]
+  },
+  {
+   "key": "epa2016se",
+   "authors": "US Environmental Protection Agency",
+   "year": 2016,
+   "title": "Aquatic Life Ambient Water Quality Criterion for Selenium - Freshwater 2016",
+   "kind": "report",
+   "in": "EPA 822-R-16-006, Office of Water, Washington DC",
+   "url": "https://www.epa.gov/sites/default/files/2016-07/documents/aquatic_life_awqc_for_selenium_-_freshwater_2016.pdf",
+   "note": "Table 1 (p. xv): egg-ovary 15.1 mg/kg dw; fish whole body 8.5 mg/kg dw or muscle 11.3; water column (30-day mean, dissolved total selenium) 1.5 ug/L lentic and 3.1 ug/L lotic. Steady state in fish takes several months in flowing water (p. xvi). White sturgeon egg EC10 15.6 mg/kg (pp. 35-36).",
+   "checked": "Report read: Table 1, the executive summary and the sturgeon sections, 1 Dec 2026",
+   "citation": "US Environmental Protection Agency (2016). Aquatic Life Ambient Water Quality Criterion for Selenium - Freshwater 2016. EPA 822-R-16-006, Office of Water, Washington DC. https://www.epa.gov/sites/default/files/2016-07/documents/aquatic_life_awqc_for_selenium_-_freshwater_2016.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 405,
+     "text": "\"Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North \""
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 822,
+     "text": "\"Table 6), and fish take several months to come to steady state in flowing water (ref:epa2016se, p. xvi)\","
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 430,
+     "text": "water (ref:epa2016se, Table 1); a region may give stricter local ones."
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 439,
+     "text": "sources = [\"ref:presser2013se\", \"ref:epa2016se\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 443,
+     "text": "criterion_mg_kg = { value = 8.5, source = \"ref:epa2016se\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 447,
+     "text": "criterion_ug_l = { value = 3.1, source = \"ref:epa2016se\" }"
+    }
+   ]
+  },
+  {
+   "key": "epa2024pfoa",
+   "authors": "US Environmental Protection Agency",
+   "year": 2024,
+   "title": "Final Freshwater Aquatic Life Ambient Water Quality Criteria and Acute Saltwater Aquatic Life Benchmark for Perfluorooctanoic Acid (PFOA)",
+   "kind": "report",
+   "in": "EPA-842-R-24-002, Office of Water, Washington DC, September 2024",
+   "url": "https://www.epa.gov/system/files/documents/2024-09/pfoa-report-2024.pdf",
+   "note": "Criteria (Table Ex-1, pp. xx-xxi): freshwater acute 3.1 mg/L, chronic 0.10 mg/L; tissue, fish whole body 6.49 mg/kg wet weight, muscle 0.133. Saltwater acute benchmark 7.0 mg/L. Field BAFs (Table 3-11, p. 98): fish whole body median 219 L/kg wet weight (n 25). log Koc 2.06 (Higgins and Luthy 2006, Table 1-4, p. 13). No biodegradation or abiotic degradation known (p. 19).",
+   "checked": "Report read: executive summary, Tables 1-4, 3-11 and Ex-1, 1 Dec 2026",
+   "citation": "US Environmental Protection Agency (2024). Final Freshwater Aquatic Life Ambient Water Quality Criteria and Acute Saltwater Aquatic Life Benchmark for Perfluorooctanoic Acid (PFOA). EPA-842-R-24-002, Office of Water, Washington DC, September 2024. https://www.epa.gov/system/files/documents/2024-09/pfoa-report-2024.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 407,
+     "text": "\"tissue and water criteria (ref:epa2024pfos, ref:epa2024pfoa); copper, zinc and cadmium: \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 498,
+     "text": "hydrolysis half-life over 41 years; ref:epa2024pfoa, p. 19). Each sticks"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 500,
+     "text": "Higgins and Luthy 2006 as EPA gives it, ref:epa2024pfos and ref:epa2024pfoa,"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 533,
+     "text": "koc = { value = 114.8, source = \"ref:epa2024pfoa\" }  # 10^2.06 L/kg"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 534,
+     "text": "sources = [\"ref:epa2024pfoa\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 537,
+     "text": "factor_l_kg = { value = 219.0, source = \"ref:epa2024pfoa\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 538,
+     "text": "criterion_mg_kg = { value = 6.49, source = \"ref:epa2024pfoa\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 542,
+     "text": "criterion_ug_l = { value = 100.0, source = \"ref:epa2024pfoa\" }"
+    }
+   ]
+  },
+  {
+   "key": "epa2024pfos",
+   "authors": "US Environmental Protection Agency",
+   "year": 2024,
+   "title": "Final Freshwater Aquatic Life Ambient Water Quality Criteria and Acute Saltwater Benchmark for Perfluorooctane Sulfonate (PFOS)",
+   "kind": "report",
+   "in": "EPA-842-R-24-003, Office of Water, Washington DC, September 2024",
+   "url": "https://www.epa.gov/system/files/documents/2024-09/pfos-report-2024.pdf",
+   "note": "Criteria (Table Ex-1, pp. xix-xx): freshwater acute 0.071 mg/L, chronic 0.00025 mg/L; tissue, fish whole body 0.201 mg/kg wet weight, muscle 0.087. Saltwater acute benchmark 0.55 mg/L; no saltwater chronic value. Field BAFs (Table 3-11, p. 105): fish whole body median 5,905 L/kg wet weight (n 28; 20th centile 803.9). log Koc 2.57 (Higgins and Luthy 2006, Table 1-4, p. 15). No biodegradation or abiotic degradation known (p. 23).",
+   "checked": "Report read: executive summary, Tables 1-4, 3-11 and Ex-1, 1 Dec 2026",
+   "citation": "US Environmental Protection Agency (2024). Final Freshwater Aquatic Life Ambient Water Quality Criteria and Acute Saltwater Benchmark for Perfluorooctane Sulfonate (PFOS). EPA-842-R-24-003, Office of Water, Washington DC, September 2024. https://www.epa.gov/system/files/documents/2024-09/pfos-report-2024.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 407,
+     "text": "\"tissue and water criteria (ref:epa2024pfos, ref:epa2024pfoa); copper, zinc and cadmium: \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 500,
+     "text": "Higgins and Luthy 2006 as EPA gives it, ref:epa2024pfos and ref:epa2024pfoa,"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 514,
+     "text": "koc = { value = 371.5, source = \"ref:epa2024pfos\" }  # 10^2.57 L/kg"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 515,
+     "text": "sources = [\"ref:epa2024pfos\", \"ref:oecd2002pfos\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 518,
+     "text": "factor_l_kg = { value = 5905.0, source = \"ref:epa2024pfos\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 519,
+     "text": "criterion_mg_kg = { value = 0.201, source = \"ref:epa2024pfos\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 523,
+     "text": "criterion_ug_l = { value = 0.25, source = \"ref:epa2024pfos\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 561,
+     "text": "koc = { value = 371.5, source = \"ref:epa2024pfos\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 562,
+     "text": "sources = [\"ref:houtz2013afff\", \"ref:epa2024pfos\", \"ref:oecd2002pfos\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 570,
+     "text": "factor_l_kg = { value = 5905.0, source = \"ref:epa2024pfos\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 571,
+     "text": "criterion_mg_kg = { value = 0.201, source = \"ref:epa2024pfos\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 575,
+     "text": "criterion_ug_l = { value = 0.25, source = \"ref:epa2024pfos\" }"
+    }
+   ]
+  },
+  {
+   "key": "epa_nrwqc_aquatic",
+   "authors": "US Environmental Protection Agency",
+   "year": 2026,
+   "title": "National Recommended Water Quality Criteria - Aquatic Life Criteria Table",
+   "kind": "web",
+   "url": "https://www.epa.gov/wqc/national-recommended-water-quality-criteria-aquatic-life-criteria-table",
+   "note": "Dissolved metal, ug/L, fresh water at a hardness of 100 mg/L: zinc acute 120 and chronic 120 (saltwater 90 and 81; 1995); cadmium acute 1.8 (2016), its 2016 freshwater chronic criterion vacated by a court on 18 August 2023, so the 2001 criterion applies (saltwater 33 and 7.9).",
+   "checked": "Page read (last updated 9 June 2026), 1 Dec 2026",
+   "citation": "US Environmental Protection Agency (2026). National Recommended Water Quality Criteria - Aquatic Life Criteria Table. https://www.epa.gov/wqc/national-recommended-water-quality-criteria-aquatic-life-criteria-table",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 408,
+     "text": "\"EPA's chronic criteria (ref:epa2002criteria, ref:epa_nrwqc_aquatic, ref:epa2016cd); \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 339,
+     "text": "metal in fresh water at a hardness of 100 mg/L (ref:epa_nrwqc_aquatic;"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 352,
+     "text": "sources = [\"ref:allison2005\", \"ref:epa_nrwqc_aquatic\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 355,
+     "text": "criterion_ug_l = { value = 120.0, source = \"ref:epa_nrwqc_aquatic\" }"
     }
    ]
   },
@@ -11213,33 +11897,72 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 390,
-     "text": "\"benchmarks (ref:epa_opp_benchmarks)\","
+     "line": 409,
+     "text": "\"pesticides: EPA's chronic fish benchmarks (ref:epa_opp_benchmarks)\","
     },
     {
      "file": "substances/substances.toml",
-     "line": 321,
+     "line": 458,
      "text": "chronic benchmark for freshwater fish (ref:epa_opp_benchmarks)."
     },
     {
      "file": "substances/substances.toml",
-     "line": 331,
+     "line": 468,
      "text": "sources = [\"ref:ppdb_bifenthrin\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 337,
+     "line": 474,
      "text": "criterion_ug_l = { value = 0.004, source = \"ref:epa_opp_benchmarks\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 348,
+     "line": 485,
      "text": "sources = [\"ref:ppdb_chlorpyrifos\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 354,
+     "line": 491,
      "text": "criterion_ug_l = { value = 0.57, source = \"ref:epa_opp_benchmarks\" }"
+    }
+   ]
+  },
+  {
+   "key": "epa1992ironmtn",
+   "authors": "US Environmental Protection Agency, Region IX",
+   "year": 1992,
+   "title": "Record of Decision, Boulder Creek Operable Unit, Iron Mountain Mine, Shasta County, California",
+   "kind": "report",
+   "in": "US EPA Region IX, 30 September 1992 (SEMS document 56145)",
+   "url": "https://semspub.epa.gov/src/document/09/56145",
+   "note": "Richmond portal, 1983-1990 means (Table 2-5, p. 29): pH 0.78, flow 70 gpm, total copper 250.1 mg/L, zinc 1,599, cadmium 11.9 (n 142-144). The Richmond and Lawson portals carry about 40% of the copper and 80% of the cadmium and zinc that reach the Sacramento River (p. 28).",
+   "checked": "Table 2-5 read on the page image, pp. 28-29, 1 Dec 2026",
+   "citation": "US Environmental Protection Agency, Region IX (1992). Record of Decision, Boulder Creek Operable Unit, Iron Mountain Mine, Shasta County, California. US EPA Region IX, 30 September 1992 (SEMS document 56145). https://semspub.epa.gov/src/document/09/56145",
+   "used": [
+    {
+     "file": "substances/substances.toml",
+     "line": 374,
+     "text": "of zinc and 11.9 of cadmium, at pH 0.78 (ref:epa1992ironmtn, Table 2-5)."
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 389,
+     "text": "sources = [\"ref:epa1992ironmtn\", \"ref:allison2005\", \"ref:epa2016cd\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 394,
+     "text": "mg_l = { value = 11.9, source = \"ref:epa1992ironmtn\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 399,
+     "text": "mg_l = { value = 1599.0, source = \"ref:epa1992ironmtn\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 408,
+     "text": "mg_l = { value = 250.1, source = \"ref:epa1992ironmtn\" }"
     }
    ]
   },
@@ -11864,7 +12587,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 507,
+     "line": 555,
      "text": "Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012)."
     },
     {
@@ -11874,27 +12597,27 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 49,
+     "line": 57,
      "text": "(Zelenke et al. 2012, ref:zelenke2012, section 12). The same range for each"
     },
     {
      "file": "substances/substances.toml",
-     "line": 60,
+     "line": 68,
      "text": "windage = { range = [0.01, 0.04], source = \"ref:zelenke2012\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 80,
+     "line": 88,
      "text": "windage = { range = [0.01, 0.04], source = \"ref:zelenke2012\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 100,
+     "line": 108,
      "text": "windage = { range = [0.01, 0.04], source = \"ref:zelenke2012\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 141,
+     "line": 163,
      "text": "windage = { range = [0.01, 0.04], source = \"ref:zelenke2012\" }"
     },
     {
@@ -11924,7 +12647,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 410,
+     "line": 429,
      "text": "\"over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)\","
     }
    ]

@@ -105,15 +105,33 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
         if r := s.get("risk"):
             d["risk"] = {}
             if t := r.get("tissue"):
-                d["risk"]["tissue"] = {"factor_l_kg": sourced(t["factor_l_kg"], f"{sid}.risk.tissue.factor_l_kg", problems),
-                                       "needs_share": True,
+                if "chain" in t:
+                    # Up the food web (#135): the factor is the product of its links, each sourced
+                    # (water to particles, particles to prey, prey to the fish).
+                    factor = math.prod(sourced(c, f"{sid}.risk.tissue.chain[{i}]", problems) for i, c in enumerate(t["chain"]))
+                    chain = [{"what": c.get("what", ""), "value": float(c["value"])} for c in t["chain"]]
+                elif "factor_l_kg" in t:
+                    factor, chain = sourced(t["factor_l_kg"], f"{sid}.risk.tissue.factor_l_kg", problems), None
+                elif t.get("needs_share"):
+                    factor, chain = 1.0, None  # all of it from the region (its places.toml chain)
+                else:
+                    problems.append(f"{sid}.risk.tissue: no factor, chain or needs_share")
+                    factor, chain = float("nan"), None
+                d["risk"]["tissue"] = {"factor_l_kg": factor,
+                                       # The share of it in the form fish take up is the region's (mercury's methylated share).
+                                       "needs_share": bool(t.get("needs_share", False)),
                                        "criterion_mg_kg": sourced(t["criterion_mg_kg"], f"{sid}.risk.tissue.criterion_mg_kg", problems),
                                        "what": t["what"]}
+                if chain:
+                    d["risk"]["tissue"]["chain"] = chain
+                if "ke_per_day" in t:
+                    # How fast a fish loses it (#135): its tissue follows the water's steady state at this rate.
+                    d["risk"]["tissue"]["ke_per_day"] = sourced(t["ke_per_day"], f"{sid}.risk.tissue.ke_per_day", problems)
                 if "water_share" in t:
                     d["risk"]["tissue"]["water_share"] = sourced(t["water_share"], f"{sid}.risk.tissue.water_share", problems)
             if w := r.get("water"):
                 d["risk"]["water"] = {"criterion_ug_l": sourced(w["criterion_ug_l"], f"{sid}.risk.water.criterion_ug_l", problems), "what": w["what"]}
-        if s["kind"] in ("metal", "pesticide", "nutrient"):
+        if s["kind"] in ("metal", "pesticide", "nutrient", "pfas"):
             c = s.get("carrier", {})
             br = c.get("breakdown")
             if br and "half_life_days" in br:
@@ -124,9 +142,16 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
                 th = sourced(br["theta"], f"{sid}.carrier.breakdown.theta", problems)
             d["carrier"] = {"id": c.get("id", sid), "oxygen": 0.0,
                             **({"breakdown": {"k20_per_day": round(k20, 9), "theta": th}} if br else {})}
+            if "mg_l" in c:
+                # The amount is a volume of a mixture (a foam concentrate): the carrier's concentration in it.
+                d["carrier"]["mg_per_l"] = sourced(c["mg_l"], f"{sid}.carrier.mg_l", problems)
             d["parts"] = [{"id": c.get("id", sid), "name": c.get("name", s["name"]), "unit": "kg", "engine": 0, "display": 1.0}]
             if "kd" in s or "koc" in s:
                 d["parts"].append({"id": "dissolved", "name": "Dissolved", "unit": "kg", "engine": 5, "display": 1.0})
+            if s.get("companion"):
+                if "mg_l" not in c:
+                    problems.append(f"{sid}: companions need the carrier's mg_l")
+                companions(s, sid, d, problems)
         elif s["kind"] == "debris":
             # What floats and does not weather (#114): its leeway, the wind's and the waves' drift together.
             lw = s["leeway"]
@@ -157,6 +182,11 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
                 d["windage"] = [float(wd["range"][0]), float(wd["range"][1])]
             d["carrier"] = {"id": "oil", "oxygen": 0.0}
             d["parts"] = [{"id": "oil", "name": "Oil", "unit": "kg", "engine": 0, "display": 1.0}]
+            if "emulsion" in d:
+                # The water its emulsion takes up (#137), m3: the engine's share is m3 of water per m3 of oil.
+                rho = d["density_kg_m3"]
+                d["parts"].append({"id": "emulsion", "name": "Water in its emulsion", "unit": "m3", "engine": 6,
+                                   "display": round(1000.0 / rho, 6)})
         else:
             c = s["carrier"]
             bod5 = sourced(c["bod5_mg_l"], f"{sid}.carrier.bod5_mg_l", problems)
@@ -166,30 +196,36 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
             l0 = bod5 / (1 - math.exp(-5 * k1))
             d["carrier"] = {"id": c["id"], "mg_per_l": round(l0, 3), "oxygen": float(c["oxygen"]), "breakdown": {"k20_per_day": k1, "theta": theta}}
             d["parts"].append({"id": c["id"], "name": c["name"], "unit": "kg", "engine": 0, "display": 1.0})
-            for i, m in enumerate(s.get("companion", [])):
-                if i >= 2:
-                    problems.append(f"{sid}: at most two companions (fdmr_math::fate::COMPANIONS)")
-                    break
-                cw = f"{sid}.companion.{m['id']}"
-                if m["law"] == "bacteria":
-                    per_l = sourced(m["per_100ml"], f"{cw}.per_100ml", problems) * 10
-                    d["companions"].append({"id": m["id"], "per_l": per_l, "law": "bacteria", "oxygen": 0.0})
-                    d["parts"].append({"id": m["id"], "name": m["name"], "unit": "count", "engine": i + 1, "display": BACTERIA_DISPLAY})
-                else:
-                    d["companions"].append({
-                        "id": m["id"],
-                        "per_l": sourced(m["mg_l"], f"{cw}.mg_l", problems) * 1e-6,
-                        "law": "first-order",
-                        "k20_per_day": sourced(m["k20_per_day"], f"{cw}.k20_per_day", problems),
-                        "theta": sourced(m["theta"], f"{cw}.theta", problems),
-                        "oxygen": sourced(m["oxygen"], f"{cw}.oxygen", problems),
-                    })
-                    d["parts"].append({"id": m["id"], "name": m["name"], "unit": "kg", "engine": i + 1, "display": 1.0})
+            companions(s, sid, d, problems)
             if r := s.get("reaeration"):
                 d["reaeration"] = {"theta": sourced(r["theta"], f"{sid}.reaeration.theta", problems)}
                 d["parts"].append({"id": "deficit", "name": "Oxygen taken from the water", "unit": "kg", "engine": 4, "display": 1.0})
         out["substances"].append(d)
     return out, problems
+
+
+def companions(s: dict, sid: str, d: dict, problems: list[str]) -> None:
+    """A substance's companions (`[[substance.companion]]`), carried with its carrier in fixed
+    proportion at release and each lost at its own rate: into `d`'s companions and parts."""
+    for i, m in enumerate(s.get("companion", [])):
+        if i >= 2:
+            problems.append(f"{sid}: at most two companions (fdmr_math::fate::COMPANIONS)")
+            break
+        cw = f"{sid}.companion.{m['id']}"
+        if m["law"] == "bacteria":
+            per_l = sourced(m["per_100ml"], f"{cw}.per_100ml", problems) * 10
+            d["companions"].append({"id": m["id"], "per_l": per_l, "law": "bacteria", "oxygen": 0.0})
+            d["parts"].append({"id": m["id"], "name": m["name"], "unit": "count", "engine": i + 1, "display": BACTERIA_DISPLAY})
+        else:
+            d["companions"].append({
+                "id": m["id"],
+                "per_l": sourced(m["mg_l"], f"{cw}.mg_l", problems) * 1e-6,
+                "law": "first-order",
+                "k20_per_day": sourced(m["k20_per_day"], f"{cw}.k20_per_day", problems),
+                "theta": sourced(m["theta"], f"{cw}.theta", problems),
+                "oxygen": sourced(m["oxygen"], f"{cw}.oxygen", problems),
+            })
+            d["parts"].append({"id": m["id"], "name": m["name"], "unit": "kg", "engine": i + 1, "display": 1.0})
 
 
 def main(argv: list[str]) -> int:

@@ -1129,9 +1129,18 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`substances`** | | What the region gives the substances (substances/substances.toml says which). |
 | [11](../regions/sf-bay-delta/places.toml#L11) | `substances`<br>`foc.value` | `0.0206` | The organic share of the suspended mud, by which a pesticide sticks to it (Kd = Koc foc): the median of USGS's 187 samples on the Sacramento at Freeport, 1973-2023 (particulate organic carbon over suspended sediment). |
 | [14](../regions/sf-bay-delta/places.toml#L14) | `substances`<br>`skim_delay_h.value` | `6.0` | The first skimmers on scene: the Coast Guard's 6 hours in a higher volume port area, which the Bay is to Antioch (33 CFR 154.1020, 154.1045(f)). |
+| | **`substances.light`** | | Sunlight on a sewage's bacteria (#137): the sun reckoned at Suisun Bay (38.05 N, 122.0 W; across the region the sun's angle changes by under a degree), under a clear sky, the most light there can be, as no cloud is published to the viewer; and the light's extinction in the water from its suspended sediment, Cloern's fit over San Francisco Bay, kT = 0.77 + 0.06 SPM (1/m, SPM in mg/L; [cloern1987](references.md#cloern1987), Fig. 2), applied in the Delta's channels too, where the sediment run gives the mud. Where it gives none (the Bay's mesh, the rivers), the bacteria die in the dark. |
+| [27](../regions/sf-bay-delta/places.toml#L27) | `substances.light`<br>`ke0.value` | `0.77` |  |
+| [28](../regions/sf-bay-delta/places.toml#L28) | `substances.light`<br>`ke_per_ssc.value` | `0.06` |  |
 | | **`substances.risk.mercury`** | | Mercury: about 2% of the mercury carried into the Delta is methylated ([cvrwqcb2010hgstaff](references.md#cvrwqcb2010hgstaff), p. 7); the Delta's objective for methylmercury in trophic level 4 fish 150-500 mm long is 0.24 mg/kg ([cvrwqcb2010hg](references.md#cvrwqcb2010hg)). |
-| [20](../regions/sf-bay-delta/places.toml#L20) | `substances.risk.mercury`<br>`water_share.value` | `0.02` |  |
-| [21](../regions/sf-bay-delta/places.toml#L21) | `substances.risk.mercury`<br>`criterion_mg_kg.value` | `0.24` |  |
+| [34](../regions/sf-bay-delta/places.toml#L34) | `substances.risk.mercury`<br>`water_share.value` | `0.02` |  |
+| [35](../regions/sf-bay-delta/places.toml#L35) | `substances.risk.mercury`<br>`criterion_mg_kg.value` | `0.24` |  |
+| | **`substances.risk.selenium`** | | Selenium (#135): up the Bay's food web to a white sturgeon, Presser and Luoma's chain ([presser2013se](references.md#presser2013se), eq. 10 and Table 1): the Bay's average particulate-to-dissolved Kd, a diet of half clams (Corbula amurensis) and half crustaceans, and the sturgeon's own transfer factor. Their Table 2 gives 0.202 µg/L allowed for 8 µg/g in the fish by this chain. The North Bay TMDL's own translation (40% clams at 8, 60% crustaceans at 1.3, fish 1.1) holds about a third as much per µg/L ([sfbrwqcb2015se](references.md#sfbrwqcb2015se), Table 7); the chain here is the one fitted to sturgeon. The objectives are the North Bay TMDL's targets: 8.0 µg/g whole body dry weight, 0.5 µg/L dissolved ([sfbrwqcb2015se](references.md#sfbrwqcb2015se), Table 5). |
+| [49](../regions/sf-bay-delta/places.toml#L49) | `substances.risk.selenium`<br>`chain[1].value` | `3317.0` |  |
+| [49](../regions/sf-bay-delta/places.toml#L49) | `substances.risk.selenium`<br>`chain[2].value` | `9.2` |  |
+| [49](../regions/sf-bay-delta/places.toml#L49) | `substances.risk.selenium`<br>`chain[3].value` | `1.3` |  |
+| [54](../regions/sf-bay-delta/places.toml#L54) | `substances.risk.selenium`<br>`criterion_mg_kg.value` | `8.0` |  |
+| [55](../regions/sf-bay-delta/places.toml#L55) | `substances.risk.selenium`<br>`criterion_ug_l.value` | `0.5` |  |
 
 ### region.toml
 
@@ -1640,12 +1649,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/dispersion.rs:61](../crates/fdmr-math/src/dispersion.rs#L61) | `DENG_DIVISOR` | `3520.0` | The divisor of Deng et al.'s irregular-channel term ([deng2001](references.md#deng2001), eq. 22). |
 | [crates/fdmr-math/src/dispersion.rs:63](../crates/fdmr-math/src/dispersion.rs#L63) | `DENG_EXPONENT` | `1.38` | The exponent of W/d in Deng et al.'s irregular-channel term ([deng2001](references.md#deng2001), eq. 22). |
 | [crates/fdmr-math/src/dispersion.rs:104](../crates/fdmr-math/src/dispersion.rs#L104) | `DEAD_ZONE_EXCHANGE` | `1.0e-5` | [vanmazijk1996](references.md#vanmazijk1996), section 4.4). The rate sets only the cloud's shape (how long its tail is), not its lag. Empirical (FDMR): fitted on one measured cloud and judged on another branch's, held out (`tools/validation/rhine_dye/simulate.py`). |
-| [crates/fdmr-math/src/fate.rs:35](../crates/fdmr-math/src/fate.rs#L35) | `DAY` | `86_400.0` | Seconds in a day. |
-| [crates/fdmr-math/src/fate.rs:113](../crates/fdmr-math/src/fate.rs#L113) | `COMPANIONS` | `2` | The most companions a parcel carries. |
-| [crates/fdmr-math/src/fate.rs:116](../crates/fdmr-math/src/fate.rs#L116) | `BANK_TYPES` | `8` | The most bank types a region may give (`Weathering::shores`). |
-| [crates/fdmr-math/src/fate.rs:120](../crates/fdmr-math/src/fate.rs#L120) | `PLACE_TYPES` | `4` | The most kinds of place a region may give its channels and pools (`Weathering::areal`): a channel, a tidal wetland, a flooded island, ... |
-| [crates/fdmr-math/src/fate.rs:421](../crates/fdmr-math/src/fate.rs#L421) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
-| [crates/fdmr-math/src/fate.rs:442](../crates/fdmr-math/src/fate.rs#L442) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
+| [crates/fdmr-math/src/fate.rs:39](../crates/fdmr-math/src/fate.rs#L39) | `DAY` | `86_400.0` | Seconds in a day. |
+| [crates/fdmr-math/src/fate.rs:117](../crates/fdmr-math/src/fate.rs#L117) | `COMPANIONS` | `2` | The most companions a parcel carries. |
+| [crates/fdmr-math/src/fate.rs:120](../crates/fdmr-math/src/fate.rs#L120) | `BANK_TYPES` | `8` | The most bank types a region may give (`Weathering::shores`). |
+| [crates/fdmr-math/src/fate.rs:124](../crates/fdmr-math/src/fate.rs#L124) | `PLACE_TYPES` | `4` | The most kinds of place a region may give its channels and pools (`Weathering::areal`): a channel, a tidal wetland, a flooded island, ... |
+| [crates/fdmr-math/src/fate.rs:214](../crates/fdmr-math/src/fate.rs#L214) | `EMULSION_RATE` | `1.6e-6` | Mackay's emulsification rate constant, 1/s: an oil takes up water at `dY/dt = C2 (W/W0 + 1)^2 (1 - Y / Y_max)`, W the wind at 10 m, W0 1 m/s (Mackay et al. 1979, as MEDSLIK-II gives it: De Dominicis et al. 2013, [dedominicis2013](references.md#dedominicis2013), eq. B15 and Table 2, C2 = 1.6e-6 /s). |
+| [crates/fdmr-math/src/fate.rs:740](../crates/fdmr-math/src/fate.rs#L740) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
+| [crates/fdmr-math/src/fate.rs:761](../crates/fdmr-math/src/fate.rs#L761) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
+| [crates/fdmr-math/src/fate.rs:764](../crates/fdmr-math/src/fate.rs#L764) | `SOLAR_CONSTANT` | `1_367.0` | The solar constant, W/m² (FAO-56, [allen1998fao56](references.md#allen1998fao56)). |
 | [crates/fdmr-math/src/layered.rs:63](../crates/fdmr-math/src/layered.rs#L63) | `RHO_AIR` | `1.2` | Air density, kg/m³, for the wind's stress (as `shallow2d`). |
 | [crates/fdmr-math/src/layered.rs:65](../crates/fdmr-math/src/layered.rs#L65) | `H_MIN` | `0.01` | The least thickness, m, at which a layer carries flow on a face. |
 | [crates/fdmr-math/src/layered.rs:68](../crates/fdmr-math/src/layered.rs#L68) | `MAX_SHARE` | `0.5` | The largest share of a cell-layer's water that entrainment or exchange may move in one step: they cannot overshoot (FDMR's choice). |
@@ -1684,5 +1695,5 @@ Every number the model is set with: in each region's settings and among the mode
 | [ui/src/compute/worker.ts:88](../ui/src/compute/worker.ts#L88) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
 | [ui/src/compute/worker.ts:222](../ui/src/compute/worker.ts#L222) | `AREAS` | `8` | How many areas the engine keeps (fdmr_math::visits::AREAS), and the numbers `Region.visits` gives an area. */ |
 | [ui/src/compute/worker.ts:223](../ui/src/compute/worker.ts#L223) | `VISIT_FIELDS` | `12` |  |
-| [ui/src/compute/worker.ts:1041](../ui/src/compute/worker.ts#L1041) | `BACK_PARCELS` | `4000` | Parcels traced back from a place (FDMR's choice: shares to within about 1.5% at 95%). */ |
-| [ui/src/compute/worker.ts:1043](../ui/src/compute/worker.ts#L1043) | `BACK_LAGS_H` | `[6, 24, 72, 168, 336]` | The hours back a trace shows where the water was (the issue's 1, 3, 7 and 14 days, and 6 h). */ |
+| [ui/src/compute/worker.ts:1055](../ui/src/compute/worker.ts#L1055) | `BACK_PARCELS` | `4000` | Parcels traced back from a place (FDMR's choice: shares to within about 1.5% at 95%). */ |
+| [ui/src/compute/worker.ts:1057](../ui/src/compute/worker.ts#L1057) | `BACK_LAGS_H` | `[6, 24, 72, 168, 336]` | The hours back a trace shows where the water was (the issue's 1, 3, 7 and 14 days, and 6 h). */ |

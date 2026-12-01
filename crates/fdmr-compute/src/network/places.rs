@@ -34,7 +34,7 @@ impl NetworkTracer {
     }
 
     /// A channel's depth now, m: its cross-section over its width.
-    fn channel_depth(&self, c: usize, now: &Now) -> Option<f64> {
+    pub(super) fn channel_depth(&self, c: usize, now: &Now) -> Option<f64> {
         let w = self.widths.get(c).copied().filter(|w| *w > 0.0)?;
         Some(now.volume[c] / self.topo.length[c].max(1.0) / w)
     }

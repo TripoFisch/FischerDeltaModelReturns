@@ -11,11 +11,15 @@
 //! and may carry companions released with it in fixed proportion, each lost
 //! at its own first-order rate (a sewage's ammonia and bacteria), and the
 //! oxygen deficit their breakdown leaves in the water, which the air
-//! restores (Streeter and Phelps). With every rate held over a parcel's life,
-//! each companion's and the deficit's share of the carrier is a function of
-//! the parcel's age alone (`Weathering::share`), so a parcel carries one mass
-//! and the rest follows. The rates are worked out at release, from the water
-//! where it is released (temperature, depth, speed), and held as it travels.
+//! restores (Streeter and Phelps). Each companion's and the deficit's share
+//! of the carrier rides with the parcel (`Weathering::share`), so a parcel
+//! carries one mass and the rest follows. The rates are worked out at
+//! release, from the water where it is released (temperature, depth, speed),
+//! and worked out again each step from the water where the parcel is
+//! (#137: `Weathering::advance`, by each rate's `Laws`); where that water is
+//! not known, the last rates are held. Each step takes the shares on by the
+//! closed form for rates held over the step, so with rates that never change
+//! a parcel's shares are Streeter and Phelps's, by its age alone.
 //!
 //! The laws, each with its source:
 //! - first-order breakdown with temperature, k(T) = k20 θ^(T-20) (`arrhenius`;
@@ -190,6 +194,137 @@ pub struct Weathering {
     /// reach, so a parcel that leaves an area and comes back is known as one
     /// coming back (#162, #197).
     pub visits: crate::visits::Visits,
+    /// How its rates follow the water it is in (#137): with these, every
+    /// rate is worked out again where the parcel is, each step
+    /// (`Weathering::advance`); without, the rates it was given are held.
+    pub laws: Laws,
+    /// Each companion's amount and the oxygen deficit, per kg of carrier,
+    /// as its rates have taken them so far (`advance`), then an oil's water
+    /// content, its emulsion's share of water (`emulsion`); None before its
+    /// first step (each companion then its `per_carrier`, no deficit, no water).
+    pub along: Option<[f64; COMPANIONS + 2]>,
+    /// An oil's emulsion (#137): from when it takes up water, and the most it holds.
+    pub emulsion: Option<Emulsion>,
+}
+
+/// Mackay's emulsification rate constant, 1/s: an oil takes up water at
+/// `dY/dt = C2 (W/W0 + 1)^2 (1 - Y / Y_max)`, W the wind at 10 m, W0 1 m/s
+/// (Mackay et al. 1979, as MEDSLIK-II gives it: De Dominicis et al. 2013,
+/// ref:dedominicis2013, eq. B15 and Table 2, C2 = 1.6e-6 /s).
+pub const EMULSION_RATE: f64 = 1.6e-6;
+
+/// An oil's emulsion (#137): it starts once `onset` of the oil has
+/// evaporated, and holds at most `y_max` water (its ADIOS record).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Emulsion {
+    pub onset: f64,
+    pub y_max: f64,
+}
+
+/// The water content of an emulsion after `dt` s from `y`, by Mackay's law
+/// with the wind `wind` m/s at 10 m held over the step (`EMULSION_RATE`):
+/// `Y_max - (Y_max - Y) e^(-C2 (W + 1)^2 dt / Y_max)`.
+#[must_use]
+pub fn emulsify(y: f64, y_max: f64, wind: f64, dt: f64) -> f64 {
+    let y_max = y_max.clamp(0.0, 0.99);
+    if y_max <= 0.0 || dt <= 0.0 {
+        return y.clamp(0.0, y_max.max(0.0));
+    }
+    let k = EMULSION_RATE * (wind.abs() + 1.0).powi(2) / y_max;
+    y_max - (y_max - y.min(y_max)) * (-k * dt).exp()
+}
+
+/// The water where a parcel is, for its rates along its path (#137). NaN
+/// for what is not known there: the rate it was given is kept.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Water {
+    /// °C.
+    pub temperature: f64,
+    /// Practical salinity.
+    pub salinity: f64,
+    /// m.
+    pub depth: f64,
+    /// Mean speed, m/s.
+    pub speed: f64,
+    /// Suspended sediment, mg/L, for the light's extinction.
+    pub ssc: f64,
+    /// The wind's speed at 10 m, m/s, for an oil's emulsion.
+    pub wind: f64,
+}
+
+impl Water {
+    /// Nothing known: every rate held.
+    pub const UNKNOWN: Self = Self {
+        temperature: f64::NAN,
+        salinity: f64::NAN,
+        depth: f64::NAN,
+        speed: f64::NAN,
+        ssc: f64::NAN,
+        wind: f64::NAN,
+    };
+}
+
+impl Default for Water {
+    fn default() -> Self {
+        Self::UNKNOWN
+    }
+}
+
+/// How a companion's loss follows the water (#137).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum CompanionLaw {
+    /// First order: its rate at 20 °C, 1/s, and θ (`arrhenius`).
+    FirstOrder { k20: f64, theta: f64 },
+    /// Bacteria by Mancini's law (`bacteria_die_off`): with the temperature
+    /// and salinity, and sunlight where `Laws::sun` is given.
+    Bacteria,
+}
+
+/// Sunlight on a parcel (#137): where the sun is reckoned from, and how
+/// fast the water takes the light away with depth.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Sun {
+    /// Degrees north and east.
+    pub lat: f64,
+    pub lon: f64,
+    /// The share of the clear-sky light that reaches the water, 0 to 1 (1:
+    /// a clear sky, the most it can be).
+    pub clear: f64,
+    /// The light's extinction, ke = `ke0` + `ke_per_ssc` SSC, 1/m with SSC in
+    /// mg/L (a linear law on the suspended sediment, as Cloern 1987 fits it).
+    pub ke0: f64,
+    pub ke_per_ssc: f64,
+}
+
+/// How a parcel's rates follow the water it is in (#137): each rate's value
+/// at 20 °C with its temperature factor, so it can be worked out again where
+/// the parcel is (`Weathering::advance`). Default: none, every rate held.
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Laws {
+    /// The carrier's breakdown: its rate at 20 °C, 1/s, and θ.
+    pub carrier: Option<(f64, f64)>,
+    pub companions: [Option<CompanionLaw>; COMPANIONS],
+    /// Reaeration's θ: O'Connor and Dobbins's rate from the speed and depth
+    /// where it is (`reaeration`).
+    pub reaeration: Option<f64>,
+    /// Each kind of place's areal rate at 20 °C, m/s, and its θ (0, 0 for none).
+    pub areal: [(f32, f32); PLACE_TYPES],
+    /// Sunlight on its bacteria; None: in the dark.
+    pub sun: Option<Sun>,
+    /// Whether an oil's evaporation follows the water's temperature.
+    pub evaporation: bool,
+}
+
+impl Laws {
+    /// Whether any rate follows the water.
+    #[must_use]
+    pub fn any(&self) -> bool {
+        self.carrier.is_some()
+            || self.companions.iter().any(Option::is_some)
+            || self.reaeration.is_some()
+            || self.areal.iter().any(|a| a.0 > 0.0)
+            || self.evaporation
+    }
 }
 
 /// What became of a parcel's mass over one step, kg.
@@ -212,6 +347,8 @@ pub enum Part {
     Deficit,
     /// The carrier dissolved in the water: not bound to sediment.
     Dissolved,
+    /// The water an oil's emulsion has taken up, as m³ per m³ of oil (#137).
+    Emulsion,
 }
 
 impl Weathering {
@@ -272,15 +409,197 @@ impl Weathering {
         }
     }
 
-    /// How much of `part` a parcel holds per kg of its carrier, at `t`.
-    /// Exact while the carrier is lost by its half-life alone (no
-    /// evaporation), as for oxygen demand.
+    /// What becomes of `mass` (kg) over `dt` s from time `t`, in `water`
+    /// (#137): its rates worked out again for the water where it is (where
+    /// it has `laws` and the water is known; held where not), then its
+    /// companions and oxygen deficit taken on by those rates, then its
+    /// carrier evaporated and broken down (`step`).
+    pub fn advance(&mut self, mass: f64, t: f64, dt: f64, water: &Water) -> Loss {
+        if self.laws.any() {
+            self.retune(water, t + dt / 2.0);
+        }
+        self.carry(dt);
+        self.emulsify(t, dt, water.wind);
+        self.step(mass, t, dt)
+    }
+
+    /// An oil's emulsion over `dt` s from `t` (#137): once the share of it
+    /// evaporated by its age reaches the onset, it takes up water by
+    /// Mackay's law (`emulsify`) in the wind there, `wind` m/s at 10 m (calm
+    /// where not known: the slowest it can be).
+    pub fn emulsify(&mut self, t: f64, dt: f64, wind: f64) {
+        let (Some(em), Some(ev)) = (self.emulsion, self.evaporation) else {
+            return;
+        };
+        let start = ev.age_at(em.onset);
+        let (a0, a1) = (self.age(t), self.age(t + dt));
+        if a1 <= start {
+            return;
+        }
+        let w = if wind.is_finite() { wind } else { 0.0 };
+        let mut s = self.along.unwrap_or_else(|| self.released_shares());
+        s[COMPANIONS + 1] = emulsify(s[COMPANIONS + 1], em.y_max, w, a1 - a0.max(start));
+        self.along = Some(s);
+    }
+
+    /// Each part's share at release: every companion's `per_carrier`, no
+    /// deficit, no water.
+    fn released_shares(&self) -> [f64; COMPANIONS + 2] {
+        let mut s = [0.0; COMPANIONS + 2];
+        for (i, c) in self.companions.iter().enumerate() {
+            s[i] = c.map_or(0.0, |c| c.per_carrier);
+        }
+        s
+    }
+
+    /// Every rate with a law worked out for `water` at time `t` (s, UTC);
+    /// a rate whose water is not known is left as it was.
+    pub fn retune(&mut self, water: &Water, t: f64) {
+        let l = self.laws;
+        let temp = water.temperature;
+        let known = |v: f64| v.is_finite();
+        if known(temp) {
+            if let Some((k20, theta)) = l.carrier {
+                let k = arrhenius(k20, theta, temp);
+                self.half_life = (k > 0.0).then(|| std::f64::consts::LN_2 / k);
+            }
+            for (i, a) in l.areal.iter().enumerate() {
+                if a.0 > 0.0 {
+                    #[allow(clippy::cast_possible_truncation)]
+                    let k = arrhenius(f64::from(a.0), f64::from(a.1), temp) as f32;
+                    self.areal[i] = k;
+                }
+            }
+            if let (true, Some(ev)) = (l.evaporation, self.evaporation.as_mut()) {
+                ev.temperature = temp;
+            }
+        }
+        for (i, law) in l.companions.iter().enumerate() {
+            let (Some(law), Some(c)) = (law, self.companions[i].as_mut()) else {
+                continue;
+            };
+            match *law {
+                CompanionLaw::FirstOrder { k20, theta } if known(temp) => {
+                    c.rate = arrhenius(k20, theta, temp).max(0.0);
+                }
+                CompanionLaw::Bacteria if known(temp) => {
+                    let sea = if known(water.salinity) {
+                        100.0 * water.salinity / 35.0
+                    } else {
+                        0.0
+                    };
+                    let (light, ke, h) = match l.sun {
+                        Some(s) if known(water.ssc) && known(water.depth) && water.depth > 0.0 => (
+                            clear_sky_shortwave(s.lat, s.lon, t)
+                                * s.clear.clamp(0.0, 1.0)
+                                * LY_PER_H_PER_W_M2,
+                            s.ke0 + s.ke_per_ssc * water.ssc.max(0.0),
+                            water.depth,
+                        ),
+                        _ => (0.0, 0.0, 1.0),
+                    };
+                    c.rate = bacteria_die_off(temp, sea, light, ke, h);
+                }
+                _ => {}
+            }
+        }
+        if let (Some(theta), Some(_)) = (l.reaeration, self.reaeration) {
+            if known(water.speed) && known(water.depth) && water.depth > 0.01 {
+                let t20 = if known(temp) { temp } else { 20.0 };
+                let ka = arrhenius(reaeration(water.speed, water.depth), theta, t20);
+                if ka > 0.0 {
+                    self.reaeration = Some(ka);
+                }
+            }
+        }
+    }
+
+    /// Its companions and oxygen deficit, per kg of carrier, taken on over
+    /// `dt` s at its rates now (each held over the step): a companion lost at
+    /// `k_i` keeps `e^(-(k_i - k_c) dt)` of its share of a carrier lost at
+    /// `k_c`; the deficit is restored at `k_a` and grows by each oxygen-taking part's
+    /// Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997).
+    /// With rates that never change this is `share`'s closed form exactly.
+    pub fn carry(&mut self, dt: f64) {
+        if dt <= 0.0 {
+            return;
+        }
+        let kc = self.rate();
+        let mut s = self.along.unwrap_or_else(|| self.released_shares());
+        if let Some(ka) = self.reaeration {
+            let grow = (kc * dt).exp();
+            let mut d = s[COMPANIONS] * (-(ka - kc) * dt).exp();
+            if self.oxygen > 0.0 && kc > 0.0 {
+                d += self.oxygen * sag(kc, ka, dt) * grow;
+            }
+            for (i, c) in self.companions.iter().enumerate() {
+                if let Some(c) = c {
+                    if c.oxygen > 0.0 && c.rate > 0.0 && s[i] > 0.0 {
+                        d += c.oxygen * s[i] * sag(c.rate, ka, dt) * grow;
+                    }
+                }
+            }
+            s[COMPANIONS] = d;
+        }
+        for (i, c) in self.companions.iter().enumerate() {
+            if let Some(c) = c {
+                s[i] *= (-(c.rate - kc) * dt).exp();
+            }
+        }
+        self.along = Some(s);
+    }
+
+    /// How much of `part` a parcel holds per kg of its carrier, at `t`: as
+    /// its rates have taken it along its path (`carry`), or, before its
+    /// first step, as released.
     #[must_use]
     pub fn share(&self, part: Part, t: f64) -> f64 {
+        let Some(s) = self.along else {
+            return match part {
+                Part::Carrier | Part::Dissolved => 1.0,
+                Part::Companion(i) => self
+                    .companions
+                    .get(i)
+                    .copied()
+                    .flatten()
+                    .map_or(0.0, |c| c.per_carrier),
+                Part::Deficit => self.held_share(part, t),
+                Part::Emulsion => 0.0,
+            };
+        };
+        match part {
+            Part::Carrier | Part::Dissolved => 1.0,
+            Part::Companion(i) => {
+                if self.companions.get(i).copied().flatten().is_some() {
+                    s[i]
+                } else {
+                    0.0
+                }
+            }
+            Part::Deficit => {
+                if self.reaeration.is_some() {
+                    s[COMPANIONS]
+                } else {
+                    0.0
+                }
+            }
+            Part::Emulsion => {
+                let y = s[COMPANIONS + 1].clamp(0.0, 0.99);
+                y / (1.0 - y)
+            }
+        }
+    }
+
+    /// The closed form of `share` for rates held over a parcel's life since
+    /// its release, by its age at `t` alone. Exact while the carrier is lost
+    /// by its half-life alone (no evaporation), as for oxygen demand.
+    #[must_use]
+    pub fn held_share(&self, part: Part, t: f64) -> f64 {
         let a = self.age(t);
         let kc = self.rate();
         match part {
             Part::Carrier | Part::Dissolved => 1.0,
+            Part::Emulsion => 0.0,
             Part::Companion(i) => self
                 .companions
                 .get(i)
@@ -440,6 +759,57 @@ pub fn bacteria_die_off(t_c: f64, seawater_pct: f64, light_ly_per_h: f64, ke: f6
 
 /// Langleys an hour in one W/m² (1 ly = 41,840 J/m²).
 pub const LY_PER_H_PER_W_M2: f64 = 3_600.0 / 41_840.0;
+
+/// The solar constant, W/m² (FAO-56, ref:allen1998fao56).
+const SOLAR_CONSTANT: f64 = 1_367.0;
+
+/// Clear-sky shortwave radiation at the surface, W/m², at `lat`, `lon`
+/// (degrees north and east) at sea level, at `t` s UTC: FAO-56's
+/// extraterrestrial radiation for the sun's angle at that moment (eqs. 21-25
+/// and 31-33, the equation of time included) times 0.75 (eq. 37 at sea
+/// level), as the river's heat budget takes it (Allen et al. 1998,
+/// ref:allen1998fao56). 0 at night.
+#[must_use]
+pub fn clear_sky_shortwave(lat: f64, lon: f64, t: f64) -> f64 {
+    use std::f64::consts::PI;
+    let day = day_of_year(t);
+    let b = 2.0 * PI * (day - 81.0) / 364.0;
+    let sc = 0.1645 * (2.0 * b).sin() - 0.1255 * b.cos() - 0.025 * b.sin();
+    let hour = t.rem_euclid(DAY) / 3_600.0;
+    let w = PI / 12.0 * (hour + lon / 15.0 + sc - 12.0);
+    let dr = 1.0 + 0.033 * (2.0 * PI * day / 365.0).cos();
+    let decl = 0.409 * (2.0 * PI * day / 365.0 - 1.39).sin();
+    let phi = lat.to_radians();
+    let cos_z = phi.sin() * decl.sin() + phi.cos() * decl.cos() * w.cos();
+    0.75 * SOLAR_CONSTANT * dr * cos_z.max(0.0)
+}
+
+/// The day of the year, 1 to 366, of `t` s UTC (the proleptic Gregorian
+/// calendar, from the days since 1970-01-01).
+#[allow(clippy::cast_possible_truncation)]
+fn day_of_year(t: f64) -> f64 {
+    let days = (t / DAY).floor() as i64;
+    // Howard Hinnant's days-from-civil, turned round (civil_from_days).
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy_mar = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy_mar + 2) / 153;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = yoe + era * 400 + i64::from(month <= 2);
+    let leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+    // Day of the year from the March-based day: March 1 is day 60 (61 in a leap year).
+    let jan_feb = 59 + i64::from(leap);
+    let doy = if doy_mar >= 306 {
+        doy_mar - 306 + 1
+    } else {
+        doy_mar + jan_feb + 1
+    };
+    #[allow(clippy::cast_precision_loss)]
+    let d = doy as f64;
+    d
+}
 
 /// The rate at which a floating parcel in a channel meets its banks, 1/s:
 /// one over the mean time for something spread evenly across a channel of
@@ -636,11 +1006,245 @@ mod tests {
         let t = 3.0 * DAY;
         let carrier = (-kc * t).exp();
         assert!(close(
-            w.share(Part::Companion(0), t) * carrier,
+            w.held_share(Part::Companion(0), t) * carrier,
             0.1 * (-kn * t).exp(),
             1e-12
         ));
-        assert!(close(w.share(Part::Companion(1), t), 0.0, 0.0));
+        assert!(close(w.held_share(Part::Companion(1), t), 0.0, 0.0));
+    }
+
+    /// A sewage-like parcel: oxygen demand with an ammonia companion, and reaeration.
+    fn sewage() -> Weathering {
+        let (kc, kn, ka) = (0.3 / DAY, 0.75 / DAY, 0.9 / DAY);
+        Weathering {
+            half_life: Some(std::f64::consts::LN_2 / kc),
+            oxygen: 1.0,
+            reaeration: Some(ka),
+            companions: [
+                Some(Companion {
+                    per_carrier: 0.13,
+                    rate: kn,
+                    oxygen: 4.57,
+                }),
+                None,
+            ],
+            ..Weathering::default()
+        }
+        .released_at(0.0)
+    }
+
+    #[test]
+    fn carried_step_by_step_with_held_rates_is_the_closed_form() {
+        // Taken on a minute at a time, the companion and the deficit per kg of
+        // carrier are Streeter-Phelps's closed form, whatever the steps.
+        let mut w = sewage();
+        let held = w;
+        let (mut m, mut t) = (1.0, 0.0);
+        for dt in [60.0, 600.0, 3_600.0].iter().cycle().take(300) {
+            m = w.advance(m, t, *dt, &Water::UNKNOWN).kept;
+            t += dt;
+        }
+        for part in [Part::Companion(0), Part::Deficit] {
+            let (a, b) = (w.share(part, t), held.held_share(part, t));
+            assert!(close(a, b, 1e-9 * b.abs().max(1e-6)), "{part:?} {a} {b}");
+        }
+        assert!(close(m, (-0.3 * t / DAY).exp(), 1e-9));
+        // Before its first step a parcel holds what it was released with.
+        assert!(close(held.share(Part::Companion(0), 5.0), 0.13, 0.0));
+    }
+
+    #[test]
+    fn rates_follow_the_water_along_the_path() {
+        let mut w = sewage();
+        w.laws = Laws {
+            carrier: Some((0.3 / DAY, 1.047)),
+            companions: [
+                Some(CompanionLaw::FirstOrder {
+                    k20: 0.75 / DAY,
+                    theta: 1.085,
+                }),
+                None,
+            ],
+            reaeration: Some(1.024),
+            ..Laws::default()
+        };
+        let warm = Water {
+            temperature: 25.0,
+            speed: 0.5,
+            depth: 2.0,
+            ..Water::UNKNOWN
+        };
+        w.retune(&warm, 0.0);
+        assert!(close(w.rate() * DAY, 0.3 * 1.047f64.powi(5), 1e-12));
+        let kn = w.companions[0].unwrap().rate * DAY;
+        assert!(close(kn, 0.75 * 1.085f64.powi(5), 1e-12));
+        let ka = w.reaeration.unwrap();
+        assert!(close(ka, reaeration(0.5, 2.0) * 1.024f64.powi(5), 1e-15));
+        // Water not known: the rates are held.
+        let before = w;
+        w.retune(&Water::UNKNOWN, 0.0);
+        assert_eq!(w, before);
+        // Cooler water downstream: slower breakdown, so more of it left.
+        let mut cold = sewage();
+        cold.laws = w.laws;
+        let (mut mw, mut mc) = (1.0, 1.0);
+        let mut t = 0.0;
+        for i in 0..2_000 {
+            let water = Water {
+                temperature: if i < 1_000 { 25.0 } else { 10.0 },
+                ..warm
+            };
+            mw = w.advance(mw, t, 60.0, &warm).kept;
+            mc = cold.advance(mc, t, 60.0, &water).kept;
+            t += 60.0;
+        }
+        assert!(mc > mw);
+        // At 20 C throughout, the rates are the release's.
+        let mut same = sewage();
+        same.laws = w.laws;
+        let twenty = Water {
+            temperature: 20.0,
+            speed: f64::NAN,
+            ..warm
+        };
+        let held = sewage();
+        let mut m = 1.0;
+        for i in 0..500 {
+            m = same.advance(m, f64::from(i) * 60.0, 60.0, &twenty).kept;
+        }
+        let t = 500.0 * 60.0;
+        assert!(close(
+            same.share(Part::Deficit, t),
+            held.held_share(Part::Deficit, t),
+            1e-12
+        ));
+        assert!(close(m, (-0.3 * t / DAY).exp(), 1e-9));
+    }
+
+    #[test]
+    fn bacteria_die_faster_in_the_sun_along_the_path() {
+        let bact = |sun: Option<Sun>| {
+            let mut w = Weathering {
+                companions: [
+                    Some(Companion {
+                        per_carrier: 1.0,
+                        rate: 0.8 / DAY,
+                        oxygen: 0.0,
+                    }),
+                    None,
+                ],
+                laws: Laws {
+                    companions: [Some(CompanionLaw::Bacteria), None],
+                    sun,
+                    ..Laws::default()
+                },
+                ..Weathering::default()
+            };
+            let water = Water {
+                temperature: 20.0,
+                salinity: 0.0,
+                depth: 2.0,
+                ssc: 20.0,
+                ..Water::UNKNOWN
+            };
+            // 2026-06-21 at 20:00 UTC: about noon at 122 W.
+            w.retune(&water, 1_782_072_000.0);
+            w.companions[0].unwrap().rate * DAY
+        };
+        let sun = Sun {
+            lat: 38.0,
+            lon: -122.0,
+            clear: 1.0,
+            ke0: 0.77,
+            ke_per_ssc: 0.06,
+        };
+        assert!(close(bact(None), 0.8, 1e-12));
+        let lit = bact(Some(sun));
+        let i0 = clear_sky_shortwave(38.0, -122.0, 1_782_072_000.0) * LY_PER_H_PER_W_M2;
+        let keh: f64 = (0.77 + 0.06 * 20.0) * 2.0;
+        assert!(close(
+            lit - 0.8,
+            24.0 * MANCINI_LIGHT * i0 * (1.0 - (-keh).exp()) / keh,
+            1e-9
+        ));
+        assert!(lit > 0.8);
+    }
+
+    #[test]
+    fn an_oil_takes_up_water_by_mackays_law_after_its_onset() {
+        // The closed form: Y_max - Y_max e^(-C2 (W+1)^2 t / Y_max) from none.
+        let y = emulsify(0.0, 0.73, 5.0, 3_600.0);
+        let want = 0.73 * (1.0 - (-EMULSION_RATE * 36.0 * 3_600.0 / 0.73).exp());
+        assert!(close(y, want, 1e-12));
+        // In steps it is the same.
+        let mut z = 0.0;
+        for _ in 0..60 {
+            z = emulsify(z, 0.73, 5.0, 60.0);
+        }
+        assert!(close(z, y, 1e-12));
+        // Calm water takes it up 36 times slower at first; never past Y_max.
+        assert!(emulsify(0.0, 0.73, 0.0, 3_600.0) < y);
+        assert!(emulsify(0.0, 0.73, 20.0, 1e7) <= 0.73);
+        // A parcel starts once its onset has evaporated, and shows its water as m3 per m3 of oil.
+        let ev = Evaporation {
+            law: EvaporationLaw::Logarithmic,
+            a: 2.86,
+            b: 0.045,
+            temperature: 15.0,
+            most: 1.0,
+        };
+        let mut w = Weathering {
+            evaporation: Some(ev),
+            emulsion: Some(Emulsion {
+                onset: 0.305,
+                y_max: 0.73,
+            }),
+            ..Weathering::default()
+        }
+        .released_at(0.0);
+        let onset = ev.age_at(0.305);
+        let windy = Water {
+            wind: 8.0,
+            ..Water::UNKNOWN
+        };
+        let mut t = 0.0;
+        while t + 600.0 <= onset {
+            w.advance(1.0, t, 600.0, &windy);
+            t += 600.0;
+        }
+        assert!(close(w.share(Part::Emulsion, t), 0.0, 0.0));
+        let end = onset + 2.0 * 3_600.0;
+        while t < end {
+            let dt = (end - t).min(600.0);
+            w.advance(1.0, t, dt, &windy);
+            t += dt;
+        }
+        let y = emulsify(0.0, 0.73, 8.0, 2.0 * 3_600.0);
+        assert!(close(w.share(Part::Emulsion, t), y / (1.0 - y), 1e-9));
+    }
+
+    #[test]
+    fn clear_sky_sunlight_by_fao56() {
+        assert!(close(day_of_year(0.0), 1.0, 0.0)); // 1970-01-01
+        assert!(close(day_of_year(1_767_225_600.0), 1.0, 0.0)); // 2026-01-01
+        assert!(close(day_of_year(1_772_323_200.0), 60.0, 0.0)); // 2026-03-01
+        assert!(close(day_of_year(1_735_603_200.0), 366.0, 0.0)); // 2024-12-31
+        assert!(close(day_of_year(1_709_251_200.0), 61.0, 0.0)); // 2024-03-01
+                                                                 // Midnight at the equinox on the Greenwich meridian: dark; noon: near 0.75 Gsc.
+        let eq = 1_773_964_800.0; // 2026-03-20 00:00 UTC
+        assert!(close(clear_sky_shortwave(0.0, 0.0, eq), 0.0, 0.0));
+        let noon = clear_sky_shortwave(0.0, 0.0, eq + 12.0 * 3_600.0);
+        assert!(
+            noon > 0.97 * 0.75 * SOLAR_CONSTANT && noon < 1.04 * 0.75 * SOLAR_CONSTANT,
+            "{noon}"
+        );
+        // The daily mean at 38 N in June is FAO-56's Rso: about 340 W/m2 (29 MJ/m2/d).
+        let start = 1_782_000_000.0 - 1_782_000_000.0 % DAY;
+        let mean = (0..1_440)
+            .map(|m| clear_sky_shortwave(38.0, 0.0, start + f64::from(m) * 60.0))
+            .sum::<f64>()
+            / 1_440.0;
+        assert!(mean > 300.0 && mean < 380.0, "{mean}");
     }
 
     #[test]

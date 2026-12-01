@@ -1131,6 +1131,7 @@ fn part_of(k: u32) -> Part {
         1 | 2 => Part::Companion(k as usize - 1),
         4 => Part::Deficit,
         5 => Part::Dissolved,
+        6 => Part::Emulsion,
         _ => Part::Carrier,
     }
 }
@@ -1294,6 +1295,76 @@ impl Substance {
         };
     }
 
+    /// Its carrier's breakdown follows the water's temperature along its
+    /// path (#137): `k20` 1/s at 20 °C, temperature factor `theta`.
+    pub fn follows_carrier(&mut self, k20: f64, theta: f64) {
+        self.w.laws.carrier =
+            (k20.is_finite() && k20 > 0.0 && theta.is_finite()).then_some((k20, theta));
+    }
+
+    /// Companion `i`'s loss follows the water along its path (#137): first
+    /// order, `k20` 1/s at 20 °C and `theta`; or, with `bacteria`, Mancini's
+    /// die-off with the temperature, salinity and sunlight there.
+    pub fn follows_companion(&mut self, i: usize, bacteria: bool, k20: f64, theta: f64) {
+        if let Some(l) = self.w.laws.companions.get_mut(i) {
+            *l = Some(if bacteria {
+                fate::CompanionLaw::Bacteria
+            } else {
+                fate::CompanionLaw::FirstOrder {
+                    k20: k20.max(0.0),
+                    theta,
+                }
+            });
+        }
+    }
+
+    /// Its reaeration follows the speed, depth and temperature along its
+    /// path (#137), with temperature factor `theta`.
+    pub fn follows_reaeration(&mut self, theta: f64) {
+        self.w.laws.reaeration = theta.is_finite().then_some(theta);
+    }
+
+    /// Its uptake in places of kind `kind` follows the water's temperature
+    /// along its path (#137): `k20` m/s at 20 °C, `theta`.
+    #[allow(clippy::cast_possible_truncation)]
+    pub fn follows_areal(&mut self, kind: usize, k20: f64, theta: f64) {
+        if let Some(a) = self.w.laws.areal.get_mut(kind) {
+            *a = if k20.is_finite() && k20 > 0.0 {
+                (k20 as f32, theta as f32)
+            } else {
+                (0.0, 0.0)
+            };
+        }
+    }
+
+    /// It forms an emulsion (#137): once `onset` of it has evaporated it
+    /// takes up water by Mackay's law, up to `y_max` (`fate::emulsify`).
+    pub fn emulsifies(&mut self, onset: f64, y_max: f64) {
+        self.w.emulsion = (onset.is_finite() && y_max.is_finite() && y_max > 0.0)
+            .then_some(fate::Emulsion { onset, y_max });
+    }
+
+    /// Its evaporation follows the water's temperature along its path (#137).
+    pub fn follows_evaporation(&mut self) {
+        self.w.laws.evaporation = true;
+    }
+
+    /// Its bacteria die faster in sunlight (#137): the sun reckoned at `lat`,
+    /// `lon` degrees, `clear` of the clear-sky light reaching the water, and
+    /// the light's extinction `ke0` + `ke_per_ssc` SSC, 1/m (SSC in mg/L).
+    pub fn sunlit(&mut self, lat: f64, lon: f64, clear: f64, ke0: f64, ke_per_ssc: f64) {
+        self.w.laws.sun = [lat, lon, clear, ke0, ke_per_ssc]
+            .iter()
+            .all(|v| v.is_finite())
+            .then_some(fate::Sun {
+                lat,
+                lon,
+                clear,
+                ke0,
+                ke_per_ssc,
+            });
+    }
+
     /// At bank type `ty`, it strands at `stick` of its meetings with the bank
     /// and is taken back at a half-life of `refloat` s (`NaN` or 0: it stays).
     pub fn shore(&mut self, ty: usize, stick: f64, refloat: f64) {
@@ -1377,6 +1448,14 @@ pub fn reaeration(u: f64, h: f64) -> f64 {
 #[must_use]
 pub fn oxygen_saturation(t_c: f64) -> f64 {
     fate::oxygen_saturation(t_c)
+}
+
+/// Clear-sky shortwave radiation at the surface, W/m², at `lat`, `lon` at
+/// `t` s UTC (`fate::clear_sky_shortwave`).
+#[wasm_bindgen]
+#[must_use]
+pub fn clear_sky_shortwave(lat: f64, lon: f64, t: f64) -> f64 {
+    fate::clear_sky_shortwave(lat, lon, t)
 }
 
 /// Bacteria die-off, 1/s (`fate::bacteria_die_off`), with the day's mean

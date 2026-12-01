@@ -1156,7 +1156,10 @@ def places_json(region_dir: Path) -> dict | None:
 
     def values(t):
         if isinstance(t, dict):
-            return t["value"] if "value" in t and "source" in t else {k: values(v) for k, v in t.items()}
+            return t["value"] if "value" in t and "source" in t and "what" not in t else {k: values(v) for k, v in t.items()
+                                                                                          if k != "source"}
+        if isinstance(t, list):
+            return [values(v) for v in t]
         return t
 
     out = {"reaches": {}, "substances": values(raw.get("substances", {}))}

@@ -169,6 +169,14 @@ pub struct Handed {
     pub weathering: Weathering,
 }
 
+/// The quality fields in every channel at one moment, for the rates along
+/// a parcel's path (#137).
+struct QualityNow {
+    temperature: Option<Vec<f64>>,
+    salinity: Option<Vec<f64>>,
+    ssc: Option<Vec<f64>>,
+}
+
 /// Conditions at one moment, worked out once per step.
 struct Now {
     u_up: Vec<f64>,
@@ -667,6 +675,12 @@ impl NetworkTracer {
             let k = self.dispersion;
             let sed = self.sediment_now(self.time + dt / 2.0, &now);
             let meet = self.banks_now(&now);
+            // The water where each parcel is, where any parcel's rates follow it (#137).
+            let along = self
+                .parcels
+                .iter()
+                .any(|p| p.weathering.laws.any())
+                .then(|| self.quality_now(self.time + dt / 2.0));
             for i in 0..self.parcels.len() {
                 let mut p = self.parcels[i];
                 if p.born > self.time + dt || matches!(p.place, Place::Gone(_)) {
@@ -675,7 +689,12 @@ impl NetworkTracer {
                 let step = (self.time + dt - p.born.max(self.time)).max(0.0);
                 // In the network's areas over this step, wherever it is in it.
                 p.weathering.visits.at(self.area, self.time + dt, step);
-                let loss = p.weathering.step(p.mass, p.born.max(self.time), step);
+                let water = along
+                    .as_ref()
+                    .map_or(fate::Water::UNKNOWN, |q| self.water_here(p.place, &now, q));
+                let loss = p
+                    .weathering
+                    .advance(p.mass, p.born.max(self.time), step, &water);
                 self.balance.decayed += loss.decayed;
                 self.balance.to_air += loss.to_air;
                 let mut mass = loss.kept;

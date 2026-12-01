@@ -443,6 +443,13 @@ impl RiverTracer {
             let dt = (t - self.time).min(MAX_DT);
             let now = self.time;
             self.emit(now);
+            // The river's temperature, where any parcel's rates follow the water (#137).
+            let temps = self
+                .parcels
+                .iter()
+                .any(|p| p.in_water && p.weathering.laws.any())
+                .then(|| self.quality.at(now + dt / 2.0, "temperature"))
+                .flatten();
             for i in 0..self.parcels.len() {
                 let p = self.parcels[i];
                 if !p.in_water {
@@ -453,14 +460,19 @@ impl RiverTracer {
                 let beta = self.storage_ratio(p.x, now).unwrap_or(0.0).max(0.0);
                 let (stored, mut lat) =
                     parcel::storage_step(p.stored, p.lat, beta, dt, &mut self.rng);
+                let water = temps
+                    .as_ref()
+                    .map_or(fate::Water::UNKNOWN, |v| self.water_here(p.x, now, v));
                 if stored {
-                    let loss = p.weathering.step(p.mass, now, dt);
+                    let mut weathering = p.weathering;
+                    let loss = weathering.advance(p.mass, now, dt, &water);
                     let kept = loss.kept;
                     self.balance.decayed += loss.decayed;
                     self.balance.to_air += loss.to_air;
                     self.balance.in_water -= p.mass - kept;
                     let q = &mut self.parcels[i];
                     q.mass = kept;
+                    q.weathering = weathering;
                     q.stored = true;
                     continue;
                 }
@@ -493,7 +505,7 @@ impl RiverTracer {
                 if x < 0.0 {
                     x = -x; // the top of the reach reflects
                 }
-                let loss = weathering.step(p.mass, now, dt);
+                let loss = weathering.advance(p.mass, now, dt, &water);
                 let mut kept = loss.kept;
                 self.balance.decayed += loss.decayed;
                 self.balance.to_air += loss.to_air;
@@ -560,12 +572,31 @@ impl RiverTracer {
         b
     }
 
+    /// The water at chainage `x` at `t` for the rates along a parcel's path
+    /// (#137): its speed, its depth where widths are given, and its
+    /// temperature from `temps` (each element's, now). The river publishes
+    /// no salinity or suspended sediment.
+    fn water_here(&self, x: f64, t: f64, temps: &[f64]) -> fate::Water {
+        let w = self.water_at_with(x, t, Some(temps));
+        fate::Water {
+            speed: w[0],
+            depth: w[1],
+            temperature: w[2],
+            ..fate::Water::UNKNOWN
+        }
+    }
+
     /// The water at chainage `x` at `t`, for working out a release's rates:
     /// its speed, m/s, its depth, m (where widths are given), and its
     /// temperature, °C, where the quality fields are loaded. NaN for what is
     /// not known (the river publishes no salinity).
     #[must_use]
     pub fn water_at(&self, x: f64, t: f64) -> [f64; 4] {
+        self.water_at_with(x, t, None)
+    }
+
+    /// `water_at`, with each element's temperature now if already known.
+    fn water_at_with(&self, x: f64, t: f64, temps: Option<&[f64]>) -> [f64; 4] {
         let e = self.element(x);
         let mut out = [f64::NAN; 4];
         out[0] = self.velocity(x, t).abs();
@@ -573,11 +604,11 @@ impl RiverTracer {
             let len = (self.ends[e] - self.starts[e]).max(1.0);
             out[1] = self.value("volume", e, t) / len / w.max(1.0);
         }
-        if let Some(v) = self
-            .quality
-            .at(t, "temperature")
-            .and_then(|v| v.get(e).copied())
-        {
+        let temp = match temps {
+            Some(v) => v.get(e).copied(),
+            None => self.quality.value(t, "temperature", e),
+        };
+        if let Some(v) = temp {
             out[2] = v;
         }
         out

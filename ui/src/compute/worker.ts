@@ -349,7 +349,7 @@ function riskOf(def: SubstanceDef): NonNullable<SubstanceDef["risk"]> {
   const own = places?.substances?.risk?.[def.id] ?? {};
   const r = def.risk ?? {};
   return {
-    ...(r.tissue ? { tissue: { ...r.tissue, ...pick(own, ["water_share", "criterion_mg_kg", "what"]) } } : {}),
+    ...(r.tissue ? { tissue: { ...r.tissue, ...pick(own, ["water_share", "chain", "criterion_mg_kg", "what"]) } } : {}),
     ...(r.water ? { water: { ...r.water, ...pick(own, ["criterion_ug_l", "what"]) } } : {}),
   };
 }
@@ -399,9 +399,12 @@ function riskAt(t: number, def: SubstanceDef): Risk[] {
     }
     const name = sp.name;
     const r = riskOf(def);
-    // A tissue estimate needs the share of the substance in the form fish take up, which the region gives.
-    if (r.tissue && !(r.tissue.needs_share && r.tissue.water_share === undefined)) {
-      out.push({ species: name, kind: "tissue", value: best.value * r.tissue.factor_l_kg * (r.tissue.water_share ?? 1), criterion: r.tissue.criterion_mg_kg, unit: "mg/kg", reach: best.reach, element: best.element });
+    // A tissue estimate may need the region's part of it: the share of the substance in the form fish
+    // take up (mercury's methylated share), or the food-web chain up to the fish (selenium's, #135).
+    const t = r.tissue;
+    if (t && !(t.needs_share && t.water_share === undefined && !t.chain?.length)) {
+      const chain = (t.chain ?? []).reduce((f, l) => f * l.value, 1);
+      out.push({ species: name, kind: "tissue", value: best.value * t.factor_l_kg * (t.water_share ?? 1) * chain, criterion: t.criterion_mg_kg, unit: "mg/kg", reach: best.reach, element: best.element });
     }
     if (r.water) out.push({ species: name, kind: "water", value: best.value * 1000, criterion: r.water.criterion_ug_l, unit: "µg/L", reach: best.reach, element: best.element });
   }
@@ -434,7 +437,7 @@ function widthAt(r: Extract<Request, { type: "release" }>): number | null {
 
 /** A release's Substance, built from the library's entry and the water where
  * it is released: every rate worked out there (by the maths library's laws)
- * and held as it travels. Returns the substance, its mass (kg) and what it was given. */
+ * and worked out again where each parcel is as it travels (#137). Returns the substance, its mass (kg) and what it was given. */
 function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["water"]) {
   const fb = library!.fallback;
   const assumed: string[] = [];
@@ -446,7 +449,12 @@ function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["
   const k = def.carrier.breakdown ? arrhenius(def.carrier.breakdown.k20_per_day, def.carrier.breakdown.theta, T) / DAY : 0;
   if (k > 0) rates[def.carrier.id] = k * DAY;
   const s = new Substance(k > 0 ? Math.LN2 / k : NaN);
+  // Every rate is worked out again where each parcel is as it travels (#137): its law goes with it.
+  if (def.carrier.breakdown) s.follows_carrier(def.carrier.breakdown.k20_per_day / DAY, def.carrier.breakdown.theta);
   if (def.evaporation) s.evaporates(def.evaporation.law === "logarithmic", def.evaporation.a, def.evaporation.b, T, def.evaporation.most);
+  if (def.evaporation) s.follows_evaporation();
+  // Its emulsion takes up water by Mackay's law in the wind where each parcel floats (#137).
+  if (def.emulsion) s.emulsifies(def.emulsion.onset, def.emulsion.y_max);
   if (def.floats) s.floats();
   if (def.floats && def.windage) s.windage(def.windage[0], def.windage[1]);
   if (def.leeway) s.leeway();
@@ -456,6 +464,7 @@ function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["
     if (k < 0) continue;
     const perS = arrhenius(a.k20_m_yr, a.theta, T) / (365.25 * DAY);
     s.areal(k, perS);
+    s.follows_areal(k, a.k20_m_yr / (365.25 * DAY), a.theta);
     rates[`uptake_${id}`] = perS * 365.25 * DAY;
   }
   library!.bank_types.forEach((b, i) => {
@@ -467,17 +476,21 @@ function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["
   def.companions.slice(0, 2).forEach((c, i) => {
     // Per kg of carrier: per litre of effluent over the carrier's kg per litre.
     const per = conc ? c.per_l / (conc * 1e-6) : 0;
-    // Bacteria die off in the dark only: the light term needs the water's light extinction, not given yet.
+    // Bacteria at release as in the dark; along the path, sunlight's share where the region gives the light (#137).
     const rate = c.law === "bacteria" ? bacteria_die_off(T, seawater, 0, 0, 1) : arrhenius(c.k20_per_day ?? 0, c.theta ?? 1, T) / DAY;
     rates[c.id] = rate * DAY;
     s.companion(i, per, rate, c.oxygen);
+    s.follows_companion(i, c.law === "bacteria", (c.k20_per_day ?? 0) / DAY, c.theta ?? 1);
   });
+  const light = places?.substances?.light;
+  if (light && def.companions.some((c) => c.law === "bacteria")) s.sunlit(light.lat, light.lon, light.clear ?? 1, light.ke0, light.ke_per_ssc);
   if (def.reaeration && (def.carrier.oxygen > 0 || def.companions.some((c) => c.oxygen > 0))) {
     // The oxygen the water loses needs its depth for the air to restore it; without one, no sag is worked out.
     if (Number.isFinite(h)) {
       const ka = arrhenius(reaeration(u, h), def.reaeration.theta, T);
       rates.reaeration = ka * DAY;
       s.takes_oxygen(def.carrier.oxygen, ka);
+      s.follows_reaeration(def.reaeration.theta);
     } else assumed.push("no_depth");
   }
   return { substance: s, mass, assumed, rates };
@@ -494,7 +507,8 @@ function substanceFrame(t: number): SubstanceFrame | undefined {
   const emulsionFrom = ev && d.emulsion ? released.start + oil_emulsion_onset(ev.law === "logarithmic", ev.a, ev.b, T, ev.most, d.emulsion.onset) : null;
   return {
     id: d.id,
-    parts: d.parts.map((p) => region!.in_water_part(p.engine)),
+    // The emulsion's water (engine 6) is m3 of water per m3 of oil: per kg of oil over its density.
+    parts: d.parts.map((p) => region!.in_water_part(p.engine) / (p.engine === 6 ? (d.density_kg_m3 ?? 1000) : 1)),
     water: released.water,
     assumed: released.assumed,
     rates: released.rates,
