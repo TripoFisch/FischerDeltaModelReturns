@@ -19,6 +19,7 @@
   import { FloodLayer, LAND as FLOOD_LAND, type BankLine } from "./flood";
   import { addOverlays, drawIsohaline, isohalineAt, showOverlay, STRUCTURE_COLOUR, type Overlays, type Station, type Structure } from "./overlays";
   import Version from "./Version.svelte";
+  import WhatIfMenu from "./WhatIfMenu.svelte";
   import { chooseVersion, ownLayers, versionFolder, versionKey, type ModelVersionEntry, type Versions } from "./versions";
   import { certaintyTrack, SPEEDS } from "./timeline";
 
@@ -214,8 +215,8 @@
     menuOpen = open;
     if (remember) keep(MENU_KEY, open ? "1" : "0");
   }
-  type Group = "pollutant" | "model" | "water" | "show" | "seabed" | "charts" | "style";
-  const groupOpen = $state<Record<Group, boolean>>({ pollutant: true, model: true, water: true, show: true, seabed: false, charts: false, style: false });
+  type Group = "pollutant" | "model" | "whatifs" | "water" | "show" | "seabed" | "charts" | "style";
+  const groupOpen = $state<Record<Group, boolean>>({ pollutant: true, model: true, whatifs: false, water: true, show: true, seabed: false, charts: false, style: false });
   try {
     Object.assign(groupOpen, JSON.parse(stored(GROUPS_KEY) ?? "{}"));
   } catch {
@@ -1236,6 +1237,14 @@
           </div>
         </details>
       {/if}
+
+      <!-- The visitors' what-if menu (#159): the runner's ready-made what-ifs, opened when ready. -->
+      <details open={groupOpen.whatifs} ontoggle={(e) => setGroup("whatifs", e.currentTarget.open)}>
+        <summary title={text.tip_group_whatifs}>{text.group_whatifs}</summary>
+        <div class="group">
+          {#if groupOpen.whatifs}<WhatIfMenu {region} />{/if}
+        </div>
+      </details>
 
       <details open={groupOpen.water} ontoggle={(e) => setGroup("water", e.currentTarget.open)}>
         <summary title={text.tip_group_water}>{text.group_water}</summary>

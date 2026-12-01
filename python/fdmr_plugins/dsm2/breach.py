@@ -13,7 +13,13 @@ in DWR's historical inputs, `oprule_hist_restoration.inp`; ref:dwr2026dsm2input)
   (GATE, GATE_WEIR_DEVICE), its flow coefficients nought until the breach;
 - an operating rule sets them at the breach's time (OPERATING_RULE, a
   DATETIME trigger, both ways together, ramped over the given minutes),
-  and they stay so.
+  and they stay so;
+- a breach that widens (#159) opens at its starting width, and the same
+  rule ramps the weir's width (gate_width, a setting DSM2's rules may act
+  on) to the full width over the given minutes, as the specification's
+  breach "widens to that width over a few hours" (section 7.6);
+- a breach that is shut (a hindcast's repaired levee, #158) gets a second
+  rule at its closing time, setting both coefficients back to nought.
 
 HYDRO and our own solver read these tables alike (fdmr_plugins.dsm2.driver
 reads reservoirs, gates and rules as HYDRO does), so a breach runs on
@@ -59,9 +65,15 @@ class Breach:
     coef: float
     at: int
     open_min: int = 60
+    start_width_m: float | None = None  # m: the width it opens at, widening to width_m (#159); None: width_m at once
+    widen_min: int = 0  # minutes over which it widens from start_width_m to width_m
+    closes: int | None = None  # UTC s: when it is shut again (a repaired levee, #158); None: never
 
     def floor(self) -> float:
         return self.levels[0]
+
+    def first_width(self) -> float:
+        return self.width_m if self.start_width_m is None else self.start_width_m
 
 
 def dsm2_time(t: int) -> str:
@@ -78,6 +90,11 @@ def tables(breaches: list[Breach]) -> tuple[str, str, str]:
             raise ValueError(f"{b.name}: its levels must rise")
         if b.invert_m < b.floor():
             raise ValueError(f"{b.name}: the breach's invert ({b.invert_m} m) is below the island's floor ({b.floor()} m)")
+        if b.start_width_m is not None and not (0 < b.start_width_m <= b.width_m and b.widen_min > 0):
+            raise ValueError(f"{b.name}: a widening breach starts narrower than its width ({b.start_width_m} of "
+                             f"{b.width_m} m) and widens over some minutes ({b.widen_min})")
+        if b.closes is not None and b.closes < b.at + 60 * max(b.open_min, b.widen_min):
+            raise ValueError(f"{b.name}: it is shut before it has finished opening")
     head = "# A what-if's breached levees (fdmr_plugins.dsm2.breach, #130)\n"
 
     def vol_rows(b: Breach) -> list[tuple[float, float]]:
@@ -95,7 +112,7 @@ def tables(breaches: list[Breach]) -> tuple[str, str, str]:
     grid += ["END", "", "GATE_WEIR_DEVICE",
              "GATE_NAME  DEVICE  NDUPLICATE  WIDTH  ELEV  HEIGHT  CF_FROM_NODE  CF_TO_NODE  DEFAULT_OP"]
     # Shut until the rule opens it: no coefficient either way.
-    grid += [f"{b.name}_breach  breach  1.000  {b.width_m / FT:.3f}  {b.invert_m / FT:.3f}  9999.000  0.0000  0.0000  gate_open"
+    grid += [f"{b.name}_breach  breach  1.000  {b.first_width() / FT:.3f}  {b.invert_m / FT:.3f}  9999.000  0.0000  0.0000  gate_open"
              for b in breaches]
     grid += ["END", ""]
     start = [head, "RESERVOIR_IC", "RES_NAME  STAGE"]
@@ -104,9 +121,15 @@ def tables(breaches: list[Breach]) -> tuple[str, str, str]:
     rules = [head, "OPERATING_RULE", "NAME  ACTION  TRIGGER"]
     for b in breaches:
         # Both ways at once (WHILE): two rules on one device would wait for each other.
-        both = " WHILE ".join(f"SET gate_coef(gate={b.name}_breach,device=breach,direction={d}) TO {b.coef:g} RAMP {int(b.open_min)}MIN"
-                              for d in ("from_node", "to_node"))
-        rules.append(f'{b.name}_breach_opens  "{both}"  "DATETIME >= {dsm2_time(b.at)}"')
+        acts = [f"SET gate_coef(gate={b.name}_breach,device=breach,direction={d}) TO {b.coef:g} RAMP {int(b.open_min)}MIN"
+                for d in ("from_node", "to_node")]
+        if b.start_width_m is not None:  # and widening, in the same rule (#159)
+            acts.append(f"SET gate_width(gate={b.name}_breach,device=breach) TO {b.width_m / FT:.3f} RAMP {int(b.widen_min)}MIN")
+        rules.append(f'{b.name}_breach_opens  "{" WHILE ".join(acts)}"  "DATETIME >= {dsm2_time(b.at)}"')
+        if b.closes is not None:  # shut at once, as DWR's run of the 2004 flood shut it (#158)
+            shut = " WHILE ".join(f"SET gate_coef(gate={b.name}_breach,device=breach,direction={d}) TO 0"
+                                  for d in ("from_node", "to_node"))
+            rules.append(f'{b.name}_breach_closes  "{shut}"  "DATETIME >= {dsm2_time(b.closes)}"')
     rules += ["END", ""]
     return "\n".join(grid), "\n".join(start), "\n".join(rules)
 
@@ -143,11 +166,15 @@ def add(run_dir: Path, mains: list[str], breaches: list[Breach]) -> list[dict]:
     text = _with_file(text, "INITIAL_CONDITION", str(files["ic"]))
     text = _with_file(text, "OPERATION", str(files["oprule"]))
     p.write_text(text, encoding="utf-8")
-    return [{"input": f"what-if: {b.name}'s levee breached",
-             "how": f"from {datetime.fromtimestamp(b.at, timezone.utc):%Y-%m-%dT%H:%MZ}, opened over {b.open_min} min: "
-                    f"a breach {b.width_m:g} m wide to {b.invert_m:g} m NAVD88 at DSM2 node {b.node}, weir coefficient "
-                    f"{b.coef:g}; the island starts nearly dry, {START_DEPTH_M:g} m over its floor at {b.floor():g} m, {b.areas[-1] / 1e6:.2f} km2"}
-            for b in breaches]
+    def how(b: Breach) -> str:
+        widen = (f", widening from {b.start_width_m:g} m over {b.widen_min} min" if b.start_width_m is not None else "")
+        shut = (f"; shut at {datetime.fromtimestamp(b.closes, timezone.utc):%Y-%m-%dT%H:%MZ}" if b.closes is not None else "")
+        return (f"from {datetime.fromtimestamp(b.at, timezone.utc):%Y-%m-%dT%H:%MZ}, opened over {b.open_min} min: "
+                f"a breach {b.width_m:g} m wide to {b.invert_m:g} m NAVD88 at DSM2 node {b.node}{widen}, weir coefficient "
+                f"{b.coef:g}{shut}; the island starts nearly dry, {START_DEPTH_M:g} m over its floor at {b.floor():g} m, "
+                f"{b.areas[-1] / 1e6:.2f} km2")
+
+    return [{"input": f"what-if: {b.name}'s levee breached", "how": how(b)} for b in breaches]
 
 
 # Tidal pools missing from DWR's grid (#163): water that is open to the tide

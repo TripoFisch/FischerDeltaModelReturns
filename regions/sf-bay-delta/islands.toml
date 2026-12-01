@@ -6,9 +6,10 @@
 # (ref:dwr_csdp_navd88); a level stated on NGVD29 is shifted by NOAA's NCAT
 # (VERTCON, ref:ngs_ncat) at the island.
 #
-# More sites (Sherman Island, Webb Tract, Bacon Island) wait on checked
-# sources for their floors and breaches (#157); a whole-Delta hindcast of the
-# 2004 flood is #158.
+# Sherman Island, Webb Tract and Bacon Island (#157) have their ground's area
+# against level from 3DEP; their breaches' widths are FDMR's choice, as none
+# is sourced. A whole-Delta hindcast of the 2004 flood is #158
+# (hindcasts.toml).
 
 # Upper and Lower Jones Tract, which flooded together through one breach on
 # 3 June 2004: Upper Jones's west levee on Middle River, near Woodward Island
@@ -50,3 +51,142 @@ invert_m = { value = -3.593, source = "ref:dwr2009jonestract", note = "at the is
 # calibrated a reservoir connection instead, coefficient 2000).
 coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
 open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "as DWR ramps Decker Island's breaches open (120 min there); FDMR's choice of an hour for a failure" }
+
+# --- Added in #157: three more islands, their ground from 3DEP ----------------------------
+
+# Sherman Island, at the confluence: the Sacramento on its north, the San
+# Joaquin on its south, Threemile Slough on its east (ref:dsc2023sherman).
+# 10,000 acres (ref:dsc2023sherman). It flooded in January 1969 from a break on
+# its south side (ref:roos_floods); DWR's record of historic breaks has one
+# that year at 38.0304 N, 121.7614 W (ref:dwr_levee_breaks), matched to
+# Sherman by its place.
+#
+# Its area against level: 3DEP's bare earth (ref:usgs3dep_image, about 3.3 m
+# cells), the ground joined to seeds on the island below +1 m NAVD88 without
+# crossing NHD's mapped water or DWR's channels, each cell's area counted at
+# its height (tools/validation/breach_sites/hypsometry.py, 1 Dec 2026). The
+# first level is the 1st percentile of the ground, not its lowest cell
+# (drains and pits), and carries 1% of the area. 
+#
+# Its breach: no source gives one for this island. Like Jones Tract's, 300 ft
+# wide (91.44 m, the 2004 breach, ref:dwr2009jonestract), its bottom at the
+# floor, DWR's weir coefficient for its own breached levees (0.4,
+# ref:dwr2026dsm2input), opening over an hour: FDMR's choices, one breach
+# shape for every island until one is sourced.
+# At +1 m it holds 9,920 acres against the sourced 10,000 (the levees included
+# there); 104,500 acre-feet below 0 m. 2.4% of its ground is flat water (the
+# west end's ponds and wetlands), read at the water's surface: a negligible
+# bias.
+[island.sherman_island]
+name = "Sherman Island"
+area_m2 = { value = 40144218.0, source = "ref:usgs3dep_image", note = "below +1 m NAVD88; 10,000 acres published (ref:dsc2023sherman)" }
+floor_m = { value = -5.67, source = "ref:usgs3dep_image", note = "the 1st percentile of its ground; mean -3.2 m" }
+levels_m = [
+  -5.67, -5.57, -5.48, -5.32, -5.09, -4.85, -4.62, -4.54, -4.21, -4.02, -3.88, -3.75, -3.64, -3.52, -3.40,
+  -3.28, -3.14, -3.00, -2.83, -2.59, -2.23, -1.79, -1.19, -0.17, 0.00, 0.20, 0.52, 1.00,
+]
+areas_m2 = [
+  401160, 816034, 1219871, 1999249, 3014151, 4002404, 4997720, 6005878, 8028159, 10050469, 12108245,
+  14044622, 16004672, 18021428, 20149727, 22100128, 24095815, 26107315, 28135234, 30140947, 32122863,
+  34115280, 36140683, 38136558, 38606605, 39132106, 39741499, 40144218,
+]
+centre = { lon = -121.756, lat = 38.053, source = "ref:usgs_gnis", note = "between its GNIS label points" }
+
+[island.sherman_island.breach]
+# DWR's node nearest the breach, on the San Joaquin (channels 50 and 51), 286 m from the 1969 break (DWR's grid, ref:dwr2026dsm2grid).
+node = 461
+width_m = { value = 91.44, source = "ref:dwr2009jonestract", note = "FDMR's choice: as Jones Tract's 300-foot breach; none sourced for this island" }
+invert_m = { value = -5.67, source = "ref:usgs3dep_image", note = "at the island's floor, as Jones Tract's" }
+coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
+open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "FDMR's choice, as Jones Tract's" }
+
+# Webb Tract, in the central Delta: False River on its south, the San Joaquin
+# on its north, Old River on its east (ref:swrcb2001d1643). 5,498 acres
+# (ref:dsc2025webb). It flooded on 18 January 1980 with Holland Tract
+# (ref:roos_floods); DWR's record has a break that year at 38.0832 N,
+# 121.5787 W, on the tract's north-east levee by the San Joaquin
+# (ref:dwr_levee_breaks), matched to Webb by its place.
+#
+# Its area against level: 3DEP's bare earth (ref:usgs3dep_image, about 3.3 m
+# cells), the ground joined to seeds on the island below +1 m NAVD88 without
+# crossing NHD's mapped water or DWR's channels, each cell's area counted at
+# its height (tools/validation/breach_sites/hypsometry.py, 1 Dec 2026). The
+# first level is the 1st percentile of the ground, not its lowest cell
+# (drains and pits), and carries 1% of the area. 
+#
+# Its breach: no source gives one for this island. Like Jones Tract's, 300 ft
+# wide (91.44 m, the 2004 breach, ref:dwr2009jonestract), its bottom at the
+# floor, DWR's weir coefficient for its own breached levees (0.4,
+# ref:dwr2026dsm2input), opening over an hour: FDMR's choices, one breach
+# shape for every island until one is sourced.
+# At +1 m it holds 5,353 acres against the sourced 5,498; 77,500 acre-feet
+# below 0 m. Its wetland restoration came after the lidar; 0.4% of its ground
+# is flat water.
+[island.webb_tract]
+name = "Webb Tract"
+area_m2 = { value = 21664020.0, source = "ref:usgs3dep_image", note = "below +1 m NAVD88; 5,498 acres published (ref:dsc2025webb)" }
+floor_m = { value = -5.93, source = "ref:usgs3dep_image", note = "the 1st percentile of its ground; mean -4.41 m" }
+levels_m = [
+  -5.93, -5.79, -5.70, -5.61, -5.55, -5.50, -5.45, -5.39, -5.29, -5.22, -5.16, -5.09, -5.03, -4.96, -4.86,
+  -4.72, -4.55, -4.35, -4.15, -3.90, -3.60, -3.22, -2.70, -1.88, -0.95, -0.22, 0.00, 1.00,
+]
+areas_m2 = [
+  223143, 441862, 653395, 1048950, 1640311, 2218336, 2714930, 3284401, 4333886, 5471655, 6462743, 7643114,
+  8634351, 9725624, 10863001, 11889158, 12975033, 14107878, 15152439, 16243319, 17316634, 18406736, 19488971,
+  20583575, 21123891, 21446529, 21503340, 21664020,
+]
+centre = { lon = -121.621, lat = 38.076, source = "ref:usgs_gnis", note = "between its GNIS label points" }
+
+[island.webb_tract.breach]
+# DWR's node nearest the breach, on the San Joaquin (channels 43, 44 and 328), 476 m from the 1980 break (DWR's grid, ref:dwr2026dsm2grid).
+node = 39
+width_m = { value = 91.44, source = "ref:dwr2009jonestract", note = "FDMR's choice: as Jones Tract's 300-foot breach; none sourced for this island" }
+invert_m = { value = -5.93, source = "ref:usgs3dep_image", note = "at the island's floor, as Jones Tract's" }
+coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
+open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "FDMR's choice, as Jones Tract's" }
+
+# Bacon Island, in the central Delta, west of Jones Tract across Middle River:
+# Middle River on its east, Santa Fe Cut on its south, Old River on its west,
+# Connection Slough on its north (ref:swrcb2001d1643). About 5,625 acres, its
+# reclamation district's (ref:sjlafco_rd2028). No source ranks a breach site:
+# the breach is on its east levee on Middle River, halfway along it (FDMR's
+# choice), the channel the 2004 Jones Tract breach opened to.
+#
+# Its area against level: 3DEP's bare earth (ref:usgs3dep_image, about 3.3 m
+# cells), the ground joined to seeds on the island below +1 m NAVD88 without
+# crossing NHD's mapped water or DWR's channels, each cell's area counted at
+# its height (tools/validation/breach_sites/hypsometry.py, 1 Dec 2026). The
+# first level is the 1st percentile of the ground, not its lowest cell
+# (drains and pits), and carries 1% of the area. 
+#
+# Its breach: no source gives one for this island. Like Jones Tract's, 300 ft
+# wide (91.44 m, the 2004 breach, ref:dwr2009jonestract), its bottom at the
+# floor, DWR's weir coefficient for its own breached levees (0.4,
+# ref:dwr2026dsm2input), opening over an hour: FDMR's choices, one breach
+# shape for every island until one is sourced.
+# At +1 m it holds 5,441 acres against the sourced 5,625; 75,900 acre-feet
+# below 0 m. 15% of its ground was flooded fields when the lidar was flown
+# (flat at -5.07 and -4.89 m): their beds are lower by an unknown depth, about
+# 1% of the volume at 0.3 m.
+[island.bacon_island]
+name = "Bacon Island"
+area_m2 = { value = 22020907.0, source = "ref:usgs3dep_image", note = "below +1 m NAVD88; about 5,625 acres published (ref:sjlafco_rd2028)" }
+floor_m = { value = -5.68, source = "ref:usgs3dep_image", note = "the 1st percentile of its ground; mean -4.25 m" }
+levels_m = [
+  -5.68, -5.58, -5.51, -5.41, -5.31, -5.23, -5.15, -5.07, -5.06, -4.89, -4.70, -4.53, -4.42, -4.33, -4.26,
+  -4.17, -4.07, -3.96, -3.83, -3.66, -3.48, -3.20, -2.68, -1.79, -0.70, 0.00, 1.00,
+]
+areas_m2 = [
+  212143, 441610, 670154, 1122596, 1679271, 2226423, 2750197, 4259404, 4317531, 5259752, 7682800, 8809065,
+  9893826, 11002302, 12247254, 13173115, 14287393, 15413322, 16498466, 17643130, 18706129, 19819687,
+  20920718, 21468745, 21801466, 21910811, 22020907,
+]
+centre = { lon = -121.548, lat = 37.989, source = "ref:usgs_gnis", note = "between its GNIS label points" }
+
+[island.bacon_island.breach]
+# DWR's node nearest the breach, on Middle River (channels 149, 150 and 179), 217 m from the levee halfway along the east side (DWR's grid, ref:dwr2026dsm2grid).
+node = 125
+width_m = { value = 91.44, source = "ref:dwr2009jonestract", note = "FDMR's choice: as Jones Tract's 300-foot breach; none sourced for this island" }
+invert_m = { value = -5.68, source = "ref:usgs3dep_image", note = "at the island's floor, as Jones Tract's" }
+coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
+open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "FDMR's choice, as Jones Tract's" }

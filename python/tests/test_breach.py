@@ -76,11 +76,68 @@ def test_the_rule_opens_the_breach_at_its_time_over_its_ramp(tmp_path):
     assert coef.value == pytest.approx(0.4)
 
 
+def _run_rules(tmp_path: Path, b: breach.Breach, steps: int, start: int):
+    """The breach's rules run as our driver runs them, every 5 minutes from
+    `start`; yields (time, coefficient to the node, width in m) after each step."""
+    (tmp_path / "hydro.inp").write_text("GRID\nEND\n\nINITIAL_CONDITION\nEND\n\nOPERATION\nEND\n", encoding="utf-8")
+    breach.add(tmp_path, ["hydro.inp"], [b])
+    inputs = driver.read(tmp_path / "hydro.inp")
+    (dev,) = inputs.rows("GATE_WEIR_DEVICE")
+
+    class Model:
+        time, dt = start, 300
+
+        def has(self, kind, x):
+            return True
+
+    V = oprule.Variable
+    g = f"{b.name}_breach"
+    v = {("gate_coef", g, "breach", d): V("coef", 0.0, False) for d in ("to_node", "from_node")}
+    v[("gate_install", g)] = V("install", 1.0, False)
+    w0 = float(dev["WIDTH"])
+    v[("gate_width", g, "breach")] = V("width", w0, True, oprule.const(w0))
+    m = Model()
+    rules = oprule.Rules(v, m)
+    for r in inputs.rows("OPERATING_RULE"):
+        rules.add(r["NAME"], r["ACTION"], r["TRIGGER"])
+    for _ in range(steps):
+        m.time += m.dt
+        rules.before_step()
+        rules.after_step()
+        yield m.time, v[("gate_coef", g, "breach", "to_node")].value, v[("gate_width", g, "breach")].value * FT
+
+
+def test_a_widening_breach_opens_narrow_and_widens_to_its_width(tmp_path):
+    # #159: opens 20 m wide at its time and widens to 100 m over three hours.
+    b = breach.Breach("w", (-4.0,), (2.5e7,), 120, 100.0, -2.0, 0.4, T, 60, start_width_m=20.0, widen_min=180)
+    seen = list(_run_rules(tmp_path, b, 60, T - 900))
+    before = [w for t, _, w in seen if t <= T]
+    assert before and all(w == pytest.approx(20.0, abs=1e-3) for w in before)  # its starting width in the table
+    mid = next(w for t, _, w in seen if t >= T + 90 * 60 + 300)
+    assert 40.0 < mid < 80.0  # half way, roughly
+    t_end, cf_end, w_end = seen[-1]
+    assert t_end > T + 3 * 3600 and w_end == pytest.approx(100.0, abs=1e-2) and cf_end == pytest.approx(0.4)
+
+
+def test_a_breach_shut_again_closes_at_its_time(tmp_path):
+    # #158: the 2004 breach was shut on 30 June; here three hours after it opens.
+    b = breach.Breach("s", (-4.0,), (2.5e7,), 120, 100.0, -2.0, 0.4, T, 60, closes=T + 3 * 3600)
+    seen = list(_run_rules(tmp_path, b, 60, T - 900))
+    assert max(cf for _, cf, _ in seen) == pytest.approx(0.4)
+    assert [cf for t, cf, _ in seen if t > T + 3 * 3600 + 300] and all(cf == 0.0 for t, cf, _ in seen if t > T + 3 * 3600 + 300)
+    text = (tmp_path / "hydro.inp").read_text(encoding="utf-8")
+    assert "whatif" in text and len(driver.read(tmp_path / "hydro.inp").rows("OPERATING_RULE")) == 2
+
+
 def test_a_bad_breach_is_refused():
     with pytest.raises(ValueError, match="invert"):
         breach.tables([breach.Breach("x", (-4.0,), (1e6,), 1, 10.0, -5.0, 0.4, T)])
     with pytest.raises(ValueError, match="rise"):
         breach.tables([breach.Breach("x", (-4.0, -5.0), (1e6, 2e6), 1, 10.0, -3.0, 0.4, T)])
+    with pytest.raises(ValueError, match="narrower"):
+        breach.tables([breach.Breach("x", (-4.0,), (1e6,), 1, 10.0, -3.0, 0.4, T, start_width_m=20.0, widen_min=60)])
+    with pytest.raises(ValueError, match="shut before"):
+        breach.tables([breach.Breach("x", (-4.0,), (1e6,), 1, 10.0, -3.0, 0.4, T, closes=T + 600)])
 
 
 def test_on_our_solver_the_island_fills_through_the_breach_then_follows_the_tide():

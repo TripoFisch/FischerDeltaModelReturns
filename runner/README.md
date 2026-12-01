@@ -155,9 +155,32 @@ is set, every request is refused (403). The service reads the hash on every
 request, so a new key works at once.
 
 Breach sites are the region's `islands.toml` (Jones Tract, as DWR ran its
-2004 flood); a release can be changed on any river reach that does not join
-another river reach (the Sacramento from Keswick: its change is carried on
-into the Delta at Freeport). The newest ten what-ifs are kept per region.
+2004 flood, and the islands added in #157) and, for a river's levee, its
+`river_breaches.toml` (#159, a rough guide). A release can be changed on any
+river reach with a release gauge: a reach that joins another river carries
+its change on into it (#159), so the American's, the Feather's and the
+Yuba's reach the Sacramento and the Delta at Freeport. The newest ten
+what-ifs are kept per region.
+
+**The visitors' menu and spare-time runs (#159).** The region's
+`whatif_menu.toml` lists ready-made what-ifs, served at
+`/runner/whatif/menu/<region>` and shown in the viewer's "What-ifs" group.
+One run per item per 6-hourly period, shared by whoever asks. Visitors cannot
+start one while `visitors_may_ask` is false (the owner's #131 decision); the
+owner's key can. With nothing waiting, the worker runs the next item in
+spare time once the host has been quiet (under a quarter of its processors
+in use for 30 minutes, `[spare]`): each 5-minute turn samples `/proc/stat`
+into `/srv/fdmr-data/whatif/load.json`. Inside CT 705, check once that this
+is the whole host's use and not only the container's:
+
+```sh
+cd ~/fdmr/python && FDMR_DATA=/srv/fdmr-data ~/venv/bin/python -m fdmr_runner.whatif quiet
+```
+
+and compare its share with the host's own (`top` on the Proxmox host at the
+same moment). If it reads only the container, the spare-time runs start
+whenever the container is quiet; set `[spare] enabled = false` until a host
+reading is wired in.
 
 ## Every update
 
