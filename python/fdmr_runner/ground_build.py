@@ -24,21 +24,49 @@ from pathlib import Path
 import numpy as np
 
 from fdmr_adapters import usgs3dep
-from fdmr_plugins.flooded import Ground, square_cells
-from fdmr_plugins.flooded.ground import block_json, build_area, config, mapped_water, network_channels, network_channels_from_study
+from fdmr_plugins.flooded import Ground, network_water, square_cells, water_mask
+from fdmr_plugins.flooded.ground import block_json, build_area, config, network_channels, network_channels_from_study
 
-CELL_DEG = 0.0001  # ground cells, degrees of latitude (about 11 m), the ground under each block cell and bank
+# Ground cells, degrees of latitude (about 3.3 m), the ground under each block cell and bank. A levee's crest is a
+# few metres wide: on 11 m cells (0.0001) four of New Hope Tract's crests read 0.8 to 1.4 m below 3DEP's own at 1 m,
+# on 3.3 m cells within 0.05 m (checked 30 Nov 2026 at 38.206 N 121.48 W, 38.1955 N, 38.200 N and 121.44 W).
+CELL_DEG = 0.00003
 GROUND = {"usgs3dep": (usgs3dep.grid, "USGS 3DEP (ref:usgs3dep_image)")}  # ground.toml `ground`: the bare-earth source
-WATER = {"nhd": "USGS NHD High Resolution's mapped water (ref:nhd)", "top10nl": "Kadaster's TOP10NL water (ref:pdok_top10nl)"}
 
 
-def ground_grid(box: tuple, get=None, source: str = "usgs3dep") -> Ground:
+def _nhd(box: tuple) -> list:
+    from fdmr_adapters import nhd
+
+    return [rings for _, rings in nhd.water_areas(box)]
+
+
+def _top10nl(box: tuple) -> list:
+    from fdmr_adapters import top10nl
+
+    return [p["rings"] for p in top10nl.water(box)]
+
+
+# ground.toml `water`: where the region's open water is mapped as outlines, a function of a box giving polygons
+# (each a list of rings of (lon, lat), outline first), and its source.
+WATER = {"nhd": (_nhd, "USGS NHD High Resolution's mapped water (ref:nhd)"),
+         "top10nl": (_top10nl, "Kadaster's TOP10NL water (ref:pdok_top10nl)")}
+
+
+def mapped_water(source: str, ground: Ground, channels: list, box: tuple) -> np.ndarray:
+    """The network's mapped water on the ground's cells: the source's open
+    water over the box, the pieces reaching the network's channels."""
+    if source not in WATER:
+        raise SystemExit(f"ground.toml water = {source!r}: not one of {sorted(WATER)}")
+    return network_water(ground, water_mask(ground, WATER[source][0](box)), channels)
+
+
+def ground_grid(box: tuple, get=None, source: str = "usgs3dep", tiles: Path | None = None) -> Ground:
     """The ground over a box (west, south, east, north) on cells square at its middle latitude."""
     dlon, dlat = square_cells(CELL_DEG, (box[1] + box[3]) / 2)
     cols, rows = round((box[2] - box[0]) / dlon), round((box[3] - box[1]) / dlat)
     bbox = (box[0], box[3] - rows * dlat, box[0] + cols * dlon, box[3])
     fetch = GROUND[source][0]
-    z = fetch(bbox, (dlon, dlat), **({"get": get} if get else {}))
+    z = fetch(bbox, (dlon, dlat), **({"get": get} if get else {}), **({"tiles": tiles} if tiles else {}))
     return Ground(z, box[0], box[3], dlon, dlat)
 
 
@@ -69,18 +97,18 @@ def main(argv: list[str] | None = None) -> int:
         if a.only and area["name"] not in a.only:
             continue
         box = tuple(area["box"])
-        cache = a.work / f"{area['name']}.npy" if a.work else None
+        cache = a.work / ("ground_" + "_".join(f"{v:.5f}" for v in box) + ".npy") if a.work else None  # areas sharing a box share it
         if cache and cache.exists():
             dlon, dlat = square_cells(CELL_DEG, (box[1] + box[3]) / 2)
             g = Ground(np.load(cache), box[0], box[3], dlon, dlat)
         else:
-            g = ground_grid(box, source=source)
+            g = ground_grid(box, source=source, tiles=a.work / "tiles" if a.work else None)
             if cache:
                 cache.parent.mkdir(parents=True, exist_ok=True)
                 np.save(cache, g.z)
-        water = mapped_water(cfg, g, channels, box) if cfg.get("water") else None
+        water = mapped_water(cfg["water"], g, channels, box) if cfg.get("water") else None
         b = build_area(area, channels, g, water)
-        sources = GROUND[source][1] + (f", {WATER[cfg['water']]}" if water is not None else "") + " and the network's channels"
+        sources = GROUND[source][1] + (f", {WATER[cfg['water']][1]}" if water is not None else "") + " and the network's channels"
         out = out_dir / f"{area['name']}.json"
         out.write_text(json.dumps(block_json(b, area, sources), separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
         print(f"{area['name']}: " + "; ".join(b.assumptions), flush=True)

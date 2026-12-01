@@ -29,6 +29,7 @@ The network run (network.py) gives each face its own node's level.
     python check.py [--water FILE]   run, score against the radar if given, print
     python check.py --write [--water FILE]   and write results.json
     python check.py --check          fail if results.json is not what the model gives now
+    python check.py --negative       every other area on the same stage: write negative.json (#164)
 """
 
 from __future__ import annotations
@@ -47,12 +48,14 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 
 from fdmr_adapters.cdec import BASE, to_utc  # noqa: E402
-from fdmr_plugins.flooded import KX, KY  # noqa: E402
+from fdmr_plugins.flooded import KY, metres_per_lon  # noqa: E402
 from fdmr_plugins.flooded.ground import load  # noqa: E402
 
 FT = 0.3048
 AREA = "mccormack_williamson"
 STATION = "BEN"
+# CDEC's stage stations read here; both on a zero datum of 0.0 ft NAVD88 (CDEC station pages, read 30 Nov 2026).
+NAMES = {"BEN": "Mokelumne River at Benson's Ferry", "MCC": "Cosumnes River at McConnell"}
 START, END = "2025-01-20", "2025-03-16"  # the run; February's flood with a fortnight either side
 DT = 300.0
 STAGE = HERE / "stage_ben.json"
@@ -63,17 +66,17 @@ def utc(s: str) -> int:
     return int(datetime.fromisoformat(s).replace(tzinfo=timezone.utc).timestamp())
 
 
-def fetch(start: str = START, end: str = END, path: Path = STAGE) -> None:
-    """Benson's Ferry's hourly stage over [start, end] into `path`."""
-    q = urlencode({"Stations": STATION, "SensorNums": 1, "dur_code": "H", "Start": start, "End": end})
+def fetch(start: str = START, end: str = END, path: Path = STAGE, station: str = STATION) -> None:
+    """A CDEC station's hourly stage over [start, end] into `path` (Benson's Ferry's by default)."""
+    q = urlencode({"Stations": station, "SensorNums": 1, "dur_code": "H", "Start": start, "End": end})
     with urllib.request.urlopen(f"{BASE}?{q}", timeout=120) as r:
         rows = json.load(r)
     vals = [[to_utc(r["date"]), round(r["value"] * FT, 4)] for r in rows
             if r.get("value") is not None and r["value"] > -9000 and (r.get("units") or "").strip() == "FEET"]
     path.write_text(json.dumps({
-        "about": "Mokelumne River at Benson's Ferry (CDEC BEN, sensor 1, river stage, hourly), m on NAVD88 "
+        "about": f"{NAMES[station]} (CDEC {station}, sensor 1, river stage, hourly), m on NAVD88 "
                  "(CDEC: zero datum 0.0 ft NAVD 88), read " + datetime.now(timezone.utc).strftime("%d %b %Y") +
-                 " from CDEC (ref:cdec). Times s since 1970 UTC.", "station": STATION, "values": vals}) + "\n", encoding="utf-8")
+                 " from CDEC (ref:cdec). Times s since 1970 UTC.", "station": station, "values": vals}) + "\n", encoding="utf-8")
     print(f"{len(vals)} readings written to {path.name}")
 
 
@@ -95,10 +98,11 @@ def flooded_cells(bed: np.ndarray, dx: float, volume: float) -> tuple[float, np.
     return level, wet & (np.nan_to_num(bed, nan=np.inf) < level)
 
 
-def run_block() -> dict:
+def run_block(area: str = AREA) -> dict:
+    """The area's block alone, every bank face on Benson's Ferry's measured stage."""
     import fdmr_py
 
-    name, block = next((n, b) for n, b in load(ROOT / "regions/sf-bay-delta") if n == AREA)
+    name, block = next((n, b) for n, b in load(ROOT / "regions/sf-bay-delta") if n == area)
     st = json.loads(STAGE.read_text(encoding="utf-8"))["values"]
     ts, zs = np.array([v[0] for v in st], float), np.array([v[1] for v in st], float)
     t0, t1 = utc(START) + 8 * 3600, utc(END)  # the gauge's first whole day, PST
@@ -134,7 +138,8 @@ def radar_cells(block, water_file: Path) -> list[dict]:
     ys = float(d["y0"]) - (np.arange(rows) + 0.5) * float(d["dx"])
     ee, nn = np.meshgrid(xs, ys)
     lon, lat = lonlat_from_utm(ee, nn, int(d["zone"]))
-    ci = np.floor((lon - block.lon0) * KX / block.dx).astype(int)
+    kx = metres_per_lon(block.lat0 + block.ny * block.dx / KY / 2)
+    ci = np.floor((lon - block.lon0) * kx / block.dx).astype(int)
     cj = np.floor((lat - block.lat0) * KY / block.dx).astype(int)
     inside = (ci >= 0) & (ci < block.nx) & (cj >= 0) & (cj < block.ny)
     cell = np.where(inside, cj * block.nx + ci, -1)
@@ -210,9 +215,31 @@ def table(res: dict) -> str:
     return "\n".join(lines)
 
 
+def negative() -> list[dict]:
+    """The negative check (#164): every area but McCormack-Williamson Tract,
+    each bank face on Benson's Ferry's stage, February 2025. The radar saw
+    none of them flood over a bank, so none should take water. Benson's
+    Ferry stands at the head of these tracts: their nodes downstream stood
+    lower, so this is the harder test."""
+    out = []
+    for name, _ in load(ROOT / "regions/sf-bay-delta"):
+        if name == AREA:
+            continue
+        hours = run_block(name)["hours"]
+        peak = max(hours, key=lambda h: h["volume_m3"])
+        out.append({"area": name, "peak_m3": peak["volume_m3"], "peak_wet_km2": peak["wet_km2"],
+                    "peak_on": datetime.fromtimestamp(peak["t"], timezone.utc).isoformat()})
+        print(out[-1], flush=True)
+    return out
+
+
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--fetch"]:
         fetch()
+        return 0
+    if argv[:1] == ["--negative"]:
+        res = negative()
+        (HERE / "negative.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
         return 0
     water = Path(argv[argv.index("--water") + 1]) if "--water" in argv else None
     if "--check" in argv:

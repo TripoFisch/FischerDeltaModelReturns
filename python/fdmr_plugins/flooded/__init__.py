@@ -549,8 +549,10 @@ def ground_block(ground: Ground, area: np.ndarray, channels: list, dx: float, ma
                         # Each line is followed INTO_WATER_M into the water, since a mapped
                         # outline can cover a levee's water side or its crest.
                         for k, ((r, c), ok) in enumerate(zip(strip_all, inside)):
-                            if ok and np.isfinite(zs[r, c]):
+                            if ok and np.isfinite(zs[r, c]) and not (path_top[k] == -np.inf and wet[r, c]):
                                 path_top[k] = max(path_top[k], zs[r, c])
+                            elif path_top[k] == -np.inf:
+                                path_top[k] = np.nan  # a line starting on the water crosses no bank: not one
                         on = [(r, c) for r, c in strip if wet[r, c] and not ar[r, c]]
                         if into is None and 2 * len(on) > len(strip):
                             into, hit = into_steps, on[len(on) // 2]
@@ -558,7 +560,7 @@ def ground_block(ground: Ground, area: np.ndarray, channels: list, dx: float, ma
                             into -= 1
                             if into < 0:
                                 reached = [k for k, ((r, c), ok) in enumerate(zip(strip_all, inside))
-                                           if ok and wet[r, c] and np.isfinite(path_top[k])]
+                                           if ok and wet[r, c] and np.isfinite(path_top[k]) and path_top[k] > -np.inf]
                                 if reached:
                                     crest = float(min(path_top[k] for k in reached))
                                 else:

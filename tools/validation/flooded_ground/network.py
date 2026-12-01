@@ -1,37 +1,43 @@
-"""Flooded ground in the Delta's network, February and March 2024 (#125): our
-solver on DWR's historical inputs, once without the ground beside the water
-and once with it (regions/sf-bay-delta/ground.toml), and what changes
-downstream.
+"""Flooded ground and the Cosumnes in the Delta's network, February and
+March 2024 (#125, #164, #175): our solver on DWR's historical inputs, as
+DWR's network is and with what this folder adds to it, and what changes at
+Benson's Ferry and downstream.
 
 The period. DWR's historical inputs (ref:dwr2026dsm2input) run from September
 2014 to December 2024, so February 2025's flood, which check.py drives the
 tract through on the measured stage, is past them. A run on them stopped at
 once, on a daily island diversion that held no values (29 Nov 2026). This
 run is the flood of 2024 instead, the latest inside the inputs and the
-nearest in size to February 2025's. Benson's Ferry rose over the tract's weir
-three times: to 2.5 m on 7 February, 2.8 m on 21 February and 3.3 m on
-4 March (February 2025: 3.7 m). It is before the radar's maps begin (August
-2024), so the network run is not scored against them; check.py is.
+nearest in size to February 2025's. Benson's Ferry rose three times: to
+2.5 m on 7 February, 2.8 m on 21 February and 3.3 m on 4 March (February
+2025: 3.7 m). It is before the radar's maps begin (August 2024), so the
+network run is not scored against them; check.py is.
 
 1. A run folder of DWR's historical study for 15 January to 21 March 2024,
    built as the experiments build theirs (fdmr_runner.experiment); HYDRO is
    not run.
 2. Our solver from DWR's inputs through the DSM2 driver (#126), DWR's gates
-   operated by DWR's rules on our own water: once as DWR's network is, once
-   with each area of ground added as a flooded-area block on its banks
-   (fdmr_plugins.tidal_network.add_ground), each bank face on its own node's
-   level.
-3. Reported: the ground's water (held, and in and out over its banks), our
-   level at the weir's node against Benson's Ferry's measured stage
-   (stage_ben_2024.json, written by `python network.py --fetch`), and each
-   channel's daily net flow with the ground against without: the channels
-   whose flow changed most.
+   operated by DWR's rules on our own water, as each of RUNS:
+   - "dwr": DWR's network as it is;
+   - "ground": with each area of ground beside the network as a
+     flooded-area block on its banks (regions/<id>/ground.toml,
+     fdmr_plugins.tidal_network.add_ground), each bank face on its own
+     node's level;
+   - "river": with the Cosumnes carried from Michigan Bar, where DWR's
+     inflow is measured, to node 446 as channels of our solver
+     (regions/<id>/river_channels.toml, fdmr_plugins.tidal_network.add_river);
+   - "river+ground": both.
+3. Reported for each: our level at Benson's Ferry's node against its
+   measured stage (stage_ben_2024.json, `python network.py --fetch`) and,
+   with the river, at McConnell against CDEC MCC (stage_mcc_2024.json); the
+   ground's water (held, and in and out over its banks); and against "dwr",
+   the channels whose daily net flow changed most.
 
-On the runner (it needs DWR's DSM2 tools and inputs), from python/; about 30
-minutes and 4 GB:
+On the runner (it needs DWR's DSM2 tools and inputs), from python/; see
+README.md for the time and memory:
 
-    python ../tools/validation/flooded_ground/network.py ../regions/sf-bay-delta \
-        --work /srv/fdmr-data/scratch/flooded-125 --json /tmp/network_125.json
+    python ../tools/validation/flooded_ground/network.py ../regions/sf-bay-delta \\
+        --work /srv/fdmr-data/scratch/flooded-125 --json /tmp/network_175.json [--runs dwr river ...]
 """
 
 from __future__ import annotations
@@ -53,7 +59,7 @@ from fdmr_plugins import tidal_network  # noqa: E402
 from fdmr_plugins.dsm2 import driver, study  # noqa: E402
 from fdmr_plugins.dsm2.fields import interval_s as step_of  # noqa: E402
 from fdmr_plugins.flooded.ground import load as load_ground  # noqa: E402
-from fdmr_runner import experiment  # noqa: E402
+from fdmr_runner import experiment, river_channels  # noqa: E402
 
 import check  # noqa: E402  (this folder's)
 
@@ -61,7 +67,9 @@ DAY = 86_400
 START, END = "2024-01-15", "2024-03-22"  # the run, [START, END), whole PST days
 INPUTS_END = "2025-01-01"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)
 STAGE = HERE / "stage_ben_2024.json"  # Benson's Ferry over the run (check.fetch)
+STAGE_MCC = HERE / "stage_mcc_2024.json"  # McConnell over the run (check.fetch, station MCC)
 WEIR_NODE = 257  # the Mokelumne below the Cosumnes, where Benson's Ferry stands
+RUNS = ("dwr", "ground", "river", "river+ground")
 
 
 def settings(region: Path) -> study.RunSettings:
@@ -87,14 +95,51 @@ def daily_net(q: np.ndarray, t0: int, dt: float) -> dict:
     return out
 
 
+def against(path: Path, times: np.ndarray, model: np.ndarray) -> dict:
+    """Our level against a gauge's measured stage over the times it covers."""
+    st = json.loads(path.read_text(encoding="utf-8"))["values"]
+    ts, zs = np.array([v[0] for v in st], float), np.array([v[1] for v in st], float)
+    sel = (times >= ts[0]) & (times <= ts[-1])
+    m, o = model[sel], np.interp(times[sel], ts, zs)
+    when = lambda a: datetime.fromtimestamp(int(times[sel][a.argmax()]), timezone.utc).isoformat()  # noqa: E731
+    return {"bias_m": round(float(np.mean(m - o)), 3), "rmse_m": round(float(np.sqrt(np.mean((m - o) ** 2))), 3),
+            "peak_model_m": round(float(m.max()), 3), "peak_model_at": when(m),
+            "peak_measured_m": round(float(o.max()), 3), "peak_measured_at": when(o)}
+
+
+def ground_record(e: np.ndarray, ground: list, start: int, dt: float, steps: int) -> list:
+    """Each area's water: the last elements, each its breach flows then the water held."""
+    areas, off = [], e.shape[1]
+    times = start + dt * np.arange(1, steps + 1)
+    hourly = slice(int(3600 // dt) - 1, None, int(3600 // dt))
+    for name, block in reversed(ground):
+        k = len(block.breaches)
+        off -= k + 1
+        held = e[:, off + k]
+        inflow = e[:, off:off + k].sum(axis=1)
+        bed = np.array(block.bed, float)
+        daily = {}
+        for tt, v in list(zip(times[hourly], held[hourly]))[23::24]:
+            _, wet = check.flooded_cells(bed, block.dx, float(v))
+            day = datetime.fromtimestamp(int(tt) - 8 * 3600 - 1, timezone.utc).strftime("%Y-%m-%d")
+            daily[day] = {"volume_m3": round(float(v)), "wet_km2": round(wet.sum() * block.dx ** 2 / 1e6, 3)}
+        areas.append({"name": name, "peak_m3": round(float(held.max())),
+                      "peak_on": datetime.fromtimestamp(int(times[held.argmax()]), timezone.utc).isoformat(),
+                      "inflow_peak_m3s": round(float(inflow.max()), 1), "outflow_peak_m3s": round(float(-inflow.min()), 1),
+                      "budget_m3": round(float(held[-1] - held[0] - dt * inflow[1:].sum())), "daily": daily})
+    return list(reversed(areas))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     if (sys.argv[1:] if argv is None else argv)[:1] == ["--fetch"]:
         check.fetch(START, END, STAGE)
+        check.fetch(START, END, STAGE_MCC, station="MCC")
         return 0
     ap.add_argument("region", type=Path)
     ap.add_argument("--work", type=Path, required=True)
     ap.add_argument("--json", type=Path, required=True)
+    ap.add_argument("--runs", nargs="*", default=list(RUNS), choices=RUNS)
     a = ap.parse_args(argv)
     if END >= INPUTS_END:  # study.build reads a day past the run's end too
         sys.exit(f"the run ends {END}, past DWR's historical inputs (to {INPUTS_END})")
@@ -108,75 +153,62 @@ def main(argv: list[str] | None = None) -> int:
     inputs = driver.read(run_dir / "hydro.inp")
     dt = step_of(inputs.scalar("hydro_time_step"))
     steps = (end - start) // dt
+    times = start + dt * np.arange(1, steps + 1)
     clock["build"] = round(time.time() - t)
 
-    runs = {}
     ground = load_ground(a.region)
-    for label in ("without", "with"):
+    rivers = river_channels.load(a.region)
+    out = {"run": [START, END], "step_s": dt, "seconds": clock, "runs": {}}
+    daily = {}
+    for label in a.runs:
         t = time.time()
         d = driver.drive(inputs, start, steps, s.tool)
         notes = []
-        if label == "with":
+        if "river" in label:
+            for r in rivers:
+                notes += tidal_network.add_river(d.net_op, d.run_op, r)
+        if "ground" in label:
             for name, block in ground:
                 notes += tidal_network.add_ground(d.net_op, d.run_op, block, name)
         z, q, e = driver.run(d)
-        runs[label] = {"z": z, "q": q, "e": e, "net": d.net_op, "notes": notes}
         clock[label] = round(time.time() - t)
-        print(f"{label}: {clock[label]} s", flush=True)
+        ids = list(d.net_op.node_ids)
+        rec = {"notes": notes, "benson": against(STAGE, times, z[:, ids.index(WEIR_NODE)])}
+        if "river" in label and STAGE_MCC.exists():
+            for r in rivers:
+                for g in r.get("gauges", []):
+                    rec[f"{r['reach']}_{g}"] = against(STAGE_MCC, times, z[:, ids.index(("river", r["reach"], g))])
+        if "river" in label:
+            for r in rivers:
+                mouth = q[:, [k for k, cid in enumerate(d.net_op.channel_ids) if cid == ("river", r["reach"], r["node"])][0], 1]
+                rec[f"{r['reach']}_into_{r['node']}"] = {
+                    "peak_m3s": round(float(mouth.max()), 1),
+                    "peak_at": datetime.fromtimestamp(int(times[mouth.argmax()]), timezone.utc).isoformat()}
+        if "ground" in label:
+            rec["ground"] = ground_record(e, ground, start, dt, steps)
+        daily[label] = (daily_net(q, start, dt), list(d.net_op.channel_ids))
+        out["runs"][label] = rec
+        print(f"{label}: {clock[label]} s; Benson's Ferry {rec['benson']}", flush=True)
 
-    net = runs["with"]["net"]
-    chan_ids = list(net.channel_ids)
-    without, with_ = daily_net(runs["without"]["q"], start, dt), daily_net(runs["with"]["q"], start, dt)
-    days = sorted(set(without) & set(with_))
-    diff = np.array([with_[d] - without[d] for d in days])
-    worst = np.argsort(-np.abs(diff).max(axis=0))[:12]
-    changed = [{"channel": int(chan_ids[c]), "largest_daily_change_m3s": round(float(diff[np.abs(diff[:, c]).argmax(), c]), 2),
-                "on": days[int(np.abs(diff[:, c]).argmax())],
-                "mean_without_m3s": round(float(np.mean([without[d][c] for d in days])), 2)} for c in worst]
-
-    # The ground's water, per area: the last elements, each its breach flows then the water held.
-    e1 = runs["with"]["e"]
-    areas, off = [], e1.shape[1]
-    for name, block in reversed(ground):
-        k = len(block.breaches)
-        off -= k + 1
-        held = e1[:, off + k]
-        inflow = e1[:, off:off + k].sum(axis=1)
-        hourly = slice(int(3600 // dt) - 1, None, int(3600 // dt))
-        times = start + dt * np.arange(1, steps + 1)
-        hours = []
-        bed = np.array(block.bed, float)
-        for tt, v in zip(times[hourly], held[hourly]):
-            lev, wet = check.flooded_cells(bed, block.dx, float(v))
-            hours.append({"t": int(tt), "stage_m": None, "volume_m3": round(float(v)), "level_m": round(lev, 3),
-                          "wet_km2": round(wet.sum() * block.dx ** 2 / 1e6, 3), "wet": wet})
-        rec = {"name": name, "peak_m3": round(float(held.max())), "peak_on": datetime.fromtimestamp(int(times[held.argmax()]), timezone.utc).isoformat(),
-               "inflow_peak_m3s": round(float(inflow.max()), 1), "outflow_peak_m3s": round(float(-inflow.min()), 1),
-               "budget_m3": round(float(held[-1] - held[0] - dt * inflow[1:].sum())),
-               # At each PST day's end, by the day it ends.
-               "daily": {datetime.fromtimestamp(h["t"] - 8 * 3600 - 1, timezone.utc).strftime("%Y-%m-%d"):
-                         {"volume_m3": h["volume_m3"], "wet_km2": h["wet_km2"]} for h in hours[23::24]}}
-        areas.append(rec)
-
-    # Our level at the weir's node against Benson's Ferry's measured stage.
-    node = list(net.node_ids).index(WEIR_NODE)
-    st = json.loads(STAGE.read_text(encoding="utf-8"))["values"]
-    ts, zs = np.array([v[0] for v in st], float), np.array([v[1] for v in st], float)
-    times = start + dt * np.arange(1, steps + 1)
-    sel = (times >= ts[0]) & (times <= ts[-1])
-    level = {}
-    for label in ("without", "with"):
-        m = runs[label]["z"][sel, node]
-        o = np.interp(times[sel], ts, zs)
-        level[label] = {"bias_m": round(float(np.mean(m - o)), 3), "rmse_m": round(float(np.sqrt(np.mean((m - o) ** 2))), 3),
-                        "peak_model_m": round(float(m.max()), 3), "peak_measured_m": round(float(o.max()), 3)}
-
-    out = {"run": [START, END], "step_s": dt, "seconds": clock, "ground": areas, "notes": runs["with"]["notes"],
-           "level_at_weir_node": level, "channels_changed_most": changed}
-    a.json.write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8")
-    print(json.dumps({k: v for k, v in out.items() if k != "ground"}, indent=1, default=float))
-    for r in areas:
-        print({k: v for k, v in r.items() if k != "daily"})
+    # Against DWR's network: the channels (DWR's own, which come first) whose daily flow changed most.
+    if "dwr" in daily:
+        base, ids = daily["dwr"]
+        n = len(ids)
+        for label, (d1, _) in daily.items():
+            if label == "dwr":
+                continue
+            days = sorted(set(base) & set(d1))
+            diff = np.array([d1[k][:n] - base[k] for k in days])
+            worst = np.argsort(-np.abs(diff).max(axis=0))[:12]
+            out["runs"][label]["channels_changed_most"] = [
+                {"channel": ids[c] if not isinstance(ids[c], np.integer) else int(ids[c]),
+                 "largest_daily_change_m3s": round(float(diff[np.abs(diff[:, c]).argmax(), c]), 2),
+                 "on": days[int(np.abs(diff[:, c]).argmax())],
+                 "mean_dwr_m3s": round(float(np.mean([base[k][c] for k in days])), 2)} for c in worst]
+    a.json.write_text(json.dumps(out, indent=1, default=lambda v: v.item() if hasattr(v, "item") else str(v)) + "\n",
+                      encoding="utf-8")
+    print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk not in ("ground", "notes", "channels_changed_most")}
+                      for k, v in out["runs"].items()}, indent=1, default=str))
     return 0
 
 

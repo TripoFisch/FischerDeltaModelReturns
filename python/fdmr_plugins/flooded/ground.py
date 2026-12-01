@@ -25,27 +25,8 @@ from pathlib import Path
 
 import numpy as np
 
-from . import Block, Ground, area_from_seed, ground_block, network_water, river_cells, water_mask
+from . import Block, Ground, area_from_seed, ground_block, river_cells
 
-# Where a region's open water is mapped as outlines (ground.toml `water`), by source: a function of a box
-# (west, south, east, north) giving polygons, each a list of rings of (lon, lat), outline first.
-# - "nhd": USGS NHD High Resolution's rivers, canals, bays, lakes and reservoirs (fdmr_adapters.nhd, ref:nhd);
-# - "top10nl": Kadaster's TOP10NL running water (fdmr_adapters.top10nl, ref:pdok_top10nl).
-
-
-def _nhd(box: tuple) -> list:
-    from fdmr_adapters import nhd
-
-    return [rings for _, rings in nhd.water_areas(box)]
-
-
-def _top10nl(box: tuple) -> list:
-    from fdmr_adapters import top10nl
-
-    return [p["rings"] for p in top10nl.water(box)]
-
-
-MAPPED_WATER = {"nhd": _nhd, "top10nl": _top10nl}
 
 def config(region_dir: Path) -> dict | None:
     p = Path(region_dir) / "ground.toml"
@@ -95,15 +76,6 @@ def build_area(a: dict, channels: list[dict], ground: Ground, water: np.ndarray 
     area = area_from_seed(ground, river, tuple(a["seed"]), a["top"])
     return ground_block(ground, area, channels, a["dx"], a["manning"], name=a["name"], water=water)
 
-
-def mapped_water(cfg: dict, ground: Ground, channels: list[dict], box: tuple) -> np.ndarray:
-    """The network's mapped water on the ground's cells: the region's mapped
-    open water (`water` in ground.toml, MAPPED_WATER) over the box, the
-    pieces reaching the network's channels."""
-    source = cfg.get("water")
-    if source not in MAPPED_WATER:
-        raise ValueError(f"ground.toml water = {source!r}: not one of {sorted(MAPPED_WATER)}")
-    return network_water(ground, water_mask(ground, MAPPED_WATER[source](box)), channels)
 
 
 def block_json(b: Block, a: dict, sources: str = "USGS 3DEP (ref:usgs3dep_image) and the network's channels") -> dict:
