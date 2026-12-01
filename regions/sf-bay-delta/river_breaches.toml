@@ -1,0 +1,49 @@
+# River levees a what-if may breach (#159; specification 7.6; fdmr_runner.scenario
+# RiverBreach, fdmr_runner.whatif `river-breach`). Data only. A rough guide:
+# the routing model is not a flood model. Each site: its reach and place on
+# it, the breach's bottom, width and weir coefficient, the gauge whose level
+# gives the river's there with the water surface's offset from that gauge,
+# and the floodplain behind it as a pool (its area against level). Levels
+# are m NAVD88.
+
+# The Yuba River's south levee at Linda, which failed on 20 February 1986
+# between the Southern Pacific railroad and the E Street bridge, carrying
+# about 63,000 cfs; the 150-foot gap let roughly 20,000 acre-feet onto some
+# 7,000 acres of Reclamation District 784 (ref:paterno2003, pp. 8-9, 47).
+# DWR's record of historic breaks has it at 39.12962 N, 121.57551 W
+# (ref:dwr_levee_breaks): 35.4 km along the Yuba reach, 0.9 km from its
+# drawn line and 7.6 km below the Marysville gauge (11421000).
+[site.linda_1986]
+name = "Yuba River south levee at Linda (1986)"
+reach = "yuba"
+at_m = { value = 35391.0, source = "ref:dwr_levee_breaks", note = "the reach's nearest point to DWR's record of the break" }
+# Its bottom: the levee's landside toe today, 19.6 m (3DEP, ref:usgs3dep_image;
+# the crest 25.4 m, the open floodplain 19.8-19.9 m beyond it), as if the
+# breach scoured down to the floodplain. Today's levee, rebuilt since 1986.
+crest_m = { value = 19.6, source = "ref:usgs3dep_image", note = "the levee's landside toe at the break, today" }
+width_m = { value = 45.72, source = "ref:paterno2003", note = "the 150-foot gap (p. 9)" }
+coef = { value = 0.4, source = "ref:dwr2026dsm2input", note = "DWR's coefficient for its own breached-levee weirs, as the Delta's breaches take it" }
+open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "FDMR's choice, as the islands' breaches" }
+# The river's level at the break: the Marysville gauge's, less 3.8 m. FDMR's
+# estimate from the 1986 flood: the levee held the river at 76 ft (US
+# Engineer Datum) at its peak (ref:paterno2003, p. 8) while the gauge read
+# 85.92 ft over a zero of 2.95 ft NGVD29 (ref:cdec, MRY), so 12.9 ft (3.9 m)
+# lower at the break, taking the Engineer Datum as NGVD29, which no source
+# here states. At low flow the drop is larger: 3DEP's water surface falls
+# 6.7 m from the gauge to beside the break (18.3 to 11.6 m), the Feather's
+# backwater raising the lower Yuba in a flood. A rough guide.
+level = { gauge = "11421000", offset_m = -3.8 }
+
+# The floodplain: Reclamation District 784's ground behind the Yuba, Feather
+# and Bear levees and the Western Pacific Interceptor Canal (3DEP,
+# ref:usgs3dep_image, about 3.3 m cells, the ground joined to a seed on the
+# district's low ground below 18.5 m, which the levees hold; the 1st
+# percentile its floor), computed with tools/validation/breach_sites's
+# hypsometry on 1 Dec 2026. It falls from 19.8 m behind the break to 10-13 m
+# in the south. As a still pool, 20,000 acre-feet stands at 13.7 m over
+# 4,800 acres in the south, not the 7,000 acres at Linda that 1986's water
+# covered as it ran down the slope: the pool keeps the water, not where it
+# lay.
+[site.linda_1986.floodplain]
+levels_m = [9.70, 9.97, 10.26, 11.07, 11.84, 12.20, 12.51, 12.67, 12.94, 13.18, 13.42, 13.69, 13.96, 14.23, 14.46, 14.81, 15.19, 15.59, 16.01, 16.42, 16.87, 17.24, 17.59, 17.93, 18.19, 18.36, 18.50]
+areas_m2 = [538321, 1084522, 1616573, 2702501, 4068692, 5409539, 6775316, 8088089, 10836774, 13567825, 16265848, 18932043, 21619555, 24345212, 27008113, 29739103, 32437273, 35196039, 37893226, 40584118, 43315504, 46001851, 48719626, 51406913, 52754635, 53573756, 54111002]

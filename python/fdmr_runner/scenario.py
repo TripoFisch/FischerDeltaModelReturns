@@ -19,8 +19,8 @@ run takes the same difference there (`Added`), so the change carries on
 into the Delta. Where the Delta reads a gauge higher up the reach (its
 release, for a reach with one gauge), it takes that gauge's change.
 
-**Through a join (#159).** A reach that joins another river (the American
-the Sacramento, the Yuba the Feather) carries the change on past its last
+**Through a join (#159).** A reach that joins another river (a tributary
+the main stem, or one tributary another) carries the change on past its last
 gauge to its mouth, at the wave's speed there, and hands it to the river it
 joins (`Joined`): that river's gauges below the join take it, lagged by
 its own wave's travel from the join, and so on down to the Delta's input.

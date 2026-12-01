@@ -502,3 +502,16 @@ areas_m2 = [2e7, 2e7]
     assert how and "m3/s taken" in how[0] and "rough guide" in json.dumps(index["reaches"])
     taken = float(how[0].split("at most ")[1].split(" m3/s")[0])
     assert taken > 50.0  # 2 m over a 1 m crest, 60 m wide: a few hundred m3/s at first
+
+
+def test_the_bay_delta_river_breach_site_is_on_its_reach_and_reads_its_gauge():
+    from fdmr_runner.region import load_region
+
+    region = ROOT / "regions" / "sf-bay-delta"
+    (b,), out = whatif.river_breaches_of(region, [{"change": "river-breach", "site": "linda_1986", "at": "2026-12-01T12:00Z"}])
+    reg = load_region(region)
+    assert out[0]["made"] and b.reach == "yuba" and b.level_gauge in {g.site for g in reg.gauges_for("yuba")}
+    assert list(b.levels) == sorted(b.levels) and b.levels[0] < b.crest_m < b.levels[-1] + 2.0
+    assert b.width_m == pytest.approx(150 * 0.3048)  # the 1986 gap (ref:paterno2003)
+    # As a still pool, 20,000 acre-feet stands well below the breach's bottom: the floodplain takes it.
+    assert scenario.pool_level(20_000 * 1233.48, b.levels, b.areas) < b.crest_m - 4.0

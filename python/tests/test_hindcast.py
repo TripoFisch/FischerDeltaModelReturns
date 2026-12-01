@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 from fdmr_plugins.dsm2 import study
-from fdmr_plugins.dsm2.network import ACRE, CFS, FT
+from fdmr_plugins.dsm2.network import ACRE, CFS
 from fdmr_runner import hindcast as hc
 
 REGION = Path(__file__).resolve().parents[2] / "regions" / "sf-bay-delta"

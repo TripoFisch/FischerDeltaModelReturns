@@ -547,6 +547,10 @@ def main(argv: list[str] | None = None) -> int:
         os.nice(runner_lock.EXPERIMENT_NICE)
     region_dir, work, out = Path(a.region), Path(a.work), Path(a.out)
     cfg = load_dsm2(region_dir)
+    if cfg.get("reservoir_surveys"):  # the surveyed reservoirs, as the experiments and the live run take them (#123)
+        from fdmr_plugins import flooded
+
+        cfg = {**cfg, "reservoir_tables": flooded.load_surveys(region_dir / cfg["reservoir_surveys"])}
     out.mkdir(parents=True, exist_ok=True)
     for h in load(region_dir):
         if a.only and h["name"] != a.only:

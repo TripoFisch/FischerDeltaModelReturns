@@ -35,6 +35,12 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
   - New: if the forebay falls below −4.72 ft NAVD88 (half its surveyed bed dry), all 5 gates open to pass at least 12,000 cfs, the gates' design flow, and they return to DWR's own rules once it is back above −1.45 ft.
   - Unchanged: pumping. A run whose forebay stays above −4.72 ft gives the same results as before.
 - **Land drains** (#191): the drain check scored every day of each experiment; it now scores only the judged days, leaving out the first months while the channels fill with salt. The default land law stays `prescribed`.
+- **What-ifs: a changed release on a joining river** (#159):
+  - Old: a changed release on a reach that joins another river (the American, the Feather, the Yuba, the Bear) was refused; only the Sacramento from Keswick, whose last gauge is the Delta's input, could be changed.
+  - New: the change is carried past the reach's last gauge to its mouth at the wave's speed, then taken at every gauge of the river it joins below the join, at that river's own wave speed, and on down to the Delta's input at Freeport. The editor offers every reach with a release gauge.
+- **What-ifs: spare-time runs** (#159):
+  - Old: the runner ran only what-ifs the owner sent.
+  - New: when nothing waits, no cycle runs and the host has been quiet (under a quarter of its processors in use for 30 minutes), the runner works through the Bay-Delta's what-if menu (three Keswick releases, a raised Nimbus release, the island breaches), one item per 6-hourly period. The owner's what-ifs still come first. Visitors see the results in the viewer's new "What-ifs" group, but cannot start a run (`visitors_may_ask = false`, by the owner's #131 decision).
 
 ## New
 
@@ -47,6 +53,8 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
 - **The layered salt-wedge block** (#179), any number of layers, coupled to the Rhine-Meuse network; not published. On a held-out fortnight three layers beat the single-layer network by a fifth (median RMSE 1,632 against 2,047 mg/L chloride); two layers were worse.
 - **The Columbia River** (#194), stage 1: built and run by hand, not yet live.
 - **Each region on its own timetable**: cycles staggered by region (Bay-Delta :20, Rhine-Meuse :50).
+- **What-ifs** (#157-#159): a breach can widen from a starting width over set minutes, and close at a set time (for hindcasts); a river levee breach (`river-breach`, a rough guide: a sink on the river with the floodplain as a pool); one run of each menu item per period, shared by whoever asks. The breach sites from #157 are listed in islands.toml.
+- **A hindcast of the 2004 Jones Tract flood** (#158): DWR's historical study run through June 2004 with DWR's own flood switched off and our breach in its place at several weir coefficients, scored against the island's reported fill, DWR's DSM2 inflows, the tide inside and the tides' drop and salinity at five CDEC stations (runner job pending).
 
 ## Fixed
 
