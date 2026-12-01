@@ -116,12 +116,24 @@ for region in $REGIONS; do
   # rejoins it to the Bay's newest hours (nothing is fetched again). The
   # archive its extension is fitted to grows by at most 64 output times a run
   # (about 2 minutes); its first year is fetched once by hand (runner/README.md).
+  # NOAA's servers never hold the cycle past its 50 minutes (the 12:20 UTC
+  # cycle of 1 Dec 2026 ran past them waiting on CO-OPS): the coast fetches
+  # for at most [budget] fetch_min minutes (coast.toml) and starts no fetch
+  # after 28 minutes of the unit's 50, which leaves the shadow its 15, the
+  # publish its 2 and the coast's own work after fetching (about 3); and it
+  # is stopped at 35 minutes whatever it waits on, or not started with less
+  # than 5 left.
   coast="$DATA/coast/$region"
   if [ "$MODE" = delta ] && [ -f "$rdir/coast.toml" ]; then
     echo "== $region: coast (NOAA)"
     mkdir -p "$coast/published"
-    step coast "$PY" -m fdmr_runner.coast "$rdir" "$coast" --publish "$coast/published" --archive --archive-limit 64 \
-      --store "$store" --bay "$bay/published/latest"
+    left=$(( asked + 35 * 60 - $(date +%s) ))
+    if [ "$left" -gt 300 ]; then
+      step coast timeout "$left" "$PY" -m fdmr_runner.coast "$rdir" "$coast" --publish "$coast/published" --archive \
+        --archive-limit 64 --store "$store" --bay "$bay/published/latest" --stop-by $(( asked + 28 * 60 ))
+    else
+      echo "coast: not run, $left s left of the cycle's first 35 minutes"
+    fi
   fi
   # What the Bay draws in from the sea and what leaves for good (#110):
   # parcel runs on the Bay's published fields, nightly; the next Bay publish
@@ -167,6 +179,23 @@ for region in $REGIONS; do
   if [ "$MODE" = nightly ]; then
     echo "== $region: nightly regime (hindcast, scores, log)"
     "$PY" -m fdmr_runner.nightly "$rdir" "$store" "$DATA" || status=1
+  fi
+  # WCOFS's own 3D fields (#149, for runs in full 3D, #112), in a run of their
+  # own after everything published: the newest first, for at most
+  # [model_levels] budget_min minutes a night (coast.toml), none started
+  # after 44 minutes of the unit's 50, stopped after 10 minutes or at 47
+  # whatever it waits on, until all are held. A slow server delays them,
+  # never the cycle, and does not fail it.
+  if [ "$MODE" = nightly ] && [ -f "$rdir/coast.toml" ]; then
+    echo "== $region: the coast's model levels (NOAA)"
+    left=$(( asked + 47 * 60 - $(date +%s) ))
+    [ "$left" -gt 600 ] && left=600
+    if [ "$left" -gt 60 ]; then
+      timeout "$left" "$PY" -m fdmr_runner.coast "$rdir" "$coast" --levels --stop-by $(( asked + 44 * 60 )) \
+        || echo "coast's model levels: stopped or failed; the next night goes on"
+    else
+      echo "coast's model levels: not run, $left s left of the cycle's first 47 minutes"
+    fi
   fi
 done
 

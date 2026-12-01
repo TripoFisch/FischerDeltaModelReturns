@@ -89,6 +89,23 @@ seam_m = 5000.0
 [views]
 surface_m = 2.0
 
+# Fetching's budget in the Delta cycle (fdmr_runner.coast), which has 50
+# minutes in all (runner/schedule/fdmr-cycle@.service). On 1 Dec 2026 the
+# 12:20 UTC cycle ran past them: CO-OPS's server answered a description
+# (.dds) with HTTP 504 after 8 minutes of asking, and the output times then
+# took more than the 31 minutes left. A cycle with a new forecast fetches 32
+# output times, about 30 s when the server is well (3.5 s each, four at a
+# time, above). No request waits longer than `request_s` for the server
+# (about 30 times the 3.5 s) or is asked again more than `retries` times; no
+# fetch starts after `fetch_min` minutes, the archive's share (`--archive`)
+# at most `archive_min` of them. What is left the next cycle fetches; this
+# one publishes with what it holds. FDMR's choices.
+[budget]
+fetch_min = 12.0
+archive_min = 3.0
+request_s = 120.0
+retries = 2
+
 [waves]
 buoy = { source = "ndbc", site = "46026" }
 forecast = { server = "https://pae-paha.pacioos.hawaii.edu/erddap", dataset = "ww3_global", lat = 37.5, lon = 237.0 }
@@ -104,15 +121,20 @@ forecast = { server = "https://pae-paha.pacioos.hawaii.edu/erddap", dataset = "w
 # 40 x 43 x 43 each, 375,089 values, 750,178 bytes, and zeta 7,396 bytes:
 # 0.76 MB an output time before compression, 6.1 MB a day (8 output times),
 # at most 104 MB on disk for `days` 14 (112 past output times and the
-# forecast's 24). The current, temperature and salinity are fetched every
-# output time already; `w` adds 41 x 43 x 43 float32 values, 0.30 MB a file,
-# 9.7 MB a cycle of 32. Kept over the published past (`days`, FDMR's choice:
-# what a run could be asked to redo), not the year's archive. `keep = false`
-# removes what is kept.
+# forecast's 24). Fetched in a run of their own after the nightly cycle's
+# publish (`fdmr_runner.coast --levels`), not in the Delta cycle's: 1.5 MB an
+# output time as float32, so 136 output times, 205 MB, the first time, then
+# the day's 8 past output times and the new forecast's 24, 48 MB a night;
+# the newest first, for at most `budget_min` minutes a night (FDMR's choice;
+# at 3.5 s a file, four at a time, the first 136 take about 2 minutes), so
+# a slow server delays them and never the cycle. Kept over the published past
+# (`days`, FDMR's choice: what a run could be asked to redo), not the year's
+# archive. `keep = false` removes what is kept.
 [model_levels]
 keep = true
 names = ["u", "v", "w", "temp", "salt"]
 days = 14
+budget_min = 6.0
 
 # Temperature and salinity also in layers, as the bay's (bay.toml [layers]):
 # thirds of the water carried, surface first.
