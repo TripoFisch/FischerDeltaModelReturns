@@ -7,7 +7,8 @@ is carried as if it were a concentration, as DWR's QUAL carries it), times in
 seconds. A driver hands it the network and, step by step, the water: each
 channel's volume and end flows, each pool's volume and opening flows, the
 flows from outside and what they carry (`fdmr_plugins.dsm2.qual_driver`
-reads them from a tidefile, HYDRO's or our solver's).
+reads them from a tidefile, HYDRO's or our solver's, or takes our solver's
+own water with no tidefile, `fdmr_plugins.transport.state`, #156).
 
 **The laws**, each registered (fdmr_plugins.registry, 1d-tidal-network):
 
@@ -20,8 +21,16 @@ reads them from a tidefile, HYDRO's or our solver's).
   downwind one, (1 - C)/2 phi(r) (c_down - c_up), with C the Courant number
   and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited
   form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
-  making new highs or lows; next to a channel's end, where no second cell
-  upwind exists, the flux is the upwind cell's alone (first order).
+  making new highs or lows. It is limited through the junctions too (#156):
+  water leaving a channel at its end is limited toward the water the node
+  passes on (the channels it flows into, by flow), and next to a channel's
+  end the cell one further upwind is the water arriving at the node (the
+  channels and inflows feeding it, by flow). So a junction with one channel
+  in and one out is a point on the channel, as it is to the water. As #124
+  built it, the block was limited within each channel only and upwind at
+  its ends (`tvd-van-leer-inner`): that smeared salt at every junction,
+  about as much as DWR's own dispersion where channels are short, and is
+  why it read saltier than QUAL in the interior Delta.
 - **Dispersion** (`dwr-dispersion-length`): between two neighbouring cells of
   a channel an exchange flow E = lambda |Q| / dx (m3/s) mixes them, lambda the
   channel's dispersion length, as QUAL mixes its parcels (qual/route.f90,
@@ -60,6 +69,9 @@ CELL_LENGTH = 200.0
 COURANT = 0.9  # the most of a cell's water the flows and exchanges may take in one substep
 MAX_SUBSTEPS = 400
 MIN_VOLUME = 1.0  # m3: a cell or pool with less is not divided by
+# The advection schemes: limited through the junctions (the block's), limited within each channel only
+# and upwind at its ends (the block as #124 built it, kept for comparison, #156), and upwind throughout.
+SCHEMES = ("tvd-van-leer", "tvd-van-leer-inner", "upwind")
 
 
 @dataclass
@@ -95,6 +107,10 @@ class Network:
         self.left_left = np.where(left - 1 >= self.first[self.face_channel], left - 1, -1)
         self.right_right = np.where(left + 2 <= last[self.face_channel], left + 2, -1)
         self.last = last
+        # Each channel end's cell and the one next to it inside the channel: ups, then downs.
+        self.end_node = np.concatenate([self.up, self.down])
+        self.end_cell = np.concatenate([self.first, last])
+        self.end_next = np.concatenate([self.first + 1, last - 1])
         self.open_pool = np.array([p for p, _ in self.openings], dtype=int)
         self.open_node = np.array([n for _, n in self.openings], dtype=int)
         self.is_boundary = np.zeros(self.nodes, dtype=bool)
@@ -136,7 +152,7 @@ class Transport:
 
     def __init__(self, net: Network, volume: np.ndarray, pool_volume: np.ndarray | None = None,
                  conc: float = 0.0, scheme: str = "tvd-van-leer") -> None:
-        if scheme not in ("tvd-van-leer", "upwind"):
+        if scheme not in SCHEMES:
             raise ValueError(f"no advection scheme {scheme!r}")
         self.net, self.scheme = net, scheme
         self.v = (np.asarray(volume, dtype=float) / net.n)[net.channel_of]
@@ -205,9 +221,10 @@ class Transport:
         h = w.dt / s
 
         # Channel ends at nodes: flow into the node from the cell, and out of it.
-        end_node = np.concatenate([net.up, net.down])
-        end_cell = np.concatenate([net.first, net.last])
+        end_node, end_cell = net.end_node, net.end_cell
         q_into_node = np.concatenate([-qu, qd])  # + into the node
+        q_from_node = np.maximum(-q_into_node, 0.0)  # into the channel from the node
+        w_rec = np.bincount(end_node, q_from_node, net.nodes)  # what the node passes on into channels
         o_node = np.where(of < 0, -of, 0.0)  # pool -> node
         o_pool = np.where(of > 0, of, 0.0)  # node -> pool
         w_in = np.bincount(end_node, np.maximum(q_into_node, 0.0), net.nodes) + np.maximum(n_in, 0.0)
@@ -220,16 +237,38 @@ class Transport:
         b_out = np.where(net.is_boundary, np.maximum(w_in - w_out, 0.0), 0.0)
         w_in_all = w_in + b_in
 
-        tvd = self.scheme == "tvd-van-leer"
+        tvd = self.scheme in ("tvd-van-leer", "tvd-van-leer-inner")
+        across = self.scheme == "tvd-van-leer"  # limited through the junctions too
+        n_c = len(net.n)
         for k in range(s):
             a = (k + 0.5) / s
             v_mid = np.maximum(v0 + (v1 - v0) * a, MIN_VOLUME)
-            # Node mixes, from this substep's upwind concentrations.
-            load = np.bincount(end_node, np.maximum(q_into_node, 0.0) * self.c[end_cell], net.nodes)
-            load += np.where(n_in > 0, n_load, 0.0) + b_in * cb
+            c_end = self.c[end_cell]
+            ext = np.where(n_in > 0, n_load, 0.0) + b_in * cb
             if net.pools:
-                load += np.bincount(net.open_node, o_node * self.cp[net.open_pool], net.nodes)
+                ext = ext + np.bincount(net.open_node, o_node * self.cp[net.open_pool], net.nodes)
             mixed = w_in_all > 1e-9
+            # What leaves a channel at an end is its end cell's water, limited toward the water
+            # downstream of the node (the cells the node passes water on to, by flow) as an interior
+            # face is limited toward its downstream cell; where the node passes nothing on into a
+            # channel, the end cell's own. And next to a channel's end, the cell one further
+            # upwind is the water arriving at the node (its feeding cells and inflows, by flow).
+            face_end = c_end
+            if across:
+                rec = np.bincount(end_node, q_from_node * c_end, net.nodes)
+                has_dn = w_rec > 1e-9
+                c_dn = np.where(has_dn, rec / np.where(has_dn, w_rec, 1.0), 0.0)
+                load_cells = np.bincount(end_node, np.maximum(q_into_node, 0.0) * c_end, net.nodes) + ext
+                c_arriving = np.where(mixed, load_cells / np.where(mixed, w_in_all, 1.0), self.cn)
+                out = q_into_node > 0
+                dn = np.where(has_dn[end_node], c_dn[end_node], c_end)
+                jump = dn - c_end
+                big = np.abs(jump) > 1e-12
+                r = np.where(big, (c_end - self.c[net.end_next]) / np.where(big, jump, 1.0), 0.0)
+                cr = np.minimum(np.abs(q_into_node) * h / v_mid[end_cell], 1.0)
+                face_end = np.where(out, c_end + 0.5 * (1.0 - cr) * _limiter(r) * jump, c_end)
+            # Node mixes, from this substep's faces.
+            load = np.bincount(end_node, np.maximum(q_into_node, 0.0) * face_end, net.nodes) + ext
             self.cn = np.where(mixed, load / np.where(mixed, w_in_all, 1.0), self.cn)
 
             # Interior faces: limited advection and exchange.
@@ -241,6 +280,10 @@ class Transport:
                 uu = np.where(pos, net.left_left, net.right_right)
                 has = uu >= 0
                 uu_c = np.where(has, self.c[np.where(has, uu, 0)], up_c)
+                if across:  # next to an end: the water arriving at that end's node
+                    at_node = np.where(pos, net.up[net.face_channel], net.down[net.face_channel])
+                    uu_c = np.where(has, uu_c, c_arriving[at_node])
+                    has = np.ones_like(has)
                 jump = dn_c - up_c
                 safe = np.where(np.abs(jump) > 1e-12, jump, 1.0)
                 r = np.where(np.abs(jump) > 1e-12, (up_c - uu_c) / safe, 0.0)
@@ -252,9 +295,9 @@ class Transport:
             np.add.at(dm, net.face_left, -f)
             np.add.at(dm, net.face_right, f)
             # Channel ends.
-            c_first, c_last = self.c[net.first], self.c[net.last]
-            dm[net.first] += np.where(qu > 0, qu * self.cn[net.up], qu * c_first)
-            dm[net.last] -= np.where(qd > 0, qd * c_last, qd * self.cn[net.down])
+            f_first, f_last = face_end[:n_c], face_end[n_c:]
+            dm[net.first] += np.where(qu > 0, qu * self.cn[net.up], qu * f_first)
+            dm[net.last] -= np.where(qd > 0, qd * f_last, qd * self.cn[net.down])
             m = self.c * np.maximum(v0 + (v1 - v0) * (k / s), MIN_VOLUME) + h * dm
             # Pools.
             if net.pools:

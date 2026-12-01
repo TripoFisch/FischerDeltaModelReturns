@@ -89,6 +89,41 @@ def test_a_pulse_spreads_as_its_dispersion_says():
     assert k == pytest.approx(100.0, rel=0.15)  # what the scheme itself adds is under 15% of it
 
 
+def _pulse_through(n_channels: int, scheme: str, tide: bool) -> tuple[np.ndarray, np.ndarray]:
+    """A pulse carried down 40 km of channel cut into n_channels end to end (200 m cells, no
+    dispersion: the scheme's own spreading alone), with the tide back and forth if asked; the
+    cells' concentrations."""
+    length, area, dt = 40_000.0 / n_channels, 500.0, 60.0
+    net = line(n_channels, length=length, cell=200.0)
+    tr = Transport(net, np.full(n_channels, area * length), scheme=scheme)
+    x = (np.arange(net.cells) + 0.5) * 200.0
+    tr.c = np.exp(-0.5 * ((x - 10_000.0) / 600.0) ** 2)
+    v = np.full(n_channels, area * length)
+    for k in range(1200):  # 20 hours at a mean 0.28 m/s, with the tide 0.6 m/s either way about it
+        q = 139.0 + (300.0 * np.sin(2 * np.pi * k * dt / 44_712.0) if tide else 0.0)
+        inflow = np.zeros(n_channels + 1)
+        inflow[0], inflow[-1] = q, -q
+        tr.step(Water(dt, v, np.full((n_channels, 2), q), node_inflow=inflow, node_load=np.zeros(n_channels + 1)))
+    return x, tr.c
+
+
+@pytest.mark.parametrize("tide", [False, True])
+def test_a_pulse_crosses_a_junction_as_if_it_were_not_there(tide):
+    # A junction with one channel in and one out is a point on the channel: ten 4 km channels end to
+    # end must carry a pulse as one 40 km channel does (#156). Limited within each channel only, and
+    # upwind at its ends (the block as #124 built it), the pulse spread about a quarter wider and its
+    # peak fell 15 to 18% lower, salt smeared at every junction.
+    x, one = _pulse_through(1, "tvd-van-leer", tide)
+    _, ten = _pulse_through(10, "tvd-van-leer", tide)
+    assert np.abs(ten - one).max() < 1e-9 * one.max()
+    _, inner = _pulse_through(10, "tvd-van-leer-inner", tide)
+
+    def spread(c):
+        mu = (c * x).sum() / c.sum()
+        return np.sqrt((c * (x - mu) ** 2).sum() / c.sum())
+    assert inner.max() < 0.9 * one.max() and spread(inner) > 1.15 * spread(one)
+
+
 def test_a_junction_mixes_by_flow():
     # Two channels into node 2, one out: 30 m3/s at 10 and 10 m3/s at 50 make 20.
     net = Network(4, [0, 1, 2], [2, 2, 3], [2000.0] * 3, [0.0] * 3, cell_length=100.0)
