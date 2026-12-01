@@ -21,6 +21,16 @@
 # rain, DCD's leach water and groundwater rates (ref:dwr_deltacd). New types
 # are added rows; a node's unit with no area here keeps the given drain
 # series whatever the law.
+#
+# The salt the land adds itself (#191; tools/validation/land_drains/land_salt_191.md),
+# each source per soil, never fitted to the drains' samples. A run takes them
+# by name with the law: soil-store+groundwater, soil-store+all.
+
+[salt]
+# Dissolved solids per unit conductance in the Delta's island drains: the slope of
+# DWR's fits, 0.608 (northern Delta) and 0.590 (southeastern), mg/L per uS/cm
+# (ref:jung2000dicu, Figures 8c and 9c). A source given by mass is this much conductance.
+tds_per_ec = { value = 0.60, unit = "mg/L per uS/cm", source = ["ref:jung2000dicu"] }
 
 [[land_type]]
 type = "farmed-island"
@@ -30,6 +40,36 @@ available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_del
 # The median of DETAW's irrigated crops' root depths (pasture, alfalfa, field crops, sugar beet, grain, rice, truck crops,
 # tomato, orchard, vineyard): RDx_Lo 305 to 1524 mm, median 1219; RDx_Up 610 to 1829 mm, median 1524.
 root_depth = { lowland = { value = 1.219, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
+
+[land_type.salt_source.groundwater]
+description = "Groundwater the land draws up: in DCD a share of the islands' applied water and seepage, taken off what they divert and seep, so the channels' take misses it and its salt"
+# DCD's groundwater share g of each subarea's applied water and seepage (gwrates_dsm2.csv, 0.25 to 0.35)
+# makes g / (1 - g) of the island's take: 0.460 m/yr on lowland and 0.383 on upland, area-weighted,
+# over DWR's 2014-2023 depletion series (land_salt_191.py ruleouts, groundwater_water_m_per_yr).
+water = { lowland = { value = 0.46, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] }, upland = { value = 0.38, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] } }
+# The groundwater under the peat: Twitchell Island's 2-m wells, chemically reduced, 546 uS/cm
+# (ref:deverel2007drain, Figure 14), the river's water that seeps in under the levees. The
+# 1.4-2.0 m piezometers read 700-3,300 (ref:fujii1998twitchell, Table A1), but that water
+# holds the root zone's own leachate, which the store already carries. Measured on one island only.
+conc = { lowland = { value = 546.0, unit = "uS/cm", source = ["ref:deverel2007drain"] }, upland = { value = 546.0, unit = "uS/cm", source = ["ref:deverel2007drain"] } }
+
+[land_type.salt_source.fertilizer]
+description = "Fertilizer salts and soil amendments that stay dissolved: sulfate with its cation, from ammonium sulfate, sulfur and gypsum"
+# The UC cost studies' rates per crop, as calcium sulfate (S x 4.25; gypsum as CaSO4): alfalfa 191 lb/ac/yr
+# (about 45 lb S), pasture 204 (48 lb S), wine grapes 383 (90 lb dusting sulfur), rice 510 (500 lb ammonium
+# sulfate), tomatoes 2,372 (1.5 t gypsum on average), corn and wheat none (nitrogen and phosphate only, taken as
+# taken up) (ref:uc_coststudies_delta); weighted by the legal Delta's 2016 crop areas (ref:dpc2020agriculture):
+# 273 lb/ac/yr, 30.6 g/m2/yr. Crop uptake of sulfur and calcium is not taken off (no source gives it), so this
+# is high: without the tomatoes' gypsum it is 11.8. The five counties' sales (ref:cdfa2022tonnage) bound it.
+rate = { lowland = { value = 30.6, unit = "g/m2/yr", source = ["ref:uc_coststudies_delta", "ref:dpc2020agriculture"] }, upland = { value = 30.6, unit = "g/m2/yr", source = ["ref:uc_coststudies_delta", "ref:dpc2020agriculture"] } }
+
+[land_type.salt_source.peat]
+description = "The oxidising peat of the lowland (organic) soils releases its sulfur as sulfate, with calcium and magnesium"
+# The Delta's median oxidative carbon loss in 2010, 500 g C/m2/yr (ref:deverel2010subsidence), times sulfur
+# per carbon: peat sulfur 0.5-1% (the range ref:deverel2007drain takes from the literature) over Twitchell's
+# soil organic carbon 18-39% (ref:fujii1998twitchell), 0.75 / 28 = 0.027: 13.4 g S/m2/yr, as calcium
+# sulfate (x 4.25) 57 g/m2/yr. The lowland soils only; Sherman's 160 to Bacon's 1,500 g C/m2/yr span it.
+rate = { lowland = { value = 57.0, unit = "g/m2/yr", source = ["ref:deverel2010subsidence", "ref:deverel2007drain", "ref:fujii1998twitchell"] } }
 
 [[land_type]]
 type = "managed-wetland"

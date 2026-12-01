@@ -22,6 +22,14 @@ The measured:
    published as shares of the wetland area above 2 ppt (3.6 mS/cm) and above
    9 ppt (14.8 mS/cm), across the four years.
 
+Only each experiment's judged days count (experiments.toml, `judge_from` to
+`judge_to`, #191): before them the channels are still filling with salt from
+zero, as QUAL's do, and the land units take that fresh water in. #128 and
+#173 scored every day of the runs; `--days all` still does.
+
+Every law the runs hold is scored: the three laws, and the soil store with
+the land's own salt sources (`soil-store+groundwater` and so on, #191).
+
 Three comparisons, each in the standard measures (fdmr_plugins.measures)
 where the data allow pairs:
 - **Same days**: each sample whose day the runs cover (Mayberry Farms in the
@@ -39,8 +47,8 @@ where the data allow pairs:
 
 usage:
   python tools/validation/land_drains/drains_128.py fetch      (writes measured.csv, stations.json)
-  python tools/validation/land_drains/drains_128.py score DIR  (DIR: the experiments' WORK folder, or an
-      extract of its */*/transport_*.json; writes results.json)
+  python tools/validation/land_drains/drains_128.py score DIR [--days judged|all] [--out FILE]
+      (DIR: the experiments' WORK folder, or an extract of its */*/transport_*.json; writes results.json)
 """
 
 from __future__ import annotations
@@ -49,6 +57,7 @@ import argparse
 import csv
 import json
 import sys
+import tomllib
 import urllib.parse
 import urllib.request
 from collections import defaultdict
@@ -152,14 +161,25 @@ def fetch() -> None:
     print(f"{len(rows)} samples at {len(stations)} stations ({placed} on a DeltaCD subarea)")
 
 
-def _runs(root: Path) -> dict[str, dict[str, dict]]:
-    """Each law's as-built runs: {law: {experiment: {drain name: {day: value}}}}."""
+def judged() -> dict[str, tuple[str, str]]:
+    """Each experiment's judged days (experiments.toml): {name: (from, to)}, `to` excluded."""
+    doc = tomllib.loads((ROOT / "regions/sf-bay-delta/experiments.toml").read_text(encoding="utf-8"))
+    return {e["name"]: (e["judge_from"], e["judge_to"]) for e in doc["experiment"]}
+
+
+def _runs(root: Path, days: str = "judged") -> dict[str, dict[str, dict]]:
+    """Each law's as-built runs: {law: {experiment: {drain name: {day: value}}}},
+    on the experiment's judged days only unless `days` is "all"."""
     out: dict = defaultdict(dict)
+    window = judged()
     for p in sorted(root.glob("*/as-built/transport_*.json")):
-        law = p.stem[len("transport_"):]
+        law, exp = p.stem[len("transport_"):], p.parent.parent.name
         drains = json.loads(p.read_text())["check"].get("drains")
         if drains:
-            out[law][p.parent.parent.name] = drains
+            if days != "all":
+                lo, hi = window[exp]
+                drains = {n: {d: v for d, v in s.items() if lo <= d < hi} for n, s in drains.items()}
+            out[law][exp] = drains
     return out
 
 
@@ -173,17 +193,15 @@ def _island(drains: dict, nodes: dict[str, float]) -> dict[str, float]:
     return {d: s[d] / w[d] for d in s if w[d] > 0}
 
 
-def score(root: Path) -> dict:
+def score(root: Path, days: str = "judged") -> dict:
     stations = json.loads((HERE / "stations.json").read_text(encoding="utf-8"))["stations"]
     meas = defaultdict(list)
     with open(HERE / "measured.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             meas[r["station_number"]].append((r["date"], float(r["ec_us_cm"])))
-    runs = _runs(root)
-    res: dict = {"laws": {}, "runs": {law: sorted(v) for law, v in runs.items()}}
-    for law in LAWS:
-        if law not in runs:
-            continue
+    runs = _runs(root, days)
+    res: dict = {"laws": {}, "runs": {law: sorted(v) for law, v in runs.items()}, "days": days}
+    for law in [x for x in LAWS if x in runs] + sorted(x for x in runs if x not in LAWS):
         exps = runs[law]
         merged: dict = defaultdict(dict)  # drain: {day: value} over all runs
         for drains in exps.values():
@@ -250,12 +268,11 @@ def score(root: Path) -> dict:
                     above9 += a * (c > PPT9)
                 share[label] = {"above_2ppt": round(above2 / area, 3) if area else None,
                                 "above_9ppt": round(above9 / area, 3) if area else None}
-            def within(v, b):
-                return v is not None and b[0] <= v <= b[1]
+            def within(months, b):  # None where a month is not judged
+                v = [share[m][k] for m in months for k in b]
+                return None if None in v else all(b[k][0] <= share[m][k] <= b[k][1] for m in months for k in b)
             usgs = {"shares": share, "bounds": USGS,
-                    "within": {"May": all(within(share["May"][k], USGS["May"][k]) for k in USGS["May"]),
-                               "Apr-Jul": all(within(share[m][k], USGS["Apr-Jul"][k]) for m in ("Apr", "May", "Jul")
-                                              for k in USGS["Apr-Jul"])}}
+                    "within": {"May": within(("May",), USGS["May"]), "Apr-Jul": within(("Apr", "May", "Jul"), USGS["Apr-Jul"])}}
         res["laws"][law] = {"same_days": same_out, "season": {"all": standard(obs, mod), "islands": islands},
                             "suisun_2018": usgs}
     return res
@@ -267,13 +284,16 @@ def main() -> None:
     sub.add_parser("fetch")
     s = sub.add_parser("score")
     s.add_argument("root", type=Path)
+    s.add_argument("--days", choices=("judged", "all"), default="judged",
+                   help="the experiments' judged days only (the default), or every day of the runs")
+    s.add_argument("--out", type=Path, default=HERE / "results.json")
     a = ap.parse_args()
     if a.cmd == "fetch":
         fetch()
     else:
-        res = score(a.root)
+        res = score(a.root, a.days)
         res["made"] = datetime.now().strftime("%Y-%m-%d")
-        (HERE / "results.json").write_bytes((json.dumps(res, indent=1, default=float) + "\n").encode("utf-8"))
+        a.out.write_bytes((json.dumps(res, indent=1, default=float) + "\n").encode("utf-8"))
         for law, r in res["laws"].items():
             print(law, "same days", r["same_days"]["all"], "season", r["season"]["all"], "suisun", r["suisun_2018"])
 

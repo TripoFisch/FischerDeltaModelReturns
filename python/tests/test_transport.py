@@ -169,6 +169,93 @@ def test_a_soil_store_holds_a_dry_seasons_salt_for_the_wet_season():
     assert law.s[0] >= 0.0
 
 
+def test_the_lands_own_salt_lifts_the_store_by_its_rate_over_the_drain():
+    """A source the land adds (#191) is held and returned like the salt it
+    takes: at its level the drain carries what comes in, the node's and the
+    land's, over the water it returns."""
+    from fdmr_plugins.transport.land import SoilStore
+
+    dt, w = 3600.0, 1e6
+    law = SoilStore(np.array([w, w]), dt, np.array([0.0, 5.0]))  # 5 (concentration x m3/s) on the second unit
+    for _ in range(int(12 * w // dt)):
+        c = law.conc(np.array([1.0, 1.0]), np.array([2.0, 2.0]), np.array([10.0, 10.0]), np.array([1.0, 1.0]))
+    assert c[0] == pytest.approx(20.0, rel=1e-3)
+    assert c[1] == pytest.approx(25.0, rel=1e-3)  # (2 x 10 + 5) / 1
+    assert law.added[1] == pytest.approx(5.0 * dt * int(12 * w // dt)) and law.added[0] == 0.0
+    # Salt is kept, the land's own counted in.
+    assert law.taken[1] + law.added[1] - law.returned[1] == pytest.approx(law.s[1] - w * 1.0, rel=1e-9)
+
+
+def test_a_soil_store_can_start_where_a_pass_before_ended():
+    from fdmr_plugins.transport.land import SoilStore
+
+    law = SoilStore(np.array([1e6, 1e6]), 3600.0, start=np.array([np.nan, 30.0]))
+    c = law.conc(np.array([1.0, 1.0]), np.array([0.0, 0.0]), np.array([10.0, 10.0]), np.array([0.0, 0.0]))
+    assert c[0] == 1.0 and c[1] == 30.0  # NaN keeps the drain's given salinity
+
+
+def test_a_land_types_salt_sources_are_per_area_per_year(tmp_path):
+    import json
+
+    from fdmr_plugins.transport.land import YEAR_S, load_sources, parse_law, source_rates
+
+    (tmp_path / "land.toml").write_text('''
+[salt]
+tds_per_ec = { value = 0.5, unit = "mg/L per uS/cm", source = ["test"] }
+
+[[land_type]]
+type = "farm"
+available_water = { lowland = { value = 0.2, unit = "1", source = ["test"] }, upland = { value = 0.1, unit = "1", source = ["test"] } }
+root_depth = { lowland = { value = 1.0, unit = "m", source = ["test"] }, upland = { value = 1.0, unit = "m", source = ["test"] } }
+
+[land_type.salt_source.groundwater]
+water = { lowland = { value = 0.5, unit = "m/yr", source = ["test"] }, upland = { value = 0.2, unit = "m/yr", source = ["test"] } }
+conc = { lowland = { value = 2000.0, unit = "uS/cm", source = ["test"] }, upland = { value = 1000.0, unit = "uS/cm", source = ["test"] } }
+
+[land_type.salt_source.peat]
+rate = { lowland = { value = 50.0, unit = "g/m2/yr", source = ["test"] } }
+
+[land_type.salt_source.fertilizer]
+rate = { lowland = { value = 30.0, unit = "uS/cm m/yr", source = ["test"] }, upland = { value = 30.0, unit = "uS/cm m/yr", source = ["test"] } }
+''', encoding="utf-8")
+    (tmp_path / "land_units.json").write_text(json.dumps({"units": {
+        "7": {"farm": {"lowland": 100.0, "upland": 300.0}}, "8": {"farm": {"upland": 10.0}}}}), encoding="utf-8")
+    r = source_rates(tmp_path)["farm"]
+    assert r["groundwater"]["lowland"] * YEAR_S == pytest.approx(1000.0)  # 0.5 m/yr at 2000 uS/cm
+    assert r["peat"]["lowland"] * YEAR_S == pytest.approx(100.0)  # 50 g/m2/yr at 0.5 mg/L per uS/cm
+    assert r["peat"]["upland"] == 0.0  # peat only where the type gives it
+    gw = load_sources(tmp_path, ["groundwater"])
+    assert gw[7] * YEAR_S == pytest.approx(100.0 * 1000.0 + 300.0 * 200.0)
+    every = load_sources(tmp_path, ["all"])
+    assert every[8] * YEAR_S == pytest.approx(10.0 * (200.0 + 30.0))
+    assert load_sources(tmp_path, []) == {}
+    with pytest.raises(ValueError):
+        load_sources(tmp_path, ["volcanoes"])
+    assert parse_law("soil-store+groundwater+peat") == ("soil-store", ("groundwater", "peat"))
+    assert parse_law("prescribed") == ("prescribed", ())
+    with pytest.raises(ValueError):
+        parse_law("prescribed+peat")
+
+
+def test_the_regions_land_types_give_their_own_salt_with_sources():
+    import tomllib
+    from pathlib import Path
+
+    from fdmr_plugins.transport.land import load_sources, source_rates
+
+    region = Path(__file__).resolve().parents[2] / "regions" / "sf-bay-delta"
+    rates = source_rates(region)
+    assert {"groundwater", "fertilizer", "peat"} <= set(rates["farmed-island"])
+    assert rates["farmed-island"]["peat"]["upland"] == 0.0 < rates["farmed-island"]["peat"]["lowland"]
+    doc = tomllib.loads((region / "land.toml").read_text(encoding="utf-8"))
+    for t in doc["land_type"]:
+        for src in t.get("salt_source", {}).values():
+            for part in ("rate", "water", "conc"):
+                for v in src.get(part, {}).values():
+                    assert v["source"], "every value carries its source"
+    assert all(v >= 0.0 for v in load_sources(region, ["all"]).values())
+
+
 def test_the_regions_land_units_have_a_store_each():
     from pathlib import Path
 
