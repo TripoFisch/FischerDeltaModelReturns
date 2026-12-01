@@ -1,6 +1,6 @@
 # The fish surveys' and anglers' history, and the fishing rules against it (#183)
 
-The fishing forecast's rules (`regions/sf-bay-delta/fishing.toml`, applied by `fdmr_runner.fishing`) come from the literature and the regulations. These tools bring in the history that can test them: the estuary's fish surveys, the anglers' survey, and fish tissue chemistry. They score the rules against it, and change none of them.
+The fishing forecast's rules (`regions/sf-bay-delta/fishing.toml`, applied by `fdmr_runner.fishing`) come from the literature and the regulations, and, since #190, some months and one range from the fish surveys (below). These tools bring in the history that can test them: the estuary's fish surveys, the anglers' survey, and fish tissue chemistry. They score the rules against it, and change none of them themselves.
 
 ## The data, and what may be published
 
@@ -38,13 +38,14 @@ Life stage: the Bay Study's own age classes where it gives them; otherwise by fo
 
 For each species of the rules:
 
-1. **Presence by month**, from the surveys (salvage left out: it is the pumps' catch, not a place's): the share of samples in the rule's reaches that caught the species, all sizes and adult-size apart, against the rule's months.
+1. **Presence by month**, from the surveys (salvage left out: it is the pumps' catch, not a place's): the share of samples in the rule's reaches that caught the species, all sizes and adult-size apart, against the rule's months, or, for a season given month by month (`monthly_catch_percent`, `monthly_season`), against each open month's factor relative to the largest (closed months left out: they are the regulations', not the fish's).
+   Apart, **the export facilities' salvage** (LTMRdata's, 1993-2026): the months each species is met in the south Delta's water, all sizes, against a protected species' flagged months. Not a place's catch (fish are drawn to the pumps), but a daily record where few surveys sample.
 2. **The anglers' catch by month** (CVAS): catch per angler-hour and each month's share of the catch, in the rule's reaches, against the season factor (`fdmr_runner.fishing.season_of`, tested to be the same). A month without effort is missing, not zero; the rule's closed months are left out.
-3. **The water where each species is caught**: catch per sample in each of the rule's salinity and temperature bands, relative to the best band, against the band's score relative to the best; for a protected species, the share of its catch inside the ranges it is flagged in.
+3. **The water where each species is caught**: catch per sample in each of the rule's salinity and temperature bands, relative to the best band, against the band's score relative to the best, over all months and in the season's main months (a factor at least half the largest). The season's months judge a band: a forecast score is the season times the band, and over all months a band also takes in the season (warm water is summer's). For a protected species, the share of its catch inside the ranges it is flagged in.
 
-Each is scored with the standard measures (the history as observed, the rule as modelled) and said in words where they disagree: a month outside the rule's months with at least half the peak's occurrence; a rule month with under a tenth of it (for a protected species: never met); a band whose relative catch is more than 0.3 from its relative score. Fewer than 30 samples with the species: too few to judge. What the data cannot test is said: Chinook's runs are not told apart in these data, so the winter and spring runs' rules are not tested, and the surveys' Chinook, shad and striped bass are mostly juveniles, so for those only the adult-size presence and bands count.
+Each is scored with the standard measures (the history as observed, the rule as modelled) and said in words where they disagree: a month outside the rule's months with at least half the peak's occurrence; a rule month with under a tenth of it (for a protected species: never met); a month's factor, or a band's score, more than 0.3 from the relative occurrence or catch. Fewer than 30 samples with the species: too few to judge. What the data cannot test is said: Chinook's runs are not told apart in these data, so the winter and spring runs' rules are not tested, and the surveys' Chinook, shad and striped bass are mostly juveniles, so for those only the adult-size presence and bands count.
 
-Run 30 Nov 2026 (`results.json`, and docs/validation/sf-bay-delta.md). From the surveys:
+Run 30 Nov 2026, before the changes below (`results.json` and docs/validation/sf-bay-delta.md now show the rules after them). From the surveys:
 
 - **White sturgeon:** every month has them (no month below 0.40 of the peak), as the rule's year-round reaches assume. The salinity bands match where the surveys catch them, all sizes: relative catch 0.65, 1.00, 0.52, 0.20 and 0.06 in the five bands in the spawning months against the rule's 0.70, 1.00, 0.70, 0.40 and 0.20 (r 0.99, Willmott 0.95; out of them r 0.95). Adult-size fish are too few (24) to judge. 11% of the fish were caught outside 9-24 °C (5.0-25.9 °C).
 - **Green sturgeon:** met in every month (0.40 to 1.00 of the peak), as the rule now flags. But 63% of the 126 fish the surveys caught (mostly juveniles and sub-adults) were in water fresher than the flagged range's 8.8 psu, and only 31% inside both flagged ranges, against 20% of all samples: the salinity range would miss most of the green sturgeon met in the Delta.
@@ -55,7 +56,39 @@ Run 30 Nov 2026 (`results.json`, and docs/validation/sf-bay-delta.md). From the 
 
 The anglers' comparison (CVAS) is in `rules_check_all.json` outside the repository, withheld under its terms.
 
-Nothing was changed: these are recorded, as the project's rule is, and proposals go to the owner.
+Nothing was changed then: these were recorded, as the project's rule is, and the proposals went to the owner (#190).
+
+## The rules changed from this check (#190, 1 Dec 2026)
+
+The owner approved four changes on 30 Nov 2026, resting on the fish surveys alone (1 Dec 2026): the surveys through LTMRdata (CC BY 4.0). The anglers' survey is not used, and nothing made from it is in the rules. `fishing.toml` gives each number's source.
+
+| Species | Before | After |
+| --- | --- | --- |
+| Green sturgeon (flagged) | flagged at 11.9-21.9 °C and 8.8-32.1 psu, the ranges tagged fish were tracked in | 11.9-21.9 °C and 0-32.1 psu: into the Delta's fresh water, where 63% of the 126 fish the surveys caught were |
+| Striped bass | every month's season 1 | each month's adult-size occurrence relative to June's: 0.23, 0.22, 0.17, 0.40, 0.81, 1.00, 0.16, 0.10, 0.09, 0.09, 0.13, 0.28 (January to December) |
+| American shad | the Clarksburg trap's share of the run (Stevens 1987): March 0.3%, April 18.2%, May 65.5%, June 15.9%, other months 0 | adult-size occurrence relative to June's: 0.04, 0, 0, 0.02, 0.71, 1.00, 0.58, 0.58, 0.19, 0.04, 0.07, 0.03 |
+| Fall-run Chinook | August to November 1, other open months 0 | August 0.1, September 0.55, October 1, November 0.4, December 0.3 to the season's last day (16 December in 2026), from adult-size occurrence relative to October's |
+| White sturgeon | unchanged: the bands match the surveys and the season stays the Report Card's | unchanged |
+
+Scored by the same check (`rules_check.py --rules` on the old file, then on the new; n, RMSE, r and Willmott's d of the rule against the history):
+
+| Comparison | Before | After |
+| --- | --- | --- |
+| Green sturgeon, share of its catch inside the flagged ranges (all sizes, 126 fish) | 0.31 (samples inside: 0.20) | 0.75 (samples inside: 0.68) |
+| Striped bass, adult-size presence by month | 12, 0.75, -, 0.35 | 12, 0.003, 1.00, 1.00 |
+| American shad, adult-size presence by month | 12, 0.35, 0.48, 0.67 | 12, 0.003, 1.00, 1.00 |
+| American shad, temperature bands, adult-size, the season's months | May only: 4, 0.29, 0.71, 0.81 | May to August: 4, 0.08, 0.96, 0.98 |
+| Fall-run Chinook, adult-size presence by month | 12, 0.35, 0.71, 0.77 | the 6 open months: 6, 0.02, 1.00, 1.00 |
+| White sturgeon, salinity bands, all sizes, spawning months | 5, 0.14, 0.99, 0.95 | the same |
+
+The months now agree because they are read from these records: for them the check shows the rule follows the record, not an independent test. What still disagrees, or is weak:
+
+- **Green sturgeon at the pumps:** the export facilities met green sturgeon in every month, 128 counts from 1993 to 2026 (fewest in April and May, 0.34 and 0.26 of November's), in the south Delta, the Delta reach whose fresh water the flag now covers. The salvage records no salinity, so this says where they were, not in what water.
+- **Green sturgeon:** 21% of its catch was colder than the flagged 11.9 °C (the temperature range is unchanged), and the flag now covers 68% of the surveyed places and times in the Delta and Bay, against 20% before: it says less about where they are more likely.
+- **Striped bass:** the month-by-month pattern is mostly DJFMP's (1,683 of the 2,138 samples with an adult-size fish), at the Delta's and lower rivers' seine and trawl sites. The Bay Study, the one survey sampling the whole estuary every month, met adult-size fish all year (relative to its April: 0.57-0.68 December to March; 0.34, 0.38 and 0.22 August to October). The season factor is the same in all three reaches, so in the Bay it is lower in late summer and autumn than the Bay Study shows. A factor for each reach would follow both.
+- **American shad, temperature:** over all months adult-size catch was highest at 20-24 °C, but that was the season (July and August are warm): within May to August it is highest at 16-20 °C (0.65, 1.00, 0.67 and 0.30 below 16, 16-20, 20-24 and above 24 °C, against scores of 0.5, 1.0, 0.7 and 0.3; 156 samples). The bands stay.
+- **Fall-run Chinook, temperature:** in September and October adult-size catch at 18.9-21 °C was 0.89 of that below 18.9 °C, against a score of 0.5, and 0.41 above 21 °C against 0.1 (38 samples: weak).
+- **White sturgeon:** adult-size presence by month disagrees with the Report Card's season (higher in May, June and October, lower December to March), from 71 samples over 67 years. The Report Card is the anglers' catch and the surveys catch few adults: no change (#190, item 5).
 
 ## Running it
 

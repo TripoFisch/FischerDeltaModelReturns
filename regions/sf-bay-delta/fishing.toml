@@ -1,8 +1,15 @@
-# The sturgeon forecast (issue #19): where, over the next 14 days, the water
-# the model predicts suits the region's sturgeon, from published evidence
-# only. Data only; fdmr_runner.fishing applies it to each cycle. Every number
-# here is a source's, with where in it, or is marked as FDMR's reading of a
-# source, with how strong the evidence is. Nothing is fitted to catches.
+# The sturgeon forecast (issue #19): where, over the next 14 days, the model
+# predicts the conditions where these fish are usually found, from published
+# evidence and the fish surveys' records. It says where the conditions match,
+# not that the conditions bring the fish: salinity often stands in for the
+# fresh water mass and its food (#190). Data only; fdmr_runner.fishing applies
+# it to each cycle. Every number here is a source's, with where in it, or is
+# marked as FDMR's reading of a source, with how strong the evidence is.
+# Since #190 (owner's decision, 30 Nov and 1 Dec 2026) some months and one
+# range come from the fish surveys' own records (IEP's surveys through
+# LTMRdata, ref:ltmrdata, CC BY 4.0; tools/validation/fish_history, run 30 Nov
+# 2026), each marked so. Nothing is fitted to anglers' catches: the Central
+# Valley Angler Survey is not used (its lead asks to be contacted first).
 #
 # What is NOT used, and why: turbidity, tide stage and current speed (no
 # quantified relation to sturgeon presence or catch in this estuary was found;
@@ -93,24 +100,42 @@ months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 # as compiled by Heublein et al. 2017, p. 21): 11.9-21.9 degC, 8.8-32.1 ppt.
 # Ranges observed, not preferences: Kelly et al. found "no apparent
 # preferences".
+# Salinity from 0 since 1 Dec 2026 (#190): the tracked fish were adults and
+# sub-adults in the Bay, but the fish surveys (ref:ltmrdata, 1959-2026, in the
+# Delta and Bay reaches; tools/validation/fish_history/results.json,
+# green_sturgeon "ranges") caught 126 green sturgeon, mostly juveniles and
+# sub-adults, and 63% of them (62.7%) in water fresher than 8.8 psu, 0.8%
+# above 32.1: only 31% were inside both ranges. So the flag now reaches into
+# the Delta's fresh water, where the surveys meet them; before, it began at
+# 8.8 psu. The temperature range is unchanged.
 temperature_c = [11.9, 21.9]
-salinity_psu = [8.8, 32.1]
+salinity_psu = [0.0, 32.1]
 
 # ---- More species (#25, 29 Nov 2026). Each number is a source's, with
 # where in it; a score is FDMR's reading of a range the source gives, with
-# how strong the evidence is. None is checked against catches yet: no daily
-# or monthly angler catch was found for these species (the Central Valley
-# Angler Survey's data could not be read; CDFW's tag returns by month are
-# figures only).
+# how strong the evidence is. They are checked against the fish surveys'
+# catches (tools/validation/fish_history, #183), and since #190 their months
+# are the surveys' where the surveys disagreed; no angler catch is used (the
+# Central Valley Angler Survey asks to be contacted first; CDFW's tag returns
+# by month are figures only).
 
 [striped_bass]
 kind = "target"
 name = "Striped bass"
 status = "introduced 1879, not listed; open all year except where special regulations close it, 2 fish a day, 18 inches total length at least (14 CCR 5.75, ref:ccr14_575)"
 reaches = ["river", "delta", "bay"]
-# Season: angling is year-round (ref:cdfg2001stripedbass, p. 460); no
-# monthly catch share was found, so every month scores 1.
-months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+# Season: angling is year-round (ref:cdfg2001stripedbass, p. 460), and the
+# season factor says when adults are in the water the model covers. Since 1
+# Dec 2026 (#190) it is each month's share of the fish surveys' samples that
+# caught an adult-size striped bass (fork length 457 mm or more, the legal
+# 18 inches), relative to June's, in the river, Delta and Bay reaches
+# (ref:ltmrdata, 1959-2026, 2,138 samples with one; tools/validation/
+# fish_history/results.json, striped_bass presence fo_adult_size, rounded to
+# 0.01): high April to June, low August to October, as the text below says of
+# the spawning run and the return to the bays and the ocean. Before, every
+# month scored 1. Moderate evidence: the surveys' gears and stations differ
+# by month, and they do not fish the ocean or the upper rivers.
+monthly_season = [0.23, 0.22, 0.17, 0.40, 0.81, 1.00, 0.16, 0.10, 0.09, 0.09, 0.13, 0.28]
 # Where adults are, by season: the spawning run to fresh water, spawning April
 # to mid-June, most of it at 16-21 degC (ref:cdfg2001stripedbass, p. 461;
 # ref:hassler1988, p. 4); in the Delta mostly at dissolved solids below 200 ppm,
@@ -133,11 +158,18 @@ kind = "target"
 name = "American shad"
 status = "introduced 1871, not listed; open all year except where special regulations close it, 25 fish a day (14 CCR 5.65, ref:ccr14_565)"
 reaches = ["river", "american", "feather", "delta"]
-# Season: the spring spawning run. The share of the run in each month, from
+# Season: since 1 Dec 2026 (#190), each month's share of the fish surveys'
+# samples that caught an adult-size shad (fork length 280 mm or more, the
+# spawning run's smallest; FDMR's reading), relative to June's, in the river,
+# American, Feather and Delta reaches (ref:ltmrdata, 1959-2026, 174 samples
+# with one; tools/validation/fish_history/results.json, american_shad
+# presence fo_adult_size, rounded to 0.01): May and June highest, still common
+# in July and August (0.58), nearly none in March and April. Before, it was
 # the Clarksburg fyke-trap catches of 1974-1984 (ref:stevens1987, Table 2,
-# p. 68: March 0.3%, April 18.2%, May 65.5%, and 15.9% from 31 May to 29
-# June, counted as June). Trap catch, not angler catch: moderate evidence.
-monthly_catch_percent = [0.0, 0.0, 0.3, 18.2, 65.5, 15.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+# p. 68: March 0.3%, April 18.2%, May 65.5%, June 15.9%, nothing after), which
+# scored April at 0.28 of May and July and August at 0. Moderate evidence:
+# few adult-size fish, and the gears differ by month.
+monthly_season = [0.04, 0.00, 0.00, 0.02, 0.71, 1.00, 0.58, 0.58, 0.19, 0.04, 0.07, 0.03]
 # Temperature: on the Columbia 90% of the run passed at 16.0-19.5 degC, its
 # peak near 18.5 (ref:leggett1972, abstract); Feather River eggs were found
 # at 17-24 degC, May to July (ref:stevens1987, p. 69). FDMR's reading: 1 at
@@ -165,10 +197,21 @@ reaches = ["river", "american", "feather", "mokelumne", "san_joaquin", "delta"]
 # October to early November in the Sacramento, late October to early December
 # in the American (ref:williams2006, pp. 117-119, table 6-1). San Joaquin
 # adults crossed the Delta September to November (ref:hallock1970). The
-# season is closed before 16 July (ref:ccr14_740; ref:cdfw2026chinook):
-# check each year.
-months = [8, 9, 10, 11]
+# season is closed before 16 July and after 16 December (ref:ccr14_740;
+# ref:cdfw2026chinook): check each year.
+# Since 1 Dec 2026 (#190) the months are weighted by the fish surveys'
+# adult-size Chinook (fork length 400 mm or more; FDMR's reading), each
+# month's share of samples with one relative to October's, in the rule's
+# reaches (ref:ltmrdata, 1959-2026, 72 samples with one; tools/validation/
+# fish_history/results.json, fall_run_chinook presence fo_adult_size: August
+# 0.12, September 0.54, October 1, November 0.42, December 0.30), rounded:
+# August 0.1, September 0.55, October 1, November 0.4, and December 0.3 up to
+# the season's close. Before, August to November each scored 1 and December
+# 0. Weak evidence: the surveys catch few adult-size Chinook and do not tell
+# the runs apart.
+monthly_season = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.55, 1.0, 0.4, 0.3]
 closed_months = [1, 2, 3, 4, 5, 6]
+season_last_day = "12-16"   # the 2026 season's last day (ref:cdfw2026chinook); later days that month are closed
 # Temperature: tagged adults in the Delta avoided water above 66 degF, 18.9
 # degC (ref:hallock1970, p. 25); above 21 degC blocks migration into the San
 # Joaquin and above 19 degC inhibits it, as Williams reads Hallock et al.,

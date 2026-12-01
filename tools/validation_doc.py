@@ -332,6 +332,11 @@ def render_fishing_history(check: dict, snap: dict | None) -> list[str]:
             if q:
                 rows.append([r["name"], what, f"{q.get('samples_with_catch', 0)} samples with it" + (": too few" if q.get("too_few") else ""),
                              *_scored(q.get("against_rule"))])
+        sv = r.get("salvage")
+        if sv:
+            rows.append([r["name"], "met at the export facilities by month, all sizes",
+                         f"{sv['samples_with_catch']} of {sv['samples']} counts, {sv['years'][0]}-{sv['years'][1]}; met in "
+                         f"{len(sv['months_met'])} months" + (": too few" if sv.get("too_few") else ""), *_scored(sv.get("against_rule"))])
         for which in ("salinity_bands", "temperature_bands"):
             for stage, b in r.get(which, {}).items():
                 for g, gg in b["groups"].items():
