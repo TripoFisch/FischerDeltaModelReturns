@@ -56,6 +56,39 @@ impl NetworkTracer {
         out
     }
 
+    /// The water in every channel at `t`, for the rates along a parcel's
+    /// path (#137): the quality fields' temperature, salinity and suspended
+    /// sediment where they are loaded (None where not).
+    pub(super) fn quality_now(&self, t: f64) -> QualityNow {
+        QualityNow {
+            temperature: self.quality.at(t, "temperature"),
+            salinity: self.quality.at(t, "salinity"),
+            ssc: self.quality.at(t, "ssc"),
+        }
+    }
+
+    /// The water where a parcel is now (#137): a channel's temperature,
+    /// salinity, suspended sediment, depth and mean speed; a pool's depth,
+    /// its water still. NaN for what is not known.
+    pub(super) fn water_here(&self, place: Place, now: &Now, q: &QualityNow) -> fate::Water {
+        let pick = |v: &Option<Vec<f64>>, c: usize| v.as_ref().and_then(|v| v.get(c).copied()).unwrap_or(f64::NAN);
+        match place {
+            Place::Channel(c, _) => fate::Water {
+                temperature: pick(&q.temperature, c),
+                salinity: pick(&q.salinity, c),
+                ssc: pick(&q.ssc, c),
+                depth: self.channel_depth(c, now).unwrap_or(f64::NAN),
+                speed: Self::speed_at(place, now),
+            },
+            Place::Pool(p) => fate::Water {
+                depth: self.pool_depth(p, now).unwrap_or(f64::NAN),
+                speed: 0.0,
+                ..fate::Water::UNKNOWN
+            },
+            Place::Gone(_) => fate::Water::UNKNOWN,
+        }
+    }
+
     /// Channel `c`'s bank type, if it has one.
     pub(super) fn bank(&self, c: usize) -> Option<usize> {
         self.banks.get(c).copied().flatten()
@@ -152,6 +185,33 @@ mod tests {
             weathering: w,
             parcels: 2_000,
         });
+    }
+
+    #[test]
+    fn rates_follow_the_channels_temperature() {
+        // Breaking down at 1/h at 20 C, theta 1.07, in a channel at 30 C: its
+        // rate there is 1.07^10 /h (#137); without its law, the 1/h it was given.
+        let run = |follows: bool| {
+            let mut t = channel(0.0);
+            t.load_quality(&super::super::tests::file(
+                0,
+                400,
+                1,
+                vec![("temperature", vec![30.0; 400])],
+            ))
+            .unwrap();
+            let k20 = 1.0 / 3_600.0;
+            let mut w = Weathering::decaying(Some(std::f64::consts::LN_2 / k20));
+            if follows {
+                w.laws.carrier = Some((k20, 1.07));
+            }
+            release(&mut t, w);
+            t.step_to(3_600.0);
+            t.balance().in_water
+        };
+        let want = 10.0 * (-(1.07f64.powi(10))).exp();
+        assert!((run(true) - want).abs() < 1e-9, "{} {want}", run(true));
+        assert!((run(false) - 10.0 * (-1f64).exp()).abs() < 1e-9);
     }
 
     #[test]

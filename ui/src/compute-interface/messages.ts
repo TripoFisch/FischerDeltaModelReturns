@@ -196,6 +196,10 @@ export interface Places {
     foc?: number;
     /** Hours before the first skimmers are on scene. */
     skim_delay_h?: number;
+    /** Sunlight on bacteria (#137): where the sun is reckoned from (degrees), the share of the
+     * clear-sky light reaching the water (1 when not given), and the light's extinction,
+     * ke = ke0 + ke_per_ssc SSC, 1/m with SSC in mg/L. */
+    light?: { lat: number; lon: number; clear?: number; ke0: number; ke_per_ssc: number };
     /** By substance id: its risk's values here, over the library's. */
     risk?: Record<string, { water_share?: number; criterion_mg_kg?: number; criterion_ug_l?: number; what?: string }>;
   };

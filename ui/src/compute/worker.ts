@@ -446,7 +446,10 @@ function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["
   const k = def.carrier.breakdown ? arrhenius(def.carrier.breakdown.k20_per_day, def.carrier.breakdown.theta, T) / DAY : 0;
   if (k > 0) rates[def.carrier.id] = k * DAY;
   const s = new Substance(k > 0 ? Math.LN2 / k : NaN);
+  // Every rate is worked out again where each parcel is as it travels (#137): its law goes with it.
+  if (def.carrier.breakdown) s.follows_carrier(def.carrier.breakdown.k20_per_day / DAY, def.carrier.breakdown.theta);
   if (def.evaporation) s.evaporates(def.evaporation.law === "logarithmic", def.evaporation.a, def.evaporation.b, T, def.evaporation.most);
+  if (def.evaporation) s.follows_evaporation();
   if (def.floats) s.floats();
   if (def.floats && def.windage) s.windage(def.windage[0], def.windage[1]);
   if (def.leeway) s.leeway();
@@ -456,6 +459,7 @@ function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["
     if (k < 0) continue;
     const perS = arrhenius(a.k20_m_yr, a.theta, T) / (365.25 * DAY);
     s.areal(k, perS);
+    s.follows_areal(k, a.k20_m_yr / (365.25 * DAY), a.theta);
     rates[`uptake_${id}`] = perS * 365.25 * DAY;
   }
   library!.bank_types.forEach((b, i) => {
@@ -467,17 +471,21 @@ function substanceFor(def: SubstanceDef, amount: number, water: SubstanceFrame["
   def.companions.slice(0, 2).forEach((c, i) => {
     // Per kg of carrier: per litre of effluent over the carrier's kg per litre.
     const per = conc ? c.per_l / (conc * 1e-6) : 0;
-    // Bacteria die off in the dark only: the light term needs the water's light extinction, not given yet.
+    // Bacteria at release as in the dark; along the path, sunlight's share where the region gives the light (#137).
     const rate = c.law === "bacteria" ? bacteria_die_off(T, seawater, 0, 0, 1) : arrhenius(c.k20_per_day ?? 0, c.theta ?? 1, T) / DAY;
     rates[c.id] = rate * DAY;
     s.companion(i, per, rate, c.oxygen);
+    s.follows_companion(i, c.law === "bacteria", (c.k20_per_day ?? 0) / DAY, c.theta ?? 1);
   });
+  const light = places?.substances?.light;
+  if (light && def.companions.some((c) => c.law === "bacteria")) s.sunlit(light.lat, light.lon, light.clear ?? 1, light.ke0, light.ke_per_ssc);
   if (def.reaeration && (def.carrier.oxygen > 0 || def.companions.some((c) => c.oxygen > 0))) {
     // The oxygen the water loses needs its depth for the air to restore it; without one, no sag is worked out.
     if (Number.isFinite(h)) {
       const ka = arrhenius(reaeration(u, h), def.reaeration.theta, T);
       rates.reaeration = ka * DAY;
       s.takes_oxygen(def.carrier.oxygen, ka);
+      s.follows_reaeration(def.reaeration.theta);
     } else assumed.push("no_depth");
   }
   return { substance: s, mass, assumed, rates };
