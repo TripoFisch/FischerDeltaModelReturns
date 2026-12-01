@@ -71,7 +71,11 @@ impl NetworkTracer {
     /// salinity, suspended sediment, depth and mean speed; a pool's depth,
     /// its water still. NaN for what is not known.
     pub(super) fn water_here(&self, place: Place, now: &Now, q: &QualityNow) -> fate::Water {
-        let pick = |v: &Option<Vec<f64>>, c: usize| v.as_ref().and_then(|v| v.get(c).copied()).unwrap_or(f64::NAN);
+        let pick = |v: &Option<Vec<f64>>, c: usize| {
+            v.as_ref()
+                .and_then(|v| v.get(c).copied())
+                .unwrap_or(f64::NAN)
+        };
         match place {
             Place::Channel(c, _) => fate::Water {
                 temperature: pick(&q.temperature, c),

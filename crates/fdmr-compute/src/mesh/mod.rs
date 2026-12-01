@@ -437,6 +437,28 @@ impl MeshTracer {
     }
 
     /// The depth-averaged speed at a parcel's place, m/s (0 where it is gone).
+    /// The water a parcel is in now (#137): `water_here` where any parcel's
+    /// rates follow the water (`along`), and the wind where an oil that
+    /// forms an emulsion floats.
+    fn water_of(
+        &self,
+        now: &Now,
+        p: &Parcel,
+        along: Option<&[Option<Vec<f64>>; 3]>,
+        drift: Option<&Drift>,
+    ) -> fate::Water {
+        let mut water = along.map_or(fate::Water::UNKNOWN, |q| self.water_here(now, p.place, q));
+        if let (Some(_), Some(d), MeshPlace::In(tri, x, y)) =
+            (p.weathering.emulsion, drift, p.place)
+        {
+            let n = self.topo.tri[tri];
+            let l = self.bary(tri, x, y);
+            let at = |v: &[f64]| l[0] * v[n[0]] + l[1] * v[n[1]] + l[2] * v[n[2]];
+            water.wind = at(&d.wind_u).hypot(at(&d.wind_v));
+        }
+        water
+    }
+
     /// The water where a parcel is now, for the rates along its path
     /// (#137): its depth and speed, and the temperature, salinity and
     /// suspended sediment of `q` (each node's, now) at its place in its
@@ -1105,27 +1127,14 @@ impl MeshTracer {
                 .parcels
                 .iter()
                 .any(|p| matches!(p.place, MeshPlace::In(..)) && p.weathering.laws.any())
-                .then(|| {
-                    ["temperature", "salinity", "ssc"].map(|name| self.quality.at(mid, name))
-                });
+                .then(|| ["temperature", "salinity", "ssc"].map(|name| self.quality.at(mid, name)));
             for i in 0..self.parcels.len() {
                 let p = self.parcels[i];
                 if p.born > self.time + dt || !matches!(p.place, MeshPlace::In(..)) {
                     continue;
                 }
                 let step = (self.time + dt - p.born.max(self.time)).max(0.0);
-                let mut water = along
-                    .as_ref()
-                    .map_or(fate::Water::UNKNOWN, |q| self.water_here(&now, p.place, q));
-                // The wind where it floats, for an oil's emulsion (#137).
-                if let (Some(_), Some(d), MeshPlace::In(tri, x, y)) =
-                    (p.weathering.emulsion, drift.as_ref(), p.place)
-                {
-                    let n = self.topo.tri[tri];
-                    let l = self.bary(tri, x, y);
-                    let at = |v: &[f64]| l[0] * v[n[0]] + l[1] * v[n[1]] + l[2] * v[n[2]];
-                    water.wind = at(&d.wind_u).hypot(at(&d.wind_v));
-                }
+                let water = self.water_of(&now, &p, along.as_ref(), drift.as_ref());
                 let mut weathering = p.weathering;
                 let loss = weathering.advance(p.mass, p.born.max(self.time), step, &water);
                 self.balance.decayed += loss.decayed;

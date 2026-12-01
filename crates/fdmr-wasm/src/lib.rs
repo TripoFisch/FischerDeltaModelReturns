@@ -1258,7 +1258,8 @@ impl Substance {
     /// Its carrier's breakdown follows the water's temperature along its
     /// path (#137): `k20` 1/s at 20 °C, temperature factor `theta`.
     pub fn follows_carrier(&mut self, k20: f64, theta: f64) {
-        self.w.laws.carrier = (k20.is_finite() && k20 > 0.0 && theta.is_finite()).then_some((k20, theta));
+        self.w.laws.carrier =
+            (k20.is_finite() && k20 > 0.0 && theta.is_finite()).then_some((k20, theta));
     }
 
     /// Companion `i`'s loss follows the water along its path (#137): first
@@ -1269,7 +1270,10 @@ impl Substance {
             *l = Some(if bacteria {
                 fate::CompanionLaw::Bacteria
             } else {
-                fate::CompanionLaw::FirstOrder { k20: k20.max(0.0), theta }
+                fate::CompanionLaw::FirstOrder {
+                    k20: k20.max(0.0),
+                    theta,
+                }
             });
         }
     }
@@ -1296,7 +1300,8 @@ impl Substance {
     /// It forms an emulsion (#137): once `onset` of it has evaporated it
     /// takes up water by Mackay's law, up to `y_max` (`fate::emulsify`).
     pub fn emulsifies(&mut self, onset: f64, y_max: f64) {
-        self.w.emulsion = (onset.is_finite() && y_max.is_finite() && y_max > 0.0).then_some(fate::Emulsion { onset, y_max });
+        self.w.emulsion = (onset.is_finite() && y_max.is_finite() && y_max > 0.0)
+            .then_some(fate::Emulsion { onset, y_max });
     }
 
     /// Its evaporation follows the water's temperature along its path (#137).

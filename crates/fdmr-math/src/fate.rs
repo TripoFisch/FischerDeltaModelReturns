@@ -208,7 +208,7 @@ pub struct Weathering {
 }
 
 /// Mackay's emulsification rate constant, 1/s: an oil takes up water at
-/// dY/dt = C2 (W/W0 + 1)^2 (1 - Y / Y_max), W the wind at 10 m, W0 1 m/s
+/// `dY/dt = C2 (W/W0 + 1)^2 (1 - Y / Y_max)`, W the wind at 10 m, W0 1 m/s
 /// (Mackay et al. 1979, as MEDSLIK-II gives it: De Dominicis et al. 2013,
 /// ref:dedominicis2013, eq. B15 and Table 2, C2 = 1.6e-6 /s).
 pub const EMULSION_RATE: f64 = 1.6e-6;
@@ -223,7 +223,7 @@ pub struct Emulsion {
 
 /// The water content of an emulsion after `dt` s from `y`, by Mackay's law
 /// with the wind `wind` m/s at 10 m held over the step (`EMULSION_RATE`):
-/// Y_max - (Y_max - Y) e^(-C2 (W + 1)^2 dt / Y_max).
+/// `Y_max - (Y_max - Y) e^(-C2 (W + 1)^2 dt / Y_max)`.
 #[must_use]
 pub fn emulsify(y: f64, y_max: f64, wind: f64, dt: f64) -> f64 {
     let y_max = y_max.clamp(0.0, 0.99);
@@ -490,7 +490,9 @@ impl Weathering {
                     };
                     let (light, ke, h) = match l.sun {
                         Some(s) if known(water.ssc) && known(water.depth) && water.depth > 0.0 => (
-                            clear_sky_shortwave(s.lat, s.lon, t) * s.clear.clamp(0.0, 1.0) * LY_PER_H_PER_W_M2,
+                            clear_sky_shortwave(s.lat, s.lon, t)
+                                * s.clear.clamp(0.0, 1.0)
+                                * LY_PER_H_PER_W_M2,
                             s.ke0 + s.ke_per_ssc * water.ssc.max(0.0),
                             water.depth,
                         ),
@@ -514,8 +516,8 @@ impl Weathering {
 
     /// Its companions and oxygen deficit, per kg of carrier, taken on over
     /// `dt` s at its rates now (each held over the step): a companion lost at
-    /// k_i keeps e^(-(k_i - k_c) dt) of its share of a carrier lost at k_c;
-    /// the deficit is restored at k_a and grows by each oxygen-taking part's
+    /// `k_i` keeps `e^(-(k_i - k_c) dt)` of its share of a carrier lost at
+    /// `k_c`; the deficit is restored at `k_a` and grows by each oxygen-taking part's
     /// Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997).
     /// With rates that never change this is `share`'s closed form exactly.
     pub fn carry(&mut self, dt: f64) {
@@ -1160,7 +1162,11 @@ mod tests {
         let lit = bact(Some(sun));
         let i0 = clear_sky_shortwave(38.0, -122.0, 1_782_072_000.0) * LY_PER_H_PER_W_M2;
         let keh: f64 = (0.77 + 0.06 * 20.0) * 2.0;
-        assert!(close(lit - 0.8, 24.0 * MANCINI_LIGHT * i0 * (1.0 - (-keh).exp()) / keh, 1e-9));
+        assert!(close(
+            lit - 0.8,
+            24.0 * MANCINI_LIGHT * i0 * (1.0 - (-keh).exp()) / keh,
+            1e-9
+        ));
         assert!(lit > 0.8);
     }
 
@@ -1224,14 +1230,20 @@ mod tests {
         assert!(close(day_of_year(1_772_323_200.0), 60.0, 0.0)); // 2026-03-01
         assert!(close(day_of_year(1_735_603_200.0), 366.0, 0.0)); // 2024-12-31
         assert!(close(day_of_year(1_709_251_200.0), 61.0, 0.0)); // 2024-03-01
-        // Midnight at the equinox on the Greenwich meridian: dark; noon: near 0.75 Gsc.
+                                                                 // Midnight at the equinox on the Greenwich meridian: dark; noon: near 0.75 Gsc.
         let eq = 1_773_964_800.0; // 2026-03-20 00:00 UTC
         assert!(close(clear_sky_shortwave(0.0, 0.0, eq), 0.0, 0.0));
         let noon = clear_sky_shortwave(0.0, 0.0, eq + 12.0 * 3_600.0);
-        assert!(noon > 0.97 * 0.75 * SOLAR_CONSTANT && noon < 1.04 * 0.75 * SOLAR_CONSTANT, "{noon}");
+        assert!(
+            noon > 0.97 * 0.75 * SOLAR_CONSTANT && noon < 1.04 * 0.75 * SOLAR_CONSTANT,
+            "{noon}"
+        );
         // The daily mean at 38 N in June is FAO-56's Rso: about 340 W/m2 (29 MJ/m2/d).
         let start = 1_782_000_000.0 - 1_782_000_000.0 % DAY;
-        let mean = (0..1_440).map(|m| clear_sky_shortwave(38.0, 0.0, start + f64::from(m) * 60.0)).sum::<f64>() / 1_440.0;
+        let mean = (0..1_440)
+            .map(|m| clear_sky_shortwave(38.0, 0.0, start + f64::from(m) * 60.0))
+            .sum::<f64>()
+            / 1_440.0;
         assert!(mean > 300.0 && mean < 380.0, "{mean}");
     }
 
