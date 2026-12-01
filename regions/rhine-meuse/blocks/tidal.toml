@@ -54,6 +54,15 @@ quantities = ["level", "salinity"]
 note = "The Hartelkanaal's sea end on the Beerkanaal, 5 km from Hoek van Holland (#153): Hoek van Holland's measured level and forecast, and its chloride (no station on the Beerkanaal gave readings in Nov 2026)."
 
 [[block.port]]
+id = "sea-reach"
+kind = "cut"
+joins = "sea:edge:tidal"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["parcels"]
+note = "Where the network's channels run into the sea reach's water (sea.toml, #148): parcels carried past the cut pass to the sea, and come back the same way."
+
+[[block.port]]
 id = "9"
 kind = "node"
 joins = "waal:port:mouth"

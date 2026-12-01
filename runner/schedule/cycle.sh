@@ -92,6 +92,30 @@ for region in $REGIONS; do
     mkdir -p "$network/published"
     step network timeout 600 "$PY" -m fdmr_runner.network_run "$rdir" "$store" "$network/published"
   fi
+  # The sea off a region's coast from Copernicus Marine (#148; regions/<id>/sea.toml,
+  # fdmr_runner.sea), nightly: the model renews its 7-day forecast once a day.
+  # Copernicus Marine's toolbox runs as its own program from a venv of its own
+  # (FDMR_CMEMS, default below), with the account's credentials it keeps itself
+  # (`copernicusmarine login` as the fdmr user); without it the step is left
+  # out. Its fetching stops starting calls after [budget] fetch_min minutes
+  # (sea.toml) or 30 minutes into the cycle; 35 minutes stops it whatever.
+  sea="$DATA/sea/$region"
+  CMEMS="${FDMR_CMEMS:-/home/fdmr/venv-cmems/bin/copernicusmarine}"
+  if [ "$MODE" = nightly ] && [ -f "$rdir/sea.toml" ]; then
+    if [ -x "$CMEMS" ]; then
+      echo "== $region: sea (Copernicus Marine)"
+      mkdir -p "$sea/published"
+      left=$(( asked + 35 * 60 - $(date +%s) ))
+      if [ "$left" -gt 300 ]; then
+        step sea timeout "$left" "$PY" -m fdmr_runner.sea "$rdir" "$sea" --publish "$sea/published" --cmems "$CMEMS" \
+          --stop-by $(( asked + 30 * 60 ))
+      else
+        echo "sea: not run, $left s left of the cycle's first 35 minutes"
+      fi
+    else
+      echo "sea: not run, no Copernicus Marine toolbox at $CMEMS"
+    fi
+  fi
   delta="$DATA/delta/$region"
   if [ "$MODE" = delta ] && [ -f "$rdir/dsm2.toml" ]; then
     echo "== $region: DSM2"
@@ -165,6 +189,7 @@ for region in $REGIONS; do
   [ -f "$rdir/coast.toml" ] && with="$with --with-reach $coast/published/latest"
   [ -f "$rdir/canals.toml" ] && with="$with --with-reach $canals/published/latest"
   [ -n "$has_network" ] && with="$with --with-reach $network/published/latest"
+  [ -f "$rdir/sea.toml" ] && [ -e "$sea/published/latest" ] && with="$with --with-reach $sea/published/latest"
   # The region's other model versions (#172): each reach a version publishes
   # itself, in <its runs' folder>/versions/<version>/latest (the shadow's, for
   # one). publish links each beside the default and checks it is from the

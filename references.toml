@@ -1454,6 +1454,16 @@ in = "PDOK, the Dutch government's open geodata service; CC0 1.0"
 url = "https://api.pdok.nl/rws/nationaal-wegenbestand-vaarwegen/ogc/v1"
 checked = "Read by the model runner (vaarwegvakken, kmmarkeringen), 26 Nov 2026"
 
+[cmems_nws_phy]
+authors = "Met Office; E.U. Copernicus Marine Service Information (CMEMS)"
+year = 2026
+title = "Atlantic - European North West Shelf - Ocean Physics Analysis and Forecast (NWSHELF_ANALYSISFORECAST_PHY_004_013), version 202511"
+kind = "data"
+in = "Copernicus Marine Service; a free account needed to download"
+url = "https://doi.org/10.48670/moi-00054"
+note = "A coupled hydrodynamic-wave model with tides over the North-West European Shelf, 1.5 km, 33 z-levels; hourly instantaneous 3D currents, salinity and temperature and sea level; analysis and a 7-day forecast, updated daily. Product user manual: https://documentation.marine.copernicus.eu/PUM/CMEMS-NWS-PUM-004-013.pdf"
+checked = "The catalogue read with copernicusmarine 2.5.2 describe (datasets, variables, coordinates, the forecast's end), 1 Dec 2026; no data downloaded here (the account is the runner's)"
+
 [pdok_top10nl]
 authors = "Kadaster"
 year = 2026
