@@ -1584,7 +1584,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:249`: "ref:fischer1979); backward tracking with the advection reversed and the random walk's drift kept (Anderson 1982, "
 - `python/fdmr_plugins/registry.py:321`: "Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term "
 - `python/fdmr_runner/exchange.py:21`: 1979, ch. 7, give it, ref:fischer1979): each ebb's water is seeded on the
-- `python/fdmr_runner/exchange.py:662`: LUNAR_DAY_H = 24.84  # two periods of the M2 tide, 12.42 h each (ref:fischer1979)
+- `python/fdmr_runner/exchange.py:695`: LUNAR_DAY_H = 24.84  # two periods of the M2 tide, 12.42 h each (ref:fischer1979)
 - `ui/src/compute/worker.ts:79`: Waters, ref:fischer1979).
 
 ## flesch1995
