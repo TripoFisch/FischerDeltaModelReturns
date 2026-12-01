@@ -2,19 +2,29 @@
 bay's mesh inside the bay model's own open boundary (issue #113).
 
     python -m fdmr_runner.coast REGION_DIR WORK_DIR [--publish OUT_DIR] [--bay BAY_PUBLISHED]
-                                [--store STORE] [--archive] [--days 14] [--end 14]
+                                [--store STORE] [--archive] [--days 14] [--end 14] [--stop-by T]
+    python -m fdmr_runner.coast REGION_DIR WORK_DIR --levels [--stop-by T]
 
 Reads REGION_DIR/coast.toml. The model's grid is cut to the region's box once
 (fdmr_plugins.roms.grid, kept in WORK_DIR); every run then makes sure WORK_DIR
 holds each output time (every `output_every_h` hours) from `--days` back to the
 end of the latest cycle's forecast, each fetched once by OPeNDAP and kept as
 its fields on the box (fdmr_plugins.roms.fields): the past from nowcasts, the
-forecast from the latest cycle, replaced each cycle. With `[model_levels]`,
-the model's own 3D fields too, as it wrote them, over its `days` (#149, for
-runs in full 3D, #112): WORK_DIR/levels, a file per output time (the
-forecast's in its folder) and grid.npz, what places them in depth. With `--archive`, the
+forecast from the latest cycle, replaced each cycle. With `--archive`, the
 flow and the wind every output time over the year before (`[extension]`),
 from NOAA's archive where CO-OPS's 30 days end, for the extension's fit.
+Fetching has a budget (`[budget]`): no request waits longer than `request_s`
+or is asked again more than `retries` times, and none starts after
+`fetch_min` minutes (the archive's share at most `archive_min` of them) or
+after `--stop-by`; what is left is fetched by the next run, and this one
+publishes with what it holds.
+
+With `--levels`, a run of its own (the nightly cycle's, after its publish):
+the model's own 3D fields, as it wrote them, over `[model_levels] days`
+(#149, for runs in full 3D, #112): WORK_DIR/levels, a file per output time
+(the forecast's in its folder) and grid.npz, what places them in depth;
+the newest first, for at most `[model_levels] budget_min` minutes a run,
+until all are held.
 
 The mesh (fdmr_plugins.roms.mesh) is made each run from the box's water and,
 with `--bay`, the bay reach as published: its join edges (the bay's mesh cut
@@ -79,7 +89,22 @@ def archive_url(ofs: str, cycle: int, kind: str, n: int) -> str:
     return f"{ARCHIVE.format(ofs=ofs)}/{d:%Y/%m}/{noaa_ofs.file_name(ofs, cycle, kind, n)}"
 
 
-def prepare_grid(cfg: dict, work: Path, cycle: int) -> grid.Grid:
+def limits(cfg: dict, deadline: float | None = None) -> dict:
+    """How long one request to NOAA may wait and how often it is asked
+    again (`[budget]` request_s, retries), and the time (time.time()) after
+    which none starts (noaa_ofs.fetch_dap)."""
+    b = cfg.get("budget", {})
+    return {"retries": int(b.get("retries", 4)), "timeout": float(b.get("request_s", 300)), "deadline": deadline}
+
+
+def deadline_in(minutes: float | None, stop_by: float | None = None) -> float | None:
+    """The time fetching stops: `minutes` from now, and never after `stop_by`
+    (the cycle's own, `--stop-by`); None for neither."""
+    ends = [t for t in (time.time() + 60 * minutes if minutes is not None else None, stop_by) if t is not None]
+    return min(ends) if ends else None
+
+
+def prepare_grid(cfg: dict, work: Path, cycle: int, lim: dict | None = None) -> grid.Grid:
     """The box's grid, read once from the model's files (again if the box changes)."""
     work.mkdir(parents=True, exist_ok=True)
     path, made_with = work / "grid.npz", work / "grid.settings.json"
@@ -87,16 +112,17 @@ def prepare_grid(cfg: dict, work: Path, cycle: int) -> grid.Grid:
     if path.exists() and made_with.exists() and made_with.read_text(encoding="utf-8") == settings:
         return grid.Grid.load(path)
     url = noaa_ofs.dap_url(cfg["ofs"], cycle, "f", cfg["output_every_h"])
-    dds = noaa_ofs.dap_shapes(url)
+    lim = lim or {}
+    dds = noaa_ofs.dap_shapes(url, **lim)
     ne, nx = dds["lon_rho"]
-    ll, n = noaa_ofs.fetch_dap(url, {"lon_rho": [(0, ne - 1), (0, nx - 1)], "lat_rho": [(0, ne - 1), (0, nx - 1)]})
+    ll, n = noaa_ofs.fetch_dap(url, {"lon_rho": [(0, ne - 1), (0, nx - 1)], "lat_rho": [(0, ne - 1), (0, nx - 1)]}, **lim)
     (e0, e1), (x0, x1) = grid.window(ll["lon_rho"], ll["lat_rho"], tuple(cfg["box"]))
     r = lambda a, b: (a, b - 1)  # noqa: E731
     want = {"h": [r(e0, e1), r(x0, x1)], "mask_rho": [r(e0, e1), r(x0, x1)], "angle": [r(e0, e1), r(x0, x1)],
             "lon_rho": [r(e0, e1), r(x0, x1)], "lat_rho": [r(e0, e1), r(x0, x1)],
             "mask_u": [r(e0, e1), r(x0 - 1, x1)], "mask_v": [r(e0 - 1, e1), r(x0, x1)],
             "s_w": [(0, dds["s_w"][0] - 1)], "Cs_w": [(0, dds["Cs_w"][0] - 1)], "hc": [], "Vtransform": []}
-    d, m = noaa_ofs.fetch_dap(url, want)
+    d, m = noaa_ofs.fetch_dap(url, want, **lim)
     lon = np.where(d["lon_rho"] > 180, d["lon_rho"] - 360, d["lon_rho"])
     g = grid.Grid(eta=(e0, e1), xi=(x0, x1), lon=lon, lat=d["lat_rho"], h=d["h"], mask=d["mask_rho"] > 0.5, angle=d["angle"],
                   mask_u=d["mask_u"] > 0.5, mask_v=d["mask_v"] > 0.5, s_w=d["s_w"], cs_w=d["Cs_w"], hc=float(d["hc"]),
@@ -123,7 +149,7 @@ def model_levels(cfg: dict) -> dict | None:
     return ml if ml and ml.get("keep") else None
 
 
-def prepare_levels(cfg: dict, work: Path, g: grid.Grid, cycle: int) -> dict[str, int] | None:
+def prepare_levels(cfg: dict, work: Path, g: grid.Grid, cycle: int, lim: dict | None = None) -> dict[str, int] | None:
     """With `[model_levels]`, which of its 3D fields the model's files hold,
     each with its number of levels (read once from an output file's
     description, then kept in WORK_DIR/levels/grid.npz with what places the
@@ -141,7 +167,8 @@ def prepare_levels(cfg: dict, work: Path, g: grid.Grid, cycle: int) -> dict[str,
                 return dict(zip(d["names"].tolist(), (int(n) for n in d["levels"])))
         shutil.rmtree(folder, ignore_errors=True)
     url = noaa_ofs.dap_url(cfg["ofs"], cycle, "f", cfg["output_every_h"])
-    dds = noaa_ofs.dap_shapes(url)
+    lim = lim or {}
+    dds = noaa_ofs.dap_shapes(url, **lim)
     names = {}
     for n in ml["names"]:
         shape = dds.get(n, ())
@@ -150,20 +177,18 @@ def prepare_levels(cfg: dict, work: Path, g: grid.Grid, cycle: int) -> dict[str,
             names[n] = int(shape[1])
         else:
             print(f"model levels: {n} is not a 3D field of {cfg['ofs']}'s files; not kept", flush=True)
-    s, _ = noaa_ofs.fetch_dap(url, {k: [(0, dds[k][0] - 1)] if dds[k] else [] for k in fields.S_COORDINATES if k in dds})
+    s, _ = noaa_ofs.fetch_dap(url, {k: [(0, dds[k][0] - 1)] if dds[k] else [] for k in fields.S_COORDINATES if k in dds}, **lim)
     folder.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, **fields.levels_grid(g, s, names), asked=np.asarray(list(ml["names"])))
     print(f"model levels: {', '.join(f'{k} ({v} levels)' for k, v in names.items())} kept every output time", flush=True)
     return names
 
 
-def fetch_box(cfg: dict, g: grid.Grid, t: int, source: tuple[int, str, int], path: Path, quality: bool,
-              bounds: np.ndarray | None, now: int, keep: tuple[dict[str, int], Path] | None = None) -> int:
-    """One output time cut from the model by OPeNDAP and kept as its box's
-    fields (`fields.box`); CO-OPS's server for the last weeks, NCEI's archive
-    before. With `keep` (the model's 3D fields to keep, with their levels, and
-    the file), those too, as the model wrote them (`fields.levels`). Returns
-    the bytes fetched."""
+def fetch_cut(cfg: dict, source: tuple[int, str, int], now: int, want: dict, lim: dict | None = None) -> tuple[dict, int, str]:
+    """One output file cut by OPeNDAP (`want`, fields.request): CO-OPS's
+    server for the last weeks, NCEI's archive before; the answer, its bytes
+    and where it came from. Out of time (`lim`'s deadline), the other server
+    is not asked."""
     cycle, kind, n = source
     urls = [noaa_ofs.dap_url(cfg["ofs"], cycle, kind, n)]
     if kind == "n":
@@ -172,20 +197,23 @@ def fetch_box(cfg: dict, g: grid.Grid, t: int, source: tuple[int, str, int], pat
     last: Exception | None = None
     for url in urls:
         try:
-            raw, nbytes = noaa_ofs.fetch_dap(url, fields.request(g, quality, keep[0] if keep else None))
-            break
+            raw, nbytes = noaa_ofs.fetch_dap(url, want, **(lim or {}))
+            return raw, nbytes, url
+        except noaa_ofs.OutOfTime:
+            raise
         except Exception as e:  # noqa: BLE001 - the other server may have it
             last = e
-    else:
-        raise RuntimeError(f"{noaa_ofs.file_name(cfg['ofs'], cycle, kind, n)}: {last}")
+    raise RuntimeError(f"{noaa_ofs.file_name(cfg['ofs'], cycle, kind, n)}: {last}")
+
+
+def fetch_box(cfg: dict, g: grid.Grid, t: int, source: tuple[int, str, int], path: Path, quality: bool,
+              bounds: np.ndarray | None, now: int, lim: dict | None = None) -> int:
+    """One output time cut from the model by OPeNDAP (`fetch_cut`) and kept
+    as its box's fields (`fields.box`). Returns the bytes fetched."""
+    raw, nbytes, url = fetch_cut(cfg, source, now, fields.request(g, quality), lim)
     when = ROMS_EPOCH + int(round(float(raw["ocean_time"][0])))
     if when != t:
         raise ValueError(f"{url} holds {stamp(when)}, not {stamp(t)}")
-    if keep:
-        keep[1].parent.mkdir(parents=True, exist_ok=True)
-        tmp = keep[1].with_suffix(".tmp.npz")
-        np.savez_compressed(tmp, **fields.levels(raw, tuple(keep[0]), when))
-        tmp.replace(keep[1])
     b = fields.box(g, raw, bounds if quality else None, cfg.get("upper_m"), cfg.get("views", {}).get("surface_m"))
     if not quality:
         b = {k: v for k, v in b.items() if k in ARCHIVE_KEYS}
@@ -193,6 +221,48 @@ def fetch_box(cfg: dict, g: grid.Grid, t: int, source: tuple[int, str, int], pat
     np.savez_compressed(tmp, **b)
     tmp.replace(path)
     return nbytes
+
+
+def fetch_levels(cfg: dict, g: grid.Grid, t: int, source: tuple[int, str, int], path: Path, keep: dict[str, int], now: int,
+                 lim: dict | None = None) -> int:
+    """One output time's 3D fields (`keep`, with their levels) as the model
+    wrote them (`fields.levels`), with its level; nothing else. Returns the
+    bytes fetched."""
+    want = {k: v for k, v in fields.request(g, True, keep).items() if k in ("ocean_time", "zeta", *keep)}
+    raw, nbytes, url = fetch_cut(cfg, source, now, want, lim)
+    when = ROMS_EPOCH + int(round(float(raw["ocean_time"][0])))
+    if when != t:
+        raise ValueError(f"{url} holds {stamp(when)}, not {stamp(t)}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp.npz")
+    np.savez_compressed(tmp, **fields.levels(raw, tuple(keep), when))
+    tmp.replace(path)
+    return nbytes
+
+
+def fetch_all(todo: list, fetch, deadline: float | None, what: str, workers: int = 4) -> tuple[int, list[int], list[int]]:
+    """Each of `todo` ((time, ...), most wanted first) fetched `workers` at a time
+    by `fetch(*item)`, none started after `deadline`: the bytes fetched, the
+    times that failed and the times left for the next run."""
+    def one(item):
+        if deadline is not None and time.time() >= deadline:
+            raise noaa_ofs.OutOfTime("not started")
+        return fetch(*item)
+
+    got, failed, left = 0, [], []
+    with ThreadPoolExecutor(workers) as pool:
+        futures = [(pool.submit(one, item), item[0]) for item in todo]
+        for k, (fut, t) in enumerate(futures):
+            try:
+                got += fut.result()
+            except noaa_ofs.OutOfTime:
+                left.append(t)
+            except Exception as e:  # one missing time must not stop the rest
+                failed.append(t)
+                print(f"{what}{' ' if what else ''}{stamp(t)} FAILED {e}", flush=True)
+            if what and k % 200 == 199:
+                print(f"{what}: {k + 1} of {len(todo)}", flush=True)
+    return got, failed, left
 
 
 def holds(path: Path, keys: list[str]) -> bool:
@@ -206,52 +276,80 @@ def holds(path: Path, keys: list[str]) -> bool:
 
 
 def gather(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, days: int, bounds: np.ndarray | None,
-           keep: dict[str, int] | None = None) -> tuple[dict[int, Path], int]:
+           deadline: float | None = None) -> tuple[dict[int, Path], int, int]:
     """Every output time from `days` back to the end of the latest forecast,
-    fetched if missing: {time: file}, and the bytes fetched. With `keep`, the
-    model's 3D fields too (prepare_levels), for the output times from
-    `[model_levels] days` back (WORK_DIR/levels, the forecast's beside it)."""
+    fetched if missing: {time: file}, the bytes fetched and how many were
+    left for the next run. None is started after `deadline` (time.time(),
+    `[budget] fetch_min`): the run goes on with what is held. The missing
+    are fetched first, newest first (the forecast, then the past), then those
+    kept from before the fields asked for since (the currents' views, #111,
+    their top level, #150), which are used as they are until then
+    (fields.between fills those fields over the newest times that hold them)."""
     boxes, fc = work / "boxes", work / "forecast" / stamp(latest)
     boxes.mkdir(parents=True, exist_ok=True)
     fc.mkdir(parents=True, exist_ok=True)
     start = (now - days * DAY) // HOUR * HOUR
-    ml = model_levels(cfg)
-    lstart = (now - ml.get("days", days) * DAY) // HOUR * HOUR if keep else None
-    must = ["u_top"] + (["u_views"] if cfg.get("views") else [])  # one kept from before them: fetched again
-    want, todo = {}, []
+    newer = ["u_top"] + (["u_views"] if cfg.get("views") else [])
+    want, missing, older = {}, [], []
     for t in output_times(cfg, start, latest + cfg["forecast_hours"] * HOUR):
         path = (boxes if t <= latest else fc) / f"{stamp(t)}.npz"
-        lpath = ((work / "levels") if t <= latest else fc / "levels") / f"{stamp(t)}.npz" if keep and t >= lstart else None
         want[t] = path
-        if not path.exists() or not holds(path, must) or (lpath is not None and not lpath.exists()):
-            todo.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest, cfg["nowcast_h"]), path, (keep, lpath) if lpath else None))
-    got, failed = 0, 0
-    with ThreadPoolExecutor(4) as pool:
-        futures = {pool.submit(fetch_box, cfg, g, t, src, p, True, bounds, now, k): t for t, src, p, k in todo}
-        for fut, t in futures.items():
-            try:
-                got += fut.result()
-            except Exception as e:  # one missing time must not stop the rest
-                failed += 1
-                print(f"{stamp(t)} FAILED {e}", flush=True)
-    print(f"output times: {len(want)} wanted, {len(todo) - failed} fetched ({got / 1e6:.1f} MB), {failed} failed", flush=True)
+        if path.exists() and not holds(path, []):
+            path.unlink()  # unreadable: fetched again
+        if not path.exists():
+            missing.append(t)
+        elif not holds(path, newer):
+            older.append(t)
+    todo = [(t, noaa_ofs.source_of(t, cfg["cycles"], latest, cfg["nowcast_h"]), want[t])
+            for t in sorted(missing, reverse=True) + sorted(older, reverse=True)]
+    lim = limits(cfg, deadline)
+    got, failed, left = fetch_all(todo, lambda t, src, p: fetch_box(cfg, g, t, src, p, True, bounds, now, lim), deadline, "")
+    print(f"output times: {len(want)} wanted, {len(todo) - len(failed) - len(left)} fetched ({got / 1e6:.1f} MB), "
+          f"{len(failed)} failed" + (f", {len(left)} left for the next run (the time for fetching spent; "
+                                      f"{sum(t in older for t in left)} of them held already, from before the newer fields)" if left else ""),
+          flush=True)
     for old in (work / "forecast").iterdir():
         if old != fc:
             shutil.rmtree(old, ignore_errors=True)
     for p in boxes.glob("*.npz"):
         if p.stem < stamp(start - 2 * DAY):
             p.unlink()
-    if keep:
-        kept = sorted((work / "levels").glob("*Z.npz"))
-        for p in kept:
-            if p.stem < stamp(lstart):
-                p.unlink()
-        kept = [p for p in [*(work / "levels").glob("*Z.npz"), *(fc / "levels").glob("*Z.npz")] if p.exists()]
-        print(f"model levels: {len(kept)} output times kept ({sum(p.stat().st_size for p in kept) / 1e6:.1f} MB)", flush=True)
-    return {t: p for t, p in want.items() if p.exists()}, got
+    return {t: p for t, p in want.items() if p.exists()}, got, len(left)
 
 
-def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, limit: int | None = None) -> int:
+def gather_levels(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, keep: dict[str, int],
+                  deadline: float | None = None) -> tuple[int, int]:
+    """The model's own 3D fields (`keep`, prepare_levels) at every output time
+    from `[model_levels] days` back to the end of the latest forecast
+    (WORK_DIR/levels, the forecast's in its own folder), each fetched once;
+    the newest first, none started after `deadline` (`[model_levels]
+    budget_min`), so each run adds what it can until all are held. Those
+    older than `days` are removed. Returns how many are held and how many
+    were left for the next run."""
+    ml = model_levels(cfg) or {}
+    lstart = (now - ml.get("days", 14) * DAY) // HOUR * HOUR
+    folder, fc = work / "levels", work / "forecast" / stamp(latest) / "levels"
+    todo = []
+    for t in output_times(cfg, lstart, latest + cfg["forecast_hours"] * HOUR):
+        p = (folder if t <= latest else fc) / f"{stamp(t)}.npz"
+        if not p.exists():
+            todo.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest, cfg["nowcast_h"]), p))
+    todo.sort(key=lambda item: item[0], reverse=True)
+    lim = limits(cfg, deadline)
+    got, failed, left = fetch_all(todo, lambda t, src, p: fetch_levels(cfg, g, t, src, p, keep, now, lim), deadline,
+                                  "model levels")
+    for p in folder.glob("*Z.npz"):
+        if p.stem < stamp(lstart):
+            p.unlink()
+    kept = [*folder.glob("*Z.npz"), *fc.glob("*Z.npz")]
+    print(f"model levels: {len(todo) - len(failed) - len(left)} fetched ({got / 1e6:.1f} MB), {len(failed)} failed, "
+          f"{len(left)} left for the next run; {len(kept)} output times kept ({sum(p.stat().st_size for p in kept) / 1e6:.1f} MB)",
+          flush=True)
+    return len(kept), len(left)
+
+
+def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, limit: int | None = None,
+            deadline: float | None = None) -> int:
     """The flow and the wind at every output time over `[extension] fit_days`
     before the latest cycle, for the extension's fit; kept in WORK_DIR/archive,
     each fetched once, the newest first (the fit can be made from 28 days on),
@@ -277,27 +375,18 @@ def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, limit: i
                 np.savez_compressed(path, **{k: d[k] for k in ARCHIVE_KEYS if k in d.files})
             continue
         todo.append((t, path))
-    todo = sorted(todo, reverse=True)[:limit]
-    failed, got = 0, 0
-    with ThreadPoolExecutor(4) as pool:
-        futures = {pool.submit(fetch_box, cfg, g, t, noaa_ofs.source_of(t, cfg["cycles"], latest, cfg["nowcast_h"]), p, False, None, now): t
-                   for t, p in todo}
-        for k, (fut, t) in enumerate(futures.items()):
-            try:
-                got += fut.result()
-            except Exception as e:  # a missing time leaves a gap, not a stop
-                failed += 1
-                gone.add(stamp(t))
-                print(f"archive {stamp(t)} FAILED {e}", flush=True)
-            if k % 200 == 199:
-                print(f"archive: {k + 1} of {len(todo)}", flush=True)
+    todo = [(t, noaa_ofs.source_of(t, cfg["cycles"], latest, cfg["nowcast_h"]), p) for t, p in sorted(todo, reverse=True)[:limit]]
+    lim = limits(cfg, deadline)
+    got, failed, left = fetch_all(todo, lambda t, src, p: fetch_box(cfg, g, t, src, p, False, None, now, lim), deadline, "archive")
+    gone.update(stamp(t) for t in failed)  # a missing time leaves a gap, not a stop; one left for want of time is asked again
     first = stamp(latest - x["fit_days"] * DAY)
     for p in adir.glob("*.npz"):
         if p.stem < first:
             p.unlink()
     gone_file.write_text("".join(f"{s}\n" for s in sorted(gone) if s >= first))
     held = len(list(adir.glob("*.npz")))
-    print(f"archive: {len(todo) - failed} fetched ({got / 1e6:.1f} MB), {failed} failed, {held} held", flush=True)
+    print(f"archive: {len(todo) - len(failed) - len(left)} fetched ({got / 1e6:.1f} MB), {len(failed)} failed, "
+          f"{len(left)} left for the next run, {held} held", flush=True)
     return held
 
 
@@ -817,6 +906,30 @@ def publish(cfg: dict, region_dir: Path, m: mesh.Mesh, edge_sets: dict, hours: d
     return pub
 
 
+def levels_only(cfg: dict, work: Path, now: int, deadline: float | None) -> int:
+    """The `--levels` run: the model's own 3D fields (`[model_levels]`,
+    prepare_levels, gather_levels), within `deadline`; without
+    `[model_levels]` (or `keep = false`) what was kept is removed. Kept out
+    of the cycle's run, whose time is the published reach's."""
+    lim = limits(cfg, deadline)
+    t0 = time.time()
+    try:
+        latest = noaa_ofs.latest_cycle(cfg["ofs"], cfg["cycles"], now, cfg["forecast_hours"], lim)
+        if latest is None:
+            print("no complete cycle in the last day")
+            return 1
+        g = prepare_grid(cfg, work, latest, lim)
+        keep = prepare_levels(cfg, work, g, latest, lim)
+        if keep is None:
+            print("model levels: not kept ([model_levels] keep)", flush=True)
+            return 0
+        gather_levels(cfg, work, g, now, latest, keep, deadline)
+    except noaa_ofs.OutOfTime as e:
+        print(f"model levels: out of time ({e}); the next run goes on", flush=True)
+    print(f"model levels in {time.time() - t0:.0f} s", flush=True)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     import resource
 
@@ -830,6 +943,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--archive-limit", type=int, help="fetch at most this many of the archive's output times in this run")
     ap.add_argument("--days", type=int, help="days of the past (default: days_back in coast.toml)")
     ap.add_argument("--end", type=int, default=14, help="days after today the reach runs to (default 14)")
+    ap.add_argument("--levels", action="store_true",
+                    help="only fetch the model's own 3D fields ([model_levels]), within [model_levels] budget_min, then stop")
+    ap.add_argument("--stop-by", type=float,
+                    help="start no fetch after this time (s since 1970 UTC): the cycle's own limit, beside [budget]'s")
     args = ap.parse_args(argv)
     region_dir, work = Path(args.region), Path(args.work)
     cfg = load(region_dir)
@@ -837,12 +954,20 @@ def main(argv: list[str] | None = None) -> int:
         print("no coast.toml in this region")
         return 0
     now = int(time.time())
-    latest = noaa_ofs.latest_cycle(cfg["ofs"], cfg["cycles"], now, cfg["forecast_hours"])
+    budget = cfg.get("budget", {})
+    if args.levels:
+        return levels_only(cfg, work, now, deadline_in((model_levels(cfg) or {}).get("budget_min"), args.stop_by))
+    # Fetching from NOAA in all (the latest cycle, the grid, the archive's
+    # share and the output times) stops after `[budget] fetch_min`: the Delta
+    # cycle of 1 Dec 2026 12:20 UTC ran past its 50 minutes waiting on CO-OPS.
+    fetch_end = deadline_in(budget.get("fetch_min"), args.stop_by)
+    lim = limits(cfg, fetch_end)
+    latest = noaa_ofs.latest_cycle(cfg["ofs"], cfg["cycles"], now, cfg["forecast_hours"], lim)
     if latest is None:
         print("no complete cycle in the last day")
         return 1
     print(f"latest cycle {stamp(latest)}", flush=True)
-    g = prepare_grid(cfg, work, latest)
+    g = prepare_grid(cfg, work, latest, lim)
     bounds = np.asarray(cfg["layers"]["bounds"], dtype=float) if cfg.get("layers") else None
     problems: list[dict] = []
     extras: dict = {}
@@ -856,15 +981,13 @@ def main(argv: list[str] | None = None) -> int:
     fetched = 0
     if args.archive and "extension" in cfg:
         t = time.time()
-        archive(cfg, work, g, now, latest, args.archive_limit)
+        archive(cfg, work, g, now, latest, args.archive_limit, deadline_in(budget.get("archive_min"), fetch_end))
         print(f"archive in {time.time() - t:.0f} s", flush=True)
-    try:
-        keep = prepare_levels(cfg, work, g, latest)
-    except Exception as e:  # the reach is published without them
-        print(f"model levels FAILED {e}", flush=True)
-        problems.append({"step": "model levels", "error": str(e)[:300]})
-        keep = None
-    boxes, fetched = gather(cfg, work, g, now, latest, args.days or cfg.get("days_back", 14), bounds, keep)
+    # The model's own levels (#149) are fetched in a run of their own (--levels), not here.
+    boxes, fetched, left = gather(cfg, work, g, now, latest, args.days or cfg.get("days_back", 14), bounds, fetch_end)
+    if left:
+        problems.append({"step": "output times", "error": f"{left} not fetched within the {budget.get('fetch_min')} min "
+                         "for fetching; left for the next run"})
     if not boxes:
         print("no output times held")
         return 1

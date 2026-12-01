@@ -80,28 +80,61 @@ def source_of(t: int, cycles: list[int], latest: int, nowcast_h: int = 6) -> tup
     raise ValueError("no cycle")
 
 
-def _request(url: str, method: str = "GET", byte_range: tuple[int, int] | None = None, retries: int = 4):
+class OutOfTime(RuntimeError):
+    """A request not made, or given up, because its run's time for fetching is spent."""
+
+
+def _request(url: str, method: str = "GET", byte_range: tuple[int, int] | None = None, retries: int = 4,
+             timeout: float = 300.0, deadline: float | None = None):
+    """The server's answer, asked again up to `retries` times after a failure
+    (5 s, 10 s, 20 s ... apart). Each wait for the server is at most `timeout`
+    seconds; with `deadline` (time.time()), no attempt starts after it, and
+    none waits past it, so a slow server costs a run at most its own budget."""
     headers = {"User-Agent": USER_AGENT}
     if byte_range:
         headers["Range"] = f"bytes={byte_range[0]}-{byte_range[1] - 1}"
     last: Exception | None = None
     for attempt in range(retries + 1):
+        wait = timeout
+        if deadline is not None:
+            left = deadline - time.time()
+            if left <= 1.0:
+                raise OutOfTime(f"out of time for {url}" + (f" after {last}" if last else ""))
+            wait = min(timeout, left)
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers=headers, method=method), timeout=300)
+            return urllib.request.urlopen(urllib.request.Request(url, headers=headers, method=method), timeout=wait)
         except urllib.error.HTTPError as e:
             if e.code in (403, 404):
                 raise
             last = e
         except (urllib.error.URLError, TimeoutError) as e:
             last = e
-        time.sleep(5 * 2**attempt)
+        if attempt < retries:
+            pause = 5 * 2**attempt
+            if deadline is not None:
+                pause = min(pause, max(0.0, deadline - time.time()))
+            time.sleep(pause)
     raise RuntimeError(f"giving up on {url}: {last}")
 
 
-def size(url: str) -> int | None:
-    """A file's size in bytes, or None if it is not there (yet)."""
+def _read(r, deadline: float | None) -> bytes:
+    """The whole answer, given up if it is still arriving at `deadline` (a
+    timeout bounds each wait for the next bytes, not the whole answer)."""
+    if deadline is None:
+        return r.read()
+    parts = []
+    while chunk := r.read(1 << 16):
+        parts.append(chunk)
+        if time.time() > deadline:
+            raise OutOfTime(f"out of time reading {r.geturl() if hasattr(r, 'geturl') else 'an answer'}")
+    return b"".join(parts)
+
+
+def size(url: str, **lim) -> int | None:
+    """A file's size in bytes, or None if it is not there (yet). `lim`:
+    `_request`'s retries, timeout and deadline."""
     try:
-        with _request(url, "HEAD") as r:
+        with _request(url, "HEAD", **lim) as r:
             return int(r.headers["Content-Length"])
     except urllib.error.HTTPError:
         return None
@@ -126,12 +159,13 @@ def download(url: str, path: Path) -> None:
     tmp.replace(path)
 
 
-def latest_cycle(ofs: str, cycles: list[int], now: int, last_hour: int = 48) -> int | None:
-    """The latest cycle whose whole forecast is out (its last file listed)."""
+def latest_cycle(ofs: str, cycles: list[int], now: int, last_hour: int = 48, lim: dict | None = None) -> int | None:
+    """The latest cycle whose whole forecast is out (its last file listed).
+    `lim`: `_request`'s retries, timeout and deadline."""
     day = now // 86_400 * 86_400
     candidates = sorted((d + h * HOUR for d in (day - 86_400, day) for h in cycles), reverse=True)
     for c in candidates:
-        if c <= now and size(file_url(ofs, c, "f", last_hour)):
+        if c <= now and size(file_url(ofs, c, "f", last_hour), **(lim or {})):
             return c
     return None
 
@@ -179,13 +213,15 @@ def parse_dods(raw: bytes) -> dict[str, np.ndarray]:
     return out
 
 
-def fetch_dap(url: str, wants: Mapping[str, Sequence[tuple[int, int]]]) -> tuple[dict[str, np.ndarray], int]:
+def fetch_dap(url: str, wants: Mapping[str, Sequence[tuple[int, int]]], retries: int = 4, timeout: float = 300.0,
+              deadline: float | None = None) -> tuple[dict[str, np.ndarray], int]:
     """Variables cut to index ranges on the server (`dap_constraint`), and the
     bytes the answer took. The brackets are sent percent-encoded: CO-OPS's
-    server refuses them raw (HTTP 400, #105)."""
+    server refuses them raw (HTTP 400, #105). `retries`, `timeout`,
+    `deadline`: as `_request`'s."""
     q = urllib.parse.quote(dap_constraint(wants), safe=",:")
-    with _request(f"{url}.dods?{q}") as r:
-        raw = r.read()
+    with _request(f"{url}.dods?{q}", retries=retries, timeout=timeout, deadline=deadline) as r:
+        raw = _read(r, deadline)
     return parse_dods(raw), len(raw)
 
 
@@ -272,10 +308,11 @@ def rows_of(url: str, layout: Mapping[str, tuple[int, tuple[int, ...], str]], na
     return np.frombuffer(data, dtype=dt).reshape(rows[1] - rows[0], ncol).astype(dt[1:])
 
 
-def dap_shapes(url: str) -> dict[str, tuple[int, ...]]:
-    """Every variable's shape in a file on an OPeNDAP server, from its description (`.dds`)."""
-    with _request(f"{url}.dds") as r:
-        text = r.read().decode("ascii", "replace")
+def dap_shapes(url: str, retries: int = 4, timeout: float = 300.0, deadline: float | None = None) -> dict[str, tuple[int, ...]]:
+    """Every variable's shape in a file on an OPeNDAP server, from its
+    description (`.dds`). `retries`, `timeout`, `deadline`: as `_request`'s."""
+    with _request(f"{url}.dds", retries=retries, timeout=timeout, deadline=deadline) as r:
+        text = _read(r, deadline).decode("ascii", "replace")
     out = {}
     for line in text.splitlines():
         line = line.strip()
