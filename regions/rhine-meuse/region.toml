@@ -489,6 +489,67 @@ name = "Haringvliet behind the sluices (Stellendam)"
 quantities = ["chloride"]
 depth_cm = -200
 
+# The Western Scheldt (#195, stage 6): its two set levels with their
+# forecasts, the chloride let in at Bath, and its check stations.
+[[stations]]
+source = "rws"
+site = "vlissingen"
+name = "Western Scheldt at Vlissingen (the sea)"
+quantities = ["water_level"]
+forecasts = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "rilland.bath"
+name = "Western Scheldt at Bath (the border)"
+quantities = ["water_level"]
+forecasts = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "kloosterzande.baalhoek"
+name = "Western Scheldt at Baalhoek (deeper sensor)"
+quantities = ["water_level", "chloride"]
+depth_cm = -550
+
+[[stations]]
+source = "rws"
+site = "terneuzen"
+name = "Western Scheldt at Terneuzen"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "hansweert"
+name = "Western Scheldt at Hansweert"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "ossenisse"
+name = "Western Scheldt at Ossenisse (deeper sensor)"
+quantities = ["water_level", "chloride"]
+depth_cm = -800
+
+[[stations]]
+source = "rws"
+site = "terneuzen.westsluis.buiten"
+name = "Western Scheldt at Terneuzen's outer lock harbour (deeper sensor)"
+quantities = ["chloride"]
+depth_cm = -1000
+
+[[stations]]
+source = "rws"
+site = "willemstad.volkeraksluizen.schuif2"
+name = "Volkeraksluizen, opening 2: the water let out to the Volkerak"
+quantities = ["discharge"]
+
+[[stations]]
+source = "rws"
+site = "willemstad.volkeraksluizen.schuif3"
+name = "Volkeraksluizen, opening 3: the water let out to the Volkerak"
+quantities = ["discharge"]
+
 [[stations]]
 source = "rws"
 site = "gouda.hollandscheijssel"
@@ -506,6 +567,34 @@ depth_cm = -450
 source = "rws"
 site = "haringvliet.2"
 name = "Haringvliet behind the sluices, Kier 2 (middle sensor)"
+quantities = ["chloride"]
+depth_cm = -800
+
+[[stations]]
+source = "rws"
+site = "haringvliet.3"
+name = "Haringvliet by the sluices, Kier 3 (middle sensor)"
+quantities = ["chloride"]
+depth_cm = -900
+
+[[stations]]
+source = "rws"
+site = "haringvliet.4"
+name = "Haringvliet behind the sluices, Kier 4 (middle sensor)"
+quantities = ["chloride"]
+depth_cm = -1100
+
+[[stations]]
+source = "rws"
+site = "haringvliet.1"
+name = "Haringvliet, Kier 1 (middle sensor)"
+quantities = ["chloride"]
+depth_cm = -1100
+
+[[stations]]
+source = "rws"
+site = "middelharnis.meetboei"
+name = "Haringvliet at Middelharnis, on the Kier's salt limit (middle sensor)"
 quantities = ["chloride"]
 depth_cm = -800
 

@@ -122,3 +122,101 @@ def test_an_intakes_chloride_is_published_as_the_days_mean_and_the_forecasts_hig
     cfg = {"intakes": [{"id": "a", "name": "A", "lon": 4.0, "lat": 52.0}]}
     (got,) = network_run.intakes(cfg, {"times": t, "intakes_c": {"a": c}}, now)
     assert got["chloride_day_mg_l"] == 100 and got["chloride_ahead_max_mg_l"] == 200
+
+
+def test_the_kier_shuts_its_flood_opening_while_the_salt_limit_is_reached():
+    """#195: the flood table's areas are maxima; the opening shuts while the
+    salt at the limit's line is at or above its chloride."""
+    from fdmr_plugins.open_network import rules
+
+    cfg = {"id": "s", "rule": "lph84-kier", "width_m": 960.5, "sill": -5.5, "coef": 0.6,
+           "discharge": {"source": "x", "site": "lobith"}, "ebb_area": [[1100, 25], [9500, 4500]],
+           "flood_area": [[1500, 123], [1800, 302]], "salt_limit": {"chloride": 150, "at": [{"lon": 4.0, "lat": 52.0}]}}
+    times = 1_800_000_000 + 300 * np.arange(4)
+    r = rules.make(cfg, lambda *a: [(t, 1600.0) for t in range(a[3] - 86_400, a[4] + 600, 600)], times)
+    t = float(times[1])
+    assert r.settings(t, None, {}, None)[16] == 1.0  # no salt known (levels alone): the table's area
+    r.observed = 120.0
+    s = r.settings(t, None, {}, None)
+    assert s[16] == 1.0 and s[11] == pytest.approx(123.0 / 960.5)
+    r.observed = 150.0
+    s = r.settings(t, None, {}, None)
+    assert s[16] == 0.0 and s[7] == 1.0  # shut on the flood, still open on the ebb
+    assert r.held_steps == 1
+
+
+def test_a_gauged_withdrawal_takes_water_and_the_junctions_own_salt(region):  # noqa: F811
+    cfg = (region / "net.toml").read_text(encoding="utf-8")
+    old = 'inflow = { source = "x", site = "river" }'
+    assert old in cfg
+    cfg = cfg.replace(old, 'inflow = [{ source = "x", site = "river" }, { source = "x", site = "lock", scale = -1 }]')
+    (region / "net.toml").write_text(cfg, encoding="utf-8")
+
+    def series(source, site, quantity, t0, t1):
+        if site == "lock":
+            return [(t, 200.0) for t in range(t0 - t0 % 600, t1 + 600, 600)]
+        return make_series(0.8)(source, site, quantity, t0, t1)
+    d = open_network.drive(region, "net", series, 1_800_000_000, int(3 * 86_400 / 300))
+    salt = {"cell_m": 1000.0, "dispersion_m": 3000.0, "boundary": {"sea": {"source": "x", "site": "sea"}},
+            "rivers": {"head": {"value": 100.0}}}
+    out = open_network.simulate(d, every=2, salt=salt, series=series)
+    q_mouth = out["end_q"][-int(86_400 / 600):, 0, 0]
+    assert q_mouth.mean() == pytest.approx(-300.0, rel=0.15)  # 500 in at the head, 200 of it taken out there
+    c = out["stations_c"]["mid"]
+    assert c.min() >= 99.0 and c.max() <= 10_000.0
+
+
+def test_an_estuary_no_river_enters_starts_between_its_two_seas(tmp_path):
+    """#195: a water between two set levels starts its salt between theirs,
+    by distance, not at a river's that never reaches it."""
+    lat = 52.0
+    x = lambda m: 4.0 + m / K  # noqa: E731
+    (tmp_path / "net.toml").write_text(f"""
+[network]
+datum = "NAP"
+dx_m = 2000
+dt_s = 300
+theta = 0.6
+manning = 0.025
+top = 3.0
+
+[[junctions]]
+id = "a"
+lon = {x(0)}
+lat = {lat}
+stage = {{ source = "x", site = "a" }}
+
+[[junctions]]
+id = "b"
+lon = {x(20_000)}
+lat = {lat}
+stage = {{ source = "x", site = "b" }}
+
+[[channels]]
+id = "c"
+names = ["C"]
+from = "a"
+to = "b"
+
+[[stations]]
+site = "quarter"
+lon = {x(5_000)}
+lat = {lat}
+""", encoding="utf-8")
+    from test_open_network import sections
+    built = {"network": "net", "datum": "NAP", "junctions": {},
+             "channels": [{"id": "c", "from": "a", "to": "b", "length_m": 20_000.0,
+                           "coords": [[x(0), lat], [x(20_000), lat]], "sections": sections(-8.0, 300.0, 11)}]}
+    (tmp_path / "net.json").write_text(json.dumps(built), encoding="utf-8")
+
+    def series(source, site, quantity, t0, t1):
+        ts = range(t0 - t0 % 600, t1 + 600, 600)
+        if quantity == "chloride":
+            return [(t, 16_000.0 if site == "a" else 8_000.0) for t in ts]
+        return [(t, 0.0) for t in ts]
+    d = open_network.drive(tmp_path, "net", series, 1_800_000_000, 2)
+    salt = {"cell_m": 1000.0, "dispersion_m": 2000.0, "boundary": {"a": {"source": "x", "site": "a"},
+                                                                    "b": {"source": "x", "site": "b"}}, "rivers": {}}
+    out = open_network.simulate(d, every=1, salt=salt, series=series)
+    # A quarter of the way from a: weights 1/5 km and 1/15 km, three quarters a's.
+    assert out["stations_c"]["quarter"][0] == pytest.approx(0.75 * 16_000 + 0.25 * 8_000, rel=0.02)

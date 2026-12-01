@@ -57,6 +57,15 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
   - **Faecal coliform in raw sewage.** Old: 10⁵ per 100 mL, the middle of a textbook range. New: 10⁶ per 100 mL, as measured in untreated sewage at six plants in Arizona, California and Florida (Harwood et al. 2005).
 - **Rates along the path** (#137). Old: every substance's rates were fixed by the water where it was released. New: each rate is worked out again from the water around each parcel as it moves, in the rivers, the Delta and the Bay, and held as before where that water isn't known. Bacteria also die faster in sunlight (clear sky, dimmed by the water's mud; in the Delta channels, where the mud is known), and an oil's emulsion takes up water by Mackay's law (taken as calm where no wind is known).
 
+- **The Kier's flood opening** (#195):
+  - Old: the Haringvliet sluices stood ajar on the flood at the Kierbesluit table's area whenever Lobith passed 1500 m³/s, and the network carried far too much salt behind them. Stellendam's median was 7977 mg/L against 758 measured, 7–21 March 2026.
+  - New: the table's areas are maxima, as the Kierbesluit says. The opening shuts while the chloride the network carries at the Kier's salt limit, the line Spui–Middelharnis, is 150 mg/L or more. That is the norm at the Bernisse intake behind the line; no open text of the protocol gives its own.
+  - Held out, Stellendam's error falls from 8884 to 5320 mg/L in March and from 4870 to 567 in November, and Kier 2's from 4955 to 1033 and from 1894 to 47.
+  - Still wrong close by the sluices when the Kier is open: one layer cannot let the sea's water sink.
+- **Chloride at a station** (#195): old, read at the channel's nearest computational point (for Stellendam, the sluices' junction itself); new, at the station's own distance along the channel.
+- **The Volkerak's water** (#195): old, left out (LPH'84 reckons 50 m³/s); new, taken from the Hollandsch Diep as the Volkeraksluizen measure it, a median of 37 m³/s, 20–27 Nov 2026.
+- **The Rhine-Meuse network's start** (#195): each set level is now eased in from the start's level over its first 6 hours, inside the spin-up, which is never judged. Set at once, the Western Scheldt's 5 m tide dried a channel.
+
 ## New
 
 - **Where did this come from?** (#196): pick a place on the water in the Delta, the Bay or the coast, and the viewer traces the water there at the time shown back on the published flows, up to the 14 days they hold. It shows where that water was 6 hours, 1, 3, 7 and 14 days before, its share in each bay and reach, and the share that came in from each river, the land's drains, the sea and the other inflows, with when. The shares add up to the whole. It traces the water, a conservative tracer: decay and settling are not run backward. The rivers above the Delta are not traced back yet; water the Delta takes in from a river is shown as from that river.
@@ -73,6 +82,13 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
 - **New substances** (#135): selenium, with a white sturgeon tissue estimate from the Bay's food-web factors (Presser & Luoma 2013) against the North Bay TMDL's targets; PFOS and PFOA, judged against EPA's 2024 water and tissue criteria; legacy firefighting foam; zinc and cadmium; and acid mine drainage of Iron Mountain's make-up.
 - **Two historical experiments** (#169, #170), defined and scored but not yet run: the Mossdale tracer releases of 2000–01, against the Fischer Delta Model's results (SJRG-24), and the 1977 Dutch Slough drought barrier, forced from what was measured that year, against the surveys' salinity. Each runs on DSM2 and on our own solver and transport.
 - **New Rhine-Meuse checks**: Gouda's level, and chloride at the Spijkenisse bridge and at Kier 2 behind the Haringvliet sluices. All three are held out of every fit (#195).
+- **The Western Scheldt** (#195):
+  - In the Rhine-Meuse network as a water of its own, 57 km from Vlissingen to Bath, its levels set at both ends from Rijkswaterstaat's measured levels and forecasts.
+  - It is judged on the network's Manning's n, never refitted there. Across four gauges the tidal range comes within 4% on a 4–5 m tide (Willmott 0.99).
+  - Its chloride is too fresh: its sea boundary borrows Hoek van Holland's chloride, as no station at its mouth gives readings.
+- **More Rhine-Meuse checks**, all held out of every fit (#195):
+  - Kier 1, 3 and 4 and Middelharnis's buoy on the Kier's salt limit;
+  - the Western Scheldt's levels at Terneuzen, Hansweert, Ossenisse and Baalhoek, and its chloride at Ossenisse and Terneuzen.
 
 ## Fixed
 

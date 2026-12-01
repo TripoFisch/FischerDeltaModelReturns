@@ -130,75 +130,101 @@ Every number the model is set with: in each region's settings and among the mode
 | [338](../regions/rhine-meuse/region.toml#L338) | `gauges[12]`<br>`channel.slope` | `9.35e-06` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
 | [338](../regions/rhine-meuse/region.toml#L338) | `gauges[12]`<br>`channel.chezy` | `41` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
 | | **`schedule`** | | This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from the other regions' since 1 Dec 2026). It has no DSM2, Bay or coast, so an hourly cycle does all its 6-hourly work too (about 1.5 minutes). The nightly runs at 00:05 Amsterdam time in winter (CET; 01:05 in summer). |
-| [609](../regions/rhine-meuse/region.toml#L609) | `schedule`<br>`hourly.minute` | `50` |  |
-| [610](../regions/rhine-meuse/region.toml#L610) | `schedule`<br>`nightly.minute` | `5` |  |
-| [610](../regions/rhine-meuse/region.toml#L610) | `schedule`<br>`nightly.hours` | `[23]` |  |
+| [698](../regions/rhine-meuse/region.toml#L698) | `schedule`<br>`hourly.minute` | `50` |  |
+| [699](../regions/rhine-meuse/region.toml#L699) | `schedule`<br>`nightly.minute` | `5` |  |
+| [699](../regions/rhine-meuse/region.toml#L699) | `schedule`<br>`nightly.hours` | `[23]` |  |
 
 ### tidal.toml
 
 | Where | Setting | Value | Note and source |
 | --- | --- | --- | --- |
-| [35](../regions/rhine-meuse/tidal.toml#L35) | `network`<br>`dx_m` | `1500` | computational points at most this far apart (FDMR's choice: 50 or more a tidal wavelength of about 400 km) |
-| [36](../regions/rhine-meuse/tidal.toml#L36) | `network`<br>`half_m` | `700` | a transect reaches this far either side of the line, m: wider than the widest river channel here (FDMR's choice) |
-| [37](../regions/rhine-meuse/tidal.toml#L37) | `network`<br>`step_m` | `20` | sampled every 20 m across (FDMR's choice: a channel 200 m wide has ten samples) |
-| [38](../regions/rhine-meuse/tidal.toml#L38) | `network`<br>`top` | `3.0` | sections' tables run to NAP +3 m, above the highest tides in the window checked (FDMR's choice) |
-| [39](../regions/rhine-meuse/tidal.toml#L39) | `network`<br>`dt_s` | `300` | the solver's time step, s (FDMR's choice) |
-| [40](../regions/rhine-meuse/tidal.toml#L40) | `network`<br>`theta` | `0.6` | the scheme's time weighting, as DWR's HYDRO runs ([dsm2](references.md#dsm2)) |
-| [52](../regions/rhine-meuse/tidal.toml#L52) | `network`<br>`manning` | `0.026` | Manning's n, one for every channel: empirical, fitted to the tide measured at the stations below (the RMSE with each station's mean removed, the median over the stations, the mean over three fortnights: 21 Feb, 16 May and 30 Oct 2026, Lobith's median 4655, 1318 and 648 m3/s; n tried 0.020-0.038), and judged on three other fortnights, held out (7 Mar, 5 Sep and 13 Nov 2026; tools/validation/rhine_meuse_tidal), the stations marked held_out never used. 0.026 and 0.028 fit alike (0.0547 and 0.0550 m), within the usual 0.020-0.026 for these channels at its low end. Until 1 Dec 2026 it was 0.038, fitted on one fortnight to the network without the storage and the Hartelkanaal (#153): weakly held, the tide's RMSE 0.062-0.067 m for n from 0.026 to 0.038. |
+| [38](../regions/rhine-meuse/tidal.toml#L38) | `network`<br>`dx_m` | `1500` | computational points at most this far apart (FDMR's choice: 50 or more a tidal wavelength of about 400 km) |
+| [39](../regions/rhine-meuse/tidal.toml#L39) | `network`<br>`half_m` | `700` | a transect reaches this far either side of the line, m: wider than the widest river channel here (FDMR's choice) |
+| [40](../regions/rhine-meuse/tidal.toml#L40) | `network`<br>`step_m` | `20` | sampled every 20 m across (FDMR's choice: a channel 200 m wide has ten samples) |
+| [41](../regions/rhine-meuse/tidal.toml#L41) | `network`<br>`top` | `3.0` | sections' tables run to NAP +3 m, above the highest tides in the window checked (FDMR's choice) |
+| [42](../regions/rhine-meuse/tidal.toml#L42) | `network`<br>`dt_s` | `300` | the solver's time step, s (FDMR's choice) |
+| [43](../regions/rhine-meuse/tidal.toml#L43) | `network`<br>`theta` | `0.6` | the scheme's time weighting, as DWR's HYDRO runs ([dsm2](references.md#dsm2)) |
+| [55](../regions/rhine-meuse/tidal.toml#L55) | `network`<br>`manning` | `0.026` | Manning's n, one for every channel: empirical, fitted to the tide measured at the stations below (the RMSE with each station's mean removed, the median over the stations, the mean over three fortnights: 21 Feb, 16 May and 30 Oct 2026, Lobith's median 4655, 1318 and 648 m3/s; n tried 0.020-0.038), and judged on three other fortnights, held out (7 Mar, 5 Sep and 13 Nov 2026; tools/validation/rhine_meuse_tidal), the stations marked held_out never used. 0.026 and 0.028 fit alike (0.0547 and 0.0550 m), within the usual 0.020-0.026 for these channels at its low end. Until 1 Dec 2026 it was 0.038, fitted on one fortnight to the network without the storage and the Hartelkanaal (#153): weakly held, the tide's RMSE 0.062-0.067 m for n from 0.026 to 0.038. |
 | | **`salt`** | | Chloride on the network's own water (fdmr_plugins.open_network.salt, the transport block of #124). The sea's: Hoek van Holland's measured chloride, the mean over its sensors' depths (2.5, 4.5 and 9 m down), at both the Nieuwe Waterweg's mouth, at the Hartelkanaal's sea end on the Beerkanaal, and outside the Haringvliet sluices (no station outside the sluices gave readings in Nov 2026). The rivers': 107 mg/L, Kinderdijk's 5th percentile over 30 Oct-13 Nov 2026, the river's own water there between the salt's pulses (Rijkswaterstaat measures no live chloride upstream). One dispersion length for every channel: empirical, fitted on the training fortnights' chloride and checked on the held-out ones (tools/validation/rhine_meuse_tidal); 3 km until 1 Dec 2026, fitted on one fortnight to the network before #153. |
-| [66](../regions/rhine-meuse/tidal.toml#L66) | `salt`<br>`cell_m` | `500` |  |
-| [67](../regions/rhine-meuse/tidal.toml#L67) | `salt`<br>`dispersion_m` | `2000` | fitted: of 1, 2, 3 and 5 km, the lowest mean over the training fortnights of their median RMSE of chloride |
-| [69](../regions/rhine-meuse/tidal.toml#L69) | `salt`<br>`rivers.hagestein.value` | `107` |  |
-| [69](../regions/rhine-meuse/tidal.toml#L69) | `salt`<br>`rivers.gorinchem.value` | `107` |  |
-| [69](../regions/rhine-meuse/tidal.toml#L69) | `salt`<br>`rivers.heusden.value` | `107` |  |
+| [69](../regions/rhine-meuse/tidal.toml#L69) | `salt`<br>`cell_m` | `500` |  |
+| [70](../regions/rhine-meuse/tidal.toml#L70) | `salt`<br>`dispersion_m` | `2000` | fitted: of 1, 2, 3 and 5 km, the lowest mean over the training fortnights of their median RMSE of chloride |
+| [72](../regions/rhine-meuse/tidal.toml#L72) | `salt`<br>`rivers.hagestein.value` | `107` |  |
+| [72](../regions/rhine-meuse/tidal.toml#L72) | `salt`<br>`rivers.gorinchem.value` | `107` |  |
+| [72](../regions/rhine-meuse/tidal.toml#L72) | `salt`<br>`rivers.heusden.value` | `107` |  |
 | | **`junctions[9]`** | | See the note on `junctions[1]`. |
-| [125](../regions/rhine-meuse/tidal.toml#L125) | `junctions[9]`<br>`inflow.lag_h` | `27` | The Waal's discharge at Millingen, 27 h later: its travel time to Gorinchem, from the lag of Tiel's flow behind Millingen's (12-18 h over 46.5 km, the best correlation of their 6-hour changes over Jan-Oct 2026, Rijkswaterstaat's readings) scaled to the 83.4 km to Gorinchem. Tiel's own discharge was out for 8 days in Nov 2026; Millingen's is the Waal reach's release. |
+| [128](../regions/rhine-meuse/tidal.toml#L128) | `junctions[9]`<br>`inflow.lag_h` | `27` | The Waal's discharge at Millingen, 27 h later: its travel time to Gorinchem, from the lag of Tiel's flow behind Millingen's (12-18 h over 46.5 km, the best correlation of their 6-hour changes over Jan-Oct 2026, Rijkswaterstaat's readings) scaled to the 83.4 km to Gorinchem. Tiel's own discharge was out for 8 days in Nov 2026; Millingen's is the Waal reach's release. |
+| | **`junctions[15]`** | | See the note on `junctions[1]`. |
+| [165](../regions/rhine-meuse/tidal.toml#L165) | `junctions[15]`<br>`inflow[1].scale` | `-1` | The Volkerak's water, let out of the Hollandsch Diep through the Volkeraksluizen at Willemstad, 2 km south: Rijkswaterstaat's measured discharge through its two openings (#195; until 1 Dec 2026 left out, as LPH'84's 50 m3/s). The Volkerak itself is not modelled: none of its levels gives readings (Dinteloord, checked 1 Dec 2026). |
+| [165](../regions/rhine-meuse/tidal.toml#L165) | `junctions[15]`<br>`inflow[2].scale` | `-1` | The Volkerak's water, let out of the Hollandsch Diep through the Volkeraksluizen at Willemstad, 2 km south: Rijkswaterstaat's measured discharge through its two openings (#195; until 1 Dec 2026 left out, as LPH'84's 50 m3/s). The Volkerak itself is not modelled: none of its levels gives readings (Dinteloord, checked 1 Dec 2026). |
 | | **`channels[10]`** | | Surveyed in strips by Rijkswaterstaat (1 Dec 2026), one transect with a hole of about 180 m down its middle, joined by gap_m. The canal and the Hollandsche IJssel are narrower than the default transect: theirs reach 250 and 150 m either side, so as not to reach the wide water they join. |
-| [276](../regions/rhine-meuse/tidal.toml#L276) | `channels[10]`<br>`gap_m` | `200` |  |
-| [277](../regions/rhine-meuse/tidal.toml#L277) | `channels[10]`<br>`half_m` | `250` |  |
-| [278](../regions/rhine-meuse/tidal.toml#L278) | `channels[10]`<br>`step_m` | `10` |  |
+| [285](../regions/rhine-meuse/tidal.toml#L285) | `channels[10]`<br>`gap_m` | `200` |  |
+| [286](../regions/rhine-meuse/tidal.toml#L286) | `channels[10]`<br>`half_m` | `250` |  |
+| [287](../regions/rhine-meuse/tidal.toml#L287) | `channels[10]`<br>`step_m` | `10` |  |
 | | **`channels[11]`** | | See the note on `channels[1]`. |
-| [286](../regions/rhine-meuse/tidal.toml#L286) | `channels[11]`<br>`half_m` | `150` |  |
-| [287](../regions/rhine-meuse/tidal.toml#L287) | `channels[11]`<br>`step_m` | `10` |  |
+| [295](../regions/rhine-meuse/tidal.toml#L295) | `channels[11]`<br>`half_m` | `150` |  |
+| [296](../regions/rhine-meuse/tidal.toml#L296) | `channels[11]`<br>`step_m` | `10` |  |
 | | **`channels[19]`** | | See the note on `channels[1]`. |
-| [336](../regions/rhine-meuse/tidal.toml#L336) | `channels[19]`<br>`half_m` | `1500` |  |
-| [337](../regions/rhine-meuse/tidal.toml#L337) | `channels[19]`<br>`step_m` | `50` |  |
+| [345](../regions/rhine-meuse/tidal.toml#L345) | `channels[19]`<br>`half_m` | `1500` |  |
+| [346](../regions/rhine-meuse/tidal.toml#L346) | `channels[19]`<br>`step_m` | `50` |  |
 | | **`channels[20]`** | | See the note on `channels[1]`. |
-| [344](../regions/rhine-meuse/tidal.toml#L344) | `channels[20]`<br>`half_m` | `1500` |  |
-| [345](../regions/rhine-meuse/tidal.toml#L345) | `channels[20]`<br>`step_m` | `50` |  |
+| [353](../regions/rhine-meuse/tidal.toml#L353) | `channels[20]`<br>`half_m` | `1500` |  |
+| [354](../regions/rhine-meuse/tidal.toml#L354) | `channels[20]`<br>`step_m` | `50` |  |
 | | **`channels[22]`** | | The Haringvliet runs either side of the island of Tiengemeten: two channels. |
-| [360](../regions/rhine-meuse/tidal.toml#L360) | `channels[22]`<br>`half_m` | `2500` |  |
-| [361](../regions/rhine-meuse/tidal.toml#L361) | `channels[22]`<br>`step_m` | `50` |  |
+| [369](../regions/rhine-meuse/tidal.toml#L369) | `channels[22]`<br>`half_m` | `2500` |  |
+| [370](../regions/rhine-meuse/tidal.toml#L370) | `channels[22]`<br>`step_m` | `50` |  |
 | | **`channels[23]`** | | See the note on `channels[1]`. |
-| [368](../regions/rhine-meuse/tidal.toml#L368) | `channels[23]`<br>`half_m` | `2500` |  |
-| [369](../regions/rhine-meuse/tidal.toml#L369) | `channels[23]`<br>`step_m` | `50` |  |
+| [377](../regions/rhine-meuse/tidal.toml#L377) | `channels[23]`<br>`half_m` | `2500` |  |
+| [378](../regions/rhine-meuse/tidal.toml#L378) | `channels[23]`<br>`step_m` | `50` |  |
 | | **`channels[24]`** | | See the note on `channels[1]`. |
-| [376](../regions/rhine-meuse/tidal.toml#L376) | `channels[24]`<br>`half_m` | `2500` |  |
-| [377](../regions/rhine-meuse/tidal.toml#L377) | `channels[24]`<br>`step_m` | `50` |  |
+| [385](../regions/rhine-meuse/tidal.toml#L385) | `channels[24]`<br>`half_m` | `2500` |  |
+| [386](../regions/rhine-meuse/tidal.toml#L386) | `channels[24]`<br>`step_m` | `50` |  |
 | | **`channels[25]`** | | See the note on `channels[1]`. |
-| [384](../regions/rhine-meuse/tidal.toml#L384) | `channels[25]`<br>`half_m` | `2500` |  |
-| [385](../regions/rhine-meuse/tidal.toml#L385) | `channels[25]`<br>`step_m` | `50` |  |
+| [393](../regions/rhine-meuse/tidal.toml#L393) | `channels[25]`<br>`half_m` | `2500` |  |
+| [394](../regions/rhine-meuse/tidal.toml#L394) | `channels[25]`<br>`step_m` | `50` |  |
 | | **`pools[1]`** | | Pools (#153; fdmr_runner.network_build): water beside the channels that stores the tide but carries little through it, each joined to a junction through an opening passing C sqrt(2 g dh) (`opening_m2`, C: the openings' area times their discharge coefficient). Its surface: the area of Kadaster's TOP10NL water polygons ([pdok_top10nl](references.md#pdok_top10nl)) with their centre in its `bbox` (west, south, east, north), of the uses and tide in `water` (TOP10NL's harbour basins reached by the tide, by default), less those in the network's own channels. Taken as standing walls (quays, steep creek banks: the area the same at every level), each holding the tide as one level, a well-mixed water for the salt.  The openings: FDMR's choice, wide enough that the head across one is under a millimetre as the tide fills it (a basin of 5 km2 rising 1.8 m in 6 hours takes about 400 m3/s, which 5000 m2 passes on 0.3 mm). A basin's real mouths are wider than that, or many. |
-| [406](../regions/rhine-meuse/tidal.toml#L406) | `pools[1]`<br>`opening_m2` | `5000` |  |
+| [415](../regions/rhine-meuse/tidal.toml#L415) | `pools[1]`<br>`opening_m2` | `5000` |  |
 | | **`pools[2]`** | | See the note on `pools[1]`. |
-| [412](../regions/rhine-meuse/tidal.toml#L412) | `pools[2]`<br>`opening_m2` | `5000` |  |
+| [421](../regions/rhine-meuse/tidal.toml#L421) | `pools[2]`<br>`opening_m2` | `5000` |  |
 | | **`pools[3]`** | | The Biesbosch's tidal creeks and basins beside the Nieuwe Merwede and the Amer, split at 4.79 E between the Nieuwe Merwede's two ends. |
-| [421](../regions/rhine-meuse/tidal.toml#L421) | `pools[3]`<br>`opening_m2` | `5000` |  |
+| [430](../regions/rhine-meuse/tidal.toml#L430) | `pools[3]`<br>`opening_m2` | `5000` |  |
 | | **`pools[4]`** | | See the note on `pools[1]`. |
-| [428](../regions/rhine-meuse/tidal.toml#L428) | `pools[4]`<br>`opening_m2` | `5000` |  |
-| | **`gates[1]`** | | Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; [dsm2](references.md#dsm2)): each joins two junctions, its devices' settings set each step by its rule (fdmr_plugins.open_network.rules).  The Haringvliet sluices: 17 openings, each 56.5 m wide (Rijkswaterstaat, [rws_haringvlietsluizen](references.md#rws_haringvlietsluizen)). Operated by the discharge programme LPH'84 (Rijkswaterstaat 1984, [rws1984lph](references.md#rws1984lph), p. 6 and appendix 2): the opening is set from the Rhine's discharge at Lobith a day to a day and a half before, and passes water only out to sea, only while the sea is lower than the Haringvliet: closed below 1100 m3/s (but for culverts of about 10 m3/s, left out), 25 m2 to 1700 m3/s, then the area of appendix 2's curve (read off it, +-50 m2), fully open from 9500 m3/s. Since 2019 the sluices also stand ajar on the flood tide (the Kier, Kierbesluit; [paalvast2016kier](references.md#paalvast2016kier), section 2.1, a-h): from 1500 m3/s, the flood opening by that table's maxima. Not represented: the Kier's larger ebb openings between 1400 and 3000 m3/s, given only as a figure. The sill at NAP -5.5 m: LPH'84's full opening, about 5600 m2 over the 960.5 m, is 5.8 m deep at the mean level of about NAP +0.3 m. The flow coefficient 0.6: a sluice gate's in free flow (Chow 1959, ch. 17, [chow1959](references.md#chow1959)). |
-| [453](../regions/rhine-meuse/tidal.toml#L453) | `gates[1]`<br>`width_m` | `960.5` |  |
-| [454](../regions/rhine-meuse/tidal.toml#L454) | `gates[1]`<br>`sill` | `-5.5` |  |
-| [455](../regions/rhine-meuse/tidal.toml#L455) | `gates[1]`<br>`coef` | `0.6` |  |
-| [457](../regions/rhine-meuse/tidal.toml#L457) | `gates[1]`<br>`discharge.lag_h` | `[24, 36]` |  |
-| [458](../regions/rhine-meuse/tidal.toml#L458) | `gates[1]`<br>`ebb_area` | `[[1100, 25], [1700, 25], [2000, 100], [2500, 330], [3000, 600], [3500, 900], [4000, 1200], [5000, 1520], [6000, 1850], [7000, 2200], [8000, 2750], [9000, 3500], [9500, 4500], [9501, 5600]]` |  |
-| [459](../regions/rhine-meuse/tidal.toml#L459) | `gates[1]`<br>`flood_area` | `[[1500, 123], [1800, 302], [2800, 401], [3000, 700], [3600, 900], [4200, 1100], [4400, 1200]]` |  |
+| [437](../regions/rhine-meuse/tidal.toml#L437) | `pools[4]`<br>`opening_m2` | `5000` |  |
+| | **`gates[1]`** | | Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; [dsm2](references.md#dsm2)): each joins two junctions, its devices' settings set each step by its rule (fdmr_plugins.open_network.rules).  The Haringvliet sluices: 17 openings, each 56.5 m wide (Rijkswaterstaat, [rws_haringvlietsluizen](references.md#rws_haringvlietsluizen)). Operated by the discharge programme LPH'84 (Rijkswaterstaat 1984, [rws1984lph](references.md#rws1984lph), p. 6 and appendix 2): the opening is set from the Rhine's discharge at Lobith a day to a day and a half before, and passes water only out to sea, only while the sea is lower than the Haringvliet: closed below 1100 m3/s (but for culverts of about 10 m3/s, left out), 25 m2 to 1700 m3/s, then the area of appendix 2's curve (read off it, +-50 m2), fully open from 9500 m3/s. Since 2019 the sluices also stand ajar on the flood tide (the Kier, Kierbesluit; [paalvast2016kier](references.md#paalvast2016kier), section 2.1, a-h): from 1500 m3/s, the flood opening up to that table's maxima ("tot maximaal", p. 8). Not represented: the Kier's larger ebb openings between 1400 and 3000 m3/s, given only as a figure.  The Kier's salt limit (#195): the Kierbesluit fixes that the salt may not pass the line Spui-Middelharnis, and the Kier is run to keep it there ([paalvast2016kier](references.md#paalvast2016kier), p. 10); the water board's account of the protocol is that the Kier shuts when the limit is threatened ([nieuweoogst2018kier](references.md#nieuweoogst2018kier)). So the flood opening is shut while the chloride carried at the line (at Middelharnis's measuring buoy and off the Spui's mouth) is at or above 150 mg/L, the norm for the fresh-water intake at the Bernisse behind it (de Vries 2014, as Deltares cites it, [tiessen2016haringvliet](references.md#tiessen2016haringvliet)): no open text of the protocol gives its own threshold (the water board's "100 milligram" names no unit, and is below the rivers' own chloride here). From 1 Dec 2026; before, the flood opening was the table's maximum whenever the sea stood higher, and the network carried far too much salt behind the sluices (Stellendam's median 7977 against 758 mg/L, 7-21 Mar 2026). The sill at NAP -5.5 m: LPH'84's full opening, about 5600 m2 over the 960.5 m, is 5.8 m deep at the mean level of about NAP +0.3 m. The flow coefficient 0.6: a sluice gate's in free flow (Chow 1959, ch. 17, [chow1959](references.md#chow1959)). |
+| [476](../regions/rhine-meuse/tidal.toml#L476) | `gates[1]`<br>`width_m` | `960.5` |  |
+| [477](../regions/rhine-meuse/tidal.toml#L477) | `gates[1]`<br>`sill` | `-5.5` |  |
+| [478](../regions/rhine-meuse/tidal.toml#L478) | `gates[1]`<br>`coef` | `0.6` |  |
+| [480](../regions/rhine-meuse/tidal.toml#L480) | `gates[1]`<br>`discharge.lag_h` | `[24, 36]` |  |
+| [481](../regions/rhine-meuse/tidal.toml#L481) | `gates[1]`<br>`ebb_area` | `[[1100, 25], [1700, 25], [2000, 100], [2500, 330], [3000, 600], [3500, 900], [4000, 1200], [5000, 1520], [6000, 1850], [7000, 2200], [8000, 2750], [9000, 3500], [9500, 4500], [9501, 5600]]` |  |
+| [482](../regions/rhine-meuse/tidal.toml#L482) | `gates[1]`<br>`flood_area` | `[[1500, 123], [1800, 302], [2800, 401], [3000, 700], [3600, 900], [4200, 1100], [4400, 1200]]` |  |
+| [483](../regions/rhine-meuse/tidal.toml#L483) | `gates[1]`<br>`salt_limit.chloride` | `150` |  |
 | | **`gates[2]`** | | The Maeslant barrier: open, its two sides one water, until the water at Rotterdam reaches NAP +3.0 m or at Dordrecht NAP +2.9 m, its closing levels (Rijkswaterstaat, [rws_maeslantkering](references.md#rws_maeslantkering)); then shut until the sea falls below the river behind it. |
-| [469](../regions/rhine-meuse/tidal.toml#L469) | `gates[2]`<br>`width_m` | `360` |  |
-| [470](../regions/rhine-meuse/tidal.toml#L470) | `gates[2]`<br>`sill` | `-17.0` |  |
-| [471](../regions/rhine-meuse/tidal.toml#L471) | `gates[2]`<br>`coef` | `1.0` |  |
-| [473](../regions/rhine-meuse/tidal.toml#L473) | `gates[2]`<br>`close_at[1].level` | `3.0` |  |
-| [473](../regions/rhine-meuse/tidal.toml#L473) | `gates[2]`<br>`close_at[2].level` | `2.9` |  |
+| [493](../regions/rhine-meuse/tidal.toml#L493) | `gates[2]`<br>`width_m` | `360` |  |
+| [494](../regions/rhine-meuse/tidal.toml#L494) | `gates[2]`<br>`sill` | `-17.0` |  |
+| [495](../regions/rhine-meuse/tidal.toml#L495) | `gates[2]`<br>`coef` | `1.0` |  |
+| [497](../regions/rhine-meuse/tidal.toml#L497) | `gates[2]`<br>`close_at[1].level` | `3.0` |  |
+| [497](../regions/rhine-meuse/tidal.toml#L497) | `gates[2]`<br>`close_at[2].level` | `2.9` |  |
+| | **`stations[21]`** | | See the note on `stations[1]`. |
+| [657](../regions/rhine-meuse/tidal.toml#L657) | `stations[21]`<br>`off_m` | `2500` | in the Haringvliet's southern water, 2.2 km off the channel's line, beyond its surveyed sections |
+| | **`channels[26]`** | | See the note on `channels[1]`. |
+| [713](../regions/rhine-meuse/tidal.toml#L713) | `channels[26]`<br>`half_m` | `4000` |  |
+| [714](../regions/rhine-meuse/tidal.toml#L714) | `channels[26]`<br>`step_m` | `50` |  |
+| | **`channels[27]`** | | See the note on `channels[1]`. |
+| [721](../regions/rhine-meuse/tidal.toml#L721) | `channels[27]`<br>`half_m` | `4000` |  |
+| [722](../regions/rhine-meuse/tidal.toml#L722) | `channels[27]`<br>`step_m` | `50` |  |
+| | **`channels[28]`** | | See the note on `channels[1]`. |
+| [730](../regions/rhine-meuse/tidal.toml#L730) | `channels[28]`<br>`half_m` | `4000` |  |
+| [731](../regions/rhine-meuse/tidal.toml#L731) | `channels[28]`<br>`step_m` | `50` |  |
+| | **`channels[29]`** | | See the note on `channels[1]`. |
+| [738](../regions/rhine-meuse/tidal.toml#L738) | `channels[29]`<br>`half_m` | `3000` |  |
+| [739](../regions/rhine-meuse/tidal.toml#L739) | `channels[29]`<br>`step_m` | `50` |  |
+| | **`stations[23]`** | | See the note on `stations[1]`. |
+| [745](../regions/rhine-meuse/tidal.toml#L745) | `stations[23]`<br>`off_m` | `5000` | on the south shore, 5 km from the fairway in the same water |
+| | **`stations[25]`** | | See the note on `stations[1]`. |
+| [758](../regions/rhine-meuse/tidal.toml#L758) | `stations[25]`<br>`off_m` | `4000` |  |
+| | **`stations[26]`** | | See the note on `stations[1]`. |
+| [766](../regions/rhine-meuse/tidal.toml#L766) | `stations[26]`<br>`off_m` | `3000` |  |
+| | **`stations[27]`** | | See the note on `stations[1]`. |
+| [773](../regions/rhine-meuse/tidal.toml#L773) | `stations[27]`<br>`off_m` | `5000` | As in `stations[23]`: on the south shore, 5 km from the fairway in the same water |
 
 ## Region sf-bay-delta
 
@@ -1600,9 +1626,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/mesh.py:461](../python/fdmr_plugins/fvcom/mesh.py#L461) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
 | [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:463](../python/fdmr_plugins/fvcom/mesh.py#L463) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
-| [python/fdmr_plugins/open_network/__init__.py:67](../python/fdmr_plugins/open_network/__init__.py#L67) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
-| [python/fdmr_plugins/open_network/__init__.py:68](../python/fdmr_plugins/open_network/__init__.py#L68) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
-| [python/fdmr_plugins/open_network/rules.py:33](../python/fdmr_plugins/open_network/rules.py#L33) | `WEIR` | `0` |  |
+| [python/fdmr_plugins/open_network/__init__.py:76](../python/fdmr_plugins/open_network/__init__.py#L76) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
+| [python/fdmr_plugins/open_network/__init__.py:77](../python/fdmr_plugins/open_network/__init__.py#L77) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
+| [python/fdmr_plugins/open_network/__init__.py:78](../python/fdmr_plugins/open_network/__init__.py#L78) | `EASE_S` | `6 * 3600` | each set level is eased in from the start's level over this, inside the spin-up (FDMR's choice: half a tide; a 5 m tide set at once on water at rest dried a channel, #195) |
+| [python/fdmr_plugins/open_network/rules.py:37](../python/fdmr_plugins/open_network/rules.py#L37) | `WEIR` | `0` |  |
 | [python/fdmr_plugins/river_routing/calibration.py:30](../python/fdmr_plugins/river_routing/calibration.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/river_routing/calibration.py:31](../python/fdmr_plugins/river_routing/calibration.py#L31) | `SCALE_LIMITS` | `(0.3, 3.0)` | a correction outside this says the data is wrong, not the river |
 | [python/fdmr_plugins/river_routing/calibration.py:32](../python/fdmr_plugins/river_routing/calibration.py#L32) | `MAX_SPREAD` | `0.4` | the middle half of the events must lie within this fraction of their median |

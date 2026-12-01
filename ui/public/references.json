@@ -1843,12 +1843,12 @@
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 40,
+     "line": 43,
      "text": "theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)"
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 430,
+     "line": 439,
      "text": "Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):"
     },
     {
@@ -3350,7 +3350,7 @@
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 448,
+     "line": 471,
      "text": "ref:chow1959)."
     },
     {
@@ -5880,17 +5880,17 @@
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 41,
+     "line": 44,
      "text": "basins = \"top10nl\"  # the pools' water: Kadaster's TOP10NL water polygons (ref:pdok_top10nl)"
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 391,
+     "line": 400,
      "text": "Kadaster's TOP10NL water polygons (ref:pdok_top10nl) with their centre in"
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 592,
+     "line": 616,
      "text": "Places: the waters' own, from Kadaster's TOP10NL (ref:pdok_top10nl)."
     },
     {
@@ -9323,7 +9323,7 @@
    "in": "Ecoconsult, report 2016-01",
    "url": "https://www.vliz.be/imisdocs/publications/ocrd/301848.pdf",
    "note": "Section 2.1: the Haringvliet sluices under the Kier (HOP, after van Leeuwen et al. 2004): opened on the ebb from a Rhine discharge of 1200 m3/s, ebb openings larger than LPH'84's between 1400 and 3000 m3/s (a figure only), and on the flood from 1500 m3/s, the flood openings' maxima by discharge (a-h: 123 m2 to 1800 m3/s up to 1200 m2 above 4400 m3/s). In Dutch.",
-   "checked": "The report read: sections 1 and 2.1, 29 Nov 2026",
+   "checked": "The report read: sections 1 and 2.1, 29 Nov 2026; section 2.2 (the salt limit, the line Spui-Middelharnis, p. 10), 1 Dec 2026",
    "citation": "Paalvast, P. (2016). Monitoringsplan ecologie project Kierbesluit. Ecoconsult, report 2016-01. https://www.vliz.be/imisdocs/publications/ocrd/301848.pdf",
    "used": [
     {
@@ -9333,8 +9333,18 @@
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 442,
+     "line": 451,
      "text": "on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,"
+    },
+    {
+     "file": "regions/rhine-meuse/tidal.toml",
+     "line": 458,
+     "text": "(ref:paalvast2016kier, p. 10); the water board's account of the protocol is"
+    },
+    {
+     "file": "tools/validation/rhine_meuse_tidal/README.md",
+     "line": 115,
+     "text": "The Kierbesluit's table gives the flood opening by the Rhine's discharge, each area a maximum (\"tot maximaal\"). It also fixes that the salt may not pass the line Spui-Middelharnis, and the Kier is run"
     }
    ]
   },
@@ -9988,7 +9998,7 @@
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 435,
+     "line": 444,
      "text": "ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84"
     }
    ]
@@ -10012,7 +10022,7 @@
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 463,
+     "line": 487,
      "text": "(Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls"
     }
    ]
@@ -10036,12 +10046,12 @@
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 27,
-     "text": "reckoning (ref:rws1984lph); the floodplains above the surveyed banks (the"
+     "line": 30,
+     "text": "the Hollandsche IJssel, 30 m3/s in LPH'84's reckoning (ref:rws1984lph); the"
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 436,
+     "line": 445,
      "text": "(Rijkswaterstaat 1984, ref:rws1984lph, p. 6 and appendix 2): the opening is"
     }
    ]
@@ -10925,6 +10935,30 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 336,
      "text": "\"ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)\","
+    }
+   ]
+  },
+  {
+   "key": "tiessen2016haringvliet",
+   "authors": "Tiessen, M.",
+   "year": 2016,
+   "title": "Zoutverspreiding via voormalige getijdegeulen in het Haringvliet: hypothese vorming",
+   "kind": "report",
+   "in": "Deltares memo 1230077-001-ZWS-0006 to Rijkswaterstaat WVL, 12 December 2016",
+   "url": "https://publications.deltares.nl/1230077_001_0006.pdf",
+   "note": "Salt in the Haringvliet's deep former tidal channels (the pit at Middelharnis), its stratification and flushing; section 1: the norm at the Bernisse fresh-water intake, 150 mg Cl/L (citing de Vries 2014). In Dutch.",
+   "checked": "Read sections 1 and 4 (text extracted from the PDF), 1 Dec 2026",
+   "citation": "Tiessen, M. (2016). Zoutverspreiding via voormalige getijdegeulen in het Haringvliet: hypothese vorming. Deltares memo 1230077-001-ZWS-0006 to Rijkswaterstaat WVL, 12 December 2016. https://publications.deltares.nl/1230077_001_0006.pdf",
+   "used": [
+    {
+     "file": "regions/rhine-meuse/tidal.toml",
+     "line": 463,
+     "text": "(de Vries 2014, as Deltares cites it, ref:tiessen2016haringvliet): no open"
+    },
+    {
+     "file": "tools/validation/rhine_meuse_tidal/README.md",
+     "line": 117,
+     "text": "The network used to open the flood opening to the table's maximum whenever the sea stood higher. It now shuts it while the chloride it carries at the line (Middelharnis's buoy, and off the Spui's mout"
     }
    ]
   },
@@ -12489,6 +12523,30 @@
      "file": "runner/dsm2/gtm-sediment.patch",
      "line": 10,
      "text": "(Stokes/van Rijn, ref:vanrijn1984) and its critical shear stress from Brownlie's"
+    }
+   ]
+  },
+  {
+   "key": "nieuweoogst2018kier",
+   "authors": "van Woerkom, M.",
+   "year": 2018,
+   "title": "Onrust bij boeren en tuinders over Kierbesluit",
+   "kind": "web",
+   "in": "Nieuwe Oogst, 25 August 2018",
+   "url": "https://www.nieuweoogst.nl/nieuws/2018/08/25/onrust-bij-boeren-en-tuinders-over-kierbesluit",
+   "note": "Waterschap Hollandse Delta's account of the Kier's protocol: a salt limit, monitored continuously by buoys at several depths; if it threatens to be exceeded the Kier shuts. The limit is given as \"100 milligram\", with no unit or place stated. In Dutch.",
+   "checked": "Read in full, 1 Dec 2026",
+   "citation": "van Woerkom, M. (2018). Onrust bij boeren en tuinders over Kierbesluit. Nieuwe Oogst, 25 August 2018. https://www.nieuweoogst.nl/nieuws/2018/08/25/onrust-bij-boeren-en-tuinders-over-kierbesluit",
+   "used": [
+    {
+     "file": "regions/rhine-meuse/tidal.toml",
+     "line": 459,
+     "text": "that the Kier shuts when the limit is threatened (ref:nieuweoogst2018kier)."
+    },
+    {
+     "file": "tools/validation/rhine_meuse_tidal/README.md",
+     "line": 115,
+     "text": "The Kierbesluit's table gives the flood opening by the Rhine's discharge, each area a maximum (\"tot maximaal\"). It also fixes that the salt may not pass the line Spui-Middelharnis, and the Kier is run"
     }
    ]
   },
