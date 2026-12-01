@@ -30,7 +30,7 @@ Each area is listed in `regions/<id>/ground.toml` and built by `python -m fdmr_r
 - New Hope Tract's crests of 0.02 to 0.49 m and the -1.7 m crest south of it were ground beside the levees read as banks;
 - the "lowered north-east corner" of McCormack-Williamson Tract was such ground too.
 
-`fdmr_adapters.usgs3dep` now asks on cells square in degrees and takes the rows onto the cells asked for. The flood map's land (`regions/sf-bay-delta/flood_land.json`, `fdmr_runner.flood_build land`) was fetched the same way and must be rebuilt.
+`fdmr_adapters.usgs3dep` now asks on cells square in degrees and takes the rows onto the cells asked for. The flood map's land (`regions/sf-bay-delta/flood_land.json`, `fdmr_runner.flood_build land`) was fetched the same way; it was rebuilt on true ground on the runner on 1 December 2026 (cycle 2026-12-01T12:15Z, 19,626 boxes against 19,520).
 
 **The areas** (`ground.toml`, built 1 December 2026 on 3.3 m ground):
 
@@ -38,11 +38,12 @@ Each area is listed in `regions/<id>/ground.toml` and built by `python -m fdmr_r
 |---|---|---|---|---|
 | McCormack-Williamson Tract | 627 | 159 | 253-256, 258-260, 449 | 3.41 to 7.27 m |
 | New Hope Tract | 3,024 | 208 | 257-262, 274, 275 | 4.16 to 9.54 m |
-| North of the Mokelumne below the Cosumnes (the Cosumnes River Preserve's lowlands) | 236 | 89 | 257, 258, 448, 449 | 1.17 to 8.46 m |
 | West of Snodgrass Slough | 75 | 31 | 254, 342, 455 | 6.43 to 8.31 m |
 
-- **McCormack-Williamson Tract** in 3DEP's lidar is fields at about 0 to 2 m within whole levees. At 3.3 m cells the service serves CA_Sacramento_2017 (flown January 2018) and CA_FEMALevee_D23 (June 2023), by its own catalogue. The radar sees about three quarters of the tract as water on every pass, dry autumn included (below). Which of the two the tract is now is #163's question.
-- **The Preserve's lowlands** north of the Mokelumne have banks of 1.2 to 2.7 m on Lost Slough (nodes 448, 449) and the Mokelumne (257, 258): ground the river reaches in a flood.
+- **McCormack-Williamson Tract** in 3DEP's lidar is fields at about 0 to 2 m within whole levees. At 3.3 m cells the service serves CA_Sacramento_2017 (flown January 2018) there, by its own catalogue. Its levees have been breached and rebuilt since: its `works` (below) set the crests the lidar predates.
+- **The Cosumnes River Preserve's lowlands**, north of the Mokelumne below the Cosumnes, were an area here (236 cells, banks of 1.2 to 2.7 m) and are taken out (below).
+
+**Works: levees changed after the lidar was flown (#164).** An area's `works` in `ground.toml` each name a point on its levee, a length, the crest after, the date from which it stands and its source. `fdmr_plugins.flooded.ground.load` sets the crests of the bank faces nearest the point, as many as the length spans, for the works in force on a run's first day, in date order, so a later work overrides an earlier one on the same faces (`network.py` and `check.py` pass their run's first day). A Dutch dike lowered for Room for the River, or a Columbia levee set back, is one more entry.
 
 ## The test: February 2025
 
@@ -181,8 +182,64 @@ On true ground, with the network's mapped water, the banks stand where the levee
 | North of the Mokelumne (the Preserve's lowlands) | 3.5 million m³ | 2.4 km² | 15 February |
 
 - New Hope Tract and the ground west of Snodgrass Slough stay dry, as the radar saw them: #125's false crests (0.02 m, -1.7 m) are gone.
-- The Preserve's lowlands take water over their low banks. Whether the radar saw them wet after the peak needs the radar's file on the runner: `check.py --area north_of_mokelumne --water FILE`. The radar's winter water there may be the Preserve's managed wetlands, wet before the flood (#125 above).
-- McCormack-Williamson Tract's forced run against the radar (`results.json`) was made with #125's block, on stretched ground. It is to rerun with the new block: `check.py --write --water FILE`.
+- The Preserve's lowlands take water over their low banks: taken out the same day (below).
+- McCormack-Williamson Tract: below.
+
+### 1 December 2026: McCormack-Williamson Tract open to the tide, and the Preserve's lowlands taken out (#164)
+
+**The runner's checks on the lidar's ground** (`check.py --write --water FILE` and `--area north_of_mokelumne`, run on the runner, live tree cccae5a):
+- **McCormack-Williamson Tract**, its levees whole in the 2018 lidar: the model held no water until the flood topped 3.4 m on 15 February, then 6.02 km², full, and kept it. The radar saw 3.4 to 4.3 km² of water on every pass from 26 January to 15 March, before the flood as after it (but 0.0 km² on 3 March, a pass that saw no water anywhere on the tract). CSI 0 before the flood, 0.65 to 0.69 after.
+- **The Preserve's lowlands**: the model had 0.85 to 2.0 km² under water on every pass from 7 February; the radar saw 0.0 to 0.23 km². CSI 0.12 at best.
+
+**What keeps McCormack-Williamson Tract wet: it has been open water since January 2023.**
+- In January 2023 the Mokelumne overtopped the tract's levee and breached it, then the levees on Dead Horse Cut and Snodgrass Slough breached too, and the tract filled. Reclamation District 2110 stabilised the three breaches from 6 September to 10 November 2023, and left the tract flooded (ref:rwqcb2023mwtrepairs).
+- After those repairs the tract's mean lower low water was about 4.9 ft and its mean higher high water about 5.1 ft, NAVD88: a tidal range of about 0.2 ft, through the south-west levee's breach. The Mokelumne breach was built as designed (ref:dwr2023mwtaddendum).
+- In 2024 DWR's restoration (Phase B) lowered the south-west levee on Dead Horse Cut to about 2.5 ft over about 1,000 ft, built a weir in the east levee and mended the west levee. Its builders report 2,400 ft of levee lowered in 2024, two weirs and much of the southern levee opened, and the tract's tides restored for good (ref:dwr2023mwtaddendum, ref:sercal2025mwt).
+- Vantor's WorldView-3 image of 13 September 2025 (ref:esri_world_imagery) shows each one: open water over the whole tract, the south-west levee gone for about 330 m, the rock-faced east weir (about 275 m), the Mokelumne breach with its sediment fan inside.
+- 3DEP serves the tract from CA_Sacramento_2017, flown in January 2018, before all of it. The June 2023 levee lidar (CA_FEMALevee_D23) has no data on the tract's levees: checked by locking the service to each collection at the Mokelumne breach and the south-west levee, 1 December 2026.
+- No USGS or CDEC gauge was found on the tract. The documents' heights are in ft on NAVD88: where the lidar and the documents measure the same thing, they agree (the east levee's 18.0 to 20.0 ft against the lidar's 5.8 to 6.2 m; the 2017 Mokelumne breach's rock at 12.0 to 13.0 ft against 3.87 to 4.04 m).
+
+**The fix: the works in `ground.toml`**, each placed where the image shows it:
+
+| Since | Work | Faces | Crest (lidar's) | Source |
+|---|---|---|---|---|
+| 11 Nov 2023 | the Mokelumne River breach as designed, 300 ft | 1, node 258 | 2.13 m (4.04) | ref:rwqcb2023mwtphaseb, ref:dwr2023mwtaddendum |
+| 11 Nov 2023 | the Dead Horse Cut breach as stabilised, 350 ft | 1, node 260 | 1.49 m (3.42): the tract's low water after the repairs, an upper bound | ref:rwqcb2023mwtrepairs, ref:dwr2023mwtaddendum |
+| 1 Nov 2024 | the south-west levee degrade, 1,000 ft | 3, node 260 | 0.76 m (3.42 to 5.09) | ref:dwr2023mwtaddendum, ref:sercal2025mwt |
+| 1 Nov 2024 | the east levee weir, 900 ft | 3, nodes 258, 449 | 3.38 m (5.99 to 6.09) | ref:rwqcb2023mwtphaseb, ref:sercal2025mwt |
+| 1 Nov 2024 | the west levee repair, 500 ft | 2, node 255 | 4.88 m (3.41, 3.42) | ref:rwqcb2023mwtphaseb, ref:sercal2025mwt |
+
+Phase B's dates are its in-water season's end (1 August to 31 October; ref:rwqcb2023mwtphaseb): the documents say only "in 2024".
+
+**McCormack-Williamson Tract on its works, February and March 2025** (`check.py --write`, `results.json`; run in WSL fdmr-dev, 9 min 25 s with the negative check, 61 MB). The tract follows Benson's Ferry's stage through the south-west degrade, within 0.1 m. Its water against the radar's at each pass (the radar's from the runner's run on the lidar's ground):
+
+| Pass (UTC) | Radar water km² | Model water km² | Model level |
+|---|---|---|---|
+| 2025-01-26 02:00 | 4.07 | 6.17 | 1.85 m |
+| 2025-01-31 02:08 | 3.92 | 5.58 | 1.51 m |
+| 2025-01-31 14:07 | 3.41 | 4.82 | 1.22 m |
+| 2025-02-07 02:00 | 4.27 | 6.26 | 2.50 m |
+| 2025-02-12 02:08 | 4.26 | 6.26 | 2.20 m |
+| 2025-02-12 14:07 | 4.08 | 6.26 | 1.99 m |
+| 2025-02-19 01:59 | 3.93 | 6.26 | 2.51 m |
+| 2025-02-24 02:08 | 4.04 | 6.20 | 1.89 m |
+| 2025-02-24 14:07 | 4.00 | 5.92 | 1.68 m |
+| 2025-03-03 02:00 | 0.00 | 5.75 | 1.58 m |
+| 2025-03-08 02:08 | 3.91 | 5.86 | 1.63 m |
+| 2025-03-08 14:08 | 3.89 | 5.54 | 1.49 m |
+| 2025-03-15 02:00 | 4.15 | 6.13 | 1.80 m |
+
+- **The tract is water on every pass, as the radar sees it**, where on the lidar's levees it was dry until the flood.
+- **The model has 1.4 to 2.3 km² more water than the radar sees.** DWR's addendum gives about 1,200 acres (4.86 km²) at or below the tract's mean higher high water of 5.1 ft (1.55 m), from cbec's 2022 survey; 3DEP's 2018 cells give 5.70 km² there. The rest lies at the tract's edge, where it may be emergent marsh, which the radar does not count as open water, or ground higher now than in 2018 (the Mokelumne breach's sediment fan, the restoration's fill): not told apart here. Hits, misses and CSI per cell need the radar's file: `check.py --write --water FILE` on the runner.
+- At the peak (3.66 m on 15 February) the east weir and the stage over it fill the whole tract, 17.2 million m³.
+
+**Its tidal pool (#163)** takes the same works (`tidal_pools.toml`): openings at 0.76 m (node 260), 2.13 and 3.87 m (258) and 3.38 m (258, 449), starting at 1.46 m, Benson's Ferry's mean stage over the dry autumn of 2024. Its drawn water is the cells at or below 1.46 m (5.52 km², `pool_water.json`).
+
+**The Preserve's lowlands are taken out** (`ground.toml`, ground/north_of_mokelumne.json deleted). They are the Cosumnes River Preserve's floodplain, not ground behind banks:
+- west of Interstate 5 they are riparian forest open to Lost Slough and the Mokelumne: their "banks" there, 1.2 to 1.8 m, lie at or below their own cells' beds (1.5 to 2.0 m);
+- their 100 m cells ran across the Mokelumne's channel at Benson's Ferry, Interstate 5's embankment and the managed wetlands' berms east of it, which cells that size average away;
+- under forest the radar cannot see water, and where it can see it saw almost none;
+- their water budget did not close (#175 below).
 
 ### 1 December 2026: the Cosumnes's flood at Benson's Ferry (#175)
 
@@ -203,31 +260,33 @@ On true ground, with the network's mapped water, the banks stand where the levee
 
 **The network run** (`network.py`, `network.json`): our solver on DWR's historical inputs for 15 January to 21 March 2024, 5-minute steps. Run in WSL fdmr-dev on DWR's published inputs (ref:dwr2026dsm2input), through a stand-in for dsstool on pyhecdss; "DWR's network" reproduces runner_jobs_14 (4.39 m against 4.40 m).
 
-Our level at Benson's Ferry's node (257) against its measured stage (peak 3.31 m at 21:00 UTC on 4 March):
+Our level at Benson's Ferry's node (257) against its measured stage (peak 3.31 m at 21:00 UTC on 4 March; the runs with the tracts as rerun on 1 December 2026, below):
 
 | Run | Peak, model | Peak at (UTC) | Mean difference | RMS difference | Time |
 |---|---|---|---|---|---|
 | DWR's network | 4.39 m | 2 March 17:40 | -0.21 m | 0.45 m | 130 s |
-| With the tracts | 4.01 m | 2 March 18:40 | -0.21 m | 0.43 m | 1,072 s |
+| With the tracts | 4.10 m | 2 March 17:35 | -0.21 m | 0.42 m | 910 s |
 | With the Cosumnes carried | 3.45 m | 3 March 18:55 | -0.20 m | 0.35 m | 129 s |
-| With both | 3.30 m | 3 March 19:00 | -0.20 m | 0.34 m | 1,014 s |
+| With both | 3.33 m | 3 March 18:40 | -0.20 m | 0.33 m | 888 s |
 
 - **Carried, the Cosumnes's flood reaches node 446 at 186 m³/s at 21:35 UTC on 3 March**, against DWR's 286 m³/s on 2 March. Below the forks the Cosumnes and the Mokelumne together came to 195 m³/s (6,900 cfs, daily, 4 March).
 - **The peak at Benson's Ferry falls by 0.94 m**, to 0.13 m over the gauge. It comes 26 hours before the gauge's instead of 51. The RMS difference falls by a fifth.
 - **Manning's n:** at 0.060, the top of Chow's range, the peak is 3.36 m (RMS 0.33 m). At 0.035, the bottom, the run stops on its first day: the shallower, faster flow runs critical over a riffle about 14 km below Michigan Bar.
 - **At McConnell** our level peaks 35 minutes after the gauge (13.09 m at 04:00 UTC on 3 March), but stands 1.57 m over it throughout (RMS 1.58 m). 3DEP's "bed" there is the water surface it was flown at, so the channel below it is missing and the river stands too high: the next thing to fix on the river (below).
-- **With the tracts as well,** the peak is 3.30 m. Only the Preserve's lowlands take water (up to 1.5 million m³). They pass up to 84 m³/s from Lost Slough to the Mokelumne. Their water budget does not close: 11.5 million m³ over the run, 2 m³/s on average (below). New Hope Tract, McCormack-Williamson Tract and the ground west of Snodgrass Slough stay dry.
+- **With the tracts as well,** the peak is 3.33 m (rerun 1 December 2026 with the tracts' works and without the Preserve's lowlands: 36 min 32 s for the five runs, 2.35 GB at most, WSL fdmr-dev).
+  - McCormack-Williamson Tract, open since the 2023 repairs through the Mokelumne breach (2.13 m) and the Dead Horse Cut breach (1.49 m), is a lake of 5.7 to 6.3 km² through the run, holding 4.1 to 8.9 million m³. It takes up to 202 m³/s from the Mokelumne over the breach and gives up to 112 m³/s back. Its water budget closes: 1,415 m³ over the run.
+  - New Hope Tract and the ground west of Snodgrass Slough stay dry.
+  - Before (the lidar's levees, and the Preserve's lowlands as a block): 3.30 m, RMS 0.34 m. Then only the Preserve's lowlands took water, up to 1.5 million m³, passing up to 84 m³/s from Lost Slough to the Mokelumne, and their budget did not close: 11.5 million m³ over the run, 2 m³/s on average.
 - **What is still off:** the mean difference stays at -0.20 m over the run, and the flood peaks a day early at Benson's Ferry. Neither is the Cosumnes's peak. The water no gauge measures (21% over the flood) is not in DWR's inputs.
 
 ## What follows
 
-- **McCormack-Williamson Tract:** 3DEP's lidar shows fields within whole levees; the radar sees open water all year (#163). Its pool (`tidal_pools.toml`) is rebuilt from the block on true ground: the radar's 2.8 to 3.4 km² lie at 0.84 to 0.93 m, and its openings, the lowered stretches of its levee, are 3.41 to 4.04 m (#163's 0.82 to 2.15 m were the stretched ground). It is counted once: with `tidal_pools` on, the pool carries it and its ground area is left out (`fdmr_plugins.flooded.ground.load`, `network.py --tidal-pools`).
-- **The Preserve's lowlands pass water from Lost Slough to the Mokelumne, and their block's budget does not close** (11.5 million m³ over 66 days). Where a bank's faces take water at one node and give it back at another, what the network gives a face and what the block takes differ. To find in `fdmr_math::shallow2d`'s breach exchange.
+- **McCormack-Williamson Tract's works are placed from documents and one image, not surveyed.** The crests are the designs' (the 2024 as-built heights were not found); the Dead Horse Cut breach's sill of 2023-24 is an upper bound read from the tract's low water. A survey of the tract and its works (DWR's cbec surveyed its floor in November 2022, ref:dwr2023mwtaddendum) would replace both 3DEP's 2018 floor and these crests. Its pool (#163) takes the same works.
+- **The Preserve's floodplain is the river's, not a block's.** Its forest is open to Lost Slough and the Mokelumne; it belongs in the Mokelumne's own sections, as the Cosumnes's floodplain is in the Cosumnes's (`river_channels.toml`). Until then the network has no floodplain storage there. The flow-through budget that did not close (11.5 million m³ over 66 days, from Lost Slough to the Mokelumne) is still to find in `fdmr_math::shallow2d`'s breach exchange. It is not every block open at two nodes: McCormack-Williamson Tract, open at nodes 258 and 260 in the 2024 run, closes its budget to 1,415 m³.
 - **The Cosumnes's channel below 3DEP's water surface:** our level at McConnell stands 1.57 m over the gauge. A survey of the channel (DWR's, or the Cosumnes River Preserve's), or the channel's depth from the measured rating at McConnell, would set it.
-- **The flood map's land** (`flood_land.json`) was fetched on stretched ground: to rebuild (`fdmr_runner.flood_build land`, its ground cache emptied).
 - **The water no gauge measures** (Deer Creek, Dry Creek, Morrison Creek; 21% of the flood below the forks).
 - **DSWx-S1 misses water flowing over the bypasses' vegetated floodplains** (above). A flood's extent there needs another map, such as optical passes on clear days after a peak (DSWx-HLS).
 - **The ground and the river are not in the published model:**
   - the Delta's published flows are still HYDRO's (#126);
   - a tidefile, which QUAL, our transport block (#124) and the published fields read, cannot carry a 2D block or channels DWR's grid has not (fdmr_plugins.dsm2.tidefile);
-  - so salinity and particles on these flows need transport that reads our solver's records directly (#174). The blocks' cost: 1,072 s against 130 s for the 10-week run.
+  - so salinity and particles on these flows need transport that reads our solver's records directly (#174). The blocks' cost: 910 s against 128 s for the 10-week run.

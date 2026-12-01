@@ -12,86 +12,99 @@
 # (fdmr_plugins.flooded.surveyed_areas); its starting level; its openings.
 
 # McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and
-# Snodgrass Slough. NASA's OPERA DSWx-S1 radar water maps show it as open
-# water on every pass from September 2024 to February 2026, 2.8 to 3.4 km2 of
-# its 4.4 km2, the dry autumn included (ref:opera_dswx_s1, #125,
-# tools/validation/flooded_ground/README.md). DWR's grid has nothing there.
+# Snodgrass Slough. Open to the tide since 2024: the Mokelumne breached its
+# levee in January 2023 and the tract has been flooded since; in 2024 DWR's
+# restoration lowered its south-west levee on Dead Horse Cut and built a weir
+# in its east levee (ground.toml `works`; ref:dwr2023mwtaddendum,
+# ref:sercal2025mwt). NASA's OPERA DSWx-S1 radar water maps show 3.4 to 4.3
+# km2 of open water on it on every pass from January to March 2025
+# (ref:opera_dswx_s1, tools/validation/flooded_ground/README.md). DWR's grid
+# has nothing there.
 #
 # Its basin: the 627 cells of 100 m of its ground block (ground.toml,
 # ground/mccormack_williamson.json), from 3DEP's bare-earth ground
-# (ref:usgs3dep_image) on true cells (#164): beds -0.15 to 1.92 m NAVD88,
-# median 0.89 m, 6.26 km2. Lidar does not see below water, so where the tract
-# was under water when it was flown, the cells hold the water's surface, not
-# its bed: the basin's volume below that level is a lower bound. No DWR survey
-# of the tract was found (DWR's i06 single-beam bathymetry layers, read 30 Nov
-# 2026). The cells give 2.54 km2 of water at 0.8 m, 3.16 km2 at 0.9 m and
-# 3.87 km2 at 1.0 m: the radar's 2.8 to 3.4 km2 lie between about 0.84 and 0.93 m.
-# (#163 read 1.0 to 1.15 m from #125's block, built on 3DEP's ground fetched
-# stretched north-south, 439 cells.)
+# (ref:usgs3dep_image, lidar flown January 2018, when the tract was dry
+# fields) on true cells (#164): beds -0.15 to 1.92 m NAVD88, median
+# 0.89 m, 6.26 km2. The cells give 4.76 km2 at 1.2 m, 5.45 km2 at 1.46 m and
+# 5.96 km2 at 1.7 m. DWR's addendum gives about 1,200 acres (4.86 km2) at or
+# below the tract's mean higher high water of 5.1 ft (1.55 m), from cbec's
+# survey of 2022 (ref:dwr2023mwtaddendum); the cells give 5.70 km2 there.
 [pool.mccormack_williamson]
 name = "McCormack-Williamson Tract"
 ground = "ground/mccormack_williamson.json"
 centre = { lon = -121.485, lat = 38.245, source = "ground.toml", note = "the ground block's seed, on the tract" }
-# The level the cells hold the radar's water at (above). On true ground no
-# opening reaches below 3.4 m (below), so the pool keeps the water it starts
-# with until a flood tops one: it starts where the radar sees it.
-start_m = { value = 0.9, source = "ref:opera_dswx_s1", note = "the 3DEP cells hold the radar's 2.8 to 3.4 km2 of water at 0.84 to 0.93 m" }
+# The tide's mean level outside: the pool is open to it through the south-west
+# levee's degrade (below), so it starts there.
+start_m = { value = 1.46, source = "ref:cdec", note = "Benson's Ferry's mean stage over the dry autumn of 2024, 1 September to 30 November (CDEC BEN hourly), as ground.toml's width_level" }
 
-# Its openings: the faces of the ground block more than 1 m below the median
-# crest of its 159 bank faces (5.44 m): the lowered stretches of its levee,
-# each one face of the block (99.9 m wide), its crest the lowest way over
-# 3DEP's ground to the river (ground/mccormack_williamson.json): 6 faces to
-# nodes 255, 258, 260. The north-east corner (node 258) reads 3.87 to 4.04 m:
-# the restoration's lowered levee. On the Snodgrass Slough side and at the
-# south tip (nodes 255, 260) 3.41 to 3.48 m. #163's openings of 0.82 to 2.15 m
-# at node 258 were 3DEP's ground fetched stretched: in 3DEP's lidar
-# (CA_Sacramento_2017, flown January 2018; CA_FEMALevee_D23, June 2023) the
-# tract is fields within whole levees, open to no tide. So the radar's water,
-# all year, is water the levees hold, not the tide's; or the tract was opened
-# after the lidar was flown.
+# Its openings: the faces of its ground block, with the levee works as built
+# (ground.toml `works`, all of them: the ground since November 2024), more
+# than 1 m below the median crest of its 159 bank faces (5.43 m), each
+# one face of the block (99.9 m wide): 8 faces to nodes 258, 260, 449.
+# - The south-west levee's degrade on Dead Horse Cut, 0.76 m (2.5 ft NAVD88,
+#   about 1,000 ft; ref:dwr2023mwtaddendum): three faces to node 260.
+# - The Mokelumne River breach as designed, 2.13 m (7.0 ft, 300 ft;
+#   ref:rwqcb2023mwtphaseb), and beside it the 2017 breach's rock, 3.87 m in
+#   the lidar: node 258.
+# - The east levee's weir, 3.38 m (11.1 ft, about 900 ft;
+#   ref:rwqcb2023mwtphaseb): three faces to nodes 258 and 449.
 #
 # Each weir's coefficient: 0.65, the coefficient of most of DWR's restored
 # sites' weirs (Yolo Flyway, Tule Red, Lindsey Slough; Decker Island's 0.4) in
 # gate_std_delta_grid.inp (ref:dwr2026dsm2input). Not fitted here.
 
 [[pool.mccormack_williamson.opening]]
-node = 255
+node = 258
 width_m = 99.9
-crest_m = 3.41
+crest_m = 2.13
 coef = 0.65
-at = { lon = -121.4953, lat = 38.2417 }
+at = { lon = -121.4723, lat = 38.2602 }
 
 [[pool.mccormack_williamson.opening]]
-node = 255
+node = 258
 width_m = 99.9
-crest_m = 3.42
+crest_m = 3.38
 coef = 0.65
-at = { lon = -121.4953, lat = 38.2426 }
+at = { lon = -121.4637, lat = 38.2642 }
 
 [[pool.mccormack_williamson.opening]]
 node = 258
 width_m = 99.9
 crest_m = 3.87
 coef = 0.65
-at = { lon = -121.4712, lat = 38.2606 }
-
-[[pool.mccormack_williamson.opening]]
-node = 258
-width_m = 99.9
-crest_m = 4.04
-coef = 0.65
-at = { lon = -121.4723, lat = 38.2606 }
+at = { lon = -121.4712, lat = 38.2602 }
 
 [[pool.mccormack_williamson.opening]]
 node = 260
 width_m = 99.9
-crest_m = 3.42
+crest_m = 0.76
 coef = 0.65
-at = { lon = -121.493, lat = 38.23 }
+at = { lon = -121.4941, lat = 38.2305 }
 
 [[pool.mccormack_williamson.opening]]
 node = 260
 width_m = 99.9
-crest_m = 3.48
+crest_m = 0.76
 coef = 0.65
-at = { lon = -121.493, lat = 38.2291 }
+at = { lon = -121.4935, lat = 38.2291 }
+
+[[pool.mccormack_williamson.opening]]
+node = 260
+width_m = 99.9
+crest_m = 0.76
+coef = 0.65
+at = { lon = -121.4935, lat = 38.23 }
+
+[[pool.mccormack_williamson.opening]]
+node = 449
+width_m = 99.9
+crest_m = 3.38
+coef = 0.65
+at = { lon = -121.4637, lat = 38.2651 }
+
+[[pool.mccormack_williamson.opening]]
+node = 449
+width_m = 99.9
+crest_m = 3.38
+coef = 0.65
+at = { lon = -121.4637, lat = 38.266 }

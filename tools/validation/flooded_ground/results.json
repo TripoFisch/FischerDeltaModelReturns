@@ -7,454 +7,301 @@
  ],
  "step_s": 300.0,
  "block": {
-  "cells": 439,
+  "cells": 627,
   "dx_m": 99.9,
   "assumptions": [
-   "mccormack_williamson: 439 cells of 100 m, each bed the mean of its 3DEP ground (ref:usgs3dep_image)",
-   "mccormack_williamson: 114 faces on banks to 8 nodes, crests 0.82 to 7.13 m, the highest 3DEP ground between each face and the river; 28 edge faces closed",
+   "mccormack_williamson: 627 cells of 100 m, each bed the mean of its ground",
+   "mccormack_williamson: 159 faces on banks to 8 nodes, crests 3.41 to 7.27 m, the lowest way over the ground from each face to the network's mapped water; 13 edge faces closed",
    "mccormack_williamson: each bank face takes its nearest node's level: the level along a channel between its nodes is not drawn",
-   "mccormack_williamson: Manning's n 0.035 over the whole ground"
+   "mccormack_williamson: Manning's n 0.035 over the whole ground",
+   "mccormack_williamson: since 2023-11-11, the Mokelumne River breach as designed: 1 bank face(s) to node(s) 258 at 2.13 m (300 ft at 7.0 ft NAVD88, ref:rwqcb2023mwtphaseb; built in 2023, ref:dwr2023mwtaddendum)",
+   "mccormack_williamson: since 2023-11-11, the Dead Horse Cut breach as stabilised: 1 bank face(s) to node(s) 260 at 1.49 m (350 ft, ref:rwqcb2023mwtrepairs; the tract's mean lower low water after the repairs, 4.9 ft, ref:dwr2023mwtaddendum)",
+   "mccormack_williamson: since 2024-11-01, the south-west levee degrade: 3 bank face(s) to node(s) 260 at 0.76 m (1,000 ft at 2.5 ft NAVD88, ref:dwr2023mwtaddendum; built in 2024, ref:sercal2025mwt)",
+   "mccormack_williamson: since 2024-11-01, the east levee weir: 3 bank face(s) to node(s) 258, 449 at 3.38 m (900 ft at 11.1 ft NAVD88, ref:rwqcb2023mwtphaseb; built in 2024, ref:sercal2025mwt)",
+   "mccormack_williamson: since 2024-11-01, the west levee repair: 2 bank face(s) to node(s) 255 at 4.88 m (500 ft to 16 ft NAVD88, ref:rwqcb2023mwtphaseb; done in 2024, ref:sercal2025mwt)"
   ]
  },
  "peak": {
   "when": "2025-02-15 21:00",
   "stage_m": 3.661,
-  "wet_km2": 4.381,
-  "volume_m3": 12253893
+  "wet_km2": 6.257,
+  "volume_m3": 17210014
  },
  "daily": {
   "2025-01-20": {
    "stage_max_m": 1.53,
-   "wet_km2_max": 0.629,
-   "volume_m3_end": 137597
+   "wet_km2_max": 5.439,
+   "volume_m3_end": 2267130
   },
   "2025-01-21": {
    "stage_max_m": 1.515,
-   "wet_km2_max": 0.908,
-   "volume_m3_end": 230480
+   "wet_km2_max": 5.389,
+   "volume_m3_end": 1826748
   },
   "2025-01-22": {
    "stage_max_m": 1.564,
-   "wet_km2_max": 1.756,
-   "volume_m3_end": 437249
+   "wet_km2_max": 5.559,
+   "volume_m3_end": 1749663
   },
   "2025-01-23": {
    "stage_max_m": 1.625,
-   "wet_km2_max": 2.585,
-   "volume_m3_end": 789872
+   "wet_km2_max": 5.709,
+   "volume_m3_end": 1882689
   },
   "2025-01-24": {
    "stage_max_m": 1.786,
-   "wet_km2_max": 3.733,
-   "volume_m3_end": 1926215
+   "wet_km2_max": 6.048,
+   "volume_m3_end": 2609277
   },
   "2025-01-25": {
    "stage_max_m": 1.948,
-   "wet_km2_max": 4.321,
-   "volume_m3_end": 3354549
+   "wet_km2_max": 6.208,
+   "volume_m3_end": 3690656
   },
   "2025-01-26": {
    "stage_max_m": 1.814,
-   "wet_km2_max": 4.311,
-   "volume_m3_end": 3141786
+   "wet_km2_max": 6.128,
+   "volume_m3_end": 3286906
   },
   "2025-01-27": {
    "stage_max_m": 1.838,
-   "wet_km2_max": 4.311,
-   "volume_m3_end": 3254517
+   "wet_km2_max": 6.128,
+   "volume_m3_end": 3777590
   },
   "2025-01-28": {
    "stage_max_m": 1.814,
-   "wet_km2_max": 4.281,
-   "volume_m3_end": 3231467
+   "wet_km2_max": 6.068,
+   "volume_m3_end": 3928772
   },
   "2025-01-29": {
    "stage_max_m": 1.759,
-   "wet_km2_max": 4.222,
-   "volume_m3_end": 3106678
+   "wet_km2_max": 5.918,
+   "volume_m3_end": 3896995
   },
   "2025-01-30": {
    "stage_max_m": 1.683,
-   "wet_km2_max": 4.172,
-   "volume_m3_end": 2933941
+   "wet_km2_max": 5.808,
+   "volume_m3_end": 3825382
   },
   "2025-01-31": {
    "stage_max_m": 1.649,
-   "wet_km2_max": 4.122,
-   "volume_m3_end": 2847434
+   "wet_km2_max": 5.758,
+   "volume_m3_end": 3877687
   },
   "2025-02-01": {
    "stage_max_m": 1.646,
-   "wet_km2_max": 4.122,
-   "volume_m3_end": 2896053
+   "wet_km2_max": 5.758,
+   "volume_m3_end": 4106429
   },
   "2025-02-02": {
    "stage_max_m": 1.704,
-   "wet_km2_max": 4.212,
-   "volume_m3_end": 3246454
+   "wet_km2_max": 5.888,
+   "volume_m3_end": 4677746
   },
   "2025-02-03": {
    "stage_max_m": 1.786,
-   "wet_km2_max": 4.311,
-   "volume_m3_end": 3434498
+   "wet_km2_max": 6.098,
+   "volume_m3_end": 4767525
   },
   "2025-02-04": {
    "stage_max_m": 1.957,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 4108012
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 5637940
   },
   "2025-02-05": {
    "stage_max_m": 2.067,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 4496434
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 6139470
   },
   "2025-02-06": {
    "stage_max_m": 2.506,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 7081870
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 9828546
   },
   "2025-02-07": {
    "stage_max_m": 2.649,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 7088389
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 9910339
   },
   "2025-02-08": {
    "stage_max_m": 2.566,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 7052957
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 9854235
   },
   "2025-02-09": {
    "stage_max_m": 2.542,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 6699174
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 9364196
   },
   "2025-02-10": {
    "stage_max_m": 2.399,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 5988404
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 8372559
   },
   "2025-02-11": {
    "stage_max_m": 2.231,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 5434162
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 7558058
   },
   "2025-02-12": {
    "stage_max_m": 2.097,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 4993536
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 6887977
   },
   "2025-02-13": {
    "stage_max_m": 2.332,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 6104027
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 8510512
   },
   "2025-02-14": {
    "stage_max_m": 3.246,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 10537633
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 14631567
   },
   "2025-02-15": {
    "stage_max_m": 3.679,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 11917102
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 16759276
   },
   "2025-02-16": {
    "stage_max_m": 3.594,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 10182513
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 14317125
   },
   "2025-02-17": {
    "stage_max_m": 3.197,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 8333838
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 11688322
   },
   "2025-02-18": {
    "stage_max_m": 2.774,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 6789495
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 9456744
   },
   "2025-02-19": {
    "stage_max_m": 2.423,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 5430469
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 7533287
   },
   "2025-02-20": {
    "stage_max_m": 2.134,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 4527512
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 6189312
   },
   "2025-02-21": {
    "stage_max_m": 2.033,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 4005594
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 5366615
   },
   "2025-02-22": {
    "stage_max_m": 1.963,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 3693274
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 4835364
   },
   "2025-02-23": {
    "stage_max_m": 1.935,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 3664258
+   "wet_km2_max": 6.257,
+   "volume_m3_end": 4741859
   },
   "2025-02-24": {
    "stage_max_m": 1.938,
-   "wet_km2_max": 4.381,
-   "volume_m3_end": 3765194
+   "wet_km2_max": 6.247,
+   "volume_m3_end": 4927710
   },
   "2025-02-25": {
    "stage_max_m": 1.899,
-   "wet_km2_max": 4.341,
-   "volume_m3_end": 3667655
+   "wet_km2_max": 6.198,
+   "volume_m3_end": 4796990
   },
   "2025-02-26": {
    "stage_max_m": 1.89,
-   "wet_km2_max": 4.341,
-   "volume_m3_end": 3753385
+   "wet_km2_max": 6.168,
+   "volume_m3_end": 4968645
   },
   "2025-02-27": {
    "stage_max_m": 1.826,
-   "wet_km2_max": 4.321,
-   "volume_m3_end": 3614198
+   "wet_km2_max": 6.128,
+   "volume_m3_end": 4818718
   },
   "2025-02-28": {
    "stage_max_m": 1.841,
-   "wet_km2_max": 4.321,
-   "volume_m3_end": 3797252
+   "wet_km2_max": 6.138,
+   "volume_m3_end": 5147272
   },
   "2025-03-01": {
    "stage_max_m": 1.871,
-   "wet_km2_max": 4.331,
-   "volume_m3_end": 3997310
+   "wet_km2_max": 6.138,
+   "volume_m3_end": 5462841
   },
   "2025-03-02": {
    "stage_max_m": 1.847,
-   "wet_km2_max": 4.321,
-   "volume_m3_end": 3778289
+   "wet_km2_max": 6.138,
+   "volume_m3_end": 5197039
   },
   "2025-03-03": {
    "stage_max_m": 1.826,
-   "wet_km2_max": 4.321,
-   "volume_m3_end": 3130437
+   "wet_km2_max": 6.128,
+   "volume_m3_end": 4204113
   },
   "2025-03-04": {
    "stage_max_m": 1.777,
-   "wet_km2_max": 4.311,
-   "volume_m3_end": 2867416
+   "wet_km2_max": 6.068,
+   "volume_m3_end": 3543618
   },
   "2025-03-05": {
    "stage_max_m": 1.804,
-   "wet_km2_max": 4.311,
-   "volume_m3_end": 2925925
+   "wet_km2_max": 6.118,
+   "volume_m3_end": 3474878
   },
   "2025-03-06": {
    "stage_max_m": 1.957,
-   "wet_km2_max": 4.371,
-   "volume_m3_end": 3192113
+   "wet_km2_max": 6.247,
+   "volume_m3_end": 3337687
   },
   "2025-03-07": {
    "stage_max_m": 1.835,
-   "wet_km2_max": 4.321,
-   "volume_m3_end": 3047110
+   "wet_km2_max": 6.128,
+   "volume_m3_end": 2776541
   },
   "2025-03-08": {
    "stage_max_m": 1.771,
-   "wet_km2_max": 4.301,
-   "volume_m3_end": 2997323
+   "wet_km2_max": 6.068,
+   "volume_m3_end": 2845977
   },
   "2025-03-09": {
    "stage_max_m": 1.756,
-   "wet_km2_max": 4.271,
-   "volume_m3_end": 3039466
+   "wet_km2_max": 6.018,
+   "volume_m3_end": 3236827
   },
   "2025-03-10": {
    "stage_max_m": 1.789,
-   "wet_km2_max": 4.311,
-   "volume_m3_end": 3185548
+   "wet_km2_max": 6.098,
+   "volume_m3_end": 3675570
   },
   "2025-03-11": {
    "stage_max_m": 1.829,
-   "wet_km2_max": 4.311,
-   "volume_m3_end": 3417383
+   "wet_km2_max": 6.128,
+   "volume_m3_end": 4306052
   },
   "2025-03-12": {
    "stage_max_m": 1.896,
-   "wet_km2_max": 4.341,
-   "volume_m3_end": 3797493
+   "wet_km2_max": 6.158,
+   "volume_m3_end": 5075239
   },
   "2025-03-13": {
    "stage_max_m": 1.884,
-   "wet_km2_max": 4.341,
-   "volume_m3_end": 3972777
+   "wet_km2_max": 6.158,
+   "volume_m3_end": 5385249
   },
   "2025-03-14": {
    "stage_max_m": 1.914,
-   "wet_km2_max": 4.361,
-   "volume_m3_end": 4301146
+   "wet_km2_max": 6.198,
+   "volume_m3_end": 5880533
   },
   "2025-03-15": {
    "stage_max_m": 1.908,
-   "wet_km2_max": 4.361,
-   "volume_m3_end": 3919169
+   "wet_km2_max": 6.198,
+   "volume_m3_end": 5255581
   }
- },
- "passes": [
-  {
-   "t": 1737856805,
-   "when": "2025-01-26 02:00",
-   "seen_share": 1.0,
-   "radar_wet_km2": 3.31,
-   "model_wet_km2": 4.32,
-   "hits": 332,
-   "misses": 0,
-   "false_alarms": 101,
-   "csi": 0.767,
-   "stage_m": 1.847
-  },
-  {
-   "t": 1738289307,
-   "when": "2025-01-31 02:08",
-   "seen_share": 1.0,
-   "radar_wet_km2": 3.25,
-   "model_wet_km2": 4.08,
-   "hits": 324,
-   "misses": 2,
-   "false_alarms": 85,
-   "csi": 0.788,
-   "stage_m": 1.6
-  },
-  {
-   "t": 1738332467,
-   "when": "2025-01-31 14:07",
-   "seen_share": 1.0,
-   "radar_wet_km2": 2.93,
-   "model_wet_km2": 4.06,
-   "hits": 292,
-   "misses": 2,
-   "false_alarms": 115,
-   "csi": 0.714,
-   "stage_m": 1.173
-  },
-  {
-   "t": 1738893610,
-   "when": "2025-02-07 02:00",
-   "seen_share": 1.0,
-   "radar_wet_km2": 3.4,
-   "model_wet_km2": 4.38,
-   "hits": 341,
-   "misses": 0,
-   "false_alarms": 98,
-   "csi": 0.777,
-   "stage_m": 2.506
-  },
-  {
-   "t": 1739326089,
-   "when": "2025-02-12 02:08",
-   "seen_share": 0.99,
-   "radar_wet_km2": 3.41,
-   "model_wet_km2": 4.38,
-   "hits": 342,
-   "misses": 0,
-   "false_alarms": 97,
-   "csi": 0.779,
-   "stage_m": 2.216
-  },
-  {
-   "t": 1739369260,
-   "when": "2025-02-12 14:07",
-   "seen_share": 1.0,
-   "radar_wet_km2": 3.31,
-   "model_wet_km2": 4.38,
-   "hits": 332,
-   "misses": 0,
-   "false_alarms": 107,
-   "csi": 0.756,
-   "stage_m": 1.993
-  },
-  {
-   "t": 1739930396,
-   "when": "2025-02-19 01:59",
-   "seen_share": 1.0,
-   "radar_wet_km2": 3.23,
-   "model_wet_km2": 4.38,
-   "hits": 324,
-   "misses": 0,
-   "false_alarms": 115,
-   "csi": 0.738,
-   "stage_m": 2.512
-  },
-  {
-   "t": 1740362901,
-   "when": "2025-02-24 02:08",
-   "seen_share": 1.0,
-   "radar_wet_km2": 3.33,
-   "model_wet_km2": 4.36,
-   "hits": 334,
-   "misses": 0,
-   "false_alarms": 103,
-   "csi": 0.764,
-   "stage_m": 1.89
-  },
-  {
-   "t": 1740406079,
-   "when": "2025-02-24 14:07",
-   "seen_share": 1.0,
-   "radar_wet_km2": 3.27,
-   "model_wet_km2": 4.27,
-   "hits": 328,
-   "misses": 0,
-   "false_alarms": 100,
-   "csi": 0.766,
-   "stage_m": 1.701
-  },
-  {
-   "t": 1740967225,
-   "when": "2025-03-03 02:00",
-   "seen_share": 0.99,
-   "radar_wet_km2": 0.0,
-   "model_wet_km2": 4.21,
-   "hits": 0,
-   "misses": 0,
-   "false_alarms": 422,
-   "csi": 0.0,
-   "stage_m": 1.564
-  },
-  {
-   "t": 1741399693,
-   "when": "2025-03-08 02:08",
-   "seen_share": 0.99,
-   "radar_wet_km2": 3.22,
-   "model_wet_km2": 4.28,
-   "hits": 323,
-   "misses": 0,
-   "false_alarms": 106,
-   "csi": 0.753,
-   "stage_m": 1.594
-  },
-  {
-   "t": 1741442892,
-   "when": "2025-03-08 14:08",
-   "seen_share": 1.0,
-   "radar_wet_km2": 3.24,
-   "model_wet_km2": 4.1,
-   "hits": 323,
-   "misses": 2,
-   "false_alarms": 88,
-   "csi": 0.782,
-   "stage_m": 1.503
-  },
-  {
-   "t": 1742004025,
-   "when": "2025-03-15 02:00",
-   "seen_share": 1.0,
-   "radar_wet_km2": 3.37,
-   "model_wet_km2": 4.32,
-   "hits": 338,
-   "misses": 0,
-   "false_alarms": 95,
-   "csi": 0.781,
-   "stage_m": 1.829
-  }
- ]
+ }
 }

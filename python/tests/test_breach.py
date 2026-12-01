@@ -145,19 +145,21 @@ def test_a_bad_tidal_pool_is_refused():
         breach.pool_tables([breach.TidalPool("x", (0.0, 1.0), (2.0, 1.0), 0.5, P.openings)])
 
 
-def test_mccormack_williamson_holds_the_radars_water():
+def test_mccormack_williamson_is_open_to_the_tide():
     from fdmr_runner.delta import tidal_pools
 
     region = Path(__file__).resolve().parents[2] / "regions" / "sf-bay-delta"
     (pool,), centres = tidal_pools(region / "tidal_pools.toml", region)
     assert pool.name == "mccormack_williamson" and "mccormack_williamson" in centres
     area = lambda z: next(a for lv, a in zip(pool.levels[::-1], pool.areas[::-1]) if lv <= z)  # noqa: E731
-    # The radar sees 2.8 to 3.4 km2 of water on every pass (#125); 3DEP's cells on true ground (#164) hold that
-    # between about 0.84 and 0.93 m, and the pool starts there.
-    assert 2.4e6 < area(0.8) < 2.8e6 and 3.0e6 < area(0.9) < 3.4e6 and 3.4e6 < area(1.0)
-    assert 0.84 <= pool.start_m <= 0.93
+    # The tide's mean level outside (Benson's Ferry, dry autumn 2024), where it starts; 3DEP's cells hold
+    # about 5.5 km2 there, against DWR's 1,200 acres (4.86 km2) below 5.1 ft (1.55 m) and the radar's 3.4 to 4.3 km2.
+    assert pool.start_m == 1.46 and 5.2e6 < area(1.46) < 5.7e6
     assert pool.areas[-1] == pytest.approx(627 * 99.9**2, rel=1e-6)
-    # Its openings, the lowered stretches of its levee: none below 3.4 m, open to no tide (in 3DEP's lidar).
-    assert {o.node for o in pool.openings} == {255, 258, 260} and min(o.crest_m for o in pool.openings) == pytest.approx(3.41)
+    # Its openings, the levee works as built (ground.toml): the south-west degrade at 0.76 m open to the tide
+    # (node 260), the Mokelumne breach at 2.13 m (258), the east weir at 3.38 m (258, 449).
+    low = {(o.node, round(o.crest_m, 2)) for o in pool.openings}
+    assert low == {(260, 0.76), (258, 2.13), (258, 3.38), (258, 3.87), (449, 3.38)}
+    assert sum(o.width_m for o in pool.openings if o.crest_m < 1.0) == pytest.approx(3 * 99.9)
     grid, _ = breach.pool_tables([pool])  # HYDRO takes it: at most 50 rows
     assert grid.count("mccormack_williamson  ") >= len(pool.levels)

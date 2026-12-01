@@ -27,12 +27,21 @@ water = "nhd"
 width_level = 1.46
 
 # McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and
-# Snodgrass Slough. In 3DEP's lidar (CA_Sacramento_2017, flown January 2018, and
-# CA_FEMALevee_D23, June 2023) it is fields at about 0 to 2 m NAVD88 within whole
-# levees, crests 3.4 to 7.3 m (#164; #125's lowered north-east corner was 3DEP's
-# ground fetched stretched). The radar (OPERA DSWx-S1) sees about three quarters
-# of it as water on every pass, dry autumn included, and DWR's grid has no water
-# there: which is the tract now is #163's (tools/validation/flooded_ground/README.md).
+# Snodgrass Slough. In 3DEP's lidar (CA_Sacramento_2017, flown January 2018) it
+# is fields at about 0 to 2 m NAVD88 within levees of 3.4 to 7.3 m (#164). It
+# has changed since:
+# - January 2023: the Mokelumne overtopped its levee and breached it, and then
+#   the levees on Dead Horse Cut and Snodgrass Slough; the tract filled. RD 2110
+#   stabilised the three breaches from 6 September to 10 November 2023, and
+#   left the tract flooded (ref:rwqcb2023mwtrepairs, ref:dwr2023mwtaddendum).
+# - 2024, Phase B of DWR's restoration: the south-west levee on Dead Horse Cut
+#   lowered, a weir in the east levee, the west levee mended (ref:sercal2025mwt).
+#   In-water work only from 1 August to 31 October (ref:rwqcb2023mwtphaseb).
+# The works below set those changes over the lidar's crests, each at the
+# place it shows on Vantor's WorldView-3 image of 13 September 2025
+# (ref:esri_world_imagery). The radar (OPERA DSWx-S1) sees 3.4 to 4.3 km2 of
+# water on the tract on every pass from January to March 2025
+# (tools/validation/flooded_ground/README.md): the tract below the tide.
 # Counted once: when dsm2.toml switches tidal pools on, its pool
 # (tidal_pools.toml, made of this block's cells) carries the tract and this
 # area is left out (fdmr_plugins.flooded.ground.load).
@@ -44,6 +53,74 @@ box = [-121.56, 38.19, -121.40, 38.30]
 dx = 100.0
 manning = 0.035
 manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). Not measured for the tract: its cover in February 2025 is not mapped here."
+
+# The Mokelumne River breach of January 2023 (site MR2301B, levee stations
+# 27+00 to 31+00), stabilised in autumn 2023 as the restoration's planned
+# breach, built at its design place (ref:dwr2023mwtaddendum). The design: a 300 ft segment lowered to
+# 7.0 ft NAVD88 (ref:rwqcb2023mwtphaseb). The lidar reads 3.87 to 4.04 m there:
+# the 2017 breach's partial repair, "approximately 12.0 to 13.0 ft"
+# (ref:rwqcb2023mwtphaseb). On the image: the rock-lined gap through the
+# levee and the sediment fan inside it.
+[[area.works]]
+what = "the Mokelumne River breach as designed"
+at = [-121.4718, 38.2601]
+length_m = 91.4
+crest_m = 2.13
+since = 2023-11-11
+source = "300 ft at 7.0 ft NAVD88, ref:rwqcb2023mwtphaseb; built in 2023, ref:dwr2023mwtaddendum"
+
+# The Dead Horse Cut breach of January 2023 (site DH2301B, levee stations
+# 184+00 to 187+50: 350 ft), stabilised in autumn 2023 but not closed: about
+# 0.2 ft of tidal range reached the tract through it. After the repairs the tract's mean
+# lower low water was about 4.9 ft and its mean higher high water 5.1 ft
+# (ref:dwr2023mwtaddendum): the breach's sill held the tract's water no lower
+# than about 4.9 ft, so its crest here is 4.9 ft (1.49 m), an upper bound.
+[[area.works]]
+what = "the Dead Horse Cut breach as stabilised"
+at = [-121.4938, 38.2298]
+length_m = 106.7
+crest_m = 1.49
+since = 2023-11-11
+source = "350 ft, ref:rwqcb2023mwtrepairs; the tract's mean lower low water after the repairs, 4.9 ft, ref:dwr2023mwtaddendum"
+
+# Phase B's south-west levee degrade on Dead Horse Cut, at the same place
+# (levee stations 184+00 to 194+00): "approximately 1,000-ft-long", lowered to
+# "approximately elevation 2.5 ft" NAVD88 (ref:dwr2023mwtaddendum), built in
+# 2024 (ref:sercal2025mwt). On the image: the levee gone between the gravel pad at
+# -121.4955, 38.2312 and the tract's south-east corner at -121.4930, 38.2287,
+# about 330 m.
+[[area.works]]
+what = "the south-west levee degrade"
+at = [-121.4938, 38.2298]
+length_m = 304.8
+crest_m = 0.76
+since = 2024-11-01
+source = "1,000 ft at 2.5 ft NAVD88, ref:dwr2023mwtaddendum; built in 2024, ref:sercal2025mwt"
+
+# Phase B's east levee weir on Lost Slough's side (levee stations 434+00 to
+# 447+00): "approximately 900 feet" lowered from 18.0 to 20.0 ft to 11.1 ft
+# (ref:rwqcb2023mwtphaseb), built in 2024 (ref:sercal2025mwt). On the image: the
+# rock-faced crest, about 275 m long. The lidar reads 5.8 to 6.2 m there.
+[[area.works]]
+what = "the east levee weir"
+at = [-121.4635, 38.2647]
+length_m = 274.3
+crest_m = 3.38
+since = 2024-11-01
+source = "900 ft at 11.1 ft NAVD88, ref:rwqcb2023mwtphaseb; built in 2024, ref:sercal2025mwt"
+
+# Phase B's west levee repair on Snodgrass Slough: the 2017 breach, "an
+# approximately 500-foot-long segment", its lowest point about 10 ft, "will be
+# repaired to an elevation of approximately 16 feet" (ref:rwqcb2023mwtphaseb),
+# done in 2024 (ref:sercal2025mwt). Here: the lidar's lowest stretch of the west
+# levee, 3.41 m (11.2 ft); the image shows the levee and its road whole there.
+[[area.works]]
+what = "the west levee repair"
+at = [-121.4958, 38.2422]
+length_m = 152.4
+crest_m = 4.88
+since = 2024-11-01
+source = "500 ft to 16 ft NAVD88, ref:rwqcb2023mwtphaseb; done in 2024, ref:sercal2025mwt"
 
 # The tracts round McCormack-Williamson Tract (#164): ground behind levees
 # beside the Mokelumne below the Cosumnes, its forks and Snodgrass Slough. None
@@ -65,16 +142,23 @@ dx = 100.0
 manning = 0.035
 manning_source = "As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050)."
 
-# The ground north of the Mokelumne below the Cosumnes, between it, DWR's
-# channels 552 and 553 (north) and Interstate 5 (east).
-[[area]]
-name = "north_of_mokelumne"
-seed = [-121.455, 38.268]
-top = 3.0
-box = [-121.58, 38.15, -121.38, 38.32]
-dx = 100.0
-manning = 0.035
-manning_source = "As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050)."
+# Not an area: the ground north of the Mokelumne below the Cosumnes (seed
+# -121.455, 38.268, top 3.0 m; #164 built it, 236 cells). It is the Cosumnes
+# River Preserve's floodplain, not ground behind banks:
+# - west of Interstate 5 it is riparian forest open to Lost Slough and the
+#   Mokelumne: its "banks" there, 1.2 to 1.8 m, lie at or below its own cells'
+#   beds (1.5 to 2.0 m), so the tide's highs reach it;
+# - its 100 m cells run across the Mokelumne's own channel at Benson's
+#   Ferry, across Interstate 5's embankment and the managed wetlands' berms
+#   east of it, which cells that size average away, so its water spread
+#   where those walls stop it;
+# - against the radar in February and March 2025 it was under water over 0.85
+#   to 2.0 km2 on every pass from 7 February, where the radar saw 0.0 to 0.23
+#   km2 (CSI 0.12 at best), and under forest the radar cannot see water at all;
+# - its water budget did not close (11.5 million m3 over 66 days, #175).
+# Its floodplain is the river's: carried as the Mokelumne's own sections, as
+# the Cosumnes's are (river_channels.toml), not as a block (README, What
+# follows).
 
 # The ground west of Snodgrass Slough, between it and the Sacramento River.
 [[area]]

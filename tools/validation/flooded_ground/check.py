@@ -20,10 +20,12 @@ pass over the tract's cells:
   pixels), hits, misses and false alarms, and the critical success index,
   hits / (hits + misses + false alarms).
 
-The level along the channels between the weir and the tract's other banks
-is not Benson's Ferry's: only the weir and a few low faces near it are low
-enough to pass water at these levels, and they are within 3 km of the gauge.
-The network run (network.py) gives each face its own node's level.
+The block is the ground as it stood on the run's first day: 3DEP's lidar
+(flown January 2018) with the levee works in force then (ground.toml
+`works`, #164): by January 2025 the tract was open to Dead Horse Cut through
+the south-west levee lowered in 2024. The level at its banks is not Benson's
+Ferry's: Dead Horse Cut lies about 6 km below the gauge, where a flood stands
+lower. The network run (network.py) gives each face its own node's level.
 
     python check.py --fetch          read Benson's Ferry's stage into stage_ben.json
     python check.py [--water FILE]   run, score against the radar if given, print
@@ -38,7 +40,7 @@ from __future__ import annotations
 import json
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -103,7 +105,8 @@ def run_block(area: str = AREA) -> dict:
     """The area's block alone, every bank face on Benson's Ferry's measured stage."""
     import fdmr_py
 
-    name, block = next((n, b) for n, b in load(ROOT / "regions/sf-bay-delta") if n == area)
+    # the ground as it stood on the run's first day (its works in force then), the area itself even where a tidal pool carries it
+    name, block = next((n, b) for n, b in load(ROOT / "regions/sf-bay-delta", None, date.fromisoformat(START)) if n == area)
     st = json.loads(STAGE.read_text(encoding="utf-8"))["values"]
     ts, zs = np.array([v[0] for v in st], float), np.array([v[1] for v in st], float)
     t0, t1 = utc(START) + 8 * 3600, utc(END)  # the gauge's first whole day, PST
@@ -223,7 +226,7 @@ def negative() -> list[dict]:
     Ferry stands at the head of these tracts: their nodes downstream stood
     lower, so this is the harder test."""
     out = []
-    for name, _ in load(ROOT / "regions/sf-bay-delta"):
+    for name, _ in load(ROOT / "regions/sf-bay-delta", None, date.fromisoformat(START)):
         if name == AREA:
             continue
         hours = run_block(name)["hours"]

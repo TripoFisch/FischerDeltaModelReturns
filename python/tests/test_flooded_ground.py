@@ -175,3 +175,36 @@ def test_a_tract_is_counted_once(tmp_path):
     assert names(ground_mod.load(tmp_path)) == ["other"]
     assert names(ground_mod.load(tmp_path, None)) == ["pooled", "other"]
     assert names(ground_mod.load(tmp_path, tmp_path / "pools.toml")) == ["other"]
+
+
+def test_levee_works_set_crests_from_their_date(tmp_path):
+    """A levee work (#164) sets the crests of the bank faces nearest its point,
+    as many as its length spans, from its date on; a later work overrides an
+    earlier one on the same faces, and a work off the block's banks is an error."""
+    import json
+    from datetime import date
+
+    import pytest
+
+    g, channels, seed = synthetic()
+    area = {"name": "tract", "seed": list(seed), "top": 2.0, "dx": 100.0, "manning": 0.035}
+    b = ground_mod.build_area(area, channels, g)
+    (tmp_path / "ground").mkdir()
+    (tmp_path / "ground" / "tract.json").write_text(json.dumps(ground_mod.block_json(b, area)), encoding="utf-8")
+    k, m, at = ground_mod.face_points(b)[0]
+    (tmp_path / "ground.toml").write_text(
+        '[[area]]\nname = "tract"\n'
+        f'[[area.works]]\nwhat = "a breach"\nat = [{at[0]}, {at[1]}]\nlength_m = 100.0\ncrest_m = 0.5\nsince = 2023-11-11\nsource = "x"\n'
+        f'[[area.works]]\nwhat = "its repair"\nat = [{at[0]}, {at[1]}]\nlength_m = 100.0\ncrest_m = 4.0\nsince = 2024-11-01\nsource = "y"\n',
+        encoding="utf-8")
+    crest = lambda on: dict(ground_mod.load(tmp_path, None, on))["tract"].breaches[k][2][m]  # noqa: E731
+    lidar = b.breaches[k][2][m]
+    assert crest(date(2023, 1, 1)) == pytest.approx(lidar), "before the works: the lidar's crest"
+    assert crest(date(2024, 1, 15)) == 0.5, "the breach, once made"
+    assert crest(date(2025, 1, 20)) == 4.0 and crest(None) == 4.0, "the repair overrides the breach"
+    changed = [(kk, mm) for kk, mm, _ in ground_mod.face_points(b)
+               if dict(ground_mod.load(tmp_path, None, date(2024, 1, 15)))["tract"].breaches[kk][2][mm] != b.breaches[kk][2][mm]]
+    assert changed == [(k, m)], "one face for 100 m"
+    far = [{"what": "w", "at": [at[0] + 1.0, at[1]], "length_m": 100.0, "crest_m": 1.0, "since": date(2024, 1, 1), "source": "z"}]
+    with pytest.raises(ValueError, match="no bank face"):
+        ground_mod.apply_works(b, far, None, "tract")
