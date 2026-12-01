@@ -394,13 +394,22 @@ Only the owner can send it to the runner. The owner's key is entered once in the
   - `flow_m3s`: the release, m³/s, 0 to 20,000;
   - `from`, `to`: UTC times such as `"2026-12-01T12:00Z"`; `to` null or absent: to the end of the forecast.
 
-  The release is set to that flow over that time, in place of what was measured or forecast, and the difference is carried down the reach at the wave's speed, unchanged in size, to every gauge below it (fdmr_runner.scenario). Where the reach's last gauge is one of the Delta's live inputs, the Delta's run takes the same difference there. A change before the cycle's window (14 days back) is not seen.
+  The release is set to that flow over that time, in place of what was measured or forecast, and the difference is carried down the reach at the wave's speed, unchanged in size, to every gauge below it (fdmr_runner.scenario). A reach that joins another river (the American, the Feather, the Yuba) carries the difference on past its last gauge to its mouth, and the river it joins takes it at every gauge below the join, at its own wave's speed from there, and so on down (#159). Where a gauge on the way is one of the Delta's live inputs, the Delta's run takes the same difference there. A change before the cycle's window (14 days back) is not seen.
 - **`change: "levee-breach"`** (no `block`):
   - `island`: an island in the region's `islands.toml`;
   - `at`: when the levee fails, UTC;
-  - `width_m`, `invert_m` (optional): the breach's width and the level of its bottom, m NAVD88, in place of the island's own.
+  - `width_m`, `invert_m` (optional): the breach's width and the level of its bottom, m NAVD88, in place of the island's own;
+  - `start_width_m`, `widen_min` (optional, #159): a breach that opens this wide and widens to its width over this many minutes (1 to 2,880), in place of the island's own (`breach.start_width_m`, `breach.widen_min`), if it has them; without either, the breach opens at its full width.
 
-  The island is added to the Delta's run as DWR adds its own restoration breaches: a basin with its area against level, starting nearly dry, 0.15 m over its floor (`START_DEPTH_M`), behind a weir that opens at `at` (fdmr_plugins.dsm2.breach). It fills through the breach, then takes and gives water on every tide. A breach runs on our own solver.
+  The island is added to the Delta's run as DWR adds its own restoration breaches: a basin with its area against level, starting nearly dry, 0.15 m over its floor (`START_DEPTH_M`), behind a weir that opens at `at` (fdmr_plugins.dsm2.breach). A widening breach's rule ramps the weir's width as it opens (`gate_width`). It fills through the breach, then takes and gives water on every tide. A breach runs on our own solver.
+- **`change: "river-breach"`** (no `block`, #159):
+  - `site`: a site in the region's `river_breaches.toml`;
+  - `at`: when the levee fails, UTC;
+  - `width_m` (optional): the breach's width, m, in place of the site's own.
+
+  A rough guide: the routing model is not a flood model (specification 7.6). The breach is a sink on the river at its place, its flow by the same weir law as a Delta breach (DSM2's, as our own solver's gates take it), between the river's level there and the floodplain's, a pool filling by its area against level. The river's level is its named gauge's (datum and gauge height, measured; after the last reading moved by the channel's depth for the flow), with the site's offset. What the breach takes is carried down the river as a smaller flow, past any join and into the Delta, as a changed release is (fdmr_runner.scenario).
+
+  `river_breaches.toml`: `[site.<id>]` with `name`, `reach`, `at_m` (m along the reach), `crest_m` (the breach's bottom, the region's datum), `width_m`, `coef`, `open_min` (optional, 60), `level = { gauge, offset_m }`, and `[site.<id>.floodplain]` with `levels_m` and `areas_m2` (rising; the first level the floodplain's floor). A number may be written as `{ value, source, note }`.
 
 **Sending to the runner.** The editor POSTs the specification to `runner/whatif`, relative to the app's root: `/sturgeon/<region>/runner/whatif`. It sends `Content-Type: application/json` and `Authorization: Bearer <owner's key>`. The runner's side is `fdmr_runner.whatif`, behind the viewer's Caddy (runner/web/Caddyfile).
 
@@ -415,7 +424,14 @@ Only the owner can send it to the runner. The owner's key is entered once in the
 
 `GET runner/whatif/<id>` (`status_url`, relative to the app's root) gives the job's status; anyone may read it. Its fields are `id`, `status` (`queued`, `running`, `done`, `failed`), `region`, `title`, `received`, `edits` (how many), and then `started`; `finished` and `seconds`; with `done`, `published` (the file set's folder, relative to the app's root, such as `data/sf-bay-delta/whatif/<id>/current/`) and `edits` (each edit's outcome, below); with `failed`, `error`.
 
-Jobs run one at a time, the oldest first, every five minutes at most, and only while no cycle is running. One that reaches the Delta runs the Delta again, which takes up to an hour.
+Jobs run one at a time, every five minutes at most, and only while no cycle is running: the owner's first, then visitors' menu requests, then spare-time runs, each the oldest first. One that reaches the Delta runs the Delta again, which takes up to an hour. A job's status also gives `who` (`owner`, `visitor` or `spare`) and, for a menu item, `menu` (`region`, `item`, `period`).
+
+**The visitors' menu (#159).** `regions/<region>/whatif_menu.toml` lists ready-made what-ifs: `period_h` (6: a run is kept for the 6-hourly cycle's period, UTC blocks), `visitors_may_ask`, `note`, `[spare]` (`enabled`, `busy_below`, `quiet_min`) and `[[item]]`s, each `id`, `title`, `change` (`dam-release` with `reach`, `flow_m3s` and `hours`; `levee-breach` with `island`; `river-breach` with `site`). An item is made into a specification when it is run, its release or breach from the start of the current period.
+- `GET runner/whatif/menu/<region>`: `{"format": "fdmr-whatif-menu", "region", "period", "visitors_may_ask", "note", "items": [{"id", "title", "change", "state", "whatif", "place"}]}`. `state` is `none`, `queued`, `running`, `done` or `failed`, for this period's run of the item; `whatif` its id; `place` its place in the queue while it waits.
+- `POST runner/whatif/menu/<region>/<item>` (no body): `200` with `{"id", "status", "status_url", "shared": true}` if the item has a run this period (whoever asked for it); else `202` with `"shared": false`, queued, with the owner's key always and without it only where `visitors_may_ask` (else `403`); `404` for no such item; `429` if the queue is full.
+- **Spare-time runs:** with nothing waiting, no cycle running and the host quiet (every sample of its processors' use over the last `quiet_min` minutes below `busy_below`), the worker queues the next item without a run this period, in the menu's order.
+
+The viewer's menu has a "What-ifs" group listing the items: a finished one opens at `?whatif=<id>`; one waiting or running says so and is checked every 30 seconds; one not run yet has "Run it" where visitors may ask, and otherwise waits for spare time.
 
 **Following a what-if.** The editor follows the what-if it sent last, and keeps its id and `status_url` in that browser, so a reload carries on following it.
 - **While it waits or runs:** the editor asks for its status every 45 seconds.
@@ -425,7 +441,7 @@ Jobs run one at a time, the oldest first, every five minutes at most, and only w
 The editor also lists the region's published what-ifs (`data/<region>/whatif/index.json`), each linked to the map.
 
 **Events in the editor.** The editor offers the two scenarios as events: a dam's release, and an island's levee breach. They change no block.
-- **Which reaches can take a release:** the editor reads them from the region's `region.toml`, by the runner's own rule. That is a river reach with a release gauge (`role = "release"`) that does not join another river.
+- **Which reaches can take a release:** the editor reads them from the region's `region.toml`, by the runner's own rule. That is a river reach with a release gauge (`role = "release"`); one that joins another river carries its change on into it (#159).
 - **Which islands can be breached:** those in `islands.toml`. A breach's width and bottom default to the island's own.
 - **When each happens:** times are typed in UTC.
 - **"Propose as a change":** an event has no place in the region's data, so the patch lists it at the top for doing by hand.

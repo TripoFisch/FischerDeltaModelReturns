@@ -470,8 +470,7 @@
       text(`region-data/${region}/islands.toml`),
       json<{ whatifs?: { id: string; title: string; finished?: string; edits?: number }[] }>(data("whatif/index.json")),
     ]);
-    const joins = new Set((ix?.handoffs ?? []).filter((h) => h.at_m !== undefined).map((h) => h.from));
-    releasable = rt ? releaseReaches(rt, joins) : [];
+    releasable = rt ? releaseReaches(rt) : [];
     breachable = it ? readIslands(it) : [];
     runs = list?.whatifs ?? [];
     const from = (ix?.cycle ?? new Date().toISOString()).slice(0, 16);

@@ -1,0 +1,129 @@
+# Hindcasts of past levee breaches (#158; fdmr_runner.hindcast): a breach
+# that happened, run on DWR's historical study as the experiments run it
+# (experiments.toml), the breach as the what-ifs make it
+# (fdmr_plugins.dsm2.breach, islands.toml), and scored against what was
+# measured and what DWR reported. Data only.
+#
+# DWR's input set (ref:dwr2026dsm2input) holds the Delta's boundary flows
+# only from October 2006. Before that it holds Martinez's stage and
+# salinity, the rivers' salinity, every gate, the islands' water use and
+# DWR's own flows for the 2004 flood. A hindcast's run takes DWR's file for
+# the same days (`reference_year` 2004 itself) and, for each boundary flow
+# it lacks, the day's flow at the gauges the live Delta run reads for the
+# same series (dsm2.toml `live`; the gauges DWR's Dayflow is built from,
+# ref:dwr_dayflow), from `boundary` (tools/validation/hindcasts/
+# prepare_jones2004.py). A series with neither takes DWR's values for the
+# same days of `stand_in_year`, its first full year in DWR's file, and one
+# with none then (DWR's null-zone diversions, from 2013) is nought. A gap
+# of a day or two in a gauge's record holds its last value.
+
+[[hindcast]]
+name = "jones-tract-2004"
+title = "Jones Tract levee failure, June 2004"
+what = "On 3 June 2004, at about 7:50 a.m. PDT, Upper Jones Tract's levee on Middle River failed on a dry, calm day. Within two or three days both Upper and Lower Jones Tract were flooded, 12,000 acres to 12-16 ft deep, about 150,000-200,000 acre-feet: water drawn from the San Joaquin and the south Delta. Once full, the island filled and drained about 1 ft with each tide. Tides fell across the Delta as it filled (by more than 1 ft at Rough and Ready Island), and salinity at Victoria Canal and the pumps changed as island water came back out. The breach was closed on 30 June."
+refs = ["dwr2009jonestract", "mierzwa2005jones", "mierzwa2005cwemf", "dwr2026dsm2input", "cdec", "usgs_nwis", "dwr_dayflow"]
+island = "jones_tract"  # islands.toml
+breach_at = "2004-06-03T14:51Z"  # 06:51 PST, as DWR's run (ref:mierzwa2005jones, Table 3.1); 07:50 PDT reported
+closed_at = "2004-06-30T20:00Z"  # 12:00 PST on 30 June, as DWR's run shut it
+# QUAL starts every channel fresh: five months before the judged days, as the experiments start months early.
+run_from = "2004-01-01"
+run_to = "2004-07-15"
+judge_from = "2004-05-25"
+judge_to = "2004-07-10"
+reference_year = 2004
+stand_in_year = 2007
+boundary = "hindcasts/jones-tract-2004/boundary.csv"
+observed = "hindcasts/jones-tract-2004/observed.csv"
+# DWR's own 2004 flood in its inputs: flows into and out of the island at node 118 (and the pump-off at
+# node 121 from 12 July), events.dss, from DWR's own DSM2 run of 2005 (common_input/source_flow_jones_hydro.inp).
+dwr_flood = ["/HIST+CHAN/JONES-IN/FLOW-DIVERSION//15MIN/", "/HIST+CHAN/JONES-OUT/FLOW//15MIN/"]
+
+# What DWR reported, to score the island against.
+[hindcast.reported]
+# ref:dwr2009jonestract p. iii, p. 1-4: 150-200 thousand acre-feet, in about three days.
+volume_taf = [150.0, 200.0]
+volume_days = 3
+# ref:dwr2009jonestract p. 1-4: about 1 ft of tide inside once full (0.30 m).
+tide_inside_m = 0.30
+# ref:mierzwa2005cwemf (slide 12): DSM2's daily mean inflow, 3 to 9 June, cfs. Model output, not measured.
+dsm2_daily_inflow_cfs = [31600.0, 26800.0, 20000.0, 12600.0, 6300.0, 2000.0, -400.0]
+# ref:dwr2009jonestract pp. 1-4 to 1-5, Figs. 1.10-1.12: the tides' drop as the island filled.
+stage_drop_m = { RRI = 0.30, ANH = 0.15, BAC = 0.15 }
+
+# Stations: stage from the tidefile at a channel and distance (ft along it), as DWR's output tables place
+# them (output_stage_calib.inp, output_stage_calib_rki.inp); salinity from QUAL's station output.
+[[hindcast.station]]
+name = "RRI"
+place = "San Joaquin River at Rough and Ready Island"
+stage = { channel = 20, dist = 2247 }
+ec = true
+
+[[hindcast.station]]
+name = "ANH"
+place = "San Joaquin River at Antioch"
+stage = { channel = 51, dist = 11789 }
+ec = true
+
+[[hindcast.station]]
+name = "BAC"
+place = "Old River at Bacon Island"
+stage = { channel = 106, dist = 1537 }
+ec = true
+
+[[hindcast.station]]
+name = "VIC"
+place = "Middle River at Victoria Canal"
+ec = true
+
+[[hindcast.station]]
+name = "CLC"
+place = "Clifton Court Forebay intake"
+ec = true
+
+# Scenarios: DWR's own flood as it put it in its inputs; no flood; and our breach at each weir
+# coefficient tried (the calibration, #158). The breach is islands.toml's, opened at `breach_at`
+# and shut at `closed_at`. `flows = "ours"` runs our own solver over a shorter window (its memory
+# grows with the run's length), for the island and the stages only.
+[[hindcast.scenario]]
+name = "dwr-flows"
+label = "DWR's own 2004 flood, as flows in its inputs"
+dwr_flood = true
+
+[[hindcast.scenario]]
+name = "no-breach"
+label = "no breach"
+dwr_flood = false
+
+[[hindcast.scenario]]
+name = "breach-0.25"
+label = "our breach, weir coefficient 0.25"
+coef = 0.25
+
+[[hindcast.scenario]]
+name = "breach-0.4"
+label = "our breach, weir coefficient 0.4 (islands.toml)"
+coef = 0.4
+
+[[hindcast.scenario]]
+name = "breach-0.65"
+label = "our breach, weir coefficient 0.65"
+coef = 0.65
+
+[[hindcast.scenario]]
+name = "breach-1.0"
+label = "our breach, weir coefficient 1.0"
+coef = 1.0
+
+[[hindcast.scenario]]
+name = "breach-widening-0.4"
+label = "our breach widening from 30 m over 6 hours, coefficient 0.4 (FDMR's choice: no source gives the 2004 breach's growth)"
+coef = 0.4
+start_width_m = 30.0
+widen_min = 360
+
+[[hindcast.scenario]]
+name = "breach-ours-0.4"
+label = "our breach on our own solver, coefficient 0.4"
+coef = 0.4
+flows = "ours"
+run_from = "2004-05-10"
