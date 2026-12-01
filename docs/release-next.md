@@ -52,6 +52,10 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
   - **Worse:**
     - the mean level inland stands 5–10 cm low;
     - the tide's range at Schoonhoven, up the Lek, is 1.28 times the measured, where it was 1.17.
+- **Sewage defaults** (#137), from local measurements:
+  - **Nitrification of a sewage's ammonia.** Old: 0.75/d, the middle of Bowie et al.'s river range. New: 0.16/d at 20 °C, from Parker et al. 2012's measurement in the Sacramento below the Sacramento Regional plant (0.10/d at 14.2 °C). Ammonia's half-life goes from 0.9 to 4.3 days.
+  - **Faecal coliform in raw sewage.** Old: 10⁵ per 100 mL, the middle of a textbook range. New: 10⁶ per 100 mL, as measured in untreated sewage at six plants in Arizona, California and Florida (Harwood et al. 2005).
+- **Rates along the path** (#137). Old: every substance's rates were fixed by the water where it was released. New: each rate is worked out again from the water around each parcel as it moves, in the rivers, the Delta and the Bay, and held as before where that water isn't known. Bacteria also die faster in sunlight (clear sky, dimmed by the water's mud; in the Delta channels, where the mud is known), and an oil's emulsion takes up water by Mackay's law (taken as calm where no wind is known).
 
 ## New
 
@@ -66,6 +70,8 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
 - **The Columbia River** (#194), stage 1: built and run by hand, not yet live.
 - **Each region on its own timetable**: cycles staggered by region (Bay-Delta :20, Rhine-Meuse :50).
 - **Rhine-Meuse intakes at risk of salt** (#195): each hourly run publishes the modelled chloride at three intakes. They are the Hollandsche IJssel at Gouda, the Brielse Meer's feeding canal off the Oude Maas, and the Lek at Bergambacht. For each, the run gives the mean over the past day and the highest over the forecast. None has a live chloride reading to judge it by.
+- **New substances** (#135): selenium, with a white sturgeon tissue estimate from the Bay's food-web factors (Presser & Luoma 2013) against the North Bay TMDL's targets; PFOS and PFOA, judged against EPA's 2024 water and tissue criteria; legacy firefighting foam; zinc and cadmium; and acid mine drainage of Iron Mountain's make-up.
+- **Two historical experiments** (#169, #170), defined and scored but not yet run: the Mossdale tracer releases of 2000–01, against the Fischer Delta Model's results (SJRG-24), and the 1977 Dutch Slough drought barrier, forced from what was measured that year, against the surveys' salinity. Each runs on DSM2 and on our own solver and transport.
 - **New Rhine-Meuse checks**: Gouda's level, and chloride at the Spijkenisse bridge and at Kier 2 behind the Haringvliet sluices. All three are held out of every fit (#195).
 
 ## Fixed
