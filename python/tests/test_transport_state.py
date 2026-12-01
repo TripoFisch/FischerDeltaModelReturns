@@ -136,3 +136,14 @@ def test_the_blocks_output_reads_as_quals(tmp_path):
     # A channel's value is its salt over its water.
     salt = np.bincount(g.net.channel_of, tr.c * tr.v, 2) / np.bincount(g.net.channel_of, tr.v, 2)
     assert got[-1][0] == pytest.approx(salt)
+
+
+def test_the_variance_budget_comes_through_the_driver():
+    # On our solver's water, the block's variance budget (#156): the scheme's mixing and dispersion's,
+    # channel by channel, and junctions' at the nodes, all at least 0 to rounding.
+    args = carried_args()
+    _, _, tr, check = qual_driver.run(*args, every=1, variance=True)
+    per = tr.channel_mixing()
+    assert check["mixing_scheme"] == pytest.approx(per["scheme"].sum())
+    assert check["mixing_dispersion"] == pytest.approx(per["dispersion"].sum()) and check["mixing_dispersion"] > 0
+    assert per["scheme"].min() >= -1e-6 * max(check["mixing_scheme"], 1.0) and check["mixing_junctions"] >= -1e-6

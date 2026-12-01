@@ -5154,13 +5154,15 @@
   },
   "network-advection-dispersion": {
    "kind": "1d-tidal-network",
-   "what": "Our own (#124, #156): EC carried on a tidefile's flows (HYDRO's or our solver's), or on our solver's own water with no tidefile, in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form) within each channel and through the junctions, so that a junction smears no salt of its own; dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; QUAL's own inflow concentrations",
-   "source": "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)",
+   "what": "Our own (#124, #156): EC carried on a tidefile's flows (HYDRO's or our solver's), or on our solver's own water with no tidefile, in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form) within each channel and through a junction that only passes water on, so that it smears no salt of its own; dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; QUAL's own inflow concentrations",
+   "source": "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input); the variance budget that tells the scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as Schlichting et al. 2023 (ref:schlichting2023)",
    "refs": [
     "vanleer1974",
     "sweby1984",
     "dsm2",
-    "dwr2026dsm2input"
+    "dwr2026dsm2input",
+    "burchard2008",
+    "schlichting2023"
    ]
   },
   "network-outflow-match": {
@@ -5458,8 +5460,8 @@
     },
     {
      "name": "network-advection-dispersion",
-     "what": "Our own (#124, #156): EC carried on a tidefile's flows (HYDRO's or our solver's), or on our solver's own water with no tidefile, in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form) within each channel and through the junctions, so that a junction smears no salt of its own; dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; QUAL's own inflow concentrations",
-     "source": "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)",
+     "what": "Our own (#124, #156): EC carried on a tidefile's flows (HYDRO's or our solver's), or on our solver's own water with no tidefile, in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form) within each channel and through a junction that only passes water on, so that it smears no salt of its own; dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; QUAL's own inflow concentrations",
+     "source": "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input); the variance budget that tells the scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as Schlichting et al. 2023 (ref:schlichting2023)",
      "refs": []
     }
    ],

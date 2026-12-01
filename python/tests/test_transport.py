@@ -238,3 +238,72 @@ def test_waters_optional_fields_go_by_name():
     per-node array went in for another and a run failed (#173)."""
     with pytest.raises(TypeError):
         Water(60.0, np.ones(1), np.zeros((1, 2)), None, None, np.zeros(2))
+
+
+def _variance(tr):
+    return float((tr.c ** 2 * tr.v).sum())
+
+
+def test_the_variance_budget_closes_and_tells_the_schemes_mixing_from_dispersion():
+    # Burchard and Rennau's budget, online (#156): what the cells' variance lost is what the scheme
+    # and dispersion took, to rounding, with nothing coming in or going out.
+    net = line(1, length=20_000.0, lam=0.0, cell=200.0)
+    v = np.array([500.0 * 20_000.0])
+    tr = Transport(net, v, scheme="upwind", variance=True)
+    x = (np.arange(net.cells) + 0.5) * 200.0
+    tr.c = np.where((x > 3000) & (x < 5000), 10.0, 0.0)
+    for _ in range(200):  # still water: nothing moves, nothing mixes
+        tr.step(Water(60.0, v, np.array([[0.0, 0.0]])))
+    assert tr.mix_scheme.sum() == pytest.approx(0.0, abs=1e-9) and tr.mix_dispersion.sum() == 0.0
+
+    # Upwind along a channel, no dispersion: all the variance lost is the scheme's.
+    tr = Transport(net, v, scheme="upwind", variance=True)
+    tr.c = np.where((x > 3000) & (x < 5000), 10.0, 0.0)
+    before = _variance(tr)
+    inflow, load = np.array([250.0, -250.0]), np.array([0.0, 0.0])
+    for _ in range(100):  # 0.5 m/s for 6,000 s: the slug 3 km on, far from the channel's end
+        tr.step(steady(net, 250.0, 500.0, 60.0, inflow, load))
+    lost = before - _variance(tr)
+    assert lost > 0.2 * before
+    assert tr.mix_scheme.sum() == pytest.approx(lost, rel=1e-9) and tr.mix_dispersion.sum() == 0.0
+    assert tr.mix_scheme.min() >= -1e-6 * before
+
+
+
+def test_dispersion_takes_its_share_and_the_rest_is_the_schemes():
+    net = line(1, length=20_000.0, lam=200.0, cell=200.0)
+    v = np.array([500.0 * 20_000.0])
+    tr = Transport(net, v, variance=True)
+    x = (np.arange(net.cells) + 0.5) * 200.0
+    tr.c = np.exp(-0.5 * ((x - 5000.0) / 400.0) ** 2)
+    before = _variance(tr)
+    for _ in range(200):
+        tr.step(steady(net, 250.0, 500.0, 60.0, np.array([250.0, -250.0]), np.zeros(2)))
+    lost = before - _variance(tr)
+    took = tr.mix_scheme.sum() + tr.mix_dispersion.sum()
+    assert took == pytest.approx(lost, rel=1e-9)
+    assert tr.mix_dispersion.sum() > 0 and tr.mix_scheme.sum() >= 0.0
+
+
+def test_a_junction_that_only_passes_water_on_mixes_nothing_of_its_own():
+    # The front through ten channels end to end (#156): limited through the junctions, the scheme
+    # mixes no more than in one channel, and the junctions mix nothing; upwind at every end, they do.
+    def run(n_channels, scheme):
+        length = 40_000.0 / n_channels
+        net = line(n_channels, length=length, cell=200.0)
+        v = np.full(n_channels, 500.0 * length)
+        tr = Transport(net, v, scheme=scheme, variance=True)
+        x = (np.arange(net.cells) + 0.5) * 200.0
+        tr.c = np.exp(-0.5 * ((x - 10_000.0) / 600.0) ** 2)
+        inflow = np.zeros(n_channels + 1)
+        inflow[0], inflow[-1] = 139.0, -139.0
+        for _ in range(600):
+            tr.step(Water(60.0, v, np.full((n_channels, 2), 139.0), node_inflow=inflow,
+                          node_load=np.zeros(n_channels + 1)))
+        return tr.mix_scheme.sum(), tr.mix_junction.sum()
+
+    one, _ = run(1, "tvd-van-leer")
+    ten, at_nodes = run(10, "tvd-van-leer")
+    assert ten == pytest.approx(one, rel=1e-9) and abs(at_nodes) < 1e-9 * one
+    inner, _ = run(10, "tvd-van-leer-inner")
+    assert inner > 1.2 * one

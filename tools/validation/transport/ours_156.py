@@ -17,7 +17,10 @@ between them, on a finished live run, beside QUAL and the gauges.
    cycle's time (as transport_124.py's live check), with the experiments'
    5% rule on the mean absolute difference against QUAL's.
 5. Each channel's mean EC over the same time against QUAL's own HDF5
-   output: how much saltier or fresher ours is, channel by channel.
+   output: how much saltier or fresher ours is, channel by channel. With
+   --variance, each channel's variance budget too (Burchard and Rennau
+   2008, online as Schlichting et al. 2023): what the scheme's own mixing
+   took and what dispersion took, to set beside where ours is saltier.
 6. With --shadow-days, the shadow's way (fdmr_runner.shadow, #120, #172):
    HYDRO's water up to the window, our solver's in it, our block's EC
    written as QUAL writes its output (qual_driver.on_shadow, into
@@ -131,6 +134,8 @@ def main() -> None:
     ap.add_argument("--schemes", default="tvd-van-leer,tvd-van-leer-inner")
     ap.add_argument("--more-cell-lengths", type=float, nargs="*", default=[],
                     help="m: the block on HYDRO's flows at these cell lengths too, each scheme")
+    ap.add_argument("--variance", action="store_true",
+                    help="keep the block's variance budget: the scheme's mixing and dispersion's, channel by channel")
     ap.add_argument("--shadow-days", type=float, default=0.0,
                     help="also the shadow's way over the run's last days (qual_driver.on_shadow); writes RUN/ours_156/")
     ap.add_argument("--json", type=Path)
@@ -193,12 +198,18 @@ def main() -> None:
         for scheme in schemes:
             t = time.time()
             got: list = []
-            rec, out, _, check = qual_driver.run(water_of, src, g, qual_driver.record_of(g, t_q), steps, sts, c0,
-                                                 scheme=scheme, fields=got)
+            rec, out, tr, check = qual_driver.run(water_of, src, g, qual_driver.record_of(g, t_q), steps, sts, c0,
+                                                  scheme=scheme, fields=got, variance=a.variance)
             key = f"{label}_{scheme}"
             secs[key] = round(time.time() - t)
             results[key] = (g.t0 + rec * g.dt, out, [s[0] for s in sts], check)
             channel_fields[key] = (int(g.t0 + rec[0] * g.dt), np.array([f[0] for f in got], dtype=np.float32))
+            if a.variance:  # each channel's: what the scheme and dispersion took, by DWR's number
+                per = tr.channel_mixing()
+                res.setdefault("variance", {})[key] = {
+                    str(c): [round(float(x), 1), round(float(y), 1)]
+                    for c, x, y in zip(g.channel_ids, per["scheme"], per["dispersion"])}
+            del tr
             print(key, f"{secs[key]} s", {k: v for k, v in check.items()}, f"peak {peak_mb()} MB", flush=True)
     del water
 

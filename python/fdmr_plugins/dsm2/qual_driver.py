@@ -264,7 +264,8 @@ def _records(water, g: Grid):
 
 def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, conc0: float = 0.0,
         scheme: str = "tvd-van-leer", every: int = 3, progress=None, land: str = "prescribed",
-        stores: dict[int, float] | None = None, drains: list | None = None, fields: list | None = None):
+        stores: dict[int, float] | None = None, drains: list | None = None, fields: list | None = None,
+        variance: bool = False):
     """Carry the substance from record `first` to `last` of `water`, a
     tidefile (HYDRO's or our solver's) or our solver's own water
     (`fdmr_plugins.transport.state.State`, with `solver_grid`), sampling each
@@ -277,7 +278,9 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
     given series). `drains`, a list: each sample's concentration in every
     land drain (`drain_names`), appended as the stations' are. `fields`, a
     list: each sample's (each channel's mean concentration, its salt over its
-    water; each pool's), for `write_output`. Returns (record numbers sampled,
+    water; each pool's), for `write_output`. `variance`: keep the block's
+    variance budget (`Transport.channel_mixing`; its totals go in the mass
+    check). Returns (record numbers sampled,
     (samples, stations) concentrations, the block, a mass check)."""
     from fdmr_plugins.transport.land import LAWS, SaltBalance, SoilStore
 
@@ -311,7 +314,7 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
         bound[:, n] = s[: last + 1]
     with _records(water, g) as read:
         _, v0, pv0, _, _ = read(first, first + 1)
-        tr = Transport(net, v0[0], pv0[0], conc0, scheme)
+        tr = Transport(net, v0[0], pv0[0], conc0, scheme, variance=variance)
         m_start = tr.mass()
         rec, out = [], []
         k = first + 1
@@ -354,6 +357,9 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
             k = b
     check = {"mass_start": m_start, "mass_end": tr.mass(), "in": tr.inn, "out": tr.out,
              "unaccounted": tr.mass() - m_start - tr.inn + tr.out, "substeps_most": tr.substeps}
+    if variance:
+        check.update({"mixing_scheme": float(tr.mix_scheme.sum()), "mixing_dispersion": float(tr.mix_dispersion.sum()),
+                      "mixing_junctions": float(tr.mix_junction.sum())})
     if isinstance(law, SoilStore):
         check.update({"land_units": len(units), "land_salt_taken": float(law.taken.sum()),
                       "land_salt_returned": float(law.returned.sum()), "land_salt_held_end": float(law.s.sum())})

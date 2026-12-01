@@ -11,8 +11,11 @@ against scheme and cell length against cell length, on the same water. The
 last week's mean at each of QUAL's EC stations is printed and written.
 
 usage (from python/):
-  python ../tools/validation/transport/scheme_156.py TIDEFILE CELL_M SCHEME WEEKS OUT.json
-  SCHEME: one of fdmr_plugins.transport.SCHEMES
+  python ../tools/validation/transport/scheme_156.py TIDEFILE CELL_M SCHEME WEEKS OUT.json [variance]
+  SCHEME: one of fdmr_plugins.transport.SCHEMES. With `variance`, the last week's variance budget
+  (Burchard and Rennau 2008, online as Schlichting et al. 2023): the scheme's own mixing against
+  dispersion's and the junctions', where in the channels the scheme's is (their end cells or the
+  rest), and the channels where it is largest.
 """
 
 import json
@@ -38,8 +41,31 @@ STATIONS = {"RSAC064": (438, 9532), "RSAC081": (436, 3967), "RSAC092": (495, 417
 RECORDS = 2016  # a week of 5-minute records after the first
 
 
+def variance_summary(tr: Transport, g) -> dict:
+    """The variance budget's totals, where the scheme's mixing is, and the channels with most of it."""
+    net = tr.net
+    scheme, disp, junction = float(tr.mix_scheme.sum()), float(tr.mix_dispersion.sum()), float(tr.mix_junction.sum())
+    ends = np.zeros(net.cells, dtype=bool)
+    ends[net.first], ends[net.last] = True, True
+    per = tr.channel_mixing()
+    top = np.argsort(per["scheme"])[::-1][:15]
+    return {
+        "unit": "conc^2 m3 over the last week",
+        "scheme": scheme, "dispersion": disp, "junctions": junction,
+        "scheme_share_of_cells": scheme / (scheme + disp),
+        "scheme_in_end_cells": float(tr.mix_scheme[ends].sum()) / scheme,
+        "end_cells_share_of_cells": float(ends.mean()),
+        "channels_most_scheme": [{"channel": g.channel_ids[c], "scheme": float(per["scheme"][c]),
+                                  "scheme_share": round(float(per["scheme_share"][c]), 3),
+                                  "length_m": round(float(net.length[c]))} for c in top],
+        "channels": {str(g.channel_ids[c]): [float(per["scheme"][c]), float(per["dispersion"][c])]
+                     for c in range(len(net.n))},
+    }
+
+
 def main() -> None:
     tf, cell, scheme, weeks, out = Path(sys.argv[1]), float(sys.argv[2]), sys.argv[3], int(sys.argv[4]), Path(sys.argv[5])
+    budget = len(sys.argv) > 6 and sys.argv[6] == "variance"
     g = qual_driver.grid(tf, cell)
     net = g.net
     sts = [(k, g.channel_ids.index(c), x * FT) for k, (c, x) in STATIONS.items()]
@@ -57,10 +83,12 @@ def main() -> None:
     cb = np.zeros(net.nodes)
     cb[net.boundary_nodes] = 20_000.0
     nq, pq = g.qext_at[~g.qext_pool], g.qext_at[g.qext_pool]
-    tr = Transport(net, vol[0], pv[0], 0.0, scheme)
+    tr = Transport(net, vol[0], pv[0], 0.0, scheme, variance=budget)
     t0 = time.time()
     samples = []
     for w in range(weeks):
+        if w == weeks - 1:  # the budget over the last week alone
+            tr.mix_scheme[:], tr.mix_dispersion[:], tr.mix_junction[:] = 0.0, 0.0, 0.0
         for r in range(1, RECORDS + 1):
             qn, qp = qx[r, ~g.qext_pool], qx[r, g.qext_pool]
             cn, cp = cq[~g.qext_pool], cq[g.qext_pool]
@@ -78,6 +106,8 @@ def main() -> None:
     res = {"tidefile": tf.name, "cell_m": cell, "scheme": scheme, "weeks": weeks, "seconds": round(time.time() - t0),
            "cells": int(net.cells), "substeps_most": tr.substeps,
            "mean_last_week": {s[0]: round(float(v), 1) for s, v in zip(sts, mean)}}
+    if budget:
+        res["variance"] = variance_summary(tr, g)
     out.write_text(json.dumps(res, indent=1))
     print(json.dumps(res["mean_last_week"]))
 

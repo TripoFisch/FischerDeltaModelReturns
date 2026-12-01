@@ -327,6 +327,43 @@ how QUAL's station values are drawn from its parcels; and anything in QUAL's inp
 `ours_156.py` (below) compares each channel's EC with QUAL's own output over a live run, with each scheme and at more
 than one cell length, which shows where in the network the rest is. Nothing is fitted to close it.
 
+**Where the scheme mixes: a salinity variance budget.** The block keeps, when asked (`Transport(..., variance=True)`),
+an online budget of the substance's variance (conc² m³), split three ways (Burchard and Rennau 2008,
+ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
+- the scheme's own mixing in each cell: what advection takes from the square of the concentration, carried with the
+  same face weights, beyond what it takes from the concentration squared;
+- dispersion's: what its exchanges take;
+- the junctions': what a node's waters bring of the square, less the mix's square.
+
+With what crosses the boundaries, the three close the budget to 1e-9 (`test_the_variance_budget_closes_and_tells_the_schemes_mixing_from_dispersion`,
+`test_dispersion_takes_its_share_and_the_rest_is_the_schemes`); through ten channels end to end the new scheme mixes
+exactly as through one, and the junctions mix nothing (`test_a_junction_that_only_passes_water_on_mixes_nothing_of_its_own`).
+
+On the ten weeks above, over the last week (`scheme_156.py ... variance`):
+
+| Run | The scheme's share of the cells' mixing | Its share in channels' end cells | End cells' share of all cells |
+|---|---|---|---|
+| Old scheme, 500 m | 40% | 78% | 45% |
+| Old scheme, 200 m | 26% | 63% | 18% |
+| New scheme, 200 m | 22% | 58% | 18% |
+| New scheme, 100 m | 20% | 54% | 9% |
+
+- **The scheme's mixing is at the channels' ends**, as the cause above says: half of it in a tenth of the cells at
+  100 m. What is left there with the new scheme is where waters meet at a node, which mixes them at once anyway, and
+  the sea at Martinez. It shrinks little with smaller cells, but the interior's salt has converged (within 0.2%), so it
+  is not what sets it.
+- **In the interior the scheme does not add mixing.** Its net mixing in a channel can be below 0: van Leer's limiter
+  steepens a gradient where its phi is over 1, locally anti-diffusive, as TVD schemes are. At 200 m with the new
+  scheme, against dispersion's, it is: Port Chicago's channel +13%, Franks Tract +29%, False River +18%, Old River at
+  San Joaquin +10%, Sherman Island +2%, Rio Vista 0; Twitchell -24%, Holland Cut -51%, Blind Point -46%, Antioch and
+  Dutch Slough below -100% (more steepening than dispersion's mixing). Bacon Island's, Mildred Island's and Fisherman's
+  Cut's channels have too little variance to say.
+- **So the 3 to 5% still above QUAL is not our scheme's mixing.** It is in the law, the inputs or QUAL. QUAL's own
+  scheme mixes too (it merges parcels, and mixes a small new parcel into the next), which would make QUAL saltier, not
+  fresher. What would make QUAL fresher is its dispersion acting less than its law says: it gives none between parcels
+  under a tenth of its 500 ft parcel, as the new parcels at a channel's ends are around slack water. That is the
+  first thing to check against QUAL's output channel by channel (`ours_156.py`, with `--variance` for our side).
+
 Where QUAL is itself too fresh (Bethel, Franks Tract, Holland Cut and Old River in 2015 and 2021), ours was better
 than QUAL only by being saltier. Some of those verdicts are expected to turn to the same on the rerun: the fix moves
 ours toward the block's own converged answer, not toward the measured.
@@ -354,6 +391,7 @@ live run's water (about 134 days) is about 0.4 GB.
   (`test_the_blocks_output_reads_as_quals`, `test_one_water_then_another_carries_on_as_one`).
 - **`ours_156.py`** checks it on a live run: our solver from DWR's inputs over the whole run, the block on its water
   and on HYDRO's, each scheme (with `--more-cell-lengths`, at other cell lengths too), against QUAL's stations, the
-  gauges and QUAL's own output channel by channel; with `--shadow-days`, the shadow's way through `on_shadow`.
+  gauges and QUAL's own output channel by channel (with `--variance`, the variance budget channel by channel); with
+  `--shadow-days`, the shadow's way through `on_shadow`.
 - **The Rhine-Meuse's chloride**, on the same block, is unchanged: its fitted dispersion length is still 3 km, and its
   held-out stations moved by 0.4% or less (tools/validation/rhine_meuse_tidal/README.md).
