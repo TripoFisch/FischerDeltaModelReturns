@@ -30,6 +30,7 @@ The network run (network.py) gives each face its own node's level.
     python check.py --write [--water FILE]   and write results.json
     python check.py --check          fail if results.json is not what the model gives now
     python check.py --negative       every other area on the same stage: write negative.json (#164)
+    python check.py --area NAME [--water FILE]   another area on the same stage, scored against the radar
 """
 
 from __future__ import annotations
@@ -182,8 +183,8 @@ def score(model: dict, passes: list[dict]) -> list[dict]:
     return out
 
 
-def results(water: Path | None) -> dict:
-    m = run_block()
+def results(water: Path | None, area: str = AREA) -> dict:
+    m = run_block(area)
     block = m["block"]
     daily = {}
     for h in m["hours"]:
@@ -192,7 +193,7 @@ def results(water: Path | None) -> dict:
         d["stage_max_m"] = max(d["stage_max_m"], h["stage_m"])
         d["wet_km2_max"] = max(d["wet_km2_max"], h["wet_km2"])
         d["volume_m3_end"] = h["volume_m3"]
-    out = {"area": AREA, "station": STATION, "run": [START, END], "step_s": DT,
+    out = {"area": area, "station": STATION, "run": [START, END], "step_s": DT,
            "block": {"cells": int(np.isfinite(np.array(block.bed, float)).sum()), "dx_m": round(block.dx, 1),
                      "assumptions": block.assumptions},
            "peak": max(({"when": datetime.fromtimestamp(h["t"], timezone.utc).strftime("%Y-%m-%d %H:%M"), "stage_m": h["stage_m"],
@@ -242,6 +243,9 @@ def main(argv: list[str]) -> int:
         (HERE / "negative.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
         return 0
     water = Path(argv[argv.index("--water") + 1]) if "--water" in argv else None
+    if "--area" in argv:  # another area, scored against the radar: printed, results.json left as it is
+        print(table(json.loads(json.dumps(results(water, argv[argv.index("--area") + 1])))))
+        return 0
     if "--check" in argv:
         old = json.loads(RESULTS.read_text(encoding="utf-8"))
         res = json.loads(json.dumps(results(None)))

@@ -27,12 +27,12 @@ water = "nhd"
 width_level = 1.46
 
 # McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and
-# Snodgrass Slough: ground near 0 to 1.8 m NAVD88 in 3DEP, ringed by levees of
-# 4 to 5 m but for its north-east corner, lowered so the Mokelumne's floods
-# spill in (3DEP shows the ground there at 1.2 to 1.7 m, straight to the water).
-# The radar (OPERA DSWx-S1) sees about three quarters of it as water on every pass,
-# dry autumn included: since its restoration it is tidal open water all year, and
-# DWR's grid has no water there (tools/validation/flooded_ground/README.md).
+# Snodgrass Slough. In 3DEP's lidar (CA_Sacramento_2017, flown January 2018, and
+# CA_FEMALevee_D23, June 2023) it is fields at about 0 to 2 m NAVD88 within whole
+# levees, crests 3.4 to 7.3 m (#164; #125's lowered north-east corner was 3DEP's
+# ground fetched stretched). The radar (OPERA DSWx-S1) sees about three quarters
+# of it as water on every pass, dry autumn included, and DWR's grid has no water
+# there: which is the tract now is #163's (tools/validation/flooded_ground/README.md).
 [[area]]
 name = "mccormack_williamson"
 seed = [-121.485, 38.245]

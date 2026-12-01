@@ -93,3 +93,19 @@ def test_a_river_carries_its_inflow_into_the_network_later_and_whole():
     # Its water: over the run, what came in less what reached the node is what the river came to hold more.
     held = np.sum(np.array(q[1:]) - into[1:]) * dt
     assert held > 0 and np.all(np.isfinite(z))
+
+
+def test_tidal_points_take_the_networks_section_below_their_ground():
+    """3DEP reads tidal water as its surface: those points, and the first
+    above them, take the network's own section at the node below it."""
+    sec = ([-6.0, 6.0], [60.0, 60.0], [60.0, 72.0])
+    net = tidal_network.Network(2, [(0, 1, 2000.0, 0.03, [sec] * 5)], [], [], [10, 20], [1], [], [])
+    run = tidal_network.Run(0, 300.0, 4, 0.6, [(1, [0.0] * 4)], [(0, [5.0] * 4)], [],
+                            ([0.0, 0.0], [([0.0] * 5, [5.0] * 5)], []))
+    beds = [6.0, 5.0, 4.0, 3.0, 1.2, 1.2]
+    river = {"reach": "test", "node": 10, "manning": 0.035, "assumptions": [], "tide_m": 1.5,
+             "reaches": [{"to": None, "length_m": 5000.0, "points": [_prism(b) for b in beds]}]}
+    notes = tidal_network.add_river(net, run, river)
+    secs = net.channels[-1][4]
+    assert [s[0][0] for s in secs] == [6.0, 5.0, 4.0, -6.0, -6.0, -6.0]
+    assert any("3 points" in n for n in notes)

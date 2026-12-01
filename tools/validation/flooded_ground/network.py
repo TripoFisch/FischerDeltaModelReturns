@@ -26,7 +26,12 @@ network run is not scored against them; check.py is.
    - "river": with the Cosumnes carried from Michigan Bar, where DWR's
      inflow is measured, to node 446 as channels of our solver
      (regions/<id>/river_channels.toml, fdmr_plugins.tidal_network.add_river);
-   - "river+ground": both.
+   - "river+ground": both;
+   - "forks" (a diagnostic, #175): DWR's network, node 446 fed the water
+     measured below the Mokelumne's forks (USGS 11336685 and 11336680,
+     tidally filtered daily flow, forks_2024.json) less DWR's Mokelumne at
+     node 447: the flood as it reached the Delta, not as Michigan Bar measured
+     it 56 km upstream.
 3. Reported for each: our level at Benson's Ferry's node against its
    measured stage (stage_ben_2024.json, `python network.py --fetch`) and,
    with the river, at McConnell against CDEC MCC (stage_mcc_2024.json); the
@@ -69,7 +74,38 @@ INPUTS_END = "2025-01-01"  # DWR's historical inputs run to the end of 2024 (ref
 STAGE = HERE / "stage_ben_2024.json"  # Benson's Ferry over the run (check.fetch)
 STAGE_MCC = HERE / "stage_mcc_2024.json"  # McConnell over the run (check.fetch, station MCC)
 WEIR_NODE = 257  # the Mokelumne below the Cosumnes, where Benson's Ferry stands
-RUNS = ("dwr", "ground", "river", "river+ground")
+RUNS = ("dwr", "ground", "river", "river+ground", "forks")
+FORKS = HERE / "forks_2024.json"  # below the Mokelumne's forks over the run (`--fetch`)
+FORK_SITES = ("11336685", "11336680")  # N Mokelumne near Walnut Grove, S Mokelumne at New Hope Bridge
+CFS = 0.0283168  # m3/s per cfs
+
+
+def fetch_forks(path: Path = FORKS) -> None:
+    """The forks' tidally filtered daily flow (USGS parameter 72137) over the run, cfs, into `path`."""
+    import urllib.request
+
+    out = {}
+    for site in FORK_SITES:
+        url = (f"https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?f=json&limit=1000"
+               f"&monitoring_location_id=USGS-{site}&parameter_code=72137&statistic_id=00003&time={START}/{END}")
+        with urllib.request.urlopen(url, timeout=120) as r:
+            d = json.load(r)
+        out[site] = {f["properties"]["time"][:10]: float(f["properties"]["value"]) for f in d["features"]
+                     if f["properties"]["value"] not in (None, "")}
+    path.write_text(json.dumps({
+        "about": "Tidally filtered daily mean discharge, cfs (USGS parameter 72137, statistic 00003), of the North "
+                 "Mokelumne near Walnut Grove (11336685) and the South Mokelumne at New Hope Bridge (11336680), read "
+                 + datetime.now(timezone.utc).strftime("%d %b %Y") + " from the USGS water data API (ref:usgs_waterdata).",
+        "daily_cfs": out}, indent=1) + "\n", encoding="utf-8")
+
+
+def forks_inflow(times: np.ndarray, moke: np.ndarray) -> np.ndarray:
+    """The forks' flow at each time (each day's mean at its PST middle, linear between), less the Mokelumne, m3/s."""
+    d = json.loads(FORKS.read_text(encoding="utf-8"))["daily_cfs"]
+    days = sorted(set(d[FORK_SITES[0]]) & set(d[FORK_SITES[1]]))
+    tc = np.array([datetime.fromisoformat(k).replace(tzinfo=timezone.utc).timestamp() + 8 * 3600 + 43_200 for k in days])
+    q = np.array([(d[FORK_SITES[0]][k] + d[FORK_SITES[1]][k]) * CFS for k in days])
+    return np.maximum(np.interp(times, tc, q) - moke, 1.0)
 
 
 def settings(region: Path) -> study.RunSettings:
@@ -135,6 +171,7 @@ def main(argv: list[str] | None = None) -> int:
     if (sys.argv[1:] if argv is None else argv)[:1] == ["--fetch"]:
         check.fetch(START, END, STAGE)
         check.fetch(START, END, STAGE_MCC, station="MCC")
+        fetch_forks()
         return 0
     ap.add_argument("region", type=Path)
     ap.add_argument("--work", type=Path, required=True)
@@ -170,6 +207,13 @@ def main(argv: list[str] | None = None) -> int:
         if "ground" in label:
             for name, block in ground:
                 notes += tidal_network.add_ground(d.net_op, d.run_op, block, name)
+        if label == "forks":
+            node_ids = list(d.net_op.node_ids)
+            n446, n447 = node_ids.index(446), node_ids.index(447)
+            moke = np.array(dict(d.run_op.inflow)[n447])
+            fed = forks_inflow(times, moke)
+            d.run_op.inflow = [(n, fed.tolist() if n == n446 else s_) for n, s_ in d.run_op.inflow]
+            notes.append("node 446 fed the forks' measured flow less DWR's Mokelumne (forks_2024.json)")
         z, q, e = driver.run(d)
         clock[label] = round(time.time() - t)
         ids = list(d.net_op.node_ids)

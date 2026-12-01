@@ -18,7 +18,11 @@
 reach = "cosumnes"        # region.toml reach; its line cosumnes.json (NHDPlus main stem through NLDI), Michigan Bar to node 446
 node = 446                # where it joins DWR's network
 inflow = "cosumnes"       # DWR's BOUNDARY_FLOW at that node, measured at Michigan Bar: moved to the channel's head
-from_m = 0.0              # m along the line: Michigan Bar, the gauge the inflow is measured at
+# m along the line from Michigan Bar, the gauge the inflow is measured at: the channel starts where the bed
+# (3DEP, as built 1 Dec 2026) first falls a steady 1 m in a km over the next 3 km. Above, it falls 2 to 6 m in a
+# km, steep enough for the flow to run supercritical, which our solver does not carry; Michigan Bar's flow enters
+# at 6.9 km as measured, its wave about an hour early (6.9 km at 2 to 3 m/s, against the two days at issue).
+from_m = 6900.0
 dx_m = 1000.0             # m between computational points (FDMR's choice: as DWR's channels' points are spaced, up to 5000 ft)
 half_m = 2500.0           # m each side of the line a transect reaches (FDMR's choice: past the valley's floor below Highway 99 in 3DEP)
 step_m = 3.0              # m between a transect's samples (about the ground's 3.3 m cells)

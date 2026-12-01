@@ -228,8 +228,8 @@ def add_river(net: Network, run: Run, river: dict) -> list[str]:
     (fdmr_runner.river_channels), its `reaches` in order, each with its
     points equally spaced along it, each point's section's table (`z`, `w`,
     `p`) and `bed`. Where a point's ground is a water surface, its bed at or
-    below the tide's reach (`river["tide_m"]`), its section below that is
-    the network's own at the node (`_under`). It starts in uniform flow at
+    below the tide's reach (`river["tide_m"]`), and at the first point above
+    those, its section below that is the network's own at the node (`_under`). It starts in uniform flow at
     its first inflow, each point at the level that carries it down the
     bed's slope there (Manning), and no lower than the node's starting
     level. Its nodes are ("river", reach) and ("river", reach, gauge).
@@ -248,16 +248,25 @@ def add_river(net: Network, run: Run, river: dict) -> list[str]:
     tide = river.get("tide_m")
     n = float(river["manning"])
     q0 = max(float(moved[0][0]), 0.01)
-    reaches, joined = [], 0
-    for r in river["reaches"]:
+    # The points that take it: those whose ground is the tide's water, and the first above them, where
+    # 3DEP's ground steps down to that water: at low tide the flow would run critical over the step, which
+    # our solver does not carry.
+    pts = [pt for r in river["reaches"] for k, pt in enumerate(r["points"]) if not (k == 0 and r is not river["reaches"][0])]
+    take = set()
+    if under is not None and tide is not None:
+        tidal = [k for k, pt in enumerate(pts) if pt["bed"] <= tide and under[0][0] < pt["bed"]]
+        take = set(tidal) | ({min(tidal) - 1} if tidal and min(tidal) > 0 else set())
+    reaches, joined, k0 = [], 0, 0
+    for i, r in enumerate(river["reaches"]):
         secs = []
-        for pt in r["points"]:
+        for k, pt in enumerate(r["points"]):
             sec = (list(pt["z"]), list(pt["w"]), list(pt["p"]))
-            if under is not None and tide is not None and pt["bed"] <= tide and under[0][0] < pt["bed"]:
+            if k0 + k in take and under[0][0] < pt["bed"]:
                 sec = _under(sec, under)
                 joined += 1
             secs.append(sec)
         reaches.append((r, secs, float(r["length_m"])))
+        k0 += len(r["points"]) - 1
     # The start: uniform flow at the first inflow down the bed's slope over two points either side, along
     # the whole river (a gauge's point once), no point below the one after it nor the node's starting level.
     flat, gaps = [], []
@@ -304,8 +313,8 @@ def add_river(net: Network, run: Run, river: dict) -> list[str]:
     return list(river["assumptions"]) + [
         f"{river['reach']}: the inflow at node {river['node']} enters at the river's head, {total / 1000:.1f} km upstream",
         f"{river['reach']}: starts in uniform flow at {q0:.1f} m3/s"] + ([
-        f"{river['reach']}: {joined} points whose 3DEP ground is water within the tide's reach ({tide} m) take the "
-        f"network's own section at node {river['node']} below it"] if joined else [])
+        f"{river['reach']}: {joined} points whose 3DEP ground is water within the tide's reach ({tide} m), and the first "
+        f"above them, take the network's own section at node {river['node']} below their ground"] if joined else [])
 
 
 @dataclass

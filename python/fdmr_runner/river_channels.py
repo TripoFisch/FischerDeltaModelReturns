@@ -49,6 +49,7 @@ import numpy as np
 import fdmr_geo
 
 NEAR_M = 60.0  # m: the bed is the lowest ground this near the line (FDMR's choice: NHDPlus lines lie within a few tens of metres of the low-flow channel here)
+FLAT_M = 0.01  # m: ground within this of the bed is level with it (3DEP's flattened water is level to the centimetre)
 LEVELS = 30  # rows in a section's table (FDMR's choice: about 0.4 m apart over 12 m)
 CHUNK = 1000  # the ground's cells a side asked for at once (fdmr_adapters.usgs3dep asks in tiles of its own too)
 CELL_DEG = 0.00003  # the ground's cells, degrees of latitude (about 3.3 m: a levee's crest reads within 0.05 m of 3DEP's at 1 m, fdmr_runner.ground_build)
@@ -114,7 +115,15 @@ def section(off: np.ndarray, z: np.ndarray, own: np.ndarray, depth: float, level
         ws.append(round(w, 2))
         ps.append(round(max(float(np.sum(part * slant[run]) * step), w), 2))
     # A table starts at the bed with no width; the first level above it holds the lowest strip.
-    return {"bed": round(bed, 3), "z": zs, "w": ws, "p": ps, "edge": bool(lo == 0 or hi == len(z) - 1)}
+    # How wide the ground lies level at the bed (within FLAT_M): 3DEP flattens water to its surface where it
+    # was flown, so a wide level bed is water, its channel below unknown.
+    a = b = i0
+    while a > 0 and ok[a - 1] and abs(z[a - 1] - bed) <= FLAT_M:
+        a -= 1
+    while b < len(z) - 1 and ok[b + 1] and abs(z[b + 1] - bed) <= FLAT_M:
+        b += 1
+    return {"bed": round(bed, 3), "z": zs, "w": ws, "p": ps, "edge": bool(lo == 0 or hi == len(z) - 1),
+            "level_m": round((b - a + 1) * step, 1)}
 
 
 def build(region_dir: Path, river: dict, ground_fn, others: list, log=print) -> dict:

@@ -1,4 +1,4 @@
-# Flooded ground: the land beside the water, overtopped (#125)
+# Flooded ground: the land beside the water, overtopped (#125, #164), and the Cosumnes's flood (#175)
 
 In 1.0 the map draws land below the water's level as flooded, but the model does not route water onto it. Now the ground beside the network is a flooded-area block (docs/contract.md, `flooded-area`). It takes water only once the level outside is over its bank, and the network carries on with it.
 
@@ -32,10 +32,17 @@ Each area is listed in `regions/<id>/ground.toml` and built by `python -m fdmr_r
 
 `fdmr_adapters.usgs3dep` now asks on cells square in degrees and takes the rows onto the cells asked for. The flood map's land (`regions/sf-bay-delta/flood_land.json`, `fdmr_runner.flood_build land`) was fetched the same way and must be rebuilt.
 
-**McCormack-Williamson Tract** (the first area), between the Mokelumne below the Cosumnes and Snodgrass Slough:
-- 439 cells of 100 m, 4.4 km² of ground at 0 to 1.8 m NAVD88;
-- levees of 4 to 5 m, but for its north-east corner, where 3DEP shows the ground running at 1.2 to 1.7 m straight to the Mokelumne's water: the levee lowered so floods spill in;
-- 114 bank faces to 8 nodes. One face beside Snodgrass Slough reads 1.4 m, where a ditch at the levee's toe inside the river's mapped width is taken for water: an error of the method, not fitted away.
+**The areas** (`ground.toml`, built 1 December 2026 on 3.3 m ground):
+
+| Area | Cells of 100 m | Bank faces | Nodes | Crests |
+|---|---|---|---|---|
+| McCormack-Williamson Tract | 627 | 159 | 253-256, 258-260, 449 | 3.41 to 7.27 m |
+| New Hope Tract | 3,024 | 208 | 257-262, 274, 275 | 4.16 to 9.54 m |
+| North of the Mokelumne below the Cosumnes (the Cosumnes River Preserve's lowlands) | 236 | 89 | 257, 258, 448, 449 | 1.17 to 8.46 m |
+| West of Snodgrass Slough | 75 | 31 | 254, 342, 455 | 6.43 to 8.31 m |
+
+- **McCormack-Williamson Tract** in 3DEP's lidar is fields at about 0 to 2 m within whole levees. At 3.3 m cells the service serves CA_Sacramento_2017 (flown January 2018) and CA_FEMALevee_D23 (June 2023), by its own catalogue. The radar sees about three quarters of the tract as water on every pass, dry autumn included (below). Which of the two the tract is now is #163's question.
+- **The Preserve's lowlands** north of the Mokelumne have banks of 1.2 to 2.7 m on Lost Slough (nodes 448, 449) and the Mokelumne (257, 258): ground the river reaches in a flood.
 
 ## The test: February 2025
 
@@ -44,7 +51,7 @@ DSWx-S1, the radar water maps of #14, begin in August 2024. February 2025 is the
 1. `check.py`: the tract's block alone, every bank face on Benson's Ferry's measured stage (`stage_ben.json`), 20 January to 15 March 2025, 5-minute steps.
 2. `fetch_water.py` (on the runner, which holds the Earthdata token): the radar's passes over the north Delta.
 3. `check.py --water`: the tract's water extent against the radar's, pass by pass: water area, hits, misses, false alarms and the critical success index.
-4. `network.py` (on the runner; `network.json`): our solver on DWR's historical inputs, with and without the ground. It reports the tract's water, our level at the weir's node against Benson's Ferry, and the channels whose daily flow changed most.
+4. `network.py` (`network.json`): our solver on DWR's historical inputs: DWR's network, with the ground, with the Cosumnes carried (#175), with both, and fed the forks' measured flow. It reports our level at Benson's Ferry (and McConnell) against the gauges, the ground's water, and the channels whose daily flow changed most.
    - **It runs 15 January to 21 March 2024, not February 2025.** DWR's historical inputs end in December 2024 (ref:dwr2026dsm2input). A run for 2025 stopped at once on a daily island diversion that held no values.
    - 2024 is the latest flood inside the inputs, and the nearest to February 2025's: Benson's Ferry rose over the weir to 2.5 m (7 February), 2.8 m (21 February) and 3.3 m (4 March), against 3.7 m in 2025 (`stage_ben_2024.json`).
    - The radar's maps begin in August 2024, so this run is not scored against them.
@@ -97,7 +104,7 @@ DSWx-S1 misses most of a flowing, vegetated floodplain. It is a sign to look at 
 
 So the test #125 asked for, the model against a real flood the radar saw over ground beside the network, cannot be made with this flood: none happened there that the radar can see. What can be judged is below (the negative check), and in `network.py`'s run on the runner.
 
-### The negative check: tracts the radar saw stay dry
+### 29 November 2026: the negative check, tracts the radar saw stay dry (#125, on stretched ground)
 
 The radar saw no tract beside the network flood over a bank, so the model must not flood one either at this flood's peak. Benson's Ferry reached 3.68 m. Blocks were built the same way for the tracts round McCormack-Williamson. None is in `ground.toml`, because the method fails here:
 
@@ -116,7 +123,7 @@ The low crests are false: DWR's channel lines, buffered to their widths, lie ove
 
 The McCormack-Williamson block's crests were checked by eye against 3DEP's profiles: levees of 4 to 5 m, the north-east corner at 1.2 to 1.7 m. Two of its faces are known wrong: the 1.4 m face beside Snodgrass Slough (a toe ditch), and the 0.8 m face at its east tip. 3DEP's water inside the tract runs to the river there, perhaps the restoration's opening.
 
-### 29 November 2026: the network run, 15 January to 21 March 2024 (`network.py`, `network.json`)
+### 29 November 2026: the network run, 15 January to 21 March 2024 (#125, on stretched ground)
 
 Our solver on DWR's historical inputs, with DWR's gates operated by DWR's rules, 5-minute steps, run twice: once as DWR's network is, once with McCormack-Williamson Tract's block on its 114 bank faces, each on its own node's level. On the runner (runner_jobs_14, main 7a676aa) it took 99 s without the ground and 774 s with it.
 
@@ -161,13 +168,66 @@ What is not done goes to 3.0:
 - banks for the other tracts (#164);
 - the rest of the flood's misfit at Benson's Ferry (#175).
 
+### 1 December 2026: banks on true ground and the tracts (#164)
+
+On true ground, with the network's mapped water, the banks stand where the levees are. The method's crests were checked against 3DEP's own at 1 m at four of New Hope Tract's levees: within 0.05 m (above).
+
+**The negative check** (`check.py --negative`, `negative.json`): each tract alone, every bank face on Benson's Ferry's stage, 20 January to 15 March 2025. That is harder than the flood was, since the tracts' other nodes stood lower than Benson's Ferry. The gauge peaked at 3.68 m on 15 February.
+
+| Area | Most water held | Under water at most | On |
+|---|---|---|---|
+| New Hope Tract | none | none | |
+| West of Snodgrass Slough | none | none | |
+| North of the Mokelumne (the Preserve's lowlands) | 3.5 million m³ | 2.4 km² | 15 February |
+
+- New Hope Tract and the ground west of Snodgrass Slough stay dry, as the radar saw them: #125's false crests (0.02 m, -1.7 m) are gone.
+- The Preserve's lowlands take water over their low banks. Whether the radar saw them wet after the peak needs the radar's file on the runner: `check.py --area north_of_mokelumne --water FILE`. The radar's winter water there may be the Preserve's managed wetlands, wet before the flood (#125 above).
+- McCormack-Williamson Tract's forced run against the radar (`results.json`) was made with #125's block, on stretched ground. It is to rerun with the new block: `check.py --write --water FILE`.
+
+### 1 December 2026: the Cosumnes's flood at Benson's Ferry (#175)
+
+**The cause: DWR's Cosumnes is Michigan Bar's flow, put into the network 56 km downstream at once.**
+- DWR's inflow at node 446 (RCSM075) is USGS 11335000, the Cosumnes at Michigan Bar, every 15-minute value the same; in March 2024 it peaked at 10,100 cfs at 08:15 PST on 2 March. DWR's grid carries only the Cosumnes's last 780 m (channel 549, node 446 to 257).
+- Our level at Benson's Ferry's node (257) peaked at 17:40 UTC on 2 March, 1.5 hours after Michigan Bar. The gauge peaked at 21:00 UTC on 4 March.
+- **The water measured below the Mokelumne's forks** (USGS 11336685 and 11336680, tidally filtered daily flow) peaked at 6,900 cfs on 4 and 5 March, against DWR's inflows of 8,147 cfs on 2 March (Cosumnes and Mokelumne, daily). About 20 million m³ went into store between Michigan Bar and the forks over 1 to 3 March, and came back over 4 to 10 March.
+- Over 28 February to 15 March, 21% more water passed the forks than DWR put in: water no gauge measures (Deer Creek, Dry Creek, Morrison Creek; USGS 11329500, Dry Creek near Galt, has no daily values for 2024).
+- **Fed the water measured below the forks**, less DWR's Mokelumne, at node 446 (`network.py --runs forks`, `forks_2024.json`), our level at Benson's Ferry peaked at 3.41 m against 3.31 m (RMS difference 0.225 m, mean -0.076 m). So the network round Benson's Ferry carries a flood right once the flood reaches it as it really came.
+
+**The fix: the Cosumnes carried from Michigan Bar to node 446 as channels of our solver** (`regions/sf-bay-delta/river_channels.toml`; `fdmr_runner.river_channels`; `fdmr_plugins.tidal_network.add_river`).
+- **Its line:** the region's NHDPlus main stem, from 6.9 km below Michigan Bar to node 446, 49.0 km, with a node at McConnell (CDEC MCC), in two reaches.
+  - Above 6.9 km the bed falls 2 to 6 m in a km, steep enough for supercritical flow, which our solver does not carry. Michigan Bar's flow enters at 6.9 km as measured.
+- **Its 51 sections**, about every kilometre, from 3DEP on 3.3 m cells: at each level, the ground below it joined to the bed along a transect of 5 km, shared out with the Mokelumne's line, DWR's lines and the river's other points.
+  - The channel stays within its banks to about 35 km below Michigan Bar. Below McConnell it spreads over a floodplain 1 to 5 km wide.
+  - 3DEP reads the river's water as its surface when flown. Where that is the tide's water (at or below 1.77 m, Benson's Ferry's mean daily high water in the dry autumn of 2024), and at the first point above it, the channel below is DWR's own section at node 446.
+- **Manning's n 0.05**, Chow's normal value for floodplains with light brush and trees in winter (range 0.035 to 0.060; ref:chow1959), over channel and floodplain alike.
+
+**The network run** (`network.py`, `network.json`): our solver on DWR's historical inputs for 15 January to 21 March 2024, 5-minute steps. Run in WSL fdmr-dev on DWR's published inputs (ref:dwr2026dsm2input), through a stand-in for dsstool on pyhecdss; "DWR's network" reproduces runner_jobs_14 (4.39 m against 4.40 m).
+
+Our level at Benson's Ferry's node (257) against its measured stage (peak 3.31 m at 21:00 UTC on 4 March):
+
+| Run | Peak, model | Peak at (UTC) | Mean difference | RMS difference | Time |
+|---|---|---|---|---|---|
+| DWR's network | 4.39 m | 2 March 17:40 | -0.21 m | 0.45 m | 130 s |
+| With the tracts | 4.01 m | 2 March 18:40 | -0.21 m | 0.43 m | 1,072 s |
+| With the Cosumnes carried | 3.45 m | 3 March 18:55 | -0.20 m | 0.35 m | 129 s |
+| With both | 3.30 m | 3 March 19:00 | -0.20 m | 0.34 m | 1,014 s |
+
+- **Carried, the Cosumnes's flood reaches node 446 at 186 m³/s at 21:35 UTC on 3 March**, against DWR's 286 m³/s on 2 March. Below the forks the Cosumnes and the Mokelumne together came to 195 m³/s (6,900 cfs, daily, 4 March).
+- **The peak at Benson's Ferry falls by 0.94 m**, to 0.13 m over the gauge. It comes 26 hours before the gauge's instead of 51. The RMS difference falls by a fifth.
+- **Manning's n:** at 0.060, the top of Chow's range, the peak is 3.36 m (RMS 0.33 m). At 0.035, the bottom, the run stops on its first day: the shallower, faster flow runs critical over a riffle about 14 km below Michigan Bar.
+- **At McConnell** our level peaks 35 minutes after the gauge (13.09 m at 04:00 UTC on 3 March), but stands 1.57 m over it throughout (RMS 1.58 m). 3DEP's "bed" there is the water surface it was flown at, so the channel below it is missing and the river stands too high: the next thing to fix on the river (below).
+- **With the tracts as well,** the peak is 3.30 m. Only the Preserve's lowlands take water (up to 1.5 million m³). They pass up to 84 m³/s from Lost Slough to the Mokelumne. Their water budget does not close: 11.5 million m³ over the run, 2 m³/s on average (below). New Hope Tract, McCormack-Williamson Tract and the ground west of Snodgrass Slough stay dry.
+- **What is still off:** the mean difference stays at -0.20 m over the run, and the flood peaks a day early at Benson's Ferry. Neither is the Cosumnes's peak. The water no gauge measures (21% over the flood) is not in DWR's inputs.
+
 ## What follows
 
-- **McCormack-Williamson Tract is open water all year** in the radar, and DWR's grid has nothing there: a tidal pool missing from the network (#163).
-- **Bank finding from mapped water or measured crests**, then the tracts beside the network as blocks (#164).
+- **McCormack-Williamson Tract:** 3DEP's lidar shows fields within whole levees; the radar sees open water all year (#163). If its tidal pool (#163) goes into the network, its area here goes out of `ground.toml`, or the tract is counted twice.
+- **The Preserve's lowlands pass water from Lost Slough to the Mokelumne, and their block's budget does not close** (11.5 million m³ over 66 days). Where a bank's faces take water at one node and give it back at another, what the network gives a face and what the block takes differ. To find in `fdmr_math::shallow2d`'s breach exchange.
+- **The Cosumnes's channel below 3DEP's water surface:** our level at McConnell stands 1.57 m over the gauge. A survey of the channel (DWR's, or the Cosumnes River Preserve's), or the channel's depth from the measured rating at McConnell, would set it.
+- **The flood map's land** (`flood_land.json`) was fetched on stretched ground: to rebuild (`fdmr_runner.flood_build land`, its ground cache emptied).
+- **The water no gauge measures** (Deer Creek, Dry Creek, Morrison Creek; 21% of the flood below the forks).
 - **DSWx-S1 misses water flowing over the bypasses' vegetated floodplains** (above). A flood's extent there needs another map, such as optical passes on clear days after a peak (DSWx-HLS).
-- **The ground is not in the published model:**
+- **The ground and the river are not in the published model:**
   - the Delta's published flows are still HYDRO's (#126);
-  - a tidefile, which QUAL, our transport block (#124) and the published fields read, cannot carry a 2D block (fdmr_plugins.dsm2.tidefile);
-  - so salinity and particles on flows with flooded ground need transport that reads our solver's records directly. The block's cost also needs cutting: 774 s against 99 s for the 10-week run (#174).
-- **Our level at Benson's Ferry is 0.7 m high at the March 2024 flood's peak**, even with the ground (#175).
+  - a tidefile, which QUAL, our transport block (#124) and the published fields read, cannot carry a 2D block or channels DWR's grid has not (fdmr_plugins.dsm2.tidefile);
+  - so salinity and particles on these flows need transport that reads our solver's records directly (#174). The blocks' cost: 1,072 s against 130 s for the 10-week run.
