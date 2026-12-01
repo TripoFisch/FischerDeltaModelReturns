@@ -230,13 +230,15 @@ def run_scenario(cfg: dict, exp: dict, scen: dict, run_dir: Path, lock: str | No
         secs = study.run_qual(s, run_dir, "qual_ec.inp")
         lap("qual")
         print(f"  qual {secs:.0f} s", flush=True)
-        for law in cfg.get("transport", []):  # our own transport block beside QUAL, on HYDRO's flows (#124)
+        for item in cfg.get("transport", []):  # our own transport block beside QUAL, on HYDRO's flows (#124)
+            law, _, scheme = item.partition(":")  # "law" or "law:scheme" (#156)
+            key = law if not scheme else f"{law}_{scheme}"
             series, check = transport_stations(exp, run_dir, start, law, cfg.get("land_units"),
-                                               cfg.get("transport_cell_length"))
-            (run_dir.parent / f"transport_{law}.json").write_text(json.dumps({"series": series, "check": check}))
-            lap(f"transport_{law}")
+                                               cfg.get("transport_cell_length"), scheme or None)
+            (run_dir.parent / f"transport_{key}.json").write_text(json.dumps({"series": series, "check": check}))
+            lap(f"transport_{key}")
             shown = {k: v for k, v in check.items() if k != "drains"}
-            print(f"  our transport ({law}): {phases[f'transport_{law}']:.0f} s, {shown}", flush=True)
+            print(f"  our transport ({key}): {phases[f'transport_{key}']:.0f} s, {shown}", flush=True)
         passes = int(cfg.get("drain_balance", 0))
         if passes:  # the land drains' salt balanced by passes (#43, fdmr_plugins.dsm2.drains)
             drains.own_files(run_dir, config)
@@ -289,11 +291,12 @@ def read_stations(cfg: dict, exp: dict, run_dir: Path, start: int, end: int) -> 
 
 
 def transport_stations(exp: dict, run_dir: Path, start: int, land: str = "prescribed",
-                       stores: dict[int, float] | None = None, cell_length: float | None = None) -> tuple[dict, dict]:
+                       stores: dict[int, float] | None = None, cell_length: float | None = None,
+                       scheme: str | None = None) -> tuple[dict, dict]:
     """Our own transport block (fdmr_plugins.transport, #124) on the run's
     HYDRO tidefile with QUAL's own inputs, from QUAL's start: each EC
     station's daily means, as `read_stations` gives QUAL's, and the block's
-    mass check."""
+    mass check. `scheme`: the block's advection scheme (fdmr_plugins.transport.SCHEMES), its own by default."""
     from fdmr_plugins.dsm2 import qual_driver
 
     tool = str(DSM2_ROOT / "bin" / "dsstool")
@@ -321,7 +324,8 @@ def transport_stations(exp: dict, run_dir: Path, start: int, land: str = "prescr
         keys.append(f"{st['name']}/{st['quantity']}")
     first = qual_driver.record_of(g, t_q)
     rows: list = []
-    rec, out, _, check = qual_driver.run(tf, src, g, first, last, sts, c0, land=land, stores=stores, drains=rows)
+    more = {"scheme": scheme} if scheme else {}
+    rec, out, _, check = qual_driver.run(tf, src, g, first, last, sts, c0, land=land, stores=stores, drains=rows, **more)
     t1 = g.t0 + int(rec[1]) * g.dt  # the first 15-minute value after QUAL's start, as read_stations reads QUAL's
     series = {k: {d: round(v, 3) for d, v in daily(list(out[1:, j]), t1).items()} for j, k in enumerate(keys)}
     dr = np.array(rows)
@@ -393,7 +397,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="a trial: name=ratio,... sets those reservoirs' COEF_OUT to ratio x COEF_IN, in place of the region's")
     ap.add_argument("--transport", default="",
                     help="also run our own transport block on each run's flows (#124): laws for the land's drains, "
-                         "comma separated (prescribed, salt-balance, soil-store); writes transport_<law>.json beside daily.json")
+                         "comma separated (prescribed, salt-balance, soil-store), each optionally law:scheme for one of the block's "
+                         "advection schemes (#156); writes transport_<law>.json (transport_<law>_<scheme>.json) beside daily.json")
     ap.add_argument("--drain-balance", type=int, default=None,
                     help="a trial: passes balancing the land drains' salt (#43), in place of the region's setting; 0 for none")
     ap.add_argument("--reservoir-surveys", default=None,
@@ -417,7 +422,7 @@ def main(argv: list[str] | None = None) -> int:
         cfg = {**cfg, "transport": [x.strip() for x in args.transport.split(",") if x.strip()]}
         if args.transport_cell_length:
             cfg["transport_cell_length"] = args.transport_cell_length
-        if "soil-store" in cfg["transport"]:  # the land units' stores (#128)
+        if any(x.partition(":")[0] == "soil-store" for x in cfg["transport"]):  # the land units' stores (#128)
             from fdmr_plugins.transport import land
 
             cfg["land_units"] = land.load_units(region_dir)
