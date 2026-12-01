@@ -2744,7 +2744,7 @@ title = "Two-layer model of saline wedge. I: Entrainment and interfacial frictio
 kind = "paper"
 in = "Journal of Hydraulic Engineering 113(10), 1229-1246"
 doi = "10.1061/(ASCE)0733-9429(1987)113:10(1229)"
-note = "A candidate law for the wedge's entrainment and interfacial friction, with its part II (pp. 1249-1263, doi:10.1061/(ASCE)0733-9429(1987)113:10(1249)). Not read: behind a paywall."
+note = "The interfacial friction law (with its part II, pp. 1249-1263, doi:10.1061/(ASCE)0733-9429(1987)113:10(1249)), used only as Krvavica et al. 2016 quote it (eqs. 29-30, p. 15, ref:krvavica2016efm). Not obtainable: the owner tried, 1 Dec 2026."
 checked = "Crossref records of both DOIs, 30 Nov 2026"
 
 [sargent1987]
@@ -2754,7 +2754,7 @@ title = "Experiments on saline wedge"
 kind = "paper"
 in = "Journal of Hydraulic Engineering 113(10), 1307-1323"
 doi = "10.1061/(ASCE)0733-9429(1987)113:10(1307)"
-note = "Laboratory arrested wedges, a candidate check on the block's wedge lengths. Not read: behind a paywall."
+note = "Laboratory arrested wedges, a candidate check on the block's wedge lengths. Not obtainable: the owner tried, 1 Dec 2026."
 checked = "Crossref record of the DOI, 30 Nov 2026"
 
 [ellison1959]
@@ -2764,7 +2764,7 @@ title = "Turbulent entrainment in stratified flows"
 kind = "paper"
 in = "Journal of Fluid Mechanics 6(3), 423-448"
 doi = "10.1017/S0022112059000738"
-note = "Entrainment across a density interface as a function of a Richardson number: a candidate form for the wedge's entrainment law. Not read: behind a paywall."
+note = "Entrainment across a density interface as a function of a Richardson number: a candidate form for the wedge's entrainment law. Not obtainable: the owner tried, 1 Dec 2026."
 checked = "Crossref record of the DOI, 30 Nov 2026"
 
 [krvavica2018roe]
@@ -2887,3 +2887,103 @@ in = "CDFA"
 url = "https://www.cdfa.ca.gov/is/ffldrs/pdfs/2022_Tonnage.pdf"
 note = "Tons sold by county and material. San Joaquin, Sacramento, Yolo, Solano and Contra Costa together: gypsum 47,507 t, potassium sulfate 25,669, sulfur 22,765, ammonium sulfate 5,072, potash (KCl) 1,982. A ceiling on the fertilizer salt (#191): the tomato studies' gypsum on the Delta's tomatoes alone would be about 92% of the five counties' gypsum."
 checked = "As a research assistant read it (pp. 28-31), 30 Nov 2026; not re-read"
+
+[knmi_uurgegevens]
+authors = "Koninklijk Nederlands Meteorologisch Instituut (KNMI)"
+year = 2026
+title = "Uurgegevens van het weer in Nederland (hourly weather observations), by station"
+kind = "data"
+in = "KNMI Daggegevens service; open data"
+url = "https://www.daggegevens.knmi.nl/klimatologie/uurgegevens"
+note = "Wind for the salt wedge's top layer (#179): DD, where the wind blows from over the hour's last 10 minutes, and FH, the hour's mean speed in 0.1 m/s; hour HH ends at HH:00 UT. Station 330 Hoek van Holland, its anemometer 11.9 m up (the service's header)."
+checked = "The service's header lines read and live requests made, 1 Dec 2026"
+
+[krvavica2016efm]
+authors = "Krvavica, N., Travaš, V., and Ožanić, N."
+year = 2016
+title = "A field study of interfacial friction and entrainment in a microtidal salt-wedge estuary"
+kind = "paper"
+in = "Environmental Fluid Mechanics 16(6), 1223-1246"
+doi = "10.1007/s10652-016-9480-1"
+note = "The Rječina's arrested wedge, 22 steady surveys (Tables 1-2, pp. 13 and 16; transcribed as tools/validation/salt_wedge/rjecina_tables.json). The two-layer equations in irregular sections with entrainment (eqs. 15-21, pp. 9-10); Schijf and Schönfeld's length (eq. 27, p. 12) and its overprediction of field wedges (p. 14); Arita and Jirka's friction law (eqs. 29-30, p. 15) and Grubert's entrainment law (p. 19), as quoted; their fits E ∝ Ri^-2 λ^(5/2) (eq. 32, p. 20) and λi ∝ (Re Ri³)^0.9 (eq. 33, p. 21); field λi of other estuaries (p. 22); the call for multilayer models (p. 24)."
+checked = "Crossref record of the DOI, 1 Dec 2026; read from the paper's pages as the owner supplied them, 1 Dec 2026"
+
+[grubert1990]
+authors = "Grubert, J. P."
+year = 1990
+title = "Interfacial mixing in estuaries and fjords"
+kind = "paper"
+in = "Journal of Hydraulic Engineering 116(2), 176-195"
+doi = "10.1061/(ASCE)0733-9429(1990)116:2(176)"
+note = "Entrainment E = 2.4 Ri*^(-3/2) Ri^(1/2) (3.5 < Ri < 20), and a shear layer critical below Riδ = 1.2, used only as Krvavica et al. 2016 quote them (pp. 4 and 19, ref:krvavica2016efm). Not read."
+checked = "Crossref record of the DOI, 1 Dec 2026"
+
+[sorgard1990]
+authors = "Sørgård, E., Martinsen, T., and Aas, E."
+year = 1990
+title = "Drag coefficient at a stationary salt wedge"
+kind = "paper"
+in = "Journal of Geophysical Research: Oceans 95(C5), 7337-7345"
+doi = "10.1029/JC095iC05p07337"
+note = "The Glomma's wedge: an interfacial drag coefficient of 1.1e-4 to 2.7e-4 by fitting two-layer profiles, (4.2 ± 1.4)e-4 from measured Reynolds stress, and 2-7e-3 defined on the velocity relative to the sliding interface (the abstract)."
+checked = "Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026"
+
+[sorgard1991]
+authors = "Sørgård, E."
+year = 1991
+title = "A numerical, three-layered, stationary salt wedge model"
+kind = "paper"
+in = "Journal of Geophysical Research: Oceans 96(C7), 12739-12754"
+doi = "10.1029/91JC00846"
+note = "Three layers: a fresh upper layer, a homogeneous saline lower layer, and a mixing layer between them that thickens seaward; wind, interfacial, bed and wall stress; the interfacial stress had to be lowered when the mixing layer was included (the abstract). The prior art of the three-layer form."
+checked = "Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026"
+
+[yang2019wedge]
+authors = "Yang, A. J. K., Tedford, E. W., and Lawrence, G. A."
+year = 2019
+title = "The spatial evolution of velocity and density profiles in an arrested salt wedge"
+kind = "paper"
+in = "Theoretical and Applied Mechanics Letters 9(6), 403-408"
+doi = "10.1016/j.taml.2019.06.005"
+note = "A laboratory arrested wedge: the centre of the shear layer lies above the density interface, the offset shrinking downstream (the abstract). Open access."
+checked = "Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026"
+
+[holleman2016]
+authors = "Holleman, R. C., Geyer, W. R., and Ralston, D. K."
+year = 2016
+title = "Stratified turbulence and mixing efficiency in a salt wedge estuary"
+kind = "paper"
+in = "Journal of Physical Oceanography 46(6), 1769-1783"
+doi = "10.1175/JPO-D-15-0193.1"
+note = "The Connecticut River's wedge on the ebb: a mid-water mixing layer at a median gradient Richardson number of 0.25 and a mean flux Richardson number of 0.23 (the abstract)."
+checked = "Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026"
+
+[ralston2017mixing]
+authors = "Ralston, D. K., Cowles, G. W., Geyer, W. R., and Holleman, R. C."
+year = 2017
+title = "Turbulent and numerical mixing in a salt wedge estuary: Dependence on grid resolution, bottom roughness, and turbulence closure"
+kind = "paper"
+in = "Journal of Geophysical Research: Oceans 122(1), 692-712"
+doi = "10.1002/2016JC011738"
+note = "In a 3D model of the Connecticut River's wedge, numerical mixing was about half to two thirds of the total mixing, and more on a coarser grid (the abstract)."
+checked = "Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026"
+
+[macdonald2004]
+authors = "MacDonald, D. G., and Geyer, W. R."
+year = 2004
+title = "Turbulent energy production and entrainment at a highly stratified estuarine front"
+kind = "paper"
+in = "Journal of Geophysical Research: Oceans 109(C5)"
+doi = "10.1029/2003JC002094"
+note = "The Fraser's wedge, a macrotidal salt wedge; its interfacial friction of 5e-4 is used as Krvavica et al. 2016 quote it (p. 22, ref:krvavica2016efm). The abstract read; the value not checked in the paper."
+checked = "Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026"
+
+[cenedese2010]
+authors = "Cenedese, C., and Adduce, C."
+year = 2010
+title = "A new parameterization for entrainment in overflows"
+kind = "paper"
+in = "Journal of Physical Oceanography 40(8), 1835-1850"
+doi = "10.1175/2010JPO4374.1"
+note = "A Froude- and Reynolds-number entrainment law with weak entrainment below critical; its form and fitted constants used only as Krvavica et al. 2016 quote them (eq. 31, p. 18), its C(Re) not yet read. A candidate."
+checked = "Crossref record of the DOI, 1 Dec 2026"

@@ -1208,6 +1208,9 @@ impl RegionParcels {
 #[pyclass(unsendable)]
 struct SaintVenant {
     run: Run,
+    /// A saved state, forcing and step count: a step to be taken again
+    /// (a block coupled at a port and iterated, #179).
+    saved: Option<(State, Option<Forcing>, usize, usize)>,
 }
 
 #[pymethods]
@@ -1240,7 +1243,31 @@ impl SaintVenant {
                 nodes, channels, pools, links, flooded, initial, dt, steps, theta, tolerance,
                 stage, inflow, params, gates, pool_gates, midpoints,
             )?,
+            saved: None,
         })
+    }
+
+    /// Keep the state now, to come back to with `restore`.
+    fn save(&mut self) {
+        self.saved = Some((
+            self.run.state.clone(),
+            self.run.before.clone(),
+            self.run.next,
+            self.run.in_parts,
+        ));
+    }
+
+    /// Go back to the state `save` kept (it stays kept).
+    fn restore(&mut self) -> PyResult<()> {
+        let (s, b, n, p) = self
+            .saved
+            .clone()
+            .ok_or_else(|| PyValueError::new_err("nothing saved"))?;
+        self.run.state = s;
+        self.run.before = b;
+        self.run.next = n;
+        self.run.in_parts = p;
+        Ok(())
     }
 
     /// Take the next step. `params` (element, parameter, value) replace that
@@ -1312,6 +1339,201 @@ impl SaintVenant {
     }
 }
 
+/// A boundary as Python gives it: (kind, value, interfaces, salinities), kind
+/// "level" (value the level), "flow" (value the inflow, the first salinity its
+/// salinity) or "closed".
+#[cfg(feature = "layered")]
+type BoundarySpec = (String, f64, Vec<f64>, Vec<f64>);
+
+/// A layered block's cell: (levels, widths, perimeters, length).
+#[cfg(feature = "layered")]
+type LayeredCell = (Vec<f64>, Vec<f64>, Vec<f64>, f64);
+
+/// What an advance gives back: substeps, unstable cell-steps, and per port
+/// (water in, water out, salt in, salt out).
+#[cfg(feature = "layered")]
+type Advanced = (usize, usize, Vec<(f64, f64, f64, f64)>);
+
+#[cfg(feature = "layered")]
+fn boundary(b: BoundarySpec) -> PyResult<fdmr_math::layered::Boundary> {
+    use fdmr_math::layered::Boundary;
+    let (kind, v, interfaces, salinity) = b;
+    match kind.as_str() {
+        "level" => Ok(Boundary::Level {
+            level: v,
+            interfaces,
+            salinity,
+        }),
+        "flow" => Ok(Boundary::Flow {
+            q: v,
+            salinity: salinity.first().copied().unwrap_or(0.0),
+        }),
+        "closed" => Ok(Boundary::Closed),
+        _ => Err(PyValueError::new_err(format!("no boundary kind {kind}"))),
+    }
+}
+
+/// The layered salt-wedge block (`fdmr_math::layered`, #179). Cells are
+/// (levels, widths, perimeters, length); faces are (from, to, dx, azimuth,
+/// prev, next), a side a cell's number or, negative, a port's (-1 the first),
+/// prev and next -1 for none.
+#[cfg(feature = "layered")]
+#[pyclass(unsendable, name = "Layered")]
+struct PyLayered {
+    block: fdmr_math::layered::Block,
+    saved: Option<fdmr_math::layered::Block>,
+}
+
+#[cfg(feature = "layered")]
+#[pymethods]
+impl PyLayered {
+    #[new]
+    #[pyo3(signature = (cells, faces, ports, layers = 2, manning = 0.025, interfacial = 1e-3,
+                        entrainment = 0.0, exchange = 0.0, instability_exchange = 0.0,
+                        dispersion = 0.0, temperature = 10.0, courant = 0.7))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        cells: Vec<LayeredCell>,
+        faces: Vec<(i64, i64, f64, f64, i64, i64)>,
+        ports: usize,
+        layers: usize,
+        manning: f64,
+        interfacial: f64,
+        entrainment: f64,
+        exchange: f64,
+        instability_exchange: f64,
+        dispersion: f64,
+        temperature: f64,
+        courant: f64,
+    ) -> PyResult<Self> {
+        use fdmr_math::layered::{Block, Cell, End, Face, Params};
+        let end = |v: i64| -> End {
+            if v < 0 {
+                End::Port(usize::try_from(-v - 1).unwrap_or(usize::MAX))
+            } else {
+                End::Cell(usize::try_from(v).unwrap_or(usize::MAX))
+            }
+        };
+        let opt = |v: i64| usize::try_from(v).ok();
+        let cells = cells
+            .into_iter()
+            .map(|(z, w, p, length)| {
+                Section::new(z, w, p)
+                    .map(|section| Cell { section, length })
+                    .map_err(|e| PyValueError::new_err(e.to_string()))
+            })
+            .collect::<PyResult<Vec<_>>>()?;
+        let faces = faces
+            .into_iter()
+            .map(|(a, b, dx, azimuth, prev, next)| Face {
+                from: end(a),
+                to: end(b),
+                dx,
+                azimuth,
+                prev: opt(prev),
+                next: opt(next),
+            })
+            .collect();
+        let params = Params {
+            layers,
+            manning,
+            interfacial,
+            entrainment,
+            exchange,
+            instability_exchange,
+            dispersion,
+            temperature,
+            courant,
+        };
+        let block = Block::new(params, cells, faces, ports)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        Ok(Self { block, saved: None })
+    }
+
+    /// Every cell still at `level`, its interfaces (top first) and salinities.
+    fn set_still(&mut self, level: f64, interfaces: Vec<f64>, salinity: Vec<f64>) -> PyResult<()> {
+        let n = self.block.params.layers;
+        if interfaces.len() + 1 != n || salinity.len() != n {
+            return Err(PyValueError::new_err(
+                "one interface between layers, one salinity each",
+            ));
+        }
+        self.block.set_still(level, &interfaces, &salinity);
+        Ok(())
+    }
+
+    /// Advance by `dt` s, the ports' boundaries going from `start` to `end`
+    /// and the wind (east, north, m/s) from `wind0` to `wind1`. Returns the
+    /// substeps, the unstable cell-steps, and per port (water in, water
+    /// out, salt in, salt out).
+    fn advance(
+        &mut self,
+        dt: f64,
+        start: Vec<BoundarySpec>,
+        end: Vec<BoundarySpec>,
+        wind0: (f64, f64),
+        wind1: (f64, f64),
+    ) -> PyResult<Advanced> {
+        let a = start
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        let b = end
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        if a.len() != b.len() {
+            return Err(PyValueError::new_err("one boundary per port at each end"));
+        }
+        let rep = self.block.advance(dt, &a, &b, wind0, wind1);
+        let ports = rep
+            .ports
+            .iter()
+            .map(|p| (p.volume_in, p.volume_out, p.salt_in, p.salt_out))
+            .collect();
+        Ok((rep.substeps, rep.unstable, ports))
+    }
+
+    /// Each cell's level and interfaces (top first), then its bed.
+    fn levels(&self) -> Vec<Vec<f64>> {
+        self.block.levels()
+    }
+
+    /// Each cell's layers' areas, m2.
+    fn areas(&self) -> Vec<Vec<f64>> {
+        self.block.areas().to_vec()
+    }
+
+    /// Each cell's layers' salinities.
+    fn salinities(&self) -> Vec<Vec<f64>> {
+        self.block.salinities()
+    }
+
+    /// Each face's layers' flows over the last substep, m3/s.
+    fn flows(&self) -> Vec<Vec<f64>> {
+        self.block.flows().to_vec()
+    }
+
+    /// The water (m3) and salt the block holds.
+    fn totals(&self) -> (f64, f64) {
+        (self.block.volume(), self.block.salt())
+    }
+
+    /// Keep the state now, to come back to with `restore`.
+    fn save(&mut self) {
+        self.saved = Some(self.block.clone());
+    }
+
+    /// Go back to the state `save` kept (it stays kept).
+    fn restore(&mut self) -> PyResult<()> {
+        self.block = self
+            .saved
+            .clone()
+            .ok_or_else(|| PyValueError::new_err("nothing saved"))?;
+        Ok(())
+    }
+}
+
 #[pymodule]
 fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(shear_velocity, m)?)?;
@@ -1344,5 +1566,7 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<MeshParcels>()?;
     m.add_class::<RegionParcels>()?;
     m.add_function(wrap_pyfunction!(gate_device_flow, m)?)?;
+    #[cfg(feature = "layered")]
+    m.add_class::<PyLayered>()?;
     Ok(())
 }

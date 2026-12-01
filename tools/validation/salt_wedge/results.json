@@ -1,0 +1,3526 @@
+{
+ "cut": {
+  "rule": "mixed: the day's median deep/shallow chloride <= 1.1; cut where >= 95% of days are mixed",
+  "stations": {
+   "hoekvanholland": {
+    "2018": {
+     "days": 0,
+     "note": "fewer than two sensor levels with readings"
+    },
+    "2022": {
+     "days": 79,
+     "mixed_share": 0.0,
+     "median_ratio": 1.577,
+     "p90_ratio": 2.201
+    }
+   },
+   "spijkenisse.oudemaas.brug": {
+    "2018": {
+     "days": 87,
+     "mixed_share": 0.391,
+     "median_ratio": 1.155,
+     "p90_ratio": 1.264
+    },
+    "2022": {
+     "days": 52,
+     "mixed_share": 0.038,
+     "median_ratio": 1.385,
+     "p90_ratio": 1.513
+    }
+   },
+   "rotterdam.lekhaven": {
+    "2018": {
+     "days": 37,
+     "mixed_share": 0.081,
+     "median_ratio": 1.174,
+     "p90_ratio": 1.235
+    },
+    "2022": {
+     "days": 149,
+     "mixed_share": 0.074,
+     "median_ratio": 1.179,
+     "p90_ratio": 1.283
+    }
+   },
+   "rotterdam.brienenoordbrug": {
+    "2018": {
+     "days": 153,
+     "mixed_share": 0.922,
+     "median_ratio": 1.045,
+     "p90_ratio": 1.097
+    },
+    "2022": {
+     "days": 124,
+     "mixed_share": 1.0,
+     "median_ratio": 1.026,
+     "p90_ratio": 1.04
+    }
+   }
+  }
+ },
+ "experiment": {
+  "fits": {
+   "2": [
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0,
+      "exchange": 0.0,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1307.0,
+     "median_rmse_windy": 1325.0,
+     "median_rmse_calm": 1280.0,
+     "median_willmott": 0.378,
+     "median_stratification_rmse": 403,
+     "cpu_s": 321.3,
+     "mean_iterations": 2.04,
+     "unstable_cell_steps": 302906
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0005,
+      "entrainment": 0.0,
+      "exchange": 0.0,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1309.0,
+     "median_rmse_windy": 1328.0,
+     "median_rmse_calm": 1293.0,
+     "median_willmott": 0.377,
+     "median_stratification_rmse": 403,
+     "cpu_s": 250.0,
+     "mean_iterations": 2.03,
+     "unstable_cell_steps": 201356
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.002,
+      "entrainment": 0.0,
+      "exchange": 0.0,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1309.0,
+     "median_rmse_windy": 1330.0,
+     "median_rmse_calm": 1293.0,
+     "median_willmott": 0.369,
+     "median_stratification_rmse": 403,
+     "cpu_s": 232.1,
+     "mean_iterations": 2.02,
+     "unstable_cell_steps": 60322
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1231.0,
+     "median_rmse_windy": 1212.0,
+     "median_rmse_calm": 1246.0,
+     "median_willmott": 0.497,
+     "median_stratification_rmse": 1104,
+     "cpu_s": 247.9,
+     "mean_iterations": 2.11,
+     "unstable_cell_steps": 20257005
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0,
+      "exchange": 0.0001,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1300.0,
+     "median_rmse_windy": 1321.0,
+     "median_rmse_calm": 1258.0,
+     "median_willmott": 0.372,
+     "median_stratification_rmse": 403,
+     "cpu_s": 252.3,
+     "mean_iterations": 2.26,
+     "unstable_cell_steps": 42903481
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0,
+      "exchange": 0.001,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1309.0,
+     "median_rmse_windy": 1330.0,
+     "median_rmse_calm": 1293.0,
+     "median_willmott": 0.369,
+     "median_stratification_rmse": 403,
+     "cpu_s": 236.6,
+     "mean_iterations": 2.17,
+     "unstable_cell_steps": 37772230
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1231.0,
+     "median_rmse_windy": 1212.0,
+     "median_rmse_calm": 1246.0,
+     "median_willmott": 0.497,
+     "median_stratification_rmse": 1104,
+     "cpu_s": 235.5,
+     "mean_iterations": 2.11,
+     "unstable_cell_steps": 20257005
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1218.0,
+     "median_rmse_windy": 1189.0,
+     "median_rmse_calm": 1178.0,
+     "median_willmott": 0.399,
+     "median_stratification_rmse": 403,
+     "cpu_s": 225.5,
+     "mean_iterations": 2.03,
+     "unstable_cell_steps": 483272
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1309.0,
+     "median_rmse_windy": 1330.0,
+     "median_rmse_calm": 1293.0,
+     "median_willmott": 0.369,
+     "median_stratification_rmse": 403,
+     "cpu_s": 212.1,
+     "mean_iterations": 2.01,
+     "unstable_cell_steps": 514093
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1218.0,
+     "median_rmse_windy": 1189.0,
+     "median_rmse_calm": 1178.0,
+     "median_willmott": 0.399,
+     "median_stratification_rmse": 403,
+     "cpu_s": 226.7,
+     "mean_iterations": 2.03,
+     "unstable_cell_steps": 483272
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.001,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1219.0,
+     "median_rmse_windy": 1190.0,
+     "median_rmse_calm": 1179.0,
+     "median_willmott": 0.399,
+     "median_stratification_rmse": 403,
+     "cpu_s": 264.5,
+     "mean_iterations": 2.03,
+     "unstable_cell_steps": 1574038
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.01,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1235.0,
+     "median_rmse_windy": 1206.0,
+     "median_rmse_calm": 1173.0,
+     "median_willmott": 0.393,
+     "median_stratification_rmse": 403,
+     "cpu_s": 323.8,
+     "mean_iterations": 2.16,
+     "unstable_cell_steps": 6462094
+    }
+   ],
+   "3": [
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0,
+      "exchange": 0.0,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1307.0,
+     "median_rmse_windy": 1325.0,
+     "median_rmse_calm": 1271.0,
+     "median_willmott": 0.378,
+     "median_stratification_rmse": 655,
+     "cpu_s": 361.2,
+     "mean_iterations": 2.1,
+     "unstable_cell_steps": 20132098
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0005,
+      "entrainment": 0.0,
+      "exchange": 0.0,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1308.0,
+     "median_rmse_windy": 1327.0,
+     "median_rmse_calm": 1278.0,
+     "median_willmott": 0.377,
+     "median_stratification_rmse": 403,
+     "cpu_s": 284.5,
+     "mean_iterations": 2.06,
+     "unstable_cell_steps": 36815496
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.002,
+      "entrainment": 0.0,
+      "exchange": 0.0,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1309.0,
+     "median_rmse_windy": 1329.0,
+     "median_rmse_calm": 1276.0,
+     "median_willmott": 0.377,
+     "median_stratification_rmse": 403,
+     "cpu_s": 274.8,
+     "mean_iterations": 2.04,
+     "unstable_cell_steps": 20990926
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1258.0,
+     "median_rmse_windy": 1151.0,
+     "median_rmse_calm": 1231.0,
+     "median_willmott": 0.403,
+     "median_stratification_rmse": 1818,
+     "cpu_s": 271.4,
+     "mean_iterations": 2.13,
+     "unstable_cell_steps": 34521028
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0,
+      "exchange": 0.0001,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1296.0,
+     "median_rmse_windy": 1304.0,
+     "median_rmse_calm": 1266.0,
+     "median_willmott": 0.372,
+     "median_stratification_rmse": 403,
+     "cpu_s": 285.5,
+     "mean_iterations": 2.25,
+     "unstable_cell_steps": 95077758
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0,
+      "exchange": 0.001,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1309.0,
+     "median_rmse_windy": 1330.0,
+     "median_rmse_calm": 1293.0,
+     "median_willmott": 0.369,
+     "median_stratification_rmse": 403,
+     "cpu_s": 265.7,
+     "mean_iterations": 2.23,
+     "unstable_cell_steps": 81373395
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1258.0,
+     "median_rmse_windy": 1151.0,
+     "median_rmse_calm": 1231.0,
+     "median_willmott": 0.403,
+     "median_stratification_rmse": 1818,
+     "cpu_s": 280.0,
+     "mean_iterations": 2.13,
+     "unstable_cell_steps": 34521028
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1102.0,
+     "median_rmse_windy": 1056.0,
+     "median_rmse_calm": 1128.0,
+     "median_willmott": 0.444,
+     "median_stratification_rmse": 403,
+     "cpu_s": 260.1,
+     "mean_iterations": 2.07,
+     "unstable_cell_steps": 14225318
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1309.0,
+     "median_rmse_windy": 1329.0,
+     "median_rmse_calm": 1272.0,
+     "median_willmott": 0.369,
+     "median_stratification_rmse": 403,
+     "cpu_s": 250.0,
+     "mean_iterations": 2.03,
+     "unstable_cell_steps": 12917843
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1102.0,
+     "median_rmse_windy": 1056.0,
+     "median_rmse_calm": 1128.0,
+     "median_willmott": 0.444,
+     "median_stratification_rmse": 403,
+     "cpu_s": 347.6,
+     "mean_iterations": 2.07,
+     "unstable_cell_steps": 14225318
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.001,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1125.0,
+     "median_rmse_windy": 1095.0,
+     "median_rmse_calm": 1149.0,
+     "median_willmott": 0.436,
+     "median_stratification_rmse": 403,
+     "cpu_s": 368.5,
+     "mean_iterations": 2.09,
+     "unstable_cell_steps": 25076911
+    },
+    {
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.01,
+      "dispersion": 0.0
+     },
+     "median_rmse": 1197.0,
+     "median_rmse_windy": 1184.0,
+     "median_rmse_calm": 1157.0,
+     "median_willmott": 0.414,
+     "median_stratification_rmse": 640,
+     "cpu_s": 476.4,
+     "mean_iterations": 2.11,
+     "unstable_cell_steps": 17626210
+    }
+   ]
+  },
+  "test_runs": {
+   "single": {
+    "summary": {
+     "median_rmse": 2047.0,
+     "median_rmse_windy": 2619.0,
+     "median_rmse_calm": 1390.0,
+     "median_willmott": 0.691,
+     "median_stratification_rmse": 1244
+    },
+    "stations": {
+     "rotterdam.lekhaven": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 2047,
+         "bias": -1568,
+         "willmott": 0.711,
+         "median_measured": 2642,
+         "median_model": 1168,
+         "p95_measured": 6977,
+         "p95_model": 2817,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2500,
+         "bias": -1925,
+         "willmott": 0.724,
+         "median_measured": 4189,
+         "median_model": 1720,
+         "p95_measured": 7785,
+         "p95_model": 3365,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1745,
+         "bias": -1370,
+         "willmott": 0.686,
+         "median_measured": 2056,
+         "median_model": 934,
+         "p95_measured": 5457,
+         "p95_model": 2226,
+         "readings": 1297
+        }
+       },
+       "-500": {
+        "all": {
+         "rmse": 2278,
+         "bias": -1798,
+         "willmott": 0.691,
+         "median_measured": 3023,
+         "median_model": 1168,
+         "p95_measured": 6954,
+         "p95_model": 2818,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 2619,
+         "bias": -2051,
+         "willmott": 0.718,
+         "median_measured": 4391,
+         "median_model": 1720,
+         "p95_measured": 7682,
+         "p95_model": 3365,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 2064,
+         "bias": -1658,
+         "willmott": 0.658,
+         "median_measured": 2548,
+         "median_model": 932,
+         "p95_measured": 5964,
+         "p95_model": 2226,
+         "readings": 1296
+        }
+       },
+       "-700": {
+        "all": {
+         "rmse": 3008,
+         "bias": -2395,
+         "willmott": 0.647,
+         "median_measured": 3897,
+         "median_model": 1168,
+         "p95_measured": 7941,
+         "p95_model": 2817,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 3445,
+         "bias": -2700,
+         "willmott": 0.675,
+         "median_measured": 5262,
+         "median_model": 1720,
+         "p95_measured": 8463,
+         "p95_model": 3365,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2735,
+         "bias": -2226,
+         "willmott": 0.622,
+         "median_measured": 3203,
+         "median_model": 934,
+         "p95_measured": 6867,
+         "p95_model": 2226,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 435,
+       "median_model": 0,
+       "p95_measured": 2813,
+       "p95_model": 0,
+       "rmse": 1244
+      },
+      "depth_mean": {
+       "rmse": 2418,
+       "bias": -1921,
+       "willmott": 0.683,
+       "median_measured": 3188,
+       "median_model": 1168,
+       "p95_measured": 7142,
+       "p95_model": 2817,
+       "readings": 2017
+      }
+     },
+     "rotterdam.brienenoordbrug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 1054,
+         "bias": -367,
+         "willmott": 0.675,
+         "median_measured": 253,
+         "median_model": 629,
+         "p95_measured": 3954,
+         "p95_model": 1461,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 1546,
+         "bias": -949,
+         "willmott": 0.661,
+         "median_measured": 1379,
+         "median_model": 1024,
+         "p95_measured": 4988,
+         "p95_model": 1738,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 632,
+         "bias": -43,
+         "willmott": 0.743,
+         "median_measured": 162,
+         "median_model": 512,
+         "p95_measured": 2781,
+         "p95_model": 1275,
+         "readings": 1295
+        }
+       },
+       "-650": {
+        "all": {
+         "rmse": 1229,
+         "bias": -486,
+         "willmott": 0.632,
+         "median_measured": 267,
+         "median_model": 633,
+         "p95_measured": 4274,
+         "p95_model": 1461,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 1745,
+         "bias": -1122,
+         "willmott": 0.646,
+         "median_measured": 1696,
+         "median_model": 1024,
+         "p95_measured": 5272,
+         "p95_model": 1738,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 813,
+         "bias": -133,
+         "willmott": 0.667,
+         "median_measured": 171,
+         "median_model": 517,
+         "p95_measured": 3532,
+         "p95_model": 1275,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 10,
+       "median_model": 0,
+       "p95_measured": 647,
+       "p95_model": 0,
+       "rmse": 347
+      },
+      "depth_mean": {
+       "rmse": 1132,
+       "bias": -427,
+       "willmott": 0.656,
+       "median_measured": 260,
+       "median_model": 629,
+       "p95_measured": 4140,
+       "p95_model": 1461,
+       "readings": 2015
+      }
+     },
+     "spijkenisse.oudemaas.brug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 1861,
+         "bias": -970,
+         "willmott": 0.803,
+         "median_measured": 748,
+         "median_model": 725,
+         "p95_measured": 7803,
+         "p95_model": 4066,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 2783,
+         "bias": -2174,
+         "willmott": 0.769,
+         "median_measured": 4678,
+         "median_model": 2060,
+         "p95_measured": 9667,
+         "p95_model": 4816,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1041,
+         "bias": -302,
+         "willmott": 0.801,
+         "median_measured": 370,
+         "median_model": 472,
+         "p95_measured": 5069,
+         "p95_model": 2480,
+         "readings": 1296
+        }
+       },
+       "-450": {
+        "all": {
+         "rmse": 2186,
+         "bias": -1220,
+         "willmott": 0.762,
+         "median_measured": 910,
+         "median_model": 853,
+         "p95_measured": 8249,
+         "p95_model": 4096,
+         "readings": 1967
+        },
+        "windy": {
+         "rmse": 3115,
+         "bias": -2432,
+         "willmott": 0.742,
+         "median_measured": 5083,
+         "median_model": 2060,
+         "p95_measured": 9335,
+         "p95_model": 4816,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1390,
+         "bias": -520,
+         "willmott": 0.73,
+         "median_measured": 408,
+         "median_model": 527,
+         "p95_measured": 6013,
+         "p95_model": 2485,
+         "readings": 1247
+        }
+       },
+       "-900": {
+        "all": {
+         "rmse": 3499,
+         "bias": -2131,
+         "willmott": 0.65,
+         "median_measured": 1336,
+         "median_model": 725,
+         "p95_measured": 10834,
+         "p95_model": 4066,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 4593,
+         "bias": -3528,
+         "willmott": 0.668,
+         "median_measured": 5885,
+         "median_model": 2060,
+         "p95_measured": 11737,
+         "p95_model": 4816,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2706,
+         "bias": -1356,
+         "willmott": 0.555,
+         "median_measured": 568,
+         "median_model": 472,
+         "p95_measured": 8216,
+         "p95_model": 2480,
+         "readings": 1296
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 140,
+       "median_model": 0,
+       "p95_measured": 5301,
+       "p95_model": 0,
+       "rmse": 2114
+      },
+      "depth_mean": {
+       "rmse": 2428,
+       "bias": -1433,
+       "willmott": 0.738,
+       "median_measured": 1046,
+       "median_model": 725,
+       "p95_measured": 8909,
+       "p95_model": 4066,
+       "readings": 2016
+      }
+     },
+     "spijkenisse.beerenplaat": {
+      "sensors": {
+       "-200": {
+        "all": {
+         "rmse": 1041,
+         "bias": -146,
+         "willmott": 0.835,
+         "median_measured": 138,
+         "median_model": 478,
+         "p95_measured": 5118,
+         "p95_model": 2786,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 1573,
+         "bias": -850,
+         "willmott": 0.809,
+         "median_measured": 1454,
+         "median_model": 1336,
+         "p95_measured": 6665,
+         "p95_model": 3328,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 557,
+         "bias": 245,
+         "willmott": 0.742,
+         "median_measured": 134,
+         "median_model": 332,
+         "p95_measured": 1802,
+         "p95_model": 1665,
+         "readings": 1297
+        }
+       }
+      }
+     },
+     "kinderdijk.lek": {
+      "sensors": {
+       "-500": {
+        "all": {
+         "rmse": 456,
+         "bias": -6,
+         "willmott": 0.722,
+         "median_measured": 142,
+         "median_model": 260,
+         "p95_measured": 1761,
+         "p95_model": 915,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 720,
+         "bias": -236,
+         "willmott": 0.67,
+         "median_measured": 193,
+         "median_model": 506,
+         "p95_measured": 2829,
+         "p95_model": 1078,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 188,
+         "bias": 121,
+         "willmott": 0.778,
+         "median_measured": 130,
+         "median_model": 217,
+         "p95_measured": 565,
+         "p95_model": 790,
+         "readings": 1297
+        }
+       }
+      }
+     }
+    }
+   },
+   "1_layers/kinderdijk": {
+    "params": {
+     "manning": 0.038,
+     "interfacial": 0.0005,
+     "entrainment": 0.0,
+     "exchange": 0.0,
+     "instability_exchange": 0.0,
+     "dispersion": 0.0
+    },
+    "summary": {
+     "median_rmse": 3494.0,
+     "median_rmse_windy": 4413.0,
+     "median_rmse_calm": 2284.0,
+     "median_willmott": 0.458,
+     "median_stratification_rmse": 1244
+    },
+    "stations": {
+     "rotterdam.lekhaven": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 3465,
+         "bias": -2646,
+         "willmott": 0.463,
+         "median_measured": 2642,
+         "median_model": 107,
+         "p95_measured": 6977,
+         "p95_model": 107,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 4299,
+         "bias": -3295,
+         "willmott": 0.469,
+         "median_measured": 4189,
+         "median_model": 107,
+         "p95_measured": 7785,
+         "p95_model": 107,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2899,
+         "bias": -2286,
+         "willmott": 0.459,
+         "median_measured": 2056,
+         "median_model": 107,
+         "p95_measured": 5457,
+         "p95_model": 107,
+         "readings": 1297
+        }
+       },
+       "-500": {
+        "all": {
+         "rmse": 3689,
+         "bias": -2876,
+         "willmott": 0.466,
+         "median_measured": 3023,
+         "median_model": 107,
+         "p95_measured": 6954,
+         "p95_model": 107,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 4413,
+         "bias": -3420,
+         "willmott": 0.473,
+         "median_measured": 4391,
+         "median_model": 107,
+         "p95_measured": 7682,
+         "p95_model": 107,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 3217,
+         "bias": -2574,
+         "willmott": 0.459,
+         "median_measured": 2548,
+         "median_model": 107,
+         "p95_measured": 5964,
+         "p95_model": 107,
+         "readings": 1296
+        }
+       },
+       "-700": {
+        "all": {
+         "rmse": 4413,
+         "bias": -3473,
+         "willmott": 0.468,
+         "median_measured": 3897,
+         "median_model": 107,
+         "p95_measured": 7941,
+         "p95_model": 107,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 5220,
+         "bias": -4070,
+         "willmott": 0.477,
+         "median_measured": 5262,
+         "median_model": 107,
+         "p95_measured": 8463,
+         "p95_model": 107,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 3893,
+         "bias": -3142,
+         "willmott": 0.461,
+         "median_measured": 3203,
+         "median_model": 107,
+         "p95_measured": 6867,
+         "p95_model": 107,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 435,
+       "median_model": 0,
+       "p95_measured": 2813,
+       "p95_model": 0,
+       "rmse": 1244
+      },
+      "depth_mean": {
+       "rmse": 3838,
+       "bias": -2999,
+       "willmott": 0.467,
+       "median_measured": 3188,
+       "median_model": 107,
+       "p95_measured": 7142,
+       "p95_model": 107,
+       "readings": 2017
+      }
+     },
+     "rotterdam.brienenoordbrug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 1657,
+         "bias": -930,
+         "willmott": 0.424,
+         "median_measured": 253,
+         "median_model": 107,
+         "p95_measured": 3954,
+         "p95_model": 107,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 2398,
+         "bias": -1649,
+         "willmott": 0.461,
+         "median_measured": 1379,
+         "median_model": 107,
+         "p95_measured": 4988,
+         "p95_model": 107,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1037,
+         "bias": -530,
+         "willmott": 0.39,
+         "median_measured": 162,
+         "median_model": 107,
+         "p95_measured": 2781,
+         "p95_model": 107,
+         "readings": 1295
+        }
+       },
+       "-650": {
+        "all": {
+         "rmse": 1843,
+         "bias": -1050,
+         "willmott": 0.43,
+         "median_measured": 267,
+         "median_model": 107,
+         "p95_measured": 4274,
+         "p95_model": 107,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2606,
+         "bias": -1822,
+         "willmott": 0.462,
+         "median_measured": 1696,
+         "median_model": 107,
+         "p95_measured": 5272,
+         "p95_model": 107,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1229,
+         "bias": -621,
+         "willmott": 0.385,
+         "median_measured": 171,
+         "median_model": 107,
+         "p95_measured": 3532,
+         "p95_model": 107,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 10,
+       "median_model": 0,
+       "p95_measured": 647,
+       "p95_model": 0,
+       "rmse": 347
+      },
+      "depth_mean": {
+       "rmse": 1744,
+       "bias": -990,
+       "willmott": 0.428,
+       "median_measured": 260,
+       "median_model": 107,
+       "p95_measured": 4140,
+       "p95_model": 107,
+       "readings": 2015
+      }
+     },
+     "spijkenisse.oudemaas.brug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 3494,
+         "bias": -2125,
+         "willmott": 0.447,
+         "median_measured": 748,
+         "median_model": 107,
+         "p95_measured": 7803,
+         "p95_model": 107,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 5266,
+         "bias": -4057,
+         "willmott": 0.466,
+         "median_measured": 4678,
+         "median_model": 107,
+         "p95_measured": 9667,
+         "p95_model": 109,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1892,
+         "bias": -1052,
+         "willmott": 0.413,
+         "median_measured": 370,
+         "median_model": 107,
+         "p95_measured": 5069,
+         "p95_model": 107,
+         "readings": 1296
+        }
+       },
+       "-450": {
+        "all": {
+         "rmse": 3811,
+         "bias": -2402,
+         "willmott": 0.458,
+         "median_measured": 910,
+         "median_model": 107,
+         "p95_measured": 8249,
+         "p95_model": 107,
+         "readings": 1967
+        },
+        "windy": {
+         "rmse": 5535,
+         "bias": -4315,
+         "willmott": 0.469,
+         "median_measured": 5083,
+         "median_model": 107,
+         "p95_measured": 9335,
+         "p95_model": 109,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2284,
+         "bias": -1297,
+         "willmott": 0.425,
+         "median_measured": 408,
+         "median_model": 107,
+         "p95_measured": 6013,
+         "p95_model": 107,
+         "readings": 1247
+        }
+       },
+       "-900": {
+        "all": {
+         "rmse": 5041,
+         "bias": -3286,
+         "willmott": 0.467,
+         "median_measured": 1336,
+         "median_model": 107,
+         "p95_measured": 10834,
+         "p95_model": 107,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 6951,
+         "bias": -5410,
+         "willmott": 0.471,
+         "median_measured": 5885,
+         "median_model": 107,
+         "p95_measured": 11737,
+         "p95_model": 109,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 3562,
+         "bias": -2105,
+         "willmott": 0.442,
+         "median_measured": 568,
+         "median_model": 107,
+         "p95_measured": 8216,
+         "p95_model": 107,
+         "readings": 1296
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 140,
+       "median_model": 0,
+       "p95_measured": 5301,
+       "p95_model": 0,
+       "rmse": 2114
+      },
+      "depth_mean": {
+       "rmse": 4046,
+       "bias": -2587,
+       "willmott": 0.46,
+       "median_measured": 1046,
+       "median_model": 107,
+       "p95_measured": 8909,
+       "p95_model": 107,
+       "readings": 2016
+      }
+     },
+     "spijkenisse.beerenplaat": {
+      "sensors": {
+       "-200": {
+        "all": {
+         "rmse": 1938,
+         "bias": -900,
+         "willmott": 0.374,
+         "median_measured": 138,
+         "median_model": 107,
+         "p95_measured": 5118,
+         "p95_model": 107,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 3123,
+         "bias": -2097,
+         "willmott": 0.462,
+         "median_measured": 1454,
+         "median_model": 107,
+         "p95_measured": 6665,
+         "p95_model": 107,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 651,
+         "bias": -236,
+         "willmott": 0.273,
+         "median_measured": 134,
+         "median_model": 107,
+         "p95_measured": 1802,
+         "p95_model": 107,
+         "readings": 1297
+        }
+       }
+      }
+     },
+     "kinderdijk.lek": {
+      "sensors": {
+       "-500": {
+        "all": {
+         "rmse": 681,
+         "bias": -278,
+         "willmott": 0.312,
+         "median_measured": 142,
+         "median_model": 107,
+         "p95_measured": 1761,
+         "p95_model": 107,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 1110,
+         "bias": -611,
+         "willmott": 0.418,
+         "median_measured": 193,
+         "median_model": 107,
+         "p95_measured": 2829,
+         "p95_model": 107,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 194,
+         "bias": -93,
+         "willmott": 0.358,
+         "median_measured": 130,
+         "median_model": 107,
+         "p95_measured": 565,
+         "p95_model": 107,
+         "readings": 1297
+        }
+       }
+      }
+     }
+    },
+    "run": {
+     "cpu_s": 276.0,
+     "steps": 6048,
+     "layers": 1,
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0005,
+      "entrainment": 0.0,
+      "exchange": 0.0,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "cut_km": null,
+     "cells": 260,
+     "mean_iterations": 1.97,
+     "unstable_cell_steps": 0,
+     "in_block": [
+      "rotterdam.brienenoordbrug",
+      "rotterdam.lekhaven",
+      "spijkenisse.beerenplaat",
+      "spijkenisse.oudemaas.brug"
+     ],
+     "in_network": [
+      "kinderdijk.lek"
+     ]
+    }
+   },
+   "1_layers/cut_34.5km": {
+    "params": {
+     "manning": 0.038,
+     "interfacial": 0.0005,
+     "entrainment": 0.0,
+     "exchange": 0.0,
+     "instability_exchange": 0.0,
+     "dispersion": 0.0
+    },
+    "summary": {
+     "median_rmse": 3494.0,
+     "median_rmse_windy": 4413.0,
+     "median_rmse_calm": 2284.0,
+     "median_willmott": 0.458,
+     "median_stratification_rmse": 1244
+    },
+    "stations": {
+     "rotterdam.lekhaven": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 3465,
+         "bias": -2646,
+         "willmott": 0.463,
+         "median_measured": 2642,
+         "median_model": 107,
+         "p95_measured": 6977,
+         "p95_model": 107,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 4299,
+         "bias": -3295,
+         "willmott": 0.469,
+         "median_measured": 4189,
+         "median_model": 107,
+         "p95_measured": 7785,
+         "p95_model": 107,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2899,
+         "bias": -2286,
+         "willmott": 0.459,
+         "median_measured": 2056,
+         "median_model": 107,
+         "p95_measured": 5457,
+         "p95_model": 107,
+         "readings": 1297
+        }
+       },
+       "-500": {
+        "all": {
+         "rmse": 3689,
+         "bias": -2876,
+         "willmott": 0.466,
+         "median_measured": 3023,
+         "median_model": 107,
+         "p95_measured": 6954,
+         "p95_model": 107,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 4413,
+         "bias": -3420,
+         "willmott": 0.473,
+         "median_measured": 4391,
+         "median_model": 107,
+         "p95_measured": 7682,
+         "p95_model": 107,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 3217,
+         "bias": -2574,
+         "willmott": 0.459,
+         "median_measured": 2548,
+         "median_model": 107,
+         "p95_measured": 5964,
+         "p95_model": 107,
+         "readings": 1296
+        }
+       },
+       "-700": {
+        "all": {
+         "rmse": 4413,
+         "bias": -3473,
+         "willmott": 0.468,
+         "median_measured": 3897,
+         "median_model": 107,
+         "p95_measured": 7941,
+         "p95_model": 107,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 5220,
+         "bias": -4070,
+         "willmott": 0.477,
+         "median_measured": 5262,
+         "median_model": 107,
+         "p95_measured": 8463,
+         "p95_model": 107,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 3893,
+         "bias": -3142,
+         "willmott": 0.461,
+         "median_measured": 3203,
+         "median_model": 107,
+         "p95_measured": 6867,
+         "p95_model": 107,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 435,
+       "median_model": 0,
+       "p95_measured": 2813,
+       "p95_model": 0,
+       "rmse": 1244
+      },
+      "depth_mean": {
+       "rmse": 3838,
+       "bias": -2999,
+       "willmott": 0.467,
+       "median_measured": 3188,
+       "median_model": 107,
+       "p95_measured": 7142,
+       "p95_model": 107,
+       "readings": 2017
+      }
+     },
+     "rotterdam.brienenoordbrug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 1657,
+         "bias": -930,
+         "willmott": 0.424,
+         "median_measured": 253,
+         "median_model": 107,
+         "p95_measured": 3954,
+         "p95_model": 107,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 2398,
+         "bias": -1649,
+         "willmott": 0.461,
+         "median_measured": 1379,
+         "median_model": 107,
+         "p95_measured": 4988,
+         "p95_model": 107,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1037,
+         "bias": -530,
+         "willmott": 0.39,
+         "median_measured": 162,
+         "median_model": 107,
+         "p95_measured": 2781,
+         "p95_model": 107,
+         "readings": 1295
+        }
+       },
+       "-650": {
+        "all": {
+         "rmse": 1843,
+         "bias": -1050,
+         "willmott": 0.43,
+         "median_measured": 267,
+         "median_model": 107,
+         "p95_measured": 4274,
+         "p95_model": 107,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2606,
+         "bias": -1822,
+         "willmott": 0.462,
+         "median_measured": 1696,
+         "median_model": 107,
+         "p95_measured": 5272,
+         "p95_model": 107,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1229,
+         "bias": -621,
+         "willmott": 0.385,
+         "median_measured": 171,
+         "median_model": 107,
+         "p95_measured": 3532,
+         "p95_model": 107,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 10,
+       "median_model": 0,
+       "p95_measured": 647,
+       "p95_model": 0,
+       "rmse": 347
+      },
+      "depth_mean": {
+       "rmse": 1744,
+       "bias": -990,
+       "willmott": 0.428,
+       "median_measured": 260,
+       "median_model": 107,
+       "p95_measured": 4140,
+       "p95_model": 107,
+       "readings": 2015
+      }
+     },
+     "spijkenisse.oudemaas.brug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 3494,
+         "bias": -2125,
+         "willmott": 0.447,
+         "median_measured": 748,
+         "median_model": 107,
+         "p95_measured": 7803,
+         "p95_model": 107,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 5266,
+         "bias": -4057,
+         "willmott": 0.466,
+         "median_measured": 4678,
+         "median_model": 107,
+         "p95_measured": 9667,
+         "p95_model": 109,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1892,
+         "bias": -1052,
+         "willmott": 0.413,
+         "median_measured": 370,
+         "median_model": 107,
+         "p95_measured": 5069,
+         "p95_model": 107,
+         "readings": 1296
+        }
+       },
+       "-450": {
+        "all": {
+         "rmse": 3811,
+         "bias": -2402,
+         "willmott": 0.458,
+         "median_measured": 910,
+         "median_model": 107,
+         "p95_measured": 8249,
+         "p95_model": 107,
+         "readings": 1967
+        },
+        "windy": {
+         "rmse": 5535,
+         "bias": -4315,
+         "willmott": 0.469,
+         "median_measured": 5083,
+         "median_model": 107,
+         "p95_measured": 9335,
+         "p95_model": 109,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2284,
+         "bias": -1297,
+         "willmott": 0.425,
+         "median_measured": 408,
+         "median_model": 107,
+         "p95_measured": 6013,
+         "p95_model": 107,
+         "readings": 1247
+        }
+       },
+       "-900": {
+        "all": {
+         "rmse": 5041,
+         "bias": -3286,
+         "willmott": 0.467,
+         "median_measured": 1336,
+         "median_model": 107,
+         "p95_measured": 10834,
+         "p95_model": 107,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 6950,
+         "bias": -5410,
+         "willmott": 0.471,
+         "median_measured": 5885,
+         "median_model": 107,
+         "p95_measured": 11737,
+         "p95_model": 109,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 3562,
+         "bias": -2105,
+         "willmott": 0.442,
+         "median_measured": 568,
+         "median_model": 107,
+         "p95_measured": 8216,
+         "p95_model": 107,
+         "readings": 1296
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 140,
+       "median_model": 0,
+       "p95_measured": 5301,
+       "p95_model": 0,
+       "rmse": 2114
+      },
+      "depth_mean": {
+       "rmse": 4046,
+       "bias": -2587,
+       "willmott": 0.46,
+       "median_measured": 1046,
+       "median_model": 107,
+       "p95_measured": 8909,
+       "p95_model": 107,
+       "readings": 2016
+      }
+     },
+     "spijkenisse.beerenplaat": {
+      "sensors": {
+       "-200": {
+        "all": {
+         "rmse": 1938,
+         "bias": -900,
+         "willmott": 0.374,
+         "median_measured": 138,
+         "median_model": 107,
+         "p95_measured": 5118,
+         "p95_model": 107,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 3123,
+         "bias": -2097,
+         "willmott": 0.462,
+         "median_measured": 1454,
+         "median_model": 107,
+         "p95_measured": 6665,
+         "p95_model": 107,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 651,
+         "bias": -236,
+         "willmott": 0.273,
+         "median_measured": 134,
+         "median_model": 107,
+         "p95_measured": 1802,
+         "p95_model": 107,
+         "readings": 1297
+        }
+       }
+      }
+     },
+     "kinderdijk.lek": {
+      "sensors": {
+       "-500": {
+        "all": {
+         "rmse": 681,
+         "bias": -278,
+         "willmott": 0.312,
+         "median_measured": 142,
+         "median_model": 107,
+         "p95_measured": 1761,
+         "p95_model": 107,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 1110,
+         "bias": -611,
+         "willmott": 0.418,
+         "median_measured": 193,
+         "median_model": 107,
+         "p95_measured": 2829,
+         "p95_model": 107,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 194,
+         "bias": -93,
+         "willmott": 0.358,
+         "median_measured": 130,
+         "median_model": 107,
+         "p95_measured": 565,
+         "p95_model": 107,
+         "readings": 1297
+        }
+       }
+      }
+     }
+    },
+    "run": {
+     "cpu_s": 202.8,
+     "steps": 6048,
+     "layers": 1,
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0005,
+      "entrainment": 0.0,
+      "exchange": 0.0,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "cut_km": 34.5,
+     "cells": 231,
+     "mean_iterations": 2.02,
+     "unstable_cell_steps": 0,
+     "in_block": [
+      "rotterdam.lekhaven",
+      "spijkenisse.beerenplaat",
+      "spijkenisse.oudemaas.brug"
+     ],
+     "in_network": [
+      "kinderdijk.lek",
+      "rotterdam.brienenoordbrug"
+     ]
+    }
+   },
+   "2_layers/kinderdijk": {
+    "params": {
+     "manning": 0.038,
+     "interfacial": 0.0001,
+     "entrainment": 0.0001,
+     "exchange": 1e-05,
+     "instability_exchange": 0.0,
+     "dispersion": 0.0
+    },
+    "summary": {
+     "median_rmse": 2251.0,
+     "median_rmse_windy": 2489.0,
+     "median_rmse_calm": 1645.0,
+     "median_willmott": 0.682,
+     "median_stratification_rmse": 1244
+    },
+    "stations": {
+     "rotterdam.lekhaven": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 2251,
+         "bias": -1771,
+         "willmott": 0.705,
+         "median_measured": 2642,
+         "median_model": 523,
+         "p95_measured": 6977,
+         "p95_model": 3427,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2371,
+         "bias": -1833,
+         "willmott": 0.773,
+         "median_measured": 4189,
+         "median_model": 1354,
+         "p95_measured": 7785,
+         "p95_model": 4977,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2181,
+         "bias": -1737,
+         "willmott": 0.601,
+         "median_measured": 2056,
+         "median_model": 435,
+         "p95_measured": 5457,
+         "p95_model": 1938,
+         "readings": 1297
+        }
+       },
+       "-500": {
+        "all": {
+         "rmse": 2483,
+         "bias": -2002,
+         "willmott": 0.682,
+         "median_measured": 3023,
+         "median_model": 522,
+         "p95_measured": 6954,
+         "p95_model": 3429,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 2489,
+         "bias": -1960,
+         "willmott": 0.762,
+         "median_measured": 4391,
+         "median_model": 1352,
+         "p95_measured": 7682,
+         "p95_model": 4977,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 2480,
+         "bias": -2025,
+         "willmott": 0.587,
+         "median_measured": 2548,
+         "median_model": 435,
+         "p95_measured": 5964,
+         "p95_model": 1939,
+         "readings": 1296
+        }
+       },
+       "-700": {
+        "all": {
+         "rmse": 3200,
+         "bias": -2598,
+         "willmott": 0.637,
+         "median_measured": 3897,
+         "median_model": 523,
+         "p95_measured": 7941,
+         "p95_model": 3427,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 3288,
+         "bias": -2608,
+         "willmott": 0.708,
+         "median_measured": 5262,
+         "median_model": 1354,
+         "p95_measured": 8463,
+         "p95_model": 4977,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 3151,
+         "bias": -2592,
+         "willmott": 0.564,
+         "median_measured": 3203,
+         "median_model": 435,
+         "p95_measured": 6867,
+         "p95_model": 1938,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 435,
+       "median_model": 0,
+       "p95_measured": 2813,
+       "p95_model": 0,
+       "rmse": 1244
+      },
+      "depth_mean": {
+       "rmse": 2619,
+       "bias": -2124,
+       "willmott": 0.674,
+       "median_measured": 3188,
+       "median_model": 523,
+       "p95_measured": 7142,
+       "p95_model": 3427,
+       "readings": 2017
+      }
+     },
+     "rotterdam.brienenoordbrug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 1555,
+         "bias": -887,
+         "willmott": 0.464,
+         "median_measured": 253,
+         "median_model": 110,
+         "p95_measured": 3954,
+         "p95_model": 293,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 2214,
+         "bias": -1548,
+         "willmott": 0.501,
+         "median_measured": 1379,
+         "median_model": 116,
+         "p95_measured": 4988,
+         "p95_model": 650,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1020,
+         "bias": -520,
+         "willmott": 0.397,
+         "median_measured": 162,
+         "median_model": 109,
+         "p95_measured": 2781,
+         "p95_model": 166,
+         "readings": 1295
+        }
+       },
+       "-650": {
+        "all": {
+         "rmse": 1743,
+         "bias": -1007,
+         "willmott": 0.463,
+         "median_measured": 267,
+         "median_model": 110,
+         "p95_measured": 4274,
+         "p95_model": 292,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2422,
+         "bias": -1721,
+         "willmott": 0.499,
+         "median_measured": 1696,
+         "median_model": 116,
+         "p95_measured": 5272,
+         "p95_model": 650,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1211,
+         "bias": -611,
+         "willmott": 0.391,
+         "median_measured": 171,
+         "median_model": 109,
+         "p95_measured": 3532,
+         "p95_model": 166,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 10,
+       "median_model": 0,
+       "p95_measured": 647,
+       "p95_model": 0,
+       "rmse": 347
+      },
+      "depth_mean": {
+       "rmse": 1643,
+       "bias": -948,
+       "willmott": 0.465,
+       "median_measured": 260,
+       "median_model": 110,
+       "p95_measured": 4140,
+       "p95_model": 293,
+       "readings": 2015
+      }
+     },
+     "spijkenisse.oudemaas.brug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 2087,
+         "bias": -1298,
+         "willmott": 0.775,
+         "median_measured": 748,
+         "median_model": 272,
+         "p95_measured": 7803,
+         "p95_model": 4116,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 3053,
+         "bias": -2410,
+         "willmott": 0.75,
+         "median_measured": 4678,
+         "median_model": 1209,
+         "p95_measured": 9667,
+         "p95_model": 5270,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1265,
+         "bias": -681,
+         "willmott": 0.697,
+         "median_measured": 370,
+         "median_model": 229,
+         "p95_measured": 5069,
+         "p95_model": 1895,
+         "readings": 1296
+        }
+       },
+       "-450": {
+        "all": {
+         "rmse": 2433,
+         "bias": -1555,
+         "willmott": 0.736,
+         "median_measured": 910,
+         "median_model": 283,
+         "p95_measured": 8249,
+         "p95_model": 4154,
+         "readings": 1967
+        },
+        "windy": {
+         "rmse": 3388,
+         "bias": -2668,
+         "willmott": 0.721,
+         "median_measured": 5083,
+         "median_model": 1209,
+         "p95_measured": 9335,
+         "p95_model": 5270,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1645,
+         "bias": -912,
+         "willmott": 0.638,
+         "median_measured": 408,
+         "median_model": 238,
+         "p95_measured": 6013,
+         "p95_model": 1975,
+         "readings": 1247
+        }
+       },
+       "-900": {
+        "all": {
+         "rmse": 3486,
+         "bias": -2219,
+         "willmott": 0.728,
+         "median_measured": 1336,
+         "median_model": 272,
+         "p95_measured": 10834,
+         "p95_model": 4876,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 4293,
+         "bias": -3091,
+         "willmott": 0.756,
+         "median_measured": 5885,
+         "median_model": 1209,
+         "p95_measured": 11737,
+         "p95_model": 12036,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2943,
+         "bias": -1734,
+         "willmott": 0.538,
+         "median_measured": 568,
+         "median_model": 229,
+         "p95_measured": 8216,
+         "p95_model": 1895,
+         "readings": 1296
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 140,
+       "median_model": 0,
+       "p95_measured": 5301,
+       "p95_model": 0,
+       "rmse": 2052
+      },
+      "depth_mean": {
+       "rmse": 2554,
+       "bias": -1680,
+       "willmott": 0.753,
+       "median_measured": 1046,
+       "median_model": 272,
+       "p95_measured": 8909,
+       "p95_model": 4876,
+       "readings": 2016
+      }
+     },
+     "spijkenisse.beerenplaat": {
+      "sensors": {
+       "-200": {
+        "all": {
+         "rmse": 1391,
+         "bias": -619,
+         "willmott": 0.66,
+         "median_measured": 138,
+         "median_model": 176,
+         "p95_measured": 5118,
+         "p95_model": 1366,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2221,
+         "bias": -1496,
+         "willmott": 0.658,
+         "median_measured": 1454,
+         "median_model": 391,
+         "p95_measured": 6665,
+         "p95_model": 2973,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 518,
+         "bias": -132,
+         "willmott": 0.504,
+         "median_measured": 134,
+         "median_model": 146,
+         "p95_measured": 1802,
+         "p95_model": 513,
+         "readings": 1297
+        }
+       }
+      }
+     },
+     "kinderdijk.lek": {
+      "sensors": {
+       "-500": {
+        "all": {
+         "rmse": 675,
+         "bias": -274,
+         "willmott": 0.315,
+         "median_measured": 142,
+         "median_model": 109,
+         "p95_measured": 1761,
+         "p95_model": 122,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 1101,
+         "bias": -605,
+         "willmott": 0.422,
+         "median_measured": 193,
+         "median_model": 112,
+         "p95_measured": 2829,
+         "p95_model": 127,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 191,
+         "bias": -90,
+         "willmott": 0.365,
+         "median_measured": 130,
+         "median_model": 108,
+         "p95_measured": 565,
+         "p95_model": 117,
+         "readings": 1297
+        }
+       }
+      }
+     }
+    },
+    "run": {
+     "cpu_s": 347.6,
+     "steps": 6048,
+     "layers": 2,
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "cut_km": null,
+     "cells": 260,
+     "mean_iterations": 2.03,
+     "unstable_cell_steps": 545484,
+     "in_block": [
+      "rotterdam.brienenoordbrug",
+      "rotterdam.lekhaven",
+      "spijkenisse.beerenplaat",
+      "spijkenisse.oudemaas.brug"
+     ],
+     "in_network": [
+      "kinderdijk.lek"
+     ]
+    }
+   },
+   "2_layers/cut_34.5km": {
+    "params": {
+     "manning": 0.038,
+     "interfacial": 0.0001,
+     "entrainment": 0.0001,
+     "exchange": 1e-05,
+     "instability_exchange": 0.0,
+     "dispersion": 0.0
+    },
+    "summary": {
+     "median_rmse": 2260.0,
+     "median_rmse_windy": 2539.0,
+     "median_rmse_calm": 1645.0,
+     "median_willmott": 0.678,
+     "median_stratification_rmse": 1244
+    },
+    "stations": {
+     "rotterdam.lekhaven": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 2260,
+         "bias": -1772,
+         "willmott": 0.699,
+         "median_measured": 2642,
+         "median_model": 588,
+         "p95_measured": 6977,
+         "p95_model": 3252,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2424,
+         "bias": -1866,
+         "willmott": 0.762,
+         "median_measured": 4189,
+         "median_model": 1339,
+         "p95_measured": 7785,
+         "p95_model": 4819,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2164,
+         "bias": -1720,
+         "willmott": 0.602,
+         "median_measured": 2056,
+         "median_model": 506,
+         "p95_measured": 5457,
+         "p95_model": 1892,
+         "readings": 1297
+        }
+       },
+       "-500": {
+        "all": {
+         "rmse": 2490,
+         "bias": -2003,
+         "willmott": 0.678,
+         "median_measured": 3023,
+         "median_model": 588,
+         "p95_measured": 6954,
+         "p95_model": 3253,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 2539,
+         "bias": -1992,
+         "willmott": 0.752,
+         "median_measured": 4391,
+         "median_model": 1339,
+         "p95_measured": 7682,
+         "p95_model": 4820,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 2462,
+         "bias": -2008,
+         "willmott": 0.588,
+         "median_measured": 2548,
+         "median_model": 504,
+         "p95_measured": 5964,
+         "p95_model": 1892,
+         "readings": 1296
+        }
+       },
+       "-700": {
+        "all": {
+         "rmse": 3205,
+         "bias": -2599,
+         "willmott": 0.635,
+         "median_measured": 3897,
+         "median_model": 588,
+         "p95_measured": 7941,
+         "p95_model": 3252,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 3331,
+         "bias": -2640,
+         "willmott": 0.701,
+         "median_measured": 5262,
+         "median_model": 1339,
+         "p95_measured": 8463,
+         "p95_model": 4819,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 3133,
+         "bias": -2576,
+         "willmott": 0.567,
+         "median_measured": 3203,
+         "median_model": 506,
+         "p95_measured": 6867,
+         "p95_model": 1892,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 435,
+       "median_model": 0,
+       "p95_measured": 2813,
+       "p95_model": 0,
+       "rmse": 1244
+      },
+      "depth_mean": {
+       "rmse": 2626,
+       "bias": -2125,
+       "willmott": 0.67,
+       "median_measured": 3188,
+       "median_model": 588,
+       "p95_measured": 7142,
+       "p95_model": 3252,
+       "readings": 2017
+      }
+     },
+     "rotterdam.brienenoordbrug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 1533,
+         "bias": -861,
+         "willmott": 0.462,
+         "median_measured": 253,
+         "median_model": 130,
+         "p95_measured": 3954,
+         "p95_model": 388,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 2200,
+         "bias": -1525,
+         "willmott": 0.503,
+         "median_measured": 1379,
+         "median_model": 161,
+         "p95_measured": 4988,
+         "p95_model": 621,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 984,
+         "bias": -492,
+         "willmott": 0.411,
+         "median_measured": 162,
+         "median_model": 123,
+         "p95_measured": 2781,
+         "p95_model": 251,
+         "readings": 1295
+        }
+       },
+       "-650": {
+        "all": {
+         "rmse": 1722,
+         "bias": -981,
+         "willmott": 0.462,
+         "median_measured": 267,
+         "median_model": 131,
+         "p95_measured": 4274,
+         "p95_model": 388,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2411,
+         "bias": -1699,
+         "willmott": 0.5,
+         "median_measured": 1696,
+         "median_model": 161,
+         "p95_measured": 5272,
+         "p95_model": 621,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1177,
+         "bias": -583,
+         "willmott": 0.402,
+         "median_measured": 171,
+         "median_model": 123,
+         "p95_measured": 3532,
+         "p95_model": 251,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 10,
+       "median_model": 0,
+       "p95_measured": 647,
+       "p95_model": 0,
+       "rmse": 347
+      },
+      "depth_mean": {
+       "rmse": 1622,
+       "bias": -922,
+       "willmott": 0.463,
+       "median_measured": 260,
+       "median_model": 130,
+       "p95_measured": 4140,
+       "p95_model": 388,
+       "readings": 2015
+      }
+     },
+     "spijkenisse.oudemaas.brug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 2075,
+         "bias": -1290,
+         "willmott": 0.778,
+         "median_measured": 748,
+         "median_model": 279,
+         "p95_measured": 7803,
+         "p95_model": 4137,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 3030,
+         "bias": -2393,
+         "willmott": 0.753,
+         "median_measured": 4678,
+         "median_model": 1228,
+         "p95_measured": 9667,
+         "p95_model": 5332,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1264,
+         "bias": -677,
+         "willmott": 0.697,
+         "median_measured": 370,
+         "median_model": 236,
+         "p95_measured": 5069,
+         "p95_model": 1917,
+         "readings": 1296
+        }
+       },
+       "-450": {
+        "all": {
+         "rmse": 2421,
+         "bias": -1546,
+         "willmott": 0.739,
+         "median_measured": 910,
+         "median_model": 291,
+         "p95_measured": 8249,
+         "p95_model": 4173,
+         "readings": 1967
+        },
+        "windy": {
+         "rmse": 3366,
+         "bias": -2651,
+         "willmott": 0.724,
+         "median_measured": 5083,
+         "median_model": 1228,
+         "p95_measured": 9335,
+         "p95_model": 5332,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1645,
+         "bias": -909,
+         "willmott": 0.637,
+         "median_measured": 408,
+         "median_model": 245,
+         "p95_measured": 6013,
+         "p95_model": 1954,
+         "readings": 1247
+        }
+       },
+       "-900": {
+        "all": {
+         "rmse": 3475,
+         "bias": -2211,
+         "willmott": 0.73,
+         "median_measured": 1336,
+         "median_model": 279,
+         "p95_measured": 10834,
+         "p95_model": 4933,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 4271,
+         "bias": -3074,
+         "willmott": 0.758,
+         "median_measured": 5885,
+         "median_model": 1228,
+         "p95_measured": 11737,
+         "p95_model": 12039,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2941,
+         "bias": -1731,
+         "willmott": 0.538,
+         "median_measured": 568,
+         "median_model": 236,
+         "p95_measured": 8216,
+         "p95_model": 1917,
+         "readings": 1296
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 140,
+       "median_model": 0,
+       "p95_measured": 5301,
+       "p95_model": 0,
+       "rmse": 2051
+      },
+      "depth_mean": {
+       "rmse": 2542,
+       "bias": -1672,
+       "willmott": 0.755,
+       "median_measured": 1046,
+       "median_model": 279,
+       "p95_measured": 8909,
+       "p95_model": 4933,
+       "readings": 2016
+      }
+     },
+     "spijkenisse.beerenplaat": {
+      "sensors": {
+       "-200": {
+        "all": {
+         "rmse": 1380,
+         "bias": -610,
+         "willmott": 0.667,
+         "median_measured": 138,
+         "median_model": 182,
+         "p95_measured": 5118,
+         "p95_model": 1385,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2203,
+         "bias": -1481,
+         "willmott": 0.663,
+         "median_measured": 1454,
+         "median_model": 399,
+         "p95_measured": 6665,
+         "p95_model": 3033,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 514,
+         "bias": -127,
+         "willmott": 0.515,
+         "median_measured": 134,
+         "median_model": 149,
+         "p95_measured": 1802,
+         "p95_model": 530,
+         "readings": 1297
+        }
+       }
+      }
+     },
+     "kinderdijk.lek": {
+      "sensors": {
+       "-500": {
+        "all": {
+         "rmse": 633,
+         "bias": -247,
+         "willmott": 0.34,
+         "median_measured": 142,
+         "median_model": 118,
+         "p95_measured": 1761,
+         "p95_model": 232,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 1037,
+         "bias": -562,
+         "willmott": 0.448,
+         "median_measured": 193,
+         "median_model": 137,
+         "p95_measured": 2829,
+         "p95_model": 295,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 166,
+         "bias": -73,
+         "willmott": 0.433,
+         "median_measured": 130,
+         "median_model": 115,
+         "p95_measured": 565,
+         "p95_model": 180,
+         "readings": 1297
+        }
+       }
+      }
+     }
+    },
+    "run": {
+     "cpu_s": 363.1,
+     "steps": 6048,
+     "layers": 2,
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "cut_km": 34.5,
+     "cells": 231,
+     "mean_iterations": 2.05,
+     "unstable_cell_steps": 536647,
+     "in_block": [
+      "rotterdam.lekhaven",
+      "spijkenisse.beerenplaat",
+      "spijkenisse.oudemaas.brug"
+     ],
+     "in_network": [
+      "kinderdijk.lek",
+      "rotterdam.brienenoordbrug"
+     ]
+    }
+   },
+   "3_layers/kinderdijk": {
+    "params": {
+     "manning": 0.038,
+     "interfacial": 0.0001,
+     "entrainment": 0.0001,
+     "exchange": 1e-05,
+     "instability_exchange": 0.0,
+     "dispersion": 0.0
+    },
+    "summary": {
+     "median_rmse": 1632.0,
+     "median_rmse_windy": 2040.0,
+     "median_rmse_calm": 1220.0,
+     "median_willmott": 0.825,
+     "median_stratification_rmse": 1244
+    },
+    "stations": {
+     "rotterdam.lekhaven": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 1622,
+         "bias": -1266,
+         "willmott": 0.852,
+         "median_measured": 2642,
+         "median_model": 645,
+         "p95_measured": 6977,
+         "p95_model": 5539,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 1371,
+         "bias": -1025,
+         "willmott": 0.928,
+         "median_measured": 4189,
+         "median_model": 2385,
+         "p95_measured": 7785,
+         "p95_model": 6621,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1747,
+         "bias": -1401,
+         "willmott": 0.728,
+         "median_measured": 2056,
+         "median_model": 418,
+         "p95_measured": 5457,
+         "p95_model": 3090,
+         "readings": 1297
+        }
+       },
+       "-500": {
+        "all": {
+         "rmse": 1864,
+         "bias": -1497,
+         "willmott": 0.822,
+         "median_measured": 3023,
+         "median_model": 645,
+         "p95_measured": 6954,
+         "p95_model": 5539,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 1499,
+         "bias": -1152,
+         "willmott": 0.917,
+         "median_measured": 4391,
+         "median_model": 2383,
+         "p95_measured": 7682,
+         "p95_model": 6622,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 2038,
+         "bias": -1688,
+         "willmott": 0.697,
+         "median_measured": 2548,
+         "median_model": 419,
+         "p95_measured": 5964,
+         "p95_model": 3091,
+         "readings": 1296
+        }
+       },
+       "-700": {
+        "all": {
+         "rmse": 2569,
+         "bias": -2093,
+         "willmott": 0.754,
+         "median_measured": 3897,
+         "median_model": 645,
+         "p95_measured": 7941,
+         "p95_model": 5539,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2307,
+         "bias": -1799,
+         "willmott": 0.849,
+         "median_measured": 5262,
+         "median_model": 2385,
+         "p95_measured": 8463,
+         "p95_model": 6621,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2704,
+         "bias": -2256,
+         "willmott": 0.646,
+         "median_measured": 3203,
+         "median_model": 418,
+         "p95_measured": 6867,
+         "p95_model": 3090,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 435,
+       "median_model": 0,
+       "p95_measured": 2813,
+       "p95_model": 0,
+       "rmse": 1244
+      },
+      "depth_mean": {
+       "rmse": 1985,
+       "bias": -1619,
+       "willmott": 0.811,
+       "median_measured": 3188,
+       "median_model": 645,
+       "p95_measured": 7142,
+       "p95_model": 5539,
+       "readings": 2017
+      }
+     },
+     "rotterdam.brienenoordbrug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 1346,
+         "bias": -779,
+         "willmott": 0.604,
+         "median_measured": 253,
+         "median_model": 125,
+         "p95_measured": 3954,
+         "p95_model": 866,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 1836,
+         "bias": -1297,
+         "willmott": 0.635,
+         "median_measured": 1379,
+         "median_model": 160,
+         "p95_measured": 4988,
+         "p95_model": 1762,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 973,
+         "bias": -491,
+         "willmott": 0.418,
+         "median_measured": 162,
+         "median_model": 119,
+         "p95_measured": 2781,
+         "p95_model": 265,
+         "readings": 1295
+        }
+       },
+       "-650": {
+        "all": {
+         "rmse": 1535,
+         "bias": -899,
+         "willmott": 0.581,
+         "median_measured": 267,
+         "median_model": 125,
+         "p95_measured": 4274,
+         "p95_model": 866,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2040,
+         "bias": -1471,
+         "willmott": 0.616,
+         "median_measured": 1696,
+         "median_model": 160,
+         "p95_measured": 5272,
+         "p95_model": 1762,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1164,
+         "bias": -582,
+         "willmott": 0.408,
+         "median_measured": 171,
+         "median_model": 119,
+         "p95_measured": 3532,
+         "p95_model": 265,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 10,
+       "median_model": 0,
+       "p95_measured": 647,
+       "p95_model": 0,
+       "rmse": 347
+      },
+      "depth_mean": {
+       "rmse": 1434,
+       "bias": -840,
+       "willmott": 0.593,
+       "median_measured": 260,
+       "median_model": 125,
+       "p95_measured": 4140,
+       "p95_model": 866,
+       "readings": 2015
+      }
+     },
+     "spijkenisse.oudemaas.brug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 1632,
+         "bias": -914,
+         "willmott": 0.864,
+         "median_measured": 748,
+         "median_model": 589,
+         "p95_measured": 7803,
+         "p95_model": 4509,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 2478,
+         "bias": -1961,
+         "willmott": 0.825,
+         "median_measured": 4678,
+         "median_model": 2133,
+         "p95_measured": 9667,
+         "p95_model": 5983,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 856,
+         "bias": -331,
+         "willmott": 0.881,
+         "median_measured": 370,
+         "median_model": 471,
+         "p95_measured": 5069,
+         "p95_model": 2982,
+         "readings": 1296
+        }
+       },
+       "-450": {
+        "all": {
+         "rmse": 1964,
+         "bias": -1162,
+         "willmott": 0.825,
+         "median_measured": 910,
+         "median_model": 630,
+         "p95_measured": 8249,
+         "p95_model": 4520,
+         "readings": 1967
+        },
+        "windy": {
+         "rmse": 2821,
+         "bias": -2219,
+         "willmott": 0.792,
+         "median_measured": 5083,
+         "median_model": 2133,
+         "p95_measured": 9335,
+         "p95_model": 5983,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1220,
+         "bias": -551,
+         "willmott": 0.814,
+         "median_measured": 408,
+         "median_model": 507,
+         "p95_measured": 6013,
+         "p95_model": 2999,
+         "readings": 1247
+        }
+       },
+       "-900": {
+        "all": {
+         "rmse": 2747,
+         "bias": -1103,
+         "willmott": 0.87,
+         "median_measured": 1336,
+         "median_model": 589,
+         "p95_measured": 10834,
+         "p95_model": 12903,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 3371,
+         "bias": -1071,
+         "willmott": 0.876,
+         "median_measured": 5885,
+         "median_model": 2265,
+         "p95_measured": 11737,
+         "p95_model": 14066,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2330,
+         "bias": -1121,
+         "willmott": 0.772,
+         "median_measured": 568,
+         "median_model": 471,
+         "p95_measured": 8216,
+         "p95_model": 3532,
+         "readings": 1296
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 140,
+       "median_model": 0,
+       "p95_measured": 5301,
+       "p95_model": 9264,
+       "rmse": 2563
+      },
+      "depth_mean": {
+       "rmse": 1769,
+       "bias": -1052,
+       "willmott": 0.893,
+       "median_measured": 1046,
+       "median_model": 589,
+       "p95_measured": 8909,
+       "p95_model": 7029,
+       "readings": 2016
+      }
+     },
+     "spijkenisse.beerenplaat": {
+      "sensors": {
+       "-200": {
+        "all": {
+         "rmse": 1003,
+         "bias": -291,
+         "willmott": 0.85,
+         "median_measured": 138,
+         "median_model": 362,
+         "p95_measured": 5118,
+         "p95_model": 2732,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 1581,
+         "bias": -956,
+         "willmott": 0.82,
+         "median_measured": 1454,
+         "median_model": 1052,
+         "p95_measured": 6665,
+         "p95_model": 3814,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 419,
+         "bias": 79,
+         "willmott": 0.801,
+         "median_measured": 134,
+         "median_model": 274,
+         "p95_measured": 1802,
+         "p95_model": 1171,
+         "readings": 1297
+        }
+       }
+      }
+     },
+     "kinderdijk.lek": {
+      "sensors": {
+       "-500": {
+        "all": {
+         "rmse": 649,
+         "bias": -258,
+         "willmott": 0.33,
+         "median_measured": 142,
+         "median_model": 114,
+         "p95_measured": 1761,
+         "p95_model": 193,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 1060,
+         "bias": -577,
+         "willmott": 0.438,
+         "median_measured": 193,
+         "median_model": 129,
+         "p95_measured": 2829,
+         "p95_model": 225,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 178,
+         "bias": -81,
+         "willmott": 0.391,
+         "median_measured": 130,
+         "median_model": 112,
+         "p95_measured": 565,
+         "p95_model": 153,
+         "readings": 1297
+        }
+       }
+      }
+     }
+    },
+    "run": {
+     "cpu_s": 479.3,
+     "steps": 6048,
+     "layers": 3,
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "cut_km": null,
+     "cells": 260,
+     "mean_iterations": 2.11,
+     "unstable_cell_steps": 21351920,
+     "in_block": [
+      "rotterdam.brienenoordbrug",
+      "rotterdam.lekhaven",
+      "spijkenisse.beerenplaat",
+      "spijkenisse.oudemaas.brug"
+     ],
+     "in_network": [
+      "kinderdijk.lek"
+     ]
+    }
+   },
+   "3_layers/cut_34.5km": {
+    "params": {
+     "manning": 0.038,
+     "interfacial": 0.0001,
+     "entrainment": 0.0001,
+     "exchange": 1e-05,
+     "instability_exchange": 0.0,
+     "dispersion": 0.0
+    },
+    "summary": {
+     "median_rmse": 1634.0,
+     "median_rmse_windy": 2019.0,
+     "median_rmse_calm": 1223.0,
+     "median_willmott": 0.828,
+     "median_stratification_rmse": 1244
+    },
+    "stations": {
+     "rotterdam.lekhaven": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 1634,
+         "bias": -1275,
+         "willmott": 0.842,
+         "median_measured": 2642,
+         "median_model": 807,
+         "p95_measured": 6977,
+         "p95_model": 4702,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 1514,
+         "bias": -1121,
+         "willmott": 0.908,
+         "median_measured": 4189,
+         "median_model": 2366,
+         "p95_measured": 7785,
+         "p95_model": 6303,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1697,
+         "bias": -1360,
+         "willmott": 0.728,
+         "median_measured": 2056,
+         "median_model": 561,
+         "p95_measured": 5457,
+         "p95_model": 2939,
+         "readings": 1297
+        }
+       },
+       "-500": {
+        "all": {
+         "rmse": 1868,
+         "bias": -1505,
+         "willmott": 0.812,
+         "median_measured": 3023,
+         "median_model": 807,
+         "p95_measured": 6954,
+         "p95_model": 4708,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 1625,
+         "bias": -1248,
+         "willmott": 0.898,
+         "median_measured": 4391,
+         "median_model": 2366,
+         "p95_measured": 7682,
+         "p95_model": 6303,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 1990,
+         "bias": -1648,
+         "willmott": 0.697,
+         "median_measured": 2548,
+         "median_model": 562,
+         "p95_measured": 5964,
+         "p95_model": 2939,
+         "readings": 1296
+        }
+       },
+       "-700": {
+        "all": {
+         "rmse": 2572,
+         "bias": -2101,
+         "willmott": 0.745,
+         "median_measured": 3897,
+         "median_model": 807,
+         "p95_measured": 7941,
+         "p95_model": 4702,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2415,
+         "bias": -1896,
+         "willmott": 0.831,
+         "median_measured": 5262,
+         "median_model": 2366,
+         "p95_measured": 8463,
+         "p95_model": 6303,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2655,
+         "bias": -2216,
+         "willmott": 0.647,
+         "median_measured": 3203,
+         "median_model": 561,
+         "p95_measured": 6867,
+         "p95_model": 2939,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 435,
+       "median_model": 0,
+       "p95_measured": 2813,
+       "p95_model": 0,
+       "rmse": 1244
+      },
+      "depth_mean": {
+       "rmse": 1990,
+       "bias": -1627,
+       "willmott": 0.801,
+       "median_measured": 3188,
+       "median_model": 807,
+       "p95_measured": 7142,
+       "p95_model": 4702,
+       "readings": 2017
+      }
+     },
+     "rotterdam.brienenoordbrug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 1282,
+         "bias": -705,
+         "willmott": 0.59,
+         "median_measured": 253,
+         "median_model": 202,
+         "p95_measured": 3954,
+         "p95_model": 983,
+         "readings": 2015
+        },
+        "windy": {
+         "rmse": 1803,
+         "bias": -1254,
+         "willmott": 0.614,
+         "median_measured": 1379,
+         "median_model": 323,
+         "p95_measured": 4988,
+         "p95_model": 1602,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 866,
+         "bias": -400,
+         "willmott": 0.469,
+         "median_measured": 162,
+         "median_model": 174,
+         "p95_measured": 2781,
+         "p95_model": 555,
+         "readings": 1295
+        }
+       },
+       "-650": {
+        "all": {
+         "rmse": 1477,
+         "bias": -825,
+         "willmott": 0.565,
+         "median_measured": 267,
+         "median_model": 202,
+         "p95_measured": 4274,
+         "p95_model": 983,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 2019,
+         "bias": -1427,
+         "willmott": 0.595,
+         "median_measured": 1696,
+         "median_model": 323,
+         "p95_measured": 5272,
+         "p95_model": 1602,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1063,
+         "bias": -491,
+         "willmott": 0.442,
+         "median_measured": 171,
+         "median_model": 174,
+         "p95_measured": 3532,
+         "p95_model": 554,
+         "readings": 1297
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 10,
+       "median_model": 0,
+       "p95_measured": 647,
+       "p95_model": 0,
+       "rmse": 347
+      },
+      "depth_mean": {
+       "rmse": 1372,
+       "bias": -765,
+       "willmott": 0.579,
+       "median_measured": 260,
+       "median_model": 202,
+       "p95_measured": 4140,
+       "p95_model": 983,
+       "readings": 2015
+      }
+     },
+     "spijkenisse.oudemaas.brug": {
+      "sensors": {
+       "-250": {
+        "all": {
+         "rmse": 1610,
+         "bias": -898,
+         "willmott": 0.868,
+         "median_measured": 748,
+         "median_model": 612,
+         "p95_measured": 7803,
+         "p95_model": 4532,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 2436,
+         "bias": -1930,
+         "willmott": 0.831,
+         "median_measured": 4678,
+         "median_model": 2205,
+         "p95_measured": 9667,
+         "p95_model": 6097,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 859,
+         "bias": -324,
+         "willmott": 0.879,
+         "median_measured": 370,
+         "median_model": 487,
+         "p95_measured": 5069,
+         "p95_model": 3007,
+         "readings": 1296
+        }
+       },
+       "-450": {
+        "all": {
+         "rmse": 1945,
+         "bias": -1146,
+         "willmott": 0.828,
+         "median_measured": 910,
+         "median_model": 646,
+         "p95_measured": 8249,
+         "p95_model": 4551,
+         "readings": 1967
+        },
+        "windy": {
+         "rmse": 2782,
+         "bias": -2188,
+         "willmott": 0.798,
+         "median_measured": 5083,
+         "median_model": 2205,
+         "p95_measured": 9335,
+         "p95_model": 6097,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 1223,
+         "bias": -544,
+         "willmott": 0.812,
+         "median_measured": 408,
+         "median_model": 522,
+         "p95_measured": 6013,
+         "p95_model": 3023,
+         "readings": 1247
+        }
+       },
+       "-900": {
+        "all": {
+         "rmse": 2731,
+         "bias": -1118,
+         "willmott": 0.871,
+         "median_measured": 1336,
+         "median_model": 612,
+         "p95_measured": 10834,
+         "p95_model": 12684,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 3318,
+         "bias": -1097,
+         "willmott": 0.879,
+         "median_measured": 5885,
+         "median_model": 2296,
+         "p95_measured": 11737,
+         "p95_model": 14068,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 2343,
+         "bias": -1130,
+         "willmott": 0.766,
+         "median_measured": 568,
+         "median_model": 487,
+         "p95_measured": 8216,
+         "p95_model": 3366,
+         "readings": 1296
+        }
+       }
+      },
+      "stratification": {
+       "median_measured": 140,
+       "median_model": 0,
+       "p95_measured": 5301,
+       "p95_model": 9209,
+       "rmse": 2517
+      },
+      "depth_mean": {
+       "rmse": 1762,
+       "bias": -1047,
+       "willmott": 0.894,
+       "median_measured": 1046,
+       "median_model": 612,
+       "p95_measured": 8909,
+       "p95_model": 6951,
+       "readings": 2016
+      }
+     },
+     "spijkenisse.beerenplaat": {
+      "sensors": {
+       "-200": {
+        "all": {
+         "rmse": 986,
+         "bias": -270,
+         "willmott": 0.856,
+         "median_measured": 138,
+         "median_model": 380,
+         "p95_measured": 5118,
+         "p95_model": 2780,
+         "readings": 2017
+        },
+        "windy": {
+         "rmse": 1549,
+         "bias": -925,
+         "willmott": 0.828,
+         "median_measured": 1454,
+         "median_model": 1097,
+         "p95_measured": 6665,
+         "p95_model": 3799,
+         "readings": 720
+        },
+        "calm": {
+         "rmse": 424,
+         "bias": 93,
+         "willmott": 0.803,
+         "median_measured": 134,
+         "median_model": 292,
+         "p95_measured": 1802,
+         "p95_model": 1206,
+         "readings": 1297
+        }
+       }
+      }
+     },
+     "kinderdijk.lek": {
+      "sensors": {
+       "-500": {
+        "all": {
+         "rmse": 528,
+         "bias": -171,
+         "willmott": 0.551,
+         "median_measured": 142,
+         "median_model": 150,
+         "p95_measured": 1761,
+         "p95_model": 529,
+         "readings": 2016
+        },
+        "windy": {
+         "rmse": 871,
+         "bias": -441,
+         "willmott": 0.55,
+         "median_measured": 193,
+         "median_model": 220,
+         "p95_measured": 2829,
+         "p95_model": 725,
+         "readings": 719
+        },
+        "calm": {
+         "rmse": 109,
+         "bias": -22,
+         "willmott": 0.805,
+         "median_measured": 130,
+         "median_model": 138,
+         "p95_measured": 565,
+         "p95_model": 348,
+         "readings": 1297
+        }
+       }
+      }
+     }
+    },
+    "run": {
+     "cpu_s": 416.7,
+     "steps": 6048,
+     "layers": 3,
+     "params": {
+      "manning": 0.038,
+      "interfacial": 0.0001,
+      "entrainment": 0.0001,
+      "exchange": 1e-05,
+      "instability_exchange": 0.0,
+      "dispersion": 0.0
+     },
+     "cut_km": 34.5,
+     "cells": 231,
+     "mean_iterations": 2.12,
+     "unstable_cell_steps": 21257935,
+     "in_block": [
+      "rotterdam.lekhaven",
+      "spijkenisse.beerenplaat",
+      "spijkenisse.oudemaas.brug"
+     ],
+     "in_network": [
+      "kinderdijk.lek",
+      "rotterdam.brienenoordbrug"
+     ]
+    }
+   }
+  },
+  "train": "2022-10-01",
+  "test": "2026-11-13",
+  "days": 14.0,
+  "dx_m": 200.0,
+  "spin_up_days": 7.0
+ }
+}

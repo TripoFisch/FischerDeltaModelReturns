@@ -65,10 +65,13 @@ class Salt:
         self.q_prev = None
         self.k = 0
 
-    def step(self, i: int, volumes: np.ndarray, q_end: np.ndarray, gate_q: list[float]) -> None:
+    def step(self, i: int, volumes: np.ndarray, q_end: np.ndarray, gate_q: list[float], extra=()) -> None:
         """Carry the substance over step i on its water: the channels' volumes
         at the step's end, their end flows now (the step's mean is taken as
-        the scheme weights them), each gate's flow from -> to."""
+        the scheme weights them), each gate's flow from -> to. `extra` adds
+        flows at nodes from a block joined there (#179), each (node, flow in,
+        its load, flow out): what comes in carries its own load, what goes
+        out the node's water, as separate terms."""
         d, theta = self.d, self.d.run.theta
         q_mean = q_end if self.q_prev is None else theta * q_end + (1 - theta) * self.q_prev
         self.q_prev = q_end
@@ -90,8 +93,15 @@ class Salt:
             if dst not in self.boundary:
                 inflow[dst] += qq
                 load[dst] += qq * conc
+        outflow = None
+        for nd, q_in, q_load, q_out in extra:
+            if outflow is None:
+                outflow = np.zeros(n)
+            inflow[nd] += q_in
+            load[nd] += q_load
+            outflow[nd] += q_out
         w = transport.Water(dt=d.run.dt, volume=volumes, q_end=q_mean, node_inflow=inflow, node_load=load,
-                            boundary_conc=bc.copy())
+                            node_outflow=outflow, boundary_conc=bc.copy())
         self.tr.step(w)
         self.k += 1
 

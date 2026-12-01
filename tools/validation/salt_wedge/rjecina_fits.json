@@ -1,0 +1,46 @@
+{
+ "rows": 22,
+ "transcription_check_max_rel_err_lambda_i": 0.09,
+ "grubert": {
+  "form": "E = 2.4 lambda^1.5 / Ri",
+  "R2_log": -0.94,
+  "median_ratio_law_over_observed": 0.51
+ },
+ "eq32": {
+  "form": "E = c Ri^-2 lambda^2.5",
+  "c": 7760.0,
+  "R2_log": 0.63
+ },
+ "stratification_over_shear": {
+  "form": "E = c (N2 / (u*^2/nu)^2)^b",
+  "c": 4.07e-05,
+  "b": -0.189,
+  "R2_log": 0.74
+ },
+ "eq33": {
+  "form": "lambda_i = c (Re Ri^3)^0.9",
+  "c": 1.76e-10,
+  "R2_log": 0.78
+ },
+ "eq33_free_exponent": {
+  "form": "lambda_i = c (Re Ri^3)^b",
+  "c": 1.77e-13,
+  "b": 1.324,
+  "R2_log": 0.87
+ },
+ "arita_jirka": {
+  "lambda_i_range": [
+   0.00018,
+   0.00038
+  ],
+  "median_ratio_law_over_fitted": 0.49,
+  "R2_log": -0.72
+ },
+ "lambda_i_over_E": {
+  "median": 2.6,
+  "range": [
+   1.14,
+   11.46
+  ]
+ }
+}

@@ -112,14 +112,16 @@ Used in:
 
 Arita, M., and Jirka, G. H. (1987). Two-layer model of saline wedge. I: Entrainment and interfacial friction. Journal of Hydraulic Engineering 113(10), 1229-1246. https://doi.org/10.1061/(ASCE)0733-9429(1987)113:10(1229)
 
-*A candidate law for the wedge's entrainment and interfacial friction, with its part II (pp. 1249-1263, doi:10.1061/(ASCE)0733-9429(1987)113:10(1249)). Not read: behind a paywall.*
+*The interfacial friction law (with its part II, pp. 1249-1263, doi:10.1061/(ASCE)0733-9429(1987)113:10(1249)), used only as Krvavica et al. 2016 quote it (eqs. 29-30, p. 15, ref:krvavica2016efm). Not obtainable: the owner tried, 1 Dec 2026.*
 
 Checked: Crossref records of both DOIs, 30 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:128`: Laws that depend on the layers' Richardson or Froude number are candidates once read: Ellison and Turner (1959, ref:ellison1959), and Arita and Jirka (1987, ref:arita1987), whose part I is titled for 
-- `docs/design/salt-wedge.md:414`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read).
+- `docs/design/salt-wedge.md:156`: Laws that depend on the layers' Richardson, Froude or Reynolds numbers are candidates, scored beside the constants (section 4a). Ellison and Turner (1959, ref:ellison1959) and Arita and Jirka (1987, r
+- `docs/design/salt-wedge.md:200`: | Arita and Jirka 1987 (ref:arita1987), as quoted in Krvavica et al. 2016, eqs. 29-30, p. 15 | λi = 0.076 (1 − Ri/√(Ri² + 0.25²)) + (2/Re)(z1/δu), with δu/z1 = (500/Re)^½ + 0.25/√(Ri² + 0.25²) [1 − (5
+- `docs/design/salt-wedge.md:635`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable).
+- `tools/validation/salt_wedge/rjecina.py:15`: Arita and Jirka** (1987, ref:arita1987, as quoted in Krvavica et al. 2016,
 
 ## ateljevich2014
 
@@ -966,8 +968,8 @@ Checked: Crossref record of the DOI, 30 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:63`: Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer
-- `docs/design/salt-wedge.md:411`: ref:castro2004twolayer: Castro et al., 2004, the two-layer Q-scheme in irregular channels (through Krvavica et al.).
+- `docs/design/salt-wedge.md:90`: Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer
+- `docs/design/salt-wedge.md:632`: ref:castro2004twolayer: Castro et al., 2004, the two-layer Q-scheme in irregular channels (through Krvavica et al.).
 
 ## caudill2019
 
@@ -981,6 +983,19 @@ Used in:
 
 - `regions/sf-bay-delta/vegetation.toml:8`: 70% of points and the native Potamogeton richardsonii at 80% (ref:caudill2019,
 - `tools/validation/solver/README.md:413`: The beds are mixed, not Egeria alone: in 2017 Egeria densa was at 70% of survey points and the native Potamogeton richardsonii at 80% (ref:caudill2019, Table 2).
+
+## cenedese2010
+
+Cenedese, C., and Adduce, C. (2010). A new parameterization for entrainment in overflows. Journal of Physical Oceanography 40(8), 1835-1850. https://doi.org/10.1175/2010JPO4374.1
+
+*A Froude- and Reynolds-number entrainment law with weak entrainment below critical; its form and fitted constants used only as Krvavica et al. 2016 quote them (eq. 31, p. 18), its C(Re) not yet read. A candidate.*
+
+Checked: Crossref record of the DOI, 1 Dec 2026
+
+Used in:
+
+- `docs/design/salt-wedge.md:208`: Cenedese and Adduce's law (2010, ref:cenedese2010; quoted as Krvavica et al.'s eq. 31, p. 18) is a candidate once its C(Re) is read. The Ellison-Turner form is not used until an open source states it 
+- `docs/design/salt-wedge.md:637`: ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read).
 
 ## cencoos
 
@@ -1290,8 +1305,8 @@ Checked: Crossref record of the DOI, 30 Nov 2026; the full text read from TU Del
 
 Used in:
 
-- `docs/design/salt-wedge.md:27`: It moves with the tide.** On 11 Apr 2006, with the Rhine at about 4000 m³/s, the 2 psu salt reached 11 km from Hoek van Holland near the bed and 2 km near the surface at low-water slack, and 20 km and
-- `docs/design/salt-wedge.md:413`: ref:denijs2011: de Nijs, Pietrzak and Winterwerp, 2011, the Rotterdam Waterway's wedge surveyed.
+- `docs/design/salt-wedge.md:54`: It moves with the tide.** On 11 Apr 2006, with the Rhine at about 4000 m³/s, the 2 psu salt reached 11 km from Hoek van Holland near the bed and 2 km near the surface at low-water slack, and 20 km and
+- `docs/design/salt-wedge.md:634`: ref:denijs2011: de Nijs, Pietrzak and Winterwerp, 2011, the Rotterdam Waterway's wedge surveyed.
 
 ## delong1997fourpt
 
@@ -1428,14 +1443,14 @@ Used in:
 
 Ellison, T. H., and Turner, J. S. (1959). Turbulent entrainment in stratified flows. Journal of Fluid Mechanics 6(3), 423-448. https://doi.org/10.1017/S0022112059000738
 
-*Entrainment across a density interface as a function of a Richardson number: a candidate form for the wedge's entrainment law. Not read: behind a paywall.*
+*Entrainment across a density interface as a function of a Richardson number: a candidate form for the wedge's entrainment law. Not obtainable: the owner tried, 1 Dec 2026.*
 
 Checked: Crossref record of the DOI, 30 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:128`: Laws that depend on the layers' Richardson or Froude number are candidates once read: Ellison and Turner (1959, ref:ellison1959), and Arita and Jirka (1987, ref:arita1987), whose part I is titled for 
-- `docs/design/salt-wedge.md:414`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read).
+- `docs/design/salt-wedge.md:156`: Laws that depend on the layers' Richardson, Froude or Reynolds numbers are candidates, scored beside the constants (section 4a). Ellison and Turner (1959, ref:ellison1959) and Arita and Jirka (1987, r
+- `docs/design/salt-wedge.md:635`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable).
 
 ## etkin2007
 
@@ -1531,9 +1546,10 @@ Checked: USGS Publications Warehouse record (DOI, authors, 1975) and the full te
 
 Used in:
 
-- `docs/design/salt-wedge.md:36`: Hugo B. Fischer's model of the Duwamish estuary (USGS Professional Paper 917, Part I, ref:fischer1975pp917) is a transport model on an assumed flow. In his words, "no attempt has been made to solve th
-- `docs/design/salt-wedge.md:125`: | `entrainment-velocity` | w_e = E \|Δu\| | E fitted; the Duwamish's w_e was 9e-6 to 3e-5 m/s (Part II, p. 17) | ref:fischer1975pp917 |
-- `docs/design/salt-wedge.md:408`: ref:fischer1975pp917: Fischer (Part I) and Stoner, Haushild and McConnell (Part II), 1975, USGS Professional Paper 917.
+- `crates/fdmr-math/src/layered.rs:30`: ref:fischer1975pp917, eq. 1). An exchange velocity `k_s` moves salt both
+- `docs/design/salt-wedge.md:63`: Hugo B. Fischer's model of the Duwamish estuary (USGS Professional Paper 917, Part I, ref:fischer1975pp917) is a transport model on an assumed flow. In his words, "no attempt has been made to solve th
+- `docs/design/salt-wedge.md:153`: | `entrainment-velocity` | w_e = E \|Δu\| | E fitted; the Duwamish's w_e was 9e-6 to 3e-5 m/s (Part II, p. 17) | ref:fischer1975pp917 |
+- `docs/design/salt-wedge.md:629`: ref:fischer1975pp917: Fischer (Part I) and Stoner, Haushild and McConnell (Part II), 1975, USGS Professional Paper 917.
 
 ## fischer1979
 
@@ -1669,6 +1685,20 @@ Checked: Each block's data catalog page and zip (HTTP 200, size), 29 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/seabed.toml:73`: ref = "csmp_ds781"  # ref:csmp_ds781
+
+## grubert1990
+
+Grubert, J. P. (1990). Interfacial mixing in estuaries and fjords. Journal of Hydraulic Engineering 116(2), 176-195. https://doi.org/10.1061/(ASCE)0733-9429(1990)116:2(176)
+
+*Entrainment E = 2.4 Ri*^(-3/2) Ri^(1/2) (3.5 < Ri < 20), and a shear layer critical below Riδ = 1.2, used only as Krvavica et al. 2016 quote them (pp. 4 and 19, ref:krvavica2016efm). Not read.*
+
+Checked: Crossref record of the DOI, 1 Dec 2026
+
+Used in:
+
+- `docs/design/salt-wedge.md:197`: | Grubert 1990 (ref:grubert1990), as quoted in Krvavica et al. 2016, p. 19 | E = 2.4 λ^(3/2)/Ri, λ = (2λi + λb)/2, valid 3.5 < Ri < 20 | half the observed E (median ratio 0.51); no skill in log E |
+- `docs/design/salt-wedge.md:637`: ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read).
+- `tools/validation/salt_wedge/rjecina.py:9`: Grubert** (1990, ref:grubert1990, as quoted in Krvavica et al. 2016, p. 19):
 
 ## gundlach1987
 
@@ -1809,6 +1839,19 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:307`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
 - `regions/sf-bay-delta/fishing.toml:69`: migration_months = [11, 12, 1, 2, 3, 4, 5]   # fresh water scores higher: the spawning run (Heublein et al. 2017, ref:heublein2017, pp. 12, 26)
+
+## holleman2016
+
+Holleman, R. C., Geyer, W. R., and Ralston, D. K. (2016). Stratified turbulence and mixing efficiency in a salt wedge estuary. Journal of Physical Oceanography 46(6), 1769-1783. https://doi.org/10.1175/JPO-D-15-0193.1
+
+*The Connecticut River's wedge on the ebb: a mid-water mixing layer at a median gradient Richardson number of 0.25 and a mean flux Richardson number of 0.23 (the abstract).*
+
+Checked: Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026
+
+Used in:
+
+- `docs/design/salt-wedge.md:220`: a marginal-stability closure, setting δ so that g' δ/Δu² ≈ 0.25 while mixing is active. In the Connecticut River's ebb mixing layer, the median gradient Richardson number was 0.25 (Holleman, Geyer and
+- `docs/design/salt-wedge.md:639`: ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing.
 
 ## ecostress_lst
 
@@ -2061,6 +2104,21 @@ Used in:
 - `tools/validation/solver/README.md:403`: The map.** UC Davis CSTARS's July 2021 classification of the Delta from airborne imaging spectroscopy (ref:khanna2025delta): 2 m pixels, one class for submerged aquatic vegetation (SAV), 90.6% overall
 - `tools/validation/solver/vegetation.py:3`: maps of the Delta from airborne imaging spectroscopy (ref:khanna2025delta).
 
+## knmi_uurgegevens
+
+Koninklijk Nederlands Meteorologisch Instituut (KNMI) (2026). Uurgegevens van het weer in Nederland (hourly weather observations), by station. KNMI Daggegevens service; open data. https://www.daggegevens.knmi.nl/klimatologie/uurgegevens
+
+*Wind for the salt wedge's top layer (#179): DD, where the wind blows from over the hour's last 10 minutes, and FH, the hour's mean speed in 0.1 m/s; hour HH ends at HH:00 UT. Station 330 Hoek van Holland, its anemometer 11.9 m up (the service's header).*
+
+Checked: The service's header lines read and live requests made, 1 Dec 2026
+
+Used in:
+
+- `docs/design/salt-wedge.md:145`: The wind** pushes the top layer: τ_w = ρ_air C_D |W| W along the channel, with Wu's drag coefficient, C_D = (0.8 + 0.065 W) × 10⁻³ (1982, ref:wu1982wind), as the flooded-area block takes it (`fdmr_mat
+- `docs/design/salt-wedge.md:640`: ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag.
+- `python/fdmr_adapters/knmi.py:5`: The service (ref:knmi_uurgegevens) takes a form POST, no key:
+- `tools/validation/salt_wedge/experiment.py:18`: Hoek van Holland (station 330, ref:knmi_uurgegevens). Chloride is carried as
+
 ## krvavica2017
 
 Krvavica, N., Kožar, I., Travaš, V., and Ožanić, N. (2017). Numerical modelling of two-layer shallow water flow in microtidal salt-wedge estuaries: Finite volume solver and field validation. Journal of Hydrology and Hydromechanics 65(1), 49-59. https://doi.org/10.1515/johh-2016-0039
@@ -2071,9 +2129,27 @@ Checked: Crossref record of the DOI, 30 Nov 2026; the full text read from the pu
 
 Used in:
 
-- `docs/design/salt-wedge.md:63`: Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer
-- `docs/design/salt-wedge.md:124`: | `interfacial-quadratic-stress` | τ_i = ρ1 c_i \|Δu\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |
-- `docs/design/salt-wedge.md:410`: ref:krvavica2017: Krvavica, Kožar, Travaš and Ožanić, 2017, the two-layer finite-volume solver and the Rječina.
+- `crates/fdmr-math/src/layered.rs:8`: channels of irregular section as Krvavica et al. (2017, ref:krvavica2017,
+- `docs/design/salt-wedge.md:90`: Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer
+- `docs/design/salt-wedge.md:152`: | `interfacial-quadratic-stress` | τ_i = ρ1 c_i \|Δu\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |
+- `docs/design/salt-wedge.md:631`: ref:krvavica2017: Krvavica, Kožar, Travaš and Ožanić, 2017, the two-layer finite-volume solver and the Rječina.
+
+## krvavica2016efm
+
+Krvavica, N., Travaš, V., and Ožanić, N. (2016). A field study of interfacial friction and entrainment in a microtidal salt-wedge estuary. Environmental Fluid Mechanics 16(6), 1223-1246. https://doi.org/10.1007/s10652-016-9480-1
+
+*The Rječina's arrested wedge, 22 steady surveys (Tables 1-2, pp. 13 and 16; transcribed as tools/validation/salt_wedge/rjecina_tables.json). The two-layer equations in irregular sections with entrainment (eqs. 15-21, pp. 9-10); Schijf and Schönfeld's length (eq. 27, p. 12) and its overprediction of field wedges (p. 14); Arita and Jirka's friction law (eqs. 29-30, p. 15) and Grubert's entrainment law (p. 19), as quoted; their fits E ∝ Ri^-2 λ^(5/2) (eq. 32, p. 20) and λi ∝ (Re Ri³)^0.9 (eq. 33, p. 21); field λi of other estuaries (p. 22); the call for multilayer models (p. 24).*
+
+Checked: Crossref record of the DOI, 1 Dec 2026; read from the paper's pages as the owner supplied them, 1 Dec 2026
+
+Used in:
+
+- `docs/design/salt-wedge.md:158`: Entrainment's momentum.** Krvavica et al. (2016, eqs. 17-18, p. 9-10, ref:krvavica2016efm) print +w_e u1 B_i in the upper layer's momentum and −w_e u2 B_i in the lower's, so the pair is not conserved 
+- `docs/design/salt-wedge.md:170`: What the analytic and laboratory checks can and cannot show.** Krvavica et al. (2016, ref:krvavica2016efm) studied the Rječina's wedge in 22 steady surveys:
+- `docs/design/salt-wedge.md:636`: ref:krvavica2016efm: Krvavica, Travaš and Ožanić, 2016, the Rječina's friction and entrainment, and the laws quoted from it.
+- `tools/validation/salt_wedge/README.md:55`: `rjecina.py` refits and scores the candidate interfacial-friction and entrainment laws (the design's section 4a) against Krvavica, Travaš and Ožanić's 22 steady surveys of the Rječina's wedge (2016, r
+- `tools/validation/salt_wedge/experiment.py:88`: friction from the field values Krvavica et al. 2016 gather (p. 22, ref:krvavica2016efm):
+- `tools/validation/salt_wedge/rjecina.py:3`: (ref:krvavica2016efm), Table 1 (p. 13: 22 steady surveys, observed) and Table
 
 ## krvavica2018roe
 
@@ -2085,8 +2161,7 @@ Checked: Crossref record of the DOI, 30 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:249`: Its Roe matrix is decomposed numerically at each face (4 by 4). A closed form exists (Krvavica, Tuhtan and Jelenić 2018, ref:krvavica2018roe, not read) if that proves slow.
-- `docs/design/salt-wedge.md:412`: ref:krvavica2018roe: Krvavica, Tuhtan and Jelenić, 2018, a closed-form Roe matrix (not read).
+- `docs/design/salt-wedge.md:633`: ref:krvavica2018roe: Krvavica, Tuhtan and Jelenić, 2018, a closed-form Roe matrix (not read).
 
 ## kundu1976
 
@@ -2244,6 +2319,19 @@ Checked: Read 28 Nov 2026: slide 27, Issues Remaining
 Used in:
 
 - `tools/validation/experiments/results.md:199`: Why the circulation can't form.** DSM2 takes the flow through each opening of a reservoir as Q = C √(2g Δh), with C = COEF_IN for flow into it and COEF_OUT for flow out (hydrolib/reservoirs.f90). With
+
+## macdonald2004
+
+MacDonald, D. G., and Geyer, W. R. (2004). Turbulent energy production and entrainment at a highly stratified estuarine front. Journal of Geophysical Research: Oceans 109(C5). https://doi.org/10.1029/2003JC002094
+
+*The Fraser's wedge, a macrotidal salt wedge; its interfacial friction of 5e-4 is used as Krvavica et al. 2016 quote it (p. 22, ref:krvavica2016efm). The abstract read; the value not checked in the paper.*
+
+Checked: Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026
+
+Used in:
+
+- `docs/design/salt-wedge.md:184`: | Fraser (macrotidal) | 5e-4 | MacDonald and Geyer 2004 (ref:macdonald2004), as quoted in Krvavica et al. 2016, p. 22 |
+- `docs/design/salt-wedge.md:638`: ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model.
 
 ## macwilliams2016
 
@@ -3252,6 +3340,20 @@ Used in:
 
 - `regions/sf-bay-delta/offshore_sources.toml:20`: technical reports (ref:schmalz2014; ref:peng2014). The notice names Foreman's
 
+## ralston2017mixing
+
+Ralston, D. K., Cowles, G. W., Geyer, W. R., and Holleman, R. C. (2017). Turbulent and numerical mixing in a salt wedge estuary: Dependence on grid resolution, bottom roughness, and turbulence closure. Journal of Geophysical Research: Oceans 122(1), 692-712. https://doi.org/10.1002/2016JC011738
+
+*In a 3D model of the Connecticut River's wedge, numerical mixing was about half to two thirds of the total mixing, and more on a coarser grid (the abstract).*
+
+Checked: Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026
+
+Used in:
+
+- `crates/fdmr-math/src/layered/tests.rs:316`: ref:ralston2017mixing): with entrainment and exchange off, a tide
+- `docs/design/salt-wedge.md:224`: Numerical mixing.** In a 3D model of the Connecticut River's wedge, numerical mixing was half to two thirds of the total (Ralston et al. 2017, ref:ralston2017mixing, abstract). The block carries salt 
+- `docs/design/salt-wedge.md:639`: ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing.
+
 ## rath2025salt
 
 Rath, J. S., Hutton, P. H., and Roy, S. B. (2025). An Approach to Improve Land-Water Salt Flux Modeling in the San Francisco Estuary. Water 17(15), 2278 (MDPI). https://doi.org/10.3390/w17152278
@@ -3325,8 +3427,8 @@ Checked: Read by fdmr_adapters.rws_bathymetry for the Rhine-Meuse tidal network'
 
 Used in:
 
-- `docs/design/salt-wedge.md:23`: The Nieuwe Waterweg runs 16.9 km from Hoek van Holland to Botlek, where the Oude Maas leaves it; the Nieuwe Maas runs on 23.5 km to Kinderdijk. In our network (`regions/rhine-meuse/tidal.json`, Rijksw
-- `docs/design/salt-wedge.md:417`: ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.
+- `docs/design/salt-wedge.md:50`: The Nieuwe Waterweg runs 16.9 km from Hoek van Holland to Botlek, where the Oude Maas leaves it; the Nieuwe Maas runs on 23.5 km to Kinderdijk. In our network (`regions/rhine-meuse/tidal.json`, Rijksw
+- `docs/design/salt-wedge.md:643`: ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.
 - `python/fdmr_adapters/rws_bathymetry.py:14`: References: ref:rws_bodemhoogte (references.toml).
 - `regions/rhine-meuse/blocks/tidal.toml:21`: network = { file = "tidal.toml", at = "network", source = ["ref:pdok_nwb_vaarwegen", "ref:rws_bodemhoogte"] }
 - `regions/rhine-meuse/blocks/tidal.toml:22`: sections = { file = "tidal.json", source = "ref:rws_bodemhoogte", note = "each channel's line and its cross-sections, built by fdmr_runner.network_build" }
@@ -3341,8 +3443,8 @@ Checked: The API's OpenAPI description read and live requests made, 26 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:346`: All of it is Rijkswaterstaat's, public and keyless, through the WaterWebservices API (DDAPI 2.0, ref:rws_ddapi), the same service the model reads live.
-- `docs/design/salt-wedge.md:417`: ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.
+- `docs/design/salt-wedge.md:558`: All of it is Rijkswaterstaat's, public and keyless, through the WaterWebservices API (DDAPI 2.0, ref:rws_ddapi), the same service the model reads live.
+- `docs/design/salt-wedge.md:643`: ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.
 - `python/fdmr_adapters/rws.py:30`: References: ref:rws_ddapi (references.toml).
 - `regions/rhine-meuse/blocks/bovenrijn.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=bovenrijn]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/blocks/ijssel.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=ijssel]", source = "ref:rws_ddapi" }
@@ -3358,7 +3460,7 @@ Used in:
 - `tools/validation/checks.toml:67`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
 - `tools/validation/checks.toml:79`: data = "Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)"
 - `tools/validation/rhine_meuse_tidal/check.py:22`: are read from Rijkswaterstaat's API (ref:rws_ddapi) and kept in --cache.
-- `tools/validation/salt_wedge/README.md:3`: The data the two-layer salt-wedge block (`docs/design/salt-wedge.md`) is to be tested against: Rijkswaterstaat's chloride and conductivity at fixed sensors set at several levels, read from its WaterWe
+- `tools/validation/salt_wedge/README.md:5`: The data the two-layer salt-wedge block (`docs/design/salt-wedge.md`) is to be tested against: Rijkswaterstaat's chloride and conductivity at fixed sensors set at several levels, read from its WaterWe
 - `tools/validation/salt_wedge/profiles.py:6`: ref:rws_ddapi), no key:
 - `tools/validation/salt_wedge/profiles.py:50`: MET = timezone(timedelta(hours=1))  # the API's fixed +01:00 (ref:rws_ddapi)
 
@@ -3448,13 +3550,13 @@ Used in:
 
 Sargent, F. E., and Jirka, G. H. (1987). Experiments on saline wedge. Journal of Hydraulic Engineering 113(10), 1307-1323. https://doi.org/10.1061/(ASCE)0733-9429(1987)113:10(1307)
 
-*Laboratory arrested wedges, a candidate check on the block's wedge lengths. Not read: behind a paywall.*
+*Laboratory arrested wedges, a candidate check on the block's wedge lengths. Not obtainable: the owner tried, 1 Dec 2026.*
 
 Checked: Crossref record of the DOI, 30 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:414`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read).
+- `docs/design/salt-wedge.md:635`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable).
 
 ## schacter2021
 
@@ -3495,10 +3597,11 @@ Checked: Full text read from TU Delft's repository copy (pages 321-333 of the pr
 
 Used in:
 
-- `docs/design/salt-wedge.md:28`: It is not always a sharp wedge.** Schijf and Schönfeld, writing at Rijkswaterstaat, found Dutch tidal rivers' wedges to have "inclined isohalinic surfaces, but without the sharp separation of salt and
-- `docs/design/salt-wedge.md:53`: Rijkswaterstaat's theory of two sharply separated layers (ref:schijf1953):
-- `docs/design/salt-wedge.md:124`: | `interfacial-quadratic-stress` | τ_i = ρ1 c_i \|Δu\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |
-- `docs/design/salt-wedge.md:409`: ref:schijf1953: Schijf and Schönfeld, 1953, Rijkswaterstaat's two-layer theory.
+- `crates/fdmr-math/src/layered.rs:7`: Schijf and Schönfeld (1953, ref:schijf1953, p. 322) carried to N layers, in
+- `docs/design/salt-wedge.md:55`: It is not always a sharp wedge.** Schijf and Schönfeld, writing at Rijkswaterstaat, found Dutch tidal rivers' wedges to have "inclined isohalinic surfaces, but without the sharp separation of salt and
+- `docs/design/salt-wedge.md:80`: Rijkswaterstaat's theory of two sharply separated layers (ref:schijf1953):
+- `docs/design/salt-wedge.md:152`: | `interfacial-quadratic-stress` | τ_i = ρ1 c_i \|Δu\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |
+- `docs/design/salt-wedge.md:630`: ref:schijf1953: Schijf and Schönfeld, 1953, Rijkswaterstaat's two-layer theory.
 
 ## schism_vegetation
 
@@ -3712,8 +3815,7 @@ Checked: Citation from Crossref's record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:251`: The salt in each layer is advected on the layer's own face fluxes. The scheme is the network's transport scheme: flux-limited (van Leer's limiter in Sweby's form, ref:vanleer1974, ref:sweby1984) with 
-- `docs/design/salt-wedge.md:416`: ref:vanleer1974, ref:sweby1984: the flux limiter.
+- `docs/design/salt-wedge.md:642`: ref:vanleer1974, ref:sweby1984: the flux limiter.
 - `python/fdmr_plugins/registry.py:145`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
 - `python/fdmr_plugins/transport/__init__.py:22`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 
@@ -3741,6 +3843,32 @@ Checked: DataCite record of the DOI and NASA CMR collection SWOT_L2_HR_RiverSP_2
 Used in:
 
 - `python/fdmr_adapters/swot.py:10`: References: ref:swot_riversp (references.toml).
+
+## sorgard1991
+
+Sørgård, E. (1991). A numerical, three-layered, stationary salt wedge model. Journal of Geophysical Research: Oceans 96(C7), 12739-12754. https://doi.org/10.1029/91JC00846
+
+*Three layers: a fresh upper layer, a homogeneous saline lower layer, and a mixing layer between them that thickens seaward; wind, interfacial, bed and wall stress; the interfacial stress had to be lowered when the mixing layer was included (the abstract). The prior art of the three-layer form.*
+
+Checked: Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026
+
+Used in:
+
+- `docs/design/salt-wedge.md:212`: That three-layer model is Sørgård's (1991, ref:sorgard1991): a fresh upper layer, a homogeneous saline lower layer and a mixing layer between them that thickens seaward, with wind, interfacial, bed an
+- `docs/design/salt-wedge.md:638`: ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model.
+
+## sorgard1990
+
+Sørgård, E., Martinsen, T., and Aas, E. (1990). Drag coefficient at a stationary salt wedge. Journal of Geophysical Research: Oceans 95(C5), 7337-7345. https://doi.org/10.1029/JC095iC05p07337
+
+*The Glomma's wedge: an interfacial drag coefficient of 1.1e-4 to 2.7e-4 by fitting two-layer profiles, (4.2 ± 1.4)e-4 from measured Reynolds stress, and 2-7e-3 defined on the velocity relative to the sliding interface (the abstract).*
+
+Checked: Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026
+
+Used in:
+
+- `docs/design/salt-wedge.md:183`: | Glomma | 1.1e-4 to 2.7e-4 (profile fits); (4.2 ± 1.4)e-4 (Reynolds stress) | Sørgård, Martinsen and Aas 1990, abstract (ref:sorgard1990) |
+- `docs/design/salt-wedge.md:638`: ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model.
 
 ## tva1972
 
@@ -4027,9 +4155,11 @@ Checked: UNESDOC's record of the report (series 36, 1981), 26 Nov 2026; the full
 
 Used in:
 
+- `crates/fdmr-math/src/layered.rs:22`: ref:unesco1981). A layer is pushed by the difference in pressure between
+- `crates/fdmr-math/src/layered.rs:71`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
-- `docs/design/salt-wedge.md:75`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
-- `docs/design/salt-wedge.md:415`: ref:unesco1981: the equation of state.
+- `docs/design/salt-wedge.md:102`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
+- `docs/design/salt-wedge.md:641`: ref:unesco1981: the equation of state.
 - `python/fdmr_plugins/registry.py:323`: "salinity-from-conductance": [Maths("pss-78", "Practical salinity from specific conductance", "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
 
 ## uc_coststudies_delta
@@ -4162,8 +4292,7 @@ Checked: Citation from Crossref's record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:251`: The salt in each layer is advected on the layer's own face fluxes. The scheme is the network's transport scheme: flux-limited (van Leer's limiter in Sweby's form, ref:vanleer1974, ref:sweby1984) with 
-- `docs/design/salt-wedge.md:416`: ref:vanleer1974, ref:sweby1984: the flux limiter.
+- `docs/design/salt-wedge.md:642`: ref:vanleer1974, ref:sweby1984: the flux limiter.
 - `python/fdmr_plugins/registry.py:145`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
 - `python/fdmr_plugins/transport/__init__.py:21`: and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited
 - `python/fdmr_plugins/transport/__init__.py:130`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
@@ -4378,8 +4507,24 @@ Checked: Crossref record of the DOI; the abstract gives C10 = (0.8 + 0.065 U10) 
 
 Used in:
 
+- `crates/fdmr-math/src/layered.rs:38`: with the drag coefficient of Wu (1982, ref:wu1982wind), as the flooded
 - `crates/fdmr-math/src/shallow2d.rs:19`: drag coefficient of Wu (1982, ref:wu1982wind).
+- `docs/design/salt-wedge.md:145`: The wind** pushes the top layer: τ_w = ρ_air C_D |W| W along the channel, with Wu's drag coefficient, C_D = (0.8 + 0.065 W) × 10⁻³ (1982, ref:wu1982wind), as the flooded-area block takes it (`fdmr_mat
+- `docs/design/salt-wedge.md:640`: ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag.
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
+
+## yang2019wedge
+
+Yang, A. J. K., Tedford, E. W., and Lawrence, G. A. (2019). The spatial evolution of velocity and density profiles in an arrested salt wedge. Theoretical and Applied Mechanics Letters 9(6), 403-408. https://doi.org/10.1016/j.taml.2019.06.005
+
+*A laboratory arrested wedge: the centre of the shear layer lies above the density interface, the offset shrinking downstream (the abstract). Open access.*
+
+Checked: Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026
+
+Used in:
+
+- `docs/design/salt-wedge.md:213`: In the laboratory, the centre of the shear layer lies above the density interface, the offset shrinking downstream (Yang, Tedford and Lawrence 2019, ref:yang2019wedge, abstract).
+- `docs/design/salt-wedge.md:639`: ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing.
 
 ## zelenke2012
 
