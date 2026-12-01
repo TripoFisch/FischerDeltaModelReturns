@@ -976,11 +976,27 @@ Every number the model is set with: in each region's settings and among the mode
 
 | Where | Setting | Value | Note and source |
 | --- | --- | --- | --- |
-| | **`area[1]`** | | McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and Snodgrass Slough: ground near 0 to 1.8 m NAVD88 in 3DEP, ringed by levees of 4 to 5 m but for its north-east corner, lowered so the Mokelumne's floods spill in (3DEP shows the ground there at 1.2 to 1.7 m, straight to the water). The radar (OPERA DSWx-S1) sees about three quarters of it as water on every pass, dry autumn included: since its restoration it is tidal open water all year, and DWR's grid has no water there (tools/validation/flooded_ground/README.md). |
-| [24](../regions/sf-bay-delta/ground.toml#L24) | `area[1]`<br>`seed` | `[-121.485, 38.245]` |  |
-| [25](../regions/sf-bay-delta/ground.toml#L25) | `area[1]`<br>`top` | `2.0` |  |
-| [27](../regions/sf-bay-delta/ground.toml#L27) | `area[1]`<br>`dx` | `100.0` |  |
-| [28](../regions/sf-bay-delta/ground.toml#L28) | `area[1]`<br>`manning` | `0.035` |  |
+| [27](../regions/sf-bay-delta/ground.toml#L27) | `width_level` | `1.46` | m NAVD88: the level DWR's channel widths are read at when built from the study's sections (--study): Benson's Ferry's mean stage over the dry autumn of 2024, 1 September to 30 November, 1.46 m (CDEC BEN hourly, [cdec](references.md#cdec), read 30 Nov 2026). The widths only choose each bank face's nearer channel end. |
+| | **`area[1]`** | | McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and Snodgrass Slough. In 3DEP's lidar (CA_Sacramento_2017, flown January 2018, and CA_FEMALevee_D23, June 2023) it is fields at about 0 to 2 m NAVD88 within whole levees, crests 3.4 to 7.3 m (#164; #125's lowered north-east corner was 3DEP's ground fetched stretched). The radar (OPERA DSWx-S1) sees about three quarters of it as water on every pass, dry autumn included, and DWR's grid has no water there: which is the tract now is #163's (tools/validation/flooded_ground/README.md). |
+| [38](../regions/sf-bay-delta/ground.toml#L38) | `area[1]`<br>`seed` | `[-121.485, 38.245]` |  |
+| [39](../regions/sf-bay-delta/ground.toml#L39) | `area[1]`<br>`top` | `2.0` |  |
+| [41](../regions/sf-bay-delta/ground.toml#L41) | `area[1]`<br>`dx` | `100.0` |  |
+| [42](../regions/sf-bay-delta/ground.toml#L42) | `area[1]`<br>`manning` | `0.035` |  |
+| | **`area[2]`** | | New Hope Tract: between the Mokelumne below the Cosumnes (north), its South Fork (west), DWR's channel 350 (south) and Interstate 5 (east). |
+| [58](../regions/sf-bay-delta/ground.toml#L58) | `area[2]`<br>`seed` | `[-121.465, 38.225]` |  |
+| [59](../regions/sf-bay-delta/ground.toml#L59) | `area[2]`<br>`top` | `3.0` |  |
+| [61](../regions/sf-bay-delta/ground.toml#L61) | `area[2]`<br>`dx` | `100.0` |  |
+| [62](../regions/sf-bay-delta/ground.toml#L62) | `area[2]`<br>`manning` | `0.035` |  |
+| | **`area[3]`** | | The ground north of the Mokelumne below the Cosumnes, between it, DWR's channels 552 and 553 (north) and Interstate 5 (east). |
+| [69](../regions/sf-bay-delta/ground.toml#L69) | `area[3]`<br>`seed` | `[-121.455, 38.268]` |  |
+| [70](../regions/sf-bay-delta/ground.toml#L70) | `area[3]`<br>`top` | `3.0` |  |
+| [72](../regions/sf-bay-delta/ground.toml#L72) | `area[3]`<br>`dx` | `100.0` |  |
+| [73](../regions/sf-bay-delta/ground.toml#L73) | `area[3]`<br>`manning` | `0.035` |  |
+| | **`area[4]`** | | The ground west of Snodgrass Slough, between it and the Sacramento River. |
+| [79](../regions/sf-bay-delta/ground.toml#L79) | `area[4]`<br>`seed` | `[-121.512, 38.256]` |  |
+| [80](../regions/sf-bay-delta/ground.toml#L80) | `area[4]`<br>`top` | `3.0` |  |
+| [82](../regions/sf-bay-delta/ground.toml#L82) | `area[4]`<br>`dx` | `100.0` |  |
+| [83](../regions/sf-bay-delta/ground.toml#L83) | `area[4]`<br>`manning` | `0.035` |  |
 
 ### islands.toml
 
@@ -1170,6 +1186,19 @@ Every number the model is set with: in each region's settings and among the mode
 | [1143](../regions/sf-bay-delta/region.toml#L1143) | `schedule`<br>`nightly.minute` | `5` |  |
 | [1143](../regions/sf-bay-delta/region.toml#L1143) | `schedule`<br>`nightly.hours` | `[8]` |  |
 
+### river_channels.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [25](../regions/sf-bay-delta/river_channels.toml#L25) | `river[1]`<br>`from_m` | `6900.0` | m along the line from Michigan Bar, the gauge the inflow is measured at: the channel starts where the bed (3DEP, as built 1 Dec 2026) first falls a steady 1 m in a km over the next 3 km. Above, it falls 2 to 6 m in a km, steep enough for the flow to run supercritical, which our solver does not carry; Michigan Bar's flow enters at 6.9 km as measured, its wave about an hour early (6.9 km at 2 to 3 m/s, against the two days at issue). |
+| [26](../regions/sf-bay-delta/river_channels.toml#L26) | `river[1]`<br>`dx_m` | `1000.0` | m between computational points (FDMR's choice: as DWR's channels' points are spaced, up to 5000 ft) |
+| [27](../regions/sf-bay-delta/river_channels.toml#L27) | `river[1]`<br>`half_m` | `2500.0` | m each side of the line a transect reaches (FDMR's choice: past the valley's floor below Highway 99 in 3DEP) |
+| [28](../regions/sf-bay-delta/river_channels.toml#L28) | `river[1]`<br>`step_m` | `3.0` | m between a transect's samples (about the ground's 3.3 m cells) |
+| [29](../regions/sf-bay-delta/river_channels.toml#L29) | `river[1]`<br>`depth_m` | `12.0` | m over the bed a section is tabled to (FDMR's choice: above the highest stage at McConnell, 49.9 ft NAVD88 in NWPS, over the bed there) |
+| [31](../regions/sf-bay-delta/river_channels.toml#L31) | `river[1]`<br>`own_channels` | `[549]` | DWR's channel lines that are this river's own (549: node 446 to 257), not another river's |
+| [33](../regions/sf-bay-delta/river_channels.toml#L33) | `river[1]`<br>`manning` | `0.05` | m along the line from Michigan Bar, the gauge the inflow is measured at: the channel starts where the bed (3DEP, as built 1 Dec 2026) first falls a steady 1 m in a km over the next 3 km. Above, it falls 2 to 6 m in a km, steep enough for the flow to run supercritical, which our solver does not carry; Michigan Bar's flow enters at 6.9 km as measured, its wave about an hour early (6.9 km at 2 to 3 m/s, against the two days at issue). |
+| [41](../regions/sf-bay-delta/river_channels.toml#L41) | `river[1]`<br>`tide_m` | `1.77` | m NAVD88: the tide's reach at the river's mouth, Benson's Ferry's mean daily high water over the dry autumn of 2024, 1 September to 30 November (CDEC BEN hourly, [cdec](references.md#cdec), read 30 Nov 2026; mean daily low 1.13 m). 3DEP reads water as its surface where it was flown: a point whose ground is at or below this is tidal water, and below it the channel is DWR's own surveyed section at node 446 (channel 549's end). |
+
 ### seabed.toml
 
 | Where | Setting | Value | Note and source |
@@ -1341,7 +1370,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/geometry.py:44](../python/fdmr_runner/geometry.py#L44) | `JOIN_TRACE_KM` | `400` | how far downstream a tributary is traced to find where it joins, km |
 | [python/fdmr_runner/geometry.py:45](../python/fdmr_runner/geometry.py#L45) | `JOIN_AFTER_M` | `500` | a tributary joins no nearer its own start than this, m |
 | [python/fdmr_runner/geometry.py:46](../python/fdmr_runner/geometry.py#L46) | `JOIN_WITHIN_M` | `150` | it joins where it comes within this of the reach's centreline, m |
-| [python/fdmr_runner/ground_build.py:25](../python/fdmr_runner/ground_build.py#L25) | `CELL_DEG` | `0.0001` | ground cells, degrees of latitude (about 11 m), the ground under each block cell and bank |
+| [python/fdmr_runner/ground_build.py:33](../python/fdmr_runner/ground_build.py#L33) | `CELL_DEG` | `0.00003` | Ground cells, degrees of latitude (about 3.3 m), the ground under each block cell and bank. A levee's crest is a few metres wide: on 11 m cells (0.0001) four of New Hope Tract's crests read 0.8 to 1.4 m below 3DEP's own at 1 m, on 3.3 m cells within 0.05 m (checked 30 Nov 2026 at 38.206 N 121.48 W, 38.1955 N, 38.200 N and 121.44 W). |
 | [python/fdmr_runner/handoff.py:43](../python/fdmr_runner/handoff.py#L43) | `STEP_DEG` | `0.0002` | sample channel lines about every 20 m to find where they enter the mesh |
 | [python/fdmr_runner/land.py:36](../python/fdmr_runner/land.py#L36) | `MATCH_S` | `600` | a band and its airport count as the same pass within this |
 | [python/fdmr_runner/land.py:37](../python/fdmr_runner/land.py#L37) | `POINT_SPACING_M` | `200.0` | centreline points kept for the bands, about this far apart |
@@ -1396,6 +1425,11 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/releases.py:36](../python/fdmr_runner/releases.py#L36) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/releases.py:39](../python/fdmr_runner/releases.py#L39) | `REPORT_AGE_DAYS` | `4` | the flood-control report and the release, daily, still used this old: a long weekend (FDMR's choice) |
 | [python/fdmr_runner/releases.py:40](../python/fdmr_runner/releases.py#L40) | `STORAGE_AGE_DAYS` | `2` | the reservoir's storage, reported hourly or daily, still used this old (FDMR's choice) |
+| [python/fdmr_runner/river_channels.py:51](../python/fdmr_runner/river_channels.py#L51) | `NEAR_M` | `60.0` | m: the bed is the lowest ground this near the line (FDMR's choice: NHDPlus lines lie within a few tens of metres of the low-flow channel here) |
+| [python/fdmr_runner/river_channels.py:52](../python/fdmr_runner/river_channels.py#L52) | `FLAT_M` | `0.01` | m: ground within this of the bed is level with it (3DEP's flattened water is level to the centimetre) |
+| [python/fdmr_runner/river_channels.py:53](../python/fdmr_runner/river_channels.py#L53) | `LEVELS` | `30` | rows in a section's table (FDMR's choice: about 0.4 m apart over 12 m) |
+| [python/fdmr_runner/river_channels.py:54](../python/fdmr_runner/river_channels.py#L54) | `CHUNK` | `1000` | the ground's cells a side asked for at once (fdmr_adapters.usgs3dep asks in tiles of its own too) |
+| [python/fdmr_runner/river_channels.py:55](../python/fdmr_runner/river_channels.py#L55) | `CELL_DEG` | `0.00003` | the ground's cells, degrees of latitude (about 3.3 m: a levee's crest reads within 0.05 m of 3DEP's at 1 m, fdmr_runner.ground_build) |
 | [python/fdmr_runner/scenario.py:36](../python/fdmr_runner/scenario.py#L36) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/schedule.py:39](../python/fdmr_runner/schedule.py#L39) | `MIN_GAP_MIN` | `5` | minutes between two regions' cycle starts |
 | [python/fdmr_runner/shadow.py:56](../python/fdmr_runner/shadow.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
@@ -1460,7 +1494,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/temperature.py:39](../python/fdmr_plugins/dsm2/temperature.py#L39) | `INHG` | `1 / 33.8639` | hPa to inches of mercury |
 | [python/fdmr_plugins/dsm2/tidefile.py:83](../python/fdmr_plugins/dsm2/tidefile.py#L83) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/flooded/__init__.py:37](../python/fdmr_plugins/flooded/__init__.py#L37) | `DROP_M` | `0.5` | m: water lies at least this below the bank passed to reach it (FDMR's choice) |
-| [python/fdmr_plugins/flooded/__init__.py:38](../python/fdmr_plugins/flooded/__init__.py#L38) | `NEAR_M` | `250.0` | m: water past a bank belongs to a channel whose mapped water is within this (FDMR's choice: DWR's grid lines lie up to about 150 m off their channels) |
+| [python/fdmr_plugins/flooded/__init__.py:38](../python/fdmr_plugins/flooded/__init__.py#L38) | `NEAR_M` | `250.0` | m: water past a bank belongs to a channel whose mapped water is within this (FDMR's choice for #125's rule, which took DWR's lines as up to 150 m off their channels: that was 3DEP's stretched ground, #164) |
+| [python/fdmr_plugins/flooded/__init__.py:39](../python/fdmr_plugins/flooded/__init__.py#L39) | `ON_LINE_M` | `50.0` | m: mapped water is the network's where a piece of it lies this near a channel's line (FDMR's choice: on true ground DWR's lines lie on their water; a pond inside a levee 80 m from the line is not the network's) |
+| [python/fdmr_plugins/flooded/__init__.py:40](../python/fdmr_plugins/flooded/__init__.py#L40) | `INTO_WATER_M` | `30.0` | m: a bank's walk goes this far into the mapped water before its crest is taken (FDMR's choice: about three 11 m ground cells, as a mapped outline may cover a levee's water side or crest) |
 | [python/fdmr_plugins/fvcom/correct.py:33](../python/fdmr_plugins/fvcom/correct.py#L33) | `MIN_H` | `0.5` | m: shoals that dry still pass a little water |
 | [python/fdmr_plugins/fvcom/extend.py:68](../python/fdmr_plugins/fvcom/extend.py#L68) | `EPOCH` | `946_684_800` | 2000-01-01T00:00Z: phases are reckoned from here |
 | [python/fdmr_plugins/fvcom/extend.py:91](../python/fdmr_plugins/fvcom/extend.py#L91) | `Q_SCALE` | `1000.0` | outflow in thousands of m3/s, so the columns are of a size |
@@ -1505,6 +1541,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/roms/fields.py:56](../python/fdmr_plugins/roms/fields.py#L56) | `FILL` | `-32768` | a packed value's mark for NaN (land, or none) |
 | [python/fdmr_plugins/roms/mesh.py:34](../python/fdmr_plugins/roms/mesh.py#L34) | `MAX_EDGE` | `1.6` | cells: a longer edge bridges land (FDMR's choice: a cell's diagonal is 1.41) |
 | [python/fdmr_plugins/roms/mesh.py:35](../python/fdmr_plugins/roms/mesh.py#L35) | `MARGIN` | `0.5` | cells: grid points nearer the join than this are left out (FDMR's choice: no slivers) |
+| [python/fdmr_plugins/tidal_network/__init__.py:20](../python/fdmr_plugins/tidal_network/__init__.py#L20) | `MIN_START_SLOPE` | `1e-4` | the least bed slope a river's start takes its uniform flow down (FDMR's choice: where its bed rises or is level) |
 | [python/fdmr_plugins/transport/__init__.py:59](../python/fdmr_plugins/transport/__init__.py#L59) | `CELL_LENGTH` | `200.0` | cuts back), as large as DWR's lambda \|u\| at 500 m. On the first week of a live run from QUAL's start (run 20261129T1222Z), Antioch read 1063, 965, 942, 936 and 930 uS/cm at 500, 300, 200, 150 and 50 m, Jersey Point 48, 24, 17, 15 and 13: 200 m is within about 1% of 50 m at Antioch, at 4.6 times 500 m's cost (150 m: 10 times). tools/validation/transport/README.md, #124. |
 | [python/fdmr_plugins/transport/__init__.py:60](../python/fdmr_plugins/transport/__init__.py#L60) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
 | [python/fdmr_plugins/transport/__init__.py:61](../python/fdmr_plugins/transport/__init__.py#L61) | `MAX_SUBSTEPS` | `400` |  |
@@ -1533,6 +1570,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/ncei_dem.py:33](../python/fdmr_adapters/ncei_dem.py#L33) | `BATCH` | `500` | points a request (FDMR's choice: the service answers 500 in a few seconds) |
 | [python/fdmr_adapters/ncei_dem.py:34](../python/fdmr_adapters/ncei_dem.py#L34) | `WORKERS` | `4` | requests at once (FDMR's choice: gentle on a shared public service) |
 | [python/fdmr_adapters/ncei_dem.py:35](../python/fdmr_adapters/ncei_dem.py#L35) | `NONE_ON_TILES` | `400` | the error code the service answers when no point of a batch is on the tiles (module docstring) |
+| [python/fdmr_adapters/nhd.py:80](../python/fdmr_adapters/nhd.py#L80) | `AREA_WATER` | `(460, 336, 312, 445, 537)` | [nhd](references.md#nhd)): StreamRiver 460, CanalDitch 336, BayInlet 312, SeaOcean 445, Area of Complex Channels 537; LakePond 390, Reservoir 436, Estuary 493. Left out: InundationArea 403 (ground flooded only at times, such as managed wetlands and fields), SwampMarsh 466 (vegetated), Wash 484, Foreshore 364 and the structures (Bridge 318, DamWeir 343, Lock Chamber 398 and the like). |
+| [python/fdmr_adapters/nhd.py:81](../python/fdmr_adapters/nhd.py#L81) | `WATERBODY_WATER` | `(390, 436, 493)` |  |
+| [python/fdmr_adapters/nhd.py:82](../python/fdmr_adapters/nhd.py#L82) | `PAGE` | `1000` | features a query asks for at once (the service's maxRecordCount is 2000, read 30 Nov 2026) |
 | [python/fdmr_adapters/nhdplus.py:17](../python/fdmr_adapters/nhdplus.py#L17) | `BATCH` | `80` | COMIDs per request: the filter goes in the URL |
 | [python/fdmr_adapters/noaa_ofs.py:48](../python/fdmr_adapters/noaa_ofs.py#L48) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_adapters/noaa_tides.py:39](../python/fdmr_adapters/noaa_tides.py#L39) | `CHUNK_DAYS` | `30` | the API serves 15-minute predictions, and 6-minute readings, a month at a time |
@@ -1549,8 +1589,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/snodas.py:38](../python/fdmr_adapters/snodas.py#L38) | `NO_DATA` | `-9999` |  |
 | [python/fdmr_adapters/units.py:22](../python/fdmr_adapters/units.py#L22) | `FT` | `0.3048` | m in an international foot, exact (1959) |
 | [python/fdmr_adapters/units.py:27](../python/fdmr_adapters/units.py#L27) | `PST` | `8 * 3600` | s that Pacific Standard Time runs behind UTC |
-| [python/fdmr_adapters/usgs3dep.py:22](../python/fdmr_adapters/usgs3dep.py#L22) | `MAX_PIXELS` | `8000` | the service's largest image side (its own maxImageWidth, read 29 Nov 2026) |
-| [python/fdmr_adapters/usgs3dep.py:23](../python/fdmr_adapters/usgs3dep.py#L23) | `NO_DATA` | `-9999.0` |  |
+| [python/fdmr_adapters/usgs3dep.py:32](../python/fdmr_adapters/usgs3dep.py#L32) | `MAX_PIXELS` | `8000` | the service's largest image side (its own maxImageWidth, read 29 Nov 2026) |
+| [python/fdmr_adapters/usgs3dep.py:33](../python/fdmr_adapters/usgs3dep.py#L33) | `TILE` | `1000` | cells a side asked for at once: an image of 4481 x 3000 failed (HTTP 500, 30 Nov 2026), and so did some of 1500 x 1500 |
+| [python/fdmr_adapters/usgs3dep.py:34](../python/fdmr_adapters/usgs3dep.py#L34) | `NO_DATA` | `-9999.0` |  |
 | [crates/fdmr-compute/src/lib.rs:31](../crates/fdmr-compute/src/lib.rs#L31) | `MAX_DT` | `60.0` | Largest time step the engine takes, s. |
 | [crates/fdmr-compute/src/mesh/mod.rs:40](../crates/fdmr-compute/src/mesh/mod.rs#L40) | `MIN_DEPTH` | `0.1` | Water shallower than this, m, does not move parcels (dry or drying). |
 | [crates/fdmr-compute/src/network/pools.rs:98](../crates/fdmr-compute/src/network/pools.rs#L98) | `M_PER_DEG` | `111_195.0` | Metres per degree of latitude (mean Earth radius 6371 km). |

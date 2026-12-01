@@ -11,9 +11,13 @@ translates a source's inputs into it, such as DWR's DSM2 inputs
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 
 import numpy as np
+
+
+MIN_START_SLOPE = 1e-4  # the least bed slope a river's start takes its uniform flow down (FDMR's choice: where its bed rises or is level)
 
 
 @dataclass
@@ -181,6 +185,136 @@ def add_ground(net: Network, run: Run, block, name: str) -> list[str]:
     net.flooded.append(tuple(spec))
     net.flooded_names.append(name)
     return list(block.assumptions)
+
+
+def _area_perim(sec: tuple, level: float) -> tuple:
+    """A section's wetted area and perimeter at a level (its widths integrated up)."""
+    z, w, p = sec
+    if level <= z[0]:
+        return 0.0, 0.0
+    zz = [v for v in z if v < level] + [level]
+    ws, ps = _section_at(sec, zz)
+    area = sum(0.5 * (ws[k] + ws[k + 1]) * (zz[k + 1] - zz[k]) for k in range(len(zz) - 1))
+    return area, ps[-1]
+
+
+def normal_level(sec: tuple, q: float, slope: float, manning: float) -> float:
+    """The level at which a section carries `q` in uniform flow down `slope` (Manning)."""
+    lo, hi = sec[0][0], sec[0][-1] + 20.0
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        a, p = _area_perim(sec, mid)
+        carried = a * (a / p) ** (2.0 / 3.0) * math.sqrt(slope) / manning if p > 0 else 0.0
+        lo, hi = (mid, hi) if carried < q else (lo, mid)
+    return 0.5 * (lo + hi)
+
+
+def _under(sec: tuple, below: tuple) -> tuple:
+    """A section whose ground is a water surface, given a channel under it:
+    `below`'s table under the section's bed, and at each level from there up
+    the wider of the two."""
+    zb = [v for v in below[0] if v < sec[0][0]]
+    levels = zb + list(sec[0])
+    wa, pa = _section_at(sec, levels)
+    wb, pb = _section_at(below, levels)
+    return (levels, [max(a, b) for a, b in zip(wa, wb)], [max(a, b) for a, b in zip(pa, pb)])
+
+
+def add_river(net: Network, run: Run, river: dict) -> list[str]:
+    """Carry a river into a network as channels of our solver (#175): from a
+    new node at its head, where its inflow is measured, through a node at
+    each of its gauges, to the network's node it joins (`river["node"]`). The
+    node's whole inflow is moved to the head. `river`: a built river
+    (fdmr_runner.river_channels), its `reaches` in order, each with its
+    points equally spaced along it, each point's section's table (`z`, `w`,
+    `p`) and `bed`. Where a point's ground is a water surface, its bed at or
+    below the tide's reach (`river["tide_m"]`), and at the first point above
+    those, its section below that is the network's own at the node (`_under`). It starts in uniform flow at
+    its first inflow, each point at the level that carries it down the
+    bed's slope there (Manning), and no lower than the node's starting
+    level. Its nodes are ("river", reach) and ("river", reach, gauge).
+    Returns its assumptions."""
+    index = {nid: i for i, nid in enumerate(net.node_ids)}
+    if river["node"] not in index:
+        raise ValueError(f"{river['reach']}: the network has no node {river['node']}")
+    node = index[river["node"]]
+    moved = [s for n, s in run.inflow if n == node]
+    if not moved:
+        raise ValueError(f"{river['reach']}: node {river['node']} takes no inflow to move to the river's head")
+    # Below 3DEP's water surface (a point's bed at or below the tide's reach, `tide_m`), the river's
+    # channel is the network's own surveyed section where the river joins it: the deepest channel end there.
+    ends = [(c[4][0] if c[0] == node else c[4][-1]) for c in net.channels if node in (c[0], c[1])]
+    under = min(ends, key=lambda sec: sec[0][0]) if ends else None
+    tide = river.get("tide_m")
+    n = float(river["manning"])
+    q0 = max(float(moved[0][0]), 0.01)
+    # The points that take it: those whose ground is the tide's water, and the first above them, where
+    # 3DEP's ground steps down to that water: at low tide the flow would run critical over the step, which
+    # our solver does not carry.
+    pts = [pt for r in river["reaches"] for k, pt in enumerate(r["points"]) if not (k == 0 and r is not river["reaches"][0])]
+    take = set()
+    if under is not None and tide is not None:
+        tidal = [k for k, pt in enumerate(pts) if pt["bed"] <= tide and under[0][0] < pt["bed"]]
+        take = set(tidal) | ({min(tidal) - 1} if tidal and min(tidal) > 0 else set())
+    reaches, joined, k0 = [], 0, 0
+    for i, r in enumerate(river["reaches"]):
+        secs = []
+        for k, pt in enumerate(r["points"]):
+            sec = (list(pt["z"]), list(pt["w"]), list(pt["p"]))
+            if k0 + k in take and under[0][0] < pt["bed"]:
+                sec = _under(sec, under)
+                joined += 1
+            secs.append(sec)
+        reaches.append((r, secs, float(r["length_m"])))
+        k0 += len(r["points"]) - 1
+    # The start: uniform flow at the first inflow down the bed's slope over two points either side, along
+    # the whole river (a gauge's point once), no point below the one after it nor the node's starting level.
+    flat, gaps = [], []
+    for i, (_, secs, length) in enumerate(reaches):
+        for k, sec in enumerate(secs):
+            if i > 0 and k == 0:
+                continue
+            flat.append(sec)
+            if k > 0:
+                gaps.append(length / (len(secs) - 1))
+    nz, chans, els = run.initial
+    levels = []
+    for k, sec in enumerate(flat):
+        a, b = max(k - 2, 0), min(k + 2, len(flat) - 1)
+        slope = max((flat[a][0][0] - flat[b][0][0]) / sum(gaps[a:b]), MIN_START_SLOPE)
+        levels.append(normal_level(sec, q0, slope, n))
+    levels[-1] = max(levels[-1], nz[node])
+    for k in range(len(levels) - 2, -1, -1):
+        levels[k] = max(levels[k], levels[k + 1])
+    nz, chans = list(nz), list(chans)
+    up = net.nodes
+    net.nodes += 1
+    net.node_ids.append(("river", river["reach"]))
+    nz.append(levels[0])
+    run.inflow = [(up if nd == node else nd, s) for nd, s in run.inflow]
+    k = 0
+    for r, secs, length in reaches:
+        if r["to"] is None:
+            down = node
+        else:
+            down = net.nodes
+            net.nodes += 1
+            net.node_ids.append(("river", river["reach"], r["to"]))
+            nz.append(levels[k + len(secs) - 1])
+        net.channels.append((up, down, length, n, secs))
+        net.channel_ids.append(("river", river["reach"], r["to"] or river["node"]))
+        if net.midpoints:
+            net.midpoints.append([])
+        chans.append((levels[k:k + len(secs)], [q0] * len(secs)))
+        k += len(secs) - 1
+        up = down
+    run.initial = (nz, chans, els)
+    total = sum(length for _, _, length in reaches)
+    return list(river["assumptions"]) + [
+        f"{river['reach']}: the inflow at node {river['node']} enters at the river's head, {total / 1000:.1f} km upstream",
+        f"{river['reach']}: starts in uniform flow at {q0:.1f} m3/s"] + ([
+        f"{river['reach']}: {joined} points whose 3DEP ground is water within the tide's reach ({tide} m), and the first "
+        f"above them, take the network's own section at node {river['node']} below their ground"] if joined else [])
 
 
 @dataclass

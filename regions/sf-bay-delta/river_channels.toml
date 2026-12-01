@@ -1,0 +1,41 @@
+# Rivers carried into the network as channels of our own solver (#175;
+# fdmr_runner.river_channels builds them, fdmr_plugins.tidal_network.add_river
+# puts them in a network). Data only.
+#
+# DWR's Delta grid takes the Cosumnes at Michigan Bar (USGS 11335000, its
+# inflow "cosumnes", RCSM075) and puts that flow into the network at node 446,
+# 56 km downstream, at once. In March 2024 our level at Benson's Ferry peaked
+# 1.5 hours after Michigan Bar, at 4.39 m against the gauge's 3.31 m two days
+# later. Fed instead the water measured below the Mokelumne's forks, our level
+# there peaked at 3.41 m (tools/validation/flooded_ground/README.md, #175). So
+# the river between the gauge and node 446, and its floodplain, are carried as
+# a channel, and the inflow enters at its head.
+#
+# Built: python -m fdmr_runner.river_channels regions/sf-bay-delta --grid <DWR's
+# grid shapefiles, dsm2.toml grid>
+
+[[river]]
+reach = "cosumnes"        # region.toml reach; its line cosumnes.json (NHDPlus main stem through NLDI), Michigan Bar to node 446
+node = 446                # where it joins DWR's network
+inflow = "cosumnes"       # DWR's BOUNDARY_FLOW at that node, measured at Michigan Bar: moved to the channel's head
+# m along the line from Michigan Bar, the gauge the inflow is measured at: the channel starts where the bed
+# (3DEP, as built 1 Dec 2026) first falls a steady 1 m in a km over the next 3 km. Above, it falls 2 to 6 m in a
+# km, steep enough for the flow to run supercritical, which our solver does not carry; Michigan Bar's flow enters
+# at 6.9 km as measured, its wave about an hour early (6.9 km at 2 to 3 m/s, against the two days at issue).
+from_m = 6900.0
+dx_m = 1000.0             # m between computational points (FDMR's choice: as DWR's channels' points are spaced, up to 5000 ft)
+half_m = 2500.0           # m each side of the line a transect reaches (FDMR's choice: past the valley's floor below Highway 99 in 3DEP)
+step_m = 3.0              # m between a transect's samples (about the ground's 3.3 m cells)
+depth_m = 12.0            # m over the bed a section is tabled to (FDMR's choice: above the highest stage at McConnell, 49.9 ft NAVD88 in NWPS, over the bed there)
+others = ["mokelumne"]    # other reaches whose nearer ground is theirs
+own_channels = [549]      # DWR's channel lines that are this river's own (549: node 446 to 257), not another river's
+gauges = ["MCC"]          # Cosumnes R at McConnell (CDEC MCC, NWPS MCNC1), 39.6 km below Michigan Bar (cosumnes.json gauges_m): a node, its level read against the gauge's
+manning = 0.05
+manning_source = "Chow 1959 (ref:chow1959), flood plains, light brush and trees in winter, normal value (range 0.035 to 0.060): the Cosumnes below Michigan Bar runs through riparian woodland, pasture and vineyards, and in a flood most of its section is floodplain. One value over channel and floodplain."
+# m NAVD88: the tide's reach at the river's mouth, Benson's Ferry's mean daily
+# high water over the dry autumn of 2024, 1 September to 30 November (CDEC BEN
+# hourly, ref:cdec, read 30 Nov 2026; mean daily low 1.13 m). 3DEP reads water
+# as its surface where it was flown: a point whose ground is at or below this
+# is tidal water, and below it the channel is DWR's own surveyed section at
+# node 446 (channel 549's end).
+tide_m = 1.77

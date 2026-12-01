@@ -70,6 +70,49 @@ def pieces(attrs: dict[str, str], bbox: tuple[float, float, float, float], get=g
     return [keyed(ln) for f in _query(where, list(attrs), bbox, get) for ln in _lines(f["geometry"])]
 
 
+# Area - Large Scale: rivers, canals and bays as outlines (beside Waterbody - Large Scale above).
+AREA_URL = "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/9/query"
+# The open water among NHD's area and waterbody feature types (FType, NHD's feature catalogue,
+# ref:nhd): StreamRiver 460, CanalDitch 336, BayInlet 312, SeaOcean 445, Area of Complex Channels
+# 537; LakePond 390, Reservoir 436, Estuary 493. Left out: InundationArea 403 (ground flooded only
+# at times, such as managed wetlands and fields), SwampMarsh 466 (vegetated), Wash 484, Foreshore 364
+# and the structures (Bridge 318, DamWeir 343, Lock Chamber 398 and the like).
+AREA_WATER = (460, 336, 312, 445, 537)
+WATERBODY_WATER = (390, 436, 493)
+PAGE = 1000  # features a query asks for at once (the service's maxRecordCount is 2000, read 30 Nov 2026)
+
+
+def _rings(g: dict) -> list[list[tuple[float, float]]]:
+    polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"] if g["type"] == "MultiPolygon" else []
+    return [[(x, y) for x, y, *_ in ring] for poly in polys for ring in poly]
+
+
+def water_areas(bbox: tuple[float, float, float, float], get=get_json) -> list[tuple[int, list[list[tuple[float, float]]]]]:
+    """The open water NHD High Resolution maps as outlines inside `bbox`
+    (west, south, east, north): its rivers, canals and bays (Area - Large
+    Scale) and its lakes and reservoirs (Waterbody - Large Scale), each as
+    (FType, rings of (lon, lat), holes as further rings)."""
+    out = []
+    for url, types in ((AREA_URL, AREA_WATER), (WATERBODY_URL, WATERBODY_WATER)):
+        offset = 0
+        while True:
+            q = urllib.parse.urlencode({
+                "where": f"ftype IN ({','.join(str(t) for t in types)})", "outFields": "ftype", "returnGeometry": "true",
+                "outSR": 4326, "inSR": 4326, "geometry": ",".join(str(x) for x in bbox),
+                "geometryType": "esriGeometryEnvelope", "spatialRel": "esriSpatialRelIntersects", "f": "geojson",
+                "resultOffset": offset, "resultRecordCount": PAGE,
+            })
+            feats = get(f"{url}?{q}").get("features", [])
+            for f in feats:
+                props = {k.lower(): v for k, v in (f.get("properties") or {}).items()}
+                if f.get("geometry"):
+                    out.append((int(props.get("ftype") or 0), _rings(f["geometry"])))
+            if len(feats) < PAGE:
+                break
+            offset += PAGE
+    return out
+
+
 def waterbody_at(lon: float, lat: float, get=get_json) -> tuple[dict, list[list[tuple[float, float]]]]:
     """The NHD waterbody (Waterbody - Large Scale) holding the point: its
     attributes and its outline's rings of (lon, lat)."""

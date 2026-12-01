@@ -575,9 +575,11 @@ Used in:
 - `regions/sf-bay-delta/blocks/san_joaquin.toml:28`: temperature_stations = { file = "region.toml", at = "stations[reach=san_joaquin]", source = ["ref:cdec", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/stanislaus.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=stanislaus]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
 - `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
+- `regions/sf-bay-delta/ground.toml:25`: of 2024, 1 September to 30 November, 1.46 m (CDEC BEN hourly, ref:cdec, read
+- `regions/sf-bay-delta/river_channels.toml:37`: hourly, ref:cdec, read 30 Nov 2026; mean daily low 1.13 m). 3DEP reads water
 - `tools/validation/checks.toml:107`: data = "USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)"
 - `tools/validation/flooded_ground/check.py:7`: zero; ref:cdec), hourly, every bank face given that level. The block runs on
-- `tools/validation/flooded_ground/check.py:76`: " from CDEC (ref:cdec). Times s since 1970 UTC.", "station": STATION, "values": vals}) + "\n", encoding="utf-8")
+- `tools/validation/flooded_ground/check.py:80`: " from CDEC (ref:cdec). Times s since 1970 UTC.", "station": station, "values": vals}) + "\n", encoding="utf-8")
 - `tools/validation/solver/README.md:397`: The tract's own station.** CDEC's FRK stands in the tract's open water (ref:cdec, sensors 9 and 10, every 15 minutes).
 - `tools/validation/storm_inflow/README.md:21`: 3. **The ungauged inflow in past storms.** Daily discharge, water years 2017 to 2026 (USGS daily means; CDEC, ref:cdec, hourly or event values averaged to days). A storm is a run of days with the stre
 - `tools/validation/storm_inflow/rank.py:15`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
@@ -615,7 +617,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:146`: "values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)",
 - `python/fdmr_plugins/registry.py:170`: "California DWR, DSM2 QUAL (heat; ref:dsm2)", "fdmr_plugins.dsm2.temperature")],
 - `python/fdmr_plugins/registry.py:183`: "(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
-- `python/fdmr_plugins/tidal_network/__init__.py:48`: by default, common/common_vars.f90; ref:dsm2)."""
+- `python/fdmr_plugins/tidal_network/__init__.py:52`: by default, common/common_vars.f90; ref:dsm2)."""
 - `python/fdmr_plugins/transport/__init__.py:16`: QUAL assumes within a channel (ref:dsm2, qual/route.f90): over a step, each
 - `python/fdmr_plugins/transport/__init__.py:28`: DQ = |DQQ Q| / dx; DSM2's channel table gives DQQ, ref:dsm2 and
 - `regions/columbia/tidal.toml:41`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
@@ -689,9 +691,10 @@ Used in:
 - `regions/sf-bay-delta/tidal_pools.toml:33`: (reservoir_ic_std_delta_grid.inp, ref:dwr2026dsm2input): 1.2 m. A live run
 - `regions/sf-bay-delta/tidal_pools.toml:36`: start_m = { value = 1.2, source = "ref:dwr2026dsm2input", note = "as DWR starts Decker Island, Yolo Flyway and Tule Red (3.84-4.03 ft)" }
 - `regions/sf-bay-delta/tidal_pools.toml:50`: gate_std_delta_grid.inp (ref:dwr2026dsm2input). Not fitted here.
-- `tools/validation/flooded_ground/README.md:40`: It runs 15 January to 21 March 2024, not February 2025.** DWR's historical inputs end in December 2024 (ref:dwr2026dsm2input). A run for 2025 stopped at once on a daily island diversion that held no v
+- `tools/validation/flooded_ground/README.md:55`: It runs 15 January to 21 March 2024, not February 2025.** DWR's historical inputs end in December 2024 (ref:dwr2026dsm2input). A run for 2025 stopped at once on a daily island diversion that held no v
+- `tools/validation/flooded_ground/README.md:204`: The network run** (`network.py`, `network.json`): our solver on DWR's historical inputs for 15 January to 21 March 2024, 5-minute steps. Run in WSL fdmr-dev on DWR's published inputs (ref:dwr2026dsm2i
 - `tools/validation/flooded_ground/network.py:6`: The period. DWR's historical inputs (ref:dwr2026dsm2input) run from September
-- `tools/validation/flooded_ground/network.py:62`: INPUTS_END = "2025-01-01"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)
+- `tools/validation/flooded_ground/network.py:73`: INPUTS_END = "2025-01-01"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)
 - `tools/validation/land_drains/land_salt_191.md:3`: Made 30 Nov 2026 from the experiments' fixed-block runs (runner_jobs_15, main 183b13f; `exp124_drains_fixed.tgz`), DWR's DSM2 inputs of 2026-04-16 (ref:dwr2026dsm2input) and DeltaCD at 165022f (ref:dw
 - `tools/validation/land_drains/land_salt_191.py:8`: DSM2 inputs, ref:dwr2026dsm2input): the salt the store took on a day is what
 - `tools/validation/survey_wq/README.md:21`: The historical run: `historical.py` (#184, 1 Dec 2026).** DWR's historical inputs, which the experiments already run (ref:dwr2026dsm2input, September 2014 to December 2024), do meet the surveys. `hist
@@ -1149,8 +1152,13 @@ Used in:
 - `regions/rhine-meuse/tidal.toml:317`: ref:chow1959).
 - `regions/sf-bay-delta/blocks/canals.toml:21`: cvp_sections = { file = "canals.toml", at = "canal[id=cvp].section", source = ["ref:jrp2022dmc", "ref:chow1959"] }
 - `regions/sf-bay-delta/canals.toml:80`: 1959, Open-Channel Hydraulics, Table 5-6, ref:chow1959), and the canal's grade of 3 inches
-- `regions/sf-bay-delta/ground.toml:29`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
-- `tools/validation/flooded_ground/README.md:25`: Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras)
+- `regions/sf-bay-delta/ground.toml:43`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
+- `regions/sf-bay-delta/ground.toml:63`: manning_source = "As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050)."
+- `regions/sf-bay-delta/ground.toml:74`: manning_source = "As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050)."
+- `regions/sf-bay-delta/ground.toml:84`: manning_source = "As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050)."
+- `regions/sf-bay-delta/river_channels.toml:34`: manning_source = "Chow 1959 (ref:chow1959), flood plains, light brush and trees in winter, normal value (range 0.035 to 0.060): the Cosumnes below Michigan Bar runs through riparian woodland, pasture 
+- `tools/validation/flooded_ground/README.md:26`: Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras)
+- `tools/validation/flooded_ground/README.md:202`: Manning's n 0.05**, Chow's normal value for floodplains with light brush and trees in winter (range 0.035 to 0.060; ref:chow1959), over channel and floodplain alike.
 
 ## chow1988
 
@@ -2015,6 +2023,7 @@ Checked: Read by fdmr_runner.channel_measure (waterdeel_vlak, typewater waterloo
 Used in:
 
 - `python/fdmr_adapters/top10nl.py:13`: References: ref:pdok_top10nl (references.toml).
+- `python/fdmr_runner/ground_build.py:52`: "top10nl": (_top10nl, "Kadaster's TOP10NL water (ref:pdok_top10nl)")}
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
 - `regions/rhine-meuse/region.toml:177`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
 
@@ -3830,7 +3839,7 @@ Checked: PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conc
 
 Used in:
 
-- `python/fdmr_plugins/tidal_network/__init__.py:105`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
+- `python/fdmr_plugins/tidal_network/__init__.py:109`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
 - `tools/validation/solver/README.md:105`: Why.** Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) found two things about DSM2's grid:
 - `tools/validation/solver/resolution_41.py:4`: Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) find DSM2's points
 
@@ -4088,6 +4097,8 @@ Checked: Read 26 Nov 2026 for the pool centres (dsm2.toml [pool_centres])
 Used in:
 
 - `python/fdmr_adapters/nhd.py:12`: References: ref:nhd (references.toml).
+- `python/fdmr_adapters/nhd.py:76`: ref:nhd): StreamRiver 460, CanalDitch 336, BayInlet 312, SeaOcean 445, Area of Complex Channels
+- `python/fdmr_runner/ground_build.py:51`: WATER = {"nhd": (_nhd, "USGS NHD High Resolution's mapped water (ref:nhd)"),
 - `regions/columbia/blocks/tidal.toml:19`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
 - `regions/columbia/tidal.toml:6`: Lines: the USGS's NHD flowlines by name (ref:nhd; public domain), each
 - `regions/sf-bay-delta/blocks/canals.toml:19`: lines = { file = "canals.json", source = ["ref:dwr_i17_swp", "ref:nhd"] }
@@ -4095,6 +4106,7 @@ Used in:
 - `regions/sf-bay-delta/canals.toml:13`: nhd: USGS National Hydrography Dataset, flowlines (ref:nhd; public domain),
 - `regions/sf-bay-delta/dsm2.toml:503`: 2026; ref:nhd).
 - `regions/sf-bay-delta/dsm2.toml:511`: or the NHD waterbody holding a point (ref:nhd). The tool prints each one's
+- `tools/validation/flooded_ground/README.md:22`: The network's water (#164):** the open water USGS NHD High Resolution draws as outlines (ref:nhd; rivers, canals, bays, lakes, reservoirs; not its inundation areas or marshes), the pieces of it lying 
 
 ## nldi
 
@@ -4149,16 +4161,17 @@ Checked: Service description read (its data as published to 23 Nov 2026) and ima
 
 Used in:
 
-- `python/fdmr_adapters/usgs3dep.py:9`: References: ref:usgs3dep_image (references.toml). Public domain (USGS).
-- `python/fdmr_plugins/flooded/__init__.py:495`: f"{label}{int(cells_in.sum())} cells of {dx_m:.0f} m, each bed the mean of its 3DEP ground (ref:usgs3dep_image)",
-- `python/fdmr_plugins/flooded/ground.py:53`: f"{date.today().isoformat()} from USGS 3DEP (ref:usgs3dep_image) and the network's channels. "
+- `python/fdmr_adapters/usgs3dep.py:18`: References: ref:usgs3dep_image (references.toml). Public domain (USGS).
+- `python/fdmr_plugins/flooded/ground.py:81`: def block_json(b: Block, a: dict, sources: str = "USGS 3DEP (ref:usgs3dep_image) and the network's channels") -> dict:
 - `python/fdmr_plugins/registry.py:134`: "(ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
 - `python/fdmr_runner/flood_build.py:19`: `land` fetches 3DEP's ground (ref:usgs3dep_image) round each stretch whose
 - `python/fdmr_runner/flood_build.py:353`: "about": "Land beside each stretch with a flood stage, from USGS 3DEP (ref:usgs3dep_image; m, NAVD88), built by "
-- `python/fdmr_runner/ground_build.py:3`: ref:usgs3dep_image) and the network's channels, written to
+- `python/fdmr_runner/ground_build.py:3`: ref:usgs3dep_image), the network's mapped water (ground.toml `water`,
+- `python/fdmr_runner/ground_build.py:34`: GROUND = {"usgs3dep": (usgs3dep.grid, "USGS 3DEP (ref:usgs3dep_image)")}  # ground.toml `ground`: the bare-earth source
 - `python/fdmr_runner/pool_water.py:171`: return out, float(d["dx"]), 0, (f"{src['cells']}: its {d['dx']:.0f} m cells of 3DEP ground (ref:usgs3dep_image)"
+- `python/fdmr_runner/river_channels.py:205`: f"line's {start:.0f} m to node {river['node']}, from USGS 3DEP (ref:usgs3dep_image): at each level the ground "
 - `regions/sf-bay-delta/tidal_pools.toml:21`: 3DEP's bare-earth ground (ref:usgs3dep_image): beds -0.02 to 1.91 m NAVD88,
-- `tools/validation/flooded_ground/README.md:21`: The area:** the ground joined to a seed below a level `top`, without crossing a channel, from USGS 3DEP's bare earth (ref:usgs3dep_image) on cells of about 11 m.
+- `tools/validation/flooded_ground/README.md:21`: The ground:** USGS 3DEP's bare earth (ref:usgs3dep_image) on cells of about 3.3 m (`ground_build.CELL_DEG`). A levee's crest is a few metres wide: on 11 m cells four of New Hope Tract's crests read 0.
 
 ## usgs_waterdata
 
@@ -4196,6 +4209,7 @@ Used in:
 - `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
 - `tools/validation/checks.toml:107`: data = "USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)"
 - `tools/validation/checks.toml:143`: data = "USGS field measurements (ref:usgs_waterdata)"
+- `tools/validation/flooded_ground/network.py:98`: + datetime.now(timezone.utc).strftime("%d %b %Y") + " from the USGS water data API (ref:usgs_waterdata).",
 - `tools/validation/maryland_dye/README.md:36`: NWIS** (ref:usgs_waterdata) daily discharge agrees with the printed discharges at the gauges, for example the Monocacy at Jug Bridge (01643000): 724 cfs against 728 cfs on 7 Jun 1968, and 110 against 
 - `tools/validation/storm_inflow/README.md:19`: 1. **Length and travel time.** L from the reach's geometry. Travel time T = L / (1.5 v): the model's own wave speed (`WAVE_TO_WATER`), with v the water's speed at the stretch's median storm flow, from
 - `tools/validation/storm_inflow/rank.py:15`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
@@ -4304,8 +4318,8 @@ Checked: Read 29 Nov 2026: flood plains, pasture with high grass 0.030 / 0.035 /
 
 Used in:
 
-- `regions/sf-bay-delta/ground.toml:29`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
-- `tools/validation/flooded_ground/README.md:25`: Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras)
+- `regions/sf-bay-delta/ground.toml:43`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
+- `tools/validation/flooded_ground/README.md:26`: Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras)
 
 ## cfr33part154
 

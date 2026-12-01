@@ -23,7 +23,10 @@ import tomllib
 from datetime import date
 from pathlib import Path
 
+import numpy as np
+
 from . import Block, Ground, area_from_seed, ground_block, river_cells
+
 
 def config(region_dir: Path) -> dict | None:
     p = Path(region_dir) / "ground.toml"
@@ -42,15 +45,42 @@ def network_channels(grid_prefix: str, tidefile: Path) -> list[dict]:
             for c, w in zip(lines, widths)]
 
 
-def build_area(a: dict, channels: list[dict], ground: Ground) -> Block:
-    river = river_cells(ground, channels)
+def network_channels_from_study(grid_prefix: str, hydro_inp: Path, level: float) -> list[dict]:
+    """The network's channels as the builder takes them, from DWR's grid
+    shapefiles and the study's own inputs: each half-width is half the
+    channel's top width at `level` (m on the grid's datum), the mean over its
+    HYDRO sections (fdmr_plugins.dsm2.driver.grid). For building where no
+    HYDRO tidefile is at hand."""
+    from fdmr_plugins.dsm2 import driver, grid
+
+    inputs = driver.read(Path(hydro_inp))
+    chans, secs_m, _, _ = driver.grid(inputs)
+    lines, _ = grid.load(grid_prefix, [(c[0], c[3], c[4], float(c[1])) for c in chans])
+    by_number = {c.number: c for c in lines}
+    out = []
+    for c, secs in zip(chans, secs_m):
+        ln = by_number.get(c[0])
+        if ln is None:
+            continue
+        w = float(np.mean([np.interp(level, z, wd) if level >= z[0] else 0.0 for z, wd, _ in secs]))
+        out.append({"line": ln.line, "half_width": w / 2.0, "up": ln.up, "down": ln.down, "number": ln.number})
+    return out
+
+
+def build_area(a: dict, channels: list[dict], ground: Ground, water: np.ndarray | None = None) -> Block:
+    """An area's block. With `water` (the network's mapped water on the ground's
+    cells, #164), the river is that water and each bank's crest the highest
+    ground between the area and it; without, the river is the channels' lines
+    at their half-widths and the water is found on the ground (#125)."""
+    river = river_cells(ground, channels) if water is None else water
     area = area_from_seed(ground, river, tuple(a["seed"]), a["top"])
-    return ground_block(ground, area, channels, a["dx"], a["manning"], name=a["name"])
+    return ground_block(ground, area, channels, a["dx"], a["manning"], name=a["name"], water=water)
 
 
-def block_json(b: Block, a: dict) -> dict:
+
+def block_json(b: Block, a: dict, sources: str = "USGS 3DEP (ref:usgs3dep_image) and the network's channels") -> dict:
     return {"about": f"Ground beside the water as a flooded-area block (#125), built by fdmr_runner.ground_build on "
-                     f"{date.today().isoformat()} from USGS 3DEP (ref:usgs3dep_image) and the network's channels. "
+                     f"{date.today().isoformat()} from {sources}. "
                      "Breaches name the network's own node numbers; each face's crest is m on the network's datum.",
             "name": a["name"], "nx": b.nx, "ny": b.ny, "dx": round(b.dx, 3), "lon0": round(b.lon0, 6), "lat0": round(b.lat0, 6),
             "bed": [None if v != v else round(v, 3) for v in b.bed], "manning": a["manning"],
