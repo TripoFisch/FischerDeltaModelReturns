@@ -42,12 +42,20 @@ use std::rc::Rc;
 
 use fdmr_math::fate::{self, Part, Weathering, BANK_TYPES};
 
+use crate::backtrace::{Arrival, Source};
 use crate::mesh::{MeshFate, MeshTracer};
 use crate::network::{NetRelease, NetworkTracer, Place, Via};
 use crate::RiverTracer;
 
 /// A reach the region steps and its maker reads.
 pub type Shared<T> = Rc<RefCell<T>>;
+
+/// One of a region's networks or meshes, by the index it was given.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Reach {
+    Network(usize),
+    Mesh(usize),
+}
 
 /// Reaches pass parcels to each other this often, s of model time. A parcel
 /// handed back waits at most this long at the join.
@@ -201,6 +209,9 @@ pub struct Region {
     /// Skimmers at work from this time, s, recovering this much, kg/s (`set_skimming`).
     skim_from: f64,
     skim_capacity: f64,
+    /// Water traced back to where it came into the region (`step_back_to`,
+    /// #196): the reach it came in by, and where and when.
+    came_from: Vec<(Reach, Arrival)>,
     /// Keep the records of the parcels that have left (`forget_gone`), to
     /// check that letting go of them changes nothing.
     #[cfg(test)]
@@ -356,6 +367,109 @@ impl Region {
             }
             now = later;
         }
+    }
+
+    /// Run back in time to `to`, s (< now), the networks and meshes together,
+    /// passing parcels back across every join (issue #196,
+    /// `crate::backtrace`): where the water now at each parcel was before,
+    /// and where it came into the region. Each reach runs on its flow
+    /// reversed (`NetworkTracer::step_back_to`, `MeshTracer::step_back_to`);
+    /// what crosses a join is handed on through the same crossings as
+    /// forward. Water a network takes in from another's pumps (an export
+    /// canal's inflow where an outlet feeds it) goes back up the pumps into
+    /// that network. The river reaches are not run backward: what a network
+    /// takes in from a river is booked at that inflow. Parcels are kept
+    /// whole (a conservative tracer), so the water in the reaches, that
+    /// traced to its sources (`came_from`) and that lost at a join add up
+    /// to what was released.
+    pub fn step_back_to(&mut self, to: f64) {
+        let n = self.networks.iter().map(|n| n.tracer.borrow().time());
+        let m = self.meshes.iter().map(|m| m.tracer.borrow().time());
+        let mut now = n.chain(m).fold(f64::NEG_INFINITY, f64::max);
+        while now > to {
+            let t = to.max(now - EXCHANGE_S);
+            for i in 0..self.networks.len() {
+                let (handed, came) = {
+                    let mut n = self.networks[i].tracer.borrow_mut();
+                    n.step_back_to(t);
+                    (n.take_handed(), n.take_came_from())
+                };
+                for h in handed {
+                    self.receive_from_network(i, h.via, h.t, h.mass, &h.weathering);
+                }
+                for a in came {
+                    self.network_source(i, a);
+                }
+            }
+            for i in 0..self.meshes.len() {
+                let (handed, came) = {
+                    let mut m = self.meshes[i].tracer.borrow_mut();
+                    m.step_back_to(t);
+                    (m.take_handed(), m.take_came_from())
+                };
+                for (fate, mass, hl) in handed {
+                    if let MeshFate::Handoff { id, x, y, t } = fate {
+                        if let Some(&to) = self.meshes[i].meshes.get(&id) {
+                            self.mesh_to_mesh(to, x, y, t, mass, &hl);
+                        } else {
+                            self.receive_from_mesh(i, id, x, y, mass, &hl);
+                        }
+                    }
+                }
+                self.came_from
+                    .extend(came.into_iter().map(|a| (Reach::Mesh(i), a)));
+            }
+            self.forget_gone();
+            now = t;
+        }
+    }
+
+    /// A parcel traced back to an inflow of network `net`, or its sea: booked
+    /// there, unless another network's pumps feed that inflow, when it goes
+    /// back into that network where they take their water.
+    fn network_source(&mut self, net: usize, a: Arrival) {
+        if let Source::Inflow(node) = a.source {
+            let fed = self.networks.iter().enumerate().find_map(|(j, n)| {
+                let k = n.outlets.iter().position(|o| *o == Some((net, node)))?;
+                Some((j, n.tracer.borrow().outlet_place(k)?))
+            });
+            if let Some((j, at)) = fed {
+                let mut w = Weathering::default();
+                w.visits.tag = a.tag;
+                self.networks[j]
+                    .tracer
+                    .borrow_mut()
+                    .take_parcel_at(at, a.mass, w);
+                self.handed_in += a.mass;
+                return;
+            }
+        }
+        self.came_from.push((Reach::Network(net), a));
+    }
+
+    /// The water traced back to where it came into the region so far
+    /// (`step_back_to`): the reach, and where and when it came in.
+    #[must_use]
+    pub fn came_from(&self) -> &[(Reach, Arrival)] {
+        &self.came_from
+    }
+
+    /// The mass of the parcels in the water of the networks and meshes,
+    /// whenever released, kg: with `came_from` and the mass lost at a join,
+    /// all that was released into them (traced backward, `step_back_to`).
+    #[must_use]
+    pub fn mass_in_water_back(&self) -> f64 {
+        let n: f64 = self
+            .networks
+            .iter()
+            .map(|n| n.tracer.borrow().mass_in_water())
+            .sum();
+        let m: f64 = self
+            .meshes
+            .iter()
+            .map(|m| m.tracer.borrow().mass_in_water())
+            .sum();
+        n + m
     }
 
     /// Every reach lets go of the records of the parcels that have left it
@@ -1393,5 +1507,188 @@ mod tests {
             close(ma.released, 0.65 * passed) && close(mb.released, 0.35 * passed),
             "{ma:?} {mb:?}"
         );
+    }
+
+    /// The parcels on a mesh in the water now: their x.
+    fn xs_in_water(m: &Shared<MeshTracer>) -> Vec<f64> {
+        m.borrow()
+            .parcel_states()
+            .iter()
+            .filter(|s| s.2 == -1)
+            .map(|s| s.0)
+            .collect()
+    }
+
+    #[allow(clippy::cast_precision_loss)]
+    fn mean(v: &[f64]) -> f64 {
+        v.iter().sum::<f64>() / v.len() as f64
+    }
+
+    /// When most of a forward cloud on mesh `m` is within `within` m of x =
+    /// `at`, stepping `region` on in exchanges until `until`.
+    fn peak_at(
+        region: &mut Region,
+        m: &Shared<MeshTracer>,
+        at: f64,
+        within: f64,
+        until: f64,
+    ) -> f64 {
+        let (mut best, mut when) = (0, f64::NAN);
+        while region.time() < until {
+            region.step_to(region.time() + EXCHANGE_S);
+            let n = xs_in_water(m)
+                .iter()
+                .filter(|x| (*x - at).abs() < within)
+                .count();
+            if n > best {
+                (best, when) = (n, region.time());
+            }
+        }
+        when
+    }
+
+    #[test]
+    fn a_cloud_traced_back_from_a_station_finds_its_release_point_and_time() {
+        // Round trip (#196): released at x = 200 m at 1 h in a 0.1 m/s current
+        // with K 2 m²/s, the cloud passes a station at x = 600 m about 4,000 s
+        // later. Traced back from the station when it was there, to the
+        // release's time, the water is about the release point, spread as the
+        // cloud was (√(2 K t), 126 m), and the shares add up to the whole.
+        let k = 2.0;
+        let fwd = shared(strip(0.0, 0.1, None, None));
+        fwd.borrow_mut().set_node_diffusivity(vec![k; 33]);
+        fwd.borrow_mut().add_release(MeshRelease {
+            x: 200.0,
+            y: 100.0,
+            start: 3600.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 2000,
+        });
+        let mut region = Region::new();
+        region.add_mesh(fwd.clone());
+        let seen = peak_at(&mut region, &fwd, 600.0, 50.0, 3600.0 + 8000.0);
+        assert!((seen - 7600.0).abs() <= EXCHANGE_S, "seen at {seen}");
+        let back = shared(strip(0.0, 0.1, None, None));
+        back.borrow_mut().set_node_diffusivity(vec![k; 33]);
+        back.borrow_mut().set_time(seen);
+        back.borrow_mut().add_release(MeshRelease {
+            x: 600.0,
+            y: 100.0,
+            start: seen,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 2000,
+        });
+        let mut region = Region::new();
+        region.add_mesh(back.clone());
+        region.step_back_to(3600.0);
+        let xs = xs_in_water(&back);
+        let centre = mean(&xs);
+        let spread = mean(&xs.iter().map(|x| (x - centre).powi(2)).collect::<Vec<_>>()).sqrt();
+        let expected = (2.0 * k * (seen - 3600.0)).sqrt();
+        assert!((centre - 200.0).abs() < 30.0, "came from about {centre}");
+        assert!(
+            (spread / expected - 1.0).abs() < 0.15,
+            "spread {spread} against {expected}"
+        );
+        let total = region.mass_in_water_back()
+            + region.came_from().iter().map(|c| c.1.mass).sum::<f64>()
+            + region.balance().lost_at_join;
+        assert!(close(total, 1.0), "the shares add up to {total}");
+    }
+
+    /// The Delta of `delta`, with a river of 40 m³/s coming in at junction 0
+    /// and no canal: what the pumps take leaves the model.
+    fn river_into_the_delta() -> NetworkTracer {
+        let mut d = network(
+            Topology {
+                up: vec![0, 1, 1],
+                down: vec![1, 2, 3],
+                length: vec![1000.0; 3],
+                nodes: 4,
+                sea: vec![],
+                pools: 0,
+                link_pool: vec![],
+                link_node: vec![],
+            },
+            &[40.0, 30.0, 10.0],
+            5,
+        );
+        d.load_nodes(&file(
+            "net",
+            1,
+            900,
+            400,
+            4,
+            vec![
+                ("inflow", held(&[40.0, 0.0, 0.0, 0.0], 400)),
+                ("export", held(&[0.0, 0.0, 30.0, 0.0], 400)),
+                ("withdrawal", held(&[0.0; 4], 400)),
+                ("volume", held(&[f32::NAN; 4], 400)),
+            ],
+        ))
+        .unwrap();
+        d.set_handoff(&[2]);
+        d
+    }
+
+    #[test]
+    fn water_in_the_bay_is_traced_back_through_the_delta_to_its_river() {
+        // A river (40 m³/s) comes into the Delta at junction 0; a quarter of
+        // it runs into the Bay at junction 1, the rest to the pumps. Released
+        // at the river's inflow at 600 s, the water is in the Bay 500 m out
+        // about 5,850 s; traced back from there, all of it came in by the
+        // river, about when it was released.
+        let make = |d: NetworkTracer| {
+            let (d, b) = (shared(d), shared(bay(0.1)));
+            let mut region = Region::new();
+            let di = region.add_network(d.clone(), false);
+            let bi = region.add_mesh(b.clone());
+            region.set_junction_out(di, 1, bi, 1.0, 100.0);
+            region.set_edge(bi, 7, di);
+            region.add_crossing_back(bi, di, Entry::Junction(1), 1.0, 100.0);
+            (region, d, b)
+        };
+        let mut d = river_into_the_delta();
+        d.add_release(NetRelease {
+            at: Place::Channel(0, 0.0),
+            start: 600.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 400,
+        });
+        let (mut region, _, b) = make(d);
+        let seen = peak_at(&mut region, &b, 500.0, 15.0, 9000.0);
+        assert!((seen - 5850.0).abs() <= EXCHANGE_S, "seen at {seen}");
+        let (mut region, d, b) = make(river_into_the_delta());
+        d.borrow_mut().set_time(seen);
+        b.borrow_mut().set_time(seen);
+        b.borrow_mut().add_release(MeshRelease {
+            x: 500.0,
+            y: 100.0,
+            start: seen,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 400,
+        });
+        region.step_back_to(0.0);
+        let came = region.came_from();
+        let from_river: Vec<f64> = came
+            .iter()
+            .filter(|(r, a)| *r == Reach::Network(0) && a.source == Source::Inflow(0))
+            .map(|(_, a)| a.t)
+            .collect();
+        let total = region.mass_in_water_back()
+            + came.iter().map(|c| c.1.mass).sum::<f64>()
+            + region.balance().lost_at_join;
+        assert!(close(total, 1.0), "the shares add up to {total}");
+        assert_eq!(from_river.len(), 400, "{came:?}");
+        let when = mean(&from_river);
+        assert!((when - 600.0).abs() < 2.0 * EXCHANGE_S, "came in at {when}");
     }
 }

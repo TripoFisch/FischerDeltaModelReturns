@@ -50,6 +50,15 @@ export type Request = { seq?: number } & (
   | { type: "view"; view: number }
   /** The release on a mesh run again from each quarter of a tide (#114), `hours` each: which tide is worst. */
   | { type: "phases"; hours: number }
+  /** Where the water at a place at time `t` came from (#196): traced back `days` days (or as far as the
+   * published flows go) from a network's channel or a mesh's triangle, as a release is placed. */
+  | {
+      type: "backtrace";
+      t: number;
+      days: number;
+      network?: { id: string; element: number; fraction: number };
+      mesh?: { id: string; triangle: number; w1: number; w2: number };
+    }
   /** Show this part of the substance released (its `parts`, by `engine` number). */
   | { type: "part"; part: number }
   | { type: "clear" }
@@ -385,4 +394,47 @@ export interface Phases {
     first: { beach: string; t: number } | null }[];
 }
 
-export type Reply = Ready | Frame | Failed | Phases;
+/** Where water traced back from a place came into the region (#196): the sea, or a network's inflow at a
+ * junction (`node`, its id) or pool, a river where one hands on there (`river`, its reach). */
+export interface BackSource {
+  reach: string;
+  kind: "sea" | "inflow";
+  node?: number;
+  pool?: string;
+  river?: string;
+  /** Its share of the water traced, 0 to 1, and the median hours before the trace's time it came in. */
+  share: number;
+  hoursAgo: number;
+}
+
+/** The water traced back, `hours` before the trace's time (#196). */
+export interface BackLag {
+  hours: number;
+  /** Where it was: each parcel still in the water, by reach, as frames place them. */
+  meshes: { id: string; triangle: Uint32Array; weights: Float32Array }[];
+  networks: { id: string; element: Uint32Array; fraction: Float32Array }[];
+  /** Its shares (0 to 1): in each area's water then, and come into the region by each source by then; lost at a
+   * join with nowhere to go. An area is a bay of the estuary, the rest of the water inside its mouth (`mouth`),
+   * a mesh's water outside the mouth (`reach` and `outside`, the mouth's name), or a whole reach (`reach`). */
+  areas: { area: { mouth?: string; bay?: string; reach?: string; outside?: string }; share: number }[];
+  sources: BackSource[];
+  lost: number;
+  /** All the shares summed: 1 but for rounding (the mass check). */
+  total: number;
+}
+
+/** Where the water at a place at a time came from (#196). */
+export interface BackTrace {
+  type: "backtrace";
+  t: number;
+  /** The reach traced from, and how many parcels. */
+  reach: string;
+  parcels: number;
+  /** How far back the published flows let it go, h. */
+  reachedHours: number;
+  /** The lags traced so far, nearest first; `done` once every one is. */
+  lags: BackLag[];
+  done: boolean;
+}
+
+export type Reply = Ready | Frame | Failed | Phases | BackTrace;

@@ -25,6 +25,7 @@ use fdmr_math::{parcel, rng::Rng};
 use crate::particles::{FlowParticles, NetFlow};
 use crate::{series::Series, MAX_DT};
 
+mod backward;
 mod banks;
 mod joins;
 mod places;
@@ -74,6 +75,10 @@ pub enum Fate {
     Crossed(usize),
     /// Pumped out at this outlet into another reach, such as a canal (see `set_outlets`).
     Outlet(usize),
+    /// Traced backward (`step_back_to`, #196): came in from outside at this
+    /// junction, or pool (the number of junctions plus its index), with its
+    /// `inflow` (a river, a drain, a boundary flow).
+    Inflow(usize),
 }
 
 /// Where something was passed to another reach.
@@ -94,7 +99,7 @@ impl Fate {
             Fate::HandedOn(n) => Some(Via::Junction(n)),
             Fate::Crossed(k) => Some(Via::Cut(k)),
             Fate::Outlet(k) => Some(Via::Outlet(k)),
-            Fate::Exported | Fate::Diverted | Fate::ToSea => None,
+            Fate::Exported | Fate::Diverted | Fate::ToSea | Fate::Inflow(_) => None,
         }
     }
 }
@@ -175,6 +180,11 @@ struct Now {
     withdrawal: Vec<f64>,
     pool_volume: Vec<f64>,
     link_flow: Vec<f64>,
+    /// Water coming in from outside at each junction, then pool, m³/s.
+    inflow: Vec<f64>,
+    /// The flow reversed, to trace water backward (`step_back_to`): the
+    /// inflows are then ways out, and the exports and withdrawals none.
+    back: bool,
 }
 
 /// Parcels and flow particles moving through a network reach.
@@ -257,6 +267,12 @@ pub struct NetworkTracer {
     burial: f64,
     /// Skimming of what floats, 1/s (`set_skim`).
     skim: f64,
+    /// Tracing backward (`step_back_to`): what comes in from another reach
+    /// enters where the reversed flow leaves the junction.
+    back: bool,
+    /// Parcels traced back to where they came into the region
+    /// (`step_back_to`), not yet taken (`take_came_from`).
+    came_from: Vec<crate::backtrace::Arrival>,
 }
 
 impl NetworkTracer {
@@ -318,6 +334,8 @@ impl NetworkTracer {
             pool_kinds: Vec::new(),
             burial: 0.0,
             skim: 0.0,
+            back: false,
+            came_from: Vec::new(),
         }
     }
 
@@ -764,6 +782,7 @@ impl NetworkTracer {
                         Fate::Exported => self.balance.exported += mass,
                         Fate::Diverted => self.balance.diverted += mass,
                         Fate::ToSea => self.balance.to_sea += mass,
+                        Fate::Inflow(_) => {}
                         Fate::HandedOn(_) | Fate::Crossed(_) | Fate::Outlet(_) => {
                             self.balance.handed_on += mass;
                             if let Some(via) = fate.via() {

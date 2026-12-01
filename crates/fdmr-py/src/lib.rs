@@ -1200,6 +1200,39 @@ impl RegionParcels {
     fn lost_at_join(&self) -> f64 {
         self.region.balance().lost_at_join
     }
+
+    /// Set every mesh's clock (no parcel moves): to start a backward run from
+    /// a later time, before adding the parcels to trace (#196).
+    fn set_time(&mut self, t: f64) {
+        for m in &self.meshes {
+            m.borrow_mut().set_time(t);
+        }
+    }
+
+    /// Run every mesh back in time to `t` together, passing parcels back
+    /// across the joins (#196, `fdmr_compute::Region::step_back_to`).
+    fn step_back_to(&mut self, t: f64) {
+        self.region.step_back_to(t);
+    }
+
+    /// The water traced back out by the open sea so far (#196): (mesh, tag,
+    /// when it came in s, mass).
+    fn came_from(&self) -> Vec<(usize, u32, f64, f64)> {
+        use fdmr_compute::region::Reach;
+        self.region
+            .came_from()
+            .iter()
+            .filter_map(|(r, a)| match *r {
+                Reach::Mesh(i) => Some((i, a.tag, a.t, a.mass)),
+                Reach::Network(_) => None,
+            })
+            .collect()
+    }
+
+    /// The mass of the parcels in the meshes' water, whenever released (each parcel 1).
+    fn mass_in_water(&self) -> f64 {
+        self.region.mass_in_water_back()
+    }
 }
 
 /// The same network as `saint_venant_run`, stepped one step at a time from

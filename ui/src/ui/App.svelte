@@ -4,7 +4,8 @@
   import { onMount } from "svelte";
   import type { Map } from "maplibre-gl";
   import { connect } from "../compute-interface/connect";
-  import type { Frame, Layer, MassBalance, Phases, Ready, SubstanceFrame, Words } from "../compute-interface/messages";
+  import type { BackSource, BackTrace, Frame, Layer, MassBalance, Phases, Ready, SubstanceFrame, Words } from "../compute-interface/messages";
+  import { BACK_SOURCE, BACK_WATER, isBoundary, junctionName, showBacktrace } from "./backtrace";
   import text from "../../../text/en.json";
   import type { Catchment, FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater, WhatIfAbout } from "../compute-interface/format";
   import { Reach } from "./reach";
@@ -132,6 +133,57 @@
   $effect(() => {
     if (phases) phasesRunning = false;
   });
+  /** Where did this come from? (#196): picking the place, the trace once it is back, and the lag shown. */
+  let tracing = $state(false);
+  let traceBusy = $state(false);
+  let traceNote = $state<string | null>(null);
+  let backtrace = $state.raw<BackTrace | null>(null);
+  let backFrom = $state<{ lon: number; lat: number } | null>(null);
+  let backLag = $state(0);
+  /** How far back a trace goes, days: the issue's two weeks, or as far as the published flows go. */
+  const TRACE_DAYS = 14;
+  function startTracing() {
+    closeTrace(); // the last trace's water off the map
+    tracing = true;
+    placing = false;
+    if (narrow && menuOpen) setMenu(false, false);
+  }
+  function traceFrom(at: { lon: number; lat: number; network?: { id: string; element: number; fraction: number }; mesh?: { id: string; triangle: number; w1: number; w2: number } }) {
+    tracing = false;
+    traceBusy = true;
+    backtrace = null;
+    backFrom = { lon: at.lon, lat: at.lat };
+    engine.send({ type: "backtrace", t, days: TRACE_DAYS, network: at.network ? { ...at.network } : undefined, mesh: at.mesh ? { ...at.mesh } : undefined });
+  }
+  function closeTrace() {
+    backtrace = null;
+    backFrom = null;
+    tracing = false;
+    traceNote = null;
+    if (map) showBacktrace(map, null, null, nets, meshes, sourceWords);
+  }
+  function showLag(i: number) {
+    backLag = i;
+    if (map && backtrace) showBacktrace(map, backtrace.lags[i] ?? null, backFrom ? [backFrom.lon, backFrom.lat] : null, nets, meshes, sourceWords);
+  }
+  const reachName = (id: string) => regionWord(region, `reach_${id}`) ?? id;
+  /** An area of a trace in words: a bay, inside the mouth, a mesh outside it, a reach. */
+  function backArea(a: BackTrace["lags"][number]["areas"][number]["area"]): string {
+    if (a.bay) return text.timescales_area_bay.replace("{bay}", a.bay);
+    if (a.mouth) return text.timescales_area_mouth.replace("{mouth}", a.mouth);
+    if (a.outside) return text.back_area_outside.replace("{reach}", reachName(a.reach ?? "")).replace("{mouth}", a.outside);
+    return text.back_area_reach.replace("{reach}", reachName(a.reach ?? ""));
+  }
+  /** A source in words: a river by its reach, a junction by its name, the sea. */
+  function sourceWords(s: BackSource): string {
+    if (s.kind === "sea") return nets.some((n) => n.id === s.reach) ? text.back_source_sea_network.replace("{reach}", reachName(s.reach)) : text.back_source_sea;
+    if (s.river) return text.back_source_river.replace("{river}", reachName(s.river));
+    if (s.pool) return text.back_source_pool.replace("{pool}", s.pool);
+    const name = junctionName(s, nets) ?? text.back_source_junction.replace("{id}", String(s.node));
+    return (isBoundary(s, nets) ? text.back_source_boundary : text.back_source_land).replace("{where}", name).replace("{reach}", reachName(s.reach));
+  }
+  const pct = (x: number) => (x > 0 && x < 0.001 ? "<0.1%" : `${(100 * x).toFixed(x < 0.1 ? 1 : 0)}%`);
+  const ago = (h: number) => (h < 48 ? text.back_hours_ago.replace("{h}", h.toFixed(0)) : text.back_days_ago.replace("{d}", (h / 24).toFixed(1)));
   /** What a release does in the water (#111): 0 as its substance does, 1 dissolves, 2 floats, 3 sinks. */
   let behaves = $state(0);
   // Phones get the depth mean only (decided 27 Nov 2026, #111): the views' files are too heavy there.
@@ -718,6 +770,14 @@
         t = r.now;
       } else if (r.type === "frame") onFrame(r);
       else if (r.type === "phases") phases = r;
+      else if (r.type === "backtrace") {
+        // Each lag as it comes (nearest first): the one shown follows them out to three days, the last few tides.
+        const follow = !backtrace || backLag === backtrace.lags.length - 1;
+        traceBusy = !r.done;
+        backtrace = r;
+        const upTo = Math.max(0, r.lags.filter((l) => l.hours <= 72).length - 1);
+        showLag(follow ? Math.min(upTo, r.lags.length - 1) : backLag);
+      }
       else error = r.message;
     });
     try {
@@ -764,6 +824,36 @@
       map.on("click", (e) => readDepth(e.lngLat.lng, e.lngLat.lat));
       addBanks(main, riverBank(reach));
       map.on("click", (e) => {
+        if (tracing) {
+          // Where did this come from? (#196): open water of a mesh where clicked, else the nearest
+          // channel of a network or edge of a mesh. The rivers above are not traced back yet.
+          for (const m of meshes) {
+            const at = m.locate(e.lngLat.lng, e.lngLat.lat);
+            if (at) return traceFrom({ lon: e.lngLat.lng, lat: e.lngLat.lat, mesh: { id: m.id, ...at } });
+          }
+          let best = Infinity;
+          let pick: Parameters<typeof traceFrom>[0] | null = null;
+          for (const net of nets) {
+            const n = net.nearest(e.lngLat.lng, e.lngLat.lat);
+            if (n.metres < best) {
+              best = n.metres;
+              const [lon, lat] = net.place(n.element, n.fraction);
+              pick = { lon, lat, network: { id: net.id, element: n.element, fraction: n.fraction } };
+            }
+          }
+          for (const m of meshes) {
+            const n = m.nearest(e.lngLat.lng, e.lngLat.lat);
+            if (n.metres < best) {
+              best = n.metres;
+              const [lon, lat] = m.place(n.triangle, n.w1, n.w2);
+              pick = { lon, lat, mesh: { id: m.id, triangle: n.triangle, w1: n.w1, w2: n.w2 } };
+            }
+          }
+          const river = Math.min(reach.nearest(e.lngLat.lng, e.lngLat.lat).metres, ...[...lineReaches.values()].map((l) => l.nearest(e.lngLat.lng, e.lngLat.lat).metres));
+          if (pick && best <= MAX_SNAP_M && best <= river) return traceFrom(pick);
+          traceNote = river <= MAX_SNAP_M ? text.back_river_not_yet : null;
+          return;
+        }
         if (!placing) return;
         // Open water of a mesh reach takes a release just where it is clicked.
         for (const m of meshes) {
@@ -932,6 +1022,47 @@
         </section>
       {/if}
 
+      {#if tracing || traceBusy || backtrace}
+        <section class="panel trace" aria-label={text.back_trace}>
+          {#if tracing}
+            <span>{text.back_click}</span>
+            {#if traceNote}<span class="note">{traceNote}</span>{/if}
+            <button onclick={closeTrace}>{text.cancel}</button>
+          {:else if traceBusy && !backtrace}
+            <span role="status">{text.back_running}</span>
+          {:else if backtrace}
+            {@const lag = backtrace.lags[backLag]}
+            <div class="trace-head">
+              <strong>{text.back_title.replace("{when}", fmt(backtrace.t))}</strong>
+              <span class="lags" role="group" aria-label={text.back_lags}>
+                {#each backtrace.lags as l, i}<button class:on={i === backLag} aria-pressed={i === backLag} onclick={() => showLag(i)}>{ago(l.hours)}</button>{/each}
+                {#if traceBusy}<span class="unit" role="status">{text.back_running}</span>{/if}
+              </span>
+              <button onclick={closeTrace}>{text.back_close}</button>
+            </div>
+            {#if lag}
+              <div class="trace-cols">
+                <div>
+                  <span class="swatch" style="background: {BACK_WATER}"></span> {text.back_in_water}
+                  <ul>{#each lag.areas as a}<li>{pct(a.share)} {backArea(a.area)}</li>{/each}</ul>
+                </div>
+                <div>
+                  <span class="swatch" style="background: {BACK_SOURCE}"></span> {text.back_came_in}
+                  {#if lag.sources.length}
+                    <ul>{#each lag.sources.slice(0, 8) as s}<li>{pct(s.share)} {sourceWords(s)} <span class="unit">({text.back_median.replace("{ago}", ago(s.hoursAgo))})</span></li>{/each}
+                      {#if lag.sources.length > 8}<li>{pct(lag.sources.slice(8).reduce((a, s) => a + s.share, 0))} {text.back_other_sources.replace("{n}", String(lag.sources.length - 8))}</li>{/if}
+                    </ul>
+                  {:else}<p class="unit">{text.back_none_yet}</p>{/if}
+                  {#if lag.lost > 0}<p class="unit">{text.back_lost.replace("{share}", pct(lag.lost))}</p>{/if}
+                </div>
+              </div>
+              <span class="note">{text.back_check.replace("{total}", (100 * lag.total).toFixed(1)).replace("{n}", String(backtrace.parcels))}
+                {backtrace.reachedHours < TRACE_DAYS * 24 ? text.back_reached.replace("{d}", (backtrace.reachedHours / 24).toFixed(1)) : ""} {text.back_conservative}</span>
+            {/if}
+          {/if}
+        </section>
+      {/if}
+
       <!-- The time strip: always there, menu open or hidden. -->
       <div class="strip" role="group" aria-label={text.time_bar} bind:clientHeight={stripH}>
         <div class="modes">
@@ -960,6 +1091,7 @@
         </label>
         <div class="actions">
           <button class="add" title={text.tip_add_pollutant} onclick={startPlacing} disabled={placing || draft !== null}>{text.add_pollutant}</button>
+          <button title={text.tip_back_trace} onclick={startTracing} disabled={tracing || traceBusy}>{text.back_trace}</button>
           <button bind:this={menuButton} class="menu-button" class:on={menuOpen} aria-expanded={menuOpen} aria-controls="display-menu" aria-label={menuOpen ? text.menu_hide : text.menu_show} title={menuOpen ? text.menu_hide : text.menu_show} onclick={() => setMenu(!menuOpen)}>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z" /><path d="m2 12 10 5 10-5" /><path d="m2 16 10 5 10-5" /></svg>
             <span>{text.menu_button}</span>
@@ -1380,6 +1512,14 @@
   .swatches i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
   .swatches i.sq { border-radius: 2px; }
   .phases { border-collapse: collapse; font-size: 0.72rem; margin: 4px 0; }
+  .trace { display: flex; flex-direction: column; gap: 4px; align-self: flex-start; max-width: min(60rem, 100%); max-height: 45vh; overflow: auto; font-size: 0.8rem; }
+  .app.menu-open .trace { max-width: min(60rem, calc(100% - var(--drawer-w) - 12px)); }
+  .trace-head { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .trace .lags { display: flex; gap: 4px; flex-wrap: wrap; }
+  .trace .lags button.on { outline: 2px solid currentColor; }
+  .trace-cols { display: flex; gap: 18px; flex-wrap: wrap; }
+  .trace-cols ul { margin: 2px 0 0; padding-left: 1.1rem; }
+  .trace .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
   .phases th, .phases td { padding: 1px 6px 1px 0; text-align: left; }
 
   /* The map's own controls kept clear of the strip and the drawer. */

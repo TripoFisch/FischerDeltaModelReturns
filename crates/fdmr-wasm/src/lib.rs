@@ -978,6 +978,46 @@ impl Region {
         self.core.step_to(t);
     }
 
+    /// Run the networks and meshes back in time to `t` together (#196):
+    /// where the water at each parcel was before, and where it came into the
+    /// region (`came_from`). Build the reaches at the later time for it.
+    pub fn step_back_to(&mut self, t: f64) {
+        self.core.step_back_to(t);
+    }
+
+    /// The water traced back to where it came into the region so far (#196),
+    /// five numbers each: the reach's kind (0 a network, 1 a mesh) and index,
+    /// the junction (or pool, after the junctions) whose inflow it came in by
+    /// (-1 from the sea), when it came in (s) and its mass (kg).
+    #[must_use]
+    pub fn came_from(&self) -> Vec<f64> {
+        use fdmr_compute::backtrace::Source;
+        use fdmr_compute::region::Reach;
+        let mut out = Vec::new();
+        for (r, a) in self.core.came_from() {
+            let (kind, i) = match *r {
+                Reach::Network(i) => (0.0, i),
+                Reach::Mesh(i) => (1.0, i),
+            };
+            let at = match a.source {
+                Source::Sea => -1.0,
+                #[allow(clippy::cast_precision_loss)]
+                Source::Inflow(n) => n as f64,
+            };
+            #[allow(clippy::cast_precision_loss)]
+            out.extend([kind, i as f64, at, a.t, a.mass]);
+        }
+        out
+    }
+
+    /// The mass in the water of the networks and meshes, whenever released,
+    /// kg: traced backward, with `came_from` and what was lost at a join, all
+    /// that was released.
+    #[must_use]
+    pub fn mass_in_water_back(&self) -> f64 {
+        self.core.mass_in_water_back()
+    }
+
     /// Drift every reach's flow particles `dt` s with time held, passing them across the joins.
     pub fn drift_frozen(&mut self, dt: f64) {
         self.core.drift_frozen(dt);

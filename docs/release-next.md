@@ -38,6 +38,7 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
 
 ## New
 
+- **Where did this come from?** (#196): pick a place on the water in the Delta, the Bay or the coast, and the viewer traces the water there at the time shown back on the published flows, up to the 14 days they hold. It shows where that water was 6 hours, 1, 3, 7 and 14 days before, its share in each bay and reach, and the share that came in from each river, the land's drains, the sea and the other inflows, with when. The shares add up to the whole. It traces the water, a conservative tracer: decay and settling are not run backward. The rivers above the Delta are not traced back yet; water the Delta takes in from a river is shown as from that river.
 - **Residence time, exposure time and return coefficient** for each place a release enters, with spring and neap maps for the Bay (#197).
 - **The coast's radar check** scores WCOFS's top level and shows a steady offset as one; WCOFS's 40 levels are kept for full-3D runs (#149, #150).
 - **The outfall's share of the channel**: the substance panel says when a release's flow is more than 5% of the channel's (#160).

@@ -176,7 +176,11 @@ impl NetworkTracer {
         if ours.is_empty() {
             return None;
         }
-        let now = self.conditions(self.time);
+        let now = if self.back {
+            self.back_conditions(self.time)
+        } else {
+            self.conditions(self.time)
+        };
         let mut ways: Vec<(Place, f64)> = ours
             .iter()
             .map(|&(c, end)| {

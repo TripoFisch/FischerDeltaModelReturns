@@ -58,6 +58,14 @@ impl NetworkTracer {
         let link_flow = links
             .at(t, "flow")
             .unwrap_or_else(|| vec![0.0; self.topo.link_pool.len()]);
+        let inflow = nodes.at(t, "inflow").map_or_else(
+            || vec![0.0; n + self.topo.pools],
+            |v| {
+                v.into_iter()
+                    .map(|q| if q.is_finite() { q } else { 0.0 })
+                    .collect()
+            },
+        );
         let u = |q: &Vec<f64>| -> Vec<f64> {
             q.iter()
                 .zip(&area)
@@ -81,6 +89,8 @@ impl NetworkTracer {
                 .map(|v| if v.is_finite() { *v } else { 0.0 })
                 .collect(),
             link_flow,
+            inflow,
+            back: false,
         })
     }
 
@@ -116,6 +126,10 @@ impl NetworkTracer {
         }
         if now.export[n] > 0.0 {
             ways.push((Place::Gone(self.exported(n)), now.export[n]));
+        }
+        // Traced backward, the water that came in from outside here is a way out.
+        if now.back && now.inflow.get(n).copied().unwrap_or(0.0) > 0.0 {
+            ways.push((Place::Gone(Fate::Inflow(n)), now.inflow[n]));
         }
         if now.withdrawal[n] > 0.0 {
             ways.push((Place::Gone(Fate::Diverted), now.withdrawal[n]));
@@ -156,6 +170,9 @@ impl NetworkTracer {
                     }
                     if now.withdrawal[i] > 0.0 {
                         ways.push((PoolExit::Gone(Fate::Diverted), now.withdrawal[i]));
+                    }
+                    if now.back && now.inflow.get(i).copied().unwrap_or(0.0) > 0.0 {
+                        ways.push((PoolExit::Gone(Fate::Inflow(i)), now.inflow[i]));
                     }
                     let out: f64 = ways.iter().map(|w| w.1).sum();
                     let v = now.pool_volume[p];

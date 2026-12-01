@@ -296,3 +296,53 @@ def test_the_archive_is_taken_at_the_published_nodes_from_another_mesh(tmp_path)
     n = len(m.x)
     level = np.asarray(dict((f_[0], f_[2]) for f_ in flds)["level"]).reshape(steps, n)
     assert level[0] == pytest.approx(0.3 + 1e-4 * m.x - 2e-4 * m.y, abs=1e-5)
+
+
+def joined_region(tmp_path, drift: float):
+    """A bay 2 km long handing on east to a coast 4 km long that ends at the open sea, a steady current
+    `drift` m/s east, no mixing: the two as fdmr_py.RegionParcels joins them, the bay mesh 0."""
+    bay, coast = tmp_path / "bay", tmp_path / "coast"
+    strip_reach(bay, "bay", 0.0, 21, {"coast": "east"}, 0.0, drift)
+    strip_reach(coast, "coast", 2000.0, 41, {"bay": "west", "open": "east"}, 0.0, drift)
+    r = fdmr_py.RegionParcels()
+    meshes = [exchange.Mesh(bay), exchange.Mesh(coast)]
+    index = {m.reach: r.add_mesh(*m.topology(m.edges_all, T0, 3 + k)) for k, m in enumerate(meshes)}
+    for m in meshes:
+        i = index[m.reach]
+        for edge, name in enumerate(m.handoff_names(m.edges_all)):
+            if name in index:
+                r.set_mesh_edge(i, edge, index[name])
+        r.set_node_diffusivity(i, [0.0] * len(m.x))
+        for f in sorted(m.days):
+            r.load_day(i, str(f))
+    return r
+
+
+def test_water_on_the_coast_is_traced_back_across_the_join_into_the_bay(tmp_path):
+    # #196: the water at x = 3000 m on the coast, in a current of 0.1 m/s out of the bay, was 1,440 m up
+    # current four hours before: back across the join, at x = 1560 m in the bay. Every parcel is still in
+    # the water, so nothing is booked to a source, and the shares add up to the whole.
+    r = joined_region(tmp_path, 0.1)
+    t = T0 + 2 * 86_400
+    r.set_time(t)
+    assert all(r.add_parcel(1, 3000.0, 200.0, t, 0, k) for k in range(100))
+    r.step_back_to(t - 4 * 3600)
+    bay = [s for s in r.states(0) if s[3] == -1]
+    assert len(bay) == 100 and not [s for s in r.states(1) if s[3] == -1]
+    assert abs(np.mean([s[1] for s in bay]) - 1560.0) < 60.0
+    assert r.mass_in_water() + sum(c[3] for c in r.came_from()) + r.lost_at_join() == pytest.approx(100.0)
+
+
+def test_water_in_the_bay_is_traced_back_out_to_the_sea(tmp_path):
+    # The current into the bay at 0.1 m/s: the water at x = 1500 m came in by the coast's open end,
+    # 4,500 m away, 45,000 s before. All of it is booked to the sea, by the coast, about then.
+    r = joined_region(tmp_path, -0.1)
+    t = T0 + 2 * 86_400
+    r.set_time(t)
+    for k in range(50):
+        r.add_parcel(0, 1500.0, 200.0, t, 0, k)
+    r.step_back_to(t - 15 * 3600)
+    came = r.came_from()
+    assert len(came) == 50 and {c[0] for c in came} == {1}
+    assert abs(np.mean([c[2] for c in came]) - (t - 45_000)) < 400
+    assert r.mass_in_water() == 0 and sum(c[3] for c in came) == pytest.approx(50.0)
