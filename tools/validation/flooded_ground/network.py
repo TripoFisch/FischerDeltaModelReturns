@@ -51,7 +51,7 @@ import argparse
 import json
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -203,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     times = start + dt * np.arange(1, steps + 1)
     clock["build"] = round(time.time() - t)
 
-    ground = load_ground(a.region, pools_file)
+    ground = load_ground(a.region, pools_file, date.fromisoformat(START))  # the ground and its works as they stood when the run starts
     rivers = river_channels.load(a.region)
     out = {"run": [START, END], "step_s": dt, "seconds": clock, "runs": {},
            "tidal_pools": str(pools_file.name) if pools_file else None}
