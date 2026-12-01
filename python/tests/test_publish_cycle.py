@@ -59,6 +59,7 @@ def test_a_cycle_is_published_whole(cycle):
     # the cycle's own axis with no handoffs is format 1.0 (#80).
     assert set(index["data_age_s"]) == {"usgs"} and 0 <= index["data_age_s"]["usgs"] < 3 * 3600
     assert index["format_version"] == [1, 0]
+    assert "seabed" not in index  # the test region has no seabed.toml (#165)
     t0 = (now - 2 * DAY) // DAY * DAY
     n = (now + 2 * DAY - t0) // STEP + 1
     assert len(river["certainty"]) == n and river["certainty"][0] == 1
@@ -209,3 +210,16 @@ def test_a_regions_written_assumptions_go_beside_its_cycles(tmp_path):
     out = tmp_path / "publish"
     publish.publish(region, store, out, days=2, datums={}, ahead=2)
     assert (out / "assumptions.html").read_text() == "<p>held</p>"
+
+
+def test_a_region_with_a_seabed_says_so(tmp_path):
+    """#165: the index says the region has a seabed only where it has seabed.toml, so the viewer asks for no file that is not there."""
+    import shutil
+
+    region = tmp_path / "region"
+    shutil.copytree(REGION, region)
+    (region / "seabed.toml").write_text("")
+    now = int(time.time()) // STEP * STEP - 2 * STEP
+    store = seeded(tmp_path / "store" / "fdmr.sqlite", now)
+    cdir = publish.publish(region, store, tmp_path / "publish", days=2, datums={}, ahead=2)
+    assert json.loads((cdir / "index.json").read_text(encoding="utf-8"))["seabed"] is True

@@ -737,8 +737,9 @@
       map = createMap(mapEl, reach, region, flavor);
       // Every overlay's popup kept clear of the controls at the foot (#141).
       keepPopupsClear(map, () => document.querySelector(".dock"));
-      // The seabed, where the region has one built (basemap/<region>.seabed.*).
-      addSeabed(map, BASE, region, flavor, describeBed)
+      // The seabed, where the region has one built (basemap/<region>.seabed.*):
+      // asked for only where the index says so, so a region without one shows no 404 (#165).
+      if (index.seabed) addSeabed(map, BASE, region, flavor, describeBed)
         .then((info) => {
           seabed = info;
           if (info) (Object.keys(seabedOn) as SeabedPart[]).forEach((k) => toggleSeabed(k, seabedOn[k]));

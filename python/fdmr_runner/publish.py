@@ -1031,6 +1031,11 @@ def publish(
     if not hindcast and charts.exists():
         shutil.copyfile(charts, cdir / "charts.json")
         index["charts"] = "charts.json"
+    # Whether the region has a seabed (tools/seabed.py, #107): built off-cycle
+    # beside the basemap, where the region has seabed.toml. The viewer asks
+    # for basemap/<region>.seabed.json only where this says so (#165).
+    if (Path(region_dir) / "seabed.toml").exists():
+        index["seabed"] = True
     # Places to start a spill at sea (#114): the region's own list, for the map's menu.
     sp = Path(region_dir) / "spills.toml"
     if not hindcast and sp.exists():

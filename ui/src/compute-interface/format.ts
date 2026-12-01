@@ -113,6 +113,8 @@ export interface Index {
   places?: string;
   /** The region's charted features (charts.json, tools/enc.py), copied beside the index, where it has them. */
   charts?: string;
+  /** True where the region has a seabed built beside the basemap (basemap/<region>.seabed.*, tools/seabed.py; #165). */
+  seabed?: boolean;
   /** Water no reach carries (unmodelled_water.json, #117): points to show as grey dots. */
   unmodelled_water?: string;
   /** Places to start a spill at sea (spills.json, #114). */
