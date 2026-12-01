@@ -16,6 +16,17 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
 - **Crossing into the Bay** (#162, #197): "come in through the Golden Gate" counted a parcel again each time it left past the coastal join and came back; each parcel is now counted once.
 - **Nightly exchange** (#161): ran on the Bay alone, so water past the join could not return; now runs on the Bay and the coast together, with the Bay-only figure alongside.
 - **Water age** (#167): covered only the 14 published days; now reaches back 180 more days of NOAA's archived nowcasts, with the Delta outflow set to the measured value.
+- **Salt through junctions** (#156): our transport block carries the Rhine-Meuse network's published chloride.
+  - Old: it fell back to first-order upwind at both ends of every channel, which smeared salt at every junction.
+  - New: where a junction only passes water on, salt crosses it as if it were one channel; where waters meet, the junction still mixes them.
+  - Each held-out Rhine-Meuse station's error moved by 0.4% or less.
+  - In the Bay-Delta experiments, the change brings our block from 5–8% saltier than DWR's QUAL in the interior Delta to 1–2.5%, and to the same verdict as QUAL at 41 of 45 judged stations. The Bay-Delta's published salinity is still QUAL's.
+- **Flooded ground and the Cosumnes** (#164, #175):
+  - **The ground:** 3DEP's ground was fetched stretched north–south, so banks beside the Delta stood up to 2 km from their levees. It is now fetched true, on 3.3 m cells, and each bank's crest is the lowest way from the ground to the river's mapped water (NHD High Resolution).
+  - **New flooded ground:** New Hope Tract, the Cosumnes Preserve's lowlands and the ground west of Snodgrass Slough join McCormack-Williamson Tract as ground the network can flood.
+  - **The Cosumnes:** in our solver it now travels from 6.9 km below Michigan Bar to the Delta, instead of entering as Michigan Bar's flow at once. In March 2024 our level at Benson's Ferry peaked at 3.45 m against the gauge's 3.31 m, where before it read 4.39 m.
+  - **Unchanged:** HYDRO's published flows.
+- **McCormack-Williamson Tract as a tidal pool** (#163, still off): rebuilt on the true ground. Its levees are whole in the lidar, the lowest stretches at 3.41–3.48 m, so the tract is counted once, as the pool when it's on and as flooded ground when it's off.
 - **Land drains** (#191): the drain check scored every day of each experiment; it now scores only the judged days, leaving out the first months while the channels fill with salt. The default land law stays `prescribed`.
 
 ## New

@@ -2225,7 +2225,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:269`: "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
 - `python/fdmr_runner/coast.py:585`: (ref:kurapov2022), so this is a check of how closely it holds to it, not
 - `regions/sf-bay-delta/coast.toml:3`: ref:kurapov2022), a ROMS model that assimilates satellite sea temperature,
-- `regions/sf-bay-delta/coast.toml:179`: currents (ref:kurapov2022), so this is not independent of the model. A
+- `regions/sf-bay-delta/coast.toml:182`: currents (ref:kurapov2022), so this is not independent of the model. A
 - `regions/sf-bay-delta/offshore_sources.toml:34`: 2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):
 
 ## kurobe2022
@@ -2293,7 +2293,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:238`: "the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), "
 - `python/fdmr_plugins/registry.py:287`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
 - `regions/sf-bay-delta/bay.toml:34`: off northern California (ref:largier1993); every refit scores it, and the
-- `regions/sf-bay-delta/coast.toml:141`: Memory 12 hours as the bay's (ref:largier1993); every run scores it on the
+- `regions/sf-bay-delta/coast.toml:144`: Memory 12 hours as the bay's (ref:largier1993); every run scores it on the
 
 ## leggett1972
 
@@ -4291,7 +4291,7 @@ Checked: 48 hours over the Gulf of the Farallones read 29 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/bay.toml:488`: ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
-- `regions/sf-bay-delta/coast.toml:176`: The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the
+- `regions/sf-bay-delta/coast.toml:179`: The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the
 - `regions/sf-bay-delta/offshore_sources.toml:62`: ref:hfradar_w2): hourly total vectors, each product a rolling window of about
 
 ## unesco1981

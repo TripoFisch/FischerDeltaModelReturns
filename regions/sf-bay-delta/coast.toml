@@ -110,7 +110,10 @@ forecast = { server = "https://pae-paha.pacioos.hawaii.edu/erddap", dataset = "w
 # what a run could be asked to redo), not the year's archive. `keep = false`
 # removes what is kept.
 [model_levels]
-keep = true
+# Off for now (1 Dec 2026): inside the 6-hourly cycle the first fetch of every level ran past the
+# cycle's 50 minutes when NOAA's server was slow (504s), and the Delta failed to publish. Back on
+# once the levels are fetched in their own time-limited step; they are for the full-3D runs (#112).
+keep = false
 names = ["u", "v", "w", "temp", "salt"]
 days = 14
 
