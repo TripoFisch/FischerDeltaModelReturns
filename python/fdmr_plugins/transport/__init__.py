@@ -70,10 +70,10 @@ from dataclasses import KW_ONLY, dataclass, field
 
 import numpy as np
 
-# The target cell length. The scheme adds dispersion of its own (about u dx / 2 where its limiter
-# cuts back), as large as DWR's lambda |u| at 500 m (#124). On ten weeks of the Delta's own flows
-# (#156), limited through the junctions, 200 m is within 0.8% of 50 m at every EC station, 150 m
-# within 0.4% at twice the cost, 100 m within 0.2% at five times. tools/validation/transport/README.md.
+# The target cell length. Upwind's own dispersion, about u dx / 2, is DWR's lambda |u| at 500 m (#124).
+# With fixed sources (#156), 200 m is within 0.8% of 50 m at every EC station; on the real
+# sources, 0.9 to 2.5% above QUAL in the interior, and 100 m within 0.5% at six times the cost. 200 m
+# stays the default. tools/validation/transport/README.md.
 CELL_LENGTH = 200.0
 COURANT = 0.9  # the most of a cell's water the flows and exchanges may take in one substep
 MAX_SUBSTEPS = 400

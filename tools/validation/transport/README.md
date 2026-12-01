@@ -317,15 +317,14 @@ for ten weeks, the sources held fixed: Martinez 20,000 µS/cm, Sacramento 150, V
   The new scheme at 200 m is within 0.8% of the 50 m answer everywhere, at 1.2 times the old one's cost. 200 m stays
   the default. #124's convergence study, on Antioch over a week from QUAL's start, had put 200 m within 1% of 50 m: at
   Antioch it is (0.7%), but the interior is slower to converge.
-- **So the fix takes 2.4 to 2.7% off the interior at 200 m**, 1.4 to 1.6% off Dutch Slough, False River and Rio
-  Vista, 1.1% off Sherman Island and nothing off Port Chicago: **about half of the 5 to 8% excess over QUAL.**
+- **On these fixed sources the fix takes 2.4 to 2.7% off the interior at 200 m**, 1.4 to 1.6% off Dutch Slough, False
+  River and Rio Vista, 1.1% off Sherman Island and nothing off Port Chicago. On the Delta's real sources it takes more:
+  4 to 5% off the interior, which is most of the excess (the runner's checks, below). The fixed sources' gradients are
+  not the Delta's, so this table shows how the schemes converge, not how much each is off QUAL.
 
-**Not yet found: the other 3 to 5%.** It is a difference between our block, converged, and QUAL, with the same flows
-and inputs. Off the runner there is no QUAL to compare with channel by channel. Left to look at: QUAL gives no
-dispersion between parcels smaller than a tenth of its 500 ft parcel (around slack water, near a channel's ends);
-how QUAL's station values are drawn from its parcels; and anything in QUAL's inputs that the block reads otherwise.
-`ours_156.py` (below) compares each channel's EC with QUAL's own output over a live run, with each scheme and at more
-than one cell length, which shows where in the network the rest is. Nothing is fitted to close it.
+**What was thought left, 3 to 5%, was not there.** From the table above, the fix looked like half of the excess, and
+the rest a difference from QUAL. On the real sources the runner's checks (below) put what is left at 200 m at 0.9 to
+2.5% in the interior, and at 100 m within 0.5% of QUAL at every station checked. Nothing was fitted to close it.
 
 **Where the scheme mixes: a salinity variance budget.** The block keeps, when asked (`Transport(..., variance=True)`),
 an online budget of the substance's variance (conc² m³), split three ways (Burchard and Rennau 2008,
@@ -358,15 +357,14 @@ On the ten weeks above, over the last week (`scheme_156.py ... variance`):
   San Joaquin +10%, Sherman Island +2%, Rio Vista 0; Twitchell -24%, Holland Cut -51%, Blind Point -46%, Antioch and
   Dutch Slough below -100% (more steepening than dispersion's mixing). Bacon Island's, Mildred Island's and Fisherman's
   Cut's channels have too little variance to say.
-- **So the 3 to 5% still above QUAL is not our scheme's mixing.** It is in the law, the inputs or QUAL. QUAL's own
-  scheme mixes too (it merges parcels, and mixes a small new parcel into the next), which would make QUAL saltier, not
-  fresher. What would make QUAL fresher is its dispersion acting less than its law says: it gives none between parcels
-  under a tenth of its 500 ft parcel, as the new parcels at a channel's ends are around slack water. That is the
-  first thing to check against QUAL's output channel by channel (`ours_156.py`, with `--variance` for our side).
+- **On these fixed sources, with the new scheme, the scheme adds no mixing inside the interior's channels.** On the
+  real sources the runner's checks (below) show that what is left above QUAL goes with the cell length: at 100 m it is
+  gone. These fixed sources had put 200 m within 0.8% of 50 m, which on the real sources it is not (Jersey Point 1.6%
+  above QUAL at 200 m, 0.4% at 100 m). The budget on the real sources (`ours_156.py --variance`) has not been run.
 
-Where QUAL is itself too fresh (Bethel, Franks Tract, Holland Cut and Old River in 2015 and 2021), ours was better
-than QUAL only by being saltier. Some of those verdicts are expected to turn to the same on the rerun: the fix moves
-ours toward the block's own converged answer, not toward the measured.
+Where QUAL is itself too fresh (Bethel, Franks Tract, Holland Cut and Old River in 2015 and 2021), the old scheme was
+better than QUAL only by being saltier. On the rerun those verdicts turned to the same (below): the fix moves ours
+toward QUAL, not toward the measured.
 
 ## Our block on our solver's own water (#156, 30 November 2026)
 
@@ -395,3 +393,81 @@ live run's water (about 134 days) is about 0.4 GB.
   `--shadow-days`, the shadow's way through `on_shadow`.
 - **The Rhine-Meuse's chloride**, on the same block, is unchanged: its fitted dispersion length is still 3 km, and its
   held-out stations moved by 0.4% or less (tools/validation/rhine_meuse_tidal/README.md).
+
+## The runner's checks of the fix (#156, 1 December 2026)
+
+Branch `claude/transport-156` at 5239356, the two jobs in the #156 report: the four experiments with both schemes on
+the same HYDRO flows (`fdmr_runner.experiment --transport prescribed,prescribed:tvd-van-leer-inner`, then
+`transport_124.py`), and `ours_156.py` on live run 20261201T0622Z (`--more-cell-lengths 100 --shadow-days 21`).
+
+**The experiments, as built, 200 m.** Ours' mean over the judged days against QUAL's:
+
+| Where | Stations | Old scheme (as #124 built it) | New scheme |
+|---|---|---|---|
+| Interior Delta, 2015 and 2021 | BET, BAC, FAL, FRK, HOL, OSJ, DSJ, FCT, TWI, BLP | +5.2 to +7.7% | +0.9 to +2.5% |
+| Mildred Island, 2021 | MDM | +3.8% | +0.8% |
+| Rio Vista | RVB, 2018 and 2023 | +2.0 to +3.7% | +0.4 to +0.8% |
+| Sherman Island | SSI, 2018 and 2023 | +1.8 to +2.2% | +0.4 to +0.5% |
+| Suisun Marsh and Bay | MSL, NSL, BDL, HUN, GZL, HON, RYC, MAL, CSE | -0.2 to +1.2% | -0.3 to +0.4% |
+| Inner Suisun sloughs | VOL, GOD | +1.3 to +9.5% | +0.7 to +5.0% |
+
+Judged days as built, the 5% rule on the mean absolute difference against QUAL's (better / same / worse):
+
+| Experiment | Old scheme | New scheme |
+|---|---|---|
+| false-river-barrier-2015 | 8 / 1 / 0 | 0 / 9 / 0 |
+| false-river-barrier-2021 | 5 / 1 / 4 | 0 / 9 / 1 |
+| suisun-gates-2018 | 3 / 9 / 1 | 2 / 11 / 0 |
+| suisun-gates-2023 | 2 / 9 / 2 | 1 / 12 / 0 |
+| **All 45** | **18 / 20 / 7** | **3 / 41 / 1** |
+
+- **The new scheme is the same as QUAL at 41 of 45.** It is better at three, Hunter Cut (2018) and Volanti Slough (2018
+  and 2023), where QUAL is 300 to 2,600 µS/cm too fresh; and worse at one, False River in 2021 (MAE 244 against QUAL's
+  227), where QUAL is itself too salty and ours is 1.5% saltier still. With the no-action and no-barrier scenarios
+  too, 84 of 90 are the same.
+- **The old scheme's 18 "better" were saltiness**, at stations where QUAL is too fresh: the 2015 interior but False
+  River; Bethel, Franks Tract, Holland Cut, Old River and Mildred Island in 2021; and Hunter Cut, Volanti and Goodyear
+  Sloughs in Suisun. It was worse wherever QUAL is too salty
+  or about right (False River, Dutch Slough, Fisherman's Cut and Twitchell in 2021; Rio Vista; Sherman Island 2023).
+- **Mass:** each run's unaccounted salt is under 5e-10 of what came in, with either scheme.
+- **Cost:** the block at 200 m took 790 to 800 s on a False River run (275 days) with the new scheme, 634 to 648 s with
+  the old; 551 s and 440 s on a Suisun run. The eight runs took 3 h 49 min, HYDRO and QUAL included.
+
+**The live run, 200 m.** Ours' mean over the run against QUAL's at QUAL's stations:
+
+| Station | Old scheme, our solver's water | New scheme, our solver's water | New scheme, HYDRO's | New scheme, HYDRO's, 100 m |
+|---|---|---|---|---|
+| Sacramento R at Port Chicago (RSAC064) | -0.2% | -0.2% | 0.0% | +0.1% |
+| Sacramento R at Collinsville (RSAC081) | +0.6% | +0.1% | +0.2% | +0.4% |
+| Sacramento R at Emmaton (RSAC092) | +1.8% | +0.2% | +0.5% | +0.5% |
+| San Joaquin R at Antioch (RSAN007) | +2.3% | +0.8% | +0.9% | +0.4% |
+| San Joaquin R at Jersey Point (RSAN018) | +5.5% | +1.5% | +1.6% | +0.4% |
+
+Against QUAL's own output, channel by channel, the mean over the run, at the 425 channels where QUAL's mean is over
+200 µS/cm:
+
+| Run | Median | 90th percentile | Channels 5% saltier | 5% fresher |
+|---|---|---|---|---|
+| Old scheme, our solver's water | +2.5% | +5.7% | 84 | 0 |
+| New scheme, our solver's water | +0.3% | +1.7% | 13 | 1 |
+| Old scheme, HYDRO's | +2.6% | +5.5% | 80 | 0 |
+| New scheme, HYDRO's | +0.6% | +1.6% | 14 | 1 |
+| Old scheme, HYDRO's, 100 m | +0.5% | +1.2% | 4 | 0 |
+| New scheme, HYDRO's, 100 m | +0.1% | +0.4% | 1 | 1 |
+
+- **What is left at 200 m goes with the cell length.** At 100 m the new scheme is within 0.5% of QUAL at every
+  station and at 423 of 425 channels within 5%. The old scheme at 100 m is about where the new one is at 200 m.
+- **200 m stays the default.** The block on the whole live run (about 134 days) took 182 s at 200 m and 1,052 s at
+  100 m (61 substeps at most against 17), so in the experiments 100 m would take five to six times as long. What 200 m
+  leaves, 1 to 2.5% in the interior, turns one verdict of 45 (False River, 2021).
+- **Our solver's water and HYDRO's give the same salt**, within 0.4% at every station, with either scheme. The
+  solver from DWR's inputs over the run took 229 s. Unaccounted salt is under 8e-10 of what came in on either water.
+- **Emmaton is worse than QUAL with every run** (MAE 744 against 678 with the new scheme, 751 at 100 m), with the new
+  scheme's mean within 0.5% of QUAL's: a difference in timing at the salt front (correlation with QUAL 0.987), not in the mean. It
+  was so on 29 November too, and it is not this misfit.
+- **The shadow's way** (`qual_driver.on_shadow`, HYDRO's water up to the last 21 days, our solver's in them), against
+  QUAL's output over the window at the 505 channels where QUAL's mean is over 200 µS/cm: the new scheme median +0.3%,
+  90th percentile +1.4%, 10 channels 5% saltier and 2 fresher; the old scheme +1.4%, +6.0%, 97 and 1. Unaccounted salt 2.6e5 of 1.1e15 in. The window's
+  solver took 44 s and the block 184 s.
+- **Memory:** the job's own count of its peak was 2.7 GB (2.4 GB for the solver's run with every step kept); the
+  runner's count for the unit was 4.3 GB, under the 4.5 GB cap.

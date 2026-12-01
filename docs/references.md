@@ -272,7 +272,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:147`: "scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as "
 - `python/fdmr_plugins/transport/__init__.py:54`: to mixing its waters (Burchard and Rennau 2008, ref:burchard2008; online,
 - `python/fdmr_plugins/transport/__init__.py:202`: """One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as
-- `tools/validation/transport/README.md:332`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
+- `tools/validation/transport/README.md:331`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
 
 ## cdfg2001stripedbass
 
@@ -3207,7 +3207,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:148`: "Schlichting et al. 2023 (ref:schlichting2023)",
 - `python/fdmr_plugins/transport/__init__.py:55`: as Schlichting et al. 2023, ref:schlichting2023). It closes to rounding. A
 - `python/fdmr_plugins/transport/__init__.py:203`: Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell
-- `tools/validation/transport/README.md:332`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
+- `tools/validation/transport/README.md:331`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
 
 ## schmalz2014
 
