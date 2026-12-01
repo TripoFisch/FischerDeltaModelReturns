@@ -59,6 +59,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
+- `crates/fdmr-compute/src/backtrace.rs:9`: are (Anderson 1982, ref:anderson1982; Thomson 1987, ref:thomson1987;
 - `crates/fdmr-compute/src/mesh/mod.rs:1180`: ref:anderson1982; the well-mixed condition, Thomson 1987,
 - `python/fdmr_plugins/registry.py:254`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:333`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
@@ -1671,6 +1672,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
+- `crates/fdmr-compute/src/backtrace.rs:10`: Flesch, Wilson and Yee 1995, ref:flesch1995). At a junction, water traced
 - `crates/fdmr-compute/src/mesh/mod.rs:1182`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
 - `python/fdmr_plugins/registry.py:254`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:333`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
@@ -4145,6 +4147,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 
 Used in:
 
+- `crates/fdmr-compute/src/backtrace.rs:9`: are (Anderson 1982, ref:anderson1982; Thomson 1987, ref:thomson1987;
 - `crates/fdmr-compute/src/mesh/mod.rs:1181`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
 - `python/fdmr_plugins/registry.py:254`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:333`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
