@@ -233,7 +233,7 @@ Phase B's dates are its in-water season's end (1 August to 31 October; ref:rwqcb
 - **The model has 1.4 to 2.3 km² more water than the radar sees.** DWR's addendum gives about 1,200 acres (4.86 km²) at or below the tract's mean higher high water of 5.1 ft (1.55 m), from cbec's 2022 survey; 3DEP's 2018 cells give 5.70 km² there. The rest lies at the tract's edge, where it may be emergent marsh, which the radar does not count as open water, or ground higher now than in 2018 (the Mokelumne breach's sediment fan, the restoration's fill): not told apart here. Per cell: at most 4 misses on any pass, 145 to 233 false alarms; CSI 0.63 to 0.70 on every pass but 3 March, where on the lidar's levees it was 0 before the flood.
 - At the peak (3.66 m on 15 February) the east weir and the stage over it fill the whole tract, 17.2 million m³.
 
-**Its tidal pool (#163)** takes the same works (`tidal_pools.toml`): openings at 0.76 m (node 260), 2.13 and 3.87 m (258) and 3.38 m (258, 449), starting at 1.46 m, Benson's Ferry's mean stage over the dry autumn of 2024. Its drawn water is the cells at or below 1.46 m (5.52 km², `pool_water.json`).
+**Its tidal pool (#163)** takes the same works (`tidal_pools.toml`): openings at 0.76 m (node 260), 2.13 and 3.87 m (258) and 3.38 m (258, 449), starting at 1.46 m, Benson's Ferry's mean stage over the dry autumn of 2024. Its drawn water is the cells at or below 1.46 m (5.52 km², `pool_water.json`). It is on in every Delta run since 1 December 2026 (below).
 
 **The Preserve's lowlands are taken out** (`ground.toml`, ground/north_of_mokelumne.json deleted). They are the Cosumnes River Preserve's floodplain, not ground behind banks:
 - west of Interstate 5 they are riparian forest open to Lost Slough and the Mokelumne: their "banks" there, 1.2 to 1.8 m, lie at or below their own cells' beds (1.5 to 2.0 m);
@@ -279,9 +279,42 @@ Our level at Benson's Ferry's node (257) against its measured stage (peak 3.31 m
   - Before (the lidar's levees, and the Preserve's lowlands as a block): 3.30 m, RMS 0.34 m. Then only the Preserve's lowlands took water, up to 1.5 million m³, passing up to 84 m³/s from Lost Slough to the Mokelumne, and their budget did not close: 11.5 million m³ over the run, 2 m³/s on average.
 - **What is still off:** the mean difference stays at -0.20 m over the run, and the flood peaks a day early at Benson's Ferry. Neither is the Cosumnes's peak. The water no gauge measures (21% over the flood) is not in DWR's inputs.
 
+### 1 December 2026: McCormack-Williamson Tract's tidal pool in the published run (#163)
+
+**The trial** (on the runner; files in /srv/fdmr-data/scratch/mcw163b/ on CT 705): two Delta runs as the cycle makes them, as of 30 November 2026 00:00, one as published (`base.checks`) and one with `--tidal-pools` (`pool.checks`), the pool on the works above.
+- **The pool follows the tide.** Its level over the last 14 days: 1.12 to 2.12 m NAVD88, mean 1.63 m (`level.txt`).
+- **Our solver carries it as HYDRO does** (`shadow.json`, 14 days): 10 pools (DWR's 9 and the tract); median RMS difference in level 0.0001 m; RMS difference in flow as a share of each channel's tidal range, median 0.019, at most 0.093 (channel 532).
+
+**Tidally filtered flow** (25-hour means; mean absolute error against the gauge, m³/s, without → with the pool):
+
+| Station | Without | With | |
+|---|---|---|---|
+| Sacramento River at Rio Vista | 90.1 | 80.4 | closer; mean 243 → 253 against 334 measured |
+| Sacramento River above the Delta Cross Channel | 12.3 | 10.2 | closer; through each tide 45 → 24 |
+| Georgiana Slough | 7.7 | 4.1 | closer |
+| Steamboat Slough | 10.7 | 9.3 | closer |
+| Collinsville | 907 | 869 | closer |
+| Emmaton | 561 | 517 | closer |
+| Delta Cross Channel | 6.9 | 15.5 | further; mean 92.6 → 78.7 against 93.9 measured; through each tide 67.6 → 29.4, closer |
+| Sacramento River below Georgiana Slough | 7.3 | 8.8 | further |
+| Jersey Point | 275 | 315 | further |
+| Port Chicago | 1870 | 1923 | further |
+
+**Net daily flow, mean difference from the gauge** (m³/s, without → with): Rio Vista -78.8 → -73.0; Threemile Slough -16.7 → -19.3; Walnut Grove +4.5 → +12.0; Sacramento River below Georgiana Slough +7.8 → +12.8. Salinity was almost unchanged.
+
+**The verdict: on by default** (`dsm2.toml` `tidal_pools`, 1 December 2026).
+- The tract is open tidal water: the documents, the 2025 image and every radar pass of early 2025 say so (above). Without the pool the published run has dry land there.
+- The pool runs sound: it follows the tide, and our solver carries it as HYDRO does.
+- 6 of the 10 checked flows came closer to their gauges, among them Georgiana Slough and the Sacramento above the Delta Cross Channel, near the tract, and Rio Vista; the Sacramento below Georgiana Slough, as near, moved away. Flow through each tide came much closer at the two stations nearest the tract (above the Delta Cross Channel 45 → 24, the Delta Cross Channel 67.6 → 29.4 m³/s): the water a tidal pool takes in and gives back each tide is what those swings measure.
+- The cost: the Delta Cross Channel's mean flow, right without the pool (92.6 against 93.9 m³/s), is 16% low with it (78.7); net flow at Walnut Grove and below Georgiana Slough is further over the gauges; Jersey Point's filtered flow is 15% further off and Port Chicago's 3%.
+- The test set before the trial (no check away from the tract moving more than 5%) did not hold: most of the moves are larger than that, more of them toward the gauges than away. Nothing was fitted: the pool's ground, works and weir coefficient are those above, and they were not changed after the trial.
+- One window only (the 14 days to 30 November 2026), with the Delta Cross Channel as measured then.
+
+**The likely first cause of what got worse:** the pool's area. 3DEP's 2018 cells give 5.70 km² at the tract's mean higher high water (1.55 m), where DWR's addendum gives about 4.86 km² from cbec's 2022 survey, and the cells hold 1.4 to 2.3 km² more water than the radar sees on each pass (above). So at high water the pool is about 17% larger than DWR's survey gives, and takes in and gives back more water each tide than the tract does. Not tested here.
+
 ## What follows
 
-- **McCormack-Williamson Tract's works are placed from documents and one image, not surveyed.** The crests are the designs' (the 2024 as-built heights were not found); the Dead Horse Cut breach's sill of 2023-24 is an upper bound read from the tract's low water. A survey of the tract and its works (DWR's cbec surveyed its floor in November 2022, ref:dwr2023mwtaddendum) would replace both 3DEP's 2018 floor and these crests. Its pool (#163) takes the same works.
+- **McCormack-Williamson Tract's works are placed from documents and one image, not surveyed.** The crests are the designs' (the 2024 as-built heights were not found); the Dead Horse Cut breach's sill of 2023-24 is an upper bound read from the tract's low water. A survey of the tract and its works (DWR's cbec surveyed its floor in November 2022, ref:dwr2023mwtaddendum) would replace both 3DEP's 2018 floor and these crests. Its pool (#163) takes the same works, and its area: on in the published run, its area at high water is about 17% more than DWR's survey gives, the first suspect for the Delta Cross Channel's mean flow falling 16% low with it.
 - **The Preserve's floodplain is the river's, not a block's.** Its forest is open to Lost Slough and the Mokelumne; it belongs in the Mokelumne's own sections, as the Cosumnes's floodplain is in the Cosumnes's (`river_channels.toml`). Until then the network has no floodplain storage there. The flow-through budget that did not close (11.5 million m³ over 66 days, from Lost Slough to the Mokelumne) is still to find in `fdmr_math::shallow2d`'s breach exchange. It is not every block open at two nodes: McCormack-Williamson Tract, open at nodes 258 and 260 in the 2024 run, closes its budget to 1,415 m³.
 - **The Cosumnes's channel below 3DEP's water surface:** our level at McConnell stands 1.57 m over the gauge. A survey of the channel (DWR's, or the Cosumnes River Preserve's), or the channel's depth from the measured rating at McConnell, would set it.
 - **The water no gauge measures** (Deer Creek, Dry Creek, Morrison Creek; 21% of the flood below the forks).
