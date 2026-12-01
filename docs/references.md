@@ -377,7 +377,7 @@ Checked: Feature service queried for the Bay and the Delta, 29 Nov 2026
 
 Used in:
 
-- `docs/specification.md:685`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); 
+- `docs/specification.md:686`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); 
 - `python/fdmr_plugins/registry.py:235`: "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
 - `regions/sf-bay-delta/assumptions.html:116`: <tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td>On the Bay's and the coast's meshes, each land edge takes its type from NOAA's E
 - `regions/sf-bay-delta/banks.toml:11`: them (ref:cdfw_ds3115). Each class maps to a bank type directly
@@ -578,8 +578,9 @@ Used in:
 - `python/fdmr_plugins/tidal_network/__init__.py:48`: by default, common/common_vars.f90; ref:dsm2)."""
 - `python/fdmr_plugins/transport/__init__.py:16`: QUAL assumes within a channel (ref:dsm2, qual/route.f90): over a step, each
 - `python/fdmr_plugins/transport/__init__.py:28`: DQ = |DQQ Q| / dx; DSM2's channel table gives DQQ, ref:dsm2 and
-- `regions/rhine-meuse/tidal.toml:28`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
-- `regions/rhine-meuse/tidal.toml:297`: Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):
+- `regions/columbia/tidal.toml:41`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
+- `regions/rhine-meuse/tidal.toml:30`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
+- `regions/rhine-meuse/tidal.toml:299`: Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):
 - `regions/sf-bay-delta/dsm2.toml:1`: DSM2 for the Delta reach (specification 7.2; ref:dsm2): DWR's own historical study, run
 - `runner/dsm2/gtm-sediment.patch:6`: FDMR's change to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2), for suspended
 - `runner/dsm2/gtm-speed.patch:6`: FDMR's speed-up to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2),
@@ -1048,7 +1049,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:281`: "Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)", "fdmr_plugins.canal, fdmr_runner.canals")],
 - `python/fdmr_plugins/river_routing/channel.py:147`: (wide channel: hydraulic radius taken as depth; Chow 1959, ref:chow1959,
 - `python/fdmr_plugins/river_routing/model.py:26`: WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment
-- `regions/rhine-meuse/tidal.toml:315`: ref:chow1959).
+- `regions/rhine-meuse/tidal.toml:317`: ref:chow1959).
 - `regions/sf-bay-delta/blocks/canals.toml:21`: cvp_sections = { file = "canals.toml", at = "canal[id=cvp].section", source = ["ref:jrp2022dmc", "ref:chow1959"] }
 - `regions/sf-bay-delta/canals.toml:80`: 1959, Open-Channel Hydraulics, Table 5-6, ref:chow1959), and the canal's grade of 3 inches
 - `regions/sf-bay-delta/ground.toml:29`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
@@ -1087,6 +1088,18 @@ Checked: Crossref record of the DOI; preprint read, 29 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/fishing.toml:88`: ref:colborne2022, results, "Timing and duration of migration"; read from
+
+## cmop_critfc
+
+Columbia River Inter-Tribal Fish Commission (CRITFC), Coastal Margin Observation and Prediction program (CMOP) (2026). CMOP observation network (SATURN) and the Virtual Columbia River forecasts. https://cmop.critfc.org/
+
+*CRITFC took on CMOP in 2020. No SATURN station could be confirmed live on 30 Nov 2026: the three CMOP data sets on NANOOS's ERDDAP end in Oct-Nov 2025. The f33 forecast still runs (experimental, for research and education).*
+
+Checked: Read 30 Nov 2026, with NANOOS ERDDAP (erddap.nanoos.org)
+
+Used in:
+
+- `docs/regions/columbia.md:124`: CMOP** is now a program of the Columbia River Inter-Tribal Fish Commission (CRITFC took it on in 2020; ref:cmop_critfc). The old hosts (stccmop.org) do not connect.
 
 ## rd800
 
@@ -1962,6 +1975,20 @@ Used in:
 - `tools/validation/blooms/results.md:3`: Data.** Kurobe, Lehman, Lesmeister and Teh (2022), EDI edi.1076.1 (ref:kurobe2022). The table's MD5 matches EDI's record.
 - `tools/validation/checks.toml:167`: data = "ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys"
 
+## karna2015
+
+Kärnä, T., Baptista, A. M., Lopez, J. E., Turner, P. J., McNeil, C., and Sanford, T. B. (2015). Numerical modeling of circulation in high-energy estuaries: A Columbia River estuary benchmark. Ocean Modelling 88, 54-71. https://doi.org/10.1016/j.ocemod.2015.01.001
+
+*1-20 May and 25 Oct-3 Nov 2012 in SELFE alone, configurations compared; Tongue Point's level and near-bed salinity at SATURN-01, SATURN-03, JETTA and NCBN1; RMSE, bias, Murphy and Willmott scores. Its data: ref:karna2015data.*
+
+Checked: Full text read (NOAA repository copy, noaa/59427), 30 Nov 2026
+
+Used in:
+
+- `docs/regions/columbia.md:141`: The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
+- `docs/regions/columbia.md:254`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
+- `regions/columbia/tidal.toml:45`: estuary, z0 = 1e-4 m (ref:karna2015, Table 2), gives about 0.018 by the log
+
 ## lacy2023
 
 Lacy, J. R., Dailey, E. T., and Morgan-King, T. L. (2023). What controls suspended-sediment concentration and export in flooded agricultural tracts in the Sacramento-San Joaquin Delta?. San Francisco Estuary and Watershed Science 21(1), article 4. https://doi.org/10.15447/sfews.2023v21iss1art4
@@ -2142,6 +2169,7 @@ Used in:
 - `python/fdmr_runner/reach_slope.py:1`: """A river reach's bed slope from NHDPlus Version 2 (ref:nhdplus): the
 - `python/fdmr_runner/reach_slope.py:74`: f"{s['km']:.1f} km down from COMID {s['top_comid']} (reach {s['length_km']:.1f} km; ref:nhdplus), read {date.today()}")
 - `python/tests/test_whatif.py:197`: "at": "reaches[id=river].bed_slope", "sources": ["ref:nhdplus"], "published": 1, "to": 0.0005},
+- `regions/columbia/blocks/willamette.toml:22`: line = { file = "willamette.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/american.toml:23`: line = { file = "american.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/american.toml:24`: bed_slope = { file = "region.toml", at = "reaches[id=american].bed_slope", unit = "1", source = "ref:nhdplus" }
 - `regions/sf-bay-delta/blocks/bear.toml:22`: line = { file = "bear.json", source = ["ref:nldi", "ref:nhdplus"] }
@@ -2427,7 +2455,7 @@ Checked: OPeNDAP subset of fields.n003 of 29 Nov 2025 read, 29 Nov 2026 (0.50 MB
 
 Used in:
 
-- `docs/specification.md:682`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
+- `docs/specification.md:683`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
 - `python/fdmr_runner/coast.py:53`: ARCHIVE = "https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files"  # NCEI's OPeNDAP archive: YYYY/MM/<file> (ref:wcofs_ncei)
 - `regions/sf-bay-delta/coast.toml:12`: and before that from NCEI's archive (ref:wcofs_ncei): measured 29 Nov 2026,
 
@@ -2435,12 +2463,19 @@ Used in:
 
 NOAA National Centers for Environmental Information, and CIRES (2014). Continuously Updated Digital Elevation Model (CUDEM): 1/9 arc-second resolution bathymetric-topographic tiles. NOAA NCEI; NOAA Digital Coast (dataset 8483). https://doi.org/10.25921/ds9v-ky35
 
-*About 3 m (0.0000309 degrees), NAD83, NAVD88, 0.25 degree GeoTIFF tiles of 124-223 MB; the San Francisco tiles are versions 2022v1 and 2023v1, Marin and Point Reyes 2025v1. No tile at the Farallones (37.50-37.75 N, -123.25 to -122.75) and none east of -121.75. Not subject to copyright in the US. Confirmed, not used (regions/sf-bay-delta/seabed.toml says why).*
+*About 3 m (0.0000309 degrees), NAD83, NAVD88, 0.25 degree GeoTIFF tiles of 124-223 MB; the San Francisco tiles are versions 2022v1 and 2023v1, Marin and Point Reyes 2025v1. No tile at the Farallones (37.50-37.75 N, -123.25 to -122.75) and none east of -121.75. Not subject to copyright in the US. Confirmed, not used in the Bay (regions/sf-bay-delta/seabed.toml says why). The Columbia's 17 tiles (ncei19_*_2024v1) cover its mouth to Bonneville Dam and the Willamette only north of about 45.50 N: its network's sections (#194), read through NCEI's mosaic image service held to the 1/9 arc-second tiles (fdmr_adapters.ncei_dem, https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer).*
 
-Checked: Tile index and URL list on the NOAA coastal lidar bucket, metadata XML, 29 Nov 2026
+Checked: Tile index and URL list on the NOAA coastal lidar bucket, metadata XML, 29 Nov 2026; the mosaic service's getSamples read live at the Columbia's mouth, Portland and below Bonneville, 30 Nov 2026
 
 Used in:
 
+- `docs/regions/columbia.md:115`: | **NOAA NCEI CUDEM 1/9″** (ref:ncei_cudem) | Topobathymetry, about 3 m cells, NAVD88. 17 Columbia tiles (`ncei19_*_2024v1`), mouth to Bonneville. Not subject to copyright in the US | **used**: the ne
+- `python/fdmr_adapters/ncei_dem.py:18`: References: ref:ncei_cudem (references.toml).
+- `regions/columbia/blocks/tidal.toml:19`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
+- `regions/columbia/blocks/tidal.toml:20`: sections = { file = "tidal.json", source = "ref:ncei_cudem", note = "each channel's line and its cross-sections, built by fdmr_runner.network_build" }
+- `regions/columbia/flood_stages.toml:17`: beds are CUDEM's (ref:ncei_cudem), its sea level NOAA's on NAVD88.
+- `regions/columbia/flood_stages.toml:19`: tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
+- `regions/columbia/tidal.toml:8`: arc-second topobathymetry (ref:ncei_cudem; NAVD88), sampled across each
 - `regions/sf-bay-delta/seabed.toml:144`: NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a
 
 ## gfswave
@@ -2461,7 +2496,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
-- `docs/specification.md:683`: | Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats
+- `docs/specification.md:684`: | Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats
 - `python/fdmr_adapters/ndbc.py:15`: References: ref:ndbc (references.toml).
 - `regions/sf-bay-delta/blocks/bay.toml:26`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/delta.toml:33`: weather = { file = "dsm2.toml", at = "temperature.stations", source = ["ref:ghcnh", "ref:nws_api", "ref:ndbc"] }
@@ -2476,8 +2511,10 @@ Checked: Read live by fdmr_runner.flood_build, 29 Nov 2026 (VERTCON 3.0, NADCON 
 
 Used in:
 
+- `docs/regions/columbia.md:109`: NGVD29 to NAVD88:** NOAA's NCAT (ref:ngs_ncat) adds 1.054 m at Vancouver, 1.057 m at Portland, 0.999 m at St Helens, 0.969 m at Longview and 1.017 m at Bonneville.
 - `python/fdmr_adapters/ncat.py:5`: References: ref:ngs_ncat (references.toml). Public domain (NOAA).
 - `python/fdmr_runner/flood_build.py:13`: NOAA's NCAT (VERTCON; ref:ngs_ncat). On a network reach, the gauge's
+- `regions/columbia/flood_stages.toml:13`: NAVD88 by NOAA's NCAT (ref:ngs_ncat) and used only where its observed stage
 - `regions/sf-bay-delta/flood_stages.toml:10`: gauge stated on NGVD29, NOAA's NCAT shift (VERTCON, ref:ngs_ncat) at the
 - `regions/sf-bay-delta/islands.toml:7`: (VERTCON, ref:ngs_ncat) at the island.
 - `regions/sf-bay-delta/islands.toml:34`: tract's middle (37.939 N, 121.496 W) is +0.674 m (ref:ngs_ncat, 29 Nov 2026).
@@ -2529,7 +2566,9 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_adapters/noaa_tides.py:15`: References: ref:noaa_coops (references.toml).
+- `docs/regions/columbia.md:35`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
+- `python/fdmr_adapters/noaa_tides.py:22`: References: ref:noaa_coops (references.toml).
+- `regions/columbia/tidal.toml:57`: Cape Disappointment's level (NOAA 9440581, on NAVD88, 6-minute; ref:noaa_coops),
 - `regions/sf-bay-delta/blocks/bay.toml:26`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/delta.toml:28`: live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
 
@@ -2556,6 +2595,9 @@ Checked: floodlevels.json and datums.json for 9414290 read 29 Nov 2026
 
 Used in:
 
+- `docs/regions/columbia.md:35`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
+- `regions/columbia/region.toml:113`: (CO-OPS's datums, ref:noaa_coops_mdapi, read 30 Nov 2026); the others (Wauna,
+- `regions/columbia/tidal.toml:123`: top = 4.0       # above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, ref:noaa_coops_mdapi)
 - `regions/sf-bay-delta/flood_stages.toml:33`: (ref:noaa_coops_mdapi): nws_minor 13.02 ft above the station datum; MLLW
 - `regions/sf-bay-delta/flood_stages.toml:53`: nos_major 14.03 ft above the station datum; ref:noaa_coops_mdapi), made by
 - `regions/sf-bay-delta/flood_stages.toml:74`: nos_major 12.94 ft above the station datum; ref:noaa_coops_mdapi), made by
@@ -2573,6 +2615,19 @@ Used in:
 - `python/fdmr_plugins/registry.py:217`: "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)", "fdmr_plugins.fvcom")],
 - `regions/sf-bay-delta/blocks/bay.toml:23`: forecast_hours = { file = "bay.toml", at = "forecast_hours", unit = "h", source = "ref:noaa_ofs" }
 - `regions/sf-bay-delta/blocks/bay.toml:25`: extension = { file = "bay.toml", at = "extension", source = ["ref:noaa_ofs", "ref:cdec"] }
+
+## noaa_sscofs
+
+NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS) (2026). Salish Sea and Columbia River Operational Forecast System (SSCOFS), FVCOM field and station files, on the NOAA Open Data Dissemination program (AWS). https://noaa-nos-ofs-pds.s3.amazonaws.com/index.html#sscofs/
+
+*FVCOM 4.4.7 (nosofs v3.6.18); 239,734 nodes, 433,410 elements, 10 sigma layers; four cycles a day (03, 09, 15, 21 UTC), 72-hour forecasts; its Columbia reaches Bonneville Dam. Keys sscofs/netcdf/YYYY/MM/DD/sscofs.tCCz.YYYYMMDD.fields.fHHH.nc, about 3.4 hours after the cycle (NOMADS about 1.8 hours).*
+
+Checked: Bucket listing and a cycle's files and run log read, 30 Nov 2026
+
+Used in:
+
+- `docs/regions/columbia.md:16`: SSCOFS**, the Salish Sea and Columbia River Operational Forecast System (ref:noaa_sscofs), is live.
+- `regions/columbia/region.toml:10`: Rhine-Meuse's is. NOAA's own model of this water, SSCOFS (ref:noaa_sscofs;
 
 ## sfbofs_info
 
@@ -2604,7 +2659,7 @@ Checked: Headers read by byte range, 29 Nov 2026
 
 Used in:
 
-- `docs/specification.md:682`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
+- `docs/specification.md:683`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
 - `python/fdmr_adapters/noaa_ofs.py:28`: References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml).
 - `python/fdmr_plugins/registry.py:258`: "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
 - `regions/sf-bay-delta/blocks/coast.toml:22`: forecast_hours = { file = "coast.toml", at = "forecast_hours", unit = "h", source = "ref:wcofs" }
@@ -2620,10 +2675,23 @@ Checked: OPeNDAP subsets of a fields and a 2ds file read 29 Nov 2026
 
 Used in:
 
-- `docs/specification.md:682`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
+- `docs/specification.md:683`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
 - `python/fdmr_adapters/noaa_ofs.py:28`: References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml).
 - `regions/sf-bay-delta/coast.toml:11`: OPeNDAP, from CO-OPS's THREDDS (ref:wcofs_thredds, about the last 30 days)
 - `regions/sf-bay-delta/offshore_sources.toml:42`: OPeNDAP from CO-OPS's THREDDS (ref:wcofs_thredds; about the last 30 days,
+
+## noaa_scn24_77
+
+NOAA National Weather Service (2024). Service Change Notice 24-77: implementation of the Salish Sea and Columbia River Operational Forecast System (SSCOFS) and retirement of the Columbia River Estuary Operational Forecast System (CREOFS). https://tidesandcurrents.noaa.gov/ofs/publications/scn24-77_nos_sscofs.pdf
+
+*SSCOFS from on or about 9 Sep 2024; the SELFE-based CREOFS decommissioned (its last cycle on the open-data bucket is 16 Sep 2024 15z).*
+
+Checked: Read 30 Nov 2026
+
+Used in:
+
+- `docs/regions/columbia.md:11`: CREOFS** is gone. NOAA's Service Change Notice 24-77 (ref:noaa_scn24_77) started SSCOFS on or about 9 Sep 2024 and decommissioned the SELFE-based CREOFS.
+- `regions/columbia/region.toml:11`: CREOFS was retired in Sep 2024, ref:noaa_scn24_77), is to run beside it in
 
 ## nwps
 
@@ -2635,12 +2703,14 @@ Checked: Read by fdmr_runner.flood_build for every gauge on the Bay-Delta's mode
 
 Used in:
 
-- `docs/specification.md:684`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
+- `docs/regions/columbia.md:92`: From NWPS (ref:nwps):
+- `docs/specification.md:685`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
 - `python/fdmr_adapters/nwps.py:14`: References: ref:nwps (references.toml). Public domain (NOAA).
 - `python/fdmr_plugins/registry.py:108`: "NOAA National Water Model (ref:nwm), through the NWPS (ref:nwps); NRCS NEH 630 chapter 10 (runoff equation; "
 - `python/fdmr_runner/flood_build.py:8`: `stages` asks the Weather Service (NWPS, ref:nwps) for every gauge in the box,
 - `python/fdmr_runner/flood_build.py:172`: + (", and its rating (stage ft, flow cfs)" if "rating" in g else "") + f", from NWPS (ref:nwps; `url`), read {g['read']}."
 - `python/fdmr_runner/flood_build.py:232`: f.write(head + BUILT + "\n# Read from the Weather Service's NWPS API (ref:nwps) on " + TODAY + "; each gauge's `url` is where.\n\n" + body)
+- `regions/columbia/flood_stages.toml:4`: The Weather Service's stages (NWPS, ref:nwps; read 30 Nov 2026), in feet on
 - `regions/sf-bay-delta/flood_stages.toml:6`: (ref:nwps), by fdmr_runner.flood_build stages; their categories are its
 - `regions/sf-bay-delta/flood_stages.toml:115`: Read from the Weather Service's NWPS API (ref:nwps) on 2026-11-29; each gauge's `url` is where.
 - `regions/sf-bay-delta/flood_stages.toml:117`: Sacramento River above Bend Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-2
@@ -2711,7 +2781,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
-- `docs/specification.md:684`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
+- `docs/specification.md:685`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
 - `python/fdmr_adapters/nws_precip.py:11`: References: ref:nws_precip (references.toml).
 - `python/fdmr_plugins/registry.py:110`: "ref:nrcs2007neh630ch16); curve numbers GCN250 (ref:gcn250); rain ref:nws_precip. The storm-part rule empirical, "
 - `tools/validation/virtual_gauges/README.md:21`: For each storm (a run of days with the gauge above its 98th percentile, from a day before to three after): the storm water at the gauge, its daily flow above the least of the three days before, agains
@@ -2766,7 +2836,7 @@ Checked: Catalogue (28 Nov 2026 edition) read and each cell's zip fetched and re
 
 Used in:
 
-- `docs/specification.md:685`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); 
+- `docs/specification.md:686`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); 
 - `regions/sf-bay-delta/charts.toml:6`: NOAA's electronic navigational charts (S-57), public domain, ref:noaa_enc.
 - `tools/enc.py:23`: domain (references.toml, ref:noaa_enc); not for navigation. Needs pyogrio
 
@@ -2888,7 +2958,7 @@ Checked: Read for the five virtual-gauge outlets, 29 Nov 2026 (for example COMID
 
 Used in:
 
-- `docs/specification.md:684`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
+- `docs/specification.md:685`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
 - `python/fdmr_adapters/nwps.py:4`: at any NHDPlus flowline, its analysis and short-range forecast (ref:nwm).
 - `python/fdmr_plugins/registry.py:108`: "NOAA National Water Model (ref:nwm), through the NWPS (ref:nwps); NRCS NEH 630 chapter 10 (runoff equation; "
 - `python/fdmr_runner/virtual.py:10`: fdmr_adapters.nwps, ref:nwm): its analysis, then its short-range forecast
@@ -2990,7 +3060,7 @@ Checked: The report read: sections 1 and 2.1, 29 Nov 2026
 Used in:
 
 - `regions/rhine-meuse/blocks/tidal.toml:24`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:309`: on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,
+- `regions/rhine-meuse/tidal.toml:311`: on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,
 
 ## ww3_global_erddap
 
@@ -3000,7 +3070,7 @@ Checked: Metadata read 29 Nov 2026
 
 Used in:
 
-- `docs/specification.md:683`: | Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats
+- `docs/specification.md:684`: | Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats
 - `python/fdmr_adapters/ww3.py:12`: References: ref:ww3_global_erddap (references.toml).
 - `regions/sf-bay-delta/bay.toml:178`: (ref:ww3_global_erddap, PacIOOS's ERDDAP; about six days ahead), 37.5 N,
 - `regions/sf-bay-delta/offshore_sources.toml:82`: 384 h; the global 0.5 degree WW3 on ERDDAP (ref:ww3_global_erddap) only as an
@@ -3174,7 +3244,7 @@ Checked: The page read, 29 Nov 2026
 Used in:
 
 - `regions/rhine-meuse/blocks/tidal.toml:24`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:302`: ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84
+- `regions/rhine-meuse/tidal.toml:304`: ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84
 
 ## rws_maeslantkering
 
@@ -3187,7 +3257,7 @@ Checked: The page read, 29 Nov 2026
 Used in:
 
 - `regions/rhine-meuse/blocks/tidal.toml:24`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:330`: (Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls
+- `regions/rhine-meuse/tidal.toml:332`: (Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls
 
 ## rws1984lph
 
@@ -3201,7 +3271,7 @@ Used in:
 
 - `regions/rhine-meuse/blocks/tidal.toml:24`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
 - `regions/rhine-meuse/tidal.toml:17`: reckoning (ref:rws1984lph); the Biesbosch's creeks beside the Nieuwe Merwede;
-- `regions/rhine-meuse/tidal.toml:303`: (Rijkswaterstaat 1984, ref:rws1984lph, p. 6 and appendix 2): the opening is
+- `regions/rhine-meuse/tidal.toml:305`: (Rijkswaterstaat 1984, ref:rws1984lph, p. 6 and appendix 2): the opening is
 
 ## rodriguez2025tierras
 
@@ -3242,6 +3312,18 @@ Used in:
 - `substances/substances.toml:183`: bod5_mg_l = { value = 190.0, source = "ref:rossman2016" }
 - `substances/substances.toml:191`: mg_l = { value = 25.0, source = "ref:rossman2016" }
 - `substances/substances.toml:200`: per_100ml = { value = 1.0e5, source = "ref:rossman2016", note = "the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6" }
+
+## karna2015data
+
+Sanford, T. B., McNeil, C., Shcherbina, A. Y., Litchendorf, T. M., Kärnä, T., Lopez, J. E., and Baptista, A. M. (2015). CMOP 2012 AUV-WP Columbia River estuary benchmark data set. Zenodo. https://doi.org/10.5281/zenodo.13782
+
+*CC BY-NC-SA 4.0: usable for validation with attribution, not for commercial use; four zip files of about 125 MB.*
+
+Checked: Zenodo record 13782 read (title, creators, licence), 30 Nov 2026
+
+Used in:
+
+- `docs/regions/columbia.md:151`: Data:** Zenodo (ref:karna2015data), CC BY-NC-SA 4.0. Usable for the model's validation with attribution; not for commercial use.
 
 ## sargent1987
 
@@ -3587,6 +3669,21 @@ Used in:
 
 - `tools/validation/solver/README.md:134`: The geometry.** DWR's input set already carries DSM2 v8.3's rebuilt cross-sections: the channel table's DX column, made with CSDP from the 2 m DEM and post-2009 surveys (Tom et al. 2023, ref:tom2023cs
 
+## usace_cwms
+
+U.S. Army Corps of Engineers (2026). CWMS Data API (Corps Water Management System): time series, such as a dam's hourly mean outflow. https://cwms-data.usace.army.mil/cwms-data/
+
+*Provisional values, as the Corps' pages say. Bonneville's outflow is series NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV, in cfs, hourly, 1-2 hours behind (read 30 Nov 2026).*
+
+Checked: Read live, 30 Nov 2026 (no login; Accept: application/json;version=2)
+
+Used in:
+
+- `docs/regions/columbia.md:82`: Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`.
+- `python/fdmr_adapters/cwms.py:14`: References: ref:usace_cwms (references.toml).
+- `regions/columbia/region.toml:151`: Bonneville Dam's hourly mean outflow, the Corps' (ref:usace_cwms): USGS's
+- `regions/columbia/tidal.toml:94`: inflow = { source = "usace-cwms", site = "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV" }   # the dam's hourly mean outflow (ref:usace_cwms)
+
 ## usace_fcr
 
 U.S. Army Corps of Engineers, Sacramento District, Water Management (2026). Flood Control Requirements report (daily). https://www.spk-wc.usace.army.mil/fcgi-bin/midnight.py?days=0&report=FCR
@@ -3660,6 +3757,8 @@ Checked: Read 26 Nov 2026 for the pool centres (dsm2.toml [pool_centres])
 Used in:
 
 - `python/fdmr_adapters/nhd.py:12`: References: ref:nhd (references.toml).
+- `regions/columbia/blocks/tidal.toml:19`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
+- `regions/columbia/tidal.toml:6`: Lines: the USGS's NHD flowlines by name (ref:nhd; public domain), each
 - `regions/sf-bay-delta/blocks/canals.toml:19`: lines = { file = "canals.json", source = ["ref:dwr_i17_swp", "ref:nhd"] }
 - `regions/sf-bay-delta/blocks/yolo.toml:22`: line = { file = "yolo.json", source = "ref:nhd" }
 - `regions/sf-bay-delta/canals.toml:13`: nhd: USGS National Hydrography Dataset, flowlines (ref:nhd; public domain),
@@ -3676,6 +3775,7 @@ Used in:
 
 - `python/fdmr_adapters/nldi.py:5`: References: ref:nldi (references.toml).
 - `python/fdmr_runner/reach_slope.py:3`: reach's top down its length (NLDI's downstream navigation, ref:nldi). A reach
+- `regions/columbia/blocks/willamette.toml:22`: line = { file = "willamette.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/american.toml:23`: line = { file = "american.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/bear.toml:22`: line = { file = "bear.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/cache.toml:22`: line = { file = "cache.json", source = ["ref:nldi", "ref:nhdplus"] }
@@ -3735,7 +3835,10 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
+- `docs/regions/columbia.md:57`: All from the USGS Water Data APIs (ref:usgs_waterdata): 15-minute values, provisional, public domain. **No active site in the area reports salinity (00480) or a water-surface elevation on NAVD88 (6262
 - `python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
+- `regions/columbia/blocks/willamette.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=willamette]", source = "ref:usgs_waterdata" }
+- `regions/columbia/region.toml:74`: Gauges (USGS site numbers, live on 30 Nov 2026; ref:usgs_waterdata).
 - `regions/sf-bay-delta/blocks/american.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=american]", source = "ref:usgs_waterdata" }
 - `regions/sf-bay-delta/blocks/american.toml:27`: release_temperature = { file = "region.toml", at = "reaches[id=american].release_temperature", source = "ref:usgs_waterdata" }
 - `regions/sf-bay-delta/blocks/american.toml:29`: temperature_stations = { file = "region.toml", at = "stations[reach=american]", source = "ref:usgs_waterdata" }

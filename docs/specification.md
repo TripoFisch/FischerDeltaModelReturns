@@ -542,6 +542,7 @@ The rows below are sketches to show that the same kinds recur. They are not rese
 | --- | --- |
 | San Francisco Bay-Delta (launch) | River routing from Shasta Dam to Sacramento; 1D tidal network for the Delta, with DSM2; 2D field for the Bay, from NOAA; pools for Keswick and DSM2's reservoirs; coastal field past the Bay, from NOAA's West Coast model (#113) |
 | Rhine-Meuse delta (built, #23) | River routing for the Rhine's branches from Lobith and the Meuse from Eijsden; 1D tidal network for the tidal branches, on our own solver |
+| Columbia River estuary (stage 1, #194; not yet live) | River routing for the Willamette from Salem to its falls; 1D tidal network on our own solver from Bonneville Dam and Willamette Falls to the bar, built from NHD's lines and NOAA's CUDEM; NOAA's SSCOFS (FVCOM) to run beside it as the shadow (`docs/regions/columbia.md`) |
 | Lower Mississippi | River routing above the reach of the tide; 1D tidal network to the passes; 2D field at the mouth, if a NOAA Gulf forecast resolves it |
 | Thames | River routing down to Teddington Lock, the tidal limit; 1D tidal network from Teddington through London to the estuary; 2D field for the outer estuary, if a European shelf forecast is fine enough |
 | Nile | River routing from the Aswan High Dam through the barrage-controlled delta branches to the Mediterranean, driven by global river forecasts where gauges are sparse |

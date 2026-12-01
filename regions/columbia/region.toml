@@ -1,0 +1,228 @@
+# The Columbia River estuary and its tidal river, Bonneville Dam and Willamette
+# Falls to the bar: the model's third region (issue #194), the owner's choice
+# of 1 Dec 2026, as the others' held-out test. Data only. Its data inventory
+# and design: docs/regions/columbia.md.
+#
+# Stage 1 (30 Nov 2026): the region's skeleton, not yet in the live cycles.
+# One river reach, the Willamette from Salem to Willamette Falls, and the tidal
+# water below Bonneville and the falls as one network on our own solver, built
+# from open data (tidal.toml, tidal.json; fdmr_plugins.open_network), as the
+# Rhine-Meuse's is. NOAA's own model of this water, SSCOFS (ref:noaa_sscofs;
+# CREOFS was retired in Sep 2024, ref:noaa_scn24_77), is to run beside it in
+# the shadow role, as SFBOFS does for the Bay: stage 2.
+#
+# What porting here asked of the engine (#180), each met in general, not here:
+# - a network's waterway lines and bed levels came only from Rijkswaterstaat:
+#   a network now names its sources (tidal.toml `lines`, `bed`), here the
+#   USGS's NHD flowlines and NOAA NCEI's topobathymetric CUDEM, and how its
+#   banks are found where the bed model covers land too (`banks = "land"`);
+# - NOAA's tide stations could not be a region's stations, and their levels
+#   came only on MLLW, which changes along a river: a station now names its
+#   datum (`datum = "NAVD"`, NAVD88, the network's);
+# - the sea's level past its last reading came only from an agency's own
+#   forecast: it may now be the station's tide prediction, moved by the
+#   readings' difference from it over the day before (`forecast_from` with a
+#   `quantity`);
+# - a river entering the network had to be one gauge: the Willamette has no
+#   live gauge at the falls, so a junction may take several gauges' sum;
+# - a dam's release came from USGS or CDEC only: the Corps' CWMS series
+#   (fdmr_adapters.cwms) gives Bonneville's hourly outflow.
+#
+# The datum: NAVD88 throughout (NOAA's stations asked on NAVD; CUDEM is on
+# NAVD88). Times UTC; shown in Pacific time.
+
+id = "columbia"
+name = "Columbia River estuary, Bonneville Dam and Willamette Falls to the sea"
+timezone = "America/Los_Angeles"
+# Every gauge's source unless it names its own (fdmr_adapters.usgs): no source is assumed in the engine (#66).
+gauge_source = "usgs"
+
+# The map: a Protomaps extract (fdmr_runner.basemap), from the bar and the near
+# plume (the jetties at about 124.07 W) to Bonneville Dam (121.96 W), and from
+# Willamette Falls (45.36 N) to Grays Bay (46.3 N).
+[basemap]
+bbox = [-124.40, 45.30, -121.85, 46.45]   # west, south, east, north
+maxzoom = 15
+
+# ---- The river reach. The Willamette from Salem (USGS 14191000) to Willamette
+# Falls, above the reach of the tide; routed from Salem's flow with the gauged
+# tributaries between (geometry from the USGS's river network, NLDI, as the
+# Bay-Delta's rivers). The falls' pool reaches up past Newberg at low flow, so
+# speeds there run high, as the Rhine's weir pools do. Its water enters the
+# tidal network at the falls (the handoff below). The Yamhill's north fork and
+# the smaller creeks are ungauged and left out.
+[[reaches]]
+id = "willamette"
+name = "Willamette River, Salem to Willamette Falls"
+kind = "river-routing"
+mouth = [-122.6109, 45.3576]   # below Willamette Falls (USGS 14207770): the tidal network's "willamette-falls" junction
+certainty = { solid_days = 1, floor = 0.2 }   # certainty 1 for a day: no river forecast is read here yet (the release held past its last reading); then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2)
+
+# ---- The tidal water (#194): the Columbia from Bonneville Dam to the sea, the
+# Willamette from its falls, and Multnomah Channel, as one network on our own
+# solver (tidal.toml), run every cycle by fdmr_runner.network_run. Flow only in
+# stage 1: no live salinity is measured anywhere in the estuary (docs/regions/columbia.md).
+[[reaches]]
+id = "tidal"
+name = "The tidal Columbia and Willamette, Bonneville Dam and Willamette Falls to the sea"
+kind = "1d-tidal-network"
+network = "tidal"
+certainty = { solid_days = 2, floor = 0.2 }   # certainty 1 for two days, where the run stops (fdmr_runner.network_run AHEAD_S): past the last reading the sea is the tide prediction moved by the day before's residual, the rivers held; set by hand (specification 8.2)
+maths = { flow = "saint-venant-preissmann" }
+parts = ["flow", "particles", "decay"]
+
+# Gauges (USGS site numbers, live on 30 Nov 2026; ref:usgs_waterdata).
+[[gauges]]
+reach = "willamette"
+site = "14191000"
+name = "Willamette River at Salem"
+role = "release"
+
+[[gauges]]
+reach = "willamette"
+site = "14194150"
+name = "South Yamhill River at McMinnville"
+role = "tributary"
+
+[[gauges]]
+reach = "willamette"
+site = "14197900"
+name = "Willamette River at Newberg"
+role = "main"
+
+[[gauges]]
+reach = "willamette"
+site = "14200000"
+name = "Molalla River near Canby"
+role = "tributary"
+
+[[gauges]]
+reach = "willamette"
+site = "14202000"
+name = "Pudding River at Aurora"
+role = "tributary"
+
+[[gauges]]
+reach = "willamette"
+site = "14207500"
+name = "Tualatin River at West Linn"
+role = "tributary"
+
+# The network's forcing and checks (tidal.toml names which each is). NOAA's tide
+# stations on NAVD88, which five of the estuary's nine live stations are tied to
+# (CO-OPS's datums, ref:noaa_coops_mdapi, read 30 Nov 2026); the others (Wauna,
+# Longview, Vancouver) give no NAVD88 and are left for a check of the tide's
+# range alone (stage 2).
+[[stations]]
+source = "noaa-tides"
+site = "9440581"
+name = "Cape Disappointment (the sea)"
+quantities = ["water_level", "tide_prediction"]
+datum = "NAVD"
+
+[[stations]]
+source = "noaa-tides"
+site = "9439040"
+name = "Astoria (Tongue Point)"
+quantities = ["water_level"]
+datum = "NAVD"
+
+[[stations]]
+source = "noaa-tides"
+site = "9440569"
+name = "Skamokawa"
+quantities = ["water_level"]
+datum = "NAVD"
+
+[[stations]]
+source = "noaa-tides"
+site = "9440357"
+name = "TEMCO Kalama"
+quantities = ["water_level"]
+datum = "NAVD"
+
+[[stations]]
+source = "noaa-tides"
+site = "9439201"
+name = "St Helens"
+quantities = ["water_level"]
+datum = "NAVD"
+
+# Bonneville Dam's hourly mean outflow, the Corps' (ref:usace_cwms): USGS's
+# gauge below the dam (14128870) reports stage only.
+[[stations]]
+source = "usace-cwms"
+site = "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV"
+name = "Bonneville Dam, outflow"
+quantities = ["discharge"]
+
+# The rivers entering below Bonneville with a live discharge gauge (none at its
+# mouth; each one's flow as it enters, no lag yet: stage 2 measures the lags).
+[[stations]]
+source = "usgs"
+site = "14142500"
+name = "Sandy River below Bull Run"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "14211010"
+name = "Clackamas River near Oregon City"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "14220500"
+name = "Lewis River at Ariel"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "14222500"
+name = "East Fork Lewis River near Heisson"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "14243000"
+name = "Cowlitz River at Castle Rock"
+quantities = ["discharge"]
+
+# Held out of everything the network is built or driven from, for its
+# validation: the USGS's tidal discharges (index velocity) on the Columbia
+# and the Willamette, and their tidally filtered flows (published about 36
+# hours behind).
+[[stations]]
+source = "usgs"
+site = "14144700"
+name = "Columbia River at Vancouver"
+quantities = ["discharge", "discharge_tidally_filtered", "gage_height"]
+
+[[stations]]
+source = "usgs"
+site = "14246900"
+name = "Columbia River at Port Westward, near Quincy"
+quantities = ["discharge", "discharge_tidally_filtered", "gage_height"]
+
+[[stations]]
+source = "usgs"
+site = "14211720"
+name = "Willamette River at Portland"
+quantities = ["discharge", "discharge_tidally_filtered", "gage_height", "water_temperature", "specific_conductance"]
+
+# Where one reach's water enters the next: the Willamette hands its parcels to
+# the network's channel at the falls (`node`: the junction's place in
+# tidal.toml's list, from 1). The network's own inflow there is the gauges'
+# sum (tidal.toml), not the reach's outflow.
+[[handoffs]]
+from = "willamette"
+to = "tidal"
+at = "Willamette Falls, Oregon City"
+junction = "willamette-falls"
+node = 9
+
+[guard]
+words = [
+  "Columbia", "Willamette", "Bonneville", "Astoria", "Multnomah", "Cowlitz", "Clackamas",
+  "Tongue Point", "Cape Disappointment", "Skamokawa", "Longview", "Vancouver", "St Helens",
+]

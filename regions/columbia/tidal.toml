@@ -1,0 +1,206 @@
+# The tidal Columbia and Willamette as a channel network for our own solver
+# (issue #194), built from open data (fdmr_runner.network_build) and driven by
+# NOAA's, the USGS's and the Corps' live readings (fdmr_plugins.open_network).
+# Data only. The region's design: docs/regions/columbia.md.
+#
+# Lines: the USGS's NHD flowlines by name (ref:nhd; public domain), each
+# channel walked from junction to junction. Sections: NOAA NCEI's CUDEM, 1/9
+# arc-second topobathymetry (ref:ncei_cudem; NAVD88), sampled across each
+# channel; it covers land too, so a channel's banks are where the ground stands
+# above its `top` for `bank_m` on end (fdmr_runner.network_build). Levels on
+# NAVD88; times UTC.
+#
+# Left out or simplified, each stated:
+# - CUDEM has no tile on the Willamette south of about 45.50 N (the Hawthorne
+#   Bridge): the Willamette's sections from there to the Clackamas take the
+#   nearest surveyed one, and the falls' channel the Clackamas's (`sections_from`),
+#   15 sections of 220 in all (`unsurveyed_m` in tidal.json);
+# - the side channels and bays reached only round islands wider than `bank_m`
+#   (Cathlamet Bay's, the Oregon channel behind Puget Island, Baker Bay), and
+#   the floodplain above each channel's `top` (the sections rise as walls);
+# - a levee narrower than `bank_m` does not end a section: low diked ground just
+#   behind it is counted as channel where the transect reaches it. A water mask
+#   (NHD's area polygons) is the remedy, for stage 2;
+# - the ungauged rivers (the Washougal, the Kalama, the Clatskanie, the
+#   Elochoman, Grays River, the Youngs and the Lewis and Clark), and the
+#   Columbia Slough and Government Island's channels.
+
+[network]
+datum = "NAVD88"
+source = "USGS NHD flowlines (lines) and NOAA NCEI CUDEM 1/9 arc-second topobathymetry (bed levels), both public domain"
+lines = "nhd"             # each channel's line: NHD's flowlines by GNIS name (fdmr_runner.network_build LINES)
+bed = "ncei_dem"          # bed levels: CUDEM, land and water alike
+banks = "land"            # so the banks are where the ground stays above top (fdmr_runner.network_build)
+bank_m = 50               # m: ground above top this far on end is a bank (FDMR's choice: wider than a channel-side bar's crest, narrower than the estuary's islands; see the levees above)
+bbox = [-124.10, 45.30, -121.88, 46.35]   # west, south, east, north: where the lines are looked for
+dx_m = 1500        # computational points at most this far apart (FDMR's choice, as the Rhine-Meuse's: 50 or more a tidal wavelength)
+half_m = 2500      # a transect reaches this far either side of the line, m (FDMR's choice: past the river's banks; wider in the estuary, below)
+step_m = 25        # sampled every 25 m across (FDMR's choice: CUDEM's cells are about 3 m; a channel 250 m wide has ten samples)
+top = 6.0          # sections' tables run to NAVD88 +6 m (FDMR's choice: above the tide's highest at St Helens in a freshet; each channel may set its own, below)
+dt_s = 300         # the solver's time step, s (FDMR's choice, as the Rhine-Meuse's)
+theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
+# Manning's n, one for every channel: the Rhine-Meuse's (its tidal.toml), carried
+# over unchanged as the held-out test of a value fitted elsewhere (#194: each
+# region the others' test). Kärnä et al. 2015's best bed roughness for this
+# estuary, z0 = 1e-4 m (ref:karna2015, Table 2), gives about 0.018 by the log
+# law over 10 m of water: the comparison is stage 2's first question.
+manning = 0.038
+
+# Junctions (lon, lat): where the channels meet, each on NHD's flowlines (where
+# a tributary's flowlines come nearest the main river's, read 30 Nov 2026).
+# `stage`: the level is set there, from the station named; `inflow`: a river's
+# water enters there, from the gauge or the sum of the gauges named.
+[[junctions]]
+id = "sea"   # the mouth, between the jetties
+lon = -124.0830
+lat = 46.2500
+# Cape Disappointment's level (NOAA 9440581, on NAVD88, 6-minute; ref:noaa_coops),
+# 2 km inside the north jetty; past its last reading, its harmonic tide prediction
+# moved by the readings' mean difference from it over the day before.
+stage = { source = "noaa-tides", site = "9440581", forecast_from = { source = "noaa-tides", site = "9440581", quantity = "tide_prediction" } }
+
+[[junctions]]
+id = "cowlitz"   # the Cowlitz's mouth, at Longview
+lon = -122.92713
+lat = 46.09271
+inflow = { source = "usgs", site = "14243000" }   # Cowlitz River at Castle Rock, about 27 km up (below the Toutle)
+
+[[junctions]]
+id = "lewis"   # the Lewis's mouth
+lon = -122.78494
+lat = 45.85184
+inflow = [{ source = "usgs", site = "14220500" }, { source = "usgs", site = "14222500" }]   # the Lewis at Ariel (below Merwin Dam) and its East Fork near Heisson
+
+[[junctions]]
+id = "st-helens"   # Multnomah Channel's mouth
+lon = -122.78476
+lat = 45.86284
+
+[[junctions]]
+id = "kelley-point"   # the Willamette's mouth
+lon = -122.76403
+lat = 45.65748
+
+[[junctions]]
+id = "sandy"   # the Sandy's mouth, at Troutdale
+lon = -122.39457
+lat = 45.57147
+inflow = { source = "usgs", site = "14142500" }   # Sandy River below Bull Run, about 29 km up
+
+[[junctions]]
+id = "bonneville"   # below the dam (USGS 14128870's place)
+lon = -121.9608
+lat = 45.6331
+inflow = { source = "usace-cwms", site = "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV" }   # the dam's hourly mean outflow (ref:usace_cwms)
+
+[[junctions]]
+id = "multnomah-top"   # where Multnomah Channel leaves the Willamette
+lon = -122.79086
+lat = 45.61948
+
+[[junctions]]
+id = "willamette-falls"   # below the falls (USGS 14207770), the tide's limit on the Willamette
+lon = -122.6109
+lat = 45.3576
+# No live gauge measures the Willamette's flow at the falls (USGS 14207500 is the
+# Tualatin's): the sum of Newberg's and the tributaries' between (the river reach's gauges).
+inflow = [{ source = "usgs", site = "14197900" }, { source = "usgs", site = "14200000" }, { source = "usgs", site = "14202000" }, { source = "usgs", site = "14207500" }]
+
+[[junctions]]
+id = "clackamas"   # the Clackamas's mouth
+lon = -122.60761
+lat = 45.37254
+inflow = { source = "usgs", site = "14211010" }   # Clackamas River near Oregon City
+
+# Channels: NHD's GNIS names; from the sea up. The estuary's transects reach
+# farther (`half_m`), and the river's water stands higher upstream (`top`).
+[[channels]]
+id = "estuary"
+names = ["Columbia River"]
+from = "sea"
+to = "cowlitz"
+half_m = 7000   # Astoria to the Washington shore is about 6.5 km, Grays and Cathlamet Bays wider
+top = 4.0       # above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, ref:noaa_coops_mdapi)
+
+[[channels]]
+id = "columbia-longview-lewis"
+names = ["Columbia River"]
+from = "cowlitz"
+to = "lewis"
+
+[[channels]]
+id = "columbia-lewis-st-helens"
+names = ["Columbia River"]
+from = "lewis"
+to = "st-helens"
+
+[[channels]]
+id = "columbia-st-helens-kelley"
+names = ["Columbia River"]
+from = "st-helens"
+to = "kelley-point"
+
+[[channels]]
+id = "columbia-kelley-sandy"
+names = ["Columbia River"]
+from = "kelley-point"
+to = "sandy"
+top = 8.0
+
+[[channels]]
+id = "columbia-sandy-bonneville"
+names = ["Columbia River"]
+from = "sandy"
+to = "bonneville"
+top = 10.0   # Bonneville's tailwater stood at 4.6 m NAVD88 at 117,000 cfs (the Corps' 11.7 ft NGVD29, 1 Dec 2026, plus NCAT's 1.017 m)
+
+[[channels]]
+id = "willamette-clackamas-multnomah"
+names = ["Willamette River"]
+from = "clackamas"
+to = "multnomah-top"
+
+[[channels]]
+id = "willamette-multnomah-kelley"
+names = ["Willamette River"]
+from = "multnomah-top"
+to = "kelley-point"
+
+[[channels]]
+id = "willamette-falls-clackamas"
+names = ["Willamette River"]
+from = "willamette-falls"
+to = "clackamas"
+top = 8.0
+# CUDEM has no tile here (south of about 45.50 N): the next channel's section at
+# the Clackamas's mouth, itself its nearest surveyed one, near the Hawthorne Bridge.
+sections_from = "willamette-clackamas-multnomah"
+
+[[channels]]
+id = "multnomah"
+names = ["Multnomah Channel"]
+from = "multnomah-top"
+to = "st-helens"
+half_m = 1000
+
+# The network's check stations (fdmr_runner.network_run station_checks): NOAA's
+# on NAVD88, each placed on its channel's nearest point.
+[[stations]]
+site = "9439040"
+lon = -123.7683
+lat = 46.2073
+
+[[stations]]
+site = "9440569"
+lon = -123.4565
+lat = 46.2703
+
+[[stations]]
+site = "9440357"
+lon = -122.8367
+lat = 45.9867
+
+[[stations]]
+site = "9439201"
+lon = -122.7970
+lat = 45.8650
