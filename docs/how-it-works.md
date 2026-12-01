@@ -131,11 +131,10 @@ flowchart TD
   sc --> lg["nightly log<br/>publish/&lt;region&gt;/nightly/&lt;date&gt;.json"]
   sc --> fd["each day's forecast of each later day, and each<br/>station hour by hour: validation/forecasts.json,<br/>series.json (#103, #146)"]
   fd --> vp["validation page, per region<br/>/sturgeon/&lt;region&gt;/validation/ (#131)"]
-  sc --> pg["check pages<br/>check.html, nightly.html, assumptions.html, experiments.html"]
+  sc --> pg["check pages<br/>check.html, nightly.html, assumptions.html"]
   cyc["each cycle's own checks<br/>DSM2 against stations (flow, EC, temperature, SSC);<br/>Bay against stations, bottom sensors and HF radar;<br/>X2 at the surface and the bed; the coast against buoys,<br/>radar and satellite sea level; the Rhine-Meuse network<br/>against its stations; our solver against HYDRO (shadow.json)"] --> pg
   rep["validation reports, by region<br/>docs/validation/*.md from tools/validation/checks.toml:<br/>standard measures, held out or not, beside published skill"] --> vp
-  ex["experiments: past barriers and gate changes rerun<br/>fdmr_runner.experiment; known misfits documented"] --> pg
-  ex --> vp
+  ex["experiments: past barriers and gate changes rerun<br/>fdmr_runner.experiment; known misfits documented"] --> vp
   lg --> pe(["a person reads them"])
   pg --> pe
   vp --> pe

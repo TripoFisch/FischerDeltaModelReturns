@@ -25,7 +25,7 @@ Every block that runs has a descriptor, regions/<region>/blocks/<block id>.toml
   - a region with descriptors has a reach (region.toml [[reaches]]) with no
     block, or a handoff (region.toml [[handoffs]]) no port carries.
 
-It writes ui/public/blocks.json, which blocks.html shows.
+It writes ui/public/blocks.json, which the model editor (ui/editor/) shows.
 
 Usage:
   python tools/check_contract.py           check every descriptor

@@ -17,7 +17,7 @@ export class NetworkPlace {
   private poolCentre: [number, number][];
   private poolRadiusM: number[];
 
-  /** Channels another reach tracks (a mesh covers them): not shown, not offered for releases. */
+  /** Channels another reach tracks (a mesh covers them) or draws (a river beside them, #189): not shown, not offered for releases. */
   readonly hidden: Set<number>;
 
   /** Channels cut by the join: shown and offered only on the network's side. */

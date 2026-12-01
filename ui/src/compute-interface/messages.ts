@@ -215,6 +215,10 @@ export interface SubstanceFrame {
   skimFrom: number | null;
   /** Its partition coefficient here, L/kg (none: carried dissolved). */
   kd: number | null;
+  /** For the latest release of a volume over a time (an outfall, #160), where its
+   * own flow is more than a few percent of the channel's where it enters: both,
+   * m³/s (src/compute/outfall.ts); null otherwise. */
+  outfall: { flow: number; channel: number } | null;
 }
 
 /** A snapshot of the water at one moment. */

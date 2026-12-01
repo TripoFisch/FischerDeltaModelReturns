@@ -1,6 +1,6 @@
 # Experiments (issue #33)
 
-Past interventions in the Delta, run as they were and with the intervention taken away, then scored against what was measured. They are defined in `regions/sf-bay-delta/experiments.toml`, run by `fdmr_runner.experiment`, and shown on `experiments.html`.
+Past interventions in the Delta, run as they were and with the intervention taken away, then scored against what was measured. They are defined in `regions/sf-bay-delta/experiments.toml`, run by `fdmr_runner.experiment`, and shown on the review page (`validation/`, its "Past interventions" section; `experiments.html` until 3.0, #154).
 
 To reproduce:
 

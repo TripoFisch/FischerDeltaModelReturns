@@ -14,6 +14,7 @@
 
 import init, { Engine, MeshEngine, NetworkEngine, Region, Substance, arrhenius, bacteria_die_off, burial_rate, effective_recovery, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
 import { AHEAD_S, BEHIND_S, DAY, DayFiles, SHOWN_S, held, stores } from "./days";
+import { CHANNEL_WINDOW_S, channelTimes, outfallFlows, outfallSaid, type Outfall } from "./outfall";
 import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry, type Waves } from "../compute-interface/format";
 import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Places, Reply, Request, Risk, SubstanceDef, SubstanceFrame, SubstanceLibrary, Words } from "../compute-interface/messages";
 
@@ -104,6 +105,8 @@ let certainty: number[] = [];
 let start = 0;
 let step = 900;
 let now = 0;
+/** The last published step, s (the timeline's end). */
+let timelineEnd = Infinity;
 let index: Index | null = null;
 let cycleUrl = "";
 let layer: Layer = "plain";
@@ -305,6 +308,8 @@ let released: {
   water: SubstanceFrame["water"];
   assumed: string[];
   rates: Record<string, number>;
+  /** The latest release's own flow against the channel's, where it is a volume released over a time (#160). */
+  outfall: Outfall | null;
 } | null = null;
 /** The part of the substance shown (its `engine` number). */
 let shownPart = 0;
@@ -408,6 +413,17 @@ function waterAt(r: Extract<Request, { type: "release" }>, t: number): Substance
   return { speed: w[0], depth: w[1], temperature: w[2], salinity: w[3] };
 }
 
+/** The channel's width where a release is, m: none in open water (a mesh) or where none is published. */
+function widthAt(r: Extract<Request, { type: "release" }>): number | null {
+  if (r.mesh) return null;
+  if (r.network) return nets.find((n) => n.id === r.network!.id)?.widths?.[r.network.element] ?? null;
+  if (r.line) {
+    const l = lines.find((l) => l.id === r.line!.id);
+    return l?.widths?.[elementAt(l.starts, r.line.x)] ?? null;
+  }
+  return riverWidths?.[elementAt(starts, r.x)] ?? null;
+}
+
 /** A release's Substance, built from the library's entry and the water where
  * it is released: every rate worked out there (by the maths library's laws)
  * and held as it travels. Returns the substance, its mass (kg) and what it was given. */
@@ -481,6 +497,7 @@ function substanceFrame(t: number): SubstanceFrame | undefined {
     riskWhat: d.risk?.tissue ? (riskOf(d).tissue?.what ?? null) : (riskOf(d).water?.what ?? null),
     skimFrom: skimming?.start ?? null,
     kd: kdOf(d),
+    outfall: outfallSaid(released.outfall) ? released.outfall : null,
   };
 }
 
@@ -523,6 +540,7 @@ async function open(cycle: string, reach: string, n: number, substances?: string
   certainty = ix.reaches.find((x) => x.id === reach)?.certainty ?? [1];
   build(now);
   const end = start + (certainty.length - 1) * step; // the last published step
+  timelineEnd = end;
   const netReaches = ix.reaches.filter((r) => r.network);
   const lineReaches = ix.reaches.filter((r) => r.kind === "river-routing" && r.id !== reach);
   const meshReaches = ix.reaches.filter((r) => r.dims === 2);
@@ -1309,7 +1327,15 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         const made = def
           ? substanceFor(def, r.amount ?? def.amount.default, water)
           : { substance: new Substance(hl(r.halfLife)), mass: r.mass, assumed: [], rates: {} };
-        if (def && !released) released = { def, start: r.start, water, assumed: made.assumed, rates: made.rates };
+        if (def && !released) released = { def, start: r.start, water, assumed: made.assumed, rates: made.rates, outfall: null };
+        // An effluent's own flow against the channel's where it enters (#160): the
+        // channel's water read over its run, a tidal day at most, and only where
+        // its days are held (an engine reads a day it has not got as still water).
+        if (def && released && def.amount.unit === "m3" && r.duration > 0) {
+          await Promise.all(stores.map((s) => s.want(r.start - BEHIND_S, r.start + Math.min(r.duration, CHANNEL_WINDOW_S))));
+          const until = Math.min(r.start + r.duration, timelineEnd, heldUntil(r.start));
+          released.outfall = outfallFlows(r.amount ?? def.amount.default, r.duration, channelTimes(r.start, until - r.start).map((t) => waterAt(r, t)), widthAt(r));
+        } else if (released) released.outfall = null;
         // Cleanup (#32): a containment boom where it is released, and skimmers from a delay.
         if (def?.cleanup && r.boom) made.substance.boom(def.cleanup.boom_m_s);
         if (def?.cleanup && r.skim && def.density_kg_m3) {
