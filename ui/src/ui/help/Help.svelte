@@ -28,12 +28,15 @@
   let unread = $state(false);
   let regions = $state<[string, string][]>([]);
   let regionName = $state("");
+  /** The model versions the region publishes (#172): each name and what it is, for the entry's options. */
+  let versionChoices = $state<[string, string][]>([]);
 
   interface IndexLite {
     overlays?: string;
     charts?: string;
     flood?: string;
     reaches: { layered?: { names?: string[] }; views?: { days?: string[] }; exchange?: string }[];
+    versions?: { default: string; list: { id: string; name: string; about: string }[] };
   }
 
   onMount(async () => {
@@ -50,6 +53,7 @@
         json<SeabedInfo>(own(`basemap/${region}.seabed.json`)),
       ]);
       const parts = ch ? chartParts(ch) : [];
+      versionChoices = (ix.versions?.list ?? []).map((v) => [v.id === ix.versions!.default ? t("model_version_default", { name: v.name }) : v.name, v.about] as [string, string]);
       has = {
         depth_in_bay: ix.reaches.some((r) => r.layered?.names?.length),
         currents: ix.reaches.some((r) => r.views?.days?.length),
@@ -66,6 +70,7 @@
         chart_lanes: parts.includes("lanes"),
         chart_wrecks: parts.includes("wrecks"),
         chart_sanctuary: parts.includes("sanctuary"),
+        model_version: (ix.versions?.list.length ?? 0) > 1,
       };
     } else {
       unread = true;
@@ -238,6 +243,7 @@
       {#if SHOW.some(shown)}<a href="#g-show">{t("overlays")}</a>{/if}
       {#if SEABED.some(shown)}<a href="#g-seabed">{t("seabed")}</a>{/if}
       {#if CHARTS.some(shown)}<a href="#g-charts">{t("charts")}</a>{/if}
+      {#if has?.model_version}<a href="#g-model">{t("group_model")}</a>{/if}
       <a href="#g-style">{t("map_style")}</a>
       <a href="#g-time">{t("help_group_time")}</a>
     </nav>
@@ -300,6 +306,14 @@
         {#if shown("chart_lanes")}{@render entry("chart_lanes", label("chart_lanes"), lanesVisual)}{/if}
         {#if shown("chart_wrecks")}{@render entry("chart_wrecks", label("chart_wrecks"), wrecksVisual)}{/if}
         {#if shown("chart_sanctuary")}{@render entry("chart_sanctuary", label("chart_sanctuary"), sanctuaryVisual)}{/if}
+      </section>
+    {/if}
+
+    {#if has?.model_version}
+      <section id="g-model">
+        <h2>{t("group_model")}</h2>
+        <p class="sub">{t("help_group_model_sub")}</p>
+        {@render entry("model_version", t("model_version"), null, versionChoices)}
       </section>
     {/if}
 

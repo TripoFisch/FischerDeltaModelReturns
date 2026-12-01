@@ -368,15 +368,22 @@ def _compare(c: dict, model: list[float | None], meas: list[float | None]) -> di
 
 def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, out_root: Path, keep: int = 3,
                 net_checks: list[dict] | None = None, assumptions: list[dict] | None = None,
-                sediment_checks: list[dict] | None = None, problems: list[dict] | None = None) -> Path:
+                sediment_checks: list[dict] | None = None, problems: list[dict] | None = None,
+                files: dict[str, Path | None] | None = None, flow_source: str | None = None,
+                maths_chosen: dict | None = None) -> Path:
     """Publish a finished run as a network reach (docs/format.md): geometry,
     daily field files from 14 days before now to the end of the forecast, and
-    the reach's entry for index.json. Points out_root/latest at it."""
+    the reach's entry for index.json. Points out_root/latest at it. `files`
+    (output.files' keys; None or a missing file: none) publishes other output
+    of the run than its own, with `flow_source` saying whose, and
+    `maths_chosen` the maths it ran in place of the region's (a model
+    version's reach, fdmr_runner.shadow, #172)."""
     from fdmr_plugins.dsm2 import fields, grid
 
     from .region import load_region
 
-    out_files = output.files(run_dir)
+    out_files = {**output.files(run_dir), **(files or {})}
+    out_files = {k: v if v is not None else run_dir / f".no-{k}" for k, v in out_files.items()}
     tidefile = out_files["tidefile"]
     channels, nodes = grid.load(str(DSM2_ROOT / "inputs" / cfg["grid"]), grid.read_channels(tidefile))
     reach = cfg["reach"]  # the network reach's id, from dsm2.toml (#68)
@@ -427,7 +434,8 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
         "time": {"start": utc(start), "step_s": STEP, "days": days},
         "now": utc(now),
         "certainty": [round(fdmr_py.certainty_at(start + i * STEP - now, solid, end - now, floor), 4) for i in range(steps)],
-        "flow_source": f"dsm2 run {run_dir.name}",
+        "flow_source": flow_source or f"dsm2 run {run_dir.name}",
+        **({"maths_chosen": maths_chosen} if maths_chosen else {}),
         # Net flow against the gauges' own tidally filtered flow, the last 14 days (net_check).
         **({"net_checks": net_checks} if net_checks else {}),
         # GTM's SSC against station turbidity through the relations, the last 14 days (#16).

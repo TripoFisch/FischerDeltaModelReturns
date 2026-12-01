@@ -18,6 +18,7 @@
   import { FloodLayer, LAND as FLOOD_LAND, type BankLine } from "./flood";
   import { addOverlays, drawIsohaline, isohalineAt, showOverlay, STRUCTURE_COLOUR, type Overlays, type Station, type Structure } from "./overlays";
   import Version from "./Version.svelte";
+  import { chooseVersion, ownLayers, versionFolder, versionKey, type ModelVersionEntry, type Versions } from "./versions";
   import { certaintyTrack, SPEEDS } from "./timeline";
 
   const params = new URLSearchParams(location.search);
@@ -25,7 +26,22 @@
   // A what-if's own file set (#130), from ?whatif=<id>: beside the live forecast, read the same way.
   const whatifId = /^[0-9]{8}T[0-9]{4}Z-[0-9a-f]{6}$/.test(params.get("whatif") ?? "") ? params.get("whatif") : null;
   // Absolute, because the compute engine's worker resolves URLs from its own script's folder.
-  const cycle = new URL(whatifId ? `data/${region}/whatif/${whatifId}/current` : `data/${region}/current`, location.href).href;
+  const cycleRoot = new URL(whatifId ? `data/${region}/whatif/${whatifId}/current` : `data/${region}/current`, location.href).href;
+  /** The folder of the model version shown (#172): the cycle's own for its default, else versions/<id>/ in it. Set once its index is read. */
+  let cycle = cycleRoot;
+  /** The model versions this cycle publishes, the one shown, and one asked for that it does not publish (versions.ts). */
+  let versions = $state<Versions | null>(null);
+  let versionShown = $state<ModelVersionEntry | null>(null);
+  let versionMissing = $state<string | null>(null);
+  /** Show another model version: remembered for the region, and the page opened again on it. */
+  function setVersion(id: string) {
+    keep(versionKey(region), id);
+    const q = new URLSearchParams(location.search);
+    if (q.has("version")) {
+      q.delete("version");
+      location.search = q.toString();
+    } else location.reload();
+  }
   let whatif = $state<WhatIfAbout | null>(null);
   /** The release and build that made this cycle (index.json, #171). */
   let releaseName = $state<string | null>(null);
@@ -146,8 +162,8 @@
     menuOpen = open;
     if (remember) keep(MENU_KEY, open ? "1" : "0");
   }
-  type Group = "pollutant" | "water" | "show" | "seabed" | "charts" | "style";
-  const groupOpen = $state<Record<Group, boolean>>({ pollutant: true, water: true, show: true, seabed: false, charts: false, style: false });
+  type Group = "pollutant" | "model" | "water" | "show" | "seabed" | "charts" | "style";
+  const groupOpen = $state<Record<Group, boolean>>({ pollutant: true, model: true, water: true, show: true, seabed: false, charts: false, style: false });
   try {
     Object.assign(groupOpen, JSON.parse(stored(GROUPS_KEY) ?? "{}"));
   } catch {
@@ -696,7 +712,22 @@
     });
     try {
       // The main reach: the cycle's first river-routing reach (the publisher's own choice).
-      const index = (await fetch(`${cycle}/index.json`, { cache: "no-store" }).then((r) => r.json())) as Index;
+      let index = (await fetch(`${cycle}/index.json`, { cache: "no-store" }).then((r) => r.json())) as Index;
+      // The model version shown (#172): asked for, remembered, else the region's default (versions.ts).
+      if (!whatifId && index.versions?.list?.length) {
+        versions = index.versions;
+        const choice = chooseVersion(index.versions, params.get("version"), stored(versionKey(region)));
+        versionMissing = choice.missing;
+        if (choice.entry && choice.entry.id !== (index.version ?? index.versions.default)) {
+          const folder = versionFolder(cycleRoot, choice.entry);
+          const other = await fetch(`${folder}/index.json`, { cache: "no-store" }).then((r) => (r.ok ? (r.json() as Promise<Index>) : null)).catch(() => null);
+          if (other) {
+            cycle = folder;
+            index = other;
+          } else versionMissing = choice.entry.id; // listed, but not there to read: the default stands
+        }
+        versionShown = versions.list.find((v) => v.id === (index.version ?? versions!.default)) ?? null;
+      }
       whatif = index.whatif ?? null;
       releaseName = index.release ?? null;
       modelVersion = index.model_version ?? null;
@@ -797,7 +828,8 @@
       <h1>{text.title}</h1>
       <p class="disclaimer">{text.disclaimer}</p>
       <p class="pages"><a href={`validation/?region=${region}`}>{text.review_nav}</a> <a href={`editor/?region=${region}`}>{text.editor_nav}</a></p>
-      {#if releaseName || modelVersion}<p class="release-line"><Version release={releaseName} version={modelVersion} /></p>{/if}
+      {#if releaseName || modelVersion}<p class="release-line"><Version release={releaseName} version={modelVersion} model={versions && versions.list.length > 1 ? versionShown : null} /></p>{/if}
+      {#if versionMissing && versionShown}<p class="release-line version-missing">{text.version_missing.replace("{asked}", versionMissing).replace("{shown}", versionShown.name)}</p>{/if}
       {#if whatifId}
         <div class="whatif">
           <strong>{text.whatif_banner.replace("{title}", whatif?.title || whatifId)}</strong>
@@ -1020,6 +1052,30 @@
             {/if}
             {#if fickianM !== null}
               <div class="balance">{text.fickian_note.replace("{km}", fickianM >= 10_000 ? (fickianM / 1000).toFixed(0) : (fickianM / 1000).toFixed(1))} <a href={helpPage("pollutant")} target="_blank" rel="noopener" title={text.tip_help}>{text.help_more}</a></div>
+            {/if}
+          </div>
+        </details>
+      {/if}
+
+      {#if versions && versions.list.length > 1 && versionShown}
+        {@const shown = versionShown}
+        {@const byDefault = versions.list.find((v) => v.id === versions!.default)}
+        {@const reachWord = (r: string) => regionWord(region, `reach_${r}`) ?? r}
+        {@const fieldWord = (f: string) => tip(`version_field_${f}`) ?? f}
+        <details open={groupOpen.model} ontoggle={(e) => setGroup("model", e.currentTarget.open)}>
+          <summary title={text.tip_group_model}>{text.group_model}</summary>
+          <div class="group">
+            <div class="row">
+              <label class="field" title={text.tip_model_version}>{text.model_version}
+                <select value={shown.id} title={shown.about} onchange={(e) => setVersion((e.target as HTMLSelectElement).value)}>
+                  {#each versions.list as v}<option value={v.id} title={v.about}>{v.id === versions.default ? text.model_version_default.replace("{name}", v.name) : v.name}</option>{/each}
+                </select>
+              </label>
+              {@render info("version", text.model_version, shown.about)}
+            </div>
+            {@render note("version", shown.about, "model_version")}
+            {#if shown.own.length}
+              <span class="unit">{(shown.id === versions.default ? text.model_version_own_default : text.model_version_own).replace("{layers}", ownLayers(shown, reachWord, fieldWord))}{shown.id !== versions.default && byDefault ? ` ${text.model_version_rest.replace("{name}", byDefault.name)}` : ""}</span>
             {/if}
           </div>
         </details>

@@ -85,7 +85,13 @@ each region in turn. A region's failure does not stop the next.
   tidefile layout QUAL and GTM read; it is left off until Old and Middle
   River's split is fixed (#143). The shadow is stopped after 15 minutes
   (`timeout 900`) and never fails the cycle; a failure is recorded in the
-  cycle's steps.
+  cycle's steps. With `[shadow] version` in `dsm2.toml`, the shadow also
+  publishes its water as that model version's Delta reach (#172), into
+  `/srv/fdmr-data/delta/<id>/versions/<version>/latest`; every publish then
+  links each `versions/*/latest` in with `--version`, and the cycle carries
+  the version in `versions/<version>/` beside the default (docs/format.md,
+  "Model versions"). A version from an older run than the default's Delta is
+  left out and reported in the cycle's problems.
 - **nightly**, at 08:05 UTC (00:05 Pacific Standard Time): the same as
   hourly, with the channel measurements and recalibration; for a region with
   `exchange.toml`, the parcel runs at the Golden Gate on the Bay's published

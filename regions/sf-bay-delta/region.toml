@@ -1097,6 +1097,22 @@ reaches = [
 bbox = [-123.75, 37.0, -120.25, 40.98]   # widened 26 Nov 2026 to the tributaries' dams (Crocker-Huffman, -120.38) and the canals' ends (O'Neill, 37.10); west to -123.75 on 29 Nov 2026 for the seabed past the shelf break (#107)
 maxzoom = 15
 
+# The model versions each cycle publishes side by side (#172; docs/format.md,
+# "Model versions"), in the order the viewer lists them. `default` is the one
+# at the cycle's own paths, which a visitor sees unless they choose another.
+# Our solver becomes the default once it is no worse than DSM2 at the gauges
+# for flow and salinity, within 5% (the owner's rule, 1 Dec 2026, #179).
+[versions]
+default = "dsm2"
+
+[versions.dsm2]
+name = "DSM2"
+about = "The Delta's water from the Department of Water Resources' DSM2: HYDRO's flows and levels, QUAL's salinity and temperature, GTM's sediment."
+
+[versions.ours]
+name = "Our solver (trial)"
+about = "The Delta's flows and levels from Sturgeon's own solver over the last week and the forecast, DSM2's before that, with DSM2's QUAL working out salinity on them. No temperature or sediment yet. Every other reach is the same as DSM2's version."
+
 # Words that must never appear in engine code (tools/check_seams.py).
 [guard]
 words = [

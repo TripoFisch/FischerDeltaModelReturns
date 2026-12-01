@@ -224,16 +224,18 @@ def made_of(index: dict) -> dict:
 
 
 def record(db: sqlite3.Connection, region_dir: Path, cdir: Path, index: dict, store: Store, every_s: int = EVERY_S,
-           kind: str = "live") -> int:
+           kind: str = "live", only: set[str] | None = None) -> int:
     """Keep this cycle's predictions if the last kept cycle of its kind is
     `every_s` old (a hindcast is always kept); returns how many values were
-    kept (0 when it is too soon)."""
+    kept (0 when it is too soon). A model version other than the region's
+    default is its own kind, `live:<id>` (#172), and keeps only the points
+    on the reaches it publishes itself (`only`): the rest are the default's."""
     now = stamp(index["now"])
     last = db.execute("SELECT MAX(cycle) FROM cycles WHERE kind=?", (kind,)).fetchone()[0]
-    if kind == "live" and last is not None and now - last < every_s:
+    if kind != "hindcast" and last is not None and now - last < every_s:
         return 0
     reaches = {r["id"]: r for r in index["reaches"]}
-    pts = check_points(region_dir, cdir, index, store)
+    pts = [p for p in check_points(region_dir, cdir, index, store) if only is None or p["reach"] in only]
     ids = []
     for p in pts:
         db.execute("INSERT OR IGNORE INTO points (reach, source, site, parameter, field, element, name, relation) VALUES (?,?,?,?,?,?,?,?)",
@@ -453,13 +455,17 @@ def forecast_days(db: sqlite3.Connection, store: Store, now: int, days: int = WI
 def versions_by_day(db: sqlite3.Connection, t_from: int, now: int) -> dict:
     """Which model made each issue day's forecasts: per UTC day and kind of
     cycle, each distinct `model_version` (code, region, calibration) of the
-    cycles kept that day, from their own index.json (#131)."""
+    cycles kept that day, from their own index.json (#131), with `version`,
+    the model version it was, where its region names its versions (#172)."""
     out: dict[str, dict[str, list]] = {}
     for cycle, kind, made in db.execute("SELECT cycle, kind, made FROM cycles WHERE cycle>=? AND cycle<=? ORDER BY cycle",
                                         (t_from, now)):
-        mv = (_made(made) or {}).get("model_version")
+        m = _made(made) or {}
+        mv = m.get("model_version")
         if not mv:
             continue
+        if m.get("version"):
+            mv = {**mv, "version": m["version"]}
         seen = out.setdefault(time.strftime("%Y-%m-%d", time.gmtime(cycle)), {}).setdefault(kind, [])
         if mv not in seen:
             seen.append(mv)

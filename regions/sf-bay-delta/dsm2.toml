@@ -475,14 +475,18 @@ parameter = "specific_conductance"
 # #120): over the run's last `days` days, from HYDRO's state there, with DWR's
 # gates operated by DWR's rules, then DWR's QUAL on its flows, compared with
 # HYDRO's at every check above and published as shadow.json. HYDRO stays the
-# published model. 21 days: the run's 14-day forecast and the week of
+# default published model. 21 days: the run's 14-day forecast and the week of
 # measured inputs before it, so the shadow is judged against what was
 # measured too. Measured on the runner at 14 days (29 Nov 2026,
 # tools/validation/solver/README.md): 73 s and at most 0.84 GB held; 21 days
 # scales to about 110 s and 1.3 GB, well inside the container's 8 GB. No
-# table, no shadow.
+# table, no shadow. `version`: the shadow's water is also published as this
+# model version of the region's (region.toml [versions], #172), for a visitor
+# to choose in the viewer: our flows and levels over its days, HYDRO's before
+# them, and QUAL's salinity on them.
 [shadow]
 days = 21
+version = "ours"
 
 # Where a pool lies, for drawing its water, where the junctions it joins do not
 # say: a pool joined at one point on its edge would otherwise be drawn about

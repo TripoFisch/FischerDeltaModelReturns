@@ -11,7 +11,8 @@
 #                      has one (regions/<id>/dsm2.toml) and NOAA's latest Bay
 #                      forecast for every region with a bay (regions/<id>/bay.toml),
 #                      and the coast past it (regions/<id>/coast.toml), every 6
-#                      hours, and our own solver beside HYDRO (the shadow)
+#                      hours, and our own solver beside HYDRO (the shadow),
+#                      published as a model version of its own (#172)
 #
 # Every publish includes the region's latest DSM2 run, its export canals and
 # its Bay forecast, as reaches of their own. A region's failure does not stop
@@ -127,7 +128,8 @@ for region in $REGIONS; do
   if [ "$MODE" = delta ] && [ -f "$rdir/dsm2.toml" ] && [ -e "$delta/published/latest" ]; then
     echo "== $region: shadow (our solver beside HYDRO)"
     "$PY" -m fdmr_runner.stepstat "$steps.tmp" shadow -- \
-      timeout 900 "$PY" -m fdmr_runner.shadow "$rdir" "$delta/runs" "$delta/published/latest" || true
+      timeout 900 "$PY" -m fdmr_runner.shadow "$rdir" "$delta/runs" "$delta/published/latest" \
+      --versions "$delta/versions" || true
   fi
   printf ']' >> "$steps.tmp" && mv "$steps.tmp" "$steps"
   # The reaches published on their own schedule, for every region that has
@@ -138,6 +140,13 @@ for region in $REGIONS; do
   [ -f "$rdir/coast.toml" ] && with="$with --with-reach $coast/published/latest"
   [ -f "$rdir/canals.toml" ] && with="$with --with-reach $canals/published/latest"
   [ -n "$has_network" ] && with="$with --with-reach $network/published/latest"
+  # The region's other model versions (#172): each reach a version publishes
+  # itself, in <its runs' folder>/versions/<version>/latest (the shadow's, for
+  # one). publish links each beside the default and checks it is from the
+  # same run; a region that declares no versions has none.
+  for v in "$delta"/versions/*/latest; do
+    [ -e "$v" ] && with="$with --version $(basename "$(dirname "$v")")=$v"
+  done
   echo "== $region: publish"
   # shellcheck disable=SC2086
   "$PY" -m fdmr_runner.publish "$rdir" "$store" "$DATA/publish/$region" \

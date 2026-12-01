@@ -1,8 +1,8 @@
 """Our own solver beside HYDRO in every live Delta cycle: the shadow (#120).
 
-    python -m fdmr_runner.shadow REGION_DIR RUNS_DIR PUBLISHED_DIR
+    python -m fdmr_runner.shadow REGION_DIR RUNS_DIR PUBLISHED_DIR [--versions DIR]
 
-HYDRO stays the published model; switching it off is #126 (2.0). With
+HYDRO stays the default published model; switching it off is #126 (2.0). With
 dsm2.toml's `[shadow] days` set, after a live cycle's DSM2 run has been
 published (fdmr_runner.delta, into PUBLISHED_DIR, its run folder in
 RUNS_DIR):
@@ -20,6 +20,12 @@ RUNS_DIR):
    flow, EC and net-flow checks) and at every channel end, and the result
    is written to `shadow.json` in the published folder (docs/format.md).
    The cycle publishes it with the reach; check.html lays it out.
+4. With dsm2.toml's `[shadow] version` and `--versions DIR`, ours is also
+   published as that model version's reach (#172; `publish_version`), into
+   DIR/<version>/latest: the DSM2 reach's days, our flows and levels in the
+   window (HYDRO's before it) and QUAL's salinity on them. The cycle's
+   publish links it in beside the default's (fdmr_runner.publish --version),
+   so a visitor can choose it in the viewer.
 
 Both models are read the same way, from their own tidefiles (flows) and
 QUAL's output (EC), so a difference is the models', not the reading's.
@@ -151,9 +157,12 @@ def peak_mb() -> int:
     return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
 
 
-def run(cfg: dict, run_dir: Path, days: float) -> dict:
+def run(cfg: dict, run_dir: Path, days: float, then=None) -> dict:
     """The shadow over a finished run's last `days` days (the module's
-    steps 1 to 3, less writing shadow.json). Raises on failure."""
+    steps 1 to 3, less writing shadow.json). Raises on failure. `then(our
+    tidefile, QUAL's folder or None, the window's start)`, if given, is
+    called before our tidefile goes (step 4); what it returns is recorded as
+    `published`, and its failure as `publish_error`."""
     import h5py
 
     from fdmr_plugins.dsm2 import network, operate, output, study, tidefile
@@ -207,11 +216,50 @@ def run(cfg: dict, run_dir: Path, days: float) -> dict:
         study.run(str(delta.DSM2_ROOT / "bin" / "qual"), main, qual_dir)
         secs["qual"] = round(time.time() - t)
 
-    t = time.time()
-    res["checks"] = checks(cfg, tf, ours, run_dir, qual_dir, first, steps, start, dt, tool)
-    secs["compare"] = round(time.time() - t)
-    ours.unlink()  # 1.5 GB that nothing else reads; QUAL's output stays with the run's folder
+    try:
+        t = time.time()
+        res["checks"] = checks(cfg, tf, ours, run_dir, qual_dir, first, steps, start, dt, tool)
+        secs["compare"] = round(time.time() - t)
+        if then is not None:  # published as a model version of its own (#172)
+            t = time.time()
+            try:
+                res["published"] = str(then(ours, qual_dir, start))
+            except Exception as e:  # noqa: BLE001  recorded: the comparison stands without it
+                traceback.print_exc()
+                res["publish_error"] = f"{type(e).__name__}: {e}"[:500]
+            secs["publish"] = round(time.time() - t)
+    finally:
+        ours.unlink()  # 1.5 GB that nothing else reads; QUAL's output stays with the run's folder
     return res
+
+
+def publish_version(cfg: dict, region_dir: Path, run_dir: Path, reach: dict, tf: Path, qual_dir: Path | None,
+                    start: int, out_root: Path) -> Path:
+    """Our solver's water as a model version's reach (#172), in place of the
+    DSM2 run's published one (`reach`, its reach.json): the same reach over
+    the same days, its flows and levels from our tidefile (HYDRO's before the
+    shadow's window, from `start`, ours in it), its EC and salinity from
+    DWR's QUAL run on that tidefile, where it ran. It has no temperature or
+    sediment: those runs are HYDRO's alone. Published into `out_root` as the
+    DSM2 run is into its own (`latest`), for the cycle to link in as the
+    version's (fdmr_runner.publish --version)."""
+    from fdmr_plugins.dsm2 import output
+
+    def at(s: str) -> int:
+        return int(datetime.strptime(s, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).timestamp())
+
+    now, t0 = at(reach["now"]), at(reach["time"]["start"])
+    end = t0 + len(reach["certainty"]) * delta.STEP
+    ec = output.output_dir(qual_dir) / output.QUAL_EC_H5 if qual_dir is not None else None
+    assumed = [a for a in reach.get("assumptions", []) if a.get("input") != "flows"]
+    assumed.insert(0, {"input": "flows", "how": f"our own solver (fdmr_math::saint_venant) from {utc(start)}, from HYDRO's "
+                       "state there, DWR's gates operated by DWR's rules; HYDRO's before it (fdmr_runner.shadow)"})
+    if ec is not None:
+        assumed.insert(1, {"input": "salinity", "how": "DWR's QUAL on these flows; no temperature or sediment"})
+    return delta.publish_run(run_dir, cfg, region_dir, now, end, out_root, assumptions=assumed,
+                             files={"tidefile": tf, "ec": ec, "temperature": None, "sediment": None},
+                             flow_source=f"our solver beside dsm2 run {run_dir.name} (fdmr_runner.shadow)",
+                             maths_chosen={"flow": "saint-venant-preissmann"})
 
 
 def write(path: Path, result: dict) -> None:
@@ -227,6 +275,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("region", type=Path)
     ap.add_argument("runs", type=Path, help="the Delta's run folders (fdmr_runner.delta's WORK_DIR)")
     ap.add_argument("published", type=Path, help="the published run to shadow: its folder, or the `latest` link")
+    ap.add_argument("--versions", type=Path, help="publish ours as the model version dsm2.toml's [shadow] `version` "
+                    "names, into <this folder>/<version> (#172)")
     a = ap.parse_args(argv)
     cfg = delta.load(a.region) or {}
     days = cfg.get("shadow", {}).get("days")
@@ -250,8 +300,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     t = time.time()
     result: dict = {"reach": reach["id"], "run": name, "days": days, "ok": False}
+    version = cfg["shadow"].get("version") if a.versions else None
+    if version:
+        result["version"] = version
+
+    def as_version(tf: Path, qual_dir: Path | None, start: int) -> Path:
+        return publish_version(cfg, a.region, a.runs / name, reach, tf, qual_dir, start, a.versions / version)
+
     try:
-        result.update(run(cfg, a.runs / name, days))
+        result.update(run(cfg, a.runs / name, days, as_version if version else None))
         result["ok"] = True
     except Exception as e:  # recorded, never raised: the cycle publishes as it would without the shadow
         traceback.print_exc()
@@ -261,7 +318,7 @@ def main(argv: list[str] | None = None) -> int:
     write(out, result)
     print(f"shadow {'done' if result['ok'] else 'FAILED'} in {result['seconds']['total']} s, "
           f"peak {result['peak_mb']} MB: {out}", flush=True)
-    return 0 if result["ok"] else 1
+    return 0 if result["ok"] and "publish_error" not in result else 1
 
 
 if __name__ == "__main__":
