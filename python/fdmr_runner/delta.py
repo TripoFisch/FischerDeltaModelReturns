@@ -58,8 +58,19 @@ BLEND = 96  # forecasts join the measured series over a day
 
 
 def load(region_dir: Path) -> dict | None:
+    """dsm2.toml, with `flows` ("hydro" or "ours") from its reach's own
+    switch in region.toml (fdmr_runner.drivers.flows, #180)."""
+    from . import drivers
+
     p = region_dir / "dsm2.toml"
-    return tomllib.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+    if not p.exists():
+        return None
+    cfg = tomllib.loads(p.read_text(encoding="utf-8"))
+    if "flows" in cfg:
+        raise ValueError(f"{p}: `flows` is now the reach's own setting in region.toml (flows = \"external\" or \"ours\", #180)")
+    reach = drivers.reach_of(region_dir, "dsm2")
+    cfg["flows"] = "ours" if reach and drivers.flows(reach) == "ours" else "hydro"
+    return cfg
 
 
 def feeds(region_dir: Path) -> list[dict]:

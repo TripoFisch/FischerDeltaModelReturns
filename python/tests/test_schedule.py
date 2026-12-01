@@ -24,8 +24,8 @@ def test_the_live_regions_are_staggered_and_each_has_a_schedule():
     assert schedule.clashes(s) == []
     # The Bay-Delta's hourly cycle skips the hours its 6-hourly one does the same work in (#86).
     bay = s["sf-bay-delta"]
-    assert set(bay["hourly"]["hours"]) & set(bay["delta"]["hours"]) == set()
-    assert len(bay["hourly"]["hours"]) + len(bay["delta"]["hours"]) == 24
+    assert set(bay["hourly"]["hours"]) & set(bay["full"]["hours"]) == set()
+    assert len(bay["hourly"]["hours"]) + len(bay["full"]["hours"]) == 24
 
 
 def test_hours_skips_and_minutes_are_checked(tmp_path):
@@ -70,3 +70,44 @@ def test_a_regions_own_run_is_recorded_apart_from_the_others(tmp_path):
     cycle_runs.record(f, "hourly:sf-bay-delta", 1000, "0", now=1200)
     runs = cycle_runs.record(f, "hourly:rhine-meuse", 1100, "1", now=1300)
     assert runs["hourly:sf-bay-delta"]["status"] == "ok" and runs["hourly:rhine-meuse"]["status"] == "a step failed"
+
+
+def test_delta_is_now_full_and_its_old_runs_are_recorded_as_fulls(tmp_path):
+    """The `full` cycle was `delta` before #180: a [schedule] naming `delta`
+    is refused with its new name, and a run under either name is recorded as
+    `full`'s, the old entry going."""
+    _region(tmp_path, "a", "[schedule]\ndelta = { minute = 20, hours = [0] }\n")
+    with pytest.raises(ValueError, match="now named `full`"):
+        schedule.region_schedule(tmp_path / "a" / "region.toml")
+    f = tmp_path / "cycle-runs.json"
+    cycle_runs.record(f, "delta:sf-bay-delta", 1000, "0", now=1200)
+    assert list(cycle_runs.record(f, "hourly:sf-bay-delta", 1300, "0", now=1400)) == ["full:sf-bay-delta", "hourly:sf-bay-delta"]
+    f.write_text('{"delta:x": {"started": 1, "finished": 2, "status": "ok"}}', encoding="utf-8")
+    runs = cycle_runs.record(f, "full:x", 1000, "1", now=1200)
+    assert list(runs) == ["full:x"] and runs["full:x"]["status"] == "a step failed"
+
+
+def test_a_schedule_in_the_regions_own_hours_follows_its_summer_time(tmp_path):
+    """With `local = true` the hours are the region's own: the timer says its
+    zone, and the stagger is checked at both its offsets from UTC."""
+    from datetime import datetime, timezone
+
+    d = tmp_path / "a"
+    d.mkdir()
+    (d / "region.toml").write_text('id = "a"\nname = "x"\ntimezone = "America/Los_Angeles"\n'
+                                   "[schedule]\nlocal = true\nnightly = { minute = 5, hours = [0] }\n", encoding="utf-8")
+    s = schedule.region_schedule(d / "region.toml")
+    assert s["nightly"]["zone"] == "America/Los_Angeles"
+    assert "OnCalendar=*-*-* 00:05:00 America/Los_Angeles" in schedule.units(tmp_path)["fdmr-cycle-a-nightly.timer"]
+    jan = datetime(2027, 1, 1, tzinfo=timezone.utc)
+    assert schedule.offsets("America/Los_Angeles", jan) == [-480, -420]
+    _region(tmp_path, "b", "[schedule]\nnightly = { minute = 7, hours = [7] }\n")  # 07:07 UTC: 00:07 in summer, 2 min apart
+    bad = schedule.clashes(schedule.schedules(tmp_path), start=jan)
+    assert len(bad) == 1 and "07:05" in bad[0] and "07:07" in bad[0]
+    (tmp_path / "b" / "region.toml").write_text('id = "b"\nname = "x"\ntimezone = "UTC"\n'
+                                                "[schedule]\nnightly = { minute = 7, hours = [9] }\n", encoding="utf-8")
+    assert schedule.clashes(schedule.schedules(tmp_path), start=jan) == []
+    (d / "region.toml").write_text('id = "a"\nname = "x"\ntimezone = "Nowhere/Atlantis"\n'
+                                   "[schedule]\nlocal = true\nnightly = { minute = 5, hours = [0] }\n", encoding="utf-8")
+    with pytest.raises(Exception):
+        schedule.region_schedule(d / "region.toml")

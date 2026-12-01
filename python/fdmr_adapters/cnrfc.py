@@ -123,3 +123,30 @@ class CnrfcAdapter:
         issue, flows = parse(data, points)
         n = sum(self.store.put_values(SOURCE, p, "discharge", "m3/s", vs) for p, vs in flows.items())
         return issue, n
+
+
+# What the runner reads of this source by name (fdmr_runner.forecast.river_forecast,
+# fdmr_runner.publish; #180).
+FORECAST_WHO = "River Forecast Center {point}"
+
+
+def river_forecast(store, spec: dict, site: str, now: int, end: int, hindcast: bool) -> list[tuple[int, float]] | None:
+    """A River Forecast Center forecast at `spec["point"]`: live, the latest
+    fetched, from a day before `now` to a day past `end`; in a hindcast, the
+    issue that was in force at `now`, if it was archived beside the store
+    (`spec["group"]`, archived_issue). One rule for every reach (#74)."""
+    if not hindcast:
+        fv = store.values(SOURCE, spec["point"], "discharge", now - 86_400, end + 86_400)
+        return [(v.t, v.value) for v in fv] or None
+    if store.folder is None or not spec.get("group"):
+        return None
+    zb = archived_issue(store.folder / "cnrfc-issues", spec["group"], now)
+    if not zb:
+        return None
+    _, got = parse(zb, [spec["point"]])
+    return [(v.t, v.value) for v in got.get(spec["point"], [])] or None
+
+
+def forecast_issued(store, spec: dict, site: str, parameter: str) -> tuple[int, int] | None:
+    """The forecast in use's newest value and when it was fetched (Store.latest), at its point."""
+    return store.latest(SOURCE, spec["point"], "discharge")

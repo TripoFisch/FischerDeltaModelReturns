@@ -3,19 +3,27 @@
     python -m fdmr_runner.schedule check REGIONS_DIR
     python -m fdmr_runner.schedule table REGIONS_DIR
     python -m fdmr_runner.schedule units REGIONS_DIR OUT_DIR
+    python -m fdmr_runner.schedule regions REGIONS_DIR
 
 A region's `[schedule]` in its region.toml says when each kind of cycle
-(runner/schedule/cycle.sh: `hourly`, `delta`, `nightly`) runs for it alone,
-in UTC:
+(fdmr_runner.drivers.MODES: `hourly`, `full`, `nightly`; runner/schedule/cycle.sh)
+runs for it alone, in UTC:
 
     [schedule]
     hourly = { minute = 20, skip_hours = [0, 6, 12, 18] }
-    delta = { minute = 20, hours = [0, 6, 12, 18] }
+    full = { minute = 20, hours = [0, 6, 12, 18] }
     nightly = { minute = 5, hours = [8] }
 
 `minute` is the minute past the hour; `hours` the hours it runs (every hour
 when left out); `skip_hours` hours it does not (where a heavier cycle does the
-same work). A region without `[schedule]` has no cycles of its own.
+same work). A region without `[schedule]` has no cycles of its own. The
+`full` cycle was named `delta` before 1 Dec 2026 (#180); a [schedule] naming
+`delta` is refused, with its new name.
+
+With `local = true` in [schedule], the hours are the region's own (its
+`timezone`), so a nightly at `hours = [0]` runs at the region's midnight all
+year, summer time or not (#180); the timer says so in its zone. The stagger is
+then checked at every offset from UTC the zone takes in the coming year.
 
 Regions are staggered (1 Dec 2026, the owner's decision): each runs at its own
 times, so one region's long cycle (the Bay-Delta's DSM2, about 22 minutes)
@@ -26,16 +34,20 @@ its turn rather than run beside it.
 
 `units` writes one timer per region and kind, `fdmr-cycle-<region>-<kind>.timer`,
 each starting `fdmr-cycle@<kind>:<region>.service` (runner/schedule/install.sh
-installs them).
+installs them). `regions` lists the regions with a [schedule], those
+cycle.sh runs when it is given no region.
 """
 
 from __future__ import annotations
 
 import sys
 import tomllib
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
-KINDS = ("hourly", "delta", "nightly")
+KINDS = ("hourly", "full", "nightly")
+RENAMED = {"delta": "full"}  # old kinds' names, refused with their new (#180)
 MIN_GAP_MIN = 5  # minutes between two regions' cycle starts
 TIMER_PREFIX = "fdmr-cycle-"
 
@@ -63,11 +75,21 @@ def region_schedule(region_toml: str | Path) -> dict[str, dict]:
     sorted list, skips taken out). Empty where the region has none."""
     p = Path(region_toml)
     d = tomllib.loads(p.read_text(encoding="utf-8"))
-    s = d.get("schedule") or {}
+    s = dict(d.get("schedule") or {})
+    local = s.pop("local", False)
+    if not isinstance(local, bool):
+        raise ValueError(f"{p}: [schedule] local must be true or false")
+    for old, new in RENAMED.items():
+        if old in s:
+            raise ValueError(f"{p}: [schedule]: the `{old}` cycle is now named `{new}` (#180)")
     odd = set(s) - set(KINDS)
     if odd:
         raise ValueError(f"{p}: [schedule]: unknown kinds of cycle {sorted(odd)}; the kinds are {list(KINDS)}")
-    out = {k: {"minute": t["minute"] if isinstance(t, dict) else None, "hours": _hours(str(p), k, t if isinstance(t, dict) else {})}
+    zone = d.get("timezone") if local else None
+    if zone:
+        ZoneInfo(zone)  # a zone the system knows, or this fails here rather than in systemd
+    out = {k: {"minute": t["minute"] if isinstance(t, dict) else None, "hours": _hours(str(p), k, t if isinstance(t, dict) else {}),
+               **({"zone": zone} if zone else {})}
            for k, t in s.items()}
     starts = [(h, v["minute"]) for v in out.values() for h in v["hours"]]
     if len(starts) != len(set(starts)):
@@ -91,24 +113,38 @@ def _gap(a: int, b: int) -> int:
     return min(d, 1440 - d)
 
 
-def clashes(all_: dict[str, dict[str, dict]], min_gap: int = MIN_GAP_MIN) -> list[str]:
+def offsets(zone: str | None, start: datetime | None = None) -> list[int]:
+    """The offsets from UTC (minutes) a zone takes over the year from `start`
+    (default now), each once; [0] for UTC."""
+    if not zone:
+        return [0]
+    tz = ZoneInfo(zone)
+    t0 = start or datetime.now(timezone.utc)
+    return sorted({int((t0 + timedelta(days=d)).astimezone(tz).utcoffset().total_seconds() // 60) for d in range(0, 366)})
+
+
+def clashes(all_: dict[str, dict[str, dict]], min_gap: int = MIN_GAP_MIN, start: datetime | None = None) -> list[str]:
     """Pairs of cycles of different regions that start within `min_gap`
-    minutes of each other, said in words; empty when the timetable is clear."""
-    starts = [(r, k, h * 60 + v["minute"]) for r, s in all_.items() for k, v in s.items() for h in v["hours"]]
+    minutes of each other, said in words (in UTC); empty when the timetable
+    is clear. A cycle in its region's own hours is checked at every offset
+    its zone takes in the year from `start`."""
+    starts = [(r, k, (h * 60 + v["minute"] - off) % 1440) for r, s in all_.items() for k, v in s.items()
+              for off in offsets(v.get("zone"), start) for h in v["hours"]]
     out = []
     for i, (r1, k1, t1) in enumerate(starts):
         for r2, k2, t2 in starts[i + 1:]:
             if r1 != r2 and _gap(t1, t2) < min_gap:
                 out.append(f"{r1} {k1} at {t1 // 60:02d}:{t1 % 60:02d} and {r2} {k2} at {t2 // 60:02d}:{t2 % 60:02d} "
-                           f"start {_gap(t1, t2)} min apart (at least {min_gap})")
+                           f"UTC start {_gap(t1, t2)} min apart (at least {min_gap})")
     return out
 
 
 def on_calendar(v: dict) -> str:
-    """systemd's OnCalendar for one kind of cycle, in UTC."""
+    """systemd's OnCalendar for one kind of cycle: in UTC, or in the region's
+    own zone when its [schedule] is `local`."""
     hours = v["hours"]
     hh = "*" if hours == list(range(24)) else ",".join(f"{h:02d}" for h in hours)
-    return f"*-*-* {hh}:{v['minute']:02d}:00 UTC"
+    return f"*-*-* {hh}:{v['minute']:02d}:00 {v.get('zone') or 'UTC'}"
 
 
 def timer(region: str, kind: str, v: dict) -> str:
@@ -150,6 +186,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if bad else 0
     if len(a) == 2 and a[0] == "table":
         print(table(a[1]))
+        return 0
+    if len(a) == 2 and a[0] == "regions":
+        print(" ".join(schedules(a[1])))
         return 0
     if len(a) == 3 and a[0] == "units":
         out = Path(a[2])
