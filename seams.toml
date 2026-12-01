@@ -129,5 +129,50 @@ allowed = ["python/fdmr_runner/fetch.py"]
 # folder of code that is in no module above and not listed here is a gap.
 [unchecked]
 "ui/public" = "the reading pages: region-aware through ?region= and pages.js; their one default region is pages.js DEFAULT_REGION, as the viewer's is App.svelte's"
-"runner" = "one deployment's set-up, schedule and web server (runner/README.md): place-specific by nature"
+# runner/schedule is a module of its own since #180 (above), checked.
+"runner/dsm2" = "DWR's DSM2 built from its source, for the DSM2 driver (fdmr_runner.drivers): one external model's by nature"
+"runner/web" = "one deployment's web server, its domain and its routes (runner/README.md)"
+"runner/update.sh" = "one deployment's update of itself (runner/README.md)"
 "tools" = "documentation generators and validation studies: each study names the region it studies"
+
+# The runner's schedule (#180): the cycle and its timers' set-up, built from
+# each region's reaches by fdmr_runner.cycle, so it names no place or model.
+[modules.schedule]
+kind = "script"
+path = "runner/schedule"
+engine = true
+may_use = []
+
+# External models are named in code only by their drivers and the code that
+# is that model's own (#180): fdmr_runner.drivers picks each reach's driver,
+# and a model's plugin and runner modules drive it. Comments and docstrings
+# may cite one. A ratchet: a file not listed may not start naming one, and a
+# listed file that no longer does must come off (tools/check_seams.py). The
+# runner's DSM2-only parts still listed here are 3.0 work: #180's split issues.
+[model_names]
+words = ["dsm2", "sfbofs", "wcofs", "sscofs", "creofs", "nwshelf"]
+allowed = [
+    # The DSM2 driver and DSM2's own code: the model's plugin, its runner module,
+    # its shadow and its study reruns.
+    "python/fdmr_runner/drivers.py",
+    "python/fdmr_plugins/dsm2",
+    "python/fdmr_runner/delta.py",
+    "python/fdmr_runner/shadow.py",
+    "python/fdmr_runner/experiment.py",
+    # Engine code still shaped by DSM2 (3.0, #180's split issues): the what-ifs,
+    # the nightly hindcast, the fetch of its inputs, and the reaches and layers
+    # that read its grid.
+    "python/fdmr_runner/whatif.py",
+    "python/fdmr_runner/hindcast.py",
+    "python/fdmr_runner/nightly.py",
+    "python/fdmr_runner/fetch.py",
+    "python/fdmr_runner/ledger.py",
+    "python/fdmr_runner/bay.py",
+    "python/fdmr_runner/coast.py",
+    "python/fdmr_runner/overlays.py",
+    "python/fdmr_runner/pool_water.py",
+    "python/fdmr_runner/river_channels.py",
+    "python/fdmr_plugins/registry.py",
+    "python/fdmr_plugins/flooded/ground.py",
+    "python/fdmr_plugins/fvcom/correct.py",
+]
