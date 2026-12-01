@@ -27,7 +27,9 @@ QUAL's start (run_start_date) with QUAL's starting concentration
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -92,6 +94,48 @@ def grid(tidefile: Path, cell_length: float = CELL_LENGTH) -> Grid:
                   openings, stage, cell_length)
     return Grid(net, ids, [int(c) for c in ch["chan_no"]], pools, names, at, is_pool, tables,
                 ch["length"].astype(float), t0, dt)
+
+
+def solver_grid(net, run, dispersion_ft: dict, qext: list, cell_length: float = CELL_LENGTH,
+                gates: list | None = None) -> Grid:
+    """The grid of our solver's own network (`driver.drive`, or `network.read`
+    with gates operated by `operate`), as `grid` gives a tidefile's, with no
+    tidefile: `dispersion_ft`, each channel's dispersion length (ft) by DWR's
+    channel number (`dispersion_of`); `qext`, every external flow in
+    `run.qext`'s order as (name, DWR node number or pool name, True if into a
+    pool) (`flows_of`). Gates' own nodes merge into their junctions
+    (`fdmr_plugins.transport.state.network`): the links', and with gates
+    operated the gates' (`specs["gates"]` of `operate.setup`)."""
+    from fdmr_plugins.transport import state
+
+    disp = np.array([dispersion_ft[c] for c in net.channel_ids], dtype=float) * FT
+    bn = [n for n, _ in run.stage]
+    tnet, node_of = state.network(net, disp, bn, cell_length, gates)
+    ids: list = [None] * tnet.nodes
+    for i, k in enumerate(node_of):
+        if ids[k] is None or isinstance(ids[k], tuple):
+            ids[k] = net.node_ids[i]
+    where = {n: k for k, n in enumerate(ids)}
+    pools = [p.lower() for p in net.pool_names]
+    names = [q[0].lower() for q in qext]
+    is_pool = np.array([bool(q[2]) for q in qext], dtype=bool)
+    at = np.array([pools.index(str(q[1]).lower()) if q[2] else where[int(q[1])] for q in qext], dtype=int)
+    lengths_ft = np.array([c[2] for c in net.channels]) / FT
+    return Grid(tnet, ids, list(net.channel_ids), pools, names, at, is_pool, [], lengths_ft, int(run.t0), int(run.dt))
+
+
+def dispersion_of(inputs) -> dict:
+    """Each channel's dispersion length (ft) by its number, from a DSM2 study's
+    CHANNEL table (`driver.read`)."""
+    return {int(r["CHAN_NO"]): float(r["DISPERSION"]) for r in inputs.rows("CHANNEL")}
+
+
+def flows_of(inputs) -> list:
+    """Every external flow of a DSM2 study in HYDRO's order (boundary flows,
+    sources at nodes, sources into reservoirs: `driver.Driven.flow_names`), as
+    `solver_grid` takes them."""
+    out = [(r["NAME"].lower(), int(r["NODE"]), False) for key in ("BOUNDARY_FLOW", "SOURCE_FLOW") for r in inputs.rows(key)]
+    return out + [(r["NAME"].lower(), r["RES_NAME"].lower(), True) for r in inputs.rows("SOURCE_FLOW_RESERVOIR")]
 
 
 def pool_volume(tables: list, levels_ft: np.ndarray) -> np.ndarray:
@@ -163,10 +207,67 @@ def drain_names(g: Grid) -> list[str]:
     return [n for n in g.qext_names if n.startswith("dicu_drain_")]
 
 
-def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: list, conc0: float = 0.0,
+@dataclass
+class Joined:
+    """One water up to a record, another after it: HYDRO's tidefile up to the
+    shadow's window, say, and our solver's own water through it
+    (`fdmr_plugins.transport.state.State`, its record 0 at record `at` of
+    the first). Both on the same grid, its channels, pools' openings and
+    external flows in the same order (a tidefile's, `network.read`'s)."""
+
+    before: object  # a tidefile, a State or a Joined
+    after: object
+    at: int
+
+
+@contextmanager
+def _records(water, g: Grid):
+    """A reader of records k to b - 1 of the water, in SI: end flows (the
+    step's means), channel volumes, pool volumes, opening flows into the
+    pools, external flows."""
+    from fdmr_plugins.transport.state import State
+
+    if isinstance(water, Joined):
+        with _records(water.before, g) as first, _records(water.after, g) as then:
+            def read(k: int, b: int):
+                parts = []
+                if k <= water.at:
+                    parts.append(first(k, min(b, water.at + 1)))
+                if b > water.at + 1:
+                    parts.append(then(max(k, water.at + 1) - water.at, b - water.at))
+                if len(parts) == 1:
+                    return parts[0]
+                return tuple(np.concatenate([part[i] for part in parts]) for i in range(5))
+            yield read
+        return
+    if isinstance(water, State):
+        if water.dt != g.dt or water.flow.shape[1] != len(g.channel_ids):
+            raise ValueError("the water is not on this grid")
+        yield lambda k, b: (water.flow[k:b], water.volume[k:b], water.pool_volume[k:b], water.opening_flow[k:b],
+                            water.qext[k:b])
+        return
+    import h5py
+
+    with h5py.File(water, "r") as f:
+        d = f["hydro/data"]
+        flow, area, height, rflow, qext = (d["channel flow"], d["channel avg area"], d["reservoir height"],
+                                           d["reservoir flow"], d["qext flow"])
+
+        def read(k: int, b: int):
+            hp = height[k:b].astype(float)
+            return (flow[k:b].astype(float) * CFS, area[k:b].astype(float) * (g.lengths_ft * FT ** 3)[None, :],
+                    np.array([pool_volume(g.vol_tables, h) for h in hp]).reshape(b - k, -1),
+                    -rflow[k:b].astype(float) * CFS,  # into the reservoir
+                    qext[k:b].astype(float) * CFS)
+        yield read
+
+
+def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, conc0: float = 0.0,
         scheme: str = "tvd-van-leer", every: int = 3, progress=None, land: str = "prescribed",
-        stores: dict[int, float] | None = None, drains: list | None = None):
-    """Carry the substance from record `first` to `last`, sampling each
+        stores: dict[int, float] | None = None, drains: list | None = None, fields: list | None = None):
+    """Carry the substance from record `first` to `last` of `water`, a
+    tidefile (HYDRO's or our solver's) or our solver's own water
+    (`fdmr_plugins.transport.state.State`, with `solver_grid`), sampling each
     station every `every` records (15 minutes) at the record's time.
     Stations: (name, channel index, distance m) or (name, "pool", pool index).
     `land`: what the land's drains return (fdmr_plugins.transport.land):
@@ -174,10 +275,10 @@ def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: 
     each land unit's root-zone store in m3 by the DSM2 node it drains to
     (`fdmr_plugins.transport.land.load_units`; a unit with none keeps its
     given series). `drains`, a list: each sample's concentration in every
-    land drain (`drain_names`), appended as the stations' are. Returns (record numbers
-    sampled, (samples, stations) concentrations, the block, a mass check)."""
-    import h5py
-
+    land drain (`drain_names`), appended as the stations' are. `fields`, a
+    list: each sample's (each channel's mean concentration, its salt over its
+    water; each pool's), for `write_output`. Returns (record numbers sampled,
+    (samples, stations) concentrations, the block, a mass check)."""
     from fdmr_plugins.transport.land import LAWS, SaltBalance, SoilStore
 
     if land not in LAWS:
@@ -208,22 +309,15 @@ def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: 
     bound = np.zeros((last + 1, net.nodes))
     for n, s in src.boundary.items():
         bound[:, n] = s[: last + 1]
-    with h5py.File(tidefile, "r") as f:
-        d = f["hydro/data"]
-        flow, area, height, rflow, qext = (d["channel flow"], d["channel avg area"], d["reservoir height"],
-                                           d["reservoir flow"], d["qext flow"])
-        v0 = area[first, :].astype(float) * g.lengths_ft * FT ** 3
-        tr = Transport(net, v0, pool_volume(g.vol_tables, height[first, :].astype(float)), conc0, scheme)
+    with _records(water, g) as read:
+        _, v0, pv0, _, _ = read(first, first + 1)
+        tr = Transport(net, v0[0], pv0[0], conc0, scheme)
         m_start = tr.mass()
         rec, out = [], []
         k = first + 1
         while k <= last:
             b = min(k + CHUNK, last + 1)
-            fl = flow[k:b].astype(float) * CFS
-            vol = area[k:b].astype(float) * (g.lengths_ft * FT ** 3)[None, :]
-            hp = height[k:b].astype(float)
-            rf = -rflow[k:b].astype(float) * CFS  # into the reservoir
-            qx = qext[k:b].astype(float) * CFS
+            fl, vol, pv, rf, qx = read(k, b)
             for i in range(b - k):
                 r = k + i
                 cr = conc[r]
@@ -237,7 +331,7 @@ def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: 
                 # By name: Water's fields grew (#128), and given by position the boundary's
                 # concentrations went in as the nodes' outflows.
                 w = Water(float(g.dt), vol[i], fl[i],
-                          pool_volume=pool_volume(g.vol_tables, hp[i]), opening_flow=rf[i],
+                          pool_volume=pv[i], opening_flow=rf[i],
                           node_inflow=np.bincount(node_q, np.maximum(qn, 0.0), net.nodes),
                           node_load=np.bincount(node_q, np.maximum(qn, 0.0) * cn, net.nodes),
                           pool_inflow=np.bincount(pool_q, np.maximum(qp, 0.0), net.pools),
@@ -251,6 +345,10 @@ def run(tidefile: Path, src: Sources, g: Grid, first: int, last: int, stations: 
                     out.append([tr.cp[s[2]] if s[1] == "pool" else tr.at(s[1], s[2]) for s in stations])
                     if drains is not None:
                         drains.append(cr[all_drains].copy())
+                    if fields is not None:
+                        salt = np.bincount(net.channel_of, tr.c * tr.v, len(net.n))
+                        held = np.bincount(net.channel_of, tr.v, len(net.n))
+                        fields.append((salt / np.maximum(held, 1e-9), tr.cp.copy()))
             if progress is not None:
                 progress(b - 1)
             k = b
@@ -283,3 +381,64 @@ def stations_from(qual_main: Path, g: Grid, names: list[str] | None = None, vari
 
 def record_of(g: Grid, t: int) -> int:
     return (int(t) - g.t0) // g.dt
+
+
+def qext_pools(g: Grid) -> np.ndarray:
+    """Per external flow, the pool it goes straight into, or -1 (at a node):
+    `fdmr_plugins.transport.state.from_solver`'s `qext_pool`."""
+    return np.where(g.qext_pool, g.qext_at, -1)
+
+
+def write_output(path: Path, t_first: int, step: int, fields: list, variable: str = "ec") -> None:
+    """The block's channels and pools as QUAL writes its HDF5 output
+    (study.with_hdf5_output): "output/channel avg concentration" (records,
+    constituents, channels) and "output/reservoir concentration" (records,
+    constituents, pools), 32-bit, with "output/constituent_names", each
+    dataset's `start_time` (Pacific Standard Time, as DSM2 writes it) and
+    `interval`. So whatever reads QUAL's output reads ours the same way
+    (`fields.write_days`'s `qual_file`: the published `ec` and `salinity`).
+    `fields`: `run`'s, one sample every `step` s from UTC time `t_first`."""
+    import h5py
+
+    from .dss import PST
+
+    ch = np.stack([f[0] for f in fields])[:, None, :].astype(np.float32)
+    pl = np.stack([f[1] for f in fields])[:, None, :].astype(np.float32)
+    when = datetime.fromtimestamp(t_first - PST, timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    interval = f"{step // 3600}hour" if step % 3600 == 0 else f"{step // 60}min"
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    with h5py.File(path, "w") as f:
+        out = f.create_group("output")
+        out["constituent_names"] = np.array([variable.encode()], dtype="S32")
+        for name, data in (("channel avg concentration", ch), ("reservoir concentration", pl)):
+            ds = out.create_dataset(name, data=data)
+            ds.attrs["start_time"] = np.array([when.encode()])
+            ds.attrs["interval"] = np.array([interval.encode()])
+        f.attrs["Data source"] = np.bytes_("fdmr_plugins.transport on the run's water (fdmr_plugins.dsm2.qual_driver)")
+
+
+def on_shadow(tidefile: Path, first: int, net, run_, e: np.ndarray, points, pool_sizes: list[int] | None,
+              qual_main: Path, out: Path, tool, step: int = 900, cell_length: float = CELL_LENGTH,
+              scheme: str = "tvd-van-leer") -> dict:
+    """Our block's EC for a shadow run (fdmr_runner.shadow, #120, #172): on
+    HYDRO's water in `tidefile` up to its record `first`, then on our solver's
+    own (the shadow's network and run from `network.read(tidefile, first, ...)`
+    with gates operated, and `operate.simulate`'s elements and points), with
+    no tidefile of ours; from QUAL's start with QUAL's own inputs
+    (`qual_main`, the run's qual_ec.inp). Written to `out` every `step` s as
+    QUAL writes its output (`write_output`), for the published `ec` and
+    `salinity` in place of QUAL's on our flows. Returns the mass check, with
+    `records` and `start` (UTC) of what was written."""
+    from fdmr_plugins.transport import state
+
+    g = grid(tidefile, cell_length)
+    water = state.from_solver(net, run_, e, points, pool_sizes, qext_pools(g))
+    last = first + run_.steps
+    times = g.t0 + g.dt * np.arange(last + 1, dtype=np.int64)
+    src = sources(qual_main, g, times, tool)
+    t_q, c0 = qual_start(qual_main)
+    got: list = []
+    rec, _, _, check = run(Joined(tidefile, water, first), src, g, record_of(g, t_q), last, [], c0,
+                           scheme=scheme, every=step // g.dt, fields=got)
+    write_output(out, g.t0 + int(rec[0]) * g.dt, step, got)
+    return {**check, "records": len(got), "start": g.t0 + int(rec[0]) * g.dt}
