@@ -314,6 +314,40 @@ def test_a_release_is_counted_where_it_leaves_in_quals_output_and_in_our_block(t
     assert abs(checks["r1"]["unaccounted"]) < 1e-6 * checks["r1"]["in"]
 
 
+def test_the_check_finds_a_channel_moved_between_grids_and_dwrs_own_stations(tmp_path):
+    from fdmr_plugins.dsm2 import qual_driver
+
+    tf = tmp_path / "hydro.h5"
+    _line_tidefile(tf)
+    main = tmp_path / "qual_ec.inp"
+    main.write_text("OUTPUT_CHANNEL\nNAME  CHAN_NO  DISTANCE  VARIABLE  INTERVAL  PERIOD_OP  FILE\n"
+                    "rsac092  2  length  ec  15MIN  inst  out.dss\nEND\n", encoding="utf-8")
+    g = qual_driver.grid(tf)
+    exp = {"station": [
+        {"name": "kept", "quantity": "ec", "channel": 1, "nodes": [1, 2]},
+        {"name": "moved", "quantity": "ec", "channel": 2, "nodes": [2, 4]},  # placed by another grid's nodes
+        {"name": "gone", "quantity": "ec", "channel": 9},
+        {"name": "D22", "quantity": "ec", "output": "RSAC092"},  # DWR's own name, in any case
+        {"name": "nowhere", "quantity": "ec"},
+    ]}
+    assert ex.station_problems(exp, g, main) == [
+        "station moved: channel 2 joins nodes [2, 3], not [2, 4]",
+        "station gone: no channel 9",
+        "station nowhere: not one of QUAL's output stations",
+    ]
+
+
+def test_emmatons_stations_read_dwrs_own_station_and_channel_stations_carry_their_nodes():
+    exp = next(e for e in ex.load(REGION, "experiments_history.toml") if e["name"] == "dutch-slough-barrier-1977")
+    by = {s["name"]: s for s in exp["station"]}
+    for name in ("D22", "USGS-652"):
+        assert by[name].get("output") == "RSAC092" and "channel" not in by[name], name
+    for s in exp["station"]:
+        assert sum(1 for k in ("channel", "reservoir", "output") if s.get(k)) <= 1, s["name"]  # none: DWR's station by its name
+        if s.get("channel") and s["quantity"] == "ec":
+            assert len(s.get("nodes", [])) == 2, s["name"]  # so --check can tell a channel another grid moved
+
+
 def test_a_channels_level_is_its_depth_over_its_bed(tmp_path):
     import h5py
 
