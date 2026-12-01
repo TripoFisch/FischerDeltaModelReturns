@@ -22,15 +22,18 @@ own water with no tidefile, `fdmr_plugins.transport.state`, #156).
   and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited
   form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
   making new highs or lows. It is limited through the junctions too (#156):
-  water leaving a channel at its end is limited toward the water the node
-  passes on (the channels it flows into, by flow), and next to a channel's
-  end the cell one further upwind is the water arriving at the node (the
-  channels and inflows feeding it, by flow). So a junction with one channel
-  in and one out is a point on the channel, as it is to the water. As #124
-  built it, the block was limited within each channel only and upwind at
-  its ends (`tvd-van-leer-inner`): that smeared salt at every junction,
-  about as much as DWR's own dispersion where channels are short, and is
-  why it read saltier than QUAL in the interior Delta.
+  where a channel's end is all the water a node takes in, what leaves it is
+  limited toward the water the node passes on (the channels it flows into,
+  by flow); and next to a channel's end the cell one further upwind is the
+  water arriving at the node (the channels and inflows feeding it, by
+  flow). So a junction that only passes water on is a point on the channel,
+  as it is to the water. Where waters meet at a node, what leaves each
+  channel is still its own water, not yet the mix, and is its end cell's.
+  As #124 built it, the block was limited within each channel only and
+  upwind at its ends (`tvd-van-leer-inner`): that smeared salt at every
+  junction. On the Delta's flows at 200 m it read 2 to 3.6% saltier in the
+  interior than the block converges to with smaller cells; limited through
+  the junctions, it is within 0.8% (tools/validation/transport/README.md).
 - **Dispersion** (`dwr-dispersion-length`): between two neighbouring cells of
   a channel an exchange flow E = lambda |Q| / dx (m3/s) mixes them, lambda the
   channel's dispersion length, as QUAL mixes its parcels (qual/route.f90,
@@ -61,10 +64,9 @@ from dataclasses import KW_ONLY, dataclass, field
 import numpy as np
 
 # The target cell length. The scheme adds dispersion of its own (about u dx / 2 where its limiter
-# cuts back), as large as DWR's lambda |u| at 500 m. On the first week of a live run from QUAL's
-# start (run 20261129T1222Z), Antioch read 1063, 965, 942, 936 and 930 uS/cm at 500, 300, 200, 150
-# and 50 m, Jersey Point 48, 24, 17, 15 and 13: 200 m is within about 1% of 50 m at Antioch, at
-# 4.6 times 500 m's cost (150 m: 10 times). tools/validation/transport/README.md, #124.
+# cuts back), as large as DWR's lambda |u| at 500 m (#124). On ten weeks of the Delta's own flows
+# (#156), limited through the junctions, 200 m is within 0.8% of 50 m at every EC station, 150 m
+# within 0.4% at twice the cost, 100 m within 0.2% at five times. tools/validation/transport/README.md.
 CELL_LENGTH = 200.0
 COURANT = 0.9  # the most of a cell's water the flows and exchanges may take in one substep
 MAX_SUBSTEPS = 400
@@ -250,8 +252,8 @@ class Transport:
             mixed = w_in_all > 1e-9
             # What leaves a channel at an end is its end cell's water, limited toward the water
             # downstream of the node (the cells the node passes water on to, by flow) as an interior
-            # face is limited toward its downstream cell; where the node passes nothing on into a
-            # channel, the end cell's own. And next to a channel's end, the cell one further
+            # face is limited toward its downstream cell, where this end is all the node takes in;
+            # otherwise the end cell's own. And next to a channel's end, the cell one further
             # upwind is the water arriving at the node (its feeding cells and inflows, by flow).
             face_end = c_end
             if across:
@@ -261,7 +263,11 @@ class Transport:
                 load_cells = np.bincount(end_node, np.maximum(q_into_node, 0.0) * c_end, net.nodes) + ext
                 c_arriving = np.where(mixed, load_cells / np.where(mixed, w_in_all, 1.0), self.cn)
                 out = q_into_node > 0
-                dn = np.where(has_dn[end_node], c_dn[end_node], c_end)
+                # Only where this end is all the node takes in: at a node where waters meet, what
+                # leaves a channel is still its own water, not yet the mix downstream. Limited toward
+                # the mix there, the block read 2 to 2.4% fresher at 200 m than it converges to (#156).
+                alone = out & (q_into_node >= (1.0 - 1e-9) * w_in_all[end_node])
+                dn = np.where(has_dn[end_node] & alone, c_dn[end_node], c_end)
                 jump = dn - c_end
                 big = np.abs(jump) > 1e-12
                 r = np.where(big, (c_end - self.c[net.end_next]) / np.where(big, jump, 1.0), 0.0)
