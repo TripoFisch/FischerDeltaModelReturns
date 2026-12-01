@@ -22,6 +22,7 @@ Then, as needed:
 - Validation, one report per region ([Bay-Delta](docs/validation/sf-bay-delta.md), [Rhine-Meuse](docs/validation/rhine-meuse.md), and [validation rivers](docs/validation/validation-rivers.md) with measured dye studies but no published map): every check against measurements, whether its data were held out, and its numbers in the standard measures, beside published skill.
 - [The block contract](docs/contract.md) (draft): what crosses between the model's blocks, depth included, and how it is extended; its registry of quantities is `contract/quantities.toml`.
 - [Run times](docs/run-times.md): what each part costs on the model runner.
+- Designs not yet built: [the two-layer salt-wedge block](docs/design/salt-wedge.md) for the Nieuwe Waterweg, then Carquinez and Suisun (#179).
 - [History](docs/history.md): the build plan of 24 November 2026, and notes on how each piece was built.
 - Release notes: [1.0](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v1.0.0) and the draft for [1.1](docs/release-1.1.md).
 - [runner/README.md](runner/README.md): setting up and updating the model runner. [runner/dsm2/README.md](runner/dsm2/README.md): building DWR's DSM2 on Linux.
