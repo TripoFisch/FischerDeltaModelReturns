@@ -328,8 +328,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [266](../regions/sf-bay-delta/dsm2.toml#L266) | `fixed[2]`<br>`value` | `7.02` |  |
 | | **`shadow`** | | Our own solver beside HYDRO in every live Delta cycle (fdmr_runner.shadow, #120): over the run's last `days` days, from HYDRO's state there, with DWR's gates operated by DWR's rules, then DWR's QUAL on its flows, compared with HYDRO's at every check above and published as shadow.json. HYDRO stays the default published model. 21 days: the run's 14-day forecast and the week of measured inputs before it, so the shadow is judged against what was measured too. Measured on the runner at 14 days (29 Nov 2026, tools/validation/solver/README.md): 73 s and at most 0.84 GB held; 21 days scales to about 110 s and 1.3 GB, well inside the container's 8 GB. No table, no shadow. `version`: the shadow's water is also published as this model version of the region's (region.toml [versions], #172), for a visitor to choose in the viewer: our flows and levels over its days, HYDRO's before them, and QUAL's salinity on them. |
 | [496](../regions/sf-bay-delta/dsm2.toml#L496) | `shadow`<br>`days` | `21` |  |
-| | **`pool_water`** | | Where each pool's water is mapped, so the map draws what is in a pool on its water (fdmr_runner.pool_water, which writes pool_water.json). Each chosen by hand from the map sources there, 28 Nov 2026: OpenStreetMap elements ([osm](references.md#osm)) or the NHD waterbody holding a point ([nhd](references.md#nhd)). The tool prints each one's mapped area beside DSM2's. Mildred Island, Little Franks Tract, Decker Island, Tule Red and Yolo Flyway have no outline of their own in either source (Mildred and Little Franks lie inside larger river areas; the last three are restorations newer than the maps): they keep a disc about their size. But Little Franks Tract, whose water is the cells of its 2020 survey (#168: `cells`, its 50 m bins, [dwr2020littlefranks](references.md#dwr2020littlefranks)), and McCormack-Williamson Tract, a tidal pool when tidal_pools is set (#163), the cells of its ground block below 1.1 m NAVD88, where the radar's water lies (tidal_pools.toml). |
-| [526](../regions/sf-bay-delta/dsm2.toml#L526) | `pool_water`<br>`mccormack_williamson.below_m` | `1.1` | 3DEP cells at or below 1.1 m |
+| | **`pool_water`** | | Where each pool's water is mapped, so the map draws what is in a pool on its water (fdmr_runner.pool_water, which writes pool_water.json). Each chosen by hand from the map sources there, 28 Nov 2026: OpenStreetMap elements ([osm](references.md#osm)) or the NHD waterbody holding a point ([nhd](references.md#nhd)). The tool prints each one's mapped area beside DSM2's. Mildred Island, Little Franks Tract, Decker Island, Tule Red and Yolo Flyway have no outline of their own in either source (Mildred and Little Franks lie inside larger river areas; the last three are restorations newer than the maps): they keep a disc about their size. But Little Franks Tract, whose water is the cells of its 2020 survey (#168: `cells`, its 50 m bins, [dwr2020littlefranks](references.md#dwr2020littlefranks)), and McCormack-Williamson Tract, a tidal pool when tidal_pools is set (#163), the cells of its ground block at or below 0.9 m NAVD88, where the radar's water lies (tidal_pools.toml). |
+| [526](../regions/sf-bay-delta/dsm2.toml#L526) | `pool_water`<br>`mccormack_williamson.below_m` | `0.9` | 3DEP cells at or below 0.9 m |
 | | **`temperature.scalars`** | | QUAL's heat-budget constants: the Delta's place (degrees, west positive, and the Pacific time zone's meridian), elevation (ft), and QUAL2E's textbook values for dust in the air and evaporation (ft/hr/inHg, and per mph of wind; [brown1987qual2e](references.md#brown1987qual2e)). |
 | [582](../regions/sf-bay-delta/dsm2.toml#L582) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
 | [583](../regions/sf-bay-delta/dsm2.toml#L583) | `temperature.scalars`<br>`elev` | `5.0` |  |
@@ -977,26 +977,26 @@ Every number the model is set with: in each region's settings and among the mode
 | Where | Setting | Value | Note and source |
 | --- | --- | --- | --- |
 | [27](../regions/sf-bay-delta/ground.toml#L27) | `width_level` | `1.46` | m NAVD88: the level DWR's channel widths are read at when built from the study's sections (--study): Benson's Ferry's mean stage over the dry autumn of 2024, 1 September to 30 November, 1.46 m (CDEC BEN hourly, [cdec](references.md#cdec), read 30 Nov 2026). The widths only choose each bank face's nearer channel end. |
-| | **`area[1]`** | | McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and Snodgrass Slough. In 3DEP's lidar (CA_Sacramento_2017, flown January 2018, and CA_FEMALevee_D23, June 2023) it is fields at about 0 to 2 m NAVD88 within whole levees, crests 3.4 to 7.3 m (#164; #125's lowered north-east corner was 3DEP's ground fetched stretched). The radar (OPERA DSWx-S1) sees about three quarters of it as water on every pass, dry autumn included, and DWR's grid has no water there: which is the tract now is #163's (tools/validation/flooded_ground/README.md). |
-| [38](../regions/sf-bay-delta/ground.toml#L38) | `area[1]`<br>`seed` | `[-121.485, 38.245]` |  |
-| [39](../regions/sf-bay-delta/ground.toml#L39) | `area[1]`<br>`top` | `2.0` |  |
-| [41](../regions/sf-bay-delta/ground.toml#L41) | `area[1]`<br>`dx` | `100.0` |  |
-| [42](../regions/sf-bay-delta/ground.toml#L42) | `area[1]`<br>`manning` | `0.035` |  |
+| | **`area[1]`** | | McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and Snodgrass Slough. In 3DEP's lidar (CA_Sacramento_2017, flown January 2018, and CA_FEMALevee_D23, June 2023) it is fields at about 0 to 2 m NAVD88 within whole levees, crests 3.4 to 7.3 m (#164; #125's lowered north-east corner was 3DEP's ground fetched stretched). The radar (OPERA DSWx-S1) sees about three quarters of it as water on every pass, dry autumn included, and DWR's grid has no water there: which is the tract now is #163's (tools/validation/flooded_ground/README.md). Counted once: when dsm2.toml switches tidal pools on, its pool (tidal_pools.toml, made of this block's cells) carries the tract and this area is left out (fdmr_plugins.flooded.ground.load). |
+| [41](../regions/sf-bay-delta/ground.toml#L41) | `area[1]`<br>`seed` | `[-121.485, 38.245]` |  |
+| [42](../regions/sf-bay-delta/ground.toml#L42) | `area[1]`<br>`top` | `2.0` |  |
+| [44](../regions/sf-bay-delta/ground.toml#L44) | `area[1]`<br>`dx` | `100.0` |  |
+| [45](../regions/sf-bay-delta/ground.toml#L45) | `area[1]`<br>`manning` | `0.035` |  |
 | | **`area[2]`** | | New Hope Tract: between the Mokelumne below the Cosumnes (north), its South Fork (west), DWR's channel 350 (south) and Interstate 5 (east). |
-| [58](../regions/sf-bay-delta/ground.toml#L58) | `area[2]`<br>`seed` | `[-121.465, 38.225]` |  |
-| [59](../regions/sf-bay-delta/ground.toml#L59) | `area[2]`<br>`top` | `3.0` |  |
-| [61](../regions/sf-bay-delta/ground.toml#L61) | `area[2]`<br>`dx` | `100.0` |  |
-| [62](../regions/sf-bay-delta/ground.toml#L62) | `area[2]`<br>`manning` | `0.035` |  |
+| [61](../regions/sf-bay-delta/ground.toml#L61) | `area[2]`<br>`seed` | `[-121.465, 38.225]` |  |
+| [62](../regions/sf-bay-delta/ground.toml#L62) | `area[2]`<br>`top` | `3.0` |  |
+| [64](../regions/sf-bay-delta/ground.toml#L64) | `area[2]`<br>`dx` | `100.0` |  |
+| [65](../regions/sf-bay-delta/ground.toml#L65) | `area[2]`<br>`manning` | `0.035` |  |
 | | **`area[3]`** | | The ground north of the Mokelumne below the Cosumnes, between it, DWR's channels 552 and 553 (north) and Interstate 5 (east). |
-| [69](../regions/sf-bay-delta/ground.toml#L69) | `area[3]`<br>`seed` | `[-121.455, 38.268]` |  |
-| [70](../regions/sf-bay-delta/ground.toml#L70) | `area[3]`<br>`top` | `3.0` |  |
-| [72](../regions/sf-bay-delta/ground.toml#L72) | `area[3]`<br>`dx` | `100.0` |  |
-| [73](../regions/sf-bay-delta/ground.toml#L73) | `area[3]`<br>`manning` | `0.035` |  |
+| [72](../regions/sf-bay-delta/ground.toml#L72) | `area[3]`<br>`seed` | `[-121.455, 38.268]` |  |
+| [73](../regions/sf-bay-delta/ground.toml#L73) | `area[3]`<br>`top` | `3.0` |  |
+| [75](../regions/sf-bay-delta/ground.toml#L75) | `area[3]`<br>`dx` | `100.0` |  |
+| [76](../regions/sf-bay-delta/ground.toml#L76) | `area[3]`<br>`manning` | `0.035` |  |
 | | **`area[4]`** | | The ground west of Snodgrass Slough, between it and the Sacramento River. |
-| [79](../regions/sf-bay-delta/ground.toml#L79) | `area[4]`<br>`seed` | `[-121.512, 38.256]` |  |
-| [80](../regions/sf-bay-delta/ground.toml#L80) | `area[4]`<br>`top` | `3.0` |  |
-| [82](../regions/sf-bay-delta/ground.toml#L82) | `area[4]`<br>`dx` | `100.0` |  |
-| [83](../regions/sf-bay-delta/ground.toml#L83) | `area[4]`<br>`manning` | `0.035` |  |
+| [82](../regions/sf-bay-delta/ground.toml#L82) | `area[4]`<br>`seed` | `[-121.512, 38.256]` |  |
+| [83](../regions/sf-bay-delta/ground.toml#L83) | `area[4]`<br>`top` | `3.0` |  |
+| [85](../regions/sf-bay-delta/ground.toml#L85) | `area[4]`<br>`dx` | `100.0` |  |
+| [86](../regions/sf-bay-delta/ground.toml#L86) | `area[4]`<br>`manning` | `0.035` |  |
 
 ### islands.toml
 
@@ -1250,24 +1250,26 @@ Every number the model is set with: in each region's settings and among the mode
 
 | Where | Setting | Value | Note and source |
 | --- | --- | --- | --- |
-| | **`pool.mccormack_williamson`** | | McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and Snodgrass Slough. NASA's OPERA DSWx-S1 radar water maps show it as open water on every pass from September 2024 to February 2026, 2.8 to 3.4 km2 of its 4.4 km2, the dry autumn included ([opera_dswx_s1](references.md#opera_dswx_s1), #125, tools/validation/flooded_ground/README.md). DWR's grid has nothing there.  Its basin: the 439 cells of 100 m of #125's ground block (ground.toml), from 3DEP's bare-earth ground ([usgs3dep_image](references.md#usgs3dep_image)): beds -0.02 to 1.91 m NAVD88, median 0.87 m. Lidar does not see below water, so where the tract was under water when it was flown, the cells hold the water's surface, not its bed: the basin's volume below that level is a lower bound. No DWR survey of the tract was found (DWR's i06 single-beam bathymetry layers, read 30 Nov 2026). The cells give 2.84 km2 of water at 1.0 m, 3.28 km2 at 1.1 m and 3.54 km2 at 1.2 m: the radar's 2.8 to 3.4 km2 lie between 1.0 and 1.15 m. |
-| [36](../regions/sf-bay-delta/tidal_pools.toml#L36) | `pool.mccormack_williamson`<br>`start_m.value` | `1.2` | DWR starts its restored sites' reservoirs at 3.84 to 4.03 ft NAVD88 (reservoir_ic_std_delta_grid.inp, [dwr2026dsm2input](references.md#dwr2026dsm2input)): 1.2 m. A live run begins 120 days back (dsm2.toml days_back): the tide sets its level long before the published days. |
-| | **`pool.mccormack_williamson.opening[1]`** | | Its openings: the faces of #125's block where the tract's ground meets the Mokelumne below 2.5 m, all to DSM2 node 258, each one face of the block (99.9 m wide) with the highest 3DEP ground between the tract and the river as its crest (ground/mccormack_williamson.json). They lie along the tract's north-east corner to its east tip, at 38.260 N, 121.465 W, where 3DEP shows the tract's water reaching the river (#163): the restoration's lowered levee. Left out: two faces on the Snodgrass Slough side (1.37 m at node 254, 2.08 m at node 255), where #125 found the method takes a ditch at the levee's toe for the river's water; 3DEP's levees there are 4 to 5 m.  Each weir's coefficient: 0.65, the coefficient of most of DWR's restored sites' weirs (Yolo Flyway, Tule Red, Lindsey Slough; Decker Island's 0.4) in gate_std_delta_grid.inp ([dwr2026dsm2input](references.md#dwr2026dsm2input)). Not fitted here. |
-| [53](../regions/sf-bay-delta/tidal_pools.toml#L53) | `pool.mccormack_williamson.opening[1]`<br>`width_m` | `99.9` |  |
-| [54](../regions/sf-bay-delta/tidal_pools.toml#L54) | `pool.mccormack_williamson.opening[1]`<br>`crest_m` | `0.82` |  |
-| [55](../regions/sf-bay-delta/tidal_pools.toml#L55) | `pool.mccormack_williamson.opening[1]`<br>`coef` | `0.65` |  |
-| | **`pool.mccormack_williamson.opening[2]`** | | See the note on `pool.mccormack_williamson.opening[1]`. |
-| [60](../regions/sf-bay-delta/tidal_pools.toml#L60) | `pool.mccormack_williamson.opening[2]`<br>`width_m` | `99.9` |  |
-| [61](../regions/sf-bay-delta/tidal_pools.toml#L61) | `pool.mccormack_williamson.opening[2]`<br>`crest_m` | `1.21` |  |
-| [62](../regions/sf-bay-delta/tidal_pools.toml#L62) | `pool.mccormack_williamson.opening[2]`<br>`coef` | `0.65` |  |
-| | **`pool.mccormack_williamson.opening[3]`** | | See the note on `pool.mccormack_williamson.opening[1]`. |
-| [67](../regions/sf-bay-delta/tidal_pools.toml#L67) | `pool.mccormack_williamson.opening[3]`<br>`width_m` | `99.9` |  |
-| [68](../regions/sf-bay-delta/tidal_pools.toml#L68) | `pool.mccormack_williamson.opening[3]`<br>`crest_m` | `1.67` |  |
-| [69](../regions/sf-bay-delta/tidal_pools.toml#L69) | `pool.mccormack_williamson.opening[3]`<br>`coef` | `0.65` |  |
-| | **`pool.mccormack_williamson.opening[4]`** | | See the note on `pool.mccormack_williamson.opening[1]`. |
-| [74](../regions/sf-bay-delta/tidal_pools.toml#L74) | `pool.mccormack_williamson.opening[4]`<br>`width_m` | `99.9` |  |
-| [75](../regions/sf-bay-delta/tidal_pools.toml#L75) | `pool.mccormack_williamson.opening[4]`<br>`crest_m` | `2.15` |  |
-| [76](../regions/sf-bay-delta/tidal_pools.toml#L76) | `pool.mccormack_williamson.opening[4]`<br>`coef` | `0.65` |  |
+| | **`pool.mccormack_williamson`** | | McCormack-Williamson Tract, between the Mokelumne below the Cosumnes and Snodgrass Slough. NASA's OPERA DSWx-S1 radar water maps show it as open water on every pass from September 2024 to February 2026, 2.8 to 3.4 km2 of its 4.4 km2, the dry autumn included ([opera_dswx_s1](references.md#opera_dswx_s1), #125, tools/validation/flooded_ground/README.md). DWR's grid has nothing there.  Its basin: the 627 cells of 100 m of its ground block (ground.toml, ground/mccormack_williamson.json), from 3DEP's bare-earth ground ([usgs3dep_image](references.md#usgs3dep_image)) on true cells (#164): beds -0.15 to 1.92 m NAVD88, median 0.89 m, 6.26 km2. Lidar does not see below water, so where the tract was under water when it was flown, the cells hold the water's surface, not its bed: the basin's volume below that level is a lower bound. No DWR survey of the tract was found (DWR's i06 single-beam bathymetry layers, read 30 Nov 2026). The cells give 2.54 km2 of water at 0.8 m, 3.16 km2 at 0.9 m and 3.87 km2 at 1.0 m: the radar's 2.8 to 3.4 km2 lie between about 0.84 and 0.93 m. (#163 read 1.0 to 1.15 m from #125's block, built on 3DEP's ground fetched stretched north-south, 439 cells.) |
+| [38](../regions/sf-bay-delta/tidal_pools.toml#L38) | `pool.mccormack_williamson`<br>`start_m.value` | `0.9` | The level the cells hold the radar's water at (above). On true ground no opening reaches below 3.4 m (below), so the pool keeps the water it starts with until a flood tops one: it starts where the radar sees it. |
+| [59](../regions/sf-bay-delta/tidal_pools.toml#L59) | `pool.mccormack_williamson.opening[1]`<br>`width_m` | `99.9` |  |
+| [60](../regions/sf-bay-delta/tidal_pools.toml#L60) | `pool.mccormack_williamson.opening[1]`<br>`crest_m` | `3.41` |  |
+| [61](../regions/sf-bay-delta/tidal_pools.toml#L61) | `pool.mccormack_williamson.opening[1]`<br>`coef` | `0.65` |  |
+| [66](../regions/sf-bay-delta/tidal_pools.toml#L66) | `pool.mccormack_williamson.opening[2]`<br>`width_m` | `99.9` |  |
+| [67](../regions/sf-bay-delta/tidal_pools.toml#L67) | `pool.mccormack_williamson.opening[2]`<br>`crest_m` | `3.42` |  |
+| [68](../regions/sf-bay-delta/tidal_pools.toml#L68) | `pool.mccormack_williamson.opening[2]`<br>`coef` | `0.65` |  |
+| [73](../regions/sf-bay-delta/tidal_pools.toml#L73) | `pool.mccormack_williamson.opening[3]`<br>`width_m` | `99.9` |  |
+| [74](../regions/sf-bay-delta/tidal_pools.toml#L74) | `pool.mccormack_williamson.opening[3]`<br>`crest_m` | `3.87` |  |
+| [75](../regions/sf-bay-delta/tidal_pools.toml#L75) | `pool.mccormack_williamson.opening[3]`<br>`coef` | `0.65` |  |
+| [80](../regions/sf-bay-delta/tidal_pools.toml#L80) | `pool.mccormack_williamson.opening[4]`<br>`width_m` | `99.9` |  |
+| [81](../regions/sf-bay-delta/tidal_pools.toml#L81) | `pool.mccormack_williamson.opening[4]`<br>`crest_m` | `4.04` |  |
+| [82](../regions/sf-bay-delta/tidal_pools.toml#L82) | `pool.mccormack_williamson.opening[4]`<br>`coef` | `0.65` |  |
+| [87](../regions/sf-bay-delta/tidal_pools.toml#L87) | `pool.mccormack_williamson.opening[5]`<br>`width_m` | `99.9` |  |
+| [88](../regions/sf-bay-delta/tidal_pools.toml#L88) | `pool.mccormack_williamson.opening[5]`<br>`crest_m` | `3.42` |  |
+| [89](../regions/sf-bay-delta/tidal_pools.toml#L89) | `pool.mccormack_williamson.opening[5]`<br>`coef` | `0.65` |  |
+| [94](../regions/sf-bay-delta/tidal_pools.toml#L94) | `pool.mccormack_williamson.opening[6]`<br>`width_m` | `99.9` |  |
+| [95](../regions/sf-bay-delta/tidal_pools.toml#L95) | `pool.mccormack_williamson.opening[6]`<br>`crest_m` | `3.48` |  |
+| [96](../regions/sf-bay-delta/tidal_pools.toml#L96) | `pool.mccormack_williamson.opening[6]`<br>`coef` | `0.65` |  |
 
 ### vegetation.toml
 

@@ -221,7 +221,7 @@ Our level at Benson's Ferry's node (257) against its measured stage (peak 3.31 m
 
 ## What follows
 
-- **McCormack-Williamson Tract:** 3DEP's lidar shows fields within whole levees; the radar sees open water all year (#163). If its tidal pool (#163) goes into the network, its area here goes out of `ground.toml`, or the tract is counted twice.
+- **McCormack-Williamson Tract:** 3DEP's lidar shows fields within whole levees; the radar sees open water all year (#163). Its pool (`tidal_pools.toml`) is rebuilt from the block on true ground: the radar's 2.8 to 3.4 km² lie at 0.84 to 0.93 m, and its openings, the lowered stretches of its levee, are 3.41 to 4.04 m (#163's 0.82 to 2.15 m were the stretched ground). It is counted once: with `tidal_pools` on, the pool carries it and its ground area is left out (`fdmr_plugins.flooded.ground.load`, `network.py --tidal-pools`).
 - **The Preserve's lowlands pass water from Lost Slough to the Mokelumne, and their block's budget does not close** (11.5 million m³ over 66 days). Where a bank's faces take water at one node and give it back at another, what the network gives a face and what the block takes differ. To find in `fdmr_math::shallow2d`'s breach exchange.
 - **The Cosumnes's channel below 3DEP's water surface:** our level at McConnell stands 1.57 m over the gauge. A survey of the channel (DWR's, or the Cosumnes River Preserve's), or the channel's depth from the measured rating at McConnell, would set it.
 - **The flood map's land** (`flood_land.json`) was fetched on stretched ground: to rebuild (`fdmr_runner.flood_build land`, its ground cache emptied).

@@ -153,3 +153,25 @@ def test_square_cells_are_square_at_their_latitude():
         dlon, dlat = flooded.square_cells(0.0001, lat)
         g = flooded.Ground(np.zeros((10, 10)), 4.0, lat + 0.0005, dlon, dlat)
         assert abs(dlon * g.kx - dlat * flooded.KY) < 1e-3 * dlat * flooded.KY
+
+
+def test_a_tract_is_counted_once(tmp_path):
+    """An area a tidal pool is made of (#163) is the pool's when the pools
+    are on, and a ground block when they are off."""
+    g, channels, seed = synthetic()
+    import json
+    (tmp_path / "ground").mkdir()
+    for name in ("pooled", "other"):
+        area = {"name": name, "seed": list(seed), "top": 2.0, "dx": 100.0, "manning": 0.035}
+        b = ground_mod.build_area(area, channels, g)
+        (tmp_path / "ground" / f"{name}.json").write_text(json.dumps(ground_mod.block_json(b, area)), encoding="utf-8")
+    (tmp_path / "ground.toml").write_text('[[area]]\nname = "pooled"\n[[area]]\nname = "other"\n', encoding="utf-8")
+    (tmp_path / "pools.toml").write_text('[pool.pooled]\nground = "ground/pooled.json"\n', encoding="utf-8")
+    names = lambda blocks: [n for n, _ in blocks]  # noqa: E731
+    assert names(ground_mod.load(tmp_path)) == ["pooled", "other"], "no dsm2.toml: no pools on"
+    (tmp_path / "dsm2.toml").write_text('# tidal_pools = "pools.toml"\n', encoding="utf-8")
+    assert names(ground_mod.load(tmp_path)) == ["pooled", "other"]
+    (tmp_path / "dsm2.toml").write_text('tidal_pools = "pools.toml"\n', encoding="utf-8")
+    assert names(ground_mod.load(tmp_path)) == ["other"]
+    assert names(ground_mod.load(tmp_path, None)) == ["pooled", "other"]
+    assert names(ground_mod.load(tmp_path, tmp_path / "pools.toml")) == ["other"]

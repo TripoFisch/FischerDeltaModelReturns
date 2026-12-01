@@ -145,16 +145,19 @@ def test_a_bad_tidal_pool_is_refused():
         breach.pool_tables([breach.TidalPool("x", (0.0, 1.0), (2.0, 1.0), 0.5, P.openings)])
 
 
-def test_mccormack_williamson_is_the_radars_water_at_the_tides_level():
+def test_mccormack_williamson_holds_the_radars_water():
     from fdmr_runner.delta import tidal_pools
 
     region = Path(__file__).resolve().parents[2] / "regions" / "sf-bay-delta"
     (pool,), centres = tidal_pools(region / "tidal_pools.toml", region)
     assert pool.name == "mccormack_williamson" and "mccormack_williamson" in centres
     area = lambda z: next(a for lv, a in zip(pool.levels[::-1], pool.areas[::-1]) if lv <= z)  # noqa: E731
-    # The radar sees 2.8 to 3.4 km2 of water on every pass (#125); the 3DEP cells hold that between 1.0 and 1.15 m.
-    assert 2.5e6 < area(1.0) < 3.0e6 and 3.1e6 < area(1.15) < 3.6e6
-    assert pool.areas[-1] == pytest.approx(439 * 99.9**2, rel=1e-6)
-    assert {o.node for o in pool.openings} == {258} and min(o.crest_m for o in pool.openings) == pytest.approx(0.82)
+    # The radar sees 2.8 to 3.4 km2 of water on every pass (#125); 3DEP's cells on true ground (#164) hold that
+    # between about 0.84 and 0.93 m, and the pool starts there.
+    assert 2.4e6 < area(0.8) < 2.8e6 and 3.0e6 < area(0.9) < 3.4e6 and 3.4e6 < area(1.0)
+    assert 0.84 <= pool.start_m <= 0.93
+    assert pool.areas[-1] == pytest.approx(627 * 99.9**2, rel=1e-6)
+    # Its openings, the lowered stretches of its levee: none below 3.4 m, open to no tide (in 3DEP's lidar).
+    assert {o.node for o in pool.openings} == {255, 258, 260} and min(o.crest_m for o in pool.openings) == pytest.approx(3.41)
     grid, _ = breach.pool_tables([pool])  # HYDRO takes it: at most 50 rows
     assert grid.count("mccormack_williamson  ") >= len(pool.levels)
