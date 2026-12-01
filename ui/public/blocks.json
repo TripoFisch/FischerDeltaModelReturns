@@ -1064,6 +1064,117 @@
      ]
     },
     {
+     "id": "sea",
+     "type": "shelf",
+     "dims": 2,
+     "contract": "0.1",
+     "reach": "sea",
+     "name": "The North Sea off the delta, from the Scheldt's mouth to IJmuiden",
+     "kind": "coastal-field",
+     "file": "regions/rhine-meuse/blocks/sea.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "z-level-forecast"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "box",
+       "sources": [
+        "regions/rhine-meuse/sea.toml"
+       ],
+       "note": "the mouths of the Scheldt, the Haringvliet and the Nieuwe Waterweg, out to the basemap's west edge",
+       "file": "regions/rhine-meuse/sea.toml",
+       "at": "box",
+       "value": [
+        3.3,
+        51.25,
+        4.6,
+        52.45
+       ]
+      },
+      {
+       "name": "upper_m",
+       "sources": [
+        "regions/rhine-meuse/sea.toml"
+       ],
+       "unit": "m",
+       "note": "the water carried: the whole column here",
+       "file": "regions/rhine-meuse/sea.toml",
+       "at": "upper_m",
+       "value": 100.0
+      },
+      {
+       "name": "max_depth_m",
+       "sources": [
+        "ref:cmems_nws_phy"
+       ],
+       "unit": "m",
+       "note": "the model's depths fetched: every column in the box",
+       "file": "regions/rhine-meuse/sea.toml",
+       "at": "max_depth_m",
+       "value": 60.0
+      },
+      {
+       "name": "datasets",
+       "sources": [
+        "ref:cmems_nws_phy"
+       ],
+       "file": "regions/rhine-meuse/sea.toml",
+       "at": "datasets",
+       "summary": "5 entries: currents, salinity, temperature, level, static"
+      }
+     ],
+     "ports": [
+      {
+       "id": "open_sea",
+       "joins": "boundary:outflow:cmems-nwshelf",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity",
+        "temperature",
+        "parcels"
+       ],
+       "note": "The box's edge (sea.toml box): Copernicus Marine's North-West Shelf model sets the water there; parcels that cross leave the model."
+      },
+      {
+       "id": "tidal",
+       "kind": "edge",
+       "joins": "tidal:cut:sea-reach",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "note": "Where the tidal network's channels run into the sea's water (fdmr_runner.handoff): parcels change hands there. The sea's flow across the line is the model's own, not matched to the network's (as the coast's is to the Bay's): the model's coast is 1.5 km cells.",
+       "other": {
+        "block": "tidal",
+        "port": "sea-reach"
+       }
+      }
+     ]
+    },
+    {
      "id": "tidal",
      "type": "tidal-network",
      "dims": 1,
@@ -1212,6 +1323,23 @@
         "salinity"
        ],
        "note": "The Hartelkanaal's sea end on the Beerkanaal, 5 km from Hoek van Holland (#153): Hoek van Holland's measured level and forecast, and its chloride (no station on the Beerkanaal gave readings in Nov 2026)."
+      },
+      {
+       "id": "sea-reach",
+       "kind": "cut",
+       "joins": "sea:edge:tidal",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "parcels"
+       ],
+       "note": "Where the network's channels run into the sea reach's water (sea.toml, #148): parcels carried past the cut pass to the sea, and come back the same way.",
+       "other": {
+        "block": "sea",
+        "port": "tidal"
+       }
       },
       {
        "id": "9",
@@ -5587,6 +5715,14 @@
    "refs": [
     "chow1959"
    ]
+  },
+  "z-level-forecast": {
+   "kind": "coastal-field",
+   "what": "A shelf model's hourly analysis and forecast on fixed depths (Copernicus Marine), cut to the region's box: each grid point of water a node, triangles between; the current, temperature and salinity of the water carried (the top `upper_m`, or the whole depth where shallower), each depth weighted by the water it stands for (halfway to the depths above and below, cut at the bed); the sea level as the model gives it",
+   "source": "Copernicus Marine's North-West Shelf analysis and forecast (ref:cmems_nws_phy); the depths' weights, the midpoint rule over the column",
+   "refs": [
+    "cmems_nws_phy"
+   ]
   }
  },
  "quantities": {
@@ -5892,6 +6028,12 @@
      "name": "noaa-roms-forecast",
      "what": "NOAA's operational ROMS forecast for the coast, cut to the region's box: each water cell split into two triangles; the current, temperature and salinity of the water carried (the top `upper_m`, or the whole depth where shallower), each s-level weighted by its share of it; temperature and salinity also in the region's layers (layer-remap)",
      "source": "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)",
+     "refs": []
+    },
+    {
+     "name": "z-level-forecast",
+     "what": "A shelf model's hourly analysis and forecast on fixed depths (Copernicus Marine), cut to the region's box: each grid point of water a node, triangles between; the current, temperature and salinity of the water carried (the top `upper_m`, or the whole depth where shallower), each depth weighted by the water it stands for (halfway to the depths above and below, cut at the bed); the sea level as the model gives it",
+     "source": "Copernicus Marine's North-West Shelf analysis and forecast (ref:cmems_nws_phy); the depths' weights, the midpoint rule over the column",
      "refs": []
     }
    ],

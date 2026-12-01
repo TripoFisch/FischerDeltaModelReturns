@@ -115,7 +115,14 @@ What each kind of cycle does:
   prediction ledger's scores, each day's forecast of each later day and each
   station's hourly series for the validation page (`validation/forecasts.json`,
   `series.json`, #103, #146), and the night's log. The Delta hindcast keeps
-  GTM's sediment run, which the ledger scores (#40).
+  GTM's sediment run, which the ledger scores (#40). For a region with
+  `sea.toml` (#148), the sea off its coast from Copernicus Marine
+  (`fdmr_runner.sea`): what is missing or a day old is fetched through
+  Copernicus Marine's toolbox, run from its own venv (`FDMR_CMEMS`, default
+  `/home/fdmr/venv-cmems/bin/copernicusmarine`) with the account's
+  credentials it keeps itself (`copernicusmarine login`, once, as the fdmr
+  user; never copied anywhere else), and published as the reach `sea`; every
+  publish then carries the latest. Without the toolbox the step is left out.
 
 The regions still share one cycle lock, `/srv/fdmr-data/.cycle.lock`: a
 cycle that runs long makes the next wait its turn (for at most 25 minutes)

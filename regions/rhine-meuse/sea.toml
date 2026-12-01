@@ -1,0 +1,44 @@
+# The North Sea off the delta (issue #148): Copernicus Marine's North-West
+# Shelf analysis and forecast (ref:cmems_nws_phy; the Met Office's, 1.5 km,
+# 33 levels, hourly, a 7-day forecast updated daily), cut to a box from the
+# Scheldt's mouth to north of IJmuiden, published as the coastal-field reach
+# `sea` (fdmr_runner.sea). Data only.
+#
+# Read with Copernicus Marine's toolbox (`copernicusmarine`, its own venv on
+# the runner); downloading needs the owner's Copernicus Marine account, whose
+# credentials the toolbox keeps itself (fdmr_adapters.cmems).
+
+reach = "sea"
+product = "NWSHELF_ANALYSISFORECAST_PHY_004_013"
+box = [3.3, 51.25, 4.6, 52.45]   # west, south, east, north: the mouths of the Scheldt, the Haringvliet and the Nieuwe Waterweg, out to the region's basemap's west edge (region.toml [basemap]), some 50 km off Hoek van Holland (FDMR's choice)
+max_depth_m = 60.0   # the box's sea is at most about 45 m deep: the model's levels to 60 m hold every column (0, 3, 5, 10, 15, 20, 25, 30, 40, 50, 60 m)
+upper_m = 100.0      # the water carried: the whole column here, as the coast's reach takes its top 100 m (fdmr_runner.coast)
+days_back = 14       # the past published, as the other reaches'
+refresh_h = 20       # an hour from yesterday on is fetched again once what holds it is this old: the model's forecast is renewed daily (FDMR's choice)
+window_days = 8      # at most this many days a toolbox call (FDMR's choice: a day's analysis and the forecast in one)
+
+[datasets]
+currents = { id = "cmems_mod_nws_phy-cur_anfc_1.5km-3D_PT1H-i", variables = ["uo", "vo"] }
+salinity = { id = "cmems_mod_nws_phy-sal_anfc_1.5km-3D_PT1H-i", variables = ["so"] }
+temperature = { id = "cmems_mod_nws_phy-tem_anfc_1.5km-3D_PT1H-i", variables = ["thetao"] }
+level = { id = "cmems_mod_nws_phy-ssh_anfc_1.5km-2D_PT1H-i", variables = ["zos"], 3d = false }
+static = { id = "cmems_mod_nws_phy_anfc_1.5km_static", part = "bathy", variables = ["deptho"] }
+
+[budget]
+fetch_min = 20.0   # no toolbox call starts after this many minutes of a run (FDMR's choice: the first run's three weeks; a day's renewal takes a few)
+
+# Water the region's other reaches carry, left out of this one so that no
+# water is held twice. The tidal network's channels that reach into the
+# box's water are cut where they enter it, and parcels change hands there
+# (fdmr_runner.handoff).
+[[exclude]]
+box = [3.66, 51.25, 4.6, 51.47]
+note = "the Western Scheldt east of Vlissingen: the tidal network's (#195)"
+
+[[exclude]]
+box = [4.13, 51.90, 4.6, 52.05]
+note = "the Nieuwe Waterweg inside Hoek van Holland: the tidal network's"
+
+[[exclude]]
+box = [4.045, 51.60, 4.6, 51.90]
+note = "the Haringvliet behind its sluices, and the lakes behind the Delta Works' dams beside it"

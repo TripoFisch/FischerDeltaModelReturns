@@ -271,7 +271,15 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                        "region's layers (layer-remap)",
                        "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
                        "s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)",
-                       "fdmr_plugins.roms")],
+                       "fdmr_plugins.roms"),
+                 Maths("z-level-forecast",
+                       "A shelf model's hourly analysis and forecast on fixed depths (Copernicus Marine), cut to the region's box: "
+                       "each grid point of water a node, triangles between; the current, temperature and salinity of the water "
+                       "carried (the top `upper_m`, or the whole depth where shallower), each depth weighted by the water it stands "
+                       "for (halfway to the depths above and below, cut at the bed); the sea level as the model gives it",
+                       "Copernicus Marine's North-West Shelf analysis and forecast (ref:cmems_nws_phy); the depths' weights, "
+                       "the midpoint rule over the column",
+                       "fdmr_runner.sea")],
         "time-steps": [Maths("spline-between-outputs",
                              "The model's 3-hourly output filled to every hour: the current and level by a not-a-knot cubic spline "
                              "through the output times, temperature, salinity and wind by straight lines",
@@ -616,6 +624,10 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_roms.py::test_each_water_cell_is_two_triangles",
         "check: the coast's sea temperature against NDBC 46026, 46012 and 46013, currents against HF radar, level against "
         "the satellites' sea level, each cycle (coast reach.json)",
+    ),
+    "z-level-forecast": (
+        "python/tests/test_sea.py::test_the_water_carried_is_weighted_by_the_depth_each_level_stands_for",
+        "python/tests/test_sea.py::test_a_run_fetches_and_publishes_the_sea_as_a_coastal_reach",
     ),
     "spline-between-outputs": (
         "python/tests/test_roms.py::test_hours_between_outputs_follow_a_tide",
