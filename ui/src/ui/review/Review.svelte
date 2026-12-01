@@ -5,7 +5,7 @@
   // day by target day, by lead day, and point by point, beside the
   // experiments run with and without past interventions and the region's
   // other checks. Display only: every number is the runner's.
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import { data, json, own, page, region, regionLink, settleRegion, t, type ModelVersion } from "../site";
   import {
     byLead, cells, colour, dayAxis, isSkill, legendStops, MEASURES, rows, span, stationSeries, versionsSeen,
@@ -68,6 +68,9 @@
       experiments = got.filter((e): e is Experiment => !!e && Array.isArray(e.stations));
     }
     loaded = true;
+    // An address ending #experiments (the old experiments.html sends its links here, #154):
+    // the section is drawn only now, so the browser could not scroll to it on load.
+    if (location.hash === "#experiments") { await tick(); document.getElementById("experiments")?.scrollIntoView(); }
   });
 
   /** The quantities scored for this kind of cycle, with how many points each. */
@@ -297,7 +300,7 @@
   {/if}
 
   {#if experiments.length}
-    <section class="exps">
+    <section class="exps" id="experiments">
       <h2 class="big">{t("review_experiments")}</h2>
       <p class="sub wide">{t("review_experiments_sub")}</p>
       <Experiments {experiments} />

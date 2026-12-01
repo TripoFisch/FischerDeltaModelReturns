@@ -11,7 +11,7 @@ Measures from `fdmr_plugins.measures` (#103): bias is model less measured; KGE t
 
 ### The experiments, as built, over the judged days (daily means)
 
-From the experiments' last runs (`/srv/fdmr-data/scratch/experiments`), as published on experiments.html.
+From the experiments' last runs (`/srv/fdmr-data/scratch/experiments`), as published on experiments.html (since 3.0 on the review page, `validation/`, #154).
 
 | Experiment | Station | Days | Measured | QUAL | Bias | RMSE | MAE | r | KGE |
 |---|---|---|---|---|---|---|---|---|---|
