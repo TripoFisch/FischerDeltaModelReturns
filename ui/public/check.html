@@ -59,7 +59,11 @@ async function get(name) {
   }
   const runs = await get("../../cycle-runs.json");  // data/cycle-runs.json, beside every region
   if (runs) {
-    h += `<p>Each kind of cycle's last run:</p>` + table(Object.entries(runs).map(([mode, r]) => ({ cycle: mode, status: r.status,
+    // Each region's cycles run at their own times (fdmr_runner.schedule): its runs are keyed "kind:region".
+    // Before 1 Dec 2026 one run did every region, keyed by kind alone; those show only while the region has none of its own.
+    const own = Object.entries(runs).filter(([k]) => k.endsWith(":" + index.region)).map(([k, r]) => [k.split(":")[0], r]);
+    const rows = own.length ? own : Object.entries(runs).filter(([k]) => !k.includes(":"));
+    h += `<p>This region's last run of each kind of cycle:</p>` + table(rows.map(([mode, r]) => ({ cycle: mode, status: r.status,
       finished: r.finished ? new Date(r.finished * 1000).toISOString().slice(0, 16) + "Z" : "",
       minutes: r.started && r.finished ? Math.round((r.finished - r.started) / 60) : "" })));
   }

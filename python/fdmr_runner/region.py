@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -70,6 +71,7 @@ class Region:
     soil_moisture: dict | None = None  # where rain runs off into the water: areas, OpenET samples
     basemap: dict | None = None  # the map's own basemap extract: bbox, maxzoom
     guard: dict = field(default_factory=dict)  # words engine code may not contain (tools/check_seams.py)
+    versions: dict | None = None  # the model versions a cycle publishes side by side (#172): _versions
 
     def gauges_for(self, reach: str) -> list[Gauge]:
         return [g for g in self.gauges if g.reach == reach]
@@ -93,7 +95,7 @@ class Region:
 
 
 SECTIONS = {"id", "name", "timezone", "gauge_source", "reaches", "gauges", "stations", "handoffs", "river_temperature",
-            "river_swot", "soil_moisture", "basemap", "guard"}
+            "river_swot", "soil_moisture", "basemap", "guard", "versions", "schedule"}
 STATION_KEYS = {"source", "site", "name", "quantities", "reach", "lon", "lat", "duration", "forecasts",
                 "depth_cm", "depth_for"}
 
@@ -107,6 +109,30 @@ def _gauge_source(d: dict, g: dict) -> str:
     return s
 
 
+VERSION_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,31}$")  # a model version's id: a folder's name and a setting's value
+
+
+def _versions(p: Path, v: dict | None) -> dict | None:
+    """region.toml's [versions] (#172), checked: `default`, the id of the
+    version published at the cycle's own paths, and a table per version,
+    keyed by its id, each with `name` and `about`, in the order the viewer
+    lists them. None where the region publishes one version only."""
+    if v is None:
+        return None
+    each = {k: t for k, t in v.items() if isinstance(t, dict)}
+    odd = set(v) - set(each) - {"default"}
+    if odd:
+        raise ValueError(f"{p}: [versions]: unknown settings {sorted(odd)}")
+    if v.get("default") not in each:
+        raise ValueError(f"{p}: [versions] default {v.get('default')!r} is not one of its versions {sorted(each)}")
+    for k, t in each.items():
+        if not VERSION_ID.match(k):
+            raise ValueError(f"{p}: [versions.{k}]: an id is lower-case letters, digits and hyphens")
+        if set(t) != {"name", "about"}:
+            raise ValueError(f"{p}: [versions.{k}] needs name and about, and nothing else")
+    return {"default": v["default"], "versions": {k: dict(t) for k, t in each.items()}}
+
+
 def load_region(path: str | Path) -> Region:
     p = Path(path)
     if p.is_dir():
@@ -115,6 +141,9 @@ def load_region(path: str | Path) -> Region:
     unknown = set(d) - SECTIONS
     if unknown:
         raise ValueError(f"{p}: unknown settings {sorted(unknown)}")
+    if "schedule" in d:  # the region's own cycle times (fdmr_runner.schedule), checked here too
+        from fdmr_runner.schedule import region_schedule
+        region_schedule(p)
     for s in d.get("stations", []):
         odd = set(s) - STATION_KEYS
         if odd or not {"source", "site", "name", "quantities"} <= set(s):
@@ -133,6 +162,7 @@ def load_region(path: str | Path) -> Region:
         soil_moisture=d.get("soil_moisture"),
         basemap=d.get("basemap"),
         guard=d.get("guard", {}),
+        versions=_versions(p, d.get("versions")),
     )
 
 

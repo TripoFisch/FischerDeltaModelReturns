@@ -1,0 +1,60 @@
+// Which model version a page shows (#172): node --experimental-strip-types --test src/ui/versions.test.ts
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { chooseVersion, kindVersion, ledgerKind, ownLayers, versionFolder, versionKey, type Versions } from "./versions.ts";
+
+const two: Versions = {
+  default: "dsm2",
+  list: [
+    { id: "dsm2", name: "DSM2", about: "DWR's model.", path: "", own: ["delta"], layers: { delta: ["flow", "ec", "temperature"] } },
+    { id: "ours", name: "Our solver", about: "Ours.", path: "versions/ours/", own: ["delta"], layers: { delta: ["flow", "ec"] } },
+  ],
+};
+const CYCLE = "https://example.org/sturgeon/data/sf-bay-delta/current";
+
+test("the default is shown unless another is asked for or remembered", () => {
+  assert.equal(chooseVersion(two, null, null).entry?.id, "dsm2");
+  assert.equal(chooseVersion(two, null, "ours").entry?.id, "ours", "remembered");
+  assert.equal(chooseVersion(two, "dsm2", "ours").entry?.id, "dsm2", "the address wins over the browser");
+  assert.equal(chooseVersion(two, "ours", null).missing, null);
+});
+
+test("a version this cycle does not publish falls back to the default, and says which", () => {
+  const one: Versions = { default: "dsm2", list: [two.list[0]] }; // ours left out this cycle
+  assert.deepEqual(chooseVersion(one, null, "ours"), { entry: two.list[0], missing: "ours" });
+  assert.deepEqual(chooseVersion(two, "gone", null), { entry: two.list[0], missing: "gone" });
+  // An id that is not one (an odd setting, a path) is ignored, not reported.
+  assert.deepEqual(chooseVersion(two, "../../x", null), { entry: two.list[0], missing: null });
+  // A default that is not listed: the first listed.
+  assert.equal(chooseVersion({ default: "none", list: [two.list[1]] }, null, null).entry?.id, "ours");
+});
+
+test("a cycle with one version, or none named, has no choice", () => {
+  assert.deepEqual(chooseVersion(undefined, "ours", "ours"), { entry: null, missing: null });
+  assert.deepEqual(chooseVersion({ default: "x", list: [] }, null, null), { entry: null, missing: null });
+});
+
+test("each version's folder is the cycle's, or the folder it names inside it", () => {
+  assert.equal(versionFolder(CYCLE, null), CYCLE);
+  assert.equal(versionFolder(CYCLE, two.list[0]), CYCLE);
+  assert.equal(versionFolder(CYCLE, two.list[1]), `${CYCLE}/versions/ours`);
+  assert.equal(versionFolder(`${CYCLE}/`, two.list[1]), `${CYCLE}/versions/ours`);
+  assert.equal(versionFolder(CYCLE, { ...two.list[1], path: "../elsewhere/" }), CYCLE, "never outside the cycle");
+});
+
+test("what a version publishes itself is said reach by reach", () => {
+  assert.equal(ownLayers(two.list[1]), "delta: flow, ec");
+  const words: Record<string, string> = { flow_up: "flow", flow_down: "flow", area: "", ec: "saltiness", salinity: "saltiness" };
+  const v = { ...two.list[1], layers: { delta: ["flow_up", "flow_down", "area", "level", "ec", "salinity"] } };
+  assert.equal(ownLayers(v, (r) => (r === "delta" ? "the Delta" : r), (k) => words[k] ?? k), "the Delta: flow, level, saltiness");
+});
+
+test("the ledger keeps the default as live and another version as its own kind", () => {
+  assert.equal(ledgerKind(two, "dsm2"), "live");
+  assert.equal(ledgerKind(two, "ours"), "live:ours");
+  assert.equal(ledgerKind(null, "anything"), "live");
+  assert.equal(kindVersion(two, "live")?.id, "dsm2");
+  assert.equal(kindVersion(two, "live:ours")?.id, "ours");
+  assert.equal(kindVersion(two, "hindcast"), null);
+  assert.equal(versionKey("rhine-meuse"), "fdmr-version-rhine-meuse");
+});

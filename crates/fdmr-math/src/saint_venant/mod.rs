@@ -16,7 +16,13 @@
 //! does: in time, the change at both points averaged; in space, the
 //! difference of the two points, weighted `theta` at the new time and
 //! `1 - theta` at the old (theta from 0.5 to 1; above 0.5 damps the shortest
-//! waves). Each time step is solved by Newton's method. Every channel's
+//! waves). The reach's other terms (the water it holds, the area under the
+//! level's slope, friction) are integrated along it by quadrature, as FOURPT
+//! does: at its two ends, half each; or, where the channel gives a section
+//! at the reach's middle, at its ends a quarter each and at its middle a
+//! half, with the middle's level and flow the mean of the ends' (DSM2's
+//! HYDRO, which always uses these three points). Each time step is solved
+//! by Newton's method. Every channel's
 //! linearised equations are solved first, so that the flows at its two ends
 //! are linear in the water levels at its two ends; what remains is a system
 //! in the network's node levels and the elements' own unknowns, solved as a
@@ -62,6 +68,11 @@ pub struct Channel {
     pub manning: f64,
     /// At least two: the first at the upstream end, the last at the downstream end.
     pub sections: Vec<Section>,
+    /// None, or one section at the middle of each reach between two points
+    /// (one fewer than `sections`): the reach is then integrated at its ends
+    /// and its middle (DSM2's virtual cross-sections between its
+    /// computational points).
+    pub midpoints: Vec<Section>,
 }
 
 /// An element's equations, linearised at the iterate: each equation's
@@ -596,14 +607,50 @@ fn hyd(s: &Section, z: f64, n: f64) -> Hyd {
     }
 }
 
+/// The weight of each end of a reach with a middle section, in its
+/// quadrature: FOURPT's three points, as DSM2's HYDRO sets them
+/// (hydrolib/check_fixed_hydro.f90, ref:dsm2). Without a middle section,
+/// a half at each end.
+const END_WEIGHT: f64 = 0.25;
+/// The weight of a reach's middle, in the same quadrature (ref:dsm2).
+const MID_WEIGHT: f64 = 0.5;
+
+/// A reach's middle, where its channel gives a section there: the section's
+/// properties at the reach's mean level.
+fn middle(c: &Channel, j: usize, za: f64, zb: f64) -> Option<Hyd> {
+    c.midpoints
+        .get(j)
+        .map(|s| hyd(s, f64::midpoint(za, zb), c.manning))
+}
+
+/// A reach's area by its quadrature, from its ends' areas and its middle's,
+/// if it has one, m²: the water it holds per unit length.
+fn storage(a: f64, b: f64, m: Option<f64>) -> f64 {
+    match m {
+        None => f64::midpoint(a, b),
+        Some(m) => END_WEIGHT * (a + b) + MID_WEIGHT * m,
+    }
+}
+
 /// A segment's momentum terms other than the time derivative (the part
 /// weighted by theta): advection, the level gradient and friction.
-fn momentum(a: Hyd, b: Hyd, qa: f64, qb: f64, za: f64, zb: f64, dx: f64) -> f64 {
+#[allow(clippy::too_many_arguments)]
+fn momentum(a: Hyd, b: Hyd, m: Option<Hyd>, qa: f64, qb: f64, za: f64, zb: f64, dx: f64) -> f64 {
     let fa = a.area * qa * qa.abs() / (a.k * a.k);
     let fb = b.area * qb * qb.abs() / (b.k * b.k);
-    (qb * qb / b.area - qa * qa / a.area) / dx
-        + G * f64::midpoint(a.area, b.area) * (zb - za) / dx
-        + 0.5 * G * (fa + fb)
+    let advection = (qb * qb / b.area - qa * qa / a.area) / dx;
+    match m {
+        None => {
+            advection + G * f64::midpoint(a.area, b.area) * (zb - za) / dx + 0.5 * G * (fa + fb)
+        }
+        Some(m) => {
+            let qm = f64::midpoint(qa, qb);
+            let fm = m.area * qm * qm.abs() / (m.k * m.k);
+            advection
+                + G * storage(a.area, b.area, Some(m.area)) * (zb - za) / dx
+                + G * (END_WEIGHT * (fa + fb) + MID_WEIGHT * fm)
+        }
+    }
 }
 
 impl Network {
@@ -632,6 +679,11 @@ impl Network {
             {
                 return Err(NetworkError(format!(
                     "channel {i}: needs two sections, a length and a Manning's n"
+                )));
+            }
+            if !c.midpoints.is_empty() && c.midpoints.len() + 1 != c.sections.len() {
+                return Err(NetworkError(format!(
+                    "channel {i}: a middle section for every reach, or none"
                 )));
             }
         }
@@ -752,8 +804,10 @@ impl Network {
     }
 
     /// The water each channel holds, as the scheme counts it: each segment's
-    /// length times the mean of its two areas, m³. Its change over a step
-    /// is exactly the time-weighted flow in at one end less out at the other.
+    /// length times its area by the reach's quadrature (the mean of its two
+    /// ends' areas, or with a middle section a quarter of each end's and
+    /// half the middle's), m³. Its change over a step is exactly the
+    /// time-weighted flow in at one end less out at the other.
     #[must_use]
     pub fn channel_volumes(&self, s: &State) -> Vec<f64> {
         self.channels
@@ -763,9 +817,12 @@ impl Network {
                 let dx = c.length / (c.sections.len() - 1) as f64;
                 (0..z.len() - 1)
                     .map(|j| {
-                        0.5 * dx
-                            * (c.sections[j].props(z[j]).area
-                                + c.sections[j + 1].props(z[j + 1]).area)
+                        let m = c.midpoints.get(j);
+                        dx * storage(
+                            c.sections[j].props(z[j]).area,
+                            c.sections[j + 1].props(z[j + 1]).area,
+                            m.map(|s| s.props(f64::midpoint(z[j], z[j + 1])).area),
+                        )
                     })
                     .sum::<f64>()
             })
@@ -800,14 +857,15 @@ impl Network {
     ) -> Result<usize, StepError> {
         let theta = set.theta;
         let old = state.clone();
-        // The old time's momentum terms, per channel segment, and its areas
-        // per point: the same through every Newton iteration of the step.
+        // The old time's momentum terms and stored water, per channel
+        // segment: the same through every Newton iteration of the step.
         let mut m_old: Vec<Vec<f64>> = Vec::with_capacity(self.channels.len());
-        let mut a_old: Vec<Vec<f64>> = Vec::with_capacity(self.channels.len());
+        let mut s_old: Vec<Vec<f64>> = Vec::with_capacity(self.channels.len());
         for (ci, c) in self.channels.iter().enumerate() {
             let dx = c.length / (c.sections.len() - 1) as f64;
+            let (z, q) = (&old.z[ci], &old.q[ci]);
             let h: Vec<Hyd> = (0..c.sections.len())
-                .map(|j| hyd(&c.sections[j], old.z[ci][j], c.manning))
+                .map(|j| hyd(&c.sections[j], z[j], c.manning))
                 .collect();
             if let Some(j) = h.iter().position(|p| p.area <= 0.0) {
                 return Err(StepError::Dry {
@@ -815,20 +873,17 @@ impl Network {
                     point: j,
                 });
             }
-            a_old.push(h.iter().map(|p| p.area).collect());
+            let mid: Vec<Option<Hyd>> = (0..h.len() - 1)
+                .map(|j| middle(c, j, z[j], z[j + 1]))
+                .collect();
+            s_old.push(
+                (0..h.len() - 1)
+                    .map(|j| storage(h[j].area, h[j + 1].area, mid[j].map(|m| m.area)))
+                    .collect(),
+            );
             m_old.push(
                 (0..h.len() - 1)
-                    .map(|j| {
-                        momentum(
-                            h[j],
-                            h[j + 1],
-                            old.q[ci][j],
-                            old.q[ci][j + 1],
-                            old.z[ci][j],
-                            old.z[ci][j + 1],
-                            dx,
-                        )
-                    })
+                    .map(|j| momentum(h[j], h[j + 1], mid[j], q[j], q[j + 1], z[j], z[j + 1], dx))
                     .collect(),
             );
         }
@@ -844,7 +899,7 @@ impl Network {
             let mut sweeps: Vec<[Vec<f64>; 3]> = Vec::with_capacity(self.channels.len());
             for (ci, c) in self.channels.iter().enumerate() {
                 sweeps.push(Self::channel_sweep(
-                    ci, c, state, &old, &m_old[ci], &a_old[ci], dt, theta,
+                    ci, c, state, &old, &m_old[ci], &s_old[ci], dt, theta,
                 )?);
             }
             // 2. The node system: node levels, then the elements' unknowns.
@@ -1026,7 +1081,7 @@ impl Network {
         s: &State,
         old: &State,
         m_old: &[f64],
-        area_old: &[f64],
+        storage_old: &[f64],
         dt: f64,
         theta: f64,
     ) -> Result<[Vec<f64>; 3], StepError> {
@@ -1050,37 +1105,63 @@ impl Network {
         ru[0] = 1.0;
         mat.add(n - 1, n - 1, 1.0);
         rd[n - 1] = 1.0;
+        let df_dz = |p: Hyd, qq: f64| {
+            qq * qq.abs() * (p.width / (p.k * p.k) - 2.0 * p.area * p.dk / (p.k * p.k * p.k))
+        };
+        let df_dq = |p: Hyd, qq: f64| 2.0 * p.area * qq.abs() / (p.k * p.k);
         for j in 0..m - 1 {
             let (a, b) = (h[j], h[j + 1]);
             let (qa, qb, za, zb) = (q[j], q[j + 1], z[j], z[j + 1]);
+            let mid = middle(c, j, za, zb);
+            if let Some(p) = mid {
+                if p.area <= 0.0 || p.k <= 0.0 {
+                    return Err(StepError::Dry {
+                        channel: ci,
+                        point: j,
+                    });
+                }
+            }
+            // Each end's weight in the reach's quadrature, and the middle's
+            // (its level and flow each half the one end's, half the other's).
+            let (w_end, w_mid) = if mid.is_some() {
+                (END_WEIGHT, MID_WEIGHT)
+            } else {
+                (0.5, 0.0)
+            };
             let (row1, row2) = (2 * j + 1, 2 * j + 2);
             let (cqa, cza, cqb, czb) = (2 * j, 2 * j + 1, 2 * j + 2, 2 * j + 3);
             // Continuity.
-            let f1 = (a.area + b.area - area_old[j] - area_old[j + 1]) / (2.0 * dt)
+            let s_new = storage(a.area, b.area, mid.map(|p| p.area));
+            let mid_width = mid.map_or(0.0, |p| p.width);
+            let (ds_dza, ds_dzb) = (
+                w_end * a.width + w_mid * 0.5 * mid_width,
+                w_end * b.width + w_mid * 0.5 * mid_width,
+            );
+            let f1 = (s_new - storage_old[j]) / dt
                 + (theta * (qb - qa) + (1.0 - theta) * (qo[j + 1] - qo[j])) / dx;
             mat.add(row1, cqa, -theta / dx);
-            mat.add(row1, cza, a.width / (2.0 * dt));
+            mat.add(row1, cza, ds_dza / dt);
             mat.add(row1, cqb, theta / dx);
-            mat.add(row1, czb, b.width / (2.0 * dt));
+            mat.add(row1, czb, ds_dzb / dt);
             r0[row1] = -f1;
             // Momentum.
             let f2 = (qa + qb - qo[j] - qo[j + 1]) / (2.0 * dt)
-                + theta * momentum(a, b, qa, qb, za, zb, dx)
+                + theta * momentum(a, b, mid, qa, qb, za, zb, dx)
                 + (1.0 - theta) * m_old[j];
-            let a_mean = f64::midpoint(a.area, b.area);
-            let df_dz = |p: Hyd, qq: f64| {
-                qq * qq.abs() * (p.width / (p.k * p.k) - 2.0 * p.area * p.dk / (p.k * p.k * p.k))
-            };
-            let dm_dqa = -2.0 * qa / (a.area * dx) + G * a.area * qa.abs() / (a.k * a.k);
-            let dm_dqb = 2.0 * qb / (b.area * dx) + G * b.area * qb.abs() / (b.k * b.k);
-            let dm_dza = qa * qa * a.width / (a.area * a.area * dx)
-                + G * 0.5 * a.width * (zb - za) / dx
-                - G * a_mean / dx
-                + 0.5 * G * df_dz(a, qa);
+            // The middle's friction, and how it moves with either end's flow and level.
+            let (mid_dq, mid_dz) = mid.map_or((0.0, 0.0), |p| {
+                let qm = f64::midpoint(qa, qb);
+                (0.5 * df_dq(p, qm), 0.5 * df_dz(p, qm))
+            });
+            let dm_dqa = -2.0 * qa / (a.area * dx) + G * (w_end * df_dq(a, qa) + w_mid * mid_dq);
+            let dm_dqb = 2.0 * qb / (b.area * dx) + G * (w_end * df_dq(b, qb) + w_mid * mid_dq);
+            let dm_dza = qa * qa * a.width / (a.area * a.area * dx) + G * ds_dza * (zb - za) / dx
+                - G * s_new / dx
+                + G * (w_end * df_dz(a, qa) + w_mid * mid_dz);
             let dm_dzb = -qb * qb * b.width / (b.area * b.area * dx)
-                + G * 0.5 * b.width * (zb - za) / dx
-                + G * a_mean / dx
-                + 0.5 * G * df_dz(b, qb);
+                + G * ds_dzb * (zb - za) / dx
+                + G * s_new / dx
+                + G * (w_end * df_dz(b, qb) + w_mid * mid_dz);
             mat.add(row2, cqa, 1.0 / (2.0 * dt) + theta * dm_dqa);
             mat.add(row2, cza, theta * dm_dza);
             mat.add(row2, cqb, 1.0 / (2.0 * dt) + theta * dm_dqb);

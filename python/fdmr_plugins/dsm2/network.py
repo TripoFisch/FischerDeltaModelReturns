@@ -3,9 +3,11 @@
 Read from a finished HYDRO run's tidefile, which holds every input table HYDRO
 read, its virtual cross-sections, and what it applied at every step:
 
-- channels: DWR's lengths and Manning's n, with a section at each of HYDRO's
-  virtual cross-sections, evenly spaced along the channel (the points HYDRO
-  computes at, and between them);
+- channels: DWR's lengths and Manning's n, with HYDRO's virtual
+  cross-sections as HYDRO computes on them (`tidal_network.hydro_grid`,
+  #143): a point at each of its computational points (every other virtual
+  section), and the virtual section between two points at the middle of
+  their reach, where HYDRO integrates the reach;
 - pools: DWR's reservoirs, each basin's area against level (RESERVOIR_VOL,
   acres against feet), joined to nodes through openings with DWR's
   coefficients (COEF_IN into the pool, COEF_OUT out of it);
@@ -29,7 +31,9 @@ from pathlib import Path
 
 import numpy as np
 
-from fdmr_plugins.tidal_network import Network, Points, Run, _blend, _section_at, points_from, refine, simulate  # noqa: F401
+from fdmr_plugins.tidal_network import (  # noqa: F401
+    Network, Points, Run, _blend, _section_at, hydro_grid, points_from, refine, simulate,
+)
 
 from .fields import interval_s, tidefile_start
 
@@ -85,7 +89,7 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
         by: dict = defaultdict(lambda: defaultdict(list))
         for r in vx:
             by[int(r["chan_no"])][int(r["vsecno"])].append((float(r["elevation"]), float(r["width"]), float(r["wet_p"])))
-        channels = []
+        channels, midpoints = [], []
         for k, (c, length, n) in enumerate(zip(ch_ids, chans["length"], chans["manning"])):
             # The table is keyed by HYDRO's internal channel index (1-based,
             # in the tidefile's channel order), not DWR's channel number.
@@ -100,7 +104,9 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
                     w.append(max(wi, 0.0) * FT)
                     p.append(max(pe, 0.0) * FT)
                 secs.append((z, w, p))
-            channels.append((node(ends[c][0]), node(ends[c][1]), float(length) * FT, float(n), secs))
+            pts, mid = hydro_grid(secs)
+            channels.append((node(ends[c][0]), node(ends[c][1]), float(length) * FT, float(n), pts))
+            midpoints.append(mid)
 
         # Pools: basins, openings, and flows straight in.
         res_names = [_s(x) for x in geo["reservoir_names"][:]]
@@ -109,7 +115,8 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
         rnc = geo["reservoir_node_connect"][:]  # one per column of "reservoir flow"
         res_flow = data["reservoir flow"]
         qext_geo = geo["qext"][:]
-        qext = data["qext flow"]
+        qext = data["inst qext flow"]
+        theta = float(scal.get("theta", 0.6))
         params: list = []
         pools = []
         pool_of = {}
@@ -146,12 +153,17 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
                 if prescribed:
                     params.append((p, gate_k, (-rf[:, col]).tolist()))
                     gate_k += 1
-        q_all = qext[win, :].astype(float) * CFS
-        q_start = qext[first, :].astype(float) * CFS
+        # Each external flow at each record's time (#138). HYDRO adds a flow
+        # at a node at the step's new time (hydrolib/netbnd.f90,
+        # ApplyBoundaryValues), and one into a reservoir weighted theta at
+        # the new time and 1 - theta at the old (hydrolib/reservoirs.f90).
+        q_now = qext[first: first + 1 + steps, :].astype(float) * CFS
+        q_all = q_now[1:]
+        q_weighted = theta * q_now[1:] + (1.0 - theta) * q_now[:-1]
         into_pool = defaultdict(lambda: np.zeros(steps))
         for j, r in enumerate(qext_geo):
             if int(r["attached_obj_type"]) == 3:
-                into_pool[_s(r["attach_obj_name"]).lower()] += q_all[:, j]
+                into_pool[_s(r["attach_obj_name"]).lower()] += q_weighted[:, j]
         for name, series in into_pool.items():
             p = pool_of[name]
             k = len([x for x in pool_open_cols[p] if x[2]])
@@ -192,17 +204,29 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
                     stage.append((node(n_ext), z_end[:, ch_index[c], e].tolist()))
                     break
 
-        # The start: HYDRO's state at record `first`.
+        # The start: HYDRO's state at record `first`, its level and flow at
+        # each computational point (our points); a channel whose points the
+        # tidefile does not list starts linear between its ends.
         z0 = stage_ds[first, :, :].astype(float) * FT + bottom
         q0 = flow_ds[first, :, :].astype(float) * CFS
+        at_points: dict = defaultdict(list)
+        if "hydro_comp_point" in geo and "inst water surface" in data:
+            for r in geo["hydro_comp_point"][:]:
+                at_points[int(r["channel"]) - 1].append((float(r["distance"]), int(r["comp_index"]) - 1))
+            ws0 = data["inst water surface"][first, :].astype(float) * FT
+            qp0 = data["inst flow"][first, :].astype(float) * CFS
         nz = np.full(len(node_ids), np.nan)
         chan_init = []
         for k, (up, down, _, _, secs) in enumerate(channels):
             m = len(secs)
-            f_ = np.linspace(0.0, 1.0, m)
-            zs = z0[k, 0] + f_ * (z0[k, 1] - z0[k, 0])
-            qs = q0[k, 0] + f_ * (q0[k, 1] - q0[k, 0])
-            nz[up], nz[down] = z0[k, 0], z0[k, 1]
+            pts = [i for _, i in sorted(at_points.get(k, []))]
+            if len(pts) == m:
+                zs, qs = ws0[pts], qp0[pts]
+            else:
+                f_ = np.linspace(0.0, 1.0, m)
+                zs = z0[k, 0] + f_ * (z0[k, 1] - z0[k, 0])
+                qs = q0[k, 0] + f_ * (q0[k, 1] - q0[k, 0])
+            nz[up], nz[down] = zs[0], zs[-1]
             chan_init.append((zs.tolist(), qs.tolist()))
         for i in np.where(np.isnan(nz))[0]:
             nz[i] = np.nanmean(nz)  # a node joined only to pools: start level from its neighbours
@@ -220,10 +244,10 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
 
     columns = [[col for _, col, _ in cols] for cols in pool_open_cols]
     net = Network(len(node_ids), channels, [tuple(p) for p in pools], links, node_ids, ch_ids, res_names, gate_names,
-                  pool_columns=columns)
+                  pool_columns=columns, midpoints=midpoints)
     run = Run(
-        t_first, dt, steps, float(scal.get("theta", 0.6)), stage, inflow, params,
-        (nz.tolist(), chan_init, el_init), q_end, z_end, truth_pool, np.vstack([q_start, q_all]),
+        t_first, dt, steps, theta, stage, inflow, params,
+        (nz.tolist(), chan_init, el_init), q_end, z_end, truth_pool, q_now,
     )
     return net, run
 

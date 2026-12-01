@@ -11,7 +11,8 @@
 #                      has one (regions/<id>/dsm2.toml) and NOAA's latest Bay
 #                      forecast for every region with a bay (regions/<id>/bay.toml),
 #                      and the coast past it (regions/<id>/coast.toml), every 6
-#                      hours, and our own solver beside HYDRO (the shadow)
+#                      hours, and our own solver beside HYDRO (the shadow),
+#                      published as a model version of its own (#172)
 #
 # Every publish includes the region's latest DSM2 run, its export canals and
 # its Bay forecast, as reaches of their own. A region's failure does not stop
@@ -25,21 +26,31 @@
 # (publish copies them into the cycle's index.json and reports a failed one);
 # and each mode's last run, in $DATA/publish/cycle-runs.json, served beside the
 # cycles for check.html.
+#
+# Each region runs at its own times (its region.toml's [schedule],
+# fdmr_runner.schedule, 1 Dec 2026): its timers start this script as
+# `cycle.sh MODE:REGION`, for that region alone. `cycle.sh MODE` on its own
+# runs every region in turn, as before (by hand).
 set -u
-MODE=${1:-hourly}
+RUN=${1:-hourly}
+MODE=${RUN%%:*}
 ROOT=${FDMR_ROOT:-$HOME/fdmr}
 DATA=${FDMR_DATA:-/srv/fdmr-data}
 PY=${FDMR_PYTHON:-$HOME/venv/bin/python}
 REGIONS=${FDMR_REGIONS:-"sf-bay-delta test-colorado rhine-meuse"}
+case "$RUN" in
+  *:*) REGIONS=${RUN#*:}
+       [ -f "$ROOT/regions/$REGIONS/region.toml" ] || { echo "no region $REGIONS" >&2; exit 2; } ;;
+esac
 
 WAIT=${FDMR_LOCK_WAIT:-1500}  # 25 min: inside the unit's 50 min (fdmr-cycle@.service)
 exec 9>"$DATA/.cycle.lock"
 asked=$(date +%s)
 if ! flock -w "$WAIT" 9; then
-  echo "$MODE: waited $WAIT s for the cycle lock: not run" >&2
+  echo "$RUN: waited $WAIT s for the cycle lock: not run" >&2
   exit 75
 fi
-echo "$MODE: waited $(( $(date +%s) - asked )) s for the cycle lock"
+echo "$RUN: waited $(( $(date +%s) - asked )) s for the cycle lock"
 
 case "$MODE" in
   hourly|delta) FETCH="--days 16 --no-measurements" ;;
@@ -127,7 +138,8 @@ for region in $REGIONS; do
   if [ "$MODE" = delta ] && [ -f "$rdir/dsm2.toml" ] && [ -e "$delta/published/latest" ]; then
     echo "== $region: shadow (our solver beside HYDRO)"
     "$PY" -m fdmr_runner.stepstat "$steps.tmp" shadow -- \
-      timeout 900 "$PY" -m fdmr_runner.shadow "$rdir" "$delta/runs" "$delta/published/latest" || true
+      timeout 900 "$PY" -m fdmr_runner.shadow "$rdir" "$delta/runs" "$delta/published/latest" \
+      --versions "$delta/versions" || true
   fi
   printf ']' >> "$steps.tmp" && mv "$steps.tmp" "$steps"
   # The reaches published on their own schedule, for every region that has
@@ -138,6 +150,13 @@ for region in $REGIONS; do
   [ -f "$rdir/coast.toml" ] && with="$with --with-reach $coast/published/latest"
   [ -f "$rdir/canals.toml" ] && with="$with --with-reach $canals/published/latest"
   [ -n "$has_network" ] && with="$with --with-reach $network/published/latest"
+  # The region's other model versions (#172): each reach a version publishes
+  # itself, in <its runs' folder>/versions/<version>/latest (the shadow's, for
+  # one). publish links each beside the default and checks it is from the
+  # same run; a region that declares no versions has none.
+  for v in "$delta"/versions/*/latest; do
+    [ -e "$v" ] && with="$with --version $(basename "$(dirname "$v")")=$v"
+  done
   echo "== $region: publish"
   # shellcheck disable=SC2086
   "$PY" -m fdmr_runner.publish "$rdir" "$store" "$DATA/publish/$region" \
@@ -148,6 +167,7 @@ for region in $REGIONS; do
   fi
 done
 
-# This mode's last run, beside the published cycles.
-"$PY" -m fdmr_runner.cycle_runs "$DATA/publish/cycle-runs.json" "$MODE" "$started" "$status" || true
+# This run's last outcome, beside the published cycles: by MODE:REGION for a
+# region's own cycle, by MODE for every region's.
+"$PY" -m fdmr_runner.cycle_runs "$DATA/publish/cycle-runs.json" "$RUN" "$started" "$status" || true
 exit $status

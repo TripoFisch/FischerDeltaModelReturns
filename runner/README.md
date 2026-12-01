@@ -39,8 +39,8 @@ page is the order to do it in. Commands run as the `fdmr` user unless marked
    `runner/dsm2/build_dsm2.sh` (see `runner/dsm2/README.md`). It needs Intel
    oneAPI 2023.2 and takes about an hour.
 
-5. **root**: the schedule (systemd timers for the hourly, Delta and nightly
-   cycles and the what-ifs' queue, the what-ifs' endpoint, and the development server on port 8090) and the viewer's web
+5. **root**: the schedule (systemd timers for each region's own hourly, Delta
+   and nightly cycles, generated from its `region.toml` `[schedule]`, and the what-ifs' queue, the what-ifs' endpoint, and the development server on port 8090) and the viewer's web
    server (Caddy on port 8091):
 
    ```sh
@@ -57,16 +57,30 @@ page is the order to do it in. Commands run as the `fdmr` user unless marked
 
 ## What runs
 
-Three systemd timers run `runner/schedule/cycle.sh` as the `fdmr` user, for
-each region in turn. A region's failure does not stop the next.
+Each region runs its own cycles at its own times, staggered so that one
+region's long cycle never holds another's back (1 Dec 2026). A region's
+`region.toml` `[schedule]` says when, in UTC (`fdmr_runner.schedule`);
+`runner/schedule/install.sh` checks that no two regions start within 5
+minutes of each other and writes one timer per region and kind,
+`fdmr-cycle-<region>-<kind>.timer`, which runs `runner/schedule/cycle.sh
+<kind>:<region>` as the `fdmr` user. `python -m fdmr_runner.schedule table
+regions` prints the timetable. On 1 Dec 2026:
 
-- **hourly**, at 20 past each hour except 00, 06, 12 and 18 UTC: fetch the
+| Region | hourly | delta | nightly |
+|---|---|---|---|
+| sf-bay-delta | :20, except 00, 06, 12, 18 | 00, 06, 12, 18 at :20 (about 22 min) | 08:05 (00:05 Pacific Standard Time) |
+| rhine-meuse | :50 (about 1.5 min) | none (no DSM2, Bay or coast) | 23:05 (00:05 in Amsterdam, winter) |
+| test-colorado | :56 (about 15 s) | none | 07:05 (00:05 in Arizona) |
+
+What each kind of cycle does:
+
+- **hourly**: fetch the
   gauges and forecasts, then, for a region whose `region.toml` names a
   `network` built from open data (the Rhine-Meuse's tidal branches, #152),
   our own solver on the store's readings (`fdmr_runner.network_run`, stopped
   after 10 minutes), then publish. Virtual gauges' storm inflow
   (`virtual_gauges.toml`, #116, #151) is worked out in the publish.
-- **delta**, at 20 past 00, 06, 12 and 18 UTC: the same, and for a region
+- **delta**: the same, and for a region
   with DSM2 (`regions/<id>/dsm2.toml`) its DSM2 run (HYDRO, then QUAL's
   salinity and temperature and GTM's sediment side by side), the export
   canals and NOAA's Bay forecast (`bay.toml`), then the coast past it,
@@ -85,8 +99,14 @@ each region in turn. A region's failure does not stop the next.
   tidefile layout QUAL and GTM read; it is left off until Old and Middle
   River's split is fixed (#143). The shadow is stopped after 15 minutes
   (`timeout 900`) and never fails the cycle; a failure is recorded in the
-  cycle's steps.
-- **nightly**, at 08:05 UTC (00:05 Pacific Standard Time): the same as
+  cycle's steps. With `[shadow] version` in `dsm2.toml`, the shadow also
+  publishes its water as that model version's Delta reach (#172), into
+  `/srv/fdmr-data/delta/<id>/versions/<version>/latest`; every publish then
+  links each `versions/*/latest` in with `--version`, and the cycle carries
+  the version in `versions/<version>/` beside the default (docs/format.md,
+  "Model versions"). A version from an older run than the default's Delta is
+  left out and reported in the cycle's problems.
+- **nightly**: the same as
   hourly, with the channel measurements and recalibration; for a region with
   `exchange.toml`, the parcel runs at the Golden Gate on the Bay's published
   fields (`fdmr_runner.exchange`, #110: 85 s by hand on 30 Nov 2026), which
@@ -97,12 +117,14 @@ each region in turn. A region's failure does not stop the next.
   `series.json`, #103, #146), and the night's log. The Delta hindcast keeps
   GTM's sediment run, which the ledger scores (#40).
 
-A cycle waits for the one before it on the cycle lock,
-`/srv/fdmr-data/.cycle.lock`, for at most 25 minutes. Each step's time and
-peak memory go into `store/cycle-steps-<region>.json`, and each mode's last
-run into `publish/cycle-runs.json`, for check.html.
+The regions still share one cycle lock, `/srv/fdmr-data/.cycle.lock`: a
+cycle that runs long makes the next wait its turn (for at most 25 minutes)
+rather than run beside it. Each step's time and peak memory go into
+`store/cycle-steps-<region>.json`, and each run's outcome into
+`publish/cycle-runs.json`, keyed `<kind>:<region>`, for check.html.
+`cycle.sh <kind>` on its own, by hand, still runs every region in turn.
 
-**Memory and disk.** The container's `/tmp` is in its memory (within its 8 GB),
+**Memory and disk.** The container's `/tmp` is in its memory (within its 12 GB),
 so nothing large goes there. DSM2's temporary files are on disk, and trial
 and experiment runs go in `/srv/fdmr-data/scratch`. Experiments take a lock of
 their own, `/srv/fdmr-data/.experiment.lock`, and run at low CPU priority, so

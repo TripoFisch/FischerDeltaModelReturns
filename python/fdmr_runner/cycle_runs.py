@@ -3,8 +3,10 @@
     python -m fdmr_runner.cycle_runs FILE MODE STARTED STATUS
 
 FILE is a small JSON file, {mode: {"started", "finished", "status"}}, one
-entry per mode (hourly, delta, nightly), each replaced by that mode's latest
-run. STATUS is the cycle's exit status (0: every step worked; anything else:
+entry per run, each replaced by its latest. A region's own cycle (its
+region.toml's [schedule], fdmr_runner.schedule) is keyed `kind:region`, such as
+`hourly:rhine-meuse`; a run of every region together by its kind alone
+(hourly, delta, nightly). STATUS is the cycle's exit status (0: every step worked; anything else:
 a step failed), or `unit-failed` when systemd ended the cycle itself (its
 OnFailure unit: a timeout or a crash), for check.html to show. Written whole
 and renamed into place, so a reader never sees half of it.

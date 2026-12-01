@@ -580,3 +580,11 @@ words = [
   "Haringvliet", "Rotterdam", "Dordrecht", "Borgharen", "Eijsden", "Nieuwe Waterweg",
   "Pannerdensche", "IJsselkop", "Maeslant", "Kinderdijk", "Hagestein", "Grensmaas", "Hollandsch Diep",
 ]
+
+# This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from
+# the other regions' since 1 Dec 2026). It has no DSM2, Bay or coast, so an
+# hourly cycle does all its 6-hourly work too (about 1.5 minutes). The nightly
+# runs at 00:05 Amsterdam time in winter (CET; 01:05 in summer).
+[schedule]
+hourly = { minute = 50 }
+nightly = { minute = 5, hours = [23] }

@@ -19,17 +19,17 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 182,
+     "line": 184,
      "text": "\"Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 190,
+     "line": 192,
      "text": "\"(ref:achete2015, runner/dsm2/gtm-sediment.patch)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 212,
+     "line": 214,
      "text": "\"Settling at ws / depth as the channels' (ref:achete2015); burial by accretion over the mixed \""
     },
     {
@@ -49,7 +49,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 686,
+     "line": 690,
      "text": "Jaffe (2015, ref:achete2015, section 3.1 and table 1),"
     },
     {
@@ -140,7 +140,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 245,
+     "line": 247,
      "text": "\"ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)\","
     }
    ]
@@ -208,6 +208,30 @@
    ]
   },
   {
+   "key": "arita1987",
+   "authors": "Arita, M., and Jirka, G. H.",
+   "year": 1987,
+   "title": "Two-layer model of saline wedge. I: Entrainment and interfacial friction",
+   "kind": "paper",
+   "in": "Journal of Hydraulic Engineering 113(10), 1229-1246",
+   "doi": "10.1061/(ASCE)0733-9429(1987)113:10(1229)",
+   "note": "A candidate law for the wedge's entrainment and interfacial friction, with its part II (pp. 1249-1263, doi:10.1061/(ASCE)0733-9429(1987)113:10(1249)). Not read: behind a paywall.",
+   "checked": "Crossref records of both DOIs, 30 Nov 2026",
+   "citation": "Arita, M., and Jirka, G. H. (1987). Two-layer model of saline wedge. I: Entrainment and interfacial friction. Journal of Hydraulic Engineering 113(10), 1229-1246. https://doi.org/10.1061/(ASCE)0733-9429(1987)113:10(1229)",
+   "used": [
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 128,
+     "text": "Laws that depend on the layers' Richardson or Froude number are candidates once read: Ellison and Turner (1959, ref:ellison1959), and Arita and Jirka (1987, ref:arita1987), whose part I is titled for "
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 414,
+     "text": "ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read)."
+    }
+   ]
+  },
+  {
    "key": "ateljevich2014",
    "authors": "Ateljevich, E., Nam, K., Zhang, Y. J., Wang, R., and Shu, Q.",
    "year": 2014,
@@ -244,7 +268,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 690,
+     "line": 696,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -375,7 +399,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 310,
+     "line": 312,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -438,27 +462,27 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 329,
+     "line": 331,
      "text": "\"Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 342,
+     "line": 344,
      "text": "\"(ref:bowie1985, p. 159)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 348,
+     "line": 350,
      "text": "\"(ref:bowie1985, p. 126)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 353,
+     "line": 355,
      "text": "\"Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 734,
+     "line": 740,
      "text": "\"sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the \""
     },
     {
@@ -516,7 +540,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 674,
+     "line": 680,
      "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
     }
    ]
@@ -569,7 +593,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 560,
+     "line": 564,
      "text": "ref:brown1987qual2e)."
     }
    ]
@@ -606,7 +630,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 147,
+     "line": 149,
      "text": "\"scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as \""
     },
     {
@@ -852,12 +876,12 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 683,
+     "line": 685,
      "text": "| Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); "
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 237,
+     "line": 239,
      "text": "\"(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding \""
     },
     {
@@ -1045,12 +1069,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 727,
+     "line": 731,
      "text": "DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 739,
+     "line": 743,
      "text": "DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above)."
     }
    ]
@@ -1305,14 +1329,29 @@
      "text": "`calcPipeFlow`; ref:dsm2)."
     },
     {
+     "file": "crates/fdmr-math/src/saint_venant/mod.rs",
+     "line": 612,
+     "text": "(hydrolib/check_fixed_hydro.f90, ref:dsm2). Without a middle section,"
+    },
+    {
+     "file": "crates/fdmr-math/src/saint_venant/mod.rs",
+     "line": 615,
+     "text": "The weight of a reach's middle, in the same quadrature (ref:dsm2)."
+    },
+    {
      "file": "crates/fdmr-math/src/saint_venant/tests.rs",
-     "line": 624,
+     "line": 628,
      "text": "Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2)."
     },
     {
      "file": "python/fdmr_plugins/dsm2/driver.py",
      "line": 11,
      "text": "DSM2's input system** (DSM2 8.5.1, `input_storage`, ref:dsm2), followed"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/operate.py",
+     "line": 27,
+     "text": "the step's new time (hydrolib/netbnd.f90, ApplyBoundaryValues; ref:dsm2),"
     },
     {
      "file": "python/fdmr_plugins/dsm2/oprule.py",
@@ -1376,28 +1415,33 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 131,
+     "line": 133,
      "text": "\"rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 136,
+     "line": 138,
      "text": "\"California DWR, DSM2 QUAL (ref:dsm2)\", \"fdmr_plugins.dsm2.study\"),"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 146,
+     "line": 148,
      "text": "\"values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input); the variance budget that tells the \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 170,
+     "line": 172,
      "text": "\"California DWR, DSM2 QUAL (heat; ref:dsm2)\", \"fdmr_plugins.dsm2.temperature\")],"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 183,
+     "line": 185,
      "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
+    },
+    {
+     "file": "python/fdmr_plugins/tidal_network/__init__.py",
+     "line": 48,
+     "text": "by default, common/common_vars.f90; ref:dsm2).\"\"\""
     },
     {
      "file": "python/fdmr_plugins/transport/__init__.py",
@@ -1448,6 +1492,11 @@
      "file": "tools/validation/solver/README.md",
      "line": 225,
      "text": "The laws.** `fdmr_math::saint_venant::Gate` (and a pool's gated `Opening`) passes each device's flow by DSM2's own laws (v8.5.1 `hydrolib/gate_calc.f90`, ref:dsm2). The flow is `C n f sqrt(2g) A sqrt("
+    },
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 493,
+     "text": "HYDRO's reaches.** HYDRO integrates each reach's continuity and momentum at quadrature points (FOURPT's method, ref:delong1997fourpt; DSM2's hydrolib/floweq1d.f90, ref:dsm2). It always uses three (com"
     }
    ]
   },
@@ -1475,32 +1524,32 @@
     },
     {
      "file": "python/fdmr_plugins/dsm2/driver.py",
-     "line": 50,
+     "line": 53,
      "text": "historical grid and its stage boundary are on NAVD88 (ref:dwr2026dsm2input),"
     },
     {
      "file": "python/fdmr_plugins/dsm2/driver.py",
-     "line": 73,
+     "line": 76,
      "text": "DATUM = \"NAVD88\"  # DWR's historical DSM2 grid (ref:dwr2026dsm2input)"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 131,
+     "line": 133,
      "text": "\"rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 146,
+     "line": 148,
      "text": "\"values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input); the variance budget that tells the \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 153,
+     "line": 155,
      "text": "\"DWR's DSM2 inputs (ref:dwr2026dsm2input), as QUAL takes them\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 175,
+     "line": 177,
      "text": "\"DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily \""
     },
     {
@@ -1734,7 +1783,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 166,
+     "line": 168,
      "text": "\"DETAW (ref:dwr_deltacd); the balance Rath, Hutton and Roy 2025 enforce by passes \""
     },
     {
@@ -2162,6 +2211,30 @@
    ]
   },
   {
+   "key": "castro2004twolayer",
+   "authors": "Castro, M. J., García-Rodríguez, J. A., González-Vida, J. M., Macías, J., Parés, C., and Vázquez-Cendón, M. E.",
+   "year": 2004,
+   "title": "Numerical simulation of two-layer shallow water flows through channels with irregular geometry",
+   "kind": "paper",
+   "in": "Journal of Computational Physics 195(1), 202-235",
+   "doi": "10.1016/j.jcp.2003.08.035",
+   "note": "The two-layer equations and Q-scheme Krvavica et al. 2017 build on; cited through them, not read itself.",
+   "checked": "Crossref record of the DOI, 30 Nov 2026",
+   "citation": "Castro, M. J., García-Rodríguez, J. A., González-Vida, J. M., Macías, J., Parés, C., and Vázquez-Cendón, M. E. (2004). Numerical simulation of two-layer shallow water flows through channels with irregular geometry. Journal of Computational Physics 195(1), 202-235. https://doi.org/10.1016/j.jcp.2003.08.035",
+   "used": [
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 63,
+     "text": "Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer"
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 411,
+     "text": "ref:castro2004twolayer: Castro et al., 2004, the two-layer Q-scheme in irregular channels (through Krvavica et al.)."
+    }
+   ]
+  },
+  {
    "key": "caudill2019",
    "authors": "Caudill, J., Jones, A. R., Anderson, L., Madsen, J. D., Gilbert, P., Shuler, S., and Heilman, M. A.",
    "year": 2019,
@@ -2370,27 +2443,27 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 189,
+     "line": 191,
      "text": "\"Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 285,
+     "line": 287,
      "text": "\"Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)\", \"fdmr_plugins.canal carried\")],"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 323,
+     "line": 325,
      "text": "\"decay\": [Maths(\"first-order\", \"First-order decay by half-life\", \"First-order reaction kinetics (Chapra 1997, ref:chapra1997)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 329,
+     "line": 331,
      "text": "\"Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 341,
+     "line": 343,
      "text": "\"Streeter-Phelps, Chapra 1997 Lectures 19-21 (ref:chapra1997); 4.57 g O2 per g N nitrified \""
     },
     {
@@ -2454,12 +2527,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 347,
+     "line": 349,
      "text": "\"O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 380,
+     "line": 382,
      "text": "\"APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)\","
     },
     {
@@ -2497,7 +2570,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 219,
+     "line": 221,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     }
    ]
@@ -2525,22 +2598,22 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 198,
+     "line": 200,
      "text": "\"(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 221,
+     "line": 223,
      "text": "\"Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 271,
+     "line": 273,
      "text": "\"Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 283,
+     "line": 285,
      "text": "\"Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)\", \"fdmr_plugins.canal, fdmr_runner.canals\")],"
     },
     {
@@ -2682,12 +2755,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 230,
+     "line": 232,
      "text": "\"stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 278,
+     "line": 280,
      "text": "\"(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)\","
     }
    ]
@@ -2711,12 +2784,12 @@
     },
     {
      "file": "docs/specification.md",
-     "line": 527,
+     "line": 529,
      "text": "Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 130,
+     "line": 132,
      "text": "\"Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and \""
     }
    ]
@@ -2811,13 +2884,37 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 266,
+     "line": 268,
      "text": "\"Cubic spline interpolation (de Boor 1978, ref:deboor1978); checked against the model's own hourly level \""
     },
     {
      "file": "python/fdmr_plugins/roms/fields.py",
      "line": 21,
      "text": "ref:deboor1978, ch. IV), which follows a 12.4-hour tide sampled every 3"
+    }
+   ]
+  },
+  {
+   "key": "denijs2011",
+   "authors": "de Nijs, M. A. J., Pietrzak, J. D., and Winterwerp, J. C.",
+   "year": 2011,
+   "title": "Advection of the salt wedge and evolution of the internal flow structure in the Rotterdam Waterway",
+   "kind": "paper",
+   "in": "Journal of Physical Oceanography 41(1), 3-27",
+   "doi": "10.1175/2010JPO4228.1",
+   "note": "A 13-hour survey on 11 Apr 2006, Rhine discharge about 4000 m3/s (p. 5); the 2 psu salt's reach from Hoek van Holland 11 km near the bed and 2 km near the surface at low-water slack, 20 km and 13 km at high-water slack (fig. 2, p. 8); depth H = 16 m (table 3, p. 9); turbulence suppressed at the interface, the wedge moved by advection (abstract).",
+   "checked": "Crossref record of the DOI, 30 Nov 2026; the full text read from TU Delft's repository copy, 30 Nov 2026",
+   "citation": "de Nijs, M. A. J., Pietrzak, J. D., and Winterwerp, J. C. (2011). Advection of the salt wedge and evolution of the internal flow structure in the Rotterdam Waterway. Journal of Physical Oceanography 41(1), 3-27. https://doi.org/10.1175/2010JPO4228.1",
+   "used": [
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 27,
+     "text": "It moves with the tide.** On 11 Apr 2006, with the Rhine at about 4000 m³/s, the 2 psu salt reached 11 km from Hoek van Holland near the bed and 2 km near the surface at low-water slack, and 20 km and"
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 413,
+     "text": "ref:denijs2011: de Nijs, Pietrzak and Winterwerp, 2011, the Rotterdam Waterway's wedge surveyed."
     }
    ]
   },
@@ -2840,8 +2937,13 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 130,
+     "line": 132,
      "text": "\"Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and \""
+    },
+    {
+     "file": "tools/validation/solver/README.md",
+     "line": 493,
+     "text": "HYDRO's reaches.** HYDRO integrates each reach's continuity and momentum at quadrature points (FOURPT's method, ref:delong1997fourpt; DSM2's hydrolib/floweq1d.f90, ref:dsm2). It always uses three (com"
     }
    ]
   },
@@ -2930,7 +3032,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 317,
+     "line": 319,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -2949,7 +3051,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 695,
+     "line": 701,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -3025,6 +3127,30 @@
    ]
   },
   {
+   "key": "ellison1959",
+   "authors": "Ellison, T. H., and Turner, J. S.",
+   "year": 1959,
+   "title": "Turbulent entrainment in stratified flows",
+   "kind": "paper",
+   "in": "Journal of Fluid Mechanics 6(3), 423-448",
+   "doi": "10.1017/S0022112059000738",
+   "note": "Entrainment across a density interface as a function of a Richardson number: a candidate form for the wedge's entrainment law. Not read: behind a paywall.",
+   "checked": "Crossref record of the DOI, 30 Nov 2026",
+   "citation": "Ellison, T. H., and Turner, J. S. (1959). Turbulent entrainment in stratified flows. Journal of Fluid Mechanics 6(3), 423-448. https://doi.org/10.1017/S0022112059000738",
+   "used": [
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 128,
+     "text": "Laws that depend on the layers' Richardson or Froude number are candidates once read: Ellison and Turner (1959, ref:ellison1959), and Arita and Jirka (1987, ref:arita1987), whose part I is titled for "
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 414,
+     "text": "ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read)."
+    }
+   ]
+  },
+  {
    "key": "etkin2007",
    "authors": "Etkin, D. S., French-McCay, D., and Michel, J.",
    "year": 2007,
@@ -3038,17 +3164,17 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 199,
+     "line": 201,
      "text": "\"each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 238,
+     "line": 240,
      "text": "\"and removal rates (substances/substances.toml, ref:etkin2007)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 716,
+     "line": 722,
      "text": "\"Etkin et al. 2007 Tables 4-6, ref:etkin2007)\","
     },
     {
@@ -3167,7 +3293,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 334,
+     "line": 336,
      "text": "\"Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; each oil's a and b from NOAA's ADIOS Oil \""
     },
     {
@@ -3284,8 +3410,38 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 690,
+     "line": 696,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
+    }
+   ]
+  },
+  {
+   "key": "fischer1975pp917",
+   "authors": "Fischer, H. B. (Part I); Stoner, J. D., Haushild, W. L., and McConnell, J. B. (Part II)",
+   "year": 1975,
+   "title": "A numerical model of material transport in salt-wedge estuaries. Part I: Description of the model; Part II: Model computation of salinity and salt-wedge dissolved oxygen in the Duwamish River estuary, King County, Washington",
+   "kind": "report",
+   "in": "U.S. Geological Survey Professional Paper 917, U.S. Government Printing Office, Washington; prepared in cooperation with the Municipality of Metropolitan Seattle",
+   "doi": "10.3133/pp917",
+   "url": "https://pubs.usgs.gov/pp/0917/report.pdf",
+   "note": "Part I (pp. 1-8): the wedge as Lagrangian elements under a prescribed shape, a 15-minute step, elements merged below 60 m or above 50 (pp. 3-4), entrainment through the wedge's top at given velocities (eq. 1, p. 4), the upper layer as sublayers, the wedge at the sea's salinity with entrainment one way (p. 5), the flow diagram (fig. 5, p. 7), upper-layer thickness at the mouth from an interfacial Froude number of one after Stommel and Farmer (p. 7). Part II: the Duwamish's entrainment velocity 3e-5 to 10e-5 ft/s, 9e-4 to 30e-4 cm/s, after Stoner 1972 (p. 17); the interface sloping 0.06 m per 1000 m (p. 19); salt water leaving the wedge at its toe about 200 ft3/s (p. 21).",
+   "checked": "USGS Publications Warehouse record (DOI, authors, 1975) and the full text read from the PDF, 30 Nov 2026",
+   "citation": "Fischer, H. B. (Part I); Stoner, J. D., Haushild, W. L., and McConnell, J. B. (Part II) (1975). A numerical model of material transport in salt-wedge estuaries. Part I: Description of the model; Part II: Model computation of salinity and salt-wedge dissolved oxygen in the Duwamish River estuary, King County, Washington. U.S. Geological Survey Professional Paper 917, U.S. Government Printing Office, Washington; prepared in cooperation with the Municipality of Metropolitan Seattle. https://doi.org/10.3133/pp917",
+   "used": [
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 36,
+     "text": "Hugo B. Fischer's model of the Duwamish estuary (USGS Professional Paper 917, Part I, ref:fischer1975pp917) is a transport model on an assumed flow. In his words, \"no attempt has been made to solve th"
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 125,
+     "text": "| `entrainment-velocity` | w_e = E \\|Δu\\| | E fitted; the Duwamish's w_e was 9e-6 to 3e-5 m/s (Part II, p. 17) | ref:fischer1975pp917 |"
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 408,
+     "text": "ref:fischer1975pp917: Fischer (Part I) and Stoner, Haushild and McConnell (Part II), 1975, USGS Professional Paper 917."
     }
    ]
   },
@@ -3343,17 +3499,17 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 197,
+     "line": 199,
      "text": "\"Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 244,
+     "line": 246,
      "text": "\"ref:fischer1979); backward tracking with the advection reversed and the random walk's drift kept (Anderson 1982, \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 316,
+     "line": 318,
      "text": "\"Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term \""
     },
     {
@@ -3386,7 +3542,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 245,
+     "line": 247,
      "text": "\"ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)\","
     }
    ]
@@ -3510,7 +3666,7 @@
     },
     {
      "file": "docs/format.md",
-     "line": 157,
+     "line": 158,
      "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
     },
     {
@@ -3535,12 +3691,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 278,
+     "line": 280,
      "text": "\"(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 295,
+     "line": 297,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -3560,7 +3716,7 @@
     },
     {
      "file": "python/fdmr_runner/shadow.py",
-     "line": 65,
+     "line": 71,
      "text": "one's net flow, the mean of its Godin-filtered series (ref:godin1972,"
     },
     {
@@ -3603,7 +3759,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 715,
+     "line": 721,
      "text": "\"how much oil a metre of shore holds, by shore type and oil viscosity (Gundlach 1987, ref:gundlach1987, in \""
     },
     {
@@ -3839,7 +3995,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 132,
+     "line": 134,
      "text": "\"(ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)\","
     },
     {
@@ -3897,7 +4053,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 302,
+     "line": 304,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -4017,7 +4173,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 375,
+     "line": 377,
      "text": "\"The escape speed of most booms, 0.35 m/s (ITOPF 2011, ref:itopf2011booms); the US Coast Guard's \""
     },
     {
@@ -4090,7 +4246,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 294,
+     "line": 296,
      "text": "\"Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm \""
     },
     {
@@ -4128,7 +4284,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 679,
+     "line": 685,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -4152,7 +4308,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 388,
+     "line": 390,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -4176,7 +4332,7 @@
    "used": [
     {
      "file": "docs/format.md",
-     "line": 86,
+     "line": 87,
      "text": "`bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na"
     },
     {
@@ -4186,7 +4342,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 388,
+     "line": 390,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -4273,7 +4429,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 206,
+     "line": 208,
      "text": "\"(ref:kadlec2009); each substance's rate and theta in substances/substances.toml\","
     },
     {
@@ -4388,7 +4544,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 302,
+     "line": 304,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -4411,7 +4567,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 237,
+     "line": 239,
      "text": "\"(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding \""
     },
     {
@@ -4461,6 +4617,59 @@
    ]
   },
   {
+   "key": "krvavica2017",
+   "authors": "Krvavica, N., Kožar, I., Travaš, V., and Ožanić, N.",
+   "year": 2017,
+   "title": "Numerical modelling of two-layer shallow water flow in microtidal salt-wedge estuaries: Finite volume solver and field validation",
+   "kind": "paper",
+   "in": "Journal of Hydrology and Hydromechanics 65(1), 49-59",
+   "doi": "10.1515/johh-2016-0039",
+   "note": "Two-layer shallow water in channels of irregular section (eqs. 1-7, after Castro et al. 2004), bed and interfacial stress with the interfacial factor lambda_i one-eighth of Darcy-Weisbach's (eqs. 8-10, p. 51); loss of hyperbolicity and the lower layer's wet-dry front (p. 53); the mouth's condition, a composite Froude number of one (eqs. 29-30, p. 54); lambda_i 1e-3 against an arrested-wedge model (p. 54), and fitted to the Rjecina's wedge 2.5e-4, 1.3e-3 and 1.2e-3 for 5.1, 10 and 16.3 m3/s (p. 57).",
+   "checked": "Crossref record of the DOI, 30 Nov 2026; the full text read from the publisher's open-access PDF, its symbols from the rendered pages, 30 Nov 2026",
+   "citation": "Krvavica, N., Kožar, I., Travaš, V., and Ožanić, N. (2017). Numerical modelling of two-layer shallow water flow in microtidal salt-wedge estuaries: Finite volume solver and field validation. Journal of Hydrology and Hydromechanics 65(1), 49-59. https://doi.org/10.1515/johh-2016-0039",
+   "used": [
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 63,
+     "text": "Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer"
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 124,
+     "text": "| `interfacial-quadratic-stress` | τ_i = ρ1 c_i \\|Δu\\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |"
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 410,
+     "text": "ref:krvavica2017: Krvavica, Kožar, Travaš and Ožanić, 2017, the two-layer finite-volume solver and the Rječina."
+    }
+   ]
+  },
+  {
+   "key": "krvavica2018roe",
+   "authors": "Krvavica, N., Tuhtan, M., and Jelenić, G.",
+   "year": 2018,
+   "title": "Analytical implementation of Roe solver for two-layer shallow water equations with accurate treatment for loss of hyperbolicity",
+   "kind": "paper",
+   "in": "Advances in Water Resources 122, 187-205",
+   "doi": "10.1016/j.advwatres.2018.10.017",
+   "note": "A candidate for the block's Roe matrix, closed-form instead of a numerical eigen-decomposition each face and step. Not read.",
+   "checked": "Crossref record of the DOI, 30 Nov 2026",
+   "citation": "Krvavica, N., Tuhtan, M., and Jelenić, G. (2018). Analytical implementation of Roe solver for two-layer shallow water equations with accurate treatment for loss of hyperbolicity. Advances in Water Resources 122, 187-205. https://doi.org/10.1016/j.advwatres.2018.10.017",
+   "used": [
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 249,
+     "text": "Its Roe matrix is decomposed numerically at each face (4 by 4). A closed form exists (Krvavica, Tuhtan and Jelenić 2018, ref:krvavica2018roe, not read) if that proves slow."
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 412,
+     "text": "ref:krvavica2018roe: Krvavica, Tuhtan and Jelenić, 2018, a closed-form Roe matrix (not read)."
+    }
+   ]
+  },
+  {
    "key": "kundu1976",
    "authors": "Kundu, P. K.",
    "year": 1976,
@@ -4498,7 +4707,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 260,
+     "line": 262,
      "text": "\"NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and \""
     },
     {
@@ -4537,7 +4746,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 310,
+     "line": 312,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -4575,7 +4784,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 679,
+     "line": 685,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     },
     {
@@ -4608,7 +4817,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 230,
+     "line": 232,
      "text": "\"stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); \""
     }
    ]
@@ -4631,12 +4840,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 229,
+     "line": 231,
      "text": "\"the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 278,
+     "line": 280,
      "text": "\"(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)\","
     },
     {
@@ -4683,7 +4892,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 310,
+     "line": 312,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -4730,7 +4939,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 358,
+     "line": 360,
      "text": "\"Each pesticide's Koc from the Pesticide Properties DataBase (ref:ppdb_bifenthrin, \""
     },
     {
@@ -4764,7 +4973,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 359,
+     "line": 361,
      "text": "\"ref:ppdb_chlorpyrifos); foc the region's (its places.toml)\","
     },
     {
@@ -4825,7 +5034,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 353,
+     "line": 355,
      "text": "\"Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)\","
     },
     {
@@ -4853,7 +5062,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 673,
+     "line": 679,
      "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
     }
    ]
@@ -4871,7 +5080,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 687,
+     "line": 693,
      "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
     }
    ]
@@ -5515,7 +5724,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 695,
+     "line": 701,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -5622,7 +5831,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 711,
+     "line": 717,
      "text": "\"under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's \""
     },
     {
@@ -5706,7 +5915,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 680,
+     "line": 682,
      "text": "| Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da"
     },
     {
@@ -5769,7 +5978,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 681,
+     "line": 683,
      "text": "| Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats"
     },
     {
@@ -6007,7 +6216,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 219,
+     "line": 221,
      "text": "\"NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)\", \"fdmr_plugins.fvcom\")],"
     },
     {
@@ -6069,7 +6278,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 680,
+     "line": 682,
      "text": "| Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da"
     },
     {
@@ -6079,7 +6288,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 260,
+     "line": 262,
      "text": "\"NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and \""
     },
     {
@@ -6116,7 +6325,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 680,
+     "line": 682,
      "text": "| Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da"
     },
     {
@@ -6149,7 +6358,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 682,
+     "line": 684,
      "text": "| Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana"
     },
     {
@@ -6463,7 +6672,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 682,
+     "line": 684,
      "text": "| Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana"
     },
     {
@@ -6623,7 +6832,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 683,
+     "line": 685,
      "text": "| Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); "
     },
     {
@@ -6708,12 +6917,12 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 335,
+     "line": 337,
      "text": "\"Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 706,
+     "line": 712,
      "text": "\"evaporated, ref:adios_ec00507) and shown; NOAA's PyGNOME takes up water at 6 K U^2 / d_max (Lehr et al. 2002, \""
     },
     {
@@ -6752,7 +6961,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 335,
+     "line": 337,
      "text": "\"Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table\","
     },
     {
@@ -6863,7 +7072,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 682,
+     "line": 684,
      "text": "| Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana"
     },
     {
@@ -7060,7 +7269,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 498,
+     "line": 502,
      "text": "hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)"
     },
     {
@@ -7139,7 +7348,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 681,
+     "line": 683,
      "text": "| Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats"
     },
     {
@@ -7177,12 +7386,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 183,
+     "line": 185,
      "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 693,
+     "line": 697,
      "text": "in Partheniades' form (ref:partheniades1965)"
     },
     {
@@ -7205,7 +7414,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 303,
+     "line": 305,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -7238,12 +7447,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 227,
+     "line": 229,
      "text": "\"Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 277,
+     "line": 279,
      "text": "\"Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002); Rayleigh's criterion \""
     },
     {
@@ -7290,12 +7499,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 158,
+     "line": 160,
      "text": "\"Rath, Hutton and Roy 2025, section 3.3 (ref:rath2025salt), in one pass and node by node\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 167,
+     "line": 169,
      "text": "\"(ref:rath2025salt), here in the step\","
     },
     {
@@ -7461,6 +7670,16 @@
    "citation": "Rijkswaterstaat (2026). Bathymetrie Nederland - binnenwateren 1 mtr (bodemhoogte_1mtr): measured bed levels of the inland and coastal waters on a 1 m grid, m above NAP. Rijkswaterstaat geoservices (ArcGIS MapServer, identify); CC0. https://geo.rijkswaterstaat.nl/arcgis/rest/services/GDR/bodemhoogte_1mtr/MapServer",
    "used": [
     {
+     "file": "docs/design/salt-wedge.md",
+     "line": 23,
+     "text": "The Nieuwe Waterweg runs 16.9 km from Hoek van Holland to Botlek, where the Oude Maas leaves it; the Nieuwe Maas runs on 23.5 km to Kinderdijk. In our network (`regions/rhine-meuse/tidal.json`, Rijksw"
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 417,
+     "text": "ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed."
+    },
+    {
      "file": "python/fdmr_adapters/rws_bathymetry.py",
      "line": 14,
      "text": "References: ref:rws_bodemhoogte (references.toml)."
@@ -7498,6 +7717,16 @@
    "checked": "The API's OpenAPI description read and live requests made, 26 Nov 2026",
    "citation": "Rijkswaterstaat (2026). WaterWebservices (DDAPI 2.0): water level, discharge, temperature, chloride and wind, measured and forecast. Rijkswaterstaat, Ministry of Infrastructure and Water Management, the Netherlands; open data (CC0 1.0 / Public Domain Mark 1.0 in the data.overheid.nl catalogue). https://ddapi20-waterwebservices.rijkswaterstaat.nl/webservices-api-docs",
    "used": [
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 346,
+     "text": "All of it is Rijkswaterstaat's, public and keyless, through the WaterWebservices API (DDAPI 2.0, ref:rws_ddapi), the same service the model reads live."
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 417,
+     "text": "ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed."
+    },
     {
      "file": "python/fdmr_adapters/rws.py",
      "line": 30,
@@ -7572,6 +7801,21 @@
      "file": "tools/validation/rhine_meuse_tidal/check.py",
      "line": 22,
      "text": "are read from Rijkswaterstaat's API (ref:rws_ddapi) and kept in --cache."
+    },
+    {
+     "file": "tools/validation/salt_wedge/README.md",
+     "line": 3,
+     "text": "The data the two-layer salt-wedge block (`docs/design/salt-wedge.md`) is to be tested against: Rijkswaterstaat's chloride and conductivity at fixed sensors set at several levels, read from its WaterWe"
+    },
+    {
+     "file": "tools/validation/salt_wedge/profiles.py",
+     "line": 6,
+     "text": "ref:rws_ddapi), no key:"
+    },
+    {
+     "file": "tools/validation/salt_wedge/profiles.py",
+     "line": 50,
+     "text": "MET = timezone(timedelta(hours=1))  # the API's fixed +01:00 (ref:rws_ddapi)"
     }
    ]
   },
@@ -7688,7 +7932,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 261,
+     "line": 263,
      "text": "\"s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)\","
     },
     {
@@ -7734,6 +7978,25 @@
      "file": "substances/substances.toml",
      "line": 200,
      "text": "per_100ml = { value = 1.0e5, source = \"ref:rossman2016\", note = \"the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6\" }"
+    }
+   ]
+  },
+  {
+   "key": "sargent1987",
+   "authors": "Sargent, F. E., and Jirka, G. H.",
+   "year": 1987,
+   "title": "Experiments on saline wedge",
+   "kind": "paper",
+   "in": "Journal of Hydraulic Engineering 113(10), 1307-1323",
+   "doi": "10.1061/(ASCE)0733-9429(1987)113:10(1307)",
+   "note": "Laboratory arrested wedges, a candidate check on the block's wedge lengths. Not read: behind a paywall.",
+   "checked": "Crossref record of the DOI, 30 Nov 2026",
+   "citation": "Sargent, F. E., and Jirka, G. H. (1987). Experiments on saline wedge. Journal of Hydraulic Engineering 113(10), 1307-1323. https://doi.org/10.1061/(ASCE)0733-9429(1987)113:10(1307)",
+   "used": [
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 414,
+     "text": "ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read)."
     }
    ]
   },
@@ -7786,13 +8049,47 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 302,
+     "line": 304,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
      "line": 68,
      "text": "river flow\" (Schaffter 1997, ref:schaffter1997), and spawning followed"
+    }
+   ]
+  },
+  {
+   "key": "schijf1953",
+   "authors": "Schijf, J. B., and Schönfeld, J. C.",
+   "year": 1953,
+   "title": "Theoretical considerations on the motion of salt and fresh water",
+   "kind": "chapter",
+   "in": "Proceedings of the Minnesota International Hydraulics Convention, IAHR and ASCE, Minneapolis, 1953, pp. 321-333",
+   "url": "https://repository.tudelft.nl/file/File_a7f0dd0b-13bd-4999-990e-20b539ee011f",
+   "note": "Rijkswaterstaat. The two-layer equations and the interfacial and bed stresses (p. 322); internal critical flow, and the double-critical velocity sqrt(eps g a) (pp. 323-324); the arrested salt wedge: critical at the mouth, its interface equation and length (p. 324); the wedge expelled above the double-critical velocity (p. 325); the corrupted wedge of tidal rivers such as the Dutch (p. 328); storing basins along an estuary as the main agent of salt intrusion (pp. 331-333).",
+   "checked": "Full text read from TU Delft's repository copy (pages 321-333 of the proceedings), 30 Nov 2026; the year from the proceedings' convention, as Krvavica et al. 2017 cite it",
+   "citation": "Schijf, J. B., and Schönfeld, J. C. (1953). Theoretical considerations on the motion of salt and fresh water. Proceedings of the Minnesota International Hydraulics Convention, IAHR and ASCE, Minneapolis, 1953, pp. 321-333. https://repository.tudelft.nl/file/File_a7f0dd0b-13bd-4999-990e-20b539ee011f",
+   "used": [
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 28,
+     "text": "It is not always a sharp wedge.** Schijf and Schönfeld, writing at Rijkswaterstaat, found Dutch tidal rivers' wedges to have \"inclined isohalinic surfaces, but without the sharp separation of salt and"
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 53,
+     "text": "Rijkswaterstaat's theory of two sharply separated layers (ref:schijf1953):"
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 124,
+     "text": "| `interfacial-quadratic-stress` | τ_i = ρ1 c_i \\|Δu\\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |"
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 409,
+     "text": "ref:schijf1953: Schijf and Schönfeld, 1953, Rijkswaterstaat's two-layer theory."
     }
    ]
   },
@@ -7838,7 +8135,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 148,
+     "line": 150,
      "text": "\"Schlichting et al. 2023 (ref:schlichting2023)\","
     },
     {
@@ -7896,7 +8193,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 683,
+     "line": 689,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
     },
     {
@@ -7906,7 +8203,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 709,
+     "line": 713,
      "text": "(ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa"
     }
    ]
@@ -7960,7 +8257,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 228,
+     "line": 230,
      "text": "\"constituent speeds from Schureman 1958 (ref:schureman1958); the wind term: subtidal shelf currents regressed on \""
     }
    ]
@@ -7978,7 +8275,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 303,
+     "line": 305,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -8001,7 +8298,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 261,
+     "line": 263,
      "text": "\"s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)\","
     },
     {
@@ -8024,7 +8321,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 248,
+     "line": 250,
      "text": "\"Inverse-distance weighting (Shepard 1968, ref:shepard1968), distance taken through the water; its 1,000 m \""
     }
    ]
@@ -8042,12 +8339,12 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 222,
+     "line": 224,
      "text": "\"(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 272,
+     "line": 274,
      "text": "\"(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)\","
     }
    ]
@@ -8108,7 +8405,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/tidal_network/__init__.py",
-     "line": 87,
+     "line": 105,
      "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
     },
     {
@@ -8141,7 +8438,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 295,
+     "line": 297,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -8251,8 +8548,18 @@
    "citation": "Sweby, P. K. (1984). High Resolution Schemes Using Flux Limiters for Hyperbolic Conservation Laws. SIAM Journal on Numerical Analysis 21(5), 995-1011. https://doi.org/10.1137/0721062",
    "used": [
     {
+     "file": "docs/design/salt-wedge.md",
+     "line": 251,
+     "text": "The salt in each layer is advected on the layer's own face fluxes. The scheme is the network's transport scheme: flux-limited (van Leer's limiter in Sweby's form, ref:vanleer1974, ref:sweby1984) with "
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 416,
+     "text": "ref:vanleer1974, ref:sweby1984: the flux limiter."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 145,
+     "line": 147,
      "text": "\"van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel \""
     },
     {
@@ -8276,7 +8583,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 279,
+     "line": 281,
      "text": "The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N"
     },
     {
@@ -8379,7 +8686,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 245,
+     "line": 247,
      "text": "\"ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)\","
     }
    ]
@@ -8514,7 +8821,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 176,
+     "line": 178,
      "text": "\"net channel depletion (ref:usbr_cvo)\","
     },
     {
@@ -8574,12 +8881,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 491,
+     "line": 495,
      "text": "2026; ref:nhd)."
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 499,
+     "line": 503,
      "text": "or the NHD waterbody holding a point (ref:nhd). The tool prints each one's"
     }
    ]
@@ -8756,7 +9063,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 132,
+     "line": 134,
      "text": "\"(ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)\","
     },
     {
@@ -9057,8 +9364,18 @@
      "text": "is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to"
     },
     {
+     "file": "docs/design/salt-wedge.md",
+     "line": 75,
+     "text": "ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981)."
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 415,
+     "text": "ref:unesco1981: the equation of state."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 318,
+     "line": 320,
      "text": "\"salinity-from-conductance\": [Maths(\"pss-78\", \"Practical salinity from specific conductance\", \"UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)\","
     }
    ]
@@ -9104,7 +9421,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 376,
+     "line": 378,
      "text": "\"effective daily recovery capacity (ref:cfr33part154)\","
     },
     {
@@ -9143,7 +9460,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 367,
+     "line": 369,
      "text": "\"(ref:epa2001mehg), the share methylated and any stricter objective the region's; \""
     },
     {
@@ -9182,7 +9499,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 368,
+     "line": 370,
      "text": "\"copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish \""
     },
     {
@@ -9216,7 +9533,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 369,
+     "line": 371,
      "text": "\"benchmarks (ref:epa_opp_benchmarks)\","
     },
     {
@@ -9288,8 +9605,18 @@
    "citation": "van Leer, B. (1974). Towards the ultimate conservative difference scheme. II. Monotonicity and conservation combined in a second-order scheme. Journal of Computational Physics 14(4), 361-370. https://doi.org/10.1016/0021-9991(74)90019-9",
    "used": [
     {
+     "file": "docs/design/salt-wedge.md",
+     "line": 251,
+     "text": "The salt in each layer is advected on the layer's own face fluxes. The scheme is the network's transport scheme: flux-limited (van Leer's limiter in Sweby's form, ref:vanleer1974, ref:sweby1984) with "
+    },
+    {
+     "file": "docs/design/salt-wedge.md",
+     "line": 416,
+     "text": "ref:vanleer1974, ref:sweby1984: the flux limiter."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 145,
+     "line": 147,
      "text": "\"van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel \""
     },
     {
@@ -9473,7 +9800,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 317,
+     "line": 319,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -9556,7 +9883,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 132,
+     "line": 134,
      "text": "\"(ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)\","
     }
    ]
@@ -9660,7 +9987,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 229,
+     "line": 231,
      "text": "\"the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), \""
     }
    ]
@@ -9742,7 +10069,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 322,
+     "line": 324,
      "text": "\"Wooster, Lee and Dietrich 1969 (ref:wooster1969)\", \"fdmr_runner.network_run salinity_from_chloride\")],"
     },
     {
@@ -9781,7 +10108,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 722,
+     "line": 726,
      "text": "Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section"
     }
    ]
@@ -9828,7 +10155,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 236,
+     "line": 238,
      "text": "\"Windage 1-4% as NOAA's GNOME (Zelenke et al. 2012, ref:zelenke2012); Stokes drift of a narrow-banded sea \""
     },
     {
@@ -9883,7 +10210,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 389,
+     "line": 391,
      "text": "\"over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)\","
     }
    ]

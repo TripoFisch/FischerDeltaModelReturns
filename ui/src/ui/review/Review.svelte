@@ -17,10 +17,12 @@
   import Checks from "./Checks.svelte";
   import Series from "./Series.svelte";
   import Version from "../Version.svelte";
+  import { kindVersion, type Versions } from "../versions";
+  import { regionWord } from "../regionText";
 
   let forecasts = $state<Forecasts | null>(null);
   let all = $state<Row[]>([]);
-  let index = $state<{ cycle?: string; model_version?: ModelVersion; release?: string } | null>(null);
+  let index = $state<{ cycle?: string; model_version?: ModelVersion; release?: string; versions?: Versions } | null>(null);
   let experiments = $state<Experiment[]>([]);
   let checks = $state<RegionChecks | null>(null);
   let regions = $state<[string, string][]>([]);
@@ -47,7 +49,7 @@
     settleRegion(Object.keys(blocks?.regions ?? {}));
     const [f, ix, exps, val] = await Promise.all([
       json<Forecasts>(data("validation/forecasts.json")),
-      json<{ cycle: string; model_version: ModelVersion; release?: string }>(data("current/index.json")),
+      json<{ cycle: string; model_version: ModelVersion; release?: string; versions?: Versions }>(data("current/index.json")),
       json<{ experiments: { name: string }[] }>(data("experiments/index.json")),
       json<{ regions: Record<string, RegionChecks> }>(own("validation.json")),
     ]);
@@ -104,6 +106,12 @@
   const leadDomain = $derived<[number, number]>(isSkill(measure) ? [-1, 1] : sp);
   // A true minus sign: it reads as one at small sizes, where a hyphen does not.
   const fmt = (v: number | null, d = 2) => (v === null ? "–" : (Math.abs(v) >= 100 ? Math.round(v).toLocaleString("en-US") : v.toFixed(d)).replace(/^-/, "−"));
+  /** A kind of forecast as the buttons name it: a model version's live forecasts by its name, where the region publishes several (#172). */
+  function kindLabel(k: string): string {
+    const v = index?.versions && index.versions.list.length > 1 ? kindVersion(index.versions, k) : null;
+    if (v) return t("review_kind_version", { name: v.name });
+    return k.startsWith("live:") ? t("review_kind_version", { name: k.slice(5) }) : t(`review_kind_${k}`);
+  }
   const short = (v: ModelVersion | undefined) => (v ? `${v.code.slice(0, 7)} / ${v.region.slice(0, 7)} / ${v.calibration.slice(0, 7)}` : "?");
   const measureText = (m: Measure) => t(`review_measure_${m}`);
   const valueText = (v: number | null) => (v === null ? "–" : isSkill(measure) ? fmt(v) : `${fmt(v)} ${unit}`);
@@ -173,10 +181,13 @@
   {:else if !forecasts}
     <p class="note">{t("review_no_forecasts")}</p>
   {:else}
+    {#if index?.versions && index.versions.list.length > 1}
+      <p class="note">{t("review_versions_note", { own: [...new Set(index.versions.list.flatMap((v) => v.own))].map((r) => regionWord(region, `reach_${r}`) ?? r).join(", ") })}</p>
+    {/if}
     <section class="controls" aria-label={t("review_controls")}>
       <div class="seg" role="radiogroup" aria-label={t("review_kind")}>
         <span>{t("review_kind")}</span>
-        {#each kinds as k}<button class:on={kind === k} role="radio" aria-checked={kind === k} onclick={() => { kind = k; point = null; }}>{t(`review_kind_${k}`)}</button>{/each}
+        {#each kinds as k}<button class:on={kind === k} role="radio" aria-checked={kind === k} onclick={() => { kind = k; point = null; }}>{kindLabel(k)}</button>{/each}
       </div>
       <div class="seg" role="radiogroup" aria-label={t("review_quantity")}>
         <span>{t("review_quantity")}</span>

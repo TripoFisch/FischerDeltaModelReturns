@@ -59,10 +59,13 @@ From our solver (`from_solver`), on the sections it ran on:
 - a pool's level, and the flows through its openings, weighted in the same
   way. A gate on a channel end is a link: the channel end's flow is the
   gate's flow, whatever set it (replayed today, operated later);
-- the external flows as the solver applied them. One at a node is weighted
-  in the same way, since the node passes it straight into the channels'
-  weighted end flows. One straight into a pool is the step's end value, as
-  the pool takes it;
+- the external flows: `run.qext` holds each at each record's time (#138),
+  written as it is to "inst qext flow" and weighted in the same way for
+  "qext flow", as HYDRO records them (hydrolib/tidefile.f90). The solver
+  took one at a node at the step's end, which the node passes into the
+  channels' end flows, and one into a pool weighted so already, as HYDRO's
+  reservoirs take it (hydrolib/reservoirs.f90): on either, the weighted
+  record is the water each received over the interval;
 - the computational points' level and flow, drawn linearly from the
   solver's points by distance along the channel.
 
@@ -80,7 +83,6 @@ import numpy as np
 FT = 0.3048
 CFS = FT**3
 DSM2_EPOCH = datetime(1899, 12, 31, tzinfo=timezone.utc)  # julian minute 0 (common/utilities.f90, cdt2jmin)
-RESERVOIR = 3  # geometry/qext attached_obj_type of a flow straight into a reservoir
 
 
 @dataclass
@@ -176,7 +178,6 @@ def from_solver(template: Path, net, run, e: np.ndarray, points, pool_sizes: lis
         g = f["hydro/geometry"]
         numbers = [int(c) for c in g["channel_number"][:]]
         cp = g["hydro_comp_point"][:]
-        to_pool = g["qext"]["attached_obj_type"] == RESERVOIR
         n_conn = len(g["reservoir_node_connect"])
     if numbers != list(net.channel_ids):
         raise ValueError("the network's channels are not in the tidefile's order")
@@ -199,9 +200,9 @@ def from_solver(template: Path, net, run, e: np.ndarray, points, pool_sizes: lis
             into[1:, col] = e[:, off + 1 + j]
         off += size + 1  # its unknowns, then the water it holds
 
-    # The external flows as applied: weighted at nodes, as taken into pools.
+    # The external flows, each at each record's time: weighted once for the interval's mean (#138).
     qx = run.qext
-    qext = np.where(to_pool[None, :], qx, _blend(qx, qx, theta))
+    qext = _blend(qx, qx, theta)
 
     # HYDRO's computational points, drawn from ours by distance along the channel.
     pl = np.empty((n, len(cp)))

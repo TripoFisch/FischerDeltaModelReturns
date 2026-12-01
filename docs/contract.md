@@ -115,7 +115,7 @@ A block type is a kind of water with a fixed set of processes it needs laws for.
 | `land-unit` | 0 | what it takes and returns (diversion, seepage, drainage), its water's salt and other substances held from step to step | the land behind the levees draining to one node: farmed islands, managed wetlands, polders (#128). Per instance: the node it drains to, its area by land type and soil; its type carries the root zone's store (see below) |
 | `structure` | 0 | its own flow law | gates, weirs, barriers, pumps, culverts: operated by rules or measured settings. Our solver has DSM2's weir and pipe laws and DWR's operating rules (#120) |
 | `canal` | 1 | flow, quality | an export canal: carries what its intake takes, with no gains or losses |
-| `estuary-1d-layered` | 1 | two-layer flow, interfacial friction, entrainment | a salt wedge in a narrow channel (the Rhine's Nieuwe Waterweg) |
+| `estuary-1d-layered` | 1 | two-layer flow, interfacial friction, entrainment, salt exchange across the interface, mixing where the interface cannot hold | a salt wedge in a narrow channel (the Rhine's Nieuwe Waterweg). Designed, not built: [design/salt-wedge.md](design/salt-wedge.md) (#179) |
 | `bay` | 2 or 3 | currents, tides, wind, stratification, waves | the Bay today (NOAA's model, corrected) |
 | `shelf` | 2 or 3 | currents, upwelling, the coast's own tide | outside the Golden Gate (#104 to #114): today the coast past the Bay, NOAA's West Coast model (#113), its upper water in 2D, joined to the Bay's mesh along a line |
 | `floodplain` | 2 | inundation, storage, infiltration | ground beside the network, as `flooded-area` blocks that take water over their banks (#125); in our solver's runs, not live |

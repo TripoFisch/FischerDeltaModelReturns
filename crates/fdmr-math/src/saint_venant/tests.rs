@@ -2,7 +2,8 @@
 //! normal depth), a backwater profile (the gradually varied flow equation,
 //! integrated finely), a tidal standing wave in a closed channel (linear
 //! theory), the water budget of a network with a pool, and a pool draining
-//! through an opening (the orifice law, integrated exactly).
+//! through an opening (the orifice law, integrated exactly); and reaches
+//! integrated at their middles as DSM2 integrates them (#143).
 
 use super::*;
 use std::f64::consts::PI;
@@ -23,6 +24,7 @@ fn sloping(up: usize, down: usize, m: usize) -> Channel {
         sections: (0..m)
             .map(|j| Section::rectangular(-S0 * dx * j as f64, WIDTH, 20.0))
             .collect(),
+        midpoints: Vec::new(),
     }
 }
 
@@ -128,6 +130,7 @@ fn a_tide_in_a_closed_channel_stands_as_linear_theory_says() {
         length: len,
         manning: 0.005,
         sections: vec![Section::rectangular(-depth, 100.0, 30.0); m],
+        midpoints: Vec::new(),
     };
     let net = Network::new(2, vec![c], vec![]).unwrap();
     let mut s = net.at_rest(0.0);
@@ -591,6 +594,7 @@ fn a_step_taken_in_parts_matches_its_halves_and_a_whole_step_that_works() {
         length: 20_000.0,
         manning: 0.02,
         sections: vec![Section::rectangular(-8.0, 100.0, 30.0); 21],
+        midpoints: Vec::new(),
     };
     let net = Network::new(2, vec![c], vec![]).unwrap();
     let set = Settings::default();
@@ -855,4 +859,140 @@ fn a_pool_drains_through_its_gate_by_the_devices_law_and_keeps_its_water() {
     let level = s.elements[0][0];
     assert!(level > 0.0 && level < 1.0);
     assert!(((1.0 - level) * 1e6 - lost).abs() < 1e-6 * lost);
+}
+
+/// `c` with a rectangular section `width` wide at the middle of each reach,
+/// its bed midway between the reach's ends' (DSM2's virtual section between
+/// two computational points, #143).
+fn with_middles(mut c: Channel, width: f64) -> Channel {
+    c.midpoints = c
+        .sections
+        .windows(2)
+        .map(|w| Section::rectangular(f64::midpoint(w[0].bed(), w[1].bed()), width, 20.0))
+        .collect();
+    c
+}
+
+#[test]
+fn a_middle_section_for_every_reach_or_none() {
+    let mut c = sloping(0, 1, 5);
+    c.midpoints = vec![Section::rectangular(0.0, WIDTH, 20.0); 3];
+    assert!(Network::new(2, vec![c], vec![]).is_err());
+    assert!(Network::new(2, vec![with_middles(sloping(0, 1, 5), 30.0)], vec![]).is_ok());
+}
+
+#[test]
+fn a_steady_reach_balances_fourpts_three_point_momentum() {
+    // One reach of 10 km, its middle section narrower than its ends (30 m
+    // against 50), steady flow from upstream to a held level. Each reach's
+    // momentum is then FOURPT's, integrated at three points: a quarter at
+    // each end, a half at the middle with the ends' mean level and flow
+    // (DSM2's hydrolib/floweq1d.f90). Worked here from the rectangle's own
+    // area and perimeter.
+    let q = 100.0;
+    let stage = -S0 * LEN + 3.0;
+    let run = |c: Channel| {
+        let net = Network::new(2, vec![c], vec![]).unwrap();
+        let mut s = net.at_rest(stage);
+        let mut f = Forcing::none(2);
+        f.inflow[0] = q;
+        f.stage[1] = Some(stage);
+        let set = Settings {
+            tolerance: 1e-10,
+            ..Settings::default()
+        };
+        for _ in 0..3 * 288 {
+            net.step(&mut s, 300.0, &f, &set).unwrap();
+        }
+        s
+    };
+    let s = run(with_middles(sloping(0, 1, 2), 30.0));
+    let (za, zb) = (s.z[0][0], s.z[0][1]);
+    assert!((s.q[0][0] - q).abs() < 1e-6 && (s.q[0][1] - q).abs() < 1e-6);
+    let rect = |bed: f64, w: f64, z: f64| {
+        let a = w * (z - bed);
+        let p = w + 2.0 * (z - bed);
+        (
+            a,
+            a * q * q / (a.powf(5.0 / 3.0) * p.powf(-2.0 / 3.0) / N).powi(2),
+        )
+    };
+    let (aa, fa) = rect(0.0, WIDTH, za);
+    let (ab, fb) = rect(-S0 * LEN, WIDTH, zb);
+    let (am, fm) = rect(-S0 * LEN / 2.0, 30.0, f64::midpoint(za, zb));
+    let area = 0.25 * (aa + ab) + 0.5 * am;
+    let gradient = G * area * (zb - za) / LEN;
+    let rest = (q * q / ab - q * q / aa) / LEN + G * (0.25 * (fa + fb) + 0.5 * fm);
+    assert!(
+        (gradient + rest).abs() < 1e-6 * gradient.abs(),
+        "level's slope {gradient} against advection and friction {rest}"
+    );
+    // The narrow middle holds the water back: the level falls more over the
+    // reach than with the ends' sections alone.
+    let plain = run(sloping(0, 1, 2));
+    assert!(za - zb > 1.2 * (plain.z[0][0] - plain.z[0][1]));
+}
+
+/// A tidal network of three channels, each reach given a middle section
+/// `widths` wide (or none): stepped a day, checking each channel's water
+/// against its time-weighted end flows at every step. The most Newton
+/// iterations any step after the first took.
+fn tidal_three(widths: Option<[f64; 3]>) -> usize {
+    let plain = [sloping(0, 2, 6), sloping(1, 2, 3), sloping(2, 3, 6)];
+    let channels = plain
+        .into_iter()
+        .enumerate()
+        .map(|(k, c)| match widths {
+            Some(w) => with_middles(c, w[k]),
+            None => c,
+        })
+        .collect();
+    let net = Network::new(4, channels, vec![]).unwrap();
+    let mut s = net.at_rest(1.0);
+    let set = Settings {
+        theta: 0.6,
+        tolerance: 1e-9,
+        max_iterations: 40,
+    };
+    let dt = 300.0;
+    let mut f = Forcing::none(4);
+    f.inflow[0] = 50.0;
+    f.inflow[1] = 30.0;
+    let period = 12.42 * 3600.0;
+    let mut most = 0;
+    for i in 1..=288 {
+        let t = dt * f64::from(i);
+        f.stage[3] = Some(1.0 + 0.5 * (2.0 * PI * t / period).sin());
+        let (v_old, q_old) = (net.channel_volumes(&s), s.q.clone());
+        let iterations = net.step(&mut s, dt, &f, &set).unwrap();
+        if i > 1 {
+            most = most.max(iterations);
+        }
+        for (c, (v0, v1)) in v_old.iter().zip(net.channel_volumes(&s)).enumerate() {
+            let m = s.q[c].len() - 1;
+            let through = |q: &[f64]| q[0] - q[m];
+            let want = dt * (set.theta * through(&s.q[c]) + (1.0 - set.theta) * through(&q_old[c]));
+            assert!(
+                (v1 - v0 - want).abs() < 1e-6 * v0.abs().max(1.0),
+                "step {i}, channel {c}: held {} against {want}",
+                v1 - v0
+            );
+        }
+    }
+    most
+}
+
+#[test]
+fn with_middle_sections_each_channels_water_changes_by_its_time_weighted_end_flows() {
+    // As without them: the water a channel holds is counted by the same
+    // quadrature as its continuity (a quarter of each end's area, half the
+    // middle's at the mean level), so over every step it changes by its end
+    // flows weighted theta in time. And Newton settles in as few iterations
+    // as without them, as it does when the middles' slopes are exact.
+    let with = tidal_three(Some([30.0, 80.0, 40.0]));
+    let without = tidal_three(None);
+    assert!(
+        with <= without,
+        "Newton took {with} iterations, {without} without middles"
+    );
 }

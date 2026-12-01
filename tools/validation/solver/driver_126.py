@@ -114,13 +114,17 @@ def network_check(net_t, run_t, d: driver.Driven) -> dict:
     """The driver's network, forcing and start against network.read's."""
     ext_t, ext_d = net_t.node_ids, d.net.node_ids
     bad, worst = 0, 0.0
-    for a, b in zip(net_t.channels, d.net.channels):
+    for k, (a, b) in enumerate(zip(net_t.channels, d.net.channels)):
+        # Its points' sections, then its reaches' middles' (#143).
+        secs_a = a[4] + (net_t.midpoints[k] if net_t.midpoints else [])
+        secs_b = b[4] + (d.net.midpoints[k] if d.net.midpoints else [])
         same = ((ext_t[a[0]], ext_t[a[1]]) == (ext_d[b[0]], ext_d[b[1]]) and abs(a[2] - b[2]) < 1e-9 and a[3] == b[3]
-                and len(a[4]) == len(b[4]) and all(len(x[0]) == len(y[0]) for x, y in zip(a[4], b[4])))
+                and len(a[4]) == len(b[4]) and len(secs_a) == len(secs_b)
+                and all(len(x[0]) == len(y[0]) for x, y in zip(secs_a, secs_b)))
         if not same:
             bad += 1
             continue
-        for sa, sb in zip(a[4], b[4]):
+        for sa, sb in zip(secs_a, secs_b):
             worst = max(worst, max(float(np.max(np.abs(np.array(x) - np.array(y)))) for x, y in zip(sa, sb)))
     pools_same = net_t.pool_names == d.net.pool_names and all(
         np.allclose(a[0][0], b[0][0]) and np.allclose(a[0][1], b[0][1]) and a[2] == b[2]

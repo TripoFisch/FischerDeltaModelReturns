@@ -55,3 +55,10 @@ maxzoom = 15
 
 [guard]
 words = ["Colorado", "Glen Canyon", "Lees Ferry", "Grand Canyon", "Paria"]
+
+# This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from
+# the other regions' since 1 Dec 2026): about 15 seconds a cycle. The nightly
+# runs at 00:05 Arizona time (MST all year).
+[schedule]
+hourly = { minute = 56 }
+nightly = { minute = 5, hours = [7] }

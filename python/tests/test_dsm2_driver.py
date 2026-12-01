@@ -264,11 +264,13 @@ def test_drive_forcing_units_signs_weighting_and_gates(study):
     assert z == pytest.approx([-5 * FT, 0.0, 5 * FT]) and a[1] == pytest.approx(10 * driver.ACRE)
     assert [ids[o[0]] for o in openings] == [2, 1] and openings[1][3] == 0  # the connection, then the gate
     assert openings[0][1] == pytest.approx(1000 * FT * FT) and openings[0][2] == pytest.approx(900 * FT * FT)
-    # The river ("last": each 15-minute value held) over each step, 0.6 at
-    # its end and 0.4 at its start (HYDRO's theta).
+    # The river ("last": each 15-minute value held) at each step's end, as
+    # HYDRO adds a flow at a node; kept at every step's time, the start
+    # first, for the tidefile to weight (#138).
     river = dict((ids[n], s) for n, s in run.inflow)[1]
     q = 100.0 + np.arange(steps + 1) // 3
-    assert river == pytest.approx((0.6 * q[1:] + 0.4 * q[:-1]) * CFS)
+    assert river == pytest.approx(q[1:] * CFS)
+    assert run.qext[:, 0] == pytest.approx(q * CFS)
     # The diversion: signed, a daily period average held through its day.
     assert dict((ids[n], s) for n, s in run.inflow)[2] == pytest.approx([-7.0 * CFS] * steps)
     # The pump straight out of the pond, as the pool's parameter after its gated opening.
@@ -278,6 +280,9 @@ def test_drive_forcing_units_signs_weighting_and_gates(study):
     stamps = 900.0 * np.arange(4)
     want = np.interp(300.0 * np.arange(1, steps + 1), stamps, 3.0 * np.sin(stamps / 3600.0))
     assert tide == pytest.approx(want * FT)
+    # HYDRO's grid (#143): its computational points, and the virtual
+    # section between two of them at their reach's middle.
+    assert all(len(m) == len(c[4]) - 1 for c, m in zip(net.channels, net.midpoints))
     # The start: DWR's levels, linear along each channel.
     zs, qs = run.initial[1][0]
     assert zs == pytest.approx(np.linspace(2.0, 1.0, len(zs)) * FT) and qs[0] == pytest.approx(100 * CFS)
