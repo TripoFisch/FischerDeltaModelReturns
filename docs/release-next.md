@@ -24,7 +24,7 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
 - **Flooded ground and the Cosumnes** (#164, #175):
   - **The ground:** 3DEP's ground was fetched stretched north–south, so banks beside the Delta stood up to 2 km from their levees. It is now fetched true, on 3.3 m cells, and each bank's crest is the lowest way from the ground to the river's mapped water (NHD High Resolution).
   - **New flooded ground:** New Hope Tract and the ground west of Snodgrass Slough join McCormack-Williamson Tract as ground the network can flood. The Cosumnes Preserve's lowlands were tried and taken out: they are the river's floodplain forest, open to Lost Slough, not ground behind banks, and the radar saw almost no water where the model flooded them.
-  - **The Cosumnes:** in our solver it now travels from 6.9 km below Michigan Bar to the Delta, instead of entering as Michigan Bar's flow at once. In March 2024 our level at Benson's Ferry peaked at 3.45 m against the gauge's 3.31 m, where before it read 4.39 m.
+  - **The Cosumnes:** in our solver it now travels from 6.9 km below Michigan Bar to the Delta, instead of entering as Michigan Bar's flow at once. In March 2024 our level at Benson's Ferry, with the Cosumnes carried and the tracts, peaked at 3.33 m against the gauge's 3.31 m, where before it read 4.39 m.
   - **Unchanged:** HYDRO's published flows.
 - **McCormack-Williamson Tract** (#164, #163):
   - Old: on 3DEP's lidar, flown in January 2018, its levees were whole (lowest 3.41 m), so the model kept it dry until a flood topped them, where the radar sees 3.4–4.3 km² of water on every pass.
