@@ -1475,6 +1475,16 @@
    "citation": "California Department of Water Resources (2023). DSM2 2023.01 historical update. California Natural Resources Agency Open Data, dataset DSM2. https://data.cnra.ca.gov/dataset/039928f9-5b4c-47e9-9953-69aa7bf1fd66/resource/440b59d7-a654-444b-8a39-77946fab7f89/download/dsm2_2023.01_historical_update.zip",
    "used": [
     {
+     "file": "tools/validation/backtrace/README.md",
+     "line": 26,
+     "text": "The flows:** DWR's historical DSM2 study, the 2023.01 update for 1990-2021 (ref:dwr2023dsm2input), run by HYDRO as the #169 experiments run it. It includes the barrier, the exports and the pulse flow "
+    },
+    {
+     "file": "tools/validation/backtrace/oltmann_1997.py",
+     "line": 6,
+     "text": "historical update, ref:dwr2023dsm2input, as the #169 experiments run it),"
+    },
+    {
      "file": "tools/validation/checks.toml",
      "line": 143,
      "text": "data = \"USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr"
@@ -9553,6 +9563,21 @@
    "checked": "USGS Publications Warehouse record (ofr98285) and the report's PDF read page by page, its figures read at 300%, 1 Dec 2026",
    "citation": "Oltmann, R. N. (1998). Measured flow and tracer-dye data showing anthropogenic effects on the hydrodynamics of south Sacramento-San Joaquin Delta, California, spring 1996 and 1997. U.S. Geological Survey Open-File Report 98-285. https://doi.org/10.3133/ofr98285",
    "used": [
+    {
+     "file": "tools/validation/backtrace/README.md",
+     "line": 7,
+     "text": "USGS Open-File Report 98-285 (Oltmann 1998, ref:oltmann1998dye) records the release:"
+    },
+    {
+     "file": "tools/validation/backtrace/oltmann_1997.py",
+     "line": 11,
+     "text": "3. The release (oltmann_1997.toml, from ref:oltmann1998dye) carried forward"
+    },
+    {
+     "file": "tools/validation/backtrace/oltmann_1997.toml",
+     "line": 2,
+     "text": "USGS Open-File Report 98-285 (ref:oltmann1998dye), read 1 Dec 2026: the"
+    },
     {
      "file": "tools/validation/checks.toml",
      "line": 143,

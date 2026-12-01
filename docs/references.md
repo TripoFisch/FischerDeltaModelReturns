@@ -625,6 +625,8 @@ Checked: Resource listed in the CNRA dataset's CKAN record (283,413,972 bytes), 
 
 Used in:
 
+- `tools/validation/backtrace/README.md:26`: The flows:** DWR's historical DSM2 study, the 2023.01 update for 1990-2021 (ref:dwr2023dsm2input), run by HYDRO as the #169 experiments run it. It includes the barrier, the exports and the pulse flow 
+- `tools/validation/backtrace/oltmann_1997.py:6`: historical update, ref:dwr2023dsm2input, as the #169 experiments run it),
 - `tools/validation/checks.toml:143`: data = "USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr
 - `tools/validation/history/README.md:27`: Inputs.** DWR's historical inputs for the year: the DSM2 2023.01 historical update, 1990 to 2021 (ref:dwr2023dsm2input). The region's own 2026 set begins in September 2014.
 
@@ -3832,6 +3834,9 @@ Checked: USGS Publications Warehouse record (ofr98285) and the report's PDF read
 
 Used in:
 
+- `tools/validation/backtrace/README.md:7`: USGS Open-File Report 98-285 (Oltmann 1998, ref:oltmann1998dye) records the release:
+- `tools/validation/backtrace/oltmann_1997.py:11`: 3. The release (oltmann_1997.toml, from ref:oltmann1998dye) carried forward
+- `tools/validation/backtrace/oltmann_1997.toml:2`: USGS Open-File Report 98-285 (ref:oltmann1998dye), read 1 Dec 2026: the
 - `tools/validation/checks.toml:143`: data = "USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr
 
 ## openet

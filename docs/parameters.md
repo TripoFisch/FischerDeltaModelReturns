@@ -1492,6 +1492,9 @@ Every number the model is set with: in each region's settings and among the mode
 
 | Where | Constant | Value | Note and source |
 | --- | --- | --- | --- |
+| [python/fdmr_runner/backtrace.py:38](../python/fdmr_runner/backtrace.py#L38) | `DISPERSION` | `50.0` | The viewer's network dispersion, m2/s (ui/src/compute/worker.ts NETWORK_DISPERSION). |
+| [python/fdmr_runner/backtrace.py:40](../python/fdmr_runner/backtrace.py#L40) | `WINDOW_M` | `1000.0` | How near the release place the water traced back counts as there, m. |
+| [python/fdmr_runner/backtrace.py:41](../python/fdmr_runner/backtrace.py#L41) | `EARTH_M` | `6_371_000.0` |  |
 | [python/fdmr_runner/bay.py:55](../python/fdmr_runner/bay.py#L55) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/bay.py:56](../python/fdmr_runner/bay.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/bay.py:58](../python/fdmr_runner/bay.py#L58) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
