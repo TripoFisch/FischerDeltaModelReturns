@@ -23,11 +23,11 @@ read, and the DSS files its rules name:
 
 A flow a rule may set is taken out of the forcing replayed from HYDRO and
 given by the rules instead; until a rule first sets it, it follows its own
-input (HYDRO's instantaneous record of it). HYDRO weights a flow from outside
-in time as its scheme does, theta at the new time and the rest at the old,
-and the replayed forcing is that weighted record; so a rule's flow is handed
-to our solver weighted the same way. The rules speak DSM2's units (feet,
-cubic feet per second); this edge converts.
+input (HYDRO's instantaneous record of it). HYDRO adds a flow at a node at
+the step's new time (hydrolib/netbnd.f90, ApplyBoundaryValues; ref:dsm2),
+and the replayed forcing is that record; so a rule's flow is handed to our
+solver at the step's end too, and recorded so for the tidefile (#138). The
+rules speak DSM2's units (feet, cubic feet per second); this edge converts.
 """
 
 from __future__ import annotations
@@ -342,7 +342,7 @@ def prepare(tidefile: Path, net: Network, run: Run, first: int, tool) -> tuple[N
         names = [_s(x).lower() for x in geo["qext"]["name"]]
         qcol = {n: names.index(n) for n in controlled}
         qext = {n: data["inst qext flow"][:records, j].astype(float) for n, j in qcol.items()}
-        weighted = {n: data["qext flow"][first + 1: first + 1 + run.steps, j].astype(float) for n, j in qcol.items()}
+        given = {n: v[first + 1: first + 1 + run.steps] for n, v in qext.items()}
         qnode = {}
         for r in geo["node_flow_connections"][:]:
             if _s(r["flow_type"]).lower() == "qext":
@@ -354,7 +354,7 @@ def prepare(tidefile: Path, net: Network, run: Run, first: int, tool) -> tuple[N
         if j not in qnode:
             raise oprule.RuleError(f"{name}: a rule sets a flow that is not at a node")
         at[name] = qnode[j]
-    return setup(t, net, run, Inputs(t0, dt, records, qext, weighted, at, dev0, chan_index, lengths, qcol), tool)
+    return setup(t, net, run, Inputs(t0, dt, records, qext, given, at, dev0, chan_index, lengths, qcol), tool)
 
 
 @dataclass
@@ -367,7 +367,7 @@ class Inputs:
     dt: int
     records: int  # rule records, the start first
     qext: dict  # each flow a rule may set: its own input at every record, cfs
-    weighted: dict  # the same over the window's steps, weighted in time as HYDRO applies it, cfs
+    given: dict  # the same over the window's steps, as the replayed forcing gives it at its node (each step's end), cfs
     nodes: dict  # each such flow's node (DWR's number)
     dev0: dict  # each gate's devices' flows at the window's start, m3/s, by gate name
     chan_index: dict  # DWR's channel number -> the network's channel order
@@ -433,11 +433,11 @@ def setup(t: Tables, net: Network, run: Run, inp: Inputs, tool) -> tuple[Network
     op.qext_columns = inp.columns  # each flow's column in the tidefile's external flows
     for name in controlled:
         nd = index[inp.nodes[name]]
-        inflow[nd] = inflow.get(nd, np.zeros(run.steps)) - np.asarray(inp.weighted[name]) * CFS
+        inflow[nd] = inflow.get(nd, np.zeros(run.steps)) - np.asarray(inp.given[name]) * CFS
         op.controlled[name] = nd
 
     net2 = Network(net.nodes, net.channels, pools, [], net.node_ids, net.channel_ids, net.pool_names, [],
-                   list(net.flooded), list(net.flooded_names), list(net.pool_columns))
+                   list(net.flooded), list(net.flooded_names), list(net.pool_columns), list(net.midpoints))
     run2 = Run(run.t0, run.dt, run.steps, run.theta, run.stage, [(nd, s.tolist()) for nd, s in inflow.items()], params,
                (run.initial[0], run.initial[1], el), run.truth_flow, run.truth_stage, run.truth_pool, run.qext)
     specs = {"gates": gates, "pool_gates": pool_gates, "gate_elements": [(n_pools + k, n) for k, n in enumerate(gate_names)],
@@ -462,7 +462,8 @@ def solver(net: Network, run: Run, specs: dict, tolerance: float = 1e-4):
     import fdmr_py
 
     return fdmr_py.SaintVenant(net.nodes, net.channels, net.pools, net.links, net.flooded, run.initial, run.dt, run.steps,
-                               run.theta, tolerance, run.stage, run.inflow, run.params, specs["gates"], specs["pool_gates"])
+                               run.theta, tolerance, run.stage, run.inflow, run.params, specs["gates"], specs["pool_gates"],
+                               midpoints=net.midpoints)
 
 
 def make_rules(op: Operated, water: Water) -> oprule.Rules:
@@ -501,16 +502,14 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points
     With `points`, also every channel's `network.Points`, the start first,
     gathered step by step as 32-bit floats (what a tidefile holds: 14 days
     of the Delta is about 115 MB so, against several GB as Python lists);
-    and `run.qext` becomes a copy in which each flow the rules set is the
-    flow handed to the solver, for the tidefile written from it
-    (tidefile.from_solver)."""
+    and `run.qext` becomes a copy in which each flow the rules set is its
+    value at each step's end, as handed to the solver, for the tidefile
+    written from it (tidefile.from_solver weights it in time, #138)."""
     from .network import points_from
 
     sv = op.sv
     water = OurWater(op, sv)
     op.rules.model = water
-    theta = run.theta
-    before = {name: op.variables[("ext_flow", name)].value for name in op.controlled}
     zs = np.empty((run.steps, len(run.initial[0])))
     qs = np.empty((run.steps, 2 * len(run.initial[1])))
     es: np.ndarray | None = None
@@ -531,10 +530,8 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points
             params += [(p, base + k, v) for k, v in enumerate(op.gate_settings(name))]
         inflow = []
         for name, nd in op.controlled.items():
-            now = op.variables[("ext_flow", name)].value
-            given = (theta * now + (1.0 - theta) * before[name]) * CFS
+            given = op.variables[("ext_flow", name)].value * CFS
             inflow.append((nd, given))
-            before[name] = now
             if points and run.qext is not None:
                 run.qext[i + 1, op.qext_columns[name]] = given
         sv.step(params, inflow)

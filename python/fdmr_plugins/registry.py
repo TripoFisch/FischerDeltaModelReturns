@@ -121,7 +121,9 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                        "California DWR, DSM2 HYDRO (v8.5.1; ref:dsm2), run unchanged on live inputs", "fdmr_plugins.dsm2.study, fdmr_runner.delta"),
                  Maths("saint-venant-preissmann",
                        "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point "
-                       "implicit scheme, solved by Newton's method, with pools, gates (DSM2's weir and pipe laws) operated by "
+                       "implicit scheme, solved by Newton's method, each reach between two points integrated at its ends "
+                       "and, where a section is given there, at its middle, as FOURPT and DSM2's HYDRO integrate theirs (#143), "
+                       "with pools, gates (DSM2's weir and pipe laws) operated by "
                        "the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; "
                        "a network built from open data, #23: fdmr_plugins.open_network); flooded areas in two dimensions "
                        "(#121), and the ground beside the water as one (#125): it takes water only once the level outside is "
@@ -492,6 +494,10 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-math/src/saint_venant/tests.rs::a_backwater_profile_matches_the_gradually_varied_flow_equation",
         "crates/fdmr-math/src/saint_venant/tests.rs::a_tide_in_a_closed_channel_stands_as_linear_theory_says",
         "crates/fdmr-math/src/saint_venant/tests.rs::each_channels_water_changes_by_its_time_weighted_end_flows",
+        "crates/fdmr-math/src/saint_venant/tests.rs::a_steady_reach_balances_fourpts_three_point_momentum",
+        "crates/fdmr-math/src/saint_venant/tests.rs::with_middle_sections_each_channels_water_changes_by_its_time_weighted_end_flows",
+        "python/tests/test_dsm2_network.py::test_hydros_grid_is_its_computational_points_and_its_reaches_middles",
+        "python/tests/test_dsm2_network.py::test_external_flows_are_kept_at_each_records_time",
         "crates/fdmr-math/src/saint_venant/tests.rs::a_river_over_its_bank_floods_the_ground_and_the_flood_downstream_is_lower",
         "crates/fdmr-math/src/shallow2d.rs::the_weir_is_critical_until_drowned_and_continuous_between",
         "crates/fdmr-math/src/shallow2d.rs::ground_behind_a_bank_starts_dry_and_stays_dry_below_its_crest",

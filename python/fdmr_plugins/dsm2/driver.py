@@ -39,9 +39,12 @@ here:
 - **Forcing** (BOUNDARY_STAGE, BOUNDARY_FLOW, SOURCE_FLOW,
   SOURCE_FLOW_RESERVOIR): each series read from its DSS file and taken at
   each step's time as HYDRO takes it (`operate.series_on_steps`), signed,
-  summed at its node or pool; a flow is handed over weighted in time as
-  HYDRO's scheme applies it (theta at the step's end, the rest at its
-  start), a level at the step's end.
+  summed at its node or pool, as HYDRO applies it: a flow at a node and a
+  level at the step's end (hydrolib/netbnd.f90, ApplyBoundaryValues), a
+  flow into a pool weighted in time (theta at the step's end, the rest at
+  its start; hydrolib/reservoirs.f90).
+  Each flow is kept at every step's time (`run.qext`) for the tidefile,
+  which weights it in time as HYDRO's record does (#138).
 - **The start** (CHANNEL_IC, RESERVOIR_IC): DWR's levels and flows, linear
   along each channel between the distances given, as HYDRO starts.
 
@@ -64,7 +67,7 @@ from pathlib import Path
 
 import numpy as np
 
-from fdmr_plugins.tidal_network import Network, Run
+from fdmr_plugins.tidal_network import Network, Run, hydro_grid
 
 from . import inp, operate, sections
 from .fields import interval_s
@@ -376,9 +379,12 @@ def drive(inputs: Inputs, start: int, steps: int, tool) -> Driven:
             node_ids.append(n)
         return index[n]
 
-    channels = []
+    # HYDRO's computational points, and its reaches' middle sections (#143).
+    channels, midpoints = [], []
     for (c, length, n, *_), secs in zip(chans, secs_m):
-        channels.append((node(ends[c][0]), node(ends[c][1]), float(length) * FT, float(n), secs))
+        pts, mid = hydro_grid(secs)
+        channels.append((node(ends[c][0]), node(ends[c][1]), float(length) * FT, float(n), pts))
+        midpoints.append(mid)
 
     # Pools: basins, then openings (DWR's connections, then gates into it), each in table order.
     res_names = [r["NAME"].lower() for r in inputs.rows("RESERVOIR")]
@@ -407,7 +413,7 @@ def drive(inputs: Inputs, start: int, steps: int, tool) -> Driven:
     # Forcing at each step's time.
     times = start + dt * np.arange(steps + 1, dtype=np.int64)
 
-    def weighted(q: np.ndarray) -> np.ndarray:  # a flow over each step, as HYDRO applies it
+    def weighted(q: np.ndarray) -> np.ndarray:  # a flow over each step, as HYDRO applies it to a reservoir
         return theta * q[1:] + (1.0 - theta) * q[:-1]
 
     params: list = []
@@ -425,22 +431,23 @@ def drive(inputs: Inputs, start: int, steps: int, tool) -> Driven:
         params.append((p, k, weighted(q).tolist()))
 
     inflow_by_node: dict = {}
-    inst, weighted_cfs, at = {}, {}, {}
+    inst, given_cfs, at = {}, {}, {}
     controlled = sorted({m.group(1).lower() for _, a, _ in t.rules for m in operate.EXT_FLOW.finditer(a)})
     flows = inputs.rows("BOUNDARY_FLOW") + inputs.rows("SOURCE_FLOW")
     for r in flows:
         q = _series(inputs, r, times, tool, CFS, unstated)
         each[r["NAME"].lower()] = q
         nd = int(r["NODE"])
-        inflow_by_node[nd] = inflow_by_node.get(nd, 0.0) + weighted(q)
+        inflow_by_node[nd] = inflow_by_node.get(nd, 0.0) + q[1:]  # at each step's end, as HYDRO adds it
         name = r["NAME"].lower()
         if name in controlled:  # the rules work in DSM2's units
-            inst[name], weighted_cfs[name], at[name] = q / CFS, weighted(q) / CFS, nd
+            inst[name], given_cfs[name], at[name] = q / CFS, q[1:] / CFS, nd
     missing = set(controlled) - set(inst)
     if missing:
         raise ValueError(f"rules set flows that are not node flows: {sorted(missing)}")
     notes.append(f"{len(flows)} flows at nodes and {len(into_pool)} into pools, read from DWR's DSS files as HYDRO "
-                 "reads them, each over a step weighted in time as HYDRO's scheme applies it")
+                 "reads them, applied as HYDRO's scheme applies them: at a node at each step's end, into a pool "
+                 "weighted in time over the step")
     inflow = [(node(n), s.tolist()) for n, s in inflow_by_node.items()]
     stage = []
     for r in inputs.rows("BOUNDARY_STAGE"):
@@ -482,18 +489,18 @@ def drive(inputs: Inputs, start: int, steps: int, tool) -> Driven:
 
     # HYDRO numbers the flows boundary flows first, then sources at nodes, then into reservoirs,
     # and the reservoirs' openings in the order above: a tidefile written from this run keeps them.
-    # Each flow as given over each step, the start's own value first (as network.read keeps them).
+    # Each flow at each step's time, the start first (as network.read keeps them, #138).
     names = [r["NAME"].lower() for key in ("BOUNDARY_FLOW", "SOURCE_FLOW", "SOURCE_FLOW_RESERVOIR") for r in inputs.rows(key)]
-    qext = np.stack([np.concatenate([each[n][:1], weighted(each[n])]) for n in names], axis=1) if names else None
+    qext = np.stack([each[n] for n in names], axis=1) if names else None
     columns, k = [], 0
     for p in pools:
         columns.append(list(range(k, k + len(p[1]))))
         k += len(p[1])
     net = Network(len(node_ids), channels, [tuple(p) for p in pools], links, node_ids, [c[0] for c in chans], res_names,
-                  gate_names, pool_columns=columns)
+                  gate_names, pool_columns=columns, midpoints=midpoints)
     run = Run(int(start), float(dt), steps, theta, stage, inflow, params, (nz.tolist(), chan_init, el_init), qext=qext)
     ops = operate.Inputs(int(start), dt, steps + 1, {n: inst[n] for n in controlled},
-                         {n: weighted_cfs[n] for n in controlled}, at, {}, chan_index, [float(c[1]) for c in chans],
+                         {n: given_cfs[n] for n in controlled}, at, {}, chan_index, [float(c[1]) for c in chans],
                          {n: names.index(n) for n in controlled})
     net_op, run_op, op, specs = operate.setup(t, net, run, ops, tool)
     return Driven(net, run, net_op, run_op, op, specs, notes, names)

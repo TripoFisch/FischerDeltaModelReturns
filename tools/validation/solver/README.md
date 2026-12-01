@@ -485,3 +485,67 @@ The cycle's checks, HYDRO / ours from the driver, against the gauges (flow every
 | San Joaquin R at Jersey Point | ec | 206.5 / 205.7 | 305.6 / 305.4 | 0.56 / 0.56 | same |
 
 22 of 24 the same, Middle River's net flow 7% better (its mean absolute difference 34.3 to 31.9 m³/s) and Old River at Bacon Island's 5.6% worse (25.2 to 26.6). Old and Middle River together are better (their biases summed, 53.8 m³/s against HYDRO's 55.7), but one check is past the 5% the switch allows, so the published Delta stays on HYDRO and our solver stays the shadow. It is #120's standing Old/Middle River split, our solver's, not the driver's: the driver's run and the tidefile's agree there. The switch is ready as one setting (`dsm2.toml` `flows = "ours"`, `fdmr_plugins.dsm2.ours`: HYDRO writes only the tidefile's layout QUAL and GTM read; a failure falls back to HYDRO's whole run).
+
+## 30 November 2026: #143, Old and Middle River's split: HYDRO's reaches integrated as HYDRO integrates them
+
+**The cause.** Our solver computed on a finer grid than HYDRO, and integrated each reach differently.
+- **HYDRO's grid.** DSM2 makes two virtual cross-sections to each computational reach (`fdmr_plugins.dsm2.sections`), so a channel with n computational points has 2n − 1 virtual sections. In the live tidefile every one of the 551 channels has exactly that.
+- **HYDRO's reaches.** HYDRO integrates each reach's continuity and momentum at quadrature points (FOURPT's method, ref:delong1997fourpt; DSM2's hydrolib/floweq1d.f90, ref:dsm2). It always uses three (common/common_vars.f90; the live tidefile's "Number of quadrature points" is 3):
+  - the reach's two ends, a quarter of the weight each;
+  - its middle, half the weight, at the mean of the ends' levels and flows, in the virtual section there (channel_xsect_tbl.f90 takes the nearest).
+  So the middle sections set half of each reach's stored water, of the area under the level's slope and of its friction. But the middle has no level or flow of its own.
+- **Ours, before.** `network.read` and the DSM2 driver made every virtual section a computational point of our solver: 2,753 points where HYDRO has 1,652. Each had its own level and flow, and each reach's terms were the mean of its two ends'.
+- **Where it shows.** Where a channel's sections change along it, the two count friction and storage differently, and that moves how a shared pull divides between parallel routes. The pumps draw on the south Delta through Old and Middle River. Old River at Bacon Island (channel 106) is a single HYDRO reach, which our solver had split in two.
+- **Ruled out.** HYDRO joins channels at a junction at one level, with the flows summing to nothing (channel_constraints.f90, ForceEqualStreamSurface and ForceSumStreamFlow), as ours does. The gates were replayed in the window below, so their laws play no part.
+
+**What changed.**
+- `fdmr_math::saint_venant::Channel` takes a section at the middle of each reach (`midpoints`). With them, each reach is integrated at three points as HYDRO integrates it. Without them, at its two ends as before.
+- `network.read` and the DSM2 driver give our solver HYDRO's grid (`tidal_network.hydro_grid`):
+  - a point at each of HYDRO's computational points;
+  - the virtual section between two points at their reach's middle.
+- `network.read` starts a window from HYDRO's own level and flow at each computational point. Before, it drew them linearly between each channel's ends.
+- `refine` (#41) puts a refined channel's middle sections among its points.
+
+**The window.** The first week of the live run 20261129T1825Z: its tidefile's first 2,017 records (1–8 August 2026, `126_sample_run.py`), 2,015 steps from HYDRO's state at the start, gates replayed. Net flow over the window (Godin's filter), m³/s, and ours less HYDRO's:
+
+| Channel | HYDRO | Ours, before | On HYDRO's points, ends only | Ours, HYDRO's grid |
+|---|---|---|---|---|
+| Old R at Bacon Island (106) | −130.50 | −129.13 (+1.38) | −135.29 (−4.79) | −130.42 (+0.09) |
+| Middle R (144) | −90.57 | −93.34 (−2.77) | −87.24 (+3.33) | −90.62 (−0.05) |
+| Old R near Byron (90) | −155.56 | −155.42 (+0.13) | −153.80 (+1.76) | −155.55 (+0.00) |
+| San Joaquin R at Jersey Point (83) | 18.01 | 17.42 (−0.59) | 15.53 (−2.48) | 17.92 (−0.09) |
+| Sacramento R at Rio Vista (430) | 337.86 | 337.92 (+0.06) | 335.45 (−2.41) | 337.84 (−0.02) |
+| Threemile Slough (310) | −91.01 | −90.66 (+0.35) | −86.58 (+4.43) | −91.02 (−0.00) |
+| Dutch Slough (274) | −4.44 | −4.30 (+0.14) | −4.15 (+0.29) | −4.36 (+0.08) |
+| Grant Line Canal (213) | 6.78 | 6.78 | 6.77 | 6.78 |
+| Old R near the Delta-Mendota Canal (79) | −0.73 | −0.73 | −0.73 | −0.73 |
+
+The middle column runs on HYDRO's points with the middle sections left out. It splits Old and Middle River the other way, by more. So the split is set by how each reach is integrated, and HYDRO's three points reproduce HYDRO's.
+
+**Every channel end** (1,102), with each flow weighted in time as HYDRO records it:
+
+| Measure | Before | HYDRO's grid |
+|---|---|---|
+| Flow, RMS difference over HYDRO's tidal spread: median, 90th percentile | 1.13%, 4.00% | 0.58%, 2.96% |
+| Level, RMS difference: median, 90th percentile | 1.1 mm, 2.0 mm | 0.7 mm, 1.8 mm |
+| Level, the largest | 7.3 cm (channel 455, Suisun Marsh) | 0.6 cm (channel 492) |
+| Points, and the week's run time | 2,753, 13 s | 1,652, 13 s |
+
+Channel 216's flow differs by 90% of its tidal spread in both runs. Its spread is under 1 m³/s, so it is scored against 1 m³/s.
+
+**#138: external flows at each record's time.** HYDRO takes a flow from outside in two ways:
+- at a node, at the step's new time (hydrolib/netbnd.f90, ApplyBoundaryValues);
+- into a reservoir, weighted theta at the new time and 1 − theta at the old (hydrolib/reservoirs.f90).
+Its "qext flow" record weights each flow so, and "inst qext flow" is the value at the record's time.
+
+Before, `network.read` and the driver handed our solver the weighted record at nodes too, and kept it in `run.qext`. `tidefile.from_solver` then weighted it a second time.
+
+Now:
+- `run.qext` holds each flow at each record's time.
+- A node takes it at the step's end, and a pool takes it weighted.
+- A flow set by DWR's rules is handed over and recorded at the step's end (`operate.simulate`).
+- `from_solver` weights every flow once for "qext flow", and writes the values as they are to "inst qext flow".
+
+Before this, the largest level difference above was 3.5 cm, at channel 185. That is where DWR's island water use switches on and off every few steps (29 November, above). It is now 0.6 cm. The gauged net flows did not move.
+
+**Not yet checked: the gauges.** #143's test is against the gauges over a whole live run (`driver_126.py`, the last 14 days' daily net flows). That needs the runner, with `fdmr_py` built from this branch.
