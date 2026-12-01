@@ -332,6 +332,11 @@ def render_fishing_history(check: dict, snap: dict | None) -> list[str]:
             if q:
                 rows.append([r["name"], what, f"{q.get('samples_with_catch', 0)} samples with it" + (": too few" if q.get("too_few") else ""),
                              *_scored(q.get("against_rule"))])
+        sv = r.get("salvage")
+        if sv:
+            rows.append([r["name"], "met at the export facilities by month, all sizes",
+                         f"{sv['samples_with_catch']} of {sv['samples']} counts, {sv['years'][0]}-{sv['years'][1]}; met in "
+                         f"{len(sv['months_met'])} months" + (": too few" if sv.get("too_few") else ""), *_scored(sv.get("against_rule"))])
         for which in ("salinity_bands", "temperature_bands"):
             for stage, b in r.get(which, {}).items():
                 for g, gg in b["groups"].items():
@@ -367,13 +372,18 @@ def render_survey_wq(check: dict, snap: dict | None) -> list[str]:
     path = ROOT / check["results"]
     if not path.exists():
         return ["Not yet run on the runner: the observation side is built (`observations.py`); the comparison runs where "
-                "the published cycles and hindcasts are kept (its README gives the command)."]
+                "the published cycles and hindcasts are kept, and against the Delta's historical run on DWR's historical "
+                "inputs, 2015-2024 (`historical.py`; its README gives the commands)."]
     res = json.loads(path.read_text(encoding="utf-8"))
-    rows = [[r["kind"], r["quantity"], f"{r['position']} ({r['model_layer']})", r["reach"], *_scored(r)] for r in res.get("by_reach", [])]
+    rows = [[r["kind"], r["quantity"], f"{r['position']} ({r['model_layer']})", r["reach"], *_scored(r), cell(r.get("r2"))]
+            for r in res.get("by_reach", [])]
     out = [f"Made {res['made']}: {res['readings']} readings in the {res['cycles']} cycles' period "
-           f"({' to '.join(res['cycles_period'] or ['none'])}), {res['pairs']} pairs. Modelled less observed, °C and psu.", ""]
+           f"({' to '.join(res['cycles_period'] or ['none'])}), {res['pairs']} pairs. Modelled less observed, °C and psu. "
+           "\"historical\" is the Delta run on DWR's historical inputs (tools/validation/survey_wq/historical.py). "
+           f"The benchmark: MacWilliams et al. 2016 ({linked('ref:macwilliams2016')}), a 3-D model's surface salinity against "
+           "5,542 survey readings over 35 years.", ""]
     if rows:
-        out += table(["Cycle", "Quantity", "Position", "Reach", "n", "Bias", "RMSE", "r", "Willmott d"], rows)
+        out += table(["Cycle", "Quantity", "Position", "Reach", "n", "Bias", "RMSE", "r", "Willmott d", "r²"], rows)
     else:
         out.append("No reading falls in the model's history yet.")
     return out

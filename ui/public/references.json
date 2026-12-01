@@ -339,6 +339,31 @@
    "citation": "Bashevkin, S. M., Nguyen, T. X., Macfarlane, C., Tham, E. J., Mitchell, L., and Khanna, S. (2026). LTMRdata: an R package to integrate data from 10 fish surveys in the San Francisco Estuary, v2.2.1. GitHub, sbashevkin/LTMRdata, commit 3e1b1a3 (18 Sep 2026); its data published as Interagency Ecological Program et al., EDI package edi.1075.1, doi:10.6073/pasta/0cdf7e5e954be1798ab9bf4f23816e83, CC BY 4.0 (the code is GPL-3.0). https://github.com/sbashevkin/LTMRdata",
    "used": [
     {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 10,
+     "text": "LTMRdata, ref:ltmrdata, CC BY 4.0; tools/validation/fish_history, run 30 Nov"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 104,
+     "text": "sub-adults in the Bay, but the fish surveys (ref:ltmrdata, 1959-2026, in the"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 132,
+     "text": "(ref:ltmrdata, 1959-2026, 2,138 samples with one; tools/validation/"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 164,
+     "text": "American, Feather and Delta reaches (ref:ltmrdata, 1959-2026, 174 samples"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 205,
+     "text": "reaches (ref:ltmrdata, 1959-2026, 72 samples with one; tools/validation/"
+    },
+    {
      "file": "tools/validation/checks.toml",
      "line": 219,
      "text": "data = \"IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until"
@@ -365,7 +390,7 @@
     },
     {
      "file": "tools/validation/fish_history/rules_check.py",
-     "line": 8,
+     "line": 10,
      "text": "surveys, ref:ltmrdata, but salvage, which is not a place's catch): the"
     },
     {
@@ -380,7 +405,7 @@
     },
     {
      "file": "tools/validation_doc.py",
-     "line": 361,
+     "line": 366,
      "text": "return {\"ltmrdata-github\": \"ref:ltmrdata\", \"cdfw-cvas\": \"ref:cdfw_cvas\", \"cdfw-bay-study\": \"ref:cdfw_baystudy\","
     }
    ]
@@ -629,17 +654,17 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 111,
-     "text": "Season: angling is year-round (ref:cdfg2001stripedbass, p. 460); no"
+     "line": 127,
+     "text": "Season: angling is year-round (ref:cdfg2001stripedbass, p. 460), and the"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 115,
+     "line": 140,
      "text": "to mid-June, most of it at 16-21 degC (ref:cdfg2001stripedbass, p. 461;"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 120,
+     "line": 145,
      "text": "a year in the bays (ref:hassler1988, p. 7; ref:cdfg2001stripedbass,"
     }
    ]
@@ -683,12 +708,12 @@
     },
     {
      "file": "tools/validation/fish_history/rules_check.py",
-     "line": 13,
+     "line": 20,
      "text": "(ref:cdfw_cvas, 2009-2016): catch (kept and released) per angler-hour and"
     },
     {
      "file": "tools/validation_doc.py",
-     "line": 361,
+     "line": 366,
      "text": "return {\"ltmrdata-github\": \"ref:ltmrdata\", \"cdfw-cvas\": \"ref:cdfw_cvas\", \"cdfw-bay-study\": \"ref:cdfw_baystudy\","
     }
    ]
@@ -705,13 +730,18 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 162,
+     "line": 194,
      "text": "status = \"fished in the rivers in a season and reaches the Fish and Game Commission sets each year (14 CCR 7.40, ref:ccr14_740); in 2026, 16 July to 16 December by reach, 2 fish a day (ref:cdfw2026chi"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 168,
-     "text": "season is closed before 16 July (ref:ccr14_740; ref:cdfw2026chinook):"
+     "line": 201,
+     "text": "ref:cdfw2026chinook): check each year."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 214,
+     "text": "season_last_day = \"12-16\"   # the 2026 season's last day (ref:cdfw2026chinook); later days that month are closed"
     }
    ]
   },
@@ -757,7 +787,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 39,
+     "line": 46,
      "text": "status = \"catch and release only; season closed 1 July to 30 September (California Fish and Game Commission rules for a CESA candidate species, ref:cdfw_sturgeon_regs)\""
     }
    ]
@@ -774,7 +804,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 187,
+     "line": 230,
      "text": "status = \"endangered (federal ESA 1994, California ESA 1989; ref:cdfw_winterrun); may not be taken. Shown so it can be avoided.\""
     }
    ]
@@ -823,7 +853,7 @@
     },
     {
      "file": "tools/validation_doc.py",
-     "line": 361,
+     "line": 366,
      "text": "return {\"ltmrdata-github\": \"ref:ltmrdata\", \"cdfw-cvas\": \"ref:cdfw_cvas\", \"cdfw-bay-study\": \"ref:cdfw_baystudy\","
     }
    ]
@@ -1637,6 +1667,16 @@
      "file": "tools/validation/flooded_ground/network.py",
      "line": 62,
      "text": "INPUTS_END = \"2025-01-01\"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)"
+    },
+    {
+     "file": "tools/validation/survey_wq/README.md",
+     "line": 21,
+     "text": "The historical run: `historical.py` (#184, 1 Dec 2026).** DWR's historical inputs, which the experiments already run (ref:dwr2026dsm2input, September 2014 to December 2024), do meet the surveys. `hist"
+    },
+    {
+     "file": "tools/validation/survey_wq/historical.py",
+     "line": 4,
+     "text": "inputs (ref:dwr2026dsm2input) do: this runs the Delta reach on them, as the"
     }
    ]
   },
@@ -2008,7 +2048,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 134,
+     "line": 159,
      "text": "status = \"introduced 1871, not listed; open all year except where special regulations close it, 25 fish a day (14 CCR 5.65, ref:ccr14_565)\""
     }
    ]
@@ -2025,7 +2065,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 109,
+     "line": 125,
      "text": "status = \"introduced 1879, not listed; open all year except where special regulations close it, 2 fish a day, 18 inches total length at least (14 CCR 5.75, ref:ccr14_575)\""
     },
     {
@@ -2052,7 +2092,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 79,
+     "line": 86,
      "text": "status = \"federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show"
     }
    ]
@@ -2070,13 +2110,13 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 162,
+     "line": 194,
      "text": "status = \"fished in the rivers in a season and reaches the Fish and Game Commission sets each year (14 CCR 7.40, ref:ccr14_740); in 2026, 16 July to 16 December by reach, 2 fish a day (ref:cdfw2026chi"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 168,
-     "text": "season is closed before 16 July (ref:ccr14_740; ref:cdfw2026chinook):"
+     "line": 200,
+     "text": "season is closed before 16 July and after 16 December (ref:ccr14_740;"
     }
    ]
   },
@@ -2128,7 +2168,7 @@
     },
     {
      "file": "tools/validation_doc.py",
-     "line": 362,
+     "line": 367,
      "text": "\"swg21-foodwebs-baystudy\": \"ref:swg21_foodwebs\", \"ceden-tissue\": \"ref:ceden_tissue\"}.get(source, source)"
     }
    ]
@@ -2360,7 +2400,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 83,
+     "line": 90,
      "text": "June-September, present all months (Chapman et al. 2019, ref:chapman2019)."
     }
    ]
@@ -2679,7 +2719,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 88,
+     "line": 95,
      "text": "ref:colborne2022, results, \"Timing and duration of migration\"; read from"
     }
    ]
@@ -2947,7 +2987,7 @@
     },
     {
      "file": "tools/validation_doc.py",
-     "line": 362,
+     "line": 367,
      "text": "\"swg21-foodwebs-baystudy\": \"ref:swg21_foodwebs\", \"ceden-tissue\": \"ref:ceden_tissue\"}.get(source, source)"
     }
    ]
@@ -3807,12 +3847,12 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 167,
+     "line": 199,
      "text": "adults crossed the Delta September to November (ref:hallock1970). The"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 173,
+     "line": 216,
      "text": "degC (ref:hallock1970, p. 25); above 21 degC blocks migration into the San"
     }
    ]
@@ -3859,22 +3899,22 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 116,
+     "line": 141,
      "text": "ref:hassler1988, p. 4); in the Delta mostly at dissolved solids below 200 ppm,"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 117,
+     "line": 142,
      "text": "about 0.2 psu (ref:hassler1988, p. 4). After spawning most go back to San"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 120,
+     "line": 145,
      "text": "a year in the bays (ref:hassler1988, p. 7; ref:cdfg2001stripedbass,"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 121,
+     "line": 146,
      "text": "p. 460). Adults tolerate 0-33 ppt (ref:hassler1988, p. 17). FDMR's reading:"
     }
    ]
@@ -3893,7 +3933,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 42,
+     "line": 49,
      "text": "2007-2023 mean (Hause et al. 2024, ref:hause2024, figure 12, read from the"
     }
    ]
@@ -4024,7 +4064,7 @@
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 62,
+     "line": 69,
      "text": "migration_months = [11, 12, 1, 2, 3, 4, 5]   # fresh water scores higher: the spawning run (Heublein et al. 2017, ref:heublein2017, pp. 12, 26)"
     }
    ]
@@ -4515,7 +4555,7 @@
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 82,
+     "line": 89,
      "text": "ref:kelly2007); in the lower estuary more often February-March and"
     }
    ]
@@ -4839,7 +4879,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 142,
+     "line": 174,
      "text": "peak near 18.5 (ref:leggett1972, abstract); Feather River eggs were found"
     }
    ]
@@ -4978,6 +5018,36 @@
    ]
   },
   {
+   "key": "macwilliams2016",
+   "authors": "MacWilliams, M. L., Bever, A. J., and Foresman, E.",
+   "year": 2016,
+   "title": "3-D simulations of the San Francisco Estuary with subgrid bathymetry to explore long-term trends in salinity distribution and fish abundance",
+   "kind": "paper",
+   "in": "San Francisco Estuary and Watershed Science 14(2), article 3",
+   "url": "https://escholarship.org/uc/item/5qj0k0m6",
+   "doi": "10.15447/sfews.2016v14iss2art3",
+   "note": "The benchmark for the survey-water check (#184): a 3-D model's surface salinity against the salinity measured at 5,542 times and places of the Fall Midwater Trawl, the Summer Townet Survey and the Bay Study, San Pablo Bay through the Delta, over 35 years (abstract). The r squared of 0.963 the owner's search gives for it is not yet read from the paper's text.",
+   "checked": "The abstract on eScholarship read, 1 Dec 2026; the full text not yet",
+   "citation": "MacWilliams, M. L., Bever, A. J., and Foresman, E. (2016). 3-D simulations of the San Francisco Estuary with subgrid bathymetry to explore long-term trends in salinity distribution and fish abundance. San Francisco Estuary and Watershed Science 14(2), article 3. https://doi.org/10.15447/sfews.2016v14iss2art3",
+   "used": [
+    {
+     "file": "tools/validation/survey_wq/README.md",
+     "line": 23,
+     "text": "What it is and is not: it scores the Delta's salinity, on DWR's measured boundaries, in the channels and sloughs between the stations, over ten years; it does not score the live forecast's inputs, and"
+    },
+    {
+     "file": "tools/validation/survey_wq/compare.py",
+     "line": 218,
+     "text": "r squared, the measure MacWilliams et al. 2016 give for the same comparison (ref:macwilliams2016)"
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 383,
+     "text": "f\"The benchmark: MacWilliams et al. 2016 ({linked('ref:macwilliams2016')}), a 3-D model's surface salinity against \""
+    }
+   ]
+  },
+  {
    "key": "mancini1978",
    "authors": "Mancini, J. L.",
    "year": 1978,
@@ -5088,7 +5158,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 53,
+     "line": 60,
      "text": "(McEnroe and Cech 1985, ref:mcenroe1985). Moderate to weak evidence: the"
     }
    ]
@@ -5620,7 +5690,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 79,
+     "line": 86,
      "text": "status = \"federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show"
     }
    ]
@@ -5638,22 +5708,22 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 190,
+     "line": 233,
      "text": "to April (ref:nmfs2014recovery, p. 13 and table 2-1, p. 14). Migrating"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 191,
+     "line": 234,
      "text": "adults' suitable temperature 13.9-19.4 degC (57-67 degF; ref:nmfs2014recovery,"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 199,
+     "line": 242,
      "text": "status = \"threatened (federal ESA, 1999; ref:nmfs2014recovery, p. 30); may not be taken. Shown so it can be avoided.\""
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 202,
+     "line": 245,
      "text": "hold in fresh water until spawning in September (ref:nmfs2014recovery,"
     }
    ]
@@ -7385,7 +7455,7 @@
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 52,
+     "line": 59,
      "text": "et al. 2020, ref:patton2020, results p. 5) and adults tolerating 35 ppt"
     }
    ]
@@ -8020,7 +8090,7 @@
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 68,
+     "line": 75,
      "text": "river flow\" (Schaffter 1997, ref:schaffter1997), and spawning followed"
     }
    ]
@@ -8212,7 +8282,7 @@
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 49,
+     "line": 56,
      "text": "Sellheim et al. 2022 (ref:sellheim2022; fresh < 0.5, low 0.5-2, medium 2-10,"
     }
    ]
@@ -8428,17 +8498,17 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 137,
+     "line": 168,
      "text": "the Clarksburg fyke-trap catches of 1974-1984 (ref:stevens1987, Table 2,"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 143,
+     "line": 175,
      "text": "at 17-24 degC, May to July (ref:stevens1987, p. 69). FDMR's reading: 1 at"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 152,
+     "line": 184,
      "text": "Spawns and is fished in fresh water (ref:stevens1987, p. 67); no salinity"
     }
    ]
@@ -8457,7 +8527,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 12,
+     "line": 19,
      "text": "checked against CDFW's trammel-net sets (ref:stompe2024; method and numbers"
     },
     {
@@ -9857,17 +9927,17 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 166,
+     "line": 198,
      "text": "in the American (ref:williams2006, pp. 117-119, table 6-1). San Joaquin"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 176,
+     "line": 219,
      "text": "(ref:williams2006, p. 117). FDMR's reading, graded rather than a cut-off:"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 204,
+     "line": 247,
      "text": "days' mean above 21 degC killed 20-65% (ref:williams2006, pp. 32, 123)."
     }
    ]

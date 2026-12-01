@@ -1,18 +1,23 @@
 """The sturgeon forecast (issue #19): where, day by day over the cycle's
-forecast, the water the model predicts suits a region's sturgeon.
+forecast, the model predicts the conditions where a region's fish are
+usually found. It says where conditions match, not that they bring the fish
+(#190).
 
 Applies the region's published-evidence rules (regions/<id>/fishing.toml,
 every number with its source) to the cycle just published: each network
 channel's and mesh node's daily mean salinity and temperature, and each
 listed river's daily mean flow at its end. Writes `fishing.json` beside the
-cycle's index (docs/format.md). Fits nothing: the rules are the sources',
-and its rules are checked against survey catches by hand, not fitted to them
-(fishing.toml's validation note; the daily forecast is not yet scored).
+cycle's index (docs/format.md). Fits nothing: the rules are the sources'
+(some months and ranges, since #190, the fish surveys' records, read by
+hand and approved by the owner), and are checked against the surveys by
+tools/validation/fish_history, not fitted at run time (the daily forecast is
+not yet scored).
 
 Per species (each table of fishing.toml with a `kind`) and day:
 - a target species (`kind = "target"`, such as white sturgeon): a score 0-100 for every element of the
   listed reaches: the season (the month's share of catch, `monthly_catch_percent`,
-  or 1 in its `months`; 0 in a closed month) times the salinity band
+  or its factor, `monthly_season`, each over the largest month's, or 1 in its
+  `months`; 0 in a closed month and after `season_last_day`) times the salinity band
   (`salinity_bands`) and the temperature band (`temperature_bands`), each where
   the species has them. A river reach publishes no salinity: its water is fresh
   and is scored as 0 psu. Elements whose temperature is outside the range fish
@@ -73,12 +78,24 @@ salinity_score = band_score
 
 
 def season_of(w: dict, month: int) -> float:
-    """The month's season factor: its share of catch over the largest month's, or 1 in the species' months; 0 when closed."""
+    """The month's season factor: its share of catch over the largest month's
+    (`monthly_catch_percent`), its factor over the largest (`monthly_season`),
+    or 1 in the species' months; 0 when closed."""
     if month in w.get("closed_months", []):
         return 0.0
-    if "monthly_catch_percent" in w:
-        return w["monthly_catch_percent"][month - 1] / max(w["monthly_catch_percent"])
+    for key in ("monthly_catch_percent", "monthly_season"):
+        if key in w:
+            return w[key][month - 1] / max(w[key])
     return 1.0 if month in w["months"] else 0.0
+
+
+def closed_on(w: dict, day: str) -> bool:
+    """Whether the season is closed on a day (YYYY-MM-DD): a closed month, or a
+    day after `season_last_day` (MM-DD) in that day's month."""
+    if int(day[5:7]) in w.get("closed_months", []):
+        return True
+    last = w.get("season_last_day")
+    return bool(last) and day[5:7] == last[:2] and day[5:] > last
 
 
 def element_places(cdir: Path, reach: str) -> list[tuple[float, float]] | None:
@@ -119,9 +136,10 @@ def target(w: dict, cdir: Path, reaches: dict, days: list[str], places: dict) ->
     sp: dict = {"name": w["name"], "status": w["status"], "kind": "target", "days": []}
     for day in days:
         month = int(day[5:7])
-        season = season_of(w, month)
+        closed = closed_on(w, day)
+        season = 0.0 if closed else season_of(w, month)
         migrating = month in w.get("migration_months", [])
-        entry = {"date": day, "season": round(season, 3), "closed": month in w.get("closed_months", []), "reaches": {}, "outside_caught_temperature": {}, "migration": []}
+        entry = {"date": day, "season": round(season, 3), "closed": closed, "reaches": {}, "outside_caught_temperature": {}, "migration": []}
         best = []
         for reach in w["reaches"]:
             if reach not in reaches:
