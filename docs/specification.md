@@ -479,7 +479,7 @@ The library is pure calculation, with nothing about any place in it. Each compon
 | Split between dissolved and particle-bound pollutant | Sediment-bound pollutants in the Delta (#16); metals and pesticides by their partition coefficients (#32); uptake with food, later |
 | Weathering: breakdown with temperature, the evaporation of oils, the oxygen sag, bacteria die-off, skimming and burial (`fate`, #32) | Tracer engine, the substance library |
 | What floats: windage and the waves' Stokes drift on the surface current, stranding on typed shores (#114) | Tracer engine on a mesh |
-| Parcels traced backward in time, the random walk's drift kept (#110) | The exchange at the Golden Gate |
+| Parcels traced backward in time, the random walk's drift kept (#110); through the networks and meshes and across their joins, junctions taken by the flow coming in, to the sea and each inflow (#196) | The exchange at the Golden Gate; "Where did this come from?" in the viewer |
 | Certainty: horizons and fade per reach | Every reach; the display |
 | Quantising and packing fields into the published format | Publisher |
 

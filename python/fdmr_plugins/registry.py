@@ -324,6 +324,15 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
         "particles": [Maths("advection-random-walk", "Parcels carried by the local velocity plus a random step for dispersion",
                             "Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term "
                             "(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)", "crates/fdmr-math parcel.rs, crates/fdmr-compute")],
+        "backtrace": [Maths("parcel-backtrace", "Where did this come from? Parcels released at a place and time and run back "
+                            "on the published flows reversed, through the networks and meshes and across their joins: at a "
+                            "junction up one of the ways water came in, by its flow; out of a pool at the rate water came in; a "
+                            "parcel reaching the sea or an inflow (a river, a drain, a boundary flow, a canal's pumps traced on "
+                            "into the Delta) is booked there. A conservative tracer: decay, settling and uptake are not reversed",
+                            "Backward tracking with the advection reversed and the random walk's drift kept (Anderson 1982, "
+                            "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
+                            "crates/fdmr-compute backtrace.rs, network/backward.rs, mesh/mod.rs step_back_to, region.rs step_back_to; "
+                            "ui/src/compute worker.ts backtrace")],
         "salinity-from-conductance": [Maths("pss-78", "Practical salinity from specific conductance", "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
                                             "crates/fdmr-math salinity.rs")],
         "salinity-from-chloride": [Maths("knudsen-chlorinity", "Salinity from chloride, S = 1.80655 Cl (chlorinity in g/kg; a "
@@ -624,6 +633,14 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-compute/src/mesh/mod.rs::mass_is_conserved_under_spreading",
         "crates/fdmr-compute/src/mesh/mod.rs::an_even_start_stays_even_where_the_diffusivity_varies",
         "crates/fdmr-compute/src/river.rs::mass_balances_with_decay_and_outflow",
+    ),
+    "parcel-backtrace": (
+        "crates/fdmr-compute/src/network/backward.rs::water_traced_back_through_a_confluence_splits_by_the_rivers_flows",
+        "crates/fdmr-compute/src/network/backward.rs::forward_then_back_finds_the_release",
+        "crates/fdmr-compute/src/region.rs::a_cloud_traced_back_from_a_station_finds_its_release_point_and_time",
+        "crates/fdmr-compute/src/region.rs::water_in_the_bay_is_traced_back_through_the_delta_to_its_river",
+        "python/tests/test_exchange.py::test_water_on_the_coast_is_traced_back_across_the_join_into_the_bay",
+        "python/tests/test_exchange.py::test_water_in_the_bay_is_traced_back_out_to_the_sea",
     ),
     "knudsen-chlorinity": ("python/tests/test_network_run.py::test_salinity_from_chloride_is_knudsens",),
     "pss-78": ("crates/fdmr-math/src/salinity.rs::delta_waters_read_sensibly",),

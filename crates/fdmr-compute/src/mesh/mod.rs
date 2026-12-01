@@ -249,6 +249,9 @@ pub struct MeshTracer {
     shown: Part,
     /// Skimming of what floats, 1/s (`set_skim`).
     skim: f64,
+    /// Parcels traced back out by the open sea (`step_back_to`, #196), not
+    /// yet taken (`take_came_from`).
+    came_from: Vec<crate::backtrace::Arrival>,
 }
 
 impl MeshTracer {
@@ -321,6 +324,7 @@ impl MeshTracer {
             handed: Vec::new(),
             shown: Part::Carrier,
             skim: 0.0,
+            came_from: Vec::new(),
         }
     }
 
@@ -1219,16 +1223,55 @@ impl MeshTracer {
                     View::Bed => bed.as_ref().unwrap_or(&now),
                     View::Mean => &now,
                 };
-                let place = self.advance(p.place, dt, here, k, self.time - dt);
+                let end = self.time - dt;
+                let place = self.advance(p.place, dt, here, k, end);
+                // Out by the open sea it came from the sea (#196); by a
+                // handoff edge, from that reach: handed on, as forward.
+                match place {
+                    MeshPlace::Gone(MeshFate::ToSea) => {
+                        self.came_from.push(crate::backtrace::Arrival {
+                            source: crate::backtrace::Source::Sea,
+                            t: end,
+                            mass: p.mass,
+                            tag: p.weathering.visits.tag,
+                        });
+                    }
+                    MeshPlace::Gone(fate @ MeshFate::Handoff { .. }) => {
+                        self.handed.push((fate, p.mass, p.weathering));
+                    }
+                    MeshPlace::In(..) => {}
+                }
                 let left = if matches!(place, MeshPlace::Gone(_)) {
-                    self.time - dt
+                    end
                 } else {
                     f64::NAN
                 };
-                self.parcels[i] = Parcel { place, left, ..p };
+                // Shown from now on, wherever it was released.
+                let born = p.born.min(end);
+                self.parcels[i] = Parcel {
+                    place,
+                    born,
+                    left,
+                    ..p
+                };
             }
             self.time -= dt;
         }
+    }
+
+    /// Parcels traced back out by the open sea since the last call (#196).
+    pub fn take_came_from(&mut self) -> Vec<crate::backtrace::Arrival> {
+        std::mem::take(&mut self.came_from)
+    }
+
+    /// The mass of the parcels in the water, whenever released, kg.
+    #[must_use]
+    pub fn mass_in_water(&self) -> f64 {
+        self.parcels
+            .iter()
+            .filter(|p| matches!(p.place, MeshPlace::In(..)))
+            .map(|p| p.mass)
+            .sum()
     }
 
     /// Each parcel held, in the order released or taken in: where it is (x,

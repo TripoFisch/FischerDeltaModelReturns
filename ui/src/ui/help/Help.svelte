@@ -332,6 +332,7 @@
       {@render entry("slider", t("help_slider_label"), sliderVisual)}
       {@render entry("certainty", t("help_certainty_label"), certaintyVisual)}
       {@render entry("add_pollutant", t("add_pollutant"))}
+      {@render entry("back_trace", t("back_trace"))}
       {@render entry("menu", t("menu_button"))}
     </section>
   {/if}

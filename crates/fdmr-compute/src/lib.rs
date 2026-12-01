@@ -16,6 +16,7 @@
 
 use fdmr_math::rng::Rng;
 
+pub mod backtrace;
 pub mod mesh;
 pub mod network;
 mod particles;

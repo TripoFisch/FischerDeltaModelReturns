@@ -13,10 +13,10 @@
 // parcel belongs to one reach at a time, with its mass, so the total balances.
 
 import init, { Engine, MeshEngine, NetworkEngine, Region, Substance, arrhenius, bacteria_die_off, burial_rate, effective_recovery, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
-import { AHEAD_S, BEHIND_S, DAY, DayFiles, SHOWN_S, held, stores } from "./days";
+import { AHEAD_S, BEHIND_S, DAY, DayFiles, SHOWN_S, dayStart, held, stores } from "./days";
 import { CHANNEL_WINDOW_S, channelTimes, outfallFlows, outfallSaid, type Outfall } from "./outfall";
 import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry, type Waves } from "../compute-interface/format";
-import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Places, Reply, Request, Risk, SubstanceDef, SubstanceFrame, SubstanceLibrary, TimeScales, Words } from "../compute-interface/messages";
+import type { BackLag, BackSource, BackTrace, Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Places, Reply, Request, Risk, SubstanceDef, SubstanceFrame, SubstanceLibrary, TimeScales, Words } from "../compute-interface/messages";
 
 interface MeshRelease {
   triangle: number;
@@ -946,25 +946,7 @@ function build(t: number): void {
       if (r.kd) ne.add_bound_release(r.element, r.fraction, T.length[r.element], r.start, r.duration, r.mass, r.substance, r.parcels, r.kd);
       else ne.add_release(r.element, r.fraction, T.length[r.element], r.start, r.duration, r.mass, r.substance, r.parcels);
     }
-    const owned = index?.handoffs?.filter((h) => h.from === net.id && h.owned && meshes.some((m) => m.id === h.to)).flatMap((h) => h.owned!) ?? [];
-    ne.set_handoff(Uint32Array.from(owned));
-    const cuts = index?.handoffs?.filter((h) => h.from === net.id && h.cuts && meshes.some((m) => m.id === h.to)).flatMap((h) => h.cuts!) ?? [];
-    ne.set_cuts(Uint32Array.from(cuts.map((c) => c.element)), Float64Array.from(cuts.map((c) => c.at)), Uint8Array.from(cuts.map((c) => (c.inside === "down" ? 1 : 0))));
-    // Exports feeding a canal that is loaded carry on into it; the rest leave the model.
-    net.outlets = [];
-    const at: number[] = [];
-    for (const h of index?.handoffs ?? []) {
-      const to = nets.find((n) => n.id === h.to);
-      if (h.from !== net.id || !h.outlets || !to) continue;
-      for (const o of h.outlets) {
-        const i = net.exportAt.get(o.export);
-        const node = to.nodeIndex.get(o.node);
-        if (i === undefined || node === undefined) continue;
-        at.push(i);
-        net.outlets.push({ to: to.id, node });
-      }
-    }
-    ne.set_outlets(Uint32Array.from(at));
+    const { owned, cuts } = joinNetwork(net, ne);
     if (net.banks && library) {
       // Typed banks (#139): what floats strands there, at the lateral mixing of each channel's own n and its banks'.
       ne.set_banks(net.banks.types);
@@ -1028,6 +1010,158 @@ function build(t: number): void {
   for (const m of meshes) m.engine!.seed_flow_particles(Math.round((PARTICLES_PER_KM2 * meshArea(m)) / 1e6));
 }
 
+/** A network engine's joins to the other reaches (index.json `handoffs`): the channels a mesh tracks,
+ * the cuts where one takes over, and the exports that carry on into a loaded canal (`net.outlets`). */
+function joinNetwork(net: Net, ne: NetworkEngine): { owned: number[]; cuts: NonNullable<NonNullable<Index["handoffs"]>[number]["cuts"]> } {
+  const owned = index?.handoffs?.filter((h) => h.from === net.id && h.owned && meshes.some((m) => m.id === h.to)).flatMap((h) => h.owned!) ?? [];
+  ne.set_handoff(Uint32Array.from(owned));
+  const cuts = index?.handoffs?.filter((h) => h.from === net.id && h.cuts && meshes.some((m) => m.id === h.to)).flatMap((h) => h.cuts!) ?? [];
+  ne.set_cuts(Uint32Array.from(cuts.map((c) => c.element)), Float64Array.from(cuts.map((c) => c.at)), Uint8Array.from(cuts.map((c) => (c.inside === "down" ? 1 : 0))));
+  // Exports feeding a canal that is loaded carry on into it; the rest leave the model.
+  net.outlets = [];
+  const at: number[] = [];
+  for (const h of index?.handoffs ?? []) {
+    const to = nets.find((n) => n.id === h.to);
+    if (h.from !== net.id || !h.outlets || !to) continue;
+    for (const o of h.outlets) {
+      const i = net.exportAt.get(o.export);
+      const node = to.nodeIndex.get(o.node);
+      if (i === undefined || node === undefined) continue;
+      at.push(i);
+      net.outlets.push({ to: to.id, node });
+    }
+  }
+  ne.set_outlets(Uint32Array.from(at));
+  return { owned, cuts };
+}
+
+// --- Where did this come from? (#196) ------------------------------------------------------------
+
+/** Parcels traced back from a place (FDMR's choice: shares to within about 1.5% at 95%). */
+const BACK_PARCELS = 4000;
+/** The hours back a trace shows where the water was (the issue's 1, 3, 7 and 14 days, and 6 h). */
+const BACK_LAGS_H = [6, 24, 72, 168, 336];
+
+/** Trace the water at a place at time `r.t` back through the networks and meshes (crates/fdmr-compute
+ * backtrace.rs), on fresh engines of their own built at `r.t` from the published flows, as far back as
+ * `r.days` or the flows go. The engines shown are left as they were. */
+async function backtrace(r: Extract<Request, { type: "backtrace" }>): Promise<BackTrace> {
+  const first = Math.min(...[...nets.map((n) => n.days), ...meshes.map((m) => m.dayNames)].map((d) => (d.length ? dayStart(d[0]) : Infinity)));
+  const from = Math.max(r.t - r.days * DAY, first);
+  const flows = [...nets.flatMap((n) => [n.channels, n.nodeDays, ...(n.linkDays ? [n.linkDays] : [])]), ...meshes.map((m) => m.days)];
+  // Held for these engines alone (not given to those running now), let go at the next rebuild (keepDays).
+  await Promise.all(flows.map((s) => s.want(from - BEHIND_S, r.t + BEHIND_S, false)));
+  const days = (s: DayFiles) => s.all(from - BEHIND_S);
+  const tracer = new Substance(NaN); // a conservative tracer: nothing decays backward
+  const netEngines = new Map<string, NetworkEngine>();
+  for (const net of nets) {
+    const T = net.topo;
+    const ne = new NetworkEngine(T.up, T.down, T.length, T.nodes, T.sea, T.pools, T.linkPool, T.linkNode, r.t, 2031, NETWORK_DISPERSION);
+    for (const b of days(net.channels)) ne.load_channels(b);
+    for (const b of days(net.nodeDays)) ne.load_nodes(b);
+    if (net.linkDays) for (const b of days(net.linkDays)) ne.load_links(b);
+    joinNetwork(net, ne);
+    if (r.network?.id === net.id) ne.add_release(r.network.element, r.network.fraction, T.length[r.network.element], r.t, 0, 1, tracer, BACK_PARCELS);
+    netEngines.set(net.id, ne);
+  }
+  const meshEngines = new Map<string, MeshEngine>();
+  for (const m of meshes) {
+    const me = new MeshEngine(m.x, m.y, m.depth, m.triangles, m.open, m.handoff, m.handoffId, r.t, 2032, MESH_DIFFUSIVITY);
+    if (m.diffusivity) me.set_node_diffusivity(m.diffusivity);
+    for (const b of days(m.days)) me.load_day(b);
+    if (r.mesh?.id === m.id) me.add_release(r.mesh.triangle, r.mesh.w1, r.mesh.w2, r.t, 0, 1, tracer, BACK_PARCELS, 1);
+    meshEngines.set(m.id, me);
+  }
+  const reg = makeRegion(netEngines, meshEngines, false);
+  const netOrder = nets.filter((n) => netEngines.has(n.id));
+  const meshOrder = meshes.filter((m) => meshEngines.has(m.id));
+  const lags: BackLag[] = [];
+  const reachedHours = Math.floor((r.t - from) / 3600);
+  const wanted = BACK_LAGS_H.filter((h) => h < reachedHours);
+  const reply = (done: boolean): BackTrace => ({ type: "backtrace", t: r.t, reach: r.network?.id ?? r.mesh?.id ?? "", parcels: BACK_PARCELS, reachedHours, lags: [...lags], done });
+  const hours = [...wanted, reachedHours];
+  for (const [i, h] of hours.entries()) {
+    reg.step_back_to(r.t - h * 3600);
+    lags.push(backLag(h, reg, netOrder, meshOrder, netEngines, meshEngines, r.t));
+    // Each lag as it is done: the nearest are back in seconds, two weeks of the Bay's tides take longer.
+    if (i < hours.length - 1) post(reply(false));
+  }
+  reg.free();
+  tracer.free();
+  for (const e of [...netEngines.values(), ...meshEngines.values()]) e.free();
+  return reply(true);
+}
+
+/** The water traced back `hours`: where each parcel is, the shares by area and by source, and their sum. */
+function backLag(
+  hours: number, reg: Region, netOrder: Net[], meshOrder: Mesh[],
+  netEngines: Map<string, NetworkEngine>, meshEngines: Map<string, MeshEngine>, t: number,
+): BackLag {
+  const share = new Map<string, BackLag["areas"][number]>();
+  const add = (area: BackLag["areas"][number]["area"], s: number) => {
+    const k = JSON.stringify(area);
+    const o = share.get(k) ?? { area, share: 0 };
+    o.share += s;
+    share.set(k, o);
+  };
+  const each = 1 / BACK_PARCELS;
+  const meshOut: BackLag["meshes"] = [];
+  for (const m of meshOrder) {
+    const f = meshEngines.get(m.id)!.frame([], false);
+    const triangle = f.parcel_triangle, weights = f.parcel_weights;
+    f.free();
+    for (const k of triangle) {
+      const bay = m.mouth?.bays ? m.mouth.bays.of[k] : 0;
+      if (bay > 0 && m.mouth?.bays) add({ bay: m.mouth.bays.names[bay - 1] }, each);
+      else if (m.mouth?.inside[k]) add({ mouth: m.mouth.name }, each);
+      else add(m.mouth ? { reach: m.id, outside: m.mouth.name } : { reach: m.id }, each);
+    }
+    if (triangle.length) meshOut.push({ id: m.id, triangle, weights });
+  }
+  const netOut: BackLag["networks"] = [];
+  for (const n of netOrder) {
+    const f = netEngines.get(n.id)!.frame([], false);
+    const element = f.parcel_element, fraction = f.parcel_fraction;
+    f.free();
+    if (element.length) {
+      add({ reach: n.id }, element.length * each);
+      netOut.push({ id: n.id, element, fraction });
+    }
+  }
+  // Where it came in, so far: grouped by reach and inflow, each with the median time ago.
+  const c = reg.came_from();
+  const idOf = new Map(netOrder.map((n) => [n.id, new Map([...n.nodeIndex.entries()].map(([id, k]) => [k, id]))]));
+  const groups = new Map<string, { src: Omit<BackSource, "share" | "hoursAgo">; mass: number; ago: number[] }>();
+  for (let i = 0; i + 4 < c.length; i += 5) {
+    const [kind, idx, at, when, mass] = [c[i], c[i + 1], c[i + 2], c[i + 3], c[i + 4]];
+    const reach = kind === 0 ? netOrder[idx]?.id ?? "" : meshOrder[idx]?.id ?? "";
+    let src: Omit<BackSource, "share" | "hoursAgo"> = { reach, kind: "sea" };
+    if (at >= 0 && kind === 0) {
+      const n = netOrder[idx];
+      if (at < n.topo.nodes) {
+        const id = idOf.get(n.id)?.get(at);
+        const river = index?.handoffs?.find((h) => h.to === n.id && h.node === id && h.node !== undefined)?.from;
+        src = { reach, kind: "inflow", node: id, ...(river ? { river } : {}) };
+      } else src = { reach, kind: "inflow", pool: n.poolIds[at - n.topo.nodes] };
+    }
+    const k = JSON.stringify(src);
+    const g = groups.get(k) ?? { src, mass: 0, ago: [] };
+    g.mass += mass;
+    g.ago.push((t - when) / 3600);
+    groups.set(k, g);
+  }
+  const sources: BackSource[] = [...groups.values()]
+    .map((g) => ({ ...g.src, share: g.mass, hoursAgo: g.ago.sort((a, b) => a - b)[Math.floor(g.ago.length / 2)] }))
+    .sort((a, b) => b.share - a.share);
+  const mb = reg.mass_balance();
+  const lost = mb.lost_at_join;
+  mb.free();
+  const areas = [...share.values()].sort((a, b) => b.share - a.share);
+  // The mass check: the engine's own sums (parcels in the water, traced to a source, lost at a join).
+  const total = reg.mass_in_water_back() + sources.reduce((s, x) => s + x.share, 0) + lost;
+  return { hours, meshes: meshOut, networks: netOut, areas, sources, lost, total };
+}
+
 /** A mesh's water surface, m²: its triangles' area. */
 function meshArea(m: Mesh): number {
   const { x, y, triangles: t } = m;
@@ -1045,14 +1179,20 @@ function run(to: number): void {
 }
 
 /** The region of the reaches just built: each join of index.json `handoffs`
- * given to it as plain numbers (reaches by the index the region gave them). */
-function makeRegion(): Region {
+ * given to it as plain numbers (reaches by the index the region gave them).
+ * By default the engines running now; or the networks' and meshes' given,
+ * with the rivers or without (a trace backward, #196). */
+function makeRegion(
+  netEngines: Map<string, NetworkEngine> = new Map(nets.filter((n) => n.engine).map((n) => [n.id, n.engine!])),
+  meshEngines: Map<string, MeshEngine> = new Map(meshes.filter((m) => m.engine).map((m) => [m.id, m.engine!])),
+  withRivers = true,
+): Region {
   const r = new Region();
   // Tributaries upstream first (as `lines` is sorted), then the main river.
-  const rivers: [string, Engine][] = [...lines.filter((l) => l.engine).map((l): [string, Engine] => [l.id, l.engine!]), [riverId, engine!]];
+  const rivers: [string, Engine][] = withRivers ? [...lines.filter((l) => l.engine).map((l): [string, Engine] => [l.id, l.engine!]), [riverId, engine!]] : [];
   const riverAt = new Map(rivers.map(([id, e]) => [id, r.add_river(e)]));
-  const netAt = new Map(nets.filter((n) => n.engine).map((n) => [n.id, r.add_network(n.engine!, n.canal)]));
-  const meshAt = new Map(meshes.filter((m) => m.engine).map((m) => [m.id, r.add_mesh(m.engine!)]));
+  const netAt = new Map(nets.filter((n) => netEngines.has(n.id)).map((n) => [n.id, r.add_network(netEngines.get(n.id)!, n.canal)]));
+  const meshAt = new Map(meshes.filter((m) => meshEngines.has(m.id)).map((m) => [m.id, r.add_mesh(meshEngines.get(m.id)!)]));
   const hs = index?.handoffs ?? [];
   // Each river into a network's channel or part way along another river; a
   // handoff to a reach that is not loaded loses what reaches it, on the books.
@@ -1485,6 +1625,9 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         post({ type: "phases", hours: r.hours, rows });
         break;
       }
+      case "backtrace":
+        post(await backtrace(r));
+        break;
       case "view":
         particleView = r.view;
         if (particleView !== 1) await loadViews();
