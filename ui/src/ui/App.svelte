@@ -431,6 +431,8 @@
     part = k;
     engine.send({ type: "part", part: k });
   }
+  /** A flow, m³/s, to two figures below 10 and whole above. */
+  const m3s = (q: number) => (q >= 10 ? Math.round(q).toLocaleString("en-US") : q.toPrecision(2));
   /** An amount in its unit: kg as kg or tonnes, a count in powers of ten. */
   function amountOf(v: number, unit: string): string {
     if (unit === "count") return v > 0 ? `${(v / 10 ** Math.floor(Math.log10(v))).toFixed(1)} × 10^${Math.floor(Math.log10(v))}` : "0";
@@ -1033,6 +1035,9 @@
                 {#if s.skimFrom !== null} · {text.cleanup_skim_from.replace("{when}", fmt(s.skimFrom))}{/if}
                 {#if d.kd_l_kg || d.koc_l_kg} · {s.kd ? text.substance_kd.replace("{kd}", Math.round(s.kd).toLocaleString("en-US")) : text.substance_no_kd}{/if}
               </div>
+              {#if s.outfall}
+                <div class="balance" role="note">{text.substance_outfall_share.replace("{flow}", m3s(s.outfall.flow)).replace("{pct}", s.outfall.channel > 0 ? (100 * s.outfall.flow / s.outfall.channel).toFixed(0) : "∞").replace("{channel}", m3s(s.outfall.channel))}</div>
+              {/if}
               <div class="balance">
                 {text.substance_water}:
                 {Number.isFinite(s.water.temperature) ? `${s.water.temperature.toFixed(1)} °C` : text.substance_temperature_assumed.replace("{t}", String(ready.library?.fallback.temperature_c ?? 20))}{Number.isFinite(s.water.depth) ? `, ${s.water.depth.toFixed(1)} m ${text.substance_deep}` : ""}{Number.isFinite(s.water.speed) ? `, ${s.water.speed.toFixed(2)} m/s` : ""}{Number.isFinite(s.water.salinity) ? `, ${s.water.salinity.toFixed(1)} psu` : ""}
