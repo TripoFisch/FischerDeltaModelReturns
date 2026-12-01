@@ -665,6 +665,8 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-compute/src/region.rs::water_in_the_bay_is_traced_back_through_the_delta_to_its_river",
         "python/tests/test_exchange.py::test_water_on_the_coast_is_traced_back_across_the_join_into_the_bay",
         "python/tests/test_exchange.py::test_water_in_the_bay_is_traced_back_out_to_the_sea",
+        "python/tests/test_backtrace_case.py::test_a_release_carried_forward_is_found_again_tracing_back",
+        "python/tests/test_backtrace_case.py::test_the_case_script_scores_a_known_case",
     ),
     "knudsen-chlorinity": ("python/tests/test_network_run.py::test_salinity_from_chloride_is_knudsens",),
     "pss-78": ("crates/fdmr-math/src/salinity.rs::delta_waters_read_sensibly",),
