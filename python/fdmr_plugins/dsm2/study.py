@@ -157,6 +157,153 @@ class RunSettings:
     # For each named reservoir, a survey's area against level, (m NAVD88, m²),
     # rising: its RESERVOIR_VOL rows below 0 m come from it (#123); none: DWR's.
     reservoir_surveys: Mapping[str, Sequence[tuple[float, float]]] = field(default_factory=dict)
+    # A forebay whose intake gates open when it runs low (`ForebayGuard`, #184); none: DWR's rules only.
+    forebay_guard: ForebayGuard | None = None
+
+
+@dataclass(frozen=True)
+class ForebayGuard:
+    """A forebay's intake gates, opened when it runs low (#184).
+
+    DSM2 takes the water pumped out of Clifton Court Forebay from the
+    measured exports and the water let in from the recorded gate
+    operations, so the two need not balance: DWR names the forebay drying
+    as an error of its own runs (ref:munger2025). DWR's operators set the
+    intake to keep the forebay in its operating range, and DWR's newer gate
+    rules size the opening from the head across the gates for the gates'
+    design flow (ref:munger2025). The guard does that: when the forebay
+    falls below the level at which `open_wet` of its largest area is under
+    water, all of the device's gates open and their height follows the one
+    that passes `design_cfs` at coefficient `coef` and the head across them;
+    above the level at which `back_wet` is, DWR's own rules for the gates'
+    height and count act again. The coefficient is left as DWR's rule set
+    it: DSM2 sets a coefficient once, when its rule acts, so a rule issued
+    again would read it at another time and change it in every run. With
+    `coef` the lowest DWR's rule gives, the gates pass at least the design
+    flow. Height and count follow their series, so DWR's rules on them,
+    issued again, give the same values. The levels come from the run's own
+    volume table: with the surveyed one (#123), the forebay's surveyed bed.
+    The exports are unchanged."""
+
+    reservoir: str
+    gate: str
+    device: str
+    outside: tuple[int, float]  # DWR's channel and distance (ft) just outside the gates
+    open_wet: float
+    back_wet: float
+    design_cfs: float
+    coef: float  # the coefficient the opening is sized with
+
+
+def forebay_guard(cfg: Mapping | None) -> ForebayGuard | None:
+    """A `ForebayGuard` from its table in dsm2.toml, or none."""
+    if not cfg:
+        return None
+    return ForebayGuard(cfg["reservoir"], cfg["gate"], cfg["device"], (int(cfg["outside"][0]), float(cfg["outside"][1])),
+                        float(cfg["open_wet"]), float(cfg["back_wet"]), float(cfg["design_cfs"]), float(cfg["coef"]))
+
+
+def level_at_share(rows: Sequence[tuple[float, float]], share: float) -> float:
+    """The level (ft) at which a RESERVOIR_VOL table's area first reaches
+    `share` of its largest, linear between rows."""
+    target = share * max(a for _, a in rows)
+    for (z0, a0), (z1, a1) in zip(rows, rows[1:]):
+        if a1 >= target > a0:
+            return z0 + (z1 - z0) * (target - a0) / (a1 - a0)
+    return rows[0][0]
+
+
+def guard_rules(g: ForebayGuard, z_open: float, z_back: float, count: float, width: float, sill: float,
+                dwr: Sequence[tuple[str, str, str]]) -> str:
+    """The guard's OPERATING_RULE table: the gates opened below z_open, and
+    DWR's own rules on those settings (`dwr`: name, action, trigger) again above z_back.
+
+    DSM2's gate flow is C n w h sqrt(2 g H) for an opening h below the
+    water (n gates of width w, head H): the opening that passes Q is
+    Q / (C n w sqrt(2 g H)), at most the depth over the sill outside (the
+    gates then stand clear of the water). The head is held at 0.1 ft or more."""
+    out = f"chan_stage(channel={g.outside[0]},dist={g.outside[1]:g})"
+    res = f"res_stage(res={g.reservoir})"
+    h = f"MIN2({g.design_cfs:g}/({g.coef * count * width:g}*SQRT(64.348*MAX2({out}-{res},0.1))),{out}{-sill:+g})"
+    target = f"gate={g.gate},device={g.device}"
+    opened = [("height", f"SET gate_height({target}) TO {h}"),
+              ("count", f"SET gate_nduplicate({target}) TO {count:g}")]
+    lines = ["# The forebay's intake gates opened when it runs low (fdmr, #184; fdmr_plugins.dsm2.study.ForebayGuard).",
+             f"# Opened below {z_open:.3f} ft ({g.open_wet:g} of its largest area under water); DWR's own rules",
+             f"# again above {z_back:.3f} ft ({g.back_wet:g}).",
+             "OPERATING_RULE", "NAME ACTION TRIGGER"]
+    lines += [f'fdmr_guard_open_{n} "{act}" "{res} < {z_open:.3f}"' for n, act in opened]
+    lines += [f'fdmr_guard_back_{k_}  "{act}" "{res} > {z_back:.3f}"' for k_, (_, act, _) in enumerate(dwr)]
+    return "\n".join(lines + ["END"]) + "\n"
+
+
+GUARDED = ("gate_height", "gate_nduplicate")  # settings that follow their series (not gate_coef: set once)
+
+
+def _forebay_guard(settings: RunSettings, run_dir: Path, env_dwr: dict[str, str]) -> dict:
+    """The run's guard (`ForebayGuard`): its rules written to the run folder
+    and added to the main file's OPERATION block; returns what it set."""
+    import re
+
+    g = settings.forebay_guard
+    for main in settings.mains:
+        path = run_dir / main
+        text = path.read_text(encoding="utf-8")
+        if not any(key == "OPERATION" for key, _, _ in inp.blocks(text)):
+            continue
+        rows, device, dwr = [], None, []
+        targets = re.compile(rf"\b({'|'.join(GUARDED)})\s*\(\s*gate\s*=\s*{re.escape(g.gate)}\s*,\s*device\s*=\s*{re.escape(g.device)}\b",
+                             re.IGNORECASE)
+        for f in inp.included(path, env_dwr):
+            for key, header, table in inp.blocks(f.read_text(encoding="utf-8", errors="replace")):
+                up = [x.upper() for x in header]
+                if key == "RESERVOIR_VOL":
+                    rows += [(float(r[1]), float(r[2])) for r in table if len(r) == 3 and r[0].lower() == g.reservoir.lower()]
+                elif key == "GATE_WEIR_DEVICE":
+                    for r in table:
+                        if len(r) == len(up) and r[0].lower() == g.gate.lower() and r[1].lower() == g.device.lower():
+                            device = {c: r[up.index(c)] for c in ("NDUPLICATE", "WIDTH", "ELEV")}
+                elif key == "OPERATING_RULE":
+                    dwr += [tuple(r[:3]) for r in table if len(r) >= 3 and targets.search(r[1])]
+        if not rows:
+            raise ValueError(f"forebay guard: no RESERVOIR_VOL rows for {g.reservoir}")
+        if device is None:
+            raise ValueError(f"forebay guard: no GATE_WEIR_DEVICE {g.device} on gate {g.gate}")
+        rows.sort()
+        z_open, z_back = level_at_share(rows, g.open_wet), level_at_share(rows, g.back_wet)
+        count, width, sill = float(device["NDUPLICATE"]), float(device["WIDTH"]), float(device["ELEV"])
+        rules = run_dir / "forebay_guard.inp"
+        rules.write_text(guard_rules(g, z_open, z_back, count, width, sill, dwr), encoding="utf-8")
+        out, inside, added = [], False, False
+        for line in text.splitlines():
+            s = inp.strip_comment(line).strip().upper()
+            if s == "OPERATION":
+                inside = True
+            elif inside and s == "END" and not added:
+                out.append(f"{rules}    # the forebay guard (fdmr, #184)")
+                inside, added = False, True
+            out.append(line)
+        path.write_text("\n".join(out) + "\n", encoding="utf-8")
+        return {"reservoir": g.reservoir, "gate": g.gate, "open_below_ft": round(z_open, 3), "back_above_ft": round(z_back, 3),
+                "open_wet": g.open_wet, "back_wet": g.back_wet, "design_cfs": g.design_cfs, "gates": count,
+                "width_ft": width, "sill_ft": sill, "dwr_rules_again": [r[0] for r in dwr]}
+    raise ValueError("forebay guard: no main file has an OPERATION block")
+
+
+def forebay_report(tidefile: Path, guard: Mapping) -> dict:
+    """How low the guarded forebay went in a run, from its tidefile: the
+    lowest level (ft) and the hours below the level that opens the gates."""
+    import h5py
+
+    from .fields import interval_s
+
+    with h5py.File(tidefile, "r") as f:
+        names = [(x.decode() if isinstance(x, bytes) else str(x)).strip().lower() for x in f["hydro/geometry/reservoir_names"][:]]
+        ds = f["hydro/data/reservoir height"]
+        z = ds[:, names.index(guard["reservoir"].lower())].astype(float)
+        dt = interval_s(ds.attrs["interval"][0])
+    return {"lowest_ft": round(float(z.min()), 3),
+            "hours_below_open": round(float((z < guard["open_below_ft"]).sum()) * dt / 3600, 2)}
 
 
 def with_reservoir_ratio(text: str, out_ratio: Mapping[str, float]) -> tuple[str, list[dict]]:
@@ -364,6 +511,7 @@ class RunConfig:
     env_run: dict[str, str]  # with the run's own written over them
     files: dict[str, str]  # each replaced setting -> the run's own DSS file for it
     reservoirs: list[dict]  # reservoirs changed (`with_reservoir_ratio`, `with_reservoir_tables`)
+    forebay_guard: dict | None = None  # the guard's levels and rules (`ForebayGuard`), if set
 
 
 @dataclass(frozen=True)
@@ -483,8 +631,9 @@ def rewrite_config(settings: RunSettings, run_dir: Path, start: int, end: int) -
         (run_dir / main).write_text(text, encoding="utf-8")
     reservoirs = (_own_reservoir_grid(settings, run_dir, env_dwr)
                   if settings.reservoir_out_ratio or settings.reservoir_surveys else [])
+    guard = _forebay_guard(settings, run_dir, env_dwr) if settings.forebay_guard else None
     env_run = {**env_dwr, **inp.envvars((run_dir / "config.inp").read_text(encoding="utf-8"))}
-    return RunConfig(env_dwr, env_run, files, reservoirs)
+    return RunConfig(env_dwr, env_run, files, reservoirs, guard)
 
 
 def _own_reservoir_grid(settings: RunSettings, run_dir: Path, env_dwr: dict[str, str]) -> list[dict]:
@@ -624,7 +773,7 @@ def build(settings: RunSettings, run_dir: Path, start: int, end: int, live: Sequ
     if missing:
         raise ValueError(f"live series not used by the study: {missing}")
     return {"live": sorted(used), "reference_year": len(filled), "files": cfg.files, "env": cfg.env_dwr,
-            "reservoirs": cfg.reservoirs,
+            "reservoirs": cfg.reservoirs, "forebay_guard": cfg.forebay_guard,
             "depletion": {"series": len(held), "days": sum(1 for c in change if c != 0.0),
                           "change": change, "start": t0 - DAY}}
 

@@ -20,7 +20,14 @@ usage (on the runner, from a checkout's python/, as fdmr_runner.experiment):
 
 WORK holds each window's DSM2 run folder while it runs (deleted after, a few
 GB each, unless --keep-runs); OUT gets one folder per window, the window's
-end as its name. A window whose index.json exists is not run again.
+end as its name. A window whose index.json exists, made with the same forebay
+guard settings (dsm2.toml's [forebay_guard], #184), is not run again. A window
+whose run fails is logged and left (its run folder kept), and the rest run;
+the exit status is then 1.
+
+Each window's index.json records the forebay guard's levels and how low
+Clifton Court Forebay went (`study.forebay_report`): the hours it spent
+below the level that opens its gates.
 """
 
 from __future__ import annotations
@@ -56,12 +63,25 @@ def stamp_of(t: int) -> str:
     return datetime.fromtimestamp(t, timezone.utc).strftime("%Y%m%dT%H%MZ")
 
 
-def index_for(stamp: str, now: int, reach: str, days: list[str], window: tuple[str, str], spin_up: int, inputs: str) -> dict:
+def index_for(stamp: str, now: int, reach: str, days: list[str], window: tuple[str, str], spin_up: int, inputs: str,
+              guard: dict | None = None) -> dict:
     """The window's index.json: enough of a cycle's for compare.py (docs/format.md)."""
-    return {"cycle": stamp, "now": datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-            "run_kind": "historical", "hindcast": True, "window": list(window), "spin_up_days": spin_up,
-            "inputs": inputs, "made_by": "tools/validation/survey_wq/historical.py",
-            "reaches": [{"id": reach, "kind": "1d-tidal-network", "time": {"days": days}}]}
+    out = {"cycle": stamp, "now": datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+           "run_kind": "historical", "hindcast": True, "window": list(window), "spin_up_days": spin_up,
+           "inputs": inputs, "made_by": "tools/validation/survey_wq/historical.py",
+           "reaches": [{"id": reach, "kind": "1d-tidal-network", "time": {"days": days}}]}
+    if guard:
+        out["forebay_guard"] = guard
+    return out
+
+
+def published(pub: Path, cfg: dict) -> bool:
+    """Whether a window is published, made with the run's forebay guard settings."""
+    f = pub / "index.json"
+    if not f.exists():
+        return False
+    made = json.loads(f.read_text(encoding="utf-8")).get("forebay_guard", {}).get("settings")
+    return made == cfg.get("forebay_guard")
 
 
 def keep_quality_only(folder: Path) -> None:
@@ -78,7 +98,7 @@ def run_window(cfg: dict, window: tuple[str, str], spin_up: int, work: Path, out
     a, b = experiment.midnight(window[0]), experiment.midnight(window[1])
     stamp = stamp_of(b)
     pub = out / stamp
-    if (pub / "index.json").exists():
+    if published(pub, cfg):
         print(f"{window[0]} to {window[1]}: already published in {pub}", flush=True)
         return pub
     t = time.time()
@@ -86,7 +106,7 @@ def run_window(cfg: dict, window: tuple[str, str], spin_up: int, work: Path, out
     run_dir = work / f"run-{stamp}"
     if run_dir.exists():
         shutil.rmtree(run_dir)
-    study.build(s, run_dir, a - spin_up * DAY, b + DAY, [])
+    summary = study.build(s, run_dir, a - spin_up * DAY, b + DAY, [])
     config = run_dir / "config.inp"
     config.write_text(inp.set_envvars(config.read_text(encoding="utf-8"), {"TEMPDIR": str(delta.temp_dir())}), encoding="utf-8")
     with experiment.held(lock):
@@ -94,6 +114,9 @@ def run_window(cfg: dict, window: tuple[str, str], spin_up: int, work: Path, out
         qual = study.run_qual(s, run_dir, "qual_ec.inp")
     files = output.files(run_dir)
     tidefile, ec = files["tidefile"], files["ec"]
+    guard = summary.get("forebay_guard")
+    if guard:
+        guard = {**guard, **study.forebay_report(tidefile, guard), "settings": cfg.get("forebay_guard")}
     if not ec.exists():
         raise RuntimeError(f"{window}: QUAL wrote no EC output ({ec})")
     channels, nodes = grid.load(str(delta.DSM2_ROOT / "inputs" / cfg["grid"]), grid.read_channels(tidefile))
@@ -105,14 +128,15 @@ def run_window(cfg: dict, window: tuple[str, str], spin_up: int, work: Path, out
     (tmp / "geometry" / f"{reach}.json").write_text(json.dumps(grid.geometry(reach, channels, nodes), separators=(",", ":")), encoding="utf-8")
     days = fields.write_days(tidefile, reach, tmp / reach, a, b, qual_file=ec)
     keep_quality_only(tmp / reach)
-    (tmp / "index.json").write_text(json.dumps(index_for(stamp, b, reach, days, window, spin_up, cfg["inputs"]), indent=1), encoding="utf-8")
+    (tmp / "index.json").write_text(json.dumps(index_for(stamp, b, reach, days, window, spin_up, cfg["inputs"], guard), indent=1), encoding="utf-8")
     if pub.exists():
         shutil.rmtree(pub)
     tmp.rename(pub)  # whole or not at all: a window cut short leaves no index.json
     if not keep_run:
         shutil.rmtree(run_dir)
+    low = f"; forebay lowest {guard['lowest_ft']} ft, {guard['hours_below_open']} h below {guard['open_below_ft']} ft" if guard else ""
     print(f"{window[0]} to {window[1]}: hydro {hydro:.0f} s, qual {qual:.0f} s, {len(days)} days, "
-          f"{time.time() - t:.0f} s in all -> {pub}", flush=True)
+          f"{time.time() - t:.0f} s in all{low} -> {pub}", flush=True)
     return pub
 
 
@@ -144,9 +168,16 @@ def main(argv: list[str] | None = None) -> int:
         cfg = {**cfg, "reservoir_tables": flooded.load_surveys(region_dir / surveys)}
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
+    failed = []
     for w in windows(a.start, a.end, a.window_months):
-        run_window(cfg, w, a.spin_up_days, work, out, lock, a.keep_runs)
-    return 0
+        try:
+            run_window(cfg, w, a.spin_up_days, work, out, lock, a.keep_runs)
+        except RuntimeError as e:  # a DSM2 run that fails: logged, its run folder kept, the next window run
+            print(f"{w[0]} to {w[1]}: FAILED: {e}", flush=True)
+            failed.append(w)
+    if failed:
+        print(f"{len(failed)} window(s) failed: {', '.join(f'{x} to {y}' for x, y in failed)}", flush=True)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

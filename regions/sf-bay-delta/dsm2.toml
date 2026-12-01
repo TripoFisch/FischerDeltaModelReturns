@@ -215,6 +215,36 @@ site = "VER"
 duration = "D"
 parameter = "specific_conductance"
 
+# Clifton Court Forebay's intake gates when it runs low (#184; fdmr_plugins.dsm2.study.ForebayGuard).
+# HYDRO takes the water pumped out of the forebay from the measured exports and
+# the water let in from the recorded gate operations, and the two need not
+# balance: DWR names the forebay drying as an error of its own runs
+# (ref:munger2025). DWR's table held 5,182 acre-ft below the surveyed bed
+# (-7.546 ft NAVD88, #123), which took up the difference; on the surveyed table
+# the forebay ran dry at 24:00 on 25 Aug 2019 in the survey-water check's
+# historical run (exports 6,855-7,358 cfs, 23-27 Aug) and HYDRO stopped.
+# DWR's operators set the intake to keep the forebay in its operating range,
+# and DWR's newer rules size the opening for the gates' 12,000 cfs design flow
+# from the head across them (ref:munger2025). So: below the level at which
+# half the forebay's largest area is under water (-4.720 ft on the surveyed
+# table, 993 acre-ft left), all 5 gates open and their height follows the
+# one that passes 12,000 cfs at the head across them, sized with a coefficient
+# of 0.75, the lowest DWR's rule gives (0.75 + 0.8 x the opening over the
+# depth over the sill, oprule_historical_gate.inp): with the coefficient
+# DWR's rule set at the run's start, which the guard leaves alone, the gates
+# pass 12,000 to 24,800 cfs. Above the level at which nine tenths is
+# (-1.446 ft), DWR's own rules for the gates' height and count act again.
+# The exports are unchanged. A run that stays above -4.720 ft is not changed.
+[forebay_guard]
+reservoir = "clifton_court"
+gate = "clifton_court"
+device = "reservoir_gates"
+outside = [232, 0.0]     # where DWR's coefficient rule reads the level outside the gates
+open_wet = 0.5
+back_wet = 0.9
+design_cfs = 12000.0
+coef = 0.75
+
 # Island water use: DWR's Delta Channel Depletion series (per node, daily:
 # diversions, seepage, drainage) come from the reference year. Where 2026 uses
 # more than the reference day (drier), the total follows the net Delta

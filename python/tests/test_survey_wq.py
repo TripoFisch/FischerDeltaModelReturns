@@ -124,6 +124,8 @@ def test_a_historical_window_is_published_whole_with_its_quality_days_only(tmp_p
         run_dir.mkdir(parents=True)
         (run_dir / "config.inp").write_text("ENVVAR\nTEMPDIR x\nEND\n")
         seen["span"] = (start, end)
+        seen["builds"] = seen.get("builds", 0) + 1
+        return {"forebay_guard": {"reservoir": "clifton_court", "open_below_ft": -4.72}}
 
     def write_days(tidefile, reach, out_dir, start, end, qual_file=None):
         out_dir.mkdir(parents=True)
@@ -146,7 +148,8 @@ def test_a_historical_window_is_published_whole_with_its_quality_days_only(tmp_p
     monkeypatch.setattr(grid, "geometry", lambda reach, c, n: {"network": True, "lines": []})
     monkeypatch.setattr(fields, "write_days", write_days)
     monkeypatch.setattr("fdmr_runner.delta.temp_dir", lambda: tmp_path)
-    cfg = {"grid": "g", "reach": "delta", "inputs": "input-x"}
+    monkeypatch.setattr(study, "forebay_report", lambda t, g: {"lowest_ft": -3.1, "hours_below_open": 0.0})
+    cfg = {"grid": "g", "reach": "delta", "inputs": "input-x", "forebay_guard": {"open_wet": 0.5}}
     pub = historical.run_window(cfg, ("2016-01-01", "2016-01-02"), 120, tmp_path / "work", tmp_path / "out", None, False)
     a = experiment.midnight("2016-01-01")
     assert seen["span"] == (a - 120 * 86_400, a + 2 * 86_400)  # from the spin-up to a day past the window
@@ -154,4 +157,13 @@ def test_a_historical_window_is_published_whole_with_its_quality_days_only(tmp_p
     assert ix["run_kind"] == "historical" and ix["reaches"][0]["time"]["days"] == ["2016-01-01"]
     assert sorted(p.name for p in (pub / "delta").iterdir()) == ["2016-01-01.quality.fdf"]
     assert not any(p.name.startswith(".") for p in (tmp_path / "out").iterdir())  # no part-written folder left
+    assert ix["forebay_guard"] == {"reservoir": "clifton_court", "open_below_ft": -4.72, "lowest_ft": -3.1,
+                                   "hours_below_open": 0.0, "settings": {"open_wet": 0.5}}
     assert historical.run_window(cfg, ("2016-01-01", "2016-01-02"), 120, tmp_path / "work", tmp_path / "out", None, False) == pub
+    assert seen["builds"] == 1  # published with the same guard: not run again
+    (run / "out").mkdir(exist_ok=True)
+    for f in ("tide.h5", "ec.h5"):
+        (run / "out" / f).write_text("")
+    historical.run_window({**cfg, "forebay_guard": {"open_wet": 0.4}}, ("2016-01-01", "2016-01-02"), 120,
+                          tmp_path / "work", tmp_path / "out", None, False)
+    assert seen["builds"] == 2  # made with other guard settings (or none, before #184): run again
