@@ -211,26 +211,26 @@ On true ground, with the network's mapped water, the banks stand where the levee
 
 Phase B's dates are its in-water season's end (1 August to 31 October; ref:rwqcb2023mwtphaseb): the documents say only "in 2024".
 
-**McCormack-Williamson Tract on its works, February and March 2025** (`check.py --write`, `results.json`; run in WSL fdmr-dev, 9 min 25 s with the negative check, 61 MB). The tract follows Benson's Ferry's stage through the south-west degrade, within 0.1 m. Its water against the radar's at each pass (the radar's from the runner's run on the lidar's ground):
+**McCormack-Williamson Tract on its works, February and March 2025** (`check.py --write`, `results.json`; levels run in WSL fdmr-dev, 9 min 25 s with the negative check, 61 MB; hits and CSI on the runner with the radar's file, 1 Dec 2026, 9 min, over the tract's 627 cells). The tract follows Benson's Ferry's stage through the south-west degrade, within 0.1 m. Its water against the radar's at each pass (the radar's from the runner's run on the lidar's ground):
 
-| Pass (UTC) | Radar water km² | Model water km² | Model level |
-|---|---|---|---|
-| 2025-01-26 02:00 | 4.07 | 6.17 | 1.85 m |
-| 2025-01-31 02:08 | 3.92 | 5.58 | 1.51 m |
-| 2025-01-31 14:07 | 3.41 | 4.82 | 1.22 m |
-| 2025-02-07 02:00 | 4.27 | 6.26 | 2.50 m |
-| 2025-02-12 02:08 | 4.26 | 6.26 | 2.20 m |
-| 2025-02-12 14:07 | 4.08 | 6.26 | 1.99 m |
-| 2025-02-19 01:59 | 3.93 | 6.26 | 2.51 m |
-| 2025-02-24 02:08 | 4.04 | 6.20 | 1.89 m |
-| 2025-02-24 14:07 | 4.00 | 5.92 | 1.68 m |
-| 2025-03-03 02:00 | 0.00 | 5.75 | 1.58 m |
-| 2025-03-08 02:08 | 3.91 | 5.86 | 1.63 m |
-| 2025-03-08 14:08 | 3.89 | 5.54 | 1.49 m |
-| 2025-03-15 02:00 | 4.15 | 6.13 | 1.80 m |
+| Pass (UTC) | Radar water km² | Model water km² | Model level | Hits | Misses | False alarms | CSI |
+|---|---|---|---|---|---|---|---|
+| 2025-01-26 02:00 | 4.07 | 6.17 | 1.85 m | 408 | 0 | 210 | 0.66 |
+| 2025-01-31 02:08 | 3.92 | 5.58 | 1.51 m | 392 | 1 | 167 | 0.70 |
+| 2025-01-31 14:07 | 3.41 | 4.82 | 1.22 m | 338 | 4 | 145 | 0.69 |
+| 2025-02-07 02:00 | 4.27 | 6.26 | 2.50 m | 428 | 0 | 199 | 0.68 |
+| 2025-02-12 02:08 | 4.26 | 6.26 | 2.20 m | 427 | 0 | 200 | 0.68 |
+| 2025-02-12 14:07 | 4.08 | 6.26 | 1.99 m | 409 | 0 | 218 | 0.65 |
+| 2025-02-19 01:59 | 3.93 | 6.26 | 2.51 m | 394 | 0 | 233 | 0.63 |
+| 2025-02-24 02:08 | 4.04 | 6.20 | 1.89 m | 405 | 0 | 216 | 0.65 |
+| 2025-02-24 14:07 | 4.00 | 5.92 | 1.68 m | 401 | 0 | 192 | 0.68 |
+| 2025-03-03 02:00 | 0.00 | 5.75 | 1.58 m | 0 | 0 | 576 | 0.00 |
+| 2025-03-08 02:08 | 3.91 | 5.86 | 1.63 m | 392 | 0 | 194 | 0.67 |
+| 2025-03-08 14:08 | 3.89 | 5.54 | 1.49 m | 389 | 1 | 166 | 0.70 |
+| 2025-03-15 02:00 | 4.15 | 6.13 | 1.80 m | 416 | 0 | 198 | 0.68 |
 
 - **The tract is water on every pass, as the radar sees it**, where on the lidar's levees it was dry until the flood.
-- **The model has 1.4 to 2.3 km² more water than the radar sees.** DWR's addendum gives about 1,200 acres (4.86 km²) at or below the tract's mean higher high water of 5.1 ft (1.55 m), from cbec's 2022 survey; 3DEP's 2018 cells give 5.70 km² there. The rest lies at the tract's edge, where it may be emergent marsh, which the radar does not count as open water, or ground higher now than in 2018 (the Mokelumne breach's sediment fan, the restoration's fill): not told apart here. Hits, misses and CSI per cell need the radar's file: `check.py --write --water FILE` on the runner.
+- **The model has 1.4 to 2.3 km² more water than the radar sees.** DWR's addendum gives about 1,200 acres (4.86 km²) at or below the tract's mean higher high water of 5.1 ft (1.55 m), from cbec's 2022 survey; 3DEP's 2018 cells give 5.70 km² there. The rest lies at the tract's edge, where it may be emergent marsh, which the radar does not count as open water, or ground higher now than in 2018 (the Mokelumne breach's sediment fan, the restoration's fill): not told apart here. Per cell: at most 4 misses on any pass, 145 to 233 false alarms; CSI 0.63 to 0.70 on every pass but 3 March, where on the lidar's levees it was 0 before the flood.
 - At the peak (3.66 m on 15 February) the east weir and the stage over it fill the whole tract, 17.2 million m³.
 
 **Its tidal pool (#163)** takes the same works (`tidal_pools.toml`): openings at 0.76 m (node 260), 2.13 and 3.87 m (258) and 3.38 m (258, 449), starting at 1.46 m, Benson's Ferry's mean stage over the dry autumn of 2024. Its drawn water is the cells at or below 1.46 m (5.52 km², `pool_water.json`).
