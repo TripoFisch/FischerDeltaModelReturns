@@ -286,11 +286,19 @@ def render_land_drains(check: dict, snap: dict | None) -> list[str]:
         u = r.get("suisun_2018")
         if u:
             sh = u["shares"]
-            suisun.append([law, *(f"{100 * sh[m]['above_2ppt']:.0f}% / {100 * sh[m]['above_9ppt']:.0f}%"
-                                  for m in ("Apr", "May", "Jul")), "yes" if u["within"]["May"] else "no",
-                           "yes" if u["within"]["Apr-Jul"] else "no"])
+            def pct(m):
+                a, b = sh[m]["above_2ppt"], sh[m]["above_9ppt"]
+                return "not judged" if a is None else f"{100 * a:.0f}% / {100 * b:.0f}%"
+
+            def yes(v):
+                return "–" if v is None else "yes" if v else "no"
+
+            suisun.append([law, *(pct(m) for m in ("Apr", "May", "Jul")), yes(u["within"]["May"]),
+                           yes(u["within"]["Apr-Jul"])])
     head = ["Law", "n", "Bias", "RMSE", "r", "KGE", "Willmott d", "Measured mean", "Modelled mean"]
-    out = [f"Scored {res.get('made', '')} on the experiments' as-built runs. uS/cm.", "",
+    on = ("on each experiment's judged days (the channels' first months, still filling with salt, left out)"
+          if res.get("days") == "judged" else "on every day of the runs")
+    out = [f"Scored {res.get('made', '')} on the experiments' as-built runs, {on}. uS/cm.", "",
            *([res["note"], ""] if res.get("note") else []),
            "**Same days** (Mayberry Farms, Sherman Island, 2014-15; Arbor Road, 2022-23): each sample against that day's drain.", "",
            *table(head, same), "",

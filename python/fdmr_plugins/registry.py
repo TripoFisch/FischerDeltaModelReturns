@@ -159,10 +159,12 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                        "Each land unit (the land draining to a node) a block of its own (#128): its root zone a "
                                        "well-mixed store of water, its area times its land type's available water times root "
                                        "depth; what it takes brings salt in at the node's concentration, its drain carries the "
-                                       "store's, evaporation leaves the salt behind; from the drain's given salinity",
+                                       "store's, evaporation leaves the salt behind; from the drain's given salinity. "
+                                       "Optionally (soil-store+<source>, #191) the salt the land adds itself, per land type "
+                                       "and soil per area per year: groundwater, fertilizer, peat",
                                        "Areas, soils and node shares, available water and root depths from DWR's DeltaCD and "
                                        "DETAW (ref:dwr_deltacd); the balance Rath, Hutton and Roy 2025 enforce by passes "
-                                       "(ref:rath2025salt), here in the step",
+                                       "(ref:rath2025salt), here in the step; the land's own salt as land.toml sources it",
                                        "fdmr_plugins.transport.land, regions/<id>/land.toml, tools/land_units.py")],
         "temperature": [Maths("dsm2-qual-heat", "QUAL's surface heat budget for every channel under the region's weather",
                               "California DWR, DSM2 QUAL (heat; ref:dsm2)", "fdmr_plugins.dsm2.temperature")],
@@ -529,6 +531,11 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_transport.py::test_a_soil_store_returns_what_it_takes_over_its_own_time",
         "python/tests/test_transport.py::test_a_soil_store_holds_a_dry_seasons_salt_for_the_wet_season",
         "python/tests/test_transport.py::test_the_regions_land_units_have_a_store_each",
+        "python/tests/test_transport.py::test_the_lands_own_salt_lifts_the_store_by_its_rate_over_the_drain",
+        "python/tests/test_transport.py::test_a_land_types_salt_sources_are_per_area_per_year",
+        "python/tests/test_transport.py::test_a_soil_store_can_start_where_a_pass_before_ended",
+        "python/tests/test_transport.py::test_the_regions_land_types_give_their_own_salt_with_sources",
+        "check: delta-land-drains (tools/validation/land_drains/drains_128.py)",
     ),
     "dsm2-qual-heat": (
         "python/tests/test_dsm2.py::test_temperature_study_gives_every_inflow_a_series",

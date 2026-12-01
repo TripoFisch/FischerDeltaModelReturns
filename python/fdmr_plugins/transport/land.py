@@ -36,7 +36,10 @@ returned water carries:
   the drain's given salinity. The unit's water (evapotranspiration, rain,
   leaching water, groundwater) is in the flows the region's inputs give it
   (DWR's DCD, ref:dwr_deltacd); the store holds its size, as a root zone
-  wetted back to field capacity does.
+  wetted back to field capacity does. Optionally (#191) the land adds salt of
+  its own, per land type and soil per area per year (`load_sources`:
+  groundwater the land draws up, fertilizer, peat), named with the law as
+  "soil-store+groundwater"; and a store can start where a run before ended.
 
 A region's land units and land types are in `regions/<id>/land.toml`, the
 units' areas per node in `regions/<id>/land_units.json` (docs/contract.md,
@@ -86,24 +89,39 @@ class SoilStore:
     """The `soil-store` law: each land unit's root zone a well-mixed store of
     `store_m3` water, stepped with the network."""
 
-    def __init__(self, store_m3: np.ndarray, dt: float) -> None:
+    def __init__(self, store_m3: np.ndarray, dt: float, source: np.ndarray | None = None,
+                 start: np.ndarray | None = None) -> None:
         self.w = np.asarray(store_m3, dtype=float)
         self.s: np.ndarray | None = None  # salt held (store x concentration), set at the first step
+        # Where each store starts: the drain's given salinity at the first step, or a concentration per
+        # unit, such as where a pass before ended (#191: the Delta's stores hold their water four to
+        # thirteen months, so a year's run from the given salinity has not reached its own level). NaN: given.
+        self.start = None if start is None else np.asarray(start, dtype=float)
         self.dt = dt
+        # The salt the land adds itself (#191), per unit, in concentration x m3 per second: its
+        # land types' sources (`load_sources`) over its area. None adds nothing.
+        self.source = np.zeros(self.w.size) if source is None else np.asarray(source, dtype=float)
         self.taken = np.zeros(self.w.size)  # salt taken and returned over the run, for the record
         self.returned = np.zeros(self.w.size)
+        self.added = np.zeros(self.w.size)  # the land's own salt, for the record
 
     def conc(self, given_conc: np.ndarray, taken_flow: np.ndarray, node_conc: np.ndarray,
              returned_flow: np.ndarray) -> np.ndarray:
         """This step's drain concentration per unit (as SaltBalance.conc): the
-        store's, which then takes in the step's salt and gives up the drain's."""
+        store's, which then takes in the step's salt and the land's own, and
+        gives up the drain's."""
         if self.s is None:
-            self.s = self.w * np.asarray(given_conc, dtype=float)  # from the drain's given salinity
+            c0 = np.asarray(given_conc, dtype=float)  # from the drain's given salinity
+            if self.start is not None:
+                c0 = np.where(np.isnan(self.start), c0, self.start)
+            self.s = self.w * c0
         r = np.maximum(returned_flow, 0.0) * self.dt
         c = self.s / np.maximum(self.w, r)  # a drain larger than its store in one step empties it, no more
         into = np.maximum(taken_flow, 0.0) * node_conc * self.dt
-        self.s = np.maximum(self.s + into - r * c, 0.0)
+        own = self.source * self.dt
+        self.s = np.maximum(self.s + into + own - r * c, 0.0)
         self.taken += into
+        self.added += own
         self.returned += r * c
         return c
 
@@ -114,6 +132,81 @@ class SoilStore:
 
 
 ACRE_M2 = 4046.8564224
+YEAR_S = 365.25 * 86_400.0
+
+
+def parse_law(spec: str) -> tuple[str, tuple[str, ...]]:
+    """A land law as the experiments name it: the law, and for `soil-store`
+    the land's own salt sources joined with "+" (#191), such as
+    "soil-store+groundwater+peat"; "soil-store+all" takes every source the
+    region's types give."""
+    law, *names = spec.split("+")
+    if law not in LAWS:
+        raise ValueError(f"no land-return law {law!r}")
+    if names and law != "soil-store":
+        raise ValueError(f"only the soil-store law takes the land's own salt ({spec!r})")
+    return law, tuple(names)
+
+
+def _rate(src: dict, soil: str, tds_per_ec: float | None) -> float:
+    """One salt source's rate on one soil, in concentration x m of water per
+    second (uS/cm x m3 per m2 per s): a `rate` per area per year, or the
+    `water` that brings it (m per year) times its `conc`."""
+    def ec(v: dict) -> float:
+        if v["unit"] in ("uS/cm", "uS/cm m/yr"):
+            return v["value"]
+        if v["unit"] in ("mg/L", "g/m2/yr"):  # dissolved salt by mass, as conductance
+            if not tds_per_ec:
+                raise ValueError("a salt source by mass needs the region's [salt] tds_per_ec")
+            return v["value"] / tds_per_ec
+        raise ValueError(f"a salt source in {v['unit']!r}")
+
+    if "rate" in src:
+        v = src["rate"].get(soil)
+        return 0.0 if v is None else ec(v) / YEAR_S
+    w, c = src["water"].get(soil), src["conc"].get(soil)
+    if w is None or c is None:
+        return 0.0
+    if w["unit"] != "m/yr":
+        raise ValueError(f"a source's water in {w['unit']!r}, not m/yr")
+    return w["value"] * ec(c) / YEAR_S
+
+
+def source_rates(region_dir: Path) -> dict[str, dict[str, dict[str, float]]]:
+    """The salt each land type adds itself (`land.toml`, its `salt_source`
+    tables, #191): {type: {source: {soil: uS/cm x m3 per m2 per s}}}."""
+    p = Path(region_dir) / "land.toml"
+    if not p.exists():
+        return {}
+    doc = tomllib.loads(p.read_text(encoding="utf-8"))
+    k = doc.get("salt", {}).get("tds_per_ec")
+    tds_per_ec = k["value"] if k else None
+    out: dict = {}
+    for t in doc.get("land_type", []):
+        soils = set(t["available_water"]) & set(t["root_depth"])
+        out[t["type"]] = {name: {soil: _rate(src, soil, tds_per_ec) for soil in soils}
+                          for name, src in t.get("salt_source", {}).items()}
+    return out
+
+
+def load_sources(region_dir: Path, names: tuple[str, ...] | list[str]) -> dict[int, float]:
+    """Each land unit's own salt, in concentration x m3 per second, by the node
+    it drains to: its area of each land type and soil times the type's
+    sources named (all of them for "all"). A source a type does not give adds
+    nothing there; a name no type gives is an error."""
+    rates = source_rates(region_dir)
+    given = {n for by in rates.values() for n in by}
+    want = given if "all" in names else set(names)
+    if want - given:
+        raise ValueError(f"no land type gives the salt source(s) {sorted(want - given)}")
+    p = Path(region_dir) / "land_units.json"
+    if not want or not p.exists():
+        return {}
+    out: dict[int, float] = {}
+    for node, by_type in json.loads(p.read_text(encoding="utf-8"))["units"].items():
+        out[int(node)] = sum(m2 * rates.get(t, {}).get(n, {}).get(soil, 0.0)
+                             for t, soils in by_type.items() for soil, m2 in soils.items() for n in want)
+    return out
 
 
 def load_types(region_dir: Path) -> dict[str, dict]:
