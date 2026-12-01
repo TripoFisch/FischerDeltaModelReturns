@@ -16,11 +16,9 @@
 # The ground: USGS 3DEP's bare earth (fdmr_runner.ground_build GROUND).
 ground = "usgs3dep"
 # The network's water (#164): USGS NHD High Resolution's open water, drawn as
-# outlines (rivers, canals, lakes; fdmr_plugins.flooded.ground MAPPED_WATER),
-# the pieces reaching DWR's channels. A bank's crest is the highest 3DEP ground
-# between the area and that water. DWR's schematic channel lines lie up to
-# about 150 m off their water, over tracts' own ground in places, so the water
-# is not taken from them (tools/validation/flooded_ground/README.md).
+# outlines (rivers, canals, lakes; fdmr_runner.ground_build WATER), the pieces
+# lying within 50 m of DWR's channel lines. A bank's crest is the lowest way
+# over 3DEP's ground from the area to that water (tools/validation/flooded_ground/README.md).
 water = "nhd"
 # m NAVD88: the level DWR's channel widths are read at when built from the
 # study's sections (--study): Benson's Ferry's mean stage over the dry autumn

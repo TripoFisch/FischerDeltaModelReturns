@@ -35,7 +35,8 @@ import numpy as np
 
 KX, KY = 87_700.0, 111_000.0  # m per degree of longitude and latitude at 38 N
 DROP_M = 0.5  # m: water lies at least this below the bank passed to reach it (FDMR's choice)
-NEAR_M = 250.0  # m: water past a bank belongs to a channel whose mapped water is within this (FDMR's choice: DWR's grid lines lie up to about 150 m off their channels)
+NEAR_M = 250.0  # m: water past a bank belongs to a channel whose mapped water is within this (FDMR's choice for #125's rule, which took DWR's lines as up to 150 m off their channels: that was 3DEP's stretched ground, #164)
+ON_LINE_M = 50.0  # m: mapped water is the network's where a piece of it lies this near a channel's line (FDMR's choice: on true ground DWR's lines lie on their water; a pond inside a levee 80 m from the line is not the network's)
 INTO_WATER_M = 30.0  # m: a bank's walk goes this far into the mapped water before its crest is taken (FDMR's choice: about three 11 m ground cells, as a mapped outline may cover a levee's water side or crest)
 WEST, EAST, SOUTH, NORTH = 0, 1, 2, 3
 
@@ -402,7 +403,7 @@ def water_mask(ground: Ground, polygons: list) -> np.ndarray:
     return out
 
 
-def network_water(ground: Ground, mapped: np.ndarray, channels: list, near_m: float = NEAR_M) -> np.ndarray:
+def network_water(ground: Ground, mapped: np.ndarray, channels: list, near_m: float = ON_LINE_M) -> np.ndarray:
     """The mapped water that is the network's: each joined piece of
     `mapped` (cells touching side or corner) with a cell within `near_m` of a
     channel's line. A ditch inside a tract, cut off from the river by its
@@ -543,16 +544,16 @@ def ground_block(ground: Ground, area: np.ndarray, channels: list, dx: float, ma
                         break
                     if wet is not None:
                         # The crest is the lowest way across the bank (#164): of the lines of
-                        # ground cells that reach the water, the lowest of each one's highest
-                        # ground. A gap narrower than the face, such as a breach, is so taken
+                        # ground cells from the area's own ground to the water, the lowest of
+                        # each one's highest ground. A gap narrower than the face, such as a breach, is so taken
                         # as the face's own width; a bank on a slant is crossed by each line.
                         # Each line is followed INTO_WATER_M into the water, since a mapped
                         # outline can cover a levee's water side or its crest.
                         for k, ((r, c), ok) in enumerate(zip(strip_all, inside)):
-                            if ok and np.isfinite(zs[r, c]) and not (path_top[k] == -np.inf and wet[r, c]):
+                            if path_top[k] == -np.inf and not (ok and ar[r, c] and np.isfinite(zs[r, c])):
+                                path_top[k] = np.nan  # a line not starting on the area's own ground is not one of its ways out
+                            elif ok and np.isfinite(zs[r, c]):
                                 path_top[k] = max(path_top[k], zs[r, c])
-                            elif path_top[k] == -np.inf:
-                                path_top[k] = np.nan  # a line starting on the water crosses no bank: not one
                         on = [(r, c) for r, c in strip if wet[r, c] and not ar[r, c]]
                         if into is None and 2 * len(on) > len(strip):
                             into, hit = into_steps, on[len(on) // 2]
@@ -589,8 +590,9 @@ def ground_block(ground: Ground, area: np.ndarray, channels: list, dx: float, ma
     crests = [c for _, _, cs in found for c in cs]
     label = f"{name}: " if name else ""
     to_water = "the network's mapped water" if wet is not None else "the river"
+    rule = "the lowest way over the ground from each face to" if wet is not None else "the highest ground between each face and"
     banks = (f"{label}{opened} faces on banks to {len(found)} nodes, crests {min(crests):.2f} to {max(crests):.2f} m, "
-             f"the highest ground between each face and {to_water}; {closed} edge faces closed") if crests else \
+             f"{rule} {to_water}; {closed} edge faces closed") if crests else \
         f"{label}no bank faces {to_water} within {reach_m:.0f} m"
     assumptions = [
         f"{label}{int(cells_in.sum())} cells of {dx_m:.0f} m, each bed the mean of its ground",

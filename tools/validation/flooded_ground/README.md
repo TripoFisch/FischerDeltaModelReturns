@@ -18,11 +18,19 @@ In 1.0 the map draws land below the water's level as flooded, but the model does
 ## The ground (region data)
 
 Each area is listed in `regions/<id>/ground.toml` and built by `python -m fdmr_runner.ground_build` into `regions/<id>/ground/<name>.json`:
-- **The area:** the ground joined to a seed below a level `top`, without crossing a channel, from USGS 3DEP's bare earth (ref:usgs3dep_image) on cells of about 11 m.
+- **The ground:** USGS 3DEP's bare earth (ref:usgs3dep_image) on cells of about 3.3 m (`ground_build.CELL_DEG`). A levee's crest is a few metres wide: on 11 m cells four of New Hope Tract's crests read 0.8 to 1.4 m below 3DEP's own at 1 m, on 3.3 m cells within 0.05 m (30 Nov 2026).
+- **The network's water (#164):** the open water USGS NHD High Resolution draws as outlines (ref:nhd; rivers, canals, bays, lakes, reservoirs; not its inundation areas or marshes), the pieces of it lying within 50 m of DWR's channel lines (on true ground the lines lie on their water). A ditch or pond inside a tract, cut off by its levee, is not the network's. The Rhine-Meuse would take TOP10NL's water (`ground.toml` `water`).
+- **The area:** the ground joined to a seed below a level `top`, without crossing the network's water.
 - **Its cells:** about 100 m, each bed the mean of the area's ground in it.
-- **Its banks:** from each edge face, the walk goes outward to water, which is ground outside the area at least 0.5 m below the bank passed, with a channel's mapped water within 250 m. The highest ground passed is the crest. The face takes the nearer end node of that channel.
-  - DWR's grid lines lie up to about 150 m off their channels here (channel 335 runs inside McCormack-Williamson Tract's levee), so the water is found on the ground, not at the line.
+- **Its banks:** from each edge face, the walk goes outward until most of a step is the network's water, and on 30 m (`INTO_WATER_M`), since an outline can cover a levee's water side. The crest is the lowest way across: of the lines of ground cells running from the area's own ground to the water, the lowest of each line's highest ground. A breach narrower than the face is so taken as the face's width. The face takes the nearer end node of the channel nearest that water.
 - **Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras).
+
+**Why the banks were wrong in #125: 3DEP's ground was stretched north-south.** The 3DEP image service keeps its pixels square in degrees. Asked for cells square on the ground (longer east-west than north-south in degrees), it widened the box north-south about its middle and handed back other ground. Each row came from a place off by about a fifth of its distance from the grid's middle (1 - cos 38°, the cells' east-west over north-south in degrees): 40 rows off at 200 rows from the middle of a 1700-row grid, measured, and 180 rows (2 km of 11 m cells) at its edges. McCormack-Williamson Tract's block of #125 was built on a grid of 1100 rows: the South Mokelumne's levees at 38.215 N stood 1.3 km east of where a small request centred on them puts them. So:
+- "DWR's grid lines lie up to about 150 m off their channels" was this error: on correct ground DWR's lines and NHD's water both lie on the rivers;
+- New Hope Tract's crests of 0.02 to 0.49 m and the -1.7 m crest south of it were ground beside the levees read as banks;
+- the "lowered north-east corner" of McCormack-Williamson Tract was such ground too.
+
+`fdmr_adapters.usgs3dep` now asks on cells square in degrees and takes the rows onto the cells asked for. The flood map's land (`regions/sf-bay-delta/flood_land.json`, `fdmr_runner.flood_build land`) was fetched the same way and must be rebuilt.
 
 **McCormack-Williamson Tract** (the first area), between the Mokelumne below the Cosumnes and Snodgrass Slough:
 - 439 cells of 100 m, 4.4 km² of ground at 0 to 1.8 m NAVD88;
