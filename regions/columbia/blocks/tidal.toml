@@ -1,0 +1,83 @@
+# The tidal Columbia and Willamette, Bonneville Dam and Willamette Falls to the sea: a tidal network (region.toml, reach tidal).
+# Our own solver on a network built from open data (tidal.toml, tidal.json), run every cycle
+# (fdmr_runner.network_run). Block descriptor (docs/contract.md, section 1).
+
+[block]
+id = "tidal"
+type = "tidal-network"
+contract = "0.1"
+dims = 1
+reach = "tidal"
+
+[block.laws]
+flow = "saint-venant-preissmann"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
+sections = { file = "tidal.json", source = "ref:ncei_cudem", note = "each channel's line and its cross-sections, built by fdmr_runner.network_build" }
+manning = { file = "tidal.toml", at = "network.manning", source = "regions/rhine-meuse/tidal.toml", note = "the Rhine-Meuse's fitted value, carried over unchanged as a held-out test" }
+certainty = { file = "region.toml", at = "reaches[id=tidal].certainty", source = "docs/specification.md", note = "set by hand (specification 8.2)" }
+
+# Ports. Every join is one-way today: the side the water leaves takes-level, the side
+# it enters takes-flow, and no level is handed back (docs/contract.md, section 9).
+
+[[block.port]]
+id = "sea"
+joins = "boundary:tide:noaa-9440581"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level"]
+note = "Cape Disappointment: its measured level on NAVD88, then its tide prediction moved by the day before's residual."
+
+[[block.port]]
+id = "bonneville"
+joins = "boundary:inflow:usace-cwms-BON"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Below Bonneville Dam: the dam's hourly mean outflow (the Corps' CWMS)."
+
+[[block.port]]
+id = "sandy"
+joins = "boundary:inflow:usgs-14142500"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "The Sandy at Troutdale: its flow below Bull Run."
+
+[[block.port]]
+id = "clackamas"
+joins = "boundary:inflow:usgs-14211010"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "The Clackamas at its mouth: its flow near Oregon City."
+
+[[block.port]]
+id = "lewis"
+joins = "boundary:inflow:usgs-14220500"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "The Lewis at its mouth: the Lewis at Ariel and its East Fork near Heisson (USGS 14222500), summed."
+
+[[block.port]]
+id = "cowlitz"
+joins = "boundary:inflow:usgs-14243000"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "The Cowlitz at Longview: its flow at Castle Rock."
+
+[[block.port]]
+id = "9"
+kind = "node"
+joins = "willamette:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:usgs-14197900" }
+note = "Willamette Falls. The flow is the sum of Newberg's and the Molalla's, the Pudding's and the Tualatin's (tidal.toml); the Willamette hands on its parcels."

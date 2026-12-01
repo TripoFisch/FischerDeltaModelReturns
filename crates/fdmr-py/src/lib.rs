@@ -823,36 +823,33 @@ impl MeshParcels {
         seed: u64,
         diffusivity: f64,
     ) -> PyResult<Self> {
-        if !triangles.len().is_multiple_of(3)
-            || !open.len().is_multiple_of(2)
-            || handoff.len() != 2 * handoff_id.len()
-        {
-            return Err(PyValueError::new_err(
-                "triangles in threes, edges in twos, one id per handoff edge",
-            ));
-        }
-        let topo = fdmr_compute::mesh::MeshTopology {
-            x,
-            y,
-            depth,
-            tri: triangles.as_chunks::<3>().0.to_vec(),
-            open: open
-                .as_chunks::<2>()
-                .0
-                .iter()
-                .map(|e| (e[0], e[1]))
-                .collect(),
-            handoff: handoff
-                .as_chunks::<2>()
-                .0
-                .iter()
-                .zip(&handoff_id)
-                .map(|(e, &id)| (e[0], e[1], id))
-                .collect(),
-        };
+        let topo = mesh_topology(x, y, depth, &triangles, &open, &handoff, &handoff_id)?;
         Ok(Self {
             t: fdmr_compute::mesh::MeshTracer::new(topo, start_time, seed, diffusivity),
         })
+    }
+
+    /// Which triangles lie inside the mouth (area 0), one flag per triangle (#162, #197).
+    fn set_inside(&mut self, flags: Vec<bool>) {
+        self.t.set_inside(flags);
+    }
+
+    /// The other areas each triangle lies in, a bit mask per triangle (#197).
+    fn set_areas(&mut self, masks: Vec<u8>) {
+        self.t.set_areas(&masks);
+    }
+
+    /// Each parcel's visits to area `k` (`fdmr_math::visits`), in the order of
+    /// `states`: (tag, first in, first out, time inside s, returns, in it now);
+    /// times NaN where not reached.
+    fn visits(&self, k: usize) -> PyResult<Vec<VisitRow>> {
+        check_area(k)?;
+        Ok(self
+            .t
+            .parcel_visits()
+            .iter()
+            .map(|v| visit_row(v, k))
+            .collect())
     }
 
     /// Each node's horizontal diffusivity, m²/s.
@@ -881,24 +878,11 @@ impl MeshParcels {
     }
 
     /// One parcel at (x, y), moving from `start` (s) in `view` (0 the depth
-    /// mean, 1 the surface, 2 near the bed). False if the point is off the mesh.
-    fn add_parcel(&mut self, x: f64, y: f64, start: f64, view: u8) -> bool {
-        use fdmr_compute::mesh::{MeshRelease, View};
-        let r = MeshRelease {
-            x,
-            y,
-            start,
-            duration: 0.0,
-            mass: 1.0,
-            weathering: fdmr_compute::Weathering::default(),
-            parcels: 1,
-        };
-        let v = match view {
-            1 => View::Surface,
-            2 => View::Bed,
-            _ => View::Mean,
-        };
-        self.t.add_release_in(r, v)
+    /// mean, 1 the surface, 2 near the bed), labelled `tag` (kept in its
+    /// visits). False if the point is off the mesh.
+    #[pyo3(signature = (x, y, start, view, tag = 0))]
+    fn add_parcel(&mut self, x: f64, y: f64, start: f64, view: u8, tag: u32) -> bool {
+        add_one(&mut self.t, x, y, start, view, tag)
     }
 
     /// Load one wind file (`<day>.wind.fdf`), from its path (#114).
@@ -970,12 +954,263 @@ impl MeshParcels {
     }
 }
 
+/// (tag, first in, first out, time inside s, returns, in it now).
+type VisitRow = (u32, f64, f64, f64, u16, bool);
+/// (tag, x, y, fate, areas): `RegionParcels::states`.
+type StateRow = (u32, f64, f64, i64, u8);
+/// A `VisitRow` and whether the parcel is still in the water.
+type RegionVisitRow = (u32, f64, f64, f64, u16, bool, bool);
+
+fn visit_row(v: &fdmr_math::visits::Visits, k: usize) -> VisitRow {
+    (
+        v.tag,
+        v.first_in[k],
+        v.first_out[k],
+        v.inside_s[k],
+        v.returns[k],
+        v.now & (1 << k) != 0,
+    )
+}
+
+fn check_area(k: usize) -> PyResult<()> {
+    if k < fdmr_math::visits::AREAS {
+        Ok(())
+    } else {
+        Err(PyValueError::new_err("no such area"))
+    }
+}
+
+/// A mesh's topology from flat lists (`MeshParcels`).
+fn mesh_topology(
+    x: Vec<f64>,
+    y: Vec<f64>,
+    depth: Vec<f64>,
+    triangles: &[usize],
+    open: &[usize],
+    handoff: &[usize],
+    handoff_id: &[u32],
+) -> PyResult<fdmr_compute::mesh::MeshTopology> {
+    if !triangles.len().is_multiple_of(3)
+        || !open.len().is_multiple_of(2)
+        || handoff.len() != 2 * handoff_id.len()
+    {
+        return Err(PyValueError::new_err(
+            "triangles in threes, edges in twos, one id per handoff edge",
+        ));
+    }
+    Ok(fdmr_compute::mesh::MeshTopology {
+        x,
+        y,
+        depth,
+        tri: triangles.as_chunks::<3>().0.to_vec(),
+        open: open
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|e| (e[0], e[1]))
+            .collect(),
+        handoff: handoff
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .zip(handoff_id)
+            .map(|(e, &id)| (e[0], e[1], id))
+            .collect(),
+    })
+}
+
+/// One unit parcel of water at (x, y) from `start`, in `view`, labelled `tag`.
+fn add_one(
+    t: &mut fdmr_compute::mesh::MeshTracer,
+    x: f64,
+    y: f64,
+    start: f64,
+    view: u8,
+    tag: u32,
+) -> bool {
+    use fdmr_compute::mesh::{MeshRelease, View};
+    let mut weathering = fdmr_compute::Weathering::default();
+    weathering.visits.tag = tag;
+    let r = MeshRelease {
+        x,
+        y,
+        start,
+        duration: 0.0,
+        mass: 1.0,
+        weathering,
+        parcels: 1,
+    };
+    let v = match view {
+        1 => View::Surface,
+        2 => View::Bed,
+        _ => View::Mean,
+    };
+    t.add_release_in(r, v)
+}
+
+/// Parcels on several mesh reaches joined edge to edge, run together as the
+/// browser runs them (`fdmr_compute::Region`): water that crosses a join
+/// carries on in the next mesh and can come back (issue #161). Each mesh is
+/// added as `MeshParcels` is built, and named by the index `add_mesh` gives.
+#[pyclass(unsendable)]
+struct RegionParcels {
+    meshes: Vec<fdmr_compute::region::Shared<fdmr_compute::mesh::MeshTracer>>,
+    region: fdmr_compute::region::Region,
+}
+
+impl RegionParcels {
+    fn mesh(&self, i: usize) -> PyResult<std::cell::RefMut<'_, fdmr_compute::mesh::MeshTracer>> {
+        self.meshes
+            .get(i)
+            .map(|m| m.borrow_mut())
+            .ok_or_else(|| PyValueError::new_err("no such mesh"))
+    }
+}
+
+#[pymethods]
+impl RegionParcels {
+    #[new]
+    fn new() -> Self {
+        Self {
+            meshes: Vec::new(),
+            region: fdmr_compute::region::Region::new(),
+        }
+    }
+
+    /// Add a mesh (as `MeshParcels`); returns its index.
+    #[allow(clippy::too_many_arguments)]
+    fn add_mesh(
+        &mut self,
+        x: Vec<f64>,
+        y: Vec<f64>,
+        depth: Vec<f64>,
+        triangles: Vec<usize>,
+        open: Vec<usize>,
+        handoff: Vec<usize>,
+        handoff_id: Vec<u32>,
+        start_time: f64,
+        seed: u64,
+        diffusivity: f64,
+    ) -> PyResult<usize> {
+        let topo = mesh_topology(x, y, depth, &triangles, &open, &handoff, &handoff_id)?;
+        let m = std::rc::Rc::new(std::cell::RefCell::new(
+            fdmr_compute::mesh::MeshTracer::new(topo, start_time, seed, diffusivity),
+        ));
+        self.meshes.push(m.clone());
+        Ok(self.region.add_mesh(m))
+    }
+
+    /// Mesh `i`'s handoff edge `edge` passes to mesh `to`, at the same point.
+    fn set_mesh_edge(&mut self, i: usize, edge: u32, to: usize) -> PyResult<()> {
+        if i >= self.meshes.len() || to >= self.meshes.len() {
+            return Err(PyValueError::new_err("no such mesh"));
+        }
+        self.region.set_mesh_edge(i, edge, to);
+        Ok(())
+    }
+
+    fn set_node_diffusivity(&mut self, i: usize, k: Vec<f64>) -> PyResult<()> {
+        let mut m = self.mesh(i)?;
+        if k.len() != m.node_count() {
+            return Err(PyValueError::new_err("one diffusivity per node"));
+        }
+        m.set_node_diffusivity(k);
+        Ok(())
+    }
+
+    /// Load one day file into mesh `i`, from its path.
+    fn load_day(&mut self, i: usize, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.mesh(i)?
+            .load_day(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Load one day file into mesh `i`, from its bytes.
+    fn load_day_bytes(&mut self, i: usize, b: Vec<u8>) -> PyResult<()> {
+        self.mesh(i)?
+            .load_day(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    fn set_inside(&mut self, i: usize, flags: Vec<bool>) -> PyResult<()> {
+        self.mesh(i)?.set_inside(flags);
+        Ok(())
+    }
+
+    fn set_areas(&mut self, i: usize, masks: Vec<u8>) -> PyResult<()> {
+        self.mesh(i)?.set_areas(&masks);
+        Ok(())
+    }
+
+    /// One parcel on mesh `i` (as `MeshParcels.add_parcel`).
+    #[pyo3(signature = (i, x, y, start, view, tag = 0))]
+    fn add_parcel(
+        &mut self,
+        i: usize,
+        x: f64,
+        y: f64,
+        start: f64,
+        view: u8,
+        tag: u32,
+    ) -> PyResult<bool> {
+        let mut m = self.mesh(i)?;
+        Ok(add_one(&mut m, x, y, start, view, tag))
+    }
+
+    fn time(&self) -> f64 {
+        self.region.time()
+    }
+
+    /// Run every mesh on to `t` together, passing parcels across the joins.
+    fn step_to(&mut self, t: f64) {
+        self.region.step_to(t);
+    }
+
+    /// The parcels on mesh `i` now: (tag, x, y, fate, areas): fate -1 in the
+    /// water, 0 out to sea (until its record is let go), 1 + id handed on;
+    /// `areas` the bit mask of the areas it is in.
+    fn states(&self, i: usize) -> PyResult<Vec<StateRow>> {
+        let m = self.mesh(i)?;
+        Ok(m.parcel_states()
+            .into_iter()
+            .zip(m.parcel_visits())
+            .map(|((x, y, fate, _), v)| (v.tag, x, y, fate, v.now))
+            .collect())
+    }
+
+    /// Every parcel's visits to area `k`, each once, in whichever mesh holds
+    /// it or let it go out to sea (`fdmr_compute::Region::visits`):
+    /// (tag, first in, first out, time inside s, returns, in it now, still in the water).
+    fn visits(&self, k: usize) -> PyResult<Vec<RegionVisitRow>> {
+        check_area(k)?;
+        let mut out = Vec::new();
+        for m in &self.meshes {
+            for (v, open) in m.borrow().visits() {
+                if v.ever & (1 << k) != 0 {
+                    let r = visit_row(v, k);
+                    out.push((r.0, r.1, r.2, r.3, r.4, r.5, open));
+                }
+            }
+        }
+        Ok(out)
+    }
+
+    /// Mass that crossed a join with nowhere to go on it, kg (each parcel 1).
+    fn lost_at_join(&self) -> f64 {
+        self.region.balance().lost_at_join
+    }
+}
+
 /// The same network as `saint_venant_run`, stepped one step at a time from
 /// Python, so that something outside the solver (an operating rule) can
 /// look at the water between steps and change what the next step is given.
 #[pyclass(unsendable)]
 struct SaintVenant {
     run: Run,
+    /// A saved state, forcing and step count: a step to be taken again
+    /// (a block coupled at a port and iterated, #179).
+    saved: Option<(State, Option<Forcing>, usize, usize)>,
 }
 
 #[pymethods]
@@ -1008,7 +1243,31 @@ impl SaintVenant {
                 nodes, channels, pools, links, flooded, initial, dt, steps, theta, tolerance,
                 stage, inflow, params, gates, pool_gates, midpoints,
             )?,
+            saved: None,
         })
+    }
+
+    /// Keep the state now, to come back to with `restore`.
+    fn save(&mut self) {
+        self.saved = Some((
+            self.run.state.clone(),
+            self.run.before.clone(),
+            self.run.next,
+            self.run.in_parts,
+        ));
+    }
+
+    /// Go back to the state `save` kept (it stays kept).
+    fn restore(&mut self) -> PyResult<()> {
+        let (s, b, n, p) = self
+            .saved
+            .clone()
+            .ok_or_else(|| PyValueError::new_err("nothing saved"))?;
+        self.run.state = s;
+        self.run.before = b;
+        self.run.next = n;
+        self.run.in_parts = p;
+        Ok(())
     }
 
     /// Take the next step. `params` (element, parameter, value) replace that
@@ -1080,6 +1339,201 @@ impl SaintVenant {
     }
 }
 
+/// A boundary as Python gives it: (kind, value, interfaces, salinities), kind
+/// "level" (value the level), "flow" (value the inflow, the first salinity its
+/// salinity) or "closed".
+#[cfg(feature = "layered")]
+type BoundarySpec = (String, f64, Vec<f64>, Vec<f64>);
+
+/// A layered block's cell: (levels, widths, perimeters, length).
+#[cfg(feature = "layered")]
+type LayeredCell = (Vec<f64>, Vec<f64>, Vec<f64>, f64);
+
+/// What an advance gives back: substeps, unstable cell-steps, and per port
+/// (water in, water out, salt in, salt out).
+#[cfg(feature = "layered")]
+type Advanced = (usize, usize, Vec<(f64, f64, f64, f64)>);
+
+#[cfg(feature = "layered")]
+fn boundary(b: BoundarySpec) -> PyResult<fdmr_math::layered::Boundary> {
+    use fdmr_math::layered::Boundary;
+    let (kind, v, interfaces, salinity) = b;
+    match kind.as_str() {
+        "level" => Ok(Boundary::Level {
+            level: v,
+            interfaces,
+            salinity,
+        }),
+        "flow" => Ok(Boundary::Flow {
+            q: v,
+            salinity: salinity.first().copied().unwrap_or(0.0),
+        }),
+        "closed" => Ok(Boundary::Closed),
+        _ => Err(PyValueError::new_err(format!("no boundary kind {kind}"))),
+    }
+}
+
+/// The layered salt-wedge block (`fdmr_math::layered`, #179). Cells are
+/// (levels, widths, perimeters, length); faces are (from, to, dx, azimuth,
+/// prev, next), a side a cell's number or, negative, a port's (-1 the first),
+/// prev and next -1 for none.
+#[cfg(feature = "layered")]
+#[pyclass(unsendable, name = "Layered")]
+struct PyLayered {
+    block: fdmr_math::layered::Block,
+    saved: Option<fdmr_math::layered::Block>,
+}
+
+#[cfg(feature = "layered")]
+#[pymethods]
+impl PyLayered {
+    #[new]
+    #[pyo3(signature = (cells, faces, ports, layers = 2, manning = 0.025, interfacial = 1e-3,
+                        entrainment = 0.0, exchange = 0.0, instability_exchange = 0.0,
+                        dispersion = 0.0, temperature = 10.0, courant = 0.7))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        cells: Vec<LayeredCell>,
+        faces: Vec<(i64, i64, f64, f64, i64, i64)>,
+        ports: usize,
+        layers: usize,
+        manning: f64,
+        interfacial: f64,
+        entrainment: f64,
+        exchange: f64,
+        instability_exchange: f64,
+        dispersion: f64,
+        temperature: f64,
+        courant: f64,
+    ) -> PyResult<Self> {
+        use fdmr_math::layered::{Block, Cell, End, Face, Params};
+        let end = |v: i64| -> End {
+            if v < 0 {
+                End::Port(usize::try_from(-v - 1).unwrap_or(usize::MAX))
+            } else {
+                End::Cell(usize::try_from(v).unwrap_or(usize::MAX))
+            }
+        };
+        let opt = |v: i64| usize::try_from(v).ok();
+        let cells = cells
+            .into_iter()
+            .map(|(z, w, p, length)| {
+                Section::new(z, w, p)
+                    .map(|section| Cell { section, length })
+                    .map_err(|e| PyValueError::new_err(e.to_string()))
+            })
+            .collect::<PyResult<Vec<_>>>()?;
+        let faces = faces
+            .into_iter()
+            .map(|(a, b, dx, azimuth, prev, next)| Face {
+                from: end(a),
+                to: end(b),
+                dx,
+                azimuth,
+                prev: opt(prev),
+                next: opt(next),
+            })
+            .collect();
+        let params = Params {
+            layers,
+            manning,
+            interfacial,
+            entrainment,
+            exchange,
+            instability_exchange,
+            dispersion,
+            temperature,
+            courant,
+        };
+        let block = Block::new(params, cells, faces, ports)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        Ok(Self { block, saved: None })
+    }
+
+    /// Every cell still at `level`, its interfaces (top first) and salinities.
+    fn set_still(&mut self, level: f64, interfaces: Vec<f64>, salinity: Vec<f64>) -> PyResult<()> {
+        let n = self.block.params.layers;
+        if interfaces.len() + 1 != n || salinity.len() != n {
+            return Err(PyValueError::new_err(
+                "one interface between layers, one salinity each",
+            ));
+        }
+        self.block.set_still(level, &interfaces, &salinity);
+        Ok(())
+    }
+
+    /// Advance by `dt` s, the ports' boundaries going from `start` to `end`
+    /// and the wind (east, north, m/s) from `wind0` to `wind1`. Returns the
+    /// substeps, the unstable cell-steps, and per port (water in, water
+    /// out, salt in, salt out).
+    fn advance(
+        &mut self,
+        dt: f64,
+        start: Vec<BoundarySpec>,
+        end: Vec<BoundarySpec>,
+        wind0: (f64, f64),
+        wind1: (f64, f64),
+    ) -> PyResult<Advanced> {
+        let a = start
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        let b = end
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        if a.len() != b.len() {
+            return Err(PyValueError::new_err("one boundary per port at each end"));
+        }
+        let rep = self.block.advance(dt, &a, &b, wind0, wind1);
+        let ports = rep
+            .ports
+            .iter()
+            .map(|p| (p.volume_in, p.volume_out, p.salt_in, p.salt_out))
+            .collect();
+        Ok((rep.substeps, rep.unstable, ports))
+    }
+
+    /// Each cell's level and interfaces (top first), then its bed.
+    fn levels(&self) -> Vec<Vec<f64>> {
+        self.block.levels()
+    }
+
+    /// Each cell's layers' areas, m2.
+    fn areas(&self) -> Vec<Vec<f64>> {
+        self.block.areas().to_vec()
+    }
+
+    /// Each cell's layers' salinities.
+    fn salinities(&self) -> Vec<Vec<f64>> {
+        self.block.salinities()
+    }
+
+    /// Each face's layers' flows over the last substep, m3/s.
+    fn flows(&self) -> Vec<Vec<f64>> {
+        self.block.flows().to_vec()
+    }
+
+    /// The water (m3) and salt the block holds.
+    fn totals(&self) -> (f64, f64) {
+        (self.block.volume(), self.block.salt())
+    }
+
+    /// Keep the state now, to come back to with `restore`.
+    fn save(&mut self) {
+        self.saved = Some(self.block.clone());
+    }
+
+    /// Go back to the state `save` kept (it stays kept).
+    fn restore(&mut self) -> PyResult<()> {
+        self.block = self
+            .saved
+            .clone()
+            .ok_or_else(|| PyValueError::new_err("nothing saved"))?;
+        Ok(())
+    }
+}
+
 #[pymodule]
 fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(shear_velocity, m)?)?;
@@ -1110,6 +1564,9 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(saint_venant_run, m)?)?;
     m.add_class::<SaintVenant>()?;
     m.add_class::<MeshParcels>()?;
+    m.add_class::<RegionParcels>()?;
     m.add_function(wrap_pyfunction!(gate_device_flow, m)?)?;
+    #[cfg(feature = "layered")]
+    m.add_class::<PyLayered>()?;
     Ok(())
 }

@@ -1,7 +1,7 @@
 # Bank types of this region's channels and shores (#32; the types are
 # described in substances/banks.toml). The Bay mesh's shores take theirs from
-# NOAA's ESI classes ([esi] below, #114); no network channel has one yet, so
-# nothing strands in the Delta's channels.
+# NOAA's ESI classes ([esi] below, #114); the Delta's network channels in the
+# same survey's reach take theirs from it too ([channels] below, #139).
 #
 # What exists, and what is missing:
 # - The Bay to the western Delta: NOAA's Environmental Sensitivity Index
@@ -9,16 +9,14 @@
 #   121.75 W (Antioch and Sherman Island), and the outer coast from Pescadero
 #   to Bodega Bay for the coastal reach, as CDFW's statewide layer serves
 #   them (ref:cdfw_ds3115). Each class maps to a bank type directly
-#   (substances/banks.toml `esi`). The Bay is a mesh reach, whose shore
-#   stranding is #114; Suisun Bay's and the western Delta's network channels
-#   can take their types from it.
+#   (substances/banks.toml `esi`).
 # - The Delta's interior: no public survey gives a bank's type segment by
 #   segment. DWR's levee centrelines say where a levee is, not what faces the
 #   water; CDFW's 2016 Delta vegetation map shows tule marsh but no riprap.
-#   No default is assumed for them.
-# - Stranding in a channel also needs each channel's Manning's n (for its
-#   lateral mixing), which the model runner has from DSM2's inputs but does
-#   not yet publish.
+#   No default is assumed for them: those channels stay untyped.
+# - Each channel's Manning's n, for its lateral mixing, is DSM2's own (the
+#   network geometry's `manning`) for its bed, with its bank type's n for its
+#   banks (substances/banks.toml `manning`, #139).
 [source]
 assigned = []
 
@@ -26,7 +24,7 @@ assigned = []
 # CDFW's statewide layer (ref:cdfw_ds3115, CC BY 4.0), fetched off-cycle by
 # tools/esi_shoreline.py into shoreline_esi.json (each line's seaward class,
 # where a slick meets the shore first), simplified to within 0.0001 degrees
-# (about 10 m). The box is the Bay mesh's. Each of the mesh's land edges takes
+# (about 10 m). The box is the Bay mesh's, carried east to the atlas's edge (#139). Each of the mesh's land edges takes
 # the class of the shoreline nearest its middle, within `near_m`; the class
 # gives its bank type (substances/banks.toml `esi`); a class no bank type
 # lists, or a shore no line comes near, is untyped and nothing strands there.
@@ -34,6 +32,21 @@ assigned = []
 service = "https://services2.arcgis.com/Uq9r85Potqm3MfRV/ArcGIS/rest/services/biosds3115_fnu/FeatureServer/0"
 ref = "ref:cdfw_ds3115"
 licence = "CC BY 4.0"
-box = [-123.70, 37.20, -121.78, 38.30]  # the Bay and the coastal reach's box (coast.toml), Pescadero to Bodega Bay
+box = [-123.70, 37.20, -121.70, 38.30]  # the Bay and the coastal reach's box (coast.toml), Pescadero to Bodega Bay, and east to the atlas's edge (121.75 W) for the western Delta's channels (#139)
 simplify_deg = 0.0001
 near_m = 300.0
+
+# The network's channels (#139): each DSM2 channel the survey's box reaches
+# takes the bank type of the shoreline nearest its centreline (DWR's grid,
+# ref:dwr2026dsm2grid), sampled every `step_m`, each sample within `near_m`
+# of a line, where typed samples cover at least half of it
+# (fdmr_plugins.banks.channel_banks). Written by tools/bank_channels.py into
+# bank_channels.json; the Delta's publish gives each typed channel its `bank`.
+# On 30 Nov 2026: 72 of the 135 channels in the box, all marsh-edge: Suisun
+# Marsh's sloughs, and the channels round Sherman and Browns Islands and Big
+# Break. Untyped: the Sacramento's and San Joaquin's main stems and Suisun
+# Bay's channels, whose centrelines lie more than 300 m from a shore over half
+# their length, and the channels east of the atlas (121.75 W).
+[channels]
+near_m = 300.0   # as the mesh's shores take theirs ([esi] near_m)
+step_m = 50.0

@@ -1,6 +1,8 @@
 """The fishing forecast's rules (regions/sf-bay-delta/fishing.toml) against
 the surveys' and anglers' history (#183, #147). Records and scores; changes
-no rule (the rules are the sources' and are never fitted to catches).
+no rule itself. Some rules' months and ranges are read from these surveys
+since #190 (the owner's decision, 1 Dec 2026), so for those the check shows
+that the rule follows the record, not an independent test.
 
 For each species of the rules:
 
@@ -8,7 +10,12 @@ For each species of the rules:
    surveys, ref:ltmrdata, but salvage, which is not a place's catch): the
    share of samples that caught the species (frequency of occurrence), all
    sizes and adult-size apart (fish.LIFE_STAGE_MM), against the rule's months
-   (`months`, or the months whose `monthly_catch_percent` is above 0).
+   (`months`), or, for a season given month by month (`monthly_catch_percent`,
+   `monthly_season`), against each open month's factor relative to the
+   largest (closed months left out: they are the regulations', not the fish's).
+   Apart, the export facilities' salvage (LTMRdata's, daily since 1993): the
+   months each species is met in the south Delta's water, against a protected
+   species' flagged months.
 2. Anglers' catch by month, from the Central Valley Angler Survey
    (ref:cdfw_cvas, 2009-2016): catch (kept and released) per angler-hour and
    each month's share of the catch, summed over the years and the sections
@@ -18,22 +25,26 @@ For each species of the rules:
    of the comparison: the survey's years had other seasons.
 3. The water where each species is caught, from each sample's own temperature
    and salinity: catch per sample in each of the rule's bands, relative to
-   the best band, against the band's score relative to the best score; for a
+   the best band, against the band's score relative to the best score, over
+   all months and in the season's main months (a factor at least half the
+   largest), which judge the band, since over all months a band also takes
+   in the season (warm water is summer's); for a
    protected species, the share of its catch inside the ranges the rule flags
    against the share of samples inside them.
 
 Scored with the standard measures (fdmr_plugins.measures; the observed is
 the history, the modelled the rule) and said in words where a rule and the
 history disagree: a month outside the rule's months with at least half the
-peak month's occurrence; a rule month with under a tenth of it; a band
-whose relative catch differs from its relative score by more than 0.3.
+peak month's occurrence; a rule month with under a tenth of it; a month
+whose factor, or a band whose relative score, differs from the relative
+occurrence or catch by more than 0.3.
 
 Each source's terms decide where its numbers go (fish.SOURCES): those that
 may be published go into results.json beside this file; the rest only into
 <out>/rules_check_all.json, outside the repository, until the data's owners
 agree (then name them with --publish).
 
-usage:  python -I rules_check.py [--out DIR] [--publish cdfw-cvas,...]
+usage:  python -I rules_check.py [--out DIR] [--publish cdfw-cvas,...] [--rules OLD.toml --results OUT.json]
 reads   <out>/ltmr_samples.csv.gz, ltmr_catch.csv.gz, cvas_monthly.csv.gz (the importers')
 writes  results.json here (publishable sources only) and <out>/rules_check_all.json
 """
@@ -76,24 +87,36 @@ ADULT_BANDS = {"fall_run_chinook", "american_shad", "striped_bass"}
 MEASURES = ("n", "bias", "rmse", "correlation", "willmott")
 
 
-def rules() -> dict:
-    cfg = tomllib.loads((fish.REGION / "fishing.toml").read_text(encoding="utf-8"))
+def rules(path: Path | None = None) -> dict:
+    cfg = tomllib.loads(Path(path or fish.REGION / "fishing.toml").read_text(encoding="utf-8"))
     return {k: v for k, v in cfg.items() if isinstance(v, dict) and "kind" in v}
+
+
+FACTORS = ("monthly_catch_percent", "monthly_season")  # a season given month by month, not as months in or out
 
 
 def season_of(w: dict, month: int) -> float:
     """As fdmr_runner.fishing.season_of (tested equal): the month's share of
-    catch over the largest month's, or 1 in the species' months; 0 when closed."""
+    catch, or its factor, over the largest month's, or 1 in the species'
+    months; 0 when closed."""
     if month in w.get("closed_months", []):
         return 0.0
-    if "monthly_catch_percent" in w:
-        return w["monthly_catch_percent"][month - 1] / max(w["monthly_catch_percent"])
+    for key in FACTORS:
+        if key in w:
+            return w[key][month - 1] / max(w[key])
     return 1.0 if month in w["months"] else 0.0
 
 
+def season_months(w: dict) -> list[int]:
+    """The months the season counts most: a factor at least half the largest."""
+    top = max(season_of(w, m) for m in range(1, 13))
+    return [m for m in range(1, 13) if top and season_of(w, m) >= 0.5 * top]
+
+
 def rule_months(w: dict) -> list[int]:
-    if "monthly_catch_percent" in w:
-        return [m for m in range(1, 13) if w["monthly_catch_percent"][m - 1] > 0]
+    for key in FACTORS:
+        if key in w:
+            return [m for m in range(1, 13) if w[key][m - 1] > 0]
     return list(w["months"])
 
 
@@ -143,20 +166,64 @@ def presence(samples, catch, rule: dict, sp: str) -> dict:
         rm = out["rule_months"]
         absent = 1e-12 if rule["kind"] == "protected" else ABSENT  # a protected species' month is wrong only if it is never met
         dis = []
-        for m, r in enumerate(rel, start=1):
-            if r is None:
-                continue
-            if m not in rm and r >= PRESENT:
-                dis.append(f"month {m}: outside the rule's months, occurrence {r:.2f} of the peak")
-            if m in rm and r < absent:
-                dis.append(f"month {m}: a rule month, occurrence only {r:.2f} of the peak")
+        if any(k in rule for k in FACTORS):
+            # A season month by month: each open month's factor (relative to the
+            # largest) against its occurrence; a closed month is the regulations', not the fish's.
+            closed = set(rule.get("closed_months", []))
+            rule_rel = [None if m in closed else season_of(rule, m) for m in range(1, 13)]
+            top = max((v for v in rule_rel if v), default=0) or 1.0
+            rule_rel = [None if v is None else v / top for v in rule_rel]
+            obs = [None if m in closed else r for m, r in enumerate(rel, start=1)]
+            dis = [f"month {m}: occurrence {o:.2f} of the peak, rule {r:.2f}" for m, o, r in zip(range(1, 13), obs, rule_rel)
+                   if o is not None and r is not None and abs(o - r) > BAND_GAP]
+            against = score(obs, rule_rel)
+        else:
+            for m, r in enumerate(rel, start=1):
+                if r is None:
+                    continue
+                if m not in rm and r >= PRESENT:
+                    dis.append(f"month {m}: outside the rule's months, occurrence {r:.2f} of the peak")
+                if m in rm and r < absent:
+                    dis.append(f"month {m}: a rule month, occurrence only {r:.2f} of the peak")
+            rule_rel = [1.0 if m in rm else 0.0 for m in range(1, 13)]
+            against = score(rel, rule_rel)
         inside = [v for m, v in enumerate(vals, start=1) if v is not None and m in rm]
         outside = [v for m, v in enumerate(vals, start=1) if v is not None and m not in rm]
         out[key] = {"peak": round(peak, 5), "samples_with_catch": n_hit, "relative": [None if r is None else round(r, 3) for r in rel],
+                    "rule_relative": [None if v is None else round(v, 3) for v in rule_rel],
                     "mean_in_rule_months": round(sum(inside) / len(inside), 5) if inside else None,
                     "mean_outside": round(sum(outside) / len(outside), 5) if outside else None,
-                    "against_rule": score(rel, [1.0 if m in rm else 0.0 for m in range(1, 13)]),
-                    "disagree": dis}
+                    "against_rule": against, "disagree": dis}
+    return out
+
+
+def salvage(samples, catch, rule: dict, sp: str) -> dict | None:
+    """Met at the south Delta's export facilities, by calendar month (all sizes):
+    not a place's catch, so apart from presence, but a record of the species in
+    the south Delta's water every day since 1993. For a protected species, the
+    months it is met in against the months it is flagged in."""
+    import pandas as pd
+
+    v = samples[samples["survey"].isin(NOT_A_PLACE)]
+    if v.empty:
+        return None
+    c = catch[(catch["species"] == sp) & catch["sample_id"].isin(v["sample_id"])]
+    hit = set(c["sample_id"])
+    month = pd.to_numeric(v["date"].str[5:7], errors="coerce")
+    rows = []
+    for m in range(1, 13):
+        ids = v.loc[month == m, "sample_id"]
+        rows.append({"month": m, "samples": int(len(ids)), "with_catch": int(ids.isin(hit).sum()),
+                     "fo": round(float(ids.isin(hit).mean()), 6) if len(ids) else None})
+    n_hit = sum(r["with_catch"] for r in rows)
+    peak = max((r["fo"] for r in rows if r["fo"] is not None), default=0) or 0
+    rel = [None if r["fo"] is None or not peak else round(r["fo"] / peak, 3) for r in rows]
+    out = {"samples": int(len(v)), "years": [v["date"].min()[:4], v["date"].max()[:4]], "samples_with_catch": n_hit,
+           "too_few": n_hit < FEW, "months": rows, "relative": rel, "months_met": [r["month"] for r in rows if r["with_catch"]], "disagree": []}
+    if rule["kind"] == "protected" and n_hit >= FEW:
+        rm = rule_months(rule)
+        out["against_rule"] = score(rel, [1.0 if m in rm else 0.0 for m in range(1, 13)])
+        out["disagree"] = [f"month {m}: met at the export facilities, not a flagged month" for m in out["months_met"] if m not in rm]
     return out
 
 
@@ -239,6 +306,11 @@ def bands(samples, catch, rule: dict, sp: str, field: str, which: str, stage: st
     mig = set(rule.get("migration_months", []))
     has_mig = any("score_in_migration" in b for b in rule[which])
     groups = [("migration months", s["month"].isin(mig)), ("other months", ~s["month"].isin(mig))] if has_mig else [("all months", s["month"].notna())]
+    sm = season_months(rule)
+    if not has_mig and len(sm) < 12:
+        # The bands where they count: a score is the season times the band, so in
+        # the season's main months; over all months a band also takes in the season.
+        groups.append(("season months", s["month"].isin(sm)))
     out = {"field": field, "stage": stage or "all sizes", "groups": {}}
     for name, sel in groups:
         t = s[sel]
@@ -321,7 +393,7 @@ def caught_range(samples, catch, rule: dict, sp: str) -> dict | None:
 # ---- Putting it together --------------------------------------------------------------------
 
 
-def check(out: Path) -> dict:
+def check(out: Path, rules_path: Path | None = None) -> dict:
     import pandas as pd
 
     rd = lambda n: pd.read_csv(out / n, dtype=str, keep_default_na=False) if (out / n).exists() else None  # noqa: E731
@@ -329,14 +401,14 @@ def check(out: Path) -> dict:
     if catch is not None:
         catch["value"] = pd.to_numeric(catch["value"])
     res = {"made": date.today().isoformat(), "by": "tools/validation/fish_history/rules_check.py",
-           "rules": "regions/sf-bay-delta/fishing.toml", "thresholds": {"present": PRESENT, "absent": ABSENT, "band_gap": BAND_GAP},
+           "rules": "regions/sf-bay-delta/fishing.toml" if rules_path is None else str(rules_path), "thresholds": {"present": PRESENT, "absent": ABSENT, "band_gap": BAND_GAP},
            "sources": {}, "species": {}}
     if samples is not None:
         res["sources"]["ltmrdata-github"] = {"samples": int(len(samples)), "catch_rows": int(len(catch)),
                                              "years": [samples["date"].min()[:4], samples["date"].max()[:4]]}
     if cvas is not None:
         res["sources"]["cdfw-cvas"] = {"rows": int(len(cvas)), "months": [cvas["date"].min(), cvas["date"].max()]}
-    for key, rule in rules().items():
+    for key, rule in rules(rules_path).items():
         sp = data_species(key)
         if sp is None:
             continue
@@ -346,6 +418,9 @@ def check(out: Path) -> dict:
             continue
         if samples is not None:
             r["presence"] = {"source": "ltmrdata-github", **presence(samples, catch, rule, sp)}
+            sv = salvage(samples, catch, rule, sp)
+            if sv:
+                r["salvage"] = {"source": "ltmrdata-github", **sv}
             for which, field in (("salinity_bands", "salinity_psu"), ("temperature_bands", "temperature_c")):
                 for stage in (None, "adult-size"):
                     b = bands(samples, catch, rule, sp, field, which, stage)
@@ -378,11 +453,15 @@ def findings(res: dict) -> list[dict]:
                     continue  # juveniles: not what the rule's months describe
                 for d in p.get(k, {}).get("disagree", []):
                     out.append({"species": key, "check": what, "source": p["source"], "text": d})
+        for d in r.get("salvage", {}).get("disagree", []):
+            out.append({"species": key, "check": "met at the export facilities", "source": r["salvage"]["source"], "text": d})
         for which in ("salinity_bands", "temperature_bands"):
             for stage, b in r.get(which, {}).items():
                 if stage == "all sizes" and key in ADULT_BANDS:
                     continue  # mostly juveniles: not what an adults' band describes
-                for g in b["groups"].values():
+                for gname, g in b["groups"].items():
+                    if gname == "all months" and "season months" in b["groups"]:
+                        continue  # the season's months judge the band; all months mix in the season
                     for d in g["disagree"]:
                         out.append({"species": key, "check": f"{which.split('_')[0]}, {stage}", "source": b["source"], "text": d})
         a = r.get("anglers")
@@ -420,9 +499,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out")
     ap.add_argument("--publish", default="", help="sources whose owners have agreed to publication, comma-separated")
     ap.add_argument("--results", default=str(RESULTS))
+    ap.add_argument("--rules", help="another fishing.toml to score (such as the rules before a change); default the region's")
     a = ap.parse_args(argv)
     o = fish.out_dir(a.out)
-    res = check(o)
+    res = check(o, Path(a.rules) if a.rules else None)
     (o / "rules_check_all.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     pub = publishable(res, {s for s in a.publish.split(",") if s})
     Path(a.results).write_text(json.dumps(pub, indent=1) + "\n", encoding="utf-8", newline="\n")

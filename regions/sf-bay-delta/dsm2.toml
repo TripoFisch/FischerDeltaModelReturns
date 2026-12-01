@@ -49,7 +49,15 @@ output_a = "HYDROV8.5.1"            # A part of HYDRO's output paths (the DSM2 v
 # DWR's own rows. DWR's tables have no row between -5 and -1 m at Franks Tract
 # and Clifton Court, which overstated their volume there by about half. Every
 # check was rerun with them (29 Nov 2026, tools/validation/experiments/results.md).
+# Little Franks Tract's (#168), from DWR's survey of 19-20 February 2020
+# (ref:dwr2020littlefranks): DWR's table holds 1,654 acre-ft below 0 m, the
+# survey 999 (2.04 against 1.23 million m3); below +1 m 2,613 against 1,957.
 reservoir_surveys = "bathymetry"
+# Tidal pools missing from DWR's grid (#163), added to every run when set:
+# McCormack-Williamson Tract (tidal_pools.toml). Not yet set: it changes the
+# published HYDRO run, so it is tried first on the runner (fdmr_runner.delta
+# --tidal-pools) and judged against the Mokelumne's gauges.
+# tidal_pools = "tidal_pools.toml"
 
 # Live inputs: a DSS path (A to E parts, F added), and the store series feeding it.
 # Past now, an input with a `forecast` follows it (River Forecast Center flows,
@@ -505,11 +513,17 @@ liberty = { lon = -121.6796, lat = 38.2788 }         # Liberty Island's flooded 
 # Island, Tule Red and Yolo Flyway have no outline of their own in either
 # source (Mildred and Little Franks lie inside larger river areas; the last
 # three are restorations newer than the maps): they keep a disc about their size.
+# But Little Franks Tract, whose water is the cells of its 2020 survey (#168:
+# `cells`, its 50 m bins, ref:dwr2020littlefranks), and McCormack-Williamson
+# Tract, a tidal pool when tidal_pools is set (#163), the cells of its ground
+# block below 1.1 m NAVD88, where the radar's water lies (tidal_pools.toml).
 [pool_water]
 franks_tract = { osm = ["relation/2110099"] }                 # "Franks Tract"
 clifton_court = { osm = ["way/4909086"] }                     # "Clifton Court Forebay"
 discovery_bay = { osm = ["relation/11837351", "way/4909024", "relation/1240908", "way/4908684"] }  # the town's lagoons, Willow Lake and Lido Bay
 liberty = { nhd_at = { lon = -121.6796, lat = 38.2788 } }     # the waterbody pool_centres.liberty is the centroid of
+little_franks_tract = { cells = "bathymetry/little_franks_tract.json" }   # the survey's sounded bins
+mccormack_williamson = { cells = "ground/mccormack_williamson.json", below_m = 1.1 }   # 3DEP cells at or below 1.1 m
 
 # DSM2's external flows that are exports: water pumped out of the Delta, which a
 # release can be carried into (Phase 2's "toward the pumps"). Name in DSM2, and

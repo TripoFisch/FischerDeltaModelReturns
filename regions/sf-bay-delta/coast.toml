@@ -93,6 +93,27 @@ surface_m = 2.0
 buoy = { source = "ndbc", site = "46026" }
 forecast = { server = "https://pae-paha.pacioos.hawaii.edu/erddap", dataset = "ww3_global", lat = 37.5, lon = 237.0 }
 
+# WCOFS's own 3D fields kept as it wrote them (#149), for runs in full 3D on
+# the compute server (#112), which would otherwise fetch them again: its 40
+# s-levels of the current (on its faces), the vertical velocity `w` (on its 41
+# interfaces) where its files hold it, temperature and salinity; with each
+# output time's level (zeta) and, once, what places the levels in depth
+# (fdmr_plugins.roms.fields.levels_grid). Each packed to 16 bits over its own
+# range (error at most its range over 131,068). For this box (43 x 43 rho
+# points): u 40 x 43 x 44, v 40 x 44 x 43, w 41 x 43 x 43, temp and salt
+# 40 x 43 x 43 each, 375,089 values, 750,178 bytes, and zeta 7,396 bytes:
+# 0.76 MB an output time before compression, 6.1 MB a day (8 output times),
+# at most 104 MB on disk for `days` 14 (112 past output times and the
+# forecast's 24). The current, temperature and salinity are fetched every
+# output time already; `w` adds 41 x 43 x 43 float32 values, 0.30 MB a file,
+# 9.7 MB a cycle of 32. Kept over the published past (`days`, FDMR's choice:
+# what a run could be asked to redo), not the year's archive. `keep = false`
+# removes what is kept.
+[model_levels]
+keep = true
+names = ["u", "v", "w", "temp", "salt"]
+days = 14
+
 # Temperature and salinity also in layers, as the bay's (bay.toml [layers]):
 # thirds of the water carried, surface first.
 [layers]
@@ -158,7 +179,12 @@ lat = 38.235
 # currents (ref:kurapov2022), so this is not independent of the model. A
 # cell counts if a node lies within `near_m` (the nodes are 3.9 km apart).
 # Scored as a whole and in boxes (south, north, west, east): north of the
-# join, the join's own water, south of it, and past the shelf break.
+# join, the join's own water, south of it, and past the shelf break. Each
+# score for the water carried (as published) and beside it for WCOFS's own
+# top level, about the depth the radar sees, each with both means and with
+# each cell's own mean taken out: over 15-29 Nov 2026 past the shelf break,
+# a steady difference of about 0.18 m/s north-south between the radar and
+# WCOFS set the score (#150).
 [currents_check]
 name = "Coastal reach, 2 km radar"
 server = "https://coastwatch.pfeg.noaa.gov/erddap"

@@ -9,6 +9,8 @@ pub mod decay;
 pub mod dispersion;
 pub mod fate;
 pub mod geometry;
+#[cfg(feature = "layered")]
+pub mod layered;
 pub mod parcel;
 pub mod rng;
 pub mod routing;
@@ -16,6 +18,7 @@ pub mod saint_venant;
 pub mod salinity;
 pub mod shallow2d;
 pub mod signal;
+pub mod visits;
 
 /// Gravitational acceleration, m/s².
 pub const G: f64 = 9.81;

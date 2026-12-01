@@ -16,7 +16,7 @@ datum, times in seconds since 1970 UTC, the network and run of
 - **Junctions**: a `stage` junction's level is set from its station's
   measured level (its forecast after the last reading, where it has one); an
   `inflow` junction takes its gauge's discharge (`lag_h` later, for a gauge
-  upstream of the junction). Each series is read through
+  upstream of the junction), or the sum of several gauges' (a list, #194). Each series is read through
   `series(source, site, quantity, t0, t1)` (the local store, or the agency
   directly) and taken at each step's end, linear between readings (across a
   gap of at most `GAP_S`), a flow
@@ -28,7 +28,10 @@ datum, times in seconds since 1970 UTC, the network and run of
 - **The start**: every node and point at the mean of the set levels over the
   first day, at rest; the run's first `spin_up_s` settle it and are not
   judged.
-- **Stations**: each placed on its channel's nearest computational point.
+- **Stations**: each placed on its channel's nearest computational point:
+  the nearest channel, within STATION_OFF_M of its line or inside its
+  section's banks there (`banks_m`: a wide estuary's line may run along one
+  shore, its water reaching kilometres to the other).
 """
 
 from __future__ import annotations
@@ -53,6 +56,7 @@ def stamp(t: float) -> str:
 
 
 GAP_S = {"water_level": 6 * 3600, "discharge": 72 * 3600}  # the longest gap in readings drawn across (FDMR's choice: a tide's level cannot be guessed over half a day; a river's flow changes over days, and a gauge may be out for a day or two)
+STATION_OFF_M = 1500.0  # a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194)
 SPIN_UP_S = 2 * 86_400  # a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide)
 
 
@@ -88,6 +92,14 @@ def load(region_dir: Path, name: str) -> tuple[dict, dict]:
     return cfg, built
 
 
+def inflows(junction: dict) -> list[dict]:
+    """A junction's inflow gauges: one, or several whose flows are summed
+    (a river with no gauge of its own where it enters, gauged on its
+    tributaries and above them, #194)."""
+    i = junction.get("inflow")
+    return [] if i is None else list(i) if isinstance(i, list) else [i]
+
+
 def on_steps(times: np.ndarray, series: list[tuple[int, float]], what: str, max_gap_s: float = 6 * 3600) -> np.ndarray:
     """A series at the given times, linear between readings; a gap longer than
     `max_gap_s` about any time, or a time outside the readings, is refused."""
@@ -110,8 +122,11 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
     forcing read through `series`. With `now` (a live run reaching past it):
     a level station with no forecast of its own takes its `forecast_from`
     station's forecast after its last reading, moved by the two stations'
-    mean difference over the day before (their tides differ a little); a
-    discharge past its last reading and forecast is held at its last value.
+    mean difference over the day before (their tides differ a little); with
+    a `quantity` named there (such as NOAA's `tide_prediction`, #194), that
+    series after the last reading, moved by its mean difference from the
+    readings over the day before (the river's and the weather's part,
+    persisted); a discharge past its last reading and forecast is held at its last value.
     Each is said in the run's `notes`."""
     cfg, built = load(region_dir, name)
     net_cfg = cfg["network"]
@@ -138,15 +153,19 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
         if now is not None and rows and rows[-1][0] < times[-1] and src.get("forecast_from"):
             other = src["forecast_from"]
             last = rows[-1][0]
+            # Another station's measured level and its forecast; or, naming a
+            # `quantity` (a tide prediction, #194), that series for both.
+            then, ahead_q = (other["quantity"], other["quantity"]) if "quantity" in other else (quantity, f"{quantity}_forecast")
             mine = [v for t, v in rows if t > last - 86_400]
-            theirs = [v for t, v in series(other["source"], other["site"], quantity, last - 86_400, last + 1)]
+            theirs = [v for t, v in series(other["source"], other["site"], then, last - 86_400, last + 1)]
             if mine and theirs:
                 shift = float(np.mean(mine) - np.mean(theirs))
-                ahead = [(t, v + shift) for t, v in series(other["source"], other["site"], f"{quantity}_forecast", last,
+                ahead = [(t, v + shift) for t, v in series(other["source"], other["site"], ahead_q, last,
                                                             int(times[-1]) + 3600) if t > last]
                 rows = rows + ahead
-                notes.append(f"{src['site']} {quantity}: after its last reading, {other['site']}'s forecast"
-                             f" moved by {shift:+.2f} (the two stations' mean difference over the day before)")
+                what = f"{other['site']}'s {ahead_q.replace('_', ' ')}" if "quantity" in other else f"{other['site']}'s forecast"
+                notes.append(f"{src['site']} {quantity}: after its last reading, {what}"
+                             f" moved by {shift:+.2f} (their mean difference over the day before)")
         if now is not None and quantity == "discharge" and rows and rows[-1][0] < times[-1]:
             last_t, last_v = rows[-1]
             rows = rows + [(int(times[-1]), last_v)]
@@ -159,7 +178,7 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
         if "stage" in j:
             stage.append((node[j["id"]], get(j["stage"], "water_level")[1:].tolist()))
         if "inflow" in j:
-            q = get(j["inflow"], "discharge")
+            q = sum(get(src, "discharge") for src in inflows(j))
             inflow.append((node[j["id"]], (theta * q[1:] + (1 - theta) * q[:-1]).tolist()))
     notes.insert(0, f"levels set at {len(stage)} junctions and river discharges at {len(inflow)}, from their stations' readings")
 
@@ -176,17 +195,26 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
 
     stations = {}
     for s in cfg.get("stations", []):
-        best = None
-        for ci, c in enumerate(built["channels"]):
-            line = [tuple(p) for p in c["coords"]]
-            _, _, off, along_m = fdmr_geo.nearest_on_line(line, (s["lon"], s["lat"]))
-            if best is None or off < best[0]:
-                m = len(c["sections"])
-                best = (off, ci, int(round(along_m / fdmr_geo.along(line)[-1] * (m - 1))))
-        if best[0] > 1500:
-            raise ValueError(f"station {s['site']} is {best[0]:.0f} m from every channel")
-        stations[s["site"]] = (best[1], best[2])
+        stations[s["site"]] = place(built["channels"], s)
     return Driven(net, run, gates, stations, built["datum"], notes, read)
+
+
+def place(channels: list[dict], station: dict) -> tuple[int, int]:
+    """A station's channel and computational point: the nearest channel whose
+    water it is in (module docstring), and its nearest point there."""
+    best = None
+    for ci, c in enumerate(channels):
+        line = [tuple(p) for p in c["coords"]]
+        _, _, off, along_m = fdmr_geo.nearest_on_line(line, (station["lon"], station["lat"]))
+        m = len(c["sections"])
+        k = int(round(along_m / fdmr_geo.along(line)[-1] * (m - 1)))
+        reach = max(STATION_OFF_M, *(abs(b) for b in c["sections"][k].get("banks_m", [0.0])))
+        if off <= reach and (best is None or off < best[0]):
+            best = (off, ci, k)
+    if best is None:
+        raise ValueError(f"station {station['site']} is in no channel's water (off every line by more than"
+                         f" {STATION_OFF_M:.0f} m and outside every section's banks)")
+    return best[1], best[2]
 
 
 def solver(d: Driven, tolerance: float = 1e-4):

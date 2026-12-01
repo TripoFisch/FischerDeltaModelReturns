@@ -116,3 +116,148 @@ def test_a_line_where_a_coastal_reach_takes_over_is_the_sea_for_these_runs(tmp_p
     m = exchange.Mesh(pub)
     m.as_sea(["open", "coast"])
     assert "coast" not in m.edges and len(m.edges["open"]) == len(g["edges"]["coast"])
+
+
+def strip_reach(pub, reach: str, x0: float, nx: int, edges: dict, amplitude: float, drift: float, days: int = 4):
+    """A straight channel from x0, `nx` nodes 100 m apart and 400 m wide,
+    published as mesh reach `reach` in `pub` with edge sets `edges` (names:
+    "west" or "east" for an end); the current as `channel_reach`'s."""
+    d, ny = 100.0, 5
+    xs, ys = np.meshgrid(x0 + np.arange(nx) * d, np.arange(ny) * d)
+    x, y = xs.ravel(), ys.ravel()
+    tri = []
+    for j in range(ny - 1):
+        for i in range(nx - 1):
+            a, b, c, e = j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i
+            tri += [[a, b, c], [a, c, e]]
+    end = {"west": [[j * nx, (j + 1) * nx] for j in range(ny - 1)],
+           "east": [[j * nx + nx - 1, (j + 1) * nx + nx - 1] for j in range(ny - 1)]}
+    lon, lat = -122.0 + x / 88_000.0, 38.0 + y / 111_000.0
+    (pub / "geometry").mkdir(parents=True, exist_ok=True)
+    (pub / reach).mkdir()
+    geo = {"reach": reach, "dims": 2, "lon": lon.tolist(), "lat": lat.tolist(), "x": x.tolist(), "y": y.tolist(),
+           "depth_m": [10.0] * len(x), "triangles": tri, "edges": {k: end[v] for k, v in edges.items()},
+           "diffusivity_m2s": [0.0] * len(x)}
+    (pub / "geometry" / f"{reach}.json").write_text(json.dumps(geo))
+    names = []
+    for k in range(days):
+        t0 = T0 + k * 86_400
+        t = t0 + 3600 * np.arange(24)
+        u = drift + amplitude * np.sin(2 * np.pi * (t - T0) / T)
+        n = len(x)
+        name = f"2027-01-{k + 1:02d}"
+        fdmr_py.write_field_file(str(pub / reach / f"{name}.fdf"), reach, 2, n, 1, 24, t0, 3600,
+                                 [("u", "m/s", False, np.repeat(u, n).tolist()), ("v", "m/s", False, [0.0] * (24 * n)),
+                                  ("level", "m", False, [0.0] * (24 * n))])
+        names.append(name)
+    (pub / "reach.json").write_text(json.dumps({"id": reach, "time": {"days": names}}))
+    return lon, lat
+
+
+def test_water_past_the_join_comes_back_when_the_coast_is_run_too(tmp_path, monkeypatch):
+    # #161: a bay 2 km long (its mouth at x = 1000 m) cut where a coast 4 km long takes over. The tide carries
+    # each ebb's water about 2.8 km out, past the cut: on the bay alone it has left for good, joined it comes back.
+    monkeypatch.setattr(exchange.time, "time", lambda: T0 + 4 * 86_400)
+    bay, coast = tmp_path / "bay", tmp_path / "coast"
+    lon, lat = strip_reach(bay, "bay", 0.0, 21, {"coast": "east"}, 0.2, 0.0)
+    strip_reach(coast, "coast", 2000.0, 41, {"bay": "west", "open": "east"}, 0.2, 0.0)
+    cfg = {"mouth": {"line": [[float(lon[10]), 37.99], [float(lon[10]), 38.01]], "inside": [float(lon[5]), float(lat[2 * 21])]},
+           "sea": ["open", "coast"], "join": ["coast"], "return": {"parcels_per_ebb": 200, "floods": 2},
+           "catchment": {"lags_h": [3], "parcels_per_flood": 50, "days": 4},
+           "bays": [{"name": "the inner half", "polygon": [[-122.001, 37.99], [float(lon[5]), 37.99], [float(lon[5]), 38.01],
+                                                          [-122.001, 38.01]]}],
+           "timescales": {"spacing_m": 200.0, "per_point": 4, "min_days": 1.5}}
+    out = exchange.run(cfg, bay, joined={"coast": coast})
+    assert out["joined"] == ["coast"]
+    tides = [r for r in out["tides"] if "returned_alone" in r]
+    assert len(tides) >= 3
+    for r in tides:
+        assert r["returned"][0] > r["returned_alone"][0] + 0.2, r
+    # The same water's time in the bay: it leaves on each ebb and comes back on the flood, so its exposure time
+    # (all its time inside) is several times its residence time (until it first leaves).
+    ts = out["timescales"]
+    assert [t["tide"] for t in ts["tides"]] == ["spring", "neap"]
+    est = ts["tides"][0]["estuary"]
+    assert est["parcels"] == ts["tides"][0]["parcels"] and est["returned"] > 0.5, est
+    assert est["return_coefficient"] > 0.3, est
+    assert est["exposure_days"]["median"] > est["residence_days"]["median"], est
+    pts = ts["tides"][0]["points"]
+    assert pts and all(len(p) == len(ts["point_fields"]) for p in pts)
+    assert ts["tides"][0]["bays"][0]["bay"] == "the inner half"
+    # On the bay alone the same release cannot come back past the cut: no exposure after it first leaves.
+    alone = exchange.run({**cfg, "join": []}, bay, joined={"coast": coast})
+    assert alone["joined"] == []
+    assert alone["timescales"]["tides"][0]["estuary"]["return_coefficient"] < est["return_coefficient"]
+
+
+def test_the_waters_age_reaches_back_into_the_archive(tmp_path, monkeypatch):
+    # #167: a steady 2 mm/s in from the sea takes 8.7 days to bring water 1.5 km in, more than the 4 days
+    # published. The reach's runner keeps a nowcast every 2 hours on the whole mesh (archive/, mesh.npz):
+    # with 10 days of it before the published days, the water's age is found.
+    monkeypatch.setattr(exchange.time, "time", lambda: T0 + 4 * 86_400)
+    pub, cfg, (lon, lat) = channel_reach(tmp_path, 0.0, -0.002)
+    w, e = float(lon.min()) - 0.001, float(lon[10])
+    cfg["bays"] = [{"name": "the estuary", "polygon": [[w, 37.99], [e, 37.99], [e, 38.01], [w, 38.01]]}]
+    cfg["age"] = {"parcels_per_bay": 200}
+    short = exchange.run(cfg, pub)["age"][0]
+    assert short["older_than_record"] > 0.9
+    m = exchange.Mesh(pub)
+    # The runner's whole mesh: two more nodes than published, past its sea end, listed first.
+    extra_x, extra_y = np.array([2100.0, 2100.0]), np.array([0.0, 400.0])
+    np.savez(tmp_path / "mesh.npz", x=np.r_[extra_x, m.x], y=np.r_[extra_y, m.y])
+    (tmp_path / "archive").mkdir()
+    n = len(m.x) + 2
+    for t in range(T0 - 10 * 86_400, T0, 7200):
+        if t == T0 - 5 * 86_400:
+            continue  # one missing time: filled
+        np.savez(tmp_path / "archive" / f"{exchange.utc(t)[:13].replace('-', '').replace(':', '')}00Z.npz",
+                 u=np.full(n, -0.002, np.float32), v=np.zeros(n, np.float32), level=np.zeros(n, np.float32))
+    cfg["age"] = {"parcels_per_bay": 200, "record_days": 10}
+    long = exchange.run(cfg, pub, work=tmp_path)["age"][0]
+    assert long["record_days"] == pytest.approx(14.0)
+    assert long["from_sea"] == pytest.approx(1.0) and long["older_than_record"] == 0
+    assert long["age_from_sea_days"]["median"] == pytest.approx(1500 / 0.002 / 86_400, rel=0.05)
+
+
+def test_the_mouth_and_the_bays_are_published_for_each_triangle(tmp_path):
+    # #197: the browser keeps each release's time in each bay, from the bay of each triangle the geometry gives.
+    pub, cfg, (lon, lat) = channel_reach(tmp_path, 0.0, 0.0)
+    m = exchange.Mesh(pub)
+    w, mid, e = float(lon.min()) - 0.001, float(lon[5]), float(lon[10])
+    (tmp_path / "exchange.toml").write_text(
+        f'[mouth]\nname = "the narrows"\nline = {cfg["mouth"]["line"]}\ninside = {cfg["mouth"]["inside"]}\n'
+        f'[[bays]]\nname = "inner"\npolygon = [[{w}, 37.99], [{mid}, 37.99], [{mid}, 38.01], [{w}, 38.01]]\n'
+        f'[[bays]]\nname = "outer"\npolygon = [[{mid}, 37.99], [{e + 0.05}, 37.99], [{e + 0.05}, 38.01], [{mid}, 38.01]]\n')
+    out = exchange.mouth_areas(tmp_path, m.lon, m.lat, m.x, m.y, m.tri)
+    assert out["name"] == "the narrows" and out["bays"]["names"] == ["inner", "outer"]
+    of = np.array([int(c) for c in out["bays"]["of"]])
+    inside = np.array([c == "1" for c in out["inside"]])
+    cx = m.x[m.tri].mean(axis=1)
+    assert (of[cx < 450] == 1).all() and (of[(cx > 550) & (cx < 950)] == 2).all()
+    assert (of[~inside] == 0).all()  # past the mouth: in no bay, though the box reaches there
+
+
+def test_the_archive_is_given_the_measured_outflow(tmp_path):
+    # #167: NOAA's net flow across the join upstream is not the river's (bay.toml). The archive of still
+    # water, joined to the Delta at its west end, is given the measured 10 m3/s: 10 / (400 m x 10 m) =
+    # 2.5 mm/s toward the sea, everywhere along the channel.
+    pub, _, _ = channel_reach(tmp_path, 0.0, 0.0)
+    gp = pub / "geometry" / "bay.json"
+    g = json.loads(gp.read_text())
+    nx = 21
+    g["edges"]["delta"] = [[j * nx, (j + 1) * nx] for j in range(4)]
+    gp.write_text(json.dumps(g))
+    m = exchange.Mesh(pub)
+    np.savez(tmp_path / "mesh.npz", x=m.x, y=m.y)
+    (tmp_path / "archive").mkdir()
+    n = len(m.x)
+    for t in range(T0 - 6 * 86_400, T0, 7200):
+        np.savez(tmp_path / "archive" / f"{exchange.utc(t)[:13].replace('-', '').replace(':', '')}00Z.npz",
+                 u=np.zeros(n, np.float32), v=np.zeros(n, np.float32), level=np.zeros(n, np.float32))
+    days = np.arange(T0 - 8 * 86_400, T0 + 86_400, 86_400, dtype=float)
+    paths = exchange.history(m, tmp_path, tmp_path / "h", 6.0, 2.0, 12.0, (days, np.full(len(days), 10.0)))
+    assert len(paths) == 6
+    _, _, _, _, steps, t0, step, flds = fdmr_py.read_field_file(str(paths[2]))
+    assert (steps, step) == (12, 7200)
+    u = np.asarray(dict((f[0], f[2]) for f in flds)["u"]).reshape(steps, n)
+    assert float(np.median(u)) == pytest.approx(10 / 4000, rel=0.1)

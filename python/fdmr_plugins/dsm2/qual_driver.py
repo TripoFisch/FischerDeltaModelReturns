@@ -264,8 +264,9 @@ def _records(water, g: Grid):
 
 def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, conc0: float = 0.0,
         scheme: str = "tvd-van-leer", every: int = 3, progress=None, land: str = "prescribed",
-        stores: dict[int, float] | None = None, drains: list | None = None, fields: list | None = None,
-        variance: bool = False):
+        stores: dict[int, float] | None = None, drains: list | None = None,
+        sources: dict[int, float] | None = None, store_start: dict[int, float] | None = None,
+        fields: list | None = None, variance: bool = False):
     """Carry the substance from record `first` to `last` of `water`, a
     tidefile (HYDRO's or our solver's) or our solver's own water
     (`fdmr_plugins.transport.state.State`, with `solver_grid`), sampling each
@@ -275,17 +276,23 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
     "prescribed", DWR's series, "salt-balance", or "soil-store" with `stores`,
     each land unit's root-zone store in m3 by the DSM2 node it drains to
     (`fdmr_plugins.transport.land.load_units`; a unit with none keeps its
-    given series). `drains`, a list: each sample's concentration in every
-    land drain (`drain_names`), appended as the stations' are. `fields`, a
-    list: each sample's (each channel's mean concentration, its salt over its
-    water; each pool's), for `write_output`. `variance`: keep the block's
-    variance budget (`Transport.channel_mixing`; its totals go in the mass
-    check). Returns (record numbers sampled,
-    (samples, stations) concentrations, the block, a mass check)."""
-    from fdmr_plugins.transport.land import LAWS, SaltBalance, SoilStore
+    given series), and with "+" the land's own salt sources (#191,
+    `fdmr_plugins.transport.land.parse_law`), whose rates by node are
+    `sources` (`load_sources`, in concentration x m3/s); `store_start`, a
+    soil store's concentration to start from by node (a pass before's
+    `land_store_end`; the given drain's salinity where none). `drains`, a
+    list: each sample's concentration in every land drain (`drain_names`),
+    appended as the stations' are. `fields`, a list: each sample's (each
+    channel's mean concentration, its salt over its water; each pool's), for
+    `write_output`. `variance`: keep the block's variance budget
+    (`Transport.channel_mixing`; its totals go in the mass check). Returns
+    (record numbers sampled, (samples, stations) concentrations, the block, a
+    mass check)."""
+    from fdmr_plugins.transport.land import SaltBalance, SoilStore, parse_law
 
-    if land not in LAWS:
-        raise ValueError(f"no land-return law {land!r}")
+    land, own = parse_law(land)
+    if own and sources is None:
+        raise ValueError("the land's own salt needs each land unit's sources (fdmr_plugins.transport.land.load_sources)")
     if land == "soil-store" and not stores:
         raise ValueError("the soil-store law needs each land unit's store (the region's land.toml and land_units.json)")
     net = g.net
@@ -293,7 +300,10 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
     if land == "soil-store":
         number = {j: g.qext_names[j][len("dicu_drain_"):] for _, j, _ in units}
         units = [u for u in units if number[u[1]].isdigit() and stores.get(int(number[u[1]]), 0.0) > 0]
-        law = SoilStore(np.array([stores[int(number[u[1]])] for u in units]), float(g.dt)) if units else None
+        add = np.array([(sources or {}).get(int(number[u[1]]), 0.0) for u in units]) if own else None
+        c0 = (np.array([(store_start or {}).get(int(number[u[1]]), np.nan) for u in units])
+              if store_start else None)
+        law = SoilStore(np.array([stores[int(number[u[1]])] for u in units]), float(g.dt), add, c0) if units else None
     else:
         law = SaltBalance(len(units), float(g.dt)) if units else None
     u_node = np.array([u[0] for u in units], dtype=int)
@@ -362,7 +372,10 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
                       "mixing_junctions": float(tr.mix_junction.sum())})
     if isinstance(law, SoilStore):
         check.update({"land_units": len(units), "land_salt_taken": float(law.taken.sum()),
-                      "land_salt_returned": float(law.returned.sum()), "land_salt_held_end": float(law.s.sum())})
+                      "land_salt_returned": float(law.returned.sum()), "land_salt_held_end": float(law.s.sum()),
+                      "land_salt_added": float(law.added.sum()),
+                      # each store's concentration at the end, by node: a next pass's start (#191)
+                      "land_store_end": {int(number[j]): float(s / w) for (_, j, _), s, w in zip(units, law.s, law.w)}})
     return np.array(rec), np.array(out), tr, check
 
 

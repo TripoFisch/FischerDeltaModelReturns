@@ -3,7 +3,7 @@
 Part of the model's validation and calibration (issue #33). Each experiment runs DWR's historical inputs twice: once as it was, and once with the intervention taken away. The intervention is taken away by changing gate settings in the run's own copy of DWR's gate file; nothing else changes. Both runs are scored against measured daily means while the intervention was in place.
 
 - **What runs:** DSM2 v8.5.1 (HYDRO, QUAL) on DWR's input set 2026-04-16. The as-built runs have code fingerprint `682f3c4c660d`; the corrected "without" runs `55acbf9295ca`. The two differ only in how a gate override is written (the correction below), not in any maths. The 2015 barrier and 2023 gate runs have `cc3bb5e8aee1`, which adds only timing of each run's phases. Both barrier experiments were run again on 28 Nov (2021 `b61961a26ca3`, 2015 `4eeb19e0e546`) when Franks Tract's station came to be compared with the tract's own water (below); nothing else in them changed.
-- **Where the numbers are:** `experiments.html`, served from `data/sf-bay-delta/experiments/`, lists every run with when it ran and its fingerprints.
+- **Where the numbers are:** `data/sf-bay-delta/experiments/` holds every run with when it ran and its fingerprints. These results were read from `experiments.html`; since 3.0 (#154) the experiments are on the review page (`validation/`).
 - **Units:** salinity as EC in µS/cm; net flow tidally filtered, in m³/s.
 - **Columns:** "Diff." is model less measured; "abs." is the mean absolute difference of daily means. The **effect** is the run without the intervention less the run as it was, as on the page: how much saltier (+) the water would have been without it.
 

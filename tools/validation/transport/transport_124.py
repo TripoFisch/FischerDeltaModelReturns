@@ -30,7 +30,7 @@ from __future__ import annotations
 import argparse
 import sys
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -63,7 +63,7 @@ def verdict(qual: dict, ours: dict) -> str:
 
 
 def experiments(region: Path, work: Path) -> tuple[list[dict], dict]:
-    rows, totals = [], {law: Counter() for law in LAWS}
+    rows, totals = [], defaultdict(Counter)  # every law's file found, the variants of #191 too
     for exp in experiment.load(region):
         measured = experiment.read_table(region / "experiments" / exp["name"] / "measured.csv", "quantity")
         lo, hi = exp["judge_from"], exp["judge_to"]
@@ -91,7 +91,8 @@ def experiments(region: Path, work: Path) -> tuple[list[dict], dict]:
                     row[f"{law}_verdict"] = verdict(row["qual"], row[law])
                     if row["as_built"]:
                         totals.setdefault(law, Counter())[row[f"{law}_verdict"]] += 1
-                    row[f"{law}_mass_check"] = {k: v for k, v in (o.get("check") or {}).items() if k != "drains"}
+                    row[f"{law}_mass_check"] = {k: v for k, v in (o.get("check") or {}).items()
+                                                if k not in ("drains", "land_store_end")}
                 rows.append(row)
     return rows, {k: dict(v) for k, v in totals.items()}
 
@@ -109,7 +110,8 @@ def live(region: Path, run: Path, store_path: Path, tidefiles: list[Path], cell_
     now = int(datetime.strptime(run.name[:14], "%Y%m%dT%H%MZ").replace(tzinfo=timezone.utc).timestamp())
     store = Store(store_path)
     checks = cfg.get("ec_checks", [])
-    stores = land_laws.load_units(region) if "soil-store" in lands else None
+    stores = land_laws.load_units(region) if any(land_laws.parse_law(x)[0] == "soil-store" for x in lands) else None
+    own = {x: land_laws.load_sources(region, land_laws.parse_law(x)[1]) for x in lands if land_laws.parse_law(x)[1]}
     results = {}
     for label, tf in [("hydro_flows", output.tidefile(run))] + [(f"ours_{p.stem}", p) for p in tidefiles]:
         import h5py
@@ -124,7 +126,7 @@ def live(region: Path, run: Path, store_path: Path, tidefiles: list[Path], cell_
         for law in lands:
             for scheme in schemes:
                 rec, out, _, check = qual_driver.run(tf, src, g, qual_driver.record_of(g, t_q), last, sts, c0,
-                                                     land=law, stores=stores, scheme=scheme)
+                                                     land=law, stores=stores, sources=own.get(law), scheme=scheme)
                 key = label if law == "prescribed" else f"{label}_{law}"
                 key = key if scheme == "tvd-van-leer" else f"{key}_{scheme}"
                 results[key] = (g.t0 + rec * g.dt, out, [s[0] for s in sts], check)

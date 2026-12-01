@@ -48,9 +48,10 @@ def test_closed_month_scores_zero(tmp_path):
 
 
 def test_green_sturgeon_flags_its_observed_ranges(tmp_path):
-    index = _cycle(tmp_path, "2026-06-10", [5.0, 12.0, 12.0], [15.0, 15.0, 23.0])
+    index = _cycle(tmp_path, "2026-06-10", [0.2, 5.0, 12.0, 33.0, 12.0], [15.0, 15.0, 15.0, 15.0, 23.0])
     d = fishing.forecast(REGION, tmp_path, index)["species"]["green_sturgeon"]["days"][0]
-    assert d["in_season"] and d["reaches"]["delta"] == [1]  # salinity >= 8.8 and 11.9-21.9 degC
+    # Since #190 the Delta's fresh water too, where the surveys meet them: 0-32.1 psu and 11.9-21.9 degC.
+    assert d["in_season"] and d["reaches"]["delta"] == [0, 1, 2]
 
 
 def test_a_rise_on_the_first_forecast_day_is_flagged(tmp_path):
@@ -89,22 +90,38 @@ def _river(tmp: Path, reach: str, day: str, temp: list[float]) -> dict:
 
 
 def test_new_species_score_temperature_bands_and_rivers_as_fresh_water(tmp_path):
-    index = _cycle(tmp_path, "2026-05-10", [0.2, 6.0], [18.0, 18.0])
-    index["reaches"].append(_river(tmp_path, "american", "2026-05-10", [15.0, 18.0, 22.0, 25.0]))
+    index = _cycle(tmp_path, "2026-06-10", [0.2, 6.0], [18.0, 18.0])
+    index["reaches"].append(_river(tmp_path, "american", "2026-06-10", [15.0, 18.0, 22.0, 25.0]))
     sp = fishing.forecast(REGION, tmp_path, index)["species"]
     shad = sp["american_shad"]["days"][0]
-    assert shad["season"] == 1.0  # May: the run's largest month
+    assert shad["season"] == 1.0  # June: the surveys' largest month for adult-size shad
     assert shad["reaches"]["american"] == [50, 100, 70, 30]  # fresh water, by temperature band
     assert shad["reaches"]["delta"] == [100, 20]  # brackish water scores low
     bass = sp["striped_bass"]["days"][0]
-    assert bass["reaches"]["delta"] == [100, 50]  # the spawning run: fresh water
+    assert bass["season"] == 1.0 and bass["reaches"]["delta"] == [100, 50]  # the spawning run: fresh water
     assert "american" not in bass["reaches"]  # not one of its reaches
 
 
+def test_season_month_by_month_from_the_surveys(tmp_path):
+    """#190: striped bass and shad by month; shad later than the trap catch."""
+    sp = fishing.load(REGION)
+    assert fishing.season_of(sp["striped_bass"], 9) == 0.09 and fishing.season_of(sp["striped_bass"], 6) == 1.0
+    assert fishing.season_of(sp["american_shad"], 4) == 0.02 and fishing.season_of(sp["american_shad"], 8) == 0.58
+
+
 def test_fall_run_chinook_is_graded_by_temperature_and_closed_before_july(tmp_path):
-    index = _cycle(tmp_path, "2026-09-10", [0.2, 0.2, 0.2], [17.0, 20.0, 22.0])
+    index = _cycle(tmp_path, "2026-10-10", [0.2, 0.2, 0.2], [17.0, 20.0, 22.0])
     d = fishing.forecast(REGION, tmp_path, index)["species"]["fall_run_chinook"]["days"][0]
     assert d["reaches"]["delta"] == [100, 50, 10]
+    index = _cycle(tmp_path, "2026-08-10", [0.2], [17.0])
+    d = fishing.forecast(REGION, tmp_path, index)["species"]["fall_run_chinook"]["days"][0]
+    assert d["season"] == 0.1 and d["reaches"]["delta"] == [10]  # the surveys' weights (#190)
+    index = _cycle(tmp_path, "2026-12-16", [0.2], [10.0])
+    d = fishing.forecast(REGION, tmp_path, index)["species"]["fall_run_chinook"]["days"][0]
+    assert d["season"] == 0.3 and not d["closed"]  # the season's last day
+    index = _cycle(tmp_path, "2026-12-17", [0.2], [10.0])
+    d = fishing.forecast(REGION, tmp_path, index)["species"]["fall_run_chinook"]["days"][0]
+    assert d["closed"] and d["reaches"]["delta"] == [0]
     index = _cycle(tmp_path, "2026-05-10", [0.2], [17.0])
     d = fishing.forecast(REGION, tmp_path, index)["species"]["fall_run_chinook"]["days"][0]
     assert d["closed"] and d["reaches"]["delta"] == [0]

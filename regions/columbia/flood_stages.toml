@@ -1,0 +1,23 @@
+# Flood stages on the Columbia's and the Willamette's water (issue #194), for
+# fdmr_runner.flood. Data only; the layout is as in sf-bay-delta's.
+#
+# The Weather Service's stages (NWPS, ref:nwps; read 30 Nov 2026), in feet on
+# each gauge's own datum: Vancouver VAPW1 15/16/20/25 (action, minor, moderate,
+# major; zero 1.82 ft NGVD29), Portland PRTO3 17/18/24/28 (1.55 ft NGVD29), St
+# Helens SHNO3 14.5/15.5/18/21 (0.89 ft NGVD29), Longview LOPW1 12/13.5/15/18
+# (-0.34 ft NGVD29), Wauna WAUO3 11.5/12/12.5/13 (-1.8 ft NGVD29), the
+# Willamette below the falls ORCO3 25/27/35/40 (0 NGVD29). None is defined at
+# Bonneville, Port Westward, Skamokawa or Astoria. They are built in below the
+# BUILT line by `fdmr_runner.flood_build stages` from the region's first
+# published cycle (it needs the network's geometry and levels), each put on
+# NAVD88 by NOAA's NCAT (ref:ngs_ncat) and used only where its observed stage
+# agrees with the network's level (its `datum_check`).
+
+# The datum of each reach's published level. The network runs on NAVD88: its
+# beds are CUDEM's (ref:ncei_cudem), its sea level NOAA's on NAVD88.
+[level_datums]
+tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
+
+[gaps]
+willamette = "The Willamette above the falls publishes flow, not level; no Weather Service gauge with flood stages stands on it below Salem (Oregon City above the falls, OCUO3, is on the falls' pool, 62 ft on its own datum): not compared yet."
+tidal = "Not compared until the stages are built from the first cycle (fdmr_runner.flood_build stages)."

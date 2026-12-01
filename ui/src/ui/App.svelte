@@ -431,6 +431,8 @@
     part = k;
     engine.send({ type: "part", part: k });
   }
+  /** A flow, m³/s, to two figures below 10 and whole above. */
+  const m3s = (q: number) => (q >= 10 ? Math.round(q).toLocaleString("en-US") : q.toPrecision(2));
   /** An amount in its unit: kg as kg or tonnes, a count in powers of ten. */
   function amountOf(v: number, unit: string): string {
     if (unit === "count") return v > 0 ? `${(v / 10 ** Math.floor(Math.log10(v))).toFixed(1)} × 10^${Math.floor(Math.log10(v))}` : "0";
@@ -446,6 +448,12 @@
     busy = true;
     pending = engine.send(r);
   }
+
+  /** A length of time, s: in hours under two days, else in days (#197). */
+  const span = (s: number) => (s < 2 * 86400 ? `${(s / 3600).toFixed(s < 36000 ? 1 : 0)} h` : `${(s / 86400).toFixed(1)} days`);
+  /** The words for a time scales area (#197). */
+  const areaWords = (a: { mouth?: string; bay?: string; reach?: string }) =>
+    a.mouth ? text.timescales_area_mouth.replace("{mouth}", a.mouth) : a.bay ? text.timescales_area_bay.replace("{bay}", a.bay) : text.timescales_area_reach.replace("{reach}", a.reach ?? "");
 
   const fmt = (s: number) =>
     new Date(s * 1000).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: ready?.timezone ?? "UTC", timeZoneName: "short" }); // the region's own clock (#67)
@@ -680,7 +688,9 @@
         for (const id of r.networks) {
           Promise.all([fetch(`${cycle}/geometry/${id}.json`).then((x) => x.json()), joins]).then(([g, hs]: [NetworkGeometry, Handoff[]]) => {
             const mine = hs.filter((h) => h.from === id && r.meshes.length);
-            const place = new NetworkPlace(id, g, mine.flatMap((h) => h.owned ?? []), mine.flatMap((h) => h.cuts ?? []));
+            // Not drawn: channels a mesh tracks, and channels whose water the river handing over draws (#189).
+            const drawnBy = hs.filter((h) => h.to === id).flatMap((h) => h.hidden ?? []);
+            const place = new NetworkPlace(id, g, [...mine.flatMap((h) => h.owned ?? []), ...drawnBy], mine.flatMap((h) => h.cuts ?? []));
             addPoolWater(map, id, g);
             nets.push(place);
             addBanks(id, networkBank(place));
@@ -737,8 +747,9 @@
       map = createMap(mapEl, reach, region, flavor);
       // Every overlay's popup kept clear of the controls at the foot (#141).
       keepPopupsClear(map, () => document.querySelector(".dock"));
-      // The seabed, where the region has one built (basemap/<region>.seabed.*).
-      addSeabed(map, BASE, region, flavor, describeBed)
+      // The seabed, where the region has one built (basemap/<region>.seabed.*):
+      // asked for only where the index says so, so a region without one shows no 404 (#165).
+      if (index.seabed) addSeabed(map, BASE, region, flavor, describeBed)
         .then((info) => {
           seabed = info;
           if (info) (Object.keys(seabedOn) as SeabedPart[]).forEach((k) => toggleSeabed(k, seabedOn[k]));
@@ -991,6 +1002,15 @@
               {#if b.recovered > 0} · {text.mass_recovered}: {b.recovered.toFixed(1)} kg{/if}
               {#if b.mouth && b.entered > 0} · {text.mass_inside.replace("{mouth}", b.mouth)}: {b.inside.toFixed(1)} kg · {text.mass_entered.replace("{mouth}", b.mouth)}: {b.entered.toFixed(1)} kg{/if}
             </div>
+            {#if b.timescales?.length}
+              <div class="balance" title={text.tip_timescales}>
+                {text.timescales_title}:
+                {#each b.timescales as ts, i}{i ? " · " : " "}{text.timescales_line
+                    .replace("{area}", areaWords(ts.area))
+                    .replace("{residence}", ts.residenceMedian === null ? text.timescales_not_yet : span(ts.residenceMedian))
+                    .replace("{exposure}", ts.exposureMedian === null ? "-" : `${span(ts.exposureMedian)}${ts.open > 0 ? ` ${text.timescales_so_far}` : ""}`)}{#if ts.returned > 0}, {text.timescales_returned.replace("{share}", `${Math.round((100 * ts.returned) / ts.parcels)}%`)}{/if}{#if ts.returnCoefficient !== null && ts.returned > 0}, {text.timescales_r.replace("{r}", ts.returnCoefficient.toFixed(2))}{/if}{/each}
+              </div>
+            {/if}
             {#if b.arrivals.length}
               <div class="balance">{text.first_ashore}: {#each b.arrivals as a, i}{i ? " · " : ""}{a.beach} {fmt(a.t)} ({a.kg.toFixed(1)} kg){/each}</div>
             {/if}
@@ -1032,6 +1052,9 @@
                 {#if s.skimFrom !== null} · {text.cleanup_skim_from.replace("{when}", fmt(s.skimFrom))}{/if}
                 {#if d.kd_l_kg || d.koc_l_kg} · {s.kd ? text.substance_kd.replace("{kd}", Math.round(s.kd).toLocaleString("en-US")) : text.substance_no_kd}{/if}
               </div>
+              {#if s.outfall}
+                <div class="balance" role="note">{text.substance_outfall_share.replace("{flow}", m3s(s.outfall.flow)).replace("{pct}", s.outfall.channel > 0 ? (100 * s.outfall.flow / s.outfall.channel).toFixed(0) : "∞").replace("{channel}", m3s(s.outfall.channel))}</div>
+              {/if}
               <div class="balance">
                 {text.substance_water}:
                 {Number.isFinite(s.water.temperature) ? `${s.water.temperature.toFixed(1)} °C` : text.substance_temperature_assumed.replace("{t}", String(ready.library?.fallback.temperature_c ?? 20))}{Number.isFinite(s.water.depth) ? `, ${s.water.depth.toFixed(1)} m ${text.substance_deep}` : ""}{Number.isFinite(s.water.speed) ? `, ${s.water.speed.toFixed(2)} m/s` : ""}{Number.isFinite(s.water.salinity) ? `, ${s.water.salinity.toFixed(1)} psu` : ""}

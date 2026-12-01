@@ -20,6 +20,8 @@
 [network]
 datum = "NAP"
 source = "Rijkswaterstaat NWB Vaarwegen (lines) and bodemhoogte 1 m (bed levels), both CC0"
+lines = "pdok"            # each channel's line: Rijkswaterstaat's waterway network (fdmr_runner.network_build LINES, #180)
+bed = "rws_bathymetry"    # bed levels: Rijkswaterstaat's 1 m survey of the water only, so the survey's extent is the channel (banks "survey")
 dx_m = 1500        # computational points at most this far apart (FDMR's choice: 50 or more a tidal wavelength of about 400 km)
 half_m = 700       # a transect reaches this far either side of the line, m: wider than the widest river channel here (FDMR's choice)
 step_m = 20        # sampled every 20 m across (FDMR's choice: a channel 200 m wide has ten samples)

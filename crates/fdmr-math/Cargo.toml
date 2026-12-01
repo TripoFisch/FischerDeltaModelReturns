@@ -7,5 +7,9 @@ license.workspace = true
 publish.workspace = true
 repository.workspace = true
 
+[features]
+# The layered block for salt wedges (#179, docs/design/salt-wedge.md): a prototype, off by default.
+layered = []
+
 [lints]
 workspace = true

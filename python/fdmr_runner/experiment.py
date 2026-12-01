@@ -231,13 +231,22 @@ def run_scenario(cfg: dict, exp: dict, scen: dict, run_dir: Path, lock: str | No
         lap("qual")
         print(f"  qual {secs:.0f} s", flush=True)
         for item in cfg.get("transport", []):  # our own transport block beside QUAL, on HYDRO's flows (#124)
-            law, _, scheme = item.partition(":")  # "law" or "law:scheme" (#156)
-            key = law if not scheme else f"{law}_{scheme}"
-            series, check = transport_stations(exp, run_dir, start, law, cfg.get("land_units"),
-                                               cfg.get("transport_cell_length"), scheme or None)
+            law, scheme, key = transport_item(item)
+            # A soil store runs in passes, each from where the one before ended (#191, --store-passes).
+            n_pass = int(cfg.get("store_passes", 1)) if law.startswith("soil-store") else 1
+            begin = None
+            for k in range(n_pass):
+                series, check = transport_stations(exp, run_dir, start, law, cfg.get("land_units"),
+                                                   cfg.get("transport_cell_length"), cfg.get("land_sources", {}).get(law),
+                                                   begin, scheme or None)
+                begin = check.get("land_store_end")
+                if k < n_pass - 1:
+                    print(f"  our transport ({key}) pass {k + 1}: salt held at the end "
+                          f"{check.get('land_salt_held_end')}", flush=True)
+            check["store_passes"] = n_pass
             (run_dir.parent / f"transport_{key}.json").write_text(json.dumps({"series": series, "check": check}))
             lap(f"transport_{key}")
-            shown = {k: v for k, v in check.items() if k != "drains"}
+            shown = {k: v for k, v in check.items() if k not in ("drains", "land_store_end")}
             print(f"  our transport ({key}): {phases[f'transport_{key}']:.0f} s, {shown}", flush=True)
         passes = int(cfg.get("drain_balance", 0))
         if passes:  # the land drains' salt balanced by passes (#43, fdmr_plugins.dsm2.drains)
@@ -290,8 +299,26 @@ def read_stations(cfg: dict, exp: dict, run_dir: Path, start: int, end: int) -> 
     return out
 
 
+def transport_item(item: str) -> tuple[str, str | None, str]:
+    """One --transport item: a land law, with "+" the land's own salt sources
+    (#191), and optionally ":" one of the block's advection schemes (#156),
+    such as "soil-store+groundwater:tvd-van-leer". Returns (the law as
+    `fdmr_plugins.transport.land.parse_law` takes it, the scheme or None, the
+    name its results are kept under: law, or law_scheme)."""
+    from fdmr_plugins.transport import SCHEMES
+    from fdmr_plugins.transport.land import parse_law
+
+    law, _, scheme = item.partition(":")
+    parse_law(law)
+    if scheme and scheme not in SCHEMES:
+        raise ValueError(f"no advection scheme {scheme!r} in {item!r}")
+    return law, scheme or None, law if not scheme else f"{law}_{scheme}"
+
+
 def transport_stations(exp: dict, run_dir: Path, start: int, land: str = "prescribed",
                        stores: dict[int, float] | None = None, cell_length: float | None = None,
+                       sources: dict[int, float] | None = None,
+                       store_start: dict[int, float] | None = None,
                        scheme: str | None = None) -> tuple[dict, dict]:
     """Our own transport block (fdmr_plugins.transport, #124) on the run's
     HYDRO tidefile with QUAL's own inputs, from QUAL's start: each EC
@@ -325,7 +352,8 @@ def transport_stations(exp: dict, run_dir: Path, start: int, land: str = "prescr
     first = qual_driver.record_of(g, t_q)
     rows: list = []
     more = {"scheme": scheme} if scheme else {}
-    rec, out, _, check = qual_driver.run(tf, src, g, first, last, sts, c0, land=land, stores=stores, drains=rows, **more)
+    rec, out, _, check = qual_driver.run(tf, src, g, first, last, sts, c0, land=land, stores=stores, drains=rows,
+                                         sources=sources, store_start=store_start, **more)
     t1 = g.t0 + int(rec[1]) * g.dt  # the first 15-minute value after QUAL's start, as read_stations reads QUAL's
     series = {k: {d: round(v, 3) for d, v in daily(list(out[1:, j]), t1).items()} for j, k in enumerate(keys)}
     dr = np.array(rows)
@@ -386,6 +414,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("work")
     ap.add_argument("out")
     ap.add_argument("--only", help="one experiment by name")
+    ap.add_argument("--scenario", help="run only this scenario of each experiment (such as as-built); the others' "
+                                       "daily series already in WORK are scored as they are")
     ap.add_argument("--transport-cell-length", type=float, default=None,
                     help="m: our transport block's target cell length (default the block's own)")
     ap.add_argument("--rerun", action="store_true", help="run scenarios again even if their daily series exist")
@@ -397,8 +427,13 @@ def main(argv: list[str] | None = None) -> int:
                     help="a trial: name=ratio,... sets those reservoirs' COEF_OUT to ratio x COEF_IN, in place of the region's")
     ap.add_argument("--transport", default="",
                     help="also run our own transport block on each run's flows (#124): laws for the land's drains, "
-                         "comma separated (prescribed, salt-balance, soil-store), each optionally law:scheme for one of the block's "
-                         "advection schemes (#156); writes transport_<law>.json (transport_<law>_<scheme>.json) beside daily.json")
+                         "comma separated (prescribed, salt-balance, soil-store, and soil-store with the land's own salt "
+                         "sources from land.toml joined by +, such as soil-store+groundwater, #191), each optionally "
+                         "law:scheme for one of the block's advection schemes (#156), such as soil-store+groundwater:tvd-van-leer; "
+                         "writes transport_<law>.json (transport_<law>_<scheme>.json) beside daily.json")
+    ap.add_argument("--store-passes", type=int, default=1,
+                    help="soil-store laws: runs of the block in a row, each store starting where the last ended "
+                         "(#191; the given drain salinity in the first)")
     ap.add_argument("--drain-balance", type=int, default=None,
                     help="a trial: passes balancing the land drains' salt (#43), in place of the region's setting; 0 for none")
     ap.add_argument("--reservoir-surveys", default=None,
@@ -422,10 +457,14 @@ def main(argv: list[str] | None = None) -> int:
         cfg = {**cfg, "transport": [x.strip() for x in args.transport.split(",") if x.strip()]}
         if args.transport_cell_length:
             cfg["transport_cell_length"] = args.transport_cell_length
-        if any(x.partition(":")[0] == "soil-store" for x in cfg["transport"]):  # the land units' stores (#128)
-            from fdmr_plugins.transport import land
+        cfg["store_passes"] = args.store_passes
+        from fdmr_plugins.transport import land
 
+        laws = {spec: land.parse_law(spec) for spec in dict.fromkeys(transport_item(x)[0] for x in cfg["transport"])}
+        if any(law == "soil-store" for law, _ in laws.values()):  # the land units' stores (#128)
             cfg["land_units"] = land.load_units(region_dir)
+            # and their own salt (#191)
+            cfg["land_sources"] = {spec: land.load_sources(region_dir, names) for spec, (_, names) in laws.items() if names}
     if args.reservoir_out_ratio:
         cfg = {**cfg, "reservoir_out_ratio": {k: float(v) for k, v in (x.split("=") for x in args.reservoir_out_ratio.split(","))}}
     surveys = args.reservoir_surveys if args.reservoir_surveys is not None else cfg.get("reservoir_surveys")
@@ -443,7 +482,10 @@ def main(argv: list[str] | None = None) -> int:
         for sc in exp["scenario"]:
             folder = work / exp["name"] / sc["name"]
             daily_file, record = folder / "daily.json", folder / "run.json"
-            if not (daily_file.exists() and not args.rerun) and not args.rescore:
+            run_it = not (daily_file.exists() and not args.rerun) and not args.rescore
+            if args.scenario and sc["name"] != args.scenario:
+                run_it = False  # kept as it is in WORK, still scored
+            if run_it:
                 print(f" {sc['name']}: {sc['label']}", flush=True)
                 t = time.time()
                 started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")

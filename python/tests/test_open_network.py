@@ -189,3 +189,208 @@ def test_salt_comes_in_from_the_sea_and_the_river_pushes_it_back(region):
     # fresher than the river (but for the start's settling, within 1%).
     assert c.min() >= 99.0 and c.max() <= 10_000.0
     assert c[-1] > 200.0
+
+
+def test_a_network_names_its_line_and_bed_sources():
+    """#180: no country's waterways or survey are assumed; each is named."""
+    base = {"dx_m": 1000, "top": 3.0}
+    with pytest.raises(ValueError, match="lines"):
+        nb.sources(base)
+    with pytest.raises(ValueError, match="bed"):
+        nb.sources({**base, "lines": "pdok"})
+    assert nb.sources({**base, "lines": "pdok", "bed": "rws_bathymetry"}) == ("pdok", "rws_bathymetry", "survey")
+    with pytest.raises(ValueError, match="bbox"):
+        nb.sources({**base, "lines": "nhd", "bed": "ncei_dem"})
+    with pytest.raises(ValueError, match="bank_m"):
+        nb.sources({**base, "lines": "nhd", "bed": "ncei_dem", "bbox": [0, 0, 1, 1], "banks": "land"})
+    assert nb.sources({**base, "lines": "nhd", "bed": "ncei_dem", "bbox": [0, 0, 1, 1], "banks": "land", "bank_m": 200}) \
+        == ("nhd", "ncei_dem", "land")
+
+
+def test_on_a_topobathymetric_model_the_banks_are_where_land_stays_high():
+    """banks = "land": out from the line to ground above top for bank_m on end;
+    a narrow island inside stays in the profile, dry until the water reaches it."""
+    off = np.arange(-300.0, 300.1, 20.0)  # 31 samples
+    z = np.full(off.shape, 10.0)  # land
+    z[(off >= -160) & (off <= 160)] = -8.0  # the channel
+    z[(off >= 40) & (off <= 80)] = 4.0  # an island 60 m across, above top
+    z[(off >= 280)] = -2.0  # a pond behind 120 m of bank, not the channel's
+    o, zz = nb.channel_run(off, list(z), banks="land", top=3.0, bank_m=100.0)
+    assert o[0] == -160.0 and o[-1] == 160.0
+    assert zz[list(o).index(60.0)] == 4.0  # the island kept, at its height
+    _, w, _ = nb.table(o, zz, top=3.0)
+    _, w_open, _ = nb.table(o, np.where(zz > 3.0, -8.0, zz), top=3.0)
+    assert 30 <= w_open[-1] - w[-1] <= 60  # at the top the island (60 m, its edges partly wet) is still dry
+    # The line's point on a bar: the water nearest it, the bar inside the channel.
+    z2 = z.copy()
+    z2[(off >= -20) & (off <= 0)] = 6.0  # a bar 40 m across under the line
+    o2, _ = nb.channel_run(off, list(z2), banks="land", top=3.0, bank_m=100.0)
+    assert o2[0] == -160.0 and o2[-1] == 160.0
+    # No water within reach of the line: none.
+    assert nb.channel_run(off, [10.0] * len(off), banks="land", top=3.0, bank_m=100.0) is None
+
+
+def test_a_network_is_built_from_the_named_sources(tmp_path):
+    """The builder walks each channel's line and samples its bed through the
+    sources it is handed (the network file names them; here stand-ins)."""
+    lat = 46.2
+    k = 111_195.0 * math.cos(math.radians(lat))
+    (tmp_path / "n.toml").write_text(f"""
+[network]
+datum = "NAVD88"
+lines = "nhd"
+bed = "ncei_dem"
+banks = "land"
+bank_m = 100
+bbox = [-124.0, 46.0, -123.0, 46.5]
+dx_m = 1000
+half_m = 400
+step_m = 20
+top = 3.0
+
+[[junctions]]
+id = "a"
+lon = -123.9
+lat = {lat}
+
+[[junctions]]
+id = "b"
+lon = {-123.9 + 3000 / k}
+lat = {lat}
+
+[[channels]]
+id = "c"
+names = ["River"]
+from = "a"
+to = "b"
+""", encoding="utf-8")
+
+    def waterways(names, a, b, join_m=25.0):
+        assert names == ["River"]
+        return [a, b]
+
+    def bed(points):  # a channel 200 m wide about the line's latitude, land beyond
+        return [-6.0 if abs(p[1] - lat) * 111_195.0 < 110 else 8.0 for p in points]
+
+    out = nb.build(tmp_path, "n", sections=bed, waterways=waterways)
+    c = out["channels"][0]
+    assert out["datum"] == "NAVD88" and len(c["sections"]) in (4, 5) and c["length_m"] == pytest.approx(3000, rel=0.01)
+    assert all(190 <= s["bank_to_bank_m"] <= 220 for s in c["sections"])
+
+
+def test_past_the_last_reading_the_sea_follows_its_tide_prediction_moved_by_the_residual(region):
+    """#194: a sea station with no forecast of its own takes its tide
+    prediction after its last reading, moved by the readings' mean difference
+    from it over the day before (the river's and the weather's part)."""
+    p = region / "net.toml"
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        'stage = { source = "x", site = "sea" }',
+        'stage = { source = "x", site = "sea", forecast_from = { source = "x", site = "sea", quantity = "tide_prediction" } }'),
+        encoding="utf-8")
+    t0 = 1_800_000_000
+    steps = int(3 * 86_400 / 300)
+    now = t0 + 2 * 86_400
+    tide = make_series(0.8)
+
+    def series(source, site, quantity, a, b):
+        if quantity == "tide_prediction":
+            return tide(source, site, "water_level", a, b)
+        rows = tide(source, site, quantity, a, b)
+        if quantity == "water_level":  # measured 0.3 m above the prediction, until now
+            rows = [(t, v + 0.3) for t, v in rows if t <= now]
+        return rows
+
+    d = open_network.drive(region, "net", series, t0, steps, now=now)
+    sea = next(s for n, s in d.run.stage if n == 0)
+    t = t0 + 300 * np.arange(1, steps + 1)
+    ahead = t > now + 3600
+    want = np.array([0.8 * math.sin(2 * math.pi * x / (12.42 * HOUR)) + 0.3 for x in t[ahead]])
+    assert np.allclose(np.array(sea)[ahead], want, atol=0.02)
+    assert any("tide prediction" in n and "+0.30" in n for n in d.notes)
+
+
+def test_a_junction_may_take_the_sum_of_several_gauges(region):
+    """#194: a river gauged only above and on its tributaries enters as their sum."""
+    p = region / "net.toml"
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        'inflow = { source = "x", site = "river" }',
+        'inflow = [{ source = "x", site = "river" }, { source = "x", site = "creek" }]'), encoding="utf-8")
+    d = open_network.drive(region, "net", make_series(0.8), 1_800_000_000, 12)
+    (node, q), = d.run.inflow
+    assert node == 2 and q[0] == pytest.approx(1000.0)  # 500 m3/s from each
+    assert [s["site"] for s in open_network.inflows({"inflow": [{"site": "a"}, {"site": "b"}]})] == ["a", "b"]
+    assert open_network.inflows({}) == []
+
+
+def test_a_channel_off_the_bed_model_takes_its_neighbours_section_at_their_junction(tmp_path):
+    """A channel with no bed level anywhere names a channel built before it that
+    shares a junction (`sections_from`): that one's section there, throughout."""
+    lat = 45.4
+    k = 111_195.0 * math.cos(math.radians(lat))
+    (tmp_path / "n.toml").write_text(f"""
+[network]
+datum = "NAVD88"
+lines = "nhd"
+bed = "ncei_dem"
+banks = "land"
+bank_m = 50
+bbox = [-123.0, 45.0, -122.0, 46.0]
+dx_m = 1000
+half_m = 300
+step_m = 20
+top = 6.0
+
+[[junctions]]
+id = "a"
+lon = -122.6
+lat = {lat}
+
+[[junctions]]
+id = "b"
+lon = {-122.6 + 2000 / k}
+lat = {lat}
+
+[[junctions]]
+id = "c"
+lon = {-122.6 + 4000 / k}
+lat = {lat}
+
+[[channels]]
+id = "surveyed"
+names = ["R"]
+from = "b"
+to = "c"
+
+[[channels]]
+id = "off"
+names = ["R"]
+from = "a"
+to = "b"
+sections_from = "surveyed"
+""", encoding="utf-8")
+
+    def bed(points):  # surveyed east of b only
+        return [(-5.0 if abs(p[1] - lat) * 111_195.0 < 110 else 9.0) if p[0] > -122.6 + 2000 / k else None for p in points]
+
+    out = nb.build(tmp_path, "n", sections=bed, waterways=lambda n, a, b, join_m=25.0: [a, b])
+    off = out["channels"][1]
+    assert off["id"] == "off" and all(s["from_channel"] == "surveyed" for s in off["sections"])
+    assert off["sections"][0]["z"] == out["channels"][0]["sections"][0]["z"]
+    assert len(off["unsurveyed_m"]) == len(off["sections"])
+
+
+def test_a_station_is_placed_in_the_water_of_a_wide_channel_whose_line_runs_along_one_shore():
+    """#194: inside its section's banks a station kilometres off the line is in
+    the channel's water; past them, and past STATION_OFF_M, it is in none."""
+    lat = 46.2
+    k = 111_195.0 * math.cos(math.radians(lat))
+    line = [[-123.9, lat], [-123.9 + 10_000 / k, lat]]
+    secs = [{"z": [-10, 3], "w": [5000, 6000], "p": [5000, 6000], "banks_m": [-200.0, 6000.0]} for _ in range(11)]
+    chans = [{"id": "wide", "coords": line, "sections": secs}]
+    south = {"site": "s", "lon": -123.9 + 5000 / k, "lat": lat - 5000 / 111_195.0}
+    assert open_network.place(chans, south) == (0, 5)
+    with pytest.raises(ValueError, match="no channel's water"):
+        open_network.place(chans, {**south, "lat": lat - 8000 / 111_195.0})
+    old = [{"id": "old", "coords": line, "sections": [{k2: v for k2, v in s.items() if k2 != "banks_m"} for s in secs]}]
+    with pytest.raises(ValueError):  # a network built before banks were kept: 1500 m, as before
+        open_network.place(old, south)

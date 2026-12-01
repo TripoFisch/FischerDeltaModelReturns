@@ -105,3 +105,56 @@ def test_on_our_solver_the_island_fills_through_the_breach_then_follows_the_tide
     assert max(second_day) - min(second_day) > 0.5 and max(second_day) <= max(tide) + 0.05
     water = [row[-1] for row in e]
     assert water[-1] == pytest.approx(area * (level[-1] + 4.0), rel=1e-3)
+
+
+# Tidal pools missing from DWR's grid (#163): always open, no rule.
+P = breach.TidalPool("mcw", (-0.5, 0.5, 1.5), (0.0, 2e6, 4e6), 1.2,
+                     (breach.Opening(258, 99.9, 0.82, 0.65), breach.Opening(258, 99.9, 1.21, 0.65), breach.Opening(260, 50.0, 1.0, 0.4)))
+
+
+def test_a_tidal_pool_reads_as_hydro_reads_it_and_is_always_open(tmp_path):
+    (tmp_path / "hydro.inp").write_text("GRID\nEND\n\nINITIAL_CONDITION\nEND\n\nOPERATION\nEND\n", encoding="utf-8")
+    notes = breach.add_pools(tmp_path, ["hydro.inp"], [P])
+    assert "node 258 over 99.9 m at 0.82 m" in notes[0]["how"]
+    main = (tmp_path / "hydro.inp").read_text(encoding="utf-8")
+    assert "tidal pools missing from DWR's grid (#163)" in main and "breached" not in main
+    inputs = driver.read(tmp_path / "hydro.inp")
+    (res,) = inputs.rows("RESERVOIR")
+    assert res["NAME"] == "mcw" and float(res["BOT_ELEV"]) * FT == pytest.approx(-0.5, abs=1e-3)
+    vol = inputs.rows("RESERVOIR_VOL")
+    assert [round(float(r["ELEV"]) * FT, 2) for r in vol] == [-0.5, 0.5, 1.5, breach.TOP_M]
+    assert [round(float(r["AREA"]) * ACRE / 1e6, 3) for r in vol] == [0.0, 2.0, 4.0, 4.0]
+    # One gate per node, a weir device per opening, open both ways from the start.
+    assert sorted((g["NAME"], g["TO_NODE"]) for g in inputs.rows("GATE")) == [("mcw_258", "258"), ("mcw_260", "260")]
+    devs = inputs.rows("GATE_WEIR_DEVICE")
+    assert len(devs) == 3 and all(d["DEFAULT_OP"] == "gate_open" for d in devs)
+    assert sorted(float(d["CF_FROM_NODE"]) for d in devs) == [0.4, 0.65, 0.65]
+    assert sorted(round(float(d["ELEV"]) * FT, 2) for d in devs) == [0.82, 1.0, 1.21]
+    (ic,) = inputs.rows("RESERVOIR_IC")
+    assert float(ic["STAGE"]) * FT == pytest.approx(1.2, abs=1e-3)
+    assert not inputs.rows("OPERATING_RULE")
+    # Our solver's driver takes them as it takes DWR's restored sites' weirs: open, both ways.
+    gates = {g.name: g for g in driver.gate_tables(inputs).gates}
+    assert gates["mcw_258"].reservoir and [d.cf_from for d in gates["mcw_258"].devices] == [0.65, 0.65]
+
+
+def test_a_bad_tidal_pool_is_refused():
+    with pytest.raises(ValueError, match="opening"):
+        breach.pool_tables([breach.TidalPool("x", (0.0, 1.0), (0.0, 1.0), 0.5, ())])
+    with pytest.raises(ValueError, match="shrink"):
+        breach.pool_tables([breach.TidalPool("x", (0.0, 1.0), (2.0, 1.0), 0.5, P.openings)])
+
+
+def test_mccormack_williamson_is_the_radars_water_at_the_tides_level():
+    from fdmr_runner.delta import tidal_pools
+
+    region = Path(__file__).resolve().parents[2] / "regions" / "sf-bay-delta"
+    (pool,), centres = tidal_pools(region / "tidal_pools.toml", region)
+    assert pool.name == "mccormack_williamson" and "mccormack_williamson" in centres
+    area = lambda z: next(a for lv, a in zip(pool.levels[::-1], pool.areas[::-1]) if lv <= z)  # noqa: E731
+    # The radar sees 2.8 to 3.4 km2 of water on every pass (#125); the 3DEP cells hold that between 1.0 and 1.15 m.
+    assert 2.5e6 < area(1.0) < 3.0e6 and 3.1e6 < area(1.15) < 3.6e6
+    assert pool.areas[-1] == pytest.approx(439 * 99.9**2, rel=1e-6)
+    assert {o.node for o in pool.openings} == {258} and min(o.crest_m for o in pool.openings) == pytest.approx(0.82)
+    grid, _ = breach.pool_tables([pool])  # HYDRO takes it: at most 50 rows
+    assert grid.count("mccormack_williamson  ") >= len(pool.levels)

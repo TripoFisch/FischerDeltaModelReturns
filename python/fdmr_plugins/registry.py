@@ -163,10 +163,12 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                        "Each land unit (the land draining to a node) a block of its own (#128): its root zone a "
                                        "well-mixed store of water, its area times its land type's available water times root "
                                        "depth; what it takes brings salt in at the node's concentration, its drain carries the "
-                                       "store's, evaporation leaves the salt behind; from the drain's given salinity",
+                                       "store's, evaporation leaves the salt behind; from the drain's given salinity. "
+                                       "Optionally (soil-store+<source>, #191) the salt the land adds itself, per land type "
+                                       "and soil per area per year: groundwater, fertilizer, peat",
                                        "Areas, soils and node shares, available water and root depths from DWR's DeltaCD and "
                                        "DETAW (ref:dwr_deltacd); the balance Rath, Hutton and Roy 2025 enforce by passes "
-                                       "(ref:rath2025salt), here in the step",
+                                       "(ref:rath2025salt), here in the step; the land's own salt as land.toml sources it",
                                        "fdmr_plugins.transport.land, regions/<id>/land.toml, tools/land_units.py")],
         "temperature": [Maths("dsm2-qual-heat", "QUAL's surface heat budget for every channel under the region's weather",
                               "California DWR, DSM2 QUAL (heat; ref:dsm2)", "fdmr_plugins.dsm2.temperature")],
@@ -195,11 +197,16 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                             "A floating parcel in a channel whose banks the region types meets them at 12 eps / w^2, one over "
                             "the mean time for something spread evenly across a channel of width w to first reach either bank "
                             "by lateral mixing eps = 0.6 d u* (u* by Manning's law); at a meeting it strands at its bank "
-                            "type's share, and is taken back at the type's removal rate. Ashore it does not move",
+                            "type's share, and is taken back at the type's removal rate. Ashore it does not move. u* takes the "
+                            "channel's own n for its bed and its bank type's n for its two banks, each as deep as the water, "
+                            "composed over the wetted perimeter (#139)",
                             "Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law "
-                            "(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); "
+                            "(ref:chow1959); the composite n of Horton and Einstein (Chow 1959 p. 136, ref:chow1959); each bank "
+                            "type's n by its material and vegetation, Arcement and Schneider 1989 Tables 1 and 2 (ref:arcement1989); "
+                            "a channel's bank type from the shoreline nearest it (FDMR); first passage of a random walk between absorbing walls (FDMR, checked by simulation); "
                             "each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)",
-                            "crates/fdmr-math fate.rs bank_meeting_rate, crates/fdmr-compute network/banks.rs, network/mod.rs step_to")],
+                            "crates/fdmr-math fate.rs bank_meeting_rate composite_manning, crates/fdmr-compute network/banks.rs, "
+                            "network/mod.rs step_to; fdmr_plugins.banks")],
         "uptake-by-place": [Maths("areal-first-order",
                                   "A substance taken up at its own areal rate for the kind of place it is in (a channel, a "
                                   "tidal wetland, a flooded island, a forebay: the region's places.toml), over the water's depth "
@@ -543,6 +550,11 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_transport.py::test_a_soil_store_returns_what_it_takes_over_its_own_time",
         "python/tests/test_transport.py::test_a_soil_store_holds_a_dry_seasons_salt_for_the_wet_season",
         "python/tests/test_transport.py::test_the_regions_land_units_have_a_store_each",
+        "python/tests/test_transport.py::test_the_lands_own_salt_lifts_the_store_by_its_rate_over_the_drain",
+        "python/tests/test_transport.py::test_a_land_types_salt_sources_are_per_area_per_year",
+        "python/tests/test_transport.py::test_a_soil_store_can_start_where_a_pass_before_ended",
+        "python/tests/test_transport.py::test_the_regions_land_types_give_their_own_salt_with_sources",
+        "check: delta-land-drains (tools/validation/land_drains/drains_128.py)",
     ),
     "dsm2-qual-heat": (
         "python/tests/test_dsm2.py::test_temperature_study_gives_every_inflow_a_series",
@@ -633,6 +645,9 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-compute/src/network/banks.rs::floating_parcels_strand_at_the_meeting_rate",
         "crates/fdmr-compute/src/network/banks.rs::refloating_balances_stranding",
         "crates/fdmr-compute/src/network/banks.rs::what_does_not_float_or_has_no_typed_bank_never_strands",
+        "crates/fdmr-math/src/fate.rs::a_channels_n_is_its_bed_and_banks_by_wetted_perimeter",
+        "crates/fdmr-compute/src/network/banks.rs::a_rougher_bank_mixes_faster_by_its_share_of_the_wetted_perimeter",
+        "python/tests/test_banks.py::test_a_channel_takes_the_bank_type_along_most_of_it",
     ),
     "theta-correction": ("crates/fdmr-math/src/fate.rs::rates_with_temperature",),
     "fingas-empirical": (

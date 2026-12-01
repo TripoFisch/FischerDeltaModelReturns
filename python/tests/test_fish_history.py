@@ -221,6 +221,30 @@ def test_presence_by_month_says_where_it_disagrees_with_the_rule():
     assert "month 1: a rule month, occurrence only 0.00 of the peak" in a["disagree"]
 
 
+def test_a_season_month_by_month_is_scored_by_its_factor():
+    samples, catch = _tables()
+    rule = {"name": "x", "kind": "target", "reaches": ["delta"], "closed_months": [1],
+            "monthly_season": [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.2, 0.0, 0.0, 0.0, 0.0]}
+    a = rules_check.presence(samples, catch, rule, "striped_bass")["fo_adult_size"]
+    assert a["rule_relative"][0] is None and a["rule_relative"][5:8] == [1.0, 1.0, 0.2]  # January closed: left out
+    assert a["disagree"] == ["month 8: occurrence 1.00 of the peak, rule 0.20"]
+    assert a["against_rule"]["n"] == 11
+
+
+def test_salvage_is_kept_apart_and_checks_a_protected_species_months():
+    pd = pytest.importorskip("pandas")
+    samples = pd.DataFrame([{"survey": "Salvage", "sample_id": f"v{i}", "reach": "delta", "date": f"2010-{1 + i % 12:02d}-01"}
+                            for i in range(480)])
+    catch = pd.DataFrame([{"sample_id": f"v{i}", "species": "green_sturgeon", "life_stage": "unmeasured", "value": 1.0}
+                          for i in range(480) if (1 + i % 12) in (1, 7)])
+    rule = {"name": "x", "kind": "protected", "reaches": ["delta"], "months": list(range(2, 13))}
+    sv = rules_check.salvage(samples, catch, rule, "green_sturgeon")
+    assert sv["months_met"] == [1, 7] and sv["relative"][0] == 1.0 and sv["relative"][1] == 0.0
+    assert sv["disagree"] == ["month 1: met at the export facilities, not a flagged month"]
+    p = rules_check.presence(samples, catch, rule, "green_sturgeon")
+    assert p["samples"] == 0  # salvage is not a place's catch
+
+
 def test_bands_set_relative_catch_against_relative_score():
     samples, catch = _tables()
     rule = {"name": "x", "kind": "target", "reaches": ["delta"], "months": list(range(1, 13)),

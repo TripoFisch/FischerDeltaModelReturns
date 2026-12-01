@@ -1,0 +1,38 @@
+Sturgeon's next release is milestone 2.0. These notes grow as each piece is merged and deployed; the release is not tagged yet. Everything below is live unless it says otherwise.
+
+**Live:** [San Francisco Bay-Delta](https://tripofisch.com/sturgeon/bay-delta/) and [Rhine-Meuse](https://tripofisch.com/sturgeon/rhine-meuse/).
+
+## Model rule and default changes (old → new)
+
+- **Fishing forecast rules** (#190, approved by the owner 30 Nov and 1 Dec 2026, from the fish surveys only; the anglers' survey is not used):
+  - **Green sturgeon:** the flag covered water of 8.8–32.1 psu; it now covers 0–32.1 psu, reaching the Delta's fresh water, where most green sturgeon the surveys catch are found. Salvage at the export pumps meets them in every month (#183).
+  - **Striped bass:** every month counted the same; each month is now weighted by how often the surveys catch adult-size fish, highest April–June (May 0.81, June 1), lowest August–October (about 0.1).
+  - **American shad:** the season followed the 1970s–80s Clarksburg trap catch, March–June with a May peak; it now follows the surveys: May 0.71, June 1, July and August 0.58, almost nothing in March and April.
+  - **Fall-run Chinook:** August–November counted equally; now August 0.1, September 0.55, October 1, November 0.4 and December 0.3 until the season closes on 16 December.
+  - **White sturgeon:** unchanged.
+  - **Wording:** the forecast speaks of the conditions where these fish are usually found, not of salinity bringing them.
+- **Little Franks Tract** (#168): its pool held DWR's grid-table volume below 0 m NAVD88 (1,654 acre-ft); it now holds what DWR's 2020 survey found (999 acre-ft), and is drawn on the survey's outline instead of a disc.
+- **Delta banks** (#139): no Delta channel had a bank type, and a bank's type set only what strands. Now 72 channels round Suisun Marsh, Sherman and Browns Islands and Big Break are typed by their nearest shoreline, and each bank type's Manning's n (USGS WSP 2339) sets how fast a floating slick mixes to the banks. Sheltered riprap (ESI 8C) now counts as riprap, on the Bay's shores too.
+- **Crossing into the Bay** (#162, #197): "come in through the Golden Gate" counted a parcel again each time it left past the coastal join and came back; each parcel is now counted once.
+- **Nightly exchange** (#161): ran on the Bay alone, so water past the join could not return; now runs on the Bay and the coast together, with the Bay-only figure alongside.
+- **Water age** (#167): covered only the 14 published days; now reaches back 180 more days of NOAA's archived nowcasts, with the Delta outflow set to the measured value.
+- **Land drains** (#191): the drain check scored every day of each experiment; it now scores only the judged days, leaving out the first months while the channels fill with salt. The default land law stays `prescribed`.
+
+## New
+
+- **Residence time, exposure time and return coefficient** for each place a release enters, with spring and neap maps for the Bay (#197).
+- **The coast's radar check** scores WCOFS's top level and shows a steady offset as one; WCOFS's 40 levels are kept for full-3D runs (#149, #150).
+- **The outfall's share of the channel**: the substance panel says when a release's flow is more than 5% of the channel's (#160).
+- **Survey water check on DWR's historical inputs**, 2015–2024, with r² beside MacWilliams et al. 2016's benchmark (#184; runner job pending).
+- **Land's own salt** for the `soil-store` law: groundwater, fertilizer and peat, each sized from published measurements, not fitted (#191; trial only).
+- **McCormack-Williamson Tract** as a tidal pool, built and switched off until its trial (#163).
+- **The layered salt-wedge block** (#179), any number of layers, coupled to the Rhine-Meuse network; not published. On a held-out fortnight three layers beat the single-layer network by a fifth (median RMSE 1,632 against 2,047 mg/L chloride); two layers were worse.
+- **The Columbia River** (#194), stage 1: built and run by hand, not yet live.
+- **Each region on its own timetable**: cycles staggered by region (Bay-Delta :20, Rhine-Meuse :50).
+
+## Fixed
+
+- The old experiments and blocks pages redirect to the validation page and the editor (#154).
+- Rhine-Meuse no longer asks for a seabed it doesn't have (#165).
+- The seams check no longer skips a checkout under `.claude` (#140).
+- The Sacramento's network channels above node 330 are no longer drawn twice (#189).

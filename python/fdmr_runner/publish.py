@@ -833,6 +833,13 @@ def river_changes(region_dir: Path, store: Store, releases: list, calibration: d
     return added
 
 
+def channel_places(geometry: dict, ids: list[int]) -> tuple[list[int], list[int]]:
+    """A network's channels by their place in its geometry's `elements`, from
+    their ids (DWR's channel numbers); and the ids it does not have."""
+    at = {e["id"]: i for i, e in enumerate(geometry["elements"])}
+    return [at[c] for c in ids if c in at], [c for c in ids if c not in at]
+
+
 def publish(
     region_dir: Path,
     store: Store,
@@ -972,7 +979,20 @@ def publish(
         rec = registry.record(r["kind"], chosen.get(r["id"]))
         r["maths"] = {p: m for p, m in rec.items() if p in runs[r["id"]]} if runs.get(r["id"]) else rec
     ids = {r["id"] for r in index["reaches"]}
-    joins = [{k: h[k] for k in ("from", "to", "node") if k in h} for h in region.handoffs if h["from"] in ids and h["to"] in ids and "node" in h]
+    at_node = [h for h in region.handoffs if h["from"] in ids and h["to"] in ids and "node" in h]
+    joins = [{k: h[k] for k in ("from", "to", "node") if k in h} for h in at_node]
+    # The network's channels whose water the reach handing over already draws
+    # (region.toml `drawn_by_from`, #189): by their place in its geometry.
+    for j, h in zip(joins, at_node):
+        if not h.get("drawn_by_from"):
+            continue
+        try:
+            geo = json.loads((cdir / "geometry" / f"{h['to']}.json").read_text(encoding="utf-8"))
+            j["hidden"], missing = channel_places(geo, h["drawn_by_from"])
+        except (OSError, ValueError, KeyError) as e:
+            missing = [f"geometry unread: {e}"]
+        if missing:
+            problems.append({"step": f"handoff {h['from']} to {h['to']}", "error": f"drawn_by_from: {h['to']} has no channels {missing}"[:300]})
     # A river reach ending on another (a tributary joining a river): where along it.
     lines = {r["id"] for r in index["reaches"] if r.get("dims") == 1 and not r.get("network")}
     for h in region.handoffs:
@@ -1031,6 +1051,11 @@ def publish(
     if not hindcast and charts.exists():
         shutil.copyfile(charts, cdir / "charts.json")
         index["charts"] = "charts.json"
+    # Whether the region has a seabed (tools/seabed.py, #107): built off-cycle
+    # beside the basemap, where the region has seabed.toml. The viewer asks
+    # for basemap/<region>.seabed.json only where this says so (#165).
+    if (Path(region_dir) / "seabed.toml").exists():
+        index["seabed"] = True
     # Places to start a spill at sea (#114): the region's own list, for the map's menu.
     sp = Path(region_dir) / "spills.toml"
     if not hindcast and sp.exists():

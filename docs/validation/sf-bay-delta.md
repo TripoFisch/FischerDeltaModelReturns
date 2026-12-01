@@ -36,9 +36,9 @@ filtered (Godin's filter, [godin1972](../references.md#godin1972)) and raw are r
 | [bd-blooms](#bd-blooms) | forecasts | the bloom forecast's classes against cyanobacteria surveys | yes: the class boundaries come from the literature, not these data | 2007-2021 | [tools/validation/blooms/results.md](../../tools/validation/blooms/results.md) |
 | [bd-sturgeon](#bd-sturgeon) | forecasts | the fishing forecast's salinity and temperature bands against trammel-net catches | see the notes | 2006-2022 | [tools/validation/cdfw_sturgeon/results.md](../../tools/validation/cdfw_sturgeon/results.md) |
 | [bd-solver-shadow](#bd-solver-shadow) | tidal network | our own solver's levels, flows and QUAL's EC on its flows, against DSM2's HYDRO | not a measurement check: model against model, each cycle | the shadow's window, each cycle | [tools/validation/solver/README.md](../../tools/validation/solver/README.md) |
-| [delta-land-drains](#delta-land-drains) | tidal network | the salinity of what the land's drains return, under each land law (prescribed, salt balance, soil store) | the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, [dwr_deltacd](../references.md#dwr_deltacd)). The prescribed series: no, DWR made its seasonal drain salinity from MWQI's samples | the experiments' runs, 2014 to 2023; MWQI's record compared by island and calendar month | [tools/validation/land_drains/results.json](../../tools/validation/land_drains/results.json) |
-| [bd-fishing-history](#bd-fishing-history) | forecasts | the fishing forecast's months, season factors and salinity and temperature bands against the surveys' presence by month, the water each catch was made in, and anglers' catch by month | yes: the rules come from the literature and the regulations, nothing in them was fitted to these data, and none was changed by them | 1959-2026 (the surveys); July 2009 to December 2016 (the anglers) | [tools/validation/fish_history/results.json](../../tools/validation/fish_history/results.json) |
-| [bd-survey-water](#bd-survey-water) | tidal network, Bay mesh | temperature and salinity at each fish survey sample's place and hour: surface, column and bottom | yes: no correction uses these readings | where the runner's published cycles and hindcasts overlap the surveys | `tools/validation/survey_wq/results.json` (not yet) |
+| [delta-land-drains](#delta-land-drains) | tidal network | the salinity of what the land's drains return, under each land law (prescribed, salt balance, soil store) | the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, [dwr_deltacd](../references.md#dwr_deltacd)). The prescribed series: no, DWR made its seasonal drain salinity from MWQI's samples | the experiments' judged days, 2015 to 2023 (#191: the runs' first months, while the channels fill with salt, left out); MWQI's record compared by island and calendar month | [tools/validation/land_drains/results.json](../../tools/validation/land_drains/results.json) |
+| [bd-fishing-history](#bd-fishing-history) | forecasts | the fishing forecast's months, season factors and salinity and temperature bands against the surveys' presence by month, the water each catch was made in, and anglers' catch by month | partly: since #190 (the owner's decision, 1 Dec 2026) striped bass's, American shad's and fall-run Chinook's month-by-month seasons and green sturgeon's salinity range are read from these surveys, so for them the check shows the rule follows the record, not a test; the rest (white sturgeon, every salinity and temperature band, green sturgeon's temperature range) come from the literature and the regulations, not from these data. The anglers' survey is not used for any rule | 1959-2026 (the surveys); July 2009 to December 2016 (the anglers) | [tools/validation/fish_history/results.json](../../tools/validation/fish_history/results.json) |
+| [bd-survey-water](#bd-survey-water) | tidal network, Bay mesh | temperature and salinity at each fish survey sample's place and hour: surface, column and bottom | yes: no correction uses these readings | where the runner's published cycles and hindcasts overlap the surveys; and the Delta's historical run on DWR's historical inputs, 1 Jan 2015 to 1 Dec 2024 (historical.py), 102,601 readings in the Delta | `tools/validation/survey_wq/results.json` (not yet) |
 
 **No check yet** for: canals, particle spreading.
 
@@ -505,41 +505,43 @@ Results kept as prose in [tools/validation/solver/README.md](../../tools/validat
 - **Tests:** tidal network: the salinity of what the land's drains return, under each land law (prescribed, salt balance, soil store).
 - **Data:** DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), [dwr_wq_discrete](../references.md#dwr_wq_discrete); USGS's Grizzly Island wetland salinity, 2016-2019, [schacter2021](../references.md#schacter2021).
 - **Held out:** the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, [dwr_deltacd](../references.md#dwr_deltacd)). The prescribed series: no, DWR made its seasonal drain salinity from MWQI's samples.
-- **Period:** the experiments' runs, 2014 to 2023; MWQI's record compared by island and calendar month.
-- **Run:** python -m fdmr_runner.experiment ... --transport prescribed,salt-balance,soil-store on the runner (writes each drain's daily salinity), then python tools/validation/land_drains/drains_128.py score WORK.
+- **Period:** the experiments' judged days, 2015 to 2023 (#191: the runs' first months, while the channels fill with salt, left out); MWQI's record compared by island and calendar month.
+- **Run:** python -m fdmr_runner.experiment ... --transport prescribed,salt-balance,soil-store on the runner (writes each drain's daily salinity; soil-store+groundwater and the land's other own salt sources, with --store-passes, #191), then python tools/validation/land_drains/drains_128.py score WORK; the rule-outs and offline replays of #191 in tools/validation/land_drains/land_salt_191.md.
 - **Results:** [tools/validation/land_drains/results.json](../../tools/validation/land_drains/results.json).
 
-Scored 2026-11-30 on the experiments' as-built runs. uS/cm.
+Scored 2026-11-30 on the experiments' as-built runs, on each experiment's judged days (the channels' first months, still filling with salt, left out). uS/cm.
+
+Scored on every day of the runs (#173): same days r 0.10 / 0.17 / 0.87 and season r 0.23 / 0.47 / 0.47 for prescribed / salt-balance / soil-store. The rule-outs and the land's own salt: land_salt_191.md.
 
 **Same days** (Mayberry Farms, Sherman Island, 2014-15; Arbor Road, 2022-23): each sample against that day's drain.
 
 | Law | n | Bias | RMSE | r | KGE | Willmott d | Measured mean | Modelled mean |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| prescribed | 34 | -2315 | 3148 | 0.100 | -0.356 | 0.433 | 3516 | 1202 |
-| salt-balance | 34 | -1167 | 2885 | 0.168 | 0.101 | 0.525 | 3516 | 2349 |
-| soil-store | 34 | -1516 | 1970 | 0.873 | 0.355 | 0.694 | 3516 | 2000 |
+| prescribed | 17 | -1687 | 2106 | 0.416 | -0.080 | 0.504 | 2875 | 1187 |
+| salt-balance | 17 | 608 | 1122 | 0.964 | 0.367 | 0.902 | 2875 | 3483 |
+| soil-store | 17 | -712 | 887 | 0.966 | 0.594 | 0.867 | 2875 | 2163 |
 
 **Season by island** (MWQI, 1985-2004): each island's median in a calendar month against its modelled drain's mean over that month in the four runs.
 
 | Law | Islands | n | Bias | RMSE | r | KGE | Willmott d | Measured mean | Modelled mean |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| prescribed | 30 | 268 | -46.0 | 888 | 0.226 | 0.118 | 0.404 | 970 | 924 |
-| salt-balance | 30 | 268 | -292 | 815 | 0.467 | 0.247 | 0.583 | 970 | 678 |
-| soil-store | 30 | 268 | -353 | 836 | 0.468 | 0.187 | 0.550 | 970 | 617 |
+| prescribed | 30 | 268 | -39.1 | 879 | 0.238 | 0.123 | 0.410 | 970 | 931 |
+| salt-balance | 30 | 268 | -431 | 893 | 0.478 | 0.264 | 0.608 | 970 | 539 |
+| soil-store | 30 | 268 | -367 | 867 | 0.446 | 0.241 | 0.579 | 970 | 603 |
 
 **Suisun's managed wetlands, 2018**: the share of their area whose drain's monthly mean is above 2 ppt / above 9 ppt, against USGS's bounds across 2016-2019 (May: 81-95% / 5-21%; April to July: 64-100% / at most 42%).
 
 | Law | April | May | July | May within | April-July within |
 | --- | --- | --- | --- | --- | --- |
-| prescribed | 0% / 0% | 0% / 0% | 0% / 0% | no | no |
-| salt-balance | 0% / 0% | 0% / 0% | 25% / 0% | no | no |
-| soil-store | 13% / 0% | 13% / 0% | 39% / 2% | no | no |
+| prescribed | not judged | not judged | 0% / 0% | – | – |
+| salt-balance | not judged | not judged | 25% / 0% | – | – |
+| soil-store | not judged | not judged | 39% / 2% | – | – |
 
 ### bd-fishing-history
 
 - **Tests:** forecasts: the fishing forecast's months, season factors and salinity and temperature bands against the surveys' presence by month, the water each catch was made in, and anglers' catch by month.
 - **Data:** IEP's fish surveys through LTMRdata ([ltmrdata](../references.md#ltmrdata)), each sample's catch, temperature and salinity; the Central Valley Angler Survey ([cdfw_cvas](../references.md#cdfw_cvas)), scored but kept out of the repository until its lead agrees.
-- **Held out:** yes: the rules come from the literature and the regulations, nothing in them was fitted to these data, and none was changed by them.
+- **Held out:** partly: since #190 (the owner's decision, 1 Dec 2026) striped bass's, American shad's and fall-run Chinook's month-by-month seasons and green sturgeon's salinity range are read from these surveys, so for them the check shows the rule follows the record, not a test; the rest (white sturgeon, every salinity and temperature band, green sturgeon's temperature range) come from the literature and the regulations, not from these data. The anglers' survey is not used for any rule.
 - **Period:** 1959-2026 (the surveys); July 2009 to December 2016 (the anglers).
 - **Run:** python -I tools/validation/fish_history/ltmr.py --data DATA (and cvas.py), then rules_check.py (by hand; the tables stay outside the repository).
 - **Results:** [tools/validation/fish_history/results.json](../../tools/validation/fish_history/results.json).
@@ -548,8 +550,9 @@ Made 2026-11-30 by `tools/validation/fish_history/rules_check.py` from [ltmrdata
 
 | Species | Comparison | Data | n | Bias | RMSE | r | Willmott d |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| White sturgeon | presence by month, all sizes | 2116 samples with it | 12 | 0.229 | 0.296 | – | 0.455 |
-| White sturgeon | presence by month, adult-size | 71 samples with it | 12 | 0.423 | 0.513 | – | 0.440 |
+| White sturgeon | presence by month, all sizes | 2116 samples with it | 9 | -0.116 | 0.352 | -0.155 | 0.154 |
+| White sturgeon | presence by month, adult-size | 71 samples with it | 9 | 0.109 | 0.528 | -0.543 | 0.156 |
+| White sturgeon | met at the export facilities by month, all sizes | 540 of 337109 counts, 1993-2026; met in 12 months | – | – | – | – | – |
 | White sturgeon | salinity bands, all sizes, migration months | 946 samples with it | 5 | 0.115 | 0.139 | 0.985 | 0.949 |
 | White sturgeon | salinity bands, all sizes, other months | 617 samples with it | 5 | 0.041 | 0.112 | 0.946 | 0.964 |
 | White sturgeon | salinity bands, adult-size, migration months | 24 samples with it: too few | 5 | 0.037 | 0.496 | -0.347 | 0.176 |
@@ -557,24 +560,34 @@ Made 2026-11-30 by `tools/validation/fish_history/rules_check.py` from [ltmrdata
 | White sturgeon | caught temperatures | 3167 fish, 0.107 outside 9.0-24.0 °C | – | – | – | – | – |
 | Green sturgeon | presence by month, all sizes | 142 samples with it | 12 | 0.311 | 0.371 | – | 0.457 |
 | Green sturgeon | presence by month, adult-size | 4 samples with it: too few | – | – | – | – | – |
-| Green sturgeon | flagged ranges, all sizes | 126 fish: 0.309 inside (samples: 0.200) | – | – | – | – | – |
-| Green sturgeon | flagged ranges, adult-size | 2.000 fish: 1.000 inside (samples: 0.200) | – | – | – | – | – |
-| Striped bass | presence by month, all sizes | 90897 samples with it | 12 | 0.463 | 0.511 | – | 0.383 |
-| Striped bass | presence by month, adult-size | 2138 samples with it | 12 | 0.694 | 0.750 | – | 0.348 |
+| Green sturgeon | met at the export facilities by month, all sizes | 128 of 337109 counts, 1993-2026; met in 12 months | 12 | 0.317 | 0.383 | – | 0.424 |
+| Green sturgeon | flagged ranges, all sizes | 126 fish: 0.754 inside (samples: 0.677) | – | – | – | – | – |
+| Green sturgeon | flagged ranges, adult-size | 2.000 fish: 1.000 inside (samples: 0.677) | – | – | – | – | – |
+| Striped bass | presence by month, all sizes | 90897 samples with it | 12 | -0.230 | 0.335 | 0.552 | 0.634 |
+| Striped bass | presence by month, adult-size | 2138 samples with it | 12 | 0.000 | 0.003 | 1.000 | 1.000 |
+| Striped bass | met at the export facilities by month, all sizes | 154807 of 337109 counts, 1993-2026; met in 12 months | – | – | – | – | – |
 | Striped bass | salinity bands, all sizes, migration months | 20437 samples with it | 2 | -0.088 | 0.124 | – | 0.913 |
 | Striped bass | salinity bands, all sizes, other months | 35496 samples with it | 2 | -0.121 | 0.172 | – | 0.813 |
 | Striped bass | salinity bands, adult-size, migration months | 139 samples with it | 2 | 0.135 | 0.649 | – | 0.000 |
 | Striped bass | salinity bands, adult-size, other months | 335 samples with it | 2 | 0.127 | 0.179 | – | 0.922 |
-| American shad | presence by month, all sizes | 27591 samples with it | 12 | -0.107 | 0.738 | -0.556 | 0.175 |
-| American shad | presence by month, adult-size | 174 samples with it | 12 | 0.061 | 0.480 | 0.339 | 0.633 |
+| American shad | presence by month, all sizes | 27591 samples with it | 12 | -0.168 | 0.444 | 0.289 | 0.576 |
+| American shad | presence by month, adult-size | 174 samples with it | 12 | -0.000 | 0.003 | 1.000 | 1.000 |
+| American shad | met at the export facilities by month, all sizes | 128927 of 337109 counts, 1993-2026; met in 12 months | – | – | – | – | – |
 | American shad | salinity bands, all sizes, all months | 19482 samples with it | 2 | -0.289 | 0.409 | – | 0.513 |
+| American shad | salinity bands, all sizes, season months | 9694 samples with it | 2 | -0.159 | 0.224 | – | 0.885 |
 | American shad | salinity bands, adult-size, all months | 28 samples with it: too few | 2 | -0.304 | 0.582 | – | -0.000 |
+| American shad | salinity bands, adult-size, season months | 18 samples with it: too few | 2 | -0.257 | 0.363 | – | 0.634 |
 | American shad | temperature bands, all sizes, all months | 27026 samples with it | 4 | 0.060 | 0.469 | -0.141 | 0.289 |
+| American shad | temperature bands, all sizes, season months | 13297 samples with it | 4 | 0.140 | 0.598 | -0.351 | 0.237 |
 | American shad | temperature bands, adult-size, all months | 171 samples with it | 4 | 0.000 | 0.302 | 0.540 | 0.681 |
-| Chinook salmon, fall run | presence by month, all sizes | 49842 samples with it | 12 | -0.085 | 0.796 | -0.720 | 0.107 |
-| Chinook salmon, fall run | presence by month, adult-size | 72 samples with it | 12 | 0.100 | 0.349 | 0.713 | 0.773 |
+| American shad | temperature bands, adult-size, season months | 156 samples with it | 4 | -0.031 | 0.078 | 0.961 | 0.976 |
+| Chinook salmon, fall run | presence by month, all sizes | 49842 samples with it | 6 | 0.311 | 0.476 | -0.146 | 0.144 |
+| Chinook salmon, fall run | presence by month, adult-size | 72 samples with it | 6 | -0.011 | 0.019 | 0.999 | 0.999 |
+| Chinook salmon, fall run | met at the export facilities by month, all sizes | 42008 of 337109 counts, 1993-2026; met in 12 months | – | – | – | – | – |
 | Chinook salmon, fall run | temperature bands, all sizes, all months | 49005 samples with it | 3 | 0.041 | 0.083 | 0.981 | 0.987 |
+| Chinook salmon, fall run | temperature bands, all sizes, season months | 287 samples with it | 3 | -0.082 | 0.125 | 0.966 | 0.971 |
 | Chinook salmon, fall run | temperature bands, adult-size, all months | 71 samples with it | 3 | -0.177 | 0.368 | 0.510 | 0.664 |
+| Chinook salmon, fall run | temperature bands, adult-size, season months | 38 samples with it | 3 | -0.234 | 0.289 | 0.914 | 0.824 |
 | Chinook salmon, winter run | not tested | the runs are not told apart in these data (the surveys' Chinook are mostly juveniles of every run; the anglers' are mostly fall run) | – | – | – | – | – |
 | Chinook salmon, spring run | not tested | the runs are not told apart in these data (the surveys' Chinook are mostly juveniles of every run; the anglers' are mostly fall run) | – | – | – | – | – |
 
@@ -582,29 +595,28 @@ Made 2026-11-30 by `tools/validation/fish_history/rules_check.py` from [ltmrdata
 
 Where a rule and the history disagree:
 
-- striped bass, presence, adult-size: month 8: a rule month, occurrence only 0.10 of the peak.
-- striped bass, presence, adult-size: month 9: a rule month, occurrence only 0.09 of the peak.
-- striped bass, presence, adult-size: month 10: a rule month, occurrence only 0.09 of the peak.
+- white sturgeon, presence, adult-size: month 1: occurrence 0.11 of the peak, rule 0.72.
+- white sturgeon, presence, adult-size: month 2: occurrence 0.46 of the peak, rule 0.88.
+- white sturgeon, presence, adult-size: month 3: occurrence 0.29 of the peak, rule 1.00.
+- white sturgeon, presence, adult-size: month 5: occurrence 0.82 of the peak, rule 0.34.
+- white sturgeon, presence, adult-size: month 6: occurrence 0.86 of the peak, rule 0.19.
+- white sturgeon, presence, adult-size: month 10: occurrence 1.00 of the peak, rule 0.55.
+- white sturgeon, presence, adult-size: month 12: occurrence 0.11 of the peak, rule 0.85.
 - striped bass, salinity, adult-size: migration months, -0.5: relative catch 0.23, relative score 1.00.
 - striped bass, salinity, adult-size: migration months, 0.5-99.0: relative catch 1.00, relative score 0.50.
-- american shad, presence, adult-size: month 3: a rule month, occurrence only 0.00 of the peak.
-- american shad, presence, adult-size: month 4: a rule month, occurrence only 0.02 of the peak.
-- american shad, presence, adult-size: month 7: outside the rule's months, occurrence 0.58 of the peak.
-- american shad, presence, adult-size: month 8: outside the rule's months, occurrence 0.58 of the peak.
-- american shad, temperature, adult-size: all months, -16.0: relative catch 0.08, relative score 0.50.
-- american shad, temperature, adult-size: all months, 20.0-24.0: relative catch 1.00, relative score 0.70.
-- fall run chinook, temperature, adult-size: all months, 18.9-21.0: relative catch 1.00, relative score 0.50.
+- fall run chinook, temperature, adult-size: season months, 18.9-21.0: relative catch 0.89, relative score 0.50.
+- fall run chinook, temperature, adult-size: season months, 21.0-99.0: relative catch 0.41, relative score 0.10.
 
 ### bd-survey-water
 
 - **Tests:** tidal network, Bay mesh: temperature and salinity at each fish survey sample's place and hour: surface, column and bottom.
 - **Data:** the surveys' own readings: the Bay Study's tows ([cdfw_baystudy](../references.md#cdfw_baystudy)) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata ([ltmrdata](../references.md#ltmrdata)).
 - **Held out:** yes: no correction uses these readings.
-- **Period:** where the runner's published cycles and hindcasts overlap the surveys.
-- **Run:** python -I tools/validation/survey_wq/observations.py (by hand, from the fish importers' tables), then compare.py on the runner.
+- **Period:** where the runner's published cycles and hindcasts overlap the surveys; and the Delta's historical run on DWR's historical inputs, 1 Jan 2015 to 1 Dec 2024 (historical.py), 102,601 readings in the Delta.
+- **Run:** python -I tools/validation/survey_wq/observations.py (by hand, from the fish importers' tables), then historical.py and compare.py on the runner.
 - **Results:** `tools/validation/survey_wq/results.json` (not yet).
 
-Not yet run on the runner: the observation side is built (`observations.py`); the comparison runs where the published cycles and hindcasts are kept (its README gives the command).
+Not yet run on the runner: the observation side is built (`observations.py`); the comparison runs where the published cycles and hindcasts are kept, and against the Delta's historical run on DWR's historical inputs, 2015-2024 (`historical.py`; its README gives the commands).
 
 ## Misfits recorded, not tuned away
 

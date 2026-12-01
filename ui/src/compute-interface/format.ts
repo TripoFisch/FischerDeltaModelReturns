@@ -37,6 +37,8 @@ export interface ReachEntry {
   waves?: string;
   /** How many of its land edges have a bank type (#114): what floats can strand on them. */
   shores?: number;
+  /** A network's: how many of its channels have a bank type (#139): what floats can strand on them. */
+  banks?: number;
 }
 
 /** Where each flood's water was before it crossed the mouth (exchange.json `catchment`, #110). */
@@ -79,6 +81,8 @@ export interface Handoff {
   to: string;
   /** A river reach ending on a network: the junction id it enters. */
   node?: number;
+  /** And the network's channels (by place in its geometry) whose water that river draws: the network draws no flow particles or banks there, nor offers them for releases (#189). */
+  hidden?: number[];
   /** A river reach ending on another: where along it, m. */
   at_m?: number;
   /** A river dividing in two: the share (0 to 1) of its water entering this branch, measured at the cycle's time. */
@@ -113,6 +117,8 @@ export interface Index {
   places?: string;
   /** The region's charted features (charts.json, tools/enc.py), copied beside the index, where it has them. */
   charts?: string;
+  /** True where the region has a seabed built beside the basemap (basemap/<region>.seabed.*, tools/seabed.py; #165). */
+  seabed?: boolean;
   /** Water no reach carries (unmodelled_water.json, #117): points to show as grey dots. */
   unmodelled_water?: string;
   /** Places to start a spill at sea (spills.json, #114). */
@@ -227,7 +233,7 @@ export interface LineGeometry {
 export interface NetworkGeometry {
   /** `width_m`: the channel's mean water-surface width. `manning`, `dispersion_m`, `bottom_m` (up and down ends): the
    * channel's own values, where published (#177). `name`: the network's own name for it, where it has one. */
-  elements: { id: number; up: number; down: number; start_m?: number; end_m: number; width_m?: number; name?: string; manning?: number; dispersion_m?: number; bottom_m?: [number, number] }[];
+  elements: { id: number; up: number; down: number; start_m?: number; end_m: number; width_m?: number; name?: string; manning?: number; dispersion_m?: number; bottom_m?: [number, number]; bank?: string }[];
   nodes: { id: number; lon: number; lat: number; kind?: string; name?: string }[];
   lines: [number, number][][];
   /** `lon`, `lat`: where the pool lies, if published. `points`: places spread
@@ -266,8 +272,10 @@ export interface MeshGeometry {
   diffusivity_m2s?: number[];
   /** Typed land edges and each one's bank type (substances/banks.toml id), where the region gives them (#114). */
   shores?: { edges: [number, number][]; types: string[] };
-  /** The mouth (#114): its name, and "1" for each triangle inside it, "0" for the rest. */
-  mouth?: { name: string; inside: string };
+  /** The mouth (#114): its name, and "1" for each triangle inside it, "0" for the rest; with the
+   * estuary's bays (#197): their names, and for each triangle the number of its bay (1 for the
+   * first, "0" for none). */
+  mouth?: { name: string; inside: string; bays?: { names: string[]; of: string } };
 }
 
 /** The waves' surface Stokes drift on a mesh's open coast (`<reach>/waves.json`, #114). */

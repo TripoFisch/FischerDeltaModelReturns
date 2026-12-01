@@ -2,7 +2,7 @@
 API). A national adapter.
 
 Astronomical tide predictions for a station, every 15 minutes, in metres
-above the station's MLLW datum, in UTC. They are the tide alone: no river
+above the station's MLLW datum (or another of its datums, `datum`), in UTC. They are the tide alone: no river
 flow, wind or storm surge. Whoever uses them fits their offset to a gauge
 (specification 6.1: a tidal model's seaward boundary).
 
@@ -11,6 +11,13 @@ temperature (degC), water level (m above the station's MLLW datum, the same
 datum as the predictions, so measured less predicted is the weather's and the
 river's part of the water level: the tide residual, or storm surge), air
 pressure (hPa) and wind (speed and gust m/s, direction degrees true, from).
+
+A level's datum is the station's MLLW unless asked otherwise: a tide that
+changes along a river makes MLLW differ from place to place, so a channel
+network's boundaries and checks take the levels on a geodetic datum the
+station is tied to (`datum = "NAVD"`, NAVD88, #194). Each level is stored
+with its datum as its qualifier, and a series is never mixed: asking a
+station for levels on a datum other than the one it holds is refused.
 
 References: ref:noaa_coops (references.toml).
 """
@@ -44,8 +51,19 @@ class NoaaTidesAdapter:
         self.store = store
         self.client = client or HttpJsonClient()
 
-    def fetch_predictions(self, station: str, start: int, end: int) -> int:
-        """Store predictions for [start, end] (s since 1970 UTC); returns how many."""
+    def _same_datum(self, station: str, parameter: str, datum: str) -> None:
+        """Refuse levels on a datum other than the one the store holds for the series."""
+        last = self.store.latest(SOURCE, station, parameter)
+        if last is None:
+            return
+        held = {v.qualifier for v in self.store.values(SOURCE, station, parameter, last[0], last[0] + 1) if v.qualifier}
+        if held and held != {datum}:
+            raise ValueError(f"NOAA {station} {parameter}: the store holds levels on {sorted(held)}, not {datum}")
+
+    def fetch_predictions(self, station: str, start: int, end: int, datum: str = "MLLW") -> int:
+        """Store predictions for [start, end] (s since 1970 UTC), on the
+        station's `datum`; returns how many."""
+        self._same_datum(station, PARAMETER, datum)
         day = lambda s: datetime.fromtimestamp(s, timezone.utc).strftime("%Y%m%d")  # noqa: E731
         vals: dict[int, Value] = {}
         t = start
@@ -53,7 +71,7 @@ class NoaaTidesAdapter:
             t1 = min(end, t + (CHUNK_DAYS - 1) * 86_400)
             q = urlencode({
                 "product": "predictions", "station": station, "begin_date": day(t), "end_date": day(t1),
-                "datum": "MLLW", "time_zone": "gmt", "units": "metric", "interval": "15", "format": "json",
+                "datum": datum, "time_zone": "gmt", "units": "metric", "interval": "15", "format": "json",
                 "application": "fdmr",
             })
             page = self.client.get_json(f"{BASE}?{q}")
@@ -61,13 +79,15 @@ class NoaaTidesAdapter:
                 raise ValueError(f"NOAA tides {station}: {page['error'].get('message', page['error'])}")
             for p in page.get("predictions", []):
                 ts = iso_utc(p["t"])
-                vals[ts] = Value(ts, float(p["v"]), "MLLW")
+                vals[ts] = Value(ts, float(p["v"]), datum)
             t = t1 + 86_400
         return self.store.put_values(SOURCE, station, PARAMETER, "m", [vals[k] for k in sorted(vals)])
 
-    def fetch_observed(self, station: str, product: str, start: int, end: int) -> int:
-        """Store a station's measured `product` (OBSERVED) for [start, end];
-        returns how many readings."""
+    def fetch_observed(self, station: str, product: str, start: int, end: int, datum: str = "MLLW") -> int:
+        """Store a station's measured `product` (OBSERVED) for [start, end],
+        a level on the station's `datum`; returns how many readings."""
+        if product == "water_level":
+            self._same_datum(station, "water_level", datum)
         day = lambda s: datetime.fromtimestamp(s, timezone.utc).strftime("%Y%m%d")  # noqa: E731
         fields = OBSERVED[product]
         vals: dict[str, dict[int, Value]] = {p: {} for _, p, _, _ in fields}
@@ -77,7 +97,7 @@ class NoaaTidesAdapter:
             q = {"product": product, "station": station, "begin_date": day(t), "end_date": day(t1),
                  "time_zone": "gmt", "units": "metric", "format": "json", "application": "fdmr"}
             if product == "water_level":
-                q["datum"] = "MLLW"
+                q["datum"] = datum
             page = self.client.get_json(f"{BASE}?{urlencode(q)}")
             if "error" in page:
                 raise ValueError(f"NOAA {station} {product}: {page['error'].get('message', page['error'])}")
@@ -88,7 +108,7 @@ class NoaaTidesAdapter:
                         continue
                     v = float(row[f])
                     if lo <= v <= hi:
-                        vals[p][ts] = Value(ts, v, None)
+                        vals[p][ts] = Value(ts, v, datum if product == "water_level" else None)
             t = t1 + 86_400
         return sum(self.store.put_values(SOURCE, station, p, unit, [vals[p][k] for k in sorted(vals[p])])
                    for _, p, unit, _ in fields if vals[p])

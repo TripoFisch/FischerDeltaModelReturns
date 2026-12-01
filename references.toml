@@ -422,6 +422,36 @@ in = "DWR GIS, i06 Single Beam Bathymetry feature service, layer 26; single-beam
 url = "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/26"
 checked = "Read 29 Nov 2026: the layer's description (survey dates, method, datums, units); 210,817 soundings"
 
+[dwr2020littlefranks]
+authors = "California Department of Water Resources, North Central Region Office"
+year = 2020
+title = "Bathymetric survey of Little Franks Tract, 19-20 February 2020 (i06_Bathy_NCRO_20200220_LittleFranksTract)"
+kind = "data"
+in = "DWR GIS, i06 Single Beam Bathymetry map service, layer 83 (California Natural Resources Agency open data); single-beam echo sounder, IAPPK-corrected; NAD83 California State Plane zone III and NAVD88, US feet"
+url = "https://utility.arcgis.com/usrsvcs/servers/8e350b44bc8b449b82b8260dccc770a7/rest/services/Elevation/i06_SingleBeam_Bathymetry/MapServer/83"
+note = "The layer's description and DWR's catalog entry (publish.data.ca.gov, i06-bathy-ncro-20200220-littlefrankstract) call it a survey of Suisun Slough, but all 304,903 soundings lie over Little Franks Tract (38.046 to 38.055 N, 121.657 to 121.635 W), west of the 2018 Franks Tract survey. Its description says single-beam, not multibeam. DWR requests acknowledgement for products derived from it."
+checked = "Read 30 Nov 2026: the layer's description (survey dates, method, datums, units, use constraints); 304,903 soundings, binned to 447 bins of 50 m"
+
+[arcement1989]
+authors = "Arcement, G. J., and Schneider, V. R."
+year = 1989
+title = "Guide for selecting Manning's roughness coefficients for natural channels and flood plains"
+kind = "report"
+in = "U.S. Geological Survey Water-Supply Paper 2339"
+doi = "10.3133/wsp2339"
+note = "Table 1 (p. 4), base values of n by bed and bank material: firm soil 0.025-0.032, coarse sand (1-2 mm) 0.026-0.035, gravel (2-64 mm) 0.028-0.035, cobble (64-256 mm) 0.030-0.050, boulder (over 256 mm) 0.040-0.070. Table 2 (p. 7), the adjustment for vegetation: 'very large', 0.050-0.100, includes dense cattails along the channel. Cowan's sum, eq. 3 (p. 2); composite n over a section's parts as Chow 1959 p. 136 gives them (p. 2). A U.S. government work."
+checked = "Report read, Tables 1 and 2 and pp. 2-4, 30 Nov 2026"
+
+[dwr2026dsm2grid]
+authors = "California Department of Water Resources"
+year = 2026
+title = "DSM2 Grid 2026-04-16 historical shapefiles"
+kind = "data"
+in = "California Natural Resources Agency Open Data, DSM2 Georeferenced Model Grid"
+url = "https://data.cnra.ca.gov/dataset/dsm2-georeferenced-model-grid"
+note = "DWR's DSM2 channel centrelines and nodes in UTM zone 10 (i12_DSM2_Grid_V2020-04-16_Hist_*), the grid the live run uses (dsm2.toml `grid`)."
+checked = "Downloaded and read, 30 Nov 2026: 158 KB, the channel centrelines and nodes shapefiles"
+
 [dwr2016clifton]
 authors = "California Department of Water Resources, North Central Region Office"
 year = 2016
@@ -1967,8 +1997,8 @@ title = "Continuously Updated Digital Elevation Model (CUDEM): 1/9 arc-second re
 kind = "data"
 in = "NOAA NCEI; NOAA Digital Coast (dataset 8483)"
 doi = "10.25921/ds9v-ky35"
-note = "About 3 m (0.0000309 degrees), NAD83, NAVD88, 0.25 degree GeoTIFF tiles of 124-223 MB; the San Francisco tiles are versions 2022v1 and 2023v1, Marin and Point Reyes 2025v1. No tile at the Farallones (37.50-37.75 N, -123.25 to -122.75) and none east of -121.75. Not subject to copyright in the US. Confirmed, not used (regions/sf-bay-delta/seabed.toml says why)."
-checked = "Tile index and URL list on the NOAA coastal lidar bucket, metadata XML, 29 Nov 2026"
+note = "About 3 m (0.0000309 degrees), NAD83, NAVD88, 0.25 degree GeoTIFF tiles of 124-223 MB; the San Francisco tiles are versions 2022v1 and 2023v1, Marin and Point Reyes 2025v1. No tile at the Farallones (37.50-37.75 N, -123.25 to -122.75) and none east of -121.75. Not subject to copyright in the US. Confirmed, not used in the Bay (regions/sf-bay-delta/seabed.toml says why). The Columbia's 17 tiles (ncei19_*_2024v1) cover its mouth to Bonneville Dam and the Willamette only north of about 45.50 N: its network's sections (#194), read through NCEI's mosaic image service held to the 1/9 arc-second tiles (fdmr_adapters.ncei_dem, https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer)."
+checked = "Tile index and URL list on the NOAA coastal lidar bucket, metadata XML, 29 Nov 2026; the mosaic service's getSamples read live at the Columbia's mouth, Portland and below Bonneville, 30 Nov 2026"
 
 [usgs_coned_sfbay]
 authors = "U.S. Geological Survey, Earth Resources Observation and Science Center"
@@ -2734,7 +2764,7 @@ title = "Two-layer model of saline wedge. I: Entrainment and interfacial frictio
 kind = "paper"
 in = "Journal of Hydraulic Engineering 113(10), 1229-1246"
 doi = "10.1061/(ASCE)0733-9429(1987)113:10(1229)"
-note = "A candidate law for the wedge's entrainment and interfacial friction, with its part II (pp. 1249-1263, doi:10.1061/(ASCE)0733-9429(1987)113:10(1249)). Not read: behind a paywall."
+note = "The interfacial friction law (with its part II, pp. 1249-1263, doi:10.1061/(ASCE)0733-9429(1987)113:10(1249)), used only as Krvavica et al. 2016 quote it (eqs. 29-30, p. 15, ref:krvavica2016efm). Not obtainable: the owner tried, 1 Dec 2026."
 checked = "Crossref records of both DOIs, 30 Nov 2026"
 
 [sargent1987]
@@ -2744,7 +2774,7 @@ title = "Experiments on saline wedge"
 kind = "paper"
 in = "Journal of Hydraulic Engineering 113(10), 1307-1323"
 doi = "10.1061/(ASCE)0733-9429(1987)113:10(1307)"
-note = "Laboratory arrested wedges, a candidate check on the block's wedge lengths. Not read: behind a paywall."
+note = "Laboratory arrested wedges, a candidate check on the block's wedge lengths. Not obtainable: the owner tried, 1 Dec 2026."
 checked = "Crossref record of the DOI, 30 Nov 2026"
 
 [ellison1959]
@@ -2754,7 +2784,7 @@ title = "Turbulent entrainment in stratified flows"
 kind = "paper"
 in = "Journal of Fluid Mechanics 6(3), 423-448"
 doi = "10.1017/S0022112059000738"
-note = "Entrainment across a density interface as a function of a Richardson number: a candidate form for the wedge's entrainment law. Not read: behind a paywall."
+note = "Entrainment across a density interface as a function of a Richardson number: a candidate form for the wedge's entrainment law. Not obtainable: the owner tried, 1 Dec 2026."
 checked = "Crossref record of the DOI, 30 Nov 2026"
 
 [krvavica2018roe]
@@ -2766,3 +2796,272 @@ in = "Advances in Water Resources 122, 187-205"
 doi = "10.1016/j.advwatres.2018.10.017"
 note = "A candidate for the block's Roe matrix, closed-form instead of a numerical eigen-decomposition each face and step. Not read."
 checked = "Crossref record of the DOI, 30 Nov 2026"
+
+[macwilliams2016]
+authors = "MacWilliams, M. L., Bever, A. J., and Foresman, E."
+year = 2016
+title = "3-D simulations of the San Francisco Estuary with subgrid bathymetry to explore long-term trends in salinity distribution and fish abundance"
+kind = "paper"
+in = "San Francisco Estuary and Watershed Science 14(2), article 3"
+url = "https://escholarship.org/uc/item/5qj0k0m6"
+doi = "10.15447/sfews.2016v14iss2art3"
+note = "The benchmark for the survey-water check (#184): a 3-D model's surface salinity against the salinity measured at 5,542 times and places of the Fall Midwater Trawl, the Summer Townet Survey and the Bay Study, San Pablo Bay through the Delta, over 35 years (abstract). The r squared of 0.963 the owner's search gives for it is not yet read from the paper's text."
+checked = "The abstract on eScholarship read, 1 Dec 2026; the full text not yet"
+
+[monsen2002]
+authors = "Monsen, N. E., Cloern, J. E., Lucas, L. V., and Monismith, S. G."
+year = 2002
+title = "A comment on the use of flushing time, residence time, and age as transport time scales"
+kind = "paper"
+in = "Limnology and Oceanography 47(5), 1545-1553"
+doi = "10.4319/lo.2002.47.5.1545"
+note = "The definitions of residence time and age the parcels' time scales use (fdmr_math::visits, #197)."
+checked = "Crossref record of the DOI, 30 Nov 2026"
+
+[debrye2012]
+authors = "de Brye, B., de Brauwere, A., Gourgue, O., Delhez, E. J. M., and Deleersnijder, E."
+year = 2012
+title = "Water renewal timescales in the Scheldt Estuary"
+kind = "paper"
+in = "Journal of Marine Systems 94, 74-86"
+doi = "10.1016/j.jmarsys.2011.10.013"
+note = "Residence time to the first exit and exposure time with returns counted, from particles in a tidal estuary (#197)."
+checked = "Crossref record of the DOI, 30 Nov 2026"
+
+[debrauwere2011]
+authors = "de Brauwere, A., de Brye, B., Blaise, S., and Deleersnijder, E."
+year = 2011
+title = "Residence time, exposure time and connectivity in the Scheldt Estuary"
+kind = "paper"
+in = "Journal of Marine Systems 84(3-4), 85-95"
+doi = "10.1016/j.jmarsys.2010.10.001"
+note = "The return coefficient, the share of the exposure time due to water that left and came back (#197); its formula as (exposure - residence) / exposure was read from the abstract's wording, not the full text."
+checked = "Crossref record of the DOI, 30 Nov 2026"
+
+[deverel2007drain]
+authors = "Deverel, S. J., Leighton, D. A., and Finlay, M. R."
+year = 2007
+title = "Processes affecting agricultural drainwater quality and organic carbon loading in California's Sacramento-San Joaquin Delta"
+kind = "paper"
+in = "San Francisco Estuary and Watershed Science 5(2), article 2"
+doi = "10.15447/sfews.2007v5iss2art2"
+note = "Twitchell Island, 2000-2003: drains and wells at 0.3, 2, 3 and 8 m. Groundwater flows from the San Joaquin River onto the island through the mineral deposits under the peat; the 2-m wells' chemically reduced groundwater has a conductance of 546 uS/cm, low in sulfate, and the 0.3-m wells' shallow zone 1,940 uS/cm in December to April (Figure 14). Calcium, magnesium and sulfate in the drains are more than evaporated river water gives; the authors put it to the oxidation of the peat (literature sulfur contents of 0.1% to several per cent; 1% assumed). The land's own salt (#191): its groundwater's conductance, and the peat's sulfur."
+checked = "Full text read (PDF), 30 Nov 2026: Figure 14 (546 and 1,940 uS/cm) and the sulfur paragraph, pp. 17-18"
+
+[deverel2010subsidence]
+authors = "Deverel, S. J., and Leighton, D. A."
+year = 2010
+title = "Historic, recent, and future subsidence, Sacramento-San Joaquin Delta, California, USA"
+kind = "paper"
+in = "San Francisco Estuary and Watershed Science 8(2)"
+url = "https://escholarship.org/uc/item/7xd4x0xw"
+note = "SUBCALC, checked against measured land-surface elevation changes on Bacon, Mildred and Sherman islands and Lower Jones Tract. Oxidation is most of present-day subsidence. The Delta's median oxidative carbon loss in 2010 is 0.05 g C/cm2/yr (500 g C/m2/yr; 0.016 to 0.15); Deverel and Rojstaczer (1996) measured 0.07 to 0.11 in situ on Jersey and Sherman islands and Orwood Tract. The land's own salt (#191): the peat oxidised each year."
+checked = "Full text read (PDF), 30 Nov 2026: Results and Discussion (carbon flux 0.05 g cm-2 yr-1, range 0.016-0.15; the in-situ measurements)"
+
+[fujii1998twitchell]
+authors = "Fujii, R., Ranalli, A. J., Aiken, G. R., and Bergamaschi, B. A."
+year = 1998
+title = "Dissolved organic carbon concentrations and compositions, and trihalomethane formation potentials in waters from agricultural peat soils, Sacramento-San Joaquin Delta, California: implications for drinking-water quality"
+kind = "report"
+in = "U.S. Geological Survey Water-Resources Investigations Report 98-4147"
+doi = "10.3133/wri984147"
+note = "One field on Twitchell Island, 1995-1997: lysimeters at 0.15-0.46 m and piezometers at 1.4-2.0 m. The piezometers' conductance was 2,360-3,280 uS/cm from February to June 1996 and 701-1,920 from July to November (Table A1); soil organic carbon 18-39% (p. 5). The shallow groundwater's high bound for #191 (it holds the root zone's own leachate as well as what comes up)."
+checked = "Report text read (PDF), 30 Nov 2026: Table A1's piezometer conductances (first rows read directly; ranges as summarised), p. 5 soil carbon"
+
+[jung2000dicu]
+authors = "Jung, M."
+year = 2000
+title = "Revision of representative Delta island return flow quality for DSM2 and DICU model runs"
+kind = "report"
+in = "California Department of Water Resources, Municipal Water Quality Investigations, MWQI-CR#3 (prepared for CALFED Ad-Hoc Workgroup), December 2000"
+url = "https://data.cnra.ca.gov/dataset/e67b7e20-4485-4537-973f-b5a178cb19cd/resource/f673a3dd-c8cd-479c-83a9-5d6074b27697/download/dicu_dec2000.pdf"
+note = "DWR's representative drain quality for DSM2 from MWQI's drain samples. The drains' dissolved solids against conductance: northern Delta TDS = 22.384 + 0.60782 EC (r 0.981, Figure 8c, p. 26); southeastern Delta TDS = 20.709 + 0.58997 EC (Figure 9c, p. 28). The land's own salt given by mass becomes conductance at the slope, about 0.60 mg/L per uS/cm (#191)."
+checked = "Figure 8c read from the scanned page (PDF page 30), 30 Nov 2026; Figure 9c's fit as a research assistant read it"
+
+[uc_coststudies_delta]
+authors = "University of California Cooperative Extension and UC Davis Department of Agricultural and Resource Economics"
+year = 2021
+title = "Sample costs to produce: field corn (2015), processing tomatoes (2014), alfalfa hay (2020), irrigated pasture (2015), wheat (2016), rice in the Delta (2007), wine grapes in the northern San Joaquin Valley (2021); Sacramento Valley, northern San Joaquin Valley and Delta"
+kind = "report"
+in = "UC cost and return studies (coststudies.ucdavis.edu)"
+url = "https://coststudies.ucdavis.edu"
+note = "Each study's fertilizer and amendments per acre, the salts that stay dissolved: tomatoes gypsum 3 t/ac on half the acres; pasture 200 lb ammonium sulfate (48 lb S); alfalfa 11-52-0 with elemental sulfur (about 40-50 lb S/yr over the stand); wine grapes urea and potassium thiosulfate (5-0-12) and dusting sulfur; rice ammonium sulfate 500 lb; corn and wheat nitrogen and phosphate only. Nitrogen and phosphate are taken as taken up or held (#191)."
+checked = "Fertilization sections read (PDF text), 30 Nov 2026: tomato 2014 (gypsum 3.0 t, 50% of acres), pasture 2015 (200 lb 21-0-0, 24% S), wine grapes 2021 (5-0-12, dusting sulfur six times); the others as a research assistant read them"
+
+[dpc2020agriculture]
+authors = "University of the Pacific, Center for Business and Policy Research, for the Delta Protection Commission"
+year = 2020
+title = "The state of Delta agriculture: economic and land-use trends (Delta Economic Sustainability Plan update)"
+kind = "report"
+in = "Delta Protection Commission, February 2020, Tables 2-4"
+url = "https://delta.ca.gov/wp-content/uploads/2020/07/Ag-ESP-update-agricultural-trends-FINAL-508.pdf"
+note = "The legal Delta's crop areas in 2016: corn 82,392 acres, alfalfa 77,576, pasture 46,878, wine grapes 41,613, processing tomatoes 29,181, wheat 28,548, of 415,805 farmed. The fertilizer salt's crop weights (#191)."
+checked = "As a research assistant read it from the archived copy, 30 Nov 2026; not re-read"
+
+[cdfa2022tonnage]
+authors = "California Department of Food and Agriculture, Fertilizing Materials Inspection Program"
+year = 2023
+title = "Fertilizing materials tonnage report, January-December 2022"
+kind = "data"
+in = "CDFA"
+url = "https://www.cdfa.ca.gov/is/ffldrs/pdfs/2022_Tonnage.pdf"
+note = "Tons sold by county and material. San Joaquin, Sacramento, Yolo, Solano and Contra Costa together: gypsum 47,507 t, potassium sulfate 25,669, sulfur 22,765, ammonium sulfate 5,072, potash (KCl) 1,982. A ceiling on the fertilizer salt (#191): the tomato studies' gypsum on the Delta's tomatoes alone would be about 92% of the five counties' gypsum."
+checked = "As a research assistant read it (pp. 28-31), 30 Nov 2026; not re-read"
+
+[knmi_uurgegevens]
+authors = "Koninklijk Nederlands Meteorologisch Instituut (KNMI)"
+year = 2026
+title = "Uurgegevens van het weer in Nederland (hourly weather observations), by station"
+kind = "data"
+in = "KNMI Daggegevens service; open data"
+url = "https://www.daggegevens.knmi.nl/klimatologie/uurgegevens"
+note = "Wind for the salt wedge's top layer (#179): DD, where the wind blows from over the hour's last 10 minutes, and FH, the hour's mean speed in 0.1 m/s; hour HH ends at HH:00 UT. Station 330 Hoek van Holland, its anemometer 11.9 m up (the service's header)."
+checked = "The service's header lines read and live requests made, 1 Dec 2026"
+
+[krvavica2016efm]
+authors = "Krvavica, N., Travaš, V., and Ožanić, N."
+year = 2016
+title = "A field study of interfacial friction and entrainment in a microtidal salt-wedge estuary"
+kind = "paper"
+in = "Environmental Fluid Mechanics 16(6), 1223-1246"
+doi = "10.1007/s10652-016-9480-1"
+note = "The Rječina's arrested wedge, 22 steady surveys (Tables 1-2, pp. 13 and 16; transcribed as tools/validation/salt_wedge/rjecina_tables.json). The two-layer equations in irregular sections with entrainment (eqs. 15-21, pp. 9-10); Schijf and Schönfeld's length (eq. 27, p. 12) and its overprediction of field wedges (p. 14); Arita and Jirka's friction law (eqs. 29-30, p. 15) and Grubert's entrainment law (p. 19), as quoted; their fits E ∝ Ri^-2 λ^(5/2) (eq. 32, p. 20) and λi ∝ (Re Ri³)^0.9 (eq. 33, p. 21); field λi of other estuaries (p. 22); the call for multilayer models (p. 24)."
+checked = "Crossref record of the DOI, 1 Dec 2026; read from the paper's pages as the owner supplied them, 1 Dec 2026"
+
+[grubert1990]
+authors = "Grubert, J. P."
+year = 1990
+title = "Interfacial mixing in estuaries and fjords"
+kind = "paper"
+in = "Journal of Hydraulic Engineering 116(2), 176-195"
+doi = "10.1061/(ASCE)0733-9429(1990)116:2(176)"
+note = "Entrainment E = 2.4 Ri*^(-3/2) Ri^(1/2) (3.5 < Ri < 20), and a shear layer critical below Riδ = 1.2, used only as Krvavica et al. 2016 quote them (pp. 4 and 19, ref:krvavica2016efm). Not read."
+checked = "Crossref record of the DOI, 1 Dec 2026"
+
+[sorgard1990]
+authors = "Sørgård, E., Martinsen, T., and Aas, E."
+year = 1990
+title = "Drag coefficient at a stationary salt wedge"
+kind = "paper"
+in = "Journal of Geophysical Research: Oceans 95(C5), 7337-7345"
+doi = "10.1029/JC095iC05p07337"
+note = "The Glomma's wedge: an interfacial drag coefficient of 1.1e-4 to 2.7e-4 by fitting two-layer profiles, (4.2 ± 1.4)e-4 from measured Reynolds stress, and 2-7e-3 defined on the velocity relative to the sliding interface (the abstract)."
+checked = "Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026"
+
+[sorgard1991]
+authors = "Sørgård, E."
+year = 1991
+title = "A numerical, three-layered, stationary salt wedge model"
+kind = "paper"
+in = "Journal of Geophysical Research: Oceans 96(C7), 12739-12754"
+doi = "10.1029/91JC00846"
+note = "Three layers: a fresh upper layer, a homogeneous saline lower layer, and a mixing layer between them that thickens seaward; wind, interfacial, bed and wall stress; the interfacial stress had to be lowered when the mixing layer was included (the abstract). The prior art of the three-layer form."
+checked = "Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026"
+
+[yang2019wedge]
+authors = "Yang, A. J. K., Tedford, E. W., and Lawrence, G. A."
+year = 2019
+title = "The spatial evolution of velocity and density profiles in an arrested salt wedge"
+kind = "paper"
+in = "Theoretical and Applied Mechanics Letters 9(6), 403-408"
+doi = "10.1016/j.taml.2019.06.005"
+note = "A laboratory arrested wedge: the centre of the shear layer lies above the density interface, the offset shrinking downstream (the abstract). Open access."
+checked = "Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026"
+
+[holleman2016]
+authors = "Holleman, R. C., Geyer, W. R., and Ralston, D. K."
+year = 2016
+title = "Stratified turbulence and mixing efficiency in a salt wedge estuary"
+kind = "paper"
+in = "Journal of Physical Oceanography 46(6), 1769-1783"
+doi = "10.1175/JPO-D-15-0193.1"
+note = "The Connecticut River's wedge on the ebb: a mid-water mixing layer at a median gradient Richardson number of 0.25 and a mean flux Richardson number of 0.23 (the abstract)."
+checked = "Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026"
+
+[ralston2017mixing]
+authors = "Ralston, D. K., Cowles, G. W., Geyer, W. R., and Holleman, R. C."
+year = 2017
+title = "Turbulent and numerical mixing in a salt wedge estuary: Dependence on grid resolution, bottom roughness, and turbulence closure"
+kind = "paper"
+in = "Journal of Geophysical Research: Oceans 122(1), 692-712"
+doi = "10.1002/2016JC011738"
+note = "In a 3D model of the Connecticut River's wedge, numerical mixing was about half to two thirds of the total mixing, and more on a coarser grid (the abstract)."
+checked = "Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026"
+
+[macdonald2004]
+authors = "MacDonald, D. G., and Geyer, W. R."
+year = 2004
+title = "Turbulent energy production and entrainment at a highly stratified estuarine front"
+kind = "paper"
+in = "Journal of Geophysical Research: Oceans 109(C5)"
+doi = "10.1029/2003JC002094"
+note = "The Fraser's wedge, a macrotidal salt wedge; its interfacial friction of 5e-4 is used as Krvavica et al. 2016 quote it (p. 22, ref:krvavica2016efm). The abstract read; the value not checked in the paper."
+checked = "Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2026"
+
+[cenedese2010]
+authors = "Cenedese, C., and Adduce, C."
+year = 2010
+title = "A new parameterization for entrainment in overflows"
+kind = "paper"
+in = "Journal of Physical Oceanography 40(8), 1835-1850"
+doi = "10.1175/2010JPO4374.1"
+note = "A Froude- and Reynolds-number entrainment law with weak entrainment below critical; its form and fitted constants used only as Krvavica et al. 2016 quote them (eq. 31, p. 18), its C(Re) not yet read. A candidate."
+checked = "Crossref record of the DOI, 1 Dec 2026"
+
+# ---- The Columbia River estuary (#194): its data inventory and region.
+
+[usace_cwms]
+authors = "U.S. Army Corps of Engineers"
+year = 2026
+title = "CWMS Data API (Corps Water Management System): time series, such as a dam's hourly mean outflow"
+kind = "data"
+url = "https://cwms-data.usace.army.mil/cwms-data/"
+note = "Provisional values, as the Corps' pages say. Bonneville's outflow is series NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV, in cfs, hourly, 1-2 hours behind (read 30 Nov 2026)."
+checked = "Read live, 30 Nov 2026 (no login; Accept: application/json;version=2)"
+
+[noaa_sscofs]
+authors = "NOAA National Ocean Service, Center for Operational Oceanographic Products and Services (CO-OPS)"
+year = 2026
+title = "Salish Sea and Columbia River Operational Forecast System (SSCOFS), FVCOM field and station files, on the NOAA Open Data Dissemination program (AWS)"
+kind = "data"
+url = "https://noaa-nos-ofs-pds.s3.amazonaws.com/index.html#sscofs/"
+note = "FVCOM 4.4.7 (nosofs v3.6.18); 239,734 nodes, 433,410 elements, 10 sigma layers; four cycles a day (03, 09, 15, 21 UTC), 72-hour forecasts; its Columbia reaches Bonneville Dam. Keys sscofs/netcdf/YYYY/MM/DD/sscofs.tCCz.YYYYMMDD.fields.fHHH.nc, about 3.4 hours after the cycle (NOMADS about 1.8 hours)."
+checked = "Bucket listing and a cycle's files and run log read, 30 Nov 2026"
+
+[noaa_scn24_77]
+authors = "NOAA National Weather Service"
+year = 2024
+title = "Service Change Notice 24-77: implementation of the Salish Sea and Columbia River Operational Forecast System (SSCOFS) and retirement of the Columbia River Estuary Operational Forecast System (CREOFS)"
+kind = "web"
+url = "https://tidesandcurrents.noaa.gov/ofs/publications/scn24-77_nos_sscofs.pdf"
+note = "SSCOFS from on or about 9 Sep 2024; the SELFE-based CREOFS decommissioned (its last cycle on the open-data bucket is 16 Sep 2024 15z)."
+checked = "Read 30 Nov 2026"
+
+[karna2015]
+authors = "Kärnä, T., Baptista, A. M., Lopez, J. E., Turner, P. J., McNeil, C., and Sanford, T. B."
+year = 2015
+title = "Numerical modeling of circulation in high-energy estuaries: A Columbia River estuary benchmark"
+kind = "paper"
+in = "Ocean Modelling 88, 54-71"
+doi = "10.1016/j.ocemod.2015.01.001"
+note = "1-20 May and 25 Oct-3 Nov 2012 in SELFE alone, configurations compared; Tongue Point's level and near-bed salinity at SATURN-01, SATURN-03, JETTA and NCBN1; RMSE, bias, Murphy and Willmott scores. Its data: ref:karna2015data."
+checked = "Full text read (NOAA repository copy, noaa/59427), 30 Nov 2026"
+
+[karna2015data]
+authors = "Sanford, T. B., McNeil, C., Shcherbina, A. Y., Litchendorf, T. M., Kärnä, T., Lopez, J. E., and Baptista, A. M."
+year = 2015
+title = "CMOP 2012 AUV-WP Columbia River estuary benchmark data set"
+kind = "data"
+in = "Zenodo"
+doi = "10.5281/zenodo.13782"
+note = "CC BY-NC-SA 4.0: usable for validation with attribution, not for commercial use; four zip files of about 125 MB."
+checked = "Zenodo record 13782 read (title, creators, licence), 30 Nov 2026"
+
+[cmop_critfc]
+authors = "Columbia River Inter-Tribal Fish Commission (CRITFC), Coastal Margin Observation and Prediction program (CMOP)"
+year = 2026
+title = "CMOP observation network (SATURN) and the Virtual Columbia River forecasts"
+kind = "web"
+url = "https://cmop.critfc.org/"
+note = "CRITFC took on CMOP in 2020. No SATURN station could be confirmed live on 30 Nov 2026: the three CMOP data sets on NANOOS's ERDDAP end in Oct-Nov 2025. The f33 forecast still runs (experimental, for research and education)."
+checked = "Read 30 Nov 2026, with NANOOS ERDDAP (erddap.nanoos.org)"

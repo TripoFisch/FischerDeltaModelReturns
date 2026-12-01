@@ -161,6 +161,30 @@ export interface MassBalance {
   entered: number;
   /** Where the first oil reached each named beach (#114): when, and how much has stranded within reach of it. */
   arrivals: { beach: string; t: number; kg: number }[];
+  /** The release's time in each area it came into (#197): residence and exposure time. */
+  timescales: TimeScales[];
+}
+
+/** One area's transport time scales for a release (#197; fdmr_math::visits): of its parcels that came in,
+ * how many left, came back, are inside now; residence time (from first coming in to first leaving) and
+ * exposure time (all the time inside, returns included), s; the return coefficient. */
+export interface TimeScales {
+  /** The area: the estuary inside its mouth ({ mouth }), one of its bays ({ bay }), or a network reach ({ reach }). */
+  area: { mouth?: string; bay?: string; reach?: string };
+  parcels: number;
+  left: number;
+  returned: number;
+  inside: number;
+  /** Still in the region's water, so their exposure time can still grow. */
+  open: number;
+  residenceMean: number;
+  exposureMean: number;
+  /** Null where it falls among the parcels that have not left yet. */
+  residenceMedian: number | null;
+  exposureMedian: number | null;
+  residenceP90: number | null;
+  exposureP90: number | null;
+  returnCoefficient: number | null;
 }
 
 /** The kind of place each network reach's channels and pools are, the burial of what settles in its pools,
@@ -215,6 +239,10 @@ export interface SubstanceFrame {
   skimFrom: number | null;
   /** Its partition coefficient here, L/kg (none: carried dissolved). */
   kd: number | null;
+  /** For the latest release of a volume over a time (an outfall, #160), where its
+   * own flow is more than a few percent of the channel's where it enters: both,
+   * m³/s (src/compute/outfall.ts); null otherwise. */
+  outfall: { flow: number; channel: number } | null;
 }
 
 /** A snapshot of the water at one moment. */
@@ -268,7 +296,8 @@ export interface SubstanceLibrary {
   /** The kinds of place a substance is taken up at, in the order the engine numbers them. */
   place_types: { id: string; name: string; note: string }[];
   /** The bank types, in the order the engine numbers them. */
-  bank_types: { id: string; name: string; esi: string[]; source: string[] }[];
+  /** Bank types (substances/banks.toml): each one's ESI classes and its Manning's n (#139). */
+  bank_types: { id: string; name: string; esi: string[]; manning: number; source: string[] }[];
   /** What is taken where the model does not know the water's temperature. */
   fallback: { temperature_c: number; note: string };
   substances: SubstanceDef[];

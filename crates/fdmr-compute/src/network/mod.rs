@@ -180,6 +180,11 @@ struct Now {
 /// Parcels and flow particles moving through a network reach.
 pub struct NetworkTracer {
     topo: Topology,
+    /// The areas its water lies in (`fdmr_math::visits`, `set_area`), all of it alike.
+    area: u8,
+    /// The visits of each parcel that left the region from here (exported,
+    /// diverted, out to sea) whose record was let go (`forget_gone`).
+    left_visits: Vec<fdmr_math::visits::Visits>,
     /// For each junction: the channels meeting there, and which of their ends.
     at_node: Vec<Vec<(usize, End)>>,
     links_at_node: Vec<Vec<usize>>,
@@ -241,6 +246,8 @@ pub struct NetworkTracer {
     banks: Vec<Option<usize>>,
     /// Each channel's Manning's n (`set_manning`), for its shear velocity.
     manning: Vec<f64>,
+    /// Each bank type's Manning's n (`set_bank_manning`, #139).
+    bank_manning: Vec<f64>,
     /// What the concentrations are of (`set_shown`).
     shown: Part,
     /// The kind of place every channel is, and each pool's (`set_places`).
@@ -273,6 +280,8 @@ impl NetworkTracer {
         }
         Self {
             topo,
+            area: 0,
+            left_visits: Vec::new(),
             at_node,
             links_at_node,
             links_of_pool,
@@ -303,6 +312,7 @@ impl NetworkTracer {
             settling: None,
             banks: Vec::new(),
             manning: Vec::new(),
+            bank_manning: Vec::new(),
             shown: Part::Carrier,
             channel_kind: None,
             pool_kinds: Vec::new(),
@@ -574,8 +584,30 @@ impl NetworkTracer {
         }
     }
 
+    /// The areas the network's water lies in, as a bit mask
+    /// (`fdmr_math::visits`): each parcel keeps its residence and exposure
+    /// time in them (#197).
+    pub fn set_area(&mut self, mask: u8) {
+        self.area = mask;
+    }
+
+    /// Each parcel's visits to the areas, with whether it is still in the
+    /// region's water (#197); those handed on are in the next reach's.
+    pub fn visits(&self) -> impl Iterator<Item = (&fdmr_math::visits::Visits, bool)> {
+        self.parcels
+            .iter()
+            .filter(|p| p.born <= self.time)
+            .filter_map(|p| match p.place {
+                Place::Gone(f) if f.via().is_some() => None,
+                Place::Gone(_) => Some((&p.weathering.visits, false)),
+                _ => Some((&p.weathering.visits, true)),
+            })
+            .chain(self.left_visits.iter().map(|v| (v, false)))
+    }
+
     pub fn clear_releases(&mut self) {
         self.parcels.clear();
+        self.left_visits.clear();
         self.handed.clear();
         self.balance = NetBalance::default();
     }
@@ -586,7 +618,17 @@ impl NetworkTracer {
     /// (`MeshTracer::forget_gone`); the parcels still here keep their order,
     /// and the run is the same as without it.
     pub fn forget_gone(&mut self) {
-        self.parcels.retain(|p| !matches!(p.place, Place::Gone(_)));
+        let visits = &mut self.left_visits;
+        self.parcels.retain(|p| match p.place {
+            Place::Gone(f) => {
+                // Left the region: its visits are final; handed on, they go on in the next reach.
+                if f.via().is_none() && p.weathering.visits.ever != 0 {
+                    visits.push(p.weathering.visits);
+                }
+                false
+            }
+            _ => true,
+        });
     }
 
     /// How many parcel records the network holds (`forget_gone`).
@@ -613,6 +655,8 @@ impl NetworkTracer {
                     continue;
                 }
                 let step = (self.time + dt - p.born.max(self.time)).max(0.0);
+                // In the network's areas over this step, wherever it is in it.
+                p.weathering.visits.at(self.area, self.time + dt, step);
                 let loss = p.weathering.step(p.mass, p.born.max(self.time), step);
                 self.balance.decayed += loss.decayed;
                 self.balance.to_air += loss.to_air;
@@ -715,6 +759,7 @@ impl NetworkTracer {
                 }
                 let place = self.advance(p.place, step, &now, k);
                 if let Place::Gone(fate) = place {
+                    p.weathering.visits.gone(self.time + dt, 0.0);
                     match fate {
                         Fate::Exported => self.balance.exported += mass,
                         Fate::Diverted => self.balance.diverted += mass,

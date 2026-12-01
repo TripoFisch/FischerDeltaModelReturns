@@ -243,12 +243,23 @@ On the runner, in the first live hourly cycle (29 Nov 2026, 23:20 UTC), the solv
 | The 14 days, the first time | 117 MB |
 | The step, measured locally against NOAA's live servers | 1.5 minutes, 0.27 GB peak |
 | The published reach, before gzip | about 0.7 MB a day (19 MB for 28 days) |
+| WCOFS's own levels kept, one output time (#149: u, v, w, temperature, salinity on its 40 s-levels, 16-bit) | 0.76 MB before compression (750,178 bytes of fields, 7,396 of level) |
+| The same, a day (8 output times) | 6.1 MB before compression |
+| The same, held (14 days and the forecast, 136 output times) | at most 104 MB |
+| `w`, fetched besides | 0.30 MB an output time, 9.7 MB a cycle |
+| WCOFS's top level kept in each box (`u_top`, `v_top`, #150) | 14,792 bytes an output time, about 2.2 MB held |
 
 **The archive.** The extension past 72 hours is fitted to a year of output times: 0.63 MB each, 1.8 GB for the year. It is fetched once by hand, newest first, outside the cycle (runner/README.md): about 40 output times a minute from CO-OPS's 30 days, 4.5 a minute from NCEI's archive. After that each run adds at most 64 output times. On the runner it holds 2,849 output times; 72 that NCEI does not have are kept in `missing.txt`, so they are not asked for every cycle.
+
+**WCOFS's own levels (#149, 30 Nov 2026).** Each output time's 3D current, vertical velocity, temperature and salinity, as WCOFS wrote them on its faces and its 40 s-levels, are kept in the coast's work folder (`levels/`, the forecast's in its own folder) for the 14 published days, with `levels/grid.npz`, what places the levels in depth (`h`, the s-coordinates, `Vtransform`, `Vstretching`, `theta_s`, `theta_b`, `hc`). Each field is 16-bit over its own range at that output time, so its error is at most its range over 131,068 (0.0001 degC for 12 degC). The current, temperature and salinity were fetched already; only `w` is new to fetch. The sizes above are before compression (the runner's log line "model levels: N output times kept (X MB)" gives the measured total). The first run after the change fetches the 14 days again once (about 136 output times, 1.5 MB each, about 205 MB), since every kept output time must also hold the top level (`u_top`, `v_top`, #150).
 
 ## The exchange at the Golden Gate (#110, 30 Nov 2026)
 
 `fdmr_runner.exchange` runs nightly on the Bay's published fields: 1,000 parcels per ebb for the return fraction, 500 per flood for the flood's catchment, and 500 per bay for the water age. Its first run, by hand on 30 Nov 2026, took 85 s for 24 ebbs, 14 floods and 4 bays.
+
+**Joined to the coast, with the time scales (#161, #197; 30 Nov 2026).** The runs forward in time now hold the Bay and the coast together, and the return fraction is also run on the Bay alone with the same seeds. On the cycle published on 1 Dec 2026 06:00 UTC (downloaded from the website), on a desktop PC (WSL, one core): 230 s for the return fraction of 24 ebbs both ways; 33 s for the time scales (521 points 1.5 km apart, 4,216 parcels at each of two tides, 5.5 and 11.2 days of run); 10 s for the catchment, 8 s for the age on the published days alone; 285 s in all, peak memory 0.30 GB. `exchange.json` grew from 39 kB (the one published on 30 Nov 2026) to 98 kB, 55 kB of it the time scales.
+
+**The water's age over the archive (#167).** With [age] `record_days` = 180, the age run first writes the archive's 2,160 output times (every 2 hours) at the published nodes as day files in the Bay's work dir (12 x 8,166 x 3 float32 a day, 1.2 MB, 212 MB for 180 days, deleted after the run), reading each archived file (about 170 kB, #106's measure) twice. The tracer then holds them besides the published days: about 0.21 GB more memory. Tracing 2,000 parcels back over 180 days rather than 14 takes about 13 times as long at most, about 100 s by the 8 s above, less as parcels leave by the sea. Not yet measured on the runner (no archive here): the first nightly run's log gives `exchange: N days of archive before the published days, in S s`.
 
 ## The browser: each reach's days as needed (#133, 29 Nov 2026)
 
