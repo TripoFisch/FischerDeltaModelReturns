@@ -10,7 +10,8 @@ between them, on a finished live run, beside QUAL and the gauges.
    (limited through the junctions) and, for comparison, the block as #124
    built it (limited within each channel only, upwind at its ends).
 3. The same block on HYDRO's own tidefile, each scheme, so the flows' source
-   and the scheme are seen apart.
+   and the scheme are seen apart; with --more-cell-lengths, at those cell
+   lengths too, so the resolution is seen apart as well.
 4. Each against QUAL's station output and the gauges at the cycle's EC
    checks, every 15 minutes from 7 days after the run's start to the
    cycle's time (as transport_124.py's live check), with the experiments'
@@ -24,7 +25,7 @@ between them, on a finished live run, beside QUAL and the gauges.
 
 usage (on the runner, from python/):
   python ../tools/validation/transport/ours_156.py RUN_DIR --region ../regions/sf-bay-delta \
-      --store /srv/fdmr-data/store/fdmr.sqlite [--shadow-days 21] --json ours_156.json
+      --store /srv/fdmr-data/store/fdmr.sqlite [--more-cell-lengths 100] [--shadow-days 21] --json ours_156.json
 """
 
 from __future__ import annotations
@@ -128,6 +129,8 @@ def main() -> None:
     ap.add_argument("--dsstool", default=DSSTOOL)
     ap.add_argument("--cell-length", type=float, default=None, help="m: the block's target cell length (its own by default)")
     ap.add_argument("--schemes", default="tvd-van-leer,tvd-van-leer-inner")
+    ap.add_argument("--more-cell-lengths", type=float, nargs="*", default=[],
+                    help="m: the block on HYDRO's flows at these cell lengths too, each scheme")
     ap.add_argument("--shadow-days", type=float, default=0.0,
                     help="also the shadow's way over the run's last days (qual_driver.on_shadow); writes RUN/ours_156/")
     ap.add_argument("--json", type=Path)
@@ -180,7 +183,10 @@ def main() -> None:
     # 3. The block on each water, each scheme.
     names = [c["output"] for c in checks]
     results, channel_fields = {}, {}
-    for label, water_of, g in (("ours", water, g_o), ("hydro_flows", tf, g_h)):
+    waters = [("ours", water, g_o), ("hydro_flows", tf, g_h)]
+    # HYDRO's flows again at other cell lengths: the scheme and the resolution seen apart (#156).
+    waters += [(f"hydro_flows_{c:g}m", tf, qual_driver.grid(tf, c)) for c in a.more_cell_lengths]
+    for label, water_of, g in waters:
         times = g.t0 + g.dt * np.arange(steps + 1, dtype=np.int64)
         src = qual_driver.sources(main_q, g, times, a.dsstool)
         sts = qual_driver.stations_from(main_q, g, names)
