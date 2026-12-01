@@ -5154,7 +5154,7 @@
   },
   "network-advection-dispersion": {
    "kind": "1d-tidal-network",
-   "what": "Our own (#124): EC carried on a tidefile's flows (HYDRO's or our solver's) in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form); dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; QUAL's own inflow concentrations",
+   "what": "Our own (#124, #156): EC carried on a tidefile's flows (HYDRO's or our solver's), or on our solver's own water with no tidefile, in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form) within each channel and through the junctions, so that a junction smears no salt of its own; dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; QUAL's own inflow concentrations",
    "source": "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)",
    "refs": [
     "vanleer1974",
@@ -5458,7 +5458,7 @@
     },
     {
      "name": "network-advection-dispersion",
-     "what": "Our own (#124): EC carried on a tidefile's flows (HYDRO's or our solver's) in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form); dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; QUAL's own inflow concentrations",
+     "what": "Our own (#124, #156): EC carried on a tidefile's flows (HYDRO's or our solver's), or on our solver's own water with no tidefile, in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form) within each channel and through the junctions, so that a junction smears no salt of its own; dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; QUAL's own inflow concentrations",
      "source": "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input)",
      "refs": []
     }
