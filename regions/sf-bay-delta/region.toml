@@ -225,6 +225,17 @@ from = "river"
 to = "delta"
 at = "Sacramento River inflow to DSM2, in Sacramento below the American's mouth"
 node = 330   # DSM2's junction where the Sacramento enters, in Sacramento (its boundary flow "sac", the Freeport gauge's flow); the river is drawn to here (its `drawn_to`)
+# DWR's channels 700-703 run on up the Sacramento from node 330, 12.6 km to a
+# dead end at node 703 (-121.594, 38.644), each within 0.37 km of the river's
+# own drawn line along its last 13 km (its elements 373 to 385): DWR's grid
+# (dsm2.toml `grid`), read in the published geometry of 30 Nov 2026 (#189).
+# They are the Sacramento itself above the American's mouth, not the ship
+# channel, which leaves West Sacramento to the south-west. No boundary flow
+# enters them (only node 330 has one), so they carry only the tide's backwater. The river draws that water:
+# the network does not draw flow particles in them, offer them for releases,
+# or draw their banks. It still carries their flow, and any parcel the tide
+# takes up them is drawn there.
+drawn_by_from = [700, 701, 702, 703]
 
 [[handoffs]]
 from = "yolo"

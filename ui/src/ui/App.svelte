@@ -682,7 +682,9 @@
         for (const id of r.networks) {
           Promise.all([fetch(`${cycle}/geometry/${id}.json`).then((x) => x.json()), joins]).then(([g, hs]: [NetworkGeometry, Handoff[]]) => {
             const mine = hs.filter((h) => h.from === id && r.meshes.length);
-            const place = new NetworkPlace(id, g, mine.flatMap((h) => h.owned ?? []), mine.flatMap((h) => h.cuts ?? []));
+            // Not drawn: channels a mesh tracks, and channels whose water the river handing over draws (#189).
+            const drawnBy = hs.filter((h) => h.to === id).flatMap((h) => h.hidden ?? []);
+            const place = new NetworkPlace(id, g, [...mine.flatMap((h) => h.owned ?? []), ...drawnBy], mine.flatMap((h) => h.cuts ?? []));
             addPoolWater(map, id, g);
             nets.push(place);
             addBanks(id, networkBank(place));

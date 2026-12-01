@@ -79,6 +79,8 @@ export interface Handoff {
   to: string;
   /** A river reach ending on a network: the junction id it enters. */
   node?: number;
+  /** And the network's channels (by place in its geometry) whose water that river draws: the network draws no flow particles or banks there, nor offers them for releases (#189). */
+  hidden?: number[];
   /** A river reach ending on another: where along it, m. */
   at_m?: number;
   /** A river dividing in two: the share (0 to 1) of its water entering this branch, measured at the cycle's time. */

@@ -176,3 +176,23 @@ def test_a_published_reach_stops_at_its_drawn_to_and_its_fields_with_it(tmp_path
     assert math.hypot((end[0] - to[0]) * math.cos(math.radians(to[1])), end[1] - to[1]) * 111_195 < 1500  # within an element
     full = np.array(whole[3]).reshape(whole[2], whole[1])
     assert np.allclose(np.array(flow).reshape(k, n_el), full[:, :n_el])
+
+
+def test_channels_the_river_draws_are_named_by_their_place_in_the_network():
+    """#189: region.toml `drawn_by_from` names DWR's channels by number; the index gives their place in the geometry."""
+    from fdmr_runner.publish import channel_places
+
+    geometry = {"elements": [{"id": 1}, {"id": 700}, {"id": 2}, {"id": 701}]}
+    assert channel_places(geometry, [700, 701]) == ([1, 3], [])
+    assert channel_places(geometry, [700, 999]) == ([1], [999])
+
+
+def test_the_sacramento_hands_over_with_dwrs_channels_above_node_330_drawn_by_it():
+    """#189: DWR's dead-end channels 700-703 above node 330 are the Sacramento's own water, drawn by the river reach."""
+    import tomllib
+    from pathlib import Path
+
+    toml = Path(__file__).resolve().parents[2] / "regions" / "sf-bay-delta" / "region.toml"
+    hs = tomllib.loads(toml.read_text(encoding="utf-8"))["handoffs"]
+    (h,) = [h for h in hs if h["from"] == "river" and h["to"] == "delta"]
+    assert h["node"] == 330 and h["drawn_by_from"] == [700, 701, 702, 703]
