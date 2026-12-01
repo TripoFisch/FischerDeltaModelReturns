@@ -23,9 +23,11 @@ SKIP_DIRS = {"target", "node_modules", "__pycache__", "dist", ".venv", ".claude"
 
 
 def files(root: Path, suffixes: set[str]) -> list[Path]:
+    """The files under root with these suffixes, skipping SKIP_DIRS below root only:
+    a checkout that is itself under .claude/worktrees/ is still checked (#140)."""
     out = []
     for p in root.rglob("*"):
-        if p.is_file() and p.suffix.lower() in suffixes and not SKIP_DIRS & set(p.parts):
+        if p.is_file() and p.suffix.lower() in suffixes and not SKIP_DIRS & set(p.relative_to(root).parts):
             out.append(p)
     return out
 
