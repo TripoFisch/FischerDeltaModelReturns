@@ -168,6 +168,7 @@ def settings_for(cfg: dict) -> study.RunSettings:
     return study.RunSettings(
         reservoir_out_ratio=dict(cfg.get("reservoir_out_ratio", {})),
         reservoir_surveys=dict(cfg.get("reservoir_tables", {})),
+        forebay_guard=study.forebay_guard(cfg.get("forebay_guard")),
         study=root / "inputs" / cfg["inputs"] / cfg["study"], replace=[], version=cfg["version"], version_settings=[],
         reference_year=cfg["reference_year"], tool=str(root / "bin" / "dsstool"), hydro=str(root / "bin" / "hydro"),
         qual=str(root / "bin" / "qual"), mains=["hydro.inp", "qual_ec.inp"],

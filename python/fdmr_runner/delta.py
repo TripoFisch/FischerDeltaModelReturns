@@ -591,6 +591,7 @@ def main(argv: list[str] | None = None) -> int:
         qual=str(root / "bin" / "qual"), mains=cfg.get("mains", ["hydro.inp"]), depletion=depletion,
         temp_dir=str(temp_dir()),
         reservoir_surveys=_reservoir_surveys(cfg, Path(args.region)),
+        forebay_guard=study.forebay_guard(cfg.get("forebay_guard")),
     )
     run_dir = Path(args.work) / (datetime.fromtimestamp(now, timezone.utc).strftime("%Y%m%dT%H%MZ") + ("-asof" if hindcast else ""))
     summary = study.build(settings, run_dir, start, end, live)
@@ -635,6 +636,18 @@ def main(argv: list[str] | None = None) -> int:
     else:
         secs = study.run_hydro(settings, run_dir)
         print(f"hydro: {args.days + args.ahead} days in {secs:.0f} s")
+    guard = summary.get("forebay_guard")
+    if guard:  # how low the forebay went, and whether its gates were opened (#184)
+        try:
+            low = study.forebay_report(output.tidefile(run_dir), guard)
+            print(f"forebay guard ({guard['reservoir']}): lowest {low['lowest_ft']} ft, {low['hours_below_open']} h below "
+                  f"{guard['open_below_ft']} ft", flush=True)
+            if low["hours_below_open"]:
+                assumed.append({"input": f"{guard['reservoir']} intake gates",
+                                "how": f"opened for {low['hours_below_open']} h with the forebay below {guard['open_below_ft']} ft "
+                                       f"(lowest {low['lowest_ft']} ft): the forebay guard (#184)"})
+        except (OSError, KeyError, ValueError) as e:
+            print(f"forebay guard: no report ({type(e).__name__}: {e})", flush=True)
     # After HYDRO, every QUAL run and GTM only read its tidefile and write
     # files of their own: each study is written first, then they run side by
     # side (#37). jobs: (program, main, unlimited stack, label, required).

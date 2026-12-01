@@ -322,48 +322,54 @@ Every number the model is set with: in each region's settings and among the mode
 | [184](../regions/sf-bay-delta/dsm2.toml#L184) | `live_gate[1]`<br>`max_gap_h` | `8` | Open from the first to the last of a run of hourly flows reaching 30 m3/s either way, each within 8 hours of the last (fdmr_plugins.dsm2.gates). Checked 25 Nov 2026 on July to November 2026: shut, the gates leak up to 16 m3/s; open, they carry 60 to 120 m3/s a day, swinging to 300 and through zero at slack tide. This finds 13 changes, the operations' own (weekend closures 2-6, 9-13 and from 23 November among them); the rule before it, 5 m3/s two hours running, found 80, opening the gates in the model for hours at a time while they were shut. |
 | [185](../regions/sf-bay-delta/dsm2.toml#L185) | `live_gate[1]`<br>`open` | `2.0` | DWR's value for both gates open (its rule halves it per direction) |
 | [186](../regions/sf-bay-delta/dsm2.toml#L186) | `live_gate[1]`<br>`closed` | `0.0` | Open from the first to the last of a run of hourly flows reaching 30 m3/s either way, each within 8 hours of the last (fdmr_plugins.dsm2.gates). Checked 25 Nov 2026 on July to November 2026: shut, the gates leak up to 16 m3/s; open, they carry 60 to 120 m3/s a day, swinging to 300 and through zero at slack tide. This finds 13 changes, the operations' own (weekend closures 2-6, 9-13 and from 23 November among them); the rule before it, 5 m3/s two hours running, found 80, opening the gates in the model for hours at a time while they were shut. |
+| | **`forebay_guard`** | | Clifton Court Forebay's intake gates when it runs low (#184; fdmr_plugins.dsm2.study.ForebayGuard). HYDRO takes the water pumped out of the forebay from the measured exports and the water let in from the recorded gate operations, and the two need not balance: DWR names the forebay drying as an error of its own runs ([munger2025](references.md#munger2025)). DWR's table held 5,182 acre-ft below the surveyed bed (-7.546 ft NAVD88, #123), which took up the difference; on the surveyed table the forebay ran dry at 24:00 on 25 Aug 2019 in the survey-water check's historical run (exports 6,855-7,358 cfs, 23-27 Aug) and HYDRO stopped. DWR's operators set the intake to keep the forebay in its operating range, and DWR's newer rules size the opening for the gates' 12,000 cfs design flow from the head across them ([munger2025](references.md#munger2025)). So: below the level at which half the forebay's largest area is under water (-4.720 ft on the surveyed table, 993 acre-ft left), all 5 gates open and their height follows the one that passes 12,000 cfs at the head across them, sized with a coefficient of 0.75, the lowest DWR's rule gives (0.75 + 0.8 x the opening over the depth over the sill, oprule_historical_gate.inp): with the coefficient DWR's rule set at the run's start, which the guard leaves alone, the gates pass 12,000 to 24,800 cfs. Above the level at which nine tenths is (-1.446 ft), DWR's own rules for the gates' height and count act again. The exports are unchanged. A run that stays above -4.720 ft is not changed. |
+| [242](../regions/sf-bay-delta/dsm2.toml#L242) | `forebay_guard`<br>`outside` | `[232, 0.0]` | where DWR's coefficient rule reads the level outside the gates |
+| [243](../regions/sf-bay-delta/dsm2.toml#L243) | `forebay_guard`<br>`open_wet` | `0.5` |  |
+| [244](../regions/sf-bay-delta/dsm2.toml#L244) | `forebay_guard`<br>`back_wet` | `0.9` |  |
+| [245](../regions/sf-bay-delta/dsm2.toml#L245) | `forebay_guard`<br>`design_cfs` | `12000.0` |  |
+| [246](../regions/sf-bay-delta/dsm2.toml#L246) | `forebay_guard`<br>`coef` | `0.75` |  |
 | | **`fixed[1]`** | | Settings held fixed for the whole run. Clifton Court Forebay's gates open and close with the tide on a schedule set against that year's tides and pumping. DWR's 2024 schedule, put against 2026's pumping, let the forebay drain dry twice (25 Nov 2026). Held open instead, at their most common open setting in 2024 (all 5 gates, height 7.02 ft), the forebay refills as the pumps draw it down. It exchanges more water with Old River on each tide than the real schedule would. |
-| [262](../regions/sf-bay-delta/dsm2.toml#L262) | `fixed[1]`<br>`value` | `5.0` |  |
+| [292](../regions/sf-bay-delta/dsm2.toml#L292) | `fixed[1]`<br>`value` | `5.0` |  |
 | | **`fixed[2]`** | | See the note on `fixed[1]`. |
-| [266](../regions/sf-bay-delta/dsm2.toml#L266) | `fixed[2]`<br>`value` | `7.02` |  |
+| [296](../regions/sf-bay-delta/dsm2.toml#L296) | `fixed[2]`<br>`value` | `7.02` |  |
 | | **`shadow`** | | Our own solver beside HYDRO in every live Delta cycle (fdmr_runner.shadow, #120): over the run's last `days` days, from HYDRO's state there, with DWR's gates operated by DWR's rules, then DWR's QUAL on its flows, compared with HYDRO's at every check above and published as shadow.json. HYDRO stays the default published model. 21 days: the run's 14-day forecast and the week of measured inputs before it, so the shadow is judged against what was measured too. Measured on the runner at 14 days (29 Nov 2026, tools/validation/solver/README.md): 73 s and at most 0.84 GB held; 21 days scales to about 110 s and 1.3 GB, well inside the container's 8 GB. No table, no shadow. `version`: the shadow's water is also published as this model version of the region's (region.toml [versions], #172), for a visitor to choose in the viewer: our flows and levels over its days, HYDRO's before them, and QUAL's salinity on them. |
-| [496](../regions/sf-bay-delta/dsm2.toml#L496) | `shadow`<br>`days` | `21` |  |
+| [526](../regions/sf-bay-delta/dsm2.toml#L526) | `shadow`<br>`days` | `21` |  |
 | | **`pool_water`** | | Where each pool's water is mapped, so the map draws what is in a pool on its water (fdmr_runner.pool_water, which writes pool_water.json). Each chosen by hand from the map sources there, 28 Nov 2026: OpenStreetMap elements ([osm](references.md#osm)) or the NHD waterbody holding a point ([nhd](references.md#nhd)). The tool prints each one's mapped area beside DSM2's. Mildred Island, Little Franks Tract, Decker Island, Tule Red and Yolo Flyway have no outline of their own in either source (Mildred and Little Franks lie inside larger river areas; the last three are restorations newer than the maps): they keep a disc about their size. But Little Franks Tract, whose water is the cells of its 2020 survey (#168: `cells`, its 50 m bins, [dwr2020littlefranks](references.md#dwr2020littlefranks)), and McCormack-Williamson Tract, a tidal pool when tidal_pools is set (#163), the cells of its ground block at or below 0.9 m NAVD88, where the radar's water lies (tidal_pools.toml). |
-| [526](../regions/sf-bay-delta/dsm2.toml#L526) | `pool_water`<br>`mccormack_williamson.below_m` | `0.9` | 3DEP cells at or below 0.9 m |
+| [556](../regions/sf-bay-delta/dsm2.toml#L556) | `pool_water`<br>`mccormack_williamson.below_m` | `0.9` | 3DEP cells at or below 0.9 m |
 | | **`temperature.scalars`** | | QUAL's heat-budget constants: the Delta's place (degrees, west positive, and the Pacific time zone's meridian), elevation (ft), and QUAL2E's textbook values for dust in the air and evaporation (ft/hr/inHg, and per mph of wind; [brown1987qual2e](references.md#brown1987qual2e)). |
-| [582](../regions/sf-bay-delta/dsm2.toml#L582) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
-| [583](../regions/sf-bay-delta/dsm2.toml#L583) | `temperature.scalars`<br>`elev` | `5.0` |  |
-| [584](../regions/sf-bay-delta/dsm2.toml#L584) | `temperature.scalars`<br>`dust_attcoeff` | `0.06` |  |
-| [585](../regions/sf-bay-delta/dsm2.toml#L585) | `temperature.scalars`<br>`evapcoeff_a` | `0.00068` |  |
-| [586](../regions/sf-bay-delta/dsm2.toml#L586) | `temperature.scalars`<br>`evapcoeff_b` | `0.00027` |  |
+| [612](../regions/sf-bay-delta/dsm2.toml#L612) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
+| [613](../regions/sf-bay-delta/dsm2.toml#L613) | `temperature.scalars`<br>`elev` | `5.0` |  |
+| [614](../regions/sf-bay-delta/dsm2.toml#L614) | `temperature.scalars`<br>`dust_attcoeff` | `0.06` |  |
+| [615](../regions/sf-bay-delta/dsm2.toml#L615) | `temperature.scalars`<br>`evapcoeff_a` | `0.00068` |  |
+| [616](../regions/sf-bay-delta/dsm2.toml#L616) | `temperature.scalars`<br>`evapcoeff_b` | `0.00027` |  |
 | | **`sediment`** | | Suspended sediment (issue #16): DSM2's General Transport Model on HYDRO's flows (fdmr_plugins.dsm2.sediment, runner/dsm2/gtm-sediment.patch). One class of mud, with the calibrated values of Achete, van der Wegen, Roelvink and Jaffe (2015, [achete2015](references.md#achete2015), section 3.1 and table 1), whose Delta model is the closest published to this one: settling velocity ws        0.25 mm/s   (their sensitivity range 0.15-0.38) critical shear for erosion  0.25 Pa     (range 0.125-0.5; the parameter their results were most sensitive to; replaced below by the Delta's own cores) erosion rate M              1e-4 kg/m2/s (range 2.5e-5 to 1e-2; least sensitive), in Partheniades' form ([partheniades1965](references.md#partheniades1965)) deposition at any shear stress (their section 2.1), and a bed that starts bare (their section 3.4: mud laid everywhere at the start takes years to rework). GTM's grain size only enters through its formulas the settings replace; it is the Stokes diameter of that settling velocity in 10 degC water, sqrt(18 nu ws / ((s - 1) g)) = 0.019 mm, so GTM's own sums agree. |
-| [718](../regions/sf-bay-delta/dsm2.toml#L718) | `sediment`<br>`diameter_mm` | `0.019` |  |
-| [722](../regions/sf-bay-delta/dsm2.toml#L722) | `sediment.scalars`<br>`ero_coef` | `0.0001` | Achete et al.'s erosion rate M, kg/m2/s (above). |
-| [724](../regions/sf-bay-delta/dsm2.toml#L724) | `sediment.scalars`<br>`sed_settling` | `0.00025` | Achete et al.'s settling velocity ws, m/s (above). |
-| [732](../regions/sf-bay-delta/dsm2.toml#L732) | `sediment.scalars`<br>`sed_tau_erosion` | `0.13` | The bed's critical shear stress for erosion: 0.13 Pa, the mean of Schoellhamer et al.'s erosion-chamber cores in the Delta's own bed ([schoellhamer2017](references.md#schoellhamer2017), Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa in upper Cache Slough, 10 cores; (15 x 0.14 + 10 x 0.11) / 25 = 0.128), in place of Achete et al.'s 0.25 Pa (calibrated for the whole Bay-Delta). Checked 27 Nov 2026 over 14 days against all five sediment checks below: better at every one (#24). |
-| [736](../regions/sf-bay-delta/dsm2.toml#L736) | `sediment.scalars`<br>`sed_bed_initial` | `0.0` | A bare bed at the start, kg/m2 (Achete et al., above). |
-| [758](../regions/sf-bay-delta/dsm2.toml#L758) | `sediment.constants`<br>`drainage` | `20` | DWR's 20 mg/L in the islands' drainage returns ([dwr2019ar](references.md#dwr2019ar), chapter 4; above). |
+| [748](../regions/sf-bay-delta/dsm2.toml#L748) | `sediment`<br>`diameter_mm` | `0.019` |  |
+| [752](../regions/sf-bay-delta/dsm2.toml#L752) | `sediment.scalars`<br>`ero_coef` | `0.0001` | Achete et al.'s erosion rate M, kg/m2/s (above). |
+| [754](../regions/sf-bay-delta/dsm2.toml#L754) | `sediment.scalars`<br>`sed_settling` | `0.00025` | Achete et al.'s settling velocity ws, m/s (above). |
+| [762](../regions/sf-bay-delta/dsm2.toml#L762) | `sediment.scalars`<br>`sed_tau_erosion` | `0.13` | The bed's critical shear stress for erosion: 0.13 Pa, the mean of Schoellhamer et al.'s erosion-chamber cores in the Delta's own bed ([schoellhamer2017](references.md#schoellhamer2017), Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa in upper Cache Slough, 10 cores; (15 x 0.14 + 10 x 0.11) / 25 = 0.128), in place of Achete et al.'s 0.25 Pa (calibrated for the whole Bay-Delta). Checked 27 Nov 2026 over 14 days against all five sediment checks below: better at every one (#24). |
+| [766](../regions/sf-bay-delta/dsm2.toml#L766) | `sediment.scalars`<br>`sed_bed_initial` | `0.0` | A bare bed at the start, kg/m2 (Achete et al., above). |
+| [788](../regions/sf-bay-delta/dsm2.toml#L788) | `sediment.constants`<br>`drainage` | `20` | DWR's 20 mg/L in the islands' drainage returns ([dwr2019ar](references.md#dwr2019ar), chapter 4; above). |
 | | **`sediment.water[1]`** | | Where each series comes from. Turbidity becomes SSC through Achete et al.'s relation for that part of the Delta (section 4.5), log10(SSC) = a log10(T) + b: north a = 0.85, b = 0.35; southern a = 1.16, b = 0.27. The relations are USGS's (personal communication to the authors, 2014) and the paper does not say whether its turbidity was FNU or NTU; each gauge's own unit is named below, and both are read as the paper's turbidity. Of USGS's Delta gauges only Freeport reports turbidity live (checked 26 Nov 2026: its "BGC PROJECT" sensor); the rest come from CDEC. The sea end uses USGS's own continuous SSC at Benicia Bridge, 4 km up from DSM2's Martinez boundary: the mean of its sensors 71 ft and 19 ft above the bed. |
-| [775](../regions/sf-bay-delta/dsm2.toml#L775) | `sediment.water[1]`<br>`relation.a` | `0.85` |  |
-| [775](../regions/sf-bay-delta/dsm2.toml#L775) | `sediment.water[1]`<br>`relation.b` | `0.35` |  |
+| [805](../regions/sf-bay-delta/dsm2.toml#L805) | `sediment.water[1]`<br>`relation.a` | `0.85` |  |
+| [805](../regions/sf-bay-delta/dsm2.toml#L805) | `sediment.water[1]`<br>`relation.b` | `0.35` |  |
 | | **`sediment.water[2]`** | | See the note on `sediment.water[1]`. |
-| [784](../regions/sf-bay-delta/dsm2.toml#L784) | `sediment.water[2]`<br>`relation.a` | `1.16` |  |
-| [784](../regions/sf-bay-delta/dsm2.toml#L784) | `sediment.water[2]`<br>`relation.b` | `0.27` |  |
+| [814](../regions/sf-bay-delta/dsm2.toml#L814) | `sediment.water[2]`<br>`relation.a` | `1.16` |  |
+| [814](../regions/sf-bay-delta/dsm2.toml#L814) | `sediment.water[2]`<br>`relation.b` | `0.27` |  |
 | | **`sediment_checks[1]`** | | Measured turbidity to check GTM's SSC against, through the same relations for each station's part of the Delta (Achete et al. 2015, section 4.5: central/western a = 0.91, b = 0.29; central/eastern a = 0.72, b = 0.26; eastern a = 0.914, b = 0.29). Which part each station is in is FDMR's reading of the paper's areas, not the paper's own list. Rio Vista and Mallard Island are two of the paper's own three check stations. |
-| [810](../regions/sf-bay-delta/dsm2.toml#L810) | `sediment_checks[1]`<br>`relation.a` | `0.85` |  |
-| [810](../regions/sf-bay-delta/dsm2.toml#L810) | `sediment_checks[1]`<br>`relation.b` | `0.35` |  |
+| [840](../regions/sf-bay-delta/dsm2.toml#L840) | `sediment_checks[1]`<br>`relation.a` | `0.85` |  |
+| [840](../regions/sf-bay-delta/dsm2.toml#L840) | `sediment_checks[1]`<br>`relation.b` | `0.35` |  |
 | | **`sediment_checks[2]`** | | See the note on `sediment_checks[1]`. |
-| [821](../regions/sf-bay-delta/dsm2.toml#L821) | `sediment_checks[2]`<br>`relation.a` | `0.91` |  |
-| [821](../regions/sf-bay-delta/dsm2.toml#L821) | `sediment_checks[2]`<br>`relation.b` | `0.29` |  |
+| [851](../regions/sf-bay-delta/dsm2.toml#L851) | `sediment_checks[2]`<br>`relation.a` | `0.91` |  |
+| [851](../regions/sf-bay-delta/dsm2.toml#L851) | `sediment_checks[2]`<br>`relation.b` | `0.29` |  |
 | | **`sediment_checks[3]`** | | See the note on `sediment_checks[1]`. |
-| [832](../regions/sf-bay-delta/dsm2.toml#L832) | `sediment_checks[3]`<br>`relation.a` | `0.72` |  |
-| [832](../regions/sf-bay-delta/dsm2.toml#L832) | `sediment_checks[3]`<br>`relation.b` | `0.26` |  |
+| [862](../regions/sf-bay-delta/dsm2.toml#L862) | `sediment_checks[3]`<br>`relation.a` | `0.72` |  |
+| [862](../regions/sf-bay-delta/dsm2.toml#L862) | `sediment_checks[3]`<br>`relation.b` | `0.26` |  |
 | | **`sediment_checks[4]`** | | See the note on `sediment_checks[1]`. |
-| [843](../regions/sf-bay-delta/dsm2.toml#L843) | `sediment_checks[4]`<br>`relation.a` | `1.16` |  |
-| [843](../regions/sf-bay-delta/dsm2.toml#L843) | `sediment_checks[4]`<br>`relation.b` | `0.27` |  |
+| [873](../regions/sf-bay-delta/dsm2.toml#L873) | `sediment_checks[4]`<br>`relation.a` | `1.16` |  |
+| [873](../regions/sf-bay-delta/dsm2.toml#L873) | `sediment_checks[4]`<br>`relation.b` | `0.27` |  |
 | | **`sediment_checks[5]`** | | See the note on `sediment_checks[1]`. |
-| [854](../regions/sf-bay-delta/dsm2.toml#L854) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
-| [854](../regions/sf-bay-delta/dsm2.toml#L854) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
+| [884](../regions/sf-bay-delta/dsm2.toml#L884) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
+| [884](../regions/sf-bay-delta/dsm2.toml#L884) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
 
 ### exchange.toml
 
@@ -1490,8 +1496,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/sections.py:39](../python/fdmr_plugins/dsm2/sections.py#L39) | `MAX_LAYER_HEIGHT` | `100.0` | ft: every channel's levels reach at least this ([dsm2](references.md#dsm2), common_xsect.F90) |
 | [python/fdmr_plugins/dsm2/sections.py:40](../python/fdmr_plugins/dsm2/sections.py#L40) | `AREA_PRECISION` | `0.0001` | ft2: DWR's area is replaced by the trapezoids' where it differs by more ([dsm2](references.md#dsm2), process_channel.f90) |
 | [python/fdmr_plugins/dsm2/study.py:44](../python/fdmr_plugins/dsm2/study.py#L44) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_plugins/dsm2/study.py:189](../python/fdmr_plugins/dsm2/study.py#L189) | `US_FT` | `1200 / 3937` | m per US survey foot |
-| [python/fdmr_plugins/dsm2/study.py:190](../python/fdmr_plugins/dsm2/study.py#L190) | `ACRE_M2` | `4046.8726` | m² per acre (US survey) |
+| [python/fdmr_plugins/dsm2/study.py:336](../python/fdmr_plugins/dsm2/study.py#L336) | `US_FT` | `1200 / 3937` | m per US survey foot |
+| [python/fdmr_plugins/dsm2/study.py:337](../python/fdmr_plugins/dsm2/study.py#L337) | `ACRE_M2` | `4046.8726` | m² per acre (US survey) |
 | [python/fdmr_plugins/dsm2/temperature.py:38](../python/fdmr_plugins/dsm2/temperature.py#L38) | `MPH` | `3600 / 1609.344` | m/s to mph |
 | [python/fdmr_plugins/dsm2/temperature.py:39](../python/fdmr_plugins/dsm2/temperature.py#L39) | `INHG` | `1 / 33.8639` | hPa to inches of mercury |
 | [python/fdmr_plugins/dsm2/tidefile.py:83](../python/fdmr_plugins/dsm2/tidefile.py#L83) | `FT` | `0.3048` | unit: metres in an international foot (exact) |

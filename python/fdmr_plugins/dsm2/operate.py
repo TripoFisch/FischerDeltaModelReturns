@@ -209,7 +209,7 @@ class Water:
         return q / self.op.area_ft2(self.op.chan_index[ch], d, z)
 
     def res_stage(self, res: str) -> float:
-        raise oprule.RuleError("res_stage is not interpreted (no DWR rule uses it)")
+        raise oprule.RuleError("res_stage is not read from this water")
 
     def res_flow(self, res: str, node: int) -> float:
         raise oprule.RuleError("res_flow is not interpreted (no DWR rule uses it)")
@@ -244,6 +244,19 @@ class HydroWater(Water):
         x, ws, fl = self._channel(self.op.chan_index[ch])
         return float(np.interp(d, x, ws[self.s])), float(np.interp(d, x, fl[self.s]))
 
+    def res_stage(self, res: str) -> float:
+        """A reservoir's level, ft: HYDRO's "reservoir height" at the record (the forebay guard, #184)."""
+        if not hasattr(self, "_pools"):
+            import h5py
+
+            with h5py.File(self.tidefile, "r") as f:
+                names = [_s(x).lower() for x in f["hydro/geometry/reservoir_names"][:]]
+                self._pools = (names, f["hydro/data/reservoir height"][: self.records, :].astype(float))
+        names, z = self._pools
+        if res not in names:
+            raise oprule.RuleError(f"no reservoir {res}")
+        return float(z[self.s, names.index(res)])
+
 
 class OurWater(Water):
     """Our solver's water, read linearly between its points."""
@@ -257,6 +270,12 @@ class OurWater(Water):
         z, q, _ = self.sv.channel(c)
         x = np.linspace(0.0, self.op.lengths[c], len(z))
         return float(np.interp(d, x, z)) / FT, float(np.interp(d, x, q)) / CFS
+
+    def res_stage(self, res: str) -> float:
+        """A pool's level, ft: the first of its unknowns in the solver's elements (`Operated.pool_at`)."""
+        if res not in self.op.pool_at:
+            raise oprule.RuleError(f"no reservoir {res}")
+        return float(self.sv.elements()[self.op.pool_at[res]]) / FT
 
 
 @dataclass
@@ -274,6 +293,7 @@ class Operated:
     rules: oprule.Rules | None = None
     sv: object = None
     sections: object = None  # the network's channels, for areas at a level
+    pool_at: dict = field(default_factory=dict)  # each pool's name -> its level's place in the solver's elements
 
     def area_ft2(self, c: int, d: float, z: float) -> float:
         """Channel c's area at distance d (ft) with the water at z (ft):
@@ -442,6 +462,10 @@ def setup(t: Tables, net: Network, run: Run, inp: Inputs, tool) -> tuple[Network
                (run.initial[0], run.initial[1], el), run.truth_flow, run.truth_stage, run.truth_pool, run.qext)
     specs = {"gates": gates, "pool_gates": pool_gates, "gate_elements": [(n_pools + k, n) for k, n in enumerate(gate_names)],
              "pool_gate_settings": pool_gate_names}
+    off = 0
+    for name, size in zip(net.pool_names, pool_sizes(net2, specs)):
+        op.pool_at[name.lower()] = off
+        off += size + 1  # its unknowns, then the water it holds (as tidefile.from_solver reads them)
     return net2, run2, op, specs
 
 
