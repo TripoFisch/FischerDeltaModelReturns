@@ -21,6 +21,32 @@ holds another model's runs with and without (DWR's SCHISM), its effect is
 shown beside ours.
 
     python -m fdmr_runner.experiment REGION WORK OUT [--only NAME] [--rescore] [--lock FILE]
+        [--experiments FILE] [--flows ours] [--check]
+
+Historical experiments (#169, #170; regions/<region>/experiments_history.toml,
+`--experiments`) add to this, each from its own table (fdmr_plugins.dsm2.history):
+
+- `inputs` and `study`: another of DWR's input sets, for a year the region's
+  does not reach (DWR's 2023.01 historical update for 2000 and 2001);
+- `[experiment.forcing]`: a year no input set reaches (1977), forced from the
+  experiment's own tables as the live cycle forces today (`study.build` with
+  live series), the rest DWR's for the same days of a reference year;
+- a scenario's `barriers`: rock barriers the experiment defines
+  (`[[experiment.barrier]]`), added to the run's grid; its `shift`: a
+  boundary series moved later by whole days (SJRG-24's shifted tide);
+- `[[experiment.release]]` and `[[experiment.section]]`: tracer releases with
+  one inflow, carried by QUAL and by our own transport block, and the share
+  of each that went through each section (`tracer.json`), against another
+  model's shares (`other_model`, the Fischer Delta Model's);
+- stations by DSM2 channel (`channel`, `nodes`) for EC and for the daily
+  highest and lowest level (`stage_high`, `stage_low`), and grab samples
+  (`samples`) compared at their own times.
+
+`--flows ours` runs our own solver (fdmr_plugins.dsm2.ours) in place of
+HYDRO, the `ours` version's flows (#172), with `--transport` our own
+transport block on them; use a WORK folder of its own. `--check` only builds
+each scenario's run folder and says what each series comes from (seconds),
+to try an experiment's definition before its runs.
 
 WORK holds each scenario's run folder, its daily series (daily.json) and the
 record of its run (run.json: when, how long, the code's and the region's
@@ -60,8 +86,8 @@ STEP = 900  # s: DWR's station output, 15 minutes
 MIN_STEPS = 72  # of 96 a day: 18 hours
 
 
-def load(region_dir: Path) -> list[dict]:
-    p = region_dir / "experiments.toml"
+def load(region_dir: Path, file: str = "experiments.toml") -> list[dict]:
+    p = region_dir / file
     return tomllib.load(open(p, "rb")).get("experiment", []) if p.exists() else []
 
 
@@ -149,7 +175,7 @@ def read_table(path: Path, key_col: str) -> dict[tuple[str, str], dict[str, floa
     if not path.exists():
         return out
     with open(path, newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
+        for r in csv.DictReader(x for x in f if not x.startswith("#")):  # a line starting # is a note
             out[(r["station"], r[key_col])][r["date"]] = float(r.get("value") or r.get("ec"))
     return out
 
@@ -163,22 +189,224 @@ def held(lock: str | None):
     return runner_lock.held(lock, what="experiment") if lock else nullcontext()
 
 
-def settings_for(cfg: dict) -> study.RunSettings:
+def settings_for(cfg: dict, exp: dict | None = None, depletion: study.Depletion | None = None) -> study.RunSettings:
+    """DWR's study as the experiment runs it: the region's input set, or the
+    experiment's own (`inputs`, `study`); with `forcing`, the region's
+    replaced files written afresh, the rest from the forcing's reference year."""
     root = DSM2_ROOT
+    exp = exp or {}
+    forced = exp.get("forcing")
     return study.RunSettings(
         reservoir_out_ratio=dict(cfg.get("reservoir_out_ratio", {})),
         reservoir_surveys=dict(cfg.get("reservoir_tables", {})),
         forebay_guard=study.forebay_guard(cfg.get("forebay_guard")),
-        study=root / "inputs" / cfg["inputs"] / cfg["study"], replace=[], version=cfg["version"], version_settings=[],
-        reference_year=cfg["reference_year"], tool=str(root / "bin" / "dsstool"), hydro=str(root / "bin" / "hydro"),
-        qual=str(root / "bin" / "qual"), mains=["hydro.inp", "qual_ec.inp"],
+        study=find_study(root / "inputs" / exp.get("inputs", cfg["inputs"]), exp.get("study", cfg["study"])),
+        replace=list(cfg["replace"]) if forced else [], version=cfg["version"],
+        version_settings=list(cfg["version_settings"]) if forced else [],
+        reference_year=int(forced["reference_year"]) if forced else cfg["reference_year"],
+        tool=str(root / "bin" / "dsstool"), hydro=str(root / "bin" / "hydro"),
+        qual=str(root / "bin" / "qual"), mains=["hydro.inp", "qual_ec.inp"], depletion=depletion,
     )
 
 
+def find_study(inputs: Path, study_dir: str) -> Path:
+    """DWR's study folder in an input set: `study_dir` under it, or, where an
+    unzipped set keeps its own top folder, the first `study_dir` found below it."""
+    direct = inputs / study_dir
+    if (direct / "config.inp").exists() or not inputs.exists():
+        return direct
+    found = sorted(p.parent for p in inputs.glob(f"**/{study_dir}/config.inp"))
+    return found[0] if found else direct
+
+
+def forcing_live(cfg: dict, exp: dict, s: study.RunSettings, run_dir: Path, start: int,
+                 end: int) -> tuple[list, study.RunSettings]:
+    """A forced experiment's live series (fdmr_plugins.dsm2.history), and its
+    settings with island water use following the forcing's daily net use."""
+    from fdmr_plugins.dsm2 import history
+
+    fc = exp["forcing"]
+    folder = Path(exp["dir"])
+    tables = {k: history.read_table(folder / fc[k]) for k in ("daily", "hourly") if fc.get(k)}
+    forced = [history.Forced(**f) for f in fc.get("series", [])]
+    held = [history.Held(**h) for h in fc.get("held", [])]
+    run_cfg = study.rewrite_config(s, run_dir, start, end)
+    paths = [r.run_path for r in study.series_refs(s, run_dir, run_cfg)]
+    live = history.forcing_series(paths, tables, forced, held, start - DAY, end + DAY)
+    # The region's fixed settings, as the live cycle sets them (dsm2.toml [[fixed]]).
+    live += [study.LiveSetting(f["path"], f.get("units", "UNSPECIF"), [(start - DAY, float(f["value"]))])
+             for f in cfg.get("fixed", []) if history.matching(paths, *study.ae(f["path"]).split("/")[2:4])]
+    dep = fc.get("depletion")
+    if dep and cfg.get("depletion"):
+        dcfg = cfg["depletion"]
+        t, cols = tables["daily"]
+        days = {int(tt): float(v) for tt, v in zip(t, cols[dep["column"]]) if np.isfinite(v)}
+        d = study.Depletion(dcfg["file"], tuple(dcfg["use"]), tuple(dcfg["returns"]), days, dcfg.get("add_use", ""),
+                            dcfg.get("wetter", True), tuple(dcfg.get("rain_months", ())))
+        s = settings_for(cfg, exp, d)
+    return live, s
+
+
+def shift_series(s: study.RunSettings, run_dir: Path, config: Path, shift: dict, t0: int, t1: int) -> str:
+    """A boundary series moved `days` later (a high tide of 15 April falls on
+    22 April: SJRG-24's shifted tide), in the run's own copy of the file
+    holding it. Returns the setting changed."""
+    env = {**inp.envvars((s.study / "config.inp").read_text(encoding="utf-8", errors="replace")),
+           **inp.envvars(config.read_text(encoding="utf-8"))}
+    found = None
+    for main in s.mains:
+        for f in inp.included(run_dir / main, env):
+            for token, path in inp.series(f.read_text(encoding="utf-8", errors="replace")):
+                full = inp.expand(path, env)
+                p = dss.parts(full)
+                m = inp.VAR.fullmatch(token.strip())
+                if m and p[1].upper() == shift["b"].upper() and p[2].upper() == shift["c"].upper():
+                    found = (m.group(1), full)
+    if not found:
+        raise ValueError(f"shift {shift['b']}/{shift['c']}: no such series in the study")
+    setting, path = found
+    src = Path(inp.expand(f"${{{setting}}}", env))
+    src = src if src.is_absolute() else (s.study / src).resolve()
+    own = run_dir / f"shifted_{setting.lower()}.dss"
+    if not own.exists():
+        shutil.copyfile(src, own)
+    d = dss.Dss(s.tool)
+    step, k = dss.interval(path), int(round(float(shift["days"]) * DAY))
+    n = (t1 - t0) // step + 1
+    vals, units, kind = d.read(str(src), path, t0 - k, n)
+    if sum(v is None for v in vals) > n // 100:
+        raise ValueError(f"shift {path}: the file has no values {shift['days']} days before the run")
+    d.write(str(own), path, t0, vals, units or "UNSPECIF", kind or "INST-VAL")
+    config.write_text(inp.set_envvars(config.read_text(encoding="utf-8"), {setting: str(own)}), encoding="utf-8")
+    return setting
+
+
+def barriers_for(exp: dict, scen: dict, run_dir: Path, mains) -> list[dict]:
+    """The scenario's barriers (by name, of the experiment's `barrier` list) added to the run's grid (#170)."""
+    from fdmr_plugins.dsm2 import history
+
+    wanted = scen.get("barriers", [])
+    defs = {b["name"]: b for b in exp.get("barrier", [])}
+    unknown = [n for n in wanted if n not in defs]
+    if unknown:
+        raise ValueError(f"{exp['name']}: no barrier {unknown}")
+    made = [history.Barrier(n, int(defs[n]["channel"]), int(defs[n]["node"]), history.pst(defs[n]["closed"]),
+                            history.pst(defs[n]["opened"]), float(defs[n].get("width_ft", 300.0)),
+                            float(defs[n].get("crest_ft", 20.0)), float(defs[n].get("coef", 0.65))) for n in wanted]
+    return history.add_barriers(run_dir, list(mains), made)
+
+
+def releases_of(exp: dict) -> tuple[list, list]:
+    from fdmr_plugins.dsm2 import history
+
+    rels = [history.Release(r["name"], history.pst(r["start"]), float(r.get("hours", 24))) for r in exp.get("release", [])]
+    secs = [history.Section(x["name"], x.get("channel"), x.get("node"), tuple(x.get("flows", []))) for x in exp.get("section", [])]
+    return rels, secs
+
+
+def tracer_run(cfg: dict, exp: dict, s: study.RunSettings, run_dir: Path, start: int, end: int) -> dict:
+    """The experiment's tracer releases (#169): QUAL's own study of them on the
+    run's tidefile, then, with `--transport`, our own transport block on the
+    same water (the first transport item's scheme); each release's share
+    through each section."""
+    import h5py
+
+    from fdmr_plugins.dsm2 import history, qual_driver, tracer
+
+    rels, secs = releases_of(exp)
+    env = {**inp.envvars((s.study / "config.inp").read_text(encoding="utf-8", errors="replace")),
+           **inp.envvars((run_dir / "config.inp").read_text(encoding="utf-8"))}
+    names = tracer.inflows(run_dir / "qual_ec.inp", env)
+    inflow = next((f for f in names if f[0].lower() == exp["release_inflow"].lower()), None)
+    if inflow is None:
+        raise ValueError(f"no inflow {exp['release_inflow']!r} in QUAL's study: {[f[0] for f in names]}")
+    watch = next((x.channel for x in secs if x.channel is not None), 1)
+    main = history.release_study(run_dir, inflow, rels, s.tool, start - DAY, end + DAY, watch)
+    t = time.time()
+    study.run_qual(s, run_dir, main)
+    out: dict = {"inflow": inflow[0], "qual_seconds": round(time.time() - t)}
+    tf = output.tidefile(run_dir)
+    g = qual_driver.grid(tf, cfg["transport_cell_length"]) if cfg.get("transport_cell_length") else qual_driver.grid(tf)
+    first = qual_driver.record_of(g, start + DAY)  # QUAL's start
+    h5 = output.output_dir(run_dir) / f"{history.RELEASE_STEM}.h5"
+    out["qual"], out["missing"] = history.qual_fluxes(tf, h5, secs, inflow[0], rels, first)
+    if cfg.get("transport"):
+        _, scheme, key = transport_item(cfg["transport"][0])
+        with h5py.File(tf, "r") as f:
+            last = f["hydro/data/channel flow"].shape[0] - 1
+        t = time.time()
+        out["ours"], _, out["ours_checks"] = history.ours_fluxes(tf, g, run_dir / main, s.tool, secs, rels, first, last, scheme)
+        out["ours_key"], out["ours_seconds"] = key, round(time.time() - t)
+    return out
+
+
+def preflight(cfg: dict, exp: dict, s: study.RunSettings, run_dir: Path, start: int, summary: dict,
+              report: dict) -> dict:
+    """--check: HYDRO (or our solver) over the run's first two days, then every
+    station, section and inflow the experiment names looked for in what it
+    wrote. Fills `report`; nothing is scored."""
+    from fdmr_plugins.dsm2 import qual_driver, tracer
+
+    config = run_dir / "config.inp"
+    text = config.read_text(encoding="utf-8")
+    two = study.dsm2_date(start + 2 * DAY)
+    config.write_text(inp.set_envvars(text, {"END_DATE": two[0], "END_TIME": two[1]}), encoding="utf-8")
+    report["filled_from_reference_year"] = summary.get("filled", [])
+    report["live"] = summary.get("live", [])
+    try:
+        study.run_hydro(s, run_dir)
+    except Exception as e:  # noqa: BLE001  the check says so and goes on
+        report["hydro"] = f"FAILED: {type(e).__name__}: {e}"[:400]
+        return {}
+    report["hydro"] = "ran two days"
+    g = qual_driver.grid(output.tidefile(run_dir))
+    problems = []
+    for st in exp.get("station", []):
+        if st.get("channel"):
+            if st["channel"] not in g.channel_ids:
+                problems.append(f"station {st['name']}: no channel {st['channel']}")
+            elif st.get("nodes"):
+                c = g.channel_ids.index(st["channel"])
+                have = [g.node_ids[g.net.up[c]], g.node_ids[g.net.down[c]]]
+                if have != list(st["nodes"]):
+                    problems.append(f"station {st['name']}: channel {st['channel']} joins nodes {have}, not {st['nodes']}")
+        elif st.get("reservoir"):
+            if st["reservoir"].lower() not in g.pool_names:
+                problems.append(f"station {st['name']}: no reservoir {st['reservoir']}")
+        elif st["quantity"] == "ec":
+            if not qual_driver.stations_from(run_dir / "qual_ec.inp", g, [st.get("output", st["name"])]):
+                problems.append(f"station {st['name']}: not one of QUAL's output stations")
+    _, secs = releases_of(exp)
+    from fdmr_plugins.dsm2 import history
+
+    fx = history.Fluxes(secs, g.channel_ids, g.net.up, g.net.down, g.node_ids, g.qext_names, 1, g.dt)
+    problems += fx.missing
+    for b in exp.get("barrier", []):
+        if b["channel"] not in g.channel_ids:
+            problems.append(f"barrier {b['name']}: no channel {b['channel']}")
+        else:
+            c = g.channel_ids.index(b["channel"])
+            if b["node"] not in (g.node_ids[g.net.up[c]], g.node_ids[g.net.down[c]]):
+                problems.append(f"barrier {b['name']}: channel {b['channel']} has no end at node {b['node']}")
+    if exp.get("release_inflow"):
+        env = {**inp.envvars((s.study / "config.inp").read_text(encoding="utf-8", errors="replace")),
+               **inp.envvars(config.read_text(encoding="utf-8"))}
+        names = [f[0].lower() for f in tracer.inflows(run_dir / "qual_ec.inp", env)]
+        if exp["release_inflow"].lower() not in names:
+            problems.append(f"release inflow {exp['release_inflow']}: QUAL's study has {names}")
+        # The release study's parameters are QUAL's standard ones (tracer.study_main).
+        std = Path(inp.expand("${DSM2INPUTDIR}/scalar_qual_std.inp", env))
+        if not std.exists():
+            problems.append(f"the release study's parameters: no {std}")
+    report["problems"] = problems
+    return {}
+
+
 def run_scenario(cfg: dict, exp: dict, scen: dict, run_dir: Path, lock: str | None,
-                 phases: dict[str, float] | None = None) -> dict[str, dict[str, float]]:
+                 phases: dict[str, float] | None = None, check: dict | None = None) -> dict[str, dict[str, float]]:
     """Run one scenario; returns {"<station>/<quantity>": {date: daily mean}}.
-    Each phase's wall-clock seconds go into `phases`, to find what is slow."""
+    Each phase's wall-clock seconds go into `phases`, to find what is slow.
+    With `check` (a dict), only build the run and look it over (`preflight`)."""
     phases = {} if phases is None else phases
     clock = [time.time()]
 
@@ -187,12 +415,18 @@ def run_scenario(cfg: dict, exp: dict, scen: dict, run_dir: Path, lock: str | No
         phases[name] = round(phases.get(name, 0.0) + now - clock[0], 1)
         clock[0] = now
 
-    s = settings_for(cfg)
+    s = settings_for(cfg, exp)
     start, end = midnight(exp["run_from"]), midnight(exp["judge_to"]) + DAY
     if run_dir.exists():
         shutil.rmtree(run_dir)
-    summary = study.build(s, run_dir, start, end, [])
+    live: list = []
+    if exp.get("forcing"):  # a year DWR's input sets do not reach, forced from the experiment's tables (#170)
+        live, s = forcing_live(cfg, exp, s, run_dir, start, end)
+    summary = study.build(s, run_dir, start, end, live)
     lap("build")
+    if live:
+        print(f"  forced: {len(summary['live'])} series from the experiment's tables, {summary['reference_year']} "
+              f"from DWR's {s.reference_year}", flush=True)
     config = run_dir / "config.inp"
     # Not /tmp, which is memory on the runner; and short: QUAL failed to read
     # the run folder's own tmp (77 characters) as its temp_dir (27 Nov 2026).
@@ -200,7 +434,8 @@ def run_scenario(cfg: dict, exp: dict, scen: dict, run_dir: Path, lock: str | No
     tmp.mkdir(exist_ok=True)
     new = {"TEMPDIR": str(tmp)}
     if scen.get("override"):
-        src = Path(inp.expand("${GATEFILE}", summary["env"]))
+        # The run's own gate file where the run writes one afresh (a forced run), else DWR's.
+        src = Path(summary["files"].get("GATEFILE") or inp.expand("${GATEFILE}", summary["env"]))
         gates = run_dir / "gates.dss"
         shutil.copyfile(src, gates)
         d = dss.Dss(s.tool)
@@ -223,15 +458,37 @@ def run_scenario(cfg: dict, exp: dict, scen: dict, run_dir: Path, lock: str | No
         new["GATEFILE"] = str(gates)
         lap("gate_override")
     config.write_text(inp.set_envvars(config.read_text(encoding="utf-8"), new), encoding="utf-8")
+    added = barriers_for(exp, scen, run_dir, s.mains)
+    for a in added:
+        print(f"  {a['input']}: {a['how']}", flush=True)
+    for sh in scen.get("shift", []):  # a boundary series moved later (SJRG-24's shifted tide, #169)
+        setting = shift_series(s, run_dir, config, sh, start - DAY, end + DAY)
+        print(f"  {sh['b']}/{sh['c']} moved {sh['days']} days later ({setting})", flush=True)
+    if check is not None:  # --check: the run folder only, and HYDRO over its first two days
+        return preflight(cfg, exp, s, run_dir, start, summary, check)
     with held(lock):
         lap("lock_wait")
-        secs = study.run_hydro(s, run_dir)
-        lap("hydro")
-        print(f"  hydro {secs:.0f} s", flush=True)
+        if cfg.get("flows") == "ours":  # our own solver in place of HYDRO (#126), the ours version's flows (#172)
+            from fdmr_plugins.dsm2 import history
+
+            # In segments: our solver keeps every step of its window until it writes the tidefile.
+            made = history.ours_in_segments(s, run_dir, int(cfg.get("ours_segment_days", 60)))
+            lap("flows_ours")
+            print(f"  our solver {made.get('seconds')}", flush=True)
+        else:
+            secs = study.run_hydro(s, run_dir)
+            lap("hydro")
+            print(f"  hydro {secs:.0f} s", flush=True)
         secs = study.run_qual(s, run_dir, "qual_ec.inp")
         lap("qual")
         print(f"  qual {secs:.0f} s", flush=True)
-        for item in cfg.get("transport", []):  # our own transport block beside QUAL, on HYDRO's flows (#124)
+        if exp.get("release"):  # tracer releases, in QUAL and our own block (#169)
+            result = tracer_run(cfg, exp, s, run_dir, start, end)
+            (run_dir.parent / "tracer.json").write_text(json.dumps(result))
+            lap("tracer")
+            print(f"  tracer: {phases['tracer']:.0f} s; not found: {result['missing'] or 'none'}", flush=True)
+        has_ec = any(st["quantity"] == "ec" for st in exp.get("station", []))
+        for item in cfg.get("transport", []) if has_ec else []:  # our own transport block beside QUAL, on the run's flows (#124)
             law, scheme, key = transport_item(item)
             # A soil store runs in passes, each from where the one before ended (#191, --store-passes).
             n_pass = int(cfg.get("store_passes", 1)) if law.startswith("soil-store") else 1
@@ -267,13 +524,62 @@ def run_scenario(cfg: dict, exp: dict, scen: dict, run_dir: Path, lock: str | No
     return out
 
 
+def read_samples(exp: dict) -> dict[str, list[str]]:
+    """The times (PST, ISO) of an experiment's grab samples, by station (`samples`, a CSV of the experiment's)."""
+    if not exp.get("samples") or not exp.get("dir"):
+        return {}
+    out: dict[str, list[str]] = defaultdict(list)
+    with open(Path(exp["dir"]) / exp["samples"], newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(x for x in f if not x.startswith("#")):
+            out[r["station"]].append(r["time"])
+    return out
+
+
+def at_times(values: list[float | None], first: int, times: list[str], step: int = STEP) -> dict[str, float]:
+    """A regular series' value at each time (PST, ISO), drawn linearly between its steps."""
+    from fdmr_plugins.dsm2.history import pst
+
+    v = np.array([np.nan if x is None else x for x in values], dtype=float)
+    t = first + step * np.arange(len(v))
+    out = {}
+    for s in times:
+        x = pst(s)
+        if t[0] <= x <= t[-1]:
+            y = float(np.interp(x, t, v))
+            if np.isfinite(y):
+                out[s] = round(y, 3)
+    return out
+
+
 def read_stations(cfg: dict, exp: dict, run_dir: Path, start: int, end: int) -> dict[str, dict[str, float]]:
     tool = str(DSM2_ROOT / "bin" / "dsstool")
     first = start + DAY + STEP  # QUAL starts a day after HYDRO
     n = (end - first) // STEP
     out: dict[str, dict[str, float]] = {}
-    for st in exp["station"]:
+    samples = read_samples(exp)
+    for st in exp.get("station", []):
         name = st.get("output", st["name"])
+        key = f"{st['name']}/{st['quantity']}"
+        if st["quantity"] in ("stage_high", "stage_low"):  # a channel's daily highest or lowest level (#170)
+            from fdmr_plugins.dsm2 import history
+
+            lv = history.channel_levels(output.tidefile(run_dir), st["channel"])
+            if lv is None:
+                print(f"  channel {st['channel']}: no levels", file=sys.stderr)
+                continue
+            which = "high" if st["quantity"] == "stage_high" else "low"
+            out[key] = {d: v[which] for d, v in history.daily_extremes(*lv).items()}
+            continue
+        if st.get("channel") and st["quantity"] == "ec":  # a channel's EC from QUAL's HDF5 output (#170)
+            r = output.channel_concentration(output.files(run_dir)["ec"], "ec", st["channel"])
+            if r is None:
+                print(f"  channel {st['channel']}: no EC", file=sys.stderr)
+                continue
+            vals = r.sampled(first, n, STEP)
+            out[key] = {k: round(v, 3) for k, v in daily(vals, first).items()}
+            if st["name"] in samples:
+                out[f"{key}/at"] = at_times(vals, first, samples[st["name"]])
+            continue
         if st.get("channel") and st["quantity"] == "net_flow":  # a channel DWR's output files do not name (#41)
             q = output.channel_flow(run_dir, st["channel"])
             if q is None:
@@ -286,7 +592,10 @@ def read_stations(cfg: dict, exp: dict, run_dir: Path, start: int, end: int) -> 
             if r is None:
                 print(f"  reservoir {st['reservoir']}: not read", file=sys.stderr)
                 continue
-            out[f"{st['name']}/{st['quantity']}"] = {k: round(v, 3) for k, v in daily(r.sampled(first, n, STEP), first).items()}
+            vals = r.sampled(first, n, STEP)
+            out[key] = {k: round(v, 3) for k, v in daily(vals, first).items()}
+            if st["name"] in samples:
+                out[f"{key}/at"] = at_times(vals, first, samples[st["name"]])
             continue
         kind = "ec" if st["quantity"] == "ec" else "flow"
         try:
@@ -296,7 +605,9 @@ def read_stations(cfg: dict, exp: dict, run_dir: Path, start: int, end: int) -> 
             continue
         if st["quantity"] == "net_flow":
             vals = subtidal(vals)
-        out[f"{st['name']}/{st['quantity']}"] = {k: round(v, 3) for k, v in daily(vals, first).items()}
+        elif st["name"] in samples:
+            out[f"{key}/at"] = at_times(vals, first, samples[st["name"]])
+        out[key] = {k: round(v, 3) for k, v in daily(vals, first).items()}
     return out
 
 
@@ -338,11 +649,17 @@ def transport_stations(exp: dict, run_dir: Path, start: int, land: str = "prescr
     times = g.t0 + g.dt * np.arange(last + 1, dtype=np.int64)
     src = qual_driver.sources(main, g, times, tool)
     keys, sts = [], []
-    for st in exp["station"]:
+    for st in exp.get("station", []):
         if st["quantity"] != "ec":
             continue
         if st.get("reservoir"):
             sts.append((st["name"], "pool", g.pool_names.index(st["reservoir"].lower())))
+        elif st.get("channel"):  # a channel's water, at its middle (QUAL's: the mean of its ends) (#170)
+            if st["channel"] not in g.channel_ids:
+                print(f"  {st['name']}: no channel {st['channel']}", file=sys.stderr)
+                continue
+            c = g.channel_ids.index(st["channel"])
+            sts.append((st["name"], c, float(g.net.length[c]) / 2))
         else:
             found = qual_driver.stations_from(main, g, [st.get("output", st["name"])])
             if not found:
@@ -357,6 +674,11 @@ def transport_stations(exp: dict, run_dir: Path, start: int, land: str = "prescr
                                          sources=sources, store_start=store_start, **more)
     t1 = g.t0 + int(rec[1]) * g.dt  # the first 15-minute value after QUAL's start, as read_stations reads QUAL's
     series = {k: {d: round(v, 3) for d, v in daily(list(out[1:, j]), t1).items()} for j, k in enumerate(keys)}
+    samples = read_samples(exp)  # grab samples, each at its own time (#170)
+    for j, k in enumerate(keys):
+        name = k.split("/")[0]
+        if name in samples:
+            series[f"{k}/at"] = at_times([float(x) for x in out[1:, j]], t1, samples[name])
     dr = np.array(rows)
     # Each land drain's daily mean (#128): what it returned, to score against the drains' grab samples.
     check["drains"] = {n: {d: round(v, 1) for d, v in daily(list(dr[1:, j]), t1).items()}
@@ -376,7 +698,7 @@ def score(exp: dict, series: dict[str, dict[str, dict[str, float]]], measured, o
         key = f"{st['name']}/{st['quantity']}"
         meas = measured.get((st["name"], st["quantity"]), {})
         row = {"station": st["name"], "place": st["place"], "quantity": st["quantity"],
-               "unit": "uS/cm" if st["quantity"] == "ec" else "m3/s", "scenarios": {}}
+               "unit": UNITS.get(st["quantity"], ""), "scenarios": {}}
         if st.get("known"):  # a known misfit: its cause as far as it is known, and its issue
             row["known"] = st["known"]
         for sc in exp["scenario"]:
@@ -403,10 +725,125 @@ def score(exp: dict, series: dict[str, dict[str, dict[str, float]]], measured, o
         if base in ip and without in ip and ip[base]["in_place"].get("days") and ip[without]["in_place"].get("days"):
             row["closer"] = base if ip[base]["in_place"]["mean_abs_difference"] <= ip[without]["in_place"]["mean_abs_difference"] else without
         stations.append(row)
+    out = {"name": exp["name"], "title": exp["title"], "what": exp["what"], "refs": exp.get("refs", []),
+           "run_from": exp["run_from"], "judged": [jl, jh], "in_place": [el, eh],
+           "scenarios": [{"name": s["name"], "label": s["label"], "override": s.get("override", [])} for s in exp["scenario"]],
+           "as_built": base, "without": without, "other_model": om["name"] if om else None, "stations": stations}
+    if exp.get("samples") and exp.get("dir"):  # grab samples, each at its own time (#170)
+        out["samples"] = score_samples(exp, series, read_sample_values(Path(exp["dir"]) / exp["samples"]))
+    if exp.get("summary"):  # published statements of what was measured (#170)
+        out["summaries"] = score_summaries(exp, series)
+    return out
+
+
+UNITS = {"ec": "uS/cm", "net_flow": "m3/s", "stage_high": "m NAVD88", "stage_low": "m NAVD88"}
+
+
+def read_sample_values(path: Path) -> list[dict]:
+    """Grab samples: station, time (PST, ISO), quantity (ec in uS/cm, salinity in psu), value, source."""
+    with open(path, newline="", encoding="utf-8") as f:
+        return [{**r, "value": float(r["value"])} for r in csv.DictReader(x for x in f if not x.startswith("#"))
+                if r.get("value") not in ("", None)]
+
+
+def as_quantity(ec: list[float], quantity: str, exp: dict) -> list[float]:
+    """The model's EC as a sample's quantity: EC itself, salinity (PSS-78, as
+    the published salinity, fdmr_math) or chloride (the experiment's own
+    linear relation, `chloride`)."""
+    if quantity == "ec":
+        return list(ec)
+    if quantity == "salinity":
+        import fdmr_py
+
+        return list(fdmr_py.practical_salinity(list(ec)))
+    if quantity == "chloride":
+        c = exp["chloride"]
+        return [c["slope"] * x + c["intercept"] for x in ec]
+    raise ValueError(f"no sample quantity {quantity!r}")
+
+
+def score_samples(exp: dict, series: dict, rows: list[dict]) -> list[dict]:
+    """Each station's grab samples against each scenario's value at the sample's time."""
+    groups: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for r in rows:
+        groups[(r["station"], r["quantity"])].append(r)
+    out = []
+    for (name, quantity), rs in sorted(groups.items()):
+        row = {"station": name, "quantity": quantity, "samples": len(rs), "scenarios": {}}
+        for sc in exp["scenario"]:
+            at = series.get(sc["name"], {}).get(f"{name}/ec/at", {})
+            pairs_ = [(r["value"], at[r["time"]]) for r in rs if r["time"] in at]
+            if not pairs_:
+                continue
+            g = np.array([p[0] for p in pairs_])
+            m = np.array(as_quantity([p[1] for p in pairs_], quantity, exp))
+            row["scenarios"][sc["name"]] = {"n": len(g), "measured_mean": round(float(g.mean()), 2),
+                                            "model_mean": round(float(m.mean()), 2),
+                                            "mean_difference": round(float((m - g).mean()), 2),
+                                            "mean_abs_difference": round(float(np.abs(m - g).mean()), 2)}
+        out.append(row)
+    return out
+
+
+def score_summaries(exp: dict, series: dict) -> list[dict]:
+    """A published statement of what was measured (a station's mean over some
+    days: `observed`, in `quantity`), beside each scenario's mean over the same days."""
+    out = []
+    for s in exp["summary"]:
+        row = {k: s[k] for k in ("station", "quantity", "from", "to", "observed", "says", "source") if k in s}
+        row["scenarios"] = {}
+        for sc in exp["scenario"]:
+            d = series.get(sc["name"], {}).get(f"{s['station']}/ec", {})
+            v = [x for day, x in d.items() if s["from"] <= day < s["to"]]
+            if v:
+                row["scenarios"][sc["name"]] = round(float(np.mean(as_quantity(v, s["quantity"], exp))), 1)
+        out.append(row)
+    return out
+
+
+def read_other_shares(path: Path) -> dict[tuple[str, str, str], float]:
+    """Another model's tracer shares: {(scenario, release, section): percent}."""
+    if not path.exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as f:
+        return {(r["scenario"], r["release"], r["section"]): float(r["percent"])
+                for r in csv.DictReader(x for x in f if not x.startswith("#"))}
+
+
+def score_tracer(exp: dict, tracers: dict[str, dict], other: dict) -> dict:
+    """A tracer experiment's result: each release's share through each section,
+    in QUAL and our own block on each scenario's flows, beside another model's
+    (the Fischer Delta Model's, `other_model`), and their differences.
+    Neither model is the measure: a difference is a finding (#169)."""
+    om = exp.get("other_model", {})
+    rows = []
+    for sc in exp["scenario"]:
+        t = tracers.get(sc["name"], {})
+        for rel in exp["release"]:
+            for sec in exp["section"]:
+                row = {"scenario": sc["name"], "release": rel["name"], "date": rel["start"][:10], "section": sec["name"]}
+                o = other.get((sc.get("other", sc["name"]), rel["name"], sec["name"]))
+                if o is not None:
+                    row["other"] = o
+                for who in ("qual", "ours"):
+                    v = t.get(who, {}).get(rel["name"], {}).get(sec["name"])
+                    if v is not None and np.isfinite(v):
+                        row[who] = v
+                        if o is not None:
+                            row[f"{who}_less_other"] = round(v - o, 2)
+                rows.append(row)
+    summary = {}
+    for who in ("qual", "ours"):
+        d = [abs(r[f"{who}_less_other"]) for r in rows if f"{who}_less_other" in r]
+        if d:
+            summary[who] = {"pairs": len(d), "mean_abs_difference_points": round(float(np.mean(d)), 2),
+                            "largest_points": round(float(np.max(d)), 2)}
     return {"name": exp["name"], "title": exp["title"], "what": exp["what"], "refs": exp.get("refs", []),
-            "run_from": exp["run_from"], "judged": [jl, jh], "in_place": [el, eh],
-            "scenarios": [{"name": s["name"], "label": s["label"], "override": s.get("override", [])} for s in exp["scenario"]],
-            "as_built": base, "without": without, "other_model": om["name"] if om else None, "stations": stations}
+            "kind": "tracer", "run_from": exp["run_from"], "to": exp["judge_to"],
+            "scenarios": [{"name": s["name"], "label": s["label"], "shift": s.get("shift", [])} for s in exp["scenario"]],
+            "other_model": om.get("name"), "sections": exp["section"], "releases": exp["release"],
+            "shares": rows, "summary": summary,
+            "missing": sorted({m for t in tracers.values() for m in t.get("missing", [])})}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -440,6 +877,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--reservoir-surveys", default=None,
                     help="a trial: a folder of the region's (such as bathymetry) whose surveys give those reservoirs' "
                          "area against level below the tide, in place of the region's setting; 'none' for DWR's tables")
+    ap.add_argument("--experiments", default="experiments.toml",
+                    help="the region's file of experiments (experiments_history.toml: the historical ones, #169, #170)")
+    ap.add_argument("--flows", choices=("hydro", "ours"), default="hydro",
+                    help="whose flows: DWR's HYDRO, or our own solver (the ours version, #172); give each its own WORK")
+    ap.add_argument("--segment-days", type=int, default=60,
+                    help="--flows ours: our solver's window, days (memory follows it: about 18 MB a day plus 0.5 GB)")
+    ap.add_argument("--check", action="store_true",
+                    help="only build each scenario's run and run HYDRO over its first two days, then say what each "
+                         "series comes from and whether every station, section and barrier is found; nothing is scored")
     args = ap.parse_args(argv)
     if not args.no_lock and not args.lock:
         from . import lock as runner_lock
@@ -452,6 +898,7 @@ def main(argv: list[str] | None = None) -> int:
         args.lock = None
     region_dir, work, out = Path(args.region), Path(args.work), Path(args.out)
     cfg = load_dsm2(region_dir)
+    cfg = {**cfg, "flows": args.flows, "ours_segment_days": args.segment_days}
     if args.drain_balance is not None:
         cfg = {**cfg, "drain_balance": args.drain_balance}
     if args.transport:
@@ -475,11 +922,29 @@ def main(argv: list[str] | None = None) -> int:
         cfg = {**cfg, "reservoir_tables": flooded.load_surveys(region_dir / surveys)}
     else:
         cfg = {k: v for k, v in cfg.items() if k != "reservoir_surveys"}
-    exps = [e for e in load(region_dir) if not args.only or e["name"] == args.only]
+    exps = [{**e, "dir": str(region_dir / "experiments" / e["name"])}
+            for e in load(region_dir, args.experiments) if not args.only or e["name"] == args.only]
     out.mkdir(parents=True, exist_ok=True)
+    if args.check:
+        reports = {}
+        for exp in exps:
+            for sc in exp["scenario"]:
+                report: dict = {}
+                print(f"{exp['name']} {sc['name']}: checking", flush=True)
+                try:
+                    run_scenario(cfg, exp, sc, work / exp["name"] / sc["name"] / "check", None, {}, check=report)
+                except Exception as e:  # noqa: BLE001  every scenario is checked
+                    report["error"] = f"{type(e).__name__}: {e}"[:600]
+                reports[f"{exp['name']}/{sc['name']}"] = report
+                print(json.dumps({k: v for k, v in report.items() if k != "filled_from_reference_year"}, indent=1), flush=True)
+                if not args.keep:
+                    shutil.rmtree(work / exp["name"] / sc["name"] / "check", ignore_errors=True)
+        (out / "check.json").write_text(json.dumps(reports, indent=1))
+        return 0 if all(not r.get("error") and not r.get("problems") and not str(r.get("hydro", "")).startswith("FAILED")
+                        for r in reports.values()) else 1
     for exp in exps:
         print(f"{exp['name']}: {exp['title']}", flush=True)
-        series, runs = {}, []
+        series, runs, tracers = {}, [], {}
         for sc in exp["scenario"]:
             folder = work / exp["name"] / sc["name"]
             daily_file, record = folder / "daily.json", folder / "run.json"
@@ -495,7 +960,10 @@ def main(argv: list[str] | None = None) -> int:
                 daily_file.write_text(json.dumps(result))
                 record.write_text(json.dumps({"scenario": sc["name"], "label": sc["label"], "started": started,
                                               "seconds": round(time.time() - t), "model_version": model_version(region_dir, None),
-                                              "inputs": cfg["inputs"], "dsm2": cfg["output_a"],
+                                              "inputs": exp.get("inputs", cfg["inputs"]), "dsm2": cfg["output_a"],
+                                              "flows": cfg["flows"], "transport": cfg.get("transport", []),
+                                              "forced": bool(exp.get("forcing")), "barriers": sc.get("barriers", []),
+                                              "shift": sc.get("shift", []),
                                               "period": [exp["run_from"], exp["judge_to"]], "override": sc.get("override", []),
                                               "reservoir_out_ratio": cfg.get("reservoir_out_ratio", {}),
                                               "reservoir_surveys": sorted(cfg.get("reservoir_tables", {})),
@@ -509,15 +977,22 @@ def main(argv: list[str] | None = None) -> int:
             if daily_file.exists():
                 series[sc["name"]] = json.loads(daily_file.read_text())
                 runs.append(json.loads(record.read_text()) if record.exists() else {"scenario": sc["name"], "label": sc["label"]})
+                if (folder / "tracer.json").exists():
+                    tracers[sc["name"]] = json.loads((folder / "tracer.json").read_text())
         exp_dir = region_dir / "experiments" / exp["name"]
-        measured = read_table(exp_dir / "measured.csv", "quantity")
-        other = read_table(exp_dir / exp["other_model"]["file"], "scenario") if exp.get("other_model") else {}
-        result = score(exp, series, measured, other)
+        if exp.get("release"):  # a tracer experiment (#169): shares, beside another model's
+            other_shares = read_other_shares(exp_dir / exp["other_model"]["file"]) if exp.get("other_model") else {}
+            result = score_tracer(exp, tracers, other_shares)
+        else:
+            measured = read_table(exp_dir / "measured.csv", "quantity")
+            other = read_table(exp_dir / exp["other_model"]["file"], "scenario") if exp.get("other_model") else {}
+            result = score(exp, series, measured, other)
         result["generated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-        result["inputs"] = cfg["inputs"]
+        result["inputs"] = exp.get("inputs", cfg["inputs"])
+        result["flows"] = cfg["flows"]
         result["runs"] = runs
         (out / f"{exp['name']}.json").write_text(json.dumps(result, indent=1))
-    names = [p.stem for p in sorted(out.glob("*.json")) if p.stem != "index"]
+    names = [p.stem for p in sorted(out.glob("*.json")) if p.stem not in ("index", "check")]
     index = [{"name": n, "title": json.loads((out / f"{n}.json").read_text())["title"]} for n in names]
     (out / "index.json").write_text(json.dumps({"experiments": index}, indent=1))
     return 0

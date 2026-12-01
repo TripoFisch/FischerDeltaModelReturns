@@ -1,0 +1,622 @@
+# Historical experiments (#169, #170; fdmr_runner.experiment --experiments
+# experiments_history.toml): past events DWR's region input set does not
+# reach, each run on today's chain, DSM2 (HYDRO and QUAL) and our own (our
+# solver, --flows ours, and our transport block, --transport), and set beside
+# what was measured or what another model gave. Data only. Runner commands:
+# tools/validation/history/README.md.
+#
+# Beyond experiments.toml's fields (fdmr_runner.experiment's docstring):
+# `inputs` and `study`, another of DWR's input sets; `[experiment.forcing]`, a
+# year forced from the experiment's own tables (`series` by DSS B and C parts,
+# `held` settings, island water use following a daily `depletion`, the rest
+# from DWR's `reference_year`); `[[experiment.barrier]]` and a scenario's
+# `barriers`; a scenario's `shift`; `[[experiment.release]]`,
+# `release_inflow` and `[[experiment.section]]` for tracer releases; stations
+# by DSM2 `channel` (with its `nodes` in DWR's v8.2 grid, confirmed by
+# --check in the run's own); `samples` and `summary` for what was measured
+# at a time or summed up in print.
+#
+# DSM2 channel numbers and nodes were found from DWR's v8.2 grid
+# (CADWRDeltaModeling/pydsm, pydsm/viz/maps/v8.2, read 1 Dec 2026) by the
+# places' coordinates (USGS gauges, EMP and Polaris stations).
+
+# ---------------------------------------------------------------- #169
+
+[[experiment]]
+name = "mossdale-tracer-2000"
+title = "Mossdale tracer releases, April 2000: the Fischer Delta Model against Sturgeon"
+what = "In 2005 Flow Science ran the Fischer Delta Model, the model this project revives, for the San Joaquin River Group Authority: a conservative tracer released for 24 hours at Mossdale on each day fish were released, and the share of each that was exported, diverted, or passed Martinez and six places in the Delta by 30 September (SJRG-24, Table 2; Table 3 with Martinez's tide a week later). The same releases are made here on DWR's historical inputs for 2000, with the tracer given to the San Joaquin's inflow at Vernalis (DSM2's nearest; the FDM injected 10 cfs at 1,000,000 mg/L just south of Mossdale Landing): shares are what count, so the inflow's whole water is marked. Neither model is the measure; a difference is a finding."
+refs = ["flowscience2005sjrg24", "dwr2023dsm2input"]
+# DWR's 2023.01 historical update (1990 to 2021), unzipped under the DSM2 folder's inputs/ (README.md).
+inputs = "dsm2-2023.01-historical"
+study = "studies/historical"
+run_from = "2000-03-01"
+judge_from = "2000-04-17"
+judge_to = "2000-09-30"   # the FDM's runs ended on 30 September; shares are summed to its end
+release_inflow = "vernalis"
+other_model = { name = "Fischer Delta Model (Flow Science, 2005)", file = "fdm.csv" }
+
+[[experiment.scenario]]
+name = "historical"
+label = "the historical tide"
+
+[[experiment.scenario]]
+name = "shifted-tide"
+label = "Martinez's tide a week later (SJRG-24, Table 3)"
+shift = [{ b = "RSAC054", c = "STAGE", days = 7 }]
+
+[[experiment.release]]
+name = "r20000417"
+start = "2000-04-17"
+hours = 24
+
+[[experiment.release]]
+name = "r20000418"
+start = "2000-04-18"
+hours = 24
+
+[[experiment.release]]
+name = "r20000428"
+start = "2000-04-28"
+hours = 24
+
+# The FDM's places (SJRG-24, Figure 1 and Tables 2-3), each as DSM2 counts it:
+# through a channel's end, positive toward the node named (the FDM's
+# direction), or out by DSM2's external flows of that name.
+[[experiment.section]]
+name = "cvp"
+place = "Exported: Central Valley Project (Tracy)"
+flows = ["cvp"]
+
+[[experiment.section]]
+name = "swp"
+place = "Exported: State Water Project (Clifton Court)"
+flows = ["swp"]
+
+[[experiment.section]]
+name = "lvi"
+place = "Diverted: Los Vaqueros intake (Old River)"
+flows = ["cccoldr"]
+
+[[experiment.section]]
+name = "ccc"
+place = "Diverted: Contra Costa Canal (Rock Slough)"
+flows = ["ccc"]
+
+[[experiment.section]]
+name = "old_r_horb"
+place = "Old River west of the Head of Old River barrier, flow to the northwest"
+channel = 54
+node = 48
+
+[[experiment.section]]
+name = "stockton"
+place = "Stockton ship channel (San Joaquin at Stockton), flow toward the Bay"
+channel = 20
+node = 21
+
+[[experiment.section]]
+name = "turner"
+place = "Turner Cut, flow to the southwest"
+channel = 172
+node = 140
+
+[[experiment.section]]
+name = "columbia"
+place = "Columbia Cut, flow to the southwest"
+channel = 160
+node = 133
+
+[[experiment.section]]
+# Between Venice Island and Empire Tract; the FDM's "flow to NW" is read as
+# water leaving the San Joaquin up the slough. To check against the FDM's map.
+name = "little_connection"
+place = "Little Connection Slough, flow away from the San Joaquin"
+channel = 314
+node = 243
+
+[[experiment.section]]
+name = "middle_medford"
+place = "Middle River west of Medford Island, flow to the northwest"
+channel = 161
+node = 134
+
+[[experiment.section]]
+name = "martinez"
+place = "Martinez, flow west (out of DSM2's grid)"
+channel = 441
+node = 361
+
+[[experiment]]
+name = "mossdale-tracer-2001"
+title = "Mossdale tracer releases, April-May 2001: the Fischer Delta Model against Sturgeon"
+what = "The same comparison as for 2000 (SJRG-24, Flow Science 2005), for its four releases in the spring of 2001."
+refs = ["flowscience2005sjrg24", "dwr2023dsm2input"]
+inputs = "dsm2-2023.01-historical"
+study = "studies/historical"
+run_from = "2001-03-01"
+judge_from = "2001-04-30"
+judge_to = "2001-09-30"
+release_inflow = "vernalis"
+other_model = { name = "Fischer Delta Model (Flow Science, 2005)", file = "fdm.csv" }
+
+[[experiment.scenario]]
+name = "historical"
+label = "the historical tide"
+
+[[experiment.scenario]]
+name = "shifted-tide"
+label = "Martinez's tide a week later (SJRG-24, Table 3)"
+shift = [{ b = "RSAC054", c = "STAGE", days = 7 }]
+
+[[experiment.release]]
+name = "r20010430"
+start = "2001-04-30"
+hours = 24
+
+[[experiment.release]]
+name = "r20010501"
+start = "2001-05-01"
+hours = 24
+
+[[experiment.release]]
+name = "r20010507"
+start = "2001-05-07"
+hours = 24
+
+[[experiment.release]]
+name = "r20010508"
+start = "2001-05-08"
+hours = 24
+
+[[experiment.section]]
+name = "cvp"
+place = "Exported: Central Valley Project (Tracy)"
+flows = ["cvp"]
+
+[[experiment.section]]
+name = "swp"
+place = "Exported: State Water Project (Clifton Court)"
+flows = ["swp"]
+
+[[experiment.section]]
+name = "lvi"
+place = "Diverted: Los Vaqueros intake (Old River)"
+flows = ["cccoldr"]
+
+[[experiment.section]]
+name = "ccc"
+place = "Diverted: Contra Costa Canal (Rock Slough)"
+flows = ["ccc"]
+
+[[experiment.section]]
+name = "old_r_horb"
+place = "Old River west of the Head of Old River barrier, flow to the northwest"
+channel = 54
+node = 48
+
+[[experiment.section]]
+name = "stockton"
+place = "Stockton ship channel (San Joaquin at Stockton), flow toward the Bay"
+channel = 20
+node = 21
+
+[[experiment.section]]
+name = "turner"
+place = "Turner Cut, flow to the southwest"
+channel = 172
+node = 140
+
+[[experiment.section]]
+name = "columbia"
+place = "Columbia Cut, flow to the southwest"
+channel = 160
+node = 133
+
+[[experiment.section]]
+name = "little_connection"
+place = "Little Connection Slough, flow away from the San Joaquin"
+channel = 314
+node = 243
+
+[[experiment.section]]
+name = "middle_medford"
+place = "Middle River west of Medford Island, flow to the northwest"
+channel = 161
+node = 134
+
+[[experiment.section]]
+name = "martinez"
+place = "Martinez, flow west (out of DSM2's grid)"
+channel = 441
+node = 361
+
+# ---------------------------------------------------------------- #170
+
+[[experiment]]
+name = "dutch-slough-barrier-1977"
+title = "Dutch Slough drought barrier, 1977"
+what = "In the 1976-77 drought DWR closed Dutch Slough with a rock barrier, finished on 22 September 1977 and removed by 8 February 1978 (DWR's review of the drought, p. 33-35). From October to mid-December, Dutch Slough averaged under 600 mg/L chloride while Blind Point on the San Joaquin, nearby, averaged about 1,200 (its Figure 17): an observed side by side, not the barrier's own effect. No DSM2 input set reaches 1977, so the year is forced from what was measured then (Dayflow's flows, the Golden Gate's tide carried to Martinez and fitted to Benicia's gauge, Martinez's EC by DWR's G-model) on today's channels, and judged on EMP's and USGS's samples and DWR's gauges (tools/validation/history/README.md). The barrier is modelled as DWR models the West False River barrier: closed above any tide. A False River barrier was proposed that year but not built, so none is in. Hugo B. Fischer modelled the 1977 barriers himself (1983); his report has not been obtained."
+refs = ["dwr1978drought", "fischer1983barriers", "dwr2024dayflow", "noaa_coops", "lee2025levels", "emp2024dwq",
+        "cloern2016wq", "dwr2001gmodel", "dwr2026dsm2input"]
+run_from = "1977-04-01"
+judge_from = "1977-09-01"
+judge_to = "1978-02-28"
+effect_from = "1977-09-22"
+effect_to = "1978-02-08"
+samples = "samples.csv"
+# EMP's chloride against its EC, 352 samples in the western and central Delta, 1976-78
+# (prepare_1977.py, forcing_check.json; RMSE 134 mg/L): for setting the model beside chloride figures.
+chloride = { slope = 0.322, intercept = -112.5 }
+
+[experiment.forcing]
+# Island water use and every other series of DWR's 2026 input set not named here: DWR's for the same
+# days of 2015 (a drought year), island water use moved to Dayflow's daily net channel depletion (CD).
+reference_year = 2015
+daily = "daily.csv"
+hourly = "hourly.csv"
+depletion = { column = "CD" }
+series = [
+  { b = "RSAC155", c = "FLOW", table = "daily", column = "SAC", units = "CFS", how = "Dayflow SAC, the Sacramento at Freeport" },
+  { b = "BYOLO040", c = "FLOW", table = "daily", column = "YOLO", units = "CFS", how = "Dayflow YOLO" },
+  { b = "RSAN112", c = "FLOW", table = "daily", column = "SJR", units = "CFS", how = "Dayflow SJR, Vernalis" },
+  { b = "RCSM075", c = "FLOW", table = "daily", column = "CSMR", units = "CFS", how = "Dayflow CSMR" },
+  { b = "RMKL070", c = "FLOW", table = "daily", column = "MOKE", units = "CFS", how = "Dayflow MOKE" },
+  { b = "RCAL009", c = "FLOW", table = "daily", column = "MISC", units = "CFS", how = "Dayflow MISC, the other eastside streams, at DSM2's Calaveras" },
+  { b = "CHDMC004", c = "FLOW-EXPORT", table = "daily", column = "CVP", units = "CFS", how = "Dayflow CVP" },
+  { b = "CHSWP003", c = "FLOW-EXPORT", table = "daily", column = "SWP", units = "CFS", how = "Dayflow SWP" },
+  { b = "CHCCC006", c = "FLOW-DIVERSION", table = "daily", column = "CCC", units = "CFS", how = "Dayflow CCC" },
+  { b = "SLBAR002", c = "FLOW-EXPORT", table = "daily", column = "zero", units = "CFS", how = "none: the North Bay Aqueduct dates from 1988" },
+  { b = "ROLD034", c = "FLOW-EXPORT", table = "daily", column = "zero", units = "CFS", how = "none: Los Vaqueros's intake dates from 1997", optional = true },
+  { b = "CHVCT001", c = "FLOW-EXPORT", table = "daily", column = "zero", units = "CFS", how = "none: the Victoria Canal intake dates from 2010", optional = true },
+  { b = "RSAC054", c = "STAGE", table = "hourly", column = "mtz_stage_ft", units = "FEET", how = "the Golden Gate's tide carried to Martinez, each day fitted to Benicia's" },
+  { b = "RSAC054", c = "EC", table = "hourly", column = "mtz_ec", units = "UMHOS/CM", how = "DWR's G-model from Dayflow's outflow and that tide" },
+  { b = "RSAC139", c = "EC", table = "daily", column = "sac_ec", units = "UMHOS/CM", how = "EMP C3, between samples" },
+  { b = "RSAN112", c = "EC", table = "daily", column = "sjr_ec", units = "UMHOS/CM", how = "EMP C10, between samples" },
+]
+# No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates
+# were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as
+# open throughout (no record of its 1977 operation found).
+held = [
+  { b = "GL_CN", c = "INSTALL", value = 0.0, how = "Grant Line barrier: none in 1977" },
+  { b = "MID_R", c = "INSTALL", value = 0.0, how = "Middle River barrier: none in 1977" },
+  { b = "OLD_R", c = "INSTALL", value = 0.0, how = "Old River at Tracy barrier: none in 1977" },
+  { b = "ORHRB", c = "WEIR_OP", value = 0.0, how = "Head of Old River spring barrier: none in 1977" },
+  { b = "ORHRB_FALL", c = "WEIR_OP", value = 0.0, how = "Head of Old River fall barrier: none in 1977", optional = true },
+  { b = "FALSE_R", c = "INSTALL", value = 0.0, how = "West False River: proposed in 1977, not built" },
+  { b = "MTZSL", c = "RADIAL_OP", value = 1.0, how = "Suisun Marsh gates (1988): open" },
+  { b = "MTZSL", c = "RADIAL_FRACT_UP", value = 1.0, how = "Suisun Marsh gates (1988): open", optional = true },
+  { b = "MTZSL", c = "RADIAL_FRACT_DOWN", value = 1.0, how = "Suisun Marsh gates (1988): open", optional = true },
+  { b = "MTZSL", c = "FLASHBOARD_OP", value = 1.0, how = "Suisun Marsh gates (1988): flashboards out" },
+  { b = "MTZSL", c = "BOATLOCK_OP", value = 0.0, how = "Suisun Marsh gates (1988): boat lock shut" },
+  { b = "RSAC128", c = "POS", value = 2.0, how = "Delta Cross Channel: both gates open (DWR's value)" },
+]
+
+[[experiment.barrier]]
+# Where on Dutch Slough the barrier stood is taken here as its west end, at
+# DSM2's junction with Big Break (node 223), west of Jersey Island Road, so
+# that DWR's Dutch Slough station (DSJ, channel 274) is on its landward side,
+# as Figure 17 has it. To check against the printed map (Figure 18, p. 35).
+name = "dutch_slough_barrier"
+channel = 274
+node = 223
+closed = "1977-09-22"
+opened = "1978-02-08"
+
+[[experiment.scenario]]
+name = "as-built"
+label = "as it was: barrier in"
+barriers = ["dutch_slough_barrier"]
+
+[[experiment.scenario]]
+name = "no-barrier"
+label = "barrier never built"
+without = true
+
+# Figure 17 (p. 34) as issue #170 reads it; not yet checked against the printed figure.
+[[experiment.summary]]
+station = "DSJ"
+quantity = "chloride"
+from = "1977-10-01"
+to = "1977-12-16"
+observed = 600.0
+says = "under"
+source = "dwr1978drought, Figure 17"
+
+[[experiment.summary]]
+station = "BLP"
+quantity = "chloride"
+from = "1977-10-01"
+to = "1977-12-16"
+observed = 1200.0
+says = "about"
+source = "dwr1978drought, Figure 17"
+
+[[experiment.station]]
+name = "DSJ"
+place = "Dutch Slough at Jersey Island, landward of the barrier"
+quantity = "ec"
+
+[[experiment.station]]
+name = "BLP"
+place = "San Joaquin River at Blind Point"
+quantity = "ec"
+
+[[experiment.station]]
+name = "D19"
+place = "Franks Tract near Russo's Landing (EMP D19): the tract's water"
+quantity = "ec"
+reservoir = "franks_tract"
+
+[[experiment.station]]
+name = "C7"
+place = "San Joaquin River at Mossdale (EMP C7)"
+quantity = "ec"
+channel = 6
+nodes = [6, 7]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "C9"
+place = "West Canal at the Clifton Court intake (EMP C9)"
+quantity = "ec"
+channel = 82
+nodes = [71, 72]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D4"
+place = "Sacramento River above Point Sacramento (EMP D4)"
+quantity = "ec"
+channel = 435
+nodes = [354, 355]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D6"
+place = "Suisun Bay at Bulls Head, by the Martinez boundary (EMP D6)"
+quantity = "ec"
+channel = 441
+nodes = [360, 361]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D7"
+place = "Grizzly Bay at Dolphin (EMP D7)"
+quantity = "ec"
+channel = 572
+nodes = [228, 365]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D8"
+place = "Suisun Bay off Middle Point (EMP D8)"
+quantity = "ec"
+channel = 443
+nodes = [357, 362]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D9"
+place = "Honker Bay near Wheeler Point (EMP D9)"
+quantity = "ec"
+channel = 575
+nodes = [328, 357]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D10"
+place = "Sacramento River at Chipps Island (EMP D10)"
+quantity = "ec"
+channel = 437
+nodes = [356, 357]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D12"
+place = "San Joaquin River at the Antioch ship channel (EMP D12)"
+quantity = "ec"
+channel = 52
+nodes = [46, 47]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D14A"
+place = "Big Break near Oakley, by the barrier's seaward side (EMP D14A)"
+quantity = "ec"
+channel = 215
+nodes = [223, 76]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D15"
+place = "San Joaquin River at Jersey Point (EMP D15)"
+quantity = "ec"
+channel = 83
+nodes = [44, 469]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D16"
+place = "San Joaquin River at Twitchell Island (EMP D16)"
+quantity = "ec"
+channel = 47
+nodes = [42, 43]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D22"
+place = "Sacramento River at Emmaton (EMP D22)"
+quantity = "ec"
+channel = 432
+nodes = [352, 353]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D24"
+place = "Sacramento River below the Rio Vista bridge (EMP D24)"
+quantity = "ec"
+channel = 430
+nodes = [350, 351]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D26"
+place = "San Joaquin River at Potato Slough (EMP D26)"
+quantity = "ec"
+channel = 42
+nodes = [37, 38]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "D28A"
+place = "Old River at Rancho del Rio (EMP D28A)"
+quantity = "ec"
+channel = 106
+nodes = [92, 93]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "MD10"
+place = "Disappointment Slough at Bishop Cut (EMP MD10)"
+quantity = "ec"
+channel = 311
+nodes = [241, 242]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "P8"
+place = "San Joaquin River at Buckley Cove (EMP P8)"
+quantity = "ec"
+channel = 21
+nodes = [21, 22]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "P10"
+place = "Middle River at Victoria Canal (EMP P10)"
+quantity = "ec"
+channel = 135
+nodes = [113, 114]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "P12"
+place = "Old River at the Tracy Road bridge (EMP P12)"
+quantity = "ec"
+channel = 71
+nodes = [60, 61]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "USGS-2"
+place = "USGS Polaris station 2, New York Slough"
+quantity = "ec"
+channel = 53
+nodes = [47, 464]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "USGS-3"
+place = "USGS Polaris station 3, off Pittsburg"
+quantity = "ec"
+channel = 291
+nodes = [465, 356]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "USGS-4"
+place = "USGS Polaris station 4, off Chipps Island"
+quantity = "ec"
+channel = 437
+nodes = [356, 357]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "USGS-5"
+place = "USGS Polaris station 5, Middle Ground"
+quantity = "ec"
+channel = 438
+nodes = [362, 358]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "USGS-6"
+place = "USGS Polaris station 6, off Roe Island"
+quantity = "ec"
+channel = 438
+nodes = [362, 358]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "USGS-7"
+place = "USGS Polaris station 7, off Avon"
+quantity = "ec"
+channel = 440
+nodes = [359, 360]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "USGS-8"
+place = "USGS Polaris station 8, at Martinez, 1.3 km seaward of the boundary"
+quantity = "ec"
+channel = 441
+nodes = [360, 361]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "USGS-652"
+place = "USGS Polaris station 652, Sacramento River near Emmaton"
+quantity = "ec"
+channel = 432
+nodes = [352, 353]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "USGS-657"
+place = "USGS Polaris station 657, Sacramento River at Rio Vista"
+quantity = "ec"
+channel = 430
+nodes = [350, 351]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "USGS-659"
+place = "USGS Polaris station 659, Sacramento River above Rio Vista"
+quantity = "ec"
+channel = 387
+nodes = [306, 350]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "USGS-662"
+place = "USGS Polaris station 662, Cache Slough reach"
+quantity = "ec"
+channel = 390
+nodes = [308, 316]  # in DWR's v8.2 grid; --check confirms them in the run's
+
+[[experiment.station]]
+name = "BEN"
+place = "Suisun Bay at Benicia (the boundary's tide is fitted to it)"
+quantity = "stage_high"
+channel = 441
+nodes = [360, 361]
+
+[[experiment.station]]
+name = "BEN"
+place = "Suisun Bay at Benicia (the boundary's tide is fitted to it)"
+quantity = "stage_low"
+channel = 441
+nodes = [360, 361]
+
+[[experiment.station]]
+name = "CSE"
+place = "Sacramento River at Collinsville"
+quantity = "stage_high"
+channel = 436
+nodes = [355, 464]
+
+[[experiment.station]]
+name = "CSE"
+place = "Sacramento River at Collinsville"
+quantity = "stage_low"
+channel = 436
+nodes = [355, 464]
+
+[[experiment.station]]
+name = "ANH"
+place = "San Joaquin River at Antioch"
+quantity = "stage_high"
+channel = 52
+nodes = [46, 47]
+
+[[experiment.station]]
+name = "ANH"
+place = "San Joaquin River at Antioch"
+quantity = "stage_low"
+channel = 52
+nodes = [46, 47]
+
+[[experiment.station]]
+name = "RVB"
+place = "Sacramento River at Rio Vista"
+quantity = "stage_high"
+channel = 430
+nodes = [350, 351]
+
+[[experiment.station]]
+name = "RVB"
+place = "Sacramento River at Rio Vista"
+quantity = "stage_low"
+channel = 430
+nodes = [350, 351]

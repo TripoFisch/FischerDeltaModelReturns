@@ -772,7 +772,7 @@ def build(settings: RunSettings, run_dir: Path, start: int, end: int, live: Sequ
     missing = sorted(set(by_ae) - used)
     if missing:
         raise ValueError(f"live series not used by the study: {missing}")
-    return {"live": sorted(used), "reference_year": len(filled), "files": cfg.files, "env": cfg.env_dwr,
+    return {"live": sorted(used), "reference_year": len(filled), "filled": filled, "files": cfg.files, "env": cfg.env_dwr,
             "reservoirs": cfg.reservoirs, "forebay_guard": cfg.forebay_guard,
             "depletion": {"series": len(held), "days": sum(1 for c in change if c != 0.0),
                           "change": change, "start": t0 - DAY}}
