@@ -161,6 +161,30 @@ export interface MassBalance {
   entered: number;
   /** Where the first oil reached each named beach (#114): when, and how much has stranded within reach of it. */
   arrivals: { beach: string; t: number; kg: number }[];
+  /** The release's time in each area it came into (#197): residence and exposure time. */
+  timescales: TimeScales[];
+}
+
+/** One area's transport time scales for a release (#197; fdmr_math::visits): of its parcels that came in,
+ * how many left, came back, are inside now; residence time (from first coming in to first leaving) and
+ * exposure time (all the time inside, returns included), s; the return coefficient. */
+export interface TimeScales {
+  /** The area: the estuary inside its mouth ({ mouth }), one of its bays ({ bay }), or a network reach ({ reach }). */
+  area: { mouth?: string; bay?: string; reach?: string };
+  parcels: number;
+  left: number;
+  returned: number;
+  inside: number;
+  /** Still in the region's water, so their exposure time can still grow. */
+  open: number;
+  residenceMean: number;
+  exposureMean: number;
+  /** Null where it falls among the parcels that have not left yet. */
+  residenceMedian: number | null;
+  exposureMedian: number | null;
+  residenceP90: number | null;
+  exposureP90: number | null;
+  returnCoefficient: number | null;
 }
 
 /** The kind of place each network reach's channels and pools are, the burial of what settles in its pools,

@@ -397,6 +397,11 @@ impl NetworkEngine {
         self.core.borrow_mut().set_min_seed_width(w);
     }
 
+    /// The areas the network's water lies in, a bit mask (#197; `Region::visits`).
+    pub fn set_area(&mut self, mask: u8) {
+        self.core.borrow_mut().set_area(mask);
+    }
+
     /// Each pool's water surface, m² (the geometry's pools' `area_m2`): flow
     /// particles then start over the pools too, by their share of the surface.
     pub fn set_pool_areas(&mut self, areas: &[f64]) {
@@ -718,6 +723,12 @@ impl MeshEngine {
             .set_inside(flags.iter().map(|&f| f != 0).collect());
     }
 
+    /// The areas each triangle lies in besides the mouth's, one bit mask per
+    /// triangle (bit 0, the mouth's, is `set_inside`'s), for #197's time scales.
+    pub fn set_areas(&mut self, masks: &[u8]) {
+        self.core.borrow_mut().set_areas(masks);
+    }
+
     /// The view the flow particles move in: 0 or 1 the depth mean, 2 the
     /// surface view, 3 the near-bed view.
     pub fn set_particle_view(&mut self, view: u8) {
@@ -1002,6 +1013,40 @@ impl Region {
     /// wherever it is afloat (0 for none).
     pub fn set_skimming(&mut self, start: f64, capacity: f64) {
         self.core.set_skimming(start, capacity);
+    }
+
+    /// The parcels' time scales in each area (#197; `fdmr_math::visits`):
+    /// `VISIT_FIELDS` numbers per area, area by area: parcels that came in,
+    /// of them those that left, came back, are inside now, are still in the
+    /// region's water; the mean residence and exposure time, s (residence
+    /// not yet ended counted to now); the median residence time (NaN if it
+    /// falls among those not yet left) and exposure time so far, s; the
+    /// 90th percentiles of the same; and the return coefficient (NaN for none).
+    #[must_use]
+    pub fn visits(&self) -> Vec<f64> {
+        let nan = f64::NAN;
+        let mut out = Vec::new();
+        for v in self.core.visits() {
+            #[allow(clippy::cast_precision_loss)]
+            let n = v.parcels as f64;
+            let mean = |s: f64| if n > 0.0 { s / n } else { nan };
+            #[allow(clippy::cast_precision_loss)]
+            out.extend([
+                n,
+                v.left as f64,
+                v.returned as f64,
+                v.inside as f64,
+                v.open as f64,
+                mean(v.residence_s),
+                mean(v.exposure_s),
+                v.residence_quantile(0.5).unwrap_or(nan),
+                v.exposure_quantile(0.5).unwrap_or(nan),
+                v.residence_quantile(0.9).unwrap_or(nan),
+                v.exposure_quantile(0.9).unwrap_or(nan),
+                v.return_coefficient().unwrap_or(nan),
+            ]);
+        }
+        out
     }
 
     /// Each mesh's strandings, where and when each parcel first stranded

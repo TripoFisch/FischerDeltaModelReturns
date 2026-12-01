@@ -126,6 +126,7 @@ mod tests {
         }
     }
 
+    #[allow(clippy::large_types_passed_by_value)]
     fn release(t: &mut NetworkTracer, w: Weathering) {
         t.add_release(NetRelease {
             at: Place::Channel(0, 1.0),

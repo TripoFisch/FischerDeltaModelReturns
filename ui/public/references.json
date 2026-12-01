@@ -135,7 +135,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 1104,
+     "line": 1176,
      "text": "ref:anderson1982; the well-mixed condition, Thomson 1987,"
     },
     {
@@ -447,17 +447,17 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 396,
+     "line": 400,
      "text": "(ref:bowie1985, p. 126; `arrhenius`)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 415,
+     "line": 419,
      "text": "Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 420,
+     "line": 424,
      "text": "1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)"
     },
     {
@@ -2394,12 +2394,12 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 376,
+     "line": 380,
      "text": "1997, ref:chapra1997)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 387,
+     "line": 391,
      "text": "its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997)."
     },
     {
@@ -2478,12 +2478,12 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 395,
+     "line": 399,
      "text": "ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 406,
+     "line": 410,
      "text": "(APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less."
     },
     {
@@ -2554,7 +2554,7 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 463,
+     "line": 467,
      "text": "ref:chow1959), the hydraulic radius taken as the depth (a wide channel)."
     },
     {
@@ -2855,8 +2855,51 @@
     },
     {
      "file": "python/fdmr_plugins/roms/fields.py",
-     "line": 21,
+     "line": 33,
      "text": "ref:deboor1978, ch. IV), which follows a 12.4-hour tide sampled every 3"
+    }
+   ]
+  },
+  {
+   "key": "debrauwere2011",
+   "authors": "de Brauwere, A., de Brye, B., Blaise, S., and Deleersnijder, E.",
+   "year": 2011,
+   "title": "Residence time, exposure time and connectivity in the Scheldt Estuary",
+   "kind": "paper",
+   "in": "Journal of Marine Systems 84(3-4), 85-95",
+   "doi": "10.1016/j.jmarsys.2010.10.001",
+   "note": "The return coefficient, the share of the exposure time due to water that left and came back (#197); its formula as (exposure - residence) / exposure was read from the abstract's wording, not the full text.",
+   "checked": "Crossref record of the DOI, 30 Nov 2026",
+   "citation": "de Brauwere, A., de Brye, B., Blaise, S., and Deleersnijder, E. (2011). Residence time, exposure time and connectivity in the Scheldt Estuary. Journal of Marine Systems 84(3-4), 85-95. https://doi.org/10.1016/j.jmarsys.2010.10.001",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/visits.rs",
+     "line": 20,
+     "text": "ref:debrye2012, and de Brauwere et al. 2011, ref:debrauwere2011, use them):"
+    },
+    {
+     "file": "crates/fdmr-math/src/visits.rs",
+     "line": 261,
+     "text": "after first leaving (ref:debrauwere2011); None for no exposure."
+    }
+   ]
+  },
+  {
+   "key": "debrye2012",
+   "authors": "de Brye, B., de Brauwere, A., Gourgue, O., Delhez, E. J. M., and Deleersnijder, E.",
+   "year": 2012,
+   "title": "Water renewal timescales in the Scheldt Estuary",
+   "kind": "paper",
+   "in": "Journal of Marine Systems 94, 74-86",
+   "doi": "10.1016/j.jmarsys.2011.10.013",
+   "note": "Residence time to the first exit and exposure time with returns counted, from particles in a tidal estuary (#197).",
+   "checked": "Crossref record of the DOI, 30 Nov 2026",
+   "citation": "de Brye, B., de Brauwere, A., Gourgue, O., Delhez, E. J. M., and Deleersnijder, E. (2012). Water renewal timescales in the Scheldt Estuary. Journal of Marine Systems 94, 74-86. https://doi.org/10.1016/j.jmarsys.2011.10.013",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/visits.rs",
+     "line": 20,
+     "text": "ref:debrye2012, and de Brauwere et al. 2011, ref:debrauwere2011, use them):"
     }
    ]
   },
@@ -3440,12 +3483,12 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 445,
+     "line": 449,
      "text": "channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 455,
+     "line": 459,
      "text": "1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear"
     },
     {
@@ -3484,6 +3527,11 @@
      "text": "1979, ch. 7, give it, ref:fischer1979): each ebb's water is seeded on the"
     },
     {
+     "file": "python/fdmr_runner/exchange.py",
+     "line": 662,
+     "text": "LUNAR_DAY_H = 24.84  # two periods of the M2 tide, 12.42 h each (ref:fischer1979)"
+    },
+    {
      "file": "ui/src/compute/worker.ts",
      "line": 78,
      "text": "Waters, ref:fischer1979)."
@@ -3503,7 +3551,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 1106,
+     "line": 1178,
      "text": "Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came"
     },
     {
@@ -4656,6 +4704,11 @@
      "file": "python/fdmr_runner/bay.py",
      "line": 705,
      "text": "ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents"
+    },
+    {
+     "file": "python/fdmr_runner/coast.py",
+     "line": 625,
+     "text": "vector difference, complex correlation, ref:kundu1976); each one's mean"
     }
    ]
   },
@@ -4678,7 +4731,7 @@
     },
     {
      "file": "python/fdmr_runner/coast.py",
-     "line": 516,
+     "line": 585,
      "text": "(ref:kurapov2022), so this is a check of how closely it holds to it, not"
     },
     {
@@ -4688,7 +4741,7 @@
     },
     {
      "file": "regions/sf-bay-delta/coast.toml",
-     "line": 158,
+     "line": 179,
      "text": "currents (ref:kurapov2022), so this is not independent of the model. A"
     },
     {
@@ -4821,7 +4874,7 @@
     },
     {
      "file": "regions/sf-bay-delta/coast.toml",
-     "line": 120,
+     "line": 141,
      "text": "Memory 12 hours as the bay's (ref:largier1993); every run scores it on the"
     }
    ]
@@ -4995,7 +5048,7 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 419,
+     "line": 423,
      "text": "Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al."
     },
     {
@@ -5531,6 +5584,25 @@
    ]
   },
   {
+   "key": "monsen2002",
+   "authors": "Monsen, N. E., Cloern, J. E., Lucas, L. V., and Monismith, S. G.",
+   "year": 2002,
+   "title": "A comment on the use of flushing time, residence time, and age as transport time scales",
+   "kind": "paper",
+   "in": "Limnology and Oceanography 47(5), 1545-1553",
+   "doi": "10.4319/lo.2002.47.5.1545",
+   "note": "The definitions of residence time and age the parcels' time scales use (fdmr_math::visits, #197).",
+   "checked": "Crossref record of the DOI, 30 Nov 2026",
+   "citation": "Monsen, N. E., Cloern, J. E., Lucas, L. V., and Monismith, S. G. (2002). A comment on the use of flushing time, residence time, and age as transport time scales. Limnology and Oceanography 47(5), 1545-1553. https://doi.org/10.4319/lo.2002.47.5.1545",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/visits.rs",
+     "line": 19,
+     "text": "Monsen et al. 2002, ref:monsen2002, as de Brye et al. 2012,"
+    }
+   ]
+  },
+  {
    "key": "moritz2000grs80",
    "authors": "Moritz, H.",
    "year": 2000,
@@ -5886,7 +5958,7 @@
     },
     {
      "file": "python/fdmr_runner/coast.py",
-     "line": 53,
+     "line": 56,
      "text": "ARCHIVE = \"https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files\"  # NCEI's OPeNDAP archive: YYYY/MM/<file> (ref:wcofs_ncei)"
     },
     {
@@ -7902,6 +7974,16 @@
      "text": "\"s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)\","
     },
     {
+     "file": "python/fdmr_plugins/roms/fields.py",
+     "line": 53,
+     "text": "What places the model's s-levels in depth (ROMS's names, ref:roms_set_depth):"
+    },
+    {
+     "file": "python/fdmr_plugins/roms/fields.py",
+     "line": 178,
+     "text": "names, ref:roms_set_depth); and the names kept with their levels.\"\"\""
+    },
+    {
      "file": "python/fdmr_plugins/roms/grid.py",
      "line": 15,
      "text": "own code computes it, ref:roms_set_depth):"
@@ -8613,7 +8695,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 1105,
+     "line": 1177,
      "text": "ref:thomson1987; backward-time dispersion models, Flesch, Wilson and"
     },
     {
@@ -9269,7 +9351,7 @@
     },
     {
      "file": "regions/sf-bay-delta/coast.toml",
-     "line": 155,
+     "line": 176,
      "text": "The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the"
     },
     {
@@ -9348,7 +9430,7 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 343,
+     "line": 347,
      "text": "for its effective daily recovery capacity, ref:cfr33part154)."
     },
     {
@@ -10082,7 +10164,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 498,
+     "line": 503,
      "text": "Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012)."
     },
     {

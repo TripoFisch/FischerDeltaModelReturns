@@ -1034,11 +1034,11 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
     data = {t: (p if isinstance(p, dict) else dict(np.load(p))) for t, p in sorted(hours.items())}
     k = mesh.diffusivity(coarse, data)  # each node's own mixing (#10), from the hours published
     shores = shore_types(region_dir, coarse, edges)
-    # Which triangles lie inside the mouth (#114): what has come into the estuary.
-    from .waves import mouth_sides
+    # Which triangles lie inside the mouth (#114): what has come into the estuary; and in which of
+    # its bays (#197), for the time each release spends in each.
+    from .exchange import mouth_areas
 
-    ms = mouth_sides(region_dir, coarse.lon, coarse.lat, coarse.x, coarse.y, coarse.tri)
-    mouth = {"name": ms[0], "inside": "".join("1" if f else "0" for f in ms[1])} if ms else None
+    mouth = mouth_areas(region_dir, coarse.lon, coarse.lat, coarse.x, coarse.y, coarse.tri)
     extras = {**(extras or {}), **({"shores": len(shores["edges"])} if shores and shores["edges"] else {})}
     (pub / "geometry" / f"{reach}.json").write_text(json.dumps(mesh.geometry(coarse, reach, edges, k, shores, mouth), separators=(",", ":"), allow_nan=False), encoding="utf-8")
     start, end = min(data), max(data) + HOUR

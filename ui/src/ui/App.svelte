@@ -447,6 +447,12 @@
     pending = engine.send(r);
   }
 
+  /** A length of time, s: in hours under two days, else in days (#197). */
+  const span = (s: number) => (s < 2 * 86400 ? `${(s / 3600).toFixed(s < 36000 ? 1 : 0)} h` : `${(s / 86400).toFixed(1)} days`);
+  /** The words for a time scales area (#197). */
+  const areaWords = (a: { mouth?: string; bay?: string; reach?: string }) =>
+    a.mouth ? text.timescales_area_mouth.replace("{mouth}", a.mouth) : a.bay ? text.timescales_area_bay.replace("{bay}", a.bay) : text.timescales_area_reach.replace("{reach}", a.reach ?? "");
+
   const fmt = (s: number) =>
     new Date(s * 1000).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: ready?.timezone ?? "UTC", timeZoneName: "short" }); // the region's own clock (#67)
 
@@ -991,6 +997,15 @@
               {#if b.recovered > 0} · {text.mass_recovered}: {b.recovered.toFixed(1)} kg{/if}
               {#if b.mouth && b.entered > 0} · {text.mass_inside.replace("{mouth}", b.mouth)}: {b.inside.toFixed(1)} kg · {text.mass_entered.replace("{mouth}", b.mouth)}: {b.entered.toFixed(1)} kg{/if}
             </div>
+            {#if b.timescales?.length}
+              <div class="balance" title={text.tip_timescales}>
+                {text.timescales_title}:
+                {#each b.timescales as ts, i}{i ? " · " : " "}{text.timescales_line
+                    .replace("{area}", areaWords(ts.area))
+                    .replace("{residence}", ts.residenceMedian === null ? text.timescales_not_yet : span(ts.residenceMedian))
+                    .replace("{exposure}", ts.exposureMedian === null ? "-" : `${span(ts.exposureMedian)}${ts.open > 0 ? ` ${text.timescales_so_far}` : ""}`)}{#if ts.returned > 0}, {text.timescales_returned.replace("{share}", `${Math.round((100 * ts.returned) / ts.parcels)}%`)}{/if}{#if ts.returnCoefficient !== null && ts.returned > 0}, {text.timescales_r.replace("{r}", ts.returnCoefficient.toFixed(2))}{/if}{/each}
+              </div>
+            {/if}
             {#if b.arrivals.length}
               <div class="balance">{text.first_ashore}: {#each b.arrivals as a, i}{i ? " · " : ""}{a.beach} {fmt(a.t)} ({a.kg.toFixed(1)} kg){/each}</div>
             {/if}

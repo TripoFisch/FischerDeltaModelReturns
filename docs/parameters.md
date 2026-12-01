@@ -257,16 +257,18 @@ Every number the model is set with: in each region's settings and among the mode
 | [76](../regions/sf-bay-delta/coast.toml#L76) | `join`<br>`seam_m` | `5000.0` |  |
 | | **`views`** | | What floats on the open coast (#114), as on the bay (bay.toml [views], [waves]): it rides the current near the surface, the top 2 m of WCOFS's levels (or its top level where that is thicker); near the bed, its bottom level. Then its windage of WCOFS's own wind at 10 m, and the waves' surface Stokes drift (Kenyon 1969, [kenyon1969](references.md#kenyon1969)), the same at every node: measured at the San Francisco buoy 18 nmi west (NDBC 46026, in deep water, unlike the bay's buoy on the Bar; fetched for its weather already, overlays.toml), then NOAA's WaveWatch III forecast at the bay's point. One series for a box 120 km along the coast (FDMR's choice: the swell comes from far off and changes little across it; the wind sea changes more). |
 | [90](../regions/sf-bay-delta/coast.toml#L90) | `views`<br>`surface_m` | `2.0` |  |
+| | **`model_levels`** | | WCOFS's own 3D fields kept as it wrote them (#149), for runs in full 3D on the compute server (#112), which would otherwise fetch them again: its 40 s-levels of the current (on its faces), the vertical velocity `w` (on its 41 interfaces) where its files hold it, temperature and salinity; with each output time's level (zeta) and, once, what places the levels in depth (fdmr_plugins.roms.fields.levels_grid). Each packed to 16 bits over its own range (error at most its range over 131,068). For this box (43 x 43 rho points): u 40 x 43 x 44, v 40 x 44 x 43, w 41 x 43 x 43, temp and salt 40 x 43 x 43 each, 375,089 values, 750,178 bytes, and zeta 7,396 bytes: 0.76 MB an output time before compression, 6.1 MB a day (8 output times), at most 104 MB on disk for `days` 14 (112 past output times and the forecast's 24). The current, temperature and salinity are fetched every output time already; `w` adds 41 x 43 x 43 float32 values, 0.30 MB a file, 9.7 MB a cycle of 32. Kept over the published past (`days`, FDMR's choice: what a run could be asked to redo), not the year's archive. `keep = false` removes what is kept. |
+| [115](../regions/sf-bay-delta/coast.toml#L115) | `model_levels`<br>`days` | `14` |  |
 | | **`layers`** | | Temperature and salinity also in layers, as the bay's (bay.toml [layers]): thirds of the water carried, surface first. |
-| [100](../regions/sf-bay-delta/coast.toml#L100) | `layers`<br>`bounds` | `[0.0, 0.333333, 0.666667, 1.0]` |  |
+| [121](../regions/sf-bay-delta/coast.toml#L121) | `layers`<br>`bounds` | `[0.0, 0.333333, 0.666667, 1.0]` |  |
 | | **`extension`** | | Past WCOFS's 72 hours (fdmr_plugins.fvcom.extend): at every node, tides plus a drift that follows the wind, fitted to the model's own record: every output time over the year before (`fit_days`; fetched once, newest first, 2,920 times at 0.63 MB, 1.8 GB in all, mostly from NCEI's archive: on 29 Nov 2026 the newest 400 took 10 minutes, an earlier batch from NCEI alone 4.5 a minute; runner/README.md), with the tides the record can tell apart (extend.resolvable: from 28 days on, M2, K1, S2, O1, N2 and the rest as the record grows). No outflow term: offshore the current that is not tide is the wind's (#106). Not fitted on less than `min_days`. |
-| [114](../regions/sf-bay-delta/coast.toml#L114) | `extension`<br>`fit_days` | `365` |  |
-| [115](../regions/sf-bay-delta/coast.toml#L115) | `extension`<br>`min_days` | `28` |  |
+| [135](../regions/sf-bay-delta/coast.toml#L135) | `extension`<br>`fit_days` | `365` |  |
+| [136](../regions/sf-bay-delta/coast.toml#L136) | `extension`<br>`min_days` | `28` |  |
 | | **`extension.wind`** | | The wind term, as the bay's (bay.toml [extension.wind]): WCOFS's own wind at NDBC buoy 46026's place, 18 nmi west of the Golden Gate, then the Weather Service's forecast in its cell there (MTR 70,107), then the record's mean. Memory 12 hours as the bay's ([largier1993](references.md#largier1993)); every run scores it on the last `test_days` held out (`extension_check`). |
-| [127](../regions/sf-bay-delta/coast.toml#L127) | `extension.wind`<br>`memory_h` | `12.0` |  |
-| [128](../regions/sf-bay-delta/coast.toml#L128) | `extension.wind`<br>`test_days` | `28` |  |
-| | **`currents_check`** | | The currents against HF radar's 2 km West Coast product ([hfradar_w2](references.md#hfradar_w2); the top metre), as the bay's offshore check (bay.toml [[currents_checks]]): its cells hold data out to -123.59 W (#105). WCOFS assimilates HF radar currents ([kurapov2022](references.md#kurapov2022)), so this is not independent of the model. A cell counts if a node lies within `near_m` (the nodes are 3.9 km apart). Scored as a whole and in boxes (south, north, west, east): north of the join, the join's own water, south of it, and past the shelf break. |
-| [167](../regions/sf-bay-delta/coast.toml#L167) | `currents_check`<br>`near_m` | `2000.0` |  |
+| [148](../regions/sf-bay-delta/coast.toml#L148) | `extension.wind`<br>`memory_h` | `12.0` |  |
+| [149](../regions/sf-bay-delta/coast.toml#L149) | `extension.wind`<br>`test_days` | `28` |  |
+| | **`currents_check`** | | The currents against HF radar's 2 km West Coast product ([hfradar_w2](references.md#hfradar_w2); the top metre), as the bay's offshore check (bay.toml [[currents_checks]]): its cells hold data out to -123.59 W (#105). WCOFS assimilates HF radar currents ([kurapov2022](references.md#kurapov2022)), so this is not independent of the model. A cell counts if a node lies within `near_m` (the nodes are 3.9 km apart). Scored as a whole and in boxes (south, north, west, east): north of the join, the join's own water, south of it, and past the shelf break. Each score for the water carried (as published) and beside it for WCOFS's own top level, about the depth the radar sees, each with both means and with each cell's own mean taken out: over 15-29 Nov 2026 past the shelf break, a steady difference of about 0.18 m/s north-south between the radar and WCOFS set the score (#150). |
+| [193](../regions/sf-bay-delta/coast.toml#L193) | `currents_check`<br>`near_m` | `2000.0` |  |
 
 ### dsm2.toml
 
@@ -326,27 +328,34 @@ Every number the model is set with: in each region's settings and among the mode
 | Where | Setting | Value | Note and source |
 | --- | --- | --- | --- |
 | | **`mouth`** | | The mouth: a line across the Golden Gate under the bridge, from Fort Point to Lime Point, run a little onto the land at both ends so that it crosses all the water (positions from the map, FDMR's), and a point in the Bay (off Alcatraz) to say which side is the Bay's. |
-| [22](../regions/sf-bay-delta/exchange.toml#L22) | `mouth`<br>`line` | `[[-122.4768, 37.8085], [-122.479, 37.829]]` |  |
-| [23](../regions/sf-bay-delta/exchange.toml#L23) | `mouth`<br>`inside` | `[-122.42, 37.83]` |  |
+| [29](../regions/sf-bay-delta/exchange.toml#L29) | `mouth`<br>`line` | `[[-122.4768, 37.8085], [-122.479, 37.829]]` |  |
+| [30](../regions/sf-bay-delta/exchange.toml#L30) | `mouth`<br>`inside` | `[-122.42, 37.83]` |  |
 | | **`return`** | | Return fraction: each ebb's water seeded on the line, 1,000 parcels an ebb, followed through the next three floods (FDMR's: 1,000 parcels give a fraction to within about 1.5% at one standard error). |
-| [29](../regions/sf-bay-delta/exchange.toml#L29) | `return`<br>`parcels_per_ebb` | `1000` |  |
-| [30](../regions/sf-bay-delta/exchange.toml#L30) | `return`<br>`floods` | `3` |  |
+| [36](../regions/sf-bay-delta/exchange.toml#L36) | `return`<br>`parcels_per_ebb` | `1000` |  |
+| [37](../regions/sf-bay-delta/exchange.toml#L37) | `return`<br>`floods` | `3` |  |
 | | **`catchment`** | | The flood's catchment: each flood of the last 7 days, 500 parcels, traced back 6, 12 and 24 hours (issue #110's lags). |
-| [35](../regions/sf-bay-delta/exchange.toml#L35) | `catchment`<br>`days` | `7` |  |
-| [36](../regions/sf-bay-delta/exchange.toml#L36) | `catchment`<br>`parcels_per_flood` | `500` |  |
-| [37](../regions/sf-bay-delta/exchange.toml#L37) | `catchment`<br>`lags_h` | `[6, 12, 24]` |  |
-| | **`age`** | | Water age: 500 parcels by volume in each bay, traced back over the record. |
-| [41](../regions/sf-bay-delta/exchange.toml#L41) | `age`<br>`parcels_per_bay` | `500` |  |
+| [42](../regions/sf-bay-delta/exchange.toml#L42) | `catchment`<br>`days` | `7` |  |
+| [43](../regions/sf-bay-delta/exchange.toml#L43) | `catchment`<br>`parcels_per_flood` | `500` |  |
+| [44](../regions/sf-bay-delta/exchange.toml#L44) | `catchment`<br>`lags_h` | `[6, 12, 24]` |  |
+| | **`age`** | | Water age: 500 parcels by volume in each bay, traced back over the record: the published days, then (#167) the 180 days before them from the archive of NOAA's nowcasts every 2 hours the Bay's runner keeps for its extension (bay.toml [extension] fit_days, fit_every_h), its net flow from the Delta set to the measured outflow ([drivers] outflow). Most of three of the four bays' water was older than the 14 published days (#167's first run); 180 days is FDMR's choice, within the archive's year. Gaps of up to 12 hours (6 archived times) are filled linearly; the record starts after a longer one. |
+| [55](../regions/sf-bay-delta/exchange.toml#L55) | `age`<br>`parcels_per_bay` | `500` |  |
+| [56](../regions/sf-bay-delta/exchange.toml#L56) | `age`<br>`record_days` | `180` |  |
+| [57](../regions/sf-bay-delta/exchange.toml#L57) | `age`<br>`archive_step_h` | `2.0` |  |
+| [58](../regions/sf-bay-delta/exchange.toml#L58) | `age`<br>`max_gap_h` | `12.0` |  |
 | | **`drivers`** | | Each tide's drivers beside its return fraction: the Delta's outflow (CDEC's daily net Delta outflow index, as bay.toml [extension]) and the alongshore wind at the San Francisco buoy (NDBC 46026, fetched for the map), its component toward 330 degrees true, the coast's direction from Pescadero to Point Reyes measured on the map (FDMR's). |
-| [50](../regions/sf-bay-delta/exchange.toml#L50) | `drivers`<br>`wind.alongshore_deg` | `330.0` |  |
+| [67](../regions/sf-bay-delta/exchange.toml#L67) | `drivers`<br>`wind.alongshore_deg` | `330.0` |  |
 | | **`bays[1]`** | | The bays, as boxes (lon, lat corners) on the Bay's side of the mouth; their edges in round numbers at the bridges that part them, FDMR's: the Bay Bridge (about 37.80 N) between Central and South Bay, the Richmond-San Rafael Bridge (37.93 N) between Central and San Pablo Bay, the Carquinez Bridge (-122.225) between San Pablo Bay and Carquinez Strait and Suisun Bay. |
-| [59](../regions/sf-bay-delta/exchange.toml#L59) | `bays[1]`<br>`polygon` | `[[-122.56, 37.8], [-122.28, 37.8], [-122.28, 37.93], [-122.56, 37.93]]` |  |
+| [76](../regions/sf-bay-delta/exchange.toml#L76) | `bays[1]`<br>`polygon` | `[[-122.56, 37.8], [-122.28, 37.8], [-122.28, 37.93], [-122.56, 37.93]]` |  |
 | | **`bays[2]`** | | See the note on `bays[1]`. |
-| [63](../regions/sf-bay-delta/exchange.toml#L63) | `bays[2]`<br>`polygon` | `[[-122.45, 37.4], [-121.9, 37.4], [-121.9, 37.8], [-122.45, 37.8]]` |  |
+| [80](../regions/sf-bay-delta/exchange.toml#L80) | `bays[2]`<br>`polygon` | `[[-122.45, 37.4], [-121.9, 37.4], [-121.9, 37.8], [-122.45, 37.8]]` |  |
 | | **`bays[3]`** | | See the note on `bays[1]`. |
-| [67](../regions/sf-bay-delta/exchange.toml#L67) | `bays[3]`<br>`polygon` | `[[-122.56, 37.93], [-122.225, 37.93], [-122.225, 38.25], [-122.56, 38.25]]` |  |
+| [84](../regions/sf-bay-delta/exchange.toml#L84) | `bays[3]`<br>`polygon` | `[[-122.56, 37.93], [-122.225, 37.93], [-122.225, 38.25], [-122.56, 38.25]]` |  |
 | | **`bays[4]`** | | See the note on `bays[1]`. |
-| [71](../regions/sf-bay-delta/exchange.toml#L71) | `bays[4]`<br>`polygon` | `[[-122.225, 37.98], [-121.78, 37.98], [-121.78, 38.25], [-122.225, 38.25]]` |  |
+| [88](../regions/sf-bay-delta/exchange.toml#L88) | `bays[4]`<br>`polygon` | `[[-122.225, 37.98], [-121.78, 37.98], [-121.78, 38.25], [-122.225, 38.25]]` |  |
+| | **`timescales`** | | Residence time, exposure time and the return coefficient (#197): water released at high water at spring and at neap tide (the ebbs of the largest and the smallest tidal range at the mouth in the record), from points 1.5 km apart over the Bay, 8 parcels at each, run on to the end of the record on the Bay and the coast together. A tide is taken only if it leaves at least 5 days of record after it. All three FDMR's choices, set by what one nightly run can afford (docs/run-times.md). |
+| [98](../regions/sf-bay-delta/exchange.toml#L98) | `timescales`<br>`spacing_m` | `1500.0` |  |
+| [99](../regions/sf-bay-delta/exchange.toml#L99) | `timescales`<br>`per_point` | `8` |  |
+| [100](../regions/sf-bay-delta/exchange.toml#L100) | `timescales`<br>`min_days` | `5.0` |  |
 
 ### experiments.toml
 
@@ -1212,16 +1221,18 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/channel_measure.py:44](../python/fdmr_runner/channel_measure.py#L44) | `SNAP_M` | `30.0` | a transect's run of water is taken this far from the line's point at most, m (FDMR's choice: a bridge's width) |
 | [python/fdmr_runner/channel_measure.py:45](../python/fdmr_runner/channel_measure.py#L45) | `TOUCH_M` | `1.0` | runs of water from neighbouring polygons this close are one run, m (the map's pieces share edges) |
 | [python/fdmr_runner/channel_measure.py:46](../python/fdmr_runner/channel_measure.py#L46) | `TILE_KM` | `5.0` | the water polygons are read in boxes this long along the line, km |
-| [python/fdmr_runner/coast.py:50](../python/fdmr_runner/coast.py#L50) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/coast.py:51](../python/fdmr_runner/coast.py#L51) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/coast.py:52](../python/fdmr_runner/coast.py#L52) | `ROMS_EPOCH` | `1_451_606_400` | 2016-01-01T00:00Z: WCOFS's ocean_time is "seconds since 2016-01-01 00:00:00" (its files, read 29 Nov 2026) |
-| [python/fdmr_runner/coast.py:54](../python/fdmr_runner/coast.py#L54) | `ARCHIVE_AFTER_DAYS` | `25` | older than this, an output time is asked of NCEI's archive (CO-OPS keeps about 30 days, #105) |
-| [python/fdmr_runner/coast.py:55](../python/fdmr_runner/coast.py#L55) | `ANOMALY_H` | `72` | hours before the forecast's end over which the extension's non-tidal offset is taken (as the bay's) |
+| [python/fdmr_runner/coast.py:53](../python/fdmr_runner/coast.py#L53) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/coast.py:54](../python/fdmr_runner/coast.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/coast.py:55](../python/fdmr_runner/coast.py#L55) | `ROMS_EPOCH` | `1_451_606_400` | 2016-01-01T00:00Z: WCOFS's ocean_time is "seconds since 2016-01-01 00:00:00" (its files, read 29 Nov 2026) |
+| [python/fdmr_runner/coast.py:57](../python/fdmr_runner/coast.py#L57) | `ARCHIVE_AFTER_DAYS` | `25` | older than this, an output time is asked of NCEI's archive (CO-OPS keeps about 30 days, #105) |
+| [python/fdmr_runner/coast.py:58](../python/fdmr_runner/coast.py#L58) | `ANOMALY_H` | `72` | hours before the forecast's end over which the extension's non-tidal offset is taken (as the bay's) |
 | [python/fdmr_runner/delta.py:53](../python/fdmr_runner/delta.py#L53) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/delta.py:54](../python/fdmr_runner/delta.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/delta.py:57](../python/fdmr_runner/delta.py#L57) | `BLEND` | `96` | forecasts join the measured series over a day |
 | [python/fdmr_runner/exchange.py:60](../python/fdmr_runner/exchange.py#L60) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/exchange.py:61](../python/fdmr_runner/exchange.py#L61) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/exchange.py:661](../python/fdmr_runner/exchange.py#L661) | `AREAS` | `8` | fdmr_math::visits::AREAS: area 0 the estuary, 1 to 7 its bays |
+| [python/fdmr_runner/exchange.py:662](../python/fdmr_runner/exchange.py#L662) | `LUNAR_DAY_H` | `24.84` | two periods of the M2 tide, 12.42 h each ([fischer1979](references.md#fischer1979)) |
 | [python/fdmr_runner/experiment.py:58](../python/fdmr_runner/experiment.py#L58) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/experiment.py:59](../python/fdmr_runner/experiment.py#L59) | `STEP` | `900` | s: DWR's station output, 15 minutes |
 | [python/fdmr_runner/experiment.py:60](../python/fdmr_runner/experiment.py#L60) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |
@@ -1416,6 +1427,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/river_routing/runoff.py:54](../python/fdmr_plugins/river_routing/runoff.py#L54) | `MM_IN` | `25.4` |  |
 | [python/fdmr_plugins/river_routing/storage.py:29](../python/fdmr_plugins/river_routing/storage.py#L29) | `HEAD_OFF_M` | `0.01` | m: below this velocity head the groyne fields' eddies do not exchange (van Mazijk 1996, p. 217) |
 | [python/fdmr_plugins/river_routing/storage.py:30](../python/fdmr_plugins/river_routing/storage.py#L30) | `HEAD_ON_M` | `0.02` | m: above this they exchange fully (van Mazijk 1996, p. 217) |
+| [python/fdmr_plugins/roms/fields.py:56](../python/fdmr_plugins/roms/fields.py#L56) | `FILL` | `-32768` | a packed value's mark for NaN (land, or none) |
 | [python/fdmr_plugins/roms/mesh.py:34](../python/fdmr_plugins/roms/mesh.py#L34) | `MAX_EDGE` | `1.6` | cells: a longer edge bridges land (FDMR's choice: a cell's diagonal is 1.41) |
 | [python/fdmr_plugins/roms/mesh.py:35](../python/fdmr_plugins/roms/mesh.py#L35) | `MARGIN` | `0.5` | cells: grid points nearer the join than this are left out (FDMR's choice: no slivers) |
 | [python/fdmr_plugins/transport/__init__.py:59](../python/fdmr_plugins/transport/__init__.py#L59) | `CELL_LENGTH` | `200.0` | cuts back), as large as DWR's lambda \|u\| at 500 m. On the first week of a live run from QUAL's start (run 20261129T1222Z), Antioch read 1063, 965, 942, 936 and 930 uS/cm at 500, 300, 200, 150 and 50 m, Jersey Point 48, 24, 17, 15 and 13: 200 m is within about 1% of 50 m at Antioch, at 4.6 times 500 m's cost (150 m: 10 times). tools/validation/transport/README.md, #124. |
@@ -1472,8 +1484,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/fate.rs:113](../crates/fdmr-math/src/fate.rs#L113) | `COMPANIONS` | `2` | The most companions a parcel carries. |
 | [crates/fdmr-math/src/fate.rs:116](../crates/fdmr-math/src/fate.rs#L116) | `BANK_TYPES` | `8` | The most bank types a region may give (`Weathering::shores`). |
 | [crates/fdmr-math/src/fate.rs:120](../crates/fdmr-math/src/fate.rs#L120) | `PLACE_TYPES` | `4` | The most kinds of place a region may give its channels and pools (`Weathering::areal`): a channel, a tidal wetland, a flooded island, ... |
-| [crates/fdmr-math/src/fate.rs:417](../crates/fdmr-math/src/fate.rs#L417) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
-| [crates/fdmr-math/src/fate.rs:438](../crates/fdmr-math/src/fate.rs#L438) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
+| [crates/fdmr-math/src/fate.rs:421](../crates/fdmr-math/src/fate.rs#L421) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
+| [crates/fdmr-math/src/fate.rs:442](../crates/fdmr-math/src/fate.rs#L442) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
 | [crates/fdmr-math/src/saint_venant/flooded.rs:26](../crates/fdmr-math/src/saint_venant/flooded.rs#L26) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
 | [crates/fdmr-math/src/saint_venant/gate.rs:60](../crates/fdmr-math/src/saint_venant/gate.rs#L60) | `DEVICE_SETTINGS` | `8` | How many parameters each device takes when its settings are given. |
 | [crates/fdmr-math/src/saint_venant/mod.rs:231](../crates/fdmr-math/src/saint_venant/mod.rs#L231) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
@@ -1488,6 +1500,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/shallow2d.rs:62](../crates/fdmr-math/src/shallow2d.rs#L62) | `H_MIN` | `0.01` | The least depth, m, at which a face carries flow. |
 | [crates/fdmr-math/src/shallow2d.rs:63](../crates/fdmr-math/src/shallow2d.rs#L63) | `COURANT` | `0.5` |  |
 | [crates/fdmr-math/src/signal.rs:150](../crates/fdmr-math/src/signal.rs#L150) | `GODIN_HOURS` | `[24.0, 24.0, 25.0]` | Godin's three running means, h (Godin 1972, [godin1972](references.md#godin1972)). |
+| [crates/fdmr-math/src/visits.rs:27](../crates/fdmr-math/src/visits.rs#L27) | `AREAS` | `8` | How many areas a region can name. |
+| [crates/fdmr-math/src/visits.rs:139](../crates/fdmr-math/src/visits.rs#L139) | `PER_DECADE` | `24` | Log-spaced bins for the time scales' quantiles: `PER_DECADE` to a factor of ten from `BIN_FROM_S`, over six factors of ten (a minute to about two years), so each is placed to within about 10% (FDMR's). |
+| [crates/fdmr-math/src/visits.rs:141](../crates/fdmr-math/src/visits.rs#L141) | `BIN_FROM_S` | `60.0` |  |
 | [crates/fdmr-py/src/lib.rs:790](../crates/fdmr-py/src/lib.rs#L790) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
 | [ui/src/compute/days.ts:23](../ui/src/compute/days.ts#L23) | `DAY` | `86_400` |  |
 | [ui/src/compute/days.ts:24](../ui/src/compute/days.ts#L24) | `SHOWN_S` | `6 * 3600` | s: the days fetched before the time shown is drawn reach this far past it (FDMR's choice) |
@@ -1501,3 +1516,5 @@ Every number the model is set with: in each region's settings and among the mode
 | [ui/src/compute/worker.ts:68](../ui/src/compute/worker.ts#L68) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
 | [ui/src/compute/worker.ts:84](../ui/src/compute/worker.ts#L84) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
 | [ui/src/compute/worker.ts:87](../ui/src/compute/worker.ts#L87) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
+| [ui/src/compute/worker.ts:217](../ui/src/compute/worker.ts#L217) | `AREAS` | `8` | How many areas the engine keeps (fdmr_math::visits::AREAS), and the numbers `Region.visits` gives an area. */ |
+| [ui/src/compute/worker.ts:218](../ui/src/compute/worker.ts#L218) | `VISIT_FIELDS` | `12` |  |

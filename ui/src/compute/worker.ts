@@ -15,7 +15,7 @@
 import init, { Engine, MeshEngine, NetworkEngine, Region, Substance, arrhenius, bacteria_die_off, burial_rate, effective_recovery, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
 import { AHEAD_S, BEHIND_S, DAY, DayFiles, SHOWN_S, held, stores } from "./days";
 import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry, type Waves } from "../compute-interface/format";
-import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Places, Reply, Request, Risk, SubstanceDef, SubstanceFrame, SubstanceLibrary, Words } from "../compute-interface/messages";
+import type { Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Places, Reply, Request, Risk, SubstanceDef, SubstanceFrame, SubstanceLibrary, TimeScales, Words } from "../compute-interface/messages";
 
 interface MeshRelease {
   triangle: number;
@@ -207,9 +207,15 @@ interface Mesh {
   wavesFile: string | null;
   waves: Waves | null;
   shores: { edges: Uint32Array; types: Uint8Array } | null;
-  /** The mouth (#114): its name and its triangles inside it. */
-  mouth: { name: string; inside: Uint8Array } | null;
+  /** The mouth (#114): its name and its triangles inside it; the estuary's bays (#197): their names and
+   * each triangle's (1 for the first, 0 for none). */
+  mouth: { name: string; inside: Uint8Array; bays: { names: string[]; of: Uint8Array } | null } | null;
 }
+/** The areas the parcels' visits are kept for, by area number (`planAreas`, #197). */
+let areas: TimeScales["area"][] = [];
+/** How many areas the engine keeps (fdmr_math::visits::AREAS), and the numbers `Region.visits` gives an area. */
+const AREAS = 8;
+const VISIT_FIELDS = 12;
 /** Named beaches, at their nearest node's place in each mesh's coordinates (#114). */
 let beaches: { name: string; x: number; y: number; d: number }[] = [];
 /** The beaches spills.json names (#114), once fetched. */
@@ -685,7 +691,13 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
     wavesFile: index?.reaches.find((r) => r.id === id)?.waves ?? null,
     waves: null,
     shores: g.shores && library ? shoreTypes(g.shores) : null,
-    mouth: g.mouth ? { name: g.mouth.name, inside: Uint8Array.from(g.mouth.inside, (c) => (c === "1" ? 1 : 0)) } : null,
+    mouth: g.mouth
+      ? {
+          name: g.mouth.name,
+          inside: Uint8Array.from(g.mouth.inside, (c) => (c === "1" ? 1 : 0)),
+          bays: g.mouth.bays ? { names: g.mouth.bays.names, of: Uint8Array.from(g.mouth.bays.of, (c) => c.charCodeAt(0) - 48) } : null,
+        }
+      : null,
   };
   await need(shown(), [m.days]);
   meshes.push(m);
@@ -861,6 +873,7 @@ function build(t: number): void {
   for (const net of nets) net.engine?.free();
   for (const m of meshes) m.engine?.free();
   const first = replayFrom(t);
+  areas = planAreas();
   // Only the days about t kept, and back to the earliest release (#133, #182); every day where what is shown needs them all.
   keepDays(t);
   // Each engine is given the days from just before it starts: those before stay with the files only.
@@ -889,6 +902,8 @@ function build(t: number): void {
     for (const b of given(net.quality)) ne.load_quality(b);
     const ws = index?.reaches.find((x) => x.id === net.id)?.sediment?.settling_velocity_m_s;
     if (ws) ne.set_settling(ws);
+    const bit = areas.findIndex((a) => a.reach === net.id);
+    if (bit >= 0) ne.set_area(1 << bit);
     // Uptake by place and burial in the pools (places.json, #32).
     const pl = places?.reaches[net.id];
     if (pl && library) {
@@ -956,6 +971,11 @@ function build(t: number): void {
     setWaves(m, me);
     if (m.shores) me.set_shores(m.shores.edges, m.shores.types);
     if (m.mouth) me.set_inside(m.mouth.inside);
+    if (m.mouth?.bays) {
+      // Bay k (1 for the first) is area k, after the estuary's own (area 0): see planAreas.
+      const of = m.mouth.bays.of;
+      me.set_areas(Uint8Array.from(of, (k) => (k > 0 && k < AREAS ? 1 << k : 0)));
+    }
     if (netFlow) me.set_net_flow(true);
     m.engine = me;
   }
@@ -1200,8 +1220,50 @@ function massBalance(r: Region): MassBalance {
     inside: b.inside,
     entered: b.entered,
     arrivals: arrivals(r),
+    timescales: timescales(r),
   };
   b.free();
+  return out;
+}
+
+/** The areas a parcel's visits are kept for (#197; fdmr_math::visits, at most `AREAS`): area 0
+ * inside the mouth, then the estuary's bays in their published order, then each network reach
+ * that is not a canal, until there are no more. */
+function planAreas(): TimeScales["area"][] {
+  const out: TimeScales["area"][] = [];
+  const m = meshes.find((x) => x.mouth);
+  if (m?.mouth) {
+    out.push({ mouth: m.mouth.name });
+    for (const bay of m.mouth.bays?.names ?? []) if (out.length < AREAS) out.push({ bay });
+  } else out.push({});
+  for (const net of nets) if (!net.canal && out.length < AREAS) out.push({ reach: net.id });
+  return out;
+}
+
+/** The release's time scales in each area it came into (#197): `Region.visits`, `VISIT_FIELDS` numbers an area. */
+function timescales(r: Region): TimeScales[] {
+  const v = r.visits();
+  const out: TimeScales[] = [];
+  const val = (x: number) => (Number.isFinite(x) ? x : null);
+  for (let k = 0; k < areas.length && (k + 1) * VISIT_FIELDS <= v.length; k++) {
+    const a = v.subarray(k * VISIT_FIELDS, (k + 1) * VISIT_FIELDS);
+    if (!a[0] || !(areas[k].mouth || areas[k].bay || areas[k].reach)) continue;
+    out.push({
+      area: areas[k],
+      parcels: a[0],
+      left: a[1],
+      returned: a[2],
+      inside: a[3],
+      open: a[4],
+      residenceMean: a[5],
+      exposureMean: a[6],
+      residenceMedian: val(a[7]),
+      exposureMedian: val(a[8]),
+      residenceP90: val(a[9]),
+      exposureP90: val(a[10]),
+      returnCoefficient: val(a[11]),
+    });
+  }
   return out;
 }
 

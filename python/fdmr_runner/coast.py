@@ -9,7 +9,10 @@ Reads REGION_DIR/coast.toml. The model's grid is cut to the region's box once
 holds each output time (every `output_every_h` hours) from `--days` back to the
 end of the latest cycle's forecast, each fetched once by OPeNDAP and kept as
 its fields on the box (fdmr_plugins.roms.fields): the past from nowcasts, the
-forecast from the latest cycle, replaced each cycle. With `--archive`, the
+forecast from the latest cycle, replaced each cycle. With `[model_levels]`,
+the model's own 3D fields too, as it wrote them, over its `days` (#149, for
+runs in full 3D, #112): WORK_DIR/levels, a file per output time (the
+forecast's in its folder) and grid.npz, what places them in depth. With `--archive`, the
 flow and the wind every output time over the year before (`[extension]`),
 from NOAA's archive where CO-OPS's 30 days end, for the extension's fit.
 
@@ -54,6 +57,8 @@ ARCHIVE = "https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files"  # NCEI's 
 ARCHIVE_AFTER_DAYS = 25  # older than this, an output time is asked of NCEI's archive (CO-OPS keeps about 30 days, #105)
 ANOMALY_H = 72  # hours before the forecast's end over which the extension's non-tidal offset is taken (as the bay's)
 GRID_VARS = ("h", "mask_rho", "angle", "lon_rho", "lat_rho", "mask_u", "mask_v")
+CHECKS_ONLY = ("temperature_top", "u_top", "v_top")  # read by the checks, not published
+ARCHIVE_KEYS = ("u", "v", "level", "wind_u", "wind_v")  # what the archive keeps of an output time: the fit's and the sea level check's
 
 
 def stamp(t: int) -> str:
@@ -98,8 +103,8 @@ def prepare_grid(cfg: dict, work: Path, cycle: int) -> grid.Grid:
                   vtransform=int(d["Vtransform"]))
     g.save(path)
     made_with.write_text(settings, encoding="utf-8")
-    shutil.rmtree(work / "boxes", ignore_errors=True)  # held on the old window
-    shutil.rmtree(work / "archive", ignore_errors=True)
+    for held in ("boxes", "archive", "levels", "forecast"):  # held on the old window
+        shutil.rmtree(work / held, ignore_errors=True)
     print(f"grid: rho window eta {e0}-{e1}, xi {x0}-{x1}, {int(g.mask.sum())} water points of {g.mask.size}; "
           f"{(n + m) / 1e6:.1f} MB read", flush=True)
     return g
@@ -112,11 +117,53 @@ def output_times(cfg: dict, start: int, end: int) -> list[int]:
     return list(range(t0, end + 1, step))
 
 
+def model_levels(cfg: dict) -> dict | None:
+    """The `[model_levels]` settings when the model's own 3D fields are kept (#149), else None."""
+    ml = cfg.get("model_levels")
+    return ml if ml and ml.get("keep") else None
+
+
+def prepare_levels(cfg: dict, work: Path, g: grid.Grid, cycle: int) -> dict[str, int] | None:
+    """With `[model_levels]`, which of its 3D fields the model's files hold,
+    each with its number of levels (read once from an output file's
+    description, then kept in WORK_DIR/levels/grid.npz with what places the
+    levels in depth, fields.levels_grid); None without it, and what was kept
+    before is removed (as it is when the names asked for change)."""
+    ml = model_levels(cfg)
+    folder = work / "levels"
+    if ml is None:
+        shutil.rmtree(folder, ignore_errors=True)
+        return None
+    path = folder / "grid.npz"
+    if path.exists():
+        with np.load(path) as d:
+            if d["asked"].tolist() == list(ml["names"]):
+                return dict(zip(d["names"].tolist(), (int(n) for n in d["levels"])))
+        shutil.rmtree(folder, ignore_errors=True)
+    url = noaa_ofs.dap_url(cfg["ofs"], cycle, "f", cfg["output_every_h"])
+    dds = noaa_ofs.dap_shapes(url)
+    names = {}
+    for n in ml["names"]:
+        shape = dds.get(n, ())
+        # 3D in time: (time, levels, eta, xi), on the rho points, or the current's faces.
+        if len(shape) == 4 and (n in ("u", "v") or shape[2:] == dds["lon_rho"]):
+            names[n] = int(shape[1])
+        else:
+            print(f"model levels: {n} is not a 3D field of {cfg['ofs']}'s files; not kept", flush=True)
+    s, _ = noaa_ofs.fetch_dap(url, {k: [(0, dds[k][0] - 1)] if dds[k] else [] for k in fields.S_COORDINATES if k in dds})
+    folder.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, **fields.levels_grid(g, s, names), asked=np.asarray(list(ml["names"])))
+    print(f"model levels: {', '.join(f'{k} ({v} levels)' for k, v in names.items())} kept every output time", flush=True)
+    return names
+
+
 def fetch_box(cfg: dict, g: grid.Grid, t: int, source: tuple[int, str, int], path: Path, quality: bool,
-              bounds: np.ndarray | None, now: int) -> int:
+              bounds: np.ndarray | None, now: int, keep: tuple[dict[str, int], Path] | None = None) -> int:
     """One output time cut from the model by OPeNDAP and kept as its box's
     fields (`fields.box`); CO-OPS's server for the last weeks, NCEI's archive
-    before. Returns the bytes fetched."""
+    before. With `keep` (the model's 3D fields to keep, with their levels, and
+    the file), those too, as the model wrote them (`fields.levels`). Returns
+    the bytes fetched."""
     cycle, kind, n = source
     urls = [noaa_ofs.dap_url(cfg["ofs"], cycle, kind, n)]
     if kind == "n":
@@ -125,7 +172,7 @@ def fetch_box(cfg: dict, g: grid.Grid, t: int, source: tuple[int, str, int], pat
     last: Exception | None = None
     for url in urls:
         try:
-            raw, nbytes = noaa_ofs.fetch_dap(url, fields.request(g, quality))
+            raw, nbytes = noaa_ofs.fetch_dap(url, fields.request(g, quality, keep[0] if keep else None))
             break
         except Exception as e:  # noqa: BLE001 - the other server may have it
             last = e
@@ -134,38 +181,53 @@ def fetch_box(cfg: dict, g: grid.Grid, t: int, source: tuple[int, str, int], pat
     when = ROMS_EPOCH + int(round(float(raw["ocean_time"][0])))
     if when != t:
         raise ValueError(f"{url} holds {stamp(when)}, not {stamp(t)}")
+    if keep:
+        keep[1].parent.mkdir(parents=True, exist_ok=True)
+        tmp = keep[1].with_suffix(".tmp.npz")
+        np.savez_compressed(tmp, **fields.levels(raw, tuple(keep[0]), when))
+        tmp.replace(keep[1])
     b = fields.box(g, raw, bounds if quality else None, cfg.get("upper_m"), cfg.get("views", {}).get("surface_m"))
+    if not quality:
+        b = {k: v for k, v in b.items() if k in ARCHIVE_KEYS}
     tmp = path.with_suffix(".tmp.npz")
     np.savez_compressed(tmp, **b)
     tmp.replace(path)
     return nbytes
 
 
-def has_views(path: Path) -> bool:
-    """Whether a kept output time holds the currents' views (#111, #114)."""
+def holds(path: Path, keys: list[str]) -> bool:
+    """Whether a kept output time holds every one of `keys` (the currents'
+    views, #111, #114; their top level, #150)."""
     try:
         with np.load(path) as d:
-            return "u_views" in d.files
+            return all(k in d.files for k in keys)
     except Exception:  # noqa: BLE001 - unreadable: fetched again
         return False
 
 
-def gather(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, days: int, bounds: np.ndarray | None) -> tuple[dict[int, Path], int]:
+def gather(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, days: int, bounds: np.ndarray | None,
+           keep: dict[str, int] | None = None) -> tuple[dict[int, Path], int]:
     """Every output time from `days` back to the end of the latest forecast,
-    fetched if missing: {time: file}, and the bytes fetched."""
+    fetched if missing: {time: file}, and the bytes fetched. With `keep`, the
+    model's 3D fields too (prepare_levels), for the output times from
+    `[model_levels] days` back (WORK_DIR/levels, the forecast's beside it)."""
     boxes, fc = work / "boxes", work / "forecast" / stamp(latest)
     boxes.mkdir(parents=True, exist_ok=True)
     fc.mkdir(parents=True, exist_ok=True)
     start = (now - days * DAY) // HOUR * HOUR
+    ml = model_levels(cfg)
+    lstart = (now - ml.get("days", days) * DAY) // HOUR * HOUR if keep else None
+    must = ["u_top"] + (["u_views"] if cfg.get("views") else [])  # one kept from before them: fetched again
     want, todo = {}, []
     for t in output_times(cfg, start, latest + cfg["forecast_hours"] * HOUR):
         path = (boxes if t <= latest else fc) / f"{stamp(t)}.npz"
+        lpath = ((work / "levels") if t <= latest else fc / "levels") / f"{stamp(t)}.npz" if keep and t >= lstart else None
         want[t] = path
-        if not path.exists() or (cfg.get("views") and not has_views(path)):  # one kept from before the views: fetched again
-            todo.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest, cfg["nowcast_h"]), path))
+        if not path.exists() or not holds(path, must) or (lpath is not None and not lpath.exists()):
+            todo.append((t, noaa_ofs.source_of(t, cfg["cycles"], latest, cfg["nowcast_h"]), path, (keep, lpath) if lpath else None))
     got, failed = 0, 0
     with ThreadPoolExecutor(4) as pool:
-        futures = {pool.submit(fetch_box, cfg, g, t, src, p, True, bounds, now): t for t, src, p in todo}
+        futures = {pool.submit(fetch_box, cfg, g, t, src, p, True, bounds, now, k): t for t, src, p, k in todo}
         for fut, t in futures.items():
             try:
                 got += fut.result()
@@ -179,6 +241,13 @@ def gather(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, days: int
     for p in boxes.glob("*.npz"):
         if p.stem < stamp(start - 2 * DAY):
             p.unlink()
+    if keep:
+        kept = sorted((work / "levels").glob("*Z.npz"))
+        for p in kept:
+            if p.stem < stamp(lstart):
+                p.unlink()
+        kept = [p for p in [*(work / "levels").glob("*Z.npz"), *(fc / "levels").glob("*Z.npz")] if p.exists()]
+        print(f"model levels: {len(kept)} output times kept ({sum(p.stat().st_size for p in kept) / 1e6:.1f} MB)", flush=True)
     return {t: p for t, p in want.items() if p.exists()}, got
 
 
@@ -205,7 +274,7 @@ def archive(cfg: dict, work: Path, g: grid.Grid, now: int, latest: int, limit: i
             continue
         if held.exists():  # a past output time already held whole: its flow and wind, kept
             with np.load(held) as d:
-                np.savez_compressed(path, **{k: d[k] for k in ("u", "v", "level", "wind_u", "wind_v") if k in d.files})
+                np.savez_compressed(path, **{k: d[k] for k in ARCHIVE_KEYS if k in d.files})
             continue
         todo.append((t, path))
     todo = sorted(todo, reverse=True)[:limit]
@@ -549,15 +618,131 @@ def sea_level_check(cfg: dict, region_dir: Path, g: grid.Grid, boxes: dict[int, 
     return out
 
 
+def current_skill(wr: np.ndarray, wm: np.ndarray, cell: np.ndarray) -> dict:
+    """Measured (`wr`) against modelled (`wm`) currents as u + iv, each pair at
+    a radar cell (`cell`, an index), the pairs with no model value left out:
+    the bay's scores (fvcom.correct.vector_skill: mean speeds, RMS of the
+    vector difference, complex correlation, ref:kundu1976); each one's mean
+    current (`radar_mean`, `mesh_mean`: east, north, m/s); and the same scores
+    with each cell's own mean taken out of both (`demeaned`), so that a steady
+    offset shows as one (#150): an offset between the means lowers the
+    correlation but not the demeaned correlation. Fewer than 24 pairs: their
+    number only."""
+    from fdmr_plugins.fvcom.correct import vector_skill
+
+    ok = np.isfinite(wm)
+    wr, wm, cell = wr[ok], wm[ok], np.asarray(cell)[ok]
+    if len(wr) < 24:
+        return {"pairs": len(wr)}
+    n = int(cell.max()) + 1
+    count = np.maximum(np.bincount(cell, minlength=n), 1)
+
+    def anomaly(w: np.ndarray) -> np.ndarray:
+        mean = (np.bincount(cell, weights=w.real, minlength=n) + 1j * np.bincount(cell, weights=w.imag, minlength=n)) / count
+        return w - mean[cell]
+
+    mr, mm = wr.mean(), wm.mean()
+    d = vector_skill(anomaly(wr), anomaly(wm))
+    return {**vector_skill(wr, wm), "radar_mean": [round(float(mr.real), 3), round(float(mr.imag), 3)],
+            "mesh_mean": [round(float(mm.real), 3), round(float(mm.imag), 3)],
+            "demeaned": {k: d[k] for k in ("rms_difference", "correlation", "veering_deg")}}
+
+
+def currents_check(cfg: dict, m: mesh.Mesh, hours: dict[int, dict], now: int, cache: Path | None = None, radar=None) -> dict | None:
+    """The reach's currents against HF radar ([currents_check]), paired as the
+    bay's (fdmr_runner.bay.currents_check: every past hour both have, at each
+    radar cell with data at least half the hours and a node within `near_m`)
+    and scored by `current_skill`: the water carried, as published (the
+    whole, and `regions`), and beside it the model's own top level
+    (`top_level`: about the depth the radar sees, #150; the model's own,
+    before the join's correction) and, where published, the surface view
+    (`surface_view`, #111)."""
+    cc = cfg.get("currents_check")
+    past = sorted(t for t in hours if t <= now)
+    if not cc or not past:
+        return None
+    from .bay import fetch_radar
+
+    r = radar or fetch_radar(cfg, hours, now, cache)
+    ok = np.isfinite(r.u) & np.isfinite(r.v)
+    near_m = cc.get("near_m", 400.0)
+    node_of = {}
+    for iy, ix in zip(*np.where(ok.mean(axis=0) >= 0.5)):
+        d = np.hypot((m.lon - r.lon[ix]) * np.cos(np.radians(r.lat[iy])), m.lat - r.lat[iy]) * fdmr_geo.M_PER_DEG
+        k = int(np.argmin(d))
+        if d[k] <= near_m:
+            node_of[(int(iy), int(ix))] = k
+    if not node_of:
+        return {"cells": 0, "note": "no radar cell lies near a mesh node"}
+    cells = list(node_of)
+    iy, ix = np.array([c[0] for c in cells]), np.array([c[1] for c in cells])
+    nodes = np.array([node_of[c] for c in cells])
+    times = {int(round(t / HOUR)) * HOUR: i for i, t in enumerate(r.t)}
+    kinds = {"carried": ("u", "v", None), "top_level": ("u_top", "v_top", None), "surface_view": ("u_views", "v_views", 0)}
+    wr, cell, used = [], [], 0
+    wm: dict[str, list] = {k: [] for k in kinds}
+    for t in past:
+        i, h = times.get(int(t)), hours[t]
+        if i is None or "u" not in h:
+            continue
+        have = ok[i, iy, ix]
+        if not have.any():
+            continue
+        used += 1
+        wr.append(r.u[i, iy[have], ix[have]] + 1j * r.v[i, iy[have], ix[have]])
+        cell.append(np.flatnonzero(have))
+        for kind, (ku, kv, view) in kinds.items():
+            if ku in h:
+                u, v = (h[ku], h[kv]) if view is None else (h[ku][view], h[kv][view])
+                wm[kind].append(np.asarray(u, dtype=float)[nodes[have]] + 1j * np.asarray(v, dtype=float)[nodes[have]])
+            else:
+                wm[kind].append(np.full(int(have.sum()), np.nan, dtype=complex))
+    if not wr:
+        return {"cells": len(cells), "hours": 0, "note": "no hour in common"}
+    wr_, cell_ = np.concatenate(wr), np.concatenate(cell)
+    wm_ = {k: np.concatenate(v) for k, v in wm.items()}
+    lat, lon = np.asarray(r.lat)[iy][cell_], np.asarray(r.lon)[ix][cell_]
+
+    def scores(sel: np.ndarray) -> dict:
+        s = current_skill(wr_[sel], wm_["carried"][sel], cell_[sel])
+        for kind in ("top_level", "surface_view"):
+            if np.isfinite(wm_[kind][sel]).sum() >= 24:
+                s[kind] = current_skill(wr_[sel], wm_[kind][sel], cell_[sel])
+        return s
+
+    out = {**({"name": cc["name"]} if cc.get("name") else {}), "cells": len(cells), "hours": used,
+           **scores(np.ones(len(wr_), bool)), "source": f"{cc['server']} {cc['dataset']}"}
+    regions = []
+    for g in cc.get("regions", []):
+        s_, n_, w_, e_ = g["box"]
+        sel = (lat >= s_) & (lat <= n_) & (lon >= w_) & (lon <= e_)
+        inside = int(sum(1 for a, b in zip(iy, ix) if s_ <= r.lat[a] <= n_ and w_ <= r.lon[b] <= e_))
+        regions.append({"name": g["name"], "cells": inside, **scores(sel)})
+    if regions:
+        out["regions"] = regions
+    return out
+
+
+def currents_line(name: str, s: dict) -> str:
+    """One line of the log for a currents check's scores (`current_skill`)."""
+    if "correlation" not in s:
+        return f"  {name}: {s.get('pairs', 0)} pairs"
+    top = s.get("top_level", {})
+    return (f"  {name}: {s['pairs']} pairs; carried {s['correlation']} ({s['veering_deg']} deg), demeaned {s['demeaned']['correlation']}"
+            + (f"; top level {top['correlation']} ({top['veering_deg']} deg), demeaned {top['demeaned']['correlation']}" if "demeaned" in top else "")
+            + f"; mean radar {s['radar_mean']}, carried {s['mesh_mean']}" + (f", top level {top['mesh_mean']}" if "mesh_mean" in top else "") + " m/s")
+
+
 # Publishing.
 
 
 def for_checks_only(hours: dict[int, dict]) -> None:
-    """Drops from each hour what only the checks read (the top layer's
-    temperature), in place. The wind stays: `publish` writes it for what
-    floats (#114)."""
+    """Drops from each hour what only the checks read (the top level's
+    temperature and current), in place. The wind stays: `publish` writes it
+    for what floats (#114)."""
     for h in hours.values():
-        h.pop("temperature_top", None)
+        for k in CHECKS_ONLY:
+            h.pop(k, None)
 
 
 def publish(cfg: dict, region_dir: Path, m: mesh.Mesh, edge_sets: dict, hours: dict[int, dict], now: int, latest: int,
@@ -673,7 +858,13 @@ def main(argv: list[str] | None = None) -> int:
         t = time.time()
         archive(cfg, work, g, now, latest, args.archive_limit)
         print(f"archive in {time.time() - t:.0f} s", flush=True)
-    boxes, fetched = gather(cfg, work, g, now, latest, args.days or cfg.get("days_back", 14), bounds)
+    try:
+        keep = prepare_levels(cfg, work, g, latest)
+    except Exception as e:  # the reach is published without them
+        print(f"model levels FAILED {e}", flush=True)
+        problems.append({"step": "model levels", "error": str(e)[:300]})
+        keep = None
+    boxes, fetched = gather(cfg, work, g, now, latest, args.days or cfg.get("days_back", 14), bounds, keep)
     if not boxes:
         print("no output times held")
         return 1
@@ -769,11 +960,12 @@ def main(argv: list[str] | None = None) -> int:
     cc = cfg.get("currents_check")
     if cc:
         try:
-            from .bay import currents_check
-
-            res = currents_check(cfg, m, hours, now, cache=work / f"hfradar_{cc['dataset']}.npz", cc=cc)
-            extras["currents_check"] = res
-            print(f"currents check: {res}", flush=True)
+            res = currents_check(cfg, m, hours, now, cache=work / f"hfradar_{cc['dataset']}.npz")
+            if res:
+                extras["currents_check"] = res
+                print(f"currents check: {res.get('cells')} cells, {res.get('hours')} hours", flush=True)
+                for s in [{**res, "name": "the whole box"}, *res.get("regions", [])]:
+                    print(currents_line(s["name"], s), flush=True)
         except Exception as e:
             print(f"currents check FAILED {e}", flush=True)
             problems.append({"step": "currents check", "error": str(e)[:300]})
