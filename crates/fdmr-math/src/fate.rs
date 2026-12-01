@@ -11,11 +11,15 @@
 //! and may carry companions released with it in fixed proportion, each lost
 //! at its own first-order rate (a sewage's ammonia and bacteria), and the
 //! oxygen deficit their breakdown leaves in the water, which the air
-//! restores (Streeter and Phelps). With every rate held over a parcel's life,
-//! each companion's and the deficit's share of the carrier is a function of
-//! the parcel's age alone (`Weathering::share`), so a parcel carries one mass
-//! and the rest follows. The rates are worked out at release, from the water
-//! where it is released (temperature, depth, speed), and held as it travels.
+//! restores (Streeter and Phelps). Each companion's and the deficit's share
+//! of the carrier rides with the parcel (`Weathering::share`), so a parcel
+//! carries one mass and the rest follows. The rates are worked out at
+//! release, from the water where it is released (temperature, depth, speed),
+//! and worked out again each step from the water where the parcel is
+//! (#137: `Weathering::advance`, by each rate's `Laws`); where that water is
+//! not known, the last rates are held. Each step takes the shares on by the
+//! closed form for rates held over the step, so with rates that never change
+//! a parcel's shares are Streeter and Phelps's, by its age alone.
 //!
 //! The laws, each with its source:
 //! - first-order breakdown with temperature, k(T) = k20 θ^(T-20) (`arrhenius`;
@@ -195,9 +199,39 @@ pub struct Weathering {
     /// (`Weathering::advance`); without, the rates it was given are held.
     pub laws: Laws,
     /// Each companion's amount and the oxygen deficit, per kg of carrier,
-    /// as its rates have taken them so far (`advance`); None before its
-    /// first step (each companion then its `per_carrier`, no deficit).
-    pub along: Option<[f64; COMPANIONS + 1]>,
+    /// as its rates have taken them so far (`advance`), then an oil's water
+    /// content, its emulsion's share of water (`emulsion`); None before its
+    /// first step (each companion then its `per_carrier`, no deficit, no water).
+    pub along: Option<[f64; COMPANIONS + 2]>,
+    /// An oil's emulsion (#137): from when it takes up water, and the most it holds.
+    pub emulsion: Option<Emulsion>,
+}
+
+/// Mackay's emulsification rate constant, 1/s: an oil takes up water at
+/// dY/dt = C2 (W/W0 + 1)^2 (1 - Y / Y_max), W the wind at 10 m, W0 1 m/s
+/// (Mackay et al. 1979, as MEDSLIK-II gives it: De Dominicis et al. 2013,
+/// ref:dedominicis2013, eq. B15 and Table 2, C2 = 1.6e-6 /s).
+pub const EMULSION_RATE: f64 = 1.6e-6;
+
+/// An oil's emulsion (#137): it starts once `onset` of the oil has
+/// evaporated, and holds at most `y_max` water (its ADIOS record).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Emulsion {
+    pub onset: f64,
+    pub y_max: f64,
+}
+
+/// The water content of an emulsion after `dt` s from `y`, by Mackay's law
+/// with the wind `wind` m/s at 10 m held over the step (`EMULSION_RATE`):
+/// Y_max - (Y_max - Y) e^(-C2 (W + 1)^2 dt / Y_max).
+#[must_use]
+pub fn emulsify(y: f64, y_max: f64, wind: f64, dt: f64) -> f64 {
+    let y_max = y_max.clamp(0.0, 0.99);
+    if y_max <= 0.0 || dt <= 0.0 {
+        return y.clamp(0.0, y_max.max(0.0));
+    }
+    let k = EMULSION_RATE * (wind.abs() + 1.0).powi(2) / y_max;
+    y_max - (y_max - y.min(y_max)) * (-k * dt).exp()
 }
 
 /// The water where a parcel is, for its rates along its path (#137). NaN
@@ -214,6 +248,8 @@ pub struct Water {
     pub speed: f64,
     /// Suspended sediment, mg/L, for the light's extinction.
     pub ssc: f64,
+    /// The wind's speed at 10 m, m/s, for an oil's emulsion.
+    pub wind: f64,
 }
 
 impl Water {
@@ -224,6 +260,7 @@ impl Water {
         depth: f64::NAN,
         speed: f64::NAN,
         ssc: f64::NAN,
+        wind: f64::NAN,
     };
 }
 
@@ -310,6 +347,8 @@ pub enum Part {
     Deficit,
     /// The carrier dissolved in the water: not bound to sediment.
     Dissolved,
+    /// The water an oil's emulsion has taken up, as m³ per m³ of oil (#137).
+    Emulsion,
 }
 
 impl Weathering {
@@ -380,7 +419,37 @@ impl Weathering {
             self.retune(water, t + dt / 2.0);
         }
         self.carry(dt);
+        self.emulsify(t, dt, water.wind);
         self.step(mass, t, dt)
+    }
+
+    /// An oil's emulsion over `dt` s from `t` (#137): once the share of it
+    /// evaporated by its age reaches the onset, it takes up water by
+    /// Mackay's law (`emulsify`) in the wind there, `wind` m/s at 10 m (calm
+    /// where not known: the slowest it can be).
+    pub fn emulsify(&mut self, t: f64, dt: f64, wind: f64) {
+        let (Some(em), Some(ev)) = (self.emulsion, self.evaporation) else {
+            return;
+        };
+        let start = ev.age_at(em.onset);
+        let (a0, a1) = (self.age(t), self.age(t + dt));
+        if a1 <= start {
+            return;
+        }
+        let w = if wind.is_finite() { wind } else { 0.0 };
+        let mut s = self.along.unwrap_or_else(|| self.released_shares());
+        s[COMPANIONS + 1] = emulsify(s[COMPANIONS + 1], em.y_max, w, a1 - a0.max(start));
+        self.along = Some(s);
+    }
+
+    /// Each part's share at release: every companion's `per_carrier`, no
+    /// deficit, no water.
+    fn released_shares(&self) -> [f64; COMPANIONS + 2] {
+        let mut s = [0.0; COMPANIONS + 2];
+        for (i, c) in self.companions.iter().enumerate() {
+            s[i] = c.map_or(0.0, |c| c.per_carrier);
+        }
+        s
     }
 
     /// Every rate with a law worked out for `water` at time `t` (s, UTC);
@@ -454,13 +523,7 @@ impl Weathering {
             return;
         }
         let kc = self.rate();
-        let mut s = self.along.unwrap_or_else(|| {
-            let mut s = [0.0; COMPANIONS + 1];
-            for (i, c) in self.companions.iter().enumerate() {
-                s[i] = c.map_or(0.0, |c| c.per_carrier);
-            }
-            s
-        });
+        let mut s = self.along.unwrap_or_else(|| self.released_shares());
         if let Some(ka) = self.reaeration {
             let grow = (kc * dt).exp();
             let mut d = s[COMPANIONS] * (-(ka - kc) * dt).exp();
@@ -499,6 +562,7 @@ impl Weathering {
                     .flatten()
                     .map_or(0.0, |c| c.per_carrier),
                 Part::Deficit => self.held_share(part, t),
+                Part::Emulsion => 0.0,
             };
         };
         match part {
@@ -517,6 +581,10 @@ impl Weathering {
                     0.0
                 }
             }
+            Part::Emulsion => {
+                let y = s[COMPANIONS + 1].clamp(0.0, 0.99);
+                y / (1.0 - y)
+            }
         }
     }
 
@@ -529,6 +597,7 @@ impl Weathering {
         let kc = self.rate();
         match part {
             Part::Carrier | Part::Dissolved => 1.0,
+            Part::Emulsion => 0.0,
             Part::Companion(i) => self
                 .companions
                 .get(i)
@@ -1093,6 +1162,59 @@ mod tests {
         let keh: f64 = (0.77 + 0.06 * 20.0) * 2.0;
         assert!(close(lit - 0.8, 24.0 * MANCINI_LIGHT * i0 * (1.0 - (-keh).exp()) / keh, 1e-9));
         assert!(lit > 0.8);
+    }
+
+    #[test]
+    fn an_oil_takes_up_water_by_mackays_law_after_its_onset() {
+        // The closed form: Y_max - Y_max e^(-C2 (W+1)^2 t / Y_max) from none.
+        let y = emulsify(0.0, 0.73, 5.0, 3_600.0);
+        let want = 0.73 * (1.0 - (-EMULSION_RATE * 36.0 * 3_600.0 / 0.73).exp());
+        assert!(close(y, want, 1e-12));
+        // In steps it is the same.
+        let mut z = 0.0;
+        for _ in 0..60 {
+            z = emulsify(z, 0.73, 5.0, 60.0);
+        }
+        assert!(close(z, y, 1e-12));
+        // Calm water takes it up 36 times slower at first; never past Y_max.
+        assert!(emulsify(0.0, 0.73, 0.0, 3_600.0) < y);
+        assert!(emulsify(0.0, 0.73, 20.0, 1e7) <= 0.73);
+        // A parcel starts once its onset has evaporated, and shows its water as m3 per m3 of oil.
+        let ev = Evaporation {
+            law: EvaporationLaw::Logarithmic,
+            a: 2.86,
+            b: 0.045,
+            temperature: 15.0,
+            most: 1.0,
+        };
+        let mut w = Weathering {
+            evaporation: Some(ev),
+            emulsion: Some(Emulsion {
+                onset: 0.305,
+                y_max: 0.73,
+            }),
+            ..Weathering::default()
+        }
+        .released_at(0.0);
+        let onset = ev.age_at(0.305);
+        let windy = Water {
+            wind: 8.0,
+            ..Water::UNKNOWN
+        };
+        let mut t = 0.0;
+        while t + 600.0 <= onset {
+            w.advance(1.0, t, 600.0, &windy);
+            t += 600.0;
+        }
+        assert!(close(w.share(Part::Emulsion, t), 0.0, 0.0));
+        let end = onset + 2.0 * 3_600.0;
+        while t < end {
+            let dt = (end - t).min(600.0);
+            w.advance(1.0, t, dt, &windy);
+            t += dt;
+        }
+        let y = emulsify(0.0, 0.73, 8.0, 2.0 * 3_600.0);
+        assert!(close(w.share(Part::Emulsion, t), y / (1.0 - y), 1e-9));
     }
 
     #[test]

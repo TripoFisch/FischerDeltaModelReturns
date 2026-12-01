@@ -333,8 +333,9 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                         "crates/fdmr-math decay.rs")],
         # A released substance's weathering (#32): crates/fdmr-math fate.rs, its numbers in substances/.
         "rates-with-temperature": [Maths("theta-correction",
-                                         "A substance's first-order rates at the water's temperature where it is released, "
-                                         "k20 theta^(T - 20), held as it travels",
+                                         "A substance's first-order rates at the water's temperature, k20 theta^(T - 20), "
+                                         "worked out again where each parcel is as it travels (#137), and held where the "
+                                         "water there is not known",
                                          "Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)",
                                          "crates/fdmr-math fate.rs arrhenius, ui/src/compute worker.ts substanceFor")],
         "evaporation": [Maths("fingas-empirical",
@@ -346,7 +347,8 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
         "oxygen-demand": [Maths("streeter-phelps-with-companions",
                                 "A sewage's oxygen demand broken down at first order; its ammonia and bacteria carried with it, "
                                 "each lost at its own rate; the oxygen deficit their breakdown leaves, restored by the air: each "
-                                "a share of the carrier by age alone, so one parcel carries them all",
+                                "a share of the carrier, taken on step by step at the rates where the parcel is (each step "
+                                "Streeter-Phelps's closed form), so one parcel carries them all",
                                 "Streeter-Phelps, Chapra 1997 Lectures 19-21 (ref:chapra1997); 4.57 g O2 per g N nitrified "
                                 "(ref:bowie1985, p. 159)",
                                 "crates/fdmr-math fate.rs Weathering::share, sag")],
@@ -356,11 +358,24 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                              "O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 "
                              "(ref:bowie1985, p. 126)",
                              "crates/fdmr-math fate.rs reaeration")],
-        "bacteria-die-off": [Maths("mancini-dark",
-                                   "Faecal bacteria die-off, (0.8 + 0.006 % seawater) 1.07^(T - 20) per day: in the dark, as "
-                                   "the light term needs the water's light extinction, which no region gives yet",
-                                   "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
-                                   "crates/fdmr-math fate.rs bacteria_die_off")],
+        "bacteria-die-off": [Maths("mancini-with-sunlight",
+                                   "Faecal bacteria die-off, (0.8 + 0.006 % seawater) 1.07^(T - 20) per day, plus sunlight's "
+                                   "share, k_l I0 (1 - e^(-ke H)) / (ke H), worked out along each parcel's path (#137): I0 the "
+                                   "clear-sky sunlight at that moment, ke the light's extinction from the suspended sediment "
+                                   "there (the region's fit, ke = a + b SSC); in the dark where the region gives no light or "
+                                   "the sediment is not known",
+                                   "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eqs. 8-10 and 8-13 and Table "
+                                   "8-7, k_l 0.042 cm2/cal (ref:bowie1985); FAO-56 clear-sky sunlight (ref:allen1998fao56); "
+                                   "San Francisco Bay's extinction, ke = 0.77 + 0.06 SPM (Cloern 1987, ref:cloern1987)",
+                                   "crates/fdmr-math fate.rs bacteria_die_off, clear_sky_shortwave, Weathering::retune")],
+        "emulsification": [Maths("mackay-water-uptake",
+                                 "An oil's emulsion: once the share of it evaporated reaches its onset (its ADIOS record), it "
+                                 "takes up water at dY/dt = C2 (W + 1)^2 (1 - Y / Y_max), W the wind at 10 m where the parcel "
+                                 "floats (calm where not known), C2 1.6e-6 /s, Y_max the oil's own; a change of the slick's "
+                                 "volume, not of where its oil goes",
+                                 "Mackay et al. 1979, as MEDSLIK-II gives it (De Dominicis et al. 2013, ref:dedominicis2013, "
+                                 "eq. B15 and Table 2); onset and Y_max from NOAA's ADIOS Oil Database (ref:adios_ec00507)",
+                                 "crates/fdmr-math fate.rs emulsify, Weathering::emulsify")],
         "partition-by-organic-carbon": [Maths("koc-foc",
                                               "A pesticide's partition coefficient from its organic-carbon one: Kd = Koc foc, "
                                               "with foc the organic share of the suspended mud",
@@ -374,8 +389,12 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                "against its criterion",
                                "Mercury: EPA's trophic level 4 factor for dissolved methylmercury and its 0.3 mg/kg criterion "
                                "(ref:epa2001mehg), the share methylated and any stricter objective the region's; "
-                               "copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish "
-                               "benchmarks (ref:epa_opp_benchmarks)",
+                               "selenium (#135): up the food web, the product of the region's links (the Bay's: Presser and "
+                               "Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North "
+                               "Bay TMDL's target (ref:sfbrwqcb2015se); PFOS and PFOA: EPA's 2024 median field factors and "
+                               "tissue and water criteria (ref:epa2024pfos, ref:epa2024pfoa); copper, zinc and cadmium: "
+                               "EPA's chronic criteria (ref:epa2002criteria, ref:epa_nrwqc_aquatic, ref:epa2016cd); "
+                               "pesticides: EPA's chronic fish benchmarks (ref:epa_opp_benchmarks)",
                                "ui/src/compute worker.ts riskAt, crates/fdmr-compute element_concentration")],
         "cleanup": [Maths("boom-and-skimmers",
                           "A containment boom holds a floating release where it is made while the current there stays below "
@@ -649,7 +668,11 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-compute/src/network/banks.rs::a_rougher_bank_mixes_faster_by_its_share_of_the_wetted_perimeter",
         "python/tests/test_banks.py::test_a_channel_takes_the_bank_type_along_most_of_it",
     ),
-    "theta-correction": ("crates/fdmr-math/src/fate.rs::rates_with_temperature",),
+    "theta-correction": (
+        "crates/fdmr-math/src/fate.rs::rates_with_temperature",
+        "crates/fdmr-math/src/fate.rs::rates_follow_the_water_along_the_path",
+        "crates/fdmr-compute/src/network/banks.rs::rates_follow_the_channels_temperature",
+    ),
     "fingas-empirical": (
         "crates/fdmr-math/src/fate.rs::evaporation_follows_fingas_logarithmic_law",
         "crates/fdmr-math/src/fate.rs::evaporation_in_steps_adds_up_to_fingas",
@@ -657,9 +680,15 @@ CHECKS: dict[str, tuple[str, ...]] = {
     "streeter-phelps-with-companions": (
         "crates/fdmr-math/src/fate.rs::the_sag_is_streeter_phelps",
         "crates/fdmr-math/src/fate.rs::a_companion_follows_its_own_rate",
+        "crates/fdmr-math/src/fate.rs::carried_step_by_step_with_held_rates_is_the_closed_form",
     ),
     "oconnor-dobbins": ("crates/fdmr-math/src/fate.rs::rates_with_temperature",),
-    "mancini-dark": ("crates/fdmr-math/src/fate.rs::bacteria_die_faster_in_salt_warmth_and_light",),
+    "mancini-with-sunlight": (
+        "crates/fdmr-math/src/fate.rs::bacteria_die_faster_in_salt_warmth_and_light",
+        "crates/fdmr-math/src/fate.rs::bacteria_die_faster_in_the_sun_along_the_path",
+        "crates/fdmr-math/src/fate.rs::clear_sky_sunlight_by_fao56",
+    ),
+    "mackay-water-uptake": ("crates/fdmr-math/src/fate.rs::an_oil_takes_up_water_by_mackays_law_after_its_onset",),
     "apha-fresh-water": ("crates/fdmr-math/src/fate.rs::oxygen_saturation_textbook_values",),
     "areal-first-order": (
         "crates/fdmr-math/src/fate.rs::uptake_is_the_areal_rate_over_the_depth",
@@ -723,38 +752,47 @@ CANDIDATES: tuple[Candidate, ...] = (
               "16 psu, where salinity follows place",
               "moderate to weak evidence; too little survey salinity to choose new scores", "#25"),
     Candidate("all", "emulsification", "adios2-water-uptake",
-              "when an oil starts to form an emulsion is in its ADIOS record (ANS: mesostable, 73% water, at 30.5% "
-              "evaporated, ref:adios_ec00507) and shown; NOAA's PyGNOME takes up water at 6 K U^2 / d_max (Lehr et al. 2002, "
-              "the code read, the paper not)",
-              "the rate law could not be read in a primary source; an emulsion changes the slick's volume, not where the "
-              "oil's mass goes", "#32"),
+              "NOAA's PyGNOME takes up water at 6 K0Y U^2 / d_max, K0Y 2.02e-6, d_max 1e-5 m, through the interfacial "
+              "area (Lehr et al. 2002, the code read, the paper not); Mackay's law is registered instead",
+              "Lehr et al. 2002 could not be read (closed access), so its constants are not sourced", "#137"),
     Candidate("all", "dissolution", "aromatics-mass-transfer",
               "under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's "
-              "dissolution is 'partially implemented ... not thoroughly validated'",
-              "too small a share to change the balance, and no validated law", "#32"),
+              "dissolution is 'partially implemented ... not thoroughly validated', and NOAA's own notes restate Cohen, Mackay "
+              "and Shiu 1980's law unchecked; MEDSLIK-II has no dissolution term (ref:dedominicis2013)",
+              "too small a share to change the balance, and no validated law with constants could be read (Cohen et al. "
+              "1980 and Riazi and Edalat 1996 are closed access)", "#137"),
     Candidate("1d-tidal-network", "stranding", "shore-holding-capacity",
-              "how much oil a metre of shore holds, by shore type and oil viscosity (Gundlach 1987, ref:gundlach1987, in "
-              "Etkin et al. 2007 Tables 4-6, ref:etkin2007)",
-              "a bank takes all the oil that meets it for now; capping it needs each bank's length and its intertidal width", "#32"),
+              "how much oil a square metre of shore holds by shore type and viscosity class (Gundlach 1987, ref:gundlach1987, "
+              "in Etkin et al. 2007 Table 6, ref:etkin2007): marsh 0.006 / 0.030 / 0.040 m3/m2 for light (under 30 cS), "
+              "medium and heavy oils, sand 0.004 / 0.017 / 0.025, tidal flat 0.003 / 0.006 / 0.010; applied over the band "
+              "the tide covers, its width from the tide's range over the shore's slope (p. 15). The only widths given are "
+              "Gundlach's for a 4 m tide and 1 m swash (Table O3: marsh 10 m, tidal flat 20 m, sand 90 + 22 m)",
+              "a bank takes all the oil that meets it for now: no Delta bank's slope or oiled band is published, Gundlach's "
+              "widths are for a 4 m tide (the Delta's is about 1 m), and the oils' viscosities at the water's temperature "
+              "were not read, so neither the band nor the class is sourced", "#137"),
     Candidate("1d-tidal-network", "uptake-by-place", "bed-denitrification",
               "the Delta's sediments denitrify 0.6-1.0 mmol N/m2/d (Cornwell, Glibert and Owens 2014, Estuaries and Coasts "
-              "37, 1120-1133, by N2/Ar; Mildred Island among the sites)",
-              "a flux on all the nitrate in the water, not a first-order rate on a release's share of it", "#32"),
+              "37, 1120-1133, by N2/Ar; Mildred Island among the sites); in March 2012, at 40-43 umol/L of nitrate, nitrate "
+              "went into the flooded islands' beds at about 13-120 umol/m2/h (their Fig. 3, read off the bars), a transfer "
+              "of about 0.04-0.07 m/d (our calculation); in September the beds gave nitrate out",
+              "the transfer comes from one season's bars read off a figure, and in the other season the beds were a source: "
+              "not a rate to put on a release's nitrate", "#136"),
     Candidate("all", "partition", "phosphate-kd",
               "exchangeable phosphate's partition on French coastal sediments ranges 30-3,800 L/kg (Andrieux-Loyer and "
-              "Aminot 2023, ECSS 281, 108218)",
-              "no Bay-Delta value: two orders of magnitude apart", "#32"),
+              "Aminot 2023, ECSS 281, 108218); searched again for the Bay, Suisun, the Delta, the Columbia and the "
+              "Rhine-Meuse (#136): no Kd, isotherm or EPC0 found",
+              "no value for any of the model's estuaries: the one found spans two orders of magnitude", "#136"),
     Candidate("1d-tidal-network", "pool-settling", "burial-by-accretion",
               "Delta marsh peat accretes 0.03-0.49 cm/yr over millennia (Drexler et al. 2009); Richardson Bay 0.89 cm/yr over "
               "a 33 cm mixed layer (Fuller et al. 1999)",
               "no accretion rate for the Delta's flooded islands or forebays", "#32"),
     Candidate("all", "risk-to-fish", "uptake-kinetics",
-              "a fish's uptake and loss rates (a one-compartment model) by substance and species",
-              "none found for the forecast's sturgeon; the steady-state factor gives the most a fish would reach", "#32"),
-    Candidate("all", "bacteria-die-off", "mancini-light",
-              "sunlight's share of die-off, k_l = 0.042 cm2/cal for faecal coliform (ref:bowie1985, Table 8-7), over the "
-              "depth by the light's extinction",
-              "no region gives the water's light extinction yet", "#32"),
+              "a fish's uptake and loss rates (a one-compartment model) by substance and species; for selenium the "
+              "Bay's clams lose it at 0.025/d (Schlekat et al. 2002, as the North Bay TMDL gives it, ref:sfbrwqcb2015se, "
+              "Table 6), and fish take several months to come to steady state in flowing water (ref:epa2016se, p. xvi)",
+              "no loss rate for a sturgeon was found for selenium, mercury or PFAS (#135: the UC Davis feeding studies give "
+              "single-dose compartment rates in hours, not a whole-body rate); the steady-state factor gives the most a fish "
+              "would reach", "#135"),
     Candidate("fishing", "white-sturgeon", "run-cue-40-m3s",
               "FDMR's reading of Schaffter 1997 and Heublein et al. 2017",
               "not calibrated: the size and the day-over-day timescale are a reading", "#25"),

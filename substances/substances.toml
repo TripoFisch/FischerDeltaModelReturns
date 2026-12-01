@@ -30,6 +30,14 @@ note = "the reference temperature of the published rates, so none is corrected f
 # a spill's volume dissolves (ref:noaa2002fate, p. 12). The rest stays afloat,
 # evaporates or strands.
 #
+# Emulsion (#137): once an oil that forms one has evaporated its record's
+# onset, it takes up water by Mackay's law, dY/dt = C2 (W + 1)^2 (1 - Y /
+# Y_max), W the wind at 10 m where the parcel floats, C2 1.6e-6 /s (Mackay
+# et al. 1979 as MEDSLIK-II gives it, ref:dedominicis2013), up to its
+# record's Y_max. Where the wind is not known (the Delta's channels) it is
+# taken as calm, the slowest it can be. The water changes the slick's
+# volume, not where its oil goes.
+#
 # Stranding, by bank type: a floating parcel that meets a typed bank strands
 # there (stick 1: oil meeting a shore is held, up to the shore's holding
 # capacity, Gundlach 1987, ref:gundlach1987, as Etkin et al. 2007 give it,
@@ -120,15 +128,29 @@ sources = ["ref:adios_ad02153", "ref:fingas2013"]
 # Its ammonia is nitrified at 4.57 g of oxygen per g N (p. 159), theta 1.085
 # (Table 3-20). The air restores the oxygen at O'Connor and Dobbins's rate
 # (QUAL2K eq. 156, ref:chapra2008qual2k), theta 1.024 (Bowie et al. p. 126).
-# Bacteria die off by Mancini's law in the dark (ref:mancini1978): sunlight
-# speeds it up, but its term needs the water's light extinction, which no
-# region gives yet.
+# Bacteria die off by Mancini's law (ref:mancini1978), faster in salt water,
+# warmth and sunlight.
 #
-# Two numbers are choices within a published range, to be replaced by local
-# measurements: the nitrification rate, 0.75/d, the geometric middle of the
-# 0.1 to 5.7/d Bowie et al. list for rivers (Table 3-22, p. 172), and the
-# bacteria, 10^5 per 100 mL, the middle (in orders of magnitude) of the
-# medium-strength range.
+# Two numbers are measured (#137). The nitrification rate, 0.16/d at 20 C,
+# from the Sacramento River below the Sacramento Regional wastewater plant
+# (Parker et al. 2012, ref:parker2012nh4: 4.0 umol N/L/d at 40 umol/L of
+# ammonium at 14.2 C, 0.10/d, taken to 20 C by theta 1.085), within the 0.1
+# to 5.7/d Bowie et al. list for rivers (Table 3-22, p. 172); the same reach
+# measured year-round gives less, about 0.01 to 0.04/d (O'Donnell 2014,
+# ref:odonnell2014: 0.026-0.045 mg N/L/d at 1.2-2.4 mg N/L), so this is the
+# faster of the local measurements. And the bacteria, 10^6 faecal coliform
+# per 100 mL, as measured in untreated wastewater at six plants in Arizona,
+# California and Florida (Harwood et al. 2005, ref:harwood2005), the low end
+# of EPA's 10^6 to 10^9 for untreated wastewater (ref:epa2004cso, Table
+# 4.1). Until #137 they were the middle of the published ranges, 0.75/d and
+# 10^5 per 100 mL.
+#
+# Sunlight (#137): where the region gives the light ([substances.light] in
+# its places.toml: where the sun is, and how the water's suspended sediment
+# takes the light away), the bacteria die faster in it by Mancini's light
+# term, worked out along each parcel's path from the clear-sky sunlight at
+# that moment (FAO-56, ref:allen1998fao56) and the sediment where the parcel
+# is; at night, in the dark.
 
 [[substance]]
 id = "ifo-180"
@@ -175,7 +197,7 @@ kind = "sewage"
 note = "Untreated domestic sewage of medium strength, as from an overflow or a broken main."
 amount = { unit = "m3", default = 1000.0 }
 floats = false
-sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978"]
+sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978", "ref:parker2012nh4", "ref:harwood2005"]
 
 [substance.carrier]
 id = "cbod"
@@ -190,14 +212,14 @@ id = "ammonia"
 name = "Ammonia (as N)"
 mg_l = { value = 25.0, source = "ref:rossman2016" }
 law = "first-order"
-k20_per_day = { value = 0.75, source = "ref:bowie1985", note = "the geometric middle of the 0.1-5.7/d range for rivers (Table 3-22): a choice to replace with a local rate" }
+k20_per_day = { value = 0.16, source = "ref:parker2012nh4", note = "measured in the Sacramento River below Sacramento: 4.0 umol N/L/d at 40 umol/L of ammonium at 14.2 C, 0.10/d, taken to 20 C by theta 1.085 (our calculation)" }
 theta = { value = 1.085, source = "ref:bowie1985" }
 oxygen = { value = 4.57, source = "ref:bowie1985" }
 
 [[substance.companion]]
 id = "bacteria"
 name = "Faecal coliform bacteria"
-per_100ml = { value = 1.0e5, source = "ref:rossman2016", note = "the middle, in orders of magnitude, of the medium-strength range 10^4 to 10^6" }
+per_100ml = { value = 1.0e6, source = "ref:harwood2005", note = "measured in untreated wastewater at six plants in Arizona, California and Florida; the low end of EPA's 10^6 to 10^9 (ref:epa2004cso)" }
 law = "bacteria"
 
 [substance.reaeration]
@@ -306,9 +328,124 @@ kd = { value = 199_526.0, source = "ref:allison2005" }  # 10^5.3 L/kg, mercury(I
 sources = ["ref:allison2005", "ref:epa2001mehg"]
 
 [substance.risk.tissue]
+needs_share = true  # the region gives the share methylated (its places.toml)
 factor_l_kg = { value = 2.7e6, source = "ref:epa2001mehg" }
 criterion_mg_kg = { value = 0.3, source = "ref:epa2001mehg" }
 what = "methylmercury in a large fish (trophic level 4) living long in this water: the most it would reach, against EPA's criterion"
+
+# Zinc and cadmium (#135), as from mines' acid drainage: their partition
+# coefficients on suspended matter (ref:allison2005, Table 5, the median of
+# the literature's log10 Kd) and EPA's chronic criteria for the dissolved
+# metal in fresh water at a hardness of 100 mg/L (ref:epa_nrwqc_aquatic;
+# cadmium's 2016 chronic value was vacated in 2023, so its 2001 value,
+# ref:epa2016cd, Table 1). Neither builds up in fish as mercury and selenium
+# do: their risk is the water's.
+
+[[substance]]
+id = "zinc"
+name = "Zinc"
+kind = "metal"
+note = "From mines' acid drainage, galvanised metal and tyres. It sticks to the mud."
+amount = { unit = "kg", default = 10.0 }
+floats = false
+kd = { value = 125_893.0, source = "ref:allison2005" }  # 10^5.1 L/kg
+sources = ["ref:allison2005", "ref:epa_nrwqc_aquatic"]
+
+[substance.risk.water]
+criterion_ug_l = { value = 120.0, source = "ref:epa_nrwqc_aquatic" }
+what = "EPA's chronic criterion for dissolved zinc in fresh water at a hardness of 100 mg/L (81 µg/L in salt water)"
+
+[[substance]]
+id = "cadmium"
+name = "Cadmium"
+kind = "metal"
+note = "From mines' acid drainage and phosphate fertilizer. It sticks to the mud; very toxic to fish in small amounts."
+amount = { unit = "kg", default = 1.0 }
+floats = false
+kd = { value = 100_000.0, source = "ref:allison2005" }  # 10^5.0 L/kg
+sources = ["ref:allison2005", "ref:epa2016cd"]
+
+[substance.risk.water]
+criterion_ug_l = { value = 0.25, source = "ref:epa2016cd" }
+what = "EPA's chronic criterion for dissolved cadmium in fresh water at a hardness of 100 mg/L (2001; 7.9 µg/L in salt water)"
+
+# Acid mine drainage, as from Iron Mountain Mine's Richmond portal above
+# Keswick on the Sacramento: its 1983-1990 means, 250 mg/L of copper, 1,599
+# of zinc and 11.9 of cadmium, at pH 0.78 (ref:epa1992ironmtn, Table 2-5).
+# The parcels carry its cadmium, the metal furthest over its criterion for
+# what the drainage holds; its zinc and copper ride with them in the
+# drainage's proportions (their partition coefficients are within 0.4 log
+# units of cadmium's, ref:allison2005), and none of them breaks down. Its
+# risk is its cadmium's in the water. The acid is not modelled.
+
+[[substance]]
+id = "mine-drainage"
+name = "Acid mine drainage (Iron Mountain)"
+kind = "metal"
+note = "Acid water draining an old copper and zinc mine, as Iron Mountain's into the upper Sacramento: it carries cadmium, zinc and copper."
+amount = { unit = "m3", default = 380.0 }  # about a day of the Richmond portal's mean flow, 70 gpm
+floats = false
+kd = { value = 100_000.0, source = "ref:allison2005" }
+sources = ["ref:epa1992ironmtn", "ref:allison2005", "ref:epa2016cd"]
+
+[substance.carrier]
+id = "cadmium"
+name = "Cadmium"
+mg_l = { value = 11.9, source = "ref:epa1992ironmtn" }
+
+[[substance.companion]]
+id = "zinc"
+name = "Zinc"
+mg_l = { value = 1599.0, source = "ref:epa1992ironmtn" }
+law = "first-order"
+k20_per_day = { value = 0.0, source = "ref:allison2005", note = "a metal does not break down" }
+theta = { value = 1.0, source = "ref:allison2005" }
+oxygen = { value = 0.0, source = "ref:allison2005" }
+
+[[substance.companion]]
+id = "copper"
+name = "Copper"
+mg_l = { value = 250.1, source = "ref:epa1992ironmtn" }
+law = "first-order"
+k20_per_day = { value = 0.0, source = "ref:allison2005", note = "a metal does not break down" }
+theta = { value = 1.0, source = "ref:allison2005" }
+oxygen = { value = 0.0, source = "ref:allison2005" }
+
+[substance.risk.water]
+criterion_ug_l = { value = 0.25, source = "ref:epa2016cd" }
+what = "its cadmium against EPA's chronic criterion for dissolved cadmium in fresh water at a hardness of 100 mg/L"
+
+# Selenium (#135) washes off farmland drained to the rivers (the San Joaquin's
+# especially) and from refineries. Most of it stays dissolved (particulate
+# selenium is about 10% of the total in the North Bay, ref:sfbrwqcb2015se,
+# p. 11), so it is carried dissolved, and it does not break down. Its risk is
+# up the food web: the plankton and the mud take it up from the water (a
+# particulate-to-dissolved Kd), the clams and crustaceans that eat them hold
+# more again, and the fish that eat those more still, each link a trophic
+# transfer factor (Presser and Luoma 2013, ref:presser2013se, eq. 10). Every
+# link depends on the place: the region gives the chain
+# ([substances.risk.selenium] in its places.toml); where it gives none, no
+# tissue estimate is made. Against EPA's criterion for a fish's whole body,
+# 8.5 mg/kg dry weight, and its water's against EPA's 3.1 µg/L for flowing
+# water (ref:epa2016se, Table 1); a region may give stricter local ones.
+
+[[substance]]
+id = "selenium"
+name = "Selenium"
+kind = "metal"
+note = "From farmland drainage and refineries. Mostly dissolved; it builds up through clams into the sturgeon that eat them."
+amount = { unit = "kg", default = 10.0 }
+floats = false
+sources = ["ref:presser2013se", "ref:epa2016se"]
+
+[substance.risk.tissue]
+needs_share = true  # the region gives the food-web chain (its places.toml)
+criterion_mg_kg = { value = 8.5, source = "ref:epa2016se" }
+what = "selenium in a fish's whole body (dry weight) living long here, up the food web: the most it would reach, against EPA's criterion"
+
+[substance.risk.water]
+criterion_ug_l = { value = 3.1, source = "ref:epa2016se" }
+what = "EPA's criterion for dissolved selenium in flowing fresh water (a 30-day mean)"
 
 # ---------------------------------------------------------------- pesticides
 # A pesticide sticks to the mud's organic carbon: Kd = Koc foc, with Koc the
@@ -353,3 +490,87 @@ half_life_days = { value = 36.5, source = "ref:ppdb_chlorpyrifos" }
 [substance.risk.water]
 criterion_ug_l = { value = 0.57, source = "ref:epa_opp_benchmarks" }
 what = "EPA's chronic benchmark for freshwater fish"
+
+# ---------------------------------------------------------------- PFAS
+# PFOS and PFOA (#135), the "forever chemicals" of firefighting foam,
+# plating and stain-proofing. Neither breaks down in water: no hydrolysis,
+# photolysis or biodegradation is known (ref:oecd2002pfos, p. 8, a
+# hydrolysis half-life over 41 years; ref:epa2024pfoa, p. 19). Each sticks
+# to the mud's organic carbon a little (Kd = Koc foc, its log Koc from
+# Higgins and Luthy 2006 as EPA gives it, ref:epa2024pfos and ref:epa2024pfoa,
+# Table 1-4), so most of it is carried dissolved. Each builds up in fish: a
+# fish's whole body holds its field bioaccumulation factor times the water
+# (EPA's median for fish whole bodies, Table 3-11), against EPA's 2024
+# tissue criterion; and the water against EPA's chronic criterion (Table
+# Ex-1). Both are for fresh water: EPA gives no chronic value for salt water.
+
+[[substance]]
+id = "pfos"
+name = "PFOS (perfluorooctane sulfonate)"
+kind = "pfas"
+note = "A \"forever chemical\" from old firefighting foam, plating and stain-proofing. It never breaks down and builds up in fish."
+amount = { unit = "kg", default = 1.0 }
+floats = false
+koc = { value = 371.5, source = "ref:epa2024pfos" }  # 10^2.57 L/kg
+sources = ["ref:epa2024pfos", "ref:oecd2002pfos"]
+
+[substance.risk.tissue]
+factor_l_kg = { value = 5905.0, source = "ref:epa2024pfos" }
+criterion_mg_kg = { value = 0.201, source = "ref:epa2024pfos" }
+what = "PFOS in a fish's whole body (wet weight) living long in this water, at EPA's median field factor: the most it would reach, against EPA's tissue criterion"
+
+[substance.risk.water]
+criterion_ug_l = { value = 0.25, source = "ref:epa2024pfos" }
+what = "EPA's chronic criterion for PFOS in fresh water (2024)"
+
+[[substance]]
+id = "pfoa"
+name = "PFOA (perfluorooctanoic acid)"
+kind = "pfas"
+note = "A \"forever chemical\" from making non-stick and stain-proof coatings. It never breaks down; it builds up in fish less than PFOS."
+amount = { unit = "kg", default = 1.0 }
+floats = false
+koc = { value = 114.8, source = "ref:epa2024pfoa" }  # 10^2.06 L/kg
+sources = ["ref:epa2024pfoa"]
+
+[substance.risk.tissue]
+factor_l_kg = { value = 219.0, source = "ref:epa2024pfoa" }
+criterion_mg_kg = { value = 6.49, source = "ref:epa2024pfoa" }
+what = "PFOA in a fish's whole body (wet weight) living long in this water, at EPA's median field factor: the most it would reach, against EPA's tissue criterion"
+
+[substance.risk.water]
+criterion_ug_l = { value = 100.0, source = "ref:epa2024pfoa" }
+what = "EPA's chronic criterion for PFOA in fresh water (2024)"
+
+# Firefighting foam (#135): a legacy aqueous film-forming foam (AFFF)
+# concentrate, as 3M made until about 2002 and as still lies in stores and
+# under old fire-training grounds. Archived 3M concentrates held 4.9 to 11.4
+# g/L of PFOS (ref:houtz2013afff, p. 53); here the geometric middle, 7.47
+# g/L, a choice within that range. The amount is the concentrate spilled
+# (it is sprayed as 3 or 6 parts in 100 of water). Its parcels carry the
+# PFOS, as PFOS above; the foam's other PFAS (PFHxS, about a tenth as much)
+# are not followed.
+
+[[substance]]
+id = "afff"
+name = "Firefighting foam (legacy AFFF)"
+kind = "pfas"
+note = "Old firefighting foam concentrate, from a spill or fire-training runoff: its PFOS never breaks down and builds up in fish."
+amount = { unit = "m3", default = 0.2 }  # a 55-gallon drum of concentrate
+floats = false
+koc = { value = 371.5, source = "ref:epa2024pfos" }
+sources = ["ref:houtz2013afff", "ref:epa2024pfos", "ref:oecd2002pfos"]
+
+[substance.carrier]
+id = "pfos"
+name = "PFOS"
+mg_l = { value = 7470.0, source = "ref:houtz2013afff" }
+
+[substance.risk.tissue]
+factor_l_kg = { value = 5905.0, source = "ref:epa2024pfos" }
+criterion_mg_kg = { value = 0.201, source = "ref:epa2024pfos" }
+what = "its PFOS in a fish's whole body (wet weight) living long in this water, at EPA's median field factor: the most it would reach, against EPA's tissue criterion"
+
+[substance.risk.water]
+criterion_ug_l = { value = 0.25, source = "ref:epa2024pfos" }
+what = "EPA's chronic criterion for PFOS in fresh water (2024)"

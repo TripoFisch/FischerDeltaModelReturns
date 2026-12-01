@@ -13,6 +13,20 @@ foc = { value = 0.0206, source = "ref:usgs_freeport_poc" }
 # port area, which the Bay is to Antioch (33 CFR 154.1020, 154.1045(f)).
 skim_delay_h = { value = 6.0, source = "ref:cfr33part154" }
 
+# Sunlight on a sewage's bacteria (#137): the sun reckoned at Suisun Bay
+# (38.05 N, 122.0 W; across the region the sun's angle changes by under a
+# degree), under a clear sky, the most light there can be, as no cloud is
+# published to the viewer; and the light's extinction in the water from its
+# suspended sediment, Cloern's fit over San Francisco Bay, kT = 0.77 + 0.06
+# SPM (1/m, SPM in mg/L; ref:cloern1987, Fig. 2), applied in the Delta's
+# channels too, where the sediment run gives the mud. Where it gives none (the
+# Bay's mesh, the rivers), the bacteria die in the dark.
+[substances.light]
+lat = 38.05
+lon = -122.0
+ke0 = { value = 0.77, source = "ref:cloern1987" }
+ke_per_ssc = { value = 0.06, source = "ref:cloern1987" }
+
 # Mercury: about 2% of the mercury carried into the Delta is methylated
 # (ref:cvrwqcb2010hgstaff, p. 7); the Delta's objective for methylmercury in
 # trophic level 4 fish 150-500 mm long is 0.24 mg/kg (ref:cvrwqcb2010hg).
@@ -20,6 +34,26 @@ skim_delay_h = { value = 6.0, source = "ref:cfr33part154" }
 water_share = { value = 0.02, source = "ref:cvrwqcb2010hgstaff" }
 criterion_mg_kg = { value = 0.24, source = "ref:cvrwqcb2010hg" }
 what = "methylmercury in a large fish (trophic level 4) living long in this water, at 2% of the mercury methylated: the most it would reach, against the Delta's objective"
+
+# Selenium (#135): up the Bay's food web to a white sturgeon, Presser and
+# Luoma's chain (ref:presser2013se, eq. 10 and Table 1): the Bay's average
+# particulate-to-dissolved Kd, a diet of half clams (Corbula amurensis) and
+# half crustaceans, and the sturgeon's own transfer factor. Their Table 2
+# gives 0.202 µg/L allowed for 8 µg/g in the fish by this chain. The North
+# Bay TMDL's own translation (40% clams at 8, 60% crustaceans at 1.3, fish
+# 1.1) holds about a third as much per µg/L (ref:sfbrwqcb2015se, Table 7);
+# the chain here is the one fitted to sturgeon. The objectives are the North
+# Bay TMDL's targets: 8.0 µg/g whole body dry weight, 0.5 µg/L dissolved
+# (ref:sfbrwqcb2015se, Table 5).
+[substances.risk.selenium]
+chain = [
+  { value = 3317.0, source = "ref:presser2013se", what = "particulate over dissolved, L/kg (the Bay's average)" },
+  { value = 9.2, source = "ref:presser2013se", what = "particles to prey (half clams, half crustaceans)" },
+  { value = 1.3, source = "ref:presser2013se", what = "prey to white sturgeon" },
+]
+criterion_mg_kg = { value = 8.0, source = "ref:sfbrwqcb2015se" }
+criterion_ug_l = { value = 0.5, source = "ref:sfbrwqcb2015se" }
+what = "selenium in a white sturgeon's whole body (dry weight) living long here, up the Bay's food web: the most it would reach, against the North Bay TMDL's target"
 
 [delta]
 channels = "channel"

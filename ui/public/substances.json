@@ -136,6 +136,13 @@
      "unit": "kg",
      "engine": 0,
      "display": 1.0
+    },
+    {
+     "id": "emulsion",
+     "name": "Water in its emulsion",
+     "unit": "m3",
+     "engine": 6,
+     "display": 1.154335
     }
    ],
    "sources": [
@@ -405,13 +412,13 @@
      "id": "ammonia",
      "per_l": 2.4999999999999998e-05,
      "law": "first-order",
-     "k20_per_day": 0.75,
+     "k20_per_day": 0.16,
      "theta": 1.085,
      "oxygen": 4.57
     },
     {
      "id": "bacteria",
-     "per_l": 1000000.0,
+     "per_l": 10000000.0,
      "law": "bacteria",
      "oxygen": 0.0
     }
@@ -453,7 +460,9 @@
     "ref:bowie1985",
     "ref:chapra1997",
     "ref:chapra2008qual2k",
-    "ref:mancini1978"
+    "ref:mancini1978",
+    "ref:parker2012nh4",
+    "ref:harwood2005"
    ],
    "carrier": {
     "id": "cbod",
@@ -630,6 +639,213 @@
    }
   },
   {
+   "id": "zinc",
+   "name": "Zinc",
+   "kind": "metal",
+   "note": "From mines' acid drainage, galvanised metal and tyres. It sticks to the mud.",
+   "amount": {
+    "unit": "kg",
+    "default": 10.0
+   },
+   "floats": false,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "zinc",
+     "name": "Zinc",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    },
+    {
+     "id": "dissolved",
+     "name": "Dissolved",
+     "unit": "kg",
+     "engine": 5,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:allison2005",
+    "ref:epa_nrwqc_aquatic"
+   ],
+   "kd_l_kg": 125893.0,
+   "risk": {
+    "water": {
+     "criterion_ug_l": 120.0,
+     "what": "EPA's chronic criterion for dissolved zinc in fresh water at a hardness of 100 mg/L (81 µg/L in salt water)"
+    }
+   },
+   "carrier": {
+    "id": "zinc",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "cadmium",
+   "name": "Cadmium",
+   "kind": "metal",
+   "note": "From mines' acid drainage and phosphate fertilizer. It sticks to the mud; very toxic to fish in small amounts.",
+   "amount": {
+    "unit": "kg",
+    "default": 1.0
+   },
+   "floats": false,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "cadmium",
+     "name": "Cadmium",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    },
+    {
+     "id": "dissolved",
+     "name": "Dissolved",
+     "unit": "kg",
+     "engine": 5,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:allison2005",
+    "ref:epa2016cd"
+   ],
+   "kd_l_kg": 100000.0,
+   "risk": {
+    "water": {
+     "criterion_ug_l": 0.25,
+     "what": "EPA's chronic criterion for dissolved cadmium in fresh water at a hardness of 100 mg/L (2001; 7.9 µg/L in salt water)"
+    }
+   },
+   "carrier": {
+    "id": "cadmium",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "mine-drainage",
+   "name": "Acid mine drainage (Iron Mountain)",
+   "kind": "metal",
+   "note": "Acid water draining an old copper and zinc mine, as Iron Mountain's into the upper Sacramento: it carries cadmium, zinc and copper.",
+   "amount": {
+    "unit": "m3",
+    "default": 380.0
+   },
+   "floats": false,
+   "companions": [
+    {
+     "id": "zinc",
+     "per_l": 0.001599,
+     "law": "first-order",
+     "k20_per_day": 0.0,
+     "theta": 1.0,
+     "oxygen": 0.0
+    },
+    {
+     "id": "copper",
+     "per_l": 0.0002501,
+     "law": "first-order",
+     "k20_per_day": 0.0,
+     "theta": 1.0,
+     "oxygen": 0.0
+    }
+   ],
+   "shores": {},
+   "parts": [
+    {
+     "id": "cadmium",
+     "name": "Cadmium",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    },
+    {
+     "id": "dissolved",
+     "name": "Dissolved",
+     "unit": "kg",
+     "engine": 5,
+     "display": 1.0
+    },
+    {
+     "id": "zinc",
+     "name": "Zinc",
+     "unit": "kg",
+     "engine": 1,
+     "display": 1.0
+    },
+    {
+     "id": "copper",
+     "name": "Copper",
+     "unit": "kg",
+     "engine": 2,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:epa1992ironmtn",
+    "ref:allison2005",
+    "ref:epa2016cd"
+   ],
+   "kd_l_kg": 100000.0,
+   "risk": {
+    "water": {
+     "criterion_ug_l": 0.25,
+     "what": "its cadmium against EPA's chronic criterion for dissolved cadmium in fresh water at a hardness of 100 mg/L"
+    }
+   },
+   "carrier": {
+    "id": "cadmium",
+    "oxygen": 0.0,
+    "mg_per_l": 11.9
+   }
+  },
+  {
+   "id": "selenium",
+   "name": "Selenium",
+   "kind": "metal",
+   "note": "From farmland drainage and refineries. Mostly dissolved; it builds up through clams into the sturgeon that eat them.",
+   "amount": {
+    "unit": "kg",
+    "default": 10.0
+   },
+   "floats": false,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "selenium",
+     "name": "Selenium",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:presser2013se",
+    "ref:epa2016se"
+   ],
+   "risk": {
+    "tissue": {
+     "factor_l_kg": 1.0,
+     "needs_share": true,
+     "criterion_mg_kg": 8.5,
+     "what": "selenium in a fish's whole body (dry weight) living long here, up the food web: the most it would reach, against EPA's criterion"
+    },
+    "water": {
+     "criterion_ug_l": 3.1,
+     "what": "EPA's criterion for dissolved selenium in flowing fresh water (a 30-day mean)"
+    }
+   },
+   "carrier": {
+    "id": "selenium",
+    "oxygen": 0.0
+   }
+  },
+  {
    "id": "bifenthrin",
    "name": "Bifenthrin (a pyrethroid insecticide)",
    "kind": "pesticide",
@@ -723,6 +939,157 @@
      "k20_per_day": 0.018990334,
      "theta": 1.0
     }
+   }
+  },
+  {
+   "id": "pfos",
+   "name": "PFOS (perfluorooctane sulfonate)",
+   "kind": "pfas",
+   "note": "A \"forever chemical\" from old firefighting foam, plating and stain-proofing. It never breaks down and builds up in fish.",
+   "amount": {
+    "unit": "kg",
+    "default": 1.0
+   },
+   "floats": false,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "pfos",
+     "name": "PFOS (perfluorooctane sulfonate)",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    },
+    {
+     "id": "dissolved",
+     "name": "Dissolved",
+     "unit": "kg",
+     "engine": 5,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:epa2024pfos",
+    "ref:oecd2002pfos"
+   ],
+   "koc_l_kg": 371.5,
+   "risk": {
+    "tissue": {
+     "factor_l_kg": 5905.0,
+     "needs_share": false,
+     "criterion_mg_kg": 0.201,
+     "what": "PFOS in a fish's whole body (wet weight) living long in this water, at EPA's median field factor: the most it would reach, against EPA's tissue criterion"
+    },
+    "water": {
+     "criterion_ug_l": 0.25,
+     "what": "EPA's chronic criterion for PFOS in fresh water (2024)"
+    }
+   },
+   "carrier": {
+    "id": "pfos",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "pfoa",
+   "name": "PFOA (perfluorooctanoic acid)",
+   "kind": "pfas",
+   "note": "A \"forever chemical\" from making non-stick and stain-proof coatings. It never breaks down; it builds up in fish less than PFOS.",
+   "amount": {
+    "unit": "kg",
+    "default": 1.0
+   },
+   "floats": false,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "pfoa",
+     "name": "PFOA (perfluorooctanoic acid)",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    },
+    {
+     "id": "dissolved",
+     "name": "Dissolved",
+     "unit": "kg",
+     "engine": 5,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:epa2024pfoa"
+   ],
+   "koc_l_kg": 114.8,
+   "risk": {
+    "tissue": {
+     "factor_l_kg": 219.0,
+     "needs_share": false,
+     "criterion_mg_kg": 6.49,
+     "what": "PFOA in a fish's whole body (wet weight) living long in this water, at EPA's median field factor: the most it would reach, against EPA's tissue criterion"
+    },
+    "water": {
+     "criterion_ug_l": 100.0,
+     "what": "EPA's chronic criterion for PFOA in fresh water (2024)"
+    }
+   },
+   "carrier": {
+    "id": "pfoa",
+    "oxygen": 0.0
+   }
+  },
+  {
+   "id": "afff",
+   "name": "Firefighting foam (legacy AFFF)",
+   "kind": "pfas",
+   "note": "Old firefighting foam concentrate, from a spill or fire-training runoff: its PFOS never breaks down and builds up in fish.",
+   "amount": {
+    "unit": "m3",
+    "default": 0.2
+   },
+   "floats": false,
+   "companions": [],
+   "shores": {},
+   "parts": [
+    {
+     "id": "pfos",
+     "name": "PFOS",
+     "unit": "kg",
+     "engine": 0,
+     "display": 1.0
+    },
+    {
+     "id": "dissolved",
+     "name": "Dissolved",
+     "unit": "kg",
+     "engine": 5,
+     "display": 1.0
+    }
+   ],
+   "sources": [
+    "ref:houtz2013afff",
+    "ref:epa2024pfos",
+    "ref:oecd2002pfos"
+   ],
+   "koc_l_kg": 371.5,
+   "risk": {
+    "tissue": {
+     "factor_l_kg": 5905.0,
+     "needs_share": false,
+     "criterion_mg_kg": 0.201,
+     "what": "its PFOS in a fish's whole body (wet weight) living long in this water, at EPA's median field factor: the most it would reach, against EPA's tissue criterion"
+    },
+    "water": {
+     "criterion_ug_l": 0.25,
+     "what": "EPA's chronic criterion for PFOS in fresh water (2024)"
+    }
+   },
+   "carrier": {
+    "id": "pfos",
+    "oxygen": 0.0,
+    "mg_per_l": 7470.0
    }
   }
  ]

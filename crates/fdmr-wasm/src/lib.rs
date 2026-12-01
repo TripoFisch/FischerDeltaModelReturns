@@ -1091,6 +1091,7 @@ fn part_of(k: u32) -> Part {
         1 | 2 => Part::Companion(k as usize - 1),
         4 => Part::Deficit,
         5 => Part::Dissolved,
+        6 => Part::Emulsion,
         _ => Part::Carrier,
     }
 }
@@ -1290,6 +1291,12 @@ impl Substance {
                 (0.0, 0.0)
             };
         }
+    }
+
+    /// It forms an emulsion (#137): once `onset` of it has evaporated it
+    /// takes up water by Mackay's law, up to `y_max` (`fate::emulsify`).
+    pub fn emulsifies(&mut self, onset: f64, y_max: f64) {
+        self.w.emulsion = (onset.is_finite() && y_max.is_finite() && y_max > 0.0).then_some(fate::Emulsion { onset, y_max });
     }
 
     /// Its evaporation follows the water's temperature along its path (#137).

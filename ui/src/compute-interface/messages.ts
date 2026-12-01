@@ -201,7 +201,7 @@ export interface Places {
      * ke = ke0 + ke_per_ssc SSC, 1/m with SSC in mg/L. */
     light?: { lat: number; lon: number; clear?: number; ke0: number; ke_per_ssc: number };
     /** By substance id: its risk's values here, over the library's. */
-    risk?: Record<string, { water_share?: number; criterion_mg_kg?: number; criterion_ug_l?: number; what?: string }>;
+    risk?: Record<string, { water_share?: number; chain?: { value: number; what: string }[]; criterion_mg_kg?: number; criterion_ug_l?: number; what?: string }>;
   };
 }
 
@@ -310,7 +310,7 @@ export interface SubstanceLibrary {
 export interface SubstanceDef {
   id: string;
   name: string;
-  kind: "oil" | "sewage" | "nutrient" | "metal" | "pesticide" | "debris";
+  kind: "oil" | "sewage" | "nutrient" | "metal" | "pesticide" | "pfas" | "debris";
   note: string;
   /** What the visitor gives: a volume, m³ (of the oil, or of the effluent). */
   amount: { unit: string; default: number };
@@ -336,7 +336,16 @@ export interface SubstanceDef {
   /** Its risk to fish: in their tissue (a bioaccumulation factor on the dissolved water, times
    * the share of it in the form fish take up), or in the water, against a criterion. */
   risk?: {
-    tissue?: { factor_l_kg: number; water_share?: number; needs_share?: boolean; criterion_mg_kg: number; what: string };
+    tissue?: {
+      factor_l_kg: number;
+      water_share?: number;
+      /** Up the food web (#135): each link's factor, the region's; the estimate is their product. */
+      chain?: { value: number; what: string }[];
+      /** It needs the region's share or chain before a tissue estimate is made. */
+      needs_share?: boolean;
+      criterion_mg_kg: number;
+      what: string;
+    };
     water?: { criterion_ug_l: number; what: string };
   };
   /** Cleanup of an oil: the current a containment boom holds against, m/s, and the share of a skimmer's rated throughput that is oil. */

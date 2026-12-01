@@ -79,6 +79,7 @@ impl NetworkTracer {
                 ssc: pick(&q.ssc, c),
                 depth: self.channel_depth(c, now).unwrap_or(f64::NAN),
                 speed: Self::speed_at(place, now),
+                wind: f64::NAN,
             },
             Place::Pool(p) => fate::Water {
                 depth: self.pool_depth(p, now).unwrap_or(f64::NAN),

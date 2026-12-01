@@ -459,6 +459,7 @@ impl MeshTracer {
             ssc: at(&q[2]),
             depth: s.h,
             speed: s.u.hypot(s.v),
+            wind: f64::NAN,
         }
     }
 
@@ -1113,9 +1114,18 @@ impl MeshTracer {
                     continue;
                 }
                 let step = (self.time + dt - p.born.max(self.time)).max(0.0);
-                let water = along
+                let mut water = along
                     .as_ref()
                     .map_or(fate::Water::UNKNOWN, |q| self.water_here(&now, p.place, q));
+                // The wind where it floats, for an oil's emulsion (#137).
+                if let (Some(_), Some(d), MeshPlace::In(tri, x, y)) =
+                    (p.weathering.emulsion, drift.as_ref(), p.place)
+                {
+                    let n = self.topo.tri[tri];
+                    let l = self.bary(tri, x, y);
+                    let at = |v: &[f64]| l[0] * v[n[0]] + l[1] * v[n[1]] + l[2] * v[n[2]];
+                    water.wind = at(&d.wind_u).hypot(at(&d.wind_v));
+                }
                 let mut weathering = p.weathering;
                 let loss = weathering.advance(p.mass, p.born.max(self.time), step, &water);
                 self.balance.decayed += loss.decayed;
