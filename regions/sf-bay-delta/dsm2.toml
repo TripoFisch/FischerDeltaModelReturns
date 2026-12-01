@@ -516,14 +516,14 @@ liberty = { lon = -121.6796, lat = 38.2788 }         # Liberty Island's flooded 
 # But Little Franks Tract, whose water is the cells of its 2020 survey (#168:
 # `cells`, its 50 m bins, ref:dwr2020littlefranks), and McCormack-Williamson
 # Tract, a tidal pool when tidal_pools is set (#163), the cells of its ground
-# block below 1.1 m NAVD88, where the radar's water lies (tidal_pools.toml).
+# block at or below 0.9 m NAVD88, where the radar's water lies (tidal_pools.toml).
 [pool_water]
 franks_tract = { osm = ["relation/2110099"] }                 # "Franks Tract"
 clifton_court = { osm = ["way/4909086"] }                     # "Clifton Court Forebay"
 discovery_bay = { osm = ["relation/11837351", "way/4909024", "relation/1240908", "way/4908684"] }  # the town's lagoons, Willow Lake and Lido Bay
 liberty = { nhd_at = { lon = -121.6796, lat = 38.2788 } }     # the waterbody pool_centres.liberty is the centroid of
 little_franks_tract = { cells = "bathymetry/little_franks_tract.json" }   # the survey's sounded bins
-mccormack_williamson = { cells = "ground/mccormack_williamson.json", below_m = 1.1 }   # 3DEP cells at or below 1.1 m
+mccormack_williamson = { cells = "ground/mccormack_williamson.json", below_m = 0.9 }   # 3DEP cells at or below 0.9 m
 
 # DSM2's external flows that are exports: water pumped out of the Delta, which a
 # release can be carried into (Phase 2's "toward the pumps"). Name in DSM2, and

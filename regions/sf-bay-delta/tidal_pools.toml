@@ -17,61 +17,81 @@
 # its 4.4 km2, the dry autumn included (ref:opera_dswx_s1, #125,
 # tools/validation/flooded_ground/README.md). DWR's grid has nothing there.
 #
-# Its basin: the 439 cells of 100 m of #125's ground block (ground.toml), from
-# 3DEP's bare-earth ground (ref:usgs3dep_image): beds -0.02 to 1.91 m NAVD88,
-# median 0.87 m. Lidar does not see below water, so where the tract was under
-# water when it was flown, the cells hold the water's surface, not its bed:
-# the basin's volume below that level is a lower bound. No DWR survey of the
-# tract was found (DWR's i06 single-beam bathymetry layers, read 30 Nov 2026).
-# The cells give 2.84 km2 of water at 1.0 m, 3.28 km2 at 1.1 m and 3.54 km2 at
-# 1.2 m: the radar's 2.8 to 3.4 km2 lie between 1.0 and 1.15 m.
+# Its basin: the 627 cells of 100 m of its ground block (ground.toml,
+# ground/mccormack_williamson.json), from 3DEP's bare-earth ground
+# (ref:usgs3dep_image) on true cells (#164): beds -0.15 to 1.92 m NAVD88,
+# median 0.89 m, 6.26 km2. Lidar does not see below water, so where the tract
+# was under water when it was flown, the cells hold the water's surface, not
+# its bed: the basin's volume below that level is a lower bound. No DWR survey
+# of the tract was found (DWR's i06 single-beam bathymetry layers, read 30 Nov
+# 2026). The cells give 2.54 km2 of water at 0.8 m, 3.16 km2 at 0.9 m and
+# 3.87 km2 at 1.0 m: the radar's 2.8 to 3.4 km2 lie between about 0.84 and 0.93 m.
+# (#163 read 1.0 to 1.15 m from #125's block, built on 3DEP's ground fetched
+# stretched north-south, 439 cells.)
 [pool.mccormack_williamson]
 name = "McCormack-Williamson Tract"
 ground = "ground/mccormack_williamson.json"
 centre = { lon = -121.485, lat = 38.245, source = "ground.toml", note = "the ground block's seed, on the tract" }
-# DWR starts its restored sites' reservoirs at 3.84 to 4.03 ft NAVD88
-# (reservoir_ic_std_delta_grid.inp, ref:dwr2026dsm2input): 1.2 m. A live run
-# begins 120 days back (dsm2.toml days_back): the tide sets its level long
-# before the published days.
-start_m = { value = 1.2, source = "ref:dwr2026dsm2input", note = "as DWR starts Decker Island, Yolo Flyway and Tule Red (3.84-4.03 ft)" }
+# The level the cells hold the radar's water at (above). On true ground no
+# opening reaches below 3.4 m (below), so the pool keeps the water it starts
+# with until a flood tops one: it starts where the radar sees it.
+start_m = { value = 0.9, source = "ref:opera_dswx_s1", note = "the 3DEP cells hold the radar's 2.8 to 3.4 km2 of water at 0.84 to 0.93 m" }
 
-# Its openings: the faces of #125's block where the tract's ground meets the
-# Mokelumne below 2.5 m, all to DSM2 node 258, each one face of the block
-# (99.9 m wide) with the highest 3DEP ground between the tract and the river
-# as its crest (ground/mccormack_williamson.json). They lie along the tract's
-# north-east corner to its east tip, at 38.260 N, 121.465 W, where 3DEP shows
-# the tract's water reaching the river (#163): the restoration's lowered
-# levee. Left out: two faces on the Snodgrass Slough side (1.37 m at node 254,
-# 2.08 m at node 255), where #125 found the method takes a ditch at the levee's
-# toe for the river's water; 3DEP's levees there are 4 to 5 m.
+# Its openings: the faces of the ground block more than 1 m below the median
+# crest of its 159 bank faces (5.44 m): the lowered stretches of its levee,
+# each one face of the block (99.9 m wide), its crest the lowest way over
+# 3DEP's ground to the river (ground/mccormack_williamson.json): 6 faces to
+# nodes 255, 258, 260. The north-east corner (node 258) reads 3.87 to 4.04 m:
+# the restoration's lowered levee. On the Snodgrass Slough side and at the
+# south tip (nodes 255, 260) 3.41 to 3.48 m. #163's openings of 0.82 to 2.15 m
+# at node 258 were 3DEP's ground fetched stretched: in 3DEP's lidar
+# (CA_Sacramento_2017, flown January 2018; CA_FEMALevee_D23, June 2023) the
+# tract is fields within whole levees, open to no tide. So the radar's water,
+# all year, is water the levees hold, not the tide's; or the tract was opened
+# after the lidar was flown.
 #
 # Each weir's coefficient: 0.65, the coefficient of most of DWR's restored
 # sites' weirs (Yolo Flyway, Tule Red, Lindsey Slough; Decker Island's 0.4) in
 # gate_std_delta_grid.inp (ref:dwr2026dsm2input). Not fitted here.
+
 [[pool.mccormack_williamson.opening]]
-node = 258
+node = 255
 width_m = 99.9
-crest_m = 0.82
+crest_m = 3.41
 coef = 0.65
-at = { lon = -121.4647, lat = 38.2595 }
+at = { lon = -121.4953, lat = 38.2417 }
+
+[[pool.mccormack_williamson.opening]]
+node = 255
+width_m = 99.9
+crest_m = 3.42
+coef = 0.65
+at = { lon = -121.4953, lat = 38.2426 }
 
 [[pool.mccormack_williamson.opening]]
 node = 258
 width_m = 99.9
-crest_m = 1.21
+crest_m = 3.87
 coef = 0.65
-at = { lon = -121.4658, lat = 38.2604 }
+at = { lon = -121.4712, lat = 38.2606 }
 
 [[pool.mccormack_williamson.opening]]
 node = 258
 width_m = 99.9
-crest_m = 1.67
+crest_m = 4.04
 coef = 0.65
-at = { lon = -121.4681, lat = 38.2595 }
+at = { lon = -121.4723, lat = 38.2606 }
 
 [[pool.mccormack_williamson.opening]]
-node = 258
+node = 260
 width_m = 99.9
-crest_m = 2.15
+crest_m = 3.42
 coef = 0.65
-at = { lon = -121.4761, lat = 38.2578 }
+at = { lon = -121.493, lat = 38.23 }
+
+[[pool.mccormack_williamson.opening]]
+node = 260
+width_m = 99.9
+crest_m = 3.48
+coef = 0.65
+at = { lon = -121.493, lat = 38.2291 }

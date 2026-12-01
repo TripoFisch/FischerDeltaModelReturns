@@ -64,6 +64,7 @@ from fdmr_plugins import tidal_network  # noqa: E402
 from fdmr_plugins.dsm2 import driver, study  # noqa: E402
 from fdmr_plugins.dsm2.fields import interval_s as step_of  # noqa: E402
 from fdmr_plugins.flooded.ground import load as load_ground  # noqa: E402
+from fdmr_plugins.flooded.ground import region_pools  # noqa: E402
 from fdmr_runner import experiment, river_channels  # noqa: E402
 
 import check  # noqa: E402  (this folder's)
@@ -177,6 +178,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--work", type=Path, required=True)
     ap.add_argument("--json", type=Path, required=True)
     ap.add_argument("--runs", nargs="*", default=list(RUNS), choices=RUNS)
+    ap.add_argument("--tidal-pools", type=Path, help="add these tidal pools (#163) to every run; default: dsm2.toml `tidal_pools`, if set")
     a = ap.parse_args(argv)
     if END >= INPUTS_END:  # study.build reads a day past the run's end too
         sys.exit(f"the run ends {END}, past DWR's historical inputs (to {INPUTS_END})")
@@ -187,15 +189,24 @@ def main(argv: list[str] | None = None) -> int:
     run_dir = a.work / "run"
     a.work.mkdir(parents=True, exist_ok=True)
     study.build(s, run_dir, start, end, [])
+    # A tract is counted once (#163, #164): with tidal pools on, each is in every run as its pool, and its
+    # ground area is left out of the "ground" runs (fdmr_plugins.flooded.ground.load).
+    pools_file = a.tidal_pools or region_pools(a.region)
+    if pools_file:
+        from fdmr_plugins.dsm2 import breach
+        from fdmr_runner.delta import tidal_pools
+
+        breach.add_pools(run_dir, s.mains, tidal_pools(pools_file, a.region)[0])
     inputs = driver.read(run_dir / "hydro.inp")
     dt = step_of(inputs.scalar("hydro_time_step"))
     steps = (end - start) // dt
     times = start + dt * np.arange(1, steps + 1)
     clock["build"] = round(time.time() - t)
 
-    ground = load_ground(a.region)
+    ground = load_ground(a.region, pools_file)
     rivers = river_channels.load(a.region)
-    out = {"run": [START, END], "step_s": dt, "seconds": clock, "runs": {}}
+    out = {"run": [START, END], "step_s": dt, "seconds": clock, "runs": {},
+           "tidal_pools": str(pools_file.name) if pools_file else None}
     daily = {}
     for label in a.runs:
         t = time.time()

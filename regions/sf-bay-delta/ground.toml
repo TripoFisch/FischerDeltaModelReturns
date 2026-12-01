@@ -33,6 +33,9 @@ width_level = 1.46
 # ground fetched stretched). The radar (OPERA DSWx-S1) sees about three quarters
 # of it as water on every pass, dry autumn included, and DWR's grid has no water
 # there: which is the tract now is #163's (tools/validation/flooded_ground/README.md).
+# Counted once: when dsm2.toml switches tidal pools on, its pool
+# (tidal_pools.toml, made of this block's cells) carries the tract and this
+# area is left out (fdmr_plugins.flooded.ground.load).
 [[area]]
 name = "mccormack_williamson"
 seed = [-121.485, 38.245]

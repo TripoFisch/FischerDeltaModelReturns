@@ -88,13 +88,37 @@ def block_json(b: Block, a: dict, sources: str = "USGS 3DEP (ref:usgs3dep_image)
             "assumptions": b.assumptions}
 
 
-def load(region_dir: Path) -> list[tuple[str, Block]]:
-    """Each built area's block, by name, in ground.toml's order."""
+def pooled(region_dir: Path, tidal_pools: Path | None) -> set[str]:
+    """The areas a tidal pools file (#163) makes pools of: each pool whose
+    basin is an area's ground block (its `ground`, ground/<name>.json)."""
+    if tidal_pools is None:
+        return set()
+    pools = tomllib.loads(Path(tidal_pools).read_text(encoding="utf-8")).get("pool", {})
+    return {Path(p["ground"]).stem for p in pools.values() if Path(p.get("ground", "")).parent.name == "ground"}
+
+
+def region_pools(region_dir: Path) -> Path | None:
+    """The region's tidal pools file when its dsm2.toml switches them on (`tidal_pools`), else None."""
+    p = Path(region_dir) / "dsm2.toml"
+    if not p.exists():
+        return None
+    name = tomllib.loads(p.read_text(encoding="utf-8")).get("tidal_pools")
+    return Path(region_dir) / name if name else None
+
+
+def load(region_dir: Path, tidal_pools: Path | None | bool = True) -> list[tuple[str, Block]]:
+    """Each built area's block, by name, in ground.toml's order. A tract is
+    counted once: an area a tidal pool is made of (#163) is left out when the
+    pools are on, since the pool carries it then. `tidal_pools`: True for the
+    region's own setting (dsm2.toml `tidal_pools`), a pools file, or
+    None/False for none (every area a block)."""
+    pools = region_pools(region_dir) if tidal_pools is True else (tidal_pools or None)
+    skip = pooled(region_dir, pools)
     cfg = config(region_dir)
     out = []
     for a in (cfg or {}).get("area", []):
         p = Path(region_dir) / "ground" / f"{a['name']}.json"
-        if not p.exists():
+        if not p.exists() or a["name"] in skip:
             continue
         d = json.loads(p.read_text(encoding="utf-8"))
         bed = [float("nan") if v is None else v for v in d["bed"]]

@@ -1807,17 +1807,7 @@
     },
     {
      "file": "regions/sf-bay-delta/tidal_pools.toml",
-     "line": 33,
-     "text": "(reservoir_ic_std_delta_grid.inp, ref:dwr2026dsm2input): 1.2 m. A live run"
-    },
-    {
-     "file": "regions/sf-bay-delta/tidal_pools.toml",
-     "line": 36,
-     "text": "start_m = { value = 1.2, source = \"ref:dwr2026dsm2input\", note = \"as DWR starts Decker Island, Yolo Flyway and Tule Red (3.84-4.03 ft)\" }"
-    },
-    {
-     "file": "regions/sf-bay-delta/tidal_pools.toml",
-     "line": 50,
+     "line": 55,
      "text": "gate_std_delta_grid.inp (ref:dwr2026dsm2input). Not fitted here."
     },
     {
@@ -1837,7 +1827,7 @@
     },
     {
      "file": "tools/validation/flooded_ground/network.py",
-     "line": 73,
+     "line": 74,
      "text": "INPUTS_END = \"2025-01-01\"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)"
     },
     {
@@ -2909,22 +2899,22 @@
     },
     {
      "file": "regions/sf-bay-delta/ground.toml",
-     "line": 43,
+     "line": 46,
      "text": "manning_source = \"Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). "
     },
     {
      "file": "regions/sf-bay-delta/ground.toml",
-     "line": 63,
+     "line": 66,
      "text": "manning_source = \"As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050).\""
     },
     {
      "file": "regions/sf-bay-delta/ground.toml",
-     "line": 74,
+     "line": 77,
      "text": "manning_source = \"As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050).\""
     },
     {
      "file": "regions/sf-bay-delta/ground.toml",
-     "line": 84,
+     "line": 87,
      "text": "manning_source = \"As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050).\""
     },
     {
@@ -8198,6 +8188,11 @@
      "text": "its 4.4 km2, the dry autumn included (ref:opera_dswx_s1, #125,"
     },
     {
+     "file": "regions/sf-bay-delta/tidal_pools.toml",
+     "line": 38,
+     "text": "start_m = { value = 0.9, source = \"ref:opera_dswx_s1\", note = \"the 3DEP cells hold the radar's 2.8 to 3.4 km2 of water at 0.84 to 0.93 m\" }"
+    },
+    {
      "file": "tools/validation/flooded_ground/check.py",
      "line": 16,
      "text": "(ref:opera_dswx_s1; fetch_water.py, run where the Earthdata token is), each"
@@ -10130,8 +10125,8 @@
     },
     {
      "file": "regions/sf-bay-delta/tidal_pools.toml",
-     "line": 21,
-     "text": "3DEP's bare-earth ground (ref:usgs3dep_image): beds -0.02 to 1.91 m NAVD88,"
+     "line": 22,
+     "text": "(ref:usgs3dep_image) on true cells (#164): beds -0.15 to 1.92 m NAVD88,"
     },
     {
      "file": "tools/validation/flooded_ground/README.md",
@@ -10293,7 +10288,7 @@
     },
     {
      "file": "tools/validation/flooded_ground/network.py",
-     "line": 98,
+     "line": 99,
      "text": "+ datetime.now(timezone.utc).strftime(\"%d %b %Y\") + \" from the USGS water data API (ref:usgs_waterdata).\","
     },
     {
@@ -10542,7 +10537,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/ground.toml",
-     "line": 43,
+     "line": 46,
      "text": "manning_source = \"Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). "
     },
     {
