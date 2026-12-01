@@ -154,6 +154,18 @@ certainty = { solid_days = 2, floor = 0.2 }   # certainty 1 to the end of Rijksw
 maths = { flow = "saint-venant-preissmann", salinity = "network-advection-dispersion", "salinity-from-chloride" = "knudsen-chlorinity" }
 parts = ["flow", "salinity", "salinity-from-chloride", "particles", "decay"]
 
+# The North Sea off the delta (#148): Copernicus Marine's North-West Shelf
+# model, cut to a box (sea.toml; fdmr_runner.sea). Certainty 1 to the third
+# day of the model's daily 7-day forecast, falling to the floor by its sixth
+# day, where the forecast ends: set by hand, as every reach's (specification
+# 8.2).
+[[reaches]]
+id = "sea"
+name = "The North Sea off the delta, from the Scheldt's mouth to IJmuiden"
+kind = "coastal-field"   # sea.toml; fdmr_runner.sea
+flow_source = "cmems:nwshelf"
+certainty = { solid_days = 3, floor = 0.2, floor_days = 6 }
+
 [[reaches]]
 id = "maas"
 name = "Meuse, Eijsden to Heusden"
@@ -675,6 +687,11 @@ to = "tidal"
 at = "the Lek below the Hagestein weir, at Vianen"
 junction = "hagestein"
 node = 6
+
+[[handoffs]]
+from = "tidal"
+to = "sea"
+at = "where the tidal network's channels enter the sea reach's water (fdmr_runner.handoff): the Nieuwe Waterweg off Hoek van Holland, and the Western Scheldt off Vlissingen once it is in the network (#195)"
 
 [[handoffs]]
 from = "maas"

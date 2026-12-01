@@ -1454,6 +1454,16 @@ in = "PDOK, the Dutch government's open geodata service; CC0 1.0"
 url = "https://api.pdok.nl/rws/nationaal-wegenbestand-vaarwegen/ogc/v1"
 checked = "Read by the model runner (vaarwegvakken, kmmarkeringen), 26 Nov 2026"
 
+[cmems_nws_phy]
+authors = "Met Office; E.U. Copernicus Marine Service Information (CMEMS)"
+year = 2026
+title = "Atlantic - European North West Shelf - Ocean Physics Analysis and Forecast (NWSHELF_ANALYSISFORECAST_PHY_004_013), version 202511"
+kind = "data"
+in = "Copernicus Marine Service; a free account needed to download"
+url = "https://doi.org/10.48670/moi-00054"
+note = "A coupled hydrodynamic-wave model with tides over the North-West European Shelf, 1.5 km, 33 z-levels; hourly instantaneous 3D currents, salinity and temperature and sea level; analysis and a 7-day forecast, updated daily. Product user manual: https://documentation.marine.copernicus.eu/PUM/CMEMS-NWS-PUM-004-013.pdf"
+checked = "The catalogue read with copernicusmarine 2.5.2 describe (datasets, variables, coordinates, the forecast's end), 1 Dec 2026; no data downloaded here (the account is the runner's)"
+
 [pdok_top10nl]
 authors = "Kadaster"
 year = 2026
@@ -1730,6 +1740,17 @@ in = "California Natural Resources Agency Open Data, dataset DSM2"
 url = "https://data.cnra.ca.gov/dataset/039928f9-5b4c-47e9-9953-69aa7bf1fd66/resource/440b59d7-a654-444b-8a39-77946fab7f89/download/dsm2_2023.01_historical_update.zip"
 note = "DWR's historical DSM2 study for 1990 to 2021 (validated with DSM2 v8.2.2): boundary flows and salinity (hist.dss), gates (gates-v8.dss), channel depletion and the Suisun Marsh's. The Mossdale tracer experiments (#169) run 2000 and 2001 on it."
 checked = "Resource listed in the CNRA dataset's CKAN record (283,413,972 bytes), and its period from DWR's own scripts run on its output (dsm2-vista getX2.bat, 01JAN1990-31DEC2021), 1 Dec 2026; the zip itself not yet opened"
+
+[oltmann1998dye]
+authors = "Oltmann, R. N."
+year = 1998
+title = "Measured flow and tracer-dye data showing anthropogenic effects on the hydrodynamics of south Sacramento-San Joaquin Delta, California, spring 1996 and 1997"
+kind = "report"
+in = "U.S. Geological Survey Open-File Report 98-285"
+doi = "10.3133/ofr98285"
+url = "https://pubs.usgs.gov/of/1998/0285/report.pdf"
+note = "12.7 gallons of rhodamine WT poured into the San Joaquin at Mossdale at noon on 28 April 1997, an hour before a salmon smolt release, and sampled hourly at nine stations (p. 11, figure 8): at Stockton it peaked at 10.5 ug/L about 10 hours later and took about 4 hours to pass (p. 13, figure 9); at Turner Cut it first came in on 29 April and peaked at 0.8 ug/L on 30 April (p. 14, figure 10); San Joaquin at Middle River and Middle River south of Columbia Cut later and lower (p. 15, figure 11). The time series are given only as figures. The documented release traced back from its stations (#196, tools/validation/backtrace)."
+checked = "USGS Publications Warehouse record (ofr98285) and the report's PDF read page by page, its figures read at 300%, 1 Dec 2026"
 
 [dwr1978drought]
 authors = "California Department of Water Resources"

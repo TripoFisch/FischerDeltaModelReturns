@@ -1,0 +1,83 @@
+# A documented dye release traced back from the stations that saw it (#196).
+# USGS Open-File Report 98-285 (ref:oltmann1998dye), read 1 Dec 2026: the
+# report's text, and its figures 9 to 11 read at 250-300%. Data only; the
+# run and its scores: oltmann_1997.py, README.md.
+#
+# Times are the report's clock, which it does not name. Taken as PST, as the
+# USGS keeps its California records; were it PDT, every time here (release and
+# arrivals alike) would be an hour earlier in UTC, and the tide an hour later
+# against them. Places are the USGS gauges' own (NWIS site file, read 1 Dec 2026).
+
+clock = "PST"
+
+[release]
+place = "San Joaquin River at Mossdale"
+usgs = "11304200"
+lon = -121.3079988
+lat = 37.7860388
+time = "1997-04-28T12:00"   # "at noon on April 28" (p. 13)
+what = "12.7 gallons of rhodamine WT, poured into the river an hour before 50,000 salmon smolts were released (p. 11)"
+
+# The stations scored. Each `samples` is (time, ug/L). With `curve`, they are
+# the passage itself, drawn between on the hour, and a backward trace starts
+# from every hour, weighted by the concentration then: the weighting makes
+# the water traced back centre on the release (README.md). Without, one
+# sample stands for a peak read off a figure.
+
+[[station]]
+name = "stockton"
+place = "San Joaquin River at Stockton (UVM, below Garwood Bridge)"
+usgs = "11304810"
+lon = -121.3302245
+lat = 37.93547987
+# Figure 9 (p. 13), hourly samples read at 300%: nothing at 20:00, then 4.3,
+# 10.5 (the peak, as the text gives it), 3.8 and 0.6; a 0.8 bump about 03:00
+# on the 29th is left out. "In about 10 hours" and "about 4 hours" to pass (p. 13).
+samples = [["1997-04-28T21:00", 4.3], ["1997-04-28T22:00", 10.5], ["1997-04-28T23:00", 3.8], ["1997-04-29T00:00", 0.6]]
+curve = true
+peak = "1997-04-28T22:00"
+first = "1997-04-28T21:00"
+read = "hourly samples, to the hour"
+
+[[station]]
+name = "turner"
+place = "Turner Cut near Holt (ADCP site)"
+usgs = "11311300"
+lon = -121.4538889
+lat = 37.9925
+# Figure 10 (p. 14): first in on the southwest flow of 29 April, marked (1) at
+# day 119.87; the peak, 0.8 ug/L by the text (0.78 on figure 11), marked (2)
+# at day 120.45 (both lines read at 300%). Day N.0 is midnight starting day of
+# year N. The curve read at 150% about every three hours, to the nearest hour,
+# less the report's background of about 0.04 ug/L (p. 15); the dye went back
+# and forth past the site with the tide for days (p. 14).
+samples = [
+  ["1997-04-29T23:00", 0.11], ["1997-04-30T02:00", 0.01], ["1997-04-30T05:00", 0.04], ["1997-04-30T08:00", 0.07],
+  ["1997-04-30T09:00", 0.38], ["1997-04-30T11:00", 0.74], ["1997-04-30T13:00", 0.66], ["1997-04-30T16:00", 0.58],
+  ["1997-04-30T20:00", 0.44], ["1997-04-30T22:00", 0.50], ["1997-05-01T00:00", 0.31], ["1997-05-01T01:00", 0.21],
+  ["1997-05-01T04:00", 0.21], ["1997-05-01T06:00", 0.29], ["1997-05-01T09:00", 0.24], ["1997-05-01T11:00", 0.23],
+  ["1997-05-01T13:00", 0.10], ["1997-05-01T17:00", 0.10], ["1997-05-01T20:00", 0.20], ["1997-05-01T22:00", 0.22],
+  ["1997-05-02T01:00", 0.06], ["1997-05-02T05:00", 0.03], ["1997-05-02T14:00", 0.03], ["1997-05-03T00:00", 0.02],
+]
+curve = true
+peak = "1997-04-30T11:00"
+first = "1997-04-29T21:00"
+read = "figure 10 at 150%, about every three hours; its marked lines to the hour"
+
+[[station]]
+name = "middle_holt"
+place = "Middle River south of Columbia Cut (ADCP site; the USGS gauge Middle River near Holt)"
+usgs = "11312685"
+lon = -121.5108333
+lat = 38.00305556
+# Figure 11 (p. 15), read at 110% and 250%: above the 0.04 ug/L background from
+# about day 122.3, a broad peak of about 0.13 ug/L near day 123.4, a long tail.
+samples = [["1997-05-03T10:00", 0.13]]
+peak = "1997-05-03T10:00"
+first = "1997-05-02T07:00"
+read = "a broad peak off figure 11, about half a day"
+
+# Read but not scored: San Joaquin River at Middle River (figure 11: up from
+# about day 121.4, about 0.25 ug/L near day 122.0). The report's map
+# (figure 8) puts it on the San Joaquin near Columbia Cut, without a gauge
+# number, so its place is not certain enough to start a trace from.

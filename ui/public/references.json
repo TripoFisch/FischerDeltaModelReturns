@@ -88,7 +88,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 380,
+     "line": 388,
      "text": "\"8-7, k_l 0.042 cm2/cal (ref:bowie1985); FAO-56 clear-sky sunlight (ref:allen1998fao56); \""
     },
     {
@@ -240,7 +240,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 336,
+     "line": 344,
      "text": "\"ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)\","
     }
    ]
@@ -471,7 +471,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 762,
+     "line": 776,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -490,12 +490,12 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 406,
+     "line": 414,
      "text": "\"Bay TMDL's target (ref:sfbrwqcb2015se); PFOS and PFOA: EPA's 2024 median field factors and \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 821,
+     "line": 835,
      "text": "\"Bay's clams lose it at 0.025/d (Schlekat et al. 2002, as the North Bay TMDL gives it, ref:sfbrwqcb2015se, \""
     },
     {
@@ -622,12 +622,12 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 219,
+     "line": 231,
      "text": "data = \"IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until"
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 231,
+     "line": 243,
      "text": "data = \"the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)\""
     },
     {
@@ -681,7 +681,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 322,
+     "line": 330,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -744,22 +744,22 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 351,
+     "line": 359,
      "text": "\"Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 365,
+     "line": 373,
      "text": "\"(ref:bowie1985, p. 159)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 371,
+     "line": 379,
      "text": "\"(ref:bowie1985, p. 126)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 380,
+     "line": 388,
      "text": "\"8-7, k_l 0.042 cm2/cal (ref:bowie1985); FAO-56 clear-sky sunlight (ref:allen1998fao56); \""
     },
     {
@@ -812,7 +812,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 746,
+     "line": 760,
      "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
     }
    ]
@@ -964,7 +964,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 219,
+     "line": 231,
      "text": "data = \"IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until"
     },
     {
@@ -1104,7 +1104,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 231,
+     "line": 243,
      "text": "data = \"the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)\""
     },
     {
@@ -1474,6 +1474,21 @@
    "checked": "Resource listed in the CNRA dataset's CKAN record (283,413,972 bytes), and its period from DWR's own scripts run on its output (dsm2-vista getX2.bat, 01JAN1990-31DEC2021), 1 Dec 2026; the zip itself not yet opened",
    "citation": "California Department of Water Resources (2023). DSM2 2023.01 historical update. California Natural Resources Agency Open Data, dataset DSM2. https://data.cnra.ca.gov/dataset/039928f9-5b4c-47e9-9953-69aa7bf1fd66/resource/440b59d7-a654-444b-8a39-77946fab7f89/download/dsm2_2023.01_historical_update.zip",
    "used": [
+    {
+     "file": "tools/validation/backtrace/README.md",
+     "line": 26,
+     "text": "The flows:** DWR's historical DSM2 study, the 2023.01 update for 1990-2021 (ref:dwr2023dsm2input), run by HYDRO as the #169 experiments run it. It includes the barrier, the exports and the pulse flow "
+    },
+    {
+     "file": "tools/validation/backtrace/oltmann_1997.py",
+     "line": 6,
+     "text": "historical update, ref:dwr2023dsm2input, as the #169 experiments run it),"
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 143,
+     "text": "data = \"USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr"
+    },
     {
      "file": "tools/validation/history/README.md",
      "line": 27,
@@ -1903,7 +1918,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 191,
+     "line": 203,
      "text": "data = \"DSM2's HYDRO as DWR runs it (ref:dsm2)\""
     },
     {
@@ -2348,7 +2363,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 205,
+     "line": 217,
      "text": "data = \"DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref"
     },
     {
@@ -2514,7 +2529,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 206,
+     "line": 218,
      "text": "held_out = \"the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, ref:dwr_deltacd). The prescribed series: no, DWR ma"
     },
     {
@@ -3379,22 +3394,22 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 297,
+     "line": 305,
      "text": "\"Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)\", \"fdmr_plugins.canal carried\")],"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 344,
+     "line": 352,
      "text": "\"decay\": [Maths(\"first-order\", \"First-order decay by half-life\", \"First-order reaction kinetics (Chapra 1997, ref:chapra1997)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 351,
+     "line": 359,
      "text": "\"Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 364,
+     "line": 372,
      "text": "\"Streeter-Phelps, Chapra 1997 Lectures 19-21 (ref:chapra1997); 4.57 g O2 per g N nitrified \""
     },
     {
@@ -3458,12 +3473,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 370,
+     "line": 378,
      "text": "\"O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 420,
+     "line": 428,
      "text": "\"APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)\","
     },
     {
@@ -3549,12 +3564,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 283,
+     "line": 291,
      "text": "\"Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 295,
+     "line": 303,
      "text": "\"Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)\", \"fdmr_plugins.canal, fdmr_runner.canals\")],"
     },
     {
@@ -3653,7 +3668,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 381,
+     "line": 389,
      "text": "\"San Francisco Bay's extinction, ke = 0.77 + 0.06 SPM (Cloern 1987, ref:cloern1987)\","
     },
     {
@@ -3847,7 +3862,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 290,
+     "line": 298,
      "text": "\"(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)\","
     }
    ]
@@ -3971,7 +3986,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 278,
+     "line": 286,
      "text": "\"Cubic spline interpolation (de Boor 1978, ref:deboor1978); checked against the model's own hourly level \""
     },
     {
@@ -4044,12 +4059,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 388,
+     "line": 396,
      "text": "\"Mackay et al. 1979, as MEDSLIK-II gives it (De Dominicis et al. 2013, ref:dedominicis2013, \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 791,
+     "line": 805,
      "text": "\"and Shiu 1980's law unchecked; MEDSLIK-II has no dissolution term (ref:dedominicis2013)\","
     },
     {
@@ -4243,7 +4258,7 @@
     },
     {
      "file": "docs/maths.md",
-     "line": 201,
+     "line": 203,
      "text": "| river-routing | lateral-mixing | **bend-mixing** | Fischer 1969 ([fischer1969](references.md#fischer1969)): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 ([baeklee2023](references.md#baeklee"
     },
     {
@@ -4253,7 +4268,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 765,
+     "line": 779,
      "text": "\"bend radius R. Deng et al.'s law (ref:deng2001), adopted for #145, raises the mixing with W/d and U/u* \""
     },
     {
@@ -4417,7 +4432,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 329,
+     "line": 337,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -4436,7 +4451,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 775,
+     "line": 789,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -4582,7 +4597,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 796,
+     "line": 810,
      "text": "\"in Etkin et al. 2007 Table 6, ref:etkin2007): marsh 0.006 / 0.030 / 0.040 m3/m2 for light (under 30 cS), \""
     },
     {
@@ -4701,7 +4716,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 356,
+     "line": 364,
      "text": "\"Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; each oil's a and b from NOAA's ADIOS Oil \""
     },
     {
@@ -4823,7 +4838,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 762,
+     "line": 776,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -4946,7 +4961,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 328,
+     "line": 336,
      "text": "\"Random-walk particle tracking (e.g. Fischer et al. 1979, ref:fischer1979); well-mixed drift term \""
     },
     {
@@ -4994,7 +5009,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 336,
+     "line": 344,
      "text": "\"ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)\","
     }
    ]
@@ -5276,12 +5291,12 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 290,
+     "line": 298,
      "text": "\"(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 307,
+     "line": 315,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -5452,7 +5467,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 795,
+     "line": 809,
      "text": "\"how much oil a square metre of shore holds by shore type and viscosity class (Gundlach 1987, ref:gundlach1987, \""
     },
     {
@@ -5776,7 +5791,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 314,
+     "line": 322,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -5906,7 +5921,7 @@
     },
     {
      "file": "regions/rhine-meuse/region.toml",
-     "line": 282,
+     "line": 294,
      "text": "ref:huyskens1994: table 3.24; tables 3.18 and 3.22)."
     }
    ]
@@ -5949,7 +5964,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 415,
+     "line": 423,
      "text": "\"The escape speed of most booms, 0.35 m/s (ITOPF 2011, ref:itopf2011booms); the US Coast Guard's \""
     },
     {
@@ -6022,7 +6037,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 306,
+     "line": 314,
      "text": "\"Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm \""
     },
     {
@@ -6060,7 +6075,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 751,
+     "line": 765,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -6084,7 +6099,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 428,
+     "line": 436,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -6118,7 +6133,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 428,
+     "line": 436,
      "text": "\"First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), \""
     },
     {
@@ -6189,8 +6204,18 @@
      "text": "pools = { file = \"tidal.json\", source = \"ref:pdok_top10nl\", note = \"the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build\" "
     },
     {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 23,
+     "text": "pools = { file = \"tidal.json\", source = \"ref:pdok_top10nl\", note = \"the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build\" "
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 23,
+     "text": "pools = { file = \"tidal.json\", source = \"ref:pdok_top10nl\", note = \"the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build\" "
+    },
+    {
      "file": "regions/rhine-meuse/region.toml",
-     "line": 177,
+     "line": 189,
      "text": "polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each"
     },
     {
@@ -6379,7 +6404,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 314,
+     "line": 322,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -6664,7 +6689,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 322,
+     "line": 330,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -6684,7 +6709,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 167,
+     "line": 179,
      "text": "data = \"ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys\""
     }
    ]
@@ -6731,7 +6756,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 751,
+     "line": 765,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     },
     {
@@ -6792,7 +6817,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 290,
+     "line": 298,
      "text": "\"(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)\","
     },
     {
@@ -6883,7 +6908,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 322,
+     "line": 330,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
     },
     {
@@ -6930,7 +6955,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 394,
+     "line": 402,
      "text": "\"Each pesticide's Koc from the Pesticide Properties DataBase (ref:ppdb_bifenthrin, \""
     },
     {
@@ -6964,7 +6989,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 395,
+     "line": 403,
      "text": "\"ref:ppdb_chlorpyrifos); foc the region's (its places.toml)\","
     },
     {
@@ -7079,7 +7104,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 379,
+     "line": 387,
      "text": "\"Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eqs. 8-10 and 8-13 and Table \""
     },
     {
@@ -7107,7 +7132,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 745,
+     "line": 759,
      "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
     }
    ]
@@ -7125,7 +7150,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 759,
+     "line": 773,
      "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
     }
    ]
@@ -7514,6 +7539,45 @@
    ]
   },
   {
+   "key": "cmems_nws_phy",
+   "authors": "Met Office; E.U. Copernicus Marine Service Information (CMEMS)",
+   "year": 2026,
+   "title": "Atlantic - European North West Shelf - Ocean Physics Analysis and Forecast (NWSHELF_ANALYSISFORECAST_PHY_004_013), version 202511",
+   "kind": "data",
+   "in": "Copernicus Marine Service; a free account needed to download",
+   "url": "https://doi.org/10.48670/moi-00054",
+   "note": "A coupled hydrodynamic-wave model with tides over the North-West European Shelf, 1.5 km, 33 z-levels; hourly instantaneous 3D currents, salinity and temperature and sea level; analysis and a 7-day forecast, updated daily. Product user manual: https://documentation.marine.copernicus.eu/PUM/CMEMS-NWS-PUM-004-013.pdf",
+   "checked": "The catalogue read with copernicusmarine 2.5.2 describe (datasets, variables, coordinates, the forecast's end), 1 Dec 2026; no data downloaded here (the account is the runner's)",
+   "citation": "Met Office; E.U. Copernicus Marine Service Information (CMEMS) (2026). Atlantic - European North West Shelf - Ocean Physics Analysis and Forecast (NWSHELF_ANALYSISFORECAST_PHY_004_013), version 202511. Copernicus Marine Service; a free account needed to download. https://doi.org/10.48670/moi-00054",
+   "used": [
+    {
+     "file": "python/fdmr_adapters/cmems.py",
+     "line": 17,
+     "text": "References: ref:cmems_nws_phy (references.toml)."
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 280,
+     "text": "\"Copernicus Marine's North-West Shelf analysis and forecast (ref:cmems_nws_phy); the depths' weights, \""
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/sea.toml",
+     "line": 21,
+     "text": "max_depth_m = { file = \"sea.toml\", at = \"max_depth_m\", unit = \"m\", source = \"ref:cmems_nws_phy\", note = \"the model's depths fetched: every column in the box\" }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/sea.toml",
+     "line": 22,
+     "text": "datasets = { file = \"sea.toml\", at = \"datasets\", source = \"ref:cmems_nws_phy\" }"
+    },
+    {
+     "file": "regions/rhine-meuse/sea.toml",
+     "line": 2,
+     "text": "Shelf analysis and forecast (ref:cmems_nws_phy; the Met Office's, 1.5 km,"
+    }
+   ]
+  },
+  {
    "key": "metcalf2003",
    "authors": "Metcalf and Eddy, Inc.",
    "year": 2003,
@@ -7866,7 +7930,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 775,
+     "line": 789,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -7973,7 +8037,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 789,
+     "line": 803,
      "text": "\"under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's \""
     },
     {
@@ -9205,12 +9269,12 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 357,
+     "line": 365,
      "text": "\"Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table\","
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 389,
+     "line": 397,
      "text": "\"eq. B15 and Table 2); onset and Y_max from NOAA's ADIOS Oil Database (ref:adios_ec00507)\","
     },
     {
@@ -9249,7 +9313,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 357,
+     "line": 365,
      "text": "\"Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table\","
     },
     {
@@ -9424,7 +9488,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 768,
+     "line": 782,
      "text": "\"every Maryland dye cloud (ref:nordin1974) is more skewed than shear gives (measured 0.7-3.1, predicted \""
     },
     {
@@ -9536,6 +9600,41 @@
    ]
   },
   {
+   "key": "oltmann1998dye",
+   "authors": "Oltmann, R. N.",
+   "year": 1998,
+   "title": "Measured flow and tracer-dye data showing anthropogenic effects on the hydrodynamics of south Sacramento-San Joaquin Delta, California, spring 1996 and 1997",
+   "kind": "report",
+   "in": "U.S. Geological Survey Open-File Report 98-285",
+   "doi": "10.3133/ofr98285",
+   "url": "https://pubs.usgs.gov/of/1998/0285/report.pdf",
+   "note": "12.7 gallons of rhodamine WT poured into the San Joaquin at Mossdale at noon on 28 April 1997, an hour before a salmon smolt release, and sampled hourly at nine stations (p. 11, figure 8): at Stockton it peaked at 10.5 ug/L about 10 hours later and took about 4 hours to pass (p. 13, figure 9); at Turner Cut it first came in on 29 April and peaked at 0.8 ug/L on 30 April (p. 14, figure 10); San Joaquin at Middle River and Middle River south of Columbia Cut later and lower (p. 15, figure 11). The time series are given only as figures. The documented release traced back from its stations (#196, tools/validation/backtrace).",
+   "checked": "USGS Publications Warehouse record (ofr98285) and the report's PDF read page by page, its figures read at 300%, 1 Dec 2026",
+   "citation": "Oltmann, R. N. (1998). Measured flow and tracer-dye data showing anthropogenic effects on the hydrodynamics of south Sacramento-San Joaquin Delta, California, spring 1996 and 1997. U.S. Geological Survey Open-File Report 98-285. https://doi.org/10.3133/ofr98285",
+   "used": [
+    {
+     "file": "tools/validation/backtrace/README.md",
+     "line": 7,
+     "text": "USGS Open-File Report 98-285 (Oltmann 1998, ref:oltmann1998dye) records the release:"
+    },
+    {
+     "file": "tools/validation/backtrace/oltmann_1997.py",
+     "line": 11,
+     "text": "3. The release (oltmann_1997.toml, from ref:oltmann1998dye) carried forward"
+    },
+    {
+     "file": "tools/validation/backtrace/oltmann_1997.toml",
+     "line": 2,
+     "text": "USGS Open-File Report 98-285 (ref:oltmann1998dye), read 1 Dec 2026: the"
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 143,
+     "text": "data = \"USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr"
+    }
+   ]
+  },
+  {
    "key": "openet",
    "authors": "OpenET",
    "year": 2026,
@@ -9600,7 +9699,7 @@
     },
     {
      "file": "regions/rhine-meuse/region.toml",
-     "line": 163,
+     "line": 175,
      "text": "weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json"
     },
     {
@@ -9670,6 +9769,16 @@
    "checked": "The report read: sections 1 and 2.1, 29 Nov 2026; section 2.2 (the salt limit, the line Spui-Middelharnis, p. 10), 1 Dec 2026",
    "citation": "Paalvast, P. (2016). Monitoringsplan ecologie project Kierbesluit. Ecoconsult, report 2016-01. https://www.vliz.be/imisdocs/publications/ocrd/301848.pdf",
    "used": [
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 25,
+     "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 25,
+     "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
+    },
     {
      "file": "regions/rhine-meuse/blocks/tidal.toml",
      "line": 25,
@@ -9800,7 +9909,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 315,
+     "line": 323,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -9867,7 +9976,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 289,
+     "line": 297,
      "text": "\"Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002); Rayleigh's criterion \""
     },
     {
@@ -9910,7 +10019,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 405,
+     "line": 413,
      "text": "\"Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North \""
     },
     {
@@ -10141,6 +10250,16 @@
      "text": "network = { file = \"tidal.toml\", at = \"network\", source = [\"ref:pdok_nwb_vaarwegen\", \"ref:rws_bodemhoogte\"] }"
     },
     {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 21,
+     "text": "network = { file = \"tidal.toml\", at = \"network\", source = [\"ref:pdok_nwb_vaarwegen\", \"ref:rws_bodemhoogte\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 21,
+     "text": "network = { file = \"tidal.toml\", at = \"network\", source = [\"ref:pdok_nwb_vaarwegen\", \"ref:rws_bodemhoogte\"] }"
+    },
+    {
      "file": "regions/rhine-meuse/blocks/waal.toml",
      "line": 23,
      "text": "line = { file = \"waal.json\", source = \"ref:pdok_nwb_vaarwegen\" }"
@@ -10187,6 +10306,26 @@
      "file": "python/fdmr_adapters/rws_bathymetry.py",
      "line": 14,
      "text": "References: ref:rws_bodemhoogte (references.toml)."
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 21,
+     "text": "network = { file = \"tidal.toml\", at = \"network\", source = [\"ref:pdok_nwb_vaarwegen\", \"ref:rws_bodemhoogte\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 22,
+     "text": "sections = { file = \"tidal.json\", source = \"ref:rws_bodemhoogte\", note = \"each channel's line and its cross-sections, built by fdmr_runner.network_build\" }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 21,
+     "text": "network = { file = \"tidal.toml\", at = \"network\", source = [\"ref:pdok_nwb_vaarwegen\", \"ref:rws_bodemhoogte\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 22,
+     "text": "sections = { file = \"tidal.json\", source = \"ref:rws_bodemhoogte\", note = \"each channel's line and its cross-sections, built by fdmr_runner.network_build\" }"
     },
     {
      "file": "regions/rhine-meuse/blocks/tidal.toml",
@@ -10272,6 +10411,16 @@
      "text": "salt = { file = \"tidal.toml\", at = \"salt\", source = [\"ref:rws_ddapi\", \"tools/validation/rhine_meuse_tidal\"], note = \"the dispersion length empirical, as Manning's n\" }"
     },
     {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 26,
+     "text": "salt = { file = \"tidal.toml\", at = \"salt\", source = [\"ref:rws_ddapi\", \"tools/validation/rhine_meuse_tidal\"], note = \"the dispersion length empirical, as Manning's n\" }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 26,
+     "text": "salt = { file = \"tidal.toml\", at = \"salt\", source = [\"ref:rws_ddapi\", \"tools/validation/rhine_meuse_tidal\"], note = \"the dispersion length empirical, as Manning's n\" }"
+    },
+    {
      "file": "regions/rhine-meuse/blocks/waal.toml",
      "line": 24,
      "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=waal]\", source = \"ref:rws_ddapi\" }"
@@ -10283,7 +10432,7 @@
     },
     {
      "file": "regions/rhine-meuse/region.toml",
-     "line": 179,
+     "line": 191,
      "text": "stations about the gauge with no weir between (ref:rws_ddapi), the median"
     },
     {
@@ -10341,6 +10490,16 @@
      "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
     },
     {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 25,
+     "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 25,
+     "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
+    },
+    {
      "file": "regions/rhine-meuse/tidal.toml",
      "line": 444,
      "text": "ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84"
@@ -10365,6 +10524,16 @@
      "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
     },
     {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 25,
+     "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 25,
+     "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
+    },
+    {
      "file": "regions/rhine-meuse/tidal.toml",
      "line": 487,
      "text": "(Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls"
@@ -10383,6 +10552,16 @@
    "checked": "The report read: pp. 4-6, 12 and appendix 2 (the curve read off at 500-1000 m3/s steps, +-50 m2), 29 Nov 2026",
    "citation": "Rijkswaterstaat, Directie Benedenrivieren (1984). Het lozingsprogramma voor de Haringvlietsluizen en de daarmee gerelateerde waterbeweging (LPH '84). Rijkswaterstaat; open.rijkswaterstaat.nl. https://open.rijkswaterstaat.nl/publish/pages/150780/161203lph.pdf",
    "used": [
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 25,
+     "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
+    },
+    {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 25,
+     "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
+    },
     {
      "file": "regions/rhine-meuse/blocks/tidal.toml",
      "line": 25,
@@ -10600,7 +10779,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 205,
+     "line": 217,
      "text": "data = \"DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref"
     },
     {
@@ -10639,7 +10818,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 314,
+     "line": 322,
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
@@ -10788,7 +10967,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 755,
+     "line": 769,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
     },
     {
@@ -10828,7 +11007,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 155,
+     "line": 167,
      "text": "data = \"USGS's San Francisco Bay cruise profiles (ref:usgs_sfbay_wq)\""
     }
    ]
@@ -10870,7 +11049,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 315,
+     "line": 323,
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
@@ -10939,7 +11118,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 284,
+     "line": 292,
      "text": "\"(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)\","
     }
    ]
@@ -11033,7 +11212,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 307,
+     "line": 315,
      "text": "\"surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)\","
     },
     {
@@ -11362,7 +11541,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 336,
+     "line": 344,
      "text": "\"ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)\","
     }
    ]
@@ -12142,7 +12321,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 143,
+     "line": 155,
      "text": "data = \"USGS field measurements (ref:usgs_waterdata)\""
     },
     {
@@ -12326,7 +12505,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 339,
+     "line": 347,
      "text": "\"salinity-from-conductance\": [Maths(\"pss-78\", \"Practical salinity from specific conductance\", \"UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)\","
     }
    ]
@@ -12440,7 +12619,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 416,
+     "line": 424,
      "text": "\"effective daily recovery capacity (ref:cfr33part154)\","
     },
     {
@@ -12479,7 +12658,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 403,
+     "line": 411,
      "text": "\"(ref:epa2001mehg), the share methylated and any stricter objective the region's; \""
     },
     {
@@ -12518,7 +12697,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 408,
+     "line": 416,
      "text": "\"EPA's chronic criteria (ref:epa2002criteria, ref:epa_nrwqc_aquatic, ref:epa2016cd); \""
     },
     {
@@ -12576,7 +12755,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 408,
+     "line": 416,
      "text": "\"EPA's chronic criteria (ref:epa2002criteria, ref:epa_nrwqc_aquatic, ref:epa2016cd); \""
     },
     {
@@ -12620,12 +12799,12 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 405,
+     "line": 413,
      "text": "\"Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North \""
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 822,
+     "line": 836,
      "text": "\"Table 6), and fish take several months to come to steady state in flowing water (ref:epa2016se, p. xvi)\","
     },
     {
@@ -12664,7 +12843,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 407,
+     "line": 415,
      "text": "\"tissue and water criteria (ref:epa2024pfos, ref:epa2024pfoa); copper, zinc and cadmium: \""
     },
     {
@@ -12718,7 +12897,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 407,
+     "line": 415,
      "text": "\"tissue and water criteria (ref:epa2024pfos, ref:epa2024pfoa); copper, zinc and cadmium: \""
     },
     {
@@ -12791,7 +12970,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 408,
+     "line": 416,
      "text": "\"EPA's chronic criteria (ref:epa2002criteria, ref:epa_nrwqc_aquatic, ref:epa2016cd); \""
     },
     {
@@ -12825,7 +13004,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 409,
+     "line": 417,
      "text": "\"pesticides: EPA's chronic fish benchmarks (ref:epa_opp_benchmarks)\","
     },
     {
@@ -13075,7 +13254,7 @@
     },
     {
      "file": "regions/rhine-meuse/region.toml",
-     "line": 306,
+     "line": 318,
      "text": "ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis"
     }
    ]
@@ -13150,7 +13329,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 329,
+     "line": 337,
      "text": "\"(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)\", \"crates/fdmr-math parcel.rs, crates/fdmr-compute\")],"
     }
    ]
@@ -13204,12 +13383,12 @@
     },
     {
      "file": "regions/rhine-meuse/region.toml",
-     "line": 202,
+     "line": 214,
      "text": "with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),"
     },
     {
      "file": "regions/rhine-meuse/region.toml",
-     "line": 279,
+     "line": 291,
      "text": "The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,"
     }
    ]
@@ -13419,7 +13598,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 343,
+     "line": 351,
      "text": "\"Wooster, Lee and Dietrich 1969 (ref:wooster1969)\", \"fdmr_runner.network_run salinity_from_chloride\")],"
     },
     {
@@ -13599,7 +13778,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 429,
+     "line": 437,
      "text": "\"over depth instead of area; the floor by Zhang and Shu's scaling about the mean (2010, ref:zhangshu2010)\","
     }
    ]

@@ -1,0 +1,39 @@
+# The North Sea off the delta (region.toml, reach sea): Copernicus Marine's
+# North-West Shelf model on a mesh of its own grid points (sea.toml; #148).
+# Block descriptor (docs/contract.md, section 1).
+
+[block]
+id = "sea"
+type = "shelf"
+contract = "0.1"
+dims = 2
+reach = "sea"
+
+[block.laws]
+flow = "z-level-forecast"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"   # the currents, temperature and salinity: those of the whole water column
+
+[block.values]
+box = { file = "sea.toml", at = "box", source = "sea.toml", note = "the mouths of the Scheldt, the Haringvliet and the Nieuwe Waterweg, out to the basemap's west edge" }
+upper_m = { file = "sea.toml", at = "upper_m", unit = "m", source = "sea.toml", note = "the water carried: the whole column here" }
+max_depth_m = { file = "sea.toml", at = "max_depth_m", unit = "m", source = "ref:cmems_nws_phy", note = "the model's depths fetched: every column in the box" }
+datasets = { file = "sea.toml", at = "datasets", source = "ref:cmems_nws_phy" }
+
+[[block.port]]
+id = "open_sea"
+joins = "boundary:outflow:cmems-nwshelf"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity", "temperature", "parcels"]
+note = "The box's edge (sea.toml box): Copernicus Marine's North-West Shelf model sets the water there; parcels that cross leave the model."
+
+[[block.port]]
+id = "tidal"
+kind = "edge"
+joins = "tidal:cut:sea-reach"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["parcels"]
+note = "Where the tidal network's channels run into the sea's water (fdmr_runner.handoff): parcels change hands there. The sea's flow across the line is the model's own, not matched to the network's (as the coast's is to the Bay's): the model's coast is 1.5 km cells."
