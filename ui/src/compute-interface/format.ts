@@ -119,6 +119,31 @@ export interface Index {
   spills?: string;
   /** A what-if's file set (#130): what was changed, and how each edit went. */
   whatif?: WhatIfAbout;
+  /** The model version this cycle's folder is (#172), where the region publishes several. */
+  version?: string;
+  /** Every model version this cycle publishes, side by side (#172; docs/format.md "Model versions"). */
+  versions?: Versions;
+}
+
+/** One model version (index.json `versions.list`, #172). */
+export interface ModelVersionEntry {
+  id: string;
+  name: string;
+  about: string;
+  /** Its folder, relative to the cycle's: "" for the default, "versions/<id>/" for another. */
+  path: string;
+  release?: string;
+  model_version?: { code: string; region: string; calibration: string } | null;
+  /** The reaches it publishes from its own model; every other reach is the default's. */
+  own: string[];
+  /** For each of those, its fields and quality fields. */
+  layers: Record<string, string[]>;
+}
+
+/** The model versions a cycle publishes, and the region's default (index.json `versions`). */
+export interface Versions {
+  default: string;
+  list: ModelVersionEntry[];
 }
 
 /** What a what-if changed (index.json `whatif`, docs/format.md "What-ifs"). */

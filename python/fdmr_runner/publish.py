@@ -210,16 +210,176 @@ def add_reach(cdir: Path, src: Path, index: dict) -> None:
     entry = json.loads((src / "reach.json").read_text(encoding="utf-8"))
     for f in src.rglob("*"):
         if f.is_file() and f.name != "reach.json":
-            dest = cdir / f.relative_to(src)
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            if dest.exists() and os.path.samefile(f, dest):
-                continue
-            tmp = dest.with_name(dest.name + ".tmp")
-            if tmp.exists():
-                tmp.unlink()
-            os.link(f, tmp)
-            os.replace(tmp, dest)  # a newer run replaces the file whole, never in place
+            _link(f, cdir / f.relative_to(src))
     index["reaches"].append(entry)
+
+
+def _link(f: Path, dest: Path) -> None:
+    """`f` hard-linked at `dest`, replacing what is there whole, never in place."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists() and os.path.samefile(f, dest):
+        return
+    tmp = dest.with_name(dest.name + ".tmp")
+    if tmp.exists():
+        tmp.unlink()
+    os.link(f, tmp)
+    os.replace(tmp, dest)  # a newer run replaces the file whole, never in place
+
+
+def _write(path: Path, data: dict) -> None:
+    """A cycle's JSON file, written beside and renamed into place: a version's
+    folder hard-links its default's files, so writing one in place would
+    change both (#172)."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def derived(region_dir: Path, cdir: Path, index: dict, store: Store, problems: list[dict]) -> None:
+    """What follows from a cycle's water, written beside its index and named
+    in it: what is drawn over the water (X2, the stations' readings against
+    the model; fdmr_runner.overlays), the sturgeon forecast (fdmr_runner.fishing,
+    #19), the bloom forecast (fdmr_runner.blooms, #28) and the water against
+    its flood stages (fdmr_runner.flood, #48). Each is the region's where it
+    is set up for it. One that fails is a problem, and the water is published
+    whatever happens to it."""
+    from . import blooms, fishing, flood, overlays
+
+    def ov():
+        return overlays.build(region_dir, cdir, index, store, int(time.time()))
+
+    def fl():
+        out = flood.build(region_dir, cdir, index, store, int(time.time()))
+        if out is not None and "land" in out:
+            tmp = cdir / (out["land"]["file"] + ".tmp")
+            shutil.copyfile(Path(region_dir) / out["land"]["file"], tmp)
+            os.replace(tmp, cdir / out["land"]["file"])
+        return out
+
+    for key, step, make in (("overlays", "overlays", ov),
+                            ("fishing", "fishing forecast", lambda: fishing.forecast(region_dir, cdir, index)),
+                            ("blooms", "bloom forecast", lambda: blooms.forecast(region_dir, cdir, index)),
+                            ("flood", "flood stages", fl)):
+        try:
+            out = make()
+            if out is not None:
+                _write(cdir / f"{key}.json", out)
+                index[key] = f"{key}.json"
+        except Exception as e:  # noqa: BLE001  the water is published whatever happens to what follows from it
+            print(f"{step} FAILED {e}", flush=True)
+            problems.append({"step": step, "error": str(e)[:300]})
+
+
+# --- Model versions side by side (#172) ------------------------------------------------------
+
+
+def version_layers(entry: dict) -> list[str]:
+    """What a reach entry publishes, for a version's description: its fields
+    and its quality fields, the place's own (`bed_fields`) left out."""
+    bed = set(entry.get("bed_fields", []))
+    return [f for f in [*entry.get("fields", []), *entry.get("quality_fields", [])] if f not in bed]
+
+
+def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: dict[str, list[Path]], store: Store,
+                     problems: list[dict], ledger_path: Path | None = None) -> None:
+    """Every model version the region declares (region.toml [versions]) beside
+    the default one, which is this cycle as built (docs/format.md, "Model
+    versions"). Each other version is a whole cycle in `versions/<id>/`: the
+    default's files hard-linked in, less the reaches it publishes itself
+    (`given`, each a folder with reach.json as a linked reach's), which come
+    from its own folders; then what follows from its water is made again
+    from its own (`derived`), and its predictions are kept in the ledger as
+    their own kind, `live:<id>`, for its own reaches only. The index of each,
+    the default's included, then lists them all (`versions`). A version
+    whose reach is missing, or was not made from the same run as the
+    default's (its `now`), is left out and is a problem of the cycle."""
+    decl = region.versions
+    default = decl["default"]
+    for vid in given:
+        if vid not in decl["versions"] or vid == default:
+            problems.append({"step": f"version {vid}", "error": "not one of the region's other versions ([versions])"})
+    by_id = {r["id"]: r for r in index["reaches"]}
+    listed: list[dict] = []
+    made: dict[str, tuple[Path, dict, set[str]]] = {}
+    for vid in decl["versions"]:
+        if vid == default:
+            continue
+        vdir = cdir / "versions" / vid
+        try:
+            if not given.get(vid):
+                raise ValueError("none of its reaches was given this cycle")
+            own: list[dict] = []
+            for src in given[vid]:
+                if not (src / "reach.json").exists():
+                    raise ValueError(f"not published: no reach.json in {src}")
+                e = json.loads((src / "reach.json").read_text(encoding="utf-8"))
+                base = by_id.get(e["id"])
+                if base is None:
+                    raise ValueError(f"its reach {e['id']} is not in this cycle")
+                if e.get("now") != base.get("now"):
+                    raise ValueError(f"its {e['id']} is from {e.get('now')}, the default's from {base.get('now')}")
+                own.append(e)
+            mine = {e["id"] for e in own}
+            # The default's files, all but its index, the other versions and the reaches this one makes itself.
+            for f in cdir.rglob("*"):
+                rel = f.relative_to(cdir)
+                if (not f.is_file() or rel.parts[0] == "versions" or rel == Path("index.json") or f.name.endswith(".tmp")
+                        or rel.parts[0] in mine or (rel.parts[0] == "geometry" and f.stem in mine)):
+                    continue
+                _link(f, vdir / rel)
+            for src in given[vid]:
+                for f in src.resolve().rglob("*"):
+                    if f.is_file() and f.name != "reach.json":
+                        _link(f, vdir / f.relative_to(src.resolve()))
+            vindex = json.loads(json.dumps(index))
+            vproblems = list(problems)  # the cycle's own, so far
+            chosen = {r["id"]: r.get("maths") for r in region.reaches}
+            from fdmr_plugins import registry
+
+            for e in own:
+                over = e.pop("maths_chosen", None)
+                rec = registry.record(e["kind"], {**(chosen.get(e["id"]) or {}), **(over or {})})
+                e["maths"] = {p: m for p, m in rec.items() if p in by_id[e["id"]].get("maths", rec)}
+                vproblems += [{"step": f"{e['id']} {p['step']}", "error": p["error"]} for p in e.get("problems", [])]
+            vindex["reaches"] = [next((e for e in own if e["id"] == r["id"]), r) for r in vindex["reaches"]]
+            derived(region_dir, vdir, vindex, store, vproblems)
+            if ledger_path is not None:
+                try:
+                    from . import ledger
+
+                    db = ledger.connect(ledger_path)
+                    try:
+                        vindex["version"] = vid  # its record of how it was made says which version it is
+                        kept = ledger.record(db, region_dir, vdir, vindex, store, kind=f"live:{vid}", only=mine)
+                    finally:
+                        db.close()
+                    print(f"ledger: kept {kept} values of version {vid}", flush=True)
+                except Exception as e:  # noqa: BLE001  a record; the version is published whatever happens to it
+                    vproblems.append({"step": "prediction ledger", "error": str(e)[:300]})
+            if vproblems:
+                vindex["problems"], vindex["status"] = vproblems, "degraded"
+            made[vid] = (vdir, vindex, mine)
+        except Exception as e:  # noqa: BLE001  the default is published whatever happens to another version
+            print(f"version {vid}: left out: {e}", flush=True)
+            problems.append({"step": f"version {vid} (left out of this cycle)", "error": str(e)[:300]})
+            shutil.rmtree(vdir, ignore_errors=True)
+    # The default's own reaches are those another version publishes in their place.
+    replaced = set().union(*(m for _, _, m in made.values()))
+    for vid, v in decl["versions"].items():
+        if vid != default and vid not in made:
+            continue
+        reaches, own_ids = (made[vid][1]["reaches"], made[vid][2]) if vid in made else (index["reaches"], replaced)
+        listed.append({"id": vid, "name": v["name"], "about": v["about"],
+                       "path": "" if vid == default else f"versions/{vid}/",
+                       **({"release": index["release"]} if index.get("release") else {}),
+                       "model_version": index.get("model_version"),
+                       "own": sorted(own_ids),
+                       "layers": {r["id"]: version_layers(r) for r in reaches if r["id"] in own_ids}})
+    block = {"default": default, "list": listed}
+    index["version"], index["versions"] = default, block
+    for vid, (vdir, vindex, _) in made.items():
+        vindex["version"], vindex["versions"] = vid, block
+        _write(vdir / "index.json", vindex)
 
 
 def river_days(t0: int, end: int, n: int) -> list[tuple[str, int, int, int]]:
@@ -685,6 +845,7 @@ def publish(
     as_of: int | None = None,
     trial: dict | None = None,
     whatif: dict | None = None,
+    versions: dict[str, list[Path]] | None = None,
 ) -> Path:
     """Publish a cycle. With `as_of` (a hindcast), the cycle's "now" is that
     time: nothing measured after it is read; river forecasts are the issue in
@@ -696,7 +857,10 @@ def publish(
     `whatif` (fdmr_runner.whatif, #130: {"id", "title", "releases", "maths",
     "about"}), its changed releases are carried down the rivers, its maths
     replace the region's as a trial's do, the cycle says so (index.json
-    `whatif`), and nothing is kept in the prediction ledger."""
+    `whatif`), and nothing is kept in the prediction ledger. With `versions`
+    (version id: the folders of the reaches it publishes itself, #172), the
+    region's other model versions are published beside the default
+    (publish_versions)."""
     region = load_region(region_dir)
     if whatif and whatif.get("maths"):
         trial_maths = whatif["maths"]
@@ -783,6 +947,8 @@ def publish(
         "reaches": entries,
         "status": "ok",
     }
+    if region.versions:  # the model version this cycle is, where the region publishes several (#172)
+        index["version"] = region.versions["default"]
     reach_age: dict[str, int] = {}
     for extra in extra_reaches or []:
         if not (extra / "reach.json").exists():
@@ -855,55 +1021,10 @@ def publish(
         index["format_version"] = [1, 3]  # 1.3: a mesh reach's currents in views over the depth (#111)
     if hindcast:
         index["hindcast"] = {"as_of": utc(now), "inputs": forecast.HINDCAST_NOTE}
-    # What is drawn over the water: X2, the stations' readings (fdmr_runner.overlays).
+    # What follows from the water: X2 and the stations' readings, the
+    # sturgeon and bloom forecasts, the flood stages (derived).
     if not hindcast:
-        try:
-            from . import overlays
-
-            ov = overlays.build(region_dir, cdir, index, store, int(time.time()))
-            if ov is not None:
-                (cdir / "overlays.json").write_text(json.dumps(ov, separators=(",", ":"), allow_nan=False), encoding="utf-8")
-                index["overlays"] = "overlays.json"
-        except Exception as e:  # the water is published whatever happens to its overlays
-            print(f"overlays FAILED {e}", flush=True)
-            problems.append({"step": "overlays", "error": str(e)[:300]})
-    # The sturgeon forecast (fdmr_runner.fishing, issue #19): the region's
-    # published-evidence rules applied to this cycle's water.
-    if not hindcast:
-        try:
-            from . import fishing
-
-            fx = fishing.forecast(region_dir, cdir, index)
-            if fx is not None:
-                (cdir / "fishing.json").write_text(json.dumps(fx, separators=(",", ":"), allow_nan=False), encoding="utf-8")
-                index["fishing"] = "fishing.json"
-        except Exception as e:  # the water is published whatever happens to its forecast
-            print(f"fishing FAILED {e}", flush=True)
-            problems.append({"step": "fishing forecast", "error": str(e)[:300]})
-        # The bloom forecast (fdmr_runner.blooms, issue #28), likewise.
-        try:
-            from . import blooms
-
-            bx = blooms.forecast(region_dir, cdir, index)
-            if bx is not None:
-                (cdir / "blooms.json").write_text(json.dumps(bx, separators=(",", ":"), allow_nan=False), encoding="utf-8")
-                index["blooms"] = "blooms.json"
-        except Exception as e:  # the water is published whatever happens to its forecast
-            print(f"blooms FAILED {e}", flush=True)
-            problems.append({"step": "bloom forecast", "error": str(e)[:300]})
-        # The water against its flood stages, and the land lower than it (fdmr_runner.flood, issue #48).
-        try:
-            from . import flood
-
-            fl = flood.build(region_dir, cdir, index, store, int(time.time()))
-            if fl is not None:
-                if "land" in fl:
-                    shutil.copyfile(Path(region_dir) / fl["land"]["file"], cdir / fl["land"]["file"])
-                (cdir / "flood.json").write_text(json.dumps(fl, separators=(",", ":"), allow_nan=False), encoding="utf-8")
-                index["flood"] = "flood.json"
-        except Exception as e:  # the water is published whatever happens to its flood stages
-            print(f"flood FAILED {e}", flush=True)
-            problems.append({"step": "flood stages", "error": str(e)[:300]})
+        derived(region_dir, cdir, index, store, problems)
     # The region's charted features (tools/enc.py, #108): built off-cycle into
     # its region data, copied as they are, so the viewer reads them with the rest.
     charts = Path(region_dir) / "charts.json"
@@ -965,6 +1086,14 @@ def publish(
     if (places := places_json(Path(region_dir))) is not None:
         (cdir / "places.json").write_text(json.dumps(places, separators=(",", ":")), encoding="utf-8")
         index["places"] = "places.json"
+    # The region's other model versions beside this one, the default (#172):
+    # a live cycle's only; a hindcast, a trial and a what-if are the default's.
+    if region.versions:
+        if not (hindcast or trial or whatif):
+            publish_versions(region, Path(region_dir), cdir, index, versions or {}, store, problems,
+                             beside / "ledger" / f"{index['region']}.sqlite" if beside else None)
+    elif versions:
+        problems.append({"step": "versions", "error": f"given {sorted(versions)}, but the region declares none ([versions])"})
     if problems:
         index["problems"] = problems
         index["status"] = "degraded"
@@ -1056,7 +1185,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--calibration", help="the calibration file written by fdmr_runner.calibrate")
     ap.add_argument("--with-reach", action="append", default=[], help="a reach published on its own schedule, to include (repeatable)")
     ap.add_argument("--as-of", help="a hindcast: publish as of this past time (UTC, 2026-11-21T00:00)")
+    ap.add_argument("--version", action="append", default=[], metavar="ID=DIR",
+                    help="a reach another model version publishes itself, as a linked reach's folder (repeatable; #172)")
     args = ap.parse_args(argv)
+    versions: dict[str, list[Path]] = {}
+    for v in args.version:
+        vid, sep, folder = v.partition("=")
+        if not sep or not vid or not folder:
+            ap.error(f"--version {v!r}: give ID=DIR")
+        versions.setdefault(vid, []).append(Path(folder))
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     region = load_region(args.region)
@@ -1066,9 +1203,10 @@ def main(argv: list[str] | None = None) -> int:
     calibration = json.loads(cal_path.read_text(encoding="utf-8")) if cal_path and cal_path.exists() else None
     extra = [Path(p) for p in args.with_reach]  # one not there is a problem the cycle reports (#55)
     cdir = publish(Path(args.region), store, out, args.days, datums=datums, ahead=args.ahead,
-                   calibration=calibration, extra_reaches=extra,
+                   calibration=calibration, extra_reaches=extra, versions=versions,
                    as_of=int(datetime.fromisoformat(args.as_of).replace(tzinfo=timezone.utc).timestamp()) if args.as_of else None)
-    size = sum(f.stat().st_size for f in cdir.rglob("*") if f.is_file())
+    # Each file once: a version's folder hard-links the default's.
+    size = sum({(s.st_dev, s.st_ino): s.st_size for s in (f.stat() for f in cdir.rglob("*") if f.is_file())}.values())
     print(f"published {cdir} ({size / 1e6:.1f} MB)")
     gone = prune(out, max(1, args.keep))
     if gone:
