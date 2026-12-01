@@ -403,7 +403,8 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
     mapped = json.loads(pw.read_text(encoding="utf-8"))["pools"] if pw.exists() else {}
     water = {k: v["points"] for k, v in mapped.items()} or None
     outlines = {k: v["outline"] for k, v in mapped.items() if v.get("outline")}
-    geo = grid.add_extras(grid.geometry(reach, channels, nodes, widths=grid.read_widths(tidefile), params=grid.read_params(tidefile)), extras, nodes, exports,
+    params = with_banks(grid.read_params(tidefile), channels, region_dir)
+    geo = grid.add_extras(grid.geometry(reach, channels, nodes, widths=grid.read_widths(tidefile), params=params), extras, nodes, exports,
                           centres=cfg.get("pool_centres"), water=water, outlines=outlines)
     (pub / "geometry" / f"{reach}.json").write_text(json.dumps(geo, separators=(",", ":")), encoding="utf-8")
     start = (now - 14 * DAY) // DAY * DAY
@@ -421,6 +422,8 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
     entry = {
         "id": reach, "kind": "1d-tidal-network", "dims": 1, "network": True,
         "elements": len(channels), "layers": 1, "fields": fields.FIELDS,
+        # How many channels have a bank type (#139): what floats can strand on them.
+        **({"banks": sum(1 for p in params if p.get("bank"))} if any(p.get("bank") for p in params) else {}),
         # In <day>.quality.fdf, loaded only to show them (docs/format.md).
         "quality_fields": (["ec", "salinity"] if qual_file.exists() else []) + (["temperature"] if temp_file.exists() else [])
         + (["ssc"] + (["bed_mud", "erosion"] if sed_file.with_name("gtm_sed_bed.bin").exists() else []) if sed_file.exists() else [])
@@ -449,6 +452,37 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
     writer.swap_link(out_root, stamp)
     writer.prune_folders(out_root, keep, stamp)  # keep the newest few
     return pub
+
+
+def tidal_pools(path: Path, region_dir: Path) -> tuple[list, dict]:
+    """Tidal pools from a region's file (regions/<id>/tidal_pools.toml, #163):
+    each pool's area against level from its ground block's cells (each cell
+    water at and above its bed, `flooded.surveyed_areas`), and where each is
+    drawn (its `centre`)."""
+    from fdmr_plugins import flooded
+    from fdmr_plugins.dsm2 import breach
+
+    pools, centres = [], {}
+    for name, p in tomllib.loads(Path(path).read_text(encoding="utf-8"))["pool"].items():
+        g = json.loads((Path(region_dir) / p["ground"]).read_text(encoding="utf-8"))
+        rows = flooded.surveyed_areas([(0.0, 0.0, b, 1) for b in g["bed"] if b is not None], g["dx"])
+        val = lambda v: float(v["value"] if isinstance(v, dict) else v)  # noqa: E731
+        openings = tuple(breach.Opening(int(o["node"]), float(o["width_m"]), float(o["crest_m"]), float(o["coef"]))
+                         for o in p["opening"])
+        pools.append(breach.TidalPool(name, tuple(z for z, _ in rows), tuple(a for _, a in rows), val(p["start_m"]), openings))
+        if p.get("centre"):
+            centres[name] = {"lon": p["centre"]["lon"], "lat": p["centre"]["lat"]}
+    return pools, centres
+
+
+def with_banks(params: list[dict], channels: list, region_dir: Path) -> list[dict]:
+    """Each channel's own values with its bank type (#139), where the region's
+    bank_channels.json (tools/bank_channels.py) types it; the rest as given."""
+    f = Path(region_dir) / "bank_channels.json"
+    if not f.exists():
+        return params
+    typed = {int(c): v["type"] for c, v in json.loads(f.read_text(encoding="utf-8"))["channels"].items()}
+    return [{**p, "bank": typed[c.number]} if c.number in typed else p for p, c in zip(params, channels)]
 
 
 def temp_dir() -> Path:
@@ -488,6 +522,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--as-of", help="pretend it is this UTC time, to check the forecast against what happened")
     ap.add_argument("--publish", help="publish the run as a reach into this folder (its `latest` link)")
     ap.add_argument("--what-if", help="a what-if's scenario file (fdmr_runner.scenario, #130)")
+    ap.add_argument("--tidal-pools", help="tidal pools missing from DWR's grid to add to this run (#163; a file such as "
+                                          "regions/<id>/tidal_pools.toml); default: dsm2.toml `tidal_pools`, if set")
     args = ap.parse_args(argv)
     region_dir = Path(args.region)
     cfg = load(region_dir)
@@ -558,6 +594,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     run_dir = Path(args.work) / (datetime.fromtimestamp(now, timezone.utc).strftime("%Y%m%dT%H%MZ") + ("-asof" if hindcast else ""))
     summary = study.build(settings, run_dir, start, end, live)
+    pools_file = args.tidal_pools or (str(Path(args.region) / cfg["tidal_pools"]) if cfg.get("tidal_pools") else None)
+    if pools_file:  # water open to the tide that DWR's grid lacks (#163)
+        from fdmr_plugins.dsm2 import breach
+
+        pools, centres = tidal_pools(Path(pools_file), Path(args.region))
+        assumed += breach.add_pools(run_dir, settings.mains, pools)
+        cfg["pool_centres"] = {**centres, **dict(cfg.get("pool_centres") or {})}
+        print(f"tidal pools added (#163): {', '.join(p.name for p in pools)}")
     if whatif.get("breaches"):  # a what-if's breached levees: tables added to the run (#130)
         from fdmr_plugins.dsm2 import breach
 

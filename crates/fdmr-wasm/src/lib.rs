@@ -374,6 +374,12 @@ impl NetworkEngine {
         self.core.borrow_mut().set_manning(n);
     }
 
+    /// Each bank type's Manning's n, by its place in the library (#139): a
+    /// typed channel's n is its own and its banks' by wetted perimeter.
+    pub fn set_bank_manning(&mut self, n: &[f64]) {
+        self.core.borrow_mut().set_bank_manning(n);
+    }
+
     pub fn clear_releases(&mut self) {
         self.core.borrow_mut().clear_releases();
     }

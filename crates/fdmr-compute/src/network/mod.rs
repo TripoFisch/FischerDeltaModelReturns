@@ -241,6 +241,8 @@ pub struct NetworkTracer {
     banks: Vec<Option<usize>>,
     /// Each channel's Manning's n (`set_manning`), for its shear velocity.
     manning: Vec<f64>,
+    /// Each bank type's Manning's n (`set_bank_manning`, #139).
+    bank_manning: Vec<f64>,
     /// What the concentrations are of (`set_shown`).
     shown: Part,
     /// The kind of place every channel is, and each pool's (`set_places`).
@@ -303,6 +305,7 @@ impl NetworkTracer {
             settling: None,
             banks: Vec::new(),
             manning: Vec::new(),
+            bank_manning: Vec::new(),
             shown: Part::Carrier,
             channel_kind: None,
             pool_kinds: Vec::new(),

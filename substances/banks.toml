@@ -12,33 +12,48 @@
 # Each type names the classes of NOAA's Environmental Sensitivity Index it
 # stands for (ref:white2026esi, Table 2.1), the shoreline survey most regions
 # will have, so a region's ESI lines give its banks' types directly.
+#
+# Each type's Manning's n (#139) is that of the material facing the water,
+# from USGS's guide (ref:arcement1989): Table 1's base value for the material
+# (p. 4, the "straight uniform channel" column), plus Table 2's adjustment for
+# vegetation where the type is vegetated (p. 7); each the middle of its
+# table's range, which `range` gives. A region with a measured property of
+# its banks (a riprap's stone size, a beach's grain size) takes the table's
+# row for it instead. The engine weights it with the bed's n by the wetted
+# perimeter each takes (fdmr_math::fate::composite_manning): it sets the
+# channel's shear velocity, and so its lateral mixing toward the banks.
 
 [[bank]]
 id = "riprap-levee"
 name = "Riprap levee"
-esi = ["6B", "8B"]
-note = "Rock or concrete armouring on a levee face: ESI 6B (riprap) and 8B (sheltered man-made structures)."
+esi = ["6B", "8B", "8C"]
+note = "Rock or concrete armouring on a levee face: ESI 6B (riprap), 8B (sheltered man-made structures) and 8C (sheltered riprap, as CDFW's layer names it, ref:cdfw_ds3115)."
+manning = { value = 0.040, range = [0.030, 0.050], source = "ref:arcement1989", note = "Table 1, cobble (64-256 mm); boulder-sized stone (over 256 mm) is 0.040-0.070" }
 
 [[bank]]
 id = "marsh-edge"
 name = "Tule or marsh edge"
 esi = ["10A", "10B"]
 note = "Emergent marsh (tule, bulrush, cordgrass) at the water's edge: ESI 10A (salt and brackish marshes) and 10B (freshwater marshes)."
+manning = { value = 0.104, range = [0.075, 0.132], source = "ref:arcement1989", note = "Table 1, firm soil (0.025-0.032), plus Table 2's 'very large' amount of vegetation (0.050-0.100: dense cattails along the channel)" }
 
 [[bank]]
 id = "mudflat"
 name = "Mudflat"
 esi = ["7", "9A"]
 note = "Exposed and sheltered tidal flats: ESI 7 and 9A."
+manning = { value = 0.029, range = [0.025, 0.032], source = "ref:arcement1989", note = "Table 1, firm soil" }
 
 [[bank]]
 id = "sand-beach"
 name = "Sandy beach"
 esi = ["3A", "4"]
 note = "Sand beaches and riverine sand bars: ESI 3A and 4."
+manning = { value = 0.031, range = [0.026, 0.035], source = "ref:arcement1989", note = "Table 1, coarse sand (1-2 mm), a stable bank; its sand rows (0.012-0.026) hold only for upper-regime flow over a moving bed" }
 
 [[bank]]
 id = "gravel-bar"
 name = "Gravel bar"
 esi = ["5", "6A"]
 note = "Mixed sand and gravel, and gravel beaches and bars: ESI 5 and 6A."
+manning = { value = 0.032, range = [0.028, 0.035], source = "ref:arcement1989", note = "Table 1, gravel (2-64 mm)" }

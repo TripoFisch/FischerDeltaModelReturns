@@ -191,11 +191,16 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                             "A floating parcel in a channel whose banks the region types meets them at 12 eps / w^2, one over "
                             "the mean time for something spread evenly across a channel of width w to first reach either bank "
                             "by lateral mixing eps = 0.6 d u* (u* by Manning's law); at a meeting it strands at its bank "
-                            "type's share, and is taken back at the type's removal rate. Ashore it does not move",
+                            "type's share, and is taken back at the type's removal rate. Ashore it does not move. u* takes the "
+                            "channel's own n for its bed and its bank type's n for its two banks, each as deep as the water, "
+                            "composed over the wetted perimeter (#139)",
                             "Transverse mixing in natural channels, Fischer et al. 1979 ch. 5 (ref:fischer1979); Manning's law "
-                            "(ref:chow1959); first passage of a random walk between absorbing walls (FDMR, checked by simulation); "
+                            "(ref:chow1959); the composite n of Horton and Einstein (Chow 1959 p. 136, ref:chow1959); each bank "
+                            "type's n by its material and vegetation, Arcement and Schneider 1989 Tables 1 and 2 (ref:arcement1989); "
+                            "a channel's bank type from the shoreline nearest it (FDMR); first passage of a random walk between absorbing walls (FDMR, checked by simulation); "
                             "each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)",
-                            "crates/fdmr-math fate.rs bank_meeting_rate, crates/fdmr-compute network/banks.rs, network/mod.rs step_to")],
+                            "crates/fdmr-math fate.rs bank_meeting_rate composite_manning, crates/fdmr-compute network/banks.rs, "
+                            "network/mod.rs step_to; fdmr_plugins.banks")],
         "uptake-by-place": [Maths("areal-first-order",
                                   "A substance taken up at its own areal rate for the kind of place it is in (a channel, a "
                                   "tidal wetland, a flooded island, a forebay: the region's places.toml), over the water's depth "
@@ -619,6 +624,9 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-compute/src/network/banks.rs::floating_parcels_strand_at_the_meeting_rate",
         "crates/fdmr-compute/src/network/banks.rs::refloating_balances_stranding",
         "crates/fdmr-compute/src/network/banks.rs::what_does_not_float_or_has_no_typed_bank_never_strands",
+        "crates/fdmr-math/src/fate.rs::a_channels_n_is_its_bed_and_banks_by_wetted_perimeter",
+        "crates/fdmr-compute/src/network/banks.rs::a_rougher_bank_mixes_faster_by_its_share_of_the_wetted_perimeter",
+        "python/tests/test_banks.py::test_a_channel_takes_the_bank_type_along_most_of_it",
     ),
     "theta-correction": ("crates/fdmr-math/src/fate.rs::rates_with_temperature",),
     "fingas-empirical": (

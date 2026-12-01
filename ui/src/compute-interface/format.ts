@@ -37,6 +37,8 @@ export interface ReachEntry {
   waves?: string;
   /** How many of its land edges have a bank type (#114): what floats can strand on them. */
   shores?: number;
+  /** A network's: how many of its channels have a bank type (#139): what floats can strand on them. */
+  banks?: number;
 }
 
 /** Where each flood's water was before it crossed the mouth (exchange.json `catchment`, #110). */
@@ -227,7 +229,7 @@ export interface LineGeometry {
 export interface NetworkGeometry {
   /** `width_m`: the channel's mean water-surface width. `manning`, `dispersion_m`, `bottom_m` (up and down ends): the
    * channel's own values, where published (#177). `name`: the network's own name for it, where it has one. */
-  elements: { id: number; up: number; down: number; start_m?: number; end_m: number; width_m?: number; name?: string; manning?: number; dispersion_m?: number; bottom_m?: [number, number] }[];
+  elements: { id: number; up: number; down: number; start_m?: number; end_m: number; width_m?: number; name?: string; manning?: number; dispersion_m?: number; bottom_m?: [number, number]; bank?: string }[];
   nodes: { id: number; lon: number; lat: number; kind?: string; name?: string }[];
   lines: [number, number][][];
   /** `lon`, `lat`: where the pool lies, if published. `points`: places spread
