@@ -1,308 +1,1173 @@
 {
  "network": "tidal",
- "train": "2026-10-30",
- "test": "2026-11-13",
+ "train": [
+  "2026-02-21",
+  "2026-05-16",
+  "2026-10-30"
+ ],
+ "test": [
+  "2026-03-07",
+  "2026-09-05",
+  "2026-11-13"
+ ],
  "days": 14.0,
  "fitted": "manning",
+ "held_out_stations": [
+  "gouda.hollandscheijssel",
+  "haringvliet.2",
+  "spijkenisse.oudemaas.brug"
+ ],
  "fits": [
   {
-   "manning": 0.018,
-   "stations": 10,
-   "median_rmse_m": 0.137,
-   "median_rmse_tide_m": 0.103,
-   "mean_abs_bias_m": 0.084,
-   "median_range_ratio": 1.042,
-   "median_abs_lag_min": 10.0,
-   "median_willmott": 0.976,
-   "cpu_s": 0.7
-  },
-  {
    "manning": 0.02,
-   "stations": 10,
-   "median_rmse_m": 0.122,
-   "median_rmse_tide_m": 0.091,
-   "mean_abs_bias_m": 0.076,
-   "median_range_ratio": 1.032,
-   "median_abs_lag_min": 15.0,
-   "median_willmott": 0.978,
-   "cpu_s": 0.6
+   "mean_median_rmse_tide_m": 0.0603,
+   "fortnights": [
+    {
+     "from": "2026-02-21",
+     "stations": 10,
+     "median_rmse_m": 0.073,
+     "median_rmse_tide_m": 0.068,
+     "mean_abs_bias_m": 0.078,
+     "median_range_ratio": 1.048,
+     "median_abs_lag_min": 5.0,
+     "median_willmott": 0.992,
+     "cpu_s": 2.1
+    },
+    {
+     "from": "2026-05-16",
+     "stations": 10,
+     "median_rmse_m": 0.154,
+     "median_rmse_tide_m": 0.055,
+     "mean_abs_bias_m": 0.115,
+     "median_range_ratio": 1.073,
+     "median_abs_lag_min": 10.0,
+     "median_willmott": 0.97,
+     "cpu_s": 2.0
+    },
+    {
+     "from": "2026-10-30",
+     "stations": 10,
+     "median_rmse_m": 0.119,
+     "median_rmse_tide_m": 0.058,
+     "mean_abs_bias_m": 0.085,
+     "median_range_ratio": 1.059,
+     "median_abs_lag_min": 10.0,
+     "median_willmott": 0.98,
+     "cpu_s": 2.1
+    }
+   ]
   },
   {
    "manning": 0.022,
-   "stations": 10,
-   "median_rmse_m": 0.112,
-   "median_rmse_tide_m": 0.078,
-   "mean_abs_bias_m": 0.068,
-   "median_range_ratio": 1.022,
-   "median_abs_lag_min": 15.0,
-   "median_willmott": 0.98,
-   "cpu_s": 0.6
+   "mean_median_rmse_tide_m": 0.059,
+   "fortnights": [
+    {
+     "from": "2026-02-21",
+     "stations": 10,
+     "median_rmse_m": 0.074,
+     "median_rmse_tide_m": 0.073,
+     "mean_abs_bias_m": 0.063,
+     "median_range_ratio": 1.024,
+     "median_abs_lag_min": 5.0,
+     "median_willmott": 0.994,
+     "cpu_s": 2.1
+    },
+    {
+     "from": "2026-05-16",
+     "stations": 10,
+     "median_rmse_m": 0.136,
+     "median_rmse_tide_m": 0.051,
+     "mean_abs_bias_m": 0.101,
+     "median_range_ratio": 1.05,
+     "median_abs_lag_min": 10.0,
+     "median_willmott": 0.976,
+     "cpu_s": 2.0
+    },
+    {
+     "from": "2026-10-30",
+     "stations": 10,
+     "median_rmse_m": 0.107,
+     "median_rmse_tide_m": 0.053,
+     "mean_abs_bias_m": 0.077,
+     "median_range_ratio": 1.038,
+     "median_abs_lag_min": 10.0,
+     "median_willmott": 0.984,
+     "cpu_s": 2.0
+    }
+   ]
   },
   {
    "manning": 0.024,
-   "stations": 10,
-   "median_rmse_m": 0.104,
-   "median_rmse_tide_m": 0.07,
-   "mean_abs_bias_m": 0.06,
-   "median_range_ratio": 1.01,
-   "median_abs_lag_min": 15.0,
-   "median_willmott": 0.983,
-   "cpu_s": 0.7
+   "mean_median_rmse_tide_m": 0.0567,
+   "fortnights": [
+    {
+     "from": "2026-02-21",
+     "stations": 10,
+     "median_rmse_m": 0.088,
+     "median_rmse_tide_m": 0.078,
+     "mean_abs_bias_m": 0.06,
+     "median_range_ratio": 1.003,
+     "median_abs_lag_min": 5.0,
+     "median_willmott": 0.991,
+     "cpu_s": 2.1
+    },
+    {
+     "from": "2026-05-16",
+     "stations": 10,
+     "median_rmse_m": 0.116,
+     "median_rmse_tide_m": 0.046,
+     "mean_abs_bias_m": 0.087,
+     "median_range_ratio": 1.027,
+     "median_abs_lag_min": 10.0,
+     "median_willmott": 0.98,
+     "cpu_s": 2.0
+    },
+    {
+     "from": "2026-10-30",
+     "stations": 10,
+     "median_rmse_m": 0.093,
+     "median_rmse_tide_m": 0.046,
+     "mean_abs_bias_m": 0.07,
+     "median_range_ratio": 1.018,
+     "median_abs_lag_min": 5.0,
+     "median_willmott": 0.986,
+     "cpu_s": 2.1
+    }
+   ]
   },
   {
    "manning": 0.026,
-   "stations": 10,
-   "median_rmse_m": 0.091,
-   "median_rmse_tide_m": 0.067,
-   "mean_abs_bias_m": 0.053,
-   "median_range_ratio": 0.998,
-   "median_abs_lag_min": 15.0,
-   "median_willmott": 0.986,
-   "cpu_s": 0.7
+   "mean_median_rmse_tide_m": 0.0547,
+   "fortnights": [
+    {
+     "from": "2026-02-21",
+     "stations": 10,
+     "median_rmse_m": 0.095,
+     "median_rmse_tide_m": 0.078,
+     "mean_abs_bias_m": 0.067,
+     "median_range_ratio": 0.983,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.992,
+     "cpu_s": 2.0
+    },
+    {
+     "from": "2026-05-16",
+     "stations": 10,
+     "median_rmse_m": 0.096,
+     "median_rmse_tide_m": 0.041,
+     "mean_abs_bias_m": 0.073,
+     "median_range_ratio": 1.004,
+     "median_abs_lag_min": 5.0,
+     "median_willmott": 0.984,
+     "cpu_s": 2.1
+    },
+    {
+     "from": "2026-10-30",
+     "stations": 10,
+     "median_rmse_m": 0.088,
+     "median_rmse_tide_m": 0.045,
+     "mean_abs_bias_m": 0.063,
+     "median_range_ratio": 1.0,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.988,
+     "cpu_s": 2.0
+    }
+   ]
   },
   {
    "manning": 0.028,
-   "stations": 10,
-   "median_rmse_m": 0.085,
-   "median_rmse_tide_m": 0.065,
-   "mean_abs_bias_m": 0.046,
-   "median_range_ratio": 0.986,
-   "median_abs_lag_min": 15.0,
-   "median_willmott": 0.987,
-   "cpu_s": 0.7
+   "mean_median_rmse_tide_m": 0.055,
+   "fortnights": [
+    {
+     "from": "2026-02-21",
+     "stations": 10,
+     "median_rmse_m": 0.099,
+     "median_rmse_tide_m": 0.081,
+     "mean_abs_bias_m": 0.088,
+     "median_range_ratio": 0.959,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.99,
+     "cpu_s": 2.0
+    },
+    {
+     "from": "2026-05-16",
+     "stations": 10,
+     "median_rmse_m": 0.077,
+     "median_rmse_tide_m": 0.042,
+     "mean_abs_bias_m": 0.06,
+     "median_range_ratio": 0.976,
+     "median_abs_lag_min": 5.0,
+     "median_willmott": 0.989,
+     "cpu_s": 2.0
+    },
+    {
+     "from": "2026-10-30",
+     "stations": 10,
+     "median_rmse_m": 0.077,
+     "median_rmse_tide_m": 0.042,
+     "mean_abs_bias_m": 0.056,
+     "median_range_ratio": 0.981,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.991,
+     "cpu_s": 2.0
+    }
+   ]
   },
   {
    "manning": 0.03,
-   "stations": 10,
-   "median_rmse_m": 0.08,
-   "median_rmse_tide_m": 0.064,
-   "mean_abs_bias_m": 0.039,
-   "median_range_ratio": 0.974,
-   "median_abs_lag_min": 15.0,
-   "median_willmott": 0.988,
-   "cpu_s": 0.7
+   "mean_median_rmse_tide_m": 0.0567,
+   "fortnights": [
+    {
+     "from": "2026-02-21",
+     "stations": 10,
+     "median_rmse_m": 0.127,
+     "median_rmse_tide_m": 0.08,
+     "mean_abs_bias_m": 0.116,
+     "median_range_ratio": 0.934,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.986,
+     "cpu_s": 2.1
+    },
+    {
+     "from": "2026-05-16",
+     "stations": 10,
+     "median_rmse_m": 0.075,
+     "median_rmse_tide_m": 0.046,
+     "mean_abs_bias_m": 0.048,
+     "median_range_ratio": 0.95,
+     "median_abs_lag_min": 5.0,
+     "median_willmott": 0.991,
+     "cpu_s": 2.1
+    },
+    {
+     "from": "2026-10-30",
+     "stations": 10,
+     "median_rmse_m": 0.074,
+     "median_rmse_tide_m": 0.044,
+     "mean_abs_bias_m": 0.05,
+     "median_range_ratio": 0.963,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.992,
+     "cpu_s": 2.0
+    }
+   ]
+  },
+  {
+   "manning": 0.032,
+   "mean_median_rmse_tide_m": 0.0617,
+   "fortnights": [
+    {
+     "from": "2026-02-21",
+     "stations": 10,
+     "median_rmse_m": 0.145,
+     "median_rmse_tide_m": 0.084,
+     "mean_abs_bias_m": 0.144,
+     "median_range_ratio": 0.91,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.979,
+     "cpu_s": 2.0
+    },
+    {
+     "from": "2026-05-16",
+     "stations": 10,
+     "median_rmse_m": 0.069,
+     "median_rmse_tide_m": 0.051,
+     "mean_abs_bias_m": 0.035,
+     "median_range_ratio": 0.929,
+     "median_abs_lag_min": 5.0,
+     "median_willmott": 0.994,
+     "cpu_s": 2.1
+    },
+    {
+     "from": "2026-10-30",
+     "stations": 10,
+     "median_rmse_m": 0.072,
+     "median_rmse_tide_m": 0.05,
+     "mean_abs_bias_m": 0.043,
+     "median_range_ratio": 0.934,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.992,
+     "cpu_s": 2.1
+    }
+   ]
   },
   {
    "manning": 0.034,
-   "stations": 10,
-   "median_rmse_m": 0.074,
-   "median_rmse_tide_m": 0.065,
-   "mean_abs_bias_m": 0.026,
-   "median_range_ratio": 0.945,
-   "median_abs_lag_min": 10.0,
-   "median_willmott": 0.99,
-   "cpu_s": 0.7
+   "mean_median_rmse_tide_m": 0.065,
+   "fortnights": [
+    {
+     "from": "2026-02-21",
+     "stations": 10,
+     "median_rmse_m": 0.169,
+     "median_rmse_tide_m": 0.088,
+     "mean_abs_bias_m": 0.171,
+     "median_range_ratio": 0.878,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.972,
+     "cpu_s": 2.1
+    },
+    {
+     "from": "2026-05-16",
+     "stations": 10,
+     "median_rmse_m": 0.061,
+     "median_rmse_tide_m": 0.052,
+     "mean_abs_bias_m": 0.022,
+     "median_range_ratio": 0.885,
+     "median_abs_lag_min": 5.0,
+     "median_willmott": 0.995,
+     "cpu_s": 2.1
+    },
+    {
+     "from": "2026-10-30",
+     "stations": 10,
+     "median_rmse_m": 0.068,
+     "median_rmse_tide_m": 0.055,
+     "mean_abs_bias_m": 0.036,
+     "median_range_ratio": 0.905,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.994,
+     "cpu_s": 2.1
+    }
+   ]
   },
   {
    "manning": 0.038,
-   "stations": 10,
-   "median_rmse_m": 0.064,
-   "median_rmse_tide_m": 0.062,
-   "mean_abs_bias_m": 0.018,
-   "median_range_ratio": 0.899,
-   "median_abs_lag_min": 10.0,
-   "median_willmott": 0.992,
-   "cpu_s": 0.7
+   "mean_median_rmse_tide_m": 0.0747,
+   "fortnights": [
+    {
+     "from": "2026-02-21",
+     "stations": 10,
+     "median_rmse_m": 0.229,
+     "median_rmse_tide_m": 0.101,
+     "mean_abs_bias_m": 0.224,
+     "median_range_ratio": 0.826,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.948,
+     "cpu_s": 2.1
+    },
+    {
+     "from": "2026-05-16",
+     "stations": 10,
+     "median_rmse_m": 0.061,
+     "median_rmse_tide_m": 0.057,
+     "mean_abs_bias_m": 0.021,
+     "median_range_ratio": 0.842,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.993,
+     "cpu_s": 2.2
+    },
+    {
+     "from": "2026-10-30",
+     "stations": 10,
+     "median_rmse_m": 0.07,
+     "median_rmse_tide_m": 0.066,
+     "mean_abs_bias_m": 0.024,
+     "median_range_ratio": 0.866,
+     "median_abs_lag_min": 0.0,
+     "median_willmott": 0.993,
+     "cpu_s": 2.1
+    }
+   ]
   }
  ],
- "manning": 0.038,
+ "manning": 0.026,
  "test_summary": {
-  "stations": 10,
-  "median_rmse_m": 0.105,
-  "median_rmse_tide_m": 0.096,
-  "mean_abs_bias_m": 0.02,
-  "median_range_ratio": 0.916,
+  "stations": 33,
+  "median_rmse_m": 0.086,
+  "median_rmse_tide_m": 0.059,
+  "mean_abs_bias_m": 0.06,
+  "median_range_ratio": 1.011,
   "median_abs_lag_min": 10.0,
-  "median_willmott": 0.986
+  "median_willmott": 0.984
  },
- "test_stations": {
-  "maassluis": {
-   "rmse_m": 0.066,
-   "bias_m": 0.014,
-   "rmse_tide_m": 0.065,
-   "range_ratio": 0.931,
-   "measured_range_m": 1.74,
-   "lag_min": 0,
-   "willmott": 0.997,
-   "readings": 2017
+ "tests": {
+  "2026-03-07": {
+   "summary": {
+    "stations": 11,
+    "median_rmse_m": 0.069,
+    "median_rmse_tide_m": 0.059,
+    "mean_abs_bias_m": 0.039,
+    "median_range_ratio": 1.025,
+    "median_abs_lag_min": 0.0,
+    "median_willmott": 0.989
+   },
+   "summary_fitted_stations": {
+    "stations": 10,
+    "median_rmse_m": 0.066,
+    "median_rmse_tide_m": 0.059,
+    "mean_abs_bias_m": 0.038,
+    "median_range_ratio": 1.038,
+    "median_abs_lag_min": 0.0,
+    "median_willmott": 0.99
+   },
+   "stations": {
+    "maassluis": {
+     "rmse_m": 0.046,
+     "bias_m": -0.011,
+     "rmse_tide_m": 0.045,
+     "range_ratio": 0.952,
+     "measured_range_m": 1.75,
+     "lag_min": 0,
+     "willmott": 0.998,
+     "readings": 2004
+    },
+    "vlaardingen": {
+     "rmse_m": 0.069,
+     "bias_m": -0.034,
+     "rmse_tide_m": 0.06,
+     "range_ratio": 0.9,
+     "measured_range_m": 1.8,
+     "lag_min": 0,
+     "willmott": 0.996,
+     "readings": 2007
+    },
+    "rotterdam.nieuwemaas.boerengat": {
+     "rmse_m": 0.077,
+     "bias_m": -0.028,
+     "rmse_tide_m": 0.072,
+     "range_ratio": 0.872,
+     "measured_range_m": 1.8,
+     "lag_min": 0,
+     "willmott": 0.995,
+     "readings": 2012
+    },
+    "krimpenaandelek.lek": {
+     "rmse_m": 0.106,
+     "bias_m": -0.074,
+     "rmse_tide_m": 0.077,
+     "range_ratio": 1.072,
+     "measured_range_m": 1.3,
+     "lag_min": -10,
+     "willmott": 0.987,
+     "readings": 2006
+    },
+    "schoonhoven": {
+     "rmse_m": 0.181,
+     "bias_m": -0.076,
+     "rmse_tide_m": 0.164,
+     "range_ratio": 1.256,
+     "measured_range_m": 1.23,
+     "lag_min": -20,
+     "willmott": 0.961,
+     "readings": 2006
+    },
+    "spijkenisse.oudemaas": {
+     "rmse_m": 0.062,
+     "bias_m": -0.046,
+     "rmse_tide_m": 0.042,
+     "range_ratio": 0.947,
+     "measured_range_m": 1.63,
+     "lag_min": 0,
+     "willmott": 0.997,
+     "readings": 2006
+    },
+    "heinenoord.goidschalxoord": {
+     "rmse_m": 0.079,
+     "bias_m": -0.067,
+     "rmse_tide_m": 0.042,
+     "range_ratio": 1.051,
+     "measured_range_m": 1.15,
+     "lag_min": 0,
+     "willmott": 0.991,
+     "readings": 2007
+    },
+    "dordrecht.oudemaas.benedenmerwede": {
+     "rmse_m": 0.06,
+     "bias_m": -0.032,
+     "rmse_tide_m": 0.051,
+     "range_ratio": 1.025,
+     "measured_range_m": 0.82,
+     "lag_min": -10,
+     "willmott": 0.989,
+     "readings": 2014
+    },
+    "moerdijk": {
+     "rmse_m": 0.06,
+     "bias_m": 0.007,
+     "rmse_tide_m": 0.059,
+     "range_ratio": 1.182,
+     "measured_range_m": 0.41,
+     "lag_min": -10,
+     "willmott": 0.972,
+     "readings": 2007
+    },
+    "hellevoetsluis": {
+     "rmse_m": 0.059,
+     "bias_m": 0.005,
+     "rmse_tide_m": 0.059,
+     "range_ratio": 1.188,
+     "measured_range_m": 0.4,
+     "lag_min": 0,
+     "willmott": 0.974,
+     "readings": 2007
+    },
+    "gouda.hollandscheijssel": {
+     "rmse_m": 0.155,
+     "bias_m": -0.054,
+     "rmse_tide_m": 0.145,
+     "range_ratio": 1.003,
+     "measured_range_m": 1.83,
+     "lag_min": -20,
+     "willmott": 0.98,
+     "readings": 2012
+    }
+   },
+   "cost": {
+    "cpu_s": 2.1,
+    "steps": 4608,
+    "days": 14.0
+   }
   },
-  "vlaardingen": {
-   "rmse_m": 0.103,
-   "bias_m": -0.001,
-   "rmse_tide_m": 0.103,
-   "range_ratio": 0.847,
-   "measured_range_m": 1.8,
-   "lag_min": -10,
-   "willmott": 0.992,
-   "readings": 2017
+  "2026-09-05": {
+   "summary": {
+    "stations": 11,
+    "median_rmse_m": 0.096,
+    "median_rmse_tide_m": 0.054,
+    "mean_abs_bias_m": 0.069,
+    "median_range_ratio": 0.983,
+    "median_abs_lag_min": 10.0,
+    "median_willmott": 0.984
+   },
+   "summary_fitted_stations": {
+    "stations": 10,
+    "median_rmse_m": 0.09,
+    "median_rmse_tide_m": 0.052,
+    "mean_abs_bias_m": 0.068,
+    "median_range_ratio": 1.0,
+    "median_abs_lag_min": 10.0,
+    "median_willmott": 0.985
+   },
+   "stations": {
+    "maassluis": {
+     "rmse_m": 0.057,
+     "bias_m": -0.019,
+     "rmse_tide_m": 0.054,
+     "range_ratio": 0.968,
+     "measured_range_m": 1.8,
+     "lag_min": 0,
+     "willmott": 0.998,
+     "readings": 2016
+    },
+    "vlaardingen": {
+     "rmse_m": 0.081,
+     "bias_m": -0.053,
+     "rmse_tide_m": 0.061,
+     "range_ratio": 0.915,
+     "measured_range_m": 1.87,
+     "lag_min": 0,
+     "willmott": 0.995,
+     "readings": 2016
+    },
+    "rotterdam.nieuwemaas.boerengat": {
+     "rmse_m": 0.109,
+     "bias_m": -0.074,
+     "rmse_tide_m": 0.08,
+     "range_ratio": 0.858,
+     "measured_range_m": 1.88,
+     "lag_min": 0,
+     "willmott": 0.991,
+     "readings": 2017
+    },
+    "krimpenaandelek.lek": {
+     "rmse_m": 0.12,
+     "bias_m": -0.088,
+     "rmse_tide_m": 0.082,
+     "range_ratio": 1.034,
+     "measured_range_m": 1.36,
+     "lag_min": -10,
+     "willmott": 0.984,
+     "readings": 2016
+    },
+    "schoonhoven": {
+     "rmse_m": 0.193,
+     "bias_m": -0.072,
+     "rmse_tide_m": 0.179,
+     "range_ratio": 1.243,
+     "measured_range_m": 1.27,
+     "lag_min": -30,
+     "willmott": 0.957,
+     "readings": 2016
+    },
+    "spijkenisse.oudemaas": {
+     "rmse_m": 0.084,
+     "bias_m": -0.066,
+     "rmse_tide_m": 0.051,
+     "range_ratio": 0.956,
+     "measured_range_m": 1.69,
+     "lag_min": 0,
+     "willmott": 0.994,
+     "readings": 2016
+    },
+    "heinenoord.goidschalxoord": {
+     "rmse_m": 0.101,
+     "bias_m": -0.087,
+     "rmse_tide_m": 0.051,
+     "range_ratio": 1.017,
+     "measured_range_m": 1.23,
+     "lag_min": -10,
+     "willmott": 0.986,
+     "readings": 2016
+    },
+    "dordrecht.oudemaas.benedenmerwede": {
+     "rmse_m": 0.096,
+     "bias_m": -0.084,
+     "rmse_tide_m": 0.046,
+     "range_ratio": 0.983,
+     "measured_range_m": 0.84,
+     "lag_min": -10,
+     "willmott": 0.973,
+     "readings": 2016
+    },
+    "moerdijk": {
+     "rmse_m": 0.08,
+     "bias_m": -0.072,
+     "rmse_tide_m": 0.034,
+     "range_ratio": 1.157,
+     "measured_range_m": 0.39,
+     "lag_min": -10,
+     "willmott": 0.942,
+     "readings": 2016
+    },
+    "hellevoetsluis": {
+     "rmse_m": 0.08,
+     "bias_m": -0.063,
+     "rmse_tide_m": 0.049,
+     "range_ratio": 1.194,
+     "measured_range_m": 0.44,
+     "lag_min": 20,
+     "willmott": 0.95,
+     "readings": 2016
+    },
+    "gouda.hollandscheijssel": {
+     "rmse_m": 0.18,
+     "bias_m": -0.081,
+     "rmse_tide_m": 0.16,
+     "range_ratio": 0.968,
+     "measured_range_m": 1.93,
+     "lag_min": -20,
+     "willmott": 0.974,
+     "readings": 2001
+    }
+   },
+   "cost": {
+    "cpu_s": 2.0,
+    "steps": 4608,
+    "days": 14.0
+   }
   },
-  "rotterdam.nieuwemaas.boerengat": {
-   "rmse_m": 0.123,
-   "bias_m": -0.008,
-   "rmse_tide_m": 0.123,
-   "range_ratio": 0.822,
-   "measured_range_m": 1.79,
-   "lag_min": -10,
-   "willmott": 0.988,
-   "readings": 2017
-  },
-  "krimpenaandelek.lek": {
-   "rmse_m": 0.111,
-   "bias_m": 0.003,
-   "rmse_tide_m": 0.111,
-   "range_ratio": 0.906,
-   "measured_range_m": 1.31,
-   "lag_min": -20,
-   "willmott": 0.985,
-   "readings": 2017
-  },
-  "schoonhoven": {
-   "rmse_m": 0.119,
-   "bias_m": 0.023,
-   "rmse_tide_m": 0.117,
-   "range_ratio": 1.012,
-   "measured_range_m": 1.21,
-   "lag_min": -20,
-   "willmott": 0.98,
-   "readings": 2017
-  },
-  "spijkenisse.oudemaas": {
-   "rmse_m": 0.088,
-   "bias_m": 0.003,
-   "rmse_tide_m": 0.088,
-   "range_ratio": 0.86,
-   "measured_range_m": 1.62,
-   "lag_min": 0,
-   "willmott": 0.993,
-   "readings": 2017
-  },
-  "heinenoord.goidschalxoord": {
-   "rmse_m": 0.07,
-   "bias_m": -0.007,
-   "rmse_tide_m": 0.069,
-   "range_ratio": 0.938,
-   "measured_range_m": 1.15,
-   "lag_min": -10,
-   "willmott": 0.993,
-   "readings": 2017
-  },
-  "dordrecht.oudemaas.benedenmerwede": {
-   "rmse_m": 0.108,
-   "bias_m": 0.04,
-   "rmse_tide_m": 0.101,
-   "range_ratio": 0.926,
-   "measured_range_m": 0.79,
-   "lag_min": -10,
-   "willmott": 0.967,
-   "readings": 2017
-  },
-  "moerdijk": {
-   "rmse_m": 0.107,
-   "bias_m": 0.056,
-   "rmse_tide_m": 0.091,
-   "range_ratio": 0.934,
-   "measured_range_m": 0.37,
-   "lag_min": -30,
-   "willmott": 0.936,
-   "readings": 2017
-  },
-  "hellevoetsluis": {
-   "rmse_m": 0.087,
-   "bias_m": 0.043,
-   "rmse_tide_m": 0.076,
-   "range_ratio": 0.897,
-   "measured_range_m": 0.39,
-   "lag_min": 0,
-   "willmott": 0.958,
-   "readings": 2017
+  "2026-11-13": {
+   "summary": {
+    "stations": 11,
+    "median_rmse_m": 0.1,
+    "median_rmse_tide_m": 0.06,
+    "mean_abs_bias_m": 0.071,
+    "median_range_ratio": 1.011,
+    "median_abs_lag_min": 10.0,
+    "median_willmott": 0.984
+   },
+   "summary_fitted_stations": {
+    "stations": 10,
+    "median_rmse_m": 0.099,
+    "median_rmse_tide_m": 0.059,
+    "mean_abs_bias_m": 0.07,
+    "median_range_ratio": 1.022,
+    "median_abs_lag_min": 5.0,
+    "median_willmott": 0.984
+   },
+   "stations": {
+    "maassluis": {
+     "rmse_m": 0.044,
+     "bias_m": -0.016,
+     "rmse_tide_m": 0.041,
+     "range_ratio": 0.951,
+     "measured_range_m": 1.74,
+     "lag_min": 0,
+     "willmott": 0.999,
+     "readings": 2017
+    },
+    "vlaardingen": {
+     "rmse_m": 0.069,
+     "bias_m": -0.041,
+     "rmse_tide_m": 0.056,
+     "range_ratio": 0.903,
+     "measured_range_m": 1.8,
+     "lag_min": 0,
+     "willmott": 0.997,
+     "readings": 2017
+    },
+    "rotterdam.nieuwemaas.boerengat": {
+     "rmse_m": 0.086,
+     "bias_m": -0.049,
+     "rmse_tide_m": 0.07,
+     "range_ratio": 0.87,
+     "measured_range_m": 1.79,
+     "lag_min": 0,
+     "willmott": 0.995,
+     "readings": 2017
+    },
+    "krimpenaandelek.lek": {
+     "rmse_m": 0.125,
+     "bias_m": -0.095,
+     "rmse_tide_m": 0.082,
+     "range_ratio": 1.048,
+     "measured_range_m": 1.31,
+     "lag_min": -10,
+     "willmott": 0.984,
+     "readings": 2017
+    },
+    "schoonhoven": {
+     "rmse_m": 0.205,
+     "bias_m": -0.085,
+     "rmse_tide_m": 0.186,
+     "range_ratio": 1.282,
+     "measured_range_m": 1.21,
+     "lag_min": -30,
+     "willmott": 0.954,
+     "readings": 2017
+    },
+    "spijkenisse.oudemaas": {
+     "rmse_m": 0.075,
+     "bias_m": -0.063,
+     "rmse_tide_m": 0.039,
+     "range_ratio": 0.95,
+     "measured_range_m": 1.62,
+     "lag_min": 0,
+     "willmott": 0.996,
+     "readings": 2017
+    },
+    "heinenoord.goidschalxoord": {
+     "rmse_m": 0.111,
+     "bias_m": -0.101,
+     "rmse_tide_m": 0.047,
+     "range_ratio": 1.034,
+     "measured_range_m": 1.15,
+     "lag_min": 0,
+     "willmott": 0.984,
+     "readings": 2017
+    },
+    "dordrecht.oudemaas.benedenmerwede": {
+     "rmse_m": 0.1,
+     "bias_m": -0.082,
+     "rmse_tide_m": 0.058,
+     "range_ratio": 1.011,
+     "measured_range_m": 0.79,
+     "lag_min": -10,
+     "willmott": 0.976,
+     "readings": 2017
+    },
+    "moerdijk": {
+     "rmse_m": 0.098,
+     "bias_m": -0.078,
+     "rmse_tide_m": 0.06,
+     "range_ratio": 1.204,
+     "measured_range_m": 0.37,
+     "lag_min": -10,
+     "willmott": 0.953,
+     "readings": 2017
+    },
+    "hellevoetsluis": {
+     "rmse_m": 0.109,
+     "bias_m": -0.086,
+     "rmse_tide_m": 0.067,
+     "range_ratio": 1.23,
+     "measured_range_m": 0.39,
+     "lag_min": 10,
+     "willmott": 0.945,
+     "readings": 2017
+    },
+    "gouda.hollandscheijssel": {
+     "rmse_m": 0.173,
+     "bias_m": -0.085,
+     "rmse_tide_m": 0.151,
+     "range_ratio": 0.972,
+     "measured_range_m": 1.83,
+     "lag_min": -20,
+     "willmott": 0.977,
+     "readings": 2017
+    }
+   },
+   "cost": {
+    "cpu_s": 2.1,
+    "steps": 4608,
+    "days": 14.0
+   }
   }
  },
- "cost": {
-  "cpu_s": 0.7,
-  "steps": 4608,
-  "days": 14.0
- },
- "run": "2026-11-29",
+ "run": "2026-12-01",
  "chloride": {
   "fits": [
    {
+    "dispersion_m": 1000.0,
+    "mean_median_rmse": 448,
+    "fortnights": [
+     {
+      "from": "2026-02-21",
+      "stations": 5,
+      "median_rmse": 56,
+      "median_willmott": 0.157
+     },
+     {
+      "from": "2026-05-16",
+      "stations": 5,
+      "median_rmse": 431,
+      "median_willmott": 0.338
+     },
+     {
+      "from": "2026-10-30",
+      "stations": 5,
+      "median_rmse": 858,
+      "median_willmott": 0.441
+     }
+    ]
+   },
+   {
     "dispersion_m": 2000.0,
-    "median_rmse": 1104,
-    "median_willmott": 0.475
+    "mean_median_rmse": 378,
+    "fortnights": [
+     {
+      "from": "2026-02-21",
+      "stations": 5,
+      "median_rmse": 58,
+      "median_willmott": 0.157
+     },
+     {
+      "from": "2026-05-16",
+      "stations": 5,
+      "median_rmse": 397,
+      "median_willmott": 0.338
+     },
+     {
+      "from": "2026-10-30",
+      "stations": 5,
+      "median_rmse": 680,
+      "median_willmott": 0.65
+     }
+    ]
    },
    {
     "dispersion_m": 3000.0,
-    "median_rmse": 884,
-    "median_willmott": 0.557
+    "mean_median_rmse": 500,
+    "fortnights": [
+     {
+      "from": "2026-02-21",
+      "stations": 5,
+      "median_rmse": 68,
+      "median_willmott": 0.203
+     },
+     {
+      "from": "2026-05-16",
+      "stations": 5,
+      "median_rmse": 381,
+      "median_willmott": 0.398
+     },
+     {
+      "from": "2026-10-30",
+      "stations": 5,
+      "median_rmse": 1050,
+      "median_willmott": 0.804
+     }
+    ]
    },
    {
     "dispersion_m": 5000.0,
-    "median_rmse": 970,
-    "median_willmott": 0.706
+    "mean_median_rmse": 486,
+    "fortnights": [
+     {
+      "from": "2026-02-21",
+      "stations": 5,
+      "median_rmse": 92,
+      "median_willmott": 0.248
+     },
+     {
+      "from": "2026-05-16",
+      "stations": 5,
+      "median_rmse": 550,
+      "median_willmott": 0.347
+     },
+     {
+      "from": "2026-10-30",
+      "stations": 5,
+      "median_rmse": 816,
+      "median_willmott": 0.782
+     }
+    ]
    }
   ],
-  "dispersion_m": 3000.0,
-  "test_stations": {
-   "rotterdam.lekhaven": {
-    "median_measured": 3188,
-    "median_model": 1168,
-    "p95_measured": 7142,
-    "p95_model": 2817,
-    "bias": -1921,
-    "rmse": 2418,
-    "willmott": 0.683,
-    "daily_r": 0.994,
-    "readings": 2017
+  "dispersion_m": 2000.0,
+  "tests": {
+   "2026-03-07": {
+    "summary": {
+     "stations": 7,
+     "median_rmse": 735,
+     "median_willmott": 0.272
+    },
+    "stations": {
+     "rotterdam.lekhaven": {
+      "median_measured": 594,
+      "median_model": 112,
+      "p95_measured": 1600,
+      "p95_model": 129,
+      "bias": -564,
+      "rmse": 735,
+      "willmott": 0.435,
+      "daily_r": 0.871,
+      "readings": 2017
+     },
+     "rotterdam.brienenoordbrug": {
+      "median_measured": 78,
+      "median_model": 108,
+      "p95_measured": 132,
+      "p95_model": 111,
+      "bias": 16,
+      "rmse": 92,
+      "willmott": 0.131,
+      "daily_r": 0.429,
+      "readings": 2017
+     },
+     "kinderdijk.lek": {
+      "median_measured": 72,
+      "median_model": 107,
+      "p95_measured": 86,
+      "p95_model": 107,
+      "bias": 35,
+      "rmse": 36,
+      "willmott": 0.272,
+      "daily_r": 0.524,
+      "readings": 2017
+     },
+     "spijkenisse.beerenplaat": {
+      "median_measured": 62,
+      "median_model": 127,
+      "p95_measured": 222,
+      "p95_model": 195,
+      "bias": 20,
+      "rmse": 246,
+      "willmott": 0.642,
+      "daily_r": 0.976,
+      "readings": 2017
+     },
+     "stellendam.binnen": {
+      "median_measured": 758,
+      "median_model": 7977,
+      "p95_measured": 1492,
+      "p95_model": 15206,
+      "bias": 8243,
+      "rmse": 8884,
+      "willmott": 0.092,
+      "daily_r": 0.748,
+      "readings": 2017
+     },
+     "spijkenisse.oudemaas.brug": {
+      "median_measured": 72,
+      "median_model": 134,
+      "p95_measured": 3272,
+      "p95_model": 377,
+      "bias": -635,
+      "rmse": 1223,
+      "willmott": 0.512,
+      "daily_r": 0.893,
+      "readings": 1997
+     },
+     "haringvliet.2": {
+      "median_measured": 1086,
+      "median_model": 6017,
+      "p95_measured": 1289,
+      "p95_model": 7564,
+      "bias": 4719,
+      "rmse": 4955,
+      "willmott": 0.054,
+      "daily_r": -0.795,
+      "readings": 2017
+     }
+    },
+    "cost": {
+     "cpu_s": 15.9,
+     "steps": 6048,
+     "days": 14.0
+    }
    },
-   "rotterdam.brienenoordbrug": {
-    "median_measured": 260,
-    "median_model": 633,
-    "p95_measured": 4139,
-    "p95_model": 1461,
-    "bias": -426,
-    "rmse": 1132,
-    "willmott": 0.656,
-    "daily_r": 0.933,
-    "readings": 2017
+   "2026-09-05": {
+    "summary": {
+     "stations": 7,
+     "median_rmse": 854,
+     "median_willmott": 0.558
+    },
+    "stations": {
+     "rotterdam.lekhaven": {
+      "median_measured": 4158,
+      "median_model": 1093,
+      "p95_measured": 5518,
+      "p95_model": 1969,
+      "bias": -3012,
+      "rmse": 3082,
+      "willmott": 0.334,
+      "daily_r": 0.779,
+      "readings": 2017
+     },
+     "rotterdam.brienenoordbrug": {
+      "median_measured": 1061,
+      "median_model": 635,
+      "p95_measured": 3836,
+      "p95_model": 1323,
+      "bias": -818,
+      "rmse": 1284,
+      "willmott": 0.558,
+      "daily_r": 0.639,
+      "readings": 2017
+     },
+     "kinderdijk.lek": {
+      "median_measured": 161,
+      "median_model": 304,
+      "p95_measured": 1096,
+      "p95_model": 648,
+      "bias": 11,
+      "rmse": 318,
+      "willmott": 0.589,
+      "daily_r": 0.511,
+      "readings": 2017
+     },
+     "spijkenisse.beerenplaat": {
+      "median_measured": 461,
+      "median_model": 1246,
+      "p95_measured": 4510,
+      "p95_model": 3313,
+      "bias": 241,
+      "rmse": 854,
+      "willmott": 0.867,
+      "daily_r": 0.843,
+      "readings": 2017
+     },
+     "stellendam.binnen": {
+      "median_measured": 317,
+      "median_model": 107,
+      "p95_measured": 457,
+      "p95_model": 107,
+      "bias": -215,
+      "rmse": 226,
+      "willmott": 0.297,
+      "daily_r": NaN,
+      "readings": 2012
+     },
+     "spijkenisse.oudemaas.brug": {
+      "median_measured": 4291,
+      "median_model": 1980,
+      "p95_measured": 8245,
+      "p95_model": 4639,
+      "bias": -2117,
+      "rmse": 2722,
+      "willmott": 0.691,
+      "daily_r": 0.905,
+      "readings": 2017
+     },
+     "haringvliet.2": {
+      "median_measured": 130,
+      "median_model": 109,
+      "p95_measured": 140,
+      "p95_model": 115,
+      "bias": -21,
+      "rmse": 22,
+      "willmott": 0.249,
+      "daily_r": -0.528,
+      "readings": 2017
+     }
+    },
+    "cost": {
+     "cpu_s": 14.3,
+     "steps": 6048,
+     "days": 14.0
+    }
    },
-   "kinderdijk.lek": {
-    "median_measured": 142,
-    "median_model": 260,
-    "p95_measured": 1761,
-    "p95_model": 915,
-    "bias": -6,
-    "rmse": 456,
-    "willmott": 0.722,
-    "daily_r": 0.831,
-    "readings": 2016
-   },
-   "spijkenisse.beerenplaat": {
-    "median_measured": 138,
-    "median_model": 478,
-    "p95_measured": 5118,
-    "p95_model": 2786,
-    "bias": -146,
-    "rmse": 1041,
-    "willmott": 0.835,
-    "daily_r": 0.909,
-    "readings": 2017
-   },
-   "stellendam.binnen": {
-    "median_measured": 309,
-    "median_model": 107,
-    "p95_measured": 1502,
-    "p95_model": 14829,
-    "bias": 1755,
-    "rmse": 4327,
-    "willmott": 0.199,
-    "daily_r": 0.449,
-    "readings": 2017
+   "2026-11-13": {
+    "summary": {
+     "stations": 7,
+     "median_rmse": 1806,
+     "median_willmott": 0.744
+    },
+    "stations": {
+     "rotterdam.lekhaven": {
+      "median_measured": 3188,
+      "median_model": 1220,
+      "p95_measured": 7142,
+      "p95_model": 2657,
+      "bias": -1896,
+      "rmse": 2488,
+      "willmott": 0.659,
+      "daily_r": 0.989,
+      "readings": 2017
+     },
+     "rotterdam.brienenoordbrug": {
+      "median_measured": 260,
+      "median_model": 606,
+      "p95_measured": 4139,
+      "p95_model": 1676,
+      "bias": -401,
+      "rmse": 1019,
+      "willmott": 0.744,
+      "daily_r": 0.959,
+      "readings": 2017
+     },
+     "kinderdijk.lek": {
+      "median_measured": 142,
+      "median_model": 246,
+      "p95_measured": 1761,
+      "p95_model": 893,
+      "bias": -25,
+      "rmse": 439,
+      "willmott": 0.744,
+      "daily_r": 0.867,
+      "readings": 2016
+     },
+     "spijkenisse.beerenplaat": {
+      "median_measured": 138,
+      "median_model": 579,
+      "p95_measured": 5118,
+      "p95_model": 4057,
+      "bias": 159,
+      "rmse": 682,
+      "willmott": 0.949,
+      "daily_r": 0.957,
+      "readings": 2017
+     },
+     "stellendam.binnen": {
+      "median_measured": 309,
+      "median_model": 107,
+      "p95_measured": 1502,
+      "p95_model": 14862,
+      "bias": 2299,
+      "rmse": 4870,
+      "willmott": 0.179,
+      "daily_r": 0.433,
+      "readings": 2017
+     },
+     "spijkenisse.oudemaas.brug": {
+      "median_measured": 1059,
+      "median_model": 853,
+      "p95_measured": 8909,
+      "p95_model": 5455,
+      "bias": -1053,
+      "rmse": 1806,
+      "willmott": 0.871,
+      "daily_r": 0.994,
+      "readings": 2016
+     },
+     "haringvliet.2": {
+      "median_measured": 165,
+      "median_model": 121,
+      "p95_measured": 189,
+      "p95_model": 4301,
+      "bias": 1003,
+      "rmse": 1894,
+      "willmott": 0.002,
+      "daily_r": -0.68,
+      "readings": 2017
+     }
+    },
+    "cost": {
+     "cpu_s": 14.2,
+     "steps": 6048,
+     "days": 14.0
+    }
    }
-  },
-  "cost": {
-   "cpu_s": 3.6,
-   "steps": 6048,
-   "days": 14.0
   }
  }
 }

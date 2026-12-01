@@ -261,6 +261,11 @@ The block takes the channels the wedge reaches out of the network, carved as #17
 
 That is 51.7 km and one junction inside the block, at Botlek.
 
+Since #153 (1 Dec 2026), the network cuts the same water into more channels. The Nieuwe Maas is cut at the Waalhaven and at the Hollandsche IJssel's mouth, and the Oude Maas at the Hartelkanaal's mouth. `experiment.py` carries the cuts:
+- the block is the same water, plus the Hollandsche IJssel at the Kinderdijk cut, a dead end walled at Gouda;
+- the Hartelkanaal joins the block at a single-layer port, so its sea water enters the upper layer;
+- the port's basins at Botlek and the Waalhaven, pools on junctions inside the block, are left out of the layered runs.
+
 The cuts are at existing network nodes (Kinderdijk and the Spui's top), so each port is "at a node" (#178), and the network's remaining channels are unchanged. #178's rule for placing them: a cut is placed upstream of the salt's historical drought maximum, so that no what-if pushes the wedge past it. What must stay inside is the *lower layer*. Salt in the upper layer crosses a single-layer seam correctly. Salt reached Kinderdijk (41 km) in Nov 2026 (95th percentile 1761 mg/L). Kinderdijk measures at one depth only, so its record cannot say whether that salt came as a wedge. Brienenoord's bridge (34.5 km) measures at two depths since 1985 and Lekhaven (24.5 km) at three since 1995 (section 10). In Aug 2022 Brienenoord's two sensors differed little (section 2): by then the salt was mostly mixed through the depth. So a lower layer reaching Kinderdijk is unlikely. Those two records, drought by drought, are the test of where the lower layer ends. If a what-if takes it past Kinderdijk, the cut moves up the Lek and the Noord (question 8).
 
 ### The cut, from the data

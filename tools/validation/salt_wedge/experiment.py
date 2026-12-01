@@ -62,9 +62,26 @@ from fdmr_plugins.tidal_network import Network, Run, points_from  # noqa: E402
 REGION = ROOT / "regions" / "rhine-meuse"
 NETWORK = "tidal"
 OUT = HERE / "results.json"
-BLOCK = ["nieuwe-waterweg-mouth", "nieuwe-waterweg", "nieuwe-maas", "oude-maas-west"]
+# The block's channels (#153 cut the Nieuwe Maas in three and the Oude Maas
+# in two, at the junctions of the port's basins, the Hollandsche IJssel and
+# the Hartelkanaal): the Nieuwe Waterweg, the Nieuwe Maas to the Kinderdijk
+# node, the Oude Maas to the Spui's top, and the Hollandsche IJssel, a dead
+# end off the Nieuwe Maas (left in the network on a port of the block, the
+# port's coupling failed to converge in its small closed water). At a cut
+# below Kinderdijk, the Nieuwe Maas's last piece and the Hollandsche IJssel
+# (`ABOVE_CUT`) stay in the network.
+BLOCK = ["nieuwe-waterweg-mouth", "nieuwe-waterweg", "nieuwe-maas-west", "nieuwe-maas", "nieuwe-maas-east",
+         "oude-maas-west", "oude-maas-spijkenisse", "hollandsche-ijssel"]
+ABOVE_CUT = {"nieuwe-maas-east", "hollandsche-ijssel"}
+CLOSED = {"gouda"}  # the Hollandsche IJssel's end at Gouda's locks: a wall in the block
 SAME = {"maeslant-inner": "maeslant"}  # the Maeslant barrier, open: one water in the block (shut only in storms)
 SPLIT = "nieuwe-maas"  # the channel a cut below the Kinderdijk node splits
+BEFORE_SPLIT = ["nieuwe-waterweg-mouth", "nieuwe-waterweg", "nieuwe-maas-west"]  # Hoek van Holland to SPLIT's start
+
+
+def block_channels(cut_km: float | None) -> list[str]:
+    """The block's channels at the Kinderdijk node (no cut) or at a cut below it."""
+    return list(BLOCK) if cut_km is None else [c for c in BLOCK if c not in ABOVE_CUT]
 SEA_NODE = "hoek-van-holland"
 SEA_SITE = "hoekvanholland"
 SEA_SENSORS = [-250, -450, -900]  # cm below NAP, top first
@@ -171,7 +188,9 @@ def split(cfg: dict, built: dict, at_km: float) -> tuple[dict, dict]:
     cfg, built = copy.deepcopy(cfg), copy.deepcopy(built)
     chans = {c["id"]: c for c in built["channels"]}
     c = chans[SPLIT]
-    start_km = sum(float(chans[x]["length_m"]) for x in BLOCK[:2]) / 1000.0  # the channel starts where the Nieuwe Waterweg ends
+    start_km = sum(float(chans[x]["length_m"]) for x in BEFORE_SPLIT) / 1000.0  # where the channel starts, from Hoek van Holland
+    if not start_km < at_km < start_km + float(c["length_m"]) / 1000.0:
+        raise ValueError(f"a cut at {at_km} km is not in {SPLIT} ({start_km:.1f}-{start_km + float(c['length_m']) / 1000:.1f} km)")
     at = np.array([s["at_m"] for s in c["sections"]])
     k = int(np.argmin(np.abs(at - (at_km - start_km) * 1000.0)))
     k = min(max(k, 1), len(at) - 2)
@@ -245,10 +264,15 @@ def reduce(d, block: list[str]):
     gate_keep = [k for k, g in enumerate(d.gates) if g.from_node in new and g.to_node in new]
     stage = [(new[n], s) for n, s in d.run.stage if n in new]
     inflow = [(new[n], s) for n, s in d.run.inflow if n in new]
+    # A pool on a junction the network keeps stays with it; one inside the block is left out (#153).
+    pool_keep = [k for k, p in enumerate(d.net.pools) if p[1][0][0] in new]
+    pools = [(d.net.pools[k][0], [(new[o[0]], *o[1:]) for o in d.net.pools[k][1]], d.net.pools[k][2]) for k in pool_keep]
     z0, chan0, el0 = d.run.initial
-    initial = ([z0[o] for o in used], [chan0[i] for i in keep], [el0[k] for k in gate_keep])
-    net = Network(len(used), channels, [], [], [d.net.node_ids[o] for o in used], [d.net.channel_ids[i] for i in keep],
-                  [], [g.id for g in gates])
+    n_pools = len(d.net.pools)
+    initial = ([z0[o] for o in used], [chan0[i] for i in keep],
+               [el0[k] for k in pool_keep] + [el0[n_pools + k] for k in gate_keep])
+    net = Network(len(used), channels, pools, [], [d.net.node_ids[o] for o in used], [d.net.channel_ids[i] for i in keep],
+                  [d.net.pool_names[k] for k in pool_keep], [g.id for g in gates])
     run = Run(d.run.t0, d.run.dt, d.run.steps, d.run.theta, stage, inflow, [], initial)
     old_ch = {i: k for k, i in enumerate(keep)}
     stations = {s: (old_ch[c], p) for s, (c, p) in d.stations.items() if c in old_ch}
@@ -278,10 +302,11 @@ def run_layered(series, sensors: Sensors, wind: Wind, start: int, days: float, l
     sea_level = dict(d.run.stage)[sea_index]
     for site, (lon, lat, _) in SENSORS.items():
         d.stations.setdefault(site, place(built, lon, lat, d.net.channel_ids))
-    d2, new = reduce(d, BLOCK)
-    nodes_in_block = {x for c in built["channels"] if c["id"] in BLOCK for x in (c["from"], c["to"])}
+    block_ids = block_channels(cut_km)
+    d2, new = reduce(d, block_ids)
+    nodes_in_block = {x for c in built["channels"] if c["id"] in block_ids for x in (c["from"], c["to"])}
     outside = {n for n in nodes_in_block if n == SEA_NODE or d.net.node_ids.index(n) in new}
-    carved = layered.carve(built, BLOCK, outside, DX, same=SAME)
+    carved = layered.carve(built, block_ids, outside, DX, same=SAME, closed=CLOSED)
     port_nodes = {p: new[d.net.node_ids.index(n)] for p, n in enumerate(carved.ports) if n != SEA_NODE}
     sea_ports = [p for p, n in enumerate(carved.ports) if n == SEA_NODE]
     block = fdmr_py.Layered(carved.cells, carved.faces, len(carved.ports), layers=layers, **params)
@@ -294,14 +319,14 @@ def run_layered(series, sensors: Sensors, wind: Wind, start: int, days: float, l
 
     sv = open_network.solver(d2)
     p0 = points_from(np.array([sv.points()]), d2.net.channels)
-    carry = Salt(d2, salt_cfg, series, p0.volume[0])
+    first, pool_at = open_network.element_columns(d2)
+    e0 = np.array(sv.elements())
+    carry = Salt(d2, salt_cfg, series, p0.volume[0], [e0[v] for _, v in pool_at], [e0[q] for q, _ in pool_at])
     coupled = layered.Coupled(sv, block, port_nodes, d2.run.dt, layers)
     sea_sensors = sensors.get(SEA_SITE, t_start - 86_400, t_start + steps * int(d.run.dt) + 86_400)
     wt, we, wn = wind.series(t_start, t_start + steps * int(d.run.dt))
-    sizes = [2 + len(g.devices) for g in d2.gates]
-    first = np.concatenate([[0], np.cumsum(sizes)[:-1]]).astype(int)
     cells = {s: layered.nearest_cell(carved, lon, lat) for s, (lon, lat, _) in SENSORS.items()}
-    in_block = {s: cells[s][0] for s in SENSORS if d.net.channel_ids[d.stations[s][0]] in BLOCK}
+    in_block = {s: cells[s][0] for s in SENSORS if d.net.channel_ids[d.stations[s][0]] in block_ids}
     in_net = {s: d2.stations[s] for s in SENSORS if s not in in_block and s in d2.stations}
     every = 2
     n_rec = steps // every
@@ -317,7 +342,7 @@ def run_layered(series, sensors: Sensors, wind: Wind, start: int, days: float, l
         ta, tb = t_start + i * d.run.dt, t_start + (i + 1) * d.run.dt
         params_g = []
         for k, g in enumerate(d2.gates):
-            params_g += [(k, j, v) for j, v in enumerate(g.rule.settings(tb, node_z, levels, g))]
+            params_g += [(d2.first_gate + k, j, v) for j, v in enumerate(g.rule.settings(tb, node_z, levels, g))]
         sea_now = float(sea_level[i])
         sea_b = []
         for _ in sea_ports:
@@ -346,7 +371,8 @@ def run_layered(series, sensors: Sensors, wind: Wind, start: int, days: float, l
                 q_out -= diff
             extra.append((nd, q_in, load, q_out))
         e = np.array(sv.elements())
-        carry.step(i, pts.volume[0], np.array(sv.end_flows()).reshape(-1, 2), [float(e[k]) for k in first], extra)
+        carry.step(i, pts.volume[0], np.array(sv.end_flows()).reshape(-1, 2), [float(e[k]) for k in first], extra,
+                   pools=[(float(e[q]), float(e[v])) for q, v in pool_at])
         if (i + 1) % every == 0:
             r = (i + 1) // every - 1
             times[r] = tb

@@ -35,6 +35,17 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
   - New: if the forebay falls below −4.72 ft NAVD88 (half its surveyed bed dry), all 5 gates open to pass at least 12,000 cfs, the gates' design flow, and they return to DWR's own rules once it is back above −1.45 ft.
   - Unchanged: pumping. A run whose forebay stays above −4.72 ft gives the same results as before.
 - **Land drains** (#191): the drain check scored every day of each experiment; it now scores only the judged days, leaving out the first months while the channels fill with salt. The default land law stays `prescribed`.
+- **The Rhine-Meuse tidal network's water and friction** (#153):
+  - **Its water.** Old: 20 channels, 284 km, with the port's basins, the Biesbosch's creeks, the Hartelkanaal and the Hollandsche IJssel left out. New: 25 channels, 325 km. The Hartelkanaal joins the sea (the Beerkanaal) to the Oude Maas at Spijkenisse, and the Hollandsche IJssel runs to Gouda's locks. Four pools hold the storage beside the channels, with areas from Kadaster's map: the Rotterdam port's tidal basins (10.7 km²) and the Biesbosch's creeks (21.6 km²).
+  - **Manning's n**, one for every channel. Old: 0.038, fitted on one fortnight (30 Oct–13 Nov 2026) and weakly held: the tide's error was 0.062–0.067 m for any n from 0.026 to 0.038. New: 0.026, fitted on three fortnights at high, middling and low flow, with a clear minimum.
+  - **The dispersion length** for chloride. Old: 3 km, fitted on one fortnight. New: 2 km, fitted on the same three fortnights.
+  - **The effect**, judged on three other fortnights, held out:
+    - the tide's error, the median over the stations, falls from 0.074 m to 0.059 m (the old network refitted the same way; 0.096 m in the old notes, judged on one fortnight);
+    - the tide arrives at Rotterdam on time, where it came 20 minutes early;
+    - chloride's error up the Nieuwe Maas, the Lek and the Oude Maas falls by 4–22% at low flow.
+  - **Worse:**
+    - the mean level inland stands 5–10 cm low;
+    - the tide's range at Schoonhoven, up the Lek, is 1.28 times the measured, where it was 1.17.
 
 ## New
 
@@ -47,6 +58,8 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
 - **The layered salt-wedge block** (#179), any number of layers, coupled to the Rhine-Meuse network; not published. On a held-out fortnight three layers beat the single-layer network by a fifth (median RMSE 1,632 against 2,047 mg/L chloride); two layers were worse.
 - **The Columbia River** (#194), stage 1: built and run by hand, not yet live.
 - **Each region on its own timetable**: cycles staggered by region (Bay-Delta :20, Rhine-Meuse :50).
+- **Rhine-Meuse intakes at risk of salt** (#195): each hourly run publishes the modelled chloride at three intakes. They are the Hollandsche IJssel at Gouda, the Brielse Meer's feeding canal off the Oude Maas, and the Lek at Bergambacht. For each, the run gives the mean over the past day and the highest over the forecast. None has a live chloride reading to judge it by.
+- **New Rhine-Meuse checks**: Gouda's level, and chloride at the Spijkenisse bridge and at Kier 2 behind the Haringvliet sluices. All three are held out of every fit (#195).
 
 ## Fixed
 
@@ -54,3 +67,4 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
 - Rhine-Meuse no longer asks for a seabed it doesn't have (#165).
 - The seams check no longer skips a checkout under `.claude` (#140).
 - The Sacramento's network channels above node 330 are no longer drawn twice (#189).
+- The Rhine-Meuse network could no longer be rebuilt (#153). Rijkswaterstaat's bed-level service renamed the value it returns by 1 Dec 2026, so every point read as unsurveyed. Both names are now read.

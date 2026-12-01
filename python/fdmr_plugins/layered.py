@@ -72,11 +72,14 @@ class Carved:
     junction_cells: dict = field(default_factory=dict)  # node id -> cell
 
 
-def carve(built: dict, channels: list[str], outside: set[str], dx: float = 200.0, same: dict | None = None) -> Carved:
+def carve(built: dict, channels: list[str], outside: set[str], dx: float = 200.0, same: dict | None = None,
+          closed: set[str] | None = None) -> Carved:
     """The block of `channels` (ids in `built`), cells about `dx` long. A node
     in `outside` (still used by the network, or a boundary) is a port.
     `same` maps a node to another it is one water with (an open gate's two
-    sides)."""
+    sides). A node in `closed` ends a channel at a wall (a dead end, such as
+    a river shut by locks, #153): no face there."""
+    closed = closed or set()
     same = same or {}
     chans = {c["id"]: c for c in built["channels"]}
     missing = [c for c in channels if c not in chans]
@@ -134,7 +137,9 @@ def carve(built: dict, channels: list[str], outside: set[str], dx: float = 200.0
                     faces.append([cell, -(pi + 1), 0.5 * size, az, last_face.get(cid, -1), -1])
             continue
         if len(at_node) == 1:
-            raise ValueError(f"node {node} ends a channel inside the block and is not outside it")
+            if node in closed:
+                continue
+            raise ValueError(f"node {node} ends a channel inside the block and is not outside it nor closed")
         if len(at_node) == 2:
             (c1, e1, w1), (c2, e2, w2) = at_node
             if w1 == "down" and w2 == "up":

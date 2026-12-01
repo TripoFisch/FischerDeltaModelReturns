@@ -31,8 +31,8 @@ filtered (Godin's filter, [godin1972](../references.md#godin1972)) and raw are r
 | [rhine-dye-clouds](#rhine-dye-clouds) | particle spreading | dye concentration as the cloud passes (centroid, spread, skew, peak, shape) | the Lek: the exchange rate (1e-5/s) was fitted on the Waal's cloud alone | one release, June 1991 | [tools/validation/rhine_dye/results.json](../../tools/validation/rhine_dye/results.json) |
 | [rhine-lag-rule](#rhine-lag-rule) | particle spreading | a cloud's lag behind the water (lag coefficient) | every release: nothing is fitted (beta and velocity head are the branches' published values, the thresholds the thesis's) | four releases, Nov 1986 to Jun 1991, Lobith 954-2979 m3/s | [tools/validation/rhine_dye/lag_rule.py](../../tools/validation/rhine_dye/lag_rule.py) |
 | [rhine-ledger](#rhine-ledger) | forecasts | river flow at the gauges, by lead day | yes in time: each prediction is scored against readings taken after it was made | the ledger's last 30 days | [tools/validation/snapshots/rhine-meuse.json](../../tools/validation/snapshots/rhine-meuse.json) |
-| [rhine-tidal-levels](#rhine-tidal-levels) | tidal network | water level at 10 stations from Maassluis to Moerdijk and Hellevoetsluis (RMSE, the tide's RMSE, bias, tidal range ratio, lag, Willmott's skill) | the second fortnight: Manning's n (one for the network) was fitted on the first fortnight's tide alone | 30 Oct to 13 Nov 2026 (fit), 13 to 27 Nov 2026 (held out); Lobith 583-2398 m3/s | [tools/validation/rhine_meuse_tidal/README.md](../../tools/validation/rhine_meuse_tidal/README.md) |
-| [rhine-tidal-chloride](#rhine-tidal-chloride) | tidal network | chloride at 5 stations, the mean over each station's sensor depths (medians, 95th percentiles, RMSE, Willmott's skill, daily correlation) | the second fortnight: the dispersion length (one for the network) was fitted on the first fortnight's chloride alone | 13 to 27 Nov 2026 (held out), after a week settling | [tools/validation/rhine_meuse_tidal/README.md](../../tools/validation/rhine_meuse_tidal/README.md) |
+| [rhine-tidal-levels](#rhine-tidal-levels) | tidal network | water level at 10 stations from Maassluis to Moerdijk and Hellevoetsluis, and at Gouda (RMSE, the tide's RMSE, bias, tidal range ratio, lag, Willmott's skill) | three fortnights: Manning's n (one for the network) was fitted on three others' tide alone; Gouda never used in the fit | 21 Feb, 16 May and 30 Oct 2026 (fit), 7 Mar, 5 Sep and 13 Nov 2026 (held out), 14 days each; Lobith's medians 648-4655 m3/s | [tools/validation/rhine_meuse_tidal/README.md](../../tools/validation/rhine_meuse_tidal/README.md) |
+| [rhine-tidal-chloride](#rhine-tidal-chloride) | tidal network | chloride at 7 stations, the mean over each station's sensor depths (medians, 95th percentiles, RMSE, Willmott's skill, daily correlation) | three fortnights: the dispersion length (one for the network) was fitted on three others' chloride alone; the Spijkenisse bridge and Kier 2 never used in the fit | 7 Mar, 5 Sep and 13 Nov 2026 (held out), after a week settling | [tools/validation/rhine_meuse_tidal/README.md](../../tools/validation/rhine_meuse_tidal/README.md) |
 
 **No check yet** for: river routing.
 
@@ -117,21 +117,21 @@ RMSE of the model, in the quantity's stored units:
 
 ### rhine-tidal-levels
 
-- **Tests:** tidal network: water level at 10 stations from Maassluis to Moerdijk and Hellevoetsluis (RMSE, the tide's RMSE, bias, tidal range ratio, lag, Willmott's skill).
-- **Data:** Rijkswaterstaat's measured levels, 10-minute ([rws_ddapi](../references.md#rws_ddapi)); the network from open data ([pdok_nwb_vaarwegen](../references.md#pdok_nwb_vaarwegen), [rws_bodemhoogte](../references.md#rws_bodemhoogte)).
-- **Held out:** the second fortnight: Manning's n (one for the network) was fitted on the first fortnight's tide alone.
-- **Period:** 30 Oct to 13 Nov 2026 (fit), 13 to 27 Nov 2026 (held out); Lobith 583-2398 m3/s.
-- **Run:** python tools/validation/rhine_meuse_tidal/check.py --train 2026-10-30 --test 2026-11-13 --days 14 --chloride (by hand).
+- **Tests:** tidal network: water level at 10 stations from Maassluis to Moerdijk and Hellevoetsluis, and at Gouda (RMSE, the tide's RMSE, bias, tidal range ratio, lag, Willmott's skill).
+- **Data:** Rijkswaterstaat's measured levels, 10-minute ([rws_ddapi](../references.md#rws_ddapi)); the network from open data ([pdok_nwb_vaarwegen](../references.md#pdok_nwb_vaarwegen), [rws_bodemhoogte](../references.md#rws_bodemhoogte), [pdok_top10nl](../references.md#pdok_top10nl)).
+- **Held out:** three fortnights: Manning's n (one for the network) was fitted on three others' tide alone; Gouda never used in the fit.
+- **Period:** 21 Feb, 16 May and 30 Oct 2026 (fit), 7 Mar, 5 Sep and 13 Nov 2026 (held out), 14 days each; Lobith's medians 648-4655 m3/s.
+- **Run:** python tools/validation/rhine_meuse_tidal/check.py --train 2026-02-21 2026-05-16 2026-10-30 --test 2026-03-07 2026-09-05 2026-11-13 --days 14 --chloride (by hand).
 - **Results:** [tools/validation/rhine_meuse_tidal/README.md](../../tools/validation/rhine_meuse_tidal/README.md).
 
 Results kept as prose in [tools/validation/rhine_meuse_tidal/README.md](../../tools/validation/rhine_meuse_tidal/README.md); not yet in the standard measures.
 
 ### rhine-tidal-chloride
 
-- **Tests:** tidal network: chloride at 5 stations, the mean over each station's sensor depths (medians, 95th percentiles, RMSE, Willmott's skill, daily correlation).
+- **Tests:** tidal network: chloride at 7 stations, the mean over each station's sensor depths (medians, 95th percentiles, RMSE, Willmott's skill, daily correlation).
 - **Data:** Rijkswaterstaat's measured chloride, 10-minute ([rws_ddapi](../references.md#rws_ddapi)).
-- **Held out:** the second fortnight: the dispersion length (one for the network) was fitted on the first fortnight's chloride alone.
-- **Period:** 13 to 27 Nov 2026 (held out), after a week settling.
+- **Held out:** three fortnights: the dispersion length (one for the network) was fitted on three others' chloride alone; the Spijkenisse bridge and Kier 2 never used in the fit.
+- **Period:** 7 Mar, 5 Sep and 13 Nov 2026 (held out), after a week settling.
 - **Run:** as rhine-tidal-levels, with --chloride.
 - **Results:** [tools/validation/rhine_meuse_tidal/README.md](../../tools/validation/rhine_meuse_tidal/README.md).
 

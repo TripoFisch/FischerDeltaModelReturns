@@ -10,12 +10,22 @@
 # Sections: Rijkswaterstaat's measured 1 m bed levels (CC0; ref:rws_bodemhoogte),
 # sampled across each channel. Levels on NAP; times UTC.
 #
-# Left out, each stated: the port basins (Botlek, Europoort, Maasvlakte, the
-# Rotterdam harbours) and the Hartelkanaal, which add storage but carry little
-# through-flow; the Volkerak (behind its locks) and the abstractions from the
-# Hollandsche IJssel and at the Volkerak locks, 30 and 50 m3/s in LPH'84's
-# reckoning (ref:rws1984lph); the Biesbosch's creeks beside the Nieuwe Merwede;
-# the floodplains above the surveyed banks (the sections rise as walls).
+# Added for #153 (1 Dec 2026): the Hartelkanaal, a second way from the sea
+# (the Beerkanaal, in the Europoort) to the Oude Maas at Spijkenisse through
+# the Hartelkering, open but in storms; the Hollandsche IJssel from its mouth
+# to Gouda, tidal to there; and, as pools at junctions ([[pools]]), the
+# storage beside the channels: the Rotterdam port's tidal basins off the
+# Nieuwe Waterweg and the Nieuwe Maas, and the Biesbosch's creeks.
+#
+# Left out, each stated: the Europoort's and Maasvlakte's basins, which open
+# onto the sea's side of Hoek van Holland, and the Hartelkanaal's own basins
+# (about 0.5 km2): Rijkswaterstaat's survey does not reach the port's basins,
+# and their storage is small beside the canal's or held by the sea's level;
+# the Calandkanaal, joined to the Hartelkanaal only through the Rozenburgse
+# Sluis (a lock); the Volkerak (behind its locks) and the abstractions from
+# the Hollandsche IJssel and at the Volkerak locks, 30 and 50 m3/s in LPH'84's
+# reckoning (ref:rws1984lph); the floodplains above the surveyed banks (the
+# sections rise as walls).
 
 [network]
 datum = "NAP"
@@ -28,28 +38,34 @@ step_m = 20        # sampled every 20 m across (FDMR's choice: a channel 200 m w
 top = 3.0          # sections' tables run to NAP +3 m, above the highest tides in the window checked (FDMR's choice)
 dt_s = 300         # the solver's time step, s (FDMR's choice)
 theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
+basins = "top10nl"  # the pools' water: Kadaster's TOP10NL water polygons (ref:pdok_top10nl)
 # Manning's n, one for every channel: empirical, fitted to the tide measured
-# at the stations below over 30 Oct-13 Nov 2026 (the RMSE with each station's
-# mean removed, the median over the stations; n tried 0.018-0.040) and judged
-# on 13-27 Nov 2026, held out (tools/validation/rhine_meuse_tidal). The fit is
-# weakly held: the tide's RMSE is 0.062-0.067 m for n from 0.026 to 0.038, and
-# 0.038 damps the tide's range at Rotterdam to 0.82 of the measured.
-manning = 0.038
+# at the stations below (the RMSE with each station's mean removed, the median
+# over the stations, the mean over three fortnights: 21 Feb, 16 May and 30 Oct
+# 2026, Lobith's median 4655, 1318 and 648 m3/s; n tried 0.020-0.038), and
+# judged on three other fortnights, held out (7 Mar, 5 Sep and 13 Nov 2026;
+# tools/validation/rhine_meuse_tidal), the stations marked held_out never used.
+# 0.026 and 0.028 fit alike (0.0547 and 0.0550 m), within the usual 0.020-0.026
+# for these channels at its low end. Until 1 Dec 2026 it was 0.038, fitted on
+# one fortnight to the network without the storage and the Hartelkanaal
+# (#153): weakly held, the tide's RMSE 0.062-0.067 m for n from 0.026 to 0.038.
+manning = 0.026
 
 # Chloride on the network's own water (fdmr_plugins.open_network.salt, the
 # transport block of #124). The sea's: Hoek van Holland's measured chloride,
 # the mean over its sensors' depths (2.5, 4.5 and 9 m down), at both the
-# Nieuwe Waterweg's mouth and outside the Haringvliet sluices (no station
-# outside the sluices gave readings in Nov 2026). The rivers': 107 mg/L,
-# Kinderdijk's 5th percentile over the training fortnight, the river's own
-# water there between the salt's pulses (Rijkswaterstaat measures no live
-# chloride upstream). One dispersion length for every channel: empirical,
-# fitted on the training fortnight's chloride and checked on the held-out one
-# (tools/validation/rhine_meuse_tidal).
+# Nieuwe Waterweg's mouth, at the Hartelkanaal's sea end on the Beerkanaal,
+# and outside the Haringvliet sluices (no station outside the sluices gave
+# readings in Nov 2026). The rivers': 107 mg/L, Kinderdijk's 5th percentile
+# over 30 Oct-13 Nov 2026, the river's own water there between the salt's
+# pulses (Rijkswaterstaat measures no live chloride upstream). One dispersion
+# length for every channel: empirical, fitted on the training fortnights'
+# chloride and checked on the held-out ones (tools/validation/rhine_meuse_tidal);
+# 3 km until 1 Dec 2026, fitted on one fortnight to the network before #153.
 [salt]
 cell_m = 500
-dispersion_m = 3000   # fitted: of 1, 2, 3, 5, 10 and 30 km, the lowest median RMSE of the training fortnight's chloride
-boundary = { "hoek-van-holland" = { source = "rws", site = "hoekvanholland" }, "haringvliet-sea" = { source = "rws", site = "hoekvanholland" } }
+dispersion_m = 2000   # fitted: of 1, 2, 3 and 5 km, the lowest mean over the training fortnights of their median RMSE of chloride
+boundary = { "hoek-van-holland" = { source = "rws", site = "hoekvanholland" }, "haringvliet-sea" = { source = "rws", site = "hoekvanholland" }, "europoort" = { source = "rws", site = "hoekvanholland" } }
 rivers = { hagestein = { value = 107 }, gorinchem = { value = 107 }, heusden = { value = 107 } }
 
 # Junctions (lon, lat): where the branches meet, at the ends of the waterway
@@ -160,6 +176,34 @@ lon = 4.0334
 lat = 51.8270
 stage = { source = "rws", site = "stellendam.buitenhaven", forecast_from = { source = "rws", site = "hoekvanholland" } }   # no forecast of its own: Hoek van Holland's, live
 
+# Added for #153, after the others so that the junctions above keep their
+# numbers (region.toml's handoffs name them by number).
+[[junctions]]
+id = "waalhaven"   # on the Nieuwe Maas off the Waalhaven's mouth: the city's port basins join here
+lon = 4.439473
+lat = 51.90159
+
+[[junctions]]
+id = "ijssel-mouth"   # where the Hollandsche IJssel leaves the Nieuwe Maas, at its storm-surge barrier
+lon = 4.553622
+lat = 51.905835
+
+[[junctions]]
+id = "gouda"   # the Hollandsche IJssel's tidal end at Gouda, shut by its locks (no flow through)
+lon = 4.7316
+lat = 52.009
+
+[[junctions]]
+id = "hartel-east"   # where the Hartelkanaal joins the Oude Maas, past the Hartelkering
+lon = 4.333512
+lat = 51.866916
+
+[[junctions]]
+id = "europoort"   # the Hartelkanaal's sea end on the Beerkanaal, 5 km from Hoek van Holland: its level
+lon = 4.0842
+lat = 51.9398
+stage = { source = "rws", site = "hoekvanholland", forecast = true }   # no station on the Beerkanaal gave readings in Nov 2026
+
 # Channels: from one junction to another, along the waterways named (NWB's
 # names). `half_m` and `step_m` where a water is wider than the default reaches.
 [[channels]]
@@ -174,10 +218,24 @@ names = ["Nieuwe Waterweg", "Het Scheur"]
 from = "maeslant-inner"
 to = "botlek"
 
+# The Nieuwe Maas in three, at the junctions where the city's port basins and
+# the Hollandsche IJssel join it.
+[[channels]]
+id = "nieuwe-maas-west"
+names = ["Nieuwe Maas"]
+from = "botlek"
+to = "waalhaven"
+
 [[channels]]
 id = "nieuwe-maas"
 names = ["Nieuwe Maas"]
-from = "botlek"
+from = "waalhaven"
+to = "ijssel-mouth"
+
+[[channels]]
+id = "nieuwe-maas-east"
+names = ["Nieuwe Maas"]
+from = "ijssel-mouth"
 to = "kinderdijk"
 
 [[channels]]
@@ -192,11 +250,41 @@ names = ["Noord"]
 from = "kinderdijk"
 to = "dordrecht"
 
+# The Oude Maas from Botlek in two, at the Hartelkanaal's mouth.
 [[channels]]
 id = "oude-maas-west"
 names = ["Oude Maas", "Botlek"]
 from = "botlek"
+to = "hartel-east"
+
+[[channels]]
+id = "oude-maas-spijkenisse"
+names = ["Oude Maas"]
+from = "hartel-east"
 to = "spui-top"
+
+# Surveyed in strips by Rijkswaterstaat (1 Dec 2026), one transect with a hole
+# of about 180 m down its middle, joined by gap_m. The canal and the
+# Hollandsche IJssel are narrower than the default transect: theirs reach 250
+# and 150 m either side, so as not to reach the wide water they join.
+[[channels]]
+id = "hartelkanaal"
+names = ["Hartelkanaal"]
+from = "europoort"
+to = "hartel-east"
+join_m = 50
+gap_m = 200
+half_m = 250
+step_m = 10
+
+[[channels]]
+id = "hollandsche-ijssel"
+names = ["Hollandsche IJssel"]
+from = "ijssel-mouth"
+to = "gouda"
+join_m = 50
+half_m = 150
+step_m = 10
 
 [[channels]]
 id = "oude-maas-middle"
@@ -296,6 +384,49 @@ to = "haringvliet-sluices"
 half_m = 2500
 step_m = 50
 
+# Pools (#153; fdmr_runner.network_build): water beside the channels that
+# stores the tide but carries little through it, each joined to a junction
+# through an opening passing C sqrt(2 g dh) (`opening_m2`, C: the openings'
+# area times their discharge coefficient). Its surface: the area of
+# Kadaster's TOP10NL water polygons (ref:pdok_top10nl) with their centre in
+# its `bbox` (west, south, east, north), of the uses and tide in `water`
+# (TOP10NL's harbour basins reached by the tide, by default), less those in
+# the network's own channels. Taken as standing walls (quays, steep creek
+# banks: the area the same at every level), each holding the tide as one
+# level, a well-mixed water for the salt.
+#
+# The openings: FDMR's choice, wide enough that the head across one is under
+# a millimetre as the tide fills it (a basin of 5 km2 rising 1.8 m in 6 hours
+# takes about 400 m3/s, which 5000 m2 passes on 0.3 mm). A basin's real
+# mouths are wider than that, or many.
+[[pools]]
+id = "botlek-harbours"   # the Botlek's, Vlaardingen's and Pernis's basins
+junction = "botlek"
+bbox = [4.255, 51.877, 4.375, 51.915]
+opening_m2 = 5000
+
+[[pools]]
+id = "city-harbours"   # Rotterdam's: the Eemhaven to the Maashaven and Rijnhaven, the Merwehaven
+junction = "waalhaven"
+bbox = [4.375, 51.870, 4.530, 51.920]
+opening_m2 = 5000
+
+# The Biesbosch's tidal creeks and basins beside the Nieuwe Merwede and the
+# Amer, split at 4.79 E between the Nieuwe Merwede's two ends.
+[[pools]]
+id = "biesbosch-east"
+junction = "merwedekop"
+bbox = [4.790, 51.690, 4.920, 51.820]
+water = { functions = ["overig", "haven"] }
+opening_m2 = 5000
+
+[[pools]]
+id = "biesbosch-west"
+junction = "hollandsch-diep-east"
+bbox = [4.660, 51.690, 4.790, 51.800]
+water = { functions = ["overig", "haven"] }
+opening_m2 = 5000
+
 # Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):
 # each joins two junctions, its devices' settings set each step by its rule
 # (fdmr_plugins.open_network.rules).
@@ -343,7 +474,8 @@ close_at = [{ station = "rotterdam.nieuwemaas.boerengat", level = 3.0 }, { stati
 
 # Stations checked (Rijkswaterstaat, measured water level; chloride where it
 # is measured, `level = false` where only chloride is), each placed on its
-# channel's nearest computational point. Stations listed in the catalogue that
+# channel's nearest computational point. `held_out`: never used to fit
+# anything, only judged (added with the waters of #153 and #195, 1 Dec 2026). Stations listed in the catalogue that
 # gave no readings in Nov 2026 are left out (Puttershoek, Sliedrecht,
 # 's-Gravendeel, the sluices' inner station, Maassluis's chloride).
 [[stations]]
@@ -430,3 +562,48 @@ lon = 4.05
 lat = 51.8267
 level = false
 chloride = true
+
+[[stations]]
+site = "gouda.hollandscheijssel"   # the Hollandsche IJssel's tidal end
+lon = 4.7197
+lat = 52.0066
+held_out = true
+
+[[stations]]
+site = "spijkenisse.oudemaas.brug"   # the Oude Maas below the Hartelkanaal's mouth, sensors 2.5, 4.5 and 9 m down
+lon = 4.3399
+lat = 51.8596
+level = false
+chloride = true
+held_out = true
+
+[[stations]]
+site = "haringvliet.2"   # "Kier2", behind the sluices, sensors 2, 8 and 11.35 m down
+lon = 4.0741
+lat = 51.8199
+level = false
+chloride = true
+held_out = true
+
+# Intakes at risk of salt (#195): where water is taken in for drinking or
+# for the land. With salt, each run publishes the modelled chloride at each
+# (fdmr_runner.network_run `intakes`); none of the three has a live chloride
+# reading of its own (checked 1 Dec 2026), so they are reported, not judged.
+# Places: the waters' own, from Kadaster's TOP10NL (ref:pdok_top10nl).
+[[intakes]]
+id = "gouda"
+name = "Hollandsche IJssel at Gouda"
+lon = 4.7197
+lat = 52.0066
+
+[[intakes]]
+id = "brielse-meer"
+name = "Brielse Meer's feeding canal, off the Oude Maas at Spijkenisse"
+lon = 4.3331
+lat = 51.8615
+
+[[intakes]]
+id = "bergambacht"
+name = "Lek at Bergambacht"
+lon = 4.7859
+lat = 51.9189

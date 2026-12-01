@@ -27,7 +27,9 @@ here assumes one country's data):
     less than that (an island, a sand) stays in the profile, dry until the
     water reaches it.
   A channel may set its own `top` and `bank_m` (a river whose water stands
-  higher upstream), as it may its own `dx_m`, `half_m` and `step_m`.
+  higher upstream), as it may its own `dx_m`, `half_m` and `step_m`, and
+  its own `gap_m` (a channel surveyed in strips, with a hole wider than
+  GAP_M down its middle).
   From that profile the section's table: at each level, the width of bed
   below it and the wetted perimeter along the bed. Above the profile's banks
   the section rises as walls (`fdmr_plugins.tidal_network`). A transect with
@@ -35,10 +37,26 @@ here assumes one country's data):
   none at all may name a channel built before it, sharing a junction with it
   (`sections_from`), whose section at that junction it takes throughout.
 
+- **Pools** (#153): water beside the channels that stores the tide but
+  carries little through it (harbour basins, a marsh's creeks, a dead-end
+  side river), each joined to one junction (`fdmr_plugins.open_network`
+  runs it as the solver's pool). Its surface is the area of the open-water
+  polygons (`basins`, one of BASINS: Kadaster's TOP10NL, `top10nl`) with
+  their centre in the pool's `bbox`, of the uses and tide named in its
+  `water` (TOP10NL's harbour basins, "haven", reached by the tide, by
+  default). A polygon named as one of the network's channels' waterways
+  (but a harbour basin of the same name, as the Botlek's), or whose centre
+  lies in a channel's own water (within its section's banks there), is the
+  channel's, and not counted again. Its
+  bed, for the water it holds: the hydraulic depth at the datum's zero of
+  the sections where its junction's channels end (FDMR's choice: no
+  soundings of harbours are open), unless the pool states its own `bed`.
+
 The result, `regions/<id>/<network>.json`, holds each junction's place and
 each channel's line and sections, levels on the stated datum; each section
 with its width from bank to bank and its banks' offsets from the line
-(`banks_m`, left negative), which say where its water reaches.
+(`banks_m`, left negative), which say where its water reaches; and each
+pool's junction, area, bed and the polygons counted, summed by name.
 
     python -m fdmr_runner.network_build ../regions/rhine-meuse tidal
 """
@@ -95,10 +113,18 @@ def _ncei_bed(points):
     return ncei_dem.bed_levels(points)
 
 
-# Where a network's lines and bed levels can come from (its `lines` and `bed`):
-# each a national adapter's, named by its source, never by a place (#180).
+def _top10nl_basins(bbox, functions, tidal, names):
+    from fdmr_adapters import top10nl
+
+    return top10nl.basins(tuple(bbox), functions=functions, tidal=tidal, names=names)
+
+
+# Where a network's lines, bed levels and pools' water can come from (its
+# `lines`, `bed` and `basins`): each a national adapter's, named by its source,
+# never by a place (#180).
 LINES = {"pdok": _pdok_lines, "nhd": _nhd_lines, "osm": _osm_lines}
 BEDS = {"rws_bathymetry": _rws_bed, "ncei_dem": _ncei_bed}
+BASINS = {"top10nl": _top10nl_basins}
 BANKS = ("survey", "land")
 
 
@@ -139,11 +165,12 @@ def transect(coords: list[tuple[float, float]], at_m: float, half_m: float, step
 
 
 def channel_run(off: np.ndarray, z: list[float | None], banks: str = "survey", top: float | None = None,
-                bank_m: float | None = None) -> tuple[np.ndarray, np.ndarray] | None:
+                bank_m: float | None = None, gap_m: float = GAP_M) -> tuple[np.ndarray, np.ndarray] | None:
     """The run of bed holding the line's point (offset 0), its small holes
     filled: (offsets, bed levels), or None with no bed level near. `banks`
     (module docstring): "survey", the surveyed run; "land", out from the line's
-    point to where the ground stands above `top` for `bank_m` on end."""
+    point to where the ground stands above `top` for `bank_m` on end. `gap_m`:
+    the widest hole joined, GAP_M unless the channel states its own."""
     if banks == "land":
         return _land_run(off, z, float(top), float(bank_m))
     have = np.array([v is not None for v in z])
@@ -154,7 +181,7 @@ def channel_run(off: np.ndarray, z: list[float | None], banks: str = "survey", t
     # Runs of surveyed cells, joined across holes up to GAP_M.
     runs, start = [], idx[0]
     for a, b in zip(idx, idx[1:]):
-        if off[b] - off[a] > GAP_M:
+        if off[b] - off[a] > gap_m:
             runs.append((start, a))
             start = b
     runs.append((start, idx[-1]))
@@ -229,8 +256,77 @@ def table(o: np.ndarray, z: np.ndarray, top: float, levels: int = LEVELS) -> tup
     return [round(float(v), 3) for v in zs], [round(v, 2) for v in w_out], [round(v, 2) for v in p_out]
 
 
+def in_channel(channels: list[dict], lon: float, lat: float) -> str | None:
+    """The channel whose water holds the point (inside its section's banks
+    at the nearest point along its line), or None."""
+    for c in channels:
+        line = [tuple(p) for p in c["coords"]]
+        _, _, off, along_m = fdmr_geo.nearest_on_line(line, (lon, lat))
+        m = len(c["sections"])
+        k = int(round(along_m / max(fdmr_geo.along(line)[-1], 1e-9) * (m - 1)))
+        sec = c["sections"][k]
+        half = sec.get("bank_to_bank_m", 0.0) / 2.0
+        if off <= max(abs(b) for b in sec.get("banks_m", [-half, half])):
+            return c["id"]
+    return None
+
+
+def hydraulic_depth(section: dict, level: float = 0.0) -> float:
+    """A section's area over its top width at `level`, m (its table's)."""
+    z, w = np.asarray(section["z"], dtype=float), np.asarray(section["w"], dtype=float)
+    if level <= z[0]:
+        return 0.0
+    zs = np.append(z[z < level], level)
+    ws = np.interp(zs, z, w)
+    area = float(np.sum(0.5 * (ws[1:] + ws[:-1]) * np.diff(zs)))
+    return area / float(np.interp(level, z, w))
+
+
+def pools(cfg: dict, channels: list[dict], basins=None) -> list[dict]:
+    """Each of the network's `[[pools]]` measured (module docstring)."""
+    if not cfg.get("pools"):
+        return []
+    src = cfg["network"].get("basins")
+    if basins is None:
+        if src not in BASINS:
+            raise ValueError(f"[network] basins {src!r}: one of {sorted(BASINS)} (the network has pools)")
+        basins = BASINS[src]
+    junctions = {j["id"] for j in cfg["junctions"]}
+    named = {n for c in cfg["channels"] for n in c["names"]}
+    out = []
+    for p in cfg["pools"]:
+        if p["junction"] not in junctions:
+            raise ValueError(f"pool {p['id']}: no junction {p['junction']!r}")
+        water = p.get("water", {})
+        tidal, functions = water.get("tidal", True), water.get("functions", ["haven"])
+        found = basins(p["bbox"], None if functions == "any" else tuple(functions),
+                       None if tidal == "any" else bool(tidal), tuple(water["names"]) if "names" in water else None)
+        kept, by_name, left = 0.0, {}, 0
+        for b in found:
+            if (b["name"] in named and b["function"] != "haven") or in_channel(channels, b["lon"], b["lat"]):
+                left += 1
+                continue
+            kept += b["area_m2"]
+            key = b["name"] or "(unnamed)"
+            by_name[key] = by_name.get(key, 0.0) + b["area_m2"]
+        if kept <= 0:
+            raise ValueError(f"pool {p['id']}: no water found in its bbox")
+        if "bed" in p:
+            bed = float(p["bed"])
+        else:
+            ends = [c["sections"][0] if c["from"] == p["junction"] else c["sections"][-1]
+                    for c in channels if p["junction"] in (c["from"], c["to"])]
+            if not ends:
+                raise ValueError(f"pool {p['id']}: no channel ends at {p['junction']!r} and no bed is stated")
+            bed = -float(np.mean([hydraulic_depth(e) for e in ends]))
+        out.append({"id": p["id"], "junction": p["junction"], "area_m2": round(kept), "bed": round(bed, 2),
+                    "pieces": len(found) - left, "left_in_channels": left,
+                    "names": {k: round(v) for k, v in sorted(by_name.items(), key=lambda kv: -kv[1])}})
+    return out
+
+
 def build(region_dir: Path, name: str, sections=None, waterways=None, only: list[str] | None = None, log=None,
-          cache: Path | None = None) -> dict:
+          cache: Path | None = None, basins=None) -> dict:
     """The network described in `<name>.toml`: junctions, and each channel's
     line and sections. With `cache`, each channel built is kept there as it is
     done, and a channel already there (built from the same description) is
@@ -269,7 +365,7 @@ def build(region_dir: Path, name: str, sections=None, waterways=None, only: list
             # A junction's own point is a blend of its channels: the section is taken a little inside.
             at_s = min(max(at, min(dx / 4, 300.0)), length - min(dx / 4, 300.0))
             pts, off = transect(line, at_s, half, step)
-            run = channel_run(off, sections(pts), banks, top, bank_m)
+            run = channel_run(off, sections(pts), banks, top, bank_m, ch.get("gap_m", GAP_M))
             if run is None:
                 secs.append(None)
                 notes.append(round(at))
@@ -303,6 +399,11 @@ def build(region_dir: Path, name: str, sections=None, waterways=None, only: list
             cache.write_text(json.dumps(done, separators=(",", ":")), encoding="utf-8")
         if log:
             log(f"{ch['id']}: {length / 1000:.1f} km, {m} sections, {len(notes)} unsurveyed")
+    if not only:
+        out["pools"] = pools(cfg, out["channels"], basins)
+        for p in out["pools"]:
+            if log:
+                log(f"pool {p['id']} at {p['junction']}: {p['area_m2'] / 1e6:.2f} km2 from {p['pieces']} pieces, bed {p['bed']}")
     out["built"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     return out
 

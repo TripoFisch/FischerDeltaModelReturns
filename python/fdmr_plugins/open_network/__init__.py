@@ -25,9 +25,17 @@ datum, times in seconds since 1970 UTC, the network and run of
 - **Gates**: each joins two junctions as a structure of devices
   (`fdmr_math::saint_venant::Gate`), its settings set before each step by its
   rule (`rules`).
+- **Pools** (#153): each built pool (water beside the channels that stores
+  the tide) is the solver's pool (`fdmr_math::saint_venant::Pool`) on its
+  junction: a basin of its measured area at every level from its bed, joined
+  through one opening passing C sqrt(2 g dh) both ways (`opening_m2`, C).
+  The solver's elements are the pools, then the gates.
 - **The start**: every node and point at the mean of the set levels over the
   first day, at rest; the run's first `spin_up_s` settle it and are not
   judged.
+- **Intakes** (#195): where water is taken in for drinking or for the
+  land, placed as stations are; with salt, the run gives each one's
+  concentration (`intakes_c`), what is asked of an intake at risk of salt.
 - **Stations**: each placed on its channel's nearest computational point:
   the nearest channel, within STATION_OFF_M of its line or inside its
   section's banks there (`banks_m`: a wide estuary's line may run along one
@@ -82,6 +90,12 @@ class Driven:
     datum: str
     notes: list[str] = field(default_factory=list)
     series: dict = field(default_factory=dict)  # every series read, by (site, quantity): (times, values)
+    intakes: dict = field(default_factory=dict)  # intake id -> (channel, point index)
+
+    @property
+    def first_gate(self) -> int:
+        """The first gate's element number: the pools come first."""
+        return len(self.net.pools)
 
 
 def load(region_dir: Path, name: str) -> tuple[dict, dict]:
@@ -189,14 +203,22 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
 
     z0 = float(np.mean([np.mean(s[: max(1, int(86_400 / dt))]) for _, s in stage])) if stage else 0.0
     chan_init = [([z0] * len(c[4]), [0.0] * len(c[4])) for c in channels]
-    el_init = [[0.0] * (1 + len(g.devices)) for g in gates]
-    net = Network(len(junctions), channels, [], [], junctions, [c["id"] for c in built["channels"]], [], [g.id for g in gates])
+    pool_cfg = {p["id"]: p for p in cfg.get("pools", [])}
+    pools = []
+    for p in built.get("pools", []):
+        c = float(pool_cfg[p["id"]]["opening_m2"])
+        top = max(float(net_cfg["top"]), p["bed"] + 1.0)
+        pools.append((([p["bed"], top], [float(p["area_m2"])] * 2), [(node[p["junction"]], c, c, -1, [])], -1))
+    el_init = [[z0, 0.0] for _ in pools] + [[0.0] * (1 + len(g.devices)) for g in gates]
+    net = Network(len(junctions), channels, pools, [], junctions, [c["id"] for c in built["channels"]],
+                  [p["id"] for p in built.get("pools", [])], [g.id for g in gates])
     run = Run(int(start), dt, steps, theta, stage, inflow, [], ([z0] * len(junctions), chan_init, el_init))
 
     stations = {}
     for s in cfg.get("stations", []):
         stations[s["site"]] = place(built["channels"], s)
-    return Driven(net, run, gates, stations, built["datum"], notes, read)
+    intakes = {i["id"]: place(built["channels"], {**i, "site": i["id"]}) for i in cfg.get("intakes", [])}
+    return Driven(net, run, gates, stations, built["datum"], notes, read, intakes)
 
 
 def place(channels: list[dict], station: dict) -> tuple[int, int]:
@@ -221,7 +243,7 @@ def solver(d: Driven, tolerance: float = 1e-4):
     import fdmr_py
 
     gates = [(g.from_node, g.to_node, g.devices, 0) for g in d.gates]
-    return fdmr_py.SaintVenant(d.net.nodes, d.net.channels, [], [], [], d.run.initial, d.run.dt, d.run.steps,
+    return fdmr_py.SaintVenant(d.net.nodes, d.net.channels, d.net.pools, [], [], d.run.initial, d.run.dt, d.run.steps,
                                d.run.theta, tolerance, d.run.stage, d.run.inflow, [], gates, [])
 
 
@@ -235,17 +257,20 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
     concentration returned (`stations_c`). With `channels`, every channel's
     mean level (`ch_level`, m), mean area (`ch_area`, its water over its
     length, m2) and, with `salt`, mean concentration (`ch_conc`), each
-    (records, channels)."""
+    (records, channels). With pools (#153): each pool's level (`pool_z`) and
+    opening flow into it (`pool_q`), and with `salt` its concentration
+    (`pool_c`), each (records, pools)."""
     sv = solver(d)
     carry = None
     if salt is not None:
         from .salt import Salt
 
         p0 = points_from(np.array([sv.points()]), d.net.channels)
-        carry = Salt(d, salt, series, p0.volume[0])
-        sizes = [2 + len(g.devices) for g in d.gates]  # each gate's flow, its devices' flows, the water it holds
-        first = np.concatenate([[0], np.cumsum(sizes)[:-1]]).astype(int)
+        first, pool_at = element_columns(d)
+        e0 = np.array(sv.elements())
+        carry = Salt(d, salt, series, p0.volume[0], [e0[v] for _, v in pool_at], [e0[q] for q, _ in pool_at])
         at_c = {s: np.empty(d.run.steps // every) for s in d.stations}
+        at_i = {s: np.empty(d.run.steps // every) for s in d.intakes}
     n_rec = d.run.steps // every
     times = np.empty(n_rec, dtype=np.int64)
     zs = np.empty((n_rec, d.net.nodes))
@@ -258,13 +283,18 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
     if channels:
         ch_level, ch_area = np.empty((n_rec, nch)), np.empty((n_rec, nch))
         ch_conc = np.empty((n_rec, nch)) if salt is not None else None
+    n_pools = len(d.net.pools)
+    if n_pools:
+        _, pool_cols = element_columns(d)
+        pool_z, pool_q = np.empty((n_rec, n_pools)), np.empty((n_rec, n_pools))
+        pool_c = np.empty((n_rec, n_pools)) if salt is not None else None
     node_z = list(d.run.initial[0])
     for i in range(d.run.steps):
         t = d.run.t0 + (i + 1) * d.run.dt
         params = []
         for k, g in enumerate(d.gates):
             vals = g.rule.settings(t, node_z, levels, g)
-            params += [(k, j, v) for j, v in enumerate(vals)]
+            params += [(d.first_gate + k, j, v) for j, v in enumerate(vals)]
             if (i + 1) % every == 0:
                 settings[g.id].append(vals)
         sv.step(params, [])
@@ -274,7 +304,8 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
             levels[s] = float(pts.z[c][0, p])
         if carry is not None:
             e = np.array(sv.elements())
-            carry.step(i, pts.volume[0], np.array(sv.end_flows()).reshape(-1, 2), [float(e[k]) for k in first])
+            carry.step(i, pts.volume[0], np.array(sv.end_flows()).reshape(-1, 2), [float(e[k]) for k in first],
+                       pools=[(float(e[q]), float(e[v])) for q, v in pool_at])
         if (i + 1) % every == 0:
             r = (i + 1) // every - 1
             times[r] = t
@@ -289,15 +320,42 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
                 at[s][r] = levels[s]
                 if carry is not None:
                     at_c[s][r] = carry.at(*d.stations[s])
+            if carry is not None:
+                for s, where in d.intakes.items():
+                    at_i[s][r] = carry.at(*where)
+            if n_pools:
+                e = np.array(sv.elements())
+                pool_z[r] = [e[q - 1] for q, _ in pool_cols]
+                pool_q[r] = [e[q] for q, _ in pool_cols]
+                if carry is not None:
+                    pool_c[r] = carry.tr.cp
         if watch is not None:
             watch(i, sv)
     out = {"times": times, "node_z": zs, "end_q": qs, "stations": at, "gates": settings}
     if channels:
         out.update(ch_level=ch_level, ch_area=ch_area, **({"ch_conc": ch_conc} if ch_conc is not None else {}))
+    if n_pools:
+        out.update(pool_z=pool_z, pool_q=pool_q, **({"pool_c": pool_c} if pool_c is not None else {}))
     if carry is not None:
         out["stations_c"] = at_c
+        out["intakes_c"] = at_i
         out["salt_substeps"] = carry.tr.substeps
     return out
+
+
+def element_columns(d: Driven) -> tuple[list[int], list[tuple[int, int]]]:
+    """Where, in the solver's `elements()` (each element's unknowns, then the
+    water it holds), each gate's flow is, and each pool's opening flow (into
+    the pool) and water held. A pool's unknowns: its level and its one
+    opening's flow; a gate's: its flow and its devices' flows."""
+    cols, pool_at, k = [], [], 0
+    for _ in d.net.pools:
+        pool_at.append((k + 1, k + 2))
+        k += 3
+    for g in d.gates:
+        cols.append(k)
+        k += 2 + len(g.devices)
+    return cols, pool_at
 
 
 def spin_up_steps(d: Driven) -> int:
