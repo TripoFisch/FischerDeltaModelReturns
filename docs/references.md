@@ -99,8 +99,8 @@ Checked: Crossref records of both DOIs, 30 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:127`: Laws that depend on the layers' Richardson or Froude number are candidates once read: Ellison and Turner (1959, ref:ellison1959), and Arita and Jirka (1987, ref:arita1987), whose part I is titled for 
-- `docs/design/salt-wedge.md:398`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read).
+- `docs/design/salt-wedge.md:128`: Laws that depend on the layers' Richardson or Froude number are candidates once read: Ellison and Turner (1959, ref:ellison1959), and Arita and Jirka (1987, ref:arita1987), whose part I is titled for 
+- `docs/design/salt-wedge.md:414`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read).
 
 ## ateljevich2014
 
@@ -881,8 +881,8 @@ Checked: Crossref record of the DOI, 30 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:62`: Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer
-- `docs/design/salt-wedge.md:395`: ref:castro2004twolayer: Castro et al., 2004, the two-layer Q-scheme in irregular channels (through Krvavica et al.).
+- `docs/design/salt-wedge.md:63`: Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer
+- `docs/design/salt-wedge.md:411`: ref:castro2004twolayer: Castro et al., 2004, the two-layer Q-scheme in irregular channels (through Krvavica et al.).
 
 ## caudill2019
 
@@ -1179,7 +1179,7 @@ Checked: Crossref record of the DOI, 30 Nov 2026; the full text read from TU Del
 Used in:
 
 - `docs/design/salt-wedge.md:27`: It moves with the tide.** On 11 Apr 2006, with the Rhine at about 4000 m³/s, the 2 psu salt reached 11 km from Hoek van Holland near the bed and 2 km near the surface at low-water slack, and 20 km and
-- `docs/design/salt-wedge.md:397`: ref:denijs2011: de Nijs, Pietrzak and Winterwerp, 2011, the Rotterdam Waterway's wedge surveyed.
+- `docs/design/salt-wedge.md:413`: ref:denijs2011: de Nijs, Pietrzak and Winterwerp, 2011, the Rotterdam Waterway's wedge surveyed.
 
 ## delong1997fourpt
 
@@ -1288,8 +1288,8 @@ Checked: Crossref record of the DOI, 30 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:127`: Laws that depend on the layers' Richardson or Froude number are candidates once read: Ellison and Turner (1959, ref:ellison1959), and Arita and Jirka (1987, ref:arita1987), whose part I is titled for 
-- `docs/design/salt-wedge.md:398`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read).
+- `docs/design/salt-wedge.md:128`: Laws that depend on the layers' Richardson or Froude number are candidates once read: Ellison and Turner (1959, ref:ellison1959), and Arita and Jirka (1987, ref:arita1987), whose part I is titled for 
+- `docs/design/salt-wedge.md:414`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read).
 
 ## etkin2007
 
@@ -1385,9 +1385,9 @@ Checked: USGS Publications Warehouse record (DOI, authors, 1975) and the full te
 
 Used in:
 
-- `docs/design/salt-wedge.md:35`: Hugo B. Fischer's model of the Duwamish estuary (USGS Professional Paper 917, Part I, ref:fischer1975pp917) is a transport model on an assumed flow. In his words, "no attempt has been made to solve th
-- `docs/design/salt-wedge.md:124`: | `entrainment-velocity` | w_e = E \|Δu\| | E fitted; the Duwamish's w_e was 9e-6 to 3e-5 m/s (Part II, p. 17) | ref:fischer1975pp917 |
-- `docs/design/salt-wedge.md:392`: ref:fischer1975pp917: Fischer (Part I) and Stoner, Haushild and McConnell (Part II), 1975, USGS Professional Paper 917.
+- `docs/design/salt-wedge.md:36`: Hugo B. Fischer's model of the Duwamish estuary (USGS Professional Paper 917, Part I, ref:fischer1975pp917) is a transport model on an assumed flow. In his words, "no attempt has been made to solve th
+- `docs/design/salt-wedge.md:125`: | `entrainment-velocity` | w_e = E \|Δu\| | E fitted; the Duwamish's w_e was 9e-6 to 3e-5 m/s (Part II, p. 17) | ref:fischer1975pp917 |
+- `docs/design/salt-wedge.md:408`: ref:fischer1975pp917: Fischer (Part I) and Stoner, Haushild and McConnell (Part II), 1975, USGS Professional Paper 917.
 
 ## fischer1979
 
@@ -1894,9 +1894,9 @@ Checked: Crossref record of the DOI, 30 Nov 2026; the full text read from the pu
 
 Used in:
 
-- `docs/design/salt-wedge.md:62`: Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer
-- `docs/design/salt-wedge.md:123`: | `interfacial-quadratic-stress` | τ_i = ρ1 c_i \|Δu\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |
-- `docs/design/salt-wedge.md:394`: ref:krvavica2017: Krvavica, Kožar, Travaš and Ožanić, 2017, the two-layer finite-volume solver and the Rječina.
+- `docs/design/salt-wedge.md:63`: Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer
+- `docs/design/salt-wedge.md:124`: | `interfacial-quadratic-stress` | τ_i = ρ1 c_i \|Δu\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |
+- `docs/design/salt-wedge.md:410`: ref:krvavica2017: Krvavica, Kožar, Travaš and Ožanić, 2017, the two-layer finite-volume solver and the Rječina.
 
 ## krvavica2018roe
 
@@ -1908,8 +1908,8 @@ Checked: Crossref record of the DOI, 30 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:248`: Its Roe matrix is decomposed numerically at each face (4 by 4). A closed form exists (Krvavica, Tuhtan and Jelenić 2018, ref:krvavica2018roe, not read) if that proves slow.
-- `docs/design/salt-wedge.md:396`: ref:krvavica2018roe: Krvavica, Tuhtan and Jelenić, 2018, a closed-form Roe matrix (not read).
+- `docs/design/salt-wedge.md:249`: Its Roe matrix is decomposed numerically at each face (4 by 4). A closed form exists (Krvavica, Tuhtan and Jelenić 2018, ref:krvavica2018roe, not read) if that proves slow.
+- `docs/design/salt-wedge.md:412`: ref:krvavica2018roe: Krvavica, Tuhtan and Jelenić, 2018, a closed-form Roe matrix (not read).
 
 ## kundu1976
 
@@ -3121,7 +3121,7 @@ Checked: Read by fdmr_adapters.rws_bathymetry for the Rhine-Meuse tidal network'
 Used in:
 
 - `docs/design/salt-wedge.md:23`: The Nieuwe Waterweg runs 16.9 km from Hoek van Holland to Botlek, where the Oude Maas leaves it; the Nieuwe Maas runs on 23.5 km to Kinderdijk. In our network (`regions/rhine-meuse/tidal.json`, Rijksw
-- `docs/design/salt-wedge.md:401`: ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.
+- `docs/design/salt-wedge.md:417`: ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.
 - `python/fdmr_adapters/rws_bathymetry.py:14`: References: ref:rws_bodemhoogte (references.toml).
 - `regions/rhine-meuse/blocks/tidal.toml:21`: network = { file = "tidal.toml", at = "network", source = ["ref:pdok_nwb_vaarwegen", "ref:rws_bodemhoogte"] }
 - `regions/rhine-meuse/blocks/tidal.toml:22`: sections = { file = "tidal.json", source = "ref:rws_bodemhoogte", note = "each channel's line and its cross-sections, built by fdmr_runner.network_build" }
@@ -3136,8 +3136,8 @@ Checked: The API's OpenAPI description read and live requests made, 26 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:345`: All of it is Rijkswaterstaat's, public and keyless, through the WaterWebservices API (DDAPI 2.0, ref:rws_ddapi), the same service the model reads live.
-- `docs/design/salt-wedge.md:401`: ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.
+- `docs/design/salt-wedge.md:346`: All of it is Rijkswaterstaat's, public and keyless, through the WaterWebservices API (DDAPI 2.0, ref:rws_ddapi), the same service the model reads live.
+- `docs/design/salt-wedge.md:417`: ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.
 - `python/fdmr_adapters/rws.py:30`: References: ref:rws_ddapi (references.toml).
 - `regions/rhine-meuse/blocks/bovenrijn.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=bovenrijn]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/blocks/ijssel.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=ijssel]", source = "ref:rws_ddapi" }
@@ -3247,7 +3247,7 @@ Checked: Crossref record of the DOI, 30 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:398`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read).
+- `docs/design/salt-wedge.md:414`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not read).
 
 ## schacter2021
 
@@ -3288,9 +3288,9 @@ Checked: Full text read from TU Delft's repository copy (pages 321-333 of the pr
 Used in:
 
 - `docs/design/salt-wedge.md:28`: It is not always a sharp wedge.** Schijf and Schönfeld, writing at Rijkswaterstaat, found Dutch tidal rivers' wedges to have "inclined isohalinic surfaces, but without the sharp separation of salt and
-- `docs/design/salt-wedge.md:52`: Rijkswaterstaat's theory of two sharply separated layers (ref:schijf1953):
-- `docs/design/salt-wedge.md:123`: | `interfacial-quadratic-stress` | τ_i = ρ1 c_i \|Δu\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |
-- `docs/design/salt-wedge.md:393`: ref:schijf1953: Schijf and Schönfeld, 1953, Rijkswaterstaat's two-layer theory.
+- `docs/design/salt-wedge.md:53`: Rijkswaterstaat's theory of two sharply separated layers (ref:schijf1953):
+- `docs/design/salt-wedge.md:124`: | `interfacial-quadratic-stress` | τ_i = ρ1 c_i \|Δu\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |
+- `docs/design/salt-wedge.md:409`: ref:schijf1953: Schijf and Schönfeld, 1953, Rijkswaterstaat's two-layer theory.
 
 ## schism_vegetation
 
@@ -3504,8 +3504,8 @@ Checked: Citation from Crossref's record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:250`: The salt in each layer is advected on the layer's own face fluxes. The scheme is the network's transport scheme: flux-limited (van Leer's limiter in Sweby's form, ref:vanleer1974, ref:sweby1984) with 
-- `docs/design/salt-wedge.md:400`: ref:vanleer1974, ref:sweby1984: the flux limiter.
+- `docs/design/salt-wedge.md:251`: The salt in each layer is advected on the layer's own face fluxes. The scheme is the network's transport scheme: flux-limited (van Leer's limiter in Sweby's form, ref:vanleer1974, ref:sweby1984) with 
+- `docs/design/salt-wedge.md:416`: ref:vanleer1974, ref:sweby1984: the flux limiter.
 - `python/fdmr_plugins/registry.py:143`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
 - `python/fdmr_plugins/transport/__init__.py:22`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 
@@ -3818,8 +3818,8 @@ Checked: UNESDOC's record of the report (series 36, 1981), 26 Nov 2026; the full
 Used in:
 
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
-- `docs/design/salt-wedge.md:74`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
-- `docs/design/salt-wedge.md:399`: ref:unesco1981: the equation of state.
+- `docs/design/salt-wedge.md:75`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
+- `docs/design/salt-wedge.md:415`: ref:unesco1981: the equation of state.
 - `python/fdmr_plugins/registry.py:314`: "salinity-from-conductance": [Maths("pss-78", "Practical salinity from specific conductance", "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
 
 ## usace2025hecras
@@ -3922,8 +3922,8 @@ Checked: Citation from Crossref's record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:250`: The salt in each layer is advected on the layer's own face fluxes. The scheme is the network's transport scheme: flux-limited (van Leer's limiter in Sweby's form, ref:vanleer1974, ref:sweby1984) with 
-- `docs/design/salt-wedge.md:400`: ref:vanleer1974, ref:sweby1984: the flux limiter.
+- `docs/design/salt-wedge.md:251`: The salt in each layer is advected on the layer's own face fluxes. The scheme is the network's transport scheme: flux-limited (van Leer's limiter in Sweby's form, ref:vanleer1974, ref:sweby1984) with 
+- `docs/design/salt-wedge.md:416`: ref:vanleer1974, ref:sweby1984: the flux limiter.
 - `python/fdmr_plugins/registry.py:143`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
 - `python/fdmr_plugins/transport/__init__.py:21`: and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited
 - `python/fdmr_plugins/transport/__init__.py:130`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
