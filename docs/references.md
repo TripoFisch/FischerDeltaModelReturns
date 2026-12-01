@@ -2841,6 +2841,7 @@ Checked: The abstract on eScholarship read, 1 Dec 2026; the full text not yet
 Used in:
 
 - `tools/validation/survey_wq/README.md:23`: What it is and is not: it scores the Delta's salinity, on DWR's measured boundaries, in the channels and sloughs between the stations, over ten years; it does not score the live forecast's inputs, and
+- `tools/validation/survey_wq/README.md:72`: Against MacWilliams et al. 2016.** Their r² is given as 0.963 (above), on FMWT, STN and the Bay Study (ref:macwilliams2016). On two of those three surveys this run reaches 0.961 (STN) and 0.951 (FMWT)
 - `tools/validation/survey_wq/compare.py:218`: r squared, the measure MacWilliams et al. 2016 give for the same comparison (ref:macwilliams2016)
 - `tools/validation_doc.py:399`: f"The benchmark: MacWilliams et al. 2016 ({linked('ref:macwilliams2016')}), a 3-D model's surface salinity against "
 

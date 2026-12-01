@@ -24,15 +24,58 @@ What it is and is not: it scores the Delta's salinity, on DWR's measured boundar
 
 **The first run, and Clifton Court Forebay (1 Dec 2026).** On the runner it ran 2015 to 2018 (about 530 s a year) and stopped in the 2019 window: HYDRO found Clifton Court Forebay at -7.566 ft NAVD88 at 24:00 on 25 August 2019, below its surveyed bed (-7.546 ft, #123), with Banks pumping 6,855 to 7,358 cfs a day from 23 to 27 August. HYDRO takes the water pumped out of the forebay from the measured exports and the water let in from the recorded gate operations, and the two need not balance: DWR names the forebay drying as an error of its own runs (ref:munger2025). DWR's table held 5,182 acre-ft below the surveyed bed, which took up the difference. Since then every run has the forebay guard (dsm2.toml's `[forebay_guard]`, `fdmr_plugins.dsm2.study.ForebayGuard`): below -4.720 ft, where half the forebay's bed is dry, all 5 gates open to pass at least 12,000 cfs, the gates' design flow (ref:munger2025), and above -1.446 ft DWR's own rules for the gates' height and count act again; a run that stays above -4.720 ft is not changed. The exports are not changed. Each window's `index.json` records the guard's levels, the lowest level the forebay reached and the hours it spent below -4.720 ft. A window made without the guard, or with other guard settings, is run again.
 
-The four years scored so far (2015 to 2018, 10,209 pairs, salinity only), modelled less observed, psu:
+## Results: the ten-year historical run (1 Dec 2026)
 
-| Position | n | Bias | RMSE | r | r² |
+Run on the runner with the forebay guard, all ten windows from 1 January 2015 to 1 December 2024 (516 to 571 s a window). Clifton Court Forebay went below -4.720 ft once: in the 2019 window, for 0.25 h, lowest -4.796 ft. In every other window it stayed above -2.6 ft (lowest -2.539 ft, 2023). So the guard opened the gates for one quarter-hour in ten years and changed nothing else.
+
+The surveys have 157,713 readings in the run's period. 71,312 paired with the model. The unpaired:
+- 55,112 had no run of their reach on their day. They are the Bay's readings, which the historical run (the Delta's alone) does not reach.
+- 31,114 had a temperature and no salinity. The run has no temperature (below).
+- 174 were farther than 1.5 km (`--near-m`) from the Delta's channels.
+- 1 fell in an hour with no salinity.
+
+Salinity, the model's depth mean against each reading, modelled less observed, psu (`results.json`, `by_reach`):
+
+| Position | n | Bias | RMSE | r | r² | Willmott d | Observed mean |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| surface | 67,320 | -0.047 | 0.538 | 0.943 | 0.889 | 0.969 | 0.69 |
+| bottom | 2,944 | -0.025 | 0.626 | 0.861 | 0.741 | 0.919 | 0.58 |
+| column | 1,048 | +0.100 | 0.294 | 0.961 | 0.923 | 0.975 | 0.48 |
+
+At the surface, by survey (`by_survey`):
+
+| Survey | n | Bias | RMSE | r² | Observed mean |
 | --- | --- | --- | --- | --- | --- |
-| surface | 8,766 | -0.18 | 0.71 | 0.946 | 0.896 |
-| bottom | 1,081 | -0.05 | 0.43 | 0.925 | 0.855 |
-| column | 362 | +0.06 | 0.30 | 0.957 | 0.916 |
+| STN | 4,412 | +0.038 | 0.419 | 0.961 | 1.04 |
+| FMWT | 2,468 | +0.004 | 0.409 | 0.951 | 0.93 |
+| EDSM | 25,801 | -0.038 | 0.516 | 0.915 | 0.85 |
+| the Bay Study, midwater trawl | 1,047 | +0.129 | 0.329 | 0.916 | 0.45 |
+| SKT | 1,471 | -0.022 | 0.286 | 0.911 | 0.46 |
+| DJFMP | 20,008 | +0.009 | 0.077 | 0.845 | 0.11 |
+| 20-mm | 7,952 | +0.032 | 0.575 | 0.836 | 0.56 |
+| SLS | 1,771 | +0.019 | 0.479 | 0.819 | 0.54 |
+| Suisun Marsh | 2,390 | -1.226 | 1.834 | 0.783 | 3.67 |
 
-By survey at the surface, r² runs from 0.82 (Suisun Marsh, bias -1.42 psu) to 0.962 (STN, 1,786 pairs) and 0.957 (20-mm, 3,310); FMWT 0.948. By area, the west Delta 0.919, the north Delta 0.938, Suisun Marsh 0.822 (bias -1.09 psu) and the central and south Delta 0.623 (fresh water, observed mean 0.18 psu, RMSE 0.08). 27,574 readings went unpaired for lack of temperature in the historical run, and 20,224 had no run of their reach on their day: the Bay's readings, which the historical run (the Delta's alone) does not reach.
+At the bottom, the Bay Study's otter trawl has r² 0.616 (1,177 readings, bias +0.052) and SLS has r² 0.805 (1,767, bias -0.077). The Bay Study's column readings have r² 0.923 (1,048).
+
+At the surface, by area (`by_area`):
+
+| Area | n | Bias | RMSE | r² | Observed mean |
+| --- | --- | --- | --- | --- | --- |
+| west Delta | 18,166 | +0.111 | 0.547 | 0.898 | 1.03 |
+| north Delta | 27,823 | -0.037 | 0.170 | 0.810 | 0.15 |
+| Suisun Marsh | 5,230 | -0.789 | 1.588 | 0.797 | 4.00 |
+| central and south Delta | 16,101 | -0.002 | 0.058 | 0.661 | 0.16 |
+
+What they say:
+
+- **Against MacWilliams et al. 2016.** Their r² is given as 0.963 (above), on FMWT, STN and the Bay Study (ref:macwilliams2016). On two of those three surveys this run reaches 0.961 (STN) and 0.951 (FMWT). Theirs spans San Pablo Bay to the Delta, about 0 to 30 psu, and a range that wide raises r² on its own. Ours is the Delta alone, where the surveys' mean is about 1 psu. So reaching it on the Delta's narrow range is the harder test. The models and readings differ, so the numbers are compared, not matched.
+- **Suisun Marsh is too fresh.** By survey the bias is -1.23 psu; by area, -0.79 psu at the surface and -0.60 at the bottom. The experiments record the same direction at Volanti and Godfrey in Suisun Slough (#43), where DWR's marsh drains return water at a fixed salinity whatever water the wetlands took in. Recorded, not tuned.
+- **The central and south Delta and the north Delta are fresh water.** Observed means are 0.16 and 0.15 psu, and the RMSE is 0.06 and 0.17 psu. Their lower r² (0.66 and 0.81) comes from little variation to explain, not from large errors.
+- **The bottom is weaker than the surface** (r² 0.741 against 0.889). The network has one value for each channel's whole depth, so a bottom reading in stratified water is compared with the depth mean. The Bay Study's otter trawl is the weakest (r² 0.616).
+- **The column is the best fit** (r² 0.923). The Bay Study's column-average readings are what a depth-mean model computes.
+
+**Temperature was not scored.** DWR's historical study runs QUAL for salinity (EC) alone. Its temperature study needs a weather file that DWR's public release leaves out. So the historical windows publish no temperature, and none of the Delta's 100,808 readings with a temperature in the period was scored for it. Only salinity was. The live cycle already writes a temperature study of its own (weather from the region's stations, CDEC's inflow temperatures; `fdmr_plugins/dsm2/temperature.py`). Bringing it into the historical windows needs that study wired into `historical.py` and ten years of weather and inflow-temperature history loaded into the store. That work is #205 (milestone 3.0).
 
 ## Running it
 
