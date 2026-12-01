@@ -238,9 +238,34 @@ Measured on 1 Dec 2026 (UTC) on this PC, in the WSL `fdmr-dev` box, one process 
 | network: our solver, 17.3 days at 300 s (4,995 steps; 1.4 s of it solving), 16 days published | 1.9 s | 45 MB |
 | publish: both reaches, the ledger; 3.5 MB | 3.6 s | 89 MB |
 
-- **Hourly:** a little under a minute, most of it waiting on the agencies. Its memory peak is under 0.1 GB. It fits beside the other two regions in the cycle's lock without staggering. Staggering costs nothing either.
+- **Hourly:** a little under a minute, most of it waiting on the agencies. Its memory peak is under 0.1 GB. Its own times are below.
 - **The network build** (`fdmr_runner.network_build`, run once by hand; its result is committed) took 10 min 55 s and 44 MB, nearly all of it waiting on NCEI's service.
 - **SSCOFS** is not in these numbers (section 3).
+
+### Its timetable
+
+Since 1 Dec 2026 each region runs its own cycles at its own times (`fdmr_runner.schedule`; `runner/README.md`, "What runs"). A region's `[schedule]` in `region.toml` sets them, in UTC. No two regions may start within 5 minutes of each other, and all still share the cycle lock. The Columbia's `[schedule]` is written in `region.toml` but **left commented out**: a `[schedule]` is what makes `runner/schedule/install.sh` give a region its timers, so uncommenting it puts the region live. Proposed:
+
+| Cycle | When (UTC) | What it does here | Time |
+|---|---|---|---|
+| hourly | :35, except 09 | fetch, our solver, publish | about 1 min (section above; about 1.5 min on CT 705) |
+| nightly | 09:35 (01:35 Pacific Standard Time) | the same, with channel measurements, recalibration and the nightly regime (hindcast, scores) | about 2-3 min, estimated: the first fetch's 105 s, the network and publish, and a hindcast of the same size |
+| delta (stage 2) | 01, 07, 13 and 19:35, hourly skipping them | the same as hourly, with SSCOFS's stations beside the network | about 2-3 min, estimated: SSCOFS's stations file is 49 MB a cycle |
+
+- **The hourly cycle at :35** is 15 minutes from the Bay-Delta's :20 and the Rhine-Meuse's :50, and 21 from the test region's :56.
+  - At 00, 06, 12 and 18 the Bay-Delta's 6-hourly cycle holds the lock from :20 to about :42. The Columbia's hourly cycle then waits up to about 7 minutes and is done before the Rhine-Meuse's :50.
+  - So it skips none of those hours.
+- **The nightly cycle at 09:35** comes after the region's own midnight (08:00 UTC) and after the Bay-Delta's nightly at 08:05. The hourly cycle skips 09, which the nightly covers.
+- **The stage-2 SSCOFS cycle.**
+  - SSCOFS runs at 03, 09, 15 and 21 UTC. Its files land on NOAA's bucket, which `fdmr_adapters.noaa_ofs` reads, about 3 h 25 min later: at 06:25, 12:25, 18:25 and 00:25.
+  - Those are the Bay-Delta's 6-hourly lock windows. So the first free start after each is an hour later, at :35.
+  - NOMADS has the files about 1 h 35 min sooner, if that ever matters.
+  - `cycle.sh`'s delta step for a region with SSCOFS is stage 2's to write.
+- **Checked** with `python -m fdmr_runner.schedule check` on 1 Dec 2026, against the live timetable on a copy of the regions:
+  - the stage-1 proposal (hourly and nightly);
+  - stage 2's (with the delta cycle).
+  - Neither clashes.
+- **Memory** is not the limit. Every step stays under 0.1 GB, and CT 705 has 12 GB since 1 Dec 2026, still on 8 efficiency cores.
 
 **The network's first run against its stations**, the week to 1 Dec 2026 08:15 UTC (`station_checks`), with Manning's n held at the Rhine-Meuse's 0.038:
 
@@ -304,7 +329,7 @@ Still Delta- or Rhine-shaped, found here and left for #180:
 
 ### One cycle by hand on the runner
 
-The region is not in `FDMR_REGIONS`, so the timers do not run it. One cycle by hand runs the hourly cycle's own steps (`runner/schedule/cycle.sh`) for it alone:
+The region has no `[schedule]` and is not in `FDMR_REGIONS`, so no timer runs it. `cycle.sh hourly:columbia` would run it, but it would publish beside the live regions and fill the shared store. One cycle by hand runs the hourly cycle's own steps (`runner/schedule/cycle.sh`) for it alone:
 
 - under the cycle's lock, so it never overlaps the live cycles;
 - into a scratch folder with a store of its own, so nothing is published beside the live regions and the shared store gains nothing;

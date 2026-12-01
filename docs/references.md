@@ -1986,7 +1986,7 @@ Checked: Full text read (NOAA repository copy, noaa/59427), 30 Nov 2026
 Used in:
 
 - `docs/regions/columbia.md:141`: The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
-- `docs/regions/columbia.md:254`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
+- `docs/regions/columbia.md:279`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
 - `regions/columbia/tidal.toml:45`: estuary, z0 = 1e-4 m (ref:karna2015, Table 2), gives about 0.018 by the log
 
 ## lacy2023
@@ -2628,6 +2628,7 @@ Used in:
 
 - `docs/regions/columbia.md:16`: SSCOFS**, the Salish Sea and Columbia River Operational Forecast System (ref:noaa_sscofs), is live.
 - `regions/columbia/region.toml:10`: Rhine-Meuse's is. NOAA's own model of this water, SSCOFS (ref:noaa_sscofs;
+- `regions/columbia/region.toml:242`: 21 UTC) lands on NOAA's bucket, about 3 h 25 min later (ref:noaa_sscofs), and
 
 ## sfbofs_info
 
