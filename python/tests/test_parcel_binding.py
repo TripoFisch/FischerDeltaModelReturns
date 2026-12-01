@@ -55,3 +55,15 @@ def test_move_in_reach_and_arrivals():
     assert sum(held) / 2000 == pytest.approx(125_000.0, rel=0.02)
     # Not yet at the end by t_end: NaN.
     assert math.isnan(fdmr_py.reach_arrivals([0.0], 100_000.0, 1.0, 100.0, 0.5, 0.0, 60.0, 600.0, 2)[0])
+
+
+def test_lateral_mixing_is_dengs_through_the_binding():
+    # Deng et al. 2001 (ref:deng2001) eqs. 22-23: (0.145 + (U/u*)(W/d)^1.38 / 3520) d u*.
+    u, w, d, us = 0.4, 60.0, 0.8, 0.06
+    want = (0.145 + (u / us) * (w / d) ** 1.38 / 3520) * d * us
+    assert fdmr_py.transverse_mixings([u], [w], [d], [us])[0] == pytest.approx(want, rel=1e-12)
+    assert fdmr_py.DENG_STRAIGHT == 0.145
+    # Wider for the same depth and speeds: more mixing across, so less shear spreading.
+    assert fdmr_py.transverse_mixings([u], [2 * w], [d], [us])[0] > want
+    with pytest.raises(ValueError):
+        fdmr_py.transverse_mixings([u], [w, w], [d], [us])

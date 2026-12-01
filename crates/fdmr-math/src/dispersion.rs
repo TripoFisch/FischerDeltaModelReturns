@@ -49,6 +49,33 @@ pub fn fickian_distance(
 /// ε = 0.23 d u* (Fischer 1966, ref:fischer1966, section II-F, eq. 23).
 pub const ELDER_LATERAL: f64 = 0.23;
 
+/// Deng, Singh and Bengtsson's transverse mixing in natural rivers,
+/// `ε_t = ε_t0 d u*` with `ε_t0 = 0.145 + (U/u*)(W/d)^1.38 / 3520` (Deng et al.
+/// 2001, ref:deng2001, eqs. 22 and 23): a straight channel's 0.145 (near Elder's
+/// 0.23 d u*) plus the mixing that a natural channel's bends and
+/// irregularities add, rising with its width over its depth and its velocity
+/// over its shear velocity. Judged on the Maryland and Rhine dye clouds
+/// (`tools/validation/maryland_dye`, `rhine_dye`; issue #145).
+pub const DENG_STRAIGHT: f64 = 0.145;
+/// The divisor of Deng et al.'s irregular-channel term (ref:deng2001, eq. 22).
+pub const DENG_DIVISOR: f64 = 3520.0;
+/// The exponent of W/d in Deng et al.'s irregular-channel term (ref:deng2001, eq. 22).
+pub const DENG_EXPONENT: f64 = 1.38;
+
+/// Lateral mixing across a natural river, m²/s, by Deng et al.'s law
+/// (`DENG_STRAIGHT`): velocity U (m/s), width W (m), depth d (m), shear
+/// velocity u* (m/s).
+#[must_use]
+pub fn transverse_mixing(velocity: f64, width: f64, depth: f64, shear_velocity: f64) -> f64 {
+    debug_assert!(depth > 0.0 && shear_velocity > 0.0);
+    let eps = (DENG_STRAIGHT
+        + (velocity.abs() / shear_velocity) * (width / depth).max(0.0).powf(DENG_EXPONENT)
+            / DENG_DIVISOR)
+        * depth
+        * shear_velocity;
+    eps.max(0.0)
+}
+
 /// The strength c of the cross-channel velocity profile
 /// u = U (1 + c (1/3 − η²)), η from −1 at one bank to 1 at the other (its
 /// mean is U, its mean square deviation c² 4/45 U²).
@@ -104,6 +131,17 @@ mod tests {
         // U = 0.5 m/s, W = 50 m, d = 2 m, u* = 0.05 m/s:
         // K = 0.011 * 0.25 * 2500 / (2 * 0.05) = 68.75 m²/s
         assert!((fischer_k(0.5, 50.0, 2.0, 0.05) - 68.75).abs() < 1e-9);
+    }
+
+    #[test]
+    fn transverse_mixing_is_dengs() {
+        // U = 0.5 m/s, W = 50 m, d = 1 m, u* = 0.05 m/s: U/u* = 10, W/d = 50,
+        // 50^1.38 = 221.09, ε_t0 = 0.145 + 10 × 221.09 / 3520 = 0.7731,
+        // ε_t = 0.7731 × 1 × 0.05 = 0.03866 m²/s.
+        assert!((transverse_mixing(0.5, 50.0, 1.0, 0.05) - 0.038_66).abs() < 1e-5);
+        // A narrow, slow channel is near the straight channel's 0.145 d u*.
+        let eps = transverse_mixing(0.1, 5.0, 1.0, 0.05);
+        assert!((eps / 0.05 - DENG_STRAIGHT).abs() < 0.01);
     }
 
     #[test]

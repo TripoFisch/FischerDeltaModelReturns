@@ -158,3 +158,32 @@ def storm_part(flow: Sequence[float | None], window: int) -> list[float | None]:
         past = [v for v in flow[max(0, i - window):i + 1] if v is not None]
         out.append(max(0.0, q - min(past)))
     return out
+
+
+JOIN_MODES = ("none", "shift", "scale")
+
+
+def join_forecast(last: float | None, first: float | None, values: Sequence[float | None], leads_h: Sequence[float],
+                  how: str = "shift", fade_h: float | None = None) -> list[float | None]:
+    """A forecast's flows matched to the analysis where they join (#166).
+
+    `last` is the analysis's flow at its last hour; `first` the forecast's at
+    the first hour after it (its lead 1); `values` the forecast's flows at
+    `leads_h` hours after the analysis's last hour. "shift" adds
+    last - first; "scale" multiplies by last / first; "none" leaves them.
+    With `fade_h`, the correction is whole at lead 1 and fades linearly to
+    nothing at `fade_h` hours; without, it is whole throughout. Flows stay
+    at or above zero. Nothing to match against (either end missing, or a
+    zero first flow to scale): the forecast as it is."""
+    if how not in JOIN_MODES:
+        raise ValueError(f"join: {how!r} is not one of {JOIN_MODES}")
+    if how == "none" or last is None or first is None or (how == "scale" and first <= 0.0):
+        return list(values)
+    out: list[float | None] = []
+    for v, lead in zip(values, leads_h):
+        if v is None:
+            out.append(None)
+            continue
+        w = 1.0 if fade_h is None else min(1.0, max(0.0, (fade_h - lead) / (fade_h - 1.0)))
+        out.append(max(0.0, v + (last - first) * w if how == "shift" else v * (1.0 + (last / first - 1.0) * w)))
+    return out

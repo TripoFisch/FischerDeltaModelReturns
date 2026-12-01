@@ -23,6 +23,12 @@ nearer the truth than an ungauged creek's would. Dry Creek near Galt, which
 the model does not assimilate, is the clean case and is shown on its own.
 The tables come twice: with the analysis as published, and less its nudge
 (as at an ungauged creek), in the 72-hour floor and the held flow.
+
+Each comes for five ways of joining the forecast to the analysis at the
+issue (#166, runoff.join_forecast, VARIANTS): as it is (as the virtual gauges
+take it), shifted or scaled by the analysis against the forecast's first hour
+(f001, read for this), each whole or faded out over the 18 hours; first side
+by side, then each in full.
 """
 
 from __future__ import annotations
@@ -41,6 +47,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import holdout  # noqa: E402
 import operational  # noqa: E402
+from fdmr_plugins.river_routing import runoff  # noqa: E402
 from holdout import NWM_BASE_H, USGS, cached_json, row, storms, usgs_daily  # noqa: E402
 
 CFS = 0.028316846592
@@ -122,9 +129,20 @@ def errors(pairs: list[tuple[float, float]]) -> list[str]:
             f"{statistics.median(abs(a - b) / b for a, b in pairs):.0%}", f"{sum(1 for a, b in pairs if abs(a - b) < b) / len(pairs):.0%}"]
 
 
+VARIANTS = {  # how the forecast is joined to the analysis (runoff.join_forecast, #166)
+    "unmatched": ("none", None),
+    "shifted": ("shift", None),
+    "shifted, faded over 18 h": ("shift", float(LEADS_H)),
+    "scaled": ("scale", None),
+    "scaled, faded over 18 h": ("scale", float(LEADS_H)),
+}
+
+
 def judge(issues, built, cfg, fc, ana, leads, every, less_nudge):
-    """Each catchment's (forecast, measured) and (held, measured) storm water, m3."""
-    results: dict[str, dict[str, list[tuple[float, float]]]] = {}
+    """Each catchment's (forecast, measured) storm water, m3, for each way of
+    joining the forecast to the analysis, its (held, measured), and its first
+    lead over the analysis at the issue."""
+    results: dict[str, dict[str, list]] = {}
     for key, its in issues.items():
         comid, site = int(built[key]["outlet_comid"]), cfg[key]["usgs_site"]
         lo, hi = min(its) - dt.timedelta(hours=NWM_BASE_H), max(its) + dt.timedelta(hours=LEADS_H + 1)
@@ -133,7 +151,9 @@ def judge(issues, built, cfg, fc, ana, leads, every, less_nudge):
             before_m = [(ana.get(i - dt.timedelta(hours=k)) or {}).get(comid) for k in range(NWM_BASE_H, -1, -6)]
             before_m = [None if v is None else v[0] - (v[1] if less_nudge else 0.0) for v in before_m]
             f_vals = [(fc.get((i, f)) or {}).get(comid) for f in leads]
-            if sum(v is not None for v in f_vals) < len(leads) or sum(v is not None for v in before_m) < 0.8 * len(before_m):
+            first = (fc.get((i, 1)) or {}).get(comid)
+            if (sum(v is not None for v in f_vals) < len(leads) or first is None or before_m[-1] is None
+                    or sum(v is not None for v in before_m) < 0.8 * len(before_m)):
                 continue
             g_before = [gauge.get(i - dt.timedelta(hours=k)) for k in range(NWM_BASE_H, -1, -1)]
             g_after = [gauge.get(i + dt.timedelta(hours=k)) for k in range(1, LEADS_H + 1)]
@@ -142,11 +162,14 @@ def judge(issues, built, cfg, fc, ana, leads, every, less_nudge):
             meas = sum(v for v in above_least(g_after, g_before) if v is not None) * 3600
             if meas <= 0:
                 continue
-            fcast = sum(above_least(f_vals, before_m)) * every * 3600
+            r = results.setdefault(key, {"held": [], "first_over_last": [], **{v: [] for v in VARIANTS}})
+            for name, (how, fade) in VARIANTS.items():
+                joined = runoff.join_forecast(before_m[-1], first, f_vals, leads, how, fade)
+                r[name].append((sum(above_least(joined, before_m)) * every * 3600, meas))
             now_part = above_least([before_m[-1]], before_m[:-1])[0] or 0.0
-            r = results.setdefault(key, {"forecast": [], "held": []})
-            r["forecast"].append((fcast, meas))
             r["held"].append((now_part * LEADS_H * 3600, meas))
+            if before_m[-1] > 0:
+                r["first_over_last"].append(first / before_m[-1])
     return results
 
 
@@ -154,12 +177,12 @@ def nearer(f, h):
     return f"{sum(1 for (a, m), (b, _) in zip(f, h) if abs(a - m) < abs(b - m)) / len(f):.0%}"
 
 
-def table(results, cfg) -> None:
+def table(results, cfg, variant="unmatched") -> None:
     print("| Catchment | Issues | Forecast over measured, median | Within ×2 | Median error | Nearer than leaving it out | Held: median error | Forecast nearer than held |")
     print("| " + " | ".join(["---"] * 8) + " |")
     pooled = {"forecast": [], "held": []}
     for key, r in results.items():
-        f, h = r["forecast"], r["held"]
+        f, h = r[variant], r["held"]
         print(row([cfg[key]["name"], *errors(f), errors(h)[3], nearer(f, h)]))
         pooled["forecast"] += f
         pooled["held"] += h
@@ -174,6 +197,35 @@ def table(results, cfg) -> None:
     print()
     print(f"By volume, all issues: forecast {sum(a for a, _ in f) / tot:.2f} of the measured, "
           f"error {sum(abs(a - m) for a, m in f) / tot:.0%} of it; held {sum(abs(b - m) for b, m in h) / tot:.0%}; left out 100%.")
+
+
+def compare(results, cfg, picks=("dry-creek-galt", "arcade", "cosumnes-michigan-bar")) -> None:
+    """The ways of joining side by side: median forecast over measured and median error."""
+    pooled = {v: [] for v in VARIANTS}
+    for r in results.values():
+        for v in VARIANTS:
+            pooled[v] += r[v]
+    unmatched = pooled["unmatched"]
+    big = sorted(range(len(unmatched)), key=lambda k: -unmatched[k][1])[: max(1, len(unmatched) // 4)]
+    cols = [("All", None, None), ("The quarter with the most water", None, big)] + [(cfg[k]["name"].split(" (")[0], k, None) for k in picks if k in results]
+    print("| Join | " + " | ".join(f"{c}: median ratio, error" for c, _, _ in cols) + " | All: volume error | Nearer than unmatched |")
+    print("| " + " | ".join(["---"] * (len(cols) + 3)) + " |")
+    for v in VARIANTS:
+        cells = []
+        for _, key, sub in cols:
+            pairs = results[key][v] if key else pooled[v]
+            if sub is not None:
+                pairs = [pairs[k] for k in sub]
+            e = errors(pairs)
+            cells.append(f"{e[1]}, {e[3]}")
+        tot = sum(m for _, m in pooled[v])
+        vol = f"{sum(abs(a - m) for a, m in pooled[v]) / tot:.0%}"
+        better = sum(1 for (a, m), (b, _) in zip(pooled[v], unmatched) if abs(a - m) < abs(b - m))
+        worse = sum(1 for (a, m), (b, _) in zip(pooled[v], unmatched) if abs(a - m) > abs(b - m))
+        print(row([v, *cells, vol, f"{better} better, {worse} worse"]))
+    print()
+    print("The forecast's first lead (f001) over the analysis at the issue, median: "
+          + "; ".join(f"{cfg[k]['name'].split(' (')[0]} {statistics.median(r['first_over_last']):.2f}" for k, r in results.items() if r["first_over_last"]) + ".")
 
 
 def main() -> int:
@@ -198,14 +250,20 @@ def main() -> int:
     ana_hours = sorted({i - dt.timedelta(hours=k) for i in every_issue for k in range(0, NWM_BASE_H + 1, 6)})
     print(f"{len(every_issue)} issues x {len(leads)} leads, {len(ana_hours)} analysis hours", file=sys.stderr, flush=True)
     with ThreadPoolExecutor(8) as ex:
-        fc = dict(zip([(i, f) for i in every_issue for f in leads], ex.map(lambda x: short_at(x[0], x[1], comids), [(i, f) for i in every_issue for f in leads])))
+        wanted = [(i, f) for i in every_issue for f in sorted({1, *leads})]
+        fc = dict(zip(wanted, ex.map(lambda x: short_at(x[0], x[1], comids), wanted)))
         ana = dict(zip(ana_hours, ex.map(lambda t: operational.flows_at(t, comids), ana_hours)))
     for less_nudge in (False, True):
         results = judge(issues, built, cfg, fc, ana, leads, args.every, less_nudge)
         print()
         print("### " + ("The analysis less its nudge, as at an ungauged creek" if less_nudge else "As published"))
         print()
-        table(results, cfg)
+        compare(results, cfg)
+        for v in VARIANTS:
+            print()
+            print(f"#### {v[0].upper() + v[1:]}")
+            print()
+            table(results, cfg, v)
     return 0
 
 

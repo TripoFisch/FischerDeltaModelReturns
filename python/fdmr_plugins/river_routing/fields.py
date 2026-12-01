@@ -7,7 +7,7 @@ here, where it can be tested and swapped on its own, #10).
 - the channel's shape along the reach (fit_shapes, shape_at): each gauge's
   by the reach's registered channel maths, and between the gauges;
 - Fischer's longitudinal dispersion (dispersion_field), the lateral mixing
-  (lateral_field) and how far below a release Fischer's dispersion holds
+  (lateral_field, Deng et al.'s law) and how far below a release Fischer's dispersion holds
   (element_fickian); each element's width (element_widths).
 
 What the agencies' records hold is read by the runner and passed in, as two
@@ -118,20 +118,25 @@ ELDER_LATERAL = fdmr_py.ELDER_LATERAL  # eps = 0.23 d u*, Elder's, as Fischer 19
 
 
 def lateral_field(field, records, slopes):
-    """Lateral mixing for every element and step, m2/s: eps = 0.23 d u*
-    (Fischer 1966, ref:fischer1966, section II-F), u* = sqrt(g d S), the same
-    depth and slope as the dispersion coefficient. With the element's width it
-    sets how fast a parcel wanders across the channel (the engine's shear
-    spreading, issue #29)."""
+    """Lateral mixing for every element and step, m2/s, by Deng, Singh and
+    Bengtsson's law for natural rivers (ref:deng2001; fdmr_math::dispersion::
+    transverse_mixing): eps = (0.145 + (U/u*)(W/d)^1.38 / 3520) d u*, a straight
+    channel's mixing plus what a natural channel's bends and irregularities add.
+    u* = sqrt(g d S), with the same depth, width and slope as the dispersion
+    coefficient. With the element's width it sets how fast a parcel wanders
+    across the channel (the engine's shear spreading, issue #29). Until #145 it
+    was Elder's 0.23 d u* (ref:fischer1966, section II-F) everywhere."""
     import numpy as np
 
-    flow = np.asarray(field.flow, dtype=float)
+    flow, vel = np.asarray(field.flow, dtype=float), np.asarray(field.velocity, dtype=float)
     out = np.zeros((field.steps, len(field.elements)))
     for e, el in enumerate(field.elements):
         k, shape = shape_at(records, el.mid)
         slope = slopes[min(k, len(slopes) - 1)]
-        d = shape.depth(np.maximum(flow[:, e], 1e-3))
-        out[:, e] = ELDER_LATERAL * d * np.asarray(fdmr_py.shear_velocities(d.tolist(), slope))
+        q = np.maximum(flow[:, e], 1e-3)
+        d, w = shape.depth(q), shape.width(q)
+        out[:, e] = fdmr_py.transverse_mixings(vel[:, e].tolist(), np.asarray(w, dtype=float).tolist(), np.asarray(d, dtype=float).tolist(),
+                                               fdmr_py.shear_velocities(np.asarray(d, dtype=float).tolist(), slope))
     return out
 
 

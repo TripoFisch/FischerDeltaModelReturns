@@ -34,11 +34,16 @@ This is the signature of storage in the groyne fields (van Mazijk Table 4.4.10, 
 | Reach | Run | Centroid (d) | Spread (d) | Skew | Peak (d) | Shape RMSE (1/d) |
 |---|---|---|---|---|---|---|
 | Waal, fit | measured | 7.943 | 0.826 | +1.40 | 7.35 | |
-| | no storage | 7.577 | 0.502 | +0.89 | 7.27 | 0.077 |
-| | storage, a = 1e-5 | 7.831 | 0.656 | +1.03 | 7.43 | 0.039 |
+| | no storage | 7.562 | 0.475 | +1.01 | 7.29 | 0.094 |
+| | storage, a = 1e-5 | 7.816 | 0.630 | +1.10 | 7.33 | 0.035 |
 | Lek, held out | measured | 8.218 | 0.706 | +1.18 | 7.73 | |
-| | no storage | 7.981 | 0.511 | +0.82 | 7.73 | 0.054 |
-| | storage, a = 1e-5 | 8.214 | 0.603 | +0.79 | 7.91 | 0.049 |
+| | no storage | 7.967 | 0.475 | +0.98 | 7.69 | 0.076 |
+| | storage, a = 1e-5 | 8.198 | 0.565 | +0.88 | 7.85 | 0.049 |
+
+**With Deng et al.'s lateral mixing (#145, 1 Dec 2026).** The table above is the engine since #145, whose lateral mixing is Deng et al.'s law (ref:deng2001) rather than Elder's 0.23 d u*: 4.5 times Elder's on the Waal and 5.2 on the Lek. Before it:
+- With storage (as the model runs these branches): Waal 0.039, Lek 0.049, peaks 7.43 and 7.91 d. Now 0.035 and 0.049, peaks 7.33 and 7.85 d, nearer the measured 7.35 and 7.73.
+- Without storage: Waal 0.077, Lek 0.054. Now 0.094 and 0.076. Stronger mixing across the river shrinks the shear spreading, and here the spreading is the groyne fields'.
+- Judged with the Maryland streams (`../maryland_dye`), where it is better on 7 of 9 releases.
 
 **On the engine, against the numpy copy it replaced (29 Nov 2026, #127).** Until then `simulate.py` ran a numpy copy of the physics. It moved a parcel before switching it into or out of storage (the engine switches first), reflected at a bank once per step, and started the cloud with its equilibrium share in storage. On the engine:
 - Without storage nothing changes beyond the Monte Carlo noise (centroids within 0.007 d).

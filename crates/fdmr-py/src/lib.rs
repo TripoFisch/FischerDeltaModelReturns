@@ -149,6 +149,26 @@ fn fischer_ks(
         .collect())
 }
 
+/// `dispersion::transverse_mixing` (Deng et al.'s lateral mixing) for every
+/// step at once, m²/s: the four lists the same length.
+#[pyfunction]
+fn transverse_mixings(
+    velocity: Vec<f64>,
+    width: Vec<f64>,
+    depth: Vec<f64>,
+    shear_velocity: Vec<f64>,
+) -> PyResult<Vec<f64>> {
+    let n = velocity.len();
+    if width.len() != n || depth.len() != n || shear_velocity.len() != n {
+        return Err(pyo3::exceptions::PyValueError::new_err(
+            "velocity, width, depth and shear_velocity must be the same length",
+        ));
+    }
+    Ok((0..n)
+        .map(|i| dispersion::transverse_mixing(velocity[i], width[i], depth[i], shear_velocity[i]))
+        .collect())
+}
+
 /// How far below a release Fischer's dispersion holds, m (Fischer 1966, eq. 57, t/T > 6).
 #[pyfunction]
 fn fickian_distance(velocity: f64, length: f64, hydraulic_radius: f64, shear_velocity: f64) -> f64 {
@@ -1540,10 +1560,12 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(fischer_k, m)?)?;
     m.add_function(wrap_pyfunction!(shear_velocities, m)?)?;
     m.add_function(wrap_pyfunction!(fischer_ks, m)?)?;
+    m.add_function(wrap_pyfunction!(transverse_mixings, m)?)?;
     m.add_function(wrap_pyfunction!(godin, m)?)?;
     m.add_function(wrap_pyfunction!(godin_edge, m)?)?;
     // Elder's lateral mixing coefficient, as the engine uses it: written once (#70).
     m.add("ELDER_LATERAL", dispersion::ELDER_LATERAL)?;
+    m.add("DENG_STRAIGHT", dispersion::DENG_STRAIGHT)?;
     m.add_function(wrap_pyfunction!(fickian_distance, m)?)?;
     // The parcel physics the river tracer runs, so checks drive the engine (#127).
     m.add_class::<PyRng>()?;

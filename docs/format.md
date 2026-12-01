@@ -521,7 +521,7 @@ The fields follow in descriptor order. Each field is `steps x layers x elements`
 | `volume` | m3 | Water volume of the element |
 | `area` | m2 | Cross-section area (1D) |
 | `dispersion` | m2/s | Longitudinal dispersion coefficient (1D) |
-| `lateral_mixing` | m2/s | Lateral mixing across the channel, ε = 0.23 d u* (optional; with the geometry's `width_m`, a reader spreads parcels by the cross-channel shear, issue #29) |
+| `lateral_mixing` | m2/s | Lateral mixing across the channel, ε = (0.145 + (U/u*)(W/d)^1.38 / 3520) d u* (Deng et al. 2001; 0.23 d u* before #145) (optional; with the geometry's `width_m`, a reader spreads parcels by the cross-channel shear, issue #29) |
 | `storage_ratio` | 1 | Dead-zone ratio β, the groyne fields' share of the cross-section (optional; a river reach with groyne fields, issue #27; `fdmr_plugins.river_routing.storage`): a reader holds a share β/(1 + β) of the parcels in storage, so a cloud lags the water by about β (van Mazijk 1996) |
 | `level` | m | Water surface elevation against the region's datum |
 | `depth` | m | The water's depth over the bed (a place's field: listed in `bed_fields`) |

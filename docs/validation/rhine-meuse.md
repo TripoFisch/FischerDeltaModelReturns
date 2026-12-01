@@ -50,14 +50,14 @@ Run by fdmr_math::parcel::reach_arrivals (fdmr_py), 40,000 parcels, dt 60 s, see
 | Reach | Run | Centroid (d) | Spread (d) | Skew | Peak (d) | Shape RMSE (1/d) |
 | --- | --- | --- | --- | --- | --- | --- |
 | Waal, fit | measured | 7.943 | 0.826 | 1.400 | 7.350 | – |
-|  | no storage | 7.577 | 0.502 | 0.890 | 7.270 | 0.077 |
-|  | storage, a = 1e-05 | 7.831 | 0.656 | 1.030 | 7.430 | 0.039 |
+|  | no storage | 7.562 | 0.475 | 1.010 | 7.290 | 0.094 |
+|  | storage, a = 1e-05 | 7.816 | 0.630 | 1.100 | 7.330 | 0.035 |
 | Lek, held out | measured | 8.218 | 0.706 | 1.180 | 7.730 | – |
-|  | no storage | 7.981 | 0.511 | 0.820 | 7.730 | 0.054 |
-|  | storage, a = 1e-05 | 8.214 | 0.603 | 0.790 | 7.910 | 0.049 |
+|  | no storage | 7.967 | 0.475 | 0.980 | 7.690 | 0.076 |
+|  | storage, a = 1e-05 | 8.198 | 0.565 | 0.880 | 7.850 | 0.049 |
 
-- Waal, fit: with storage the centroid is -0.112 d from the measured (without, -0.366 d), the peak +0.08 d, and the shape RMSE 49% lower.
-- Lek, held out: with storage the centroid is -0.004 d from the measured (without, -0.237 d), the peak +0.18 d, and the shape RMSE 9% lower.
+- Waal, fit: with storage the centroid is -0.127 d from the measured (without, -0.381 d), the peak -0.02 d, and the shape RMSE 63% lower.
+- Lek, held out: with storage the centroid is -0.020 d from the measured (without, -0.251 d), the peak +0.12 d, and the shape RMSE 36% lower.
 
 ### rhine-lag-rule
 
