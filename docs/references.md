@@ -140,7 +140,7 @@ Used in:
 
 - `docs/design/salt-wedge.md:156`: Laws that depend on the layers' Richardson, Froude or Reynolds numbers are candidates, scored beside the constants (section 4a). Ellison and Turner (1959, ref:ellison1959) and Arita and Jirka (1987, r
 - `docs/design/salt-wedge.md:200`: | Arita and Jirka 1987 (ref:arita1987), as quoted in Krvavica et al. 2016, eqs. 29-30, p. 15 | λi = 0.076 (1 − Ri/√(Ri² + 0.25²)) + (2/Re)(z1/δu), with δu/z1 = (500/Re)^½ + 0.25/√(Ri² + 0.25²) [1 − (5
-- `docs/design/salt-wedge.md:635`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable).
+- `docs/design/salt-wedge.md:640`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable).
 - `tools/validation/salt_wedge/rjecina.py:15`: Arita and Jirka** (1987, ref:arita1987, as quoted in Krvavica et al. 2016,
 
 ## dwr2001gmodel
@@ -728,8 +728,8 @@ Used in:
 - `python/fdmr_plugins/transport/__init__.py:17`: QUAL assumes within a channel (ref:dsm2, qual/route.f90): over a step, each
 - `python/fdmr_plugins/transport/__init__.py:40`: DQ = |DQQ Q| / dx; DSM2's channel table gives DQQ, ref:dsm2 and
 - `regions/columbia/tidal.toml:41`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
-- `regions/rhine-meuse/tidal.toml:30`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
-- `regions/rhine-meuse/tidal.toml:299`: Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):
+- `regions/rhine-meuse/tidal.toml:40`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
+- `regions/rhine-meuse/tidal.toml:430`: Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):
 - `regions/sf-bay-delta/dsm2.toml:1`: DSM2 for the Delta reach (specification 7.2; ref:dsm2): DWR's own historical study, run
 - `runner/dsm2/gtm-sediment.patch:6`: FDMR's change to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2), for suspended
 - `runner/dsm2/gtm-speed.patch:6`: FDMR's speed-up to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2),
@@ -1097,7 +1097,7 @@ Checked: Crossref record of the DOI, 30 Nov 2026
 Used in:
 
 - `docs/design/salt-wedge.md:90`: Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer
-- `docs/design/salt-wedge.md:632`: ref:castro2004twolayer: Castro et al., 2004, the two-layer Q-scheme in irregular channels (through Krvavica et al.).
+- `docs/design/salt-wedge.md:637`: ref:castro2004twolayer: Castro et al., 2004, the two-layer Q-scheme in irregular channels (through Krvavica et al.).
 
 ## caudill2019
 
@@ -1123,7 +1123,7 @@ Checked: Crossref record of the DOI, 1 Dec 2026
 Used in:
 
 - `docs/design/salt-wedge.md:208`: Cenedese and Adduce's law (2010, ref:cenedese2010; quoted as Krvavica et al.'s eq. 31, p. 18) is a candidate once its C(Re) is read. The Ellison-Turner form is not used until an open source states it 
-- `docs/design/salt-wedge.md:637`: ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read).
+- `docs/design/salt-wedge.md:642`: ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read).
 
 ## cencoos
 
@@ -1314,7 +1314,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:295`: "Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)", "fdmr_plugins.canal, fdmr_runner.canals")],
 - `python/fdmr_plugins/river_routing/channel.py:147`: (wide channel: hydraulic radius taken as depth; Chow 1959, ref:chow1959,
 - `python/fdmr_plugins/river_routing/model.py:26`: WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment
-- `regions/rhine-meuse/tidal.toml:317`: ref:chow1959).
+- `regions/rhine-meuse/tidal.toml:448`: ref:chow1959).
 - `regions/sf-bay-delta/blocks/canals.toml:21`: cvp_sections = { file = "canals.toml", at = "canal[id=cvp].section", source = ["ref:jrp2022dmc", "ref:chow1959"] }
 - `regions/sf-bay-delta/canals.toml:80`: 1959, Open-Channel Hydraulics, Table 5-6, ref:chow1959), and the canal's grade of 3 inches
 - `regions/sf-bay-delta/ground.toml:55`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
@@ -1537,7 +1537,7 @@ Checked: Crossref record of the DOI, 30 Nov 2026; the full text read from TU Del
 Used in:
 
 - `docs/design/salt-wedge.md:54`: It moves with the tide.** On 11 Apr 2006, with the Rhine at about 4000 m³/s, the 2 psu salt reached 11 km from Hoek van Holland near the bed and 2 km near the surface at low-water slack, and 20 km and
-- `docs/design/salt-wedge.md:634`: ref:denijs2011: de Nijs, Pietrzak and Winterwerp, 2011, the Rotterdam Waterway's wedge surveyed.
+- `docs/design/salt-wedge.md:639`: ref:denijs2011: de Nijs, Pietrzak and Winterwerp, 2011, the Rotterdam Waterway's wedge surveyed.
 
 ## delong1997fourpt
 
@@ -1704,7 +1704,7 @@ Checked: Crossref record of the DOI, 30 Nov 2026
 Used in:
 
 - `docs/design/salt-wedge.md:156`: Laws that depend on the layers' Richardson, Froude or Reynolds numbers are candidates, scored beside the constants (section 4a). Ellison and Turner (1959, ref:ellison1959) and Arita and Jirka (1987, r
-- `docs/design/salt-wedge.md:635`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable).
+- `docs/design/salt-wedge.md:640`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable).
 
 ## esri_world_imagery
 
@@ -1829,7 +1829,7 @@ Used in:
 - `crates/fdmr-math/src/layered.rs:30`: ref:fischer1975pp917, eq. 1). An exchange velocity `k_s` moves salt both
 - `docs/design/salt-wedge.md:63`: Hugo B. Fischer's model of the Duwamish estuary (USGS Professional Paper 917, Part I, ref:fischer1975pp917) is a transport model on an assumed flow. In his words, "no attempt has been made to solve th
 - `docs/design/salt-wedge.md:153`: | `entrainment-velocity` | w_e = E \|Δu\| | E fitted; the Duwamish's w_e was 9e-6 to 3e-5 m/s (Part II, p. 17) | ref:fischer1975pp917 |
-- `docs/design/salt-wedge.md:629`: ref:fischer1975pp917: Fischer (Part I) and Stoner, Haushild and McConnell (Part II), 1975, USGS Professional Paper 917.
+- `docs/design/salt-wedge.md:634`: ref:fischer1975pp917: Fischer (Part I) and Stoner, Haushild and McConnell (Part II), 1975, USGS Professional Paper 917.
 
 ## fischer1979
 
@@ -2030,7 +2030,7 @@ Checked: Crossref record of the DOI, 1 Dec 2026
 Used in:
 
 - `docs/design/salt-wedge.md:197`: | Grubert 1990 (ref:grubert1990), as quoted in Krvavica et al. 2016, p. 19 | E = 2.4 λ^(3/2)/Ri, λ = (2λi + λb)/2, valid 3.5 < Ri < 20 | half the observed E (median ratio 0.51); no skill in log E |
-- `docs/design/salt-wedge.md:637`: ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read).
+- `docs/design/salt-wedge.md:642`: ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read).
 - `tools/validation/salt_wedge/rjecina.py:9`: Grubert** (1990, ref:grubert1990, as quoted in Krvavica et al. 2016, p. 19):
 
 ## gundlach1987
@@ -2198,7 +2198,7 @@ Checked: Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2
 Used in:
 
 - `docs/design/salt-wedge.md:220`: a marginal-stability closure, setting δ so that g' δ/Δu² ≈ 0.25 while mixing is active. In the Connecticut River's ebb mixing layer, the median gradient Richardson number was 0.25 (Holleman, Geyer and
-- `docs/design/salt-wedge.md:639`: ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing.
+- `docs/design/salt-wedge.md:644`: ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing.
 
 ## ecostress_lst
 
@@ -2362,10 +2362,15 @@ Checked: Read by fdmr_runner.channel_measure (waterdeel_vlak, typewater waterloo
 
 Used in:
 
-- `python/fdmr_adapters/top10nl.py:13`: References: ref:pdok_top10nl (references.toml).
+- `python/fdmr_adapters/top10nl.py:16`: References: ref:pdok_top10nl (references.toml).
 - `python/fdmr_runner/ground_build.py:52`: "top10nl": (_top10nl, "Kadaster's TOP10NL water (ref:pdok_top10nl)")}
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
+- `regions/rhine-meuse/blocks/tidal.toml:23`: pools = { file = "tidal.json", source = "ref:pdok_top10nl", note = "the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build" 
 - `regions/rhine-meuse/region.toml:177`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
+- `regions/rhine-meuse/tidal.toml:41`: basins = "top10nl"  # the pools' water: Kadaster's TOP10NL water polygons (ref:pdok_top10nl)
+- `regions/rhine-meuse/tidal.toml:391`: Kadaster's TOP10NL water polygons (ref:pdok_top10nl) with their centre in
+- `regions/rhine-meuse/tidal.toml:592`: Places: the waters' own, from Kadaster's TOP10NL (ref:pdok_top10nl).
+- `tools/validation/checks.toml:67`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)"
 
 ## kadlec2016
 
@@ -2477,7 +2482,7 @@ Checked: The service's header lines read and live requests made, 1 Dec 2026
 Used in:
 
 - `docs/design/salt-wedge.md:145`: The wind** pushes the top layer: τ_w = ρ_air C_D |W| W along the channel, with Wu's drag coefficient, C_D = (0.8 + 0.065 W) × 10⁻³ (1982, ref:wu1982wind), as the flooded-area block takes it (`fdmr_mat
-- `docs/design/salt-wedge.md:640`: ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag.
+- `docs/design/salt-wedge.md:645`: ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag.
 - `python/fdmr_adapters/knmi.py:5`: The service (ref:knmi_uurgegevens) takes a form POST, no key:
 - `tools/validation/salt_wedge/experiment.py:18`: Hoek van Holland (station 330, ref:knmi_uurgegevens). Chloride is carried as
 
@@ -2494,7 +2499,7 @@ Used in:
 - `crates/fdmr-math/src/layered.rs:8`: channels of irregular section as Krvavica et al. (2017, ref:krvavica2017,
 - `docs/design/salt-wedge.md:90`: Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer
 - `docs/design/salt-wedge.md:152`: | `interfacial-quadratic-stress` | τ_i = ρ1 c_i \|Δu\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |
-- `docs/design/salt-wedge.md:631`: ref:krvavica2017: Krvavica, Kožar, Travaš and Ožanić, 2017, the two-layer finite-volume solver and the Rječina.
+- `docs/design/salt-wedge.md:636`: ref:krvavica2017: Krvavica, Kožar, Travaš and Ožanić, 2017, the two-layer finite-volume solver and the Rječina.
 
 ## krvavica2016efm
 
@@ -2508,9 +2513,9 @@ Used in:
 
 - `docs/design/salt-wedge.md:158`: Entrainment's momentum.** Krvavica et al. (2016, eqs. 17-18, p. 9-10, ref:krvavica2016efm) print +w_e u1 B_i in the upper layer's momentum and −w_e u2 B_i in the lower's, so the pair is not conserved 
 - `docs/design/salt-wedge.md:170`: What the analytic and laboratory checks can and cannot show.** Krvavica et al. (2016, ref:krvavica2016efm) studied the Rječina's wedge in 22 steady surveys:
-- `docs/design/salt-wedge.md:636`: ref:krvavica2016efm: Krvavica, Travaš and Ožanić, 2016, the Rječina's friction and entrainment, and the laws quoted from it.
+- `docs/design/salt-wedge.md:641`: ref:krvavica2016efm: Krvavica, Travaš and Ožanić, 2016, the Rječina's friction and entrainment, and the laws quoted from it.
 - `tools/validation/salt_wedge/README.md:55`: `rjecina.py` refits and scores the candidate interfacial-friction and entrainment laws (the design's section 4a) against Krvavica, Travaš and Ožanić's 22 steady surveys of the Rječina's wedge (2016, r
-- `tools/validation/salt_wedge/experiment.py:88`: friction from the field values Krvavica et al. 2016 gather (p. 22, ref:krvavica2016efm):
+- `tools/validation/salt_wedge/experiment.py:105`: friction from the field values Krvavica et al. 2016 gather (p. 22, ref:krvavica2016efm):
 - `tools/validation/salt_wedge/rjecina.py:3`: (ref:krvavica2016efm), Table 1 (p. 13: 22 steady surveys, observed) and Table
 
 ## krvavica2018roe
@@ -2523,7 +2528,7 @@ Checked: Crossref record of the DOI, 30 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:633`: ref:krvavica2018roe: Krvavica, Tuhtan and Jelenić, 2018, a closed-form Roe matrix (not read).
+- `docs/design/salt-wedge.md:638`: ref:krvavica2018roe: Krvavica, Tuhtan and Jelenić, 2018, a closed-form Roe matrix (not read).
 
 ## kundu1976
 
@@ -2724,7 +2729,7 @@ Checked: Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2
 Used in:
 
 - `docs/design/salt-wedge.md:184`: | Fraser (macrotidal) | 5e-4 | MacDonald and Geyer 2004 (ref:macdonald2004), as quoted in Krvavica et al. 2016, p. 22 |
-- `docs/design/salt-wedge.md:638`: ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model.
+- `docs/design/salt-wedge.md:643`: ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model.
 
 ## macwilliams2016
 
@@ -3760,8 +3765,8 @@ Checked: The report read: sections 1 and 2.1, 29 Nov 2026
 
 Used in:
 
-- `regions/rhine-meuse/blocks/tidal.toml:24`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:311`: on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,
+- `regions/rhine-meuse/blocks/tidal.toml:25`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
+- `regions/rhine-meuse/tidal.toml:442`: on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,
 
 ## ww3_global_erddap
 
@@ -3884,7 +3889,7 @@ Used in:
 
 - `crates/fdmr-math/src/layered/tests.rs:316`: ref:ralston2017mixing): with entrainment and exchange off, a tide
 - `docs/design/salt-wedge.md:224`: Numerical mixing.** In a 3D model of the Connecticut River's wedge, numerical mixing was half to two thirds of the total (Ralston et al. 2017, ref:ralston2017mixing, abstract). The block carries salt 
-- `docs/design/salt-wedge.md:639`: ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing.
+- `docs/design/salt-wedge.md:644`: ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing.
 
 ## rath2025salt
 
@@ -3949,7 +3954,7 @@ Used in:
 - `regions/rhine-meuse/blocks/waal.toml:23`: line = { file = "waal.json", source = "ref:pdok_nwb_vaarwegen" }
 - `regions/rhine-meuse/region.toml:45`: national waterway network (NWB Vaarwegen on PDOK, CC0; ref:pdok_nwb_vaarwegen;
 - `regions/rhine-meuse/tidal.toml:9`: ref:pdok_nwb_vaarwegen), each channel walked from junction to junction.
-- `tools/validation/checks.toml:67`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
+- `tools/validation/checks.toml:67`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)"
 
 ## rws_bodemhoogte
 
@@ -3960,12 +3965,12 @@ Checked: Read by fdmr_adapters.rws_bathymetry for the Rhine-Meuse tidal network'
 Used in:
 
 - `docs/design/salt-wedge.md:50`: The Nieuwe Waterweg runs 16.9 km from Hoek van Holland to Botlek, where the Oude Maas leaves it; the Nieuwe Maas runs on 23.5 km to Kinderdijk. In our network (`regions/rhine-meuse/tidal.json`, Rijksw
-- `docs/design/salt-wedge.md:643`: ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.
+- `docs/design/salt-wedge.md:648`: ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.
 - `python/fdmr_adapters/rws_bathymetry.py:14`: References: ref:rws_bodemhoogte (references.toml).
 - `regions/rhine-meuse/blocks/tidal.toml:21`: network = { file = "tidal.toml", at = "network", source = ["ref:pdok_nwb_vaarwegen", "ref:rws_bodemhoogte"] }
 - `regions/rhine-meuse/blocks/tidal.toml:22`: sections = { file = "tidal.json", source = "ref:rws_bodemhoogte", note = "each channel's line and its cross-sections, built by fdmr_runner.network_build" }
 - `regions/rhine-meuse/tidal.toml:10`: Sections: Rijkswaterstaat's measured 1 m bed levels (CC0; ref:rws_bodemhoogte),
-- `tools/validation/checks.toml:67`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
+- `tools/validation/checks.toml:67`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)"
 
 ## rws_ddapi
 
@@ -3975,8 +3980,8 @@ Checked: The API's OpenAPI description read and live requests made, 26 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:558`: All of it is Rijkswaterstaat's, public and keyless, through the WaterWebservices API (DDAPI 2.0, ref:rws_ddapi), the same service the model reads live.
-- `docs/design/salt-wedge.md:643`: ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.
+- `docs/design/salt-wedge.md:563`: All of it is Rijkswaterstaat's, public and keyless, through the WaterWebservices API (DDAPI 2.0, ref:rws_ddapi), the same service the model reads live.
+- `docs/design/salt-wedge.md:648`: ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed.
 - `python/fdmr_adapters/rws.py:30`: References: ref:rws_ddapi (references.toml).
 - `regions/rhine-meuse/blocks/bovenrijn.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=bovenrijn]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/blocks/ijssel.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=ijssel]", source = "ref:rws_ddapi" }
@@ -3984,14 +3989,14 @@ Used in:
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=nederrijn]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/blocks/pannerdensch.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=pannerdensch]", source = "ref:rws_ddapi" }
-- `regions/rhine-meuse/blocks/tidal.toml:25`: salt = { file = "tidal.toml", at = "salt", source = ["ref:rws_ddapi", "tools/validation/rhine_meuse_tidal"], note = "the dispersion length empirical, as Manning's n" }
+- `regions/rhine-meuse/blocks/tidal.toml:26`: salt = { file = "tidal.toml", at = "salt", source = ["ref:rws_ddapi", "tools/validation/rhine_meuse_tidal"], note = "the dispersion length empirical, as Manning's n" }
 - `regions/rhine-meuse/blocks/waal.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=waal]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/region.toml:5`: from Rijkswaterstaat's open data (ref:rws_ddapi; fdmr_adapters.rws).
 - `regions/rhine-meuse/region.toml:179`: stations about the gauge with no weir between (ref:rws_ddapi), the median
 - `tools/validation/checks.toml:55`: data = "Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)"
-- `tools/validation/checks.toml:67`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)"
+- `tools/validation/checks.toml:67`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)"
 - `tools/validation/checks.toml:79`: data = "Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)"
-- `tools/validation/rhine_meuse_tidal/check.py:22`: are read from Rijkswaterstaat's API (ref:rws_ddapi) and kept in --cache.
+- `tools/validation/rhine_meuse_tidal/check.py:24`: are read from Rijkswaterstaat's API (ref:rws_ddapi) and kept in --cache.
 - `tools/validation/salt_wedge/README.md:5`: The data the two-layer salt-wedge block (`docs/design/salt-wedge.md`) is to be tested against: Rijkswaterstaat's chloride and conductivity at fixed sensors set at several levels, read from its WaterWe
 - `tools/validation/salt_wedge/profiles.py:6`: ref:rws_ddapi), no key:
 - `tools/validation/salt_wedge/profiles.py:50`: MET = timezone(timedelta(hours=1))  # the API's fixed +01:00 (ref:rws_ddapi)
@@ -4006,8 +4011,8 @@ Checked: The page read, 29 Nov 2026
 
 Used in:
 
-- `regions/rhine-meuse/blocks/tidal.toml:24`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:304`: ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84
+- `regions/rhine-meuse/blocks/tidal.toml:25`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
+- `regions/rhine-meuse/tidal.toml:435`: ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84
 
 ## rws_maeslantkering
 
@@ -4019,8 +4024,8 @@ Checked: The page read, 29 Nov 2026
 
 Used in:
 
-- `regions/rhine-meuse/blocks/tidal.toml:24`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:332`: (Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls
+- `regions/rhine-meuse/blocks/tidal.toml:25`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
+- `regions/rhine-meuse/tidal.toml:463`: (Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls
 
 ## rws1984lph
 
@@ -4032,9 +4037,9 @@ Checked: The report read: pp. 4-6, 12 and appendix 2 (the curve read off at 500-
 
 Used in:
 
-- `regions/rhine-meuse/blocks/tidal.toml:24`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:17`: reckoning (ref:rws1984lph); the Biesbosch's creeks beside the Nieuwe Merwede;
-- `regions/rhine-meuse/tidal.toml:305`: (Rijkswaterstaat 1984, ref:rws1984lph, p. 6 and appendix 2): the opening is
+- `regions/rhine-meuse/blocks/tidal.toml:25`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
+- `regions/rhine-meuse/tidal.toml:27`: reckoning (ref:rws1984lph); the floodplains above the surveyed banks (the
+- `regions/rhine-meuse/tidal.toml:436`: (Rijkswaterstaat 1984, ref:rws1984lph, p. 6 and appendix 2): the opening is
 
 ## rodriguez2025tierras
 
@@ -4099,7 +4104,7 @@ Checked: Crossref record of the DOI, 30 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:635`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable).
+- `docs/design/salt-wedge.md:640`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable).
 
 ## schacter2021
 
@@ -4144,7 +4149,7 @@ Used in:
 - `docs/design/salt-wedge.md:55`: It is not always a sharp wedge.** Schijf and Schönfeld, writing at Rijkswaterstaat, found Dutch tidal rivers' wedges to have "inclined isohalinic surfaces, but without the sharp separation of salt and
 - `docs/design/salt-wedge.md:80`: Rijkswaterstaat's theory of two sharply separated layers (ref:schijf1953):
 - `docs/design/salt-wedge.md:152`: | `interfacial-quadratic-stress` | τ_i = ρ1 c_i \|Δu\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |
-- `docs/design/salt-wedge.md:630`: ref:schijf1953: Schijf and Schönfeld, 1953, Rijkswaterstaat's two-layer theory.
+- `docs/design/salt-wedge.md:635`: ref:schijf1953: Schijf and Schönfeld, 1953, Rijkswaterstaat's two-layer theory.
 
 ## schism_vegetation
 
@@ -4373,7 +4378,7 @@ Checked: Citation from Crossref's record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:642`: ref:vanleer1974, ref:sweby1984: the flux limiter.
+- `docs/design/salt-wedge.md:647`: ref:vanleer1974, ref:sweby1984: the flux limiter.
 - `python/fdmr_plugins/registry.py:150`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 
@@ -4413,7 +4418,7 @@ Checked: Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2
 Used in:
 
 - `docs/design/salt-wedge.md:212`: That three-layer model is Sørgård's (1991, ref:sorgard1991): a fresh upper layer, a homogeneous saline lower layer and a mixing layer between them that thickens seaward, with wind, interfacial, bed an
-- `docs/design/salt-wedge.md:638`: ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model.
+- `docs/design/salt-wedge.md:643`: ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model.
 
 ## sorgard1990
 
@@ -4426,7 +4431,7 @@ Checked: Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2
 Used in:
 
 - `docs/design/salt-wedge.md:183`: | Glomma | 1.1e-4 to 2.7e-4 (profile fits); (4.2 ± 1.4)e-4 (Reynolds stress) | Sørgård, Martinsen and Aas 1990, abstract (ref:sorgard1990) |
-- `docs/design/salt-wedge.md:638`: ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model.
+- `docs/design/salt-wedge.md:643`: ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model.
 
 ## tva1972
 
@@ -4745,7 +4750,7 @@ Used in:
 - `crates/fdmr-math/src/layered.rs:71`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
 - `docs/design/salt-wedge.md:102`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
-- `docs/design/salt-wedge.md:641`: ref:unesco1981: the equation of state.
+- `docs/design/salt-wedge.md:646`: ref:unesco1981: the equation of state.
 - `python/fdmr_plugins/registry.py:339`: "salinity-from-conductance": [Maths("pss-78", "Practical salinity from specific conductance", "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
 
 ## uc_coststudies_delta
@@ -4998,7 +5003,7 @@ Checked: Citation from Crossref's record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:642`: ref:vanleer1974, ref:sweby1984: the flux limiter.
+- `docs/design/salt-wedge.md:647`: ref:vanleer1974, ref:sweby1984: the flux limiter.
 - `python/fdmr_plugins/registry.py:150`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
 - `python/fdmr_plugins/transport/__init__.py:22`: and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited
 - `python/fdmr_plugins/transport/__init__.py:155`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
@@ -5188,8 +5193,8 @@ Checked: Crossref record of the DOI (title, authors, volume, pages), 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:343`: "Wooster, Lee and Dietrich 1969 (ref:wooster1969)", "fdmr_runner.network_run salinity_from_chloride")],
-- `python/fdmr_runner/network_run.py:58`: KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
-- `python/fdmr_runner/network_run.py:63`: (ref:wooster1969), a litre of the water taken as a kilogram (at sea water's
+- `python/fdmr_runner/network_run.py:61`: KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
+- `python/fdmr_runner/network_run.py:66`: (ref:wooster1969), a litre of the water taken as a kilogram (at sea water's
 - `python/tests/test_network_run.py:21`: Standard sea water: chlorinity 19.374 g/kg is salinity 35.0 (Knudsen's relation, ref:wooster1969).
 
 ## wright2005
@@ -5216,7 +5221,7 @@ Used in:
 - `crates/fdmr-math/src/layered.rs:38`: with the drag coefficient of Wu (1982, ref:wu1982wind), as the flooded
 - `crates/fdmr-math/src/shallow2d.rs:19`: drag coefficient of Wu (1982, ref:wu1982wind).
 - `docs/design/salt-wedge.md:145`: The wind** pushes the top layer: τ_w = ρ_air C_D |W| W along the channel, with Wu's drag coefficient, C_D = (0.8 + 0.065 W) × 10⁻³ (1982, ref:wu1982wind), as the flooded-area block takes it (`fdmr_mat
-- `docs/design/salt-wedge.md:640`: ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag.
+- `docs/design/salt-wedge.md:645`: ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag.
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
 
 ## yang2019wedge
@@ -5230,7 +5235,7 @@ Checked: Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2
 Used in:
 
 - `docs/design/salt-wedge.md:213`: In the laboratory, the centre of the shear layer lies above the density interface, the offset shrinking downstream (Yang, Tedford and Lawrence 2019, ref:yang2019wedge, abstract).
-- `docs/design/salt-wedge.md:639`: ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing.
+- `docs/design/salt-wedge.md:644`: ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing.
 
 ## zelenke2012
 

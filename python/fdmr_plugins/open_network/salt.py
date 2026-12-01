@@ -15,8 +15,10 @@ the step, the rivers' inflows, and what passes each gate.
   flow out of one node and into the other, carrying the mix of the node it
   left as that node stood a step before (a gate onto a level boundary brings
   in the boundary's water).
-- **The start**: every cell at the river's concentration; the run's first
-  days settle it (`spin_up`) and are not judged.
+- **Pools** (#153) are the transport block's well-mixed pools, each with
+  one opening onto its junction.
+- **The start**: every cell and pool at the river's concentration; the
+  run's first days settle it (`spin_up`) and are not judged.
 """
 
 from __future__ import annotations
@@ -27,7 +29,7 @@ from fdmr_plugins import transport
 
 
 class Salt:
-    def __init__(self, d, cfg: dict, series, volumes: np.ndarray):
+    def __init__(self, d, cfg: dict, series, volumes: np.ndarray, pool_volumes=None, pool_flows=None):
         net = d.net
         self.d, self.cfg = d, cfg
         up = [c[0] for c in net.channels]
@@ -35,6 +37,7 @@ class Salt:
         length = [c[2] for c in net.channels]
         stage_nodes = [n for n, _ in d.run.stage]
         self.tn = transport.Network(net.nodes, up, down, length, [cfg["dispersion_m"]] * len(up),
+                                    pools=len(net.pools), openings=[(k, p[1][0][0]) for k, p in enumerate(net.pools)],
                                     boundary_nodes=stage_nodes, cell_length=cfg.get("cell_m", 500.0))
         times = d.run.t0 + d.run.dt * np.arange(d.run.steps + 1)
         from . import on_steps
@@ -60,18 +63,24 @@ class Salt:
                 rows = series(src["source"], src["site"], "chloride", int(times[0]) - 86_400, int(times[-1]) + 3600)
                 self.river_c[node[j]] = on_steps(times, rows, f"{src['site']} chloride", max_gap_s=48 * 3600)
         c0 = float(np.mean([v[0] for v in self.river_c.values()])) if self.river_c else 0.0
-        self.tr = transport.Transport(self.tn, volumes, conc=c0)
+        if pool_volumes is None:  # its area times its water's depth at the start
+            z0 = d.run.initial[0]
+            pool_volumes = [p[0][1][0] * max(z0[p[1][0][0]] - p[0][0][0], 0.0) for p in net.pools]
+        self.tr = transport.Transport(self.tn, volumes, pool_volume=np.asarray(pool_volumes, dtype=float), conc=c0)
+        # Each opening's flow a step before, the step's mean weighted as the scheme weights it (at rest to start).
+        self.pool_q_prev = np.zeros(len(net.pools)) if pool_flows is None else np.asarray(pool_flows, dtype=float)
         self.inflow = {n: np.asarray(s) for n, s in d.run.inflow}
         self.q_prev = None
         self.k = 0
 
-    def step(self, i: int, volumes: np.ndarray, q_end: np.ndarray, gate_q: list[float], extra=()) -> None:
+    def step(self, i: int, volumes: np.ndarray, q_end: np.ndarray, gate_q: list[float], extra=(), pools=()) -> None:
         """Carry the substance over step i on its water: the channels' volumes
         at the step's end, their end flows now (the step's mean is taken as
         the scheme weights them), each gate's flow from -> to. `extra` adds
         flows at nodes from a block joined there (#179), each (node, flow in,
         its load, flow out): what comes in carries its own load, what goes
-        out the node's water, as separate terms."""
+        out the node's water, as separate terms. `pools`: each pool's
+        opening flow into it and the water it holds at the step's end."""
         d, theta = self.d, self.d.run.theta
         q_mean = q_end if self.q_prev is None else theta * q_end + (1 - theta) * self.q_prev
         self.q_prev = q_end
@@ -100,8 +109,14 @@ class Salt:
             inflow[nd] += q_in
             load[nd] += q_load
             outflow[nd] += q_out
+        pool_kw = {}
+        if len(pools):
+            q_open = np.array([q for q, _ in pools])
+            q_open_mean = theta * q_open + (1 - theta) * self.pool_q_prev
+            self.pool_q_prev = q_open
+            pool_kw = {"pool_volume": np.array([v for _, v in pools]), "opening_flow": q_open_mean}
         w = transport.Water(dt=d.run.dt, volume=volumes, q_end=q_mean, node_inflow=inflow, node_load=load,
-                            node_outflow=outflow, boundary_conc=bc.copy())
+                            node_outflow=outflow, boundary_conc=bc.copy(), **pool_kw)
         self.tr.step(w)
         self.k += 1
 

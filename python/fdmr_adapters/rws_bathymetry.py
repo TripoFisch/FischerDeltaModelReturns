@@ -9,7 +9,7 @@ The service holds one raster per survey region. Only those referred to NAP
 (names ending `_NAP`) are read: the sea-access channels' rasters referred to
 LAT (the lowest astronomical tide) are left out, so every level here is on
 one datum. A point off every raster (land, or water not surveyed) is None.
-Read 29 Nov 2026.
+Read 29 Nov 2026; the value's key changed by 1 Dec 2026 (`bed_level`).
 
 References: ref:rws_bodemhoogte (references.toml).
 """
@@ -41,7 +41,10 @@ def bed_level(lon: float, lat: float, get=_get) -> float | None:
     for r in d.get("results", []):
         if not str(r.get("layerName", "")).endswith("_NAP"):
             continue
-        v = (r.get("attributes") or {}).get("Pixel Value")
+        a = r.get("attributes") or {}
+        # The value's key: "Pixel Value"; "Classify.Pixel Value" since the
+        # service took a classified renderer (seen 1 Dec 2026), the value the same.
+        v = next((a[k] for k in ("Pixel Value", "Classify.Pixel Value") if k in a), None)
         try:
             return float(v)
         except (TypeError, ValueError):

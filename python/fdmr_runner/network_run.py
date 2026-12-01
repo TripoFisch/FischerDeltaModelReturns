@@ -27,7 +27,10 @@ STEP_S steps, as the Delta's network is (docs/format.md, network geometry):
   the model at each of the network's stations (`<network>.toml`
   [[stations]]) against its 10-minute readings: the level's RMSE, mean error
   and tidal range (the daily high less low, model over measured), and the
-  chloride's medians, measured and modelled.
+  chloride's medians, measured and modelled; and, with salt, `intakes`
+  (#195): each intake's (`<network>.toml` [[intakes]]) modelled chloride,
+  its mean over the day to now and its highest from now to the run's end
+  (the forecast), mg/L.
 
     python -m fdmr_runner.network_run ../regions/rhine-meuse <store> <out>
 """
@@ -102,6 +105,20 @@ def station_checks(cfg: dict, store: Store, out: dict, now: int) -> list[dict]:
                         "chloride_median_model": round(float(np.median(m)))}
         if len(rec) > 1:
             res.append(rec)
+    return res
+
+
+def intakes(cfg: dict, out: dict, now: int) -> list[dict]:
+    """Each intake's modelled chloride: the mean over the day to now, and
+    the highest from now on (module docstring)."""
+    t = out["times"].astype(float)
+    day, ahead = (t > now - DAY) & (t <= now), t > now
+    res = []
+    for i in cfg["intakes"]:
+        c = out["intakes_c"][i["id"]]
+        res.append({"id": i["id"], "name": i["name"], "lon": i["lon"], "lat": i["lat"],
+                    "chloride_day_mg_l": round(float(np.mean(c[day]))) if day.any() else None,
+                    "chloride_ahead_max_mg_l": round(float(np.max(c[ahead]))) if ahead.any() else None})
     return res
 
 
@@ -273,6 +290,7 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
         "flow_source": f"our solver on the {name} network built from open data (fdmr_plugins.open_network)",
         "assumptions": [{"input": f"the {name} network's forcing", "how": note} for note in d.notes],
         "station_checks": station_checks(cfg, store, out, now),
+        **({"intakes": intakes(cfg, out, now)} if "intakes_c" in out and cfg.get("intakes") else {}),
         "run": {"seconds": round(seconds, 1), "steps": int(steps), "dt_s": dt, "from": writer.utc(t0),
                 "barrier_closings": {g.id: getattr(g.rule, "closings", 0) for g in d.gates if hasattr(g.rule, "closings")}},
     }

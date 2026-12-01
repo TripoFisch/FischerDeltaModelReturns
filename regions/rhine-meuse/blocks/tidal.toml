@@ -20,7 +20,8 @@ vertical = "well-mixed"
 [block.values]
 network = { file = "tidal.toml", at = "network", source = ["ref:pdok_nwb_vaarwegen", "ref:rws_bodemhoogte"] }
 sections = { file = "tidal.json", source = "ref:rws_bodemhoogte", note = "each channel's line and its cross-sections, built by fdmr_runner.network_build" }
-manning = { file = "tidal.toml", at = "network.manning", source = "tools/validation/rhine_meuse_tidal", note = "empirical: fitted on one fortnight, judged on the next" }
+pools = { file = "tidal.json", source = "ref:pdok_top10nl", note = "the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build" }
+manning = { file = "tidal.toml", at = "network.manning", source = "tools/validation/rhine_meuse_tidal", note = "empirical: fitted on three fortnights, judged on three others" }
 gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
 salt = { file = "tidal.toml", at = "salt", source = ["ref:rws_ddapi", "tools/validation/rhine_meuse_tidal"], note = "the dispersion length empirical, as Manning's n" }
 certainty = { file = "region.toml", at = "reaches[id=tidal].certainty", source = "docs/specification.md", note = "set by hand (specification 8.2)" }
@@ -43,6 +44,14 @@ role = "takes-level"
 layers = { scheme = "single" }
 quantities = ["level", "salinity"]
 note = "Outside the Haringvliet sluices: Stellendam's measured level, then Hoek van Holland's forecast moved by the two stations' mean difference; the sea's water at Hoek van Holland's chloride."
+
+[[block.port]]
+id = "europoort"
+joins = "boundary:tide:rws-hoekvanholland"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "The Hartelkanaal's sea end on the Beerkanaal, 5 km from Hoek van Holland (#153): Hoek van Holland's measured level and forecast, and its chloride (no station on the Beerkanaal gave readings in Nov 2026)."
 
 [[block.port]]
 id = "9"

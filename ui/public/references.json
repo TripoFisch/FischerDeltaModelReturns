@@ -385,7 +385,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 635,
+     "line": 640,
      "text": "ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable)."
     },
     {
@@ -1843,12 +1843,12 @@
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 30,
+     "line": 40,
      "text": "theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)"
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 299,
+     "line": 430,
      "text": "Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):"
     },
     {
@@ -2794,7 +2794,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 632,
+     "line": 637,
      "text": "ref:castro2004twolayer: Castro et al., 2004, the two-layer Q-scheme in irregular channels (through Krvavica et al.)."
     }
    ]
@@ -2842,7 +2842,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 637,
+     "line": 642,
      "text": "ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read)."
     }
    ]
@@ -3350,7 +3350,7 @@
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 317,
+     "line": 448,
      "text": "ref:chow1959)."
     },
     {
@@ -3826,7 +3826,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 634,
+     "line": 639,
      "text": "ref:denijs2011: de Nijs, Pietrzak and Winterwerp, 2011, the Rotterdam Waterway's wedge surveyed."
     }
    ]
@@ -4215,7 +4215,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 635,
+     "line": 640,
      "text": "ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable)."
     }
    ]
@@ -4562,7 +4562,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 629,
+     "line": 634,
      "text": "ref:fischer1975pp917: Fischer (Part I) and Stoner, Haushild and McConnell (Part II), 1975, USGS Professional Paper 917."
     }
    ]
@@ -5113,7 +5113,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 637,
+     "line": 642,
      "text": "ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read)."
     },
     {
@@ -5490,7 +5490,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 639,
+     "line": 644,
      "text": "ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing."
     }
    ]
@@ -5855,7 +5855,7 @@
    "used": [
     {
      "file": "python/fdmr_adapters/top10nl.py",
-     "line": 13,
+     "line": 16,
      "text": "References: ref:pdok_top10nl (references.toml)."
     },
     {
@@ -5869,9 +5869,34 @@
      "text": "channel = { file = \"region.toml\", at = \"gauges[reach=maas].channel\", source = [\"ref:pdok_top10nl\", \"ref:rws_ddapi\", \"ref:vanmierlo2008jamm\"] }"
     },
     {
+     "file": "regions/rhine-meuse/blocks/tidal.toml",
+     "line": 23,
+     "text": "pools = { file = \"tidal.json\", source = \"ref:pdok_top10nl\", note = \"the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build\" "
+    },
+    {
      "file": "regions/rhine-meuse/region.toml",
      "line": 177,
      "text": "polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each"
+    },
+    {
+     "file": "regions/rhine-meuse/tidal.toml",
+     "line": 41,
+     "text": "basins = \"top10nl\"  # the pools' water: Kadaster's TOP10NL water polygons (ref:pdok_top10nl)"
+    },
+    {
+     "file": "regions/rhine-meuse/tidal.toml",
+     "line": 391,
+     "text": "Kadaster's TOP10NL water polygons (ref:pdok_top10nl) with their centre in"
+    },
+    {
+     "file": "regions/rhine-meuse/tidal.toml",
+     "line": 592,
+     "text": "Places: the waters' own, from Kadaster's TOP10NL (ref:pdok_top10nl)."
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 67,
+     "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)\""
     }
    ]
   },
@@ -6130,7 +6155,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 640,
+     "line": 645,
      "text": "ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag."
     },
     {
@@ -6174,7 +6199,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 631,
+     "line": 636,
      "text": "ref:krvavica2017: Krvavica, Kožar, Travaš and Ožanić, 2017, the two-layer finite-volume solver and the Rječina."
     }
    ]
@@ -6203,7 +6228,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 636,
+     "line": 641,
      "text": "ref:krvavica2016efm: Krvavica, Travaš and Ožanić, 2016, the Rječina's friction and entrainment, and the laws quoted from it."
     },
     {
@@ -6213,7 +6238,7 @@
     },
     {
      "file": "tools/validation/salt_wedge/experiment.py",
-     "line": 88,
+     "line": 105,
      "text": "friction from the field values Krvavica et al. 2016 gather (p. 22, ref:krvavica2016efm):"
     },
     {
@@ -6237,7 +6262,7 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 633,
+     "line": 638,
      "text": "ref:krvavica2018roe: Krvavica, Tuhtan and Jelenić, 2018, a closed-form Roe matrix (not read)."
     }
    ]
@@ -6681,7 +6706,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 638,
+     "line": 643,
      "text": "ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model."
     }
    ]
@@ -9303,12 +9328,12 @@
    "used": [
     {
      "file": "regions/rhine-meuse/blocks/tidal.toml",
-     "line": 24,
+     "line": 25,
      "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 311,
+     "line": 442,
      "text": "on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,"
     }
    ]
@@ -9600,7 +9625,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 639,
+     "line": 644,
      "text": "ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing."
     }
    ]
@@ -9779,7 +9804,7 @@
     {
      "file": "tools/validation/checks.toml",
      "line": 67,
-     "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)\""
+     "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)\""
     }
    ]
   },
@@ -9801,7 +9826,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 643,
+     "line": 648,
      "text": "ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed."
     },
     {
@@ -9827,7 +9852,7 @@
     {
      "file": "tools/validation/checks.toml",
      "line": 67,
-     "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)\""
+     "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)\""
     }
    ]
   },
@@ -9844,12 +9869,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 558,
+     "line": 563,
      "text": "All of it is Rijkswaterstaat's, public and keyless, through the WaterWebservices API (DDAPI 2.0, ref:rws_ddapi), the same service the model reads live."
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 643,
+     "line": 648,
      "text": "ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed."
     },
     {
@@ -9889,7 +9914,7 @@
     },
     {
      "file": "regions/rhine-meuse/blocks/tidal.toml",
-     "line": 25,
+     "line": 26,
      "text": "salt = { file = \"tidal.toml\", at = \"salt\", source = [\"ref:rws_ddapi\", \"tools/validation/rhine_meuse_tidal\"], note = \"the dispersion length empirical, as Manning's n\" }"
     },
     {
@@ -9915,7 +9940,7 @@
     {
      "file": "tools/validation/checks.toml",
      "line": 67,
-     "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte)\""
+     "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)\""
     },
     {
      "file": "tools/validation/checks.toml",
@@ -9924,7 +9949,7 @@
     },
     {
      "file": "tools/validation/rhine_meuse_tidal/check.py",
-     "line": 22,
+     "line": 24,
      "text": "are read from Rijkswaterstaat's API (ref:rws_ddapi) and kept in --cache."
     },
     {
@@ -9958,12 +9983,12 @@
    "used": [
     {
      "file": "regions/rhine-meuse/blocks/tidal.toml",
-     "line": 24,
+     "line": 25,
      "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 304,
+     "line": 435,
      "text": "ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84"
     }
    ]
@@ -9982,12 +10007,12 @@
    "used": [
     {
      "file": "regions/rhine-meuse/blocks/tidal.toml",
-     "line": 24,
+     "line": 25,
      "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 332,
+     "line": 463,
      "text": "(Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls"
     }
    ]
@@ -10006,17 +10031,17 @@
    "used": [
     {
      "file": "regions/rhine-meuse/blocks/tidal.toml",
-     "line": 24,
+     "line": 25,
      "text": "gates = { file = \"tidal.toml\", at = \"gates\", source = [\"ref:rws1984lph\", \"ref:paalvast2016kier\", \"ref:rws_haringvlietsluizen\", \"ref:rws_maeslantkering\"] }"
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 17,
-     "text": "reckoning (ref:rws1984lph); the Biesbosch's creeks beside the Nieuwe Merwede;"
+     "line": 27,
+     "text": "reckoning (ref:rws1984lph); the floodplains above the surveyed banks (the"
     },
     {
      "file": "regions/rhine-meuse/tidal.toml",
-     "line": 305,
+     "line": 436,
      "text": "(Rijkswaterstaat 1984, ref:rws1984lph, p. 6 and appendix 2): the opening is"
     }
    ]
@@ -10144,7 +10169,7 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 635,
+     "line": 640,
      "text": "ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable)."
     }
    ]
@@ -10247,7 +10272,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 630,
+     "line": 635,
      "text": "ref:schijf1953: Schijf and Schönfeld, 1953, Rijkswaterstaat's two-layer theory."
     }
    ]
@@ -10708,7 +10733,7 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 642,
+     "line": 647,
      "text": "ref:vanleer1974, ref:sweby1984: the flux limiter."
     },
     {
@@ -10794,7 +10819,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 638,
+     "line": 643,
      "text": "ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model."
     }
    ]
@@ -10818,7 +10843,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 638,
+     "line": 643,
      "text": "ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model."
     }
    ]
@@ -11690,7 +11715,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 641,
+     "line": 646,
      "text": "ref:unesco1981: the equation of state."
     },
     {
@@ -12306,7 +12331,7 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 642,
+     "line": 647,
      "text": "ref:vanleer1974, ref:sweby1984: the flux limiter."
     },
     {
@@ -12769,12 +12794,12 @@
     },
     {
      "file": "python/fdmr_runner/network_run.py",
-     "line": 58,
+     "line": 61,
      "text": "KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)"
     },
     {
      "file": "python/fdmr_runner/network_run.py",
-     "line": 63,
+     "line": 66,
      "text": "(ref:wooster1969), a litre of the water taken as a kilogram (at sea water's"
     },
     {
@@ -12836,7 +12861,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 640,
+     "line": 645,
      "text": "ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag."
     },
     {
@@ -12865,7 +12890,7 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 639,
+     "line": 644,
      "text": "ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing."
     }
    ]

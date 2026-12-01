@@ -3,16 +3,18 @@ levels and chloride: our own solver on the network built from open data
 (fdmr_runner.network_build), driven by the measured levels at the sea and the
 measured river discharges (fdmr_plugins.open_network).
 
-One number is fitted, the network's Manning's n, on a training fortnight,
-to the tide: the median over the stations of the RMSE with each station's
-mean error removed (friction shapes the tide; a station's mean level also
-carries wind set-up and other things the network does not hold, so fitting
-the raw RMSE trades the tide's range for the mean: a first fit so chose
-n = 0.038, damping the range at Rotterdam to 0.82, and did worse held out).
-The network is then judged on the fortnight after, held out. With
---chloride, chloride is carried on the held-out fortnight's water
-(fdmr_plugins.transport) with one dispersion length fitted on the training
-fortnight, and judged at the chloride stations.
+One number is fitted, the network's Manning's n, on one or more training
+fortnights, to the tide: the median over the stations of the RMSE with each
+station's mean error removed (friction shapes the tide; a station's mean
+level also carries wind set-up and other things the network does not hold,
+so fitting the raw RMSE trades the tide's range for the mean: a first fit so
+chose n = 0.038, damping the range at Rotterdam to 0.82, and did worse held
+out), the mean of that over the fortnights. The network is then judged on
+other fortnights, held out. With --chloride, chloride is carried on the
+water (fdmr_plugins.transport) with one dispersion length fitted on the
+training fortnights, and judged on the held-out ones. A station marked
+`held_out` in the network's file is never used in a fit, only judged (a
+water added to the network after the fit was first made, #195).
 
 Measures at each station, on the 10-minute readings after the spin-up:
 RMSE and mean error (bias) of the level, the ratio of the modelled to the
@@ -21,7 +23,7 @@ waters' mean time lag (modelled minus measured, from the lag of the best
 cross-correlation within +-2 h) and Willmott's skill. The fortnights' series
 are read from Rijkswaterstaat's API (ref:rws_ddapi) and kept in --cache.
 
-    python tools/validation/rhine_meuse_tidal/check.py --train 2026-10-30 --test 2026-11-13 --days 14
+    python tools/validation/rhine_meuse_tidal/check.py --train 2026-02-21 2026-05-16 2026-10-30         --test 2026-03-07 2026-08-08 2026-11-13 --days 14 --chloride
 """
 
 from __future__ import annotations
@@ -167,6 +169,17 @@ def chloride_measures(t_model: np.ndarray, c_model: np.ndarray, measured: list[t
             "readings": int(len(t))}
 
 
+def stations_cfg() -> list[dict]:
+    import tomllib
+
+    return tomllib.loads((REGION / f"{NETWORK}.toml").read_text(encoding="utf-8"))["stations"]
+
+
+def fitted_sites() -> set[str]:
+    """The stations a fit may use: all but those marked held_out."""
+    return {x["site"] for x in stations_cfg() if not x.get("held_out")}
+
+
 def run_window(series, start: int, days: float, manning: float, salt: dict | None = None) -> tuple[dict, dict, object]:
     spin = SALT_SPIN_UP_S if salt else open_network.SPIN_UP_S
     d0 = open_network.drive(REGION, NETWORK, series, start, 1, manning)
@@ -197,8 +210,8 @@ def run_window(series, start: int, days: float, manning: float, salt: dict | Non
     return res, {"cpu_s": round(cpu, 1), "steps": steps, "days": days}, (d, out)
 
 
-def summary(res: dict) -> dict:
-    ok = [r for r in res.values() if r]
+def summary(res: dict, sites: set[str] | None = None) -> dict:
+    ok = [r for k, r in res.items() if r and (sites is None or k in sites)]
     return {"stations": len(ok), "median_rmse_m": round(float(np.median([r["rmse_m"] for r in ok])), 3),
             "median_rmse_tide_m": round(float(np.median([r["rmse_tide_m"] for r in ok])), 3),
             "mean_abs_bias_m": round(float(np.mean([abs(r["bias_m"]) for r in ok])), 3),
@@ -207,10 +220,16 @@ def summary(res: dict) -> dict:
             "median_willmott": round(float(np.median([r["willmott"] for r in ok])), 3)}
 
 
+def chloride_summary(res: dict, sites: set[str] | None = None) -> dict:
+    ok = [x for k, x in res.items() if x and (sites is None or k in sites)]
+    return {"stations": len(ok), "median_rmse": round(float(np.median([x["rmse"] for x in ok]))),
+            "median_willmott": round(float(np.median([x["willmott"] for x in ok])), 3)}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--train", required=True, help="the training fortnight's first day (UTC)")
-    ap.add_argument("--test", required=True, help="the held-out fortnight's first day (UTC)")
+    ap.add_argument("--train", required=True, nargs="+", help="the training fortnights' first days (UTC)")
+    ap.add_argument("--test", required=True, nargs="+", help="the held-out fortnights' first days (UTC)")
     ap.add_argument("--days", type=float, default=14)
     ap.add_argument("--cache", type=Path, default=Path("rhine_meuse_tidal_series.pkl"))
     ap.add_argument("--manning", type=float, nargs="*", default=MANNING)
@@ -218,37 +237,56 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dispersion", type=float, nargs="*", default=DISPERSION)
     args = ap.parse_args(argv)
     series = Series(args.cache)
+    fit = fitted_sites()
     fits = []
     for n in args.manning:
-        res, cost, _ = run_window(series, stamp(args.train), args.days, n)
-        s = summary(res)
-        fits.append({"manning": n, **s, "cpu_s": cost["cpu_s"]})
-        print(f"train n={n}: {s}", flush=True)
-    best = min(fits, key=lambda f: f["median_rmse_tide_m"])
-    res, cost, _ = run_window(series, stamp(args.test), args.days, best["manning"])
+        per = []
+        for day in args.train:
+            res, cost, _ = run_window(series, stamp(day), args.days, n)
+            per.append({"from": day, **summary(res, fit), "cpu_s": cost["cpu_s"]})
+        f = {"manning": n, "mean_median_rmse_tide_m": round(float(np.mean([x["median_rmse_tide_m"] for x in per])), 4),
+             "fortnights": per}
+        fits.append(f)
+        print(f"train n={n}: {f['mean_median_rmse_tide_m']} {[x['median_rmse_tide_m'] for x in per]}", flush=True)
+    best = min(fits, key=lambda f: f["mean_median_rmse_tide_m"])["manning"]
+    tests, pooled = {}, {}
+    for day in args.test:
+        res, cost, _ = run_window(series, stamp(day), args.days, best)
+        tests[day] = {"summary": summary(res), "summary_fitted_stations": summary(res, fit), "stations": res, "cost": cost}
+        for site, r in res.items():
+            if r:
+                pooled[f"{day} {site}"] = r
+        print(f"test {day}: {tests[day]['summary']}", flush=True)
     out = {"network": NETWORK, "train": args.train, "test": args.test, "days": args.days, "fitted": "manning",
-           "fits": fits, "manning": best["manning"], "test_summary": summary(res), "test_stations": res,
-           "cost": cost, "run": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+           "held_out_stations": sorted({x["site"] for x in stations_cfg() if x.get("held_out")}),
+           "fits": fits, "manning": best, "test_summary": summary(pooled), "tests": tests,
+           "run": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
     if args.chloride:
         import tomllib
 
         salt_cfg = tomllib.loads((REGION / f"{NETWORK}.toml").read_text(encoding="utf-8"))["salt"]
         cfits = []
         for lam in args.dispersion:
-            r, _, _ = run_window(series, stamp(args.train), args.days, best["manning"], {**salt_cfg, "dispersion_m": lam})
-            ok = [x for x in r["chloride"].values() if x]
-            cfits.append({"dispersion_m": lam, "median_rmse": round(float(np.median([x["rmse"] for x in ok]))),
-                          "median_willmott": round(float(np.median([x["willmott"] for x in ok])), 3)})
-            print(f"train dispersion {lam}: {cfits[-1]}", flush=True)
-        lam = min(cfits, key=lambda f: f["median_rmse"])["dispersion_m"]
-        r, c_cost, _ = run_window(series, stamp(args.test), args.days, best["manning"], {**salt_cfg, "dispersion_m": lam})
-        out["chloride"] = {"fits": cfits, "dispersion_m": lam, "test_stations": r["chloride"], "cost": c_cost}
-        for site, x in r["chloride"].items():
-            print(f"  chloride {site:30s} {x}")
-    OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+            per = []
+            for day in args.train:
+                r, _, _ = run_window(series, stamp(day), args.days, best, {**salt_cfg, "dispersion_m": lam})
+                per.append({"from": day, **chloride_summary(r["chloride"], fit)})
+            cfits.append({"dispersion_m": lam, "mean_median_rmse": round(float(np.mean([x["median_rmse"] for x in per]))),
+                          "fortnights": per})
+            print(f"train dispersion {lam}: {cfits[-1]['mean_median_rmse']} {[x['median_rmse'] for x in per]}", flush=True)
+        lam = min(cfits, key=lambda f: f["mean_median_rmse"])["dispersion_m"]
+        ctests = {}
+        for day in args.test:
+            r, c_cost, _ = run_window(series, stamp(day), args.days, best, {**salt_cfg, "dispersion_m": lam})
+            ctests[day] = {"summary": chloride_summary(r["chloride"]), "stations": r["chloride"], "cost": c_cost}
+            for site, x in r["chloride"].items():
+                print(f"  {day} chloride {site:30s} {x}")
+        out["chloride"] = {"fits": cfits, "dispersion_m": lam, "tests": ctests}
+    OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out["test_summary"]))
-    for site, r in res.items():
-        print(f"  {site:36s} {r}")
+    for day, t in tests.items():
+        for site, r in t["stations"].items():
+            print(f"  {day} {site:36s} {r}")
     return 0
 
 

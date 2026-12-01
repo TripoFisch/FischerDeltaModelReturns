@@ -1108,7 +1108,7 @@
        ],
        "file": "regions/rhine-meuse/tidal.toml",
        "at": "network",
-       "summary": "11 entries: datum, source, lines, bed, dx_m, half_m, step_m, top, dt_s, theta, manning"
+       "summary": "12 entries: datum, source, lines, bed, dx_m, half_m, step_m, top, dt_s, theta, basins, manning"
       },
       {
        "name": "sections",
@@ -1119,14 +1119,22 @@
        "file": "regions/rhine-meuse/tidal.json"
       },
       {
+       "name": "pools",
+       "sources": [
+        "ref:pdok_top10nl"
+       ],
+       "note": "the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build",
+       "file": "regions/rhine-meuse/tidal.json"
+      },
+      {
        "name": "manning",
        "sources": [
         "tools/validation/rhine_meuse_tidal"
        ],
-       "note": "empirical: fitted on one fortnight, judged on the next",
+       "note": "empirical: fitted on three fortnights, judged on three others",
        "file": "regions/rhine-meuse/tidal.toml",
        "at": "network.manning",
-       "value": 0.038
+       "value": 0.026
       },
       {
        "name": "gates",
@@ -1191,6 +1199,19 @@
         "salinity"
        ],
        "note": "Outside the Haringvliet sluices: Stellendam's measured level, then Hoek van Holland's forecast moved by the two stations' mean difference; the sea's water at Hoek van Holland's chloride."
+      },
+      {
+       "id": "europoort",
+       "joins": "boundary:tide:rws-hoekvanholland",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "The Hartelkanaal's sea end on the Beerkanaal, 5 km from Hoek van Holland (#153): Hoek van Holland's measured level and forecast, and its chloride (no station on the Beerkanaal gave readings in Nov 2026)."
       },
       {
        "id": "9",
