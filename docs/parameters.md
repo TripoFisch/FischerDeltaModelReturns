@@ -1129,9 +1129,18 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`substances`** | | What the region gives the substances (substances/substances.toml says which). |
 | [11](../regions/sf-bay-delta/places.toml#L11) | `substances`<br>`foc.value` | `0.0206` | The organic share of the suspended mud, by which a pesticide sticks to it (Kd = Koc foc): the median of USGS's 187 samples on the Sacramento at Freeport, 1973-2023 (particulate organic carbon over suspended sediment). |
 | [14](../regions/sf-bay-delta/places.toml#L14) | `substances`<br>`skim_delay_h.value` | `6.0` | The first skimmers on scene: the Coast Guard's 6 hours in a higher volume port area, which the Bay is to Antioch (33 CFR 154.1020, 154.1045(f)). |
+| | **`substances.light`** | | Sunlight on a sewage's bacteria (#137): the sun reckoned at Suisun Bay (38.05 N, 122.0 W; across the region the sun's angle changes by under a degree), under a clear sky, the most light there can be, as no cloud is published to the viewer; and the light's extinction in the water from its suspended sediment, Cloern's fit over San Francisco Bay, kT = 0.77 + 0.06 SPM (1/m, SPM in mg/L; [cloern1987](references.md#cloern1987), Fig. 2), applied in the Delta's channels too, where the sediment run gives the mud. Where it gives none (the Bay's mesh, the rivers), the bacteria die in the dark. |
+| [27](../regions/sf-bay-delta/places.toml#L27) | `substances.light`<br>`ke0.value` | `0.77` |  |
+| [28](../regions/sf-bay-delta/places.toml#L28) | `substances.light`<br>`ke_per_ssc.value` | `0.06` |  |
 | | **`substances.risk.mercury`** | | Mercury: about 2% of the mercury carried into the Delta is methylated ([cvrwqcb2010hgstaff](references.md#cvrwqcb2010hgstaff), p. 7); the Delta's objective for methylmercury in trophic level 4 fish 150-500 mm long is 0.24 mg/kg ([cvrwqcb2010hg](references.md#cvrwqcb2010hg)). |
-| [20](../regions/sf-bay-delta/places.toml#L20) | `substances.risk.mercury`<br>`water_share.value` | `0.02` |  |
-| [21](../regions/sf-bay-delta/places.toml#L21) | `substances.risk.mercury`<br>`criterion_mg_kg.value` | `0.24` |  |
+| [34](../regions/sf-bay-delta/places.toml#L34) | `substances.risk.mercury`<br>`water_share.value` | `0.02` |  |
+| [35](../regions/sf-bay-delta/places.toml#L35) | `substances.risk.mercury`<br>`criterion_mg_kg.value` | `0.24` |  |
+| | **`substances.risk.selenium`** | | Selenium (#135): up the Bay's food web to a white sturgeon, Presser and Luoma's chain ([presser2013se](references.md#presser2013se), eq. 10 and Table 1): the Bay's average particulate-to-dissolved Kd, a diet of half clams (Corbula amurensis) and half crustaceans, and the sturgeon's own transfer factor. Their Table 2 gives 0.202 µg/L allowed for 8 µg/g in the fish by this chain. The North Bay TMDL's own translation (40% clams at 8, 60% crustaceans at 1.3, fish 1.1) holds about a third as much per µg/L ([sfbrwqcb2015se](references.md#sfbrwqcb2015se), Table 7); the chain here is the one fitted to sturgeon. The objectives are the North Bay TMDL's targets: 8.0 µg/g whole body dry weight, 0.5 µg/L dissolved ([sfbrwqcb2015se](references.md#sfbrwqcb2015se), Table 5). |
+| [49](../regions/sf-bay-delta/places.toml#L49) | `substances.risk.selenium`<br>`chain[1].value` | `3317.0` |  |
+| [49](../regions/sf-bay-delta/places.toml#L49) | `substances.risk.selenium`<br>`chain[2].value` | `9.2` |  |
+| [49](../regions/sf-bay-delta/places.toml#L49) | `substances.risk.selenium`<br>`chain[3].value` | `1.3` |  |
+| [54](../regions/sf-bay-delta/places.toml#L54) | `substances.risk.selenium`<br>`criterion_mg_kg.value` | `8.0` |  |
+| [55](../regions/sf-bay-delta/places.toml#L55) | `substances.risk.selenium`<br>`criterion_ug_l.value` | `0.5` |  |
 
 ### region.toml
 
@@ -1496,6 +1505,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/whatif.py:81](../python/fdmr_runner/whatif.py#L81) | `MAX_QUEUED` | `5` | what-ifs waiting at most: the owner's own, one runs at a time (FDMR's choice) |
 | [python/fdmr_runner/whatif.py:82](../python/fdmr_runner/whatif.py#L82) | `KEEP` | `10` | what-if file sets kept per region, the newest (FDMR's choice) |
 | [python/fdmr_runner/writer.py:21](../python/fdmr_runner/writer.py#L21) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_plugins/banks.py:29](../python/fdmr_plugins/banks.py#L29) | `M_PER_DEG` | `111_320.0` | m per degree of latitude (and of longitude at the equator) |
+| [python/fdmr_plugins/banks.py:30](../python/fdmr_plugins/banks.py#L30) | `MIN_TYPED_SHARE` | `0.5` | a channel is typed where at least half its length has a typed shore near it (FDMR's choice) |
 | [python/fdmr_plugins/canal/__init__.py:26](../python/fdmr_plugins/canal/__init__.py#L26) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/canal/__init__.py:27](../python/fdmr_plugins/canal/__init__.py#L27) | `INCH` | `0.0254` | unit: metres in an inch (exact) |
 | [python/fdmr_plugins/canal/__init__.py:30](../python/fdmr_plugins/canal/__init__.py#L30) | `SEGMENT_M` | `1000.0` | the longest channel a canal is cut into, so quality can change along it |
@@ -1541,6 +1552,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/mesh.py:461](../python/fdmr_plugins/fvcom/mesh.py#L461) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
 | [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:463](../python/fdmr_plugins/fvcom/mesh.py#L463) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/layers.py:37](../python/fdmr_plugins/layers.py#L37) | `SINGLE` | `(0.0, 1.0)` | the depth-averaged scheme: one layer, the whole depth |
 | [python/fdmr_plugins/open_network/__init__.py:59](../python/fdmr_plugins/open_network/__init__.py#L59) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
 | [python/fdmr_plugins/open_network/__init__.py:60](../python/fdmr_plugins/open_network/__init__.py#L60) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
 | [python/fdmr_plugins/open_network/rules.py:33](../python/fdmr_plugins/open_network/rules.py#L33) | `WEIR` | `0` |  |
@@ -1629,31 +1641,23 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/usgs3dep.py:33](../python/fdmr_adapters/usgs3dep.py#L33) | `TILE` | `1000` | cells a side asked for at once: an image of 4481 x 3000 failed (HTTP 500, 30 Nov 2026), and so did some of 1500 x 1500 |
 | [python/fdmr_adapters/usgs3dep.py:34](../python/fdmr_adapters/usgs3dep.py#L34) | `NO_DATA` | `-9999.0` |  |
 | [crates/fdmr-compute/src/lib.rs:31](../crates/fdmr-compute/src/lib.rs#L31) | `MAX_DT` | `60.0` | Largest time step the engine takes, s. |
-| [crates/fdmr-compute/src/mesh/mod.rs:40](../crates/fdmr-compute/src/mesh/mod.rs#L40) | `MIN_DEPTH` | `0.1` | Water shallower than this, m, does not move parcels (dry or drying). |
-| [crates/fdmr-compute/src/network/pools.rs:98](../crates/fdmr-compute/src/network/pools.rs#L98) | `M_PER_DEG` | `111_195.0` | Metres per degree of latitude (mean Earth radius 6371 km). |
 | [crates/fdmr-compute/src/region.rs:54](../crates/fdmr-compute/src/region.rs#L54) | `EXCHANGE_S` | `300.0` | Reaches pass parcels to each other this often, s of model time. A parcel handed back waits at most this long at the join. |
 | [crates/fdmr-compute/src/region.rs:61](../crates/fdmr-compute/src/region.rs#L61) | `JOIN_NEAR_M` | `5000.0` | may enter it, m: the meshes meet node for node along their line, so only at its ends, where each draws its own coastline, is the crossing point off the other mesh (by up to a cell of the coarser one, under 4 km where a 3.9 km coastal grid meets a bay mesh). |
 | [crates/fdmr-format/src/lib.rs:11](../crates/fdmr-format/src/lib.rs#L11) | `VERSION_MAJOR` | `1` |  |
 | [crates/fdmr-format/src/lib.rs:12](../crates/fdmr-format/src/lib.rs#L12) | `VERSION_MINOR` | `0` |  |
 | [crates/fdmr-math/src/dispersion.rs:50](../crates/fdmr-math/src/dispersion.rs#L50) | `ELDER_LATERAL` | `0.23` | Elder's lateral mixing coefficient as Fischer adopts it for rivers, ε = 0.23 d u* (Fischer 1966, [fischer1966](references.md#fischer1966), section II-F, eq. 23). |
 | [crates/fdmr-math/src/dispersion.rs:77](../crates/fdmr-math/src/dispersion.rs#L77) | `DEAD_ZONE_EXCHANGE` | `1.0e-5` | [vanmazijk1996](references.md#vanmazijk1996), section 4.4). The rate sets only the cloud's shape (how long its tail is), not its lag. Empirical (FDMR): fitted on one measured cloud and judged on another branch's, held out (`tools/validation/rhine_dye/simulate.py`). |
-| [crates/fdmr-math/src/fate.rs:35](../crates/fdmr-math/src/fate.rs#L35) | `DAY` | `86_400.0` | Seconds in a day. |
-| [crates/fdmr-math/src/fate.rs:113](../crates/fdmr-math/src/fate.rs#L113) | `COMPANIONS` | `2` | The most companions a parcel carries. |
-| [crates/fdmr-math/src/fate.rs:116](../crates/fdmr-math/src/fate.rs#L116) | `BANK_TYPES` | `8` | The most bank types a region may give (`Weathering::shores`). |
-| [crates/fdmr-math/src/fate.rs:120](../crates/fdmr-math/src/fate.rs#L120) | `PLACE_TYPES` | `4` | The most kinds of place a region may give its channels and pools (`Weathering::areal`): a channel, a tidal wetland, a flooded island, ... |
-| [crates/fdmr-math/src/fate.rs:421](../crates/fdmr-math/src/fate.rs#L421) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
-| [crates/fdmr-math/src/fate.rs:442](../crates/fdmr-math/src/fate.rs#L442) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
+| [crates/fdmr-math/src/fate.rs:39](../crates/fdmr-math/src/fate.rs#L39) | `DAY` | `86_400.0` | Seconds in a day. |
+| [crates/fdmr-math/src/fate.rs:117](../crates/fdmr-math/src/fate.rs#L117) | `COMPANIONS` | `2` | The most companions a parcel carries. |
+| [crates/fdmr-math/src/fate.rs:120](../crates/fdmr-math/src/fate.rs#L120) | `BANK_TYPES` | `8` | The most bank types a region may give (`Weathering::shores`). |
+| [crates/fdmr-math/src/fate.rs:124](../crates/fdmr-math/src/fate.rs#L124) | `PLACE_TYPES` | `4` | The most kinds of place a region may give its channels and pools (`Weathering::areal`): a channel, a tidal wetland, a flooded island, ... |
+| [crates/fdmr-math/src/fate.rs:214](../crates/fdmr-math/src/fate.rs#L214) | `EMULSION_RATE` | `1.6e-6` | Mackay's emulsification rate constant, 1/s: an oil takes up water at dY/dt = C2 (W/W0 + 1)^2 (1 - Y / Y_max), W the wind at 10 m, W0 1 m/s (Mackay et al. 1979, as MEDSLIK-II gives it: De Dominicis et al. 2013, [dedominicis2013](references.md#dedominicis2013), eq. B15 and Table 2, C2 = 1.6e-6 /s). |
+| [crates/fdmr-math/src/fate.rs:738](../crates/fdmr-math/src/fate.rs#L738) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
+| [crates/fdmr-math/src/fate.rs:759](../crates/fdmr-math/src/fate.rs#L759) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
+| [crates/fdmr-math/src/fate.rs:762](../crates/fdmr-math/src/fate.rs#L762) | `SOLAR_CONSTANT` | `1_367.0` | The solar constant, W/m² (FAO-56, [allen1998fao56](references.md#allen1998fao56)). |
 | [crates/fdmr-math/src/layered.rs:63](../crates/fdmr-math/src/layered.rs#L63) | `RHO_AIR` | `1.2` | Air density, kg/m³, for the wind's stress (as `shallow2d`). |
 | [crates/fdmr-math/src/layered.rs:65](../crates/fdmr-math/src/layered.rs#L65) | `H_MIN` | `0.01` | The least thickness, m, at which a layer carries flow on a face. |
 | [crates/fdmr-math/src/layered.rs:68](../crates/fdmr-math/src/layered.rs#L68) | `MAX_SHARE` | `0.5` | The largest share of a cell-layer's water that entrainment or exchange may move in one step: they cannot overshoot (FDMR's choice). |
-| [crates/fdmr-math/src/saint_venant/flooded.rs:26](../crates/fdmr-math/src/saint_venant/flooded.rs#L26) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
-| [crates/fdmr-math/src/saint_venant/gate.rs:60](../crates/fdmr-math/src/saint_venant/gate.rs#L60) | `DEVICE_SETTINGS` | `8` | How many parameters each device takes when its settings are given. |
-| [crates/fdmr-math/src/saint_venant/mod.rs:231](../crates/fdmr-math/src/saint_venant/mod.rs#L231) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
-| [crates/fdmr-math/src/saint_venant/mod.rs:614](../crates/fdmr-math/src/saint_venant/mod.rs#L614) | `END_WEIGHT` | `0.25` | The weight of each end of a reach with a middle section, in its quadrature: FOURPT's three points, as DSM2's HYDRO sets them (hydrolib/check_fixed_hydro.f90, [dsm2](references.md#dsm2)). Without a middle section, a half at each end. |
-| [crates/fdmr-math/src/saint_venant/mod.rs:616](../crates/fdmr-math/src/saint_venant/mod.rs#L616) | `MID_WEIGHT` | `0.5` | The weight of a reach's middle, in the same quadrature ([dsm2](references.md#dsm2)). |
-| [crates/fdmr-math/src/saint_venant/tests.rs:11](../crates/fdmr-math/src/saint_venant/tests.rs#L11) | `WIDTH` | `50.0` |  |
-| [crates/fdmr-math/src/saint_venant/tests.rs:13](../crates/fdmr-math/src/saint_venant/tests.rs#L13) | `S0` | `1e-4` |  |
-| [crates/fdmr-math/src/saint_venant/tests.rs:14](../crates/fdmr-math/src/saint_venant/tests.rs#L14) | `LEN` | `10_000.0` |  |
 | [crates/fdmr-math/src/salinity.rs:10](../crates/fdmr-math/src/salinity.rs#L10) | `SEAWATER_SC` | `53_087.0` | Conductivity of standard seawater (salinity 35) at 25 °C, µS/cm. |
 | [crates/fdmr-math/src/shallow2d.rs:59](../crates/fdmr-math/src/shallow2d.rs#L59) | `RHO_AIR` | `1.2` | Air density, kg/m³, and water's, for the wind's stress. |
 | [crates/fdmr-math/src/shallow2d.rs:60](../crates/fdmr-math/src/shallow2d.rs#L60) | `RHO_WATER` | `1000.0` |  |

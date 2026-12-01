@@ -779,8 +779,8 @@ CANDIDATES: tuple[Candidate, ...] = (
               "not a rate to put on a release's nitrate", "#136"),
     Candidate("all", "partition", "phosphate-kd",
               "exchangeable phosphate's partition on French coastal sediments ranges 30-3,800 L/kg (Andrieux-Loyer and "
-              "Aminot 2023, ECSS 281, 108218); searched again for the Bay, Suisun, the Delta, the Columbia and the "
-              "Rhine-Meuse (#136): no Kd, isotherm or EPC0 found",
+              "Aminot 2023, ECSS 281, 108218); searched again for each of the model's estuaries "
+              "(#136): no Kd, isotherm or EPC0 found",
               "no value for any of the model's estuaries: the one found spans two orders of magnitude", "#136"),
     Candidate("1d-tidal-network", "pool-settling", "burial-by-accretion",
               "Delta marsh peat accretes 0.03-0.49 cm/yr over millennia (Drexler et al. 2009); Richardson Bay 0.89 cm/yr over "

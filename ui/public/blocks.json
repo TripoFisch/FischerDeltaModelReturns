@@ -5978,7 +5978,7 @@
    "rates-with-temperature": [
     {
      "name": "theta-correction",
-     "what": "A substance's first-order rates at the water's temperature where it is released, k20 theta^(T - 20), held as it travels",
+     "what": "A substance's first-order rates at the water's temperature, k20 theta^(T - 20), worked out again where each parcel is as it travels (#137), and held where the water there is not known",
      "source": "Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)",
      "refs": []
     }
@@ -5994,7 +5994,7 @@
    "oxygen-demand": [
     {
      "name": "streeter-phelps-with-companions",
-     "what": "A sewage's oxygen demand broken down at first order; its ammonia and bacteria carried with it, each lost at its own rate; the oxygen deficit their breakdown leaves, restored by the air: each a share of the carrier by age alone, so one parcel carries them all",
+     "what": "A sewage's oxygen demand broken down at first order; its ammonia and bacteria carried with it, each lost at its own rate; the oxygen deficit their breakdown leaves, restored by the air: each a share of the carrier, taken on step by step at the rates where the parcel is (each step Streeter-Phelps's closed form), so one parcel carries them all",
      "source": "Streeter-Phelps, Chapra 1997 Lectures 19-21 (ref:chapra1997); 4.57 g O2 per g N nitrified (ref:bowie1985, p. 159)",
      "refs": []
     }
@@ -6009,9 +6009,17 @@
    ],
    "bacteria-die-off": [
     {
-     "name": "mancini-dark",
-     "what": "Faecal bacteria die-off, (0.8 + 0.006 % seawater) 1.07^(T - 20) per day: in the dark, as the light term needs the water's light extinction, which no region gives yet",
-     "source": "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eq. 8-13 (ref:bowie1985)",
+     "name": "mancini-with-sunlight",
+     "what": "Faecal bacteria die-off, (0.8 + 0.006 % seawater) 1.07^(T - 20) per day, plus sunlight's share, k_l I0 (1 - e^(-ke H)) / (ke H), worked out along each parcel's path (#137): I0 the clear-sky sunlight at that moment, ke the light's extinction from the suspended sediment there (the region's fit, ke = a + b SSC); in the dark where the region gives no light or the sediment is not known",
+     "source": "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eqs. 8-10 and 8-13 and Table 8-7, k_l 0.042 cm2/cal (ref:bowie1985); FAO-56 clear-sky sunlight (ref:allen1998fao56); San Francisco Bay's extinction, ke = 0.77 + 0.06 SPM (Cloern 1987, ref:cloern1987)",
+     "refs": []
+    }
+   ],
+   "emulsification": [
+    {
+     "name": "mackay-water-uptake",
+     "what": "An oil's emulsion: once the share of it evaporated reaches its onset (its ADIOS record), it takes up water at dY/dt = C2 (W + 1)^2 (1 - Y / Y_max), W the wind at 10 m where the parcel floats (calm where not known), C2 1.6e-6 /s, Y_max the oil's own; a change of the slick's volume, not of where its oil goes",
+     "source": "Mackay et al. 1979, as MEDSLIK-II gives it (De Dominicis et al. 2013, ref:dedominicis2013, eq. B15 and Table 2); onset and Y_max from NOAA's ADIOS Oil Database (ref:adios_ec00507)",
      "refs": []
     }
    ],
@@ -6027,7 +6035,7 @@
     {
      "name": "bioaccumulation-factor",
      "what": "Where the sturgeon forecast puts its fish today, the highest of the substance's dissolved concentration: in their tissue, a field bioaccumulation factor times the share of it in the form fish take up (the most a fish living long there would reach), or in the water, each against its criterion",
-     "source": "Mercury: EPA's trophic level 4 factor for dissolved methylmercury and its 0.3 mg/kg criterion (ref:epa2001mehg), the share methylated and any stricter objective the region's; copper: EPA's chronic criterion (ref:epa2002criteria); pesticides: EPA's chronic fish benchmarks (ref:epa_opp_benchmarks)",
+     "source": "Mercury: EPA's trophic level 4 factor for dissolved methylmercury and its 0.3 mg/kg criterion (ref:epa2001mehg), the share methylated and any stricter objective the region's; selenium (#135): up the food web, the product of the region's links (the Bay's: Presser and Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North Bay TMDL's target (ref:sfbrwqcb2015se); PFOS and PFOA: EPA's 2024 median field factors and tissue and water criteria (ref:epa2024pfos, ref:epa2024pfoa); copper, zinc and cadmium: EPA's chronic criteria (ref:epa2002criteria, ref:epa_nrwqc_aquatic, ref:epa2016cd); pesticides: EPA's chronic fish benchmarks (ref:epa_opp_benchmarks)",
      "refs": []
     }
    ],
