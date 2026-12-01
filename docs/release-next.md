@@ -34,6 +34,12 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
   - Old: the forebay's intake gates followed only DWR's recorded operations, whatever its level; the live cycle held them open at 5 gates × 7.02 ft. Exports and intake don't balance, a known error of DSM2 runs, and on the surveyed bed the forebay could run dry. The 2019 historical window stopped on 25 August 2019 when it did.
   - New: if the forebay falls below −4.72 ft NAVD88 (half its surveyed bed dry), all 5 gates open to pass at least 12,000 cfs, the gates' design flow, and they return to DWR's own rules once it is back above −1.45 ft.
   - Unchanged: pumping. A run whose forebay stays above −4.72 ft gives the same results as before.
+- **Lateral mixing in rivers** (#145): sets how fast a parcel crosses a river, and so how much the cross-channel shear spreads a cloud. Every river reach publishes it.
+  - Old: Elder's straight-channel value everywhere, ε = 0.23 d u*.
+  - New: Deng, Singh and Bengtsson's law for natural rivers (2001), ε = (0.145 + (U/u*)(W/d)^1.38 / 3520) d u*. It adds the mixing that a channel's bends and irregularities bring, so it is higher in wide rivers: about 4–5 times Elder's on the Waal and the Lek, about the same in a narrow creek.
+  - Judged on the measured dye clouds of three Maryland streams, 1967–70 (USGS), with no storage: better on 7 of 9 releases, worse on 2, mean shape error 0.211 → 0.201. On the wider streams the predicted spread was 1.16–1.38 times the measured and is now 0.77–0.96. The two worse are the slowest low-flow releases, where pools between riffles hold water that the model's channel misses; Elder's extra spreading had been standing in for them.
+  - Rhine clouds, with the groyne-field storage the model runs there: Waal 0.039 → 0.035, Lek unchanged at 0.049, both peaks nearer the measured.
+  - Not changed: the published dispersion coefficient (Fischer's K), and the storage. Clouds on small streams are still less skewed than measured (#145).
 - **Land drains** (#191): the drain check scored every day of each experiment; it now scores only the judged days, leaving out the first months while the channels fill with salt. The default land law stays `prescribed`.
 
 ## New

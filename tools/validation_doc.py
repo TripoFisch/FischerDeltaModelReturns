@@ -143,8 +143,16 @@ def render_maryland_dye(check: dict, snap: dict | None) -> list[str]:
         skm, skp = sorted(x["skew"][0] for x in sites), sorted(x["skew"][1] for x in sites)
         spread.append([name, cell(len(sites)), cell(ratio[len(ratio) // 2], 2), f"{cell(ratio[0], 2)} to {cell(ratio[-1], 2)}",
                        cell(skm[len(skm) // 2], 2), cell(skp[len(skp) // 2], 2)])
+    laws, by_law = res.get("laws", []), []
+    for name, s in res["streams"].items():
+        for c, by in s.get("no_storage_by_law", {}).items():
+            by_law.append([name, s["dates"][c], *(cell(sum(r["rel_shape_rmse"] for r in by[law]) / len(by[law])) for law in laws)])
+    before_after = ([f"No storage, the lateral mixing before and after #145 ({' against '.join(laws)}): relative shape RMSE, "
+                     "mean of the release's later sites.", "",
+                     *table(["Stream", "Release", *laws], by_law), ""] if by_law else [])
     return [f"Run by {res['engine']}. Relative shape RMSE: the RMSE of the unit-area curve over the measured peak, "
-            "mean of the release's later sites.", "",
+            "mean of the release's later sites.", "", *before_after,
+            "Storage, one ratio per stream, with the engine's lateral mixing:", "",
             *table(["Stream", "Held out", "Storage ratio fitted on the other two", "No storage", "With it"], rows), "",
             "Without storage, the predicted cloud against the measured, at every later site:", "",
             *table(["Stream", "Curves", "Spread ratio (median)", "Range", "Skew measured (median)", "Skew predicted"], spread)]

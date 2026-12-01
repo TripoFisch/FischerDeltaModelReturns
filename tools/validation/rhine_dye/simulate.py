@@ -2,7 +2,8 @@
 engine's own parcel physics, through the Python bindings (crates/fdmr-py,
 #127): fdmr_math::parcel::reach_arrivals, which takes each parcel through
 storage_step (dead_zone_switch, DEAD_ZONE_EXCHANGE) and step_shear
-(shear_profile_c, lateral mixing 0.23 d u*, reflected at the banks) in the
+(shear_profile_c, lateral mixing by Deng et al.'s law, transverse_mixing,
+ref:deng2001, #145; reflected at the banks) in the
 order the river tracer does (crates/fdmr-compute river.rs). A parcel in the
 flow enters groyne-field storage at DEAD_ZONE_EXCHANGE (1/s) and leaves at
 that rate over beta, the dead-zone ratio, coming back anywhere across the
@@ -69,7 +70,7 @@ def run(t_in, p_in, L, U, W, d, ustar, beta, n=40_000, dt=60.0, seed=7):
     g = np.arange(t_in[0], t_in[-1], 0.001)
     w = np.interp(g, t_in, p_in)
     t0 = rng.choice(g, size=n, p=w / w.sum()) * 86400
-    eps = fdmr_py.ELDER_LATERAL * d * ustar
+    eps = fdmr_py.transverse_mixings([U], [W], [d], [ustar])[0]
     arrive = np.array(fdmr_py.reach_arrivals(t0.tolist(), L, U, W, eps, beta, dt, 13 * 86400.0, seed))
     days = arrive[np.isfinite(arrive)] / 86400
     h, e = np.histogram(days, bins=np.arange(5, 13, 0.02))

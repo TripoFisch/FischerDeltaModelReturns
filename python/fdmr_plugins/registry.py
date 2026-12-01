@@ -78,10 +78,13 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
         "dispersion": [Maths("cross-channel-shear",
                              "Parcels spread by the mechanism behind the dispersion coefficient: each has a place across the channel, "
                              "moves downstream at the speed there (a parabolic profile, U (1 + c (1/3 - eta^2)), c set so that Taylor's "
-                             "long-time K is Fischer's), and wanders across at Elder's lateral mixing 0.23 d u*, reflected at the banks; "
-                             "far from a release it spreads at Fischer's K, near it as lopsided as the shear makes it",
+                             "long-time K is Fischer's with Elder's lateral mixing 0.23 d u*), and wanders across at a natural river's lateral "
+                             "mixing, Deng et al.'s (0.145 + (U/u*)(W/d)^1.38 / 3520) d u* (#145; Elder's until then), reflected at the "
+                             "banks; far from a release it spreads at Taylor's K for that mixing, near it as lopsided as the shear makes it",
                              "Fischer 1966, Longitudinal Dispersion in Laboratory and Natural Streams, sections II-F and III-F, eqs. 23, "
-                             "40 and 57 (ref:fischer1966); Taylor's integral for the profile (FDMR, crates/fdmr-math dispersion.rs)",
+                             "40 and 57 (ref:fischer1966); Taylor's integral for the profile (FDMR, crates/fdmr-math dispersion.rs); "
+                             "the lateral mixing Deng, Singh and Bengtsson 2001, eqs. 22-23 (ref:deng2001), judged on the Maryland and "
+                             "Rhine dye clouds (tools/validation/maryland_dye, rhine_dye)",
                              "crates/fdmr-math dispersion.rs shear_profile_c, crates/fdmr-compute river.rs, crates/fdmr-math parcel.rs, fdmr_plugins.river_routing.fields lateral_field"),
                        Maths("fischer-longitudinal",
                              "Longitudinal dispersion coefficient from width, depth, velocity and shear velocity; "
@@ -478,6 +481,8 @@ CHECKS: dict[str, tuple[str, ...]] = {
     ),
     "cross-channel-shear": (
         "crates/fdmr-math/src/dispersion.rs::the_shear_profile_gives_fischers_k_by_taylors_integral",
+        "crates/fdmr-math/src/dispersion.rs::transverse_mixing_is_dengs",
+        "check: the Maryland and Rhine dye clouds through the engine (tools/validation/maryland_dye, rhine_dye simulate.py --check)",
         "crates/fdmr-compute/src/river.rs::shear_and_lateral_mixing_spread_a_release_at_taylors_k",
         "crates/fdmr-math/src/parcel.rs::shear_and_lateral_mixing_spread_at_taylors_k",
     ),
@@ -727,8 +732,16 @@ CANDIDATES: tuple[Candidate, ...] = (
     Candidate("river-routing", "lateral-mixing", "bend-mixing",
               "Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit "
               "33 rivers' measured mixing on (U/u*)(d/R)",
-              "raising the mixing in bends lowers the long-range spreading below Fischer's K; it needs a held-out "
-              "test against measured dye clouds", "#27"),
+              "raising the mixing in bends lowers the long-range spreading below Fischer's K; it needs each reach's "
+              "bend radius R. Deng et al.'s law (ref:deng2001), adopted for #145, raises the mixing with W/d and U/u* "
+              "instead, which every reach has", "#27"),
+    Candidate("river-routing", "dead-zone-storage", "pool-riffle-storage",
+              "every Maryland dye cloud (ref:nordin1974) is more skewed than shear gives (measured 0.7-3.1, predicted "
+              "0.2-1.4); storage at the Rhine's exchange rate, ratio about 0.1-0.2 at the slow releases (U/u* near 2) "
+              "and 0-0.05 at the faster ones, fits them (tools/validation/maryland_dye, the diagnosis)",
+              "no general law for a stream's storage ratio is both verifiable and held out: Cheong and Seo 2003 and "
+              "Pedersen 1977 were fitted on data that include the Maryland streams, and Thackston and Schnelle 1970 "
+              "could not be read in the original", "#145"),
     Candidate("1d-tidal-network", "sediment-checks", "hls-turbidity-glint-screened",
               "HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity "
               "stations, Jul-Nov 2026: with the sun 40 degrees or more from overhead, 40 matchups all within a factor of "

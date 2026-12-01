@@ -1636,7 +1636,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-format/src/lib.rs:11](../crates/fdmr-format/src/lib.rs#L11) | `VERSION_MAJOR` | `1` |  |
 | [crates/fdmr-format/src/lib.rs:12](../crates/fdmr-format/src/lib.rs#L12) | `VERSION_MINOR` | `0` |  |
 | [crates/fdmr-math/src/dispersion.rs:50](../crates/fdmr-math/src/dispersion.rs#L50) | `ELDER_LATERAL` | `0.23` | Elder's lateral mixing coefficient as Fischer adopts it for rivers, ε = 0.23 d u* (Fischer 1966, [fischer1966](references.md#fischer1966), section II-F, eq. 23). |
-| [crates/fdmr-math/src/dispersion.rs:77](../crates/fdmr-math/src/dispersion.rs#L77) | `DEAD_ZONE_EXCHANGE` | `1.0e-5` | [vanmazijk1996](references.md#vanmazijk1996), section 4.4). The rate sets only the cloud's shape (how long its tail is), not its lag. Empirical (FDMR): fitted on one measured cloud and judged on another branch's, held out (`tools/validation/rhine_dye/simulate.py`). |
+| [crates/fdmr-math/src/dispersion.rs:59](../crates/fdmr-math/src/dispersion.rs#L59) | `DENG_STRAIGHT` | `0.145` | 0.23 d u*) plus the mixing that a natural channel's bends and irregularities add, rising with its width over its depth and its velocity over its shear velocity. Judged on the Maryland and Rhine dye clouds (`tools/validation/maryland_dye`, `rhine_dye`; issue #145). |
+| [crates/fdmr-math/src/dispersion.rs:61](../crates/fdmr-math/src/dispersion.rs#L61) | `DENG_DIVISOR` | `3520.0` | The divisor of Deng et al.'s irregular-channel term ([deng2001](references.md#deng2001), eq. 22). |
+| [crates/fdmr-math/src/dispersion.rs:63](../crates/fdmr-math/src/dispersion.rs#L63) | `DENG_EXPONENT` | `1.38` | The exponent of W/d in Deng et al.'s irregular-channel term ([deng2001](references.md#deng2001), eq. 22). |
+| [crates/fdmr-math/src/dispersion.rs:104](../crates/fdmr-math/src/dispersion.rs#L104) | `DEAD_ZONE_EXCHANGE` | `1.0e-5` | [vanmazijk1996](references.md#vanmazijk1996), section 4.4). The rate sets only the cloud's shape (how long its tail is), not its lag. Empirical (FDMR): fitted on one measured cloud and judged on another branch's, held out (`tools/validation/rhine_dye/simulate.py`). |
 | [crates/fdmr-math/src/fate.rs:35](../crates/fdmr-math/src/fate.rs#L35) | `DAY` | `86_400.0` | Seconds in a day. |
 | [crates/fdmr-math/src/fate.rs:113](../crates/fdmr-math/src/fate.rs#L113) | `COMPANIONS` | `2` | The most companions a parcel carries. |
 | [crates/fdmr-math/src/fate.rs:116](../crates/fdmr-math/src/fate.rs#L116) | `BANK_TYPES` | `8` | The most bank types a region may give (`Weathering::shores`). |
@@ -1663,7 +1666,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/visits.rs:27](../crates/fdmr-math/src/visits.rs#L27) | `AREAS` | `8` | How many areas a region can name. |
 | [crates/fdmr-math/src/visits.rs:139](../crates/fdmr-math/src/visits.rs#L139) | `PER_DECADE` | `24` | Log-spaced bins for the time scales' quantiles: `PER_DECADE` to a factor of ten from `BIN_FROM_S`, over six factors of ten (a minute to about two years), so each is placed to within about 10% (FDMR's). |
 | [crates/fdmr-math/src/visits.rs:141](../crates/fdmr-math/src/visits.rs#L141) | `BIN_FROM_S` | `60.0` |  |
-| [crates/fdmr-py/src/lib.rs:790](../crates/fdmr-py/src/lib.rs#L790) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
+| [crates/fdmr-py/src/lib.rs:810](../crates/fdmr-py/src/lib.rs#L810) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
 | [ui/src/compute/days.ts:23](../ui/src/compute/days.ts#L23) | `DAY` | `86_400` |  |
 | [ui/src/compute/days.ts:24](../ui/src/compute/days.ts#L24) | `SHOWN_S` | `6 * 3600` | s: the days fetched before the time shown is drawn reach this far past it (FDMR's choice) |
 | [ui/src/compute/days.ts:25](../ui/src/compute/days.ts#L25) | `BEHIND_S` | `3 * 3600` | s: days fetched ahead of need from this far before the time shown (FDMR's choice) |

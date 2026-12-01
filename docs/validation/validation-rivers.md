@@ -41,25 +41,41 @@ filtered (Godin's filter, [godin1972](../references.md#godin1972)) and raw are r
 
 Run by fdmr_math::parcel::reach_arrivals (fdmr_py), 4000 parcels, dt 300 s, seed 31. Relative shape RMSE: the RMSE of the unit-area curve over the measured peak, mean of the release's later sites.
 
+No storage, the lateral mixing before and after #145 (Elder 0.23 d u* (before #145) against Deng et al. 2001): relative shape RMSE, mean of the release's later sites.
+
+| Stream | Release | Elder 0.23 d u* (before #145) | Deng et al. 2001 |
+| --- | --- | --- | --- |
+| Monocacy River, subreach D | November 14, 1967, 286 cfs | 0.198 | 0.122 |
+| Monocacy River, subreach D | June 7, 1968, 720 cfs | 0.175 | 0.116 |
+| Monocacy River, subreach D | September 25, 1968, 108 cfs | 0.255 | 0.353 |
+| Conococheague Creek | May 6, 1969, 241 cfs | 0.193 | 0.153 |
+| Conococheague Creek | September 30, 1969, 91 cfs | 0.162 | 0.283 |
+| Conococheague Creek | April 30, 1970, 1040 cfs | 0.228 | 0.148 |
+| Antietam Creek | May 27, 1969, 41 cfs | 0.363 | 0.342 |
+| Antietam Creek | March 24, 1970, 180 cfs | 0.097 | 0.085 |
+| Antietam Creek | August 18, 1970, 85 cfs | 0.230 | 0.210 |
+
+Storage, one ratio per stream, with the engine's lateral mixing:
+
 | Stream | Held out | Storage ratio fitted on the other two | No storage | With it |
 | --- | --- | --- | --- | --- |
-| Monocacy River, subreach D | November 14, 1967, 286 cfs | 0.2 | 0.198 | 0.224 |
-| Monocacy River, subreach D | June 7, 1968, 720 cfs | 0.2 | 0.175 | 0.270 |
-| Monocacy River, subreach D | September 25, 1968, 108 cfs | 0.0 | 0.255 | 0.255 |
-| Conococheague Creek | May 6, 1969, 241 cfs | 0.1 | 0.193 | 0.200 |
-| Conococheague Creek | September 30, 1969, 91 cfs | 0.1 | 0.162 | 0.128 |
-| Conococheague Creek | April 30, 1970, 1040 cfs | 0.1 | 0.228 | 0.210 |
-| Antietam Creek | May 27, 1969, 41 cfs | 0.0 | 0.363 | 0.363 |
-| Antietam Creek | March 24, 1970, 180 cfs | 0.1 | 0.098 | 0.212 |
-| Antietam Creek | August 18, 1970, 85 cfs | 0.1 | 0.230 | 0.170 |
+| Monocacy River, subreach D | November 14, 1967, 286 cfs | 0.1 | 0.122 | 0.114 |
+| Monocacy River, subreach D | June 7, 1968, 720 cfs | 0.2 | 0.116 | 0.309 |
+| Monocacy River, subreach D | September 25, 1968, 108 cfs | 0.0 | 0.353 | 0.353 |
+| Conococheague Creek | May 6, 1969, 241 cfs | 0.1 | 0.153 | 0.131 |
+| Conococheague Creek | September 30, 1969, 91 cfs | 0.0 | 0.283 | 0.283 |
+| Conococheague Creek | April 30, 1970, 1040 cfs | 0.1 | 0.148 | 0.177 |
+| Antietam Creek | May 27, 1969, 41 cfs | 0.0 | 0.342 | 0.342 |
+| Antietam Creek | March 24, 1970, 180 cfs | 0.1 | 0.085 | 0.218 |
+| Antietam Creek | August 18, 1970, 85 cfs | 0.1 | 0.210 | 0.162 |
 
 Without storage, the predicted cloud against the measured, at every later site:
 
 | Stream | Curves | Spread ratio (median) | Range | Skew measured (median) | Skew predicted |
 | --- | --- | --- | --- | --- | --- |
-| Monocacy River, subreach D | 9 | 1.16 | 0.57 to 1.59 | 1.24 | 0.58 |
-| Conococheague Creek | 9 | 1.17 | 0.73 to 1.51 | 1.23 | 0.67 |
-| Antietam Creek | 9 | 0.50 | 0.30 to 1.00 | 1.99 | 0.46 |
+| Monocacy River, subreach D | 9 | 0.78 | 0.49 to 1.13 | 1.24 | 0.59 |
+| Conococheague Creek | 9 | 0.77 | 0.52 to 1.09 | 1.23 | 0.52 |
+| Antietam Creek | 9 | 0.53 | 0.32 to 0.90 | 1.99 | 0.42 |
 
 ## Published skill to compare with
 

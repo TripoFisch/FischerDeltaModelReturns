@@ -159,3 +159,20 @@ def test_a_virtual_gauge_takes_the_water_models_storm_part_first():
     assert max(q) == pytest.approx(10.0) and q[0] == 0.0
     assert all(v == pytest.approx(0.0) for v in q[3 * 96:])  # no rain in the store: the curve number after it adds nothing
     assert "National Water Model" in entry["how"]
+
+
+def test_the_forecast_is_matched_to_the_analysis_where_they_join():
+    # #166: the analysis ends at 10, the forecast's first hour reads 16.
+    vals, leads = [16.0, 20.0, 12.0], [1.0, 9.5, 18.0]
+    assert runoff.join_forecast(10.0, 16.0, vals, leads, "none") == vals
+    assert runoff.join_forecast(10.0, 16.0, vals, leads, "shift") == pytest.approx([10.0, 14.0, 6.0])
+    assert runoff.join_forecast(10.0, 16.0, vals, leads, "scale") == pytest.approx([10.0, 12.5, 7.5])
+    # Faded over 18 hours: whole at lead 1, half at 9.5, none at 18.
+    assert runoff.join_forecast(10.0, 16.0, vals, leads, "shift", 18.0) == pytest.approx([10.0, 17.0, 12.0])
+    assert runoff.join_forecast(10.0, 16.0, vals, leads, "scale", 18.0) == pytest.approx([10.0, 16.25, 12.0])
+    # Never below zero; nothing to match against leaves the forecast as it is.
+    assert runoff.join_forecast(0.0, 16.0, [16.0, 4.0], [1.0, 2.0], "shift") == [0.0, 0.0]
+    assert runoff.join_forecast(None, 16.0, vals, leads, "shift") == vals
+    assert runoff.join_forecast(10.0, 0.0, vals, leads, "scale") == vals
+    with pytest.raises(ValueError):
+        runoff.join_forecast(10.0, 16.0, vals, leads, "stretch")

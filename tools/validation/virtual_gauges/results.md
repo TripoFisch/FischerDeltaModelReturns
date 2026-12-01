@@ -13,7 +13,7 @@ The virtual gauges now take the National Water Model's flow at each catchment's 
 
 - **The storm-part rule costs nothing.** On the retrospective's storms the rule gives a median error of 38%, the same as the storm water measured above a fixed pre-storm base (below), and it removes the model's base flow between storms.
 - **The live analysis is better still.** The five virtual catchments have no gauge for the model to assimilate, so the fair figure is its flow less its nudge. That changes little: 16% median error over this past winter's 19 storms. At Dry Creek near Galt, which the model does not assimilate (its nudge is zero), it is 0.80 times the measured over the four storms, median error 54%: low in the first storm of the season (0.85 hm³ against 5.12) and within a third in the next two.
-- **The 18-hour forecast is worth carrying, and it is the weakest link.** It was judged on 338 forecast issues: 00:00 and 12:00 UTC on each storm day since October 2024 (`forecast.py`, tables at the end). Over the 18 hours after each issue it gives 0.74 of the measured storm water by volume, with an error of 49% of it. Holding the analysis's storm flow at the issue for the 18 hours gives an error of 51%; leaving the water out, 100%. In the quarter of issues with the most water to come, it is nearer than leaving it out every time: median 0.71 of the measured, error 35%, and nearer than holding in 63%. Issue by issue it is wide: 47% are within ×2. Dry Creek near Galt, which the model does not assimilate, gives 1.03, 42% and 67%. Two creeks show an offset where the forecast meets the analysis, and taking off the nudge does not remove it. At Arcade Creek the forecast's first hours run 1.6 times the analysis at the median issue, and it gives 2.7 times the measured storm water. At Michigan Bar they run 0.6 times, and it gives a quarter to a third. These are 18-hour windows, not whole storms, so the figures do not compare with the analysis's above.
+- **The 18-hour forecast is worth carrying, and it is the weakest link.** It was judged on 338 forecast issues: 00:00 and 12:00 UTC on each storm day since October 2024 (`forecast.py`, tables at the end). Over the 18 hours after each issue it gives 0.74 of the measured storm water by volume, with an error of 49% of it. Holding the analysis's storm flow at the issue for the 18 hours gives an error of 51%; leaving the water out, 100%. In the quarter of issues with the most water to come, it is nearer than leaving it out every time: median 0.71 of the measured, error 35%, and nearer than holding in 63%. Issue by issue it is wide: 47% are within ×2. Dry Creek near Galt, which the model does not assimilate, gives 1.03, 42% and 67%. At Arcade Creek it gives 2.7 times the measured storm water, at Michigan Bar a quarter to a third. **Matching the forecast to the analysis where they join does not help where it matters (#166, below):** at an ungauged creek the forecast's first hour already meets the analysis (0.95–1.01 of it at every test creek), so the 18-hour misses are the forecast's own, not a step at the join. The live rule is unchanged. These are 18-hour windows, not whole storms, so the figures do not compare with the analysis's above.
 
 `python -I tools/validation/virtual_gauges/operational.py` and `forecast.py` read the operational archive (gs://national-water-model, public) a range at a time; their tables are at the end.
 
@@ -296,3 +296,47 @@ The analysis less its nudge, as at an ungauged creek
 | The quarter of issues with the most storm water to come | 84 | 0.71 | 67% | 35% | 100% | 49% | 63% |
 
 By volume, all issues: forecast 0.74 of the measured, error 49% of it; held 51%; left out 100%.
+
+
+## Matching the forecast to the analysis where they join (#166, 1 Dec 2026)
+
+**The question.** At Arcade Creek and Michigan Bar the forecast seemed offset from the analysis where it takes over: 1.6 and 0.6 times, at the median issue, comparing the analysis at the issue with the forecast's first lead read then (f003). Would starting the forecast at the analysis's last hour fix them?
+
+**The test.** `forecast.py` now also reads each issue's f001, the forecast's first hour, and joins the forecast to the analysis at the issue in five ways (`runoff.join_forecast`):
+- unmatched, as the virtual gauges take it;
+- shifted by the analysis less f001, whole or faded linearly to nothing at 18 hours;
+- scaled by the analysis over f001, whole or faded.
+
+The tables are scored as above (the same 338 issues), each against the unmatched forecast. "Nearer than unmatched" counts the issues whose 18-hour storm water is nearer the measured.
+
+**As published**
+
+| Join | All: median ratio, error | The quarter with the most water: median ratio, error | Dry Creek near Galt: median ratio, error | Arcade Creek near Del Paso Heights: median ratio, error | Cosumnes River at Michigan Bar: median ratio, error | All: volume error | Nearer than unmatched |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| unmatched | 1.09, 68% | 0.71, 36% | 1.03, 67% | 2.72, 172% | 0.22, 80% | 50% | 0 better, 0 worse |
+| shifted | 1.10, 60% | 0.77, 29% | 1.02, 68% | 2.87, 187% | 0.68, 43% | 43% | 204 better, 106 worse |
+| shifted, faded over 18 h | 1.10, 63% | 0.72, 34% | 1.02, 68% | 2.87, 187% | 0.44, 59% | 47% | 212 better, 109 worse |
+| scaled | 1.04, 63% | 0.71, 39% | 1.00, 68% | 2.87, 187% | 0.50, 60% | 47% | 203 better, 118 worse |
+| scaled, faded over 18 h | 1.08, 64% | 0.72, 38% | 1.01, 68% | 2.83, 183% | 0.32, 72% | 48% | 209 better, 111 worse |
+
+The forecast's first lead (f001) over the analysis at the issue, median: Dry Creek near Galt 1.00; Black Creek near Copperopolis 0.99; Arcade Creek near Del Paso Heights 1.10; Cosumnes River at Michigan Bar 0.69; Arroyo Hondo near San Jose 1.00; Napa River near Napa 0.99; Alameda Creek above the diversion dam near Sunol 0.99.
+
+**The analysis less its nudge, as at an ungauged creek**
+
+| Join | All: median ratio, error | The quarter with the most water: median ratio, error | Dry Creek near Galt: median ratio, error | Arcade Creek near Del Paso Heights: median ratio, error | Cosumnes River at Michigan Bar: median ratio, error | All: volume error | Nearer than unmatched |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| unmatched | 1.09, 67% | 0.71, 35% | 1.03, 67% | 2.71, 171% | 0.33, 71% | 49% | 0 better, 0 worse |
+| shifted | 1.10, 70% | 0.70, 38% | 1.02, 68% | 2.90, 190% | 0.39, 71% | 49% | 128 better, 167 worse |
+| shifted, faded over 18 h | 1.09, 66% | 0.71, 37% | 1.02, 68% | 2.89, 189% | 0.35, 75% | 49% | 136 better, 173 worse |
+| scaled | 1.08, 67% | 0.70, 39% | 1.00, 68% | 2.90, 190% | 0.36, 75% | 50% | 136 better, 173 worse |
+| scaled, faded over 18 h | 1.09, 65% | 0.71, 38% | 1.01, 68% | 2.82, 182% | 0.35, 77% | 49% | 136 better, 173 worse |
+
+The forecast's first lead (f001) over the analysis at the issue, median: Dry Creek near Galt 1.00; Black Creek near Copperopolis 1.00; Arcade Creek near Del Paso Heights 1.00; Cosumnes River at Michigan Bar 0.95; Arroyo Hondo near San Jose 0.99; Napa River near Napa 1.01; Alameda Creek above the diversion dam near Sunol 1.01.
+
+**What it shows.**
+- **There is no offset at the join where the virtual gauges are.** Without the nudge, the forecast's first hour is 0.95–1.01 of the analysis at every test creek, Arcade (1.00) and Michigan Bar (0.95) among them.
+  - The 1.6 at Arcade was measured at f003, three hours in. By then the forecast has already risen with its own rain: it over-forecasts that urban creek's storm water at every join (2.7–2.9 times the measured).
+  - As published, Michigan Bar's f001 is 0.69 of the analysis. That is the gauge's nudge: the analysis carries it and the forecast drops it.
+- **As published, shifting looks better** (median error 68% → 60%, by volume 50% → 43%, 204 issues nearer and 106 further, Michigan Bar 0.22 → 0.68 of the measured). That is only because it carries an assimilated gauge's nudge into the forecast, and an ungauged catchment has none to carry.
+- **As at an ungauged creek, every way of matching is worse than none.** Shifted: 128 issues nearer, 167 further, median error 67% → 70%. Dry Creek near Galt, which the model does not assimilate, does not move under any of them (1.03 → 1.00–1.02, error 67% → 68%).
+- **So the live rule is unchanged** (`fdmr_runner.virtual` joins the forecast as it is). Arcade's and Michigan Bar's misses are the forecast's own, and no join fixes them. A virtual catchment like Arcade, small, urban and fast, will be over-forecast the same way, and there is no gauge to see it. That is a limit of the National Water Model's short-range forecast, recorded here, not a step at the join.
