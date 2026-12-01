@@ -181,7 +181,10 @@ def test_the_models_levels_are_fetched_in_their_own_run_newest_first_within_its_
     kept, left = coast.gather_levels(cfg, tmp_path, None, now, latest, {"u": 40, "w": 41}, deadline=0.0)
     assert fetched == [] and left == len(want) and kept == 0  # out of time: none started, the next run goes on
     kept, left = coast.gather_levels(cfg, tmp_path, None, now, latest, {"u": 40, "w": 41})
-    assert fetched == sorted(want, reverse=True) and left == 0 and kept == len(want)
+    newest = sorted(want, reverse=True)
+    assert sorted(fetched, reverse=True) == newest and left == 0 and kept == len(want)
+    # Newest first, fetch_all's 4 at a time: the i-th to finish was among the i + 4 newest (#198).
+    assert all(newest.index(t) < i + 4 for i, t in enumerate(fetched))
     assert sorted(p.stem for p in (tmp_path / "levels").glob("*Z.npz")) == [coast.stamp(t) for t in want if t <= latest]
     fc = tmp_path / "forecast" / coast.stamp(latest) / "levels"
     assert sorted(p.stem for p in fc.glob("*Z.npz")) == [coast.stamp(t) for t in want if t > latest]

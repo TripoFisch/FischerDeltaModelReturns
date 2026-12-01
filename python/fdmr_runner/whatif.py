@@ -6,6 +6,7 @@ beside the live forecast.
     python -m fdmr_runner.whatif work [--once]
     python -m fdmr_runner.whatif new-key
     python -m fdmr_runner.whatif list
+    python -m fdmr_runner.whatif quiet
 
 **The endpoint** (`serve`, behind the viewer's Caddy at `/runner/*`,
 runner/web/Caddyfile). It takes only the owner's key; the public puts no
@@ -17,14 +18,23 @@ load on the runner.
   1 MB; 429 while `MAX_QUEUED` jobs wait.
 - `GET /whatif/<id>`: the job's status (anyone may read it: an id is not
   guessable, and the result is published anyway).
+- `GET /whatif/menu/<region>`: the visitors' menu and each item's run this
+  period (fdmr_runner.whatif_menu, #159).
+- `POST /whatif/menu/<region>/<item>`: ask for a menu item. Its run is
+  shared: 200 with this period's run of it if there is one; else 202 and it
+  is queued, for the owner's key always, for anyone only where the region's
+  menu has `visitors_may_ask` (403 otherwise: off by the owner's #131
+  decision, so visitors see the spare-time runs). 404 for no such item.
 
 The key is never kept, in the repository or on the runner: only its SHA-256
 is, in `~/.config/fdmr/whatif-key.sha256` (`new-key` makes a key, prints it
 once and writes its hash). A key of 32 random bytes needs no slower hash.
 
 **The queue** (`work`, run every few minutes by a systemd timer,
-runner/schedule/fdmr-whatif-work.timer). One job at a time, the oldest
-first, under the experiments' lock (fdmr_runner.lock.EXPERIMENT_LOCK), at
+runner/schedule/fdmr-whatif-work.timer). One job at a time: the owner's
+first, then visitors', then spare-time runs, each the oldest first; with
+none waiting, a menu item in spare time when the host has been quiet
+(fdmr_runner.whatif_menu). Under the experiments' lock (fdmr_runner.lock.EXPERIMENT_LOCK), at
 low CPU and disk priority and inside its unit's memory limit, so a cycle
 always comes first and never waits for a what-if: a job never takes the
 cycle's lock, and starts only while no cycle is running.
@@ -39,9 +49,14 @@ the copy, and the cycle's own steps run on it, reading the live store:
   `flows`: `saint-venant-preissmann` is our own solver);
 - `port`: recorded, not made (a port's input is the region's data);
 - `dam-release` (fdmr_runner.scenario): a release set to a flow from one
-  time to another, carried down the river and on into the Delta;
+  time to another, carried down the river, on past any join into the river
+  below (#159), and on into the Delta;
 - `levee-breach`: an island in the region's islands.toml breached at a
-  time (fdmr_plugins.dsm2.breach), on our own solver.
+  time (fdmr_plugins.dsm2.breach), on our own solver; optionally widening
+  from `start_width_m` over `widen_min` minutes (#159);
+- `river-breach`: a river's levee in the region's river_breaches.toml
+  breached at a time: a sink on the river, the floodplain a pool, carried
+  down as a smaller flow (fdmr_runner.scenario, #159). A rough guide.
 
 Each edit is reported made or not, and why. The Delta is run again only
 where the what-if reaches it; otherwise the live Delta run is linked in.
@@ -81,7 +96,7 @@ MAX_BODY = 1 << 20  # bytes
 MAX_QUEUED = 5  # what-ifs waiting at most: the owner's own, one runs at a time (FDMR's choice)
 KEEP = 10  # what-if file sets kept per region, the newest (FDMR's choice)
 ID = re.compile(r"^[0-9]{8}T[0-9]{4}Z-[0-9a-f]{6}$")
-CHANGES = ("value", "law", "port", "dam-release", "levee-breach")
+CHANGES = ("value", "law", "port", "dam-release", "levee-breach", "river-breach")
 # A law the runner can change, where it reads it: (block kind, process) -> how.
 LAWS = {("1d-tidal-network", "flow"): "dsm2.toml flows", ("river-routing", "channel"): "maths",
         ("river-routing", "dispersion"): "maths"}
@@ -175,9 +190,19 @@ def check(spec, known: set[str]) -> list[str]:
             if not isinstance(e.get("island"), str):
                 p.append(f"edit {i}: a levee-breach names its island (the region's islands.toml)")
             _time(e.get("at"), p, f"edit {i} at")
-            for k in ("width_m", "invert_m"):
+            for k in ("width_m", "invert_m", "start_width_m", "widen_min"):
                 if k in e and (not isinstance(e[k], (int, float)) or isinstance(e[k], bool)):
                     p.append(f"edit {i}: {k} must be a number")
+            if isinstance(e.get("widen_min"), (int, float)) and not 1 <= e["widen_min"] <= 2880:
+                p.append(f"edit {i}: widen_min must be from 1 to 2880 minutes")
+            if isinstance(e.get("start_width_m"), (int, float)) and e["start_width_m"] <= 0:
+                p.append(f"edit {i}: start_width_m must be more than nought")
+        elif c == "river-breach":
+            if not isinstance(e.get("site"), str):
+                p.append(f"edit {i}: a river-breach names its site (the region's river_breaches.toml)")
+            _time(e.get("at"), p, f"edit {i} at")
+            if "width_m" in e and (not isinstance(e["width_m"], (int, float)) or isinstance(e["width_m"], bool) or e["width_m"] <= 0):
+                p.append(f"edit {i}: width_m must be a number above nought")
         elif not isinstance(e.get("block"), str):
             p.append(f"edit {i}: a {c} edit names its block")
     return p
@@ -208,19 +233,22 @@ def _set(jid: str, jobs: Path, **change) -> dict:
 
 
 def queued(jobs: Path = JOBS) -> list[str]:
-    """The waiting jobs' ids, the oldest first."""
+    """The waiting jobs' ids in the order they run: the owner's, then visitors', then spare-time runs, each oldest first."""
+    from .whatif_menu import PRIORITY
+
     if not jobs.exists():
         return []
-    return sorted(p.name for p in jobs.iterdir() if ID.match(p.name) and (status(p.name, jobs) or {}).get("status") == "queued")
+    waiting = [(p.name, st) for p in jobs.iterdir() if ID.match(p.name) and (st := status(p.name, jobs) or {}).get("status") == "queued"]
+    return [j for j, _ in sorted(waiting, key=lambda x: (PRIORITY.get(x[1].get("who", "owner"), 0), x[0]))]
 
 
-def enqueue(spec: dict, jobs: Path = JOBS, now: float | None = None) -> dict:
+def enqueue(spec: dict, jobs: Path = JOBS, now: float | None = None, who: str = "owner", menu: dict | None = None) -> dict:
     now = time.time() if now is None else now
     jid = f"{datetime.fromtimestamp(now, timezone.utc):%Y%m%dT%H%MZ}-{secrets.token_hex(3)}"
     (jobs / jid).mkdir(parents=True)
     _write(jobs / jid / "spec.json", spec)
     return _set(jid, jobs, id=jid, status="queued", region=spec["region"], title=spec.get("title", ""),
-                received=utc(now), edits=len(spec["edits"]))
+                received=utc(now), edits=len(spec["edits"]), who=who, **({"menu": menu} if menu else {}))
 
 
 # --- The endpoint ---------------------------------------------------------------------------------
@@ -229,6 +257,7 @@ class Handler(BaseHTTPRequestHandler):
     jobs = JOBS
     key_file = KEY_FILE
     known: set[str] = set()
+    code = CODE
     server_version = "fdmr-whatif"
 
     def _send(self, code: int, obj: dict) -> None:
@@ -244,6 +273,9 @@ class Handler(BaseHTTPRequestHandler):
         sys.stderr.write(f"{self.command} {self.path.split('?')[0]} {args[1] if len(args) > 1 else ''}\n")
 
     def do_POST(self):
+        m = re.match(r"^/whatif/menu/([a-z0-9-]+)/([a-z0-9_-]+)/?$", self.path.split("?")[0])
+        if m:
+            return self._menu_post(m.group(1), m.group(2))
         if self.path.split("?")[0].rstrip("/") != "/whatif":
             return self._send(404, {"error": "no such endpoint"})
         code = authorised(self.headers.get("Authorization"), self.key_file)
@@ -269,7 +301,36 @@ class Handler(BaseHTTPRequestHandler):
         s = enqueue(spec, self.jobs)
         return self._send(202, {"id": s["id"], "status": s["status"], "status_url": f"runner/whatif/{s['id']}"})
 
+    def _menu_post(self, region: str, item: str):
+        from . import whatif_menu
+
+        menu = whatif_menu.load(self.code / "regions" / region) if region in self.known else None
+        now = time.time()
+        sp = whatif_menu.spec(region, menu, item, now) if menu else None
+        if sp is None:
+            return self._send(404, {"error": "no such menu item"})
+        per = whatif_menu.period(now, int(menu.get("period_h", 6)))
+        shared = whatif_menu.job_of(self.jobs, region, item, per, status)
+        if shared:  # one run per item per period, shared by whoever asks
+            return self._send(200, {"id": shared["id"], "status": shared["status"], "status_url": f"runner/whatif/{shared['id']}",
+                                    "shared": True})
+        owner = authorised(self.headers.get("Authorization"), self.key_file) == 200
+        if not owner and not menu.get("visitors_may_ask"):
+            return self._send(403, {"error": "visitors' what-ifs run in the runner's spare time only"})
+        if len(queued(self.jobs)) >= MAX_QUEUED + len(menu.get("item", [])):
+            return self._send(429, {"error": "too many what-ifs are waiting"})
+        s = enqueue(sp, self.jobs, now, who="owner" if owner else "visitor", menu={"region": region, "item": item, "period": per})
+        return self._send(202, {"id": s["id"], "status": s["status"], "status_url": f"runner/whatif/{s['id']}", "shared": False})
+
     def do_GET(self):
+        mm = re.match(r"^/whatif/menu/([a-z0-9-]+)/?$", self.path.split("?")[0])
+        if mm:
+            from . import whatif_menu
+
+            menu = whatif_menu.load(self.code / "regions" / mm.group(1)) if mm.group(1) in self.known else None
+            if menu is None:
+                return self._send(404, {"error": "no menu for that region"})
+            return self._send(200, whatif_menu.state(self.jobs, mm.group(1), menu, time.time(), status, queued(self.jobs)))
         m = re.match(r"^/whatif/([^/?]+)/?$", self.path.split("?")[0])
         s = status(m.group(1), self.jobs) if m else None
         return self._send(200, s) if s else self._send(404, {"error": "no such what-if"})
@@ -280,8 +341,9 @@ class Handler(BaseHTTPRequestHandler):
     do_PUT = do_DELETE = do_PATCH = _refuse
 
 
-def server(host: str, port: int, jobs: Path = JOBS, key_file: Path = KEY_FILE, known: set[str] | None = None) -> ThreadingHTTPServer:
-    h = type("H", (Handler,), {"jobs": jobs, "key_file": key_file, "known": known if known is not None else regions()})
+def server(host: str, port: int, jobs: Path = JOBS, key_file: Path = KEY_FILE, known: set[str] | None = None,
+           code: Path = CODE) -> ThreadingHTTPServer:
+    h = type("H", (Handler,), {"jobs": jobs, "key_file": key_file, "known": known if known is not None else regions(code), "code": code})
     jobs.mkdir(parents=True, exist_ok=True)
     return ThreadingHTTPServer((host, port), h)
 
@@ -412,7 +474,7 @@ def make_edits(region_dir: Path, region: str, edits: list[dict], kinds: dict[str
         c, b = e["change"], e.get("block")
         label = {"value": f"{b}: {e.get('name')}", "law": f"{b}: law for {e.get('process')}",
                  "port": f"{b}: port {e.get('port')} {e.get('quantity')}"}.get(c)
-        if c in ("dam-release", "levee-breach"):
+        if c in ("dam-release", "levee-breach", "river-breach"):
             continue  # fdmr_runner.scenario's
         if c == "port":
             out.append({"edit": label, "made": False, "why": "a port's input is the region's data as published: not changed by a what-if yet"})
@@ -488,13 +550,15 @@ def scenario_of(region_dir: Path, edits: list[dict]) -> tuple[list, list[dict], 
             if e["reach"] not in river or not any(g.role == "release" for g in region.gauges_for(e["reach"])):
                 out.append({"edit": label, "made": False, "why": f"{e['reach']} is not a river reach with a release gauge"})
                 continue
-            into = [h["to"] for h in region.handoffs if h["from"] == e["reach"] and h["to"] in river and "node" not in h]
-            if into:  # its change would stop at the join: the river below would not see it
-                out.append({"edit": label, "made": False,
-                            "why": f"{e['reach']} joins {into[0]}: carrying a changed release on into another river is not built yet"})
-                continue
+            from .publish import below
+
+            chain, x = [], below(region, e["reach"])
+            while x and x not in chain and len(chain) < 20:  # the rivers it carries on into, at each join (#159)
+                chain.append(x)
+                x = below(region, x)
             releases.append(Release(e["reach"], float(e["flow_m3s"]), stamp(e["from"]), stamp(e["to"]) if e.get("to") else None))
-            out.append({"edit": label, "made": True, "how": f"from {e['from']} to {e.get('to') or 'the end'}, carried down the river"})
+            on = f", and on past the join{'s' if len(chain) > 1 else ''} into {', then '.join(chain)}" if chain else ""
+            out.append({"edit": label, "made": True, "how": f"from {e['from']} to {e.get('to') or 'the end'}, carried down the river{on}"})
         elif e["change"] == "levee-breach":
             label = f"{e['island']}: levee breached at {e['at']}"
             i = isl.get(e["island"])
@@ -504,13 +568,51 @@ def scenario_of(region_dir: Path, edits: list[dict]) -> tuple[list, list[dict], 
             br = i["breach"]
             levels = [val(x) for x in i["levels_m"]] if "levels_m" in i else [val(i["floor_m"])]
             areas = [val(x) for x in i["areas_m2"]] if "areas_m2" in i else [val(i["area_m2"])]
-            breaches.append({"name": f"whatif_{e['island']}", "levels": levels, "areas": areas, "node": int(br["node"]),
-                             "width_m": float(e.get("width_m", val(br["width_m"]))),
-                             "invert_m": float(e.get("invert_m", val(br["invert_m"]))),
-                             "coef": float(val(br["coef"])), "at": stamp(e["at"]), "open_min": int(val(br.get("open_min", 60))),
-                             "centre": {"lon": i["centre"]["lon"], "lat": i["centre"]["lat"]}})
-            out.append({"edit": label, "made": True, "how": f"{i['name']} breached to DSM2 node {br['node']}, on our own solver"})
+            b = {"name": f"whatif_{e['island']}", "levels": levels, "areas": areas, "node": int(br["node"]),
+                 "width_m": float(e.get("width_m", val(br["width_m"]))),
+                 "invert_m": float(e.get("invert_m", val(br["invert_m"]))),
+                 "coef": float(val(br["coef"])), "at": stamp(e["at"]), "open_min": int(val(br.get("open_min", 60))),
+                 "centre": {"lon": i["centre"]["lon"], "lat": i["centre"]["lat"]}}
+            # A breach that widens (#159): the edit's own starting width and minutes, else the island's, if it has them.
+            w0 = e.get("start_width_m", val(br["start_width_m"]) if "start_width_m" in br else None)
+            if w0 is not None:
+                b.update(start_width_m=min(float(w0), b["width_m"]), widen_min=int(e.get("widen_min", val(br.get("widen_min", 180)))))
+            breaches.append(b)
+            widen = f", widening from {b['start_width_m']:g} m over {b['widen_min']} min" if "start_width_m" in b else ""
+            out.append({"edit": label, "made": True, "how": f"{i['name']} breached to DSM2 node {br['node']}{widen}, on our own solver"})
     return releases, breaches, out
+
+
+def river_breaches_of(region_dir: Path, edits: list[dict]) -> tuple[list, list[dict]]:
+    """A specification's river levee breaches (scenario.RiverBreach, #159), each
+    from the region's river_breaches.toml, and each one's outcome."""
+    from .scenario import RiverBreach, river_breaches, stamp
+
+    sites = river_breaches(region_dir)
+    out, made = [], []
+
+    def val(x):
+        return x["value"] if isinstance(x, dict) and "value" in x else x
+
+    for e in edits:
+        if e["change"] != "river-breach":
+            continue
+        label = f"{e['site']}: river levee breached at {e['at']}"
+        s = sites.get(e["site"])
+        if s is None:
+            out.append({"edit": label, "made": False, "why": f"no site {e['site']!r} in the region's river_breaches.toml"})
+            continue
+        fp = s["floodplain"]
+        b = RiverBreach(f"river_{e['site']}", s["reach"], float(val(s["at_m"])), float(val(s["crest_m"])),
+                        float(e.get("width_m", val(s["width_m"]))), float(val(s["coef"])),
+                        tuple(float(val(x)) for x in fp["levels_m"]), tuple(float(val(x)) for x in fp["areas_m2"]),
+                        stamp(e["at"]), s["level"]["gauge"], float(val(s["level"].get("offset_m", 0.0))),
+                        int(val(s.get("open_min", 60))))
+        made.append(b)
+        out.append({"edit": label, "made": True,
+                    "how": f"{s['name']}: {b.width_m:g} m wide at {b.at_m / 1000:.1f} km along {b.reach}, the floodplain a pool; "
+                           "a rough guide: the routing model is not a flood model"})
+    return made, out
 
 
 def run_job(jid: str, jobs: Path = JOBS, data: Path = DATA, code: Path = CODE) -> dict:
@@ -531,6 +633,8 @@ def run_job(jid: str, jobs: Path = JOBS, data: Path = DATA, code: Path = CODE) -
     outcomes, extra = make_edits(region_dir, rid, spec["edits"], kinds)
     releases, breaches, more = scenario_of(region_dir, spec["edits"])
     outcomes += more
+    cut, more = river_breaches_of(region_dir, spec["edits"])
+    outcomes += more
     if not any(o["made"] for o in outcomes):
         raise ValueError("none of the edits could be made: " + "; ".join(f"{o['edit']} ({o['why']})" for o in outcomes))
     store_path = data / "store" / "fdmr.sqlite"
@@ -538,7 +642,7 @@ def run_job(jid: str, jobs: Path = JOBS, data: Path = DATA, code: Path = CODE) -
     cal = data / "calibration" / f"{rid}.json"
     calibration = json.loads(cal.read_text(encoding="utf-8")) if cal.exists() else None
 
-    added = publish.river_changes(region_dir, store, releases, calibration) if releases else []
+    added = publish.river_changes(region_dir, store, releases, calibration, river_breaches=cut) if releases or cut else []
     dsm2 = delta.load(region_dir)
     # The Delta's live inputs a changed gauge's flow feeds: the same series in the store.
     live_inputs = {(f["source"], f["site"], f["parameter"]) for f in (dsm2 or {}).get("live", [])}
@@ -548,10 +652,14 @@ def run_job(jid: str, jobs: Path = JOBS, data: Path = DATA, code: Path = CODE) -
     assumptions = []
     region0 = load_region(region_dir)
     fed = {a.site for a in reaches_delta}
-    for r in sorted({c.reach for c in releases}):
-        sites = {g.site for g in region0.gauges_for(r)}
+    for r in sorted({c.reach for c in releases} | {b.reach for b in cut}):
+        chain, x = [r], publish.below(region0, r)
+        while x and x not in chain:
+            chain.append(x)
+            x = publish.below(region0, x)
+        sites = {g.site for y in chain for g in region0.gauges_for(y)}
         if dsm2 and not sites & fed:
-            assumptions.append(f"{r}'s changed release does not reach the Delta's run: none of its gauges is one of the Delta's inputs")
+            assumptions.append(f"{r}'s change does not reach the Delta's run: none of the gauges below it is one of the Delta's inputs")
     if dsm2 and (breaches or reaches_delta or dsm2_edited or flows):
         from . import scenario
 
@@ -576,7 +684,7 @@ def run_job(jid: str, jobs: Path = JOBS, data: Path = DATA, code: Path = CODE) -
     region = load_region(region_dir)
     cdir = publish.publish(region_dir, store, out, 14, datums=publish.held_datums(region, store), ahead=14,
                            calibration=calibration, extra_reaches=extras,
-                           whatif={"id": jid, "releases": releases, "maths": extra["maths"], "about": about})
+                           whatif={"id": jid, "releases": releases, "river_breaches": cut, "maths": extra["maths"], "about": about})
     publish.prune(out, 1)
     listing(data / "publish" / rid / "whatif", jid, about)
     if os.environ.get("FDMR_WHATIF_KEEP_WORK") != "1":
@@ -619,11 +727,35 @@ def _mark_stopped(jobs: Path) -> None:
                        "(the runner gives way to its cycles), or the runner restarted. Send it again.")
 
 
-def work_once(jobs: Path = JOBS, runner=run_job) -> str | None:
-    """Run the oldest waiting what-if, if any, when no cycle is running and
-    no experiment or other what-if holds the experiments' lock. Returns its id."""
+def spare_turn(jobs: Path = JOBS, code: Path = CODE, now: float | None = None, counters=None) -> str | None:
+    """A turn's sample of the host's use, and, when nothing waits and the
+    host has been quiet, the next menu item queued as a spare-time run (#159). Returns its id."""
+    from . import whatif_menu
+
+    now = time.time() if now is None else now
+    samples = whatif_menu.sample(jobs, now, **({"counters": counters} if counters else {}))
+    settings = whatif_menu.spare_settings(code)
+    if settings is None or queued(jobs) or not whatif_menu.quiet(samples, now, *settings):
+        return None
+    nxt = whatif_menu.next_spare(code, jobs, now, status)
+    if nxt is None:
+        return None
+    region, item = nxt
+    menu = whatif_menu.load(code / "regions" / region)
+    per = whatif_menu.period(now, int(menu.get("period_h", 6)))
+    s = enqueue(whatif_menu.spec(region, menu, item, now), jobs, now, who="spare", menu={"region": region, "item": item, "period": per})
+    print(f"the host has been quiet: {region} {item} queued as a spare-time run", flush=True)
+    return s["id"]
+
+
+def work_once(jobs: Path = JOBS, runner=run_job, code: Path = CODE) -> str | None:
+    """Run the first waiting what-if, if any, when no cycle is running and
+    no experiment or other what-if holds the experiments' lock; with none
+    waiting, a menu item in spare time (`spare_turn`). Returns its id."""
     from .lock import CYCLE_LOCK, EXPERIMENT_LOCK, EXPERIMENT_NICE, held
 
+    with contextlib.suppress(OSError, ValueError):
+        spare_turn(jobs, code)
     waiting = queued(jobs)
     if not waiting:
         # Nothing to start, but one killed from outside must still be marked,
@@ -668,6 +800,7 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--once", action="store_true", help="one job at most, then stop (the timer's way)")
     sub.add_parser("new-key")
     sub.add_parser("list")
+    sub.add_parser("quiet")
     a = ap.parse_args(argv)
     if a.cmd == "serve":
         srv = server(a.host, a.port)
@@ -685,7 +818,19 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "list":
         for p in sorted(JOBS.glob("*/status.json")) if JOBS.exists() else []:
             st = json.loads(p.read_text(encoding="utf-8"))
-            print(f"{st['id']}  {st['status']:8s} {st.get('region', '')}  {st.get('title', '')}")
+            print(f"{st['id']}  {st['status']:8s} {st.get('who', 'owner'):7s} {st.get('region', '')}  {st.get('title', '')}")
+    elif a.cmd == "quiet":  # what the spare-time check reads, to see whether it is the whole host's (#159)
+        from . import whatif_menu
+
+        c0 = whatif_menu.cpu_counters()
+        time.sleep(5)
+        c1 = whatif_menu.cpu_counters()
+        if not (c0 and c1):
+            print("no /proc/stat here")
+            return 1
+        print(f"processors in use over 5 s, as /proc/stat reads here: {(c1[0] - c0[0]) / max(c1[1] - c0[1], 1):.3f} of all "
+              f"(compare with the host's own top or /proc/stat on the host); samples kept in {JOBS / whatif_menu.SAMPLES}; "
+              f"spare-time settings {whatif_menu.spare_settings(CODE)}")
     return 0
 
 

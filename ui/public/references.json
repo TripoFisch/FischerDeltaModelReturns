@@ -1432,8 +1432,33 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 41,
+     "line": 42,
      "text": "ref:dwr_levee_breaks)."
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 61,
+     "text": "that year at 38.0304 N, 121.7614 W (ref:dwr_levee_breaks), matched to"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 108,
+     "text": "(ref:dwr_levee_breaks), matched to Webb by its place."
+    },
+    {
+     "file": "regions/sf-bay-delta/river_breaches.toml",
+     "line": 14,
+     "text": "(ref:dwr_levee_breaks): 35.4 km along the Yuba reach, 0.9 km from its"
+    },
+    {
+     "file": "regions/sf-bay-delta/river_breaches.toml",
+     "line": 19,
+     "text": "at_m = { value = 35391.0, source = \"ref:dwr_levee_breaks\", note = \"the reach's nearest point to DWR's record of the break\" }"
+    },
+    {
+     "file": "tools/validation/breach_sites/README.md",
+     "line": 28,
+     "text": "Breach points: DWR's historic levee breaks (ref:dwr_levee_breaks). Sherman Island 1969, on the San Joaquin side; Webb Tract 1980, by the San Joaquin and Old River. No island is named in the data: matc"
     }
    ]
   },
@@ -1654,6 +1679,11 @@
      "text": "of 2024, 1 September to 30 November, 1.46 m (CDEC BEN hourly, ref:cdec, read"
     },
     {
+     "file": "regions/sf-bay-delta/river_breaches.toml",
+     "line": 30,
+     "text": "85.92 ft over a zero of 2.95 ft NGVD29 (ref:cdec, MRY), so 12.9 ft (3.9 m)"
+    },
+    {
      "file": "regions/sf-bay-delta/river_channels.toml",
      "line": 37,
      "text": "hourly, ref:cdec, read 30 Nov 2026; mean daily low 1.13 m). 3DEP reads water"
@@ -1677,6 +1707,11 @@
      "file": "tools/validation/flooded_ground/check.py",
      "line": 82,
      "text": "\" from CDEC (ref:cdec). Times s since 1970 UTC.\", \"station\": station, \"values\": vals}) + \"\\n\", encoding=\"utf-8\")"
+    },
+    {
+     "file": "tools/validation/hindcasts/prepare_jones2004.py",
+     "line": 9,
+     "text": "and CDEC daily pumping and reservoir releases (ref:cdec). Dates are"
     },
     {
      "file": "tools/validation/solver/README.md",
@@ -1906,9 +1941,34 @@
      "text": "ref:dwr2026dsm2grid), sampled every `step_m`, each sample within `near_m`"
     },
     {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 96,
+     "text": "DWR's node nearest the breach, on the San Joaquin (channels 50 and 51), 286 m from the 1969 break (DWR's grid, ref:dwr2026dsm2grid)."
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 141,
+     "text": "DWR's node nearest the breach, on the San Joaquin (channels 43, 44 and 328), 476 m from the 1980 break (DWR's grid, ref:dwr2026dsm2grid)."
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 187,
+     "text": "DWR's node nearest the breach, on Middle River (channels 149, 150 and 179), 217 m from the levee halfway along the east side (DWR's grid, ref:dwr2026dsm2grid)."
+    },
+    {
      "file": "tools/bank_channels.py",
      "line": 7,
      "text": "(ref:dwr2026dsm2grid). Reads REGION_DIR/banks.toml [esi] and [channels]"
+    },
+    {
+     "file": "tools/validation/breach_sites/README.md",
+     "line": 10,
+     "text": "The network's water:** USGS NHD High Resolution's open water (ref:nhd), the pieces within 50 m of DWR's channel lines (ref:dwr2026dsm2grid; `fdmr_plugins.flooded.network_water`), as the flooded ground"
+    },
+    {
+     "file": "tools/validation/breach_sites/hypsometry.py",
+     "line": 6,
+     "text": "pieces within 50 m of DWR's channel lines (ref:dwr2026dsm2grid,"
     }
    ]
   },
@@ -1936,7 +1996,7 @@
     },
     {
      "file": "python/fdmr_plugins/dsm2/breach.py",
-     "line": 156,
+     "line": 183,
      "text": "Lindsey Slough in ref:dwr2026dsm2input): a reservoir, its area against"
     },
     {
@@ -2001,27 +2061,32 @@
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 296,
+     "line": 300,
      "text": "area_m2 = { value = 2.5e7, source = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 297,
+     "line": 301,
      "text": "floor_m = { value = -4.0, source = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 301,
+     "line": 305,
      "text": "width_m = { value = 100.0, source = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 302,
+     "line": 306,
      "text": "invert_m = { value = -2.0, source = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 303,
+     "line": 307,
+     "text": "coef = { value = 0.4, source = \"ref:dwr2026dsm2input\" }"
+    },
+    {
+     "file": "python/tests/test_whatif.py",
+     "line": 451,
      "text": "coef = { value = 0.4, source = \"ref:dwr2026dsm2input\" }"
     },
     {
@@ -2080,21 +2145,71 @@
      "text": "Delta, each run on DWR's historical inputs (ref:dwr2026dsm2input) once as it"
     },
     {
+     "file": "regions/sf-bay-delta/hindcasts.toml",
+     "line": 7,
+     "text": "DWR's input set (ref:dwr2026dsm2input) holds the Delta's boundary flows"
+    },
+    {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 49,
+     "line": 50,
      "text": "ref:dwr2026dsm2input). Not yet checked against the 2004 flood (DWR's run"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 51,
+     "line": 52,
      "text": "coef = { value = 0.4, source = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 52,
+     "line": 53,
      "text": "open_min = { value = 60, source = \"ref:dwr2026dsm2input\", note = \"as DWR ramps Decker Island's breaches open (120 min there); FDMR's choice of an hour for a failure\" }"
     },
     {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 74,
+     "text": "ref:dwr2026dsm2input), opening over an hour: FDMR's choices, one breach"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 100,
+     "text": "coef = { value = 0.4, source = \"ref:dwr2026dsm2input\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 101,
+     "text": "open_min = { value = 60, source = \"ref:dwr2026dsm2input\", note = \"FDMR's choice, as Jones Tract's\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 120,
+     "text": "ref:dwr2026dsm2input), opening over an hour: FDMR's choices, one breach"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 145,
+     "text": "coef = { value = 0.4, source = \"ref:dwr2026dsm2input\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 146,
+     "text": "open_min = { value = 60, source = \"ref:dwr2026dsm2input\", note = \"FDMR's choice, as Jones Tract's\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 165,
+     "text": "ref:dwr2026dsm2input), opening over an hour: FDMR's choices, one breach"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 191,
+     "text": "coef = { value = 0.4, source = \"ref:dwr2026dsm2input\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 192,
+     "text": "open_min = { value = 60, source = \"ref:dwr2026dsm2input\", note = \"FDMR's choice, as Jones Tract's\" }"
+    },
+    {
      "file": "regions/sf-bay-delta/land.toml",
      "line": 49,
      "text": "water = { lowland = { value = 0.46, unit = \"m/yr\", source = [\"ref:dwr_deltacd\", \"ref:dwr2026dsm2input\"] }, upland = { value = 0.38, unit = \"m/yr\", source = [\"ref:dwr_deltacd\", \"ref:dwr2026dsm2input\"] "
@@ -2103,6 +2218,16 @@
      "file": "regions/sf-bay-delta/land.toml",
      "line": 49,
      "text": "water = { lowland = { value = 0.46, unit = \"m/yr\", source = [\"ref:dwr_deltacd\", \"ref:dwr2026dsm2input\"] }, upland = { value = 0.38, unit = \"m/yr\", source = [\"ref:dwr_deltacd\", \"ref:dwr2026dsm2input\"] "
+    },
+    {
+     "file": "regions/sf-bay-delta/river_breaches.toml",
+     "line": 25,
+     "text": "coef = { value = 0.4, source = \"ref:dwr2026dsm2input\", note = \"DWR's coefficient for its own breached-levee weirs, as the Delta's breaches take it\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/river_breaches.toml",
+     "line": 26,
+     "text": "open_min = { value = 60, source = \"ref:dwr2026dsm2input\", note = \"FDMR's choice, as the islands' breaches\" }"
     },
     {
      "file": "regions/sf-bay-delta/tidal_pools.toml",
@@ -2135,6 +2260,16 @@
      "text": "INPUTS_END = \"2025-01-01\"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)"
     },
     {
+     "file": "tools/validation/hindcasts/README.md",
+     "line": 16,
+     "text": "Its inputs.** DWR's input set (ref:dwr2026dsm2input) holds the boundary flows only from October 2006. For 2004 the run takes DWR's own records where the set has them (Martinez's stage and salinity, th"
+    },
+    {
+     "file": "tools/validation/hindcasts/prepare_jones2004.py",
+     "line": 5,
+     "text": "Delta's boundaries that DWR's input set (ref:dwr2026dsm2input) holds only"
+    },
+    {
      "file": "tools/validation/land_drains/land_salt_191.md",
      "line": 3,
      "text": "Made 30 Nov 2026 from the experiments' fixed-block runs (runner_jobs_15, main 183b13f; `exp124_drains_fixed.tgz`), DWR's DSM2 inputs of 2026-04-16 (ref:dwr2026dsm2input) and DeltaCD at 165022f (ref:dw"
@@ -2153,6 +2288,30 @@
      "file": "tools/validation/survey_wq/historical.py",
      "line": 4,
      "text": "inputs (ref:dwr2026dsm2input) do: this runs the Delta reach on them, as the"
+    }
+   ]
+  },
+  {
+   "key": "dwr_dayflow",
+   "authors": "California Department of Water Resources",
+   "year": 2026,
+   "title": "Dayflow: daily estimates of the Delta's inflows, exports and outflow",
+   "kind": "data",
+   "in": "California Natural Resources Agency Open Data",
+   "url": "https://data.cnra.ca.gov/dataset/dayflow",
+   "note": "DWR's daily Delta hydrology from 1929, built from the same gauges (Sacramento at Freeport, Yolo Bypass, eastside streams, San Joaquin at Vernalis, the pumping plants). Named as the pattern the 2004 hindcast's boundary flows follow (#158); its files could not be fetched on 1 Dec 2026 (the portal answered 500 to every download).",
+   "checked": "Dataset listing read, 1 Dec 2026; files not read",
+   "citation": "California Department of Water Resources (2026). Dayflow: daily estimates of the Delta's inflows, exports and outflow. California Natural Resources Agency Open Data. https://data.cnra.ca.gov/dataset/dayflow",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/hindcasts.toml",
+     "line": 14,
+     "text": "ref:dwr_dayflow), from `boundary` (tools/validation/hindcasts/"
+    },
+    {
+     "file": "tools/validation/hindcasts/prepare_jones2004.py",
+     "line": 8,
+     "text": "Dayflow is built from (ref:dwr_dayflow): USGS daily means (ref:usgs_nwis)"
     }
    ]
   },
@@ -2388,49 +2547,109 @@
    "citation": "California Department of Water Resources, Division of Environmental Services (2009). Jones Tract Flood Water Quality Investigations. California Department of Water Resources, Sacramento. https://emp.baydeltalive.com/assets/eec462358f80cc8d9910bfda974fa6f4/application/pdf/JonesTractFloodWaterQuality.pdf",
    "used": [
     {
+     "file": "regions/sf-bay-delta/hindcasts.toml",
+     "line": 43,
+     "text": "ref:dwr2009jonestract p. iii, p. 1-4: 150-200 thousand acre-feet, in about three days."
+    },
+    {
+     "file": "regions/sf-bay-delta/hindcasts.toml",
+     "line": 46,
+     "text": "ref:dwr2009jonestract p. 1-4: about 1 ft of tide inside once full (0.30 m)."
+    },
+    {
+     "file": "regions/sf-bay-delta/hindcasts.toml",
+     "line": 50,
+     "text": "ref:dwr2009jonestract pp. 1-4 to 1-5, Figs. 1.10-1.12: the tides' drop as the island filled."
+    },
+    {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 15,
+     "line": 16,
      "text": "(ref:dwr2009jonestract, pp. 1-1 to 1-2). They are one basin here, as in"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 18,
+     "line": 19,
      "text": "(Upper 6,200, Lower 5,800; ref:dwr2009jonestract p. 1-2); it took in about"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 25,
+     "line": 26,
      "text": "three days and about 1 ft (ref:dwr2009jonestract p. 1-4). Its first day's"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 28,
+     "line": 29,
      "text": "on the San Joaquin, ref:dwr2009jonestract p. 1-5). A whole-Delta hindcast of"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 32,
+     "line": 33,
      "text": "area_m2 = { value = 48_562_471.0, source = \"ref:dwr2009jonestract\", note = \"12,000 acres\" }"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 36,
+     "line": 37,
      "text": "centre = { lon = -121.496, lat = 37.939, source = \"ref:dwr2009jonestract\", note = \"between the two tracts, either side of the railroad embankment (p. 1-2)\" }"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 43,
+     "line": 44,
      "text": "width_m = { value = 91.44, source = \"ref:dwr2009jonestract\", note = \"the 300-foot breach (p. iii, pp. 1-1, 1-6)\" }"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 44,
+     "line": 45,
      "text": "The breach scoured a hole 50 ft deep in its middle (ref:dwr2009jonestract,"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 46,
+     "line": 47,
      "text": "invert_m = { value = -3.593, source = \"ref:dwr2009jonestract\", note = \"at the island's floor: the breach scoured below it (p. 1-6)\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 72,
+     "text": "wide (91.44 m, the 2004 breach, ref:dwr2009jonestract), its bottom at the"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 98,
+     "text": "width_m = { value = 91.44, source = \"ref:dwr2009jonestract\", note = \"FDMR's choice: as Jones Tract's 300-foot breach; none sourced for this island\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 118,
+     "text": "wide (91.44 m, the 2004 breach, ref:dwr2009jonestract), its bottom at the"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 143,
+     "text": "width_m = { value = 91.44, source = \"ref:dwr2009jonestract\", note = \"FDMR's choice: as Jones Tract's 300-foot breach; none sourced for this island\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 163,
+     "text": "wide (91.44 m, the 2004 breach, ref:dwr2009jonestract), its bottom at the"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 189,
+     "text": "width_m = { value = 91.44, source = \"ref:dwr2009jonestract\", note = \"FDMR's choice: as Jones Tract's 300-foot breach; none sourced for this island\" }"
+    },
+    {
+     "file": "tools/validation/hindcasts/README.md",
+     "line": 8,
+     "text": "the island's fill: 150-200 thousand acre-feet in about three days (ref:dwr2009jonestract);"
+    },
+    {
+     "file": "tools/validation/hindcasts/README.md",
+     "line": 11,
+     "text": "the tides' drop at Rough and Ready Island, Antioch and Bacon Island as it filled (Figs. 1.10-1.12 of ref:dwr2009jonestract);"
+    },
+    {
+     "file": "tools/validation/hindcasts/prepare_jones2004.py",
+     "line": 13,
+     "text": "report of the flood shows (ref:dwr2009jonestract, Figs. 1.8 to 1.12): VIC,"
     }
    ]
   },
@@ -3573,6 +3792,39 @@
    ]
   },
   {
+   "key": "paterno2003",
+   "authors": "Court of Appeal of California, Third Appellate District",
+   "year": 2003,
+   "title": "Paterno v. State of California, C040553",
+   "kind": "report",
+   "url": "https://cases.justia.com/california/court-of-appeal/c040553.pdf",
+   "note": "The Yuba River's south levee at Linda failed on 20 February 1986, between the Southern Pacific railroad and the E Street bridge, carrying about 63,000 cfs (p. 47), at about 74.3 ft (US Engineer Datum), below the 76 ft it had held and the 80 ft it was designed for (p. 8); the 150-foot gap let roughly 20,000 acre-feet onto some 7,000 acres of Reclamation District 784 (p. 9). The river breach what-if's site (#159).",
+   "checked": "Figures read from the opinion by the #159 session's research, 1 Dec 2026",
+   "citation": "Court of Appeal of California, Third Appellate District (2003). Paterno v. State of California, C040553. https://cases.justia.com/california/court-of-appeal/c040553.pdf",
+   "used": [
+    {
+     "file": "python/tests/test_whatif.py",
+     "line": 515,
+     "text": "assert b.width_m == pytest.approx(150 * 0.3048)  # the 1986 gap (ref:paterno2003)"
+    },
+    {
+     "file": "regions/sf-bay-delta/river_breaches.toml",
+     "line": 12,
+     "text": "7,000 acres of Reclamation District 784 (ref:paterno2003, pp. 8-9, 47)."
+    },
+    {
+     "file": "regions/sf-bay-delta/river_breaches.toml",
+     "line": 24,
+     "text": "width_m = { value = 45.72, source = \"ref:paterno2003\", note = \"the 150-foot gap (p. 9)\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/river_breaches.toml",
+     "line": 29,
+     "text": "Engineer Datum) at its peak (ref:paterno2003, p. 8) while the gauge read"
+    }
+   ]
+  },
+  {
    "key": "csanady1982",
    "authors": "Csanady, G. T.",
    "year": 1982,
@@ -3857,6 +4109,69 @@
      "file": "tools/validation/solver/README.md",
      "line": 493,
      "text": "HYDRO's reaches.** HYDRO integrates each reach's continuity and momentum at quadrature points (FOURPT's method, ref:delong1997fourpt; DSM2's hydrolib/floweq1d.f90, ref:dsm2). It always uses three (com"
+    }
+   ]
+  },
+  {
+   "key": "dsc2023sherman",
+   "authors": "Delta Stewardship Council",
+   "year": 2023,
+   "title": "Sherman Island Information Sheet",
+   "kind": "report",
+   "in": "Council meeting of 23 March 2023, item 9, attachment 1",
+   "url": "https://www.deltacouncil.ca.gov/pdf/council-meeting/meeting-materials/2023-03-23-item-9-attachment-1-information-sheet.pdf",
+   "note": "Sherman Island: 10,000 acres, 0 to -23 ft below sea level, bounded by the Sacramento, the San Joaquin and Threemile Slough (#157).",
+   "checked": "Read by the #130 session's research, 29 Nov 2026; not re-read",
+   "citation": "Delta Stewardship Council (2023). Sherman Island Information Sheet. Council meeting of 23 March 2023, item 9, attachment 1. https://www.deltacouncil.ca.gov/pdf/council-meeting/meeting-materials/2023-03-23-item-9-attachment-1-information-sheet.pdf",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 58,
+     "text": "Joaquin on its south, Threemile Slough on its east (ref:dsc2023sherman)."
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 59,
+     "text": "10,000 acres (ref:dsc2023sherman). It flooded in January 1969 from a break on"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 82,
+     "text": "area_m2 = { value = 40144218.0, source = \"ref:usgs3dep_image\", note = \"below +1 m NAVD88; 10,000 acres published (ref:dsc2023sherman)\" }"
+    },
+    {
+     "file": "tools/validation/breach_sites/README.md",
+     "line": 30,
+     "text": "Acreages: Sherman Island 10,000 acres (ref:dsc2023sherman). Webb Tract 5,498 acres (ref:dsc2025webb). Bacon Island about 5,625 acres (ref:sjlafco_rd2028)."
+    }
+   ]
+  },
+  {
+   "key": "dsc2025webb",
+   "authors": "Delta Stewardship Council",
+   "year": 2025,
+   "title": "Metropolitan Water District of Southern California Webb Tract Wetland Restoration Project",
+   "kind": "report",
+   "in": "Council meeting of 28 August 2025, item 9",
+   "url": "https://www.deltacouncil.ca.gov/pdf/council-meeting/meeting-materials/2025-08-28-item-9-metro-water-district-of-southern-california-webb-tract-wetland.pdf",
+   "note": "The 5,498-acre island of Webb Tract (p. 1) (#157).",
+   "checked": "Read by the #130 session's research, 29 Nov 2026; not re-read",
+   "citation": "Delta Stewardship Council (2025). Metropolitan Water District of Southern California Webb Tract Wetland Restoration Project. Council meeting of 28 August 2025, item 9. https://www.deltacouncil.ca.gov/pdf/council-meeting/meeting-materials/2025-08-28-item-9-metro-water-district-of-southern-california-webb-tract-wetland.pdf",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 105,
+     "text": "(ref:dsc2025webb). It flooded on 18 January 1980 with Holland Tract"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 127,
+     "text": "area_m2 = { value = 21664020.0, source = \"ref:usgs3dep_image\", note = \"below +1 m NAVD88; 5,498 acres published (ref:dsc2025webb)\" }"
+    },
+    {
+     "file": "tools/validation/breach_sites/README.md",
+     "line": 30,
+     "text": "Acreages: Sherman Island 10,000 acres (ref:dsc2023sherman). Webb Tract 5,498 acres (ref:dsc2025webb). Bacon Island about 5,625 acres (ref:sjlafco_rd2028)."
     }
    ]
   },
@@ -6885,7 +7200,7 @@
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 197,
+     "line": 198,
      "text": "\"at\": \"reaches[id=river].bed_slope\", \"sources\": [\"ref:nhdplus\"], \"published\": 1, \"to\": 0.0005},"
     },
     {
@@ -7222,6 +7537,30 @@
    ]
   },
   {
+   "key": "mierzwa2005cwemf",
+   "authors": "Mierzwa, M.",
+   "year": 2005,
+   "title": "The Impact of Jones Tract 2004 Flooding and Pump Out on Urban Drinking Water Supplies: As Simulated by DSM2",
+   "kind": "report",
+   "in": "California Water and Environmental Modeling Forum, Asilomar, March 2005",
+   "url": "https://www.cwemf.org/Asilomar/DSM2JonesTrPumpOutSim.pdf",
+   "note": "DWR's DSM2 run of the 2004 flood, as presented: its daily mean inflow through the breach from 3 to 9 June 2004 (31,600, 26,800, 20,000, 12,600, 6,300, 2,000 and -400 cfs, slide 12; model output, not measured) and its storage, 174 to 193 thousand acre-feet in June (slide 21). The hindcast's reported figures (#158).",
+   "checked": "Figures read from the slides by the #130 session's research, 29 Nov 2026; not re-read",
+   "citation": "Mierzwa, M. (2005). The Impact of Jones Tract 2004 Flooding and Pump Out on Urban Drinking Water Supplies: As Simulated by DSM2. California Water and Environmental Modeling Forum, Asilomar, March 2005. https://www.cwemf.org/Asilomar/DSM2JonesTrPumpOutSim.pdf",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/hindcasts.toml",
+     "line": 48,
+     "text": "ref:mierzwa2005cwemf (slide 12): DSM2's daily mean inflow, 3 to 9 June, cfs. Model output, not measured."
+    },
+    {
+     "file": "tools/validation/hindcasts/README.md",
+     "line": 9,
+     "text": "DWR's own DSM2 run's daily inflow, 31,600 cfs on the first day (ref:mierzwa2005cwemf);"
+    }
+   ]
+  },
+  {
    "key": "mierzwa2005jones",
    "authors": "Mierzwa, M., and Suits, B.",
    "year": 2005,
@@ -7235,37 +7574,42 @@
    "used": [
     {
      "file": "python/tests/test_whatif.py",
-     "line": 323,
+     "line": 327,
      "text": "assert \"whatif_jones_tract  522.72\" in grid  # million ft2, as DWR's run took it (ref:mierzwa2005jones)"
     },
     {
+     "file": "regions/sf-bay-delta/hindcasts.toml",
+     "line": 26,
+     "text": "breach_at = \"2004-06-03T14:51Z\"  # 06:51 PST, as DWR's run (ref:mierzwa2005jones, Table 3.1); 07:50 PDT reported"
+    },
+    {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 16,
+     "line": 17,
      "text": "DWR's DSM2 run of the flood (ref:mierzwa2005jones, Fig. 3.3: one reservoir,"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 22,
+     "line": 23,
      "text": "Middle River's tide in June 2004 (-1 to 4 ft NGVD, ref:mierzwa2005jones"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 26,
+     "line": 27,
      "text": "inflow, 49,000 cfs, is above DWR's run's 31,600 (ref:mierzwa2005jones): a"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 33,
+     "line": 34,
      "text": "14.0 ft NGVD29 (ref:mierzwa2005jones) = -4.267 m; NCAT's shift at the"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 35,
+     "line": 36,
      "text": "floor_m = { value = -3.593, source = \"ref:mierzwa2005jones\", note = \"-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat\" }"
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 39,
+     "line": 40,
      "text": "DWR's node for the breach (ref:mierzwa2005jones); in the published grid it"
     }
    ]
@@ -7874,12 +8218,12 @@
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 34,
+     "line": 35,
      "text": "tract's middle (37.939 N, 121.496 W) is +0.674 m (ref:ngs_ncat, 29 Nov 2026)."
     },
     {
      "file": "regions/sf-bay-delta/islands.toml",
-     "line": 35,
+     "line": 36,
      "text": "floor_m = { value = -3.593, source = \"ref:mierzwa2005jones\", note = \"-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat\" }"
     }
    ]
@@ -10113,6 +10457,35 @@
    ]
   },
   {
+   "key": "roos_floods",
+   "authors": "Roos, M.",
+   "year": 2005,
+   "title": "A Half Century of Watching California Floods",
+   "kind": "report",
+   "in": "Water Education Foundation (reprint, undated, after 2004)",
+   "url": "https://www.watereducation.org/sites/main/files/file-attachments/nature_rules_50_flood_history_of_ca.pdf",
+   "note": "Sherman Island flooded in January 1969 from a break on its south side; Webb Tract and Holland Tract flooded on 18 January 1980 (#157).",
+   "checked": "Read by the #130 session's research, 29 Nov 2026; not re-read",
+   "citation": "Roos, M. (2005). A Half Century of Watching California Floods. Water Education Foundation (reprint, undated, after 2004). https://www.watereducation.org/sites/main/files/file-attachments/nature_rules_50_flood_history_of_ca.pdf",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 60,
+     "text": "its south side (ref:roos_floods); DWR's record of historic breaks has one"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 106,
+     "text": "(ref:roos_floods); DWR's record has a break that year at 38.0832 N,"
+    },
+    {
+     "file": "tools/validation/breach_sites/README.md",
+     "line": 28,
+     "text": "Breach points: DWR's historic levee breaks (ref:dwr_levee_breaks). Sherman Island 1969, on the San Joaquin side; Webb Tract 1980, by the San Joaquin and Old River. No island is named in the data: matc"
+    }
+   ]
+  },
+  {
    "key": "rossman2016",
    "authors": "Rossman, L. A., and Huber, W. C.",
    "year": 2016,
@@ -10143,6 +10516,34 @@
      "file": "substances/substances.toml",
      "line": 213,
      "text": "mg_l = { value = 25.0, source = \"ref:rossman2016\" }"
+    }
+   ]
+  },
+  {
+   "key": "sjlafco_rd2028",
+   "authors": "San Joaquin Local Agency Formation Commission",
+   "year": 2026,
+   "title": "Reclamation District #2028 Bacon Island",
+   "kind": "web",
+   "url": "https://sjclafco.specialdistrict.org/reclamation-district-2028-bacon-island",
+   "note": "Bacon Island's reclamation district: an area of about 5,625 acres (#157).",
+   "checked": "Read by the #130 session's research, 29 Nov 2026; not re-read",
+   "citation": "San Joaquin Local Agency Formation Commission (2026). Reclamation District #2028 Bacon Island. https://sjclafco.specialdistrict.org/reclamation-district-2028-bacon-island",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 151,
+     "text": "reclamation district's (ref:sjlafco_rd2028). No source ranks a breach site:"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 173,
+     "text": "area_m2 = { value = 22020907.0, source = \"ref:usgs3dep_image\", note = \"below +1 m NAVD88; about 5,625 acres published (ref:sjlafco_rd2028)\" }"
+    },
+    {
+     "file": "tools/validation/breach_sites/README.md",
+     "line": 30,
+     "text": "Acreages: Sherman Island 10,000 acres (ref:dsc2023sherman). Webb Tract 5,498 acres (ref:dsc2025webb). Bacon Island about 5,625 acres (ref:sjlafco_rd2028)."
     }
    ]
   },
@@ -10639,6 +11040,34 @@
      "file": "regions/sf-bay-delta/dsm2.toml",
      "line": 252,
      "text": "water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the"
+    }
+   ]
+  },
+  {
+   "key": "swrcb2001d1643",
+   "authors": "State Water Resources Control Board",
+   "year": 2001,
+   "title": "Decision 1643: Delta Wetlands Properties (Webb Tract and Bacon Island)",
+   "kind": "report",
+   "url": "https://www.waterboards.ca.gov/waterrights/board_decisions/adopted_orders/decisions/d1600_d1649/wrd1643.pdf",
+   "note": "Webb Tract's and Bacon Island's bounding channels and levee corners (Order 5.a), and their storage as reservoirs filled to +6 ft msl: Webb 106,900-131,000 acre-feet, Bacon 110,570-129,000 (Table 1A) (#157).",
+   "checked": "Read by the #130 session's research, 29 Nov 2026; not re-read",
+   "citation": "State Water Resources Control Board (2001). Decision 1643: Delta Wetlands Properties (Webb Tract and Bacon Island). https://www.waterboards.ca.gov/waterrights/board_decisions/adopted_orders/decisions/d1600_d1649/wrd1643.pdf",
+   "used": [
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 104,
+     "text": "on its north, Old River on its east (ref:swrcb2001d1643). 5,498 acres"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 150,
+     "text": "Connection Slough on its north (ref:swrcb2001d1643). About 5,625 acres, its"
+    },
+    {
+     "file": "tools/validation/breach_sites/README.md",
+     "line": 29,
+     "text": "Bacon Island: no break recorded on Middle River. The point is on its east levee, midway in latitude between the corners in SWRCB Decision 1643 (ref:swrcb2001d1643)."
     }
    ]
   },
@@ -11214,6 +11643,16 @@
      "text": "or the NHD waterbody holding a point (ref:nhd). The tool prints each one's"
     },
     {
+     "file": "tools/validation/breach_sites/README.md",
+     "line": 10,
+     "text": "The network's water:** USGS NHD High Resolution's open water (ref:nhd), the pieces within 50 m of DWR's channel lines (ref:dwr2026dsm2grid; `fdmr_plugins.flooded.network_water`), as the flooded ground"
+    },
+    {
+     "file": "tools/validation/breach_sites/hypsometry.py",
+     "line": 5,
+     "text": "3.3 m), the network's water from USGS NHD High Resolution (ref:nhd), the"
+    },
+    {
      "file": "tools/validation/flooded_ground/README.md",
      "line": 22,
      "text": "The network's water (#164):** the open water USGS NHD High Resolution draws as outlines (ref:nhd; rivers, canals, bays, lakes, reservoirs; not its inundation areas or marshes), the pieces of it lying "
@@ -11426,14 +11865,132 @@
      "text": "f\"line's {start:.0f} m to node {river['node']}, from USGS 3DEP (ref:usgs3dep_image): at each level the ground \""
     },
     {
+     "file": "python/tests/test_whatif.py",
+     "line": 448,
+     "text": "at_m = { value = 20000.0, source = \"ref:usgs3dep_image\" }"
+    },
+    {
+     "file": "python/tests/test_whatif.py",
+     "line": 449,
+     "text": "crest_m = { value = 30.0, source = \"ref:usgs3dep_image\" }"
+    },
+    {
+     "file": "python/tests/test_whatif.py",
+     "line": 450,
+     "text": "width_m = { value = 90.0, source = \"ref:usgs3dep_image\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 64,
+     "text": "Its area against level: 3DEP's bare earth (ref:usgs3dep_image, about 3.3 m"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 82,
+     "text": "area_m2 = { value = 40144218.0, source = \"ref:usgs3dep_image\", note = \"below +1 m NAVD88; 10,000 acres published (ref:dsc2023sherman)\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 83,
+     "text": "floor_m = { value = -5.67, source = \"ref:usgs3dep_image\", note = \"the 1st percentile of its ground; mean -3.2 m\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 99,
+     "text": "invert_m = { value = -5.67, source = \"ref:usgs3dep_image\", note = \"at the island's floor, as Jones Tract's\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 110,
+     "text": "Its area against level: 3DEP's bare earth (ref:usgs3dep_image, about 3.3 m"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 127,
+     "text": "area_m2 = { value = 21664020.0, source = \"ref:usgs3dep_image\", note = \"below +1 m NAVD88; 5,498 acres published (ref:dsc2025webb)\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 128,
+     "text": "floor_m = { value = -5.93, source = \"ref:usgs3dep_image\", note = \"the 1st percentile of its ground; mean -4.41 m\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 144,
+     "text": "invert_m = { value = -5.93, source = \"ref:usgs3dep_image\", note = \"at the island's floor, as Jones Tract's\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 155,
+     "text": "Its area against level: 3DEP's bare earth (ref:usgs3dep_image, about 3.3 m"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 173,
+     "text": "area_m2 = { value = 22020907.0, source = \"ref:usgs3dep_image\", note = \"below +1 m NAVD88; about 5,625 acres published (ref:sjlafco_rd2028)\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 174,
+     "text": "floor_m = { value = -5.68, source = \"ref:usgs3dep_image\", note = \"the 1st percentile of its ground; mean -4.25 m\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 190,
+     "text": "invert_m = { value = -5.68, source = \"ref:usgs3dep_image\", note = \"at the island's floor, as Jones Tract's\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/river_breaches.toml",
+     "line": 20,
+     "text": "Its bottom: the levee's landside toe today, 19.6 m (3DEP, ref:usgs3dep_image;"
+    },
+    {
+     "file": "regions/sf-bay-delta/river_breaches.toml",
+     "line": 23,
+     "text": "crest_m = { value = 19.6, source = \"ref:usgs3dep_image\", note = \"the levee's landside toe at the break, today\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/river_breaches.toml",
+     "line": 39,
+     "text": "ref:usgs3dep_image, about 3.3 m cells, the ground joined to a seed on the"
+    },
+    {
      "file": "regions/sf-bay-delta/tidal_pools.toml",
      "line": 26,
      "text": "(ref:usgs3dep_image, lidar flown January 2018, when the tract was dry"
     },
     {
+     "file": "tools/validation/breach_sites/README.md",
+     "line": 9,
+     "text": "The ground:** USGS 3DEP's bare earth (ref:usgs3dep_image), on cells of about 3.3 m (`fdmr_runner.ground_build.ground_grid`). Metres on NAVD88."
+    },
+    {
+     "file": "tools/validation/breach_sites/hypsometry.py",
+     "line": 4,
+     "text": "(ref:usgs3dep_image, fdmr_runner.ground_build.ground_grid, cells of about"
+    },
+    {
      "file": "tools/validation/flooded_ground/README.md",
      "line": 21,
      "text": "The ground:** USGS 3DEP's bare earth (ref:usgs3dep_image) on cells of about 3.3 m (`ground_build.CELL_DEG`). A levee's crest is a few metres wide: on 11 m cells four of New Hope Tract's crests read 0."
+    }
+   ]
+  },
+  {
+   "key": "usgs_nwis",
+   "authors": "U.S. Geological Survey",
+   "year": 2026,
+   "title": "National Water Information System: daily values web service",
+   "kind": "data",
+   "url": "https://waterservices.usgs.gov/nwis/dv/",
+   "note": "Daily mean discharge (00060) at Freeport (11447650), Vernalis (11303500), the Yolo Bypass near Woodland (11453000) and the Cosumnes at Michigan Bar (11335000), December 2003 to July 2004: the 2004 hindcast's boundary flows (#158).",
+   "checked": "Read by tools/validation/hindcasts/prepare_jones2004.py, 1 Dec 2026",
+   "citation": "U.S. Geological Survey (2026). National Water Information System: daily values web service. https://waterservices.usgs.gov/nwis/dv/",
+   "used": [
+    {
+     "file": "tools/validation/hindcasts/prepare_jones2004.py",
+     "line": 8,
+     "text": "Dayflow is built from (ref:dwr_dayflow): USGS daily means (ref:usgs_nwis)"
     }
    ]
   },
@@ -11630,6 +12187,21 @@
    "checked": "Read 29 Nov 2026",
    "citation": "U.S. Geological Survey and U.S. Board on Geographic Names (2026). Geographic Names Information System (GNIS): domestic names, California. https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_CA_Text.zip",
    "used": [
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 93,
+     "text": "centre = { lon = -121.756, lat = 38.053, source = \"ref:usgs_gnis\", note = \"between its GNIS label points\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 138,
+     "text": "centre = { lon = -121.621, lat = 38.076, source = \"ref:usgs_gnis\", note = \"between its GNIS label points\" }"
+    },
+    {
+     "file": "regions/sf-bay-delta/islands.toml",
+     "line": 184,
+     "text": "centre = { lon = -121.548, lat = 37.989, source = \"ref:usgs_gnis\", note = \"between its GNIS label points\" }"
+    },
     {
      "file": "regions/sf-bay-delta/spills.toml",
      "line": 11,

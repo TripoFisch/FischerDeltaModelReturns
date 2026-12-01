@@ -56,6 +56,12 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
   - **Nitrification of a sewage's ammonia.** Old: 0.75/d, the middle of Bowie et al.'s river range. New: 0.16/d at 20 °C, from Parker et al. 2012's measurement in the Sacramento below the Sacramento Regional plant (0.10/d at 14.2 °C). Ammonia's half-life goes from 0.9 to 4.3 days.
   - **Faecal coliform in raw sewage.** Old: 10⁵ per 100 mL, the middle of a textbook range. New: 10⁶ per 100 mL, as measured in untreated sewage at six plants in Arizona, California and Florida (Harwood et al. 2005).
 - **Rates along the path** (#137). Old: every substance's rates were fixed by the water where it was released. New: each rate is worked out again from the water around each parcel as it moves, in the rivers, the Delta and the Bay, and held as before where that water isn't known. Bacteria also die faster in sunlight (clear sky, dimmed by the water's mud; in the Delta channels, where the mud is known), and an oil's emulsion takes up water by Mackay's law (taken as calm where no wind is known).
+- **What-ifs: a changed release on a joining river** (#159):
+  - Old: a changed release on a reach that joins another river (the American, the Feather, the Yuba, the Bear) was refused; only the Sacramento from Keswick, whose last gauge is the Delta's input, could be changed.
+  - New: the change is carried past the reach's last gauge to its mouth at the wave's speed, then taken at every gauge of the river it joins below the join, at that river's own wave speed, and on down to the Delta's input at Freeport. The editor offers every reach with a release gauge.
+- **What-ifs: spare-time runs** (#159, built and switched off, `[spare] enabled = false`, until the owner agrees to the runner's extra load):
+  - Old: the runner ran only what-ifs the owner sent.
+  - New, when switched on: when nothing waits, no cycle runs and the host has been quiet (under a quarter of its processors in use for 30 minutes), the runner works through the Bay-Delta's what-if menu (three Keswick releases, a raised Nimbus release, the island breaches), one item per 6-hourly period. The owner's what-ifs still come first. Visitors see the results in the viewer's new "What-ifs" group, but cannot start a run (`visitors_may_ask = false`, by the owner's #131 decision).
 
 - **The Kier's flood opening** (#195):
   - Old: the Haringvliet sluices stood ajar on the flood at the Kierbesluit table's area whenever Lobith passed 1500 m³/s, and the network carried far too much salt behind them. Stellendam's median was 7977 mg/L against 758 measured, 7–21 March 2026.
@@ -89,6 +95,8 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
 - **More Rhine-Meuse checks**, all held out of every fit (#195):
   - Kier 1, 3 and 4 and Middelharnis's buoy on the Kier's salt limit;
   - the Western Scheldt's levels at Terneuzen, Hansweert, Ossenisse and Baalhoek, and its chloride at Ossenisse and Terneuzen.
+- **What-ifs** (#157-#159): a breach can widen from a starting width over set minutes, and close at a set time (for hindcasts); a river levee breach (`river-breach`, a rough guide: a sink on the river with the floodplain as a pool); one run of each menu item per period, shared by whoever asks. The breach sites from #157 are listed in islands.toml.
+- **A hindcast of the 2004 Jones Tract flood** (#158): DWR's historical study run through June 2004 with DWR's own flood switched off and our breach in its place at several weir coefficients, scored against the island's reported fill, DWR's DSM2 inflows, the tide inside and the tides' drop and salinity at five CDEC stations (runner job pending).
 
 ## Fixed
 

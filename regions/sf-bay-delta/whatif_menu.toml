@@ -1,0 +1,89 @@
+# The visitors' what-if menu (#159; specification 3.7 and 7.6;
+# fdmr_runner.whatif_menu). Data only. Each item is a what-if made when it
+# is run: its changed release or its breach from the start of the current
+# 6-hourly period. One run per item per period, shared by whoever asks;
+# kept until the period ends.
+#
+# The release levels are FDMR's choice, to show the range: a low Keswick
+# release, 3,250 cfs (92 m3/s), a high summer release, 15,000 cfs
+# (425 m3/s), and a flood release, 50,000 cfs (1,416 m3/s); and a raised
+# American release at Nimbus, 8,000 cfs (227 m3/s), which carries on past
+# its mouth into the Sacramento (#159).
+# Each holds for three days. Each breach is its site's own standard breach
+# (islands.toml) opening at the period's start.
+
+period_h = 6
+# By the owner's decision (#131) the public puts no load on the runner: a
+# visitor sees the runs made in spare time and cannot start one. The owner's
+# key can ask for any item.
+visitors_may_ask = false
+note = "What-ifs run on the model runner in its spare time, a few minutes each; a run is kept until the next 6-hourly cycle."
+
+[spare]
+enabled = false  # off until the owner agrees to the runner's extra load (1 Dec 2026)
+# The whole host's processors less than a quarter in use for 30 minutes
+# (specification 7.6, "to start with"): adjusted by hand.
+busy_below = 0.25
+quiet_min = 30
+
+[[item]]
+id = "keswick-3250"
+title = "Keswick release 3,250 cfs for three days"
+change = "dam-release"
+reach = "river"
+flow_m3s = 92.0
+hours = 72
+
+[[item]]
+id = "keswick-15000"
+title = "Keswick release 15,000 cfs for three days"
+change = "dam-release"
+reach = "river"
+flow_m3s = 424.8
+hours = 72
+
+[[item]]
+id = "keswick-50000"
+title = "Keswick release 50,000 cfs for three days"
+change = "dam-release"
+reach = "river"
+flow_m3s = 1415.8
+hours = 72
+
+[[item]]
+id = "nimbus-8000"
+title = "American River release 8,000 cfs at Nimbus for three days"
+change = "dam-release"
+reach = "american"
+flow_m3s = 226.5
+hours = 72
+
+[[item]]
+id = "breach-jones-tract"
+title = "Jones Tract levee breach, opening now"
+change = "levee-breach"
+island = "jones_tract"
+
+[[item]]
+id = "breach-sherman-island"
+title = "Sherman Island levee breach, opening now"
+change = "levee-breach"
+island = "sherman_island"
+
+[[item]]
+id = "breach-webb-tract"
+title = "Webb Tract levee breach, opening now"
+change = "levee-breach"
+island = "webb_tract"
+
+[[item]]
+id = "breach-bacon-island"
+title = "Bacon Island levee breach, opening now"
+change = "levee-breach"
+island = "bacon_island"
+
+[[item]]
+id = "river-breach-linda"
+title = "Yuba River levee breach at Linda, opening now (a rough guide)"
+change = "river-breach"
+site = "linda_1986"

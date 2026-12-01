@@ -2824,6 +2824,92 @@ url = "https://catalog.data.gov/dataset/i12-levee-breaks-historic"
 note = "Points where Delta levees have failed, with the year: the 2004 Jones Tract break at 37.92185 N, 121.51842 W (#130)."
 checked = "Feature read from DWR's map service by the #130 session's research, 29 Nov 2026; not re-read"
 
+[mierzwa2005cwemf]
+authors = "Mierzwa, M."
+year = 2005
+title = "The Impact of Jones Tract 2004 Flooding and Pump Out on Urban Drinking Water Supplies: As Simulated by DSM2"
+kind = "report"
+in = "California Water and Environmental Modeling Forum, Asilomar, March 2005"
+url = "https://www.cwemf.org/Asilomar/DSM2JonesTrPumpOutSim.pdf"
+note = "DWR's DSM2 run of the 2004 flood, as presented: its daily mean inflow through the breach from 3 to 9 June 2004 (31,600, 26,800, 20,000, 12,600, 6,300, 2,000 and -400 cfs, slide 12; model output, not measured) and its storage, 174 to 193 thousand acre-feet in June (slide 21). The hindcast's reported figures (#158)."
+checked = "Figures read from the slides by the #130 session's research, 29 Nov 2026; not re-read"
+
+[paterno2003]
+authors = "Court of Appeal of California, Third Appellate District"
+year = 2003
+title = "Paterno v. State of California, C040553"
+kind = "report"
+url = "https://cases.justia.com/california/court-of-appeal/c040553.pdf"
+note = "The Yuba River's south levee at Linda failed on 20 February 1986, between the Southern Pacific railroad and the E Street bridge, carrying about 63,000 cfs (p. 47), at about 74.3 ft (US Engineer Datum), below the 76 ft it had held and the 80 ft it was designed for (p. 8); the 150-foot gap let roughly 20,000 acre-feet onto some 7,000 acres of Reclamation District 784 (p. 9). The river breach what-if's site (#159)."
+checked = "Figures read from the opinion by the #159 session's research, 1 Dec 2026"
+
+[dsc2023sherman]
+authors = "Delta Stewardship Council"
+year = 2023
+title = "Sherman Island Information Sheet"
+kind = "report"
+in = "Council meeting of 23 March 2023, item 9, attachment 1"
+url = "https://www.deltacouncil.ca.gov/pdf/council-meeting/meeting-materials/2023-03-23-item-9-attachment-1-information-sheet.pdf"
+note = "Sherman Island: 10,000 acres, 0 to -23 ft below sea level, bounded by the Sacramento, the San Joaquin and Threemile Slough (#157)."
+checked = "Read by the #130 session's research, 29 Nov 2026; not re-read"
+
+[dsc2025webb]
+authors = "Delta Stewardship Council"
+year = 2025
+title = "Metropolitan Water District of Southern California Webb Tract Wetland Restoration Project"
+kind = "report"
+in = "Council meeting of 28 August 2025, item 9"
+url = "https://www.deltacouncil.ca.gov/pdf/council-meeting/meeting-materials/2025-08-28-item-9-metro-water-district-of-southern-california-webb-tract-wetland.pdf"
+note = "The 5,498-acre island of Webb Tract (p. 1) (#157)."
+checked = "Read by the #130 session's research, 29 Nov 2026; not re-read"
+
+[swrcb2001d1643]
+authors = "State Water Resources Control Board"
+year = 2001
+title = "Decision 1643: Delta Wetlands Properties (Webb Tract and Bacon Island)"
+kind = "report"
+url = "https://www.waterboards.ca.gov/waterrights/board_decisions/adopted_orders/decisions/d1600_d1649/wrd1643.pdf"
+note = "Webb Tract's and Bacon Island's bounding channels and levee corners (Order 5.a), and their storage as reservoirs filled to +6 ft msl: Webb 106,900-131,000 acre-feet, Bacon 110,570-129,000 (Table 1A) (#157)."
+checked = "Read by the #130 session's research, 29 Nov 2026; not re-read"
+
+[sjlafco_rd2028]
+authors = "San Joaquin Local Agency Formation Commission"
+year = 2026
+title = "Reclamation District #2028 Bacon Island"
+kind = "web"
+url = "https://sjclafco.specialdistrict.org/reclamation-district-2028-bacon-island"
+note = "Bacon Island's reclamation district: an area of about 5,625 acres (#157)."
+checked = "Read by the #130 session's research, 29 Nov 2026; not re-read"
+
+[roos_floods]
+authors = "Roos, M."
+year = 2005
+title = "A Half Century of Watching California Floods"
+kind = "report"
+in = "Water Education Foundation (reprint, undated, after 2004)"
+url = "https://www.watereducation.org/sites/main/files/file-attachments/nature_rules_50_flood_history_of_ca.pdf"
+note = "Sherman Island flooded in January 1969 from a break on its south side; Webb Tract and Holland Tract flooded on 18 January 1980 (#157)."
+checked = "Read by the #130 session's research, 29 Nov 2026; not re-read"
+
+[usgs_nwis]
+authors = "U.S. Geological Survey"
+year = 2026
+title = "National Water Information System: daily values web service"
+kind = "data"
+url = "https://waterservices.usgs.gov/nwis/dv/"
+note = "Daily mean discharge (00060) at Freeport (11447650), Vernalis (11303500), the Yolo Bypass near Woodland (11453000) and the Cosumnes at Michigan Bar (11335000), December 2003 to July 2004: the 2004 hindcast's boundary flows (#158)."
+checked = "Read by tools/validation/hindcasts/prepare_jones2004.py, 1 Dec 2026"
+
+[dwr_dayflow]
+authors = "California Department of Water Resources"
+year = 2026
+title = "Dayflow: daily estimates of the Delta's inflows, exports and outflow"
+kind = "data"
+in = "California Natural Resources Agency Open Data"
+url = "https://data.cnra.ca.gov/dataset/dayflow"
+note = "DWR's daily Delta hydrology from 1929, built from the same gauges (Sacramento at Freeport, Yolo Bypass, eastside streams, San Joaquin at Vernalis, the pumping plants). Named as the pattern the 2004 hindcast's boundary flows follow (#158); its files could not be fetched on 1 Dec 2026 (the portal answered 500 to every download)."
+checked = "Dataset listing read, 1 Dec 2026; files not read"
+
 
 # ---- Salt wedges: the two-layer block's design (#179, docs/design/salt-wedge.md).
 

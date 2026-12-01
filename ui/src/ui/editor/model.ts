@@ -140,14 +140,14 @@ export const editKey = (e: Edit) =>
   : e.change === "law" ? `${e.block}/law/${e.process}` : e.change === "value" ? `${e.block}/value/${e.name}` : `${e.block}/port/${e.port}/${e.quantity}`;
 
 /** The reaches whose dam release a what-if can set, as the runner takes them (fdmr_runner.whatif): a river
- * reach with a release gauge (region.toml, a [[gauges]] entry with role = "release") that does not join
- * another river (index.json handoffs: a river joined part way along). */
-export function releaseReaches(regionToml: string, joinsRiver: Set<string>): { reach: string; gauge: string }[] {
+ * reach with a release gauge (region.toml, a [[gauges]] entry with role = "release"). A reach that joins
+ * another river carries its change on into it (#159). */
+export function releaseReaches(regionToml: string): { reach: string; gauge: string }[] {
   const out: { reach: string; gauge: string }[] = [];
   for (const part of regionToml.split(/^\[\[gauges\]\][ \t]*$/m).slice(1)) {
     const body = part.split(/^\[/m)[0];
     const reach = /^\s*reach\s*=\s*"([^"]+)"/m.exec(body)?.[1];
-    if (!reach || !/^\s*role\s*=\s*"release"/m.test(body) || joinsRiver.has(reach) || out.some((o) => o.reach === reach)) continue;
+    if (!reach || !/^\s*role\s*=\s*"release"/m.test(body) || out.some((o) => o.reach === reach)) continue;
     out.push({ reach, gauge: /^\s*name\s*=\s*"([^"]+)"/m.exec(body)?.[1] ?? reach });
   }
   return out;

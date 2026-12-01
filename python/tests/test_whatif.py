@@ -3,6 +3,7 @@ checks, the endpoint, the queue, the edits made in a copy of the region,
 and a changed release carried down a river (fdmr_runner.whatif, scenario)."""
 
 import json
+import math
 import shutil
 import threading
 import time
@@ -282,9 +283,12 @@ def test_a_release_is_changed_only_where_its_change_can_be_carried_on():
              {"change": "dam-release", "reach": "delta", "flow_m3s": 100.0, "from": "2026-12-01T00:00Z"},
              {"change": "levee-breach", "island": "atlantis", "at": "2026-12-01T00:00Z"}]
     releases, breaches, out = whatif.scenario_of(region, edits)
-    assert [r.reach for r in releases] == ["river"] and releases[0].end is None
-    assert [o["made"] for o in out] == [True, False, False, False]
-    assert "joins river" in out[1]["why"] and "islands.toml" in out[3]["why"]
+    assert [r.reach for r in releases] == ["river", "american"] and releases[0].end is None
+    assert [o["made"] for o in out] == [True, True, False, False]
+    # A reach that joins another river carries its change on into it (#159).
+    assert "into river" in out[1]["how"] and "islands.toml" in out[3]["why"]
+    _, _, out = whatif.scenario_of(region, [{"change": "dam-release", "reach": "yuba", "flow_m3s": 50.0, "from": "2026-12-01T00:00Z"}])
+    assert out[0]["made"] and "into feather, then river" in out[0]["how"]
 
 
 def test_a_breach_takes_its_island_from_the_regions_islands_file(tmp_path):
@@ -324,22 +328,63 @@ def test_the_regions_breach_site_is_dwrs_own_reservoir_for_the_2004_flood():
 
 
 def test_every_release_the_editor_offers_on_the_bay_delta_reaches_the_deltas_run():
-    # The editor offers a release on every river reach with a release gauge that joins no other river
-    # (whatif.scenario_of's rule); each must have a gauge whose own series the Delta reads, so the change
-    # carries on: Freeport for the Sacramento, a release itself for a one-gauge reach.
+    # The editor offers a release on every river reach with a release gauge (whatif.scenario_of's rule); each,
+    # or a river it joins on the way down (#159), must have a gauge whose own series the Delta reads, so the
+    # change carries on: Freeport for the Sacramento, a release itself for a one-gauge reach.
     import tomllib
 
+    from fdmr_runner.publish import below
     from fdmr_runner.region import load_region
 
     r = ROOT / "regions" / "sf-bay-delta"
     reg = load_region(r)
     live = {(f["source"], f["site"], f["parameter"]) for f in tomllib.loads((r / "dsm2.toml").read_text())["live"]}
     river = {x["id"] for x in reg.reaches if x.get("kind") == "river-routing"}
-    offered = [x for x in sorted(river) if any(g.role == "release" for g in reg.gauges_for(x))
-               and not any(h["from"] == x and h["to"] in river and "node" not in h for h in reg.handoffs)]
-    assert "river" in offered and len(offered) >= 2
+    offered = [x for x in sorted(river) if any(g.role == "release" for g in reg.gauges_for(x))]
+    assert {"river", "american", "feather", "yuba"} <= set(offered)
     for x in offered:
-        assert any((g.source, g.site, g.parameter) in live for g in reg.gauges_for(x) if g.role in ("release", "main")), x
+        chain = [x]
+        while (nxt := below(reg, chain[-1])) and len(chain) < 10:
+            chain.append(nxt)
+        assert any((g.source, g.site, g.parameter) in live for y in chain for g in reg.gauges_for(y)
+                   if g.role in ("release", "main")), chain
+
+
+def test_a_change_is_carried_past_a_join_into_the_river_below():
+    # #159: a tributary's change at its mouth is taken at the river's gauges below the join only, later the
+    # further down they are, unchanged in size; and handed on from the river's own mouth.
+    from fdmr_plugins.river_routing import model
+    from fdmr_plugins.river_routing.channel import ChannelShape
+
+    shape = ChannelShape(area_a=4.0, area_b=0.7, width_a=20.0, width_b=0.2, area_r2=1, width_r2=1, n=20)
+    step, n = 900, 400
+    t0 = 1_800_000_000
+    recs = [model.GaugeRecord(c, shape, [100.0] * n) for c in (0.0, 20_000.0, 60_000.0)]
+
+    class G:
+        def __init__(self, site, role):
+            self.source, self.site, self.parameter, self.role = "usgs", site, "discharge", role
+
+    gauges = [G("a", "main"), G("b", "main"), G("c", "main")]
+    step_up = [0.0] * 50 + [40.0] * (n - 50)
+    j = scenario.Joined("main", 30_000.0, t0, step, step_up, "trib")
+    out, added, mouth = scenario.carried_on(recs, gauges, [], t0, step, 80_000.0, incoming=[j])
+    assert [a.site for a in added] == ["c"] and out[0].flow == recs[0].flow and out[1].flow == recs[1].flow
+    c = added[0].add
+    first = next(i for i, v in enumerate(c) if v > 20.0)
+    assert first > 50 and c[-1] == pytest.approx(40.0)  # later than at the join, the same size
+    m_first = next(i for i, v in enumerate(mouth) if v > 20.0)
+    assert m_first > first and mouth[-1] == pytest.approx(40.0)
+
+
+def test_the_reaches_below_a_release_are_run_after_it():
+    from fdmr_runner.publish import downstream_order
+    from fdmr_runner.region import load_region
+
+    reg = load_region(ROOT / "regions" / "sf-bay-delta")
+    order = downstream_order(reg, {"yuba"})
+    assert order == ["yuba", "feather", "river"]
+    assert downstream_order(reg, {"river"}) == ["river"]
 
 
 @pytest.mark.parametrize("rule", [
@@ -373,3 +418,100 @@ def test_a_release_what_if_on_a_river_whose_release_has_a_rule(tmp_path, rule):
     how = [a["how"] for r in index["reaches"] for a in r.get("assumptions", []) if "release" in a["input"]]
     assert any("held" in h for h in how)  # the rule ran, with nothing to go on
     assert any("set to 900 m3/s" in h for h in how)  # and the what-if's release was carried down the river
+
+
+def test_a_river_breach_takes_flow_out_by_the_weir_law_until_the_floodplain_stands_level():
+    # #159: a 100 m breach to 5 m, the river at 8 m carrying 2,000 m3/s, onto a 20 km2 floodplain floored at 3 m.
+    step, n = 900, 4 * 96
+    t0 = 1_800_000_000
+    b = scenario.RiverBreach("river_test", "river", 30_000.0, 5.0, 100.0, 0.4, (3.0, 6.0), (2e7, 2e7), t0 + 2 * 3600, "g", 0.0, 60)
+    sink, pool = scenario.river_sink(b, [8.0] * n, [2000.0] * n, t0, step)
+    assert all(x == 0.0 for x in sink[:8])  # shut before it opens
+    q0 = scenario.weir_flow(8.0, 3.0, 5.0, 100.0, 0.4)
+    assert q0 == pytest.approx(0.4 * math.sqrt(2 * scenario.G) * 100 * 3 * math.sqrt(3), rel=1e-9)  # free fall over the crest
+    assert -min(sink) == pytest.approx(q0, rel=0.02)  # its first full step: free fall
+    assert pool[-1] == pytest.approx(8.0, abs=0.05) and abs(sink[-1]) < 0.05 * q0  # level with the river at last
+    took = -sum(sink) * step
+    assert took == pytest.approx(scenario.pool_volume(pool[-1], b.levels, b.areas), rel=0.01)  # the water is kept
+    # Never more than the river carries there.
+    small, _ = scenario.river_sink(b, [8.0] * n, [50.0] * n, t0, step)
+    assert -min(small) <= 50.0 + 1e-9
+
+
+def test_a_river_breach_site_is_read_from_the_regions_file(tmp_path):
+    region = tmp_path / "region"
+    shutil.copytree(ROOT / "regions" / "test-colorado", region)
+    (region / "river_breaches.toml").write_text('''
+[site.low_bank]
+name = "Low bank"
+reach = "river"
+at_m = { value = 20000.0, source = "ref:usgs3dep_image" }
+crest_m = { value = 30.0, source = "ref:usgs3dep_image" }
+width_m = { value = 90.0, source = "ref:usgs3dep_image" }
+coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
+level = { gauge = "09380000", offset_m = -0.5 }
+[site.low_bank.floodplain]
+levels_m = [29.0, 31.0]
+areas_m2 = [1e6, 5e6]
+''', encoding="utf-8")
+    edits = [{"change": "river-breach", "site": "low_bank", "at": "2026-12-01T12:00Z", "width_m": 120},
+             {"change": "river-breach", "site": "nowhere", "at": "2026-12-01T12:00Z"}]
+    assert not whatif.check({**spec(), "edits": edits}, {"test-colorado"})
+    (b,), out = whatif.river_breaches_of(region, edits)
+    assert b.width_m == 120.0 and b.levels == (29.0, 31.0) and b.level_gauge == "09380000" and b.level_offset_m == -0.5
+    assert out[0]["made"] and "rough guide" in out[0]["how"] and not out[1]["made"]
+
+
+def test_a_river_breach_what_if_lowers_the_river_below_it(tmp_path):
+    # #159 end to end on the test region: the breach takes water out of the river 20 km down, so the main
+    # gauge below carries less from the breach on, and the run says it is a rough guide.
+    pytest.importorskip("fdmr_py")
+    from fdmr_store import Value
+    from test_publish_cycle import STEP, seeded
+
+    code = tmp_path / "code"
+    shutil.copytree(ROOT / "regions" / "test-colorado", code / "regions" / "test-colorado")
+    (code / "ui" / "public").mkdir(parents=True)
+    shutil.copyfile(ROOT / "ui" / "public" / "blocks.json", code / "ui" / "public" / "blocks.json")
+    (code / "regions" / "test-colorado" / "river_breaches.toml").write_text('''
+[site.low_bank]
+name = "Low bank"
+reach = "river"
+at_m = 20000.0
+crest_m = 100.0
+width_m = 60.0
+coef = 0.4
+level = { gauge = "09380000", offset_m = 0.0 }
+[site.low_bank.floodplain]
+levels_m = [99.0, 104.0]
+areas_m2 = [2e7, 2e7]
+''', encoding="utf-8")
+    data = tmp_path / "data"
+    now = int(time.time()) // STEP * STEP - 2 * STEP
+    store = seeded(data / "store" / "fdmr.sqlite", now, days=15)
+    t0 = (now - 15 * 86_400) // STEP * STEP
+    store.put_values("usgs", "09380000", "datum", "m", [Value(t0, 100.0)])
+    store.put_values("usgs", "09380000", "gage_height", "m", [Value(t, 2.0) for t in range(t0, now + 1, STEP)])
+    store.close()
+    jobs = data / "whatif"
+    jid = whatif.enqueue(spec(edits=[{"change": "river-breach", "site": "low_bank", "at": scenario.utc(now - 6 * 3600)}]), jobs)["id"]
+    done = whatif.run_job(jid, jobs, data, code)
+    assert done["edits"][0]["made"]
+    index = json.loads((data / "publish" / "test-colorado" / "whatif" / jid / "current" / "index.json").read_text())
+    how = [a["how"] for r in index["reaches"] for a in r.get("assumptions", []) if "levee breached" in a["input"]]
+    assert how and "m3/s taken" in how[0] and "rough guide" in json.dumps(index["reaches"])
+    taken = float(how[0].split("at most ")[1].split(" m3/s")[0])
+    assert taken > 50.0  # 2 m over a 1 m crest, 60 m wide: a few hundred m3/s at first
+
+
+def test_the_bay_delta_river_breach_site_is_on_its_reach_and_reads_its_gauge():
+    from fdmr_runner.region import load_region
+
+    region = ROOT / "regions" / "sf-bay-delta"
+    (b,), out = whatif.river_breaches_of(region, [{"change": "river-breach", "site": "linda_1986", "at": "2026-12-01T12:00Z"}])
+    reg = load_region(region)
+    assert out[0]["made"] and b.reach == "yuba" and b.level_gauge in {g.site for g in reg.gauges_for("yuba")}
+    assert list(b.levels) == sorted(b.levels) and b.levels[0] < b.crest_m < b.levels[-1] + 2.0
+    assert b.width_m == pytest.approx(150 * 0.3048)  # the 1986 gap (ref:paterno2003)
+    # As a still pool, 20,000 acre-feet stands well below the breach's bottom: the floodplain takes it.
+    assert scenario.pool_level(20_000 * 1233.48, b.levels, b.areas) < b.crest_m - 4.0

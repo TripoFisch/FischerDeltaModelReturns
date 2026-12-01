@@ -396,14 +396,20 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
                   ahead: int, datums: dict | None, calibration: dict | None,
                   weather_cache: dict | None = None, done: dict | None = None, hindcast: bool = False,
                   problems: list[dict] | None = None, releases: list | None = None, added: list | None = None,
-                  changes_only: bool = False) -> tuple[dict, list[int]]:
+                  changes_only: bool = False, joined: dict | None = None,
+                  river_breaches: list | None = None) -> tuple[dict, list[int]]:
     """One river-routing reach's geometry and day files in `cdir`: its index entry,
     and the issue times of the river forecasts it used. `done` holds each reach
     already published, with its outflow and its water's temperature there, for
     the reaches it joins (a tributary's water mixes in). A what-if's
     `releases` (fdmr_runner.scenario.Release) change this reach's release and
-    are carried down it; the change at each gauge goes into `added`. With
-    `changes_only`, only that: nothing is written."""
+    are carried down it; the change at each gauge goes into `added`. A
+    change carried down a reach that joins another river is handed on in
+    `joined` (by the river it joins: fdmr_runner.scenario.Joined, #159), and
+    the river below takes it from there. `river_breaches`
+    (fdmr_runner.scenario.RiverBreach, #159) on this reach each take their
+    flow out there, carried down in the same way. With `changes_only`, only
+    that: nothing is written."""
     geo = json.loads((region_dir / f"{reach}.json").read_text(encoding="utf-8"))
     line = Centreline(coords=[tuple(c) for c in geo["coords"]], chainage=geo["chainage_m"])
     gauges, chainage = river_chain(region_dir, reach)
@@ -467,19 +473,56 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
         assumed.append(a_v)
     wave_scale, water_factor = corrections(calibration, reach, gauges)
     mine = [c for c in (releases or []) if c.reach == reach]
-    if mine:  # a what-if's changed release, carried down the reach (#130)
+    incoming = (joined or {}).get(reach, [])
+    cut = [b for b in (river_breaches or []) if b.reach == reach]
+    if mine or incoming or cut:  # a what-if's changed release, carried down the reach (#130) and on past a join (#159)
         from . import scenario
 
-        records, adds = scenario.carried(records, gauges, mine, t0, STEP, geo.get("model_length_m", max(chainage.values())),
-                                         wave_scale, water_factor)
-        if added is not None:
-            added += adds
-        rel = next(g for g in gauges if g.role == "release")
+        length = geo.get("model_length_m", max(chainage.values()))
+        base_records = list(records)
+        mouth = [0.0] * n
+        if mine or incoming:
+            records, adds, mouth = scenario.carried_on(records, gauges, mine, t0, STEP, length, wave_scale, water_factor, incoming)
+            if added is not None:
+                added += adds
         for c in mine:
+            rel = next(g for g in gauges if g.role == "release")
             assumed.append({"input": f"what-if: {rel.source} {rel.site} {rel.parameter} (release)",
                             "how": f"set to {c.flow_m3s:g} m3/s from {utc(c.start)} to "
                                    f"{utc(c.end) if c.end else 'the end of the forecast'}; the change carried down the "
                                    "reach at the wave's speed, unchanged in size, to every gauge below"})
+        for j in incoming:
+            assumed.append({"input": f"what-if: a changed release on {j.source}",
+                            "how": f"the change at {j.source}'s mouth added at every gauge below the join "
+                                   f"({j.at_m / 1000:.1f} km along {reach}), at the wave's speed from there, unchanged in size"})
+        for rb in cut:  # a river's levee breached (#159): a sink, the floodplain a pool, a rough guide
+            k = min(range(len(gauges)), key=lambda i: abs(chainage[gauges[i].site] - rb.at_m))
+            gauge = next((g for g in gauges if g.site == rb.level_gauge), gauges[k])
+            gi = gauges.index(gauge)
+            dat = (datums or {}).get(gauge.site)
+            gh = store.values(gauge.source, gauge.site, "gage_height", t0, now + STEP)
+            if dat is None or not gh:
+                raise ValueError(f"{rb.name}: no level at {gauge.site} (its datum and gauge height) for the breach's river level")
+            measured_z = [None if v is None else dat + v for v in regular([(v.t, v.value) for v in gh], t0, STEP, i_now + 1)]
+            q_new, q_base = scenario.flow_at(records, rb.at_m), scenario.flow_at(base_records, rb.at_m)
+            level = scenario.site_level(measured_z, i_now, records[gi].shape, q_base, q_new, rb.level_offset_m)
+            sink, pool = scenario.river_sink(rb, level, q_new, t0, STEP)
+            j = scenario.Joined(reach, rb.at_m, t0, STEP, sink, rb.name)
+            records, adds, m2 = scenario.carried_on(records, gauges, [], t0, STEP, length, wave_scale, water_factor, [j])
+            mouth = [x + y for x, y in zip(mouth, m2)]
+            if added is not None:
+                added += adds
+            vol = scenario.pool_volume(max(pool), rb.levels, rb.areas)
+            assumed.append({"input": f"what-if: {rb.name}'s levee breached (a rough guide: the routing model is not a flood model)",
+                            "how": f"from {utc(rb.at)}, {rb.width_m:g} m wide to {rb.crest_m:g} m at {rb.at_m / 1000:.1f} km, weir "
+                                   f"coefficient {rb.coef:g}; the river's level from {gauge.site}'s gauge with "
+                                   f"{rb.level_offset_m:+g} m; the floodplain a pool from {rb.levels[0]:g} m: at most "
+                                   f"{-min(sink):.0f} m3/s taken, the floodplain to {max(pool):.2f} m ({vol / 1e6:.1f} million m3); "
+                                   "what it took carried down the river"})
+        nxt = next((h["to"] for h in region.handoffs if h["from"] == reach and "node" not in h
+                    and any(r["id"] == h["to"] and r.get("kind") == "river-routing" for r in region.reaches)), None)
+        if nxt and joined is not None and any(mouth):
+            joined.setdefault(nxt, []).append(scenario.Joined(nxt, centreline_join(region_dir, reach, nxt), t0, STEP, mouth, reach))
     if changes_only:
         return {}, []
     field = model.build(geo.get("model_length_m", max(chainage.values())), records, t0, STEP,
@@ -819,7 +862,7 @@ def cycle_times(region_dir: Path, region, store: Store, days: int, ahead: int, a
 
 
 def river_changes(region_dir: Path, store: Store, releases: list, calibration: dict | None = None,
-                  days: int = 14, ahead: int = 14) -> list:
+                  days: int = 14, ahead: int = 14, river_breaches: list | None = None) -> list:
     """A what-if's changed releases (fdmr_runner.scenario.Release) carried
     down their reaches as the cycle will carry them: the change at each gauge
     (scenario.Added), for the Delta's run to take where a gauge is one of its
@@ -827,10 +870,37 @@ def river_changes(region_dir: Path, store: Store, releases: list, calibration: d
     region = load_region(region_dir)
     _, now, t0, end, _ = cycle_times(region_dir, region, store, days, ahead)
     added: list = []
-    for rid in sorted({c.reach for c in releases}):
-        publish_river(region_dir, region, store, Path("."), rid, t0, now, end, ahead, None, calibration,
-                      releases=releases, added=added, changes_only=True)
+    joined: dict = {}
+    cut = river_breaches or []
+    datums = held_datums(region, store) if cut else None
+    for rid in downstream_order(region, {c.reach for c in releases} | {b.reach for b in cut}):  # below a join after it (#159)
+        publish_river(region_dir, region, store, Path("."), rid, t0, now, end, ahead, datums, calibration,
+                      releases=releases, added=added, changes_only=True, joined=joined, river_breaches=cut)
     return added
+
+
+def below(region, reach: str) -> str | None:
+    """The river-routing reach a reach joins (a handoff with no DSM2 node), if any."""
+    river = {r["id"] for r in region.reaches if r.get("kind") == "river-routing"}
+    return next((h["to"] for h in region.handoffs if h["from"] == reach and "node" not in h and h["to"] in river), None)
+
+
+def downstream_order(region, reaches) -> list[str]:
+    """The reaches and every river-routing reach below each, upstream first."""
+    chain: set[str] = set()
+    for r in reaches:
+        x, k = r, 0
+        while x and x not in chain and k < 20:
+            chain.add(x)
+            x, k = below(region, x), k + 1
+
+    def hops(r: str) -> int:
+        n, x = 0, below(region, r)
+        while x and n < 20:
+            n, x = n + 1, below(region, x)
+        return n
+
+    return sorted(chain, key=lambda r: (-hops(r), r))
 
 
 def channel_places(geometry: dict, ids: list[int]) -> tuple[list[int], list[int]]:
@@ -908,6 +978,7 @@ def publish(
 
     weather_cache: dict = {}
     done: dict = {}
+    joined: dict = {}  # a what-if's changes handed on at a join, by the river below (#159)
     # Everything that failed or was left out this cycle (#55): published in
     # index.json, and the cycle's status is "degraded" if there is any.
     problems: list[dict] = []
@@ -915,7 +986,8 @@ def publish(
         try:
             entry, issued, read = publish_river(region_dir, region, store, cdir, rid, t0, now, end, ahead, datums, calibration,
                                           weather_cache, done, hindcast=hindcast, problems=problems,
-                                          releases=(whatif or {}).get("releases"))
+                                          releases=(whatif or {}).get("releases"), joined=joined,
+                                          river_breaches=(whatif or {}).get("river_breaches"))
         except Exception as e:  # noqa: BLE001
             if rid == reach:
                 raise
