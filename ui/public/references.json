@@ -49,7 +49,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 735,
+     "line": 744,
      "text": "Jaffe (2015, ref:achete2015, section 3.1 and table 1),"
     },
     {
@@ -865,7 +865,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 609,
+     "line": 618,
      "text": "ref:brown1987qual2e)."
     }
    ]
@@ -1389,12 +1389,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 776,
+     "line": 785,
      "text": "DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 788,
+     "line": 797,
      "text": "DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above)."
     }
    ]
@@ -1475,6 +1475,16 @@
    "citation": "California Department of Water Resources (2023). DSM2 2023.01 historical update. California Natural Resources Agency Open Data, dataset DSM2. https://data.cnra.ca.gov/dataset/039928f9-5b4c-47e9-9953-69aa7bf1fd66/resource/440b59d7-a654-444b-8a39-77946fab7f89/download/dsm2_2023.01_historical_update.zip",
    "used": [
     {
+     "file": "regions/sf-bay-delta/dsm2.toml",
+     "line": 27,
+     "text": "update (1990 to 2021, ref:dwr2023dsm2input), as the historical experiments"
+    },
+    {
+     "file": "regions/sf-bay-delta/hindcasts.toml",
+     "line": 11,
+     "text": "2023.01 historical update (1990 to 2021, ref:dwr2023dsm2input), as the"
+    },
+    {
      "file": "tools/validation/backtrace/README.md",
      "line": 26,
      "text": "The flows:** DWR's historical DSM2 study, the 2023.01 update for 1990-2021 (ref:dwr2023dsm2input), run by HYDRO as the #169 experiments run it. It includes the barrier, the exports and the pulse flow "
@@ -1488,6 +1498,11 @@
      "file": "tools/validation/checks.toml",
      "line": 143,
      "text": "data = \"USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr"
+    },
+    {
+     "file": "tools/validation/hindcasts/README.md",
+     "line": 16,
+     "text": "Its inputs.** DWR's 2026 input set (ref:dwr2026dsm2input) holds the boundary flows only from October 2006, and a 2004 run on it stopped in HYDRO's first hour (1 Dec 2026): it has no gate settings (Tom"
     },
     {
      "file": "tools/validation/history/README.md",
@@ -2277,7 +2292,7 @@
     {
      "file": "tools/validation/hindcasts/README.md",
      "line": 16,
-     "text": "Its inputs.** DWR's input set (ref:dwr2026dsm2input) holds the boundary flows only from October 2006. For 2004 the run takes DWR's own records where the set has them (Martinez's stage and salinity, th"
+     "text": "Its inputs.** DWR's 2026 input set (ref:dwr2026dsm2input) holds the boundary flows only from October 2006, and a 2004 run on it stopped in HYDRO's first hour (1 Dec 2026): it has no gate settings (Tom"
     },
     {
      "file": "tools/validation/hindcasts/prepare_jones2004.py",
@@ -2320,8 +2335,8 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/hindcasts.toml",
-     "line": 14,
-     "text": "ref:dwr_dayflow), from `boundary` (tools/validation/hindcasts/"
+     "line": 16,
+     "text": "`live`; the gauges DWR's Dayflow is built from, ref:dwr_dayflow), from"
     },
     {
      "file": "tools/validation/hindcasts/prepare_jones2004.py",
@@ -2563,17 +2578,17 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/hindcasts.toml",
-     "line": 43,
+     "line": 47,
      "text": "ref:dwr2009jonestract p. iii, p. 1-4: 150-200 thousand acre-feet, in about three days."
     },
     {
      "file": "regions/sf-bay-delta/hindcasts.toml",
-     "line": 46,
+     "line": 50,
      "text": "ref:dwr2009jonestract p. 1-4: about 1 ft of tide inside once full (0.30 m)."
     },
     {
      "file": "regions/sf-bay-delta/hindcasts.toml",
-     "line": 50,
+     "line": 54,
      "text": "ref:dwr2009jonestract pp. 1-4 to 1-5, Figs. 1.10-1.12: the tides' drop as the island filled."
     },
     {
@@ -2819,12 +2834,12 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 53,
+     "line": 62,
      "text": "(ref:dwr2020littlefranks): DWR's table holds 1,654 acre-ft below 0 m, the"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 547,
+     "line": 556,
      "text": "`cells`, its 50 m bins, ref:dwr2020littlefranks), and McCormack-Williamson"
     }
    ]
@@ -5321,7 +5336,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 377,
+     "line": 386,
      "text": "flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta."
     },
     {
@@ -7604,7 +7619,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/hindcasts.toml",
-     "line": 48,
+     "line": 52,
      "text": "ref:mierzwa2005cwemf (slide 12): DSM2's daily mean inflow, 3 to 9 June, cfs. Model output, not measured."
     },
     {
@@ -7633,7 +7648,7 @@
     },
     {
      "file": "regions/sf-bay-delta/hindcasts.toml",
-     "line": 26,
+     "line": 28,
      "text": "breach_at = \"2004-06-03T14:51Z\"  # 06:51 PST, as DWR's run (ref:mierzwa2005jones, Table 3.1); 07:50 PDT reported"
     },
     {
@@ -7788,12 +7803,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 222,
+     "line": 231,
      "text": "(ref:munger2025). DWR's table held 5,182 acre-ft below the surveyed bed"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 228,
+     "line": 237,
      "text": "from the head across them (ref:munger2025). So: below the level at which"
     },
     {
@@ -9699,7 +9714,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 540,
+     "line": 549,
      "text": "hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)"
     },
     {
@@ -9856,7 +9871,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 742,
+     "line": 751,
      "text": "in Partheniades' form (ref:partheniades1965)"
     },
     {
@@ -10877,7 +10892,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 758,
+     "line": 767,
      "text": "(ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa"
     }
    ]
@@ -11117,7 +11132,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 252,
+     "line": 261,
      "text": "water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the"
     }
    ]
@@ -11689,12 +11704,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 533,
+     "line": 542,
      "text": "2026; ref:nhd)."
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 541,
+     "line": 550,
      "text": "or the NHD waterbody holding a point (ref:nhd). The tool prints each one's"
     },
     {
@@ -13489,7 +13504,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 771,
+     "line": 780,
      "text": "Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section"
     }
    ]

@@ -20,6 +20,15 @@
 
 inputs = "input-2026-04-16"          # under the DSM2 folder's inputs/
 study = "dsm2_studies/studies/historical"
+# The set's boundary flows begin in October 2006; a 2004 run on it stopped in
+# its first hour, with no gate settings (TOM_PAINE) or 2004 flood flows for its
+# days (1 Dec 2026). A run that starts before `inputs_from` (the hindcasts,
+# fdmr_runner.hindcast) takes DWR's older set instead, the 2023.01 historical
+# update (1990 to 2021, ref:dwr2023dsm2input), as the historical experiments
+# do (experiments_history.toml). It stops with an error if that set is not
+# there.
+inputs_from = "2006-10-01"
+older_inputs = { inputs = "dsm2-2023.01-historical", study = "studies/historical" }
 # DWR's grid shapefiles (channel centrelines and junctions, UTM zone 10), for the map.
 grid = "grid-2026-04-16/shapefiles/i12_DSM2_Grid_V2020-04-16_Hist_"
 reach = "delta"
