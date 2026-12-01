@@ -38,7 +38,17 @@ python tools/validation/salt_wedge/experiment.py merge <file> ...
 - **`fit`** sets the block's constants on the training fortnight, then scores the test fortnight, held out, at the Kinderdijk node and at each `--cut-km`. Give `--single` to score the single-layer network too, and `--layers 1` to run one layer unfitted. Runs for different layer counts can go side by side, each with its own `--cache` and `--out`.
 - **`merge`** gathers their files into `results.json`.
 
-It needs the model's package with `fdmr_py` built with its default `layered` feature, and the network (Rijkswaterstaat's API, KNMI's hourly wind). One 21-day run (7 days' spin-up and a fortnight) on 200 m cells takes 4-6 minutes of one core. A full `fit` for one layer count, 12 training runs and 2 test runs, takes about an hour, in under 1 GB of memory.
+It needs the model's package with `fdmr_py` built with its default `layered` feature, and the network (Rijkswaterstaat's API, KNMI's hourly wind). One 21-day run (7 days' spin-up and a fortnight) on 200 m cells takes 3.5-6 minutes of one core with 2 layers and 4-8 with 3. A full `fit` for one layer count, 12 training runs and 2 test runs, takes 1-1.5 hours, in under 1 GB of memory. The three layer counts side by side, as run for the design's section 8:
+
+```
+python tools/validation/salt_wedge/experiment.py fit --train 2022-10-01 --test 2026-11-13 --days 14 --cut-km 34.5 --layers 1 --single --cache <dir1> --out <r1.json> &
+python tools/validation/salt_wedge/experiment.py fit --train 2022-10-01 --test 2026-11-13 --days 14 --cut-km 34.5 --layers 2 --cache <dir2> --out <r2.json> &
+python tools/validation/salt_wedge/experiment.py fit --train 2022-10-01 --test 2026-11-13 --days 14 --cut-km 34.5 --layers 3 --cache <dir3> --out <r3.json> &
+wait
+python tools/validation/salt_wedge/experiment.py merge <r1.json> <r2.json> <r3.json>
+```
+
+That is three cores and under 3 GB, for about 1.5 hours.
 
 ## Candidate laws on the Rječina's surveys
 

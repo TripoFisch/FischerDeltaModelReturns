@@ -6,7 +6,7 @@ Status, 1 Dec 2026:
 - the owner has answered the open questions (section 0);
 - the block is built for any number of layers in the Rust solver, behind the feature `layered` (`fdmr_math::layered`);
 - it is coupled to the network in Python (`fdmr_plugins.layered`);
-- it has been run with 2 and 3 layers against the single-layer network (section 8, `tools/validation/salt_wedge/experiment.py`).
+- it has been run with 1, 2 and 3 layers against the single-layer network (section 8, `tools/validation/salt_wedge/experiment.py`). On the held-out fortnight, 3 layers beat the single layer by a fifth in the median RMSE and 2 layers did not. No run yet puts the measured stratification at the sensors.
 
 It is not part of the published model.
 
@@ -392,7 +392,7 @@ So the block steps apart from the network, as #178's notes allow where a finer b
 
 - **Grid (the design):** cells of 100 m along the channels, 517 cells over the block's 51.7 km. The experiment's runs use 200 m (260 cells) to keep the fits' cost down. Krvavica et al. used 10 m in a 1 km estuary (p. 54). The Nieuwe Waterweg's wedge is 10-20 km long and its toe moves about 9 km a tide, so 100 m puts 100 or more cells along it. The grid is to be checked by halving: the toe's excursion and the stations' scores must not change by more than a stated amount.
 - **Time step:** the external wave limits it. The speed is √(gH) plus the flow, about 15 m/s in 19 m of water. At a Courant number of 0.8 on 100 m cells, the step is about 5 s, so about 55 substeps in each of the network's 300 s steps.
-- **Cost, measured:** on 200 m cells with 2 layers, coupled to the network, about 11 s of CPU per simulated day on one core of this development PC (WSL; 8 days in 88 s, 1 Dec 2026). The network's own share is under a second. The rest is the block, about two block steps per network step while the ports are iterated. It goes in `docs/run-times.md` once it is measured on the model runner.
+- **Cost, measured:** on 200 m cells with 2 layers, coupled to the network, 11-17 s of CPU per simulated day on one core of this development PC (WSL; 8 days in 88 s at first, and 17 s a day over the test fortnight); 3 layers take about 21 s a day (section 8). The network's own share is under a second. The rest is the block, about two block steps per network step while the ports are iterated. It goes in `docs/run-times.md` once it is measured on the model runner.
 
 ### Coupling to the network each step, as built
 
@@ -459,16 +459,76 @@ The design's other periods are still to run:
 - de Nijs et al.'s survey of 11 Apr 2006 (a toe moving 11 to 20 km near the bed at a Rhine flow of about 4000 m³/s): within the sea's sensors' record (from 1989), and a held-out check of the toe's motion.
 
 The settings searched, one at a time in this order, the rest held (`GRID` in `experiment.py`), each kept at the value with the lowest median RMSE over the block's sensors on the training fortnight:
-- c_i in {1e-3, 3e-3, 1e-2};
-- k_s in {1e-5, 1e-4, 1e-3} m/s;
-- E in {0, 5e-5, 2e-4};
-- the instability exchange in {0, 1e-3, 1e-2} m/s.
+- λi (c_i) in {1e-4, 5e-4, 2e-3}, from 5e-4 (section 4a);
+- k_s in {1e-5, 1e-4, 1e-3} m/s, from 0;
+- E in {0, 1e-4, 1e-3}, from 0;
+- the instability exchange in {0, 1e-3, 1e-2} m/s, from 0.
 
 Manning's n stays the network's fitted 0.038, and the dispersion within each layer is left at 0.
 
 **Windy days** are the third of each fortnight's days with the most wind, by the day's mean speed at Hoek van Holland (FDMR's choice).
 
-RESULTS_TABLE
+### Results, 13-27 Nov 2026 (held out)
+
+**The constants fitted** on 1-15 Oct 2022, the same for 2 and 3 layers: λi = 1e-4, k_s = 1e-5 m/s, E = 1e-4, no instability exchange.
+- On the training fortnight, λi barely mattered: over 1e-4 to 2e-3 the median RMSE moved by 2 mg/L. The exchange and entrainment moved it by up to 90 mg/L (2 layers) and 210 mg/L (3 layers).
+- The best training medians were 1 218 mg/L (2 layers) and 1 102 mg/L (3 layers).
+
+**The summary**, medians over the block's nine sensors (Lekhaven 3, Brienenoord 2, the Spijkenisse bridge 3, Beerenplaat 1), chloride in mg/L. The Kinderdijk sensor lies in the network in every run and is left out of the medians.
+
+| Run | Median RMSE | windy days | calm days | Willmott's skill |
+|---|---|---|---|---|
+| Single layer (the network) | 2 047 | 2 619 | 1 390 | 0.69 |
+| 1 layer, cut at Kinderdijk | 3 494 | 4 413 | 2 284 | 0.46 |
+| 1 layer, cut at 34.5 km | 3 494 | 4 413 | 2 284 | 0.46 |
+| 2 layers, cut at Kinderdijk | 2 251 | 2 489 | 1 645 | 0.68 |
+| 2 layers, cut at 34.5 km | 2 260 | 2 539 | 1 645 | 0.68 |
+| 3 layers, cut at Kinderdijk | 1 632 | 2 040 | 1 220 | 0.83 |
+| 3 layers, cut at 34.5 km | 1 634 | 2 019 | 1 223 | 0.83 |
+
+**Per sensor**, RMSE over all days (mg/L; the level is cm on NAP):
+
+| Sensor | Single | 1 layer | 2 layers | 3 layers | 2 layers, 34.5 km | 3 layers, 34.5 km |
+|---|---|---|---|---|---|---|
+| Lekhaven −250 | 2 047 | 3 465 | 2 251 | 1 622 | 2 260 | 1 634 |
+| Lekhaven −500 | 2 278 | 3 689 | 2 483 | 1 864 | 2 490 | 1 868 |
+| Lekhaven −700 | 3 008 | 4 413 | 3 200 | 2 569 | 3 205 | 2 572 |
+| Brienenoord −250 | 1 054 | 1 657 | 1 555 | 1 346 | 1 533 | 1 282 |
+| Brienenoord −650 | 1 229 | 1 843 | 1 743 | 1 535 | 1 722 | 1 477 |
+| Spijkenisse bridge −250 | 1 861 | 3 494 | 2 087 | 1 632 | 2 075 | 1 610 |
+| Spijkenisse bridge −450 | 2 186 | 3 811 | 2 433 | 1 964 | 2 421 | 1 945 |
+| Spijkenisse bridge −900 | 3 499 | 5 041 | 3 486 | 2 747 | 3 475 | 2 731 |
+| Beerenplaat −200 | 1 041 | 1 938 | 1 391 | 1 003 | 1 380 | 986 |
+| Kinderdijk −500 (network) | 456 | 681 | 675 | 649 | 633 | 528 |
+
+The 1-, 2- and 3-layer columns are at the Kinderdijk cut. Every number, with the bias, the windy and calm days, the stratification and the depth mean, is in `tools/validation/salt_wedge/results.json`.
+
+**What the scores say.**
+- **Three layers beat the single layer** at 7 of the 9 sensors and in the median, by a fifth (1 632 against 2 047 mg/L), on windy and calm days alike. Lekhaven's windy days gain most (−250: 1 371 against 2 500).
+- **Two layers do not.** They are worse than the single layer at 8 of the 9 sensors, and level at the ninth.
+- **One layer is much worse** (3 494). The block carries no dispersion along the channel (it is set to 0), while the network carries its fitted dispersion. So one layer shows what that dispersion supplies. Part of the layered runs' gain is their exchange flow doing the dispersion's work.
+- **Every run is too fresh.** The bias at Lekhaven is −1 570 to −2 400 mg/L for the single layer and −1 270 to −2 100 for 3 layers. The network shares this deficit, so it is not the block's alone.
+- **Brienenoord is worse in every coupled run** (its −250 sensor: 1 282-1 657 against 1 054), and so is Kinderdijk outside the block (528-681 against 456). Less salt crosses the block's landward port than the network's dispersion carries.
+- **The two cuts score alike**, within 1% in the median. Brienenoord scores better when it lies in the network (the 34.5 km cut).
+- **No run stratifies at the sensors.** The model's stratification, deepest sensor less shallowest, has median 0 at all three stations. Measured, the medians are 435 mg/L at Lekhaven, 10 at Brienenoord and 140 at the Spijkenisse bridge. The 95th percentile is 0 too, except at the Spijkenisse bridge with 3 layers (9 210-9 260 against 5 300 measured).
+
+**Why the stratification is missing.** The interfaces were followed over the test's first 3 days and its 7-day spin-up:
+- **At Lekhaven** (bed −15.3 m NAP), the lowest interface lay at a median −11.8 m with 2 layers. Even at its highest tenth it was −10.1 m. With 3 layers, the upper interface's median was −10.8 m and its highest tenth −9.0 m.
+- The sensors are at −2.5, −5 and −7 m, so all three sit in the top layer, and the salt lies in a lower layer too thin and too deep.
+- **At the Spijkenisse bridge** (bed −14.6 m), the 3-layer upper interface rose above the −9 m sensor in about a tenth of the records. Those are the only times a sensor sees the salt below.
+- **At Brienenoord** (bed −8.6 m), the lower layers stayed empty: the modelled wedge never reached 34.5 km.
+
+The measured stratification at Lekhaven reaches the −2.5 m sensor, so the field's salt is spread higher than the block's interface. The next runs follow from this:
+- the Richardson-number laws of section 4a, which thicken the middle layer where shear is strong;
+- the numerical-mixing test;
+- an entrainment search finer than 0 / 1e-4 / 1e-3;
+- the sea's interfaces taken from the profile rather than fixed midway between the sensors.
+
+**Cost.** Each test run is a 21-day run on 200 m cells, from one core of this development PC under WSL:
+- 2 layers: 350-365 s of CPU, about 17 s per simulated day;
+- 3 layers: 420-480 s, about 21 s per simulated day.
+
+The port iteration took 2.0-2.1 tries per network step on average.
 
 ### The flag
 
@@ -543,8 +603,10 @@ Done (1 Dec 2026):
 Next:
 4. The standard problems not yet written as tests: the wedge expelled at F0 ≥ 1, the internal wave's speed, the toe on a sloping bed, and a single layer matching the network's channel.
 5. The scores on the validation page (`validation/checks.toml`), and the run time on the model runner in `docs/run-times.md`.
-6. The droughts, a high flow and de Nijs et al.'s survey; the port basins as side basins; Richardson-number laws for c_i and E once the papers arrive.
-7. Adoption by the owner's choice; then Carquinez and Suisun.
+6. The interface too deep at Lekhaven (section 8): the Richardson-number laws of section 4a, coded in the block (Grubert's and the refitted eq. 32 for 2 layers; the stratification-over-shear law, the Riδ switch and marginal stability for 3; Arita and Jirka's friction), the numerical-mixing test, a finer entrainment search, and the sea's interfaces from the profile.
+7. Scoring by discharge and by ebb and flood; a resolution study (100 m cells).
+8. The droughts, a high flow and de Nijs et al.'s survey; the port basins as side basins; the Rječina's surveys as a field benchmark for the block.
+9. Adoption by the owner's choice; then Carquinez and Suisun.
 
 ## 12. Open questions for the owner
 

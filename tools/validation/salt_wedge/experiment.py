@@ -496,13 +496,13 @@ def main(argv=None) -> int:
             exp.setdefault("fits", {}).update(x["fits"])
             exp.setdefault("test_runs", {}).update(x["test_runs"])
         old["experiment"] = exp
-        OUT.write_text(json.dumps(old, indent=1) + "\n", encoding="utf-8")
+        OUT.write_text(json.dumps(old, indent=1) + "\n", encoding="utf-8", newline="\n")
         return 0
     args.cache.mkdir(parents=True, exist_ok=True)
     if args.cmd == "cut":
         old["cut"] = {"rule": f"mixed: the day's median deep/shallow chloride <= {CUT_RATIO}; cut where >= {CUT_DAYS:.0%} of days are mixed",
                       "stations": cut_rule(args.cache, args.years)}
-        OUT.write_text(json.dumps(old, indent=1) + "\n", encoding="utf-8")
+        OUT.write_text(json.dumps(old, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(json.dumps(old["cut"], indent=1))
         return 0
     out = args.out or OUT
@@ -515,7 +515,7 @@ def main(argv=None) -> int:
 
     def save() -> None:
         out.write_text(json.dumps({"experiment": res, "run": datetime.now(timezone.utc).strftime("%Y-%m-%d")}, indent=1) + "\n",
-                       encoding="utf-8")
+                       encoding="utf-8", newline="\n")
 
     if args.single:
         t, m = single(series, te, args.days)
