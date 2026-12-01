@@ -151,8 +151,6 @@ struct Parcel {
     ashore: Option<u8>,
     /// The share of the wind it moves with, drawn from its substance's range.
     windage: f32,
-    /// It has been inside the mouth (`set_inside`), at least once.
-    entered: bool,
     /// Where and when it first stranded (x, y, t), if it has.
     first_ashore: Option<(f64, f64, f64)>,
 }
@@ -174,7 +172,9 @@ pub struct MeshBalance {
     /// In the water inside the mouth now (`set_inside`; #114: in the Bay).
     pub inside: f64,
     /// That has come inside the mouth since it was released, each parcel's
-    /// mass counted once, when it first did.
+    /// mass counted once, when it first did: in this reach or any other
+    /// before it (its `Weathering::visits`, #162), so a parcel that leaves
+    /// for another reach and comes back is not counted again.
     pub entered: f64,
     /// Skimmed off the surface (`set_skim`).
     pub recovered: f64,
@@ -223,8 +223,9 @@ pub struct MeshTracer {
     stokes: Stokes,
     /// The bank type of each land edge that has one, by its sorted node pair (`set_shores`).
     shores: std::collections::HashMap<(usize, usize), u8>,
-    /// Each triangle inside the mouth (`set_inside`); empty for none.
-    inside: Vec<bool>,
+    /// The areas each triangle lies in (`fdmr_math::visits`), as a bit mask:
+    /// bit 0 inside the mouth (`set_inside`), the others `set_areas`; empty for none.
+    areas: Vec<u8>,
     diffusivity: f64,
     /// K at each node, m²/s, where it varies over the mesh (`set_node_diffusivity`).
     node_k: Option<Vec<f64>>,
@@ -234,6 +235,9 @@ pub struct MeshTracer {
     /// Where and when each parcel whose record was let go (`forget_gone`)
     /// first stranded, with its mass when it left: (x, y, t, kg).
     left_strandings: Vec<(f64, f64, f64, f64)>,
+    /// The visits of each parcel out to sea whose record was let go
+    /// (`forget_gone`) and that had been in an area.
+    left_visits: Vec<fdmr_math::visits::Visits>,
     /// The flow particles: each one's place, age and life, s (`crate::PARTICLE_LIFE_S`).
     flow: FlowParticles<MeshPlace>,
     /// Flow particles that crossed a handoff edge: (handoff id, x, y).
@@ -303,13 +307,14 @@ impl MeshTracer {
             wind: Series::default(),
             stokes: Stokes::default(),
             shores: std::collections::HashMap::new(),
-            inside: Vec::new(),
+            areas: Vec::new(),
             diffusivity,
             node_k: None,
             time: start_time,
             rng: Rng::new(seed),
             parcels: Vec::new(),
             left_strandings: Vec::new(),
+            left_visits: Vec::new(),
             flow: FlowParticles::default(),
             handed_particles: Vec::new(),
             balance: MeshBalance::default(),
@@ -512,7 +517,6 @@ impl MeshTracer {
                 left: f64::NAN,
                 ashore: None,
                 windage,
-                entered: false,
                 first_ashore: None,
             });
         }
@@ -544,7 +548,6 @@ impl MeshTracer {
             left: f64::NAN,
             ashore: None,
             windage: f32::midpoint(weathering.windage[0], weathering.windage[1]),
-            entered: false,
             first_ashore: None,
         });
         true
@@ -558,6 +561,7 @@ impl MeshTracer {
     pub fn clear_releases(&mut self) {
         self.parcels.clear();
         self.left_strandings.clear();
+        self.left_visits.clear();
         self.handed.clear();
         self.balance = MeshBalance::default();
     }
@@ -571,11 +575,18 @@ impl MeshTracer {
     /// here keep their order, and the run is the same as without it.
     pub fn forget_gone(&mut self) {
         let left = &mut self.left_strandings;
+        let visits = &mut self.left_visits;
         self.parcels.retain(|p| {
             let gone = matches!(p.place, MeshPlace::Gone(_));
             if gone {
                 if let Some((x, y, t)) = p.first_ashore {
                     left.push((x, y, t, p.mass));
+                }
+                // Out to sea, its visits are final; handed on, they go on in the next reach.
+                if matches!(p.place, MeshPlace::Gone(MeshFate::ToSea))
+                    && p.weathering.visits.ever != 0
+                {
+                    visits.push(p.weathering.visits);
                 }
             }
             !gone
@@ -610,6 +621,20 @@ impl MeshTracer {
     #[must_use]
     pub fn node_count(&self) -> usize {
         self.topo.x.len()
+    }
+
+    /// How many triangles the mesh has.
+    #[must_use]
+    pub fn triangle_count(&self) -> usize {
+        self.topo.tri.len()
+    }
+
+    /// Triangle `t`'s centre (x, y), m.
+    #[must_use]
+    pub fn triangle_centre(&self, t: usize) -> (f64, f64) {
+        let [a, b, c] = self.topo.tri[t];
+        let (x, y) = (&self.topo.x, &self.topo.y);
+        ((x[a] + x[b] + x[c]) / 3.0, (y[a] + y[b] + y[c]) / 3.0)
     }
 
     /// K and its gradient (∂K/∂x, ∂K/∂y) at a point of triangle `t`: the node
@@ -720,7 +745,52 @@ impl MeshTracer {
     /// across it), one flag per triangle: the balance then counts what is
     /// inside now and what has come in.
     pub fn set_inside(&mut self, flags: Vec<bool>) {
-        self.inside = flags;
+        self.areas.resize(flags.len().max(self.areas.len()), 0);
+        for (a, f) in self.areas.iter_mut().zip(flags) {
+            *a = (*a & !1) | u8::from(f);
+        }
+    }
+
+    /// The areas each triangle lies in besides the mouth's (bit 0, which
+    /// this leaves as it is), one bit mask per triangle (`fdmr_math::visits`):
+    /// each parcel keeps its residence and exposure time in each (#197).
+    pub fn set_areas(&mut self, masks: &[u8]) {
+        self.areas.resize(masks.len().max(self.areas.len()), 0);
+        for (a, m) in self.areas.iter_mut().zip(masks) {
+            *a = (*a & 1) | (m & !1);
+        }
+    }
+
+    /// The areas a place lies in; none once gone.
+    fn areas_at(&self, place: MeshPlace) -> u8 {
+        match place {
+            MeshPlace::In(t, _, _) => self.areas.get(t).copied().unwrap_or(0),
+            MeshPlace::Gone(_) => 0,
+        }
+    }
+
+    /// Each parcel's visits to the areas, with whether it is still in the
+    /// region's water (false once out to sea), for the time scales (#197).
+    /// Parcels handed on are left out: they are in the next reach's.
+    pub fn visits(&self) -> impl Iterator<Item = (&fdmr_math::visits::Visits, bool)> {
+        self.parcels
+            .iter()
+            .filter(|p| p.born <= self.time)
+            .filter_map(|p| match p.place {
+                MeshPlace::In(..) => Some((&p.weathering.visits, true)),
+                MeshPlace::Gone(MeshFate::ToSea) => Some((&p.weathering.visits, false)),
+                MeshPlace::Gone(MeshFate::Handoff { .. }) => None,
+            })
+            .chain(self.left_visits.iter().map(|v| (v, false)))
+    }
+
+    /// A parcel's visits after a step of `dt` s ending at `end` in `place`;
+    /// its mass is counted as come in the first time it is inside the mouth.
+    fn visit(&mut self, w: &mut Weathering, place: MeshPlace, mass: f64, end: f64, dt: f64) {
+        let first = w.visits.at(self.areas_at(place), end, dt);
+        if first & 1 != 0 {
+            self.balance.entered += mass;
+        }
     }
 
     /// Each parcel that has stranded, where and when it first did, with its
@@ -737,7 +807,7 @@ impl MeshTracer {
     }
 
     fn in_mouth(&self, place: MeshPlace) -> bool {
-        matches!(place, MeshPlace::In(t, _, _) if self.inside.get(t).copied().unwrap_or(false))
+        self.areas_at(place) & 1 != 0
     }
 
     /// The wind and the waves' drift at the nodes at `t`; zero where either is not known.
@@ -960,19 +1030,12 @@ impl MeshTracer {
             (Some(_), MeshPlace::In(_, x, y)) => Some((x, y, end)),
             _ => None,
         });
-        let entered = p.entered || {
-            let now_in = self.in_mouth(place);
-            if now_in {
-                self.balance.entered += mass;
-            }
-            now_in
-        };
         // Handed on, it keeps the windage it was given: the next reach draws none (#114).
         let w = Weathering {
             windage: [p.windage; 2],
             ..p.weathering
         };
-        self.book_exit(place, mass, w);
+        self.book_exit(place, mass, &w);
         let left = if matches!(place, MeshPlace::Gone(_)) && p.left.is_nan() {
             end
         } else {
@@ -983,19 +1046,18 @@ impl MeshTracer {
             mass,
             left,
             ashore,
-            entered,
             first_ashore,
             ..*p
         }
     }
 
     /// A parcel that left the mesh this step, booked out to sea or handed on.
-    fn book_exit(&mut self, place: MeshPlace, mass: f64, w: Weathering) {
+    fn book_exit(&mut self, place: MeshPlace, mass: f64, w: &Weathering) {
         match place {
             MeshPlace::Gone(MeshFate::ToSea) => self.balance.to_sea += mass,
             MeshPlace::Gone(fate @ MeshFate::Handoff { .. }) => {
                 self.balance.handed_on += mass;
-                self.handed.push((fate, mass, w));
+                self.handed.push((fate, mass, *w));
             }
             MeshPlace::In(..) => {}
         }
@@ -1033,11 +1095,15 @@ impl MeshTracer {
                 };
                 // Stranded on a shore (#114): it stays until the water takes it
                 // back, at its bank type's refloat half-life.
+                let end = self.time + dt;
+                let mut weathering = p.weathering;
                 if let Some(ty) = p.ashore {
                     let r = p.weathering.shores[usize::from(ty)].refloat_rate();
                     let back = r > 0.0 && self.rng.uniform() < 1.0 - (-r * step).exp();
+                    self.visit(&mut weathering, p.place, mass, end, step);
                     self.parcels[i] = Parcel {
                         mass,
+                        weathering,
                         counted,
                         ashore: if back { None } else { Some(ty) },
                         ..p
@@ -1046,10 +1112,15 @@ impl MeshTracer {
                 }
                 // Held by a boom where it was released while the current stays
                 // below the boom's speed; once it escapes, free for good.
-                let mut weathering = p.weathering;
                 if weathering.boom > 0.0 {
                     if weathering.held(self.speed_of(&now, p.place)) {
-                        self.parcels[i] = Parcel { mass, counted, ..p };
+                        self.visit(&mut weathering, p.place, mass, end, step);
+                        self.parcels[i] = Parcel {
+                            mass,
+                            weathering,
+                            counted,
+                            ..p
+                        };
                         continue;
                     }
                     weathering.boom = 0.0;
@@ -1078,7 +1149,8 @@ impl MeshTracer {
                     place = at;
                 }
                 let ashore = ashore.map(|(ty, _)| ty);
-                let end = self.time + dt;
+                self.visit(&mut weathering, place, mass, end, step);
+                let p = Parcel { weathering, ..p };
                 self.parcels[i] = self.settle(&p, place, mass, ashore, end);
                 self.parcels[i].weathering = weathering;
                 self.parcels[i].counted = counted;
@@ -1179,6 +1251,13 @@ impl MeshTracer {
                 }
             })
             .collect()
+    }
+
+    /// Each parcel's visits to the areas (`fdmr_math::visits`), in the order
+    /// of `parcel_states`.
+    #[must_use]
+    pub fn parcel_visits(&self) -> Vec<fdmr_math::visits::Visits> {
+        self.parcels.iter().map(|p| p.weathering.visits).collect()
     }
 
     /// Set the clock (no parcel moves): to start a backward run from a later time.

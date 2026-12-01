@@ -246,3 +246,70 @@ def test_views_kept_from_only_the_newer_outputs_are_filled_over_them():
     assert all("u_views" not in out[int(h)] for h in range(int(t[0]), int(t[6]), 3600))
     assert all(np.allclose(out[int(h)]["u_views"][:, 0], [2.0, 0.5]) for h in range(int(t[6]), int(t[-1]) + 1, 3600))
     assert all(np.allclose(out[int(h)]["u"], 1.0) for h in out)
+
+
+def test_the_top_level_current_is_kept_for_the_radar_check():
+    # The current k m/s in level k (bed first, as ROMS stores them): the top level is the last.
+    g = box_grid()
+    ne, nx = g.shape
+    lev = np.arange(10, dtype=float)[:, None, None]
+    raw = {"zeta": np.zeros((1, ne, nx)), "u": (lev + np.zeros((10, ne, nx + 1)))[None], "v": (-lev + np.zeros((10, ne + 1, nx)))[None]}
+    g.mask[0, 0] = False
+    b = fields.box(g, raw)
+    assert np.allclose(b["u_top"][g.mask], 9.0) and np.allclose(b["v_top"][g.mask], -9.0)
+    assert np.isnan(b["u_top"][0, 0])  # land
+    assert "u_top" not in fields.box(g, {"zeta": raw["zeta"], "ubar": raw["u"][:, 0], "vbar": raw["v"][:, 0]})  # the archive's depth means
+
+
+def test_the_top_level_kept_from_only_the_newer_outputs_is_filled_over_them():
+    t = DAY + np.arange(0, 2 * 86_400 + 1, 3 * 3600)
+    at = {int(x): {"u": np.array([1.0], dtype=np.float32), "v": np.zeros(1, np.float32), "level": np.zeros(1, np.float32)} for x in t}
+    for x in t[4:]:
+        at[int(x)].update(u_top=np.array([0.3], dtype=np.float32), v_top=np.array([-0.2], dtype=np.float32))
+    out = fields.between(t, at, np.arange(t[0], t[-1] + 1, 3600))
+    assert all("u_top" not in out[int(h)] for h in range(int(t[0]), int(t[4]), 3600))
+    assert all(np.allclose([out[int(h)]["u_top"][0], out[int(h)]["v_top"][0]], [0.3, -0.2]) for h in range(int(t[4]), int(t[-1]) + 1, 3600))
+
+
+def test_a_packed_field_is_within_half_a_step_of_its_range():
+    rng = np.random.default_rng(1)
+    a = 4.0 + 12.0 * rng.random((40, 6, 7))  # a temperature over 12 degC
+    a[:, 0, 0] = np.nan  # land
+    q, scale, offset = fields.pack(a)
+    assert q.dtype == np.int16 and scale == pytest.approx((np.nanmax(a) - np.nanmin(a)) / 65_534)
+    back = fields.unpack(q, scale, offset)
+    assert np.isnan(back[:, 0, 0]).all() and (q[:, 0, 0] == fields.FILL).all()
+    assert np.nanmax(np.abs(back - a)) <= scale / 2 + 1e-6 * 16  # half a step, and float32's own rounding
+    assert np.nanmax(np.abs(back - a)) < 1e-4
+    q, scale, offset = fields.pack(np.full((2, 3), 33.5))  # one value: kept exactly
+    assert np.allclose(fields.unpack(q, scale, offset), 33.5)
+    q, _, _ = fields.pack(np.full(4, np.nan))
+    assert (q == fields.FILL).all()
+
+
+def test_the_models_own_levels_are_kept_as_it_wrote_them():
+    g = box_grid()
+    ne, nx = g.shape
+    n = len(g.s_w) - 1
+    req = fields.request(g, True, {"w": n + 1, "u": 99})
+    assert req["w"] == [(0, 0), (0, n), (10, 15), (20, 26)]  # its interfaces, on the rho points
+    assert req["u"] == fields.request(g)["u"]  # the current's faces are not moved
+    assert "w" not in fields.request(g)
+    rng = np.random.default_rng(2)
+    raw = {"zeta": rng.random((1, ne, nx)), "u": rng.random((1, n, ne, nx + 1)) - 0.5, "v": rng.random((1, n, ne + 1, nx)) - 0.5,
+           "w": 1e-4 * (rng.random((1, n + 1, ne, nx)) - 0.5), "temp": 8 + rng.random((1, n, ne, nx)), "salt": 33 + rng.random((1, n, ne, nx))}
+    raw["temp"][0, :, 1, 1] = 1e37  # ROMS's fill on land
+    kept = fields.levels(raw, ("u", "v", "w", "temp", "salt", "AKt"), DAY)
+    assert "AKt" not in kept and int(kept["time"]) == DAY
+    assert kept["u"].shape == (n, ne, nx + 1) and kept["v"].shape == (n, ne + 1, nx) and kept["w"].shape == (n + 1, ne, nx)
+    assert all(kept[k].dtype == np.int16 for k in ("u", "v", "w", "temp", "salt"))
+    back = fields.read_levels(kept)
+    for k in ("u", "v", "w", "temp", "salt"):
+        a = np.where(np.abs(raw[k][0]) > 1e30, np.nan, raw[k][0])
+        assert np.nanmax(np.abs(back[k] - a)) <= (np.nanmax(a) - np.nanmin(a)) / 65_534 / 2 + 2e-7 * np.nanmax(np.abs(a))  # and float32's rounding
+    assert np.isnan(back["temp"][:, 1, 1]).all()
+    assert np.allclose(back["zeta"], raw["zeta"][0], atol=1e-6)
+    gl = fields.levels_grid(g, {"s_rho": np.linspace(-0.95, -0.05, n), "Cs_r": np.linspace(-0.95, -0.05, n), "theta_s": np.asarray(8.0),
+                                "other": np.zeros(3)}, {"u": n, "w": n + 1})
+    assert gl["names"].tolist() == ["u", "w"] and gl["levels"].tolist() == [n, n + 1]
+    assert "other" not in gl and float(gl["theta_s"]) == 8.0 and int(gl["Vtransform"]) == 2 and gl["h"].shape == (ne, nx)

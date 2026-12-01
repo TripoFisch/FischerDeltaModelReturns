@@ -125,10 +125,13 @@ for region in $REGIONS; do
   fi
   # What the Bay draws in from the sea and what leaves for good (#110):
   # parcel runs on the Bay's published fields, nightly; the next Bay publish
-  # carries the result (exchange.json in its work dir).
+  # carries the result (exchange.json in its work dir). The runs forward in
+  # time take the coast's published fields too (#161), and the water's age
+  # the Bay's archive (#167). About 5 minutes and 0.3 GB on the published
+  # days (measured on 30 Nov 2026's, docs/run-times.md), plus the archive.
   if [ "$MODE" = nightly ] && [ -f "$rdir/exchange.toml" ] && [ -e "$bay/published/latest" ]; then
     echo "== $region: exchange at the mouth (parcels)"
-    step exchange "$PY" -m fdmr_runner.exchange "$rdir" "$bay" --store "$store"
+    step exchange "$PY" -m fdmr_runner.exchange "$rdir" "$bay" --store "$store" --with-reach "coast=$coast"
   fi
   # Our own solver beside HYDRO over the run's last days (fdmr_runner.shadow,
   # #120): after everything the published run needs, and never failing the

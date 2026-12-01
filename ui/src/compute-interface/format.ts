@@ -272,8 +272,10 @@ export interface MeshGeometry {
   diffusivity_m2s?: number[];
   /** Typed land edges and each one's bank type (substances/banks.toml id), where the region gives them (#114). */
   shores?: { edges: [number, number][]; types: string[] };
-  /** The mouth (#114): its name, and "1" for each triangle inside it, "0" for the rest. */
-  mouth?: { name: string; inside: string };
+  /** The mouth (#114): its name, and "1" for each triangle inside it, "0" for the rest; with the
+   * estuary's bays (#197): their names, and for each triangle the number of its bay (1 for the
+   * first, "0" for none). */
+  mouth?: { name: string; inside: string; bays?: { names: string[]; of: string } };
 }
 
 /** The waves' surface Stokes drift on a mesh's open coast (`<reach>/waves.json`, #114). */

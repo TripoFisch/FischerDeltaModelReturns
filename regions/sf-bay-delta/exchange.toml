@@ -4,14 +4,21 @@
 
 reach = "bay"
 
-# The open sea, for these runs: the edge sets of the Bay mesh past which water
-# has left for the ocean. NOAA's own open boundary, while the mesh has it, and
-# the line 7.5 km inside it where the coastal reach takes over (coast.toml
-# [join], #113): the Bay mesh is published only to that line. These runs are
-# on the Bay alone, so water that crosses the line cannot come back in them,
-# though in the region it carries on in the coast's water and may: the return
-# fraction is a lower bound for that reason too.
+# The open sea, for the runs on the Bay alone: the edge sets of the Bay mesh
+# past which water has left for the ocean. NOAA's own open boundary, while the
+# mesh has it, and the line 7.5 km inside it where the coastal reach takes
+# over (coast.toml [join], #113): the Bay mesh is published only to that line.
+# The runs back in time (the flood's catchment, the water's age) are on the
+# Bay alone, so water that crossed the line is counted as from the sea.
 sea = ["open", "coast"]
+
+# The reaches the runs forward in time join to the Bay (#161), as the browser
+# joins them: water that crosses the line into the coast's water carries on
+# there and can come back on a later flood. The return fraction is also run
+# on the Bay alone with the same seeds (`returned_alone`): the difference is
+# the coast's share of the water that returns. The cycle passes each reach's
+# work dir (`--with-reach coast=...`); without it the runs are on the Bay alone.
+join = ["coast"]
 
 # The mouth: a line across the Golden Gate under the bridge, from Fort Point
 # to Lime Point, run a little onto the land at both ends so that it crosses
@@ -36,9 +43,19 @@ days = 7
 parcels_per_flood = 500
 lags_h = [6, 12, 24]
 
-# Water age: 500 parcels by volume in each bay, traced back over the record.
+# Water age: 500 parcels by volume in each bay, traced back over the record:
+# the published days, then (#167) the 180 days before them from the archive
+# of NOAA's nowcasts every 2 hours the Bay's runner keeps for its extension
+# (bay.toml [extension] fit_days, fit_every_h), its net flow from the Delta
+# set to the measured outflow ([drivers] outflow). Most of three of the four
+# bays' water was older than the 14 published days (#167's first run); 180
+# days is FDMR's choice, within the archive's year. Gaps of up to 12 hours (6
+# archived times) are filled linearly; the record starts after a longer one.
 [age]
 parcels_per_bay = 500
+record_days = 180
+archive_step_h = 2.0
+max_gap_h = 12.0
 
 # Each tide's drivers beside its return fraction: the Delta's outflow (CDEC's
 # daily net Delta outflow index, as bay.toml [extension]) and the alongshore
@@ -69,3 +86,15 @@ polygon = [[-122.56, 37.93], [-122.225, 37.93], [-122.225, 38.25], [-122.56, 38.
 [[bays]]
 name = "Suisun Bay and Carquinez Strait"
 polygon = [[-122.225, 37.98], [-121.78, 37.98], [-121.78, 38.25], [-122.225, 38.25]]
+
+# Residence time, exposure time and the return coefficient (#197): water
+# released at high water at spring and at neap tide (the ebbs of the largest
+# and the smallest tidal range at the mouth in the record), from points 1.5 km
+# apart over the Bay, 8 parcels at each, run on to the end of the record on
+# the Bay and the coast together. A tide is taken only if it leaves at least 5
+# days of record after it. All three FDMR's choices, set by what one nightly
+# run can afford (docs/run-times.md).
+[timescales]
+spacing_m = 1500.0
+per_point = 8
+min_days = 5.0

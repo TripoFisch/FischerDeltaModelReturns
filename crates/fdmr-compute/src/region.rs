@@ -328,7 +328,7 @@ impl Region {
                     n.take_handed()
                 };
                 for h in handed {
-                    self.receive_from_network(i, h.via, h.t, h.mass, h.weathering);
+                    self.receive_from_network(i, h.via, h.t, h.mass, &h.weathering);
                 }
             }
             // Meshes on, then back into the networks at the nearest crossing.
@@ -341,9 +341,9 @@ impl Region {
                 for (fate, mass, hl) in handed {
                     if let MeshFate::Handoff { id, x, y, t } = fate {
                         if let Some(&to) = self.meshes[i].meshes.get(&id) {
-                            self.mesh_to_mesh(to, x, y, t, mass, hl);
+                            self.mesh_to_mesh(to, x, y, t, mass, &hl);
                         } else {
-                            self.receive_from_mesh(i, id, x, y, mass, hl);
+                            self.receive_from_mesh(i, id, x, y, mass, &hl);
                         }
                     }
                 }
@@ -449,14 +449,14 @@ impl Region {
         }
     }
 
-    fn receive_from_network(&mut self, net: usize, via: Via, t: f64, mass: f64, hl: Weathering) {
+    fn receive_from_network(&mut self, net: usize, via: Via, t: f64, mass: f64, hl: &Weathering) {
         if let Via::Outlet(k) = via {
             match self.networks[net].outlets.get(k).copied().flatten() {
                 Some((to, node)) => {
                     self.networks[to]
                         .tracer
                         .borrow_mut()
-                        .take_parcel(node, mass, hl);
+                        .take_parcel(node, mass, *hl);
                     self.handed_in += mass;
                 }
                 None => self.lost_at_join += mass,
@@ -467,7 +467,7 @@ impl Region {
             self.meshes[c.mesh]
                 .tracer
                 .borrow_mut()
-                .take_parcel(c.x, c.y, mass, t, hl)
+                .take_parcel(c.x, c.y, mass, t, *hl)
         });
         if taken {
             self.handed_in += mass;
@@ -500,7 +500,7 @@ impl Region {
         x: f64,
         y: f64,
         mass: f64,
-        hl: Weathering,
+        hl: &Weathering,
     ) {
         let Some((net, at)) = self.crossing_in(mesh, edge, x, y) else {
             self.lost_at_join += mass;
@@ -508,19 +508,19 @@ impl Region {
         };
         let mut n = self.networks[net].tracer.borrow_mut();
         match at {
-            Entry::Cut(k) => n.take_parcel_at_cut(k, mass, hl),
-            Entry::Junction(j) => n.take_parcel(j, mass, hl),
+            Entry::Cut(k) => n.take_parcel_at_cut(k, mass, *hl),
+            Entry::Junction(j) => n.take_parcel(j, mass, *hl),
         }
         self.handed_in += mass;
     }
 
     /// What crossed from one mesh into mesh `to` at (x, y), at time t: there,
     /// or at the nearest place on it within `JOIN_NEAR_M`; else lost at the join.
-    fn mesh_to_mesh(&mut self, to: usize, x: f64, y: f64, t: f64, mass: f64, hl: Weathering) {
+    fn mesh_to_mesh(&mut self, to: usize, x: f64, y: f64, t: f64, mass: f64, hl: &Weathering) {
         let taken = {
             let mut m = self.meshes[to].tracer.borrow_mut();
             match m.locate_near(x, y, JOIN_NEAR_M) {
-                Some((_, px, py)) => m.take_parcel(px, py, mass, t, hl),
+                Some((_, px, py)) => m.take_parcel(px, py, mass, t, *hl),
                 None => false,
             }
         };
@@ -602,6 +602,33 @@ impl Region {
             out.push(s.len() as f64);
             for (x, y, t, kg) in s {
                 out.extend([x, y, t, kg]);
+            }
+        }
+        out
+    }
+
+    /// The parcels' visits to each area (`fdmr_math::visits`), every reach
+    /// together, by area: each parcel once, in the reach it is in now or
+    /// the one it left the region from. Residence times not yet ended are
+    /// counted to the region's time.
+    #[must_use]
+    pub fn visits(&self) -> Vec<fdmr_math::visits::VisitTally> {
+        use fdmr_math::visits::{VisitTally, AREAS};
+        let now = self.time();
+        let mut out = vec![VisitTally::default(); AREAS];
+        let mut add = |v: &fdmr_math::visits::Visits, open: bool| {
+            for (k, t) in out.iter_mut().enumerate() {
+                t.add(v, k, now, open);
+            }
+        };
+        for n in &self.networks {
+            for (v, open) in n.tracer.borrow().visits() {
+                add(v, open);
+            }
+        }
+        for m in &self.meshes {
+            for (v, open) in m.tracer.borrow().visits() {
+                add(v, open);
             }
         }
         out
@@ -1086,7 +1113,7 @@ mod tests {
     /// A bay (x 0 to 1000) and a coast (1000 to 2000) meeting at x = 1000,
     /// their other ends land, with the tide: a release in the bay at x = 500
     /// over two hours, 200 parcels of `w`, crosses the join to and fro.
-    fn bouncing(keep_gone: bool, w: Weathering) -> (Region, Shared<MeshTracer>) {
+    fn bouncing(keep_gone: bool, w: &Weathering) -> (Region, Shared<MeshTracer>) {
         let bay = shared(strip_with(0.0, &tide, None, Some(5), false));
         let coast = shared(strip_with(1000.0, &tide, Some(9), None, false));
         bay.borrow_mut().add_release(MeshRelease {
@@ -1095,7 +1122,7 @@ mod tests {
             start: 0.0,
             duration: 7200.0,
             mass: 1.0,
-            weathering: w,
+            weathering: *w,
             parcels: 200,
         });
         let mut region = Region::new();
@@ -1108,12 +1135,41 @@ mod tests {
     }
 
     #[test]
+    fn a_parcel_that_leaves_for_the_coast_and_comes_back_is_counted_in_once() {
+        // #162: the bay's water west of x = 800 is inside its mouth. The tide
+        // carries the release (x = 500) out past the join at x = 1000 into
+        // the coast and back, again and again: each parcel's mass is counted
+        // as come in once, though most cross the mouth many times.
+        let (mut region, bay) = bouncing(false, &Weathering::default());
+        let inside: Vec<bool> = {
+            let b = bay.borrow();
+            (0..b.triangle_count())
+                .map(|t| b.triangle_centre(t).0 < 800.0)
+                .collect()
+        };
+        bay.borrow_mut().set_inside(inside);
+        region.step_to(86_400.0);
+        let bal = region.balance();
+        assert!(close(bal.released, 1.0), "{bal:?}");
+        assert!(close(bal.entered, 1.0), "{bal:?}");
+        // The same crossings give each parcel's time scales in the bay (area 0).
+        let v = &region.visits()[0];
+        assert_eq!(v.parcels, 200);
+        assert!(v.left > 150 && v.returned > 100, "{v:?}");
+        let r = v.return_coefficient().unwrap();
+        assert!(r > 0.2 && r < 1.0, "{r}");
+        let res = v.residence_quantile(0.5).unwrap();
+        let exp = v.exposure_quantile(0.5).unwrap();
+        assert!(exp > res, "{res} {exp}");
+    }
+
+    #[test]
     fn parcels_crossing_a_join_to_and_fro_do_not_pile_up_records() {
         // #188: each crossing made a new record in the other mesh and left
         // the old one behind; now only the parcels about are held.
         let w = Weathering::decaying(Some(50_000.0));
-        let (mut kept, _) = bouncing(true, w);
-        let (mut region, bay) = bouncing(false, w);
+        let (mut kept, _) = bouncing(true, &w);
+        let (mut region, bay) = bouncing(false, &w);
         let mut most = 0;
         for k in 1..=48 {
             let t = f64::from(k) * 1800.0;

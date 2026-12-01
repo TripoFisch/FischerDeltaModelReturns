@@ -186,6 +186,10 @@ pub struct Weathering {
     /// When its mass was released, s; set when its first parcel is made
     /// (`released_at`), and kept as it passes from reach to reach.
     pub origin: Option<f64>,
+    /// Where it has been (`crate::visits`): kept as it passes from reach to
+    /// reach, so a parcel that leaves an area and comes back is known as one
+    /// coming back (#162, #197).
+    pub visits: crate::visits::Visits,
 }
 
 /// What became of a parcel's mass over one step, kg.
