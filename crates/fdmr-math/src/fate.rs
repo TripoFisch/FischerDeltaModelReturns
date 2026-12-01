@@ -469,9 +469,51 @@ pub fn manning_shear_velocity(u: f64, d: f64, n: f64) -> f64 {
     n * u.abs() * crate::G.sqrt() / d.powf(1.0 / 6.0)
 }
 
+/// A channel's Manning's n with its banks' own (#139): the bed's n over the
+/// bed's width `w` and the banks' n over both banks, each as deep as the
+/// water `d` (the rectangular channel the lateral mixing takes), composed by
+/// Horton's and Einstein's rule, each part of the wetted perimeter carrying
+/// its share of the flow at the section's mean velocity:
+/// `n = ((w n_bed^1.5 + 2 d n_bank^1.5) / (w + 2 d))^(2/3)` (Chow 1959, p.
+/// 136, ref:chow1959; as Arcement and Schneider 1989 summarize it, p. 2,
+/// ref:arcement1989). The bank's n is its type's (substances/banks.toml); a
+/// bank n that is not a number leaves the bed's.
+#[must_use]
+pub fn composite_manning(n_bed: f64, n_bank: f64, w: f64, d: f64) -> f64 {
+    if !n_bank.is_finite() || w + 2.0 * d <= 0.0 {
+        return n_bed;
+    }
+    let (w, d) = (w.max(0.0), d.max(0.0));
+    ((w * n_bed.powf(1.5) + 2.0 * d * n_bank.powf(1.5)) / (w + 2.0 * d)).powf(2.0 / 3.0)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_channels_n_is_its_bed_and_banks_by_wetted_perimeter() {
+        // The same n everywhere is that n.
+        assert!(close(
+            composite_manning(0.03, 0.03, 100.0, 5.0),
+            0.03,
+            1e-12
+        ));
+        // A wide channel is its bed's; a deep narrow slot its banks'.
+        assert!(close(composite_manning(0.025, 0.1, 1e6, 1.0), 0.025, 1e-5));
+        assert!(close(composite_manning(0.025, 0.1, 1e-6, 10.0), 0.1, 1e-5));
+        // 100 m wide, 5 m deep: the banks are 10 of the 110 m of wetted perimeter.
+        let n = composite_manning(0.025, 0.104, 100.0, 5.0);
+        let want =
+            ((100.0 * 0.025_f64.powf(1.5) + 10.0 * 0.104_f64.powf(1.5)) / 110.0).powf(2.0 / 3.0);
+        assert!(close(n, want, 1e-12) && n > 0.025 && n < 0.104);
+        // An untyped bank leaves the bed's.
+        assert!(close(
+            composite_manning(0.025, f64::NAN, 100.0, 5.0),
+            0.025,
+            1e-12
+        ));
+    }
 
     fn close(a: f64, b: f64, tol: f64) -> bool {
         (a - b).abs() <= tol

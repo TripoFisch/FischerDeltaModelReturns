@@ -98,3 +98,29 @@ def test_wind_series_turns_a_bearing_into_the_way_the_wind_blows():
     assert north[4] == pytest.approx(-8.0) and east[4] == pytest.approx(0.0, abs=1e-12)  # from the north: southward
     assert east[2] == pytest.approx(5.0 * 2 / 3) and north[2] == pytest.approx(-8.0 / 3)  # a third of the way on
     assert (covered, hours) == (2, 2)
+
+
+def test_cells_outline_a_block_and_close_a_surveys_gaps():
+    m = 1 / pool_water.M_PER_DEG
+    # A 3 x 2 block of 100 m cells with its middle top cell missing: one ring, a notch.
+    cells = [(i * 100 * m, j * 100 * m) for i in range(3) for j in range(2) if (i, j) != (1, 1)]
+    (ring,) = pool_water.cells_outline(cells, 100.0)
+    pts, area = pool_water.points([ring], spacing_m=10.0, max_points=10_000)
+    assert area == pytest.approx(5 * 100 * 100, rel=0.05)
+    # Survey bins off their grid by up to a quarter bin leave slivers between them; closing fills them.
+    jitter = [((i + (0.25 if i % 2 else -0.2)) * 50 * m, j * 50 * m) for i in range(6) for j in range(4)]
+    assert len(pool_water.cells_outline(jitter, 50.0)) > 1
+    (closed,) = pool_water.cells_outline(jitter, 50.0, close=3)
+    _, area = pool_water.points([closed], spacing_m=5.0, max_points=100_000)
+    assert area == pytest.approx(24 * 50 * 50, rel=0.12)
+
+
+def test_little_franks_tract_is_drawn_on_its_survey():
+    import json
+    from pathlib import Path
+
+    d = json.loads((Path(__file__).resolve().parents[2] / "regions" / "sf-bay-delta" / "pool_water.json").read_text(encoding="utf-8"))
+    p = d["pools"]["little_franks_tract"]
+    assert "LittleFranksTract" in p["source"] and len(p["outline"]) == 1
+    # DWR's table: 286.141 acres at 0 ft NAVD88 (1.158 km2); the survey's sounded water about that.
+    assert 1.05e6 < p["area_m2"] < 1.2e6

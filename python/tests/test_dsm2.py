@@ -284,6 +284,26 @@ END
         with_reservoir_tables(text, {"mildred": survey})
 
 
+def test_little_franks_tracts_survey_holds_less_than_dwrs_table():
+    """#168: DWR's 2020 survey of Little Franks Tract, binned, as its table
+    below 0 m: DWR's RESERVOIR_VOL rows (reservoir_std_delta_grid.inp,
+    ref:dwr2026dsm2input) hold 1,654 acre-ft below 0 m, the survey 999."""
+    from pathlib import Path
+
+    from fdmr_plugins.flooded import load_surveys
+    from fdmr_plugins.dsm2.study import US_FT, surveyed_table, table_volume
+
+    region = Path(__file__).resolve().parents[2] / "regions" / "sf-bay-delta"
+    survey = load_surveys(region / "bathymetry", ["little_franks_tract"])["little_franks_tract"]
+    dwr = [(-10.433, 0), (-3.281, 220.52), (-1.64, 274.45), (0, 286.141), (1.64, 293.217), (3.281, 296.166),
+           (4.921, 297.149), (6.562, 297.198), (8.202, 297.23), (9.843, 297.252), (13.123, 297.268), (16.404, 297.268)]
+    rows = surveyed_table(dwr, survey)
+    assert len(rows) <= 50 and rows[-1] == dwr[-1]
+    assert round(table_volume(dwr, 0.0)) == 1654 and round(table_volume(rows, 0.0)) == 999
+    assert round(table_volume(dwr, 1 / US_FT)) == 2613 and round(table_volume(rows, 1 / US_FT)) == 1957
+    assert survey[-1][1] == 447 * 50.0**2  # 1.12 km2 sounded, against DWR's 1.16 at 0 ft
+
+
 def test_surveyed_areas_rise_from_the_deepest_bin_to_all_of_them():
     from fdmr_plugins.flooded import surveyed_areas
 

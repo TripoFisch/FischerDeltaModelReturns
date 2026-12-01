@@ -422,6 +422,36 @@ in = "DWR GIS, i06 Single Beam Bathymetry feature service, layer 26; single-beam
 url = "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/26"
 checked = "Read 29 Nov 2026: the layer's description (survey dates, method, datums, units); 210,817 soundings"
 
+[dwr2020littlefranks]
+authors = "California Department of Water Resources, North Central Region Office"
+year = 2020
+title = "Bathymetric survey of Little Franks Tract, 19-20 February 2020 (i06_Bathy_NCRO_20200220_LittleFranksTract)"
+kind = "data"
+in = "DWR GIS, i06 Single Beam Bathymetry map service, layer 83 (California Natural Resources Agency open data); single-beam echo sounder, IAPPK-corrected; NAD83 California State Plane zone III and NAVD88, US feet"
+url = "https://utility.arcgis.com/usrsvcs/servers/8e350b44bc8b449b82b8260dccc770a7/rest/services/Elevation/i06_SingleBeam_Bathymetry/MapServer/83"
+note = "The layer's description and DWR's catalog entry (publish.data.ca.gov, i06-bathy-ncro-20200220-littlefrankstract) call it a survey of Suisun Slough, but all 304,903 soundings lie over Little Franks Tract (38.046 to 38.055 N, 121.657 to 121.635 W), west of the 2018 Franks Tract survey. Its description says single-beam, not multibeam. DWR requests acknowledgement for products derived from it."
+checked = "Read 30 Nov 2026: the layer's description (survey dates, method, datums, units, use constraints); 304,903 soundings, binned to 447 bins of 50 m"
+
+[arcement1989]
+authors = "Arcement, G. J., and Schneider, V. R."
+year = 1989
+title = "Guide for selecting Manning's roughness coefficients for natural channels and flood plains"
+kind = "report"
+in = "U.S. Geological Survey Water-Supply Paper 2339"
+doi = "10.3133/wsp2339"
+note = "Table 1 (p. 4), base values of n by bed and bank material: firm soil 0.025-0.032, coarse sand (1-2 mm) 0.026-0.035, gravel (2-64 mm) 0.028-0.035, cobble (64-256 mm) 0.030-0.050, boulder (over 256 mm) 0.040-0.070. Table 2 (p. 7), the adjustment for vegetation: 'very large', 0.050-0.100, includes dense cattails along the channel. Cowan's sum, eq. 3 (p. 2); composite n over a section's parts as Chow 1959 p. 136 gives them (p. 2). A U.S. government work."
+checked = "Report read, Tables 1 and 2 and pp. 2-4, 30 Nov 2026"
+
+[dwr2026dsm2grid]
+authors = "California Department of Water Resources"
+year = 2026
+title = "DSM2 Grid 2026-04-16 historical shapefiles"
+kind = "data"
+in = "California Natural Resources Agency Open Data, DSM2 Georeferenced Model Grid"
+url = "https://data.cnra.ca.gov/dataset/dsm2-georeferenced-model-grid"
+note = "DWR's DSM2 channel centrelines and nodes in UTM zone 10 (i12_DSM2_Grid_V2020-04-16_Hist_*), the grid the live run uses (dsm2.toml `grid`)."
+checked = "Downloaded and read, 30 Nov 2026: 158 KB, the channel centrelines and nodes shapefiles"
+
 [dwr2016clifton]
 authors = "California Department of Water Resources, North Central Region Office"
 year = 2016

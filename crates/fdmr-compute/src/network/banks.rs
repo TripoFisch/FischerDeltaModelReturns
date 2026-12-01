@@ -19,9 +19,18 @@ impl NetworkTracer {
     }
 
     /// Each channel's Manning's n, in channel order: with its depth and speed,
-    /// its shear velocity, and so its lateral mixing (`banks_now`).
+    /// its shear velocity, and so its lateral mixing (`banks_now`). The bed's,
+    /// where a bank type's own n is given (`set_bank_manning`).
     pub fn set_manning(&mut self, n: &[f64]) {
         self.manning = n.to_vec();
+    }
+
+    /// Each bank type's Manning's n, by its index (substances/banks.toml,
+    /// #139): a typed channel's n is then its bed's and its banks' by the
+    /// wetted perimeter each takes (`fate::composite_manning`). NaN, or a type
+    /// not given: the channel's own n alone.
+    pub fn set_bank_manning(&mut self, n: &[f64]) {
+        self.bank_manning = n.to_vec();
     }
 
     /// The water in channel `c` at `t`, for working out a release's rates:
@@ -74,7 +83,14 @@ impl NetworkTracer {
                         return 0.0;
                     }
                     let u = f64::midpoint(now.u_up[c], now.u_down[c]);
-                    let us = fate::manning_shear_velocity(u, d, self.manning[c]);
+                    let n_bank = self.banks[c]
+                        .and_then(|t| self.bank_manning.get(t).copied())
+                        .unwrap_or(f64::NAN);
+                    let us = fate::manning_shear_velocity(
+                        u,
+                        d,
+                        fate::composite_manning(self.manning[c], n_bank, w, d),
+                    );
                     fate::bank_meeting_rate(w, fate::transverse_mixing(d, us))
                 })
                 .collect(),
@@ -157,6 +173,40 @@ mod tests {
         assert!((b.ashore[2] - want).abs() < 0.35, "{} {want}", b.ashore[2]);
         assert!((b.in_water + b.ashore[2] - 10.0).abs() < 1e-9, "{b:?}");
         assert!((b.afloat - b.in_water).abs() < 1e-12);
+    }
+
+    #[test]
+    fn a_rougher_bank_mixes_faster_by_its_share_of_the_wetted_perimeter() {
+        // A marsh-edge bank (n 0.104) beside a bed of n 0.03, 10 m wide and 1 m
+        // deep: the channel's n is the composite, and so are its u* and its rate.
+        let mut t = channel(1.0);
+        let mut bank_n = vec![f64::NAN; BANK_TYPES];
+        bank_n[2] = 0.104;
+        t.set_bank_manning(&bank_n);
+        release(
+            &mut t,
+            floating(Shore {
+                stick: 0.5,
+                refloat: 0.0,
+            }),
+        );
+        t.step_to(600.0);
+        let n = fate::composite_manning(0.03, 0.104, 10.0, 1.0);
+        assert!(n > 0.03 && n < 0.104);
+        let us = fate::manning_shear_velocity(0.1, 1.0, n);
+        let rate = 0.5 * fate::bank_meeting_rate(10.0, fate::transverse_mixing(1.0, us));
+        let want = 10.0 * (1.0 - (-rate * 600.0).exp());
+        let b = t.balance();
+        assert!((b.ashore[2] - want).abs() < 0.4, "{} {want}", b.ashore[2]);
+        // More than the bed's n alone would strand.
+        let us0 = fate::manning_shear_velocity(0.1, 1.0, 0.03);
+        let alone = 10.0
+            * (1.0
+                - (-0.5
+                    * fate::bank_meeting_rate(10.0, fate::transverse_mixing(1.0, us0))
+                    * 600.0)
+                    .exp());
+        assert!(want > alone + 0.5, "{want} {alone}");
     }
 
     #[test]

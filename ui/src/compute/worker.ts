@@ -142,6 +142,8 @@ interface Net {
   quality: DayFiles | null;
   /** Each channel's water-surface width, m, if published. */
   widths: Float64Array | null;
+  /** Each channel's bank type by its place in the library (-1: untyped) and its own Manning's n, where any is typed (#139). */
+  banks: { types: Int32Array; manning: Float64Array } | null;
   /** Each pool's water surface, m² (flooded islands, forebays): flow particles live there too. */
   poolAreas: Float64Array;
   /** Each pool's id, in the engine's order. */
@@ -547,7 +549,7 @@ async function open(cycle: string, reach: string, n: number, substances?: string
   // The depth layers a mesh reach publishes (the first such reach's names: one scheme is shown at a time).
   const depthLayers = meshReaches.find((r) => r.layered?.names.length)?.layered?.names ?? [];
   const views = meshReaches.some((r) => r.views?.days.length);
-  post({ type: "ready", start, end, now, timezone: ix.timezone ?? "UTC", length: engine!.length(), certainty, step, networks: netReaches.map((r) => r.id), meshes: meshReaches.map((r) => r.id), lines: lineReaches.map((r) => r.id), depthLayers, views, library, banksTyped: meshReaches.some((r) => (r.shores ?? 0) > 0) });
+  post({ type: "ready", start, end, now, timezone: ix.timezone ?? "UTC", length: engine!.length(), certainty, step, networks: netReaches.map((r) => r.id), meshes: meshReaches.map((r) => r.id), lines: lineReaches.map((r) => r.id), depthLayers, views, library, banksTyped: meshReaches.some((r) => (r.shores ?? 0) > 0) || netReaches.some((r) => (r.banks ?? 0) > 0) });
   frame();
   ahead(now);
   // Network and mesh reaches load in the background: the river is ready to play first.
@@ -661,6 +663,7 @@ async function loadNetwork(cycle: string, id: string, netDays: string[]): Promis
     nodeIndex,
     outlets: [],
     widths: g.elements.every((e) => e.width_m !== undefined) ? Float64Array.from(g.elements.map((e) => e.width_m!)) : null,
+    banks: channelBanks(g),
     poolAreas: Float64Array.from((g.pools ?? []).map((p) => p.area_m2 ?? 0)),
     poolIds: (g.pools ?? []).map((p) => p.id),
     poolWater: (g.pools ?? []).map((p) => (p.points?.length ? Float64Array.from(p.points.flat()) : null)),
@@ -734,6 +737,17 @@ async function loadLayers(): Promise<void> {
   const made = meshes.filter((m) => m.layered && !m.layers).map((m) =>
     (m.layers = new DayFiles(m.layered!.days, (d) => `${cycleUrl}/${m.id}/${d}.layers.fdf`, (b) => m.engine?.load_layers(b), false, false)));
   await need(shown(), made);
+}
+
+/** A network's typed banks as the engine takes them (#139): each channel's bank type by its place in the library, -1 where
+ *  untyped, with each channel's own Manning's n; none unless a channel is typed and every channel has its n. */
+function channelBanks(g: NetworkGeometry): { types: Int32Array; manning: Float64Array } | null {
+  if (!library || !g.elements.some((e) => e.bank) || !g.elements.every((e) => e.manning !== undefined)) return null;
+  const order = new Map(library.bank_types.map((b, i) => [b.id, i]));
+  return {
+    types: Int32Array.from(g.elements.map((e) => (e.bank ? order.get(e.bank) ?? -1 : -1))),
+    manning: Float64Array.from(g.elements.map((e) => e.manning!)),
+  };
 }
 
 /** A mesh's typed shores as the engine takes them: node pairs, and each one's bank type by its place in the library. */
@@ -936,6 +950,12 @@ function build(t: number): void {
       }
     }
     ne.set_outlets(Uint32Array.from(at));
+    if (net.banks && library) {
+      // Typed banks (#139): what floats strands there, at the lateral mixing of each channel's own n and its banks'.
+      ne.set_banks(net.banks.types);
+      ne.set_manning(net.banks.manning);
+      ne.set_bank_manning(Float64Array.from(library.bank_types.map((b) => b.manning ?? NaN)));
+    }
     if (netFlow) ne.set_net_flow(true);
     // A pool's particles drift over its mapped water at the horizontal mixing
     // the Bay's mesh uses (its currents are not known: drawing only).

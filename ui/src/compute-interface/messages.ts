@@ -272,7 +272,8 @@ export interface SubstanceLibrary {
   /** The kinds of place a substance is taken up at, in the order the engine numbers them. */
   place_types: { id: string; name: string; note: string }[];
   /** The bank types, in the order the engine numbers them. */
-  bank_types: { id: string; name: string; esi: string[]; source: string[] }[];
+  /** Bank types (substances/banks.toml): each one's ESI classes and its Manning's n (#139). */
+  bank_types: { id: string; name: string; esi: string[]; manning: number; source: string[] }[];
   /** What is taken where the model does not know the water's temperature. */
   fallback: { temperature_c: number; note: string };
   substances: SubstanceDef[];

@@ -111,15 +111,15 @@ def tables(breaches: list[Breach]) -> tuple[str, str, str]:
     return "\n".join(grid), "\n".join(start), "\n".join(rules)
 
 
-def _with_file(text: str, block: str, path: str) -> str:
+def _with_file(text: str, block: str, path: str, note: str = "a what-if's breached levees (#130)") -> str:
     """A main file's text with `path` added at the end of its `block` of
     included files (a later file outranks an earlier one), or a new block."""
     lines = text.split("\n")
     for i, line in enumerate(lines):
         if line.split("#")[0].strip().upper() == block:
             j = next(k for k in range(i + 1, len(lines)) if lines[k].split("#")[0].strip().upper() == "END")
-            return "\n".join(lines[:j] + [f"{path}    # a what-if's breached levees (#130)"] + lines[j:])
-    return text.rstrip("\n") + f"\n\n{block}\n{path}    # a what-if's breached levees (#130)\nEND\n"
+            return "\n".join(lines[:j] + [f"{path}    # {note}"] + lines[j:])
+    return text.rstrip("\n") + f"\n\n{block}\n{path}    # {note}\nEND\n"
 
 
 def add(run_dir: Path, mains: list[str], breaches: list[Breach]) -> list[dict]:
@@ -148,3 +148,96 @@ def add(run_dir: Path, mains: list[str], breaches: list[Breach]) -> list[dict]:
                     f"a breach {b.width_m:g} m wide to {b.invert_m:g} m NAVD88 at DSM2 node {b.node}, weir coefficient "
                     f"{b.coef:g}; the island starts nearly dry, {START_DEPTH_M:g} m over its floor at {b.floor():g} m, {b.areas[-1] / 1e6:.2f} km2"}
             for b in breaches]
+
+
+# Tidal pools missing from DWR's grid (#163): water that is open to the tide
+# all year, such as a restored tract whose levee was opened, as DWR itself
+# represents its restored sites (Decker Island, Yolo Flyway, Tule Red,
+# Lindsey Slough in ref:dwr2026dsm2input): a reservoir, its area against
+# level, joined to a channel's node through weirs that are always open
+# (GATE_WEIR_DEVICE, DEFAULT_OP gate_open), with no rule. HYDRO and our own
+# solver read them alike.
+POOLS_FILE = "tidal_pools"
+
+
+@dataclass(frozen=True)
+class Opening:
+    """A weir from a pool to a node: its width (m), crest (m NAVD88) and
+    flow coefficient both ways."""
+
+    node: int
+    width_m: float
+    crest_m: float
+    coef: float
+
+
+@dataclass(frozen=True)
+class TidalPool:
+    """A pool open to the tide: its name in DSM2 (a new reservoir), its area
+    against level (m NAVD88, m², rising), its starting level (m NAVD88) and
+    its openings."""
+
+    name: str
+    levels: tuple[float, ...]
+    areas: tuple[float, ...]
+    start_m: float
+    openings: tuple[Opening, ...]
+
+
+def pool_tables(pools: list[TidalPool]) -> tuple[str, str]:
+    """The grid and the start of tidal pools, each as a DSM2 input file's text."""
+    for p in pools:
+        if len(p.levels) != len(p.areas) or len(p.levels) < 2:
+            raise ValueError(f"{p.name}: its area against level needs two or more levels, each with an area")
+        if any(x >= y for x, y in zip(p.levels, p.levels[1:])) or any(x > y for x, y in zip(p.areas, p.areas[1:])):
+            raise ValueError(f"{p.name}: its levels must rise and its areas never shrink")
+        if not p.openings:
+            raise ValueError(f"{p.name}: a tidal pool needs an opening")
+        if len(p.levels) + 1 > 50:
+            raise ValueError(f"{p.name}: HYDRO takes at most 50 rows of area against level (maxreselevs)")
+    head = "# Tidal pools missing from DWR's grid (fdmr_plugins.dsm2.breach, #163)\n"
+
+    def vol_rows(p: TidalPool) -> list[tuple[float, float]]:
+        rows = list(zip(p.levels, p.areas))
+        if rows[-1][0] < TOP_M:
+            rows.append((TOP_M, rows[-1][1]))  # walls above the table: its levees
+        return rows
+
+    grid = [head, "RESERVOIR", "NAME  AREA  BOT_ELEV"]
+    grid += [f"{p.name}  {p.areas[-1] / FT**2 / 1e6:.6f}  {p.levels[0] / FT:.3f}" for p in pools]
+    grid += ["END", "", "RESERVOIR_VOL", "RES_NAME  ELEV  AREA"]
+    grid += [f"{p.name}  {z / FT:.3f}  {a / ACRE:.3f}" for p in pools for z, a in vol_rows(p)]
+    grid += ["END", "", "GATE", "NAME  FROM_OBJ  FROM_IDENTIFIER  TO_NODE"]
+    nodes = {p.name: sorted({o.node for o in p.openings}) for p in pools}
+    grid += [f"{p.name}_{n}  reservoir  {p.name}  {n}" for p in pools for n in nodes[p.name]]
+    grid += ["END", "", "GATE_WEIR_DEVICE",
+             "GATE_NAME  DEVICE  NDUPLICATE  WIDTH  ELEV  HEIGHT  CF_FROM_NODE  CF_TO_NODE  DEFAULT_OP"]
+    for p in pools:
+        for k, o in enumerate(p.openings, 1):
+            grid.append(f"{p.name}_{o.node}  opening{k}  1.000  {o.width_m / FT:.3f}  {o.crest_m / FT:.3f}  9999.000  "
+                        f"{o.coef:.4f}  {o.coef:.4f}  gate_open")
+    grid += ["END", ""]
+    start = [head, "RESERVOIR_IC", "RES_NAME  STAGE"]
+    start += [f"{p.name}  {max(p.start_m, p.levels[0] + START_DEPTH_M) / FT:.3f}" for p in pools]
+    start += ["END", ""]
+    return "\n".join(grid), "\n".join(start)
+
+
+def add_pools(run_dir: Path, mains: list[str], pools: list[TidalPool]) -> list[dict]:
+    """Add tidal pools to a built run folder (HYDRO's main only, as `add`
+    explains). Returns what was added, for the run's assumptions."""
+    if not pools:
+        return []
+    grid, start = pool_tables(pools)
+    files = {k: run_dir / f"{POOLS_FILE}_{k}.inp" for k in ("grid", "ic")}
+    files["grid"].write_text(grid, encoding="utf-8")
+    files["ic"].write_text(start, encoding="utf-8")
+    p = run_dir / mains[0]
+    note = "tidal pools missing from DWR's grid (#163)"
+    text = _with_file(p.read_text(encoding="utf-8"), "GRID", str(files["grid"]), note)
+    text = _with_file(text, "INITIAL_CONDITION", str(files["ic"]), note)
+    p.write_text(text, encoding="utf-8")
+    return [{"input": f"tidal pool {p.name}",
+             "how": f"added to DWR's grid (#163): {p.areas[-1] / 1e6:.2f} km2, floor {p.levels[0]:g} m NAVD88, open to "
+                    + ", ".join(f"node {o.node} over {o.width_m:g} m at {o.crest_m:g} m" for o in p.openings)}
+            for p in pools]

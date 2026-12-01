@@ -57,7 +57,11 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
     out = {
         "version": VERSION,
         "place_types": [{"id": p["id"], "name": p["name"], "note": p.get("note", "")} for p in place_types],
-        "bank_types": [{"id": b["id"], "name": b["name"], "esi": b["esi"], "note": b.get("note", ""), "source": ["ref:white2026esi"]} for b in banks],
+        "bank_types": [{"id": b["id"], "name": b["name"], "esi": b["esi"], "note": b.get("note", ""),
+                        # The bank's Manning's n (#139): with the channel's own, its shear velocity.
+                        "manning": sourced(b.get("manning"), f"bank type {b['id']} manning", problems),
+                        "source": ["ref:white2026esi"] + ([b["manning"]["source"]] if isinstance(b.get("manning"), dict) else [])}
+                       for b in banks],
         "fallback": lib["fallback"],
         "substances": [],
     }
