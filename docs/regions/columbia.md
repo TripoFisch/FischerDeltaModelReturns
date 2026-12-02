@@ -2,7 +2,7 @@
 
 The model's third region: the Columbia's estuary and tidal river, from Bonneville Dam and Willamette Falls to the bar. The owner chose it on 1 Dec 2026 because it behaves unlike the other two. Its tide is strong (a diurnal range of 2.6 m at Astoria) and its river is large (5,500 m³/s a year on average, over 10,000 m³/s in the freshet). Its salt swings between a wedge and a partly mixed estuary with the spring-neap cycle and the river's flow. So it tests the model as a general one: each region is the others' held-out check.
 
-This page holds the data inventory, the region's design, how it was built and checked (`regions/columbia/`), and what is left (section 3). The region is not yet in the live cycles: its timetable is written and commented out. Every fact below was read on 30 Nov 2026 (Pacific time; about 06:00-08:00 UTC on 1 Dec 2026) unless another date is given. The full notes, with every URL queried, are in the session notes `194-columbia-*.md`.
+This page holds the data inventory, the region's design, how it was built and checked (`regions/columbia/`), and what is left (section 3). The region is live since 2 Dec 2026: in the runner's cycles (hourly at :35, nightly at 09:35 UTC) and at https://tripofisch.com/sturgeon/columbia/. Every fact below was read on 30 Nov 2026 (Pacific time; about 06:00-08:00 UTC on 1 Dec 2026) unless another date is given. The full notes, with every URL queried, are in the session notes `194-columbia-*.md`.
 
 ## 1. Data inventory
 
@@ -236,7 +236,7 @@ Built on 1 Dec 2026 from a cycle run by hand in the development box (the cycle o
 
 ### The map
 
-A Protomaps extract over (-124.40, 45.30, -121.85, 46.45): the bar and the near plume to Bonneville, Willamette Falls to Grays Bay (`region.toml` [basemap]).
+A Protomaps extract over (-124.40, 45.30, -121.85, 46.45): the bar and the near plume to Bonneville, Willamette Falls to Grays Bay (`region.toml` [basemap]). Cut on the runner on 2 Dec 2026 (`fdmr_runner.basemap`): 128 MB, 7 s.
 
 ### Its cost on CT 705
 

@@ -20,8 +20,7 @@
     handle_path /sturgeon/rhine-meuse/* {
         reverse_proxy 192.168.5.231:8091
     }
-    # The Columbia (#194): to be added on the edge when the region goes live;
-    # not yet in force there on 1 Dec 2026.
+    # The Columbia (#194): in force on the edge since 2 Dec 2026.
     redir /sturgeon/columbia /sturgeon/columbia/?region=columbia 308
     @sturgeon_col_bare {
         path /sturgeon/columbia/
