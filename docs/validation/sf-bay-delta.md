@@ -31,12 +31,13 @@ filtered (Godin's filter, [godin1972](../references.md#godin1972)) and raw are r
 | [bd-ledger](#bd-ledger) | forecasts | flow, temperature, conductance, salinity and SSC at 89 check points, by lead day 1 to 15, against persistence | yes in time: each prediction is scored against readings taken after it was made. At lead 0 a station that feeds a correction (river temperature, the Bay's) is not held out | the ledger's last 30 days, live and hindcast cycles apart | [tools/validation/snapshots/sf-bay-delta.json](../../tools/validation/snapshots/sf-bay-delta.json) |
 | [bd-station-checks](#bd-station-checks) | tidal network, Bay mesh, river routing | each cycle's own checks: Delta flows and net flows, EC, temperature, SSC; the Bay's levels and salinity; river temperature | DSM2 and NOAA's forecast are run as their makers calibrated them, not fitted to these stations. River temperature is also scored left out: corrected from the other stations alone (left_out_*). The Bay's corrected fields use the stations they are checked at, so those are in sample | the last 14 days, each cycle | [tools/validation/snapshots/sf-bay-delta.json](../../tools/validation/snapshots/sf-bay-delta.json) |
 | [bd-experiments](#bd-experiments) | tidal network | EC and net flow (daily means) with and without four gate and barrier operations | the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, [dwr2022dsm2cal](../references.md#dwr2022dsm2cal)); 2015 is inside it | 2015, 2018, 2021 and 2023, half a year to a year each | [tools/validation/snapshots/sf-bay-delta.json](../../tools/validation/snapshots/sf-bay-delta.json) |
+| [bd-long-reruns](#bd-long-reruns) | tidal network | flow, stage and EC every 15 minutes at 12 flow, 11 stage and 23 EC gauges, years at a time: raw and tidally filtered, timing, tidal phase, the spring-neap tidal range, daily means against the gauge's climatology, and each flood and drought on its own days | DSM2 is run as DWR calibrated it, not fitted to these gauges; DWR's flow calibration was WY2011-2012 and its EC calibration WY2010-2017 ([dwr2022dsm2cal](../references.md#dwr2022dsm2cal)), so water years 2015-2017 are inside the EC calibration and 2018-2024 after it | water years 2015 (from 1 January) to 2024; 2008, 2011 and 2014 once DWR's 2023.01 set is on the runner | `tools/validation/long_reruns/results.json` (not yet) |
 | [bd-dye-backtrace-1997](#bd-dye-backtrace-1997) | tidal network | a dye release traced back from the stations that saw it (#196): when the water traced back passed the release place, and where it was at the release time, against the documented release; and the dye's arrival carried forward | yes: nothing was fitted to the release; the bars (a fifth of each station's travel time and distance) were set before the run | 28 April to 3 May 1997 | [tools/validation/backtrace/README.md](../../tools/validation/backtrace/README.md) |
-| [bd-channel-hinge](#bd-channel-hinge) | river routing | velocity and top width at USGS gauges, from the fitted channel shapes | the last two years of measurements; fitted on the ten before | twelve years per gauge | [tools/validation/channel_hinge/results.md](../../tools/validation/channel_hinge/results.md) |
-| [bd-bay-layers](#bd-bay-layers) | Bay mesh | salinity and temperature through the water column | yes: the profiles are not used by any correction | see the notes | [tools/validation/bay_layers/README.md](../../tools/validation/bay_layers/README.md) |
-| [bd-blooms](#bd-blooms) | forecasts | the bloom forecast's classes against cyanobacteria surveys | yes: the class boundaries come from the literature, not these data | 2007-2021 | [tools/validation/blooms/results.md](../../tools/validation/blooms/results.md) |
-| [bd-sturgeon](#bd-sturgeon) | forecasts | the fishing forecast's salinity and temperature bands against trammel-net catches | see the notes | 2006-2022 | [tools/validation/cdfw_sturgeon/results.md](../../tools/validation/cdfw_sturgeon/results.md) |
-| [bd-solver-shadow](#bd-solver-shadow) | tidal network | our own solver's levels, flows and QUAL's EC on its flows, against DSM2's HYDRO | not a measurement check: model against model, each cycle | the shadow's window, each cycle | [tools/validation/solver/README.md](../../tools/validation/solver/README.md) |
+| [bd-channel-hinge](#bd-channel-hinge) | river routing | velocity and top width at USGS gauges, from the fitted channel shapes | the last two years of measurements; fitted on the ten before | twelve years per gauge | [tools/validation/channel_hinge/results.json](../../tools/validation/channel_hinge/results.json) |
+| [bd-bay-layers](#bd-bay-layers) | Bay mesh | salinity and temperature through the water column | yes: the profiles are not used by any correction | see the notes | [tools/validation/bay_layers/results.json](../../tools/validation/bay_layers/results.json) |
+| [bd-blooms](#bd-blooms) | forecasts | the bloom forecast's classes against cyanobacteria surveys | yes: the class boundaries come from the literature, not these data | 2007-2021 | [tools/validation/blooms/results.json](../../tools/validation/blooms/results.json) |
+| [bd-sturgeon](#bd-sturgeon) | forecasts | the fishing forecast's salinity and temperature bands against trammel-net catches | see the notes | 2006-2022 | [tools/validation/cdfw_sturgeon/results.json](../../tools/validation/cdfw_sturgeon/results.json) |
+| [bd-solver-shadow](#bd-solver-shadow) | tidal network | our own solver's levels, flows and QUAL's EC on its flows, against DSM2's HYDRO | not a measurement check: model against model, each cycle | the shadow's window (the run's last 21 days), each cycle recorded | [tools/validation/solver/shadow.json](../../tools/validation/solver/shadow.json) |
 | [delta-land-drains](#delta-land-drains) | tidal network | the salinity of what the land's drains return, under each land law (prescribed, salt balance, soil store) | the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, [dwr_deltacd](../references.md#dwr_deltacd)). The prescribed series: no, DWR made its seasonal drain salinity from MWQI's samples | the experiments' judged days, 2015 to 2023 (#191: the runs' first months, while the channels fill with salt, left out); MWQI's record compared by island and calendar month | [tools/validation/land_drains/results.json](../../tools/validation/land_drains/results.json) |
 | [bd-fishing-history](#bd-fishing-history) | forecasts | the fishing forecast's months, season factors and salinity and temperature bands against the surveys' presence by month, the water each catch was made in, and anglers' catch by month | partly: since #190 (the owner's decision, 1 Dec 2026) striped bass's, American shad's and fall-run Chinook's month-by-month seasons and green sturgeon's salinity range are read from these surveys, so for them the check shows the rule follows the record, not a test; the rest (white sturgeon, every salinity and temperature band, green sturgeon's temperature range) come from the literature and the regulations, not from these data. The anglers' survey is not used for any rule | 1959-2026 (the surveys); July 2009 to December 2016 (the anglers) | [tools/validation/fish_history/results.json](../../tools/validation/fish_history/results.json) |
 | [bd-survey-water](#bd-survey-water) | tidal network, Bay mesh | temperature and salinity at each fish survey sample's place and hour: surface, column and bottom | yes: no correction uses these readings | where the runner's published cycles and hindcasts overlap the surveys; and the Delta's historical run on DWR's historical inputs, 1 Jan 2015 to 1 Dec 2024 (historical.py), 102,601 readings in the Delta, scored for salinity only: the historical run has no temperature (#205) | [tools/validation/survey_wq/results.json](../../tools/validation/survey_wq/results.json) |
@@ -135,6 +136,8 @@ RMSE of the model, in the quantity's stored units:
 | live | stanislaus | discharge | 0.129 | 0.259 | 0.358 | 0.386 | – | – | – | – | – | – | – | – | – | – |
 | live | tuolumne | discharge | 0.061 | 0.076 | 0.127 | 0.176 | – | – | – | – | – | – | – | – | – | – |
 | live | yuba | discharge | 0.237 | 0.461 | 0.641 | 0.647 | – | – | – | – | – | – | – | – | – | – |
+
+No climatology yet: the store holds less than three years at every check point (#132; the Bay-Delta's USGS and CDEC gauges are backfilled by `tools/validation/backfill_history.py`).
 
 ### bd-station-checks
 
@@ -446,6 +449,17 @@ The cycle of 2026-11-29T18:15Z, as it published its checks (differences as each 
 | SSI | ec | 183 | 321 | 386 | 331 | 0.971 | 0.780 | 0.951 |
 | RVB | ec | 183 | 6.125 | 45.3 | 22.6 | 0.886 | -3.146 | 0.709 |
 
+### bd-long-reruns
+
+- **Tests:** tidal network: flow, stage and EC every 15 minutes at 12 flow, 11 stage and 23 EC gauges, years at a time: raw and tidally filtered, timing, tidal phase, the spring-neap tidal range, daily means against the gauge's climatology, and each flood and drought on its own days.
+- **Data:** DWR's historical DSM2 inputs ([dwr2026dsm2input](../references.md#dwr2026dsm2input)); USGS and CDEC gauges ([usgs_waterdata](../references.md#usgs_waterdata), [cdec](../references.md#cdec)); water-year classes from [dwr_wsihist](../references.md#dwr_wsihist).
+- **Held out:** DSM2 is run as DWR calibrated it, not fitted to these gauges; DWR's flow calibration was WY2011-2012 and its EC calibration WY2010-2017 ([dwr2022dsm2cal](../references.md#dwr2022dsm2cal)), so water years 2015-2017 are inside the EC calibration and 2018-2024 after it.
+- **Period:** water years 2015 (from 1 January) to 2024; 2008, 2011 and 2014 once DWR's 2023.01 set is on the runner.
+- **Run:** tools/validation/long_reruns: rerun.py on the runner (chunked, resumable), observed.py and score.py anywhere (README.md).
+- **Results:** `tools/validation/long_reruns/results.json` (not yet).
+
+Not yet run on the runner: the plan (`plan.toml`: water years 2015 to 2024, every class in both valleys, three floods and two droughts) and the tools are built; the commands are in the tool's README.
+
 ### bd-dye-backtrace-1997
 
 - **Tests:** tidal network: a dye release traced back from the stations that saw it (#196): when the water traced back passed the release place, and where it was at the release time, against the documented release; and the dye's arrival carried forward.
@@ -464,9 +478,44 @@ Results kept as prose in [tools/validation/backtrace/README.md](../../tools/vali
 - **Held out:** the last two years of measurements; fitted on the ten before.
 - **Period:** twelve years per gauge.
 - **Run:** python tools/validation/channel_hinge/holdout.py STORE region.toml (runner).
-- **Results:** [tools/validation/channel_hinge/results.md](../../tools/validation/channel_hinge/results.md).
+- **Results:** [tools/validation/channel_hinge/results.json](../../tools/validation/channel_hinge/results.json).
 
-Results kept as prose in [tools/validation/channel_hinge/results.md](../../tools/validation/channel_hinge/results.md); not yet in the standard measures.
+The tables of [tools/validation/channel_hinge/results.md](../../tools/validation/channel_hinge/results.md), as its check printed them (`tools/validation/results_file.py`).
+
+**Held-out check of the hinged channel fit (27 Nov 2026)**
+
+| Gauge | Name | Fitted on | Judged on | Fit | log RMSE, velocity: single → as fitted | log RMSE, width: single → as fitted |
+| --- | --- | --- | --- | --- | --- | --- |
+| 11370500 | Sacramento R at Keswick | 111 | 17 | single | 0.154 → 0.154 | 0.293 → 0.293 |
+| 11372000 | Clear Creek near Igo | 119 | 15 | hinged at    66.3 m3/s | 0.201 → 0.210 | 0.069 → 0.069 |
+| 11374000 | Cow Creek near Millville | 109 | 16 | hinged at     0.3 m3/s | 0.357 → 0.369 | 0.156 → 0.173 |
+| 11376000 | Cottonwood Creek near Cottonwood | 119 | 15 | hinged at    21.5 m3/s | 0.488 → 0.386 | 0.368 → 0.245 |
+| 11376550 | Battle Creek below Coleman Fish Ha | 109 | 16 | hinged at    77.0 m3/s | 0.086 → 0.094 | 0.140 → 0.140 |
+| 11377100 | Sacramento R above Bend Bridge nea | 95 | 17 | hinged at   926.0 m3/s | 0.092 → 0.081 | 0.040 → 0.058 |
+| 11383500 | Deer Creek near Vina | 113 | 14 | single | 0.257 → 0.257 | 0.135 → 0.135 |
+| 11389500 | Sacramento R at Colusa | 72 | 13 | single | 0.047 → 0.047 | 0.043 → 0.043 |
+| 11390500 | Sacramento R below Wilkins Slough | 65 | 12 | single | 0.051 → 0.051 | 0.063 → 0.063 |
+| 11407000 | Feather R at Oroville | 21 | 4 | single | 0.012 → 0.012 | 0.010 → 0.010 |
+| 11421000 | Yuba R near Marysville | 97 | 18 | hinged at    99.7 m3/s | 0.287 → 0.275 | 0.136 → 0.084 |
+| 11425500 | Sacramento R at Verona | 69 | 13 | hinged at  1064.7 m3/s | 0.059 → 0.043 | 0.059 → 0.031 |
+| 11446500 | American R at Fair Oaks (Nimbus Da | 77 | 11 | single | 0.123 → 0.123 | 0.088 → 0.088 |
+| 11447650 | Sacramento R at Freeport | 476 | 112 | hinged at   574.8 m3/s | 0.159 → 0.049 | 0.052 → 0.042 |
+| 11424000 | Bear R near Wheatland (below Camp | 91 | 18 | single | 0.622 → 0.622 | 0.397 → 0.397 |
+| 11418000 | Yuba R below Englebright Dam (Yuba | 12 | 4 | single | 0.404 → 0.404 | 0.049 → 0.049 |
+| 11335000 | Cosumnes R at Michigan Bar | 73 | 12 | single | 0.295 → 0.295 | 0.194 → 0.194 |
+| 11273400 | San Joaquin R above Merced R near | 79 | 13 | hinged at    25.2 m3/s | 0.339 → 0.264 | 0.249 → 0.185 |
+| 11274000 | San Joaquin R near Newman | 67 | 12 | single | 0.465 → 0.465 | 0.162 → 0.162 |
+| 11274550 | San Joaquin R near Crows Landing | 63 | 12 | single | 0.384 → 0.384 | 0.154 → 0.154 |
+| 11290000 | Tuolumne R at Modesto | 70 | 11 | single | 0.257 → 0.257 | 0.397 → 0.397 |
+| 11303000 | Stanislaus R at Ripon | 60 | 10 | hinged at    31.1 m3/s | 0.085 → 0.073 | 0.019 → 0.046 |
+| 11303500 | San Joaquin R near Vernalis | 75 | 11 | single | 0.227 → 0.227 | 0.104 → 0.104 |
+| 11289650 | Tuolumne R below La Grange Dam | 78 | 22 | hinged at    16.2 m3/s | 0.430 → 0.497 | 0.257 → 0.281 |
+| 11302000 | Stanislaus R at Orange Blossom Bri | 20 | 4 | single | 0.071 → 0.071 | 0.135 → 0.135 |
+| 11451000 | Cache C near Lower Lake (Clear Lak | 52 | 18 | single | 0.334 → 0.334 | 0.231 → 0.231 |
+| 11451300 | NF Cache C near Clearlake Oaks (In | 30 | 20 | single | 0.523 → 0.523 | 0.388 → 0.388 |
+| 11451800 | Cache C at Rumsey | 74 | 30 | hinged at     3.3 m3/s | 0.427 → 0.371 | 0.298 → 0.228 |
+| 11452500 | Cache C at Yolo | 62 | 15 | hinged at     4.6 m3/s | 0.270 → 0.290 | 0.237 → 0.261 |
+| 11453000 | Yolo Bypass near Woodland | 80 | 15 | hinged at   331.3 m3/s | 0.527 → 0.525 | 0.637 → 0.613 |
 
 ### bd-bay-layers
 
@@ -475,9 +524,32 @@ Results kept as prose in [tools/validation/channel_hinge/results.md](../../tools
 - **Held out:** yes: the profiles are not used by any correction.
 - **Period:** see the notes.
 - **Run:** python tools/validation/bay_layers/compare.py (runner).
-- **Results:** [tools/validation/bay_layers/README.md](../../tools/validation/bay_layers/README.md).
+- **Results:** [tools/validation/bay_layers/results.json](../../tools/validation/bay_layers/results.json).
 
-Results kept as prose in [tools/validation/bay_layers/README.md](../../tools/validation/bay_layers/README.md); not yet in the standard measures.
+The tables of [tools/validation/bay_layers/README.md](../../tools/validation/bay_layers/README.md), as its check printed them (`tools/validation/results_file.py`). The run of 28 Nov 2026: NOAA's SFBOFS nowcast, before the station correction, against USGS's cruise casts (27 cruises, 21 Jan 2025 to 27 Aug 2026). Measured less modelled.
+
+**Stratification: the surface third less the bed third**
+
+| Part of the Bay | Casts | Salinity measured (psu) | Published (psu) | RMS difference (psu) | Correlation | Temperature measured (°C) | Published (°C) | RMS difference (°C) | Correlation |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All | 711 | -1.80 | -0.68 | 3.47 | 0.09 | 0.19 | 0.11 | 0.49 | 0.46 |
+| North (stations 649 to 15: Suisun Bay to San Pablo Bay) | 245 | -2.89 | -0.69 | 4.95 | -0.10 | 0.15 | 0.10 | 0.53 | 0.24 |
+| Central (16 to 22) | 138 | -2.59 | -1.10 | 3.87 | 0.23 | 0.46 | 0.34 | 0.64 | 0.58 |
+| South (23 to 36) | 328 | -0.65 | -0.49 | 1.20 | 0.41 | 0.10 | 0.01 | 0.37 | 0.30 |
+
+**Salinity in each layer (psu, before the station correction)**
+
+| Part of the Bay | Layer | Casts | Measured | NOAA, published layer | Mean misfit | RMS misfit |
+| --- | --- | --- | --- | --- | --- | --- |
+| All | surface | 743 | 20.51 | 23.33 | -2.82 | 10.68 |
+| All | bed | 711 | 22.13 | 24.24 | -2.11 | 9.62 |
+| All | depth mean | 743 | 21.41 | 23.71 | -2.30 | 9.97 |
+| North | surface | 245 | 9.66 | 20.98 | -11.32 | 16.87 |
+| North | bed | 245 | 12.55 | 21.67 | -9.12 | 15.20 |
+| Central | surface | 138 | 26.64 | 28.25 | -1.60 | 5.68 |
+| Central | bed | 138 | 29.23 | 29.34 | -0.12 | 2.90 |
+| South | surface | 360 | 25.54 | 23.05 | 2.49 | 5.41 |
+| South | bed | 328 | 26.30 | 24.01 | 2.29 | 4.94 |
 
 ### bd-blooms
 
@@ -486,9 +558,25 @@ Results kept as prose in [tools/validation/bay_layers/README.md](../../tools/val
 - **Held out:** yes: the class boundaries come from the literature, not these data.
 - **Period:** 2007-2021.
 - **Run:** python tools/validation/blooms/check_1076.py, check_539.py (by hand).
-- **Results:** [tools/validation/blooms/results.md](../../tools/validation/blooms/results.md).
+- **Results:** [tools/validation/blooms/results.json](../../tools/validation/blooms/results.json).
 
-Results kept as prose in [tools/validation/blooms/results.md](../../tools/validation/blooms/results.md); not yet in the standard measures.
+The tables of [tools/validation/blooms/results.md](../../tools/validation/blooms/results.md), as its check printed them (`tools/validation/results_file.py`).
+
+**The bloom forecast's rules against the 2014–2019 surveys (27 Nov 2026)**
+
+| Class | n | Cells detected (qPCR) | Median cells/mL | Median biovolume (µm³/L) | Microcystin detected |
+| --- | --- | --- | --- | --- | --- |
+| Unlikely | 137 | 0.82 [0.72, 0.91] | 244 | 6.5×10⁶ | 0.12 [0.06, 0.18] |
+| Possible | 255 | 0.84 [0.76, 0.91] | 4,035 | 2.3×10⁸ | 0.45 [0.34, 0.54] |
+| Likely | 32 | 0.84 [0.64, 0.97] | 74,700 | 1.2×10⁹ | 0.56 [0.28, 0.78] |
+
+**The rules against the surveys' visual index, 2007–2021 (27 Nov 2026)**
+
+| Class | n | Present (2+) | Medium or more (3+) | High or more (4+) |
+| --- | --- | --- | --- | --- |
+| Unlikely | 3,588 | 0.196 [0.173, 0.219] | 0.049 [0.037, 0.061] | 0.015 [0.010, 0.021] |
+| Possible | 3,716 | 0.416 [0.380, 0.452] | 0.171 [0.147, 0.197] | 0.066 [0.052, 0.081] |
+| Likely | 219 | 0.662 [0.578, 0.741] | 0.402 [0.301, 0.495] | 0.196 [0.119, 0.280] |
 
 ### bd-sturgeon
 
@@ -497,20 +585,150 @@ Results kept as prose in [tools/validation/blooms/results.md](../../tools/valida
 - **Held out:** see the notes.
 - **Period:** 2006-2022.
 - **Run:** python tools/validation/cdfw_sturgeon/analyze.py (by hand).
-- **Results:** [tools/validation/cdfw_sturgeon/results.md](../../tools/validation/cdfw_sturgeon/results.md).
+- **Results:** [tools/validation/cdfw_sturgeon/results.json](../../tools/validation/cdfw_sturgeon/results.json).
 
-Results kept as prose in [tools/validation/cdfw_sturgeon/results.md](../../tools/validation/cdfw_sturgeon/results.md); not yet in the standard measures.
+The tables of [tools/validation/cdfw_sturgeon/results.md](../../tools/validation/cdfw_sturgeon/results.md), as its check printed them (`tools/validation/results_file.py`).
+
+**Salinity bands - all white sturgeon**
+
+| band | sets | days | fish | CPUE ratio [95% CI] | mean per-set CPUE [95% CI] | share of sets with catch [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| <0.5 | 0 | 0 | 0 | - | - | - |
+| 0.5-10 | 6 | 3 | 4 | 1.09 [0.00, 1.64] | 1.02 [0.00, 1.64] | 0.500 [0.000, 1.000] |
+| 10-16 | 86 | 21 | 117 | 2.05 [1.25, 3.10] | 1.99 [1.24, 2.93] | 0.500 [0.370, 0.624] |
+| 16-25 | 14 | 7 | 5 | 0.55 [0.11, 1.16] | 0.44 [0.08, 1.06] | 0.214 [0.059, 0.444] |
+| >=25 | 64 | 17 | 15 | 0.31 [0.11, 0.59] | 0.29 [0.09, 0.56] | 0.188 [0.071, 0.344] |
+
+**Salinity bands - slot-size (101.6-152.4 cm FL) white sturgeon**
+
+| band | sets | days | fish | CPUE ratio [95% CI] | mean per-set CPUE [95% CI] | share of sets with catch [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| <0.5 | 0 | 0 | 0 | - | - | - |
+| 0.5-10 | 6 | 3 | 3 | 0.82 [0.00, 1.64] | 0.76 [0.00, 1.64] | 0.333 [0.000, 1.000] |
+| 10-16 | 86 | 21 | 65 | 1.14 [0.64, 1.92] | 1.10 [0.65, 1.78] | 0.395 [0.278, 0.512] |
+| 16-25 | 14 | 7 | 3 | 0.33 [0.11, 0.61] | 0.28 [0.08, 0.55] | 0.214 [0.059, 0.444] |
+| >=25 | 64 | 17 | 6 | 0.13 [0.04, 0.22] | 0.11 [0.04, 0.20] | 0.094 [0.033, 0.167] |
+
+**Salinity bands - sub-slot (<101.6 cm FL) white sturgeon**
+
+| band | sets | days | fish | CPUE ratio [95% CI] | mean per-set CPUE [95% CI] | share of sets with catch [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| <0.5 | 0 | 0 | 0 | - | - | - |
+| 0.5-10 | 6 | 3 | 1 | 0.27 [0.00, 0.42] | 0.26 [0.00, 0.39] | 0.167 [0.000, 0.250] |
+| 10-16 | 86 | 21 | 30 | 0.53 [0.26, 0.84] | 0.57 [0.28, 0.91] | 0.244 [0.149, 0.341] |
+| 16-25 | 14 | 7 | 1 | 0.11 [0.00, 0.35] | 0.08 [0.00, 0.28] | 0.071 [0.000, 0.250] |
+| >=25 | 64 | 17 | 4 | 0.08 [0.02, 0.17] | 0.07 [0.02, 0.15] | 0.062 [0.014, 0.129] |
+
+**White sturgeon CPUE in 2-psu bins (binned curve)**
+
+| band | sets | days | fish | CPUE ratio [95% CI] | mean per-set CPUE [95% CI] | share of sets with catch [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| [0.0, 2.0) | 0 | 0 | 0 | - | - | - |
+| [2.0, 4.0) | 0 | 0 | 0 | - | - | - |
+| [4.0, 6.0) | 0 | 0 | 0 | - | - | - |
+| [6.0, 8.0) | 0 | 0 | 0 | - | - | - |
+| [8.0, 10.0) | 6 | 3 | 4 | 1.09 [0.00, 1.64] | 1.02 [0.00, 1.64] | 0.500 [0.000, 1.000] |
+| [10.0, 12.0) | 37 | 16 | 49 | 2.01 [1.12, 2.81] | 1.95 [1.13, 2.78] | 0.486 [0.319, 0.625] |
+| [12.0, 14.0) | 44 | 16 | 62 | 2.14 [0.81, 4.08] | 2.07 [0.86, 3.81] | 0.523 [0.325, 0.721] |
+| [14.0, 16.0) | 5 | 4 | 6 | 1.61 [0.00, 2.68] | 1.54 [0.00, 2.56] | 0.400 [0.000, 0.750] |
+| [16.0, 18.0) | 0 | 0 | 0 | - | - | - |
+| [18.0, 20.0) | 0 | 0 | 0 | - | - | - |
+| [20.0, 22.0) | 0 | 0 | 0 | - | - | - |
+| [22.0, 24.0) | 9 | 3 | 1 | 0.19 [0.00, 0.30] | 0.16 [0.00, 0.28] | 0.111 [0.000, 0.200] |
+| [24.0, 26.0) | 24 | 10 | 10 | 0.56 [0.00, 1.13] | 0.54 [0.00, 1.17] | 0.250 [0.000, 0.530] |
+| [26.0, 28.0) | 40 | 14 | 9 | 0.30 [0.09, 0.55] | 0.26 [0.07, 0.52] | 0.200 [0.051, 0.395] |
+| [28.0, 30.0) | 5 | 2 | 0 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.000 [0.000, 0.000] |
+
+**Temperature bands - all white sturgeon, all years with temperature**
+
+| band | sets | days | fish | CPUE ratio [95% CI] | mean per-set CPUE [95% CI] | share of sets with catch [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| <9 | 0 | 0 | 0 | - | - | - |
+| 9-24 | 3886 | 615 | 6135 | 2.16 [2.03, 2.30] | 2.11 [1.99, 2.24] | 0.594 [0.572, 0.615] |
+| >24 | 3 | 3 | 15 | 7.89 [2.86, 15.74] | 8.12 [2.86, 15.74] | 1.000 [1.000, 1.000] |
+
+**White sturgeon CPUE in 2-degC bins (lower edge shown)**
+
+| band | sets | days | fish | CPUE ratio [95% CI] | mean per-set CPUE [95% CI] | share of sets with catch [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| 10 | 5 | 1 | 4 | 1.23 | 1.14 | 0.400 |
+| 12 | 14 | 5 | 14 | 1.46 [0.87, 1.84] | 1.47 [0.81, 1.83] | 0.571 [0.300, 0.737] |
+| 14 | 167 | 60 | 193 | 1.56 [1.11, 2.15] | 1.52 [1.05, 2.09] | 0.479 [0.392, 0.574] |
+| 16 | 869 | 217 | 1207 | 1.69 [1.48, 1.93] | 1.61 [1.41, 1.82] | 0.545 [0.499, 0.590] |
+| 18 | 1546 | 366 | 2684 | 2.36 [2.17, 2.57] | 2.28 [2.10, 2.47] | 0.626 [0.596, 0.657] |
+| 20 | 1154 | 292 | 1749 | 2.30 [2.08, 2.53] | 2.27 [2.05, 2.49] | 0.604 [0.569, 0.637] |
+| 22 | 129 | 57 | 276 | 3.12 [2.38, 3.94] | 2.88 [2.16, 3.68] | 0.589 [0.488, 0.696] |
+| 24 | 5 | 5 | 23 | 6.78 [3.57, 11.08] | 7.12 [3.28, 11.69] | 1.000 [1.000, 1.000] |
+
+**White sturgeon by month (all years)**
+
+| band | sets | days | fish | CPUE ratio [95% CI] | mean per-set CPUE [95% CI] | share of sets with catch [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| 8 | 1289 | 193 | 2280 | 2.36 [2.10, 2.63] | 2.29 [2.04, 2.53] | 0.593 [0.557, 0.630] |
+| 9 | 1373 | 212 | 2444 | 2.48 [2.24, 2.75] | 2.46 [2.22, 2.73] | 0.631 [0.598, 0.665] |
+| 10 | 1366 | 215 | 1965 | 2.00 [1.78, 2.21] | 1.95 [1.74, 2.16] | 0.581 [0.545, 0.616] |
+| 11 | 19 | 4 | 13 | 1.09 [0.56, 1.56] | 1.03 [0.53, 1.52] | 0.474 [0.294, 0.700] |
+
+**Green sturgeon vs sal_ge_8.8 (inside = condition true)**
+
+| band | sets | days | fish | CPUE ratio [95% CI] | mean per-set CPUE [95% CI] | share of sets with catch [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| inside | 166 | 39 | 13 | 0.11 [0.05, 0.18] | 0.10 [0.05, 0.16] | 0.072 [0.033, 0.115] |
+| outside | 4 | 2 | 0 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.000 [0.000, 0.000] |
+
+**Green sturgeon vs temp_11.9_21.9 (inside = condition true)**
+
+| band | sets | days | fish | CPUE ratio [95% CI] | mean per-set CPUE [95% CI] | share of sets with catch [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| inside | 3750 | 606 | 293 | 0.11 [0.08, 0.13] | 0.10 [0.08, 0.13] | 0.061 [0.051, 0.072] |
+| outside | 139 | 58 | 13 | 0.14 [0.06, 0.23] | 0.13 [0.05, 0.23] | 0.086 [0.036, 0.143] |
+
+**Green sturgeon vs both conditions**
+
+| band | sets | days | fish | CPUE ratio [95% CI] | mean per-set CPUE [95% CI] | share of sets with catch [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| both | 166 | 39 | 13 | 0.11 [0.06, 0.18] | 0.10 [0.05, 0.16] | 0.072 [0.036, 0.118] |
+| not both | 4 | 2 | 0 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.000 [0.000, 0.000] |
 
 ### bd-solver-shadow
 
 - **Tests:** tidal network: our own solver's levels, flows and QUAL's EC on its flows, against DSM2's HYDRO.
 - **Data:** DSM2's HYDRO as DWR runs it ([dsm2](../references.md#dsm2)).
 - **Held out:** not a measurement check: model against model, each cycle.
-- **Period:** the shadow's window, each cycle.
-- **Run:** each cycle (shadow.json, fdmr_runner.shadow); tools/validation/solver.
-- **Results:** [tools/validation/solver/README.md](../../tools/validation/solver/README.md).
+- **Period:** the shadow's window (the run's last 21 days), each cycle recorded.
+- **Run:** each cycle (shadow.json, fdmr_runner.shadow); recorded by python tools/validation/solver/shadow_record.py SOURCE (the published current/shadow.json, a path on the runner or its URL).
+- **Results:** [tools/validation/solver/shadow.json](../../tools/validation/solver/shadow.json).
 
-Results kept as prose in [tools/validation/solver/README.md](../../tools/validation/solver/README.md); not yet in the standard measures.
+1 cycle(s) recorded, 1 ran: 20261202T0023Z.
+
+The newest, 20261202T0023Z: our solver from 2026-11-24T08:00Z to 2026-12-15T08:00Z (21 days, 300 s steps), from HYDRO's state at the start, DWR's gates on DWR's rules, then DWR's QUAL on its flows. Model against model, ours less HYDRO's. At all 1102 channel ends: the level's RMS difference median 0.0001 m (largest 0.0008 m, channel 512); the flow's, over HYDRO's tidal spread there, median 0.0192 (largest 0.1915, channel 17).
+
+| Check | At | Kind | Unit | Values | HYDRO mean | Ours mean | Bias | RMS difference | Net difference |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sacramento R at Rio Vista | RSAC101 | flow | m3/s | 6048 | 208 | 208 | -0.020 | 0.760 | -0.020 |
+| San Joaquin R at Jersey Point | RSAN018 | flow | m3/s | 6048 | -16.4 | -16.3 | 0.010 | 0.910 | 0.020 |
+| Sacramento R above the Delta Cross Channel | channel 421 | flow | m3/s | 6048 | 178 | 178 | 0.010 | 0.050 | 0.010 |
+| Delta Cross Channel | channel 365 | flow | m3/s | 6048 | -0.020 | -0.020 | -0.000 | 0.000 | -0.000 |
+| Georgiana Slough | channel 366 | flow | m3/s | 6048 | 74.8 | 74.8 | 0.020 | 0.030 | 0.020 |
+| Sacramento R below Georgiana Slough | channel 423 | flow | m3/s | 6048 | 103 | 103 | -0.010 | 0.060 | -0.010 |
+| Sutter Slough | channel 379 | flow | m3/s | 6048 | 60.9 | 60.9 | -0.000 | 0.020 | -0.000 |
+| Steamboat Slough | channel 383 | flow | m3/s | 6048 | 50.5 | 50.5 | -0.000 | 0.030 | -0.000 |
+| Old River at Bacon Island | channel 106 | net | m3/s | 6048 | -84.1 | -84.1 | 0.010 | 0.110 | 0.010 |
+| Middle River at Middle River | channel 144 | net | m3/s | 6048 | -64.8 | -64.9 | -0.020 | 0.090 | -0.020 |
+| Old River near Byron | channel 90 | net | m3/s | 6048 | -95.2 | -95.2 | -0.000 | 0.080 | -0.000 |
+| Old River near the Delta-Mendota Canal | channel 79 | net | m3/s | 6048 | 1.990 | 1.990 | 0.000 | 0.020 | 0.000 |
+| Grant Line Canal near Tracy | channel 213 | net | m3/s | 6048 | 26.0 | 26.0 | -0.000 | 0.040 | -0.000 |
+| Dutch Slough below Jersey Island Road | channel 274 | net | m3/s | 6048 | -4.660 | -4.660 | 0.000 | 0.050 | 0.000 |
+| San Joaquin River at Jersey Point | channel 83 | net | m3/s | 6048 | -16.7 | -16.6 | 0.010 | 0.910 | 0.020 |
+| Threemile Slough near Rio Vista | channel 310 | net | m3/s | 6048 | -85.8 | -85.8 | -0.010 | 0.290 | -0.010 |
+| Sacramento River at Rio Vista | channel 430 | net | m3/s | 6048 | 207 | 207 | -0.020 | 0.750 | -0.020 |
+| Sacramento River below Walnut Grove Bridge | channel 422 | net | m3/s | 6048 | 178 | 178 | 0.010 | 0.060 | 0.010 |
+| Sacramento River below Georgiana Slough | channel 423 | net | m3/s | 6048 | 103 | 103 | -0.010 | 0.060 | -0.010 |
+| Sacramento R at Port Chicago | RSAC064 | ec | uS/cm | 2015 | 17096 | 17096 | -0.330 | 8.170 | – |
+| Sacramento R at Collinsville | RSAC081 | ec | uS/cm | 2015 | 6539 | 6539 | 0.290 | 8.060 | – |
+| Sacramento R at Emmaton | RSAC092 | ec | uS/cm | 2015 | 1741 | 1741 | 0.370 | 5.740 | – |
+| San Joaquin R at Antioch | RSAN007 | ec | uS/cm | 2015 | 4569 | 4569 | 0.120 | 5.340 | – |
+| San Joaquin R at Jersey Point | RSAN018 | ec | uS/cm | 2015 | 1201 | 1201 | 0.170 | 3.360 | – |
 
 ### delta-land-drains
 
@@ -662,4 +880,8 @@ Units as published.
 | Bay-Delta SCHISM (SELFE, DWR), 2009-2010 | stage | Old River at Bacon Island | raw | rmse m 0.125; lag min -20.0; nse 0.860; r 0.983. NSE and R after phase correction; RMSE without. | [ateljevich2014](../references.md#ateljevich2014), Fig 7-12, p. 7-16 |
 | Bay-Delta SCHISM (SELFE, DWR), 2009-2010 | salinity | Benicia (surface); Rock Slough | raw | rmse psu benicia 1.761; nse benicia 0.889; rmse psu rock slough 0.078; nse rock slough 0.263 | [ateljevich2014](../references.md#ateljevich2014), Figs 7-22 and 7-23, p. 7-23 |
 | SFBOFS (NOAA, FVCOM), hindcast of 1979-1980 | water level | San Francisco 9414290; Alameda 9414750; Port Chicago 9415144 | raw | rmse cm san francisco low 5.000; rmse cm san francisco high 8.000; rmse cm port chicago low 6.000; rmse cm port chicago high 10.0. Half-month RMSEs; Alameda 6-7 cm. | [schmalz2014](../references.md#schmalz2014), Table 5.4, p. 279 |
+| SFBOFS (NOAA, FVCOM), semi-operational nowcast and forecast, 2013 | water level; salinity | Port Chicago, Martinez, Point Reyes, Richmond, San Francisco, Alameda, Redwood City (water level); Suisun Slough (salinity) | raw | water level r above 0.980; salinity r suisun slough about 0.500. The only numbers printed for the nowcast and forecast: the rest is in normalized Taylor diagrams. CF, POF, NOF and the outlier durations are said to pass NOAA's criteria, without values; the full skill assessment is cited as an unpublished NOAA report. The period is given as 10 March to 10 June 2013 in the text and October 2013 in Fig. 9's caption. | [peng2014](../references.md#peng2014), section 6.2, p. 276; Fig. 9 and Tables 14-16, pp. 277-278 |
+| SFBOFS (NOAA, FVCOM), hindcast of 1979-1980 | water level | Point Reyes 9415020; San Francisco 9414290; Pier 22.5 9414317; San Mateo Bridge 9414458 | raw | rmse m point reyes 0.044; rmse m san francisco 0.069; rmse m pier 22 5 0.081; rmse m san mateo bridge 0.118; cf pct point reyes 99.8; cf pct san francisco 96.2; cf pct pier 22 5 93.2; cf pct san mateo bridge 80.2. 30 Sep 1979 to 3 Mar 1980 (San Mateo Bridge to 29 Feb); CF within 0.15 m. The same hindcast as ref:schmalz2014, so not an independent benchmark. | [peng2014](../references.md#peng2014), Table 13, p. 273 |
+| SFBOFS (NOAA, FVCOM), tide alone, April 1979 to October 1980 | water level (tide) | San Francisco 9414290; Richmond 9414863; Alameda 9414750; Port Chicago 9415144; Redwood City 9414523 | raw | rmse m san francisco 0.045; rmse m richmond 0.049; rmse m alameda 0.060; rmse m port chicago 0.069; rmse m redwood city 0.107; cf pct port chicago 97.4; cf pct redwood city 85.4. Against NOAA's harmonic predictions, not measured water: the tide alone. At Port Chicago a stage boundary on the rivers took a 1-15 April 1979 run's RMSE from 19 to 9 cm (section 4.1, p. 258). | [peng2014](../references.md#peng2014), Table 7, p. 266 |
+| SFBOFS (NOAA, FVCOM), operational nowcast, 2021 | water level | Port Chicago, Martinez, Point Reyes, Richmond, San Francisco, Alameda, Redwood City | raw | bias m mean 0.120; bias m least 0.010; bias m most 0.270; rmse m mean 0.200; rmse m least 0.140; rmse m most 0.300; rmse m port chicago 0.300; rmse m martinez 0.250. 25 March to 31 July 2021, on MSL, bias and RMSE only. Bias near nought at Point Reyes and San Francisco, about 0.11 m in the bays and over 0.22 m at Port Chicago and Martinez, which the report puts down partly to datums. Per-station values other than these are only in its figures. Global ESTOFS at Port Chicago and Martinez: 0.44 and 0.38 m. | [weston2023cs57](../references.md#weston2023cs57), section I, pp. 7-10, and section III, p. 20 |
 | NOAA's criteria for an operational forecast system | water level, currents, salinity, temperature | every station | raw | cf target pct 90.0; water level x cm 15.0; current speed x cm s 26.0; salinity x 3.500; temperature x c 7.700. The central frequency CF(X), the share of errors within +-X, should be at least 90%; and a model must beat both the tide alone and the tide with persistence. | [hess2003](../references.md#hess2003), sections 2.7, 3.2 and 5 |

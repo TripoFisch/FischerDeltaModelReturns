@@ -92,6 +92,46 @@ stats = { rmse_cm_san_francisco_low = 5.0, rmse_cm_san_francisco_high = 8.0, rms
 note = "Half-month RMSEs; Alameda 6-7 cm."
 
 [[benchmark]]
+region = "sf-bay-delta"
+model = "SFBOFS (NOAA, FVCOM), semi-operational nowcast and forecast, 2013"
+source = "ref:peng2014, section 6.2, p. 276; Fig. 9 and Tables 14-16, pp. 277-278"
+quantity = "water level; salinity"
+station = "Port Chicago, Martinez, Point Reyes, Richmond, San Francisco, Alameda, Redwood City (water level); Suisun Slough (salinity)"
+filtered = false
+stats = { water_level_r_above = 0.98, salinity_r_suisun_slough_about = 0.50 }
+note = "The only numbers printed for the nowcast and forecast: the rest is in normalized Taylor diagrams. CF, POF, NOF and the outlier durations are said to pass NOAA's criteria, without values; the full skill assessment is cited as an unpublished NOAA report. The period is given as 10 March to 10 June 2013 in the text and October 2013 in Fig. 9's caption."
+
+[[benchmark]]
+region = "sf-bay-delta"
+model = "SFBOFS (NOAA, FVCOM), hindcast of 1979-1980"
+source = "ref:peng2014, Table 13, p. 273"
+quantity = "water level"
+station = "Point Reyes 9415020; San Francisco 9414290; Pier 22.5 9414317; San Mateo Bridge 9414458"
+filtered = false
+stats = { rmse_m_point_reyes = 0.044, rmse_m_san_francisco = 0.069, rmse_m_pier_22_5 = 0.081, rmse_m_san_mateo_bridge = 0.118, cf_pct_point_reyes = 99.8, cf_pct_san_francisco = 96.2, cf_pct_pier_22_5 = 93.2, cf_pct_san_mateo_bridge = 80.2 }
+note = "30 Sep 1979 to 3 Mar 1980 (San Mateo Bridge to 29 Feb); CF within 0.15 m. The same hindcast as ref:schmalz2014, so not an independent benchmark."
+
+[[benchmark]]
+region = "sf-bay-delta"
+model = "SFBOFS (NOAA, FVCOM), tide alone, April 1979 to October 1980"
+source = "ref:peng2014, Table 7, p. 266"
+quantity = "water level (tide)"
+station = "San Francisco 9414290; Richmond 9414863; Alameda 9414750; Port Chicago 9415144; Redwood City 9414523"
+filtered = false
+stats = { rmse_m_san_francisco = 0.045, rmse_m_richmond = 0.049, rmse_m_alameda = 0.060, rmse_m_port_chicago = 0.069, rmse_m_redwood_city = 0.107, cf_pct_port_chicago = 97.4, cf_pct_redwood_city = 85.4 }
+note = "Against NOAA's harmonic predictions, not measured water: the tide alone. At Port Chicago a stage boundary on the rivers took a 1-15 April 1979 run's RMSE from 19 to 9 cm (section 4.1, p. 258)."
+
+[[benchmark]]
+region = "sf-bay-delta"
+model = "SFBOFS (NOAA, FVCOM), operational nowcast, 2021"
+source = "ref:weston2023cs57, section I, pp. 7-10, and section III, p. 20"
+quantity = "water level"
+station = "Port Chicago, Martinez, Point Reyes, Richmond, San Francisco, Alameda, Redwood City"
+filtered = false
+stats = { bias_m_mean = 0.12, bias_m_least = 0.01, bias_m_most = 0.27, rmse_m_mean = 0.20, rmse_m_least = 0.14, rmse_m_most = 0.30, rmse_m_port_chicago = 0.30, rmse_m_martinez = 0.25 }
+note = "25 March to 31 July 2021, on MSL, bias and RMSE only. Bias near nought at Point Reyes and San Francisco, about 0.11 m in the bays and over 0.22 m at Port Chicago and Martinez, which the report puts down partly to datums. Per-station values other than these are only in its figures. Global ESTOFS at Port Chicago and Martinez: 0.44 and 0.38 m."
+
+[[benchmark]]
 region = "all"
 model = "NOAA's criteria for an operational forecast system"
 source = "ref:hess2003, sections 2.7, 3.2 and 5"

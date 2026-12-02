@@ -1753,9 +1753,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/coast.py:65](../python/fdmr_runner/coast.py#L65) | `ROMS_EPOCH` | `1_451_606_400` | 2016-01-01T00:00Z: WCOFS's ocean_time is "seconds since 2016-01-01 00:00:00" (its files, read 29 Nov 2026) |
 | [python/fdmr_runner/coast.py:67](../python/fdmr_runner/coast.py#L67) | `ARCHIVE_AFTER_DAYS` | `25` | older than this, an output time is asked of NCEI's archive (CO-OPS keeps about 30 days, #105) |
 | [python/fdmr_runner/coast.py:68](../python/fdmr_runner/coast.py#L68) | `ANOMALY_H` | `72` | hours before the forecast's end over which the extension's non-tidal offset is taken (as the bay's) |
-| [python/fdmr_runner/delta.py:53](../python/fdmr_runner/delta.py#L53) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
-| [python/fdmr_runner/delta.py:54](../python/fdmr_runner/delta.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/delta.py:57](../python/fdmr_runner/delta.py#L57) | `BLEND` | `96` | forecasts join the measured series over a day |
+| [python/fdmr_runner/delta.py:54](../python/fdmr_runner/delta.py#L54) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
+| [python/fdmr_runner/delta.py:55](../python/fdmr_runner/delta.py#L55) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/delta.py:58](../python/fdmr_runner/delta.py#L58) | `BLEND` | `96` | forecasts join the measured series over a day |
 | [python/fdmr_runner/emulator.py:108](../python/fdmr_runner/emulator.py#L108) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/emulator.py:109](../python/fdmr_runner/emulator.py#L109) | `G_SCALE` | `1000.0` | m3/s: G is used as G / G_SCALE, so `a` is of order one |
 | [python/fdmr_runner/emulator.py:110](../python/fdmr_runner/emulator.py#L110) | `G_MIN` | `1.0` | m3/s: the antecedent outflow never falls below this (it would never recover from 0) |
@@ -1816,7 +1816,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/ledger.py:48](../python/fdmr_runner/ledger.py#L48) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
 | [python/fdmr_runner/ledger.py:49](../python/fdmr_runner/ledger.py#L49) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
 | [python/fdmr_runner/ledger.py:51](../python/fdmr_runner/ledger.py#L51) | `MODEL_NEAR_KM` | `1.0` | km: a station is compared with a reach it stands within this of (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:491](../python/fdmr_runner/ledger.py#L491) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:374](../python/fdmr_runner/ledger.py#L374) | `CLIM_YEARS` | `15` | the climatology reads up to this many years of a point's record (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:375](../python/fdmr_runner/ledger.py#L375) | `CLIM_MIN_YEARS` | `3` | and is made only where the store holds at least this many years' days |
+| [python/fdmr_runner/ledger.py:376](../python/fdmr_runner/ledger.py#L376) | `CLIM_HALF_WIDTH` | `7` | days either side of the day of the year |
+| [python/fdmr_runner/ledger.py:534](../python/fdmr_runner/ledger.py#L534) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
 | [python/fdmr_runner/levels.py:32](../python/fdmr_runner/levels.py#L32) | `WINDOW_DAYS` | `7` | days of the cycle's measured past checked (FDMR's choice) |
 | [python/fdmr_runner/levels.py:33](../python/fdmr_runner/levels.py#L33) | `MODEL_NEAR_KM` | `1.0` | km: a station is checked against a reach it stands within this of (FDMR's choice) |
 | [python/fdmr_runner/levels.py:34](../python/fdmr_runner/levels.py#L34) | `MAX_LAG_S` | `3 * 3600` | s: the largest shift searched when lining the tides up, 3 hours (FDMR's choice) |
@@ -1842,16 +1845,16 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/ocean.py:28](../python/fdmr_runner/ocean.py#L28) | `WEEKLY_AGE_DAYS` | `21` | a weekly Nino index older than this is not shown (FDMR's choice: three missed weeks) |
 | [python/fdmr_runner/ocean.py:29](../python/fdmr_runner/ocean.py#L29) | `CHANGE_DAYS` | `28` | the weekly index's change is over four weeks, the week found within a few days of it (FDMR's choice) |
 | [python/fdmr_runner/ocean.py:30](../python/fdmr_runner/ocean.py#L30) | `ONI_AGE_DAYS` | `150` | the Oceanic Nino Index, a three-month mean issued monthly, is shown up to this old (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:38](../python/fdmr_runner/overlays.py#L38) | `LATEST_S` | `26 * 3600` | a reading older than this is not "latest" |
-| [python/fdmr_runner/overlays.py:61](../python/fdmr_runner/overlays.py#L61) | `CHECK_DAYS` | `14` | each station's readings against the model over this many days |
-| [python/fdmr_runner/overlays.py:62](../python/fdmr_runner/overlays.py#L62) | `MODEL_NEAR_KM` | `1.0` | a station further than this from every channel gets no model value |
-| [python/fdmr_runner/overlays.py:63](../python/fdmr_runner/overlays.py#L63) | `MIN_DAY_HOURS` | `18` | a day's mean needs this many hourly readings, three quarters of the day (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:64](../python/fdmr_runner/overlays.py#L64) | `MIN_CHECK_READINGS` | `24` | a station's check against the model needs this many readings, a day's hourly (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:65](../python/fdmr_runner/overlays.py#L65) | `GATE_DAYS` | `3` | a gate's state is read from its flow over the last this many days (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:66](../python/fdmr_runner/overlays.py#L66) | `DAILY_AGE_DAYS` | `3` | a daily value is posted the day after: one this many days old still counts as latest (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:296](../python/fdmr_runner/overlays.py#L296) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:297](../python/fdmr_runner/overlays.py#L297) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
-| [python/fdmr_runner/overlays.py:298](../python/fdmr_runner/overlays.py#L298) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
+| [python/fdmr_runner/overlays.py:39](../python/fdmr_runner/overlays.py#L39) | `LATEST_S` | `26 * 3600` | a reading older than this is not "latest" |
+| [python/fdmr_runner/overlays.py:62](../python/fdmr_runner/overlays.py#L62) | `CHECK_DAYS` | `14` | each station's readings against the model over this many days |
+| [python/fdmr_runner/overlays.py:63](../python/fdmr_runner/overlays.py#L63) | `MODEL_NEAR_KM` | `1.0` | a station further than this from every channel gets no model value |
+| [python/fdmr_runner/overlays.py:64](../python/fdmr_runner/overlays.py#L64) | `MIN_DAY_HOURS` | `18` | a day's mean needs this many hourly readings, three quarters of the day (FDMR's choice) |
+| [python/fdmr_runner/overlays.py:65](../python/fdmr_runner/overlays.py#L65) | `MIN_CHECK_READINGS` | `24` | a station's check against the model needs this many readings, a day's hourly (FDMR's choice) |
+| [python/fdmr_runner/overlays.py:66](../python/fdmr_runner/overlays.py#L66) | `GATE_DAYS` | `3` | a gate's state is read from its flow over the last this many days (FDMR's choice) |
+| [python/fdmr_runner/overlays.py:67](../python/fdmr_runner/overlays.py#L67) | `DAILY_AGE_DAYS` | `3` | a daily value is posted the day after: one this many days old still counts as latest (FDMR's choice) |
+| [python/fdmr_runner/overlays.py:300](../python/fdmr_runner/overlays.py#L300) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
+| [python/fdmr_runner/overlays.py:301](../python/fdmr_runner/overlays.py#L301) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
+| [python/fdmr_runner/overlays.py:302](../python/fdmr_runner/overlays.py#L302) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
 | [python/fdmr_runner/pool_water.py:39](../python/fdmr_runner/pool_water.py#L39) | `POINT_SPACING_M` | `60.0` | one point per 60 m x 60 m: dots on water, never more than the eye resolves |
 | [python/fdmr_runner/pool_water.py:40](../python/fdmr_runner/pool_water.py#L40) | `MAX_POINTS` | `1500` | per pool: plenty for the particles a pool holds (8 per km2, worker.ts) |
 | [python/fdmr_runner/pool_water.py:42](../python/fdmr_runner/pool_water.py#L42) | `OUTLINE_TOLERANCE_M` | `15.0` | an outline's simplified line keeps within this of the source's |

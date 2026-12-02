@@ -115,6 +115,8 @@ RMSE of the model, in the quantity's stored units:
 | live | nederrijn | discharge | 54.7 | 83.9 | 122 | – | – | – | – | – | – | – | – | – | – | – |
 | live | waal | discharge | 19.4 | 41.4 | 53.1 | – | – | – | – | – | – | – | – | – | – | – |
 
+No climatology yet: the store holds less than three years at every check point (#132; the Bay-Delta's USGS and CDEC gauges are backfilled by `tools/validation/backfill_history.py`).
+
 ### rhine-tidal-levels
 
 - **Tests:** tidal network: water level at 10 stations from Maassluis to Moerdijk and Hellevoetsluis, at Gouda, and at 4 in the Western Scheldt (RMSE, the tide's RMSE, bias, tidal range ratio, lag, Willmott's skill).

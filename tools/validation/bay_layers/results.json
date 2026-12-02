@@ -1,0 +1,168 @@
+{
+ "from": "tools/validation/bay_layers/README.md",
+ "from_sha256": "58bb528513332a32",
+ "made_by": "tools/validation/results_file.py",
+ "tables": [
+  {
+   "title": "Stratification: the surface third less the bed third",
+   "head": [
+    "Part of the Bay",
+    "Casts",
+    "Salinity measured (psu)",
+    "Published (psu)",
+    "RMS difference (psu)",
+    "Correlation",
+    "Temperature measured (°C)",
+    "Published (°C)",
+    "RMS difference (°C)",
+    "Correlation"
+   ],
+   "rows": [
+    [
+     "All",
+     "711",
+     "-1.80",
+     "-0.68",
+     "3.47",
+     "0.09",
+     "0.19",
+     "0.11",
+     "0.49",
+     "0.46"
+    ],
+    [
+     "North (stations 649 to 15: Suisun Bay to San Pablo Bay)",
+     "245",
+     "-2.89",
+     "-0.69",
+     "4.95",
+     "-0.10",
+     "0.15",
+     "0.10",
+     "0.53",
+     "0.24"
+    ],
+    [
+     "Central (16 to 22)",
+     "138",
+     "-2.59",
+     "-1.10",
+     "3.87",
+     "0.23",
+     "0.46",
+     "0.34",
+     "0.64",
+     "0.58"
+    ],
+    [
+     "South (23 to 36)",
+     "328",
+     "-0.65",
+     "-0.49",
+     "1.20",
+     "0.41",
+     "0.10",
+     "0.01",
+     "0.37",
+     "0.30"
+    ]
+   ]
+  },
+  {
+   "title": "Salinity in each layer (psu, before the station correction)",
+   "head": [
+    "Part of the Bay",
+    "Layer",
+    "Casts",
+    "Measured",
+    "NOAA, published layer",
+    "Mean misfit",
+    "RMS misfit"
+   ],
+   "rows": [
+    [
+     "All",
+     "surface",
+     "743",
+     "20.51",
+     "23.33",
+     "-2.82",
+     "10.68"
+    ],
+    [
+     "All",
+     "bed",
+     "711",
+     "22.13",
+     "24.24",
+     "-2.11",
+     "9.62"
+    ],
+    [
+     "All",
+     "depth mean",
+     "743",
+     "21.41",
+     "23.71",
+     "-2.30",
+     "9.97"
+    ],
+    [
+     "North",
+     "surface",
+     "245",
+     "9.66",
+     "20.98",
+     "-11.32",
+     "16.87"
+    ],
+    [
+     "North",
+     "bed",
+     "245",
+     "12.55",
+     "21.67",
+     "-9.12",
+     "15.20"
+    ],
+    [
+     "Central",
+     "surface",
+     "138",
+     "26.64",
+     "28.25",
+     "-1.60",
+     "5.68"
+    ],
+    [
+     "Central",
+     "bed",
+     "138",
+     "29.23",
+     "29.34",
+     "-0.12",
+     "2.90"
+    ],
+    [
+     "South",
+     "surface",
+     "360",
+     "25.54",
+     "23.05",
+     "2.49",
+     "5.41"
+    ],
+    [
+     "South",
+     "bed",
+     "328",
+     "26.30",
+     "24.01",
+     "2.29",
+     "4.94"
+    ]
+   ]
+  }
+ ],
+ "note": "The run of 28 Nov 2026: NOAA's SFBOFS nowcast, before the station correction, against USGS's cruise casts (27 cruises, 21 Jan 2025 to 27 Aug 2026). Measured less modelled."
+}

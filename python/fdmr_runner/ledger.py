@@ -371,6 +371,36 @@ def score(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAY
             "lead_bands": order, "groups": groups, "points": points}
 
 
+CLIM_YEARS = 15  # the climatology reads up to this many years of a point's record (FDMR's choice)
+CLIM_MIN_YEARS = 3  # and is made only where the store holds at least this many years' days
+CLIM_HALF_WIDTH = 7  # days either side of the day of the year
+PST = 8 * HOUR
+
+
+def _day_of_year(t: int) -> int:
+    return time.gmtime(t - PST).tm_yday
+
+
+def climatology(store: Store, source: str, site: str, parameter: str, before: int) -> dict[int, float] | None:
+    """A check point's climatology (#132): each day of the year's mean of the
+    store's daily means (PST days) over the CLIM_YEARS years before `before`,
+    a week either side; None where the store holds fewer than CLIM_MIN_YEARS
+    distinct years (the store keeps what the cycles fetched since November
+    2026 unless backfilled: tools/validation/backfill_history.py)."""
+    rows = store.daily_means(source, site, parameter, before - CLIM_YEARS * 366 * 86_400, before, PST)
+    if len({time.gmtime(d).tm_year for d, _, _ in rows}) < CLIM_MIN_YEARS:
+        return None
+    by: dict[int, list[float]] = {}
+    for d, v, _ in rows:
+        by.setdefault(_day_of_year(d), []).append(v)
+    out = {}
+    for doy in range(1, 367):
+        vals = [v for k in range(doy - CLIM_HALF_WIDTH, doy + CLIM_HALF_WIDTH + 1) for v in by.get((k - 1) % 366 + 1, [])]
+        if vals:
+            out[doy] = float(np.mean(vals))
+    return out
+
+
 def by_lead_day(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAYS) -> list[dict]:
     """Forecast skill by lead time, day 1 (0-24 h ahead) to day 15, for the
     validation report (#103): per kind, reach, parameter and lead day, the
@@ -379,25 +409,38 @@ def by_lead_day(db: sqlite3.Connection, store: Store, now: int, days: int = WIND
     persistence on the same pairs, with the skill against persistence; and,
     where the reach publishes its source model before our correction, the
     same for it (`source_model`, `skill_vs_source`): a correction must beat
-    the source it corrects."""
+    the source it corrects. Where the store holds years of a point's record,
+    the same for its climatology (`climatology`, `skill_vs_climatology`,
+    #132), made from its readings before the window (and 30 days more), so
+    never from the readings it is scored on."""
     from fdmr_plugins import measures
 
+    t_from = now - days * 86_400
+    clim: dict[tuple, dict | None] = {}
     acc: dict[tuple, list] = {}
-    for point, kind, cycle, t, measured, value, persist, src in _matches(db, store, now - days * 86_400, now):
+    for point, kind, cycle, t, measured, value, persist, src in _matches(db, store, t_from, now):
         day = int((t - cycle) // 86_400) + 1
-        acc.setdefault((kind, point["reach"], point["parameter"], day), []).append((measured, value, persist, src))
+        key = (point["source"], point["site"], point["parameter"])
+        if key not in clim:  # a turbidity gauge scored as SSC has none: its readings are turbidity
+            clim[key] = None if point["parameter"].startswith("ssc (from") else climatology(store, *key, t_from - 30 * 86_400)
+        c = clim[key].get(_day_of_year(t)) if clim[key] else None
+        acc.setdefault((kind, point["reach"], point["parameter"], day), []).append((measured, value, persist, src, c))
     out = []
     for (kind, reach, parameter, day), rows in sorted(acc.items()):
         o = [r[0] for r in rows]
         m = [r[1] for r in rows]
         p = [r[2] for r in rows]
         sv = [r[3] for r in rows]
+        cv = [r[4] for r in rows]
         row = {"kind": kind, "reach": reach, "parameter": parameter, "lead_day": day,
                "model": measures.standard(o, m), "persistence": measures.standard(o, p),
                "skill_vs_persistence": measures.skill_vs(o, m, p)}
         if any(v is not None for v in sv):
             row["source_model"] = measures.standard(o, sv)
             row["skill_vs_source"] = measures.skill_vs(o, m, sv)
+        if any(v is not None for v in cv):
+            row["climatology"] = measures.standard(o, cv)
+            row["skill_vs_climatology"] = measures.skill_vs(o, m, cv)
         out.append(row)
     return out
 

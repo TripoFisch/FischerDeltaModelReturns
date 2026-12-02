@@ -42,6 +42,7 @@ from statistics import mean
 from fdmr_adapters import cnrfc, ndbc, noaa_tides
 from fdmr_adapters.noaa_tides import PARAMETER as TIDE
 from fdmr_adapters.units import CFS, FT
+from fdmr_plugins import measures
 from fdmr_plugins.dsm2 import dss, gates, ours, output, study
 from fdmr_plugins.river_routing.calibration import running_mean
 from fdmr_plugins.river_routing.model import filled
@@ -359,6 +360,8 @@ def net_check(store: Store, run_dir: Path, c: dict, start: int, end: int) -> dic
         "name": c["name"], "site": c["site"], "channel": c["channel"], "days": len(rows),
         "measured_mean": round(float(g.mean()), 1), "model_mean": round(float(m.mean()), 1),
         "mean_difference": round(float((m - g).mean()), 1), "daily_mae": round(float(np.abs(m - g).mean()), 1),
+        # The standard measures of the daily net flows, modelled less observed (#132): filtered only, as both are.
+        "measures": measures.rounded({"filtered": measures.standard(g, m)}),
     }
 
 
@@ -376,6 +379,8 @@ def _compare(c: dict, model: list[float | None], meas: list[float | None]) -> di
         "instant_mae": round(mean(abs(a - b) for a, b in both), 1),
         "tidal_mae": round(mean(abs(a - b) for a, b in tide), 1) if tide else None,
         "measured_range": round(max(b for _, b in both) - min(b for _, b in both), 1),
+        # The standard measures, raw and tidally filtered (Godin's filter) apart, modelled less observed (#132).
+        "measures": measures.rounded(measures.compare(meas, model, per_hour=3600 / STEP, max_lag_s=3 * 3600)),
     }
 
 

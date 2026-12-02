@@ -30,6 +30,7 @@ import fdmr_geo
 import numpy as np
 
 from fdmr_adapters import cdec
+from fdmr_plugins import measures
 from fdmr_plugins.dsm2 import gates
 from fdmr_store import Store
 
@@ -281,11 +282,14 @@ def stations(cfg: dict, cdir: Path, index: dict, store: Store, now: int, lookups
             for v in store.values(station_source(cfg, st), st["site"], p, now - CHECK_DAYS * 86_400, now + 1):
                 m = near[0].at(field, near[1], v.t) if v.value is not None else None
                 if m is not None:
-                    pairs.append(v.value - m)
+                    pairs.append((v.t, v.value, m))
             if len(pairs) >= MIN_CHECK_READINGS:
-                d = np.array(pairs)
+                t, obs, mod = (np.array(x, dtype=float) for x in zip(*pairs))
+                d = obs - mod
                 checks[p] = {"readings": len(d), "mean_misfit": round(float(d.mean()), 3),
-                             "rms_misfit": round(float(np.sqrt((d ** 2).mean())), 3)}
+                             "rms_misfit": round(float(np.sqrt((d ** 2).mean())), 3),
+                             # The standard measures, raw and tidally filtered apart, modelled less observed (#132).
+                             "measures": measures.rounded(measures.compare_readings(t, obs, mod, max_lag_s=3 * 3600))}
         out.append({"site": st["site"], "name": st["name"], "lon": st["lon"], "lat": st["lat"],
                     "source": station_source(cfg, st), "readings": readings,
                     **({"model_reach": near[0].reach, "model_km": round(near[2], 2)} if near else {}),

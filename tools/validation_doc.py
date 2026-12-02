@@ -176,12 +176,19 @@ def render_lead_days(check: dict, snap: dict | None) -> list[str]:
                    *(cell(by[d]["skill_vs_persistence"], 2) if d in by else "–" for d in days)])
         rm.append([kind, reach, par, *(cell(by[d]["model"]["rmse"], 3) if d in by else "–" for d in days)])
     head = ["Kind", "Reach", "Quantity", "n (day 1)", *(f"d{d}" for d in days)]
+    cl = [[kind, reach, par, cell(by.get(1, {}).get("climatology", {}).get("n")),
+           *(cell(by[d].get("skill_vs_climatology"), 2) if d in by else "–" for d in days)]
+          for (kind, reach, par), by in groups.items() if any("skill_vs_climatology" in v for v in by.values())]
+    clim = (["", "Skill against the gauge's climatology (each day of the year's mean over the years before the window, from "
+             "the store; `fdmr_runner.ledger.climatology`, #132):", "", *table(head, cl)] if cl else
+            ["", "No climatology yet: the store holds less than three years at every check point (#132; the "
+             "Bay-Delta's USGS and CDEC gauges are backfilled by `tools/validation/backfill_history.py`)."])
     return [f"Snapshot of {snap['taken']}, the last {snap['window_days']} days "
             f"(cycles kept: {', '.join(f'{k} {v}' for k, v in snap.get('ledger_cycles', {}).items())}). "
             "Day 1 is 0 to 24 hours ahead.", "",
             "Skill against persistence (1 − RMSE / persistence's RMSE, same pairs):", "",
             *table(head, sk), "", "RMSE of the model, in the quantity's stored units:", "",
-            *table(["Kind", "Reach", "Quantity", *(f"d{d}" for d in days)], rm)]
+            *table(["Kind", "Reach", "Quantity", *(f"d{d}" for d in days)], rm), *clim]
 
 
 def _flat(d: dict, prefix: str = "") -> dict:
@@ -405,7 +412,110 @@ def render_survey_wq(check: dict, snap: dict | None) -> list[str]:
     return out
 
 
-RENDER = {"dye": render_dye, "maryland_dye": render_maryland_dye, "lag_rule": render_lag_rule, "lead_days": render_lead_days, "stations": render_stations,
+def _med(xs) -> float | None:
+    v = sorted(x for x in xs if isinstance(x, (int, float)))
+    return None if not v else (v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2)
+
+
+def render_long_reruns(check: dict, snap: dict | None) -> list[str]:
+    """DSM2 on DWR's historical inputs, years at a time (tools/validation/long_reruns, #132)."""
+    path = ROOT / check["results"]
+    if not path.exists():
+        return ["Not yet run on the runner: the plan (`plan.toml`: water years 2015 to 2024, every class in both valleys, "
+                "three floods and two droughts) and the tools are built; the commands are in the tool's README."]
+    res = json.loads(path.read_text(encoding="utf-8"))
+    units = res.get("units", {})
+    out = [f"Made {res['made']}. DSM2's HYDRO and QUAL on DWR's historical inputs, each water year from 120 days before it "
+           "(QUAL starts at EC 0); every 15 minutes, modelled less observed. Filtered: Godin's filter of both. Stage: each "
+           "series' own mean off (the gauges' datums differ). `Clim. skill`: the daily means' skill against the gauge's own "
+           "climatology (the other years' mean for the day, the scored year left out); above 0 beats it. Water-year classes "
+           f"from DWR's indices ({linked('ref:dwr_wsihist')}), Sacramento then San Joaquin.", ""]
+    out += table(["Water year", "Class", "Scored", "Inputs", "Spin-up (d)", "Run (min)"],
+                 [[c["chunk"], c["class"], f"{c['from']} to {c['to']}", c["inputs"], cell(c["spin_up_days"]),
+                   cell(c["total_s"] / 60)] for c in res["chunks"]])
+    if res.get("not_run"):
+        out += ["", "Not run: " + "; ".join(f"{c['chunk']} ({c['class']}), {c['why']}" for c in res["not_run"]) + "."]
+    for q in ("flow", "stage", "ec"):
+        rows = [[p["station"], cell(p["years"]), cell(p["raw"]["n"]), cell(p["raw"]["bias"]), cell(p["raw"]["rmse"]),
+                 cell(p["raw"]["willmott"]), cell(p["filtered"]["bias"]), cell(p["filtered"]["rmse"]), cell(p["filtered"]["nse"]),
+                 cell(p["filtered"]["willmott"]), cell(p["timing_min_median"]), cell(p["m2_amplitude_ratio_median"]),
+                 cell(p["m2_phase_error_min_median"]), cell(p["skill_vs_climatology_median"])]
+                for p in res["pooled"] if p["quantity"] == q]
+        if rows:
+            out += ["", f"**{q.upper() if q == 'ec' else q.capitalize()}** ({units.get(q, '')}), every year's pairs together; "
+                    "timing, M2 and climatology skill the median of the years:", "",
+                    *table(["Station", "Years", "n", "Bias", "RMSE", "Willmott d", "Filtered bias", "Filtered RMSE", "Filtered NSE",
+                            "Filtered Willmott d", "Lag (min)", "M2 amp. ratio", "M2 phase (min)", "Clim. skill"], rows)]
+    if res.get("by_class"):
+        out += ["", "**By water-year class** (Sacramento index), the median over the stations' years:", "",
+                *table(["Quantity", "Class", "Years", "Station-years", "Willmott d", "Filtered NSE", "Filtered Willmott d",
+                        "Filtered bias / mean", "M2 amp. ratio", "Clim. skill"],
+                       [[b["quantity"], b["class"], ", ".join(b["years"]), cell(b["station_years"]), cell(b["raw_willmott_median"]),
+                         cell(b["filtered_nse_median"]), cell(b["filtered_willmott_median"]), cell(b["filtered_bias_over_mean_median"]),
+                         cell(b["m2_amplitude_ratio_median"]), cell(b["skill_vs_climatology_median"])] for b in res["by_class"]])]
+    ev: dict[tuple, list] = {}
+    for e in res.get("events", []):
+        ev.setdefault((e["event"], e["kind"], e["quantity"]), []).append(e)
+    if ev:
+        out += ["", "**Floods and droughts**, each on its own days, the median over the stations:", "",
+                *table(["Event", "Kind", "Quantity", "Stations", "Willmott d", "Filtered NSE", "Filtered Willmott d", "Filtered bias / mean"],
+                       [[k[0], k[1], k[2], cell(len(es)), cell(_med([e["raw"]["willmott"] for e in es])),
+                         cell(_med([e["filtered"]["nse"] for e in es])), cell(_med([e["filtered"]["willmott"] for e in es])),
+                         cell(_med([e["filtered"]["bias"] / abs(e["filtered"]["observed_mean"]) for e in es
+                                    if e["filtered"].get("bias") is not None and e["filtered"].get("observed_mean")]))]
+                        for k, es in ev.items()])]
+    return out
+
+
+def render_tables(check: dict, snap: dict | None) -> list[str]:
+    """A check's printed tables, as tools/validation/results_file.py read them into its results.json."""
+    path = ROOT / check["results"]
+    if not path.exists():
+        return ["No results file yet."]
+    res = json.loads(path.read_text(encoding="utf-8"))
+    out = [f"The tables of {rel(res['from'])}, as its check printed them (`tools/validation/results_file.py`)."
+           + (f" {res['note']}" if res.get("note") else "")]
+    for t in res["tables"]:
+        out += ["", f"**{t['title']}**", "", row(t["head"]), row(["---"] * len(t["head"])), *(row(r) for r in t["rows"])]
+    return out
+
+
+def render_shadow(check: dict, snap: dict | None) -> list[str]:
+    """Our own solver beside DSM2's HYDRO, each recorded cycle's shadow.json (tools/validation/solver/shadow_record.py)."""
+    path = ROOT / check["results"]
+    if not path.exists():
+        return ["No cycle recorded yet."]
+    cycles = json.loads(path.read_text(encoding="utf-8"))["cycles"]
+    ran = [c for c in cycles if c.get("ok")]
+    out = [f"{len(cycles)} cycle(s) recorded, {len(ran)} ran" + (f": {', '.join(c['run'] for c in cycles)}." if cycles else ".")]
+    if not ran:
+        return out + [f"- {c['run']}: {c.get('error', 'did not run')}" for c in cycles]
+    c = ran[-1]
+    w, ov = c["window"], c["overall"]
+    lv, fl = ov["level_rms_m"], ov["flow_rms_over_tidal_spread"]
+    out += ["", f"The newest, {c['run']}: our solver from {w['start']} to {w['end']} ({w['days']} days, {w['step_s']} s steps), "
+            f"from HYDRO's state at the start, DWR's gates on DWR's rules, then DWR's QUAL on its flows. Model against model, "
+            f"ours less HYDRO's. At all {ov['channel_ends']} channel ends: the level's RMS difference median {cell(lv['median'], 4)} m "
+            f"(largest {cell(lv['max'], 4)} m, channel {lv['max_channel']}); the flow's, over HYDRO's tidal spread there, median "
+            f"{cell(fl['median'], 4)} (largest {cell(fl['max'], 4)}, channel {fl['max_channel']}).", "",
+            *table(["Check", "At", "Kind", "Unit", "Values", "HYDRO mean", "Ours mean", "Bias", "RMS difference", "Net difference"],
+                   [[k["name"], k["at"], k["kind"], k.get("unit", ""), cell(k.get("values")), cell(k.get("hydro_mean")),
+                     cell(k.get("ours_mean")), cell(k.get("mean_difference")), cell(k.get("rms_difference")),
+                     cell(k.get("net_difference"))] if "error" not in k else [k["name"], k.get("at", ""), k["kind"], "", "", "", "", "",
+                                                                             f"not made: {k['error']}", ""]
+                    for k in c["checks"]])]
+    if len(ran) > 1:
+        by: dict[str, list] = {}
+        for cy in ran:
+            for k in cy["checks"]:
+                if k.get("rms_difference") is not None:
+                    by.setdefault(f"{k['name']} ({k['kind']})", []).append(k["rms_difference"])
+        out += ["", f"The RMS difference over the {len(ran)} cycles that ran:", "",
+                *table(["Check", "Cycles", "Median", "Largest"], [[n, cell(len(v)), cell(_med(v)), cell(max(v))] for n, v in by.items()])]
+    return out
+
+
+RENDER = {"long_reruns": render_long_reruns, "tables": render_tables, "shadow": render_shadow, "dye": render_dye, "maryland_dye": render_maryland_dye, "lag_rule": render_lag_rule, "lead_days": render_lead_days, "stations": render_stations,
           "experiments": render_experiments, "land_drains": render_land_drains, "notes": render_notes,
           "fishing_history": render_fishing_history, "survey_wq": render_survey_wq}
 
@@ -483,6 +593,15 @@ def main() -> int:
         bad += [p for p in OUT.glob("*.md") if p not in want]
         for p in bad:
             print(f"{p.relative_to(ROOT).as_posix()} is out of date: run python tools/validation_doc.py")
+        sys.path.insert(0, str(VAL))
+        import results_file
+
+        for c in checks:  # a results.json read from a check's printed tables, older than they are
+            if c["render"] == "tables" and (ROOT / c["results"]).exists():
+                why = results_file.stale(ROOT / c["results"])
+                if why:
+                    print(f"{c['results']}: {why}")
+                    bad.append(ROOT / c["results"])
         print(f"validation reports: {len(want)} regions, {len(checks)} checks: {'FAILED' if bad else 'ok'}")
         return 1 if bad else 0
     OUT.mkdir(parents=True, exist_ok=True)
