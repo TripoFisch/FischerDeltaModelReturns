@@ -536,6 +536,22 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
     chosen = next((r.get("maths") for r in region.reaches if r["id"] == reach), None)
     shear = registry.choices("river-routing", chosen)["dispersion"].name == "cross-channel-shear"
     lateral = lateral_field(field, records, slopes) if shear else None
+    # A stretch with a dispersion factor of its own (#178: the region's parts.toml, or a stretch
+    # carved out as a block): its K times the factor; with the shear, its lateral mixing over it,
+    # which makes Taylor's long-time K the factor times as large (K ~ U^2 W^2 / eps).
+    from fdmr_plugins import carve
+
+    stretches = carve.stretch_factors(region_dir, reach)
+    own = carve.element_factors([(e.start, e.end) for e in field.elements], stretches) if stretches else None
+    if own is not None:
+        import numpy as np
+
+        dispersion = np.asarray(dispersion, dtype=float) * np.asarray(own)[None, :]
+        if lateral is not None:
+            lateral = np.asarray(lateral, dtype=float) / np.asarray(own)[None, :]
+        assumed.append({"input": "dispersion, part of the reach (#178)",
+                        "how": "; ".join(f"{a / 1000:g}-{b / 1000:g} km times {k:g}" for a, b, k in stretches)
+                               + (" (its lateral mixing over the factor: the cross-channel shear's K follows)" if shear else "")})
     storage = storage_field(store, next((r.get("groyne_fields") for r in region.reaches if r["id"] == reach), None),
                             field, t0, now, n, i_now, hindcast, assumed)
     # The solid forecast lasts the reach's set days, or as far as every gauge's
@@ -579,6 +595,8 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
     all_widths = element_widths(field, records)
     els, widths = field.elements[:k], all_widths[:k]
     fickian = element_fickian(field, records, slopes)[:k]
+    if own is not None and shear:  # the shear's near field lasts as much longer as its lateral mixing is slower (#178)
+        fickian = [round(x * f) for x, f in zip(fickian, own)]
     (cdir / "geometry" / f"{reach}.json").write_text(json.dumps({
         "reach": reach,
         "dims": 1,

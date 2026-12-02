@@ -135,7 +135,9 @@ def test_a_network_runs_from_the_store_and_publishes_a_reach(region, tmp_path):
     assert (tmp_path / "out" / "latest").resolve() == pub.resolve()
     e = json.loads((pub / "reach.json").read_text(encoding="utf-8"))
     assert e["kind"] == "1d-tidal-network" and e["network"] and e["elements"] == 2
-    assert e["quality_fields"] == ["salinity", "depth"] and e["bed_fields"] == ["depth"]
+    assert e["quality_fields"] == ["salinity", "ri_e", "depth"] and e["bed_fields"] == ["depth"]
+    # Where the well-mixed assumption breaks (#181): checked, though this region's network declares no profile.
+    assert e["vertical_checks"]["law"] == "estuarine-richardson" and e["vertical_checks"]["assumed"] == "none declared"
     # The store's ten days: the run starts at its first whole day, settles a week, and publishes the rest,
     # to the end of the sea's forecast.
     first = -(-(now - 10 * DAY) // DAY) * DAY  # the first whole day of readings
@@ -160,6 +162,8 @@ def test_a_network_runs_from_the_store_and_publishes_a_reach(region, tmp_path):
     _, _, _, _, _, _, _, q = fdmr_py.read_field_file(str(pub / "net" / f"{day}.quality.fdf"))
     sal = np.array(dict((a, c) for a, _, c in q)["salinity"]).reshape(steps, n)
     assert sal[:, 0].max() > sal[:, 1].max() > 0.1  # salt in from the sea, less up the river
+    ri = np.array(dict((a, c) for a, _, c in q)["ri_e"]).reshape(steps, n)
+    assert np.isfinite(ri).all() and (ri >= 0).all()
     _, _, m, _, _, _, _, nf = fdmr_py.read_field_file(str(pub / "net" / f"{day}.nodes.fdf"))
     inflow = np.array(dict((a, c) for a, _, c in nf)["inflow"]).reshape(steps, m)
     assert m == 3 and inflow[:, [i for i, nd in enumerate(g["nodes"]) if nd["name"] == "head"][0]].mean() == pytest.approx(500.0)
@@ -171,3 +175,22 @@ def test_a_store_too_young_is_refused(region, tmp_path):
     fill(store, now - 5 * DAY, now, DAY)
     with pytest.raises(ValueError, match="too few"):
         network_run.run(region, store, tmp_path / "out")
+
+
+def test_a_channels_own_values_reach_the_solver_and_the_salt(region):
+    """#178: a channel's own Manning's n and dispersion factor (the region's parts.toml) in the solver's network."""
+    from fdmr_plugins import open_network
+
+    (region / "blocks").mkdir()
+    (region / "blocks" / "net.toml").write_text('[block]\nid = "net"\ntype = "tidal-network"\ncontract = "0.1"\ndims = 1\n'
+                                                'reach = "net"\n[block.laws]\nflow = "saint-venant-preissmann"\n', encoding="utf-8")
+    (region / "parts.toml").write_text('[[part]]\nblock = "net"\nchannels = ["river"]\nmanning = { value = 0.04, source = "x" }\n'
+                                       'dispersion_factor = { value = 2.5, source = "x" }\n', encoding="utf-8")
+    now = 1_800_000_000 // 900 * 900
+
+    def series(source, site, quantity, t0, t1):
+        return [(t, 0.0 if quantity.startswith("water_level") else 500.0) for t in range(int(t0) - 3600, int(t1) + 7200, 600)]
+
+    d = open_network.drive(region, "net", series, now - 86_400, 12, now=now)
+    assert [c[3] for c in d.net.channels] == [0.025, 0.04] and d.dispersion_factor == [1.0, 2.5]
+    assert any(n.startswith("channel river: its own dispersion_factor 2.5, manning 0.04") for n in d.notes)

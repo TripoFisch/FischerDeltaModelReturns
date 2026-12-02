@@ -9,8 +9,10 @@
   // owner, with a key kept in this browser, can send it to the runner, which
   // runs it beside the live forecast (#130, fdmr_runner.whatif). Events (a
   // dam's release set, an island's levee breached) are added here too: they
-  // change no block, and run only as a what-if.
-  import { onMount } from "svelte";
+  // change no block, and run only as a what-if. Below the block (#178): a
+  // channel's or a river stretch's own values, and a part carved out as a
+  // block of its own, drawn with its cuts as interfaces, sent as what-ifs.
+  import { onMount, untrack } from "svelte";
   import { Map as MapLibre, setWorkerUrl, type ExpressionSpecification, type GeoJSONSource } from "maplibre-gl";
   import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
   import "maplibre-gl/dist/maplibre-gl.css";
@@ -23,6 +25,7 @@
   import Version from "../Version.svelte";
   import { handoffPlaces, interfaces, parseKey, partBounds, partKey, partShape, search, searchIndex, tomlNumber, type Found, type Handoff, type Iface, type PartRef, type Reach } from "./parts";
   import { describe, ifaceLabel, placeShort, type Every } from "./describe";
+  import { carvedKeys, cutIfaces, cutNodes, cutPlaces, grow, okId, okValue, partsOf, partsText, PART_VALUES, type CarveEdit, type Parts, type PartValue } from "./carve";
 
   setWorkerUrl(mapWorkerUrl);
 
@@ -99,13 +102,24 @@
   const unjoined = $derived(ifaces.filter((i) => i.gap_km !== undefined || i.overlap_km !== undefined));
   // A block edited, or the reach whose dam release an event sets.
   const reachBlock = $derived(new Map(regionBlocks.filter((b) => b.reach).map((b) => [b.reach!, b.id])));
-  const edited = $derived(new Set(Object.values(edits).flatMap((e) => (!isScenario(e) ? [e.block] : e.change === "dam-release" ? [reachBlock.get(e.reach) ?? ""] : []))));
+  const edited = $derived(new Set(Object.values(edits).flatMap((e) => (!isScenario(e) ? (e.change === "carve" ? [e.block, e.id] : [e.block]) : e.change === "dam-release" ? [reachBlock.get(e.reach) ?? ""] : []))));
+  // Carving (#178): the carves kept as edits, and the one being drafted, grown part by part from the drawer.
+  const DRAFT = "(new block)";
+  let draft = $state<{ block: string; parts: Parts | null; id: string; title: string; manning: number | null; dispersion: number | null }>(
+    { block: "", parts: null, id: "", title: "", manning: null, dispersion: null });
+  const carves = $derived(Object.values(edits).filter((e): e is CarveEdit => e.change === "carve"));
+  const parentReach = (b: string) => regionBlocks.find((x) => x.id === b)?.reach;
+  const drafted = $derived<CarveEdit[]>(draft.parts ? [{ block: draft.block, change: "carve", id: draft.id || DRAFT, title: draft.title, parts: draft.parts, values: {} }] : []);
+  const carveIds = $derived([...carves.map((c) => c.id), ...drafted.map((c) => c.id)]);
+  // The region's own interfaces (its handoffs), before the carves' cuts are added.
+  let baseIfaces: Iface[] = [];
+  let baseFeats: Feature[] = [];
   const count = $derived(Object.keys(edits).length);
 
   // The palette's instrument colours: the model in Dolphin grey on Obsidian,
   // the block picked in Reticle Glow, a block edited in Cadmium.
   // Interfaces in Dolphin 100, their joins in Dolphin 300, a join whose ends do not meet in Cadmium Signal.
-  const C = { ground: "#10171a", line: "#8e99a0", node: "#525d64", mesh: "#84bec4", pick: "#97c798", edit: "#fa742a", iface: "#e3e8eb", join: "#b4bec4", warn: "#d4501e" };
+  const C = { ground: "#10171a", line: "#8e99a0", node: "#525d64", mesh: "#84bec4", pick: "#97c798", edit: "#fa742a", iface: "#e3e8eb", join: "#b4bec4", warn: "#d4501e", carve: "#f0c419" };
   const FONT = ["Noto Sans Regular"];
   const extent = new Map<string, [number, number, number, number]>();
   // Room for the left column, the drawer and the bar at the foot.
@@ -155,7 +169,8 @@
 
   // With a part picked, its block is drawn only a shade lighter, so the part itself stands out in Reticle Glow.
   function colourBy(normal: string): ExpressionSpecification {
-    return ["case", ["==", ["get", "block"], selected ?? ""], part ? C.join : C.pick, ["in", ["get", "block"], ["literal", [...edited]]], C.edit, normal] as unknown as ExpressionSpecification;
+    return ["case", ["==", ["get", "block"], selected ?? ""], part ? C.join : C.pick, ["in", ["get", "block"], ["literal", carveIds]], C.carve,
+      ["in", ["get", "block"], ["literal", [...edited]]], C.edit, normal] as unknown as ExpressionSpecification;
   }
   function restyle() {
     if (!map?.getLayer("lines")) return;
@@ -169,8 +184,41 @@
     void selected;
     void edited;
     void part;
+    void carveIds;
     restyle();
   });
+  // The carves (#178): their parts drawn as blocks of their own, and their cuts as interfaces, in both views.
+  $effect(() => {
+    void drawing;
+    const all = [...carves, ...drafted];
+    untrack(() => {
+      const taken = carvedKeys(all, reaches, parentReach);
+      ifaces = [...baseIfaces, ...cutIfaces(all, reaches, parentReach)];
+      (map?.getSource("ifaces") as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features: ifaceMarks(ifaces) });
+      (map?.getSource("model") as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection",
+        features: baseFeats.map((f) => (f.properties.key && taken.has(f.properties.key) ? { ...f, properties: { ...f.properties, block: taken.get(f.properties.key)! } } : f)) });
+      if (schematic) {
+        schematic = null;
+        if (layout === "graph") showGraph();
+      }
+    });
+  });
+  /** Each interface's marks: a point where it is (its label there), the line it runs along, and the join drawn from the giving reach's end. */
+  function ifaceMarks(list: Iface[]): GeoJSON.Feature[] {
+    const marks: GeoJSON.Feature[] = [];
+    for (const i of list) {
+      const flagged = i.gap_km !== undefined || i.overlap_km !== undefined;
+      const place = placeShort(i.place);
+      const label = (flagged ? "⚠ " : "") + ifaceLabel(i, t) + (place ? `\n${place}` : "");
+      for (const m of i.marks) {
+        const props = { iface: i.id, flagged, label: m.export ? `${ifaceLabel(i, t)}: ${m.export}` : label };
+        marks.push({ type: "Feature", geometry: { type: "Point", coordinates: m.at }, properties: { ...props, what: "mark" } });
+        if (m.geometry.type === "MultiLineString") marks.push({ type: "Feature", geometry: m.geometry, properties: { ...props, what: "line" } });
+        if (m.join) marks.push({ type: "Feature", geometry: { type: "LineString", coordinates: m.join }, properties: { ...props, what: "join" } });
+      }
+    }
+    return marks;
+  }
   // The part picked, drawn over the model.
   $effect(() => {
     const shape = part ? partShape(part, reaches, ifaces) : null;
@@ -208,7 +256,9 @@
     for (const [r, g] of geoms) if (g && byReach.has(r.id)) feats.push(...features(byReach.get(r.id)!, r.id, r.kind ?? "", g));
     reaches = geoms.filter(([r, g]) => g && byReach.has(r.id)).map(([r, g]) => ({ id: r.id, block: byReach.get(r.id)!, kind: r.kind ?? "", g: g! }));
     // The interfaces between blocks (#177): the region's handoffs, as index.json publishes them.
-    ifaces = interfaces(ix.handoffs ?? [], reaches, handoffPlaces(regionToml ?? ""), b.regions[region].blocks);
+    baseIfaces = interfaces(ix.handoffs ?? [], reaches, handoffPlaces(regionToml ?? ""), b.regions[region].blocks);
+    ifaces = baseIfaces;
+    baseFeats = feats;
     searchIdx = searchIndex(reaches, ifaces, b.regions[region].blocks, { block: t("editor_search_block"), channel: t("editor_search_channel"), node: t("editor_search_node"), pool: t("editor_search_pool"), iface: t("editor_search_iface") });
     found = search(searchIdx, query);
     void loadEvery(b.regions[region].blocks);
@@ -224,19 +274,7 @@
     const whole: [number, number, number, number] | undefined = all.length
       ? [Math.min(...all.map((b) => b[0])), Math.min(...all.map((b) => b[1])), Math.max(...all.map((b) => b[2])), Math.max(...all.map((b) => b[3]))]
       : undefined;
-    // Each interface's marks: a point where it is (its label there), the line it runs along, and the join drawn from the giving reach's end.
-    const marks: GeoJSON.Feature[] = [];
-    for (const i of ifaces) {
-      const flagged = i.gap_km !== undefined || i.overlap_km !== undefined;
-      const place = placeShort(i.place);
-      const label = (flagged ? "⚠ " : "") + ifaceLabel(i, t) + (place ? `\n${place}` : "");
-      for (const m of i.marks) {
-        const props = { iface: i.id, flagged, label: m.export ? `${ifaceLabel(i, t)}: ${m.export}` : label };
-        marks.push({ type: "Feature", geometry: { type: "Point", coordinates: m.at }, properties: { ...props, what: "mark" } });
-        if (m.geometry.type === "MultiLineString") marks.push({ type: "Feature", geometry: m.geometry, properties: { ...props, what: "line" } });
-        if (m.join) marks.push({ type: "Feature", geometry: { type: "LineString", coordinates: m.join }, properties: { ...props, what: "join" } });
-      }
-    }
+    const marks = ifaceMarks(ifaces);
     map = new MapLibre({
       container: mapEl,
       style: { version: 8, glyphs: `${BASE}basemap/assets/fonts/{fontstack}/{range}.pbf`, sources: {}, layers: [{ id: "ground", type: "background", paint: { "background-color": C.ground } }] },
@@ -404,6 +442,62 @@
     const e = edits[`${b.id}/port/${port}/${q}`];
     return e && e.change === "port" ? e.to : published;
   };
+  // --- Part of a block (#178) ------------------------------------------------------------------
+  /** The part picked, as a what-if names it, and its block (a channel of a network, or a river element as its stretch). */
+  const here = $derived.by(() => {
+    if (!part || !desc?.block) return null;
+    const parts = partsOf(part, reaches);
+    const blk = regionBlocks.find((b) => b.id === desc.block);
+    return parts && blk ? { parts, block: blk.id, network: "channels" in parts } : null;
+  });
+  const partNames = (network: boolean): PartValue[] => (Object.keys(PART_VALUES) as PartValue[]).filter((n) => (network ? PART_VALUES[n].network : PART_VALUES[n].river));
+  const partKeyOf = (block: string, parts: Parts, name: PartValue) => editKey({ block, change: "part", parts, name, to: 0 });
+  function partNow(block: string, parts: Parts, name: PartValue): number | null {
+    const e = edits[partKeyOf(block, parts, name)];
+    return e && e.change === "part" ? e.to : null;
+  }
+  function setPart(block: string, parts: Parts, name: PartValue, raw: string) {
+    const k = partKeyOf(block, parts, name);
+    const next = { ...edits };
+    const v = raw.trim() === "" ? null : Number(raw);
+    if (v === null) delete next[k];
+    else if (okValue(name, v)) next[k] = { block, change: "part", parts, name, to: v };
+    else return;
+    edits = next;
+  }
+  const inDraft = (h: { parts: Parts; block: string }) =>
+    draft.block === h.block && !!draft.parts && ("channels" in h.parts && "channels" in draft.parts ? draft.parts.channels.includes(h.parts.channels[0])
+      : "stretch" in h.parts && "stretch" in draft.parts ? draft.parts.stretch.from_m <= h.parts.stretch.from_m && h.parts.stretch.to_m <= draft.parts.stretch.to_m : false);
+  function toDraft(h: { parts: Parts; block: string }) {
+    const parts = grow(draft.block === h.block ? draft.parts : null, h.parts);
+    draft = { ...draft, block: h.block, parts: "channels" in parts && !parts.channels.length ? null : parts };
+  }
+  function clearDraft() {
+    draft = { block: "", parts: null, id: "", title: "", manning: null, dispersion: null };
+  }
+  /** Where the draft is cut: its junctions shared with the rest, or its stretch's ends. */
+  const draftCuts = $derived.by(() => {
+    const r = reaches.find((x) => x.id === parentReach(draft.block));
+    if (!r || !draft.parts) return [];
+    if ("channels" in draft.parts && "nodes" in r.g) {
+      const g = r.g;
+      return cutNodes(g, draft.parts.channels).map((n) => g.nodes.find((x) => x.id === n)?.name ?? String(n));
+    }
+    if ("stretch" in draft.parts && !("nodes" in r.g) && !("triangles" in r.g)) return cutPlaces(r.g, draft.parts.stretch.from_m, draft.parts.stretch.to_m).map((x) => `${+(x / 1000).toFixed(2)} km`);
+    return [];
+  });
+  const draftOk = $derived(!!draft.parts && okId(draft.id) && !regionBlocks.some((b) => b.id === draft.id) && !carves.some((c) => c.id === draft.id) && draftCuts.length > 0
+    && (draft.manning === null || okValue("manning", draft.manning)) && (draft.dispersion === null || okValue("dispersion_factor", draft.dispersion)));
+  function addCarve() {
+    if (!draftOk || !draft.parts) return;
+    const values: CarveEdit["values"] = {};
+    if (draft.manning !== null && "channels" in draft.parts) values.manning = draft.manning;
+    if (draft.dispersion !== null) values.dispersion_factor = draft.dispersion;
+    const e: Edit = { block: draft.block, change: "carve", id: draft.id, title: draft.title.trim(), parts: draft.parts, values };
+    edits = { ...edits, [editKey(e)]: e };
+    clearDraft();
+  }
+
   function undo(k: string) {
     const next = { ...edits };
     delete next[k];
@@ -419,6 +513,9 @@
   function showGraph() {
     if (!schematic && reaches.length) {
       const g = toGraph(reaches, ifaces);
+      // A carved part's channels are its own block's (#178).
+      const taken = carvedKeys([...carves, ...drafted], reaches, parentReach);
+      for (const e of g.edges) if (e.key && taken.has(e.key)) e.block = taken.get(e.key)!;
       relax(g);
       schematic = g;
     }
@@ -591,13 +688,15 @@
     : e.change === "levee-breach" ? t("editor_edit_breach", { at: when(e.at) }) + (e.width_m !== undefined || e.invert_m !== undefined ? ` (${[e.width_m !== undefined ? `${e.width_m} m wide` : "", e.invert_m !== undefined ? `bottom ${e.invert_m} m` : ""].filter(Boolean).join(", ")})` : "")
     : e.change === "law" ? t("editor_edit_law", { process: e.process, from: e.published, to: e.to })
     : e.change === "value" ? t("editor_edit_value", { name: e.name })
+    : e.change === "part" ? t("editor_edit_part", { part: partsText(e.parts), name: t(`editor_part_value_${e.name}`), to: e.to })
+    : e.change === "carve" ? t("editor_edit_carve", { part: partsText(e.parts), id: e.id })
     : t("editor_edit_port", { port: e.port, q: e.quantity, to: e.to });
 </script>
 
 <div class="editor">
   <div class="map" bind:this={mapEl} class:hidden={layout === "graph"}></div>
   {#if layout === "graph" && schematic}
-    <Schematic graph={schematic} {selected} {picked} {edited} colours={C} {labels} {focus} right={(selected || part) && innerWidth > 760 ? Math.min(450, innerWidth / 3) : 0}
+    <Schematic graph={schematic} {selected} {picked} {edited} carved={new Set(carveIds)} colours={C} {labels} {focus} right={(selected || part) && innerWidth > 760 ? Math.min(450, innerWidth / 3) : 0}
       onpick={(b, p) => (p ? pickPart(p, false) : ((part = null), (selected = b)))} onhover={(text) => (hoverText = text)} />
   {/if}
 
@@ -667,6 +766,24 @@
       </ul>
     {/if}
   </nav>
+
+  {#if draft.parts}
+    <section class="carve card" aria-label={t("editor_carve")}>
+      <h2>{t("editor_carve")}</h2>
+      <p class="hint">{t("editor_carve_hint", { block: blockName(draft.block) })}</p>
+      <p><b>{partsText(draft.parts)}</b></p>
+      <p class="hint">{draftCuts.length ? t("editor_carve_cuts", { cuts: draftCuts.join(", ") }) : t("editor_carve_no_cuts")}</p>
+      <div class="form">
+        <label>{t("editor_carve_id")}<input type="text" bind:value={draft.id} placeholder="lek-reach" /></label>
+        <label>{t("editor_carve_title")}<input type="text" bind:value={draft.title} maxlength="120" /></label>
+        {#if "channels" in draft.parts}<label>{t("editor_part_value_manning")}<input type="number" step="any" min={PART_VALUES.manning.min} max={PART_VALUES.manning.max} bind:value={draft.manning} /></label>{/if}
+        <label>{t("editor_part_value_dispersion_factor")}<input type="number" step="any" min={PART_VALUES.dispersion_factor.min} max={PART_VALUES.dispersion_factor.max} bind:value={draft.dispersion} placeholder="1" /></label>
+        <button onclick={addCarve} disabled={!draftOk}>{t("editor_carve_add")}</button>
+        <button onclick={clearDraft}>{t("editor_carve_clear")}</button>
+      </div>
+      <p class="hint">{t("editor_carve_note")}</p>
+    </section>
+  {/if}
 
   {#if releasable.length || breachable.length || runs.length}
     <section class="events card" aria-label={t("editor_events")}>
@@ -739,7 +856,24 @@
               </div>
             {/each}
           </dl>
-          <p class="hint">{t("editor_part_readonly")}</p>
+          {#if here}
+            {@const h = here}
+            <div class="partedit">
+              <h3>{t("editor_part_edit")}</h3>
+              <p class="hint">{t(h.network ? "editor_part_edit_hint" : "editor_part_edit_hint_river", { part: partsText(h.parts) })}</p>
+              {#each partNames(h.network) as name (name)}
+                {@const now = partNow(h.block, h.parts, name)}
+                <div class="value" class:changed={now !== null}>
+                  <label for={`part-${name}`}>{t(`editor_part_value_${name}`)}</label>
+                  <input id={`part-${name}`} type="number" step="any" min={PART_VALUES[name].min} max={PART_VALUES[name].max} value={now ?? ""}
+                    placeholder={name === "dispersion_factor" ? "1" : ""} onchange={(e) => setPart(h.block, h.parts, name, (e.target as HTMLInputElement).value)} />
+                </div>
+              {/each}
+              <button class="carvebtn" onclick={() => toDraft(h)}>{t(inDraft(h) ? "editor_carve_take_out" : "editor_carve_put_in")}</button>
+            </div>
+          {:else}
+            <p class="hint">{t("editor_part_readonly")}</p>
+          {/if}
         </section>
       {/if}
       {#if block}

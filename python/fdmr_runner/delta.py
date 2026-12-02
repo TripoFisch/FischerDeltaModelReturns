@@ -414,6 +414,14 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
                              qual_file=qual_file if qual_file.exists() else None,
                              temp_file=temp_file if temp_file.exists() else None,
                              sediment_file=sed_file if sed_file.exists() else None)
+    vertical = None
+    if qual_file.exists():
+        try:  # a check of the published water: its failure never stops the reach being published
+            vertical = vertical_checks(pub, reach, geo, days, region_dir)
+        except Exception as e:  # noqa: BLE001
+            print(f"vertical checks (#181) FAILED: {type(e).__name__}: {e}", flush=True)
+            if problems is not None:
+                problems.append({"step": "vertical checks (#181)", "error": f"{type(e).__name__}: {e}"[:300]})
     solid, floor = writer.certainty_for(load_region(region_dir).reaches, reach)  # region.toml only (#77)
     import fdmr_py
 
@@ -425,7 +433,8 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
         # How many channels have a bank type (#139): what floats can strand on them.
         **({"banks": sum(1 for p in params if p.get("bank"))} if any(p.get("bank") for p in params) else {}),
         # In <day>.quality.fdf, loaded only to show them (docs/format.md).
-        "quality_fields": (["ec", "salinity"] if qual_file.exists() else []) + (["temperature"] if temp_file.exists() else [])
+        "quality_fields": (["ec", "salinity"] + (["ri_e"] if vertical else []) if qual_file.exists() else [])
+        + (["temperature"] if temp_file.exists() else [])
         + (["ssc"] + (["bed_mud", "erosion"] if sed_file.with_name("gtm_sed_bed.bin").exists() else []) if sed_file.exists() else [])
         + ["depth"],
         # Of those, the ones describing the bed rather than the water: not carried on with it (#49).
@@ -443,6 +452,8 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
         **({"net_checks": net_checks} if net_checks else {}),
         # GTM's SSC against station turbidity through the relations, the last 14 days (#16).
         **({"sediment_checks": sediment_checks} if sediment_checks else {}),
+        # Where the well-mixed assumption breaks (#181): stratified channels, salt reaching a seam.
+        **({"vertical_checks": vertical} if vertical else {}),
         # How each input was carried past its last reading (#22).
         **({"assumptions": assumptions} if assumptions else {}),
         # What failed in this run (#55): the cycle that links it in reports it.
@@ -452,6 +463,36 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
     writer.swap_link(out_root, stamp)
     writer.prune_folders(out_root, keep, stamp)  # keep the newest few
     return pub
+
+
+def vertical_checks(pub: Path, reach: str, geo: dict, days: list[str], region_dir: Path) -> dict | None:
+    """Fischer's estuarine Richardson number for every channel and step, from
+    the published days' flows, areas, salinity and temperature, written into
+    each day's quality file as `ri_e`; and the reach's `vertical_checks`
+    (#181, fdmr_plugins.stratification). None where there is no salinity."""
+    import numpy as np
+
+    from fdmr_plugins import carve, stratification
+
+    from .cycle_fields import read_days
+
+    t0, step, flow = read_days(pub, reach, days, ["flow_up", "flow_down", "area"], "flow")
+    _, _, qual = read_days(pub, reach, days, ["salinity", "temperature"], "quality")
+    if t0 is None or not qual or not np.isfinite(qual["salinity"]).any():
+        return None
+    n = min(len(flow["area"]), len(qual["salinity"]))
+    times = t0 + step * np.arange(n)
+    els = geo["elements"]
+    block = carve.block_of_reach(region_dir, reach) or reach
+    temp = qual["temperature"][:n] if np.isfinite(qual["temperature"]).any() else None
+    ri, out = stratification.check(
+        times, (flow["flow_up"][:n] + flow["flow_down"][:n]) / 2, flow["area"][:n],
+        [e.get("width_m", np.nan) for e in els], qual["salinity"][:n], [str(e["id"]) for e in els],
+        [e["up"] for e in els], [e["down"] for e in els], [e["end_m"] for e in els],
+        stratification.seams(region_dir, block), {str(nd["id"]): nd["id"] for nd in geo["nodes"]},
+        stratification.vertical_of(region_dir, block), temp)
+    stratification.add_to_days(pub, reach, days, ri, times)
+    return out
 
 
 def tidal_pools(path: Path, region_dir: Path) -> tuple[list, dict]:
@@ -595,6 +636,17 @@ def main(argv: list[str] | None = None) -> int:
     )
     run_dir = Path(args.work) / (datetime.fromtimestamp(now, timezone.utc).strftime("%Y%m%dT%H%MZ") + ("-asof" if hindcast else ""))
     summary = study.build(settings, run_dir, start, end, live)
+    # Channels with values of their own (#178): the region's parts.toml and the blocks carved out of the Delta's.
+    from fdmr_plugins import carve
+
+    own = carve.channel_values(region_dir, cfg.get("reach", "delta"))
+    if own:
+        rows = study.own_channel_values(settings, run_dir, summary["env"], own)
+        assumed.append({"input": "channels' own values (#178)",
+                        "how": "; ".join(f"channel {r['channel']}: " + ", ".join(f"{k} {r['was'][k]} to {r['now'][k]}" for k in r["now"]
+                                                                                 if r["now"][k] != r["was"][k]) for r in rows)
+                               + " (DWR's CHANNEL table in the run's own copy: HYDRO, our solver and QUAL read them)"})
+        print(f"channels' own values (#178): {len(rows)} channels", flush=True)
     pools_file = args.tidal_pools or (str(Path(args.region) / cfg["tidal_pools"]) if cfg.get("tidal_pools") else None)
     if pools_file:  # water open to the tide that DWR's grid lacks (#163)
         from fdmr_plugins.dsm2 import breach

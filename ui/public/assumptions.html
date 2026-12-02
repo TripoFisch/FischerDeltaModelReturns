@@ -25,6 +25,9 @@
 <h2>As this cycle published them, reach by reach</h2>
 <p class="note">What each reach of the current cycle carried on or held, as its own index entry says (the same as check.html's section 0).</p>
 <div id="published">Loading…</div>
+<h2>Where a depth-averaged block's well-mixed assumption breaks (#181)</h2>
+<p class="note">A tidal network computed in one layer assumes its water is mixed from surface to bed (its <code>laws.vertical</code>). Here that is checked against the water the model itself computes: Fischer's estuarine Richardson number, Ri<sub>E</sub> = (&Delta;&rho;/&rho;) g Q<sub>f</sub> / (W U<sub>t</sub><sup>3</sup>), for each channel over a lunar day (Fischer 1972; Fischer et al. 1979, ch. 7). Above 0.8 the water is strongly stratified: a salt wedge there is smeared by the depth-averaged block. Salt above the fresh-water limit (0.5 psu) within one tidal excursion of a junction whose other side carries no salt, or carries it in one layer, is salt reaching a seam. The map's <em>Mixing</em> layer shows Ri<sub>E</sub> channel by channel.</p>
+<div id="vertical">Loading…</div>
 <h2>Released substances (the substance library, #32)</h2>
 <p class="note">What can be released in the viewer, with every number its processes use and the source of each (<code>substances/substances.toml</code>; the maths in <a href="https://github.com/TripoFisch/FischerDeltaModelReturns/blob/main/docs/maths.md">docs/maths.md</a>). Every rate is worked out for the water where the substance is released and held as it travels. A floating substance rides the depth-mean current: the surface current and the wind are not modelled yet (#111, #114). Dissolution, an emulsion's water uptake, a shore's holding capacity and sunlight's share of bacteria die-off are not modelled: the maths page lists them as candidates.</p>
 <div id="substances">Loading…</div>
@@ -41,6 +44,19 @@
   const index = await (await fetch(pages.data("current") + "index.json", { cache: "no-store" })).json();
   const rows = index.reaches.flatMap((r) => (r.assumptions || []).map((a) => ({ reach: r.id, input: a.input, "carried on": a.how })));
   document.getElementById("published").innerHTML = pages.table(rows, ["reach", "input", "carried on"]);
+  const checked = index.reaches.filter((r) => r.vertical_checks);
+  document.getElementById("vertical").innerHTML = !checked.length
+    ? "<p class='note'>No reach of this cycle checks its vertical profile: none carries salt on a depth-averaged network.</p>"
+    : checked.map((r) => {
+        const v = r.vertical_checks;
+        const head = `<p><b>${pages.esc ? pages.esc(r.id) : r.id}</b>: assumes ${v.assumed}; ${v.stratified_steps} channel-steps above ${v.thresholds.stratified_above}, ${v.partly_mixed_steps} partly mixed`
+          + `${v.flagged ? "" : ": nothing flagged"}.</p>`;
+        const strat = v.stratified.length ? pages.table(v.stratified.map((e) => ({ channel: e.channel, from: e.from, to: e.to, "most Ri_E": e.ri_e_max ?? "past measure" })),
+          ["channel", "from", "to", "most Ri_E"]) : "";
+        const seams = v.seams.length ? pages.table(v.seams.map((e) => ({ seam: `${e.node} (${e.joins})`, why: e.why, from: e.from, to: e.to, "most salinity, psu": e.salinity_max, "channels it reached": e.channels.join(", ") })),
+          ["seam", "why", "from", "to", "most salinity, psu", "channels it reached"]) : "";
+        return head + (strat ? "<p class='note'>Stratified, where the block assumes well mixed:</p>" + strat : "") + (seams ? "<p class='note'>Salt reaching a seam:</p>" + seams : "");
+      }).join("");
   const lib = await (await fetch("substances.json", { cache: "no-store" })).json();
   const fmt = (o) => Object.entries(o || {}).map(([k, v]) => `${k} ${typeof v === "object" ? JSON.stringify(v) : v}`).join("; ");
   document.getElementById("substances").innerHTML = pages.table(lib.substances.map((d) => ({

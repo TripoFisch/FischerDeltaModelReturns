@@ -824,7 +824,7 @@ function meshFields(m: Mesh): string[] {
 }
 
 /** Layers that need the water-quality files. */
-const QUALITY_LAYERS = new Set<Layer>(["temperature", "salinity", "sediment", "depth"]);
+const QUALITY_LAYERS = new Set<Layer>(["temperature", "salinity", "mixing", "sediment", "depth"]);
 
 /** The cycle's flood stages, and each reach's stretch elements by element (their place in `stretches`). */
 let flood: FloodFile | null = null;
@@ -1308,11 +1308,12 @@ function words(c: number, t: number): Words {
 }
 
 /** The field a layer shows, by its name in the published files. */
-const FIELD: Partial<Record<Layer, string>> = { temperature: "temperature", salinity: "salinity", sediment: "ssc", level: "level", depth: "depth" };
+// Mixing (#181): Fischer's estuarine Richardson number, which only a tidal network publishes.
+const FIELD: Partial<Record<Layer, string>> = { temperature: "temperature", salinity: "salinity", mixing: "ri_e", sediment: "ssc", level: "level", depth: "depth" };
 
 /** The fields a reach's engine is asked for, for the layer: the layer's own field. */
 function fieldsFor(kind: "river" | "network" | "mesh"): string[] {
-  if (layer === "speed" || (kind === "river" && layer === "salinity")) return [];
+  if (layer === "speed" || (kind === "river" && layer === "salinity") || (kind !== "network" && layer === "mixing")) return [];
   const f = FIELD[layer];
   return f ? [f] : [];
 }
