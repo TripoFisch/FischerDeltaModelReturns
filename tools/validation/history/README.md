@@ -50,11 +50,29 @@ Little Connection Slough's channel and direction are the least certain. Check th
 
 ## #170: the 1977 Dutch Slough barrier
 
-**What happened.** DWR closed Dutch Slough with a rock barrier, finished on 22 September 1977 and removed by 8 February 1978 (DWR's review of the drought, ref:dwr1978drought, pp. 33-35). A False River barrier was proposed that year but not built, so none is in the run.
+**What happened.** DWR closed Dutch Slough with a rock barrier, finished on 22 September 1977. The two DWR reports disagree on its removal: on 13 January 1978 in DWR's report of the year's operations (Bulletin 132-78, ref:dwr1978b132, pp. 19-20), and by 8 February in its review of the drought (ref:dwr1978drought, pp. 33-35; Figure 17 marks 8 February). The run takes 13 January, and the barrier's effect is judged up to then, so either date gives the same September-December comparison; only a winter replay needs both. It was not a full closure: "with siphon and flapgates" it "allowed westward flow at ebb tide and prevented eastward flow" (Bulletin 132-78), sending the saltier water of Dutch and Sand Mound sloughs out to False River and the San Joaquin. A False River barrier was proposed that year but not built, so none is in the run.
 
 Hugo B. Fischer modelled these barriers himself (ref:fischer1983barriers). His report has not been obtained; if it is, it gives a third comparison.
 
-**The barrier.** Rock barriers are modelled as DWR models the West False River barrier: a gate with its weir crest at +20 ft, installed between the two dates. Here it is placed at Dutch Slough's west end (channel 274 at node 223, by Big Break), so DWR's Dutch Slough station DSJ is on its landward side, as Figure 17 has it. Check the place against Figure 18 (p. 35).
+**The barrier, three ways.** The rock is modelled as DWR models the West False River barrier: a gate with its weir crest at +20 ft, installed between the two dates. Here it is placed at Dutch Slough's west end (channel 274 at node 223, by Big Break), so DWR's Dutch Slough station DSJ is on its landward side, as Figure 17 has it. Check the place against Figure 18 (p. 35). How much the siphon and flapgates passed is not known, so the run brackets it:
+
+| Scenario | Dutch Slough | |
+|---|---|---|
+| `full-closure` | the rock alone: nothing passes | the bound |
+| `one-way-36` | the rock and 36 flapgated pipes of 2 ft radius (coefficient 0.6), water out westward only, from channel 274 into node 223 (DSM2's `unidir_to_node`) | about 2,000 cfs at a foot of head |
+| `one-way-9` | the same with 9 pipes, as DWR builds its Old River at Tracy barrier's culverts (ref:dwr2026dsm2input) | about 500 cfs at a foot of head |
+| `no-dutch-barrier` | none | the barrier's effect is this less each of the others |
+
+**The other 1977 barriers** (Bulletin 132-78, pp. 19-21):
+
+| Barrier | 1977 | In the run |
+|---|---|---|
+| Old River east of Clifton Court | finished in July 1977, let water in eastward at high tide; removed January-February 1978 | in every scenario, 31 July 1977 to 31 January 1978: at DWR's Old River at Tracy barrier, the grid's nearest, at that channel's east end (channel 79, node 68; DWR's own gate holds the west end), built as DWR builds that barrier (a weir 75 ft wide at +4.36 ft, 9 flapgated pipes passing water eastward only). Its place east of Clifton Court and its exact dates are not known |
+| Old River fish closure (the four-party agreement) | 28 October to 2 December 1977 | in every scenario, on those dates: closed outright at the end of Old River's first channel below its head (channel 54, node 48; DWR's head of Old River gate holds node 8). So it is in for Polaris's cruise of 10 November, not that of 27 September |
+| San Joaquin near Mossdale | finished in July 1977, breached in August; removed January-February 1978 | not modelled: breached before the judged months, and how far is not known |
+| Indian Slough and Rock Slough, round the Contra Costa Canal's intake pool | 1977 | not modelled: where they stood in today's grid and what they let through are not known. Contra Costa's draw is Dayflow's in every scenario |
+
+DWR's own barrier gates in the 2026 input set (Grant Line, Middle River, Old River at Tracy, head of Old River, West False River) are held out; `--check` fails if one of the experiment's barriers stands at a channel end where the study already has a gate.
 
 **What exists for 1977, and what is reconstructed.** No DSM2 input set reaches 1977: DWR's historical sets begin in 1990. So the year is forced as the live cycle forces today, from what was measured then. `prepare_1977.py` fetches it all and writes the tables. Every other series of DWR's 2026 input set comes from the same days of 2015, a drought year, as the live cycle fills what it lacks.
 
@@ -65,7 +83,8 @@ Hugo B. Fischer modelled these barriers himself (ref:fischer1983barriers). His r
 | Sacramento and San Joaquin EC | EMP's C3 and C10 grab samples, drawn between sample days (ref:emp2024dwq) | measured, interpolated |
 | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted to Benicia's measured high and low (ref:lee2025levels) | reconstructed |
 | Martinez's EC | DWR's G-model (ref:dwr2001gmodel), from Dayflow's net outflow and that tide | reconstructed |
-| Temporary barriers, the Suisun Marsh gates | held out: none existed (the gates date from 1988) | known |
+| Temporary barriers | 1977's at Dutch Slough and on Old River are the experiment's own (above); DWR's own barrier gates are held out; the Mossdale, Indian Slough and Rock Slough barriers are not modelled | from Bulletin 132-78; their sizes assumed |
+| Suisun Marsh gates | held open: built in 1988 | known |
 | North Bay Aqueduct, Los Vaqueros and Victoria Canal intakes | held at zero: built later | known |
 | Delta Cross Channel | held open; no record of its 1977 operation found | assumed |
 | Clifton Court's gates, other gates | DWR's operating rules, 2015's gate series | reconstructed |
@@ -85,14 +104,14 @@ On the grid: Mildred Island (flooded 1983) and Liberty Island (1998) are open wa
 - **USGS Polaris's salinity at 1 m** from Martinez to Rio Vista, on ten cruises over the run, among them 27 September, 10 November and 8 December 1977, and 4 January and 16 February 1978 (ref:cloern2016wq). Each is compared at its own time, made PST from the record's local time. The 27 September cruise matches the issue's figures: 33.1 at the Golden Gate (outside the grid), 25.5 at Martinez, 18.4 at Roe Island, 10.1 at Pittsburg.
 - **The daily highest and lowest water** at Collinsville, Antioch and Rio Vista (ref:lee2025levels). Benicia is listed too, but the boundary's tide is fitted to it.
 - **Figure 17 as issue #170 reads it.** From October to mid-December, Dutch Slough averaged under 600 mg/L chloride and Blind Point about 1,200. The model's EC becomes chloride by EMP's own 1977-78 relation, Cl = 0.322 EC − 112.5 mg/L (352 samples, RMSE 134). This is an observed side by side, not the barrier's own effect. The daily records behind Figure 17 (DWR's Water Data Library) were not found online; digitising the figure is the last resort.
-- **The barrier's effect.** The model's effect is "no-barrier" less "as-built", at DSJ, BLP, D14A, D15 and D19, while the barrier was in.
+- **The barrier's effect.** The model's effect is "no-dutch-barrier" less each of "full-closure", "one-way-36" and "one-way-9", at DSJ, BLP, D14A, D15 and D19, while the barrier was in (22 September 1977 to 13 January 1978). The Old River barriers are in all four, so the difference is Dutch Slough's alone.
 
 ## Runner commands
 
 Run these one after the other, never together. All run as fdmr under systemd-run, capped at 4.5 GB. `fdmr_runner.experiment` takes the experiments' own lock and nices itself: do not wrap it in flock. There are no Rust changes, so the runner's installed `fdmr_py` is enough.
 
 ```sh
-cd /tmp && rm -rf fdmr-169 && git clone -q --branch claude/history-169 --depth 1 \
+cd /tmp && rm -rf fdmr-169 && git clone -q --branch claude/history-169b --depth 1 \
     https://github.com/TripoFisch/FischerDeltaModelReturns.git fdmr-169
 PY=<the runner's python, as the cycle uses it>
 ```
@@ -119,13 +138,15 @@ systemd-run --unit=fdmr-hist-check --uid=fdmr --gid=fdmr -p MemoryMax=4500M \
     /srv/fdmr-data/scratch/hist169-check-out --experiments experiments_history.toml --check > /tmp/hist169_check.log 2>&1"
 ```
 
-For each of the six scenarios, it builds the run folder and runs HYDRO over its first two days. Then it looks for every station's channel and nodes, every section, the barrier's channel and node, and QUAL's `vernalis` inflow. It exits non-zero on any problem.
+For each of the eight scenarios, it builds the run folder (with that scenario's barriers) and runs HYDRO over its first two days. Then it looks for every station's channel and nodes, every section, each barrier's channel and node (and that no gate of DWR's study already stands there), and QUAL's `vernalis` inflow. It exits non-zero on any problem.
+
+The 1977 experiment does not use the 2023.01 inputs. To check and run it alone while they wait, add `--only dutch-slough-barrier-1977` to steps 1-3 (about a quarter of the check's time, two-thirds of step 2's and about half of step 3's).
 
 `/srv/fdmr-data/scratch/hist169-check-out/check.json` lists every series the 1977 run takes from 2015. Read that list for anything built after 1977 (an intake, a treatment plant) that should be held at zero.
 
 Please drop `check.json` and the log into the notes folder. If it fails, stop there.
 
-### 2. dsm2: HYDRO's flows, QUAL and our block beside it (about 3 hours, about 2 GB peak)
+### 2. dsm2: HYDRO's flows, QUAL and our block beside it (about 3.5 hours, about 2 GB peak)
 
 ```sh
 systemd-run --unit=fdmr-hist-dsm2 --uid=fdmr --gid=fdmr -p MemoryMax=4500M \
@@ -135,13 +156,13 @@ systemd-run --unit=fdmr-hist-dsm2 --uid=fdmr --gid=fdmr -p MemoryMax=4500M \
     > /tmp/hist169_hydro.log 2>&1"
 ```
 
-Six scenarios:
-- **The tracer runs:** HYDRO 214 days, about 4 min; QUAL's EC, about 4 min; QUAL's release study, 3 or 4 constituents, about 6-8 min; our block per release, about 4 min; about 30 min each.
-- **The 1977 runs:** 334 days, about 20 min each.
+Eight scenarios:
+- **The tracer runs (four):** HYDRO 214 days, about 4 min; QUAL's EC, about 4 min; QUAL's release study, 3 or 4 constituents, about 6-8 min; our block per release, about 4 min; about 30 min each.
+- **The 1977 runs (four: full-closure, one-way-36, one-way-9, no-dutch-barrier):** 334 days, about 20 min each.
 
 The largest arrays are the tracer accounting's: the tidefile's flows and QUAL's release concentrations, under 1.5 GB. Disk: each run folder, up to about 4 GB, is deleted after its scenario.
 
-### 3. ours: our solver's flows, QUAL and our block on them (about 6 hours, about 3 GB peak)
+### 3. ours: our solver's flows, QUAL and our block on them (about 8 hours, about 3 GB peak)
 
 ```sh
 systemd-run --unit=fdmr-hist-ours --uid=fdmr --gid=fdmr -p MemoryMax=4500M \
@@ -181,7 +202,7 @@ The scratch folders can go after that.
 |---|---|---|
 | mossdale-tracer-2000, -2001, "historical" | QUAL on HYDRO, block on HYDRO, QUAL on ours, block on ours | the FDM's Table 2: 11 places x 7 releases, in percentage points |
 | ... "shifted-tide" | the same | the FDM's Table 3; and the FDM's own finding that the export share moved about 1% |
-| dutch-slough-barrier-1977, both scenarios | the same | EMP's EC and Polaris's salinity at their own times; Collinsville's, Antioch's and Rio Vista's daily highs and lows; Figure 17's chloride at Dutch Slough and Blind Point |
-| ... "as-built" less "no-barrier" | the same | no measurement of the effect exists; Fischer's 1983 report, if obtained |
+| dutch-slough-barrier-1977, all four scenarios | the same | EMP's EC and Polaris's salinity at their own times; Collinsville's, Antioch's and Rio Vista's daily highs and lows; Figure 17's chloride at Dutch Slough and Blind Point. Which of full-closure and the two one-way runs sits nearest Dutch Slough's chloride is the first thing to read |
+| ... "no-dutch-barrier" less each of the others | the same | no measurement of the effect exists; Fischer's 1983 report, if obtained |
 
 The results are to go on the validation page under "Fischer Delta Model (2005) against Sturgeon" (#169) once they are in. They are not tuned to.

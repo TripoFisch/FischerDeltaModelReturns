@@ -76,6 +76,55 @@ def test_a_barrier_is_a_gate_installed_by_the_clock(tmp_path):
         history.barrier_tables([history.Barrier("x", 1, 2, t("1978-01-01"), t("1977-01-01"))])
 
 
+def test_a_one_way_barrier_passes_water_through_flapgated_pipes_one_way(tmp_path):
+    b = history.Barrier("one_way", 274, 223, t("1977-09-22"), t("1978-01-13"), pipes=9, pipe_op="unidir_to_node")
+    grid, _ = history.barrier_tables([b, history.Barrier("shut", 54, 48, t("1977-10-28"), t("1977-12-02"))])
+    assert "one_way  barrier  1.000  300.000  20.000  9999.000  0.6500  0.6500  gate_open" in grid  # the rock
+    assert "GATE_PIPE_DEVICE" in grid and "one_way  pipes  9  2.000  -3.641  0.6000  0.6000  unidir_to_node" in grid
+    assert "shut  pipes" not in grid  # a barrier without pipes has none
+    assert "GATE_PIPE_DEVICE" not in history.barrier_tables([history.Barrier("x", 1, 2, 0, DAY)])[0]
+    (tmp_path / "hydro.inp").write_text("GRID\nchannels.inp\nEND\nOPERATION\nrules.inp\nEND\n", encoding="utf-8")
+    how = history.add_barriers(tmp_path, ["hydro.inp"], [b])[0]["how"]
+    assert "9 pipes" in how and "only from channel 274 into node 223" in how
+    with pytest.raises(ValueError, match="pipe_op"):
+        history.Barrier("x", 1, 2, 0, DAY, pipes=1, pipe_op="westward")
+
+
+def test_1977s_barriers_are_each_scenarios_and_only_dutch_slough_differs():
+    exp = next(e for e in ex.load(REGION, "experiments_history.toml") if e["name"] == "dutch-slough-barrier-1977")
+    made = {b["name"]: ex.barrier_of(b) for b in exp["barrier"]}
+    dutch = {n for n in made if n.startswith("dutch_slough")}
+    sc = {s["name"]: set(s.get("barriers", [])) for s in exp["scenario"]}
+    others = set(made) - dutch
+    assert others == {"old_river_1977", "old_river_fish_closure_1977"}
+    for name, used in sc.items():
+        assert used - dutch == others and len(used & dutch) == (0 if name == "no-dutch-barrier" else 1), name
+    for n in dutch:  # the same place and dates, built three ways
+        assert (made[n].channel, made[n].node, made[n].closed, made[n].opened) == (274, 223, t("1977-09-22"), t("1978-01-13"))
+    assert made["dutch_slough_barrier"].pipes == 0
+    assert made["dutch_slough_one_way_9"].pipes == 9 and made["dutch_slough_one_way_36"].pipes == 36
+    assert {made[n].pipe_op for n in dutch if made[n].pipes} == {"unidir_to_node"}  # out westward only
+    fish = made["old_river_fish_closure_1977"]
+    assert fish.closed == t("1977-10-28") and fish.opened == t("1977-12-02") and fish.pipes == 0
+    assert exp["effect_to"] == "1978-01-13"
+
+
+def test_the_check_finds_a_barrier_on_a_gate_the_study_already_has(tmp_path):
+    from fdmr_plugins.dsm2 import qual_driver
+
+    tf = tmp_path / "hydro.h5"
+    _line_tidefile(tf)
+    g = qual_driver.grid(tf)
+    exp = {"barrier": [{"name": "ours", "channel": 1, "node": 2}, {"name": "clash", "channel": 2, "node": 3},
+                       {"name": "far", "channel": 2, "node": 1}, {"name": "gone", "channel": 9, "node": 1}]}
+    gates = [{"name": "dwr_gate", "node": 3, "channel": 2}, {"name": "ours", "node": 2, "channel": 1}]
+    assert ex.barrier_problems(exp, g, gates) == [
+        "barrier clash: the study's gate dwr_gate already stands at channel 2's end at node 3",
+        "barrier far: channel 2 has no end at node 1",
+        "barrier gone: no channel 9",
+    ]
+
+
 def test_a_release_marks_its_inflow_for_its_hours():
     r = history.Release("r20000417", t("2000-04-17"), 24)
     v = history.release_values(r, t("2000-04-16"), 4 * 96)
@@ -144,17 +193,17 @@ def test_the_g_model_is_salty_in_a_drought_and_fresh_in_a_flood():
 
 
 def test_samples_are_scored_at_their_own_times_in_their_own_quantity():
-    exp = {"scenario": [{"name": "as-built"}, {"name": "no-barrier", "without": True}],
+    exp = {"scenario": [{"name": "full-closure"}, {"name": "no-dutch-barrier", "without": True}],
            "chloride": {"slope": 0.5, "intercept": -100.0}}
-    series = {"as-built": {"D15/ec/at": {"1977-10-04T10:00": 1000.0}}, "no-barrier": {}}
+    series = {"full-closure": {"D15/ec/at": {"1977-10-04T10:00": 1000.0}}, "no-dutch-barrier": {}}
     rows = [{"station": "D15", "time": "1977-10-04T10:00", "quantity": "ec", "value": 900.0},
             {"station": "D15", "time": "1977-10-04T10:00", "quantity": "chloride", "value": 350.0},
             {"station": "D15", "time": "1977-10-05T10:00", "quantity": "ec", "value": 1.0}]
     out = {(r["station"], r["quantity"]): r for r in ex.score_samples(exp, series, rows)}
-    assert out[("D15", "ec")]["scenarios"]["as-built"] == {"n": 1, "measured_mean": 900.0, "model_mean": 1000.0,
+    assert out[("D15", "ec")]["scenarios"]["full-closure"] == {"n": 1, "measured_mean": 900.0, "model_mean": 1000.0,
                                                           "mean_difference": 100.0, "mean_abs_difference": 100.0}
-    assert out[("D15", "chloride")]["scenarios"]["as-built"]["model_mean"] == 400.0
-    assert "no-barrier" not in out[("D15", "ec")]["scenarios"]
+    assert out[("D15", "chloride")]["scenarios"]["full-closure"]["model_mean"] == 400.0
+    assert "no-dutch-barrier" not in out[("D15", "ec")]["scenarios"]
     assert ex.at_times([0.0, 10.0, None], t("1977-10-04"), ["1977-10-04T00:07:30", "1977-10-04T06:00"], 900) == {"1977-10-04T00:07:30": 5.0}
 
 
@@ -378,12 +427,13 @@ def test_the_side_by_side_reads_each_ways_results(tmp_path):
     assert out["against_fdm"]["qual on hydro"] == {"pairs": 2, "mean_abs_points": 0.8, "largest_points": 1.0}
     assert out["against_fdm"]["block prescribed on hydro"]["pairs"] == 2
     e = exps["dutch-slough-barrier-1977"]
-    for sc in ("as-built", "no-barrier"):
+    dsj = {"full-closure": 1500.0, "one-way-36": 1800.0, "one-way-9": 1700.0, "no-dutch-barrier": 2500.0}
+    for sc, v in dsj.items():
         d = tmp_path / "ours" / e["name"] / sc
         d.mkdir(parents=True)
-        dsj = {"1977-10-02": 1500.0 if sc == "as-built" else 2500.0}
-        (d / "daily.json").write_text(json.dumps({"DSJ/ec": dsj, "D15/ec/at": {"1977-10-04T10:00": 3000.0}}))
+        (d / "daily.json").write_text(json.dumps({"DSJ/ec": {"1977-10-02": v}, "D15/ec/at": {"1977-10-04T10:00": 3000.0}}))
     by = h.ways(tmp_path / "ours", e, "ours")
     res = h.barrier_table(e, by, [{"station": "D15", "time": "1977-10-04T10:00", "quantity": "ec", "value": 2900.0}])
-    assert res["effect_at"]["qual on ours"]["DSJ"]["mean"] == 1000.0
-    assert res["summaries"]["qual on ours"][0]["scenarios"]["as-built"] == pytest.approx(0.322 * 1500 - 112.5, abs=0.1)
+    eff = res["effect_at"]["qual on ours"]
+    assert {sc: eff[sc]["DSJ"]["mean"] for sc in eff} == {"full-closure": 1000.0, "one-way-36": 700.0, "one-way-9": 800.0}
+    assert res["summaries"]["qual on ours"][0]["scenarios"]["full-closure"] == pytest.approx(0.322 * 1500 - 112.5, abs=0.1)

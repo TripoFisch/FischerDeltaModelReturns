@@ -239,14 +239,14 @@ node = 361
 [[experiment]]
 name = "dutch-slough-barrier-1977"
 title = "Dutch Slough drought barrier, 1977"
-what = "In the 1976-77 drought DWR closed Dutch Slough with a rock barrier, finished on 22 September 1977 and removed by 8 February 1978 (DWR's review of the drought, p. 33-35). From October to mid-December, Dutch Slough averaged under 600 mg/L chloride while Blind Point on the San Joaquin, nearby, averaged about 1,200 (its Figure 17): an observed side by side, not the barrier's own effect. No DSM2 input set reaches 1977, so the year is forced from what was measured then (Dayflow's flows, the Golden Gate's tide carried to Martinez and fitted to Benicia's gauge, Martinez's EC by DWR's G-model) on today's channels, and judged on EMP's and USGS's samples and DWR's gauges (tools/validation/history/README.md). The barrier is modelled as DWR models the West False River barrier: closed above any tide. A False River barrier was proposed that year but not built, so none is in. Hugo B. Fischer modelled the 1977 barriers himself (1983); his report has not been obtained."
-refs = ["dwr1978drought", "fischer1983barriers", "dwr2024dayflow", "noaa_coops", "lee2025levels", "emp2024dwq",
+what = "In the 1976-77 drought DWR closed Dutch Slough with a rock barrier, finished on 22 September 1977. DWR's operations report has it removed on 13 January 1978 (Bulletin 132-78, p. 19-20); its review of the drought has it removed by 8 February (p. 33-35). It was not a full closure: a siphon and flapgates let water out westward at ebb tide and stopped it coming in eastward, sending the saltier water of Dutch and Sand Mound sloughs out to False River and the San Joaquin (Bulletin 132-78). How much the siphon and flapgates passed is not known, so the barrier is run three ways: closed outright (full-closure, the bound), and one-way through a bank of flapgated pipes of two sizes (one-way-36 and one-way-9). Two other 1977 barriers are in every scenario: one on Old River east of Clifton Court, from July 1977, which let water in eastward at high tide, and the Old River fish closure at its head, from 28 October to 2 December 1977 (Bulletin 132-78, p. 19-21). From October to mid-December, Dutch Slough averaged under 600 mg/L chloride while Blind Point on the San Joaquin, nearby, averaged about 1,200 (its Figure 17): an observed side by side, not the barrier's own effect. No DSM2 input set reaches 1977, so the year is forced from what was measured then (Dayflow's flows, the Golden Gate's tide carried to Martinez and fitted to Benicia's gauge, Martinez's EC by DWR's G-model) on today's channels, and judged on EMP's and USGS's samples and DWR's gauges (tools/validation/history/README.md). The barrier's rock is modelled as DWR models the West False River barrier: closed above any tide. A False River barrier was proposed that year but not built, so none is in. The San Joaquin barrier near Mossdale (July 1977, breached in August) and the Indian Slough and Rock Slough barriers round the Contra Costa Canal's intake pool are not modelled (README). Hugo B. Fischer modelled the 1977 barriers himself (1983); his report has not been obtained."
+refs = ["dwr1978drought", "dwr1978b132", "fischer1983barriers", "dwr2024dayflow", "noaa_coops", "lee2025levels", "emp2024dwq",
         "cloern2016wq", "dwr2001gmodel", "dwr2026dsm2input"]
 run_from = "1977-04-01"
 judge_from = "1977-09-01"
 judge_to = "1978-02-28"
 effect_from = "1977-09-22"
-effect_to = "1978-02-08"
+effect_to = "1978-01-13"  # removed (Bulletin 132-78); the drought review says by 8 February
 samples = "samples.csv"
 # EMP's chloride against its EC, 352 samples in the western and central Delta, 1976-78
 # (prepare_1977.py, forcing_check.json; RMSE 134 mg/L): for setting the model beside chloride figures.
@@ -277,15 +277,16 @@ series = [
   { b = "RSAC139", c = "EC", table = "daily", column = "sac_ec", units = "UMHOS/CM", how = "EMP C3, between samples" },
   { b = "RSAN112", c = "EC", table = "daily", column = "sjr_ec", units = "UMHOS/CM", how = "EMP C10, between samples" },
 ]
-# No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates
+# DWR's own South Delta barriers are held out: 1977's at Dutch Slough and on Old River are the
+# experiment's own (below), placed and dated from Bulletin 132-78. The Suisun Marsh gates
 # were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as
 # open throughout (no record of its 1977 operation found).
 held = [
   { b = "GL_CN", c = "INSTALL", value = 0.0, how = "Grant Line barrier: none in 1977" },
   { b = "MID_R", c = "INSTALL", value = 0.0, how = "Middle River barrier: none in 1977" },
-  { b = "OLD_R", c = "INSTALL", value = 0.0, how = "Old River at Tracy barrier: none in 1977" },
-  { b = "ORHRB", c = "WEIR_OP", value = 0.0, how = "Head of Old River spring barrier: none in 1977" },
-  { b = "ORHRB_FALL", c = "WEIR_OP", value = 0.0, how = "Head of Old River fall barrier: none in 1977", optional = true },
+  { b = "OLD_R", c = "INSTALL", value = 0.0, how = "DWR's Old River at Tracy barrier out: 1977's is the experiment's own (old_river_1977)" },
+  { b = "ORHRB", c = "WEIR_OP", value = 0.0, how = "DWR's Head of Old River spring barrier out: none in spring 1977" },
+  { b = "ORHRB_FALL", c = "WEIR_OP", value = 0.0, how = "DWR's Head of Old River fall barrier out: 1977's fish closure is the experiment's own (old_river_fish_closure_1977)", optional = true },
   { b = "FALSE_R", c = "INSTALL", value = 0.0, how = "West False River: proposed in 1977, not built" },
   { b = "MTZSL", c = "RADIAL_OP", value = 1.0, how = "Suisun Marsh gates (1988): open" },
   { b = "MTZSL", c = "RADIAL_FRACT_UP", value = 1.0, how = "Suisun Marsh gates (1988): open", optional = true },
@@ -300,21 +301,90 @@ held = [
 # DSM2's junction with Big Break (node 223), west of Jersey Island Road, so
 # that DWR's Dutch Slough station (DSJ, channel 274) is on its landward side,
 # as Figure 17 has it. To check against the printed map (Figure 18, p. 35).
+# Closed outright: the bound, the barrier without its siphon and flapgates.
 name = "dutch_slough_barrier"
 channel = 274
 node = 223
 closed = "1977-09-22"
-opened = "1978-02-08"
+opened = "1978-01-13"  # Bulletin 132-78, p. 19-20; the drought review says by 8 February
+
+# The same barrier with its siphon and flapgates (Bulletin 132-78): water out
+# westward only, from Dutch Slough (channel 274) into Big Break's junction
+# (node 223). Their size is not known, so two banks bracket them: DWR's own
+# flapgated culverts at its Old River at Tracy barrier (9 pipes of 2 ft
+# radius, coefficient 0.6, ref:dwr2026dsm2input), and four times as many.
+# At a foot of head the smaller passes about 500 cfs, the larger about 2,000.
+[[experiment.barrier]]
+name = "dutch_slough_one_way_9"
+channel = 274
+node = 223
+closed = "1977-09-22"
+opened = "1978-01-13"
+pipes = 9
+pipe_op = "unidir_to_node"
+
+[[experiment.barrier]]
+name = "dutch_slough_one_way_36"
+channel = 274
+node = 223
+closed = "1977-09-22"
+opened = "1978-01-13"
+pipes = 36
+pipe_op = "unidir_to_node"
+
+# The Old River barrier east of Clifton Court, finished in July 1977, which let
+# water in eastward at high tide (Bulletin 132-78, p. 19-21). Placed at DWR's
+# Old River at Tracy barrier, the grid's nearest, at that channel's east end
+# (node 68) since DWR's own gate holds the west end (node 69), and built as
+# DWR builds that barrier: a weir 75 ft wide at +4.36 ft and 9 flapgated pipes
+# letting water through eastward only, from channel 79 into node 68
+# (ref:dwr2026dsm2input). In from the end of July; "removed in January and
+# February 1978", so out at the end of January.
+[[experiment.barrier]]
+name = "old_river_1977"
+channel = 79
+node = 68
+closed = "1977-07-31"
+opened = "1978-01-31"
+width_ft = 75.0
+crest_ft = 4.359
+coef = 0.8
+pipes = 9
+pipe_op = "unidir_to_node"
+
+# The Old River fish closure (the four-party agreement), at the head of Old
+# River, 28 October to 2 December 1977 (Bulletin 132-78, p. 19-21): closed
+# outright at the first channel's downstream end (channel 54, node 48), since
+# DWR's own gate holds its upstream end (node 8). So it is in for Polaris's
+# cruise of 10 November, not that of 27 September.
+[[experiment.barrier]]
+name = "old_river_fish_closure_1977"
+channel = 54
+node = 48
+closed = "1977-10-28"
+opened = "1977-12-02"
+width_ft = 167.0
 
 [[experiment.scenario]]
-name = "as-built"
-label = "as it was: barrier in"
-barriers = ["dutch_slough_barrier"]
+name = "full-closure"
+label = "Dutch Slough closed outright (the bound)"
+barriers = ["dutch_slough_barrier", "old_river_1977", "old_river_fish_closure_1977"]
 
 [[experiment.scenario]]
-name = "no-barrier"
-label = "barrier never built"
+name = "one-way-36"
+label = "Dutch Slough one-way, the larger flapgates"
+barriers = ["dutch_slough_one_way_36", "old_river_1977", "old_river_fish_closure_1977"]
+
+[[experiment.scenario]]
+name = "one-way-9"
+label = "Dutch Slough one-way, the smaller flapgates"
+barriers = ["dutch_slough_one_way_9", "old_river_1977", "old_river_fish_closure_1977"]
+
+[[experiment.scenario]]
+name = "no-dutch-barrier"
+label = "Dutch Slough barrier never built (the Old River barriers in)"
 without = true
+barriers = ["old_river_1977", "old_river_fish_closure_1977"]
 
 # Figure 17 (p. 34) as issue #170 reads it; not yet checked against the printed figure.
 [[experiment.summary]]

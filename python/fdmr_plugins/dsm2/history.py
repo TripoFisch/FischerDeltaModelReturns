@@ -160,7 +160,15 @@ class Barrier:
     """A rock barrier closing a channel at one end: DSM2's channel and the
     node at the end it closes, in from `closed` to `opened` (UTC). Its weir
     is DWR's False River barrier's (ref:dwr2026dsm2input): a crest above
-    any tide, so no water passes while it is in."""
+    any tide, so no water passes over it while it is in.
+
+    `pipes` > 0 gives it a bank of culverts through it, as DWR models its
+    South Delta barriers' (ref:dwr2026dsm2input): `pipes` pipes of
+    `pipe_radius_ft` with their inverts at `pipe_elev_ft`, flow coefficient
+    `pipe_coef`. With flapgates they pass water one way only: `pipe_op`
+    "unidir_to_node" lets water through only from the channel into the node,
+    "unidir_from_node" only from the node into the channel, "gate_open" both
+    ways (DSM2's DEFAULT_OP)."""
 
     name: str
     channel: int
@@ -170,10 +178,24 @@ class Barrier:
     width_ft: float = 300.0
     crest_ft: float = 20.0
     coef: float = 0.65
+    pipes: int = 0
+    pipe_radius_ft: float = 2.0
+    pipe_elev_ft: float = -3.641
+    pipe_coef: float = 0.6
+    pipe_op: str = "gate_open"
+
+    def __post_init__(self):
+        if self.pipe_op not in PIPE_OPS:
+            raise ValueError(f"{self.name}: pipe_op {self.pipe_op!r} is not one of {PIPE_OPS}")
+        if self.pipes < 0:
+            raise ValueError(f"{self.name}: {self.pipes} pipes")
+
+
+PIPE_OPS = ("gate_open", "unidir_to_node", "unidir_from_node")
 
 
 def barrier_tables(barriers: list[Barrier]) -> tuple[str, str]:
-    """The grid (GATE, GATE_WEIR_DEVICE) and the rules installing each barrier."""
+    """The grid (GATE, GATE_WEIR_DEVICE, GATE_PIPE_DEVICE) and the rules installing each barrier."""
     head = "# A historical experiment's barriers (fdmr_plugins.dsm2.history, #170)\n"
     grid = [head, "GATE", "NAME  FROM_OBJ  FROM_IDENTIFIER  TO_NODE"]
     grid += [f"{b.name}  channel  {b.channel}  {b.node}" for b in barriers]
@@ -182,6 +204,12 @@ def barrier_tables(barriers: list[Barrier]) -> tuple[str, str]:
     grid += [f"{b.name}  barrier  1.000  {b.width_ft:.3f}  {b.crest_ft:.3f}  9999.000  {b.coef:.4f}  {b.coef:.4f}  gate_open"
              for b in barriers]
     grid += ["END", ""]
+    piped = [b for b in barriers if b.pipes]
+    if piped:
+        grid += ["GATE_PIPE_DEVICE", "GATE_NAME  DEVICE  NDUPLICATE  RADIUS  ELEV  CF_FROM_NODE  CF_TO_NODE  DEFAULT_OP"]
+        grid += [f"{b.name}  pipes  {b.pipes}  {b.pipe_radius_ft:.3f}  {b.pipe_elev_ft:.3f}  {b.pipe_coef:.4f}  "
+                 f"{b.pipe_coef:.4f}  {b.pipe_op}" for b in piped]
+        grid += ["END", ""]
     rules = [head, "OPERATING_RULE", "NAME  ACTION  TRIGGER"]
     for b in barriers:
         if b.opened <= b.closed:
@@ -191,6 +219,17 @@ def barrier_tables(barriers: list[Barrier]) -> tuple[str, str]:
         rules.append(f'{b.name}_out  "SET gate_install(gate={b.name}) TO 0.0"  "DATETIME < {a} OR DATETIME >= {z}"')
     rules += ["END", ""]
     return "\n".join(grid), "\n".join(rules)
+
+
+def _barrier_how(b: Barrier) -> str:
+    how = (f"channel {b.channel} closed at node {b.node} from {dsm2_time(b.closed)} to {dsm2_time(b.opened)} PST: "
+           f"a weir {b.width_ft:g} ft wide, crest {b.crest_ft:g} ft")
+    if b.pipes:
+        way = {"gate_open": "both ways", "unidir_to_node": f"only from channel {b.channel} into node {b.node}",
+               "unidir_from_node": f"only from node {b.node} into channel {b.channel}"}[b.pipe_op]
+        how += (f", with {b.pipes} pipes of radius {b.pipe_radius_ft:g} ft (invert {b.pipe_elev_ft:g} ft, "
+                f"coefficient {b.pipe_coef:g}) passing water {way}")
+    return how
 
 
 def add_barriers(run_dir: Path, mains: list[str], barriers: list[Barrier]) -> list[dict]:
@@ -207,9 +246,7 @@ def add_barriers(run_dir: Path, mains: list[str], barriers: list[Barrier]) -> li
     text = _with_file(p.read_text(encoding="utf-8"), "GRID", str(files["grid"]), note)
     text = _with_file(text, "OPERATION", str(files["oprule"]), note)
     p.write_text(text, encoding="utf-8")
-    return [{"input": f"barrier {b.name}", "how": f"channel {b.channel} closed at node {b.node} from "
-             f"{dsm2_time(b.closed)} to {dsm2_time(b.opened)} PST: a weir {b.width_ft:g} ft wide, crest {b.crest_ft:g} ft"}
-            for b in barriers]
+    return [{"input": f"barrier {b.name}", "how": _barrier_how(b)} for b in barriers]
 
 
 # ---------------------------------------------------------------- tracer releases
