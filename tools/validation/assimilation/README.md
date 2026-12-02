@@ -20,7 +20,7 @@ Does a forecast on our own transport block do better when it starts from the gau
 
 ## Limits
 
-- **The flows are the run's own.** They come from HYDRO on measured inputs up to the run's time and on the forecast's inputs after it. A forecast starting more than 14 days before the run's time is scored on known flows (`held_out_known_flows`). It tells how long a corrected start lasts, not how the forecast's own inputs err.
+- **The flows are the run's own.** They come from HYDRO on measured inputs up to the run's time and on the forecast's inputs after it. A forecast day that ends before the run's time is scored on known flows (`held_out_known_flows`). It tells how long a corrected start lasts, not how the forecast's own inputs err.
 - **The salt is our block's, not DWR's QUAL.** QUAL publishes the Delta's salinity and cannot start from an analysed state. The default (`use = false`) is unchanged.
 - **The settings are FDMR's starting choices.** They are L = 10 km, r = 0.25, base 100 µS/cm (just under the Sacramento's own conductance at Hood) and a 25-hour window. The check tries other lengths and base 0 beside them. None is fitted to the held-out gauges.
 
@@ -63,4 +63,79 @@ Please drop `skill_192.json` and `skill_192.log` into the notes folder. The log 
 
 ## Results
 
-Not yet run: the runner's results go here.
+Run 20261202T0023Z, with measured inputs to 2 Dec 2026 00:23 UTC. There were 30 forecasts of 14 days, every 3 days from 3 Sep to 29 Nov 2026, each made in five ways. The whole check took 3,500 s on the runner: the free run took 189 s and each way 11 to 12 minutes. The summaries are in `results.json`, the check's output without each forecast's innovations.
+
+- **The gauges given.** 42 of the 43 gauges had readings. Montezuma Slough at Beldon Landing had none in the period, so at most 34 gauges were given. Each analysis used 22 to 34 of them, 33 on average. The others were left out under the rules above: too few readings, a fault, or at or below the base.
+- **The mass check.** The salt closes in every branch to under 5 × 10⁵ of the network's ~10¹³, a few parts in 10⁸. The analyses' own salt is counted.
+
+### Verdict: it passes the rule, and `use` stays false
+
+- **Lead days 0 to 2.** In every way, the held-out gauges' mean relative error falls by 31% to 59%. The rule asks for 10%.
+- **Later lead days.** By day 13 the error is still 20% to 31% lower. The rule asks for no worse than 2%.
+- **Known flows alone.** The same holds on known flows, at days 0 to 2 and later.
+- **Why `use` stays false.** Under the rule's second half, it needs our block to publish the Delta's salinity first, as #214. Nothing publishes our block's salinity yet, so switching it on would change nothing live.
+
+So the default is unchanged. #214 is now unblocked.
+
+### Held-out gauges, all five ways
+
+This is the mean relative error of the daily mean, with the skill in brackets. n is 239 forecast-days at day 0, falling to 208 at day 13.
+
+| lead day | free | once 10 km, base 100 | cycled 10 km, base 100 | once 5 km, base 100 | once 20 km, base 100 | once 10 km, base 0 |
+|---|---|---|---|---|---|---|
+| 0 | 0.328 | 0.164 (+0.50) | 0.134 (+0.59) | 0.209 (+0.36) | 0.160 (+0.51) | 0.167 (+0.49) |
+| 1 | 0.315 | 0.166 (+0.47) | 0.142 (+0.55) | 0.209 (+0.34) | 0.159 (+0.50) | 0.168 (+0.47) |
+| 2 | 0.316 | 0.178 (+0.44) | 0.158 (+0.50) | 0.219 (+0.31) | 0.169 (+0.47) | 0.179 (+0.43) |
+| 3 | 0.321 | 0.188 (+0.42) | 0.173 (+0.46) | 0.229 (+0.29) | 0.178 (+0.45) | 0.190 (+0.41) |
+| 4 | 0.311 | 0.188 (+0.40) | 0.175 (+0.44) | 0.225 (+0.28) | 0.176 (+0.43) | 0.189 (+0.39) |
+| 5 | 0.314 | 0.196 (+0.37) | 0.184 (+0.41) | 0.232 (+0.26) | 0.184 (+0.41) | 0.197 (+0.37) |
+| 6 | 0.319 | 0.205 (+0.36) | 0.196 (+0.39) | 0.239 (+0.25) | 0.193 (+0.40) | 0.206 (+0.35) |
+| 7 | 0.306 | 0.200 (+0.35) | 0.192 (+0.37) | 0.231 (+0.24) | 0.188 (+0.39) | 0.201 (+0.34) |
+| 8 | 0.308 | 0.206 (+0.33) | 0.201 (+0.35) | 0.237 (+0.23) | 0.194 (+0.37) | 0.207 (+0.33) |
+| 9 | 0.313 | 0.214 (+0.32) | 0.210 (+0.33) | 0.244 (+0.22) | 0.203 (+0.35) | 0.215 (+0.31) |
+| 10 | 0.299 | 0.205 (+0.32) | 0.201 (+0.33) | 0.234 (+0.22) | 0.194 (+0.35) | 0.205 (+0.31) |
+| 11 | 0.302 | 0.212 (+0.30) | 0.209 (+0.31) | 0.239 (+0.21) | 0.200 (+0.34) | 0.212 (+0.30) |
+| 12 | 0.304 | 0.218 (+0.28) | 0.216 (+0.29) | 0.243 (+0.20) | 0.208 (+0.32) | 0.219 (+0.28) |
+| 13 | 0.289 | 0.209 (+0.28) | 0.206 (+0.29) | 0.232 (+0.20) | 0.199 (+0.31) | 0.209 (+0.28) |
+
+The assimilated forecast was nearer the measured daily mean than the free run on 71% to 80% of forecast-days, at every lead day and in every way.
+
+### Known flows, bias and the gauges given
+
+The first two ways, at a few lead days:
+
+| lead day | known flows: n, free → once (skill) | known flows: cycled (skill) | held-out bias: free → once / cycled | given: free → once / cycled |
+|---|---|---|---|---|
+| 0 | 239, 0.328 → 0.164 (+0.50) | 0.134 (+0.59) | +0.279 → +0.105 / +0.074 | 0.243 → 0.098 / 0.081 |
+| 1 | 240, 0.315 → 0.166 (+0.47) | 0.142 (+0.55) | +0.269 → +0.108 / +0.083 | 0.240 → 0.127 / 0.113 |
+| 2 | 231, 0.324 → 0.180 (+0.44) | 0.159 (+0.51) | +0.272 → +0.120 / +0.098 | 0.240 → 0.147 / 0.135 |
+| 3 | 231, 0.321 → 0.188 (+0.42) | 0.173 (+0.46) | +0.275 → +0.124 / +0.103 | 0.242 → 0.162 / 0.151 |
+| 7 | 224, 0.306 → 0.200 (+0.35) | 0.192 (+0.37) | +0.262 → +0.132 / +0.114 | 0.241 → 0.184 / 0.179 |
+| 13 | 208, 0.289 → 0.209 (+0.28) | 0.206 (+0.29) | +0.243 → +0.138 / +0.125 | 0.242 → 0.199 / 0.195 |
+
+- **Known flows are nearly everything.** 3,111 of the 3,143 held-out forecast-days are on known flows, because the gauges' readings end at the run's time. The check therefore cannot score how the forecast's own inputs err. #214's ledger will, once the assimilated version runs live.
+- **The error is mostly a bias.** The free run reads about 27% too salty at the held-out gauges, much as #156 found our block saltier than QUAL in the interior. The analysis takes most of that away at the start: about 60% with `once` and 75% with `cycled`. About 40% of what it removes has come back by day 13, as the flows and the boundaries pull the block back toward its own balance. A forecast from the gauges corrects the start, not the block.
+
+### Each held-out gauge
+
+Mean relative error over lead days 0 to 2 (88 to 90 forecast-days each), with the distance along the channels to the nearest gauge given:
+
+| gauge | nearest given | free | once 10 km | cycled 10 km | once 5 km | once 20 km | once 10 km, base 0 |
+|---|---|---|---|---|---|---|---|
+| Old R at Bacon Island | 5.5 km | 0.217 | 0.088 | 0.059 | 0.125 | 0.078 | 0.085 |
+| Middle R at Middle River | 8.2 km | 0.164 | 0.118 | 0.093 | 0.135 | 0.118 | 0.109 |
+| San Joaquin R at Prisoners Point | 6.6 km | 0.145 | 0.081 | 0.071 | 0.106 | 0.077 | 0.070 |
+| Sacramento R at Port Chicago | 8.9 km | 0.119 | 0.128 | 0.122 | 0.126 | 0.145 | 0.129 |
+| Sacramento R at Collinsville | 5.0 km | 0.198 | 0.113 | 0.100 | 0.127 | 0.105 | 0.111 |
+| Sacramento R at Emmaton | 2.3 km | 0.928 | 0.493 | 0.436 | 0.597 | 0.470 | 0.513 |
+| San Joaquin R at Antioch | 10.4 km | 0.443 | 0.230 | 0.205 | 0.315 | 0.205 | 0.241 |
+| San Joaquin R at Jersey Point | 2.2 km | 0.342 | 0.103 | 0.070 | 0.171 | 0.101 | 0.110 |
+
+### What the ways show
+
+- **Cycled versus once.** Cycled is the best way for the first days: 0.134 against once's 0.164 at day 0. By day 7 the two are within 0.01.
+- **The correlation length.** 20 km holds up best late, at 0.199 by day 13. 5 km is clearly the weakest. The held-out gauges are 2 to 10 km from the nearest gauge given, so a 5 km correlation reaches them only in part. These are comparisons, not a fit: the settings stay as they are, and #214's live trial is the place to choose.
+- **Base 100 versus base 0.** Nearly the same here: 0.164 against 0.167 at day 0. The held-out gauges are mostly in salty water. The base matters for fresh water beside a salty gauge, as in the synthetic test, and it costs nothing here.
+- **Port Chicago.** It is the one gauge the analysis makes slightly worse, in every way: 0.119 becomes 0.122 to 0.145. It is the most seaward held-out gauge, where the free run is already at its best and the sea boundary close by soon sets the salt. A correction carried from Mallard Island adds little there.
+- **Emmaton.** The free run is worst here, 93% off. The analysis halves that, but it stays 44% to 60%. Emmaton is near the salt's landward edge, where the daily mean changes by large factors, so relative errors run high.
+- **Corrections held at a factor of 3.** On the excess over the base, some given gauges are more than a factor of 3 off even when their raw readings are not. In the `once` forecasts, this happened at Rough and Ready Island in 14 of the 30, at Rio Vista in 9 and at Garwood Bridge in 7. The correction there is held at a factor of 3, by design.
