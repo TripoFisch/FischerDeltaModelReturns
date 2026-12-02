@@ -49,32 +49,106 @@ def test_a_daily_record_on_a_grid_holds_over_a_gap():
     assert v[192] == 30.0
 
 
-def test_inputs_take_records_then_dwrs_own_then_a_stand_in_then_nought():
+def test_inputs_take_dwrs_own_then_records_then_a_stand_in_then_nought():
     start, end = hc.midnight("2004-06-01"), hc.midnight("2004-06-03")
 
     def ref(path):
         return study.SeriesRef("BNDRYINPUT", path + "V1/", path + "RUN/")
 
-    refs = [ref("/A/HAVE/FLOW//1DAY/"), ref("/A/DWR/FLOW//1DAY/"), ref("/A/OLD/FLOW//1DAY/"), ref("/A/NONE/EC//1DAY/"),
-            ref("/A/OFF/FLOW//1DAY/")]
+    refs = [ref("/A/HAVE/FLOW//1DAY/"), ref("/A/DWR/FLOW//1DAY/"), ref("/A/BOTH/FLOW//1DAY/"), ref("/A/OLD/FLOW//1DAY/"),
+            ref("/A/NONE/EC//1DAY/"), ref("/A/OFF/FLOW//1DAY/")]
     n = (end + hc.DAY - (start - hc.DAY)) // hc.DAY + 1
 
     def read(src, path, t0, n_, step, own):
-        if "/DWR/" in path and own:
+        if ("/DWR/" in path or "/BOTH/" in path) and own:
             return [1.0] * n_, "CFS"
         if "/OLD/" in path and not own:
             return [2.0] * n_, "CFS"
         return None
 
-    live, how = hc.inputs(refs, {"BNDRYINPUT": "x.dss"}, {"/A/HAVE/FLOW//1DAY/": {"2004-06-01": 5.0}}, start, end, read,
-                          {"/A/OFF/FLOW//1DAY/"})
+    records = {"/A/HAVE/FLOW//1DAY/": {"2004-06-01": 5.0}, "/A/BOTH/FLOW//1DAY/": {"2004-06-01": 7.0}}
+    live, how = hc.inputs(refs, {"BNDRYINPUT": "x.dss"}, records, start, end, read, {"/A/OFF/FLOW//1DAY/"})
     by = {x.path: x for x in live}
     assert by["/A/HAVE/FLOW//1DAY/"].values == [5.0] * n
     assert "/A/DWR/FLOW//1DAY/" not in by  # left to study.build: DWR's own for the run's days
+    assert "/A/BOTH/FLOW//1DAY/" not in by  # DWR's own before the gauge's record
     assert by["/A/OLD/FLOW//1DAY/"].values == [2.0] * n
     assert by["/A/NONE/EC//1DAY/"].values == [0.0] * n and by["/A/NONE/EC//1DAY/"].units == "UMHOS/CM"
     assert by["/A/OFF/FLOW//1DAY/"].values == [0.0] * n
     assert {x["path"]: x["from"] for x in how}["/A/OFF/FLOW//1DAY/"] == "nought"
+    # A series that must be DWR's own (its flood, in the scenario that keeps it) and is not: an error, not a stand-in.
+    hc.inputs(refs[1:2], {"BNDRYINPUT": "x.dss"}, {}, start, end, read, set(), need={"/A/DWR/FLOW//1DAY/"})
+    with pytest.raises(ValueError, match="/A/OLD/FLOW//1DAY/"):
+        hc.inputs(refs[3:4], {"BNDRYINPUT": "x.dss"}, {}, start, end, read, set(), need={"/A/OLD/FLOW//1DAY/"})
+
+
+def _study(folder: Path, env: dict[str, str], hydro: str = "", files: dict[str, str] | None = None) -> Path:
+    """A study folder with its config.inp's settings, a hydro.inp and the files it includes."""
+    folder.mkdir(parents=True, exist_ok=True)
+    rows = "\n".join(f"{k:24s} {v}" for k, v in env.items())
+    (folder / "config.inp").write_text(f"ENVVAR\nNAME VALUE\n{rows}\nEND\n", encoding="utf-8")
+    (folder / "hydro.inp").write_text(hydro, encoding="utf-8")
+    for name, text in (files or {}).items():
+        (folder / name).write_text(text, encoding="utf-8")
+    return folder
+
+
+def test_a_run_before_the_regions_input_set_takes_dwrs_older_set(tmp_path):
+    from fdmr_runner.delta import load as load_dsm2
+
+    cfg, h = load_dsm2(REGION), jones()
+    start = hc.midnight(h["run_from"])
+    assert start < hc.midnight(cfg["inputs_from"])
+    # Not installed: a clear error naming the set, before anything runs.
+    with pytest.raises(FileNotFoundError, match=cfg["older_inputs"]["inputs"]):
+        hc.input_set(cfg, start, tmp_path)
+    # Installed (unzipped with its own top folder, as experiment.find_study allows): it is taken.
+    _study(tmp_path / "inputs" / cfg["older_inputs"]["inputs"] / "top" / cfg["older_inputs"]["study"], {"STUDYDIR": "."})
+    assert hc.input_set(cfg, start, tmp_path) == cfg["older_inputs"]
+    # A run from the set's first day on takes the region's own.
+    later = hc.midnight(cfg["inputs_from"]) + hc.DAY
+    assert hc.input_set(cfg, later, tmp_path) == {"inputs": cfg["inputs"], "study": cfg["study"]}
+    assert hc.input_set({**cfg, "older_inputs": None}, later, tmp_path)["inputs"] == cfg["inputs"]
+    with pytest.raises(ValueError, match="older_inputs"):
+        hc.input_set({k: v for k, v in cfg.items() if k != "older_inputs"}, start, tmp_path)
+
+
+def test_the_hindcasts_settings_keep_only_the_files_the_older_study_has(tmp_path, monkeypatch):
+    from fdmr_runner import experiment
+    from fdmr_runner.delta import load as load_dsm2
+
+    cfg, h = load_dsm2(REGION), jones()
+    older = cfg["older_inputs"]
+    _study(tmp_path / "inputs" / older["inputs"] / older["study"],
+           {"BNDRYINPUT": "hist.dss", "EVENTSINPUT": "events.dss", "HISTFLOWVERSION": "DWR-DMS"})
+    monkeypatch.setattr(experiment, "DSM2_ROOT", tmp_path)
+    s = hc.settings_of({k: v for k, v in cfg.items() if k != "reservoir_surveys"}, h, hc.midnight(h["run_from"]))
+    assert s.study == tmp_path / "inputs" / older["inputs"] / older["study"]
+    assert s.replace == ["BNDRYINPUT", "EVENTSINPUT"]  # no null zone in this study
+    assert s.version_settings == ["HISTFLOWVERSION"] and s.version == "FDMR-HINDCAST"
+    assert s.reference_year == h["reference_year"]
+
+
+def test_dwrs_flood_is_found_in_whichever_file_holds_it(tmp_path):
+    h = jones()
+    flood = {study.ae(p) for p in h["dwr_flood"]}
+    assert any("JONES-PUMPOUT" in p for p in flood)
+    jones_inp = """SOURCE_FLOW
+NAME NODE SIGN FILLIN FILE PATH
+jones_in 118 -1 last ${FLOODS} /HIST+CHAN/JONES-IN/FLOW-DIVERSION//15MIN/${HISTFLOWVERSION}/
+jones_out 118 1 last ${FLOODS} /HIST+CHAN/JONES-OUT/FLOW//15MIN/${HISTFLOWVERSION}/
+jones_pumpout 121 1 last ${FLOODS} /HIST+CHAN/JONES-PUMPOUT/FLOW//15MIN/${HISTFLOWVERSION}/
+other 1 1 last ${BNDRYINPUT} /HIST+CHAN/RSAC155/FLOW//15MIN/${HISTFLOWVERSION}/
+END
+"""
+    env = {"FLOODS": "${EVENTS2004}", "EVENTS2004": "${TSINPUTDIR}/events_2004.dss", "TSINPUTDIR": str(tmp_path),
+           "BNDRYINPUT": "hist.dss", "HISTFLOWVERSION": "DWR-DMS"}
+    run = _study(tmp_path / "run", env, "HYDRO_TIME_SERIES\nsource_flow_jones_hydro.inp\nEND\n",
+                 {"source_flow_jones_hydro.inp": jones_inp})
+    where = hc.flood_settings(["hydro.inp"], run, env, flood)
+    # Followed to the setting that names the file: written afresh and set to nought in a breach scenario.
+    assert where == {p: "EVENTS2004" for p in flood}
+    assert hc.flood_settings(["hydro.inp"], run, env, {"/HIST+CHAN/ELSEWHERE/FLOW//15MIN/"}) == {}
 
 
 def test_the_breach_is_the_islands_with_the_scenarios_coefficient_and_closing():
