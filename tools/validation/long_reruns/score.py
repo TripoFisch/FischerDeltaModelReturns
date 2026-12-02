@@ -271,7 +271,7 @@ def score(out_dir: Path, store, plan: dict) -> dict:
                              "raw_willmott_median": _median([r["raw"].get("willmott") for r in mine]),
                              "filtered_nse_median": _median([(r.get("filtered") or {}).get("nse") for r in mine]),
                              "filtered_willmott_median": _median([(r.get("filtered") or {}).get("willmott") for r in mine]),
-                             "filtered_bias_over_mean_median": _median([_rel((r.get("filtered") or {})) for r in mine]),
+                             "filtered_bias_over_mean_median": None if q == "stage" else _median([_rel((r.get("filtered") or {})) for r in mine]),
                              "m2_amplitude_ratio_median": _median([(r.get("tides") or {}).get("M2", {}).get("amplitude_ratio") for r in mine]),
                              "skill_vs_climatology_median": _median([(r.get("daily") or {}).get("skill_vs_climatology") for r in mine])})
     skipped = [{"chunk": c["name"], "class": c.get("class"), "why": "not run yet" + (" (on DWR's older set, not yet installed)" if c.get("inputs") == "older" else "")}
@@ -302,10 +302,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("store")
     ap.add_argument("--json", required=True)
     ap.add_argument("--plan", default=str(PLAN))
+    ap.add_argument("--note", help="a line for the report: what was looked at in the results, such as a gauge's fault")
     a = ap.parse_args(argv)
     from fdmr_store import Store
 
     res = score(Path(a.out), Store(a.store), load_plan(Path(a.plan)))
+    if a.note:
+        res["note"] = a.note
     Path(a.json).write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     print(f"{len(res['chunks'])} chunks scored, {len(res['by_year'])} station-years, {len(res['events'])} event scores -> {a.json}")
     return 0

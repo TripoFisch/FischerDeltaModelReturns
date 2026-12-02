@@ -963,7 +963,7 @@ Used in:
 - `tools/validation/checks.toml:175`: data = "DWR's historical DSM2 inputs (ref:dwr2026dsm2input); USGS and CDEC gauges (ref:usgs_waterdata, ref:cdec); water-year classes from ref:dwr_wsihist"
 - `tools/validation/long_reruns/README.md:9`: Water years 2015 to 2024**, on DWR's 2026 input set (ref:dwr2026dsm2input), the set the live run uses. By DWR's classes (ref:dwr_wsihist, Sacramento/San Joaquin):
 - `tools/validation/long_reruns/plan.toml:9`: DWR's water-year classes (ref:dwr_wsihist; Sacramento Valley index, then San
-- `tools/validation_doc.py:432`: f"from DWR's indices ({linked('ref:dwr_wsihist')}), Sacramento then San Joaquin.", ""]
+- `tools/validation_doc.py:433`: f"Water-year classes from DWR's indices ({linked('ref:dwr_wsihist')}), Sacramento then San Joaquin.", ""]
 
 ## dwr_baydelta_dem
 
@@ -4622,7 +4622,7 @@ Checked: Report read, 29 Nov 2026
 
 Used in:
 
-- `docs/validation/sf-bay-delta.md:884`: | SFBOFS (NOAA, FVCOM), hindcast of 1979-1980 | water level | Point Reyes 9415020; San Francisco 9414290; Pier 22.5 9414317; San Mateo Bridge 9414458 | raw | rmse m point reyes 0.044; rmse m san franc
+- `docs/validation/sf-bay-delta.md:1002`: | SFBOFS (NOAA, FVCOM), hindcast of 1979-1980 | water level | Point Reyes 9415020; San Francisco 9414290; Pier 22.5 9414317; San Mateo Bridge 9414458 | raw | rmse m point reyes 0.044; rmse m san franc
 - `regions/sf-bay-delta/offshore_sources.toml:20`: technical reports (ref:schmalz2014; ref:peng2014). The notice names Foreman's
 - `tools/validation/benchmarks.toml:87`: source = "ref:schmalz2014, Table 5.4, p. 279"
 - `tools/validation/benchmarks.toml:112`: note = "30 Sep 1979 to 3 Mar 1980 (San Mateo Bridge to 29 Feb); CF within 0.15 m. The same hindcast as ref:schmalz2014, so not an independent benchmark."
