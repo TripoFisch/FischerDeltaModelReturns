@@ -268,6 +268,46 @@ def compare(observed: Values, modelled: Values, *, per_hour: float | None = None
     return out
 
 
+STEPS_S = (300, 600, 900, 1800, 3600)  # regular steps a station's readings are put on: each a divisor of an hour
+
+
+def compare_readings(t_s: Values, observed: Values, modelled: Values, *, max_lag_s: float | None = None) -> dict:
+    """`compare` for readings at their own times (a station's, each paired
+    with the model at that moment), as the per-cycle checks have them (#132):
+    the pairs are put on regular steps of the readings' own usual spacing
+    (the median gap, to the nearest of STEPS_S) from the first, each at its
+    nearest step, so raw and tidally filtered are reported apart. A step with
+    no reading is a gap; the filter leaves out what a gap touches."""
+    t = np.asarray(t_s, dtype=float)
+    o = np.asarray([np.nan if v is None else v for v in observed], dtype=float)
+    m = np.asarray([np.nan if v is None else v for v in modelled], dtype=float)
+    keep = np.isfinite(t) & np.isfinite(o) & np.isfinite(m)
+    t, o, m = t[keep], o[keep], m[keep]
+    if t.size < 3:
+        return {"raw": standard(o, m)}
+    order = np.argsort(t)
+    t, o, m = t[order], o[order], m[order]
+    gap = float(np.median(np.diff(t))) or STEPS_S[0]
+    step = min(STEPS_S, key=lambda s: abs(s - gap))
+    k = np.rint((t - t[0]) / step).astype(np.int64)
+    go, gm = np.full(k[-1] + 1, np.nan), np.full(k[-1] + 1, np.nan)
+    go[k], gm[k] = o, m
+    out = compare(go, gm, per_hour=3600.0 / step, max_lag_s=max_lag_s)
+    out["step_s"] = step
+    return out
+
+
+def rounded(x, digits: int = 4):
+    """Floats to `digits` significant figures, through dicts and lists, for publishing."""
+    if isinstance(x, dict):
+        return {k: rounded(v, digits) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [rounded(v, digits) for v in x]
+    if isinstance(x, float):
+        return float(f"{x:.{digits}g}") if math.isfinite(x) else None
+    return x
+
+
 def ledger_measures(misfits: Values, observed: Values) -> dict:
     """The standard measures from the ledger's misfits (measured less
     predicted) and the readings they were measured against."""

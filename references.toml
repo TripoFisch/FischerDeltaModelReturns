@@ -195,7 +195,9 @@ title = "Towards the Development of the National Ocean Service San Francisco Bay
 kind = "paper"
 in = "Journal of Marine Science and Engineering 2(1), 247-286"
 doi = "10.3390/jmse2010247"
-checked = "Crossref record of the DOI, 29 Nov 2026"
+url = "https://www.mdpi.com/2077-1312/2/1/247"
+note = "SFBOFS's development: tide-only skill (Tables 5-8), the 1979-80 hindcast (Tables 9-13, the experiment of ref:schmalz2014) and the 2013 semi-operational nowcast and forecast (section 6.2, Fig. 9, Tables 14-16). Benchmarks in the validation report (#132)."
+checked = "Paper read (MDPI PDF and HTML), 1 Dec 2026"
 
 [egbert2002]
 authors = "Egbert, G. D., and Erofeeva, S. Y."
@@ -1751,6 +1753,16 @@ url = "https://data.cnra.ca.gov/dataset/dsm2-input-2026-04-16-historical-update"
 note = "DWR's historical DSM2 study, September 2014 to December 2024: boundary flows and salinity, island water use, and every gate's operation (gates.dss), with the West False River barrier as a time series (in from 1 June 2021 to 15 November 2022). The live Delta run uses its input files unchanged; the experiments run it as it is, with a gate setting changed in a scenario's own copy."
 checked = "Release notes and the barrier's and the Suisun gates' series read from the runner's copy, 27 Nov 2026"
 
+[dwr_wsihist]
+authors = "California Department of Water Resources"
+year = 2026
+title = "Water Year Hydrologic Classification Indices (WSIHIST): Sacramento Valley and San Joaquin Valley indices and year types, 1906 to date"
+kind = "data"
+in = "California Data Exchange Center"
+url = "https://cdec.water.ca.gov/reportapp/javareports?name=WSIHIST"
+note = "The year types the long reruns are chosen by (#132): 2015 C/C, 2016 BN/D, 2017 W/W, 2018 BN/BN, 2019 W/W, 2020 D/D, 2021 C/C, 2022 C/C, 2023 W/W, 2024 AN/AN (Sacramento/San Joaquin); 2017's Sacramento Valley runoff, 37.82 million acre-ft, is the largest in the table (1983: 37.68)."
+checked = "Report read, 1 Dec 2026"
+
 [dwr2023dsm2input]
 authors = "California Department of Water Resources"
 year = 2023
@@ -2439,6 +2451,17 @@ in = "Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin 
 url = "https://water.ca.gov/-/media/DWR-Website/Web-Pages/Library/Modeling-And-Analysis/Files/Modeling-and-Analysis-PDFs/2022-Bay-Delta-Annual-Report.pdf"
 note = "DSM2 v8.2.0's calibration skill on Godin-filtered daily series: R2, mean error and RMSE of flow (WY2011-12) and EC (WY2010-17) (Figs 1-2, 1-6, 1-14, 1-17). A benchmark in the validation report (#103)."
 checked = "Report read, 29 Nov 2026"
+
+[weston2023cs57]
+authors = "Weston, N., Yang, Z., and Myers, E."
+year = 2023
+title = "Global ESTOFS, STOFS-3D-Atlantic and OFS Water Level Skill Assessment Comparisons"
+kind = "report"
+in = "NOAA Technical Memorandum NOS CS 57, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD, August 2023"
+doi = "10.25923/zkax-t757"
+url = "https://repository.library.noaa.gov/view/noaa/52091"
+note = "Nowcast water level bias and RMSE of five NOAA systems, SFBOFS among them (7 stations, 25 March to 31 July 2021). A benchmark in the validation report (#132)."
+checked = "Report read, 1 Dec 2026"
 
 [schmalz2014]
 authors = "Schmalz, R. A., Jr."

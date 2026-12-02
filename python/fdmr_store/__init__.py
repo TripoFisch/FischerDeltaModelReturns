@@ -144,6 +144,19 @@ class Store:
         ]
 
     @_locked
+    def daily_means(self, source: str, site: str, parameter: str, start: int, end: int, offset: int = 0) -> list[tuple[int, float, int]]:
+        """Each day's mean of the values with start <= t < end: (the day's first
+        second, its mean, how many values), in time order. A day starts at
+        midnight `offset` seconds after UTC's (8 hours: Pacific Standard Time)."""
+        rows = self._db.execute(
+            "SELECT (o.t - ?) / 86400 AS d, AVG(o.value), COUNT(o.value) FROM obs o JOIN series s ON s.id = o.series_id "
+            "WHERE s.source=? AND s.site=? AND s.parameter=? AND o.t >= ? AND o.t < ? AND o.value IS NOT NULL "
+            "GROUP BY d ORDER BY d",
+            (offset, source, site, parameter, start, end),
+        ).fetchall()
+        return [(int(d) * 86400 + offset, float(v), int(n)) for d, v, n in rows]
+
+    @_locked
     def last_value(self, source: str, site: str, parameter: str, start: int, end: int) -> Value | None:
         """The latest value with start <= t < end that holds a value (not None), or None."""
         row = self._db.execute(

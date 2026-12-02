@@ -16,6 +16,12 @@
 #   land_drains tools/validation/land_drains/results.json
 #   fishing_history tools/validation/fish_history/results.json
 #   survey_wq  tools/validation/survey_wq/results.json (written on the runner)
+#   long_reruns tools/validation/long_reruns/results.json (score.py, from the runner's chunks)
+#   tables     a check's printed tables, read into its results.json by
+#              tools/validation/results_file.py (bd-channel-hinge, bd-bay-layers,
+#              bd-blooms, bd-sturgeon; #132)
+#   shadow     tools/validation/solver/shadow.json, each recorded cycle's
+#              shadow.json (tools/validation/solver/shadow_record.py)
 #   notes      the results file is prose: linked, not read
 #
 # A region with no regions/<id> folder is a validation river set: measured
@@ -162,6 +168,18 @@ results = "tools/validation/snapshots/sf-bay-delta.json"
 render = "experiments"
 
 [[check]]
+id = "bd-long-reruns"
+region = "sf-bay-delta"
+kind = "tidal network"
+quantity = "flow, stage and EC every 15 minutes at 12 flow, 11 stage and 23 EC gauges, years at a time: raw and tidally filtered, timing, tidal phase, the spring-neap tidal range, daily means against the gauge's climatology, and each flood and drought on its own days"
+data = "DWR's historical DSM2 inputs (ref:dwr2026dsm2input); USGS and CDEC gauges (ref:usgs_waterdata, ref:cdec); water-year classes from ref:dwr_wsihist"
+held_out = "DSM2 is run as DWR calibrated it, not fitted to these gauges; DWR's flow calibration was WY2011-2012 and its EC calibration WY2010-2017 (ref:dwr2022dsm2cal), so water years 2015-2017 are inside the EC calibration and 2018-2024 after it"
+period = "water years 2015 (from 1 January) to 2024; 2008, 2011 and 2014 once DWR's 2023.01 set is on the runner"
+run = "tools/validation/long_reruns: rerun.py on the runner (chunked, resumable), observed.py and score.py anywhere (README.md)"
+results = "tools/validation/long_reruns/results.json"
+render = "long_reruns"
+
+[[check]]
 id = "bd-dye-backtrace-1997"
 region = "sf-bay-delta"
 kind = "tidal network"
@@ -182,8 +200,8 @@ data = "USGS field measurements (ref:usgs_waterdata)"
 held_out = "the last two years of measurements; fitted on the ten before"
 period = "twelve years per gauge"
 run = "python tools/validation/channel_hinge/holdout.py STORE region.toml (runner)"
-results = "tools/validation/channel_hinge/results.md"
-render = "notes"
+results = "tools/validation/channel_hinge/results.json"
+render = "tables"
 
 [[check]]
 id = "bd-bay-layers"
@@ -194,8 +212,8 @@ data = "USGS's San Francisco Bay cruise profiles (ref:usgs_sfbay_wq)"
 held_out = "yes: the profiles are not used by any correction"
 period = "see the notes"
 run = "python tools/validation/bay_layers/compare.py (runner)"
-results = "tools/validation/bay_layers/README.md"
-render = "notes"
+results = "tools/validation/bay_layers/results.json"
+render = "tables"
 
 [[check]]
 id = "bd-blooms"
@@ -206,8 +224,8 @@ data = "ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys"
 held_out = "yes: the class boundaries come from the literature, not these data"
 period = "2007-2021"
 run = "python tools/validation/blooms/check_1076.py, check_539.py (by hand)"
-results = "tools/validation/blooms/results.md"
-render = "notes"
+results = "tools/validation/blooms/results.json"
+render = "tables"
 
 [[check]]
 id = "bd-sturgeon"
@@ -218,8 +236,8 @@ data = "CDFW's white sturgeon trammel-net sets, 2005-2022 (EDI)"
 held_out = "see the notes"
 period = "2006-2022"
 run = "python tools/validation/cdfw_sturgeon/analyze.py (by hand)"
-results = "tools/validation/cdfw_sturgeon/results.md"
-render = "notes"
+results = "tools/validation/cdfw_sturgeon/results.json"
+render = "tables"
 
 [[check]]
 id = "bd-solver-shadow"
@@ -228,10 +246,10 @@ kind = "tidal network"
 quantity = "our own solver's levels, flows and QUAL's EC on its flows, against DSM2's HYDRO"
 data = "DSM2's HYDRO as DWR runs it (ref:dsm2)"
 held_out = "not a measurement check: model against model, each cycle"
-period = "the shadow's window, each cycle"
-run = "each cycle (shadow.json, fdmr_runner.shadow); tools/validation/solver"
-results = "tools/validation/solver/README.md"
-render = "notes"
+period = "the shadow's window (the run's last 21 days), each cycle recorded"
+run = "each cycle (shadow.json, fdmr_runner.shadow); recorded by python tools/validation/solver/shadow_record.py SOURCE (the published current/shadow.json, a path on the runner or its URL)"
+results = "tools/validation/solver/shadow.json"
+render = "shadow"
 
 # ---- The land's drains (#128) ------------------------------------------------
 

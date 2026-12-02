@@ -249,3 +249,28 @@ def test_a_ledger_without_the_source_column_gains_it(tmp_path):
     old.close()
     db = ledger.connect(p)
     assert db.execute("SELECT value, source FROM predictions").fetchall() == [(3.0, None)]
+
+
+def test_climatology_is_a_baseline_once_the_store_holds_years_of_record():
+    # #132: each day of the year's mean over earlier years, from readings before the window only.
+    db = sqlite3.connect(":memory:")
+    db.executescript(ledger.SCHEMA)
+    db.execute("INSERT INTO points VALUES (1, 'river', 'usgs', 'G', 'discharge', 'flow', 3, 'Gauge', NULL)")
+    c0 = 1_800_000_000  # 2027-01-15
+    db.execute("INSERT INTO cycles (cycle, recorded, made) VALUES (?,?,?)", (c0, 0, ""))
+    db.execute("INSERT INTO predictions (cycle, point, t, value) VALUES (?,?,?,?)", (c0, 1, c0 + HOUR, 100.0))
+    store = Store()
+    store.put_values("usgs", "G", "discharge", "m3/s", [Value(c0 - 600, 95.0, None), Value(c0 + HOUR, 104.0, None)])
+    now = c0 + 40 * HOUR
+    assert "skill_vs_climatology" not in ledger.by_lead_day(db, store, now)[0]  # no years of record: no climatology
+    assert ledger.climatology(store, "usgs", "G", "discharge", c0) is None
+    year = 365 * 86_400
+    store.put_values("usgs", "G", "discharge", "m3/s",
+                     [Value(c0 - k * year + h * HOUR, 80.0 + 4 * k, None) for k in (1, 2, 3) for h in range(-48, 48, 6)])
+    clim = ledger.climatology(store, "usgs", "G", "discharge", c0 - 31 * 86_400)
+    assert clim is not None and abs(clim[ledger._day_of_year(c0)] - 88.0) < 1e-9
+    d = ledger.by_lead_day(db, store, now)[0]
+    assert d["climatology"]["bias"] == -16.0  # 88 against 104
+    assert d["skill_vs_climatology"] == 1 - 4.0 / 16.0
+    rows = store.daily_means("usgs", "G", "discharge", c0 - 2 * 86_400, c0 + 2 * 86_400, 8 * HOUR)
+    assert [n for _, _, n in rows][-1] >= 1 and all((t - 8 * HOUR) % 86_400 == 0 for t, _, _ in rows)

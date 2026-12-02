@@ -34,7 +34,7 @@
     },
     {
      "file": "python/fdmr_runner/delta.py",
-     "line": 189,
+     "line": 190,
      "text": "how += f\"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)\""
     },
     {
@@ -641,12 +641,12 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 257,
+     "line": 275,
      "text": "data = \"IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until"
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 269,
+     "line": 287,
      "text": "data = \"the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)\""
     },
     {
@@ -681,7 +681,7 @@
     },
     {
      "file": "tools/validation_doc.py",
-     "line": 382,
+     "line": 389,
      "text": "return {\"ltmrdata-github\": \"ref:ltmrdata\", \"cdfw-cvas\": \"ref:cdfw_cvas\", \"cdfw-bay-study\": \"ref:cdfw_baystudy\","
     }
    ]
@@ -1031,7 +1031,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 257,
+     "line": 275,
      "text": "data = \"IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until"
     },
     {
@@ -1061,7 +1061,7 @@
     },
     {
      "file": "tools/validation_doc.py",
-     "line": 382,
+     "line": 389,
      "text": "return {\"ltmrdata-github\": \"ref:ltmrdata\", \"cdfw-cvas\": \"ref:cdfw_cvas\", \"cdfw-bay-study\": \"ref:cdfw_baystudy\","
     }
    ]
@@ -1171,7 +1171,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 269,
+     "line": 287,
      "text": "data = \"the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)\""
     },
     {
@@ -1201,7 +1201,7 @@
     },
     {
      "file": "tools/validation_doc.py",
-     "line": 382,
+     "line": 389,
      "text": "return {\"ltmrdata-github\": \"ref:ltmrdata\", \"cdfw-cvas\": \"ref:cdfw_cvas\", \"cdfw-bay-study\": \"ref:cdfw_baystudy\","
     }
    ]
@@ -1582,7 +1582,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 169,
+     "line": 187,
      "text": "data = \"USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr"
     },
     {
@@ -1594,6 +1594,11 @@
      "file": "tools/validation/history/README.md",
      "line": 27,
      "text": "Inputs.** DWR's historical inputs for the year: the DSM2 2023.01 historical update, 1990 to 2021 (ref:dwr2023dsm2input). The region's own 2026 set begins in September 2014."
+    },
+    {
+     "file": "tools/validation/long_reruns/plan.toml",
+     "line": 37,
+     "text": "2013 D/C and 2014 C/C are in DWR's 2023.01 set (ref:dwr2023dsm2input, 1990 to"
     }
    ]
   },
@@ -1811,8 +1816,13 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 133,
+     "line": 139,
      "text": "data = \"USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)\""
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 175,
+     "text": "data = \"DWR's historical DSM2 inputs (ref:dwr2026dsm2input); USGS and CDEC gauges (ref:usgs_waterdata, ref:cdec); water-year classes from ref:dwr_wsihist\""
     },
     {
      "file": "tools/validation/flooded_ground/check.py",
@@ -1828,6 +1838,11 @@
      "file": "tools/validation/hindcasts/prepare_jones2004.py",
      "line": 9,
      "text": "and CDEC daily pumping and reservoir releases (ref:cdec). Dates are"
+    },
+    {
+     "file": "tools/validation/long_reruns/observed.py",
+     "line": 2,
+     "text": "over every chunk's days, from USGS (ref:usgs_waterdata) and CDEC (ref:cdec),"
     },
     {
      "file": "tools/validation/solver/README.md",
@@ -2064,7 +2079,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 229,
+     "line": 247,
      "text": "data = \"DSM2's HYDRO as DWR runs it (ref:dsm2)\""
     },
     {
@@ -2416,6 +2431,11 @@
      "text": "gate_std_delta_grid.inp (ref:dwr2026dsm2input). Not fitted here."
     },
     {
+     "file": "tools/validation/checks.toml",
+     "line": 175,
+     "text": "data = \"DWR's historical DSM2 inputs (ref:dwr2026dsm2input); USGS and CDEC gauges (ref:usgs_waterdata, ref:cdec); water-year classes from ref:dwr_wsihist\""
+    },
+    {
      "file": "tools/validation/flooded_ground/README.md",
      "line": 56,
      "text": "It runs 15 January to 21 March 2024, not February 2025.** DWR's historical inputs end in December 2024 (ref:dwr2026dsm2input). A run for 2025 stopped at once on a daily island diversion that held no v"
@@ -2459,6 +2479,16 @@
      "file": "tools/validation/land_drains/land_salt_191.py",
      "line": 8,
      "text": "DSM2 inputs, ref:dwr2026dsm2input): the salt the store took on a day is what"
+    },
+    {
+     "file": "tools/validation/long_reruns/README.md",
+     "line": 9,
+     "text": "Water years 2015 to 2024**, on DWR's 2026 input set (ref:dwr2026dsm2input), the set the live run uses. By DWR's classes (ref:dwr_wsihist, Sacramento/San Joaquin):"
+    },
+    {
+     "file": "tools/validation/long_reruns/plan.toml",
+     "line": 17,
+     "text": "what DWR's 2026 input set (ref:dwr2026dsm2input) runs whole:"
     },
     {
      "file": "tools/validation/survey_wq/README.md",
@@ -2529,7 +2559,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 243,
+     "line": 261,
      "text": "data = \"DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref"
     },
     {
@@ -2546,6 +2576,40 @@
      "file": "tools/validation/land_drains/land_salt_191.md",
      "line": 12,
      "text": "The channels by the islands:** DWR's discrete conductance (ref:dwr_wq_discrete), medians in MWQI's main years (1987-1994) against the runs' judged days:"
+    }
+   ]
+  },
+  {
+   "key": "dwr_wsihist",
+   "authors": "California Department of Water Resources",
+   "year": 2026,
+   "title": "Water Year Hydrologic Classification Indices (WSIHIST): Sacramento Valley and San Joaquin Valley indices and year types, 1906 to date",
+   "kind": "data",
+   "in": "California Data Exchange Center",
+   "url": "https://cdec.water.ca.gov/reportapp/javareports?name=WSIHIST",
+   "note": "The year types the long reruns are chosen by (#132): 2015 C/C, 2016 BN/D, 2017 W/W, 2018 BN/BN, 2019 W/W, 2020 D/D, 2021 C/C, 2022 C/C, 2023 W/W, 2024 AN/AN (Sacramento/San Joaquin); 2017's Sacramento Valley runoff, 37.82 million acre-ft, is the largest in the table (1983: 37.68).",
+   "checked": "Report read, 1 Dec 2026",
+   "citation": "California Department of Water Resources (2026). Water Year Hydrologic Classification Indices (WSIHIST): Sacramento Valley and San Joaquin Valley indices and year types, 1906 to date. California Data Exchange Center. https://cdec.water.ca.gov/reportapp/javareports?name=WSIHIST",
+   "used": [
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 175,
+     "text": "data = \"DWR's historical DSM2 inputs (ref:dwr2026dsm2input); USGS and CDEC gauges (ref:usgs_waterdata, ref:cdec); water-year classes from ref:dwr_wsihist\""
+    },
+    {
+     "file": "tools/validation/long_reruns/README.md",
+     "line": 9,
+     "text": "Water years 2015 to 2024**, on DWR's 2026 input set (ref:dwr2026dsm2input), the set the live run uses. By DWR's classes (ref:dwr_wsihist, Sacramento/San Joaquin):"
+    },
+    {
+     "file": "tools/validation/long_reruns/plan.toml",
+     "line": 9,
+     "text": "DWR's water-year classes (ref:dwr_wsihist; Sacramento Valley index, then San"
+    },
+    {
+     "file": "tools/validation_doc.py",
+     "line": 432,
+     "text": "f\"from DWR's indices ({linked('ref:dwr_wsihist')}), Sacramento then San Joaquin.\", \"\"]"
     }
    ]
   },
@@ -2695,7 +2759,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 244,
+     "line": 262,
      "text": "held_out = \"the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, ref:dwr_deltacd). The prescribed series: no, DWR ma"
     },
     {
@@ -3127,7 +3191,7 @@
     },
     {
      "file": "tools/validation_doc.py",
-     "line": 383,
+     "line": 390,
      "text": "\"swg21-foodwebs-baystudy\": \"ref:swg21_foodwebs\", \"ceden-tissue\": \"ref:ceden_tissue\"}.get(source, source)"
     }
    ]
@@ -4463,7 +4527,7 @@
     },
     {
      "file": "tools/validation_doc.py",
-     "line": 383,
+     "line": 390,
      "text": "\"swg21-foodwebs-baystudy\": \"ref:swg21_foodwebs\", \"ceden-tissue\": \"ref:ceden_tissue\"}.get(source, source)"
     }
    ]
@@ -5563,6 +5627,11 @@
     },
     {
      "file": "docs/format.md",
+     "line": 103,
+     "text": "`sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's rel"
+    },
+    {
+     "file": "docs/format.md",
      "line": 166,
      "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
     },
@@ -5598,7 +5667,7 @@
     },
     {
      "file": "python/fdmr_runner/delta.py",
-     "line": 330,
+     "line": 331,
      "text": "Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily"
     },
     {
@@ -5625,6 +5694,11 @@
      "file": "tools/validation/history/prepare_1977.py",
      "line": 160,
      "text": "\"\"\"Godin's filter: running means over 24, 24 and 25 hours (ref:godin1972), held at the ends.\"\"\""
+    },
+    {
+     "file": "tools/validation/long_reruns/score.py",
+     "line": 10,
+     "text": "(Godin's filter, ref:godin1972), the timing (the lag of best"
     }
    ]
   },
@@ -6001,8 +6075,18 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 158,
+     "line": 164,
      "text": "held_out = \"the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, ref:dwr2022dsm2cal); 2015 is inside it\""
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 176,
+     "text": "held_out = \"DSM2 is run as DWR calibrated it, not fitted to these gauges; DWR's flow calibration was WY2011-2012 and its EC calibration WY2010-2017 (ref:dwr2022dsm2cal), so water years 2015-2017 are i"
+    },
+    {
+     "file": "tools/validation/long_reruns/plan.toml",
+     "line": 131,
+     "text": "why = \"wet, inside DSM2 v8.2's flow calibration (WY2011-2012, ref:dwr2022dsm2cal): scores it in sample\""
     }
    ]
   },
@@ -6064,7 +6148,7 @@
     },
     {
      "file": "tools/validation/benchmarks.toml",
-     "line": 97,
+     "line": 137,
      "text": "source = \"ref:hess2003, sections 2.7, 3.2 and 5\""
     },
     {
@@ -6363,7 +6447,7 @@
     },
     {
      "file": "python/fdmr_runner/overlays.py",
-     "line": 130,
+     "line": 131,
      "text": "X2 as Jassby et al. 1995 define it (ref:jassby1995).\"\"\""
     },
     {
@@ -6541,7 +6625,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 67,
+     "line": 73,
      "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)\""
     }
    ]
@@ -7015,7 +7099,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 205,
+     "line": 223,
      "text": "data = \"ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys\""
     }
    ]
@@ -7411,7 +7495,7 @@
     },
     {
      "file": "tools/validation_doc.py",
-     "line": 399,
+     "line": 406,
      "text": "f\"The benchmark: MacWilliams et al. 2016 ({linked('ref:macwilliams2016')}), a 3-D model's surface salinity against \""
     }
    ]
@@ -8549,7 +8633,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 93,
+     "line": 99,
      "text": "data = \"NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)\""
     }
    ]
@@ -8869,7 +8953,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 93,
+     "line": 99,
      "text": "data = \"NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)\""
     },
     {
@@ -8959,7 +9043,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 93,
+     "line": 99,
      "text": "data = \"NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)\""
     }
    ]
@@ -9952,7 +10036,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 119,
+     "line": 125,
      "text": "data = \"Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2\""
     },
     {
@@ -10088,7 +10172,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 169,
+     "line": 187,
      "text": "data = \"USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr"
     }
    ]
@@ -10498,13 +10582,30 @@
    "kind": "paper",
    "in": "Journal of Marine Science and Engineering 2(1), 247-286",
    "doi": "10.3390/jmse2010247",
-   "checked": "Crossref record of the DOI, 29 Nov 2026",
+   "url": "https://www.mdpi.com/2077-1312/2/1/247",
+   "note": "SFBOFS's development: tide-only skill (Tables 5-8), the 1979-80 hindcast (Tables 9-13, the experiment of ref:schmalz2014) and the 2013 semi-operational nowcast and forecast (section 6.2, Fig. 9, Tables 14-16). Benchmarks in the validation report (#132).",
+   "checked": "Paper read (MDPI PDF and HTML), 1 Dec 2026",
    "citation": "Peng, M., Schmalz, R. A., Jr., Zhang, A., and Aikman, F., III (2014). Towards the Development of the National Ocean Service San Francisco Bay Operational Forecast System. Journal of Marine Science and Engineering 2(1), 247-286. https://doi.org/10.3390/jmse2010247",
    "used": [
     {
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 20,
      "text": "technical reports (ref:schmalz2014; ref:peng2014). The notice names Foreman's"
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 97,
+     "text": "source = \"ref:peng2014, section 6.2, p. 276; Fig. 9 and Tables 14-16, pp. 277-278\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 107,
+     "text": "source = \"ref:peng2014, Table 13, p. 273\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 117,
+     "text": "source = \"ref:peng2014, Table 7, p. 266\""
     }
    ]
   },
@@ -10789,7 +10890,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 67,
+     "line": 73,
      "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)\""
     }
    ]
@@ -10837,7 +10938,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 67,
+     "line": 73,
      "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)\""
     }
    ]
@@ -10985,17 +11086,17 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 55,
+     "line": 61,
      "text": "data = \"Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)\""
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 67,
+     "line": 73,
      "text": "data = \"Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)\""
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 79,
+     "line": 85,
      "text": "data = \"Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)\""
     },
     {
@@ -11111,7 +11212,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 119,
+     "line": 125,
      "text": "data = \"Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2\""
     },
     {
@@ -11297,7 +11398,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 243,
+     "line": 261,
      "text": "data = \"DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref"
     },
     {
@@ -11460,6 +11561,11 @@
    "citation": "Schmalz, R. A., Jr. (2014). Hydrodynamic Model Development for the San Francisco Bay Operational Forecast System (SFBOFS). NOAA Technical Report NOS CS 34, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD, June 2014. https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_034_SA_SFBOFS_2014.pdf",
    "used": [
     {
+     "file": "docs/validation/sf-bay-delta.md",
+     "line": 884,
+     "text": "| SFBOFS (NOAA, FVCOM), hindcast of 1979-1980 | water level | Point Reyes 9415020; San Francisco 9414290; Pier 22.5 9414317; San Mateo Bridge 9414458 | raw | rmse m point reyes 0.044; rmse m san franc"
+    },
+    {
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 20,
      "text": "technical reports (ref:schmalz2014; ref:peng2014). The notice names Foreman's"
@@ -11468,6 +11574,11 @@
      "file": "tools/validation/benchmarks.toml",
      "line": 87,
      "text": "source = \"ref:schmalz2014, Table 5.4, p. 279\""
+    },
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 112,
+     "text": "note = \"30 Sep 1979 to 3 Mar 1980 (San Mateo Bridge to 29 Feb); CF within 0.15 m. The same hindcast as ref:schmalz2014, so not an independent benchmark.\""
     }
    ]
   },
@@ -11525,7 +11636,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 193,
+     "line": 211,
      "text": "data = \"USGS's San Francisco Bay cruise profiles (ref:usgs_sfbay_wq)\""
     }
    ]
@@ -12888,18 +12999,28 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 133,
+     "line": 139,
      "text": "data = \"USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)\""
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 181,
+     "line": 175,
+     "text": "data = \"DWR's historical DSM2 inputs (ref:dwr2026dsm2input); USGS and CDEC gauges (ref:usgs_waterdata, ref:cdec); water-year classes from ref:dwr_wsihist\""
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 199,
      "text": "data = \"USGS field measurements (ref:usgs_waterdata)\""
     },
     {
      "file": "tools/validation/flooded_ground/network.py",
      "line": 99,
      "text": "+ datetime.now(timezone.utc).strftime(\"%d %b %Y\") + \" from the USGS water data API (ref:usgs_waterdata).\","
+    },
+    {
+     "file": "tools/validation/long_reruns/observed.py",
+     "line": 2,
+     "text": "over every chunk's days, from USGS (ref:usgs_waterdata) and CDEC (ref:cdec),"
     },
     {
      "file": "tools/validation/maryland_dye/README.md",
@@ -13807,12 +13928,12 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 31,
+     "line": 37,
      "text": "data = \"June 1991 rhodamine release, Bimmen to Vuren (Waal) and Hagestein (Lek), digitized from ref:vanmazijk1996 Figs 4.4.20-4.4.21\""
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 43,
+     "line": 49,
      "text": "data = \"15 reach-releases on the Waal, Nederrijn-Lek and IJssel, 1986-1991, ref:vanmazijk1996 Tables 4.4.6-4.4.7\""
     },
     {
@@ -14011,6 +14132,26 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 139,
      "text": "\"(ref:vreugdenhil1994); semi-implicit, Casulli 1990 (ref:casulli1990) with theta as Casulli and \""
+    }
+   ]
+  },
+  {
+   "key": "weston2023cs57",
+   "authors": "Weston, N., Yang, Z., and Myers, E.",
+   "year": 2023,
+   "title": "Global ESTOFS, STOFS-3D-Atlantic and OFS Water Level Skill Assessment Comparisons",
+   "kind": "report",
+   "in": "NOAA Technical Memorandum NOS CS 57, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD, August 2023",
+   "doi": "10.25923/zkax-t757",
+   "url": "https://repository.library.noaa.gov/view/noaa/52091",
+   "note": "Nowcast water level bias and RMSE of five NOAA systems, SFBOFS among them (7 stations, 25 March to 31 July 2021). A benchmark in the validation report (#132).",
+   "checked": "Report read, 1 Dec 2026",
+   "citation": "Weston, N., Yang, Z., and Myers, E. (2023). Global ESTOFS, STOFS-3D-Atlantic and OFS Water Level Skill Assessment Comparisons. NOAA Technical Memorandum NOS CS 57, NOAA National Ocean Service, Office of Coast Survey, Silver Spring, MD, August 2023. https://doi.org/10.25923/zkax-t757",
+   "used": [
+    {
+     "file": "tools/validation/benchmarks.toml",
+     "line": 127,
+     "text": "source = \"ref:weston2023cs57, section I, pp. 7-10, and section III, p. 20\""
     }
    ]
   },

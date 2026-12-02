@@ -119,3 +119,19 @@ def test_ledger_misfits_turned_round():
     s = ms.ledger_measures(misfit, observed)
     assert s["bias"] == pytest.approx(0.0)
     assert ms.ledger_measures([2.0, 2.0, 2.0], observed)["bias"] == pytest.approx(-2.0)  # the model 2 low
+
+
+def test_readings_at_their_own_times_are_put_on_steps_and_filtered_apart():
+    # #132: a station's readings every 15 minutes, one missing, the model 0.1 high with the same tide.
+    t = [i * 900.0 for i in range(4 * 24 * 6) if i != 50]
+    obs = [math.cos(2 * math.pi * x / (12.42 * 3600)) + 1 for x in t]
+    mod = [v + 0.1 for v in obs]
+    c = ms.compare_readings(t, obs, mod, max_lag_s=3 * 3600)
+    assert c["step_s"] == 900
+    assert c["raw"]["n"] == len(t) and abs(c["raw"]["bias"] - 0.1) < 1e-9
+    assert c["filtered"]["n"] > 0 and abs(c["filtered"]["bias"] - 0.1) < 1e-6
+    assert c["timing"]["lag_s"] == 0
+    hourly = ms.compare_readings(t[::4], obs[::4], mod[::4])
+    assert hourly["step_s"] == 3600 and hourly["filtered"]["n"] > 0
+    assert ms.compare_readings([0, 1], [1, 2], [1, 2]) == {"raw": ms.standard([1, 2], [1, 2])}
+    assert ms.rounded({"a": [1.23456789, float("nan")], "b": 2}) == {"a": [1.235, None], "b": 2}
