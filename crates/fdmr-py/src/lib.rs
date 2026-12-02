@@ -17,7 +17,7 @@ use fdmr_math::saint_venant::{
     Basin, Channel, Device, Element, Facing, Flooded, Forcing, Gate, Link, Network, Opening, Pool,
     Section, Settings, Shape, State, Structure,
 };
-use fdmr_math::shallow2d::{Breach, Grid, Side, Vegetation};
+use fdmr_math::shallow2d::{Breach, Grid, Scheme, Side, Vegetation};
 use fdmr_math::{certainty, dispersion, geometry, parcel, routing, salinity, signal};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -474,8 +474,10 @@ impl Run {
         gates: Vec<GateSpec>,
         pool_gates: Vec<PoolGateSpec>,
         midpoints: Vec<Vec<SectionSpec>>,
+        flooded_scheme: &str,
     ) -> PyResult<Self> {
         let err = PyValueError::new_err;
+        let flooded_scheme = flooded_scheme_of(flooded_scheme)?;
         if !midpoints.is_empty() && midpoints.len() != channels.len() {
             return Err(PyValueError::new_err(
                 "midpoints: one list per channel, or none",
@@ -586,6 +588,7 @@ impl Run {
                     .into_iter()
                     .map(|(name, drag)| Vegetation { name, drag })
                     .collect(),
+                scheme: flooded_scheme,
             };
             let breaches = breaches
                 .into_iter()
@@ -753,7 +756,7 @@ impl Run {
 #[pyfunction]
 #[pyo3(signature = (nodes, channels, pools, links, flooded, initial, dt, steps, every, theta, tolerance,
                     stage, inflow, params, points = false, gates = Vec::new(), pool_gates = Vec::new(),
-                    midpoints = Vec::new()))]
+                    midpoints = Vec::new(), flooded_scheme = "semi-implicit"))]
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 fn saint_venant_run(
     nodes: usize,
@@ -774,10 +777,26 @@ fn saint_venant_run(
     gates: Vec<GateSpec>,
     pool_gates: Vec<PoolGateSpec>,
     midpoints: Vec<Vec<SectionSpec>>,
+    flooded_scheme: &str,
 ) -> PyResult<RunOutput> {
     let mut run = Run::build(
-        nodes, channels, pools, links, flooded, initial, dt, steps, theta, tolerance, stage,
-        inflow, params, gates, pool_gates, midpoints,
+        nodes,
+        channels,
+        pools,
+        links,
+        flooded,
+        initial,
+        dt,
+        steps,
+        theta,
+        tolerance,
+        stage,
+        inflow,
+        params,
+        gates,
+        pool_gates,
+        midpoints,
+        flooded_scheme,
     )?;
     let every = every.max(1);
     let (mut out_z, mut out_q, mut out_e) = (Vec::new(), Vec::new(), Vec::new());
@@ -803,6 +822,17 @@ fn saint_venant_run(
         );
     }
     Ok((out_z, out_q, out_e, out_p))
+}
+
+/// A flooded area's scheme by its name (#174).
+fn flooded_scheme_of(name: &str) -> PyResult<Scheme> {
+    match name {
+        "semi-implicit" => Ok(Scheme::SemiImplicit),
+        "explicit" => Ok(Scheme::Explicit),
+        _ => Err(PyValueError::new_err(format!(
+            "no flooded-area scheme {name:?}: semi-implicit or explicit"
+        ))),
+    }
 }
 
 /// How many times a failing step is halved before the run gives up (#120):
@@ -852,6 +882,33 @@ impl MeshParcels {
     /// Which triangles lie inside the mouth (area 0), one flag per triangle (#162, #197).
     fn set_inside(&mut self, flags: Vec<bool>) {
         self.t.set_inside(flags);
+    }
+
+    /// Tidal marsh and flats beside the mesh (#134): per unit, its mouth's
+    /// node, its reach about the mouth (m), and its table of levels (m, on
+    /// the mesh's datum) and the water it holds at each (m³).
+    fn set_storage(&mut self, units: Vec<(usize, f64, Vec<f64>, Vec<f64>)>) -> PyResult<()> {
+        let n = self.t.node_count();
+        if units
+            .iter()
+            .any(|(node, _, l, v)| *node >= n || l.len() != v.len() || l.len() < 2)
+        {
+            return Err(PyValueError::new_err(
+                "a storage unit needs a node of the mesh and a table of two rows or more",
+            ));
+        }
+        self.t.set_storage(&units);
+        Ok(())
+    }
+
+    /// The parcels' mass in each unit of storage, kg (#134).
+    fn stored_mass(&self) -> Vec<f64> {
+        self.t.stored_mass()
+    }
+
+    /// The water each unit of storage holds at `t`, m³ (#134).
+    fn storage_water(&self, t: f64) -> Vec<f64> {
+        self.t.storage_water(t)
     }
 
     /// The other areas each triangle lies in, a bit mask per triangle (#197).
@@ -1428,12 +1485,24 @@ struct SaintVenant {
     saved: Option<(State, Option<Forcing>, usize, usize)>,
 }
 
+impl SaintVenant {
+    /// Flooded area `k` (in the order they were given) and its element index.
+    fn flooded(&self, k: usize) -> PyResult<(usize, &Flooded)> {
+        self.run
+            .net
+            .flooded_areas()
+            .get(k)
+            .copied()
+            .ok_or_else(|| PyValueError::new_err(format!("no flooded area {k}")))
+    }
+}
+
 #[pymethods]
 impl SaintVenant {
     #[new]
     #[pyo3(signature = (nodes, channels, pools, links, flooded, initial, dt, steps, theta, tolerance,
                         stage, inflow, params, gates = Vec::new(), pool_gates = Vec::new(),
-                        midpoints = Vec::new()))]
+                        midpoints = Vec::new(), flooded_scheme = "semi-implicit"))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         nodes: usize,
@@ -1452,11 +1521,27 @@ impl SaintVenant {
         gates: Vec<GateSpec>,
         pool_gates: Vec<PoolGateSpec>,
         midpoints: Vec<Vec<SectionSpec>>,
+        flooded_scheme: &str,
     ) -> PyResult<Self> {
         Ok(Self {
             run: Run::build(
-                nodes, channels, pools, links, flooded, initial, dt, steps, theta, tolerance,
-                stage, inflow, params, gates, pool_gates, midpoints,
+                nodes,
+                channels,
+                pools,
+                links,
+                flooded,
+                initial,
+                dt,
+                steps,
+                theta,
+                tolerance,
+                stage,
+                inflow,
+                params,
+                gates,
+                pool_gates,
+                midpoints,
+                flooded_scheme,
             )?,
             saved: None,
         })
@@ -1521,6 +1606,37 @@ impl SaintVenant {
     /// run (#120).
     fn points(&self) -> Vec<f64> {
         channel_state(&self.run.net, &self.run.state)
+    }
+
+    /// Flooded area `k`'s layout (#174): its cells with a bed (grid
+    /// numbers), its faces between two of them (west or south cell, east or
+    /// north cell, as indices into the cells), and its breaches' faces
+    /// (breach, cell, sign into the area). `block_water` counts them in that
+    /// order, the faces then the breaches' faces.
+    #[allow(clippy::type_complexity)]
+    fn block_layout(
+        &self,
+        k: usize,
+    ) -> PyResult<(Vec<usize>, Vec<(usize, usize)>, Vec<(usize, usize, f64)>)> {
+        let (_, f) = self.flooded(k)?;
+        let l = f.layout();
+        Ok((
+            l.cells,
+            l.faces.iter().map(|&(_, a, b)| (a, b)).collect(),
+            l.breach_faces
+                .iter()
+                .map(|&(_, b, c, s)| (b, c, s))
+                .collect(),
+        ))
+    }
+
+    /// Flooded area `k`'s water now, cell by cell (m³), and the water each
+    /// face has passed since the run's start (m³, east or north), in
+    /// `block_layout`'s order (#174).
+    fn block_water(&self, k: usize) -> PyResult<(Vec<f64>, Vec<f64>)> {
+        let (e, f) = self.flooded(k)?;
+        let l = f.layout();
+        Ok(f.cell_water(&self.run.state.elements[e], &l))
     }
 
     /// Channel `c`'s points: levels (m), flows (m³/s) and areas (m²).

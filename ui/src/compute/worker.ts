@@ -215,6 +215,8 @@ interface Mesh {
   /** The mouth (#114): its name and its triangles inside it; the estuary's bays (#197): their names and
    * each triangle's (1 for the first, 0 for none). */
   mouth: { name: string; inside: Uint8Array; bays: { names: string[]; of: Uint8Array } | null } | null;
+  /** Tidal marsh and flats beside it (#134), as `MeshEngine.set_storage` takes them. */
+  storage: { nodes: Uint32Array; reach: Float64Array; rows: Uint32Array; levels: Float64Array; volumes: Float64Array } | null;
 }
 /** The areas the parcels' visits are kept for, by area number (`planAreas`, #197). */
 let areas: TimeScales["area"][] = [];
@@ -733,6 +735,15 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
           bays: g.mouth.bays ? { names: g.mouth.bays.names, of: Uint8Array.from(g.mouth.bays.of, (c) => c.charCodeAt(0) - 48) } : null,
         }
       : null,
+    storage: g.storage?.length
+      ? {
+          nodes: Uint32Array.from(g.storage, (u) => u.node),
+          reach: Float64Array.from(g.storage, (u) => u.reach_m),
+          rows: Uint32Array.from(g.storage, (u) => u.levels.length),
+          levels: Float64Array.from(g.storage.flatMap((u) => u.levels)),
+          volumes: Float64Array.from(g.storage.flatMap((u) => u.volumes)),
+        }
+      : null,
   };
   await need(shown(), [m.days]);
   meshes.push(m);
@@ -1005,6 +1016,8 @@ function build(t: number): void {
     setWaves(m, me);
     if (m.shores) me.set_shores(m.shores.edges, m.shores.types);
     if (m.mouth) me.set_inside(m.mouth.inside);
+    // Parcels go into the marsh beside the mesh on the flood and come back on the ebb (#134).
+    if (m.storage) me.set_storage(m.storage.nodes, m.storage.reach, m.storage.rows, m.storage.levels, m.storage.volumes);
     if (m.mouth?.bays) {
       // Bay k (1 for the first) is area k, after the estuary's own (area 0): see planAreas.
       const of = m.mouth.bays.of;

@@ -1668,6 +1668,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/whatif.py:96](../python/fdmr_runner/whatif.py#L96) | `MAX_QUEUED` | `5` | what-ifs waiting at most: the owner's own, one runs at a time (FDMR's choice) |
 | [python/fdmr_runner/whatif.py:97](../python/fdmr_runner/whatif.py#L97) | `KEEP` | `10` | what-if file sets kept per region, the newest (FDMR's choice) |
 | [python/fdmr_runner/writer.py:21](../python/fdmr_runner/writer.py#L21) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_plugins/banks.py:29](../python/fdmr_plugins/banks.py#L29) | `M_PER_DEG` | `111_320.0` | m per degree of latitude (and of longitude at the equator) |
+| [python/fdmr_plugins/banks.py:30](../python/fdmr_plugins/banks.py#L30) | `MIN_TYPED_SHARE` | `0.5` | a channel is typed where at least half its length has a typed shore near it (FDMR's choice) |
 | [python/fdmr_plugins/canal/__init__.py:26](../python/fdmr_plugins/canal/__init__.py#L26) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/canal/__init__.py:27](../python/fdmr_plugins/canal/__init__.py#L27) | `INCH` | `0.0254` | unit: metres in an inch (exact) |
 | [python/fdmr_plugins/canal/__init__.py:30](../python/fdmr_plugins/canal/__init__.py#L30) | `SEGMENT_M` | `1000.0` | the longest channel a canal is cut into, so quality can change along it |
@@ -1716,6 +1718,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/mesh.py:461](../python/fdmr_plugins/fvcom/mesh.py#L461) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
 | [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:463](../python/fdmr_plugins/fvcom/mesh.py#L463) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/layers.py:37](../python/fdmr_plugins/layers.py#L37) | `SINGLE` | `(0.0, 1.0)` | the depth-averaged scheme: one layer, the whole depth |
 | [python/fdmr_plugins/open_network/__init__.py:67](../python/fdmr_plugins/open_network/__init__.py#L67) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
 | [python/fdmr_plugins/open_network/__init__.py:68](../python/fdmr_plugins/open_network/__init__.py#L68) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
 | [python/fdmr_plugins/open_network/rules.py:33](../python/fdmr_plugins/open_network/rules.py#L33) | `WEIR` | `0` |  |
@@ -1752,14 +1755,15 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/roms/mesh.py:34](../python/fdmr_plugins/roms/mesh.py#L34) | `MAX_EDGE` | `1.6` | cells: a longer edge bridges land (FDMR's choice: a cell's diagonal is 1.41) |
 | [python/fdmr_plugins/roms/mesh.py:35](../python/fdmr_plugins/roms/mesh.py#L35) | `MARGIN` | `0.5` | cells: grid points nearer the join than this are left out (FDMR's choice: no slivers) |
 | [python/fdmr_plugins/tidal_network/__init__.py:20](../python/fdmr_plugins/tidal_network/__init__.py#L20) | `MIN_START_SLOPE` | `1e-4` | the least bed slope a river's start takes its uniform flow down (FDMR's choice: where its bed rises or is level) |
-| [python/fdmr_plugins/transport/__init__.py:77](../python/fdmr_plugins/transport/__init__.py#L77) | `CELL_LENGTH` | `200.0` | The target cell length. Upwind's own dispersion, about u dx / 2, is DWR's lambda \|u\| at 500 m (#124). With fixed sources (#156), 200 m is within 0.8% of 50 m at every EC station; on the real sources, 0.9 to 2.5% above QUAL in the interior, and 100 m within 0.5% at six times the cost. 200 m stays the default. tools/validation/transport/README.md. |
-| [python/fdmr_plugins/transport/__init__.py:78](../python/fdmr_plugins/transport/__init__.py#L78) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
-| [python/fdmr_plugins/transport/__init__.py:79](../python/fdmr_plugins/transport/__init__.py#L79) | `MAX_SUBSTEPS` | `400` |  |
-| [python/fdmr_plugins/transport/__init__.py:80](../python/fdmr_plugins/transport/__init__.py#L80) | `MIN_VOLUME` | `1.0` | m3: a cell or pool with less is not divided by |
+| [python/fdmr_plugins/transport/__init__.py:90](../python/fdmr_plugins/transport/__init__.py#L90) | `CELL_LENGTH` | `200.0` | The target cell length. Upwind's own dispersion, about u dx / 2, is DWR's lambda \|u\| at 500 m (#124). With fixed sources (#156), 200 m is within 0.8% of 50 m at every EC station; on the real sources, 0.9 to 2.5% above QUAL in the interior, and 100 m within 0.5% at six times the cost. 200 m stays the default. tools/validation/transport/README.md. |
+| [python/fdmr_plugins/transport/__init__.py:91](../python/fdmr_plugins/transport/__init__.py#L91) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
+| [python/fdmr_plugins/transport/__init__.py:92](../python/fdmr_plugins/transport/__init__.py#L92) | `MAX_SUBSTEPS` | `400` |  |
+| [python/fdmr_plugins/transport/__init__.py:93](../python/fdmr_plugins/transport/__init__.py#L93) | `MIN_VOLUME` | `1.0` | m3: a cell or pool with less is not divided by |
 | [python/fdmr_plugins/transport/land.py:57](../python/fdmr_plugins/transport/land.py#L57) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
 | [python/fdmr_plugins/transport/land.py:134](../python/fdmr_plugins/transport/land.py#L134) | `ACRE_M2` | `4046.8564224` |  |
 | [python/fdmr_plugins/transport/land.py:135](../python/fdmr_plugins/transport/land.py#L135) | `YEAR_S` | `365.25 * 86_400.0` |  |
-| [python/fdmr_plugins/transport/state.py:58](../python/fdmr_plugins/transport/state.py#L58) | `CHUNK` | `4096` | records blended at a time, so no whole-run temporaries are made |
+| [python/fdmr_plugins/transport/reach.py:38](../python/fdmr_plugins/transport/reach.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_plugins/transport/state.py:71](../python/fdmr_plugins/transport/state.py#L71) | `CHUNK` | `4096` | records blended at a time, so no whole-run temporaries are made |
 | [python/fdmr_adapters/cdec.py:32](../python/fdmr_adapters/cdec.py#L32) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |
 | [python/fdmr_adapters/cdec.py:48](../python/fdmr_adapters/cdec.py#L48) | `MISSING` | `(-9999, -9998, -9997)` | CDEC's markers for a reading that is missing or not reported (seen live: -9999, and -9997 at the Tuolumne below La Grange, 26 Nov 2026). Flow sensors allow negative values (tidal channels run both ways), so the range check alone does not catch them. |
 | [python/fdmr_adapters/cdec_reports.py:38](../python/fdmr_adapters/cdec_reports.py#L38) | `INCH` | `25.4` | mm |
@@ -1805,8 +1809,6 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/usgs3dep.py:33](../python/fdmr_adapters/usgs3dep.py#L33) | `TILE` | `1000` | cells a side asked for at once: an image of 4481 x 3000 failed (HTTP 500, 30 Nov 2026), and so did some of 1500 x 1500 |
 | [python/fdmr_adapters/usgs3dep.py:34](../python/fdmr_adapters/usgs3dep.py#L34) | `NO_DATA` | `-9999.0` |  |
 | [crates/fdmr-compute/src/lib.rs:32](../crates/fdmr-compute/src/lib.rs#L32) | `MAX_DT` | `60.0` | Largest time step the engine takes, s. |
-| [crates/fdmr-compute/src/mesh/mod.rs:40](../crates/fdmr-compute/src/mesh/mod.rs#L40) | `MIN_DEPTH` | `0.1` | Water shallower than this, m, does not move parcels (dry or drying). |
-| [crates/fdmr-compute/src/network/pools.rs:98](../crates/fdmr-compute/src/network/pools.rs#L98) | `M_PER_DEG` | `111_195.0` | Metres per degree of latitude (mean Earth radius 6371 km). |
 | [crates/fdmr-compute/src/region.rs:62](../crates/fdmr-compute/src/region.rs#L62) | `EXCHANGE_S` | `300.0` | Reaches pass parcels to each other this often, s of model time. A parcel handed back waits at most this long at the join. |
 | [crates/fdmr-compute/src/region.rs:69](../crates/fdmr-compute/src/region.rs#L69) | `JOIN_NEAR_M` | `5000.0` | may enter it, m: the meshes meet node for node along their line, so only at its ends, where each draws its own coastline, is the crossing point off the other mesh (by up to a cell of the coarser one, under 4 km where a 3.9 km coastal grid meets a bay mesh). |
 | [crates/fdmr-format/src/lib.rs:11](../crates/fdmr-format/src/lib.rs#L11) | `VERSION_MAJOR` | `1` |  |
@@ -1827,24 +1829,18 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/layered.rs:63](../crates/fdmr-math/src/layered.rs#L63) | `RHO_AIR` | `1.2` | Air density, kg/m³, for the wind's stress (as `shallow2d`). |
 | [crates/fdmr-math/src/layered.rs:65](../crates/fdmr-math/src/layered.rs#L65) | `H_MIN` | `0.01` | The least thickness, m, at which a layer carries flow on a face. |
 | [crates/fdmr-math/src/layered.rs:68](../crates/fdmr-math/src/layered.rs#L68) | `MAX_SHARE` | `0.5` | The largest share of a cell-layer's water that entrainment or exchange may move in one step: they cannot overshoot (FDMR's choice). |
-| [crates/fdmr-math/src/saint_venant/flooded.rs:26](../crates/fdmr-math/src/saint_venant/flooded.rs#L26) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
-| [crates/fdmr-math/src/saint_venant/gate.rs:60](../crates/fdmr-math/src/saint_venant/gate.rs#L60) | `DEVICE_SETTINGS` | `8` | How many parameters each device takes when its settings are given. |
-| [crates/fdmr-math/src/saint_venant/mod.rs:231](../crates/fdmr-math/src/saint_venant/mod.rs#L231) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
-| [crates/fdmr-math/src/saint_venant/mod.rs:614](../crates/fdmr-math/src/saint_venant/mod.rs#L614) | `END_WEIGHT` | `0.25` | The weight of each end of a reach with a middle section, in its quadrature: FOURPT's three points, as DSM2's HYDRO sets them (hydrolib/check_fixed_hydro.f90, [dsm2](references.md#dsm2)). Without a middle section, a half at each end. |
-| [crates/fdmr-math/src/saint_venant/mod.rs:616](../crates/fdmr-math/src/saint_venant/mod.rs#L616) | `MID_WEIGHT` | `0.5` | The weight of a reach's middle, in the same quadrature ([dsm2](references.md#dsm2)). |
-| [crates/fdmr-math/src/saint_venant/tests.rs:11](../crates/fdmr-math/src/saint_venant/tests.rs#L11) | `WIDTH` | `50.0` |  |
-| [crates/fdmr-math/src/saint_venant/tests.rs:13](../crates/fdmr-math/src/saint_venant/tests.rs#L13) | `S0` | `1e-4` |  |
-| [crates/fdmr-math/src/saint_venant/tests.rs:14](../crates/fdmr-math/src/saint_venant/tests.rs#L14) | `LEN` | `10_000.0` |  |
 | [crates/fdmr-math/src/salinity.rs:10](../crates/fdmr-math/src/salinity.rs#L10) | `SEAWATER_SC` | `53_087.0` | Conductivity of standard seawater (salinity 35) at 25 °C, µS/cm. |
 | [crates/fdmr-math/src/shallow2d.rs:59](../crates/fdmr-math/src/shallow2d.rs#L59) | `RHO_AIR` | `1.2` | Air density, kg/m³, and water's, for the wind's stress. |
 | [crates/fdmr-math/src/shallow2d.rs:60](../crates/fdmr-math/src/shallow2d.rs#L60) | `RHO_WATER` | `1000.0` |  |
 | [crates/fdmr-math/src/shallow2d.rs:62](../crates/fdmr-math/src/shallow2d.rs#L62) | `H_MIN` | `0.01` | The least depth, m, at which a face carries flow. |
-| [crates/fdmr-math/src/shallow2d.rs:63](../crates/fdmr-math/src/shallow2d.rs#L63) | `COURANT` | `0.5` |  |
+| [crates/fdmr-math/src/shallow2d.rs:65](../crates/fdmr-math/src/shallow2d.rs#L65) | `COURANT` | `0.5` | The explicit step's Courant number by the fastest wave; the semi-implicit step's by the flow's own speed. |
+| [crates/fdmr-math/src/shallow2d.rs:69](../crates/fdmr-math/src/shallow2d.rs#L69) | `THETA` | `0.55` | The semi-implicit step's free surface is weighted this much at the step's end (Casulli and Cattani 1994, [casulli1994](references.md#casulli1994), take 0.5 to 1; above 0.5 damps the waves the step cannot follow). |
+| [crates/fdmr-math/src/shallow2d.rs:72](../crates/fdmr-math/src/shallow2d.rs#L72) | `WAVE_COURANT` | `5.0` | The semi-implicit step is held to this many cells' travel of the fastest wave, for accuracy: free of it, its stability is the flow's. |
 | [crates/fdmr-math/src/signal.rs:150](../crates/fdmr-math/src/signal.rs#L150) | `GODIN_HOURS` | `[24.0, 24.0, 25.0]` | Godin's three running means, h (Godin 1972, [godin1972](references.md#godin1972)). |
 | [crates/fdmr-math/src/visits.rs:27](../crates/fdmr-math/src/visits.rs#L27) | `AREAS` | `8` | How many areas a region can name. |
 | [crates/fdmr-math/src/visits.rs:139](../crates/fdmr-math/src/visits.rs#L139) | `PER_DECADE` | `24` | Log-spaced bins for the time scales' quantiles: `PER_DECADE` to a factor of ten from `BIN_FROM_S`, over six factors of ten (a minute to about two years), so each is placed to within about 10% (FDMR's). |
 | [crates/fdmr-math/src/visits.rs:141](../crates/fdmr-math/src/visits.rs#L141) | `BIN_FROM_S` | `60.0` |  |
-| [crates/fdmr-py/src/lib.rs:810](../crates/fdmr-py/src/lib.rs#L810) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
+| [crates/fdmr-py/src/lib.rs:840](../crates/fdmr-py/src/lib.rs#L840) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
 | [ui/src/compute/days.ts:23](../ui/src/compute/days.ts#L23) | `DAY` | `86_400` |  |
 | [ui/src/compute/days.ts:24](../ui/src/compute/days.ts#L24) | `SHOWN_S` | `6 * 3600` | s: the days fetched before the time shown is drawn reach this far past it (FDMR's choice) |
 | [ui/src/compute/days.ts:25](../ui/src/compute/days.ts#L25) | `BEHIND_S` | `3 * 3600` | s: days fetched ahead of need from this far before the time shown (FDMR's choice) |

@@ -2787,6 +2787,47 @@ url = "https://openlibrary.org/books/OL5981668M"
 checked = "Open Library edition record OL5981668M (author, publisher, place, year, pages; LCCN 66010695), 29 Nov 2026"
 note = "The broad-crested weir: flow critical over the crest, q = sqrt(g) (2H/3)^(3/2) (fdmr_math::shallow2d, a bank's crest; #125)."
 
+[boon1975]
+authors = "Boon, J. D."
+year = 1975
+title = "Tidal discharge asymmetry in a salt marsh drainage system"
+kind = "paper"
+in = "Limnology and Oceanography 20(1), 71-80"
+doi = "10.4319/lo.1975.20.1.0071"
+checked = "Crossref record of the DOI (title, author, journal, volume, issue, pages, year), 1 Dec 2026"
+note = "A marsh basin's tidal discharge from its hypsometry and the creek's level: fdmr_math::tidal_storage, a marsh or flat unit beside the Bay mesh (#134)."
+
+[casulli1990]
+authors = "Casulli, V."
+year = 1990
+title = "Semi-implicit finite difference methods for the two-dimensional shallow water equations"
+kind = "paper"
+in = "Journal of Computational Physics 86(1), 56-74"
+doi = "10.1016/0021-9991(90)90091-E"
+checked = "Crossref record of the DOI (title, author, journal, volume, issue, pages, year), 1 Dec 2026"
+note = "The free surface taken implicitly on a C grid, so the step is not held by the gravity wave: fdmr_math::shallow2d's semi-implicit step (#174)."
+
+[casulli1994]
+authors = "Casulli, V.; Cattani, E."
+year = 1994
+title = "Stability, accuracy and efficiency of a semi-implicit method for three-dimensional shallow water flow"
+kind = "paper"
+in = "Computers & Mathematics with Applications 27(4), 99-112"
+doi = "10.1016/0898-1221(94)90059-0"
+checked = "Crossref record of the DOI (title, authors, journal, volume, issue, pages, year), 1 Dec 2026"
+note = "The implicitness weight theta between 1/2 and 1: fdmr_math::shallow2d takes 0.55 (#174)."
+
+[patankar1980]
+authors = "Patankar, S. V."
+year = 1980
+title = "Numerical Heat Transfer and Fluid Flow"
+kind = "book"
+in = "Hemisphere Publishing, Washington, and McGraw-Hill, New York; 197 pp."
+isbn = "0-07-048740-5"
+url = "https://openlibrary.org/books/OL4423648M"
+checked = "Open Library edition record OL4423648M (author, publishers, places, year, pages, ISBN; LCCN 79028286), 1 Dec 2026"
+note = "Upwind differences taken implicitly keep every coefficient positive, so no new highs or lows: the transport block's flooded-area cells (fdmr_plugins.transport, #174)."
+
 [usace2025hecras]
 authors = "US Army Corps of Engineers, Hydrologic Engineering Center"
 year = 2025

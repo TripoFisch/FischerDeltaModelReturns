@@ -48,7 +48,7 @@ mod gate;
 mod section;
 
 pub use banded::Singular;
-pub use flooded::Flooded;
+pub use flooded::{Flooded, Layout};
 pub use gate::{Device, Gate, Law, Shape, Structure, DEVICE_SETTINGS};
 pub use section::{Basin, Props, Section, TableError};
 
@@ -134,6 +134,10 @@ pub trait Element: fmt::Debug {
     /// state with the converged unknowns (`own`) and the step's old values
     /// (`old`). Nothing, unless an element needs it.
     fn advance(&self, _own: &mut [f64], _old: &[f64], _dt: f64, _theta: f64, _params: &[f64]) {}
+    /// A flooded area's own, for what reads its cells (#174); none for the rest.
+    fn as_flooded(&self) -> Option<&Flooded> {
+        None
+    }
 }
 
 /// An opening between a node and a pool: flow `C sqrt(2 g |dh|)` driven by
@@ -767,6 +771,16 @@ impl Network {
     #[must_use]
     pub fn element_at_rest(&self, e: usize, level: f64) -> Vec<f64> {
         self.elements[e].at_rest(level)
+    }
+
+    /// Each flooded area's element index and the area, in element order (#174).
+    #[must_use]
+    pub fn flooded_areas(&self) -> Vec<(usize, &Flooded)> {
+        self.elements
+            .iter()
+            .enumerate()
+            .filter_map(|(e, el)| el.as_flooded().map(|f| (e, f)))
+            .collect()
     }
 
     /// Each element's unknowns, followed by the water it holds (m³), flattened.

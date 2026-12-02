@@ -276,6 +276,9 @@ export interface MeshGeometry {
    * estuary's bays (#197): their names, and for each triangle the number of its bay (1 for the
    * first, "0" for none). */
   mouth?: { name: string; inside: string; bays?: { names: string[]; of: string } };
+  /** Tidal marsh and flats beside the mesh (#134): each unit's mouth node, the reach about it it draws
+   * its water from (m), and its water (m³) against the mesh's level there (m, the mesh's datum). */
+  storage?: { name: string; node: number; reach_m: number; area_km2: number; prism_m3: number; levels: number[]; volumes: number[] }[];
 }
 
 /** The waves' surface Stokes drift on a mesh's open coast (`<reach>/waves.json`, #114). */

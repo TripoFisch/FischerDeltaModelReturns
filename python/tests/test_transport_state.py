@@ -88,10 +88,11 @@ def test_salt_from_the_sea_is_all_accounted_for_on_our_solvers_water():
     assert out.min() >= -1e-9 and out.max() <= 20_000.0 + 1e-6
 
 
-def test_a_flooded_block_is_refused_for_now():
+def test_a_flooded_block_without_its_cells_water_is_refused():
+    # A flooded area is carried cell by cell (#174, test_transport_flooded): its water is needed so.
     net, run, e, pts = solved()
     net.flooded = [object()]
-    with pytest.raises(ValueError, match="174"):
+    with pytest.raises(ValueError, match="cell by cell"):
         state.from_solver(net, run, e, pts)
 
 

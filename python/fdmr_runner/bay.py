@@ -1020,6 +1020,39 @@ def shore_types(region_dir: Path, coarse: mesh.Coarse, edges: dict) -> dict | No
     return mesh.shore_types(coarse, edges, lines, to_bank, float(esi.get("near_m", 300.0)))
 
 
+def storage_units(region_dir: Path, lon: np.ndarray, lat: np.ndarray, mean_level: np.ndarray,
+                  near_m: float = 1500.0) -> list[dict] | None:
+    """Tidal marsh and flats beside the mesh as the published geometry lists
+    them (#134; docs/format.md, `storage`), from the region's
+    marsh_storage.json (fdmr_runner.marsh_build), or None where it has none.
+    Each unit's mouth is the mesh's node nearest the one it was built on
+    (none within `near_m`: left out). Its table is put on the mesh's own
+    datum there: NOAA's mesh level is its model's own, so a level on NAVD88
+    is the mesh's mean level at the node over the hours published plus its
+    height over the station's mean sea level (NOAA's datums for the 1983-2001
+    epoch, against our hours' mean: a difference of epochs and of the
+    model's own bias, both under a decimetre at the Bay's stations' level
+    checks)."""
+    p = Path(region_dir) / "marsh_storage.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text(encoding="utf-8"))
+    kx = 111_000.0 * np.cos(np.radians(np.asarray(lat, dtype=float)))
+    out = []
+    for area in d.get("areas", []):
+        for k, u in enumerate(area.get("units", [])):
+            ulon, ulat = u["mouth"]
+            dist = np.hypot((np.asarray(lon) - ulon) * kx, (np.asarray(lat) - ulat) * 111_000.0)
+            node = int(np.argmin(dist))
+            if dist[node] > near_m or not np.isfinite(mean_level[node]):
+                continue
+            shift = float(mean_level[node]) - float(area["msl_m"])
+            out.append({"name": f"{area['osm']}#{k}", "node": node, "reach_m": d.get("reach_m", 500.0),
+                        "area_km2": u["area_km2"], "prism_m3": u["prism_m3"],
+                        "levels": [round(v + shift, 3) for v in u["levels"]], "volumes": u["volumes"]})
+    return out
+
+
 def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours: dict[int, Path | dict], now: int, latest: int, out_root: Path,
             keep: int = 3, extras: dict | None = None, store_path: str | None = None) -> Path:
     import fdmr_py
@@ -1040,7 +1073,15 @@ def publish(cfg: dict, region_dir: Path, coarse: mesh.Coarse, edges: dict, hours
 
     mouth = mouth_areas(region_dir, coarse.lon, coarse.lat, coarse.x, coarse.y, coarse.tri)
     extras = {**(extras or {}), **({"shores": len(shores["edges"])} if shores and shores["edges"] else {})}
-    (pub / "geometry" / f"{reach}.json").write_text(json.dumps(mesh.geometry(coarse, reach, edges, k, shores, mouth), separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    # Tidal marsh and flats beside the mesh (#134), on the mesh's datum at each mouth.
+    levels = np.array([np.asarray(d["level"], dtype=float) for d in data.values() if "level" in d])
+    storage = storage_units(region_dir, coarse.lon, coarse.lat, np.nanmean(levels, axis=0)) if len(levels) else None
+    if storage:
+        extras["storage_units"] = len(storage)
+    geom = mesh.geometry(coarse, reach, edges, k, shores, mouth)
+    if storage:
+        geom["storage"] = storage
+    (pub / "geometry" / f"{reach}.json").write_text(json.dumps(geom, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     start, end = min(data), max(data) + HOUR
     days, layered_days = fields.write_days(data, reach, pub / reach, start, end, depth=np.asarray(coarse.depth, dtype=np.float32))
     view_days = fields.write_views(data, reach, pub / reach, start, end) if cfg.get("views") else []

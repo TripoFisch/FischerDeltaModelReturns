@@ -60,7 +60,49 @@ const RHO_AIR: f64 = 1.2;
 const RHO_WATER: f64 = 1000.0;
 /// The least depth, m, at which a face carries flow.
 const H_MIN: f64 = 0.01;
+/// The explicit step's Courant number by the fastest wave; the
+/// semi-implicit step's by the flow's own speed.
 const COURANT: f64 = 0.5;
+/// The semi-implicit step's free surface is weighted this much at the
+/// step's end (Casulli and Cattani 1994, ref:casulli1994, take 0.5 to 1;
+/// above 0.5 damps the waves the step cannot follow).
+const THETA: f64 = 0.55;
+/// The semi-implicit step is held to this many cells' travel of the
+/// fastest wave, for accuracy: free of it, its stability is the flow's.
+const WAVE_COURANT: f64 = 5.0;
+
+/// How a basin's step takes its free surface (#174).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Scheme {
+    /// Semi-implicit (Casulli 1990, ref:casulli1990): the step is held by
+    /// the flow's speed, not the gravity wave's, so deep or still water
+    /// takes long steps.
+    #[default]
+    SemiImplicit,
+    /// Explicit, held to a Courant number of 0.5 by the fastest wave: the
+    /// scheme as #121 built it, kept to compare.
+    Explicit,
+}
+
+/// The parts of a basin's grid that can hold or pass water (`Grid::active`).
+struct Active {
+    /// Its cells with a bed.
+    cells: Vec<usize>,
+    /// Its interior x and y faces between two cells with a bed: (face, west
+    /// or south cell, east or north cell).
+    u: Vec<(usize, usize, usize)>,
+    v: Vec<(usize, usize, usize)>,
+    /// Its breaches' faces: (x face, face, sign into the basin, cell).
+    breach: Vec<(bool, usize, f64, usize)>,
+}
+
+/// An interior face's momentum but for the level's slope (`momentum_parts`).
+struct Parts {
+    vel: f64,
+    advect: f64,
+    stress: f64,
+    resist: f64,
+}
 
 /// Which side of a cell a breach face is on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -90,6 +132,8 @@ pub struct Grid {
     /// takes up of each substance belongs with it too, in the block's
     /// descriptor (docs/contract.md, flooded areas), for the uptake laws to come.
     pub vegetation: Vec<Vegetation>,
+    /// How its free surface is stepped.
+    pub scheme: Scheme,
 }
 
 /// A vegetation type, such as a submerged weed or a tule marsh.
@@ -165,11 +209,17 @@ pub enum Inflow {
     FluxAt(f64, f64),
 }
 
-/// Each breach's flow into the basin over an `advance`, m³/s: its mean, and at the end.
+/// Each breach's flow into the basin over an `advance`, m³/s: its mean, and
+/// at the end; and the water each face passed, m³, east or north: the x
+/// faces (`(nx + 1) * ny`, row by row) and then the y faces (`nx * (ny + 1)`),
+/// so a cell's water changes by exactly what its four faces passed (#174).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Flows {
     pub mean: Vec<f64>,
     pub end: Vec<f64>,
+    pub faces: Vec<f64>,
+    /// The basin's own steps the advance took.
+    pub substeps: usize,
 }
 
 /// The water: levels at cells, velocities on x faces (`(nx + 1) * ny`) and y faces (`nx * (ny + 1)`).
@@ -302,9 +352,70 @@ impl Grid {
             .sum()
     }
 
+    /// A breach face's index on its own grid (x faces first, then y faces,
+    /// as `Flows::faces` counts them, less the x faces for a y face), whether
+    /// it is an x face, and its sign into the basin.
+    #[must_use]
+    pub fn breach_face_of(&self, c: usize, s: Side) -> (bool, usize, f64) {
+        self.breach_face(c, s)
+    }
+
+    /// The cells with a bed, the interior faces between two of them, and the
+    /// breaches' faces.
+    fn active(&self, breaches: &[Breach]) -> Active {
+        let (nx, ny) = (self.nx, self.ny);
+        let cells = (0..self.bed.len()).filter(|&c| self.wet(c)).collect();
+        let breach: Vec<(bool, usize, f64, usize)> = breaches
+            .iter()
+            .flat_map(|b| b.faces.iter())
+            .map(|&(c, s)| {
+                let (is_u, k, into) = self.breach_face(c, s);
+                (is_u, k, into, c)
+            })
+            .collect();
+        let on_breach =
+            |is_u: bool, k: usize| breach.iter().any(|&(bu, bk, ..)| bu == is_u && bk == k);
+        let mut u = Vec::new();
+        for j in 0..ny {
+            for i in 1..nx {
+                let (l, r) = (self.cell(i - 1, j), self.cell(i, j));
+                if self.wet(l) && self.wet(r) && !on_breach(true, j * (nx + 1) + i) {
+                    u.push((j * (nx + 1) + i, l, r));
+                }
+            }
+        }
+        let mut v = Vec::new();
+        for j in 1..ny {
+            for i in 0..nx {
+                let (l, r) = (self.cell(i, j - 1), self.cell(i, j));
+                if self.wet(l) && self.wet(r) && !on_breach(false, j * nx + i) {
+                    v.push((j * nx + i, l, r));
+                }
+            }
+        }
+        Active {
+            cells,
+            u,
+            v,
+            breach,
+        }
+    }
+
+    fn breach_face(&self, c: usize, s: Side) -> (bool, usize, f64) {
+        let nx = self.nx;
+        let (i, j) = (c % nx, c / nx);
+        match s {
+            Side::West => (true, j * (nx + 1) + i, 1.0),
+            Side::East => (true, j * (nx + 1) + i + 1, -1.0),
+            Side::South => (false, j * nx + i, 1.0),
+            Side::North => (false, (j + 1) * nx + i, -1.0),
+        }
+    }
+
     /// Advance the water by `dt` s with each breach given `inflows` and a
-    /// wind of `wind` (east and north at 10 m, m/s); the mean flow into the
-    /// basin through each breach over the time, and at its end, m³/s.
+    /// wind of `wind` (east and north at 10 m, m/s): the mean flow into the
+    /// basin through each breach over the time, and at its end, m³/s, and the
+    /// water each face passed (`Flows::faces`).
     #[allow(clippy::too_many_lines, clippy::needless_range_loop)]
     pub fn advance(
         &self,
@@ -317,174 +428,72 @@ impl Grid {
         let (nx, ny, dx) = (self.nx, self.ny, self.dx);
         let mut through = vec![0.0; breaches.len()];
         let mut last = vec![0.0; breaches.len()];
+        let n_u = (nx + 1) * ny;
+        let mut passed = vec![0.0; n_u + nx * (ny + 1)];
         if self.idle(w, breaches, inflows) {
             // Ground behind its banks, dry, with the water outside below them:
             // nothing moves, and it costs nothing.
             return Flows {
                 mean: through,
                 end: last,
+                faces: passed,
+                substeps: 0,
             };
         }
         let mut t = 0.0;
-        // A breach face's index on its own grid, and its sign into the basin.
-        let face = |c: usize, s: Side| -> (bool, usize, f64) {
-            let (i, j) = (c % nx, c / nx);
-            match s {
-                Side::West => (true, j * (nx + 1) + i, 1.0),
-                Side::East => (true, j * (nx + 1) + i + 1, -1.0),
-                Side::South => (false, j * nx + i, 1.0),
-                Side::North => (false, (j + 1) * nx + i, -1.0),
-            }
-        };
+        let mut substeps = 0;
+        // The cells that can hold water and the faces that can pass it: the
+        // rest of the grid is land and is never visited (a basin's grid is
+        // mostly land about a long outline).
+        let act = self.active(breaches);
         let speed = (wind.0 * wind.0 + wind.1 * wind.1).sqrt();
         let cd = (0.8 + 0.065 * speed) * 1e-3; // Wu (1982)
         let tau = (RHO_AIR * cd * speed * wind.0, RHO_AIR * cd * speed * wind.1);
+        // The deepest water a breach's level outside would stand over its
+        // cells: the wave that comes in over dry ground is as fast as that.
+        let outside_depth = breaches
+            .iter()
+            .zip(inflows)
+            .filter_map(|(b, inflow)| match *inflow {
+                Inflow::Level(a, z) => Some(
+                    b.faces
+                        .iter()
+                        .map(|&(c, _)| self.bed[c].map_or(0.0, |bed| a.max(z) - bed))
+                        .fold(0.0, f64::max),
+                ),
+                _ => None,
+            })
+            .fold(0.0, f64::max);
         while t < dt - 1e-9 {
             let hmax = (0..self.bed.len())
                 .map(|c| self.depth(w, c))
-                .fold(H_MIN, f64::max);
+                .fold(H_MIN, f64::max)
+                .max(outside_depth);
             let umax = w.u.iter().chain(&w.v).fold(0.0_f64, |m, x| m.max(x.abs()));
-            let step = (COURANT * dx / ((G * hmax).sqrt() + umax)).min(dt - t);
+            let wave = (G * hmax).sqrt();
+            let step = match self.scheme {
+                Scheme::Explicit => COURANT * dx / (wave + umax),
+                // The free surface is implicit: no gravity wave holds the
+                // step, only the flow's own speed (its momentum is carried
+                // explicitly) and, for accuracy, a few cells' travel of the
+                // wave.
+                Scheme::SemiImplicit => {
+                    (COURANT * dx / umax.max(1e-9)).min(WAVE_COURANT * dx / wave)
+                }
+            }
+            .min(dt - t);
             let frac = (t + 0.5 * step) / dt;
-            // 1. Momentum on interior faces.
-            let (u_old, v_old) = (w.u.clone(), w.v.clone());
-            for j in 0..ny {
-                for i in 1..nx {
-                    let (l, r) = (self.cell(i - 1, j), self.cell(i, j));
-                    let k = j * (nx + 1) + i;
-                    w.u[k] = self.momentum(w, &u_old, &v_old, l, r, k, true, step, tau);
+            // 1-3. Every face's flow over the step (m³/s, east and north),
+            // the velocities set to match.
+            let (mut fu, mut fv) = match self.scheme {
+                Scheme::Explicit => self.explicit_fluxes(w, step, frac, breaches, inflows, tau),
+                Scheme::SemiImplicit => {
+                    self.semi_implicit_fluxes(w, &act, step, frac, breaches, inflows, tau)
                 }
-            }
-            for j in 1..ny {
-                for i in 0..nx {
-                    let (l, r) = (self.cell(i, j - 1), self.cell(i, j));
-                    let k = j * nx + i;
-                    w.v[k] = self.momentum(w, &u_old, &v_old, l, r, k, false, step, tau);
-                }
-            }
-            // 2. Breach faces: a level outside drives its face as an interior
-            // face would; a flux is shared by depth. A bank's faces pass
-            // their weir flow, or their share of a flux, directly (`bank`).
-            let mut bank: Vec<(bool, usize, f64)> = Vec::new();
-            for (b, inflow) in breaches.iter().zip(inflows) {
-                if b.on_bank() {
-                    let flows = self.bank_flows(w, b, *inflow, frac, step);
-                    for (&(c, s), q) in b.faces.iter().zip(flows) {
-                        let (is_u, k, into) = face(c, s);
-                        let vel = into * q / (self.depth(w, c).max(H_MIN) * dx);
-                        if is_u {
-                            w.u[k] = vel;
-                        } else {
-                            w.v[k] = vel;
-                        }
-                        bank.push((is_u, k, into * q));
-                    }
-                    continue;
-                }
-                let shares = self.shares(w, b);
-                for (&(c, s), share) in b.faces.iter().zip(&shares) {
-                    let (is_u, k, into) = face(c, s);
-                    let h = self.depth(w, c);
-                    let vel = match *inflow {
-                        Inflow::Level(a, z) => {
-                            let outside = a + (z - a) * frac;
-                            let hf =
-                                (outside.max(w.eta[c]) - self.bed[c].unwrap_or(outside)).max(0.0);
-                            if hf < H_MIN {
-                                0.0
-                            } else {
-                                let prev = if is_u { u_old[k] } else { v_old[k] } * into;
-                                let n = self.manning[c];
-                                let fric = G * n * n * prev.abs() / hf.powf(4.0 / 3.0);
-                                (prev + step * G * (outside - w.eta[c]) / dx) / (1.0 + step * fric)
-                            }
-                        }
-                        Inflow::Flux(q) | Inflow::FluxAt(q, _) => {
-                            if h < H_MIN {
-                                0.0
-                            } else {
-                                q * share / (h * dx)
-                            }
-                        }
-                    };
-                    let vel = vel * into;
-                    if is_u {
-                        w.u[k] = vel;
-                    } else {
-                        w.v[k] = vel;
-                    }
-                }
-            }
-            // 3. Fluxes through every face (m³/s), upwind depth; a breach's
-            // inflow takes the outside's depth.
-            let mut fu = vec![0.0; w.u.len()];
-            let mut fv = vec![0.0; w.v.len()];
-            let mut outside_h: Vec<(bool, usize, f64)> = Vec::new();
-            for (b, inflow) in breaches.iter().zip(inflows) {
-                if b.on_bank() {
-                    continue;
-                }
-                for &(c, s) in &b.faces {
-                    let (is_u, k, into) = face(c, s);
-                    let vel = if is_u { w.u[k] } else { w.v[k] } * into;
-                    let h_in = self.depth(w, c);
-                    let h_face = match *inflow {
-                        Inflow::Level(a, z) if vel > 0.0 => {
-                            (a + (z - a) * frac - self.bed[c].unwrap_or(0.0)).max(h_in)
-                        }
-                        _ => h_in,
-                    };
-                    outside_h.push((is_u, k, h_face));
-                }
-            }
-            for j in 0..ny {
-                for i in 0..=nx {
-                    let k = j * (nx + 1) + i;
-                    if i > 0 && i < nx {
-                        let (l, r) = (self.cell(i - 1, j), self.cell(i, j));
-                        let h = if w.u[k] > 0.0 {
-                            self.depth(w, l)
-                        } else {
-                            self.depth(w, r)
-                        };
-                        fu[k] = w.u[k] * h * dx;
-                    }
-                }
-            }
-            for j in 0..=ny {
-                for i in 0..nx {
-                    let k = j * nx + i;
-                    if j > 0 && j < ny {
-                        let (l, r) = (self.cell(i, j - 1), self.cell(i, j));
-                        let h = if w.v[k] > 0.0 {
-                            self.depth(w, l)
-                        } else {
-                            self.depth(w, r)
-                        };
-                        fv[k] = w.v[k] * h * dx;
-                    }
-                }
-            }
-            for &(is_u, k, h) in &outside_h {
-                if is_u {
-                    fu[k] = w.u[k] * h * dx;
-                } else {
-                    fv[k] = w.v[k] * h * dx;
-                }
-            }
-            for &(is_u, k, f) in &bank {
-                if is_u {
-                    fu[k] = f;
-                } else {
-                    fv[k] = f;
-                }
-            }
+            };
             // 4. No cell gives more than it holds: scale its outflows down.
             let mut scale = vec![1.0; self.bed.len()];
-            for c in 0..self.bed.len() {
-                if !self.wet(c) {
-                    continue;
-                }
+            for &c in &act.cells {
                 let (i, j) = (c % nx, c / nx);
                 let out = fu[j * (nx + 1) + i].min(0.0).abs()
                     + fu[j * (nx + 1) + i + 1].max(0.0)
@@ -495,37 +504,20 @@ impl Grid {
                     scale[c] = held / (out * step);
                 }
             }
-            for j in 0..ny {
-                for i in 0..=nx {
-                    let k = j * (nx + 1) + i;
-                    let from = if fu[k] > 0.0 {
-                        i.checked_sub(1)
-                    } else {
-                        (i < nx).then_some(i)
-                    };
-                    if let Some(fi) = from {
-                        fu[k] *= scale[self.cell(fi, j)];
-                    }
-                }
+            for &(k, l, r) in &act.u {
+                fu[k] *= scale[if fu[k] > 0.0 { l } else { r }];
             }
-            for j in 0..=ny {
-                for i in 0..nx {
-                    let k = j * nx + i;
-                    let from = if fv[k] > 0.0 {
-                        j.checked_sub(1)
-                    } else {
-                        (j < ny).then_some(j)
-                    };
-                    if let Some(fj) = from {
-                        fv[k] *= scale[self.cell(i, fj)];
-                    }
+            for &(k, l, r) in &act.v {
+                fv[k] *= scale[if fv[k] > 0.0 { l } else { r }];
+            }
+            for &(is_u, k, into, c) in &act.breach {
+                let f = if is_u { &mut fu[k] } else { &mut fv[k] };
+                if into * *f < 0.0 {
+                    *f *= scale[c]; // out of the basin, from its cell
                 }
             }
             // 5. Levels.
-            for c in 0..self.bed.len() {
-                if !self.wet(c) {
-                    continue;
-                }
+            for &c in &act.cells {
                 let (i, j) = (c % nx, c / nx);
                 let net = fu[j * (nx + 1) + i] - fu[j * (nx + 1) + i + 1] + fv[j * nx + i]
                     - fv[(j + 1) * nx + i];
@@ -534,18 +526,476 @@ impl Grid {
             last.fill(0.0);
             for (bi, b) in breaches.iter().enumerate() {
                 for &(c, s) in &b.faces {
-                    let (is_u, k, into) = face(c, s);
+                    let (is_u, k, into) = self.breach_face(c, s);
                     let f = into * if is_u { fu[k] } else { fv[k] };
                     through[bi] += step * f;
                     last[bi] += f;
                 }
             }
+            for &(k, ..) in &act.u {
+                passed[k] += step * fu[k];
+            }
+            for &(k, ..) in &act.v {
+                passed[n_u + k] += step * fv[k];
+            }
+            for &(is_u, k, ..) in &act.breach {
+                if is_u {
+                    passed[k] += step * fu[k];
+                } else {
+                    passed[n_u + k] += step * fv[k];
+                }
+            }
             t += step;
+            substeps += 1;
         }
         Flows {
             mean: through.iter().map(|v| v / dt).collect(),
             end: last,
+            faces: passed,
+            substeps,
         }
+    }
+
+    /// One explicit step's face flows (m³/s): momentum on the interior
+    /// faces, then the breaches', then each face's flow at its upwind depth.
+    #[allow(clippy::too_many_lines, clippy::needless_range_loop)]
+    fn explicit_fluxes(
+        &self,
+        w: &mut Water,
+        step: f64,
+        frac: f64,
+        breaches: &[Breach],
+        inflows: &[Inflow],
+        tau: (f64, f64),
+    ) -> (Vec<f64>, Vec<f64>) {
+        let (nx, ny, dx) = (self.nx, self.ny, self.dx);
+        // 1. Momentum on interior faces.
+        let (u_old, v_old) = (w.u.clone(), w.v.clone());
+        for j in 0..ny {
+            for i in 1..nx {
+                let (l, r) = (self.cell(i - 1, j), self.cell(i, j));
+                let k = j * (nx + 1) + i;
+                w.u[k] = self.momentum(w, &u_old, &v_old, l, r, k, true, step, tau);
+            }
+        }
+        for j in 1..ny {
+            for i in 0..nx {
+                let (l, r) = (self.cell(i, j - 1), self.cell(i, j));
+                let k = j * nx + i;
+                w.v[k] = self.momentum(w, &u_old, &v_old, l, r, k, false, step, tau);
+            }
+        }
+        // 2. Breach faces: a level outside drives its face as an interior
+        // face would; a flux is shared by depth. A bank's faces pass
+        // their weir flow, or their share of a flux, directly (`bank`).
+        let mut bank: Vec<(bool, usize, f64)> = Vec::new();
+        for (b, inflow) in breaches.iter().zip(inflows) {
+            if b.on_bank() {
+                let flows = self.bank_flows(w, b, *inflow, frac, step);
+                for (&(c, s), q) in b.faces.iter().zip(flows) {
+                    let (is_u, k, into) = self.breach_face(c, s);
+                    let vel = into * q / (self.depth(w, c).max(H_MIN) * dx);
+                    if is_u {
+                        w.u[k] = vel;
+                    } else {
+                        w.v[k] = vel;
+                    }
+                    bank.push((is_u, k, into * q));
+                }
+                continue;
+            }
+            let shares = self.shares(w, b);
+            for (&(c, s), share) in b.faces.iter().zip(&shares) {
+                let (is_u, k, into) = self.breach_face(c, s);
+                let h = self.depth(w, c);
+                let vel = match *inflow {
+                    Inflow::Level(a, z) => {
+                        let outside = a + (z - a) * frac;
+                        let hf = (outside.max(w.eta[c]) - self.bed[c].unwrap_or(outside)).max(0.0);
+                        if hf < H_MIN {
+                            0.0
+                        } else {
+                            let prev = if is_u { u_old[k] } else { v_old[k] } * into;
+                            let n = self.manning[c];
+                            let fric = G * n * n * prev.abs() / hf.powf(4.0 / 3.0);
+                            (prev + step * G * (outside - w.eta[c]) / dx) / (1.0 + step * fric)
+                        }
+                    }
+                    Inflow::Flux(q) | Inflow::FluxAt(q, _) => {
+                        if h < H_MIN {
+                            0.0
+                        } else {
+                            q * share / (h * dx)
+                        }
+                    }
+                };
+                let vel = vel * into;
+                if is_u {
+                    w.u[k] = vel;
+                } else {
+                    w.v[k] = vel;
+                }
+            }
+        }
+        // 3. Fluxes through every face (m³/s), upwind depth; a breach's
+        // inflow takes the outside's depth.
+        let mut fu = vec![0.0; w.u.len()];
+        let mut fv = vec![0.0; w.v.len()];
+        let mut outside_h: Vec<(bool, usize, f64)> = Vec::new();
+        for (b, inflow) in breaches.iter().zip(inflows) {
+            if b.on_bank() {
+                continue;
+            }
+            for &(c, s) in &b.faces {
+                let (is_u, k, into) = self.breach_face(c, s);
+                let vel = if is_u { w.u[k] } else { w.v[k] } * into;
+                let h_in = self.depth(w, c);
+                let h_face = match *inflow {
+                    Inflow::Level(a, z) if vel > 0.0 => {
+                        (a + (z - a) * frac - self.bed[c].unwrap_or(0.0)).max(h_in)
+                    }
+                    _ => h_in,
+                };
+                outside_h.push((is_u, k, h_face));
+            }
+        }
+        for j in 0..ny {
+            for i in 1..nx {
+                let k = j * (nx + 1) + i;
+                let (l, r) = (self.cell(i - 1, j), self.cell(i, j));
+                let h = if w.u[k] > 0.0 {
+                    self.depth(w, l)
+                } else {
+                    self.depth(w, r)
+                };
+                fu[k] = w.u[k] * h * dx;
+            }
+        }
+        for j in 1..ny {
+            for i in 0..nx {
+                let k = j * nx + i;
+                let (l, r) = (self.cell(i, j - 1), self.cell(i, j));
+                let h = if w.v[k] > 0.0 {
+                    self.depth(w, l)
+                } else {
+                    self.depth(w, r)
+                };
+                fv[k] = w.v[k] * h * dx;
+            }
+        }
+        for &(is_u, k, h) in &outside_h {
+            if is_u {
+                fu[k] = w.u[k] * h * dx;
+            } else {
+                fv[k] = w.v[k] * h * dx;
+            }
+        }
+        for &(is_u, k, f) in &bank {
+            if is_u {
+                fu[k] = f;
+            } else {
+                fv[k] = f;
+            }
+        }
+        (fu, fv)
+    }
+
+    /// One semi-implicit step's face flows (m³/s): the free surface taken at
+    /// the step's end, weighted `THETA`, as Casulli (1990,
+    /// ref:casulli1990) takes it. Each interior face's velocity is its
+    /// explicit part (advection, the wind, the old level's share of the
+    /// slope, friction and drag taken implicitly) less the new levels'
+    /// slope, `u = F - a (eta_r - eta_l)`; its flow is that times the
+    /// upwind depth at the step's start. Put into each cell's continuity,
+    /// the new levels solve one symmetric, positive definite system,
+    /// solved by conjugate gradients (`solve_levels`). A bank's weir flow
+    /// is taken implicitly too, about the cell's old level: its slope is the
+    /// steeper of the weir law's and of the secant to the level outside, so
+    /// a cell alone never passes the level outside. A breach given a flux
+    /// passes it as the explicit step does.
+    #[allow(
+        clippy::too_many_lines,
+        clippy::needless_range_loop,
+        clippy::too_many_arguments,
+        clippy::items_after_statements
+    )]
+    fn semi_implicit_fluxes(
+        &self,
+        w: &mut Water,
+        act: &Active,
+        step: f64,
+        frac: f64,
+        breaches: &[Breach],
+        inflows: &[Inflow],
+        tau: (f64, f64),
+    ) -> (Vec<f64>, Vec<f64>) {
+        let dx = self.dx;
+        let n = self.bed.len();
+        let (u_old, v_old) = (w.u.clone(), w.v.clone());
+        // The system: per cell its diagonal and right side; off the diagonal
+        // each active interior face's coupling `step c`.
+        let mut diag = vec![0.0; n];
+        let mut rhs = vec![0.0; n];
+        for &c in &act.cells {
+            diag[c] = dx * dx;
+            rhs[c] = dx * dx * w.eta[c];
+        }
+        let mut couple: Vec<(usize, usize, f64)> = Vec::new();
+        let mut interior =
+            |is_u: bool, l: usize, r: usize, k: usize, rhs: &mut [f64], diag: &mut [f64]| {
+                let Some(p) = self.momentum_parts(w, &u_old, &v_old, l, r, k, is_u, tau) else {
+                    return (0.0, 0.0, 0.0);
+                };
+                let den = 1.0 + step * p.resist;
+                let slope = (w.eta[r] - w.eta[l]) / dx;
+                let f = (p.vel + step * (-p.advect + p.stress - G * (1.0 - THETA) * slope)) / den;
+                let a = G * THETA * step / (dx * den);
+                let h = if f > 0.0 {
+                    self.depth(w, l)
+                } else if f < 0.0 {
+                    self.depth(w, r)
+                } else {
+                    self.depth(w, l).max(self.depth(w, r))
+                };
+                let (flux, c) = (dx * h * f, dx * h * a);
+                rhs[l] -= step * flux;
+                rhs[r] += step * flux;
+                if c > 0.0 {
+                    diag[l] += step * c;
+                    diag[r] += step * c;
+                    couple.push((l, r, step * c));
+                }
+                (f, a, h)
+            };
+        // Per interior face: its explicit velocity F, a, and the upwind depth.
+        let star_u: Vec<(f64, f64, f64)> = act
+            .u
+            .iter()
+            .map(|&(k, l, r)| interior(true, l, r, k, &mut rhs, &mut diag))
+            .collect();
+        let star_v: Vec<(f64, f64, f64)> = act
+            .v
+            .iter()
+            .map(|&(k, l, r)| interior(false, l, r, k, &mut rhs, &mut diag))
+            .collect();
+        // Breach faces. Each is (is_u, face, into, cell, how): its flow into
+        // the cell is `q0 - s (eta_new - eta_old)` (a bank's weir), or
+        // `star + c (outside - eta_new)` (an opening on a level), or fixed.
+        enum Way {
+            Fixed(f64),
+            Weir {
+                q0: f64,
+                s: f64,
+                old: f64,
+            },
+            Open {
+                star: f64,
+                c: f64,
+                h: f64,
+                f: f64,
+                a: f64,
+                outside: f64,
+            },
+        }
+        let mut ways: Vec<(bool, usize, f64, usize, Way)> = Vec::new();
+        for (b, inflow) in breaches.iter().zip(inflows) {
+            if b.on_bank() {
+                let given = match *inflow {
+                    Inflow::Level(..) => None,
+                    _ => Some(self.bank_flows(w, b, *inflow, frac, step)),
+                };
+                for (f, &(c, s)) in b.faces.iter().enumerate() {
+                    let (is_u, k, into) = self.breach_face(c, s);
+                    let way = if let Some(g) = &given {
+                        Way::Fixed(g[f])
+                    } else {
+                        let Inflow::Level(lo, hi) = *inflow else {
+                            unreachable!()
+                        };
+                        let outside = lo + (hi - lo) * frac;
+                        let sill = self.sill(b, f);
+                        let q0 = dx * weir_flow(outside, w.eta[c], sill);
+                        let eps = 1e-4;
+                        let d = (q0 - dx * weir_flow(outside, w.eta[c] + eps, sill)) / eps;
+                        let gap = outside - w.eta[c];
+                        let secant = if gap.abs() > 1e-12 { q0 / gap } else { 0.0 };
+                        // While the weir runs free over the whole step (the low side
+                        // below two thirds of the head), the weir's own slope; once
+                        // it may drown, the secant to the level outside too, so the
+                        // cell cannot pass that level.
+                        let moved = q0.abs() * step / (dx * dx);
+                        let free = if gap > 0.0 {
+                            w.eta[c] + moved <= sill + 2.0 * (outside - sill) / 3.0
+                        } else {
+                            outside <= sill || w.eta[c] - moved >= sill + 1.5 * (outside - sill)
+                        };
+                        let s_max = 100.0 * dx * dx / step;
+                        Way::Weir {
+                            q0,
+                            s: if free { d } else { d.max(secant) }.clamp(0.0, s_max),
+                            old: w.eta[c],
+                        }
+                    };
+                    ways.push((is_u, k, into, c, way));
+                }
+                continue;
+            }
+            let shares = self.shares(w, b);
+            for (&(c, s), share) in b.faces.iter().zip(&shares) {
+                let (is_u, k, into) = self.breach_face(c, s);
+                let h_in = self.depth(w, c);
+                let way = match *inflow {
+                    Inflow::Level(lo, hi) => {
+                        let outside = lo + (hi - lo) * frac;
+                        let bed = self.bed[c].unwrap_or(outside);
+                        let hf = (outside.max(w.eta[c]) - bed).max(0.0);
+                        if hf < H_MIN {
+                            Way::Fixed(0.0)
+                        } else {
+                            let prev = if is_u { u_old[k] } else { v_old[k] } * into;
+                            let nn = self.manning[c];
+                            let den = 1.0 + step * G * nn * nn * prev.abs() / hf.powf(4.0 / 3.0);
+                            let f =
+                                (prev + step * G * (1.0 - THETA) * (outside - w.eta[c]) / dx) / den;
+                            let a = G * THETA * step / (dx * den);
+                            // Into the basin it takes the outside's depth, out of it the cell's.
+                            let h = if f + a * (outside - w.eta[c]) > 0.0 {
+                                (outside - bed).max(h_in)
+                            } else {
+                                h_in
+                            };
+                            Way::Open {
+                                star: dx * h * (f + a * outside),
+                                c: dx * h * a,
+                                h,
+                                f,
+                                a,
+                                outside,
+                            }
+                        }
+                    }
+                    Inflow::Flux(q) | Inflow::FluxAt(q, _) => {
+                        Way::Fixed(if h_in < H_MIN { 0.0 } else { q * share })
+                    }
+                };
+                ways.push((is_u, k, into, c, way));
+            }
+        }
+        for (_, _, _, c, way) in &ways {
+            match *way {
+                Way::Fixed(q) => rhs[*c] += step * q,
+                Way::Weir { q0, s, old } => {
+                    diag[*c] += step * s;
+                    rhs[*c] += step * (q0 + s * old);
+                }
+                Way::Open { star, c: cc, .. } => {
+                    diag[*c] += step * cc;
+                    rhs[*c] += step * star;
+                }
+            }
+        }
+        let eta = self.solve_levels(&diag, &couple, &rhs, &w.eta);
+        // The faces' flows at the new levels.
+        let mut fu = vec![0.0; w.u.len()];
+        let mut fv = vec![0.0; w.v.len()];
+        for (&(k, l, r), &(f, a, h)) in act.u.iter().zip(&star_u) {
+            w.u[k] = f - a * (eta[r] - eta[l]);
+            fu[k] = dx * h * w.u[k];
+        }
+        for (&(k, l, r), &(f, a, h)) in act.v.iter().zip(&star_v) {
+            w.v[k] = f - a * (eta[r] - eta[l]);
+            fv[k] = dx * h * w.v[k];
+        }
+        for (is_u, k, into, c, way) in ways {
+            let q = match way {
+                Way::Fixed(q) => q,
+                // As the system took it, so the levels and the flows agree.
+                Way::Weir { q0, s, old } => q0 - s * (eta[c] - old),
+                Way::Open {
+                    h, f, a, outside, ..
+                } => dx * h * (f + a * (outside - eta[c])),
+            };
+            let vel = into * q / (self.depth(w, c).max(H_MIN) * dx);
+            if is_u {
+                w.u[k] = vel;
+                fu[k] = into * q;
+            } else {
+                w.v[k] = vel;
+                fv[k] = into * q;
+            }
+        }
+        (fu, fv)
+    }
+
+    /// The new levels of a semi-implicit step: `diag[c] eta_c - sum over
+    /// its faces of coupling eta_neighbour = rhs[c]`, by conjugate gradients
+    /// preconditioned by the diagonal, from the old levels. Land cells keep
+    /// their level.
+    fn solve_levels(
+        &self,
+        diag: &[f64],
+        couple: &[(usize, usize, f64)],
+        rhs: &[f64],
+        start: &[f64],
+    ) -> Vec<f64> {
+        // On the cells in the system only (a basin's grid is mostly land).
+        let mut index = vec![usize::MAX; diag.len()];
+        let cells: Vec<usize> = (0..diag.len()).filter(|&c| diag[c] > 0.0).collect();
+        for (k, &c) in cells.iter().enumerate() {
+            index[c] = k;
+        }
+        let m = cells.len();
+        let d: Vec<f64> = cells.iter().map(|&c| diag[c]).collect();
+        let links: Vec<(usize, usize, f64)> = couple
+            .iter()
+            .filter(|&&(l, r, _)| index[l] != usize::MAX && index[r] != usize::MAX)
+            .map(|&(l, r, k)| (index[l], index[r], k))
+            .collect();
+        let apply = |x: &[f64], y: &mut [f64]| {
+            for k in 0..m {
+                y[k] = d[k] * x[k];
+            }
+            for &(l, r, k) in &links {
+                y[l] -= k * x[r];
+                y[r] -= k * x[l];
+            }
+        };
+        let mut x: Vec<f64> = cells.iter().map(|&c| start[c]).collect();
+        let mut ap = vec![0.0; m];
+        apply(&x, &mut ap);
+        let mut r: Vec<f64> = (0..m).map(|k| rhs[cells[k]] - ap[k]).collect();
+        let mut z: Vec<f64> = (0..m).map(|k| r[k] / d[k]).collect();
+        let mut p = z.clone();
+        let mut rz: f64 = r.iter().zip(&z).map(|(a, b)| a * b).sum();
+        // Converged when no cell's level is off by more than a micrometre's water.
+        let tol = 1e-6 * self.dx * self.dx;
+        for _ in 0..4 * m.max(50) {
+            if r.iter().fold(0.0_f64, |mx, v| mx.max(v.abs())) < tol {
+                break;
+            }
+            apply(&p, &mut ap);
+            let pap: f64 = p.iter().zip(&ap).map(|(a, b)| a * b).sum();
+            if pap <= 0.0 {
+                break;
+            }
+            let alpha = rz / pap;
+            for k in 0..m {
+                x[k] += alpha * p[k];
+                r[k] -= alpha * ap[k];
+                z[k] = r[k] / d[k];
+            }
+            let rz_new: f64 = r.iter().zip(&z).map(|(a, b)| a * b).sum();
+            let beta = rz_new / rz;
+            rz = rz_new;
+            for k in 0..m {
+                p[k] = z[k] + beta * p[k];
+            }
+        }
+        let mut out = start.to_vec();
+        for (k, &c) in cells.iter().enumerate() {
+            out[c] = x[k];
+        }
+        out
     }
 
     /// Each face's flow into the basin, m³/s, for a breach on a bank, over
@@ -616,13 +1066,35 @@ impl Grid {
         dt: f64,
         tau: (f64, f64),
     ) -> f64 {
-        let (Some(bl), Some(br)) = (self.bed[l], self.bed[r]) else {
+        let Some(p) = self.momentum_parts(w, u, v, l, r, k, is_u, tau) else {
             return 0.0;
+        };
+        let slope = (w.eta[r] - w.eta[l]) / self.dx;
+        (p.vel + dt * (-p.advect - G * slope + p.stress)) / (1.0 + dt * p.resist)
+    }
+
+    /// An interior face's momentum but for the level's slope: its velocity
+    /// now, its advection and the wind's push (m/s²), and its friction and
+    /// drag per unit velocity (1/s); none where the face carries no flow.
+    #[allow(clippy::too_many_arguments)]
+    fn momentum_parts(
+        &self,
+        w: &Water,
+        u: &[f64],
+        v: &[f64],
+        l: usize,
+        r: usize,
+        k: usize,
+        is_u: bool,
+        tau: (f64, f64),
+    ) -> Option<Parts> {
+        let (Some(bl), Some(br)) = (self.bed[l], self.bed[r]) else {
+            return None;
         };
         let top = w.eta[l].max(w.eta[r]);
         let hf = top - bl.max(br);
         if hf < H_MIN || (self.depth(w, l) < H_MIN && self.depth(w, r) < H_MIN) {
-            return 0.0;
+            return None;
         }
         let nx = self.nx;
         let (this, other) = if is_u { (u, v) } else { (v, u) };
@@ -674,13 +1146,17 @@ impl Grid {
             across_next - vel
         } / self.dx;
         let advect = vel * d_along + cross * d_across;
-        let slope = (w.eta[r] - w.eta[l]) / self.dx;
         let stress = if is_u { tau.0 } else { tau.1 } / (RHO_WATER * hf);
         let speed = (vel * vel + cross * cross).sqrt();
         let n = f64::midpoint(self.manning[l], self.manning[r]);
         let veg = |c: usize| self.kind[c].map_or(0.0, |k| self.vegetation[k].drag * self.cover[c]);
         let resist = G * n * n * speed / hf.powf(4.0 / 3.0) + f64::midpoint(veg(l), veg(r)) * speed;
-        (vel + dt * (-advect - G * slope + stress)) / (1.0 + dt * resist)
+        Some(Parts {
+            vel,
+            advect,
+            stress,
+            resist,
+        })
     }
 }
 
@@ -698,6 +1174,7 @@ mod tests {
             kind: vec![None; nx * ny],
             cover: vec![0.0; nx * ny],
             vegetation: Vec::new(),
+            scheme: Scheme::default(),
         }
     }
 
@@ -909,5 +1386,120 @@ mod tests {
             (got - want).abs() < 0.1 * want,
             "slope {got} against {want}"
         );
+    }
+
+    #[test]
+    fn the_semi_implicit_step_floods_ground_as_the_explicit_one_does_in_a_tenth_of_the_steps() {
+        // #174: the same bank overtopped for four hours, each scheme. The semi-implicit
+        // step is not held by the gravity wave, so it takes far fewer steps.
+        let (mut g, b) = floodplain();
+        let mut runs = Vec::new();
+        for scheme in [Scheme::Explicit, Scheme::SemiImplicit] {
+            g.scheme = scheme;
+            let mut w = g.at_rest_through(1.5, std::slice::from_ref(&b));
+            let (mut levels, mut steps) = (Vec::new(), 0);
+            for _ in 0..48 {
+                let q = g.advance(
+                    &mut w,
+                    300.0,
+                    std::slice::from_ref(&b),
+                    &[Inflow::Level(2.3, 2.3)],
+                    (0.0, 0.0),
+                );
+                steps += q.substeps;
+                levels.push(w.eta.iter().sum::<f64>() / w.eta.len() as f64);
+            }
+            runs.push((levels, steps));
+        }
+        let ((explicit, n_e), (semi, n_s)) = (&runs[0], &runs[1]);
+        for (k, (a, b)) in explicit.iter().zip(semi).enumerate() {
+            assert!(
+                (a - b).abs() < 0.06,
+                "after {} min: {a} against {b}",
+                5 * (k + 1)
+            );
+        }
+        assert!((semi[47] - 2.3).abs() < 0.001, "settles at {}", semi[47]);
+        assert!(*n_s * 8 < *n_e, "{n_s} steps against {n_e}");
+    }
+
+    #[test]
+    fn a_seiche_keeps_its_period_on_long_semi_implicit_steps() {
+        // As `a_seiche_sloshes_at_its_textbook_period`, but advanced 300 s at a time:
+        // the semi-implicit step takes a few cells' travel of the wave at once.
+        let (nx, dx, depth) = (100, 100.0, 5.0);
+        let g = basin(nx, 1, dx, depth, 0.0);
+        let mut w = g.at_rest(0.0);
+        let len = nx as f64 * dx;
+        for (i, eta) in w.eta.iter_mut().enumerate() {
+            let x = (i as f64 + 0.5) * dx;
+            *eta = 0.01 * (std::f64::consts::PI * x / len).cos();
+        }
+        let period = 2.0 * len / (G * depth).sqrt();
+        let (mut crossings, mut prev, mut t, mut most) = (Vec::new(), w.eta[0], 0.0, 0.0_f64);
+        while t < 2.2 * period {
+            let q = g.advance(&mut w, 60.0, &[], &[], (0.0, 0.0));
+            assert!(q.substeps <= 2, "{} steps in a minute", q.substeps);
+            t += 60.0;
+            if prev.signum() != w.eta[0].signum() {
+                crossings.push(t);
+            }
+            prev = w.eta[0];
+            if t > period {
+                most = most.max(w.eta[0].abs());
+            }
+        }
+        let measured = crossings[3] - crossings[1];
+        assert!(
+            (measured - period).abs() < 0.05 * period,
+            "period {measured} s against {period} s"
+        );
+        // Damped a little (theta above 1/2), never grown.
+        assert!(most < 0.01, "the slosh grew to {most}");
+    }
+
+    #[test]
+    #[allow(clippy::needless_range_loop)]
+    fn each_cell_changes_by_exactly_the_water_its_faces_passed() {
+        // #174: what our transport block and parcels take from a basin, cell by cell.
+        let (g, b) = floodplain();
+        for scheme in [Scheme::SemiImplicit, Scheme::Explicit] {
+            let g = Grid {
+                scheme,
+                ..g.clone()
+            };
+            let mut w = g.at_rest_through(1.5, std::slice::from_ref(&b));
+            for level in [2.6, 2.6, 2.1, 1.8] {
+                let before: Vec<f64> = (0..g.bed.len()).map(|c| g.depth(&w, c)).collect();
+                let q = g.advance(
+                    &mut w,
+                    900.0,
+                    std::slice::from_ref(&b),
+                    &[Inflow::Level(level, level)],
+                    (0.0, 0.0),
+                );
+                let nu = (g.nx + 1) * g.ny;
+                for c in 0..g.bed.len() {
+                    let (i, j) = (c % g.nx, c / g.nx);
+                    let net = q.faces[j * (g.nx + 1) + i] - q.faces[j * (g.nx + 1) + i + 1]
+                        + q.faces[nu + j * g.nx + i]
+                        - q.faces[nu + (j + 1) * g.nx + i];
+                    let held = (g.depth(&w, c) - before[c]) * g.dx * g.dx;
+                    assert!(
+                        (held - net).abs() < 1e-6,
+                        "{scheme:?} cell {c}: {held} against {net}"
+                    );
+                }
+                let through: f64 = b
+                    .faces
+                    .iter()
+                    .map(|&(c, s)| {
+                        let (is_u, k, into) = g.breach_face(c, s);
+                        into * q.faces[if is_u { k } else { nu + k }]
+                    })
+                    .sum();
+                assert!((through - 900.0 * q.mean[0]).abs() < 1e-6 * through.abs().max(1.0));
+            }
+        }
     }
 }

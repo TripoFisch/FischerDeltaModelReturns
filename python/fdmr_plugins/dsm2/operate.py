@@ -481,13 +481,14 @@ def _device_specs(g: GateRow) -> list[tuple]:
             for d in g.devices]
 
 
-def solver(net: Network, run: Run, specs: dict, tolerance: float = 1e-4):
-    """Our solver over the operated network, stepped one step at a time."""
+def solver(net: Network, run: Run, specs: dict, tolerance: float = 1e-4, flooded_scheme: str = "semi-implicit"):
+    """Our solver over the operated network, stepped one step at a time.
+    `flooded_scheme`: how its flooded areas step their free surface (#174)."""
     import fdmr_py
 
     return fdmr_py.SaintVenant(net.nodes, net.channels, net.pools, net.links, net.flooded, run.initial, run.dt, run.steps,
                                run.theta, tolerance, run.stage, run.inflow, run.params, specs["gates"], specs["pool_gates"],
-                               midpoints=net.midpoints)
+                               midpoints=net.midpoints, flooded_scheme=flooded_scheme)
 
 
 def make_rules(op: Operated, water: Water) -> oprule.Rules:
@@ -528,7 +529,11 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points
     of the Delta is about 115 MB so, against several GB as Python lists);
     and `run.qext` becomes a copy in which each flow the rules set is its
     value at each step's end, as handed to the solver, for the tidefile
-    written from it (tidefile.from_solver weights it in time, #138)."""
+    written from it (tidefile.from_solver weights it in time, #138).
+    With points and flooded areas, the points' `blocks` hold each area's
+    water cell by cell (`tidal_network.BlockWater`, #174), 32-bit too."""
+    from fdmr_plugins.tidal_network import BlockWater
+
     from .network import points_from
 
     sv = op.sv
@@ -538,12 +543,19 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points
     qs = np.empty((run.steps, 2 * len(run.initial[1])))
     es: np.ndarray | None = None
     flat: np.ndarray | None = None
+    blocks: list = []
     if points:
         p0 = sv.points()
         flat = np.empty((run.steps + 1, len(p0)), dtype=np.float32)
         flat[0] = p0
         if run.qext is not None:
             run.qext = np.array(run.qext, dtype=float)
+        for k in range(_flooded_count(sv)):
+            held, count = sv.block_water(k)
+            b = BlockWater(np.empty((run.steps + 1, len(held)), dtype=np.float32),
+                           np.zeros((run.steps + 1, len(count)), dtype=np.float32))
+            b.volume[0] = held
+            blocks.append((b, np.array(count)))
     for i in range(run.steps):
         water.k = first + 1 + i
         op.rules.before_step()
@@ -568,7 +580,28 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points
         es[i] = e
         if points:
             flat[i + 1] = sv.points()
+            for k, (b, count) in enumerate(blocks):
+                held, now = sv.block_water(k)
+                now = np.array(now)
+                b.volume[i + 1] = held
+                b.passed[i + 1] = now - count  # the step's, from the solver's running count
+                blocks[k] = (b, now)
         if watch is not None:
             watch(i, water)
     out = zs, qs.reshape(run.steps, -1, 2), es
-    return (*out, points_from(flat, op.sections)) if points else out
+    if not points:
+        return out
+    pts = points_from(flat, op.sections)
+    pts.blocks = [b for b, _ in blocks]
+    return (*out, pts)
+
+
+def _flooded_count(sv) -> int:
+    """How many flooded areas a stepped solver has."""
+    k = 0
+    while True:
+        try:
+            sv.block_layout(k)
+        except ValueError:
+            return k
+        k += 1

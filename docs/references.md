@@ -362,8 +362,8 @@ Checked: Citation from Crossref's record of the DOI, 30 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:152`: "scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as "
-- `python/fdmr_plugins/transport/__init__.py:54`: to mixing its waters (Burchard and Rennau 2008, ref:burchard2008; online,
-- `python/fdmr_plugins/transport/__init__.py:202`: """One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as
+- `python/fdmr_plugins/transport/__init__.py:67`: to mixing its waters (Burchard and Rennau 2008, ref:burchard2008; online,
+- `python/fdmr_plugins/transport/__init__.py:270`: """One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as
 - `tools/validation/transport/README.md:331`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
 
 ## cdfg2001stripedbass
@@ -712,9 +712,9 @@ Checked: GitHub release DSM2 v8.5.1, published 2 Jun 2026; built from its tag 26
 Used in:
 
 - `crates/fdmr-math/src/saint_venant/gate.rs:4`: `calcPipeFlow`; ref:dsm2).
-- `crates/fdmr-math/src/saint_venant/mod.rs:612`: (hydrolib/check_fixed_hydro.f90, ref:dsm2). Without a middle section,
-- `crates/fdmr-math/src/saint_venant/mod.rs:615`: The weight of a reach's middle, in the same quadrature (ref:dsm2).
-- `crates/fdmr-math/src/saint_venant/tests.rs:628`: Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
+- `crates/fdmr-math/src/saint_venant/mod.rs:616`: (hydrolib/check_fixed_hydro.f90, ref:dsm2). Without a middle section,
+- `crates/fdmr-math/src/saint_venant/mod.rs:619`: The weight of a reach's middle, in the same quadrature (ref:dsm2).
+- `crates/fdmr-math/src/saint_venant/tests.rs:630`: Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
 - `python/fdmr_plugins/dsm2/driver.py:11`: DSM2's input system** (DSM2 8.5.1, `input_storage`, ref:dsm2), followed
 - `python/fdmr_plugins/dsm2/operate.py:27`: the step's new time (hydrolib/netbnd.f90, ApplyBoundaryValues; ref:dsm2),
 - `python/fdmr_plugins/dsm2/oprule.py:4`: language (DSM2 v8.5.1's `oprule` library and `oprule_interface`; ref:dsm2).
@@ -1153,6 +1153,31 @@ Used in:
 
 - `docs/design/salt-wedge.md:90`: Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer
 - `docs/design/salt-wedge.md:637`: ref:castro2004twolayer: Castro et al., 2004, the two-layer Q-scheme in irregular channels (through Krvavica et al.).
+
+## casulli1990
+
+Casulli, V. (1990). Semi-implicit finite difference methods for the two-dimensional shallow water equations. Journal of Computational Physics 86(1), 56-74. https://doi.org/10.1016/0021-9991(90)90091-E
+
+*The free surface taken implicitly on a C grid, so the step is not held by the gravity wave: fdmr_math::shallow2d's semi-implicit step (#174).*
+
+Checked: Crossref record of the DOI (title, author, journal, volume, issue, pages, year), 1 Dec 2026
+
+Used in:
+
+- `crates/fdmr-math/src/shallow2d.rs:77`: Semi-implicit (Casulli 1990, ref:casulli1990): the step is held by
+- `crates/fdmr-math/src/shallow2d.rs:658`: ref:casulli1990) takes it. Each interior face's velocity is its
+
+## casulli1994
+
+Casulli, V.; Cattani, E. (1994). Stability, accuracy and efficiency of a semi-implicit method for three-dimensional shallow water flow. Computers & Mathematics with Applications 27(4), 99-112. https://doi.org/10.1016/0898-1221(94)90059-0
+
+*The implicitness weight theta between 1/2 and 1: fdmr_math::shallow2d takes 0.55 (#174).*
+
+Checked: Crossref record of the DOI (title, authors, journal, volume, issue, pages, year), 1 Dec 2026
+
+Used in:
+
+- `crates/fdmr-math/src/shallow2d.rs:67`: step's end (Casulli and Cattani 1994, ref:casulli1994, take 0.5 to 1;
 
 ## caudill2019
 
@@ -2254,7 +2279,7 @@ Checked: Open Library edition record OL5981668M (author, publisher, place, year,
 Used in:
 
 - `crates/fdmr-math/src/shallow2d.rs:39`: broad-crested weir (Henderson 1966, ref:henderson1966): with `h1` and
-- `crates/fdmr-math/src/shallow2d.rs:134`: drowned above (Henderson 1966, ref:henderson1966).
+- `crates/fdmr-math/src/shallow2d.rs:166`: drowned above (Henderson 1966, ref:henderson1966).
 - `python/fdmr_plugins/registry.py:137`: "(ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
 - `tools/validation/flooded_ground/README.md:7`: Banks.** A block's breach may stand on a bank: each face has a crest, and its sill is the higher of the crest and the cell's bed. Water crosses as a broad-crested weir (Henderson 1966, ref:henderson19
 
@@ -3952,6 +3977,18 @@ Used in:
 - `regions/sf-bay-delta/dsm2.toml:742`: in Partheniades' form (ref:partheniades1965)
 - `runner/dsm2/gtm-sediment.patch:25`: (Partheniades: M (tau_b / tau_ce - 1), ref:partheniades1965) takes no more than is there. This is
 
+## patankar1980
+
+Patankar, S. V. (1980). Numerical Heat Transfer and Fluid Flow. Hemisphere Publishing, Washington, and McGraw-Hill, New York; 197 pp.. ISBN 0-07-048740-5. https://openlibrary.org/books/OL4423648M
+
+*Upwind differences taken implicitly keep every coefficient positive, so no new highs or lows: the transport block's flooded-area cells (fdmr_plugins.transport, #174).*
+
+Checked: Open Library edition record OL4423648M (author, publishers, places, year, pages, ISBN; LCCN 79028286), 1 Dec 2026
+
+Used in:
+
+- `python/fdmr_plugins/transport/__init__.py:52`: concentration, taken implicitly (Patankar 1980, ref:patankar1980): the
+
 ## patton2020
 
 Patton, O., Larwood, V., and Young, M. (2020). Estuarine habitat use by white sturgeon (Acipenser transmontanus). San Francisco Estuary and Watershed Science 18(4), article 4. https://doi.org/10.15447/sfews.2020v18iss4art4
@@ -4348,8 +4385,8 @@ Checked: Citation from Crossref's record of the DOI, 30 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:153`: "Schlichting et al. 2023 (ref:schlichting2023)",
-- `python/fdmr_plugins/transport/__init__.py:55`: as Schlichting et al. 2023, ref:schlichting2023). It closes to rounding. A
-- `python/fdmr_plugins/transport/__init__.py:203`: Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell
+- `python/fdmr_plugins/transport/__init__.py:68`: as Schlichting et al. 2023, ref:schlichting2023). It closes to rounding. A
+- `python/fdmr_plugins/transport/__init__.py:271`: Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell
 - `tools/validation/transport/README.md:331`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
 
 ## schmalz2014
@@ -5229,7 +5266,7 @@ Used in:
 - `docs/design/salt-wedge.md:647`: ref:vanleer1974, ref:sweby1984: the flux limiter.
 - `python/fdmr_plugins/registry.py:150`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
 - `python/fdmr_plugins/transport/__init__.py:22`: and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited
-- `python/fdmr_plugins/transport/__init__.py:155`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
+- `python/fdmr_plugins/transport/__init__.py:215`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
 
 ## vanmazijk1996
 

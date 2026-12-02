@@ -33,8 +33,10 @@ use crate::particles::{FlowParticles, NetFlow};
 use crate::{series::Series, MAX_DT};
 
 mod geometry;
+mod storage;
 use geometry::{edge, key, random_in_triangle, tri_gradient, Grid};
 pub use geometry::{MeshTopology, Side};
+pub use storage::StorageUnit;
 
 /// Water shallower than this, m, does not move parcels (dry or drying).
 pub const MIN_DEPTH: f64 = 0.1;
@@ -153,6 +155,8 @@ struct Parcel {
     windage: f32,
     /// Where and when it first stranded (x, y, t), if it has.
     first_ashore: Option<(f64, f64, f64)>,
+    /// In this unit of storage beside the mesh (#134), at its mouth.
+    stored: Option<u16>,
 }
 
 /// [released, in the water, out to sea, handed on, broken down], kg.
@@ -252,6 +256,8 @@ pub struct MeshTracer {
     /// Parcels traced back out by the open sea (`step_back_to`, #196), not
     /// yet taken (`take_came_from`).
     came_from: Vec<crate::backtrace::Arrival>,
+    /// Tidal marsh and flats beside the mesh (`set_storage`, #134).
+    storage: Vec<StorageUnit>,
 }
 
 impl MeshTracer {
@@ -325,6 +331,7 @@ impl MeshTracer {
             shown: Part::Carrier,
             skim: 0.0,
             came_from: Vec::new(),
+            storage: Vec::new(),
         }
     }
 
@@ -570,6 +577,7 @@ impl MeshTracer {
                 ashore: None,
                 windage,
                 first_ashore: None,
+                stored: None,
             });
         }
         true
@@ -601,6 +609,7 @@ impl MeshTracer {
             ashore: None,
             windage: f32::midpoint(weathering.windage[0], weathering.windage[1]),
             first_ashore: None,
+            stored: None,
         });
         true
     }
@@ -1116,6 +1125,7 @@ impl MeshTracer {
     }
 
     /// Run on to time `t`, in steps of at most a minute.
+    #[allow(clippy::too_many_lines)]
     pub fn step_to(&mut self, t: f64) {
         while self.time < t {
             let dt = (t - self.time).min(MAX_DT);
@@ -1132,6 +1142,12 @@ impl MeshTracer {
                 .iter()
                 .any(|p| matches!(p.place, MeshPlace::In(..)) && p.weathering.laws.any())
                 .then(|| ["temperature", "salinity", "ssc"].map(|name| self.quality.at(mid, name)));
+            // Storage beside the mesh (#134): what each unit takes in or gives back over the step.
+            let ex = if self.storage.is_empty() {
+                Vec::new()
+            } else {
+                self.storage_exchange(self.time, self.time + dt, &now)
+            };
             for i in 0..self.parcels.len() {
                 let p = self.parcels[i];
                 if p.born > self.time + dt || !matches!(p.place, MeshPlace::In(..)) {
@@ -1168,6 +1184,35 @@ impl MeshTracer {
                         ..p
                     };
                     continue;
+                }
+                // In a marsh beside the mesh (#134) it waits until the falling tide
+                // brings it back out at the mouth; near a filling one's mouth it may go in.
+                if !ex.is_empty() {
+                    if let Some(u) = p.stored {
+                        let stays = self.stays_stored(usize::from(u), &ex, step);
+                        self.visit(&mut weathering, p.place, mass, end, step);
+                        self.parcels[i] = Parcel {
+                            mass,
+                            weathering,
+                            counted,
+                            stored: stays.then_some(u),
+                            ..p
+                        };
+                        continue;
+                    }
+                    if let Some(u) = self.goes_into_storage(p.place, &ex, step) {
+                        let place = self.mouth(u);
+                        self.visit(&mut weathering, place, mass, end, step);
+                        self.parcels[i] = Parcel {
+                            place,
+                            mass,
+                            weathering,
+                            counted,
+                            stored: u16::try_from(u).ok(),
+                            ..p
+                        };
+                        continue;
+                    }
                 }
                 // Held by a boom where it was released while the current stays
                 // below the boom's speed; once it escapes, free for good.
@@ -1715,6 +1760,70 @@ mod tests {
         let mut b = Vec::new();
         file.write_to(&mut b).unwrap();
         b
+    }
+
+    #[test]
+    fn parcels_go_into_a_marsh_beside_the_mesh_on_the_flood_and_come_back_on_the_ebb() {
+        // #134: still water whose level rises and falls 1 m over 12 hours; a marsh at the
+        // middle node holding 2e5 m³ at 1 m and none at -1 m. Parcels released at its mouth
+        // go in as it fills and all come back out by low water, none lost.
+        let topo = channel(5.0);
+        let n = topo.x.len();
+        let mut t = MeshTracer::new(topo, 0.0, 3, 0.1);
+        let steps = 25u32;
+        let mut level = Vec::with_capacity(n * steps as usize);
+        for h in 0..steps {
+            #[allow(clippy::cast_possible_truncation)]
+            let l = (2.0 * std::f64::consts::PI * f64::from(h) / 12.0).sin() as f32;
+            level.extend(std::iter::repeat_n(l, n));
+        }
+        let f = |name: &str, values: Vec<f32>| Field {
+            name: name.into(),
+            unit: "m".into(),
+            encoding: Encoding::F32,
+            values,
+        };
+        let file = FieldFile {
+            reach: "test".into(),
+            dims: 2,
+            elements: u32::try_from(n).unwrap(),
+            layers: 1,
+            steps,
+            t0: 0,
+            step_s: 3600,
+            fields: vec![
+                f("u", vec![0.0; level.len()]),
+                f("v", vec![0.0; level.len()]),
+                f("level", level),
+            ],
+        };
+        let mut b = Vec::new();
+        file.write_to(&mut b).unwrap();
+        t.load_day(&b).unwrap();
+        let mouth = 11 + 5;
+        t.set_storage(&[(mouth, 150.0, vec![-1.0, 1.0], vec![0.0, 2e5])]);
+        t.add_release(MeshRelease {
+            x: 500.0,
+            y: 100.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 4000,
+        });
+        t.step_to(3.0 * 3600.0);
+        let high = t.stored_mass()[0];
+        assert!(high > 0.1 && high < 0.6, "stored at high water {high}");
+        assert!((t.storage_water(3.0 * 3600.0)[0] - 2e5).abs() < 1.0);
+        t.step_to(9.0 * 3600.0);
+        assert!(
+            t.stored_mass()[0].abs() < 1e-12,
+            "all back out at low water"
+        );
+        assert!((t.mass_in_water() - 1.0).abs() < 1e-9);
+        // Through the next flood they go in again.
+        t.step_to(15.0 * 3600.0);
+        assert!(t.stored_mass()[0] > 0.05);
     }
 
     fn tracer(u: f32, v: f32, k: f64) -> MeshTracer {

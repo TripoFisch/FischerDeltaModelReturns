@@ -45,6 +45,19 @@ own water with no tidefile, `fdmr_plugins.transport.state`, #156).
   flows out carries that mix. Where nothing flows in, a node keeps its last
   concentration.
 - **Pools** (`well-mixed`): a pool's water is one well-mixed volume.
+- **Flooded areas** (`upwind-implicit-cells`, #174): a flooded area's
+  cells (`Basin`, our solver's 2D block, `fdmr_math::saint_venant::Flooded`)
+  are places the water and what it carries go through, each well mixed.
+  Between cells the flux is the face's flow times the upwind cell's
+  concentration, taken implicitly (Patankar 1980, ref:patankar1980): the
+  new concentrations solve one sparse system each substep, so a cell a
+  step drains many times over needs no short substeps, and the scheme
+  makes no new highs or lows (its matrix is an M-matrix). Its numerical
+  spreading, about u dx / 2 on cells of 100 m, stands for the area's
+  dispersion: none is added. Over a bank face, what enters carries its
+  node's mix; what leaves carries the cell's water at the substep's start,
+  as a pool's opening does, so what the area gives the node is what the
+  node takes in.
 - **Level boundaries**: water entering the network where its level is set
   (a tide) carries the boundary's concentration; water leaving carries the
   node's mix.
@@ -84,6 +97,25 @@ SCHEMES = ("tvd-van-leer", "tvd-van-leer-inner", "upwind")
 
 
 @dataclass
+class Basin:
+    """A flooded area's cells as the block carries a substance through them
+    (#174): its faces between cells (each the west or south cell `face_a`,
+    and the east or north `face_b`, flow positive from a to b), and its
+    bank faces (each its cell and the node outside it, flow positive into
+    the area). From `fdmr_plugins.flooded.Layout`."""
+
+    cells: int
+    face_a: np.ndarray
+    face_b: np.ndarray
+    bank_cell: np.ndarray
+    bank_node: np.ndarray
+
+    def __post_init__(self) -> None:
+        for k in ("face_a", "face_b", "bank_cell", "bank_node"):
+            setattr(self, k, np.asarray(getattr(self, k), dtype=int))
+
+
+@dataclass
 class Network:
     """The network as the block takes it. Nodes are numbered 0..nodes-1."""
 
@@ -96,6 +128,7 @@ class Network:
     openings: list = field(default_factory=list)  # (pool, node)
     boundary_nodes: list = field(default_factory=list)  # nodes whose level is set from outside
     cell_length: float = CELL_LENGTH  # m: the target cell length
+    basins: list = field(default_factory=list)  # flooded areas' cells (`Basin`, #174)
 
     def __post_init__(self) -> None:
         self.up, self.down = np.asarray(self.up, dtype=int), np.asarray(self.down, dtype=int)
@@ -149,6 +182,37 @@ class Water:
     node_outflow: np.ndarray | None = None
     pool_outflow: np.ndarray | None = None
     boundary_conc: np.ndarray | None = None  # per node, the concentration water entering at a set level carries
+    # Per flooded area (`Network.basins`, #174): its cells' water at the step's end (m3), and its faces'
+    # flows over the step (m3/s): the faces between cells (a to b), then its bank faces (into the area).
+    basin_volume: list | None = None
+    basin_flow: list | None = None
+
+
+def _basin_step(b: Basin, qf: np.ndarray, qb: np.ndarray, c0: np.ndarray, cn: np.ndarray, h: float,
+                va: np.ndarray, vb: np.ndarray) -> np.ndarray:
+    """A flooded area's cells over one substep of `h` s (#174): what crosses
+    a bank face explicitly (in at its node's mix `cn`, out at the cell's
+    `c0`), upwind between cells implicitly. The cells' water goes from `va`
+    to `vb`. A cell with less than `MIN_VOLUME` at either end is given the
+    difference at both, so its water still balances (a dry cell keeps its
+    concentration). Returns the new concentrations."""
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.linalg import spsolve
+
+    n = b.cells
+    extra = np.maximum(MIN_VOLUME - np.minimum(va, vb), 0.0)
+    va, vb = va + extra, vb + extra
+    rhs = c0 * va
+    rhs += h * np.bincount(b.bank_cell, np.maximum(qb, 0.0) * cn[b.bank_node], n)
+    rhs -= h * np.bincount(b.bank_cell, np.maximum(-qb, 0.0) * c0[b.bank_cell], n)
+    pos = qf > 0
+    give = np.where(pos, b.face_a, b.face_b)  # the upwind cell
+    take = np.where(pos, b.face_b, b.face_a)
+    q = np.abs(qf)
+    diag = vb + h * np.bincount(give, q, n)
+    a = csr_matrix((np.concatenate([diag, -h * q]),
+                    (np.concatenate([np.arange(n), take]), np.concatenate([np.arange(n), give]))), shape=(n, n))
+    return np.asarray(spsolve(a, rhs), dtype=float)
 
 
 def _limiter(r: np.ndarray) -> np.ndarray:
@@ -160,10 +224,17 @@ class Transport:
     """A substance in the network's cells, nodes and pools."""
 
     def __init__(self, net: Network, volume: np.ndarray, pool_volume: np.ndarray | None = None,
-                 conc: float = 0.0, scheme: str = "tvd-van-leer", variance: bool = False) -> None:
+                 conc: float = 0.0, scheme: str = "tvd-van-leer", variance: bool = False,
+                 basin_volume: list | None = None) -> None:
         if scheme not in SCHEMES:
             raise ValueError(f"no advection scheme {scheme!r}")
+        if variance and net.basins:
+            raise ValueError("the variance budget does not yet count the flooded areas' cells (#174)")
         self.net, self.scheme = net, scheme
+        # Each flooded area's cells: their water (m3) and concentrations.
+        self.vb = [np.zeros(b.cells) if basin_volume is None else np.asarray(basin_volume[k], dtype=float).copy()
+                   for k, b in enumerate(net.basins)]
+        self.cb = [np.full(b.cells, float(conc)) for b in net.basins]
         self.v = (np.asarray(volume, dtype=float) / net.n)[net.channel_of]
         self.c = np.full(net.cells, float(conc))
         self.vp = np.zeros(net.pools) if pool_volume is None else np.asarray(pool_volume, dtype=float).copy()
@@ -180,7 +251,8 @@ class Transport:
         self.mix_junction = np.zeros(net.nodes)
 
     def mass(self) -> float:
-        return float((self.c * self.v).sum() + (self.cp * self.vp).sum())
+        return float((self.c * self.v).sum() + (self.cp * self.vp).sum()
+                     + sum((c * v).sum() for c, v in zip(self.cb, self.vb)))
 
     def channel_conc(self, c: int) -> np.ndarray:
         """Channel c's cells' concentrations, upstream first."""
@@ -292,6 +364,18 @@ class Transport:
         frac = float((out_cell * w.dt / vmin).max(initial=0.0))
         if net.pools:
             frac = max(frac, float((out_pool * w.dt / np.maximum(np.minimum(vp0, vp1), MIN_VOLUME)).max()))
+        # Flooded areas: what leaves over a bank face leaves explicitly, so the substeps hold it to
+        # its cell's water; between cells it is implicit and needs none.
+        basins = []
+        for kb, bas in enumerate(net.basins):
+            fl = np.asarray(w.basin_flow[kb], dtype=float)
+            b_qf, b_qb = fl[:len(bas.face_a)], fl[len(bas.face_a):]
+            vb0, vb1 = self.vb[kb].copy(), np.asarray(w.basin_volume[kb], dtype=float)
+            moving = bool(np.any(b_qf) or np.any(b_qb))
+            basins.append((bas, b_qf, b_qb, vb0, vb1, moving))
+            if moving:
+                out_bank = np.bincount(bas.bank_cell, np.maximum(-b_qb, 0.0), bas.cells)
+                frac = max(frac, float((out_bank * w.dt / np.maximum(np.minimum(vb0, vb1), MIN_VOLUME)).max()))
         s = int(min(MAX_SUBSTEPS, max(1, np.ceil(frac / COURANT))))
         self.substeps = max(self.substeps, s)
         h = w.dt / s
@@ -308,6 +392,9 @@ class Transport:
         if net.pools:
             w_in += np.bincount(net.open_node, o_node, net.nodes)
             w_out += np.bincount(net.open_node, o_pool, net.nodes)
+        for bas, _, b_qb, _, _, _ in basins:
+            w_in += np.bincount(bas.bank_node, np.maximum(-b_qb, 0.0), net.nodes)
+            w_out += np.bincount(bas.bank_node, np.maximum(b_qb, 0.0), net.nodes)
         # At a level boundary, the water continuity asks for comes from (or goes to) outside.
         b_in = np.where(net.is_boundary, np.maximum(w_out - w_in, 0.0), 0.0)
         b_out = np.where(net.is_boundary, np.maximum(w_in - w_out, 0.0), 0.0)
@@ -323,6 +410,8 @@ class Transport:
             ext = np.where(n_in > 0, n_load, 0.0) + b_in * cb
             if net.pools:
                 ext = ext + np.bincount(net.open_node, o_node * self.cp[net.open_pool], net.nodes)
+            for j, (bas, _, b_qb, _, _, _) in enumerate(basins):
+                ext = ext + np.bincount(bas.bank_node, np.maximum(-b_qb, 0.0) * self.cb[j][bas.bank_cell], net.nodes)
             mixed = w_in_all > 1e-9
             # What leaves a channel at an end is its end cell's water, limited toward the water
             # downstream of the node (the cells the node passes water on to, by flow) as an interior
@@ -398,6 +487,10 @@ class Transport:
                 mp = self.cp * vp_a + h * dp
                 vp_b = np.maximum(vp0 + (vp1 - vp0) * ((k + 1) / s), MIN_VOLUME)
                 self.cp = mp / vp_b
+            for j, (bas, b_qf, b_qb, vb0, vb1, moving) in enumerate(basins):
+                if moving:
+                    self.cb[j] = _basin_step(bas, b_qf, b_qb, self.cb[j], self.cn, h, vb0 + (vb1 - vb0) * (k / s),
+                                             vb0 + (vb1 - vb0) * ((k + 1) / s))
             self.inn += h * float((np.where(n_in > 0, n_load, 0.0) + b_in * cb).sum())
             self.out += h * float(((np.maximum(-n_in, 0.0) + n_out + b_out) * self.cn).sum())
             v_b = np.maximum(v0 + (v1 - v0) * ((k + 1) / s), MIN_VOLUME)
@@ -406,5 +499,7 @@ class Transport:
         self.v = v1.copy()
         if w.pool_volume is not None:
             self.vp = vp1.copy()
+        for j, (_, _, _, _, vb1, _) in enumerate(basins):
+            self.vb[j] = vb1.copy()
         _ = nch
         return s
