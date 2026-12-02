@@ -21,7 +21,7 @@ Used in:
 - `python/fdmr_runner/delta.py:190`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
 - `regions/sf-bay-delta/blocks/delta.toml:36`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
 - `regions/sf-bay-delta/blocks/delta.toml:38`: turbidity_to_ssc = { file = "dsm2.toml", at = "sediment.water", source = "ref:achete2015" }
-- `regions/sf-bay-delta/dsm2.toml:817`: Jaffe (2015, ref:achete2015, section 3.1 and table 1),
+- `regions/sf-bay-delta/dsm2.toml:819`: Jaffe (2015, ref:achete2015, section 3.1 and table 1),
 - `runner/dsm2/gtm-sediment.patch:26`: the set-up of Achete, van der Wegen, Roelvink and Jaffe (2015, ref:achete2015),
 
 ## allen1998fao56
@@ -377,7 +377,7 @@ Checked: EPA NEPIS record and document; title page read, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/blocks/delta.toml:34`: heat_constants = { file = "dsm2.toml", at = "temperature.scalars", source = "ref:brown1987qual2e" }
-- `regions/sf-bay-delta/dsm2.toml:691`: ref:brown1987qual2e).
+- `regions/sf-bay-delta/dsm2.toml:693`: ref:brown1987qual2e).
 
 ## brownlie1981
 
@@ -633,8 +633,8 @@ Checked: The report read (chapter 4, the erosion-coefficient calibration), 27 No
 Used in:
 
 - `regions/sf-bay-delta/blocks/delta.toml:37`: sediment_inflows = { file = "dsm2.toml", at = "sediment.inflows", source = ["ref:wright2005", "ref:dwr2019ar"] }
-- `regions/sf-bay-delta/dsm2.toml:858`: DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov
-- `regions/sf-bay-delta/dsm2.toml:870`: DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above).
+- `regions/sf-bay-delta/dsm2.toml:860`: DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov
+- `regions/sf-bay-delta/dsm2.toml:872`: DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above).
 
 ## dwr2019tulered
 
@@ -671,7 +671,7 @@ California Department of Water Resources (2023). DSM2 2023.01 historical update.
 
 *DWR's historical DSM2 study for 1990 to 2021 (validated with DSM2 v8.2.2): boundary flows and salinity (hist.dss), gates (gates-v8.dss), channel depletion and the Suisun Marsh's. The Mossdale tracer experiments (#169) run 2000 and 2001 on it.*
 
-Checked: Resource listed in the CNRA dataset's CKAN record (283,413,972 bytes), and its period from DWR's own scripts run on its output (dsm2-vista getX2.bat, 01JAN1990-31DEC2021), 1 Dec 2026; the zip itself not yet opened
+Checked: Resource listed in the CNRA dataset's CKAN record (283,413,972 bytes), and its period from DWR's own scripts run on its output (dsm2-vista getX2.bat, 01JAN1990-31DEC2021), 1 Dec 2026. Downloaded to the runner 2 Dec 2026, SHA-256 ac636c735a533237c9eed26da464f7b51ba98af0f4ed2aa3d14b155aeabb8416; it unzips to dsm2_2023.01_historical_update/ with common_input, scripts, timeseries and study_template/historical/config.inp (DSM2INPUTDIR ../../common_input, TSINPUTDIR ../../timeseries), as the coordinating session read it there
 
 Used in:
 
@@ -682,6 +682,7 @@ Used in:
 - `tools/validation/checks.toml:187`: data = "USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr
 - `tools/validation/hindcasts/README.md:16`: Its inputs.** DWR's 2026 input set (ref:dwr2026dsm2input) holds the boundary flows only from October 2006, and a 2004 run on it stopped in HYDRO's first hour (1 Dec 2026): it has no gate settings (Tom
 - `tools/validation/history/README.md:27`: Inputs.** DWR's historical inputs for the year: the DSM2 2023.01 historical update, 1990 to 2021 (ref:dwr2023dsm2input). The region's own 2026 set begins in September 2014.
+- `tools/validation/history/README.md:138`: Installed on the runner on 2 Dec 2026 (SHA-256 recorded in `references.toml`, ref:dwr2023dsm2input). DWR's zip unzips to `dsm2_2023.01_historical_update/`, whose study is `study_template/historical` (
 - `tools/validation/long_reruns/plan.toml:37`: 2013 D/C and 2014 C/C are in DWR's 2023.01 set (ref:dwr2023dsm2input, 1990 to
 
 ## dwr2024dayflow
@@ -1129,8 +1130,8 @@ Checked: Read 30 Nov 2026: the layer's description (survey dates, method, datums
 
 Used in:
 
-- `regions/sf-bay-delta/dsm2.toml:57`: (ref:dwr2020littlefranks): DWR's table holds 1,654 acre-ft below 0 m, the
-- `regions/sf-bay-delta/dsm2.toml:629`: `cells`, its 50 m bins, ref:dwr2020littlefranks), and McCormack-Williamson
+- `regions/sf-bay-delta/dsm2.toml:59`: (ref:dwr2020littlefranks): DWR's table holds 1,654 acre-ft below 0 m, the
+- `regions/sf-bay-delta/dsm2.toml:631`: `cells`, its 50 m bins, ref:dwr2020littlefranks), and McCormack-Williamson
 
 ## ccr14_565
 
@@ -2228,7 +2229,7 @@ Used in:
 - `python/fdmr_runner/experiment.py:13`: (ref:godin1972), then each day's mean, as the agencies filter their gauges.
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `python/fdmr_runner/shadow.py:74`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
-- `regions/sf-bay-delta/dsm2.toml:385`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
+- `regions/sf-bay-delta/dsm2.toml:387`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
 - `tools/validation/history/prepare_1977.py:164`: """Godin's filter: running means over 24, 24 and 25 hours (ref:godin1972), held at the ends."""
 - `tools/validation/long_reruns/score.py:10`: (Godin's filter, ref:godin1972), the timing (the lag of best
 
@@ -3306,8 +3307,8 @@ Used in:
 
 - `python/fdmr_plugins/dsm2/study.py:204`: as an error of its own runs (ref:munger2025). DWR's operators set the
 - `python/fdmr_plugins/dsm2/study.py:207`: design flow (ref:munger2025). The guard does that: when the forebay
-- `regions/sf-bay-delta/dsm2.toml:227`: (ref:munger2025). DWR's table held 5,182 acre-ft below the surveyed bed
-- `regions/sf-bay-delta/dsm2.toml:233`: from the head across them (ref:munger2025). So: below the level at which
+- `regions/sf-bay-delta/dsm2.toml:229`: (ref:munger2025). DWR's table held 5,182 acre-ft below the surveyed bed
+- `regions/sf-bay-delta/dsm2.toml:235`: from the head across them (ref:munger2025). So: below the level at which
 - `tools/validation/survey_wq/README.md:25`: The first run, and Clifton Court Forebay (1 Dec 2026).** On the runner it ran 2015 to 2018 (about 530 s a year) and stopped in the 2019 window: HYDRO found Clifton Court Forebay at -7.566 ft NAVD88 at
 - `tools/validation/survey_wq/README.md:25`: The first run, and Clifton Court Forebay (1 Dec 2026).** On the runner it ran 2015 to 2018 (about 530 s a year) and stopped in the 2019 window: HYDRO found Clifton Court Forebay at -7.566 ft NAVD88 at
 
@@ -4096,7 +4097,7 @@ Used in:
 - `regions/rhine-meuse/region.toml:82`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
 - `regions/rhine-meuse/region.toml:175`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
 - `regions/sf-bay-delta/bay.toml:112`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
-- `regions/sf-bay-delta/dsm2.toml:622`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
+- `regions/sf-bay-delta/dsm2.toml:624`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 - `regions/sf-bay-delta/marsh.toml:12`: ref:osm), each of at least `min_km2`. Within each, its tidal ground: the
 - `tools/seabed.py:22`: Which pixels are water comes from the basemap's own OpenStreetMap water (ref:osm; the
 - `tools/validation/marsh_storage/README.md:17`: 1. its outline, OpenStreetMap's (ref:osm);
@@ -4167,7 +4168,7 @@ Used in:
 
 - `python/fdmr_plugins/dsm2/sediment.py:7`: (Partheniades 1965, ref:partheniades1965), no more
 - `python/fdmr_plugins/registry.py:208`: "(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
-- `regions/sf-bay-delta/dsm2.toml:824`: in Partheniades' form (ref:partheniades1965)
+- `regions/sf-bay-delta/dsm2.toml:826`: in Partheniades' form (ref:partheniades1965)
 - `runner/dsm2/gtm-sediment.patch:25`: (Partheniades: M (tau_b / tau_ce - 1), ref:partheniades1965) takes no more than is there. This is
 
 ## patankar1980
@@ -4641,7 +4642,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:822`: "critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)",
 - `regions/sf-bay-delta/blocks/delta.toml:36`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
-- `regions/sf-bay-delta/dsm2.toml:840`: (ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa
+- `regions/sf-bay-delta/dsm2.toml:842`: (ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa
 
 ## usgs_sfbay_wq
 
@@ -4760,7 +4761,7 @@ Used in:
 
 - `python/fdmr_adapters/usbr_cvo.py:3`: for the Delta under the State Water Board's D-1641 (ref:swrcb_d1641; Figure 3 there gives its
 - `python/fdmr_plugins/registry.py:344`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
-- `regions/sf-bay-delta/dsm2.toml:257`: water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the
+- `regions/sf-bay-delta/dsm2.toml:259`: water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the
 
 ## swrcb2001d1643
 
@@ -5054,8 +5055,8 @@ Used in:
 - `regions/sf-bay-delta/blocks/canals.toml:19`: lines = { file = "canals.json", source = ["ref:dwr_i17_swp", "ref:nhd"] }
 - `regions/sf-bay-delta/blocks/yolo.toml:22`: line = { file = "yolo.json", source = "ref:nhd" }
 - `regions/sf-bay-delta/canals.toml:13`: nhd: USGS National Hydrography Dataset, flowlines (ref:nhd; public domain),
-- `regions/sf-bay-delta/dsm2.toml:615`: 2026; ref:nhd).
-- `regions/sf-bay-delta/dsm2.toml:623`: or the NHD waterbody holding a point (ref:nhd). The tool prints each one's
+- `regions/sf-bay-delta/dsm2.toml:617`: 2026; ref:nhd).
+- `regions/sf-bay-delta/dsm2.toml:625`: or the NHD waterbody holding a point (ref:nhd). The tool prints each one's
 - `tools/validation/breach_sites/README.md:10`: The network's water:** USGS NHD High Resolution's open water (ref:nhd), the pieces within 50 m of DWR's channel lines (ref:dwr2026dsm2grid; `fdmr_plugins.flooded.network_water`), as the flooded ground
 - `tools/validation/breach_sites/hypsometry.py:5`: 3.3 m), the network's water from USGS NHD High Resolution (ref:nhd), the
 - `tools/validation/flooded_ground/README.md:22`: The network's water (#164):** the open water USGS NHD High Resolution draws as outlines (ref:nhd; rivers, canals, bays, lakes, reservoirs; not its inundation areas or marshes), the pieces of it lying 
@@ -5759,7 +5760,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/blocks/delta.toml:37`: sediment_inflows = { file = "dsm2.toml", at = "sediment.inflows", source = ["ref:wright2005", "ref:dwr2019ar"] }
-- `regions/sf-bay-delta/dsm2.toml:853`: Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section
+- `regions/sf-bay-delta/dsm2.toml:855`: Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section
 
 ## wu1982wind
 

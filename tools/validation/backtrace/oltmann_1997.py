@@ -36,7 +36,6 @@ from fdmr_runner import backtrace as bt  # noqa: E402
 DAY = 86_400
 HOUR = 3600
 PST = 8 * HOUR
-INPUTS, STUDY = "dsm2-2023.01-historical", "studies/historical"
 RUN_FROM, RUN_TO = "1997-04-10", "1997-05-09"  # HYDRO: three weeks of spin-up before the release
 DAYS_FROM = "1997-04-20"  # the day files published (UTC days), to RUN_TO
 STEP = 900  # s, every quarter hour
@@ -54,6 +53,13 @@ def stamp(t: float | None) -> str | None:
     return None if t is None else (datetime.fromtimestamp(t, timezone.utc) - timedelta(seconds=PST)).strftime("%Y-%m-%d %H:%M PST")
 
 
+def older_set(region: Path) -> dict[str, str]:
+    """DWR's 2023.01 historical set, as the region's dsm2.toml names it (older_inputs): 1997 is before the 2026 set."""
+    from fdmr_runner.delta import load as load_dsm2
+
+    return load_dsm2(region)["older_inputs"]
+
+
 def hydro(region: Path, work: Path, lock: str | None) -> Path:
     """HYDRO for the run's window on DWR's historical inputs; returns the run folder."""
     from fdmr_plugins import flooded
@@ -65,7 +71,8 @@ def hydro(region: Path, work: Path, lock: str | None) -> Path:
     cfg = load_dsm2(region)
     if cfg.get("reservoir_surveys"):
         cfg = {**cfg, "reservoir_tables": flooded.load_surveys(region / cfg["reservoir_surveys"])}
-    exp = {"inputs": INPUTS, "study": STUDY}
+    # DWR's 2023.01 set, as dsm2.toml names it (older_inputs); settings_for finds its study below the set's top folder.
+    exp = dict(older_set(region))
     s = experiment.settings_for(cfg, exp)
     run_dir = work / "run"
     start, end = experiment.midnight(RUN_FROM), experiment.midnight(RUN_TO) + DAY
@@ -225,7 +232,7 @@ def main(argv: list[str] | None = None) -> int:
         gpath, days = publish(region, run_dir, work / "published")
     reach = bt.load_reach(gpath, days)
     result = score(case, reach, shift, args.parcels)
-    result["flows"] = "given" if args.reach else f"HYDRO on DWR's {INPUTS}, {RUN_FROM} to {RUN_TO}"
+    result["flows"] = "given" if args.reach else f"HYDRO on DWR's {older_set(region)['inputs']}, {RUN_FROM} to {RUN_TO}"
     if shift:
         result["shifted_s"] = shift
     path = Path(args.json) if args.json else work / "oltmann_1997.json"

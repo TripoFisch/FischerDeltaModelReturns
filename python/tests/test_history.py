@@ -528,3 +528,23 @@ def test_the_check_runs_our_solver_through_a_forced_year_and_says_when_it_ran_dr
     seen.clear()
     monkeypatch.setattr(driver, "run", lambda d: None)
     assert ex.run_through(s, run, text, t("1977-04-01"), t("1977-10-01"), 60).startswith("ran 4 segments")
+
+
+def test_dwrs_2023_set_is_found_as_its_zip_unzips(tmp_path):
+    """DWR's 2023.01 zip (installed 2 Dec 2026) unzips to
+    dsm2_2023.01_historical_update/study_template/historical, its inputs two
+    folders up. dsm2.toml's older_inputs and the experiments on that set must
+    find its study there."""
+    from fdmr_runner.delta import load as load_dsm2
+
+    older = load_dsm2(REGION)["older_inputs"]
+    top = tmp_path / "inputs" / older["inputs"] / "dsm2_2023.01_historical_update"
+    study_dir = top / "study_template" / "historical"
+    study_dir.mkdir(parents=True)
+    (study_dir / "config.inp").write_text("ENVVAR\nNAME VALUE\nDSM2INPUTDIR ../../common_input\nEND\n", encoding="utf-8")
+    (top / "common_input").mkdir()
+    found = ex.find_study(tmp_path / "inputs" / older["inputs"], older["study"])
+    assert found == study_dir and (found / "../../common_input").resolve() == (top / "common_input").resolve()
+    doc = tomllib.loads((REGION / "experiments_history.toml").read_text(encoding="utf-8"))
+    on_older = [e for e in doc["experiment"] if e.get("inputs") == older["inputs"]]
+    assert on_older and all(e["study"] == older["study"] for e in on_older)
