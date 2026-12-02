@@ -8,6 +8,11 @@
 
 spinup_days = 21  # a run's first days are not targets: QUAL and the antecedent flow are still settling (FDMR's choice)
 min_hours = 18  # a day counts with this many hours of records, as the experiments' daily means do
+# A station's what-if is answered only with at least this Nash-Sutcliffe
+# efficiency against the full model, each year held out, on typical days
+# (skill.json). Below it the quick look leaves the station to the full run.
+# On the first training (1 Dec 2026) that left the interior and south Delta.
+min_nse = 0.5  # FDMR's choice: half the variance explained
 
 # The flows that push the salt back at a station: the net flow less `pull`
 # (fitted per station, 0 to 2) times this group's withdrawals.

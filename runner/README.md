@@ -222,9 +222,11 @@ newest Delta run once (a few tens of seconds) and keeps its daily forcing in
 
 Training is by hand, as a job: three steps, one after another, each at the
 lowest priority, single-threaded and capped. The build reads the run
-folders' tidefiles and QUAL output a block at a time (under 0.5 GB of
-memory; bounded by reading, tens of minutes for a dozen runs); training and
-the hold-out check fit six numbers per station by least squares (minutes).
+folders' tidefiles and QUAL output a block at a time; training and the
+hold-out check fit six numbers per station by least squares. On the first
+training (8 runs, 2360 days) the build took 22 s with a memory peak of
+1.1 GB as systemd counts it, page cache included (7.5 s of CPU: it waits
+on the disk), training 8 s and the hold-out check 34 s, each under 50 MB.
 A run folder that has gone (a cycle prunes its runs) is left out and said
 so. As **root** inside the runner:
 
@@ -248,9 +250,54 @@ journalctl -u fdmr-emulator-build -u fdmr-emulator-train -u fdmr-emulator-evalua
 The build prints each run's days and hold-out group (the year of its middle
 day: 2015, 2018, 2021, 2023 and 2026 here); `training.json`, `model.json`
 and `skill.json` are written to the emulator's folder, and the skill to the
-validation page (`validation/emulator.json`). Train again when the archive
-has grown (more experiments, or our own solver's runs once it is the
-backbone, #179). A trial quick look by hand, without the endpoint:
+validation page (`validation/emulator.json`). The quick look answers no
+station until `skill.json` exists. Train again when the archive has grown
+(more experiments, or our own solver's runs once it is the backbone, #179).
+A build reads only the folders it is given, and the experiments' scratch
+folders get pruned: keep a copy of `training.json` before building again
+(it holds every run's daily inputs and EC, so the years it had can be put
+back; #225).
+
+### What the first training found (1 Dec 2026)
+
+Eight runs: the four experiment years (`scratch/exp44`: False River barrier
+2015 and 2021, Suisun gates 2018 and 2023, 549 or 365 days each) and four
+2026 runs (two live, two hindcast, 133 days each from late July or early
+August). Each year was held out in turn; scored against the full model's
+daily EC after the spin-up, typical days (inside the training's 5-95%
+range) apart from the extremes.
+
+- **X2** is close: RMSE 1.27 km on typical days (bias +0.04 km, the
+  largest miss 5.1 km), 1.12 km on the extremes (largest 7.2 km).
+- **The western Delta and the Sacramento side follow the model**:
+  Nash-Sutcliffe efficiency on typical days 0.98 at Port Chicago, 0.95 at
+  Mallard, 0.93 at Collinsville, 0.85 at Emmaton, 0.82 at Antioch, 0.63 at
+  Rio Vista; Mossdale (on the San Joaquin, the south river's water) 0.70;
+  Jersey Point 0.59 and False River 0.57.
+- **The interior and south Delta do not**: Dutch Slough 0.46, Holland Cut
+  0.36, Old River at Bacon Island 0.28, near Tracy 0.25, at Highway 4
+  0.21, Rough and Ready Island 0.13, Middle River 0.12, Victoria Canal
+  0.11, Turner Cut -0.01. Their fits sit on the bounds of the form (shape
+  exponent p at its floor 0.1 at Old River near Tracy, Turner Cut, Rough
+  and Ready and Mossdale; the antecedent flow's beta at its ceiling 1e5 at
+  Middle River, Victoria Canal, Old River near Tracy, Turner Cut and Rough
+  and Ready): the antecedent outflow carries almost nothing there, and the
+  exports' pull is fitted as zero at most of them. Their salt comes from
+  the San Joaquin, the islands' drainage and the export pumps' draw, which
+  an outflow-driven sea-salt law does not hold (#224).
+- **The newest year is the hardest**: held out, 2026 (trained on the four
+  experiment years only) has Port Chicago at 0.84 with a bias of -580
+  uS/cm, and Jersey Point and False River near 0.2. Held out, the wet 2023
+  had 129 days beyond the others' 30-day outflow; the archive has few wet
+  or very dry years.
+
+So the quick look answers only the stations at or above `min_nse`
+(emulator.toml, 0.5): that leaves the interior and south Delta to the full
+run, and says so. A station the form cannot follow also hardly moves
+when a what-if changes the flows, and a "no change" there would read as an
+answer. X2 with the what-if is placed only when all of X2's stations pass.
+
+A trial quick look by hand, without the endpoint:
 
 ```sh
 echo '{"changes": [{"flow": "north", "add_m3s": 200, "from": "2026-12-03T00:00Z"}]}' > /tmp/w.json

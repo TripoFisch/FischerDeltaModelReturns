@@ -542,30 +542,31 @@ Every number the model is set with: in each region's settings and among the mode
 | --- | --- | --- | --- |
 | [9](../regions/sf-bay-delta/emulator.toml#L9) | `spinup_days` | `21` | a run's first days are not targets: QUAL and the antecedent flow are still settling (FDMR's choice) |
 | [10](../regions/sf-bay-delta/emulator.toml#L10) | `min_hours` | `18` | a day counts with this many hours of records, as the experiments' daily means do |
+| [15](../regions/sf-bay-delta/emulator.toml#L15) | `min_nse` | `0.5` | A station's what-if is answered only with at least this Nash-Sutcliffe efficiency against the full model, each year held out, on typical days (skill.json). Below it the quick look leaves the station to the full run. On the first training (1 Dec 2026) that left the interior and south Delta. FDMR's choice: half the variance explained |
 | | **`release[1]`** | | A release changed in the editor reaches the Delta's input this many days later, unchanged in size: a rough guide (FDMR's choice, from the rivers' lengths at about 1 m/s; the full run carries it down the river model). |
-| [60](../regions/sf-bay-delta/emulator.toml#L60) | `release[1]`<br>`travel_days` | `3` |  |
+| [65](../regions/sf-bay-delta/emulator.toml#L65) | `release[1]`<br>`travel_days` | `3` |  |
 | | **`release[2]`** | | See the note on `release[1]`. |
-| [65](../regions/sf-bay-delta/emulator.toml#L65) | `release[2]`<br>`travel_days` | `1` |  |
+| [70](../regions/sf-bay-delta/emulator.toml#L70) | `release[2]`<br>`travel_days` | `1` |  |
 | | **`release[3]`** | | See the note on `release[1]`. |
-| [70](../regions/sf-bay-delta/emulator.toml#L70) | `release[3]`<br>`travel_days` | `2` |  |
+| [75](../regions/sf-bay-delta/emulator.toml#L75) | `release[3]`<br>`travel_days` | `2` |  |
 | | **`release[4]`** | | See the note on `release[1]`. |
-| [75](../regions/sf-bay-delta/emulator.toml#L75) | `release[4]`<br>`travel_days` | `2.5` |  |
+| [80](../regions/sf-bay-delta/emulator.toml#L80) | `release[4]`<br>`travel_days` | `2.5` |  |
 | | **`release[5]`** | | See the note on `release[1]`. |
-| [80](../regions/sf-bay-delta/emulator.toml#L80) | `release[5]`<br>`travel_days` | `2.5` |  |
+| [85](../regions/sf-bay-delta/emulator.toml#L85) | `release[5]`<br>`travel_days` | `2.5` |  |
 | | **`release[6]`** | | See the note on `release[1]`. |
-| [85](../regions/sf-bay-delta/emulator.toml#L85) | `release[6]`<br>`travel_days` | `1` |  |
+| [90](../regions/sf-bay-delta/emulator.toml#L90) | `release[6]`<br>`travel_days` | `1` |  |
 | | **`release[7]`** | | See the note on `release[1]`. |
-| [90](../regions/sf-bay-delta/emulator.toml#L90) | `release[7]`<br>`travel_days` | `1` |  |
+| [95](../regions/sf-bay-delta/emulator.toml#L95) | `release[7]`<br>`travel_days` | `1` |  |
 | | **`release[8]`** | | See the note on `release[1]`. |
-| [95](../regions/sf-bay-delta/emulator.toml#L95) | `release[8]`<br>`travel_days` | `1` |  |
+| [100](../regions/sf-bay-delta/emulator.toml#L100) | `release[8]`<br>`travel_days` | `1` |  |
 | | **`release[9]`** | | See the note on `release[1]`. |
-| [100](../regions/sf-bay-delta/emulator.toml#L100) | `release[9]`<br>`travel_days` | `1.5` |  |
+| [105](../regions/sf-bay-delta/emulator.toml#L105) | `release[9]`<br>`travel_days` | `1.5` |  |
 | | **`release[10]`** | | See the note on `release[1]`. |
-| [105](../regions/sf-bay-delta/emulator.toml#L105) | `release[10]`<br>`travel_days` | `2` |  |
+| [110](../regions/sf-bay-delta/emulator.toml#L110) | `release[10]`<br>`travel_days` | `2` |  |
 | | **`release[11]`** | | See the note on `release[1]`. |
-| [110](../regions/sf-bay-delta/emulator.toml#L110) | `release[11]`<br>`travel_days` | `3` |  |
+| [115](../regions/sf-bay-delta/emulator.toml#L115) | `release[11]`<br>`travel_days` | `3` |  |
 | | **`x2`** | | X2 as DWR's CX2 places it: where the daily EC falls to 2,640 uS/cm, linear between the stations either side, by their distance from the Golden Gate (overlays.toml's x2 and its check). |
-| [116](../regions/sf-bay-delta/emulator.toml#L116) | `x2`<br>`threshold` | `2640.0` |  |
+| [121](../regions/sf-bay-delta/emulator.toml#L121) | `x2`<br>`threshold` | `2640.0` |  |
 
 ### exchange.toml
 
@@ -1696,13 +1697,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/delta.py:53](../python/fdmr_runner/delta.py#L53) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/delta.py:54](../python/fdmr_runner/delta.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/delta.py:57](../python/fdmr_runner/delta.py#L57) | `BLEND` | `96` | forecasts join the measured series over a day |
-| [python/fdmr_runner/emulator.py:104](../python/fdmr_runner/emulator.py#L104) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/emulator.py:105](../python/fdmr_runner/emulator.py#L105) | `G_SCALE` | `1000.0` | m3/s: G is used as G / G_SCALE, so `a` is of order one |
-| [python/fdmr_runner/emulator.py:106](../python/fdmr_runner/emulator.py#L106) | `G_MIN` | `1.0` | m3/s: the antecedent outflow never falls below this (it would never recover from 0) |
-| [python/fdmr_runner/emulator.py:107](../python/fdmr_runner/emulator.py#L107) | `BLOCK` | `2880` | tidefile records read at a time (10 days of 5-minute records) |
-| [python/fdmr_runner/emulator.py:112](../python/fdmr_runner/emulator.py#L112) | `STARTS` | `([1.0, 1.0, 0.5, 0.5, 0.3, 2000.0], [3.0, 0.5, 0.8, 1.0, 0.1, 500.0], [0.3, 1.5, 0.2, 0.0, 0.8, 10_000.0])` |  |
-| [python/fdmr_runner/emulator.py:113](../python/fdmr_runner/emulator.py#L113) | `ENVELOPE_PCT` | `(5, 95)` | the typical range; beyond it a day is an extreme |
-| [python/fdmr_runner/emulator.py:114](../python/fdmr_runner/emulator.py#L114) | `TRAILING` | `30` | days: the envelope also checks the outflow's trailing mean |
+| [python/fdmr_runner/emulator.py:108](../python/fdmr_runner/emulator.py#L108) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/emulator.py:109](../python/fdmr_runner/emulator.py#L109) | `G_SCALE` | `1000.0` | m3/s: G is used as G / G_SCALE, so `a` is of order one |
+| [python/fdmr_runner/emulator.py:110](../python/fdmr_runner/emulator.py#L110) | `G_MIN` | `1.0` | m3/s: the antecedent outflow never falls below this (it would never recover from 0) |
+| [python/fdmr_runner/emulator.py:111](../python/fdmr_runner/emulator.py#L111) | `BLOCK` | `2880` | tidefile records read at a time (10 days of 5-minute records) |
+| [python/fdmr_runner/emulator.py:116](../python/fdmr_runner/emulator.py#L116) | `STARTS` | `([1.0, 1.0, 0.5, 0.5, 0.3, 2000.0], [3.0, 0.5, 0.8, 1.0, 0.1, 500.0], [0.3, 1.5, 0.2, 0.0, 0.8, 10_000.0])` |  |
+| [python/fdmr_runner/emulator.py:117](../python/fdmr_runner/emulator.py#L117) | `ENVELOPE_PCT` | `(5, 95)` | the typical range; beyond it a day is an extreme |
+| [python/fdmr_runner/emulator.py:118](../python/fdmr_runner/emulator.py#L118) | `TRAILING` | `30` | days: the envelope also checks the outflow's trailing mean |
+| [python/fdmr_runner/emulator.py:119](../python/fdmr_runner/emulator.py#L119) | `MIN_NSE` | `0.5` | a station's what-if is answered only with at least this hold-out NSE on typical days (FDMR's choice; emulator.toml min_nse) |
 | [python/fdmr_runner/exchange.py:60](../python/fdmr_runner/exchange.py#L60) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/exchange.py:61](../python/fdmr_runner/exchange.py#L61) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/exchange.py:694](../python/fdmr_runner/exchange.py#L694) | `AREAS` | `8` | fdmr_math::visits::AREAS: area 0 the estuary, 1 to 7 its bays |

@@ -70,7 +70,11 @@ own level). X2 is placed from the stations' daily EC as DWR's CX2 is
 is checked against the training envelope (each input's range in the
 training set): outside it the answer says so and defers to the full model.
 A breach, a gate or a barrier is not an emulator input: those what-ifs go
-to the full model.
+to the full model. A station whose hold-out skill (below) is under
+`min_nse` on typical days, or that has not been scored, gets no answer:
+the what-if lists it as low skill and leaves it to the full run, because a
+station the form cannot follow also does not move when the what-if changes
+the flows, and "no change" would read as an answer.
 
 **The skill** (`evaluate`) is the hold-out check against the full model:
 each group left out in turn, fitted on the rest, and scored on the left-out
@@ -112,6 +116,7 @@ UPPER = np.array([1e3, 3.0, 1.0, 3.0, 2.0, 1e5])
 STARTS = ([1.0, 1.0, 0.5, 0.5, 0.3, 2000.0], [3.0, 0.5, 0.8, 1.0, 0.1, 500.0], [0.3, 1.5, 0.2, 0.0, 0.8, 10_000.0])
 ENVELOPE_PCT = (5, 95)  # the typical range; beyond it a day is an extreme
 TRAILING = 30  # days: the envelope also checks the outflow's trailing mean
+MIN_NSE = 0.5  # a station's what-if is answered only with at least this hold-out NSE on typical days (FDMR's choice; emulator.toml min_nse)
 
 
 # --------------------------------------------------------------------------- config
@@ -611,9 +616,29 @@ def changed(F: dict, cfg: dict, first_day: int, changes: list[dict]) -> dict:
     return G
 
 
-def predict(model: dict, base: dict, cfg: dict, changes: list[dict]) -> dict:
+def skill_of(skill: dict | None, cfg: dict) -> dict:
+    """What the hold-out check (skill.json) says the emulator may answer:
+    the stations at or above `min_nse` on typical days, the rest as low
+    skill, and X2's typical error. Unscored, every station is low skill."""
+    floor = float(cfg.get("min_nse", MIN_NSE))
+    scored = (skill or {}).get("stations", {}).get("typical", {})
+    named = {s["site"]: s.get("name", s["site"]) for s in cfg["station"]}
+    good, low = {}, []
+    for site in stations(cfg):
+        sc = scored.get(site) or {}
+        nse = sc.get("nse")
+        if nse is not None and nse >= floor:
+            good[site] = {"nse": nse, "rmse": sc.get("rmse")}
+        else:
+            low.append({"site": site, "name": named.get(site, site), "nse": nse})
+    x2s = (skill or {}).get("x2", {}).get("typical", {})
+    return {"scored": skill is not None, "min_nse": floor, "x2_rmse_km": x2s.get("rmse_km"), "stations": good, "low": low}
+
+
+def predict(model: dict, base: dict, cfg: dict, changes: list[dict], skill: dict | None = None) -> dict:
     """A what-if on a baseline run: the full model's EC moved by the
-    emulator's change, X2 from it, and the envelope check of the changed days."""
+    emulator's change at each station with the skill to answer (skill_of),
+    X2 from it, and the envelope check of the changed days."""
     F = {k: np.asarray(v, dtype=float) for k, v in base["forcing"].items()}
     G = changed(F, cfg, base["first_day"], changes)
     e0, e1 = emulate(model, F, cfg), emulate(model, G, cfg)
@@ -631,14 +656,21 @@ def predict(model: dict, base: dict, cfg: dict, changes: list[dict]) -> dict:
             ec1[s] = list(y)
         elif s in e0:
             ec1[s] = [None if v is None else round(max(float(v) + float(e1[s][i] - e0[s][i]), 0.0), 1) for i, v in enumerate(y)]
-    x_base, x_new = x2(ec0, cfg), x2(ec1, cfg)
+    sk = skill_of(skill, cfg)
+    low = {r["site"] for r in sk["low"]}
+    x2_low = sorted(low & {x["site"] for x in cfg.get("x2", {}).get("sites", [])})
+    x_base = x2(ec0, cfg)
+    x_new = [None] * n if x2_low else x2(ec1, cfg)  # placed only from stations with the skill to answer
     env = model["envelope"]
     out_env = outside(G, env, cfg, touched)
     keep = [i for i in range(n) if show[i]]
     return {
         "run": base["name"], "days": [iso(base["first_day"] + i) for i in keep],
         "changed_days": int(touched.sum()),
-        "stations": {s: {"model": [ec0[s][i] for i in keep], "whatif": [ec1[s][i] for i in keep]} for s in ec1 if s != sea_site},
+        "stations": {s: {"model": [ec0[s][i] for i in keep], "whatif": [ec1[s][i] for i in keep]}
+                     for s in ec1 if s != sea_site and s in sk["stations"]},
+        "skill": {k: sk[k] for k in ("scored", "min_nse", "x2_rmse_km", "stations")},
+        "low_skill": sk["low"], **({"x2_low_skill": x2_low} if x2_low else {}),
         "x2": {"model": [x_base[i] for i in keep], "whatif": [x_new[i] for i in keep]},
         "net_flow": {"model": [round(float(F["q_net"][i]), 1) for i in keep], "whatif": [round(float(G["q_net"][i]), 1) for i in keep]},
         "inside_envelope": not out_env, "outside_envelope": out_env,
@@ -657,6 +689,12 @@ def baseline(run_dir: Path, cfg: dict, out: Path) -> dict:
         old.unlink(missing_ok=True)
     keep.write_text(json.dumps(run, separators=(",", ":")), encoding="utf-8")
     return run
+
+
+def read_skill(out: Path) -> dict | None:
+    """The hold-out check's skill.json beside the model, if `evaluate` has run."""
+    f = out / "skill.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
 def newest_run(runs_dir: Path) -> Path | None:
@@ -680,7 +718,7 @@ def quick(region_dir: Path, out: Path, runs_dir: Path, spec: dict, store=None) -
     changes, notes = flow_changes(cfg, spec, store, region_dir)
     if not changes:
         return {"edits": notes, "error": "nothing in this what-if the emulator can answer: run the full model"}
-    res = predict(json.loads(mf.read_text(encoding="utf-8")), baseline(run, cfg, out), cfg, changes)
+    res = predict(json.loads(mf.read_text(encoding="utf-8")), baseline(run, cfg, out), cfg, changes, read_skill(out))
     return {"edits": notes, **res, "seconds": round(time.time() - t, 2),
             "note": "the emulator's rough answer, not the model's: the full run is the answer to trust"}
 
@@ -765,7 +803,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.run:
         changes, notes = flow_changes(cfg, spec, store, region)
         res = {"edits": notes, **predict(json.loads((out / "model.json").read_text(encoding="utf-8")),
-                                          baseline(Path(a.run), cfg, out), cfg, changes)}
+                                          baseline(Path(a.run), cfg, out), cfg, changes, read_skill(out))}
     else:
         res = quick(region, out, Path(a.runs or "."), spec, store)
     print(json.dumps(res, indent=1))
