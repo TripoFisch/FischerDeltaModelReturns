@@ -1,0 +1,216 @@
+# The what-ifs' emulator (#193, fdmr_runner.emulator): a fast stand-in for
+# the Delta run, trained on the Delta's own DSM2 runs, for a rough answer in
+# seconds. Never the published forecast.
+#
+# Channels are DSM2's (DWR's grid). A station's channel is the one QUAL's
+# EC output names for it (output_ec_calib*.inp; the tidefile's own
+# output_channel table, which gives Mallard on 437 and Martinez on 441).
+
+spinup_days = 21  # a run's first days are not targets: QUAL and the antecedent flow are still settling (FDMR's choice)
+min_hours = 18  # a day counts with this many hours of records, as the experiments' daily means do
+
+# The flows that push the salt back at a station: the net flow less `pull`
+# (fitted per station, 0 to 2) times this group's withdrawals.
+pull = "exports"
+
+# The seaward boundary: its EC is the sea's water in the emulator.
+[sea]
+site = "MRZ"
+channel = 441
+
+# The tide's daily range and mean level, at the seaward boundary.
+[tide]
+channel = 441
+
+# The river waters a station's fresh water is a mixture of: QUAL's EC where
+# each comes in. The first two are mixed (the emulator's w).
+[[river]]
+id = "north"  # the Sacramento at Freeport
+channel = 414
+
+[[river]]
+id = "south"  # the San Joaquin at Vernalis
+channel = 17
+
+# Groups of the tidefile's external flows (qext). Their sum is not the net
+# flow: that is every external flow, island diversions and returns too.
+[[flows]]
+id = "north"
+names = ["sac", "yolo", "yolo_toe"]
+
+[[flows]]
+id = "east"
+names = ["cosumnes", "moke", "calaveras"]
+
+[[flows]]
+id = "south"
+names = ["vernalis"]
+
+[[flows]]
+id = "exports"
+kind = "withdrawal"  # a change here is more (or less) taken out
+names = ["swp", "cvp", "ccc", "cccoldr", "ccw", "north_bay"]
+
+# A release changed in the editor reaches the Delta's input this many days
+# later, unchanged in size: a rough guide (FDMR's choice, from the rivers'
+# lengths at about 1 m/s; the full run carries it down the river model).
+[[release]]
+reach = "river"
+flow = "north"
+travel_days = 3
+
+[[release]]
+reach = "american"
+flow = "north"
+travel_days = 1
+
+[[release]]
+reach = "feather"
+flow = "north"
+travel_days = 2
+
+[[release]]
+reach = "yuba"
+flow = "north"
+travel_days = 2.5
+
+[[release]]
+reach = "bear"
+flow = "north"
+travel_days = 2.5
+
+[[release]]
+reach = "mokelumne"
+flow = "east"
+travel_days = 1
+
+[[release]]
+reach = "cosumnes"
+flow = "east"
+travel_days = 1
+
+[[release]]
+reach = "calaveras"
+flow = "east"
+travel_days = 1
+
+[[release]]
+reach = "stanislaus"
+flow = "south"
+travel_days = 1.5
+
+[[release]]
+reach = "tuolumne"
+flow = "south"
+travel_days = 2
+
+[[release]]
+reach = "merced"
+flow = "south"
+travel_days = 3
+
+# X2 as DWR's CX2 places it: where the daily EC falls to 2,640 uS/cm,
+# linear between the stations either side, by their distance from the
+# Golden Gate (overlays.toml's x2 and its check).
+[x2]
+threshold = 2640.0
+sites = [
+  { site = "MRZ", km = 56 },
+  { site = "PCT", km = 64 },
+  { site = "MAL", km = 74 },
+  { site = "CLL", km = 81 },
+  { site = "EMM", km = 92 },
+  { site = "RVB", km = 100 },
+]
+
+# The stations emulated: CDEC's sites, on the X2 axis first, then the western
+# and interior Delta.
+[[station]]
+site = "PCT"
+name = "Port Chicago"
+channel = 438
+
+[[station]]
+site = "MAL"
+name = "Mallard Island"
+channel = 437
+
+[[station]]
+site = "CLL"
+name = "Collinsville"
+channel = 436
+
+[[station]]
+site = "EMM"
+name = "Emmaton"
+channel = 495
+
+[[station]]
+site = "RVB"
+name = "Rio Vista Bridge"
+channel = 430
+
+[[station]]
+site = "ANH"
+name = "Antioch"
+channel = 51
+
+[[station]]
+site = "JER"
+name = "Jersey Point"
+channel = 83
+
+[[station]]
+site = "FAL"
+name = "False River"
+channel = 279
+
+[[station]]
+site = "DSJ"
+name = "Dutch Slough at Jersey Island"
+channel = 274
+
+[[station]]
+site = "HOL"
+name = "Holland Cut"
+channel = 117
+
+[[station]]
+site = "OBI"
+name = "Old River at Bacon Island"
+channel = 106
+
+[[station]]
+site = "OH4"
+name = "Old River at Highway 4"
+channel = 90
+
+[[station]]
+site = "MDM"
+name = "Middle River at Middle River"
+channel = 144
+
+[[station]]
+site = "VCU"
+name = "Victoria Canal"
+channel = 229
+
+[[station]]
+site = "OLD"
+name = "Old River near Tracy"
+channel = 71
+
+[[station]]
+site = "TRN"
+name = "Turner Cut"
+channel = 172
+
+[[station]]
+site = "RRI"
+name = "San Joaquin at Rough and Ready Island"
+channel = 20
+
+[[station]]
+site = "MSD"
+name = "San Joaquin at Mossdale"
+channel = 6

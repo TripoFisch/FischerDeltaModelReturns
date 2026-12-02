@@ -135,6 +135,7 @@ flowchart TD
   cyc["each cycle's own checks<br/>DSM2 against stations (flow, EC, temperature, SSC);<br/>Bay against stations, bottom sensors and HF radar;<br/>X2 at the surface and the bed; the coast against buoys,<br/>radar and satellite sea level; the Rhine-Meuse network<br/>against its stations; our solver against HYDRO (shadow.json)"] --> pg
   rep["validation reports, by region<br/>docs/validation/*.md from tools/validation/checks.toml:<br/>standard measures, held out or not, beside published skill"] --> vp
   ex["experiments: past barriers and gate changes rerun<br/>fdmr_runner.experiment; known misfits documented"] --> vp
+  em["the what-ifs' emulator, trained on the model's own runs<br/>fdmr_runner.emulator; each year held out in turn (#193)"] --> vp
   lg --> pe(["a person reads them"])
   pg --> pe
   vp --> pe

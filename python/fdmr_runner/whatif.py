@@ -20,6 +20,14 @@ load on the runner.
   guessable, and the result is published anyway).
 - `GET /whatif/menu/<region>`: the visitors' menu and each item's run this
   period (fdmr_runner.whatif_menu, #159).
+- `POST /whatif/quick/<region>`, `{"edits": [...]}` (the editor's
+  `dam-release` edits) and/or `{"changes": [{flow, add_m3s, from, to}]}`,
+  with the owner's key: the emulator's rough answer at once
+  (fdmr_runner.emulator, #193), 200 with each station's EC and X2 beside
+  the newest Delta run's, and whether the what-if stays inside what the
+  emulator was trained on; 404 for a region without an emulator, 409 when
+  it cannot answer (not trained, no run, nothing it takes). Nothing is
+  queued and nothing is run.
 - `POST /whatif/menu/<region>/<item>`: ask for a menu item. Its run is
   shared: 200 with this period's run of it if there is one; else 202 and it
   is queued, for the owner's key always, for anyone only where the region's
@@ -255,6 +263,7 @@ def enqueue(spec: dict, jobs: Path = JOBS, now: float | None = None, who: str = 
 
 class Handler(BaseHTTPRequestHandler):
     jobs = JOBS
+    data = DATA
     key_file = KEY_FILE
     known: set[str] = set()
     code = CODE
@@ -272,27 +281,45 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):  # one line per request on stderr, for the journal; no keys in it
         sys.stderr.write(f"{self.command} {self.path.split('?')[0]} {args[1] if len(args) > 1 else ''}\n")
 
-    def do_POST(self):
-        m = re.match(r"^/whatif/menu/([a-z0-9-]+)/([a-z0-9_-]+)/?$", self.path.split("?")[0])
-        if m:
-            return self._menu_post(m.group(1), m.group(2))
-        if self.path.split("?")[0].rstrip("/") != "/whatif":
-            return self._send(404, {"error": "no such endpoint"})
+    def _owner_body(self) -> dict | None:
+        """The request's JSON body, once the owner's key is checked; None
+        once a refusal has been sent."""
         code = authorised(self.headers.get("Authorization"), self.key_file)
         if code != 200:
-            return self._send(code, {"error": "the owner's key is needed" if code == 401 else "that key is refused"})
+            self._send(code, {"error": "the owner's key is needed" if code == 401 else "that key is refused"})
+            return None
         try:
             size = int(self.headers.get("Content-Length") or "-1")
         except ValueError:
             size = -1
         if size < 0:
-            return self._send(411, {"error": "Content-Length is needed"})
+            self._send(411, {"error": "Content-Length is needed"})
+            return None
         if size > MAX_BODY:
-            return self._send(413, {"error": f"larger than {MAX_BODY} bytes"})
+            self._send(413, {"error": f"larger than {MAX_BODY} bytes"})
+            return None
         try:
-            spec = json.loads(self.rfile.read(size).decode("utf-8"))
+            body = json.loads(self.rfile.read(size).decode("utf-8"))
         except (ValueError, UnicodeDecodeError):
-            return self._send(400, {"error": "not JSON"})
+            self._send(400, {"error": "not JSON"})
+            return None
+        if not isinstance(body, dict):
+            self._send(400, {"error": "not a JSON object"})
+            return None
+        return body
+
+    def do_POST(self):
+        m = re.match(r"^/whatif/menu/([a-z0-9-]+)/([a-z0-9_-]+)/?$", self.path.split("?")[0])
+        if m:
+            return self._menu_post(m.group(1), m.group(2))
+        q = re.match(r"^/whatif/quick/([a-z0-9-]+)/?$", self.path.split("?")[0])
+        if q:
+            return self._quick_post(q.group(1))
+        if self.path.split("?")[0].rstrip("/") != "/whatif":
+            return self._send(404, {"error": "no such endpoint"})
+        spec = self._owner_body()
+        if spec is None:
+            return None
         problems = check(spec, self.known)
         if problems:
             return self._send(400, {"error": "the specification is not valid", "problems": problems[:50]})
@@ -300,6 +327,30 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(429, {"error": f"{MAX_QUEUED} what-ifs are already waiting"})
         s = enqueue(spec, self.jobs)
         return self._send(202, {"id": s["id"], "status": s["status"], "status_url": f"runner/whatif/{s['id']}"})
+
+    def _quick_post(self, region: str):
+        """The emulator's rough answer to a what-if, at once (#193)."""
+        from . import emulator
+
+        spec = self._owner_body()
+        if spec is None:
+            return None
+        rdir = self.code / "regions" / region
+        if region not in self.known or emulator.load(rdir) is None:
+            return self._send(404, {"error": "no emulator for that region"})
+        store = None
+        if (self.data / "store" / "fdmr.sqlite").exists():
+            from fdmr_store import Store
+
+            store = Store(self.data / "store" / "fdmr.sqlite")
+        try:
+            res = emulator.quick(rdir, self.data / "emulator" / region, self.data / "delta" / region / "runs", spec, store)
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            return self._send(500, {"error": f"the emulator failed: {type(e).__name__}: {e}"[:300]})
+        finally:
+            if store is not None:
+                store.close()
+        return self._send(409 if "error" in res else 200, res)
 
     def _menu_post(self, region: str, item: str):
         from . import whatif_menu
@@ -342,8 +393,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def server(host: str, port: int, jobs: Path = JOBS, key_file: Path = KEY_FILE, known: set[str] | None = None,
-           code: Path = CODE) -> ThreadingHTTPServer:
-    h = type("H", (Handler,), {"jobs": jobs, "key_file": key_file, "known": known if known is not None else regions(code), "code": code})
+           code: Path = CODE, data: Path = DATA) -> ThreadingHTTPServer:
+    h = type("H", (Handler,), {"jobs": jobs, "key_file": key_file, "known": known if known is not None else regions(code), "code": code,
+                               "data": data})
     jobs.mkdir(parents=True, exist_ok=True)
     return ThreadingHTTPServer((host, port), h)
 

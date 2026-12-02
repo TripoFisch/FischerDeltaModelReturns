@@ -20,6 +20,8 @@
   import { proposal } from "./patch";
   import { graph as toGraph, relax, type Graph } from "./schematic";
   import Schematic from "./Schematic.svelte";
+  import QuickLook from "./QuickLook.svelte";
+  import type { Quick } from "./quick";
   import Version from "../Version.svelte";
   import { handoffPlaces, interfaces, parseKey, partBounds, partKey, partShape, search, searchIndex, tomlNumber, type Found, type Handoff, type Iface, type PartRef, type Reach } from "./parts";
   import { describe, ifaceLabel, placeShort, type Every } from "./describe";
@@ -521,6 +523,26 @@
       sending = t("editor_send_unreached");
     }
   }
+  // The emulator's rough answer at once (#193): the same edits, nothing queued or run.
+  let quick = $state<Quick | null>(null);
+  async function quickLook() {
+    if (!ownerKey) return;
+    sending = t("editor_quick_asking");
+    problems = [];
+    quick = null;
+    try {
+      const r = await fetch(own(`runner/whatif/quick/${region}`), { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${ownerKey}` }, body: JSON.stringify({ edits: Object.values(edits) }) });
+      const body = (await r.json().catch(() => ({}))) as Quick;
+      if (r.status === 200) {
+        sending = null;
+        quick = body;
+      } else if (r.status === 401 || r.status === 403) sending = t("editor_send_refused");
+      else if (r.status === 404 || r.status === 405) sending = t("editor_quick_none");
+      else sending = t("editor_quick_cannot", { why: body.error ?? String(r.status) });
+    } catch {
+      sending = t("editor_send_unreached");
+    }
+  }
   let pollTimer: ReturnType<typeof setTimeout> | null = null;
   /** Follow a what-if sent: kept in this browser, so a reload carries on following it. */
   function follow(j: Job) {
@@ -856,9 +878,11 @@
       <input type="text" bind:value={title} placeholder={t("editor_title_placeholder")} aria-label={t("editor_title_placeholder")} />
       <button class="go" disabled={!count} onclick={save}>{t("editor_save")}</button>
       <button disabled={!count} onclick={propose}>{t("editor_propose")}</button>
-      {#if ownerKey}<button class="send" disabled={!count} onclick={send}>{t("editor_send")}</button>{/if}
+      {#if ownerKey}<button class="send" disabled={!count} onclick={send}>{t("editor_send")}</button>
+        <button disabled={!count} onclick={quickLook} title={t("editor_quick_hint")}>{t("editor_quick")}</button>{/if}
       {#if count}<button onclick={() => (edits = {})}>{t("editor_clear")}</button>{/if}
     </div>
+    {#if quick}<QuickLook answer={quick} onclose={() => (quick = null)} />{/if}
     {#if job}
       <div class="job" aria-live="polite">
         <p>
