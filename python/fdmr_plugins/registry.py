@@ -196,7 +196,7 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
         "island-water-use": [Maths("live-ndcu-follow",
                                    "DWR's per-node island water use for the same days of a reference year, each day's net "
                                    "(diversion and seepage less drainage) moved to the live Delta net channel depletion by adding "
-                                   "to the uses in proportion to each node's; a day using less than DWR's is kept as DWR's",
+                                   "to the uses in proportion to each node's, among nodes that use water net; a day using less than DWR's is kept as DWR's",
                                    "DWR's island water use series in DSM2's inputs (ref:dwr2026dsm2input); Reclamation's daily "
                                    "net channel depletion (ref:usbr_cvo)",
                                    "fdmr_plugins.dsm2.study adjust_depletion, fdmr_runner.delta live_depletion")],

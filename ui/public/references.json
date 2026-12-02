@@ -49,7 +49,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 816,
+     "line": 819,
      "text": "Jaffe (2015, ref:achete2015, section 3.1 and table 1),"
     },
     {
@@ -438,17 +438,17 @@
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 26,
+     "line": 28,
      "text": "Martinez's EC** (hourly.csv): DWR's G-model (ref:dwr2001gmodel), as DWR's"
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 74,
+     "line": 76,
      "text": "NGVD = 2.68  # ft: NAVD88 less NGVD29 at Martinez, as DWR's planning script takes it (ref:dwr2001gmodel)"
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 334,
+     "line": 377,
      "text": "\"(ft NAVD88) and Martinez's EC by DWR's G-model (ref:dwr2001gmodel), uS/cm. PST. \""
     }
    ]
@@ -932,7 +932,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 690,
+     "line": 693,
      "text": "ref:brown1987qual2e)."
     }
    ]
@@ -1475,12 +1475,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 857,
+     "line": 860,
      "text": "DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 869,
+     "line": 872,
      "text": "DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above)."
     }
    ]
@@ -1597,7 +1597,7 @@
     },
     {
      "file": "tools/validation/history/README.md",
-     "line": 130,
+     "line": 138,
      "text": "Installed on the runner on 2 Dec 2026 (SHA-256 recorded in `references.toml`, ref:dwr2023dsm2input). DWR's zip unzips to `dsm2_2023.01_historical_update/`, whose study is `study_template/historical` ("
     },
     {
@@ -1625,13 +1625,18 @@
      "text": "| River inflows, exports, Contra Costa Canal | Dayflow, daily (ref:dwr2024dayflow) | measured, as DWR summed it |"
     },
     {
+     "file": "tools/validation/history/README.md",
+     "line": 82,
+     "text": "| Island water use | DWR's 2015 series, each day moved by Dayflow's gross channel depletion's change from the same day of 2015 (GCD less GCD_2015, ref:dwr2024dayflow: 0 to 130 cfs more in 1977) | reco"
+    },
+    {
      "file": "tools/validation/history/prepare_1977.py",
      "line": 8,
      "text": "flows** (daily.csv): DWR's Dayflow, water years 1970-1983 (ref:dwr2024dayflow):"
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 325,
+     "line": 367,
      "text": "f.write(\"# Dayflow (ref:dwr2024dayflow), cfs; EMP's C3 and C10 EC (ref:emp2024dwq), uS/cm, drawn between samples. \""
     }
    ]
@@ -2197,12 +2202,12 @@
     },
     {
      "file": "python/fdmr_plugins/dsm2/history.py",
-     "line": 162,
+     "line": 182,
      "text": "is DWR's False River barrier's (ref:dwr2026dsm2input): a crest above"
     },
     {
      "file": "python/fdmr_plugins/dsm2/history.py",
-     "line": 166,
+     "line": 186,
      "text": "South Delta barriers' (ref:dwr2026dsm2input): `pipes` pipes of"
     },
     {
@@ -2332,12 +2337,12 @@
     },
     {
      "file": "regions/sf-bay-delta/experiments_history.toml",
-     "line": 315,
+     "line": 320,
      "text": "radius, coefficient 0.6, ref:dwr2026dsm2input), and four times as many."
     },
     {
      "file": "regions/sf-bay-delta/experiments_history.toml",
-     "line": 341,
+     "line": 346,
      "text": "(ref:dwr2026dsm2input). In from the end of July; \"removed in January and"
     },
     {
@@ -2922,22 +2927,22 @@
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 15,
+     "line": 17,
      "text": "Vernalis) (ref:emp2024dwq), drawn linearly between the sample days;"
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 34,
+     "line": 36,
      "text": "twice a month, at their own times (ref:emp2024dwq);"
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 325,
+     "line": 367,
      "text": "f.write(\"# Dayflow (ref:dwr2024dayflow), cfs; EMP's C3 and C10 EC (ref:emp2024dwq), uS/cm, drawn between samples. \""
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 366,
+     "line": 409,
      "text": "f.write(\"# Grab samples at their own times, PST: EMP surface EC (uS/cm, ref:emp2024dwq) and USGS Polaris \""
     }
    ]
@@ -3059,7 +3064,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 628,
+     "line": 631,
      "text": "`cells`, its 50 m bins, ref:dwr2020littlefranks), and McCormack-Williamson"
     }
    ]
@@ -4011,17 +4016,17 @@
    "used": [
     {
      "file": "tools/validation/history/README.md",
-     "line": 104,
+     "line": 112,
      "text": "USGS Polaris's salinity at 1 m** from Martinez to Rio Vista, on ten cruises over the run, among them 27 September, 10 November and 8 December 1977, and 4 January and 16 February 1978 (ref:cloern2016wq"
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 35,
+     "line": 37,
      "text": "USGS R/V Polaris's salinity at 1 m on its cruises (ref:cloern2016wq), at"
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 367,
+     "line": 410,
      "text": "\"salinity at 1 m (psu, ref:cloern2016wq). Written by tools/validation/history/prepare_1977.py.\\n\")"
     }
    ]
@@ -5692,12 +5697,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 384,
+     "line": 387,
      "text": "flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta."
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 160,
+     "line": 164,
      "text": "\"\"\"Godin's filter: running means over 24, 24 and 25 hours (ref:godin1972), held at the ends.\"\"\""
     },
     {
@@ -7270,27 +7275,32 @@
     },
     {
      "file": "tools/validation/history/README.md",
-     "line": 105,
+     "line": 103,
+     "text": "Not the tide or the rivers.** Our solver over 1 April to 12 June, built locally, kept the south Delta's daily highs and lows within about 0.5 ft of DWR's recovered gauge records (ref:lee2025levels): i"
+    },
+    {
+     "file": "tools/validation/history/README.md",
+     "line": 113,
      "text": "The daily highest and lowest water** at Collinsville, Antioch and Rio Vista (ref:lee2025levels). Benicia is listed too, but the boundary's tide is fitted to it."
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 23,
+     "line": 25,
      "text": "recovered gauge record, ref:lee2025levels; 1.4 km from DSM2's boundary),"
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 39,
+     "line": 41,
      "text": "gauge records (ref:lee2025levels), PST, NAVD88."
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 197,
+     "line": 233,
      "text": "\"\"\"Each station's daily highest and lowest water over the tables' span (m NAVD88, PST; ref:lee2025levels).\"\"\""
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 404,
+     "line": 447,
      "text": "f.write(\"# Daily highest and lowest water, m NAVD88, PST, from DWR's recovered gauge records (ref:lee2025levels). \""
     }
    ]
@@ -8236,12 +8246,12 @@
    "used": [
     {
      "file": "python/fdmr_plugins/dsm2/study.py",
-     "line": 172,
+     "line": 204,
      "text": "as an error of its own runs (ref:munger2025). DWR's operators set the"
     },
     {
      "file": "python/fdmr_plugins/dsm2/study.py",
-     "line": 175,
+     "line": 207,
      "text": "design flow (ref:munger2025). The guard does that: when the forebay"
     },
     {
@@ -8861,12 +8871,12 @@
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 18,
+     "line": 20,
      "text": "ref:noaa_coops; their gaps, all of January and February 1978 among them,"
     },
     {
      "file": "tools/validation/history/prepare_1977.py",
-     "line": 333,
+     "line": 376,
      "text": "f.write(\"# Golden Gate hourly height (NOAA 9414290, ref:noaa_coops), m NAVD88; Martinez's tide from it \""
     }
    ]
@@ -10272,7 +10282,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 621,
+     "line": 624,
      "text": "hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)"
     },
     {
@@ -10449,7 +10459,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 823,
+     "line": 826,
      "text": "in Partheniades' form (ref:partheniades1965)"
     },
     {
@@ -11611,7 +11621,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 839,
+     "line": 842,
      "text": "(ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa"
     }
    ]
@@ -12476,12 +12486,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 614,
+     "line": 617,
      "text": "2026; ref:nhd)."
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 622,
+     "line": 625,
      "text": "or the NHD waterbody holding a point (ref:nhd). The tool prints each one's"
     },
     {
@@ -14380,7 +14390,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 852,
+     "line": 855,
      "text": "Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section"
     }
    ]

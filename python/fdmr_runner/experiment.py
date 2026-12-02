@@ -240,9 +240,14 @@ def forcing_live(cfg: dict, exp: dict, s: study.RunSettings, run_dir: Path, star
     if dep and cfg.get("depletion"):
         dcfg = cfg["depletion"]
         t, cols = tables["daily"]
-        days = {int(tt): float(v) for tt, v in zip(t, cols[dep["column"]]) if np.isfinite(v)}
+        v = cols[dep["column"]]
+        # `less`: the same source's column for the reference year's same days; the
+        # run then follows the source's change from it, not its total (#170).
+        if dep.get("less"):
+            v = v - cols[dep["less"]]
+        days = {int(tt): float(x) for tt, x in zip(t, v) if np.isfinite(x)}
         d = study.Depletion(dcfg["file"], tuple(dcfg["use"]), tuple(dcfg["returns"]), days, dcfg.get("add_use", ""),
-                            dcfg.get("wetter", True), tuple(dcfg.get("rain_months", ())))
+                            dcfg.get("wetter", True), tuple(dcfg.get("rain_months", ())), relative=bool(dep.get("less")))
         s = settings_for(cfg, exp, d)
     return live, s
 
@@ -438,7 +443,77 @@ def preflight(cfg: dict, exp: dict, s: study.RunSettings, run_dir: Path, start: 
         if not std.exists():
             problems.append(f"the release study's parameters: no {std}")
     report["problems"] = problems
+    if exp.get("forcing"):
+        report["hydro_lowest"] = lowest_week(exp, s, run_dir, text)
+        if cfg.get("check_run_through"):
+            end = midnight(exp["judge_to"]) + DAY
+            report["ours_through"] = run_through(s, run_dir, text, start, end, int(cfg.get("ours_segment_days", 60)))
     return {}
+
+
+def run_through(s: study.RunSettings, run_dir: Path, config_text: str, start: int, end: int, days: int = 60) -> str:
+    """--check for a forced run (#170): our solver through the whole run, in
+    segments as `history.ours_in_segments` runs it but keeping nothing, so a
+    channel the forcing drains dry shows here and not hours into the run.
+    1977's first runs went dry on 9 June and, once that was mended, on 7 July:
+    neither shows in HYDRO's first two days nor round the lowest tide. Our
+    solver takes about two minutes for 60 days on the runner."""
+    import re
+
+    from fdmr_plugins.dsm2 import driver, history
+    from fdmr_plugins.dsm2.fields import interval_s
+
+    config = run_dir / "config.inp"
+    cuts = history.segments(start, end, days, 3)
+    try:
+        for s0, _, b in cuts:
+            when = dict(zip(("START_DATE", "START_TIME"), study.dsm2_date(s0))) | dict(zip(("END_DATE", "END_TIME"), study.dsm2_date(b)))
+            config.write_text(inp.set_envvars(config_text, when), encoding="utf-8")
+            inputs = driver.read(run_dir / "hydro.inp")
+            dt = interval_s(inputs.scalar("hydro_time_step"))
+            d = driver.drive(inputs, s0, (b - s0) // dt, s.tool)
+            try:
+                driver.run(d)
+            except Exception as e:  # noqa: BLE001  the check says where and goes on
+                m = re.match(r"step (\d+)", str(e))
+                at = "".join(study.dsm2_date(s0 + int(m.group(1)) * dt)) if m else f"the segment from {''.join(study.dsm2_date(s0))}"
+                return f"FAILED at {at}: {type(e).__name__}: {e}"[:400]
+    finally:
+        config.write_text(config_text, encoding="utf-8")
+    return f"ran {len(cuts)} segments of {days} days, {''.join(study.dsm2_date(start))} to {''.join(study.dsm2_date(end))}"
+
+
+LOWEST_LEAD_DAYS = 5  # HYDRO's start before the forced tide's lowest water: its stage settles in a few tides
+LOWEST_AFTER_DAYS = 2
+
+
+def lowest_week(exp: dict, s: study.RunSettings, run_dir: Path, config_text: str) -> str:
+    """--check for a forced run (#170): HYDRO again over the week round the
+    forced tide's lowest water, where a shallow channel first runs dry. The
+    first two days alone did not show 1977's run drying in June."""
+    from fdmr_plugins.dsm2 import history
+
+    fc = exp["forcing"]
+    folder = Path(exp["dir"])
+    tables = {k: history.read_table(folder / fc[k]) for k in ("daily", "hourly") if fc.get(k)}
+    forced = [history.Forced(**f) for f in fc.get("series", [])]
+    start, end = midnight(exp["run_from"]), midnight(exp["judge_to"]) + DAY
+    low = history.lowest_stage(tables, forced, start + LOWEST_LEAD_DAYS * DAY, end - LOWEST_AFTER_DAYS * DAY)
+    if low is None:
+        return "no forced stage"
+    a = low // DAY * DAY - LOWEST_LEAD_DAYS * DAY + (start % DAY)  # whole days, at the run's own hour
+    b = a + (LOWEST_LEAD_DAYS + LOWEST_AFTER_DAYS) * DAY
+    config = run_dir / "config.inp"
+    when = dict(zip(("START_DATE", "START_TIME"), study.dsm2_date(a))) | dict(zip(("END_DATE", "END_TIME"), study.dsm2_date(b)))
+    config.write_text(inp.set_envvars(config_text, when), encoding="utf-8")
+    span = f"{when['START_DATE']} to {when['END_DATE']}, round the forced tide's lowest water"
+    try:
+        study.run_hydro(s, run_dir)
+    except Exception as e:  # noqa: BLE001  the check says so
+        return f"FAILED {span}: {type(e).__name__}: {e}"[:400]
+    finally:
+        config.write_text(config_text, encoding="utf-8")
+    return f"ran {span}"
 
 
 def run_scenario(cfg: dict, exp: dict, scen: dict, run_dir: Path, lock: str | None,
@@ -967,11 +1042,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.check:
         reports = {}
         for exp in exps:
-            for sc in exp["scenario"]:
+            for k, sc in enumerate(exp["scenario"]):
                 report: dict = {}
                 print(f"{exp['name']} {sc['name']}: checking", flush=True)
+                # A forced year is run through by our solver once, in its first scenario (`run_through`).
+                ccfg = {**cfg, "check_run_through": k == 0}
                 try:
-                    run_scenario(cfg, exp, sc, work / exp["name"] / sc["name"] / "check", None, {}, check=report)
+                    run_scenario(ccfg, exp, sc, work / exp["name"] / sc["name"] / "check", None, {}, check=report)
                 except Exception as e:  # noqa: BLE001  every scenario is checked
                     report["error"] = f"{type(e).__name__}: {e}"[:600]
                 reports[f"{exp['name']}/{sc['name']}"] = report
@@ -980,6 +1057,8 @@ def main(argv: list[str] | None = None) -> int:
                     shutil.rmtree(work / exp["name"] / sc["name"] / "check", ignore_errors=True)
         (out / "check.json").write_text(json.dumps(reports, indent=1))
         return 0 if all(not r.get("error") and not r.get("problems") and not str(r.get("hydro", "")).startswith("FAILED")
+                        and not str(r.get("hydro_lowest", "")).startswith("FAILED")
+                        and not str(r.get("ours_through", "")).startswith("FAILED")
                         for r in reports.values()) else 1
     for exp in exps:
         print(f"{exp['name']}: {exp['title']}", flush=True)

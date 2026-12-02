@@ -246,6 +246,9 @@ def test_the_historical_experiments_are_complete_and_their_data_present():
         for h in fc["held"]:
             history.Held(**h)
         assert fc["depletion"]["column"] in tables["daily"][1]
+        if fc["depletion"].get("less"):  # the source's own figure for the reference year's same days (#170)
+            ref = tables["daily"][1][fc["depletion"]["less"]]
+            assert np.isfinite(ref).all() and fc["depletion"]["less"].endswith(str(fc["reference_year"]))
         names = {s["name"] for s in e["station"]}
         with open(folder / e["samples"], newline="", encoding="utf-8") as f:
             sampled = {r["station"] for r in csv.DictReader(x for x in f if not x.startswith("#"))}
@@ -266,6 +269,43 @@ def test_the_tide_at_the_boundary_stays_in_the_tides_range():
     z = cols["mtz_stage_ft"] * 0.3048
     assert np.isfinite(z).all() and -1.5 < z.min() and z.max() < 3.5
     assert 2000 < np.median(cols["mtz_ec"]) < 40_000
+
+
+def test_the_lowest_forced_tide_is_found_inside_the_window_and_only_in_stage_series():
+    hours = np.array([t("1977-06-01T00:00") + 3600 * k for k in range(6)])
+    tables = {"hourly": (hours, {"z": np.array([1.0, -0.4, 0.2, np.nan, -0.9, 0.5]),
+                                 "ec": np.array([-5.0] * 6)})}
+    stage = history.Forced("RSAC054", "STAGE", "hourly", "z", "FEET")
+    ec = history.Forced("RSAC054", "EC", "hourly", "ec", "UMHOS/CM")
+    assert history.lowest_stage(tables, [stage, ec], hours[0], hours[-1]) == hours[4]
+    assert history.lowest_stage(tables, [stage], hours[0], hours[3]) == hours[1]  # the window's own lowest
+    assert history.lowest_stage(tables, [ec], hours[0], hours[-1]) is None
+
+
+def test_the_check_runs_hydro_again_round_the_forced_tides_lowest_water(tmp_path, monkeypatch):
+    (tmp_path / "exp").mkdir()
+    (tmp_path / "exp" / "hourly.csv").write_text(
+        "time,z\n1977-04-01T00:00,2.0\n1977-06-07T04:00,-0.5\n1977-09-01T00:00,1.0\n", encoding="utf-8")
+    exp = {"dir": str(tmp_path / "exp"), "run_from": "1977-04-01", "judge_to": "1977-09-30",
+           "forcing": {"hourly": "hourly.csv", "series": [{"b": "RSAC054", "c": "STAGE", "table": "hourly",
+                                                           "column": "z", "units": "FEET"}]}}
+    run = tmp_path / "run"
+    run.mkdir()
+    text = "ENVVAR\nNAME VALUE\nSTART_DATE 01APR1977\nSTART_TIME 0000\nEND_DATE 01OCT1977\nEND_TIME 0000\nEND\n"
+    (run / "config.inp").write_text(text, encoding="utf-8")
+    seen = []
+
+    def hydro(s, run_dir):
+        env = ex.inp.envvars((run_dir / "config.inp").read_text(encoding="utf-8"))
+        seen.append((env["START_DATE"], env["END_DATE"]))
+        raise RuntimeError("hydro failed with status 13")
+
+    monkeypatch.setattr(ex.study, "run_hydro", hydro)
+    said = ex.lowest_week(exp, None, run, text)
+    # The lowest water (7 June) is linearly the lowest hour; HYDRO starts five days before and ends two after.
+    assert seen == [("02JUN1977", "09JUN1977")]
+    assert said.startswith("FAILED 02JUN1977 to 09JUN1977") and "status 13" in said
+    assert (run / "config.inp").read_text(encoding="utf-8") == text  # the run's own window put back
 
 
 def test_the_experiments_file_names_only_known_fields():
@@ -437,6 +477,57 @@ def test_the_side_by_side_reads_each_ways_results(tmp_path):
     eff = res["effect_at"]["qual on ours"]
     assert {sc: eff[sc]["DSJ"]["mean"] for sc in eff} == {"full-closure": 1000.0, "one-way-36": 700.0, "one-way-9": 800.0}
     assert res["summaries"]["qual on ours"][0]["scenarios"]["full-closure"] == pytest.approx(0.322 * 1500 - 112.5, abs=0.1)
+
+
+def test_a_forced_runs_island_water_use_follows_the_sources_change_from_the_reference_year(tmp_path, monkeypatch):
+    """#170: `less` names the source's column for the reference year's same
+    days; the run's depletion is then the change, applied to DWR's own days."""
+    (tmp_path / "daily.csv").write_text("time,GCD,GCD_2015\n1977-07-01,4352,4345\n1977-07-02,4400,4300\n",
+                                        encoding="utf-8")
+    exp = {"dir": str(tmp_path), "forcing": {"daily": "daily.csv", "reference_year": 2015,
+                                             "depletion": {"column": "GCD", "less": "GCD_2015"}}}
+    cfg = {"depletion": {"file": "DICUFILE", "use": ["DIV-FLOW"], "returns": ["DRAIN-FLOW"], "wetter": False}}
+    got = {}
+    monkeypatch.setattr(ex.study, "rewrite_config", lambda *a: None)
+    monkeypatch.setattr(ex.study, "series_refs", lambda *a: [])
+    monkeypatch.setattr(ex, "settings_for", lambda c, e, d=None: got.setdefault("dep", d))
+    ex.forcing_live(cfg, exp, None, tmp_path / "run", t("1977-07-01"), t("1977-07-03"))
+    dep = got["dep"]
+    assert dep.relative and dep.days == {t("1977-07-01"): 7.0, t("1977-07-02"): 100.0}
+
+
+def test_the_check_runs_our_solver_through_a_forced_year_and_says_when_it_ran_dry(tmp_path, monkeypatch):
+    from fdmr_plugins.dsm2 import driver
+
+    run = tmp_path / "run"
+    run.mkdir()
+    text = "ENVVAR\nNAME VALUE\nSTART_DATE 01APR1977\nSTART_TIME 0000\nEND_DATE 01OCT1977\nEND_TIME 0000\nEND\n"
+    (run / "config.inp").write_text(text, encoding="utf-8")
+    seen = []
+
+    class Inputs:
+        def scalar(self, name):
+            return "5min"
+
+    def drive(inputs, s0, n, tool):
+        seen.append(s0)
+        return s0
+
+    def solve(d):
+        if len(seen) == 2:  # the second segment runs dry after a day
+            raise ValueError("step 288: channel 533 ran dry at point 2")
+
+    monkeypatch.setattr(driver, "read", lambda p: Inputs())
+    monkeypatch.setattr(driver, "drive", drive)
+    monkeypatch.setattr(driver, "run", solve)
+    s = study.RunSettings(study=tmp_path, replace=[], version="X", version_settings=[], reference_year=2015, tool="dsstool", hydro="hydro")
+    said = ex.run_through(s, run, text, t("1977-04-01"), t("1977-10-01"), 60)
+    # Segments start 3 days early: the second at 28 May; 288 steps of 5 minutes later is 29 May.
+    assert len(seen) == 2 and said.startswith("FAILED at 29MAY19770000") and "channel 533" in said
+    assert (run / "config.inp").read_text(encoding="utf-8") == text
+    seen.clear()
+    monkeypatch.setattr(driver, "run", lambda d: None)
+    assert ex.run_through(s, run, text, t("1977-04-01"), t("1977-10-01"), 60).startswith("ran 4 segments")
 
 
 def test_dwrs_2023_set_is_found_as_its_zip_unzips(tmp_path):

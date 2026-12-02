@@ -79,6 +79,26 @@ def on_steps(t: np.ndarray, v: np.ndarray, t0: int, step: int, n: int, daily: bo
     return [float(x) for x in np.interp(times, tt, vv)]
 
 
+def lowest_stage(tables: dict[str, tuple[np.ndarray, dict]], forced: list[Forced], t0: int, t1: int) -> int | None:
+    """When, in [t0, t1], the lowest value of any forced STAGE series comes:
+    the tide's lowest water, where shallow channels first run dry (#170).
+    None if nothing forces a stage."""
+    best: tuple[float, int] | None = None
+    for f in forced:
+        if f.c.upper() != "STAGE" or f.table not in tables:
+            continue
+        t, cols = tables[f.table]
+        v = cols.get(f.column)
+        if v is None:
+            continue
+        ok = np.isfinite(v) & (t >= t0) & (t <= t1)
+        if ok.any():
+            i = int(np.argmin(np.where(ok, v, np.inf)))
+            if best is None or v[i] < best[0]:
+                best = (float(v[i]), int(t[i]))
+    return None if best is None else best[1]
+
+
 @dataclass(frozen=True)
 class Forced:
     """One series of the study given from a table: the study's series whose
