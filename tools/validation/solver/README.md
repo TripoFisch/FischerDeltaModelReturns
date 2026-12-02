@@ -484,7 +484,7 @@ The cycle's checks, HYDRO / ours from the driver, against the gauges (flow every
 | San Joaquin R at Antioch | ec | 1051.8 / 1050.8 | 1143.0 / 1141.5 | 0.58 / 0.58 | same |
 | San Joaquin R at Jersey Point | ec | 206.5 / 205.7 | 305.6 / 305.4 | 0.56 / 0.56 | same |
 
-22 of 24 the same, Middle River's net flow 7% better (its mean absolute difference 34.3 to 31.9 m³/s) and Old River at Bacon Island's 5.6% worse (25.2 to 26.6). Old and Middle River together are better (their biases summed, 53.8 m³/s against HYDRO's 55.7), but one check is past the 5% the switch allows, so the published Delta stays on HYDRO and our solver stays the shadow. It is #120's standing Old/Middle River split, our solver's, not the driver's: the driver's run and the tidefile's agree there. The switch is ready as one setting (`dsm2.toml` `flows = "ours"`, `fdmr_plugins.dsm2.ours`: HYDRO writes only the tidefile's layout QUAL and GTM read; a failure falls back to HYDRO's whole run).
+22 of 24 the same, Middle River's net flow 7% better (its mean absolute difference 34.3 to 31.9 m³/s) and Old River at Bacon Island's 5.6% worse (25.2 to 26.6). Old and Middle River together are better (their biases summed, 53.8 m³/s against HYDRO's 55.7), but one check is past the 5% the switch allows, so the published Delta stays on HYDRO and our solver stays the shadow. It is #120's standing Old/Middle River split, our solver's, not the driver's: the driver's run and the tidefile's agree there. The switch is ready as one setting (`dsm2.toml` `flows = "ours"`, `fdmr_plugins.dsm2.ours`: the tidefile's layout QUAL and GTM read is written from DWR's inputs, with no HYDRO run since #144; a failure falls back to HYDRO's whole run).
 
 ## 30 November 2026: #143, Old and Middle River's split: HYDRO's reaches integrated as HYDRO integrates them
 
@@ -549,3 +549,28 @@ Now:
 Before this, the largest level difference above was 3.5 cm, at channel 185. That is where DWR's island water use switches on and off every few steps (29 November, above). It is now 0.6 cm. The gauged net flows did not move.
 
 **Not yet checked: the gauges.** #143's test is against the gauges over a whole live run (`driver_126.py`, the last 14 days' daily net flows). That needs the runner, with `fdmr_py` built from this branch.
+
+## 1 December 2026: #144, a tidefile written without HYDRO (`layout_144.py`)
+
+**What was built.** `fdmr_plugins.dsm2.layout` writes a tidefile's layout from DWR's inputs as the driver reads them, as HYDRO writes it. The layout is what QUAL and GTM build their grids from: the `hydro` group's attributes, every input table HYDRO read, and HYDRO's geometry. With `flows = "ours"`, `ours.run` and `history.ours_in_segments` no longer run HYDRO at all. Before, they ran it over the first day for the layout alone. Its docstring cites each piece in DSM2 v8.5.1's source:
+- **The nodes.** HYDRO numbers the nodes joined by two or more channel ends first, then the rest, each in rising order.
+- **The external flows.** Boundary flows, then sources at nodes, then sources into reservoirs. A node is named as Fortran's 12-character integer, and each node's and reservoir's flows are listed in that order.
+- **The reservoirs' nodes.** Each reservoir's connections, then the gates from it.
+- **The computational points.** The runner's build divides by multiplying with the reciprocal (Intel's default fast floating point) and works the loop four points at a time. The points past the last whole four come out as (i · length) · (1/n), the rest as i · (length · (1/n)). That rule gives all 550 inner points of the live run to the bit; plain division gives 444.
+- **The input tables, as input_storage stores them.** Typed, sorted and null-terminated, in HDF5 tables of 10-row chunks at compression level 6. The Fortran arrays (flow and reservoir names) are blank-padded.
+
+**Checked off the runner** on the live run 20261129T1222Z (the sample in the coordinator's notes: HYDRO's tidefile and its echoed inputs). Every attribute matched byte for byte, except the creation date. So did every input table and every geometry table: the qext, node, reservoir, stage and computational-point tables, the bottoms, DX, the names. The echo prints numbers rounded, so XSECT_LAYER and RESERVOIR_VOL were taken from HYDRO's own tables for that check.
+
+The one table that is not exact is `virtual_xsect`. About 10% of its 243,915 rows differ in the last bit: at most 6 × 10⁻¹¹ ft² in area, 7 × 10⁻¹⁵ ft in bed. It is the same fast floating point inside `sections.py`'s interpolation loops, and no simple rule reproduces it (#220, 3.0). QUAL does not read this table; GTM does. HYDRO's own records written once on HYDRO's layout and once on ours give the same data, byte for byte.
+
+**To check on the runner: QUAL on both layouts.** The issue's test is QUAL on HYDRO's layout against QUAL on ours, on the same records. Run it on a live run folder whose flows HYDRO made (every live run today: `flows = "hydro"`). It writes HYDRO's first 3 days twice into WORK, once in each layout, and runs QUAL's salinity on each over the last 2 of them (estimated: a few minutes in all, well under 1 GB). It prints the layout's differences, then `PASSED` if QUAL's EC is the same to the bit at every station and in its HDF5 output.
+
+```sh
+cd /tmp && rm -rf fdmr-144 && git clone -q --branch claude/tidefile-144 --depth 1 \
+    https://github.com/TripoFisch/FischerDeltaModelReturns.git fdmr-144 && cd fdmr-144/python
+RUN=/srv/fdmr-data/delta/sf-bay-delta/runs/<latest live run folder>
+PYTHONPATH=/tmp/fdmr-144/python flock -w 3000 /srv/fdmr-data/.experiment.lock nice -n 15 \
+    <the runner's python> ../tools/validation/solver/layout_144.py "$RUN" --work /srv/fdmr-data/scratch/layout144 \
+    --json /tmp/layout_144.json > /tmp/layout_144.log 2>&1
+rm -rf /srv/fdmr-data/scratch/layout144
+```

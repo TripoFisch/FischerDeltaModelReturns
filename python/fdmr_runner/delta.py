@@ -625,12 +625,12 @@ def main(argv: list[str] | None = None) -> int:
             made = ours.run(settings, run_dir)
             print(f"our solver: {args.days + args.ahead} days, {made['seconds']}", flush=True)
             assumed.append({"input": "flows", "how": "our own solver (fdmr_math::saint_venant) from DWR's inputs, DWR's gates "
-                                                     "operated by DWR's rules; HYDRO writes only the tidefile's layout (#126)"})
+                                                     "operated by DWR's rules; the tidefile's layout written from the same "
+                                                     "inputs, with no HYDRO run (#126, #144)"})
         except Exception as e:  # noqa: BLE001  the cycle publishes HYDRO's flows instead
             print(f"our solver FAILED, HYDRO instead: {type(e).__name__}: {e}", flush=True)
             problems.append({"step": "our solver (flows)", "error": f"{type(e).__name__}: {e}"[:300]})
             (run_dir / ours.MARK).unlink(missing_ok=True)
-            output.tidefile(run_dir).with_name("hydro_layout.h5").unlink(missing_ok=True)
             secs = study.run_hydro(settings, run_dir)
             print(f"hydro: {args.days + args.ahead} days in {secs:.0f} s")
     else:

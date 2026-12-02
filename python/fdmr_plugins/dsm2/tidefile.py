@@ -16,7 +16,9 @@ uses; paths below are under its dsm2/src):
   computational points and virtual cross-sections. QUAL and GTM build their
   grids from them (fixed/read_grid_from_tidefile.f90,
   gtm_core/hydro_data_tidefile.f90). QUAL's own input files then add only
-  its concentrations and outputs. Copied here unchanged.
+  its concentrations and outputs. Written from DWR's inputs as the driver
+  reads them, as HYDRO writes them (`layout`, #144: no HYDRO run), or
+  copied unchanged from a tidefile HYDRO wrote.
 - `hydro/data`: one record per interval, 32-bit floats, in feet and cfs,
   each dataset with attributes `start_time` ("YYYY-MM-DD HH:MM:SS", PST)
   and `interval` ("5min").
@@ -79,6 +81,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
+
+from .layout import DSM2_VERSION, TIME_CHUNK, Layout
 
 FT = 0.3048
 CFS = FT**3
@@ -151,17 +155,17 @@ def _blend(prev: np.ndarray, now: np.ndarray, theta: float) -> np.ndarray:
     return out
 
 
-def from_solver(template: Path, net, run, e: np.ndarray, points, pool_sizes: list[int] | None = None) -> Records:
+def from_solver(layout, net, run, e: np.ndarray, points, pool_sizes: list[int] | None = None) -> Records:
     """Our solver's records over a window (`network.read`, then
     `network.simulate(..., every=1, points=True)`, or with gates operated
     `operate.simulate(..., points=True)`): e is the elements' unknowns at
     each step, `points` the channels' state at the start and at each step.
-    The template is the HYDRO tidefile the network was read from.
+    `layout`: the tidefile's layout from the driver (`layout.Layout.from_inputs`,
+    #144), or the path of the HYDRO tidefile the network was read from.
     `pool_sizes`: each pool's unknowns, where its gated openings add their
     devices' flows (`operate.pool_sizes`); none, its level and its
     openings' flows."""
-    import h5py
-
+    lay = layout if isinstance(layout, Layout) else Layout.read(layout)
     if net.flooded:
         raise ValueError("a tidefile is written for DWR's grid: a flooded 2D block has no place in it")
     if run.qext is None:
@@ -169,16 +173,13 @@ def from_solver(template: Path, net, run, e: np.ndarray, points, pool_sizes: lis
     n = run.steps + 1
     if points.volume.shape[0] != n or e.shape[0] != run.steps:
         raise ValueError("a tidefile needs every step: simulate with every=1 and points")
-    with h5py.File(template, "r") as f:
-        attrs = f["hydro"].attrs
-        if int(attrs["Time interval"][0]) * 60 != run.dt:
-            raise ValueError(f"the run's step ({run.dt:g} s) is not the tidefile's interval")
-        if int(attrs["Number of flow transfers"][0]):
-            raise ValueError("the template has transfers between objects, which our network does not carry")
-        g = f["hydro/geometry"]
-        numbers = [int(c) for c in g["channel_number"][:]]
-        cp = g["hydro_comp_point"][:]
-        n_conn = len(g["reservoir_node_connect"])
+    if lay.interval * 60 != run.dt:
+        raise ValueError(f"the run's step ({run.dt:g} s) is not the tidefile's interval")
+    if lay.transfers:
+        raise ValueError("the layout has transfers between objects, which our network does not carry")
+    numbers = lay.channel_numbers
+    cp = lay.comp_points
+    n_conn = lay.connections
     if numbers != list(net.channel_ids):
         raise ValueError("the network's channels are not in the tidefile's order")
     theta = run.theta
@@ -249,51 +250,93 @@ def julmin_label(jmin: int) -> tuple[str, str]:
     return t.strftime("%d%b%Y %H%M").upper(), iso
 
 
-def write(template: Path, out: Path, first: int, rec: Records, source: str, keep_before: bool = False) -> None:
-    """A tidefile at `out`: the template's attributes, input tables and
-    geometry unchanged, and its data replaced by `rec`, whose record 0 falls
-    at the template's record `first`. `source` says where the data came from
-    (an attribute of its own, "Data source").
+def _shapes(lay: Layout) -> dict:
+    """Each dataset's shape past its records: a HYDRO tidefile's own, or what
+    HYDRO would write for a layout from the driver (one column of transfers
+    even with none, as HYDRO keeps)."""
+    if lay.source is not None:
+        import h5py
 
-    With `keep_before`, the template's own records before `first` are kept
-    ahead of `rec`, and the file starts where the template does: HYDRO's
-    flows up to a moment, then ours. QUAL cannot chain two tidefiles for
-    this: it keys its TIDEFILE table by start, sorted as text, so "prev"
-    comes before "runtime" and is refused (seen 29 Nov 2026)."""
+        with h5py.File(lay.source, "r") as f:
+            return {name: f["hydro/data"][name].shape[1:] for name in DATASETS}
+    a = lay.attrs
+    ch, cp, res, conn = a["Number of channels"], a["Number of comp pts"], a["Number of reservoirs"], lay.connections
+    q, tr = a["Number of QExt"], max(1, a["Number of flow transfers"])
+    return {"channel stage": (ch, 2), "channel flow": (ch, 2), "channel area": (ch, 2), "channel avg area": (ch,),
+            "reservoir height": (res,), "reservoir flow": (conn,), "qext flow": (q,), "transfer flow": (tr,),
+            "inst water surface": (cp,), "inst flow": (cp,), "inst reservoir flow": (conn,), "inst qext flow": (q,),
+            "inst transfer flow": (tr,)}
+
+
+def _series_attrs(ds, iso: str, interval: int) -> None:
+    """A dataset's time-series attributes, as HYDRO writes them
+    (hdf_tidefile/hdf5_init.f90, AddTimeSeriesAttributes)."""
+    for name, text in (("CLASS", "TIMESERIES"), ("start_time", iso), ("interval", f"{interval}min"),
+                       ("model", "Hydro"), ("model_version", DSM2_VERSION[:3])):
+        ds.attrs.create(name, np.array([text.encode()]), dtype=f"S{len(text)}")
+
+
+def write(layout, out: Path, first: int, rec: Records, source: str, keep_before: bool = False) -> None:
+    """A tidefile at `out`: the layout's attributes, input tables and
+    geometry, and its data `rec`, whose record 0 falls at the layout's
+    record `first`. `layout`: from the driver (`layout.Layout.from_inputs`,
+    #144: no HYDRO run), or the path of a HYDRO tidefile, whose layout is
+    copied unchanged. `source` says where the data came from (an attribute
+    of its own, "Data source").
+
+    With `keep_before`, a HYDRO tidefile's own records before `first` are
+    kept ahead of `rec`, and the file starts where that tidefile does:
+    HYDRO's flows up to a moment, then ours. QUAL cannot chain two
+    tidefiles for this: it keys its TIDEFILE table by start, sorted as
+    text, so "prev" comes before "runtime" and is refused (seen 29 Nov 2026)."""
     import h5py
 
+    lay = layout if isinstance(layout, Layout) else Layout.read(layout)
+    if keep_before and lay.source is None:
+        raise ValueError("keep_before needs a tidefile with records before the window")
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    with h5py.File(template, "r") as src, h5py.File(out, "w") as dst:
-        h, d = src["hydro"], src["hydro/data"]
-        bottom = src["hydro/geometry/channel_bottom"][:].astype(float).T
-        for name, (attr, _) in DATASETS.items():
-            want = (rec.n, *d[name].shape[1:])
-            if getattr(rec, attr).shape != want:
-                raise ValueError(f"{name}: {getattr(rec, attr).shape} against the tidefile's {want}")
+    shapes = _shapes(lay)
+    for name, (attr, _) in DATASETS.items():
+        want = (rec.n, *shapes[name])
+        if getattr(rec, attr).shape != want:
+            raise ValueError(f"{name}: {getattr(rec, attr).shape} against the tidefile's {want}")
+    bottom = lay.bottom  # (channels, 2) ft
+    ahead = first if keep_before else 0
+    start = lay.start + (first - ahead) * lay.interval
+    total = ahead + rec.n
+    _, iso = julmin_label(start)
+    with h5py.File(out, "w") as dst:
         top = dst.create_group("hydro")
-        _copy_attrs(h, top)
-        for group in ("input", "geometry"):
-            src.copy(h[group], top, name=group)
-        data = top.create_group("data")
-        _copy_attrs(d, data)
-        ahead = first if keep_before else 0
-        start = int(h.attrs["Start time"][0]) + (first - ahead) * int(h.attrs["Time interval"][0])
-        label, iso = julmin_label(start)
-        top.attrs.modify("Start time", np.array([start], dtype=h.attrs["Start time"].dtype))
-        top.attrs.modify("Start time string", np.bytes_(label))
-        top.attrs.modify("Number of intervals", np.array([ahead + rec.n], dtype=h.attrs["Number of intervals"].dtype))
+        lay.write(top, start, total)
         top.attrs["Data source"] = np.bytes_(source)
-        for name, (attr, scale) in DATASETS.items():
-            v = getattr(rec, attr) * scale
-            if name == "channel stage":
-                v = v - bottom[None]  # depth above the bed, ft
-            ds0 = d[name]
-            total = ahead + rec.n
-            chunks = (min(ds0.chunks[0], total), *ds0.chunks[1:]) if ds0.chunks else None
-            ds = data.create_dataset(name, shape=(total, *ds0.shape[1:]), dtype=np.float32, chunks=chunks)
-            for k in range(0, ahead, 4096):  # HYDRO's records, as they are
-                ds[k:min(k + 4096, ahead)] = ds0[k:min(k + 4096, ahead)]
-            ds[ahead:] = v.astype(np.float32)
-            _copy_attrs(ds0, ds)
-            ds.attrs.modify("start_time", np.array([iso.encode()], dtype=ds0.attrs["start_time"].dtype))
+        data = top.create_group("data")
+        src = h5py.File(lay.source, "r") if lay.source is not None else None
+        try:
+            if src is not None:
+                _copy_attrs(src["hydro/data"], data)
+            else:
+                data.attrs.create("Start Time", np.array([start], dtype=np.int32))
+                data.attrs.create("Time Interval", np.array([lay.interval], dtype=np.int32))
+            for name, (attr, scale) in DATASETS.items():
+                v = getattr(rec, attr) * scale
+                if name == "channel stage":
+                    v = v - bottom[None]  # depth above the bed, ft
+                if src is not None:
+                    ds0 = src["hydro/data"][name]
+                    chunks = (min(ds0.chunks[0], total), *ds0.chunks[1:]) if ds0.chunks else None
+                else:
+                    ds0 = None
+                    chunks = (min(TIME_CHUNK, total), *shapes[name]) if all(shapes[name]) else None
+                ds = data.create_dataset(name, shape=(total, *shapes[name]), dtype=np.float32, chunks=chunks)
+                for k in range(0, ahead, 4096):  # HYDRO's records, as they are
+                    ds[k:min(k + 4096, ahead)] = ds0[k:min(k + 4096, ahead)]
+                ds[ahead:] = v.astype(np.float32)
+                if ds0 is not None:
+                    _copy_attrs(ds0, ds)
+                    ds.attrs.modify("start_time", np.array([iso.encode()], dtype=ds0.attrs["start_time"].dtype))
+                else:
+                    _series_attrs(ds, iso, lay.interval)
+        finally:
+            if src is not None:
+                src.close()
