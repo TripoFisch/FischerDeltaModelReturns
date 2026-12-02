@@ -13,8 +13,8 @@ nightly; `delta` is read as `full`). The steps, in order:
    each given the published output of the reach upstream that it needs. A
    driver whose file beside region.toml is missing is left out, said so.
 3. Each driver's steps after every reach's: a field's exchange at the mouth
-   (nightly), our own solver beside an external model, the shadow (never
-   failing the cycle).
+   (nightly), a network's time scales (nightly, #197), our own solver beside
+   an external model, the shadow (never failing the cycle).
 4. publish: the rivers, and every driven reach's latest, linked in; and the
    region's other model versions (#172), each reach a version publishes in
    <its folder>/versions/<version>/latest.
@@ -67,14 +67,16 @@ def reach_steps(ctx: Ctx, mode: str, clock=time.time) -> Iterator[Step]:
 
 
 def extra_steps(ctx: Ctx, mode: str, which: str, clock=time.time) -> Iterator[Step]:
-    """Each driver's steps `after` its reach's, or `late` ones, made as each starts."""
-    for d, r in drivers.driven(ctx.rdir):
-        if d.config and not (ctx.rdir / d.config).exists():
-            continue
-        for f in getattr(d, which):
-            s = f(ctx, r, mode, int(clock()))
-            if s:
-                yield s
+    """Each driver's steps `after` its reach's (in drivers.AFTER's order), or
+    `late` ones, made as each starts."""
+    todo = [(f, r) for d, r in drivers.driven(ctx.rdir) if not (d.config and not (ctx.rdir / d.config).exists())
+            for f in getattr(d, which)]
+    if which == "after":
+        todo.sort(key=lambda t: drivers.AFTER.index(t[0]))
+    for f, r in todo:
+        s = f(ctx, r, mode, int(clock()))
+        if s:
+            yield s
 
 
 def published(ctx: Ctx) -> tuple[list[str], list[str]]:

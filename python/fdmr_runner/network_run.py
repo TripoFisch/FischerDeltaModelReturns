@@ -365,6 +365,10 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
         "run": {"seconds": round(seconds, 1), "steps": int(steps), "dt_s": dt, "from": writer.utc(t0),
                 "barrier_closings": {g.id: getattr(g.rule, "closings", 0) for g in d.gates if hasattr(g.rule, "closings")}},
     }
+    # The residence and exposure times by tide (#197), as the Delta's publish carries them.
+    from .network_timescales import carry
+
+    carry(Path(out_root), pub / reach, entry)
     (pub / "reach.json").write_text(json.dumps(entry, separators=(",", ":")), encoding="utf-8")
     writer.swap_link(Path(out_root), stamp)
     writer.prune_folders(Path(out_root), keep, stamp)

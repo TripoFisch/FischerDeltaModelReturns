@@ -11,7 +11,7 @@
   import { data, json, own, page, region, regionLink, settleRegion, t } from "../site";
   import { regionWord } from "../regionText";
   import { FLOOD_SHORE, FLOOD_WATER, legend, MISSING, POLLUTANT_STOPS } from "../layers";
-  import { CATCHMENT, PLAIN, RING, UNMODELLED } from "../map";
+  import { CATCHMENT, PLAIN, RING, TIMESCALES, UNMODELLED } from "../map";
   import { LAND } from "../flood";
   import { LANDMARK_COLOUR, STATION_COLOUR, STRUCTURE_COLOUR, X2_COLOUR, type Overlays } from "../overlays";
   import { MODEL_BED_COLOUR, seabedLegend, type SeabedInfo } from "../seabed";
@@ -35,7 +35,7 @@
     overlays?: string;
     charts?: string;
     flood?: string;
-    reaches: { layered?: { names?: string[] }; views?: { days?: string[] }; exchange?: string }[];
+    reaches: { layered?: { names?: string[] }; views?: { days?: string[] }; exchange?: string; timescales?: string }[];
     versions?: { default: string; list: { id: string; name: string; about: string }[] };
   }
 
@@ -63,6 +63,7 @@
         structures: !!ov?.structures?.length,
         flood: !!ix.flood,
         catchment: ix.reaches.some((r) => r.exchange),
+        timescales: ix.reaches.some((r) => r.exchange || r.timescales),
         seabed_relief: !!sb,
         seabed_shade: !!sb,
         seabed_isobaths: !!sb,
@@ -82,13 +83,13 @@
   });
 
   const shown = (id: string) => has === null || has[id] !== false;
-  const SHOW = ["x2", "stations", "landmarks", "structures", "flood", "catchment"];
+  const SHOW = ["x2", "stations", "landmarks", "structures", "flood", "catchment", "timescales"];
   const SEABED = ["seabed_relief", "seabed_shade", "seabed_isobaths", "seabed_model_bed"];
   const CHARTS = ["chart_lanes", "chart_wrecks", "chart_sanctuary"];
   /** Each setting's name as the menu gives it. */
   const LABEL: Record<string, string> = {
     depth_in_bay: "depth_in_bay", currents: "currents_in_bay", x2: "overlay_x2", stations: "overlay_stations", landmarks: "overlay_landmarks",
-    structures: "overlay_structures", flood: "overlay_flood", catchment: "catchment", seabed_relief: "seabed_relief", seabed_shade: "seabed_shade",
+    structures: "overlay_structures", flood: "overlay_flood", catchment: "catchment", timescales: "timescales_map", seabed_relief: "seabed_relief", seabed_shade: "seabed_shade",
     seabed_isobaths: "seabed_isobaths", seabed_model_bed: "seabed_model_bed", chart_lanes: "chart_lanes", chart_wrecks: "chart_wrecks", chart_sanctuary: "chart_sanctuary",
   };
   const label = (id: string) => t(LABEL[id] ?? id).replace(/:$/, "");
@@ -101,6 +102,7 @@
   // An example of the slider's shading: solid to now, then a forecast whose certainty falls.
   const exampleTrack = certaintyTrack(0, 100, 40, 1, Array.from({ length: 101 }, (_, i) => (i <= 60 ? 1 : 1 - (0.8 * (i - 60)) / 40)));
   const catchmentGradient = `linear-gradient(to right, ${CATCHMENT[0]}, ${CATCHMENT[1]})`;
+  const timescalesGradient = `linear-gradient(to right, ${TIMESCALES[0]}, ${TIMESCALES[1]})`;
 </script>
 
 <!-- A colour scale as the menu's legend draws it. -->
@@ -182,6 +184,9 @@
 {/snippet}
 {#snippet catchmentVisual()}
   {@render scale(catchmentGradient, [[0, t("help_sw_less")], [1, t("help_sw_more")]], "")}
+{/snippet}
+{#snippet timescalesVisual()}
+  {@render scale(timescalesGradient, [[0, t("help_sw_less")], [1, t("help_sw_more")]], "")}
 {/snippet}
 {#snippet reliefVisual()}
   {@render chip(seabedLegend("dark").map(([d, c]) => [c, String(d), "sq"] as [string, string, string]), false, `${t("seabed_legend")}, ${t("help_dark_map")}`)}
@@ -285,6 +290,7 @@
         {#if shown("structures")}{@render entry("structures", label("structures"), structuresVisual)}{/if}
         {#if shown("flood")}{@render entry("flood", label("flood"), floodVisual)}{/if}
         {#if shown("catchment")}{@render entry("catchment", label("catchment"), catchmentVisual)}{/if}
+        {#if shown("timescales")}{@render entry("timescales", label("timescales"), timescalesVisual)}{/if}
       </section>
     {/if}
 

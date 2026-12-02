@@ -75,6 +75,12 @@ def test_the_bay_deltas_nightly_and_hourly_cycles_are_as_before(tmp_path):
     assert plan["exchange"] == _m("fdmr_runner.exchange", rdir, bay, "--store", store, "--with-reach", f"coast={coast}")
     assert plan["levels"] == ["timeout", "600", *_m("fdmr_runner.coast", rdir, coast, "--levels", "--stop-by", ASKED + 44 * 60)]
     assert plan["nightly"] == _m("fdmr_runner.nightly", rdir, store, d)
+    delta = d / "delta" / "sf-bay-delta"
+    _latest(delta / "published" / "latest")
+    plan = dict(_plan("nightly", "sf-bay-delta", d, now=ASKED + 30 * 60))
+    assert list(plan) == ["fetch", "calibrate", "exchange", "timescales", "publish", "nightly", "levels"]
+    assert plan["timescales"] == ["timeout", "600", *_m("fdmr_runner.network_timescales", rdir, delta)]
+    assert "timescales" not in dict(_plan("full", "sf-bay-delta", d))  # nightly only
     hourly = _plan("hourly", "sf-bay-delta", d)
     assert [n for n, _ in hourly] == ["fetch", "publish"]
     assert hourly[1][1].count("--with-reach") == 4  # a reach not run this hour is still published, its latest
@@ -154,6 +160,35 @@ to = "harbour"
     assert list(plan) == ["fetch", "network", "harbour", "outer", "publish"]
     assert plan["harbour"][plan["harbour"].index("--delta") + 1] == str(data / "network" / "elsewhere" / "published" / "latest")
     assert plan["outer"][plan["outer"].index("--bay") + 1] == str(data / "harbour" / "elsewhere" / "published" / "latest")
+
+
+def test_an_open_networks_time_scales_run_nightly_for_the_reach_its_toml_names(tmp_path):
+    """#197's step on our own solver's network: nightly, once, after every
+    reach's steps, for the reach network_timescales.toml names (or the first
+    network reach), once it has published."""
+    reaches = '''
+[[reaches]]
+id = "net"
+kind = "1d-tidal-network"
+network = "net"
+[[reaches]]
+id = "net2"
+kind = "1d-tidal-network"
+network = "net2"
+'''
+    rdir = _region(tmp_path, reaches, "", files=("network_timescales.toml",))
+    data = tmp_path / "data"
+    net = data / "network" / "elsewhere"
+    assert "timescales" not in dict(_plan("nightly", "elsewhere", data, rdir=rdir))  # nothing published yet
+    _latest(net / "published" / "latest")
+    plan = _plan("nightly", "elsewhere", data, rdir=rdir)
+    assert [n for n, _ in plan] == ["fetch", "calibrate", "network", "timescales", "publish", "nightly"]
+    assert dict(plan)["timescales"] == ["timeout", "600", *_m("fdmr_runner.network_timescales", rdir, net)]
+    assert [n for n, _ in _plan("hourly", "elsewhere", data, rdir=rdir)] == ["fetch", "network", "publish"]
+    (rdir / "network_timescales.toml").write_text('reach = "net2"' + chr(10), encoding="utf-8")
+    assert [n for n, _ in _plan("nightly", "elsewhere", data, rdir=rdir)].count("timescales") == 1
+    (rdir / "network_timescales.toml").write_text('reach = "nowhere"' + chr(10), encoding="utf-8")
+    assert "timescales" not in dict(_plan("nightly", "elsewhere", data, rdir=rdir))
 
 
 def test_a_reach_no_driver_runs_and_handoffs_in_a_circle_are_refused(tmp_path):

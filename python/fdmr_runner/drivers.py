@@ -222,6 +222,27 @@ def _exchange(ctx: Ctx, reach: dict, mode: str, now: int) -> Step | None:
     return Step("exchange", "exchange at the mouth (parcels)", cmd)
 
 
+def _timescales(ctx: Ctx, reach: dict, mode: str, now: int) -> Step | None:
+    # A network's residence time, exposure time and return coefficient by
+    # spring and neap tide (#197): parcel runs on its published flows,
+    # nightly; its next publish carries them (timescales.json in its work
+    # dir). For the reach network_timescales.toml names (without one, the
+    # region's first network reach). The Delta's took 17 s and 0.16 GB on 1
+    # Dec 2026's published days (docs/run-times.md); 10 minutes keeps a hang
+    # from holding the cycle.
+    cfg = ctx.rdir / "network_timescales.toml"
+    if mode != "nightly" or not cfg.exists():
+        return None
+    want = tomllib.loads(cfg.read_text(encoding="utf-8")).get("reach")
+    if want is None:
+        want = next((r["id"] for r in ctx.reaches if r.get("kind") == "1d-tidal-network"), None)
+    d = driver_of(reach)
+    if reach["id"] != want or not d.published(ctx, reach).exists():
+        return None
+    return Step("timescales", "the network's time scales (parcels)",
+                ["timeout", "600", *ctx.m("fdmr_runner.network_timescales", ctx.rdir, d.folder(ctx, reach))])
+
+
 def _shadow(ctx: Ctx, reach: dict, mode: str, now: int) -> Step | None:
     # Our own solver beside the external model over the run's last days
     # (fdmr_runner.shadow, #120): after everything the published run needs,
@@ -261,7 +282,8 @@ def _source(prefix: str) -> Callable[[dict], bool]:
 
 DRIVERS: tuple[Driver, ...] = (
     Driver("open-network", "1d-tidal-network", lambda r: bool(r.get("network")), "network (our solver)", None,
-           MODES, 1, _open_network, step_name="network", folder_name="network", one_per_region=True),
+           MODES, 1, _open_network, step_name="network", folder_name="network", one_per_region=True,
+           after=(_timescales,)),
     Driver("canals", "canal-network", lambda r: True, "canals", "canals.toml", ("full",), 2, _canals),
     Driver("cmems-sea", "coastal-field", _source("cmems:"), "sea (Copernicus Marine)", "sea.toml", ("nightly",), 3,
            _cmems_sea, publish_when_held=True),
@@ -270,9 +292,14 @@ DRIVERS: tuple[Driver, ...] = (
     Driver("ofs-coast", "coastal-field", _source("noaa-ofs:"), "coast (NOAA)", "coast.toml", ("full",), 4, _ofs_coast,
            late=(_coast_levels,)),
     Driver("dsm2", "1d-tidal-network", lambda r: r.get("flow_source") == "dsm2", "DSM2", "dsm2.toml", ("full",), 5,
-           _external_network, step_name="dsm2", after=(_shadow,)),
+           _external_network, step_name="dsm2", after=(_timescales, _shadow)),
 )
 DRIVER = {d.name: d for d in DRIVERS}
+# The order of the steps after every reach's, whichever reach each belongs
+# to: what the water's order puts first (the Delta before the Bay) need not
+# run first. A field's exchange at the mouth, a network's time scales, then
+# the shadows, which never fail the cycle.
+AFTER = (_exchange, _timescales, _shadow)
 # Our own solver beside an external model (#120): by driver. A driver not
 # listed has no shadow yet.
 SHADOWS = {"dsm2": "fdmr_runner.shadow"}

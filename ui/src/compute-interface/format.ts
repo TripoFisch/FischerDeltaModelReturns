@@ -31,6 +31,8 @@ export interface ReachEntry {
   views?: { file: string; names: string[]; fields: string[]; days: string[]; surface_m: number; bed: string };
   /** Its exchange at the mouth (#110): a file in the reach's own folder. */
   exchange?: string;
+  /** A network's residence and exposure times by tide (#197): a file in the reach's own folder. */
+  timescales?: string;
   /** The wind at 10 m at its nodes (#114): the days with a wind file. */
   wind?: { file: string; fields: string[]; days: string[] };
   /** The waves' Stokes drift on its open coast (#114): a file in the reach's own folder. */
@@ -49,6 +51,17 @@ export interface Catchment {
   /** By lag (h): [node, share] for each node near which some of it was. */
   share?: Record<string, [number, number][]>;
   beyond_open_sea?: Record<string, number>;
+}
+
+/** Residence time, exposure time and the return coefficient as maps, by
+ * tide (#197): exchange.json's `timescales` for a mesh reach, a network
+ * reach's own `timescales` file. Each point: `point_fields`, lon, lat, the
+ * median residence and exposure times (days; null where most of its water
+ * had not left by the end of the run), the return coefficient, the share
+ * still inside. */
+export interface TimeScaleMaps {
+  point_fields?: string[];
+  tides: { tide: string; release: string; run_days: number; tidal_day_range_m?: number; points: (number | null)[][] }[];
 }
 
 /** Where a join's line crosses a channel: the part beyond `at` on the

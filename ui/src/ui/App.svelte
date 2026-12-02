@@ -7,9 +7,9 @@
   import type { BackSource, BackTrace, Frame, Layer, MassBalance, Phases, Ready, SubstanceFrame, Words } from "../compute-interface/messages";
   import { BACK_SOURCE, BACK_WATER, isBoundary, junctionName, showBacktrace } from "./backtrace";
   import text from "../../../text/en.json";
-  import type { Catchment, FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater, WhatIfAbout } from "../compute-interface/format";
+  import type { Catchment, TimeScaleMaps, FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater, WhatIfAbout } from "../compute-interface/format";
   import { Reach } from "./reach";
-  import { addMesh, addPoolWater, addUnmodelledWater, showCatchment, BASE, createMap, drawFrame, keepPopupsClear, setFlavor, widenView, type Flavor } from "./map";
+  import { addMesh, addPoolWater, addUnmodelledWater, showCatchment, showTimeScales, type TimeScaleField, BASE, createMap, drawFrame, keepPopupsClear, setFlavor, widenView, type Flavor } from "./map";
   import { addSeabed, depthAt, MODEL_BED_COLOUR, restyleSeabed, seabedLegend, showSeabed, type DepthHere, type SeabedInfo, type SeabedPart } from "./seabed";
   import { addCharts, chartParts, restyleCharts, showCharts, type ChartCell, type ChartPart, type Charts } from "./charts";
   import { MeshPlace } from "./mesh";
@@ -95,6 +95,29 @@
       ? text.catchment_note.replace("{floods}", String(catchment.c.floods)).replace("{beyond}", String(Math.round(100 * (catchment.c.beyond_open_sea?.[String(catchmentLag)] ?? 0))))
       : null,
   );
+  /** Residence and exposure times by tide, as maps (#197): each reach's that publishes them, and the one shown ("tide:field"), or "" for none. */
+  let timeScaleMaps = $state<{ reach: string; m: TimeScaleMaps }[]>([]);
+  let timeScaleShown = $state("");
+  const timeScaleTides = $derived([...new Set(timeScaleMaps.flatMap((x) => x.m.tides.map((t) => t.tide)))]);
+  const timeScaleFields: TimeScaleField[] = ["exposure", "residence", "return"];
+  const timeScaleNote = $derived.by(() => {
+    const [tide, field] = timeScaleShown.split(":");
+    if (!tide) return null;
+    const runs = timeScaleMaps
+      .map((x) => ({ reach: x.reach, t: x.m.tides.find((y) => y.tide === tide) }))
+      .filter((x) => x.t)
+      .map((x) => text.timescales_map_run.replace("{reach}", reachName(x.reach)).replace("{when}", (x.t?.release ?? "").replace("T", " ").replace("Z", " UTC")).replace("{days}", String(x.t?.run_days)))
+      .join("; ");
+    return key(`timescales_map_note_${field}`).replace("{tide}", key(`timescales_map_tide_${tide}`)).replace("{runs}", runs);
+  });
+  function addTimeScales(reach: string, m: TimeScaleMaps | null | undefined) {
+    if (m?.tides?.length) timeScaleMaps = [...timeScaleMaps.filter((x) => x.reach !== reach), { reach, m }];
+  }
+  function setTimeScales(v: string) {
+    timeScaleShown = v;
+    const [tide, field] = v.split(":");
+    if (map) showTimeScales(map, timeScaleMaps.map((x) => x.m), tide || null, (field || "exposure") as TimeScaleField);
+  }
   function setCatchmentLag(lag: number | null) {
     catchmentLag = lag;
     if (map && catchment) showCatchment(map, catchment.g, catchment.c, lag);
@@ -749,6 +772,11 @@
             nets.push(place);
             addBanks(id, networkBank(place));
           });
+          // Its residence and exposure times by tide, where it publishes them (#197): shown on request.
+          ix.then((x) => x.reaches.find((e) => e.id === id)?.timescales)
+            .then((f) => (f ? fetch(`${cycle}/${id}/${f}`).then((o) => o.json()) : null))
+            .then((m: TimeScaleMaps | null) => addTimeScales(id, m))
+            .catch((e) => console.warn("time scales not shown:", e));
         }
         meshesWanted = r.meshes.length;
         for (const id of r.meshes) {
@@ -762,8 +790,9 @@
               // Its exchange at the mouth, where it publishes one (#110): the flood's catchment, shown on request.
               ix.then((x) => x.reaches.find((e) => e.id === id)?.exchange)
                 .then((f) => (f ? fetch(`${cycle}/${id}/${f}`).then((o) => o.json()) : null))
-                .then((ex: { catchment?: Catchment } | null) => {
+                .then((ex: { catchment?: Catchment; timescales?: TimeScaleMaps } | null) => {
                   if (ex?.catchment?.floods) catchment = { g, c: ex.catchment };
+                  addTimeScales(id, ex?.timescales);
                 })
                 .catch((e) => console.warn("exchange not shown:", e));
             });
@@ -1323,6 +1352,18 @@
                 {#if catchmentNote}{@render info("catchment", text.catchment, catchmentNote)}{/if}
               </div>
               {#if catchmentNote}{@render note("catchment", catchmentNote, "catchment")}{/if}
+            {/if}
+            {#if timeScaleMaps.length}
+              <div class="row">
+                <label class="field" title={text.tip_timescales_map}>{text.timescales_map}
+                  <select value={timeScaleShown} title={text.tip_timescales_map} onchange={(e) => setTimeScales((e.target as HTMLSelectElement).value)}>
+                    <option value="" title={text.tip_catchment_off}>{text.catchment_off}</option>
+                    {#each timeScaleTides as tide}{#each timeScaleFields as field}<option value={`${tide}:${field}`}>{text.timescales_map_option.replace("{tide}", key(`timescales_map_tide_${tide}`)).replace("{field}", key(`timescales_map_field_${field}`))}</option>{/each}{/each}
+                  </select>
+                </label>
+                {#if timeScaleNote}{@render info("timescales-map", text.timescales_map, timeScaleNote)}{/if}
+              </div>
+              {#if timeScaleNote}{@render note("timescales-map", timeScaleNote, "timescales")}{/if}
             {/if}
             {#if showX2 && x2Now}
               <div class="row">
