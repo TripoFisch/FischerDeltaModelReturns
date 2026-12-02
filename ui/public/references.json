@@ -49,7 +49,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 814,
+     "line": 816,
      "text": "Jaffe (2015, ref:achete2015, section 3.1 and table 1),"
     },
     {
@@ -932,7 +932,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 688,
+     "line": 690,
      "text": "ref:brown1987qual2e)."
     }
    ]
@@ -1475,12 +1475,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 855,
+     "line": 857,
      "text": "DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 867,
+     "line": 869,
      "text": "DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above)."
     }
    ]
@@ -1557,7 +1557,7 @@
    "in": "California Natural Resources Agency Open Data, dataset DSM2",
    "url": "https://data.cnra.ca.gov/dataset/039928f9-5b4c-47e9-9953-69aa7bf1fd66/resource/440b59d7-a654-444b-8a39-77946fab7f89/download/dsm2_2023.01_historical_update.zip",
    "note": "DWR's historical DSM2 study for 1990 to 2021 (validated with DSM2 v8.2.2): boundary flows and salinity (hist.dss), gates (gates-v8.dss), channel depletion and the Suisun Marsh's. The Mossdale tracer experiments (#169) run 2000 and 2001 on it.",
-   "checked": "Resource listed in the CNRA dataset's CKAN record (283,413,972 bytes), and its period from DWR's own scripts run on its output (dsm2-vista getX2.bat, 01JAN1990-31DEC2021), 1 Dec 2026; the zip itself not yet opened",
+   "checked": "Resource listed in the CNRA dataset's CKAN record (283,413,972 bytes), and its period from DWR's own scripts run on its output (dsm2-vista getX2.bat, 01JAN1990-31DEC2021), 1 Dec 2026. Downloaded to the runner 2 Dec 2026, SHA-256 ac636c735a533237c9eed26da464f7b51ba98af0f4ed2aa3d14b155aeabb8416; it unzips to dsm2_2023.01_historical_update/ with common_input, scripts, timeseries and study_template/historical/config.inp (DSM2INPUTDIR ../../common_input, TSINPUTDIR ../../timeseries), as the coordinating session read it there",
    "citation": "California Department of Water Resources (2023). DSM2 2023.01 historical update. California Natural Resources Agency Open Data, dataset DSM2. https://data.cnra.ca.gov/dataset/039928f9-5b4c-47e9-9953-69aa7bf1fd66/resource/440b59d7-a654-444b-8a39-77946fab7f89/download/dsm2_2023.01_historical_update.zip",
    "used": [
     {
@@ -1594,6 +1594,11 @@
      "file": "tools/validation/history/README.md",
      "line": 27,
      "text": "Inputs.** DWR's historical inputs for the year: the DSM2 2023.01 historical update, 1990 to 2021 (ref:dwr2023dsm2input). The region's own 2026 set begins in September 2014."
+    },
+    {
+     "file": "tools/validation/history/README.md",
+     "line": 130,
+     "text": "Installed on the runner on 2 Dec 2026 (SHA-256 recorded in `references.toml`, ref:dwr2023dsm2input). DWR's zip unzips to `dsm2_2023.01_historical_update/`, whose study is `study_template/historical` ("
     },
     {
      "file": "tools/validation/long_reruns/plan.toml",
@@ -3049,12 +3054,12 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 57,
+     "line": 59,
      "text": "(ref:dwr2020littlefranks): DWR's table holds 1,654 acre-ft below 0 m, the"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 626,
+     "line": 628,
      "text": "`cells`, its 50 m bins, ref:dwr2020littlefranks), and McCormack-Williamson"
     }
    ]
@@ -5687,7 +5692,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 382,
+     "line": 384,
      "text": "flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta."
     },
     {
@@ -8241,12 +8246,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 227,
+     "line": 229,
      "text": "(ref:munger2025). DWR's table held 5,182 acre-ft below the surveyed bed"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 233,
+     "line": 235,
      "text": "from the head across them (ref:munger2025). So: below the level at which"
     },
     {
@@ -10267,7 +10272,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 619,
+     "line": 621,
      "text": "hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)"
     },
     {
@@ -10444,7 +10449,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 821,
+     "line": 823,
      "text": "in Partheniades' form (ref:partheniades1965)"
     },
     {
@@ -11606,7 +11611,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 837,
+     "line": 839,
      "text": "(ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa"
     }
    ]
@@ -11846,7 +11851,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 257,
+     "line": 259,
      "text": "water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the"
     }
    ]
@@ -12471,12 +12476,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 612,
+     "line": 614,
      "text": "2026; ref:nhd)."
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 620,
+     "line": 622,
      "text": "or the NHD waterbody holding a point (ref:nhd). The tool prints each one's"
     },
     {
@@ -14375,7 +14380,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 850,
+     "line": 852,
      "text": "Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section"
     }
    ]

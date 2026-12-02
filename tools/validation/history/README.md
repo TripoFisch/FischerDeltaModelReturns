@@ -124,10 +124,10 @@ sudo -u fdmr sh -c 'cd /srv/fdmr-data/dsm2 && mkdir -p sources inputs/dsm2-2023.
     "https://data.cnra.ca.gov/dataset/039928f9-5b4c-47e9-9953-69aa7bf1fd66/resource/440b59d7-a654-444b-8a39-77946fab7f89/download/dsm2_2023.01_historical_update.zip" && \
   sha256sum sources/dsm2_2023.01_historical_update.zip && \
   unzip -q sources/dsm2_2023.01_historical_update.zip -d inputs/dsm2-2023.01-historical && \
-  find inputs/dsm2-2023.01-historical -name config.inp -path "*studies/historical*"'
+  find inputs/dsm2-2023.01-historical -name config.inp -path "*study_template/historical*"'
 ```
 
-The experiment finds `studies/historical` below the set's own top folder. Please send back the SHA-256 and the `find` line, so `references.toml` can record them.
+Installed on the runner on 2 Dec 2026 (SHA-256 recorded in `references.toml`, ref:dwr2023dsm2input). DWR's zip unzips to `dsm2_2023.01_historical_update/`, whose study is `study_template/historical` (not `studies/historical`, as the 2026 set has it); the experiment finds it below the set's own top folder (dsm2.toml `older_inputs`).
 
 ### 1. The check (about 5 minutes, under 1 GB)
 

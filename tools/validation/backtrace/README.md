@@ -83,7 +83,7 @@ PY=<the runner's python, as the cycle uses it>
 
 ### 0. DWR's 2023.01 historical inputs, if not already there
 
-This is the #169 README's step 0 (tools/validation/history/README.md). Skip it if `/srv/fdmr-data/dsm2/inputs/dsm2-2023.01-historical` holds `studies/historical/config.inp` below it.
+This is the #169 README's step 0 (tools/validation/history/README.md). Skip it if `/srv/fdmr-data/dsm2/inputs/dsm2-2023.01-historical` holds `study_template/historical/config.inp` below it (DWR's zip puts it under `dsm2_2023.01_historical_update/`; installed on the runner 2 Dec 2026). The run takes the set from dsm2.toml's `older_inputs`.
 
 ### 1. The branch's fdmr_py (about 5 minutes, about 1.5 GB)
 

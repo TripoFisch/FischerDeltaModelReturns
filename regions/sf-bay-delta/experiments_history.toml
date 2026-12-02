@@ -32,7 +32,7 @@ what = "In 2005 Flow Science ran the Fischer Delta Model, the model this project
 refs = ["flowscience2005sjrg24", "dwr2023dsm2input"]
 # DWR's 2023.01 historical update (1990 to 2021), unzipped under the DSM2 folder's inputs/ (README.md).
 inputs = "dsm2-2023.01-historical"
-study = "studies/historical"
+study = "study_template/historical"  # as DWR's 2023.01 zip unzips (dsm2.toml older_inputs)
 run_from = "2000-03-01"
 judge_from = "2000-04-17"
 judge_to = "2000-09-30"   # the FDM's runs ended on 30 September; shares are summed to its end
@@ -136,7 +136,7 @@ title = "Mossdale tracer releases, April-May 2001: the Fischer Delta Model again
 what = "The same comparison as for 2000 (SJRG-24, Flow Science 2005), for its four releases in the spring of 2001."
 refs = ["flowscience2005sjrg24", "dwr2023dsm2input"]
 inputs = "dsm2-2023.01-historical"
-study = "studies/historical"
+study = "study_template/historical"  # as DWR's 2023.01 zip unzips (dsm2.toml older_inputs)
 run_from = "2001-03-01"
 judge_from = "2001-04-30"
 judge_to = "2001-09-30"

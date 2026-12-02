@@ -28,7 +28,9 @@ study = "dsm2_studies/studies/historical"
 # do (experiments_history.toml). It stops with an error if that set is not
 # there.
 inputs_from = "2006-10-01"
-older_inputs = { inputs = "dsm2-2023.01-historical", study = "studies/historical" }
+# DWR's 2023.01 zip unzips to dsm2_2023.01_historical_update/study_template/historical
+# (installed on the runner 2 Dec 2026); find_study finds it below the set's own top folder.
+older_inputs = { inputs = "dsm2-2023.01-historical", study = "study_template/historical" }
 # DWR's grid shapefiles (channel centrelines and junctions, UTM zone 10), for the map.
 grid = "grid-2026-04-16/shapefiles/i12_DSM2_Grid_V2020-04-16_Hist_"
 reach = "delta"
