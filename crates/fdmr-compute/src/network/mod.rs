@@ -200,6 +200,9 @@ pub struct NetworkTracer {
     topo: Topology,
     /// The areas its water lies in (`fdmr_math::visits`, `set_area`), all of it alike.
     area: u8,
+    /// The areas each place lies in besides (`set_place_areas`): one mask
+    /// per channel, then per pool; empty for none.
+    place_areas: Vec<u8>,
     /// The visits of each parcel that left the region from here (exported,
     /// diverted, out to sea) whose record was let go (`forget_gone`).
     left_visits: Vec<fdmr_math::visits::Visits>,
@@ -305,6 +308,7 @@ impl NetworkTracer {
         Self {
             topo,
             area: 0,
+            place_areas: Vec::new(),
             left_visits: Vec::new(),
             at_node,
             links_at_node,
@@ -617,6 +621,25 @@ impl NetworkTracer {
         self.area = mask;
     }
 
+    /// The areas each channel, then each pool, lies in besides the
+    /// network's own (`set_area`), a bit mask each (#197): channels inside an
+    /// area and channels seaward of it, say, so water that leaves the one on
+    /// the ebb and comes back on the flood is counted as returning.
+    /// Shorter than channels plus pools: the rest lie in none.
+    pub fn set_place_areas(&mut self, masks: &[u8]) {
+        self.place_areas = masks.to_vec();
+    }
+
+    /// The areas a place lies in (`set_area`, `set_place_areas`); none once gone.
+    fn areas_at(&self, place: Place) -> u8 {
+        let i = match place {
+            Place::Channel(c, _) => c,
+            Place::Pool(q) => self.topo.up.len() + q,
+            Place::Gone(_) => return 0,
+        };
+        self.area | self.place_areas.get(i).copied().unwrap_or(0)
+    }
+
     /// Each parcel's visits to the areas, with whether it is still in the
     /// region's water (#197); those handed on are in the next reach's.
     pub fn visits(&self) -> impl Iterator<Item = (&fdmr_math::visits::Visits, bool)> {
@@ -687,8 +710,6 @@ impl NetworkTracer {
                     continue;
                 }
                 let step = (self.time + dt - p.born.max(self.time)).max(0.0);
-                // In the network's areas over this step, wherever it is in it.
-                p.weathering.visits.at(self.area, self.time + dt, step);
                 let water = along
                     .as_ref()
                     .map_or(fate::Water::UNKNOWN, |q| self.water_here(p.place, &now, q));
@@ -698,105 +719,97 @@ impl NetworkTracer {
                 self.balance.decayed += loss.decayed;
                 self.balance.to_air += loss.to_air;
                 let mut mass = loss.kept;
-                // In the water: taken up where it is, by the kind of place
-                // (its areal rate over the depth), and skimmed off the surface.
-                if !p.on_bed && !p.ashore {
-                    if let Some((kind, depth)) = self.kind_and_depth(p.place, &now) {
-                        let up = fate::taken(mass, p.weathering.uptake_rate(kind, depth), step);
-                        self.balance.uptake += up;
-                        mass -= up;
-                    }
-                    if p.weathering.floats && !p.bound {
-                        let skimmed = fate::taken(mass, self.skim, step);
-                        self.balance.recovered += skimmed;
-                        mass -= skimmed;
-                    }
-                }
-                // A bound parcel in a pool settles at the mud's ws over the
-                // pool's depth; no scour there (DSM2's sediment run has no bed
-                // in the pools). On the bed it is buried at the pool's rate.
-                if let (true, Place::Pool(q)) = (p.bound, p.place) {
-                    if !p.on_bed {
-                        let rate = match (self.settling, self.pool_depth(q, &now)) {
-                            (Some(ws), Some(d)) if d > 0.01 => ws / d,
-                            _ => 0.0,
-                        };
-                        if rate > 0.0 && self.rng.uniform() < 1.0 - (-rate * step).exp() {
-                            p.on_bed = true;
+                // Where it is at the end of the step: where it was, unless it moves.
+                let place = 'moved: {
+                    // In the water: taken up where it is, by the kind of place
+                    // (its areal rate over the depth), and skimmed off the surface.
+                    if !p.on_bed && !p.ashore {
+                        if let Some((kind, depth)) = self.kind_and_depth(p.place, &now) {
+                            let up = fate::taken(mass, p.weathering.uptake_rate(kind, depth), step);
+                            self.balance.uptake += up;
+                            mass -= up;
+                        }
+                        if p.weathering.floats && !p.bound {
+                            let skimmed = fate::taken(mass, self.skim, step);
+                            self.balance.recovered += skimmed;
+                            mass -= skimmed;
                         }
                     }
-                    if p.on_bed {
-                        let b = fate::taken(mass, self.burial, step);
-                        self.balance.buried += b;
-                        mass -= b;
-                        if p.born >= self.time && p.born < self.time + dt {
-                            self.balance.released += p.mass;
+                    // A bound parcel in a pool settles at the mud's ws over the
+                    // pool's depth; no scour there (DSM2's sediment run has no bed
+                    // in the pools). On the bed it is buried at the pool's rate.
+                    if let (true, Place::Pool(q)) = (p.bound, p.place) {
+                        if !p.on_bed {
+                            let rate = match (self.settling, self.pool_depth(q, &now)) {
+                                (Some(ws), Some(d)) if d > 0.01 => ws / d,
+                                _ => 0.0,
+                            };
+                            if rate > 0.0 && self.rng.uniform() < 1.0 - (-rate * step).exp() {
+                                p.on_bed = true;
+                            }
                         }
-                        self.parcels[i] = Parcel { mass, ..p };
-                        continue;
-                    }
-                }
-                // A bound parcel settles at the sediment's rate, ws / depth, and
-                // one on the bed is scoured back up at the bed's own rate,
-                // erosion / settled mass (both from the sediment run); on the
-                // bed it does not move.
-                if let (true, Place::Channel(c, _), Some(s)) = (p.bound, p.place, sed.as_ref()) {
-                    let rate = if p.on_bed {
-                        s.resuspend[c]
-                    } else {
-                        s.settle[c]
-                    };
-                    if rate > 0.0 && self.rng.uniform() < 1.0 - (-rate * step).exp() {
-                        p.on_bed = !p.on_bed;
-                    }
-                    if p.on_bed {
-                        if p.born >= self.time && p.born < self.time + dt {
-                            self.balance.released += p.mass;
+                        if p.on_bed {
+                            let b = fate::taken(mass, self.burial, step);
+                            self.balance.buried += b;
+                            mass -= b;
+                            break 'moved p.place;
                         }
-                        self.parcels[i] = Parcel { mass, ..p };
-                        continue;
                     }
-                }
-                // A floating parcel meets its channel's banks by lateral mixing
-                // and strands there at its bank type's share of meetings; a
-                // stranded one is taken back by the water at the type's
-                // refloat half-life (`banks_now`). Ashore it does not move.
-                if let (true, Place::Channel(c, _), Some(m)) =
-                    (p.weathering.floats, p.place, meet.as_ref())
-                {
-                    if let Some(shore) = self.bank(c).map(|ty| p.weathering.shores[ty]) {
-                        let rate = if p.ashore {
-                            shore.refloat_rate()
+                    // A bound parcel settles at the sediment's rate, ws / depth, and
+                    // one on the bed is scoured back up at the bed's own rate,
+                    // erosion / settled mass (both from the sediment run); on the
+                    // bed it does not move.
+                    if let (true, Place::Channel(c, _), Some(s)) = (p.bound, p.place, sed.as_ref())
+                    {
+                        let rate = if p.on_bed {
+                            s.resuspend[c]
                         } else {
-                            shore.strand_rate(m[c])
+                            s.settle[c]
                         };
                         if rate > 0.0 && self.rng.uniform() < 1.0 - (-rate * step).exp() {
-                            p.ashore = !p.ashore;
+                            p.on_bed = !p.on_bed;
+                        }
+                        if p.on_bed {
+                            break 'moved p.place;
                         }
                     }
-                    if p.ashore {
-                        if p.born >= self.time && p.born < self.time + dt {
-                            self.balance.released += p.mass;
+                    // A floating parcel meets its channel's banks by lateral mixing
+                    // and strands there at its bank type's share of meetings; a
+                    // stranded one is taken back by the water at the type's
+                    // refloat half-life (`banks_now`). Ashore it does not move.
+                    if let (true, Place::Channel(c, _), Some(m)) =
+                        (p.weathering.floats, p.place, meet.as_ref())
+                    {
+                        if let Some(shore) = self.bank(c).map(|ty| p.weathering.shores[ty]) {
+                            let rate = if p.ashore {
+                                shore.refloat_rate()
+                            } else {
+                                shore.strand_rate(m[c])
+                            };
+                            if rate > 0.0 && self.rng.uniform() < 1.0 - (-rate * step).exp() {
+                                p.ashore = !p.ashore;
+                            }
                         }
-                        self.parcels[i] = Parcel { mass, ..p };
-                        continue;
-                    }
-                }
-                // Held by a boom where it was released while the current there
-                // stays below the boom's speed; once it escapes, free for good.
-                if p.weathering.boom > 0.0 {
-                    if p.weathering.held(Self::speed_at(p.place, &now)) {
-                        if p.born >= self.time && p.born < self.time + dt {
-                            self.balance.released += p.mass;
+                        if p.ashore {
+                            break 'moved p.place;
                         }
-                        self.parcels[i] = Parcel { mass, ..p };
-                        continue;
                     }
-                    p.weathering.boom = 0.0;
-                }
-                let place = self.advance(p.place, step, &now, k);
+                    // Held by a boom where it was released while the current there
+                    // stays below the boom's speed; once it escapes, free for good.
+                    if p.weathering.boom > 0.0 {
+                        if p.weathering.held(Self::speed_at(p.place, &now)) {
+                            break 'moved p.place;
+                        }
+                        p.weathering.boom = 0.0;
+                    }
+                    self.advance(p.place, step, &now, k)
+                };
+                // In the areas of where it is at the end of the step (none once
+                // gone), as a mesh's parcels are (`fdmr_math::visits`).
+                p.weathering
+                    .visits
+                    .at(self.areas_at(place), self.time + dt, step);
                 if let Place::Gone(fate) = place {
-                    p.weathering.visits.gone(self.time + dt, 0.0);
                     match fate {
                         Fate::Exported => self.balance.exported += mass,
                         Fate::Diverted => self.balance.diverted += mass,
@@ -1140,6 +1153,74 @@ mod tests {
         let share = n[1] as f64 / (n[1] + n[2]) as f64;
         assert!((share - 0.75).abs() < 0.03, "share {share}");
         assert!((t.balance().in_water - 1.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn water_that_leaves_an_area_on_the_ebb_and_comes_back_on_the_flood_returns_to_it() {
+        // Channel 0 then channel 1, 2 km each; only channel 0 lies in area 1,
+        // and the whole network in area 0. The tide runs 0.25 m/s down for 2 h
+        // and up for 2 h, so a parcel 500 m above the boundary crosses it on
+        // each ebb and comes back on each flood (#197).
+        let topo = Topology {
+            up: vec![0, 1],
+            down: vec![1, 2],
+            length: vec![2000.0, 2000.0],
+            nodes: 3,
+            sea: vec![],
+            pools: 0,
+            link_pool: vec![],
+            link_node: vec![],
+        };
+        let mut t = NetworkTracer::new(topo, 0.0, 3, 0.0);
+        let steps = 52;
+        let q: Vec<f32> = (0..steps)
+            .flat_map(|s| {
+                let f = if (s / 8) % 2 == 0 { 2.5 } else { -2.5 };
+                [f, f]
+            })
+            .collect();
+        t.load_channels(&file(
+            0,
+            steps,
+            2,
+            vec![
+                ("flow_up", q.clone()),
+                ("flow_down", q),
+                ("area", vec![10.0; 2 * steps as usize]),
+            ],
+        ))
+        .unwrap();
+        t.set_area(1);
+        t.set_place_areas(&[2]);
+        t.add_release(NetRelease {
+            at: Place::Channel(0, 1500.0),
+            start: 0.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 1,
+        });
+        t.step_to(12.0 * 3600.0);
+        let (v, open) = t.visits().next().unwrap();
+        assert!(open);
+        // Area 1: in at the end of the first minute, out on the first ebb, back on each flood.
+        assert!((v.first_in[1] - 60.0).abs() < 1e-9);
+        assert!(
+            v.first_out[1] > 1800.0 && v.first_out[1] < 2700.0,
+            "{}",
+            v.first_out[1]
+        );
+        assert!(v.returns[1] >= 2, "{}", v.returns[1]);
+        let r = v.residence(1, t.time()).unwrap();
+        assert!(r.1 && v.inside_s[1] > 2.0 * r.0, "{r:?} {}", v.inside_s[1]);
+        assert!(v.inside_s[1] < 0.8 * 12.0 * 3600.0);
+        // Area 0, the whole network: inside all along, never left.
+        assert!(v.first_out[0].is_nan() && v.returns[0] == 0);
+        assert!(
+            (v.inside_s[0] - 12.0 * 3600.0).abs() < 60.0,
+            "{}",
+            v.inside_s[0]
+        );
     }
 
     #[test]

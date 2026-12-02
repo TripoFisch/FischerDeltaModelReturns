@@ -169,6 +169,17 @@ for region in $REGIONS; do
     echo "== $region: exchange at the mouth (parcels)"
     step exchange "$PY" -m fdmr_runner.exchange "$rdir" "$bay" --store "$store" --with-reach "coast=$coast"
   fi
+  # The network's residence time, exposure time and return coefficient by
+  # spring and neap tide (#197): parcel runs on its published flows, nightly;
+  # the network's next publish carries them (timescales.json in its work dir).
+  # The Delta's took 17 s and 0.16 GB on 1 Dec 2026's published days
+  # (docs/run-times.md); 10 minutes keeps a hang from holding the cycle.
+  nt="$network"
+  [ -f "$rdir/dsm2.toml" ] && nt="$delta"
+  if [ "$MODE" = nightly ] && [ -f "$rdir/network_timescales.toml" ] && [ -e "$nt/published/latest" ]; then
+    echo "== $region: the network's time scales (parcels)"
+    step timescales timeout 600 "$PY" -m fdmr_runner.network_timescales "$rdir" "$nt"
+  fi
   # Our own solver beside HYDRO over the run's last days (fdmr_runner.shadow,
   # #120): after everything the published run needs, and never failing the
   # cycle. A failure is recorded in the steps, so in the cycle's problems.

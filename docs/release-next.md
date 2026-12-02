@@ -14,6 +14,9 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
 - **Little Franks Tract** (#168): its pool held DWR's grid-table volume below 0 m NAVD88 (1,654 acre-ft); it now holds what DWR's 2020 survey found (999 acre-ft), and is drawn on the survey's outline instead of a disc.
 - **Delta banks** (#139): no Delta channel had a bank type, and a bank's type set only what strands. Now 72 channels round Suisun Marsh, Sherman and Browns Islands and Big Break are typed by their nearest shoreline, and each bank type's Manning's n (USGS WSP 2339) sets how fast a floating slick mixes to the banks. Sheltered riprap (ESI 8C) now counts as riprap, on the Bay's shores too.
 - **Crossing into the Bay** (#162, #197): "come in through the Golden Gate" counted a parcel again each time it left past the coastal join and came back; each parcel is now counted once.
+- **A release's time in a Delta reach** (#197):
+  - Old: the time a parcel spent in a network reach counted the whole of the step on which it left (up to a minute).
+  - New: half of that step, as the Bay's mesh counts it (`fdmr_math::visits`).
 - **Nightly exchange** (#161): ran on the Bay alone, so water past the join could not return; now runs on the Bay and the coast together, with the Bay-only figure alongside.
 - **Water age** (#167): covered only the 14 published days; now reaches back 180 more days of NOAA's archived nowcasts, with the Delta outflow set to the measured value.
 - **Salt through junctions** (#156): our transport block carries the Rhine-Meuse network's published chloride.
@@ -67,7 +70,11 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
 
 - **Where did this come from?** (#196): pick a place on the water in the Delta, the Bay or the coast, and the viewer traces the water there at the time shown back on the published flows, up to the 14 days they hold. It shows where that water was 6 hours, 1, 3, 7 and 14 days before, its share in each bay and reach, and the share that came in from each river, the land's drains, the sea and the other inflows, with when. The shares add up to the whole. It traces the water, a conservative tracer: decay and settling are not run backward. The rivers above the Delta are not traced back yet; water the Delta takes in from a river is shown as from that river.
 - **A real release traced back** (#196): the USGS's dye, poured into the San Joaquin at Mossdale at noon on 28 April 1997 and sampled hourly downstream (Oltmann 1998), is traced back on that spring's flows (DWR's historical inputs) from Stockton, Turner Cut and Middle River, and scored on when the water passed Mossdale and where it was at noon. The same network engine as the viewer's now runs from Python too, for runs like this on the runner. The scores go on the validation page once the runner has run it (tools/validation/backtrace).
-- **Residence time, exposure time and return coefficient** for each place a release enters, with spring and neap maps for the Bay (#197).
+- **Residence time, exposure time and return coefficient** (#197):
+  - **For a release:** each place it enters.
+  - **Maps by tide:** spring and neap maps for the Bay and the Delta, shown in the viewer under Display, "Time in the water".
+  - **How the Delta's are made:** each night on the Delta's published flows (`fdmr_runner.network_timescales`), water is put in at high water along every channel east of Chipps Island. Water that leaves past the line on the ebb and comes back on the flood counts as returning.
+  - **First run** (1 Dec 2026's flows, run by hand): of the water put in at spring tide, 45% had left the Delta after 5.9 days and 13% had come back after leaving. The return coefficient was 0.067 at spring tide and 0.045 at neap.
 - **The coast's radar check** scores WCOFS's top level and shows a steady offset as one; WCOFS's 40 levels are kept for full-3D runs (#149, #150).
 - **The outfall's share of the channel**: the substance panel says when a release's flow is more than 5% of the channel's (#160).
 - **Survey water check on DWR's historical inputs**, 2015–2024, with r² beside MacWilliams et al. 2016's benchmark (#184; runner job pending).

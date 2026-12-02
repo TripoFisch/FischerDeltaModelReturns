@@ -1568,6 +1568,7 @@ Used in:
 
 - `crates/fdmr-math/src/visits.rs:20`: ref:debrye2012, and de Brauwere et al. 2011, ref:debrauwere2011, use them):
 - `crates/fdmr-math/src/visits.rs:261`: after first leaving (ref:debrauwere2011); None for no exposure.
+- `python/fdmr_runner/network_timescales.py:23`: Brauwere et al. 2011, ref:debrauwere2011). A parcel
 
 ## debrye2012
 
@@ -1580,6 +1581,7 @@ Checked: Crossref record of the DOI, 30 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/visits.rs:20`: ref:debrye2012, and de Brauwere et al. 2011, ref:debrauwere2011, use them):
+- `python/fdmr_runner/network_timescales.py:21`: counting each return; de Brye et al. 2012, ref:debrye2012) and, over many
 
 ## dedominicis2013
 
@@ -2069,7 +2071,7 @@ Used in:
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
 - `crates/fdmr-py/src/lib.rs:110`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
-- `docs/format.md:158`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
+- `docs/format.md:163`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
 - `python/fdmr_plugins/fvcom/correct.py:128`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `python/fdmr_plugins/fvcom/extend.py:78`: ref:godin1972), so of two closer than that the smaller (later in `names`)
 - `python/fdmr_plugins/measures.py:43`: ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),
@@ -3076,6 +3078,7 @@ Checked: Crossref record of the DOI, 30 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/visits.rs:19`: Monsen et al. 2002, ref:monsen2002, as de Brye et al. 2012,
+- `python/fdmr_runner/network_timescales.py:20`: Monsen et al. 2002, ref:monsen2002), its exposure time (all the time inside,
 
 ## moritz2000grs80
 

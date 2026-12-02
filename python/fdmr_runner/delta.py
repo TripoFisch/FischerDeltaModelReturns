@@ -448,6 +448,11 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
         # What failed in this run (#55): the cycle that links it in reports it.
         **({"problems": problems} if problems else {}),
     }
+    # The residence and exposure times by tide (fdmr_runner.network_timescales,
+    # #197), worked out each night into the work dir, carried by each publish after it.
+    from .network_timescales import carry
+
+    carry(out_root, pub / reach, entry)
     (pub / "reach.json").write_text(json.dumps(entry, separators=(",", ":")), encoding="utf-8")
     writer.swap_link(out_root, stamp)
     writer.prune_folders(out_root, keep, stamp)  # keep the newest few

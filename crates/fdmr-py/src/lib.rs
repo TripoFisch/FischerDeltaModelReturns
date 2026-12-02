@@ -1079,6 +1079,7 @@ fn add_one(
 struct NetworkParcels {
     t: fdmr_compute::network::NetworkTracer,
     length: Vec<f64>,
+    pools: usize,
 }
 
 #[pymethods]
@@ -1127,6 +1128,7 @@ impl NetworkParcels {
         Ok(Self {
             t: fdmr_compute::network::NetworkTracer::new(topo, start_time, seed, dispersion),
             length,
+            pools,
         })
     }
 
@@ -1156,8 +1158,9 @@ impl NetworkParcels {
 
     /// Release `mass` as `parcels` parcels in channel `channel` at `fraction`
     /// along it (0 its upstream junction), all at `start` (s), unless
-    /// `duration` (s) spreads them.
-    #[pyo3(signature = (channel, fraction, start, mass, parcels, duration = 0.0))]
+    /// `duration` (s) spreads them; each labelled `tag` (kept in its visits).
+    #[pyo3(signature = (channel, fraction, start, mass, parcels, duration = 0.0, tag = 0))]
+    #[allow(clippy::too_many_arguments)]
     fn add_release(
         &mut self,
         channel: usize,
@@ -1166,19 +1169,54 @@ impl NetworkParcels {
         mass: f64,
         parcels: usize,
         duration: f64,
+        tag: u32,
     ) -> PyResult<()> {
         let Some(&length) = self.length.get(channel) else {
             return Err(PyValueError::new_err("no such channel"));
         };
+        let mut weathering = fdmr_compute::Weathering::default();
+        weathering.visits.tag = tag;
         self.t.add_release(fdmr_compute::network::NetRelease {
             at: fdmr_compute::network::Place::Channel(channel, fraction.clamp(0.0, 1.0) * length),
             start,
             duration,
             mass,
-            weathering: fdmr_compute::Weathering::default(),
+            weathering,
             parcels,
         });
         Ok(())
+    }
+
+    /// The areas the whole network lies in, a bit mask (#197).
+    fn set_area(&mut self, mask: u8) {
+        self.t.set_area(mask);
+    }
+
+    /// The areas each channel, then each pool, lies in besides, a bit mask each (#197).
+    fn set_place_areas(&mut self, masks: Vec<u8>) -> PyResult<()> {
+        if masks.len() > self.length.len() + self.pools {
+            return Err(PyValueError::new_err(
+                "at most one mask per channel and pool",
+            ));
+        }
+        self.t.set_place_areas(&masks);
+        Ok(())
+    }
+
+    /// Every parcel's visits to area `k` that came into it, each once, in
+    /// the water or gone from the network (not those handed on):
+    /// (tag, first in, first out, time inside s, returns, in it now, still in the water).
+    fn visits(&self, k: usize) -> PyResult<Vec<RegionVisitRow>> {
+        check_area(k)?;
+        Ok(self
+            .t
+            .visits()
+            .filter(|(v, _)| v.ever & (1 << k) != 0)
+            .map(|(v, open)| {
+                let r = visit_row(v, k);
+                (r.0, r.1, r.2, r.3, r.4, r.5, open)
+            })
+            .collect())
     }
 
     fn set_time(&mut self, t: f64) {

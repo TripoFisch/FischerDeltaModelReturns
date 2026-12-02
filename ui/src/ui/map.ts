@@ -23,7 +23,7 @@ setWorkerUrl(mapWorkerUrl);
 addProtocol("pmtiles", new Protocol().tile);
 import type { Frame } from "../compute-interface/messages";
 import { colour, fade, FLOOD_OVER, FLOOD_WATER, POLLUTANT_STOPS } from "./layers";
-import type { Catchment, MeshGeometry, NetworkGeometry, UnmodelledWater } from "../compute-interface/format";
+import type { Catchment, MeshGeometry, NetworkGeometry, TimeScaleMaps, UnmodelledWater } from "../compute-interface/format";
 import type { MeshPlace } from "./mesh";
 import type { NetworkPlace } from "./network";
 import type { Reach } from "./reach";
@@ -325,6 +325,56 @@ export function showCatchment(map: Map, g: MeshGeometry, c: Catchment | null, la
           "circle-color": ["interpolate", ["linear"], ["get", "s"], 0, CATCHMENT[0], 1, CATCHMENT[1]],
           "circle-opacity": 0.7,
           "circle-radius": ["interpolate", ["linear"], ["get", "s"], 0, 2, 1, 7],
+        },
+      },
+      map.getLayer("flow") ? "flow" : undefined,
+    );
+  };
+  whenLoaded(map, add);
+}
+
+/** The time scales' colours (#197): pale for a short time, dark for a long one. */
+export const TIMESCALES: [string, string] = ["#dbeafe", "#1e3a8a"];
+
+/** Which of a time-scale map's point fields is shown (`TimeScaleMaps`). */
+export type TimeScaleField = "residence" | "exposure" | "return";
+
+/** One tide's time-scale map from each reach that has one (#197): a dot at
+ * each release point, shaded by `field`. Times from 6 hours (palest) to the
+ * run's length (darkest) on a log scale; a residence time longer than the run
+ * (null) is darkest, ringed. The return coefficient from 0 to 0.5 and over.
+ * Null `tide` hides it. Drawn under the particles. */
+export function showTimeScales(map: Map, maps: TimeScaleMaps[], tide: string | null, field: TimeScaleField): void {
+  const col = field === "residence" ? 2 : field === "exposure" ? 3 : 4;
+  const features: GeoJSON.Feature[] = [];
+  for (const m of tide === null ? [] : maps) {
+    const t = m.tides.find((x) => x.tide === tide);
+    if (!t) continue;
+    const top = Math.log(Math.max(t.run_days, 0.5) / 0.25);
+    for (const p of t.points) {
+      const v = p[col];
+      if (v === null && field === "return") continue;
+      const s = v === null ? 1 : field === "return" ? Math.min(1, v / 0.5) : Math.min(1, Math.max(0, Math.log(Math.max(v, 0.25) / 0.25) / top));
+      features.push({ type: "Feature", properties: { s, more: v === null ? 1 : 0 }, geometry: { type: "Point", coordinates: [p[0] as number, p[1] as number] } });
+    }
+  }
+  const add = () => {
+    const data: GeoJSON.FeatureCollection = { type: "FeatureCollection", features };
+    const src = map.getSource("timescales") as GeoJSONSource | undefined;
+    if (src) {
+      src.setData(data);
+      return;
+    }
+    map.addSource("timescales", { type: "geojson", data });
+    map.addLayer(
+      {
+        id: "timescales", type: "circle", source: "timescales",
+        paint: {
+          "circle-color": ["interpolate", ["linear"], ["get", "s"], 0, TIMESCALES[0], 1, TIMESCALES[1]],
+          "circle-opacity": 0.8,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 2.5, 13, 6],
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": ["case", ["==", ["get", "more"], 1], 1.2, 0],
         },
       },
       map.getLayer("flow") ? "flow" : undefined,
