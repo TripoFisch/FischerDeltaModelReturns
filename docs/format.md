@@ -459,7 +459,7 @@ A what-if's result is a cycle like the live one, in a folder of its own beside i
 
 **How each edit is made.** The region's data are copied for the job, and:
 - a `value` is set in the copy where `file` and `at` say, as "Propose as a change" sets it;
-- a `law` is made where the runner chooses that law: a river reach's channel or dispersion (as a trial runs other maths), and the Delta's flow (`saint-venant-preissmann`: our own solver, dsm2.toml `flows`);
+- a `law` is made where the runner chooses that law: a river reach's channel or dispersion (as a trial runs other maths), and the Delta's flow (`saint-venant-preissmann`: our own solver, the reach's `flows` in region.toml, before #180 dsm2.toml's);
 - a `port`'s input is not changed;
 - the scenarios as above.
 
