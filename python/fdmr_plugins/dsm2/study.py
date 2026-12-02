@@ -19,7 +19,10 @@ node's returns in the reference year's rain season (the region's
 `rain_months`, with their source: required only where a region follows the
 wetter days, #93), when returns are runoff; in the irrigation season they
 are drainage from the farms, gathered in a few places. Where it is drier,
-the extra use goes to each node in proportion to its uses over the run.
+the extra use goes to each node in proportion to its uses over the run,
+among the nodes that use water net: none to a node that returns all it
+takes (#170). A source on another footing than DWR's series can give each
+day's change from the reference day instead of a total (`relative`).
 
 A run may also change how its flooded islands' openings pass water
 (`reservoir_out_ratio`): for each named reservoir, every connection's outflow
@@ -78,6 +81,11 @@ class Depletion:
     # Months whose island returns are rain running off (the region's
     # `rain_months`, sourced there): needed only where `wetter` is True (#93).
     rain_months: Sequence[int] = ()
+    # `days` hold each day's change from the reference year's same day, not a
+    # total (#170): a source whose totals are on another footing than DWR's
+    # series (Dayflow's channel depletion, 4,345 cfs in July 2015 against
+    # DWR's 2,902) still says how much drier or wetter a day was.
+    relative: bool = False
 
     def __post_init__(self) -> None:
         if self.wetter and not self.rain_months:
@@ -86,12 +94,14 @@ class Depletion:
 
 def adjust_depletion(series: dict[str, list[float | None]], kinds: dict[str, str], use: Sequence[str],
                      returns: Sequence[str], targets: list[float | None], add_use: str = "",
-                     return_shares: dict[str, float] | None = None, wetter: bool = True) -> tuple[dict[str, list[float | None]], list[float]]:
+                     return_shares: dict[str, float] | None = None, wetter: bool = True,
+                     relative: bool = False) -> tuple[dict[str, list[float | None]], list[float]]:
     """Per-node daily series made to total `targets` (see the module's note).
     `series`: path -> values, all the same days; `kinds`: path -> its C part.
     `return_shares`: how added returns are shared (path -> weight; by default
     each return's mean over `series`). `wetter` False: a day whose target is
-    below the reference's net (wetter) is left as the reference.
+    below the reference's net (wetter) is left as the reference. `relative`:
+    each target is a change to the reference day's own net, not a total.
     A None target leaves the day as it is; a missing value is left missing and
     takes no share. Returns the new series and each day's change to the net
     depletion (target less reference; 0 where kept)."""
@@ -113,7 +123,27 @@ def adjust_depletion(series: dict[str, list[float | None]], kinds: dict[str, str
         s = sum(m.values())
         return {p: (v / s if s > 0 else 1.0 / len(ps)) for p, v in m.items()} if ps else {}
 
-    w_ret, w_tak = shares(ret), shares(tak)
+    def node(p: str) -> str:  # a path's B part, the node its island water is taken from or returned to
+        parts = p.split("/")
+        return parts[2] if len(parts) > 2 else p
+
+    def net_shares(ps: list[str]) -> dict[str, float]:
+        # Added use goes by each node's uses, but only to nodes that use water
+        # net (their mean uses above their mean returns), as the net channel
+        # depletion counts it (#170). A node that returns all it takes gets
+        # none: DWR's series at Paradise Cut's braids (nodes 800-815) are 3 cfs
+        # taken and 3 returned every day, and a share of 1977's added use there
+        # drained those dead-end channels dry. With no node using water net, by
+        # each node's uses.
+        mean = {p: float(np.nanmean(arr[p])) if np.isfinite(arr[p]).any() else 0.0 for p in paths}
+        net: dict[str, float] = {}
+        for p in paths:
+            net[node(p)] = net.get(node(p), 0.0) + sign[p] * mean[p]
+        m = {p: max(mean[p], 0.0) if net[node(p)] > 0 else 0.0 for p in ps}
+        s = sum(m.values())
+        return {p: v / s for p, v in m.items()} if s > 0 else shares(ps)
+
+    w_ret, w_tak = shares(ret), net_shares(tak)
     if return_shares is not None:
         s = sum(max(return_shares.get(p, 0.0), 0.0) for p in ret)
         if s > 0:
@@ -122,6 +152,8 @@ def adjust_depletion(series: dict[str, list[float | None]], kinds: dict[str, str
     for i, tgt in enumerate(targets):
         if tgt is None:
             continue
+        if relative:
+            tgt = ref[i] + tgt
         d = ref[i] - tgt  # > 0: the live day used less (or ran off more) than the reference
         if d > 0 and not wetter:
             continue
@@ -806,7 +838,7 @@ def apply_depletion(d: dss.Dss, dep: Depletion | None, held: dict[str, HeldSerie
     targets = [dep.days.get(t0 + (i - 1) * DAY) for i in range(n_days)]
     new_vals, change = adjust_depletion({p: h.values for p, h in held.items()}, {p: h.part for p, h in held.items()},
                                         dep.use, dep.returns, targets, dep.add_use,
-                                        {p: h.rain_mean for p, h in held.items()}, dep.wetter)
+                                        {p: h.rain_mean for p, h in held.items()}, dep.wetter, dep.relative)
     for p, h in held.items():
         d.write(h.out_file, p, t0, new_vals[p], h.units, h.kind)
     return change

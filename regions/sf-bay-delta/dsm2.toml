@@ -255,7 +255,10 @@ coef = 0.75
 # more than the reference day (drier), the total follows the net Delta
 # consumptive use (NDCU) in Reclamation's daily Delta Outflow Computation, the
 # water balance DWR and Reclamation keep under D-1641 (ref:swrcb_d1641), each node keeping the
-# reference pattern (fdmr_plugins.dsm2.study.Depletion). Where 2026 is wetter
+# reference pattern (fdmr_plugins.dsm2.study.Depletion). The added use goes only
+# to nodes that use water net, as NDCU counts it: DWR's series at Paradise Cut's
+# braids (nodes 800-815) take 3 cfs and return 3 every day, and take none of it
+# (#170; a share drained those dead-end channels dry in 1977's run). Where 2026 is wetter
 # the reference is kept (`wetter = false`), on the gauges' evidence:
 # NDCU's rain term (runoff from rain on the Delta, estimated from rain gauges
 # there) reached -482 m3/s on 19-23 Nov 2026, and DWR's outflow index with it

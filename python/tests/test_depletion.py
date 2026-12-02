@@ -50,7 +50,7 @@ def test_adjust_depletion_meets_the_daily_total_and_keeps_the_pattern():
     # Wetter: 40 more returned, shared 1:3 as the nodes' drainage is.
     assert net(0) == pytest.approx(-12.0)
     assert out["/D/1/DRAIN-FLOW//1DAY/"][0] == pytest.approx(14.0) and out["/D/2/DRAIN-FLOW//1DAY/"][0] == pytest.approx(42.0)
-    # Drier: 20 more taken, as diversions, shared 1:3.
+    # Drier: 20 more taken, as diversions, shared 1:3 (both nodes use water net).
     assert net(1) == pytest.approx(48.0)
     assert out["/D/1/DIV-FLOW//1DAY/"][1] == pytest.approx(15.0) and out["/D/2/DIV-FLOW//1DAY/"][1] == pytest.approx(45.0)
     # No target: unchanged, and a missing value stays missing.
@@ -82,6 +82,36 @@ def test_added_runoff_follows_the_rain_season_pattern_when_given():
     out, _ = adjust_depletion(series, kinds, ("DIV-FLOW",), ("DRAIN-FLOW",), [0.0], "",
                               {"/D/1/DRAIN-FLOW//1DAY/": 5.0, "/D/2/DRAIN-FLOW//1DAY/": 5.0})
     assert out["/D/1/DRAIN-FLOW//1DAY/"][0] == pytest.approx(14.0) and out["/D/2/DRAIN-FLOW//1DAY/"][0] == pytest.approx(6.0)
+
+
+def test_added_use_skips_a_node_that_returns_all_it_takes():
+    """#170: DWR's series at Paradise Cut's braids take 3 cfs and return 3 every
+    day. Shared among all diversions, a drier day's added use was taken there
+    too, and drained those dead-end channels dry; now only nodes that use water
+    net take a share."""
+    series = {"/D/1/DIV-FLOW//1DAY/": [10.0, 10.0], "/D/1/DRAIN-FLOW//1DAY/": [2.0, 2.0],
+              "/D/800/DIV-FLOW//1DAY/": [3.0, 3.0], "/D/800/DRAIN-FLOW//1DAY/": [3.0, 3.0]}
+    kinds = {p: p.split("/")[3] for p in series}
+    out, change = adjust_depletion(series, kinds, ("DIV-FLOW",), ("DRAIN-FLOW",), [8.0, 20.0], wetter=False)
+    assert out["/D/800/DIV-FLOW//1DAY/"] == [3.0, 3.0]
+    assert out["/D/1/DIV-FLOW//1DAY/"] == [10.0, pytest.approx(22.0)] and change == [0.0, pytest.approx(12.0)]
+    # With no node using water net, the uses share it as before.
+    flat = {"/D/1/DIV-FLOW//1DAY/": [3.0], "/D/1/DRAIN-FLOW//1DAY/": [3.0],
+            "/D/2/DIV-FLOW//1DAY/": [1.0], "/D/2/DRAIN-FLOW//1DAY/": [1.0]}
+    out, _ = adjust_depletion(flat, {p: p.split("/")[3] for p in flat}, ("DIV-FLOW",), ("DRAIN-FLOW",), [4.0])
+    assert out["/D/1/DIV-FLOW//1DAY/"][0] == pytest.approx(6.0) and out["/D/2/DIV-FLOW//1DAY/"][0] == pytest.approx(2.0)
+
+
+def test_a_relative_target_moves_the_reference_day_by_the_sources_change():
+    """#170: Dayflow's CD is on another footing than DWR's series (July 2015:
+    4,345 cfs against 2,902), so 1977 follows its change from 2015's same day."""
+    series = {"/D/1/DIV-FLOW//1DAY/": [10.0, 10.0, 10.0], "/D/1/DRAIN-FLOW//1DAY/": [2.0, 2.0, 2.0]}
+    kinds = {p: p.split("/")[3] for p in series}
+    out, change = adjust_depletion(series, kinds, ("DIV-FLOW",), ("DRAIN-FLOW",), [5.0, 0.0, -3.0],
+                                   wetter=False, relative=True)
+    # +5 drier: 5 more taken; no change: the reference; wetter, with wetter days kept: the reference.
+    assert out["/D/1/DIV-FLOW//1DAY/"] == [pytest.approx(15.0), 10.0, 10.0]
+    assert change == [pytest.approx(5.0), 0.0, 0.0]
 
 
 def test_wetter_days_can_be_left_as_the_reference():

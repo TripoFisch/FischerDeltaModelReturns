@@ -9,7 +9,8 @@ run is forced as the live cycle forces today, from what was measured then:
   the Sacramento at Freeport, the Yolo Bypass, the San Joaquin at Vernalis,
   the Cosumnes, the Mokelumne, the other eastside streams (to DSM2's
   Calaveras), the CVP's and SWP's exports, the Contra Costa Canal, and the
-  net channel depletion (CD) that island water use follows;
+  net channel depletion (CD) whose change from the same days of 2015
+  (CD_2015, Dayflow's 1997-2025 results) island water use follows;
 - **the Sacramento's and San Joaquin's EC** (daily.csv): DWR's Environmental
   Monitoring Program's grab samples at C3 (Greens Landing) and C10 (near
   Vernalis) (ref:emp2024dwq), drawn linearly between the sample days;
@@ -75,6 +76,8 @@ NGVD = 2.68  # ft: NAVD88 less NGVD29 at Martinez, as DWR's planning script take
 FT = 0.3048
 
 DAYFLOW = "a0a46a1d-bec5-4db9-b331-655e306860ba"  # Dayflow results 1970-1983 (data.cnra.ca.gov)
+DAYFLOW_LATER = "21c377fe-53b8-4bd6-9e1f-2025221be095"  # Dayflow results 1997-2025
+REFERENCE_YEAR = 2015  # the experiment's forcing.reference_year: DWR's series for every day come from it
 EMP = "9e52e355-954c-4d81-b531-cd9ea255d72e"  # EMP discrete water quality 1975-2023 (edi.458.12, data.cnra.ca.gov)
 POLARIS = ("https://www.sciencebase.gov/catalog/file/get/64248ee5d34e370832fe343d?"
            "f=__disk__6c%2F7d%2Fd4%2F6c7dd41b0ac1558cb88bf9cd07744932fe09dcc2")
@@ -178,6 +181,31 @@ def dayflow() -> dict[str, dict]:
     return out
 
 
+def add_reference_cd(path: Path) -> None:
+    """Add Dayflow's channel depletion for the same calendar day of the
+    reference year (CD_2015) to daily.csv (#170). Island water use follows
+    1977's CD less this, added to DWR's own series for the reference day:
+    Dayflow's CD is on another footing than DWR's per-node series (July
+    2015: Dayflow 4,345 cfs, DWR's series 2,902 net), so its change from
+    2015, not its total, says how much drier 1977 was."""
+    recs = ckan_sql(f'SELECT "Date","CD" FROM "{DAYFLOW_LATER}" WHERE "Year" = \'{REFERENCE_YEAR}\'')
+    ref = {datetime.strptime(r["Date"], "%m/%d/%Y").strftime("%m-%d"): r["CD"] for r in recs}
+    col = f"CD_{REFERENCE_YEAR}"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    head = [ln for ln in lines if ln.startswith("#")]
+    rows = list(csv.DictReader(ln for ln in lines if not ln.startswith("#")))
+    names = [c for c in rows[0] if c != col] + [col]
+    for r in rows:
+        md = r["time"][5:10]
+        r[col] = ref.get(md) or ref.get("02-28" if md == "02-29" else md, "")
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        f.write("\n".join(head) + "\n")
+        w = csv.DictWriter(f, names, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    print(f"{path}: {col} from Dayflow for {sum(1 for r in rows if r[col] != '')} of {len(rows)} days")
+
+
 def emp() -> list[dict]:
     stations = ",".join(f"'{s}'" for s in EMP_STATIONS + ["C3", "C10"])
     return ckan_sql(f'SELECT "Station","Date","Time","SpCndSurface","TotChloride" FROM "{EMP}" '
@@ -254,8 +282,13 @@ def to_benicia(mtz: np.ndarray, hrs: list[datetime], ben: dict) -> tuple[np.ndar
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=ROOT / "regions/sf-bay-delta/experiments/dutch-slough-barrier-1977")
+    ap.add_argument("--reference-cd-only", action="store_true",
+                    help="only add the reference year's Dayflow CD to an existing daily.csv (#170)")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
+    if a.reference_cd_only:
+        add_reference_cd(a.out / "daily.csv")
+        return
     check: dict = {}
 
     # The tide: the Golden Gate carried to Martinez.
@@ -329,6 +362,7 @@ def main() -> None:
         w.writerow(["time", *cols, "sac_ec", "sjr_ec", "zero"])
         for i, d in enumerate(days):
             w.writerow([d, *[df[d][c] for c in cols], round(float(sac_ec[i])), round(float(sjr_ec[i])), 0])
+    add_reference_cd(a.out / "daily.csv")
     with open(a.out / "hourly.csv", "w", newline="", encoding="utf-8") as f:
         f.write("# Golden Gate hourly height (NOAA 9414290, ref:noaa_coops), m NAVD88; Martinez's tide from it "
                 "(ft NAVD88) and Martinez's EC by DWR's G-model (ref:dwr2001gmodel), uS/cm. PST. "
