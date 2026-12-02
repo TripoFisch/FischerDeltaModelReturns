@@ -1,0 +1,184 @@
+"""A region's cycle built from its reaches (fdmr_runner.cycle, fdmr_runner.drivers, #180).
+
+The live regions' plans are what runner/schedule/cycle.sh ran for them before
+#180, when it chose its steps by the names of the region's files: the same
+steps, in the same order, with the same arguments."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from fdmr_runner import cycle, drivers
+
+REGIONS = Path(__file__).resolve().parents[2] / "regions"
+ASKED = 1_000_000
+PY = "PY"
+
+
+def _plan(mode: str, region: str, data: Path, rdir: Path | None = None, cmems: str = "", now: int = ASKED):
+    rdir = rdir or REGIONS / region
+    r = cycle.run(mode, rdir, data, PY, ASKED, cmems=cmems, plan=True, clock=lambda: now)
+    return [(name, cmd) for name, cmd in r.planned]
+
+
+def _m(module, *args):
+    return [PY, "-m", module, *map(str, args)]
+
+
+def _latest(*parts: Path) -> None:
+    for p in parts:
+        p.mkdir(parents=True)
+
+
+def test_the_bay_deltas_full_cycle_is_as_before(tmp_path):
+    rdir, d, store = REGIONS / "sf-bay-delta", tmp_path, tmp_path / "store" / "fdmr.sqlite"
+    delta, bay, coast, canals = (d / x / "sf-bay-delta" for x in ("delta", "bay", "coast", "canals"))
+    _latest(delta / "published" / "latest", delta / "versions" / "ours" / "latest")
+    plan = _plan("full", "sf-bay-delta", d)
+    assert plan == [
+        ("fetch", _m("fdmr_runner.fetch", rdir, store, "--days", 16, "--no-measurements", "--pause", 1)),
+        ("dsm2", _m("fdmr_runner.delta", rdir, store, delta / "runs", "--publish", delta / "published")),
+        ("canals", _m("fdmr_runner.canals", "publish", rdir, delta / "published" / "latest", canals / "published")),
+        ("bay", _m("fdmr_runner.bay", rdir, bay, "--publish", bay / "published", "--archive", "--store", store,
+                   "--delta", delta / "published" / "latest")),
+        ("coast", ["timeout", "2100", *_m("fdmr_runner.coast", rdir, coast, "--publish", coast / "published", "--archive",
+                                          "--archive-limit", 64, "--store", store, "--bay", bay / "published" / "latest",
+                                          "--stop-by", ASKED + 28 * 60)]),
+        ("shadow", ["timeout", "900", *_m("fdmr_runner.shadow", rdir, delta / "runs", delta / "published" / "latest",
+                                          "--versions", delta / "versions")]),
+        ("publish", _m("fdmr_runner.publish", rdir, store, d / "publish" / "sf-bay-delta", "--calibration",
+                       d / "calibration" / "sf-bay-delta.json",
+                       "--with-reach", delta / "published" / "latest", "--with-reach", bay / "published" / "latest",
+                       "--with-reach", coast / "published" / "latest", "--with-reach", canals / "published" / "latest",
+                       "--version", f"ours={delta / 'versions' / 'ours' / 'latest'}")),
+    ]
+
+
+def test_delta_is_read_as_full_and_steps_wait_on_what_they_need(tmp_path):
+    """`delta`, the full cycle's old name, plans the same; with nothing yet
+    published, the canals and the shadow are left out, as before; with less
+    than 5 minutes of the first 35 left, the coast is not started."""
+    plan = _plan("delta", "sf-bay-delta", tmp_path, now=ASKED + 31 * 60)
+    names = [(n, c is not None) for n, c in plan]
+    assert names == [("fetch", True), ("dsm2", True), ("canals", False), ("bay", True), ("coast", False), ("publish", True)]
+
+
+def test_the_bay_deltas_nightly_and_hourly_cycles_are_as_before(tmp_path):
+    rdir, d, store = REGIONS / "sf-bay-delta", tmp_path, tmp_path / "store" / "fdmr.sqlite"
+    bay, coast = d / "bay" / "sf-bay-delta", d / "coast" / "sf-bay-delta"
+    _latest(bay / "published" / "latest")
+    plan = dict(_plan("nightly", "sf-bay-delta", d, now=ASKED + 30 * 60))
+    assert list(plan) == ["fetch", "calibrate", "exchange", "publish", "nightly", "levels"]
+    assert plan["fetch"] == _m("fdmr_runner.fetch", rdir, store, "--days", 16, "--pause", 1)
+    assert plan["exchange"] == _m("fdmr_runner.exchange", rdir, bay, "--store", store, "--with-reach", f"coast={coast}")
+    assert plan["levels"] == ["timeout", "600", *_m("fdmr_runner.coast", rdir, coast, "--levels", "--stop-by", ASKED + 44 * 60)]
+    assert plan["nightly"] == _m("fdmr_runner.nightly", rdir, store, d)
+    hourly = _plan("hourly", "sf-bay-delta", d)
+    assert [n for n, _ in hourly] == ["fetch", "publish"]
+    assert hourly[1][1].count("--with-reach") == 4  # a reach not run this hour is still published, its latest
+
+
+def test_the_rhine_meuses_cycles_are_as_before(tmp_path):
+    rdir, d, store = REGIONS / "rhine-meuse", tmp_path, tmp_path / "store" / "fdmr.sqlite"
+    network, sea = d / "network" / "rhine-meuse", d / "sea" / "rhine-meuse"
+    tool = tmp_path / "copernicusmarine"
+    tool.write_text("")
+    hourly = _plan("hourly", "rhine-meuse", d, cmems=str(tool))
+    assert hourly == [
+        ("fetch", _m("fdmr_runner.fetch", rdir, store, "--days", 16, "--no-measurements", "--pause", 1)),
+        ("network", ["timeout", "600", *_m("fdmr_runner.network_run", rdir, store, network / "published")]),
+        ("publish", _m("fdmr_runner.publish", rdir, store, d / "publish" / "rhine-meuse", "--calibration",
+                       d / "calibration" / "rhine-meuse.json", "--with-reach", network / "published" / "latest")),
+    ]
+    _latest(sea / "published" / "latest")
+    nightly = dict(_plan("nightly", "rhine-meuse", d, cmems=str(tool)))
+    assert list(nightly) == ["fetch", "calibrate", "network", "sea", "publish", "nightly"]
+    assert nightly["sea"] == ["timeout", "2100", *_m("fdmr_runner.sea", rdir, sea, "--publish", sea / "published",
+                                                     "--cmems", tool, "--stop-by", ASKED + 30 * 60)]
+    assert nightly["publish"][-2:] == ["--with-reach", str(sea / "published" / "latest")]
+    without = dict(_plan("nightly", "rhine-meuse", d, cmems=str(tmp_path / "none")))
+    assert without["sea"] is None  # no toolbox: left out, said so
+
+
+def test_a_river_only_region_fetches_and_publishes():
+    plan = _plan("full", "test-colorado", Path("/data"))
+    assert [n for n, _ in plan] == ["fetch", "publish"]
+    assert "--with-reach" not in plan[1][1]
+
+
+def test_every_regions_reaches_have_a_driver_and_the_handoffs_order_them():
+    for t in REGIONS.glob("*/region.toml"):
+        drivers.driven(t.parent)  # raises for a reach no driver runs
+    order = [r["id"] for _, r in drivers.driven(REGIONS / "sf-bay-delta")]
+    assert order == ["delta", "canals", "bay", "coast"]
+
+
+def _region(tmp: Path, reaches: str, handoffs: str = "", files=()) -> Path:
+    d = tmp / "elsewhere"
+    d.mkdir()
+    (d / "region.toml").write_text('id = "elsewhere"\nname = "x"\ntimezone = "UTC"\n' + reaches + handoffs, encoding="utf-8")
+    for f in files:
+        (d / f).write_text("")
+    return d
+
+
+def test_a_new_region_shaped_otherwise_needs_data_files_only(tmp_path):
+    """A region whose field takes its water from an open network, with a
+    coast past it, in a different order in its region.toml: its steps follow
+    the handoffs, each given the reach upstream's publish."""
+    rdir = _region(tmp_path, '''
+[[reaches]]
+id = "outer"
+kind = "coastal-field"
+flow_source = "noaa-ofs:other"
+[[reaches]]
+id = "harbour"
+kind = "2d-field"
+flow_source = "noaa-ofs:another"
+[[reaches]]
+id = "net"
+kind = "1d-tidal-network"
+network = "net"
+''', '''
+[[handoffs]]
+from = "harbour"
+to = "outer"
+[[handoffs]]
+from = "net"
+to = "harbour"
+''', files=("bay.toml", "coast.toml"))
+    data = tmp_path / "data"
+    plan = dict(_plan("full", "elsewhere", data, rdir=rdir))
+    assert list(plan) == ["fetch", "network", "harbour", "outer", "publish"]
+    assert plan["harbour"][plan["harbour"].index("--delta") + 1] == str(data / "network" / "elsewhere" / "published" / "latest")
+    assert plan["outer"][plan["outer"].index("--bay") + 1] == str(data / "harbour" / "elsewhere" / "published" / "latest")
+
+
+def test_a_reach_no_driver_runs_and_handoffs_in_a_circle_are_refused(tmp_path):
+    with pytest.raises(ValueError, match="no driver"):
+        drivers.driver_of({"id": "x", "kind": "2d-field", "flow_source": "someone-else"})
+    with pytest.raises(ValueError, match="circle"):
+        drivers.order([{"id": "a", "kind": "river-routing"}, {"id": "b", "kind": "river-routing"}],
+                      [{"from": "a", "to": "b"}, {"from": "b", "to": "a"}])
+    with pytest.raises(ValueError, match="kind of cycle"):
+        drivers.mode_of("weekly")
+
+
+def test_whose_flows_are_published_is_the_reachs_own_switch(tmp_path):
+    """`flows` on the reach in region.toml (#180), not in its driver's file:
+    the live Bay-Delta's is HYDRO's, as dsm2.toml said before."""
+    from fdmr_runner import delta
+
+    assert delta.load(REGIONS / "sf-bay-delta")["flows"] == "hydro"
+    rdir = _region(tmp_path, '[[reaches]]\nid = "n"\nkind = "1d-tidal-network"\nflow_source = "dsm2"\nflows = "ours"\n')
+    (rdir / "dsm2.toml").write_text("days_back = 1\n", encoding="utf-8")
+    assert delta.load(rdir)["flows"] == "ours"
+    (rdir / "dsm2.toml").write_text('flows = "ours"\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="reach's own setting"):
+        delta.load(rdir)
+    with pytest.raises(ValueError, match="one of"):
+        drivers.flows({"id": "n", "flow_source": "dsm2", "flows": "hydro"})
+    with pytest.raises(ValueError, match="external flow_source"):
+        drivers.flows({"id": "n", "network": "n", "flows": "ours"})

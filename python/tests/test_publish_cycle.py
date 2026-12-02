@@ -152,7 +152,7 @@ def test_each_modes_last_run_is_kept_and_systemd_does_not_overwrite_a_fresh_reco
     cycle_runs.record(f, "hourly", 1000, "0", now=1600)
     cycle_runs.record(f, "delta", 2000, "1", now=3000)
     runs = cycle_runs.record(f, "delta", 0, "unit-failed", now=3050)  # cycle.sh recorded it a moment ago
-    assert runs["delta"]["status"] == "a step failed" and runs["hourly"]["status"] == "ok"
+    assert runs["full"]["status"] == "a step failed" and runs["hourly"]["status"] == "ok"
     runs = cycle_runs.record(f, "nightly", 0, "unit-failed", now=9000)  # nothing recorded: systemd ended it
     assert runs["nightly"]["status"] == "ended by systemd (timeout or crash)"
     assert json.loads(f.read_text(encoding="utf-8")) == runs

@@ -102,3 +102,20 @@ class RwsAdapter:
                 "Periode": {"Begindatumtijd": stamp(start), "Einddatumtijd": stamp(end)}}
         values = parse(self.post(f"{BASE}/ONLINEWAARNEMINGENSERVICES/OphalenWaarnemingen", body), factor, depth_cm)
         return self.store.put_values(SOURCE, site, f"{quantity}_forecast" if forecast else quantity, unit, values)
+
+
+# What the runner reads of this source by name (fdmr_runner.forecast.river_forecast,
+# fdmr_runner.publish; #180): its own forecasts, and its water levels, which
+# are against the region's datum (NAP) already.
+FORECAST_WHO = "Rijkswaterstaat's forecast"
+LEVEL_ON_DATUM = "water_level"
+
+
+def river_forecast(store: Store, spec: dict, site: str, now: int, end: int, hindcast: bool) -> list[tuple[int, float]] | None:
+    """Rijkswaterstaat's own forecast of a gauge's discharge, as fetched
+    (`discharge_forecast`), from 3 hours before `now` to a day past `end`:
+    live only, since a forecast is not kept as it stood (None in a hindcast)."""
+    if hindcast:
+        return None
+    fv = store.values(SOURCE, site, "discharge_forecast", now - 86_400, end + 86_400)
+    return [(v.t, v.value) for v in fv if v.t > now - 3 * 3600] or None

@@ -8,6 +8,7 @@ has no forecast (such as a dam release), the last value is held.
 
 from __future__ import annotations
 
+import functools
 from collections.abc import Sequence
 
 
@@ -153,21 +154,66 @@ HINDCAST_NOTE = ("measured inputs as they stand in the store now (a value fetche
                  "from 26 Nov 2026), otherwise held; release rules and weather forecasts held")
 
 
+@functools.lru_cache(maxsize=None)
+def adapter(source: str):
+    """The adapter module of a data source (fdmr_adapters.<name>, whose SOURCE
+    is `source`), or None. Engine code reads a source's forecasts and levels
+    through it, so a new forecast source is an adapter, not an edit here (#180)."""
+    import importlib
+    import pkgutil
+
+    import fdmr_adapters
+
+    guess = source.replace("-", "_")
+    names = [guess] + [m.name for m in pkgutil.iter_modules(fdmr_adapters.__path__) if m.name != guess]
+    for name in names:
+        try:
+            mod = importlib.import_module(f"fdmr_adapters.{name}")
+        except Exception:  # an adapter whose own dependencies are not installed here: not this source
+            continue
+        if getattr(mod, "SOURCE", None) == source:
+            return mod
+    return None
+
+
+def river_forecast(store, spec: dict | None, site: str, t0: int, step: int, n: int, now: int, end: int,
+                   hindcast: bool) -> tuple[list[float | None] | None, str | None]:
+    """A gauge's flow forecast on the grid (t0, step, n) and who made it, from
+    the adapter of the forecast's source (`spec["source"]`: its
+    `river_forecast` and `FORECAST_WHO`); (None, None) where there is none,
+    or the source's adapter publishes no forecast."""
+    mod = adapter(spec["source"]) if spec and spec.get("source") else None
+    if mod is None or not hasattr(mod, "river_forecast"):
+        return None, None
+    pts = mod.river_forecast(store, spec, site, now, end, hindcast)
+    if not pts:
+        return None, None
+    return on_grid(pts, t0, step, n), mod.FORECAST_WHO.format(**spec)
+
+
+def forecast_issued(store, spec: dict, site: str, parameter: str):
+    """The forecast in use's newest value and its fetch time (Store.latest):
+    the adapter's own `forecast_issued` where it keeps its forecast apart,
+    else the gauge's `<parameter>_forecast` series."""
+    mod = adapter(spec["source"])
+    if mod is not None and hasattr(mod, "forecast_issued"):
+        return mod.forecast_issued(store, spec, site, parameter)
+    return store.latest(spec["source"], site, f"{parameter}_forecast")
+
+
+def level_on_datum(source: str) -> str | None:
+    """The parameter in which a source reports water level against the
+    region's datum (its adapter's LEVEL_ON_DATUM), or None."""
+    mod = adapter(source)
+    return getattr(mod, "LEVEL_ON_DATUM", None) if mod else None
+
+
 def cnrfc_forecast(store, fc: dict, t0: int, step: int, n: int, now: int, end: int, hindcast: bool) -> list[float | None] | None:
     """A River Forecast Center forecast at `fc["point"]` on the grid (t0,
     step, n), or None: live, the latest fetched; in a hindcast, the issue that
     was in force at `now`, if it was archived (`fc["group"]`). One rule for
-    the rivers and the Delta (#74)."""
+    the rivers and the Delta (#74): fdmr_adapters.cnrfc.river_forecast."""
     from fdmr_adapters import cnrfc
 
-    if not hindcast:
-        fv = store.values(cnrfc.SOURCE, fc["point"], "discharge", now - 86_400, end + 86_400)
-        return on_grid([(v.t, v.value) for v in fv], t0, step, n) if fv else None
-    if store.folder is None or not fc.get("group"):  # the archive is kept beside the store
-        return None
-    zb = cnrfc.archived_issue(store.folder / "cnrfc-issues", fc["group"], now)
-    if not zb:
-        return None
-    _, got = cnrfc.parse(zb, [fc["point"]])
-    fv = got.get(fc["point"], [])
-    return on_grid([(v.t, v.value) for v in fv], t0, step, n) if fv else None
+    pts = cnrfc.river_forecast(store, fc, fc.get("point", ""), now, end, hindcast)
+    return on_grid(pts, t0, step, n) if pts else None

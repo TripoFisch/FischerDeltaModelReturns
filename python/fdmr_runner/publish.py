@@ -30,9 +30,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import fdmr_geo
-from fdmr_adapters import rws, swot
+from fdmr_adapters import swot
 import fdmr_py
-from fdmr_adapters import cnrfc
 from fdmr_adapters.usgs import SOURCE, UsgsAdapter
 from fdmr_plugins.river_routing import form, model
 from fdmr_plugins.river_routing import fields as _fields
@@ -137,13 +136,11 @@ def storage_field(store: Store, cfg: dict | None, field, t0: int, now: int, n: i
         assumed.append({"input": f"{cfg['source']} {cfg['site']} discharge (groyne fields)", "how": "no reading: no storage"})
         return None
     measured = regular([(v.t, v.value) for v in vals], t0, STEP, i_now + 1)
-    fc = None
-    if cfg["source"] == rws.SOURCE and not hindcast:
-        fv = store.values(rws.SOURCE, cfg["site"], "discharge_forecast", now - DAY, now + 30 * DAY)
-        fc = forecast.on_grid([(v.t, v.value) for v in fv if v.t > now - 3 * 3600], t0, STEP, n) if fv else None
+    # The gauge's own forecast, where its source's adapter gives one (forecast.river_forecast, #180).
+    fc, who = forecast.river_forecast(store, cfg, cfg["site"], t0, STEP, n, now, now + 29 * DAY, hindcast)
     q, _ = forecast.extend(measured, fc, i_now, n, BLEND_S // STEP)
     assumed.append({"input": f"{cfg['source']} {cfg['site']} discharge (groyne fields)",
-                    "how": "Rijkswaterstaat's forecast, joined over a day, then held" if fc is not None else "held at its last value",
+                    "how": f"{who}, joined over a day, then held" if fc is not None else "held at its last value",
                     "last_reading": min(vals[-1].t, now)})
     qs, gaps = bridged(q)
     if qs is None:
@@ -164,8 +161,9 @@ def segment_slopes(gauges, chainage, store, datums, t0, now, bed_slope: float | 
     gauge, or the water level itself where an agency reports it against the
     region's datum (Rijkswaterstaat's, in m NAP)."""
     def surface(g):
-        if g.source == rws.SOURCE:
-            wl = [v.value for v in store.values(rws.SOURCE, g.site, "water_level", t0, now + STEP, present=True)]
+        on_datum = forecast.level_on_datum(g.source)  # the source's levels are against the datum already (#180)
+        if on_datum:
+            wl = [v.value for v in store.values(g.source, g.site, on_datum, t0, now + STEP, present=True)]
             return sorted(wl)[len(wl) // 2] if wl else None
         d = datums.get(g.site)
         if d is None:
@@ -427,14 +425,9 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
         if not vals:
             raise ValueError(f"gauge {g.site} has no discharge in the store")
         measured = regular([(v.t, v.value) for v in vals], t0, STEP, i_now + 1)
-        fc = None
-        if g.forecast and g.forecast.get("source") == cnrfc.SOURCE:
-            # Live, the latest; a hindcast, the issue in force then if kept (forecast.cnrfc_forecast, #74).
-            fc = forecast.cnrfc_forecast(store, g.forecast, t0, STEP, n, now, end, hindcast)
-        elif g.forecast and g.forecast.get("source") == rws.SOURCE and not hindcast:
-            # Rijkswaterstaat's own forecast at the gauge (fdmr_adapters.rws), as fetched.
-            fv = store.values(rws.SOURCE, g.site, "discharge_forecast", now - DAY, end + DAY)
-            fc = forecast.on_grid([(v.t, v.value) for v in fv if v.t > now - 3 * 3600], t0, STEP, n) if fv else None
+        # The gauge's forecast, by its source's adapter (forecast.river_forecast, #180): live, the latest;
+        # a hindcast, the issue in force then where its source keeps one (#74).
+        fc, who = forecast.river_forecast(store, g.forecast, g.site, t0, STEP, n, now, end, hindcast)
         rule_rec = None
         if fc is None and g.role == "release" and g.release_rule and not hindcast:
             # Not `releases`: that name is this function's what-if changes (#130).
@@ -457,7 +450,6 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
             how = "held at its last value" + (" (the reach's top: no forecast or release schedule is published for it)" if g.role == "release" and not g.channel
                                               else " (no forecast is published for this gauge)" if g.channel else "")
         else:
-            who = "Rijkswaterstaat's forecast" if g.forecast.get("source") == rws.SOURCE else f"River Forecast Center {g.forecast['point']}"
             how = (f"{who}, joined over a day" +
                    (f", to {utc(t0 + fc_end * STEP)}, then held" if fc_end is not None else ", which covers nothing ahead: held"))
         assumed.append({"input": f"{g.source} {g.site} {g.parameter} ({g.role})", "how": how, "last_reading": last_t})
@@ -621,8 +613,7 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
             )
     # When each forecast used was fetched, by its own source (the store keeps
     # fetch times, not the agencies' issue times).
-    issues = [(g.forecast["source"], store.latest(cnrfc.SOURCE, g.forecast["point"], "discharge") if g.forecast.get("source") == cnrfc.SOURCE
-               else store.latest(g.forecast["source"], g.site, f"{g.parameter}_forecast")) for g in gauges if g.forecast]
+    issues = [(g.forecast["source"], forecast.forecast_issued(store, g.forecast, g.site, g.parameter)) for g in gauges if g.forecast]
     entry = {
         "id": reach, "kind": "river-routing", "dims": 1, "elements": len(els), "layers": 1,
         "fields": ["flow", "area", "velocity", "volume", "dispersion", *(["lateral_mixing"] if lateral is not None else []),
