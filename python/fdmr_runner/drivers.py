@@ -103,27 +103,26 @@ class Driver:
         return self.folder(ctx, reach) / "published" / "latest"
 
 
-def _upstream(ctx: Ctx, reach: dict) -> list[tuple[Driver, dict]]:
-    """The driven reaches that hand their water to `reach` ([[handoffs]])."""
+def _neighbours(ctx: Ctx, reach: dict, this_end: str, other_end: str) -> list[tuple[Driver, dict]]:
+    """The driven reaches at the other end of `reach`'s [[handoffs]]."""
     by_id = {r["id"]: r for r in ctx.reaches}
     out = []
     for h in ctx.handoffs:
-        r = by_id.get(h.get("from")) if h.get("to") == reach["id"] else None
+        r = by_id.get(h.get(other_end)) if h.get(this_end) == reach["id"] else None
         d = driver_of(r) if r else None
         if d:
             out.append((d, r))
     return out
+
+
+def _upstream(ctx: Ctx, reach: dict) -> list[tuple[Driver, dict]]:
+    """The driven reaches that hand their water to `reach`."""
+    return _neighbours(ctx, reach, "to", "from")
 
 
 def _downstream(ctx: Ctx, reach: dict) -> list[tuple[Driver, dict]]:
-    by_id = {r["id"]: r for r in ctx.reaches}
-    out = []
-    for h in ctx.handoffs:
-        r = by_id.get(h.get("to")) if h.get("from") == reach["id"] else None
-        d = driver_of(r) if r else None
-        if d:
-            out.append((d, r))
-    return out
+    """The driven reaches `reach` hands its water to."""
+    return _neighbours(ctx, reach, "from", "to")
 
 
 def _left(ctx: Ctx, now: int, minutes: int) -> int:

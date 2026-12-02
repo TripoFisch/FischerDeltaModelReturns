@@ -148,7 +148,7 @@ may_use = []
 # and a model's plugin and runner modules drive it. Comments and docstrings
 # may cite one. A ratchet: a file not listed may not start naming one, and a
 # listed file that no longer does must come off (tools/check_seams.py). The
-# runner's DSM2-only parts still listed here are 3.0 work: #180's split issues.
+# runner's DSM2-shaped parts still listed here are 3.0 work (#207, #208, #211).
 [model_names]
 words = ["dsm2", "sfbofs", "wcofs", "sscofs", "creofs", "nwshelf"]
 allowed = [
@@ -159,7 +159,7 @@ allowed = [
     "python/fdmr_runner/delta.py",
     "python/fdmr_runner/shadow.py",
     "python/fdmr_runner/experiment.py",
-    # Engine code still shaped by DSM2 (3.0, #180's split issues): the what-ifs,
+    # Engine code still shaped by DSM2 (3.0: #208, #211): the what-ifs,
     # the nightly hindcast, the fetch of its inputs, and the reaches and layers
     # that read its grid.
     "python/fdmr_runner/whatif.py",
