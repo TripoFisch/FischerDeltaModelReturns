@@ -104,6 +104,12 @@ python tools/validation_doc.py && python tools/review_data.py
 
 Once `inputs/dsm2-2023.01-historical` is installed (`../history/README.md`, step 0), the same command with `--only wy2008,wy2011,wy2014` runs the earlier years. That set has its own grid: check `run.json`'s `stations_missing` for any channel that is numbered differently there.
 
+Before the gauges' continuous record, two sources are scoring targets for later years (listed on #132, 2 Dec 2026; not yet in `references.toml` or the plan):
+- the Division of Water Resources' Bulletin 27 (1931), Table 9: Collinsville's salinity, 1920-29. Each value is a tidal cycle's mean, estimated from samples taken after high tide, so score it as an estimate, not as point samples;
+- Enright and Culberson (2009, San Francisco Estuary and Watershed Science 7(2), Fig. 3): monthly EC from 1920-71. They were made from grab samples taken 1.5 hours after higher-high water every four days, and turned into conductance by regression on the 1966-71 overlap with the continuous recorders.
+
+No DSM2 input set reaches those years. They would be forced as `../history/` forces 1977.
+
 ## Climatology for the live forecasts (#132)
 
 The ledger now scores each forecast against climatology as well as persistence (`fdmr_runner.ledger.climatology`; `skill_vs_climatology` in the snapshot's `lead_days`). This needs at least three years of a check point's record in the runner's store, read from before the scored window. The store holds only what the cycles have fetched since November 2026, so `tools/validation/backfill_history.py` fills it: up to 15 years of each ledger point's daily values, from USGS (daily means) and CDEC (daily, or hourly where there is no daily sensor). It writes into the live store in the adapters' small batches, so a cycle beside it is not held up. It is resumable (`DONE.json`). Points from NOAA, or scored through a relation, are left out, and it says which.
