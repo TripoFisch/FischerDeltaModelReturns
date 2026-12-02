@@ -276,7 +276,9 @@ def reduce(d, block: list[str]):
     run = Run(d.run.t0, d.run.dt, d.run.steps, d.run.theta, stage, inflow, [], initial)
     old_ch = {i: k for k, i in enumerate(keep)}
     stations = {s: (old_ch[c], p) for s, (c, p) in d.stations.items() if c in old_ch}
-    return open_network.Driven(net, run, gates, stations, d.datum, list(d.notes), d.series), new
+    stations_x = {s: (old_ch[c], x) for s, (c, x) in d.stations_x.items() if c in old_ch}
+    controls = {g: [(old_ch[c], x) for c, x in pts] for g, pts in d.controls.items() if all(c in old_ch for c, _ in pts)}
+    return open_network.Driven(net, run, gates, stations, d.datum, list(d.notes), d.series, {}, stations_x, controls), new
 
 
 def sea_layers(sensors: dict, t: float, layers: int) -> list[float]:
@@ -342,6 +344,8 @@ def run_layered(series, sensors: Sensors, wind: Wind, start: int, days: float, l
         ta, tb = t_start + i * d.run.dt, t_start + (i + 1) * d.run.dt
         params_g = []
         for k, g in enumerate(d2.gates):
+            if g.id in d2.controls:  # a gate's salt limit (#195), on the network's salt a step before
+                g.rule.observed = max(carry.tr.at(c, x) for c, x in d2.controls[g.id])
             params_g += [(d2.first_gate + k, j, v) for j, v in enumerate(g.rule.settings(tb, node_z, levels, g))]
         sea_now = float(sea_level[i])
         sea_b = []

@@ -774,8 +774,8 @@ Used in:
 - `python/fdmr_plugins/transport/__init__.py:17`: QUAL assumes within a channel (ref:dsm2, qual/route.f90): over a step, each
 - `python/fdmr_plugins/transport/__init__.py:40`: DQ = |DQQ Q| / dx; DSM2's channel table gives DQQ, ref:dsm2 and
 - `regions/columbia/tidal.toml:41`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
-- `regions/rhine-meuse/tidal.toml:40`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
-- `regions/rhine-meuse/tidal.toml:430`: Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):
+- `regions/rhine-meuse/tidal.toml:43`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
+- `regions/rhine-meuse/tidal.toml:439`: Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):
 - `regions/sf-bay-delta/dsm2.toml:1`: DSM2 for the Delta reach (specification 7.2; ref:dsm2): DWR's own historical study, run
 - `runner/dsm2/gtm-sediment.patch:6`: FDMR's change to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2), for suspended
 - `runner/dsm2/gtm-speed.patch:6`: FDMR's speed-up to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2),
@@ -1405,7 +1405,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:314`: "Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)", "fdmr_plugins.canal, fdmr_runner.canals")],
 - `python/fdmr_plugins/river_routing/channel.py:147`: (wide channel: hydraulic radius taken as depth; Chow 1959, ref:chow1959,
 - `python/fdmr_plugins/river_routing/model.py:26`: WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment
-- `regions/rhine-meuse/tidal.toml:448`: ref:chow1959).
+- `regions/rhine-meuse/tidal.toml:471`: ref:chow1959).
 - `regions/sf-bay-delta/blocks/canals.toml:21`: cvp_sections = { file = "canals.toml", at = "canal[id=cvp].section", source = ["ref:jrp2022dmc", "ref:chow1959"] }
 - `regions/sf-bay-delta/canals.toml:80`: 1959, Open-Channel Hydraulics, Table 5-6, ref:chow1959), and the canal's grade of 3 inches
 - `regions/sf-bay-delta/ground.toml:55`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
@@ -2542,9 +2542,9 @@ Used in:
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
 - `regions/rhine-meuse/blocks/tidal.toml:23`: pools = { file = "tidal.json", source = "ref:pdok_top10nl", note = "the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build" 
 - `regions/rhine-meuse/region.toml:189`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
-- `regions/rhine-meuse/tidal.toml:41`: basins = "top10nl"  # the pools' water: Kadaster's TOP10NL water polygons (ref:pdok_top10nl)
-- `regions/rhine-meuse/tidal.toml:391`: Kadaster's TOP10NL water polygons (ref:pdok_top10nl) with their centre in
-- `regions/rhine-meuse/tidal.toml:592`: Places: the waters' own, from Kadaster's TOP10NL (ref:pdok_top10nl).
+- `regions/rhine-meuse/tidal.toml:44`: basins = "top10nl"  # the pools' water: Kadaster's TOP10NL water polygons (ref:pdok_top10nl)
+- `regions/rhine-meuse/tidal.toml:400`: Kadaster's TOP10NL water polygons (ref:pdok_top10nl) with their centre in
+- `regions/rhine-meuse/tidal.toml:616`: Places: the waters' own, from Kadaster's TOP10NL (ref:pdok_top10nl).
 - `tools/validation/checks.toml:67`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)"
 
 ## kadlec2016
@@ -4023,12 +4023,14 @@ Paalvast, P. (2016). Monitoringsplan ecologie project Kierbesluit. Ecoconsult, r
 
 *Section 2.1: the Haringvliet sluices under the Kier (HOP, after van Leeuwen et al. 2004): opened on the ebb from a Rhine discharge of 1200 m3/s, ebb openings larger than LPH'84's between 1400 and 3000 m3/s (a figure only), and on the flood from 1500 m3/s, the flood openings' maxima by discharge (a-h: 123 m2 to 1800 m3/s up to 1200 m2 above 4400 m3/s). In Dutch.*
 
-Checked: The report read: sections 1 and 2.1, 29 Nov 2026
+Checked: The report read: sections 1 and 2.1, 29 Nov 2026; section 2.2 (the salt limit, the line Spui-Middelharnis, p. 10), 1 Dec 2026
 
 Used in:
 
 - `regions/rhine-meuse/blocks/tidal.toml:25`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:442`: on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,
+- `regions/rhine-meuse/tidal.toml:451`: on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,
+- `regions/rhine-meuse/tidal.toml:458`: (ref:paalvast2016kier, p. 10); the water board's account of the protocol is
+- `tools/validation/rhine_meuse_tidal/README.md:115`: The Kierbesluit's table gives the flood opening by the Rhine's discharge, each area a maximum ("tot maximaal"). It also fixes that the salt may not pass the line Spui-Middelharnis, and the Kier is run
 
 ## ww3_global_erddap
 
@@ -4299,7 +4301,7 @@ Checked: The page read, 29 Nov 2026
 Used in:
 
 - `regions/rhine-meuse/blocks/tidal.toml:25`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:435`: ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84
+- `regions/rhine-meuse/tidal.toml:444`: ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84
 
 ## rws_maeslantkering
 
@@ -4312,7 +4314,7 @@ Checked: The page read, 29 Nov 2026
 Used in:
 
 - `regions/rhine-meuse/blocks/tidal.toml:25`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:463`: (Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls
+- `regions/rhine-meuse/tidal.toml:487`: (Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls
 
 ## rws1984lph
 
@@ -4325,8 +4327,8 @@ Checked: The report read: pp. 4-6, 12 and appendix 2 (the curve read off at 500-
 Used in:
 
 - `regions/rhine-meuse/blocks/tidal.toml:25`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:27`: reckoning (ref:rws1984lph); the floodplains above the surveyed banks (the
-- `regions/rhine-meuse/tidal.toml:436`: (Rijkswaterstaat 1984, ref:rws1984lph, p. 6 and appendix 2): the opening is
+- `regions/rhine-meuse/tidal.toml:30`: the Hollandsche IJssel, 30 m3/s in LPH'84's reckoning (ref:rws1984lph); the
+- `regions/rhine-meuse/tidal.toml:445`: (Rijkswaterstaat 1984, ref:rws1984lph, p. 6 and appendix 2): the opening is
 
 ## rodriguez2025tierras
 
@@ -4812,6 +4814,19 @@ Used in:
 - `crates/fdmr-compute/src/mesh/mod.rs:1236`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
 - `python/fdmr_plugins/registry.py:268`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:355`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
+
+## tiessen2016haringvliet
+
+Tiessen, M. (2016). Zoutverspreiding via voormalige getijdegeulen in het Haringvliet: hypothese vorming. Deltares memo 1230077-001-ZWS-0006 to Rijkswaterstaat WVL, 12 December 2016. https://publications.deltares.nl/1230077_001_0006.pdf
+
+*Salt in the Haringvliet's deep former tidal channels (the pit at Middelharnis), its stratification and flushing; section 1: the norm at the Bernisse fresh-water intake, 150 mg Cl/L (citing de Vries 2014). In Dutch.*
+
+Checked: Read sections 1 and 4 (text extracted from the PDF), 1 Dec 2026
+
+Used in:
+
+- `regions/rhine-meuse/tidal.toml:463`: (de Vries 2014, as Deltares cites it, ref:tiessen2016haringvliet): no open
+- `tools/validation/rhine_meuse_tidal/README.md:117`: The network used to open the flood opening to the table's maximum whenever the sea stood higher. It now shuts it while the chloride it carries at the line (Middelharnis's buoy, and off the Spui's mout
 
 ## tom2023csdp
 
@@ -5442,6 +5457,19 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 Used in:
 
 - `runner/dsm2/gtm-sediment.patch:10`: (Stokes/van Rijn, ref:vanrijn1984) and its critical shear stress from Brownlie's
+
+## nieuweoogst2018kier
+
+van Woerkom, M. (2018). Onrust bij boeren en tuinders over Kierbesluit. Nieuwe Oogst, 25 August 2018. https://www.nieuweoogst.nl/nieuws/2018/08/25/onrust-bij-boeren-en-tuinders-over-kierbesluit
+
+*Waterschap Hollandse Delta's account of the Kier's protocol: a salt limit, monitored continuously by buoys at several depths; if it threatens to be exceeded the Kier shuts. The limit is given as "100 milligram", with no unit or place stated. In Dutch.*
+
+Checked: Read in full, 1 Dec 2026
+
+Used in:
+
+- `regions/rhine-meuse/tidal.toml:459`: that the Kier shuts when the limit is threatened (ref:nieuweoogst2018kier).
+- `tools/validation/rhine_meuse_tidal/README.md:115`: The Kierbesluit's table gives the flood opening by the Rhine's discharge, each area a maximum ("tot maximaal"). It also fixes that the salt may not pass the line Spui-Middelharnis, and the Kier is run
 
 ## visser1997
 

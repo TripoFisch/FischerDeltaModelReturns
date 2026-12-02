@@ -10,6 +10,9 @@
 # Sections: Rijkswaterstaat's measured 1 m bed levels (CC0; ref:rws_bodemhoogte),
 # sampled across each channel. Levels on NAP; times UTC.
 #
+# Added for #195 (1 Dec 2026): the Western Scheldt, a water of its own (at the
+# end of this file); the water let out to the Volkerak; the Kier's salt limit.
+#
 # Added for #153 (1 Dec 2026): the Hartelkanaal, a second way from the sea
 # (the Beerkanaal, in the Europoort) to the Oude Maas at Spijkenisse through
 # the Hartelkering, open but in storms; the Hollandsche IJssel from its mouth
@@ -22,10 +25,10 @@
 # (about 0.5 km2): Rijkswaterstaat's survey does not reach the port's basins,
 # and their storage is small beside the canal's or held by the sea's level;
 # the Calandkanaal, joined to the Hartelkanaal only through the Rozenburgse
-# Sluis (a lock); the Volkerak (behind its locks) and the abstractions from
-# the Hollandsche IJssel and at the Volkerak locks, 30 and 50 m3/s in LPH'84's
-# reckoning (ref:rws1984lph); the floodplains above the surveyed banks (the
-# sections rise as walls).
+# Sluis (a lock); the Volkerak (behind its locks; the water let out to it is
+# taken from the Hollandsch Diep as measured, #195) and the abstraction from
+# the Hollandsche IJssel, 30 m3/s in LPH'84's reckoning (ref:rws1984lph); the
+# floodplains above the surveyed banks (the sections rise as walls).
 
 [network]
 datum = "NAP"
@@ -65,7 +68,7 @@ manning = 0.026
 [salt]
 cell_m = 500
 dispersion_m = 2000   # fitted: of 1, 2, 3 and 5 km, the lowest mean over the training fortnights of their median RMSE of chloride
-boundary = { "hoek-van-holland" = { source = "rws", site = "hoekvanholland" }, "haringvliet-sea" = { source = "rws", site = "hoekvanholland" }, "europoort" = { source = "rws", site = "hoekvanholland" } }
+boundary = { "hoek-van-holland" = { source = "rws", site = "hoekvanholland" }, "haringvliet-sea" = { source = "rws", site = "hoekvanholland" }, "europoort" = { source = "rws", site = "hoekvanholland" }, "vlissingen" = { source = "rws", site = "hoekvanholland" }, "bath" = { source = "rws", site = "kloosterzande.baalhoek" } }
 rivers = { hagestein = { value = 107 }, gorinchem = { value = 107 }, heusden = { value = 107 } }
 
 # Junctions (lon, lat): where the branches meet, at the ends of the waterway
@@ -154,6 +157,12 @@ inflow = { source = "rws", site = "megen.maas", forecast = true }
 id = "haringvliet-east"
 lon = 4.4013
 lat = 51.7134
+# The Volkerak's water, let out of the Hollandsch Diep through the
+# Volkeraksluizen at Willemstad, 2 km south: Rijkswaterstaat's measured
+# discharge through its two openings (#195; until 1 Dec 2026 left out, as
+# LPH'84's 50 m3/s). The Volkerak itself is not modelled: none of its
+# levels gives readings (Dinteloord, checked 1 Dec 2026).
+inflow = [{ source = "rws", site = "willemstad.volkeraksluizen.schuif2", scale = -1 }, { source = "rws", site = "willemstad.volkeraksluizen.schuif3", scale = -1 }]
 
 [[junctions]]
 id = "spui-mouth"   # on the Haringvliet's fairway off the Spui's mouth, the water between some 3 km wide
@@ -440,9 +449,23 @@ opening_m2 = 5000
 # out), 25 m2 to 1700 m3/s, then the area of appendix 2's curve (read off it,
 # +-50 m2), fully open from 9500 m3/s. Since 2019 the sluices also stand ajar
 # on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,
-# a-h): from 1500 m3/s, the flood opening by that table's maxima. Not
-# represented: the Kier's larger ebb openings between 1400 and 3000 m3/s,
-# given only as a figure. The sill at NAP -5.5 m: LPH'84's full opening, about
+# a-h): from 1500 m3/s, the flood opening up to that table's maxima ("tot
+# maximaal", p. 8). Not represented: the Kier's larger ebb openings between
+# 1400 and 3000 m3/s, given only as a figure.
+#
+# The Kier's salt limit (#195): the Kierbesluit fixes that the salt may not
+# pass the line Spui-Middelharnis, and the Kier is run to keep it there
+# (ref:paalvast2016kier, p. 10); the water board's account of the protocol is
+# that the Kier shuts when the limit is threatened (ref:nieuweoogst2018kier).
+# So the flood opening is shut while the chloride carried at the line (at
+# Middelharnis's measuring buoy and off the Spui's mouth) is at or above
+# 150 mg/L, the norm for the fresh-water intake at the Bernisse behind it
+# (de Vries 2014, as Deltares cites it, ref:tiessen2016haringvliet): no open
+# text of the protocol gives its own threshold (the water board's "100
+# milligram" names no unit, and is below the rivers' own chloride here). From
+# 1 Dec 2026; before, the flood opening was the table's maximum whenever the
+# sea stood higher, and the network carried far too much salt behind the
+# sluices (Stellendam's median 7977 against 758 mg/L, 7-21 Mar 2026). The sill at NAP -5.5 m: LPH'84's full opening, about
 # 5600 m2 over the 960.5 m, is 5.8 m deep at the mean level of about NAP +0.3 m.
 # The flow coefficient 0.6: a sluice gate's in free flow (Chow 1959, ch. 17,
 # ref:chow1959).
@@ -457,6 +480,7 @@ rule = "lph84-kier"
 discharge = { source = "rws", site = "lobith.bovenrijn.tolkamer", lag_h = [24, 36] }
 ebb_area = [[1100, 25], [1700, 25], [2000, 100], [2500, 330], [3000, 600], [3500, 900], [4000, 1200], [5000, 1520], [6000, 1850], [7000, 2200], [8000, 2750], [9000, 3500], [9500, 4500], [9501, 5600]]
 flood_area = [[1500, 123], [1800, 302], [2800, 401], [3000, 700], [3600, 900], [4200, 1100], [4400, 1200]]
+salt_limit = { chloride = 150, at = [{ lon = 4.1921, lat = 51.7765 }, { lon = 4.2383, lat = 51.7615 }] }
 
 # The Maeslant barrier: open, its two sides one water, until the water at
 # Rotterdam reaches NAP +3.0 m or at Dordrecht NAP +2.9 m, its closing levels
@@ -607,3 +631,146 @@ id = "bergambacht"
 name = "Lek at Bergambacht"
 lon = 4.7859
 lat = 51.9189
+
+# The Kier's own measuring points behind the sluices and at the salt limit's
+# line (#195): Rijkswaterstaat's buoys, each sensor's depth in the name.
+[[stations]]
+site = "haringvliet.3"   # "Kier3", by the sluices, sensors 8, 9 and 10 m down
+lon = 4.0512
+lat = 51.826
+level = false
+chloride = true
+held_out = true
+
+[[stations]]
+site = "haringvliet.4"   # "Kier4", sensors 10, 11 and 11.3 m down
+lon = 4.0751
+lat = 51.8204
+level = false
+chloride = true
+held_out = true
+
+[[stations]]
+site = "haringvliet.1"   # "Kier1", sensors 2, 11 and 14.5 m down
+lon = 4.1239
+lat = 51.7968
+off_m = 2500   # in the Haringvliet's southern water, 2.2 km off the channel's line, beyond its surveyed sections
+level = false
+chloride = true
+held_out = true
+
+[[stations]]
+site = "middelharnis.meetboei"   # on the salt limit's line, sensors 2, 8 and 15 m down
+lon = 4.1921
+lat = 51.7765
+level = false
+chloride = true
+held_out = true
+
+# ---- The Western Scheldt (#195, stage 6) ----------------------------------
+# Well mixed, with a tidal range of about 5 m: the other end of the estuaries
+# from the Nieuwe Waterweg's salt wedge. Its own water, joined to the rest of
+# the network nowhere: from Vlissingen to Bath on the Dutch side, its level
+# set at both ends from Rijkswaterstaat's measured levels and forecasts (the
+# Scheldt's own discharge, about 100 m3/s, comes through Bath's level: no
+# Flemish data is read). Its line is the main shipping fairway, NWB's pieces
+# by name; its sections reach across the whole estuary, flats and secondary
+# channels too, as Rijkswaterstaat's survey (ZD_zuid) covers it from dike to
+# dike. Its Manning's n is the network's, fitted to the Rhine-Meuse's tide
+# alone: the Western Scheldt's stations are held out, the n judged here.
+[[junctions]]
+id = "vlissingen"   # the Honte's west end off Vlissingen
+lon = 3.613
+lat = 51.434
+stage = { source = "rws", site = "vlissingen", forecast = true }
+
+[[junctions]]
+id = "terneuzen"   # on the Everingen off Terneuzen
+lon = 3.803
+lat = 51.381
+
+[[junctions]]
+id = "hansweert"   # the Middelgat's east end off Hansweert
+lon = 3.992
+lat = 51.44
+
+[[junctions]]
+id = "walsoorden"   # the Zuidergat's bend at Walsoorden
+lon = 4.034
+lat = 51.394
+
+[[junctions]]
+id = "bath"   # the Nauw van Bath's east end, at the border
+lon = 4.215
+lat = 51.379
+stage = { source = "rws", site = "rilland.bath", forecast = true }
+
+[[channels]]
+id = "ws-vlissingen-terneuzen"
+names = ["Honte", "Everingen"]
+from = "vlissingen"
+to = "terneuzen"
+half_m = 4000
+step_m = 50
+
+[[channels]]
+id = "ws-terneuzen-hansweert"
+names = ["Everingen", "Middelgat"]
+from = "terneuzen"
+to = "hansweert"
+half_m = 4000
+step_m = 50
+
+[[channels]]
+id = "ws-hansweert-walsoorden"
+names = ["Middelgat", "Overloop van Hansweert", "Zuidergat"]
+from = "hansweert"
+to = "walsoorden"
+join_m = 1200   # the Overloop van Hansweert stops 1.1 km short of the Zuidergat, crossed straight
+half_m = 4000
+step_m = 50
+
+[[channels]]
+id = "ws-walsoorden-bath"
+names = ["Bocht van Walsoorden, Zuidergat", "Overloop van Valkenisse", "Nauw van Bath"]
+from = "walsoorden"
+to = "bath"
+half_m = 3000
+step_m = 50
+
+[[stations]]
+site = "terneuzen"
+lon = 3.8198
+lat = 51.3362
+off_m = 5000   # on the south shore, 5 km from the fairway in the same water
+held_out = true
+
+[[stations]]
+site = "hansweert"
+lon = 3.9974
+lat = 51.4457
+held_out = true
+
+[[stations]]
+site = "ossenisse"   # sensors 0.75 and 8 m down
+lon = 3.9668
+lat = 51.4079
+off_m = 4000
+chloride = true
+held_out = true
+
+[[stations]]
+site = "kloosterzande.baalhoek"
+lon = 4.1026
+lat = 51.3661
+off_m = 3000
+held_out = true
+
+[[stations]]
+site = "terneuzen.westsluis.buiten"   # the outer lock harbour, on the Scheldt
+lon = 3.8126
+lat = 51.3375
+off_m = 5000
+level = false
+chloride = true
+held_out = true

@@ -19,7 +19,11 @@ Rules, each named by a gate's `rule` in the network's file:
   an opening under the gate, over the gate's whole width, from its sill:
   height = area / width. The devices only pass water when the head is their
   way, so the "only while the sea is lower" of a discharge programme is the
-  device law itself.
+  device law itself. With a `salt_limit` (#195): the flood table's areas are
+  maxima, and the flood device is shut while the carried substance at any
+  of the limit's points (`at`, places) is at or above its `chloride`; the
+  driver sets `observed`, the highest there a step before. Without salt
+  carried (a run of levels alone), the table's areas are taken whole.
 - **close-at-level** (a storm-surge barrier): taken out (open, no structure)
   until the water at any of its stations reaches its closing level
   (`close_at`); then standing and shut until the sea side falls below the
@@ -66,6 +70,10 @@ class DischargeSluice:
         self.times, self.q = times, mean
         self.ebb = np.array(cfg["ebb_area"], dtype=float)
         self.flood = sorted(cfg.get("flood_area", []))
+        self.limit = float(cfg["salt_limit"]["chloride"]) if "salt_limit" in cfg else None
+        self.observed: float | None = None  # the substance at the limit's points a step before, set by the driver
+        self.flood_steps = 0  # steps the flood device was set open
+        self.held_steps = 0  # steps it was shut by the salt limit
 
     def areas(self, t: float) -> tuple[float, float, float]:
         """The river's discharge that sets the openings, and the ebb and flood areas, m2."""
@@ -84,6 +92,11 @@ class DischargeSluice:
 
     def settings(self, t: float, node_z, levels: dict, gate) -> list[float]:
         _, ebb, flood = self.areas(t)
+        if flood > 0 and self.limit is not None and self.observed is not None and self.observed >= self.limit:
+            flood = 0.0
+            self.held_steps += 1
+        elif flood > 0:
+            self.flood_steps += 1
         c = self.cfg
         w = c["width_m"]
         return [1.0, *_device(w, c["sill"], ebb / w, c["coef"], 1.0 if ebb > 0 else 0.0, 0.0),

@@ -18,7 +18,9 @@ datum, times in seconds since 1970 UTC, the network and run of
 - **Junctions**: a `stage` junction's level is set from its station's
   measured level (its forecast after the last reading, where it has one); an
   `inflow` junction takes its gauge's discharge (`lag_h` later, for a gauge
-  upstream of the junction), or the sum of several gauges' (a list, #194). Each series is read through
+  upstream of the junction), or the sum of several gauges' (a list, #194),
+  each times its `scale` if it has one (-1: a gauged withdrawal, such as
+  the flow let out to a lake behind locks, #195). Each series is read through
   `series(source, site, quantity, t0, t1)` (the local store, or the agency
   directly) and taken at each step's end, linear between readings (across a
   gap of at most `GAP_S`), a flow
@@ -33,13 +35,20 @@ datum, times in seconds since 1970 UTC, the network and run of
   through one opening passing C sqrt(2 g dh) both ways (`opening_m2`, C).
   The solver's elements are the pools, then the gates.
 - **The start**: every node and point at the mean of the set levels over the
-  first day, at rest; the run's first `spin_up_s` settle it and are not
-  judged.
+  first day, at rest, each set level eased in from there over its first
+  EASE_S; the run's first `spin_up_s` settle it and are not judged.
 - **Intakes** (#195): where water is taken in for drinking or for the
   land, placed as stations are; with salt, the run gives each one's
   concentration (`intakes_c`), what is asked of an intake at risk of salt.
-- **Stations**: each placed on its channel's nearest computational point:
-  the nearest channel, within STATION_OFF_M of its line or inside its
+- **Gates' salt limits** (#195): a gate whose rule names a `salt_limit`
+  has its control points placed as stations are; with salt carried, the
+  rule is told the highest concentration there a step before (`observed`).
+- **Stations**: each placed on its channel's nearest computational point
+  (for the level), and at its own distance along that channel (for a
+  substance, `stations_x`, carried in cells shorter than the points'
+  spacing, #195):
+  the nearest channel, within STATION_OFF_M of its line (or the station's
+  own `off_m`, for one in a wide water off the channel's line) or inside its
   section's banks there (`banks_m`: a wide estuary's line may run along one
   shore, its water reaching kilometres to the other).
 """
@@ -68,6 +77,7 @@ def stamp(t: float) -> str:
 GAP_S = {"water_level": 6 * 3600, "discharge": 72 * 3600}  # the longest gap in readings drawn across (FDMR's choice: a tide's level cannot be guessed over half a day; a river's flow changes over days, and a gauge may be out for a day or two)
 STATION_OFF_M = 1500.0  # a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194)
 SPIN_UP_S = 2 * 86_400  # a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide)
+EASE_S = 6 * 3600  # each set level is eased in from the start's level over this, inside the spin-up (FDMR's choice: half a tide; a 5 m tide set at once on water at rest dried a channel, #195)
 
 
 @dataclass
@@ -94,6 +104,8 @@ class Driven:
     series: dict = field(default_factory=dict)  # every series read, by (site, quantity): (times, values)
     intakes: dict = field(default_factory=dict)  # intake id -> (channel, point index)
     dispersion_factor: list = field(default_factory=list)  # each channel's, times the network's dispersion length (#178)
+    stations_x: dict = field(default_factory=dict)  # site or intake id -> (channel, distance along it, m)
+    controls: dict = field(default_factory=dict)  # gate id -> [(channel, distance along it, m)]: its salt limit's points
 
     @property
     def first_gate(self) -> int:
@@ -203,7 +215,7 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
         if "stage" in j:
             stage.append((node[j["id"]], get(j["stage"], "water_level")[1:].tolist()))
         if "inflow" in j:
-            q = sum(get(src, "discharge") for src in inflows(j))
+            q = sum(float(src.get("scale", 1.0)) * get(src, "discharge") for src in inflows(j))
             inflow.append((node[j["id"]], (theta * q[1:] + (1 - theta) * q[:-1]).tolist()))
     notes.insert(0, f"levels set at {len(stage)} junctions and river discharges at {len(inflow)}, from their stations' readings")
 
@@ -213,6 +225,8 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
         gates.append(Gate(g["id"], node[g["from"]], node[g["to"]], g, rule.devices(), rule))
 
     z0 = float(np.mean([np.mean(s[: max(1, int(86_400 / dt))]) for _, s in stage])) if stage else 0.0
+    ease = np.minimum(1.0, (times[1:] - times[0]) / EASE_S)
+    stage = [(k, (z0 + ease * (np.asarray(s) - z0)).tolist()) for k, s in stage]
     chan_init = [([z0] * len(c[4]), [0.0] * len(c[4])) for c in channels]
     pool_cfg = {p["id"]: p for p in cfg.get("pools", [])}
     pools = []
@@ -225,12 +239,19 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
                   [p["id"] for p in built.get("pools", [])], [g.id for g in gates])
     run = Run(int(start), dt, steps, theta, stage, inflow, [], ([z0] * len(junctions), chan_init, el_init))
 
-    stations = {}
+    stations, along = {}, {}
     for s in cfg.get("stations", []):
         stations[s["site"]] = place(built["channels"], s)
-    intakes = {i["id"]: place(built["channels"], {**i, "site": i["id"]}) for i in cfg.get("intakes", [])}
+        along[s["site"]] = place_along(built["channels"], s)
+    intakes = {}
+    for i in cfg.get("intakes", []):
+        intakes[i["id"]] = place(built["channels"], {**i, "site": i["id"]})
+        along[i["id"]] = place_along(built["channels"], {**i, "site": i["id"]})
+    controls = {g["id"]: [place_along(built["channels"], {**p, "site": f"{g['id']} salt limit"})
+                          for p in g["salt_limit"]["at"]] for g in cfg.get("gates", []) if "salt_limit" in g}
     return Driven(net, run, gates, stations, built["datum"], notes, read, intakes,
-                  [float(own.get(c["id"], {}).get("dispersion_factor", 1.0)) for c in built["channels"]])
+                  dispersion_factor=[float(own.get(c["id"], {}).get("dispersion_factor", 1.0)) for c in built["channels"]],
+                  stations_x=along, controls=controls)
 
 
 def place(channels: list[dict], station: dict) -> tuple[int, int]:
@@ -242,13 +263,25 @@ def place(channels: list[dict], station: dict) -> tuple[int, int]:
         _, _, off, along_m = fdmr_geo.nearest_on_line(line, (station["lon"], station["lat"]))
         m = len(c["sections"])
         k = int(round(along_m / fdmr_geo.along(line)[-1] * (m - 1)))
-        reach = max(STATION_OFF_M, *(abs(b) for b in c["sections"][k].get("banks_m", [0.0])))
+        sec = c["sections"][k]
+        half = sec.get("bank_to_bank_m", 0.0) / 2.0  # a section built before banks_m was kept: half its width
+        reach = max(float(station.get("off_m", STATION_OFF_M)), *(abs(b) for b in sec.get("banks_m", [-half, half])))
         if off <= reach and (best is None or off < best[0]):
             best = (off, ci, k)
     if best is None:
         raise ValueError(f"station {station['site']} is in no channel's water (off every line by more than"
                          f" {STATION_OFF_M:.0f} m and outside every section's banks)")
     return best[1], best[2]
+
+
+def place_along(channels: list[dict], station: dict) -> tuple[int, float]:
+    """A station's channel (as `place` finds it) and its distance along it,
+    m, on the channel's own length."""
+    ci, _ = place(channels, station)
+    c = channels[ci]
+    line = [tuple(p) for p in c["coords"]]
+    _, _, _, along_m = fdmr_geo.nearest_on_line(line, (station["lon"], station["lat"]))
+    return ci, float(along_m / fdmr_geo.along(line)[-1] * c["length_m"])
 
 
 def solver(d: Driven, tolerance: float = 1e-4):
@@ -305,6 +338,8 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
         t = d.run.t0 + (i + 1) * d.run.dt
         params = []
         for k, g in enumerate(d.gates):
+            if carry is not None and g.id in d.controls:
+                g.rule.observed = max(carry.tr.at(c, x) for c, x in d.controls[g.id])
             vals = g.rule.settings(t, node_z, levels, g)
             params += [(d.first_gate + k, j, v) for j, v in enumerate(vals)]
             if (i + 1) % every == 0:
@@ -331,10 +366,10 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
             for s in d.stations:
                 at[s][r] = levels[s]
                 if carry is not None:
-                    at_c[s][r] = carry.at(*d.stations[s])
+                    at_c[s][r] = carry.tr.at(*d.stations_x[s]) if s in d.stations_x else carry.at(*d.stations[s])
             if carry is not None:
                 for s, where in d.intakes.items():
-                    at_i[s][r] = carry.at(*where)
+                    at_i[s][r] = carry.tr.at(*d.stations_x[s]) if s in d.stations_x else carry.at(*where)
             if n_pools:
                 e = np.array(sv.elements())
                 pool_z[r] = [e[q - 1] for q, _ in pool_cols]

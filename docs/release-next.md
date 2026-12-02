@@ -84,6 +84,15 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
   - Old: a what-if's file set left the tidal network out.
   - New: it links in the live network run, or runs the network again where the what-if edits or carves part of it.
 
+- **The Kier's flood opening** (#195):
+  - Old: the Haringvliet sluices stood ajar on the flood at the Kierbesluit table's area whenever Lobith passed 1500 m³/s, and the network carried far too much salt behind them. Stellendam's median was 7977 mg/L against 758 measured, 7–21 March 2026.
+  - New: the table's areas are maxima, as the Kierbesluit says. The opening shuts while the chloride the network carries at the Kier's salt limit, the line Spui–Middelharnis, is 150 mg/L or more. That is the norm at the Bernisse intake behind the line; no open text of the protocol gives its own.
+  - Held out, Stellendam's error falls from 8884 to 5320 mg/L in March and from 4870 to 567 in November, and Kier 2's from 4955 to 1033 and from 1894 to 47.
+  - Still wrong close by the sluices when the Kier is open: one layer cannot let the sea's water sink.
+- **Chloride at a station** (#195): old, read at the channel's nearest computational point (for Stellendam, the sluices' junction itself); new, at the station's own distance along the channel.
+- **The Volkerak's water** (#195): old, left out (LPH'84 reckons 50 m³/s); new, taken from the Hollandsch Diep as the Volkeraksluizen measure it, a median of 37 m³/s, 20–27 Nov 2026.
+- **The Rhine-Meuse network's start** (#195): each set level is now eased in from the start's level over its first 6 hours, inside the spin-up, which is never judged. Set at once, the Western Scheldt's 5 m tide dried a channel.
+
 ## New
 
 - **Edit part of a block, and carve a part out** (#178): in the model editor, a picked channel or river element takes values of its own (Manning's n, a dispersion factor), and channels or a river's stretch can be carved out as a block of their own, drawn in their own colour with an interface at each cut, on the map and in the schematic. Both run as what-ifs, on whichever solver runs their block: our own on the Rhine-Meuse network and the rivers, DWR's channel table in the Delta. A carve's own laws wait for a solver that takes them (Franks Tract as a 2D block, a two-layer wedge block).
@@ -103,6 +112,13 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
 - **New substances** (#135): selenium, with a white sturgeon tissue estimate from the Bay's food-web factors (Presser & Luoma 2013) against the North Bay TMDL's targets; PFOS and PFOA, judged against EPA's 2024 water and tissue criteria; legacy firefighting foam; zinc and cadmium; and acid mine drainage of Iron Mountain's make-up.
 - **Two historical experiments** (#169, #170), defined and scored but not yet run: the Mossdale tracer releases of 2000–01, against the Fischer Delta Model's results (SJRG-24), and the 1977 Dutch Slough drought barrier, forced from what was measured that year, against the surveys' salinity. Each runs on DSM2 and on our own solver and transport.
 - **New Rhine-Meuse checks**: Gouda's level, and chloride at the Spijkenisse bridge and at Kier 2 behind the Haringvliet sluices. All three are held out of every fit (#195).
+- **The Western Scheldt** (#195):
+  - In the Rhine-Meuse network as a water of its own, 57 km from Vlissingen to Bath, its levels set at both ends from Rijkswaterstaat's measured levels and forecasts.
+  - It is judged on the network's Manning's n, never refitted there. Across four gauges the tidal range comes within 4% on a 4–5 m tide (Willmott 0.99).
+  - Its chloride is too fresh: its sea boundary borrows Hoek van Holland's chloride, as no station at its mouth gives readings.
+- **More Rhine-Meuse checks**, all held out of every fit (#195):
+  - Kier 1, 3 and 4 and Middelharnis's buoy on the Kier's salt limit;
+  - the Western Scheldt's levels at Terneuzen, Hansweert, Ossenisse and Baalhoek, and its chloride at Ossenisse and Terneuzen.
 - **What-ifs** (#157-#159): a breach can widen from a starting width over set minutes, and close at a set time (for hindcasts); a river levee breach (`river-breach`, a rough guide: a sink on the river with the floodplain as a pool); one run of each menu item per period, shared by whoever asks. The breach sites from #157 are listed in islands.toml.
 - **Starting the salinity from the gauges** (#192; trial only, runner job pending). Our own transport block can start a forecast from the gauges' salinity: the model's state is corrected toward each gauge's tidal-day mean by optimal interpolation along the channels, in log space on the excess over the rivers' own conductance. A hindcast skill check scores forecasts from the gauges against the model's own start. It scores them at eight gauges the analysis never sees: the validation page's five EC checks and three interior stations. Nothing published changes: the Delta's published salinity is DWR's QUAL, which cannot start from the gauges, and the option stays off (`use = false`) until the check shows it helps (tools/validation/assimilation).
 - **A hindcast of the 2004 Jones Tract flood** (#158): DWR's historical study run through June 2004 with DWR's own flood switched off and our breach in its place at several weir coefficients, scored against the island's reported fill, DWR's DSM2 inflows, the tide inside and the tides' drop and salinity at five CDEC stations (runner job pending). A hindcast that starts before DWR's 2026 input set reaches (October 2006) runs on DWR's 2023.01 historical update, and stops with an error if that set is not installed.

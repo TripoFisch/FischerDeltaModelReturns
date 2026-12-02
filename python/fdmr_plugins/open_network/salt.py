@@ -19,7 +19,12 @@ the step, the rivers' inflows, and what passes each gate.
 - **Pools** (#153) are the transport block's well-mixed pools, each with
   one opening onto its junction.
 - **The start**: every cell and pool at the river's concentration; the
-  run's first days settle it (`spin_up`) and are not judged.
+  run's first days settle it (`spin_up`) and are not judged. A water no
+  river enters (a part of the network joined to the rest nowhere, such as an
+  estuary between two set levels, #195) starts instead between its level
+  boundaries' first concentrations, each cell weighted by the inverse of its
+  distance along the channels to each (an estuary's start: a week does not
+  wash out the rivers' water from a sea's arm).
 """
 
 from __future__ import annotations
@@ -72,8 +77,72 @@ class Salt:
         # Each opening's flow a step before, the step's mean weighted as the scheme weights it (at rest to start).
         self.pool_q_prev = np.zeros(len(net.pools)) if pool_flows is None else np.asarray(pool_flows, dtype=float)
         self.inflow = {n: np.asarray(s) for n, s in d.run.inflow}
+        self._start_without_rivers(net, up, down, length)
         self.q_prev = None
         self.k = 0
+
+    def _start_without_rivers(self, net, up, down, length) -> None:
+        """Each part of the network no river enters starts between its level
+        boundaries (module docstring)."""
+        import heapq
+
+        n = net.nodes
+        adj: dict = {k: [] for k in range(n)}
+        for c, (a, b) in enumerate(zip(up, down)):
+            adj[a].append((b, float(length[c])))
+            adj[b].append((a, float(length[c])))
+        for g in self.d.gates:
+            adj[g.from_node].append((g.to_node, 0.0))
+            adj[g.to_node].append((g.from_node, 0.0))
+        seen = [-1] * n
+        for s0 in range(n):
+            if seen[s0] >= 0:
+                continue
+            stack, part = [s0], []
+            seen[s0] = s0
+            while stack:
+                k = stack.pop()
+                part.append(k)
+                for j, _ in adj[k]:
+                    if seen[j] < 0:
+                        seen[j] = s0
+                        stack.append(j)
+            part_set = set(part)
+            bounds = [k for k in part if k in self.boundary]
+            if not bounds or part_set & set(self.inflow) or part_set & set(self.river_c):
+                continue
+            dist = {}
+            for b in bounds:  # shortest distance along the channels from each boundary
+                d = {b: 0.0}
+                heap = [(0.0, b)]
+                while heap:
+                    dk, k = heapq.heappop(heap)
+                    if dk > d.get(k, np.inf):
+                        continue
+                    for j, w in adj[k]:
+                        if dk + w < d.get(j, np.inf):
+                            d[j] = dk + w
+                            heapq.heappush(heap, (dk + w, j))
+                dist[b] = d
+            c_b = {b: float(self.boundary[b][0]) for b in bounds}
+
+            def blend(ds: dict) -> float:
+                w = {b: 1.0 / max(ds[b], 1.0) for b in bounds}
+                return sum(w[b] * c_b[b] for b in bounds) / sum(w.values())
+            tn = self.tn
+            for c in range(len(up)):
+                if up[c] not in part_set:
+                    continue
+                x = (np.arange(tn.n[c]) + 0.5) * float(length[c]) / tn.n[c]
+                for i, xi in enumerate(x):
+                    ds = {b: min(dist[b].get(up[c], np.inf) + xi, dist[b].get(down[c], np.inf) + float(length[c]) - xi)
+                          for b in bounds}
+                    self.tr.c[tn.first[c] + i] = blend(ds)
+            for k in part:
+                self.tr.cn[k] = blend({b: dist[b].get(k, np.inf) for b in bounds})
+            for p, (_, nd) in enumerate(tn.openings):
+                if nd in part_set:
+                    self.tr.cp[p] = self.tr.cn[nd]
 
     def step(self, i: int, volumes: np.ndarray, q_end: np.ndarray, gate_q: list[float], extra=(), pools=()) -> None:
         """Carry the substance over step i on its water: the channels' volumes
@@ -88,7 +157,11 @@ class Salt:
         self.q_prev = q_end
         n = d.net.nodes
         inflow, load = np.zeros(n), np.zeros(n)
+        withdrawn = np.zeros(n)
         for nd, s in self.inflow.items():
+            if s[i] < 0:  # a withdrawal takes the junction's own water
+                withdrawn[nd] -= s[i]
+                continue
             inflow[nd] += s[i]
             load[nd] += s[i] * self.river_c.get(nd, np.zeros(i + 2))[i + 1]
         bc = self.bc
@@ -104,7 +177,7 @@ class Salt:
             if dst not in self.boundary:
                 inflow[dst] += qq
                 load[dst] += qq * conc
-        outflow = None
+        outflow = withdrawn if withdrawn.any() else None
         for nd, q_in, q_load, q_out in extra:
             if outflow is None:
                 outflow = np.zeros(n)
