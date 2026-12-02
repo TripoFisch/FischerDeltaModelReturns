@@ -8,10 +8,12 @@
 # (-0.34 ft NGVD29), Wauna WAUO3 11.5/12/12.5/13 (-1.8 ft NGVD29), the
 # Willamette below the falls ORCO3 25/27/35/40 (0 NGVD29). None is defined at
 # Bonneville, Port Westward, Skamokawa or Astoria. They are built in below the
-# BUILT line by `fdmr_runner.flood_build stages` from the region's first
-# published cycle (it needs the network's geometry and levels), each put on
-# NAVD88 by NOAA's NCAT (ref:ngs_ncat) and used only where its observed stage
-# agrees with the network's level (its `datum_check`).
+# BUILT line by `fdmr_runner.flood_build stages`, each put on NAVD88 by NOAA's
+# NCAT (ref:ngs_ncat) and used only where its observed stage agrees with the
+# network's level (its `datum_check`, within flood.DATUM_CHECK_M, 0.3 m). Built
+# on 1 Dec 2026 from a cycle run by hand off the runner (in the development
+# box, on the region's own store, the cycle of 2026-12-01T22:45Z); build them
+# again from the runner's first published cycle.
 
 # The datum of each reach's published level. The network runs on NAVD88: its
 # beds are CUDEM's (ref:ncei_cudem), its sea level NOAA's on NAVD88.
@@ -19,5 +21,129 @@
 tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
 
 [gaps]
-willamette = "The Willamette above the falls publishes flow, not level; no Weather Service gauge with flood stages stands on it below Salem (Oregon City above the falls, OCUO3, is on the falls' pool, 62 ft on its own datum): not compared yet."
-tidal = "Not compared until the stages are built from the first cycle (fdmr_runner.flood_build stages)."
+willamette = "The Willamette above the falls publishes flow, not level. Its one Weather Service gauge, Oregon City above the falls (OCUO3, on the falls' pool), is compared by its rating, and the rating is not used: it gives 2.7 times the model's flow there (995 against 366 m3/s, the mean over the cycle's 15 days), where the gauges agree with the model (Newberg 364 m3/s; the Willamette at Portland's tidally filtered flow 396 m3/s, below the Clackamas; USGS, the same days)."
+tidal = "Compared at Wauna (WAUO3) and Oregon City below the falls (ORCO3), whose stages, put on NAVD88, agree with the network's level (the gauge less the model, on average 0.05 and -0.26 m). Not at Portland, St Helens or Vancouver (-0.43, -0.51 and -0.62 m): the network's level runs high upriver, as its station checks show (+0.24 m at Kalama and +0.34 m at St Helens against NOAA's on NAVD88), with its tide damped (#201). Nor at Longview (+0.37 m, the other way, where NOAA's station has no NAVD88 to check the gauge's datum by)."
+
+# ---- Built by fdmr_runner.flood_build stages: everything below this line is rewritten.
+# Read from the Weather Service's NWPS API (ref:nwps) on 2026-12-01; each gauge's `url` is where.
+
+# Columbia River at Longview: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "LOPW1"
+source = "nwps"
+name = "Columbia River at Longview"
+lon = -122.9539
+lat = 46.1056
+reaches = ["tidal"]
+stage_ft = { action = 12.0, minor = 13.5, moderate = 15.0, major = 18.0 }
+datum = "NGVD29"
+zero_ft = -0.34
+navd88_m = 0.865
+highest_crest_ft = 24.0
+datum_check = { tidal = { mean_m = 0.373, rms_m = 0.491, steps = 667, cycle = "2026-12-01T22:45Z", read = "2026-12-01" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/LOPW1"
+read = "2026-12-01"
+
+# Willamette River above Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "OCUO3"
+source = "nwps"
+name = "Willamette River above Falls at Oregon City"
+lon = -122.6206
+lat = 45.3481
+reaches = ["willamette"]
+stage_ft = { action = 62.0, minor = 64.0, moderate = 65.0, major = 67.0 }
+datum = "NAVD88"
+zero_ft = 3.58
+navd88_m = 1.091
+highest_crest_ft = 71.3
+rating = [[59.88, 89262.9], [60.81, 108364.3], [61.73, 129524.2], [62.65, 152742.4], [63.58, 178019.2], [64.5, 205354.3], [65.43, 234747.9], [66.35, 266200.0], [67.27, 299710.5], [68.2, 335279.4], [69.12, 372906.8], [70.05, 412592.7], [70.97, 454336.9], [71.89, 498139.7], [72.82, 544000.9], [73.74, 591920.5], [74.67, 641898.5], [75.59, 693935.1], [76.51, 748030.0], [77.44, 804183.4]]
+rating_check = { willamette = { rated_mean_m3s = 994.8, model_mean_m3s = 365.7, ratio = 2.721, steps = 1438, cycle = "2026-12-01T22:45Z", read = "2026-12-01" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/OCUO3"
+read = "2026-12-01"
+
+# Willamette River below Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "ORCO3"
+source = "nwps"
+name = "Willamette River below Falls at Oregon City"
+lon = -122.6098
+lat = 45.3579
+reaches = ["willamette", "tidal"]
+stage_ft = { action = 25.0, minor = 27.0, moderate = 35.0, major = 40.0 }
+datum = "NGVD29"
+zero_ft = 0.0
+navd88_m = 1.059
+highest_crest_ft = 50.5
+datum_check = { tidal = { mean_m = -0.263, rms_m = 0.406, steps = 1333, cycle = "2026-12-01T22:45Z", read = "2026-12-01" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/ORCO3"
+read = "2026-12-01"
+
+# Willamette River at Portland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "PRTO3"
+source = "nwps"
+name = "Willamette River at Portland"
+lon = -122.6692
+lat = 45.5175
+reaches = ["tidal"]
+stage_ft = { action = 17.0, minor = 18.0, moderate = 24.0, major = 28.0 }
+datum = "NGVD29"
+zero_ft = 1.55
+navd88_m = 1.529
+highest_crest_ft = 33.0
+datum_check = { tidal = { mean_m = -0.433, rms_m = 0.531, steps = 1338, cycle = "2026-12-01T22:45Z", read = "2026-12-01" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/PRTO3"
+read = "2026-12-01"
+
+# Columbia River at St. Helens: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "SHNO3"
+source = "nwps"
+name = "Columbia River at St. Helens"
+lon = -122.7962
+lat = 45.8636
+reaches = ["tidal"]
+stage_ft = { action = 14.5, minor = 15.5, moderate = 18.0, major = 21.0 }
+datum = "NGVD29"
+zero_ft = 0.89
+navd88_m = 1.269
+highest_crest_ft = 27.1
+datum_check = { tidal = { mean_m = -0.511, rms_m = 0.591, steps = 667, cycle = "2026-12-01T22:45Z", read = "2026-12-01" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/SHNO3"
+read = "2026-12-01"
+
+# Columbia River at Vancouver: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "VAPW1"
+source = "nwps"
+name = "Columbia River at Vancouver"
+lon = -122.6964
+lat = 45.6314
+reaches = ["tidal"]
+stage_ft = { action = 15.0, minor = 16.0, moderate = 20.0, major = 25.0 }
+datum = "NGVD29"
+zero_ft = 1.82
+navd88_m = 1.609
+highest_crest_ft = 33.6
+datum_check = { tidal = { mean_m = -0.624, rms_m = 0.69, steps = 667, cycle = "2026-12-01T22:45Z", read = "2026-12-01" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/VAPW1"
+read = "2026-12-01"
+
+# Columbia River at Wauna: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check.
+[[gauges]]
+id = "WAUO3"
+source = "nwps"
+name = "Columbia River at Wauna"
+lon = -123.4083
+lat = 46.1611
+reaches = ["tidal"]
+stage_ft = { action = 11.5, minor = 12.0, moderate = 12.5, major = 13.0 }
+datum = "NGVD29"
+zero_ft = -1.8
+navd88_m = 0.444
+highest_crest_ft = 12.67
+datum_check = { tidal = { mean_m = 0.051, rms_m = 0.337, steps = 667, cycle = "2026-12-01T22:45Z", read = "2026-12-01" } }
+url = "https://api.water.noaa.gov/nwps/v1/gauges/WAUO3"
+read = "2026-12-01"
+

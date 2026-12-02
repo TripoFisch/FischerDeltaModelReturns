@@ -3,13 +3,13 @@
 # of 1 Dec 2026, as the others' held-out test. Data only. Its data inventory
 # and design: docs/regions/columbia.md.
 #
-# Stage 1 (30 Nov 2026): the region's skeleton, not yet in the live cycles.
-# One river reach, the Willamette from Salem to Willamette Falls, and the tidal
+# Built 30 Nov and 1 Dec 2026, run by hand, not yet in the live cycles (its
+# [schedule] below is commented out). One river reach, the Willamette from Salem to Willamette Falls, and the tidal
 # water below Bonneville and the falls as one network on our own solver, built
 # from open data (tidal.toml, tidal.json; fdmr_plugins.open_network), as the
 # Rhine-Meuse's is. NOAA's own model of this water, SSCOFS (ref:noaa_sscofs;
-# CREOFS was retired in Sep 2024, ref:noaa_scn24_77), is to run beside it in
-# the shadow role, as SFBOFS does for the Bay: stage 2.
+# CREOFS was retired in Sep 2024, ref:noaa_scn24_77), runs beside it in the
+# shadow role at four stations (below; its fields are #215).
 #
 # What porting here asked of the engine (#180), each met in general, not here:
 # - a network's waterway lines and bed levels came only from Rijkswaterstaat:
@@ -60,8 +60,8 @@ certainty = { solid_days = 1, floor = 0.2 }   # certainty 1 for a day: no river 
 
 # ---- The tidal water (#194): the Columbia from Bonneville Dam to the sea, the
 # Willamette from its falls, and Multnomah Channel, as one network on our own
-# solver (tidal.toml), run every cycle by fdmr_runner.network_run. Flow only in
-# stage 1: no live salinity is measured anywhere in the estuary (docs/regions/columbia.md).
+# solver (tidal.toml), run every cycle by fdmr_runner.network_run. Flow only:
+# no live salinity is measured anywhere in the estuary (docs/regions/columbia.md; #216).
 [[reaches]]
 id = "tidal"
 name = "The tidal Columbia and Willamette, Bonneville Dam and Willamette Falls to the sea"
@@ -112,7 +112,7 @@ role = "tributary"
 # stations on NAVD88, which five of the estuary's nine live stations are tied to
 # (CO-OPS's datums, ref:noaa_coops_mdapi, read 30 Nov 2026); the others (Wauna,
 # Longview, Vancouver) give no NAVD88 and are left for a check of the tide's
-# range alone (stage 2).
+# range alone (#217).
 [[stations]]
 source = "noaa-tides"
 site = "9440581"
@@ -148,6 +148,42 @@ name = "St Helens"
 quantities = ["water_level"]
 datum = "NAVD"
 
+# NOAA's own model of the estuary, SSCOFS (ref:noaa_sscofs; it replaced
+# CREOFS in September 2024, ref:noaa_scn24_77), at its stations beside the
+# four above: its nowcast levels, every 6 minutes, from each cycle's station
+# file (fdmr_adapters.noaa_ofs_stations; cycles at 03, 09, 15 and 21 UTC). Its
+# point names and places are its own (read 1 Dec 2026 from
+# sscofs.t03z.20261130.stations.nowcast.nc): asto 147 m, skam 607 m, temc 43 m
+# and sthe 69 m from the CO-OPS station. The network's checks set our solver
+# beside it (tidal.toml [[stations]] `beside`).
+[[stations]]
+source = "noaa-ofs-stations"
+site = "sscofs:asto"
+name = "SSCOFS at Astoria (Tongue Point)"
+quantities = ["water_level"]
+cycles = [3, 9, 15, 21]
+
+[[stations]]
+source = "noaa-ofs-stations"
+site = "sscofs:skam"
+name = "SSCOFS at Skamokawa"
+quantities = ["water_level"]
+cycles = [3, 9, 15, 21]
+
+[[stations]]
+source = "noaa-ofs-stations"
+site = "sscofs:temc"
+name = "SSCOFS at TEMCO Kalama"
+quantities = ["water_level"]
+cycles = [3, 9, 15, 21]
+
+[[stations]]
+source = "noaa-ofs-stations"
+site = "sscofs:sthe"
+name = "SSCOFS at St Helens"
+quantities = ["water_level"]
+cycles = [3, 9, 15, 21]
+
 # Bonneville Dam's hourly mean outflow, the Corps' (ref:usace_cwms): USGS's
 # gauge below the dam (14128870) reports stage only.
 [[stations]]
@@ -157,7 +193,7 @@ name = "Bonneville Dam, outflow"
 quantities = ["discharge"]
 
 # The rivers entering below Bonneville with a live discharge gauge (none at its
-# mouth; each one's flow as it enters, no lag yet: stage 2 measures the lags).
+# mouth; each one's flow as it enters, no lag yet: #218 measures the lags).
 [[stations]]
 source = "usgs"
 site = "14142500"
@@ -228,20 +264,21 @@ words = [
 ]
 
 # The region's own cycle times (fdmr_runner.schedule; runner/README.md "What
-# runs"), UTC: left commented out in stage 1, since a [schedule] is what makes
-# runner/schedule/install.sh give the region timers, so the region would go
-# live. Proposed (docs/regions/columbia.md, "Its timetable"); checked against
+# runs"), UTC: left commented out, since a [schedule] is what makes
+# runner/schedule/install.sh give the region timers, so uncommenting it puts
+# the region live. Proposed (docs/regions/columbia.md, "Its timetable"); checked against
 # the other regions' on 1 Dec 2026 with `python -m fdmr_runner.schedule check`
 # (no two regions start within 5 minutes):
 # - hourly at :35, 15 minutes from the Bay-Delta's :20 and the Rhine-Meuse's
-#   :50 (about a minute: fetch, our solver, publish);
+#   :50 (about a minute: fetch, with SSCOFS's newest station file; our
+#   solver; publish);
 # - nightly at 09:35, 01:35 Pacific Standard Time, after the region's own
 #   midnight and the Bay-Delta's nightly at 08:05; hourly skips 09, which it covers.
-# Stage 2 adds a `delta` cycle for NOAA's SSCOFS beside the network, at 01, 07,
-# 13 and 19:35, the first free start after each SSCOFS cycle (03, 09, 15 and
-# 21 UTC) lands on NOAA's bucket, about 3 h 25 min later (ref:noaa_sscofs), and
-# after the Bay-Delta's 6-hourly cycle (00, 06, 12, 18:20 to about :42), with
-# hourly skipping those hours too.
+# No delta cycle: SSCOFS's station levels come with the hourly fetch. Reading
+# its fields (#215) would add one at 01, 07, 13 and 19:35, the first free start
+# after each SSCOFS cycle (03, 09, 15 and 21 UTC) lands on NOAA's bucket, about
+# 3 h 25 min later (ref:noaa_sscofs), and after the Bay-Delta's 6-hourly cycle
+# (00, 06, 12, 18:20 to about :42), with hourly skipping those hours too.
 # [schedule]
 # hourly = { minute = 35, skip_hours = [9] }
 # nightly = { minute = 35, hours = [9] }

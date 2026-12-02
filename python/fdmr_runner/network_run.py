@@ -26,7 +26,9 @@ STEP_S steps, as the Delta's network is (docs/format.md, network geometry):
   readings (`assumptions`), and `station_checks`: over the last CHECK_DAYS,
   the model at each of the network's stations (`<network>.toml`
   [[stations]]) against its 10-minute readings: the level's RMSE, mean error
-  and tidal range (the daily high less low, model over measured), and the
+  and tidal range (the daily high less low, model over measured); beside it,
+  each other model the station names (`beside`, such as NOAA's own model of
+  the estuary; `beside()`), scored on the same readings with ours; and the
   chloride's medians, measured and modelled; and, with salt, `intakes`
   (#195): each intake's (`<network>.toml` [[intakes]]) modelled chloride,
   its mean over the day to now and its highest from now to the run's end
@@ -74,6 +76,50 @@ def store_series(store: Store):
     return series
 
 
+BESIDE_GAP_S = 1800  # a reading is scored beside another model only where that model's levels lie at most this far apart round it
+
+
+def tide_rmse(a: np.ndarray, b: np.ndarray) -> float:
+    """The RMS difference of two level series with each one's own mean taken
+    off: the tide's shape and size, whatever datum each is on."""
+    return round(float(np.sqrt(np.mean(((a - a.mean()) - (b - b.mean())) ** 2))), 3)
+
+
+def daily_range_ratio(tm: np.ndarray, a: np.ndarray, b: np.ndarray) -> float | None:
+    """The mean daily range (high less low) of `a` over that of `b`, over the
+    whole days of readings (more than 100 in a day, as station_checks)."""
+    days = ((tm - tm[0]) // DAY).astype(int)
+    full = [d for d in np.unique(days) if (days == d).sum() > 100]
+    if not full:
+        return None
+    return round(float(np.mean([np.ptp(a[days == d]) for d in full]) / np.mean([np.ptp(b[days == d]) for d in full])), 3)
+
+
+def beside(store: Store, other: dict, tm: np.ndarray, v: np.ndarray, m: np.ndarray, t0: int, now: int) -> dict | None:
+    """Another model's level at a check station (`<network>.toml` [[stations]]
+    `beside`: its `name`, `source` and `site` in the store) scored with ours,
+    on the readings `v` (at times `tm`, ours there `m`) its own series covers:
+    the RMS difference of each from the readings with each series' own mean
+    taken off (`rmse_tide_m`, `ours_rmse_tide_m`), its mean daily range over
+    the readings' (`range_ratio`), and its mean less the readings' mean
+    (`offset_m`), which holds the difference of datums where its own is not
+    stated. None with fewer than 100 readings covered."""
+    vals = store.values(other["source"], other["site"], "water_level", t0 - BESIDE_GAP_S, now + BESIDE_GAP_S + 1, present=True)
+    if len(vals) < 2:
+        return None
+    ot = np.array([x.t for x in vals], dtype=float)
+    ov = np.array([x.value for x in vals])
+    i = np.clip(np.searchsorted(ot, tm), 1, len(ot) - 1)
+    covered = (tm >= ot[0]) & (tm <= ot[-1]) & (ot[i] - ot[i - 1] <= BESIDE_GAP_S)
+    if covered.sum() < 100:
+        return None
+    tc, vc, mc = tm[covered], v[covered], m[covered]
+    oc = np.interp(tc, ot, ov)
+    return {"readings": int(covered.sum()), "rmse_tide_m": tide_rmse(oc, vc), "ours_rmse_tide_m": tide_rmse(mc, vc),
+            **({"range_ratio": r} if (r := daily_range_ratio(tc, oc, vc)) is not None else {}),
+            "offset_m": round(float(oc.mean() - vc.mean()), 3)}
+
+
 def station_checks(cfg: dict, store: Store, out: dict, now: int) -> list[dict]:
     """Each station's check over the last CHECK_DAYS (module docstring)."""
     t = out["times"].astype(float)
@@ -96,6 +142,10 @@ def station_checks(cfg: dict, store: Store, out: dict, now: int) -> list[dict]:
                 rec |= {"level_readings": int(len(v)), "level_rmse_m": round(float(np.sqrt(np.mean((m - v) ** 2))), 3),
                         "level_bias_m": round(float(np.mean(m - v)), 3),
                         **({"range_ratio": round(float(np.mean(rm) / np.mean(ro)), 3)} if ro else {})}
+                for other in st.get("beside", []):
+                    got = beside(store, other, tm, v, m, t0, now)
+                    if got:
+                        rec[other["name"]] = got
         if st.get("chloride") and "stations_c" in out and site in out["stations_c"]:
             vals = store.values(source, site, "chloride", t0, now + 1, present=True)
             if len(vals) > 100:

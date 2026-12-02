@@ -4,6 +4,90 @@ Every number the model is set with: in each region's settings and among the mode
 
 ## Region columbia
 
+### flood_stages.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`gauges[1]`** | | Columbia River at Longview: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [38](../regions/columbia/flood_stages.toml#L38) | `gauges[1]`<br>`stage_ft.action` | `12.0` |  |
+| [38](../regions/columbia/flood_stages.toml#L38) | `gauges[1]`<br>`stage_ft.minor` | `13.5` |  |
+| [38](../regions/columbia/flood_stages.toml#L38) | `gauges[1]`<br>`stage_ft.moderate` | `15.0` |  |
+| [38](../regions/columbia/flood_stages.toml#L38) | `gauges[1]`<br>`stage_ft.major` | `18.0` |  |
+| [40](../regions/columbia/flood_stages.toml#L40) | `gauges[1]`<br>`zero_ft` | `-0.34` |  |
+| [41](../regions/columbia/flood_stages.toml#L41) | `gauges[1]`<br>`navd88_m` | `0.865` |  |
+| [42](../regions/columbia/flood_stages.toml#L42) | `gauges[1]`<br>`highest_crest_ft` | `24.0` |  |
+| [43](../regions/columbia/flood_stages.toml#L43) | `gauges[1]`<br>`datum_check.tidal.mean_m` | `0.373` |  |
+| [43](../regions/columbia/flood_stages.toml#L43) | `gauges[1]`<br>`datum_check.tidal.rms_m` | `0.491` |  |
+| [43](../regions/columbia/flood_stages.toml#L43) | `gauges[1]`<br>`datum_check.tidal.steps` | `667` |  |
+| | **`gauges[2]`** | | Willamette River above Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [55](../regions/columbia/flood_stages.toml#L55) | `gauges[2]`<br>`stage_ft.action` | `62.0` |  |
+| [55](../regions/columbia/flood_stages.toml#L55) | `gauges[2]`<br>`stage_ft.minor` | `64.0` |  |
+| [55](../regions/columbia/flood_stages.toml#L55) | `gauges[2]`<br>`stage_ft.moderate` | `65.0` |  |
+| [55](../regions/columbia/flood_stages.toml#L55) | `gauges[2]`<br>`stage_ft.major` | `67.0` |  |
+| [57](../regions/columbia/flood_stages.toml#L57) | `gauges[2]`<br>`zero_ft` | `3.58` |  |
+| [58](../regions/columbia/flood_stages.toml#L58) | `gauges[2]`<br>`navd88_m` | `1.091` |  |
+| [59](../regions/columbia/flood_stages.toml#L59) | `gauges[2]`<br>`highest_crest_ft` | `71.3` |  |
+| [60](../regions/columbia/flood_stages.toml#L60) | `gauges[2]`<br>`rating` | `[[59.88, 89262.9], [60.81, 108364.3], [61.73, 129524.2], [62.65, 152742.4], [63.58, 178019.2], [64.5, 205354.3], [65.43, 234747.9], [66.35, 266200.0], [67.27, 299710.5], [68.2, 335279.4], [69.12, 372906.8], [70.05, 412592.7], [70.97, 454336.9], [71.89, 498139.7], [72.82, 544000.9], [73.74, 591920.5], [74.67, 641898.5], [75.59, 693935.1], [76.51, 748030.0], [77.44, 804183.4]]` |  |
+| [61](../regions/columbia/flood_stages.toml#L61) | `gauges[2]`<br>`rating_check.willamette.rated_mean_m3s` | `994.8` |  |
+| [61](../regions/columbia/flood_stages.toml#L61) | `gauges[2]`<br>`rating_check.willamette.model_mean_m3s` | `365.7` |  |
+| [61](../regions/columbia/flood_stages.toml#L61) | `gauges[2]`<br>`rating_check.willamette.ratio` | `2.721` |  |
+| [61](../regions/columbia/flood_stages.toml#L61) | `gauges[2]`<br>`rating_check.willamette.steps` | `1438` |  |
+| | **`gauges[3]`** | | Willamette River below Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [73](../regions/columbia/flood_stages.toml#L73) | `gauges[3]`<br>`stage_ft.action` | `25.0` |  |
+| [73](../regions/columbia/flood_stages.toml#L73) | `gauges[3]`<br>`stage_ft.minor` | `27.0` |  |
+| [73](../regions/columbia/flood_stages.toml#L73) | `gauges[3]`<br>`stage_ft.moderate` | `35.0` |  |
+| [73](../regions/columbia/flood_stages.toml#L73) | `gauges[3]`<br>`stage_ft.major` | `40.0` |  |
+| [75](../regions/columbia/flood_stages.toml#L75) | `gauges[3]`<br>`zero_ft` | `0.0` |  |
+| [76](../regions/columbia/flood_stages.toml#L76) | `gauges[3]`<br>`navd88_m` | `1.059` |  |
+| [77](../regions/columbia/flood_stages.toml#L77) | `gauges[3]`<br>`highest_crest_ft` | `50.5` |  |
+| [78](../regions/columbia/flood_stages.toml#L78) | `gauges[3]`<br>`datum_check.tidal.mean_m` | `-0.263` |  |
+| [78](../regions/columbia/flood_stages.toml#L78) | `gauges[3]`<br>`datum_check.tidal.rms_m` | `0.406` |  |
+| [78](../regions/columbia/flood_stages.toml#L78) | `gauges[3]`<br>`datum_check.tidal.steps` | `1333` |  |
+| | **`gauges[4]`** | | Willamette River at Portland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [90](../regions/columbia/flood_stages.toml#L90) | `gauges[4]`<br>`stage_ft.action` | `17.0` |  |
+| [90](../regions/columbia/flood_stages.toml#L90) | `gauges[4]`<br>`stage_ft.minor` | `18.0` |  |
+| [90](../regions/columbia/flood_stages.toml#L90) | `gauges[4]`<br>`stage_ft.moderate` | `24.0` |  |
+| [90](../regions/columbia/flood_stages.toml#L90) | `gauges[4]`<br>`stage_ft.major` | `28.0` |  |
+| [92](../regions/columbia/flood_stages.toml#L92) | `gauges[4]`<br>`zero_ft` | `1.55` |  |
+| [93](../regions/columbia/flood_stages.toml#L93) | `gauges[4]`<br>`navd88_m` | `1.529` |  |
+| [94](../regions/columbia/flood_stages.toml#L94) | `gauges[4]`<br>`highest_crest_ft` | `33.0` |  |
+| [95](../regions/columbia/flood_stages.toml#L95) | `gauges[4]`<br>`datum_check.tidal.mean_m` | `-0.433` |  |
+| [95](../regions/columbia/flood_stages.toml#L95) | `gauges[4]`<br>`datum_check.tidal.rms_m` | `0.531` |  |
+| [95](../regions/columbia/flood_stages.toml#L95) | `gauges[4]`<br>`datum_check.tidal.steps` | `1338` |  |
+| | **`gauges[5]`** | | Columbia River at St. Helens: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [107](../regions/columbia/flood_stages.toml#L107) | `gauges[5]`<br>`stage_ft.action` | `14.5` |  |
+| [107](../regions/columbia/flood_stages.toml#L107) | `gauges[5]`<br>`stage_ft.minor` | `15.5` |  |
+| [107](../regions/columbia/flood_stages.toml#L107) | `gauges[5]`<br>`stage_ft.moderate` | `18.0` |  |
+| [107](../regions/columbia/flood_stages.toml#L107) | `gauges[5]`<br>`stage_ft.major` | `21.0` |  |
+| [109](../regions/columbia/flood_stages.toml#L109) | `gauges[5]`<br>`zero_ft` | `0.89` |  |
+| [110](../regions/columbia/flood_stages.toml#L110) | `gauges[5]`<br>`navd88_m` | `1.269` |  |
+| [111](../regions/columbia/flood_stages.toml#L111) | `gauges[5]`<br>`highest_crest_ft` | `27.1` |  |
+| [112](../regions/columbia/flood_stages.toml#L112) | `gauges[5]`<br>`datum_check.tidal.mean_m` | `-0.511` |  |
+| [112](../regions/columbia/flood_stages.toml#L112) | `gauges[5]`<br>`datum_check.tidal.rms_m` | `0.591` |  |
+| [112](../regions/columbia/flood_stages.toml#L112) | `gauges[5]`<br>`datum_check.tidal.steps` | `667` |  |
+| | **`gauges[6]`** | | Columbia River at Vancouver: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [124](../regions/columbia/flood_stages.toml#L124) | `gauges[6]`<br>`stage_ft.action` | `15.0` |  |
+| [124](../regions/columbia/flood_stages.toml#L124) | `gauges[6]`<br>`stage_ft.minor` | `16.0` |  |
+| [124](../regions/columbia/flood_stages.toml#L124) | `gauges[6]`<br>`stage_ft.moderate` | `20.0` |  |
+| [124](../regions/columbia/flood_stages.toml#L124) | `gauges[6]`<br>`stage_ft.major` | `25.0` |  |
+| [126](../regions/columbia/flood_stages.toml#L126) | `gauges[6]`<br>`zero_ft` | `1.82` |  |
+| [127](../regions/columbia/flood_stages.toml#L127) | `gauges[6]`<br>`navd88_m` | `1.609` |  |
+| [128](../regions/columbia/flood_stages.toml#L128) | `gauges[6]`<br>`highest_crest_ft` | `33.6` |  |
+| [129](../regions/columbia/flood_stages.toml#L129) | `gauges[6]`<br>`datum_check.tidal.mean_m` | `-0.624` |  |
+| [129](../regions/columbia/flood_stages.toml#L129) | `gauges[6]`<br>`datum_check.tidal.rms_m` | `0.69` |  |
+| [129](../regions/columbia/flood_stages.toml#L129) | `gauges[6]`<br>`datum_check.tidal.steps` | `667` |  |
+| | **`gauges[7]`** | | Columbia River at Wauna: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [141](../regions/columbia/flood_stages.toml#L141) | `gauges[7]`<br>`stage_ft.action` | `11.5` |  |
+| [141](../regions/columbia/flood_stages.toml#L141) | `gauges[7]`<br>`stage_ft.minor` | `12.0` |  |
+| [141](../regions/columbia/flood_stages.toml#L141) | `gauges[7]`<br>`stage_ft.moderate` | `12.5` |  |
+| [141](../regions/columbia/flood_stages.toml#L141) | `gauges[7]`<br>`stage_ft.major` | `13.0` |  |
+| [143](../regions/columbia/flood_stages.toml#L143) | `gauges[7]`<br>`zero_ft` | `-1.8` |  |
+| [144](../regions/columbia/flood_stages.toml#L144) | `gauges[7]`<br>`navd88_m` | `0.444` |  |
+| [145](../regions/columbia/flood_stages.toml#L145) | `gauges[7]`<br>`highest_crest_ft` | `12.67` |  |
+| [146](../regions/columbia/flood_stages.toml#L146) | `gauges[7]`<br>`datum_check.tidal.mean_m` | `0.051` |  |
+| [146](../regions/columbia/flood_stages.toml#L146) | `gauges[7]`<br>`datum_check.tidal.rms_m` | `0.337` |  |
+| [146](../regions/columbia/flood_stages.toml#L146) | `gauges[7]`<br>`datum_check.tidal.steps` | `667` |  |
+
 ### region.toml
 
 | Where | Setting | Value | Note and source |
@@ -11,9 +95,17 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`reaches[1]`** | | ---- The river reach. The Willamette from Salem (USGS 14191000) to Willamette Falls, above the reach of the tide; routed from Salem's flow with the gauged tributaries between (geometry from the USGS's river network, NLDI, as the Bay-Delta's rivers). The falls' pool reaches up past Newberg at low flow, so speeds there run high, as the Rhine's weir pools do. Its water enters the tidal network at the falls (the handoff below). The Yamhill's north fork and the smaller creeks are ungauged and left out. |
 | [59](../regions/columbia/region.toml#L59) | `reaches[1]`<br>`certainty.solid_days` | `1` | certainty 1 for a day: no river forecast is read here yet (the release held past its last reading); then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
 | [59](../regions/columbia/region.toml#L59) | `reaches[1]`<br>`certainty.floor` | `0.2` | certainty 1 for a day: no river forecast is read here yet (the release held past its last reading); then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
-| | **`reaches[2]`** | | ---- The tidal water (#194): the Columbia from Bonneville Dam to the sea, the Willamette from its falls, and Multnomah Channel, as one network on our own solver (tidal.toml), run every cycle by fdmr_runner.network_run. Flow only in stage 1: no live salinity is measured anywhere in the estuary (docs/regions/columbia.md). |
+| | **`reaches[2]`** | | ---- The tidal water (#194): the Columbia from Bonneville Dam to the sea, the Willamette from its falls, and Multnomah Channel, as one network on our own solver (tidal.toml), run every cycle by fdmr_runner.network_run. Flow only: no live salinity is measured anywhere in the estuary (docs/regions/columbia.md; #216). |
 | [70](../regions/columbia/region.toml#L70) | `reaches[2]`<br>`certainty.solid_days` | `2` | certainty 1 for two days, where the run stops (fdmr_runner.network_run AHEAD_S): past the last reading the sea is the tide prediction moved by the day before's residual, the rivers held; set by hand (specification 8.2) |
 | [70](../regions/columbia/region.toml#L70) | `reaches[2]`<br>`certainty.floor` | `0.2` | certainty 1 for two days, where the run stops (fdmr_runner.network_run AHEAD_S): past the last reading the sea is the tide prediction moved by the day before's residual, the rivers held; set by hand (specification 8.2) |
+| | **`stations[6]`** | | NOAA's own model of the estuary, SSCOFS ([noaa_sscofs](references.md#noaa_sscofs); it replaced CREOFS in September 2024, [noaa_scn24_77](references.md#noaa_scn24_77)), at its stations beside the four above: its nowcast levels, every 6 minutes, from each cycle's station file (fdmr_adapters.noaa_ofs_stations; cycles at 03, 09, 15 and 21 UTC). Its point names and places are its own (read 1 Dec 2026 from sscofs.t03z.20261130.stations.nowcast.nc): asto 147 m, skam 607 m, temc 43 m and sthe 69 m from the CO-OPS station. The network's checks set our solver beside it (tidal.toml [[stations]] `beside`). |
+| [164](../regions/columbia/region.toml#L164) | `stations[6]`<br>`cycles` | `[3, 9, 15, 21]` |  |
+| | **`stations[7]`** | | See the note on `stations[1]`. |
+| [171](../regions/columbia/region.toml#L171) | `stations[7]`<br>`cycles` | `[3, 9, 15, 21]` |  |
+| | **`stations[8]`** | | See the note on `stations[1]`. |
+| [178](../regions/columbia/region.toml#L178) | `stations[8]`<br>`cycles` | `[3, 9, 15, 21]` |  |
+| | **`stations[9]`** | | See the note on `stations[1]`. |
+| [185](../regions/columbia/region.toml#L185) | `stations[9]`<br>`cycles` | `[3, 9, 15, 21]` |  |
 
 ### tidal.toml
 
@@ -26,7 +118,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [39](../regions/columbia/tidal.toml#L39) | `network`<br>`top` | `6.0` | sections' tables run to NAVD88 +6 m (FDMR's choice: above the tide's highest at St Helens in a freshet; each channel may set its own, below) |
 | [40](../regions/columbia/tidal.toml#L40) | `network`<br>`dt_s` | `300` | the solver's time step, s (FDMR's choice, as the Rhine-Meuse's) |
 | [41](../regions/columbia/tidal.toml#L41) | `network`<br>`theta` | `0.6` | the scheme's time weighting, as DWR's HYDRO runs ([dsm2](references.md#dsm2)) |
-| [47](../regions/columbia/tidal.toml#L47) | `network`<br>`manning` | `0.038` | Manning's n, one for every channel: the Rhine-Meuse's (its tidal.toml), carried over unchanged as the held-out test of a value fitted elsewhere (#194: each region the others' test). Kärnä et al. 2015's best bed roughness for this estuary, z0 = 1e-4 m ([karna2015](references.md#karna2015), Table 2), gives about 0.018 by the log law over 10 m of water: the comparison is stage 2's first question. |
+| [47](../regions/columbia/tidal.toml#L47) | `network`<br>`manning` | `0.038` | Manning's n, one for every channel: the Rhine-Meuse's (its tidal.toml), carried over unchanged as the held-out test of a value fitted elsewhere (#194: each region the others' test). Kärnä et al. 2015's best bed roughness for this estuary, z0 = 1e-4 m ([karna2015](references.md#karna2015), Table 2), gives about 0.018 by the log law over 10 m of water. Which value to test here is #201. |
 | | **`channels[1]`** | | Channels: NHD's GNIS names; from the sea up. The estuary's transects reach farther (`half_m`), and the river's water stands higher upstream (`top`). |
 | [122](../regions/columbia/tidal.toml#L122) | `channels[1]`<br>`half_m` | `7000` | Astoria to the Washington shore is about 6.5 km, Grays and Cathlamet Bays wider |
 | [123](../regions/columbia/tidal.toml#L123) | `channels[1]`<br>`top` | `4.0` | above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, [noaa_coops_mdapi](references.md#noaa_coops_mdapi)) |
@@ -1540,19 +1632,20 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/experiment.py:84](../python/fdmr_runner/experiment.py#L84) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/experiment.py:85](../python/fdmr_runner/experiment.py#L85) | `STEP` | `900` | s: DWR's station output, 15 minutes |
 | [python/fdmr_runner/experiment.py:86](../python/fdmr_runner/experiment.py#L86) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |
-| [python/fdmr_runner/fetch.py:81](../python/fdmr_runner/fetch.py#L81) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/fetch.py:87](../python/fdmr_runner/fetch.py#L87) | `MIN_FRESH_S` | `2 * 3600` | an hourly source is not asked again within this, whatever --fresh says |
-| [python/fdmr_runner/fetch.py:88](../python/fdmr_runner/fetch.py#L88) | `ARCHIVE_EVERY_S` | `20 * 3600` | a source updated about daily is asked at most this often |
-| [python/fdmr_runner/fetch.py:89](../python/fdmr_runner/fetch.py#L89) | `OBSERVED_DAYS` | `21` | the map's and the Bay's stations: the last three weeks |
-| [python/fdmr_runner/fetch.py:90](../python/fdmr_runner/fetch.py#L90) | `TIDE_LEVEL_DAYS` | `35` | a tide gauge's levels: 30 days of tide residual, and some |
-| [python/fdmr_runner/fetch.py:91](../python/fdmr_runner/fetch.py#L91) | `SWOT_EVERY_S` | `12 * 3600` | SWOT's passes come days apart: asked at most twice a day |
-| [python/fdmr_runner/fetch.py:92](../python/fdmr_runner/fetch.py#L92) | `SWOT_DAYS` | `60` |  |
-| [python/fdmr_runner/fetch.py:93](../python/fdmr_runner/fetch.py#L93) | `LAND_DAYS` | `14` | soil moisture, rain and snowmelt: the last fortnight |
-| [python/fdmr_runner/fetch.py:94](../python/fdmr_runner/fetch.py#L94) | `VIRTUAL_DAYS` | `40` | the virtual gauges' catchments: the Delta's 28 days back and a day, and their runoff's spin-up (fdmr_runner.virtual) |
-| [python/fdmr_runner/fetch.py:95](../python/fdmr_runner/fetch.py#L95) | `OPENET_DAYS` | `60` |  |
-| [python/fdmr_runner/fetch.py:96](../python/fdmr_runner/fetch.py#L96) | `SEA_LEVEL_DAYS` | `40` |  |
-| [python/fdmr_runner/fetch.py:97](../python/fdmr_runner/fetch.py#L97) | `SEA_LEVEL_ASK_DAYS` | `10` | the server refuses a longer window over a box |
-| [python/fdmr_runner/fetch.py:98](../python/fdmr_runner/fetch.py#L98) | `NWS_OBSERVED_DAYS` | `7` | the Weather Service's observations: its last week |
+| [python/fdmr_runner/fetch.py:83](../python/fdmr_runner/fetch.py#L83) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/fetch.py:89](../python/fdmr_runner/fetch.py#L89) | `MIN_FRESH_S` | `2 * 3600` | an hourly source is not asked again within this, whatever --fresh says |
+| [python/fdmr_runner/fetch.py:90](../python/fdmr_runner/fetch.py#L90) | `ARCHIVE_EVERY_S` | `20 * 3600` | a source updated about daily is asked at most this often |
+| [python/fdmr_runner/fetch.py:91](../python/fdmr_runner/fetch.py#L91) | `OBSERVED_DAYS` | `21` | the map's and the Bay's stations: the last three weeks |
+| [python/fdmr_runner/fetch.py:92](../python/fdmr_runner/fetch.py#L92) | `TIDE_LEVEL_DAYS` | `35` | a tide gauge's levels: 30 days of tide residual, and some |
+| [python/fdmr_runner/fetch.py:93](../python/fdmr_runner/fetch.py#L93) | `SWOT_EVERY_S` | `12 * 3600` | SWOT's passes come days apart: asked at most twice a day |
+| [python/fdmr_runner/fetch.py:94](../python/fdmr_runner/fetch.py#L94) | `SWOT_DAYS` | `60` |  |
+| [python/fdmr_runner/fetch.py:95](../python/fdmr_runner/fetch.py#L95) | `LAND_DAYS` | `14` | soil moisture, rain and snowmelt: the last fortnight |
+| [python/fdmr_runner/fetch.py:96](../python/fdmr_runner/fetch.py#L96) | `VIRTUAL_DAYS` | `40` | the virtual gauges' catchments: the Delta's 28 days back and a day, and their runoff's spin-up (fdmr_runner.virtual) |
+| [python/fdmr_runner/fetch.py:97](../python/fdmr_runner/fetch.py#L97) | `OPENET_DAYS` | `60` |  |
+| [python/fdmr_runner/fetch.py:98](../python/fdmr_runner/fetch.py#L98) | `SEA_LEVEL_DAYS` | `40` |  |
+| [python/fdmr_runner/fetch.py:99](../python/fdmr_runner/fetch.py#L99) | `SEA_LEVEL_ASK_DAYS` | `10` | the server refuses a longer window over a box |
+| [python/fdmr_runner/fetch.py:100](../python/fdmr_runner/fetch.py#L100) | `NWS_OBSERVED_DAYS` | `7` | the Weather Service's observations: its last week |
+| [python/fdmr_runner/fetch.py:101](../python/fdmr_runner/fetch.py#L101) | `OFS_STATION_DAYS` | `8` | a model's levels at its stations: the network's checks look back 7 days (network_run.CHECK_DAYS) |
 | [python/fdmr_runner/fishing.py:43](../python/fdmr_runner/fishing.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/flood.py:48](../python/fdmr_runner/flood.py#L48) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_runner/flood.py:50](../python/fdmr_runner/flood.py#L50) | `STRETCH_M` | `5000.0` | m along the water a gauge's stages stand for, nearest gauge first (FDMR's choice, listed on the assumptions page) |
@@ -1595,11 +1688,12 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/network_build.py:78](../python/fdmr_runner/network_build.py#L78) | `GAP_M` | `80.0` | unsurveyed cells inside a channel up to this wide are filled between their ends, m (FDMR's choice: a few grid cells' worth of a 1 m survey's holes) |
 | [python/fdmr_runner/network_build.py:79](../python/fdmr_runner/network_build.py#L79) | `SNAP_M` | `100.0` | the run of bed nearest the line's point, if the point itself is unsurveyed, this far at most, m (FDMR's choice) |
 | [python/fdmr_runner/network_build.py:80](../python/fdmr_runner/network_build.py#L80) | `LEVELS` | `24` | rows in a section's table (FDMR's choice: rows every 0.5-1.5 m over a channel's depth) |
-| [python/fdmr_runner/network_run.py:55](../python/fdmr_runner/network_run.py#L55) | `STEP_S` | `900` | published every 15 minutes, as the Delta's network (FDMR's choice) |
-| [python/fdmr_runner/network_run.py:56](../python/fdmr_runner/network_run.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/network_run.py:57](../python/fdmr_runner/network_run.py#L57) | `DAYS_BACK` | `14` |  |
-| [python/fdmr_runner/network_run.py:60](../python/fdmr_runner/network_run.py#L60) | `CHECK_DAYS` | `7` | each run is checked against the stations over its last week (FDMR's choice: tools/validation/rhine_meuse_tidal judges fortnights) |
-| [python/fdmr_runner/network_run.py:61](../python/fdmr_runner/network_run.py#L61) | `KNUDSEN` | `1.80655` | salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, [wooster1969](references.md#wooster1969)) |
+| [python/fdmr_runner/network_run.py:57](../python/fdmr_runner/network_run.py#L57) | `STEP_S` | `900` | published every 15 minutes, as the Delta's network (FDMR's choice) |
+| [python/fdmr_runner/network_run.py:58](../python/fdmr_runner/network_run.py#L58) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/network_run.py:59](../python/fdmr_runner/network_run.py#L59) | `DAYS_BACK` | `14` |  |
+| [python/fdmr_runner/network_run.py:62](../python/fdmr_runner/network_run.py#L62) | `CHECK_DAYS` | `7` | each run is checked against the stations over its last week (FDMR's choice: tools/validation/rhine_meuse_tidal judges fortnights) |
+| [python/fdmr_runner/network_run.py:63](../python/fdmr_runner/network_run.py#L63) | `KNUDSEN` | `1.80655` | salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, [wooster1969](references.md#wooster1969)) |
+| [python/fdmr_runner/network_run.py:79](../python/fdmr_runner/network_run.py#L79) | `BESIDE_GAP_S` | `1800` | a reading is scored beside another model only where that model's levels lie at most this far apart round it |
 | [python/fdmr_runner/nightly.py:46](../python/fdmr_runner/nightly.py#L46) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/nightly.py:47](../python/fdmr_runner/nightly.py#L47) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
 | [python/fdmr_runner/nightly.py:48](../python/fdmr_runner/nightly.py#L48) | `TAIL_LINES` | `60` | each step's last lines of output kept in the log: enough for every check's result (FDMR's choice) |
@@ -1787,6 +1881,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/nhd.py:82](../python/fdmr_adapters/nhd.py#L82) | `PAGE` | `1000` | features a query asks for at once (the service's maxRecordCount is 2000, read 30 Nov 2026) |
 | [python/fdmr_adapters/nhdplus.py:17](../python/fdmr_adapters/nhdplus.py#L17) | `BATCH` | `80` | COMIDs per request: the filter goes in the URL |
 | [python/fdmr_adapters/noaa_ofs.py:48](../python/fdmr_adapters/noaa_ofs.py#L48) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_adapters/noaa_ofs_stations.py:41](../python/fdmr_adapters/noaa_ofs_stations.py#L41) | `NOWCAST_S` | `6 * 3600` | a cycle's nowcast reaches back 6 hours ([noaa_sscofs](references.md#noaa_sscofs)) |
 | [python/fdmr_adapters/noaa_tides.py:39](../python/fdmr_adapters/noaa_tides.py#L39) | `CHUNK_DAYS` | `30` | the API serves 15-minute predictions, and 6-minute readings, a month at a time |
 | [python/fdmr_adapters/nwps.py:26](../python/fdmr_adapters/nwps.py#L26) | `MISSING` | `-9999` |  |
 | [python/fdmr_adapters/nwps.py:104](../python/fdmr_adapters/nwps.py#L104) | `CFS` | `0.028316846592` |  |

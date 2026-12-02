@@ -20,7 +20,7 @@
 #   the floodplain above each channel's `top` (the sections rise as walls);
 # - a levee narrower than `bank_m` does not end a section: low diked ground just
 #   behind it is counted as channel where the transect reaches it. A water mask
-#   (NHD's area polygons) is the remedy, for stage 2;
+#   (NHD's area polygons) is the remedy (#218);
 # - the ungauged rivers (the Washougal, the Kalama, the Clatskanie, the
 #   Elochoman, Grays River, the Youngs and the Lewis and Clark), and the
 #   Columbia Slough and Government Island's channels.
@@ -43,7 +43,7 @@ theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
 # over unchanged as the held-out test of a value fitted elsewhere (#194: each
 # region the others' test). Kärnä et al. 2015's best bed roughness for this
 # estuary, z0 = 1e-4 m (ref:karna2015, Table 2), gives about 0.018 by the log
-# law over 10 m of water: the comparison is stage 2's first question.
+# law over 10 m of water. Which value to test here is #201.
 manning = 0.038
 
 # Junctions (lon, lat): where the channels meet, each on NHD's flowlines (where
@@ -184,23 +184,29 @@ to = "st-helens"
 half_m = 1000
 
 # The network's check stations (fdmr_runner.network_run station_checks): NOAA's
-# on NAVD88, each placed on its channel's nearest point.
+# on NAVD88, each placed on its channel's nearest point. `beside`: NOAA's own
+# model at the same place (SSCOFS, region.toml), scored against the same
+# readings over the same hours.
 [[stations]]
 site = "9439040"
 lon = -123.7683
 lat = 46.2073
+beside = [{ name = "SSCOFS", source = "noaa-ofs-stations", site = "sscofs:asto" }]
 
 [[stations]]
 site = "9440569"
 lon = -123.4565
 lat = 46.2703
+beside = [{ name = "SSCOFS", source = "noaa-ofs-stations", site = "sscofs:skam" }]
 
 [[stations]]
 site = "9440357"
 lon = -122.8367
 lat = 45.9867
+beside = [{ name = "SSCOFS", source = "noaa-ofs-stations", site = "sscofs:temc" }]
 
 [[stations]]
 site = "9439201"
 lon = -122.7970
 lat = 45.8650
+beside = [{ name = "SSCOFS", source = "noaa-ofs-stations", site = "sscofs:sthe" }]

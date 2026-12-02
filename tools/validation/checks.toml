@@ -83,6 +83,32 @@ run = "as rhine-tidal-levels, with --chloride"
 results = "tools/validation/rhine_meuse_tidal/README.md"
 render = "notes"
 
+# ---- Columbia ---------------------------------------------------------------
+
+[[check]]
+id = "columbia-station-checks"
+region = "columbia"
+kind = "tidal network"
+quantity = "water level at Astoria (Tongue Point), Skamokawa, TEMCO Kalama and St Helens: RMSE, bias, tidal range ratio; beside it NOAA's SSCOFS at the same stations, scored on the same readings with each series' own mean taken off"
+data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
+held_out = "yes: the network's one Manning's n (0.038) is the Rhine-Meuse's as it stood until 1 Dec 2026 (0.026 there since; which to test is #201), not fitted here, and none of these four stations drives it (its sea is Cape Disappointment). SSCOFS is run as NOAA calibrated it"
+period = "the last 7 days, each cycle"
+run = "each cycle (fdmr_runner.network_run station_checks); snapshot by tools/validation/snapshot.py on the runner"
+results = "tools/validation/snapshots/columbia.json"
+render = "stations"
+
+[[check]]
+id = "columbia-first-checks"
+region = "columbia"
+kind = "tidal network"
+quantity = "water level at the same four stations, the first runs (RMSE, mean error, tidal range ratio), the second beside SSCOFS"
+data = "as columbia-station-checks"
+held_out = "yes, as columbia-station-checks"
+period = "the weeks to 1 Dec 2026 08:15 and 23:30 UTC, run by hand on a store of the region's own"
+run = "docs/regions/columbia.md, \"One cycle by hand on the runner\""
+results = "docs/regions/columbia.md"
+render = "notes"
+
 # ---- Validation rivers (no published map) --------------------------------
 
 [[check]]
