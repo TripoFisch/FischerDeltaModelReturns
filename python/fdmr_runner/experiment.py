@@ -340,6 +340,35 @@ def tracer_run(cfg: dict, exp: dict, s: study.RunSettings, run_dir: Path, start:
     return out
 
 
+def station_problems(exp: dict, g, qual_main: Path) -> list[str]:
+    """--check's look at each station in the run's grid `g` (qual_driver.Grid):
+    a channel station's channel must be there and join the `nodes` it was
+    placed by (DWR renumbers and splits channels between grids: in the 2020
+    grid channel 432 at Emmaton ends at a new node), a reservoir station's
+    reservoir must be there, and any other EC station must be one of QUAL's
+    output stations in `qual_main`, which DWR keeps at the same place in
+    every grid."""
+    from fdmr_plugins.dsm2 import qual_driver
+
+    problems = []
+    for st in exp.get("station", []):
+        if st.get("channel"):
+            if st["channel"] not in g.channel_ids:
+                problems.append(f"station {st['name']}: no channel {st['channel']}")
+            elif st.get("nodes"):
+                c = g.channel_ids.index(st["channel"])
+                have = [g.node_ids[g.net.up[c]], g.node_ids[g.net.down[c]]]
+                if have != list(st["nodes"]):
+                    problems.append(f"station {st['name']}: channel {st['channel']} joins nodes {have}, not {st['nodes']}")
+        elif st.get("reservoir"):
+            if st["reservoir"].lower() not in g.pool_names:
+                problems.append(f"station {st['name']}: no reservoir {st['reservoir']}")
+        elif st["quantity"] == "ec":
+            if not qual_driver.stations_from(qual_main, g, [st.get("output", st["name"])]):
+                problems.append(f"station {st['name']}: not one of QUAL's output stations")
+    return problems
+
+
 def preflight(cfg: dict, exp: dict, s: study.RunSettings, run_dir: Path, start: int, summary: dict,
               report: dict) -> dict:
     """--check: HYDRO (or our solver) over the run's first two days, then every
@@ -360,22 +389,7 @@ def preflight(cfg: dict, exp: dict, s: study.RunSettings, run_dir: Path, start: 
         return {}
     report["hydro"] = "ran two days"
     g = qual_driver.grid(output.tidefile(run_dir))
-    problems = []
-    for st in exp.get("station", []):
-        if st.get("channel"):
-            if st["channel"] not in g.channel_ids:
-                problems.append(f"station {st['name']}: no channel {st['channel']}")
-            elif st.get("nodes"):
-                c = g.channel_ids.index(st["channel"])
-                have = [g.node_ids[g.net.up[c]], g.node_ids[g.net.down[c]]]
-                if have != list(st["nodes"]):
-                    problems.append(f"station {st['name']}: channel {st['channel']} joins nodes {have}, not {st['nodes']}")
-        elif st.get("reservoir"):
-            if st["reservoir"].lower() not in g.pool_names:
-                problems.append(f"station {st['name']}: no reservoir {st['reservoir']}")
-        elif st["quantity"] == "ec":
-            if not qual_driver.stations_from(run_dir / "qual_ec.inp", g, [st.get("output", st["name"])]):
-                problems.append(f"station {st['name']}: not one of QUAL's output stations")
+    problems = station_problems(exp, g, run_dir / "qual_ec.inp")
     _, secs = releases_of(exp)
     from fdmr_plugins.dsm2 import history
 
