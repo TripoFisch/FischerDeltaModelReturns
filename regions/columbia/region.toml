@@ -3,8 +3,8 @@
 # of 1 Dec 2026, as the others' held-out test. Data only. Its data inventory
 # and design: docs/regions/columbia.md.
 #
-# Built 30 Nov and 1 Dec 2026, run by hand, not yet in the live cycles (its
-# [schedule] below is commented out). One river reach, the Willamette from Salem to Willamette Falls, and the tidal
+# Built 30 Nov and 1 Dec 2026; live in the runner's cycles since 2 Dec 2026
+# (the owner's go-ahead; [schedule] below). One river reach, the Willamette from Salem to Willamette Falls, and the tidal
 # water below Bonneville and the falls as one network on our own solver, built
 # from open data (tidal.toml, tidal.json; fdmr_plugins.open_network), as the
 # Rhine-Meuse's is. NOAA's own model of this water, SSCOFS (ref:noaa_sscofs;
@@ -264,9 +264,9 @@ words = [
 ]
 
 # The region's own cycle times (fdmr_runner.schedule; runner/README.md "What
-# runs"), UTC: left commented out, since a [schedule] is what makes
-# runner/schedule/install.sh give the region timers, so uncommenting it puts
-# the region live. Proposed (docs/regions/columbia.md, "Its timetable"); checked against
+# runs"), UTC. A [schedule] is what makes
+# runner/schedule/install.sh give the region timers. Live since 2 Dec 2026, on
+# the owner's go-ahead (docs/regions/columbia.md, "Its timetable"); checked against
 # the other regions' on 1 Dec 2026 with `python -m fdmr_runner.schedule check`
 # (no two regions start within 5 minutes):
 # - hourly at :35, 15 minutes from the Bay-Delta's :20 and the Rhine-Meuse's
@@ -279,6 +279,6 @@ words = [
 # after each SSCOFS cycle (03, 09, 15 and 21 UTC) lands on NOAA's bucket, about
 # 3 h 25 min later (ref:noaa_sscofs), and after the Bay-Delta's 6-hourly cycle
 # (00, 06, 12, 18:20 to about :42), with hourly skipping those hours too.
-# [schedule]
-# hourly = { minute = 35, skip_hours = [9] }
-# nightly = { minute = 35, hours = [9] }
+[schedule]
+hourly = { minute = 35, skip_hours = [9] }
+nightly = { minute = 35, hours = [9] }

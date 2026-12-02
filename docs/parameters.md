@@ -106,6 +106,11 @@ Every number the model is set with: in each region's settings and among the mode
 | [178](../regions/columbia/region.toml#L178) | `stations[8]`<br>`cycles` | `[3, 9, 15, 21]` |  |
 | | **`stations[9]`** | | See the note on `stations[1]`. |
 | [185](../regions/columbia/region.toml#L185) | `stations[9]`<br>`cycles` | `[3, 9, 15, 21]` |  |
+| | **`schedule`** | | The region's own cycle times (fdmr_runner.schedule; runner/README.md "What runs"), UTC. A [schedule] is what makes runner/schedule/install.sh give the region timers. Live since 2 Dec 2026, on the owner's go-ahead (docs/regions/columbia.md, "Its timetable"); checked against the other regions' on 1 Dec 2026 with `python -m fdmr_runner.schedule check` (no two regions start within 5 minutes): - hourly at :35, 15 minutes from the Bay-Delta's :20 and the Rhine-Meuse's :50 (about a minute: fetch, with SSCOFS's newest station file; our solver; publish); - nightly at 09:35, 01:35 Pacific Standard Time, after the region's own midnight and the Bay-Delta's nightly at 08:05; hourly skips 09, which it covers. No delta cycle: SSCOFS's station levels come with the hourly fetch. Reading its fields (#215) would add one at 01, 07, 13 and 19:35, the first free start after each SSCOFS cycle (03, 09, 15 and 21 UTC) lands on NOAA's bucket, about 3 h 25 min later ([noaa_sscofs](references.md#noaa_sscofs)), and after the Bay-Delta's 6-hourly cycle (00, 06, 12, 18:20 to about :42), with hourly skipping those hours too. |
+| [283](../regions/columbia/region.toml#L283) | `schedule`<br>`hourly.minute` | `35` |  |
+| [283](../regions/columbia/region.toml#L283) | `schedule`<br>`hourly.skip_hours` | `[9]` |  |
+| [284](../regions/columbia/region.toml#L284) | `schedule`<br>`nightly.minute` | `35` |  |
+| [284](../regions/columbia/region.toml#L284) | `schedule`<br>`nightly.hours` | `[9]` |  |
 
 ### tidal.toml
 

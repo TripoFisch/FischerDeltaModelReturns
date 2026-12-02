@@ -264,7 +264,7 @@ With SSCOFS's stations (1 Dec 2026, 23:30-23:50 UTC, the same box, `fdmr_runner.
 
 ### Its timetable
 
-Since 1 Dec 2026 each region runs its own cycles at its own times (`fdmr_runner.schedule`; `runner/README.md`, "What runs"). A region's `[schedule]` in `region.toml` sets them, in UTC. No two regions may start within 5 minutes of each other, and all still share the cycle lock. The Columbia's `[schedule]` is written in `region.toml` but **left commented out**: a `[schedule]` is what makes `runner/schedule/install.sh` give a region its timers, so uncommenting it puts the region live. Proposed:
+Since 1 Dec 2026 each region runs its own cycles at its own times (`fdmr_runner.schedule`; `runner/README.md`, "What runs"). A region's `[schedule]` in `region.toml` sets them, in UTC. No two regions may start within 5 minutes of each other, and all still share the cycle lock. The Columbia's `[schedule]` in `region.toml` is live since 2 Dec 2026, on the owner's go-ahead (a `[schedule]` is what makes `runner/schedule/install.sh` give a region its timers):
 
 | Cycle | When (UTC) | What it does here | Time |
 |---|---|---|---|
@@ -362,7 +362,7 @@ Still Delta- or Rhine-shaped, found here and left for #180:
 
 ### One cycle by hand on the runner
 
-The region has no `[schedule]`, so no timer runs it and `cycle.sh` given no region leaves it out. `cycle.sh hourly:columbia` would run it, but it would publish beside the live regions and fill the shared store. One cycle by hand runs the hourly cycle's own steps (`runner/schedule/cycle.sh`) for it alone:
+Before the region went live (2 Dec 2026) it had no `[schedule]`, so no timer ran it. This is how its first cycle was run by hand, apart from the live regions, and still the way to try a change to it without publishing:
 
 - under the cycle's lock, so it never overlaps the live cycles;
 - into a scratch folder with a store of its own, so nothing is published beside the live regions and the shared store gains nothing;
