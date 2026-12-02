@@ -34,7 +34,7 @@
     },
     {
      "file": "python/fdmr_runner/delta.py",
-     "line": 187,
+     "line": 189,
      "text": "how += f\"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)\""
     },
     {
@@ -49,7 +49,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 730,
+     "line": 804,
      "text": "Jaffe (2015, ref:achete2015, section 3.1 and table 1),"
     },
     {
@@ -903,7 +903,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 604,
+     "line": 678,
      "text": "ref:brown1987qual2e)."
     }
    ]
@@ -950,7 +950,7 @@
     },
     {
      "file": "python/fdmr_plugins/transport/__init__.py",
-     "line": 202,
+     "line": 203,
      "text": "\"\"\"One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as"
     },
     {
@@ -1427,12 +1427,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 771,
+     "line": 845,
      "text": "DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov"
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 783,
+     "line": 857,
      "text": "DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above)."
     }
    ]
@@ -2862,7 +2862,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 542,
+     "line": 616,
      "text": "`cells`, its 50 m bins, ref:dwr2020littlefranks), and McCormack-Williamson"
     }
    ]
@@ -5358,7 +5358,7 @@
     },
     {
      "file": "python/fdmr_runner/delta.py",
-     "line": 328,
+     "line": 330,
      "text": "Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily"
     },
     {
@@ -6838,6 +6838,30 @@
    ]
   },
   {
+   "key": "lai2021assim",
+   "authors": "Lai, Z., Gan, J., Liu, Y., Liu, H., Xie, J., and Zhu, J.",
+   "year": 2021,
+   "title": "Assimilating In Situ and Remote Sensing Observations in a Highly Variable Estuary-Shelf Model",
+   "kind": "paper",
+   "in": "Journal of Atmospheric and Oceanic Technology 38(3), 459-479",
+   "doi": "10.1175/JTECH-D-20-0084.1",
+   "note": "Assimilating gauges and remote sensing into an estuary-shelf model: the case for starting the salinity forecast from the gauges (#192). Issue #192 gave its year as 2020; Crossref's record says 2021.",
+   "checked": "Crossref record of the DOI, 1 Dec 2026",
+   "citation": "Lai, Z., Gan, J., Liu, Y., Liu, H., Xie, J., and Zhu, J. (2021). Assimilating In Situ and Remote Sensing Observations in a Highly Variable Estuary-Shelf Model. Journal of Atmospheric and Oceanic Technology 38(3), 459-479. https://doi.org/10.1175/JTECH-D-20-0084.1",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 842,
+     "text": "\"(fdmr_plugins.transport.assimilate, #192; data assimilation in estuary forecasting, ref:lai2021assim), \""
+    },
+    {
+     "file": "python/fdmr_plugins/transport/assimilate.py",
+     "line": 7,
+     "text": "highly variable estuary-shelf model, Lai et al. 2021, ref:lai2021assim)."
+    }
+   ]
+  },
+  {
    "key": "large1981",
    "authors": "Large, W. G., and Pond, S.",
    "year": 1981,
@@ -7218,6 +7242,25 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 773,
      "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
+    }
+   ]
+  },
+  {
+   "key": "matsuzaki2022",
+   "authors": "Matsuzaki, Y., and Inoue, T.",
+   "year": 2022,
+   "title": "Perturbation of Boundary Conditions to Create Appropriate Ensembles for Regional Data Assimilation in Coastal Estuary Modeling",
+   "kind": "paper",
+   "in": "Journal of Geophysical Research: Oceans 127(4), e2021JC017911",
+   "doi": "10.1029/2021JC017911",
+   "note": "Perturbing the boundary conditions to keep an ensemble spread for data assimilation in a coastal estuary: the step after fixed-covariance optimal interpolation (#192).",
+   "checked": "Crossref record of the DOI, 1 Dec 2026",
+   "citation": "Matsuzaki, Y., and Inoue, T. (2022). Perturbation of Boundary Conditions to Create Appropriate Ensembles for Regional Data Assimilation in Coastal Estuary Modeling. Journal of Geophysical Research: Oceans 127(4), e2021JC017911. https://doi.org/10.1029/2021JC017911",
+   "used": [
+    {
+     "file": "python/fdmr_plugins/transport/assimilate.py",
+     "line": 10,
+     "text": "boundaries (Matsuzaki and Inoue 2022, ref:matsuzaki2022), is the step after"
     }
    ]
   },
@@ -9775,7 +9818,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 535,
+     "line": 609,
      "text": "hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)"
     },
     {
@@ -9932,7 +9975,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 737,
+     "line": 811,
      "text": "in Partheniades' form (ref:partheniades1965)"
     },
     {
@@ -10914,7 +10957,7 @@
     },
     {
      "file": "python/fdmr_plugins/transport/__init__.py",
-     "line": 203,
+     "line": 204,
      "text": "Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell"
     },
     {
@@ -10972,7 +11015,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 753,
+     "line": 827,
      "text": "(ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa"
     }
    ]
@@ -11784,12 +11827,12 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 528,
+     "line": 602,
      "text": "2026; ref:nhd)."
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 536,
+     "line": 610,
      "text": "or the NHD waterbody holding a point (ref:nhd). The tool prints each one's"
     },
     {
@@ -13584,7 +13627,7 @@
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
-     "line": 766,
+     "line": 840,
      "text": "Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section"
     }
    ]

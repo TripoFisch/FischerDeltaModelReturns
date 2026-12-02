@@ -81,6 +81,8 @@ def feeds(region_dir: Path) -> list[dict]:
         *cfg.get("temperature", {}).get("water", []), *cfg.get("temp_checks", []),
         *cfg.get("sediment", {}).get("water", []), *cfg.get("sediment_checks", []),
         *[{**f, "parameter": f["mean_with"]} for f in cfg.get("sediment", {}).get("water", []) if f.get("mean_with")],
+        # The gauges a forecast starts from, and those held out to judge it, once it does (#192).
+        *(a.get("stations", []) + a.get("held_out", []) if (a := cfg.get("assimilation", {})).get("use") else []),
     ]
 
 

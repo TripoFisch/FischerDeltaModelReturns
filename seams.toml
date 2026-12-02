@@ -159,10 +159,12 @@ allowed = [
     "python/fdmr_runner/delta.py",
     "python/fdmr_runner/shadow.py",
     "python/fdmr_runner/experiment.py",
-    # Engine code still shaped by DSM2 (3.0: #208, #211): the what-ifs,
+    # Engine code still shaped by DSM2 (3.0: #208, #211): the what-ifs, their emulator, the assimilation check,
     # the nightly hindcast, the fetch of its inputs, and the reaches and layers
     # that read its grid.
     "python/fdmr_runner/whatif.py",
+    "python/fdmr_runner/emulator.py",
+    "python/fdmr_runner/assimilation.py",
     "python/fdmr_runner/hindcast.py",
     "python/fdmr_runner/nightly.py",
     "python/fdmr_runner/fetch.py",

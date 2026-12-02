@@ -266,7 +266,8 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
         scheme: str = "tvd-van-leer", every: int = 3, progress=None, land: str = "prescribed",
         stores: dict[int, float] | None = None, drains: list | None = None,
         sources: dict[int, float] | None = None, store_start: dict[int, float] | None = None,
-        fields: list | None = None, variance: bool = False, tally=None):
+        fields: list | None = None, variance: bool = False, tally=None, start: Transport | None = None,
+        assimilate=None):
     """Carry the substance from record `first` to `last` of `water`, a
     tidefile (HYDRO's or our solver's) or our solver's own water
     (`fdmr_plugins.transport.state.State`, with `solver_grid`), sampling each
@@ -288,7 +289,14 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
     (`Transport.channel_mixing`; its totals go in the mass check). `tally`:
     called after each record's step as tally(record, block, end flows m3/s
     (channels, 2), external flows m3/s), to count where the substance went
-    (`history.Fluxes`, #169). Returns
+    (`history.Fluxes`, #169). `start`: a block to carry on from at record
+    `first` in place of a new one (`fdmr_plugins.transport.assimilate.snapshot`
+    of a run before, say: a forecast from a past moment); only with the
+    "prescribed" land, whose drains carry no state of their own.
+    `assimilate`: called after each record's step, and its tally, as
+    assimilate(record, block), before the record is sampled
+    (`fdmr_plugins.transport.assimilate.Assimilation`, #192); what its
+    analyses add is counted apart in the mass check (`assimilated`). Returns
     (record numbers sampled, (samples, stations) concentrations, the block, a
     mass check)."""
     from fdmr_plugins.transport.land import SaltBalance, SoilStore, parse_law
@@ -296,6 +304,8 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
     land, own = parse_law(land)
     if own and sources is None:
         raise ValueError("the land's own salt needs each land unit's sources (fdmr_plugins.transport.land.load_sources)")
+    if start is not None and land != "prescribed":
+        raise ValueError("a run carried on from a block before needs the prescribed land: the drains' laws keep state of their own")
     if land == "soil-store" and not stores:
         raise ValueError("the soil-store law needs each land unit's store (the region's land.toml and land_units.json)")
     net = g.net
@@ -326,9 +336,12 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
     for n, s in src.boundary.items():
         bound[:, n] = s[: last + 1]
     with _records(water, g) as read:
-        _, v0, pv0, _, _ = read(first, first + 1)
-        tr = Transport(net, v0[0], pv0[0], conc0, scheme, variance=variance)
-        m_start = tr.mass()
+        if start is None:
+            _, v0, pv0, _, _ = read(first, first + 1)
+            tr = Transport(net, v0[0], pv0[0], conc0, scheme, variance=variance)
+        else:
+            tr = start
+        m_start, inn0, out0, added0 = tr.mass(), tr.inn, tr.out, tr.added
         rec, out = [], []
         k = first + 1
         while k <= last:
@@ -358,6 +371,8 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
                 tr.step(w)
                 if tally is not None:
                     tally(r, tr, fl[i], qx[i])
+                if assimilate is not None:
+                    assimilate(r, tr)
                 if (r - first) % every == 0:
                     rec.append(r)
                     out.append([tr.cp[s[2]] if s[1] == "pool" else tr.at(s[1], s[2]) for s in stations])
@@ -370,8 +385,11 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
             if progress is not None:
                 progress(b - 1)
             k = b
-    check = {"mass_start": m_start, "mass_end": tr.mass(), "in": tr.inn, "out": tr.out,
-             "unaccounted": tr.mass() - m_start - tr.inn + tr.out, "substeps_most": tr.substeps}
+    inn, out_, added = tr.inn - inn0, tr.out - out0, tr.added - added0
+    check = {"mass_start": m_start, "mass_end": tr.mass(), "in": inn, "out": out_,
+             "unaccounted": tr.mass() - m_start - inn + out_ - added, "substeps_most": tr.substeps}
+    if assimilate is not None or added:
+        check["assimilated"] = added
     if variance:
         check.update({"mixing_scheme": float(tr.mix_scheme.sum()), "mixing_dispersion": float(tr.mix_dispersion.sum()),
                       "mixing_junctions": float(tr.mix_junction.sum())})
@@ -443,7 +461,7 @@ def write_output(path: Path, t_first: int, step: int, fields: list, variable: st
 
 def on_shadow(tidefile: Path, first: int, net, run_, e: np.ndarray, points, pool_sizes: list[int] | None,
               qual_main: Path, out: Path, tool, step: int = 900, cell_length: float = CELL_LENGTH,
-              scheme: str = "tvd-van-leer") -> dict:
+              scheme: str = "tvd-van-leer", assimilate=None) -> dict:
     """Our block's EC for a shadow run (fdmr_runner.shadow, #120, #172): on
     HYDRO's water in `tidefile` up to its record `first`, then on our solver's
     own (the shadow's network and run from `network.read(tidefile, first, ...)`
@@ -451,8 +469,11 @@ def on_shadow(tidefile: Path, first: int, net, run_, e: np.ndarray, points, pool
     no tidefile of ours; from QUAL's start with QUAL's own inputs
     (`qual_main`, the run's qual_ec.inp). Written to `out` every `step` s as
     QUAL writes its output (`write_output`), for the published `ec` and
-    `salinity` in place of QUAL's on our flows. Returns the mass check, with
-    `records` and `start` (UTC) of what was written."""
+    `salinity` in place of QUAL's on our flows. `assimilate`: the forecast
+    started from the gauges (`run`'s, #192; `fdmr_runner.assimilation.for_run`
+    builds it on this grid, `grid(tidefile, cell_length)`). Returns the mass
+    check, with `records` and `start` (UTC) of what was written, and each
+    analysis's gauges (`assimilation`)."""
     from fdmr_plugins.transport import state
 
     g = grid(tidefile, cell_length)
@@ -463,6 +484,7 @@ def on_shadow(tidefile: Path, first: int, net, run_, e: np.ndarray, points, pool
     t_q, c0 = qual_start(qual_main)
     got: list = []
     rec, _, _, check = run(Joined(tidefile, water, first), src, g, record_of(g, t_q), last, [], c0,
-                           scheme=scheme, every=step // g.dt, fields=got)
+                           scheme=scheme, every=step // g.dt, fields=got, assimilate=assimilate)
     write_output(out, g.t0 + int(rec[0]) * g.dt, step, got)
-    return {**check, "records": len(got), "start": g.t0 + int(rec[0]) * g.dt}
+    more = {"assimilation": assimilate.log} if assimilate is not None else {}
+    return {**check, "records": len(got), "start": g.t0 + int(rec[0]) * g.dt, **more}
