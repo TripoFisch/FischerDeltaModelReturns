@@ -1534,7 +1534,7 @@ Checked: ScienceBase record and its CSV read, 1 Dec 2026
 
 Used in:
 
-- `tools/validation/history/README.md:111`: USGS Polaris's salinity at 1 m** from Martinez to Rio Vista, on ten cruises over the run, among them 27 September, 10 November and 8 December 1977, and 4 January and 16 February 1978 (ref:cloern2016wq
+- `tools/validation/history/README.md:112`: USGS Polaris's salinity at 1 m** from Martinez to Rio Vista, on ten cruises over the run, among them 27 September, 10 November and 8 December 1977, and 4 January and 16 February 1978 (ref:cloern2016wq
 - `tools/validation/history/prepare_1977.py:37`: USGS R/V Polaris's salinity at 1 m on its cruises (ref:cloern2016wq), at
 - `tools/validation/history/prepare_1977.py:410`: "salinity at 1 m (psu, ref:cloern2016wq). Written by tools/validation/history/prepare_1977.py.\n")
 
@@ -2914,7 +2914,7 @@ Used in:
 
 - `tools/validation/history/README.md:84`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
 - `tools/validation/history/README.md:103`: Not the tide or the rivers.** Our solver over 1 April to 12 June, built locally, kept the south Delta's daily highs and lows within about 0.5 ft of DWR's recovered gauge records (ref:lee2025levels): i
-- `tools/validation/history/README.md:112`: The daily highest and lowest water** at Collinsville, Antioch and Rio Vista (ref:lee2025levels). Benicia is listed too, but the boundary's tide is fitted to it.
+- `tools/validation/history/README.md:113`: The daily highest and lowest water** at Collinsville, Antioch and Rio Vista (ref:lee2025levels). Benicia is listed too, but the boundary's tide is fitted to it.
 - `tools/validation/history/prepare_1977.py:25`: recovered gauge record, ref:lee2025levels; 1.4 km from DSM2's boundary),
 - `tools/validation/history/prepare_1977.py:41`: gauge records (ref:lee2025levels), PST, NAVD88.
 - `tools/validation/history/prepare_1977.py:233`: """Each station's daily highest and lowest water over the tables' span (m NAVD88, PST; ref:lee2025levels)."""
