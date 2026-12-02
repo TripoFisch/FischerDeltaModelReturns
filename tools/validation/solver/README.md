@@ -565,8 +565,15 @@ The one table that is not exact is `virtual_xsect`. About 10% of its 243,915 row
 
 **To check on the runner: QUAL on both layouts.** The issue's test is QUAL on HYDRO's layout against QUAL on ours, on the same records. Run it on a live run folder whose flows HYDRO made (every live run today: `flows = "hydro"`). It writes HYDRO's first 3 days twice into WORK, once in each layout, and runs QUAL's salinity on each over the last 2 of them (estimated: a few minutes in all, well under 1 GB). It prints the layout's differences, then `PASSED` if QUAL's EC is the same to the bit at every station and in its HDF5 output.
 
+**Run on the runner, 1 December 2026,** on the live run 20261202T0023Z (`flows = "hydro"`), as unit `fdmr-layout144` from main at 0e5d66d. Its json and log are in the coordinator's notes (`notes/144-layout`).
+- **The layout.** It was written from the driver in 1.4 s. 40 of its 41 tables matched HYDRO's byte for byte, and so did every attribute except the creation date. The one table that did not match was `virtual_xsect`, off in the last bit as on the sample: 23,304 rows of area, at most 5.8 × 10⁻¹¹ ft² (#220).
+- **QUAL.** All 179 EC stations were the same to the bit on both layouts, 191 quarter hours each; the largest difference was 0 µS/cm. 19 of the 24 datasets in QUAL's `qual_ec.h5` matched byte for byte.
+- **Printed `FAILED`.** The 5 datasets that did not match were `input/envvar`, `input/io_file`, `input/output_channel`, `input/scalar` and `input/tidefile`. These are QUAL's echo of its own inputs, and the two QUAL folders differ in their paths by construction (`study.qual_copy`): each folder has its own STUDYDIR, TEMPDIR and `temp_dir`, its own tidefile (`hydro_layout.h5` or `our_layout.h5`), and its own output files under its STUDYDIR. Nothing else differs between the two folders' inputs, and those five tables are exactly the ones that hold those paths.
+- **The check now allows for it.** An `input/*` echo that differs as stored is compared again, with each folder's tidefile and folder paths put back to the same placeholders, field by field and to the bit. If it then matches, it counts as the same and is listed under `same_but_paths` with the fields that held the paths. Anything else that differs still fails the check.
+- **Rerun: `PASSED`.** The coordinator reran the check from `claude/tidefile-144b` on the same run, 20261202T0023Z, the same day. The layout was the same as before: 40 tables matched, and `virtual_xsect` did not (#220). All 179 of 179 EC stations matched to the bit. In `qual_ec.h5`, 19 datasets matched as stored, 5 matched except for paths and none differed. The 5 were `input/envvar` (value), `input/io_file` (file), `input/output_channel` (file), `input/scalar` (value) and `input/tidefile` (file). The check took 4.8 s, with memory peaking at 879 MB. So QUAL on our layout is QUAL on HYDRO's layout, to the bit.
+
 ```sh
-cd /tmp && rm -rf fdmr-144 && git clone -q --branch claude/tidefile-144 --depth 1 \
+cd /tmp && rm -rf fdmr-144 && git clone -q --branch main --depth 1 \
     https://github.com/TripoFisch/FischerDeltaModelReturns.git fdmr-144 && cd fdmr-144/python
 RUN=/srv/fdmr-data/delta/sf-bay-delta/runs/<latest live run folder>
 PYTHONPATH=/tmp/fdmr-144/python flock -w 3000 /srv/fdmr-data/.experiment.lock nice -n 15 \

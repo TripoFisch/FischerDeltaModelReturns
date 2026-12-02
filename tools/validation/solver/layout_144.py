@@ -13,7 +13,9 @@ qual_ec.inp and HYDRO's tidefile), in WORK:
    on HYDRO's own records in HYDRO's layout (copied from its tidefile), and
    on the same records in our layout. Both tidefiles are written by
    `tidefile.write`, so they differ in their layout only. Expected: QUAL's
-   output the same to the bit, at every EC station and in its HDF5 output.
+   output the same to the bit, at every EC station and in its HDF5 output,
+   its echo of its inputs (input/*) once each folder's own paths are put
+   aside (`compare_outputs`).
 
 usage (on the runner, holding the experiment lock):
   flock -w 3000 /srv/fdmr-data/.experiment.lock nice -n 15 \\
@@ -84,8 +86,31 @@ def compare_layouts(a_path: Path, b_path: Path) -> dict:
     return out
 
 
-def compare_outputs(a: Path, b: Path) -> dict:
-    """QUAL's HDF5 output in two folders, every dataset compared as stored."""
+def _without_paths(rows: list, paths: list[tuple[str, str]]) -> list:
+    """An input echo's rows, each string field with the folder's own paths
+    (`paths`, (path, placeholder), longest first) replaced and its padding
+    stripped; numbers as their exact bits."""
+    subs = [(v.encode(), t.encode()) for p, t in paths for v in dict.fromkeys((p, p.lower()))]
+
+    def one(v):
+        if isinstance(v, bytes):
+            for p, t in subs:
+                v = v.replace(p, t)
+            return v.rstrip(b"\0 ")
+        if isinstance(v, float):
+            return v.hex()
+        return v
+
+    return [tuple(one(v) for v in (r if isinstance(r, tuple) else (r,))) for r in rows]
+
+
+def compare_outputs(a: Path, b: Path, paths_a: list[tuple[str, str]], paths_b: list[tuple[str, str]]) -> dict:
+    """QUAL's HDF5 output in two folders, every dataset compared as stored.
+    QUAL's echo of its inputs (input/*) holds each folder's own paths (its
+    STUDYDIR and TEMPDIR, its temp_dir, its tidefile, its output files): an
+    echo that differs as stored is compared again with each folder's paths
+    (`paths_a`, `paths_b`) put back to the same placeholders, and counts as
+    the same if then it is, field by field, to the bit."""
     import h5py
 
     res = {}
@@ -93,17 +118,25 @@ def compare_outputs(a: Path, b: Path) -> dict:
         fb = b / "output" / fa.name
         if not fb.exists():
             continue
-        same, differ = 0, []
+        same, differ, by_path = 0, [], {}
         with h5py.File(fa, "r") as x, h5py.File(fb, "r") as y:
             def visit(name, obj):
                 nonlocal same
-                if isinstance(obj, h5py.Dataset) and name in y:
-                    if obj[()].tobytes() == y[name][()].tobytes():
-                        same += 1
-                    else:
-                        differ.append(name)
+                if not isinstance(obj, h5py.Dataset) or name not in y:
+                    return
+                p, q = obj[()], y[name][()]
+                if p.tobytes() == q.tobytes():
+                    same += 1
+                    return
+                if name.startswith("input/") and p.dtype == q.dtype and p.shape == q.shape:
+                    rp, rq = _without_paths(p.tolist(), paths_a), _without_paths(q.tolist(), paths_b)
+                    if rp == rq:
+                        fields = p.dtype.names or (None,)
+                        by_path[name] = [f for f in fields if (p[f] if f else p).tobytes() != (q[f] if f else q).tobytes()]
+                        return
+                differ.append(name)
             x.visititems(visit)
-        res[fa.name] = {"same": same, "differ": differ}
+        res[fa.name] = {"same": same, "differ": differ, "same_but_paths": by_path}
     return res
 
 
@@ -175,11 +208,16 @@ def main() -> None:
         worst = max(worst, diff)
         stations.append({"station": st, "values": int(np.isfinite(x).sum()), "same": same, "max_abs": diff})
     res["ec_stations"] = stations
-    res["qual_hdf5"] = compare_outputs(a.work / "hydro_layout", a.work / "our_layout")
+    paths = {k: [(str(f), "<tidefile>"), (str(a.work / k), "<folder>")] for k, f in folders.items()}
+    res["qual_hdf5"] = compare_outputs(a.work / "hydro_layout", a.work / "our_layout",
+                                       paths["hydro_layout"], paths["our_layout"])
     n_same = sum(s["same"] for s in stations)
     print(f"QUAL: {n_same} of {len(stations)} EC stations the same to the bit; largest difference {worst:.3g} uS/cm")
     for k, v in res["qual_hdf5"].items():
-        print(f"QUAL's {k}: {v['same']} datasets the same, {len(v['differ'])} not {v['differ'][:5]}")
+        print(f"QUAL's {k}: {v['same']} datasets the same, {len(v['same_but_paths'])} the same but for the "
+              f"folders' own paths, {len(v['differ'])} not {v['differ'][:5]}")
+        for name, fields in v["same_but_paths"].items():
+            print(f"  {name}: paths in {', '.join(f or 'values' for f in fields)}")
     res["passed"] = (n_same == len(stations) and all(not v["differ"] for v in res["qual_hdf5"].values()))
     print("PASSED: QUAL is the same on our layout" if res["passed"] else "FAILED: QUAL differs on our layout")
     if a.json:
