@@ -482,10 +482,10 @@ def test_the_side_by_side_reads_each_ways_results(tmp_path):
 def test_a_forced_runs_island_water_use_follows_the_sources_change_from_the_reference_year(tmp_path, monkeypatch):
     """#170: `less` names the source's column for the reference year's same
     days; the run's depletion is then the change, applied to DWR's own days."""
-    (tmp_path / "daily.csv").write_text("time,CD,CD_2015\n1977-07-01,4352,4345\n1977-07-02,4400,4300\n",
+    (tmp_path / "daily.csv").write_text("time,GCD,GCD_2015\n1977-07-01,4352,4345\n1977-07-02,4400,4300\n",
                                         encoding="utf-8")
     exp = {"dir": str(tmp_path), "forcing": {"daily": "daily.csv", "reference_year": 2015,
-                                             "depletion": {"column": "CD", "less": "CD_2015"}}}
+                                             "depletion": {"column": "GCD", "less": "GCD_2015"}}}
     cfg = {"depletion": {"file": "DICUFILE", "use": ["DIV-FLOW"], "returns": ["DRAIN-FLOW"], "wetter": False}}
     got = {}
     monkeypatch.setattr(ex.study, "rewrite_config", lambda *a: None)

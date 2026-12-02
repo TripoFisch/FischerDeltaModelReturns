@@ -167,9 +167,9 @@ Used in:
 
 - `tools/validation/history/README.md:85`: | Martinez's EC | DWR's G-model (ref:dwr2001gmodel), from Dayflow's net outflow and that tide | reconstructed |
 - `tools/validation/history/gmodel.py:5`: (ref:dwr2001gmodel: DWR's dsm2_scripts/ec_boundary.py, ECEst and gCalc, with
-- `tools/validation/history/prepare_1977.py:27`: Martinez's EC** (hourly.csv): DWR's G-model (ref:dwr2001gmodel), as DWR's
-- `tools/validation/history/prepare_1977.py:75`: NGVD = 2.68  # ft: NAVD88 less NGVD29 at Martinez, as DWR's planning script takes it (ref:dwr2001gmodel)
-- `tools/validation/history/prepare_1977.py:368`: "(ft NAVD88) and Martinez's EC by DWR's G-model (ref:dwr2001gmodel), uS/cm. PST. "
+- `tools/validation/history/prepare_1977.py:28`: Martinez's EC** (hourly.csv): DWR's G-model (ref:dwr2001gmodel), as DWR's
+- `tools/validation/history/prepare_1977.py:76`: NGVD = 2.68  # ft: NAVD88 less NGVD29 at Martinez, as DWR's planning script takes it (ref:dwr2001gmodel)
+- `tools/validation/history/prepare_1977.py:377`: "(ft NAVD88) and Martinez's EC by DWR's G-model (ref:dwr2001gmodel), uS/cm. PST. "
 
 ## ateljevich2014
 
@@ -695,9 +695,9 @@ Checked: 1977 and 1978 rows read through the CKAN datastore API, 1 Dec 2026
 Used in:
 
 - `tools/validation/history/README.md:81`: | River inflows, exports, Contra Costa Canal | Dayflow, daily (ref:dwr2024dayflow) | measured, as DWR summed it |
-- `tools/validation/history/README.md:82`: | Island water use | DWR's 2015 series, each day moved by Dayflow's net channel depletion's change from the same day of 2015 (CD less CD_2015, ref:dwr2024dayflow) | reconstructed |
+- `tools/validation/history/README.md:82`: | Island water use | DWR's 2015 series, each day moved by Dayflow's gross channel depletion's change from the same day of 2015 (GCD less GCD_2015, ref:dwr2024dayflow: 0 to 130 cfs more in 1977) | reco
 - `tools/validation/history/prepare_1977.py:8`: flows** (daily.csv): DWR's Dayflow, water years 1970-1983 (ref:dwr2024dayflow):
-- `tools/validation/history/prepare_1977.py:358`: f.write("# Dayflow (ref:dwr2024dayflow), cfs; EMP's C3 and C10 EC (ref:emp2024dwq), uS/cm, drawn between samples. "
+- `tools/validation/history/prepare_1977.py:367`: f.write("# Dayflow (ref:dwr2024dayflow), cfs; EMP's C3 and C10 EC (ref:emp2024dwq), uS/cm, drawn between samples. "
 
 ## dwr_i17_swp
 
@@ -875,8 +875,8 @@ Used in:
 - `regions/sf-bay-delta/blocks/delta.toml:161`: supplied = { discharge = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/blocks/delta.toml:171`: supplied = { discharge = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/experiments.toml:2`: Delta, each run on DWR's historical inputs (ref:dwr2026dsm2input) once as it
-- `regions/sf-bay-delta/experiments_history.toml:319`: radius, coefficient 0.6, ref:dwr2026dsm2input), and four times as many.
-- `regions/sf-bay-delta/experiments_history.toml:345`: (ref:dwr2026dsm2input). In from the end of July; "removed in January and
+- `regions/sf-bay-delta/experiments_history.toml:320`: radius, coefficient 0.6, ref:dwr2026dsm2input), and four times as many.
+- `regions/sf-bay-delta/experiments_history.toml:346`: (ref:dwr2026dsm2input). In from the end of July; "removed in January and
 - `regions/sf-bay-delta/hindcasts.toml:7`: DWR's input set (ref:dwr2026dsm2input) holds the Delta's boundary flows
 - `regions/sf-bay-delta/islands.toml:50`: ref:dwr2026dsm2input). Not yet checked against the 2004 flood (DWR's run
 - `regions/sf-bay-delta/islands.toml:52`: coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
@@ -1067,10 +1067,10 @@ Checked: 1976-1978 rows and the station list read through the CKAN datastore API
 Used in:
 
 - `tools/validation/history/README.md:83`: | Sacramento and San Joaquin EC | EMP's C3 and C10 grab samples, drawn between sample days (ref:emp2024dwq) | measured, interpolated |
-- `tools/validation/history/prepare_1977.py:16`: Vernalis) (ref:emp2024dwq), drawn linearly between the sample days;
-- `tools/validation/history/prepare_1977.py:35`: twice a month, at their own times (ref:emp2024dwq);
-- `tools/validation/history/prepare_1977.py:358`: f.write("# Dayflow (ref:dwr2024dayflow), cfs; EMP's C3 and C10 EC (ref:emp2024dwq), uS/cm, drawn between samples. "
-- `tools/validation/history/prepare_1977.py:400`: f.write("# Grab samples at their own times, PST: EMP surface EC (uS/cm, ref:emp2024dwq) and USGS Polaris "
+- `tools/validation/history/prepare_1977.py:17`: Vernalis) (ref:emp2024dwq), drawn linearly between the sample days;
+- `tools/validation/history/prepare_1977.py:36`: twice a month, at their own times (ref:emp2024dwq);
+- `tools/validation/history/prepare_1977.py:367`: f.write("# Dayflow (ref:dwr2024dayflow), cfs; EMP's C3 and C10 EC (ref:emp2024dwq), uS/cm, drawn between samples. "
+- `tools/validation/history/prepare_1977.py:409`: f.write("# Grab samples at their own times, PST: EMP surface EC (uS/cm, ref:emp2024dwq) and USGS Polaris "
 
 ## hartman2024edb
 
@@ -1535,8 +1535,8 @@ Checked: ScienceBase record and its CSV read, 1 Dec 2026
 Used in:
 
 - `tools/validation/history/README.md:111`: USGS Polaris's salinity at 1 m** from Martinez to Rio Vista, on ten cruises over the run, among them 27 September, 10 November and 8 December 1977, and 4 January and 16 February 1978 (ref:cloern2016wq
-- `tools/validation/history/prepare_1977.py:36`: USGS R/V Polaris's salinity at 1 m on its cruises (ref:cloern2016wq), at
-- `tools/validation/history/prepare_1977.py:401`: "salinity at 1 m (psu, ref:cloern2016wq). Written by tools/validation/history/prepare_1977.py.\n")
+- `tools/validation/history/prepare_1977.py:37`: USGS R/V Polaris's salinity at 1 m on its cruises (ref:cloern2016wq), at
+- `tools/validation/history/prepare_1977.py:410`: "salinity at 1 m (psu, ref:cloern2016wq). Written by tools/validation/history/prepare_1977.py.\n")
 
 ## cdip142
 
@@ -2229,7 +2229,7 @@ Used in:
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `python/fdmr_runner/shadow.py:74`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
 - `regions/sf-bay-delta/dsm2.toml:385`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
-- `tools/validation/history/prepare_1977.py:163`: """Godin's filter: running means over 24, 24 and 25 hours (ref:godin1972), held at the ends."""
+- `tools/validation/history/prepare_1977.py:164`: """Godin's filter: running means over 24, 24 and 25 hours (ref:godin1972), held at the ends."""
 - `tools/validation/long_reruns/score.py:10`: (Godin's filter, ref:godin1972), the timing (the lag of best
 
 ## csmp_ds781
@@ -2915,10 +2915,10 @@ Used in:
 - `tools/validation/history/README.md:84`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
 - `tools/validation/history/README.md:103`: Not the tide or the rivers.** Our solver over 1 April to 12 June, built locally, kept the south Delta's daily highs and lows within about 0.5 ft of DWR's recovered gauge records (ref:lee2025levels): i
 - `tools/validation/history/README.md:112`: The daily highest and lowest water** at Collinsville, Antioch and Rio Vista (ref:lee2025levels). Benicia is listed too, but the boundary's tide is fitted to it.
-- `tools/validation/history/prepare_1977.py:24`: recovered gauge record, ref:lee2025levels; 1.4 km from DSM2's boundary),
-- `tools/validation/history/prepare_1977.py:40`: gauge records (ref:lee2025levels), PST, NAVD88.
-- `tools/validation/history/prepare_1977.py:225`: """Each station's daily highest and lowest water over the tables' span (m NAVD88, PST; ref:lee2025levels)."""
-- `tools/validation/history/prepare_1977.py:438`: f.write("# Daily highest and lowest water, m NAVD88, PST, from DWR's recovered gauge records (ref:lee2025levels). "
+- `tools/validation/history/prepare_1977.py:25`: recovered gauge record, ref:lee2025levels; 1.4 km from DSM2's boundary),
+- `tools/validation/history/prepare_1977.py:41`: gauge records (ref:lee2025levels), PST, NAVD88.
+- `tools/validation/history/prepare_1977.py:233`: """Each station's daily highest and lowest water over the tables' span (m NAVD88, PST; ref:lee2025levels)."""
+- `tools/validation/history/prepare_1977.py:447`: f.write("# Daily highest and lowest water, m NAVD88, PST, from DWR's recovered gauge records (ref:lee2025levels). "
 
 ## leggett1972
 
@@ -3567,8 +3567,8 @@ Used in:
 - `regions/sf-bay-delta/blocks/bay.toml:26`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/delta.toml:28`: live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
 - `tools/validation/history/README.md:84`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
-- `tools/validation/history/prepare_1977.py:19`: ref:noaa_coops; their gaps, all of January and February 1978 among them,
-- `tools/validation/history/prepare_1977.py:367`: f.write("# Golden Gate hourly height (NOAA 9414290, ref:noaa_coops), m NAVD88; Martinez's tide from it "
+- `tools/validation/history/prepare_1977.py:20`: ref:noaa_coops; their gaps, all of January and February 1978 among them,
+- `tools/validation/history/prepare_1977.py:376`: f.write("# Golden Gate hourly height (NOAA 9414290, ref:noaa_coops), m NAVD88; Martinez's tide from it "
 
 ## noaa_coops_datums
 

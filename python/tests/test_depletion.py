@@ -103,7 +103,7 @@ def test_added_use_skips_a_node_that_returns_all_it_takes():
 
 
 def test_a_relative_target_moves_the_reference_day_by_the_sources_change():
-    """#170: Dayflow's CD is on another footing than DWR's series (July 2015:
+    """#170: Dayflow's depletion is on another footing than DWR's series (July 2015:
     4,345 cfs against 2,902), so 1977 follows its change from 2015's same day."""
     series = {"/D/1/DIV-FLOW//1DAY/": [10.0, 10.0, 10.0], "/D/1/DRAIN-FLOW//1DAY/": [2.0, 2.0, 2.0]}
     kinds = {p: p.split("/")[3] for p in series}
