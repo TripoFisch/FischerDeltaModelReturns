@@ -11,7 +11,7 @@ Does a forecast on our own transport block do better when it starts from the gau
 1. **The free run.** Our block carries EC over a live run's whole HYDRO tidefile from QUAL's start, with QUAL's own inputs. That is the run's ~120 days on measured inputs, then its 14-day forecast.
 2. **The forecasts.** Every 3 days, from 30 days in (the spin-up) up to the run's own time, a 14-day forecast starts from the gauges, in each way asked:
    - `once`: one analysis at the forecast's start, as a live cycle would make it;
-   - `cycled`: an analysis a day over the 3 days before.
+   - `cycled`: three analyses a day apart, the last at the forecast's start.
    Each way is a mode, a correlation length and a base (the conductance whose excess is corrected in log space).
 3. **The analysis.** Each gauge's tidal-day mean (25 h) is compared with the model's at the same times. The log ratio of their excess over the base is spread along the channels with correlation exp(−s/L). One gauge's correction is 1/(1 + r) of its error at the gauge, with r = 0.25. A gauge more than a factor of 3 off is taken for a fault.
 4. **The score.** At each gauge, the forecast's daily mean is compared with the measured daily mean, lead day by lead day, over the same 15-minute readings. The free run is scored on the same days. Errors are relative, |model − measured| / measured. Skill = 1 − assimilated error / free error.

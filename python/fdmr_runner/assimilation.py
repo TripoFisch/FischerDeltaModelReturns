@@ -230,7 +230,10 @@ def skill(region: Path, run_dir: Path, store_path: Path, fetch: bool = False, ev
             if e["source"] == CDEC:
                 by_duration.setdefault(e.get("duration", "E"), set()).add(e["site"])
         for dur, sites in by_duration.items():
-            got = CdecAdapter(store).fetch_many(sorted(sites), ["specific_conductance"], int(g.t0), int(g.t0 + last * g.dt), dur)
+            sites_l, got = sorted(sites), {}
+            for k in range(0, len(sites_l), 5):  # a few stations a request: 90 days of 15-minute readings each
+                got.update(CdecAdapter(store).fetch_many(sites_l[k:k + 5], ["specific_conductance"], int(g.t0),
+                                                         int(g.t0 + last * g.dt), dur))
             progress(f"fetched {sum(got.values())} readings at {len(got)} of {len(sites)} gauges ({dur})")
     obs_all = observed(store, given_e + held_e, g, last)
     store.close()
