@@ -79,7 +79,7 @@ DWR's own barrier gates in the 2026 input set (Grant Line, Middle River, Old Riv
 | Input | 1977 source | |
 |---|---|---|
 | River inflows, exports, Contra Costa Canal | Dayflow, daily (ref:dwr2024dayflow) | measured, as DWR summed it |
-| Island water use | DWR's 2015 pattern moved to Dayflow's daily net channel depletion (CD) | reconstructed |
+| Island water use | DWR's 2015 series, each day moved by Dayflow's gross channel depletion's change from the same day of 2015 (GCD less GCD_2015, ref:dwr2024dayflow: 0 to 130 cfs more in 1977) | reconstructed |
 | Sacramento and San Joaquin EC | EMP's C3 and C10 grab samples, drawn between sample days (ref:emp2024dwq) | measured, interpolated |
 | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted to Benicia's measured high and low (ref:lee2025levels) | reconstructed |
 | Martinez's EC | DWR's G-model (ref:dwr2001gmodel), from Dayflow's net outflow and that tide | reconstructed |
@@ -99,6 +99,14 @@ On the grid: Mildred Island (flooded 1983) and Liberty Island (1998) are open wa
 - **After the fit.** Each day's middle moved by 4 cm on average (48 cm at most), its range scaled by 1.01 on average; the hourly highs then meet Benicia's to within 1 cm on average. Benicia is matched by construction, so it is no judge; Collinsville, Antioch and Rio Vista are.
 - **The G-model's Martinez EC.** Against EMP's 46 samples at D6, by Martinez, it is 1,350 µS/cm fresher on a mean of 29,916 (4.5%), with a mean absolute difference of 2,354.
 
+**June 1977's failed runs (#170).** The first runs on the runner stopped in June: HYDRO with "channel 807 dried up" at 22:15 on 9 June, and our solver at the same step with channel 807 (its index 533) run dry. Channel 807 is one of Paradise Cut's braids, which DWR's 2020 grid adds: shallow (bed 0 to -2 ft NAVD88), dead-ended by DWR's closed `pdc_nw` gate.
+- **Not the tide or the rivers.** Our solver over 1 April to 12 June, built locally, kept the south Delta's daily highs and lows within about 0.5 ft of DWR's recovered gauge records (ref:lee2025levels): in June, Old River at Tracy Boulevard's lows averaged 1.75 ft against 1.94 measured, Grant Line Canal's 1.64 against 2.00, Mossdale's 2.27 against 2.56. The measured lows never fell below +1.5 ft there; channel 807's lowest was +1.33 ft.
+- **Island water use.** Island water use was set to Dayflow's net channel depletion (CD). But Dayflow's CD is on another footing than DWR's per-node series: for July 2015 Dayflow has 4,345 cfs and DWR's series 2,902 net, and for July 1977 Dayflow has 4,352. Set to Dayflow's total, the 1977 run took about 1,450 cfs more in July than 2015's own series, for a year Dayflow itself puts at 2015's use. Nor does Dayflow's 1977 CD less its 2015 CD serve: CD is gross depletion less a rain term, 1,184 cfs in April 2015 against 60 in April 1977, which DWR's series do not carry the same way, and run so our solver dried upper Middle River (channel 126) on 8 April. Dayflow's gross depletion (GCD), without the rain, is 0 to 130 cfs a day more in 1977 than on 2015's same day; that difference is now added to DWR's 2015 days (`depletion.less`, GCD and GCD_2015 in daily.csv, from `prepare_1977.py --gross-depletion-only`).
+- **Where the extra went.** It was shared among every node's diversions, including Paradise Cut's braids, whose DWR series take 3 cfs and return 3 every day. On 9 June, when 2015's own net use dipped, each of those dead-end nodes took about 3.5 cfs net, more than the braid could pass at low tide. Added use now goes only to nodes that use water net (the live cycle too; release notes). With that alone, our solver passed 9 June and ran dry on upper Middle River (channel 129) on 7 July, where node 107 then took 95 cfs against 2015's 50: the extra itself was the fault.
+- **Benicia.** The boundary's tide is fitted to Benicia's recovered record, whose June 1977 middle sits 0.72 ft below Martinez's in June 2014-16, while Collinsville's and Antioch's sit 0.49 ft below theirs. Benicia's record may read about 0.2 ft low. Not changed: it is within the recovered records' datum uncertainty, and far short of what dried the channels.
+- **After the fix.** Built and run locally (full-closure, our solver, six 60-day segments, 1 April 1977 to 1 March 1978), nothing ran dry. Against the recovered gauge records, monthly mean lows sat 0.0-0.45 ft below the measured at Antioch, Old River at Tracy, Grant Line Canal, Mossdale and Middle River at Mowry, and highs 0.1-0.7 ft below (Mowry's about 1 ft: DSM2's upper Middle River damps the tide). With the Old River barrier in, Tracy's lows rose to 3.17 ft in September and 3.09 in November, against 3.05 and 2.69 measured.
+- **The check now catches it.** `--check` runs our solver through the whole forced year once (`ours_through` in `check.json`), which stops where a channel runs dry, as both failures did; and HYDRO over the week round the forced tide's lowest water (28 May to 4 June 1977).
+
 **What the run is judged against.** All of it is measured, and none of it is model output.
 - **EMP's grab samples of surface EC**, about 36 over the run at each of 21 stations across Suisun Bay and the western, central and southern Delta (twice a month), each at its own time. These include Big Break (D14A), by the barrier's seaward end, Jersey Point (D15) and Franks Tract (D19).
 - **USGS Polaris's salinity at 1 m** from Martinez to Rio Vista, on ten cruises over the run, among them 27 September, 10 November and 8 December 1977, and 4 January and 16 February 1978 (ref:cloern2016wq). Each is compared at its own time, made PST from the record's local time. The 27 September cruise matches the issue's figures: 33.1 at the Golden Gate (outside the grid), 25.5 at Martinez, 18.4 at Roe Island, 10.1 at Pittsburg.
@@ -111,7 +119,7 @@ On the grid: Mildred Island (flooded 1983) and Liberty Island (1998) are open wa
 Run these one after the other, never together. All run as fdmr under systemd-run, capped at 4.5 GB. `fdmr_runner.experiment` takes the experiments' own lock and nices itself: do not wrap it in flock. There are no Rust changes, so the runner's installed `fdmr_py` is enough.
 
 ```sh
-cd /tmp && rm -rf fdmr-169 && git clone -q --branch claude/history-169b --depth 1 \
+cd /tmp && rm -rf fdmr-169 && git clone -q --branch claude/history-169c --depth 1 \
     https://github.com/TripoFisch/FischerDeltaModelReturns.git fdmr-169
 PY=<the runner's python, as the cycle uses it>
 ```
@@ -129,7 +137,7 @@ sudo -u fdmr sh -c 'cd /srv/fdmr-data/dsm2 && mkdir -p sources inputs/dsm2-2023.
 
 The experiment finds `studies/historical` below the set's own top folder. Please send back the SHA-256 and the `find` line, so `references.toml` can record them.
 
-### 1. The check (about 5 minutes, under 1 GB)
+### 1. The check (about 20 minutes, under 2 GB)
 
 ```sh
 systemd-run --unit=fdmr-hist-check --uid=fdmr --gid=fdmr -p MemoryMax=4500M \
@@ -138,9 +146,9 @@ systemd-run --unit=fdmr-hist-check --uid=fdmr --gid=fdmr -p MemoryMax=4500M \
     /srv/fdmr-data/scratch/hist169-check-out --experiments experiments_history.toml --check > /tmp/hist169_check.log 2>&1"
 ```
 
-For each of the eight scenarios, it builds the run folder (with that scenario's barriers) and runs HYDRO over its first two days. Then it looks for every station's channel and nodes, every section, each barrier's channel and node (and that no gate of DWR's study already stands there), and QUAL's `vernalis` inflow. It exits non-zero on any problem.
+For each of the eight scenarios, it builds the run folder (with that scenario's barriers) and runs HYDRO over its first two days. For the 1977 runs it also runs HYDRO over the week round the forced tide's lowest water (28 May to 4 June 1977; `hydro_lowest` in `check.json`, about half a minute a scenario), and our solver through the whole year once, in the first scenario (`ours_through`; six 60-day segments, about 12 minutes, under 2 GB, nothing kept). The first two days alone did not show June 1977's failures (above). Then it looks for every station's channel and nodes, every section, each barrier's channel and node (and that no gate of DWR's study already stands there), and QUAL's `vernalis` inflow. It exits non-zero on any problem.
 
-The 1977 experiment does not use the 2023.01 inputs. To check and run it alone while they wait, add `--only dutch-slough-barrier-1977` to steps 1-3 (about a quarter of the check's time, two-thirds of step 2's and about half of step 3's).
+The 1977 experiment does not use the 2023.01 inputs. To check and run it alone while they wait, add `--only dutch-slough-barrier-1977` to steps 1-3 (about 15 minutes of the check's 20, two-thirds of step 2's time and about half of step 3's).
 
 `/srv/fdmr-data/scratch/hist169-check-out/check.json` lists every series the 1977 run takes from 2015. Read that list for anything built after 1977 (an intake, a treatment plant) that should be held at zero.
 

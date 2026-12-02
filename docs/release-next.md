@@ -11,6 +11,10 @@ Sturgeon's next release is milestone 2.0. These notes grow as each piece is merg
   - **Fall-run Chinook:** August–November counted equally; now August 0.1, September 0.55, October 1, November 0.4 and December 0.3 until the season closes on 16 December.
   - **White sturgeon:** unchanged.
   - **Wording:** the forecast speaks of the conditions where these fish are usually found, not of salinity bringing them.
+- **Island water use on a drier day** (#170), in every Delta run (the live cycle, its hindcasts and the historical experiments):
+  - Old: when the day's measured net channel depletion is above DWR's reference day, the extra was added to every node's diversions in proportion to its diversions. That included nodes whose DWR series take as much as they return: Paradise Cut's braids (nodes 800-815) take 3 cfs and return 3 every day.
+  - New: the extra is shared the same way, but only among nodes that use water net (their uses above their returns); a node that returns all it takes gets none. The day's total is unchanged.
+  - Why: in the 1977 run, 9 June's extra took about 3.5 cfs net from each of those dead-end braids, and channel 807 ran dry at low tide, stopping both HYDRO and our solver.
 - **Little Franks Tract** (#168): its pool held DWR's grid-table volume below 0 m NAVD88 (1,654 acre-ft); it now holds what DWR's 2020 survey found (999 acre-ft), and is drawn on the survey's outline instead of a disc.
 - **Delta banks** (#139): no Delta channel had a bank type, and a bank's type set only what strands. Now 72 channels round Suisun Marsh, Sherman and Browns Islands and Big Break are typed by their nearest shoreline, and each bank type's Manning's n (USGS WSP 2339) sets how fast a floating slick mixes to the banks. Sheltered riprap (ESI 8C) now counts as riprap, on the Bay's shores too.
 - **Crossing into the Bay** (#162, #197): "come in through the Golden Gate" counted a parcel again each time it left past the coastal join and came back; each parcel is now counted once.
