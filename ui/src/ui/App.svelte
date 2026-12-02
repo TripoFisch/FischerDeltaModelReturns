@@ -66,7 +66,7 @@
   let t = $state(0);
   let balance = $state<MassBalance | null>(null);
   let fickianM = $state<number | null>(null);
-  const LAYERS: Layer[] = ["plain", "contaminant", "speed", "temperature", "salinity", "sediment", "level", "depth"];
+  const LAYERS: Layer[] = ["plain", "contaminant", "speed", "temperature", "salinity", "mixing", "sediment", "level", "depth"];
   let layer = $state<Layer>("plain");
   const key = (k: string) => (text as Record<string, string>)[k] ?? k;
   /** A control's tooltip by its key, or none where the text has none. */

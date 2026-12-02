@@ -94,7 +94,7 @@
   const label = (id: string) => t(LABEL[id] ?? id).replace(/:$/, "");
   const missing = $derived(has ? Object.keys(has).filter((k) => !has![k]).map(label) : []);
 
-  const LAYERS: Layer[] = ["plain", "contaminant", "speed", "temperature", "salinity", "sediment", "level", "depth"];
+  const LAYERS: Layer[] = ["plain", "contaminant", "speed", "temperature", "salinity", "mixing", "sediment", "level", "depth"];
   // The pollutant's scale, as the map draws it: log10 of mg/L.
   const pollutantGradient = `linear-gradient(to right, ${POLLUTANT_STOPS.map(([, c], i) => `${c} ${((i / (POLLUTANT_STOPS.length - 1)) * 100).toFixed(0)}%`).join(", ")})`;
   const pollutantTicks = POLLUTANT_STOPS.map(([v], i) => [i / (POLLUTANT_STOPS.length - 1), (10 ** v).toLocaleString("en-US", { maximumSignificantDigits: 1, maximumFractionDigits: 6 })] as [number, string]);

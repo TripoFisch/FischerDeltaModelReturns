@@ -8,6 +8,7 @@
 
 import type { LineGeometry, MeshGeometry, NetworkGeometry } from "../../compute-interface/format";
 import type { ModelVersion } from "../site";
+import { partsKey, type CarveEdit, type PartEdit } from "./carve";
 
 export interface LawRow {
   process: string;
@@ -123,7 +124,10 @@ export function features(block: string, reach: string, kind: string, g: LineGeom
 export type BlockEdit =
   | { block: string; change: "law"; process: string; published: string; to: string }
   | { block: string; change: "value"; name: string; file?: string; at?: string; sources: string[]; published: unknown; to: unknown }
-  | { block: string; change: "port"; port: string; quantity: string; published: string; to: string };
+  | { block: string; change: "port"; port: string; quantity: string; published: string; to: string }
+  // Part of a block (#178): a part's own value, or the part carved out as a block of its own.
+  | PartEdit
+  | CarveEdit;
 
 /** Something that happens to the model, run as a what-if (#130): a dam's release set, or an island's levee breached. Times are UTC, "YYYY-MM-DDTHH:MMZ". */
 export type Scenario =
@@ -137,7 +141,9 @@ export const isScenario = (e: Edit): e is Scenario => e.change === "dam-release"
 export const editKey = (e: Edit) =>
   e.change === "dam-release" ? `event/release/${e.reach}`
   : e.change === "levee-breach" ? `event/breach/${e.island}`
-  : e.change === "law" ? `${e.block}/law/${e.process}` : e.change === "value" ? `${e.block}/value/${e.name}` : `${e.block}/port/${e.port}/${e.quantity}`;
+  : e.change === "law" ? `${e.block}/law/${e.process}` : e.change === "value" ? `${e.block}/value/${e.name}`
+  : e.change === "part" ? `${e.block}/part/${partsKey(e.parts)}/${e.name}`
+  : e.change === "carve" ? `${e.block}/carve/${e.id}` : `${e.block}/port/${e.port}/${e.quantity}`;
 
 /** The reaches whose dam release a what-if can set, as the runner takes them (fdmr_runner.whatif): a river
  * reach with a release gauge (region.toml, a [[gauges]] entry with role = "release"). A reach that joins

@@ -12,7 +12,9 @@
     /** The part picked (parts.ts partKey). */
     picked: string | null;
     edited: Set<string>;
-    colours: { line: string; node: string; mesh: string; pick: string; edit: string; iface: string; join: string; warn: string };
+    /** Blocks carved out of another by a what-if edit (#178), drawn in their own colour. */
+    carved?: Set<string>;
+    colours: { line: string; node: string; mesh: string; pick: string; edit: string; iface: string; join: string; warn: string; carve?: string };
     /** Each interface's label, by its id. */
     labels: Map<string, string>;
     onpick: (block: string | null, part: PartRef | null) => void;
@@ -22,7 +24,7 @@
     /** A part to bring into view: its key, and a count that changes each time it is asked. */
     focus?: { key: string; n: number } | null;
   }
-  let { graph, selected, picked, edited, colours, labels, onpick, onhover, right = 0, focus = null }: Props = $props();
+  let { graph, selected, picked, edited, carved = new Set(), colours, labels, onpick, onhover, right = 0, focus = null }: Props = $props();
 
   const xs = $derived(graph.nodes.map((n) => n.x)), ys = $derived(graph.nodes.map((n) => n.y));
   const bounds = $derived([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]);
@@ -60,7 +62,8 @@
   });
 
   // With a part picked, its block is drawn only a shade lighter, so the part itself stands out.
-  const colour = (block: string, normal: string) => (block === selected ? (picked ? colours.join : colours.pick) : edited.has(block) ? colours.edit : normal);
+  const colour = (block: string, normal: string) =>
+    block === selected ? (picked ? colours.join : colours.pick) : carved.has(block) ? (colours.carve ?? colours.edit) : edited.has(block) ? colours.edit : normal;
   /** Is this edge the part picked: a channel by its key, a river's element by the stretch that holds it. */
   function edgePicked(e: SEdge): boolean {
     if (!picked) return false;

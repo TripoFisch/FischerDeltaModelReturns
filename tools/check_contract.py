@@ -23,7 +23,16 @@ Every block that runs has a descriptor, regions/<region>/blocks/<block id>.toml
     its block's laws.vertical, the profile that spreads it), or a quantity
     only one side has without the source that supplies it (`supplied`);
   - a region with descriptors has a reach (region.toml [[reaches]]) with no
-    block, or a handoff (region.toml [[handoffs]]) no port carries.
+    block, or a handoff (region.toml [[handoffs]]) no port carries;
+  - a carved block (#178, `carved_from`; python/fdmr_plugins/carve.py) is not
+    its parent's type or reach, names a law its parent does not (no solver
+    takes a law of its own for part of its water yet), has a value that is
+    not a part's, takes parts its parent does not have or another carved
+    block takes too, or its cuts and its parent's ports at them do not
+    match where the part meets the rest of its parent (where the parent's
+    channels are in the region's files: an open-data network);
+  - the region's parts.toml (a part's own values, #178) names a block that
+    is not there, a value that is not a part's, or a part not in the block.
 
 It writes ui/public/blocks.json, which the model editor (ui/editor/) shows.
 
@@ -111,6 +120,16 @@ class Contract:
         return q in self.quantities or q.split(":")[0] in self.families
 
 
+def load_carve(root: Path):
+    """fdmr_plugins.carve (parts and carving, #178), loaded from its file alone (standard library only)."""
+    path = root / "python" / "fdmr_plugins" / "carve.py"
+    spec = importlib.util.spec_from_file_location("fdmr_carve", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def load_register(root: Path):
     """The maths register, loaded from its file alone (it needs only the standard library)."""
     path = root / "python" / "fdmr_plugins" / "registry.py"
@@ -174,8 +193,10 @@ def shown_value(v) -> dict:
 
 
 class Checker:
-    def __init__(self, root: Path = ROOT):
+    def __init__(self, root: Path = ROOT, whatif: bool = False):
         self.root = root
+        self.whatif = whatif  # a what-if's copy of a region (fdmr_runner.whatif): its own values' source is the what-if
+        self.carve = load_carve(root)
         self.c = Contract(root)
         self.register = load_register(root)
         self.refs = tomllib.loads((root / "references.toml").read_text(encoding="utf-8"))
@@ -198,9 +219,18 @@ class Checker:
     def shown(self, region_dir: Path, s):
         """A source as the page shows it: a ref: key as it is, a file by its path in the repository."""
         p = self.path(region_dir, s) if isinstance(s, str) and not s.startswith(("ref:", "boundary:")) else None
-        return p.relative_to(self.root).as_posix() if p else s
+        return self.rel(p) if p else s
+
+    def rel(self, p: Path) -> str:
+        """A path as the page shows it: in the repository, else as it is (a what-if's copy)."""
+        try:
+            return p.resolve().relative_to(self.root.resolve()).as_posix()
+        except ValueError:
+            return p.as_posix()
 
     def source_ok(self, where: str, region_dir: Path, s) -> None:
+        if self.whatif and isinstance(s, str) and s.startswith("what-if"):
+            return
         if not isinstance(s, str) or not s:
             self.bad(where, f"source {s!r} is not a ref: key or a file")
         elif s.startswith("ref:"):
@@ -226,7 +256,7 @@ class Checker:
             out.update(shown_value(v["value"]))
         elif "file" in v:
             p = self.path(region_dir, v["file"])
-            out["file"] = (p.relative_to(self.root).as_posix() if p else v["file"])
+            out["file"] = (self.rel(p) if p else v["file"])
             if p is None:
                 self.bad(where, f"value {name}: file {v['file']} does not exist")
             elif "at" in v:
@@ -401,6 +431,7 @@ class Checker:
         rt = tomllib.loads((region_dir / "region.toml").read_text(encoding="utf-8"))
         reaches = {r["id"]: r for r in rt.get("reaches", [])}
         blocks: dict[str, dict] = {}
+        raw: dict[str, dict] = {}  # each descriptor's block table, for the carved blocks' checks
         for f in files:
             where = f"{rname}/blocks/{f.name}"
             try:
@@ -429,6 +460,9 @@ class Checker:
                 self.bad(where, f"a {kind} reach is a {KIND_TYPE.get(kind)} block, not {t}")
             laws = self.laws(where, b.get("laws", {}), kind, reach.get("maths") if reach else None)
             values = [self.value(where, region_dir, n, v) for n, v in b.get("values", {}).items()]
+            for n, v in b.get("values", {}).items() if "carved_from" in b else ():
+                if (w := self.carve.value_problem(n, v.get("value") if isinstance(v, dict) else v, t)) is not None:
+                    self.bad(where, f"a carved block's value: {w}")
             ports = [self.port(where, region_dir, p) for p in b.get("port", [])]
             ids = [p.get("id") for p in ports]
             for dup in sorted({i for i in ids if ids.count(i) > 1}):
@@ -438,9 +472,16 @@ class Checker:
             blocks[f.stem] = {"id": f.stem, "type": t, "dims": b.get("dims"), "contract": b.get("contract"),
                               **({"reach": b["reach"], "name": reach.get("name", ""), "kind": kind} if reach else {}),
                               **({"note": b["note"]} if "note" in b else {}),
-                              "file": f.relative_to(self.root).as_posix(), "laws": laws, "values": values, "ports": ports}
+                              "file": self.rel(f), "laws": laws, "values": values, "ports": ports}
+            if "carved_from" in b:
+                blocks[f.stem]["carved_from"] = b["carved_from"]
+                blocks[f.stem]["parts"] = b.get("parts", {})
+                raw[f.stem] = b
+            elif "reach" in b:
+                raw[f.stem] = b
         self.join(rname, blocks)
-        by_reach = {b["reach"]: bid for bid, b in blocks.items() if "reach" in b}
+        self.carved(rname, region_dir, blocks, raw)
+        by_reach = {b["reach"]: bid for bid, b in blocks.items() if "reach" in b and "carved_from" not in b}
         for r in reaches:
             if r not in by_reach:
                 self.bad(f"{rname}/region.toml", f"reach {r} has no block descriptor")
@@ -449,6 +490,85 @@ class Checker:
             if a and z and not any(p.get("joins", "").startswith(f"{z}:") for p in blocks[a]["ports"]):
                 self.bad(f"{rname}/region.toml", f"handoff {h['from']} to {h['to']} has no port in {a} joining {z}")
         return {"name": rt.get("name", rname), "blocks": [blocks[k] for k in sorted(blocks)]}
+
+    # --- parts and carving (#178) ---------------------------------------------
+
+    def carved(self, rname: str, region_dir: Path, blocks: dict[str, dict], raw: dict[str, dict]) -> None:
+        """Each carved block against its parent, and the region's parts.toml."""
+        cv = self.carve
+        taken: dict[str, list] = {}
+        for bid, b in raw.items():
+            if "carved_from" not in b:
+                continue
+            w = f"{rname}/blocks/{bid}.toml"
+            pid = b["carved_from"]
+            parent = raw.get(pid)
+            if parent is None or "carved_from" in parent:
+                self.bad(w, f"carved_from {pid!r} is not a block of the region carved from none")
+                continue
+            if b.get("type") != parent.get("type") or b.get("reach") != parent.get("reach"):
+                self.bad(w, f"a carved block is its parent's type and reach ({parent.get('type')}, {parent.get('reach')})")
+            for k, v in b.get("laws", {}).items():
+                if parent.get("laws", {}).get(k) != v:
+                    self.bad(w, f"laws.{k} {v!r} is not its parent's ({parent.get('laws', {}).get(k)!r}): no solver of ours "
+                                "takes a law of its own for part of the water it solves yet")
+            for k in parent.get("laws", {}):
+                if k not in b.get("laws", {}):
+                    self.bad(w, f"names no law for {k}, which its parent runs over it")
+            sel = cv.selection(b.get("parts", {}))
+            if isinstance(sel, str):
+                self.bad(w, f"block.parts: {sel}")
+                continue
+            topo = cv.topology(region_dir, parent.get("reach", ""))
+            for problem in cv.selection_problems(topo, sel, parent.get("type") == "river-reach"):
+                self.bad(w, problem)
+            for other, osel in taken.get(pid, []):
+                if (sel.channels and set(sel.channels) & set(osel.channels)) or (
+                        sel.stretch and osel.stretch and sel.stretch[0] < osel.stretch[1] and osel.stretch[0] < sel.stretch[1]):
+                    self.bad(w, f"takes part of {pid} that {other} takes too: blocks do not overlap")
+            taken.setdefault(pid, []).append((bid, sel))
+            mine = {p.get("id") for p in b.get("port", []) if p.get("kind") == "cut"}
+            theirs = {p.get("id") for p in parent.get("port", []) if p.get("kind") == "cut" and p.get("joins", "").startswith(f"{bid}:")}
+            if {f"{bid}@{c}" for c in mine} != theirs:
+                self.bad(w, f"its cuts {sorted(mine)} and {pid}'s ports at them {sorted(theirs)} do not match")
+            want = cv.cuts(topo, sel) if topo is not None or sel.stretch else None
+            if want is not None and set(want) != mine:
+                self.bad(w, f"cut at {sorted(mine)}, but the part meets the rest of {pid} at {sorted(want)}")
+            for p in b.get("port", []):
+                if p.get("kind") == "cut" and p.get("role") != "shares":
+                    self.bad(w, f"cut {p.get('id')} is {p.get('role')}: both sides of a cut solve together (shares)")
+        pf = region_dir / cv.PARTS_FILE
+        if not pf.exists():
+            return
+        w = f"{rname}/{cv.PARTS_FILE}"
+        try:
+            parts = tomllib.loads(pf.read_text(encoding="utf-8")).get("part", [])
+        except tomllib.TOMLDecodeError as e:
+            self.bad(w, f"not TOML: {e}")
+            return
+        for i, t in enumerate(parts):
+            b = raw.get(t.get("block"))
+            if b is None or "carved_from" in b:
+                self.bad(w, f"part {i}: block {t.get('block')!r} is not a block of the region (address a carved block's parent)")
+                continue
+            sel = cv.selection({k: t[k] for k in ("channels", "stretch") if k in t})
+            if isinstance(sel, str):
+                self.bad(w, f"part {i}: {sel}")
+                continue
+            for problem in cv.selection_problems(cv.topology(region_dir, b.get("reach", "")), sel, b.get("type") == "river-reach"):
+                self.bad(w, f"part {i}: {problem}")
+            names = [k for k in t if k not in ("block", "channels", "stretch", "note")]
+            if not names:
+                self.bad(w, f"part {i} gives no value")
+            for k in names:
+                v = t[k]
+                if (x := self.carve.value_problem(k, v.get("value") if isinstance(v, dict) else v, b.get("type"))) is not None:
+                    self.bad(w, f"part {i}: {x}")
+                elif not isinstance(v, dict) or "source" not in v:
+                    self.bad(w, f"part {i}: {k} has no source")
+                else:
+                    for src in as_list(v["source"]):
+                        self.source_ok(f"{w} part {i} {k}", region_dir, src)
 
     def run(self) -> dict:
         regions = {}

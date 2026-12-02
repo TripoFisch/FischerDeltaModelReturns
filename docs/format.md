@@ -97,6 +97,7 @@ Each day in `days` has `<day>.views.fdf`, a 3D field file (dims 3, `layers` 2, e
 
 **Checks published with a reach.** A reach entry may also carry how its model compared with measurements this cycle, for anyone to read. A reader that does not use them ignores them.
 
+- `vertical_checks` (a network reach whose water carries salt, #181; fdmr_plugins.stratification): where its block's declared vertical profile breaks. `law` (`estuarine-richardson`), `assumed` (its block's `laws.vertical`, or `none declared`), `thresholds` (`well_mixed_below` 0.08, `stratified_above` 0.8, `fresh_psu` 0.5), `window_h` (24.84: Ri_E is worked out over a lunar day centred on each step), `stratified_steps` and `partly_mixed_steps` (channel-steps over the published window), `stratified` (where the block assumes `well-mixed`: each channel's runs of steps above 0.8, `channel`, `from`, `to`, `steps`, `ri_e_max`, null where past measure), `seams` (salt above 0.5 psu within one tidal excursion of a junction whose other side carries no salt or one layer: `port`, `node`, `joins`, `why`, `from`, `to`, `steps`, `salinity_max`, and `channels`, those it reached over the run) and `flagged`. Each list holds at most 200, the longest first. The network's quality file carries `ri_e` (below).
 - `station_checks` (a network built from open data, fdmr_runner.network_run): over the run's last 7 days, the model at each of the network's stations against its 10-minute readings: `site`; for a level station `level_readings`, `level_rmse_m`, `level_bias_m` (model less measured, m on the network's datum) and `range_ratio` (the daily high less low, model over measured); for a chloride station `chloride_readings`, `chloride_median_measured` and `chloride_median_model` (mg/L). Its entry also carries `run`: the solver's `seconds`, `steps`, `dt_s`, `from` (the run's start, before the published window: it settles there) and `barrier_closings` (each storm barrier's closings in the run). The network's geometry names each element and junction (`name`, the network file's ids).
 - `net_checks` (a network reach): for each gauge, the model's net flow (its flow through the gauge's channel, Godin-filtered) against the gauge's own tidally filtered flow, as daily means over the last 14 days. Each entry has `name`, `site`, `channel`, `days`, `measured_mean`, `model_mean`, `mean_difference` and `daily_mae`, in m³/s.
 - `sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's relation (`relation`), over the last 14 days: `name`, `site`, `channel`, `hours`, `measured_mean`, `model_mean`, `instant_mae`, `tidal_mae` (25-hour means), `measured_range`, in mg/L (`unit`).
@@ -275,7 +276,7 @@ Each day of a network reach then has two more field files beside `<day>.fdf`:
   - `withdrawal` (m3/s): water taken by anything else, such as farm intakes;
   - `volume` (m3): each pool's water, with no value at plain junctions.
 - **`<day>.links.fdf`** has one element per link. Its `flow` field (m3/s) is positive from the pool to its junction.
-- **`<day>.quality.fdf`** has one element per channel, like `<day>.fdf`, and holds water-quality fields: `ec` (uS/cm), `salinity` (psu), `temperature` (degC), `ssc` (suspended sediment, mg/L, the mean of the channel's two ends, from the sediment run), `bed_mud` (kg/m2) and `erosion` (kg/m2/s), the sediment settled on each channel's bed and the rate it is scoured back up, for pollutants that ride on the sediment (the reach's entry then carries `sediment`: `settling_velocity_m_s`) and `depth` (m, the water's depth over the channel's bed, the mean of its two ends: DSM2's own depth over DWR's cross-sections). The reach's index entry lists them as `quality_fields`; those that describe the place rather than the water (`bed_mud`, `erosion`, `depth`) are also listed as `bed_fields`, and are not carried on with the water into a reach downstream (the export canals carry only the water's own fields, each in the unit of the network's file). They live in their own file so that moving parcels does not mean downloading them; a reader loads it only to show them. A `.nodes.fdf` may also carry each pool's `ec`.
+- **`<day>.quality.fdf`** has one element per channel, like `<day>.fdf`, and holds water-quality fields: `ec` (uS/cm), `salinity` (psu), `temperature` (degC), `ssc` (suspended sediment, mg/L, the mean of the channel's two ends, from the sediment run), `bed_mud` (kg/m2) and `erosion` (kg/m2/s), the sediment settled on each channel's bed and the rate it is scoured back up, for pollutants that ride on the sediment (the reach's entry then carries `sediment`: `settling_velocity_m_s`) `depth` (m, the water's depth over the channel's bed, the mean of its two ends: DSM2's own depth over DWR's cross-sections), and `ri_e` (#181): Fischer's estuarine Richardson number for the channel over a lunar day centred on the step (fdmr_plugins.stratification; nought where its water is fresh), written up to 10, a larger number as 10; the map's "Mixing" layer. The reach's index entry lists them as `quality_fields`; those that describe the place rather than the water (`bed_mud`, `erosion`, `depth`) are also listed as `bed_fields`, and are not carried on with the water into a reach downstream (the export canals carry only the water's own fields, each in the unit of the network's file). They live in their own file so that moving parcels does not mean downloading them; a reader loads it only to show them. A `.nodes.fdf` may also carry each pool's `ec`.
 
 ### Mesh geometry (2D, version 1.1)
 
@@ -374,7 +375,7 @@ Only the owner can send it to the runner. The owner's key is entered once in the
 - its `change`;
 - `departs`: true where the edit leaves its sources. A law chosen from the maths register keeps the register's source; a changed value or boundary departs.
 
-**The kinds of change:** three the editor makes from a block's drawer, and two scenarios (#130).
+**The kinds of change:** three the editor makes from a block's drawer, two it makes from a part's (#178), and three scenarios (#130, #159).
 - **`change: "law"`:**
   - `process`;
   - `published`: the law the published model uses;
@@ -391,6 +392,20 @@ Only the owner can send it to the runner. The owner's key is entered once in the
   - `published`: where the port's quantity is supplied from. That is a `boundary:<kind>:<site>`, another block, or a source;
   - `to`.
 
+- **`change: "part"`** (#178): part of a block given a value of its own, over the block's.
+  - `parts`: `{"channels": [...]}`, channels of a network block by their ids (an open-data network's own, in its `<network>.toml`; DWR's channel numbers in the Delta), or `{"stretch": {"from_m", "to_m"}}`, a stretch of a river reach by its chainage, m from the reach's top;
+  - `name`: `manning` (a network's channels: Manning's n, set, 0.005 to 0.2) or `dispersion_factor` (a network's channels or a river's stretch: the block's dispersion times this, 0.05 to 20);
+  - `to`.
+
+  Made in the copy's `parts.toml` (`regions/<region>/parts.toml`: `[[part]]` tables of `block`, `channels` or `stretch`, and each value as `{ value, unit, source }`; a later one sets over an earlier, factors multiply; fdmr_plugins.carve). An open-data network's solver takes each channel's Manning's n, and its transport block each channel's dispersion length times the factor. The Delta's run takes both in its own copy of DWR's CHANNEL table (`MANNING` set, `DISPERSION` times the factor), which HYDRO, our solver and QUAL read. A river's elements whose middles are in the stretch take its longitudinal dispersion coefficient times the factor, and, with the cross-channel shear, their lateral mixing over it, so that the shear's long-time spread is the factor times as large.
+- **`change: "carve"`** (#178): part of a block carved out as a block of its own.
+  - `id`: the new block's id (small letters, digits, `_` or `-`, from a letter);
+  - `title` (optional): its name;
+  - `parts`: as for `part`;
+  - `values`: its own values, `{"manning": n, "dispersion_factor": f}`, either, both or none;
+  - `laws` (optional): must be its parent's; a carve naming another is refused, with the reason (no solver of ours takes a law of its own for part of the water it solves yet).
+
+  Made in the copy as a descriptor, `blocks/<id>.toml`, with `carved_from`, `[block.parts]`, the parent's laws, its own values and a port at each cut; the parent gains the matching port at each cut (docs/contract.md section 9, "Carving"). The copy is checked as `tools/check_contract.py` checks the repository's descriptors, and a carve it refuses is undone and reported. Both sides of a cut solve together (`shares`), so the carve runs on whichever solver runs its parent, with its values applied as a `part`'s are. Carves do not overlap.
 - **`change: "dam-release"`** (no `block`):
   - `reach`: a river-routing reach with a release gauge (its dam's release, the reach's top);
   - `flow_m3s`: the release, m³/s, 0 to 20,000;
@@ -463,17 +478,18 @@ A what-if's result is a cycle like the live one, in a folder of its own beside i
 - a `value` is set in the copy where `file` and `at` say, as "Propose as a change" sets it;
 - a `law` is made where the runner chooses that law: a river reach's channel or dispersion (as a trial runs other maths), and the Delta's flow (`saint-venant-preissmann`: our own solver, the reach's `flows` in region.toml, before #180 dsm2.toml's);
 - a `port`'s input is not changed;
+- a `part` and a `carve` as above (#178);
 - the scenarios as above.
 
 Each edit's outcome says whether it was made, and how or why not. If none could be made, the job fails.
 
-**What runs.** The rivers always run again. The Delta runs again only where the what-if reaches it: a breach, a release carried into one of its inputs, an edit to its data or its flow law. Otherwise the live Delta run is linked in, as are the Bay, the coast and the canals. Nothing of a what-if goes into the prediction ledger.
+**What runs.** The rivers always run again. The Delta runs again only where the what-if reaches it: a breach, a release carried into one of its inputs, an edit to its data or its flow law, or a part of it edited or carved (#178). An open-data network (the Rhine-Meuse's) runs again where a part of it is edited or carved; otherwise its live run is linked in, as are the Delta's, the Bay, the coast and the canals. A what-if that carves a block adds `blocks` to its `whatif`: each carved block's `id`, `type`, `carved_from`, `reach`, `name`, `parts`, `laws`, `values` and `ports` (its cuts: `id`, `kind` `cut`, `joins`, `role` `shares`, `where`, `quantities`), for the viewer and the editor. Nothing of a what-if goes into the prediction ledger.
 
 `data/<region>/whatif/index.json` lists the region's what-ifs, the newest first: `{"format": "fdmr-whatifs", "whatifs": [{"id", "title", "finished", "path", "edits"}]}`. `path` is relative to that folder. The newest ten are kept.
 
 **The quick look (#193).** The editor's "Quick look" posts the same edits, with the owner's key, to `runner/whatif/quick/<region>` (fdmr_runner.whatif, fdmr_runner.emulator). Nothing is queued or run: the emulator, trained on the model's own Delta runs, answers at once on the newest Delta run. It takes a `dam-release` (the change from the release's last measured flow, reaching the Delta's input `travel_days` later, regions/<id>/emulator.toml) and `changes`, each `{"flow", "add_m3s", "from", "to"}` on one of emulator.toml's flow groups (a withdrawal group's change is more taken out). Breaches, gates and anything else are for the full run. The answer gives `run` (the Delta run it starts from), `days` (PST, DSM2's days, from three days before the first changed one), `changed_days`, `stations` (per CDEC site, `model`, the full run's daily mean EC, and `whatif`, it moved by the emulator's change, uS/cm), `x2` (`model` and `whatif`, km, placed as CX2 between emulator.toml's `[x2] sites`), `net_flow` (`model`, `whatif`, m3/s), `inside_envelope` with `outside_envelope` (each input beyond the training's range on a changed day: `input`, `days`, `lowest`, `highest`, `range`) and then `defer`, `edits` (each made or not, and why), `seconds` and `note`. 404: no emulator for the region; 409: it cannot answer (`error`).
 
-**Proposing as a change.** The editor turns the edits into a patch to the region's own data files, ready for `git apply` in a checkout and a pull request.
+**Proposing as a change.** The editor turns the edits into a patch to the region's own data files, ready for `git apply` in a checkout and a pull request. A `part` or a `carve` is listed at the top for doing by hand: its values go in `parts.toml`, a carve in a descriptor of its own, as the runner writes them.
 - **What it reads:** the files under `region-data/<region>/`, the build's copy of `regions/<region>/**/*.toml` (ui/vite.config.ts).
 - **Where each value goes:** found from `file` and `at`. A law goes to its descriptor's `[block.laws]`; a port's input goes to its `supplied` table.
 - **The note:** each changed line gets a comment above it naming the what-if, the old value and the sources it departs from.

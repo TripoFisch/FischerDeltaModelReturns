@@ -56,6 +56,19 @@ the copy, and the cycle's own steps run on it, reading the live store:
   (`reaches[id].maths`, as a trial runs them), the Delta's flows (dsm2.toml
   `flows`: `saint-venant-preissmann` is our own solver);
 - `port`: recorded, not made (a port's input is the region's data);
+- `part` (#178): part of a block given values of its own: channels of a
+  network (Manning's n, a dispersion factor) or a stretch of a river (a
+  dispersion factor), written to the copy's parts.toml
+  (fdmr_plugins.carve);
+- `carve` (#178): part of a block carved out as a block of its own, with
+  its own values and a port at each cut, the parent's matching ports
+  added; the copy's descriptors are checked as the contract checker checks
+  the repository's (tools/check_contract.py), and a carve they fail is not
+  made. Both sides of a cut are solved together (`shares`), so a carve
+  runs on whichever solver runs its parent: our own on an open-data
+  network or a river, and in the Delta DWR's channel table for HYDRO (or
+  our solver) and QUAL. A carve naming a law of its own is refused: no
+  solver takes one for part of its water yet;
 - `dam-release` (fdmr_runner.scenario): a release set to a flow from one
   time to another, carried down the river, on past any join into the river
   below (#159), and on into the Delta;
@@ -67,7 +80,9 @@ the copy, and the cycle's own steps run on it, reading the live store:
   down as a smaller flow (fdmr_runner.scenario, #159). A rough guide.
 
 Each edit is reported made or not, and why. The Delta is run again only
-where the what-if reaches it; otherwise the live Delta run is linked in.
+where the what-if reaches it; otherwise the live Delta run is linked in. An
+open-data network (#152) is run again where a part or carve edit is in it,
+and its live run linked in otherwise.
 The Bay, the coast and the canals are always the live ones: a what-if does
 not change NOAA's forecasts. The result is published to
 `<publish>/<region>/whatif/<id>/current/`, served as
@@ -90,6 +105,7 @@ import secrets
 import shutil
 import sys
 import time
+import tomllib
 import traceback
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -104,7 +120,7 @@ MAX_BODY = 1 << 20  # bytes
 MAX_QUEUED = 5  # what-ifs waiting at most: the owner's own, one runs at a time (FDMR's choice)
 KEEP = 10  # what-if file sets kept per region, the newest (FDMR's choice)
 ID = re.compile(r"^[0-9]{8}T[0-9]{4}Z-[0-9a-f]{6}$")
-CHANGES = ("value", "law", "port", "dam-release", "levee-breach", "river-breach")
+CHANGES = ("value", "law", "port", "dam-release", "levee-breach", "river-breach", "part", "carve")
 # A law the runner can change, where it reads it: (block kind, process) -> how.
 LAWS = {("1d-tidal-network", "flow"): "dsm2.toml flows", ("river-routing", "channel"): "maths",
         ("river-routing", "dispersion"): "maths"}
@@ -213,6 +229,26 @@ def check(spec, known: set[str]) -> list[str]:
                 p.append(f"edit {i}: width_m must be a number above nought")
         elif not isinstance(e.get("block"), str):
             p.append(f"edit {i}: a {c} edit names its block")
+        if c in ("part", "carve"):
+            from fdmr_plugins import carve
+
+            sel = carve.selection(e.get("parts"))
+            if isinstance(sel, str):
+                p.append(f"edit {i}: {sel}")
+            values = {e.get("name"): e.get("to")} if c == "part" else e.get("values", {})
+            if not isinstance(values, dict) or (c == "carve" and len(values) > len(carve.PART_VALUES)):
+                p.append(f"edit {i}: values must be a table of a part's values")
+                continue
+            for k, v in values.items():
+                if (w := carve.value_problem(k, v, None)) is not None:
+                    p.append(f"edit {i}: {w}")
+            if c == "carve":
+                if not isinstance(e.get("id"), str) or not carve.ID.match(e["id"]):
+                    p.append(f"edit {i}: a carve names its new block's id: small letters, digits, '_' or '-', from a letter")
+                if not isinstance(e.get("title", ""), str) or len(e.get("title", "")) > 120:
+                    p.append(f"edit {i}: title must be text of at most 120 characters")
+                if e.get("laws") is not None and not isinstance(e["laws"], dict):
+                    p.append(f"edit {i}: laws must be a table, process to law")
     return p
 
 
@@ -516,6 +552,91 @@ def _local(region_dir: Path, region: str, file: str) -> Path | None:
     return p if p.is_relative_to(region_dir.resolve()) else None
 
 
+def part_edits(region_dir: Path, edits: list[dict], geometry=None, code: Path | None = None) -> tuple[list[dict], set[str]]:
+    """Make the part and carve edits (#178) in the region's copy: a part's
+    values in its parts.toml, a carved block's descriptor and its parent's
+    ports. Each carve is checked as tools/check_contract.py checks the
+    repository's descriptors; one that fails is undone. `geometry(reach)`
+    gives a reach's published geometry, for a network whose channels are not
+    in the region's files (the Delta's). Returns each edit's outcome and the
+    blocks whose water changed (a carved block's parent)."""
+    from fdmr_plugins import carve
+
+    out, touched = [], set()
+    blocks = Path(region_dir) / "blocks"
+    for e in edits:
+        c, b = e["change"], e.get("block")
+        if c not in ("part", "carve"):
+            continue
+        sel = carve.selection(e["parts"])
+        label = (f"{b}: {sel.text()}, {e.get('name')} {e.get('to')}" if c == "part"
+                 else f"{b}: {sel.text()} carved out as {e.get('id')}")
+        f = blocks / f"{b}.toml"
+        desc = tomllib.loads(f.read_text(encoding="utf-8")).get("block", {}) if f.exists() else None
+        if desc is None:
+            out.append({"edit": label, "made": False, "why": f"no block {b} in the region"})
+            continue
+        if desc.get("carved_from"):
+            out.append({"edit": label, "made": False, "why": f"{b} is carved out of {desc['carved_from']}: address its parent"})
+            continue
+        geo = geometry(desc.get("reach", "")) if geometry and desc.get("reach") else None
+        topo = carve.topology(region_dir, desc.get("reach", ""), geo)
+        source = "what-if (#178)"
+        if c == "part":
+            w = carve.value_problem(e["name"], e["to"], desc.get("type"))
+            w = w or "; ".join(carve.selection_problems(topo, sel, desc.get("type") == "river-reach")) or None
+            if w:
+                out.append({"edit": label, "made": False, "why": w})
+                continue
+            carve.add_part(region_dir, b, sel, {e["name"]: e["to"]}, source, f"a what-if's edit of part of {b}")
+            touched.add(b)
+            how = carve.PART_VALUES[e["name"]]
+            out.append({"edit": label, "made": True,
+                        "how": f"{sel.text()} of {b}: {e['name']} {'set to' if how['how'] == 'set' else 'times'} {e['to']:g}"})
+            continue
+        laws = e.get("laws") or {}
+        differ = {k: v for k, v in laws.items() if desc.get("laws", {}).get(k) != v}
+        if differ:
+            out.append({"edit": label, "made": False,
+                        "why": f"a carved block's own law ({', '.join(f'{k} {v}' for k, v in differ.items())}) needs a solver "
+                               f"that takes one for part of its water, which none of ours does yet: {b}'s laws hold over all of it"})
+            continue
+        before = f.read_text(encoding="utf-8")
+        try:
+            made = carve.write_carve(region_dir, b, e["id"], sel, dict(e.get("values") or {}), source, geo,
+                                     name=e.get("title", ""), note="Carved by a what-if (#178).")
+        except ValueError as err:
+            out.append({"edit": label, "made": False, "why": str(err)})
+            continue
+        problems = contract_problems(region_dir, {b, e["id"]}, code)
+        if problems:
+            (blocks / f"{e['id']}.toml").unlink(missing_ok=True)
+            f.write_text(before, encoding="utf-8")
+            out.append({"edit": label, "made": False, "why": "the contract checker refuses it: " + "; ".join(problems[:5])})
+            continue
+        touched.add(b)
+        river = desc.get("type") == "river-reach"
+        at = ", ".join(f"{float(x) / 1000:g} km" if river else x for x in made.cuts)
+        vals = ", ".join(f"{k} {v:g}" for k, v in (e.get("values") or {}).items()) or "its parent's values"
+        out.append({"edit": label, "made": True, "block": e["id"], "cuts": made.cuts,
+                    "how": f"{e['id']}, a block of its own ({vals}), cut from {b} at {at}: both sides solved together (shares)"})
+    return out, touched
+
+
+def contract_problems(region_dir: Path, ids: set[str], code: Path | None = None) -> list[str]:
+    """What tools/check_contract.py finds wrong with these blocks of a region's copy (what-if values' sources allowed)."""
+    import importlib.util
+
+    root = code or CODE
+    spec = importlib.util.spec_from_file_location("fdmr_check_contract", root / "tools" / "check_contract.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    ch = mod.Checker(root, whatif=True)
+    ch.region(Path(region_dir))
+    return [p for p in ch.problems if any(f"/blocks/{i}.toml" in p or f"/{i} port" in p for i in ids)]
+
+
 def make_edits(region_dir: Path, region: str, edits: list[dict], kinds: dict[str, str]) -> tuple[list[dict], dict]:
     """Make the value and law edits in the region's copy. Returns each edit's
     outcome ({"edit", "made", "how" or "why"}) and what the cycle's steps
@@ -526,8 +647,8 @@ def make_edits(region_dir: Path, region: str, edits: list[dict], kinds: dict[str
         c, b = e["change"], e.get("block")
         label = {"value": f"{b}: {e.get('name')}", "law": f"{b}: law for {e.get('process')}",
                  "port": f"{b}: port {e.get('port')} {e.get('quantity')}"}.get(c)
-        if c in ("dam-release", "levee-breach", "river-breach"):
-            continue  # fdmr_runner.scenario's
+        if c in ("dam-release", "levee-breach", "river-breach", "part", "carve"):
+            continue  # fdmr_runner.scenario's, and part_edits'
         if c == "port":
             out.append({"edit": label, "made": False, "why": "a port's input is the region's data as published: not changed by a what-if yet"})
         elif c == "law":
@@ -683,6 +804,14 @@ def run_job(jid: str, jobs: Path = JOBS, data: Path = DATA, code: Path = CODE) -
     blocks = json.loads((code / "ui" / "public" / "blocks.json").read_text(encoding="utf-8"))
     kinds = {b["id"]: b.get("kind", "") for b in blocks.get("regions", {}).get(rid, {}).get("blocks", [])}
     outcomes, extra = make_edits(region_dir, rid, spec["edits"], kinds)
+    live_geo = data / "publish" / rid / "current" / "geometry"
+
+    def geometry(reach: str):  # a reach's published geometry, from the live cycle (the Delta's channels are DWR's)
+        p = live_geo / f"{reach}.json"
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+    more, touched = part_edits(region_dir, spec["edits"], geometry, code)
+    outcomes += more
     releases, breaches, more = scenario_of(region_dir, spec["edits"])
     outcomes += more
     cut, more = river_breaches_of(region_dir, spec["edits"])
@@ -700,6 +829,9 @@ def run_job(jid: str, jobs: Path = JOBS, data: Path = DATA, code: Path = CODE) -
     live_inputs = {(f["source"], f["site"], f["parameter"]) for f in (dsm2 or {}).get("live", [])}
     reaches_delta = [a for a in added if (a.source, a.site, a.parameter) in live_inputs]
     dsm2_edited = any(o["made"] and "dsm2.toml" in o.get("how", "") for o in outcomes)
+    from fdmr_plugins import carve
+
+    dsm2_edited = dsm2_edited or bool(dsm2 and carve.block_of_reach(region_dir, dsm2.get("reach", "delta")) in touched)
     flows = "ours" if breaches else extra["flows"]
     assumptions = []
     region0 = load_region(region_dir)
@@ -726,11 +858,26 @@ def run_job(jid: str, jobs: Path = JOBS, data: Path = DATA, code: Path = CODE) -
         delta_reach = data / "delta" / rid / "published" / "latest"
         if dsm2:
             assumptions.append("the Delta is the live run: the what-if does not reach it")
-    extras = [p for p in [delta_reach] + [data / k / rid / "published" / "latest" for k in ("bay", "coast", "canals")]
-              if (p / "reach.json").exists()]
+    # An open-data network (#152): run again on the copy where a part of it was edited or carved (#178), else the live run.
+    from . import network_run
+
+    net = network_run.network_reach(region0)
+    network_reach = None
+    if net is not None:
+        if carve.block_of_reach(region_dir, net["id"]) in touched:
+            network_reach = network_run.run(region_dir, store, work / "network", keep=1)
+            assumptions.append(f"the {net['id']} network run again with the what-if, on our own solver")
+        else:
+            network_reach = data / "network" / rid / "published" / "latest"
+            assumptions.append(f"the {net['id']} network is the live run: the what-if does not reach it")
+    extras = [p for p in [delta_reach, network_reach] + [data / k / rid / "published" / "latest" for k in ("bay", "coast", "canals")]
+              if p is not None and (p / "reach.json").exists()]
     assumptions.append("the Bay, the coast and the canals are the live forecast's: a what-if does not change NOAA's forecasts")
     about = {"id": jid, "title": spec.get("title", ""), "received": status(jid, jobs).get("received"),
              "base": spec.get("base", {}), "edits": outcomes, "assumptions": assumptions}
+    carved = carved_blocks(region_dir, {o["block"] for o in outcomes if o.get("made") and o.get("block")})
+    if carved:  # the blocks a what-if carved out and their cuts, for the viewer and the model editor (#178)
+        about["blocks"] = carved
     out = data / "publish" / rid / "whatif" / jid
     out.mkdir(parents=True, exist_ok=True)
     region = load_region(region_dir)
@@ -742,6 +889,21 @@ def run_job(jid: str, jobs: Path = JOBS, data: Path = DATA, code: Path = CODE) -
     if os.environ.get("FDMR_WHATIF_KEEP_WORK") != "1":
         shutil.rmtree(work, ignore_errors=True)
     return {"published": f"data/{rid}/whatif/{jid}/current/", "cycle": cdir.name, "edits": outcomes}
+
+
+def carved_blocks(region_dir: Path, ids: set[str]) -> list[dict]:
+    """The carved blocks' descriptors as the what-if publishes them: id, parent, parts, values and cut ports."""
+    out = []
+    for i in sorted(ids):
+        f = Path(region_dir) / "blocks" / f"{i}.toml"
+        if not f.exists():
+            continue
+        b = tomllib.loads(f.read_text(encoding="utf-8"))["block"]
+        out.append({"id": i, "type": b["type"], "carved_from": b["carved_from"], "reach": b.get("reach"), "name": b.get("name", ""),
+                    "parts": b.get("parts", {}), "laws": b.get("laws", {}),
+                    "values": {k: v.get("value") if isinstance(v, dict) else v for k, v in b.get("values", {}).items()},
+                    "ports": [{k: p[k] for k in ("id", "kind", "joins", "role", "where", "quantities") if k in p} for p in b.get("port", [])]})
+    return out
 
 
 def listing(root: Path, jid: str, about: dict, keep: int = KEEP) -> None:

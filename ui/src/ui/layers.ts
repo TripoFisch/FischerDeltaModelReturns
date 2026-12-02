@@ -45,6 +45,7 @@ const logSpeed = (v: number) => Math.log10(Math.max(Math.abs(v), 0.01));
 const rootSalinity = (v: number) => Math.sqrt(Math.max(v, 0));
 const logSediment = (v: number) => Math.log10(Math.max(v, 0.5));
 const logDepth = (v: number) => Math.log10(Math.max(v, 0.5));
+const logRi = (v: number) => Math.log10(Math.max(v, 0.005));
 
 export const SCALES: Partial<Record<Layer, Scale>> = {
   speed: {
@@ -75,6 +76,18 @@ export const SCALES: Partial<Record<Layer, Scale>> = {
     stops: at(rootSalinity, [[0, OI.blue], [0.5, OI.sky], [2, OI.green], [5, OI.yellow], [18, OI.orange], [30, OI.vermillion], [34, OI.purple]]),
     ticks: [[0.5, "0.5"], [2, "2"], [5, "5"], [18, "18"], [30, "30"]],
     unit: "psu",
+  },
+  // How strongly salt layers the water (#181): Fischer's estuarine Richardson
+  // number on a log scale, its hue changing at the published thresholds
+  // (Fischer et al. 1979, ch. 7): well mixed below 0.08 (blue to green),
+  // partly mixed to 0.8 (yellow to orange), strongly stratified above
+  // (vermillion to purple), where a depth-averaged model smears a salt wedge.
+  // Fresh water has no salt to layer it: nought, shown well mixed.
+  mixing: {
+    at: logRi,
+    stops: at(logRi, [[0.005, OI.blue], [0.025, OI.sky], [0.08, OI.green], [0.25, OI.yellow], [0.8, OI.orange], [2.5, OI.vermillion], [10, OI.purple]]),
+    ticks: [[0.01, "0.01"], [0.08, "0.08"], [0.8, "0.8"], [10, "10"]],
+    unit: "Ri_E",
   },
   // Suspended sediment, the Delta model's mud (issues #16, #17): from about 1
   // mg/L in clear water to hundreds in a storm, so on a log scale. The hue

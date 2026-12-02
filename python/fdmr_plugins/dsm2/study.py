@@ -32,6 +32,7 @@ surveyed reservoirs' area against level below the tide from their surveys
 
 from __future__ import annotations
 
+import re
 import subprocess
 import time
 from collections.abc import Mapping, Sequence
@@ -331,6 +332,70 @@ def with_reservoir_ratio(text: str, out_ratio: Mapping[str, float]) -> tuple[str
     if missing:
         raise ValueError(f"no connections found for reservoirs {sorted(missing)}")
     return "\n".join(out) + "\n", changed
+
+
+def with_channel_values(text: str, values: Mapping[str, Mapping[str, float]]) -> tuple[str, list[dict]]:
+    """A grid file with the named channels' own values (#178, fdmr_plugins.carve):
+    `manning` sets MANNING, `dispersion_factor` multiplies DISPERSION (DWR's
+    dispersion length, which QUAL and our transport block take per channel).
+    Columns found by the table's header. Returns the text and each row changed."""
+    out, cols, changed = [], None, []
+    for line in text.splitlines():
+        s = inp.strip_comment(line).strip()
+        parts = s.split()
+        if s.upper() == "CHANNEL":
+            cols = []
+        elif cols is not None and s.upper() == "END":
+            cols = None
+        elif cols == [] and parts:
+            cols = [p.upper() for p in parts]
+        elif cols and parts and len(parts) == len(cols) and parts[cols.index("CHAN_NO")] in values:
+            v = values[parts[cols.index("CHAN_NO")]]
+            was = {k: parts[cols.index(c)] for k, c in (("manning", "MANNING"), ("dispersion", "DISPERSION")) if c in cols}
+            if "manning" in v and "MANNING" in cols:
+                parts[cols.index("MANNING")] = f"{v['manning']:g}"
+            if "dispersion_factor" in v and "DISPERSION" in cols:
+                parts[cols.index("DISPERSION")] = f"{float(parts[cols.index('DISPERSION')]) * v['dispersion_factor']:.6g}"
+            changed.append({"channel": parts[cols.index("CHAN_NO")], "was": was,
+                            "now": {k: parts[cols.index(c)] for k, c in (("manning", "MANNING"), ("dispersion", "DISPERSION")) if c in cols}})
+            line = "  ".join(parts) + "    # a part's own values (#178, fdmr)"
+        out.append(line)
+    return "\n".join(out) + "\n", changed
+
+
+def own_channel_values(settings: RunSettings, run_dir: Path, env_dwr: Mapping[str, str],
+                       values: Mapping[str, Mapping[str, float]]) -> list[dict]:
+    """The run's own copy of the grid file holding DWR's CHANNEL table, with
+    the channels' own values (`with_channel_values`), included by HYDRO's main
+    in place of DWR's (QUAL and GTM take the grid from HYDRO's tidefile; our
+    solver reads HYDRO's main). A file the run has its own copy of already is
+    changed in place. Returns each row changed; raises if a channel named is
+    in no table."""
+    changed: list[dict] = []
+    p = run_dir / settings.mains[0]
+    text = p.read_text(encoding="utf-8")
+    for key, _, rows in inp.blocks(text):
+        if key != "GRID":
+            continue
+        for (token,) in (r for r in rows if len(r) == 1):
+            src = Path(inp.expand(token, dict(env_dwr)))
+            src = src if src.is_absolute() else (settings.study / src).resolve()
+            grid = src.read_text(encoding="utf-8", errors="replace")
+            if not re.search(r"(?mi)^\s*CHANNEL\s*$", grid):
+                continue
+            new, rows_changed = with_channel_values(grid, values)
+            if not rows_changed:
+                continue
+            changed += rows_changed
+            own = src if src.parent == run_dir.resolve() else run_dir / f"own_{src.name}"
+            own.write_text(new, encoding="utf-8")
+            if own != src:
+                text = text.replace(token, str(own), 1)
+    p.write_text(text, encoding="utf-8")
+    missing = sorted(set(values) - {c["channel"] for c in changed})
+    if missing:
+        raise ValueError(f"no CHANNEL row for channels {missing} in HYDRO's grid files")
+    return changed
 
 
 US_FT = 1200 / 3937  # m per US survey foot

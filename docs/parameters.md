@@ -1642,11 +1642,11 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/network_build.py:78](../python/fdmr_runner/network_build.py#L78) | `GAP_M` | `80.0` | unsurveyed cells inside a channel up to this wide are filled between their ends, m (FDMR's choice: a few grid cells' worth of a 1 m survey's holes) |
 | [python/fdmr_runner/network_build.py:79](../python/fdmr_runner/network_build.py#L79) | `SNAP_M` | `100.0` | the run of bed nearest the line's point, if the point itself is unsurveyed, this far at most, m (FDMR's choice) |
 | [python/fdmr_runner/network_build.py:80](../python/fdmr_runner/network_build.py#L80) | `LEVELS` | `24` | rows in a section's table (FDMR's choice: rows every 0.5-1.5 m over a channel's depth) |
-| [python/fdmr_runner/network_run.py:55](../python/fdmr_runner/network_run.py#L55) | `STEP_S` | `900` | published every 15 minutes, as the Delta's network (FDMR's choice) |
-| [python/fdmr_runner/network_run.py:56](../python/fdmr_runner/network_run.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/network_run.py:57](../python/fdmr_runner/network_run.py#L57) | `DAYS_BACK` | `14` |  |
-| [python/fdmr_runner/network_run.py:60](../python/fdmr_runner/network_run.py#L60) | `CHECK_DAYS` | `7` | each run is checked against the stations over its last week (FDMR's choice: tools/validation/rhine_meuse_tidal judges fortnights) |
-| [python/fdmr_runner/network_run.py:61](../python/fdmr_runner/network_run.py#L61) | `KNUDSEN` | `1.80655` | salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, [wooster1969](references.md#wooster1969)) |
+| [python/fdmr_runner/network_run.py:58](../python/fdmr_runner/network_run.py#L58) | `STEP_S` | `900` | published every 15 minutes, as the Delta's network (FDMR's choice) |
+| [python/fdmr_runner/network_run.py:59](../python/fdmr_runner/network_run.py#L59) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/network_run.py:60](../python/fdmr_runner/network_run.py#L60) | `DAYS_BACK` | `14` |  |
+| [python/fdmr_runner/network_run.py:63](../python/fdmr_runner/network_run.py#L63) | `CHECK_DAYS` | `7` | each run is checked against the stations over its last week (FDMR's choice: tools/validation/rhine_meuse_tidal judges fortnights) |
+| [python/fdmr_runner/network_run.py:64](../python/fdmr_runner/network_run.py#L64) | `KNUDSEN` | `1.80655` | salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, [wooster1969](references.md#wooster1969)) |
 | [python/fdmr_runner/nightly.py:46](../python/fdmr_runner/nightly.py#L46) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/nightly.py:47](../python/fdmr_runner/nightly.py#L47) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
 | [python/fdmr_runner/nightly.py:48](../python/fdmr_runner/nightly.py#L48) | `TAIL_LINES` | `60` | each step's last lines of output kept in the log: enough for every check's result (FDMR's choice) |
@@ -1712,8 +1712,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/water_extent.py:33](../python/fdmr_runner/water_extent.py#L33) | `MIN_SEEN` | `0.2` | a pass counts only if it saw at least this share of the area (FDMR's choice) |
 | [python/fdmr_runner/water_extent.py:34](../python/fdmr_runner/water_extent.py#L34) | `MAX_PATCHES` | `10` | the largest this many patches of new water are listed per pass (FDMR's choice) |
 | [python/fdmr_runner/water_extent.py:35](../python/fdmr_runner/water_extent.py#L35) | `PASS_S` | `3600` | tiles within this of each other, s, are one radar pass (FDMR's choice: a pass takes minutes) |
-| [python/fdmr_runner/whatif.py:104](../python/fdmr_runner/whatif.py#L104) | `MAX_QUEUED` | `5` | what-ifs waiting at most: the owner's own, one runs at a time (FDMR's choice) |
-| [python/fdmr_runner/whatif.py:105](../python/fdmr_runner/whatif.py#L105) | `KEEP` | `10` | what-if file sets kept per region, the newest (FDMR's choice) |
+| [python/fdmr_runner/whatif.py:120](../python/fdmr_runner/whatif.py#L120) | `MAX_QUEUED` | `5` | what-ifs waiting at most: the owner's own, one runs at a time (FDMR's choice) |
+| [python/fdmr_runner/whatif.py:121](../python/fdmr_runner/whatif.py#L121) | `KEEP` | `10` | what-if file sets kept per region, the newest (FDMR's choice) |
 | [python/fdmr_runner/writer.py:21](../python/fdmr_runner/writer.py#L21) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/canal/__init__.py:26](../python/fdmr_plugins/canal/__init__.py#L26) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/canal/__init__.py:27](../python/fdmr_plugins/canal/__init__.py#L27) | `INCH` | `0.0254` | unit: metres in an inch (exact) |
@@ -1751,9 +1751,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/qual_driver.py:44](../python/fdmr_plugins/dsm2/qual_driver.py#L44) | `CHUNK` | `2016` | records read at a time (a week of 5-minute records) |
 | [python/fdmr_plugins/dsm2/sections.py:39](../python/fdmr_plugins/dsm2/sections.py#L39) | `MAX_LAYER_HEIGHT` | `100.0` | ft: every channel's levels reach at least this ([dsm2](references.md#dsm2), common_xsect.F90) |
 | [python/fdmr_plugins/dsm2/sections.py:40](../python/fdmr_plugins/dsm2/sections.py#L40) | `AREA_PRECISION` | `0.0001` | ft2: DWR's area is replaced by the trapezoids' where it differs by more ([dsm2](references.md#dsm2), process_channel.f90) |
-| [python/fdmr_plugins/dsm2/study.py:44](../python/fdmr_plugins/dsm2/study.py#L44) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_plugins/dsm2/study.py:336](../python/fdmr_plugins/dsm2/study.py#L336) | `US_FT` | `1200 / 3937` | m per US survey foot |
-| [python/fdmr_plugins/dsm2/study.py:337](../python/fdmr_plugins/dsm2/study.py#L337) | `ACRE_M2` | `4046.8726` | m² per acre (US survey) |
+| [python/fdmr_plugins/dsm2/study.py:45](../python/fdmr_plugins/dsm2/study.py#L45) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_plugins/dsm2/study.py:401](../python/fdmr_plugins/dsm2/study.py#L401) | `US_FT` | `1200 / 3937` | m per US survey foot |
+| [python/fdmr_plugins/dsm2/study.py:402](../python/fdmr_plugins/dsm2/study.py#L402) | `ACRE_M2` | `4046.8726` | m² per acre (US survey) |
 | [python/fdmr_plugins/dsm2/temperature.py:38](../python/fdmr_plugins/dsm2/temperature.py#L38) | `MPH` | `3600 / 1609.344` | m/s to mph |
 | [python/fdmr_plugins/dsm2/temperature.py:39](../python/fdmr_plugins/dsm2/temperature.py#L39) | `INHG` | `1 / 33.8639` | hPa to inches of mercury |
 | [python/fdmr_plugins/dsm2/tidefile.py:87](../python/fdmr_plugins/dsm2/tidefile.py#L87) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
@@ -1770,8 +1770,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/mesh.py:461](../python/fdmr_plugins/fvcom/mesh.py#L461) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
 | [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:463](../python/fdmr_plugins/fvcom/mesh.py#L463) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
-| [python/fdmr_plugins/open_network/__init__.py:67](../python/fdmr_plugins/open_network/__init__.py#L67) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
-| [python/fdmr_plugins/open_network/__init__.py:68](../python/fdmr_plugins/open_network/__init__.py#L68) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
+| [python/fdmr_plugins/open_network/__init__.py:69](../python/fdmr_plugins/open_network/__init__.py#L69) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
+| [python/fdmr_plugins/open_network/__init__.py:70](../python/fdmr_plugins/open_network/__init__.py#L70) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
 | [python/fdmr_plugins/open_network/rules.py:33](../python/fdmr_plugins/open_network/rules.py#L33) | `WEIR` | `0` |  |
 | [python/fdmr_plugins/river_routing/calibration.py:30](../python/fdmr_plugins/river_routing/calibration.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/river_routing/calibration.py:31](../python/fdmr_plugins/river_routing/calibration.py#L31) | `SCALE_LIMITS` | `(0.3, 3.0)` | a correction outside this says the data is wrong, not the river |

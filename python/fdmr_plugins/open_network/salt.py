@@ -5,7 +5,8 @@ the step, the rivers' inflows, and what passes each gate.
 
 - **Channels** are cut into cells of about `cell_m`; each has one dispersion
   length `dispersion_m` (lambda, the exchange flow lambda |Q| / dx between
-  neighbouring cells, as QUAL's; ref:dsm2).
+  neighbouring cells, as QUAL's; ref:dsm2), times a channel's own factor
+  where the region gives one (#178, `fdmr_plugins.carve`).
 - **Level boundaries** (the sea) bring in water at the concentration
   measured there (`boundary`: station per junction); water leaving there
   carries the node's mix.
@@ -36,7 +37,8 @@ class Salt:
         down = [c[1] for c in net.channels]
         length = [c[2] for c in net.channels]
         stage_nodes = [n for n, _ in d.run.stage]
-        self.tn = transport.Network(net.nodes, up, down, length, [cfg["dispersion_m"]] * len(up),
+        factor = list(getattr(d, "dispersion_factor", None) or [1.0] * len(up))  # a channel's own (#178)
+        self.tn = transport.Network(net.nodes, up, down, length, [cfg["dispersion_m"] * f for f in factor],
                                     pools=len(net.pools), openings=[(k, p[1][0][0]) for k, p in enumerate(net.pools)],
                                     boundary_nodes=stage_nodes, cell_length=cfg.get("cell_m", 500.0))
         times = d.run.t0 + d.run.dt * np.arange(d.run.steps + 1)
