@@ -516,9 +516,10 @@ def drive(inputs: Inputs, start: int, steps: int, tool) -> Driven:
     return Driven(net, run, net_op, run_op, op, specs, notes, names)
 
 
-def run(d: Driven, watch=None, points: bool = False):
+def run(d: Driven, watch=None, points: bool = False, flooded_scheme: str = "semi-implicit"):
     """Run our solver over a driven study, DWR's gates operated by DWR's
-    rules on our own water from the start (`operate.simulate`)."""
-    d.op.sv = operate.solver(d.net_op, d.run_op, d.specs)
+    rules on our own water from the start (`operate.simulate`).
+    `flooded_scheme`: how its flooded areas step their free surface (#174)."""
+    d.op.sv = operate.solver(d.net_op, d.run_op, d.specs, flooded_scheme=flooded_scheme)
     d.op.rules = operate.make_rules(d.op, operate.OurWater(d.op, d.op.sv))
     return operate.simulate(d.op, d.run_op, d.specs, 0, watch=watch, points=points)

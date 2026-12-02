@@ -131,10 +131,14 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                        "a network built from open data, #23: fdmr_plugins.open_network); flooded areas in two dimensions "
                        "(#121), and the ground beside the water as one (#125): it takes water only once the level outside is "
                        "over its bank's crest, which the water crosses as a broad-crested weir, critical over the crest until "
-                       "the far side drowns it",
+                       "the far side drowns it; the areas' free surface semi-implicit, so their step is held by the flow's "
+                       "speed, not the gravity wave's (#174), and each step's water through each of their faces kept, for "
+                       "what carries a substance through them",
                        "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and "
                        "rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 "
-                       "(ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
+                       "(ref:vreugdenhil1994); semi-implicit, Casulli 1990 (ref:casulli1990) with theta as Casulli and "
+                       "Cattani 1994 (ref:casulli1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP "
+                       "(ref:usgs3dep_image)",
                        "crates/fdmr-math saint_venant, fdmr_plugins.tidal_network, fdmr_plugins.dsm2.driver, fdmr_plugins.dsm2.ours, "
                        "fdmr_plugins.open_network")],
         "salinity": [Maths("dsm2-qual-ec", "Advection-dispersion of conductance (EC) along the channels and through junctions and reservoirs",
@@ -146,8 +150,10 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                            "flux-limited (van Leer's limiter in Sweby's form) within each channel and through a junction that only "
                            "passes water on, so that it smears no salt of its own; dispersion as QUAL's exchange flow lambda |Q| / dx "
                            "between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; "
-                           "pools well mixed; QUAL's own inflow concentrations",
-                           "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel "
+                           "pools well mixed; a flooded area's cells (flooded ground, #174) each well mixed, upwind between them "
+                           "and taken implicitly, over its bank faces as a pool's openings; QUAL's own inflow concentrations",
+                           "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
+                           "(ref:patankar1980); QUAL's dispersion law and DWR's channel "
                            "values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input); the variance budget that tells the "
                            "scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as "
                            "Schlichting et al. 2023 (ref:schlichting2023)",
@@ -237,6 +243,17 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                 "crates/fdmr-compute network/mod.rs step_to, crates/fdmr-math fate.rs burial_rate")],
     },
     "2d-field": {
+        "marsh-storage": [Maths("tidal-storage",
+                                "Tidal marsh and flats beside the mesh that its triangles leave out (#134): each unit a level pool "
+                                "over its own ground, at the mesh's level at its mouth, so it takes in its tidal prism over a "
+                                "rising tide and gives it back as the tide falls; its water well mixed; a parcel within reach "
+                                "of the mouth goes in at the rate the water there does, a stored one comes back at the rate "
+                                "its water leaves. Its creeks' lag behind the mouth is not taken",
+                                "A marsh basin's discharge from its hypsometry and the creek's level, Boon 1975 (ref:boon1975); "
+                                "the ground, USGS 3DEP (ref:usgs3dep_image); the areas, OpenStreetMap (ref:osm); the tide's "
+                                "datums, NOAA CO-OPS (ref:noaa_coops_mdapi)",
+                                "crates/fdmr-math tidal_storage.rs, crates/fdmr-compute mesh/storage.rs, fdmr_runner.marsh_build, "
+                                "fdmr_runner.bay storage_units")],
         "flow": [Maths("noaa-fvcom-forecast", "NOAA's operational FVCOM forecast for the bay, coarsened: currents depth-averaged; "
                        "temperature and salinity depth-averaged and in the region's layers (from NOAA's sigma layers, layer-remap)",
                        "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)", "fdmr_plugins.fvcom")],
@@ -566,6 +583,10 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-math/src/shallow2d.rs::ground_behind_a_bank_starts_dry_and_stays_dry_below_its_crest",
         "crates/fdmr-math/src/shallow2d.rs::an_overtopped_bank_floods_the_ground_by_the_water_it_passes",
         "crates/fdmr-math/src/shallow2d.rs::a_flow_given_over_a_bank_reaches_dry_ground_whole",
+        "crates/fdmr-math/src/shallow2d.rs::the_semi_implicit_step_floods_ground_as_the_explicit_one_does_in_a_tenth_of_the_steps",
+        "crates/fdmr-math/src/shallow2d.rs::a_seiche_keeps_its_period_on_long_semi_implicit_steps",
+        "crates/fdmr-math/src/shallow2d.rs::each_cell_changes_by_exactly_the_water_its_faces_passed",
+        "crates/fdmr-math/src/saint_venant/tests.rs::ground_in_a_network_records_each_cells_water_and_what_its_faces_passed",
         "python/tests/test_flooded_ground.py::test_banks_are_found_on_the_ground_with_their_crests",
         "python/tests/test_flooded_ground.py::test_ground_in_a_network_floods_only_over_its_bank",
         "python/tests/test_dsm2_driver.py::test_drive_forcing_units_signs_weighting_and_gates",
@@ -595,6 +616,20 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_transport_state.py::test_one_water_then_another_carries_on_as_one",
         "python/tests/test_transport_state.py::test_the_blocks_output_reads_as_quals",
         "python/tests/test_dsm2_driver.py::test_our_transport_block_runs_on_the_drivers_own_water",
+        "python/tests/test_transport_flooded.py::test_each_cell_changes_by_what_its_faces_passed",
+        "python/tests/test_transport_flooded.py::test_one_concentration_stays_so_through_flooded_ground",
+        "python/tests/test_transport_flooded.py::test_salt_carried_onto_flooded_ground_is_all_accounted_for",
+        "python/tests/test_transport_flooded.py::test_the_ground_changes_the_salt_in_the_channel_its_flow_changed",
+        "check: salinity and parcels with the ground and without, 2024 (tools/validation/flooded_ground/transport.py)",
+    ),
+    "tidal-storage": (
+        "crates/fdmr-math/src/tidal_storage.rs::a_plain_holds_its_area_times_the_depth_over_it",
+        "crates/fdmr-math/src/tidal_storage.rs::water_in_is_the_mouths_and_water_out_leaves_its_own",
+        "crates/fdmr-math/src/tidal_storage.rs::parcels_go_in_and_come_out_as_the_water_does",
+        "crates/fdmr-compute/src/mesh/mod.rs::parcels_go_into_a_marsh_beside_the_mesh_on_the_flood_and_come_back_on_the_ebb",
+        "python/tests/test_marsh_storage.py::test_the_tide_reaches_marsh_through_its_creek_and_not_behind_a_levee",
+        "python/tests/test_marsh_storage.py::test_a_units_table_is_put_on_the_meshs_datum_at_its_mouth",
+        "check: the units' prisms and tidal areas (tools/validation/marsh_storage/README.md)",
     ),
     "prescribed": ("python/tests/test_transport.py::test_a_land_unit_returns_the_salt_it_took_a_window_later",),
     "salt-balance": ("python/tests/test_transport.py::test_a_land_unit_returns_the_salt_it_took_a_window_later",),
@@ -679,6 +714,7 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-compute/src/mesh/mod.rs::spreading_matches_diffusion_and_stays_even_over_a_sloping_bed",
         "crates/fdmr-compute/src/mesh/mod.rs::mass_is_conserved_under_spreading",
         "crates/fdmr-compute/src/mesh/mod.rs::an_even_start_stays_even_where_the_diffusivity_varies",
+        "python/tests/test_transport_flooded.py::test_parcels_cross_the_bank_into_the_ground_and_back",
         "crates/fdmr-compute/src/river.rs::mass_balances_with_decay_and_outflow",
     ),
     "parcel-backtrace": (

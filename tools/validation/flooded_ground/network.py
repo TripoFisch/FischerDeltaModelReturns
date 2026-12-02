@@ -179,6 +179,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", type=Path, required=True)
     ap.add_argument("--runs", nargs="*", default=list(RUNS), choices=RUNS)
     ap.add_argument("--tidal-pools", type=Path, help="add these tidal pools (#163) to every run; default: dsm2.toml `tidal_pools`, if set")
+    ap.add_argument("--flooded-scheme", default="semi-implicit", choices=("semi-implicit", "explicit"),
+                    help="how the ground's blocks step their free surface (#174; explicit as #121 built them)")
     a = ap.parse_args(argv)
     if END >= INPUTS_END:  # study.build reads a day past the run's end too
         sys.exit(f"the run ends {END}, past DWR's historical inputs (to {INPUTS_END})")
@@ -205,7 +207,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ground = load_ground(a.region, pools_file, date.fromisoformat(START))  # the ground and its works as they stood when the run starts
     rivers = river_channels.load(a.region)
-    out = {"run": [START, END], "step_s": dt, "seconds": clock, "runs": {},
+    out = {"run": [START, END], "step_s": dt, "seconds": clock, "runs": {}, "flooded_scheme": a.flooded_scheme,
            "tidal_pools": str(pools_file.name) if pools_file else None}
     daily = {}
     for label in a.runs:
@@ -225,7 +227,7 @@ def main(argv: list[str] | None = None) -> int:
             fed = forks_inflow(times, moke)
             d.run_op.inflow = [(n, fed.tolist() if n == n446 else s_) for n, s_ in d.run_op.inflow]
             notes.append("node 446 fed the forks' measured flow less DWR's Mokelumne (forks_2024.json)")
-        z, q, e = driver.run(d)
+        z, q, e = driver.run(d, flooded_scheme=a.flooded_scheme)
         clock[label] = round(time.time() - t)
         ids = list(d.net_op.node_ids)
         rec = {"notes": notes, "benson": against(STAGE, times, z[:, ids.index(WEIR_NODE)])}

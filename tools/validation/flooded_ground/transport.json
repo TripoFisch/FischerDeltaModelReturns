@@ -1,0 +1,621 @@
+{
+ "run": [
+  "2024-01-15",
+  "2024-03-22"
+ ],
+ "step_s": 300,
+ "flooded_scheme": "semi-implicit",
+ "runs": {
+  "river": {
+   "seconds": {
+    "solver_s": 168,
+    "water_s": 1,
+    "transport_s": 128,
+    "parcels_s": 151
+   },
+   "peak_mb": 1986,
+   "mass_check": {
+    "mass_start": 0.0,
+    "mass_end": 549049517823.23,
+    "in": 95526376336802.25,
+    "out": 94961628414704.64,
+    "unaccounted": -15698404274.375,
+    "substeps_most": 18
+   },
+   "cells": 6278,
+   "ground_cells": [],
+   "parcels": {
+    "2024-02-01": {
+     "ground_most": 0.0,
+     "ground_most_at_h": 1,
+     "in_water_end": 0.9371
+    },
+    "2024-03-01": {
+     "ground_most": 0.0,
+     "ground_most_at_h": 1,
+     "in_water_end": 0.8372
+    }
+   }
+  },
+  "river+ground": {
+   "seconds": {
+    "solver_s": 404,
+    "water_s": 1,
+    "transport_s": 318,
+    "parcels_s": 253
+   },
+   "peak_mb": 6933,
+   "mass_check": {
+    "mass_start": 0.0,
+    "mass_end": 549287180653.7201,
+    "in": 95527241725580.47,
+    "out": 94962280031768.72,
+    "unaccounted": -15674513158.03125,
+    "substeps_most": 18
+   },
+   "cells": 6278,
+   "ground_cells": [
+    627,
+    3024,
+    75
+   ],
+   "ground_ec_daily": {
+    "2024-01-16": [
+     0.2,
+     0.0,
+     0.0
+    ],
+    "2024-01-17": [
+     2.9,
+     0.0,
+     0.0
+    ],
+    "2024-01-18": [
+     5.8,
+     0.0,
+     0.0
+    ],
+    "2024-01-19": [
+     10.8,
+     0.0,
+     0.0
+    ],
+    "2024-01-20": [
+     23.2,
+     0.0,
+     0.0
+    ],
+    "2024-01-21": [
+     37.6,
+     0.0,
+     0.0
+    ],
+    "2024-01-22": [
+     50.4,
+     0.0,
+     0.0
+    ],
+    "2024-01-23": [
+     52.4,
+     0.0,
+     0.0
+    ],
+    "2024-01-24": [
+     48.7,
+     0.0,
+     0.0
+    ],
+    "2024-01-25": [
+     47.5,
+     0.0,
+     0.0
+    ],
+    "2024-01-26": [
+     44.6,
+     0.0,
+     0.0
+    ],
+    "2024-01-27": [
+     41.5,
+     0.0,
+     0.0
+    ],
+    "2024-01-28": [
+     40.2,
+     0.0,
+     0.0
+    ],
+    "2024-01-29": [
+     39.9,
+     0.0,
+     0.0
+    ],
+    "2024-01-30": [
+     39.8,
+     0.0,
+     0.0
+    ],
+    "2024-01-31": [
+     42.6,
+     0.0,
+     0.0
+    ],
+    "2024-02-01": [
+     50.3,
+     0.0,
+     0.0
+    ],
+    "2024-02-02": [
+     50.5,
+     0.0,
+     0.0
+    ],
+    "2024-02-03": [
+     49.8,
+     0.0,
+     0.0
+    ],
+    "2024-02-04": [
+     51.0,
+     0.0,
+     0.0
+    ],
+    "2024-02-05": [
+     71.1,
+     0.0,
+     0.0
+    ],
+    "2024-02-06": [
+     69.3,
+     0.0,
+     0.0
+    ],
+    "2024-02-07": [
+     67.9,
+     0.0,
+     0.0
+    ],
+    "2024-02-08": [
+     66.5,
+     0.0,
+     0.0
+    ],
+    "2024-02-09": [
+     64.8,
+     0.0,
+     0.0
+    ],
+    "2024-02-10": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "2024-02-11": [
+     65.4,
+     0.0,
+     0.0
+    ],
+    "2024-02-12": [
+     65.4,
+     0.0,
+     0.0
+    ],
+    "2024-02-13": [
+     65.9,
+     0.0,
+     0.0
+    ],
+    "2024-02-14": [
+     66.2,
+     0.0,
+     0.0
+    ],
+    "2024-02-15": [
+     67.2,
+     0.0,
+     0.0
+    ],
+    "2024-02-16": [
+     67.6,
+     0.0,
+     0.0
+    ],
+    "2024-02-17": [
+     69.6,
+     0.0,
+     0.0
+    ],
+    "2024-02-18": [
+     74.4,
+     0.0,
+     0.0
+    ],
+    "2024-02-19": [
+     81.7,
+     0.0,
+     0.0
+    ],
+    "2024-02-20": [
+     79.8,
+     0.0,
+     0.0
+    ],
+    "2024-02-21": [
+     76.7,
+     0.0,
+     0.0
+    ],
+    "2024-02-22": [
+     74.9,
+     0.0,
+     0.0
+    ],
+    "2024-02-23": [
+     74.3,
+     0.0,
+     0.0
+    ],
+    "2024-02-24": [
+     74.2,
+     0.0,
+     0.0
+    ],
+    "2024-02-25": [
+     74.8,
+     0.0,
+     0.0
+    ],
+    "2024-02-26": [
+     75.2,
+     0.0,
+     0.0
+    ],
+    "2024-02-27": [
+     75.3,
+     0.0,
+     0.0
+    ],
+    "2024-02-28": [
+     75.2,
+     0.0,
+     0.0
+    ],
+    "2024-02-29": [
+     76.0,
+     0.0,
+     0.0
+    ],
+    "2024-03-01": [
+     78.1,
+     0.0,
+     0.0
+    ],
+    "2024-03-02": [
+     84.4,
+     0.0,
+     0.0
+    ],
+    "2024-03-03": [
+     77.4,
+     0.0,
+     0.0
+    ],
+    "2024-03-04": [
+     70.9,
+     0.0,
+     0.0
+    ],
+    "2024-03-05": [
+     69.2,
+     0.0,
+     0.0
+    ],
+    "2024-03-06": [
+     69.9,
+     0.0,
+     0.0
+    ],
+    "2024-03-07": [
+     71.1,
+     0.0,
+     0.0
+    ],
+    "2024-03-08": [
+     71.2,
+     0.0,
+     0.0
+    ],
+    "2024-03-09": [
+     71.7,
+     0.0,
+     0.0
+    ],
+    "2024-03-10": [
+     72.8,
+     0.0,
+     0.0
+    ],
+    "2024-03-11": [
+     73.8,
+     0.0,
+     0.0
+    ],
+    "2024-03-12": [
+     74.2,
+     0.0,
+     0.0
+    ],
+    "2024-03-13": [
+     74.3,
+     0.0,
+     0.0
+    ],
+    "2024-03-14": [
+     73.8,
+     0.0,
+     0.0
+    ],
+    "2024-03-15": [
+     74.1,
+     0.0,
+     0.0
+    ],
+    "2024-03-16": [
+     74.3,
+     0.0,
+     0.0
+    ],
+    "2024-03-17": [
+     73.7,
+     0.0,
+     0.0
+    ],
+    "2024-03-18": [
+     73.9,
+     0.0,
+     0.0
+    ],
+    "2024-03-19": [
+     74.7,
+     0.0,
+     0.0
+    ],
+    "2024-03-20": [
+     74.7,
+     0.0,
+     0.0
+    ],
+    "2024-03-21": [
+     74.4,
+     0.0,
+     0.0
+    ]
+   },
+   "parcels": {
+    "2024-02-01": {
+     "ground_most": 0.5475,
+     "ground_most_at_h": 12,
+     "in_water_end": 0.9424
+    },
+    "2024-03-01": {
+     "ground_most": 0.6124,
+     "ground_most_at_h": 11,
+     "in_water_end": 0.872
+    }
+   },
+   "ec_changed_most": [
+    {
+     "channel": 333,
+     "largest_daily_change_uScm": 21.9,
+     "largest_daily_change_pct": 23.97,
+     "on": "2024-02-07",
+     "mean_without_uScm": 100.0
+    },
+    {
+     "channel": 555,
+     "largest_daily_change_uScm": -0.5,
+     "largest_daily_change_pct": -23.55,
+     "on": "2024-01-25",
+     "mean_without_uScm": 95.3
+    },
+    {
+     "channel": 338,
+     "largest_daily_change_uScm": 19.3,
+     "largest_daily_change_pct": 20.49,
+     "on": "2024-02-07",
+     "mean_without_uScm": 97.4
+    },
+    {
+     "channel": 337,
+     "largest_daily_change_uScm": 15.7,
+     "largest_daily_change_pct": 16.36,
+     "on": "2024-01-24",
+     "mean_without_uScm": 94.6
+    },
+    {
+     "channel": 361,
+     "largest_daily_change_uScm": -14.7,
+     "largest_daily_change_pct": -15.68,
+     "on": "2024-01-21",
+     "mean_without_uScm": 127.3
+    },
+    {
+     "channel": 340,
+     "largest_daily_change_uScm": 22.4,
+     "largest_daily_change_pct": 14.61,
+     "on": "2024-02-05",
+     "mean_without_uScm": 116.3
+    },
+    {
+     "channel": 332,
+     "largest_daily_change_uScm": -25.5,
+     "largest_daily_change_pct": -14.48,
+     "on": "2024-02-12",
+     "mean_without_uScm": 158.9
+    },
+    {
+     "channel": 362,
+     "largest_daily_change_uScm": -15.2,
+     "largest_daily_change_pct": -14.11,
+     "on": "2024-01-22",
+     "mean_without_uScm": 128.3
+    },
+    {
+     "channel": 356,
+     "largest_daily_change_uScm": 17.9,
+     "largest_daily_change_pct": 13.92,
+     "on": "2024-02-05",
+     "mean_without_uScm": 109.8
+    },
+    {
+     "channel": 331,
+     "largest_daily_change_uScm": -27.9,
+     "largest_daily_change_pct": -13.84,
+     "on": "2024-02-13",
+     "mean_without_uScm": 184.9
+    },
+    {
+     "channel": 365,
+     "largest_daily_change_uScm": -28.4,
+     "largest_daily_change_pct": -13.53,
+     "on": "2024-01-30",
+     "mean_without_uScm": 186.9
+    },
+    {
+     "channel": 330,
+     "largest_daily_change_uScm": -31.6,
+     "largest_daily_change_pct": -13.2,
+     "on": "2024-01-29",
+     "mean_without_uScm": 220.3
+    },
+    {
+     "channel": 329,
+     "largest_daily_change_uScm": -32.7,
+     "largest_daily_change_pct": -11.99,
+     "on": "2024-01-29",
+     "mean_without_uScm": 266.0
+    },
+    {
+     "channel": 341,
+     "largest_daily_change_uScm": 16.9,
+     "largest_daily_change_pct": 11.84,
+     "on": "2024-02-08",
+     "mean_without_uScm": 121.1
+    },
+    {
+     "channel": 360,
+     "largest_daily_change_uScm": -9.6,
+     "largest_daily_change_pct": -10.72,
+     "on": "2024-01-20",
+     "mean_without_uScm": 127.8
+    }
+   ],
+   "parcels_changed_most": {
+    "2024-02-01": [
+     {
+      "channel": 332,
+      "mean_share_change": 0.00333,
+      "mean_share_without": 0.01055
+     },
+     {
+      "channel": 338,
+      "mean_share_change": -0.0032,
+      "mean_share_without": 0.0237
+     },
+     {
+      "channel": 45,
+      "mean_share_change": -0.00307,
+      "mean_share_without": 0.03966
+     },
+     {
+      "channel": 42,
+      "mean_share_change": -0.00179,
+      "mean_share_without": 0.0202
+     },
+     {
+      "channel": 351,
+      "mean_share_change": -0.00167,
+      "mean_share_without": 0.01471
+     },
+     {
+      "channel": 362,
+      "mean_share_change": 0.00164,
+      "mean_share_without": 0.04195
+     },
+     {
+      "channel": 320,
+      "mean_share_change": -0.00157,
+      "mean_share_without": 0.01238
+     },
+     {
+      "channel": 46,
+      "mean_share_change": -0.00149,
+      "mean_share_without": 0.02945
+     },
+     {
+      "channel": 331,
+      "mean_share_change": 0.00143,
+      "mean_share_without": 0.00441
+     },
+     {
+      "channel": 47,
+      "mean_share_change": -0.00139,
+      "mean_share_without": 0.0219
+     }
+    ],
+    "2024-03-01": [
+     {
+      "channel": 365,
+      "mean_share_change": -0.00517,
+      "mean_share_without": 0.02065
+     },
+     {
+      "channel": 332,
+      "mean_share_change": -0.00495,
+      "mean_share_without": 0.01981
+     },
+     {
+      "channel": 46,
+      "mean_share_change": -0.00434,
+      "mean_share_without": 0.04756
+     },
+     {
+      "channel": 557,
+      "mean_share_change": -0.00341,
+      "mean_share_without": 0.01507
+     },
+     {
+      "channel": 47,
+      "mean_share_change": -0.00328,
+      "mean_share_without": 0.03887
+     },
+     {
+      "channel": 360,
+      "mean_share_change": -0.00316,
+      "mean_share_without": 0.01481
+     },
+     {
+      "channel": 49,
+      "mean_share_change": -0.00312,
+      "mean_share_without": 0.02575
+     },
+     {
+      "channel": 357,
+      "mean_share_change": -0.0029,
+      "mean_share_without": 0.01325
+     },
+     {
+      "channel": 333,
+      "mean_share_change": -0.00288,
+      "mean_share_without": 0.01165
+     },
+     {
+      "channel": 559,
+      "mean_share_change": -0.00252,
+      "mean_share_without": 0.00634
+     }
+    ]
+   }
+  }
+ }
+}

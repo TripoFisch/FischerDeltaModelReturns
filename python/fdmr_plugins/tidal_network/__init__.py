@@ -327,18 +327,44 @@ class Points:
     q: list  # per channel, (records, points) m3/s, positive downstream
     area: np.ndarray  # (records, channels, 2) m2
     volume: np.ndarray  # (records, channels) m3
+    # Per flooded area (#174), with a stepped run's points (`fdmr_plugins.dsm2.operate.simulate`): its
+    # water cell by cell, and what each face passed over each step (`BlockWater`).
+    blocks: list = field(default_factory=list)
 
 
-def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4, points: bool = False):
+@dataclass
+class BlockWater:
+    """A flooded area's water over a run, cell by cell (#174): each cell's
+    water at each record (m3), and the water each face passed over the step
+    ending at each record (m3, east or north; record 0 none), in its
+    `fdmr_plugins.flooded.Layout`'s order, the faces between cells first,
+    then the breaches' faces. A cell changes by exactly what its faces
+    passed."""
+
+    volume: np.ndarray  # (records, cells)
+    passed: np.ndarray  # (records, faces + breach faces)
+
+
+def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4, points: bool = False,
+             flooded_scheme: str = "semi-implicit"):
     """Run our solver over the window: node levels (outputs, nodes), channel
     end flows (outputs, channels, 2), and each element's unknowns followed by
     the water it holds, every `every` steps. With `points`, also every
-    channel's `Points`, the start first."""
+    channel's `Points`, the start first, and with flooded areas (every
+    step kept) their water cell by cell (`Points.blocks`), the run stepped
+    from Python as `fdmr_plugins.dsm2.operate.simulate` steps it.
+    `flooded_scheme`: how the flooded areas step their free surface
+    ("semi-implicit", or "explicit" as #121 built them, #174)."""
     import fdmr_py
 
+    if points and net.flooded:
+        if every != 1:
+            raise ValueError("a flooded area's water cell by cell needs every step (every=1)")
+        return _stepped(net, run, tolerance, flooded_scheme)
     z, q, e, p = fdmr_py.saint_venant_run(
         net.nodes, net.channels, net.pools, net.links, net.flooded, run.initial, run.dt, run.steps, every,
         run.theta, tolerance, run.stage, run.inflow, run.params, points=points, midpoints=net.midpoints,
+        flooded_scheme=flooded_scheme,
     )
     out = np.array(z), np.array(q).reshape(len(q), -1, 2), np.array(e)
     if not points:
@@ -346,6 +372,43 @@ def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4, po
     flat = np.array(p)
     del p
     return (*out, points_from(flat, net.channels))
+
+
+def _stepped(net: Network, run: Run, tolerance: float, flooded_scheme: str):
+    """`simulate` with points, stepped one step at a time, keeping each
+    flooded area's water cell by cell (#174)."""
+    import fdmr_py
+
+    sv = fdmr_py.SaintVenant(net.nodes, net.channels, net.pools, net.links, net.flooded, run.initial, run.dt,
+                             run.steps, run.theta, tolerance, run.stage, run.inflow, run.params,
+                             midpoints=net.midpoints, flooded_scheme=flooded_scheme)
+    n = run.steps
+    p0 = sv.points()
+    flat = np.empty((n + 1, len(p0)))
+    flat[0] = p0
+    blocks, counts = [], []
+    for k in range(len(net.flooded)):
+        held, count = sv.block_water(k)
+        b = BlockWater(np.empty((n + 1, len(held))), np.zeros((n + 1, len(count))))
+        b.volume[0] = held
+        blocks.append(b)
+        counts.append(np.array(count))
+    zs, qs, es = [], [], []
+    for i in range(n):
+        sv.step([], [])
+        zs.append(sv.node_levels())
+        qs.append(sv.end_flows())
+        es.append(sv.elements())
+        flat[i + 1] = sv.points()
+        for k, b in enumerate(blocks):
+            held, now = sv.block_water(k)
+            now = np.array(now)
+            b.volume[i + 1] = held
+            b.passed[i + 1] = now - counts[k]
+            counts[k] = now
+    pts = points_from(flat, net.channels)
+    pts.blocks = blocks
+    return np.array(zs), np.array(qs).reshape(n, -1, 2), np.array(es), pts
 
 
 def points_from(flat: np.ndarray, channels: list) -> Points:

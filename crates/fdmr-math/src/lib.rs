@@ -18,6 +18,7 @@ pub mod saint_venant;
 pub mod salinity;
 pub mod shallow2d;
 pub mod signal;
+pub mod tidal_storage;
 pub mod visits;
 
 /// Gravitational acceleration, m/s².

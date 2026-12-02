@@ -735,6 +735,46 @@ impl MeshEngine {
         self.core.borrow_mut().set_areas(masks);
     }
 
+    /// Tidal marsh and flats beside the mesh (#134), as the reach's geometry
+    /// lists them (docs/format.md, `storage`): per unit its mouth's node and
+    /// reach (m), and its table's rows: `rows[k]` rows each, levels (m, on the
+    /// mesh's datum) and volumes (m³) one after another in `levels` and
+    /// `volumes`. Units whose node or table does not fit are left out.
+    pub fn set_storage(
+        &mut self,
+        nodes: &[u32],
+        reach: &[f64],
+        rows: &[u32],
+        levels: &[f64],
+        volumes: &[f64],
+    ) {
+        let n = self.core.borrow().node_count();
+        let mut units = Vec::new();
+        let mut at = 0usize;
+        for (k, &node) in nodes.iter().enumerate() {
+            let m = rows.get(k).map_or(0, |&r| r as usize);
+            let (Some(l), Some(v)) = (levels.get(at..at + m), volumes.get(at..at + m)) else {
+                break;
+            };
+            at += m;
+            if (node as usize) < n && m >= 2 {
+                units.push((
+                    node as usize,
+                    reach.get(k).copied().unwrap_or(0.0),
+                    l.to_vec(),
+                    v.to_vec(),
+                ));
+            }
+        }
+        self.core.borrow_mut().set_storage(&units);
+    }
+
+    /// The parcels' mass in each unit of storage beside the mesh, kg (#134).
+    #[must_use]
+    pub fn stored_mass(&self) -> Vec<f64> {
+        self.core.borrow().stored_mass()
+    }
+
     /// The view the flow particles move in: 0 or 1 the depth mean, 2 the
     /// surface view, 3 the near-bed view.
     pub fn set_particle_view(&mut self, view: u8) {

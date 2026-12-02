@@ -25,17 +25,25 @@ mass check's error of 2e-5 that later steps do not add to.
 
 A gate on a channel end is a link (or, operated, a gate) from the end, on a
 node of its own, to the junction: it carries the end's flow and holds no
-water, so for the block the two nodes are one, as on DWR's grid. A flooded 2D block (#121, #125) is not
-yet a place the block carries salt through, and is refused (#174).
+water, so for the block the two nodes are one, as on DWR's grid.
+
+A flooded area (a 2D block: flooded ground beside the network, #125, or a
+flooded island, #121) is a place the block carries salt through, cell by
+cell (#174, `fdmr_plugins.transport.Basin`): the solver counts the water
+each of its faces passes, so each step's water through a face is the
+difference of two counts (`fdmr_plugins.tidal_network.BlockWater`), and
+each cell changes by exactly what its faces passed. Its bank faces pass
+what the network gave the area over the step, theta-weighted as the
+channels' end flows are, so the node balances.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
-from . import CELL_LENGTH, Network
+from . import CELL_LENGTH, Basin, Network
 
 
 @dataclass
@@ -49,6 +57,11 @@ class State:
     pool_volume: np.ndarray  # (records, pools) m3
     opening_flow: np.ndarray  # (records, openings) m3/s into the pool, the step's mean, in the network's column order
     qext: np.ndarray  # (records, external flows) m3/s, over the step ending at each record
+    # Per flooded area (#174): its cells' water at each record (records, cells) m3, and its faces' flows
+    # over the step ending at each record (records, faces) m3/s, the faces between cells (west or south to
+    # east or north) then its bank faces (into the area), as `fdmr_plugins.transport.Water` takes them.
+    basin_volume: list = field(default_factory=list)
+    basin_flow: list = field(default_factory=list)
 
     @property
     def records(self) -> int:
@@ -80,9 +93,10 @@ def from_solver(net, run, e: np.ndarray, points, pool_sizes: list[int] | None = 
     Kept in 32-bit floats by default, as a tidefile keeps them: a whole live
     run's then fits beside the cycles. Nothing refers back to `points`, which
     can be let go."""
-    if net.flooded:
-        raise ValueError("a flooded 2D block is not yet a place the transport block carries salt through (#174)")
     n = run.steps + 1
+    if net.flooded and len(getattr(points, "blocks", [])) != len(net.flooded):
+        raise ValueError("the flooded areas' water is needed cell by cell: simulate with points, stepped "
+                         "(the driver's operate.simulate)")
     if points.volume.shape[0] != n or e.shape[0] != run.steps:
         raise ValueError("the transport block needs every step: simulate with every=1 and points")
     theta = float(run.theta)
@@ -111,7 +125,18 @@ def from_solver(net, run, e: np.ndarray, points, pool_sizes: list[int] | None = 
         came = sum(float(m[1]) for m in mine) + float(qext[1, where == p].sum())
         pool_volume[0, p] = float(e[0, off + size]) - run.dt * came
         off += size + 1  # its unknowns, then the water it holds
-    return State(int(run.t0), float(run.dt), flow, np.array(points.volume, dtype=dtype), pool_volume, opening_flow, qext)
+    basin_volume, basin_flow = [], []
+    for spec, b in zip(net.flooded, getattr(points, "blocks", [])):
+        lay = flooded_layout(spec)
+        if b.volume.shape[1] != len(lay.cells) or b.passed.shape[1] != lay.faces + len(lay.bank_cell):
+            raise ValueError("a flooded area's water is not on its layout")
+        flows = np.array(b.passed, dtype=dtype)  # in the kept precision: no whole-run 64-bit copy
+        flows /= dtype(run.dt)
+        flows[:, lay.faces:] *= lay.bank_sign.astype(dtype)  # bank faces: into the area
+        basin_volume.append(np.asarray(b.volume, dtype=dtype))
+        basin_flow.append(flows)
+    return State(int(run.t0), float(run.dt), flow, np.array(points.volume, dtype=dtype), pool_volume, opening_flow, qext,
+                 basin_volume, basin_flow)
 
 
 def _opening_columns(net) -> list[list[int]]:
@@ -160,5 +185,17 @@ def network(net, dispersion: np.ndarray, boundary_nodes: list[int], cell_length:
         for j, o in enumerate(pool[1]):
             openings[cols[p][j]] = (p, int(node_of[o[0]]))
     bn = sorted({int(node_of[b]) for b in boundary_nodes})
+    basins = []
+    for spec in net.flooded:
+        lay = flooded_layout(spec)
+        breach_node = np.array([int(br[0]) for br in spec[5]], dtype=int)
+        basins.append(Basin(len(lay.cells), lay.face_a, lay.face_b, lay.bank_cell, node_of[breach_node[lay.bank_breach]]))
     return Network(len(roots), up, down, [c[2] for c in net.channels], np.asarray(dispersion, dtype=float),
-                   len(net.pools), openings, bn, cell_length), node_of
+                   len(net.pools), openings, bn, cell_length, basins), node_of
+
+
+def flooded_layout(spec: tuple):
+    """A flooded area's cells and faces (`fdmr_plugins.flooded.layout`)."""
+    from fdmr_plugins.flooded import layout
+
+    return layout(spec)

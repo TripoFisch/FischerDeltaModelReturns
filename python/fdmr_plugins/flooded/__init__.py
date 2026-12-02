@@ -71,6 +71,63 @@ class Block:
         return (self.lon0 + (i + 0.5) * self.dx / KX, self.lat0 + (j + 0.5) * self.dx / KY)
 
 
+@dataclass
+class Layout:
+    """Where a flooded area's water goes, cell by cell (#174), in the order
+    our solver counts it (`fdmr_math::saint_venant::Layout`, the binding's
+    `SaintVenant.block_layout`): its cells with a bed (grid numbers), its
+    faces between two of them (the west or south cell and the east or north
+    one, as indices into `cells`), and its breaches' faces (breach, cell,
+    +1 where water passing east or north comes in)."""
+
+    cells: np.ndarray
+    face_a: np.ndarray
+    face_b: np.ndarray
+    bank_breach: np.ndarray
+    bank_cell: np.ndarray
+    bank_sign: np.ndarray
+
+    @property
+    def faces(self) -> int:
+        return len(self.face_a)
+
+
+def layout(spec: tuple) -> Layout:
+    """A flooded area's `Layout` from its spec (`Block.spec()`, as a network
+    holds it): the cells with a bed in grid order; the x faces row by row,
+    then the y faces, between two cells with a bed and not a breach's; then
+    each breach's faces in turn."""
+    nx, ny, _, bed, _, breaches_ = spec[:6]
+    has = np.isfinite(np.asarray(bed, dtype=float))
+    index = np.full(nx * ny, -1, dtype=int)
+    cells = np.flatnonzero(has)
+    index[cells] = np.arange(len(cells))
+    bank, on_breach = [], set()
+    for k, (_, faces, *_) in enumerate(breaches_):
+        for c, side in faces:
+            i, j = c % nx, c // nx
+            f = {WEST: j * (nx + 1) + i, EAST: j * (nx + 1) + i + 1,
+                 SOUTH: (nx + 1) * ny + j * nx + i, NORTH: (nx + 1) * ny + (j + 1) * nx + i}[side]
+            on_breach.add(f)
+            bank.append((k, int(index[c]), 1.0 if side in (WEST, SOUTH) else -1.0))
+    a, b = [], []
+    for j in range(ny):
+        for i in range(1, nx):
+            l, r = j * nx + i - 1, j * nx + i
+            if has[l] and has[r] and j * (nx + 1) + i not in on_breach:
+                a.append(index[l])
+                b.append(index[r])
+    for j in range(1, ny):
+        for i in range(nx):
+            l, r = (j - 1) * nx + i, j * nx + i
+            if has[l] and has[r] and (nx + 1) * ny + j * nx + i not in on_breach:
+                a.append(index[l])
+                b.append(index[r])
+    bk = np.array(bank, dtype=float).reshape(-1, 3)
+    return Layout(cells, np.array(a, dtype=int), np.array(b, dtype=int), bk[:, 0].astype(int), bk[:, 1].astype(int),
+                  bk[:, 2])
+
+
 def water_cells(points: list, dx: float, reach: float | None = None) -> tuple:
     """A grid over mapped water: (nx, ny, lon0, lat0, wet), a cell wet if a
     water point lies within `reach` m of its centre (1.2 dx by default; 0:

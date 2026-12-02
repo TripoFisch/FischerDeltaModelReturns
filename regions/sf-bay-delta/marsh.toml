@@ -1,0 +1,126 @@
+# Tidal marsh and flats beside the Bay mesh (#134): storage the tide fills and
+# drains through mouths on the mesh (docs/contract.md, flooded-area, as a level
+# pool; fdmr_math::tidal_storage). Data only.
+#
+# Built: python -m fdmr_runner.marsh_build regions/sf-bay-delta --bay-geometry <a
+# published cycle's geometry/bay.json> [--work DIR]
+# into marsh_storage.json, which the Bay's publish puts in its geometry
+# (fdmr_runner.bay, `storage`) for the parcels.
+#
+# The areas: the coverage audit's marsh and flats that no reach carries
+# (uncovered_water.json, fdmr_runner.water_audit; OpenStreetMap's outlines,
+# ref:osm), each of at least `min_km2`. Within each, its tidal ground: the
+# cells of USGS 3DEP's bare earth (ref:usgs3dep_image) that the tide reaches
+# from the mesh's water without crossing ground above `reach_above_mhhw_m`
+# over mean higher high water, on 10 m cells each the highest of its 3.3 m
+# cells (so a levee's crest a few metres wide still stands), whose ground
+# stands in the band the tide works the place over: a marsh plain at or above
+# mean sea level, a flat at or above mean lower low water. A managed wetland
+# behind its levee is not tidal storage: it is a land unit (#128), whose
+# gates DWR's model carries in Suisun Marsh. 3DEP's bare earth shows Suisun's
+# managed wetlands open to the tide at 0.5 to 1.5 m NAVD88 (where gates and
+# culverts pass through their levees), over ground subsided to 0.3 to 0.5 m:
+# the band leaves them out (tools/validation/marsh_storage/README.md).
+
+from = "uncovered_water.json"
+kinds = ["marsh", "flat"]
+min_km2 = { marsh = 1.0, flat = 0.05 }
+ground = "usgs3dep"
+# m: the ground is read on 3.3 m cells (fdmr_runner.ground_build CELL_DEG) and
+# the tide's reach found on cells of three by three of them, each the highest.
+pool_cells = 3
+# m over MHHW: the tide reaches ground below this (FDMR's choice: spring
+# tides stand 0.2 to 0.3 m over MHHW at the Bay's stations, CO-OPS's tables).
+reach_above_mhhw_m = 0.3
+# m: a unit's mouths nearer each other than this are one unit, at the mouth
+# serving the most ground (FDMR's choice: about a marsh's creek network).
+group_m = 2000.0
+# m: the mesh's water about a unit's mouth that it draws from on the flood,
+# for the parcels (FDMR's choice: a few of the mesh's triangles at the shore).
+reach_m = 500.0
+# m: the box about each area read for its ground and the mesh's water.
+margin_m = 600.0
+
+# The tide's datums at NOAA's stations, on NAVD88 (CO-OPS's datums, National
+# Tidal Datum Epoch 1983-2001, ref:noaa_coops_mdapi, read 1 Dec 2026: each
+# datum less NAVD88 on the station's own datum). Each area takes its nearest.
+[[station]]
+id = "9414290"
+name = "San Francisco"
+lon = -122.46589
+lat = 37.806305
+mhhw = 1.798
+msl = 0.969
+mllw = 0.018
+
+[[station]]
+id = "9414523"
+name = "Redwood City"
+lon = -122.21191
+lat = 37.506813
+mhhw = 2.140
+msl = 0.982
+mllw = -0.360
+
+[[station]]
+id = "9414750"
+name = "Alameda"
+lon = -122.30026
+lat = 37.771954
+mhhw = 1.941
+msl = 0.981
+mllw = -0.070
+
+[[station]]
+id = "9414863"
+name = "Richmond"
+lon = -122.4
+lat = 37.9283
+mhhw = 1.846
+msl = 0.996
+mllw = 0.005
+
+[[station]]
+id = "9415102"
+name = "Martinez-Amorco Pier"
+lon = -122.1252
+lat = 38.0346
+mhhw = 1.809
+msl = 1.046
+mllw = 0.175
+
+[[station]]
+id = "9415144"
+name = "Port Chicago"
+lon = -122.0395
+lat = 38.056
+mhhw = 1.833
+msl = 1.116
+mllw = 0.335
+
+[[station]]
+id = "9415218"
+name = "Mare Island"
+lon = -122.25
+lat = 38.07
+mhhw = 1.865
+msl = 1.046
+mllw = 0.110
+
+[[station]]
+id = "9415252"
+name = "Petaluma River Entrance"
+lon = -122.50567
+lat = 38.115307
+mhhw = 1.921
+msl = 1.073
+mllw = 0.089
+
+[[station]]
+id = "9415623"
+name = "Napa, Napa River"
+lon = -122.28
+lat = 38.2983
+mhhw = 2.012
+msl = 1.086
+mllw = -0.079

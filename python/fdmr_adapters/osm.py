@@ -100,3 +100,29 @@ def outlines(elements: list[str], get=query) -> list[list[tuple[float, float]]]:
     if missing:
         raise ValueError(f"OpenStreetMap has no {sorted(missing)}")
     return out
+
+
+API = "https://api.openstreetmap.org/api/0.6"
+
+
+def outline_api(element: str, get=None) -> list[list[tuple[float, float]]]:
+    """One area's edges as `outlines` gives them, from OpenStreetMap's own
+    API (`<type>/<id>/full`: the element, its ways and their nodes) rather
+    than Overpass, for when Overpass is too busy: a way's line, or each of a
+    relation's member ways' lines."""
+    import xml.etree.ElementTree as ET
+
+    from .http import request
+
+    kind, _, ident = element.partition("/")
+    if kind not in ("way", "relation") or not ident.isdigit():
+        raise ValueError(f"not an OpenStreetMap way or relation: {element}")
+    root = ET.fromstring((get or request)(f"{API}/{kind}/{ident}/full", timeout=120))
+    nodes = {n.get("id"): (float(n.get("lon")), float(n.get("lat"))) for n in root.iter("node")}
+    ways = {w.get("id"): [nodes[nd.get("ref")] for nd in w.iter("nd") if nd.get("ref") in nodes] for w in root.iter("way")}
+    if kind == "way":
+        return [ways[ident]] if ident in ways else []
+    rel = next((r for r in root.iter("relation") if r.get("id") == ident), None)
+    if rel is None:
+        return []
+    return [ways[m.get("ref")] for m in rel.iter("member") if m.get("type") == "way" and m.get("ref") in ways]

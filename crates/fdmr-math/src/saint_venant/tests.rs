@@ -414,7 +414,7 @@ fn a_pool_whose_opening_faces_the_current_stands_one_velocity_head_above_the_nod
 /// A square 2D basin of `n` x `n` cells of `dx` m, `depth` deep, with a
 /// breach along its west side's middle cells, joined to `node`.
 fn flooded(node: usize, n: usize, dx: f64, depth: f64, breach_cells: usize) -> Box<dyn Element> {
-    use crate::shallow2d::{Breach, Grid, Side};
+    use crate::shallow2d::{Breach, Grid, Scheme, Side};
     let grid = Grid {
         nx: n,
         ny: n,
@@ -424,6 +424,7 @@ fn flooded(node: usize, n: usize, dx: f64, depth: f64, breach_cells: usize) -> B
         kind: vec![None; n * n],
         cover: vec![0.0; n * n],
         vegetation: Vec::new(),
+        scheme: Scheme::default(),
     };
     let first = (n - breach_cells) / 2;
     let faces = (first..first + breach_cells)
@@ -472,7 +473,7 @@ fn a_network_with_a_flooded_basin_keeps_its_water_budget() {
 /// Ground beside a river (#125): `n` x `n` cells of 100 m, its ground at
 /// 1.5 m, behind a bank 3 m high along its west side, joined to `node`.
 fn floodplain(node: usize, n: usize) -> Box<dyn Element> {
-    use crate::shallow2d::{Breach, Grid, Side};
+    use crate::shallow2d::{Breach, Grid, Scheme, Side};
     let grid = Grid {
         nx: n,
         ny: n,
@@ -482,6 +483,7 @@ fn floodplain(node: usize, n: usize) -> Box<dyn Element> {
         kind: vec![None; n * n],
         cover: vec![0.0; n * n],
         vegetation: Vec::new(),
+        scheme: Scheme::default(),
     };
     let faces: Vec<_> = (0..n).map(|j| (j * n, Side::West)).collect();
     let crest = vec![3.0; n];
@@ -995,4 +997,59 @@ fn with_middle_sections_each_channels_water_changes_by_its_time_weighted_end_flo
         with <= without,
         "Newton took {with} iterations, {without} without middles"
     );
+}
+
+#[test]
+fn ground_in_a_network_records_each_cells_water_and_what_its_faces_passed() {
+    // #174: a river over its bank, as `flood_through`. Each step, each of the
+    // ground's cells changes by exactly what its faces passed, and its bank's
+    // faces pass what the network gave the ground over the step.
+    let channels = vec![sloping(0, 1, 11), sloping(1, 2, 11)];
+    let net = Network::new(3, channels, vec![floodplain(1, 15)]).unwrap();
+    let mut s = net.at_rest(2.0);
+    let set = Settings {
+        theta: 0.6,
+        tolerance: 1e-9,
+        max_iterations: 40,
+    };
+    let dt = 300.0;
+    let mut f = Forcing::none(3);
+    f.stage[2] = Some(2.0);
+    let (e, area) = net.flooded_areas()[0];
+    let layout = area.layout();
+    assert_eq!(layout.cells.len(), 225);
+    assert_eq!(layout.faces.len(), 2 * 15 * 14);
+    assert_eq!(layout.breach_faces.len(), 15);
+    let (mut held, mut passed) = area.cell_water(&s.elements[e], &layout);
+    let mut wet = 0;
+    for i in 1..=288 {
+        let t = dt * f64::from(i) / 86_400.0;
+        f.inflow[0] = 40.0 + 360.0 * (PI * t).sin().powi(2);
+        let old = s.elements[e][0];
+        net.step(&mut s, dt, &f, &set).unwrap();
+        let (h1, p1) = area.cell_water(&s.elements[e], &layout);
+        let d: Vec<f64> = p1.iter().zip(&passed).map(|(a, b)| a - b).collect();
+        let mut net_in = vec![0.0; layout.cells.len()];
+        for (k, &(_, a, b)) in layout.faces.iter().enumerate() {
+            net_in[a] -= d[k];
+            net_in[b] += d[k];
+        }
+        let nf = layout.faces.len();
+        let mut bank = 0.0;
+        for (k, &(_, _, c, into)) in layout.breach_faces.iter().enumerate() {
+            net_in[c] += into * d[nf + k];
+            bank += into * d[nf + k];
+        }
+        for (c, n) in net_in.iter().enumerate() {
+            assert!((h1[c] - held[c] - n).abs() < 1e-6, "step {i}, cell {c}");
+        }
+        let given = dt * (set.theta * s.elements[e][0] + (1.0 - set.theta) * old);
+        assert!(
+            (bank - given).abs() < 1e-6 * given.abs().max(1.0),
+            "step {i}: {bank} against {given}"
+        );
+        wet += usize::from(bank.abs() > 1.0);
+        (held, passed) = (h1, p1);
+    }
+    assert!(wet > 50, "the bank passed water in {wet} steps");
 }

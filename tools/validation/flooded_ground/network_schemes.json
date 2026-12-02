@@ -1,0 +1,1859 @@
+{
+ "about": "network.py, runs river and river+ground, each flooded-area scheme (#174), WSL fdmr-dev, 1 Dec 2026",
+ "explicit": {
+  "run": [
+   "2024-01-15",
+   "2024-03-22"
+  ],
+  "step_s": 300,
+  "seconds": {
+   "build": 3,
+   "river": 153,
+   "river+ground": 978
+  },
+  "runs": {
+   "river": {
+    "notes": [
+     "cosumnes: 51 sections about every 1000 m over 49.0 km from its line's 6900 m to node 446, from USGS 3DEP (ref:usgs3dep_image): at each level the ground below it joined to the bed along a transect of 5000 m, shared out with other rivers and points",
+     "cosumnes: bed 34.2 m at its head to 1.3 m at node 446, the lowest ground within 60 m of the line (3DEP reads a river's water surface where it was flown, not its bed)",
+     "cosumnes: 15 sections reach their transect's end below 12 m over their bed (at 19, 23, 24, 27, 29, 30, 31, 33, 34, 35, 37, 37 ... km): their floodplain is cut there",
+     "cosumnes: Manning's n 0.05 over the river and its floodplain",
+     "cosumnes: the inflow at node 446 enters at the river's head, 49.0 km upstream",
+     "cosumnes: starts in uniform flow at 18.5 m3/s",
+     "cosumnes: 4 points whose 3DEP ground is water within the tide's reach (1.77 m), and the first above them, take the network's own section at node 446 below their ground"
+    ],
+    "benson": {
+     "bias_m": -0.199,
+     "rmse_m": 0.346,
+     "peak_model_m": 3.447,
+     "peak_model_at": "2024-03-03T18:55:00+00:00",
+     "peak_measured_m": 3.313,
+     "peak_measured_at": "2024-03-04T21:00:00+00:00"
+    },
+    "cosumnes_MCC": {
+     "bias_m": 1.567,
+     "rmse_m": 1.578,
+     "peak_model_m": 14.046,
+     "peak_model_at": "2024-03-03T04:35:00+00:00",
+     "peak_measured_m": 13.088,
+     "peak_measured_at": "2024-03-03T04:00:00+00:00"
+    },
+    "cosumnes_into_446": {
+     "peak_m3s": 186.4,
+     "peak_at": "2024-03-03T21:35:00+00:00"
+    }
+   },
+   "river+ground": {
+    "notes": [
+     "cosumnes: 51 sections about every 1000 m over 49.0 km from its line's 6900 m to node 446, from USGS 3DEP (ref:usgs3dep_image): at each level the ground below it joined to the bed along a transect of 5000 m, shared out with other rivers and points",
+     "cosumnes: bed 34.2 m at its head to 1.3 m at node 446, the lowest ground within 60 m of the line (3DEP reads a river's water surface where it was flown, not its bed)",
+     "cosumnes: 15 sections reach their transect's end below 12 m over their bed (at 19, 23, 24, 27, 29, 30, 31, 33, 34, 35, 37, 37 ... km): their floodplain is cut there",
+     "cosumnes: Manning's n 0.05 over the river and its floodplain",
+     "cosumnes: the inflow at node 446 enters at the river's head, 49.0 km upstream",
+     "cosumnes: starts in uniform flow at 18.5 m3/s",
+     "cosumnes: 4 points whose 3DEP ground is water within the tide's reach (1.77 m), and the first above them, take the network's own section at node 446 below their ground",
+     "mccormack_williamson: 627 cells of 100 m, each bed the mean of its ground",
+     "mccormack_williamson: 159 faces on banks to 8 nodes, crests 3.41 to 7.27 m, the lowest way over the ground from each face to the network's mapped water; 13 edge faces closed",
+     "mccormack_williamson: each bank face takes its nearest node's level: the level along a channel between its nodes is not drawn",
+     "mccormack_williamson: Manning's n 0.035 over the whole ground",
+     "mccormack_williamson: since 2023-11-11, the Mokelumne River breach as designed: 1 bank face(s) to node(s) 258 at 2.13 m (300 ft at 7.0 ft NAVD88, ref:rwqcb2023mwtphaseb; built in 2023, ref:dwr2023mwtaddendum)",
+     "mccormack_williamson: since 2023-11-11, the Dead Horse Cut breach as stabilised: 1 bank face(s) to node(s) 260 at 1.49 m (350 ft, ref:rwqcb2023mwtrepairs; the tract's mean lower low water after the repairs, 4.9 ft, ref:dwr2023mwtaddendum)",
+     "new_hope: 3024 cells of 100 m, each bed the mean of its ground",
+     "new_hope: 208 faces on banks to 8 nodes, crests 4.16 to 9.54 m, the lowest way over the ground from each face to the network's mapped water; 166 edge faces closed",
+     "new_hope: each bank face takes its nearest node's level: the level along a channel between its nodes is not drawn",
+     "new_hope: Manning's n 0.035 over the whole ground",
+     "west_of_snodgrass: 75 cells of 100 m, each bed the mean of its ground",
+     "west_of_snodgrass: 31 faces on banks to 3 nodes, crests 6.43 to 8.31 m, the lowest way over the ground from each face to the network's mapped water; 23 edge faces closed",
+     "west_of_snodgrass: each bank face takes its nearest node's level: the level along a channel between its nodes is not drawn",
+     "west_of_snodgrass: Manning's n 0.035 over the whole ground"
+    ],
+    "benson": {
+     "bias_m": -0.199,
+     "rmse_m": 0.33,
+     "peak_model_m": 3.334,
+     "peak_model_at": "2024-03-03T18:40:00+00:00",
+     "peak_measured_m": 3.313,
+     "peak_measured_at": "2024-03-04T21:00:00+00:00"
+    },
+    "cosumnes_MCC": {
+     "bias_m": 1.567,
+     "rmse_m": 1.578,
+     "peak_model_m": 14.046,
+     "peak_model_at": "2024-03-03T04:35:00+00:00",
+     "peak_measured_m": 13.088,
+     "peak_measured_at": "2024-03-03T04:00:00+00:00"
+    },
+    "cosumnes_into_446": {
+     "peak_m3s": 188.1,
+     "peak_at": "2024-03-03T19:50:00+00:00"
+    },
+    "ground": [
+     {
+      "name": "mccormack_williamson",
+      "peak_m3": 8945117,
+      "peak_on": "2024-02-05T22:35:00+00:00",
+      "inflow_peak_m3s": 206.3,
+      "outflow_peak_m3s": 112.2,
+      "budget_m3": 1385,
+      "daily": {
+       "2024-01-15": {
+        "volume_m3": 4209299,
+        "wet_km2": 5.758
+       },
+       "2024-01-16": {
+        "volume_m3": 4086495,
+        "wet_km2": 5.709
+       },
+       "2024-01-17": {
+        "volume_m3": 4119558,
+        "wet_km2": 5.729
+       },
+       "2024-01-18": {
+        "volume_m3": 4178241,
+        "wet_km2": 5.758
+       },
+       "2024-01-19": {
+        "volume_m3": 4377174,
+        "wet_km2": 5.808
+       },
+       "2024-01-20": {
+        "volume_m3": 4986546,
+        "wet_km2": 6.018
+       },
+       "2024-01-21": {
+        "volume_m3": 5368301,
+        "wet_km2": 6.128
+       },
+       "2024-01-22": {
+        "volume_m3": 5850414,
+        "wet_km2": 6.168
+       },
+       "2024-01-23": {
+        "volume_m3": 5823577,
+        "wet_km2": 6.168
+       },
+       "2024-01-24": {
+        "volume_m3": 5759807,
+        "wet_km2": 6.148
+       },
+       "2024-01-25": {
+        "volume_m3": 5608404,
+        "wet_km2": 6.138
+       },
+       "2024-01-26": {
+        "volume_m3": 5302479,
+        "wet_km2": 6.128
+       },
+       "2024-01-27": {
+        "volume_m3": 5033552,
+        "wet_km2": 6.038
+       },
+       "2024-01-28": {
+        "volume_m3": 4912353,
+        "wet_km2": 5.958
+       },
+       "2024-01-29": {
+        "volume_m3": 4794014,
+        "wet_km2": 5.918
+       },
+       "2024-01-30": {
+        "volume_m3": 4692911,
+        "wet_km2": 5.888
+       },
+       "2024-01-31": {
+        "volume_m3": 5035331,
+        "wet_km2": 6.038
+       },
+       "2024-02-01": {
+        "volume_m3": 4914972,
+        "wet_km2": 5.958
+       },
+       "2024-02-02": {
+        "volume_m3": 4766755,
+        "wet_km2": 5.918
+       },
+       "2024-02-03": {
+        "volume_m3": 4818346,
+        "wet_km2": 5.938
+       },
+       "2024-02-04": {
+        "volume_m3": 5170473,
+        "wet_km2": 6.088
+       },
+       "2024-02-05": {
+        "volume_m3": 6398387,
+        "wet_km2": 6.257
+       },
+       "2024-02-06": {
+        "volume_m3": 6455823,
+        "wet_km2": 6.257
+       },
+       "2024-02-07": {
+        "volume_m3": 6766735,
+        "wet_km2": 6.257
+       },
+       "2024-02-08": {
+        "volume_m3": 6612180,
+        "wet_km2": 6.257
+       },
+       "2024-02-09": {
+        "volume_m3": 6534004,
+        "wet_km2": 6.257
+       },
+       "2024-02-10": {
+        "volume_m3": 6354773,
+        "wet_km2": 6.257
+       },
+       "2024-02-11": {
+        "volume_m3": 5945834,
+        "wet_km2": 6.198
+       },
+       "2024-02-12": {
+        "volume_m3": 5682524,
+        "wet_km2": 6.138
+       },
+       "2024-02-13": {
+        "volume_m3": 5443771,
+        "wet_km2": 6.128
+       },
+       "2024-02-14": {
+        "volume_m3": 5253806,
+        "wet_km2": 6.128
+       },
+       "2024-02-15": {
+        "volume_m3": 4847354,
+        "wet_km2": 5.938
+       },
+       "2024-02-16": {
+        "volume_m3": 4743178,
+        "wet_km2": 5.918
+       },
+       "2024-02-17": {
+        "volume_m3": 4874703,
+        "wet_km2": 5.938
+       },
+       "2024-02-18": {
+        "volume_m3": 5136339,
+        "wet_km2": 6.068
+       },
+       "2024-02-19": {
+        "volume_m3": 6026333,
+        "wet_km2": 6.198
+       },
+       "2024-02-20": {
+        "volume_m3": 6296024,
+        "wet_km2": 6.257
+       },
+       "2024-02-21": {
+        "volume_m3": 6096815,
+        "wet_km2": 6.208
+       },
+       "2024-02-22": {
+        "volume_m3": 5873228,
+        "wet_km2": 6.168
+       },
+       "2024-02-23": {
+        "volume_m3": 5675689,
+        "wet_km2": 6.138
+       },
+       "2024-02-24": {
+        "volume_m3": 5793425,
+        "wet_km2": 6.158
+       },
+       "2024-02-25": {
+        "volume_m3": 5892151,
+        "wet_km2": 6.168
+       },
+       "2024-02-26": {
+        "volume_m3": 5742892,
+        "wet_km2": 6.148
+       },
+       "2024-02-27": {
+        "volume_m3": 5328017,
+        "wet_km2": 6.128
+       },
+       "2024-02-28": {
+        "volume_m3": 5038436,
+        "wet_km2": 6.038
+       },
+       "2024-02-29": {
+        "volume_m3": 5223652,
+        "wet_km2": 6.118
+       },
+       "2024-03-01": {
+        "volume_m3": 5671167,
+        "wet_km2": 6.138
+       },
+       "2024-03-02": {
+        "volume_m3": 6016410,
+        "wet_km2": 6.198
+       },
+       "2024-03-03": {
+        "volume_m3": 6044139,
+        "wet_km2": 6.198
+       },
+       "2024-03-04": {
+        "volume_m3": 5407630,
+        "wet_km2": 6.128
+       },
+       "2024-03-05": {
+        "volume_m3": 5568950,
+        "wet_km2": 6.138
+       },
+       "2024-03-06": {
+        "volume_m3": 5776702,
+        "wet_km2": 6.158
+       },
+       "2024-03-07": {
+        "volume_m3": 5919592,
+        "wet_km2": 6.188
+       },
+       "2024-03-08": {
+        "volume_m3": 5670672,
+        "wet_km2": 6.138
+       },
+       "2024-03-09": {
+        "volume_m3": 5705706,
+        "wet_km2": 6.138
+       },
+       "2024-03-10": {
+        "volume_m3": 5769511,
+        "wet_km2": 6.158
+       },
+       "2024-03-11": {
+        "volume_m3": 5778931,
+        "wet_km2": 6.158
+       },
+       "2024-03-12": {
+        "volume_m3": 5548593,
+        "wet_km2": 6.138
+       },
+       "2024-03-13": {
+        "volume_m3": 5161576,
+        "wet_km2": 6.078
+       },
+       "2024-03-14": {
+        "volume_m3": 4817270,
+        "wet_km2": 5.938
+       },
+       "2024-03-15": {
+        "volume_m3": 4876124,
+        "wet_km2": 5.938
+       },
+       "2024-03-16": {
+        "volume_m3": 4740129,
+        "wet_km2": 5.918
+       },
+       "2024-03-17": {
+        "volume_m3": 4456493,
+        "wet_km2": 5.858
+       },
+       "2024-03-18": {
+        "volume_m3": 4521386,
+        "wet_km2": 5.858
+       },
+       "2024-03-19": {
+        "volume_m3": 4720294,
+        "wet_km2": 5.888
+       },
+       "2024-03-20": {
+        "volume_m3": 4750080,
+        "wet_km2": 5.918
+       },
+       "2024-03-21": {
+        "volume_m3": 4667883,
+        "wet_km2": 5.888
+       }
+      }
+     },
+     {
+      "name": "new_hope",
+      "peak_m3": 0,
+      "peak_on": "2024-01-15T08:05:00+00:00",
+      "inflow_peak_m3s": 0.0,
+      "outflow_peak_m3s": -0.0,
+      "budget_m3": 0,
+      "daily": {
+       "2024-01-15": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-16": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-17": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-18": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-19": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-20": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-21": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-22": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-23": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-24": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-25": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-26": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-27": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-28": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-29": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-30": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-31": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-01": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-02": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-03": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-04": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-05": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-06": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-07": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-08": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-09": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-10": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-11": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-12": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-13": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-14": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-15": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-16": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-17": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-18": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-19": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-20": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-21": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-22": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-23": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-24": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-25": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-26": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-27": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-28": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-29": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-01": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-02": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-03": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-04": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-05": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-06": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-07": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-08": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-09": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-10": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-11": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-12": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-13": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-14": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-15": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-16": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-17": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-18": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-19": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-20": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-21": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       }
+      }
+     },
+     {
+      "name": "west_of_snodgrass",
+      "peak_m3": 0,
+      "peak_on": "2024-01-15T08:05:00+00:00",
+      "inflow_peak_m3s": 0.0,
+      "outflow_peak_m3s": -0.0,
+      "budget_m3": 0,
+      "daily": {
+       "2024-01-15": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-16": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-17": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-18": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-19": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-20": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-21": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-22": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-23": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-24": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-25": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-26": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-27": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-28": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-29": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-30": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-31": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-01": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-02": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-03": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-04": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-05": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-06": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-07": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-08": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-09": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-10": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-11": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-12": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-13": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-14": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-15": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-16": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-17": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-18": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-19": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-20": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-21": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-22": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-23": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-24": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-25": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-26": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-27": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-28": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-29": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-01": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-02": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-03": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-04": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-05": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-06": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-07": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-08": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-09": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-10": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-11": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-12": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-13": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-14": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-15": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-16": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-17": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-18": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-19": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-20": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-21": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       }
+      }
+     }
+    ]
+   }
+  },
+  "flooded_scheme": "explicit",
+  "tidal_pools": null
+ },
+ "semi-implicit": {
+  "run": [
+   "2024-01-15",
+   "2024-03-22"
+  ],
+  "step_s": 300,
+  "seconds": {
+   "build": 3,
+   "river": 169,
+   "river+ground": 411
+  },
+  "runs": {
+   "river": {
+    "notes": [
+     "cosumnes: 51 sections about every 1000 m over 49.0 km from its line's 6900 m to node 446, from USGS 3DEP (ref:usgs3dep_image): at each level the ground below it joined to the bed along a transect of 5000 m, shared out with other rivers and points",
+     "cosumnes: bed 34.2 m at its head to 1.3 m at node 446, the lowest ground within 60 m of the line (3DEP reads a river's water surface where it was flown, not its bed)",
+     "cosumnes: 15 sections reach their transect's end below 12 m over their bed (at 19, 23, 24, 27, 29, 30, 31, 33, 34, 35, 37, 37 ... km): their floodplain is cut there",
+     "cosumnes: Manning's n 0.05 over the river and its floodplain",
+     "cosumnes: the inflow at node 446 enters at the river's head, 49.0 km upstream",
+     "cosumnes: starts in uniform flow at 18.5 m3/s",
+     "cosumnes: 4 points whose 3DEP ground is water within the tide's reach (1.77 m), and the first above them, take the network's own section at node 446 below their ground"
+    ],
+    "benson": {
+     "bias_m": -0.199,
+     "rmse_m": 0.346,
+     "peak_model_m": 3.447,
+     "peak_model_at": "2024-03-03T18:55:00+00:00",
+     "peak_measured_m": 3.313,
+     "peak_measured_at": "2024-03-04T21:00:00+00:00"
+    },
+    "cosumnes_MCC": {
+     "bias_m": 1.567,
+     "rmse_m": 1.578,
+     "peak_model_m": 14.046,
+     "peak_model_at": "2024-03-03T04:35:00+00:00",
+     "peak_measured_m": 13.088,
+     "peak_measured_at": "2024-03-03T04:00:00+00:00"
+    },
+    "cosumnes_into_446": {
+     "peak_m3s": 186.4,
+     "peak_at": "2024-03-03T21:35:00+00:00"
+    }
+   },
+   "river+ground": {
+    "notes": [
+     "cosumnes: 51 sections about every 1000 m over 49.0 km from its line's 6900 m to node 446, from USGS 3DEP (ref:usgs3dep_image): at each level the ground below it joined to the bed along a transect of 5000 m, shared out with other rivers and points",
+     "cosumnes: bed 34.2 m at its head to 1.3 m at node 446, the lowest ground within 60 m of the line (3DEP reads a river's water surface where it was flown, not its bed)",
+     "cosumnes: 15 sections reach their transect's end below 12 m over their bed (at 19, 23, 24, 27, 29, 30, 31, 33, 34, 35, 37, 37 ... km): their floodplain is cut there",
+     "cosumnes: Manning's n 0.05 over the river and its floodplain",
+     "cosumnes: the inflow at node 446 enters at the river's head, 49.0 km upstream",
+     "cosumnes: starts in uniform flow at 18.5 m3/s",
+     "cosumnes: 4 points whose 3DEP ground is water within the tide's reach (1.77 m), and the first above them, take the network's own section at node 446 below their ground",
+     "mccormack_williamson: 627 cells of 100 m, each bed the mean of its ground",
+     "mccormack_williamson: 159 faces on banks to 8 nodes, crests 3.41 to 7.27 m, the lowest way over the ground from each face to the network's mapped water; 13 edge faces closed",
+     "mccormack_williamson: each bank face takes its nearest node's level: the level along a channel between its nodes is not drawn",
+     "mccormack_williamson: Manning's n 0.035 over the whole ground",
+     "mccormack_williamson: since 2023-11-11, the Mokelumne River breach as designed: 1 bank face(s) to node(s) 258 at 2.13 m (300 ft at 7.0 ft NAVD88, ref:rwqcb2023mwtphaseb; built in 2023, ref:dwr2023mwtaddendum)",
+     "mccormack_williamson: since 2023-11-11, the Dead Horse Cut breach as stabilised: 1 bank face(s) to node(s) 260 at 1.49 m (350 ft, ref:rwqcb2023mwtrepairs; the tract's mean lower low water after the repairs, 4.9 ft, ref:dwr2023mwtaddendum)",
+     "new_hope: 3024 cells of 100 m, each bed the mean of its ground",
+     "new_hope: 208 faces on banks to 8 nodes, crests 4.16 to 9.54 m, the lowest way over the ground from each face to the network's mapped water; 166 edge faces closed",
+     "new_hope: each bank face takes its nearest node's level: the level along a channel between its nodes is not drawn",
+     "new_hope: Manning's n 0.035 over the whole ground",
+     "west_of_snodgrass: 75 cells of 100 m, each bed the mean of its ground",
+     "west_of_snodgrass: 31 faces on banks to 3 nodes, crests 6.43 to 8.31 m, the lowest way over the ground from each face to the network's mapped water; 23 edge faces closed",
+     "west_of_snodgrass: each bank face takes its nearest node's level: the level along a channel between its nodes is not drawn",
+     "west_of_snodgrass: Manning's n 0.035 over the whole ground"
+    ],
+    "benson": {
+     "bias_m": -0.198,
+     "rmse_m": 0.33,
+     "peak_model_m": 3.333,
+     "peak_model_at": "2024-03-03T18:35:00+00:00",
+     "peak_measured_m": 3.313,
+     "peak_measured_at": "2024-03-04T21:00:00+00:00"
+    },
+    "cosumnes_MCC": {
+     "bias_m": 1.567,
+     "rmse_m": 1.578,
+     "peak_model_m": 14.046,
+     "peak_model_at": "2024-03-03T04:35:00+00:00",
+     "peak_measured_m": 13.088,
+     "peak_measured_at": "2024-03-03T04:00:00+00:00"
+    },
+    "cosumnes_into_446": {
+     "peak_m3s": 188.1,
+     "peak_at": "2024-03-03T19:25:00+00:00"
+    },
+    "ground": [
+     {
+      "name": "mccormack_williamson",
+      "peak_m3": 9167166,
+      "peak_on": "2024-02-05T22:25:00+00:00",
+      "inflow_peak_m3s": 209.8,
+      "outflow_peak_m3s": 113.4,
+      "budget_m3": 1446,
+      "daily": {
+       "2024-01-15": {
+        "volume_m3": 4210634,
+        "wet_km2": 5.768
+       },
+       "2024-01-16": {
+        "volume_m3": 4087061,
+        "wet_km2": 5.709
+       },
+       "2024-01-17": {
+        "volume_m3": 4120000,
+        "wet_km2": 5.729
+       },
+       "2024-01-18": {
+        "volume_m3": 4178513,
+        "wet_km2": 5.758
+       },
+       "2024-01-19": {
+        "volume_m3": 4377624,
+        "wet_km2": 5.808
+       },
+       "2024-01-20": {
+        "volume_m3": 4988814,
+        "wet_km2": 6.018
+       },
+       "2024-01-21": {
+        "volume_m3": 5372019,
+        "wet_km2": 6.128
+       },
+       "2024-01-22": {
+        "volume_m3": 5852643,
+        "wet_km2": 6.168
+       },
+       "2024-01-23": {
+        "volume_m3": 5829735,
+        "wet_km2": 6.168
+       },
+       "2024-01-24": {
+        "volume_m3": 5768723,
+        "wet_km2": 6.158
+       },
+       "2024-01-25": {
+        "volume_m3": 5617519,
+        "wet_km2": 6.138
+       },
+       "2024-01-26": {
+        "volume_m3": 5310513,
+        "wet_km2": 6.128
+       },
+       "2024-01-27": {
+        "volume_m3": 5039093,
+        "wet_km2": 6.038
+       },
+       "2024-01-28": {
+        "volume_m3": 4915966,
+        "wet_km2": 5.958
+       },
+       "2024-01-29": {
+        "volume_m3": 4796421,
+        "wet_km2": 5.918
+       },
+       "2024-01-30": {
+        "volume_m3": 4694955,
+        "wet_km2": 5.888
+       },
+       "2024-01-31": {
+        "volume_m3": 5039481,
+        "wet_km2": 6.038
+       },
+       "2024-02-01": {
+        "volume_m3": 4911263,
+        "wet_km2": 5.958
+       },
+       "2024-02-02": {
+        "volume_m3": 4767920,
+        "wet_km2": 5.918
+       },
+       "2024-02-03": {
+        "volume_m3": 4819978,
+        "wet_km2": 5.938
+       },
+       "2024-02-04": {
+        "volume_m3": 5173637,
+        "wet_km2": 6.098
+       },
+       "2024-02-05": {
+        "volume_m3": 6386812,
+        "wet_km2": 6.257
+       },
+       "2024-02-06": {
+        "volume_m3": 6440984,
+        "wet_km2": 6.257
+       },
+       "2024-02-07": {
+        "volume_m3": 6746249,
+        "wet_km2": 6.257
+       },
+       "2024-02-08": {
+        "volume_m3": 6605506,
+        "wet_km2": 6.257
+       },
+       "2024-02-09": {
+        "volume_m3": 6533356,
+        "wet_km2": 6.257
+       },
+       "2024-02-10": {
+        "volume_m3": 6361760,
+        "wet_km2": 6.257
+       },
+       "2024-02-11": {
+        "volume_m3": 5958289,
+        "wet_km2": 6.198
+       },
+       "2024-02-12": {
+        "volume_m3": 5692120,
+        "wet_km2": 6.138
+       },
+       "2024-02-13": {
+        "volume_m3": 5453595,
+        "wet_km2": 6.128
+       },
+       "2024-02-14": {
+        "volume_m3": 5263781,
+        "wet_km2": 6.128
+       },
+       "2024-02-15": {
+        "volume_m3": 4851856,
+        "wet_km2": 5.938
+       },
+       "2024-02-16": {
+        "volume_m3": 4746049,
+        "wet_km2": 5.918
+       },
+       "2024-02-17": {
+        "volume_m3": 4877203,
+        "wet_km2": 5.938
+       },
+       "2024-02-18": {
+        "volume_m3": 5140047,
+        "wet_km2": 6.068
+       },
+       "2024-02-19": {
+        "volume_m3": 6015679,
+        "wet_km2": 6.198
+       },
+       "2024-02-20": {
+        "volume_m3": 6287108,
+        "wet_km2": 6.257
+       },
+       "2024-02-21": {
+        "volume_m3": 6095756,
+        "wet_km2": 6.208
+       },
+       "2024-02-22": {
+        "volume_m3": 5877838,
+        "wet_km2": 6.168
+       },
+       "2024-02-23": {
+        "volume_m3": 5682778,
+        "wet_km2": 6.138
+       },
+       "2024-02-24": {
+        "volume_m3": 5799366,
+        "wet_km2": 6.158
+       },
+       "2024-02-25": {
+        "volume_m3": 5898536,
+        "wet_km2": 6.168
+       },
+       "2024-02-26": {
+        "volume_m3": 5752540,
+        "wet_km2": 6.148
+       },
+       "2024-02-27": {
+        "volume_m3": 5338544,
+        "wet_km2": 6.128
+       },
+       "2024-02-28": {
+        "volume_m3": 5046490,
+        "wet_km2": 6.038
+       },
+       "2024-02-29": {
+        "volume_m3": 5230934,
+        "wet_km2": 6.118
+       },
+       "2024-03-01": {
+        "volume_m3": 5693081,
+        "wet_km2": 6.138
+       },
+       "2024-03-02": {
+        "volume_m3": 6049528,
+        "wet_km2": 6.198
+       },
+       "2024-03-03": {
+        "volume_m3": 6032335,
+        "wet_km2": 6.198
+       },
+       "2024-03-04": {
+        "volume_m3": 5400966,
+        "wet_km2": 6.128
+       },
+       "2024-03-05": {
+        "volume_m3": 5558165,
+        "wet_km2": 6.138
+       },
+       "2024-03-06": {
+        "volume_m3": 5773481,
+        "wet_km2": 6.158
+       },
+       "2024-03-07": {
+        "volume_m3": 5918784,
+        "wet_km2": 6.188
+       },
+       "2024-03-08": {
+        "volume_m3": 5679951,
+        "wet_km2": 6.138
+       },
+       "2024-03-09": {
+        "volume_m3": 5712461,
+        "wet_km2": 6.138
+       },
+       "2024-03-10": {
+        "volume_m3": 5776012,
+        "wet_km2": 6.158
+       },
+       "2024-03-11": {
+        "volume_m3": 5787803,
+        "wet_km2": 6.158
+       },
+       "2024-03-12": {
+        "volume_m3": 5560326,
+        "wet_km2": 6.138
+       },
+       "2024-03-13": {
+        "volume_m3": 5176187,
+        "wet_km2": 6.098
+       },
+       "2024-03-14": {
+        "volume_m3": 4812170,
+        "wet_km2": 5.928
+       },
+       "2024-03-15": {
+        "volume_m3": 4885571,
+        "wet_km2": 5.948
+       },
+       "2024-03-16": {
+        "volume_m3": 4742963,
+        "wet_km2": 5.918
+       },
+       "2024-03-17": {
+        "volume_m3": 4458001,
+        "wet_km2": 5.858
+       },
+       "2024-03-18": {
+        "volume_m3": 4523964,
+        "wet_km2": 5.858
+       },
+       "2024-03-19": {
+        "volume_m3": 4722401,
+        "wet_km2": 5.888
+       },
+       "2024-03-20": {
+        "volume_m3": 4751899,
+        "wet_km2": 5.918
+       },
+       "2024-03-21": {
+        "volume_m3": 4670367,
+        "wet_km2": 5.888
+       }
+      }
+     },
+     {
+      "name": "new_hope",
+      "peak_m3": 0,
+      "peak_on": "2024-01-15T08:05:00+00:00",
+      "inflow_peak_m3s": 0.0,
+      "outflow_peak_m3s": -0.0,
+      "budget_m3": 0,
+      "daily": {
+       "2024-01-15": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-16": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-17": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-18": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-19": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-20": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-21": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-22": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-23": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-24": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-25": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-26": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-27": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-28": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-29": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-30": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-31": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-01": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-02": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-03": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-04": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-05": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-06": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-07": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-08": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-09": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-10": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-11": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-12": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-13": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-14": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-15": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-16": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-17": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-18": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-19": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-20": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-21": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-22": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-23": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-24": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-25": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-26": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-27": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-28": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-29": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-01": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-02": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-03": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-04": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-05": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-06": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-07": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-08": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-09": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-10": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-11": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-12": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-13": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-14": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-15": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-16": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-17": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-18": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-19": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-20": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-21": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       }
+      }
+     },
+     {
+      "name": "west_of_snodgrass",
+      "peak_m3": 0,
+      "peak_on": "2024-01-15T08:05:00+00:00",
+      "inflow_peak_m3s": 0.0,
+      "outflow_peak_m3s": -0.0,
+      "budget_m3": 0,
+      "daily": {
+       "2024-01-15": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-16": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-17": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-18": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-19": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-20": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-21": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-22": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-23": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-24": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-25": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-26": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-27": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-28": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-29": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-30": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-01-31": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-01": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-02": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-03": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-04": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-05": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-06": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-07": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-08": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-09": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-10": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-11": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-12": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-13": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-14": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-15": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-16": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-17": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-18": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-19": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-20": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-21": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-22": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-23": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-24": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-25": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-26": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-27": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-28": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-02-29": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-01": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-02": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-03": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-04": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-05": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-06": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-07": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-08": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-09": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-10": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-11": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-12": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-13": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-14": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-15": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-16": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-17": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-18": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-19": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-20": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       },
+       "2024-03-21": {
+        "volume_m3": 0,
+        "wet_km2": 0.0
+       }
+      }
+     }
+    ]
+   }
+  },
+  "flooded_scheme": "semi-implicit",
+  "tidal_pools": null
+ }
+}

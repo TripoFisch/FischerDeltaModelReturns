@@ -5615,11 +5615,12 @@
   },
   "network-advection-dispersion": {
    "kind": "1d-tidal-network",
-   "what": "Our own (#124, #156): EC carried on a tidefile's flows (HYDRO's or our solver's), or on our solver's own water with no tidefile, in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form) within each channel and through a junction that only passes water on, so that it smears no salt of its own; dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; QUAL's own inflow concentrations",
-   "source": "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input); the variance budget that tells the scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as Schlichting et al. 2023 (ref:schlichting2023)",
+   "what": "Our own (#124, #156): EC carried on a tidefile's flows (HYDRO's or our solver's), or on our solver's own water with no tidefile, in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form) within each channel and through a junction that only passes water on, so that it smears no salt of its own; dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; a flooded area's cells (flooded ground, #174) each well mixed, upwind between them and taken implicitly, over its bank faces as a pool's openings; QUAL's own inflow concentrations",
+   "source": "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 (ref:patankar1980); QUAL's dispersion law and DWR's channel values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input); the variance budget that tells the scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as Schlichting et al. 2023 (ref:schlichting2023)",
    "refs": [
     "vanleer1974",
     "sweby1984",
+    "patankar1980",
     "dsm2",
     "dwr2026dsm2input",
     "burchard2008",
@@ -5685,14 +5686,16 @@
   },
   "saint-venant-preissmann": {
    "kind": "1d-tidal-network",
-   "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, each reach between two points integrated at its ends and, where a section is given there, at its middle, as FOURPT and DSM2's HYDRO integrate theirs (#143), with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; a network built from open data, #23: fdmr_plugins.open_network); flooded areas in two dimensions (#121), and the ground beside the water as one (#125): it takes water only once the level outside is over its bank's crest, which the water crosses as a broad-crested weir, critical over the crest until the far side drowns it",
-   "source": "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 (ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
+   "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, each reach between two points integrated at its ends and, where a section is given there, at its middle, as FOURPT and DSM2's HYDRO integrate theirs (#143), with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; a network built from open data, #23: fdmr_plugins.open_network); flooded areas in two dimensions (#121), and the ground beside the water as one (#125): it takes water only once the level outside is over its bank's crest, which the water crosses as a broad-crested weir, critical over the crest until the far side drowns it; the areas' free surface semi-implicit, so their step is held by the flow's speed, not the gravity wave's (#174), and each step's water through each of their faces kept, for what carries a substance through them",
+   "source": "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 (ref:vreugdenhil1994); semi-implicit, Casulli 1990 (ref:casulli1990) with theta as Casulli and Cattani 1994 (ref:casulli1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
    "refs": [
     "cunge1980",
     "delong1997fourpt",
     "dsm2",
     "dwr2026dsm2input",
     "vreugdenhil1994",
+    "casulli1990",
+    "casulli1994",
     "henderson1966",
     "usgs3dep_image"
    ]
@@ -5915,8 +5918,8 @@
     },
     {
      "name": "saint-venant-preissmann",
-     "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, each reach between two points integrated at its ends and, where a section is given there, at its middle, as FOURPT and DSM2's HYDRO integrate theirs (#143), with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; a network built from open data, #23: fdmr_plugins.open_network); flooded areas in two dimensions (#121), and the ground beside the water as one (#125): it takes water only once the level outside is over its bank's crest, which the water crosses as a broad-crested weir, critical over the crest until the far side drowns it",
-     "source": "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 (ref:vreugdenhil1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
+     "what": "Our own (#118, #120, #126): the St Venant equations in a channel network by Preissmann's four-point implicit scheme, solved by Newton's method, each reach between two points integrated at its ends and, where a section is given there, at its middle, as FOURPT and DSM2's HYDRO integrate theirs (#143), with pools, gates (DSM2's weir and pipe laws) operated by the region's own rules, from its inputs through a driver (DWR's DSM2 inputs: fdmr_plugins.dsm2.driver; a network built from open data, #23: fdmr_plugins.open_network); flooded areas in two dimensions (#121), and the ground beside the water as one (#125): it takes water only once the level outside is over its bank's crest, which the water crosses as a broad-crested weir, critical over the crest until the far side drowns it; the areas' free surface semi-implicit, so their step is held by the flow's speed, not the gravity wave's (#174), and each step's water through each of their faces kept, for what carries a substance through them",
+     "source": "Cunge, Holly and Verwey 1980 (ref:cunge1980); USGS FOURPT (ref:delong1997fourpt); DSM2's gate laws and rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 (ref:vreugdenhil1994); semi-implicit, Casulli 1990 (ref:casulli1990) with theta as Casulli and Cattani 1994 (ref:casulli1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP (ref:usgs3dep_image)",
      "refs": []
     }
    ],
@@ -5929,8 +5932,8 @@
     },
     {
      "name": "network-advection-dispersion",
-     "what": "Our own (#124, #156): EC carried on a tidefile's flows (HYDRO's or our solver's), or on our solver's own water with no tidefile, in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form) within each channel and through a junction that only passes water on, so that it smears no salt of its own; dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; QUAL's own inflow concentrations",
-     "source": "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); QUAL's dispersion law and DWR's channel values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input); the variance budget that tells the scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as Schlichting et al. 2023 (ref:schlichting2023)",
+     "what": "Our own (#124, #156): EC carried on a tidefile's flows (HYDRO's or our solver's), or on our solver's own water with no tidefile, in equal cells along each channel, its water spread evenly and its flow linear between the ends as QUAL takes them; advection flux-limited (van Leer's limiter in Sweby's form) within each channel and through a junction that only passes water on, so that it smears no salt of its own; dispersion as QUAL's exchange flow lambda |Q| / dx between neighbouring cells, lambda DWR's dispersion length per channel; junctions mix by flow at once; pools well mixed; a flooded area's cells (flooded ground, #174) each well mixed, upwind between them and taken implicitly, over its bank faces as a pool's openings; QUAL's own inflow concentrations",
+     "source": "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 (ref:patankar1980); QUAL's dispersion law and DWR's channel values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input); the variance budget that tells the scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as Schlichting et al. 2023 (ref:schlichting2023)",
      "refs": []
     }
    ],
@@ -6020,6 +6023,14 @@
    ]
   },
   "2d-field": {
+   "marsh-storage": [
+    {
+     "name": "tidal-storage",
+     "what": "Tidal marsh and flats beside the mesh that its triangles leave out (#134): each unit a level pool over its own ground, at the mesh's level at its mouth, so it takes in its tidal prism over a rising tide and gives it back as the tide falls; its water well mixed; a parcel within reach of the mouth goes in at the rate the water there does, a stored one comes back at the rate its water leaves. Its creeks' lag behind the mouth is not taken",
+     "source": "A marsh basin's discharge from its hypsometry and the creek's level, Boon 1975 (ref:boon1975); the ground, USGS 3DEP (ref:usgs3dep_image); the areas, OpenStreetMap (ref:osm); the tide's datums, NOAA CO-OPS (ref:noaa_coops_mdapi)",
+     "refs": []
+    }
+   ],
    "flow": [
     {
      "name": "noaa-fvcom-forecast",

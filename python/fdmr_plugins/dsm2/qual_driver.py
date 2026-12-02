@@ -224,7 +224,8 @@ class Joined:
 def _records(water, g: Grid):
     """A reader of records k to b - 1 of the water, in SI: end flows (the
     step's means), channel volumes, pool volumes, opening flows into the
-    pools, external flows."""
+    pools, external flows, and per flooded area (#174) its cells' water and
+    its faces' flows (none from a tidefile, which has no place for them)."""
     from fdmr_plugins.transport.state import State
 
     if isinstance(water, Joined):
@@ -237,14 +238,16 @@ def _records(water, g: Grid):
                     parts.append(then(max(k, water.at + 1) - water.at, b - water.at))
                 if len(parts) == 1:
                     return parts[0]
-                return tuple(np.concatenate([part[i] for part in parts]) for i in range(5))
+                if any(part[5] for part in parts):
+                    raise ValueError("a flooded area's cells cannot be joined onto water without them (#174)")
+                return (*(np.concatenate([part[i] for part in parts]) for i in range(5)), [])
             yield read
         return
     if isinstance(water, State):
         if water.dt != g.dt or water.flow.shape[1] != len(g.channel_ids):
             raise ValueError("the water is not on this grid")
         yield lambda k, b: (water.flow[k:b], water.volume[k:b], water.pool_volume[k:b], water.opening_flow[k:b],
-                            water.qext[k:b])
+                            water.qext[k:b], [(v[k:b], f[k:b]) for v, f in zip(water.basin_volume, water.basin_flow)])
         return
     import h5py
 
@@ -258,7 +261,7 @@ def _records(water, g: Grid):
             return (flow[k:b].astype(float) * CFS, area[k:b].astype(float) * (g.lengths_ft * FT ** 3)[None, :],
                     np.array([pool_volume(g.vol_tables, h) for h in hp]).reshape(b - k, -1),
                     -rflow[k:b].astype(float) * CFS,  # into the reservoir
-                    qext[k:b].astype(float) * CFS)
+                    qext[k:b].astype(float) * CFS, [])
         yield read
 
 
@@ -337,8 +340,11 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
         bound[:, n] = s[: last + 1]
     with _records(water, g) as read:
         if start is None:
-            _, v0, pv0, _, _ = read(first, first + 1)
-            tr = Transport(net, v0[0], pv0[0], conc0, scheme, variance=variance)
+            _, v0, pv0, _, _, bas0 = read(first, first + 1)
+            if len(bas0) != len(net.basins):
+                raise ValueError("the network's flooded areas need their water cell by cell (our solver's State, #174)")
+            tr = Transport(net, v0[0], pv0[0], conc0, scheme, variance=variance,
+                           basin_volume=[bv[0] for bv, _ in bas0])
         else:
             tr = start
         m_start, inn0, out0, added0 = tr.mass(), tr.inn, tr.out, tr.added
@@ -346,7 +352,7 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
         k = first + 1
         while k <= last:
             b = min(k + CHUNK, last + 1)
-            fl, vol, pv, rf, qx = read(k, b)
+            fl, vol, pv, rf, qx, bas = read(k, b)
             for i in range(b - k):
                 r = k + i
                 cr = conc[r]
@@ -367,7 +373,9 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
                           pool_load=np.bincount(pool_q, np.maximum(qp, 0.0) * cp, net.pools),
                           node_outflow=np.bincount(node_q, np.maximum(-qn, 0.0), net.nodes),
                           pool_outflow=np.bincount(pool_q, np.maximum(-qp, 0.0), net.pools),
-                          boundary_conc=bound[r])
+                          boundary_conc=bound[r],
+                          basin_volume=[bv[i] for bv, _ in bas] or None,
+                          basin_flow=[bf[i] for _, bf in bas] or None)
                 tr.step(w)
                 if tally is not None:
                     tally(r, tr, fl[i], qx[i])
