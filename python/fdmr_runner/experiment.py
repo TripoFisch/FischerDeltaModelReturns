@@ -74,7 +74,7 @@ from pathlib import Path
 import numpy as np
 
 from fdmr_plugins import measures
-from fdmr_plugins.dsm2 import drains, dss, inp, output, study
+from fdmr_plugins.dsm2 import drains, dss, grid, inp, output, study
 from fdmr_plugins.fvcom.correct import tidal_mean
 
 from .delta import DSM2_ROOT
@@ -290,10 +290,20 @@ def barriers_for(exp: dict, scen: dict, run_dir: Path, mains) -> list[dict]:
     unknown = [n for n in wanted if n not in defs]
     if unknown:
         raise ValueError(f"{exp['name']}: no barrier {unknown}")
-    made = [history.Barrier(n, int(defs[n]["channel"]), int(defs[n]["node"]), history.pst(defs[n]["closed"]),
-                            history.pst(defs[n]["opened"]), float(defs[n].get("width_ft", 300.0)),
-                            float(defs[n].get("crest_ft", 20.0)), float(defs[n].get("coef", 0.65))) for n in wanted]
-    return history.add_barriers(run_dir, list(mains), made)
+    return history.add_barriers(run_dir, list(mains), [barrier_of(defs[n]) for n in wanted])
+
+
+BARRIER_FIELDS = ("width_ft", "crest_ft", "coef", "pipes", "pipe_radius_ft", "pipe_elev_ft", "pipe_coef", "pipe_op")
+
+
+def barrier_of(d: dict):
+    """One `[[experiment.barrier]]` as history.Barrier: its place and dates,
+    and any of BARRIER_FIELDS it sets (#170)."""
+    from fdmr_plugins.dsm2 import history
+
+    extra = {k: d[k] for k in BARRIER_FIELDS if k in d}
+    return history.Barrier(d["name"], int(d["channel"]), int(d["node"]), history.pst(d["closed"]),
+                           history.pst(d["opened"]), **extra)
 
 
 def releases_of(exp: dict) -> tuple[list, list]:
@@ -369,6 +379,27 @@ def station_problems(exp: dict, g, qual_main: Path) -> list[str]:
     return problems
 
 
+def barrier_problems(exp: dict, g, gates: list[dict]) -> list[str]:
+    """--check's look at each of the experiment's barriers in the run's grid
+    `g`: its channel must be there and end at its node, and no gate of the
+    study's own (`gates`, grid.read_gates) may stand at that same channel end
+    (#170: 1977's Old River barriers stand at the other ends of DWR's)."""
+    ours = {b["name"].lower() for b in exp.get("barrier", [])}
+    problems = []
+    for b in exp.get("barrier", []):
+        if b["channel"] not in g.channel_ids:
+            problems.append(f"barrier {b['name']}: no channel {b['channel']}")
+            continue
+        c = g.channel_ids.index(b["channel"])
+        if b["node"] not in (g.node_ids[g.net.up[c]], g.node_ids[g.net.down[c]]):
+            problems.append(f"barrier {b['name']}: channel {b['channel']} has no end at node {b['node']}")
+        for gt in gates:
+            if gt["name"].lower() not in ours and gt.get("channel") == b["channel"] and gt["node"] == b["node"]:
+                problems.append(f"barrier {b['name']}: the study's gate {gt['name']} already stands at channel "
+                                f"{b['channel']}'s end at node {b['node']}")
+    return problems
+
+
 def preflight(cfg: dict, exp: dict, s: study.RunSettings, run_dir: Path, start: int, summary: dict,
               report: dict) -> dict:
     """--check: HYDRO (or our solver) over the run's first two days, then every
@@ -395,13 +426,7 @@ def preflight(cfg: dict, exp: dict, s: study.RunSettings, run_dir: Path, start: 
 
     fx = history.Fluxes(secs, g.channel_ids, g.net.up, g.net.down, g.node_ids, g.qext_names, 1, g.dt)
     problems += fx.missing
-    for b in exp.get("barrier", []):
-        if b["channel"] not in g.channel_ids:
-            problems.append(f"barrier {b['name']}: no channel {b['channel']}")
-        else:
-            c = g.channel_ids.index(b["channel"])
-            if b["node"] not in (g.node_ids[g.net.up[c]], g.node_ids[g.net.down[c]]):
-                problems.append(f"barrier {b['name']}: channel {b['channel']} has no end at node {b['node']}")
+    problems += barrier_problems(exp, g, grid.read_gates(output.tidefile(run_dir)))
     if exp.get("release_inflow"):
         env = {**inp.envvars((s.study / "config.inp").read_text(encoding="utf-8", errors="replace")),
                **inp.envvars(config.read_text(encoding="utf-8"))}

@@ -165,7 +165,7 @@ Checked: Both scripts read from the repository, 1 Dec 2026
 
 Used in:
 
-- `tools/validation/history/README.md:67`: | Martinez's EC | DWR's G-model (ref:dwr2001gmodel), from Dayflow's net outflow and that tide | reconstructed |
+- `tools/validation/history/README.md:85`: | Martinez's EC | DWR's G-model (ref:dwr2001gmodel), from Dayflow's net outflow and that tide | reconstructed |
 - `tools/validation/history/gmodel.py:5`: (ref:dwr2001gmodel: DWR's dsm2_scripts/ec_boundary.py, ECEst and gCalc, with
 - `tools/validation/history/prepare_1977.py:26`: Martinez's EC** (hourly.csv): DWR's G-model (ref:dwr2001gmodel), as DWR's
 - `tools/validation/history/prepare_1977.py:74`: NGVD = 2.68  # ft: NAVD88 less NGVD29 at Martinez, as DWR's planning script takes it (ref:dwr2001gmodel)
@@ -546,6 +546,18 @@ Used in:
 - `regions/sf-bay-delta/canals.toml:52`: (Bulletin 200, Vol. II, p. 132, ref:dwr1974b200v2). Twelve radial-gate checks keep each pool
 - `regions/sf-bay-delta/canals.toml:140`: cylinder pipe" (DWR Bulletin 200, Vol. II, p. 24, ref:dwr1974b200v2).
 
+## dwr1978b132
+
+California Department of Water Resources (1978). The California State Water Project: 1977 activities and future management plans. Bulletin 132-78, California Department of Water Resources, Sacramento, 1978. https://cawaterlibrary.net/wp-content/uploads/2024/08/Bulletin-132-78.pdf
+
+*DWR's report of the 1977 operations. The Dutch Slough barrier, with a siphon and flapgates letting water out westward at ebb tide and stopping it coming in eastward, finished on 22 September 1977 and removed on 13 January 1978 (pp. 19-20); the Old River barrier east of Clifton Court (from July 1977, letting water in eastward at high tide), the San Joaquin barrier near Mossdale (July 1977, breached in August), both removed in January and February 1978, the Old River fish closure (28 October to 2 December 1977) and the Indian Slough and Rock Slough barriers (pp. 19-21).*
+
+Checked: Pages 19-21 read from the PDF's text layer by the coordinating session, 1 Dec 2026, and quoted to this one; the title as the bulletin series names it, not checked against its cover here
+
+Used in:
+
+- `tools/validation/history/README.md:53`: What happened.** DWR closed Dutch Slough with a rock barrier, finished on 22 September 1977. The two DWR reports disagree on its removal: on 13 January 1978 in DWR's report of the year's operations (B
+
 ## dwr1978drought
 
 California Department of Water Resources (1978). The 1976-1977 California drought: a review. California Department of Water Resources, Sacramento, May 1978. https://cawaterlibrary.net/wp-content/uploads/2017/05/Drought-1976-77.pdf
@@ -556,7 +568,7 @@ Checked: As cited in issue #170 from the owner's reading; the figures' values no
 
 Used in:
 
-- `tools/validation/history/README.md:53`: What happened.** DWR closed Dutch Slough with a rock barrier, finished on 22 September 1977 and removed by 8 February 1978 (DWR's review of the drought, ref:dwr1978drought, pp. 33-35). A False River b
+- `tools/validation/history/README.md:53`: What happened.** DWR closed Dutch Slough with a rock barrier, finished on 22 September 1977. The two DWR reports disagree on its removal: on 13 January 1978 in DWR's report of the year's operations (B
 
 ## dwr2017b132
 
@@ -681,7 +693,7 @@ Checked: 1977 and 1978 rows read through the CKAN datastore API, 1 Dec 2026
 
 Used in:
 
-- `tools/validation/history/README.md:63`: | River inflows, exports, Contra Costa Canal | Dayflow, daily (ref:dwr2024dayflow) | measured, as DWR summed it |
+- `tools/validation/history/README.md:81`: | River inflows, exports, Contra Costa Canal | Dayflow, daily (ref:dwr2024dayflow) | measured, as DWR summed it |
 - `tools/validation/history/prepare_1977.py:8`: flows** (daily.csv): DWR's Dayflow, water years 1970-1983 (ref:dwr2024dayflow):
 - `tools/validation/history/prepare_1977.py:325`: f.write("# Dayflow (ref:dwr2024dayflow), cfs; EMP's C3 and C10 EC (ref:emp2024dwq), uS/cm, drawn between samples. "
 
@@ -833,6 +845,7 @@ Used in:
 - `python/fdmr_plugins/dsm2/driver.py:76`: DATUM = "NAVD88"  # DWR's historical DSM2 grid (ref:dwr2026dsm2input)
 - `python/fdmr_plugins/dsm2/history.py:12`: (ref:dwr2026dsm2input): a gate from the channel to its node with one weir
 - `python/fdmr_plugins/dsm2/history.py:162`: is DWR's False River barrier's (ref:dwr2026dsm2input): a crest above
+- `python/fdmr_plugins/dsm2/history.py:166`: South Delta barriers' (ref:dwr2026dsm2input): `pipes` pipes of
 - `python/fdmr_plugins/registry.py:138`: "rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 "
 - `python/fdmr_plugins/registry.py:157`: "values (ref:dsm2, qual/route.f90; ref:dwr2026dsm2input); the variance budget that tells the "
 - `python/fdmr_plugins/registry.py:164`: "DWR's DSM2 inputs (ref:dwr2026dsm2input), as QUAL takes them",
@@ -858,6 +871,8 @@ Used in:
 - `regions/sf-bay-delta/blocks/delta.toml:161`: supplied = { discharge = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/blocks/delta.toml:171`: supplied = { discharge = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/experiments.toml:2`: Delta, each run on DWR's historical inputs (ref:dwr2026dsm2input) once as it
+- `regions/sf-bay-delta/experiments_history.toml:315`: radius, coefficient 0.6, ref:dwr2026dsm2input), and four times as many.
+- `regions/sf-bay-delta/experiments_history.toml:341`: (ref:dwr2026dsm2input). In from the end of July; "removed in January and
 - `regions/sf-bay-delta/hindcasts.toml:7`: DWR's input set (ref:dwr2026dsm2input) holds the Delta's boundary flows
 - `regions/sf-bay-delta/islands.toml:50`: ref:dwr2026dsm2input). Not yet checked against the 2004 flood (DWR's run
 - `regions/sf-bay-delta/islands.toml:52`: coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
@@ -883,6 +898,7 @@ Used in:
 - `tools/validation/flooded_ground/network.py:74`: INPUTS_END = "2025-01-01"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)
 - `tools/validation/hindcasts/README.md:16`: Its inputs.** DWR's 2026 input set (ref:dwr2026dsm2input) holds the boundary flows only from October 2006, and a 2004 run on it stopped in HYDRO's first hour (1 Dec 2026): it has no gate settings (Tom
 - `tools/validation/hindcasts/prepare_jones2004.py:5`: Delta's boundaries that DWR's input set (ref:dwr2026dsm2input) holds only
+- `tools/validation/history/README.md:63`: | `one-way-9` | the same with 9 pipes, as DWR builds its Old River at Tracy barrier's culverts (ref:dwr2026dsm2input) | about 500 cfs at a foot of head |
 - `tools/validation/land_drains/land_salt_191.md:3`: Made 30 Nov 2026 from the experiments' fixed-block runs (runner_jobs_15, main 183b13f; `exp124_drains_fixed.tgz`), DWR's DSM2 inputs of 2026-04-16 (ref:dwr2026dsm2input) and DeltaCD at 165022f (ref:dw
 - `tools/validation/land_drains/land_salt_191.py:8`: DSM2 inputs, ref:dwr2026dsm2input): the salt the store took on a day is what
 - `tools/validation/survey_wq/README.md:21`: The historical run: `historical.py` (#184, 1 Dec 2026).** DWR's historical inputs, which the experiments already run (ref:dwr2026dsm2input, September 2014 to December 2024), do meet the surveys. `hist
@@ -1028,7 +1044,7 @@ Checked: 1976-1978 rows and the station list read through the CKAN datastore API
 
 Used in:
 
-- `tools/validation/history/README.md:65`: | Sacramento and San Joaquin EC | EMP's C3 and C10 grab samples, drawn between sample days (ref:emp2024dwq) | measured, interpolated |
+- `tools/validation/history/README.md:83`: | Sacramento and San Joaquin EC | EMP's C3 and C10 grab samples, drawn between sample days (ref:emp2024dwq) | measured, interpolated |
 - `tools/validation/history/prepare_1977.py:15`: Vernalis) (ref:emp2024dwq), drawn linearly between the sample days;
 - `tools/validation/history/prepare_1977.py:34`: twice a month, at their own times (ref:emp2024dwq);
 - `tools/validation/history/prepare_1977.py:325`: f.write("# Dayflow (ref:dwr2024dayflow), cfs; EMP's C3 and C10 EC (ref:emp2024dwq), uS/cm, drawn between samples. "
@@ -1496,7 +1512,7 @@ Checked: ScienceBase record and its CSV read, 1 Dec 2026
 
 Used in:
 
-- `tools/validation/history/README.md:85`: USGS Polaris's salinity at 1 m** from Martinez to Rio Vista, on ten cruises over the run, among them 27 September, 10 November and 8 December 1977, and 4 January and 16 February 1978 (ref:cloern2016wq
+- `tools/validation/history/README.md:104`: USGS Polaris's salinity at 1 m** from Martinez to Rio Vista, on ten cruises over the run, among them 27 September, 10 November and 8 December 1977, and 4 January and 16 February 1978 (ref:cloern2016wq
 - `tools/validation/history/prepare_1977.py:35`: USGS R/V Polaris's salinity at 1 m on its cruises (ref:cloern2016wq), at
 - `tools/validation/history/prepare_1977.py:367`: "salinity at 1 m (psu, ref:cloern2016wq). Written by tools/validation/history/prepare_1977.py.\n")
 
@@ -2870,8 +2886,8 @@ Checked: Zenodo record and the four stations' CSVs read, 1 Dec 2026
 
 Used in:
 
-- `tools/validation/history/README.md:66`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
-- `tools/validation/history/README.md:86`: The daily highest and lowest water** at Collinsville, Antioch and Rio Vista (ref:lee2025levels). Benicia is listed too, but the boundary's tide is fitted to it.
+- `tools/validation/history/README.md:84`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
+- `tools/validation/history/README.md:105`: The daily highest and lowest water** at Collinsville, Antioch and Rio Vista (ref:lee2025levels). Benicia is listed too, but the boundary's tide is fitted to it.
 - `tools/validation/history/prepare_1977.py:23`: recovered gauge record, ref:lee2025levels; 1.4 km from DSM2's boundary),
 - `tools/validation/history/prepare_1977.py:39`: gauge records (ref:lee2025levels), PST, NAVD88.
 - `tools/validation/history/prepare_1977.py:197`: """Each station's daily highest and lowest water over the tables' span (m NAVD88, PST; ref:lee2025levels)."""
@@ -3523,7 +3539,7 @@ Used in:
 - `regions/columbia/tidal.toml:57`: Cape Disappointment's level (NOAA 9440581, on NAVD88, 6-minute; ref:noaa_coops),
 - `regions/sf-bay-delta/blocks/bay.toml:26`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/delta.toml:28`: live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
-- `tools/validation/history/README.md:66`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
+- `tools/validation/history/README.md:84`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
 - `tools/validation/history/prepare_1977.py:18`: ref:noaa_coops; their gaps, all of January and February 1978 among them,
 - `tools/validation/history/prepare_1977.py:333`: f.write("# Golden Gate hourly height (NOAA 9414290, ref:noaa_coops), m NAVD88; Martinez's tide from it "
 

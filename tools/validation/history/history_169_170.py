@@ -16,7 +16,8 @@ block on our solver's (the ours version).
   grab samples and its salinity against USGS Polaris's, each at its own time;
   Dutch Slough's and Blind Point's chloride (EC by EMP's own 1977-78
   relation) beside DWR's Figure 17; the barrier's effect at Dutch Slough
-  (without less with); and HYDRO's or our solver's daily highest and lowest
+  (without less with), for each way it is built (closed outright, or one-way
+  through flapgates of two sizes); and HYDRO's or our solver's daily highest and lowest
   water against DWR's gauges.
 
 usage (from python/):
@@ -94,20 +95,21 @@ def barrier_table(exp: dict, by_way: dict, samples: list[dict]) -> dict:
     for way, series in by_way.items():
         out["samples"][way] = experiment.score_samples(exp, series, samples)
         out["summaries"][way] = experiment.score_summaries(exp, series)
-        base = next(s["name"] for s in exp["scenario"] if not s.get("without"))
         without = next(s["name"] for s in exp["scenario"] if s.get("without"))
-        for name in ("DSJ", "BLP", "D14A", "D15", "D19"):
-            a, b = series.get(base, {}).get(f"{name}/ec"), series.get(without, {}).get(f"{name}/ec")
-            if a and b:
-                out["effect_at"].setdefault(way, {})[name] = experiment.effect(b, a, exp["effect_from"], exp["effect_to"])
+        for sc in (s["name"] for s in exp["scenario"] if not s.get("without")):  # each way the barrier is built
+            for name in ("DSJ", "BLP", "D14A", "D15", "D19"):
+                a, b = series.get(sc, {}).get(f"{name}/ec"), series.get(without, {}).get(f"{name}/ec")
+                if a and b:
+                    out["effect_at"].setdefault(way, {}).setdefault(sc, {})[name] = experiment.effect(
+                        b, a, exp["effect_from"], exp["effect_to"])
         if way.startswith("qual"):
             for st in exp["station"]:
                 if st["quantity"].startswith("stage"):
                     key = f"{st['name']}/{st['quantity']}"
                     meas = measured.get((st["name"], st["quantity"]), {})
                     out["levels"].setdefault(way, {})[key] = {
-                        sc: experiment.compare(series.get(sc, {}).get(key, {}), meas, exp["judge_from"], exp["judge_to"])
-                        for sc in (base, without)}
+                        sc["name"]: experiment.compare(series.get(sc["name"], {}).get(key, {}), meas,
+                                                       exp["judge_from"], exp["judge_to"]) for sc in exp["scenario"]}
     return out
 
 
@@ -136,8 +138,9 @@ def main() -> None:
             res[exp["name"]] = barrier_table(exp, by_way, samples)
             for way, rows in res[exp["name"]]["summaries"].items():
                 print(exp["name"], way, json.dumps(rows))
-            for way, eff in res[exp["name"]]["effect_at"].items():
-                print(exp["name"], way, "barrier's effect (without less with, uS/cm):", json.dumps(eff))
+            for way, by_sc in res[exp["name"]]["effect_at"].items():
+                for sc, eff in by_sc.items():
+                    print(exp["name"], way, sc, "barrier's effect (without less with, uS/cm):", json.dumps(eff))
     if a.json:
         a.json.write_text(json.dumps(res, indent=1, default=float))
 

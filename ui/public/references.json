@@ -428,7 +428,7 @@
    "used": [
     {
      "file": "tools/validation/history/README.md",
-     "line": 67,
+     "line": 85,
      "text": "| Martinez's EC | DWR's G-model (ref:dwr2001gmodel), from Dayflow's net outflow and that tide | reconstructed |"
     },
     {
@@ -1314,6 +1314,25 @@
    ]
   },
   {
+   "key": "dwr1978b132",
+   "authors": "California Department of Water Resources",
+   "year": 1978,
+   "title": "The California State Water Project: 1977 activities and future management plans",
+   "kind": "report",
+   "in": "Bulletin 132-78, California Department of Water Resources, Sacramento, 1978",
+   "url": "https://cawaterlibrary.net/wp-content/uploads/2024/08/Bulletin-132-78.pdf",
+   "note": "DWR's report of the 1977 operations. The Dutch Slough barrier, with a siphon and flapgates letting water out westward at ebb tide and stopping it coming in eastward, finished on 22 September 1977 and removed on 13 January 1978 (pp. 19-20); the Old River barrier east of Clifton Court (from July 1977, letting water in eastward at high tide), the San Joaquin barrier near Mossdale (July 1977, breached in August), both removed in January and February 1978, the Old River fish closure (28 October to 2 December 1977) and the Indian Slough and Rock Slough barriers (pp. 19-21).",
+   "checked": "Pages 19-21 read from the PDF's text layer by the coordinating session, 1 Dec 2026, and quoted to this one; the title as the bulletin series names it, not checked against its cover here",
+   "citation": "California Department of Water Resources (1978). The California State Water Project: 1977 activities and future management plans. Bulletin 132-78, California Department of Water Resources, Sacramento, 1978. https://cawaterlibrary.net/wp-content/uploads/2024/08/Bulletin-132-78.pdf",
+   "used": [
+    {
+     "file": "tools/validation/history/README.md",
+     "line": 53,
+     "text": "What happened.** DWR closed Dutch Slough with a rock barrier, finished on 22 September 1977. The two DWR reports disagree on its removal: on 13 January 1978 in DWR's report of the year's operations (B"
+    }
+   ]
+  },
+  {
    "key": "dwr1978drought",
    "authors": "California Department of Water Resources",
    "year": 1978,
@@ -1328,7 +1347,7 @@
     {
      "file": "tools/validation/history/README.md",
      "line": 53,
-     "text": "What happened.** DWR closed Dutch Slough with a rock barrier, finished on 22 September 1977 and removed by 8 February 1978 (DWR's review of the drought, ref:dwr1978drought, pp. 33-35). A False River b"
+     "text": "What happened.** DWR closed Dutch Slough with a rock barrier, finished on 22 September 1977. The two DWR reports disagree on its removal: on 13 January 1978 in DWR's report of the year's operations (B"
     }
    ]
   },
@@ -1592,7 +1611,7 @@
    "used": [
     {
      "file": "tools/validation/history/README.md",
-     "line": 63,
+     "line": 81,
      "text": "| River inflows, exports, Contra Costa Canal | Dayflow, daily (ref:dwr2024dayflow) | measured, as DWR summed it |"
     },
     {
@@ -2162,6 +2181,11 @@
      "text": "is DWR's False River barrier's (ref:dwr2026dsm2input): a crest above"
     },
     {
+     "file": "python/fdmr_plugins/dsm2/history.py",
+     "line": 166,
+     "text": "South Delta barriers' (ref:dwr2026dsm2input): `pipes` pipes of"
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 138,
      "text": "\"rule language (ref:dsm2); DWR's inputs (ref:dwr2026dsm2input); shallow water, Vreugdenhil 1994 \""
@@ -2287,6 +2311,16 @@
      "text": "Delta, each run on DWR's historical inputs (ref:dwr2026dsm2input) once as it"
     },
     {
+     "file": "regions/sf-bay-delta/experiments_history.toml",
+     "line": 315,
+     "text": "radius, coefficient 0.6, ref:dwr2026dsm2input), and four times as many."
+    },
+    {
+     "file": "regions/sf-bay-delta/experiments_history.toml",
+     "line": 341,
+     "text": "(ref:dwr2026dsm2input). In from the end of July; \"removed in January and"
+    },
+    {
      "file": "regions/sf-bay-delta/hindcasts.toml",
      "line": 7,
      "text": "DWR's input set (ref:dwr2026dsm2input) holds the Delta's boundary flows"
@@ -2410,6 +2444,11 @@
      "file": "tools/validation/hindcasts/prepare_jones2004.py",
      "line": 5,
      "text": "Delta's boundaries that DWR's input set (ref:dwr2026dsm2input) holds only"
+    },
+    {
+     "file": "tools/validation/history/README.md",
+     "line": 63,
+     "text": "| `one-way-9` | the same with 9 pipes, as DWR builds its Old River at Tracy barrier's culverts (ref:dwr2026dsm2input) | about 500 cfs at a foot of head |"
     },
     {
      "file": "tools/validation/land_drains/land_salt_191.md",
@@ -2809,7 +2848,7 @@
    "used": [
     {
      "file": "tools/validation/history/README.md",
-     "line": 65,
+     "line": 83,
      "text": "| Sacramento and San Joaquin EC | EMP's C3 and C10 grab samples, drawn between sample days (ref:emp2024dwq) | measured, interpolated |"
     },
     {
@@ -3903,7 +3942,7 @@
    "used": [
     {
      "file": "tools/validation/history/README.md",
-     "line": 85,
+     "line": 104,
      "text": "USGS Polaris's salinity at 1 m** from Martinez to Rio Vista, on ten cruises over the run, among them 27 September, 10 November and 8 December 1977, and 4 January and 16 February 1978 (ref:cloern2016wq"
     },
     {
@@ -7137,12 +7176,12 @@
    "used": [
     {
      "file": "tools/validation/history/README.md",
-     "line": 66,
+     "line": 84,
      "text": "| Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t"
     },
     {
      "file": "tools/validation/history/README.md",
-     "line": 86,
+     "line": 105,
      "text": "The daily highest and lowest water** at Collinsville, Antioch and Rio Vista (ref:lee2025levels). Benicia is listed too, but the boundary's tide is fitted to it."
     },
     {
@@ -8728,7 +8767,7 @@
     },
     {
      "file": "tools/validation/history/README.md",
-     "line": 66,
+     "line": 84,
      "text": "| Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t"
     },
     {
