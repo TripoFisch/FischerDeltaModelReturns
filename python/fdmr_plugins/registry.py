@@ -837,6 +837,12 @@ CANDIDATES: tuple[Candidate, ...] = (
               "no loss rate for a sturgeon was found for selenium, mercury or PFAS (#135: the UC Davis feeding studies give "
               "single-dose compartment rates in hours, not a whole-body rate); the steady-state factor gives the most a fish "
               "would reach", "#135"),
+    Candidate("1d-tidal-network", "salinity-start", "gauge-optimal-interpolation",
+              "a forecast's salt corrected toward the gauges' tidal-day means by optimal interpolation along the channels "
+              "(fdmr_plugins.transport.assimilate, #192; data assimilation in estuary forecasting, ref:lai2021assim), "
+              "gauges held out to judge it; built, with its hindcast skill check (tools/validation/assimilation)",
+              "not yet shown to forecast the held-out gauges better than the model's own start; and the Delta's published "
+              "salinity is DWR's QUAL, which cannot start from it: only our own transport block can", "#192"),
     Candidate("fishing", "white-sturgeon", "run-cue-40-m3s",
               "FDMR's reading of Schaffter 1997 and Heublein et al. 2017",
               "not calibrated: the size and the day-over-day timescale are a reading", "#25"),

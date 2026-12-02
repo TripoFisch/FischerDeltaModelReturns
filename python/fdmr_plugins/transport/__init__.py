@@ -172,6 +172,7 @@ class Transport:
         self.substeps = 0  # the most substeps a step has needed
         self.out = 0.0  # mass that has left: through level boundaries and outflows to outside
         self.inn = 0.0  # mass that has come in
+        self.added = 0.0  # mass an analysis has put in (or, below 0, taken out): fdmr_plugins.transport.assimilate (#192)
         # The variance budget (`variance`): the substance's variance (conc^2 m3) each cell has lost
         # to the scheme's own mixing and to dispersion, and each node to the mixing of its waters.
         self.variance = variance

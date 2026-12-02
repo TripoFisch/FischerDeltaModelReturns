@@ -368,44 +368,50 @@ Every number the model is set with: in each region's settings and among the mode
 | [292](../regions/sf-bay-delta/dsm2.toml#L292) | `fixed[1]`<br>`value` | `5.0` |  |
 | | **`fixed[2]`** | | See the note on `fixed[1]`. |
 | [296](../regions/sf-bay-delta/dsm2.toml#L296) | `fixed[2]`<br>`value` | `7.02` |  |
+| | **`assimilation`** | | Data assimilation (#192): a forecast on our own transport block (fdmr_plugins.transport) can start from the gauges' salinity, corrected by optimal interpolation along the channels (fdmr_plugins.transport.assimilate, fdmr_runner.assimilation). `use = false`: the live forecast starts from the model's own state, as before, until the skill check (tools/validation/assimilation) shows the corrected start forecasts the held-out gauges better. The analysis compares tidal-day means (`window_h`), in log space on the excess over `base` (just under the Sacramento's own conductance at Hood, the region's freshest water: CDEC SRH, 1 Jan to 30 Nov 2026, 1st percentile 111 uS/cm, median 144; so the rivers' water is not made saltier by a correction learned in the sea's), one gauge's correction 1 / (1 + error_ratio) of its error at the gauge, falling off as exp(-s / length_m) along the channels; a gauge more than `max_factor` off is taken for a fault and left out. Those are FDMR's starting choices, for the skill check to judge.  Each gauge's place is DWR's own for that CDEC station in the same input set (input-2026-04-16, common_input/output_ec_calib.inp and output_ec_calib_mss.inp: channel, distance in ft); each station's CDEC record holds conductance (sensor 100), checked 1 Dec 2026. Held out, never given to the analysis: every [[ec_checks]] station above (the validation page's) and the three interior stations below. |
+| [536](../regions/sf-bay-delta/dsm2.toml#L536) | `assimilation`<br>`length_m` | `10000.0` |  |
+| [537](../regions/sf-bay-delta/dsm2.toml#L537) | `assimilation`<br>`error_ratio` | `0.25` |  |
+| [538](../regions/sf-bay-delta/dsm2.toml#L538) | `assimilation`<br>`window_h` | `25.0` |  |
+| [540](../regions/sf-bay-delta/dsm2.toml#L540) | `assimilation`<br>`base` | `100.0` | uS/cm |
+| [541](../regions/sf-bay-delta/dsm2.toml#L541) | `assimilation`<br>`max_factor` | `3.0` |  |
 | | **`shadow`** | | Our own solver beside HYDRO in every live Delta cycle (fdmr_runner.shadow, #120): over the run's last `days` days, from HYDRO's state there, with DWR's gates operated by DWR's rules, then DWR's QUAL on its flows, compared with HYDRO's at every check above and published as shadow.json. HYDRO stays the default published model. 21 days: the run's 14-day forecast and the week of measured inputs before it, so the shadow is judged against what was measured too. Measured on the runner at 14 days (29 Nov 2026, tools/validation/solver/README.md): 73 s and at most 0.84 GB held; 21 days scales to about 110 s and 1.3 GB, well inside the container's 8 GB. No table, no shadow. `version`: the shadow's water is also published as this model version of the region's (region.toml [versions], #172), for a visitor to choose in the viewer: our flows and levels over its days, HYDRO's before them, and QUAL's salinity on them. |
-| [526](../regions/sf-bay-delta/dsm2.toml#L526) | `shadow`<br>`days` | `21` |  |
+| [899](../regions/sf-bay-delta/dsm2.toml#L899) | `shadow`<br>`days` | `21` |  |
 | | **`pool_water`** | | Where each pool's water is mapped, so the map draws what is in a pool on its water (fdmr_runner.pool_water, which writes pool_water.json). Each chosen by hand from the map sources there, 28 Nov 2026: OpenStreetMap elements ([osm](references.md#osm)) or the NHD waterbody holding a point ([nhd](references.md#nhd)). The tool prints each one's mapped area beside DSM2's. Mildred Island, Little Franks Tract, Decker Island, Tule Red and Yolo Flyway have no outline of their own in either source (Mildred and Little Franks lie inside larger river areas; the last three are restorations newer than the maps): they keep a disc about their size. But Little Franks Tract, whose water is the cells of its 2020 survey (#168: `cells`, its 50 m bins, [dwr2020littlefranks](references.md#dwr2020littlefranks)), and McCormack-Williamson Tract, a tidal pool when tidal_pools is set (#163), the cells of its ground block at or below 1.46 m NAVD88, the pool's starting level: the tide's mean level outside, the tract being open to it since 2024 (tidal_pools.toml). |
-| [557](../regions/sf-bay-delta/dsm2.toml#L557) | `pool_water`<br>`mccormack_williamson.below_m` | `1.46` | 3DEP cells at or below 1.46 m |
+| [930](../regions/sf-bay-delta/dsm2.toml#L930) | `pool_water`<br>`mccormack_williamson.below_m` | `1.46` | 3DEP cells at or below 1.46 m |
 | | **`temperature.scalars`** | | QUAL's heat-budget constants: the Delta's place (degrees, west positive, and the Pacific time zone's meridian), elevation (ft), and QUAL2E's textbook values for dust in the air and evaporation (ft/hr/inHg, and per mph of wind; [brown1987qual2e](references.md#brown1987qual2e)). |
-| [613](../regions/sf-bay-delta/dsm2.toml#L613) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
-| [614](../regions/sf-bay-delta/dsm2.toml#L614) | `temperature.scalars`<br>`elev` | `5.0` |  |
-| [615](../regions/sf-bay-delta/dsm2.toml#L615) | `temperature.scalars`<br>`dust_attcoeff` | `0.06` |  |
-| [616](../regions/sf-bay-delta/dsm2.toml#L616) | `temperature.scalars`<br>`evapcoeff_a` | `0.00068` |  |
-| [617](../regions/sf-bay-delta/dsm2.toml#L617) | `temperature.scalars`<br>`evapcoeff_b` | `0.00027` |  |
+| [986](../regions/sf-bay-delta/dsm2.toml#L986) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
+| [987](../regions/sf-bay-delta/dsm2.toml#L987) | `temperature.scalars`<br>`elev` | `5.0` |  |
+| [988](../regions/sf-bay-delta/dsm2.toml#L988) | `temperature.scalars`<br>`dust_attcoeff` | `0.06` |  |
+| [989](../regions/sf-bay-delta/dsm2.toml#L989) | `temperature.scalars`<br>`evapcoeff_a` | `0.00068` |  |
+| [990](../regions/sf-bay-delta/dsm2.toml#L990) | `temperature.scalars`<br>`evapcoeff_b` | `0.00027` |  |
 | | **`sediment`** | | Suspended sediment (issue #16): DSM2's General Transport Model on HYDRO's flows (fdmr_plugins.dsm2.sediment, runner/dsm2/gtm-sediment.patch). One class of mud, with the calibrated values of Achete, van der Wegen, Roelvink and Jaffe (2015, [achete2015](references.md#achete2015), section 3.1 and table 1), whose Delta model is the closest published to this one: settling velocity ws        0.25 mm/s   (their sensitivity range 0.15-0.38) critical shear for erosion  0.25 Pa     (range 0.125-0.5; the parameter their results were most sensitive to; replaced below by the Delta's own cores) erosion rate M              1e-4 kg/m2/s (range 2.5e-5 to 1e-2; least sensitive), in Partheniades' form ([partheniades1965](references.md#partheniades1965)) deposition at any shear stress (their section 2.1), and a bed that starts bare (their section 3.4: mud laid everywhere at the start takes years to rework). GTM's grain size only enters through its formulas the settings replace; it is the Stokes diameter of that settling velocity in 10 degC water, sqrt(18 nu ws / ((s - 1) g)) = 0.019 mm, so GTM's own sums agree. |
-| [749](../regions/sf-bay-delta/dsm2.toml#L749) | `sediment`<br>`diameter_mm` | `0.019` |  |
-| [753](../regions/sf-bay-delta/dsm2.toml#L753) | `sediment.scalars`<br>`ero_coef` | `0.0001` | Achete et al.'s erosion rate M, kg/m2/s (above). |
-| [755](../regions/sf-bay-delta/dsm2.toml#L755) | `sediment.scalars`<br>`sed_settling` | `0.00025` | Achete et al.'s settling velocity ws, m/s (above). |
-| [763](../regions/sf-bay-delta/dsm2.toml#L763) | `sediment.scalars`<br>`sed_tau_erosion` | `0.13` | The bed's critical shear stress for erosion: 0.13 Pa, the mean of Schoellhamer et al.'s erosion-chamber cores in the Delta's own bed ([schoellhamer2017](references.md#schoellhamer2017), Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa in upper Cache Slough, 10 cores; (15 x 0.14 + 10 x 0.11) / 25 = 0.128), in place of Achete et al.'s 0.25 Pa (calibrated for the whole Bay-Delta). Checked 27 Nov 2026 over 14 days against all five sediment checks below: better at every one (#24). |
-| [767](../regions/sf-bay-delta/dsm2.toml#L767) | `sediment.scalars`<br>`sed_bed_initial` | `0.0` | A bare bed at the start, kg/m2 (Achete et al., above). |
-| [789](../regions/sf-bay-delta/dsm2.toml#L789) | `sediment.constants`<br>`drainage` | `20` | DWR's 20 mg/L in the islands' drainage returns ([dwr2019ar](references.md#dwr2019ar), chapter 4; above). |
+| [1122](../regions/sf-bay-delta/dsm2.toml#L1122) | `sediment`<br>`diameter_mm` | `0.019` |  |
+| [1126](../regions/sf-bay-delta/dsm2.toml#L1126) | `sediment.scalars`<br>`ero_coef` | `0.0001` | Achete et al.'s erosion rate M, kg/m2/s (above). |
+| [1128](../regions/sf-bay-delta/dsm2.toml#L1128) | `sediment.scalars`<br>`sed_settling` | `0.00025` | Achete et al.'s settling velocity ws, m/s (above). |
+| [1136](../regions/sf-bay-delta/dsm2.toml#L1136) | `sediment.scalars`<br>`sed_tau_erosion` | `0.13` | The bed's critical shear stress for erosion: 0.13 Pa, the mean of Schoellhamer et al.'s erosion-chamber cores in the Delta's own bed ([schoellhamer2017](references.md#schoellhamer2017), Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa in upper Cache Slough, 10 cores; (15 x 0.14 + 10 x 0.11) / 25 = 0.128), in place of Achete et al.'s 0.25 Pa (calibrated for the whole Bay-Delta). Checked 27 Nov 2026 over 14 days against all five sediment checks below: better at every one (#24). |
+| [1140](../regions/sf-bay-delta/dsm2.toml#L1140) | `sediment.scalars`<br>`sed_bed_initial` | `0.0` | A bare bed at the start, kg/m2 (Achete et al., above). |
+| [1162](../regions/sf-bay-delta/dsm2.toml#L1162) | `sediment.constants`<br>`drainage` | `20` | DWR's 20 mg/L in the islands' drainage returns ([dwr2019ar](references.md#dwr2019ar), chapter 4; above). |
 | | **`sediment.water[1]`** | | Where each series comes from. Turbidity becomes SSC through Achete et al.'s relation for that part of the Delta (section 4.5), log10(SSC) = a log10(T) + b: north a = 0.85, b = 0.35; southern a = 1.16, b = 0.27. The relations are USGS's (personal communication to the authors, 2014) and the paper does not say whether its turbidity was FNU or NTU; each gauge's own unit is named below, and both are read as the paper's turbidity. Of USGS's Delta gauges only Freeport reports turbidity live (checked 26 Nov 2026: its "BGC PROJECT" sensor); the rest come from CDEC. The sea end uses USGS's own continuous SSC at Benicia Bridge, 4 km up from DSM2's Martinez boundary: the mean of its sensors 71 ft and 19 ft above the bed. |
-| [806](../regions/sf-bay-delta/dsm2.toml#L806) | `sediment.water[1]`<br>`relation.a` | `0.85` |  |
-| [806](../regions/sf-bay-delta/dsm2.toml#L806) | `sediment.water[1]`<br>`relation.b` | `0.35` |  |
+| [1179](../regions/sf-bay-delta/dsm2.toml#L1179) | `sediment.water[1]`<br>`relation.a` | `0.85` |  |
+| [1179](../regions/sf-bay-delta/dsm2.toml#L1179) | `sediment.water[1]`<br>`relation.b` | `0.35` |  |
 | | **`sediment.water[2]`** | | See the note on `sediment.water[1]`. |
-| [815](../regions/sf-bay-delta/dsm2.toml#L815) | `sediment.water[2]`<br>`relation.a` | `1.16` |  |
-| [815](../regions/sf-bay-delta/dsm2.toml#L815) | `sediment.water[2]`<br>`relation.b` | `0.27` |  |
+| [1188](../regions/sf-bay-delta/dsm2.toml#L1188) | `sediment.water[2]`<br>`relation.a` | `1.16` |  |
+| [1188](../regions/sf-bay-delta/dsm2.toml#L1188) | `sediment.water[2]`<br>`relation.b` | `0.27` |  |
 | | **`sediment_checks[1]`** | | Measured turbidity to check GTM's SSC against, through the same relations for each station's part of the Delta (Achete et al. 2015, section 4.5: central/western a = 0.91, b = 0.29; central/eastern a = 0.72, b = 0.26; eastern a = 0.914, b = 0.29). Which part each station is in is FDMR's reading of the paper's areas, not the paper's own list. Rio Vista and Mallard Island are two of the paper's own three check stations. |
-| [841](../regions/sf-bay-delta/dsm2.toml#L841) | `sediment_checks[1]`<br>`relation.a` | `0.85` |  |
-| [841](../regions/sf-bay-delta/dsm2.toml#L841) | `sediment_checks[1]`<br>`relation.b` | `0.35` |  |
+| [1214](../regions/sf-bay-delta/dsm2.toml#L1214) | `sediment_checks[1]`<br>`relation.a` | `0.85` |  |
+| [1214](../regions/sf-bay-delta/dsm2.toml#L1214) | `sediment_checks[1]`<br>`relation.b` | `0.35` |  |
 | | **`sediment_checks[2]`** | | See the note on `sediment_checks[1]`. |
-| [852](../regions/sf-bay-delta/dsm2.toml#L852) | `sediment_checks[2]`<br>`relation.a` | `0.91` |  |
-| [852](../regions/sf-bay-delta/dsm2.toml#L852) | `sediment_checks[2]`<br>`relation.b` | `0.29` |  |
+| [1225](../regions/sf-bay-delta/dsm2.toml#L1225) | `sediment_checks[2]`<br>`relation.a` | `0.91` |  |
+| [1225](../regions/sf-bay-delta/dsm2.toml#L1225) | `sediment_checks[2]`<br>`relation.b` | `0.29` |  |
 | | **`sediment_checks[3]`** | | See the note on `sediment_checks[1]`. |
-| [863](../regions/sf-bay-delta/dsm2.toml#L863) | `sediment_checks[3]`<br>`relation.a` | `0.72` |  |
-| [863](../regions/sf-bay-delta/dsm2.toml#L863) | `sediment_checks[3]`<br>`relation.b` | `0.26` |  |
+| [1236](../regions/sf-bay-delta/dsm2.toml#L1236) | `sediment_checks[3]`<br>`relation.a` | `0.72` |  |
+| [1236](../regions/sf-bay-delta/dsm2.toml#L1236) | `sediment_checks[3]`<br>`relation.b` | `0.26` |  |
 | | **`sediment_checks[4]`** | | See the note on `sediment_checks[1]`. |
-| [874](../regions/sf-bay-delta/dsm2.toml#L874) | `sediment_checks[4]`<br>`relation.a` | `1.16` |  |
-| [874](../regions/sf-bay-delta/dsm2.toml#L874) | `sediment_checks[4]`<br>`relation.b` | `0.27` |  |
+| [1247](../regions/sf-bay-delta/dsm2.toml#L1247) | `sediment_checks[4]`<br>`relation.a` | `1.16` |  |
+| [1247](../regions/sf-bay-delta/dsm2.toml#L1247) | `sediment_checks[4]`<br>`relation.b` | `0.27` |  |
 | | **`sediment_checks[5]`** | | See the note on `sediment_checks[1]`. |
-| [885](../regions/sf-bay-delta/dsm2.toml#L885) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
-| [885](../regions/sf-bay-delta/dsm2.toml#L885) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
+| [1258](../regions/sf-bay-delta/dsm2.toml#L1258) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
+| [1258](../regions/sf-bay-delta/dsm2.toml#L1258) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
 
 ### exchange.toml
 
@@ -1507,6 +1513,9 @@ Every number the model is set with: in each region's settings and among the mode
 
 | Where | Constant | Value | Note and source |
 | --- | --- | --- | --- |
+| [python/fdmr_runner/assimilation.py:62](../python/fdmr_runner/assimilation.py#L62) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/assimilation.py:63](../python/fdmr_runner/assimilation.py#L63) | `STEP` | `900` | s: the gauges' readings and the samples compared, every 15 minutes |
+| [python/fdmr_runner/assimilation.py:64](../python/fdmr_runner/assimilation.py#L64) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_runner/backtrace.py:38](../python/fdmr_runner/backtrace.py#L38) | `DISPERSION` | `50.0` | The viewer's network dispersion, m2/s (ui/src/compute/worker.ts NETWORK_DISPERSION). |
 | [python/fdmr_runner/backtrace.py:40](../python/fdmr_runner/backtrace.py#L40) | `WINDOW_M` | `1000.0` | How near the release place the water traced back counts as there, m. |
 | [python/fdmr_runner/backtrace.py:41](../python/fdmr_runner/backtrace.py#L41) | `EARTH_M` | `6_371_000.0` |  |
@@ -1668,6 +1677,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/whatif.py:96](../python/fdmr_runner/whatif.py#L96) | `MAX_QUEUED` | `5` | what-ifs waiting at most: the owner's own, one runs at a time (FDMR's choice) |
 | [python/fdmr_runner/whatif.py:97](../python/fdmr_runner/whatif.py#L97) | `KEEP` | `10` | what-if file sets kept per region, the newest (FDMR's choice) |
 | [python/fdmr_runner/writer.py:21](../python/fdmr_runner/writer.py#L21) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_plugins/banks.py:29](../python/fdmr_plugins/banks.py#L29) | `M_PER_DEG` | `111_320.0` | m per degree of latitude (and of longitude at the equator) |
+| [python/fdmr_plugins/banks.py:30](../python/fdmr_plugins/banks.py#L30) | `MIN_TYPED_SHARE` | `0.5` | a channel is typed where at least half its length has a typed shore near it (FDMR's choice) |
 | [python/fdmr_plugins/canal/__init__.py:26](../python/fdmr_plugins/canal/__init__.py#L26) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/canal/__init__.py:27](../python/fdmr_plugins/canal/__init__.py#L27) | `INCH` | `0.0254` | unit: metres in an inch (exact) |
 | [python/fdmr_plugins/canal/__init__.py:30](../python/fdmr_plugins/canal/__init__.py#L30) | `SEGMENT_M` | `1000.0` | the longest channel a canal is cut into, so quality can change along it |
@@ -1716,6 +1727,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/mesh.py:461](../python/fdmr_plugins/fvcom/mesh.py#L461) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
 | [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:463](../python/fdmr_plugins/fvcom/mesh.py#L463) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/layers.py:37](../python/fdmr_plugins/layers.py#L37) | `SINGLE` | `(0.0, 1.0)` | the depth-averaged scheme: one layer, the whole depth |
 | [python/fdmr_plugins/open_network/__init__.py:67](../python/fdmr_plugins/open_network/__init__.py#L67) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
 | [python/fdmr_plugins/open_network/__init__.py:68](../python/fdmr_plugins/open_network/__init__.py#L68) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
 | [python/fdmr_plugins/open_network/rules.py:33](../python/fdmr_plugins/open_network/rules.py#L33) | `WEIR` | `0` |  |
@@ -1756,6 +1768,11 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/transport/__init__.py:78](../python/fdmr_plugins/transport/__init__.py#L78) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
 | [python/fdmr_plugins/transport/__init__.py:79](../python/fdmr_plugins/transport/__init__.py#L79) | `MAX_SUBSTEPS` | `400` |  |
 | [python/fdmr_plugins/transport/__init__.py:80](../python/fdmr_plugins/transport/__init__.py#L80) | `MIN_VOLUME` | `1.0` | m3: a cell or pool with less is not divided by |
+| [python/fdmr_plugins/transport/assimilate.py:71](../python/fdmr_plugins/transport/assimilate.py#L71) | `LENGTH` | `10_000.0` | m: the correlation length along the channels |
+| [python/fdmr_plugins/transport/assimilate.py:72](../python/fdmr_plugins/transport/assimilate.py#L72) | `RATIO` | `0.25` | a gauge's error variance over the model's: one gauge's correction is 0.8 of its innovation |
+| [python/fdmr_plugins/transport/assimilate.py:73](../python/fdmr_plugins/transport/assimilate.py#L73) | `WINDOW_H` | `25.0` | h: a tidal day, over which gauge and model are compared |
+| [python/fdmr_plugins/transport/assimilate.py:74](../python/fdmr_plugins/transport/assimilate.py#L74) | `MIN_SHARE` | `0.5` | the least share of the window's readings a gauge needs |
+| [python/fdmr_plugins/transport/assimilate.py:76](../python/fdmr_plugins/transport/assimilate.py#L76) | `CUTOFF` | `3.0` | correlation lengths beyond which nothing changes (exp(-3), 5%) |
 | [python/fdmr_plugins/transport/land.py:57](../python/fdmr_plugins/transport/land.py#L57) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
 | [python/fdmr_plugins/transport/land.py:134](../python/fdmr_plugins/transport/land.py#L134) | `ACRE_M2` | `4046.8564224` |  |
 | [python/fdmr_plugins/transport/land.py:135](../python/fdmr_plugins/transport/land.py#L135) | `YEAR_S` | `365.25 * 86_400.0` |  |
@@ -1805,8 +1822,6 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/usgs3dep.py:33](../python/fdmr_adapters/usgs3dep.py#L33) | `TILE` | `1000` | cells a side asked for at once: an image of 4481 x 3000 failed (HTTP 500, 30 Nov 2026), and so did some of 1500 x 1500 |
 | [python/fdmr_adapters/usgs3dep.py:34](../python/fdmr_adapters/usgs3dep.py#L34) | `NO_DATA` | `-9999.0` |  |
 | [crates/fdmr-compute/src/lib.rs:32](../crates/fdmr-compute/src/lib.rs#L32) | `MAX_DT` | `60.0` | Largest time step the engine takes, s. |
-| [crates/fdmr-compute/src/mesh/mod.rs:40](../crates/fdmr-compute/src/mesh/mod.rs#L40) | `MIN_DEPTH` | `0.1` | Water shallower than this, m, does not move parcels (dry or drying). |
-| [crates/fdmr-compute/src/network/pools.rs:98](../crates/fdmr-compute/src/network/pools.rs#L98) | `M_PER_DEG` | `111_195.0` | Metres per degree of latitude (mean Earth radius 6371 km). |
 | [crates/fdmr-compute/src/region.rs:62](../crates/fdmr-compute/src/region.rs#L62) | `EXCHANGE_S` | `300.0` | Reaches pass parcels to each other this often, s of model time. A parcel handed back waits at most this long at the join. |
 | [crates/fdmr-compute/src/region.rs:69](../crates/fdmr-compute/src/region.rs#L69) | `JOIN_NEAR_M` | `5000.0` | may enter it, m: the meshes meet node for node along their line, so only at its ends, where each draws its own coastline, is the crossing point off the other mesh (by up to a cell of the coarser one, under 4 km where a 3.9 km coastal grid meets a bay mesh). |
 | [crates/fdmr-format/src/lib.rs:11](../crates/fdmr-format/src/lib.rs#L11) | `VERSION_MAJOR` | `1` |  |
@@ -1827,14 +1842,6 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/layered.rs:63](../crates/fdmr-math/src/layered.rs#L63) | `RHO_AIR` | `1.2` | Air density, kg/m³, for the wind's stress (as `shallow2d`). |
 | [crates/fdmr-math/src/layered.rs:65](../crates/fdmr-math/src/layered.rs#L65) | `H_MIN` | `0.01` | The least thickness, m, at which a layer carries flow on a face. |
 | [crates/fdmr-math/src/layered.rs:68](../crates/fdmr-math/src/layered.rs#L68) | `MAX_SHARE` | `0.5` | The largest share of a cell-layer's water that entrainment or exchange may move in one step: they cannot overshoot (FDMR's choice). |
-| [crates/fdmr-math/src/saint_venant/flooded.rs:26](../crates/fdmr-math/src/saint_venant/flooded.rs#L26) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
-| [crates/fdmr-math/src/saint_venant/gate.rs:60](../crates/fdmr-math/src/saint_venant/gate.rs#L60) | `DEVICE_SETTINGS` | `8` | How many parameters each device takes when its settings are given. |
-| [crates/fdmr-math/src/saint_venant/mod.rs:231](../crates/fdmr-math/src/saint_venant/mod.rs#L231) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
-| [crates/fdmr-math/src/saint_venant/mod.rs:614](../crates/fdmr-math/src/saint_venant/mod.rs#L614) | `END_WEIGHT` | `0.25` | The weight of each end of a reach with a middle section, in its quadrature: FOURPT's three points, as DSM2's HYDRO sets them (hydrolib/check_fixed_hydro.f90, [dsm2](references.md#dsm2)). Without a middle section, a half at each end. |
-| [crates/fdmr-math/src/saint_venant/mod.rs:616](../crates/fdmr-math/src/saint_venant/mod.rs#L616) | `MID_WEIGHT` | `0.5` | The weight of a reach's middle, in the same quadrature ([dsm2](references.md#dsm2)). |
-| [crates/fdmr-math/src/saint_venant/tests.rs:11](../crates/fdmr-math/src/saint_venant/tests.rs#L11) | `WIDTH` | `50.0` |  |
-| [crates/fdmr-math/src/saint_venant/tests.rs:13](../crates/fdmr-math/src/saint_venant/tests.rs#L13) | `S0` | `1e-4` |  |
-| [crates/fdmr-math/src/saint_venant/tests.rs:14](../crates/fdmr-math/src/saint_venant/tests.rs#L14) | `LEN` | `10_000.0` |  |
 | [crates/fdmr-math/src/salinity.rs:10](../crates/fdmr-math/src/salinity.rs#L10) | `SEAWATER_SC` | `53_087.0` | Conductivity of standard seawater (salinity 35) at 25 °C, µS/cm. |
 | [crates/fdmr-math/src/shallow2d.rs:59](../crates/fdmr-math/src/shallow2d.rs#L59) | `RHO_AIR` | `1.2` | Air density, kg/m³, and water's, for the wind's stress. |
 | [crates/fdmr-math/src/shallow2d.rs:60](../crates/fdmr-math/src/shallow2d.rs#L60) | `RHO_WATER` | `1000.0` |  |
