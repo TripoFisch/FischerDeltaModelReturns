@@ -19,13 +19,25 @@ step:
 - U_t, the root-mean-square tidal velocity, as Fischer defines it: the
   standard deviation over the window of the channel's mean velocity, its
   flow over its area;
-- drho, the salt difference along the reach: the channel's saltiest water
-  over the window less the network's freshest at that step (its rivers'),
+- drho, the difference between the saltier and the fresher water that meet
+  in the channel: its saltiest water over the window less its freshest,
   as densities by the international equation of state of sea water
   (EOS-80 at the surface, ref:unesco1981) at the water's temperature, or
-  15 C where none is published. Salt below the Venice system's fresh-water
-  limit (0.5 psu above the river's, ref:venice1958) counts as none: fresh
-  water cannot stratify by salt.
+  15 C where none is published. Fischer's drho is the river's water against
+  the sea's, the two that meet in an estuary; in a network, the water a
+  channel meets is what the tide carries past it, and over a tide that
+  is the salt difference across one tidal excursion (below). A difference
+  below the Venice system's fresh-water limit (0.5 psu, ref:venice1958)
+  counts as none.
+
+  Before #181's Delta check (2 Dec 2026), drho was the channel's saltiest
+  water less the network's freshest (its rivers'). A slough whose water is
+  brackish all through, with no fresher water reaching it (a dead-end
+  bypass holding a river's and the farms' salt, a marsh's gated
+  distribution channels), then took the whole estuary's drho over a tidal
+  velocity near nought, and Ri_E ran to millions: a channel flagged on its
+  stillness, not on any water to layer it. Water of one density cannot
+  stratify, however still.
 
 Below 0.08 an estuary is well mixed; above 0.8 strongly stratified
 (Fischer et al. 1979, ch. 7). A channel above 0.8 where its block assumes
@@ -42,6 +54,13 @@ main lunar tide's period, along the channels) is flagged.
 
 Not adopted: the outside review's thresholds (0.5 psu at the bed, a layer
 Richardson number of 0.8): Ri_E and its thresholds have published sources.
+Nor, for still water: a floor under U_t, which no source gives and which
+would hide layering where still water does meet saltier (a basin behind
+sluices that let the sea in, a marsh's gated outfalls);
+or the tide's velocity amplitude for U_t, which is not Fischer's (sqrt 2
+times the rms) and still goes as 1/U_t^3. Where still water does meet a
+salt difference, Ri_E's size past 0.8 says only that nothing stirs it:
+the quality file writes it up to 10.
 """
 
 from __future__ import annotations
@@ -55,7 +74,7 @@ import numpy as np
 G = 9.80665  # m/s2, standard gravity
 WELL_MIXED_BELOW = 0.08  # Ri_E: well mixed below (Fischer et al. 1979, ch. 7; ref:fischer1979)
 STRATIFIED_ABOVE = 0.8  # Ri_E: strongly stratified above (the same)
-FRESH_PSU = 0.5  # the Venice system's fresh-water limit (ref:venice1958): salt above the river's water by less counts as none
+FRESH_PSU = 0.5  # the Venice system's fresh-water limit (ref:venice1958): a salt difference less than it counts as none
 M2_S = 12.4206012 * 3600  # the main lunar semidiurnal tide's period, s (Doodson's M2)
 WINDOW_S = 2 * M2_S  # a lunar day: two M2 periods
 T_DEFAULT_C = 15.0  # the water's temperature where none is published (FDMR's choice: drho changes by about 10% from 5 to 25 C)
@@ -119,8 +138,7 @@ def richardson(times, q, area, width, salinity, temperature=None) -> tuple[np.nd
     qf, _ = _rolling(q, a, b)
     _, ut = _rolling(u, a, b)
     smax = _rolling_max(sal, a, b)
-    fresh = np.nanmin(np.where(np.isfinite(sal), sal, np.inf), axis=1, keepdims=True)
-    fresh = np.where(np.isfinite(fresh), fresh, 0.0)
+    fresh = -_rolling_max(-sal, a, b)  # the freshest water the tide brings past the channel over the window
     ds = smax - fresh
     ds = np.where(ds >= FRESH_PSU, ds, 0.0)
     temp = T_DEFAULT_C if temperature is None else np.where(np.isfinite(temperature), temperature, T_DEFAULT_C)
