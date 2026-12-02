@@ -1732,6 +1732,13 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/history.py:41](../python/fdmr_plugins/dsm2/history.py#L41) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/history.py:42](../python/fdmr_plugins/dsm2/history.py#L42) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_plugins/dsm2/history.py:229](../python/fdmr_plugins/dsm2/history.py#L229) | `CONC` | `1000.0` | the tracer's concentration in the inflow while released: arbitrary, shares are what count |
+| [python/fdmr_plugins/dsm2/layout.py:69](../python/fdmr_plugins/dsm2/layout.py#L69) | `MAX_RESERVOIRS` | `100` | DSM2's most reservoirs ([dsm2](references.md#dsm2), common/network.F90, MaxNres) |
+| [python/fdmr_plugins/dsm2/layout.py:70](../python/fdmr_plugins/dsm2/layout.py#L70) | `MAX_CHANNELS` | `800` | DSM2's most channels ([dsm2](references.md#dsm2), common/network.F90, MaxChannels) |
+| [python/fdmr_plugins/dsm2/layout.py:71](../python/fdmr_plugins/dsm2/layout.py#L71) | `MAX_QEXT` | `1100` | DSM2's most external flows ([dsm2](references.md#dsm2), common/grid_data.f90, max_qext) |
+| [python/fdmr_plugins/dsm2/layout.py:72](../python/fdmr_plugins/dsm2/layout.py#L72) | `MAX_TRANSFERS` | `50` | DSM2's most transfers ([dsm2](references.md#dsm2), common/grid_data.f90, max_obj2obj) |
+| [python/fdmr_plugins/dsm2/layout.py:73](../python/fdmr_plugins/dsm2/layout.py#L73) | `QUADRATURE_POINTS` | `3` | HYDRO's quadrature points in a reach ([dsm2](references.md#dsm2), common/grid_data.f90, nquadpts) |
+| [python/fdmr_plugins/dsm2/layout.py:75](../python/fdmr_plugins/dsm2/layout.py#L75) | `TIME_CHUNK` | `16` | records in a data chunk ([dsm2](references.md#dsm2), hdf_tidefile/hdf5_modules.f90) |
+| [python/fdmr_plugins/dsm2/layout.py:76](../python/fdmr_plugins/dsm2/layout.py#L76) | `NAME` | `32` | characters in a DSM2 name ([dsm2](references.md#dsm2), input_storage/generate.py, DSM2_NAME_LEN) |
 | [python/fdmr_plugins/dsm2/network.py:40](../python/fdmr_plugins/dsm2/network.py#L40) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/dsm2/network.py:42](../python/fdmr_plugins/dsm2/network.py#L42) | `ACRE` | `4046.8564224` |  |
 | [python/fdmr_plugins/dsm2/network.py:43](../python/fdmr_plugins/dsm2/network.py#L43) | `MIN_BASIN_AREA` | `1.0` | m2: a basin's table may start at no area; the solver needs some |
@@ -1739,7 +1746,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/operate.py:50](../python/fdmr_plugins/dsm2/operate.py#L50) | `YEAR` | `365 * 86_400` |  |
 | [python/fdmr_plugins/dsm2/operate.py:52](../python/fdmr_plugins/dsm2/operate.py#L52) | `READ_LIMIT` | `200_000` | the most values dsstool's readir returns at once (runner/dsm2/dsstool.f90) |
 | [python/fdmr_plugins/dsm2/oprule.py:45](../python/fdmr_plugins/dsm2/oprule.py#L45) | `PST` | `8 * 3600` | s: DSM2's clock is Pacific Standard Time all year |
-| [python/fdmr_plugins/dsm2/ours.py:36](../python/fdmr_plugins/dsm2/ours.py#L36) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_plugins/dsm2/ours.py:34](../python/fdmr_plugins/dsm2/ours.py#L34) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/dsm2/output.py:24](../python/fdmr_plugins/dsm2/output.py#L24) | `TO_CFS` | `1 / 0.3048**3` | cfs per m3/s (an international foot is 0.3048 m, exact) |
 | [python/fdmr_plugins/dsm2/qual_driver.py:44](../python/fdmr_plugins/dsm2/qual_driver.py#L44) | `CHUNK` | `2016` | records read at a time (a week of 5-minute records) |
 | [python/fdmr_plugins/dsm2/sections.py:39](../python/fdmr_plugins/dsm2/sections.py#L39) | `MAX_LAYER_HEIGHT` | `100.0` | ft: every channel's levels reach at least this ([dsm2](references.md#dsm2), common_xsect.F90) |
@@ -1749,7 +1756,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/study.py:337](../python/fdmr_plugins/dsm2/study.py#L337) | `ACRE_M2` | `4046.8726` | m² per acre (US survey) |
 | [python/fdmr_plugins/dsm2/temperature.py:38](../python/fdmr_plugins/dsm2/temperature.py#L38) | `MPH` | `3600 / 1609.344` | m/s to mph |
 | [python/fdmr_plugins/dsm2/temperature.py:39](../python/fdmr_plugins/dsm2/temperature.py#L39) | `INHG` | `1 / 33.8639` | hPa to inches of mercury |
-| [python/fdmr_plugins/dsm2/tidefile.py:83](../python/fdmr_plugins/dsm2/tidefile.py#L83) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
+| [python/fdmr_plugins/dsm2/tidefile.py:87](../python/fdmr_plugins/dsm2/tidefile.py#L87) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/flooded/__init__.py:37](../python/fdmr_plugins/flooded/__init__.py#L37) | `DROP_M` | `0.5` | m: water lies at least this below the bank passed to reach it (FDMR's choice) |
 | [python/fdmr_plugins/flooded/__init__.py:38](../python/fdmr_plugins/flooded/__init__.py#L38) | `NEAR_M` | `250.0` | m: water past a bank belongs to a channel whose mapped water is within this (FDMR's choice for #125's rule, which took DWR's lines as up to 150 m off their channels: that was 3DEP's stretched ground, #164) |
 | [python/fdmr_plugins/flooded/__init__.py:39](../python/fdmr_plugins/flooded/__init__.py#L39) | `ON_LINE_M` | `50.0` | m: mapped water is the network's where a piece of it lies this near a channel's line (FDMR's choice: on true ground DWR's lines lie on their water; a pond inside a levee 80 m from the line is not the network's) |

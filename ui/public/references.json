@@ -1820,6 +1820,51 @@
      "text": "DSM2's input system** (DSM2 8.5.1, `input_storage`, ref:dsm2), followed"
     },
     {
+     "file": "python/fdmr_plugins/dsm2/layout.py",
+     "line": 11,
+     "text": "follows DSM2 8.5.1's code (ref:dsm2; paths under its dsm2/src):"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/layout.py",
+     "line": 65,
+     "text": "The format's version and DSM2's fixed limits, as HYDRO v8.5.1 writes them (ref:dsm2)."
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/layout.py",
+     "line": 69,
+     "text": "MAX_RESERVOIRS = 100  # DSM2's most reservoirs (ref:dsm2, common/network.F90, MaxNres)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/layout.py",
+     "line": 70,
+     "text": "MAX_CHANNELS = 800  # DSM2's most channels (ref:dsm2, common/network.F90, MaxChannels)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/layout.py",
+     "line": 71,
+     "text": "MAX_QEXT = 1100  # DSM2's most external flows (ref:dsm2, common/grid_data.f90, max_qext)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/layout.py",
+     "line": 72,
+     "text": "MAX_TRANSFERS = 50  # DSM2's most transfers (ref:dsm2, common/grid_data.f90, max_obj2obj)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/layout.py",
+     "line": 73,
+     "text": "QUADRATURE_POINTS = 3  # HYDRO's quadrature points in a reach (ref:dsm2, common/grid_data.f90, nquadpts)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/layout.py",
+     "line": 75,
+     "text": "TIME_CHUNK = 16  # records in a data chunk (ref:dsm2, hdf_tidefile/hdf5_modules.f90)"
+    },
+    {
+     "file": "python/fdmr_plugins/dsm2/layout.py",
+     "line": 76,
+     "text": "NAME = 32  # characters in a DSM2 name (ref:dsm2, input_storage/generate.py, DSM2_NAME_LEN)"
+    },
+    {
      "file": "python/fdmr_plugins/dsm2/operate.py",
      "line": 27,
      "text": "the step's new time (hydrolib/netbnd.f90, ApplyBoundaryValues; ref:dsm2),"

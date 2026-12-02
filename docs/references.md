@@ -740,6 +740,15 @@ Used in:
 - `crates/fdmr-math/src/saint_venant/mod.rs:615`: The weight of a reach's middle, in the same quadrature (ref:dsm2).
 - `crates/fdmr-math/src/saint_venant/tests.rs:628`: Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
 - `python/fdmr_plugins/dsm2/driver.py:11`: DSM2's input system** (DSM2 8.5.1, `input_storage`, ref:dsm2), followed
+- `python/fdmr_plugins/dsm2/layout.py:11`: follows DSM2 8.5.1's code (ref:dsm2; paths under its dsm2/src):
+- `python/fdmr_plugins/dsm2/layout.py:65`: The format's version and DSM2's fixed limits, as HYDRO v8.5.1 writes them (ref:dsm2).
+- `python/fdmr_plugins/dsm2/layout.py:69`: MAX_RESERVOIRS = 100  # DSM2's most reservoirs (ref:dsm2, common/network.F90, MaxNres)
+- `python/fdmr_plugins/dsm2/layout.py:70`: MAX_CHANNELS = 800  # DSM2's most channels (ref:dsm2, common/network.F90, MaxChannels)
+- `python/fdmr_plugins/dsm2/layout.py:71`: MAX_QEXT = 1100  # DSM2's most external flows (ref:dsm2, common/grid_data.f90, max_qext)
+- `python/fdmr_plugins/dsm2/layout.py:72`: MAX_TRANSFERS = 50  # DSM2's most transfers (ref:dsm2, common/grid_data.f90, max_obj2obj)
+- `python/fdmr_plugins/dsm2/layout.py:73`: QUADRATURE_POINTS = 3  # HYDRO's quadrature points in a reach (ref:dsm2, common/grid_data.f90, nquadpts)
+- `python/fdmr_plugins/dsm2/layout.py:75`: TIME_CHUNK = 16  # records in a data chunk (ref:dsm2, hdf_tidefile/hdf5_modules.f90)
+- `python/fdmr_plugins/dsm2/layout.py:76`: NAME = 32  # characters in a DSM2 name (ref:dsm2, input_storage/generate.py, DSM2_NAME_LEN)
 - `python/fdmr_plugins/dsm2/operate.py:27`: the step's new time (hydrolib/netbnd.f90, ApplyBoundaryValues; ref:dsm2),
 - `python/fdmr_plugins/dsm2/oprule.py:4`: language (DSM2 v8.5.1's `oprule` library and `oprule_interface`; ref:dsm2).
 - `python/fdmr_plugins/dsm2/qual_driver.py:6`: (ref:dsm2, hdf_tidefile/hdf5_read.f90; `tidefile` lists what each record

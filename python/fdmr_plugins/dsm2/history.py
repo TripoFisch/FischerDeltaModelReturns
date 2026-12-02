@@ -502,7 +502,7 @@ def ours_in_segments(settings, run_dir: Path, days: int = 60, lead_days: int = 3
     import os
     import time
 
-    from . import driver, inp, operate, ours, output, tidefile
+    from . import driver, inp, layout, operate, ours, output, tidefile
     from .fields import interval_s
 
     config = run_dir / "config.inp"
@@ -523,27 +523,21 @@ def ours_in_segments(settings, run_dir: Path, days: int = 60, lead_days: int = 3
             t = time.time()
             seg = inp.set_envvars(text, dict(zip(("START_DATE", "START_TIME"), study.dsm2_date(s0)))
                                   | dict(zip(("END_DATE", "END_TIME"), study.dsm2_date(b))))
-            # HYDRO's layout: HYDRO over the segment's first day only.
-            config.write_text(inp.set_envvars(seg, dict(zip(("END_DATE", "END_TIME"), study.dsm2_date(s0 + DAY)))),
-                              encoding="utf-8")
-            study.run_hydro(settings, run_dir)
-            layout = tf.with_name(f"hydro_layout_{k}.h5")
-            os.replace(tf, layout)
             config.write_text(seg, encoding="utf-8")
             inputs = driver.read(run_dir / "hydro.inp")
             dt = interval_s(inputs.scalar("hydro_time_step"))
             d = driver.drive(inputs, s0, (b - s0) // dt, settings.tool)
+            lay = layout.Layout.from_inputs(inputs, s0)  # the tidefile's layout, no HYDRO run (#144)
             _, _, e, pts = driver.run(d, points=True)
-            rec = tidefile.from_solver(layout, d.net_op, d.run_op, e, pts, operate.pool_sizes(d.net_op, d.specs))
+            rec = tidefile.from_solver(lay, d.net_op, d.run_op, e, pts, operate.pool_sizes(d.net_op, d.specs))
             del pts, e, d
             rec = tail(rec, (a - s0) // dt)
             if k == 0:
-                tidefile.write(layout, whole, 0, rec, source)
+                tidefile.write(lay, whole, 0, rec, source)
             else:
                 tidefile.write(whole, nxt, (a - start) // dt, rec, source, keep_before=True)
                 os.replace(nxt, whole)
             del rec
-            layout.unlink()
             took.append(round(time.time() - t))
             print(f"  our solver, segment {k + 1} of {len(cuts)}: {took[-1]} s", flush=True)
     finally:
