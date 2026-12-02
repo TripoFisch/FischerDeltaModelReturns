@@ -48,7 +48,7 @@ The results go to `results.json`. `tools/validation_doc.py` reads it into `docs/
 - `observed.py`, anywhere: the gauges' record for every chunk, through the runner's own USGS and CDEC adapters, into a store of its own (an SQLite file). It is resumable too (`fetched.json`).
 - `score.py`, anywhere with `fdmr_py` built: `OUT` and the observed store → `results.json`.
 
-Built and tested locally (`python/tests/test_long_reruns.py`: the plan, the bookkeeping, the HDF5 reading and the scoring, on made-up series). The gauges' record for every chunk is fetched with `observed.py` on the development machine (begun 1 Dec 2026); it stays outside the repository.
+Built and tested locally (`python/tests/test_long_reruns.py`: the plan, the bookkeeping, the HDF5 reading and the scoring, on made-up series). The gauges' record for every chunk is fetched with `observed.py` on the development machine (1 Dec 2026; every chunk); it stays outside the repository.
 
 ## Runner commands
 

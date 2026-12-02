@@ -428,13 +428,16 @@ def render_long_reruns(check: dict, snap: dict | None) -> list[str]:
     out = [f"Made {res['made']}. DSM2's HYDRO and QUAL on DWR's historical inputs, each water year from 120 days before it "
            "(QUAL starts at EC 0); every 15 minutes, modelled less observed. Filtered: Godin's filter of both. Stage: each "
            "series' own mean off (the gauges' datums differ). `Clim. skill`: the daily means' skill against the gauge's own "
-           "climatology (the other years' mean for the day, the scored year left out); above 0 beats it. Water-year classes "
-           f"from DWR's indices ({linked('ref:dwr_wsihist')}), Sacramento then San Joaquin.", ""]
+           "climatology (the other years' mean for the day, the scored year left out); above 0 beats it. `Lag` and `M2 phase`: "
+           "negative when the model's tide comes early. Bias over the mean is not given for stage, whose mean is taken off. "
+           f"Water-year classes from DWR's indices ({linked('ref:dwr_wsihist')}), Sacramento then San Joaquin.", ""]
     out += table(["Water year", "Class", "Scored", "Inputs", "Spin-up (d)", "Run (min)"],
                  [[c["chunk"], c["class"], f"{c['from']} to {c['to']}", c["inputs"], cell(c["spin_up_days"]),
                    cell(c["total_s"] / 60)] for c in res["chunks"]])
     if res.get("not_run"):
         out += ["", "Not run: " + "; ".join(f"{c['chunk']} ({c['class']}), {c['why']}" for c in res["not_run"]) + "."]
+    if res.get("note"):
+        out += ["", res["note"]]
     for q in ("flow", "stage", "ec"):
         rows = [[p["station"], cell(p["years"]), cell(p["raw"]["n"]), cell(p["raw"]["bias"]), cell(p["raw"]["rmse"]),
                  cell(p["raw"]["willmott"]), cell(p["filtered"]["bias"]), cell(p["filtered"]["rmse"]), cell(p["filtered"]["nse"]),
@@ -462,7 +465,7 @@ def render_long_reruns(check: dict, snap: dict | None) -> list[str]:
                        [[k[0], k[1], k[2], cell(len(es)), cell(_med([e["raw"]["willmott"] for e in es])),
                          cell(_med([e["filtered"]["nse"] for e in es])), cell(_med([e["filtered"]["willmott"] for e in es])),
                          cell(_med([e["filtered"]["bias"] / abs(e["filtered"]["observed_mean"]) for e in es
-                                    if e["filtered"].get("bias") is not None and e["filtered"].get("observed_mean")]))]
+                                    if k[2] != "stage" and e["filtered"].get("bias") is not None and e["filtered"].get("observed_mean")]))]
                         for k, es in ev.items()])]
     return out
 

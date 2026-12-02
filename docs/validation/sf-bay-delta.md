@@ -31,7 +31,7 @@ filtered (Godin's filter, [godin1972](../references.md#godin1972)) and raw are r
 | [bd-ledger](#bd-ledger) | forecasts | flow, temperature, conductance, salinity and SSC at 89 check points, by lead day 1 to 15, against persistence | yes in time: each prediction is scored against readings taken after it was made. At lead 0 a station that feeds a correction (river temperature, the Bay's) is not held out | the ledger's last 30 days, live and hindcast cycles apart | [tools/validation/snapshots/sf-bay-delta.json](../../tools/validation/snapshots/sf-bay-delta.json) |
 | [bd-station-checks](#bd-station-checks) | tidal network, Bay mesh, river routing | each cycle's own checks: Delta flows and net flows, EC, temperature, SSC; the Bay's levels and salinity; river temperature | DSM2 and NOAA's forecast are run as their makers calibrated them, not fitted to these stations. River temperature is also scored left out: corrected from the other stations alone (left_out_*). The Bay's corrected fields use the stations they are checked at, so those are in sample | the last 14 days, each cycle | [tools/validation/snapshots/sf-bay-delta.json](../../tools/validation/snapshots/sf-bay-delta.json) |
 | [bd-experiments](#bd-experiments) | tidal network | EC and net flow (daily means) with and without four gate and barrier operations | the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, [dwr2022dsm2cal](../references.md#dwr2022dsm2cal)); 2015 is inside it | 2015, 2018, 2021 and 2023, half a year to a year each | [tools/validation/snapshots/sf-bay-delta.json](../../tools/validation/snapshots/sf-bay-delta.json) |
-| [bd-long-reruns](#bd-long-reruns) | tidal network | flow, stage and EC every 15 minutes at 12 flow, 11 stage and 23 EC gauges, years at a time: raw and tidally filtered, timing, tidal phase, the spring-neap tidal range, daily means against the gauge's climatology, and each flood and drought on its own days | DSM2 is run as DWR calibrated it, not fitted to these gauges; DWR's flow calibration was WY2011-2012 and its EC calibration WY2010-2017 ([dwr2022dsm2cal](../references.md#dwr2022dsm2cal)), so water years 2015-2017 are inside the EC calibration and 2018-2024 after it | water years 2015 (from 1 January) to 2024; 2008, 2011 and 2014 once DWR's 2023.01 set is on the runner | `tools/validation/long_reruns/results.json` (not yet) |
+| [bd-long-reruns](#bd-long-reruns) | tidal network | flow, stage and EC every 15 minutes at 12 flow, 11 stage and 23 EC gauges, years at a time: raw and tidally filtered, timing, tidal phase, the spring-neap tidal range, daily means against the gauge's climatology, and each flood and drought on its own days | DSM2 is run as DWR calibrated it, not fitted to these gauges; DWR's flow calibration was WY2011-2012 and its EC calibration WY2010-2017 ([dwr2022dsm2cal](../references.md#dwr2022dsm2cal)), so water years 2015-2017 are inside the EC calibration and 2018-2024 after it | water years 2015 (from 1 January) to 2024; 2008, 2011 and 2014 once DWR's 2023.01 set is on the runner | [tools/validation/long_reruns/results.json](../../tools/validation/long_reruns/results.json) |
 | [bd-dye-backtrace-1997](#bd-dye-backtrace-1997) | tidal network | a dye release traced back from the stations that saw it (#196): when the water traced back passed the release place, and where it was at the release time, against the documented release; and the dye's arrival carried forward | yes: nothing was fitted to the release; the bars (a fifth of each station's travel time and distance) were set before the run | 28 April to 3 May 1997 | [tools/validation/backtrace/README.md](../../tools/validation/backtrace/README.md) |
 | [bd-channel-hinge](#bd-channel-hinge) | river routing | velocity and top width at USGS gauges, from the fitted channel shapes | the last two years of measurements; fitted on the ten before | twelve years per gauge | [tools/validation/channel_hinge/results.json](../../tools/validation/channel_hinge/results.json) |
 | [bd-bay-layers](#bd-bay-layers) | Bay mesh | salinity and temperature through the water column | yes: the profiles are not used by any correction | see the notes | [tools/validation/bay_layers/results.json](../../tools/validation/bay_layers/results.json) |
@@ -456,9 +456,127 @@ The cycle of 2026-11-29T18:15Z, as it published its checks (differences as each 
 - **Held out:** DSM2 is run as DWR calibrated it, not fitted to these gauges; DWR's flow calibration was WY2011-2012 and its EC calibration WY2010-2017 ([dwr2022dsm2cal](../references.md#dwr2022dsm2cal)), so water years 2015-2017 are inside the EC calibration and 2018-2024 after it.
 - **Period:** water years 2015 (from 1 January) to 2024; 2008, 2011 and 2014 once DWR's 2023.01 set is on the runner.
 - **Run:** tools/validation/long_reruns: rerun.py on the runner (chunked, resumable), observed.py and score.py anywhere (README.md).
-- **Results:** `tools/validation/long_reruns/results.json` (not yet).
+- **Results:** [tools/validation/long_reruns/results.json](../../tools/validation/long_reruns/results.json).
 
-Not yet run on the runner: the plan (`plan.toml`: water years 2015 to 2024, every class in both valleys, three floods and two droughts) and the tools are built; the commands are in the tool's README.
+Made 2026-12-02. DSM2's HYDRO and QUAL on DWR's historical inputs, each water year from 120 days before it (QUAL starts at EC 0); every 15 minutes, modelled less observed. Filtered: Godin's filter of both. Stage: each series' own mean off (the gauges' datums differ). `Clim. skill`: the daily means' skill against the gauge's own climatology (the other years' mean for the day, the scored year left out); above 0 beats it. `Lag` and `M2 phase`: negative when the model's tide comes early. Bias over the mean is not given for stage, whose mean is taken off. Water-year classes from DWR's indices ([dwr_wsihist](../references.md#dwr_wsihist)), Sacramento then San Joaquin.
+
+| Water year | Class | Scored | Inputs | Spin-up (d) | Run (min) |
+| --- | --- | --- | --- | --- | --- |
+| wy2015 | C/C | 2015-01-01 to 2015-10-01 | input-2026-04-16 | 120 | 6.893 |
+| wy2016 | BN/D | 2015-10-01 to 2016-10-01 | input-2026-04-16 | 120 | 8.625 |
+| wy2017 | W/W | 2016-10-01 to 2017-10-01 | input-2026-04-16 | 120 | 9.073 |
+| wy2018 | BN/BN | 2017-10-01 to 2018-10-01 | input-2026-04-16 | 120 | 9.165 |
+| wy2019 | W/W | 2018-10-01 to 2019-10-01 | input-2026-04-16 | 120 | 8.940 |
+| wy2020 | D/D | 2019-10-01 to 2020-10-01 | input-2026-04-16 | 120 | 8.570 |
+| wy2021 | C/C | 2020-10-01 to 2021-10-01 | input-2026-04-16 | 120 | 8.732 |
+| wy2022 | C/C | 2021-10-01 to 2022-10-01 | input-2026-04-16 | 120 | 8.722 |
+| wy2023 | W/W | 2022-10-01 to 2023-10-01 | input-2026-04-16 | 120 | 9.118 |
+| wy2024 | AN/AN | 2023-10-01 to 2024-10-01 | input-2026-04-16 | 120 | 9.512 |
+
+Not run: wy2008 (C/C), not run yet (on DWR's older set, not yet installed); wy2011 (W/W), not run yet (on DWR's older set, not yet installed); wy2014 (C/C), not run yet (on DWR's older set, not yet installed).
+
+Gauge faults, scored as read: EC at Old R at Highway 4 (OH4) in May 2015 and at Victoria Canal (VCU) in July 2023 reads 18,000-46,000 uS/cm for hours (136 and 333 readings), impossible in those fresh channels; they alone pull those two stations' pooled raw Willmott d to about 0.1 and their filtered scores down for that year. No gauge record in these years for stage at SRH and PPT or EC at BDL; Walnut Grove's flow (USGS 381427121305401) has one of the ten.
+
+**Flow** (m3/s), every year's pairs together; timing, M2 and climatology skill the median of the years:
+
+| Station | Years | n | Bias | RMSE | Willmott d | Filtered bias | Filtered RMSE | Filtered NSE | Filtered Willmott d | Lag (min) | M2 amp. ratio | M2 phase (min) | Clim. skill |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sacramento R at Rio Vista | 10 | 336821 | -2.264 | 459 | 0.989 | -2.144 | 131 | 0.976 | 0.994 | -15.0 | 0.998 | -17.8 | 0.894 |
+| San Joaquin R at Jersey Point | 10 | 316474 | 14.8 | 801 | 0.979 | 15.0 | 69.9 | 0.943 | 0.986 | -30.0 | 0.858 | -26.1 | 0.708 |
+| Old R at Bacon Island | 10 | 339365 | -6.806 | 51.7 | 0.990 | -6.762 | 15.4 | 0.924 | 0.980 | -15.0 | 0.976 | -16.2 | 0.676 |
+| Middle R at Middle River | 10 | 339053 | 17.3 | 164 | 0.855 | 18.1 | 42.2 | 0.621 | 0.829 | -30.0 | 0.483 | -38.5 | 0.272 |
+| Old R near Byron | 10 | 341356 | -3.212 | 47.1 | 0.977 | -3.198 | 11.7 | 0.973 | 0.993 | -30.0 | 0.921 | -29.1 | 0.848 |
+| Old R near the Delta-Mendota Canal | 10 | 191118 | -3.609 | 19.1 | 0.940 | -3.918 | 9.461 | 0.821 | 0.934 | -30.0 | 0.823 | -41.9 | 0.748 |
+| Dutch Slough below Jersey Island Road | 10 | 329216 | -0.359 | 64.9 | 0.958 | -0.400 | 6.256 | 0.850 | 0.951 | -30.0 | 0.799 | -34.9 | 0.573 |
+| Georgiana Slough | 10 | 338526 | -4.785 | 10.8 | 0.995 | -4.772 | 7.259 | 0.991 | 0.998 | -15.0 | 1.089 | -3.754 | 0.893 |
+| Sacramento R above the Delta Cross Channel | 10 | 332121 | 9.241 | 33.8 | 0.997 | 8.940 | 20.0 | 0.994 | 0.999 | -30.0 | 1.118 | -21.5 | 0.915 |
+| Sutter Slough | 10 | 325395 | 5.124 | 23.3 | 0.991 | 7.136 | 19.6 | 0.972 | 0.994 | -30.0 | 1.282 | -29.1 | 0.811 |
+| Steamboat Slough | 10 | 338787 | 2.908 | 22.9 | 0.992 | 2.696 | 13.1 | 0.986 | 0.997 | -30.0 | 0.990 | -32.5 | 0.899 |
+| Sacramento R below Walnut Grove Bridge | 1 | 27992 | -6.203 | 37.5 | 0.996 | -6.036 | 17.9 | 0.996 | 0.999 | -30.0 | 1.029 | -24.1 | – |
+
+**Stage** (m), every year's pairs together; timing, M2 and climatology skill the median of the years:
+
+| Station | Years | n | Bias | RMSE | Willmott d | Filtered bias | Filtered RMSE | Filtered NSE | Filtered Willmott d | Lag (min) | M2 amp. ratio | M2 phase (min) | Clim. skill |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sacramento R at Mallard Island | 10 | 340068 | -0.000 | 0.076 | 0.991 | -0.001 | 0.046 | 0.819 | 0.961 | 0.000 | 0.913 | -1.783 | – |
+| Sacramento R at Rio Vista Bridge | 10 | 339265 | -0.000 | 0.075 | 0.989 | -0.001 | 0.063 | 0.808 | 0.959 | 0.000 | 0.943 | 1.678 | – |
+| Dutch Slough at Jersey Island | 10 | 339531 | -0.000 | 0.147 | 0.950 | 0.001 | 0.128 | 0.424 | 0.806 | -15.0 | 0.974 | -17.2 | – |
+| Holland Cut near Bethel Island | 10 | 338130 | -0.000 | 0.070 | 0.988 | -0.000 | 0.044 | 0.886 | 0.976 | -15.0 | 1.087 | -18.4 | – |
+| Old R at Bacon Island | 10 | 301127 | -0.000 | 0.098 | 0.978 | -0.000 | 0.069 | 0.753 | 0.942 | -30.0 | 1.091 | -26.6 | – |
+| Rough and Ready Island | 10 | 340661 | 0.000 | 0.079 | 0.988 | -0.001 | 0.048 | 0.869 | 0.973 | -15.0 | 1.001 | -14.5 | – |
+| Old R near Tracy | 10 | 341177 | 0.000 | 0.096 | 0.980 | -0.000 | 0.063 | 0.940 | 0.985 | -30.0 | 1.050 | -33.8 | – |
+| Grant Line Canal | 10 | 333692 | 0.000 | 0.087 | 0.984 | 0.000 | 0.052 | 0.907 | 0.981 | -22.5 | 1.062 | -25.7 | – |
+| San Joaquin R at Mossdale Bridge | 10 | 340242 | -0.000 | 0.145 | 0.992 | -0.000 | 0.141 | 0.973 | 0.992 | -30.0 | 1.055 | -22.7 | – |
+
+**EC** (uS/cm), every year's pairs together; timing, M2 and climatology skill the median of the years:
+
+| Station | Years | n | Bias | RMSE | Willmott d | Filtered bias | Filtered RMSE | Filtered NSE | Filtered Willmott d | Lag (min) | M2 amp. ratio | M2 phase (min) | Clim. skill |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sacramento R at Port Chicago | 10 | 329207 | 38.6 | 2948 | 0.962 | -91.0 | 2438 | 0.885 | 0.970 | 0.000 | – | – | 0.687 |
+| Sacramento R at Mallard Island | 10 | 339363 | -65.6 | 1128 | 0.990 | -75.6 | 892 | 0.972 | 0.993 | -15.0 | – | – | 0.821 |
+| Sacramento R at Collinsville | 10 | 338401 | 131 | 918 | 0.987 | 133 | 664 | 0.970 | 0.992 | -30.0 | – | – | 0.812 |
+| Sacramento R at Emmaton | 10 | 332733 | 141 | 582 | 0.971 | 135 | 440 | 0.916 | 0.979 | -30.0 | – | – | 0.701 |
+| Sacramento R at Rio Vista Bridge | 10 | 340143 | 15.8 | 145 | 0.930 | 16.7 | 79.6 | 0.793 | 0.954 | -45.0 | – | – | 0.521 |
+| San Joaquin R at Antioch | 10 | 340125 | 287 | 953 | 0.969 | 292 | 763 | 0.901 | 0.976 | -45.0 | – | – | 0.622 |
+| San Joaquin R at Jersey Point | 10 | 338969 | -0.599 | 349 | 0.955 | -0.910 | 266 | 0.866 | 0.967 | -45.0 | – | – | 0.584 |
+| Threemile Slough at San Joaquin R | 10 | 338982 | 2.916 | 399 | 0.926 | 2.360 | 245 | 0.855 | 0.964 | -67.5 | – | – | 0.657 |
+| Montezuma Slough at National Steel | 10 | 332723 | -825 | 1537 | 0.966 | -834 | 1328 | 0.907 | 0.974 | -75.0 | – | – | 0.673 |
+| False River near Oakley | 10 | 336022 | -50.1 | 253 | 0.946 | -52.4 | 211 | 0.842 | 0.956 | -60.0 | – | – | 0.504 |
+| Dutch Slough at Jersey Island | 10 | 337998 | -11.2 | 198 | 0.972 | -13.2 | 183 | 0.902 | 0.976 | -60.0 | – | – | 0.650 |
+| Holland Cut near Bethel Island | 10 | 337039 | -81.4 | 147 | 0.902 | -83.2 | 142 | 0.691 | 0.909 | -180 | – | – | 0.498 |
+| Old R at Bacon Island | 10 | 338190 | -48.8 | 117 | 0.925 | -48.3 | 116 | 0.725 | 0.926 | -232 | – | – | 0.469 |
+| Middle R at Middle River | 10 | 331707 | -0.053 | 54.3 | 0.961 | -0.182 | 51.7 | 0.869 | 0.964 | -60.0 | – | – | 0.625 |
+| Old R at Highway 4 | 10 | 336055 | -56.2 | 1190 | 0.117 | -28.7 | 103 | 0.722 | 0.927 | -45.0 | – | – | 0.535 |
+| Victoria Canal near Byron | 10 | 336507 | -35.2 | 879 | 0.109 | -13.7 | 342 | 0.140 | 0.440 | -60.0 | – | – | 0.715 |
+| San Joaquin R at Prisoners Point | 10 | 340320 | -25.2 | 70.2 | 0.928 | -25.3 | 66.1 | 0.787 | 0.934 | -120 | – | – | 0.630 |
+| Turner Cut near Holt | 10 | 333661 | -64.7 | 124 | 0.864 | -68.9 | 127 | 0.516 | 0.860 | -135 | – | – | 0.477 |
+| Rough and Ready Island | 10 | 340494 | -157 | 266 | 0.759 | -158 | 265 | 0.249 | 0.761 | -22.5 | – | – | 0.342 |
+| Old R near Tracy | 10 | 341067 | -18.9 | 126 | 0.955 | -19.3 | 118 | 0.861 | 0.960 | 45.0 | – | – | 0.693 |
+| Grant Line Canal | 10 | 333883 | -8.994 | 112 | 0.933 | -8.761 | 63.3 | 0.907 | 0.975 | -45.0 | – | – | 0.712 |
+| San Joaquin R at Mossdale Bridge | 10 | 340248 | -14.2 | 51.1 | 0.990 | -14.4 | 48.5 | 0.966 | 0.991 | 218 | – | – | 0.888 |
+
+**By water-year class** (Sacramento index), the median over the stations' years:
+
+| Quantity | Class | Years | Station-years | Willmott d | Filtered NSE | Filtered Willmott d | Filtered bias / mean | M2 amp. ratio | Clim. skill |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| flow | W | wy2017, wy2019, wy2023 | 33 | 0.986 | 0.962 | 0.991 | -0.005 | 0.950 | 0.780 |
+| flow | AN | wy2024 | 12 | 0.992 | 0.978 | 0.995 | -0.007 | 0.986 | 0.770 |
+| flow | BN | wy2016, wy2018 | 22 | 0.982 | 0.961 | 0.991 | 0.002 | 0.929 | 0.780 |
+| flow | D | wy2020 | 11 | 0.967 | 0.778 | 0.950 | -0.037 | 0.949 | 0.869 |
+| flow | C | wy2015, wy2021, wy2022 | 33 | 0.975 | 0.769 | 0.932 | -0.000 | 0.930 | 0.899 |
+| stage | W | wy2017, wy2019, wy2023 | 27 | 0.984 | 0.858 | 0.974 | – | 1.011 | – |
+| stage | AN | wy2024 | 9 | 0.987 | 0.813 | 0.960 | – | 1.026 | – |
+| stage | BN | wy2016, wy2018 | 18 | 0.990 | 0.903 | 0.977 | – | 1.004 | – |
+| stage | D | wy2020 | 9 | 0.985 | 0.914 | 0.979 | – | 1.030 | – |
+| stage | C | wy2015, wy2021, wy2022 | 27 | 0.989 | 0.943 | 0.986 | – | 1.024 | – |
+| ec | W | wy2017, wy2019, wy2023 | 66 | 0.958 | 0.878 | 0.966 | -0.090 | – | 0.638 |
+| ec | AN | wy2024 | 22 | 0.946 | 0.806 | 0.955 | 0.066 | – | 0.634 |
+| ec | BN | wy2016, wy2018 | 44 | 0.935 | 0.821 | 0.945 | -0.072 | – | 0.604 |
+| ec | D | wy2020 | 22 | 0.947 | 0.800 | 0.950 | 0.023 | – | 0.665 |
+| ec | C | wy2015, wy2021, wy2022 | 66 | 0.919 | 0.715 | 0.929 | -0.026 | – | 0.640 |
+
+**Floods and droughts**, each on its own days, the median over the stations:
+
+| Event | Kind | Quantity | Stations | Willmott d | Filtered NSE | Filtered Willmott d | Filtered bias / mean |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| drought-2015 | drought | flow | 10 | 0.962 | 0.561 | 0.814 | -0.059 |
+| drought-2015 | drought | stage | 9 | 0.978 | 0.743 | 0.928 | – |
+| drought-2015 | drought | ec | 22 | 0.691 | -0.794 | 0.679 | -0.049 |
+| flood-2017 | flood | flow | 11 | 0.946 | 0.810 | 0.954 | -0.024 |
+| flood-2017 | flood | stage | 9 | 0.949 | 0.495 | 0.912 | – |
+| flood-2017 | flood | ec | 22 | 0.754 | -0.293 | 0.778 | -0.090 |
+| flood-2019 | flood | flow | 11 | 0.976 | 0.879 | 0.968 | 0.002 |
+| flood-2019 | flood | stage | 8 | 0.975 | 0.517 | 0.908 | – |
+| flood-2019 | flood | ec | 22 | 0.762 | 0.118 | 0.800 | -0.159 |
+| drought-2021 | drought | flow | 10 | 0.974 | 0.108 | 0.743 | -0.011 |
+| drought-2021 | drought | stage | 9 | 0.989 | 0.932 | 0.985 | – |
+| drought-2021 | drought | ec | 22 | 0.809 | 0.006 | 0.779 | 0.029 |
+| drought-2022 | drought | flow | 10 | 0.974 | 0.621 | 0.874 | 0.038 |
+| drought-2022 | drought | stage | 9 | 0.990 | 0.899 | 0.978 | – |
+| drought-2022 | drought | ec | 22 | 0.737 | -0.774 | 0.717 | -0.072 |
+| flood-2023 | flood | flow | 10 | 0.988 | 0.907 | 0.971 | -0.062 |
+| flood-2023 | flood | stage | 9 | 0.986 | 0.884 | 0.976 | – |
+| flood-2023 | flood | ec | 22 | 0.896 | 0.633 | 0.901 | -0.072 |
 
 ### bd-dye-backtrace-1997
 
