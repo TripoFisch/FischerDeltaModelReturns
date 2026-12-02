@@ -5960,7 +5960,7 @@
    "well-mixed-check": [
     {
      "name": "estuarine-richardson",
-     "what": "Where a depth-averaged network's well-mixed profile breaks (#181): Fischer's estuarine Richardson number (drho/rho) g Q_f / (W U_t^3) for each channel over a lunar day centred on each step (Q_f its mean flow, W its width, U_t the rms of its velocity, drho its saltiest water's over the network's freshest, by EOS-80); above 0.8, where the block assumes well mixed, flagged stratified; and salt above the fresh-water limit within a tidal excursion of a junction whose other side carries no salt or one layer, flagged a seam",
+     "what": "Where a depth-averaged network's well-mixed profile breaks (#181): Fischer's estuarine Richardson number (drho/rho) g Q_f / (W U_t^3) for each channel over a lunar day centred on each step (Q_f its mean flow, W its width, U_t the rms of its velocity, drho its saltiest water's over its freshest, the salt difference the tide carries past it, by EOS-80; one under 0.5 psu counts as none); above 0.8, where the block assumes well mixed, flagged stratified; and salt above the fresh-water limit within a tidal excursion of a junction whose other side carries no salt or one layer, flagged a seam",
      "source": "Fischer 1972 (ref:fischer1972); the thresholds 0.08 and 0.8, Fischer et al. 1979, ch. 7 (ref:fischer1979); density by EOS-80 (ref:unesco1981); the fresh-water limit 0.5, the Venice system (ref:venice1958)",
      "refs": []
     }
