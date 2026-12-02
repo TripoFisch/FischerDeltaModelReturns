@@ -1,4 +1,4 @@
-# Flooded ground: the land beside the water, overtopped (#125, #164), and the Cosumnes's flood (#175)
+# Flooded ground: the land beside the water, overtopped (#125, #164), the Cosumnes's flood (#175), and salt and parcels through the ground (#174)
 
 In 1.0 the map draws land below the water's level as flooded, but the model does not route water onto it. Now the ground beside the network is a flooded-area block (docs/contract.md, `flooded-area`). It takes water only once the level outside is over its bank, and the network carries on with it.
 
@@ -58,6 +58,7 @@ DSWx-S1, the radar water maps of #14, begin in August 2024. February 2025 is the
    - The radar's maps begin in August 2024, so this run is not scored against them.
 
 The forced run takes about 6 minutes, so CI does not rerun it; `check.py --check` compares a rerun with `results.json`.
+5. `transport.py` (`transport.json`, #174): the same 2024 run with the river carried, with the tracts and without, and on each run's own water our transport block's EC (QUAL's own study inputs) and the browser's parcels, the tracts' cells among the places they go through.
 
 ## Results
 
@@ -279,6 +280,60 @@ Our level at Benson's Ferry's node (257) against its measured stage (peak 3.31 m
   - Before (the lidar's levees, and the Preserve's lowlands as a block): 3.30 m, RMS 0.34 m. Then only the Preserve's lowlands took water, up to 1.5 million m³, passing up to 84 m³/s from Lost Slough to the Mokelumne, and their budget did not close: 11.5 million m³ over the run, 2 m³/s on average.
 - **What is still off:** the mean difference stays at -0.20 m over the run, and the flood peaks a day early at Benson's Ferry. Neither is the Cosumnes's peak. The water no gauge measures (21% over the flood) is not in DWR's inputs.
 
+### 1 December 2026: salinity and parcels through the ground, and the blocks' cost (#174)
+
+**The maths.**
+- **The step** (`fdmr_math::shallow2d`, `Scheme::SemiImplicit`, now the default). The free surface is taken implicitly, weighted 0.55 at the step's end (Casulli 1990, ref:casulli1990; theta as Casulli and Cattani 1994, ref:casulli1994). Each face's velocity is its explicit part (advection, the wind, friction and drag implicit) less the new levels' slope, so the new levels solve one symmetric system (conjugate gradients). A bank's weir is taken implicitly about the cell's old level: the weir's own slope while it runs free over the step, the steeper of it and the secant to the level outside once it may drown, so a cell cannot pass the level outside. The step is held by the flow's own speed (Courant 0.5) and by five cells' travel of the fastest wave (for accuracy, not stability), where the explicit step was held to half a cell's. Every loop visits only the cells that hold ground and the faces between them: McCormack-Williamson Tract's grid is 139 by 122 cells about its 627.
+- **Its water, cell by cell.** The block counts the water each of its faces passes, so the step's water through each face is the difference of two counts, however many parts the step was taken in. Each cell changes by exactly what its faces passed, and its bank faces pass what the network gave the block, theta-weighted as the channels' end flows are (`ground_in_a_network_records_each_cells_water_and_what_its_faces_passed`).
+- **Salt** (`fdmr_plugins.transport`, `Basin`). Each cell is a place salt goes through, well mixed. Between cells, upwind and implicit (Patankar 1980, ref:patankar1980): one sparse system per substep, so a shallow cell drained many times over in a step needs no short substeps, and the scheme makes no new highs or lows. Over a bank face, what enters carries the node's mix and what leaves the cell's, as a pool's opening. Its numerical spreading, about u dx / 2 on 100 m cells, stands for the ground's dispersion. Our solver's water reaches the block with no tidefile (`state.from_solver`), and `qual_driver.run` takes it as before.
+- **Parcels** (`fdmr_plugins.transport.reach`). The run's water is written as a network reach's day files, each of the ground's cells a pool and each face between cells a junction joining two of them, each bank face a link from its cell to the node outside. The browser's own engine (`fdmr_py.NetworkParcels`) then moves parcels over a bank into the ground and back, cell by cell, as the water goes: a parcel in a cell leaves at the rate the cell's water leaves, by the way it leaves.
+- **Checks:** the semi-implicit step floods ground as the explicit one does in a tenth of its steps; a seiche keeps its period on long steps; each cell's water closes to its faces' (both schemes); one concentration stays so through the ground; salt onto the ground is all accounted for; the ground changes the salt in the channel its flow changed; parcels cross the bank and come back (`python/tests/test_transport_flooded.py`).
+
+**The tract alone, 10 days of the February 2025 flood** (`check.py`'s run: every bank face on Benson's Ferry's stage, 8 to 18 February), WSL fdmr-dev:
+
+| Scheme | Time | Steps a network step | Most water held | Inflow at most |
+|---|---|---|---|---|
+| explicit (#121), as before | 141 s | 32 | 17.2 million m³ | 134 m³/s |
+| semi-implicit | 23 s | 3.6 | 17.2 million m³ | 147 m³/s |
+
+The water held is the same. The semi-implicit step lets in up to a tenth more at the peak of a rise: its weir is taken over a longer step.
+
+**The network run, 15 January to 21 March 2024** (`network.py --flooded-scheme`, the Cosumnes carried, with the tracts on their works and without; WSL fdmr-dev, `network_schemes.json`):
+
+| Run | Time | Benson's Ferry: peak | RMS difference | Mean difference | McCormack-Williamson Tract: most held | In and out at most | Its budget |
+|---|---|---|---|---|---|---|---|
+| Without the tracts | 153 s | 3.447 m | 0.346 m | -0.199 m | | | |
+| With them, explicit (as before) | 978 s | 3.334 m | 0.330 m | -0.199 m | 8.95 million m³ | 206 and 112 m³/s | 1,385 m³ |
+| With them, semi-implicit | 411 s | 3.333 m | 0.330 m | -0.198 m | 9.17 million m³ | 210 and 113 m³/s | 1,446 m³ |
+
+The tracts' cost falls from 825 s to 242 s over the 66 days; the network's own solve is most of what is left. Benson's Ferry is the same to a millimetre. The tract holds 2.5% more at its peak (5 February), and 4.1 to 6.7 million m³ at each day's end either way. New Hope Tract and the ground west of Snodgrass Slough stay dry in both.
+
+**Salinity and parcels** (`transport.py`, `transport.json`; DWR's 2024 inputs, our solver, the Cosumnes carried, with the tracts and without; EC from QUAL's own study inputs, starting at its 0 µS/cm on 16 January; WSL fdmr-dev, 24 threads, one used):
+
+| | Solver | Its water for the block | EC (our block) | Parcels (two releases, 10 days each) | Most memory |
+|---|---|---|---|---|---|
+| Without the ground | 168 s | 1 s | 128 s | 151 s | 2.0 GB |
+| With the ground (3 blocks, 3,726 cells) | 404 s | 1 s | 318 s | 253 s | 3.9 GB (3.4 GB to the EC) |
+
+- **EC changes where the tract's flow changed** (#125: channels 330 to 336 beside it and 357 to 360 below it). The daily mean EC moved most, with the ground against without, in channels 329 to 341 and 356 to 365:
+  - beside the tract, on the Mokelumne's side (333, 337, 338, 340, 341): up to 16 to 24% saltier (+16 to +22 µS/cm on 95 to 120), early February;
+  - on the Snodgrass Slough side and below (329 to 332, 360 to 365): up to 11 to 16% fresher (−10 to −33 µS/cm on 127 to 266), late January to mid-February.
+  - The tract holds water for weeks, so it mixes the Mokelumne's fresher water with Snodgrass Slough's saltier and gives it back to each side. Its own EC rises from QUAL's starting 0 to 52 µS/cm a week in and 65 to 80 from mid-February: part of the early difference is the tract's starting water, flushed out over the first weeks.
+- **Memory.** Loading the whole run's reach for the parcels took 6.9 GB, its day files holding every cell of the three blocks every 5 minutes; the parcels' engine now loads only the days a release needs (`reach.tracer`, `end`), with the same parcels to the last one (a rerun, `transport.py --runs river+ground`: 414 s, 329 s, 259 s).
+- **The mass check** closes as without the ground: unaccounted 1.6e-4 of what came in, both runs (32-bit water).
+- **Parcels** released at Benson's Ferry (the channel below node 257) at midnight UTC on 1 February and on 1 March 2024, 20,000 each:
+  - with the ground, 55% (1 February) and 61% (1 March) of them are on the tract at most, 12 and 11 hours later; without, none;
+  - after 10 days, 94.2% and 87.2% are still in the Delta's water, against 93.7% and 83.7% without: the tract holds water back;
+  - their mean share in each channel over the 10 days changes most in the same channels (330 to 333, 338, 357 to 365) and in DWR's channels 42 to 49, by 0.2 to 0.5 points of the parcels.
+
+**The cost against a live cycle.** The live shadow (`fdmr_runner.shadow`, the `ours` version) runs our solver over 21 days inside the Delta cycle's 50-minute unit. The ground adds 3.6 s of solver and 2.9 s of our transport block a day of run (the 2024 run's differences over 66 days): about 75 s and 60 s over the shadow's 21 days. It fits. The blocks' water cell by cell adds about 0.9 GB to the run's (3,726 cells, every 5-minute record, 32-bit; New Hope Tract's 3,024 dry cells are most of it).
+
+**Verdict on #174.** With the ground, our transport block and the browser's parcels take the water that crosses it: salinity and parcels differ from the run without it in the channels its flow changed, and the run's time fits the live cycle's budget.
+
+What is not done goes to 3.0 (#227):
+- **The ground in the published model.** The live `ours` version is published through a tidefile (`tidefile.from_solver`), on DWR's grid, which has no place for a 2D block or the Cosumnes's channels, and its EC is QUAL's on that tidefile. Publishing the ground needs the shadow's fields written from our solver's own water (as `transport.reach` writes them), the blocks' cells drawn as pools on the map, and its EC from our block (`qual_driver.on_shadow`).
+- **A dry block costs memory but carries nothing.** New Hope Tract and the ground west of Snodgrass Slough stayed dry through 2024, but their cells are kept every record; a block could be kept only while wet.
+
 ## What follows
 
 - **McCormack-Williamson Tract's works are placed from documents and one image, not surveyed.** The crests are the designs' (the 2024 as-built heights were not found); the Dead Horse Cut breach's sill of 2023-24 is an upper bound read from the tract's low water. A survey of the tract and its works (DWR's cbec surveyed its floor in November 2022, ref:dwr2023mwtaddendum) would replace both 3DEP's 2018 floor and these crests. Its pool (#163) takes the same works.
@@ -288,5 +343,4 @@ Our level at Benson's Ferry's node (257) against its measured stage (peak 3.31 m
 - **DSWx-S1 misses water flowing over the bypasses' vegetated floodplains** (above). A flood's extent there needs another map, such as optical passes on clear days after a peak (DSWx-HLS).
 - **The ground and the river are not in the published model:**
   - the Delta's published flows are still HYDRO's (#126);
-  - a tidefile, which QUAL, our transport block (#124) and the published fields read, cannot carry a 2D block or channels DWR's grid has not (fdmr_plugins.dsm2.tidefile);
-  - so salinity and particles on these flows need transport that reads our solver's records directly (#174). The blocks' cost: 910 s against 128 s for the 10-week run.
+  - the live `ours` version is published through a tidefile, which cannot carry a 2D block or channels DWR's grid has not (fdmr_plugins.dsm2.tidefile). Salinity and parcels on these flows now read our solver's records directly (#174, above); the published fields from them are the follow-up.

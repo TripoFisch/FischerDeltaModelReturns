@@ -6,7 +6,7 @@ through, each unit's water against level (`fdmr_math::tidal_storage`).
 For each area of `regions/<id>/marsh.toml` (the audit's marsh and flats,
 `uncovered_water.json`, of at least `min_km2`):
 
-1. its outline, OpenStreetMap's (ref:osm, `fdmr_adapters.osm.outlines`);
+1. its outline, OpenStreetMap's (ref:osm, `fdmr_adapters.osm.outline_api`);
 2. the ground over its box and `margin_m` about it, USGS 3DEP's bare earth
    (ref:usgs3dep_image) on 3.3 m cells (`fdmr_runner.ground_build`), and the
    cells under the Bay mesh's triangles, each its nearest node's;
@@ -167,9 +167,14 @@ def build_area(area: dict, cfg: dict, geom: dict, stations: list, get_outline, g
     """One area's units, or why it has none."""
     from fdmr_runner.ground_build import CELL_DEG  # noqa: F401  (the ground's cell, as the ground blocks')
 
-    lines = get_outline(area["osm"])
+    try:
+        lines = get_outline(area["osm"])
+    except RuntimeError as e:  # Overpass busy: the area is left for a run after
+        return {"osm": area["osm"], "kind": area["kind"], "area_km2": round(area["area_m2"] / 1e6, 3),
+                "skipped": f"its outline was not fetched ({e}); run again"}
     if not lines:
-        return {"osm": area["osm"], "skipped": "no outline"}
+        return {"osm": area["osm"], "kind": area["kind"], "area_km2": round(area["area_m2"] / 1e6, 3),
+                "skipped": "no outline"}
     pts = np.array([p for ln in lines for p in ln], dtype=float)
     lat0 = float(pts[:, 1].mean())
     kx = metres_per_lon(lat0)
@@ -262,7 +267,10 @@ def main(argv: list[str] | None = None) -> int:
         kept = a.work / "outlines" / (e.replace("/", "_") + ".json") if a.work else None
         if kept is not None and kept.exists():
             return json.loads(kept.read_text(encoding="utf-8"))
-        lines = osm.outlines([e])
+        try:
+            lines = osm.outline_api(e)  # OpenStreetMap's own API: Overpass turns a long run away when busy
+        except Exception:  # noqa: BLE001  the API down: Overpass instead
+            lines = osm.outlines([e])
         if kept is not None:
             kept.parent.mkdir(parents=True, exist_ok=True)
             kept.write_text(json.dumps(lines), encoding="utf-8")

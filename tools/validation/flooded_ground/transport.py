@@ -100,7 +100,7 @@ def daily(values: np.ndarray, times: np.ndarray) -> dict:
 
 def parcels_run(g, water, lay, folder: Path, start: int, channel: int, seed: int) -> dict:
     """Parcels released in `channel`'s middle at `start`, followed for PARCEL_DAYS days: where they are each hour."""
-    e = reach.tracer(lay, folder, start, seed, DISPERSION)
+    e = reach.tracer(lay, folder, start, seed, DISPERSION, end=start + (PARCEL_DAYS + 1) * DAY)
     e.set_time(start)
     e.add_release(channel, 0.5, float(start), 1.0, PARCELS)
     share = np.zeros((PARCEL_DAYS * 24, lay.channels + lay.pools))

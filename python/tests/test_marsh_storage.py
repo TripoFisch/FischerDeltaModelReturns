@@ -79,3 +79,22 @@ def test_a_units_table_is_put_on_the_meshs_datum_at_its_mouth(tmp_path):
     assert all(math.isclose(a, b - 1.046 - 0.02, abs_tol=1e-9) for a, b in zip(u["levels"], unit["levels"]))
     assert u["volumes"] == unit["volumes"]
     assert storage_units(tmp_path / "none", lon, lat, mean) is None
+
+
+def test_an_outline_is_read_from_openstreetmaps_own_api():
+    from fdmr_adapters import osm
+
+    xml = b"""<osm><node id="1" lon="-122.0" lat="38.0"/><node id="2" lon="-122.1" lat="38.0"/>
+    <node id="3" lon="-122.1" lat="38.1"/><way id="10"><nd ref="1"/><nd ref="2"/></way>
+    <way id="11"><nd ref="2"/><nd ref="3"/><nd ref="1"/></way>
+    <relation id="5"><member type="way" ref="10" role="outer"/><member type="way" ref="11" role="outer"/></relation></osm>"""
+    asked = []
+
+    def get(url, timeout):
+        asked.append(url)
+        return xml
+
+    assert osm.outline_api("relation/5", get) == [[(-122.0, 38.0), (-122.1, 38.0)],
+                                                  [(-122.1, 38.0), (-122.1, 38.1), (-122.0, 38.0)]]
+    assert asked == ["https://api.openstreetmap.org/api/0.6/relation/5/full"]
+    assert osm.outline_api("way/11", get)[0][-1] == (-122.0, 38.0)

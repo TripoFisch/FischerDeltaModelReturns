@@ -165,14 +165,20 @@ def write(net: Network, water: State, out_dir: Path, qext_at, qext_pool, exports
     return lay
 
 
-def tracer(lay: Layout, out_dir: Path, start: float, seed: int, dispersion: float):
-    """The browser's network engine on a reach `write` wrote, every day loaded."""
+def tracer(lay: Layout, out_dir: Path, start: float, seed: int, dispersion: float, end: float | None = None):
+    """The browser's network engine on a reach `write` wrote, with the days
+    from `start` to `end` loaded (every day for no `end`): a whole run's
+    days of a reach with flooded areas, each cell a pool, hold several GB."""
     import fdmr_py
 
     e = fdmr_py.NetworkParcels(lay.up, lay.down, lay.length, lay.nodes, lay.sea, lay.pools, lay.link_pool,
                                lay.link_node, float(start), int(seed), float(dispersion))
+    first = datetime.fromtimestamp(int(start) // DAY * DAY, timezone.utc).strftime("%Y-%m-%d")
+    last = datetime.fromtimestamp(int(end) // DAY * DAY, timezone.utc).strftime("%Y-%m-%d") if end is not None else None
     for p in sorted(Path(out_dir).glob("*.links.fdf")):
         day = p.name[: -len(".links.fdf")]
+        if day < first or (last is not None and day > last):
+            continue
         e.load_channels(str(Path(out_dir) / f"{day}.fdf"))
         e.load_nodes(str(Path(out_dir) / f"{day}.nodes.fdf"))
         e.load_links(str(p))
