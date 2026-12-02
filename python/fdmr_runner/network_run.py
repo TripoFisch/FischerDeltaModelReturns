@@ -19,8 +19,9 @@ STEP_S steps, as the Delta's network is (docs/format.md, network geometry):
   over its length, m2) and `level` (the mean of its points, m on the
   network's datum).
 - `<day>.quality.fdf`: `salinity` from the carried chloride (psu;
-  `salinity_from_chloride`), and `depth`, the water over the channel's
-  deepest bed, the mean along it (m).
+  `salinity_from_chloride`), `ri_e`, Fischer's estuarine Richardson
+  number over a lunar day (#181, `fdmr_plugins.stratification`), and
+  `depth`, the water over the channel's deepest bed, the mean along it (m).
 - `<day>.nodes.fdf`: each junction's `inflow` from the rivers (m3/s).
 - `reach.json`: the reach's index entry, with what was assumed past the
   readings (`assumptions`), and `station_checks`: over the last CHECK_DAYS,
@@ -30,7 +31,9 @@ STEP_S steps, as the Delta's network is (docs/format.md, network geometry):
   chloride's medians, measured and modelled; and, with salt, `intakes`
   (#195): each intake's (`<network>.toml` [[intakes]]) modelled chloride,
   its mean over the day to now and its highest from now to the run's end
-  (the forecast), mg/L.
+  (the forecast), mg/L; and `vertical_checks` (#181): where and when the
+  network's declared vertical profile breaks, stratified channels and salt
+  reaching a seam.
 
     python -m fdmr_runner.network_run ../regions/rhine-meuse <store> <out>
 """
@@ -277,12 +280,29 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
             ("volume", "m3", True, np.full((steps_d, m), np.nan).ravel().tolist()),
         ])
         days.append(day)
+    # Where the depth-averaged network's well-mixed assumption breaks (#181): Ri_E, and salt reaching a seam.
+    vertical = None
+    if sal is not None:
+        from fdmr_plugins import carve, stratification
+
+        try:  # a check of the published water: its failure never stops the network being published
+            block = carve.block_of_reach(region_dir, reach) or reach
+            node_ids = {str(nd["id"]): nd["id"] for nd in geo["nodes"]} | {j: i for j, i in ids.items()}
+            els = geo["elements"]
+            ri, vertical = stratification.check(
+                t[keep_rec], q[keep_rec].mean(axis=2), area[keep_rec], [e["width_m"] for e in els], sal[keep_rec],
+                [e["name"] for e in els], [e["up"] for e in els], [e["down"] for e in els], [e["end_m"] for e in els],
+                stratification.seams(region_dir, block), node_ids, stratification.vertical_of(region_dir, block))
+            stratification.add_to_days(pub, reach, days, ri, t[keep_rec])
+        except Exception as e:  # noqa: BLE001
+            print(f"vertical checks (#181) FAILED: {type(e).__name__}: {e}", flush=True)
+            vertical = None
     solid, floor = writer.certainty_for(region.reaches, reach)
     n_steps = (end - start) // STEP_S
     entry = {
         "id": reach, "kind": r["kind"], "dims": 1, "network": True, "elements": n, "layers": 1,
         "fields": ["flow_up", "flow_down", "area", "level"],
-        "quality_fields": (["salinity"] if sal is not None else []) + ["depth"], "bed_fields": ["depth"],
+        "quality_fields": (["salinity"] + (["ri_e"] if vertical else []) if sal is not None else []) + ["depth"], "bed_fields": ["depth"],
         "time": {"start": writer.utc(start), "step_s": STEP_S, "days": days},
         "now": writer.utc(now),
         "certainty": [round(fdmr_py.certainty_at((i + 1) * STEP_S + start - now, solid, end - now, floor), 4)
@@ -291,6 +311,7 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
         "assumptions": [{"input": f"the {name} network's forcing", "how": note} for note in d.notes],
         "station_checks": station_checks(cfg, store, out, now),
         **({"intakes": intakes(cfg, out, now)} if "intakes_c" in out and cfg.get("intakes") else {}),
+        **({"vertical_checks": vertical} if vertical else {}),
         "run": {"seconds": round(seconds, 1), "steps": int(steps), "dt_s": dt, "from": writer.utc(t0),
                 "barrier_closings": {g.id: getattr(g.rule, "closings", 0) for g in d.gates if hasattr(g.rule, "closings")}},
     }

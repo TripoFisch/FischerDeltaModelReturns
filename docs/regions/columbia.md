@@ -260,10 +260,10 @@ Since 1 Dec 2026 each region runs its own cycles at its own times (`fdmr_runner.
   - SSCOFS runs at 03, 09, 15 and 21 UTC. Its files land on NOAA's bucket, which `fdmr_adapters.noaa_ofs` reads, about 3 h 25 min later: at 06:25, 12:25, 18:25 and 00:25.
   - Those are the Bay-Delta's 6-hourly lock windows. So the first free start after each is an hour later, at :35.
   - NOMADS has the files about 1 h 35 min sooner, if that ever matters.
-  - `cycle.sh`'s delta step for a region with SSCOFS is stage 2's to write.
+  - The cycle is built from the region's reaches since #180: a reach with `kind = "2d-field"` and `flow_source = "noaa-ofs:sscofs"` gets NOAA's field driver (`fdmr_runner.drivers`) in the `full` cycle (named `delta` before). Whether that driver's module reads SSCOFS is stage 2's to check.
 - **Checked** with `python -m fdmr_runner.schedule check` on 1 Dec 2026, against the live timetable on a copy of the regions:
   - the stage-1 proposal (hourly and nightly);
-  - stage 2's (with the delta cycle).
+  - stage 2's (with the `full` cycle, then named `delta`).
   - Neither clashes.
 - **Memory** is not the limit. Every step stays under 0.1 GB, and CT 705 has 12 GB since 1 Dec 2026, still on 8 efficiency cores.
 
@@ -329,7 +329,7 @@ Still Delta- or Rhine-shaped, found here and left for #180:
 
 ### One cycle by hand on the runner
 
-The region has no `[schedule]` and is not in `FDMR_REGIONS`, so no timer runs it. `cycle.sh hourly:columbia` would run it, but it would publish beside the live regions and fill the shared store. One cycle by hand runs the hourly cycle's own steps (`runner/schedule/cycle.sh`) for it alone:
+The region has no `[schedule]`, so no timer runs it and `cycle.sh` given no region leaves it out. `cycle.sh hourly:columbia` would run it, but it would publish beside the live regions and fill the shared store. One cycle by hand runs the hourly cycle's own steps (`runner/schedule/cycle.sh`) for it alone:
 
 - under the cycle's lock, so it never overlaps the live cycles;
 - into a scratch folder with a store of its own, so nothing is published beside the live regions and the shared store gains nothing;

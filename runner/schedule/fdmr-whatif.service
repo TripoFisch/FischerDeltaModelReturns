@@ -1,6 +1,7 @@
 # What-ifs run on request (#130): the owner's endpoint, behind the viewer's
 # Caddy at /runner/ (runner/web/Caddyfile). It only checks the owner's key and
-# queues the specification (/srv/fdmr-data/whatif); fdmr-whatif-work.timer
+# queues the specification (/srv/fdmr-data/whatif), or answers a quick look from
+# the emulator (#193); fdmr-whatif-work.timer
 # runs the queue. The key's hash is in ~fdmr/.config/fdmr/whatif-key.sha256
 # (python -m fdmr_runner.whatif new-key).
 [Unit]
@@ -19,7 +20,9 @@ MemoryMax=256M
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
-ReadWritePaths=/srv/fdmr-data/whatif
+# The emulator's quick look (#193) keeps each Delta run it has read in /srv/fdmr-data/emulator
+# ('-': the unit still starts before the emulator is trained).
+ReadWritePaths=/srv/fdmr-data/whatif -/srv/fdmr-data/emulator
 
 [Install]
 WantedBy=multi-user.target

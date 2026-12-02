@@ -173,6 +173,17 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                        "DETAW (ref:dwr_deltacd); the balance Rath, Hutton and Roy 2025 enforce by passes "
                                        "(ref:rath2025salt), here in the step; the land's own salt as land.toml sources it",
                                        "fdmr_plugins.transport.land, regions/<id>/land.toml, tools/land_units.py")],
+        "well-mixed-check": [Maths("estuarine-richardson",
+                                   "Where a depth-averaged network's well-mixed profile breaks (#181): Fischer's estuarine "
+                                   "Richardson number (drho/rho) g Q_f / (W U_t^3) for each channel over a lunar day centred on "
+                                   "each step (Q_f its mean flow, W its width, U_t the rms of its velocity, drho its saltiest "
+                                   "water's over the network's freshest, by EOS-80); above 0.8, where the block assumes well "
+                                   "mixed, flagged stratified; and salt above the fresh-water limit within a tidal excursion "
+                                   "of a junction whose other side carries no salt or one layer, flagged a seam",
+                                   "Fischer 1972 (ref:fischer1972); the thresholds 0.08 and 0.8, Fischer et al. 1979, ch. 7 "
+                                   "(ref:fischer1979); density by EOS-80 (ref:unesco1981); the fresh-water limit 0.5, the Venice "
+                                   "system (ref:venice1958)",
+                                   "fdmr_plugins.stratification, fdmr_runner.network_run, fdmr_runner.delta vertical_checks")],
         "temperature": [Maths("dsm2-qual-heat", "QUAL's surface heat budget for every channel under the region's weather",
                               "California DWR, DSM2 QUAL (heat; ref:dsm2)", "fdmr_plugins.dsm2.temperature")],
         "island-water-use": [Maths("live-ndcu-follow",
@@ -680,6 +691,11 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_backtrace_case.py::test_a_release_carried_forward_is_found_again_tracing_back",
         "python/tests/test_backtrace_case.py::test_the_case_script_scores_a_known_case",
     ),
+    "estuarine-richardson": (
+        "python/tests/test_stratification.py::test_ri_e_is_fischers_number_for_a_known_estuary",
+        "python/tests/test_stratification.py::test_a_wedge_is_flagged_and_fresh_water_is_not",
+        "python/tests/test_stratification.py::test_salt_within_a_tidal_excursion_of_a_seam_is_flagged",
+    ),
     "knudsen-chlorinity": ("python/tests/test_network_run.py::test_salinity_from_chloride_is_knudsens",),
     "pss-78": ("crates/fdmr-math/src/salinity.rs::delta_waters_read_sensibly",),
     "conservative-overlap": (
@@ -837,6 +853,12 @@ CANDIDATES: tuple[Candidate, ...] = (
               "no loss rate for a sturgeon was found for selenium, mercury or PFAS (#135: the UC Davis feeding studies give "
               "single-dose compartment rates in hours, not a whole-body rate); the steady-state factor gives the most a fish "
               "would reach", "#135"),
+    Candidate("1d-tidal-network", "salinity-start", "gauge-optimal-interpolation",
+              "a forecast's salt corrected toward the gauges' tidal-day means by optimal interpolation along the channels "
+              "(fdmr_plugins.transport.assimilate, #192; data assimilation in estuary forecasting, ref:lai2021assim), "
+              "gauges held out to judge it; built, with its hindcast skill check (tools/validation/assimilation)",
+              "not yet shown to forecast the held-out gauges better than the model's own start; and the Delta's published "
+              "salinity is DWR's QUAL, which cannot start from it: only our own transport block can", "#192"),
     Candidate("fishing", "white-sturgeon", "run-cue-40-m3s",
               "FDMR's reading of Schaffter 1997 and Heublein et al. 2017",
               "not calibrated: the size and the day-over-day timescale are a reading", "#25"),

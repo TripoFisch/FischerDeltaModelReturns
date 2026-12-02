@@ -45,7 +45,7 @@ current). Read left to right:
    In the Delta our own Saint-Venant solver runs beside DSM2's HYDRO, as a
    shadow. It is compared every cycle and not published (#120). DWR's own
    inputs now reach our solver through a driver of ours (#126), and
-   publishing its flows is one setting (`dsm2.toml` `flows`), left off: one
+   publishing its flows is one setting (the reach's `flows` in region.toml), left off: one
    check of 24, Old River's net flow at Bacon Island, is 5.6% worse than
    HYDRO's (#143). Publish joins every reach at its hand-offs and writes the
    cycle.
@@ -64,22 +64,29 @@ current). Read left to right:
 
 ## 2. One cycle
 
-What runs, in order, at each cycle. Three timers run `cycle.sh`: hourly (the
-rivers, and a network built from open data where a region has one: the
-Rhine-Meuse's tidal branches), every six hours (adds the Delta, its export
-canals, the Bay and the coast) and nightly (adds channel measurements, river
-calibration, the exchange at the Golden Gate and the nightly regime). A
-cycle that is still running when the next is due makes the next wait.
+What runs, in order, at each cycle. Each region's timers run `cycle.sh`
+at its own times: hourly (the rivers, and a network built from open data
+where a region has one: the Rhine-Meuse's tidal branches), `full` every six
+hours where a region has reaches an external model drives (the Bay-Delta:
+adds the Delta, its export canals, the Bay and the coast) and nightly (adds
+channel measurements, river calibration, the exchange at the Golden Gate,
+the sea off the Rhine-Meuse and the nightly regime). A cycle that is still
+running when the next is due makes the next wait.
+
+The steps are built from the region's reaches (`fdmr_runner.cycle`, #180):
+each reach's driver by its kind and its flow source (`fdmr_runner.drivers`),
+in the order the handoffs pass the water on. No step is named for a place or
+a file.
 
 ```mermaid
 flowchart TD
-  t["systemd timers<br/>hourly / delta every 6 h / nightly 00:05 PST<br/>each region in turn: sf-bay-delta, test-colorado, rhine-meuse"] --> fe
+  t["systemd timers, each region at its own times<br/>hourly / full every 6 h / nightly<br/>the steps built from the region's reaches (fdmr_runner.cycle)"] --> fe
   fe["fetch<br/>fdmr_runner.fetch: every adapter the region uses;<br/>a failed fetch is named in fetch-status, the rest carry on"] --> n1{nightly?}
   n1 -- yes --> ca["calibrate rivers<br/>fdmr_runner.calibrate: wave travel times<br/>measured between gauges (section 4)"]
   n1 -- no --> nw{a network<br/>from open data?}
   ca --> nw
   nw -- yes --> nr["our solver on the store's readings:<br/>the Rhine-Meuse tidal branches, chloride carried<br/>fdmr_runner.network_run (#152)"] --> d1
-  nw -- no --> d1{delta cycle,<br/>with DSM2?}
+  nw -- no --> d1{full cycle,<br/>with a DSM2 reach?}
   d1 -- yes --> h["DSM2 HYDRO: flows and levels<br/>fdmr_runner.delta on DWR's study, live inputs"]
   h --> q1["QUAL: salinity (EC)"] --> q3["QUAL: water temperature on live weather"] --> gt["GTM: suspended sediment<br/>fdmr_plugins.dsm2.sediment"]
   gt --> cn["export canals<br/>fdmr_runner.canals"] --> by["Bay: NOAA SFBOFS, net flow made the Delta's,<br/>carried past 48 h by tides, outflow and wind, quality corrected;<br/>depth layers, surface and bed views, wind and waves;<br/>HF radar check beside it<br/>fdmr_runner.bay"]
@@ -96,9 +103,10 @@ flowchart TD
   ni --> done
 ```
 
-The chart follows the Bay-Delta. Each step runs only where the region is set
-up for it: the coast where it has `coast.toml`, the exchange where it has
-`exchange.toml` and a Bay already published.
+The chart follows the Bay-Delta. Each step runs only where the region has
+the reach it drives: the coast where it has a coastal-field reach from NOAA's
+models (and `coast.toml`), the exchange where it has `exchange.toml` and a Bay
+already published.
 
 **What-ifs** run outside the cycles (#130). The owner sends one from the
 model editor to `fdmr_runner.whatif serve`. A timer runs the oldest waiting
@@ -135,6 +143,7 @@ flowchart TD
   cyc["each cycle's own checks<br/>DSM2 against stations (flow, EC, temperature, SSC);<br/>Bay against stations, bottom sensors and HF radar;<br/>X2 at the surface and the bed; the coast against buoys,<br/>radar and satellite sea level; the Rhine-Meuse network<br/>against its stations; our solver against HYDRO (shadow.json)"] --> pg
   rep["validation reports, by region<br/>docs/validation/*.md from tools/validation/checks.toml:<br/>standard measures, held out or not, beside published skill"] --> vp
   ex["experiments: past barriers and gate changes rerun<br/>fdmr_runner.experiment; known misfits documented"] --> vp
+  em["the what-ifs' emulator, trained on the model's own runs<br/>fdmr_runner.emulator; each year held out in turn (#193)"] --> vp
   lg --> pe(["a person reads them"])
   pg --> pe
   vp --> pe

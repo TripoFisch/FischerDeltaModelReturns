@@ -8,6 +8,7 @@
 // whole table, or a place it cannot find) is listed at the top for doing by
 // hand: nothing is guessed.
 
+import { partsText } from "./carve";
 import { isScenario, type Blocks, type Edit } from "./model";
 
 // --- Finding a value in TOML text ----------------------------------------------------------
@@ -172,6 +173,14 @@ export async function proposal(
     if (isScenario(e)) {
       const what = e.change === "dam-release" ? `${e.reach}: release set to ${e.flow_m3s} m3/s from ${e.from}` : `${e.island}: levee breached at ${e.at}`;
       manual.push(`${what} (an event, not a change to the region's data: it runs as a what-if)`);
+      continue;
+    }
+    // Part of a block (#178): its values go in the region's parts.toml, a carve in a descriptor of its own with its
+    // parent's ports at the cuts; the runner writes both (fdmr_plugins.carve), and checks the carve as the contract does.
+    if (e.change === "part" || e.change === "carve") {
+      const what = e.change === "part" ? `${e.block}: ${partsText(e.parts)}, ${e.name} ${e.to}`
+        : `${e.block}: ${partsText(e.parts)} carved out as ${e.id}${Object.keys(e.values).length ? ` (${Object.entries(e.values).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`;
+      manual.push(`${what} (part of a block: run it as a what-if, or add it to regions/${region}/${e.change === "part" ? "parts.toml" : "blocks/"} as fdmr_plugins.carve writes it, with its source)`);
       continue;
     }
     const b = byId.get(e.block);

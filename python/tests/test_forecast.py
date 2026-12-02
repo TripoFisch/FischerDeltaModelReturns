@@ -56,3 +56,27 @@ def test_repeat_last_day_carries_the_daily_cycle_on():
 
     s = [1.0, 2.0, 3.0, 4.0, None, None, None, None, None]
     assert repeat_last_day(s, 3, 2) == [1.0, 2.0, 3.0, 4.0, 3.0, 4.0, 3.0, 4.0, 3.0]
+
+
+def test_a_gauges_forecast_comes_from_its_sources_adapter(tmp_path):
+    """publish reads a forecast through the source's adapter (#180): no
+    engine code names a forecast source, and a source without one gives none."""
+    from fdmr_store import Store, Value
+
+    from fdmr_runner import forecast
+
+    s = Store(tmp_path / "s.sqlite")
+    now, step = 100 * 3600, 3600
+    s.put_values("rws", "LOBH", "discharge_forecast", "m3/s", [Value(now + h * 3600, 1000.0 + h) for h in range(-5, 30)])
+    s.put_values("cnrfc", "PT1", "discharge", "m3/s", [Value(now + h * 3600, 50.0) for h in range(0, 30)])
+    t0 = now - 4 * step
+    fc, who = forecast.river_forecast(s, {"source": "rws"}, "LOBH", t0, step, 10, now, now + 5 * step, False)
+    assert who == "Rijkswaterstaat's forecast" and fc[4] == 1000.0 and fc[0] is None  # older than 3 hours: left out
+    assert forecast.river_forecast(s, {"source": "rws"}, "LOBH", t0, step, 10, now, now, True) == (None, None)
+    fc, who = forecast.river_forecast(s, {"source": "cnrfc", "point": "PT1"}, "X", t0, step, 10, now, now + 5 * step, False)
+    assert who == "River Forecast Center PT1" and fc[7] == 50.0
+    assert forecast.river_forecast(s, {"source": "usgs"}, "X", t0, step, 10, now, now, False) == (None, None)
+    assert forecast.river_forecast(s, None, "X", t0, step, 10, now, now, False) == (None, None)
+    assert forecast.level_on_datum("rws") == "water_level" and forecast.level_on_datum("usgs") is None
+    assert forecast.forecast_issued(s, {"source": "cnrfc", "point": "PT1"}, "X", "discharge")[0] == now + 29 * 3600
+    assert forecast.adapter("usace-cwms").SOURCE == "usace-cwms" and forecast.adapter("nobody") is None

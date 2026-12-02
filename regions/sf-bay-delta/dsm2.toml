@@ -30,13 +30,8 @@ version = "FDMR-LIVE"                # F part of our live series' paths
 # five salinity stations, a 120-day run within -13% to +41%, and 0.5% at Jersey
 # Point (checked 25 Nov 2026). HYDRO and QUAL together take about 2.5 minutes.
 days_back = 120
-# Whose flows the cycle publishes (#126): "ours", our own solver (fdmr_math::saint_venant) from DWR's
-# inputs through the DSM2 driver, DWR's gates operated by DWR's rules, with HYDRO writing only the
-# tidefile's layout that QUAL and GTM read (fdmr_plugins.dsm2.ours); or "hydro". A failure of ours falls
-# back to HYDRO's whole run. Not switched: on the whole-run check (20261129T1825Z) 22 of the cycle's 24
-# checks are the same as HYDRO's, Middle River's net flow 7% better, but Old River at Bacon Island's 5.6%
-# worse, beyond the 5% the switch allows: #120's Old/Middle River split (tools/validation/solver/README.md).
-flows = "hydro"
+# Whose flows the cycle publishes is the reach's own setting, region.toml `flows` (#180; here
+# as `flows` before).
 # Settings in DWR's config.inp whose files the model runner writes afresh.
 replace = ["BNDRYINPUT", "DICUFILE", "SSCDFILE", "POTWSINPUT", "EVENTSINPUT", "NULLZONEINPUT", "GATEFILE", "DICUFILE_ECE", "SMCDFILEEC"]
 # The study's main files, run in this order: HYDRO for flow, then QUAL for salinity (EC).
@@ -508,6 +503,80 @@ source = "cdec"
 site = "JER"
 duration = "E"
 parameter = "specific_conductance"
+
+# Data assimilation (#192): a forecast on our own transport block
+# (fdmr_plugins.transport) can start from the gauges' salinity, corrected by
+# optimal interpolation along the channels (fdmr_plugins.transport.assimilate,
+# fdmr_runner.assimilation). `use = false`: the live forecast starts from the
+# model's own state, as before, until the skill check
+# (tools/validation/assimilation) shows the corrected start forecasts the
+# held-out gauges better. The analysis compares tidal-day means (`window_h`),
+# in log space on the excess over `base` (just under the Sacramento's own
+# conductance at Hood, the region's freshest water: CDEC SRH, 1 Jan to 30 Nov
+# 2026, 1st percentile 111 uS/cm, median 144; so the rivers' water is not
+# made saltier by a correction learned in the sea's), one gauge's
+# correction 1 / (1 + error_ratio) of its error at the gauge, falling off as
+# exp(-s / length_m) along the channels; a gauge more than `max_factor` off is
+# taken for a fault and left out. Those are FDMR's starting choices, for the
+# skill check to judge.
+#
+# Each gauge's place is DWR's own for that CDEC station in the same input set
+# (input-2026-04-16, common_input/output_ec_calib.inp and
+# output_ec_calib_mss.inp: channel, distance in ft); each station's CDEC
+# record holds conductance (sensor 100), checked 1 Dec 2026. Held out, never
+# given to the analysis: every [[ec_checks]] station above (the validation
+# page's) and the three interior stations below.
+[assimilation]
+use = false
+length_m = 10000.0
+error_ratio = 0.25
+window_h = 25.0
+space = "log"
+base = 100.0                 # uS/cm
+max_factor = 3.0
+
+stations = [
+  { name = "Sacramento R at Mallard Island", source = "cdec", site = "MAL", duration = "E", parameter = "specific_conductance", channel = 437, distance = 9033 },
+  { name = "Grizzly Bay", source = "cdec", site = "GZL", duration = "E", parameter = "specific_conductance", channel = 572, distance = 11607 },
+  { name = "Hunter Cut at Montezuma Slough", source = "cdec", site = "HUN", duration = "E", parameter = "specific_conductance", channel = 528, distance = 1220 },
+  { name = "Montezuma Slough at Beldon Landing", source = "cdec", site = "BDL", duration = "E", parameter = "specific_conductance", channel = 517, distance = 7876 },
+  { name = "Montezuma Slough at Roaring River", source = "cdec", site = "MSL", duration = "E", parameter = "specific_conductance", channel = 512, distance = 7134 },
+  { name = "Montezuma Slough at National Steel", source = "cdec", site = "NSL", duration = "E", parameter = "specific_conductance", channel = 513, distance = 12967 },
+  { name = "Sacramento R near Sherman Island", source = "cdec", site = "SSI", duration = "E", parameter = "specific_conductance", channel = 434, distance = 7624 },
+  { name = "Threemile Slough at San Joaquin R", source = "cdec", site = "TSL", duration = "E", parameter = "specific_conductance", channel = 310, distance = 6345 },
+  { name = "Sacramento R at Rio Vista Bridge", source = "cdec", site = "RVB", duration = "E", parameter = "specific_conductance", channel = 430, distance = 8399 },
+  { name = "Cache Slough at Liberty Island", source = "cdec", site = "LIB", duration = "E", parameter = "specific_conductance", channel = 404, distance = 1386 },
+  { name = "Georgiana Slough at Sacramento R", source = "cdec", site = "GSS", duration = "E", parameter = "specific_conductance", channel = 366, distance = 813 },
+  { name = "Sacramento R at Hood", source = "cdec", site = "SRH", duration = "E", parameter = "specific_conductance", channel = 417, distance = 6006 },
+  { name = "False River near Oakley", source = "cdec", site = "FAL", duration = "E", parameter = "specific_conductance", channel = 279, distance = 5553 },
+  { name = "Dutch Slough at Jersey Island", source = "cdec", site = "DSJ", duration = "E", parameter = "specific_conductance", channel = 274, distance = 7729 },
+  { name = "Holland Cut near Bethel Island", source = "cdec", site = "HOL", duration = "E", parameter = "specific_conductance", channel = 117, distance = 3747 },
+  { name = "Old R at Highway 4", source = "cdec", site = "OH4", duration = "E", parameter = "specific_conductance", channel = 90, distance = 2126 },
+  { name = "Turner Cut near Holt", source = "cdec", site = "TRN", duration = "E", parameter = "specific_conductance", channel = 172, distance = 1270 },
+  { name = "Victoria Canal near Byron", source = "cdec", site = "VCU", duration = "E", parameter = "specific_conductance", channel = 229, distance = 1309 },
+  { name = "Victoria Island", source = "cdec", site = "VIC", duration = "E", parameter = "specific_conductance", channel = 135, distance = 943 },
+  { name = "West Canal at Clifton Court Intake", source = "cdec", site = "WCI", duration = "E", parameter = "specific_conductance", channel = 232, distance = 471 },
+  { name = "Old R at Clifton Court Intake", source = "cdec", site = "ORI", duration = "E", parameter = "specific_conductance", channel = 82, distance = 1965 },
+  { name = "Old R upstream of Mountain House Creek", source = "cdec", site = "ORM", duration = "E", parameter = "specific_conductance", channel = 77, distance = 1287 },
+  { name = "Old R above Doughty Cut", source = "cdec", site = "ORX", duration = "E", parameter = "specific_conductance", channel = 60, distance = 4546 },
+  { name = "Union Island", source = "cdec", site = "UNI", duration = "E", parameter = "specific_conductance", channel = 58, distance = 4975 },
+  { name = "Old R near Tracy", source = "cdec", site = "OLD", duration = "E", parameter = "specific_conductance", channel = 71, distance = 2195 },
+  { name = "Old R at Tracy Wildlife Association", source = "cdec", site = "TWA", duration = "E", parameter = "specific_conductance", channel = 71, distance = 5173 },
+  { name = "Doughty Cut above Grant Line Canal", source = "cdec", site = "DGL", duration = "E", parameter = "specific_conductance", channel = 205, distance = 2080 },
+  { name = "Grant Line Canal East", source = "cdec", site = "GLE", duration = "E", parameter = "specific_conductance", channel = 206, distance = 1559 },
+  { name = "Grant Line Canal", source = "cdec", site = "GLC", duration = "E", parameter = "specific_conductance", channel = 213, distance = 2364 },
+  { name = "Middle R at Undine Road", source = "cdec", site = "MRU", duration = "E", parameter = "specific_conductance", channel = 126, distance = 2351 },
+  { name = "Middle R at Tracy Blvd", source = "cdec", site = "MTB", duration = "E", parameter = "specific_conductance", channel = 133, distance = 3317 },
+  { name = "Tom Paine Slough near Pescadero", source = "cdec", site = "TPP", duration = "E", parameter = "specific_conductance", channel = 185, distance = 177 },
+  { name = "San Joaquin R at Mossdale Bridge", source = "cdec", site = "MSD", duration = "E", parameter = "specific_conductance", channel = 6, distance = 3310 },
+  { name = "San Joaquin R at Garwood Bridge", source = "cdec", site = "SJG", duration = "E", parameter = "specific_conductance", channel = 14, distance = 2718 },
+  { name = "Rough and Ready Island", source = "cdec", site = "RRI", duration = "E", parameter = "specific_conductance", channel = 20, distance = 2247 },
+]
+held_out = [
+  { name = "Old R at Bacon Island", source = "cdec", site = "OBI", duration = "E", parameter = "specific_conductance", channel = 106, distance = 2265 },
+  { name = "Middle R at Middle River", source = "cdec", site = "MDM", duration = "E", parameter = "specific_conductance", channel = 144, distance = 829 },
+  { name = "San Joaquin R at Prisoners Point", source = "cdec", site = "PPT", duration = "E", parameter = "specific_conductance", channel = 41, distance = 4493 },
+]
 
 # Our own solver beside HYDRO in every live Delta cycle (fdmr_runner.shadow,
 # #120): over the run's last `days` days, from HYDRO's state there, with DWR's

@@ -15,6 +15,7 @@
   import LeadCurve from "./LeadCurve.svelte";
   import Experiments from "./Experiments.svelte";
   import Checks from "./Checks.svelte";
+  import Emulator, { type EmulatorSkill } from "./Emulator.svelte";
   import Series from "./Series.svelte";
   import Version from "../Version.svelte";
   import { kindVersion, type Versions } from "../versions";
@@ -25,6 +26,7 @@
   let index = $state<{ cycle?: string; model_version?: ModelVersion; release?: string; versions?: Versions } | null>(null);
   let experiments = $state<Experiment[]>([]);
   let checks = $state<RegionChecks | null>(null);
+  let emulator = $state<EmulatorSkill | null>(null);
   let regions = $state<[string, string][]>([]);
   let loaded = $state(false);
 
@@ -47,12 +49,14 @@
     // The region first (from the address or the path), then only its own files.
     const blocks = await json<{ regions: Record<string, { name: string }> }>(own("blocks.json"));
     settleRegion(Object.keys(blocks?.regions ?? {}));
-    const [f, ix, exps, val] = await Promise.all([
+    const [f, ix, exps, val, emu] = await Promise.all([
       json<Forecasts>(data("validation/forecasts.json")),
       json<{ cycle: string; model_version: ModelVersion; release?: string; versions?: Versions }>(data("current/index.json")),
       json<{ experiments: { name: string }[] }>(data("experiments/index.json")),
       json<{ regions: Record<string, RegionChecks> }>(own("validation.json")),
+      json<EmulatorSkill>(data("validation/emulator.json")),
     ]);
+    emulator = emu && Array.isArray(emu.groups) && emu.stations ? emu : null;
     forecasts = f;
     all = f ? rows(f) : [];
     index = ix;
@@ -304,6 +308,14 @@
       <h2 class="big">{t("review_experiments")}</h2>
       <p class="sub wide">{t("review_experiments_sub")}</p>
       <Experiments {experiments} />
+    </section>
+  {/if}
+
+  {#if emulator}
+    <section class="emulator" id="emulator">
+      <h2 class="big">{t("review_emulator")}</h2>
+      <p class="sub wide">{t("review_emulator_sub")}</p>
+      <Emulator skill={emulator} />
     </section>
   {/if}
 

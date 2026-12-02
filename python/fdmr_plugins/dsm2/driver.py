@@ -81,6 +81,7 @@ INT, FLOAT, TEXT = int, float, str
 TABLES: dict[str, tuple[list[tuple[str, type]], str | None]] = {
     "ENVVAR": ([("NAME", TEXT)], None),
     "SCALAR": ([("NAME", TEXT)], None),
+    "IO_FILE": ([("MODEL", TEXT), ("TYPE", TEXT), ("IO", TEXT)], None),
     "CHANNEL": ([("CHAN_NO", INT)], None),
     "XSECT": ([("CHAN_NO", INT), ("DIST", FLOAT)], "CHANNEL"),
     "XSECT_LAYER": ([("CHAN_NO", INT), ("DIST", FLOAT), ("ELEV", FLOAT)], "CHANNEL"),
@@ -107,6 +108,7 @@ TABLES: dict[str, tuple[list[tuple[str, type]], str | None]] = {
     "RESERVOIR_CONCENTRATION": ([("NAME", TEXT), ("VARIABLE", TEXT)], None),
     "OUTPUT_CHANNEL": ([("NAME", TEXT), ("VARIABLE", TEXT)], None),
     "OUTPUT_RESERVOIR": ([("NAME", TEXT), ("VARIABLE", TEXT)], None),
+    "OUTPUT_GATE": ([("NAME", TEXT), ("VARIABLE", TEXT)], None),
 }
 # The main file's blocks that include files, in the order HYDRO (and QUAL) read them.
 INCLUDES = ("CONFIGURATION", "GRID", "INITIAL_CONDITION", "HYDRO_TIME_SERIES", "OPERATION", "PARAMETER",
@@ -124,6 +126,10 @@ class Inputs:
     env: dict[str, str]
     tables: dict[str, list[dict]]  # keyword -> rows (column -> text), kept and sorted
     files: list[Path]  # every file read, in layer order (the main file first)
+    # Each layer's name as DSM2 keeps it (input_storage's LayerManager): the
+    # path as written, its settings filled in, trimmed and in lower case; the
+    # main file by its own name, as HYDRO is started on it in its folder.
+    layer_names: list[str] = field(default_factory=list)
 
     def rows(self, key: str) -> list[dict]:
         return self.tables.get(key, [])
@@ -181,10 +187,12 @@ def read(main: Path) -> Inputs:
     main = Path(main).resolve()
     text = main.read_text(encoding="utf-8", errors="replace")
     layers: list[Path] = [main]
+    names: list[str] = [main.name.strip().lower()]
 
-    def layer(p: Path) -> int:
+    def layer(p: Path, written: str) -> int:
         if p not in layers:
             layers.append(p)
+            names.append(written.strip().lower())
         return layers.index(p)
 
     # Settings first: the config files' ENVVARs, then the main file's, which outranks them.
@@ -194,21 +202,23 @@ def read(main: Path) -> Inputs:
     for key, _, rows in blocks:
         if key == "CONFIGURATION":
             for r in rows:
-                p = Path(inp.expand(r[0], env))
-                configs.append(p if p.is_absolute() else (main.parent / p).resolve())
-    for p in configs:
-        layer(p)
+                written = inp.expand(r[0], env)
+                p = Path(written)
+                configs.append((p if p.is_absolute() else (main.parent / p).resolve(), written))
+    for p, written in configs:
+        layer(p, written)
         env.update(inp.envvars(p.read_text(encoding="utf-8", errors="replace")))
     env.update(inp.envvars(text))
     env = {k: inp.expand(v, env) for k, v in env.items()}
 
-    files: list[tuple[Path, int]] = [(main, 0)] + [(p, layer(p)) for p in configs]
+    files: list[tuple[Path, int]] = [(main, 0)] + [(p, layer(p, w)) for p, w in configs]
     for key, _, rows in blocks:
         if key in INCLUDES[1:]:
             for r in rows:
-                p = Path(inp.expand(r[0], env))
+                written = inp.expand(r[0], env)
+                p = Path(written)
                 p = p if p.is_absolute() else (main.parent / p).resolve()
-                files.append((p, layer(p)))
+                files.append((p, layer(p, written)))
 
     raw: dict[str, list[tuple[tuple, int, bool, dict]]] = {}
     for p, lay in files:
@@ -248,7 +258,7 @@ def read(main: Path) -> Inputs:
     for key in NOT_READ:
         if tables.get(key):
             raise ValueError(f"the study uses {key}, which the DSM2 driver does not read")
-    return Inputs(main.parent, env, tables, layers)
+    return Inputs(main.parent, env, tables, layers, names)
 
 
 @dataclass

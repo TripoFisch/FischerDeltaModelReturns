@@ -1,8 +1,11 @@
-"""Our own solver beside HYDRO in every live Delta cycle: the shadow (#120).
+"""Our own solver beside HYDRO, the DSM2 driver's shadow (#120, #180).
 
     python -m fdmr_runner.shadow REGION_DIR RUNS_DIR PUBLISHED_DIR [--versions DIR]
 
-HYDRO stays the default published model; switching it off is #126 (2.0). With
+HYDRO stays the default published model while the reach's `flows` (region.toml,
+fdmr_runner.drivers.flows; #126, #180) is "external". This is the DSM2
+driver's shadow (fdmr_runner.drivers.SHADOWS): a driver of another external
+model adds its own there, and the cycle runs it the same way. With
 dsm2.toml's `[shadow] days` set, after a live cycle's DSM2 run has been
 published (fdmr_runner.delta, into PUBLISHED_DIR, its run folder in
 RUNS_DIR):
@@ -30,7 +33,7 @@ RUNS_DIR):
 Both models are read the same way, from their own tidefiles (flows) and
 QUAL's output (EC), so a difference is the models', not the reading's.
 
-runner/schedule/cycle.sh runs this as a step of its own after the Delta's
+fdmr_runner.cycle runs this as a step of its own after the reach's
 run is published, so the published run waits on nothing here. A failure is
 caught: shadow.json then says what failed, the step is recorded as failed in
 the cycle's steps (and so in its problems), and the cycle carries on. A

@@ -7,12 +7,11 @@ own water from the run's start. Its records are written as a tidefile at
 the place HYDRO's would be (`output.tidefile`), so QUAL, GTM and the
 published fields read them as they read HYDRO's.
 
-HYDRO still writes the tidefile's layout: its input tables and geometry
-(the computational points, the virtual cross-sections, the flows' order),
-which QUAL and GTM build their grids from. It runs over the run's first day
-only for that (about a second), and none of its flows are kept. A tidefile
-written without HYDRO is the next step, or none at all once salinity is on
-our own transport block (#124).
+HYDRO is not run at all (#144). The tidefile's layout, the input tables and
+geometry QUAL and GTM build their grids from (the computational points, the
+virtual cross-sections, the flows' order), is written from the same inputs
+as HYDRO writes it (`layout`). Until 1 Dec 2026 HYDRO ran over the run's
+first day for that layout only.
 
 Off until its checks allow it (the region's dsm2.toml `flows`). On the live
 run 20261129T1825Z (29 Nov 2026, tools/validation/solver/driver_126.py), of
@@ -24,12 +23,11 @@ worse.
 from __future__ import annotations
 
 import json
-import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import driver, inp, operate, output, study, tidefile
+from . import driver, inp, layout, operate, output, study, tidefile
 from .dss import PST
 from .fields import interval_s
 
@@ -52,35 +50,26 @@ def run(settings: study.RunSettings, run_dir: Path) -> dict:
     start = _when(inp.expand(env["START_DATE"], env), inp.expand(env.get("START_TIME", "0000"), env))
     end = _when(inp.expand(env["END_DATE"], env), inp.expand(env.get("END_TIME", "0000"), env))
 
-    # HYDRO's layout: HYDRO over the first day only, its config put back after.
     t = time.time()
-    first_day = study.dsm2_date(start + DAY)
-    config.write_text(inp.set_envvars(text, {"END_DATE": first_day[0], "END_TIME": first_day[1]}), encoding="utf-8")
-    try:
-        study.run_hydro(settings, run_dir)
-    finally:
-        config.write_text(text, encoding="utf-8")
     tf = output.tidefile(run_dir)
-    layout = tf.with_name("hydro_layout.h5")
-    os.replace(tf, layout)
-    secs = {"hydro_layout": round(time.time() - t)}
-
-    t = time.time()
     inputs = driver.read(run_dir / "hydro.inp")
     dt = interval_s(inputs.scalar("hydro_time_step"))
     steps = (end - start) // dt
     d = driver.drive(inputs, start, steps, settings.tool)
-    secs["inputs"] = round(time.time() - t)
+    secs = {"inputs": round(time.time() - t)}
+    t = time.time()
+    lay = layout.Layout.from_inputs(inputs, start)  # the tidefile's layout, as HYDRO writes it (#144)
+    secs["layout"] = round(time.time() - t)
     t = time.time()
     _, _, e, pts = driver.run(d, points=True)
     secs["solver"] = round(time.time() - t)
     t = time.time()
-    rec = tidefile.from_solver(layout, d.net_op, d.run_op, e, pts, operate.pool_sizes(d.net_op, d.specs))
+    rec = tidefile.from_solver(lay, d.net_op, d.run_op, e, pts, operate.pool_sizes(d.net_op, d.specs))
     del pts, e
-    tidefile.write(layout, tf, 0, rec, "fdmr_math::saint_venant from DWR's inputs through the DSM2 driver "
-                   "(fdmr_plugins.dsm2.ours, #126); HYDRO's layout only")
+    tidefile.write(lay, tf, 0, rec, "fdmr_math::saint_venant from DWR's inputs through the DSM2 driver "
+                   "(fdmr_plugins.dsm2.ours, #126); its layout from the same inputs, no HYDRO run "
+                   "(fdmr_plugins.dsm2.layout, #144)")
     del rec
-    layout.unlink()
     secs["tidefile"] = round(time.time() - t)
     secs["total"] = round(time.time() - t_all)
     made = {"model": "fdmr_math::saint_venant", "inputs": "DWR's DSM2 inputs through fdmr_plugins.dsm2.driver",

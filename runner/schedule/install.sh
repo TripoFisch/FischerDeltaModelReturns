@@ -34,7 +34,7 @@ for t in "$NEW"/*.timer; do
 done
 
 # The what-ifs' queue (#130), owned by the runner's user.
-install -d -o fdmr -g fdmr /srv/fdmr-data/whatif
+install -d -o fdmr -g fdmr /srv/fdmr-data/whatif /srv/fdmr-data/emulator
 systemctl daemon-reload
 # shellcheck disable=SC2046
 systemctl enable --now $(cd "$NEW" && ls ./*.timer | sed 's|^\./||') fdmr-dev-server.service \

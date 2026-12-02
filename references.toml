@@ -844,6 +844,26 @@ doi = "10.1016/C2009-0-22051-4"
 isbn = "0-12-258150-4"
 checked = "Crossref record of the DOI (title, 1979); Open Library ISBN record, 26 Nov 2026"
 
+[fischer1972]
+authors = "Fischer, H. B."
+year = 1972
+title = "Mass transport mechanisms in partially stratified estuaries"
+kind = "paper"
+in = "Journal of Fluid Mechanics 53(4), 671-687"
+doi = "10.1017/S0022112072000412"
+note = "Defines the estuarine Richardson number, (drho/rho) g Q_f / (W U_t^3), U_t the root-mean-square tidal velocity; its well-mixed and stratified thresholds as Fischer et al. 1979, ch. 7 (ref:fischer1979) give them."
+checked = "Crossref record of the DOI (title, journal, volume, pages), 1 Dec 2026"
+
+[venice1958]
+authors = "Symposium on the Classification of Brackish Waters"
+year = 1958
+title = "The Venice System for the Classification of Marine Waters According to Salinity"
+kind = "paper"
+in = "Limnology and Oceanography 3(3), 346-347"
+doi = "10.4319/lo.1958.3.3.0346"
+note = "Fresh water below 0.5 per mille, oligohaline to 5, mesohaline to 18, polyhaline to 30. The symposium was held in Venice, 8-14 April 1958."
+checked = "Crossref record of the DOI (title, journal, volume, pages), 1 Dec 2026"
+
 [leopold1953]
 authors = "Leopold, L. B., and Maddock, T., Jr."
 year = 1953
@@ -3496,3 +3516,72 @@ doi = "10.5194/gmd-6-1851-2013"
 url = "https://gmd.copernicus.org/articles/6/1851/2013/gmd-6-1851-2013.pdf"
 note = "Emulsification by Mackay et al. (1979): d f_W / dt = C2 (W / W0 + 1)^2 (1 - C3 f_W), f_W the water fraction, W the wind at the slick (m/s), W0 1 m/s, C2 1.6e-6 /s, C3 1.333, the reciprocal of the most water (eq. B15, p. 1865; Table 2, p. 1863). No dissolution term."
 checked = "Full text read (open access), appendix B and Table 2 checked on the page images, 1 Dec 2026"
+
+[denton1993]
+authors = "Denton, R. A."
+year = 1993
+title = "Accounting for antecedent conditions in seawater intrusion modeling - applications for the San Francisco Bay-Delta"
+kind = "chapter"
+in = "Hydraulic Engineering '93, Proceedings of the 1993 ASCE National Conference on Hydraulic Engineering, San Francisco, vol. 1, 448-453"
+url = "https://waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/ccc_cccwa/CCC-SC_02.pdf"
+note = "The G-model: the antecedent outflow G, dG/dt = (Q - G) G / beta, and salinity (S_o - S_b) exp(-alpha G) + S_b. The emulator's form (#193). The pages are from the author's own list of publications (the url); Hutton et al. 2016 cite pp. 821-826 of the same proceedings. The paper itself was not read: the equations are as Hutton et al. state them."
+checked = "The citation in the author's statement of qualifications, read 1 Dec 2026; no DOI found"
+
+[hutton2016]
+authors = "Hutton, P. H., Rath, J. S., Chen, L., Ungs, M. J., and Roy, S. B."
+year = 2016
+title = "Nine decades of salinity observations in the San Francisco Bay and Delta: modeling and trend evaluations"
+kind = "paper"
+in = "Journal of Water Resources Planning and Management, 04015069"
+doi = "10.1061/(ASCE)WR.1943-5452.0000617"
+note = "States Denton's G-model: eq. 1, S = (S_o - S_b) exp(-alpha G) + S_b; eq. 2, dG/dt = (Q - G) G / beta, beta in flow times time, beta / G a time constant. Published online December 2015."
+checked = "Equations 1 and 2 read in the paper (Semantic Scholar's copy), 1 Dec 2026"
+
+[ateljevich2001]
+authors = "Ateljevich, E."
+year = 2001
+title = "Chapter 11: Improving estimates of salinity and Delta outflow"
+kind = "chapter"
+in = "Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 22nd Annual Progress Report, California Department of Water Resources, August 2001"
+url = "https://sitesreservoirproject.riptideweb.com/references/REF23/Volume%202/App05A1_Surface_H2O_Model_Assum/Ateljevich_2001_Chapter_11_Improving_Salinity_Estimates.pdf"
+note = "The G-model with a shape exponent: s = (s_o - s_b) exp(-alpha g^n) + s_b, n 'an additional empirical shape parameter close to unity'; the emulator's p (#193). Its 'Denton (1993)' is Denton and Sullivan's CCWD memo, not ref:denton1993."
+checked = "Chapter read, 1 Dec 2026"
+
+[bertels2023]
+authors = "Bertels, D., and Willems, P."
+year = 2023
+title = "Physics-informed machine learning method for modelling transport of a conservative pollutant in surface water systems"
+kind = "paper"
+in = "Journal of Hydrology 619, 129354"
+doi = "10.1016/j.jhydrol.2023.129354"
+note = "An LSTM-based network with mass conservation in its architecture, trained on a solute transport model's output for salt in Belgium's navigable waterways; more accurate under new conditions than reference networks (abstract). Why the emulator's conservation is in its form (#193)."
+checked = "Crossref record and abstract (OpenAlex), 1 Dec 2026"
+
+[qi2022]
+authors = "Qi, S., He, M., Bai, Z., Ding, Z., Sandhu, P., Zhou, Y., Namadi, P., Tom, B., Hoang, R., and Anderson, J."
+year = 2022
+title = "Multi-location emulation of a process-based salinity model using machine learning"
+kind = "paper"
+in = "Water 14(13), 2030"
+doi = "10.3390/w14132030"
+note = "DWR's networks (MLP, LSTM, GRU, ResNet) emulating DSM2's EC at 28 Delta stations over 1990-2019, from the Sacramento and eastern inflow, the San Joaquin, exports, the Cross Channel gate, consumptive use, Martinez stage and the two rivers' salinity, over a 118-day memory (section 2.2); bias under 4%. The archive such a network needs (#193)."
+checked = "Article read (open access), 1 Dec 2026"
+[lai2021assim]
+authors = "Lai, Z., Gan, J., Liu, Y., Liu, H., Xie, J., and Zhu, J."
+year = 2021
+title = "Assimilating In Situ and Remote Sensing Observations in a Highly Variable Estuary-Shelf Model"
+kind = "paper"
+in = "Journal of Atmospheric and Oceanic Technology 38(3), 459-479"
+doi = "10.1175/JTECH-D-20-0084.1"
+note = "Assimilating gauges and remote sensing into an estuary-shelf model: the case for starting the salinity forecast from the gauges (#192). Issue #192 gave its year as 2020; Crossref's record says 2021."
+checked = "Crossref record of the DOI, 1 Dec 2026"
+
+[matsuzaki2022]
+authors = "Matsuzaki, Y., and Inoue, T."
+year = 2022
+title = "Perturbation of Boundary Conditions to Create Appropriate Ensembles for Regional Data Assimilation in Coastal Estuary Modeling"
+kind = "paper"
+in = "Journal of Geophysical Research: Oceans 127(4), e2021JC017911"
+doi = "10.1029/2021JC017911"
+note = "Perturbing the boundary conditions to keep an ensemble spread for data assimilation in a coastal estuary: the step after fixed-covariance optimal interpolation (#192)."
+checked = "Crossref record of the DOI, 1 Dec 2026"

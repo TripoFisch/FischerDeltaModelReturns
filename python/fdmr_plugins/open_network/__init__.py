@@ -12,7 +12,9 @@ datum, times in seconds since 1970 UTC, the network and run of
 
 - **Channels**: each built channel, its length and its section at every
   computational point, joined at its two junctions, with the network's
-  Manning's n.
+  Manning's n, or a channel's own where the region gives one (its
+  parts.toml, or a block carved out of the network: `fdmr_plugins.carve`,
+  #178), as its dispersion factor for the salt.
 - **Junctions**: a `stage` junction's level is set from its station's
   measured level (its forecast after the last reading, where it has one); an
   `inflow` junction takes its gauge's discharge (`lag_h` later, for a gauge
@@ -91,6 +93,7 @@ class Driven:
     notes: list[str] = field(default_factory=list)
     series: dict = field(default_factory=dict)  # every series read, by (site, quantity): (times, values)
     intakes: dict = field(default_factory=dict)  # intake id -> (channel, point index)
+    dispersion_factor: list = field(default_factory=list)  # each channel's, times the network's dispersion length (#178)
 
     @property
     def first_gate(self) -> int:
@@ -148,13 +151,21 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
     n = float(manning if manning is not None else net_cfg["manning"])
     junctions = [j["id"] for j in cfg["junctions"]]
     node = {j: k for k, j in enumerate(junctions)}
+    # Channels with values of their own (#178): the region's parts.toml and its carved blocks.
+    from fdmr_plugins import carve
+
+    reach = carve.reach_of_network(region_dir, name)
+    own = carve.channel_values(region_dir, reach) if reach else {}
     channels = []
     for c in built["channels"]:
         secs = [(s["z"], s["w"], s["p"]) for s in c["sections"]]
-        channels.append((node[c["from"]], node[c["to"]], float(c["length_m"]), n, secs))
+        channels.append((node[c["from"]], node[c["to"]], float(c["length_m"]), float(own.get(c["id"], {}).get("manning", n)), secs))
     times = start + dt * np.arange(steps + 1, dtype=np.int64)
     read: dict = {}
     notes: list[str] = []
+    for cid, v in own.items():
+        notes.append(f"channel {cid}: its own " + ", ".join(f"{k} {x:g}" for k, x in sorted(v.items()))
+                     + " (#178: the region's parts.toml or a block carved out of the network)")
 
     def get(src: dict, quantity: str) -> np.ndarray:
         lag = int(src.get("lag_h", 0) * 3600)  # a gauge upstream: its readings arrive this much later
@@ -218,7 +229,8 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
     for s in cfg.get("stations", []):
         stations[s["site"]] = place(built["channels"], s)
     intakes = {i["id"]: place(built["channels"], {**i, "site": i["id"]}) for i in cfg.get("intakes", [])}
-    return Driven(net, run, gates, stations, built["datum"], notes, read, intakes)
+    return Driven(net, run, gates, stations, built["datum"], notes, read, intakes,
+                  [float(own.get(c["id"], {}).get("dispersion_factor", 1.0)) for c in built["channels"]])
 
 
 def place(channels: list[dict], station: dict) -> tuple[int, int]:

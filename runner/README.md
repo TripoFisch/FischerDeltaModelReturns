@@ -59,20 +59,37 @@ page is the order to do it in. Commands run as the `fdmr` user unless marked
 
 Each region runs its own cycles at its own times, staggered so that one
 region's long cycle never holds another's back (1 Dec 2026). A region's
-`region.toml` `[schedule]` says when, in UTC (`fdmr_runner.schedule`);
+`region.toml` `[schedule]` says when, in UTC, or in the region's own hours
+with `local = true` (`fdmr_runner.schedule`);
 `runner/schedule/install.sh` checks that no two regions start within 5
 minutes of each other and writes one timer per region and kind,
 `fdmr-cycle-<region>-<kind>.timer`, which runs `runner/schedule/cycle.sh
 <kind>:<region>` as the `fdmr` user. `python -m fdmr_runner.schedule table
 regions` prints the timetable. On 1 Dec 2026:
 
-| Region | hourly | delta | nightly |
+| Region | hourly | full | nightly |
 |---|---|---|---|
 | sf-bay-delta | :20, except 00, 06, 12, 18 | 00, 06, 12, 18 at :20 (about 22 min) | 08:05 (00:05 Pacific Standard Time) |
-| rhine-meuse | :50 (about 1.5 min) | none (no DSM2, Bay or coast) | 23:05 (00:05 in Amsterdam, winter) |
+| rhine-meuse | :50 (about 1.5 min) | none (no reach an external model's forecast drives) | 23:05 (00:05 in Amsterdam, winter) |
 | test-colorado | :56 (about 15 s) | none | 07:05 (00:05 in Arizona) |
 
-What each kind of cycle does:
+What a region's cycle runs is built from its reaches (#180):
+`runner/schedule/cycle.sh` takes the lock and runs `fdmr_runner.cycle` for
+each region, which finds each reach's driver (`fdmr_runner.drivers`, by the
+reach's `kind` and its `flow_source`, or its `network`) and runs them in the
+order the region's `[[handoffs]]` pass the water on, each given the
+published output of the reach upstream it needs; among reaches the handoffs
+leave unordered, the quicker first. A driver whose file beside region.toml
+(`dsm2.toml`, `bay.toml`, ...) is missing is left out, said so in the log.
+Each reach's work lives in `/srv/fdmr-data/<reach id>/<region>/` (the open
+networks' in `network/<region>/`). `python -m fdmr_runner.cycle <kind>
+~/fdmr/regions/<id> --plan` prints the steps a cycle would run now and runs
+nothing. A new region whose reaches are of kinds and sources already driven
+needs data files only; a new kind of reach or external model is one entry in
+`fdmr_runner.drivers.DRIVERS`.
+
+What each kind of cycle does (`full` was named `delta` before #180;
+`cycle.sh delta` still runs it):
 
 - **hourly**: fetch the
   gauges and forecasts, then, for a region whose `region.toml` names a
@@ -80,8 +97,8 @@ What each kind of cycle does:
   our own solver on the store's readings (`fdmr_runner.network_run`, stopped
   after 10 minutes), then publish. Virtual gauges' storm inflow
   (`virtual_gauges.toml`, #116, #151) is worked out in the publish.
-- **delta**: the same, and for a region
-  with DSM2 (`regions/<id>/dsm2.toml`) its DSM2 run (HYDRO, then QUAL's
+- **full**: the same, and every reach an external model's forecast drives.
+  For a region with a DSM2 reach (`flow_source = "dsm2"`, `dsm2.toml`) its DSM2 run (HYDRO, then QUAL's
   salinity and temperature and GTM's sediment side by side), the export
   canals and NOAA's Bay forecast (`bay.toml`), then the coast past it,
   NOAA's West Coast forecast joined to the Bay (`coast.toml`, #113: about
@@ -93,7 +110,8 @@ What each kind of cycle does:
   fit starts once 28 days are in): `nice ~/venv/bin/python -m fdmr_runner.coast ~/fdmr/regions/<id>
   /srv/fdmr-data/coast/<id> --archive` (no `--publish`). Then the shadow: our own
   solver beside HYDRO, with QUAL on its flows (`fdmr_runner.shadow`, #120).
-  HYDRO stays the published model: `dsm2.toml` `flows = "hydro"`. Setting it
+  HYDRO stays the published model: the reach's `flows = "external"` in
+  region.toml (#180; before it `dsm2.toml`'s `flows = "hydro"`). Setting it
   to `"ours"` publishes our solver's flows from DWR's own inputs, through the
   DSM2 driver (#126), with HYDRO run over the first day only for the
   tidefile layout QUAL and GTM read; it is left off until Old and Middle
@@ -129,7 +147,9 @@ cycle that runs long makes the next wait its turn (for at most 25 minutes)
 rather than run beside it. Each step's time and peak memory go into
 `store/cycle-steps-<region>.json`, and each run's outcome into
 `publish/cycle-runs.json`, keyed `<kind>:<region>`, for check.html.
-`cycle.sh <kind>` on its own, by hand, still runs every region in turn.
+`cycle.sh <kind>` on its own, by hand, runs every region with a `[schedule]`
+in turn (`python -m fdmr_runner.schedule regions regions`), or those in
+`FDMR_REGIONS`.
 
 **Memory and disk.** The container's `/tmp` is in its memory (within its 12 GB),
 so nothing large goes there. DSM2's temporary files are on disk, and trial
@@ -188,6 +208,55 @@ and compare its share with the host's own (`top` on the Proxmox host at the
 same moment). If it reads only the container, the spare-time runs start
 whenever the container is quiet; set `[spare] enabled = false` until a host
 reading is wired in.
+
+## The what-ifs' emulator (#193)
+
+The editor's "Quick look" answers a what-if in seconds with an emulator of
+the Delta's salinity (`fdmr_runner.emulator`, `regions/<id>/emulator.toml`),
+trained only on the model's own DSM2 runs: the live and hindcast runs kept
+in `/srv/fdmr-data/delta/<id>/runs` and `/srv/fdmr-data/hindcast/<id>/delta/runs`,
+and the experiments' run folders. It is served by the what-ifs' endpoint
+(`POST /runner/whatif/quick/<region>`, the owner's key), which reads the
+newest Delta run once (a few tens of seconds) and keeps its daily forcing in
+`/srv/fdmr-data/emulator/<id>/baselines/`. Nothing is queued or run.
+
+Training is by hand, as a job: three steps, one after another, each at the
+lowest priority, single-threaded and capped. The build reads the run
+folders' tidefiles and QUAL output a block at a time (under 0.5 GB of
+memory; bounded by reading, tens of minutes for a dozen runs); training and
+the hold-out check fit six numbers per station by least squares (minutes).
+A run folder that has gone (a cycle prunes its runs) is left out and said
+so. As **root** inside the runner:
+
+```sh
+J="--uid=fdmr --gid=fdmr --nice=19 -p MemoryMax=1500M -p MemoryHigh=1200M -p CPUWeight=10 -p IOWeight=10
+   --setenv=FDMR_DATA=/srv/fdmr-data --setenv=OMP_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1
+   --working-directory=/home/fdmr/fdmr/python"
+E="/home/fdmr/venv/bin/python -m fdmr_runner.emulator"
+R=/home/fdmr/fdmr/regions/sf-bay-delta
+O=/srv/fdmr-data/emulator/sf-bay-delta
+systemd-run --wait --unit=fdmr-emulator-build -p RuntimeMaxSec=7200 $J /bin/sh -c "$E build $R $O \
+  /srv/fdmr-data/delta/sf-bay-delta/runs/* /srv/fdmr-data/hindcast/sf-bay-delta/delta/runs/* \
+  /srv/fdmr-data/scratch/exp44/false-river-barrier-2015 /srv/fdmr-data/scratch/exp44/false-river-barrier-2021 \
+  /srv/fdmr-data/scratch/exp44/suisun-gates-2018 /srv/fdmr-data/scratch/exp44/suisun-gates-2023"
+systemd-run --wait --unit=fdmr-emulator-train -p RuntimeMaxSec=3600 $J $E train $R $O
+systemd-run --wait --unit=fdmr-emulator-evaluate -p RuntimeMaxSec=3600 $J $E evaluate $R $O \
+  --publish /srv/fdmr-data/publish/sf-bay-delta/validation
+journalctl -u fdmr-emulator-build -u fdmr-emulator-train -u fdmr-emulator-evaluate --no-pager | tail -60
+```
+
+The build prints each run's days and hold-out group (the year of its middle
+day: 2015, 2018, 2021, 2023 and 2026 here); `training.json`, `model.json`
+and `skill.json` are written to the emulator's folder, and the skill to the
+validation page (`validation/emulator.json`). Train again when the archive
+has grown (more experiments, or our own solver's runs once it is the
+backbone, #179). A trial quick look by hand, without the endpoint:
+
+```sh
+echo '{"changes": [{"flow": "north", "add_m3s": 200, "from": "2026-12-03T00:00Z"}]}' > /tmp/w.json
+cd ~/fdmr/python && FDMR_DATA=/srv/fdmr-data nice ~/venv/bin/python -m fdmr_runner.emulator predict \
+  ~/fdmr/regions/sf-bay-delta /srv/fdmr-data/emulator/sf-bay-delta /tmp/w.json --runs /srv/fdmr-data/delta/sf-bay-delta/runs
+```
 
 ## Every update
 
