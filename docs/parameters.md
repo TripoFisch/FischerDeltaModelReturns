@@ -4,6 +4,90 @@ Every number the model is set with: in each region's settings and among the mode
 
 ## Region columbia
 
+### flood_stages.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`gauges[1]`** | | Columbia River at Longview: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [38](../regions/columbia/flood_stages.toml#L38) | `gauges[1]`<br>`stage_ft.action` | `12.0` |  |
+| [38](../regions/columbia/flood_stages.toml#L38) | `gauges[1]`<br>`stage_ft.minor` | `13.5` |  |
+| [38](../regions/columbia/flood_stages.toml#L38) | `gauges[1]`<br>`stage_ft.moderate` | `15.0` |  |
+| [38](../regions/columbia/flood_stages.toml#L38) | `gauges[1]`<br>`stage_ft.major` | `18.0` |  |
+| [40](../regions/columbia/flood_stages.toml#L40) | `gauges[1]`<br>`zero_ft` | `-0.34` |  |
+| [41](../regions/columbia/flood_stages.toml#L41) | `gauges[1]`<br>`navd88_m` | `0.865` |  |
+| [42](../regions/columbia/flood_stages.toml#L42) | `gauges[1]`<br>`highest_crest_ft` | `24.0` |  |
+| [43](../regions/columbia/flood_stages.toml#L43) | `gauges[1]`<br>`datum_check.tidal.mean_m` | `0.373` |  |
+| [43](../regions/columbia/flood_stages.toml#L43) | `gauges[1]`<br>`datum_check.tidal.rms_m` | `0.491` |  |
+| [43](../regions/columbia/flood_stages.toml#L43) | `gauges[1]`<br>`datum_check.tidal.steps` | `667` |  |
+| | **`gauges[2]`** | | Willamette River above Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [55](../regions/columbia/flood_stages.toml#L55) | `gauges[2]`<br>`stage_ft.action` | `62.0` |  |
+| [55](../regions/columbia/flood_stages.toml#L55) | `gauges[2]`<br>`stage_ft.minor` | `64.0` |  |
+| [55](../regions/columbia/flood_stages.toml#L55) | `gauges[2]`<br>`stage_ft.moderate` | `65.0` |  |
+| [55](../regions/columbia/flood_stages.toml#L55) | `gauges[2]`<br>`stage_ft.major` | `67.0` |  |
+| [57](../regions/columbia/flood_stages.toml#L57) | `gauges[2]`<br>`zero_ft` | `3.58` |  |
+| [58](../regions/columbia/flood_stages.toml#L58) | `gauges[2]`<br>`navd88_m` | `1.091` |  |
+| [59](../regions/columbia/flood_stages.toml#L59) | `gauges[2]`<br>`highest_crest_ft` | `71.3` |  |
+| [60](../regions/columbia/flood_stages.toml#L60) | `gauges[2]`<br>`rating` | `[[59.88, 89262.9], [60.81, 108364.3], [61.73, 129524.2], [62.65, 152742.4], [63.58, 178019.2], [64.5, 205354.3], [65.43, 234747.9], [66.35, 266200.0], [67.27, 299710.5], [68.2, 335279.4], [69.12, 372906.8], [70.05, 412592.7], [70.97, 454336.9], [71.89, 498139.7], [72.82, 544000.9], [73.74, 591920.5], [74.67, 641898.5], [75.59, 693935.1], [76.51, 748030.0], [77.44, 804183.4]]` |  |
+| [61](../regions/columbia/flood_stages.toml#L61) | `gauges[2]`<br>`rating_check.willamette.rated_mean_m3s` | `994.8` |  |
+| [61](../regions/columbia/flood_stages.toml#L61) | `gauges[2]`<br>`rating_check.willamette.model_mean_m3s` | `365.7` |  |
+| [61](../regions/columbia/flood_stages.toml#L61) | `gauges[2]`<br>`rating_check.willamette.ratio` | `2.721` |  |
+| [61](../regions/columbia/flood_stages.toml#L61) | `gauges[2]`<br>`rating_check.willamette.steps` | `1438` |  |
+| | **`gauges[3]`** | | Willamette River below Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [73](../regions/columbia/flood_stages.toml#L73) | `gauges[3]`<br>`stage_ft.action` | `25.0` |  |
+| [73](../regions/columbia/flood_stages.toml#L73) | `gauges[3]`<br>`stage_ft.minor` | `27.0` |  |
+| [73](../regions/columbia/flood_stages.toml#L73) | `gauges[3]`<br>`stage_ft.moderate` | `35.0` |  |
+| [73](../regions/columbia/flood_stages.toml#L73) | `gauges[3]`<br>`stage_ft.major` | `40.0` |  |
+| [75](../regions/columbia/flood_stages.toml#L75) | `gauges[3]`<br>`zero_ft` | `0.0` |  |
+| [76](../regions/columbia/flood_stages.toml#L76) | `gauges[3]`<br>`navd88_m` | `1.059` |  |
+| [77](../regions/columbia/flood_stages.toml#L77) | `gauges[3]`<br>`highest_crest_ft` | `50.5` |  |
+| [78](../regions/columbia/flood_stages.toml#L78) | `gauges[3]`<br>`datum_check.tidal.mean_m` | `-0.263` |  |
+| [78](../regions/columbia/flood_stages.toml#L78) | `gauges[3]`<br>`datum_check.tidal.rms_m` | `0.406` |  |
+| [78](../regions/columbia/flood_stages.toml#L78) | `gauges[3]`<br>`datum_check.tidal.steps` | `1333` |  |
+| | **`gauges[4]`** | | Willamette River at Portland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [90](../regions/columbia/flood_stages.toml#L90) | `gauges[4]`<br>`stage_ft.action` | `17.0` |  |
+| [90](../regions/columbia/flood_stages.toml#L90) | `gauges[4]`<br>`stage_ft.minor` | `18.0` |  |
+| [90](../regions/columbia/flood_stages.toml#L90) | `gauges[4]`<br>`stage_ft.moderate` | `24.0` |  |
+| [90](../regions/columbia/flood_stages.toml#L90) | `gauges[4]`<br>`stage_ft.major` | `28.0` |  |
+| [92](../regions/columbia/flood_stages.toml#L92) | `gauges[4]`<br>`zero_ft` | `1.55` |  |
+| [93](../regions/columbia/flood_stages.toml#L93) | `gauges[4]`<br>`navd88_m` | `1.529` |  |
+| [94](../regions/columbia/flood_stages.toml#L94) | `gauges[4]`<br>`highest_crest_ft` | `33.0` |  |
+| [95](../regions/columbia/flood_stages.toml#L95) | `gauges[4]`<br>`datum_check.tidal.mean_m` | `-0.433` |  |
+| [95](../regions/columbia/flood_stages.toml#L95) | `gauges[4]`<br>`datum_check.tidal.rms_m` | `0.531` |  |
+| [95](../regions/columbia/flood_stages.toml#L95) | `gauges[4]`<br>`datum_check.tidal.steps` | `1338` |  |
+| | **`gauges[5]`** | | Columbia River at St. Helens: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [107](../regions/columbia/flood_stages.toml#L107) | `gauges[5]`<br>`stage_ft.action` | `14.5` |  |
+| [107](../regions/columbia/flood_stages.toml#L107) | `gauges[5]`<br>`stage_ft.minor` | `15.5` |  |
+| [107](../regions/columbia/flood_stages.toml#L107) | `gauges[5]`<br>`stage_ft.moderate` | `18.0` |  |
+| [107](../regions/columbia/flood_stages.toml#L107) | `gauges[5]`<br>`stage_ft.major` | `21.0` |  |
+| [109](../regions/columbia/flood_stages.toml#L109) | `gauges[5]`<br>`zero_ft` | `0.89` |  |
+| [110](../regions/columbia/flood_stages.toml#L110) | `gauges[5]`<br>`navd88_m` | `1.269` |  |
+| [111](../regions/columbia/flood_stages.toml#L111) | `gauges[5]`<br>`highest_crest_ft` | `27.1` |  |
+| [112](../regions/columbia/flood_stages.toml#L112) | `gauges[5]`<br>`datum_check.tidal.mean_m` | `-0.511` |  |
+| [112](../regions/columbia/flood_stages.toml#L112) | `gauges[5]`<br>`datum_check.tidal.rms_m` | `0.591` |  |
+| [112](../regions/columbia/flood_stages.toml#L112) | `gauges[5]`<br>`datum_check.tidal.steps` | `667` |  |
+| | **`gauges[6]`** | | Columbia River at Vancouver: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [124](../regions/columbia/flood_stages.toml#L124) | `gauges[6]`<br>`stage_ft.action` | `15.0` |  |
+| [124](../regions/columbia/flood_stages.toml#L124) | `gauges[6]`<br>`stage_ft.minor` | `16.0` |  |
+| [124](../regions/columbia/flood_stages.toml#L124) | `gauges[6]`<br>`stage_ft.moderate` | `20.0` |  |
+| [124](../regions/columbia/flood_stages.toml#L124) | `gauges[6]`<br>`stage_ft.major` | `25.0` |  |
+| [126](../regions/columbia/flood_stages.toml#L126) | `gauges[6]`<br>`zero_ft` | `1.82` |  |
+| [127](../regions/columbia/flood_stages.toml#L127) | `gauges[6]`<br>`navd88_m` | `1.609` |  |
+| [128](../regions/columbia/flood_stages.toml#L128) | `gauges[6]`<br>`highest_crest_ft` | `33.6` |  |
+| [129](../regions/columbia/flood_stages.toml#L129) | `gauges[6]`<br>`datum_check.tidal.mean_m` | `-0.624` |  |
+| [129](../regions/columbia/flood_stages.toml#L129) | `gauges[6]`<br>`datum_check.tidal.rms_m` | `0.69` |  |
+| [129](../regions/columbia/flood_stages.toml#L129) | `gauges[6]`<br>`datum_check.tidal.steps` | `667` |  |
+| | **`gauges[7]`** | | Columbia River at Wauna: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS ([nwps](references.md#nwps); `url`), read 2026-12-01. The checks against the model: flood_build's datum_check and rating_check. |
+| [141](../regions/columbia/flood_stages.toml#L141) | `gauges[7]`<br>`stage_ft.action` | `11.5` |  |
+| [141](../regions/columbia/flood_stages.toml#L141) | `gauges[7]`<br>`stage_ft.minor` | `12.0` |  |
+| [141](../regions/columbia/flood_stages.toml#L141) | `gauges[7]`<br>`stage_ft.moderate` | `12.5` |  |
+| [141](../regions/columbia/flood_stages.toml#L141) | `gauges[7]`<br>`stage_ft.major` | `13.0` |  |
+| [143](../regions/columbia/flood_stages.toml#L143) | `gauges[7]`<br>`zero_ft` | `-1.8` |  |
+| [144](../regions/columbia/flood_stages.toml#L144) | `gauges[7]`<br>`navd88_m` | `0.444` |  |
+| [145](../regions/columbia/flood_stages.toml#L145) | `gauges[7]`<br>`highest_crest_ft` | `12.67` |  |
+| [146](../regions/columbia/flood_stages.toml#L146) | `gauges[7]`<br>`datum_check.tidal.mean_m` | `0.051` |  |
+| [146](../regions/columbia/flood_stages.toml#L146) | `gauges[7]`<br>`datum_check.tidal.rms_m` | `0.337` |  |
+| [146](../regions/columbia/flood_stages.toml#L146) | `gauges[7]`<br>`datum_check.tidal.steps` | `667` |  |
+
 ### region.toml
 
 | Where | Setting | Value | Note and source |
@@ -11,9 +95,17 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`reaches[1]`** | | ---- The river reach. The Willamette from Salem (USGS 14191000) to Willamette Falls, above the reach of the tide; routed from Salem's flow with the gauged tributaries between (geometry from the USGS's river network, NLDI, as the Bay-Delta's rivers). The falls' pool reaches up past Newberg at low flow, so speeds there run high, as the Rhine's weir pools do. Its water enters the tidal network at the falls (the handoff below). The Yamhill's north fork and the smaller creeks are ungauged and left out. |
 | [59](../regions/columbia/region.toml#L59) | `reaches[1]`<br>`certainty.solid_days` | `1` | certainty 1 for a day: no river forecast is read here yet (the release held past its last reading); then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
 | [59](../regions/columbia/region.toml#L59) | `reaches[1]`<br>`certainty.floor` | `0.2` | certainty 1 for a day: no river forecast is read here yet (the release held past its last reading); then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
-| | **`reaches[2]`** | | ---- The tidal water (#194): the Columbia from Bonneville Dam to the sea, the Willamette from its falls, and Multnomah Channel, as one network on our own solver (tidal.toml), run every cycle by fdmr_runner.network_run. Flow only in stage 1: no live salinity is measured anywhere in the estuary (docs/regions/columbia.md). |
+| | **`reaches[2]`** | | ---- The tidal water (#194): the Columbia from Bonneville Dam to the sea, the Willamette from its falls, and Multnomah Channel, as one network on our own solver (tidal.toml), run every cycle by fdmr_runner.network_run. Flow only: no live salinity is measured anywhere in the estuary (docs/regions/columbia.md; #216). |
 | [70](../regions/columbia/region.toml#L70) | `reaches[2]`<br>`certainty.solid_days` | `2` | certainty 1 for two days, where the run stops (fdmr_runner.network_run AHEAD_S): past the last reading the sea is the tide prediction moved by the day before's residual, the rivers held; set by hand (specification 8.2) |
 | [70](../regions/columbia/region.toml#L70) | `reaches[2]`<br>`certainty.floor` | `0.2` | certainty 1 for two days, where the run stops (fdmr_runner.network_run AHEAD_S): past the last reading the sea is the tide prediction moved by the day before's residual, the rivers held; set by hand (specification 8.2) |
+| | **`stations[6]`** | | NOAA's own model of the estuary, SSCOFS ([noaa_sscofs](references.md#noaa_sscofs); it replaced CREOFS in September 2024, [noaa_scn24_77](references.md#noaa_scn24_77)), at its stations beside the four above: its nowcast levels, every 6 minutes, from each cycle's station file (fdmr_adapters.noaa_ofs_stations; cycles at 03, 09, 15 and 21 UTC). Its point names and places are its own (read 1 Dec 2026 from sscofs.t03z.20261130.stations.nowcast.nc): asto 147 m, skam 607 m, temc 43 m and sthe 69 m from the CO-OPS station. The network's checks set our solver beside it (tidal.toml [[stations]] `beside`). |
+| [164](../regions/columbia/region.toml#L164) | `stations[6]`<br>`cycles` | `[3, 9, 15, 21]` |  |
+| | **`stations[7]`** | | See the note on `stations[1]`. |
+| [171](../regions/columbia/region.toml#L171) | `stations[7]`<br>`cycles` | `[3, 9, 15, 21]` |  |
+| | **`stations[8]`** | | See the note on `stations[1]`. |
+| [178](../regions/columbia/region.toml#L178) | `stations[8]`<br>`cycles` | `[3, 9, 15, 21]` |  |
+| | **`stations[9]`** | | See the note on `stations[1]`. |
+| [185](../regions/columbia/region.toml#L185) | `stations[9]`<br>`cycles` | `[3, 9, 15, 21]` |  |
 
 ### tidal.toml
 
@@ -26,7 +118,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [39](../regions/columbia/tidal.toml#L39) | `network`<br>`top` | `6.0` | sections' tables run to NAVD88 +6 m (FDMR's choice: above the tide's highest at St Helens in a freshet; each channel may set its own, below) |
 | [40](../regions/columbia/tidal.toml#L40) | `network`<br>`dt_s` | `300` | the solver's time step, s (FDMR's choice, as the Rhine-Meuse's) |
 | [41](../regions/columbia/tidal.toml#L41) | `network`<br>`theta` | `0.6` | the scheme's time weighting, as DWR's HYDRO runs ([dsm2](references.md#dsm2)) |
-| [47](../regions/columbia/tidal.toml#L47) | `network`<br>`manning` | `0.038` | Manning's n, one for every channel: the Rhine-Meuse's (its tidal.toml), carried over unchanged as the held-out test of a value fitted elsewhere (#194: each region the others' test). Kärnä et al. 2015's best bed roughness for this estuary, z0 = 1e-4 m ([karna2015](references.md#karna2015), Table 2), gives about 0.018 by the log law over 10 m of water: the comparison is stage 2's first question. |
+| [47](../regions/columbia/tidal.toml#L47) | `network`<br>`manning` | `0.038` | Manning's n, one for every channel: the Rhine-Meuse's (its tidal.toml), carried over unchanged as the held-out test of a value fitted elsewhere (#194: each region the others' test). Kärnä et al. 2015's best bed roughness for this estuary, z0 = 1e-4 m ([karna2015](references.md#karna2015), Table 2), gives about 0.018 by the log law over 10 m of water. Which value to test here is #201. |
 | | **`channels[1]`** | | Channels: NHD's GNIS names; from the sea up. The estuary's transects reach farther (`half_m`), and the river's water stands higher upstream (`top`). |
 | [122](../regions/columbia/tidal.toml#L122) | `channels[1]`<br>`half_m` | `7000` | Astoria to the Washington shore is about 6.5 km, Grays and Cathlamet Bays wider |
 | [123](../regions/columbia/tidal.toml#L123) | `channels[1]`<br>`top` | `4.0` | above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, [noaa_coops_mdapi](references.md#noaa_coops_mdapi)) |
@@ -134,9 +226,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [350](../regions/rhine-meuse/region.toml#L350) | `gauges[12]`<br>`channel.slope` | `9.35e-06` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
 | [350](../regions/rhine-meuse/region.toml#L350) | `gauges[12]`<br>`channel.chezy` | `41` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
 | | **`schedule`** | | This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from the other regions' since 1 Dec 2026). It has no DSM2, Bay or coast, so an hourly cycle does all its 6-hourly work too (about 1.5 minutes). The nightly runs at 00:05 Amsterdam time in winter (CET; 01:05 in summer). |
-| [626](../regions/rhine-meuse/region.toml#L626) | `schedule`<br>`hourly.minute` | `50` |  |
-| [627](../regions/rhine-meuse/region.toml#L627) | `schedule`<br>`nightly.minute` | `5` |  |
-| [627](../regions/rhine-meuse/region.toml#L627) | `schedule`<br>`nightly.hours` | `[23]` |  |
+| [715](../regions/rhine-meuse/region.toml#L715) | `schedule`<br>`hourly.minute` | `50` |  |
+| [716](../regions/rhine-meuse/region.toml#L716) | `schedule`<br>`nightly.minute` | `5` |  |
+| [716](../regions/rhine-meuse/region.toml#L716) | `schedule`<br>`nightly.hours` | `[23]` |  |
 
 ### sea.toml
 
@@ -153,67 +245,93 @@ Every number the model is set with: in each region's settings and among the mode
 
 | Where | Setting | Value | Note and source |
 | --- | --- | --- | --- |
-| [35](../regions/rhine-meuse/tidal.toml#L35) | `network`<br>`dx_m` | `1500` | computational points at most this far apart (FDMR's choice: 50 or more a tidal wavelength of about 400 km) |
-| [36](../regions/rhine-meuse/tidal.toml#L36) | `network`<br>`half_m` | `700` | a transect reaches this far either side of the line, m: wider than the widest river channel here (FDMR's choice) |
-| [37](../regions/rhine-meuse/tidal.toml#L37) | `network`<br>`step_m` | `20` | sampled every 20 m across (FDMR's choice: a channel 200 m wide has ten samples) |
-| [38](../regions/rhine-meuse/tidal.toml#L38) | `network`<br>`top` | `3.0` | sections' tables run to NAP +3 m, above the highest tides in the window checked (FDMR's choice) |
-| [39](../regions/rhine-meuse/tidal.toml#L39) | `network`<br>`dt_s` | `300` | the solver's time step, s (FDMR's choice) |
-| [40](../regions/rhine-meuse/tidal.toml#L40) | `network`<br>`theta` | `0.6` | the scheme's time weighting, as DWR's HYDRO runs ([dsm2](references.md#dsm2)) |
-| [52](../regions/rhine-meuse/tidal.toml#L52) | `network`<br>`manning` | `0.026` | Manning's n, one for every channel: empirical, fitted to the tide measured at the stations below (the RMSE with each station's mean removed, the median over the stations, the mean over three fortnights: 21 Feb, 16 May and 30 Oct 2026, Lobith's median 4655, 1318 and 648 m3/s; n tried 0.020-0.038), and judged on three other fortnights, held out (7 Mar, 5 Sep and 13 Nov 2026; tools/validation/rhine_meuse_tidal), the stations marked held_out never used. 0.026 and 0.028 fit alike (0.0547 and 0.0550 m), within the usual 0.020-0.026 for these channels at its low end. Until 1 Dec 2026 it was 0.038, fitted on one fortnight to the network without the storage and the Hartelkanaal (#153): weakly held, the tide's RMSE 0.062-0.067 m for n from 0.026 to 0.038. |
+| [38](../regions/rhine-meuse/tidal.toml#L38) | `network`<br>`dx_m` | `1500` | computational points at most this far apart (FDMR's choice: 50 or more a tidal wavelength of about 400 km) |
+| [39](../regions/rhine-meuse/tidal.toml#L39) | `network`<br>`half_m` | `700` | a transect reaches this far either side of the line, m: wider than the widest river channel here (FDMR's choice) |
+| [40](../regions/rhine-meuse/tidal.toml#L40) | `network`<br>`step_m` | `20` | sampled every 20 m across (FDMR's choice: a channel 200 m wide has ten samples) |
+| [41](../regions/rhine-meuse/tidal.toml#L41) | `network`<br>`top` | `3.0` | sections' tables run to NAP +3 m, above the highest tides in the window checked (FDMR's choice) |
+| [42](../regions/rhine-meuse/tidal.toml#L42) | `network`<br>`dt_s` | `300` | the solver's time step, s (FDMR's choice) |
+| [43](../regions/rhine-meuse/tidal.toml#L43) | `network`<br>`theta` | `0.6` | the scheme's time weighting, as DWR's HYDRO runs ([dsm2](references.md#dsm2)) |
+| [55](../regions/rhine-meuse/tidal.toml#L55) | `network`<br>`manning` | `0.026` | Manning's n, one for every channel: empirical, fitted to the tide measured at the stations below (the RMSE with each station's mean removed, the median over the stations, the mean over three fortnights: 21 Feb, 16 May and 30 Oct 2026, Lobith's median 4655, 1318 and 648 m3/s; n tried 0.020-0.038), and judged on three other fortnights, held out (7 Mar, 5 Sep and 13 Nov 2026; tools/validation/rhine_meuse_tidal), the stations marked held_out never used. 0.026 and 0.028 fit alike (0.0547 and 0.0550 m), within the usual 0.020-0.026 for these channels at its low end. Until 1 Dec 2026 it was 0.038, fitted on one fortnight to the network without the storage and the Hartelkanaal (#153): weakly held, the tide's RMSE 0.062-0.067 m for n from 0.026 to 0.038. |
 | | **`salt`** | | Chloride on the network's own water (fdmr_plugins.open_network.salt, the transport block of #124). The sea's: Hoek van Holland's measured chloride, the mean over its sensors' depths (2.5, 4.5 and 9 m down), at both the Nieuwe Waterweg's mouth, at the Hartelkanaal's sea end on the Beerkanaal, and outside the Haringvliet sluices (no station outside the sluices gave readings in Nov 2026). The rivers': 107 mg/L, Kinderdijk's 5th percentile over 30 Oct-13 Nov 2026, the river's own water there between the salt's pulses (Rijkswaterstaat measures no live chloride upstream). One dispersion length for every channel: empirical, fitted on the training fortnights' chloride and checked on the held-out ones (tools/validation/rhine_meuse_tidal); 3 km until 1 Dec 2026, fitted on one fortnight to the network before #153. |
-| [66](../regions/rhine-meuse/tidal.toml#L66) | `salt`<br>`cell_m` | `500` |  |
-| [67](../regions/rhine-meuse/tidal.toml#L67) | `salt`<br>`dispersion_m` | `2000` | fitted: of 1, 2, 3 and 5 km, the lowest mean over the training fortnights of their median RMSE of chloride |
-| [69](../regions/rhine-meuse/tidal.toml#L69) | `salt`<br>`rivers.hagestein.value` | `107` |  |
-| [69](../regions/rhine-meuse/tidal.toml#L69) | `salt`<br>`rivers.gorinchem.value` | `107` |  |
-| [69](../regions/rhine-meuse/tidal.toml#L69) | `salt`<br>`rivers.heusden.value` | `107` |  |
+| [69](../regions/rhine-meuse/tidal.toml#L69) | `salt`<br>`cell_m` | `500` |  |
+| [70](../regions/rhine-meuse/tidal.toml#L70) | `salt`<br>`dispersion_m` | `2000` | fitted: of 1, 2, 3 and 5 km, the lowest mean over the training fortnights of their median RMSE of chloride |
+| [72](../regions/rhine-meuse/tidal.toml#L72) | `salt`<br>`rivers.hagestein.value` | `107` |  |
+| [72](../regions/rhine-meuse/tidal.toml#L72) | `salt`<br>`rivers.gorinchem.value` | `107` |  |
+| [72](../regions/rhine-meuse/tidal.toml#L72) | `salt`<br>`rivers.heusden.value` | `107` |  |
 | | **`junctions[9]`** | | See the note on `junctions[1]`. |
-| [125](../regions/rhine-meuse/tidal.toml#L125) | `junctions[9]`<br>`inflow.lag_h` | `27` | The Waal's discharge at Millingen, 27 h later: its travel time to Gorinchem, from the lag of Tiel's flow behind Millingen's (12-18 h over 46.5 km, the best correlation of their 6-hour changes over Jan-Oct 2026, Rijkswaterstaat's readings) scaled to the 83.4 km to Gorinchem. Tiel's own discharge was out for 8 days in Nov 2026; Millingen's is the Waal reach's release. |
+| [128](../regions/rhine-meuse/tidal.toml#L128) | `junctions[9]`<br>`inflow.lag_h` | `27` | The Waal's discharge at Millingen, 27 h later: its travel time to Gorinchem, from the lag of Tiel's flow behind Millingen's (12-18 h over 46.5 km, the best correlation of their 6-hour changes over Jan-Oct 2026, Rijkswaterstaat's readings) scaled to the 83.4 km to Gorinchem. Tiel's own discharge was out for 8 days in Nov 2026; Millingen's is the Waal reach's release. |
+| | **`junctions[15]`** | | See the note on `junctions[1]`. |
+| [165](../regions/rhine-meuse/tidal.toml#L165) | `junctions[15]`<br>`inflow[1].scale` | `-1` | The Volkerak's water, let out of the Hollandsch Diep through the Volkeraksluizen at Willemstad, 2 km south: Rijkswaterstaat's measured discharge through its two openings (#195; until 1 Dec 2026 left out, as LPH'84's 50 m3/s). The Volkerak itself is not modelled: none of its levels gives readings (Dinteloord, checked 1 Dec 2026). |
+| [165](../regions/rhine-meuse/tidal.toml#L165) | `junctions[15]`<br>`inflow[2].scale` | `-1` | The Volkerak's water, let out of the Hollandsch Diep through the Volkeraksluizen at Willemstad, 2 km south: Rijkswaterstaat's measured discharge through its two openings (#195; until 1 Dec 2026 left out, as LPH'84's 50 m3/s). The Volkerak itself is not modelled: none of its levels gives readings (Dinteloord, checked 1 Dec 2026). |
 | | **`channels[10]`** | | Surveyed in strips by Rijkswaterstaat (1 Dec 2026), one transect with a hole of about 180 m down its middle, joined by gap_m. The canal and the Hollandsche IJssel are narrower than the default transect: theirs reach 250 and 150 m either side, so as not to reach the wide water they join. |
-| [276](../regions/rhine-meuse/tidal.toml#L276) | `channels[10]`<br>`gap_m` | `200` |  |
-| [277](../regions/rhine-meuse/tidal.toml#L277) | `channels[10]`<br>`half_m` | `250` |  |
-| [278](../regions/rhine-meuse/tidal.toml#L278) | `channels[10]`<br>`step_m` | `10` |  |
+| [285](../regions/rhine-meuse/tidal.toml#L285) | `channels[10]`<br>`gap_m` | `200` |  |
+| [286](../regions/rhine-meuse/tidal.toml#L286) | `channels[10]`<br>`half_m` | `250` |  |
+| [287](../regions/rhine-meuse/tidal.toml#L287) | `channels[10]`<br>`step_m` | `10` |  |
 | | **`channels[11]`** | | See the note on `channels[1]`. |
-| [286](../regions/rhine-meuse/tidal.toml#L286) | `channels[11]`<br>`half_m` | `150` |  |
-| [287](../regions/rhine-meuse/tidal.toml#L287) | `channels[11]`<br>`step_m` | `10` |  |
+| [295](../regions/rhine-meuse/tidal.toml#L295) | `channels[11]`<br>`half_m` | `150` |  |
+| [296](../regions/rhine-meuse/tidal.toml#L296) | `channels[11]`<br>`step_m` | `10` |  |
 | | **`channels[19]`** | | See the note on `channels[1]`. |
-| [336](../regions/rhine-meuse/tidal.toml#L336) | `channels[19]`<br>`half_m` | `1500` |  |
-| [337](../regions/rhine-meuse/tidal.toml#L337) | `channels[19]`<br>`step_m` | `50` |  |
+| [345](../regions/rhine-meuse/tidal.toml#L345) | `channels[19]`<br>`half_m` | `1500` |  |
+| [346](../regions/rhine-meuse/tidal.toml#L346) | `channels[19]`<br>`step_m` | `50` |  |
 | | **`channels[20]`** | | See the note on `channels[1]`. |
-| [344](../regions/rhine-meuse/tidal.toml#L344) | `channels[20]`<br>`half_m` | `1500` |  |
-| [345](../regions/rhine-meuse/tidal.toml#L345) | `channels[20]`<br>`step_m` | `50` |  |
+| [353](../regions/rhine-meuse/tidal.toml#L353) | `channels[20]`<br>`half_m` | `1500` |  |
+| [354](../regions/rhine-meuse/tidal.toml#L354) | `channels[20]`<br>`step_m` | `50` |  |
 | | **`channels[22]`** | | The Haringvliet runs either side of the island of Tiengemeten: two channels. |
-| [360](../regions/rhine-meuse/tidal.toml#L360) | `channels[22]`<br>`half_m` | `2500` |  |
-| [361](../regions/rhine-meuse/tidal.toml#L361) | `channels[22]`<br>`step_m` | `50` |  |
+| [369](../regions/rhine-meuse/tidal.toml#L369) | `channels[22]`<br>`half_m` | `2500` |  |
+| [370](../regions/rhine-meuse/tidal.toml#L370) | `channels[22]`<br>`step_m` | `50` |  |
 | | **`channels[23]`** | | See the note on `channels[1]`. |
-| [368](../regions/rhine-meuse/tidal.toml#L368) | `channels[23]`<br>`half_m` | `2500` |  |
-| [369](../regions/rhine-meuse/tidal.toml#L369) | `channels[23]`<br>`step_m` | `50` |  |
+| [377](../regions/rhine-meuse/tidal.toml#L377) | `channels[23]`<br>`half_m` | `2500` |  |
+| [378](../regions/rhine-meuse/tidal.toml#L378) | `channels[23]`<br>`step_m` | `50` |  |
 | | **`channels[24]`** | | See the note on `channels[1]`. |
-| [376](../regions/rhine-meuse/tidal.toml#L376) | `channels[24]`<br>`half_m` | `2500` |  |
-| [377](../regions/rhine-meuse/tidal.toml#L377) | `channels[24]`<br>`step_m` | `50` |  |
+| [385](../regions/rhine-meuse/tidal.toml#L385) | `channels[24]`<br>`half_m` | `2500` |  |
+| [386](../regions/rhine-meuse/tidal.toml#L386) | `channels[24]`<br>`step_m` | `50` |  |
 | | **`channels[25]`** | | See the note on `channels[1]`. |
-| [384](../regions/rhine-meuse/tidal.toml#L384) | `channels[25]`<br>`half_m` | `2500` |  |
-| [385](../regions/rhine-meuse/tidal.toml#L385) | `channels[25]`<br>`step_m` | `50` |  |
+| [393](../regions/rhine-meuse/tidal.toml#L393) | `channels[25]`<br>`half_m` | `2500` |  |
+| [394](../regions/rhine-meuse/tidal.toml#L394) | `channels[25]`<br>`step_m` | `50` |  |
 | | **`pools[1]`** | | Pools (#153; fdmr_runner.network_build): water beside the channels that stores the tide but carries little through it, each joined to a junction through an opening passing C sqrt(2 g dh) (`opening_m2`, C: the openings' area times their discharge coefficient). Its surface: the area of Kadaster's TOP10NL water polygons ([pdok_top10nl](references.md#pdok_top10nl)) with their centre in its `bbox` (west, south, east, north), of the uses and tide in `water` (TOP10NL's harbour basins reached by the tide, by default), less those in the network's own channels. Taken as standing walls (quays, steep creek banks: the area the same at every level), each holding the tide as one level, a well-mixed water for the salt.  The openings: FDMR's choice, wide enough that the head across one is under a millimetre as the tide fills it (a basin of 5 km2 rising 1.8 m in 6 hours takes about 400 m3/s, which 5000 m2 passes on 0.3 mm). A basin's real mouths are wider than that, or many. |
-| [406](../regions/rhine-meuse/tidal.toml#L406) | `pools[1]`<br>`opening_m2` | `5000` |  |
+| [415](../regions/rhine-meuse/tidal.toml#L415) | `pools[1]`<br>`opening_m2` | `5000` |  |
 | | **`pools[2]`** | | See the note on `pools[1]`. |
-| [412](../regions/rhine-meuse/tidal.toml#L412) | `pools[2]`<br>`opening_m2` | `5000` |  |
+| [421](../regions/rhine-meuse/tidal.toml#L421) | `pools[2]`<br>`opening_m2` | `5000` |  |
 | | **`pools[3]`** | | The Biesbosch's tidal creeks and basins beside the Nieuwe Merwede and the Amer, split at 4.79 E between the Nieuwe Merwede's two ends. |
-| [421](../regions/rhine-meuse/tidal.toml#L421) | `pools[3]`<br>`opening_m2` | `5000` |  |
+| [430](../regions/rhine-meuse/tidal.toml#L430) | `pools[3]`<br>`opening_m2` | `5000` |  |
 | | **`pools[4]`** | | See the note on `pools[1]`. |
-| [428](../regions/rhine-meuse/tidal.toml#L428) | `pools[4]`<br>`opening_m2` | `5000` |  |
-| | **`gates[1]`** | | Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; [dsm2](references.md#dsm2)): each joins two junctions, its devices' settings set each step by its rule (fdmr_plugins.open_network.rules).  The Haringvliet sluices: 17 openings, each 56.5 m wide (Rijkswaterstaat, [rws_haringvlietsluizen](references.md#rws_haringvlietsluizen)). Operated by the discharge programme LPH'84 (Rijkswaterstaat 1984, [rws1984lph](references.md#rws1984lph), p. 6 and appendix 2): the opening is set from the Rhine's discharge at Lobith a day to a day and a half before, and passes water only out to sea, only while the sea is lower than the Haringvliet: closed below 1100 m3/s (but for culverts of about 10 m3/s, left out), 25 m2 to 1700 m3/s, then the area of appendix 2's curve (read off it, +-50 m2), fully open from 9500 m3/s. Since 2019 the sluices also stand ajar on the flood tide (the Kier, Kierbesluit; [paalvast2016kier](references.md#paalvast2016kier), section 2.1, a-h): from 1500 m3/s, the flood opening by that table's maxima. Not represented: the Kier's larger ebb openings between 1400 and 3000 m3/s, given only as a figure. The sill at NAP -5.5 m: LPH'84's full opening, about 5600 m2 over the 960.5 m, is 5.8 m deep at the mean level of about NAP +0.3 m. The flow coefficient 0.6: a sluice gate's in free flow (Chow 1959, ch. 17, [chow1959](references.md#chow1959)). |
-| [453](../regions/rhine-meuse/tidal.toml#L453) | `gates[1]`<br>`width_m` | `960.5` |  |
-| [454](../regions/rhine-meuse/tidal.toml#L454) | `gates[1]`<br>`sill` | `-5.5` |  |
-| [455](../regions/rhine-meuse/tidal.toml#L455) | `gates[1]`<br>`coef` | `0.6` |  |
-| [457](../regions/rhine-meuse/tidal.toml#L457) | `gates[1]`<br>`discharge.lag_h` | `[24, 36]` |  |
-| [458](../regions/rhine-meuse/tidal.toml#L458) | `gates[1]`<br>`ebb_area` | `[[1100, 25], [1700, 25], [2000, 100], [2500, 330], [3000, 600], [3500, 900], [4000, 1200], [5000, 1520], [6000, 1850], [7000, 2200], [8000, 2750], [9000, 3500], [9500, 4500], [9501, 5600]]` |  |
-| [459](../regions/rhine-meuse/tidal.toml#L459) | `gates[1]`<br>`flood_area` | `[[1500, 123], [1800, 302], [2800, 401], [3000, 700], [3600, 900], [4200, 1100], [4400, 1200]]` |  |
+| [437](../regions/rhine-meuse/tidal.toml#L437) | `pools[4]`<br>`opening_m2` | `5000` |  |
+| | **`gates[1]`** | | Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; [dsm2](references.md#dsm2)): each joins two junctions, its devices' settings set each step by its rule (fdmr_plugins.open_network.rules).  The Haringvliet sluices: 17 openings, each 56.5 m wide (Rijkswaterstaat, [rws_haringvlietsluizen](references.md#rws_haringvlietsluizen)). Operated by the discharge programme LPH'84 (Rijkswaterstaat 1984, [rws1984lph](references.md#rws1984lph), p. 6 and appendix 2): the opening is set from the Rhine's discharge at Lobith a day to a day and a half before, and passes water only out to sea, only while the sea is lower than the Haringvliet: closed below 1100 m3/s (but for culverts of about 10 m3/s, left out), 25 m2 to 1700 m3/s, then the area of appendix 2's curve (read off it, +-50 m2), fully open from 9500 m3/s. Since 2019 the sluices also stand ajar on the flood tide (the Kier, Kierbesluit; [paalvast2016kier](references.md#paalvast2016kier), section 2.1, a-h): from 1500 m3/s, the flood opening up to that table's maxima ("tot maximaal", p. 8). Not represented: the Kier's larger ebb openings between 1400 and 3000 m3/s, given only as a figure.  The Kier's salt limit (#195): the Kierbesluit fixes that the salt may not pass the line Spui-Middelharnis, and the Kier is run to keep it there ([paalvast2016kier](references.md#paalvast2016kier), p. 10); the water board's account of the protocol is that the Kier shuts when the limit is threatened ([nieuweoogst2018kier](references.md#nieuweoogst2018kier)). So the flood opening is shut while the chloride carried at the line (at Middelharnis's measuring buoy and off the Spui's mouth) is at or above 150 mg/L, the norm for the fresh-water intake at the Bernisse behind it (de Vries 2014, as Deltares cites it, [tiessen2016haringvliet](references.md#tiessen2016haringvliet)): no open text of the protocol gives its own threshold (the water board's "100 milligram" names no unit, and is below the rivers' own chloride here). From 1 Dec 2026; before, the flood opening was the table's maximum whenever the sea stood higher, and the network carried far too much salt behind the sluices (Stellendam's median 7977 against 758 mg/L, 7-21 Mar 2026). The sill at NAP -5.5 m: LPH'84's full opening, about 5600 m2 over the 960.5 m, is 5.8 m deep at the mean level of about NAP +0.3 m. The flow coefficient 0.6: a sluice gate's in free flow (Chow 1959, ch. 17, [chow1959](references.md#chow1959)). |
+| [476](../regions/rhine-meuse/tidal.toml#L476) | `gates[1]`<br>`width_m` | `960.5` |  |
+| [477](../regions/rhine-meuse/tidal.toml#L477) | `gates[1]`<br>`sill` | `-5.5` |  |
+| [478](../regions/rhine-meuse/tidal.toml#L478) | `gates[1]`<br>`coef` | `0.6` |  |
+| [480](../regions/rhine-meuse/tidal.toml#L480) | `gates[1]`<br>`discharge.lag_h` | `[24, 36]` |  |
+| [481](../regions/rhine-meuse/tidal.toml#L481) | `gates[1]`<br>`ebb_area` | `[[1100, 25], [1700, 25], [2000, 100], [2500, 330], [3000, 600], [3500, 900], [4000, 1200], [5000, 1520], [6000, 1850], [7000, 2200], [8000, 2750], [9000, 3500], [9500, 4500], [9501, 5600]]` |  |
+| [482](../regions/rhine-meuse/tidal.toml#L482) | `gates[1]`<br>`flood_area` | `[[1500, 123], [1800, 302], [2800, 401], [3000, 700], [3600, 900], [4200, 1100], [4400, 1200]]` |  |
+| [483](../regions/rhine-meuse/tidal.toml#L483) | `gates[1]`<br>`salt_limit.chloride` | `150` |  |
 | | **`gates[2]`** | | The Maeslant barrier: open, its two sides one water, until the water at Rotterdam reaches NAP +3.0 m or at Dordrecht NAP +2.9 m, its closing levels (Rijkswaterstaat, [rws_maeslantkering](references.md#rws_maeslantkering)); then shut until the sea falls below the river behind it. |
-| [469](../regions/rhine-meuse/tidal.toml#L469) | `gates[2]`<br>`width_m` | `360` |  |
-| [470](../regions/rhine-meuse/tidal.toml#L470) | `gates[2]`<br>`sill` | `-17.0` |  |
-| [471](../regions/rhine-meuse/tidal.toml#L471) | `gates[2]`<br>`coef` | `1.0` |  |
-| [473](../regions/rhine-meuse/tidal.toml#L473) | `gates[2]`<br>`close_at[1].level` | `3.0` |  |
-| [473](../regions/rhine-meuse/tidal.toml#L473) | `gates[2]`<br>`close_at[2].level` | `2.9` |  |
+| [493](../regions/rhine-meuse/tidal.toml#L493) | `gates[2]`<br>`width_m` | `360` |  |
+| [494](../regions/rhine-meuse/tidal.toml#L494) | `gates[2]`<br>`sill` | `-17.0` |  |
+| [495](../regions/rhine-meuse/tidal.toml#L495) | `gates[2]`<br>`coef` | `1.0` |  |
+| [497](../regions/rhine-meuse/tidal.toml#L497) | `gates[2]`<br>`close_at[1].level` | `3.0` |  |
+| [497](../regions/rhine-meuse/tidal.toml#L497) | `gates[2]`<br>`close_at[2].level` | `2.9` |  |
+| | **`stations[21]`** | | See the note on `stations[1]`. |
+| [657](../regions/rhine-meuse/tidal.toml#L657) | `stations[21]`<br>`off_m` | `2500` | in the Haringvliet's southern water, 2.2 km off the channel's line, beyond its surveyed sections |
+| | **`channels[26]`** | | See the note on `channels[1]`. |
+| [713](../regions/rhine-meuse/tidal.toml#L713) | `channels[26]`<br>`half_m` | `4000` |  |
+| [714](../regions/rhine-meuse/tidal.toml#L714) | `channels[26]`<br>`step_m` | `50` |  |
+| | **`channels[27]`** | | See the note on `channels[1]`. |
+| [721](../regions/rhine-meuse/tidal.toml#L721) | `channels[27]`<br>`half_m` | `4000` |  |
+| [722](../regions/rhine-meuse/tidal.toml#L722) | `channels[27]`<br>`step_m` | `50` |  |
+| | **`channels[28]`** | | See the note on `channels[1]`. |
+| [730](../regions/rhine-meuse/tidal.toml#L730) | `channels[28]`<br>`half_m` | `4000` |  |
+| [731](../regions/rhine-meuse/tidal.toml#L731) | `channels[28]`<br>`step_m` | `50` |  |
+| | **`channels[29]`** | | See the note on `channels[1]`. |
+| [738](../regions/rhine-meuse/tidal.toml#L738) | `channels[29]`<br>`half_m` | `3000` |  |
+| [739](../regions/rhine-meuse/tidal.toml#L739) | `channels[29]`<br>`step_m` | `50` |  |
+| | **`stations[23]`** | | See the note on `stations[1]`. |
+| [745](../regions/rhine-meuse/tidal.toml#L745) | `stations[23]`<br>`off_m` | `5000` | on the south shore, 5 km from the fairway in the same water |
+| | **`stations[25]`** | | See the note on `stations[1]`. |
+| [758](../regions/rhine-meuse/tidal.toml#L758) | `stations[25]`<br>`off_m` | `4000` |  |
+| | **`stations[26]`** | | See the note on `stations[1]`. |
+| [766](../regions/rhine-meuse/tidal.toml#L766) | `stations[26]`<br>`off_m` | `3000` |  |
+| | **`stations[27]`** | | See the note on `stations[1]`. |
+| [773](../regions/rhine-meuse/tidal.toml#L773) | `stations[27]`<br>`off_m` | `5000` | As in `stations[23]`: on the south shore, 5 km from the fairway in the same water |
 
 ## Region sf-bay-delta
 
@@ -350,68 +468,68 @@ Every number the model is set with: in each region's settings and among the mode
 
 | Where | Setting | Value | Note and source |
 | --- | --- | --- | --- |
-| [32](../regions/sf-bay-delta/dsm2.toml#L32) | `days_back` | `120` | Days each run starts before today. QUAL starts every channel fresh (EC 0), and salt takes months to work in from Martinez: a 28-day run read 22-76% low at the five salinity stations, a 120-day run within -13% to +41%, and 0.5% at Jersey Point (checked 25 Nov 2026). HYDRO and QUAL together take about 2.5 minutes. |
+| [41](../regions/sf-bay-delta/dsm2.toml#L41) | `days_back` | `120` | Days each run starts before today. QUAL starts every channel fresh (EC 0), and salt takes months to work in from Martinez: a 28-day run read 22-76% low at the five salinity stations, a 120-day run within -13% to +41%, and 0.5% at Jersey Point (checked 25 Nov 2026). HYDRO and QUAL together take about 2.5 minutes. |
 | | **`live[1]`** | | Live inputs: a DSS path (A to E parts, F added), and the store series feeding it. Past now, an input with a `forecast` follows it (River Forecast Center flows, or NOAA tide predictions fitted to the gauge); the rest are held at their last value (specification 8.2). The Cosumnes and Mokelumne have no hourly River Forecast Center forecast, and its Fremont Weir point is the river's flow, not the spill into the Yolo Bypass (checked 25 Nov 2026), so those are held. CDEC duration: E for event (15-minute) readings, H hourly, D daily. |
-| [71](../regions/sf-bay-delta/dsm2.toml#L71) | `live[1]`<br>`average_h` | `25` |  |
+| [81](../regions/sf-bay-delta/dsm2.toml#L81) | `live[1]`<br>`average_h` | `25` |  |
 | | **`live_gate[1]`** | | Live gate positions, inferred from measured flow through the gate. The Delta Cross Channel's gates open and close on their own schedule; DWR's 2024 schedule, checked 25 Nov 2026, was open on days the gauge showed them shut, and shut on days it showed them open. |
-| [178](../regions/sf-bay-delta/dsm2.toml#L178) | `live_gate[1]`<br>`open_above` | `30.0` | Open from the first to the last of a run of hourly flows reaching 30 m3/s either way, each within 8 hours of the last (fdmr_plugins.dsm2.gates). Checked 25 Nov 2026 on July to November 2026: shut, the gates leak up to 16 m3/s; open, they carry 60 to 120 m3/s a day, swinging to 300 and through zero at slack tide. This finds 13 changes, the operations' own (weekend closures 2-6, 9-13 and from 23 November among them); the rule before it, 5 m3/s two hours running, found 80, opening the gates in the model for hours at a time while they were shut. |
-| [179](../regions/sf-bay-delta/dsm2.toml#L179) | `live_gate[1]`<br>`max_gap_h` | `8` | Open from the first to the last of a run of hourly flows reaching 30 m3/s either way, each within 8 hours of the last (fdmr_plugins.dsm2.gates). Checked 25 Nov 2026 on July to November 2026: shut, the gates leak up to 16 m3/s; open, they carry 60 to 120 m3/s a day, swinging to 300 and through zero at slack tide. This finds 13 changes, the operations' own (weekend closures 2-6, 9-13 and from 23 November among them); the rule before it, 5 m3/s two hours running, found 80, opening the gates in the model for hours at a time while they were shut. |
-| [180](../regions/sf-bay-delta/dsm2.toml#L180) | `live_gate[1]`<br>`open` | `2.0` | DWR's value for both gates open (its rule halves it per direction) |
-| [181](../regions/sf-bay-delta/dsm2.toml#L181) | `live_gate[1]`<br>`closed` | `0.0` | Open from the first to the last of a run of hourly flows reaching 30 m3/s either way, each within 8 hours of the last (fdmr_plugins.dsm2.gates). Checked 25 Nov 2026 on July to November 2026: shut, the gates leak up to 16 m3/s; open, they carry 60 to 120 m3/s a day, swinging to 300 and through zero at slack tide. This finds 13 changes, the operations' own (weekend closures 2-6, 9-13 and from 23 November among them); the rule before it, 5 m3/s two hours running, found 80, opening the gates in the model for hours at a time while they were shut. |
+| [188](../regions/sf-bay-delta/dsm2.toml#L188) | `live_gate[1]`<br>`open_above` | `30.0` | Open from the first to the last of a run of hourly flows reaching 30 m3/s either way, each within 8 hours of the last (fdmr_plugins.dsm2.gates). Checked 25 Nov 2026 on July to November 2026: shut, the gates leak up to 16 m3/s; open, they carry 60 to 120 m3/s a day, swinging to 300 and through zero at slack tide. This finds 13 changes, the operations' own (weekend closures 2-6, 9-13 and from 23 November among them); the rule before it, 5 m3/s two hours running, found 80, opening the gates in the model for hours at a time while they were shut. |
+| [189](../regions/sf-bay-delta/dsm2.toml#L189) | `live_gate[1]`<br>`max_gap_h` | `8` | Open from the first to the last of a run of hourly flows reaching 30 m3/s either way, each within 8 hours of the last (fdmr_plugins.dsm2.gates). Checked 25 Nov 2026 on July to November 2026: shut, the gates leak up to 16 m3/s; open, they carry 60 to 120 m3/s a day, swinging to 300 and through zero at slack tide. This finds 13 changes, the operations' own (weekend closures 2-6, 9-13 and from 23 November among them); the rule before it, 5 m3/s two hours running, found 80, opening the gates in the model for hours at a time while they were shut. |
+| [190](../regions/sf-bay-delta/dsm2.toml#L190) | `live_gate[1]`<br>`open` | `2.0` | DWR's value for both gates open (its rule halves it per direction) |
+| [191](../regions/sf-bay-delta/dsm2.toml#L191) | `live_gate[1]`<br>`closed` | `0.0` | Open from the first to the last of a run of hourly flows reaching 30 m3/s either way, each within 8 hours of the last (fdmr_plugins.dsm2.gates). Checked 25 Nov 2026 on July to November 2026: shut, the gates leak up to 16 m3/s; open, they carry 60 to 120 m3/s a day, swinging to 300 and through zero at slack tide. This finds 13 changes, the operations' own (weekend closures 2-6, 9-13 and from 23 November among them); the rule before it, 5 m3/s two hours running, found 80, opening the gates in the model for hours at a time while they were shut. |
 | | **`forebay_guard`** | | Clifton Court Forebay's intake gates when it runs low (#184; fdmr_plugins.dsm2.study.ForebayGuard). HYDRO takes the water pumped out of the forebay from the measured exports and the water let in from the recorded gate operations, and the two need not balance: DWR names the forebay drying as an error of its own runs ([munger2025](references.md#munger2025)). DWR's table held 5,182 acre-ft below the surveyed bed (-7.546 ft NAVD88, #123), which took up the difference; on the surveyed table the forebay ran dry at 24:00 on 25 Aug 2019 in the survey-water check's historical run (exports 6,855-7,358 cfs, 23-27 Aug) and HYDRO stopped. DWR's operators set the intake to keep the forebay in its operating range, and DWR's newer rules size the opening for the gates' 12,000 cfs design flow from the head across them ([munger2025](references.md#munger2025)). So: below the level at which half the forebay's largest area is under water (-4.720 ft on the surveyed table, 993 acre-ft left), all 5 gates open and their height follows the one that passes 12,000 cfs at the head across them, sized with a coefficient of 0.75, the lowest DWR's rule gives (0.75 + 0.8 x the opening over the depth over the sill, oprule_historical_gate.inp): with the coefficient DWR's rule set at the run's start, which the guard leaves alone, the gates pass 12,000 to 24,800 cfs. Above the level at which nine tenths is (-1.446 ft), DWR's own rules for the gates' height and count act again. The exports are unchanged. A run that stays above -4.720 ft is not changed. |
-| [237](../regions/sf-bay-delta/dsm2.toml#L237) | `forebay_guard`<br>`outside` | `[232, 0.0]` | where DWR's coefficient rule reads the level outside the gates |
-| [238](../regions/sf-bay-delta/dsm2.toml#L238) | `forebay_guard`<br>`open_wet` | `0.5` |  |
-| [239](../regions/sf-bay-delta/dsm2.toml#L239) | `forebay_guard`<br>`back_wet` | `0.9` |  |
-| [240](../regions/sf-bay-delta/dsm2.toml#L240) | `forebay_guard`<br>`design_cfs` | `12000.0` |  |
-| [241](../regions/sf-bay-delta/dsm2.toml#L241) | `forebay_guard`<br>`coef` | `0.75` |  |
+| [247](../regions/sf-bay-delta/dsm2.toml#L247) | `forebay_guard`<br>`outside` | `[232, 0.0]` | where DWR's coefficient rule reads the level outside the gates |
+| [248](../regions/sf-bay-delta/dsm2.toml#L248) | `forebay_guard`<br>`open_wet` | `0.5` |  |
+| [249](../regions/sf-bay-delta/dsm2.toml#L249) | `forebay_guard`<br>`back_wet` | `0.9` |  |
+| [250](../regions/sf-bay-delta/dsm2.toml#L250) | `forebay_guard`<br>`design_cfs` | `12000.0` |  |
+| [251](../regions/sf-bay-delta/dsm2.toml#L251) | `forebay_guard`<br>`coef` | `0.75` |  |
 | | **`fixed[1]`** | | Settings held fixed for the whole run. Clifton Court Forebay's gates open and close with the tide on a schedule set against that year's tides and pumping. DWR's 2024 schedule, put against 2026's pumping, let the forebay drain dry twice (25 Nov 2026). Held open instead, at their most common open setting in 2024 (all 5 gates, height 7.02 ft), the forebay refills as the pumps draw it down. It exchanges more water with Old River on each tide than the real schedule would. |
-| [287](../regions/sf-bay-delta/dsm2.toml#L287) | `fixed[1]`<br>`value` | `5.0` |  |
+| [297](../regions/sf-bay-delta/dsm2.toml#L297) | `fixed[1]`<br>`value` | `5.0` |  |
 | | **`fixed[2]`** | | See the note on `fixed[1]`. |
-| [291](../regions/sf-bay-delta/dsm2.toml#L291) | `fixed[2]`<br>`value` | `7.02` |  |
+| [301](../regions/sf-bay-delta/dsm2.toml#L301) | `fixed[2]`<br>`value` | `7.02` |  |
 | | **`assimilation`** | | Data assimilation (#192): a forecast on our own transport block (fdmr_plugins.transport) can start from the gauges' salinity, corrected by optimal interpolation along the channels (fdmr_plugins.transport.assimilate, fdmr_runner.assimilation). `use = false`: the live forecast starts from the model's own state, as before, until the skill check (tools/validation/assimilation) shows the corrected start forecasts the held-out gauges better. The analysis compares tidal-day means (`window_h`), in log space on the excess over `base` (just under the Sacramento's own conductance at Hood, the region's freshest water: CDEC SRH, 1 Jan to 30 Nov 2026, 1st percentile 111 uS/cm, median 144; so the rivers' water is not made saltier by a correction learned in the sea's), one gauge's correction 1 / (1 + error_ratio) of its error at the gauge, falling off as exp(-s / length_m) along the channels; a gauge more than `max_factor` off is taken for a fault and left out. Those are FDMR's starting choices, for the skill check to judge.  Each gauge's place is DWR's own for that CDEC station in the same input set (input-2026-04-16, common_input/output_ec_calib.inp and output_ec_calib_mss.inp: channel, distance in ft); each station's CDEC record holds conductance (sensor 100), checked 1 Dec 2026. Held out, never given to the analysis: every [[ec_checks]] station above (the validation page's) and the three interior stations below. |
-| [531](../regions/sf-bay-delta/dsm2.toml#L531) | `assimilation`<br>`length_m` | `10000.0` |  |
-| [532](../regions/sf-bay-delta/dsm2.toml#L532) | `assimilation`<br>`error_ratio` | `0.25` |  |
-| [533](../regions/sf-bay-delta/dsm2.toml#L533) | `assimilation`<br>`window_h` | `25.0` |  |
-| [535](../regions/sf-bay-delta/dsm2.toml#L535) | `assimilation`<br>`base` | `100.0` | uS/cm |
-| [536](../regions/sf-bay-delta/dsm2.toml#L536) | `assimilation`<br>`max_factor` | `3.0` |  |
+| [541](../regions/sf-bay-delta/dsm2.toml#L541) | `assimilation`<br>`length_m` | `10000.0` |  |
+| [542](../regions/sf-bay-delta/dsm2.toml#L542) | `assimilation`<br>`error_ratio` | `0.25` |  |
+| [543](../regions/sf-bay-delta/dsm2.toml#L543) | `assimilation`<br>`window_h` | `25.0` |  |
+| [545](../regions/sf-bay-delta/dsm2.toml#L545) | `assimilation`<br>`base` | `100.0` | uS/cm |
+| [546](../regions/sf-bay-delta/dsm2.toml#L546) | `assimilation`<br>`max_factor` | `3.0` |  |
 | | **`shadow`** | | Our own solver beside HYDRO in every live Delta cycle (fdmr_runner.shadow, #120): over the run's last `days` days, from HYDRO's state there, with DWR's gates operated by DWR's rules, then DWR's QUAL on its flows, compared with HYDRO's at every check above and published as shadow.json. HYDRO stays the default published model. 21 days: the run's 14-day forecast and the week of measured inputs before it, so the shadow is judged against what was measured too. Measured on the runner at 14 days (29 Nov 2026, tools/validation/solver/README.md): 73 s and at most 0.84 GB held; 21 days scales to about 110 s and 1.3 GB, well inside the container's 8 GB. No table, no shadow. `version`: the shadow's water is also published as this model version of the region's (region.toml [versions], #172), for a visitor to choose in the viewer: our flows and levels over its days, HYDRO's before them, and QUAL's salinity on them. |
-| [595](../regions/sf-bay-delta/dsm2.toml#L595) | `shadow`<br>`days` | `21` |  |
+| [605](../regions/sf-bay-delta/dsm2.toml#L605) | `shadow`<br>`days` | `21` |  |
 | | **`pool_water`** | | Where each pool's water is mapped, so the map draws what is in a pool on its water (fdmr_runner.pool_water, which writes pool_water.json). Each chosen by hand from the map sources there, 28 Nov 2026: OpenStreetMap elements ([osm](references.md#osm)) or the NHD waterbody holding a point ([nhd](references.md#nhd)). The tool prints each one's mapped area beside DSM2's. Mildred Island, Little Franks Tract, Decker Island, Tule Red and Yolo Flyway have no outline of their own in either source (Mildred and Little Franks lie inside larger river areas; the last three are restorations newer than the maps): they keep a disc about their size. But Little Franks Tract, whose water is the cells of its 2020 survey (#168: `cells`, its 50 m bins, [dwr2020littlefranks](references.md#dwr2020littlefranks)), and McCormack-Williamson Tract, a tidal pool when tidal_pools is set (#163), the cells of its ground block at or below 1.46 m NAVD88, the pool's starting level: the tide's mean level outside, the tract being open to it since 2024 (tidal_pools.toml). |
-| [626](../regions/sf-bay-delta/dsm2.toml#L626) | `pool_water`<br>`mccormack_williamson.below_m` | `1.46` | 3DEP cells at or below 1.46 m |
+| [636](../regions/sf-bay-delta/dsm2.toml#L636) | `pool_water`<br>`mccormack_williamson.below_m` | `1.46` | 3DEP cells at or below 1.46 m |
 | | **`temperature.scalars`** | | QUAL's heat-budget constants: the Delta's place (degrees, west positive, and the Pacific time zone's meridian), elevation (ft), and QUAL2E's textbook values for dust in the air and evaporation (ft/hr/inHg, and per mph of wind; [brown1987qual2e](references.md#brown1987qual2e)). |
-| [682](../regions/sf-bay-delta/dsm2.toml#L682) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
-| [683](../regions/sf-bay-delta/dsm2.toml#L683) | `temperature.scalars`<br>`elev` | `5.0` |  |
-| [684](../regions/sf-bay-delta/dsm2.toml#L684) | `temperature.scalars`<br>`dust_attcoeff` | `0.06` |  |
-| [685](../regions/sf-bay-delta/dsm2.toml#L685) | `temperature.scalars`<br>`evapcoeff_a` | `0.00068` |  |
-| [686](../regions/sf-bay-delta/dsm2.toml#L686) | `temperature.scalars`<br>`evapcoeff_b` | `0.00027` |  |
+| [692](../regions/sf-bay-delta/dsm2.toml#L692) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
+| [693](../regions/sf-bay-delta/dsm2.toml#L693) | `temperature.scalars`<br>`elev` | `5.0` |  |
+| [694](../regions/sf-bay-delta/dsm2.toml#L694) | `temperature.scalars`<br>`dust_attcoeff` | `0.06` |  |
+| [695](../regions/sf-bay-delta/dsm2.toml#L695) | `temperature.scalars`<br>`evapcoeff_a` | `0.00068` |  |
+| [696](../regions/sf-bay-delta/dsm2.toml#L696) | `temperature.scalars`<br>`evapcoeff_b` | `0.00027` |  |
 | | **`sediment`** | | Suspended sediment (issue #16): DSM2's General Transport Model on HYDRO's flows (fdmr_plugins.dsm2.sediment, runner/dsm2/gtm-sediment.patch). One class of mud, with the calibrated values of Achete, van der Wegen, Roelvink and Jaffe (2015, [achete2015](references.md#achete2015), section 3.1 and table 1), whose Delta model is the closest published to this one: settling velocity ws        0.25 mm/s   (their sensitivity range 0.15-0.38) critical shear for erosion  0.25 Pa     (range 0.125-0.5; the parameter their results were most sensitive to; replaced below by the Delta's own cores) erosion rate M              1e-4 kg/m2/s (range 2.5e-5 to 1e-2; least sensitive), in Partheniades' form ([partheniades1965](references.md#partheniades1965)) deposition at any shear stress (their section 2.1), and a bed that starts bare (their section 3.4: mud laid everywhere at the start takes years to rework). GTM's grain size only enters through its formulas the settings replace; it is the Stokes diameter of that settling velocity in 10 degC water, sqrt(18 nu ws / ((s - 1) g)) = 0.019 mm, so GTM's own sums agree. |
-| [818](../regions/sf-bay-delta/dsm2.toml#L818) | `sediment`<br>`diameter_mm` | `0.019` |  |
-| [822](../regions/sf-bay-delta/dsm2.toml#L822) | `sediment.scalars`<br>`ero_coef` | `0.0001` | Achete et al.'s erosion rate M, kg/m2/s (above). |
-| [824](../regions/sf-bay-delta/dsm2.toml#L824) | `sediment.scalars`<br>`sed_settling` | `0.00025` | Achete et al.'s settling velocity ws, m/s (above). |
-| [832](../regions/sf-bay-delta/dsm2.toml#L832) | `sediment.scalars`<br>`sed_tau_erosion` | `0.13` | The bed's critical shear stress for erosion: 0.13 Pa, the mean of Schoellhamer et al.'s erosion-chamber cores in the Delta's own bed ([schoellhamer2017](references.md#schoellhamer2017), Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa in upper Cache Slough, 10 cores; (15 x 0.14 + 10 x 0.11) / 25 = 0.128), in place of Achete et al.'s 0.25 Pa (calibrated for the whole Bay-Delta). Checked 27 Nov 2026 over 14 days against all five sediment checks below: better at every one (#24). |
-| [836](../regions/sf-bay-delta/dsm2.toml#L836) | `sediment.scalars`<br>`sed_bed_initial` | `0.0` | A bare bed at the start, kg/m2 (Achete et al., above). |
-| [858](../regions/sf-bay-delta/dsm2.toml#L858) | `sediment.constants`<br>`drainage` | `20` | DWR's 20 mg/L in the islands' drainage returns ([dwr2019ar](references.md#dwr2019ar), chapter 4; above). |
+| [828](../regions/sf-bay-delta/dsm2.toml#L828) | `sediment`<br>`diameter_mm` | `0.019` |  |
+| [832](../regions/sf-bay-delta/dsm2.toml#L832) | `sediment.scalars`<br>`ero_coef` | `0.0001` | Achete et al.'s erosion rate M, kg/m2/s (above). |
+| [834](../regions/sf-bay-delta/dsm2.toml#L834) | `sediment.scalars`<br>`sed_settling` | `0.00025` | Achete et al.'s settling velocity ws, m/s (above). |
+| [842](../regions/sf-bay-delta/dsm2.toml#L842) | `sediment.scalars`<br>`sed_tau_erosion` | `0.13` | The bed's critical shear stress for erosion: 0.13 Pa, the mean of Schoellhamer et al.'s erosion-chamber cores in the Delta's own bed ([schoellhamer2017](references.md#schoellhamer2017), Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa in upper Cache Slough, 10 cores; (15 x 0.14 + 10 x 0.11) / 25 = 0.128), in place of Achete et al.'s 0.25 Pa (calibrated for the whole Bay-Delta). Checked 27 Nov 2026 over 14 days against all five sediment checks below: better at every one (#24). |
+| [846](../regions/sf-bay-delta/dsm2.toml#L846) | `sediment.scalars`<br>`sed_bed_initial` | `0.0` | A bare bed at the start, kg/m2 (Achete et al., above). |
+| [868](../regions/sf-bay-delta/dsm2.toml#L868) | `sediment.constants`<br>`drainage` | `20` | DWR's 20 mg/L in the islands' drainage returns ([dwr2019ar](references.md#dwr2019ar), chapter 4; above). |
 | | **`sediment.water[1]`** | | Where each series comes from. Turbidity becomes SSC through Achete et al.'s relation for that part of the Delta (section 4.5), log10(SSC) = a log10(T) + b: north a = 0.85, b = 0.35; southern a = 1.16, b = 0.27. The relations are USGS's (personal communication to the authors, 2014) and the paper does not say whether its turbidity was FNU or NTU; each gauge's own unit is named below, and both are read as the paper's turbidity. Of USGS's Delta gauges only Freeport reports turbidity live (checked 26 Nov 2026: its "BGC PROJECT" sensor); the rest come from CDEC. The sea end uses USGS's own continuous SSC at Benicia Bridge, 4 km up from DSM2's Martinez boundary: the mean of its sensors 71 ft and 19 ft above the bed. |
-| [875](../regions/sf-bay-delta/dsm2.toml#L875) | `sediment.water[1]`<br>`relation.a` | `0.85` |  |
-| [875](../regions/sf-bay-delta/dsm2.toml#L875) | `sediment.water[1]`<br>`relation.b` | `0.35` |  |
+| [885](../regions/sf-bay-delta/dsm2.toml#L885) | `sediment.water[1]`<br>`relation.a` | `0.85` |  |
+| [885](../regions/sf-bay-delta/dsm2.toml#L885) | `sediment.water[1]`<br>`relation.b` | `0.35` |  |
 | | **`sediment.water[2]`** | | See the note on `sediment.water[1]`. |
-| [884](../regions/sf-bay-delta/dsm2.toml#L884) | `sediment.water[2]`<br>`relation.a` | `1.16` |  |
-| [884](../regions/sf-bay-delta/dsm2.toml#L884) | `sediment.water[2]`<br>`relation.b` | `0.27` |  |
+| [894](../regions/sf-bay-delta/dsm2.toml#L894) | `sediment.water[2]`<br>`relation.a` | `1.16` |  |
+| [894](../regions/sf-bay-delta/dsm2.toml#L894) | `sediment.water[2]`<br>`relation.b` | `0.27` |  |
 | | **`sediment_checks[1]`** | | Measured turbidity to check GTM's SSC against, through the same relations for each station's part of the Delta (Achete et al. 2015, section 4.5: central/western a = 0.91, b = 0.29; central/eastern a = 0.72, b = 0.26; eastern a = 0.914, b = 0.29). Which part each station is in is FDMR's reading of the paper's areas, not the paper's own list. Rio Vista and Mallard Island are two of the paper's own three check stations. |
-| [910](../regions/sf-bay-delta/dsm2.toml#L910) | `sediment_checks[1]`<br>`relation.a` | `0.85` |  |
-| [910](../regions/sf-bay-delta/dsm2.toml#L910) | `sediment_checks[1]`<br>`relation.b` | `0.35` |  |
+| [920](../regions/sf-bay-delta/dsm2.toml#L920) | `sediment_checks[1]`<br>`relation.a` | `0.85` |  |
+| [920](../regions/sf-bay-delta/dsm2.toml#L920) | `sediment_checks[1]`<br>`relation.b` | `0.35` |  |
 | | **`sediment_checks[2]`** | | See the note on `sediment_checks[1]`. |
-| [921](../regions/sf-bay-delta/dsm2.toml#L921) | `sediment_checks[2]`<br>`relation.a` | `0.91` |  |
-| [921](../regions/sf-bay-delta/dsm2.toml#L921) | `sediment_checks[2]`<br>`relation.b` | `0.29` |  |
+| [931](../regions/sf-bay-delta/dsm2.toml#L931) | `sediment_checks[2]`<br>`relation.a` | `0.91` |  |
+| [931](../regions/sf-bay-delta/dsm2.toml#L931) | `sediment_checks[2]`<br>`relation.b` | `0.29` |  |
 | | **`sediment_checks[3]`** | | See the note on `sediment_checks[1]`. |
-| [932](../regions/sf-bay-delta/dsm2.toml#L932) | `sediment_checks[3]`<br>`relation.a` | `0.72` |  |
-| [932](../regions/sf-bay-delta/dsm2.toml#L932) | `sediment_checks[3]`<br>`relation.b` | `0.26` |  |
+| [942](../regions/sf-bay-delta/dsm2.toml#L942) | `sediment_checks[3]`<br>`relation.a` | `0.72` |  |
+| [942](../regions/sf-bay-delta/dsm2.toml#L942) | `sediment_checks[3]`<br>`relation.b` | `0.26` |  |
 | | **`sediment_checks[4]`** | | See the note on `sediment_checks[1]`. |
-| [943](../regions/sf-bay-delta/dsm2.toml#L943) | `sediment_checks[4]`<br>`relation.a` | `1.16` |  |
-| [943](../regions/sf-bay-delta/dsm2.toml#L943) | `sediment_checks[4]`<br>`relation.b` | `0.27` |  |
+| [953](../regions/sf-bay-delta/dsm2.toml#L953) | `sediment_checks[4]`<br>`relation.a` | `1.16` |  |
+| [953](../regions/sf-bay-delta/dsm2.toml#L953) | `sediment_checks[4]`<br>`relation.b` | `0.27` |  |
 | | **`sediment_checks[5]`** | | See the note on `sediment_checks[1]`. |
-| [954](../regions/sf-bay-delta/dsm2.toml#L954) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
-| [954](../regions/sf-bay-delta/dsm2.toml#L954) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
+| [964](../regions/sf-bay-delta/dsm2.toml#L964) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
+| [964](../regions/sf-bay-delta/dsm2.toml#L964) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
 
 ### emulator.toml
 
@@ -498,33 +616,33 @@ Every number the model is set with: in each region's settings and among the mode
 
 | Where | Setting | Value | Note and source |
 | --- | --- | --- | --- |
-| [46](../regions/sf-bay-delta/experiments_history.toml#L46) | `experiment.scenario[2]`<br>`shift[1].days` | `7` |  |
-| [51](../regions/sf-bay-delta/experiments_history.toml#L51) | `experiment.release[1]`<br>`hours` | `24` |  |
-| [56](../regions/sf-bay-delta/experiments_history.toml#L56) | `experiment.release[2]`<br>`hours` | `24` |  |
-| [61](../regions/sf-bay-delta/experiments_history.toml#L61) | `experiment.release[3]`<br>`hours` | `24` |  |
-| [150](../regions/sf-bay-delta/experiments_history.toml#L150) | `experiment.scenario[4]`<br>`shift[1].days` | `7` |  |
-| [155](../regions/sf-bay-delta/experiments_history.toml#L155) | `experiment.release[4]`<br>`hours` | `24` |  |
-| [160](../regions/sf-bay-delta/experiments_history.toml#L160) | `experiment.release[5]`<br>`hours` | `24` |  |
-| [165](../regions/sf-bay-delta/experiments_history.toml#L165) | `experiment.release[6]`<br>`hours` | `24` |  |
-| [170](../regions/sf-bay-delta/experiments_history.toml#L170) | `experiment.release[7]`<br>`hours` | `24` |  |
-| [250](../regions/sf-bay-delta/experiments_history.toml#L250) | `experiment[3]`<br>`chloride.slope` | `0.322` | EMP's chloride against its EC, 352 samples in the western and central Delta, 1976-78 (prepare_1977.py, forcing_check.json; RMSE 134 mg/L): for setting the model beside chloride figures. |
-| [250](../regions/sf-bay-delta/experiments_history.toml#L250) | `experiment[3]`<br>`chloride.intercept` | `-112.5` | EMP's chloride against its EC, 352 samples in the western and central Delta, 1976-78 (prepare_1977.py, forcing_check.json; RMSE 134 mg/L): for setting the model beside chloride figures. |
-| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[1].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
-| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[2].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
-| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[3].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
-| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[4].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
-| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[5].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
-| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[6].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
-| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[7].value` | `1.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
-| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[8].value` | `1.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
-| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[9].value` | `1.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
-| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[10].value` | `1.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
-| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[11].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
-| [280](../regions/sf-bay-delta/experiments_history.toml#L280) | `experiment.forcing`<br>`held[12].value` | `2.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [49](../regions/sf-bay-delta/experiments_history.toml#L49) | `experiment.scenario[2]`<br>`shift[1].days` | `7` |  |
+| [54](../regions/sf-bay-delta/experiments_history.toml#L54) | `experiment.release[1]`<br>`hours` | `24` |  |
+| [59](../regions/sf-bay-delta/experiments_history.toml#L59) | `experiment.release[2]`<br>`hours` | `24` |  |
+| [64](../regions/sf-bay-delta/experiments_history.toml#L64) | `experiment.release[3]`<br>`hours` | `24` |  |
+| [153](../regions/sf-bay-delta/experiments_history.toml#L153) | `experiment.scenario[4]`<br>`shift[1].days` | `7` |  |
+| [158](../regions/sf-bay-delta/experiments_history.toml#L158) | `experiment.release[4]`<br>`hours` | `24` |  |
+| [163](../regions/sf-bay-delta/experiments_history.toml#L163) | `experiment.release[5]`<br>`hours` | `24` |  |
+| [168](../regions/sf-bay-delta/experiments_history.toml#L168) | `experiment.release[6]`<br>`hours` | `24` |  |
+| [173](../regions/sf-bay-delta/experiments_history.toml#L173) | `experiment.release[7]`<br>`hours` | `24` |  |
+| [253](../regions/sf-bay-delta/experiments_history.toml#L253) | `experiment[3]`<br>`chloride.slope` | `0.322` | EMP's chloride against its EC, 352 samples in the western and central Delta, 1976-78 (prepare_1977.py, forcing_check.json; RMSE 134 mg/L): for setting the model beside chloride figures. |
+| [253](../regions/sf-bay-delta/experiments_history.toml#L253) | `experiment[3]`<br>`chloride.intercept` | `-112.5` | EMP's chloride against its EC, 352 samples in the western and central Delta, 1976-78 (prepare_1977.py, forcing_check.json; RMSE 134 mg/L): for setting the model beside chloride figures. |
+| [283](../regions/sf-bay-delta/experiments_history.toml#L283) | `experiment.forcing`<br>`held[1].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [283](../regions/sf-bay-delta/experiments_history.toml#L283) | `experiment.forcing`<br>`held[2].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [283](../regions/sf-bay-delta/experiments_history.toml#L283) | `experiment.forcing`<br>`held[3].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [283](../regions/sf-bay-delta/experiments_history.toml#L283) | `experiment.forcing`<br>`held[4].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [283](../regions/sf-bay-delta/experiments_history.toml#L283) | `experiment.forcing`<br>`held[5].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [283](../regions/sf-bay-delta/experiments_history.toml#L283) | `experiment.forcing`<br>`held[6].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [283](../regions/sf-bay-delta/experiments_history.toml#L283) | `experiment.forcing`<br>`held[7].value` | `1.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [283](../regions/sf-bay-delta/experiments_history.toml#L283) | `experiment.forcing`<br>`held[8].value` | `1.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [283](../regions/sf-bay-delta/experiments_history.toml#L283) | `experiment.forcing`<br>`held[9].value` | `1.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [283](../regions/sf-bay-delta/experiments_history.toml#L283) | `experiment.forcing`<br>`held[10].value` | `1.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [283](../regions/sf-bay-delta/experiments_history.toml#L283) | `experiment.forcing`<br>`held[11].value` | `0.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
+| [283](../regions/sf-bay-delta/experiments_history.toml#L283) | `experiment.forcing`<br>`held[12].value` | `2.0` | No temporary barrier stood but Dutch Slough's (added by the scenario); the Suisun Marsh gates were built in 1988 (open, flashboards out, boat lock shut); the Delta Cross Channel is taken as open throughout (no record of its 1977 operation found). |
 | | **`experiment.summary[1]`** | | Figure 17 (p. 34) as issue #170 reads it; not yet checked against the printed figure. |
-| [322](../regions/sf-bay-delta/experiments_history.toml#L322) | `experiment.summary[1]`<br>`observed` | `600.0` |  |
+| [325](../regions/sf-bay-delta/experiments_history.toml#L325) | `experiment.summary[1]`<br>`observed` | `600.0` |  |
 | | **`experiment.summary[2]`** | | See the note on `experiment.summary[1]`. |
-| [331](../regions/sf-bay-delta/experiments_history.toml#L331) | `experiment.summary[2]`<br>`observed` | `1200.0` |  |
+| [334](../regions/sf-bay-delta/experiments_history.toml#L334) | `experiment.summary[2]`<br>`observed` | `1200.0` |  |
 
 ### fishing.toml
 
@@ -1128,35 +1246,35 @@ Every number the model is set with: in each region's settings and among the mode
 
 | Where | Setting | Value | Note and source |
 | --- | --- | --- | --- |
-| [34](../regions/sf-bay-delta/hindcasts.toml#L34) | `hindcast[1]`<br>`stand_in_year` | `2007` | QUAL starts every channel fresh: five months before the judged days, as the experiments start months early. |
+| [36](../regions/sf-bay-delta/hindcasts.toml#L36) | `hindcast[1]`<br>`stand_in_year` | `2007` | QUAL starts every channel fresh: five months before the judged days, as the experiments start months early. |
 | | **`hindcast.reported`** | | What DWR reported, to score the island against. |
-| [44](../regions/sf-bay-delta/hindcasts.toml#L44) | `hindcast.reported`<br>`volume_taf` | `[150.0, 200.0]` | [dwr2009jonestract](references.md#dwr2009jonestract) p. iii, p. 1-4: 150-200 thousand acre-feet, in about three days. |
-| [45](../regions/sf-bay-delta/hindcasts.toml#L45) | `hindcast.reported`<br>`volume_days` | `3` | [dwr2009jonestract](references.md#dwr2009jonestract) p. iii, p. 1-4: 150-200 thousand acre-feet, in about three days. |
-| [47](../regions/sf-bay-delta/hindcasts.toml#L47) | `hindcast.reported`<br>`tide_inside_m` | `0.3` | [dwr2009jonestract](references.md#dwr2009jonestract) p. 1-4: about 1 ft of tide inside once full (0.30 m). |
-| [49](../regions/sf-bay-delta/hindcasts.toml#L49) | `hindcast.reported`<br>`dsm2_daily_inflow_cfs` | `[31600.0, 26800.0, 20000.0, 12600.0, 6300.0, 2000.0, -400.0]` | [mierzwa2005cwemf](references.md#mierzwa2005cwemf) (slide 12): DSM2's daily mean inflow, 3 to 9 June, cfs. Model output, not measured. |
-| [51](../regions/sf-bay-delta/hindcasts.toml#L51) | `hindcast.reported`<br>`stage_drop_m.RRI` | `0.3` | [dwr2009jonestract](references.md#dwr2009jonestract) pp. 1-4 to 1-5, Figs. 1.10-1.12: the tides' drop as the island filled. |
-| [51](../regions/sf-bay-delta/hindcasts.toml#L51) | `hindcast.reported`<br>`stage_drop_m.ANH` | `0.15` | [dwr2009jonestract](references.md#dwr2009jonestract) pp. 1-4 to 1-5, Figs. 1.10-1.12: the tides' drop as the island filled. |
-| [51](../regions/sf-bay-delta/hindcasts.toml#L51) | `hindcast.reported`<br>`stage_drop_m.BAC` | `0.15` | [dwr2009jonestract](references.md#dwr2009jonestract) pp. 1-4 to 1-5, Figs. 1.10-1.12: the tides' drop as the island filled. |
+| [48](../regions/sf-bay-delta/hindcasts.toml#L48) | `hindcast.reported`<br>`volume_taf` | `[150.0, 200.0]` | [dwr2009jonestract](references.md#dwr2009jonestract) p. iii, p. 1-4: 150-200 thousand acre-feet, in about three days. |
+| [49](../regions/sf-bay-delta/hindcasts.toml#L49) | `hindcast.reported`<br>`volume_days` | `3` | [dwr2009jonestract](references.md#dwr2009jonestract) p. iii, p. 1-4: 150-200 thousand acre-feet, in about three days. |
+| [51](../regions/sf-bay-delta/hindcasts.toml#L51) | `hindcast.reported`<br>`tide_inside_m` | `0.3` | [dwr2009jonestract](references.md#dwr2009jonestract) p. 1-4: about 1 ft of tide inside once full (0.30 m). |
+| [53](../regions/sf-bay-delta/hindcasts.toml#L53) | `hindcast.reported`<br>`dsm2_daily_inflow_cfs` | `[31600.0, 26800.0, 20000.0, 12600.0, 6300.0, 2000.0, -400.0]` | [mierzwa2005cwemf](references.md#mierzwa2005cwemf) (slide 12): DSM2's daily mean inflow, 3 to 9 June, cfs. Model output, not measured. |
+| [55](../regions/sf-bay-delta/hindcasts.toml#L55) | `hindcast.reported`<br>`stage_drop_m.RRI` | `0.3` | [dwr2009jonestract](references.md#dwr2009jonestract) pp. 1-4 to 1-5, Figs. 1.10-1.12: the tides' drop as the island filled. |
+| [55](../regions/sf-bay-delta/hindcasts.toml#L55) | `hindcast.reported`<br>`stage_drop_m.ANH` | `0.15` | [dwr2009jonestract](references.md#dwr2009jonestract) pp. 1-4 to 1-5, Figs. 1.10-1.12: the tides' drop as the island filled. |
+| [55](../regions/sf-bay-delta/hindcasts.toml#L55) | `hindcast.reported`<br>`stage_drop_m.BAC` | `0.15` | [dwr2009jonestract](references.md#dwr2009jonestract) pp. 1-4 to 1-5, Figs. 1.10-1.12: the tides' drop as the island filled. |
 | | **`hindcast.station[1]`** | | Stations: stage from the tidefile at a channel and distance (ft along it), as DWR's output tables place them (output_stage_calib.inp, output_stage_calib_rki.inp); salinity from QUAL's station output. |
-| [58](../regions/sf-bay-delta/hindcasts.toml#L58) | `hindcast.station[1]`<br>`stage.dist` | `2247` |  |
+| [62](../regions/sf-bay-delta/hindcasts.toml#L62) | `hindcast.station[1]`<br>`stage.dist` | `2247` |  |
 | | **`hindcast.station[2]`** | | See the note on `hindcast.station[1]`. |
-| [64](../regions/sf-bay-delta/hindcasts.toml#L64) | `hindcast.station[2]`<br>`stage.dist` | `11789` |  |
+| [68](../regions/sf-bay-delta/hindcasts.toml#L68) | `hindcast.station[2]`<br>`stage.dist` | `11789` |  |
 | | **`hindcast.station[3]`** | | See the note on `hindcast.station[1]`. |
-| [70](../regions/sf-bay-delta/hindcasts.toml#L70) | `hindcast.station[3]`<br>`stage.dist` | `1537` |  |
+| [74](../regions/sf-bay-delta/hindcasts.toml#L74) | `hindcast.station[3]`<br>`stage.dist` | `1537` |  |
 | | **`hindcast.scenario[3]`** | | See the note on `hindcast.scenario[1]`. |
-| [100](../regions/sf-bay-delta/hindcasts.toml#L100) | `hindcast.scenario[3]`<br>`coef` | `0.25` |  |
+| [104](../regions/sf-bay-delta/hindcasts.toml#L104) | `hindcast.scenario[3]`<br>`coef` | `0.25` |  |
 | | **`hindcast.scenario[4]`** | | See the note on `hindcast.scenario[1]`. |
-| [105](../regions/sf-bay-delta/hindcasts.toml#L105) | `hindcast.scenario[4]`<br>`coef` | `0.4` |  |
+| [109](../regions/sf-bay-delta/hindcasts.toml#L109) | `hindcast.scenario[4]`<br>`coef` | `0.4` |  |
 | | **`hindcast.scenario[5]`** | | See the note on `hindcast.scenario[1]`. |
-| [110](../regions/sf-bay-delta/hindcasts.toml#L110) | `hindcast.scenario[5]`<br>`coef` | `0.65` |  |
+| [114](../regions/sf-bay-delta/hindcasts.toml#L114) | `hindcast.scenario[5]`<br>`coef` | `0.65` |  |
 | | **`hindcast.scenario[6]`** | | See the note on `hindcast.scenario[1]`. |
-| [115](../regions/sf-bay-delta/hindcasts.toml#L115) | `hindcast.scenario[6]`<br>`coef` | `1.0` |  |
+| [119](../regions/sf-bay-delta/hindcasts.toml#L119) | `hindcast.scenario[6]`<br>`coef` | `1.0` |  |
 | | **`hindcast.scenario[7]`** | | See the note on `hindcast.scenario[1]`. |
-| [120](../regions/sf-bay-delta/hindcasts.toml#L120) | `hindcast.scenario[7]`<br>`coef` | `0.4` |  |
-| [121](../regions/sf-bay-delta/hindcasts.toml#L121) | `hindcast.scenario[7]`<br>`start_width_m` | `30.0` |  |
-| [122](../regions/sf-bay-delta/hindcasts.toml#L122) | `hindcast.scenario[7]`<br>`widen_min` | `360` |  |
+| [124](../regions/sf-bay-delta/hindcasts.toml#L124) | `hindcast.scenario[7]`<br>`coef` | `0.4` |  |
+| [125](../regions/sf-bay-delta/hindcasts.toml#L125) | `hindcast.scenario[7]`<br>`start_width_m` | `30.0` |  |
+| [126](../regions/sf-bay-delta/hindcasts.toml#L126) | `hindcast.scenario[7]`<br>`widen_min` | `360` |  |
 | | **`hindcast.scenario[8]`** | | See the note on `hindcast.scenario[1]`. |
-| [127](../regions/sf-bay-delta/hindcasts.toml#L127) | `hindcast.scenario[8]`<br>`coef` | `0.4` |  |
+| [131](../regions/sf-bay-delta/hindcasts.toml#L131) | `hindcast.scenario[8]`<br>`coef` | `0.4` |  |
 
 ### islands.toml
 
@@ -1598,19 +1716,20 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/experiment.py:84](../python/fdmr_runner/experiment.py#L84) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/experiment.py:85](../python/fdmr_runner/experiment.py#L85) | `STEP` | `900` | s: DWR's station output, 15 minutes |
 | [python/fdmr_runner/experiment.py:86](../python/fdmr_runner/experiment.py#L86) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |
-| [python/fdmr_runner/fetch.py:81](../python/fdmr_runner/fetch.py#L81) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/fetch.py:87](../python/fdmr_runner/fetch.py#L87) | `MIN_FRESH_S` | `2 * 3600` | an hourly source is not asked again within this, whatever --fresh says |
-| [python/fdmr_runner/fetch.py:88](../python/fdmr_runner/fetch.py#L88) | `ARCHIVE_EVERY_S` | `20 * 3600` | a source updated about daily is asked at most this often |
-| [python/fdmr_runner/fetch.py:89](../python/fdmr_runner/fetch.py#L89) | `OBSERVED_DAYS` | `21` | the map's and the Bay's stations: the last three weeks |
-| [python/fdmr_runner/fetch.py:90](../python/fdmr_runner/fetch.py#L90) | `TIDE_LEVEL_DAYS` | `35` | a tide gauge's levels: 30 days of tide residual, and some |
-| [python/fdmr_runner/fetch.py:91](../python/fdmr_runner/fetch.py#L91) | `SWOT_EVERY_S` | `12 * 3600` | SWOT's passes come days apart: asked at most twice a day |
-| [python/fdmr_runner/fetch.py:92](../python/fdmr_runner/fetch.py#L92) | `SWOT_DAYS` | `60` |  |
-| [python/fdmr_runner/fetch.py:93](../python/fdmr_runner/fetch.py#L93) | `LAND_DAYS` | `14` | soil moisture, rain and snowmelt: the last fortnight |
-| [python/fdmr_runner/fetch.py:94](../python/fdmr_runner/fetch.py#L94) | `VIRTUAL_DAYS` | `40` | the virtual gauges' catchments: the Delta's 28 days back and a day, and their runoff's spin-up (fdmr_runner.virtual) |
-| [python/fdmr_runner/fetch.py:95](../python/fdmr_runner/fetch.py#L95) | `OPENET_DAYS` | `60` |  |
-| [python/fdmr_runner/fetch.py:96](../python/fdmr_runner/fetch.py#L96) | `SEA_LEVEL_DAYS` | `40` |  |
-| [python/fdmr_runner/fetch.py:97](../python/fdmr_runner/fetch.py#L97) | `SEA_LEVEL_ASK_DAYS` | `10` | the server refuses a longer window over a box |
-| [python/fdmr_runner/fetch.py:98](../python/fdmr_runner/fetch.py#L98) | `NWS_OBSERVED_DAYS` | `7` | the Weather Service's observations: its last week |
+| [python/fdmr_runner/fetch.py:83](../python/fdmr_runner/fetch.py#L83) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/fetch.py:89](../python/fdmr_runner/fetch.py#L89) | `MIN_FRESH_S` | `2 * 3600` | an hourly source is not asked again within this, whatever --fresh says |
+| [python/fdmr_runner/fetch.py:90](../python/fdmr_runner/fetch.py#L90) | `ARCHIVE_EVERY_S` | `20 * 3600` | a source updated about daily is asked at most this often |
+| [python/fdmr_runner/fetch.py:91](../python/fdmr_runner/fetch.py#L91) | `OBSERVED_DAYS` | `21` | the map's and the Bay's stations: the last three weeks |
+| [python/fdmr_runner/fetch.py:92](../python/fdmr_runner/fetch.py#L92) | `TIDE_LEVEL_DAYS` | `35` | a tide gauge's levels: 30 days of tide residual, and some |
+| [python/fdmr_runner/fetch.py:93](../python/fdmr_runner/fetch.py#L93) | `SWOT_EVERY_S` | `12 * 3600` | SWOT's passes come days apart: asked at most twice a day |
+| [python/fdmr_runner/fetch.py:94](../python/fdmr_runner/fetch.py#L94) | `SWOT_DAYS` | `60` |  |
+| [python/fdmr_runner/fetch.py:95](../python/fdmr_runner/fetch.py#L95) | `LAND_DAYS` | `14` | soil moisture, rain and snowmelt: the last fortnight |
+| [python/fdmr_runner/fetch.py:96](../python/fdmr_runner/fetch.py#L96) | `VIRTUAL_DAYS` | `40` | the virtual gauges' catchments: the Delta's 28 days back and a day, and their runoff's spin-up (fdmr_runner.virtual) |
+| [python/fdmr_runner/fetch.py:97](../python/fdmr_runner/fetch.py#L97) | `OPENET_DAYS` | `60` |  |
+| [python/fdmr_runner/fetch.py:98](../python/fdmr_runner/fetch.py#L98) | `SEA_LEVEL_DAYS` | `40` |  |
+| [python/fdmr_runner/fetch.py:99](../python/fdmr_runner/fetch.py#L99) | `SEA_LEVEL_ASK_DAYS` | `10` | the server refuses a longer window over a box |
+| [python/fdmr_runner/fetch.py:100](../python/fdmr_runner/fetch.py#L100) | `NWS_OBSERVED_DAYS` | `7` | the Weather Service's observations: its last week |
+| [python/fdmr_runner/fetch.py:101](../python/fdmr_runner/fetch.py#L101) | `OFS_STATION_DAYS` | `8` | a model's levels at its stations: the network's checks look back 7 days (network_run.CHECK_DAYS) |
 | [python/fdmr_runner/fishing.py:43](../python/fdmr_runner/fishing.py#L43) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/flood.py:48](../python/fdmr_runner/flood.py#L48) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_runner/flood.py:50](../python/fdmr_runner/flood.py#L50) | `STRETCH_M` | `5000.0` | m along the water a gauge's stages stand for, nearest gauge first (FDMR's choice, listed on the assumptions page) |
@@ -1631,9 +1750,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/geometry.py:46](../python/fdmr_runner/geometry.py#L46) | `JOIN_WITHIN_M` | `150` | it joins where it comes within this of the reach's centreline, m |
 | [python/fdmr_runner/ground_build.py:33](../python/fdmr_runner/ground_build.py#L33) | `CELL_DEG` | `0.00003` | Ground cells, degrees of latitude (about 3.3 m), the ground under each block cell and bank. A levee's crest is a few metres wide: on 11 m cells (0.0001) four of New Hope Tract's crests read 0.8 to 1.4 m below 3DEP's own at 1 m, on 3.3 m cells within 0.05 m (checked 30 Nov 2026 at 38.206 N 121.48 W, 38.1955 N, 38.200 N and 121.44 W). |
 | [python/fdmr_runner/handoff.py:43](../python/fdmr_runner/handoff.py#L43) | `STEP_DEG` | `0.0002` | sample channel lines about every 20 m to find where they enter the mesh |
-| [python/fdmr_runner/hindcast.py:65](../python/fdmr_runner/hindcast.py#L65) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/hindcast.py:66](../python/fdmr_runner/hindcast.py#L66) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/hindcast.py:67](../python/fdmr_runner/hindcast.py#L67) | `STEP` | `900` | s: the series kept, every 15 minutes |
+| [python/fdmr_runner/hindcast.py:71](../python/fdmr_runner/hindcast.py#L71) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/hindcast.py:72](../python/fdmr_runner/hindcast.py#L72) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/hindcast.py:73](../python/fdmr_runner/hindcast.py#L73) | `STEP` | `900` | s: the series kept, every 15 minutes |
 | [python/fdmr_runner/land.py:36](../python/fdmr_runner/land.py#L36) | `MATCH_S` | `600` | a band and its airport count as the same pass within this |
 | [python/fdmr_runner/land.py:37](../python/fdmr_runner/land.py#L37) | `POINT_SPACING_M` | `200.0` | centreline points kept for the bands, about this far apart |
 | [python/fdmr_runner/land.py:43](../python/fdmr_runner/land.py#L43) | `DAY_HOURS` | `(8, 17)` | Local solar hours counted as day and as night when comparing the land's temperature with the airport's (FDMR's choice: well clear of the hours around sunrise and sunset, when the land heats and cools fastest). from 08:00 to 17:00 local solar time |
@@ -1653,11 +1772,12 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/network_build.py:78](../python/fdmr_runner/network_build.py#L78) | `GAP_M` | `80.0` | unsurveyed cells inside a channel up to this wide are filled between their ends, m (FDMR's choice: a few grid cells' worth of a 1 m survey's holes) |
 | [python/fdmr_runner/network_build.py:79](../python/fdmr_runner/network_build.py#L79) | `SNAP_M` | `100.0` | the run of bed nearest the line's point, if the point itself is unsurveyed, this far at most, m (FDMR's choice) |
 | [python/fdmr_runner/network_build.py:80](../python/fdmr_runner/network_build.py#L80) | `LEVELS` | `24` | rows in a section's table (FDMR's choice: rows every 0.5-1.5 m over a channel's depth) |
-| [python/fdmr_runner/network_run.py:58](../python/fdmr_runner/network_run.py#L58) | `STEP_S` | `900` | published every 15 minutes, as the Delta's network (FDMR's choice) |
-| [python/fdmr_runner/network_run.py:59](../python/fdmr_runner/network_run.py#L59) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/network_run.py:60](../python/fdmr_runner/network_run.py#L60) | `DAYS_BACK` | `14` |  |
-| [python/fdmr_runner/network_run.py:63](../python/fdmr_runner/network_run.py#L63) | `CHECK_DAYS` | `7` | each run is checked against the stations over its last week (FDMR's choice: tools/validation/rhine_meuse_tidal judges fortnights) |
-| [python/fdmr_runner/network_run.py:64](../python/fdmr_runner/network_run.py#L64) | `KNUDSEN` | `1.80655` | salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, [wooster1969](references.md#wooster1969)) |
+| [python/fdmr_runner/network_run.py:60](../python/fdmr_runner/network_run.py#L60) | `STEP_S` | `900` | published every 15 minutes, as the Delta's network (FDMR's choice) |
+| [python/fdmr_runner/network_run.py:61](../python/fdmr_runner/network_run.py#L61) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/network_run.py:62](../python/fdmr_runner/network_run.py#L62) | `DAYS_BACK` | `14` |  |
+| [python/fdmr_runner/network_run.py:65](../python/fdmr_runner/network_run.py#L65) | `CHECK_DAYS` | `7` | each run is checked against the stations over its last week (FDMR's choice: tools/validation/rhine_meuse_tidal judges fortnights) |
+| [python/fdmr_runner/network_run.py:66](../python/fdmr_runner/network_run.py#L66) | `KNUDSEN` | `1.80655` | salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, [wooster1969](references.md#wooster1969)) |
+| [python/fdmr_runner/network_run.py:82](../python/fdmr_runner/network_run.py#L82) | `BESIDE_GAP_S` | `1800` | a reading is scored beside another model only where that model's levels lie at most this far apart round it |
 | [python/fdmr_runner/nightly.py:46](../python/fdmr_runner/nightly.py#L46) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/nightly.py:47](../python/fdmr_runner/nightly.py#L47) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
 | [python/fdmr_runner/nightly.py:48](../python/fdmr_runner/nightly.py#L48) | `TAIL_LINES` | `60` | each step's last lines of output kept in the log: enough for every check's result (FDMR's choice) |
@@ -1781,9 +1901,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/mesh.py:461](../python/fdmr_plugins/fvcom/mesh.py#L461) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
 | [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:463](../python/fdmr_plugins/fvcom/mesh.py#L463) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
-| [python/fdmr_plugins/open_network/__init__.py:69](../python/fdmr_plugins/open_network/__init__.py#L69) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
-| [python/fdmr_plugins/open_network/__init__.py:70](../python/fdmr_plugins/open_network/__init__.py#L70) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
-| [python/fdmr_plugins/open_network/rules.py:33](../python/fdmr_plugins/open_network/rules.py#L33) | `WEIR` | `0` |  |
+| [python/fdmr_plugins/open_network/__init__.py:78](../python/fdmr_plugins/open_network/__init__.py#L78) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
+| [python/fdmr_plugins/open_network/__init__.py:79](../python/fdmr_plugins/open_network/__init__.py#L79) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
+| [python/fdmr_plugins/open_network/__init__.py:80](../python/fdmr_plugins/open_network/__init__.py#L80) | `EASE_S` | `6 * 3600` | each set level is eased in from the start's level over this, inside the spin-up (FDMR's choice: half a tide; a 5 m tide set at once on water at rest dried a channel, #195) |
+| [python/fdmr_plugins/open_network/rules.py:37](../python/fdmr_plugins/open_network/rules.py#L37) | `WEIR` | `0` |  |
 | [python/fdmr_plugins/river_routing/calibration.py:30](../python/fdmr_plugins/river_routing/calibration.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/river_routing/calibration.py:31](../python/fdmr_plugins/river_routing/calibration.py#L31) | `SCALE_LIMITS` | `(0.3, 3.0)` | a correction outside this says the data is wrong, not the river |
 | [python/fdmr_plugins/river_routing/calibration.py:32](../python/fdmr_plugins/river_routing/calibration.py#L32) | `MAX_SPREAD` | `0.4` | the middle half of the events must lie within this fraction of their median |
@@ -1857,6 +1978,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/nhd.py:82](../python/fdmr_adapters/nhd.py#L82) | `PAGE` | `1000` | features a query asks for at once (the service's maxRecordCount is 2000, read 30 Nov 2026) |
 | [python/fdmr_adapters/nhdplus.py:17](../python/fdmr_adapters/nhdplus.py#L17) | `BATCH` | `80` | COMIDs per request: the filter goes in the URL |
 | [python/fdmr_adapters/noaa_ofs.py:48](../python/fdmr_adapters/noaa_ofs.py#L48) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_adapters/noaa_ofs_stations.py:41](../python/fdmr_adapters/noaa_ofs_stations.py#L41) | `NOWCAST_S` | `6 * 3600` | a cycle's nowcast reaches back 6 hours ([noaa_sscofs](references.md#noaa_sscofs)) |
 | [python/fdmr_adapters/noaa_tides.py:39](../python/fdmr_adapters/noaa_tides.py#L39) | `CHUNK_DAYS` | `30` | the API serves 15-minute predictions, and 6-minute readings, a month at a time |
 | [python/fdmr_adapters/nwps.py:26](../python/fdmr_adapters/nwps.py#L26) | `MISSING` | `-9999` |  |
 | [python/fdmr_adapters/nwps.py:104](../python/fdmr_adapters/nwps.py#L104) | `CFS` | `0.028316846592` |  |

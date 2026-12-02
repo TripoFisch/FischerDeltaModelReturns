@@ -5,17 +5,19 @@
 # measured and what DWR reported. Data only.
 #
 # DWR's input set (ref:dwr2026dsm2input) holds the Delta's boundary flows
-# only from October 2006. Before that it holds Martinez's stage and
-# salinity, the rivers' salinity, every gate, the islands' water use and
-# DWR's own flows for the 2004 flood. A hindcast's run takes DWR's file for
-# the same days (`reference_year` 2004 itself) and, for each boundary flow
-# it lacks, the day's flow at the gauges the live Delta run reads for the
-# same series (dsm2.toml `live`; the gauges DWR's Dayflow is built from,
-# ref:dwr_dayflow), from `boundary` (tools/validation/hindcasts/
-# prepare_jones2004.py). A series with neither takes DWR's values for the
-# same days of `stand_in_year`, its first full year in DWR's file, and one
-# with none then (DWR's null-zone diversions, from 2013) is nought. A gap
-# of a day or two in a gauge's record holds its last value.
+# only from October 2006, and a 2004 run on it stopped in HYDRO's first hour
+# with no gate settings for its days (1 Dec 2026). A hindcast that starts
+# before the set's `inputs_from` (dsm2.toml) runs on DWR's older set, the
+# 2023.01 historical update (1990 to 2021, ref:dwr2023dsm2input), as the
+# historical experiments do; it stops with an error if that set is not
+# installed. A run takes DWR's own series for its days (`reference_year`,
+# 2004 itself) and, for each boundary flow DWR's file lacks, the day's flow
+# at the gauges the live Delta run reads for the same series (dsm2.toml
+# `live`; the gauges DWR's Dayflow is built from, ref:dwr_dayflow), from
+# `boundary` (tools/validation/hindcasts/prepare_jones2004.py). A series with
+# neither takes DWR's values for the same days of `stand_in_year`, and one
+# with none then is nought. A gap of a day or two in a gauge's record holds
+# its last value.
 
 [[hindcast]]
 name = "jones-tract-2004"
@@ -34,9 +36,11 @@ reference_year = 2004
 stand_in_year = 2007
 boundary = "hindcasts/jones-tract-2004/boundary.csv"
 observed = "hindcasts/jones-tract-2004/observed.csv"
-# DWR's own 2004 flood in its inputs: flows into and out of the island at node 118 (and the pump-off at
-# node 121 from 12 July), events.dss, from DWR's own DSM2 run of 2005 (common_input/source_flow_jones_hydro.inp).
-dwr_flood = ["/HIST+CHAN/JONES-IN/FLOW-DIVERSION//15MIN/", "/HIST+CHAN/JONES-OUT/FLOW//15MIN/"]
+# DWR's own 2004 flood in its inputs: flows into and out of the island at node 118 and the pump-off at
+# node 121 from 12 July, from DWR's own DSM2 run of 2005 (common_input/source_flow_jones_hydro.inp; events.dss
+# in the 2026 set). A breach scenario sets all three to nought, whichever of DWR's files holds them.
+dwr_flood = ["/HIST+CHAN/JONES-IN/FLOW-DIVERSION//15MIN/", "/HIST+CHAN/JONES-OUT/FLOW//15MIN/",
+             "/HIST+CHAN/JONES-PUMPOUT/FLOW//15MIN/"]
 
 # What DWR reported, to score the island against.
 [hindcast.reported]

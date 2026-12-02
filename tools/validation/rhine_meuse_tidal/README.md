@@ -2,20 +2,21 @@
 
 Our own solver (`fdmr_math::saint_venant`) runs the delta's tidal branches as a network built from open data (`fdmr_runner.network_build`, `regions/rhine-meuse/tidal.toml`):
 
-- 25 channels, 325 km, from Rijkswaterstaat's waterway network (NWB Vaarwegen);
+- 29 channels, 382 km, from Rijkswaterstaat's waterway network (NWB Vaarwegen): the delta's tidal branches, and the Western Scheldt from Vlissingen to Bath, a water of its own (#195);
 - a cross-section every 1.5 km at most, from Rijkswaterstaat's measured 1 m bed levels;
 - four pools holding the storage beside the channels: the Rotterdam port's tidal basins (two pools, 10.7 km²) and the Biesbosch's creeks (two pools, 21.6 km²), their areas from Kadaster's TOP10NL;
-- the Haringvliet sluices operated by LPH'84 and the Kier;
+- the Haringvliet sluices operated by LPH'84 and the Kier, its flood opening held to the Kier's salt limit (#195);
+- the water let out to the Volkerak taken from the Hollandsch Diep as measured (#195);
 - the Maeslant barrier at its closing levels.
 
-It is driven by the measured levels at Hoek van Holland (also the Hartelkanaal's sea end) and outside the Haringvliet sluices (Stellendam), and by the measured river discharges (Hagestein, Millingen 27 h later, Megen) (`fdmr_plugins.open_network`). Chloride is carried on its water by the transport block of #124, the pools included.
+It is driven by the measured levels at Hoek van Holland (also the Hartelkanaal's sea end), outside the Haringvliet sluices (Stellendam), and at Vlissingen and Bath, and by the measured river discharges (Hagestein, Millingen 27 h later, Megen) and the Volkerak sluices' (`fdmr_plugins.open_network`). Chloride is carried on its water by the transport block of #124, the pools included.
 
 `check.py` fits one number per quantity on training fortnights and judges others, held out:
 
 - **Manning's n**, one for the network, fitted to the tide: the RMSE with each station's mean error removed, the median over the stations, the mean over the training fortnights.
 - **The dispersion length**, one for the network, fitted to chloride the same way.
 
-A station marked `held_out` in `tidal.toml` is never used in a fit, only judged: Gouda's level, and chloride at the Spijkenisse bridge and at Kier 2 behind the Haringvliet sluices.
+A station marked `held_out` in `tidal.toml` is never used in a fit, only judged: Gouda's level; the Western Scheldt's levels at Terneuzen, Hansweert, Ossenisse and Baalhoek; and chloride at the Spijkenisse bridge, at Kier 1 to 4 behind the Haringvliet sluices, at Middelharnis's buoy, at Ossenisse and at Terneuzen's lock harbour.
 
 ```
 python tools/validation/rhine_meuse_tidal/check.py --train 2026-02-21 2026-05-16 2026-10-30 \
@@ -23,7 +24,7 @@ python tools/validation/rhine_meuse_tidal/check.py --train 2026-02-21 2026-05-16
   --manning 0.020 0.022 0.024 0.026 0.028 0.030 0.032 0.034 0.038 --dispersion 1000 2000 3000 5000
 ```
 
-Run 1 Dec 2026; the numbers are in `results.json`. Lobith's median discharge over each fortnight:
+Run 1 Dec 2026 for #153 with these arguments; for #195 again with n from 0.022 to 0.030 and dispersion lengths 1, 2 and 3 km, which chose the same 0.026 and 2 km. `results.json` is the #195 run. Lobith's median discharge over each fortnight:
 
 | | Training | | | Held out | | |
 |---|---|---|---|---|---|---|
@@ -107,6 +108,72 @@ The mean over each station's sensor depths, after a week settling from the river
 
 This is #195's first stage, left open.
 
+## #195: the Kier, the Volkerak, the Western Scheldt (1 Dec 2026)
+
+### The Kier's salt limit
+
+The Kierbesluit's table gives the flood opening by the Rhine's discharge, each area a maximum ("tot maximaal"). It also fixes that the salt may not pass the line Spui-Middelharnis, and the Kier is run to keep it there (ref:paalvast2016kier, pp. 8 and 10). The water board's account of the protocol: the Kier shuts when the limit is threatened (ref:nieuweoogst2018kier).
+
+The network used to open the flood opening to the table's maximum whenever the sea stood higher. It now shuts it while the chloride it carries at the line (Middelharnis's buoy, and off the Spui's mouth) is at or above 150 mg/L. That is the norm at the Bernisse fresh-water intake behind the line (ref:tiessen2016haringvliet). No open text of the protocol gives a threshold of its own. The water board's "100 milligram" names no unit, and is below the rivers' own chloride here.
+
+Stations also now read the carried salt at their own distance along their channel, not at its nearest computational point. Stellendam's nearest point was the sluices' junction itself.
+
+Chloride RMSE (mg/L), old (the table's maxima, the nearest point) → new:
+
+| Station | 7-21 Mar (Lobith 2158 m³/s) | 13-27 Nov | Nov medians, measured / new |
+|---|---|---|---|
+| Stellendam, behind the sluices | 8884 → 5320 | 4870 → 567 | 309 / 108 |
+| Kier 2 (held out) | 4955 → 1033 | 1894 → 47 | 165 / 126 |
+| Kier 3 (held out, new) | 3707 | 476 | 241 / 111 |
+| Kier 4 (held out, new) | 707 | 46 | 163 / 126 |
+| Kier 1 (held out, new) | 154 | 45 | 141 / 161 |
+| Middelharnis, on the line (held out, new) | 97 | 92 | 136 / 221 |
+
+In September the flood opening stayed shut (Lobith 684 m³/s), and nothing changed. Of the old errors at the sluices, 5-15% went with the placement, the rest with the limit. With the limit off and the new placement, March's Stellendam RMSE was 8446.
+
+**Still wrong, close by the sluices, when the Kier is open.** In March, Stellendam's and Kier 3's model medians were 3166 and 3155 mg/L, against 758 and 479 measured. The sea's water that comes in sinks into the scour holes behind the sluices, below the sensors. One layer mixes it through the depth. That is the layered block's to do; it was not done here.
+
+Middelharnis's model reads 140-220 mg/L, against 53-136 measured. Behind the line, the rivers' assumed 107 mg/L is too high at high flow (53 measured in March).
+
+### The Volkerak
+
+The water let out of the Hollandsch Diep to the Volkerak is now taken from the network at the Haringvliet's east junction. Its flow is the Volkeraksluizen's two measured openings (median 16 and 21 m³/s, 20-27 Nov 2026). It was left out before, as LPH'84's 50 m³/s.
+
+The levels change by a centimetre or less: Moerdijk's bias in November goes from -0.078 to -0.082 m. The Volkerak itself is not modelled. Dinteloord, its only level station, gave no readings (both its codes, 20-27 Nov 2026), so there is nothing to judge a lake by.
+
+### The Western Scheldt (#195, stage 6)
+
+The Western Scheldt is well mixed, with a tidal range of 4-5 m: the other end of the estuaries from the Nieuwe Waterweg. It is now a water of its own in the network, 57 km from Vlissingen to Bath along the shipping fairway, its sections 0.8-5.1 km wide from Rijkswaterstaat's survey.
+- **Its levels** are set at Vlissingen and at Bath. The Scheldt's discharge comes through Bath's level, since no Flemish data is read.
+- **Its n is the network's**, fitted to the Rhine-Meuse's tide alone. All its stations are held out.
+
+Levels, the three held-out fortnights:
+
+| Station | Range, model / measured | Measured range (m) | Tide's RMSE (m) | Lag (min) | Willmott |
+|---|---|---|---|---|---|
+| Terneuzen | 0.99 | 4.0-4.4 | 0.09-0.16 | -10 | 0.996-0.998 |
+| Hansweert | 1.02 | 4.3-4.7 | 0.24-0.27 | +20 | 0.992-0.993 |
+| Ossenisse | 0.97 | 4.2-4.6 | 0.13-0.15 | +10 | 0.997-0.998 |
+| Baalhoek (5 km from Bath) | 1.00 | 4.7-5.0 | 0.12-0.13 | +10 | 0.998 |
+
+The one n, fitted where the tide's range is 0.4-1.8 m, carries a 4-5 m tide here within 4% of its range. Hansweert's tide comes 20 minutes late; it lies off the fairway's line, which runs through the Middelgat.
+
+**Chloride** is too fresh by 14-41%, most in March. At Ossenisse in November the model's median was 11,749 mg/L against 13,615. At Terneuzen's lock harbour it was 11,528 against 14,887. The daily means correlate at 0.92-0.94 in November.
+
+Its sea boundary takes Hoek van Holland's chloride, because no station at the Scheldt's mouth gave readings (Vlissingen, Breskens, Cadzand). Hoek van Holland's water carries the Rhine's plume. Bath's boundary takes Baalhoek's, 5 km inside. A chloride station at the mouth is what this needs, not a refitted dispersion.
+
+### Not built: the North Sea Canal and the IJsselmeer (#195, stages 4 and 5)
+
+Both are measured in level and in some chloride, live:
+- the North Sea Canal at IJmuiden, Velsen, Buitenhuizen and Amsterdam; chloride at the Spaarndammerpolder and the NDSM wharf;
+- the IJsselmeer at Den Oever, Kornwerderzand, Lemmer and Ketelhaven; chloride inside both sluice complexes.
+
+The canal is surveyed by Rijkswaterstaat too. What moves their water and their salt is not live:
+- **The North Sea Canal**: its level is held at about NAP -0.4 m by the pumping station and sluices at IJmuiden, and its salt comes in through the IJmuiden locks. Neither the pumped or sluiced flows nor the lockings are published live. The Amsterdam-Rhine Canal's flow at Weesp is, but it is one of several inflows.
+- **The IJsselmeer**: it drains through the Afsluitdijk's sluices at Den Oever and Kornwerderzand. Rijkswaterstaat's catalogue lists their discharges, but neither gave readings (20-27 Nov 2026), and the target levels they are run to are not published as data. Of the lake's inflows only the IJssel's is gauged; Friesland's pumping and the Markermeer's exchange are not.
+
+A model of either would be driven by guessed flows, so neither is built.
+
 ## Cost
 
-A fortnight of levels, 4608 steps of 5 minutes, takes 2.0-2.1 s of CPU (1.7-1.8 s before). With chloride, 21 days take 14-16 s (11-12 s before). Measured in WSL fdmr-dev; the runner's cores are slower.
+A fortnight of levels, 4608 steps of 5 minutes, takes 2.4 s of CPU with the Western Scheldt (2.0-2.1 s after #153, 1.7-1.8 s before it). With chloride, 21 days take 14-16 s (11-12 s before #153). The hourly cycle's run, 23 days with chloride, takes 16.6 s of CPU in 70 MB (16.0 s after #153, 13.7 s before). Measured in WSL fdmr-dev; the runner's cores are slower.

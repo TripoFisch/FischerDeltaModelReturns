@@ -13,7 +13,9 @@ river reach), `duration` (CDEC's: "H" hourly, "E" event, "D" daily),
 `forecasts` (the agency's own forecasts of those quantities), `depth_cm`
 with `depth_for` (the sensor's depth, for the quantities it applies to) and
 `datum` (the station's datum its levels are asked on, where the agency offers
-several: NOAA's tide stations, #194).
+several: NOAA's tide stations, #194). A NOAA forecast model's own station
+(`fdmr_adapters.noaa_ofs_stations`, site `<ofs>:<name>`, #194) names its model's
+`cycles`, the UTC hours its runs start.
 """
 
 from __future__ import annotations
@@ -99,7 +101,7 @@ class Region:
 SECTIONS = {"id", "name", "timezone", "gauge_source", "reaches", "gauges", "stations", "handoffs", "river_temperature",
             "river_swot", "soil_moisture", "basemap", "guard", "versions", "schedule"}
 STATION_KEYS = {"source", "site", "name", "quantities", "reach", "lon", "lat", "duration", "forecasts",
-                "depth_cm", "depth_for", "datum"}
+                "depth_cm", "depth_for", "datum", "cycles"}
 
 
 def _gauge_source(d: dict, g: dict) -> str:

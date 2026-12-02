@@ -1325,6 +1325,45 @@
        "note": "The Hartelkanaal's sea end on the Beerkanaal, 5 km from Hoek van Holland (#153): Hoek van Holland's measured level and forecast, and its chloride (no station on the Beerkanaal gave readings in Nov 2026)."
       },
       {
+       "id": "vlissingen",
+       "joins": "boundary:tide:rws-vlissingen",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "The Western Scheldt's sea end (#195): Vlissingen's measured level, then Rijkswaterstaat's forecast; its water at Hoek van Holland's chloride (no station at the Scheldt's mouth gave readings in Nov 2026)."
+      },
+      {
+       "id": "bath",
+       "joins": "boundary:tide:rws-rilland.bath",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "The Western Scheldt at Bath, the border (#195): Bath's measured level, then Rijkswaterstaat's forecast; water coming down the Scheldt at Baalhoek's chloride, 5 km inside."
+      },
+      {
+       "id": "volkerak",
+       "kind": "node",
+       "joins": "boundary:outflow:rws-willemstad.volkeraksluizen",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "The water let out to the Volkerak through the Volkeraksluizen (#195): the two openings' measured discharges, taken from the Haringvliet's east junction with its own salt."
+      },
+      {
        "id": "sea-reach",
        "kind": "cut",
        "joins": "sea:edge:tidal",

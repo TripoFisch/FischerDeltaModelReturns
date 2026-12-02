@@ -4,14 +4,20 @@ with the breach made as the what-ifs make it (fdmr_plugins.dsm2.breach, the
 island from islands.toml), scored against what was measured and what DWR
 reported (regions/<region>/hindcasts.toml).
 
-Each scenario is DWR's historical study over the hindcast's dates. The
-boundary file (BNDRYINPUT), the null zone's (NULLZONEINPUT) and the events
-file (EVENTSINPUT) are the run's own, written by `study.build` as the live
-cycle writes them: a series from the hindcast's `boundary` records where it
-has one, otherwise DWR's own for the same days (`reference_year`, the
-hindcast's own year), otherwise DWR's for the same days of `stand_in_year`,
-otherwise nought (`inputs`). A scenario without DWR's flood (`dwr_flood`
-false) has DWR's flows into and out of the island set to nought; one with a
+Each scenario is DWR's historical study over the hindcast's dates, from
+DWR's input set that reaches them (`input_set`): the region's (dsm2.toml
+`inputs`), or for a run that starts before that set's `inputs_from`, DWR's
+older set (`older_inputs`, the 2023.01 historical update); an error if that
+set is not installed. The boundary file (BNDRYINPUT), the null zone's
+(NULLZONEINPUT) and the events file (EVENTSINPUT), where the study has them,
+are the run's own, written by `study.build` as the live cycle writes them: a
+series is DWR's own for the same days (`reference_year`, the hindcast's own
+year) where its file has them, otherwise from the hindcast's `boundary`
+records, otherwise DWR's for the same days of `stand_in_year`, otherwise
+nought (`inputs`). A scenario without DWR's flood (`dwr_flood` false) has
+DWR's flows into, out of and pumped from the island set to nought, whichever
+of DWR's files holds them (`flood_settings`); the scenario with it stops with
+an error if DWR's set does not hold them for its days. One with a
 coefficient (`coef`) gets the island and its breach, opened at `breach_at`
 and shut at `closed_at`. HYDRO, or our own solver (`flows = "ours"`), then
 QUAL for salinity (not on our solver's shorter window).
@@ -119,12 +125,15 @@ def daily_on_grid(days: dict[str, float], t0: int, step: int, n: int) -> list[fl
 
 
 def inputs(refs: list[study.SeriesRef], env: dict[str, str], records: dict[str, dict[str, float]], start: int, end: int,
-           read_year, zero: set[str]) -> tuple[list[study.LiveSeries], list[dict]]:
-    """The run's own series for the replaced files' references: from the
-    hindcast's records, else (when DWR's file lacks the run's year) from
-    `read_year(src, path, t0, n)` (the stand-in year, None where it has
-    none), else nought; and how each was made. DWR's own series for the
-    run's year are left to `study.build`. `zero`: paths set to nought."""
+           read_year, zero: set[str], need: set[str] = frozenset()) -> tuple[list[study.LiveSeries], list[dict]]:
+    """The run's own series for the replaced files' references: DWR's own
+    for the run's days where its file has them (`read_year(src, path, t0, n,
+    step, own=True)`; left to `study.build`), else the hindcast's records,
+    else DWR's for the same days of the stand-in year (`own=False`, None
+    where it has none), else nought; and how each was made. `zero`: paths
+    set to nought. `need`: paths that must be DWR's own; an error if not."""
+    from fdmr_plugins.dsm2 import inp
+
     t0, t1 = start - DAY, end + DAY
     live, how = [], []
     for ref in refs:
@@ -137,16 +146,16 @@ def inputs(refs: list[study.SeriesRef], env: dict[str, str], records: dict[str, 
         if key in zero:
             live.append(study.LiveSeries(key, units, t0, [0.0] * n))
             how.append({"path": key, "from": "nought"})
-        elif key in records:
+            continue
+        src = inp.expand(f"${{{ref.setting}}}", env)
+        if read_year(src, ref.dwr_path, t0, n, step, own=True) is not None:
+            continue  # DWR's own for the run's days
+        if key in need:
+            raise ValueError(f"DWR's {key} has no values for {pst(t0)[:10]} to {pst(t1)[:10]} in {src}")
+        if key in records:
             live.append(study.LiveSeries(key, "CFS", t0, daily_on_grid(records[key], t0, step, n)))
             how.append({"path": key, "from": "boundary records"})
         else:
-            from fdmr_plugins.dsm2 import inp
-
-            src = inp.expand(f"${{{ref.setting}}}", env)
-            got = read_year(src, ref.dwr_path, t0, n, step, own=True)
-            if got is not None:
-                continue  # DWR's own for the run's days
             got = read_year(src, ref.dwr_path, t0, n, step, own=False)
             if got is not None:
                 live.append(study.LiveSeries(key, got[1] or units, t0, got[0]))
@@ -175,6 +184,69 @@ def year_reader(d: dss.Dss, own: int, stand_in: int):
     return read
 
 
+def input_set(cfg: dict, start: int, root: Path) -> dict[str, str]:
+    """DWR's input set (`inputs`, `study`, under root/inputs) for a run from
+    `start`: the region's, or DWR's older set (`older_inputs`) for a run whose
+    first day is before the region's `inputs_from`. An error if that set is
+    not installed: the run would stop in HYDRO's first hour."""
+    from .experiment import find_study
+
+    if not cfg.get("inputs_from") or start - DAY >= midnight(cfg["inputs_from"]):
+        return {"inputs": cfg["inputs"], "study": cfg["study"]}
+    older = cfg.get("older_inputs")
+    before = f"the run starts {pst(start)[:10]}, before DWR's input set {cfg['inputs']} reaches ({cfg['inputs_from']})"
+    if not older:
+        raise ValueError(f"{before}, and dsm2.toml names no older_inputs")
+    folder = root / "inputs" / older["inputs"]
+    if not (find_study(folder, older["study"]) / "config.inp").exists():
+        raise FileNotFoundError(f"{before}: it needs DWR's older set {older['inputs']} (its {older['study']}/config.inp) "
+                                f"in {folder}, which is not there. Install it as for the historical experiments "
+                                f"(experiments_history.toml) and run again.")
+    return {"inputs": older["inputs"], "study": older["study"]}
+
+
+def settings_of(cfg: dict, h: dict, start: int) -> study.RunSettings:
+    """DWR's study for a hindcast's run from `start`, as the experiments set
+    it (experiment.settings_for), from the input set that reaches it, with the
+    run's own boundary, null-zone and events files where the study has them."""
+    from fdmr_plugins.dsm2 import inp
+
+    from . import experiment
+
+    s = experiment.settings_for(cfg, input_set(cfg, start, experiment.DSM2_ROOT))
+    have = inp.envvars((s.study / "config.inp").read_text(encoding="utf-8", errors="replace"))
+    return dataclasses.replace(s, replace=[n for n in REPLACE if n in have], reference_year=int(h["reference_year"]),
+                               version="FDMR-HINDCAST", version_settings=[n for n in cfg["version_settings"] if n in have])
+
+
+def setting_of(token: str, env: dict[str, str]) -> str | None:
+    """The setting a FILE column names, following settings that are only
+    another name for one (DWR's QUALBNDINP is just ${BNDRYINPUT})."""
+    from fdmr_plugins.dsm2 import inp
+
+    name, seen = None, set()
+    while (m := inp.VAR.fullmatch(token.strip())) and m.group(1) not in seen:
+        name = m.group(1)
+        seen.add(name)
+        token = env.get(name, "")
+    return name
+
+
+def flood_settings(mains: list[str], run_dir: Path, env: dict[str, str], paths: set[str]) -> dict[str, str]:
+    """For each of `paths` (A to E parts) the study's main files read, the
+    setting naming the file it is read from (EVENTSINPUT in DWR's 2026 set)."""
+    from fdmr_plugins.dsm2 import inp
+
+    out = {}
+    included = [f for main in mains for f in inp.included(run_dir / main, env)]
+    for f in dict.fromkeys(included):
+        for token, path in inp.series(f.read_text(encoding="utf-8", errors="replace")):
+            key = study.ae(inp.expand(path, env))
+            if key in paths and (name := setting_of(token, env)):
+                out[key] = name
+    return out
+
+
 # --- Running a scenario ----------------------------------------------------------------------------
 
 def breach_of(region_dir: Path, h: dict, sc: dict) -> dict:
@@ -194,7 +266,7 @@ def run_scenario(region_dir: Path, cfg: dict, h: dict, sc: dict, run_dir: Path, 
     from fdmr_plugins.dsm2 import breach, inp, ours
 
     from .delta import DSM2_ROOT
-    from .experiment import held, settings_for
+    from .experiment import held
 
     clock = [time.time()]
 
@@ -203,17 +275,26 @@ def run_scenario(region_dir: Path, cfg: dict, h: dict, sc: dict, run_dir: Path, 
         phases[name] = round(phases.get(name, 0.0) + now - clock[0], 1)
         clock[0] = now
 
-    s = dataclasses.replace(settings_for(cfg), replace=REPLACE, reference_year=int(h["reference_year"]),
-                            version="FDMR-HINDCAST", version_settings=list(cfg["version_settings"]))
     start, end = midnight(sc.get("run_from", h["run_from"])), midnight(h["run_to"]) + DAY
+    s = settings_of(cfg, h, start)
     if run_dir.exists():
         shutil.rmtree(run_dir)
     rc = study.rewrite_config(s, run_dir, start, end)
+    # DWR's own flood: its flows into, out of and pumped from the island, whichever file holds them.
+    flood = {study.ae(p) for p in h["dwr_flood"]}
+    where = flood_settings(s.mains, run_dir, rc.env_dwr, flood)
+    if more := [n for n in dict.fromkeys(where.values()) if n not in s.replace]:
+        s = dataclasses.replace(s, replace=[*s.replace, *more])
+        shutil.rmtree(run_dir)
+        rc = study.rewrite_config(s, run_dir, start, end)
+    if sc.get("dwr_flood") and (lacking := flood - set(where)):
+        raise ValueError(f"DWR's input set at {s.study} does not read DWR's flood ({', '.join(sorted(lacking))})")
     d = dss.Dss(s.tool)
     refs = study.series_refs(s, run_dir, rc)
-    zero = set() if sc.get("dwr_flood") else {study.ae(p) for p in h["dwr_flood"]}
+    keep = bool(sc.get("dwr_flood"))
     live, how = inputs(refs, rc.env_dwr, boundary(region_dir / h["boundary"]), start, end,
-                       year_reader(d, int(h["reference_year"]), int(h["stand_in_year"])), zero)
+                       year_reader(d, int(h["reference_year"]), int(h["stand_in_year"])),
+                       zero=set() if keep else set(where), need=set(where) if keep else set())
     shutil.rmtree(run_dir)
     summary = study.build(s, run_dir, start, end, live)
     lap("build")
@@ -240,7 +321,7 @@ def run_scenario(region_dir: Path, cfg: dict, h: dict, sc: dict, run_dir: Path, 
             lap("qual")
     series = read_series(cfg, h, run_dir, start, end, island, qual=sc.get("flows") != "ours")
     lap("read_output")
-    return {"series": series, "inputs": how, "live": summary["live"], "start": start}
+    return {"series": series, "inputs": how, "live": summary["live"], "start": start, "study": str(s.study)}
 
 
 def tidefile_stage(path: Path, channel: int, dist: float) -> tuple[int, int, np.ndarray] | None:
@@ -568,7 +649,7 @@ def main(argv: list[str] | None = None) -> int:
                 res = run_scenario(region_dir, cfg, h, sc, folder / "run", lock, phases)
                 f.write_text(json.dumps(res["series"]))
                 (folder / "run.json").write_text(json.dumps({"scenario": sc["name"], "seconds": round(time.time() - t), "phases": phases,
-                                                             "inputs": res["inputs"], "model_version": model_version(region_dir, None)}))
+                                                             "study": res["study"], "inputs": res["inputs"], "model_version": model_version(region_dir, None)}))
                 print(f"  done in {time.time() - t:.0f} s; phases {phases}", flush=True)
                 if not a.keep:
                     shutil.rmtree(folder / "run", ignore_errors=True)

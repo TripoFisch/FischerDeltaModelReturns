@@ -31,6 +31,7 @@ def test_a_network_reads_only_what_its_region_fetches(region_dir, name):
         read += open_network.inflows(j)
     read += list((cfg.get("salt") or {}).get("boundary", {}).values())
     read += [r for r in (cfg.get("salt") or {}).get("rivers", {}).values() if "site" in r]
+    read += [b for st in cfg.get("stations", []) for b in st.get("beside", [])]  # another model beside ours (#194)
     missing = sorted({(s["source"], s["site"]) for s in read} - fetched)
     assert not missing, f"{region.id}: the network reads series its region does not fetch: {missing}"
     # Each tide station a network sets its level from is asked on one datum.

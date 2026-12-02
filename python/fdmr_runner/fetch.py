@@ -54,6 +54,8 @@ from fdmr_adapters.cwms import CwmsAdapter
 from fdmr_adapters.ecostress import EcostressAdapter, LandAsk
 from fdmr_adapters.ndbc import SOURCE as NDBC
 from fdmr_adapters.ndbc import NdbcAdapter
+from fdmr_adapters.noaa_ofs_stations import SOURCE as OFS_STATIONS
+from fdmr_adapters.noaa_ofs_stations import OfsStationsAdapter
 from fdmr_adapters.noaa_tides import OBSERVED
 from fdmr_adapters.noaa_tides import PARAMETER as TIDE
 from fdmr_adapters.noaa_tides import SOURCE as TIDES
@@ -96,6 +98,7 @@ OPENET_DAYS = 60
 SEA_LEVEL_DAYS = 40
 SEA_LEVEL_ASK_DAYS = 10  # the server refuses a longer window over a box
 NWS_OBSERVED_DAYS = 7  # the Weather Service's observations: its last week
+OFS_STATION_DAYS = 8  # a model's levels at its stations: the network's checks look back 7 days (network_run.CHECK_DAYS)
 PREDICTIONS_AHEAD_S = 3 * DAY  # a region station's tide predictions are kept this far ahead (a network's run reaches 2 days past now)
 
 # The host each fetch goes to, by the first word of its label: one queue each,
@@ -105,7 +108,7 @@ HOSTS = {"cdec": "cdec.water.ca.gov", "noaa": "tidesandcurrents.noaa.gov", "nws"
          "ecostress": "earthdata", "opera": "earthdata", "smap": "earthdata", "swot": "earthdata",
          "openet": "openet", "snodas": "nsidc", "cpc": "cpc.ncep.noaa.gov", "usace": "usace",
          "usbr-cvo": "usbr.gov", "cnrfc": "cnrfc.noaa.gov", "rws": "rijkswaterstaat",
-         "cwms": "cwms-data.usace.army.mil"}
+         "cwms": "cwms-data.usace.army.mil", "ofs": "noaa-nos-ofs-pds.s3.amazonaws.com"}
 
 
 def host_of(label: str) -> str:
@@ -347,9 +350,13 @@ def plan_stations(r: Run) -> None:
     """The region's measuring stations (region.toml [[stations]]), each by its
     agency, from where the store's copy ends (USGS's, CDEC's and NOAA's tide
     stations, a level on the station's `datum`; the Corps' CWMS series, its
-    site the series' own name). Rijkswaterstaat's are plan_rws's."""
+    site the series' own name; a NOAA forecast model's level at its own
+    stations, `<ofs>:<name>`, each model's in one fetch per cycle file from
+    where the stations' copies end, at most OFS_STATION_DAYS back).
+    Rijkswaterstaat's are plan_rws's."""
     if not r.gauges_too:
         return
+    models: dict[tuple[str, tuple[int, ...]], list[str]] = {}
     for s in r.region.stations:
         if s["source"] == USGS:  # its readings by parameter
             for p in s["quantities"]:
@@ -391,6 +398,16 @@ def plan_stations(r: Run) -> None:
                 continue
             f0 = window(cov, r.start, after=-6 * 3600)  # its last hours again: the Corps revises recent values
             r.attempt(f"cwms {s['site']} {q}", lambda s=s, q=q, f0=f0: CwmsAdapter(r.store).fetch(s["site"], q, int(f0), int(r.now)))
+        elif s["source"] == OFS_STATIONS:  # a NOAA model's level at its station (#194): grouped by model, below
+            ofs, sep, name = s["site"].partition(":")
+            if not sep or s["quantities"] != ["water_level"] or not s.get("cycles"):
+                raise ValueError(f"station {s['site']}: a model station is <ofs>:<name>, water_level, with its model's `cycles`")
+            models.setdefault((ofs, tuple(s["cycles"])), []).append(name)
+    for (ofs, hours), names in models.items():
+        back = max(r.start, r.now - OFS_STATION_DAYS * DAY)
+        f0 = min(window(r.store.coverage(OFS_STATIONS, f"{ofs}:{n}", "water_level"), back) for n in names)
+        r.attempt(f"ofs {ofs} {len(names)} stations", lambda ofs=ofs, hours=hours, names=names, f0=f0: OfsStationsAdapter(r.store).fetch(
+            ofs, names, list(hours), int(f0), int(r.now)))
 
 
 def plan_swot(r: Run) -> None:

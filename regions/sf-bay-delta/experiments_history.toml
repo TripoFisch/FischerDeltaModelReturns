@@ -13,12 +13,15 @@
 # `barriers`; a scenario's `shift`; `[[experiment.release]]`,
 # `release_inflow` and `[[experiment.section]]` for tracer releases; stations
 # by DSM2 `channel` (with its `nodes` in DWR's v8.2 grid, confirmed by
-# --check in the run's own); `samples` and `summary` for what was measured
-# at a time or summed up in print.
+# --check in the run's own) or by DWR's own QUAL `output` station;
+# `samples` and `summary` for what was measured at a time or summed up in print.
 #
 # DSM2 channel numbers and nodes were found from DWR's v8.2 grid
 # (CADWRDeltaModeling/pydsm, pydsm/viz/maps/v8.2, read 1 Dec 2026) by the
-# places' coordinates (USGS gauges, EMP and Polaris stations).
+# places' coordinates (USGS gauges, EMP and Polaris stations). Emmaton's
+# two stations read DWR's RSAC092 instead: they sit at the downstream end
+# of channel 432, not its middle, and DWR's 2020 grid (the 2026 inputs) ends
+# that channel at a new node, 414, so its middle is elsewhere there.
 
 # ---------------------------------------------------------------- #169
 
@@ -434,10 +437,9 @@ nodes = [42, 43]  # in DWR's v8.2 grid; --check confirms them in the run's
 
 [[experiment.station]]
 name = "D22"
+output = "RSAC092"  # DWR's own Emmaton station (CDEC EMM), the same in every grid
 place = "Sacramento River at Emmaton (EMP D22)"
 quantity = "ec"
-channel = 432
-nodes = [352, 353]  # in DWR's v8.2 grid; --check confirms them in the run's
 
 [[experiment.station]]
 name = "D24"
@@ -539,10 +541,9 @@ nodes = [360, 361]  # in DWR's v8.2 grid; --check confirms them in the run's
 
 [[experiment.station]]
 name = "USGS-652"
+output = "RSAC092"  # DWR's own Emmaton station; 652 is about 500 m downstream of it
 place = "USGS Polaris station 652, Sacramento River near Emmaton"
 quantity = "ec"
-channel = 432
-nodes = [352, 353]  # in DWR's v8.2 grid; --check confirms them in the run's
 
 [[experiment.station]]
 name = "USGS-657"
