@@ -49,10 +49,11 @@ output_a = "HYDROV8.5.1"            # A part of HYDRO's output paths (the DSM2 v
 # survey 999 (2.04 against 1.23 million m3); below +1 m 2,613 against 1,957.
 reservoir_surveys = "bathymetry"
 # Tidal pools missing from DWR's grid (#163), added to every run when set:
-# McCormack-Williamson Tract (tidal_pools.toml). Not yet set: it changes the
-# published HYDRO run, so it is tried first on the runner (fdmr_runner.delta
-# --tidal-pools) and judged against the Mokelumne's gauges.
-# tidal_pools = "tidal_pools.toml"
+# McCormack-Williamson Tract (tidal_pools.toml). Set on 1 December 2026 after
+# a run with it and one without, as of 30 November 2026 00:00, on the runner
+# (tools/validation/flooded_ground/README.md): the pool followed the tide, and
+# 6 of the 10 checked flows came closer to their gauges, 4 moved away.
+tidal_pools = "tidal_pools.toml"
 
 # Live inputs: a DSS path (A to E parts, F added), and the store series feeding it.
 # Past now, an input with a `forecast` follows it (River Forecast Center flows,
