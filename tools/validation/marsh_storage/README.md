@@ -26,7 +26,43 @@ The tide's datums are NOAA's at the nearest of nine stations with NAVD88 (CO-OPS
 
 3DEP's bare earth cannot tell Suisun Marsh's managed wetlands from tidal marsh. Over the audit's largest area (OpenStreetMap relation 8419387, 107 km²) the lowest way over the ground from the mesh's water reaches 92 km² below 1.5 m NAVD88 (spill levels: 0.9 km² below 0.5 m, 32.9 km² at 0.5 to 1.0 m, 59.0 km² at 1.0 to 1.5 m), over ground with a median of 0.3 to 0.5 m: subsided land behind levees, open in the lidar where gates and culverts pass through them. Taken as tidal, they would hold about two metres of water at high tide. Even with the tide's reach at mean higher high water and only ways 30 m wide, 99 km² stayed connected. A natural tidal marsh plain stands near the high tides; a plain well below mean sea level inside a marsh is diked land (a land unit, #128), or a pond whose surface 3DEP flattened as flown. With the band, Suisun's area keeps 10.4 km² of tidal marsh (its fringe on the sloughs).
 
-RESULTS
+## The units (built 1 December 2026)
+
+`marsh_storage.json`, on the Bay mesh published on 30 November 2026 (8,166 nodes): 57 areas, 343 km² (41 marsh, 337 km²; 16 flats, 6 km²).
+
+- **86 units, 101.3 km² of tidal ground**, with a prism of 36.6 million m³ between mean lower low and mean higher high water.
+- **Marsh:** 100.8 of 337.2 km², 35.9 million m³. **Flats:** 0.5 of 6.0 km², 0.7 million m³ (the audit's flats are small pieces; the rest are not reached from the mesh's water or lie below mean lower low water).
+- **23 areas (33.1 km²) the tide does not reach** from the mesh's water: diked, or farther from it than the 600 m about each area read.
+
+By the nearest station:
+
+| Station (NOAA) | Areas' ground, km² | Tidal, km² | Prism, million m³ |
+|---|---|---|---|
+| 9415623 Napa, Napa River | 75.6 | 36.6 | 18.3 |
+| 9415144 Port Chicago | 182.8 | 34.1 | 11.4 |
+| 9414523 Redwood City | 25.7 | 15.7 | 6.1 |
+| 9415218 Mare Island | 12.2 | 7.8 | 0.1 |
+| 9415252 Petaluma River Entrance | 5.0 | 3.5 | 0.1 |
+| 9415102 Martinez-Amorco Pier | 4.2 | 1.6 | 0.2 |
+| 9414750 Alameda | 3.0 | 1.1 | 0.3 |
+| 9414863 Richmond | 1.7 | 0.9 | 0.04 |
+| 9414290 San Francisco | 0.06 | 0.05 | 0.03 |
+
+The largest areas:
+
+| Area (OpenStreetMap) | Where | Ground, km² | Reached by the tide, km² | Tidal (in the band), km² | Below the band, median ground | Prism, million m³ | Units |
+|---|---|---|---|---|---|---|---|
+| relation/1618965 | Napa-Sonoma marshes | 61.5 | 50.8 | 31.2 | 0.73 m | 16.0 | 5 |
+| way/121201342 | Suisun Marsh, north | 45.4 | 34.1 | 13.2 | 0.70 m | 5.2 | 9 |
+| relation/8419387 | Suisun Marsh | 107.4 | 102.5 | 10.4 | 0.40 m | 5.2 | 14 |
+| way/205013641 | the Napa's mouth | 12.2 | 7.9 | 7.8 | 0.81 m | 0.1 | 6 |
+| relation/1618962 | Napa-Sonoma marshes, north | 14.0 | 10.6 | 5.4 | 0.98 m | 2.3 | 2 |
+
+The Napa River mouth's marsh, a plain at 1.8 to 2.1 m against a mean higher high water of 1.87 m at Mare Island, holds almost nothing at a mean tide: it floods on the spring tides, up to its table's top at 2.17 m.
+
+The South Bay's units take Redwood City's datums, its nearest station with NAVD88. The tide is higher toward Alviso (Coyote Creek, NOAA 9414575, has no NAVD88 tie), so their prisms there are low.
+
+**Published:** the Bay's publish puts every unit on the published mesh (all 86 within 1.5 km of a node; their geometry adds 64 kB to the Bay's), and the browser's engine moves parcels into and out of them. The audit's grey dots (`unmodelled_water.json`) still mark these areas.
 
 ## What follows (#228)
 

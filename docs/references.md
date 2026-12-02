@@ -3446,7 +3446,7 @@ Used in:
 
 - `docs/regions/columbia.md:35`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
 - `python/fdmr_plugins/registry.py:243`: "datums, NOAA CO-OPS (ref:noaa_coops_mdapi)",
-- `python/fdmr_runner/marsh_build.py:288`: f"{a.bay_geometry.name} and NOAA's tidal datums (ref:noaa_coops_mdapi). Levels m NAVD88, volumes m3.",
+- `python/fdmr_runner/marsh_build.py:291`: f"{a.bay_geometry.name} and NOAA's tidal datums (ref:noaa_coops_mdapi). Levels m NAVD88, volumes m3.",
 - `regions/columbia/region.toml:113`: (CO-OPS's datums, ref:noaa_coops_mdapi, read 30 Nov 2026); the others (Wauna,
 - `regions/columbia/tidal.toml:123`: top = 4.0       # above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, ref:noaa_coops_mdapi)
 - `regions/sf-bay-delta/flood_stages.toml:33`: (ref:noaa_coops_mdapi): nws_minor 13.02 ft above the station datum; MLLW
@@ -3923,8 +3923,8 @@ Used in:
 - `docs/coverage/sf-bay-delta.md:4`: (ref:osm; © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)), in the box -122.970, 37.080, -121.014, 38.669 (west, south, east, north).
 - `python/fdmr_adapters/osm.py:12`: References: ref:osm (references.toml).
 - `python/fdmr_plugins/registry.py:242`: "the ground, USGS 3DEP (ref:usgs3dep_image); the areas, OpenStreetMap (ref:osm); the tide's "
-- `python/fdmr_runner/marsh_build.py:9`: 1. its outline, OpenStreetMap's (ref:osm, `fdmr_adapters.osm.outlines`);
-- `python/fdmr_runner/marsh_build.py:287`: "outlines, ref:osm), USGS 3DEP's bare earth (ref:usgs3dep_image), the Bay mesh of "
+- `python/fdmr_runner/marsh_build.py:9`: 1. its outline, OpenStreetMap's (ref:osm, `fdmr_adapters.osm.outline_api`);
+- `python/fdmr_runner/marsh_build.py:290`: "outlines, ref:osm), USGS 3DEP's bare earth (ref:usgs3dep_image), the Bay mesh of "
 - `python/fdmr_runner/water_audit.py:7`: The map is OpenStreetMap's (ref:osm), through the Overpass API, in the
 - `python/fdmr_runner/water_audit.py:468`: f"(ref:osm; {a['attribution']}), in the box {', '.join(f'{x:.3f}' for x in a['bbox'])} (west, south, east, north).",
 - `regions/rhine-meuse/blocks/maas.toml:22`: line = { file = "maas.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
@@ -4897,7 +4897,7 @@ Used in:
 - `python/fdmr_runner/ground_build.py:3`: ref:usgs3dep_image), the network's mapped water (ground.toml `water`,
 - `python/fdmr_runner/ground_build.py:34`: GROUND = {"usgs3dep": (usgs3dep.grid, "USGS 3DEP (ref:usgs3dep_image)")}  # ground.toml `ground`: the bare-earth source
 - `python/fdmr_runner/marsh_build.py:11`: (ref:usgs3dep_image) on 3.3 m cells (`fdmr_runner.ground_build`), and the
-- `python/fdmr_runner/marsh_build.py:287`: "outlines, ref:osm), USGS 3DEP's bare earth (ref:usgs3dep_image), the Bay mesh of "
+- `python/fdmr_runner/marsh_build.py:290`: "outlines, ref:osm), USGS 3DEP's bare earth (ref:usgs3dep_image), the Bay mesh of "
 - `python/fdmr_runner/pool_water.py:171`: return out, float(d["dx"]), 0, (f"{src['cells']}: its {d['dx']:.0f} m cells of 3DEP ground (ref:usgs3dep_image)"
 - `python/fdmr_runner/river_channels.py:205`: f"line's {start:.0f} m to node {river['node']}, from USGS 3DEP (ref:usgs3dep_image): at each level the ground "
 - `python/tests/test_whatif.py:448`: at_m = { value = 20000.0, source = "ref:usgs3dep_image" }
@@ -5005,7 +5005,7 @@ Checked: Programme page, FGDC metadata and the zip's size (HTTP HEAD), 29 Nov 20
 Used in:
 
 - `regions/sf-bay-delta/seabed.toml:147`: USGS CoNED San Francisco Bay topobathy (ref:usgs_coned_sfbay): 2 m, one
-- `tools/validation/marsh_storage/README.md:36`: CoNED's topobathymetry** (ref:usgs_coned_sfbay; 2 m, one 12.4 GB file) would give the flats' and creeks' beds that 3DEP flattens.
+- `tools/validation/marsh_storage/README.md:72`: CoNED's topobathymetry** (ref:usgs_coned_sfbay; 2 m, one 12.4 GB file) would give the flats' and creeks' beds that 3DEP flattens.
 
 ## hfradar
 
