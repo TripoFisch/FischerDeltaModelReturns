@@ -641,12 +641,12 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 231,
+     "line": 257,
      "text": "data = \"IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until"
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 243,
+     "line": 269,
      "text": "data = \"the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)\""
     },
     {
@@ -1002,7 +1002,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 231,
+     "line": 257,
      "text": "data = \"IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until"
     },
     {
@@ -1142,7 +1142,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 243,
+     "line": 269,
      "text": "data = \"the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)\""
     },
     {
@@ -1534,7 +1534,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 143,
+     "line": 169,
      "text": "data = \"USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr"
     },
     {
@@ -1763,7 +1763,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 107,
+     "line": 133,
      "text": "data = \"USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)\""
     },
     {
@@ -2016,7 +2016,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 203,
+     "line": 229,
      "text": "data = \"DSM2's HYDRO as DWR runs it (ref:dsm2)\""
     },
     {
@@ -2461,7 +2461,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 217,
+     "line": 243,
      "text": "data = \"DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref"
     },
     {
@@ -2627,7 +2627,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 218,
+     "line": 244,
      "text": "held_out = \"the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, ref:dwr_deltacd). The prescribed series: no, DWR ma"
     },
     {
@@ -3880,7 +3880,7 @@
    "used": [
     {
      "file": "docs/regions/columbia.md",
-     "line": 124,
+     "line": 126,
      "text": "CMOP** is now a program of the Columbia River Inter-Tribal Fish Commission (CRITFC took it on in 2020; ref:cmop_critfc). The old hosts (stccmop.org) do not connect."
     }
    ]
@@ -5860,7 +5860,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 132,
+     "line": 158,
      "text": "held_out = \"the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, ref:dwr2022dsm2cal); 2015 is inside it\""
     }
    ]
@@ -6874,7 +6874,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 179,
+     "line": 205,
      "text": "data = \"ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys\""
     }
    ]
@@ -6893,12 +6893,12 @@
    "used": [
     {
      "file": "docs/regions/columbia.md",
-     "line": 141,
+     "line": 143,
      "text": "The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015)."
     },
     {
      "file": "docs/regions/columbia.md",
-     "line": 279,
+     "line": 299,
      "text": "At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015)."
     },
     {
@@ -8363,7 +8363,7 @@
    "used": [
     {
      "file": "docs/regions/columbia.md",
-     "line": 115,
+     "line": 117,
      "text": "| **NOAA NCEI CUDEM 1/9″** (ref:ncei_cudem) | Topobathymetry, about 3 m cells, NAVD88. 17 Columbia tiles (`ncei19_*_2024v1`), mouth to Bonneville. Not subject to copyright in the US | **used**: the ne"
     },
     {
@@ -8383,12 +8383,12 @@
     },
     {
      "file": "regions/columbia/flood_stages.toml",
-     "line": 17,
+     "line": 19,
      "text": "beds are CUDEM's (ref:ncei_cudem), its sea level NOAA's on NAVD88."
     },
     {
      "file": "regions/columbia/flood_stages.toml",
-     "line": 19,
+     "line": 21,
      "text": "tidal = { datum = \"NAVD88\", source = \"ref:ncei_cudem\" }"
     },
     {
@@ -8400,6 +8400,11 @@
      "file": "regions/sf-bay-delta/seabed.toml",
      "line": 144,
      "text": "NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a"
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 93,
+     "text": "data = \"NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)\""
     }
    ]
   },
@@ -8465,7 +8470,7 @@
    "used": [
     {
      "file": "docs/regions/columbia.md",
-     "line": 109,
+     "line": 111,
      "text": "NGVD29 to NAVD88:** NOAA's NCAT (ref:ngs_ncat) adds 1.054 m at Vancouver, 1.057 m at Portland, 0.999 m at St Helens, 0.969 m at Longview and 1.017 m at Bonneville."
     },
     {
@@ -8480,8 +8485,8 @@
     },
     {
      "file": "regions/columbia/flood_stages.toml",
-     "line": 13,
-     "text": "NAVD88 by NOAA's NCAT (ref:ngs_ncat) and used only where its observed stage"
+     "line": 12,
+     "text": "NCAT (ref:ngs_ncat) and used only where its observed stage agrees with the"
     },
     {
      "file": "regions/sf-bay-delta/flood_stages.toml",
@@ -8591,7 +8596,7 @@
    "used": [
     {
      "file": "docs/regions/columbia.md",
-     "line": 35,
+     "line": 37,
      "text": "Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu"
     },
     {
@@ -8668,7 +8673,7 @@
    "used": [
     {
      "file": "docs/regions/columbia.md",
-     "line": 35,
+     "line": 37,
      "text": "Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu"
     },
     {
@@ -8700,6 +8705,11 @@
      "file": "regions/sf-bay-delta/flood_stages.toml",
      "line": 95,
      "text": "nos_major 13.79 ft above the station datum; ref:noaa_coops_mdapi), made by"
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 93,
+     "text": "data = \"NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)\""
     }
    ]
   },
@@ -8717,6 +8727,11 @@
      "file": "python/fdmr_adapters/noaa_ofs.py",
      "line": 28,
      "text": "References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml)."
+    },
+    {
+     "file": "python/fdmr_adapters/noaa_ofs_stations.py",
+     "line": 5,
+     "text": "open bucket (ref:noaa_ofs):"
     },
     {
      "file": "python/fdmr_plugins/registry.py",
@@ -8752,14 +8767,34 @@
      "text": "SSCOFS**, the Salish Sea and Columbia River Operational Forecast System (ref:noaa_sscofs), is live."
     },
     {
+     "file": "python/fdmr_adapters/noaa_ofs_stations.py",
+     "line": 10,
+     "text": "it. For SSCOFS (ref:noaa_sscofs; checked 30 Nov 2026) the nowcast file is"
+    },
+    {
+     "file": "python/fdmr_adapters/noaa_ofs_stations.py",
+     "line": 41,
+     "text": "NOWCAST_S = 6 * 3600  # a cycle's nowcast reaches back 6 hours (ref:noaa_sscofs)"
+    },
+    {
      "file": "regions/columbia/region.toml",
      "line": 10,
      "text": "Rhine-Meuse's is. NOAA's own model of this water, SSCOFS (ref:noaa_sscofs;"
     },
     {
      "file": "regions/columbia/region.toml",
-     "line": 242,
-     "text": "21 UTC) lands on NOAA's bucket, about 3 h 25 min later (ref:noaa_sscofs), and"
+     "line": 151,
+     "text": "NOAA's own model of the estuary, SSCOFS (ref:noaa_sscofs; it replaced"
+    },
+    {
+     "file": "regions/columbia/region.toml",
+     "line": 280,
+     "text": "3 h 25 min later (ref:noaa_sscofs), and after the Bay-Delta's 6-hourly cycle"
+    },
+    {
+     "file": "tools/validation/checks.toml",
+     "line": 93,
+     "text": "data = \"NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)\""
     }
    ]
   },
@@ -8896,7 +8931,12 @@
     {
      "file": "regions/columbia/region.toml",
      "line": 11,
-     "text": "CREOFS was retired in Sep 2024, ref:noaa_scn24_77), is to run beside it in"
+     "text": "CREOFS was retired in Sep 2024, ref:noaa_scn24_77), runs beside it in the"
+    },
+    {
+     "file": "regions/columbia/region.toml",
+     "line": 152,
+     "text": "CREOFS in September 2024, ref:noaa_scn24_77), at its stations beside the"
     }
    ]
   },
@@ -8913,7 +8953,7 @@
    "used": [
     {
      "file": "docs/regions/columbia.md",
-     "line": 92,
+     "line": 94,
      "text": "From NWPS (ref:nwps):"
     },
     {
@@ -8950,6 +8990,46 @@
      "file": "regions/columbia/flood_stages.toml",
      "line": 4,
      "text": "The Weather Service's stages (NWPS, ref:nwps; read 30 Nov 2026), in feet on"
+    },
+    {
+     "file": "regions/columbia/flood_stages.toml",
+     "line": 28,
+     "text": "Read from the Weather Service's NWPS API (ref:nwps) on 2026-12-01; each gauge's `url` is where."
+    },
+    {
+     "file": "regions/columbia/flood_stages.toml",
+     "line": 30,
+     "text": "Columbia River at Longview: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build'"
+    },
+    {
+     "file": "regions/columbia/flood_stages.toml",
+     "line": 47,
+     "text": "Willamette River above Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read "
+    },
+    {
+     "file": "regions/columbia/flood_stages.toml",
+     "line": 65,
+     "text": "Willamette River below Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the mo"
+    },
+    {
+     "file": "regions/columbia/flood_stages.toml",
+     "line": 82,
+     "text": "Willamette River at Portland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_buil"
+    },
+    {
+     "file": "regions/columbia/flood_stages.toml",
+     "line": 99,
+     "text": "Columbia River at St. Helens: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_buil"
+    },
+    {
+     "file": "regions/columbia/flood_stages.toml",
+     "line": 116,
+     "text": "Columbia River at Vancouver: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build"
+    },
+    {
+     "file": "regions/columbia/flood_stages.toml",
+     "line": 133,
+     "text": "Columbia River at Wauna: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build's d"
     },
     {
      "file": "regions/sf-bay-delta/flood_stages.toml",
@@ -9706,7 +9786,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 93,
+     "line": 119,
      "text": "data = \"Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2\""
     },
     {
@@ -9842,7 +9922,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 143,
+     "line": 169,
      "text": "data = \"USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr"
     }
    ]
@@ -10800,7 +10880,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 93,
+     "line": 119,
      "text": "data = \"Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2\""
     },
     {
@@ -10947,7 +11027,7 @@
    "used": [
     {
      "file": "docs/regions/columbia.md",
-     "line": 151,
+     "line": 153,
      "text": "Data:** Zenodo (ref:karna2015data), CC BY-NC-SA 4.0. Usable for the model's validation with attribution; not for commercial use."
     }
    ]
@@ -10986,7 +11066,7 @@
    "used": [
     {
      "file": "tools/validation/checks.toml",
-     "line": 217,
+     "line": 243,
      "text": "data = \"DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref"
     },
     {
@@ -11214,7 +11294,7 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 167,
+     "line": 193,
      "text": "data = \"USGS's San Francisco Bay cruise profiles (ref:usgs_sfbay_wq)\""
     }
    ]
@@ -11814,7 +11894,7 @@
    "used": [
     {
      "file": "docs/regions/columbia.md",
-     "line": 82,
+     "line": 84,
      "text": "Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`."
     },
     {
@@ -11824,7 +11904,7 @@
     },
     {
      "file": "regions/columbia/region.toml",
-     "line": 151,
+     "line": 187,
      "text": "Bonneville Dam's hourly mean outflow, the Corps' (ref:usace_cwms): USGS's"
     },
     {
@@ -12398,7 +12478,7 @@
    "used": [
     {
      "file": "docs/regions/columbia.md",
-     "line": 57,
+     "line": 59,
      "text": "All from the USGS Water Data APIs (ref:usgs_waterdata): 15-minute values, provisional, public domain. **No active site in the area reports salinity (00480) or a water-surface elevation on NAVD88 (6262"
     },
     {
@@ -12528,12 +12608,12 @@
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 107,
+     "line": 133,
      "text": "data = \"USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)\""
     },
     {
      "file": "tools/validation/checks.toml",
-     "line": 155,
+     "line": 181,
      "text": "data = \"USGS field measurements (ref:usgs_waterdata)\""
     },
     {
@@ -13811,12 +13891,12 @@
     },
     {
      "file": "python/fdmr_runner/network_run.py",
-     "line": 64,
+     "line": 66,
      "text": "KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)"
     },
     {
      "file": "python/fdmr_runner/network_run.py",
-     "line": 69,
+     "line": 71,
      "text": "(ref:wooster1969), a litre of the water taken as a kilogram (at sea water's"
     },
     {

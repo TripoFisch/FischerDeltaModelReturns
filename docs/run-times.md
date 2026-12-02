@@ -232,6 +232,17 @@ Its fetch adds ten Rijkswaterstaat stations (five levels, five chloride) to the 
 
 On the runner, in the first live hourly cycle (29 Nov 2026, 23:20 UTC), the solver took 5.9 s.
 
+## The Columbia, an hourly cycle by hand (#194, 1 Dec 2026)
+
+The Columbia's hourly cycle, run by hand in the development box (WSL) on a store of its own, each step through `fdmr_runner.stepstat` (`docs/regions/columbia.md`, "Its cost on CT 705"). Not yet on the runner; its timetable is written and not switched on.
+
+| Step | Wall | Peak memory | What |
+|---|---|---|---|
+| fetch, the first | 218 s | 72 MB | 16 days of the region's gauges and stations, and 8 days of SSCOFS's nowcast station files (31 files of 4.2 MB, fetched whole on their own queue) |
+| fetch, hourly | 40 s | 65 MB | the newest readings; SSCOFS's newest station file when one has landed, one every 6 hours |
+| network | 3 s | 53 MB | 17 days at 300 s, 10 channels, no salt; the checks against NOAA's stations and SSCOFS |
+| publish | 6 s | 90 MB | both reaches and the ledger, 3.6 MB |
+
 ## The coast past the Bay (#113, 29 Nov 2026)
 
 `fdmr_runner.coast` runs in each Delta cycle after the Bay. NOAA's West Coast model (WCOFS) runs once a day, so most runs only rejoin the coast to the Bay's newest hours.

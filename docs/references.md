@@ -255,8 +255,8 @@ Used in:
 - `regions/sf-bay-delta/fishing.toml:132`: (ref:ltmrdata, 1959-2026, 2,138 samples with one; tools/validation/
 - `regions/sf-bay-delta/fishing.toml:164`: American, Feather and Delta reaches (ref:ltmrdata, 1959-2026, 174 samples
 - `regions/sf-bay-delta/fishing.toml:205`: reaches (ref:ltmrdata, 1959-2026, 72 samples with one; tools/validation/
-- `tools/validation/checks.toml:231`: data = "IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until
-- `tools/validation/checks.toml:243`: data = "the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)"
+- `tools/validation/checks.toml:257`: data = "IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until
+- `tools/validation/checks.toml:269`: data = "the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)"
 - `tools/validation/fish_history/README.md:11`: | `ltmrdata-github` (ref:ltmrdata) | IEP's ten fish surveys in common columns, 1959-2026: each sample's place, time, temperature and salinity, and its catch by taxon and length | CC BY 4.0 (edi.1075.1
 - `tools/validation/fish_history/fish.py:54`: "ltmrdata-github": {"ref": "ref:ltmrdata", "publish": True,
 - `tools/validation/fish_history/ltmr.py:2`: (#183; ref:ltmrdata): ten surveys in common columns (Bay Study, DJFMP, EDSM,
@@ -412,7 +412,7 @@ Checked: Downloaded from the portal and its tables and metadata worksheet read, 
 
 Used in:
 
-- `tools/validation/checks.toml:231`: data = "IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until
+- `tools/validation/checks.toml:257`: data = "IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until
 - `tools/validation/fish_history/README.md:13`: | `cdfw-cvas` (ref:cdfw_cvas) | The Central Valley Angler Survey, July 2009 to December 2016: monthly angler-hours and fish kept and released by river section | Its metadata asks users to contact the 
 - `tools/validation/fish_history/areas.toml:80`: its data, ref:cdfw_cvas), each with the areas and reaches it spans. Section 1
 - `tools/validation/fish_history/cvas.py:1`: """Import CDFW's Central Valley Angler Survey (#183; ref:cdfw_cvas): monthly
@@ -478,7 +478,7 @@ Checked: The matrices and their metadata sheets read, 30 Nov 2026
 
 Used in:
 
-- `tools/validation/checks.toml:243`: data = "the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)"
+- `tools/validation/checks.toml:269`: data = "the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)"
 - `tools/validation/fish_history/README.md:12`: | `cdfw-bay-study` (ref:cdfw_baystudy) | The Bay Study's catch matrices, 1980-2025: every tow, with the midwater trawl's surface and column-average water and the otter trawl's bottom water, and catch 
 - `tools/validation/fish_history/baystudy.py:2`: ref:cdfw_baystudy): every midwater (MWT) and otter trawl (OT) tow,
 - `tools/validation/fish_history/fish.py:56`: "cdfw-bay-study": {"ref": "ref:cdfw_baystudy", "publish": True,
@@ -653,7 +653,7 @@ Used in:
 - `regions/sf-bay-delta/hindcasts.toml:11`: 2023.01 historical update (1990 to 2021, ref:dwr2023dsm2input), as the
 - `tools/validation/backtrace/README.md:26`: The flows:** DWR's historical DSM2 study, the 2023.01 update for 1990-2021 (ref:dwr2023dsm2input), run by HYDRO as the #169 experiments run it. It includes the barrier, the exports and the pulse flow 
 - `tools/validation/backtrace/oltmann_1997.py:6`: historical update, ref:dwr2023dsm2input, as the #169 experiments run it),
-- `tools/validation/checks.toml:143`: data = "USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr
+- `tools/validation/checks.toml:169`: data = "USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr
 - `tools/validation/hindcasts/README.md:16`: Its inputs.** DWR's 2026 input set (ref:dwr2026dsm2input) holds the boundary flows only from October 2006, and a 2004 run on it stopped in HYDRO's first hour (1 Dec 2026): it has no gate settings (Tom
 - `tools/validation/history/README.md:27`: Inputs.** DWR's historical inputs for the year: the DSM2 2023.01 historical update, 1990 to 2021 (ref:dwr2023dsm2input). The region's own 2026 set begins in September 2014.
 
@@ -720,7 +720,7 @@ Used in:
 - `regions/sf-bay-delta/river_breaches.toml:30`: 85.92 ft over a zero of 2.95 ft NGVD29 (ref:cdec, MRY), so 12.9 ft (3.9 m)
 - `regions/sf-bay-delta/river_channels.toml:37`: hourly, ref:cdec, read 30 Nov 2026; mean daily low 1.13 m). 3DEP reads water
 - `regions/sf-bay-delta/tidal_pools.toml:38`: start_m = { value = 1.46, source = "ref:cdec", note = "Benson's Ferry's mean stage over the dry autumn of 2024, 1 September to 30 November (CDEC BEN hourly), as ground.toml's width_level" }
-- `tools/validation/checks.toml:107`: data = "USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)"
+- `tools/validation/checks.toml:133`: data = "USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)"
 - `tools/validation/flooded_ground/check.py:7`: zero; ref:cdec), hourly, every bank face given that level. The block runs on
 - `tools/validation/flooded_ground/check.py:82`: " from CDEC (ref:cdec). Times s since 1970 UTC.", "station": station, "values": vals}) + "\n", encoding="utf-8")
 - `tools/validation/hindcasts/prepare_jones2004.py:9`: and CDEC daily pumping and reservoir releases (ref:cdec). Dates are
@@ -779,7 +779,7 @@ Used in:
 - `regions/sf-bay-delta/dsm2.toml:1`: DSM2 for the Delta reach (specification 7.2; ref:dsm2): DWR's own historical study, run
 - `runner/dsm2/gtm-sediment.patch:6`: FDMR's change to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2), for suspended
 - `runner/dsm2/gtm-speed.patch:6`: FDMR's speed-up to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2),
-- `tools/validation/checks.toml:203`: data = "DSM2's HYDRO as DWR runs it (ref:dsm2)"
+- `tools/validation/checks.toml:229`: data = "DSM2's HYDRO as DWR runs it (ref:dsm2)"
 - `tools/validation/solver/README.md:157`: What was built.** `fdmr_plugins.dsm2.tidefile` writes a tidefile in DSM2's format from our solver, so that DWR's QUAL (and GTM) run on our flows. Its docstring says what QUAL and GTM read, from DSM2 v
 - `tools/validation/solver/README.md:225`: The laws.** `fdmr_math::saint_venant::Gate` (and a pool's gated `Opening`) passes each device's flow by DSM2's own laws (v8.5.1 `hydrolib/gate_calc.f90`, ref:dsm2). The flow is `C n f sqrt(2g) A sqrt(
 - `tools/validation/solver/README.md:493`: HYDRO's reaches.** HYDRO integrates each reach's continuity and momentum at quadrature points (FOURPT's method, ref:delong1997fourpt; DSM2's hydrolib/floweq1d.f90, ref:dsm2). It always uses three (com
@@ -909,7 +909,7 @@ Checked: Station, field and lab tables queried, 29 Nov 2026: 2,073 conductance s
 
 Used in:
 
-- `tools/validation/checks.toml:217`: data = "DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref
+- `tools/validation/checks.toml:243`: data = "DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref
 - `tools/validation/land_drains/drains_128.py:12`: 1. **DWR's grab samples in the Delta's island drains** (ref:dwr_wq_discrete):
 - `tools/validation/land_drains/drains_128.py:157`: "source": "ref:dwr_wq_discrete (data.cnra.ca.gov, water-quality-data: stations, field and lab results); "
 - `tools/validation/land_drains/land_salt_191.md:12`: The channels by the islands:** DWR's discrete conductance (ref:dwr_wq_discrete), medians in MWQI's main years (1987-1994) against the runs' judged days:
@@ -967,7 +967,7 @@ Used in:
 - `regions/sf-bay-delta/land.toml:79`: root_depth = { lowland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
 - `tools/land_units.py:2`: soil, from DWR's DeltaCD inputs (ref:dwr_deltacd), into
 - `tools/land_units.py:51`: "source": f"ref:dwr_deltacd: https://github.com/{REPO}/tree/{COMMIT}/{FILES} "
-- `tools/validation/checks.toml:218`: held_out = "the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, ref:dwr_deltacd). The prescribed series: no, DWR ma
+- `tools/validation/checks.toml:244`: held_out = "the salt-balance and soil-store laws: yes, nothing in them is fitted to drain samples (the soil store's sizes are DeltaCD's and DETAW's, ref:dwr_deltacd). The prescribed series: no, DWR ma
 - `tools/validation/land_drains/drains_128.py:17`: is missing. Each station is placed on its DeltaCD subarea (ref:dwr_deltacd),
 - `tools/validation/land_drains/drains_128.py:158`: "subareas and node shares ref:dwr_deltacd (detaw_168_subareas.geojson, drainage_factors_dsm2.csv)",
 - `tools/validation/land_drains/land_salt_191.md:3`: Made 30 Nov 2026 from the experiments' fixed-block runs (runner_jobs_15, main 183b13f; `exp124_drains_fixed.tgz`), DWR's DSM2 inputs of 2026-04-16 (ref:dwr2026dsm2input) and DeltaCD at 165022f (ref:dw
@@ -1490,7 +1490,7 @@ Checked: Read 30 Nov 2026, with NANOOS ERDDAP (erddap.nanoos.org)
 
 Used in:
 
-- `docs/regions/columbia.md:124`: CMOP** is now a program of the Columbia River Inter-Tribal Fish Commission (CRITFC took it on in 2020; ref:cmop_critfc). The old hosts (stccmop.org) do not connect.
+- `docs/regions/columbia.md:126`: CMOP** is now a program of the Columbia River Inter-Tribal Fish Commission (CRITFC took it on in 2020; ref:cmop_critfc). The old hosts (stccmop.org) do not connect.
 
 ## rd800
 
@@ -2305,7 +2305,7 @@ Used in:
 - `tools/validation/benchmarks.toml:20`: source = "ref:dwr2022dsm2cal, Fig 1-6(d), p. 1-16"
 - `tools/validation/benchmarks.toml:30`: source = "ref:dwr2022dsm2cal, Fig 1-14(c), p. 1-29"
 - `tools/validation/benchmarks.toml:39`: source = "ref:dwr2022dsm2cal, Fig 1-17(c), p. 1-32"
-- `tools/validation/checks.toml:132`: held_out = "the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, ref:dwr2022dsm2cal); 2015 is inside it"
+- `tools/validation/checks.toml:158`: held_out = "the 2018, 2021 and 2023 periods are after DSM2 v8.2's EC calibration (WY2010-2017, ref:dwr2022dsm2cal); 2015 is inside it"
 
 ## henderson1966
 
@@ -2749,7 +2749,7 @@ Used in:
 - `regions/sf-bay-delta/blooms.toml:24`: al. 2022, ref:kurobe2022; 424 samples, each classed by its own measured
 - `tools/validation/blooms/README.md:7`: | `check_1076.py` | Kurobe et al. (2022), EDI edi.1076.1 (ref:kurobe2022): 424 samples, 2014–2019 | *Microcystis* cells (qPCR), colony biovolume (tow net) and total microcystin: the share detected, th
 - `tools/validation/blooms/results.md:3`: Data.** Kurobe, Lehman, Lesmeister and Teh (2022), EDI edi.1076.1 (ref:kurobe2022). The table's MD5 matches EDI's record.
-- `tools/validation/checks.toml:179`: data = "ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys"
+- `tools/validation/checks.toml:205`: data = "ref:kurobe2022 (EDI edi.1076.1) and the visual index surveys"
 
 ## karna2015
 
@@ -2761,8 +2761,8 @@ Checked: Full text read (NOAA repository copy, noaa/59427), 30 Nov 2026
 
 Used in:
 
-- `docs/regions/columbia.md:141`: The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
-- `docs/regions/columbia.md:279`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
+- `docs/regions/columbia.md:143`: The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
+- `docs/regions/columbia.md:299`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
 - `regions/columbia/tidal.toml:45`: estuary, z0 = 1e-4 m (ref:karna2015, Table 2), gives about 0.018 by the log
 
 ## lacy2023
@@ -3374,14 +3374,15 @@ Checked: Tile index and URL list on the NOAA coastal lidar bucket, metadata XML,
 
 Used in:
 
-- `docs/regions/columbia.md:115`: | **NOAA NCEI CUDEM 1/9″** (ref:ncei_cudem) | Topobathymetry, about 3 m cells, NAVD88. 17 Columbia tiles (`ncei19_*_2024v1`), mouth to Bonneville. Not subject to copyright in the US | **used**: the ne
+- `docs/regions/columbia.md:117`: | **NOAA NCEI CUDEM 1/9″** (ref:ncei_cudem) | Topobathymetry, about 3 m cells, NAVD88. 17 Columbia tiles (`ncei19_*_2024v1`), mouth to Bonneville. Not subject to copyright in the US | **used**: the ne
 - `python/fdmr_adapters/ncei_dem.py:18`: References: ref:ncei_cudem (references.toml).
 - `regions/columbia/blocks/tidal.toml:19`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
 - `regions/columbia/blocks/tidal.toml:20`: sections = { file = "tidal.json", source = "ref:ncei_cudem", note = "each channel's line and its cross-sections, built by fdmr_runner.network_build" }
-- `regions/columbia/flood_stages.toml:17`: beds are CUDEM's (ref:ncei_cudem), its sea level NOAA's on NAVD88.
-- `regions/columbia/flood_stages.toml:19`: tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
+- `regions/columbia/flood_stages.toml:19`: beds are CUDEM's (ref:ncei_cudem), its sea level NOAA's on NAVD88.
+- `regions/columbia/flood_stages.toml:21`: tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
 - `regions/columbia/tidal.toml:8`: arc-second topobathymetry (ref:ncei_cudem; NAVD88), sampled across each
 - `regions/sf-bay-delta/seabed.toml:144`: NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a
+- `tools/validation/checks.toml:93`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
 
 ## gfswave
 
@@ -3416,10 +3417,10 @@ Checked: Read live by fdmr_runner.flood_build, 29 Nov 2026 (VERTCON 3.0, NADCON 
 
 Used in:
 
-- `docs/regions/columbia.md:109`: NGVD29 to NAVD88:** NOAA's NCAT (ref:ngs_ncat) adds 1.054 m at Vancouver, 1.057 m at Portland, 0.999 m at St Helens, 0.969 m at Longview and 1.017 m at Bonneville.
+- `docs/regions/columbia.md:111`: NGVD29 to NAVD88:** NOAA's NCAT (ref:ngs_ncat) adds 1.054 m at Vancouver, 1.057 m at Portland, 0.999 m at St Helens, 0.969 m at Longview and 1.017 m at Bonneville.
 - `python/fdmr_adapters/ncat.py:5`: References: ref:ngs_ncat (references.toml). Public domain (NOAA).
 - `python/fdmr_runner/flood_build.py:13`: NOAA's NCAT (VERTCON; ref:ngs_ncat). On a network reach, the gauge's
-- `regions/columbia/flood_stages.toml:13`: NAVD88 by NOAA's NCAT (ref:ngs_ncat) and used only where its observed stage
+- `regions/columbia/flood_stages.toml:12`: NCAT (ref:ngs_ncat) and used only where its observed stage agrees with the
 - `regions/sf-bay-delta/flood_stages.toml:10`: gauge stated on NGVD29, NOAA's NCAT shift (VERTCON, ref:ngs_ncat) at the
 - `regions/sf-bay-delta/islands.toml:7`: (VERTCON, ref:ngs_ncat) at the island.
 - `regions/sf-bay-delta/islands.toml:35`: tract's middle (37.939 N, 121.496 W) is +0.674 m (ref:ngs_ncat, 29 Nov 2026).
@@ -3471,7 +3472,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
-- `docs/regions/columbia.md:35`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
+- `docs/regions/columbia.md:37`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
 - `python/fdmr_adapters/noaa_tides.py:22`: References: ref:noaa_coops (references.toml).
 - `regions/columbia/tidal.toml:57`: Cape Disappointment's level (NOAA 9440581, on NAVD88, 6-minute; ref:noaa_coops),
 - `regions/sf-bay-delta/blocks/bay.toml:26`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
@@ -3503,13 +3504,14 @@ Checked: floodlevels.json and datums.json for 9414290 read 29 Nov 2026
 
 Used in:
 
-- `docs/regions/columbia.md:35`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
+- `docs/regions/columbia.md:37`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
 - `regions/columbia/region.toml:113`: (CO-OPS's datums, ref:noaa_coops_mdapi, read 30 Nov 2026); the others (Wauna,
 - `regions/columbia/tidal.toml:123`: top = 4.0       # above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, ref:noaa_coops_mdapi)
 - `regions/sf-bay-delta/flood_stages.toml:33`: (ref:noaa_coops_mdapi): nws_minor 13.02 ft above the station datum; MLLW
 - `regions/sf-bay-delta/flood_stages.toml:53`: nos_major 14.03 ft above the station datum; ref:noaa_coops_mdapi), made by
 - `regions/sf-bay-delta/flood_stages.toml:74`: nos_major 12.94 ft above the station datum; ref:noaa_coops_mdapi), made by
 - `regions/sf-bay-delta/flood_stages.toml:95`: nos_major 13.79 ft above the station datum; ref:noaa_coops_mdapi), made by
+- `tools/validation/checks.toml:93`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
 
 ## noaa_ofs
 
@@ -3520,6 +3522,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `python/fdmr_adapters/noaa_ofs.py:28`: References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml).
+- `python/fdmr_adapters/noaa_ofs_stations.py:5`: open bucket (ref:noaa_ofs):
 - `python/fdmr_plugins/registry.py:242`: "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)", "fdmr_plugins.fvcom")],
 - `regions/sf-bay-delta/blocks/bay.toml:23`: forecast_hours = { file = "bay.toml", at = "forecast_hours", unit = "h", source = "ref:noaa_ofs" }
 - `regions/sf-bay-delta/blocks/bay.toml:25`: extension = { file = "bay.toml", at = "extension", source = ["ref:noaa_ofs", "ref:cdec"] }
@@ -3535,8 +3538,12 @@ Checked: Bucket listing and a cycle's files and run log read, 30 Nov 2026
 Used in:
 
 - `docs/regions/columbia.md:16`: SSCOFS**, the Salish Sea and Columbia River Operational Forecast System (ref:noaa_sscofs), is live.
+- `python/fdmr_adapters/noaa_ofs_stations.py:10`: it. For SSCOFS (ref:noaa_sscofs; checked 30 Nov 2026) the nowcast file is
+- `python/fdmr_adapters/noaa_ofs_stations.py:41`: NOWCAST_S = 6 * 3600  # a cycle's nowcast reaches back 6 hours (ref:noaa_sscofs)
 - `regions/columbia/region.toml:10`: Rhine-Meuse's is. NOAA's own model of this water, SSCOFS (ref:noaa_sscofs;
-- `regions/columbia/region.toml:242`: 21 UTC) lands on NOAA's bucket, about 3 h 25 min later (ref:noaa_sscofs), and
+- `regions/columbia/region.toml:151`: NOAA's own model of the estuary, SSCOFS (ref:noaa_sscofs; it replaced
+- `regions/columbia/region.toml:280`: 3 h 25 min later (ref:noaa_sscofs), and after the Bay-Delta's 6-hourly cycle
+- `tools/validation/checks.toml:93`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
 
 ## sfbofs_info
 
@@ -3600,7 +3607,8 @@ Checked: Read 30 Nov 2026
 Used in:
 
 - `docs/regions/columbia.md:11`: CREOFS** is gone. NOAA's Service Change Notice 24-77 (ref:noaa_scn24_77) started SSCOFS on or about 9 Sep 2024 and decommissioned the SELFE-based CREOFS.
-- `regions/columbia/region.toml:11`: CREOFS was retired in Sep 2024, ref:noaa_scn24_77), is to run beside it in
+- `regions/columbia/region.toml:11`: CREOFS was retired in Sep 2024, ref:noaa_scn24_77), runs beside it in the
+- `regions/columbia/region.toml:152`: CREOFS in September 2024, ref:noaa_scn24_77), at its stations beside the
 
 ## nwps
 
@@ -3612,7 +3620,7 @@ Checked: Read by fdmr_runner.flood_build for every gauge on the Bay-Delta's mode
 
 Used in:
 
-- `docs/regions/columbia.md:92`: From NWPS (ref:nwps):
+- `docs/regions/columbia.md:94`: From NWPS (ref:nwps):
 - `docs/specification.md:685`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
 - `python/fdmr_adapters/nwps.py:14`: References: ref:nwps (references.toml). Public domain (NOAA).
 - `python/fdmr_plugins/registry.py:111`: "NOAA National Water Model (ref:nwm), through the NWPS (ref:nwps); NRCS NEH 630 chapter 10 (runoff equation; "
@@ -3620,6 +3628,14 @@ Used in:
 - `python/fdmr_runner/flood_build.py:172`: + (", and its rating (stage ft, flow cfs)" if "rating" in g else "") + f", from NWPS (ref:nwps; `url`), read {g['read']}."
 - `python/fdmr_runner/flood_build.py:232`: f.write(head + BUILT + "\n# Read from the Weather Service's NWPS API (ref:nwps) on " + TODAY + "; each gauge's `url` is where.\n\n" + body)
 - `regions/columbia/flood_stages.toml:4`: The Weather Service's stages (NWPS, ref:nwps; read 30 Nov 2026), in feet on
+- `regions/columbia/flood_stages.toml:28`: Read from the Weather Service's NWPS API (ref:nwps) on 2026-12-01; each gauge's `url` is where.
+- `regions/columbia/flood_stages.toml:30`: Columbia River at Longview: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build'
+- `regions/columbia/flood_stages.toml:47`: Willamette River above Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 
+- `regions/columbia/flood_stages.toml:65`: Willamette River below Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the mo
+- `regions/columbia/flood_stages.toml:82`: Willamette River at Portland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_buil
+- `regions/columbia/flood_stages.toml:99`: Columbia River at St. Helens: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_buil
+- `regions/columbia/flood_stages.toml:116`: Columbia River at Vancouver: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build
+- `regions/columbia/flood_stages.toml:133`: Columbia River at Wauna: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build's d
 - `regions/sf-bay-delta/flood_stages.toml:6`: (ref:nwps), by fdmr_runner.flood_build stages; their categories are its
 - `regions/sf-bay-delta/flood_stages.toml:115`: Read from the Weather Service's NWPS API (ref:nwps) on 2026-11-29; each gauge's `url` is where.
 - `regions/sf-bay-delta/flood_stages.toml:117`: Sacramento River above Bend Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-2
@@ -3897,7 +3913,7 @@ Checked: Crossref record of the DOI; report read from the USGS scan, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:798`: "every Maryland dye cloud (ref:nordin1974) is more skewed than shear gives (measured 0.7-3.1, predicted "
-- `tools/validation/checks.toml:93`: data = "Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2"
+- `tools/validation/checks.toml:119`: data = "Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2"
 - `tools/validation/maryland_dye/README.md:5`: Source.** Nordin, C. F., and Sabol, G. V. (1974), *Empirical data on longitudinal dispersion in rivers*, USGS Water-Resources Investigations 74-20 (ref:nordin1974, doi:10.3133/wri7420, public domain).
 - `tools/validation/maryland_dye/check_curves.py:3`: printout states for it (Nordin and Sabol 1974, ref:nordin1974, Appendix B),
 - `tools/validation/maryland_dye/hydraulics.toml:2`: Sabol (1974, ref:nordin1974, Table 2, pp. 34-35): width B (ft), mean depth
@@ -3955,7 +3971,7 @@ Used in:
 - `tools/validation/backtrace/README.md:7`: USGS Open-File Report 98-285 (Oltmann 1998, ref:oltmann1998dye) records the release:
 - `tools/validation/backtrace/oltmann_1997.py:11`: 3. The release (oltmann_1997.toml, from ref:oltmann1998dye) carried forward
 - `tools/validation/backtrace/oltmann_1997.toml:2`: USGS Open-File Report 98-285 (ref:oltmann1998dye), read 1 Dec 2026: the
-- `tools/validation/checks.toml:143`: data = "USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr
+- `tools/validation/checks.toml:169`: data = "USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr
 
 ## openet
 
@@ -4322,7 +4338,7 @@ Checked: Zenodo record of the DOI, 29 Nov 2026
 
 Used in:
 
-- `tools/validation/checks.toml:93`: data = "Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2"
+- `tools/validation/checks.toml:119`: data = "Monocacy River, Conococheague Creek and Antietam Creek, 1967-1970, 56 curves from ref:nordin1974 Appendix B, checked against ref:rodriguez2025tierras; the channel from its Table 2"
 - `tools/validation/maryland_dye/README.md:26`: Checked against TIERRAS.** TIERRAS (Rodríguez et al. 2025, ref:rodriguez2025tierras) is a digital copy of the same tables. It is licensed CC BY-NC, so it was used only to check this reading; none of i
 
 ## roms_set_depth
@@ -4391,7 +4407,7 @@ Checked: Zenodo record 13782 read (title, creators, licence), 30 Nov 2026
 
 Used in:
 
-- `docs/regions/columbia.md:151`: Data:** Zenodo (ref:karna2015data), CC BY-NC-SA 4.0. Usable for the model's validation with attribution; not for commercial use.
+- `docs/regions/columbia.md:153`: Data:** Zenodo (ref:karna2015data), CC BY-NC-SA 4.0. Usable for the model's validation with attribution; not for commercial use.
 
 ## sargent1987
 
@@ -4415,7 +4431,7 @@ Checked: USGS publication record and abstract read, 29 Nov 2026 (the article's P
 
 Used in:
 
-- `tools/validation/checks.toml:217`: data = "DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref
+- `tools/validation/checks.toml:243`: data = "DWR's grab samples in the islands' agricultural drains (MWQI 1985-2004; Mayberry Farms 2014-15; Arbor Road 2022-23), ref:dwr_wq_discrete; USGS's Grizzly Island wetland salinity, 2016-2019, ref
 - `tools/validation/land_drains/drains_128.py:21`: managed wetlands, April, May and July of 2016 to 2019 (ref:schacter2021):
 - `tools/validation/land_drains/drains_128.py:82`: PPT2, PPT9 = 3600.0, 14800.0  # uS/cm: USGS's 2 and 9 ppt (ref:schacter2021)
 - `tools/validation/land_drains/drains_128.py:83`: USGS's bounds across 2016-2019 (ref:schacter2021, abstract): shares of the wetland area.
@@ -4518,7 +4534,7 @@ Used in:
 
 - `tools/validation/bay_layers/README.md:3`: The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel
 - `tools/validation/bay_layers/compare.py:3`: For every USGS water-quality cruise cast (ref:usgs_sfbay_wq; CTD profiles in
-- `tools/validation/checks.toml:167`: data = "USGS's San Francisco Bay cruise profiles (ref:usgs_sfbay_wq)"
+- `tools/validation/checks.toml:193`: data = "USGS's San Francisco Bay cruise profiles (ref:usgs_sfbay_wq)"
 
 ## schureman1958
 
@@ -4819,9 +4835,9 @@ Checked: Read live, 30 Nov 2026 (no login; Accept: application/json;version=2)
 
 Used in:
 
-- `docs/regions/columbia.md:82`: Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`.
+- `docs/regions/columbia.md:84`: Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`.
 - `python/fdmr_adapters/cwms.py:14`: References: ref:usace_cwms (references.toml).
-- `regions/columbia/region.toml:151`: Bonneville Dam's hourly mean outflow, the Corps' (ref:usace_cwms): USGS's
+- `regions/columbia/region.toml:187`: Bonneville Dam's hourly mean outflow, the Corps' (ref:usace_cwms): USGS's
 - `regions/columbia/tidal.toml:94`: inflow = { source = "usace-cwms", site = "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV" }   # the dam's hourly mean outflow (ref:usace_cwms)
 
 ## usace_fcr
@@ -5015,7 +5031,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
-- `docs/regions/columbia.md:57`: All from the USGS Water Data APIs (ref:usgs_waterdata): 15-minute values, provisional, public domain. **No active site in the area reports salinity (00480) or a water-surface elevation on NAVD88 (6262
+- `docs/regions/columbia.md:59`: All from the USGS Water Data APIs (ref:usgs_waterdata): 15-minute values, provisional, public domain. **No active site in the area reports salinity (00480) or a water-surface elevation on NAVD88 (6262
 - `python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
 - `regions/columbia/blocks/willamette.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=willamette]", source = "ref:usgs_waterdata" }
 - `regions/columbia/region.toml:74`: Gauges (USGS site numbers, live on 30 Nov 2026; ref:usgs_waterdata).
@@ -5041,8 +5057,8 @@ Used in:
 - `regions/sf-bay-delta/blocks/tuolumne.toml:28`: temperature_stations = { file = "region.toml", at = "stations[reach=tuolumne]", source = "ref:usgs_waterdata" }
 - `regions/sf-bay-delta/blocks/yolo.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yolo]", source = "ref:usgs_waterdata" }
 - `regions/sf-bay-delta/blocks/yuba.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=yuba]", source = ["ref:cdec", "ref:usgs_waterdata", "ref:cnrfc"] }
-- `tools/validation/checks.toml:107`: data = "USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)"
-- `tools/validation/checks.toml:155`: data = "USGS field measurements (ref:usgs_waterdata)"
+- `tools/validation/checks.toml:133`: data = "USGS, CDEC and NOAA stations (the region's store; ref:usgs_waterdata, ref:cdec)"
+- `tools/validation/checks.toml:181`: data = "USGS field measurements (ref:usgs_waterdata)"
 - `tools/validation/flooded_ground/network.py:99`: + datetime.now(timezone.utc).strftime("%d %b %Y") + " from the USGS water data API (ref:usgs_waterdata).",
 - `tools/validation/maryland_dye/README.md:36`: NWIS** (ref:usgs_waterdata) daily discharge agrees with the printed discharges at the gauges, for example the Monocacy at Jug Bridge (01643000): 724 cfs against 728 cfs on 7 Jun 1968, and 110 against 
 - `tools/validation/storm_inflow/README.md:19`: 1. **Length and travel time.** L from the reach's geometry. Travel time T = L / (1.5 v): the model's own wave speed (`WAVE_TO_WATER`), with v the water's speed at the stretch's median storm flow, from
@@ -5561,8 +5577,8 @@ Checked: Crossref record of the DOI (title, authors, volume, pages), 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:362`: "Wooster, Lee and Dietrich 1969 (ref:wooster1969)", "fdmr_runner.network_run salinity_from_chloride")],
-- `python/fdmr_runner/network_run.py:64`: KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
-- `python/fdmr_runner/network_run.py:69`: (ref:wooster1969), a litre of the water taken as a kilogram (at sea water's
+- `python/fdmr_runner/network_run.py:66`: KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
+- `python/fdmr_runner/network_run.py:71`: (ref:wooster1969), a litre of the water taken as a kilogram (at sea water's
 - `python/tests/test_network_run.py:21`: Standard sea water: chlorinity 19.374 g/kg is salinity 35.0 (Knudsen's relation, ref:wooster1969).
 
 ## wright2005
