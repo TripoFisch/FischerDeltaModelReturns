@@ -189,6 +189,55 @@ same moment). If it reads only the container, the spare-time runs start
 whenever the container is quiet; set `[spare] enabled = false` until a host
 reading is wired in.
 
+## The what-ifs' emulator (#193)
+
+The editor's "Quick look" answers a what-if in seconds with an emulator of
+the Delta's salinity (`fdmr_runner.emulator`, `regions/<id>/emulator.toml`),
+trained only on the model's own DSM2 runs: the live and hindcast runs kept
+in `/srv/fdmr-data/delta/<id>/runs` and `/srv/fdmr-data/hindcast/<id>/delta/runs`,
+and the experiments' run folders. It is served by the what-ifs' endpoint
+(`POST /runner/whatif/quick/<region>`, the owner's key), which reads the
+newest Delta run once (a few tens of seconds) and keeps its daily forcing in
+`/srv/fdmr-data/emulator/<id>/baselines/`. Nothing is queued or run.
+
+Training is by hand, as a job: three steps, one after another, each at the
+lowest priority, single-threaded and capped. The build reads the run
+folders' tidefiles and QUAL output a block at a time (under 0.5 GB of
+memory; bounded by reading, tens of minutes for a dozen runs); training and
+the hold-out check fit six numbers per station by least squares (minutes).
+A run folder that has gone (a cycle prunes its runs) is left out and said
+so. As **root** inside the runner:
+
+```sh
+J="--uid=fdmr --gid=fdmr --nice=19 -p MemoryMax=1500M -p MemoryHigh=1200M -p CPUWeight=10 -p IOWeight=10
+   --setenv=FDMR_DATA=/srv/fdmr-data --setenv=OMP_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1
+   --working-directory=/home/fdmr/fdmr/python"
+E="/home/fdmr/venv/bin/python -m fdmr_runner.emulator"
+R=/home/fdmr/fdmr/regions/sf-bay-delta
+O=/srv/fdmr-data/emulator/sf-bay-delta
+systemd-run --wait --unit=fdmr-emulator-build -p RuntimeMaxSec=7200 $J /bin/sh -c "$E build $R $O \
+  /srv/fdmr-data/delta/sf-bay-delta/runs/* /srv/fdmr-data/hindcast/sf-bay-delta/delta/runs/* \
+  /srv/fdmr-data/scratch/exp44/false-river-barrier-2015 /srv/fdmr-data/scratch/exp44/false-river-barrier-2021 \
+  /srv/fdmr-data/scratch/exp44/suisun-gates-2018 /srv/fdmr-data/scratch/exp44/suisun-gates-2023"
+systemd-run --wait --unit=fdmr-emulator-train -p RuntimeMaxSec=3600 $J $E train $R $O
+systemd-run --wait --unit=fdmr-emulator-evaluate -p RuntimeMaxSec=3600 $J $E evaluate $R $O \
+  --publish /srv/fdmr-data/publish/sf-bay-delta/validation
+journalctl -u fdmr-emulator-build -u fdmr-emulator-train -u fdmr-emulator-evaluate --no-pager | tail -60
+```
+
+The build prints each run's days and hold-out group (the year of its middle
+day: 2015, 2018, 2021, 2023 and 2026 here); `training.json`, `model.json`
+and `skill.json` are written to the emulator's folder, and the skill to the
+validation page (`validation/emulator.json`). Train again when the archive
+has grown (more experiments, or our own solver's runs once it is the
+backbone, #179). A trial quick look by hand, without the endpoint:
+
+```sh
+echo '{"changes": [{"flow": "north", "add_m3s": 200, "from": "2026-12-03T00:00Z"}]}' > /tmp/w.json
+cd ~/fdmr/python && FDMR_DATA=/srv/fdmr-data nice ~/venv/bin/python -m fdmr_runner.emulator predict \
+  ~/fdmr/regions/sf-bay-delta /srv/fdmr-data/emulator/sf-bay-delta /tmp/w.json --runs /srv/fdmr-data/delta/sf-bay-delta/runs
+```
+
 ## Every update
 
 Change the code only between cycles, holding the cycle lock, so a running

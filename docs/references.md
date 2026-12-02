@@ -143,6 +143,18 @@ Used in:
 - `docs/design/salt-wedge.md:640`: ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable).
 - `tools/validation/salt_wedge/rjecina.py:15`: Arita and Jirka** (1987, ref:arita1987, as quoted in Krvavica et al. 2016,
 
+## ateljevich2001
+
+Ateljevich, E. (2001). Chapter 11: Improving estimates of salinity and Delta outflow. Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 22nd Annual Progress Report, California Department of Water Resources, August 2001. https://sitesreservoirproject.riptideweb.com/references/REF23/Volume%202/App05A1_Surface_H2O_Model_Assum/Ateljevich_2001_Chapter_11_Improving_Salinity_Estimates.pdf
+
+*The G-model with a shape exponent: s = (s_o - s_b) exp(-alpha g^n) + s_b, n 'an additional empirical shape parameter close to unity'; the emulator's p (#193). Its 'Denton (1993)' is Denton and Sullivan's CCWD memo, not ref:denton1993.*
+
+Checked: Chapter read, 1 Dec 2026
+
+Used in:
+
+- `python/fdmr_runner/emulator.py:47`: exponent p (Ateljevich 2001, ref:ateljevich2001) and the tide's range
+
 ## dwr2001gmodel
 
 Ateljevich, E., and California Department of Water Resources, Delta Modeling Section (2001). Martinez EC boundary for DSM2 planning studies (the G-model): ec_boundary.py and planning_ec_mtz.py. GitHub, CADWRDeltaModeling/dsm2, dsm2_scripts. https://github.com/CADWRDeltaModeling/dsm2/tree/master/dsm2_scripts
@@ -265,6 +277,18 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:330`: "ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; "
 - `regions/sf-bay-delta/blooms.toml:41`: ref:bergsutula2015, Table 5.1, p. 49). Below the first: unlikely; between:
+
+## bertels2023
+
+Bertels, D., and Willems, P. (2023). Physics-informed machine learning method for modelling transport of a conservative pollutant in surface water systems. Journal of Hydrology 619, 129354. https://doi.org/10.1016/j.jhydrol.2023.129354
+
+*An LSTM-based network with mass conservation in its architecture, trained on a solute transport model's output for salt in Belgium's navigable waterways; more accurate under new conditions than reference networks (abstract). Why the emulator's conservation is in its form (#193).*
+
+Checked: Crossref record and abstract (OpenAlex), 1 Dec 2026
+
+Used in:
+
+- `python/fdmr_runner/emulator.py:53`: penalty in the fit (Bertels and Willems 2023, ref:bertels2023, built mass
 
 ## boumagregson2024
 
@@ -1689,6 +1713,18 @@ Used in:
 - `tools/validation/rhine_dye/README.md:43`: With Deng et al.'s lateral mixing (#145, 1 Dec 2026).** The table above is the engine since #145, whose lateral mixing is Deng et al.'s law (ref:deng2001) rather than Elder's 0.23 d u*: 4.5 times Elde
 - `tools/validation/rhine_dye/simulate.py:6`: ref:deng2001, #145; reflected at the banks) in the
 
+## denton1993
+
+Denton, R. A. (1993). Accounting for antecedent conditions in seawater intrusion modeling - applications for the San Francisco Bay-Delta. Hydraulic Engineering '93, Proceedings of the 1993 ASCE National Conference on Hydraulic Engineering, San Francisco, vol. 1, 448-453. https://waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/ccc_cccwa/CCC-SC_02.pdf
+
+*The G-model: the antecedent outflow G, dG/dt = (Q - G) G / beta, and salinity (S_o - S_b) exp(-alpha G) + S_b. The emulator's form (#193). The pages are from the author's own list of publications (the url); Hutton et al. 2016 cite pp. 821-826 of the same proceedings. The paper itself was not read: the equations are as Hutton et al. state them.*
+
+Checked: The citation in the author's statement of qualifications, read 1 Dec 2026; no DOI found
+
+Used in:
+
+- `python/fdmr_runner/emulator.py:38`: the antecedent outflow G (Denton 1993, ref:denton1993, in the form
+
 ## deverel2010subsidence
 
 Deverel, S. J., and Leighton, D. A. (2010). Historic, recent, and future subsidence, Sacramento-San Joaquin Delta, California, USA. San Francisco Estuary and Watershed Science 8(2). https://escholarship.org/uc/item/7xd4x0xw
@@ -2069,7 +2105,7 @@ Used in:
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
 - `crates/fdmr-py/src/lib.rs:110`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
-- `docs/format.md:158`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
+- `docs/format.md:160`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
 - `python/fdmr_plugins/fvcom/correct.py:128`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `python/fdmr_plugins/fvcom/extend.py:78`: ref:godin1972), so of two closer than that the smaller (later in `names`)
 - `python/fdmr_plugins/measures.py:43`: ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),
@@ -2323,6 +2359,18 @@ Used in:
 - `substances/substances.toml:548`: g/L of PFOS (ref:houtz2013afff, p. 53); here the geometric middle, 7.47
 - `substances/substances.toml:562`: sources = ["ref:houtz2013afff", "ref:epa2024pfos", "ref:oecd2002pfos"]
 - `substances/substances.toml:567`: mg_l = { value = 7470.0, source = "ref:houtz2013afff" }
+
+## hutton2016
+
+Hutton, P. H., Rath, J. S., Chen, L., Ungs, M. J., and Roy, S. B. (2016). Nine decades of salinity observations in the San Francisco Bay and Delta: modeling and trend evaluations. Journal of Water Resources Planning and Management, 04015069. https://doi.org/10.1061/(ASCE)WR.1943-5452.0000617
+
+*States Denton's G-model: eq. 1, S = (S_o - S_b) exp(-alpha G) + S_b; eq. 2, dG/dt = (Q - G) G / beta, beta in flow times time, beta / G a time constant. Published online December 2015.*
+
+Checked: Equations 1 and 2 read in the paper (Semantic Scholar's copy), 1 Dec 2026
+
+Used in:
+
+- `python/fdmr_runner/emulator.py:39`: Hutton et al. 2016 give, ref:hutton2016, their eq. 2):
 
 ## huyskens1994
 
@@ -4020,6 +4068,18 @@ Used in:
 - `regions/sf-bay-delta/places.toml:52`: { value = 1.3, source = "ref:presser2013se", what = "prey to white sturgeon" },
 - `substances/substances.toml:425`: transfer factor (Presser and Luoma 2013, ref:presser2013se, eq. 10). Every
 - `substances/substances.toml:439`: sources = ["ref:presser2013se", "ref:epa2016se"]
+
+## qi2022
+
+Qi, S., He, M., Bai, Z., Ding, Z., Sandhu, P., Zhou, Y., Namadi, P., Tom, B., Hoang, R., and Anderson, J. (2022). Multi-location emulation of a process-based salinity model using machine learning. Water 14(13), 2030. https://doi.org/10.3390/w14132030
+
+*DWR's networks (MLP, LSTM, GRU, ResNet) emulating DSM2's EC at 28 Delta stations over 1990-2019, from the Sacramento and eastern inflow, the San Joaquin, exports, the Cross Channel gate, consumptive use, Martinez stage and the two rivers' salinity, over a 118-day memory (section 2.2); bias under 4%. The archive such a network needs (#193).*
+
+Checked: Article read (open access), 1 Dec 2026
+
+Used in:
+
+- `python/fdmr_runner/emulator.py:57`: DSM2 (Qi et al. 2022, ref:qi2022: 30 years, 28 stations, a 118-day
 
 ## ralston2017mixing
 

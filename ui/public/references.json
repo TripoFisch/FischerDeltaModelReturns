@@ -396,6 +396,25 @@
    ]
   },
   {
+   "key": "ateljevich2001",
+   "authors": "Ateljevich, E.",
+   "year": 2001,
+   "title": "Chapter 11: Improving estimates of salinity and Delta outflow",
+   "kind": "chapter",
+   "in": "Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 22nd Annual Progress Report, California Department of Water Resources, August 2001",
+   "url": "https://sitesreservoirproject.riptideweb.com/references/REF23/Volume%202/App05A1_Surface_H2O_Model_Assum/Ateljevich_2001_Chapter_11_Improving_Salinity_Estimates.pdf",
+   "note": "The G-model with a shape exponent: s = (s_o - s_b) exp(-alpha g^n) + s_b, n 'an additional empirical shape parameter close to unity'; the emulator's p (#193). Its 'Denton (1993)' is Denton and Sullivan's CCWD memo, not ref:denton1993.",
+   "checked": "Chapter read, 1 Dec 2026",
+   "citation": "Ateljevich, E. (2001). Chapter 11: Improving estimates of salinity and Delta outflow. Methodology for Flow and Salinity Estimates in the Sacramento-San Joaquin Delta and Suisun Marsh, 22nd Annual Progress Report, California Department of Water Resources, August 2001. https://sitesreservoirproject.riptideweb.com/references/REF23/Volume%202/App05A1_Surface_H2O_Model_Assum/Ateljevich_2001_Chapter_11_Improving_Salinity_Estimates.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_runner/emulator.py",
+     "line": 47,
+     "text": "exponent p (Ateljevich 2001, ref:ateljevich2001) and the tide's range"
+    }
+   ]
+  },
+  {
    "key": "dwr2001gmodel",
    "authors": "Ateljevich, E., and California Department of Water Resources, Delta Modeling Section",
    "year": 2001,
@@ -688,6 +707,25 @@
      "file": "regions/sf-bay-delta/blooms.toml",
      "line": 41,
      "text": "ref:bergsutula2015, Table 5.1, p. 49). Below the first: unlikely; between:"
+    }
+   ]
+  },
+  {
+   "key": "bertels2023",
+   "authors": "Bertels, D., and Willems, P.",
+   "year": 2023,
+   "title": "Physics-informed machine learning method for modelling transport of a conservative pollutant in surface water systems",
+   "kind": "paper",
+   "in": "Journal of Hydrology 619, 129354",
+   "doi": "10.1016/j.jhydrol.2023.129354",
+   "note": "An LSTM-based network with mass conservation in its architecture, trained on a solute transport model's output for salt in Belgium's navigable waterways; more accurate under new conditions than reference networks (abstract). Why the emulator's conservation is in its form (#193).",
+   "checked": "Crossref record and abstract (OpenAlex), 1 Dec 2026",
+   "citation": "Bertels, D., and Willems, P. (2023). Physics-informed machine learning method for modelling transport of a conservative pollutant in surface water systems. Journal of Hydrology 619, 129354. https://doi.org/10.1016/j.jhydrol.2023.129354",
+   "used": [
+    {
+     "file": "python/fdmr_runner/emulator.py",
+     "line": 53,
+     "text": "penalty in the fit (Bertels and Willems 2023, ref:bertels2023, built mass"
     }
    ]
   },
@@ -4304,6 +4342,25 @@
    ]
   },
   {
+   "key": "denton1993",
+   "authors": "Denton, R. A.",
+   "year": 1993,
+   "title": "Accounting for antecedent conditions in seawater intrusion modeling - applications for the San Francisco Bay-Delta",
+   "kind": "chapter",
+   "in": "Hydraulic Engineering '93, Proceedings of the 1993 ASCE National Conference on Hydraulic Engineering, San Francisco, vol. 1, 448-453",
+   "url": "https://waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/ccc_cccwa/CCC-SC_02.pdf",
+   "note": "The G-model: the antecedent outflow G, dG/dt = (Q - G) G / beta, and salinity (S_o - S_b) exp(-alpha G) + S_b. The emulator's form (#193). The pages are from the author's own list of publications (the url); Hutton et al. 2016 cite pp. 821-826 of the same proceedings. The paper itself was not read: the equations are as Hutton et al. state them.",
+   "checked": "The citation in the author's statement of qualifications, read 1 Dec 2026; no DOI found",
+   "citation": "Denton, R. A. (1993). Accounting for antecedent conditions in seawater intrusion modeling - applications for the San Francisco Bay-Delta. Hydraulic Engineering '93, Proceedings of the 1993 ASCE National Conference on Hydraulic Engineering, San Francisco, vol. 1, 448-453. https://waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/ccc_cccwa/CCC-SC_02.pdf",
+   "used": [
+    {
+     "file": "python/fdmr_runner/emulator.py",
+     "line": 38,
+     "text": "the antecedent outflow G (Denton 1993, ref:denton1993, in the form"
+    }
+   ]
+  },
+  {
    "key": "deverel2010subsidence",
    "authors": "Deverel, S. J., and Leighton, D. A.",
    "year": 2010,
@@ -5266,7 +5323,7 @@
     },
     {
      "file": "docs/format.md",
-     "line": 158,
+     "line": 160,
      "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
     },
     {
@@ -5874,6 +5931,25 @@
      "file": "substances/substances.toml",
      "line": 567,
      "text": "mg_l = { value = 7470.0, source = \"ref:houtz2013afff\" }"
+    }
+   ]
+  },
+  {
+   "key": "hutton2016",
+   "authors": "Hutton, P. H., Rath, J. S., Chen, L., Ungs, M. J., and Roy, S. B.",
+   "year": 2016,
+   "title": "Nine decades of salinity observations in the San Francisco Bay and Delta: modeling and trend evaluations",
+   "kind": "paper",
+   "in": "Journal of Water Resources Planning and Management, 04015069",
+   "doi": "10.1061/(ASCE)WR.1943-5452.0000617",
+   "note": "States Denton's G-model: eq. 1, S = (S_o - S_b) exp(-alpha G) + S_b; eq. 2, dG/dt = (Q - G) G / beta, beta in flow times time, beta / G a time constant. Published online December 2015.",
+   "checked": "Equations 1 and 2 read in the paper (Semantic Scholar's copy), 1 Dec 2026",
+   "citation": "Hutton, P. H., Rath, J. S., Chen, L., Ungs, M. J., and Roy, S. B. (2016). Nine decades of salinity observations in the San Francisco Bay and Delta: modeling and trend evaluations. Journal of Water Resources Planning and Management, 04015069. https://doi.org/10.1061/(ASCE)WR.1943-5452.0000617",
+   "used": [
+    {
+     "file": "python/fdmr_runner/emulator.py",
+     "line": 39,
+     "text": "Hutton et al. 2016 give, ref:hutton2016, their eq. 2):"
     }
    ]
   },
@@ -10031,6 +10107,25 @@
      "file": "substances/substances.toml",
      "line": 439,
      "text": "sources = [\"ref:presser2013se\", \"ref:epa2016se\"]"
+    }
+   ]
+  },
+  {
+   "key": "qi2022",
+   "authors": "Qi, S., He, M., Bai, Z., Ding, Z., Sandhu, P., Zhou, Y., Namadi, P., Tom, B., Hoang, R., and Anderson, J.",
+   "year": 2022,
+   "title": "Multi-location emulation of a process-based salinity model using machine learning",
+   "kind": "paper",
+   "in": "Water 14(13), 2030",
+   "doi": "10.3390/w14132030",
+   "note": "DWR's networks (MLP, LSTM, GRU, ResNet) emulating DSM2's EC at 28 Delta stations over 1990-2019, from the Sacramento and eastern inflow, the San Joaquin, exports, the Cross Channel gate, consumptive use, Martinez stage and the two rivers' salinity, over a 118-day memory (section 2.2); bias under 4%. The archive such a network needs (#193).",
+   "checked": "Article read (open access), 1 Dec 2026",
+   "citation": "Qi, S., He, M., Bai, Z., Ding, Z., Sandhu, P., Zhou, Y., Namadi, P., Tom, B., Hoang, R., and Anderson, J. (2022). Multi-location emulation of a process-based salinity model using machine learning. Water 14(13), 2030. https://doi.org/10.3390/w14132030",
+   "used": [
+    {
+     "file": "python/fdmr_runner/emulator.py",
+     "line": 57,
+     "text": "DSM2 (Qi et al. 2022, ref:qi2022: 30 years, 28 stations, a 118-day"
     }
    ]
   },

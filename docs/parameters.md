@@ -407,6 +407,37 @@ Every number the model is set with: in each region's settings and among the mode
 | [885](../regions/sf-bay-delta/dsm2.toml#L885) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
 | [885](../regions/sf-bay-delta/dsm2.toml#L885) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
 
+### emulator.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [9](../regions/sf-bay-delta/emulator.toml#L9) | `spinup_days` | `21` | a run's first days are not targets: QUAL and the antecedent flow are still settling (FDMR's choice) |
+| [10](../regions/sf-bay-delta/emulator.toml#L10) | `min_hours` | `18` | a day counts with this many hours of records, as the experiments' daily means do |
+| | **`release[1]`** | | A release changed in the editor reaches the Delta's input this many days later, unchanged in size: a rough guide (FDMR's choice, from the rivers' lengths at about 1 m/s; the full run carries it down the river model). |
+| [60](../regions/sf-bay-delta/emulator.toml#L60) | `release[1]`<br>`travel_days` | `3` |  |
+| | **`release[2]`** | | See the note on `release[1]`. |
+| [65](../regions/sf-bay-delta/emulator.toml#L65) | `release[2]`<br>`travel_days` | `1` |  |
+| | **`release[3]`** | | See the note on `release[1]`. |
+| [70](../regions/sf-bay-delta/emulator.toml#L70) | `release[3]`<br>`travel_days` | `2` |  |
+| | **`release[4]`** | | See the note on `release[1]`. |
+| [75](../regions/sf-bay-delta/emulator.toml#L75) | `release[4]`<br>`travel_days` | `2.5` |  |
+| | **`release[5]`** | | See the note on `release[1]`. |
+| [80](../regions/sf-bay-delta/emulator.toml#L80) | `release[5]`<br>`travel_days` | `2.5` |  |
+| | **`release[6]`** | | See the note on `release[1]`. |
+| [85](../regions/sf-bay-delta/emulator.toml#L85) | `release[6]`<br>`travel_days` | `1` |  |
+| | **`release[7]`** | | See the note on `release[1]`. |
+| [90](../regions/sf-bay-delta/emulator.toml#L90) | `release[7]`<br>`travel_days` | `1` |  |
+| | **`release[8]`** | | See the note on `release[1]`. |
+| [95](../regions/sf-bay-delta/emulator.toml#L95) | `release[8]`<br>`travel_days` | `1` |  |
+| | **`release[9]`** | | See the note on `release[1]`. |
+| [100](../regions/sf-bay-delta/emulator.toml#L100) | `release[9]`<br>`travel_days` | `1.5` |  |
+| | **`release[10]`** | | See the note on `release[1]`. |
+| [105](../regions/sf-bay-delta/emulator.toml#L105) | `release[10]`<br>`travel_days` | `2` |  |
+| | **`release[11]`** | | See the note on `release[1]`. |
+| [110](../regions/sf-bay-delta/emulator.toml#L110) | `release[11]`<br>`travel_days` | `3` |  |
+| | **`x2`** | | X2 as DWR's CX2 places it: where the daily EC falls to 2,640 uS/cm, linear between the stations either side, by their distance from the Golden Gate (overlays.toml's x2 and its check). |
+| [116](../regions/sf-bay-delta/emulator.toml#L116) | `x2`<br>`threshold` | `2640.0` |  |
+
 ### exchange.toml
 
 | Where | Setting | Value | Note and source |
@@ -1533,6 +1564,13 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/delta.py:53](../python/fdmr_runner/delta.py#L53) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/delta.py:54](../python/fdmr_runner/delta.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/delta.py:57](../python/fdmr_runner/delta.py#L57) | `BLEND` | `96` | forecasts join the measured series over a day |
+| [python/fdmr_runner/emulator.py:104](../python/fdmr_runner/emulator.py#L104) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/emulator.py:105](../python/fdmr_runner/emulator.py#L105) | `G_SCALE` | `1000.0` | m3/s: G is used as G / G_SCALE, so `a` is of order one |
+| [python/fdmr_runner/emulator.py:106](../python/fdmr_runner/emulator.py#L106) | `G_MIN` | `1.0` | m3/s: the antecedent outflow never falls below this (it would never recover from 0) |
+| [python/fdmr_runner/emulator.py:107](../python/fdmr_runner/emulator.py#L107) | `BLOCK` | `2880` | tidefile records read at a time (10 days of 5-minute records) |
+| [python/fdmr_runner/emulator.py:112](../python/fdmr_runner/emulator.py#L112) | `STARTS` | `([1.0, 1.0, 0.5, 0.5, 0.3, 2000.0], [3.0, 0.5, 0.8, 1.0, 0.1, 500.0], [0.3, 1.5, 0.2, 0.0, 0.8, 10_000.0])` |  |
+| [python/fdmr_runner/emulator.py:113](../python/fdmr_runner/emulator.py#L113) | `ENVELOPE_PCT` | `(5, 95)` | the typical range; beyond it a day is an extreme |
+| [python/fdmr_runner/emulator.py:114](../python/fdmr_runner/emulator.py#L114) | `TRAILING` | `30` | days: the envelope also checks the outflow's trailing mean |
 | [python/fdmr_runner/exchange.py:60](../python/fdmr_runner/exchange.py#L60) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/exchange.py:61](../python/fdmr_runner/exchange.py#L61) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/exchange.py:694](../python/fdmr_runner/exchange.py#L694) | `AREAS` | `8` | fdmr_math::visits::AREAS: area 0 the estuary, 1 to 7 its bays |
@@ -1665,8 +1703,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/water_extent.py:33](../python/fdmr_runner/water_extent.py#L33) | `MIN_SEEN` | `0.2` | a pass counts only if it saw at least this share of the area (FDMR's choice) |
 | [python/fdmr_runner/water_extent.py:34](../python/fdmr_runner/water_extent.py#L34) | `MAX_PATCHES` | `10` | the largest this many patches of new water are listed per pass (FDMR's choice) |
 | [python/fdmr_runner/water_extent.py:35](../python/fdmr_runner/water_extent.py#L35) | `PASS_S` | `3600` | tiles within this of each other, s, are one radar pass (FDMR's choice: a pass takes minutes) |
-| [python/fdmr_runner/whatif.py:96](../python/fdmr_runner/whatif.py#L96) | `MAX_QUEUED` | `5` | what-ifs waiting at most: the owner's own, one runs at a time (FDMR's choice) |
-| [python/fdmr_runner/whatif.py:97](../python/fdmr_runner/whatif.py#L97) | `KEEP` | `10` | what-if file sets kept per region, the newest (FDMR's choice) |
+| [python/fdmr_runner/whatif.py:104](../python/fdmr_runner/whatif.py#L104) | `MAX_QUEUED` | `5` | what-ifs waiting at most: the owner's own, one runs at a time (FDMR's choice) |
+| [python/fdmr_runner/whatif.py:105](../python/fdmr_runner/whatif.py#L105) | `KEEP` | `10` | what-if file sets kept per region, the newest (FDMR's choice) |
 | [python/fdmr_runner/writer.py:21](../python/fdmr_runner/writer.py#L21) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/canal/__init__.py:26](../python/fdmr_plugins/canal/__init__.py#L26) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/canal/__init__.py:27](../python/fdmr_plugins/canal/__init__.py#L27) | `INCH` | `0.0254` | unit: metres in an inch (exact) |
