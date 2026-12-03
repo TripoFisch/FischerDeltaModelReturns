@@ -2228,7 +2228,7 @@ Used in:
 - `python/fdmr_runner/delta.py:331`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
 - `python/fdmr_runner/experiment.py:13`: (ref:godin1972), then each day's mean, as the agencies filter their gauges.
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
-- `python/fdmr_runner/shadow.py:74`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
+- `python/fdmr_runner/shadow.py:68`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
 - `regions/sf-bay-delta/dsm2.toml:387`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
 - `tools/validation/history/prepare_1977.py:164`: """Godin's filter: running means over 24, 24 and 25 hours (ref:godin1972), held at the ends."""
 - `tools/validation/long_reruns/score.py:10`: (Godin's filter, ref:godin1972), the timing (the lag of best
@@ -4747,7 +4747,7 @@ Checked: PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conc
 
 Used in:
 
-- `python/fdmr_plugins/tidal_network/__init__.py:109`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
+- `python/fdmr_plugins/tidal_network/__init__.py:110`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
 - `tools/validation/solver/README.md:105`: Why.** Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) found two things about DSM2's grid:
 - `tools/validation/solver/resolution_41.py:4`: Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) find DSM2's points
 

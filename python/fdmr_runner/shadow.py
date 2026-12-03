@@ -15,23 +15,16 @@ RUNS_DIR):
    gates operated by DWR's own operating rules on its own water
    (fdmr_plugins.dsm2.operate; the rules are first run up to the window on
    HYDRO's water, as they carry state).
-2. A tidefile is written with HYDRO's records before the window and ours in
-   it (fdmr_plugins.dsm2.tidefile, keep_before), and DWR's QUAL (salinity,
-   the run's own setup) runs on it in a folder of its own, `shadow/` in the
-   run's folder, which goes when the run's folder is pruned.
-3. Ours is compared with HYDRO's at every check the cycle makes (dsm2.toml's
-   flow, EC and net-flow checks) and at every channel end, and the result
-   is written to `shadow.json` in the published folder (docs/format.md).
-   The cycle publishes it with the reach; check.html lays it out.
-4. With dsm2.toml's `[shadow] version` and `--versions DIR`, ours is also
-   published as that model version's reach (#172; `publish_version`), into
-   DIR/<version>/latest: the DSM2 reach's days, our flows and levels in the
-   window (HYDRO's before it) and QUAL's salinity on them. The cycle's
-   publish links it in beside the default's (fdmr_runner.publish --version),
-   so a visitor can choose it in the viewer.
-
-Both models are read the same way, from their own tidefiles (flows) and
-QUAL's output (EC), so a difference is the models', not the reading's.
+2. Our transport block warms on HYDRO before the window, transfers its
+   state by identity to the solver's expanded grid, and carries EC on our
+   own water, including the region's carried rivers and flooded ground.
+3. Ours is compared with HYDRO at the cycle's flow, EC and net-flow checks
+   and at every common channel end. Transport mass checks and initialization
+   assumptions are recorded in shadow.json.
+4. With `[shadow] version` and `--versions DIR`, publish our own water and
+   EC directly, including flooded-cell geometry, over the intersection of
+   the solver window and reference publication. No QUAL run or tidefile is
+   used to publish this version, and no pre-window HYDRO fields are spliced in.
 
 fdmr_runner.cycle runs this as a step of its own after the reach's
 run is published, so the published run waits on nothing here. A failure is
@@ -43,6 +36,7 @@ hindcast (a run made as of a past time, folder `-asof`) is not shadowed.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import os
 import resource
@@ -112,43 +106,80 @@ def overall(channel_ids: list, level_ours: np.ndarray, level_hydro: np.ndarray,
     return {"channel_ends": 2 * len(channel_ids), "level_rms_m": spread(rms_z), "flow_rms_over_tidal_spread": spread(rel)}
 
 
-def checks(cfg: dict, hydro_tf: Path, ours_tf: Path, hydro_run: Path, ours_qual: Path | None,
-           first: int, steps: int, start: int, dt: int, tool: str) -> list[dict]:
-    """Every check the cycle makes (delta.check, delta.net_check), ours
-    against HYDRO's over the window from `start` (UTC, the tidefiles'
-    record `first`) for `steps` records of `dt` s: flows (m3/s) from each
-    tidefile's records after the window's start; EC (uS/cm) from each QUAL
-    run's station output, every 15 minutes over the same time. One check's
-    failure is recorded with it, and the rest go on."""
+def checks(cfg: dict, hydro_tf: Path, hydro_run: Path, result, points,
+           first: int, steps: int, tool: str) -> list[dict]:
+    """Compare common stations at matching times; channel flows are step means,
+    named flow outputs are instantaneous computational-point interpolations."""
+    import h5py
     from fdmr_plugins.dsm2 import output
+    from fdmr_plugins.dsm2.network import FT, _s
 
+    g, water = result.grid, result.water
     win = slice(first + 1, first + 1 + steps)
 
-    def flow(tf: Path, c: dict) -> np.ndarray:
-        s = output.tidefile_channel_flow(tf, c["channel"]) if "channel" in c else output.tidefile_output_flow(tf, c["output"])
-        if s is None:
-            raise ValueError(f"{c.get('channel', c.get('output'))} is not in {tf.name}")
-        return s.values[win]
+    def flow(c):
+        if "channel" in c:
+            old = output.tidefile_channel_flow(hydro_tf, c["channel"])
+            own = water.flow[1:, g.channel_ids.index(c["channel"]), :].mean(axis=1)
+        else:
+            old = output.tidefile_output_flow(hydro_tf, c["output"])
+            with h5py.File(hydro_tf, "r") as h:
+                row = next(r for r in h["hydro/input/output_channel"][:]
+                           if _s(r["name"]).upper() == c["output"].upper() and _s(r["variable"]).lower() == "flow")
+            k = g.channel_ids.index(int(row["chan_no"]))
+            where = _s(row["distance"]).lower()
+            distance = g.lengths_ft[k] if where == "length" else float(where)
+            q = points.q[k][1:]
+            x = np.linspace(0, g.lengths_ft[k] * FT, q.shape[1])
+            j = min(max(int(np.searchsorted(x, distance * FT, side="right")) - 1, 0), len(x) - 2)
+            w = np.clip((distance * FT - x[j]) / (x[j + 1] - x[j]), 0, 1)
+            own = (1 - w) * q[:, j] + w * q[:, j + 1]
+        if old is None:
+            raise ValueError(f"{c.get('channel', c.get('output'))} is not in {hydro_tf.name}")
+        return compare(old.values[win], own, 3600 / water.dt)
 
-    def ec(run: Path, c: dict) -> np.ndarray:
-        v = output.station_series(run, tool, cfg["output_a"], "ec", c["output"], start + EC_STEP, steps * dt // EC_STEP)
-        return np.array([np.nan if x is None else x for x in v])
-
-    todo = [(c, "flow") for c in cfg.get("checks", [])] + [(c, "net") for c in cfg.get("net_checks", [])]
-    todo += [(c, "ec") for c in cfg.get("ec_checks", [])] if ours_qual is not None else []
     rows = []
+    todo = [(c, "flow") for c in cfg.get("checks", [])] + [(c, "net") for c in cfg.get("net_checks", [])]
+    todo += [(c, "ec") for c in cfg.get("ec_checks", [])]
     for c, kind in todo:
         row = {"kind": kind, "name": c["name"], "at": f"channel {c['channel']}" if "channel" in c else c["output"],
                "unit": "uS/cm" if kind == "ec" else "m3/s"}
         try:
             if kind == "ec":
-                row.update(compare(ec(hydro_run, c), ec(ours_qual, c)))
+                k = [s[0].upper() for s in result.stations].index(c["output"].upper())
+                keep = np.asarray(result.times) % EC_STEP == 0
+                ts = result.times[keep]
+                if len(ts) < 2 or not np.all(np.diff(ts) == EC_STEP):
+                    raise ValueError("EC checks need evenly sampled 15-minute transport output")
+                values = output.station_series(hydro_run, tool, cfg["output_a"], "ec", c["output"],
+                                               int(ts[0]), len(ts))
+                old = np.array([np.nan if x is None else x for x in values])
+                row.update(compare(old, result.station_ec[keep, k]))
             else:
-                row.update(compare(flow(hydro_tf, c), flow(ours_tf, c), 3600 / dt))
-        except Exception as e:  # one check's failure does not stop the rest
+                row.update(flow(c))
+        except Exception as e:
             row["error"] = str(e)[:300]
         rows.append(row)
     return rows
+
+
+def expand(net, run, op, region_dir: Path, on) -> tuple:
+    """Add region water before constructing the solver; move operated flows too."""
+    from fdmr_plugins import tidal_network
+    from fdmr_plugins.flooded import ground
+    from . import river_channels
+
+    rivers, blocks = river_channels.load(region_dir), ground.load(region_dir, on=on)
+    notes = []
+    for river in rivers:
+        old = net.node_ids.index(river["node"])
+        notes.extend(tidal_network.add_river(net, run, river))
+        head = net.node_ids.index(("river", river["reach"]))
+        op.controlled = {name: head if node == old else node for name, node in op.controlled.items()}
+    for name, block in blocks:
+        notes.extend(tidal_network.add_ground(net, run, block, name))
+    op.sections = net.channels
+    return rivers, blocks, notes
 
 
 def peak_mb() -> int:
@@ -160,15 +191,12 @@ def peak_mb() -> int:
     return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
 
 
-def run(cfg: dict, run_dir: Path, days: float, then=None) -> dict:
-    """The shadow over a finished run's last `days` days (the module's
-    steps 1 to 3, less writing shadow.json). Raises on failure. `then(our
-    tidefile, QUAL's folder or None, the window's start)`, if given, is
-    called before our tidefile goes (step 4); what it returns is recorded as
-    `published`, and its failure as `publish_error`."""
+def run(cfg: dict, run_dir: Path, days: float, then=None, *, region_dir: Path | None = None) -> dict:
+    """Solve water and EC on the expanded grid. Optional `then(result, net,
+    rivers, ground)` publishes it; publication failure preserves diagnostics."""
     import h5py
 
-    from fdmr_plugins.dsm2 import network, operate, output, study, tidefile
+    from fdmr_plugins.dsm2 import network, operate, output, shadow_transport
     from fdmr_plugins.dsm2.fields import interval_s, tidefile_start
 
     tf = output.tidefile(run_dir)
@@ -187,82 +215,48 @@ def run(cfg: dict, run_dir: Path, days: float, then=None) -> dict:
     t = time.time()
     net, hydro = network.read(tf, first, steps)
     net_op, run_op, op, specs = operate.prepare(tf, net, hydro, first, tool)
+    # prepare shares lists with the reference network: expansion must not change
+    # its channel order/count used for the common-domain comparison.
+    net_op, run_op = copy.deepcopy((net_op, run_op))
+    rivers, blocks, notes = expand(net_op, run_op, op, region_dir, datetime.fromtimestamp(start, timezone.utc).date()) \
+        if region_dir is not None else ([], [], [])
+    op.sections = net_op.channels
+    res["initialization"] = notes
     op.sv = operate.solver(net_op, run_op, specs)
     operate.run_up(op, tf, first)
     secs["rules_to_window"] = round(time.time() - t)
-    res["network"] = {"nodes": net.nodes, "channels": len(net.channels), "pools": len(net.pools),
+    res["network"] = {"nodes": net_op.nodes, "channels": len(net_op.channels), "pools": len(net_op.pools),
+                      "flooded": len(net_op.flooded),
                       "gates": len(specs["gates"]) + len(specs["pool_gates"]), "rules": len(op.rules.rules)}
 
     t = time.time()
     z, q, e, pts = operate.simulate(op, run_op, specs, first, points=True)
     secs["solver"] = round(time.time() - t)
     ends = np.array([[c[0], c[1]] for c in net.channels])
-    res["overall"] = overall(net.channel_ids, z[:, ends], hydro.truth_stage, q, hydro.truth_flow)
+    res["overall"] = overall(net.channel_ids, z[:, ends], hydro.truth_stage, q[:, :len(net.channels)], hydro.truth_flow)
     del z, q
 
     t = time.time()
-    folder = run_dir / "shadow"
-    ours = folder / "ours.h5"
-    rec = tidefile.from_solver(tf, net_op, run_op, e, pts, operate.pool_sizes(net_op, specs))
-    del pts, e
-    tidefile.write(tf, ours, first, rec, f"HYDRO ({tf.name}) to {utc(start)}, then fdmr_math::saint_venant with DWR's "
-                   "gates operated by its rules (fdmr_runner.shadow, #120)", keep_before=True)
-    del rec
-    secs["tidefile"] = round(time.time() - t)
-
-    qual_dir = None
-    if len(cfg.get("mains", [])) > 1:  # the run's salinity QUAL, on our tidefile
+    if len(cfg.get("mains", [])) < 2:
+        raise ValueError("our transport needs the run's QUAL input main for its source concentrations")
+    result = shadow_transport.solve(tf, first, net_op, run_op, e, pts, operate.pool_sizes(net_op, specs),
+                                    run_dir / cfg["mains"][1], tool, rivers=rivers, gates=specs["gates"], step=EC_STEP)
+    secs["transport"] = round(time.time() - t)
+    res["transport"] = result.checks
+    del e
+    t = time.time()
+    res["checks"] = checks(cfg, tf, run_dir, result, pts, first, steps, tool)
+    secs["compare"] = round(time.time() - t)
+    del pts
+    if then is not None:
         t = time.time()
-        main = cfg["mains"][1]
-        qual_dir = folder / "qual"
-        study.qual_copy(run_dir, qual_dir, main, [("runtime", "length", str(ours))], delta.temp_dir() / "shadow")
-        study.run(str(delta.DSM2_ROOT / "bin" / "qual"), main, qual_dir)
-        secs["qual"] = round(time.time() - t)
-
-    try:
-        t = time.time()
-        res["checks"] = checks(cfg, tf, ours, run_dir, qual_dir, first, steps, start, dt, tool)
-        secs["compare"] = round(time.time() - t)
-        if then is not None:  # published as a model version of its own (#172)
-            t = time.time()
-            try:
-                res["published"] = str(then(ours, qual_dir, start))
-            except Exception as e:  # noqa: BLE001  recorded: the comparison stands without it
-                traceback.print_exc()
-                res["publish_error"] = f"{type(e).__name__}: {e}"[:500]
-            secs["publish"] = round(time.time() - t)
-    finally:
-        ours.unlink()  # 1.5 GB that nothing else reads; QUAL's output stays with the run's folder
+        try:
+            res["published"] = str(then(result, net_op, rivers, blocks))
+        except Exception as e:
+            traceback.print_exc()
+            res["publish_error"] = f"{type(e).__name__}: {e}"[:500]
+        secs["publish"] = round(time.time() - t)
     return res
-
-
-def publish_version(cfg: dict, region_dir: Path, run_dir: Path, reach: dict, tf: Path, qual_dir: Path | None,
-                    start: int, out_root: Path) -> Path:
-    """Our solver's water as a model version's reach (#172), in place of the
-    DSM2 run's published one (`reach`, its reach.json): the same reach over
-    the same days, its flows and levels from our tidefile (HYDRO's before the
-    shadow's window, from `start`, ours in it), its EC and salinity from
-    DWR's QUAL run on that tidefile, where it ran. It has no temperature or
-    sediment: those runs are HYDRO's alone. Published into `out_root` as the
-    DSM2 run is into its own (`latest`), for the cycle to link in as the
-    version's (fdmr_runner.publish --version)."""
-    from fdmr_plugins.dsm2 import output
-
-    def at(s: str) -> int:
-        return int(datetime.strptime(s, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).timestamp())
-
-    now, t0 = at(reach["now"]), at(reach["time"]["start"])
-    end = t0 + len(reach["certainty"]) * delta.STEP
-    ec = output.output_dir(qual_dir) / output.QUAL_EC_H5 if qual_dir is not None else None
-    assumed = [a for a in reach.get("assumptions", []) if a.get("input") != "flows"]
-    assumed.insert(0, {"input": "flows", "how": f"our own solver (fdmr_math::saint_venant) from {utc(start)}, from HYDRO's "
-                       "state there, DWR's gates operated by DWR's rules; HYDRO's before it (fdmr_runner.shadow)"})
-    if ec is not None:
-        assumed.insert(1, {"input": "salinity", "how": "DWR's QUAL on these flows; no temperature or sediment"})
-    return delta.publish_run(run_dir, cfg, region_dir, now, end, out_root, assumptions=assumed,
-                             files={"tidefile": tf, "ec": ec, "temperature": None, "sediment": None},
-                             flow_source=f"our solver beside dsm2 run {run_dir.name} (fdmr_runner.shadow)",
-                             maths_chosen={"flow": "saint-venant-preissmann"})
 
 
 def write(path: Path, result: dict) -> None:
@@ -307,11 +301,13 @@ def main(argv: list[str] | None = None) -> int:
     if version:
         result["version"] = version
 
-    def as_version(tf: Path, qual_dir: Path | None, start: int) -> Path:
-        return publish_version(cfg, a.region, a.runs / name, reach, tf, qual_dir, start, a.versions / version)
+    def as_version(transport, net, rivers, ground) -> Path:
+        from .solver_publish import publish
+
+        return publish(cfg, a.region, a.runs / name, pub, transport, net, rivers, ground, a.versions / version)
 
     try:
-        result.update(run(cfg, a.runs / name, days, as_version if version else None))
+        result.update(run(cfg, a.runs / name, days, as_version if version else None, region_dir=a.region))
         result["ok"] = True
     except Exception as e:  # recorded, never raised: the cycle publishes as it would without the shadow
         traceback.print_exc()

@@ -73,7 +73,53 @@ def test_no_shadow_without_its_setting_or_for_a_hindcast(tmp_path):
     (pub / "reach.json").write_text(json.dumps({"id": "delta", "flow_source": "dsm2 run R"}), encoding="utf-8")
     assert shadow.main([str(rdir), str(tmp_path / "runs"), str(pub)]) == 0
     assert not (pub / "shadow.json").exists()
+
     (rdir / "dsm2.toml").write_text("[shadow]\ndays = 14\n", encoding="utf-8")
     (pub / "reach.json").write_text(json.dumps({"id": "delta", "flow_source": "dsm2 run 20261122T0000Z-asof"}), encoding="utf-8")
     assert shadow.main([str(rdir), str(tmp_path / "runs"), str(pub)]) == 0
     assert not (pub / "shadow.json").exists()
+
+
+def test_expanded_network_moves_rule_flows_to_the_river_head(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from datetime import date
+    from fdmr_plugins import tidal_network
+    from fdmr_plugins.flooded import ground
+    from fdmr_runner import river_channels
+
+    sec = ([-6., 6.], [60., 60.], [60., 72.])
+    net = tidal_network.Network(2, [(0, 1, 2000., .03, [sec] * 3)], [], [], [10, 20], [1], [], [])
+    run = tidal_network.Run(0, 300., 4, .6, [(1, [0.] * 4)], [(0, [5.] * 4)], [],
+                            ([0., 0.], [([0.] * 3, [5.] * 3)], []))
+    river = {"reach": "test", "node": 10, "manning": .035, "assumptions": [],
+             "reaches": [{"to": None, "length_m": 5000.,
+                          "points": [{"bed": b, "z": [b, b + 10], "w": [50., 50.], "p": [50., 70.]}
+                                     for b in [4., 2., 0.]]}]}
+    monkeypatch.setattr(river_channels, "load", lambda _: [river])
+    seen = []
+    monkeypatch.setattr(ground, "load", lambda folder, on: seen.append(on) or [])
+    op = SimpleNamespace(controlled={"river": 0, "other": 1}, sections=net.channels)
+    added, blocks, notes = shadow.expand(net, run, op, tmp_path, date(2024, 3, 1))
+    assert added == [river] and blocks == [] and notes
+    assert op.controlled == {"river": 2, "other": 1}
+    assert run.inflow[0][0] == 2 and op.sections is net.channels and len(op.sections) == 2
+    assert seen == [date(2024, 3, 1)]
+
+
+def test_ec_checks_compare_utc_quarters_after_an_off_quarter_restart(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from fdmr_plugins.dsm2 import output
+
+    result = SimpleNamespace(grid=None, water=None, times=np.array([300, 900, 1800]),
+                             stations=[("EC1", 0, 0.)], station_ec=np.array([[999.], [110.], [190.]]))
+    called = []
+
+    def reference(run, tool, part, kind, station, start, count):
+        called.append((start, count))
+        return [100., 200.]
+
+    monkeypatch.setattr(output, "station_series", reference)
+    cfg = {"output_a": "study", "ec_checks": [{"name": "A station", "output": "ec1"}]}
+    rows = shadow.checks(cfg, tmp_path / "hydro.h5", tmp_path, result, None, 1, 5, "tool")
+    assert called == [(900, 2)]
+    assert rows[0]["values"] == 2 and rows[0]["rms_difference"] == 10.

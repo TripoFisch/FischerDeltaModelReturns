@@ -1888,13 +1888,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/schedule.py:51](../python/fdmr_runner/schedule.py#L51) | `MIN_GAP_MIN` | `5` | minutes between two regions' cycle starts |
 | [python/fdmr_runner/sea.py:57](../python/fdmr_runner/sea.py#L57) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/sea.py:58](../python/fdmr_runner/sea.py#L58) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/shadow.py:59](../python/fdmr_runner/shadow.py#L59) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/shadow.py:60](../python/fdmr_runner/shadow.py#L60) | `EC_STEP` | `900` | s: DWR's study writes its stations' EC every 15 minutes (output.STATION_INTERVAL) |
+| [python/fdmr_runner/shadow.py:53](../python/fdmr_runner/shadow.py#L53) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/shadow.py:54](../python/fdmr_runner/shadow.py#L54) | `EC_STEP` | `900` | s: DWR's study writes its stations' EC every 15 minutes (output.STATION_INTERVAL) |
 | [python/fdmr_runner/soil.py:33](../python/fdmr_runner/soil.py#L33) | `POINT_SPACING_M` | `2_000.0` | centreline points kept for a corridor: far closer than its 9 km cells |
 | [python/fdmr_runner/soil.py:34](../python/fdmr_runner/soil.py#L34) | `FRESH_S` | `4 * 86_400` | SMAP's Level 4 runs about two days behind |
 | [python/fdmr_runner/soil.py:37](../python/fdmr_runner/soil.py#L37) | `OPENET_AGE_DAYS` | `45` | OpenET's evapotranspiration runs days to weeks behind: shown up to this old (FDMR's choice) |
 | [python/fdmr_runner/soil.py:55](../python/fdmr_runner/soil.py#L55) | `SAMPLE_GRID` | `(3, 2)` | OpenET samples across an area: columns, rows |
 | [python/fdmr_runner/soil.py:56](../python/fdmr_runner/soil.py#L56) | `SAMPLE_SIZE` | `(0.10, 0.08)` | degrees of longitude, latitude: about 8.8 by 8.9 km, 19,000 acres (OpenET allows 50,000 a query) |
+| [python/fdmr_runner/solver_publish.py:18](../python/fdmr_runner/solver_publish.py#L18) | `STEP` | `900` |  |
 | [python/fdmr_runner/trial.py:38](../python/fdmr_runner/trial.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/virtual.py:53](../python/fdmr_runner/virtual.py#L53) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/virtual.py:54](../python/fdmr_runner/virtual.py#L54) | `DAY` | `86_400` | unit: seconds in a day |

@@ -278,6 +278,35 @@ def version_layers(entry: dict) -> list[str]:
     return [f for f in [*entry.get("fields", []), *entry.get("quality_fields", [])] if f not in bed]
 
 
+def version_handoffs(region, folder: Path, index: dict, replaced: set[str]) -> None:
+    """Recompute geometry-dependent joins for a version's own network ordering."""
+    from .handoff import network_to_mesh
+
+    entries = {r["id"]: r for r in index["reaches"]}
+
+    def geometry(reach):
+        return json.loads((folder / "geometry" / f"{reach}.json").read_text(encoding="utf-8"))
+
+    for k, join in enumerate(index.get("handoffs", [])):
+        a, b = join["from"], join["to"]
+        if not ({a, b} & replaced):
+            continue
+        if entries[a].get("network") and entries[b].get("dims") == 2:
+            index["handoffs"][k] = network_to_mesh(a, geometry(a), b, geometry(b))
+        elif b in replaced and "node" in join:
+            decl = next(h for h in region.handoffs if h["from"] == a and h["to"] == b and h.get("node") == join["node"])
+            geo = geometry(b)
+            hidden, missing = channel_places(geo, decl.get("drawn_by_from", []))
+            if missing:
+                raise ValueError(f"handoff {a} to {b}: no channels {missing}")
+            # The routed river already draws these reaches; keep its mouth handoff.
+            hidden += [i for i, e in enumerate(geo["elements"]) if e.get("river") == a]
+            if hidden:
+                join["hidden"] = sorted(set(hidden))
+            else:
+                join.pop("hidden", None)
+
+
 def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: dict[str, list[Path]], store: Store,
                      problems: list[dict], ledger_path: Path | None = None) -> None:
     """Every model version the region declares (region.toml [versions]) beside
@@ -338,8 +367,14 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
                 over = e.pop("maths_chosen", None)
                 rec = registry.record(e["kind"], {**(chosen.get(e["id"]) or {}), **(over or {})})
                 e["maths"] = {p: m for p, m in rec.items() if p in by_id[e["id"]].get("maths", rec)}
+                available = set(e.get("fields", []) + e.get("quality_fields", []))
+                for part, field in (("temperature", "temperature"), ("sediment", "ssc"),
+                                    ("bound-pollutant", "ssc"), ("well-mixed-check", "ri_e")):
+                    if field not in available:
+                        e["maths"].pop(part, None)
                 vproblems += [{"step": f"{e['id']} {p['step']}", "error": p["error"]} for p in e.get("problems", [])]
             vindex["reaches"] = [next((e for e in own if e["id"] == r["id"]), r) for r in vindex["reaches"]]
+            version_handoffs(region, vdir, vindex, mine)
             derived(region_dir, vdir, vindex, store, vproblems)
             if ledger_path is not None:
                 try:
