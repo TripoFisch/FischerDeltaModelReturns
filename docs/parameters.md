@@ -1895,6 +1895,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/soil.py:37](../python/fdmr_runner/soil.py#L37) | `OPENET_AGE_DAYS` | `45` | OpenET's evapotranspiration runs days to weeks behind: shown up to this old (FDMR's choice) |
 | [python/fdmr_runner/soil.py:55](../python/fdmr_runner/soil.py#L55) | `SAMPLE_GRID` | `(3, 2)` | OpenET samples across an area: columns, rows |
 | [python/fdmr_runner/soil.py:56](../python/fdmr_runner/soil.py#L56) | `SAMPLE_SIZE` | `(0.10, 0.08)` | degrees of longitude, latitude: about 8.8 by 8.9 km, 19,000 acres (OpenET allows 50,000 a query) |
+| [python/fdmr_runner/solver_publish.py:18](../python/fdmr_runner/solver_publish.py#L18) | `STEP` | `900` |  |
 | [python/fdmr_runner/trial.py:38](../python/fdmr_runner/trial.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/virtual.py:53](../python/fdmr_runner/virtual.py#L53) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/virtual.py:54](../python/fdmr_runner/virtual.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
