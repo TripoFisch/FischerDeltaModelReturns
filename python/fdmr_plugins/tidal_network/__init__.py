@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 
-MIN_START_SLOPE = 1e-4  # the least bed slope a river's start takes its uniform flow down (FDMR's choice: where its bed rises or is level)
+G = 9.81  # m/s2: the Saint-Venant solver's gravity (fdmr_math::G)
 
 
 @dataclass
@@ -211,6 +211,57 @@ def normal_level(sec: tuple, q: float, slope: float, manning: float) -> float:
     return 0.5 * (lo + hi)
 
 
+def steady_levels(sections: list, gaps: list[float], flow: float, manning: float, downstream: float) -> list[float]:
+    """A carried river's steady start, upstream from its joining node's level.
+
+    Solve the solver's discrete momentum equation at constant positive flow:
+    advection + level gradient + Manning friction = 0. Its end-point area
+    and friction quadrature is essential: independent normal depths at the
+    sections do not balance the reaches between them. Carried channels have
+    no midpoint sections. This changes neither the flow nor the downstream
+    stage, and crosses named reach boundaries just like an interior point.
+    """
+    if not math.isfinite(flow) or flow <= 0 or not math.isfinite(downstream):
+        raise ValueError("a steady river start needs positive finite flow and a finite downstream stage")
+    if len(sections) < 2 or len(gaps) != len(sections) - 1 or any(dx <= 0 for dx in gaps):
+        raise ValueError("a steady river start needs one positive gap between each pair of sections")
+
+    def water(sec, level):
+        area, perimeter = _area_perim(sec, level)
+        if area <= 0 or perimeter <= 0:
+            raise ValueError("a steady river start needs wet sections, including at the downstream stage")
+        conveyance = area * (area / perimeter) ** (2 / 3) / manning
+        return area, area * flow * flow / conveyance ** 2
+
+    levels = [downstream]
+    b, fb = water(sections[-1], downstream)
+    for j in range(len(sections) - 2, -1, -1):
+        zb, dx = levels[-1], gaps[j]
+
+        def residual(za):
+            a, fa = water(sections[j], za)
+            return flow * flow * (1 / b - 1 / a) / dx + G * (a + b) * (zb - za) / (2 * dx) + G * (fa + fb) / 2
+
+        lo = sections[j][0][0] + 1e-6  # bracket just above the bed; never a substituted water depth
+        hi = max(zb, lo + 1)
+        for _ in range(64):
+            if residual(hi) <= 0:
+                break
+            hi = lo + 2 * (hi - lo)
+        else:
+            raise ValueError(f"cannot bracket a steady river level at point {j}")
+        for _ in range(70):
+            mid = (lo + hi) / 2
+            if residual(mid) > 0:
+                lo = mid
+            else:
+                hi = mid
+        za = (lo + hi) / 2
+        levels.append(za)
+        b, fb = water(sections[j], za)
+    return levels[::-1]
+
+
 def _under(sec: tuple, below: tuple) -> tuple:
     """A section whose ground is a water surface, given a channel under it:
     `below`'s table under the section's bed, and at each level from there up
@@ -231,10 +282,10 @@ def add_river(net: Network, run: Run, river: dict) -> list[str]:
     points equally spaced along it, each point's section's table (`z`, `w`,
     `p`) and `bed`. Where a point's ground is a water surface, its bed at or
     below the tide's reach (`river["tide_m"]`), and at the first point above
-    those, its section below that is the network's own at the node (`_under`). It starts in uniform flow at
-    its first inflow, each point at the level that carries it down the
-    bed's slope there (Manning), and no lower than the node's starting
-    level. Its nodes are ("river", reach) and ("river", reach, gauge).
+    those, its section below that is the network's own at the node (`_under`).
+    It starts in steady flow at its first inflow, balancing the solver's
+    momentum equation upstream from the node's actual starting level.
+    Its nodes are ("river", reach) and ("river", reach, gauge).
     Returns its assumptions."""
     index = {nid: i for i, nid in enumerate(net.node_ids)}
     if river["node"] not in index:
@@ -269,8 +320,7 @@ def add_river(net: Network, run: Run, river: dict) -> list[str]:
             secs.append(sec)
         reaches.append((r, secs, float(r["length_m"])))
         k0 += len(r["points"]) - 1
-    # The start: uniform flow at the first inflow down the bed's slope over two points either side, along
-    # the whole river (a gauge's point once), no point below the one after it nor the node's starting level.
+    # Solve one profile along the whole river, with a gauge's point counted once.
     flat, gaps = [], []
     for i, (_, secs, length) in enumerate(reaches):
         for k, sec in enumerate(secs):
@@ -280,14 +330,7 @@ def add_river(net: Network, run: Run, river: dict) -> list[str]:
             if k > 0:
                 gaps.append(length / (len(secs) - 1))
     nz, chans, els = run.initial
-    levels = []
-    for k, sec in enumerate(flat):
-        a, b = max(k - 2, 0), min(k + 2, len(flat) - 1)
-        slope = max((flat[a][0][0] - flat[b][0][0]) / sum(gaps[a:b]), MIN_START_SLOPE)
-        levels.append(normal_level(sec, q0, slope, n))
-    levels[-1] = max(levels[-1], nz[node])
-    for k in range(len(levels) - 2, -1, -1):
-        levels[k] = max(levels[k], levels[k + 1])
+    levels = steady_levels(flat, gaps, q0, n, nz[node])
     nz, chans = list(nz), list(chans)
     up = net.nodes
     net.nodes += 1
@@ -314,7 +357,7 @@ def add_river(net: Network, run: Run, river: dict) -> list[str]:
     total = sum(length for _, _, length in reaches)
     return list(river["assumptions"]) + [
         f"{river['reach']}: the inflow at node {river['node']} enters at the river's head, {total / 1000:.1f} km upstream",
-        f"{river['reach']}: starts in uniform flow at {q0:.1f} m3/s"] + ([
+        f"{river['reach']}: starts in steady flow at {q0:.1f} m3/s, balancing the solver's momentum equation"] + ([
         f"{river['reach']}: {joined} points whose 3DEP ground is water within the tide's reach ({tide} m), and the first "
         f"above them, take the network's own section at node {river['node']} below their ground"] if joined else [])
 
