@@ -290,6 +290,9 @@ def test_cli_writes_json_without_migrating_legacy_history(tmp_path):
         capture_output=True, text=True,
     )
     assert result.returncode == 0, result.stderr
+    if sys.platform != "win32":
+        # Caddy serves reports as a different user from the model runner.
+        assert output.stat().st_mode & 0o044 == 0o044
     [group] = json.loads(output.read_text())["groups"]
     assert group["model"]["bias"] == 2
     assert group["comparisons"]["source"]["status"] == "no_source"
