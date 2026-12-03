@@ -3,7 +3,7 @@ trained only on the model's own runs, it answers "roughly what happens to
 the salinity and X2 if ..." in seconds, with the full run one click away.
 It is never the published forecast.
 
-    python -m fdmr_runner.emulator build    REGION OUT RUN_DIR... [--group NAME=GLOB]
+    python -m fdmr_runner.emulator build    REGION OUT [RUN_DIR...] [--group NAME=GLOB] [--drop NAME]
     python -m fdmr_runner.emulator train    REGION OUT
     python -m fdmr_runner.emulator evaluate REGION OUT [--publish DIR]
     python -m fdmr_runner.emulator predict  REGION OUT SPEC [--run RUN_DIR | --runs RUNS_DIR] [--store FILE]
@@ -740,11 +740,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("out")
     ap.add_argument("rest", nargs="*", help="build: run folders; predict: the what-if (JSON file)")
     ap.add_argument("--group", action="append", default=[], help="build: NAME=GLOB puts matching runs in a hold-out group")
+    ap.add_argument("--drop", action="append", default=[], metavar="NAME", help="build: remove a run by exact name, even if its folder is supplied; repeat for more runs")
     ap.add_argument("--publish", help="evaluate: also write the skill to this folder as emulator.json (the validation page's)")
     ap.add_argument("--run", help="predict: the baseline run folder")
     ap.add_argument("--runs", help="predict: a runs folder whose newest finished run is the baseline")
     ap.add_argument("--store", help="predict: the measurement store, for a dam release's last measured flow")
     a = ap.parse_args(argv)
+    if a.drop and a.action != "build":
+        ap.error("--drop is only available for build")
     region, out = Path(a.region), Path(a.out)
     cfg = load(region)
     if cfg is None:
@@ -753,8 +756,16 @@ def main(argv: list[str] | None = None) -> int:
     t = time.time()
     if a.action == "build":
         groups = [tuple(g.split("=", 1)) for g in a.group]
-        runs, problems = [], []
+        training = out / "training.json"
+        saved = json.loads(training.read_text(encoding="utf-8"))["runs"] if training.exists() else []
+        drop = set(a.drop)
+        by_name = {r["name"]: r for r in saved if r["name"] not in drop}
+        refreshed, problems = set(), []
+        for name in sorted(drop):
+            print(f"{name}: dropped (excluded from this build)", flush=True)
         for d in a.rest:
+            if Path(d).name in drop:
+                continue
             try:
                 r = read_run(Path(d), cfg)
             except (OSError, ValueError, KeyError) as e:
@@ -762,8 +773,13 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{d}: left out ({type(e).__name__}: {e})", flush=True)
                 continue
             r["group"] = group_of(r, groups)
-            runs.append(r)
+            by_name[r["name"]] = r
+            refreshed.add(r["name"])
             print(f"{d}: {r['days']} days from {iso(r['first_day'])}, group {r['group']} ({time.time() - t:.0f} s)", flush=True)
+        runs = list(by_name.values())
+        for r in runs:
+            if r["name"] not in refreshed:
+                print(f"{r['name']}: kept from training.json ({r['days']} days, group {r['group']}; not reread)", flush=True)
         _write(out / "training.json", {"generated": int(time.time()), "features": feature_names(cfg), "stations": stations(cfg),
                                        "runs": runs, "left_out": problems})
         print(f"training set: {len(runs)} runs, {sum(r['days'] for r in runs)} days, {time.time() - t:.0f} s")
