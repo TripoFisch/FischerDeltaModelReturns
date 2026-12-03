@@ -435,6 +435,8 @@ def write(output: Path, result: dict) -> None:
         try:
             json.dump(result, tmp, separators=(",", ":"), allow_nan=False)
             tmp.close()
+            # The web server reads these public reports as a different user.
+            tmp_path.chmod(0o644)
             tmp_path.replace(output)
         finally:
             tmp.close()
