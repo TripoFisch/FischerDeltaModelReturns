@@ -558,3 +558,92 @@ def test_salinity_near_the_bed_is_checked_against_bottom_sensors():
     assert r[0]["days"] >= 2 and r[0]["model_bed"] == pytest.approx(12.0)
     assert r[0]["bed_difference"] == pytest.approx(12.0 - r[0]["measured_bed"], abs=0.01) and abs(r[0]["measured_bed"] - 13.0) < 0.6
     assert r[0]["model_mean"] == pytest.approx(10.0)
+
+
+def test_a_slough_cut_opens_only_the_near_bank_and_keeps_the_configured_mouth():
+    from fdmr_runner.bay import add_cut_edges
+
+    c = grid_mesh(nx=8, ny=3, d=50.0)
+    mouth = [[7, 15], [15, 23]]
+    edges = {"open": [[0, 8], [8, 16]], "delta": mouth}
+    join = {"from": "delta", "cuts": [{"x": 165.0, "y": 99.0}, {"x": 350.0, "y": 45.0}]}
+    result = add_cut_edges(c, edges, join, 150.0)
+    assert result["delta"] == mouth + [[19, 20]]
+    assert edges["delta"] == mouth
+
+
+def test_side_inlets_carry_the_requested_flow_through_the_channel_and_out_to_sea():
+    from fdmr_plugins.fvcom import correct, flux
+
+    nx = 18
+    c = grid_mesh(nx=nx, ny=3, d=50.0)
+    c.depth[:] = 4.0
+    sea = [[0, nx], [nx, 2 * nx]]
+    # Two slough ports on opposite banks. A projected nodal velocity on a side
+    # face need not reproduce the normal discharge that drove the FEM solve.
+    join = [[15, 16], [2 * nx + 15, 2 * nx + 16]]
+    raw = np.zeros(len(c.x), dtype=np.float32)
+    level = np.ones_like(raw)
+    d = {"u": raw, "v": raw, "level": level, "u_views": np.array([raw, raw + 0.25]),
+         "v_views": np.array([raw, raw])}
+    q = np.array([[140.0, 60.0]])
+    times = np.array([0])
+    out = correct.match_crossings(c, join, sea, np.array([[775., 0.], [775., 100.]]), {0: d}, times, times, q)
+    u, v = out["data"][0]["u"], out["data"][0]["v"]
+    # 200 m3/s through a 100 m wide channel under 5 m of water.
+    assert np.allclose(u[c.x == 250.0], -0.4, atol=0.002)
+    assert np.allclose(out["after"], q, atol=1e-4)
+    assert flux.edge_flux(c, flux.edge_normals(c, sea), u, v, level).sum() == pytest.approx(200., abs=1e-4)
+    land = [e for e in mesh.boundary_edges(c.tri).tolist() if e not in sea + join]
+    assert np.allclose(flux.edge_flux(c, flux.edge_normals(c, land), u, v, level), 0., atol=1e-4)
+    assert np.allclose(out["data"][0]["u_views"][1], u + 0.25)
+
+
+def test_dry_crossing_cannot_silently_accept_nonzero_discharge():
+    from fdmr_plugins.fvcom.correct import match_crossings
+
+    c = grid_mesh(nx=4, ny=2)
+    zero = np.zeros(len(c.x))
+    d = {"u": zero, "v": zero, "level": zero - 10.0}
+    with pytest.raises(ValueError, match="dry crossing"):
+        match_crossings(c, [[3, 7]], [[0, 4]], np.array([[300., 50.]]), {0: d},
+                        np.array([0]), np.array([0]), np.array([[1.]]))
+
+
+def test_nonzero_network_flow_requires_a_mesh_face_for_that_crossing():
+    from fdmr_plugins.fvcom.correct import match_crossings
+
+    c = grid_mesh(nx=4, ny=2)
+    zero = np.zeros(len(c.x))
+    data = {0: {"u": zero, "v": zero, "level": zero}}
+    points = np.array([[300., 50.], [150., 0.]])
+    with pytest.raises(ValueError, match="no handoff edge"):
+        match_crossings(c, [[3, 7]], [[0, 4]], points, data, np.array([0]), np.array([0]), np.array([[0., 2.]]))
+
+
+@pytest.mark.parametrize("wet_bypass", [False, True])
+def test_a_dry_barrier_cannot_carry_a_correction(wet_bypass):
+    from fdmr_plugins.fvcom import correct, flux
+
+    nx, ny = 9, 4
+    c = grid_mesh(nx=nx, ny=ny, d=50.0)
+    c.depth[:] = 1.0
+    dry = (c.x >= 150) & (c.x <= 250)
+    if wet_bypass:
+        dry &= c.y <= 50  # two wet rows remain connected around the dry bank
+    level = np.where(dry, -2., 0.)
+    join = [[(j + 1) * nx - 1, (j + 2) * nx - 1] for j in range(ny - 1)]
+    sea = [[j * nx, (j + 1) * nx] for j in range(ny - 1)]
+    zero = np.zeros_like(level)
+    args = (c, join, sea, np.array([[400., 75.]]), {0: {"u": zero, "v": zero, "level": level}},
+            np.array([0]), np.array([0]), np.array([[100.]]))
+    if not wet_bypass:
+        with pytest.raises(ValueError, match="wet path to the open sea"):
+            correct.match_crossings(*args)
+        return
+    result = correct.match_crossings(*args)
+    u, v = result["data"][0]["u"], result["data"][0]["v"]
+    assert np.all(u[dry] == 0) and np.all(v[dry] == 0)
+    assert np.all(u[(c.x == 200) & ~dry] < 0)
+    assert result["after"][0, 0] == pytest.approx(100., abs=1e-4)
+    assert flux.edge_flux(c, flux.edge_normals(c, sea), u, v, level).sum() == pytest.approx(100., abs=1e-4)

@@ -469,22 +469,39 @@ def join_of(delta_dir: Path, coarse: mesh.Coarse, reach: str, edges: dict) -> di
 
 
 def add_cut_edges(coarse: mesh.Coarse, edges: dict, join: dict, near_m: float) -> dict:
-    """The handoff edges, with every other boundary edge within `near_m` of a
-    crossing added: where a channel enters the mesh's water through what the
-    mesh takes for shore (a slough's mouth), water and what it carries must
-    pass both ways there too."""
-    taken = {tuple(sorted(e)) for es in edges.values() for e in es}
+    """Keep configured river mouths and open one shore face per other slough
+    crossing. A radius around a cut can include both banks of a narrow slough.
+    Midpoint ownership agrees with match_crossings, including at adjacent cuts.
+    Use point-to-segment distance to find the face the channel actually enters."""
+    reach = join["from"]
     pts = np.array([[c["x"], c["y"]] for c in crossings(join)])
     if not len(pts):
         return edges
+    mouth = edges.get(reach, [])
+    other = {tuple(sorted(e)) for name, es in edges.items() if name != reach for e in es}
+    bank = np.array([e for e in mesh.boundary_edges(coarse.tri).tolist() if tuple(e) not in other])
+    if not len(bank):
+        return edges
+    configured = {tuple(sorted(e)) for e in mouth}
+    given = np.array([tuple(e) in configured for e in bank])
+    xy = np.column_stack((coarse.x, coarse.y))
+    a, b = xy[bank[:, 0]], xy[bank[:, 1]]
+    side = b - a
+    mid = (a + b) / 2
+    owner = np.linalg.norm(mid[:, None] - pts, axis=2).argmin(axis=1)
     extra = []
-    for a, b in mesh.boundary_edges(coarse.tri).tolist():
-        if tuple(sorted((a, b))) in taken:
+    for k, pt in enumerate(pts):
+        candidates = np.flatnonzero(owner == k)
+        if not len(candidates):
             continue
-        m = np.array([(coarse.x[a] + coarse.x[b]) / 2, (coarse.y[a] + coarse.y[b]) / 2])
-        if np.hypot(*(pts - m).T).min() <= near_m:
-            extra.append([a, b])
-    return {**edges, join["from"]: edges.get(join["from"], []) + extra}
+        v = side[candidates]
+        offset = pt - a[candidates]
+        t = np.clip((offset * v).sum(axis=1) / (v * v).sum(axis=1), 0, 1)
+        dist = np.linalg.norm(offset - t[:, None] * v, axis=1)
+        nearest = dist.argmin()
+        if dist[nearest] <= near_m and not given[candidates[nearest]]:
+            extra.append(bank[candidates[nearest]].tolist())
+    return {**edges, reach: mouth + extra}
 
 
 
@@ -579,10 +596,9 @@ def correct_outflow(coarse: mesh.Coarse, edges: dict, hours: dict[int, Path | di
     sides, in the same direction, at every crossing, so parcels and flow
     particles pass without piling up or thinning out, and no circulation
     through the join (in by one channel, out by another) survives. Each
-    handoff edge counts toward its nearest crossing. Each crossing's added
-    flow runs from its edges to the open sea (fdmr_plugins.fvcom.correct); as
-    they touch a little at shared nodes, the hour's amounts are solved
-    together. The mesh's tides elsewhere are its own. Returns the hours and a
+    handoff edge counts toward its nearest crossing. The hourly added flow carries
+    the crossing residuals through the wet cross-sections to the open sea.
+    Boundary-node velocities recover the specified edge-normal discharges. The mesh's tides elsewhere are its own. Returns the hours and a
     summary: per crossing and in total, both models' net and tidal flow before
     the correction, how often they ran opposite ways, and what was added."""
     from fdmr_plugins.fvcom.correct import match_crossings
@@ -608,6 +624,7 @@ def correct_outflow(coarse: mesh.Coarse, edges: dict, hours: dict[int, Path | di
     added = target.sum(axis=1) - noaa.sum(axis=1)
     summary = {
         **total,
+        "method": "hourly depth-weighted potential flow with conservative boundary velocities",
         "added_mean": round(float(added.mean()), 1), "added_range": [round(float(added.min()), 1), round(float(added.max()), 1)],
         "largest_miss": round(float(np.abs(after - target).max()), 2), "largest_added_speed": round(added_speed, 3),
         "crossings": per, "crossings_without_edges": unmatched,
@@ -1210,6 +1227,8 @@ def main(argv: list[str] | None = None) -> int:
             except Exception as e:
                 print(f"outflow checks FAILED {e}", flush=True)
                 problems.append({"step": "outflow checks", "error": str(e)[:300]})
+    if hours:
+        extras["source_native_through"] = datetime.fromtimestamp(max(hours), timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     if args.store and "extension" in cfg and hours:
         try:
             fit = refit(cfg, work, args.store, now, coarse)
