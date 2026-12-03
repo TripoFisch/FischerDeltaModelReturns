@@ -7,19 +7,12 @@ river: a model whose upstream edge is an open tidal boundary can draw water
 inland on net where the river pushes it out (one region's case is recorded in
 its bay.toml).
 
-The fix adds a potential flow that carries the difference from the join out
-to the open sea. On the mesh it solves
-
-    div(H grad phi) = 0,   u = -grad(phi)
-
-with a source of 1 m3/s spread along the join's edges (by their cross-
-sections), phi = 0 on the open-sea edges and no flow through land. Weighting
-by the depth H sends the flow mostly through the deep channels, as water
-does. The result is the velocity per m3/s at every node; the user scales it
-each hour (a region's runner: by the difference between the network's flow
-across the join and the field's own at that hour, so both carry the same).
-Linear finite elements; the correction's flux out at the sea equals the
-source, by construction, to solver precision.
+Each hour, the depth-weighted potential solve carries the crossing discharge
+residuals to the open sea. Sources are spread over each crossing's wet area.
+The triangle gradients give interior currents. Their nodal averages lose the
+normal velocity at boundary faces, so recover that velocity at the boundary
+from the prescribed edge fluxes, including the sea's FEM reactions and zero
+added flow through land. The same added velocity is used for every depth view.
 """
 
 from __future__ import annotations
@@ -30,51 +23,168 @@ import numpy as np
 
 from .mesh import Coarse
 
-MIN_H = 0.5  # m: shoals that dry still pass a little water
+class _PotentialFlow:
+    """Geometry of a linear finite-element potential solve with an open sea."""
+
+    def __init__(self, c, sea):
+        self.tri = tri = c.tri
+        self.n = len(c.x)
+        a, b, d = tri.T
+        x, y = np.asarray(c.x, dtype=float), np.asarray(c.y, dtype=float)
+        oriented = (x[b] - x[a]) * (y[d] - y[a]) - (x[d] - x[a]) * (y[b] - y[a])
+        if np.any(oriented == 0):
+            raise ValueError("degenerate triangle in current correction")
+        self.area = np.abs(oriented) / 2
+        gx = np.stack([y[b] - y[d], y[d] - y[a], y[a] - y[b]], axis=1) / oriented[:, None]
+        gy = np.stack([x[d] - x[b], x[a] - x[d], x[b] - x[a]], axis=1) / oriented[:, None]
+        self.gradient = np.stack((gx, gy), axis=2)
+        self.stiffness = self.area[:, None, None] * (self.gradient @ self.gradient.transpose(0, 2, 1))
+        self.rows = np.repeat(tri, 3, axis=1).ravel()
+        self.cols = np.tile(tri, (1, 3)).ravel()
+        self.node_area = np.bincount(tri.ravel(), np.repeat(self.area, 3), minlength=self.n)
+        self.sea = np.asarray(sea, dtype=int)
+        self.xy = np.stack((x, y), axis=1)
+
+    def _wet_elements(self, depth):
+        """Integrate positive depth over the wet polygon within each triangle.
+
+        With two wet vertices the only resolved potential difference is along
+        their edge. Extend its linear profile across the wet part of the cell.
+        A cell with one wet vertex connects no pair of potential unknowns.
+        """
+        levels = depth[self.tri]
+        wet = levels > 0
+        count = wet.sum(axis=1)
+        gradient = self.gradient.copy()
+        gradient[count < 3] = 0
+        area = np.where(count == 3, self.area, 0.)
+        volume = area * levels.mean(axis=1)
+        rows = np.flatnonzero(count == 2)
+        i, j = np.nonzero(wet[rows])[1].reshape(-1, 2).T
+        a, b = levels[rows, i], levels[rows, j]
+        d = -levels[rows, 3 - i - j]  # depth deficit at the dry vertex
+        # Split the wet quadrilateral along a diagonal. The subtriangle
+        # touching both wet nodes has mean depth (a+b)/3, the other b/3.
+        first = a / (a + d)
+        second = (d / (a + d)) * (b / (b + d))
+        area[rows] = self.area[rows] * (first + second)
+        volume[rows] = self.area[rows] * (first * (a + b) + second * b) / 3
+        side = self.xy[self.tri[rows, j]] - self.xy[self.tri[rows, i]]
+        along = side / (side * side).sum(axis=1)[:, None]
+        gradient[rows, i] = -along
+        gradient[rows, j] = along
+        return gradient, area, volume[:, None, None] * (gradient @ gradient.transpose(0, 2, 1))
+
+    def solve(self, depth, join, inflow):
+        """Return projected velocities and FEM discharge reactions at sea nodes."""
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.csgraph import connected_components
+        from scipy.sparse.linalg import spsolve
+
+        wet = depth > 0
+        shares = wet[join].astype(float)
+        shares /= np.maximum(shares.sum(axis=1, keepdims=True), 1.)
+        rhs = np.bincount(join.ravel(), (shares * inflow[:, None]).ravel(), minlength=self.n)
+        gradient, area, node_area = self.gradient, self.area, self.node_area
+        if wet.all():
+            element_k = self.stiffness * depth[self.tri].mean(axis=1)[:, None, None]
+        else:
+            gradient, area, element_k = self._wet_elements(depth)
+            node_area = np.bincount(self.tri.ravel(), np.repeat(area, 3), minlength=self.n)
+        k = coo_matrix((element_k.ravel(), (self.rows, self.cols)), shape=(self.n, self.n)).tocsr()
+        # Explicit zero entries for dry triangles must not connect the wet graph.
+        k.eliminate_zeros()
+        _, component = connected_components(k, directed=False)
+        open_faces = self.sea[depth[self.sea].mean(axis=1) > 0]
+        fixed = np.unique(open_faces)
+        fixed = fixed[wet[fixed]]
+        drains = np.isin(component, component[fixed])
+        if np.any((shares * np.abs(inflow[:, None]) > 0) & ~drains[join]):
+            raise ValueError("a forced crossing has no wet path to the open sea")
+        free = np.setdiff1d(np.flatnonzero(wet & drains), fixed)
+        phi = np.zeros(self.n)
+        if len(free):
+            phi[free] = spsolve(k[free][:, free].tocsc(), rhs[free])
+        if not np.isfinite(phi).all():
+            raise ValueError("a potential-flow component has no open sea")
+        velocity = -np.einsum("ti,tij->tj", phi[self.tri], gradient)
+        uv = np.stack([np.bincount(self.tri.ravel(), np.repeat(v * area, 3), minlength=self.n)
+                       for v in velocity.T]) / np.where(node_area > 0, node_area, 1)
+        uv[:, ~wet] = 0
+        return uv, rhs - k @ phi
 
 
 def unit_outflow(c: Coarse, join: Sequence[Sequence[int]], sea: Sequence[Sequence[int]]) -> tuple[np.ndarray, np.ndarray]:
-    """The depth-averaged velocity (m/s) at every node that carries 1 m3/s from
-    the join's edges out through the sea edges, seaward positive."""
-    from scipy.sparse import coo_matrix
-    from scipy.sparse.linalg import spsolve
+    """Static potential velocity of 1 m³/s from the join to the open sea."""
+    join = np.asarray(join, dtype=int)
+    a, b = join.T
+    area = np.hypot(c.x[a] - c.x[b], c.y[a] - c.y[b]) * np.maximum((c.depth[a] + c.depth[b]) / 2, 0.)
+    if area.sum() == 0:
+        raise ValueError("dry crossing cannot carry unit outflow")
+    uv, _ = _PotentialFlow(c, sea).solve(c.depth, join, area / area.sum())
+    return uv[0].astype(np.float32), uv[1].astype(np.float32)
 
-    x, y, tri = c.x, c.y, c.tri
-    n = len(x)
-    a, b, d = tri[:, 0], tri[:, 1], tri[:, 2]
-    area2 = (x[b] - x[a]) * (y[d] - y[a]) - (x[d] - x[a]) * (y[b] - y[a])
-    # Gradients of the three basis functions in each triangle (constant there).
-    gx = np.stack([y[b] - y[d], y[d] - y[a], y[a] - y[b]], axis=1) / area2[:, None]
-    gy = np.stack([x[d] - x[b], x[a] - x[d], x[b] - x[a]], axis=1) / area2[:, None]
-    h = np.maximum(c.depth[tri].mean(axis=1), MIN_H)
-    w = h * area2 / 2
-    rows, cols, vals = [], [], []
-    for i in range(3):
-        for j in range(3):
-            rows.append(tri[:, i])
-            cols.append(tri[:, j])
-            vals.append(w * (gx[:, i] * gx[:, j] + gy[:, i] * gy[:, j]))
-    k = coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(n, n)).tocsr()
-    f = np.zeros(n)
-    sec = np.array([np.hypot(x[p] - x[q], y[p] - y[q]) * max((c.depth[p] + c.depth[q]) / 2, MIN_H) for p, q in join])
-    for (p, q), s in zip(join, sec / sec.sum()):
-        f[p] += s / 2
-        f[q] += s / 2
-    fixed = np.unique(np.asarray(sea).ravel())
-    free = np.setdiff1d(np.arange(n), fixed)
-    phi = np.zeros(n)
-    phi[free] = spsolve(k[free][:, free].tocsc(), f[free])
-    # Velocity per triangle, then the area-weighted mean at each node.
-    ut = -(gx * phi[tri]).sum(axis=1)
-    vt = -(gy * phi[tri]).sum(axis=1)
-    wa = np.zeros(n)
-    u = np.zeros(n)
-    v = np.zeros(n)
-    for i in range(3):
-        np.add.at(wa, tri[:, i], area2)
-        np.add.at(u, tri[:, i], ut * area2)
-        np.add.at(v, tri[:, i], vt * area2)
-    return (u / np.where(wa > 0, wa, 1)).astype(np.float32), (v / np.where(wa > 0, wa, 1)).astype(np.float32)
+
+class _BoundaryTrace:
+    """Recover nodal velocities with the prescribed edge-mean normal speeds.
+
+    Averaging triangle gradients to nodes loses the Neumann boundary condition.
+    Restore it by the minimum squared change of boundary-node velocities,
+    leaving each interior node at the physical potential-flow solution.
+    """
+
+    def __init__(self, coarse, join, sea):
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.linalg import factorized
+
+        from .flux import edge_normals
+        from .mesh import boundary_edges
+
+        self.edges = boundary_edges(coarse.tri)
+        index = {tuple(ab): i for i, ab in enumerate(self.edges)}
+        self.join = np.array([index[tuple(sorted(ab))] for ab in join], dtype=int)
+        self.sea = np.array([index[tuple(sorted(ab))] for ab in sea], dtype=int)
+        if not len(self.sea) or np.intersect1d(self.join, self.sea).size:
+            raise ValueError("correction requires distinct join and open sea edges")
+        normals = edge_normals(coarse, self.edges)[:, 2:]
+        self.length = np.linalg.norm(normals, axis=1)
+        a, b = self.edges.T
+        n = len(coarse.x)
+        cols = np.column_stack((a, b, n + a, n + b)).ravel()
+        rows = np.repeat(np.arange(len(a)), 4)
+        vals = np.repeat(0.5 * normals / self.length[:, None], 2, axis=1).ravel()
+        self.normal = coo_matrix((vals, (rows, cols)), shape=(len(a), 2 * n)).tocsr()
+        self.solve = factorized((self.normal @ self.normal.T).tocsc())
+
+    def recover(self, uv, area, join_inflow, sea_reaction, wet_nodes):
+        # Each Dirichlet node's reaction is its discharge to sea. Divide
+        # across its wet open faces in proportion to their water sections.
+        a, b = self.edges[self.sea].T
+        wet = area[self.sea]
+        at_node = np.bincount(np.r_[a, b], np.tile(wet, 2), minlength=uv.shape[1])
+        sea_nodes = np.unique(self.edges[self.sea])
+        if np.any((at_node[sea_nodes] == 0) & (np.abs(sea_reaction[sea_nodes]) > 1e-8)):
+            raise ValueError("nonzero discharge through a dry open sea")
+        share = np.divide(sea_reaction, at_node, out=np.zeros_like(sea_reaction), where=at_node > 0)
+        want = np.zeros(len(area))
+        want[self.sea] = share[a] + share[b]
+        want[self.join] = np.divide(-join_inflow, area[self.join], out=np.zeros_like(join_inflow), where=area[self.join] > 0)
+        velocity = uv.ravel()
+        if wet_nodes.all():
+            velocity += self.normal.T @ self.solve(want - self.normal @ velocity)
+        else:
+            # A partially wet edge can take its normal correction only at
+            # the wet end. Dry faces have zero flux for any normal velocity.
+            from scipy.sparse.linalg import lsmr
+
+            dofs = np.tile(wet_nodes, 2)
+            normal = self.normal[area > 0][:, dofs]
+            residual = want[area > 0] - normal @ velocity[dofs]
+            if np.any(residual):
+                velocity[dofs] += lsmr(normal, residual, atol=1e-12, btol=1e-12)[0]
+        if not np.allclose((self.normal @ velocity)[area > 0], want[area > 0], rtol=1e-7, atol=1e-8):
+            raise ValueError("could not reconstruct the boundary-normal velocity")
+        return uv
 
 
 def water_distances(c: Coarse, sources: Sequence[int]) -> np.ndarray:
@@ -153,9 +263,8 @@ def match_crossings(coarse, join_edges: list[list[int]], open_edges: list[list[i
     (moved here from the runner's Bay step, issue #58; specification 7.4).
 
     `join_edges`: the mesh's edges at the join; each counts toward the
-    nearest crossing in `cxy` (mesh x, y), or toward the crossing `seg` gives it. Each crossing's added flow runs
-    from its edges to the open sea (`unit_outflow`); as they touch a little at
-    shared nodes, each hour's amounts are solved together. `data` maps each
+    nearest crossing in `cxy` (mesh x, y), or toward the crossing `seg` gives it. The added flow uses the hour's wet cross-sections,
+    with boundary-normal velocities recovered after projection. `data` maps each
     hour in `ts` to its fields {u, v, level}; `td`, `Q`: the network's flow
     at each crossing (m3/s, Delta to Bay positive), interpolated to the hours.
 
@@ -171,7 +280,16 @@ def match_crossings(coarse, join_edges: list[list[int]], open_edges: list[list[i
     if seg is None:
         seg = np.array([int(np.argmin(np.hypot(*(cxy - m).T))) for m in mid])
     active = sorted(set(seg.tolist()))
-    unit = {s: unit_outflow(coarse, [e[i] for i in np.flatnonzero(seg == s)], open_edges) for s in active}
+    for s in np.setdiff1d(np.arange(Q.shape[1]), active):
+        if np.any(np.interp(ts, td, Q[:, s]) != 0):
+            raise ValueError(f"crossing {s} has nonzero flow and no handoff edge")
+    if not active:
+        raise ValueError("no active handoff edges")
+    e = np.asarray(e, dtype=int)
+    potential = _PotentialFlow(coarse, open_edges)
+    trace = _BoundaryTrace(coarse, e, open_edges)
+    boundary_a, boundary_b = trace.edges.T
+    group = np.searchsorted(active, seg)
     data = dict(data)
     target = np.stack([np.interp(ts, td, Q[:, s]) for s in active], axis=1)  # Delta to Bay positive
 
@@ -184,10 +302,16 @@ def match_crossings(coarse, join_edges: list[list[int]], open_edges: list[list[i
         d = dict(data[tt])
         lev = d["level"]
         noaa[i] = by_crossing(edge_flux(coarse, en, d["u"], d["v"], lev))
-        f = np.stack([by_crossing(edge_flux(coarse, en, unit[s][0], unit[s][1], lev)) for s in active], axis=1)
-        alpha = np.linalg.solve(f, target[i] - noaa[i])
-        du = sum(alpha[k] * unit[s][0] for k, s in enumerate(active))
-        dv = sum(alpha[k] * unit[s][1] for k, s in enumerate(active))
+        depth = np.asarray(coarse.depth, dtype=float) + lev
+        area = trace.length * np.maximum((depth[boundary_a] + depth[boundary_b]) / 2, 0)
+        wet = area[trace.join]
+        total = np.bincount(group, wet, minlength=len(active))
+        residual = target[i] - noaa[i]
+        if np.any((total == 0) & (residual != 0)):
+            raise ValueError(f"nonzero discharge at dry crossing at {tt}")
+        inflow = wet * np.divide(residual, total, out=np.zeros_like(residual), where=total > 0)[group]
+        uv, sea_reaction = potential.solve(depth, e, inflow)
+        du, dv = trace.recover(uv, area, inflow, sea_reaction, depth > 0)
         added_speed = max(added_speed, float(np.hypot(du, dv).max()))
         d["u"] = (d["u"] + du).astype(np.float32)
         d["v"] = (d["v"] + dv).astype(np.float32)
@@ -196,6 +320,8 @@ def match_crossings(coarse, join_edges: list[list[int]], open_edges: list[list[i
             d["v_views"] = (d["v_views"] + dv[None, :]).astype(np.float32)
         data[tt] = d
     after = np.array([by_crossing(edge_flux(coarse, en, data[tt]["u"], data[tt]["v"], data[tt]["level"])) for tt in ts])
+    if not np.allclose(after, target, rtol=2e-6, atol=0.01):
+        raise ValueError("published nodal velocity misses the crossing flow budget")
     # Away from the record's ends, where the tidal filter holds its edge values.
     inner = slice(72, len(ts) - 72) if len(ts) > 200 else slice(None)
 

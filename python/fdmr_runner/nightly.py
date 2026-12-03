@@ -21,7 +21,9 @@ Each night (00:00 Pacific Standard Time, runner/schedule):
    the same 30 days, measured beside each issue day's forecast, persistence
    and the source model (ledger.station_series):
    DATA_ROOT/publish/<region>/validation/series.json, for its drill-down (#146).
-4. The night's log, DATA_ROOT/publish/<region>/nightly/<date>.json, and the
+4. A matched contest across archived predictions, observations, raw source
+   fields and baselines, in validation/contest.json.
+5. The night's log, DATA_ROOT/publish/<region>/nightly/<date>.json, and the
    list of logs, nightly/index.json, served beside the cycles (nightly.html).
 
 Data measured before the hindcast's time but fetched or revised after it is
@@ -40,7 +42,7 @@ from pathlib import Path
 
 from fdmr_store import Store
 
-from . import ledger
+from . import contest, ledger
 from .region import load_region
 
 DAY = 86_400
@@ -69,6 +71,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     region_dir = Path(args.region).resolve()
     region = load_region(region_dir)
+    store_path = Path(args.store)
+    ledger_path = store_path.parent / "ledger" / f"{region.id}.sqlite"
     data = Path(args.data)
     now = int(time.time())
     as_of = region.midnight(now, args.hindcast_days)  # the region's own midnight (#67)
@@ -96,14 +100,14 @@ def main(argv: list[str] | None = None) -> int:
         cdir = (pub / "current").resolve()
         index = json.loads((cdir / "index.json").read_text(encoding="utf-8"))
         store = Store(args.store)
-        db = ledger.connect(Path(args.store).parent / "ledger" / f"{region.id}.sqlite")
+        db = ledger.connect(ledger_path)
         kept = ledger.record(db, region_dir, cdir, index, store, kind="hindcast")
         hindcast = {"as_of": index["now"], "cycle": index["cycle"], "kept": kept, "reaches": [r["id"] for r in index["reaches"]],
                     "inputs": index.get("hindcast", {}).get("inputs", ""), "not_hindcast": [r.get("name", r["id"]) for r in region.reaches if r.get("kind") in NOT_HINDCAST]}
         db.close()
         store.close()
     store = Store(args.store)
-    db = ledger.connect(Path(args.store).parent / "ledger" / f"{region.id}.sqlite")
+    db = ledger.connect(ledger_path)
     score = ledger.score(db, store, now)
     # How each day's forecast of each later day did, per check point, against
     # persistence and the source model: for the validation review page (#103, #131).
@@ -111,7 +115,12 @@ def main(argv: list[str] | None = None) -> int:
     val = data / "publish" / region.id / "validation"
     for name, step, make, count in (
             ("forecasts.json", "forecasts by issue and target day", ledger.forecast_days, lambda f: {"rows": len(f["rows"])}),
-            ("series.json", "station series", ledger.station_series, lambda f: {"points": len(f["points"])})):
+            ("series.json", "station series", ledger.station_series, lambda f: {"points": len(f["points"])}),
+            ("contest.json", "matched contest", lambda _db, _store, n: contest.build(ledger_path, store_path, n),
+             lambda f: {"groups": len(f["groups"]),
+                        "prospective_groups": sum(g["classification"] == "prospective" for g in f["groups"]),
+                        "exact_variant_contests": sum(v["status"] == "matched" for v in f["variant_comparisons"]),
+                        "exclusions": f["exclusions"], "prospective_exclusions": f["prospective_exclusions"]})):
         t0 = time.time()
         try:
             got = make(db, store, now) | {"region": region.id}

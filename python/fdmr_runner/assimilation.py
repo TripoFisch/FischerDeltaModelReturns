@@ -121,12 +121,15 @@ def check_apart(given: list, given_entries: list[dict], held: list, held_entries
                 raise ValueError(f"{e.get('name', e['site'])} is held out at {q[0]}'s place, which the analysis is given")
 
 
-def observed(store, entries: list[dict], g, last: int) -> np.ndarray:
+def observed(store, entries: list[dict], g, last: int, through: int | None = None) -> np.ndarray:
     """Each gauge's readings by the grid's record, (last + 1, gauges), NaN
     where none: each reading at the record nearest its time, within half a
-    record."""
+    record. For a forecast analysis, `through` excludes future observations
+    before rounding to a record (including those just after the issue)."""
     out = np.full((last + 1, len(entries)), np.nan)
     t_end = g.t0 + last * g.dt
+    if through is not None:
+        t_end = min(t_end, through)
     for j, e in enumerate(entries):
         for v in store.values(e["source"], e["site"], e["parameter"], int(g.t0), int(t_end) + 1):
             r = (v.t - g.t0 + g.dt // 2) // g.dt
@@ -149,7 +152,7 @@ def for_run(cfg: dict, store, g, qual_main: Path, now: int, last: int):
     held, held_kept, _ = points(s["held_out"], g, qual_main)
     check_apart(pts, kept, held, held_kept)
     at = qual_driver.record_of(g, now)
-    return Assimilation(g.net, pts, observed(store, kept, g, last), [at], int(s["window_h"] * 3600) // g.dt,
+    return Assimilation(g.net, pts, observed(store, kept, g, last, through=now), [at], int(s["window_h"] * 3600) // g.dt,
                         s["length_m"], s["error_ratio"], s["space"], s["min_share"], math.log(s["max_factor"]),
                         base=s["base"])
 

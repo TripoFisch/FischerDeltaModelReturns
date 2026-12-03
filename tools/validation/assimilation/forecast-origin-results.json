@@ -1,0 +1,215 @@
+{
+  "origin": 1795089600,
+  "end": 1796284800,
+  "hydraulics": "DSM2 archived forecast run; tests transport initialization conditional on these flows",
+  "tidefile_sha256": "01c85bfa5a1cbd3581bfcb50514518f32c89e91cbe215d0c2941172ba57a41c6",
+  "settings": {
+    "use": false,
+    "length_m": 10000.0,
+    "error_ratio": 0.25,
+    "window_h": 25.0,
+    "space": "log",
+    "base": 100.0,
+    "min_share": 0.5,
+    "max_factor": 3.0
+  },
+  "held_out_by_day": [
+    {
+      "lead_day": 0,
+      "n": 7,
+      "free_rel_error": 0.2094,
+      "assimilated_rel_error": 0.1065,
+      "free_rel_bias": 0.1536,
+      "assimilated_rel_bias": -0.0191,
+      "skill": 0.4915,
+      "better_share": 0.714
+    },
+    {
+      "lead_day": 1,
+      "n": 8,
+      "free_rel_error": 0.3434,
+      "assimilated_rel_error": 0.1298,
+      "free_rel_bias": 0.3249,
+      "assimilated_rel_bias": 0.1009,
+      "skill": 0.6219,
+      "better_share": 0.75
+    },
+    {
+      "lead_day": 2,
+      "n": 8,
+      "free_rel_error": 0.369,
+      "assimilated_rel_error": 0.1565,
+      "free_rel_bias": 0.3597,
+      "assimilated_rel_bias": 0.1452,
+      "skill": 0.5759,
+      "better_share": 0.875
+    },
+    {
+      "lead_day": 3,
+      "n": 8,
+      "free_rel_error": 0.3239,
+      "assimilated_rel_error": 0.14,
+      "free_rel_bias": 0.3221,
+      "assimilated_rel_bias": 0.1283,
+      "skill": 0.5676,
+      "better_share": 0.75
+    },
+    {
+      "lead_day": 4,
+      "n": 8,
+      "free_rel_error": 0.3558,
+      "assimilated_rel_error": 0.1748,
+      "free_rel_bias": 0.3558,
+      "assimilated_rel_bias": 0.1748,
+      "skill": 0.5088,
+      "better_share": 1.0
+    },
+    {
+      "lead_day": 5,
+      "n": 8,
+      "free_rel_error": 0.3724,
+      "assimilated_rel_error": 0.2036,
+      "free_rel_bias": 0.3724,
+      "assimilated_rel_bias": 0.2036,
+      "skill": 0.4534,
+      "better_share": 1.0
+    },
+    {
+      "lead_day": 6,
+      "n": 8,
+      "free_rel_error": 0.3316,
+      "assimilated_rel_error": 0.1778,
+      "free_rel_bias": 0.3316,
+      "assimilated_rel_bias": 0.1778,
+      "skill": 0.464,
+      "better_share": 1.0
+    },
+    {
+      "lead_day": 7,
+      "n": 8,
+      "free_rel_error": 0.3255,
+      "assimilated_rel_error": 0.1799,
+      "free_rel_bias": 0.3255,
+      "assimilated_rel_bias": 0.1799,
+      "skill": 0.4472,
+      "better_share": 1.0
+    },
+    {
+      "lead_day": 8,
+      "n": 8,
+      "free_rel_error": 0.2499,
+      "assimilated_rel_error": 0.1317,
+      "free_rel_bias": 0.2499,
+      "assimilated_rel_bias": 0.1137,
+      "skill": 0.4731,
+      "better_share": 0.875
+    },
+    {
+      "lead_day": 9,
+      "n": 8,
+      "free_rel_error": 0.2002,
+      "assimilated_rel_error": 0.1198,
+      "free_rel_bias": 0.1424,
+      "assimilated_rel_bias": 0.0163,
+      "skill": 0.4019,
+      "better_share": 0.75
+    },
+    {
+      "lead_day": 10,
+      "n": 8,
+      "free_rel_error": 0.3231,
+      "assimilated_rel_error": 0.2671,
+      "free_rel_bias": -0.0546,
+      "assimilated_rel_bias": -0.164,
+      "skill": 0.1733,
+      "better_share": 0.375
+    },
+    {
+      "lead_day": 11,
+      "n": 8,
+      "free_rel_error": 0.3612,
+      "assimilated_rel_error": 0.3235,
+      "free_rel_bias": -0.128,
+      "assimilated_rel_bias": -0.2286,
+      "skill": 0.1044,
+      "better_share": 0.25
+    },
+    {
+      "lead_day": 12,
+      "n": 8,
+      "free_rel_error": 0.3718,
+      "assimilated_rel_error": 0.3471,
+      "free_rel_bias": -0.1731,
+      "assimilated_rel_bias": -0.2665,
+      "skill": 0.0666,
+      "better_share": 0.25
+    },
+    {
+      "lead_day": 13,
+      "n": 8,
+      "free_rel_error": 0.3469,
+      "assimilated_rel_error": 0.3315,
+      "free_rel_bias": -0.1794,
+      "assimilated_rel_bias": -0.2674,
+      "skill": 0.0445,
+      "better_share": 0.25
+    }
+  ],
+  "limitations": [
+    "Single archived forecast origin; not an independent multi-event calibration.",
+    "Pre-origin observations are their latest revisions; historical receipt times are unknown.",
+    "Weather and other forcing limitations are inherited from the supplied run."
+  ],
+  "analysis_stations_used": 34,
+  "held_out_station_days": 111,
+  "per_station": [
+    {
+      "name": "Middle R at Middle River",
+      "days": 14,
+      "free_daily_mae_uScm": 113.72340603056739,
+      "initialized_daily_mae_uScm": 44.57868710137494
+    },
+    {
+      "name": "Old R at Bacon Island",
+      "days": 13,
+      "free_daily_mae_uScm": 170.86602472986866,
+      "initialized_daily_mae_uScm": 47.83738715890965
+    },
+    {
+      "name": "Sacramento R at Collinsville",
+      "days": 14,
+      "free_daily_mae_uScm": 1197.5760228475744,
+      "initialized_daily_mae_uScm": 1164.5914078325736
+    },
+    {
+      "name": "Sacramento R at Emmaton",
+      "days": 14,
+      "free_daily_mae_uScm": 490.54494192432264,
+      "initialized_daily_mae_uScm": 422.0123537888308
+    },
+    {
+      "name": "Sacramento R at Port Chicago",
+      "days": 14,
+      "free_daily_mae_uScm": 1606.6226696677643,
+      "initialized_daily_mae_uScm": 1611.7380765295165
+    },
+    {
+      "name": "San Joaquin R at Antioch",
+      "days": 14,
+      "free_daily_mae_uScm": 1030.738920687299,
+      "initialized_daily_mae_uScm": 928.3395319570019
+    },
+    {
+      "name": "San Joaquin R at Jersey Point",
+      "days": 14,
+      "free_daily_mae_uScm": 297.29350173996914,
+      "initialized_daily_mae_uScm": 228.36435098772895
+    },
+    {
+      "name": "San Joaquin R at Prisoners Point",
+      "days": 14,
+      "free_daily_mae_uScm": 75.3368626800461,
+      "initialized_daily_mae_uScm": 35.79929603579898
+    }
+  ]
+}

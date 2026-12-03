@@ -1125,6 +1125,129 @@ fn add_one(
     t.add_release_in(r, v)
 }
 
+/// Conservative parcels through the browser's river engine, on its published
+/// daily fields. The exported (time, mass) pairs are the complete downstream
+/// boundary hydrograph, including the tail, rather than just a mean travel time.
+#[pyclass(unsendable)]
+struct RiverParcels {
+    t: fdmr_compute::river::RiverTracer,
+}
+
+#[pymethods]
+impl RiverParcels {
+    #[new]
+    fn new(
+        starts: Vec<f64>,
+        ends: Vec<f64>,
+        widths: Vec<f64>,
+        start_time: f64,
+        seed: u64,
+    ) -> PyResult<Self> {
+        if starts.is_empty()
+            || starts.len() != ends.len()
+            || starts.len() != widths.len()
+            || !start_time.is_finite()
+            || starts[0] != 0.0
+            || starts
+                .iter()
+                .zip(&ends)
+                .any(|(&a, &b)| !a.is_finite() || !b.is_finite() || b <= a)
+            || widths.iter().any(|w| !w.is_finite() || *w <= 0.0)
+            || starts
+                .iter()
+                .skip(1)
+                .zip(&ends)
+                .any(|(&a, &b)| (a - b).abs() > 1e-6)
+        {
+            return Err(PyValueError::new_err(
+                "finite contiguous river elements from zero, with positive widths, required",
+            ));
+        }
+        let elements: Vec<_> = starts.into_iter().zip(ends).collect();
+        let mut t = fdmr_compute::river::RiverTracer::new(&elements, start_time, seed);
+        t.set_widths(&widths);
+        Ok(Self { t })
+    }
+
+    fn load_day(&mut self, path: &str) -> PyResult<()> {
+        let bytes = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_day(&bytes)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    #[pyo3(signature = (x, start, mass, parcels, duration = 0.0))]
+    fn add_release(
+        &mut self,
+        x: f64,
+        start: f64,
+        mass: f64,
+        parcels: u32,
+        duration: f64,
+    ) -> PyResult<()> {
+        if !x.is_finite()
+            || x < 0.0
+            || x >= self.t.length()
+            || !start.is_finite()
+            || start < self.t.time()
+            || !mass.is_finite()
+            || mass <= 0.0
+            || parcels == 0
+            || !duration.is_finite()
+            || duration < 0.0
+        {
+            return Err(PyValueError::new_err("finite positive mass and parcel count, a point inside the river and a non-past release required"));
+        }
+        self.t.add_release(fdmr_compute::river::Release {
+            x,
+            start,
+            duration,
+            mass,
+            parcels,
+            weathering: fdmr_compute::Weathering::default(),
+        });
+        Ok(())
+    }
+
+    fn step_to(&mut self, t: f64) -> PyResult<()> {
+        if !t.is_finite() || t < self.t.time() {
+            return Err(PyValueError::new_err(
+                "a finite nondecreasing time required",
+            ));
+        }
+        self.t.step_to(t);
+        Ok(())
+    }
+
+    fn time(&self) -> f64 {
+        self.t.time()
+    }
+
+    fn parcels(&self) -> (Vec<f64>, Vec<f64>) {
+        self.t.parcel_snapshot()
+    }
+
+    fn take_outflow(&mut self) -> Vec<(f64, f64)> {
+        self.t
+            .take_outflow()
+            .into_iter()
+            .map(|(t, mass, _)| (t, mass))
+            .collect()
+    }
+
+    fn mass_balance(&self) -> std::collections::HashMap<&'static str, f64> {
+        let b = self.t.mass_balance();
+        std::collections::HashMap::from([
+            ("released", b.released),
+            ("in_water", b.in_water),
+            ("past_end", b.past_end),
+            ("decayed", b.decayed),
+            ("to_air", b.to_air),
+            ("recovered", b.recovered),
+        ])
+    }
+}
+
 /// Parcels in a channel network (`fdmr_compute::network::NetworkTracer`), the
 /// browser's network engine, forward or back in time, for runs on the runner
 /// (a documented release traced back from the stations that saw it, #196).
@@ -1937,6 +2060,7 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<MeshParcels>()?;
     m.add_class::<RegionParcels>()?;
     m.add_class::<NetworkParcels>()?;
+    m.add_class::<RiverParcels>()?;
     m.add_function(wrap_pyfunction!(gate_device_flow, m)?)?;
     #[cfg(feature = "layered")]
     m.add_class::<PyLayered>()?;

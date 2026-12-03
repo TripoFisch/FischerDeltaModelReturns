@@ -1,5 +1,49 @@
 # Starting the salinity from the gauges: the hindcast skill check (#192)
 
+## Archived storm forecast, 3 December 2026
+
+`forecast_origin.py REGION RUN STORE OUTPUT` now compares free and initialized
+transport at the supplied run's actual forecast origin, on identical archived
+forecast flows and boundary inputs. It uses a read-only observation store and
+excludes observations after the origin before rounding them onto the model grid.
+The initialized branch starts from the free branch's saved state, 25 hours
+before analysis. All eight verification stations are withheld from analysis.
+
+The November 19 12:00 UTC case ends December 3 08:00 UTC: **332 hours**, four
+hours short of fourteen full days. After backfilling the configured CDEC
+stations in a scratch store, 34 of 35 analysis gauges were usable. There were
+111 held-out station-days, with seven stations on day1 and eight thereafter.
+The final daily bin covers 20 hours. Results are in
+`forecast-origin-results.json`; this is one forecast event, not a new calibration.
+
+| Withheld station | Free daily-mean MAE, µS/cm | Initialized MAE, µS/cm |
+|---|---:|---:|
+| Old River at Bacon Island | 170.9 | 47.8 |
+| Middle River at Middle River | 113.7 | 44.6 |
+| San Joaquin at Prisoners Point | 75.3 | 35.8 |
+| Sacramento at Port Chicago | 1606.6 | 1611.7 |
+| Sacramento at Collinsville | 1197.6 | 1164.6 |
+| Sacramento at Emmaton | 490.5 | 422.0 |
+| San Joaquin at Antioch | 1030.7 | 928.3 |
+| San Joaquin at Jersey Point | 297.3 | 228.4 |
+
+Mean absolute relative error over the held-out stations improved by 49.2%
+on day1, 62.2% on day2, 46.4% on day7 and 4.5% in the final partial day14.
+Only two of eight stations improved in that last bin. Starting from the
+gauges helps substantially in this event's interior Delta, but cannot remove
+later forcing errors or the Port Chicago problem. The first attempt had only
+eight usable analysis gauges and was worse late in the forecast, showing why
+input availability must be part of the operational gate.
+
+This is our transport conditional on DSM2 forecast hydraulics. It does not
+validate initialization on the expanded own-solver grid. Pre-origin readings
+are their latest revisions; historical receipt times are unavailable. The
+forecast inherits the original reforecast's missing weather archives and
+other forcing assumptions. Keep production assimilation disabled pending
+multiple forecast events, independent stations, and an own-solver comparison.
+
+## Earlier known-flow diagnostic
+
 Does a forecast on our own transport block do better when it starts from the gauges' salinity than from the model's own state? This check answers that on the Delta's network. It runs on a finished live run, against gauges the analysis never saw.
 
 - **The maths:** `fdmr_plugins.transport.assimilate`, optimal interpolation along the channels.

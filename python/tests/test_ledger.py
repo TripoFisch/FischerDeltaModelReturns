@@ -214,7 +214,8 @@ def test_a_turbidity_gauge_is_scored_as_ssc_through_its_relation():
 def test_a_ledger_without_relations_gains_the_column(tmp_path):
     p = tmp_path / "old.sqlite"
     old = sqlite3.connect(p)
-    old.executescript(ledger.SCHEMA.replace(" name TEXT, relation TEXT,", " name TEXT,"))
+    old.executescript(ledger.SCHEMA.replace(" name TEXT, relation TEXT,", " name TEXT,")
+                     .replace("field, element, relation)", "field, element)"))
     old.close()
     db = ledger.connect(p)
     assert "relation" in [r[1] for r in db.execute("PRAGMA table_info(points)")]

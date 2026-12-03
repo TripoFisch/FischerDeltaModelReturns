@@ -19,15 +19,27 @@ from .mesh import Coarse
 def edge_normals(coarse: Coarse, edges: list[list[int]]) -> np.ndarray:
     """Each boundary edge's nodes and its length times its outward unit normal:
     rows (a, b, nx, ny)."""
-    tri = coarse.tri
+    if not len(edges):
+        return np.empty((0, 4))
+    # Look up the opposite vertex once. A shore-wide reconstruction uses every
+    # boundary edge and a triangle scan per edge would be quadratic.
+    query = {tuple(sorted(edge)) for edge in edges}
+    opposite = {}
+    for a, b, d in coarse.tri.tolist():
+        for p, q, r in ((a, b, d), (b, d, a), (d, a, b)):
+            key = (min(p, q), max(p, q))
+            if key in query:
+                if key in opposite:
+                    raise ValueError(f"edge {key} is inside the mesh")
+                opposite[key] = r
     out = []
     for a, b in edges:
-        k = next(i for i, tr in enumerate(tri) if a in tr and b in tr)
-        cx, cy = coarse.x[tri[k]].mean(), coarse.y[tri[k]].mean()
-        dx, dy = coarse.x[b] - coarse.x[a], coarse.y[b] - coarse.y[a]
-        nx, ny = dy, -dx  # length times a unit normal
-        mx, my = (coarse.x[a] + coarse.x[b]) / 2, (coarse.y[a] + coarse.y[b]) / 2
-        if nx * (mx - cx) + ny * (my - cy) < 0:  # point it away from the triangle: outward
+        key = (min(a, b), max(a, b))
+        if key not in opposite:
+            raise ValueError(f"edge {key} is missing from the mesh")
+        d = opposite[key]
+        nx, ny = coarse.y[b] - coarse.y[a], coarse.x[a] - coarse.x[b]
+        if nx * (coarse.x[d] - coarse.x[a]) + ny * (coarse.y[d] - coarse.y[a]) > 0:
             nx, ny = -nx, -ny
         out.append((a, b, nx, ny))
     return np.array(out, dtype=float).reshape(-1, 4)

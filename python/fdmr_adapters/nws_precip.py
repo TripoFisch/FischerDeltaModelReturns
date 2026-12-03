@@ -7,6 +7,8 @@ normal for that day. A national adapter (US). No login.
 Stored under source `nws-precip`, site the area's name, at 12:00 UTC on the
 file's date (the end of its 24 hours), as the mean over the area's cells:
 `precipitation_24h` and `precipitation_normal_24h` (mm).
+Only valid cells contribute to each mean. Where coverage is partial, the
+qualifier gives the number of valid cells out of those selected for the area.
 
 References: ref:nws_precip (references.toml).
 """
@@ -25,8 +27,11 @@ from .areas import members
 SOURCE = "nws-precip"
 URL = "https://water.noaa.gov/resources/downloads/precip/stageIV/{y}/{m:02d}/{d:02d}/nws_precip_1day_{y}{m:02d}{d:02d}_conus.nc"
 INCH_MM = 25.4
+DAY = 86_400
+NOON = DAY // 2
 EARTH_R = 6_371_200.0  # the grid's own sphere (its crs attribute)
 LON0, LAT_TS = -105.0, 60.0
+PARAMETERS = {"observation": "precipitation_24h", "normal": "precipitation_normal_24h"}
 
 
 def lonlat(x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -49,15 +54,27 @@ def _get(url: str) -> bytes:
     return http.request(url, timeout=180)
 
 
+def valid_amount(amount: float | None) -> bool:
+    """Whether a precipitation depth is usable, including a measured zero."""
+    return amount is not None and math.isfinite(amount) and amount >= 0.0
+
+
 def read(data: bytes) -> dict[str, np.ndarray]:
     import h5py
 
     out = {}
     with h5py.File(io.BytesIO(data), "r") as f:
-        for k in ("observation", "normal", "x", "y"):
-            a = np.array(f[k], dtype=float)
-            a[a < -1e30] = np.nan
+        for k in PARAMETERS:
+            dataset = f[k]
+            a = np.array(dataset, dtype=float)
+            invalid = ~np.isfinite(a) | (a < 0.0)
+            for attribute in ("_FillValue", "missing_value"):
+                for fill in np.ravel(dataset.attrs.get(attribute, [])):
+                    invalid |= a == fill
+            a[invalid] = np.nan
             out[k] = a
+        for k in ("x", "y"):
+            out[k] = np.array(f[k], dtype=float)
         out["time"] = float(np.array(f["time"]))
     return out
 
@@ -68,42 +85,48 @@ class NwsPrecipAdapter:
         self.get = get
 
     def fetch(self, areas: list[dict], start: int, end: int) -> int:
-        """Each area's daily precipitation for the days in [start, end] not yet
-        stored; returns how many values were stored."""
+        """Fill missing or invalid area-days for the UTC dates of [start, end].
+        Returns how many values were stored."""
         from fdmr_store import Value
 
         n = 0
         errors: list[str] = []
-        day = start // 86_400 * 86_400
+        first, last = start // DAY * DAY, end // DAY * DAY
+        held = {
+            (a["site"], p): {v.t for v in self.store.values(SOURCE, a["site"], p, first + NOON, last + NOON + 1)
+                            if valid_amount(v.value)}
+            for a in areas for p in PARAMETERS.values()
+        }
         cache: dict | None = None
-        while day <= end:
-            t = day + 12 * 3600
-            # Done only when every area has it, so a newly added area is filled in (#91).
-            if all((self.store.latest(SOURCE, a["site"], "precipitation_24h") or (0, 0))[0] >= t for a in areas):
-                day += 86_400
+        for day in range(first, last + DAY, DAY):
+            t = day + NOON
+            missing = {(site, p) for (site, p), dates in held.items() if t not in dates}
+            if not missing:
                 continue
             y, m, d = time.gmtime(day)[:3]
             try:
                 g = read(self.get(URL.format(y=y, m=m, d=d)))
             except Exception as e:  # noqa: BLE001
-                if http.not_posted(e) and day >= end // 86_400 * 86_400 - 2 * 86_400:
+                if http.not_posted(e) and day >= last - 2 * DAY:
                     print(f"nws-precip {y}-{m:02d}-{d:02d} not posted yet", flush=True)
-                    break  # the newest days come in order: none later is posted either
-                # Missing or failed: skipped, named, tried again next run, never holding back the days after (#91).
-                errors.append(f"{y}-{m:02d}-{d:02d}: {e}")
-                day += 86_400
+                else:
+                    errors.append(f"{y}-{m:02d}-{d:02d}: {e}")
                 continue
             if cache is None:
                 xx, yy = np.meshgrid(g["x"], g["y"])
                 lon, lat = lonlat(xx, yy)
                 cache = {a["site"]: members(lat, lon, a) for a in areas}
             for site, mask in cache.items():
-                for key, p in (("observation", "precipitation_24h"), ("normal", "precipitation_normal_24h")):
-                    v = g[key][mask]
-                    v = v[np.isfinite(v)]
-                    if v.size:
-                        n += self.store.put_values(SOURCE, site, p, "mm", [Value(t, float(v.mean()) * INCH_MM, None)])
-            day += 86_400
+                for key, p in PARAMETERS.items():
+                    if (site, p) not in missing:
+                        continue
+                    cells = g[key][mask]
+                    valid = cells[np.isfinite(cells)]
+                    if valid.size:
+                        amount = float(valid.mean()) * INCH_MM
+                        qualifier = f"valid_cells={valid.size}/{cells.size}" if valid.size < cells.size else None
+                        if valid_amount(amount):
+                            n += self.store.put_values(SOURCE, site, p, "mm", [Value(t, amount, qualifier)])
         if errors:
             raise http.PartialFetch(n, errors)
         return n

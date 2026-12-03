@@ -37,6 +37,7 @@ from calendar import monthrange, timegm
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from functools import cached_property
 from pathlib import Path
 from typing import Callable
 
@@ -218,6 +219,18 @@ class Run:
         """Whether this run fetches measurements, not only forecasts."""
         return not self.args.forecast_only
 
+    @cached_property
+    def measured_gauges(self) -> dict[tuple[str, str, str], dict]:
+        """The configured observations behind the region's virtual gauges."""
+        measured = {}
+        for gauge in virtual.load(self.region_dir):
+            if m := gauge.get("measured"):
+                source, site = m["source"], m["site"]
+                if source not in (USGS, CDEC, RWS):
+                    raise ValueError(f"virtual gauge {gauge['id']}: unsupported measured source {source!r}")
+                measured.setdefault((source, site, m.get("parameter", "discharge")), m)
+        return measured
+
     def ask(self, label: str, fn: Callable[[], int], host: str) -> None:
         """Make one fetch now, on its host's thread: the pause after the last
         request to the same host first; a failure counted and named."""
@@ -308,36 +321,56 @@ def _sensor(p: str) -> tuple[str, str | None]:
 def plan_gauges(r: Run, series: UsgsSeries) -> None:
     """The region's river gauges (region.toml [[gauges]]): CDEC's from where the
     store's copy ends; each USGS gauge's series, its channel measurements and
-    (release and main gauges) its datum."""
+    (release and main gauges) its datum. Include the measured series named
+    by virtual gauges, which need no channel measurements or datum."""
     if not r.gauges_too:
         return
+    explicit = r.measured_gauges
+    station_series = {(s["source"], s["site"], p) for s in r.region.stations for p in s["quantities"]}
+    cdec_gauges = {(g.site, g.parameter) for g in r.region.gauges if g.source == CDEC}
     for g in [g for g in r.region.gauges if g.source == CDEC]:
         f0 = window(r.store.coverage(CDEC, g.site, g.parameter), r.start)
         r.attempt(f"cdec {g.site} {g.parameter}", lambda g=g, f0=f0: r.cdec.fetch_values(g.site, g.parameter, int(f0), int(r.now), duration=g.duration or "H"))
         if g.usgs_site and not r.args.no_measurements:
             r.attempt(f"{g.usgs_site} channel_measurements", lambda g=g: r.usgs.fetch_channel_measurements(g.usgs_site))
+    for (source, site, p), m in explicit.items():
+        if source == CDEC and (site, p) not in cdec_gauges and (source, site, p) not in station_series:
+            f0 = window(r.store.coverage(CDEC, site, p), r.start)
+            r.attempt(f"cdec {site} {p}", lambda site=site, p=p, f0=f0, duration=m.get("duration", "H"):
+                      r.cdec.fetch_values(site, p, int(f0), int(r.now), duration=duration))
 
-    def usgs_gauge(g) -> None:
+    def usgs_gauge(site: str, name: str, ordinary: bool, wanted: set[str]) -> None:
         """One USGS gauge, on USGS's thread: which series it records, then each
         series from where the store's copy ends."""
-        try:
-            have = series.of(g.site)
-        except Exception as e:  # counted and named like any fetch (#75)
-            r.fail(f"{g.site} series list", e, counted=False)
-            print(f"{g.site} series list FAILED {e}", flush=True)
-            return
-        for p in (p for p in PARAMETERS if p in have):
-            cov = r.store.coverage(USGS, g.site, p)
+        have: set[str] = set()
+        discovered = False
+        if ordinary:
+            try:
+                have = series.of(site)
+                discovered = True
+            except Exception as e:  # a configured series does not depend on discovery (#75)
+                r.fail(f"{site} series list", e, counted=False)
+                print(f"{site} series list FAILED {e}", flush=True)
+        to_fetch = dict.fromkeys([p for p in PARAMETERS if p in have] + sorted(wanted))
+        for p in to_fetch:
+            cov = r.store.coverage(USGS, site, p)
             if held(cov, r.start, r.now - r.fresh_s):  # held from (about) the start of the period to a moment ago
-                print(f"{g.site} {p:31s} held    {g.name}", flush=True)
+                print(f"{site} {p:31s} held    {name}", flush=True)
                 continue
+            parameter, sensor = _sensor(p)
             f0 = window(cov, r.start, after=0)
-            r.ask(f"{g.site} {p}", lambda p=p, f0=f0: r.usgs.fetch_values(g.site, p, f"{iso(f0)}/{iso(r.now)}"), "usgs")
-        if not r.args.no_measurements:
-            r.ask(f"{g.site} channel_measurements", lambda: r.usgs.fetch_channel_measurements(g.site), "usgs")
+            r.ask(f"{site} {p}", lambda: r.usgs.fetch_values(site, parameter, f"{iso(f0)}/{iso(r.now)}", sensor=sensor), "usgs")
+        if discovered and not r.args.no_measurements:
+            r.ask(f"{site} channel_measurements", lambda: r.usgs.fetch_channel_measurements(site), "usgs")
 
-    for g in [g for g in r.region.gauges if g.source == USGS]:
-        r.queues.setdefault("usgs", []).append(lambda g=g: usgs_gauge(g))
+    normal_usgs = {g.site: g.name for g in r.region.gauges if g.source == USGS}
+    requested_usgs: dict[str, set[str]] = {}
+    for source, site, p in explicit:
+        if source == USGS and (site in normal_usgs or (source, site, p) not in station_series):
+            requested_usgs.setdefault(site, set()).add(p)
+    for site in dict.fromkeys([*normal_usgs, *requested_usgs]):
+        r.queues.setdefault("usgs", []).append(lambda site=site: usgs_gauge(
+            site, normal_usgs.get(site, "virtual gauge"), site in normal_usgs, requested_usgs.get(site, set())))
     # Each release and main gauge's datum, for the river's measured slope: kept
     # in the store and fetched again monthly, so publish never asks USGS itself (#52).
     for g in [g for g in r.region.gauges if g.source == USGS and g.role in ("release", "main")]:
@@ -357,12 +390,21 @@ def plan_stations(r: Run) -> None:
     if not r.gauges_too:
         return
     models: dict[tuple[str, tuple[int, ...]], list[str]] = {}
+    gauges = {(g.source, g.site, g.parameter) for g in r.region.gauges if g.source == CDEC}
+    usgs_sites = {g.site for g in r.region.gauges if g.source == USGS}
     for s in r.region.stations:
         if s["source"] == USGS:  # its readings by parameter
             for p in s["quantities"]:
-                _usgs_values(r, f"{s['site']} {p}", s["site"], p, window(r.store.coverage(USGS, s["site"], p), r.start, after=0))
+                if (USGS, s["site"], p) in r.measured_gauges and s["site"] in usgs_sites:
+                    continue  # explicitly included with the river gauge
+                parameter, sensor = _sensor(p)
+                _usgs_values(r, f"{s['site']} {p}", s["site"], parameter,
+                             window(r.store.coverage(USGS, s["site"], p), r.start, after=0), sensor=sensor)
         elif s["source"] == CDEC:
             for p in s["quantities"]:
+                request = (CDEC, s["site"], p)
+                if request in r.measured_gauges and request in gauges:
+                    continue
                 cov = r.store.coverage(CDEC, s["site"], p)
                 if held(cov, r.start, r.now - max(r.fresh_s, MIN_FRESH_S)):
                     print(f"{s['site']} {p:31s} held    {s['name']}", flush=True)
@@ -743,6 +785,9 @@ def plan_rws(r: Run) -> None:
               "forecasts": [g.parameter] if g.forecast and g.forecast.get("source") == g.source else []}
              for g in r.region.gauges if g.source == RWS
              and not any(s.get("site") == g.site and g.parameter in s.get("quantities", []) for s in live)]
+    covered = {(s["site"], p) for s in live for p in s.get("quantities", [])}
+    live += [{"site": site, "quantities": [p]} for source, site, p in r.measured_gauges
+             if source == RWS and (site, p) not in covered]
     if not live:
         return
     rws = RwsAdapter(r.store)

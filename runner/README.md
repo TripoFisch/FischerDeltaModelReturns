@@ -143,7 +143,8 @@ What each kind of cycle does (`full` was named `delta` before #180;
   (`fdmr_runner.nightly`): a hindcast of the Delta and the rivers, the
   prediction ledger's scores, each day's forecast of each later day and each
   station's hourly series for the validation page (`validation/forecasts.json`,
-  `series.json`, #103, #146), and the night's log. The Delta hindcast keeps
+  `series.json`, #103, #146), the matched forecast contest
+  (`validation/contest.json`), and the night's log. The Delta hindcast keeps
   GTM's sediment run, which the ledger scores (#40). For a region with
   `sea.toml` (#148), the sea off its coast from Copernicus Marine
   (`fdmr_runner.sea`): what is missing or a day old is fetched through
@@ -167,6 +168,55 @@ so nothing large goes there. DSM2's temporary files are on disk, and trial
 and experiment runs go in `/srv/fdmr-data/scratch`. Experiments take a lock of
 their own, `/srv/fdmr-data/.experiment.lock`, and run at low CPU priority, so
 a cycle never waits for one (#39).
+
+### Matched forecast contest
+
+Nightly writes `publish/<region>/validation/contest.json` and logs its group
+counts and exclusions. To reproduce an evaluation from a ledger and store
+snapshot, use an explicit UTC cutoff in Unix seconds.
+
+```sh
+python -m fdmr_runner.contest LEDGER.sqlite STORE.sqlite contest.json --now UTC_SECONDS --window-days 30
+```
+
+Each group identifies a station series, scored quantity, model kind, code,
+region and calibration fingerprints, and lead band. The report gives the
+actual nominal and elapsed lead ranges and counts of distinct observation
+timestamps, issue cycles, issue days and target days. The `leads` rows follow
+`lead_columns` and show which exact nominal leads have results. Repeated
+forecasts of one reading count as multiple pairs and one observation. These
+counts describe sample coverage. Hydrologic independence requires event-level
+analysis.
+
+A prospective row requires a live target and its nearest finite observation
+to both fall strictly after a successful activation receipt. The receipt is
+written after the `current` link swaps and is bound to that build's unique
+token; ledger insertion alone does not establish publication. Old archives
+without receipts remain `publication_unverified`. Observations must be
+within 30 minutes of the target and timestamped through the scoring cutoff.
+Live rows at or before activation and rerun hindcasts have distinct retrospective
+groups. Each comparator scores the model on its own shared rows. The joint
+source and persistence row uses only targets both can score. Source values
+come from the published field archived in the ledger, stopping at the native
+source horizon: held extensions and interpolation beyond the final native
+sample do not count as raw forecasts. Reach source, native horizon and model
+settings are preserved in cycle provenance. Cross-variant scores require
+the same nominal issue, target, physical check and matched observation after
+both publications. Exact overlap is reported even when it is empty. When an
+alternate is retained, its actual default counterpart is retained at the same
+issue, so independently started recording schedules cannot stay disjoint.
+Existing published predictions remain immutable. Observation conversions
+have separate point identities when their calibration changes.
+
+Persistence uses the most recent reading through the nominal issue, up to
+six hours old. Eligible tidal quantities also have a fit of M2, S2, K1 and O1
+over up to 30 days leading into the issue. A second tidal comparator holds
+the residual at the latest reading up to six hours old. This reading is held
+out of the harmonic fit. Baselines use the earlier recording time if it
+precedes the nominal issue. The store replaces readings and fetch times when
+it receives revisions, so the report uses the latest stored observation for
+each timestamp. The baseline history is constrained by measurement times,
+and its availability and values as originally issued cannot be reconstructed.
 
 ## What-ifs (#130)
 

@@ -2219,7 +2219,7 @@ Used in:
 - `crates/fdmr-py/src/lib.rs:110`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
 - `docs/format.md:103`: `sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's rel
 - `docs/format.md:166`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
-- `python/fdmr_plugins/fvcom/correct.py:128`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
+- `python/fdmr_plugins/fvcom/correct.py:238`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `python/fdmr_plugins/fvcom/extend.py:78`: ref:godin1972), so of two closer than that the smaller (later in `names`)
 - `python/fdmr_plugins/measures.py:43`: ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),
 - `python/fdmr_plugins/measures.py:236`: """Godin's filter (ref:godin1972), the engine's own (fdmr_py.godin): the
@@ -2803,8 +2803,8 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/fvcom/correct.py:333`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
-- `python/fdmr_runner/bay.py:705`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
+- `python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
+- `python/fdmr_runner/bay.py:722`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
 - `python/fdmr_runner/coast.py:714`: vector difference, complex correlation, ref:kundu1976); each one's mean
 
 ## kurapov2022
@@ -3801,7 +3801,7 @@ Checked: Read live by the model runner, 26 Nov 2026
 Used in:
 
 - `docs/specification.md:685`: | Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana
-- `python/fdmr_adapters/nws_precip.py:11`: References: ref:nws_precip (references.toml).
+- `python/fdmr_adapters/nws_precip.py:13`: References: ref:nws_precip (references.toml).
 - `python/fdmr_plugins/registry.py:113`: "ref:nrcs2007neh630ch16); curve numbers GCN250 (ref:gcn250); rain ref:nws_precip. The storm-part rule empirical, "
 - `tools/validation/virtual_gauges/README.md:21`: For each storm (a run of days with the gauge above its 98th percentile, from a day before to three after): the storm water at the gauge, its daily flow above the least of the three days before, agains
 - `tools/validation/virtual_gauges/holdout.py:16`: analysis over the catchment (ref:nws_precip; the national file for each
@@ -4312,7 +4312,7 @@ Used in:
 
 - `python/fdmr_adapters/smap.py:19`: References: ref:smap_l4 (references.toml).
 - `python/fdmr_plugins/river_routing/runoff.py:17`: its own climate (SMAP Level 4's percentile, ref:smap_l4): ln S moves from
-- `python/fdmr_runner/soil.py:131`: return {"source": "NASA SMAP Level 4 SPL4SMGP v008 (NSIDC DAAC)",  # ref:smap_l4 "corridor_m": float(load(region_dir).get("corridor_m", 10_000.0)),
+- `python/fdmr_runner/soil.py:137`: return {"source": "NASA SMAP Level 4 SPL4SMGP v008 (NSIDC DAAC)",  # ref:smap_l4 "corridor_m": float(load(region_dir).get("corridor_m", 10_000.0)),
 - `tools/validation/virtual_gauges/README.md:7`: the average antecedent condition for every storm. Also tried here, and not used because it did worse: each storm's curve number set by SMAP's root-zone wetness percentile at its start (ref:smap_l4), l
 - `tools/validation/virtual_gauges/holdout.py:20`: catchment id, date, percentile from SMAP Level 4, ref:smap_l4), the average
 - `tools/validation/virtual_gauges/smap_at_storms.py:7`: Writes catchment, date, percentile: SMAP's `sm_rootzone_pctl` (ref:smap_l4)
@@ -4722,7 +4722,7 @@ Checked: Crossref record of the DOI; USGS Publications Warehouse page, 26 Nov 20
 
 Used in:
 
-- `python/fdmr_adapters/nws_precip.py:35`: (Snyder 1987, ref:snyder1987, Map Projections: A Working Manual, USGS Professional Paper
+- `python/fdmr_adapters/nws_precip.py:40`: (Snyder 1987, ref:snyder1987, Map Projections: A Working Manual, USGS Professional Paper
 
 ## scwa_nba
 

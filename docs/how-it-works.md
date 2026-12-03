@@ -115,6 +115,33 @@ lock and at low priority. It reruns the cycle's own steps on a copy of the
 region's data with the change made, and publishes the result under
 `whatif/<id>/`, which the map opens at `?whatif=<id>`.
 
+### Rain and virtual gauges
+
+NOAA Stage IV observations and PRISM normals are stored in millimetres for
+daily buckets ending at 12:00 UTC. The fetcher averages finite, nonnegative
+cells after applying the provider's missing-value flags. Where coverage is
+partial, the stored qualifier `valid_cells=N/M` gives the number of valid
+cells out of those selected. An area with no valid cells has no usable rain
+value for that day. Site summaries count valid rain days and compare against
+the normal only when every observed day has a valid normal for the same date.
+
+Each cycle retries missing and invalid area-days within the 14-day soil and
+40-day catchment windows, including dates before the latest valid reading.
+A valid provider replacement updates the same store timestamp. For an older
+repair, call `NwsPrecipAdapter.fetch(areas, start, end)` on a backed-up store
+with the intended areas and inclusive UTC dates. Historical published cycles
+remain snapshots of what they issued.
+
+The gauge fetch includes the measured series named in `virtual_gauges.toml`
+through the USGS, CDEC or Rijkswaterstaat observation adapters. The default
+parameter is discharge. A series shared with a river gauge uses the same
+fetch. The model uses observations available through the cycle cutoff and
+uses the estimated flow in gaps or after the record. For the curve-number
+estimate, forecast rain can fill hours without measured rain. Where both
+sources lack an hour, the estimate uses zero forcing and reports the gap in
+its assumptions, including gaps in the preceding ten days used to initialize
+runoff.
+
 ## 3. Validation
 
 How the model is checked, and how a change to it is made. Every published

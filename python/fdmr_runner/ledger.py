@@ -58,11 +58,21 @@ CREATE TABLE IF NOT EXISTS cycles (
 CREATE TABLE IF NOT EXISTS points (
     id INTEGER PRIMARY KEY, reach TEXT NOT NULL, source TEXT NOT NULL, site TEXT NOT NULL,
     parameter TEXT NOT NULL, field TEXT NOT NULL, element INTEGER NOT NULL, name TEXT, relation TEXT,
-    UNIQUE (reach, source, site, parameter, field, element));
+    UNIQUE (reach, source, site, parameter, field, element, relation));
 CREATE TABLE IF NOT EXISTS predictions (
     cycle INTEGER NOT NULL, kind TEXT NOT NULL DEFAULT 'live', point INTEGER NOT NULL, t INTEGER NOT NULL, value REAL NOT NULL,
     source REAL,
     PRIMARY KEY (cycle, kind, point, t)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS publication_receipts (
+    cycle INTEGER NOT NULL, kind TEXT NOT NULL, published INTEGER NOT NULL,
+    PRIMARY KEY (cycle, kind));
+CREATE TABLE IF NOT EXISTS failed_cycles (
+    cycle INTEGER NOT NULL, kind TEXT NOT NULL, token TEXT NOT NULL, recorded INTEGER NOT NULL, made TEXT NOT NULL,
+    PRIMARY KEY (cycle, kind, token)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS failed_predictions (
+    cycle INTEGER NOT NULL, kind TEXT NOT NULL, token TEXT NOT NULL, point INTEGER NOT NULL, t INTEGER NOT NULL,
+    value REAL NOT NULL, source REAL,
+    PRIMARY KEY (cycle, kind, token, point, t)) WITHOUT ROWID;
 """
 # `source` is the source model's own value at the same point and time, before
 # our correction (NOAA's forecast as NOAA gives it, a river's temperature
@@ -86,6 +96,26 @@ def _migrate(db: sqlite3.Connection) -> None:
     cols = lambda t: [r[1] for r in db.execute(f"PRAGMA table_info({t})")]  # noqa: E731
     if "relation" not in cols("points"):  # a ledger from before sediment was scored (#40)
         db.execute("ALTER TABLE points ADD COLUMN relation TEXT")
+    constraints = [row[1] for row in db.execute("PRAGMA index_list(points)") if row[2]]
+    if any("relation" not in [r[2] for r in db.execute(f'PRAGMA index_info("{name}")')] for name in constraints):
+        # Preserve old point IDs and predictions. New conversion calibrations
+        # must acquire their own identity instead of reusing the first relation.
+        points = [(*row[:-1], json.dumps(json.loads(row[-1]), sort_keys=True, separators=(",", ":")) if row[-1] else None)
+                  for row in db.execute("SELECT id,reach,source,site,parameter,field,element,name,relation FROM points")]
+        db.commit()
+        db.execute("BEGIN")
+        try:
+            db.execute("""CREATE TABLE points_calibrated (
+                id INTEGER PRIMARY KEY, reach TEXT NOT NULL, source TEXT NOT NULL, site TEXT NOT NULL,
+                parameter TEXT NOT NULL, field TEXT NOT NULL, element INTEGER NOT NULL, name TEXT, relation TEXT,
+                UNIQUE (reach, source, site, parameter, field, element, relation))""")
+            db.executemany("INSERT INTO points_calibrated VALUES (?,?,?,?,?,?,?,?,?)", points)
+            db.execute("DROP TABLE points")
+            db.execute("ALTER TABLE points_calibrated RENAME TO points")
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
     if "kind" not in cols("cycles"):  # a ledger from before hindcasts
         db.execute("ALTER TABLE cycles ADD COLUMN kind TEXT NOT NULL DEFAULT 'live'")
     if "kind" in cols("predictions"):
@@ -223,6 +253,36 @@ def made_of(index: dict) -> dict:
             "reaches": [{k: v for k, v in r.items() if k not in BIG_KEYS} for r in index["reaches"]]}
 
 
+def _keep_issue(db, now, kind, token, every_s):
+    """Decide inside the recording transaction. Archive a superseded live attempt in full."""
+    if kind == "hindcast":
+        return True
+    live = kind == "live" or kind.startswith("live:")
+    existing = db.execute("""
+        SELECT c.made, r.published FROM cycles c LEFT JOIN publication_receipts r USING (cycle, kind)
+        WHERE c.cycle=? AND c.kind=?""", (now, kind)).fetchone()
+    if existing is not None:
+        made, published = existing
+        old_token = (_made(made) or {}).get("publication_token")
+        if not live or published is not None or not old_token or not token or old_token == token:
+            return False
+        if db.execute("SELECT 1 FROM failed_cycles WHERE cycle=? AND kind=? AND token=?", (now, kind, token)).fetchone():
+            return False  # stale invocation of an already superseded build
+        db.execute("""INSERT INTO failed_cycles (cycle,kind,token,recorded,made)
+                      SELECT cycle,kind,?,recorded,made FROM cycles WHERE cycle=? AND kind=?""", (old_token, now, kind))
+        db.execute("""INSERT INTO failed_predictions (cycle,kind,token,point,t,value,source)
+                      SELECT cycle,kind,?,point,t,value,source FROM predictions WHERE cycle=? AND kind=?""", (old_token, now, kind))
+        db.execute("DELETE FROM predictions WHERE cycle=? AND kind=?", (now, kind))
+        return True
+    # Read only the time interval that could suppress this sample. Confirmed
+    # publications and pre-token legacy records count toward the live cadence.
+    recent = db.execute("""
+        SELECT c.made,r.published FROM cycles c LEFT JOIN publication_receipts r USING (cycle,kind)
+        WHERE c.kind=? AND c.cycle>? ORDER BY c.cycle DESC""", (kind, now - every_s))
+    return not any(not live or published is not None or not (_made(made) or {}).get("publication_token")
+                   for made, published in recent)
+
+
 def record(db: sqlite3.Connection, region_dir: Path, cdir: Path, index: dict, store: Store, every_s: int = EVERY_S,
            kind: str = "live", only: set[str] | None = None) -> int:
     """Keep this cycle's predictions if the last kept cycle of its kind is
@@ -231,17 +291,30 @@ def record(db: sqlite3.Connection, region_dir: Path, cdir: Path, index: dict, st
     default is its own kind, `live:<id>` (#172), and keeps only the points
     on the reaches it publishes itself (`only`): the rest are the default's."""
     now = stamp(index["now"])
-    last = db.execute("SELECT MAX(cycle) FROM cycles WHERE kind=?", (kind,)).fetchone()[0]
-    if kind != "hindcast" and last is not None and now - last < every_s:
-        return 0
+    with db:
+        # Serialize the eligibility check, history copy and replacement with
+        # receipt creation. A read/encoding/constraint failure restores the
+        # original attempt and its full prediction set.
+        if not db.in_transaction:
+            db.execute("BEGIN IMMEDIATE")
+        else:
+            db.execute("UPDATE cycles SET recorded=recorded WHERE 0")  # acquire the write lock in the caller's transaction
+        if not _keep_issue(db, now, kind, index.get("publication_token"), every_s):
+            return 0
+        return _record_values(db, region_dir, cdir, index, store, now, kind, only)
+
+
+def _record_values(db, region_dir, cdir, index, store, now, kind, only):
     reaches = {r["id"]: r for r in index["reaches"]}
     pts = [p for p in check_points(region_dir, cdir, index, store) if only is None or p["reach"] in only]
     ids = []
     for p in pts:
-        db.execute("INSERT OR IGNORE INTO points (reach, source, site, parameter, field, element, name, relation) VALUES (?,?,?,?,?,?,?,?)",
-                   (p["reach"], p["source"], p["site"], p["parameter"], p["field"], p["element"], p["name"], p.get("relation")))
-        ids.append(db.execute("SELECT id FROM points WHERE reach=? AND source=? AND site=? AND parameter=? AND field=? AND element=?",
-                              (p["reach"], p["source"], p["site"], p["parameter"], p["field"], p["element"])).fetchone()[0])
+        relation = json.dumps(json.loads(p["relation"]), sort_keys=True, separators=(",", ":")) if p.get("relation") else None
+        key = (p["reach"], p["source"], p["site"], p["parameter"], p["field"], p["element"], relation)
+        row = db.execute("SELECT id FROM points WHERE reach=? AND source=? AND site=? AND parameter=? AND field=? AND element=? AND relation IS ?", key).fetchone()
+        if row is None:
+            row = (db.execute("INSERT INTO points (reach, source, site, parameter, field, element, relation, name) VALUES (?,?,?,?,?,?,?,?)", (*key, p["name"])).lastrowid,)
+        ids.append(row[0])
     ts = np.array([now + lead for lead in LEADS_S])
     rows = []
     groups: dict[tuple[str, str], list[int]] = {}
@@ -264,8 +337,28 @@ def record(db: sqlite3.Connection, region_dir: Path, cdir: Path, index: dict, st
     db.execute("INSERT OR REPLACE INTO cycles (cycle, kind, recorded, made) VALUES (?,?,?,?)",
                (now, kind, int(time.time()), zlib.compress(json.dumps(made_of(index), separators=(",", ":")).encode()).hex()))
     db.executemany("INSERT OR REPLACE INTO predictions (cycle, kind, point, t, value, source) VALUES (?,?,?,?,?,?)", rows)
-    db.commit()
     return len(rows)
+
+
+def mark_published(path: Path, index: dict, published: int) -> None:
+    """Receipt after successful activation, only for records from this build.
+
+    A failed or earlier build at the same nominal issue is never certified by
+    a later retry. Old archives without a token have unknown publication time.
+    """
+    token = index.get("publication_token")
+    if not token:
+        return
+    db = connect(path)
+    try:
+        db.execute("BEGIN IMMEDIATE")  # hold the recording lock through token check and receipt insertion
+        issue = stamp(index["now"])
+        for kind, made in db.execute("SELECT kind,made FROM cycles WHERE cycle=?", (issue,)):
+            if (_made(made) or {}).get("publication_token") == token:
+                db.execute("INSERT OR IGNORE INTO publication_receipts VALUES (?,?,?)", (issue, kind, published))
+        db.commit()
+    finally:
+        db.close()
 
 
 # --- Scoring -------------------------------------------------------------------------------

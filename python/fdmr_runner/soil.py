@@ -78,18 +78,24 @@ def _sum(store: Store, source: str, site: str, p: str, t0: int, t1: int) -> tupl
 
 def water_in(store: Store, site: str, now: int) -> dict:
     """An area's rain over its latest day and the 7 days to it, against the
-    normal for those days, and its snowmelt over the 7 days to the latest day
-    SNODAS gives, with its snowpack then (mm)."""
+    normal for the same valid days. Also its snowmelt over the 7 days to the
+    latest day SNODAS gives, with its snowpack then (mm)."""
     out: dict = {}
-    last = store.latest(nws_precip.SOURCE, site, "precipitation_24h")
-    if last and last[0] >= now - 4 * 86_400:
-        t = last[0]
-        day, _ = _sum(store, nws_precip.SOURCE, site, "precipitation_24h", t, t + 1)
-        week, nw = _sum(store, nws_precip.SOURCE, site, "precipitation_24h", t - 6 * 86_400, t + 1)
-        normal, nn = _sum(store, nws_precip.SOURCE, site, "precipitation_normal_24h", t - 6 * 86_400, t + 1)
-        out.update({"rain_day_end": t, "rain_24h_mm": round(day, 1), "rain_7d_mm": round(week, 1), "rain_7d_days": nw})
-        if nn == nw and normal > 0:
-            out["rain_7d_percent_normal"] = round(100 * week / normal)
+    recent = [v for v in store.values(nws_precip.SOURCE, site, "precipitation_24h", now - 10 * 86_400, now + 1)
+              if nws_precip.valid_amount(v.value)]
+    if recent and recent[-1].t >= now - 4 * 86_400:
+        last = recent[-1]
+        start = last.t - 6 * 86_400
+        rain = {v.t: v.value for v in recent if v.t >= start}
+        normal = {v.t: v.value for v in store.values(nws_precip.SOURCE, site, "precipitation_normal_24h", start, last.t + 1)
+                  if nws_precip.valid_amount(v.value)}
+        week = sum(rain.values())
+        out.update({"rain_day_end": last.t, "rain_24h_mm": round(last.value, 1),
+                    "rain_7d_mm": round(week, 1), "rain_7d_days": len(rain)})
+        if rain.keys() <= normal.keys():
+            normal_week = sum(normal[t] for t in rain)
+            if normal_week > 0:
+                out["rain_7d_percent_normal"] = round(100 * week / normal_week)
     samples = [f"{site}/s{k}" for k in range(1, SAMPLE_GRID[0] * SAMPLE_GRID[1] + 1)]
     lasts = [x[0] for x in (store.latest(openet.SOURCE, s, "evapotranspiration") for s in samples) if x]
     if lasts and min(lasts) >= now - OPENET_AGE_DAYS * 86_400:  # OpenET runs days to weeks behind
