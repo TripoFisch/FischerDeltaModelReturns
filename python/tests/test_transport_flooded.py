@@ -31,7 +31,8 @@ def ground_block(node: int, crest: float = 0.3) -> flooded.Block:
     return flooded.Block(N, N, 100.0, bed, [0.035] * (N * N), [(node, faces, [crest] * N)], -121.5, 38.2, [])
 
 
-def solved(with_ground: bool = True, scheme: str = "semi-implicit", crest: float = 0.3):
+def solved(with_ground: bool = True, scheme: str = "semi-implicit", crest: float = 0.3,
+           ground_level: float = 0.0):
     """A river (node 100) down channel 1 to a junction (101), through channel 2 to
     the sea (102), a day of tides of 0.8 m; with ground beside the junction."""
     sec = ([-6.0, 6.0], [80.0, 80.0], [80.0, 92.0])
@@ -43,7 +44,7 @@ def solved(with_ground: bool = True, scheme: str = "semi-implicit", crest: float
     if with_ground:
         net.flooded.append(ground_block(1, crest).spec())
         net.flooded_names.append("ground")
-        init[2].append([0.0])
+        init[2].append([ground_level])
     qext = np.full((STEPS + 1, 1), 30.0)
     run = Run(1_700_000_000, DT, STEPS, THETA, [(2, tide)], [(0, [30.0] * STEPS)], [], init, qext=qext)
     _, q, e, pts = simulate(net, run, every=1, tolerance=1e-10, points=True, flooded_scheme=scheme)
@@ -61,7 +62,7 @@ def carried(conc0, river_c, sea_c, with_ground=True, dtype=np.float64):
 
 
 def test_a_block_above_the_tide_stays_compact_through_transport_conversion():
-    net, run, _, e, pts = solved(crest=10.0)
+    net, run, _, e, pts = solved(crest=10.0, ground_level=-1.0)
     assert pts.blocks[0].dry
     water = state.from_solver(net, run, e, pts)
     assert water.basin_volume[0].strides == (0, 0)
