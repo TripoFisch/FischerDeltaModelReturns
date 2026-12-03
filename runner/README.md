@@ -253,10 +253,21 @@ and `skill.json` are written to the emulator's folder, and the skill to the
 validation page (`validation/emulator.json`). The quick look answers no
 station until `skill.json` exists. Train again when the archive has grown
 (more experiments, or our own solver's runs once it is the backbone, #179).
-A build reads only the folders it is given, and the experiments' scratch
-folders get pruned: keep a copy of `training.json` before building again
-(it holds every run's daily inputs and EC, so the years it had can be put
-back; #225).
+A build keeps the runs already in `training.json`, including their daily
+inputs, EC and hold-out groups, even after their source folders are pruned
+or omitted from the command. It prints each saved run it keeps. A successfully
+reread run replaces the saved run with the same name (the folder's basename),
+with its group assigned by `--group` or its middle year's default. A failed
+read is reported and leaves the saved run intact.
+
+To remove a run explicitly, use `build REGION OUT --drop NAME`; repeat
+`--drop NAME` for more runs. Names match exactly, and a dropped run is excluded
+even if its folder is supplied in that build. No run folders are needed for
+a drop-only build. A later build can add the run again if its folder is supplied.
+Run `train` and `evaluate` afterwards to update the model and skill.
+To restore a saved archive, copy it to `OUT/training.json` before building;
+the first training's backup is `/srv/fdmr-data/emulator/keep/training-2026-12-02.json`
+(#225). Additional wet and dry years still need new model runs.
 
 ### What the first training found (1 Dec 2026)
 

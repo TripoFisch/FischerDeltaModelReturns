@@ -3012,14 +3012,14 @@ Used in:
 
 MacWilliams, M. L., Bever, A. J., and Foresman, E. (2016). 3-D simulations of the San Francisco Estuary with subgrid bathymetry to explore long-term trends in salinity distribution and fish abundance. San Francisco Estuary and Watershed Science 14(2), article 3. https://doi.org/10.15447/sfews.2016v14iss2art3
 
-*The benchmark for the survey-water check (#184): a 3-D model's surface salinity against the salinity measured at 5,542 times and places of the Fall Midwater Trawl, the Summer Townet Survey and the Bay Study, San Pablo Bay through the Delta, over 35 years (abstract). The r squared of 0.963 the owner's search gives for it is not yet read from the paper's text.*
+*The benchmark for the survey-water check (#184): a 3-D model's surface salinity against the salinity measured at 5,542 times and places of the Fall Midwater Trawl, the Summer Townet Survey and the Bay Study, San Pablo Bay through the Delta, over 35 years (abstract). Figure 8A reports r squared 0.963 for 1988 alone, with slope 0.999 and intercept +1.88 psu; it is not a pooled 35-year score. This is a methodological precedent for survey-water validation, not a head-to-head benchmark for our Delta-only 2015-2024 run.*
 
-Checked: The abstract on eScholarship read, 1 Dec 2026; the full text not yet
+Checked: Full-text discussion of Figure 8 checked, 2 Dec 2026, against the agent's Figure 8A reading
 
 Used in:
 
 - `tools/validation/survey_wq/README.md:23`: What it is and is not: it scores the Delta's salinity, on DWR's measured boundaries, in the channels and sloughs between the stations, over ten years; it does not score the live forecast's inputs, and
-- `tools/validation/survey_wq/README.md:72`: Against MacWilliams et al. 2016.** Their r² is given as 0.963 (above), on FMWT, STN and the Bay Study (ref:macwilliams2016). On two of those three surveys this run reaches 0.961 (STN) and 0.951 (FMWT)
+- `tools/validation/survey_wq/README.md:72`: MacWilliams et al. 2016 as a methodological precedent.** Figure 8A reports r² 0.963 for 1988, with slope 0.999 and intercept +1.88 psu (ref:macwilliams2016). That annual result is not the pooled score
 - `tools/validation/survey_wq/compare.py:218`: r squared, the measure MacWilliams et al. 2016 give for the same comparison (ref:macwilliams2016)
 - `tools/validation_doc.py:406`: f"The benchmark: MacWilliams et al. 2016 ({linked('ref:macwilliams2016')}), a 3-D model's surface salinity against "
 

@@ -277,6 +277,44 @@ def test_the_command_line_builds_trains_evaluates_and_answers(tmp_path, capsys):
     assert (out / "baselines" / "20260101T0000Z.json").exists()
 
 
+def test_build_keeps_saved_runs_and_refreshes_by_name(tmp_path, capsys):
+    region = tmp_path / "region"
+    region.mkdir()
+    (region / "emulator.toml").write_text(CFG_TOML, encoding="utf-8")
+    old, fresh, out = tmp_path / "old", tmp_path / "fresh", tmp_path / "emu"
+    write_run(old, "2015-01-01 00:00:00", 20, 1)
+    assert emulator.main(["build", str(region), str(out), str(old), "--group", "dry=old"]) == 0
+    saved = json.loads((out / "training.json").read_text())["runs"][0]
+    old.rename(tmp_path / "archived")
+    write_run(fresh, "2023-01-01 00:00:00", 20, 2)
+    capsys.readouterr()
+    assert emulator.main(["build", str(region), str(out), str(old), str(fresh)]) == 0
+    rows = json.loads((out / "training.json").read_text())["runs"]
+    assert rows[0] == saved
+    assert [r["name"] for r in rows] == ["old", "fresh"]
+    assert "old: kept" in capsys.readouterr().out
+    write_run(old, "2018-01-01 00:00:00", 25, 3)
+    assert emulator.main(["build", str(region), str(out), str(old), str(old)]) == 0
+    rows = json.loads((out / "training.json").read_text())["runs"]
+    assert [r["name"] for r in rows] == ["old", "fresh"]
+    assert rows[0]["days"] == 25 and rows[0]["group"] == "2018"
+
+
+def test_build_drop_is_repeatable_and_wins_over_supplied_folders(tmp_path):
+    region = tmp_path / "region"
+    region.mkdir()
+    (region / "emulator.toml").write_text(CFG_TOML, encoding="utf-8")
+    out = tmp_path / "emu"
+    dirs = [tmp_path / name for name in ("a", "b", "c")]
+    for d in dirs:
+        write_run(d, "2015-01-01 00:00:00", 20, 1)
+    assert emulator.main(["build", str(region), str(out), *map(str, dirs)]) == 0
+    assert emulator.main(["build", str(region), str(out), str(dirs[0]), "--drop", "a", "--drop", "b"]) == 0
+    assert [r["name"] for r in json.loads((out / "training.json").read_text())["runs"]] == ["c"]
+    assert emulator.main(["build", str(region), str(out), "--drop", "c"]) == 1
+    assert json.loads((out / "training.json").read_text())["runs"] == []
+
+
 def test_the_regions_emulator_names_what_it_uses():
     import tomllib
 
