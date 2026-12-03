@@ -344,6 +344,33 @@ class BlockWater:
     volume: np.ndarray  # (records, cells)
     passed: np.ndarray  # (records, faces + breach faces)
 
+    @classmethod
+    def empty(cls, records: int, cells: int, faces: int, dtype=np.float64) -> BlockWater:
+        """Zero histories occupy one scalar each until water or passage is recorded (#227)."""
+        return cls(np.broadcast_to(np.zeros((), dtype=dtype), (records, cells)),
+                   np.broadcast_to(np.zeros((), dtype=dtype), (records, faces)))
+
+    @property
+    def dry(self) -> bool:
+        """True only for compact histories with neither water nor face passage."""
+        return (self.volume.strides == (0, 0) and self.passed.strides == (0, 0)
+                and not self.volume[0].any() and not self.passed[0].any())
+
+    def record(self, index: int, held, passed) -> None:
+        """Keep a record, allocating each history at its first nonzero value.
+
+        Face passage is independent of ending volume: a step can pass water
+        through a cell and leave it dry. Earlier zero rows remain intact.
+        """
+        for name, values in (("volume", held), ("passed", passed)):
+            history = getattr(self, name)
+            if not history.flags.writeable:
+                if not np.any(values):
+                    continue
+                history = history.copy()
+                setattr(self, name, history)
+            history[index] = values
+
 
 def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4, points: bool = False,
              flooded_scheme: str = "semi-implicit"):
@@ -389,8 +416,8 @@ def _stepped(net: Network, run: Run, tolerance: float, flooded_scheme: str):
     blocks, counts = [], []
     for k in range(len(net.flooded)):
         held, count = sv.block_water(k)
-        b = BlockWater(np.empty((n + 1, len(held))), np.zeros((n + 1, len(count))))
-        b.volume[0] = held
+        b = BlockWater.empty(n + 1, len(held), len(count))
+        b.record(0, held, np.zeros(len(count)))
         blocks.append(b)
         counts.append(np.array(count))
     zs, qs, es = [], [], []
@@ -403,8 +430,7 @@ def _stepped(net: Network, run: Run, tolerance: float, flooded_scheme: str):
         for k, b in enumerate(blocks):
             held, now = sv.block_water(k)
             now = np.array(now)
-            b.volume[i + 1] = held
-            b.passed[i + 1] = now - counts[k]
+            b.record(i + 1, held, now - counts[k])
             counts[k] = now
     pts = points_from(flat, net.channels)
     pts.blocks = blocks
