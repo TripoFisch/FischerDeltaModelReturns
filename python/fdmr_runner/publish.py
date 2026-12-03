@@ -384,6 +384,10 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
                     try:
                         vindex["version"] = vid  # its record of how it was made says which version it is
                         kept = ledger.record(db, region_dir, vdir, vindex, store, kind=f"live:{vid}", only=mine)
+                        if kept:
+                            # A variant's cadence may initially differ. Keep its
+                            # actual default counterpart at the identical issue.
+                            ledger.record(db, region_dir, cdir, index, store, every_s=0)
                     finally:
                         db.close()
                     print(f"ledger: kept {kept} values of version {vid}", flush=True)
@@ -1052,7 +1056,10 @@ def publish(
     fetch_age: dict[str, int] = {}
     for src, t in fetched:
         fetch_age[src] = max(fetch_age.get(src, 0), int(time.time() - t))
+    import uuid
+
     index = {
+        "publication_token": uuid.uuid4().hex,
         "format": "fdmr-flow-field",
         "format_version": [1, 0],  # worked out from what was written, below
         "region": region.id,
@@ -1246,6 +1253,15 @@ def publish(
         final = out_dir / f"{cycle}.r{k}"
     os.rename(cdir, final)
     writer.swap_link(out_dir, final.name, "current")
+    if beside and not hindcast and not whatif and not trial:
+        try:
+            from . import ledger
+            import math
+
+            ledger.mark_published(beside / "ledger" / f"{index['region']}.sqlite", index, math.ceil(time.time()))
+        except Exception as e:
+            # A missing receipt makes the contest decline a prospective claim.
+            print(f"publication receipt FAILED {e}", flush=True)
     # The region's own written record of its assumptions, beside its cycles,
     # for assumptions.html (#89); replaced whole, never in place.
     written = Path(region_dir) / "assumptions.html"

@@ -129,6 +129,36 @@ def test_a_versions_predictions_are_kept_as_its_own_kind(two):
     assert day["live"][0]["version"] == "first" and day["live:ours"][0]["version"] == "ours"
 
 
+def test_offset_variant_cadence_keeps_the_same_issue_default_and_receipts(tmp_path, monkeypatch):
+    import numpy as np
+
+    now = int(time.time()) // STEP * STEP - 2 * STEP
+    store = seeded(tmp_path / "store" / "fdmr.sqlite", now)
+    rdir = region_with_versions(tmp_path)
+    lake = linked_reach(tmp_path / "lake", now, "the first model", b"FIRST")
+    ours = linked_reach(tmp_path / "ours", now, "another model", b"OURS")
+    path = tmp_path / "store" / "ledger" / "test-colorado.sqlite"
+    db = ledger.connect(path)
+    db.executemany("INSERT INTO cycles VALUES (?,?,?,?)", [
+        (now - 3600, "live", now - 3500, "{}"),
+        (now - 7 * 3600, "live:ours", now - 7 * 3600 + 100, "{}")])
+    db.commit()
+    db.close()
+    point = {"reach": "lake", "source": "test", "site": "A", "parameter": "discharge",
+             "field": "flow", "element": 0, "name": "A"}
+    monkeypatch.setattr(ledger, "check_points", lambda *args: [point])
+    monkeypatch.setattr(ledger, "series", lambda *args: (now, 3600, np.ones((400, 1))))
+    cdir = publish.publish(rdir, store, tmp_path / "publish", days=2, datums={}, ahead=2,
+                          extra_reaches=[lake], versions={"ours": [ours]})
+    issue = ledger.stamp(read(cdir / "index.json")["now"])
+    db = ledger.connect(path)
+    assert {r[0] for r in db.execute("SELECT kind FROM cycles WHERE cycle=?", (issue,))} == {"live", "live:ours"}
+    receipts = db.execute("SELECT published FROM publication_receipts WHERE cycle=?", (issue,)).fetchall()
+    assert len(receipts) == 2 and receipts[0] == receipts[1]
+    assert receipts[0][0] >= now
+    db.close()
+
+
 def test_a_version_from_another_run_is_left_out_and_the_default_stands(tmp_path):
     now = int(time.time()) // STEP * STEP - 2 * STEP
     store = seeded(tmp_path / "store" / "fdmr.sqlite", now)

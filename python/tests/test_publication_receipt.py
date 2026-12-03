@@ -1,0 +1,57 @@
+import json
+import sqlite3
+import numpy as np
+from fdmr_runner import ledger
+
+
+def test_only_the_successfully_activated_build_receives_a_publication_time(tmp_path):
+    path = tmp_path / "ledger.sqlite"
+    db = ledger.connect(path)
+    db.executemany("INSERT INTO cycles VALUES (?,?,?,?)", [
+        (100, "live", 110, json.dumps({"publication_token": "failed-build"})),
+        (100, "live:own", 111, json.dumps({"publication_token": "active-build"}))])
+    db.commit()
+    db.close()
+    ledger.mark_published(path, {"now": 100, "publication_token": "active-build"}, 150)
+    db = ledger.connect(path)
+    assert db.execute("SELECT cycle,kind,published FROM publication_receipts").fetchall() == [(100, "live:own", 150)]
+    db.close()
+    ledger.mark_published(path, {"now": 100, "publication_token": "active-build"}, 160)
+    db = ledger.connect(path)
+    assert db.execute("SELECT published FROM publication_receipts").fetchone() == (150,)
+    db.close()
+
+
+def test_record_preserves_changed_observation_conversion(tmp_path, monkeypatch):
+    db = ledger.connect(tmp_path / "ledger.sqlite")
+    point = {"reach": "r", "source": "test", "site": "A", "parameter": "turbidity",
+             "field": "ssc", "element": 0, "name": "A", "relation": '{"a":1,"b":1}'}
+    monkeypatch.setattr(ledger, "check_points", lambda *args: [point])
+    monkeypatch.setattr(ledger, "series", lambda *args: (0, 3600, np.full((1000, 1), 20.0)))
+    for issue, a in ((100 * 3600, 1), (106 * 3600, 2)):
+        point["relation"] = json.dumps({"a": a, "b": 1})
+        index = {"now": issue, "time": {}, "reaches": [{"id": "r"}]}
+        assert ledger.record(db, tmp_path, tmp_path, index, None) > 0
+    rows = db.execute("SELECT DISTINCT x.cycle,p.relation FROM predictions x JOIN points p ON p.id=x.point ORDER BY x.cycle").fetchall()
+    assert [json.loads(r)["a"] for _, r in rows] == [1, 2]
+    # Force-keeping a counterpart cannot replace an already archived live issue.
+    point["relation"] = '{"a":3,"b":1}'
+    assert ledger.record(db, tmp_path, tmp_path, index, None, every_s=0) == 0
+    db.close()
+
+
+def test_migration_preserves_point_id_for_unchanged_legacy_conversion(tmp_path, monkeypatch):
+    path = tmp_path / "old.sqlite"
+    db = sqlite3.connect(path)
+    db.executescript(ledger.SCHEMA.replace("field, element, relation)", "field, element)"))
+    db.execute("INSERT INTO points VALUES (7,'r','test','A','turbidity','ssc',0,'A',?)", ('{"a": 1, "b": 1}',))
+    db.commit()
+    db.close()
+    db = ledger.connect(path)
+    point = {"reach": "r", "source": "test", "site": "A", "parameter": "turbidity",
+             "field": "ssc", "element": 0, "name": "A", "relation": '{"a":1,"b":1}'}
+    monkeypatch.setattr(ledger, "check_points", lambda *args: [point])
+    monkeypatch.setattr(ledger, "series", lambda *args: (0, 3600, np.ones((1000, 1))))
+    ledger.record(db, tmp_path, tmp_path, {"now": 100 * 3600, "time": {}, "reaches": [{"id": "r"}]}, None)
+    assert db.execute("SELECT DISTINCT point FROM predictions").fetchall() == [(7,)]
+    db.close()
