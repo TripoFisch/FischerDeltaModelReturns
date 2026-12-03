@@ -68,6 +68,7 @@ def extend(
             w = max(0.0, 1.0 - (i - i_now) / blend_steps) if blend_steps > 0 else 0.0
             last = f + offset * w if floor is None else max(f + offset * w, floor)
             out[i], end = last, i
+    last = m_now  # gaps before the first forecast hold the latest measured value
     for i in range(i_now + 1, n):  # hold past the forecast, and in its gaps
         if out[i] is None:
             out[i] = last
