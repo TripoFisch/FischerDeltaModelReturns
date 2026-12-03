@@ -94,7 +94,7 @@ def test_expanded_network_moves_rule_flows_to_the_river_head(tmp_path, monkeypat
     river = {"reach": "test", "node": 10, "manning": .035, "assumptions": [],
              "reaches": [{"to": None, "length_m": 5000.,
                           "points": [{"bed": b, "z": [b, b + 10], "w": [50., 50.], "p": [50., 70.]}
-                                     for b in [4., 2., 0.]]}]}
+                                     for b in [4., 2., -1.]]}]}
     monkeypatch.setattr(river_channels, "load", lambda _: [river])
     seen = []
     monkeypatch.setattr(ground, "load", lambda folder, on: seen.append(on) or [])

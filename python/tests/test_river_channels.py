@@ -2,9 +2,12 @@
 3DEP's ground asked for on cells square in degrees (#164)."""
 
 import io
+import json
 import urllib.parse
+from pathlib import Path
 
 import numpy as np
+import pytest
 
 from fdmr_adapters import usgs3dep
 from fdmr_plugins import tidal_network
@@ -65,6 +68,41 @@ def test_a_section_takes_ground_behind_a_bank_only_once_over_it():
 
 def _prism(bed, width=40.0, depth=8.0):
     return {"bed": bed, "z": [bed, bed + depth], "w": [width, width], "p": [width, width + 2 * depth]}
+
+
+def test_cosumnes_low_flow_starts_in_balance_and_keeps_its_water():
+    """The #227 replay's upstream river dried at its first 300-second step.
+    Hold the real built river's inflow and mouth stage for a day: a steady
+    start must stay steady, without borrowing water or changing the flow."""
+    river = json.loads((Path(__file__).resolve().parents[2] /
+                        "regions/sf-bay-delta/river_channels/cosumnes.json").read_text())
+    q, stage, steps = 2.288001291049758, 1.458747151565552, 288
+    sec = ([-6., 6.], [60., 60.], [60., 72.])
+    net = tidal_network.Network(2, [(0, 1, 2000., .03, [sec] * 3)], [], [], [446, 999], [1], [], [])
+    run = tidal_network.Run(0, 300., steps, .6, [(1, [stage] * steps)], [(0, [q] * steps)], [],
+                            ([stage, stage], [([stage] * 3, [q] * 3)], []))
+    tidal_network.add_river(net, run, river)
+    # Isolate the added river; the original channel only supplied its surveyed mouth section.
+    ids = list(dict.fromkeys(n for c in net.channels[1:] for n in c[:2]))
+    channels = [(ids.index(c[0]), ids.index(c[1]), *c[2:]) for c in net.channels[1:]]
+    isolated = tidal_network.Network(len(ids), channels, [], [], ids, net.channel_ids[1:], [], [])
+    init = ([run.initial[0][n] for n in ids], run.initial[1][1:], [])
+    trial = tidal_network.Run(0, 300., steps, .6, [(ids.index(0), [stage] * steps)], [(0, [q] * steps)], [], init)
+    _, flow, _, points = tidal_network.simulate(isolated, trial, points=True)
+    np.testing.assert_allclose(flow, q, atol=1e-7, rtol=0)
+    np.testing.assert_allclose(points.volume, np.broadcast_to(points.volume[0], points.volume.shape), atol=1e-5, rtol=0)
+    assert run.initial[0][0] == stage and run.initial[1][-1][0][-1] == stage
+
+
+def test_steady_start_respects_backwater_and_rejects_a_dry_mouth():
+    sections = [([bed, bed + 10.], [20., 20.], [20., 40.]) for bed in [1., .5, 0.]]
+    low = tidal_network.steady_levels(sections, [1000., 1000.], 3., .035, 1.5)
+    high = tidal_network.steady_levels(sections, [1000., 1000.], 3., .035, 3.)
+    assert low[-1] == 1.5 and high[-1] == 3.
+    assert all(a > b for a, b in zip(high, low))
+    assert all(z > sec[0][0] for z, sec in zip(low, sections))
+    with pytest.raises(ValueError, match="downstream stage"):
+        tidal_network.steady_levels(sections, [1000., 1000.], 3., .035, 0.)
 
 
 def test_a_river_carries_its_inflow_into_the_network_later_and_whole():
