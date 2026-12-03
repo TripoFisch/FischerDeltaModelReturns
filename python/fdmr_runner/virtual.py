@@ -21,9 +21,10 @@ Each gauge's flow is an estimate, and labelled as one wherever it is shown
 - the rain measured on it: the Weather Service's daily precipitation analysis
   (radar adjusted to gauges, fdmr_adapters.nws_precip), each day's total
   spread evenly over its 24 hours;
-- past the last day posted, the rain the Weather Service forecasts for the
-  cell at its centre (fdmr_adapters.noaa_weather), hour by hour; beyond the
-  forecast, no rain (a hindcast has no archived forecast, so none either);
+- in hours without measured rain, the rain the Weather Service forecasts for
+  the cell at its centre (fdmr_adapters.noaa_weather); a hindcast uses only
+  measured rain. Hours without either input contribute zero to the estimate
+  and are reported as missing forcing;
 - the average antecedent condition (ARC II) for every storm. Setting each
   storm's curve number from SMAP's root-zone wetness percentile
   (runoff.cn_for_wetness) was judged on 130 held-out storms and made the
@@ -38,6 +39,7 @@ joined over a day, as the rivers' forecasts are.
 from __future__ import annotations
 
 import json
+import math
 import time
 import tomllib
 from pathlib import Path
@@ -89,25 +91,31 @@ def forecast_cells(region_dir: Path) -> list[dict]:
 
 
 def hourly_rain(store: Store, g: dict, start: int, hours: int, now: int, use_forecast: bool = True) -> tuple[list[float], int | None, int | None]:
-    """Rain (mm) in each hour from `start`: measured, then forecast, then none.
-    Returns it with the end of the measured rain and of the forecast (s)."""
-    rain = [0.0] * hours
+    """Rain (mm) in each hour, with zero fallback and the last used source times."""
+    rain, measured_end, forecast_end = _rain_forcing(store, g, start, hours, now, use_forecast)
+    return [0.0 if v is None else v for v in rain], measured_end, forecast_end
+
+
+def _rain_forcing(store: Store, g: dict, start: int, hours: int, now: int,
+                  use_forecast: bool) -> tuple[list[float | None], int | None, int | None]:
+    """Measured rain takes precedence per hour. None denotes absent forcing."""
+    end = start + hours * HOUR
+    rain: list[float | None] = [None] * hours
     measured_end = None
-    for v in store.values(nws_precip.SOURCE, site(g), "precipitation_24h", start, min(start + hours * HOUR, now) + DAY):
-        if v.value is None or v.t > now:
+    for v in store.values(nws_precip.SOURCE, site(g), "precipitation_24h", start + 1, min(end + DAY, now + 1)):
+        if not nws_precip.valid_amount(v.value):
             continue
-        for k in range(24):  # the 24 hours ending at the value's time
-            h = (v.t - DAY + k * HOUR - start) // HOUR
-            if 0 <= h < hours:
-                rain[h] = v.value / 24.0
-        measured_end = v.t if measured_end is None else max(measured_end, v.t)
+        first = max(0, (v.t - DAY - start) // HOUR)
+        last = min(hours, (v.t - start) // HOUR)
+        if first < last:
+            rain[first:last] = [v.value / 24.0] * (last - first)
+            measured_end = v.t
     forecast_end = None
     if use_forecast:
         f = g["catchment"]["forecast"]
-        after = measured_end if measured_end is not None else start
-        for v in store.values(NWS_FORECAST, f"{f['office']}/{f['x']},{f['y']}", "precipitation", after, start + hours * HOUR):
+        for v in store.values(NWS_FORECAST, f"{f['office']}/{f['x']},{f['y']}", "precipitation", start, end):
             h = (v.t - start) // HOUR
-            if v.value is not None and v.t >= after and 0 <= h < hours:
+            if rain[h] is None and nws_precip.valid_amount(v.value):
                 rain[h] = v.value
                 forecast_end = v.t + HOUR
     return rain, measured_end, forecast_end
@@ -117,10 +125,13 @@ def estimate(store: Store, g: dict, start: int, hours: int, now: int, use_foreca
     """The catchment's estimated storm flow (m3/s) in each hour from `start`, and what it rests on."""
     c = g["catchment"]
     lead = SPIN_UP_S // HOUR
-    rain, m_end, f_end = hourly_rain(store, g, start - SPIN_UP_S, hours + lead, now, use_forecast)
+    rain, m_end, f_end = _rain_forcing(store, g, start - SPIN_UP_S, hours + lead, now, use_forecast)
     s = runoff.retention_mm(c["cn"]["average"])  # the average condition: see the module's note
-    q = runoff.flow_m3s(runoff.storm_runoff(rain, lambda i: s), c["area_km2"], c["lag_h"])
-    return q[lead:], {"rain_measured_to": m_end, "rain_forecast_to": f_end}
+    rain_mm = [0.0 if v is None else v for v in rain]
+    q = runoff.flow_m3s(runoff.storm_runoff(rain_mm, lambda i: s), c["area_km2"], c["lag_h"])
+    return q[lead:], {"rain_measured_to": m_end, "rain_forecast_to": f_end,
+                      "rain_missing_hours": rain[lead:].count(None),
+                      "rain_spin_up_missing_hours": rain[:lead].count(None)}
 
 
 def nwm_storm(store: Store, g: dict, start: int, hours: int, now: int, use_forecast: bool = True) -> list[float | None]:
@@ -163,9 +174,12 @@ def series(store: Store, g: dict, t0: int, step: int, n: int, now: int, hindcast
     m = g.get("measured")
     cn_how = ("NRCS curve-number storm runoff of its "
               f"{g['catchment']['area_km2']:.0f} km² from the Weather Service's measured rain"
-              + (f" to {time.strftime('%d %b %H:%M', time.gmtime(basis['rain_measured_to']))} UTC" if basis["rain_measured_to"] else " (none in the store)")
+              + (f" (latest bucket ends {time.strftime('%d %b %H:%M', time.gmtime(basis['rain_measured_to']))} UTC)" if basis["rain_measured_to"] else " (none in the store)")
               + (f", its forecast rain to {time.strftime('%d %b %H:%M', time.gmtime(basis['rain_forecast_to']))} UTC" if basis["rain_forecast_to"] else ", no rain forecast")
-              + f", then no rain; the average ground condition (curve number {g['catchment']['cn']['average']:.0f})")
+              + (f", zero rain for {basis['rain_missing_hours']} model hours without either input" if basis["rain_missing_hours"] else "")
+              + (f", zero rain for {basis['rain_spin_up_missing_hours']} missing hours in the preceding "
+                 f"{SPIN_UP_S // DAY}-day runoff initialization" if basis["rain_spin_up_missing_hours"] else "")
+              + f"; the average ground condition (curve number {g['catchment']['cn']['average']:.0f})")
     if covered:
         how = (f"an estimate: the National Water Model's storm part (its flow above its own least of the {NWM_BASE_H} hours before) at "
                f"NHDPlus flowline {g['catchment']['outlet_comid']}, its analysis and then its forecast, to "
@@ -175,14 +189,15 @@ def series(store: Store, g: dict, t0: int, step: int, n: int, now: int, hindcast
         how = "an estimate (the National Water Model had none in the store): " + cn_how
     entry = {"input": f"virtual gauge {g['name']}", "how": how, "estimate": True}
     if m:
-        vals = store.values(m["source"], m["site"], m.get("parameter", "discharge"), t0, now + step)
-        if vals:
-            measured = regular([(v.t, v.value) for v in vals], t0, step, i_now + 1)
-            last = max(i for i, v in enumerate(measured) if v is not None)
+        vals = [(v.t, v.value) for v in store.values(m["source"], m["site"], m.get("parameter", "discharge"), t0, now + 1, present=True)
+                if math.isfinite(v.value)]
+        measured = regular(vals, t0, step, min(n, i_now + 1))
+        last = next((i for i in range(len(measured) - 1, -1, -1) if measured[i] is not None), None)
+        if last is not None:
             flow, _ = forecast.extend(measured, est, last, n, BLEND_S // step)
-            entry["how"] = f"{m['source']} {m['site']} measured to its last reading, then " + how
-            entry["last_reading"] = vals[-1].t
-            return [0.0 if v is None else v for v in flow], entry
+            entry["how"] = f"{m['source']} {m['site']} measurements where available, with gaps and later steps from " + how
+            entry["last_reading"] = next(t for t, _ in reversed(vals) if round((t - t0) / step) == last)
+            return [est[i] if v is None else v for i, v in enumerate(flow)], entry
     return est, entry
 
 
