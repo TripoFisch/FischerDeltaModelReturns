@@ -130,6 +130,11 @@ def from_solver(net, run, e: np.ndarray, points, pool_sizes: list[int] | None = 
         lay = flooded_layout(spec)
         if b.volume.shape[1] != len(lay.cells) or b.passed.shape[1] != lay.faces + len(lay.bank_cell):
             raise ValueError("a flooded area's water is not on its layout")
+        if b.dry:
+            # Keep never-wet blocks compact through conversion too (#227).
+            basin_volume.append(np.broadcast_to(np.zeros((), dtype=dtype), b.volume.shape))
+            basin_flow.append(np.broadcast_to(np.zeros((), dtype=dtype), b.passed.shape))
+            continue
         flows = np.array(b.passed, dtype=dtype)  # in the kept precision: no whole-run 64-bit copy
         flows /= dtype(run.dt)
         flows[:, lay.faces:] *= lay.bank_sign.astype(dtype)  # bank faces: into the area

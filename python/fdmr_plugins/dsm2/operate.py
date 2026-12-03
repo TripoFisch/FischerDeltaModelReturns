@@ -552,9 +552,8 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points
             run.qext = np.array(run.qext, dtype=float)
         for k in range(_flooded_count(sv)):
             held, count = sv.block_water(k)
-            b = BlockWater(np.empty((run.steps + 1, len(held)), dtype=np.float32),
-                           np.zeros((run.steps + 1, len(count)), dtype=np.float32))
-            b.volume[0] = held
+            b = BlockWater.empty(run.steps + 1, len(held), len(count), np.float32)
+            b.record(0, held, np.zeros(len(count)))
             blocks.append((b, np.array(count)))
     for i in range(run.steps):
         water.k = first + 1 + i
@@ -583,8 +582,7 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points
             for k, (b, count) in enumerate(blocks):
                 held, now = sv.block_water(k)
                 now = np.array(now)
-                b.volume[i + 1] = held
-                b.passed[i + 1] = now - count  # the step's, from the solver's running count
+                b.record(i + 1, held, now - count)  # the step's, from the solver's running count
                 blocks[k] = (b, now)
         if watch is not None:
             watch(i, water)
