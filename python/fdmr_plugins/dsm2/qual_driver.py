@@ -83,7 +83,7 @@ def grid(tidefile: Path, cell_length: float = CELL_LENGTH) -> Grid:
         stage = [node(int(r["ext_node_no"])) for r in geo["stage_boundaries"][:]]
         q = geo["qext"][:]
         names = [_s(r["name"]).lower() for r in q]
-        is_pool = np.array([int(r["attached_obj_type"]) == RESERVOIR for r in q])
+        is_pool = np.array([int(r["attached_obj_type"]) == RESERVOIR for r in q], dtype=bool)
         at = np.array([pools.index(_s(r["attach_obj_name"]).lower()) if p else node(int(_s(r["attach_obj_name"])))
                        for r, p in zip(q, is_pool)], dtype=int)
         vol = inp["reservoir_vol"][:]
@@ -102,8 +102,8 @@ def solver_grid(net, run, dispersion_ft: dict, qext: list, cell_length: float = 
     with gates operated by `operate`), as `grid` gives a tidefile's, with no
     tidefile: `dispersion_ft`, each channel's dispersion length (ft) by DWR's
     channel number (`dispersion_of`); `qext`, every external flow in
-    `run.qext`'s order as (name, DWR node number or pool name, True if into a
-    pool) (`flows_of`). Gates' own nodes merge into their junctions
+    `run.qext`'s order as (name, node ID or pool name, True if into a
+    pool) (`flows_of`). Nodes include a carried river's tuple ID. Gates' own nodes merge into their junctions
     (`fdmr_plugins.transport.state.network`): the links', and with gates
     operated the gates' (`specs["gates"]` of `operate.setup`)."""
     from fdmr_plugins.transport import state
@@ -119,7 +119,8 @@ def solver_grid(net, run, dispersion_ft: dict, qext: list, cell_length: float = 
     pools = [p.lower() for p in net.pool_names]
     names = [q[0].lower() for q in qext]
     is_pool = np.array([bool(q[2]) for q in qext], dtype=bool)
-    at = np.array([pools.index(str(q[1]).lower()) if q[2] else where[int(q[1])] for q in qext], dtype=int)
+    at = np.array([pools.index(str(obj).lower()) if pool else where[obj if isinstance(obj, tuple) else int(obj)]
+                   for _, obj, pool in qext], dtype=int)
     lengths_ft = np.array([c[2] for c in net.channels]) / FT
     return Grid(tnet, ids, list(net.channel_ids), pools, names, at, is_pool, [], lengths_ft, int(run.t0), int(run.dt))
 

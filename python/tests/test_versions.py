@@ -10,7 +10,6 @@ import os
 import shutil
 import sqlite3
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -209,38 +208,37 @@ def test_a_versions_file_is_written_beside_and_never_in_place(tmp_path):
     assert read(a) == {"model": "first"} and read(b) == {"model": "ours"}
 
 
-def test_the_shadow_publishes_its_version_from_the_dsm2_reachs_days(tmp_path, monkeypatch):
+def test_the_shadow_publishes_transport_and_geometry_from_the_same_expanded_grid(tmp_path, monkeypatch):
+    from fdmr_runner import solver_publish
+
     rdir = tmp_path / "region"
     rdir.mkdir()
-    (rdir / "dsm2.toml").write_text("[shadow]\ndays = 21\nversion = \"ours\"\n", encoding="utf-8")
-    pub = tmp_path / "published" / "20261129T0615Z"
-    pub.mkdir(parents=True)
-    reach = {"id": "delta", "flow_source": "dsm2 run 20261129T0622Z", "now": "2026-11-29T06:15Z",
-             "time": {"start": "2026-11-15T00:00Z"}, "certainty": [1.0] * 96 * 28,
-             "assumptions": [{"input": "flows", "how": "HYDRO"}, {"input": "river", "how": "held"}]}
+    (rdir / "dsm2.toml").write_text('[shadow]\ndays = 21\nversion = "ours"\n', encoding="utf-8")
+    pub = tmp_path / "published"
+    pub.mkdir()
+    reach = {"id": "delta", "flow_source": "dsm2 run R"}
     (pub / "reach.json").write_text(json.dumps(reach), encoding="utf-8")
     got = {}
+    transport, net, rivers, ground = object(), object(), [object()], [object()]
 
-    def publish_run(run_dir, cfg, region_dir, now, end, out_root, **kw):
-        got.update(now=now, end=end, out_root=out_root, **kw)
+    def publish(cfg, region_dir, run_dir, reference_reach, result, network, added, blocks, out_root):
+        got.update(region=region_dir, run=run_dir, reference=reference_reach, result=result, net=network,
+                   rivers=added, ground=blocks, out=out_root)
         return out_root / "20261129T0615Z"
 
-    def run(cfg, run_dir, days, then=None):
-        tf, q = tmp_path / "ours.h5", tmp_path / "qual"
-        return {"published": str(then(tf, q, 1_764_400_000))}
+    def run(cfg, run_dir, days, then=None, *, region_dir=None):
+        assert region_dir == rdir and days == 21
+        return {"published": str(then(transport, net, rivers, ground))}
 
-    monkeypatch.setattr(shadow.delta, "publish_run", publish_run)
+    monkeypatch.setattr(solver_publish, "publish", publish)
     monkeypatch.setattr(shadow, "run", run)
     assert shadow.main([str(rdir), str(tmp_path / "runs"), str(pub), "--versions", str(tmp_path / "versions")]) == 0
-    assert got["out_root"] == tmp_path / "versions" / "ours"
-    at = lambda s: int(datetime.strptime(s, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).timestamp())  # noqa: E731
-    assert got["now"] == at("2026-11-29T06:15Z") and got["end"] == at("2026-11-15T00:00Z") + 28 * 86_400
-    assert got["files"]["tidefile"] == tmp_path / "ours.h5" and got["files"]["temperature"] is None
-    assert got["files"]["ec"] == tmp_path / "qual" / "output" / "qual_ec.h5"
-    assert got["maths_chosen"] == {"flow": "saint-venant-preissmann"} and "our solver" in got["flow_source"]
-    assert [a["input"] for a in got["assumptions"]] == ["flows", "salinity", "river"]
-    s = read(pub / "shadow.json")
-    assert s["ok"] is True and s["version"] == "ours" and s["published"].endswith("20261129T0615Z")
+    assert got == {"region": rdir, "run": tmp_path / "runs" / "R", "reference": pub,
+                   "result": transport, "net": net, "rivers": rivers, "ground": ground,
+                   "out": tmp_path / "versions" / "ours"}
+    result = read(pub / "shadow.json")
+    assert result["ok"] is True and result["version"] == "ours"
+    assert result["published"].endswith("20261129T0615Z")
 
 
 def test_a_shadow_whose_version_fails_to_publish_keeps_its_comparison(tmp_path, monkeypatch):
@@ -251,10 +249,10 @@ def test_a_shadow_whose_version_fails_to_publish_keeps_its_comparison(tmp_path, 
     pub.mkdir(parents=True)
     (pub / "reach.json").write_text(json.dumps({"id": "delta", "flow_source": "dsm2 run R"}), encoding="utf-8")
 
-    def run(cfg, run_dir, days, then=None):
+    def run(cfg, run_dir, days, then=None, *, region_dir=None):
         out = {"checks": []}
         try:
-            out["published"] = str(then(tmp_path / "ours.h5", None, 0))
+            out["published"] = str(then(None, None, [], []))
         except Exception as e:  # as run() records it
             out["publish_error"] = str(e)
         return out
@@ -265,7 +263,7 @@ def test_a_shadow_whose_version_fails_to_publish_keeps_its_comparison(tmp_path, 
     assert s["ok"] is True and s["publish_error"] and s["checks"] == []
     # Without --versions, nothing is published and no version is named.
     (pub / "shadow.json").unlink()
-    monkeypatch.setattr(shadow, "run", lambda cfg, run_dir, days, then=None: {"then": then is None})
+    monkeypatch.setattr(shadow, "run", lambda cfg, run_dir, days, then=None, **kw: {"then": then is None})
     assert shadow.main([str(rdir), str(tmp_path / "runs"), str(pub)]) == 0
     assert read(pub / "shadow.json")["then"] is True and "version" not in read(pub / "shadow.json")
 
@@ -283,3 +281,22 @@ def test_publish_takes_versions_as_id_and_folder(tmp_path, monkeypatch):
         publish.main([str(REGION), str(tmp_path / "s.sqlite"), str(tmp_path / "out"), "--version", "ours"])
 
 
+
+
+def test_version_handoffs_use_replaced_geometry_indices_and_hide_carried_rivers(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from fdmr_runner import handoff
+
+    (tmp_path / "geometry").mkdir()
+    geo = {"elements": [{"id": "added", "river": "river"}, {"id": 9}, {"id": 7}]}
+    (tmp_path / "geometry" / "delta.json").write_text(json.dumps(geo))
+    (tmp_path / "geometry" / "bay.json").write_text('{}')
+    region = SimpleNamespace(handoffs=[{"from": "river", "to": "delta", "node": 42, "drawn_by_from": [7]}])
+    index = {"reaches": [{"id": "river"}, {"id": "delta", "network": True}, {"id": "bay", "dims": 2}],
+             "handoffs": [{"from": "river", "to": "delta", "node": 42, "hidden": [99]},
+                          {"from": "delta", "to": "bay", "junctions": [{"node": 99}]}]}
+    monkeypatch.setattr(handoff, "network_to_mesh", lambda a, ag, b, bg:
+                        {"from": a, "to": b, "junctions": [{"node": len(ag["elements"])}]})
+    publish.version_handoffs(region, tmp_path, index, {"delta"})
+    assert index["handoffs"][0]["hidden"] == [0, 2]
+    assert index["handoffs"][1]["junctions"] == [{"node": 3}]

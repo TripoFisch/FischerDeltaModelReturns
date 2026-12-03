@@ -26,7 +26,7 @@ Files: `tidal_network/__init__.py`, `dsm2/operate.py`, `transport/state.py`, `te
 - [x] Add `BlockWater.empty(records, cells, faces, dtype)` and `record(index, held, passed)`. Initially represent zero histories as broadcast views; allocate writable history only on first nonzero value. Keep the existing array interface and all earlier zero rows.
 - [x] Use this recorder in both stepped solver paths, preserving the cumulative-face-count differencing in double precision.
 - [x] Keep broadcast zeros through `state.from_solver` rather than expanding them during dtype conversion or flow calculation.
-- [ ] Run recorder tests locally and native flooded transport tests in CI; review the diff.
+- [x] Run recorder tests locally and native flooded transport tests in CI; review the diff. PR #230 merged with 883 Python tests passing (one deselected), Rust, UI and seam checks green.
 
 This slice avoids histories for never-wet blocks. It does not drop records from a block that wets and later dries, because its earlier flux and salt history remain necessary.
 
@@ -34,18 +34,18 @@ This slice avoids histories for never-wet blocks. It does not drop records from 
 
 Files: `shadow.py`, `qual_driver.py`, existing river/ground adapters and transport tests.
 
-- [ ] Add the region's carried rivers and date-appropriate ground before creating the shadow solver; compare only the common DSM2 channels.
-- [ ] Construct the transport grid from the solver network with operated gates merged, boundary flow ordering checked, and dispersion assigned to added river channels.
-- [ ] Transfer the pre-window transport state to the expanded grid by identity, including initial flooded-cell water and concentration; test mass at the transition.
-- [ ] Run the transport block on the solver State and record its mass checks. Do not silently substitute QUAL results on failure.
+- [x] Add the region's carried rivers and date-appropriate ground before creating the shadow solver; compare only the common DSM2 channels.
+- [x] Construct the transport grid from the solver network with operated gates merged, boundary flow ordering checked, and dispersion assigned to added river channels.
+- [x] Transfer the pre-window transport state to the expanded grid by identity, including initial flooded-cell water and concentration; test mass at the transition.
+- [x] Run the transport block on the solver State and record its mass checks. Do not silently substitute QUAL results on failure.
 
 ## Slice 3: viewer-ready publication
 
 Files: `transport/reach.py`, a focused runner publication module, `shadow.py`, geometry and version tests.
 
-- [ ] Build channel coordinates, nodes, original pools, flooded-cell pool water points and face junctions in precisely the field writer's ordering. Cover the added river channels and handoffs without duplicate drawing.
-- [ ] Write channel and pool quality fields from our transport; publish correct time coverage, certainty, provenance, and available quality fields. Do not advertise unsupported temperature/sediment fields.
-- [ ] Stage a complete version directory before updating `latest`; verify that publication failure leaves the previous version usable.
+- [x] Build channel coordinates, nodes, original pools, flooded-cell pool water points and face junctions in precisely the field writer's ordering. Cover the added river channels and handoffs without duplicate drawing.
+- [x] Write channel and pool quality fields from our transport; publish correct time coverage, certainty, provenance, and available quality fields. Do not advertise unsupported temperature/sediment fields.
+- [x] Stage a complete version directory before updating `latest`; verify that publication failure leaves the previous version usable.
 - [ ] Exercise dry, wet, river-extended and failed publication cases in native tests; replay a 21-day runner window and compare memory, runtime, mass, EC and visible geometry before deployment.
 
 ## Review focus
@@ -55,3 +55,5 @@ Delayed wetting must retain the first exchange; dry ending volume can still have
 ## Execution record
 
 2026-12-02: Slice 1 recorder tests failed before implementation (missing factory) and pass after it: five tests, no native-module placeholder. Added a native never-wet solver/conversion test for CI. Existing flooded transport tests exercise wet-block conservation. Module seams, reference consistency, parameters and whitespace checks pass locally. Full native validation runs in the PR CI.
+
+2026-12-02: Slices 2 and 3 implemented with identity-based conservative restart, explicit new-water salt accounting, UTC-quarter sampling, direct FDF/EC publication, geometry-aware version handoffs and atomic publication. Local pure-Python regression tests pass with import-only placeholders for unavailable Windows/native modules; native CI and the runner replay are tracked separately.

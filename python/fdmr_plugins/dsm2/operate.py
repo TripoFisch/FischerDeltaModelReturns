@@ -459,7 +459,7 @@ def setup(t: Tables, net: Network, run: Run, inp: Inputs, tool) -> tuple[Network
     net2 = Network(net.nodes, net.channels, pools, [], net.node_ids, net.channel_ids, net.pool_names, [],
                    list(net.flooded), list(net.flooded_names), list(net.pool_columns), list(net.midpoints))
     run2 = Run(run.t0, run.dt, run.steps, run.theta, run.stage, [(nd, s.tolist()) for nd, s in inflow.items()], params,
-               (run.initial[0], run.initial[1], el), run.truth_flow, run.truth_stage, run.truth_pool, run.qext)
+               (run.initial[0], run.initial[1], el), run.truth_flow, run.truth_stage, run.truth_pool, run.qext, run.qext_names)
     specs = {"gates": gates, "pool_gates": pool_gates, "gate_elements": [(n_pools + k, n) for k, n in enumerate(gate_names)],
              "pool_gate_settings": pool_gate_names}
     off = 0

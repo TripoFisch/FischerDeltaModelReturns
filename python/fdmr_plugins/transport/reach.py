@@ -121,14 +121,26 @@ def _day_fields(net: Network, lay: Layout, water: State, rows: np.ndarray, qext_
     return channels, junctions, [("flow", "m3/s", False, link.ravel().tolist())]
 
 
+def _ec_fields(ec):
+    import fdmr_py
+
+    flat = ec.ravel().tolist()
+    salinity = np.asarray(fdmr_py.practical_salinity(flat))
+    salinity[~np.isfinite(ec.ravel())] = np.nan  # junctions carry no concentration of their own
+    return [("ec", "uS/cm", True, flat), ("salinity", "psu", True, salinity.tolist())]
+
+
 def write(net: Network, water: State, out_dir: Path, qext_at, qext_pool, exports=None, step: int | None = None,
-          reach: str = "delta") -> Layout:
+          reach: str = "delta", *, records=None, quality=None, write_geometry: bool = True) -> Layout:
     """The reach's day files for every UTC day the water covers, every
     `step` s (its own records' step by default), into `out_dir`, with a
     `geometry.json` of its parts; returns its layout. `qext_at`,
     `qext_pool`: each external flow's node or pool (`qual_driver.Grid`);
     `exports`: which of them are exports (the tracer's Exported), the rest
-    of what is taken being withdrawals."""
+    of what is taken being withdrawals. `records` may select a regularly
+    spaced subset of the water. `quality` is (sample indices at those records,
+    channel EC, pool EC, list of basin EC arrays), each array time first.
+    A publisher supplying map geometry can omit the logical geometry file."""
     import fdmr_py
 
     lay = layout(net)
@@ -140,19 +152,34 @@ def write(net: Network, water: State, out_dir: Path, qext_at, qext_pool, exports
     if step % int(water.dt):
         raise ValueError(f"a {step} s step is not a whole number of the water's {water.dt:g} s")
     every = step // int(water.dt)
-    times = water.t0 + water.dt * np.arange(water.records)
+    records = np.arange(0, water.records, every) if records is None else np.asarray(records, dtype=int)
+    if not len(records) or records[0] < 0 or records[-1] >= water.records or np.any(np.diff(records) != every):
+        raise ValueError("water records must cover a regular interval at the published step")
+    times = water.t0 + water.dt * records
     for d0 in range(int(times[0]) // DAY * DAY, int(times[-1]) + 1, DAY):
-        rows = np.flatnonzero((times >= d0) & (times < d0 + DAY) & ((np.arange(water.records) % every) == 0))
+        rows = np.flatnonzero((times >= d0) & (times < d0 + DAY))
         if len(rows) == 0:
             continue
         t0, n = int(times[rows[0]]), len(rows)
         name = datetime.fromtimestamp(d0, timezone.utc).strftime("%Y-%m-%d")
-        ch, jn, lk = _day_fields(net, lay, water, rows, qext_at, qext_pool, exports)
+        ch, jn, lk = _day_fields(net, lay, water, records[rows], qext_at, qext_pool, exports)
         fdmr_py.write_field_file(str(out_dir / f"{name}.fdf"), reach, 1, len(net.up), 1, n, t0, step, ch)
+        if quality is not None:
+            sample, channel_ec, pool_ec, basin_ec = quality
+            qr = sample[rows]
+            fdmr_py.write_field_file(str(out_dir / f"{name}.quality.fdf"), f"{reach}:quality", 1, lay.channels, 1, n,
+                                     t0, step, _ec_fields(channel_ec[qr]))
+            pools = np.concatenate([pool_ec[qr], *(ec[qr] for ec in basin_ec)], axis=1)
+            junction_ec = np.full((n, lay.nodes + lay.pools), np.nan)
+            junction_ec[:, lay.nodes:] = pools
+            jn.extend(_ec_fields(junction_ec))
         fdmr_py.write_field_file(str(out_dir / f"{name}.nodes.fdf"), f"{reach}:nodes", 1, lay.nodes + lay.pools, 1, n,
                                  t0, step, jn)
-        fdmr_py.write_field_file(str(out_dir / f"{name}.links.fdf"), f"{reach}:links", 1, len(lay.link_pool), 1, n, t0,
-                                 step, lk)
+        if lay.link_pool:
+            fdmr_py.write_field_file(str(out_dir / f"{name}.links.fdf"), f"{reach}:links", 1, len(lay.link_pool), 1, n, t0,
+                                     step, lk)
+    if not write_geometry:
+        return lay
     (out_dir / "geometry.json").write_text(json.dumps({
         "about": "Our solver's own water as a network reach (fdmr_plugins.transport.reach, #174): each flooded "
                  "area's cells are pools, its faces junctions linking them.",
@@ -175,11 +202,12 @@ def tracer(lay: Layout, out_dir: Path, start: float, seed: int, dispersion: floa
                                lay.link_node, float(start), int(seed), float(dispersion))
     first = datetime.fromtimestamp(int(start) // DAY * DAY, timezone.utc).strftime("%Y-%m-%d")
     last = datetime.fromtimestamp(int(end) // DAY * DAY, timezone.utc).strftime("%Y-%m-%d") if end is not None else None
-    for p in sorted(Path(out_dir).glob("*.links.fdf")):
-        day = p.name[: -len(".links.fdf")]
+    for p in sorted(Path(out_dir).glob("*.nodes.fdf")):
+        day = p.name[: -len(".nodes.fdf")]
         if day < first or (last is not None and day > last):
             continue
         e.load_channels(str(Path(out_dir) / f"{day}.fdf"))
-        e.load_nodes(str(Path(out_dir) / f"{day}.nodes.fdf"))
-        e.load_links(str(p))
+        e.load_nodes(str(p))
+        if lay.link_pool:
+            e.load_links(str(Path(out_dir) / f"{day}.links.fdf"))
     return e

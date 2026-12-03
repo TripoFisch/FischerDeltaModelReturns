@@ -109,7 +109,7 @@ What each kind of cycle does (`full` was named `delta` before #180;
   minute down to 4.5 a minute from NCEI's archive, so one to ten hours; the
   fit starts once 28 days are in): `nice ~/venv/bin/python -m fdmr_runner.coast ~/fdmr/regions/<id>
   /srv/fdmr-data/coast/<id> --archive` (no `--publish`). Then the shadow: our own
-  solver beside HYDRO, with QUAL on its flows (`fdmr_runner.shadow`, #120).
+  solver beside HYDRO, with our own EC transport on its water (`fdmr_runner.shadow`, #227).
   HYDRO stays the published model: the reach's `flows = "external"` in
   region.toml (#180; before it `dsm2.toml`'s `flows = "hydro"`). Setting it
   to `"ours"` publishes our solver's flows from DWR's own inputs, through the
@@ -118,12 +118,23 @@ What each kind of cycle does (`full` was named `delta` before #180;
   River's split is fixed (#143). The shadow is stopped after 15 minutes
   (`timeout 900`) and never fails the cycle; a failure is recorded in the
   cycle's steps. With `[shadow] version` in `dsm2.toml`, the shadow also
-  publishes its water as that model version's Delta reach (#172), into
+  publishes its water and EC as that model version's Delta reach (#172, #227), into
   `/srv/fdmr-data/delta/<id>/versions/<version>/latest`; every publish then
   links each `versions/*/latest` in with `--version`, and the cycle carries
   the version in `versions/<version>/` beside the default (docs/format.md,
   "Model versions"). A version from an older run than the default's Delta is
-  left out and reported in the cycle's problems.
+  left out and reported in the cycle's problems. The solver includes the built
+  carried rivers and date-appropriate flooded ground. Transport warms on
+  HYDRO before the solver window, then transfers common-channel and pool salt
+  mass by identity; added river water starts at the joining node's warmed EC,
+  and initially wet ground at its bank nodes' mean EC. `shadow.json` records
+  these added masses and the transport budgets. Published days cover only the
+  overlap with our solver's window, with our own EC and salinity and each
+  flooded cell as a pool. No temperature, sediment, stage or depth is claimed
+  for this version. A failed build leaves the previous `latest` intact.
+  Before deploying this path, replay a 21-day run on the runner and check its
+  runtime and peak memory against the 15-minute limit, transport budgets,
+  station EC and flooded geometry.
 - **nightly**: the same as
   hourly, with the channel measurements and recalibration; for a region with
   `exchange.toml`, the parcel runs at the Golden Gate on the Bay's published
