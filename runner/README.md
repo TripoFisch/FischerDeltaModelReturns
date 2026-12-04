@@ -171,6 +171,16 @@ a cycle never waits for one (#39).
 
 ### Matched forecast contest
 
+The [river operations and own-solver validation report](../docs/quality/river-forecast-validation.md)
+records the separate archived experiments. The operations benchmark uses actual
+future upstream flow and withholds downstream targets; it is not an issued
+forecast. The own-water assimilation comparison uses one verified archived
+origin and leaves `[assimilation] use = false`. Both must run against immutable
+scratch stores, under `/srv/fdmr-data/.experiment.lock`, without a long read
+transaction on the live store. The HEFS experiment emits explicit nominal and
+elapsed horizon readiness; incomplete source tails must not be held and labelled
+as a complete probabilistic fourteen-day forecast.
+
 Nightly writes `publish/<region>/validation/contest.json` and logs its group
 counts and exclusions. To reproduce an evaluation from a ledger and store
 snapshot, use an explicit UTC cutoff in Unix seconds.

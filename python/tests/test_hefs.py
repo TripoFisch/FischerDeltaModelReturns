@@ -1,16 +1,16 @@
 import csv
 import importlib
 import io
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email.utils import formatdate
+from pathlib import Path
 from zipfile import ZipFile
 
 import pytest
-
 from fdmr_store import Value
 
 ISSUE_ID = "2026111912"
-ISSUE = int(datetime(2026, 11, 19, 12, tzinfo=timezone.utc).timestamp())
+ISSUE = int(datetime(2026, 11, 19, 12, tzinfo=UTC).timestamp())
 HOUR = 3600
 
 
@@ -20,42 +20,66 @@ def modules():
     return importlib.import_module("fdmr_adapters.cnrfc_hefs"), importlib.import_module("fdmr_runner.ensemble")
 
 
-def archive_bytes(group="UpperSacramento", issue=ISSUE_ID, offset=0, tail=3, members=44, missing=False):
+def archive_bytes(group="UpperSacramento", issue=ISSUE_ID, offset=0, tail=3, members=44, missing=False,
+                  second_members=None):
+    second_members = members if second_members is None else second_members
+    nominal = int(datetime.strptime(issue, "%Y%m%d%H").replace(tzinfo=UTC).timestamp())
     raw = io.StringIO()
     wr = csv.writer(raw)
-    wr.writerow(["GMT", *(["BDBC1"] * members), *(["VONC1"] * 44), "NOT_FLOW"])
-    wr.writerow(["", *(["QINE"] * (members + 44)), "SSTG"])
+    wr.writerow(["GMT", *(["BDBC1"] * members), *(["VONC1"] * second_members), "NOT_FLOW"])
+    wr.writerow(["", *(["QINE"] * (members + second_members)), "SSTG"])
     for h in range(tail + 1):
-        stamp = datetime.fromtimestamp(ISSUE + h * HOUR, timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        stamp = datetime.fromtimestamp(nominal + h * HOUR, UTC).strftime("%Y-%m-%d %H:%M:%S")
         first = [offset + i + h for i in range(members)]
         if missing and h == 1:
             first[1] = -9999
-        wr.writerow([stamp, *first, *(100 + i + h for i in range(44)), 900])
+        wr.writerow([stamp, *first, *(100 + i + h for i in range(second_members)), 900])
     output = io.BytesIO()
     with ZipFile(output, "w") as z:
         z.writestr(f"{issue}_{group}_hefs_csv_hourly.csv", raw.getvalue())
     return output.getvalue()
 
 
-def test_parser_preserves_historical_trace_ids_and_missing_positions():
+@pytest.mark.parametrize("count", [43, 44, 45])
+def test_parser_preserves_native_trace_positions_across_roster_rollovers(count):
     adapter, _ = modules()
-    parsed = adapter.parse(archive_bytes(missing=True), "UpperSacramento", ISSUE_ID, ["BDBC1"])
+    parsed = adapter.parse(archive_bytes(members=count, missing=True), "UpperSacramento", ISSUE_ID, ["BDBC1", "VONC1"])
 
-    assert parsed.members == tuple(range(1980, 2024))
+    assert parsed.members == tuple(range(count))
+    assert parsed.member_identity["kind"] == "source-column-position"
+    assert parsed.member_identity["historical_years"] is None
+    assert parsed.member_identity["historical_year_status"] == "unresolved_source_conflict"
+    assert all(e["sha256"] and e["retrieved_at"] for e in parsed.member_identity["evidence"])
     assert parsed.targets == tuple(ISSUE + h * HOUR for h in range(4))
     assert parsed.flows["BDBC1"][0][0] == 0
     assert parsed.flows["BDBC1"][1][1] is None
     assert parsed.flows["BDBC1"][1][2] == pytest.approx(84.950539776)
+    assert parsed.flows["VONC1"][0][-1] == pytest.approx((99 + count) * 28.316846592)
 
 
 def test_parser_refuses_a_truncated_roster_or_wrong_archive_identity():
     adapter, _ = modules()
-    with pytest.raises(ValueError, match="44"):
-        adapter.parse(archive_bytes(members=43), "UpperSacramento", ISSUE_ID, ["BDBC1"])
+    with pytest.raises(ValueError, match="inconsistent.*roster"):
+        adapter.parse(archive_bytes(members=43, second_members=44), "UpperSacramento", ISSUE_ID, ["BDBC1"])
     with pytest.raises(ValueError, match="archive identity"):
         adapter.parse(archive_bytes(group="LowerSacramento"), "UpperSacramento", ISSUE_ID, ["BDBC1"])
     with pytest.raises(ValueError, match="QINE"):
         adapter.parse(archive_bytes(), "UpperSacramento", ISSUE_ID, ["NOT_FLOW"])
+
+
+@pytest.mark.parametrize("issue,water_year,status", [
+    ("2026093012", 2026, "not_encoded_in_csv"),
+    ("2026100112", 2027, "unresolved_source_conflict"),
+    ("2027093012", 2027, "unresolved_source_conflict"),
+    ("2027100112", 2028, "not_encoded_in_csv"),
+])
+def test_historical_year_conflict_is_scoped_to_documented_water_year(issue, water_year, status):
+    adapter, _ = modules()
+    parsed = adapter.parse(archive_bytes(issue=issue, members=1), "UpperSacramento", issue, ["BDBC1"])
+    assert parsed.members == (0,)  # Single-column products remain inspectable.
+    assert parsed.member_identity["historical_years"] is None
+    assert parsed.member_identity["archive_water_year"] == water_year
+    assert parsed.member_identity["historical_year_status"] == status
 
 
 def test_same_issue_revisions_keep_raw_bytes_and_first_receipt(tmp_path):
@@ -89,6 +113,24 @@ def test_reloading_archive_verifies_raw_bytes_against_receipt(tmp_path):
     (saved.directory / "source.zip").write_bytes(archive_bytes(offset=2))
     with pytest.raises(ValueError, match="digest"):
         adapter.load(saved.directory, ["BDBC1"])
+
+
+def test_trajectory_export_does_not_mislabel_positions_as_years(tmp_path):
+    pytest.importorskip("fdmr_py")
+    import numpy as np
+
+    _, ensemble = modules()
+    path = Path(__file__).resolve().parents[2] / "tools/validation/hefs_sacramento/run.py"
+    spec = importlib.util.spec_from_file_location("hefs_replay", path)
+    replay = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(replay)
+    output = tmp_path / "traces.npz"
+    series = ensemble.Series(ISSUE, ISSUE, (0, 1), {ISSUE + HOUR: (25.0, 50.0)})
+    replay._write_trajectories(output, (0, 1), {"raw": {"gauge": series}})
+    with np.load(output) as data:
+        assert "member_years" not in data.files
+        assert data["member_ids"].tolist() == [0, 1]
+        assert data["raw_gauge_discharge_m3s"].tolist() == [[25.0, 50.0]]
 
 
 def test_scores_empirical_crps_central_interval_and_thresholds():

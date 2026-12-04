@@ -1,4 +1,4 @@
-"""CNRFC hourly HEFS forecast archives, with issue and historical trace identity."""
+"""CNRFC hourly HEFS archives with issue and native column identity."""
 
 from __future__ import annotations
 
@@ -22,9 +22,17 @@ from .units import KCFS, iso_utc
 
 SOURCE = "cnrfc-hefs"
 INDEX = f"{cnrfc.BASE}/ensembleHourlyProductCSV.php"
-# CNRFC documents this order on the hourly archive index. The CSV itself
-# includes the repeated station and parameter codes but no separate year row.
-MEMBERS = tuple(range(1980, 2024))
+# These are versioned evidence snapshots, not a year-to-column lookup. The
+# source CSV has no year row, and CNRFC's two documents conflict for WY2027.
+IDENTITY_EVIDENCE = (
+    {"url": INDEX, "retrieved_at": "2026-12-03", "version": "hourly index snapshot",
+     "sha256": "dc0aefb23266fffb13a1156fef1a11d2241d8cf9ee908d987d42c308131c2574",
+     "claim": "44 columns labelled 1980 through 2023"},
+    {"url": f"{cnrfc.BASE}/documentation/hefsAtCnrfc.pdf", "retrieved_at": "2026-12-03",
+     "version": "October 2026; HTTP Last-Modified 2026-10-13T19:50:18Z; PDF pages 7 and 17",
+     "sha256": "f74559e616e1342ed3e3d9a17bdd4930dbeef424293e796b2e3f1cc6a7901824",
+     "claim": "WY2027 has 44 members, 1982 through 2025, after removing 1980 and 1981"},
+)
 HOUR = 3600
 
 
@@ -35,6 +43,20 @@ class Forecast:
     members: tuple[int, ...]
     targets: tuple[int, ...]
     flows: dict[str, tuple[tuple[float | None, ...], ...]]
+
+    @property
+    def member_identity(self) -> dict:
+        stamp = time.gmtime(self.issue)
+        water_year = stamp.tm_year + (stamp.tm_mon >= 10)
+        return {
+            "version": [2, 0], "kind": "source-column-position", "index_base": 0,
+            "count": len(self.members), "order": "native QINE column order within each point",
+            "historical_years": None, "archive_water_year": water_year,
+            "historical_year_status": "unresolved_source_conflict" if water_year == 2027 else "not_encoded_in_csv",
+            "conflict_evidence_water_year": 2027,
+            "evidence": [dict(e) for e in IDENTITY_EVIDENCE],
+            "legacy_interpretation": "Version 1 called these positions 1980 onward; values and order are unchanged.",
+        }
 
 
 @dataclass(frozen=True)
@@ -88,13 +110,15 @@ def parse(data: bytes, group: str, issue: str, points: Iterable[str]) -> Forecas
                 raise ValueError(f"invalid CNRFC HEFS headers in {name}")
             columns = defaultdict(list)
             for i, (p, kind) in enumerate(zip(sites, types)):
-                if p in wanted and kind == "QINE":
+                if kind == "QINE":
                     columns[p].append(i)
             for p in wanted:
                 if not columns[p]:
                     raise ValueError(f"{p} has no QINE traces in {name}")
-                if len(columns[p]) != len(MEMBERS):
-                    raise ValueError(f"{p} must have {len(MEMBERS)} CNRFC HEFS traces in {name}")
+            counts = {len(c) for c in columns.values()}
+            if len(counts) != 1:
+                raise ValueError(f"inconsistent QINE member roster counts in {name}")
+            members = tuple(range(counts.pop()))
             for row in rows:
                 if not row:
                     continue
@@ -104,11 +128,11 @@ def parse(data: bytes, group: str, issue: str, points: Iterable[str]) -> Forecas
                 if (target - nominal) % HOUR or (targets and target <= targets[-1]) or target < nominal:
                     raise ValueError(f"invalid hourly HEFS time {row[0]} in {name}")
                 targets.append(target)
-                for p in values:
-                    values[p].append(tuple(_flow(row[i]) for i in columns[p]))
+                for p, point_values in values.items():
+                    point_values.append(tuple(_flow(row[i]) for i in columns[p]))
     if not targets or targets[0] != nominal:
         raise ValueError(f"{name} does not contain its nominal issue hour")
-    return Forecast(nominal, group, MEMBERS, tuple(targets), {p: tuple(v) for p, v in values.items()})
+    return Forecast(nominal, group, members, tuple(targets), {p: tuple(v) for p, v in values.items()})
 
 
 def load(directory: Path, points: Iterable[str]) -> ArchivedForecast:

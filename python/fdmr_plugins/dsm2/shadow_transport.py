@@ -25,6 +25,17 @@ class Result:
     station_ec: np.ndarray
 
 
+@dataclass
+class Prepared:
+    """Warmed, conservative initial EC on the expanded solver's own water."""
+    grid: qd.Grid
+    water: state.State
+    sources: qd.Sources
+    initial: Transport
+    checks: dict
+    stations: list
+
+
 def _solver_grid(base, net, run, joins, gates):
     if (list(run.qext_names) != base.qext_names
             or (0 if run.qext is None else run.qext.shape[1]) != len(base.qext_names)):
@@ -126,8 +137,12 @@ def transfer(base, warm, grid, water, joins):
                    "mass_start": start, "unaccounted": residual}
 
 
-def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, rivers=(), gates=(), step=900):
-    """Warm on HYDRO, restart at the same instant and advance on all of the solver's water."""
+def prepare(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, rivers=(), gates=(), step=900):
+    """Warm on HYDRO and restart on all the solver's water, ready to branch.
+
+    The returned initial state has not advanced on the solver water. Use an
+    independent ``assimilate.snapshot`` for each continuation.
+    """
     base = qd.grid(tidefile)
     if run.t0 != base.t0 + first * base.dt or run.dt != base.dt:
         raise ValueError("HYDRO and solver records do not align at the transport restart")
@@ -151,6 +166,15 @@ def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, 
     times = grid.t0 + grid.dt * np.arange(water.records, dtype=np.int64)
     src = qd.sources(qual_main, grid, times, tool)
     stations = qd.stations_from(qual_main, grid)
+    return Prepared(grid, water, src, block, {"warmup": warm_check, "transfer": restart}, stations)
+
+
+def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, rivers=(), gates=(), step=900):
+    """Warm on HYDRO, restart at the same instant and advance on all of the solver's water."""
+    ready = prepare(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool,
+                    rivers=rivers, gates=gates, step=step)
+    grid, water, src, block, stations = ready.grid, ready.water, ready.sources, ready.initial, ready.stations
+    times = grid.t0 + grid.dt * np.arange(water.records, dtype=np.int64)
     # Keep the restart and every published UTC sample, even if the restart falls between quarters.
     records = np.flatnonzero((times % step == 0) | (times == grid.t0))
     times = times[records]
@@ -179,4 +203,4 @@ def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, 
     sample(0, block)
     _, _, _, check = qd.run(water, src, grid, 0, run.steps, [], start=block, every=water.records, tally=sample)
     return Result(grid, water, times, channel_ec, pool_ec, basin_ec,
-                  {"warmup": warm_check, "transfer": restart, "solver": check}, stations, station_ec)
+                  {**ready.checks, "solver": check}, stations, station_ec)

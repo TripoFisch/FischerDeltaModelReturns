@@ -1,6 +1,7 @@
 """Paired free/assimilated transport forecasts at a run's actual forecast origin.
 
 python tools/validation/assimilation/forecast_origin.py REGION RUN STORE OUTPUT
+    [--hydraulics own --solver-days 21]
 
 The run must already contain the intended archived forecast forcing. This
 script does not fetch inputs, alter the run or enable production assimilation.
@@ -8,11 +9,13 @@ script does not fetch inputs, alter the run or enable production assimilation.
 from __future__ import annotations
 
 import argparse
+import copy
 from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
 import sqlite3
+import time
 
 import h5py
 import numpy as np
@@ -35,85 +38,264 @@ class Readings:
             (source, site, parameter, start, end))]
 
 
-def run(region, run_dir, store_path):
+def array_digest(values):
+    """Shape and canonical little-endian values, without a whole-water temporary."""
+    values = np.asarray(values)
+    h = hashlib.sha256(str(values.shape).encode())
+    for row in range(0, len(values), 256):
+        h.update(np.asarray(values[row:row + 256], dtype="<f8").tobytes())
+    return h.hexdigest()
+
+
+def state_digest(tr):
+    fields = {name: array_digest(getattr(tr, name)) for name in
+              ("v", "c", "vp", "cp", "cn", "mix_scheme", "mix_dispersion", "mix_junction")}
+    for name in ("vb", "cb"):
+        fields[name] = [array_digest(x) for x in getattr(tr, name)]
+    fields.update({name: getattr(tr, name) for name in ("inn", "out", "added", "substeps", "scheme", "variance")})
+    return hashlib.sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()
+
+
+def file_digest(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def budget_metadata(*, t0, dt, first, last):
+    """Units and exact inventory endpoints; fluxes span (begin, end]."""
+    return {"quantity": "EC * water volume", "units": "uS/cm*m3",
+            "interval": {"begin_record": int(first), "end_record": int(last),
+                         "begin_time": int(t0 + first * dt), "end_time": int(t0 + last * dt),
+                         "time_units": "unix_seconds_utc", "record_zero_time": int(t0), "step_s": dt,
+                         "flux_interval": "(begin,end]"}}
+
+
+def budget(check, *, t0, dt, first, last):
+    """Retain the complete EC-volume budget; zero throughput has no normalized residual."""
+    scale = max(abs(check["mass_start"]), abs(check["mass_end"]), 1.)
+    throughput = abs(check["in"]) + abs(check["out"])
+    return {**check, **budget_metadata(t0=t0, dt=dt, first=first, last=last),
+            "normalized_residual_units": "1", "unaccounted_over_mass": check["unaccounted"] / scale,
+            "unaccounted_over_throughput": check["unaccounted"] / throughput if throughput else None}
+
+
+def paired(water, src, grid, first, last, initial, origin, settings, given, held, analysis_obs, verification):
+    """Two transport continuations on identical water; only the analysis differs."""
+    issue = qual_driver.record_of(grid, origin)
+    if grid.t0 + issue * grid.dt != origin or not first < issue < last:
+        raise ValueError("forecast origin must be an exact interior water record")
+    if a.STEP % grid.dt or (grid.t0 + first * grid.dt) % a.STEP:
+        raise ValueError("paired scoring needs exact UTC quarter-hour samples")
+    every, window = a.STEP // grid.dt, int(settings["window_h"] * 3600) // grid.dt
+    every = int(every)
+    branch = first + ((issue - window - every - first) // every) * every
+    if branch < first:
+        raise ValueError("insufficient spin-up before analysis window")
+    # Defense in depth: observed(through=origin) also excludes actual future timestamps
+    # before rounding. This mask protects callers supplying arrays directly.
+    analysis_obs = np.array(analysis_obs, copy=True)
+    analysis_obs[issue + 1:] = np.nan
+    snapshots = {first: snapshot(initial)} if branch == first else {}
+    def keep(r, tr, *_):
+        if r == branch:
+            snapshots[r] = snapshot(tr)
+    points = given + held
+    initial_hash = state_digest(initial)
+    print("Running free transport on the selected archived water", flush=True)
+    rec, free, free_final, free_check = qual_driver.run(water, src, grid, first, last, points,
+                                                       every=every, tally=keep, start=snapshot(initial))
+    saved = snapshots[branch]
+    branch_hash = state_digest(saved)
+    analysis = Assimilation(grid.net, given, analysis_obs, [issue], window, settings["length_m"],
+        settings["error_ratio"], settings["space"], settings["min_share"], np.log(settings["max_factor"]),
+        base=settings["base"])
+    print("Running the paired analysis branch", flush=True)
+    rb, corrected, analysis_final, check = qual_driver.run(water, src, grid, branch, last, points,
+        every=every, start=snapshot(saved), assimilate=analysis)
+    if state_digest(saved) != branch_hash or state_digest(initial) != initial_hash:
+        raise ValueError("advancing a branch changed a saved initial state")
+    indices = np.searchsorted(rec, rb)
+    if np.any(indices >= len(rec)) or not np.array_equal(rec[indices], rb):
+        raise ValueError("free and analysis outputs are not on identical target records")
+    before = rb < issue
+    if not before.any() or not np.array_equal(free[indices[before]], corrected[before]):
+        raise ValueError("paired branches differ before their analysis")
+    dates = grid.t0 + rb * grid.dt
+    scores = []
+    end = int(grid.t0 + last * grid.dt)
+    for j, point in enumerate(points):
+        rows = a.daily_errors(dates, corrected[:, j], free[indices, j], verification[rb, j], origin, 14,
+                              settings["min_share"])
+        for row in rows:
+            lo, hi = origin + row["lead_day"] * a.DAY, origin + (row["lead_day"] + 1) * a.DAY
+            valid = ((dates > lo) & (dates <= hi) & np.isfinite(verification[rb, j])
+                     & np.isfinite(corrected[:, j]) & np.isfinite(free[indices, j]))
+            scores.append({"gauge": point[0], "group": "given" if j < len(given) else "held_out", **row,
+                           "samples": int(valid.sum()), "available_hours": max(0., (min(hi, end) - lo) / 3600),
+                           "full_day": end >= hi})
+    station_scores = {}
+    for name, *_ in held:
+        rows = [r for r in scores if r["group"] == "held_out" and r["gauge"] == name]
+        if rows:
+            station_scores[name] = {"days": len(rows),
+                "free_mae": float(np.mean([abs(r["free"] - r["measured"]) for r in rows])),
+                "assimilated_mae": float(np.mean([abs(r["assimilated"] - r["measured"]) for r in rows])),
+                "full_days": sum(r["full_day"] for r in rows),
+                "partial_days": [{"lead_day": r["lead_day"], "available_hours": r["available_hours"]}
+                                 for r in rows if not r["full_day"]]}
+    by_day = a.summarise([r for r in scores if r["group"] == "held_out"], 14)
+    for row in by_day:
+        hours = min(24., max(0., (end - origin - row["lead_day"] * a.DAY) / 3600))
+        row.update({"available_hours": hours, "full_day": hours == 24.})
+    return {"analysis": analysis.log,
+        "free_mass_check": budget(free_check, t0=grid.t0, dt=grid.dt, first=first, last=last),
+        "analysis_mass_check": budget(check, t0=grid.t0, dt=grid.dt, first=branch, last=last),
+        "pairing": {"initial_state_sha256": initial_hash, "branch_state_sha256": branch_hash,
+                    "free_final_state_sha256": state_digest(free_final),
+                    "analysis_final_state_sha256": state_digest(analysis_final),
+                    "branch_record": int(branch), "branch_time": int(grid.t0 + branch * grid.dt),
+                    "identical_before_analysis": True, "compared_pre_analysis_samples": int(before.sum()),
+                    "analysis_observation_cutoff": origin},
+        "prediction_sha256": {"records": array_digest(rb), "free": array_digest(free[indices]),
+                              "assimilated": array_digest(corrected)},
+        "rows": scores, "held_out_by_day": by_day,
+        "held_out_by_station": station_scores}
+
+
+def own_water(region, run_dir, main, days, origin):
+    """Use the production shadow's expansion, operations and conservative restart."""
+    from fdmr_plugins.dsm2 import network, operate, shadow_transport
+    from fdmr_plugins.dsm2.fields import interval_s, tidefile_start
+    from fdmr_runner.shadow import expand
+
+    tf = output.tidefile(run_dir)
+    with h5py.File(tf, "r") as h:
+        flow = h["hydro/data/channel flow"]
+        t0 = tidefile_start(flow.attrs["start_time"][0])
+        dt, records = int(interval_s(flow.attrs["interval"][0])), flow.shape[0]
+    steps = int(days * a.DAY) // dt
+    first = records - 1 - steps
+    if first < 1 or t0 + first * dt >= origin:
+        raise ValueError("own solver window must start before origin and inside the archived run")
+    start = t0 + first * dt
+    tool = str(delta.DSM2_ROOT / "bin/dsstool")
+    timing = {}
+    tick = time.monotonic()
+    print("Preparing expanded solver and operating rules", flush=True)
+    net, hydro = network.read(tf, first, steps)
+    net, run, op, specs = operate.prepare(tf, net, hydro, first, tool)
+    net, run = copy.deepcopy((net, run))
+    del hydro
+    rivers, blocks, notes = expand(net, run, op, region, datetime.fromtimestamp(start, timezone.utc).date())
+    op.sv = operate.solver(net, run, specs)
+    operate.run_up(op, tf, first)
+    timing["rules_to_window"] = time.monotonic() - tick
+    tick = time.monotonic()
+    print("Advancing expanded own hydraulics", flush=True)
+    z, q, e, points = operate.simulate(op, run, specs, first, points=True)
+    del z, q
+    timing["solver"] = time.monotonic() - tick
+    tick = time.monotonic()
+    print("Warming EC and conservatively transferring to own water", flush=True)
+    ready = shadow_transport.prepare(tf, first, net, run, e, points, operate.pool_sizes(net, specs), main, tool,
+                                     rivers=rivers, gates=specs["gates"])
+    timing["transport_prepare"] = time.monotonic() - tick
+    meta = {"window_start": start, "days": days, "seconds": timing, "initialization": notes,
+            "network": {"nodes": net.nodes, "channels": len(net.channels), "pools": len(net.pools),
+                        "carried_rivers": [r["reach"] for r in rivers], "ground": [name for name, _ in blocks],
+                        "basin_cells": [b.cells for b in ready.grid.net.basins]},
+            "transport": {
+                "warmup": budget(ready.checks["warmup"], t0=t0, dt=dt,
+                                 first=(qual_driver.qual_start(main)[0] - t0) // dt, last=first),
+                "transfer": {**ready.checks["transfer"],
+                             **budget_metadata(t0=run.t0, dt=run.dt, first=0, last=0)}}}
+    return ready.water, ready.sources, ready.grid, 0, run.steps, ready.initial, meta
+
+
+def run(region, run_dir, store_path, hydraulics="dsm2", solver_days=21):
     cfg = delta.load(region)
     settings = a.settings(cfg)
     origin = int(datetime.strptime(run_dir.name[:14], "%Y%m%dT%H%MZ").replace(tzinfo=timezone.utc).timestamp())
-    water, main = output.tidefile(run_dir), run_dir / "qual_ec.inp"
-    grid = qual_driver.grid(water, CELL_LENGTH)
-    with h5py.File(water, "r") as f:
-        last = f["hydro/data/channel flow"].shape[0] - 1
+    tidefile, main = output.tidefile(run_dir), run_dir / "qual_ec.inp"
+    if hydraulics == "own":
+        water, src, grid, first, last, initial, preparation = own_water(region, run_dir, main, solver_days, origin)
+    elif hydraulics == "dsm2":
+        water, grid = tidefile, qual_driver.grid(tidefile, CELL_LENGTH)
+        with h5py.File(water, "r") as f:
+            last = f["hydro/data/channel flow"].shape[0] - 1
+        times = grid.t0 + grid.dt * np.arange(last + 1, dtype=np.int64)
+        src = qual_driver.sources(main, grid, times, str(delta.DSM2_ROOT / "bin/dsstool"))
+        first_t, c0 = qual_driver.qual_start(main)
+        first = qual_driver.record_of(grid, first_t)
+        _, _, initial, _ = qual_driver.run(water, src, grid, first, first, [], c0)
+        preparation = {}
+    else:
+        raise ValueError(f"unknown hydraulics {hydraulics!r}")
     given, ge, miss = a.points(settings["stations"], grid, main)
     held, he, miss_h = a.points(settings["held_out"], grid, main)
     a.check_apart(given, ge, held, he)
-    # Store's normal constructor migrates; use a read-only connection instead.
+    # No migrations and no long read transaction. The caller supplies a frozen scratch snapshot.
     store = Readings(sqlite3.connect(f"{store_path.resolve().as_uri()}?mode=ro", uri=True))
     store.db.execute("PRAGMA query_only=ON")
-    store.db.execute("BEGIN")
     try:
         verification = a.observed(store, ge + he, grid, last)
         analysis_obs = a.observed(store, ge, grid, last, through=origin)
     finally:
         store.db.close()
-    times = grid.t0 + grid.dt * np.arange(last + 1, dtype=np.int64)
-    src = qual_driver.sources(main, grid, times, str(delta.DSM2_ROOT / "bin/dsstool"))
-    def array_digest(values):
-        return hashlib.sha256(np.asarray(values, dtype="<f8").tobytes()).hexdigest()
-
     input_hashes = {"analysis_observations": array_digest(analysis_obs),
                     "verification_observations": array_digest(verification)}
     for kind, arrays in (("concentration", src.conc), ("boundary", src.boundary)):
         for name, values in sorted(arrays.items(), key=lambda item: str(item[0])):
             input_hashes[f"{kind}:{name}"] = array_digest(values)
-    first_t, c0 = qual_driver.qual_start(main)
-    first, issue = qual_driver.record_of(grid, first_t), qual_driver.record_of(grid, origin)
-    every, window = a.STEP // grid.dt, int(settings["window_h"] * 3600) // grid.dt
-    branch = first + ((issue - window - every - first) // every) * every
-    if branch < first:
-        raise ValueError("insufficient spin-up before analysis window")
-    snapshots = {}
-    def keep(r, tr, *_):
-        if r == branch:
-            snapshots[r] = snapshot(tr)
-    points = given + held
-    print("Running free transport on archived forecast forcing", flush=True)
-    rec, free, _, free_check = qual_driver.run(water, src, grid, first, last, points, c0,
-                                              every=every, tally=keep)
-    analysis = Assimilation(grid.net, given, analysis_obs, [issue], window, settings["length_m"],
-        settings["error_ratio"], settings["space"], settings["min_share"], np.log(settings["max_factor"]),
-        base=settings["base"])
-    print("Running the paired analysis branch", flush=True)
-    rb, corrected, _, check = qual_driver.run(water, src, grid, branch, last, points, c0,
-        every=every, start=snapshot(snapshots[branch]), assimilate=analysis)
-    indices = np.searchsorted(rec, rb)
-    if not np.array_equal(rec[indices], rb):
-        raise ValueError("free and analysis outputs are not on identical target records")
-    dates = grid.t0 + rb * grid.dt
-    scores = []
-    for j, point in enumerate(points):
-        rows = a.daily_errors(dates, corrected[:, j], free[indices, j], verification[rb, j], origin, 14,
-                              settings["min_share"])
-        scores.extend({"gauge": point[0], "group": "given" if j < len(given) else "held_out", **r} for r in rows)
-    with water.open("rb") as stream:
-        water_hash = hashlib.file_digest(stream, "sha256").hexdigest()
-    return {"schema": 1, "origin": origin, "end": int(grid.t0 + last * grid.dt),
-        "hydraulics": "DSM2 archived forecast run; tests transport initialization conditional on these flows",
-        "run": str(run_dir), "tidefile_sha256": water_hash, "effective_inputs_sha256": input_hashes,
+    water_hashes = {}
+    if hydraulics == "own":
+        for name in ("flow", "volume", "pool_volume", "opening_flow", "qext"):
+            water_hashes[name] = array_digest(getattr(water, name))
+        for name in ("basin_volume", "basin_flow"):
+            water_hashes[name] = [array_digest(x) for x in getattr(water, name)]
+    paired_result = paired(water, src, grid, first, last, initial, origin, settings,
+                           given, held, analysis_obs, verification)
+    code_root = Path(__file__).resolve().parents[3]
+    code_paths = [Path(__file__), *sorted((code_root / "python/fdmr_plugins").rglob("*.py")),
+                  code_root / "python/fdmr_runner/shadow.py", code_root / "python/fdmr_runner/assimilation.py",
+                  code_root / "python/fdmr_runner/river_channels.py"]
+    code_hashes = {str(p.relative_to(code_root)): file_digest(p) for p in code_paths}
+    if hydraulics == "own":
+        import fdmr_py
+        native = Path(fdmr_py.__file__)
+        code_hashes.update({str(p): file_digest(p) for p in [native, *sorted(native.parent.glob("*.so"))]})
+    region_paths = [region / "dsm2.toml", region / "river_channels.toml", region / "ground.toml",
+                    region / "tidal_pools.toml", *sorted((region / "river_channels").glob("*.json")),
+                    *sorted((region / "ground").glob("*.json"))]
+    return {"schema": 2, "origin": origin, "end": int(grid.t0 + last * grid.dt),
+        "forecast_hours": (grid.t0 + last * grid.dt - origin) / 3600, "hydraulics": hydraulics,
+        "hydraulics_description": ("Expanded own Saint-Venant water, operated gates, carried rivers and flooded cells"
+                                   if hydraulics == "own" else "DSM2 archived forecast water"),
+        "run": str(run_dir), "tidefile_sha256": file_digest(tidefile),
+        "observation_store_sha256": file_digest(store_path), "effective_inputs_sha256": input_hashes,
+        "own_water_sha256": water_hashes, "code_sha256": code_hashes,
+        "region_sha256": {str(p.relative_to(region)): file_digest(p) for p in region_paths if p.is_file()},
+        "archived_inputs_sha256": {p.name: file_digest(p) for p in sorted(run_dir.iterdir())
+                                   if p.suffix in (".inp", ".dss")},
+        "preparation": preparation,
         "settings": {k: v for k, v in settings.items() if k not in ("stations", "held_out")},
         "given": [p[0] for p in given], "held_out": [p[0] for p in held], "not_placed": miss + miss_h,
-        "analysis": analysis.log, "free_mass_check": free_check, "analysis_mass_check": check,
-        "rows": scores, "held_out_by_day": a.summarise([r for r in scores if r["group"] == "held_out"], 14),
+        **paired_result,
         "limitations": ["Single archived forecast origin; not an independent multi-event calibration.",
             "Pre-origin observations are their latest revisions; historical receipt times are unknown.",
-            "Weather and other forcing limitations are inherited from the supplied run."]}
+            "Weather and other forcing limitations are inherited from the supplied run.",
+            "Flooded cells receive analysis changes through physical exchange; no direct basin OI increment.",
+            "An incomplete final lead day remains partial in every row's available_hours and full_day."]}
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("region", "run_dir", "store", "output"):
         p.add_argument(name, type=Path)
+    p.add_argument("--hydraulics", choices=("dsm2", "own"), default="dsm2")
+    p.add_argument("--solver-days", type=float, default=21)
     args = p.parse_args()
-    result = run(args.region, args.run_dir, args.store)
+    result = run(args.region, args.run_dir, args.store, args.hydraulics, args.solver_days)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(json.dumps(result["held_out_by_day"], indent=2))
