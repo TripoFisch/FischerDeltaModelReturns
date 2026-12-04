@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-04T21:04:34.448383+00:00",
+  "status": "tested_research_increment_no_live_routing_promotion",
+  "base_commit": "9f15952c74c5cb134d7f72b6a3435639410c4a8e",
+  "compute_directory": "/srv/fdmr-compute/research/interface-river-20261204a",
+  "tests": {
+    "native_suite_passed": 199,
+    "final_phase_subset_passed": 7,
+    "distinct_focused_python_tests_passed": 121,
+    "python_test_note": "Union of 108 passing focused tests and later50 passing tests, with37 overlapping cases.",
+    "cargo_fmt": "passed",
+    "cargo_clippy_all_targets": "passed",
+    "release_wasm32_build": "passed",
+    "repository_seams_and_generated_checks": "passed",
+    "ruff_F_E9": "passed"
+  },
+  "archives": {
+    "spill-results.tar.gz": {
+      "sha256": "91074d3cc386c588274cc0f49ece3dc8b8a5c683c9f386fdca15e713d07fe00d",
+      "bytes": 3858374
+    },
+    "river-results.tar.gz": {
+      "sha256": "06eeb9d5ca602fcd40bba834c46a253bf4b33a5a2d9c763fb314383f36879cc2",
+      "bytes": 366853
+    },
+    "robustness-results.tar.gz": {
+      "sha256": "f3459062bef7b585e613f1f58d7233fd3ef513a078598d57ea45a4ae36175f75",
+      "bytes": 3622361
+    }
+  },
+  "runtime_receipt_sha256": "5ca293c0714d9d2eef7268dab02fb522d4b42725475125caec776062d65d4a26",
+  "independent_river_audit_sha256": "ca7c2b1560c319f1657c01d20c7b9ccbc8c37762c5b50696dfab97dd53811608",
+  "tested_source_sha256": {
+    "Cargo.lock": "2a42e0761d1e010670a6e002fe205ac135b7f849b6a97355235780a7d646b7d8",
+    "crates/fdmr-compute/src/network/mod.rs": "84afa5108599cbc9dc60eed0f8c4cb72cb42f4a192e8b254fdd0b5d16dc054de",
+    "crates/fdmr-compute/src/network/joins.rs": "1f9b4dd69dbeed43ae7d70eb22048c3445b1b3401b9f08a0e18efe709fca45a3",
+    "crates/fdmr-compute/src/network/backward.rs": "efb79fc6840f3ee6ac74227e176185af94b5fbf03778c0a8867133fcb67eaa4f",
+    "crates/fdmr-compute/src/region.rs": "33059006fd3c98980f28804d0d6100cda1b3b749ef094f227ab972ee49263054",
+    "crates/fdmr-compute/src/mesh/mod.rs": "1defea087ee83aad5b20da40982d67618f4e9b27e95b3a9906b197b7c20ddb65",
+    "crates/fdmr-py/src/lib.rs": "399ad003a2e4e0828852c41df7f9bf3f13727524221789642a8437b757af4bd1",
+    "crates/fdmr-wasm/src/lib.rs": "2163e518ab26d08d21e47a6ff5462e6b9b0ac5e6e6b6e19fdd03bf20c7ca19e6",
+    "python/fdmr_plugins/dsm2/qual_driver.py": "9aa8112f4bf2e37a806337521c79fb9991f6c2d9442de400117d3869ab550f67",
+    "python/fdmr_plugins/transport/land.py": "6d6be1a7eb8e7177215d0e2163d64f6dbb39db73620d61cb9dc6ea64bd71157e",
+    "python/fdmr_plugins/transport/assimilate.py": "e92a7b765c8c50642350e8034163785d61855c0611558b78aaac30b270cefdc9",
+    "tools/validation/transport/land_restart.py": "928bece16c1fcfa45be090a5d5a9f47feaa78245ccaba7744009d7f4df6af605",
+    "tools/validation/river_hydrograph/field_curves.py": "34309b273b654f485fba122ca97a7cbbdd555708382ca20cbf3b919954918bae",
+    "tools/validation/river_hydrograph/persistent_curves.py": "cbd3ab0fdeb206a14f3d8bea68f67a6616a7b583f5409a151662dad4b819fead",
+    "tools/validation/river_hydrograph/persistent_plan.json": "1fa37dcb774c884931571d0252869cef8c51598538bf7102c54424f19eaa81bb",
+    "tools/validation/river_hydrograph/persistent_robustness_plan.json": "1bc07f2fccce588bc71aa38423b943da726d3692ab408147c7e77b2407cdf107",
+    "tools/validation/river_causal/model.py": "921c905e51e6bda33c9313a1024c9d3cc1348c63a3f992ed38b595e977de5af1",
+    "tools/validation/river_causal/run.py": "fc7baea1ae5d2432d87b04a43cfb631f686084a1e6a84ce4fb9f75e5fb69d861",
+    "tools/validation/river_causal/plan.json": "2a61aa37ad8e141407feb50e88a1621b8431719f44b10cc47b93bb2a3a01c09d"
+  },
+  "dependency_lock_note": "Cargo.lock is repository-ignored; the exact generated lock is retained beside runtime-receipt.json in the archive.",
+  "python_native_sha256": "75e02a1a292ddecb9255b5ff3fac766244fd85033defe38ffab73a3af2f42f33",
+  "wasm_sha256": "ce25060a0fe008ce1bdd919cfd2fd5f35113fb40d231e15f318c4fc95de9d23b",
+  "compute_limits": {
+    "cpu_quota": 1,
+    "memory_gib": 8,
+    "swap_bytes": 0
+  },
+  "service_health": {
+    "normal_worker": "active",
+    "weather_timer": "active",
+    "pinned_worker_commit": "f7e02b0095c27bfdf8b7505635200b35fc60478b",
+    "pinned_worker_clean": true
+  },
+  "scope": {
+    "ui_controls_changed": false,
+    "generated_reference_links_updated": true,
+    "production_routing_settings_changed": false,
+    "outside_messages_sent": false,
+    "observed_sacramento_budget_closed": false,
+    "travel_time_validation_complete": false,
+    "fourteen_day_forecast_skill_established": false
+  }
+}

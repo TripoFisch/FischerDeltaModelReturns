@@ -1013,16 +1013,37 @@ impl Region {
             .add_crossing_back(mesh as usize, net as usize, at, x, y);
     }
 
-    /// Run every reach on to `t` together.
-    pub fn step_to(&mut self, t: f64) {
+    /// Run every reach on to `t` together. An unsupported phase transfer
+    /// fails explicitly; `mass_balance` retains the censored mass for inspection.
+    ///
+    /// # Errors
+    /// If any material reached a join without support for its sediment-bound phase.
+    pub fn step_to(&mut self, t: f64) -> Result<(), JsError> {
         self.core.step_to(t);
+        let unsupported = self.core.balance().unsupported_at_join;
+        if unsupported > 0.0 {
+            return Err(JsError::new(&format!(
+                "Incomplete transport: {unsupported} kg censored at a join without sediment-bound transport"
+            )));
+        }
+        Ok(())
     }
 
     /// Run the networks and meshes back in time to `t` together (#196):
     /// where the water at each parcel was before, and where it came into the
     /// region (`came_from`). Build the reaches at the later time for it.
-    pub fn step_back_to(&mut self, t: f64) {
+    ///
+    /// # Errors
+    /// If any material reached a join without support for its sediment-bound phase.
+    pub fn step_back_to(&mut self, t: f64) -> Result<(), JsError> {
         self.core.step_back_to(t);
+        let unsupported = self.core.balance().unsupported_at_join;
+        if unsupported > 0.0 {
+            return Err(JsError::new(&format!(
+                "Incomplete transport: {unsupported} kg censored at a join without sediment-bound transport"
+            )));
+        }
+        Ok(())
     }
 
     /// The water traced back to where it came into the region so far (#196),
@@ -1085,6 +1106,8 @@ impl Region {
             canal_exported: b.canal_exported,
             on_bed: b.on_bed,
             lost_at_join: b.lost_at_join,
+            unsupported_at_join: b.unsupported_at_join,
+            transport_complete: b.transport_complete(),
             to_air: b.to_air,
             afloat: b.afloat,
             uptake: b.uptake,
@@ -1217,6 +1240,14 @@ pub struct RegionBalance {
     /// Lost at a join: handed on where no reach could take it.
     #[wasm_bindgen(readonly)]
     pub lost_at_join: f64,
+    /// Censored at an unsupported sediment-bound transfer, kg. This is
+    /// unmodelled mass, not a prediction of physical removal.
+    #[wasm_bindgen(readonly)]
+    pub unsupported_at_join: f64,
+    /// False if material was lost at a join or its phase could not be transported.
+    /// True only establishes handoff completeness, not forecast accuracy.
+    #[wasm_bindgen(readonly)]
+    pub transport_complete: bool,
     /// Evaporated (an oil).
     #[wasm_bindgen(readonly)]
     pub to_air: f64,

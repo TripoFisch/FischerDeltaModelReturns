@@ -266,12 +266,85 @@ def _records(water, g: Grid):
         yield read
 
 
+def _frozen(value):
+    """Immutable, value-comparable metadata (including carried river tuple IDs)."""
+    if isinstance(value, np.ndarray):
+        value = value.tolist()
+    if isinstance(value, (tuple, list)):
+        return tuple(_frozen(v) for v in value)
+    return value.item() if isinstance(value, np.generic) else value
+
+
+def _network_configuration(net: Network) -> tuple:
+    return (tuple((name, _frozen(getattr(net, name))) for name in
+                  ("nodes", "pools", "up", "down", "length", "dispersion", "n", "first", "dx", "channel_of",
+                   "openings", "boundary_nodes")),
+            tuple((b.cells, *(_frozen(getattr(b, name)) for name in
+                             ("face_a", "face_b", "bank_cell", "bank_node"))) for b in net.basins))
+
+
+def _land_configuration(g: Grid, land: str, own: tuple, units: list, law,
+                        scheme: str, variance: bool, concentration_unit: str) -> tuple:
+    from fdmr_plugins.transport.land import SaltBalance, SoilStore
+
+    return (("law", (land, tuple(sorted(set(own))))), ("concentration_unit", concentration_unit),
+            ("timestep", float(g.dt)), ("scheme", scheme), ("variance", variance),
+            ("grid", (_network_configuration(g.net),
+                      tuple((name, _frozen(getattr(g, name))) for name in
+                            ("node_ids", "channel_ids", "pool_names", "qext_names", "qext_at", "qext_pool")))),
+            ("land units", _frozen(units)),
+            ("window seconds", law.window_s if isinstance(law, SaltBalance) else None),
+            ("store volumes", _frozen(law.w) if isinstance(law, SoilStore) else ()),
+            ("source rates", _frozen(law.source) if isinstance(law, SoilStore) else ()))
+
+
+def _restore_land(start: Transport, configuration: tuple, g: Grid, first: int, expected):
+    from fdmr_plugins.transport.land import Restart, SaltBalance, SoilStore
+
+    saved = getattr(start, "_land_restart", None)
+    if saved is None:
+        raise ValueError("a legacy transport snapshot supports only prescribed land; "
+                         "stateful land needs a complete land restart from qual_driver.run")
+    if not isinstance(saved, Restart) or saved.version != 1:
+        raise ValueError("unsupported land restart version or payload")
+    if saved.configuration != configuration:
+        old = dict(saved.configuration)
+        changed = [name for name, value in configuration if old.get(name) != value]
+        raise ValueError(f"incompatible land restart configuration: {', '.join(changed) or 'schema'}")
+    if saved.at != g.t0 + first * g.dt or not np.isfinite(saved.origin) or saved.origin > saved.at:
+        raise ValueError("incompatible land restart time: start must be at the first water record")
+    if _network_configuration(start.net) != _network_configuration(g.net):
+        raise ValueError("incompatible land restart transport grid; remapping needs an explicit state transfer")
+    if start.scheme != dict(configuration)["scheme"] or start.variance != dict(configuration)["variance"]:
+        raise ValueError("incompatible land restart transport scheme/variance")
+    # Python transport snapshots include channel, node, pool and flooded-cell arrays.
+    # Check their support too: equal-sized but reordered physical IDs were checked above.
+    arrays = [(start.v, g.net.cells), (start.c, g.net.cells), (start.cn, g.net.nodes),
+              (start.vp, g.net.pools), (start.cp, g.net.pools)]
+    if len(start.vb) != len(g.net.basins) or len(start.cb) != len(g.net.basins):
+        raise ValueError("invalid land restart flooded-cell support")
+    arrays.extend((a, b.cells) for values in (start.vb, start.cb) for a, b in zip(values, g.net.basins))
+    if any(np.shape(a) != (n,) or not np.isfinite(a).all() or (np.asarray(a) < 0).any() for a, n in arrays):
+        raise ValueError("invalid land restart transport inventory")
+    if not np.isfinite([start.inn, start.out, start.added]).all():
+        raise ValueError("invalid land restart transport counters")
+    if type(saved.model) is not type(expected):
+        raise ValueError("incompatible land restart model")
+    if isinstance(saved.model, SaltBalance):
+        saved.model.validate(len(expected.taken), float(g.dt), saved.at - saved.origin)
+    elif isinstance(saved.model, SoilStore):
+        saved.model.validate(expected)
+        if saved.model.s is None and saved.at != saved.origin:
+            raise ValueError("invalid land restart: missing soil salt inventory after advancing")
+    return saved
+
+
 def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, conc0: float = 0.0,
         scheme: str = "tvd-van-leer", every: int = 3, progress=None, land: str = "prescribed",
         stores: dict[int, float] | None = None, drains: list | None = None,
         sources: dict[int, float] | None = None, store_start: dict[int, float] | None = None,
         fields: list | None = None, variance: bool = False, tally=None, start: Transport | None = None,
-        assimilate=None):
+        assimilate=None, concentration_unit: str = "uS/cm"):
     """Carry the substance from record `first` to `last` of `water`, a
     tidefile (HYDRO's or our solver's) or our solver's own water
     (`fdmr_plugins.transport.state.State`, with `solver_grid`), sampling each
@@ -295,21 +368,29 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
     (channels, 2), external flows m3/s), to count where the substance went
     (`history.Fluxes`, #169). `start`: a block to carry on from at record
     `first` in place of a new one (`fdmr_plugins.transport.assimilate.snapshot`
-    of a run before, say: a forecast from a past moment); only with the
-    "prescribed" land, whose drains carry no state of their own.
+    of a run before, say: a forecast from a past moment). Stateful land
+    requires the attached land restart made by this driver: its law, units,
+    geometry, timestep, source rates, scheme and concentration unit must match,
+    and its time must be record `first`. Legacy blocks remain supported for
+    "prescribed" land. `store_start` initializes a new run only; it cannot
+    replace a checkpoint's inventory. `concentration_unit` names the unit of
+    all concentrations and land source rates (unit x m3/s); default "uS/cm"
+    for QUAL EC. Callers transporting another quantity must name it explicitly.
     `assimilate`: called after each record's step, and its tally, as
     assimilate(record, block), before the record is sampled
     (`fdmr_plugins.transport.assimilate.Assimilation`, #192); what its
     analyses add is counted apart in the mass check (`assimilated`). Returns
     (record numbers sampled, (samples, stations) concentrations, the block, a
     mass check)."""
-    from fdmr_plugins.transport.land import SaltBalance, SoilStore, parse_law
+    from fdmr_plugins.transport.land import Restart, SaltBalance, SoilStore, parse_law
 
     land, own = parse_law(land)
     if own and sources is None:
         raise ValueError("the land's own salt needs each land unit's sources (fdmr_plugins.transport.land.load_sources)")
-    if start is not None and land != "prescribed":
-        raise ValueError("a run carried on from a block before needs the prescribed land: the drains' laws keep state of their own")
+    if start is not None and land != "prescribed" and store_start is not None:
+        raise ValueError("store_start cannot replace a land restart's saved inventory")
+    if start is not None and land == "prescribed" and getattr(start, "_land_restart", None) is not None:
+        raise ValueError("incompatible land restart law: cannot discard stateful land for prescribed drains")
     if land == "soil-store" and not stores:
         raise ValueError("the soil-store law needs each land unit's store (the region's land.toml and land_units.json)")
     net = g.net
@@ -323,6 +404,23 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
         law = SoilStore(np.array([stores[int(number[u[1]])] for u in units]), float(g.dt), add, c0) if units else None
     else:
         law = SaltBalance(len(units), float(g.dt)) if units else None
+    restart = None
+    if land != "prescribed":
+        if first < 0 or last < first:
+            raise ValueError("stateful land needs an ordered nonnegative water-record interval")
+        if not isinstance(concentration_unit, str) or not concentration_unit.strip() or not np.isfinite(g.dt) or g.dt <= 0:
+            raise ValueError("stateful land needs a named concentration unit and a positive finite timestep")
+        configuration = _land_configuration(g, land, own, units, law, scheme, variance, concentration_unit)
+        if start is not None:
+            restart = _restore_land(start, configuration, g, first, law)
+            law = restart.model
+        else:
+            if isinstance(law, SoilStore):
+                law.validate(law)
+            restart = Restart(1, g.t0 + first * g.dt, g.t0 + first * g.dt, configuration, law)
+    land_start = float(law.s.sum()) if isinstance(law, SoilStore) and law.s is not None else None
+    land_counts = (np.array([law.taken.sum(), law.returned.sum(), law.added.sum()])
+                   if isinstance(law, SoilStore) else None)
     u_node = np.array([u[0] for u in units], dtype=int)
     u_drain = np.array([u[1] for u in units], dtype=int)
     nq = len(g.qext_names)
@@ -348,6 +446,22 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
                            basin_volume=[bv[0] for bv, _ in bas0])
         else:
             tr = start
+            if restart is not None:
+                from fdmr_plugins.transport.state import State
+
+                if isinstance(water, State) and water.t0 != g.t0:
+                    raise ValueError("incompatible land restart water time origin")
+                _, v0, pv0, _, _, bas0 = read(first, first + 1)
+                cv = np.bincount(net.channel_of, tr.v, len(net.n))
+                volumes = [(cv, v0[0]), (tr.vp, pv0[0])]
+                if len(bas0) != len(tr.vb):
+                    raise ValueError("incompatible land restart flooded water support")
+                volumes.extend((v, bv[0]) for v, (bv, _) in zip(tr.vb, bas0))
+                if any(np.shape(a) != np.shape(b) or not np.allclose(a, b, rtol=1e-12, atol=1e-8)
+                       for a, b in volumes):
+                    raise ValueError("incompatible land restart water inventory at first record")
+        if restart is not None:
+            tr._land_restart = restart
         m_start, inn0, out0, added0 = tr.mass(), tr.inn, tr.out, tr.added
         rec, out = [], []
         k = first + 1
@@ -360,6 +474,9 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
                 if law is not None:
                     taken = -(take @ qx[i])
                     cr = cr.copy()
+                    if isinstance(law, SoilStore) and land_start is None:
+                        law.initialize(cr[u_drain])
+                        land_start = float(law.s.sum())
                     cr[u_drain] = law.conc(cr[u_drain], taken, tr.cn[u_node], qx[i, u_drain])
                 qn, qp = qx[i, ~g.qext_pool], qx[i, g.qext_pool]
                 cn, cp = cr[~g.qext_pool], cr[g.qext_pool]
@@ -378,6 +495,8 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
                           basin_volume=[bv[i] for bv, _ in bas] or None,
                           basin_flow=[bf[i] for _, bf in bas] or None)
                 tr.step(w)
+                if restart is not None:
+                    restart.at = g.t0 + r * g.dt  # snapshot callbacks see channel and land at the same instant
                 if tally is not None:
                     tally(r, tr, fl[i], qx[i])
                 if assimilate is not None:
@@ -403,11 +522,15 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
         check.update({"mixing_scheme": float(tr.mix_scheme.sum()), "mixing_dispersion": float(tr.mix_dispersion.sum()),
                       "mixing_junctions": float(tr.mix_junction.sum())})
     if isinstance(law, SoilStore):
-        check.update({"land_units": len(units), "land_salt_taken": float(law.taken.sum()),
-                      "land_salt_returned": float(law.returned.sum()), "land_salt_held_end": float(law.s.sum()),
-                      "land_salt_added": float(law.added.sum()),
+        taken, returned, own_added = np.array([law.taken.sum(), law.returned.sum(), law.added.sum()]) - land_counts
+        held = float(law.s.sum()) if law.s is not None else None
+        check.update({"land_units": len(units), "land_salt_taken": float(taken),
+                      "land_salt_returned": float(returned), "land_salt_held_start": land_start,
+                      "land_salt_held_end": held, "land_salt_added": float(own_added),
+                      "land_salt_unaccounted": None if held is None else float(held - land_start - taken + returned - own_added),
                       # each store's concentration at the end, by node: a next pass's start (#191)
-                      "land_store_end": {int(number[j]): float(s / w) for (_, j, _), s, w in zip(units, law.s, law.w)}})
+                      "land_store_end": {} if law.s is None else
+                      {int(number[j]): float(s / w) for (_, j, _), s, w in zip(units, law.s, law.w)}})
     return np.array(rec), np.array(out), tr, check
 
 

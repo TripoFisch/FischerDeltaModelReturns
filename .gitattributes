@@ -6,3 +6,5 @@ tools/validation/river_budget/inputs/tributary_measurements.json -text whitespac
 tools/validation/gefs_weather/inputs/** -text
 tools/validation/gefs_weather/*.json -text
 tools/validation/storm_runoff/results/*.json -text whitespace=cr-at-eol
+# Preserve the exact pre-experiment declaration bytes recorded on compute.
+tools/validation/river_hydrograph/persistent_plan.json -text whitespace=cr-at-eol

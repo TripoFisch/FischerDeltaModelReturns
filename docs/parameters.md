@@ -2033,9 +2033,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/transport/assimilate.py:73](../python/fdmr_plugins/transport/assimilate.py#L73) | `WINDOW_H` | `25.0` | h: a tidal day, over which gauge and model are compared |
 | [python/fdmr_plugins/transport/assimilate.py:74](../python/fdmr_plugins/transport/assimilate.py#L74) | `MIN_SHARE` | `0.5` | the least share of the window's readings a gauge needs |
 | [python/fdmr_plugins/transport/assimilate.py:76](../python/fdmr_plugins/transport/assimilate.py#L76) | `CUTOFF` | `3.0` | correlation lengths beyond which nothing changes (exp(-3), 5%) |
-| [python/fdmr_plugins/transport/land.py:57](../python/fdmr_plugins/transport/land.py#L57) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
-| [python/fdmr_plugins/transport/land.py:134](../python/fdmr_plugins/transport/land.py#L134) | `ACRE_M2` | `4046.8564224` |  |
-| [python/fdmr_plugins/transport/land.py:135](../python/fdmr_plugins/transport/land.py#L135) | `YEAR_S` | `365.25 * 86_400.0` |  |
+| [python/fdmr_plugins/transport/land.py:58](../python/fdmr_plugins/transport/land.py#L58) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
+| [python/fdmr_plugins/transport/land.py:196](../python/fdmr_plugins/transport/land.py#L196) | `ACRE_M2` | `4046.8564224` |  |
+| [python/fdmr_plugins/transport/land.py:197](../python/fdmr_plugins/transport/land.py#L197) | `YEAR_S` | `365.25 * 86_400.0` |  |
 | [python/fdmr_plugins/transport/reach.py:38](../python/fdmr_plugins/transport/reach.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/transport/state.py:71](../python/fdmr_plugins/transport/state.py#L71) | `CHUNK` | `4096` | records blended at a time, so no whole-run temporaries are made |
 | [python/fdmr_adapters/cdec.py:32](../python/fdmr_adapters/cdec.py#L32) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |
@@ -2095,8 +2095,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-compute/src/lib.rs:32](../crates/fdmr-compute/src/lib.rs#L32) | `MAX_DT` | `60.0` | Largest time step the engine takes, s. |
 | [crates/fdmr-compute/src/mesh/mod.rs:42](../crates/fdmr-compute/src/mesh/mod.rs#L42) | `MIN_DEPTH` | `0.1` | Water shallower than this, m, does not move parcels (dry or drying). |
 | [crates/fdmr-compute/src/network/pools.rs:98](../crates/fdmr-compute/src/network/pools.rs#L98) | `M_PER_DEG` | `111_195.0` | Metres per degree of latitude (mean Earth radius 6371 km). |
-| [crates/fdmr-compute/src/region.rs:62](../crates/fdmr-compute/src/region.rs#L62) | `EXCHANGE_S` | `300.0` | Reaches pass parcels to each other this often, s of model time. A parcel handed back waits at most this long at the join. |
-| [crates/fdmr-compute/src/region.rs:69](../crates/fdmr-compute/src/region.rs#L69) | `JOIN_NEAR_M` | `5000.0` | may enter it, m: the meshes meet node for node along their line, so only at its ends, where each draws its own coastline, is the crossing point off the other mesh (by up to a cell of the coarser one, under 4 km where a 3.9 km coastal grid meets a bay mesh). |
+| [crates/fdmr-compute/src/region.rs:66](../crates/fdmr-compute/src/region.rs#L66) | `EXCHANGE_S` | `300.0` | Reaches pass parcels to each other this often, s of model time. A parcel handed back waits at most this long at the join. |
+| [crates/fdmr-compute/src/region.rs:73](../crates/fdmr-compute/src/region.rs#L73) | `JOIN_NEAR_M` | `5000.0` | may enter it, m: the meshes meet node for node along their line, so only at its ends, where each draws its own coastline, is the crossing point off the other mesh (by up to a cell of the coarser one, under 4 km where a 3.9 km coastal grid meets a bay mesh). |
 | [crates/fdmr-format/src/lib.rs:11](../crates/fdmr-format/src/lib.rs#L11) | `VERSION_MAJOR` | `1` |  |
 | [crates/fdmr-format/src/lib.rs:12](../crates/fdmr-format/src/lib.rs#L12) | `VERSION_MINOR` | `0` |  |
 | [crates/fdmr-math/src/dispersion.rs:50](../crates/fdmr-math/src/dispersion.rs#L50) | `ELDER_LATERAL` | `0.23` | Elder's lateral mixing coefficient as Fischer adopts it for rivers, ε = 0.23 d u* (Fischer 1966, [fischer1966](references.md#fischer1966), section II-F, eq. 23). |

@@ -25,6 +25,10 @@
 //! to a join with nowhere to go is kept on the books as lost at the join,
 //! never dropped. Mass passed from one reach to another is counted as released
 //! once, in the reach it was first released into.
+//! Sediment-bound material keeps its phase between supported networks. A mesh
+//! cannot yet transport that phase: its mass is censored as `unsupported_at_join`,
+//! never relabelled dissolved. Such a run is incomplete, not a valid bound-tracer
+//! forecast; callers must check `RegionBalance::transport_complete`.
 //!
 //! A parcel that has left a reach (handed on, out to sea, pumped out) is let
 //! go of there after each exchange (#188): what it carried is on the books
@@ -44,7 +48,7 @@ use fdmr_math::fate::{self, Part, Weathering, BANK_TYPES};
 
 use crate::backtrace::{Arrival, Source};
 use crate::mesh::{MeshFate, MeshTracer};
-use crate::network::{NetRelease, NetworkTracer, Place, Via};
+use crate::network::{HandoffError, NetRelease, NetworkTracer, Place, Via};
 use crate::RiverTracer;
 
 /// A reach the region steps and its maker reads.
@@ -156,6 +160,10 @@ pub struct RegionBalance {
     pub on_bed: f64,
     /// Handed to a join with nowhere to go.
     pub lost_at_join: f64,
+    /// Censored at an unsupported phase transfer, kg. Not physically removed,
+    /// not counted as dissolved or lost at a geometric join, and not advanced
+    /// after this point. Any positive value makes the transport incomplete.
+    pub unsupported_at_join: f64,
     /// Evaporated (an oil).
     pub to_air: f64,
     /// Of `in_water`, what floats (an oil's slick).
@@ -188,11 +196,19 @@ impl RegionBalance {
             + self.canal_exported
             + self.on_bed
             + self.lost_at_join
+            + self.unsupported_at_join
             + self.to_air
             + self.ashore.iter().sum::<f64>()
             + self.uptake
             + self.buried
             + self.recovered
+    }
+
+    /// Whether all joins represented the transferred material. This only
+    /// checks handoff completeness; it is not a forecast-skill certification.
+    #[must_use]
+    pub fn transport_complete(&self) -> bool {
+        self.unsupported_at_join == 0.0 && self.lost_at_join == 0.0
     }
 }
 
@@ -206,6 +222,7 @@ pub struct Region {
     /// off the total once.
     handed_in: f64,
     lost_at_join: f64,
+    unsupported_at_join: f64,
     /// Skimmers at work from this time, s, recovering this much, kg/s (`set_skimming`).
     skim_from: f64,
     skim_capacity: f64,
@@ -317,6 +334,8 @@ impl Region {
     }
 
     /// Run every reach on to `to` together, passing parcels across every join.
+    /// Inspect `balance().transport_complete()` before using the result:
+    /// unsupported phase transfers are censored, not silently approximated.
     pub fn step_to(&mut self, to: f64) {
         let mut now = self.time();
         while now < to {
@@ -339,7 +358,7 @@ impl Region {
                     n.take_handed()
                 };
                 for h in handed {
-                    self.receive_from_network(i, h.via, h.t, h.mass, &h.weathering);
+                    self.receive_from_network(i, h.via, h.t, h.mass, &h.weathering, h.bound);
                 }
             }
             // Meshes on, then back into the networks at the nearest crossing.
@@ -395,7 +414,7 @@ impl Region {
                     (n.take_handed(), n.take_came_from())
                 };
                 for h in handed {
-                    self.receive_from_network(i, h.via, h.t, h.mass, &h.weathering);
+                    self.receive_from_network(i, h.via, h.t, h.mass, &h.weathering, h.bound);
                 }
                 for a in came {
                     self.network_source(i, a);
@@ -563,26 +582,50 @@ impl Region {
         }
     }
 
-    fn receive_from_network(&mut self, net: usize, via: Via, t: f64, mass: f64, hl: &Weathering) {
+    fn record_network_handoff(&mut self, received: Result<(), HandoffError>, mass: f64) {
+        match received {
+            Ok(()) => self.handed_in += mass,
+            Err(HandoffError::NoEntry) => self.lost_at_join += mass,
+            Err(HandoffError::UnsupportedBoundTransport) => self.unsupported_at_join += mass,
+        }
+    }
+
+    fn receive_from_network(
+        &mut self,
+        net: usize,
+        via: Via,
+        t: f64,
+        mass: f64,
+        hl: &Weathering,
+        bound: bool,
+    ) {
         if let Via::Outlet(k) = via {
             match self.networks[net].outlets.get(k).copied().flatten() {
                 Some((to, node)) => {
-                    self.networks[to]
+                    let received = self.networks[to]
                         .tracer
                         .borrow_mut()
-                        .take_parcel(node, mass, *hl);
-                    self.handed_in += mass;
+                        .take_parcel_in_phase(node, mass, *hl, bound);
+                    self.record_network_handoff(received, mass);
                 }
                 None => self.lost_at_join += mass,
             }
             return;
         }
-        let taken = self.crossing_out(net, via).is_some_and(|c| {
-            self.meshes[c.mesh]
-                .tracer
-                .borrow_mut()
-                .take_parcel(c.x, c.y, mass, t, *hl)
-        });
+        let Some(c) = self.crossing_out(net, via) else {
+            self.lost_at_join += mass;
+            return;
+        };
+        // Mesh transport has no sediment-bound phase. Keep this mass censored
+        // and visible in the region ledger instead of creating a dissolved parcel.
+        if bound {
+            self.unsupported_at_join += mass;
+            return;
+        }
+        let taken = self.meshes[c.mesh]
+            .tracer
+            .borrow_mut()
+            .take_parcel(c.x, c.y, mass, t, *hl);
         if taken {
             self.handed_in += mass;
         } else {
@@ -620,12 +663,14 @@ impl Region {
             self.lost_at_join += mass;
             return;
         };
-        let mut n = self.networks[net].tracer.borrow_mut();
-        match at {
-            Entry::Cut(k) => n.take_parcel_at_cut(k, mass, *hl),
-            Entry::Junction(j) => n.take_parcel(j, mass, *hl),
-        }
-        self.handed_in += mass;
+        let received = {
+            let mut n = self.networks[net].tracer.borrow_mut();
+            match at {
+                Entry::Cut(k) => n.take_parcel_at_cut_in_phase(k, mass, *hl, false),
+                Entry::Junction(j) => n.take_parcel_in_phase(j, mass, *hl, false),
+            }
+        };
+        self.record_network_handoff(received, mass);
     }
 
     /// What crossed from one mesh into mesh `to` at (x, y), at time t: there,
@@ -754,6 +799,7 @@ impl Region {
         let mut b = RegionBalance {
             released: -self.handed_in,
             lost_at_join: self.lost_at_join,
+            unsupported_at_join: self.unsupported_at_join,
             ..RegionBalance::default()
         };
         for (e, end) in &self.rivers {
@@ -1436,6 +1482,141 @@ mod tests {
             "{bal:?}"
         );
         assert!(close(bal.accounted(), bal.released), "{bal:?}");
+    }
+
+    /// A 1 km channel, 1 m deep, whose outlet can feed another reach.
+    /// Negligible settling isolates phase preservation from stochastic settling.
+    fn sediment_network(seed: u64) -> NetworkTracer {
+        let mut n = network(
+            Topology {
+                up: vec![0],
+                down: vec![1],
+                length: vec![1000.0],
+                nodes: 2,
+                sea: vec![],
+                pools: 0,
+                link_pool: vec![],
+                link_node: vec![],
+            },
+            &[10.0],
+            seed,
+        );
+        n.set_widths(&[10.0]);
+        n.set_settling(1e-20);
+        n.load_quality(&file(
+            "net",
+            1,
+            900,
+            400,
+            1,
+            vec![
+                ("ssc", vec![100.0; 400]),
+                ("bed_mud", vec![1.0; 400]),
+                ("erosion", vec![0.0; 400]),
+            ],
+        ))
+        .unwrap();
+        n.load_nodes(&file(
+            "net",
+            1,
+            900,
+            400,
+            2,
+            vec![
+                ("export", held(&[0.0, 10.0], 400)),
+                ("withdrawal", held(&[0.0, 0.0], 400)),
+                ("volume", held(&[f32::NAN; 2], 400)),
+            ],
+        ))
+        .unwrap();
+        n.set_outlets(&[1]);
+        n
+    }
+
+    fn half_bound_release(n: &mut NetworkTracer) {
+        let share = n.add_bound_release(
+            NetRelease {
+                at: Place::Channel(0, 10.0),
+                start: 0.0,
+                duration: 0.0,
+                mass: 10.0,
+                weathering: Weathering::default(),
+                parcels: 40,
+            },
+            1e4,
+        );
+        assert_eq!(share, 0.5);
+    }
+
+    #[test]
+    fn repeated_network_handoffs_preserve_bound_and_dissolved_mass() {
+        let a = shared(sediment_network(31));
+        let b = shared(sediment_network(32));
+        half_bound_release(&mut a.borrow_mut());
+        let mut region = Region::new();
+        let ai = region.add_network(a.clone(), false);
+        let bi = region.add_network(b.clone(), false);
+        region.set_outlet(ai, 0, bi, 0);
+        region.set_outlet(bi, 0, ai, 0);
+        for k in 1..=20 {
+            region.step_to(f64::from(k) * 600.0);
+            let bal = region.balance();
+            assert!(
+                close(bal.released, 10.0) && close(bal.accounted(), 10.0),
+                "{bal:?}"
+            );
+            assert!(bal.transport_complete(), "{bal:?}");
+            assert!(close(region.in_water_part(Part::Carrier), 10.0));
+            assert!(close(region.in_water_part(Part::Dissolved), 5.0));
+            assert!(region.records() <= 40);
+        }
+        assert!(a.borrow().balance().handed_on > 30.0);
+        assert!(b.borrow().balance().handed_on > 30.0);
+    }
+
+    #[test]
+    fn unsupported_bound_material_is_censored_once_at_the_mesh_join() {
+        let n = shared(sediment_network(33));
+        n.borrow_mut().set_cuts(&[(0, 0.5, true)]);
+        half_bound_release(&mut n.borrow_mut());
+        let m = shared(bay(0.1));
+        let mut region = Region::new();
+        let ni = region.add_network(n, false);
+        let mi = region.add_mesh(m.clone());
+        region.set_cut_out(ni, 0, mi, 0.1, 100.0);
+        for end in [2000.0, 20_000.0] {
+            region.step_to(end);
+            let bal = region.balance();
+            assert!(
+                close(bal.released, 10.0) && close(bal.accounted(), 10.0),
+                "{bal:?}"
+            );
+            assert!(close(bal.unsupported_at_join, 5.0), "{bal:?}");
+            assert_eq!(bal.lost_at_join, 0.0);
+            assert!(!bal.transport_complete());
+            assert!(close(m.borrow().balance().released, 5.0));
+        }
+    }
+
+    #[test]
+    fn missing_receiver_sediment_inputs_are_censored_without_relabelling() {
+        let a = shared(sediment_network(34));
+        let b = shared(canal());
+        half_bound_release(&mut a.borrow_mut());
+        let mut region = Region::new();
+        let ai = region.add_network(a, false);
+        let bi = region.add_network(b.clone(), false);
+        region.set_outlet(ai, 0, bi, 0);
+        region.step_to(5000.0);
+        let bal = region.balance();
+        assert!(
+            close(bal.released, 10.0) && close(bal.accounted(), 10.0),
+            "{bal:?}"
+        );
+        assert!(close(bal.unsupported_at_join, 5.0), "{bal:?}");
+        assert_eq!(bal.lost_at_join, 0.0);
+        assert!(!bal.transport_complete());
+        assert!(close(b.borrow().balance().released, 5.0));
     }
 
     #[test]

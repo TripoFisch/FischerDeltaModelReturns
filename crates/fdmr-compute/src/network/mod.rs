@@ -160,13 +160,24 @@ pub struct NetBalance {
 }
 
 /// A parcel passed to another reach: where (`via`), at time `t` (s), with
-/// its mass (kg) and weathering.
+/// its mass (kg), weathering and suspended phase. Bed material cannot cross a
+/// join until it has actually resuspended.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Handed {
     pub via: Via,
     pub t: f64,
     pub mass: f64,
     pub weathering: Weathering,
+    /// Attached to suspended sediment, rather than dissolved in the water.
+    pub bound: bool,
+}
+
+/// Why a parcel could not be taken into another network.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HandoffError {
+    NoEntry,
+    /// Sediment transport inputs are unavailable at the receiving network.
+    UnsupportedBoundTransport,
 }
 
 /// The quality fields in every channel at one moment, for the rates along
@@ -773,6 +784,11 @@ impl NetworkTracer {
                             break 'moved p.place;
                         }
                     }
+                    // Missing sediment inputs cannot resuspend bed material.
+                    // It stays on the bed until a supported scour step lifts it.
+                    if p.on_bed {
+                        break 'moved p.place;
+                    }
                     // A floating parcel meets its channel's banks by lateral mixing
                     // and strands there at its bank type's share of meetings; a
                     // stranded one is taken back by the water at the type's
@@ -823,6 +839,7 @@ impl NetworkTracer {
                                     t: self.time + dt,
                                     mass,
                                     weathering: p.weathering,
+                                    bound: p.bound,
                                 });
                             }
                         }
@@ -1620,6 +1637,59 @@ mod tests {
             (b.on_bed / (b.on_bed + b.in_water) - 0.5).abs() < 0.08,
             "{b:?}"
         );
+    }
+
+    #[test]
+    fn a_bound_handoff_keeps_its_phase_at_a_cut() {
+        let mut t = with_sediment(100.0, 1.0, 0.0, 1e-20);
+        t.set_cuts(&[(0, 0.5, true)]);
+        let w = Weathering::default().released_at(-12.0);
+        t.take_parcel_at_cut_in_phase(0, 2.0, w, true).unwrap();
+        assert_eq!(t.in_water_part(Part::Carrier), 2.0);
+        assert_eq!(t.in_water_part(Part::Dissolved), 0.0);
+        t.step_to(60.0);
+        let handed = t.take_handed();
+        assert_eq!(handed.len(), 1);
+        assert!(handed[0].bound);
+        assert_eq!(handed[0].mass, 2.0);
+        assert_eq!(handed[0].weathering.origin, Some(-12.0));
+    }
+
+    #[test]
+    fn unsupported_bound_handoffs_do_not_mutate_the_receiver() {
+        let mut t = split();
+        t.set_cuts(&[(0, 0.5, true)]);
+        let before = t.balance();
+        assert_eq!(
+            t.take_parcel_in_phase(0, 2.0, Weathering::default(), true),
+            Err(HandoffError::UnsupportedBoundTransport)
+        );
+        assert_eq!(
+            t.take_parcel_at_cut_in_phase(0, 2.0, Weathering::default(), true),
+            Err(HandoffError::UnsupportedBoundTransport)
+        );
+        assert_eq!(t.balance(), before);
+        assert!(t.parcels.is_empty());
+        // Dissolved transport still works without a sediment model.
+        t.take_parcel_in_phase(0, 2.0, Weathering::default(), false)
+            .unwrap();
+        assert_eq!(t.in_water_part(Part::Dissolved), 2.0);
+    }
+
+    #[test]
+    fn bed_material_cannot_cross_a_join_when_scour_inputs_are_missing() {
+        let mut t = split();
+        t.set_handoff(&[1, 2]);
+        t.take_parcel(0, 2.0, Weathering::default());
+        // A previously settled parcel, after sediment inputs become unavailable.
+        t.parcels[0].bound = true;
+        t.parcels[0].on_bed = true;
+        let place = t.parcels[0].place;
+        t.step_to(20_000.0);
+        assert_eq!(t.parcels[0].place, place);
+        assert_eq!(t.balance().on_bed, 2.0);
+        assert_eq!(t.balance().in_water, 0.0);
+        assert_eq!(t.take_handed().len(), 0);
     }
 
     /// Channel 0 (junction 0 to 1, 1000 m) and a pool of `area` m² linked to

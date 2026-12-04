@@ -197,12 +197,15 @@ def apply(tr: Transport, inc: tuple[np.ndarray, np.ndarray, np.ndarray], space: 
 
 def snapshot(tr: Transport) -> Transport:
     """A copy of the block's state to carry on from (a forecast from a past
-    moment, say), sharing its network."""
+    moment, say), sharing its network. Driver-owned land state, when present,
+    is copied with its accumulators and clock; branches cannot share it."""
     out = copy.copy(tr)
     for name in ("v", "c", "vp", "cp", "cn", "mix_scheme", "mix_dispersion", "mix_junction"):
         setattr(out, name, getattr(tr, name).copy())
     for name in ("vb", "cb"):
         setattr(out, name, [values.copy() for values in getattr(tr, name)])
+    if getattr(tr, "_land_restart", None) is not None:
+        out._land_restart = tr._land_restart.copy()
     return out
 
 

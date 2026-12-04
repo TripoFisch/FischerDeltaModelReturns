@@ -583,7 +583,9 @@ impl MeshTracer {
         true
     }
 
-    /// Take in one parcel handed over from another reach, at a point on this mesh.
+    /// Take in one unbound parcel handed over from another reach, at a point on this mesh.
+    /// Meshes have no sediment-bound transport; `Region` censors that unsupported
+    /// phase before calling this method, rather than relabelling it dissolved.
     /// Returns false if the point is not on the mesh.
     pub fn take_parcel(
         &mut self,

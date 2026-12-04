@@ -87,20 +87,27 @@ impl NetworkTracer {
         ))
     }
 
-    /// Take in a parcel coming back from another reach through cut `k`, now.
+    /// Take in a dissolved parcel coming back through cut `k`, now.
     pub fn take_parcel_at_cut(&mut self, k: usize, mass: f64, weathering: Weathering) {
-        if let Some(place) = self.at_cut(k) {
-            self.balance.released += mass;
-            self.parcels.push(Parcel {
-                place,
-                mass,
-                born: self.time - 1e-6,
-                weathering: weathering.released_at(self.time),
-                bound: false,
-                on_bed: false,
-                ashore: false,
-            });
-        }
+        let _ = self.take_parcel_at_cut_in_phase(k, mass, weathering, false);
+    }
+
+    /// Take a dissolved or suspended sediment-bound parcel through a cut.
+    /// Rejection leaves the receiving network and its mass ledger unchanged.
+    ///
+    /// # Errors
+    /// Returns an error if the cut has no entry or bound transport is unsupported.
+    pub fn take_parcel_at_cut_in_phase(
+        &mut self,
+        k: usize,
+        mass: f64,
+        weathering: Weathering,
+        bound: bool,
+    ) -> Result<(), HandoffError> {
+        let place = self.at_cut(k).ok_or(HandoffError::NoEntry)?;
+        self.check_handoff_phase(bound)?;
+        self.take_parcel_in_place(place, mass, &weathering, bound);
+        Ok(())
     }
 
     /// Take in a flow particle from another reach through cut `k`, in place of
@@ -123,19 +130,57 @@ impl NetworkTracer {
     /// leaving that way, into any of them, evenly), at the junction's end.
     /// It counts as released at once, and moves from the next step.
     pub fn take_parcel(&mut self, node: usize, mass: f64, weathering: Weathering) {
-        if let Some(place) = self.entry(node) {
-            self.balance.released += mass;
-            self.parcels.push(Parcel {
-                place,
-                mass,
-                // Just before now: in the water now, and not counted again by the step.
-                born: self.time - 1e-6,
-                weathering: weathering.released_at(self.time),
-                bound: false,
-                on_bed: false,
-                ashore: false,
-            });
+        let _ = self.take_parcel_in_phase(node, mass, weathering, false);
+    }
+
+    /// Take a dissolved or suspended sediment-bound parcel at a junction.
+    /// The phase is kept; settling requires the receiver's sediment inputs.
+    ///
+    /// # Errors
+    /// Returns an error if the node has no entry or bound transport is unsupported.
+    pub fn take_parcel_in_phase(
+        &mut self,
+        node: usize,
+        mass: f64,
+        weathering: Weathering,
+        bound: bool,
+    ) -> Result<(), HandoffError> {
+        self.check_handoff_phase(bound)?;
+        let place = self.entry(node).ok_or(HandoffError::NoEntry)?;
+        self.take_parcel_in_place(place, mass, &weathering, bound);
+        Ok(())
+    }
+
+    fn check_handoff_phase(&self, bound: bool) -> Result<(), HandoffError> {
+        if bound
+            && self
+                .conditions(self.time)
+                .and_then(|now| self.sediment_now(self.time, &now))
+                .is_none()
+        {
+            return Err(HandoffError::UnsupportedBoundTransport);
         }
+        Ok(())
+    }
+
+    fn take_parcel_in_place(
+        &mut self,
+        place: Place,
+        mass: f64,
+        weathering: &Weathering,
+        bound: bool,
+    ) {
+        self.balance.released += mass;
+        self.parcels.push(Parcel {
+            place,
+            mass,
+            // Just before now: in the water now, and not counted again by the step.
+            born: self.time - 1e-6,
+            weathering: weathering.released_at(self.time),
+            bound,
+            on_bed: false,
+            ashore: false,
+        });
     }
 
     /// Take in a flow particle arriving from another reach at junction `node`,
