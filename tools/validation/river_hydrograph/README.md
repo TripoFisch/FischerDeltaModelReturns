@@ -1,5 +1,11 @@
 # The full river spill hydrograph
 
+The separate [full field-curve comparison](FIELD_CURVES.md) now retains
+early, late and unarrived mass against nine Maryland tracer releases,
+tests independent bridge-velocity proxies, and records source-verified
+Willamette and historical Mossdale targets. The Sacramento publication
+experiment below remains unchanged; numerical recovery is not field validation.
+
 `run.py` runs `fdmr_compute::river::RiverTracer`, the browser's actual river
 engine, through changing daily published fields. The Python `RiverParcels`
 binding exposes the timestamp and mass of every parcel that leaves the river.

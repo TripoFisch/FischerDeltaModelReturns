@@ -220,16 +220,39 @@ alternate is retained, its actual default counterpart is retained at the same
 issue, so independently started recording schedules cannot stay disjoint.
 Existing published predictions remain immutable. Observation conversions
 have separate point identities when their calibration changes.
+The first issue after a code, region or calibration fingerprint changes is
+retained even inside the usual six-hour sampling interval, so a new version's
+first hours are not absent from the contest.
 
 Persistence uses the most recent reading through the nominal issue, up to
 six hours old. Eligible tidal quantities also have a fit of M2, S2, K1 and O1
 over up to 30 days leading into the issue. A second tidal comparator holds
 the residual at the latest reading up to six hours old. This reading is held
 out of the harmonic fit. Baselines use the earlier recording time if it
-precedes the nominal issue. The store replaces readings and fetch times when
-it receives revisions, so the report uses the latest stored observation for
-each timestamp. The baseline history is constrained by measurement times,
-and its availability and values as originally issued cannot be reconstructed.
+precedes the nominal issue. New live issues freeze the persistence value,
+harmonic coefficients, frequencies and residual before publication, along
+with a compressed, hashed history containing measurement and fetch times.
+Measurement timestamps cannot exceed that origin; fetch times cannot exceed
+capture. A delayed publication may capture data after its nominal issue, so
+both times remain explicit. Failed attempts retain their own snapshots;
+published snapshots are immutable.
+
+Verification uses the latest stored observations. Older issues without a
+baseline snapshot remain `reconstructed_revised_history`; they cannot be
+backfilled into an as-issued claim. Captured and reconstructed competitors
+are scored in separate groups. Invalid snapshots exclude those competitors
+without replacing them with revised history. `horizon_readiness` reports
+actual elapsed day-1 through day-14 support, captured snapshots, usable
+captured competitors, and pairs reaching a full 336 hours after publication.
+These are coverage counts, not independent-event counts or a skill claim.
+
+The [December 4 comparisons](../tools/validation/matched_contest/README.md)
+retain station, version and comparator masks across all three regions. HF
+radar refreshes also retain a `.status.json` request/result receipt beside
+the cache: a failed refresh preserves the old data and its age but still
+fails the current comparison. Published successful checks include observation
+provenance. Surface radar and depth-averaged current scores remain distinct
+from an identical-layer validation.
 
 ## What-ifs (#130)
 

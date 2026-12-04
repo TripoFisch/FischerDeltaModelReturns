@@ -144,6 +144,22 @@ class Store:
         ]
 
     @_locked
+    def snapshot_values(self, source: str, site: str, parameter: str, start: int,
+                        end: int, available_by: int) -> list[tuple[int, float, str | None, int]]:
+        """Current stored versions with their write times, for an issuance snapshot.
+
+        This does not reconstruct overwritten history. Call while recording a
+        new forecast, then retain the returned values independently of revisions.
+        Both observation time [start,end) and write-time availability are checked.
+        """
+        return self._db.execute(
+            "SELECT o.t,o.value,o.qualifier,o.fetched_at FROM obs o JOIN series s ON s.id=o.series_id "
+            "WHERE s.source=? AND s.site=? AND s.parameter=? AND o.t>=? AND o.t<? "
+            "AND o.fetched_at<=? AND o.value IS NOT NULL ORDER BY o.t",
+            (source, site, parameter, start, end, available_by),
+        ).fetchall()
+
+    @_locked
     def daily_means(self, source: str, site: str, parameter: str, start: int, end: int, offset: int = 0) -> list[tuple[int, float, int]]:
         """Each day's mean of the values with start <= t < end: (the day's first
         second, its mean, how many values), in time order. A day starts at

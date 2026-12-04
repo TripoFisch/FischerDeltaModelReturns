@@ -2,6 +2,7 @@ import json
 import sqlite3
 import numpy as np
 from fdmr_runner import ledger
+from fdmr_store import Store
 
 
 def test_only_the_successfully_activated_build_receives_a_publication_time(tmp_path):
@@ -31,7 +32,11 @@ def test_record_preserves_changed_observation_conversion(tmp_path, monkeypatch):
     for issue, a in ((100 * 3600, 1), (106 * 3600, 2)):
         point["relation"] = json.dumps({"a": a, "b": 1})
         index = {"now": issue, "time": {}, "reaches": [{"id": "r"}]}
-        assert ledger.record(db, tmp_path, tmp_path, index, None) > 0
+        with_store = Store()
+        try:
+            assert ledger.record(db, tmp_path, tmp_path, index, with_store) > 0
+        finally:
+            with_store.close()
     rows = db.execute("SELECT DISTINCT x.cycle,p.relation FROM predictions x JOIN points p ON p.id=x.point ORDER BY x.cycle").fetchall()
     assert [json.loads(r)["a"] for _, r in rows] == [1, 2]
     # Force-keeping a counterpart cannot replace an already archived live issue.
@@ -52,6 +57,22 @@ def test_migration_preserves_point_id_for_unchanged_legacy_conversion(tmp_path, 
              "field": "ssc", "element": 0, "name": "A", "relation": '{"a":1,"b":1}'}
     monkeypatch.setattr(ledger, "check_points", lambda *args: [point])
     monkeypatch.setattr(ledger, "series", lambda *args: (0, 3600, np.ones((1000, 1))))
-    ledger.record(db, tmp_path, tmp_path, {"now": 100 * 3600, "time": {}, "reaches": [{"id": "r"}]}, None)
+    with_store = Store()
+    try:
+        ledger.record(db, tmp_path, tmp_path, {"now": 100 * 3600, "time": {}, "reaches": [{"id": "r"}]}, with_store)
+    finally:
+        with_store.close()
     assert db.execute("SELECT DISTINCT point FROM predictions").fetchall() == [(7,)]
+    db.close()
+
+
+def test_first_changed_version_is_retained_without_replacing_published_issue(tmp_path):
+    db = ledger.connect(tmp_path / "versions.sqlite")
+    previous = {"publication_token": "a", "model_version": {"code": "old", "region": "r", "calibration": "c"}}
+    db.execute("INSERT INTO cycles VALUES (100,'live',101,?)", (json.dumps(previous),))
+    db.execute("INSERT INTO publication_receipts VALUES (100,'live',102)")
+    current = {**previous["model_version"], "code": "new"}
+    assert ledger._keep_issue(db, 200, "live", "b", 3600, current)
+    assert not ledger._keep_issue(db, 100, "live", "b", 3600, current)
+    assert not ledger._keep_issue(db, 200, "live", "b", 3600, previous["model_version"])
     db.close()

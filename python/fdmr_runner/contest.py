@@ -20,7 +20,7 @@ import numpy as np
 
 from fdmr_store import Value
 
-from . import ledger
+from . import baseline_archive, ledger
 
 DAY = 86_400
 HOUR = ledger.HOUR
@@ -116,6 +116,7 @@ class _Pair:
     harmonic: float | None
     harmonic_residual: float | None
     tidal: bool
+    baseline_kind: str = "reconstructed_revised_history"
 
     @property
     def lead(self) -> int:
@@ -207,6 +208,7 @@ def _summarize(pairs: list[_Pair]) -> dict:
     tidal = any(p.tidal for p in pairs)
     return {
         "support": _support(pairs), "leads": _lead_coverage(pairs),
+        "baseline_provenance": pairs[0].baseline_kind,
         "model": _metrics(np.array([p.model - p.observation for p in pairs])),
         "comparisons": {
             "source": _compare(pairs, ("source",), "no_source"),
@@ -272,6 +274,33 @@ def _cycle_provenance(cycle: _Cycle, reaches: dict) -> dict:
     }
 
 
+def _readiness(groups: dict) -> list[dict]:
+    """Count actual elapsed horizons without calling repeated targets independent events."""
+    rows = defaultdict(list)
+    for key, pairs in groups.items():
+        if key[0] == "prospective":
+            rows[key[2]].extend(pairs)
+    result = []
+    for kind, pairs in sorted(rows.items()):
+        days = []
+        for day in range(1, 15):
+            cohort = [p for p in pairs if (day - 1) * DAY < p.target - p.cycle.published <= day * DAY]
+            days.append({"day": day, "elapsed_hours": [(day - 1) * 24, day * 24],
+                         "pairs": len(cohort), "issue_cycles": len({p.cycle.issue for p in cohort}),
+                         "issue_days": len({p.cycle.issue // DAY for p in cohort}),
+                         "raw_source_pairs": sum(p.source is not None for p in cohort),
+                         "captured_snapshot_pairs": sum(p.baseline_kind == "captured_before_publication" for p in cohort),
+                         "captured_baseline_pairs": sum(p.baseline_kind == "captured_before_publication" and
+                                                        any(v is not None for v in (p.persistence, p.harmonic, p.harmonic_residual)) for p in cohort),
+                         "captured_persistence_pairs": sum(p.baseline_kind == "captured_before_publication" and p.persistence is not None for p in cohort),
+                         "captured_harmonic_residual_pairs": sum(p.baseline_kind == "captured_before_publication" and p.harmonic_residual is not None for p in cohort)})
+        result.append({"kind": kind, "maximum_elapsed_hours": max(p.target - p.cycle.published for p in pairs) / HOUR,
+                       "pairs_at_least_336_elapsed_hours": sum(p.target - p.cycle.published >= 14 * DAY for p in pairs),
+                       "days": days,
+                       "interpretation": "Coverage only; station and event independence and forecast skill require separate assessment."})
+    return result
+
+
 def _score(db: sqlite3.Connection, observations: _Observations, start: int, now: int) -> dict:
     # Predictions are stored by nominal issue and the ledger samples through
     # 15 days. Include issues before the target window that can verify in it.
@@ -283,6 +312,9 @@ def _score(db: sqlite3.Connection, observations: _Observations, start: int, now:
     relation = "relation" if "relation" in _columns(db, "points") else "NULL"
     tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     receipts = {(c, k): t for c, k, t in db.execute("SELECT cycle,kind,published FROM publication_receipts")} if "publication_receipts" in tables else {}
+    snapshots = {(c, k, p): state for c, k, p, state in db.execute(
+        "SELECT cycle,kind,point,state FROM baseline_snapshots WHERE cycle BETWEEN ? AND ?", (first_issue, now))
+    } if "baseline_snapshots" in tables else {}
     cycles = {
         (issue, kind): _Cycle(issue, kind, recorded, ledger._made(made) or {}, receipts.get((issue, kind)))
         for issue, kind, recorded, made in db.execute(
@@ -296,7 +328,7 @@ def _score(db: sqlite3.Connection, observations: _Observations, start: int, now:
             f"SELECT id, reach, source, site, parameter, field, element, name, {relation} FROM points"
         )
     )
-    points, readings, tides = {}, {}, {}
+    points, readings, tides, parsed_snapshots = {}, {}, {}, {}
     groups, matches = defaultdict(list), defaultdict(dict)
     excluded, not_prospective = Counter(), Counter()
     for issue, kind, point_id, target, model, source in db.execute(
@@ -354,7 +386,27 @@ def _score(db: sqlite3.Connection, observations: _Observations, start: int, now:
         entry = reaches[(issue, kind)].get(point.reach, {})
         tidal = entry.get("kind") in TIDAL_REACHES and point.parameter in TIDAL_QUANTITIES
         harmonic = harmonic_residual = None
-        if tidal:
+        persistence = ledger._persistence(mt, mv, cycle.origin)
+        baseline_kind = "reconstructed_revised_history"
+        snapshot = snapshots.get((issue, kind, point_id))
+        if snapshot is not None:
+            try:
+                snapshot_key = issue, kind, point_id
+                if snapshot_key not in parsed_snapshots:
+                    try:
+                        parsed_snapshots[snapshot_key] = json.loads(snapshot)
+                    except ValueError:
+                        parsed_snapshots[snapshot_key] = {}
+                state = parsed_snapshots[snapshot_key]
+                if state["origin"] != cycle.origin or state["captured_at"] != cycle.recorded:
+                    raise ValueError("baseline snapshot belongs to a different capture")
+                persistence, harmonic, harmonic_residual = baseline_archive.predict(state, target, cycle.published)
+                baseline_kind = "captured_before_publication" if cycle.published is not None else "captured_unpublished"
+            except (ValueError, KeyError, TypeError):
+                persistence = harmonic = harmonic_residual = None
+                baseline_kind = "invalid_snapshot"
+                excluded["invalid_baseline_snapshot"] += 1
+        elif tidal:
             tide_key = key, cycle.origin
             if tide_key not in tides:
                 tides[tide_key] = _fit_tide(mt, mv, cycle.origin)
@@ -375,15 +427,15 @@ def _score(db: sqlite3.Connection, observations: _Observations, start: int, now:
             source = None
             excluded["source_past_native_horizon"] += 1
         pair = _Pair(cycle, target, observed_at, float(mv[i]), model, source,
-                     ledger._persistence(mt, mv, cycle.origin), harmonic, harmonic_residual, tidal)
+                     persistence, harmonic, harmonic_residual, tidal, baseline_kind)
         source_field = (entry.get("source_fields") or {}).get(point.field)
-        groups[(classification, point_id, kind, cycle.version, source_field, lead_band)].append(pair)
+        groups[(classification, point_id, kind, cycle.version, source_field, lead_band, baseline_kind)].append(pair)
         if classification == "prospective":
             rival_key = issue, target, point.physical, observed_at
             index = matches[kind]
             index[rival_key] = None if rival_key in index else pair
     summaries = []
-    for (classification, point_id, kind, version, source_field, band), pairs in sorted(groups.items(), key=lambda item: str(item[0])):
+    for (classification, point_id, kind, version, source_field, band, baseline_kind), pairs in sorted(groups.items(), key=lambda item: str(item[0])):
         summaries.append({
             "classification": classification, "point": asdict(points[point_id]), "kind": kind,
             "model_version": _version(version), "source_field": source_field, "lead_band": band,
@@ -395,6 +447,7 @@ def _score(db: sqlite3.Connection, observations: _Observations, start: int, now:
         "groups": summaries, "variant_comparisons": rivals, "exclusions": dict(excluded),
         "prospective_exclusions": dict(not_prospective),
         "variant_status": "rivals_available" if rivals else "no_rival",
+        "horizon_readiness": _readiness(groups),
         "cycles": [_cycle_provenance(c, reaches[k]) for k, c in sorted(eligible_cycles.items())],
     }
 
@@ -407,18 +460,20 @@ def build(ledger_path: Path, store_path: Path, now: int, window_days: int = 30) 
     with closing(_read_only(ledger_path)) as db, closing(_read_only(store_path)) as measurements:
         result = _score(db, _Observations(measurements), start, now)
     return {
-        "format": "fdmr-matched-contest", "version": [1, 0],
+        "format": "fdmr-matched-contest", "version": [1, 1],
         "generated": now, "target_window_start": start, "window_days": window_days, "days": "UTC",
         "lead_columns": LEAD_COLUMNS,
         "method": {
             "bias_sign": "model minus observation", "observation_match_seconds": ledger.MATCH_S,
-            "observations": "Latest finite stored readings timestamped through the scoring cutoff. "
-                            "The store overwrites earlier values and fetch times for a given observation. "
-                            "Verification and baselines therefore use revised values and cannot reproduce as-issued availability.",
+            "observations": "Verification uses latest finite stored readings timestamped through the scoring cutoff. "
+                            "The observation store overwrites revisions; verification values may change as agencies revise them.",
             "prospective": "Live target and nearest observation both strictly after a successful publication receipt. "
                            "Legacy archives without activation receipts remain publication_unverified.",
             "source_horizon": "Raw sources stop at their native final sample; held extensions and interpolation beyond it are excluded.",
-            "baselines": "Observation timestamps through nominal issue or ledger recorded time, whichever is earlier.",
+            "baselines": "New forecasts retain baseline history, coefficients and values before publication, with observation "
+                         "timestamps through nominal issue or earlier recording and availability through capture. "
+                         "Later revisions cannot change those competitors. Legacy reconstructed baselines use revised history "
+                         "and form separate groups; they are never backfilled as captured baselines.",
             "persistence_max_age_hours": 6, "tidal_training_days": TIDE_DAYS,
             "tidal_constituents": ["M2", "S2", "K1", "O1"],
             "variant_match": "Exact nominal issue, target, physical check and observation. Both publications must be prospective.",

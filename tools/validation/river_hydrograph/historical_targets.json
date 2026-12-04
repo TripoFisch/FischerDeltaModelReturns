@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "transcribed_at": "2026-12-04",
+  "method": "Read official report text and visually checked rendered PDF tables; numerical values below are source table values, not model outputs.",
+  "mossdale": {
+    "classification": "Historical Fischer Delta Model intercomparison, not observed tracer field validation",
+    "report_title": "Fischer Delta Model Study: Fate of a Conservative Tracer During Water Years 2000-2001",
+    "report_date": "2005-06-02",
+    "source_url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/wq_control_plans/2006wqcp/exhibits/append2/sjrg/sjrg-24.pdf",
+    "source_sha256": "6f8f62a51dc1a6ca57bfb33f08e2d6679a327813a4620c58876bedb57aa8120d",
+    "table": 2,
+    "printed_page": 14,
+    "scenario": "Historical tides, not seven-day-shifted tide scenario",
+    "release_duration_hours": 24,
+    "release_water_cfs": 10,
+    "release_concentration_mg_l": 1000000,
+    "units": "percent of total injected tracer",
+    "columns": [
+      "release_date",
+      "CVP_export",
+      "SWP_export",
+      "Los_Vaqueros_diversion",
+      "Contra_Costa_diversion",
+      "Martinez_westward_flow"
+    ],
+    "rows": [
+      [
+        "2000-04-17",
+        8.7,
+        15.0,
+        0.8,
+        0.2,
+        48.7
+      ],
+      [
+        "2000-04-18",
+        9.2,
+        15.6,
+        0.8,
+        0.2,
+        47.4
+      ],
+      [
+        "2000-04-28",
+        13.3,
+        22.4,
+        0.7,
+        0.3,
+        33.9
+      ],
+      [
+        "2001-04-30",
+        28.6,
+        9.4,
+        1.6,
+        0.9,
+        22.4
+      ],
+      [
+        "2001-05-01",
+        29.4,
+        9.3,
+        1.7,
+        0.9,
+        21.8
+      ],
+      [
+        "2001-05-07",
+        28.7,
+        7.6,
+        3.0,
+        1.4,
+        19.2
+      ],
+      [
+        "2001-05-08",
+        29.5,
+        7.4,
+        3.0,
+        1.4,
+        18.9
+      ]
+    ],
+    "limitations": [
+      "These selected columns are not a complete mass balance and must not be normalized to 100 percent.",
+      "Other table columns are internal signed passage fluxes, not mutually exclusive destinations.",
+      "Historical tides, daily flows/exports/diversions, barriers and gates for WY2000/2001 are required for a matched replay; they have not been reconstructed in this experiment.",
+      "No current-engine Mossdale replay result is claimed."
+    ]
+  },
+  "willamette": {
+    "classification": "Field-observed dye travel and dispersion; not Sacramento coefficients",
+    "source_url": "https://pubs.usgs.gov/wri/1995/4078/report.pdf",
+    "source_sha256": "6b098fd1d991b860d314097f10b760fc01b7126f93cce44b23f9fd5369f08827",
+    "table": 1,
+    "printed_page": 9,
+    "index_station": "14166000",
+    "index_discharge_cfs": 3610,
+    "index_flow_duration_percent": 95,
+    "columns": [
+      "river_mile",
+      "discharge_cfs",
+      "leading_edge_hours",
+      "peak_hours",
+      "centroid_hours",
+      "trailing_edge_hours",
+      "peak_ug_l",
+      "curve_area_ug_l_hours"
+    ],
+    "releases": [
+      {
+        "date": "1992-06-10",
+        "injection_local_clock": "09:40",
+        "injection_river_mile": 161.2,
+        "dye_solution_liters": 7.0,
+        "solution_percent": 20,
+        "rows": [
+          [
+            156.5,
+            3450,
+            1.94,
+            2.25,
+            2.45,
+            3.31,
+            6.82,
+            4.53
+          ],
+          [
+            154.0,
+            3560,
+            3.21,
+            3.71,
+            4.08,
+            5.44,
+            3.85,
+            4.33
+          ],
+          [
+            150.9,
+            3600,
+            4.92,
+            5.83,
+            6.27,
+            8.33,
+            2.64,
+            4.57
+          ],
+          [
+            141.2,
+            3390,
+            9.71,
+            11.0,
+            11.9,
+            14.66,
+            1.33,
+            3.8
+          ]
+        ]
+      },
+      {
+        "date": "1992-06-09",
+        "injection_local_clock": "12:50",
+        "injection_river_mile": 150.9,
+        "dye_solution_liters": 5.0,
+        "solution_percent": 20,
+        "rows": [
+          [
+            147.3,
+            3530,
+            1.46,
+            1.83,
+            2.26,
+            3.34,
+            3.74,
+            3.5
+          ],
+          [
+            144.8,
+            3480,
+            2.54,
+            2.9,
+            3.41,
+            4.75,
+            3.37,
+            3.5
+          ],
+          [
+            138.3,
+            3390,
+            5.63,
+            6.59,
+            7.09,
+            9.46,
+            1.45,
+            2.88
+          ]
+        ]
+      }
+    ],
+    "limitations": [
+      "Reported trailing-edge times are not assumed to equal a mass quantile such as p95 or p99.",
+      "Some section discharge values are inferred from tributary flow, not all directly measured.",
+      "Figure 2 illustrates Clackamas May 15 1992, not the Willamette mainstem table above.",
+      "This table supplies arrival/peak/centroid/edge and curve-area targets but not complete numerical concentration samples or independent reach-area geometry; no field-calibrated Sacramento storage coefficient is inferred."
+    ]
+  }
+}

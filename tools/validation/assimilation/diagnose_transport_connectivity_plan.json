@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "question": "Does covariance cross connections that were hydraulically isolated throughout the pre-origin analysis window?",
+  "classification": "Research-only fixed hydraulic-isolation candidate, motivated by graph construction and increment transport rather than selecting favorable held-out residuals.",
+  "zero_flow_m3s": 0.000001,
+  "analysis_window_hours": 25.0,
+  "closure_rule": "Disconnect a channel-end incidence or pool-opening covariance edge only when every expected own-water record during the 25-hour pre-origin window is present and finite and maximum absolute flow is <=1e-6 m3/s. Missing or incomplete coverage stays connected and is reported unknown. No post-origin flow enters the rule.",
+  "graph_rule": "Keep each channel internally connected. Split only its closed end from the merged junction, leaving other open channel ends and parallel routes attached. Keep a pool's unclosed openings connected. Retain the original kernel, ratio, cutoff, log/base, clipping and innovation calculation.",
+  "observer_guard": "If a configured analysis point lies within its adjacent half-cell of a disconnected channel end, retain that end's covariance connection and report it as guarded: the current observation operator interpolates against the shared junction concentration there.",
+  "warmup_days": 7,
+  "events": [
+    {"name": "storm_nov17", "origin": "2026-11-17T08:00:00Z", "end": "2026-12-01T08:00:00Z", "role": "known storm diagnosis"},
+    {"name": "oct03", "origin": "2026-10-03T08:00:00Z", "end": "2026-10-17T08:00:00Z", "role": "reused transfer check"},
+    {"name": "nov02", "origin": "2026-11-02T08:00:00Z", "end": "2026-11-16T08:00:00Z", "role": "reused transfer check"},
+    {"name": "reserved_oct18", "origin": "2026-10-18T08:00:00Z", "end": "2026-11-01T08:00:00Z", "role": "unscored in this phase, possible legacy exploration overlap; no retuning after the first three"}
+  ],
+  "stages": "First audit Nov17 graph and actual origin-state change. If the guarded graph or actual analyzed state is unchanged, report that null result before expanding computation. If changed, score fixed candidate against free and standard on Nov17/Oct3/Nov2; only then evaluate reserved window without parameter changes if exploration supports proceeding.",
+  "reserve_gate": "Before opening the reserved window, candidate must not increase either absolute or relative mean daily error on any of the three exploratory windows, improve at least one, and cause no >2% increase in any station's daily-mean MAE versus standard. Report every failure; do not retune the threshold, window, observer guard or graph rule to pass.",
+  "metrics": ["closed and unknown end/opening counts with identities", "observer guards", "kernel and applied-state differences", "exact standard-array parity where reference arrays exist", "matched absolute and relative daily error", "quarter-hour station MAE/RMSE/bias", "lead and station regressions", "EC-volume budgets and ground wetness"],
+  "forcing": "Identical archived own-water and mixed measured/estimated/reference boundary forcing, revised observations and frozen current geometry. Not as-issued forecast skill or untouched independent validation.",
+  "safety": "One CPU and 8GiB research capacity, no native edits, no production assimilation enable, weather slot reserved. No arbitrary decay or sign-selective removal of corrections."
+}

@@ -82,6 +82,22 @@ def test_source_and_persistence_use_only_the_shared_observations(history):
     assert joint["support"]["pairs"] == 1
     assert joint["persistence"] == {"rmse": 2, "mae": 2, "bias": -2}
     assert out["exclusions"]["missing_observation"] == 1
+    assert out["horizon_readiness"][0]["days"][0]["pairs"] == 2
+    assert out["horizon_readiness"][0]["days"][13]["pairs"] == 0
+    assert out["horizon_readiness"][0]["pairs_at_least_336_elapsed_hours"] == 0
+
+
+def test_readiness_uses_elapsed_publication_time_not_nominal_horizon(history):
+    db, store, *_ = history
+    issue(db, recorded=ISSUE + 3 * HOUR)
+    targets = [ISSUE + 14 * DAY, ISSUE + 14 * DAY + 3 * HOUR]
+    predict(db, [(t, 4, 5) for t in targets])
+    observe(store, [(ISSUE, 1), *((t, 3) for t in targets)])
+    readiness = report(history)["horizon_readiness"][0]
+    assert readiness["maximum_elapsed_hours"] == 336
+    assert readiness["pairs_at_least_336_elapsed_hours"] == 1
+    assert readiness["days"][13]["pairs"] == 2
+    assert readiness["days"][13]["issue_days"] == 1
 
 
 def test_recorded_but_unpublished_prediction_is_not_prospective(history):

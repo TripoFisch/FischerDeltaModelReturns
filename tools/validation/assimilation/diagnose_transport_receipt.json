@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "declaration": {
+    "declared_utc": "2026-12-04T16:43:59.234452+00:00",
+    "plan_sha256": "65f8e5c0674d25d147589600058edafc038fe9a2f158108147e7ba588639d243",
+    "script_sha256": "17dedb3463a4ebf693c6099055d5d29acafe2b9fea6ed8240f1c334339ced25f",
+    "slot": "research1; weather2 unchanged",
+    "scoring_not_started": true
+  },
+  "launch": {
+    "launched_utc": "2026-12-04T16:44:22.878447+00:00",
+    "command": [
+      "/home/fdmr/venv/bin/python",
+      "/home/fdmr/experiments/salinity-transport-20261204/code/tools/validation/assimilation/diagnose_transport.py",
+      "/home/fdmr/experiments/salinity-transport-20261204/code/tools/validation/assimilation/diagnose_transport_plan.json",
+      "/srv/fdmr-compute/salinity/frozen-20261204",
+      "/srv/fdmr-compute/salinity/diagnosis-20261204/storm_nov17.json",
+      "/srv/fdmr-compute/salinity/transport-20261204/nov17-attribution.json"
+    ],
+    "properties": {
+      "User": "fdmr",
+      "Group": "fdmr",
+      "CPUQuota": "100%",
+      "MemoryHigh": "7G",
+      "MemoryMax": "8G",
+      "MemorySwapMax": "0",
+      "TasksMax": "128",
+      "Nice": "15",
+      "RuntimeMaxSec": "1800",
+      "NoNewPrivileges": "yes",
+      "PrivateTmp": "yes",
+      "PrivateNetwork": "yes",
+      "ProtectSystem": "strict",
+      "ProtectHome": "read-only",
+      "ReadWritePaths": "/srv/fdmr-compute/salinity/transport-20261204",
+      "StandardOutput": "append:/srv/fdmr-compute/salinity/transport-20261204/run.log",
+      "StandardError": "append:/srv/fdmr-compute/salinity/transport-20261204/run.log",
+      "CPUAccounting": "yes",
+      "MemoryAccounting": "yes",
+      "RemainAfterExit": "yes"
+    },
+    "environment": {
+      "PYTHONPATH": "/home/fdmr/experiments/salinity-transport-20261204/code/python",
+      "FDMR_ROOT": "/home/fdmr/experiments/salinity-transport-20261204/code",
+      "FDMR_DATA": "/srv/fdmr-compute/runtime-data",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUNBUFFERED": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "plan_sha256": "65f8e5c0674d25d147589600058edafc038fe9a2f158108147e7ba588639d243",
+    "script_sha256": "17dedb3463a4ebf693c6099055d5d29acafe2b9fea6ed8240f1c334339ced25f"
+  },
+  "runtime": {
+    "unit": "fdmr-salinity-transport-attribution.service",
+    "Result": "success",
+    "ExecMainStatus": 0,
+    "start_utc": "2026-12-04T16:44:22Z",
+    "end_utc": "2026-12-04T16:47:44Z",
+    "cpu_seconds": 201.967499,
+    "peak_memory_bytes": 1191321600,
+    "standard_worker1_restored": true,
+    "weather_slot2_untouched": true
+  },
+  "checks": {
+    "native_tests": {
+      "file": "python/tests/test_diagnose_transport.py",
+      "sha256": "8886a218a9ae0bcb7e667b48dec4429d93460f3a82ab7adb55b16a17f0bb5b8f",
+      "result": "2 passed in0.38s",
+      "log_sha256": "95d1b84fbee7021823149cdb8fa68be6e6175dcdacb7db00ebbe6b1f65801141"
+    },
+    "baseline_pointwise_parity": {
+      "free": true,
+      "initialized": true
+    },
+    "initial_component_inventory_residual_uScm_m3": 0.0,
+    "all_withheld_additive_screens_pass": true,
+    "maximum_absolute_branch_budget_residual_over_mass": 4.492184140109595e-09
+  },
+  "result_sha256": "728a9500a35169b6dca321579aca8047dca152fe1ece68d47d6132b82597ee5a",
+  "raw_result_sha256": "fe0e698b3774bc5c32eb99c484a248c255ff73b34841d3918feb1703ca9baa7f",
+  "trace_sha256": "a9bc439a6868a9343b9adbae86d8539442d75d0b74e71589a1b6201d292b04f5",
+  "plan_sha256": "65f8e5c0674d25d147589600058edafc038fe9a2f158108147e7ba588639d243",
+  "code_sha256": {
+    "diagnose_transport.py": "17dedb3463a4ebf693c6099055d5d29acafe2b9fea6ed8240f1c334339ced25f",
+    "storm_diagnosis.py": "c39c2629e140f8b84de2d2daad8d196a96cb142bf07946064c8fcdb55466bbe6",
+    "forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a"
+  },
+  "summarizer_sha256": "bc42230500ec715093d9f89bc7dc0125cb35315a79142ef5cb73b28a9d52592e",
+  "plot_script_sha256": "142bcf416ef840ab865466014b0fcd11e649ad6ac3cd827d3496662fc18eec82",
+  "figure_sha256": "1aea9592af9c520bffbdf7af1fe1fc6a3a780a16c10e1b4c09ee4ae8728a2b66",
+  "source": {
+    "prior_committed_receipt": "storm-diagnosis-receipt.json",
+    "prior_receipt_sha256": "3bb44fbe822f2e854e2bebf23b167b60b1e96560abd140ab683c6700ab3a16d6",
+    "frozen_path": "/srv/fdmr-compute/salinity/frozen-20261204",
+    "source_manifest_sha256": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+    "materialization_sha256": "8984f98b26ec424b139b47cc23db3db5671a54d2d238b6a55eb5cb676a98a7dd",
+    "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e",
+    "native_sha256": {
+      "python/fdmr_py/fdmr_py.abi3.so": "dbe71c56a9cd2c1e6e3ef23aa22bc17c1e9c3c35967582cb53c08d1d7f71323b"
+    }
+  },
+  "private_outputs": "/srv/fdmr-compute/salinity/transport-20261204",
+  "interpretation": "In this fixed storm case, transported interior negative initial increments dominate the later adverse Port Chicago response. Numerical interactions are quantified and tiny at withheld stations. This does not identify a uniquely wrong boundary, validate real-world dispersion, or justify deleting those increments."
+}

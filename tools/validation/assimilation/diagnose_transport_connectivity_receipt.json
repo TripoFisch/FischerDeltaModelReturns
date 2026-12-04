@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "declaration": {
+    "declared_utc": "2026-12-04T17:05:23.230447+00:00",
+    "plan_sha256": "ea574a6319381b6847e5416954c69d17292b394d275e5ab32ec7b43c4c394938",
+    "slot": "research1; weather2 untouched",
+    "candidate_scores_not_started": true
+  },
+  "launches": [
+    {
+      "launched_utc": "2026-12-04T17:05:23.449580+00:00",
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/home/fdmr/experiments/salinity-connectivity-20261204/code/tools/validation/assimilation/diagnose_transport_connectivity_replay.py",
+        "/home/fdmr/experiments/salinity-connectivity-20261204/code/tools/validation/assimilation/diagnose_transport_connectivity_plan.json",
+        "storm_nov17",
+        "/srv/fdmr-compute/salinity/frozen-20261204",
+        "/srv/fdmr-compute/salinity/connectivity-20261204/storm_nov17.json",
+        "--reference",
+        "/srv/fdmr-compute/salinity/diagnosis-20261204/storm_nov17.json"
+      ],
+      "properties": {
+        "User": "fdmr",
+        "Group": "fdmr",
+        "CPUQuota": "100%",
+        "MemoryHigh": "7G",
+        "MemoryMax": "8G",
+        "MemorySwapMax": "0",
+        "TasksMax": "128",
+        "Nice": "15",
+        "RuntimeMaxSec": "1200",
+        "NoNewPrivileges": "yes",
+        "PrivateTmp": "yes",
+        "PrivateNetwork": "yes",
+        "ProtectSystem": "strict",
+        "ProtectHome": "read-only",
+        "ReadWritePaths": "/srv/fdmr-compute/salinity/connectivity-20261204",
+        "StandardOutput": "append:/srv/fdmr-compute/salinity/connectivity-20261204/nov17.log",
+        "StandardError": "append:/srv/fdmr-compute/salinity/connectivity-20261204/nov17.log",
+        "CPUAccounting": "yes",
+        "MemoryAccounting": "yes",
+        "RemainAfterExit": "yes"
+      },
+      "environment": {
+        "PYTHONPATH": "/home/fdmr/experiments/salinity-connectivity-20261204/code/python",
+        "FDMR_ROOT": "/home/fdmr/experiments/salinity-connectivity-20261204/code",
+        "FDMR_DATA": "/srv/fdmr-compute/runtime-data",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUNBUFFERED": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "plan_sha256": "ea574a6319381b6847e5416954c69d17292b394d275e5ab32ec7b43c4c394938"
+    },
+    {
+      "launched_utc": "2026-12-04T17:09:52.071378+00:00",
+      "commands": [
+        [
+          "/home/fdmr/venv/bin/python",
+          "/home/fdmr/experiments/salinity-connectivity-20261204/code/tools/validation/assimilation/diagnose_transport_connectivity_replay.py",
+          "/home/fdmr/experiments/salinity-connectivity-20261204/code/tools/validation/assimilation/diagnose_transport_connectivity_plan.json",
+          "oct03",
+          "/srv/fdmr-compute/salinity/frozen-20261204",
+          "/srv/fdmr-compute/salinity/connectivity-20261204/oct03.json",
+          "--reference",
+          "/srv/fdmr-compute/salinity/diagnosis-20261204/oct03.json"
+        ],
+        [
+          "/home/fdmr/venv/bin/python",
+          "/home/fdmr/experiments/salinity-connectivity-20261204/code/tools/validation/assimilation/diagnose_transport_connectivity_replay.py",
+          "/home/fdmr/experiments/salinity-connectivity-20261204/code/tools/validation/assimilation/diagnose_transport_connectivity_plan.json",
+          "nov02",
+          "/srv/fdmr-compute/salinity/frozen-20261204",
+          "/srv/fdmr-compute/salinity/connectivity-20261204/nov02.json",
+          "--reference",
+          "/srv/fdmr-compute/salinity/diagnosis-20261204/nov02.json"
+        ]
+      ],
+      "properties": {
+        "User": "fdmr",
+        "Group": "fdmr",
+        "CPUQuota": "100%",
+        "MemoryHigh": "7G",
+        "MemoryMax": "8G",
+        "MemorySwapMax": "0",
+        "TasksMax": "128",
+        "Nice": "15",
+        "RuntimeMaxSec": "1200",
+        "NoNewPrivileges": "yes",
+        "PrivateTmp": "yes",
+        "PrivateNetwork": "yes",
+        "ProtectSystem": "strict",
+        "ProtectHome": "read-only",
+        "ReadWritePaths": "/srv/fdmr-compute/salinity/connectivity-20261204",
+        "StandardOutput": "append:/srv/fdmr-compute/salinity/connectivity-20261204/transfer.log",
+        "StandardError": "append:/srv/fdmr-compute/salinity/connectivity-20261204/transfer.log",
+        "CPUAccounting": "yes",
+        "MemoryAccounting": "yes",
+        "RemainAfterExit": "yes"
+      },
+      "environment": {
+        "PYTHONPATH": "/home/fdmr/experiments/salinity-connectivity-20261204/code/python",
+        "FDMR_ROOT": "/home/fdmr/experiments/salinity-connectivity-20261204/code",
+        "FDMR_DATA": "/srv/fdmr-compute/runtime-data",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUNBUFFERED": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "plan_sha256": "ea574a6319381b6847e5416954c69d17292b394d275e5ab32ec7b43c4c394938",
+      "no_parameter_changes_after_storm_score": true
+    }
+  ],
+  "runtime": [
+    {
+      "unit": "fdmr-salinity-connectivity-nov17.service",
+      "result": "success",
+      "exit_status": 0,
+      "start_utc": "2026-12-04T17:05:23Z",
+      "end_utc": "2026-12-04T17:07:27Z",
+      "cpu_seconds": 123.618335,
+      "peak_memory_bytes": 1191288832
+    },
+    {
+      "unit": "fdmr-salinity-connectivity-transfer.service",
+      "result": "success",
+      "exit_status": 0,
+      "start_utc": "2026-12-04T17:09:52Z",
+      "end_utc": "2026-12-04T17:13:22Z",
+      "cpu_seconds": 210.730105,
+      "peak_memory_bytes": 1136009216
+    }
+  ],
+  "restoration": "Standard research worker1 restored active after the last job; weather slot2 untouched. No native, package, production or default assimilation changes.",
+  "native_tests": {
+    "path": "python/tests/test_diagnose_transport_connectivity.py",
+    "sha256": "cde198da8def0cc0b7517a85df1d9a97d5618129d5e22fcb6bba2065503c9995",
+    "result": "3 passed in 0.10s",
+    "log_sha256": "28f94f35a697eb110a559cd36372f2edb63dbb960fb282482e1dcc485cb9a73e"
+  },
+  "plan_sha256": "ea574a6319381b6847e5416954c69d17292b394d275e5ab32ec7b43c4c394938",
+  "summary_sha256": "c171fd48869099c1901c7e5f82391a79ce2dd52c2719d54106b353b17d792524",
+  "summarizer_sha256": "b7d265b08be7a18125b2597218ea2352775080300761f6f700e80acf5dd4bcb1",
+  "code_sha256": {
+    "diagnose_transport_connectivity_replay.py": "340558925d1d0aa7d90e8811360299a2b9fd1718c7591a09c786659a3199634e",
+    "diagnose_transport.py": "17dedb3463a4ebf693c6099055d5d29acafe2b9fea6ed8240f1c334339ced25f",
+    "diagnose_transport_connectivity.py": "cd1b0fd602a11c4f8dbf4c5601d9bb32c060f321c1c19318cecb967d3f05d901",
+    "storm_diagnosis.py": "c39c2629e140f8b84de2d2daad8d196a96cb142bf07946064c8fcdb55466bbe6",
+    "forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a"
+  },
+  "events": [
+    {
+      "name": "storm_nov17",
+      "raw_result_sha256": "c36d2e1255983fa4913474c10061e7112a59cbf027eb01a4995cabd22a9f38a1",
+      "trace_sha256": "78202b49aad9f7597a3aa2fea4131a22742d75b3bb83ad85274cbb1697ec95e1",
+      "exact_reference_pointwise_parity": {
+        "free": true,
+        "standard": true
+      }
+    },
+    {
+      "name": "oct03",
+      "raw_result_sha256": "1f2cf6ebe257d96a3b8d4cff498acbff5a9e6340df354757ecc4cd209c222b93",
+      "trace_sha256": "a3c21fc32b1e271dbab9cecd5d635bda9b159ee258a5fe0251bacbfa5c0c7c26",
+      "exact_reference_pointwise_parity": {
+        "free": true,
+        "standard": true
+      }
+    },
+    {
+      "name": "nov02",
+      "raw_result_sha256": "3e274b4516ebadb0650c459b89d68acbb55c9eac187fc41a1f3231f97147b584",
+      "trace_sha256": "938a9095bc5f424552d0f976ae0f8238949b2611d1d300bb825fec37bd07c11b",
+      "exact_reference_pointwise_parity": {
+        "free": true,
+        "standard": true
+      }
+    }
+  ],
+  "source": {
+    "immediate_prior_receipt": "diagnose_transport_receipt.json",
+    "immediate_prior_receipt_sha256": "a5e46cbb392685b84999d57aa9a0790379abc31f46d28682f451c92be7f7eabb",
+    "frozen_source": {
+      "prior_committed_receipt": "storm-diagnosis-receipt.json",
+      "prior_receipt_sha256": "3bb44fbe822f2e854e2bebf23b167b60b1e96560abd140ab683c6700ab3a16d6",
+      "frozen_path": "/srv/fdmr-compute/salinity/frozen-20261204",
+      "source_manifest_sha256": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+      "materialization_sha256": "8984f98b26ec424b139b47cc23db3db5671a54d2d238b6a55eb5cb676a98a7dd",
+      "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e",
+      "native_sha256": {
+        "python/fdmr_py/fdmr_py.abi3.so": "dbe71c56a9cd2c1e6e3ef23aa22bc17c1e9c3c35967582cb53c08d1d7f71323b"
+      }
+    }
+  },
+  "reserved_event": {
+    "name": "reserved_oct18",
+    "status": "not run or scored",
+    "reason": "Declared gate fails: both transfer windows worsen aggregate errors; October Bacon Island MAE increases by 2.37289%, beyond the fixed 2% guard.",
+    "no_threshold_or_parameter_changes_after_results": true
+  },
+  "physical_assessment": {
+    "demonstrated": "An individual blocked incidence can be split from a collapsed junction without disconnecting open neighboring or parallel routes; complete finite coverage and observer interpolation are guarded. The all-open graph reproduces existing distances.",
+    "not_demonstrated": "Zero flow over25hours does not establish a physical gate closure or statistical independence. Shared forcing and older exchange can maintain correlated errors. Reopening after origin is handled by unchanged transport, but no persistent isolation is assumed.",
+    "disposition": "Retain an explicit research opt-in graph primitive and its tests. Do not enable the inferred zero-flow covariance policy by default or claim a forecast improvement."
+  },
+  "private_raw_root": "/srv/fdmr-compute/salinity/connectivity-20261204"
+}

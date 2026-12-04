@@ -1842,10 +1842,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/ledger.py:48](../python/fdmr_runner/ledger.py#L48) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
 | [python/fdmr_runner/ledger.py:49](../python/fdmr_runner/ledger.py#L49) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
 | [python/fdmr_runner/ledger.py:51](../python/fdmr_runner/ledger.py#L51) | `MODEL_NEAR_KM` | `1.0` | km: a station is compared with a reach it stands within this of (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:467](../python/fdmr_runner/ledger.py#L467) | `CLIM_YEARS` | `15` | the climatology reads up to this many years of a point's record (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:468](../python/fdmr_runner/ledger.py#L468) | `CLIM_MIN_YEARS` | `3` | and is made only where the store holds at least this many years' days |
-| [python/fdmr_runner/ledger.py:469](../python/fdmr_runner/ledger.py#L469) | `CLIM_HALF_WIDTH` | `7` | days either side of the day of the year |
-| [python/fdmr_runner/ledger.py:627](../python/fdmr_runner/ledger.py#L627) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:494](../python/fdmr_runner/ledger.py#L494) | `CLIM_YEARS` | `15` | the climatology reads up to this many years of a point's record (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:495](../python/fdmr_runner/ledger.py#L495) | `CLIM_MIN_YEARS` | `3` | and is made only where the store holds at least this many years' days |
+| [python/fdmr_runner/ledger.py:496](../python/fdmr_runner/ledger.py#L496) | `CLIM_HALF_WIDTH` | `7` | days either side of the day of the year |
+| [python/fdmr_runner/ledger.py:654](../python/fdmr_runner/ledger.py#L654) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
 | [python/fdmr_runner/levels.py:32](../python/fdmr_runner/levels.py#L32) | `WINDOW_DAYS` | `7` | days of the cycle's measured past checked (FDMR's choice) |
 | [python/fdmr_runner/levels.py:33](../python/fdmr_runner/levels.py#L33) | `MODEL_NEAR_KM` | `1.0` | km: a station is checked against a reach it stands within this of (FDMR's choice) |
 | [python/fdmr_runner/levels.py:34](../python/fdmr_runner/levels.py#L34) | `MAX_LAG_S` | `3 * 3600` | s: the largest shift searched when lining the tides up, 3 hours (FDMR's choice) |
@@ -2056,7 +2056,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/gefs.py:46](../python/fdmr_adapters/gefs.py#L46) | `MAX_MESSAGE_BYTES` | `2_000_000` |  |
 | [python/fdmr_adapters/gefs.py:47](../python/fdmr_adapters/gefs.py#L47) | `MAX_INDEX_BYTES` | `256_000` |  |
 | [python/fdmr_adapters/geojson.py:14](../python/fdmr_adapters/geojson.py#L14) | `TIMEOUT_S` | `180` | a whole state's centrelines can be tens of megabytes |
-| [python/fdmr_adapters/hfradar.py:60](../python/fdmr_adapters/hfradar.py#L60) | `RECHECK_HOURS` | `6` | the latest hours are asked for again: late radar data fill them in |
+| [python/fdmr_adapters/hfradar.py:109](../python/fdmr_adapters/hfradar.py#L109) | `RECHECK_HOURS` | `6` | the latest hours are asked for again: late radar data fill them in |
 | [python/fdmr_adapters/http.py:33](../python/fdmr_adapters/http.py#L33) | `RETRIED` | `(429, 500, 502, 503, 504)` | answers worth asking again |
 | [python/fdmr_adapters/http.py:34](../python/fdmr_adapters/http.py#L34) | `RETRIES` | `3` | tries after the first (FDMR's choice) |
 | [python/fdmr_adapters/http.py:35](../python/fdmr_adapters/http.py#L35) | `BACKOFF_S` | `5.0` | first wait before a retry, doubling each time (FDMR's choice) |

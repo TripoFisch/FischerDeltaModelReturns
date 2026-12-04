@@ -753,6 +753,7 @@ def currents_check(cfg: dict, m: mesh.Mesh, hours: dict[int, dict], now: int, ca
     from .bay import fetch_radar
 
     r = radar or fetch_radar(cfg, hours, now, cache)
+    observation = {"observation_provenance": r.provenance} if getattr(r, "provenance", None) else {}
     ok = np.isfinite(r.u) & np.isfinite(r.v)
     near_m = cc.get("near_m", 400.0)
     node_of = {}
@@ -762,7 +763,7 @@ def currents_check(cfg: dict, m: mesh.Mesh, hours: dict[int, dict], now: int, ca
         if d[k] <= near_m:
             node_of[(int(iy), int(ix))] = k
     if not node_of:
-        return {"cells": 0, "note": "no radar cell lies near a mesh node"}
+        return {"cells": 0, "note": "no radar cell lies near a mesh node", **observation}
     cells = list(node_of)
     iy, ix = np.array([c[0] for c in cells]), np.array([c[1] for c in cells])
     nodes = np.array([node_of[c] for c in cells])
@@ -787,7 +788,7 @@ def currents_check(cfg: dict, m: mesh.Mesh, hours: dict[int, dict], now: int, ca
             else:
                 wm[kind].append(np.full(int(have.sum()), np.nan, dtype=complex))
     if not wr:
-        return {"cells": len(cells), "hours": 0, "note": "no hour in common"}
+        return {"cells": len(cells), "hours": 0, "note": "no hour in common", **observation}
     wr_, cell_ = np.concatenate(wr), np.concatenate(cell)
     wm_ = {k: np.concatenate(v) for k, v in wm.items()}
     lat, lon = np.asarray(r.lat)[iy][cell_], np.asarray(r.lon)[ix][cell_]
@@ -800,7 +801,7 @@ def currents_check(cfg: dict, m: mesh.Mesh, hours: dict[int, dict], now: int, ca
         return s
 
     out = {**({"name": cc["name"]} if cc.get("name") else {}), "cells": len(cells), "hours": used,
-           **scores(np.ones(len(wr_), bool)), "source": f"{cc['server']} {cc['dataset']}"}
+           **scores(np.ones(len(wr_), bool)), "source": f"{cc['server']} {cc['dataset']}", **observation}
     regions = []
     for g in cc.get("regions", []):
         s_, n_, w_, e_ = g["box"]

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "compute_host_alias": "bay-model",
+  "scratch_root": "/srv/fdmr-compute/research/river-next-20261204",
+  "capacity": "One 1CPU/8GiB research slot; GEFS reserved slot untouched. Standard research worker restored after sequential runs.",
+  "freeport": {
+    "unit": "fdmr-freeport-local-retry",
+    "cpu_seconds": 0.223,
+    "reported_memory_peak": "30.8M",
+    "result": "freeport/results.json",
+    "trajectory": "freeport/trajectories.npz",
+    "result_sha256": "ff35463157768bcd297a4e76c57af7694b5adf884d33714590b3b2aba7fae142",
+    "trajectory_sha256": "dbbd9aa920f48bcba0da6094a13d6a23387892584c90b57afe9550b398daca30",
+    "initial_attempt": "Exited before scoring because transit baseline API requires exactly three tributary keys; corrected without changing plan."
+  },
+  "tracer": {
+    "unit": "fdmr-field-curves-reproduce",
+    "cpu_seconds": 1.006,
+    "reported_memory_peak": "30.3M",
+    "result": "field-curves-reproduced/results.json",
+    "trajectory": "field-curves-reproduced/curves.npz",
+    "result_sha256": "aa82e841aad513dd9b7d997aeeea492041b15e68575571009085980c10909008",
+    "trajectory_sha256": "70431db4cd88b72d3a0a2b89646d8bbbcfe5e89add9ebdc47e50a1e5a5b34273",
+    "reproducibility": "All81 rows and compressed NPZ reproduce byte-for-byte after lint-only cleanup. The later all-censored null-peak guard does not change any actual uncensored row.",
+    "corrected_published_result_sha256": "1148f9c7e89bfbe194344e8a173fae4a00978c2295b4dd4c554d1116eb5ba462",
+    "derived_score_correction": "Exact piecewise-linear moments and censored L1/peak guard, reviewed independently; rescored unchanged native arrival arrays. Original native results remain retained. Maximum observed centroid change8.55e-6h and SD0.03044h; conclusions unchanged."
+  },
+  "retention": "Full arrays retained on compute scratch above and task outputs/river-next, outside Git; compact results committed. No public download URL is claimed.",
+  "plans_declared_at": "2026-12-04T16:44:37Z",
+  "declaration_receipt_sha256": "c2fc364dc842ae2e604746da37c81a6c77a2968a3ed652d7f3bd6d278cd85d95",
+  "original_declaration_receipt_sha256": "6223f3766236b5bcc4a3bac104d3ee81b7d64dab17699c8cc1d05e844b198482",
+  "declaration_copy_note": "Repository receipt has LF line endings; original pre-score receipt and source bundle retained unchanged on compute scratch."
+}

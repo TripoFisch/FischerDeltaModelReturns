@@ -1,5 +1,10 @@
 # Sacramento covered water budgets and tributary transit
 
+The follow-up [Freeport diagnosis](FREEPORT_DIAGNOSIS.md) isolates the local
+reach using measured Verona flow, separates American gauge offsets from
+wave/material timing, and reconciles adjacent budgets on one common mask.
+It preserves all original experiments below and makes no production change.
+
 This extends the frozen April 2026 operations diagnostic without replacing
 its archived results or changing production river physics. It answers two
 different questions:

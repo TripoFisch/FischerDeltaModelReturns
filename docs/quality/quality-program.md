@@ -5,6 +5,11 @@ defects, makes fair comparisons repeatable and tests proposed improvements
 against actual archived inputs and observations. It does **not** establish
 general fourteen-day forecast skill.
 
+The [December 4 follow-up](quality-followup-20261204.md) adds the first
+soil-storage transfer comparison, local Freeport diagnosis, full-mass tracer
+curves, salinity increment attribution and frozen forecast competitors. It
+records improvements alongside the gates that still fail.
+
 The follow-up [river operations and own-solver validation](river-forecast-validation.md)
 tests the April release event and repeats the November initialization experiment
 on our expanded hydraulics. It also makes incomplete ensemble support explicit.
