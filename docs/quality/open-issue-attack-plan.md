@@ -25,6 +25,11 @@ conservation, units and state repairs can be retained without an immediate
 aggregate score gain; uncertain regional pathways and coefficients still need
 independent constraints before production promotion.
 
+The next [operations, storage and initialization comparison](operations-storage-initialization.md)
+tests continuous drainage carry, measured-stage Sacramento storage and consistent
+constituent warmup. Event-specific reservoir and irrigation data remain necessary
+for observed runoff closure; a numerically closed kernel cannot replace them.
+
 The limiting factor is now demonstrable skill, not access to more compute or
 more switches. The sequence is:
 

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "classification": "Prespecified tangent mainstem channel-storage sensitivity; retrospective accounting, not calibrated routing or forecast skill",
+  "declared_at_utc": "2026-12-04T19:03:40Z",
+  "frozen_before_new_stage_value_retrieval": true,
+  "prior_budget": "../river_operations/results/20261204-bypass.json",
+  "prior_budget_sha256": "fa6a20c32ce833958fd8025c3f487e7b93b2884fed35f19ceb8ded4061b0f1c8",
+  "windows_utc": {
+    "pre_origin_72h": ["2026-04-05T07:00:00Z", "2026-04-08T07:00:00Z"],
+    "release_pulse": ["2026-04-08T07:00:00Z", "2026-04-18T07:00:00Z"],
+    "later_storm": ["2026-04-20T07:00:00Z", "2026-04-26T07:00:00Z"],
+    "independent_november": ["2026-11-17T08:00:00Z", "2026-12-01T08:00:00Z"]
+  },
+  "width_source": {
+    "frozen_april_dataset": "Same observations.sqlite and river_geometry.json already hash-addressed by the prior experiment",
+    "sites": ["11390500", "11425500", "11447650"],
+    "measurement_start_inclusive_utc": "2016-04-01T07:00:00Z",
+    "measurement_end_exclusive_utc": "2026-04-01T07:00:00Z",
+    "selection": "Every finite positive complete channel flow/area/width/velocity measurement in this fixed ten-year period; do not select measurements by event outcomes",
+    "fixed_cases": {"width_p10": 0.1, "width_median": 0.5, "width_p90": 0.9},
+    "quantile_method": "numpy linear empirical quantile",
+    "scope": "Widths are measurements at three gauge sections, not surveyed reach-wide bank/floodplain geometry. Cases are sensitivity assumptions, neither statistical prediction intervals nor proven spatial bounds. Same fixed widths in April and November."
+  },
+  "stage_sources": {
+    "11390500": {"parameter_code": "63160", "time_series_id": "8cec30735de0442fb076c79fe9746bf3", "units": "ft", "datum": "Published stream water level NAVD88"},
+    "11425500": {"parameter_code": "63160", "time_series_id": "6a14dda0c949452991f977f0be78282c", "units": "ft", "datum": "Published stream water level NAVD88"},
+    "11447650": {"parameter_code": "00065", "time_series_id": "37732a1d42d8413382a350ecaef0be45", "units": "ft", "datum": "Local gauge height; current location metadata lacks absolute datum. Use temporal differences only; historical100ft offset belowNGVD29 is not assumed to be a verified2026 NAVD88 conversion."}
+  },
+  "geometry": {
+    "line": "Frozen November2026 NLDI line geography; postdates April. Use only fixed reach lengths between original gauges.",
+    "separate_vintages": "This test uses pre-April mainstem width measurements. It does NOT use the Gridley1987-1998 upstream proxy for lowerFeather. DWR2010 surveyed bathymetry metadata is retained separately; incomplete bank coverage and unavailable point data prevent a bank-complete storage integral now.",
+    "formula": "For each covered interval: deltaS=L/6*((2*Wu+Wd)*deltaHu+(Wu+2*Wd)*deltaHd). This is the exact longitudinal integral of linear width times linear temporal stage change. Widths fixed in time; no absolute interpolation between incompatible stage datums.",
+    "conservation_sign": "Corrected unresolved residual = measured inflow volume minus measured outflow volume minus mainstem deltaS. Positive storage gain consumes positive net inflow; release is negative deltaS.",
+    "unmodeled_storage": "LowerFeather, Bear, American gauge-to-mouth reaches; ColusaDrain and RidgeCut; connected floodplain, bank storage and other lateral volumes remain unknown. No residual-derived storage or width multiplier."
+  },
+  "coverage": "Start from the prior all-available-case common intervals including CDR/RCS/FWB. Require both endpoints for all three stage series at each interval, strict1.5*900s native gap ceiling. Exclude any nonempty USGS qualifier, missing/nonfinite values, wrong units/parameter/series, conflicting duplicate times. No gap bridging. Every zero-storage and width case uses the same further intersection. Report prior-vs-new support and re-evaluated original/expanded flux residuals explicitly.",
+  "datum_and_time": "USGS explicit UTC timestamps and internationalfoot0.3048m. Constant station datum offsets cancel only within each covered interval; constant datum changes are not inferred or subtracted from outcomes. Verify direct NAVD88 versus gauge-height difference where both exist, report unexplained jumps, and reject ambiguous in-window datum transitions. Do not use a full-window endpoint delta against gapped flow integration.",
+  "quality_diagnostics": "Report measurement dates, count, flow/width ranges and available historical stage coverage; event flow/stage ranges; source flags, supported interval blocks, signed and absolute stage increments, storage equivalent mean flux, residual before/after, exact adjacent-reach/exterior cancellation. Stage and rated discharge may share measurement errors. Field measurement stage is reported unavailable if not supplied by authoritative records.",
+  "decision": "Retain gains and failures. No live solver geometry, routing, storage or calibration changes. The previously examined April/November budget windows are diagnosis, not untouched forecast holdouts. Do not conclude total-storage closure or falsification from a mainstem-only tangent calculation.",
+  "resources": {"research_cpu_percent": 100, "research_memory_gib": 8, "parallel_research_jobs": 1, "priority": "after soil and before full-kappa warmup; weather reserved"}
+}

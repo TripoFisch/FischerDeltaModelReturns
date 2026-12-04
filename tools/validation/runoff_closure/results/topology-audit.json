@@ -1,0 +1,1757 @@
+{
+  "schema": 1,
+  "classification": "Post-replay observational topology completion; no model parameter, prediction, source observation or score change",
+  "original_results_sha256": "0233991da570238f9d2c968c9c2af204c299fa5ba003887a77a26faaf7e8d7f1",
+  "same_operations_input_sha256": "f1ac2a87b5f1e82e49b5a9fa8735320fd2a913ebf0c3252d1f0bdeb3369a7fae",
+  "ledger_sha256": "19c89d9c976215f1314653d7149aac033b24ef5af5aa8b342baa44a4bd311252",
+  "added_unknown_capable_edges": [
+    "emergency_lake_to_kreth_export",
+    "main36_leakage",
+    "creek_precipitation",
+    "creek_evaporation"
+  ],
+  "source": "Primary JVID2025report PDFp17 supports possible emergencyLake-to-Kreth supply; other terms are explicitly possible physical boundaries, not assumed measured values.",
+  "interpretation": "The expanded lake/main/farm/creek network excludes irrigated land/storage/ET. Net delivery need not leave the geographical watershed; returns require separate observations.",
+  "operations": {
+    "nov18_stage_iv": {
+      "lake": {
+        "start": 1795003200,
+        "end": 1795435200,
+        "nodes": [
+          "reservoir"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {},
+        "unknown_terms": {
+          "catchment_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "pardee_import": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "wastewater_to_lake": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lake_seepage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "emergency_lake_to_kreth_export": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_total_meter": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "weir": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "spill": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "reservoir_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "reservoir_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [],
+        "known_signed_sum_m3": 0.0,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      },
+      "creek": {
+        "start": 1795003200,
+        "end": 1795435200,
+        "nodes": [
+          "creek"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {},
+        "unknown_terms": {
+          "resort_fishfarm_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "weir": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "spill": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lateral_surface_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "drainage_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "channel_exchange_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "gauge_outflow": {
+            "coefficient": -1,
+            "reason": "not_an_observed_complete_term"
+          },
+          "creek_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [],
+        "known_signed_sum_m3": 0.0,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      },
+      "lake_main_fishfarms_creek": {
+        "start": 1795003200,
+        "end": 1795435200,
+        "nodes": [
+          "caviar_fishfarm",
+          "creek",
+          "main36",
+          "reservoir",
+          "resort_fishfarm"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {},
+        "unknown_terms": {
+          "catchment_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "pardee_import": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "wastewater_to_lake": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lake_seepage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "emergency_lake_to_kreth_export": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_net_irrigation_delivery": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_leakage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_consumptive_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_consumptive_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lateral_surface_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "drainage_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "channel_exchange_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "gauge_outflow": {
+            "coefficient": -1,
+            "reason": "not_an_observed_complete_term"
+          },
+          "caviar_fishfarm_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "creek_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "main36_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "reservoir_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "reservoir_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [
+          "main36_total_meter",
+          "resort_branch_withdrawal",
+          "resort_fishfarm_return",
+          "weir",
+          "spill",
+          "caviar_fishfarm_withdrawal",
+          "caviar_fishfarm_return"
+        ],
+        "known_signed_sum_m3": 0.0,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      }
+    },
+    "nov18_mrms_hourly": {
+      "lake": {
+        "start": 1795003200,
+        "end": 1795435200,
+        "nodes": [
+          "reservoir"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {},
+        "unknown_terms": {
+          "catchment_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "pardee_import": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "wastewater_to_lake": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lake_seepage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "emergency_lake_to_kreth_export": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_total_meter": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "weir": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "spill": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "reservoir_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "reservoir_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [],
+        "known_signed_sum_m3": 0.0,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      },
+      "creek": {
+        "start": 1795003200,
+        "end": 1795435200,
+        "nodes": [
+          "creek"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {},
+        "unknown_terms": {
+          "resort_fishfarm_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "weir": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "spill": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lateral_surface_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "drainage_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "channel_exchange_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "gauge_outflow": {
+            "coefficient": -1,
+            "reason": "not_an_observed_complete_term"
+          },
+          "creek_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [],
+        "known_signed_sum_m3": 0.0,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      },
+      "lake_main_fishfarms_creek": {
+        "start": 1795003200,
+        "end": 1795435200,
+        "nodes": [
+          "caviar_fishfarm",
+          "creek",
+          "main36",
+          "reservoir",
+          "resort_fishfarm"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {},
+        "unknown_terms": {
+          "catchment_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "pardee_import": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "wastewater_to_lake": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lake_seepage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "emergency_lake_to_kreth_export": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_net_irrigation_delivery": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_leakage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_consumptive_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_consumptive_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lateral_surface_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "drainage_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "channel_exchange_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "gauge_outflow": {
+            "coefficient": -1,
+            "reason": "not_an_observed_complete_term"
+          },
+          "caviar_fishfarm_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "creek_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "main36_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "reservoir_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "reservoir_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [
+          "main36_total_meter",
+          "resort_branch_withdrawal",
+          "resort_fishfarm_return",
+          "weir",
+          "spill",
+          "caviar_fishfarm_withdrawal",
+          "caviar_fishfarm_return"
+        ],
+        "known_signed_sum_m3": 0.0,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      }
+    },
+    "nov29_stage_iv": {
+      "lake": {
+        "start": 1795953600,
+        "end": 1796281200,
+        "nodes": [
+          "reservoir"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {},
+        "unknown_terms": {
+          "catchment_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "pardee_import": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "wastewater_to_lake": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lake_seepage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "emergency_lake_to_kreth_export": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_total_meter": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "weir": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "spill": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "reservoir_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "reservoir_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [],
+        "known_signed_sum_m3": 0.0,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      },
+      "creek": {
+        "start": 1795953600,
+        "end": 1796281200,
+        "nodes": [
+          "creek"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {
+          "gauge_outflow": {
+            "value_m3": 21352.74292539648,
+            "coefficient": -1
+          }
+        },
+        "unknown_terms": {
+          "resort_fishfarm_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "weir": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "spill": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lateral_surface_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "drainage_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "channel_exchange_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "creek_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [],
+        "known_signed_sum_m3": -21352.74292539648,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      },
+      "lake_main_fishfarms_creek": {
+        "start": 1795953600,
+        "end": 1796281200,
+        "nodes": [
+          "caviar_fishfarm",
+          "creek",
+          "main36",
+          "reservoir",
+          "resort_fishfarm"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {
+          "gauge_outflow": {
+            "value_m3": 21352.74292539648,
+            "coefficient": -1
+          }
+        },
+        "unknown_terms": {
+          "catchment_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "pardee_import": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "wastewater_to_lake": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lake_seepage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "emergency_lake_to_kreth_export": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_net_irrigation_delivery": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_leakage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_consumptive_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_consumptive_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lateral_surface_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "drainage_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "channel_exchange_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "creek_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "main36_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "reservoir_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "reservoir_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [
+          "main36_total_meter",
+          "resort_branch_withdrawal",
+          "resort_fishfarm_return",
+          "weir",
+          "spill",
+          "caviar_fishfarm_withdrawal",
+          "caviar_fishfarm_return"
+        ],
+        "known_signed_sum_m3": -21352.74292539648,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      }
+    },
+    "nov29_mrms_hourly": {
+      "lake": {
+        "start": 1795953600,
+        "end": 1796281200,
+        "nodes": [
+          "reservoir"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {},
+        "unknown_terms": {
+          "catchment_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "pardee_import": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "wastewater_to_lake": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lake_seepage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "emergency_lake_to_kreth_export": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_total_meter": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "weir": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "spill": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "reservoir_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "reservoir_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [],
+        "known_signed_sum_m3": 0.0,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      },
+      "creek": {
+        "start": 1795953600,
+        "end": 1796281200,
+        "nodes": [
+          "creek"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {
+          "gauge_outflow": {
+            "value_m3": 21352.74292539648,
+            "coefficient": -1
+          }
+        },
+        "unknown_terms": {
+          "resort_fishfarm_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "weir": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "spill": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lateral_surface_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "drainage_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "channel_exchange_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "creek_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [],
+        "known_signed_sum_m3": -21352.74292539648,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      },
+      "lake_main_fishfarms_creek": {
+        "start": 1795953600,
+        "end": 1796281200,
+        "nodes": [
+          "caviar_fishfarm",
+          "creek",
+          "main36",
+          "reservoir",
+          "resort_fishfarm"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {
+          "gauge_outflow": {
+            "value_m3": 21352.74292539648,
+            "coefficient": -1
+          }
+        },
+        "unknown_terms": {
+          "catchment_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "pardee_import": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "wastewater_to_lake": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lake_seepage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "emergency_lake_to_kreth_export": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_net_irrigation_delivery": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_leakage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_consumptive_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_consumptive_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lateral_surface_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "drainage_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "channel_exchange_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "creek_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "main36_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "reservoir_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "reservoir_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [
+          "main36_total_meter",
+          "resort_branch_withdrawal",
+          "resort_fishfarm_return",
+          "weir",
+          "spill",
+          "caviar_fishfarm_withdrawal",
+          "caviar_fishfarm_return"
+        ],
+        "known_signed_sum_m3": -21352.74292539648,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      }
+    },
+    "january2026": {
+      "lake": {
+        "start": 1767250800,
+        "end": 1769929200,
+        "nodes": [
+          "reservoir"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {},
+        "unknown_terms": {
+          "catchment_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "pardee_import": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "wastewater_to_lake": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lake_seepage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "emergency_lake_to_kreth_export": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_total_meter": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "weir": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "spill": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "reservoir_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "reservoir_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [],
+        "known_signed_sum_m3": 0.0,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      },
+      "creek": {
+        "start": 1767250800,
+        "end": 1769929200,
+        "nodes": [
+          "creek"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {},
+        "unknown_terms": {
+          "resort_fishfarm_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "weir": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "spill": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lateral_surface_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "drainage_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "channel_exchange_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "gauge_outflow": {
+            "coefficient": -1,
+            "reason": "not_an_observed_complete_term"
+          },
+          "creek_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [],
+        "known_signed_sum_m3": 0.0,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      },
+      "lake_main_fishfarms_creek": {
+        "start": 1767250800,
+        "end": 1769929200,
+        "nodes": [
+          "caviar_fishfarm",
+          "creek",
+          "main36",
+          "reservoir",
+          "resort_fishfarm"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {},
+        "unknown_terms": {
+          "catchment_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "pardee_import": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "wastewater_to_lake": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lake_seepage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "emergency_lake_to_kreth_export": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_net_irrigation_delivery": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_leakage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_consumptive_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_consumptive_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lateral_surface_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "drainage_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "channel_exchange_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "gauge_outflow": {
+            "coefficient": -1,
+            "reason": "not_an_observed_complete_term"
+          },
+          "caviar_fishfarm_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "creek_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "main36_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "reservoir_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "reservoir_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [
+          "main36_total_meter",
+          "resort_branch_withdrawal",
+          "resort_fishfarm_return",
+          "weir",
+          "spill",
+          "caviar_fishfarm_withdrawal",
+          "caviar_fishfarm_return"
+        ],
+        "known_signed_sum_m3": 0.0,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      }
+    },
+    "february2026": {
+      "lake": {
+        "start": 1769929200,
+        "end": 1772348400,
+        "nodes": [
+          "reservoir"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {},
+        "unknown_terms": {
+          "catchment_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "pardee_import": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "wastewater_to_lake": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lake_seepage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "emergency_lake_to_kreth_export": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_total_meter": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "weir": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "spill": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "reservoir_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "reservoir_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [],
+        "known_signed_sum_m3": 0.0,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      },
+      "creek": {
+        "start": 1769929200,
+        "end": 1772348400,
+        "nodes": [
+          "creek"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {
+          "gauge_outflow": {
+            "value_m3": 29519412.096438374,
+            "coefficient": -1
+          }
+        },
+        "unknown_terms": {
+          "resort_fishfarm_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "weir": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "spill": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lateral_surface_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "drainage_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "channel_exchange_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "creek_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [],
+        "known_signed_sum_m3": -29519412.096438374,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      },
+      "lake_main_fishfarms_creek": {
+        "start": 1769929200,
+        "end": 1772348400,
+        "nodes": [
+          "caviar_fishfarm",
+          "creek",
+          "main36",
+          "reservoir",
+          "resort_fishfarm"
+        ],
+        "status": "unresolved_missing_terms",
+        "known_terms": {
+          "gauge_outflow": {
+            "value_m3": 29519412.096438374,
+            "coefficient": -1
+          }
+        },
+        "unknown_terms": {
+          "catchment_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "pardee_import": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "wastewater_to_lake": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "lake_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lake_seepage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "emergency_lake_to_kreth_export": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_net_irrigation_delivery": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_leakage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_consumptive_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_consumptive_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "lateral_surface_inflow": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_precipitation": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_evaporation": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "drainage_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_return": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "downstream_irrigation_withdrawal": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "channel_exchange_loss": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "caviar_fishfarm_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "creek_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "creek_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "main36_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "main36_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "reservoir_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "reservoir_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_initial_storage": {
+            "coefficient": 1,
+            "reason": "not_provided"
+          },
+          "resort_fishfarm_final_storage": {
+            "coefficient": -1,
+            "reason": "not_provided"
+          }
+        },
+        "internally_canceled_transfers": [
+          "main36_total_meter",
+          "resort_branch_withdrawal",
+          "resort_fishfarm_return",
+          "weir",
+          "spill",
+          "caviar_fishfarm_withdrawal",
+          "caviar_fishfarm_return"
+        ],
+        "known_signed_sum_m3": -29519412.096438374,
+        "residual_m3": null,
+        "control_volume_scope": "Selected lake/main/farm/creek network, not the geographical watershed. Net irrigation delivery leaves this network even if fields lie within the catchment; field storage/ET are outside and any return must cross an observed boundary separately.",
+        "equation": "initial storage + inflows - outflows - final storage = residual; unknown terms are not zero",
+        "interpretation": "Even complete observations may leave measurement error or omitted physics; no residual is fitted to an operations or soil parameter."
+      }
+    }
+  }
+}

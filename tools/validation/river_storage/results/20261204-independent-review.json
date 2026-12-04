@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "reviewer": "independent river_ledger agent",
+  "published_result_sha256": "5a52a7d3453e980d9b20633b38b9fc2edac95312b1f2f2286c2410e84e9bff05",
+  "prepared_data_sha256": "086e087741a76e66118c82dbf6b90cd5c5c395bf7a20fc83ff254978f62df1c5",
+  "checks": {
+    "storage_and_corrected_residual_arithmetic_values": 384,
+    "maximum_absolute_arithmetic_difference_m3": 1.4901161193847656e-08,
+    "raw_stage_difference_summary_values": 36,
+    "maximum_raw_stage_summary_difference_m": 0.0,
+    "raw_stage_source_hashes_verified": 10,
+    "independent_empirical_width_quantiles_verified": 9,
+    "covered_hours_by_window": {
+      "pre_origin_72h": 68.25,
+      "release_pulse": 186.0,
+      "later_storm": 123.0,
+      "independent_november": 303.0
+    },
+    "prior_bypass_flux_volumes_and_masks_exactly_equal": true
+  },
+  "methods": [
+    "Independently integrated linear width times covered temporal stage change with three-point Gaussian quadrature for every width/reach/window, including adjacent-reach sum and zero-storage case.",
+    "Checked all corrected residuals and signed reductions from independentDeltaS, including expanded network external-boundary cancellation.",
+    "Rebuilt stage values directly from original hashed USGSJSON, exact timestamps, declared sensor IDs,feet\u00d70.3048 and source-quality flags; all covered endpoints are native observations, with no interpolation required. Recomputed signed/absolute/max covered stage differences.",
+    "Independently sorted positive complete measurement widths and linearly interpolated empirical quantiles.",
+    "Verified final published result is byte-identical to the reviewed compute result."
+  ],
+  "interpretation": "No numerical blocker. Upper residual improves pre-origin and November but worsens pulse and later storm; lower reach worsens in all four windows for every declared width sensitivity. These are mainstem tangent sensitivities, not measured reach-wide/floodplain storage or forecast skill."
+}

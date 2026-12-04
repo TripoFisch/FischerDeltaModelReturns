@@ -1,5 +1,10 @@
 # Soil drainage, Sacramento operations and salinity transport
 
+Follow-up: [continuous budgets, Sacramento storage and consistent initialization](operations-storage-initialization.md)
+extends these experiments and preserves their original outcomes. In particular,
+the independent monthly runoff cases below do not describe a continuous
+two-month groundwater replay.
+
 December 4, 2026. This round continues the [previous quality experiments](quality-followup-20261204.md)
 on the Bay compute server. It separates three questions: whether an equation
 conserves the quantity it claims to carry, whether its assumptions represent

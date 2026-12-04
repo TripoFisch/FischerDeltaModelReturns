@@ -1,0 +1,404 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-04",
+  "status": "event_operations_unavailable_in_inspected_sources",
+  "required_event_windows": [
+    "2026-01",
+    "2026-02",
+    "2026-11"
+  ],
+  "observed_budget_closed": false,
+  "search_scope": "Public JVID pages, 12 current board attachments, historical board filters, official California public water-use datastore; not an exhaustive CalWATRS search.",
+  "primary_report": {
+    "url": "https://ceqanet.lci.ca.gov/2025081052",
+    "bundle_file": "sources/jvid-2025-is-mnd.pdf",
+    "sha256": "541fcca50b1efa89aadd5098ded403fc442772ace638a264cac462ec55d9f05a",
+    "bytes": 16730377,
+    "pages_checked": [
+      16,
+      17,
+      102
+    ]
+  },
+  "meter_scope_erratum": {
+    "supersedes_description_only": [
+      "../evidence.json",
+      "../results.json"
+    ],
+    "total_main_upstream_of_resort_branch": "Lake withdrawal includes Resort fish-farm supply; cannot be treated as net irrigation export.",
+    "net_irrigation_delivery_after_resort_branch": "Leaves the selected water-delivery network, not necessarily the geographical watershed.",
+    "resort_return": "Returns to creek; internal if farm and creek both enclosed.",
+    "caviar_withdrawal": "Separate lake outlet.",
+    "weir": "Includes generators and cone valve; never add both total and components.",
+    "S014122": "Overlapping and normalized historical estimate; not independent measured 2026 loss.",
+    "prior_predictions_changed": false
+  },
+  "public_datastore": {
+    "resource_id": "621c31ae-7ea0-4915-b7dc-dfcb7efc77b9",
+    "successful_queries": 2,
+    "coverage": [
+      {
+        "APPL_ID": "A005648B",
+        "first_year": 2009,
+        "last_year": 2024,
+        "rows": 516
+      },
+      {
+        "APPL_ID": "A012342A",
+        "first_year": 2009,
+        "last_year": 2024,
+        "rows": 516
+      },
+      {
+        "APPL_ID": "A017605",
+        "first_year": 2009,
+        "last_year": 2024,
+        "rows": 516
+      },
+      {
+        "APPL_ID": "S014122",
+        "first_year": 2009,
+        "last_year": 2024,
+        "rows": 540
+      }
+    ],
+    "rows_with_year_at_least_2025": 0,
+    "scope_limit": "No rows in this dataset is not proof that district or CalWATRS has no newer records."
+  },
+  "gaps": [
+    "Endpoint reservoir and channel storage",
+    "Actual Pardee-to-lake imports",
+    "Weir, spill and fish-farm withdrawal/return hydrographs",
+    "Main-meter location and net irrigation delivery",
+    "Creek irrigation withdrawals and drainage returns",
+    "Lake/channel atmospheric and seepage exchange",
+    "Spatially matched upstream inflow"
+  ],
+  "access_limitations": [
+    "Interactive browser unavailable; public CalWATRS page did not expose searchable records to web reader."
+  ],
+  "data_request": {
+    "path": "DATA_REQUEST.md",
+    "status": "draft_not_sent"
+  },
+  "bundle": {
+    "file": "operations-source-bundle-20261204-v2.tar.gz",
+    "sha256": "c700de1925c47228b11eeb9958284d82a9f3e8fab27a1650f951dc16ed722818",
+    "bytes": 19907007,
+    "compute_path": "/srv/fdmr-compute/research/operations-sources-20261204/operations-source-bundle-20261204-v2.tar.gz"
+  },
+  "retrievals": [
+    {
+      "file": "agenda-22.pdf",
+      "url": "https://www.jvid.org/files/af3dea016/Agenda+111226+Sp+Mtg.pdf",
+      "final_url": "https://www.jvid.org/files/af3dea016/Agenda+111226+Sp+Mtg.pdf",
+      "status": 200,
+      "content_type": "application/pdf; charset=utf-8",
+      "bytes": 309683,
+      "retrieved_utc": "2026-12-04T19:00:56.803969+00:00",
+      "sha256": "e2a17fbadc741cc8a5b0128d1c42d7c5bebcbce96409629e82190001be63a669"
+    },
+    {
+      "file": "agenda-25.pdf",
+      "url": "https://www.jvid.org/files/de71a6f70/Agenda+111126+CANCELATION+NOTICE.pdf",
+      "final_url": "https://www.jvid.org/files/de71a6f70/Agenda+111126+CANCELATION+NOTICE.pdf",
+      "status": 200,
+      "content_type": "application/pdf; charset=utf-8",
+      "bytes": 249750,
+      "retrieved_utc": "2026-12-04T19:00:56.961989+00:00",
+      "sha256": "578c033045bfe645bf8d1c5aa9330c0d44d1411ee32edc90692e9ff1f56ffe51"
+    },
+    {
+      "file": "agenda-28.pdf",
+      "url": "https://www.jvid.org/files/a842af292/Agenda+101426.pdf",
+      "final_url": "https://www.jvid.org/files/a842af292/Agenda+101426.pdf",
+      "status": 200,
+      "content_type": "application/pdf; charset=utf-8",
+      "bytes": 305070,
+      "retrieved_utc": "2026-12-04T19:00:56.800516+00:00",
+      "sha256": "02cc165564ec2999355c32e5a00bd232cf490539902508f15c4b506ac004d792"
+    },
+    {
+      "file": "agenda-31.pdf",
+      "url": "https://www.jvid.org/files/9db98d6c0/Agenda+090926.pdf",
+      "final_url": "https://www.jvid.org/files/9db98d6c0/Agenda+090926.pdf",
+      "status": 200,
+      "content_type": "application/pdf; charset=utf-8",
+      "bytes": 299829,
+      "retrieved_utc": "2026-12-04T19:00:57.554495+00:00",
+      "sha256": "e5e601a2513f3e37863bc89c15a619529fc16962390a52ddfbd1683d7a871a89"
+    },
+    {
+      "file": "agenda-34.pdf",
+      "url": "https://www.jvid.org/files/72f298546/Agenda+081226.pdf",
+      "final_url": "https://www.jvid.org/files/72f298546/Agenda+081226.pdf",
+      "status": 200,
+      "content_type": "application/pdf; charset=utf-8",
+      "bytes": 303000,
+      "retrieved_utc": "2026-12-04T19:00:57.138485+00:00",
+      "sha256": "800dfb18dc11b05de71dd66e967ee21e8ea7ddb59cba20daf24b8bc415bb40cd"
+    },
+    {
+      "file": "agenda-37.pdf",
+      "url": "https://www.jvid.org/files/4f4efb12e/Agenda+070826.pdf",
+      "final_url": "https://www.jvid.org/files/4f4efb12e/Agenda+070826.pdf",
+      "status": 200,
+      "content_type": "application/pdf; charset=utf-8",
+      "bytes": 305324,
+      "retrieved_utc": "2026-12-04T19:00:57.224149+00:00",
+      "sha256": "dba539df6aed338d679a05fc9ffec87a846484e96ea6b3fa0a26c7688b715dbc"
+    },
+    {
+      "file": "agenda-40.pdf",
+      "url": "https://www.jvid.org/files/e7776de22/Agenda+061026+CANCELATION+NOTICE.pdf",
+      "final_url": "https://www.jvid.org/files/e7776de22/Agenda+061026+CANCELATION+NOTICE.pdf",
+      "status": 200,
+      "content_type": "application/pdf; charset=utf-8",
+      "bytes": 252766,
+      "retrieved_utc": "2026-12-04T19:00:57.434457+00:00",
+      "sha256": "fd0f2b4188de2b94a7bb62e92f7eaa6551b3a56d85e003a6ff64f9d58eddd985"
+    },
+    {
+      "file": "agenda-43.pdf",
+      "url": "https://www.jvid.org/files/e84616d25/Agenda+051326.pdf",
+      "final_url": "https://www.jvid.org/files/e84616d25/Agenda+051326.pdf",
+      "status": 200,
+      "content_type": "application/pdf; charset=utf-8",
+      "bytes": 312435,
+      "retrieved_utc": "2026-12-04T19:00:57.486811+00:00",
+      "sha256": "9e42000cacc3e1c019b8d0390f205a3c0303cf2176063cc8ce38506c6cf3d347"
+    },
+    {
+      "file": "agenda-46.pdf",
+      "url": "https://www.jvid.org/files/cf233d514/Agenda+040826.pdf",
+      "final_url": "https://www.jvid.org/files/cf233d514/Agenda+040826.pdf",
+      "status": 200,
+      "content_type": "application/pdf; charset=utf-8",
+      "bytes": 279526,
+      "retrieved_utc": "2026-12-04T19:00:57.843941+00:00",
+      "sha256": "8a2378cddc6459e10f95f80573dab222a1bfc8d8620977a3cd256f9dac0c4e6e"
+    },
+    {
+      "file": "agenda-49.pdf",
+      "url": "https://www.jvid.org/files/55705a184/Agenda+031126+CANCELATION+NOTICE.pdf",
+      "final_url": "https://www.jvid.org/files/55705a184/Agenda+031126+CANCELATION+NOTICE.pdf",
+      "status": 200,
+      "content_type": "application/pdf; charset=utf-8",
+      "bytes": 248849,
+      "retrieved_utc": "2026-12-04T19:00:57.894069+00:00",
+      "sha256": "ac94b2123929e4bbbee4aec9d826e551af065070edb9b7198b170cc07c314458"
+    },
+    {
+      "file": "agenda-52.pdf",
+      "url": "https://www.jvid.org/files/865066e0a/Agenda+021126.pdf",
+      "final_url": "https://www.jvid.org/files/865066e0-aaa1-4581-91b5-55a96aa63076/archived",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 94158,
+      "retrieved_utc": "2026-12-04T19:00:57.932886+00:00",
+      "sha256": "1641701adcff80877efaf00e09db774ab5ee8ac0cc916c439b167edbfdf5e6ea"
+    },
+    {
+      "file": "agenda-55.pdf",
+      "url": "https://www.jvid.org/files/12dab058d/Agenda+011426.pdf",
+      "final_url": "https://www.jvid.org/files/12dab058-dfd0-4cd7-b9eb-2f451bacfdc1/archived",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 94158,
+      "retrieved_utc": "2026-12-04T19:00:58.210002+00:00",
+      "sha256": "c627245161ae64c54de00ad5070f3586bf8b94a50b268d4cc7aeb9c23ecca510"
+    },
+    {
+      "file": "agenda-february-direct.pdf",
+      "url": "https://www.jvid.org/files/865066e0a/Agenda+021126.pdf?get_file=true",
+      "final_url": "https://www.jvid.org/files/865066e0a/Agenda+021126.pdf?get_file=true",
+      "status": 200,
+      "content_type": "application/pdf; charset=utf-8",
+      "bytes": 143924,
+      "retrieved_utc": "2026-12-04T19:17:10.359081+00:00",
+      "sha256": "10923bf4fdaccf67dab6b11515f3bcba6fafe68d82004c86bb8a30519f4f3a47"
+    },
+    {
+      "file": "agenda-january-direct.pdf",
+      "url": "https://www.jvid.org/files/12dab058d/Agenda+011426.pdf?get_file=true",
+      "final_url": "https://www.jvid.org/files/12dab058d/Agenda+011426.pdf?get_file=true",
+      "status": 200,
+      "content_type": "application/pdf; charset=utf-8",
+      "bytes": 140703,
+      "retrieved_utc": "2026-12-04T19:17:10.196913+00:00",
+      "sha256": "82dc5eaac368f5169cd27e4c55d08c202332c5b1f1725a0012d01212c2a02bd3"
+    },
+    {
+      "file": "calwatrs-reporting.html",
+      "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/water_diversion_reporting/",
+      "final_url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/water_diversion_reporting/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 72952,
+      "retrieved_utc": "2026-12-04T19:00:18.493319+00:00",
+      "sha256": "a28788b6a163f95292ea26c058d3caa3773ab7260705fef2ee14af276a1b9ae2"
+    },
+    {
+      "file": "calwatrs.html",
+      "url": "https://www.waterboards.ca.gov/upward/calwatrs/",
+      "final_url": "https://www.waterboards.ca.gov/upward/calwatrs/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 56828,
+      "retrieved_utc": "2026-12-04T19:00:18.542094+00:00",
+      "sha256": "925d250b982d7ddc5b2399a615a5d0ca932556271c39914d0eab45b1d423fbab"
+    },
+    {
+      "file": "jvid-board-2024.html",
+      "url": "https://www.jvid.org/board-meetings?year=2024",
+      "final_url": "https://www.jvid.org/board-meetings?year=2024",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 93297,
+      "retrieved_utc": "2026-12-04T19:00:18.392909+00:00",
+      "sha256": "fe6263edd450b1ffe6ab5d4a7e8117a36925abb23e6f46229ca32d997f9da471"
+    },
+    {
+      "file": "jvid-board-2025.html",
+      "url": "https://www.jvid.org/board-meetings?year=2025",
+      "final_url": "https://www.jvid.org/board-meetings?year=2025",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 93297,
+      "retrieved_utc": "2026-12-04T19:00:18.428331+00:00",
+      "sha256": "472ab8b3823de7d17870a54ea979f84f61c4378da6bdcf4358c6df666c6c9a67"
+    },
+    {
+      "file": "jvid-board.html",
+      "url": "https://www.jvid.org/board-meetings",
+      "final_url": "https://www.jvid.org/board-meetings",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 104470,
+      "retrieved_utc": "2026-12-04T18:55:54.292049+00:00",
+      "sha256": "d0d159830c49e4377808430609efa29d7742214a8a76591cbd4b2d52b49aca64"
+    },
+    {
+      "file": "jvid-contact.html",
+      "url": "https://www.jvid.org/contact-us",
+      "final_url": "https://www.jvid.org/contact-us",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 95402,
+      "retrieved_utc": "2026-12-04T19:03:19.827434+00:00",
+      "sha256": "efe65ae9d875a3c112a5865014564fa56f71e61a5759b7761ed7e394fa0a5f25"
+    },
+    {
+      "file": "jvid-manager.html",
+      "url": "https://www.jvid.org/luis-pena",
+      "final_url": "https://www.jvid.org/luis-pena",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 92781,
+      "retrieved_utc": "2026-12-04T19:03:19.432896+00:00",
+      "sha256": "4bb57445eaa6f079b66ea8a6c2099f49ec6b17e8c02eabed98c4c154eb19acb2"
+    },
+    {
+      "file": "jvid-operations.html",
+      "url": "https://www.jvid.org/operations",
+      "final_url": "https://www.jvid.org/operations",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 93013,
+      "retrieved_utc": "2026-12-04T18:55:53.925671+00:00",
+      "sha256": "83a520ebfdcc0c72ae82545cfaadc7d44ff20ace7ee750eeb2a75262794f6bde"
+    },
+    {
+      "file": "jvid-sitemap.xml",
+      "url": "https://www.jvid.org/sitemap.xml",
+      "final_url": "https://www.jvid.org/sitemap.xml",
+      "status": 200,
+      "content_type": "text/xml; charset=utf-8",
+      "bytes": 4716,
+      "retrieved_utc": "2026-12-04T18:55:54.049556+00:00",
+      "sha256": "e2ce2da8102293c94bf6cd14bbb72f5e1908cc276c6cfa096b5c2e30ee0ddc21"
+    },
+    {
+      "file": "jvid-transparency.html",
+      "url": "https://www.jvid.org/transparency.html",
+      "final_url": "https://www.jvid.org/transparency.html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 92388,
+      "retrieved_utc": "2026-12-04T19:00:18.503730+00:00",
+      "sha256": "4f2f95a42566b0a2f50f7752ad71df0be2a562c36af9ec2b0b8acf2314f88d79"
+    },
+    {
+      "file": "jvid-water.html",
+      "url": "https://www.jvid.org/water-supply-update",
+      "final_url": "https://www.jvid.org/water-supply-update",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 92918,
+      "retrieved_utc": "2026-12-04T18:55:53.930612+00:00",
+      "sha256": "08db4f57a1cc7a32ff8020f14e09f7b9d5858882b6376bf98e070a74a8851605"
+    },
+    {
+      "file": "state-jvid-2025plus.json",
+      "url": "https://data.ca.gov/api/3/action/datastore_search_sql?sql=SELECT+%2A+FROM+%22621c31ae-7ea0-4915-b7dc-dfcb7efc77b9%22+WHERE+%22APPL_ID%22+IN+%28%27A005648B%27%2C%27A012342A%27%2C%27A017605%27%2C%27S014122%27%29+AND+%22YEAR%22%3E%3D2025+ORDER+BY+%22YEAR%22%2C%22MONTH%22+LIMIT+1000",
+      "final_url": "https://data.ca.gov/api/3/action/datastore_search_sql?sql=SELECT+%2A+FROM+%22621c31ae-7ea0-4915-b7dc-dfcb7efc77b9%22+WHERE+%22APPL_ID%22+IN+%28%27A005648B%27%2C%27A012342A%27%2C%27A017605%27%2C%27S014122%27%29+AND+%22YEAR%22%3E%3D2025+ORDER+BY+%22YEAR%22%2C%22MONTH%22+LIMIT+1000",
+      "status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 716,
+      "retrieved_utc": "2026-12-04T19:07:52.036180+00:00",
+      "sha256": "989570ebb375200518e229b605e712ed915181c893bd0cd10726d7a1b584223f"
+    },
+    {
+      "file": "state-jvid-year-coverage.json",
+      "url": "https://data.ca.gov/api/3/action/datastore_search_sql?sql=SELECT+%22APPL_ID%22%2C+MIN%28%22YEAR%22%29+AS+first_year%2C+MAX%28%22YEAR%22%29+AS+last_year%2C+COUNT%28%2A%29+AS+rows+FROM+%22621c31ae-7ea0-4915-b7dc-dfcb7efc77b9%22+WHERE+%22APPL_ID%22+IN+%28%27A005648B%27%2C%27A012342A%27%2C%27A017605%27%2C%27S014122%27%29+GROUP+BY+%22APPL_ID%22",
+      "final_url": "https://data.ca.gov/api/3/action/datastore_search_sql?sql=SELECT+%22APPL_ID%22%2C+MIN%28%22YEAR%22%29+AS+first_year%2C+MAX%28%22YEAR%22%29+AS+last_year%2C+COUNT%28%2A%29+AS+rows+FROM+%22621c31ae-7ea0-4915-b7dc-dfcb7efc77b9%22+WHERE+%22APPL_ID%22+IN+%28%27A005648B%27%2C%27A012342A%27%2C%27A017605%27%2C%27S014122%27%29+GROUP+BY+%22APPL_ID%22",
+      "status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 832,
+      "retrieved_utc": "2026-12-04T19:07:51.929120+00:00",
+      "sha256": "0ed14dc7aed8a069f7cd0974c47563f0b49e0ccb0d16bd65bb646655dd23a1d4"
+    },
+    {
+      "file": "state-water-use-metadata.json",
+      "url": "https://data.ca.gov/api/3/action/package_show?id=california-water-rights-water-use-reported",
+      "final_url": "https://data.ca.gov/api/3/action/package_show?id=california-water-rights-water-use-reported",
+      "status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 43595,
+      "retrieved_utc": "2026-12-04T19:03:19.494200+00:00",
+      "sha256": "65867480405d411a587e1f52e68fc35068795d0e4e9f65321448b715491c8f74"
+    },
+    {
+      "file": "state-water-use-schema.json",
+      "url": "https://data.ca.gov/api/3/action/datastore_search?resource_id=621c31ae-7ea0-4915-b7dc-dfcb7efc77b9&limit=1",
+      "final_url": "https://data.ca.gov/api/3/action/datastore_search?resource_id=621c31ae-7ea0-4915-b7dc-dfcb7efc77b9&limit=1",
+      "status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 1063,
+      "retrieved_utc": "2026-12-04T19:06:53.283365+00:00",
+      "sha256": "31eb569589501e1b6da9c3694e6dbc97d0aac1874d024754232115610660d230"
+    }
+  ],
+  "board_attachment_audit": {
+    "obtained": 12,
+    "direct_pdfs": 10,
+    "archived_landing_pages_with_public_downloads": 2,
+    "january_pdf_pages": 1,
+    "february_pdf_pages": 2,
+    "result": "Agendas or cancellation notices; Jan/Feb list monthly water supply reports but do not include the report data. No form submitted."
+  },
+  "latest_district_snapshot": {
+    "as_of": "2026-12-03",
+    "storage_acre_ft": 13327,
+    "lake_elevation_ft": 442.0,
+    "seasonal_office_precipitation_inches": 5.74,
+    "source": "jvid-water.html",
+    "scope": "Undated within the day; not exact-hour event endpoints. Separate from previous audit December1 snapshot."
+  },
+  "reporting_schedule": {
+    "source": "calwatrs-reporting.html",
+    "published": "October1\u2013September30 reporting period, January31 deadline",
+    "inferred_WY2026_deadline": "2027-01-31",
+    "inference_not_literal_date": true
+  }
+}
