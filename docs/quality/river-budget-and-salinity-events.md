@@ -6,11 +6,18 @@ three non-overlapping windows. The historical tributary-delay assumptions
 improve Verona but worsen Freeport's release pulse.** The latter should not
 be promoted to production.
 
-The measured future river and boundary inputs are known in these replays.
+The future river and boundary inputs come from the supplied historical archives.
+Salinity archives contain observed, estimated and reference terms (including
+reference DICU); the explicit `conditional-observed-boundaries` option does
+not make every boundary an observation.
 They isolate physical routing and initial-state effects; they do not measure
 the error of an as-issued weather/operations forecast. This work does not
 establish that we beat DSM2, CNRFC or other issued forecasts at fourteen days.
 That requires the separately operating matched forecast contest.
+
+The subsequent [recent-storm rainfall audit](recent-storm-weather-audit.md)
+checks the actual rain ingested during the last three weeks and identifies
+missing week-two forecast weather and incomplete local Delta rain physics.
 
 ## River timing: a useful improvement with a downstream failure
 

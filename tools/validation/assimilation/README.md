@@ -31,6 +31,14 @@ date. Daily error scores do not validate tidal peaks or spill-pulse timing.
 Per-station analysis/verification coverage and modeled ground wetness accompany
 the results. Dry modeled ground does not validate flooding or observed wetness.
 
+The existing `--conditional-observed-boundaries` flag and archived result label
+identify retrospective boundary information; they do **not** establish that
+every prescribed flow is measured. The archive includes estimated/gap-filled
+river inputs and reference DICU drainage components, including the region's
+`wetter=false` depletion policy. Interpret the comparisons as conditional on
+known archived forcing with mixed provenance. The executed artifacts retain
+their original bytes and labels; this qualification does not change a score.
+
 `portable.py pack REGION RUN STORE PACKAGE` freezes the dependency closure:
 resolved QUAL inputs, HYDRO, the referenced concentration and operating-rule
 DSS files, region geometry/configuration, and a SQLite backup of the read-only
@@ -105,6 +113,37 @@ exactly. All 3,793 scientific numerical fields pass the prespecified tolerance
 is 3.64 × 10⁻¹² µS/cm. Initialized prediction/final-state hashes differ;
 the retained numerical fields pass tolerance. Raw prediction arrays were not
 retained for a pointwise comparison, so this is not called bitwise parity.
+
+### Supplemental storm-period check
+
+The user's recent-heavy-rain concern prompted a separately declared follow-up
+at **November 17, 2026 08:00 UTC**, ending **December 1 at 08:00 UTC**. Its plan
+was frozen before its new scores, after the earlier results were known. The
+same settings, eight withheld stations, seven-day own-water warmup and frozen
+source inputs were used. It covers the November 18–23 storm and the start of
+the November 29–December 3 period. It is not an independent tuning holdout or
+a rain-forcing sensitivity test. Its boundary label explicitly distinguishes
+measured, estimated and reference components.
+
+The result is mixed. Relative daily-mean EC error improves **18.06% → 12.85%**
+(28.9% reduction), but absolute station-day MAE worsens **523.13 → 538.76 µS/cm**
+(3.0% higher). Only **four of eight** station MAEs improve. Port Chicago is
+3.8% worse, Collinsville 14.5% worse, Antioch 42.1% worse and Jersey Point
+25.9% worse. The relative improvement declines from 70.0% on day 1 to 19.5%
+on day 7 and 3.3% on day 14; day 10 is 6.0% worse.
+
+There are **110 of 112** scoreable station-day bins. Bacon Island has only
+40 and 46 finite quarter-hour observations on lead days 3 and 4, below the
+unchanged 48-sample requirement; those gaps remain in coverage. No station was
+replaced. All 3,099 modeled ground cells remain dry, so even this storm-period
+case does not validate inundation or direct rainfall-driven ponding.
+
+`storm-followup-results.json` retains the station-day scores, coverage, budgets
+and paired-state evidence. `storm-followup-receipt.json` retains the supplemental
+plan, source types, hashes and resource receipt. The run used 115.8 CPU seconds
+and 1.11 GiB peak memory under the same one-CPU/eight-GiB cap; both standard
+workers were restored. This strengthens the case for investigating boundary
+behavior and spatial corrections before enabling production assimilation.
 
 ## Archived storm forecast, 3 December 2026
 
