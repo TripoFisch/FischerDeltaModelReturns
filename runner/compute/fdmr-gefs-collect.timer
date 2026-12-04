@@ -1,0 +1,11 @@
+[Unit]
+Description=Retry complete GEFS collection twice hourly
+
+[Timer]
+OnCalendar=*-*-* *:20,50:00
+RandomizedDelaySec=30
+Persistent=true
+Unit=fdmr-gefs-collect.service
+
+[Install]
+WantedBy=timers.target

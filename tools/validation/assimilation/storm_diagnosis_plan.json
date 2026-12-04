@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "question": "Does storm initialization fail through persistent wrong-sign increments, overstrong gain, or temporal representativeness of the 25-hour innovation?",
+  "selection": "Exploratory diagnosis prompted by the known Nov17 failure. Parameters fixed before any new variant scores. Original eight withheld stations are never used as analysis inputs; earlier parameter exploration and legacy date overlap prevent claiming untouched independent validation.",
+  "forcing": "Identical archived own-water hydraulics and mixed measured/estimated/reference boundaries for all branches; not an as-issued forecast or rainfall sensitivity test.",
+  "warmup_days": 7,
+  "common": {"length_m": 10000.0, "space": "log", "base": 100.0, "min_share": 0.5, "max_factor": 3.0},
+  "variants": [
+    {"name": "standard", "window_h": 25.0, "error_ratio": 0.25},
+    {"name": "weaker", "window_h": 25.0, "error_ratio": 1.0},
+    {"name": "tidal_cycle", "window_h": 12.5, "error_ratio": 0.25},
+    {"name": "weaker_tidal_cycle", "window_h": 12.5, "error_ratio": 1.0}
+  ],
+  "rationale": {"weaker": "A fixed observation/model error-variance ratio of one reduces the isolated-point gain from0.8 to0.5 and tests sensitivity to update strength; it is not calibrated to withheld values.", "tidal_cycle": "12.5h approximates one semidiurnal tidal cycle while reducing the time over which storm-varying innovations are averaged. It risks tidal aliasing; compare quarter-hour and daily metrics."},
+  "events": [
+    {"name": "storm_nov17", "origin": "2026-11-17T08:00:00Z", "end": "2026-12-01T08:00:00Z", "role": "known failure diagnosis"},
+    {"name": "oct03", "origin": "2026-10-03T08:00:00Z", "end": "2026-10-17T08:00:00Z", "role": "reused transfer check"},
+    {"name": "nov02", "origin": "2026-11-02T08:00:00Z", "end": "2026-11-16T08:00:00Z", "role": "reused transfer check"},
+    {"name": "reserved_sep17", "origin": "2026-09-17T08:00:00Z", "end": "2026-10-01T08:00:00Z", "role": "unscored in this phase; run all fixed variants after first three, without retuning; legacy overlap possible"}
+  ],
+  "metrics": ["matched daily-mean absolute and relative errors", "quarter-hour MAE/RMSE/bias", "per-station and lead-day scores", "increment reinforcing free error versus overshoot", "pre-origin innovation comparison", "paired EC-volume budgets", "coverage and ground wetness"],
+  "acceptance": "Replicate standard baseline scientific scores within1e-12 absolute+relative tolerance. Report every variant on identical finite masks, all stations and both error measures; no promotion from an aggregate-only win. A candidate must be assessed against both free and standard, including storm regressions and transfer-event harms; reserve-window results cannot be used to retune it.",
+  "safety": "One CPU/8GiB research job at a time. No artificial decay of the EC increment, no future observations, no production/native changes. Save quarter-hour arrays for pointwise reproducibility."
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "classification": "reconstructed antecedent-forecast sensitivity; future-valid observation leakage removed, authentic contemporary capture still unproven",
+  "original_plan_sha256": "7fb73688f6adc8a8f035839db588e966065ddf7ae93db2c4774a009de27b9c62",
+  "declared_after_original_diagnostic": true,
+  "frozen_before_sensitivity_scores": true,
+  "origin_utc": "2026-11-17T08:00:00Z",
+  "antecedent_forecast_issue_utc": "2026-11-16T12:00:00Z",
+  "antecedent_horizon_hours": 24,
+  "replacement_start_utc": "2026-11-16T12:00:00Z",
+  "replacement_hours": 20,
+  "replacement_rule": "Use ensemblemean precipitation from all31members ofNov16 12Z GEFS for the final20initializationhours. Share this identical model-estimated antecedent rain across allNov17futureweather members and allflowcases including observedfuture-rainoracle. This avoids claiming coherent member pairing between differentforecastissues.",
+  "observation_cutoff": "Initialization observation buckets must end<=origin. The lastfullyendedStageIVbucket endsNov16 12Z; noamount fromtheNov17 12Zbucket may initialize anycase.",
+  "source_gate": "all124priorissueGRIBsourceLastModified timestamps must bepresent and<=origin; valid-timefutureforecast totals are allowed because theweather prediction wasissuedbeforeorigin",
+  "unchanged": "alloriginalraintruth, futureweathercases, flowparameters, persistencebaseline, cohorts, scores andnominal240hinitializationlength remain fixed",
+  "limitations": "Priorforecast ensemblemean is estimated antecedentwater, notobservedrain or stateassimilation. OlderStageIVobservations andGEFSsourcefiles were retrievedtoday; this sensitivity removes specificfuturevalid-timeleak, not thecontemporaryarchiveavailabilitylimitation. No coefficient fitted. Originalplan/results remain unchanged."
+}

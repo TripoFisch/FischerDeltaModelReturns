@@ -3,3 +3,6 @@
 
 # Frozen measurement bytes are hash-addressed by the executed transit plan.
 tools/validation/river_budget/inputs/tributary_measurements.json -text whitespace=cr-at-eol
+tools/validation/gefs_weather/inputs/** -text
+tools/validation/gefs_weather/*.json -text
+tools/validation/storm_runoff/results/*.json -text whitespace=cr-at-eol

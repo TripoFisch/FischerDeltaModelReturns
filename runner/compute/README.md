@@ -54,7 +54,11 @@ required or the host cannot support the worker's namespace/cgroup controls.
 For that alternative, start with 8 vCPUs using CPU type `host` and 32 GiB
 fixed guest memory, then follow the same worker and storage checks below.
 
-Start with two worker slots, each capped at one CPU and 8 GiB. More slots
+The research-only commissioning used two worker slots, each capped at one CPU
+and 8 GiB. With the standing [GEFS collector](GEFS.md), keep research worker
+`@1` enabled and reserve slot 2 for weather collection (one CPU, 2 GiB ceiling);
+stop and disable research worker `@2`. Pause the collector timer and verify it
+is inactive before temporarily using a second research worker. More slots
 need measured CPU and memory headroom within the Bay model's allocation.
 Four slots at their 8 GiB ceilings would exhaust the 32 GiB container before
 its other processes have memory, so four slots are not a safe default.

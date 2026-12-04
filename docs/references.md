@@ -3147,11 +3147,11 @@ Used in:
 - `regions/sf-bay-delta/region.toml:169`: bed_slope = 8.96e-4   # NHDPlus V2 slope, length-weighted over 35 flowlines, 82.7 km down from COMID 2824488 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
 - `regions/sf-bay-delta/region.toml:178`: bed_slope = 3.15e-3   # NHDPlus V2 slope, length-weighted over 110 flowlines, 123.3 km down from COMID 8009269 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
 - `regions/sf-bay-delta/region.toml:218`: bed_slope = 8.34e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 42.9 km down from COMID 948020626 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
-- `regions/sf-bay-delta/virtual_gauges.toml:31`: outlet = { comid = 24703576 }   # NHDPlus V2 (ref:nhdplus), unnamed there; it leaves the Calaveras's own channel by a side path, so only its own land counts
-- `regions/sf-bay-delta/virtual_gauges.toml:33`: join_km = 59.9   # where its flowline meets the Calaveras's main stem (NHDPlus V2, ref:nhdplus; tools/validation/storm_inflow)
-- `regions/sf-bay-delta/virtual_gauges.toml:39`: outlet = { comid = 3952113 }   # NHDPlus V2 (ref:nhdplus): Laguna Creek and the land beside it, 397 km2 divergence-routed
-- `regions/sf-bay-delta/virtual_gauges.toml:47`: outlet = { comid = 3951897 }   # NHDPlus V2 (ref:nhdplus): Badger Creek, 100 km2
-- `regions/sf-bay-delta/virtual_gauges.toml:55`: outlet = { comid = 15036559 }   # NHDPlus V2 (ref:nhdplus): Dry Creek near Winters, 133 km2
+- `regions/sf-bay-delta/virtual_gauges.toml:37`: outlet = { comid = 24703576 }   # NHDPlus V2 (ref:nhdplus), unnamed there; it leaves the Calaveras's own channel by a side path, so only its own land counts
+- `regions/sf-bay-delta/virtual_gauges.toml:39`: join_km = 59.9   # where its flowline meets the Calaveras's main stem (NHDPlus V2, ref:nhdplus; tools/validation/storm_inflow)
+- `regions/sf-bay-delta/virtual_gauges.toml:45`: outlet = { comid = 3952113 }   # NHDPlus V2 (ref:nhdplus): Laguna Creek and the land beside it, 397 km2 divergence-routed
+- `regions/sf-bay-delta/virtual_gauges.toml:53`: outlet = { comid = 3951897 }   # NHDPlus V2 (ref:nhdplus): Badger Creek, 100 km2
+- `regions/sf-bay-delta/virtual_gauges.toml:61`: outlet = { comid = 15036559 }   # NHDPlus V2 (ref:nhdplus): Dry Creek near Winters, 133 km2
 - `regions/test-colorado/region.toml:21`: bed_slope = 1.47e-3   # NHDPlus V2 slope, length-weighted over 193 flowlines, 144.8 km down from COMID 20733845 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges giv
 - `tools/catchments.py:12`: attributes from the USGS GeoServer, ref:nhdplus), walking up from the
 - `tools/catchments.py:220`: out = {"built": date.today().isoformat(), "sources": "NHDPlus V2 (ref:nhdplus) through NLDI (ref:nldi); GCN250 (ref:gcn250); "

@@ -1,0 +1,31 @@
+{
+  "unit": "fdmr-storm-runoff-diagnosis.service",
+  "properties": {
+    "ExecMainStatus": "0",
+    "MemoryPeak": "11681792",
+    "CPUUsageNSec": "40535000",
+    "CPUQuotaPerSecUSec": "1s",
+    "MemoryMax": "2147483648",
+    "MemorySwapMax": "0",
+    "TasksMax": "128",
+    "ActiveState": "active",
+    "SubState": "exited"
+  },
+  "data_sha256": "0af768c1b58cf619376877ece490cc9aa8e515c3c05b2ae505dbdf7351d613fd",
+  "plan_sha256": "4f67ef642a88982b4e8c674d6807414715dab323803f359216e458b45822ebe8",
+  "results_sha256": "d5eb2e6de998fcf85d7bd76f31a6b7b8e66d8fced22dbd6e2a4559420895d3fe",
+  "trajectories_sha256": "f5fb740c746d462d3eaf9bd6a70a15efd6d656ece391967a1b04ee4e9405be9f",
+  "receipt_note": "Computation finished in 40.5 ms. Stopped the exited RemainAfterExit unit after accounting to release systemd-run --wait; no running computation interrupted.",
+  "retained_inputs": {
+    "compute": "bay-model:/srv/fdmr-compute/research/storm-runoff-20261204/data.json",
+    "preparation": "CT705:/srv/fdmr-data/scratch/storm-runoff-20261204/data.json",
+    "native_archive_root": "CT705:/srv/fdmr-data/scratch/quality-implementation-mrms",
+    "raw_usgs": "CT705:/srv/fdmr-data/scratch/quality-implementation-rain/dry-creek-usgs-20261101-20261203.json"
+  },
+  "published_file_sha256": {
+    "analysis.json": "67e90699cde3d2699b99bf71d8baaf0abb3ea98b7354d43d25cc66308d35232f",
+    "diagnostic.json": "d5eb2e6de998fcf85d7bd76f31a6b7b8e66d8fced22dbd6e2a4559420895d3fe",
+    "trajectories.json": "f5fb740c746d462d3eaf9bd6a70a15efd6d656ece391967a1b04ee4e9405be9f"
+  },
+  "restoration": "Research capacity returned to salinity_events; standard slot1 intentionally left stopped for its next authorized replay. No slot2 or production changes."
+}

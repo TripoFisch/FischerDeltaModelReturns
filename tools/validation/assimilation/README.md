@@ -145,6 +145,75 @@ and 1.11 GiB peak memory under the same one-CPU/eight-GiB cap; both standard
 workers were restored. This strengthens the case for investigating boundary
 behavior and spatial corrections before enabling production assimilation.
 
+### Fixed storm-diagnosis sensitivities
+
+`storm_diagnosis_plan.json` fixed four variants before their new scores: the
+original 25-hour/error-ratio 0.25 analysis, error ratio 1, a 12.5-hour analysis
+window, and both changes. All retain the 10 km spatial scale, the same eight
+withheld gauges, identical own water and one update at the exact origin.
+November 17, October 3 and November 2 were followed by a reserved September
+17–October 1 window with no intervening parameter changes. That reserved
+window was unscored in this phase; legacy exploration still prevents claiming
+untouched independent validation. All use historical mixed-source boundaries.
+
+The alternatives do **not** repair the storm regression. Absolute MAE of the
+matched daily means, in µS/cm, is:
+
+| Origin | Free | Original | Error ratio 1 | 12.5-hour window | Both changes |
+|---|---:|---:|---:|---:|---:|
+| November 17 | 523.13 | 538.76 | 543.28 | 543.19 | 547.27 |
+| October 3 | 827.92 | 626.95 | 652.52 | 626.22 | 647.59 |
+| November 2 | 610.15 | 514.47 | 516.81 | 508.24 | 511.21 |
+| September 17, reserved | 797.69 | 605.81 | 642.10 | 630.12 | 655.54 |
+
+All three alternatives also increase relative error on the storm and reserved
+windows. A shorter window helps November 2, but the small October improvement
+in absolute daily-mean error accompanies worse relative and quarter-hour
+errors. During the storm, pooled quarter-hour MAE is 643.04 free, 653.70 original,
+657.45 with ratio 1, 656.78 with the shorter window and 660.40 with both changes.
+No candidate warrants promotion. A day-14-only selection would obscure this:
+ratio 1 raises storm day-14 relative skill from 3.3% to 5.6% while worsening
+the full-window errors.
+
+The original storm analysis harms 49 of 110 scoreable station-days: 45
+increments reinforce the free run's error and only four overshoot it.
+Port Chicago initially receives a helpful **+407 µS/cm** update, but the
+evolved initialized branch is **300 µS/cm fresher** than the free branch
+116.5 hours later. This is evidence that the benefit changes as the spatial
+correction travels through the network; it does not identify a unique path
+or prove the coastal boundary is wrong. Increasing the error ratio also
+changes spatial weights: Collinsville's immediate freshening grows from
+580 to 598 µS/cm, so it is not a uniform weakening of the whole update.
+Separate boundary-gradient, flow, geometry and transport tests are needed.
+
+`storm-diagnosis-results.json` preserves every withheld station-day, matched
+quarter-hour station metrics, lead scores, coverage, increment propagation
+and EC-volume budgets. All 3,099 ground cells remain dry. The source and
+runtime hashes, fixed plan and three exact original-baseline parity checks
+are in `storm-diagnosis-receipt.json`. The first three events used 404.8 CPU
+seconds and 1.12 GiB peak memory; the reserved event used 112.8 CPU seconds
+and 0.86 GiB. Each job was capped at one CPU and 8 GiB; its standard worker
+was restored afterward. No production setting changed.
+
+Replay a named case using the previously materialized, frozen input closure:
+
+```sh
+python tools/validation/assimilation/storm_diagnosis.py replay \
+  tools/validation/assimilation/storm_diagnosis_plan.json storm_nov17 \
+  /path/to/frozen /path/to/results/storm_nov17.json
+```
+
+Each replay also saves an NPZ with quarter-hour predictions, verification,
+boundary EC and station-channel flows. Recreate the committed summary from
+the four full results and neighboring hash-verified NPZ files:
+
+```sh
+python tools/validation/assimilation/summarize_storm_diagnosis.py \
+  tools/validation/assimilation/storm-diagnosis-results.json \
+  /path/to/results/storm_nov17.json /path/to/results/oct03.json \
+  /path/to/results/nov02.json /path/to/results/reserved_sep17.json
+```
+
 ## Archived storm forecast, 3 December 2026
 
 `forecast_origin.py REGION RUN STORE OUTPUT` now compares free and initialized

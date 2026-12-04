@@ -23,8 +23,11 @@ Each gauge's flow is an estimate, and labelled as one wherever it is shown
   spread evenly over its 24 hours;
 - in hours without measured rain, the rain the Weather Service forecasts for
   the cell at its centre (fdmr_adapters.noaa_weather); a hindcast uses only
-  measured rain. Hours without either input contribute zero to the estimate
-  and are reported as missing forcing;
+  measured rain. Where configured, a complete captured GEFS ensemble fills
+  absent future hours; each member is routed before taking the mean runoff.
+  These are conditional weather scenarios, not calibrated joint river
+  forecasts. Hours without any input contribute zero to the estimate and
+  are reported as missing forcing;
 - the average antecedent condition (ARC II) for every storm. Setting each
   storm's curve number from SMAP's root-zone wetness percentile
   (runoff.cn_for_wetness) was judged on 130 held-out storms and made the
@@ -44,13 +47,15 @@ import time
 import tomllib
 from pathlib import Path
 
+import numpy as np
+
 from fdmr_adapters import nws_precip, nwps
 from fdmr_adapters.noaa_weather import NWS_FORECAST
 from fdmr_plugins.river_routing import runoff
 from fdmr_plugins.river_routing.wave import regular
 from fdmr_store import Store
 
-from . import forecast
+from . import forecast, rain_ensemble
 
 HOUR = 3600
 DAY = 86_400
@@ -65,11 +70,18 @@ def load(region_dir: Path) -> list[dict]:
     cfg_file, built = Path(region_dir) / "virtual_gauges.toml", Path(region_dir) / "catchments.json"
     if not cfg_file.exists():
         return []
-    gauges = tomllib.loads(cfg_file.read_text(encoding="utf-8")).get("gauge", [])
+    config = tomllib.loads(cfg_file.read_text(encoding="utf-8"))
+    gauges = config.get("gauge", [])
     if not built.exists():
         raise ValueError(f"{built} is missing: build it with tools/catchments.py")
     catchments = json.loads(built.read_text(encoding="utf-8"))["catchments"]
-    return [{**g, "catchment": catchments[g["id"]]} for g in gauges]
+    loaded = [{**g, "catchment": catchments[g["id"]]} for g in gauges]
+    weather = rain_ensemble.configuration(config.get("weather_ensemble", {}))
+    if weather:
+        weather["areas"] = [_area(g) for g in loaded]
+        for gauge in loaded:
+            gauge["weather_ensemble"] = weather
+    return loaded
 
 
 def site(g: dict) -> str:
@@ -78,7 +90,11 @@ def site(g: dict) -> str:
 
 def areas(region_dir: Path) -> list[dict]:
     """The catchments, as areas for the gridded rain."""
-    return [{"site": site(g), "points": g["catchment"]["points"], "radius_m": RADIUS_M, "nearest": True} for g in load(region_dir)]
+    return [_area(g) for g in load(region_dir)]
+
+
+def _area(g: dict) -> dict:
+    return {"site": site(g), "points": g["catchment"]["points"], "radius_m": RADIUS_M, "nearest": True}
 
 
 def forecast_cells(region_dir: Path) -> list[dict]:
@@ -93,7 +109,8 @@ def forecast_cells(region_dir: Path) -> list[dict]:
 def hourly_rain(store: Store, g: dict, start: int, hours: int, now: int, use_forecast: bool = True) -> tuple[list[float], int | None, int | None]:
     """Rain (mm) in each hour, with zero fallback and the last used source times."""
     rain, measured_end, forecast_end = _rain_forcing(store, g, start, hours, now, use_forecast)
-    return [0.0 if v is None else v for v in rain], measured_end, forecast_end
+    members, _ = rain_ensemble.fill(store, g, rain, start, now, use_forecast)
+    return np.nan_to_num(members, nan=0).mean(axis=0).tolist(), measured_end, forecast_end
 
 
 def _rain_forcing(store: Store, g: dict, start: int, hours: int, now: int,
@@ -123,15 +140,29 @@ def _rain_forcing(store: Store, g: dict, start: int, hours: int, now: int,
 
 def estimate(store: Store, g: dict, start: int, hours: int, now: int, use_forecast: bool = True) -> tuple[list[float], dict]:
     """The catchment's estimated storm flow (m3/s) in each hour from `start`, and what it rests on."""
+    members, basis = estimate_members(store, g, start, hours, now, use_forecast)
+    return members.mean(axis=0).tolist(), basis
+
+
+def estimate_members(store: Store, g: dict, start: int, hours: int, now: int,
+                     use_forecast: bool = True) -> tuple[np.ndarray, dict]:
+    """Conditional weather-member runoff; one trajectory when GEFS is unused.
+
+    Curve-number loss is nonlinear: route each member before taking a mean.
+    The observed/NWM precedence and joins are applied separately in `series`.
+    """
     c = g["catchment"]
     lead = SPIN_UP_S // HOUR
     rain, m_end, f_end = _rain_forcing(store, g, start - SPIN_UP_S, hours + lead, now, use_forecast)
+    members, weather = rain_ensemble.fill(store, g, rain, start - SPIN_UP_S, now, use_forecast)
     s = runoff.retention_mm(c["cn"]["average"])  # the average condition: see the module's note
-    rain_mm = [0.0 if v is None else v for v in rain]
-    q = runoff.flow_m3s(runoff.storm_runoff(rain_mm, lambda i: s), c["area_km2"], c["lag_h"])
-    return q[lead:], {"rain_measured_to": m_end, "rain_forecast_to": f_end,
-                      "rain_missing_hours": rain[lead:].count(None),
-                      "rain_spin_up_missing_hours": rain[:lead].count(None)}
+    q = [runoff.flow_m3s(runoff.storm_runoff(np.nan_to_num(row, nan=0).tolist(), lambda i: s),
+                        c["area_km2"], c["lag_h"])[lead:] for row in members]
+    missing = ~np.isfinite(members).all(axis=0)
+    return np.asarray(q), {"rain_measured_to": m_end, "rain_forecast_to": f_end,
+                           "rain_missing_hours": int(missing[lead:].sum()),
+                           "rain_spin_up_missing_hours": int(missing[:lead].sum()),
+                           "weather_ensemble": weather}
 
 
 def nwm_storm(store: Store, g: dict, start: int, hours: int, now: int, use_forecast: bool = True) -> list[float | None]:
@@ -157,25 +188,36 @@ def nwm_storm(store: Store, g: dict, start: int, hours: int, now: int, use_forec
 def series(store: Store, g: dict, t0: int, step: int, n: int, now: int, hindcast: bool = False) -> tuple[list[float], dict]:
     """The virtual gauge's flow on the model's grid, and its entry for the assumptions."""
     hours = (n * step + HOUR - 1) // HOUR + 1
-    cn_h, basis = estimate(store, g, t0, hours, now, use_forecast=not hindcast)
+    cn_members, basis = estimate_members(store, g, t0, hours, now, use_forecast=not hindcast)
     nwm_h = nwm_storm(store, g, t0, hours, now, use_forecast=not hindcast)
     covered = [h for h, v in enumerate(nwm_h) if v is not None]
     if covered:
         # The model's storm part where it has one, the curve number before it; past
         # its last hour, the curve number joined over a day.
         last = covered[-1]
-        head = [nwm_h[h] if nwm_h[h] is not None else cn_h[h] for h in range(last + 1)]
-        est_h, _ = forecast.extend(head + [None] * (hours - last - 1), cn_h, last, hours, BLEND_S // HOUR)
-        est_h = [0.0 if v is None else v for v in est_h]
+        joined = []
+        for cn_h in cn_members:
+            head = [nwm_h[h] if nwm_h[h] is not None else cn_h[h] for h in range(last + 1)]
+            est_h, _ = forecast.extend(head + [None] * (hours - last - 1), cn_h, last, hours, BLEND_S // HOUR)
+            joined.append([0.0 if v is None else v for v in est_h])
+        est_hourly = np.asarray(joined)
     else:
-        est_h = cn_h
-    est = [est_h[min(len(est_h) - 1, (i * step) // HOUR)] for i in range(n)]
+        est_hourly = cn_members
+    indices = [min(hours - 1, (i * step) // HOUR) for i in range(n)]
+    est_members = est_hourly[:, indices]
+    est = est_members.mean(axis=0).tolist()
     i_now = (now - t0) // step
     m = g.get("measured")
     cn_how = ("NRCS curve-number storm runoff of its "
               f"{g['catchment']['area_km2']:.0f} km² from the Weather Service's measured rain"
               + (f" (latest bucket ends {time.strftime('%d %b %H:%M', time.gmtime(basis['rain_measured_to']))} UTC)" if basis["rain_measured_to"] else " (none in the store)")
               + (f", its forecast rain to {time.strftime('%d %b %H:%M', time.gmtime(basis['rain_forecast_to']))} UTC" if basis["rain_forecast_to"] else ", no rain forecast")
+              + (f", GEFS issue {time.strftime('%d %b %H:%M', time.gmtime(basis['weather_ensemble']['issue']))} UTC fills "
+                 f"{basis['weather_ensemble']['hours']} hours using the mean of 31 separately routed runoff members "
+                 "(conditional weather only, uncalibrated; liquid-equivalent precipitation treated as rain)"
+                 if basis["weather_ensemble"]["status"] == "used" else "")
+              + (f", GEFS unavailable: {basis['weather_ensemble']['reason']}"
+                 if basis["weather_ensemble"]["status"] == "unavailable" else "")
               + (f", zero rain for {basis['rain_missing_hours']} model hours without either input" if basis["rain_missing_hours"] else "")
               + (f", zero rain for {basis['rain_spin_up_missing_hours']} missing hours in the preceding "
                  f"{SPIN_UP_S // DAY}-day runoff initialization" if basis["rain_spin_up_missing_hours"] else "")
@@ -187,17 +229,21 @@ def series(store: Store, g: dict, t0: int, step: int, n: int, now: int, hindcast
                + (", the curve number before it" if covered[0] > 0 else "") + "; after it, " + cn_how)
     else:
         how = "an estimate (the National Water Model had none in the store): " + cn_how
-    entry = {"input": f"virtual gauge {g['name']}", "how": how, "estimate": True}
+    entry = {"input": f"virtual gauge {g['name']}", "how": how, "estimate": True,
+             "weather_ensemble": basis["weather_ensemble"]}
     if m:
         vals = [(v.t, v.value) for v in store.values(m["source"], m["site"], m.get("parameter", "discharge"), t0, now + 1, present=True)
                 if math.isfinite(v.value)]
         measured = regular(vals, t0, step, min(n, i_now + 1))
         last = next((i for i in range(len(measured) - 1, -1, -1) if measured[i] is not None), None)
         if last is not None:
-            flow, _ = forecast.extend(measured, est, last, n, BLEND_S // step)
+            joined = []
+            for member in est_members:
+                flow, _ = forecast.extend(measured, member, last, n, BLEND_S // step)
+                joined.append([member[i] if v is None else v for i, v in enumerate(flow)])
             entry["how"] = f"{m['source']} {m['site']} measurements where available, with gaps and later steps from " + how
             entry["last_reading"] = next(t for t, _ in reversed(vals) if round((t - t0) / step) == last)
-            return [est[i] if v is None else v for i, v in enumerate(flow)], entry
+            return np.mean(joined, axis=0).tolist(), entry
     return est, entry
 
 

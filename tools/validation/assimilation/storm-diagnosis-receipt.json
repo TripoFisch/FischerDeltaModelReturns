@@ -1,0 +1,444 @@
+{
+  "schema": 1,
+  "plan": {
+    "schema": 1,
+    "question": "Does storm initialization fail through persistent wrong-sign increments, overstrong gain, or temporal representativeness of the 25-hour innovation?",
+    "selection": "Exploratory diagnosis prompted by the known Nov17 failure. Parameters fixed before any new variant scores. Original eight withheld stations are never used as analysis inputs; earlier parameter exploration and legacy date overlap prevent claiming untouched independent validation.",
+    "forcing": "Identical archived own-water hydraulics and mixed measured/estimated/reference boundaries for all branches; not an as-issued forecast or rainfall sensitivity test.",
+    "warmup_days": 7,
+    "common": {
+      "length_m": 10000.0,
+      "space": "log",
+      "base": 100.0,
+      "min_share": 0.5,
+      "max_factor": 3.0
+    },
+    "variants": [
+      {
+        "name": "standard",
+        "window_h": 25.0,
+        "error_ratio": 0.25
+      },
+      {
+        "name": "weaker",
+        "window_h": 25.0,
+        "error_ratio": 1.0
+      },
+      {
+        "name": "tidal_cycle",
+        "window_h": 12.5,
+        "error_ratio": 0.25
+      },
+      {
+        "name": "weaker_tidal_cycle",
+        "window_h": 12.5,
+        "error_ratio": 1.0
+      }
+    ],
+    "rationale": {
+      "weaker": "A fixed observation/model error-variance ratio of one reduces the isolated-point gain from0.8 to0.5 and tests sensitivity to update strength; it is not calibrated to withheld values.",
+      "tidal_cycle": "12.5h approximates one semidiurnal tidal cycle while reducing the time over which storm-varying innovations are averaged. It risks tidal aliasing; compare quarter-hour and daily metrics."
+    },
+    "events": [
+      {
+        "name": "storm_nov17",
+        "origin": "2026-11-17T08:00:00Z",
+        "end": "2026-12-01T08:00:00Z",
+        "role": "known failure diagnosis"
+      },
+      {
+        "name": "oct03",
+        "origin": "2026-10-03T08:00:00Z",
+        "end": "2026-10-17T08:00:00Z",
+        "role": "reused transfer check"
+      },
+      {
+        "name": "nov02",
+        "origin": "2026-11-02T08:00:00Z",
+        "end": "2026-11-16T08:00:00Z",
+        "role": "reused transfer check"
+      },
+      {
+        "name": "reserved_sep17",
+        "origin": "2026-09-17T08:00:00Z",
+        "end": "2026-10-01T08:00:00Z",
+        "role": "unscored in this phase; run all fixed variants after first three, without retuning; legacy overlap possible"
+      }
+    ],
+    "metrics": [
+      "matched daily-mean absolute and relative errors",
+      "quarter-hour MAE/RMSE/bias",
+      "per-station and lead-day scores",
+      "increment reinforcing free error versus overshoot",
+      "pre-origin innovation comparison",
+      "paired EC-volume budgets",
+      "coverage and ground wetness"
+    ],
+    "acceptance": "Replicate standard baseline scientific scores within1e-12 absolute+relative tolerance. Report every variant on identical finite masks, all stations and both error measures; no promotion from an aggregate-only win. A candidate must be assessed against both free and standard, including storm regressions and transfer-event harms; reserve-window results cannot be used to retune it.",
+    "safety": "One CPU/8GiB research job at a time. No artificial decay of the EC increment, no future observations, no production/native changes. Save quarter-hour arrays for pointwise reproducibility."
+  },
+  "plan_sha256": "0320d95f29f7a68cba619f11132b852a015669cd0840f0bbbc28cf87212f328d",
+  "launches": [
+    {
+      "plan_sha256": "0320d95f29f7a68cba619f11132b852a015669cd0840f0bbbc28cf87212f328d",
+      "harness_sha256": "c39c2629e140f8b84de2d2daad8d196a96cb142bf07946064c8fcdb55466bbe6",
+      "properties": {
+        "User": "fdmr",
+        "Group": "fdmr",
+        "CPUQuota": "100%",
+        "MemoryHigh": "7G",
+        "MemoryMax": "8G",
+        "MemorySwapMax": "0",
+        "TasksMax": "128",
+        "Nice": "15",
+        "RuntimeMaxSec": "3600",
+        "NoNewPrivileges": "yes",
+        "PrivateTmp": "yes",
+        "PrivateNetwork": "yes",
+        "ProtectSystem": "strict",
+        "ProtectHome": "read-only",
+        "ReadWritePaths": "/srv/fdmr-compute/salinity/diagnosis-20261204",
+        "StandardOutput": "append:/srv/fdmr-compute/salinity/diagnosis-20261204/run.log",
+        "StandardError": "append:/srv/fdmr-compute/salinity/diagnosis-20261204/run.log",
+        "CPUAccounting": "yes",
+        "MemoryAccounting": "yes",
+        "RemainAfterExit": "yes"
+      },
+      "environment": {
+        "PYTHONPATH": "/home/fdmr/experiments/salinity-diagnosis-20261204/code/python",
+        "FDMR_ROOT": "/home/fdmr/experiments/salinity-diagnosis-20261204/code",
+        "FDMR_DATA": "/srv/fdmr-compute/runtime-data",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUNBUFFERED": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "events": [
+        "storm_nov17",
+        "oct03",
+        "nov02"
+      ]
+    },
+    {
+      "launch_utc": "2026-12-04T06:51:14.669054+00:00",
+      "plan_sha256": "0320d95f29f7a68cba619f11132b852a015669cd0840f0bbbc28cf87212f328d",
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/home/fdmr/experiments/salinity-diagnosis-20261204/code/tools/validation/assimilation/storm_diagnosis.py",
+        "replay",
+        "/home/fdmr/experiments/salinity-diagnosis-20261204/code/tools/validation/assimilation/storm_diagnosis_plan.json",
+        "reserved_sep17",
+        "/srv/fdmr-compute/salinity/frozen-20261204",
+        "/srv/fdmr-compute/salinity/diagnosis-20261204/reserved_sep17.json"
+      ],
+      "properties": {
+        "User": "fdmr",
+        "Group": "fdmr",
+        "CPUQuota": "100%",
+        "MemoryHigh": "7G",
+        "MemoryMax": "8G",
+        "MemorySwapMax": "0",
+        "TasksMax": "128",
+        "Nice": "15",
+        "RuntimeMaxSec": "3600",
+        "NoNewPrivileges": "yes",
+        "PrivateTmp": "yes",
+        "PrivateNetwork": "yes",
+        "ProtectSystem": "strict",
+        "ProtectHome": "read-only",
+        "ReadWritePaths": "/srv/fdmr-compute/salinity/diagnosis-20261204",
+        "StandardOutput": "append:/srv/fdmr-compute/salinity/diagnosis-20261204/reserved.log",
+        "StandardError": "append:/srv/fdmr-compute/salinity/diagnosis-20261204/reserved.log",
+        "CPUAccounting": "yes",
+        "MemoryAccounting": "yes",
+        "RemainAfterExit": "yes"
+      },
+      "environment": {
+        "PYTHONPATH": "/home/fdmr/experiments/salinity-diagnosis-20261204/code/python",
+        "FDMR_ROOT": "/home/fdmr/experiments/salinity-diagnosis-20261204/code",
+        "FDMR_DATA": "/srv/fdmr-compute/runtime-data",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUNBUFFERED": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "selection": "All four variants remain unchanged after the first three windows; no candidate selected or retuned."
+    }
+  ],
+  "runtime": [
+    {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Fri 2026-12-04 06:41:49 UTC",
+      "ExecMainExitTimestamp": "Fri 2026-12-04 06:48:34 UTC",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "1199886336",
+      "CPUUsageNSec": "404761523000",
+      "CPUQuotaPerSecUSec": "1s",
+      "MemoryMax": "8589934592",
+      "MemorySwapMax": "0",
+      "PrivateNetwork": "yes",
+      "ProtectHome": "read-only",
+      "ProtectSystem": "strict",
+      "Id": "fdmr-salinity-diagnosis-first-three.service",
+      "ActiveState": "active",
+      "SubState": "exited"
+    },
+    {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Fri 2026-12-04 06:51:14 UTC",
+      "ExecMainExitTimestamp": "Fri 2026-12-04 06:53:07 UTC",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "924819456",
+      "CPUUsageNSec": "112791414000",
+      "CPUQuotaPerSecUSec": "1s",
+      "MemoryMax": "8589934592",
+      "MemorySwapMax": "0",
+      "PrivateNetwork": "yes",
+      "ProtectHome": "read-only",
+      "ProtectSystem": "strict",
+      "Id": "fdmr-salinity-diagnosis-reserved.service"
+    }
+  ],
+  "worker_restoration": "Standard fdmr-compute@1 restored active after reserved event; @2 left to concurrent weather task. No runtime/native/production changes.",
+  "baseline_parity": [
+    {
+      "event": "storm_nov17",
+      "reference": "/srv/fdmr-compute/salinity/storm-20261204/storm-salinity-results.json",
+      "reference_sha256": "4dc97b44178b12508ecb3921424ea9f33d02f5e5c9a5b91bddf5b4849e76db5a",
+      "baseline_score_parity": true,
+      "maximum_daily_mean_difference": 0.0,
+      "baseline_prediction_hash_equal": true
+    },
+    {
+      "event": "oct03",
+      "reference": "/srv/fdmr-compute/salinity/results-20261204/oct03-conditional.json",
+      "reference_sha256": "a7a3177a8779f97a87d2a024c4a7a2af3599f748728c0c9962a1baae93ee6a37",
+      "baseline_score_parity": true,
+      "maximum_daily_mean_difference": 0.0,
+      "baseline_prediction_hash_equal": true
+    },
+    {
+      "event": "nov02",
+      "reference": "/srv/fdmr-compute/salinity/results-20261204/nov02-conditional.json",
+      "reference_sha256": "f7add8bc920fac3dffbd18128be572cf82fbd1e9de922a9813ba03749f5f9069",
+      "baseline_score_parity": true,
+      "maximum_daily_mean_difference": 0.0,
+      "baseline_prediction_hash_equal": true
+    }
+  ],
+  "baseline_gate": {
+    "tolerance": "abs(delta)<=1e-12+1e-12*abs(reference); actual maximum daily-mean difference=0 for all three events",
+    "checks": "Identical initial and branch state hashes, identical given/held-out station-day keys, measured/free/initialized daily means, exact initialized prediction-array hashes.",
+    "executed_wrapper_sha256": "521a46eb09258651834cf68ca476101dc467c39d52ca0ebb585cf7b8d7774071"
+  },
+  "per_event": [
+    {
+      "event": "storm_nov17",
+      "matched_held_out_station_days": 110,
+      "all_variant_sample_masks_identical": true,
+      "retained_rows_reproduce_aggregate_exactly": true,
+      "analysis_code_sha256": {
+        "storm_diagnosis.py": "c39c2629e140f8b84de2d2daad8d196a96cb142bf07946064c8fcdb55466bbe6",
+        "forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a"
+      },
+      "analysis_observation_sha256": "0007fd306785dacc5e9cbc27eba317e59a0cb2247b181bf247b201806f980d02",
+      "raw_result": {
+        "file": "storm_nov17.json",
+        "sha256": "3cccd9126b155ee3fbb23b619b7ac6d1ad7b242ec68cb3b66622e82ba2a58b78"
+      },
+      "quarter_hour_trace": {
+        "file": "storm_nov17.npz",
+        "sha256": "5683f3ac077d1ded5b042828e4eda4e5a38b054003b8a143578718fa82ab0add"
+      }
+    },
+    {
+      "event": "oct03",
+      "matched_held_out_station_days": 112,
+      "all_variant_sample_masks_identical": true,
+      "retained_rows_reproduce_aggregate_exactly": true,
+      "analysis_code_sha256": {
+        "storm_diagnosis.py": "c39c2629e140f8b84de2d2daad8d196a96cb142bf07946064c8fcdb55466bbe6",
+        "forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a"
+      },
+      "analysis_observation_sha256": "f3a5fdf0ea6df3a205812ce4bf40415e6c70d441c58a4fd2a83cac960bb72a17",
+      "raw_result": {
+        "file": "oct03.json",
+        "sha256": "e94eb59c406e0ca9501487d04a741b9a5b50c0be6e523bf7e088dc5ceef80bbc"
+      },
+      "quarter_hour_trace": {
+        "file": "oct03.npz",
+        "sha256": "8ac8eb039c7f46b35548e4733a56cbed84b99229ffae0a2752e9ae33c150dde2"
+      }
+    },
+    {
+      "event": "nov02",
+      "matched_held_out_station_days": 112,
+      "all_variant_sample_masks_identical": true,
+      "retained_rows_reproduce_aggregate_exactly": true,
+      "analysis_code_sha256": {
+        "storm_diagnosis.py": "c39c2629e140f8b84de2d2daad8d196a96cb142bf07946064c8fcdb55466bbe6",
+        "forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a"
+      },
+      "analysis_observation_sha256": "540e3feac7a4dbb71919af6554f99227e75a285f27b0c6054d7657e78bda5d54",
+      "raw_result": {
+        "file": "nov02.json",
+        "sha256": "5c97acc14162616df25fe1ef74b844682862f862a2a53f9f19773a853dd8ed8c"
+      },
+      "quarter_hour_trace": {
+        "file": "nov02.npz",
+        "sha256": "82aa407ce78fbd1fb4c48a428072ceff522a63038a96f2ba864a64f199f23d47"
+      }
+    },
+    {
+      "event": "reserved_sep17",
+      "matched_held_out_station_days": 112,
+      "all_variant_sample_masks_identical": true,
+      "retained_rows_reproduce_aggregate_exactly": true,
+      "analysis_code_sha256": {
+        "storm_diagnosis.py": "c39c2629e140f8b84de2d2daad8d196a96cb142bf07946064c8fcdb55466bbe6",
+        "forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a"
+      },
+      "analysis_observation_sha256": "d27079c286bfb130bed3c70aa2b4bbfd64c8f0cabd4b8dbd71ee01047b2c4e50",
+      "raw_result": {
+        "file": "reserved_sep17.json",
+        "sha256": "d340787c7423a0b4640730bab01f14861f0847ed2c4fea773e072b7f11d598a5"
+      },
+      "quarter_hour_trace": {
+        "file": "reserved_sep17.npz",
+        "sha256": "f373e85353fd7e73c2fc4c4449df183279db14999571aeeac214575bd3baff99"
+      }
+    }
+  ],
+  "compact_results_sha256": "f9875b9eb87cd748b708e775d0ec859f5b7514fbecb99bb53071e7b06e3454f0",
+  "summary_script_sha256": "24acdce0128fc49f86a1aa8df2ee9a66d4fa1c279eb816d7af7619879a507181",
+  "source_provenance": {
+    "prior_committed_receipt": "storm-followup-receipt.json",
+    "prior_committed_receipt_sha256": "c55a94b09bacbb9efeab724e01b49f95dc0e22c22ed030a09a3f326dfa7db52f",
+    "source_run": "20261202T0023Z",
+    "frozen_path": "/srv/fdmr-compute/salinity/frozen-20261204",
+    "source_manifest_sha256": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+    "materialization_sha256": "8984f98b26ec424b139b47cc23db3db5671a54d2d238b6a55eb5cb676a98a7dd",
+    "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e",
+    "tidefile_sha256": "52bcd690f6da336b8dd16200f39612389a8e9441e6dcfd333dea387e080d8214",
+    "region_sha256": {
+      "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+      "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+      "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+      "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+      "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+      "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+      "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+      "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+      "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+    },
+    "forcing_components": [
+      {
+        "type": "measured",
+        "description": "Archived river/gauge inputs reflect portions of the recent weather response; source rows may have gaps."
+      },
+      {
+        "type": "estimated",
+        "description": "Virtual catchments, model forecasts and configured gap-filling may contribute to prescribed inflows; provenance is not certified pointwise by this experiment."
+      },
+      {
+        "type": "reference",
+        "description": "DWR DICU drainage remains where wetter=false rejects wetter-than-reference NDCU; gate/reference components are also inherited."
+      }
+    ]
+  },
+  "science_code_sha256": {
+    "python/fdmr_plugins/__init__.py": "41e4d401806f0325bca8a79f3e8a0d066da9ba5c98972050b9467ea630787721",
+    "python/fdmr_plugins/banks.py": "fb56741da09a761899dd54715a38db4b00bf8f8e679eaa2f34eda3d187fa8ea8",
+    "python/fdmr_plugins/canal/__init__.py": "84c3f9505827972ee524181e569dc83c0b9b6248f5d51af5cea95a662d4e6393",
+    "python/fdmr_plugins/carve.py": "a5f195739fb00f020329d0506ffa28f7f09feb90a86eaa0d82edbcc6b54387c8",
+    "python/fdmr_plugins/dsm2/__init__.py": "42388c03a44361a988c29f6750b5f73fa122b350eb742ad05eb75babe1be6c7d",
+    "python/fdmr_plugins/dsm2/breach.py": "9cd378dcbce380ea433b5facca7e6698221ff2f794ca307fc465cf6d6e6a5a3c",
+    "python/fdmr_plugins/dsm2/drains.py": "4007bfca26fc1dc305d657ab40854e8928dea16257fb3ed029efcaa1e603cf3f",
+    "python/fdmr_plugins/dsm2/driver.py": "19d094691ed11dba65da197752d03c090cea2874b4a7a888526f0af655d0d2f3",
+    "python/fdmr_plugins/dsm2/dss.py": "148c73c106bbc0d4df583e2aa9dc708bdaa7a064efd91c8e462ed5439a7e160c",
+    "python/fdmr_plugins/dsm2/fields.py": "ddc728d5f5f62d95ba65293aeb15e8d48cc2b3ba7e3321f45efb87e6d871bdf2",
+    "python/fdmr_plugins/dsm2/gates.py": "fb88837b4fa9fcb86269dd3a5a6392519205781c747906bbd170d234a7bcaa83",
+    "python/fdmr_plugins/dsm2/grid.py": "5678783984579bd02ffe4181ed849de0ffdfe0628364a15d9f701333a08e2f15",
+    "python/fdmr_plugins/dsm2/history.py": "d400f181381d042b0c442bcdc10af241e6cef590762bd1ec0574063e7a40bdff",
+    "python/fdmr_plugins/dsm2/inp.py": "f29df8439b582c5813ed90eb7d2a154affbe92d710de252ca90e1093d30cd727",
+    "python/fdmr_plugins/dsm2/layout.py": "01bfe6080922c660fd799f15e0e5b5dfd4dbf63c3f5e4d41d14bf9d068583ebd",
+    "python/fdmr_plugins/dsm2/network.py": "97e6dd6712bc697a5cd99b927937beffb90e375dfaa872b6a63695ce661a4a99",
+    "python/fdmr_plugins/dsm2/operate.py": "d7e647c64441a411f5b94dc8c505ab5215896954d4637d2be922ac6ed8e01a2b",
+    "python/fdmr_plugins/dsm2/oprule.py": "e44151fe2686af1ee206f22cb97d84752ea62bcf06f525d0466286f9229b7a5e",
+    "python/fdmr_plugins/dsm2/ours.py": "ee322bb7ce578671c67f08ee35c4e944972a2d4c1d957370ac7b01005d79bb46",
+    "python/fdmr_plugins/dsm2/output.py": "9387ff2b01cede13c6dfd6f6e52ed9403fc490b4afefe6e33847e854244bf16c",
+    "python/fdmr_plugins/dsm2/qual_driver.py": "bd2cdd0a347735f7c6abf6185f49a1e5db22affab26c973c2942309a5d3cc7ff",
+    "python/fdmr_plugins/dsm2/sections.py": "08f345fbe06d9e849e40e9985d0a0b020b80f4205b8e03158b9f41e08fd916f8",
+    "python/fdmr_plugins/dsm2/sediment.py": "0695d72455719b5333bb244d5616a59b88fa9e964c6e7fcae2f46c036d8693af",
+    "python/fdmr_plugins/dsm2/shadow_transport.py": "408fb5719a62cbea5c8ba52aee69f50b4c6ca2e185ee0cd5a6438e8b1eaf3cf7",
+    "python/fdmr_plugins/dsm2/study.py": "ab971701f5c4ebf7a891926443680ae447349becc9ef4f7da5a9ed9fec6ed9cf",
+    "python/fdmr_plugins/dsm2/temperature.py": "33f34a27d0eb72bb162d0eb12f72e2cf967cb9b14d8a56f65e10b1ef68960862",
+    "python/fdmr_plugins/dsm2/tidefile.py": "8cc467d2fab4b0e079ae5ab7ba6c0fd235567de5c98844f1a9abed1e4a3f6fc2",
+    "python/fdmr_plugins/dsm2/tracer.py": "714259900fb61990abb006f483c4d00a34443866e294bfb2a5b8c04974f33765",
+    "python/fdmr_plugins/flooded/__init__.py": "3298ef2a83024c13f196773bb1d409a539447ff3474371696a365983262fc15a",
+    "python/fdmr_plugins/flooded/ground.py": "79fa1e2ac406307161858d3d8b4f9dcbdd664b5f17f15eb74e60fa32b7a44dd7",
+    "python/fdmr_plugins/fvcom/__init__.py": "0e3210cbadeb5c9eed0085285ba10f5129085d4dec88e712249968c92fb9f325",
+    "python/fdmr_plugins/fvcom/correct.py": "56b6d3ef5563778439c7314242add5f76846e477444f172c5a54b3fee46d19dd",
+    "python/fdmr_plugins/fvcom/extend.py": "708773e3aca1eceeec073022b13f3077ef8e6868f53c4fce93d82c78cea4518c",
+    "python/fdmr_plugins/fvcom/fields.py": "74b97b825b3f37419c778b59b056596386bb931e55fd78b7dbd6e946abee409d",
+    "python/fdmr_plugins/fvcom/flux.py": "65dd0f94fe8c7ff94db9a36fbe1cadb8096ee6207a4c0399093b37848b600b94",
+    "python/fdmr_plugins/fvcom/layout.py": "04f55bec47d7592220b1d75ebc9d285fe516f5338493f73aac51fb9b51f139fb",
+    "python/fdmr_plugins/fvcom/mesh.py": "b5745e7caff83a6b8cfde022490c36543deed66befdf1ad00955d1ba1389c5cd",
+    "python/fdmr_plugins/layered.py": "f0c7af90a23d6515b6130674fdd7a81f8f39007d2687922fcbc8f4053562f810",
+    "python/fdmr_plugins/layers.py": "da96b22bd5f0c31c2eddd981382161f5eb0d270859fd532e23055a1d43637d07",
+    "python/fdmr_plugins/measures.py": "2e6556c583733247287f7daf5341e8cd728798ef2b9241fc6cb1e63dceaeef09",
+    "python/fdmr_plugins/meshjoin.py": "7b11b16a0f12d434066e019142b1a494222844198a994efafa9c536f7468aa0d",
+    "python/fdmr_plugins/open_network/__init__.py": "f8b99344ec664ad1e1f738c77ee024a3a853870a0353128a2b75d15d65a35a43",
+    "python/fdmr_plugins/open_network/rules.py": "db1f43e3e80e40d3da2f6f4e36f50b7498fde082ded6929b82be65cff6045240",
+    "python/fdmr_plugins/open_network/salt.py": "324e9c512d28c00e1bac06a214ef39e67bbd932296eb8f21eb0275e72abcd3b1",
+    "python/fdmr_plugins/registry.py": "3408a1ceb71f3fec5216f2f331a988c063ab2fe61bfbf7c74a3a6e93df5c6e8a",
+    "python/fdmr_plugins/river_routing/__init__.py": "d352022ff55d9c8827d54b2468324f386a07ad1d28e40bf35a69371934382f26",
+    "python/fdmr_plugins/river_routing/calibration.py": "232ba248d6500512ed4da624fdcbc5f7617dbd027a39e5a4940088a5c74338c1",
+    "python/fdmr_plugins/river_routing/causal.py": "0b0a71aca95e8f6eb5e7148498c331990d49bfbcda1fa812ac20fdf74b2ab45e",
+    "python/fdmr_plugins/river_routing/centreline.py": "e35b86b70ce4ebe0f4e2ca80bf9d891b5e1c10e50a57033cefaeff73bb17e7e2",
+    "python/fdmr_plugins/river_routing/channel.py": "37f7c8212a71cdb2e1adb6742ee51c0c9d31ae9093e30cf51bc4792ba97d5cdb",
+    "python/fdmr_plugins/river_routing/fields.py": "8ac5ba0bc9595cc8a0b630c7a4581a1e024c97125eec161f7453a6bef4b1fc23",
+    "python/fdmr_plugins/river_routing/form.py": "2852f899663e4945dff850a369042999941ec4f935e3e07f8b31436d21f0cc10",
+    "python/fdmr_plugins/river_routing/heat.py": "571d072055c9286c048726194019d13d3aee9f8a9b00e0a23e1d2840f3c54c09",
+    "python/fdmr_plugins/river_routing/model.py": "7999544bdd7ae4710ee7f9f7f5d9bebb1e498e96f5d70399ea9f65bcf2e5465b",
+    "python/fdmr_plugins/river_routing/runoff.py": "ee162f0d49d951035610c8c1adad28aecc09eda44d3bef9c7122b8459a6f7d71",
+    "python/fdmr_plugins/river_routing/storage.py": "ef05b00e7cf54103cb2bee09b74268e1d5f7bc17debaf050eb049958bb8c4e58",
+    "python/fdmr_plugins/river_routing/wave.py": "d522cec82abaf370b8cea8e9924f47b1c3d43cd6ba3ee21f629d2cdf8480497b",
+    "python/fdmr_plugins/roms/__init__.py": "3a2681ef608fa3cb69869e429cdb7d0f96856c59e13f40b9f7218d1bbda14431",
+    "python/fdmr_plugins/roms/fields.py": "b3c832011faaa15948e87d3bbe1c4c678f17fae12771f0f6ba5121fc5157a270",
+    "python/fdmr_plugins/roms/grid.py": "48894d32d63ed95644ce5ad0c5b4e772245444a882b488bd7d67fa0bae46ef59",
+    "python/fdmr_plugins/roms/mesh.py": "a1e320e4f05845f9efc328ff5e95b2ab2f0b1a515e5ac3ea5b9a74dfdf4aa3e4",
+    "python/fdmr_plugins/stratification.py": "4b709df3347636e3f0c943398147876b7e4b51428846772ee3f0af9c6ba5d00a",
+    "python/fdmr_plugins/tidal_network/__init__.py": "ee48775778ea9df4b608cd25b26350a25ddf95a8103ac8704994f85724f645c5",
+    "python/fdmr_plugins/transport/__init__.py": "e903d34dfddf4d8927c26a9c136903e4f97e4e056a9b302a41be409384586438",
+    "python/fdmr_plugins/transport/assimilate.py": "b523effa6496c08b2c0256f29ce1f439fc772f049df18ed86c700b07655b1941",
+    "python/fdmr_plugins/transport/land.py": "8f0b9f69c856707a9f0b7a5fe54c3ae11cbbbc304571a33a114f2040e1a649fe",
+    "python/fdmr_plugins/transport/reach.py": "44590aca5cd6efafccfe3846a93b062e1bd4945b0afc5e6d25c119c693aa393c",
+    "python/fdmr_plugins/transport/state.py": "6aa076624310bd36a03a56bb7610b64c453704b6e72f142b2b4a205585c5c594"
+  },
+  "native_sha256": {
+    "python/fdmr_py/fdmr_py.abi3.so": "dbe71c56a9cd2c1e6e3ef23aa22bc17c1e9c3c35967582cb53c08d1d7f71323b"
+  },
+  "research_code_root": "/home/fdmr/experiments/salinity-diagnosis-20261204/code",
+  "private_raw_result_root": "/srv/fdmr-compute/salinity/diagnosis-20261204",
+  "verification": {
+    "tests": "python/tests/test_storm_diagnosis.py: 2 passed in 0.76s on Linux native runtime; standard prediction parity, state immutability, budget closure, future/withheld-observation leakage, and wrong-sign versus overshoot classification.",
+    "summary": "NPZ hashes verified; all variants have identical finite masks and matched daily rows; aggregates exactly reproduced from retained rows.",
+    "maximum_absolute_variant_ec_volume_residual_over_mass": 3.351839050503121e-08,
+    "maximum_absolute_free_ec_volume_residual_over_mass": 2.79491534686608e-07,
+    "artifact_bytes": "Derived compact results and receipt use LF on every platform. References to committed artifacts identify staged Git blob bytes; frozen executed plan, source, runtime and full-result hashes are unchanged."
+  },
+  "conclusion": "No candidate repairs storm regression or transfers better to the reserved event. Keep production assimilation off; diagnose coastal/interior gradients and transport before further parameter choices.",
+  "limitations": [
+    "Exploratory diagnosis prompted by known storm failure, fixed parameters before new variant scores.",
+    "September 17 reserved only within this phase; legacy date/parameter exploration means not untouched independent validation.",
+    "Archived latest-revision observations, current frozen geometry and mixed measured/estimated/reference future boundaries; not as-issued weather forecasts.",
+    "All 3,099 modeled ground cells dry; no inundation or direct-rainfall validation.",
+    "EC-volume bookkeeping is not dissolved-salt mass.",
+    "Spatial perturbation evolution is not a tagged tracer or unique causal attribution to boundary, geometry, flow or dispersion."
+  ]
+}

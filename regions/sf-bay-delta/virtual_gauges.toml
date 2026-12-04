@@ -16,6 +16,12 @@
 # Each catchment's land, curve numbers, lag and forecast cell are built from
 # public data into catchments.json by tools/catchments.py.
 
+[weather_ensemble]
+source = "gefs"
+enabled = false # archive/shadow only: the fixed Nov17 replay worsened rain and runoff; see tools/validation/gefs_weather
+cache = "gefs" # compact complete cycles beside the observation store; collected on the compute host
+max_issue_age_hours = 48 # a 384-hour issue must still cover the whole 336-hour outlook
+
 [[gauge]]
 id = "dry-creek-mokelumne"
 name = "Dry Creek, into the Mokelumne"

@@ -1,0 +1,46 @@
+schema = 1
+classification = "Prespecified structural diagnosis after the existing two rain-ablation outcomes; not independent forecast validation"
+catchment = "dry-creek-mokelumne"
+usgs_site = "11329500"
+area_km2 = 842.9
+curve_number = 77.0
+lag_hours = 7.9
+dry_gap_hours = 24
+spinup_days = 10
+minimum_rain_cell_coverage = 0.8
+gauge_native_step_seconds = 900
+gauge_points_per_hour = 4
+baseline_hours = 24
+minimum_baseline_hours = 18
+nwm_storm_lookback_hours = 72
+parameter_fitting = false
+production_promotion = false
+
+[[windows]]
+name = "nov18"
+start = "2026-11-18T12:00:00+00:00"
+end = "2026-11-23T12:00:00+00:00"
+source_report = "dry-creek-nov18.json"
+
+[[windows]]
+name = "nov29"
+start = "2026-11-29T12:00:00+00:00"
+end = "2026-12-03T12:00:00+00:00"
+source_report = "dry-creek-nov29.json"
+
+[cases]
+stage_iv = "Production CN77 with daily Stage IV spread uniformly within each native noon-to-noon day"
+mrms_daily = "Same CN77 with MRMS daily totals spread uniformly"
+mrms_hourly = "Same CN77 with native hourly MRMS; original 24 completely dry hours reset rule"
+mrms_hourly_daily_partition = "Diagnostic counterfactual: native hourly MRMS but event boundaries fixed to mrms_daily; isolates reset effects without changing coefficients"
+persistence = "Constant median of quality-screened observed hourly flow during the preceding 24 hours; zero new storm flow"
+nwm_raw = "Archived operational NWM analysis total discharge, only on exact available hourly timestamps"
+nwm_storm = "Observed pre-origin baseline plus NWM storm anomaly above its trailing 72-hour minimum; require all 73 native values"
+
+[acceptance]
+cohorts = "CN and persistence share all fully supported gauge hours; NWM raw and storm comparisons use separate explicitly matched intersections including all CN cases and persistence"
+coverage = "No missing rain treated as zero; no interpolation of gauge or NWM gaps. A gap censors full-window peak/recession claims and volumes remain covered-only"
+timing = "Peak and post-peak half-excess timing require full window support and a unique interior peak; missing tail or tied peak yields null"
+conservation = "Report generated runoff depth, retained/abstracted depth, all outlet volume with a zero-rain tail, and volume still outside the evaluation window"
+causality = "Post-origin discharge only verifies predictions; no case or coefficient is chosen from these two windows"
+next_gate = "A new continuous loss/storage process requires independent parameters, a declared water balance, and transfer tests on untouched events/catchments before production"
