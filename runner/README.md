@@ -7,6 +7,9 @@ page is the order to do it in. Commands run as the `fdmr` user unless marked
 **root**. Its data lives under `/srv/fdmr-data` (`FDMR_DATA`), its code in
 `~fdmr/fdmr` (a checkout of this repository), its Python in `~fdmr/venv`.
 
+For a separate Linux machine that runs frozen research jobs while this runner
+keeps publishing live forecasts, use the [compute-worker setup](compute/README.md).
+
 ## Once: a new runner
 
 1. **root**: the system packages: Python 3.13 with venv, a C toolchain, Node

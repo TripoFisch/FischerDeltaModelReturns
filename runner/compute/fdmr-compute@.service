@@ -1,0 +1,45 @@
+# One offline research-worker slot. Enable separate instances for concurrency.
+# SSH receive/status/export run outside this unit; jobs cannot fetch live data.
+[Unit]
+Description=FDMR offline research compute worker %i
+After=local-fs.target
+RequiresMountsFor=/srv/fdmr-compute /home/fdmr/fdmr /home/fdmr/venv
+
+[Service]
+Type=simple
+User=fdmr
+Group=fdmr
+WorkingDirectory=/home/fdmr/fdmr/python
+Environment=PYTHONPATH=/home/fdmr/fdmr/python
+Environment=FDMR_ROOT=/home/fdmr/fdmr
+Environment=FDMR_DATA=/srv/fdmr-compute/runtime-data
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=OMP_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=MKL_NUM_THREADS=1
+Environment=NUMEXPR_NUM_THREADS=1
+ExecStart=/home/fdmr/venv/bin/python -m fdmr_runner.compute work /srv/fdmr-compute
+Restart=on-failure
+RestartSec=10
+KillMode=control-group
+TimeoutStopSec=30
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+CPUQuota=100%
+MemoryHigh=7G
+MemoryMax=8G
+MemorySwapMax=0
+TasksMax=128
+OOMPolicy=stop
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/srv/fdmr-compute
+
+[Install]
+WantedBy=multi-user.target
