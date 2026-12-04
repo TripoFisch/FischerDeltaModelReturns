@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "declared_at": "2026-12-04T16:44:37Z",
+  "analysis_stage": "new_full_mass_and_independent_velocity_diagnostic_on_previously_examined_field_events",
+  "source": "Nordin and Sabol 1974 USGS WRI 74-20, existing independently transcribed curves.json and Table 2 hydraulics.toml",
+  "cases": [1, 2, 3, 6, 8, 9, 10, 11, 12],
+  "sites": [1, 2, 3, 4],
+  "variants": ["measured_bridge_velocity", "dye_centroid_velocity_shape_only"],
+  "hydraulics": "Release-level arithmetic mean measured width, depth and current-meter velocity; each segment mean available endpoint slope. Bridge velocity is independent of dye but is a point-section proxy, not reach-average surveyed hydraulics.",
+  "initial_curve": "Measured conservative first-site curve, piecewise-linear density sampled with stratified inverse-CDF draws. One unit injected mass; measured recovery ratios reported separately, not refitted.",
+  "engine": "fdmr_py.reach_arrivals; Deng lateral mixing; beta=0; no coefficients fitted; each native reach initializes lateral positions, which is disclosed as a segment-interface approximation.",
+  "parcels": 4000,
+  "dt_seconds": 300,
+  "seed": 20261204,
+  "horizon_days_after_last_input": 50,
+  "convergence": {"cases": [1, 9, 12], "variant": "measured_bridge_velocity", "checks": [{"parcels": 4000, "dt_seconds": 150, "seed": 20261204}, {"parcels": 16000, "dt_seconds": 300, "seed": 20261204}, {"parcels": 4000, "dt_seconds": 300, "seed": 20261205}]},
+  "scoring": "Keep all original parcel mass denominators and all finite arrival times. Report before/during/after measurement-window mass and horizon-censored mass, total-mass quantiles, sampled peak, full CDF distance, measured recovery ratios, full empirical moments and pointwise mass-flux density. Never renormalize predicted mass into the observed window.",
+  "interpretation": "Field-observed concentration shape and travel test; point hydraulics and first-site conditioning limit generalization. Mossdale June 2005 report describes model scenarios for WY2000/2001, not observed 2005 dye releases. Willamette/Clackamas USGS 1992 studies are separate field evidence; coefficients will not be copied into Sacramento.",
+  "decision": "No production physics changes or parameter selection from these outcomes; this is a stricter diagnostic and numerical convergence check, not a new independent holdout."
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "question": "Does Port Chicago's later freshening originate in the local correction or in initial increments carried from the interior?",
+  "classification": "Exploratory transport attribution on a previously scored storm; not independent validation or a new assimilation candidate.",
+  "event": {"origin": "2026-11-17T08:00:00Z", "end": "2026-12-01T08:00:00Z", "warmup_days": 7},
+  "source_run": "20261202T0023Z",
+  "boundary_node_ids": [361],
+  "region_rule": "Shortest along-network distance to the prescribed coastal EC boundary; near is <= 2 times the existing 10 km localization length, far is greater. Computational attribution regions, not asserted physical barriers.",
+  "near_distance_m": 20000.0,
+  "components": ["near_positive", "near_negative", "far_positive", "far_negative"],
+  "partition": "Partition the actual concentration increment after the original log-space analysis, not its log innovations. Cell and pool EC-volume increments add exactly; nodes have no inventory. Ground is unchanged by the original analysis.",
+  "amplitudes": [1.0, 0.01],
+  "branches": "Common free origin state; full original increment and each of four disjoint components, independently applied at each amplitude. All concentrations remain nonnegative, all branches use identical water and prescribed boundaries, and no later analysis is performed.",
+  "numerics": "Use unchanged TVD van Leer. Finite-amplitude differences need not superpose. Also evaluate 1% perturbations; report residuals at both amplitudes, normalized by amplitude. Do not interpret component sums as exact tagged tracers when residuals are material.",
+  "superposition_screen": "Report maximum absolute residual and RMS residual by station, both in uS/cm and divided by maximum absolute full-branch response. A residual exceeding max(0.1 uS/cm, 1% of maximum full response) fails the simple-additive-attribution screen; raw values remain reported.",
+  "retained": ["origin states and partition masks", "quarter-hour free/full/component predictions", "initial and final EC-volume inventories", "external input/output and paired-budget residuals", "all fixed withheld station-day errors and coverage", "ground wetness", "distance and source hashes"],
+  "baseline_gate": "The full-amplitude and free post-origin arrays must equal the previously retained Nov17 storm-diagnosis arrays at every station/time; save any failure and stop before interpreting components.",
+  "observation_policy": "Only given-gauge observations at or before origin enter the unchanged original analysis. All eight withheld stations remain verification only. No station replacement, parameter fitting, or future assimilation.",
+  "forcing": "Known archived mixed measured, estimated and reference forcing, current frozen geometry, latest-revision observations. Not an as-issued forecast, weather sensitivity, or pure observed-boundary test.",
+  "candidate_policy": "No component-only update is a proposed candidate. Any subsequent physically motivated covariance or boundary-separation candidate requires a separate plan before its scores, transfer across events, and an unscored/prospective evaluation gate. Previously used dates remain exploratory.",
+  "resource_limit": {"cpu_percent": 100, "memory_gib": 8, "parallel_jobs": 1},
+  "production": "No native package changes and no production assimilation or forcing changes. GEFS capacity remains reserved."
+}

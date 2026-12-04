@@ -10,6 +10,13 @@ still requires the stated checks.
 
 ## What should lead
 
+Update, December 4 Pacific: [new experiments and decisions](quality-followup-20261204.md)
+now provide frozen-competitor capture, three-region short-lead scoring, a
+soil-storage transfer improvement with unresolved volume/peak losses, local
+Freeport attribution and full-mass tracer diagnostics. The actual coastal
+radar comparison has recovered. These results narrow the work below; they do
+not close the 14-day skill, historical spill replay or regional transport gates.
+
 The limiting factor is now demonstrable skill, not access to more compute or
 more switches. The sequence is:
 
@@ -125,7 +132,7 @@ data dependency, not a reason to stop unrelated work.
 | [#109](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/109) Compute offload | Research queue, verified bundles and measured resource isolation exist. Original scope also includes a nightly published Bay tracer product. | Reconcile implemented SSH transport with the earlier proposed pull interface. Add the first published-format nightly job, age/missing state, compute-down live-cycle test and runtime/peak-memory receipt. Infrastructure alone does not close it. |
 | [#222](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/222) Bay salinity seam diagnostic | Small diagnostic with direct model-order value. | Publish hourly surface/bed mismatch at the seam beside Ri_E, with datum/depth/source labels and shared valid times. Use it to decide where layering is necessary. |
 | [#200](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/200) Low-flow pools | Dye tests expose missing reach storage; a fitted constant does not transfer across flow. | Constrain reach volume and pools from geometry; compare storage/exchange variants on independent flows. Include recession mass and travel-time distributions, not only peak timing. |
-| [#169](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/169) 2005 Mossdale comparison | High-value historical transport benchmark. | Verify release histories, operations, geometry and observed curves, then compare ours, original model evidence and simple routing on common support. Keep uncertain historical inputs explicit. |
+| [#169](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/169) 2005 Mossdale comparison | Source audit: June2005 report simulates seven24h releases in water years2000/2001; these are not observed2005 dye experiments. | Reconstruct historical/shifted tides, releases, exports and gate operations, then compare ours with original model passage fractions on common support. Keep this model intercomparison separate from observed Maryland/Willamette tracer curves. |
 | [#221](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/221) Per-element laws | Architecture for targeted 2D/dispersion improvements; not a reason for universal model complexity. | Demonstrate one carved block with its own law, conservative interfaces and a measured advantage on a named failing reach. Include a zero-change equivalence test. |
 | [#158](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/158) Jones Tract 2004 | Isolated filling test exists; whole-Delta validation remains. | Reproduce breach dates and run coupled water/EC. Score VIC/CLC EC, ANH/BAC/RRI stage, interior tide and daily inflow. If the coefficient is calibrated here, reserve another event for validation. |
 | [#228](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/228) Bay marshes/ponds/tidal prism | Potentially material missing storage and exchange. | Build dated, sourced connectivity and elevation-volume relationships. Quantify prism/current/salinity change against observations, including uncertainty in restored/closed connections. |

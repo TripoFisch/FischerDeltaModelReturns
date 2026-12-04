@@ -730,6 +730,7 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
     if not past:
         return None
     r = radar or fetch_radar(cfg, hours, now, cache)
+    observation = {"observation_provenance": r.provenance} if getattr(r, "provenance", None) else {}
     ok = np.isfinite(r.u) & np.isfinite(r.v)
     share = ok.mean(axis=0)
     cells = [(iy, ix) for iy, ix in zip(*np.where(share >= 0.5))]
@@ -742,7 +743,7 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
         if d[k] <= near_m:
             node_of[(iy, ix)] = k
     if not node_of:
-        return {"cells": 0, "note": "no radar cell lies near a mesh node"}
+        return {"cells": 0, "note": "no radar cell lies near a mesh node", **observation}
     times = {int(round(t / HOUR)) * HOUR: i for i, t in enumerate(r.t)}
     for tt in past:
         i = times.get(int(tt))
@@ -760,13 +761,14 @@ def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict]
                 used.add(tt)
                 where.append((r.lat[iy], r.lon[ix]))
     if not pairs_r:
-        return {"cells": len(node_of), "hours": 0, "note": "no hour in common"}
+        return {"cells": len(node_of), "hours": 0, "note": "no hour in common", **observation}
     from fdmr_plugins.fvcom.correct import vector_skill
 
     wr, wm, at = np.array(pairs_r), np.array(pairs_m), np.array(where)
     ws = np.array(pairs_s, dtype=complex)
     has_s = np.isfinite(ws)
-    out = {"cells": len(node_of), "hours": len(used), **vector_skill(wr, wm), "source": f"{cc['server']} {cc['dataset']}"}
+    out = {"cells": len(node_of), "hours": len(used), **vector_skill(wr, wm), "source": f"{cc['server']} {cc['dataset']}",
+           **observation}
     if has_s.sum() >= 24:  # the surface view against the same radar, beside the depth mean's (#111)
         out["surface_view"] = vector_skill(wr[has_s], ws[has_s])
     if cc.get("name"):

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "declared_at": "2026-12-04T16:44:37Z",
+  "analysis_stage": "exploratory_diagnosis_after_known_April_regression_before_new_local_scores",
+  "purpose": "Separate upstream propagation, Verona-Freeport timing, American gauge offset and fixed pre-origin flux imbalance without fitting outcomes.",
+  "origin": 1775631600,
+  "geometry_cutoff": 1775026800,
+  "baseline_hours": 72,
+  "element_m": 1000,
+  "primary_result": "results/primary.json",
+  "old_geometry": "Frozen November geography postdates April; channel measurements remain before April 1. Gridley 1987-1998 is an upstream Feather proxy. No assumption is promoted.",
+  "cases": {
+    "local_no_delay": {"mainstem_factor": 0, "american_extra_factor": 0, "anchored": true},
+    "local_wave": {"mainstem_factor": 1, "american_extra_factor": 0, "anchored": true},
+    "local_wave_american_offset": {"mainstem_factor": 1, "american_extra_factor": 1, "anchored": true},
+    "local_material_stress": {"mainstem_factor": 1.5, "american_extra_factor": 1.5, "anchored": true},
+    "local_fast_wave": {"mainstem_factor": 0.5, "american_extra_factor": 0, "anchored": true},
+    "local_wave_absolute_flux": {"mainstem_factor": 1, "american_extra_factor": 0, "anchored": false}
+  },
+  "anchors": ["persistence", "zero_transit", "historical_proxy_speed_one"],
+  "targets": ["Freeport instantaneous", "Freeport provider tidally filtered"],
+  "windows": {"release_pulse": [1775631600, 1776495600], "later_storm": [1776668400, 1777186800]},
+  "scoring": "Every case and anchor uses one common finite cohort for each target/window; native gaps cannot be bridged. Retain daily/native RMSE, MAE, bias, NSE, volume and censored timing.",
+  "budget": "One simultaneous common interval mask across Wilkins, FSB, Bear, Verona, American and Freeport. Upstream+downstream residuals must equal exterior-boundary residual. Repeat pre-origin, pulse and storm. Residual is unresolved flux/storage/error, never identified diversion.",
+  "decision": "Diagnostic only on two already examined April events; no production selection or fitted speed, storage or flux offset. Any candidate requires independent event validation. Material travel is not a flood-wave model."
+}

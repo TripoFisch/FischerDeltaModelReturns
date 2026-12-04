@@ -1,0 +1,751 @@
+{
+  "schema": 1,
+  "primary_case": "soil_representative_field_capacity_cn",
+  "artifacts_sha256": {
+    "runoff-storage-results.json": "84f840b6f3072637d79405351ce73f6f7d53992301d1e8f49e9e58a7067acb03",
+    "runoff-storage-trajectories.npz": "5b804f1f711735c55793c82c28acff32f99aa6991a679a416c400e7a78ce9f88",
+    "runoff-storage-data.json": "06efb2f9ff8acb0edb8dc2d9f0b4fa5ca51885231f79a26deae7e30c9af3159c"
+  },
+  "independent_checks": {
+    "scores_recomputed": 163,
+    "raw_quality_hourly_observations_match": true
+  },
+  "windows": {
+    "nov18_stage_iv": {
+      "classification": "previously_inspected_event",
+      "matched_hours": 73,
+      "total_hours": 120,
+      "forcing_tail_excluded_hours": 0,
+      "observed_covered_total_volume_m3": 371563.4669154509,
+      "observed_covered_peak_m3s": 2.888318352384,
+      "observed_timing": {
+        "status": "gapped_window",
+        "peak_hour": null,
+        "half_recession_hour": null
+      },
+      "primary_and_baselines": {
+        "current_cn": {
+          "rmse_m3s": 62.63495935394587,
+          "mae_m3s": 44.03384113442959,
+          "bias_m3s": 43.3725041732153,
+          "covered_total_volume_m3": 11769857.56363643,
+          "covered_storm_excess_volume_m3": 11769857.56363643,
+          "covered_peak_m3s": 112.0572384988993,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "soil_representative_field_capacity_cn": {
+          "rmse_m3s": 13.396262886782914,
+          "mae_m3s": 9.585521404567553,
+          "bias_m3s": 8.875293830100217,
+          "covered_total_volume_m3": 2703990.6854657875,
+          "covered_storm_excess_volume_m3": 2703990.6854657875,
+          "covered_peak_m3s": 25.739545836071656,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "persistence": {
+          "rmse_m3s": 1.583295247367996,
+          "mae_m3s": 1.413864029358641,
+          "bias_m3s": -1.413864029358641,
+          "covered_total_volume_m3": 0.0,
+          "covered_storm_excess_volume_m3": 0,
+          "covered_peak_m3s": 0.0,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        }
+      },
+      "primary_rmse_reduction_vs_cn_percent": 78.61216319933801,
+      "all27_rmse_range_m3s": [
+        0.8978162099478054,
+        25.563512972139584
+      ],
+      "all27_number_beating_cn_rmse": 27,
+      "all27_number_beating_persistence_rmse": 5,
+      "primary_covered_storm_volume_from_unsupported_cn_fraction": 0.9339807141667968,
+      "primary_covered_storm_volume_from_supported_soils_m3": 178515.53395408485,
+      "maximum_abs_soil_budget_residual_mm_all27": 3.126388037344441e-13,
+      "maximum_abs_routing_residual_m3_all27": 7.450580596923828e-09,
+      "nwm_cohorts": {
+        "nwm_raw_matched": {
+          "matched_hours": 0,
+          "total_hours": 120,
+          "status": "no_common_support",
+          "models": {}
+        },
+        "nwm_storm_matched": {
+          "matched_hours": 0,
+          "total_hours": 120,
+          "status": "no_common_support",
+          "models": {}
+        }
+      }
+    },
+    "nov18_mrms_hourly": {
+      "classification": "previously_inspected_event",
+      "matched_hours": 73,
+      "total_hours": 120,
+      "forcing_tail_excluded_hours": 0,
+      "observed_covered_total_volume_m3": 371563.4669154509,
+      "observed_covered_peak_m3s": 2.888318352384,
+      "observed_timing": {
+        "status": "gapped_window",
+        "peak_hour": null,
+        "half_recession_hour": null
+      },
+      "primary_and_baselines": {
+        "current_cn": {
+          "rmse_m3s": 68.1515485756054,
+          "mae_m3s": 34.91484359044385,
+          "bias_m3s": 33.462809506446725,
+          "covered_total_volume_m3": 9165589.80520965,
+          "covered_storm_excess_volume_m3": 9165589.80520965,
+          "covered_peak_m3s": 193.57336725711536,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "soil_representative_field_capacity_cn": {
+          "rmse_m3s": 16.941620763680586,
+          "mae_m3s": 9.078831190770815,
+          "bias_m3s": 7.541608812935891,
+          "covered_total_volume_m3": 2353498.262955003,
+          "covered_storm_excess_volume_m3": 2353498.262955003,
+          "covered_peak_m3s": 50.16243022976501,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "persistence": {
+          "rmse_m3s": 1.583295247367996,
+          "mae_m3s": 1.413864029358641,
+          "bias_m3s": -1.413864029358641,
+          "covered_total_volume_m3": 0.0,
+          "covered_storm_excess_volume_m3": 0,
+          "covered_peak_m3s": 0.0,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        }
+      },
+      "primary_rmse_reduction_vs_cn_percent": 75.14125340103458,
+      "all27_rmse_range_m3s": [
+        1.3306928690892514,
+        29.655801698774667
+      ],
+      "all27_number_beating_cn_rmse": 27,
+      "all27_number_beating_persistence_rmse": 4,
+      "primary_covered_storm_volume_from_unsupported_cn_fraction": 0.8356384745040101,
+      "primary_covered_storm_volume_from_supported_soils_m3": 386824.5647514467,
+      "maximum_abs_soil_budget_residual_mm_all27": 2.4158453015843406e-13,
+      "maximum_abs_routing_residual_m3_all27": 3.725290298461914e-09,
+      "nwm_cohorts": {
+        "nwm_raw_matched": {
+          "matched_hours": 0,
+          "total_hours": 120,
+          "status": "no_common_support",
+          "models": {}
+        },
+        "nwm_storm_matched": {
+          "matched_hours": 0,
+          "total_hours": 120,
+          "status": "no_common_support",
+          "models": {}
+        }
+      }
+    },
+    "nov29_stage_iv": {
+      "classification": "previously_inspected_event",
+      "matched_hours": 91,
+      "total_hours": 91,
+      "forcing_tail_excluded_hours": 5,
+      "observed_covered_total_volume_m3": 21352.74292539648,
+      "observed_covered_peak_m3s": 0.2258268515712,
+      "observed_timing": {
+        "status": "flat_or_tied_peak",
+        "peak_hour": null,
+        "half_recession_hour": null
+      },
+      "primary_and_baselines": {
+        "current_cn": {
+          "rmse_m3s": 3.168399704030426,
+          "mae_m3s": 1.9050967068675897,
+          "bias_m3s": 1.8896246560711585,
+          "covered_total_volume_m3": 640393.780254308,
+          "covered_storm_excess_volume_m3": 634433.565433084,
+          "covered_peak_m3s": 7.665986136840183,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 74,
+            "half_recession_hour": 82
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "soil_representative_field_capacity_cn": {
+          "rmse_m3s": 0.6496177231188529,
+          "mae_m3s": 0.3895840406399064,
+          "bias_m3s": 0.3685555200380623,
+          "covered_total_volume_m3": 142091.5312898657,
+          "covered_storm_excess_volume_m3": 136131.31646864174,
+          "covered_peak_m3s": 1.659191349575795,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 74,
+            "half_recession_hour": 82
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "persistence": {
+          "rmse_m3s": 0.08597036207361052,
+          "mae_m3s": 0.04970695686380308,
+          "bias_m3s": -0.046985739023725714,
+          "covered_total_volume_m3": 5960.214821223935,
+          "covered_storm_excess_volume_m3": 0,
+          "covered_peak_m3s": 0.01819357393536,
+          "timing": {
+            "status": "flat_or_tied_peak",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        }
+      },
+      "primary_rmse_reduction_vs_cn_percent": 79.49697690311946,
+      "all27_rmse_range_m3s": [
+        0.08597036207361052,
+        16.93592556947762
+      ],
+      "all27_number_beating_cn_rmse": 18,
+      "all27_number_beating_persistence_rmse": 0,
+      "primary_covered_storm_volume_from_unsupported_cn_fraction": 1.0,
+      "primary_covered_storm_volume_from_supported_soils_m3": 0.0,
+      "maximum_abs_soil_budget_residual_mm_all27": 1.6342482922482304e-13,
+      "maximum_abs_routing_residual_m3_all27": 1.862645149230957e-09,
+      "nwm_cohorts": {
+        "nwm_raw_matched": {
+          "matched_hours": 91,
+          "total_hours": 91,
+          "observed_covered_total_volume_m3": 21352.74292539648,
+          "observed_covered_storm_excess_volume_m3": 15838.263586377216,
+          "observed_covered_peak_m3s": 0.2258268515712,
+          "observed_timing": {
+            "status": "flat_or_tied_peak",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "models": {
+            "soil_representative_field_capacity_cn": {
+              "rmse_m3s": 0.6496177231188529,
+              "mae_m3s": 0.3895840406399064,
+              "bias_m3s": 0.3685555200380623,
+              "covered_total_volume_m3": 142091.5312898657,
+              "covered_storm_excess_volume_m3": 136131.31646864174,
+              "covered_peak_m3s": 1.659191349575795,
+              "timing": {
+                "status": "identified",
+                "peak_hour": 74,
+                "half_recession_hour": 82
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "current_cn": {
+              "rmse_m3s": 3.168399704030426,
+              "mae_m3s": 1.9050967068675897,
+              "bias_m3s": 1.8896246560711585,
+              "covered_total_volume_m3": 640393.780254308,
+              "covered_storm_excess_volume_m3": 634433.565433084,
+              "covered_peak_m3s": 7.665986136840183,
+              "timing": {
+                "status": "identified",
+                "peak_hour": 74,
+                "half_recession_hour": 82
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "persistence": {
+              "rmse_m3s": 0.08597036207361052,
+              "mae_m3s": 0.04970695686380308,
+              "bias_m3s": -0.046985739023725714,
+              "covered_total_volume_m3": 5960.214821223935,
+              "covered_storm_excess_volume_m3": 0,
+              "covered_peak_m3s": 0.01819357393536,
+              "timing": {
+                "status": "flat_or_tied_peak",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "nwm_raw": {
+              "rmse_m3s": 0.4409924223861299,
+              "mae_m3s": 0.434270731071403,
+              "bias_m3s": 0.434270731071403,
+              "covered_total_volume_m3": 163619.8344243881,
+              "covered_storm_excess_volume_m3": 157659.61960316417,
+              "covered_peak_m3s": 0.5099864136031319,
+              "timing": {
+                "status": "flat_or_tied_peak",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            }
+          }
+        },
+        "nwm_storm_matched": {
+          "matched_hours": 56,
+          "total_hours": 91,
+          "observed_covered_total_volume_m3": 17031.478868070913,
+          "observed_covered_storm_excess_volume_m3": 13413.350428471298,
+          "observed_covered_peak_m3s": 0.2258268515712,
+          "observed_timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "models": {
+            "soil_representative_field_capacity_cn": {
+              "rmse_m3s": 0.8278533508590243,
+              "mae_m3s": 0.6190960460755168,
+              "bias_m3s": 0.6089517775615423,
+              "covered_total_volume_m3": 139796.15722447782,
+              "covered_storm_excess_volume_m3": 136128.33271910925,
+              "covered_peak_m3s": 1.659191349575795,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "current_cn": {
+              "rmse_m3s": 4.038882120855993,
+              "mae_m3s": 3.081858304658404,
+              "bias_m3s": 3.0806349476524217,
+              "covered_total_volume_m3": 638087.4843147992,
+              "covered_storm_excess_volume_m3": 634419.6598094306,
+              "covered_peak_m3s": 7.665986136840183,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "persistence": {
+              "rmse_m3s": 0.10768148499082453,
+              "mae_m3s": 0.06678098459444572,
+              "bias_m3s": -0.06628796806896001,
+              "covered_total_volume_m3": 3667.8245053685755,
+              "covered_storm_excess_volume_m3": 0,
+              "covered_peak_m3s": 0.01819357393536,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "nwm_raw": {
+              "rmse_m3s": 0.42021323662458215,
+              "mae_m3s": 0.4108609978205718,
+              "bias_m3s": 0.4108609978205718,
+              "covered_total_volume_m3": 99861.05602869818,
+              "covered_storm_excess_volume_m3": 96193.2315233296,
+              "covered_peak_m3s": 0.5000755064939121,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "nwm_storm": {
+              "rmse_m3s": 0.10768148499082451,
+              "mae_m3s": 0.06678098459444569,
+              "bias_m3s": -0.06628796806895997,
+              "covered_total_volume_m3": 3667.824505368582,
+              "covered_storm_excess_volume_m3": 6.2949645496246376e-12,
+              "covered_peak_m3s": 0.01819357393536003,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            }
+          }
+        }
+      }
+    },
+    "nov29_mrms_hourly": {
+      "classification": "previously_inspected_event",
+      "matched_hours": 91,
+      "total_hours": 91,
+      "forcing_tail_excluded_hours": 5,
+      "observed_covered_total_volume_m3": 21352.74292539648,
+      "observed_covered_peak_m3s": 0.2258268515712,
+      "observed_timing": {
+        "status": "flat_or_tied_peak",
+        "peak_hour": null,
+        "half_recession_hour": null
+      },
+      "primary_and_baselines": {
+        "current_cn": {
+          "rmse_m3s": 4.7096477480328645,
+          "mae_m3s": 2.339547666848248,
+          "bias_m3s": 2.2763274983476616,
+          "covered_total_volume_m3": 767077.6313840904,
+          "covered_storm_excess_volume_m3": 761117.4165628664,
+          "covered_peak_m3s": 14.146240035335797,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 62,
+            "half_recession_hour": 69
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "soil_representative_field_capacity_cn": {
+          "rmse_m3s": 1.0141854319734318,
+          "mae_m3s": 0.5483140935598902,
+          "bias_m3s": 0.4818737174279695,
+          "covered_total_volume_m3": 179214.57275479927,
+          "covered_storm_excess_volume_m3": 173254.35793357535,
+          "covered_peak_m3s": 3.049668686081568,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 62,
+            "half_recession_hour": 69
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "persistence": {
+          "rmse_m3s": 0.08597036207361052,
+          "mae_m3s": 0.04970695686380308,
+          "bias_m3s": -0.046985739023725714,
+          "covered_total_volume_m3": 5960.214821223935,
+          "covered_storm_excess_volume_m3": 0,
+          "covered_peak_m3s": 0.01819357393536,
+          "timing": {
+            "status": "flat_or_tied_peak",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        }
+      },
+      "primary_rmse_reduction_vs_cn_percent": 78.46579009232615,
+      "all27_rmse_range_m3s": [
+        0.08597036207361052,
+        24.151051215883676
+      ],
+      "all27_number_beating_cn_rmse": 17,
+      "all27_number_beating_persistence_rmse": 0,
+      "primary_covered_storm_volume_from_unsupported_cn_fraction": 0.9426259363998392,
+      "primary_covered_storm_volume_from_supported_soils_m3": 9940.306551085989,
+      "maximum_abs_soil_budget_residual_mm_all27": 1.7408297026122455e-13,
+      "maximum_abs_routing_residual_m3_all27": 1.862645149230957e-09,
+      "nwm_cohorts": {
+        "nwm_raw_matched": {
+          "matched_hours": 91,
+          "total_hours": 91,
+          "observed_covered_total_volume_m3": 21352.74292539648,
+          "observed_covered_storm_excess_volume_m3": 15838.263586377216,
+          "observed_covered_peak_m3s": 0.2258268515712,
+          "observed_timing": {
+            "status": "flat_or_tied_peak",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "models": {
+            "soil_representative_field_capacity_cn": {
+              "rmse_m3s": 1.0141854319734318,
+              "mae_m3s": 0.5483140935598902,
+              "bias_m3s": 0.4818737174279695,
+              "covered_total_volume_m3": 179214.57275479927,
+              "covered_storm_excess_volume_m3": 173254.35793357535,
+              "covered_peak_m3s": 3.049668686081568,
+              "timing": {
+                "status": "identified",
+                "peak_hour": 62,
+                "half_recession_hour": 69
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "current_cn": {
+              "rmse_m3s": 4.7096477480328645,
+              "mae_m3s": 2.339547666848248,
+              "bias_m3s": 2.2763274983476616,
+              "covered_total_volume_m3": 767077.6313840904,
+              "covered_storm_excess_volume_m3": 761117.4165628664,
+              "covered_peak_m3s": 14.146240035335797,
+              "timing": {
+                "status": "identified",
+                "peak_hour": 62,
+                "half_recession_hour": 69
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "persistence": {
+              "rmse_m3s": 0.08597036207361052,
+              "mae_m3s": 0.04970695686380308,
+              "bias_m3s": -0.046985739023725714,
+              "covered_total_volume_m3": 5960.214821223935,
+              "covered_storm_excess_volume_m3": 0,
+              "covered_peak_m3s": 0.01819357393536,
+              "timing": {
+                "status": "flat_or_tied_peak",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "nwm_raw": {
+              "rmse_m3s": 0.4409924223861299,
+              "mae_m3s": 0.434270731071403,
+              "bias_m3s": 0.434270731071403,
+              "covered_total_volume_m3": 163619.8344243881,
+              "covered_storm_excess_volume_m3": 157659.61960316417,
+              "covered_peak_m3s": 0.5099864136031319,
+              "timing": {
+                "status": "flat_or_tied_peak",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            }
+          }
+        },
+        "nwm_storm_matched": {
+          "matched_hours": 56,
+          "total_hours": 91,
+          "observed_covered_total_volume_m3": 17031.478868070913,
+          "observed_covered_storm_excess_volume_m3": 13413.350428471298,
+          "observed_covered_peak_m3s": 0.2258268515712,
+          "observed_timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "models": {
+            "soil_representative_field_capacity_cn": {
+              "rmse_m3s": 1.289282274377916,
+              "mae_m3s": 0.8433868715364298,
+              "bias_m3s": 0.7410844796771504,
+              "covered_total_volume_m3": 166434.10997098446,
+              "covered_storm_excess_volume_m3": 162766.2854656159,
+              "covered_peak_m3s": 3.049668686081568,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "current_cn": {
+              "rmse_m3s": 6.002470769252273,
+              "mae_m3s": 3.747105408986845,
+              "bias_m3s": 3.6526906317482193,
+              "covered_total_volume_m3": 753413.910228512,
+              "covered_storm_excess_volume_m3": 749746.0857231433,
+              "covered_peak_m3s": 14.146240035335797,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "persistence": {
+              "rmse_m3s": 0.10768148499082453,
+              "mae_m3s": 0.06678098459444572,
+              "bias_m3s": -0.06628796806896001,
+              "covered_total_volume_m3": 3667.8245053685755,
+              "covered_storm_excess_volume_m3": 0,
+              "covered_peak_m3s": 0.01819357393536,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "nwm_raw": {
+              "rmse_m3s": 0.42021323662458215,
+              "mae_m3s": 0.4108609978205718,
+              "bias_m3s": 0.4108609978205718,
+              "covered_total_volume_m3": 99861.05602869818,
+              "covered_storm_excess_volume_m3": 96193.2315233296,
+              "covered_peak_m3s": 0.5000755064939121,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "nwm_storm": {
+              "rmse_m3s": 0.10768148499082451,
+              "mae_m3s": 0.06678098459444569,
+              "bias_m3s": -0.06628796806895997,
+              "covered_total_volume_m3": 3667.824505368582,
+              "covered_storm_excess_volume_m3": 6.2949645496246376e-12,
+              "covered_peak_m3s": 0.01819357393536003,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            }
+          }
+        }
+      }
+    },
+    "january2026": {
+      "classification": "separate_calendar_temporal_transfer",
+      "matched_hours": 743,
+      "total_hours": 744,
+      "forcing_tail_excluded_hours": 0,
+      "observed_covered_total_volume_m3": 23056390.321377456,
+      "observed_covered_peak_m3s": 102.22381619712,
+      "observed_timing": {
+        "status": "gapped_window",
+        "peak_hour": null,
+        "half_recession_hour": null
+      },
+      "primary_and_baselines": {
+        "current_cn": {
+          "rmse_m3s": 29.255579472341783,
+          "mae_m3s": 10.981398381833175,
+          "bias_m3s": 7.7352658336098115,
+          "covered_total_volume_m3": 43746679.37311698,
+          "covered_storm_excess_volume_m3": 37972306.175481305,
+          "covered_peak_m3s": 230.34796953937848,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "soil_representative_field_capacity_cn": {
+          "rmse_m3s": 10.872633817622036,
+          "mae_m3s": 4.528299123561832,
+          "bias_m3s": -3.056068220418487,
+          "covered_total_volume_m3": 14882019.045402085,
+          "covered_storm_excess_volume_m3": 9107645.84776642,
+          "covered_peak_m3s": 55.81157750207604,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "persistence": {
+          "rmse_m3s": 18.21258019250666,
+          "mae_m3s": 6.650583485677438,
+          "bias_m3s": -6.4610502182375456,
+          "covered_total_volume_m3": 5774373.197635668,
+          "covered_storm_excess_volume_m3": 0,
+          "covered_peak_m3s": 2.1588055920576,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        }
+      },
+      "primary_rmse_reduction_vs_cn_percent": 62.83569146903748,
+      "all27_rmse_range_m3s": [
+        10.126000061288332,
+        17.47534198201623
+      ],
+      "all27_number_beating_cn_rmse": 27,
+      "all27_number_beating_persistence_rmse": 27,
+      "primary_covered_storm_volume_from_unsupported_cn_fraction": 0.8946079061937703,
+      "primary_covered_storm_volume_from_supported_soils_m3": 959873.865541717,
+      "maximum_abs_soil_budget_residual_mm_all27": 4.902744876744691e-13,
+      "maximum_abs_routing_residual_m3_all27": 2.9802322387695312e-08,
+      "nwm_cohorts": {
+        "nwm_raw_matched": {
+          "matched_hours": 0,
+          "total_hours": 744,
+          "status": "no_common_support",
+          "models": {}
+        },
+        "nwm_storm_matched": {
+          "matched_hours": 0,
+          "total_hours": 744,
+          "status": "no_common_support",
+          "models": {}
+        }
+      }
+    }
+  },
+  "production_gate": "failed; research only",
+  "interpretation": [
+    "All 27 fixed soil sensitivities improve January RMSE over CN and persistence; this is one temporal-transfer month, not cross-catchment validation.",
+    "The frozen primary still loses to persistence on both November events and available raw NWM on the second event.",
+    "Most primary predicted storm volume comes from unchanged CN on the 21.46% unsupported soil area. Better scores do not validate the mapped-soil physics.",
+    "January primary volume and covered peak remain too low; a constant base-flow boundary and no groundwater return are incomplete physics.",
+    "Neither gaps nor tied observed peaks permit a validated peak/recession timing claim.",
+    "Observed forcing and revised source data diagnose response, not as-issued forecast skill. No probabilistic calibration claim."
+  ]
+}

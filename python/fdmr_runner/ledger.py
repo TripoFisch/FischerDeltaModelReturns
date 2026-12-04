@@ -73,6 +73,12 @@ CREATE TABLE IF NOT EXISTS failed_predictions (
     cycle INTEGER NOT NULL, kind TEXT NOT NULL, token TEXT NOT NULL, point INTEGER NOT NULL, t INTEGER NOT NULL,
     value REAL NOT NULL, source REAL,
     PRIMARY KEY (cycle, kind, token, point, t)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS baseline_snapshots (
+    cycle INTEGER NOT NULL, kind TEXT NOT NULL, point INTEGER NOT NULL, state TEXT NOT NULL,
+    PRIMARY KEY (cycle, kind, point)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS failed_baseline_snapshots (
+    cycle INTEGER NOT NULL, kind TEXT NOT NULL, token TEXT NOT NULL, point INTEGER NOT NULL, state TEXT NOT NULL,
+    PRIMARY KEY (cycle, kind, token, point)) WITHOUT ROWID;
 """
 # `source` is the source model's own value at the same point and time, before
 # our correction (NOAA's forecast as NOAA gives it, a river's temperature
@@ -253,7 +259,7 @@ def made_of(index: dict) -> dict:
             "reaches": [{k: v for k, v in r.items() if k not in BIG_KEYS} for r in index["reaches"]]}
 
 
-def _keep_issue(db, now, kind, token, every_s):
+def _keep_issue(db, now, kind, token, every_s, version=None):
     """Decide inside the recording transaction. Archive a superseded live attempt in full."""
     if kind == "hindcast":
         return True
@@ -273,14 +279,22 @@ def _keep_issue(db, now, kind, token, every_s):
         db.execute("""INSERT INTO failed_predictions (cycle,kind,token,point,t,value,source)
                       SELECT cycle,kind,?,point,t,value,source FROM predictions WHERE cycle=? AND kind=?""", (old_token, now, kind))
         db.execute("DELETE FROM predictions WHERE cycle=? AND kind=?", (now, kind))
+        db.execute("""INSERT INTO failed_baseline_snapshots (cycle,kind,token,point,state)
+                      SELECT cycle,kind,?,point,state FROM baseline_snapshots WHERE cycle=? AND kind=?""", (old_token, now, kind))
+        db.execute("DELETE FROM baseline_snapshots WHERE cycle=? AND kind=?", (now, kind))
         return True
     # Read only the time interval that could suppress this sample. Confirmed
     # publications and pre-token legacy records count toward the live cadence.
     recent = db.execute("""
         SELECT c.made,r.published FROM cycles c LEFT JOIN publication_receipts r USING (cycle,kind)
         WHERE c.kind=? AND c.cycle>? ORDER BY c.cycle DESC""", (kind, now - every_s))
-    return not any(not live or published is not None or not (_made(made) or {}).get("publication_token")
-                   for made, published in recent)
+    for made, published in recent:
+        previous = _made(made) or {}
+        if not live or published is not None or not previous.get("publication_token"):
+            # Keep the first issue of a changed code/region/calibration rather
+            # than leaving its first hours absent from the matched contest.
+            return bool(live and version and previous.get("model_version") != version)
+    return True
 
 
 def record(db: sqlite3.Connection, region_dir: Path, cdir: Path, index: dict, store: Store, every_s: int = EVERY_S,
@@ -299,12 +313,15 @@ def record(db: sqlite3.Connection, region_dir: Path, cdir: Path, index: dict, st
             db.execute("BEGIN IMMEDIATE")
         else:
             db.execute("UPDATE cycles SET recorded=recorded WHERE 0")  # acquire the write lock in the caller's transaction
-        if not _keep_issue(db, now, kind, index.get("publication_token"), every_s):
+        if not _keep_issue(db, now, kind, index.get("publication_token"), every_s, index.get("model_version")):
             return 0
         return _record_values(db, region_dir, cdir, index, store, now, kind, only)
 
 
 def _record_values(db, region_dir, cdir, index, store, now, kind, only):
+    from . import baseline_archive
+
+    recorded = int(time.time())
     reaches = {r["id"]: r for r in index["reaches"]}
     pts = [p for p in check_points(region_dir, cdir, index, store) if only is None or p["reach"] in only]
     ids = []
@@ -335,8 +352,13 @@ def _record_values(db, region_dir, cdir, index, store, now, kind, only):
             rows += [(now, kind, ids[i], int(t), float(v), float(sv) if np.isfinite(sv) else None)
                      for t, v, sv in zip(ts, vals[:, col], svals[:, col]) if np.isfinite(v)]
     db.execute("INSERT OR REPLACE INTO cycles (cycle, kind, recorded, made) VALUES (?,?,?,?)",
-               (now, kind, int(time.time()), zlib.compress(json.dumps(made_of(index), separators=(",", ":")).encode()).hex()))
+               (now, kind, recorded, zlib.compress(json.dumps(made_of(index), separators=(",", ":")).encode()).hex()))
     db.executemany("INSERT OR REPLACE INTO predictions (cycle, kind, point, t, value, source) VALUES (?,?,?,?,?,?)", rows)
+    if kind == "live" or kind.startswith("live:"):
+        for pid, point in zip(ids, pts):
+            state = baseline_archive.capture(store, point, reaches[point["reach"]], now, recorded)
+            db.execute("INSERT OR REPLACE INTO baseline_snapshots VALUES (?,?,?,?)",
+                       (now, kind, pid, json.dumps(state, separators=(",", ":"), allow_nan=False)))
     return len(rows)
 
 
@@ -408,16 +430,21 @@ def _matches(db: sqlite3.Connection, store: Store, t_from: int, now: int):
             yield point, kind, cycle, t, float(mv[k]), value, _persistence(mt, mv, cycle), src
 
 
+def _related_values(values, relation: dict) -> np.ndarray:
+    """The same check-point conversion for frozen baselines and verification."""
+    from fdmr_plugins.dsm2.sediment import ssc_from_turbidity
+
+    return np.array([ssc_from_turbidity(v, relation["a"], relation["b"]) for v in values])
+
+
 def _readings(store: Store, source: str, site: str, parameter: str, relation: str | None, t_from: int, now: int):
     """A check point's readings from 30 days before t_from (for persistence) to
     now: (parameter, times, values). A turbidity gauge scored as SSC is turned
     into SSC through its relation, and its parameter renamed."""
     vs = [(v.t, v.value) for v in store.values(source, site, parameter, t_from - 30 * 86_400, now + MATCH_S, present=True)]
     if vs and relation:
-        from fdmr_plugins.dsm2.sediment import ssc_from_turbidity
-
         r = json.loads(relation)
-        vs = [(t, ssc_from_turbidity(v, r["a"], r["b"])) for t, v in vs]
+        vs = list(zip([t for t, _ in vs], _related_values([v for _, v in vs], r)))
         parameter = f"ssc (from {parameter})"
     return parameter, np.array([t for t, _ in vs], dtype=np.int64), np.array([v for _, v in vs], dtype=float)
 
