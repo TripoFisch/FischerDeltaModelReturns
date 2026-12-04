@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "declared_at_utc": "2026-12-04T18:18:51Z",
+  "analysis_stage": "metadata-led declaration before retrieving or scoring new bypass discharge values; April mainstem residuals already examined",
+  "purpose": "Test signed observed bypass boundaries without assigning an unexplained residual to diversion or storage.",
+  "windows_utc": {
+    "pre_origin_72h": ["2026-04-05T07:00:00Z", "2026-04-08T07:00:00Z"],
+    "release_pulse": ["2026-04-08T07:00:00Z", "2026-04-18T07:00:00Z"],
+    "later_storm": ["2026-04-20T07:00:00Z", "2026-04-26T07:00:00Z"],
+    "independent_november": ["2026-11-17T08:00:00Z", "2026-12-01T08:00:00Z"]
+  },
+  "direct_boundary_cases": {
+    "original": {},
+    "fremont_crest": {"FRE": -1},
+    "big_notch": {"FWB": -1},
+    "colusa_expanded": {"CDR": 1, "RCS": -1},
+    "colusa_expanded_big_notch": {"CDR": 1, "RCS": -1, "FWB": -1}
+  },
+  "all_term_sensitivity": "FRE plus FWB may be combined only if source evidence verifies their distinct discharge definitions; otherwise keep separate and explicitly identify overlap uncertainty.",
+  "topology": {
+    "FRE": "Sacramento mainstem to Yolo at Fremont crest, out of Wilkins-Verona control volume; current rating needs verification independently of the new gated channel.",
+    "FWB": "Big Notch gated Sacramento-to-Yolo outflow, completed 2025. CDEC warns discharge increasingly uncertain between 0 and 500 cfs.",
+    "CDR_RCS": "Expand the upstream control volume to include Colusa Basin Drain from Highway20 to its Sacramento/RidgeCut split. CDR enters, RCS exits toward Yolo. Difference is NOT a measured KnightsLanding gate discharge: additional drain laterals, withdrawals and storage remain unresolved.",
+    "KLG": "Gate percentages and stage only; never convert to flow without independent geometry/head/discharge relation.",
+    "Sutter": "Sutter outlet discharge records SSK/SBP ended 2012/2013; no 2026 flow term invented.",
+    "Natomas": "USGS NatomasCrossCanal site has no continuous/daily flow; retain missing lateral input explicitly.",
+    "Sacramento_weir": "Outflow from Verona-Freeport reach; no substitution of Redding SAC or RAWS SWR. Actual operation/discharge coverage must be acquired or marked unresolved.",
+    "Yuba": "FSB already includes Yuba. Bear remains a separate downstream tributary; never add Yuba again."
+  },
+  "method": {
+    "clock": "Simultaneous observed boundaries, no travel-time shifting and no forecast skill claim.",
+    "cadence": "CDEC E event records; inspect timestamps and retain native observations. Gap ceiling 1.5 times median positive native spacing, capped at 1 hour. If no valid observations, return no coverage; never replace missing with zero.",
+    "quality": "Require expected station/sensor/units, finite non-sentinel values and unflagged observations. Preserve signed discharges, nulls and raw flags. Conflicting duplicate times are invalid. CDEC timestamps are PST year-round (UTC+8). USGS excludes nonempty qualifiers; approved/provisional retained separately.",
+    "masks": "For each ablation, compare original and changed ledger on one common interval mask across all original and case boundaries. Also report a common intersection for all available nonempty cases; do not compare means on different coverage as improvements.",
+    "outputs": "Covered boundary volumes, coverage, upstream/downstream/exterior residuals, internal Verona cancellation error, mean residual, absolute residual mean change. Report residual reduction as budget consistency only, never measured storage or better forecast skill.",
+    "geometry": "No new channel geometry or storage coefficient. Frozen old-geometry results remain unchanged; Gridley 1987-1998 upstream proxy and post-event November geography remain limitations of earlier travel-time cases.",
+    "decision": "No fitting, no best-case promotion, no live physics change. Retain adverse and empty-coverage results. New November is an independent calendar-window ledger check, not forecast validation."
+  }
+}

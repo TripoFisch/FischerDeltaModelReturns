@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "question": "Does conserving electrical conductance instead of a physically motivated conservative conductance proxy materially distort the storm's salinity transport and initialization response?",
+  "classification": "Fixed transport-only attribution prompted by previously scored storm errors and published mixing physics. Not an as-issued forecast or an independent calibration of chemistry, dispersion, boundaries, geometry or vertical mixing.",
+  "reference": "Hutton and Roy 2023, A Note on Conservative Mixing: Implications for Selecting Salinity-Transport Model Constituents in the San Francisco Estuary, doi:10.15447/sfews.2023v21iss2art3, https://escholarship.org/content/qt2q52q4d5/qt2q52q4d5.pdf",
+  "source_run": "20261202T0023Z",
+  "conversion": {
+    "quantity": "limiting equivalent conductance proxy kappa, uS/cm; not kilograms of salt or true ionic composition",
+    "published_relation": "For e >= 250 uS/cm, kappa=75636*sum(L[i]*(e/52300)^(i/2), i=0..5), Eq.7",
+    "coefficients": [0.0003, -0.0062, 0.7237, 0.3935, -0.1851, 0.0738],
+    "ec_seawater_uScm": 52300.0,
+    "kappa_seawater_uScm": 75636.0,
+    "low_ec_extension": "The published rounded equation gives kappa(250)=261.4468629272319 while the paper separately assumes kappa=e below250. Declare a continuous monotone quadratic bridge kappa=e+gap*(e/250)^2 below250, gap=kappa_published(250)-250. This preserves kappa/e ->1 at dilution. It is a numerical extension, not a fitted or published chemical law. Report its maximum difference from the paper's dilute approximation.",
+    "inverse": "Numerically invert exactly the same monotone relation; do not use the separately fitted inverse Eq.8. Require roundtrip EC error <=1e-6 uS/cm.",
+    "domain": "Finite specific conductance at25C, 0<=e<=52300; kappa0..75636. Reject and retain any failure; no silent clipping, salinity extrapolation, or filling missing concentration. Boundaries and every inflow/drain series are converted individually before load aggregation.",
+    "uncertainty": "The relation is empirical and was derived from regional ion chemistry; seasonal and source-composition errors remain. Paper reports roughly90% of conductivity-based kappa estimates within5% of ionic estimates. This proxy does not establish actual dissolved-salt mass conservation. Published dispersion was calibrated to EC, which may compensate for nonconservative mixing. No dispersion change here."
+  },
+  "events": [
+    {"name": "storm_nov17", "origin": "2026-11-17T08:00:00Z", "end": "2026-12-01T08:00:00Z", "role": "previously scored failure; diagnosis"},
+    {"name": "oct03", "origin": "2026-10-03T08:00:00Z", "end": "2026-10-17T08:00:00Z", "role": "previously scored transfer comparison"},
+    {"name": "nov02", "origin": "2026-11-02T08:00:00Z", "end": "2026-11-16T08:00:00Z", "role": "previously scored transfer comparison"},
+    {"name": "reserved_oct18", "origin": "2026-10-18T08:00:00Z", "end": "2026-11-01T08:00:00Z", "role": "not scored in the recent phases; legacy data overlap prevents claiming absolute independence; no retuning after this window"}
+  ],
+  "warmup": "Seven days of identical own water and legacy EC transport produce the free and original once-analyzed origin states. Convert each full origin state, including channel cells, junction observation state, pools and ground, to kappa. Water is untouched. This isolates post-origin transport; it is not a full consistently initialized kappa forecast and cannot alone justify production promotion.",
+  "branches": ["ec_free", "ec_once", "kappa_free", "kappa_once"],
+  "analysis": "Original25h log-excess-EC analysis, base100, length10km, error_ratio0.25, maxfactor3, min_share0.5. No change in gain, sign, footprint, held stations, origin or clipping. Original pre-origin given gauges only; no later assimilation. Convert the same resulting EC state, rather than fitting in kappa space.",
+  "held_out": ["Old R at Bacon Island", "Middle R at Middle River", "San Joaquin R at Prisoners Point", "Sacramento R at Port Chicago", "Sacramento R at Collinsville", "Sacramento R at Emmaton", "San Joaquin R at Antioch", "San Joaquin R at Jersey Point"],
+  "verification": "Keep measured EC unchanged. Convert predicted point concentration back to EC using the same inverse; compare all four branches on identical finite masks. Report matched station-day absolute/relative MAE, quarter-hour MAE/RMSE/bias, all station and lead outcomes and coverage. Original standard branches must reproduce prior quarter-hour arrays exactly for the three reused windows. Origin cell/pool/node roundtrip must meet1e-6; nonlinear spatial observation interpolation remains part of constituent representation and is explicitly disclosed.",
+  "conservation": "Independently sum cell/pool/ground inventories and integrate all prescribed and tidal inflows and actual numerical node/pool outgoing concentrations at every substep using the existing variance diagnostic hook. Never derive the independent ledger from Transport.mass/inn/out. Check against engine counters afterwards. Integrate water volumes and net external/boundary flows separately. Also tally the transformed alternate quantity: EC-volume in kappa branches and kappa-volume in EC branches need not conserve. Report that residual separately, not as a numerical mass error.",
+  "physical_gate": "Finite-domain conversion; roundtrip <=1e-6 uS/cm; exact original branch parity; independent carried-quantity budget residual/throughput <=1e-6; no mutated water or origin snapshot. Report failures and stop candidate interpretation. After the first three windows pass physical gates, run the same fixed Oct18 transport experiment regardless of whether scores improve; no parameter selection from these outcomes.",
+  "physical_vs_skill": "A correct conservative mixing representation can be useful despite mixed forecast scores. Retain the research opt-in primitive if numerical and chemical scope is defensible, but do not promote it automatically. A forecast claim needs full consistent warmup/assimilation, chemistry-sensitive checks, independent events, and geometry/vertical/boundary uncertainty assessment. No arbitrary increment decay or deletion of harmful components.",
+  "forcing": "Known archived mixed measured, estimated and reference flows/EC, old geometry and frozen gauges; not purely observed boundaries, forecast-weather sensitivity, or as-issued forecasting. Ground wetness is reported; dry ground cannot validate flood salt exchange.",
+  "resources": {"research_cpu_percent": 100, "research_memory_gib": 8, "parallel_research_jobs": 1, "priority": "soil/drainage first, weather slot untouched"},
+  "production": "No native packages, live assimilation, production forcing, branch, commit or deployment changes by this experiment. Root handles publication."
+}

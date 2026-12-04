@@ -1,5 +1,9 @@
 # December 4: measured progress and the next physical gaps
 
+The next round is now documented in [soil drainage, Sacramento operations and
+salinity transport](physical-storage-and-transport.md), with the original
+comparisons below preserved as the starting point.
+
 The five priorities now have executable comparisons and retained results on
 the new compute server. The strongest new physical improvement is a fixed
 soil-storage candidate in a separate January runoff window. None of these
@@ -39,5 +43,7 @@ The immediate physical work is now specific: repair the unknown-area runoff
 budget and missing recession pathways; acquire modern Sacramento reach and
 operations constraints; distinguish tracer residence-time tails from numerical
 spreading; and stop salinity corrections from crossing hydraulically isolated
-connections while retaining real open paths. Each proposed mechanism must beat
-the unchanged model on matched, independent events before adoption.
+connections while retaining real open paths. Retain verified conservation,
+units and state repairs separately from forecast-skill decisions. Uncertain
+return fractions, operating boundaries and transport assumptions need direct
+constraints and matched, independent comparisons before operational promotion.

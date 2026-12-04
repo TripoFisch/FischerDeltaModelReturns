@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "classification": "Documented regulation and identifiability audit; no forecast or fitted release",
+  "controlled_area_km2": 151.25530564362242,
+  "controlled_fraction": 0.179446322984485,
+  "capacity_m3": 27136600.426045444,
+  "range_of_historical_monthly_mean_storage_m3": 10117018.031564761,
+  "dated_storage": {
+    "date": "2026-12-01",
+    "acre_ft": 13200,
+    "available_snapshot": "2026-12-04",
+    "may_initialize_november_replay": false,
+    "lake_elevation_ft": 441.5,
+    "reported_season_precipitation_in": 5.31,
+    "storage_m3": 16281960.255627267,
+    "remaining_capacity_m3": 10854640.170418177
+  },
+  "historical_january_downstream_volume_m3": 5773928.481559942,
+  "historical_november_downstream_volume_m3": 99912.02884134914,
+  "rain_scale_scenarios": [
+    {
+      "name": "nov18_stage_iv",
+      "supported_forcing_hours": 120,
+      "basin_average_rain_mm": 66.19999813587879,
+      "uniform_rain_over_dam_catchment_m3": 10013100.95164958,
+      "interpretation": "Scale scenario only; excludes infiltration, ET, spatial rainfall differences, imports and operations. Not reservoir inflow or gauge-flow correction."
+    },
+    {
+      "name": "nov18_mrms_hourly",
+      "supported_forcing_hours": 120,
+      "basin_average_rain_mm": 70.05319741990495,
+      "uniform_rain_over_dam_catchment_m3": 10595917.787060743,
+      "interpretation": "Scale scenario only; excludes infiltration, ET, spatial rainfall differences, imports and operations. Not reservoir inflow or gauge-flow correction."
+    },
+    {
+      "name": "nov29_stage_iv",
+      "supported_forcing_hours": 91,
+      "basin_average_rain_mm": 23.12264102561364,
+      "uniform_rain_over_dam_catchment_m3": 3497422.135616954,
+      "interpretation": "Scale scenario only; excludes infiltration, ET, spatial rainfall differences, imports and operations. Not reservoir inflow or gauge-flow correction."
+    },
+    {
+      "name": "nov29_mrms_hourly",
+      "supported_forcing_hours": 91,
+      "basin_average_rain_mm": 23.914822872770294,
+      "uniform_rain_over_dam_catchment_m3": 3617243.8430339633,
+      "interpretation": "Scale scenario only; excludes infiltration, ET, spatial rainfall differences, imports and operations. Not reservoir inflow or gauge-flow correction."
+    },
+    {
+      "name": "january2026",
+      "supported_forcing_hours": 744,
+      "basin_average_rain_mm": 80.52777777777779,
+      "uniform_rain_over_dam_catchment_m3": 12180253.640579486,
+      "interpretation": "Scale scenario only; excludes infiltration, ET, spatial rainfall differences, imports and operations. Not reservoir inflow or gauge-flow correction."
+    }
+  ],
+  "not_identified": [
+    "2026 event-specific release, import and diversion series",
+    "January/February event reservoir storage changes",
+    "groundwater recession separated from operating releases",
+    "actual rainfall over the reservoir subcatchment",
+    "downstream creek irrigation withdrawals, returns and channel exchange/storage"
+  ],
+  "historical_monthly_values_status": "Historical-condition modeled/reconstructed monthly means (PDF page102), including substitutions for missing records; not complete measured totals or 2026 event boundaries",
+  "meter_accounting": {
+    "creek_below_dam": "weir + spillway + fish-farm returns",
+    "weir_includes": [
+      "generators1-4",
+      "cone_valve"
+    ],
+    "weir_fallback_when_complete": "sum(generators1-4) + cone_valve",
+    "excluded_from_creek": "36inch irrigation main does not reenter creek; count as reservoir export",
+    "missing_data": "weir begins2015, fish-farm meters2017; missing is not zero; upstream reservoir inflow in report is estimated, not directly gauged"
+  },
+  "input_sha256": {
+    "tools/validation/runoff_operations/evidence.json": "eebe13c8f756866b94b845315b72a95f1be1f5eec1e40eb4238e4b3314af531f",
+    "tools/validation/runoff_storage/results/inputs.json.gz": "6f985053c6bb3a7a729f8182ef6056401b57f747f7f5472cdcb9ea04f1be7072"
+  }
+}
