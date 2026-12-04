@@ -13,6 +13,7 @@ import copy
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 from pathlib import Path
 import sqlite3
 import time
@@ -59,6 +60,58 @@ def state_digest(tr):
 def file_digest(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def utc_stamp(text):
+    """Parse an explicitly zoned, whole-second UTC experiment boundary."""
+    value = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    if value.tzinfo is None or value.utcoffset().total_seconds() != 0 or value.microsecond:
+        raise ValueError("experiment times must be whole-second UTC timestamps")
+    return int(value.timestamp())
+
+
+def own_window(t0, dt, records, days, origin, *, end=None, warmup_days=None):
+    """Select exact archived records; never move an issue time into its future."""
+    if not math.isfinite(days) or days <= 0:
+        raise ValueError("solver days must be positive and finite")
+    if (end is None) != (warmup_days is None):
+        raise ValueError("an explicit window needs both end and warmup days")
+    if end is None:
+        last = records - 1
+        first = last - int(days * a.DAY) // dt
+    else:
+        if not math.isfinite(warmup_days) or warmup_days <= 0:
+            raise ValueError("warmup days must be positive and finite")
+        start = origin - warmup_days * a.DAY
+        if any((t - t0) % dt for t in (start, origin, end)):
+            raise ValueError("explicit start, origin and end must be exact water records")
+        first, last = int((start - t0) // dt), int((end - t0) // dt)
+    if first < 1 or last >= records or not t0 + first * dt < origin < t0 + last * dt:
+        raise ValueError("own solver window must bracket origin inside the archived run")
+    if (origin - t0) % dt:
+        raise ValueError("forecast origin must be an exact water record")
+    return first, last - first
+
+
+def observation_coverage(points, values, grid, origin, last, window_h):
+    """Coverage at the exact quarter-hour scoring times, including empty stations."""
+    times = grid.t0 + grid.dt * np.arange(last + 1, dtype=np.int64)
+    quarter = times % a.STEP == 0
+    analysis = quarter & (times > origin - window_h * 3600) & (times <= origin)
+    future = quarter & (times > origin)
+    result = {}
+    for j, point in enumerate(points):
+        finite = np.isfinite(values[:, j])
+        days = []
+        for d in range(14):
+            sel = future & (times > origin + d * a.DAY) & (times <= origin + (d + 1) * a.DAY)
+            days.append({"lead_day": d, "available_samples": int(sel.sum()),
+                         "finite_samples": int((sel & finite).sum()), "expected_full_day_samples": 96})
+        result[point[0]] = {"analysis_window_samples": int(analysis.sum()),
+                            "analysis_window_finite": int((analysis & finite).sum()),
+                            "verification_samples": int(future.sum()),
+                            "verification_finite": int((future & finite).sum()), "days": days}
+    return result
 
 
 def budget_metadata(*, t0, dt, first, last):
@@ -162,7 +215,7 @@ def paired(water, src, grid, first, last, initial, origin, settings, given, held
         "held_out_by_station": station_scores}
 
 
-def own_water(region, run_dir, main, days, origin):
+def own_water(region, run_dir, main, days, origin, *, end=None, warmup_days=None, dsstool=None):
     """Use the production shadow's expansion, operations and conservative restart."""
     from fdmr_plugins.dsm2 import network, operate, shadow_transport
     from fdmr_plugins.dsm2.fields import interval_s, tidefile_start
@@ -173,12 +226,9 @@ def own_water(region, run_dir, main, days, origin):
         flow = h["hydro/data/channel flow"]
         t0 = tidefile_start(flow.attrs["start_time"][0])
         dt, records = int(interval_s(flow.attrs["interval"][0])), flow.shape[0]
-    steps = int(days * a.DAY) // dt
-    first = records - 1 - steps
-    if first < 1 or t0 + first * dt >= origin:
-        raise ValueError("own solver window must start before origin and inside the archived run")
+    first, steps = own_window(t0, dt, records, days, origin, end=end, warmup_days=warmup_days)
     start = t0 + first * dt
-    tool = str(delta.DSM2_ROOT / "bin/dsstool")
+    tool = str(dsstool or delta.DSM2_ROOT / "bin/dsstool")
     timing = {}
     tick = time.monotonic()
     print("Preparing expanded solver and operating rules", flush=True)
@@ -200,7 +250,14 @@ def own_water(region, run_dir, main, days, origin):
     ready = shadow_transport.prepare(tf, first, net, run, e, points, operate.pool_sizes(net, specs), main, tool,
                                      rivers=rivers, gates=specs["gates"])
     timing["transport_prepare"] = time.monotonic() - tick
-    meta = {"window_start": start, "days": days, "seconds": timing, "initialization": notes,
+    wet = [{"block": name, "cells": int(v.shape[1]),
+            "cells_ever_wet": int(np.count_nonzero(np.any(v > 0, axis=0))),
+            "maximum_total_water_m3": float(np.max(np.sum(v, axis=1)))}
+           for (name, _), v in zip(blocks, ready.water.basin_volume)]
+    meta = {"window_start": start, "window_end": start + steps * dt,
+            "days": steps * dt / a.DAY, "own_water_warmup_hours": (origin - start) / 3600,
+            "seconds": timing, "initialization": notes, "ground_wetness": wet,
+            "ground_wetness_source": "Simulated own-water cell volumes, not observed inundation",
             "network": {"nodes": net.nodes, "channels": len(net.channels), "pools": len(net.pools),
                         "carried_rivers": [r["reach"] for r in rivers], "ground": [name for name, _ in blocks],
                         "basin_cells": [b.cells for b in ready.grid.net.basins]},
@@ -212,19 +269,30 @@ def own_water(region, run_dir, main, days, origin):
     return ready.water, ready.sources, ready.grid, 0, run.steps, ready.initial, meta
 
 
-def run(region, run_dir, store_path, hydraulics="dsm2", solver_days=21):
+def run(region, run_dir, store_path, hydraulics="dsm2", solver_days=21, *, origin=None, end=None,
+        warmup_days=None, conditional_observed_boundaries=False, dsstool=None):
     cfg = delta.load(region)
     settings = a.settings(cfg)
-    origin = int(datetime.strptime(run_dir.name[:14], "%Y%m%dT%H%MZ").replace(tzinfo=timezone.utc).timestamp())
+    explicit = any(v is not None for v in (origin, end, warmup_days))
+    if explicit:
+        if origin is None or end is None or warmup_days is None or not conditional_observed_boundaries:
+            raise ValueError("explicit windows require origin, end, warmup days and conditional-observed-boundaries")
+        if hydraulics != "own" or not 0 < end - origin <= 14 * a.DAY:
+            raise ValueError("explicit conditional windows require own hydraulics and at most 14 elapsed days")
+    elif conditional_observed_boundaries:
+        raise ValueError("conditional-observed-boundaries requires an explicit window")
+    else:
+        origin = int(datetime.strptime(run_dir.name[:14], "%Y%m%dT%H%MZ").replace(tzinfo=timezone.utc).timestamp())
     tidefile, main = output.tidefile(run_dir), run_dir / "qual_ec.inp"
     if hydraulics == "own":
-        water, src, grid, first, last, initial, preparation = own_water(region, run_dir, main, solver_days, origin)
+        water, src, grid, first, last, initial, preparation = own_water(
+            region, run_dir, main, solver_days, origin, end=end, warmup_days=warmup_days, dsstool=dsstool)
     elif hydraulics == "dsm2":
         water, grid = tidefile, qual_driver.grid(tidefile, CELL_LENGTH)
         with h5py.File(water, "r") as f:
             last = f["hydro/data/channel flow"].shape[0] - 1
         times = grid.t0 + grid.dt * np.arange(last + 1, dtype=np.int64)
-        src = qual_driver.sources(main, grid, times, str(delta.DSM2_ROOT / "bin/dsstool"))
+        src = qual_driver.sources(main, grid, times, str(dsstool or delta.DSM2_ROOT / "bin/dsstool"))
         first_t, c0 = qual_driver.qual_start(main)
         first = qual_driver.record_of(grid, first_t)
         _, _, initial, _ = qual_driver.run(water, src, grid, first, first, [], c0)
@@ -234,6 +302,8 @@ def run(region, run_dir, store_path, hydraulics="dsm2", solver_days=21):
     given, ge, miss = a.points(settings["stations"], grid, main)
     held, he, miss_h = a.points(settings["held_out"], grid, main)
     a.check_apart(given, ge, held, he)
+    if explicit and miss_h:
+        raise ValueError("a prespecified held-out station cannot be placed: " + "; ".join(miss_h))
     # No migrations and no long read transaction. The caller supplies a frozen scratch snapshot.
     store = Readings(sqlite3.connect(f"{store_path.resolve().as_uri()}?mode=ro", uri=True))
     store.db.execute("PRAGMA query_only=ON")
@@ -242,6 +312,7 @@ def run(region, run_dir, store_path, hydraulics="dsm2", solver_days=21):
         analysis_obs = a.observed(store, ge, grid, last, through=origin)
     finally:
         store.db.close()
+    coverage = observation_coverage(given + held, verification, grid, origin, last, settings["window_h"])
     input_hashes = {"analysis_observations": array_digest(analysis_obs),
                     "verification_observations": array_digest(verification)}
     for kind, arrays in (("concentration", src.conc), ("boundary", src.boundary)):
@@ -268,6 +339,9 @@ def run(region, run_dir, store_path, hydraulics="dsm2", solver_days=21):
                     region / "tidal_pools.toml", *sorted((region / "river_channels").glob("*.json")),
                     *sorted((region / "ground").glob("*.json"))]
     return {"schema": 2, "origin": origin, "end": int(grid.t0 + last * grid.dt),
+        "experiment_class": ("conditional initialization with observed future boundaries" if explicit
+                             else "archived forecast-origin initialization"),
+        "explicit_window": explicit, "observation_coverage": coverage,
         "forecast_hours": (grid.t0 + last * grid.dt - origin) / 3600, "hydraulics": hydraulics,
         "hydraulics_description": ("Expanded own Saint-Venant water, operated gates, carried rivers and flooded cells"
                                    if hydraulics == "own" else "DSM2 archived forecast water"),
@@ -280,8 +354,10 @@ def run(region, run_dir, store_path, hydraulics="dsm2", solver_days=21):
         "preparation": preparation,
         "settings": {k: v for k, v in settings.items() if k not in ("stations", "held_out")},
         "given": [p[0] for p in given], "held_out": [p[0] for p in held], "not_placed": miss + miss_h,
+        "configured_held_out": [e.get("name") or e["site"] for e in settings["held_out"]],
         **paired_result,
-        "limitations": ["Single archived forecast origin; not an independent multi-event calibration.",
+        "limitations": [("Observed future hydraulic boundaries: conditional physics, not as-issued forecast skill."
+                          if explicit else "Single archived forecast origin; not an independent multi-event calibration."),
             "Pre-origin observations are their latest revisions; historical receipt times are unknown.",
             "Weather and other forcing limitations are inherited from the supplied run.",
             "Flooded cells receive analysis changes through physical exchange; no direct basin OI increment.",
@@ -294,8 +370,15 @@ if __name__ == "__main__":
         p.add_argument(name, type=Path)
     p.add_argument("--hydraulics", choices=("dsm2", "own"), default="dsm2")
     p.add_argument("--solver-days", type=float, default=21)
+    p.add_argument("--origin", type=utc_stamp)
+    p.add_argument("--end", type=utc_stamp)
+    p.add_argument("--warmup-days", type=float)
+    p.add_argument("--conditional-observed-boundaries", action="store_true")
+    p.add_argument("--dsstool", type=Path)
     args = p.parse_args()
-    result = run(args.region, args.run_dir, args.store, args.hydraulics, args.solver_days)
+    result = run(args.region, args.run_dir, args.store, args.hydraulics, args.solver_days,
+                 origin=args.origin, end=args.end, warmup_days=args.warmup_days,
+                 conditional_observed_boundaries=args.conditional_observed_boundaries, dsstool=args.dsstool)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(json.dumps(result["held_out_by_day"], indent=2))

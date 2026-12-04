@@ -1,0 +1,1682 @@
+{
+  "schema": 1,
+  "classification": "Conditional on observed future boundaries and frozen current geometry, not an as-issued forecast contest",
+  "execution": "Isolated transient systemd units on Bay CT100; original live runner only supplied frozen inputs. Production assimilation remains disabled.",
+  "plan_sha256": "b3cb621e40d687e4aa8ddaed7fa47399734be17eba7cbc40860c98dc08de4c19",
+  "summary_sha256": "6833a01b6f7cee7341b13a698dc512ec2f96bce7c115a508ad2adc38c73bcab1",
+  "code_sha256": {
+    "tools/validation/assimilation/forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a",
+    "python/fdmr_plugins/__init__.py": "41e4d401806f0325bca8a79f3e8a0d066da9ba5c98972050b9467ea630787721",
+    "python/fdmr_plugins/banks.py": "fb56741da09a761899dd54715a38db4b00bf8f8e679eaa2f34eda3d187fa8ea8",
+    "python/fdmr_plugins/canal/__init__.py": "84c3f9505827972ee524181e569dc83c0b9b6248f5d51af5cea95a662d4e6393",
+    "python/fdmr_plugins/carve.py": "a5f195739fb00f020329d0506ffa28f7f09feb90a86eaa0d82edbcc6b54387c8",
+    "python/fdmr_plugins/dsm2/__init__.py": "42388c03a44361a988c29f6750b5f73fa122b350eb742ad05eb75babe1be6c7d",
+    "python/fdmr_plugins/dsm2/breach.py": "9cd378dcbce380ea433b5facca7e6698221ff2f794ca307fc465cf6d6e6a5a3c",
+    "python/fdmr_plugins/dsm2/drains.py": "4007bfca26fc1dc305d657ab40854e8928dea16257fb3ed029efcaa1e603cf3f",
+    "python/fdmr_plugins/dsm2/driver.py": "19d094691ed11dba65da197752d03c090cea2874b4a7a888526f0af655d0d2f3",
+    "python/fdmr_plugins/dsm2/dss.py": "148c73c106bbc0d4df583e2aa9dc708bdaa7a064efd91c8e462ed5439a7e160c",
+    "python/fdmr_plugins/dsm2/fields.py": "ddc728d5f5f62d95ba65293aeb15e8d48cc2b3ba7e3321f45efb87e6d871bdf2",
+    "python/fdmr_plugins/dsm2/gates.py": "fb88837b4fa9fcb86269dd3a5a6392519205781c747906bbd170d234a7bcaa83",
+    "python/fdmr_plugins/dsm2/grid.py": "5678783984579bd02ffe4181ed849de0ffdfe0628364a15d9f701333a08e2f15",
+    "python/fdmr_plugins/dsm2/history.py": "d400f181381d042b0c442bcdc10af241e6cef590762bd1ec0574063e7a40bdff",
+    "python/fdmr_plugins/dsm2/inp.py": "f29df8439b582c5813ed90eb7d2a154affbe92d710de252ca90e1093d30cd727",
+    "python/fdmr_plugins/dsm2/layout.py": "01bfe6080922c660fd799f15e0e5b5dfd4dbf63c3f5e4d41d14bf9d068583ebd",
+    "python/fdmr_plugins/dsm2/network.py": "97e6dd6712bc697a5cd99b927937beffb90e375dfaa872b6a63695ce661a4a99",
+    "python/fdmr_plugins/dsm2/operate.py": "d7e647c64441a411f5b94dc8c505ab5215896954d4637d2be922ac6ed8e01a2b",
+    "python/fdmr_plugins/dsm2/oprule.py": "e44151fe2686af1ee206f22cb97d84752ea62bcf06f525d0466286f9229b7a5e",
+    "python/fdmr_plugins/dsm2/ours.py": "ee322bb7ce578671c67f08ee35c4e944972a2d4c1d957370ac7b01005d79bb46",
+    "python/fdmr_plugins/dsm2/output.py": "9387ff2b01cede13c6dfd6f6e52ed9403fc490b4afefe6e33847e854244bf16c",
+    "python/fdmr_plugins/dsm2/qual_driver.py": "bd2cdd0a347735f7c6abf6185f49a1e5db22affab26c973c2942309a5d3cc7ff",
+    "python/fdmr_plugins/dsm2/sections.py": "08f345fbe06d9e849e40e9985d0a0b020b80f4205b8e03158b9f41e08fd916f8",
+    "python/fdmr_plugins/dsm2/sediment.py": "0695d72455719b5333bb244d5616a59b88fa9e964c6e7fcae2f46c036d8693af",
+    "python/fdmr_plugins/dsm2/shadow_transport.py": "408fb5719a62cbea5c8ba52aee69f50b4c6ca2e185ee0cd5a6438e8b1eaf3cf7",
+    "python/fdmr_plugins/dsm2/study.py": "ab971701f5c4ebf7a891926443680ae447349becc9ef4f7da5a9ed9fec6ed9cf",
+    "python/fdmr_plugins/dsm2/temperature.py": "33f34a27d0eb72bb162d0eb12f72e2cf967cb9b14d8a56f65e10b1ef68960862",
+    "python/fdmr_plugins/dsm2/tidefile.py": "8cc467d2fab4b0e079ae5ab7ba6c0fd235567de5c98844f1a9abed1e4a3f6fc2",
+    "python/fdmr_plugins/dsm2/tracer.py": "714259900fb61990abb006f483c4d00a34443866e294bfb2a5b8c04974f33765",
+    "python/fdmr_plugins/flooded/__init__.py": "3298ef2a83024c13f196773bb1d409a539447ff3474371696a365983262fc15a",
+    "python/fdmr_plugins/flooded/ground.py": "79fa1e2ac406307161858d3d8b4f9dcbdd664b5f17f15eb74e60fa32b7a44dd7",
+    "python/fdmr_plugins/fvcom/__init__.py": "0e3210cbadeb5c9eed0085285ba10f5129085d4dec88e712249968c92fb9f325",
+    "python/fdmr_plugins/fvcom/correct.py": "56b6d3ef5563778439c7314242add5f76846e477444f172c5a54b3fee46d19dd",
+    "python/fdmr_plugins/fvcom/extend.py": "708773e3aca1eceeec073022b13f3077ef8e6868f53c4fce93d82c78cea4518c",
+    "python/fdmr_plugins/fvcom/fields.py": "74b97b825b3f37419c778b59b056596386bb931e55fd78b7dbd6e946abee409d",
+    "python/fdmr_plugins/fvcom/flux.py": "65dd0f94fe8c7ff94db9a36fbe1cadb8096ee6207a4c0399093b37848b600b94",
+    "python/fdmr_plugins/fvcom/layout.py": "04f55bec47d7592220b1d75ebc9d285fe516f5338493f73aac51fb9b51f139fb",
+    "python/fdmr_plugins/fvcom/mesh.py": "b5745e7caff83a6b8cfde022490c36543deed66befdf1ad00955d1ba1389c5cd",
+    "python/fdmr_plugins/layered.py": "f0c7af90a23d6515b6130674fdd7a81f8f39007d2687922fcbc8f4053562f810",
+    "python/fdmr_plugins/layers.py": "da96b22bd5f0c31c2eddd981382161f5eb0d270859fd532e23055a1d43637d07",
+    "python/fdmr_plugins/measures.py": "2e6556c583733247287f7daf5341e8cd728798ef2b9241fc6cb1e63dceaeef09",
+    "python/fdmr_plugins/meshjoin.py": "7b11b16a0f12d434066e019142b1a494222844198a994efafa9c536f7468aa0d",
+    "python/fdmr_plugins/open_network/__init__.py": "f8b99344ec664ad1e1f738c77ee024a3a853870a0353128a2b75d15d65a35a43",
+    "python/fdmr_plugins/open_network/rules.py": "db1f43e3e80e40d3da2f6f4e36f50b7498fde082ded6929b82be65cff6045240",
+    "python/fdmr_plugins/open_network/salt.py": "324e9c512d28c00e1bac06a214ef39e67bbd932296eb8f21eb0275e72abcd3b1",
+    "python/fdmr_plugins/registry.py": "3408a1ceb71f3fec5216f2f331a988c063ab2fe61bfbf7c74a3a6e93df5c6e8a",
+    "python/fdmr_plugins/river_routing/__init__.py": "d352022ff55d9c8827d54b2468324f386a07ad1d28e40bf35a69371934382f26",
+    "python/fdmr_plugins/river_routing/calibration.py": "232ba248d6500512ed4da624fdcbc5f7617dbd027a39e5a4940088a5c74338c1",
+    "python/fdmr_plugins/river_routing/causal.py": "0b0a71aca95e8f6eb5e7148498c331990d49bfbcda1fa812ac20fdf74b2ab45e",
+    "python/fdmr_plugins/river_routing/centreline.py": "e35b86b70ce4ebe0f4e2ca80bf9d891b5e1c10e50a57033cefaeff73bb17e7e2",
+    "python/fdmr_plugins/river_routing/channel.py": "37f7c8212a71cdb2e1adb6742ee51c0c9d31ae9093e30cf51bc4792ba97d5cdb",
+    "python/fdmr_plugins/river_routing/fields.py": "8ac5ba0bc9595cc8a0b630c7a4581a1e024c97125eec161f7453a6bef4b1fc23",
+    "python/fdmr_plugins/river_routing/form.py": "2852f899663e4945dff850a369042999941ec4f935e3e07f8b31436d21f0cc10",
+    "python/fdmr_plugins/river_routing/heat.py": "571d072055c9286c048726194019d13d3aee9f8a9b00e0a23e1d2840f3c54c09",
+    "python/fdmr_plugins/river_routing/model.py": "7999544bdd7ae4710ee7f9f7f5d9bebb1e498e96f5d70399ea9f65bcf2e5465b",
+    "python/fdmr_plugins/river_routing/runoff.py": "ee162f0d49d951035610c8c1adad28aecc09eda44d3bef9c7122b8459a6f7d71",
+    "python/fdmr_plugins/river_routing/storage.py": "ef05b00e7cf54103cb2bee09b74268e1d5f7bc17debaf050eb049958bb8c4e58",
+    "python/fdmr_plugins/river_routing/wave.py": "d522cec82abaf370b8cea8e9924f47b1c3d43cd6ba3ee21f629d2cdf8480497b",
+    "python/fdmr_plugins/roms/__init__.py": "3a2681ef608fa3cb69869e429cdb7d0f96856c59e13f40b9f7218d1bbda14431",
+    "python/fdmr_plugins/roms/fields.py": "b3c832011faaa15948e87d3bbe1c4c678f17fae12771f0f6ba5121fc5157a270",
+    "python/fdmr_plugins/roms/grid.py": "48894d32d63ed95644ce5ad0c5b4e772245444a882b488bd7d67fa0bae46ef59",
+    "python/fdmr_plugins/roms/mesh.py": "a1e320e4f05845f9efc328ff5e95b2ab2f0b1a515e5ac3ea5b9a74dfdf4aa3e4",
+    "python/fdmr_plugins/stratification.py": "4b709df3347636e3f0c943398147876b7e4b51428846772ee3f0af9c6ba5d00a",
+    "python/fdmr_plugins/tidal_network/__init__.py": "ee48775778ea9df4b608cd25b26350a25ddf95a8103ac8704994f85724f645c5",
+    "python/fdmr_plugins/transport/__init__.py": "e903d34dfddf4d8927c26a9c136903e4f97e4e056a9b302a41be409384586438",
+    "python/fdmr_plugins/transport/assimilate.py": "b523effa6496c08b2c0256f29ce1f439fc772f049df18ed86c700b07655b1941",
+    "python/fdmr_plugins/transport/land.py": "8f0b9f69c856707a9f0b7a5fe54c3ae11cbbbc304571a33a114f2040e1a649fe",
+    "python/fdmr_plugins/transport/reach.py": "44590aca5cd6efafccfe3846a93b062e1bd4945b0afc5e6d25c119c693aa393c",
+    "python/fdmr_plugins/transport/state.py": "6aa076624310bd36a03a56bb7610b64c453704b6e72f142b2b4a205585c5c594",
+    "python/fdmr_runner/shadow.py": "46c371db9974b37a97be04d186305dac5f466b775b872cf20b2a790d6f2898fe",
+    "python/fdmr_runner/assimilation.py": "222e9de621b28ea7eea967d4fde63042e82179cde4f0987b25bdc85694a68d8c",
+    "python/fdmr_runner/river_channels.py": "ede71f5ffb4e16e1ea9d10f27d517cfd116bf1ab84e19afcb31dd8e8668bafdb",
+    "/home/fdmr/venv/lib/python3.13/site-packages/fdmr_py/__init__.py": "2325a8480967b7969e412326f3e024bff1ce19edb7c8a7eafaa9dbd88b6b0bc4",
+    "/home/fdmr/venv/lib/python3.13/site-packages/fdmr_py/fdmr_py.abi3.so": "dbe71c56a9cd2c1e6e3ef23aa22bc17c1e9c3c35967582cb53c08d1d7f71323b"
+  },
+  "region_sha256": {
+    "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+    "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+    "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+    "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+    "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+    "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+    "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+    "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+    "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+  },
+  "source_and_materialization_provenance": {
+    "package-20261204/manifest.json": {
+      "manifest_sha256": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+      "files": {
+        "original_inputs/000-boundary_flow_delta_historical.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/boundary_flow_delta_historical.inp",
+          "sha256": "31a424ba569a80bc47c6aab5cfd05a0b7a57f087367987fa11dce829d30afcb3",
+          "bytes": 1370
+        },
+        "original_inputs/001-boundary_stage_delta_historical.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/boundary_stage_delta_historical.inp",
+          "sha256": "2d69e6b70467c6b0f7926505a2f71186af720c8d98f17c7917dbe124621e800d",
+          "bytes": 211
+        },
+        "original_inputs/002-channel_ic_std_delta_grid.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/channel_ic_std_delta_grid.inp",
+          "sha256": "ce2b5c2f87214cd392011d374478c1a2598026e9ffc6adec0b65af2b031a1b0a",
+          "bytes": 44185
+        },
+        "original_inputs/003-channel_std_delta_grid.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/channel_std_delta_grid.inp",
+          "sha256": "54b3875e9884ab337054144b81ce3a259cc6700a66def2f3fda79ba836adbcec",
+          "bytes": 1710460
+        },
+        "original_inputs/004-gate_std_delta_grid.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/gate_std_delta_grid.inp",
+          "sha256": "b56b804eafd5deb7a264364164dc766173968503687114a7588b559bc44c43ec",
+          "bytes": 7086
+        },
+        "original_inputs/005-node_concentration_SMCD_ec.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/node_concentration_SMCD_ec.inp",
+          "sha256": "88f1377a55578e8dbccbe7d67d088b71126619587512d2f4e22a343c46217b4a",
+          "bytes": 7846
+        },
+        "original_inputs/006-node_concentration_delta_historical_qual.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/node_concentration_delta_historical_qual.inp",
+          "sha256": "79a82aac955d4dc7598e304466517f46752f597d23ffb165844eb0b1f4254b50",
+          "bytes": 1103
+        },
+        "original_inputs/007-node_concentration_dicu_ec.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/node_concentration_dicu_ec.inp",
+          "sha256": "25cbf921e1e6a59b8129bdd49846fe505363dfae62b45aeaf3c08e3cd30cf1b1",
+          "bytes": 29601
+        },
+        "original_inputs/008-node_concentration_jones_qual.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/node_concentration_jones_qual.inp",
+          "sha256": "12214538dfab8ae720fcf54f1e03ccef9468f30a2589c014fc21acc7f4778f4a",
+          "bytes": 343
+        },
+        "original_inputs/009-node_concentration_potws.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/node_concentration_potws.inp",
+          "sha256": "9a99d12110667eb8a0aedcd09e504f858e4436cc2223ac07a26243dd73af5304",
+          "bytes": 589
+        },
+        "original_inputs/010-oprule_hist_restoration.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/oprule_hist_restoration.inp",
+          "sha256": "aeb14ac7e4369f19255a0bdfbdda91e31d563b2c8bbe804a87d1e48652842a94",
+          "bytes": 4745
+        },
+        "original_inputs/011-oprule_hist_temp_barriers.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/oprule_hist_temp_barriers.inp",
+          "sha256": "ad373774331006f2270be7442f6c0aba02ed0e848b7917f18dcd6d60ea655df8",
+          "bytes": 10038
+        },
+        "original_inputs/012-oprule_historical_gate.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/oprule_historical_gate.inp",
+          "sha256": "af9cc310b527544978bb2365dc69d938a3a000c3bf1d4d22e0b5beefad847f40",
+          "bytes": 6910
+        },
+        "original_inputs/013-output_ec_calib.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_ec_calib.inp",
+          "sha256": "a7c59d9e33b3c9f473738a5d8b6c91fd231f9a1d653c9a06e10a0bf77c0f6e48",
+          "bytes": 13606
+        },
+        "original_inputs/014-output_ec_calib_mss.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_ec_calib_mss.inp",
+          "sha256": "4925dade92e6e6f2aa28481dccc1add78f5a6644921c81f7ed3a1880795f820d",
+          "bytes": 4973
+        },
+        "original_inputs/015-output_ec_calib_rki.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_ec_calib_rki.inp",
+          "sha256": "69c62e9f41403dfbf6ddca6f469f65e82b50c02cb4abe24ba38de3a34de8090c",
+          "bytes": 2926
+        },
+        "original_inputs/016-output_flow_calib.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_flow_calib.inp",
+          "sha256": "a188f930d15fec16f75554fc4c1a8064b0d9d9afcd42fdfadc460c4a54d2b8d9",
+          "bytes": 2954
+        },
+        "original_inputs/017-output_flow_calib_mss.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_flow_calib_mss.inp",
+          "sha256": "a0630cb24459dcc4da55ed902b7e289cc87e2e55a711bef0c1c54dd01d82e334",
+          "bytes": 2234
+        },
+        "original_inputs/018-output_flow_calib_rki.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_flow_calib_rki.inp",
+          "sha256": "cda4f6d594312df4d03b12629f846a86ac19cdf5ee70145f843a470929f7d2a4",
+          "bytes": 2864
+        },
+        "original_inputs/019-output_mid_r_flow.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_mid_r_flow.inp",
+          "sha256": "f290a5f485c865aa516a0bfb6653e9cec61e400ed8fb5d20f7c1ef5eec350dab",
+          "bytes": 614
+        },
+        "original_inputs/020-output_stage_calib.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_stage_calib.inp",
+          "sha256": "ee32382a96984b5394c28040c2ae273d16fc26d286c8400412466bb06552a509",
+          "bytes": 2234
+        },
+        "original_inputs/021-output_stage_calib_mss.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_stage_calib_mss.inp",
+          "sha256": "aab1b1ee7545371e9c464298bae9f8b4e592379b636c41296a25f984f493fe24",
+          "bytes": 1964
+        },
+        "original_inputs/022-output_stage_calib_rki.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_stage_calib_rki.inp",
+          "sha256": "ca7d57fbb3188e0bf1f0b1f539089aa4a9ce7d8aaa5e8b6e89afc652c547b80d",
+          "bytes": 2234
+        },
+        "original_inputs/023-output_stations_hydro.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_stations_hydro.inp",
+          "sha256": "956713bd7d745c771b7017946683157b918381b8be1c8324b7df178cb50d06cd",
+          "bytes": 10154
+        },
+        "original_inputs/024-reservoir_concentration_dicu_ec.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/reservoir_concentration_dicu_ec.inp",
+          "sha256": "798508c704b84ce237b7c4d05a72420fe545be614e6ab5d833b5b8bac24b2470",
+          "bytes": 277
+        },
+        "original_inputs/025-reservoir_ic_std_delta_grid.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/reservoir_ic_std_delta_grid.inp",
+          "sha256": "093da484528b55a408c51e5afb47df1f66ced801e7262979f3a94a921d208182",
+          "bytes": 361
+        },
+        "original_inputs/026-scalar_qual_std.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/scalar_qual_std.inp",
+          "sha256": "e6aa5e496e32daf7b1ffedacb2ba4181c6d28d2b775efa83692dc5be8e64935e",
+          "bytes": 921
+        },
+        "original_inputs/027-source_flow_delta_historical.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/source_flow_delta_historical.inp",
+          "sha256": "8fef71b1ece98bafa8a3f0a8e158743396a7571d89d77eb76e7ba90e9a7e6c53",
+          "bytes": 1014
+        },
+        "original_inputs/028-source_flow_deltacd.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/source_flow_deltacd.inp",
+          "sha256": "8c61fce49f596627a3b97cf51126ec0c18b9c69b6964bff90265c54315fe7c26",
+          "bytes": 80849
+        },
+        "original_inputs/029-source_flow_jones_hydro.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/source_flow_jones_hydro.inp",
+          "sha256": "5623d9477ee2e04659e9acd4e65f87362c1d37511d23f8158fcff7bc5cc63058",
+          "bytes": 454
+        },
+        "original_inputs/030-source_flow_null_zone_old.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/source_flow_null_zone_old.inp",
+          "sha256": "744ba7a8b1e2ac0a59dcd78b5d1110316c0b2a16b364dd04c725ab6149d90eba",
+          "bytes": 478
+        },
+        "original_inputs/031-source_flow_potws.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/source_flow_potws.inp",
+          "sha256": "1ba91490be05300246d95109e07b1c046a5914806d83b8b89192f22408850024",
+          "bytes": 573
+        },
+        "original_inputs/032-source_flow_scd_historical_daily.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/source_flow_scd_historical_daily.inp",
+          "sha256": "8f3b10f6cd909c630412a017f6ab29d63c2506f886e6cf67b19cc13f0b03ac13",
+          "bytes": 14369
+        },
+        "original_inputs/033-config.inp": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/config.inp",
+          "sha256": "24e034351da89cbf127de67293565ffcb1d6ab8ded8d987847e8729009108ef7",
+          "bytes": 3061
+        },
+        "original_inputs/034-forebay_guard.inp": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/forebay_guard.inp",
+          "sha256": "7be7889d5cb93e86f2c52ea8d98c9dc10eb2baaeaee6ba31956b145b4a50b288",
+          "bytes": 948
+        },
+        "original_inputs/035-hydro.inp": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/hydro.inp",
+          "sha256": "cc1fec8edbf3e24255f592ec1166fb8f1d41f97e5b5523687945d6c846b8ca43",
+          "bytes": 3492
+        },
+        "original_inputs/036-qual_ec.inp": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/qual_ec.inp",
+          "sha256": "564be8699ffc584bee8acde7c3552938fe8e98e06bf4de482d8477348ac626fd",
+          "bytes": 2907
+        },
+        "original_inputs/037-reservoir_std_delta_grid.inp": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/reservoir_std_delta_grid.inp",
+          "sha256": "3ccbc6d3603938ac78fa47f5b5eb76304610f2dca6ae296163fdcb73d71aaed3",
+          "bytes": 12787
+        },
+        "dss/b1adbe1bc1387ecc-potwsinput.dss": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/potwsinput.dss",
+          "sha256": "b1adbe1bc1387eccb38b6e2d64100c0c4ae7692e99defe3875539b28b3fa72f8",
+          "bytes": 41472
+        },
+        "dss/4a907ed6a522ddaf-dicufile_ece.dss": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/dicufile_ece.dss",
+          "sha256": "4a907ed6a522ddaf896aa8dc45ace4b0de79bc2092c8e90549d6843591e7e150",
+          "bytes": 638464
+        },
+        "dss/99e30a4135c6a6f4-smcdfileec.dss": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/smcdfileec.dss",
+          "sha256": "99e30a4135c6a6f4b2526caaa21e5a3fac5c96d5eceaf4369651e130256ff3d4",
+          "bytes": 189440
+        },
+        "dss/8680c5c03d741b61-eventsinput.dss": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/eventsinput.dss",
+          "sha256": "8680c5c03d741b6144dd792c31c23942f5f0e76467ccedadc97e3c498f7b1a2d",
+          "bytes": 209408
+        },
+        "dss/c541dd767529cdeb-bndryinput.dss": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/bndryinput.dss",
+          "sha256": "c541dd767529cdeb83c187afe0a603044fcb5ebd917c8686d3f33fb397058dc1",
+          "bytes": 931840
+        },
+        "hydro.h5": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/output/hist_fc_mss.h5",
+          "sha256": "5582d1cb138d5ae004a9821daf27bac7fb679baf31e010a734d23aa744015d23",
+          "bytes": 1485868996
+        },
+        "dss/09e12867219e3706-gatefile.dss": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/gatefile.dss",
+          "sha256": "09e12867219e3706349120a8de6897cc412abe1b35d77097d7aa39ea3bb16c78",
+          "bytes": 107008
+        },
+        "dss/7662dd185b4a5932-dicufile.dss": {
+          "source": "/srv/fdmr-data/scratch/assim192/20261202T0023Z/dicufile.dss",
+          "sha256": "7662dd185b4a5932005c788184c979f6cd6736920fe073ef89c3b1b29427d327",
+          "bytes": 1899008
+        },
+        "gauges.sqlite": {
+          "source": "/srv/fdmr-data/scratch/assim192/gauges.sqlite",
+          "source_sha256": "501ca381c012525e9bab4ee985eb72c82d2864cdaa4d83812b3c63bda9579cf7",
+          "sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e",
+          "bytes": 10907648,
+          "method": "sqlite-backup"
+        },
+        "region/banks.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/banks.toml",
+          "sha256": "bcc8c951c207332cb0f2eb08b26e81c0c6b06fc6d6d3b619da1a7fd91b5fd2c4",
+          "bytes": 3218
+        },
+        "region/bay.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/bay.toml",
+          "sha256": "4745986c0c669b1555070b8b4290552456033b4e03ddff7640a01a62fd3c4e64",
+          "bytes": 23393
+        },
+        "region/blooms.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/blooms.toml",
+          "sha256": "d281ccf8780a0570bdfd87a5d7070e3223f958ff570b44b7bf464826b56a596e",
+          "bytes": 3188
+        },
+        "region/canals.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/canals.toml",
+          "sha256": "5228070a41abcd2756c15b24ddabd4f11f4329a786a0addbd6eabf8cdee07e02",
+          "bytes": 6843
+        },
+        "region/charts.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/charts.toml",
+          "sha256": "876851ab678a017e390aed4f2a8f1ad8a40bb5d57d696e0de248da5e1e23cbc3",
+          "bytes": 4386
+        },
+        "region/coast.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/coast.toml",
+          "sha256": "1a5c9866858bac88c2e6811e83d02b2fb0b9b814cad1c63d7a1089b66c8413c9",
+          "bytes": 11543
+        },
+        "region/dsm2.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/dsm2.toml",
+          "sha256": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "bytes": 41135
+        },
+        "region/emulator.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/emulator.toml",
+          "sha256": "8ff6f7b41ee14b29bc11146db38af0037c255556a11c81afe69eeae7d2181bdd",
+          "bytes": 4689
+        },
+        "region/exchange.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/exchange.toml",
+          "sha256": "314c201ea96bc820814544a6dac32d0afd3a8ee24c000f1eb2c9d2d0a9eaee83",
+          "bytes": 4640
+        },
+        "region/experiments.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/experiments.toml",
+          "sha256": "927d8299da50f0490a398ad22138f95bb132b80570dd3fee31bfb90c9b74bbfa",
+          "bytes": 22846
+        },
+        "region/experiments_history.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/experiments_history.toml",
+          "sha256": "656413564a3df0f23c47495daf555c436a7ee9f7cc5cdda56f09215d83898f1b",
+          "bytes": 26733
+        },
+        "region/fishing.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/fishing.toml",
+          "sha256": "6741b98b649d522c856abfea2db31851490b50fde01d2e1214ddf09087b25fde",
+          "bytes": 15481
+        },
+        "region/flood_stages.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/flood_stages.toml",
+          "sha256": "30618d711d88de898e2839f3af13ff5cf58c00dca0898e80edd3562be84343fc",
+          "bytes": 49672
+        },
+        "region/ground/mccormack_williamson.json": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/ground/mccormack_williamson.json",
+          "sha256": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "bytes": 88795
+        },
+        "region/ground/new_hope.json": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/ground/new_hope.json",
+          "sha256": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "bytes": 170895
+        },
+        "region/ground/north_of_mokelumne.json": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/ground/north_of_mokelumne.json",
+          "sha256": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "bytes": 166118
+        },
+        "region/ground/west_of_snodgrass.json": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/ground/west_of_snodgrass.json",
+          "sha256": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be",
+          "bytes": 165040
+        },
+        "region/ground.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/ground.toml",
+          "sha256": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "bytes": 9174
+        },
+        "region/hindcasts.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/hindcasts.toml",
+          "sha256": "fa374416ac63fb36309dcc8883f731d3a9136b30c274fd367422ddf783ca1e65",
+          "bytes": 5893
+        },
+        "region/islands.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/islands.toml",
+          "sha256": "7f31133a9a22f9a97e1fcd271a9d2e50516197cf67219218288da8475b9c55a1",
+          "bytes": 12483
+        },
+        "region/land.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/land.toml",
+          "sha256": "01bb1a13872b815810ba0cc5532b3cf6513bc20730485595c402cec238152c6e",
+          "bytes": 6462
+        },
+        "region/marsh.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/marsh.toml",
+          "sha256": "d7a357e41529e5a8a177dad1dbc4d0bd1d3c26d0087ff2d84895a2afb47a9171",
+          "bytes": 3719
+        },
+        "region/network_timescales.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/network_timescales.toml",
+          "sha256": "1bae3294c9e773d61e60520436aa6e02113c138ce09fcc086db4c69fdc1865d0",
+          "bytes": 1541
+        },
+        "region/offshore_sources.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/offshore_sources.toml",
+          "sha256": "f9dfa11f6bbe0bba63cd6b44e578c5451766888a7d8516f947604f9eb0e0cec6",
+          "bytes": 6079
+        },
+        "region/overlays.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/overlays.toml",
+          "sha256": "1071a8e57688c45fcf11182600654492d4258b0b9213cf152afba7051c4efa36",
+          "bytes": 25699
+        },
+        "region/places.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/places.toml",
+          "sha256": "c3d08273e009f2a5a14d8b80cccc2b52275ae29785b46900265fa8bf45d44b10",
+          "bytes": 4547
+        },
+        "region/region.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/region.toml",
+          "sha256": "5262f8158969174fc443f1ec2b682041175525ac3e1125dc57b2c09bbd028773",
+          "bytes": 40871
+        },
+        "region/river_breaches.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/river_breaches.toml",
+          "sha256": "c41a07d3369f8997143e6f286355eda7674c868b2e70271d1de4798c8208c737",
+          "bytes": 3679
+        },
+        "region/river_channels/cosumnes.json": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/river_channels/cosumnes.json",
+          "sha256": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "bytes": 36251
+        },
+        "region/river_channels.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/river_channels.toml",
+          "sha256": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "bytes": 3315
+        },
+        "region/seabed.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/seabed.toml",
+          "sha256": "a58dab902a388eae28502b0b3b02be2eadd0e299cf9c0cb6971d75af12ef2d26",
+          "bytes": 7188
+        },
+        "region/spills.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/spills.toml",
+          "sha256": "5d8bd877c0fbe3a2a59c56b5c4d1d722ba4b12cfd391fefeee19e8d43088162b",
+          "bytes": 3537
+        },
+        "region/tidal_pools.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/tidal_pools.toml",
+          "sha256": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "bytes": 4556
+        },
+        "region/vegetation.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/vegetation.toml",
+          "sha256": "90a2cdb5bfb04f143a1885c74b2aa2906ded273e9771d2b010e619adcd72372d",
+          "bytes": 1490
+        },
+        "region/virtual_gauges.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/virtual_gauges.toml",
+          "sha256": "afb08243e4262690ea75817f734373519ccd8b2d80c5dc2cebac0b202b23c228",
+          "bytes": 3057
+        },
+        "region/whatif_menu.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/whatif_menu.toml",
+          "sha256": "75396769c9980a3c9eb7d1518e7e28e03566b36aaaab7b2035d74ec85dc78bcd",
+          "bytes": 2667
+        },
+        "runtime/dsstool.bin": {
+          "source": "/srv/fdmr-data/dsm2/bin/dsstool",
+          "sha256": "51aaeec615ec333e73e6753acfc2c9f624b706ad35a008347acbd931c466f9f5",
+          "bytes": 1015144
+        },
+        "runtime/lib/libimf.so": {
+          "source": "/opt/intel/oneapi/compiler/2023.2.4/linux/compiler/lib/intel64_lin/libimf.so",
+          "sha256": "a036d58f72daea8f07c6c5374a15bc98580d7c3bc9b269994507cbf9822a2dd7",
+          "bytes": 4374368
+        },
+        "runtime/lib/libintlc.so.5": {
+          "source": "/opt/intel/oneapi/compiler/2023.2.4/linux/compiler/lib/intel64_lin/libintlc.so.5",
+          "sha256": "360a6e7ae16339de3c7f2ab28f2f891aea3f13ceb950ef2ac7d59ecb53b11e3e",
+          "bytes": 502184
+        },
+        "runtime/notices/credist.txt": {
+          "source": "/opt/intel/oneapi/compiler/2023.2.4/licensing/credist.txt",
+          "sha256": "291c153e692fd8744ed9d4d9dea92ba2184c9db15c37884c127c74f5ec445273",
+          "bytes": 23935
+        },
+        "runtime/notices/license.htm": {
+          "source": "/opt/intel/oneapi/licensing/2023.2.0/license.htm",
+          "sha256": "a11f6454628d4b5f454a9b84021c2edeea47a54bd29dd26f4d186cc7506ba454",
+          "bytes": 106769
+        }
+      },
+      "source_run": "20261202T0023Z",
+      "source_run_root": "/srv/fdmr-data/scratch/assim192/20261202T0023Z",
+      "retired_run_root": "/srv/fdmr-data/delta/sf-bay-delta/runs/20261202T0023Z"
+    },
+    "frozen-20261204/materialization.json": {
+      "manifest_sha256": "8984f98b26ec424b139b47cc23db3db5671a54d2d238b6a55eb5cb676a98a7dd",
+      "files": {
+        "dss/09e12867219e3706-gatefile.dss": {
+          "sha256": "09e12867219e3706349120a8de6897cc412abe1b35d77097d7aa39ea3bb16c78",
+          "bytes": 107008
+        },
+        "dss/4a907ed6a522ddaf-dicufile_ece.dss": {
+          "sha256": "4a907ed6a522ddaf896aa8dc45ace4b0de79bc2092c8e90549d6843591e7e150",
+          "bytes": 638464
+        },
+        "dss/7662dd185b4a5932-dicufile.dss": {
+          "sha256": "7662dd185b4a5932005c788184c979f6cd6736920fe073ef89c3b1b29427d327",
+          "bytes": 1899008
+        },
+        "dss/8680c5c03d741b61-eventsinput.dss": {
+          "sha256": "8680c5c03d741b6144dd792c31c23942f5f0e76467ccedadc97e3c498f7b1a2d",
+          "bytes": 209408
+        },
+        "dss/99e30a4135c6a6f4-smcdfileec.dss": {
+          "sha256": "99e30a4135c6a6f4b2526caaa21e5a3fac5c96d5eceaf4369651e130256ff3d4",
+          "bytes": 189440
+        },
+        "dss/b1adbe1bc1387ecc-potwsinput.dss": {
+          "sha256": "b1adbe1bc1387eccb38b6e2d64100c0c4ae7692e99defe3875539b28b3fa72f8",
+          "bytes": 41472
+        },
+        "dss/c541dd767529cdeb-bndryinput.dss": {
+          "sha256": "c541dd767529cdeb83c187afe0a603044fcb5ebd917c8686d3f33fb397058dc1",
+          "bytes": 931840
+        },
+        "gauges.sqlite": {
+          "sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e",
+          "bytes": 10907648
+        },
+        "region/banks.toml": {
+          "sha256": "bcc8c951c207332cb0f2eb08b26e81c0c6b06fc6d6d3b619da1a7fd91b5fd2c4",
+          "bytes": 3218
+        },
+        "region/bay.toml": {
+          "sha256": "4745986c0c669b1555070b8b4290552456033b4e03ddff7640a01a62fd3c4e64",
+          "bytes": 23393
+        },
+        "region/blooms.toml": {
+          "sha256": "d281ccf8780a0570bdfd87a5d7070e3223f958ff570b44b7bf464826b56a596e",
+          "bytes": 3188
+        },
+        "region/canals.toml": {
+          "sha256": "5228070a41abcd2756c15b24ddabd4f11f4329a786a0addbd6eabf8cdee07e02",
+          "bytes": 6843
+        },
+        "region/charts.toml": {
+          "sha256": "876851ab678a017e390aed4f2a8f1ad8a40bb5d57d696e0de248da5e1e23cbc3",
+          "bytes": 4386
+        },
+        "region/coast.toml": {
+          "sha256": "1a5c9866858bac88c2e6811e83d02b2fb0b9b814cad1c63d7a1089b66c8413c9",
+          "bytes": 11543
+        },
+        "region/dsm2.toml": {
+          "sha256": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "bytes": 41135
+        },
+        "region/emulator.toml": {
+          "sha256": "8ff6f7b41ee14b29bc11146db38af0037c255556a11c81afe69eeae7d2181bdd",
+          "bytes": 4689
+        },
+        "region/exchange.toml": {
+          "sha256": "314c201ea96bc820814544a6dac32d0afd3a8ee24c000f1eb2c9d2d0a9eaee83",
+          "bytes": 4640
+        },
+        "region/experiments.toml": {
+          "sha256": "927d8299da50f0490a398ad22138f95bb132b80570dd3fee31bfb90c9b74bbfa",
+          "bytes": 22846
+        },
+        "region/experiments_history.toml": {
+          "sha256": "656413564a3df0f23c47495daf555c436a7ee9f7cc5cdda56f09215d83898f1b",
+          "bytes": 26733
+        },
+        "region/fishing.toml": {
+          "sha256": "6741b98b649d522c856abfea2db31851490b50fde01d2e1214ddf09087b25fde",
+          "bytes": 15481
+        },
+        "region/flood_stages.toml": {
+          "sha256": "30618d711d88de898e2839f3af13ff5cf58c00dca0898e80edd3562be84343fc",
+          "bytes": 49672
+        },
+        "region/ground/mccormack_williamson.json": {
+          "sha256": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "bytes": 88795
+        },
+        "region/ground/new_hope.json": {
+          "sha256": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "bytes": 170895
+        },
+        "region/ground/north_of_mokelumne.json": {
+          "sha256": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "bytes": 166118
+        },
+        "region/ground/west_of_snodgrass.json": {
+          "sha256": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be",
+          "bytes": 165040
+        },
+        "region/ground.toml": {
+          "sha256": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "bytes": 9174
+        },
+        "region/hindcasts.toml": {
+          "sha256": "fa374416ac63fb36309dcc8883f731d3a9136b30c274fd367422ddf783ca1e65",
+          "bytes": 5893
+        },
+        "region/islands.toml": {
+          "sha256": "7f31133a9a22f9a97e1fcd271a9d2e50516197cf67219218288da8475b9c55a1",
+          "bytes": 12483
+        },
+        "region/land.toml": {
+          "sha256": "01bb1a13872b815810ba0cc5532b3cf6513bc20730485595c402cec238152c6e",
+          "bytes": 6462
+        },
+        "region/marsh.toml": {
+          "sha256": "d7a357e41529e5a8a177dad1dbc4d0bd1d3c26d0087ff2d84895a2afb47a9171",
+          "bytes": 3719
+        },
+        "region/network_timescales.toml": {
+          "sha256": "1bae3294c9e773d61e60520436aa6e02113c138ce09fcc086db4c69fdc1865d0",
+          "bytes": 1541
+        },
+        "region/offshore_sources.toml": {
+          "sha256": "f9dfa11f6bbe0bba63cd6b44e578c5451766888a7d8516f947604f9eb0e0cec6",
+          "bytes": 6079
+        },
+        "region/overlays.toml": {
+          "sha256": "1071a8e57688c45fcf11182600654492d4258b0b9213cf152afba7051c4efa36",
+          "bytes": 25699
+        },
+        "region/places.toml": {
+          "sha256": "c3d08273e009f2a5a14d8b80cccc2b52275ae29785b46900265fa8bf45d44b10",
+          "bytes": 4547
+        },
+        "region/region.toml": {
+          "sha256": "5262f8158969174fc443f1ec2b682041175525ac3e1125dc57b2c09bbd028773",
+          "bytes": 40871
+        },
+        "region/river_breaches.toml": {
+          "sha256": "c41a07d3369f8997143e6f286355eda7674c868b2e70271d1de4798c8208c737",
+          "bytes": 3679
+        },
+        "region/river_channels/cosumnes.json": {
+          "sha256": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "bytes": 36251
+        },
+        "region/river_channels.toml": {
+          "sha256": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "bytes": 3315
+        },
+        "region/seabed.toml": {
+          "sha256": "a58dab902a388eae28502b0b3b02be2eadd0e299cf9c0cb6971d75af12ef2d26",
+          "bytes": 7188
+        },
+        "region/spills.toml": {
+          "sha256": "5d8bd877c0fbe3a2a59c56b5c4d1d722ba4b12cfd391fefeee19e8d43088162b",
+          "bytes": 3537
+        },
+        "region/tidal_pools.toml": {
+          "sha256": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "bytes": 4556
+        },
+        "region/vegetation.toml": {
+          "sha256": "90a2cdb5bfb04f143a1885c74b2aa2906ded273e9771d2b010e619adcd72372d",
+          "bytes": 1490
+        },
+        "region/virtual_gauges.toml": {
+          "sha256": "afb08243e4262690ea75817f734373519ccd8b2d80c5dc2cebac0b202b23c228",
+          "bytes": 3057
+        },
+        "region/whatif_menu.toml": {
+          "sha256": "75396769c9980a3c9eb7d1518e7e28e03566b36aaaab7b2035d74ec85dc78bcd",
+          "bytes": 2667
+        },
+        "run/config.inp": {
+          "sha256": "372d8421d52ecb1f48f823c69c311ab1154c2a360be452b84c1930e0f9e226d4",
+          "bytes": 47
+        },
+        "run/output/hist_fc_mss.h5": {
+          "sha256": "52bcd690f6da336b8dd16200f39612389a8e9441e6dcfd333dea387e080d8214",
+          "bytes": 1485889524
+        },
+        "run/qual_ec.inp": {
+          "sha256": "0a2c9e1084f02bab2a7bc16afc5dbd5a523cfe4db1d9a900a0373d30ba5eb507",
+          "bytes": 72732
+        },
+        "runtime/dsstool": {
+          "sha256": "6df4567ead8d812f71f969ea356429247aa09facfae65d8b17261bc2bae785f5",
+          "bytes": 162
+        },
+        "runtime/dsstool.bin": {
+          "sha256": "51aaeec615ec333e73e6753acfc2c9f624b706ad35a008347acbd931c466f9f5",
+          "bytes": 1015144
+        },
+        "runtime/lib/libimf.so": {
+          "sha256": "a036d58f72daea8f07c6c5374a15bc98580d7c3bc9b269994507cbf9822a2dd7",
+          "bytes": 4374368
+        },
+        "runtime/lib/libintlc.so.5": {
+          "sha256": "360a6e7ae16339de3c7f2ab28f2f891aea3f13ceb950ef2ac7d59ecb53b11e3e",
+          "bytes": 502184
+        },
+        "runtime/notices/credist.txt": {
+          "sha256": "291c153e692fd8744ed9d4d9dea92ba2184c9db15c37884c127c74f5ec445273",
+          "bytes": 23935
+        },
+        "runtime/notices/license.htm": {
+          "sha256": "a11f6454628d4b5f454a9b84021c2edeea47a54bd29dd26f4d186cc7506ba454",
+          "bytes": 106769
+        }
+      },
+      "qual_semantic_equality": true,
+      "hydraulic_changes": "Only hydro/input/oprule_time_series FILE references were relocated"
+    },
+    "nov19-package/manifest.json": {
+      "manifest_sha256": "579c43ba8bd230f2f9fe02fdb6446e70c2c193861452e2dff46b63a18ea63a3d",
+      "files": {
+        "original_inputs/000-boundary_flow_delta_historical.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/boundary_flow_delta_historical.inp",
+          "sha256": "31a424ba569a80bc47c6aab5cfd05a0b7a57f087367987fa11dce829d30afcb3",
+          "bytes": 1370
+        },
+        "original_inputs/001-boundary_stage_delta_historical.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/boundary_stage_delta_historical.inp",
+          "sha256": "2d69e6b70467c6b0f7926505a2f71186af720c8d98f17c7917dbe124621e800d",
+          "bytes": 211
+        },
+        "original_inputs/002-channel_ic_std_delta_grid.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/channel_ic_std_delta_grid.inp",
+          "sha256": "ce2b5c2f87214cd392011d374478c1a2598026e9ffc6adec0b65af2b031a1b0a",
+          "bytes": 44185
+        },
+        "original_inputs/003-channel_std_delta_grid.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/channel_std_delta_grid.inp",
+          "sha256": "54b3875e9884ab337054144b81ce3a259cc6700a66def2f3fda79ba836adbcec",
+          "bytes": 1710460
+        },
+        "original_inputs/004-gate_std_delta_grid.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/gate_std_delta_grid.inp",
+          "sha256": "b56b804eafd5deb7a264364164dc766173968503687114a7588b559bc44c43ec",
+          "bytes": 7086
+        },
+        "original_inputs/005-node_concentration_SMCD_ec.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/node_concentration_SMCD_ec.inp",
+          "sha256": "88f1377a55578e8dbccbe7d67d088b71126619587512d2f4e22a343c46217b4a",
+          "bytes": 7846
+        },
+        "original_inputs/006-node_concentration_delta_historical_qual.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/node_concentration_delta_historical_qual.inp",
+          "sha256": "79a82aac955d4dc7598e304466517f46752f597d23ffb165844eb0b1f4254b50",
+          "bytes": 1103
+        },
+        "original_inputs/007-node_concentration_dicu_ec.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/node_concentration_dicu_ec.inp",
+          "sha256": "25cbf921e1e6a59b8129bdd49846fe505363dfae62b45aeaf3c08e3cd30cf1b1",
+          "bytes": 29601
+        },
+        "original_inputs/008-node_concentration_jones_qual.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/node_concentration_jones_qual.inp",
+          "sha256": "12214538dfab8ae720fcf54f1e03ccef9468f30a2589c014fc21acc7f4778f4a",
+          "bytes": 343
+        },
+        "original_inputs/009-node_concentration_potws.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/node_concentration_potws.inp",
+          "sha256": "9a99d12110667eb8a0aedcd09e504f858e4436cc2223ac07a26243dd73af5304",
+          "bytes": 589
+        },
+        "original_inputs/010-oprule_hist_restoration.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/oprule_hist_restoration.inp",
+          "sha256": "aeb14ac7e4369f19255a0bdfbdda91e31d563b2c8bbe804a87d1e48652842a94",
+          "bytes": 4745
+        },
+        "original_inputs/011-oprule_hist_temp_barriers.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/oprule_hist_temp_barriers.inp",
+          "sha256": "ad373774331006f2270be7442f6c0aba02ed0e848b7917f18dcd6d60ea655df8",
+          "bytes": 10038
+        },
+        "original_inputs/012-oprule_historical_gate.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/oprule_historical_gate.inp",
+          "sha256": "af9cc310b527544978bb2365dc69d938a3a000c3bf1d4d22e0b5beefad847f40",
+          "bytes": 6910
+        },
+        "original_inputs/013-output_ec_calib.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_ec_calib.inp",
+          "sha256": "a7c59d9e33b3c9f473738a5d8b6c91fd231f9a1d653c9a06e10a0bf77c0f6e48",
+          "bytes": 13606
+        },
+        "original_inputs/014-output_ec_calib_mss.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_ec_calib_mss.inp",
+          "sha256": "4925dade92e6e6f2aa28481dccc1add78f5a6644921c81f7ed3a1880795f820d",
+          "bytes": 4973
+        },
+        "original_inputs/015-output_ec_calib_rki.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_ec_calib_rki.inp",
+          "sha256": "69c62e9f41403dfbf6ddca6f469f65e82b50c02cb4abe24ba38de3a34de8090c",
+          "bytes": 2926
+        },
+        "original_inputs/016-output_flow_calib.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_flow_calib.inp",
+          "sha256": "a188f930d15fec16f75554fc4c1a8064b0d9d9afcd42fdfadc460c4a54d2b8d9",
+          "bytes": 2954
+        },
+        "original_inputs/017-output_flow_calib_mss.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_flow_calib_mss.inp",
+          "sha256": "a0630cb24459dcc4da55ed902b7e289cc87e2e55a711bef0c1c54dd01d82e334",
+          "bytes": 2234
+        },
+        "original_inputs/018-output_flow_calib_rki.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_flow_calib_rki.inp",
+          "sha256": "cda4f6d594312df4d03b12629f846a86ac19cdf5ee70145f843a470929f7d2a4",
+          "bytes": 2864
+        },
+        "original_inputs/019-output_mid_r_flow.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_mid_r_flow.inp",
+          "sha256": "f290a5f485c865aa516a0bfb6653e9cec61e400ed8fb5d20f7c1ef5eec350dab",
+          "bytes": 614
+        },
+        "original_inputs/020-output_stage_calib.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_stage_calib.inp",
+          "sha256": "ee32382a96984b5394c28040c2ae273d16fc26d286c8400412466bb06552a509",
+          "bytes": 2234
+        },
+        "original_inputs/021-output_stage_calib_mss.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_stage_calib_mss.inp",
+          "sha256": "aab1b1ee7545371e9c464298bae9f8b4e592379b636c41296a25f984f493fe24",
+          "bytes": 1964
+        },
+        "original_inputs/022-output_stage_calib_rki.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_stage_calib_rki.inp",
+          "sha256": "ca7d57fbb3188e0bf1f0b1f539089aa4a9ce7d8aaa5e8b6e89afc652c547b80d",
+          "bytes": 2234
+        },
+        "original_inputs/023-output_stations_hydro.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/output_stations_hydro.inp",
+          "sha256": "956713bd7d745c771b7017946683157b918381b8be1c8324b7df178cb50d06cd",
+          "bytes": 10154
+        },
+        "original_inputs/024-reservoir_concentration_dicu_ec.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/reservoir_concentration_dicu_ec.inp",
+          "sha256": "798508c704b84ce237b7c4d05a72420fe545be614e6ab5d833b5b8bac24b2470",
+          "bytes": 277
+        },
+        "original_inputs/025-reservoir_ic_std_delta_grid.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/reservoir_ic_std_delta_grid.inp",
+          "sha256": "093da484528b55a408c51e5afb47df1f66ced801e7262979f3a94a921d208182",
+          "bytes": 361
+        },
+        "original_inputs/026-scalar_qual_std.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/scalar_qual_std.inp",
+          "sha256": "e6aa5e496e32daf7b1ffedacb2ba4181c6d28d2b775efa83692dc5be8e64935e",
+          "bytes": 921
+        },
+        "original_inputs/027-source_flow_delta_historical.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/source_flow_delta_historical.inp",
+          "sha256": "8fef71b1ece98bafa8a3f0a8e158743396a7571d89d77eb76e7ba90e9a7e6c53",
+          "bytes": 1014
+        },
+        "original_inputs/028-source_flow_deltacd.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/source_flow_deltacd.inp",
+          "sha256": "8c61fce49f596627a3b97cf51126ec0c18b9c69b6964bff90265c54315fe7c26",
+          "bytes": 80849
+        },
+        "original_inputs/029-source_flow_jones_hydro.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/source_flow_jones_hydro.inp",
+          "sha256": "5623d9477ee2e04659e9acd4e65f87362c1d37511d23f8158fcff7bc5cc63058",
+          "bytes": 454
+        },
+        "original_inputs/030-source_flow_null_zone_old.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/source_flow_null_zone_old.inp",
+          "sha256": "744ba7a8b1e2ac0a59dcd78b5d1110316c0b2a16b364dd04c725ab6149d90eba",
+          "bytes": 478
+        },
+        "original_inputs/031-source_flow_potws.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/source_flow_potws.inp",
+          "sha256": "1ba91490be05300246d95109e07b1c046a5914806d83b8b89192f22408850024",
+          "bytes": 573
+        },
+        "original_inputs/032-source_flow_scd_historical_daily.inp": {
+          "source": "/srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input/source_flow_scd_historical_daily.inp",
+          "sha256": "8f3b10f6cd909c630412a017f6ab29d63c2506f886e6cf67b19cc13f0b03ac13",
+          "bytes": 14369
+        },
+        "original_inputs/033-config.inp": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/config.inp",
+          "sha256": "bceaf63e2cc82db14f682413073f54b2c5f0393e849850b7883edc6048ea72d7",
+          "bytes": 3407
+        },
+        "original_inputs/034-forebay_guard.inp": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/forebay_guard.inp",
+          "sha256": "7be7889d5cb93e86f2c52ea8d98c9dc10eb2baaeaee6ba31956b145b4a50b288",
+          "bytes": 948
+        },
+        "original_inputs/035-hydro.inp": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/hydro.inp",
+          "sha256": "8abebd5c3709ea9ec96063af70c7f65559a667450a784a8e927b5b1d4308049a",
+          "bytes": 3860
+        },
+        "original_inputs/036-qual_ec.inp": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/qual_ec.inp",
+          "sha256": "ba7446abfb149ae56e753e49fccda5f5e249053bca5834b230ce02b7b91b6a8c",
+          "bytes": 2943
+        },
+        "original_inputs/037-reservoir_std_delta_grid.inp": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/reservoir_std_delta_grid.inp",
+          "sha256": "3ccbc6d3603938ac78fa47f5b5eb76304610f2dca6ae296163fdcb73d71aaed3",
+          "bytes": 12787
+        },
+        "original_inputs/038-tidal_pools_grid.inp": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/tidal_pools_grid.inp",
+          "sha256": "564c56cbe4ea2b1b58468661f93ee9d17864c9be96700b2ebd5a0d99345cd6c7",
+          "bytes": 2680
+        },
+        "original_inputs/039-tidal_pools_ic.inp": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/tidal_pools_ic.inp",
+          "sha256": "66538fea1b90a754004ed0c2bd501dd34a6a3daf2c0d1ba3df7a667e04ab3570",
+          "bytes": 133
+        },
+        "dss/bdc99f5075a25fbd-potwsinput.dss": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/potwsinput.dss",
+          "sha256": "bdc99f5075a25fbdac72c542c7ad33c4cbcd3f56d94d9de608f50d5bdcf7c71f",
+          "bytes": 41472
+        },
+        "dss/a416910b3f43bf9a-dicufile_ece.dss": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/dicufile_ece.dss",
+          "sha256": "a416910b3f43bf9a46ba29f6d93b22c5699a2df92e09768a2b650f0a65d6b024",
+          "bytes": 638464
+        },
+        "dss/7f51d4ac956849d9-smcdfileec.dss": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/smcdfileec.dss",
+          "sha256": "7f51d4ac956849d9de0c3f1c3725cd14f0630034a44fa376d0cc826b3ae96177",
+          "bytes": 189440
+        },
+        "dss/01afc5a0ddad079c-eventsinput.dss": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/eventsinput.dss",
+          "sha256": "01afc5a0ddad079ce7b04ac3e27fe252dc6341492f94b70f73c1bc379bf39c6c",
+          "bytes": 245760
+        },
+        "dss/fa0a919ac22dafb4-bndryinput.dss": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/bndryinput.dss",
+          "sha256": "fa0a919ac22dafb43cf5b5f8385b887b7aa5c82d4e72fc474d98a87e4a132a57",
+          "bytes": 1106432
+        },
+        "hydro.h5": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/output/hist_fc_mss.h5",
+          "sha256": "01c85bfa5a1cbd3581bfcb50514518f32c89e91cbe215d0c2941172ba57a41c6",
+          "bytes": 1491585893
+        },
+        "dss/497022684ae95c8d-gatefile.dss": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/gatefile.dss",
+          "sha256": "497022684ae95c8d1486e724acb770c355817972d35b8333d25cb9a0140215a6",
+          "bytes": 110592
+        },
+        "dss/04c0f67893841f36-dicufile.dss": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof/dicufile.dss",
+          "sha256": "04c0f67893841f3669fcebd0b709b53a7dfe0fcfebe31aa5f0ad959816f73908",
+          "bytes": 1899008
+        },
+        "gauges.sqlite": {
+          "source": "/srv/fdmr-data/scratch/quality-reforecast-20261203/store/fdmr.sqlite",
+          "source_sha256": "01bc0192aa1964b6007210ce2d08334d9177727518afa39e55a460b6c6eb0752",
+          "sha256": "01bc0192aa1964b6007210ce2d08334d9177727518afa39e55a460b6c6eb0752",
+          "bytes": 225398784,
+          "method": "sqlite-backup"
+        },
+        "region/banks.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/banks.toml",
+          "sha256": "bcc8c951c207332cb0f2eb08b26e81c0c6b06fc6d6d3b619da1a7fd91b5fd2c4",
+          "bytes": 3218
+        },
+        "region/bay.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/bay.toml",
+          "sha256": "4745986c0c669b1555070b8b4290552456033b4e03ddff7640a01a62fd3c4e64",
+          "bytes": 23393
+        },
+        "region/blooms.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/blooms.toml",
+          "sha256": "d281ccf8780a0570bdfd87a5d7070e3223f958ff570b44b7bf464826b56a596e",
+          "bytes": 3188
+        },
+        "region/canals.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/canals.toml",
+          "sha256": "5228070a41abcd2756c15b24ddabd4f11f4329a786a0addbd6eabf8cdee07e02",
+          "bytes": 6843
+        },
+        "region/charts.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/charts.toml",
+          "sha256": "876851ab678a017e390aed4f2a8f1ad8a40bb5d57d696e0de248da5e1e23cbc3",
+          "bytes": 4386
+        },
+        "region/coast.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/coast.toml",
+          "sha256": "1a5c9866858bac88c2e6811e83d02b2fb0b9b814cad1c63d7a1089b66c8413c9",
+          "bytes": 11543
+        },
+        "region/dsm2.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/dsm2.toml",
+          "sha256": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "bytes": 41135
+        },
+        "region/emulator.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/emulator.toml",
+          "sha256": "8ff6f7b41ee14b29bc11146db38af0037c255556a11c81afe69eeae7d2181bdd",
+          "bytes": 4689
+        },
+        "region/exchange.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/exchange.toml",
+          "sha256": "314c201ea96bc820814544a6dac32d0afd3a8ee24c000f1eb2c9d2d0a9eaee83",
+          "bytes": 4640
+        },
+        "region/experiments.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/experiments.toml",
+          "sha256": "927d8299da50f0490a398ad22138f95bb132b80570dd3fee31bfb90c9b74bbfa",
+          "bytes": 22846
+        },
+        "region/experiments_history.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/experiments_history.toml",
+          "sha256": "656413564a3df0f23c47495daf555c436a7ee9f7cc5cdda56f09215d83898f1b",
+          "bytes": 26733
+        },
+        "region/fishing.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/fishing.toml",
+          "sha256": "6741b98b649d522c856abfea2db31851490b50fde01d2e1214ddf09087b25fde",
+          "bytes": 15481
+        },
+        "region/flood_stages.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/flood_stages.toml",
+          "sha256": "30618d711d88de898e2839f3af13ff5cf58c00dca0898e80edd3562be84343fc",
+          "bytes": 49672
+        },
+        "region/ground/mccormack_williamson.json": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/ground/mccormack_williamson.json",
+          "sha256": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "bytes": 88795
+        },
+        "region/ground/new_hope.json": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/ground/new_hope.json",
+          "sha256": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "bytes": 170895
+        },
+        "region/ground/north_of_mokelumne.json": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/ground/north_of_mokelumne.json",
+          "sha256": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "bytes": 166118
+        },
+        "region/ground/west_of_snodgrass.json": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/ground/west_of_snodgrass.json",
+          "sha256": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be",
+          "bytes": 165040
+        },
+        "region/ground.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/ground.toml",
+          "sha256": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "bytes": 9174
+        },
+        "region/hindcasts.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/hindcasts.toml",
+          "sha256": "fa374416ac63fb36309dcc8883f731d3a9136b30c274fd367422ddf783ca1e65",
+          "bytes": 5893
+        },
+        "region/islands.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/islands.toml",
+          "sha256": "7f31133a9a22f9a97e1fcd271a9d2e50516197cf67219218288da8475b9c55a1",
+          "bytes": 12483
+        },
+        "region/land.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/land.toml",
+          "sha256": "01bb1a13872b815810ba0cc5532b3cf6513bc20730485595c402cec238152c6e",
+          "bytes": 6462
+        },
+        "region/marsh.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/marsh.toml",
+          "sha256": "d7a357e41529e5a8a177dad1dbc4d0bd1d3c26d0087ff2d84895a2afb47a9171",
+          "bytes": 3719
+        },
+        "region/network_timescales.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/network_timescales.toml",
+          "sha256": "1bae3294c9e773d61e60520436aa6e02113c138ce09fcc086db4c69fdc1865d0",
+          "bytes": 1541
+        },
+        "region/offshore_sources.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/offshore_sources.toml",
+          "sha256": "f9dfa11f6bbe0bba63cd6b44e578c5451766888a7d8516f947604f9eb0e0cec6",
+          "bytes": 6079
+        },
+        "region/overlays.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/overlays.toml",
+          "sha256": "1071a8e57688c45fcf11182600654492d4258b0b9213cf152afba7051c4efa36",
+          "bytes": 25699
+        },
+        "region/places.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/places.toml",
+          "sha256": "c3d08273e009f2a5a14d8b80cccc2b52275ae29785b46900265fa8bf45d44b10",
+          "bytes": 4547
+        },
+        "region/region.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/region.toml",
+          "sha256": "5262f8158969174fc443f1ec2b682041175525ac3e1125dc57b2c09bbd028773",
+          "bytes": 40871
+        },
+        "region/river_breaches.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/river_breaches.toml",
+          "sha256": "c41a07d3369f8997143e6f286355eda7674c868b2e70271d1de4798c8208c737",
+          "bytes": 3679
+        },
+        "region/river_channels/cosumnes.json": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/river_channels/cosumnes.json",
+          "sha256": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "bytes": 36251
+        },
+        "region/river_channels.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/river_channels.toml",
+          "sha256": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "bytes": 3315
+        },
+        "region/seabed.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/seabed.toml",
+          "sha256": "a58dab902a388eae28502b0b3b02be2eadd0e299cf9c0cb6971d75af12ef2d26",
+          "bytes": 7188
+        },
+        "region/spills.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/spills.toml",
+          "sha256": "5d8bd877c0fbe3a2a59c56b5c4d1d722ba4b12cfd391fefeee19e8d43088162b",
+          "bytes": 3537
+        },
+        "region/tidal_pools.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/tidal_pools.toml",
+          "sha256": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "bytes": 4556
+        },
+        "region/vegetation.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/vegetation.toml",
+          "sha256": "90a2cdb5bfb04f143a1885c74b2aa2906ded273e9771d2b010e619adcd72372d",
+          "bytes": 1490
+        },
+        "region/virtual_gauges.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/virtual_gauges.toml",
+          "sha256": "afb08243e4262690ea75817f734373519ccd8b2d80c5dc2cebac0b202b23c228",
+          "bytes": 3057
+        },
+        "region/whatif_menu.toml": {
+          "source": "/home/fdmr/fdmr/regions/sf-bay-delta/whatif_menu.toml",
+          "sha256": "75396769c9980a3c9eb7d1518e7e28e03566b36aaaab7b2035d74ec85dc78bcd",
+          "bytes": 2667
+        },
+        "runtime/dsstool.bin": {
+          "source": "/srv/fdmr-data/dsm2/bin/dsstool",
+          "sha256": "51aaeec615ec333e73e6753acfc2c9f624b706ad35a008347acbd931c466f9f5",
+          "bytes": 1015144
+        },
+        "runtime/lib/libimf.so": {
+          "source": "/opt/intel/oneapi/compiler/2023.2.4/linux/compiler/lib/intel64_lin/libimf.so",
+          "sha256": "a036d58f72daea8f07c6c5374a15bc98580d7c3bc9b269994507cbf9822a2dd7",
+          "bytes": 4374368
+        },
+        "runtime/lib/libintlc.so.5": {
+          "source": "/opt/intel/oneapi/compiler/2023.2.4/linux/compiler/lib/intel64_lin/libintlc.so.5",
+          "sha256": "360a6e7ae16339de3c7f2ab28f2f891aea3f13ceb950ef2ac7d59ecb53b11e3e",
+          "bytes": 502184
+        },
+        "runtime/notices/credist.txt": {
+          "source": "/opt/intel/oneapi/compiler/2023.2.4/licensing/credist.txt",
+          "sha256": "291c153e692fd8744ed9d4d9dea92ba2184c9db15c37884c127c74f5ec445273",
+          "bytes": 23935
+        },
+        "runtime/notices/license.htm": {
+          "source": "/opt/intel/oneapi/licensing/2023.2.0/license.htm",
+          "sha256": "a11f6454628d4b5f454a9b84021c2edeea47a54bd29dd26f4d186cc7506ba454",
+          "bytes": 106769
+        }
+      },
+      "source_run": "20261119T1200Z-asof",
+      "source_run_root": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof",
+      "retired_run_root": "/srv/fdmr-data/scratch/quality-reforecast-20261203/forecast/runs/20261119T1200Z-asof"
+    },
+    "nov19-frozen/materialization.json": {
+      "manifest_sha256": "2460462eefff785752b40921a5aad86901ff680839238d56c0a8a725ea8e995d",
+      "files": {
+        "20261119T1200Z-asof/config.inp": {
+          "sha256": "372d8421d52ecb1f48f823c69c311ab1154c2a360be452b84c1930e0f9e226d4",
+          "bytes": 47
+        },
+        "20261119T1200Z-asof/output/hist_fc_mss.h5": {
+          "sha256": "78c681ee951ea398a52c0d51974a0e0352a4b97874d0c0b6a090b3c0d4c5cee3",
+          "bytes": 1491606421
+        },
+        "20261119T1200Z-asof/qual_ec.inp": {
+          "sha256": "40268c0c982dc02f1099350f8f7c97d375366bbd0034c6b5cdab6bc8f961b8cc",
+          "bytes": 78448
+        },
+        "dss/01afc5a0ddad079c-eventsinput.dss": {
+          "sha256": "01afc5a0ddad079ce7b04ac3e27fe252dc6341492f94b70f73c1bc379bf39c6c",
+          "bytes": 245760
+        },
+        "dss/04c0f67893841f36-dicufile.dss": {
+          "sha256": "04c0f67893841f3669fcebd0b709b53a7dfe0fcfebe31aa5f0ad959816f73908",
+          "bytes": 1899008
+        },
+        "dss/497022684ae95c8d-gatefile.dss": {
+          "sha256": "497022684ae95c8d1486e724acb770c355817972d35b8333d25cb9a0140215a6",
+          "bytes": 110592
+        },
+        "dss/7f51d4ac956849d9-smcdfileec.dss": {
+          "sha256": "7f51d4ac956849d9de0c3f1c3725cd14f0630034a44fa376d0cc826b3ae96177",
+          "bytes": 189440
+        },
+        "dss/a416910b3f43bf9a-dicufile_ece.dss": {
+          "sha256": "a416910b3f43bf9a46ba29f6d93b22c5699a2df92e09768a2b650f0a65d6b024",
+          "bytes": 638464
+        },
+        "dss/bdc99f5075a25fbd-potwsinput.dss": {
+          "sha256": "bdc99f5075a25fbdac72c542c7ad33c4cbcd3f56d94d9de608f50d5bdcf7c71f",
+          "bytes": 41472
+        },
+        "dss/fa0a919ac22dafb4-bndryinput.dss": {
+          "sha256": "fa0a919ac22dafb43cf5b5f8385b887b7aa5c82d4e72fc474d98a87e4a132a57",
+          "bytes": 1106432
+        },
+        "gauges.sqlite": {
+          "sha256": "01bc0192aa1964b6007210ce2d08334d9177727518afa39e55a460b6c6eb0752",
+          "bytes": 225398784
+        },
+        "region/banks.toml": {
+          "sha256": "bcc8c951c207332cb0f2eb08b26e81c0c6b06fc6d6d3b619da1a7fd91b5fd2c4",
+          "bytes": 3218
+        },
+        "region/bay.toml": {
+          "sha256": "4745986c0c669b1555070b8b4290552456033b4e03ddff7640a01a62fd3c4e64",
+          "bytes": 23393
+        },
+        "region/blooms.toml": {
+          "sha256": "d281ccf8780a0570bdfd87a5d7070e3223f958ff570b44b7bf464826b56a596e",
+          "bytes": 3188
+        },
+        "region/canals.toml": {
+          "sha256": "5228070a41abcd2756c15b24ddabd4f11f4329a786a0addbd6eabf8cdee07e02",
+          "bytes": 6843
+        },
+        "region/charts.toml": {
+          "sha256": "876851ab678a017e390aed4f2a8f1ad8a40bb5d57d696e0de248da5e1e23cbc3",
+          "bytes": 4386
+        },
+        "region/coast.toml": {
+          "sha256": "1a5c9866858bac88c2e6811e83d02b2fb0b9b814cad1c63d7a1089b66c8413c9",
+          "bytes": 11543
+        },
+        "region/dsm2.toml": {
+          "sha256": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "bytes": 41135
+        },
+        "region/emulator.toml": {
+          "sha256": "8ff6f7b41ee14b29bc11146db38af0037c255556a11c81afe69eeae7d2181bdd",
+          "bytes": 4689
+        },
+        "region/exchange.toml": {
+          "sha256": "314c201ea96bc820814544a6dac32d0afd3a8ee24c000f1eb2c9d2d0a9eaee83",
+          "bytes": 4640
+        },
+        "region/experiments.toml": {
+          "sha256": "927d8299da50f0490a398ad22138f95bb132b80570dd3fee31bfb90c9b74bbfa",
+          "bytes": 22846
+        },
+        "region/experiments_history.toml": {
+          "sha256": "656413564a3df0f23c47495daf555c436a7ee9f7cc5cdda56f09215d83898f1b",
+          "bytes": 26733
+        },
+        "region/fishing.toml": {
+          "sha256": "6741b98b649d522c856abfea2db31851490b50fde01d2e1214ddf09087b25fde",
+          "bytes": 15481
+        },
+        "region/flood_stages.toml": {
+          "sha256": "30618d711d88de898e2839f3af13ff5cf58c00dca0898e80edd3562be84343fc",
+          "bytes": 49672
+        },
+        "region/ground/mccormack_williamson.json": {
+          "sha256": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "bytes": 88795
+        },
+        "region/ground/new_hope.json": {
+          "sha256": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "bytes": 170895
+        },
+        "region/ground/north_of_mokelumne.json": {
+          "sha256": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "bytes": 166118
+        },
+        "region/ground/west_of_snodgrass.json": {
+          "sha256": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be",
+          "bytes": 165040
+        },
+        "region/ground.toml": {
+          "sha256": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "bytes": 9174
+        },
+        "region/hindcasts.toml": {
+          "sha256": "fa374416ac63fb36309dcc8883f731d3a9136b30c274fd367422ddf783ca1e65",
+          "bytes": 5893
+        },
+        "region/islands.toml": {
+          "sha256": "7f31133a9a22f9a97e1fcd271a9d2e50516197cf67219218288da8475b9c55a1",
+          "bytes": 12483
+        },
+        "region/land.toml": {
+          "sha256": "01bb1a13872b815810ba0cc5532b3cf6513bc20730485595c402cec238152c6e",
+          "bytes": 6462
+        },
+        "region/marsh.toml": {
+          "sha256": "d7a357e41529e5a8a177dad1dbc4d0bd1d3c26d0087ff2d84895a2afb47a9171",
+          "bytes": 3719
+        },
+        "region/network_timescales.toml": {
+          "sha256": "1bae3294c9e773d61e60520436aa6e02113c138ce09fcc086db4c69fdc1865d0",
+          "bytes": 1541
+        },
+        "region/offshore_sources.toml": {
+          "sha256": "f9dfa11f6bbe0bba63cd6b44e578c5451766888a7d8516f947604f9eb0e0cec6",
+          "bytes": 6079
+        },
+        "region/overlays.toml": {
+          "sha256": "1071a8e57688c45fcf11182600654492d4258b0b9213cf152afba7051c4efa36",
+          "bytes": 25699
+        },
+        "region/places.toml": {
+          "sha256": "c3d08273e009f2a5a14d8b80cccc2b52275ae29785b46900265fa8bf45d44b10",
+          "bytes": 4547
+        },
+        "region/region.toml": {
+          "sha256": "5262f8158969174fc443f1ec2b682041175525ac3e1125dc57b2c09bbd028773",
+          "bytes": 40871
+        },
+        "region/river_breaches.toml": {
+          "sha256": "c41a07d3369f8997143e6f286355eda7674c868b2e70271d1de4798c8208c737",
+          "bytes": 3679
+        },
+        "region/river_channels/cosumnes.json": {
+          "sha256": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "bytes": 36251
+        },
+        "region/river_channels.toml": {
+          "sha256": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "bytes": 3315
+        },
+        "region/seabed.toml": {
+          "sha256": "a58dab902a388eae28502b0b3b02be2eadd0e299cf9c0cb6971d75af12ef2d26",
+          "bytes": 7188
+        },
+        "region/spills.toml": {
+          "sha256": "5d8bd877c0fbe3a2a59c56b5c4d1d722ba4b12cfd391fefeee19e8d43088162b",
+          "bytes": 3537
+        },
+        "region/tidal_pools.toml": {
+          "sha256": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "bytes": 4556
+        },
+        "region/vegetation.toml": {
+          "sha256": "90a2cdb5bfb04f143a1885c74b2aa2906ded273e9771d2b010e619adcd72372d",
+          "bytes": 1490
+        },
+        "region/virtual_gauges.toml": {
+          "sha256": "afb08243e4262690ea75817f734373519ccd8b2d80c5dc2cebac0b202b23c228",
+          "bytes": 3057
+        },
+        "region/whatif_menu.toml": {
+          "sha256": "75396769c9980a3c9eb7d1518e7e28e03566b36aaaab7b2035d74ec85dc78bcd",
+          "bytes": 2667
+        },
+        "runtime/dsstool": {
+          "sha256": "6df4567ead8d812f71f969ea356429247aa09facfae65d8b17261bc2bae785f5",
+          "bytes": 162
+        },
+        "runtime/dsstool.bin": {
+          "sha256": "51aaeec615ec333e73e6753acfc2c9f624b706ad35a008347acbd931c466f9f5",
+          "bytes": 1015144
+        },
+        "runtime/lib/libimf.so": {
+          "sha256": "a036d58f72daea8f07c6c5374a15bc98580d7c3bc9b269994507cbf9822a2dd7",
+          "bytes": 4374368
+        },
+        "runtime/lib/libintlc.so.5": {
+          "sha256": "360a6e7ae16339de3c7f2ab28f2f891aea3f13ceb950ef2ac7d59ecb53b11e3e",
+          "bytes": 502184
+        },
+        "runtime/notices/credist.txt": {
+          "sha256": "291c153e692fd8744ed9d4d9dea92ba2184c9db15c37884c127c74f5ec445273",
+          "bytes": 23935
+        },
+        "runtime/notices/license.htm": {
+          "sha256": "a11f6454628d4b5f454a9b84021c2edeea47a54bd29dd26f4d186cc7506ba454",
+          "bytes": 106769
+        }
+      },
+      "qual_semantic_equality": true,
+      "hydraulic_changes": "Only hydro/input/oprule_time_series FILE references were relocated"
+    },
+    "nov19-reference-observations/manifest.json": {
+      "manifest_sha256": "2b3fe01a9697ec5aed88a51ba940d327d18d45dc71828a4c240efcdee6c6d9ba",
+      "source": "/srv/fdmr-data/scratch/quality-implementation-river/assimilation-store.sqlite",
+      "source_sha256": "9f0d4fb2d5f029c4bfabee480e9ed054d49bfa5e06bd732dbfb87524332b0a4b",
+      "snapshot_sha256": "5fe13ba5f3590d169d702021c0195232bdf259c5934d1cb12b9cd2489c0c11da",
+      "method": "sqlite-backup"
+    }
+  },
+  "reference_parity": {
+    "passed": true,
+    "acceptance": "Prespecified abs(error) <= 1e-12 + 1e-12*abs(reference)",
+    "justification": "All effective inputs, own water, free predictions, saved initial and branch states match exactly. All 3793 scientific numeric fields pass; largest changed daily mean is 3.64e-12 uS/cm. Initialized prediction/final-state hashes differ, while retained scientific numerical fields satisfy the stated tolerance; consistent with roundoff. Raw initialized arrays were not retained for a pointwise bound.",
+    "diagnostics": "nov19-roundoff-diagnostics.json"
+  },
+  "reference_numerical_diagnostics": {
+    "numerical_comparison_fields": [
+      "rows",
+      "held_out_by_day",
+      "held_out_by_station",
+      "analysis",
+      "free_mass_check",
+      "analysis_mass_check"
+    ],
+    "atol": 1e-12,
+    "rtol": 1e-12,
+    "compared_numbers": 3793,
+    "changed_numbers": 184,
+    "largest_differences": [
+      [
+        3.637978807091713e-12,
+        0.0008797947203523704,
+        "rows/66/assimilated",
+        4134.031414640282,
+        4134.031414640278
+      ],
+      [
+        3.637978807091713e-12,
+        0.00039014785213043216,
+        "rows/9/assimilated",
+        9323.615750737194,
+        9323.61575073719
+      ],
+      [
+        3.637978807091713e-12,
+        0.00038344040320938887,
+        "rows/41/assimilated",
+        9486.729453239408,
+        9486.729453239404
+      ],
+      [
+        3.637978807091713e-12,
+        0.00032332774365920544,
+        "rows/34/assimilated",
+        11250.675361722819,
+        11250.675361722815
+      ],
+      [
+        2.7284841053187847e-12,
+        0.0006451758484976068,
+        "rows/555/assimilated",
+        4228.054933895135,
+        4228.054933895132
+      ],
+      [
+        2.7284841053187847e-12,
+        0.0005357477845009783,
+        "rows/62/assimilated",
+        5091.851868459386,
+        5091.851868459389
+      ],
+      [
+        2.7284841053187847e-12,
+        0.0004678456430090852,
+        "rows/527/assimilated",
+        5831.017773575375,
+        5831.017773575372
+      ],
+      [
+        2.2737367544323206e-12,
+        0.0006353452900469498,
+        "rows/67/assimilated",
+        3577.7418118174755,
+        3577.7418118174733
+      ]
+    ],
+    "failures": [],
+    "input_arrays_and_water_exact": true,
+    "prediction_hash_equality": {
+      "records": true,
+      "free": true,
+      "assimilated": false
+    },
+    "pairing_equality": {
+      "initial_state_sha256": true,
+      "branch_state_sha256": true,
+      "free_final_state_sha256": true,
+      "analysis_final_state_sha256": false,
+      "branch_record": true,
+      "branch_time": true,
+      "identical_before_analysis": true,
+      "compared_pre_analysis_samples": true,
+      "analysis_observation_cutoff": true
+    }
+  },
+  "initial_reference_mismatch": {
+    "cause": "The first trial used the original reforecast store, before the backfill used by the published result. Only observation input hashes differed; own water and free predictions matched exactly. The exact original backfilled store was located by the recorded SHA256 and used for the accepted replay. No parameters were changed.",
+    "published_observation_source_sha256": "9f0d4fb2d5f029c4bfabee480e9ed054d49bfa5e06bd732dbfb87524332b0a4b",
+    "first_trial_full_result_sha256": "12dfc0bc46d5120ef6bf5b87c6344480ff2ff0918ded91787ea38f12e0c379db",
+    "first_trial_comparison_sha256": "a3545553fb8f277dc67c385204efbf28e90a24732afec775d3c75918da614581"
+  },
+  "runtime": {
+    "collected_utc": "2026-12-04T05:46:19.575076+00:00",
+    "host": "bay-model",
+    "platform": "Linux-7.0.2-6-pve-x86_64-with-glibc2.41",
+    "container_cpu_max": "max 100000",
+    "container_memory_max": "max",
+    "jobs": {
+      "nov19-parity": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Fri 2026-12-04 05:36:54 UTC",
+        "ExecMainExitTimestamp": "Fri 2026-12-04 05:39:05 UTC",
+        "ExecMainStatus": "0",
+        "MemoryPeak": "1255686144",
+        "CPUUsageNSec": "131680943000",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "8589934592",
+        "MemorySwapMax": "0",
+        "PrivateNetwork": "yes",
+        "ProtectHome": "read-only",
+        "ProtectSystem": "strict",
+        "Id": "fdmr-salinity-nov19-parity.service",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "nov19-parity-exact-observations": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Fri 2026-12-04 05:40:58 UTC",
+        "ExecMainExitTimestamp": "Fri 2026-12-04 05:43:05 UTC",
+        "ExecMainStatus": "0",
+        "MemoryPeak": "1256546304",
+        "CPUUsageNSec": "127051712000",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "8589934592",
+        "MemorySwapMax": "0",
+        "PrivateNetwork": "yes",
+        "ProtectHome": "read-only",
+        "ProtectSystem": "strict",
+        "Id": "fdmr-salinity-nov19-parity-exact-observations.service",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "sep03-conditional": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Fri 2026-12-04 05:36:54 UTC",
+        "ExecMainExitTimestamp": "Fri 2026-12-04 05:38:14 UTC",
+        "ExecMainStatus": "0",
+        "MemoryPeak": "855859200",
+        "CPUUsageNSec": "79881688000",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "8589934592",
+        "MemorySwapMax": "0",
+        "PrivateNetwork": "yes",
+        "ProtectHome": "read-only",
+        "ProtectSystem": "strict",
+        "Id": "fdmr-salinity-sep03-conditional.service",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "oct03-conditional": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Fri 2026-12-04 05:44:09 UTC",
+        "ExecMainExitTimestamp": "Fri 2026-12-04 05:45:44 UTC",
+        "ExecMainStatus": "0",
+        "MemoryPeak": "995176448",
+        "CPUUsageNSec": "95401033000",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "8589934592",
+        "MemorySwapMax": "0",
+        "PrivateNetwork": "yes",
+        "ProtectHome": "read-only",
+        "ProtectSystem": "strict",
+        "Id": "fdmr-salinity-oct03-conditional.service",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "nov02-conditional": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Fri 2026-12-04 05:44:09 UTC",
+        "ExecMainExitTimestamp": "Fri 2026-12-04 05:46:01 UTC",
+        "ExecMainStatus": "0",
+        "MemoryPeak": "1129410560",
+        "CPUUsageNSec": "112118644000",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "8589934592",
+        "MemorySwapMax": "0",
+        "PrivateNetwork": "yes",
+        "ProtectHome": "read-only",
+        "ProtectSystem": "strict",
+        "Id": "fdmr-salinity-nov02-conditional.service",
+        "ActiveState": "active",
+        "SubState": "exited"
+      }
+    },
+    "queue_workers_restored": true
+  },
+  "checks": {
+    "native_forecast_assimilation_cutoff_shadow_transport_state_flooded_dsm2_driver": "62 passed in 3.77 seconds",
+    "portable": "5 passed in 0.12 seconds",
+    "module_seams": "17 modules, 55 guard words, 0 problems",
+    "ruff_F_E9": "passed"
+  },
+  "retained_full_results": {
+    "nov02-conditional.json": {
+      "sha256": "f7add8bc920fac3dffbd18128be572cf82fbd1e9de922a9813ba03749f5f9069",
+      "bytes": 340573,
+      "server_path": "/srv/fdmr-compute/salinity/results-20261204/nov02-conditional.json"
+    },
+    "nov19-parity-exact-observations.json": {
+      "sha256": "b9f2e9d60a9fa6c57df189754e5324378b2b3aeadf45ca99361da59d3675cd3d",
+      "bytes": 339996,
+      "server_path": "/srv/fdmr-compute/salinity/results-20261204/nov19-parity-exact-observations.json"
+    },
+    "oct03-conditional.json": {
+      "sha256": "a7a3177a8779f97a87d2a024c4a7a2af3599f748728c0c9962a1baae93ee6a37",
+      "bytes": 335298,
+      "server_path": "/srv/fdmr-compute/salinity/results-20261204/oct03-conditional.json"
+    },
+    "sep03-conditional.json": {
+      "sha256": "eab6d12b2d4231576b27304b5fef01d3fcb1c2a3fac20c6327c416c50d99d91f",
+      "bytes": 343295,
+      "server_path": "/srv/fdmr-compute/salinity/results-20261204/sep03-conditional.json"
+    }
+  },
+  "limits": [
+    "Observed future boundaries, frozen post-event geometry, latest-revision observations; historical receipt times unavailable.",
+    "Daily-mean EC scores do not validate peaks, tidal phase, or spill timing.",
+    "All 3099 simulated ground cells remain dry in these cases; no flooded-cell validation.",
+    "No independent parameter tuning set or as-issued forecast contest is established by these tests."
+  ]
+}

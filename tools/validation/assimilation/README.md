@@ -1,5 +1,111 @@
 # Starting the salinity from the gauges: the hindcast skill check (#192)
 
+## Portable conditional event replays
+
+`conditional_events.toml` prespecifies September 3, October 3 and November 2,
+2026, each at 08:00 UTC, with seven days of own-water warmup and fourteen full
+days of paired verification. The eight withheld stations and the single
+10 km, error-ratio 0.25, 25-hour log-space analysis remain fixed. Missing or
+poorly covered stations are retained in the coverage report; no replacement
+station is selected after seeing a score.
+
+Run each case with explicit UTC boundaries, for example:
+
+```sh
+python tools/validation/assimilation/forecast_origin.py REGION RUN STORE OUTPUT \
+  --hydraulics own --origin 2026-09-03T08:00:00Z --end 2026-09-17T08:00:00Z \
+  --warmup-days 7 --conditional-observed-boundaries --dsstool /path/to/dsstool
+```
+
+All three times must be exact archived hydraulic records: the script never
+rounds an origin forward. Only observations at or before the origin enter the
+one analysis. Seven days refers to **own-water** warmup; transport first warms
+on archived HYDRO from its QUAL start, then transfers conservatively onto the
+expanded own grid. The default basename-derived origin and final 21-day solver
+window are unchanged when explicit-window options are absent.
+
+These are **conditional initialization tests with observed future boundary
+forcing**, not as-issued forecasts. They use frozen current geometry and the
+latest observation revisions; neither was necessarily available on the event
+date. Daily error scores do not validate tidal peaks or spill-pulse timing.
+Per-station analysis/verification coverage and modeled ground wetness accompany
+the results. Dry modeled ground does not validate flooding or observed wetness.
+
+`portable.py pack REGION RUN STORE PACKAGE` freezes the dependency closure:
+resolved QUAL inputs, HYDRO, the referenced concentration and operating-rule
+DSS files, region geometry/configuration, and a SQLite backup of the read-only
+observation source. Freeze the staged inputs before running the experiments.
+An optional `--dsstool`, repeated `--runtime-library` and `--runtime-notice`
+bundle an explicitly supplied reader and its permitted runtime. Source files
+are never edited. `portable.py materialize PACKAGE DESTINATION` verifies all
+hashes, flattens QUAL without changing its resolved tables, and relocates only
+FILE references in a copied HDF5 operating-rule table. `--run-name
+20261119T1200Z-asof` preserves the archived basename for a default-window
+regression. Packaging preserves supplied provenance; it cannot establish that
+an input was actually available at forecast issue time.
+
+### Results on Bay compute, 4 December 2026 UTC
+
+All three prespecified own-water cases completed. Each retains all eight
+withheld gauges and 112 full station-day bins. The single analysis used 34,
+32 and 33 of the 35 configured input gauges respectively. The windows do not
+overlap each other, but they are not established as independent of the earlier
+exploratory HYDRO study or its parameter choices.
+
+| Origin, 08:00 UTC | Mean relative daily-mean error, free → initialized | Reduction across all 14 days | Day 14 reduction | Stations with lower MAE |
+|---|---:|---:|---:|---:|
+| September 3 | 49.27% → 29.06% | 41.0% | 23.5% | 6/8 |
+| October 3 | 30.96% → 15.23% | 50.8% | 43.2% | 7/8 |
+| November 2 | 23.06% → 13.74% | 40.4% | 32.3% | 8/8 |
+
+These are errors of matched daily means, with equal station-day weights;
+the relative error divides by the observed daily mean. Absolute station-day
+MAE also improves: 628.3 → 468.7, 827.9 → 627.0 and 610.2 → 514.5 µS/cm.
+The improvement therefore survives this second metric, though a high-EC
+station contributes much more to absolute MAE than to the relative score.
+
+The negative results matter. Port Chicago's MAE increases from 1,415.9 to
+1,767.6 µS/cm in September and from 2,532.4 to 2,842.9 in October; November
+improves only 3.1%. Prisoners Point worsens from 9.47 to 11.40 µS/cm in
+September. The remaining gains do not justify enabling an unchanged spatial
+update everywhere. Coastal-boundary behavior and localization need a separate
+prespecified test. All 3,099 modeled ground cells stay dry in all three cases:
+these experiments provide no evidence about flooded-cell EC performance.
+
+![Conditional salinity error and station improvements](../../../docs/quality/salinity-conditional-20261204.png)
+
+Regenerate this figure from the committed station-day rows and station MAEs,
+without the model runtime or private archives (requires `matplotlib`):
+
+```sh
+python tools/validation/assimilation/plot_conditional.py
+```
+
+The default writes `docs/quality/salinity-conditional-20261204.png`.
+Use `--output PATH` or `--svg PATH` for an alternate destination or vector copy.
+Every lead-day curve is recomputed from all eight withheld station-day rows.
+
+`conditional-event-results.json` retains all withheld station-day values,
+per-station analysis and verification coverage (including missing gauges),
+pairing/prediction hashes, and full-result hashes/locations.
+`conditional-validation-receipt.json` retains source and materialized file
+hashes, code and geometry hashes, parity diagnostics, checks and job limits.
+The runs used 79.9, 95.4 and 112.1 CPU seconds with peak memory 0.80, 0.93
+and 1.05 GiB, each capped at one CPU and 8 GiB. The two standard compute
+workers were restored after the experiments.
+
+Before admitting the final two cases, the portable default-window harness
+reproduced the actual November 19 reference. The first attempt caught a wrong
+observation snapshot: the original reforecast store preceded the published
+backfill. The correct store was identified by its recorded SHA256; the failed
+comparison is retained. With the exact observations, all effective input and
+own-water hashes, free predictions and saved initial/branch states match
+exactly. All 3,793 scientific numerical fields pass the prespecified tolerance
+`abs(error) <= 1e-12 + 1e-12 * abs(reference)`. The largest changed daily mean
+is 3.64 × 10⁻¹² µS/cm. Initialized prediction/final-state hashes differ;
+the retained numerical fields pass tolerance. Raw prediction arrays were not
+retained for a pointwise comparison, so this is not called bitwise parity.
+
 ## Archived storm forecast, 3 December 2026
 
 `forecast_origin.py REGION RUN STORE OUTPUT` now compares free and initialized

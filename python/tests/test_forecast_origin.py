@@ -111,3 +111,51 @@ def test_budget_normalizes_by_actual_throughput_or_marks_zero_undefined(inflow, 
     assert check["interval"]["end_time"] == 3100
     assert check["interval"]["time_units"] == "unix_seconds_utc"
     assert {key: check[key] for key in raw} == raw
+
+
+def test_explicit_window_uses_the_requested_event_and_exact_water_records():
+    day = 86400
+    t0 = experiment.utc_stamp("2026-08-03T08:00:00Z")
+    origin = experiment.utc_stamp("2026-09-03T08:00:00Z")
+    first, steps = experiment.own_window(t0, 300, 134 * 288 + 1, 21, origin,
+                                        end=origin + 14 * day, warmup_days=7)
+    assert t0 + first * 300 == origin - 7 * day
+    assert t0 + (first + steps) * 300 == origin + 14 * day
+    assert steps == 21 * 288
+
+
+@pytest.mark.parametrize("origin_offset,end_offset,warmup", [(1, 0, 7), (0, 1, 7), (0, 0, .00001)])
+def test_explicit_window_never_rounds_requested_times(origin_offset, end_offset, warmup):
+    origin = 30 * 86400
+    with pytest.raises(ValueError, match="exact water records"):
+        experiment.own_window(0, 300, 100 * 288, 21, origin + origin_offset,
+                               end=origin + 14 * 86400 + end_offset, warmup_days=warmup)
+
+
+def test_default_window_retains_the_archives_final_solver_days():
+    first, steps = experiment.own_window(0, 300, 100 * 288 + 1, 21, 86 * 86400)
+    assert first == 79 * 288
+    assert steps == 21 * 288
+    with pytest.raises(ValueError, match="inside the archived run"):
+        experiment.own_window(0, 300, 100 * 288 + 1, 21, 2 * 86400,
+                               end=16 * 86400, warmup_days=7)
+
+
+@pytest.mark.parametrize("text", ["2026-09-03T08:00:00", "2026-09-03T08:00:00-07:00",
+                                  "2026-09-03T08:00:00.5Z"])
+def test_explicit_time_requires_whole_seconds_and_utc(text):
+    with pytest.raises(ValueError, match="UTC"):
+        experiment.utc_stamp(text)
+
+
+def test_coverage_retains_empty_stations_and_incomplete_days():
+    _, _, grid, _, _, verification, given, held, origin, last = case()
+    verification[:, 1] = np.nan
+    end = last - 16
+    result = experiment.observation_coverage(given + held, verification[:end + 1], grid,
+                                              origin, end, 25)
+    assert result["held"]["verification_finite"] == 0
+    assert result["held"]["verification_samples"] == 80
+    assert result["held"]["days"][0] == {"lead_day": 0, "available_samples": 80,
+                                          "finite_samples": 0, "expected_full_day_samples": 96}
+    assert result["given"]["analysis_window_finite"] == 100

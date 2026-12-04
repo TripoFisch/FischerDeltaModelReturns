@@ -1,0 +1,17 @@
+# Declared AFTER the primary comparison to diagnose its mixed downstream result.
+# No new fit, speed multiplier, station selection or lag is introduced.
+schema = 1
+analysis_stage = "exploratory_component_ablation_after_phase1"
+primary_result_sha256 = "f786c4f8944b11843c3d19b9636cf2c77e080b726f33c516d5da668fe016bb89"
+primary_transit_plan_sha256 = "c0b25a1c55dca6a818fa8463717b42646308ecbb7ca4821431df5fcc5b285e48"
+reason = "The primary joint case improved Verona and worsened the Freeport release pulse. Isolate the fixed central Feather/Bear and American contributions without retuning them."
+
+[cases.central_feather_bear_only]
+feather_below_yuba = "historical_proxy_speed_one"
+bear = "historical_proxy_speed_one"
+american = "zero_transit"
+
+[cases.central_american_only]
+feather_below_yuba = "zero_transit"
+bear = "zero_transit"
+american = "historical_proxy_speed_one"

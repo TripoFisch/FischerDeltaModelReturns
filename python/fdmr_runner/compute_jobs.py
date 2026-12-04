@@ -50,7 +50,7 @@ def _number(value, name: str) -> float:
 
 def _kind(kind):
     if kind != KIND:
-        raise ValueError(f"unsupported compute job kind {kind!r}; only {KIND!r} has portable staged inputs")
+        raise ValueError(f"unsupported compute job kind {kind!r}; river-operations, river-budget and river-budget-components have portable staged inputs")
 
 
 def _sha(path: Path) -> str:
@@ -91,16 +91,22 @@ def _snapshot(source: Path, target: Path) -> None:
 
 def prepare_payload(kind: str, dest: Path, *, region: Path, data: Path | None = None,
                     run: Path | None = None, observations: Path | None = None,
-                    element_m: float = 1000, solver_days: float = 21) -> dict:
+                    element_m: float = 1000, solver_days: float = 21,
+                    transit_plan: Path | None = None) -> dict:
     """Stage the exact offline input set; source files and live defaults stay untouched.
 
     ``dest`` must be absent or an empty directory. The caller owns removal of
     an incomplete staging directory if preparation raises.
     """
+    if kind in ("river-budget", "river-budget-components"):
+        from . import compute_river_budget
+        return compute_river_budget.prepare_payload(dest, kind=kind, region=region, data=data,
+            transit_plan=transit_plan, run=run, observations=observations,
+            element_m=element_m, solver_days=solver_days)
     _kind(kind)
     element_m = _number(element_m, "element_m")
-    if run is not None or observations is not None or solver_days != 21:
-        raise ValueError("run, observations and solver_days do not apply to this workload")
+    if run is not None or observations is not None or solver_days != 21 or transit_plan is not None:
+        raise ValueError("run, observations, solver_days and transit_plan do not apply to this workload")
     if data is None:
         raise ValueError("river-operations requires its frozen data directory")
     region, data = _plain(region, directory=True), _plain(data, directory=True)
@@ -163,6 +169,9 @@ def _job_shape(job: dict) -> None:
 
 def validate_job(job: dict, root: Path) -> None:
     """Validate schema, contained regular files and standalone database snapshots."""
+    if isinstance(job, dict) and job.get("kind") in ("river-budget", "river-budget-components"):
+        from . import compute_river_budget
+        return compute_river_budget.validate_job(job, root)
     _job_shape(job)
     root = _plain(root, directory=True)
     region = _relative(root, job["region"], "inputs/region")
@@ -179,6 +188,9 @@ def validate_job(job: dict, root: Path) -> None:
 
 def command(job: dict, root: Path, output: Path, code: Path, python) -> list[str]:
     """Return argv for the trusted harness; no job-controlled executable or shell."""
+    if isinstance(job, dict) and job.get("kind") in ("river-budget", "river-budget-components"):
+        from . import compute_river_budget
+        return compute_river_budget.command(job, root, output, code, python)
     validate_job(job, root)
     root, code = _plain(root, directory=True), _plain(code, directory=True)
     output = Path(os.path.abspath(output))
@@ -194,6 +206,9 @@ def command(job: dict, root: Path, output: Path, code: Path, python) -> list[str
 
 def validate_result(job: dict, output: Path) -> None:
     """A zero exit code alone is insufficient: require the complete diagnostic."""
+    if isinstance(job, dict) and job.get("kind") in ("river-budget", "river-budget-components"):
+        from . import compute_river_budget
+        return compute_river_budget.validate_result(job, output)
     _job_shape(job)
     output = _plain(output, directory=True)
     report = _plain(output / "results.json")

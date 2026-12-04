@@ -1,0 +1,42 @@
+# Frozen before the new April comparison; none of these settings uses its scores.
+schema = 1
+experiment = "release-20260408-tributary-transit-sensitivity"
+origin = 1775631600
+geometry_cutoff = 1775026800
+recent_measurement_since = 1459666800
+measurements_file = "tributary_measurements.json"
+measurements_sha256 = "90d756c6b352b153ba79cc72ae54e32fc67361ecb780c6400a0713c69ae205b4"
+fit_method = "log-linear-area-power-law"
+wave_to_water_speed = 1.5
+baseline_window_hours = 72
+geography_is_post_event = true
+
+[geometry_sha256]
+river = "a5ab6ed857ea34aa53e268bd576b9d422f6989e92502ac40fe39dcaf5471d1bf"
+feather = "3fb76b2ba9cbe0938e9e1db653fa84413e54e12f656dfdefd093e71e3412e569"
+bear = "0b4caa49074b3c764d0ade4f0e32130e0694a8fc9a68016b1eb82798e772205f"
+american = "163d0527b3c20e5e17730bcba02cc067444835f93864d3509d0a327ac234078a"
+
+# Lengths from the frozen November river geography, not an archived April grid.
+# FSB is below Yuba. Bear contributes only after traversing its own branch.
+[length_m]
+feather_fsb_to_bear = 14285.9
+bear_gauge_to_feather = 19181.2
+feather_bear_to_sacramento = 19934.1
+american_gauge_to_sacramento = 36349.9
+
+[cases.zero_transit]
+speed_factor = 0.0
+role = "Declared unresolved zero-transit comparator; not a measured travel time."
+
+[cases.historical_proxy_speed_half]
+speed_factor = 0.5
+role = "Half of the declared 1.5-times-water-speed law; geometry/timing stress test."
+
+[cases.historical_proxy_speed_one]
+speed_factor = 1.0
+role = "Declared 1.5-times-water-speed law with historical upstream Gridley geometry."
+
+[cases.historical_proxy_speed_double]
+speed_factor = 2.0
+role = "Twice the declared 1.5-times-water-speed law; geometry/timing stress test."

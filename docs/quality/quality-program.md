@@ -9,6 +9,11 @@ The follow-up [river operations and own-solver validation](river-forecast-valida
 tests the April release event and repeats the November initialization experiment
 on our expanded hydraulics. It also makes incomplete ensemble support explicit.
 
+The next [covered river budgets and three salinity events](river-budget-and-salinity-events.md)
+ran on the new compute server. It finds conditional initialization gains in
+all three windows, but rejects promoting the historical tributary-delay proxy:
+Verona improves while the Freeport release pulse worsens.
+
 | Workstream | Implemented and tested | Decision |
 |---|---|---|
 | Rain and gauges | Missing-value screening, exact-date repair, configured measured-gauge fetching, forecast and initialization coverage | Adopt the repairs |
