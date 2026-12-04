@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "classification": "Prospectively declared structural replay of previously scored weather/events; no new independent forecast validation or production promotion",
+  "source_data_sha256": "f370b8506b329a5b2f40e62654f431eca57c35922d2b1050b954200117a53e9d",
+  "area_km2": 842.9,
+  "routing_lag_hours": 7.9,
+  "curve_number": 77.0,
+  "soil": "Exact previously frozen representative SSURGO profiles and gravity-drainage kernel; field-capacity soil initialization. Unsupported21.4571% retains the declared CN comparator, not a measured physical fate.",
+  "daily_recession_k": 0.95,
+  "cases": ["continuous_return_first_origin", "continuous_return_zero_spin"],
+  "first_origin_initialization": "At first evaluation origin only, G=the prior24-hour median supported outlet flow times tau. Carry G forward across all later windows without state resets. This initial store can contain regulated water and is not an identified aquifer. Never add an additional constant base flow.",
+  "zero_spin_initialization": "G=0 at the weather initialization start; carry recharge and return continuously, including all initialization weather. This is a declared lower initial-groundwater scenario, not a measured dry aquifer.",
+  "series": [
+    {"name": "winter2026", "windows": ["january2026", "february2026"], "weather": "gridMET daily rain and PET, uniformly distributed over nominal07Z days; overlaps must agree exactly"},
+    {"name": "november2026_stage_iv", "windows": ["nov18_stage_iv", "nov29_stage_iv"], "weather": "StageIV daily rain and gridMET PET; overlaps must agree exactly"}
+  ],
+  "excluded_stitch": "Prior MRMS event histories have different overlapping initialization rainfall (hourly MRMS versus daily spinup); retain their frozen previous evidence, do not create an undocumented hybrid continuous series.",
+  "comparators": ["current_cn", "static_storage", "drain_representative_return_k095_cn", "persistence"],
+  "baseline_parity": "Recompute all four original comparators through the frozen earlier code and assert per-window score parity with original published results before accepting the new report. Preserve the original per-window pre-origin baseline.",
+  "quality": "Four supported unflagged15-minute gauge values per hour; common mask across all comparisons. Secondary daily means require all24 matched hours on weather-day boundaries. No gap bridging; covered daily volume is not a complete event volume. RawNWM and73-hour strict-history NWM remain separate matched cohorts.",
+  "continuous_budgets": "Record soil, groundwater, and routing storage/flux accounting over the complete continuous first-origin-through-final-end span, including gaps between scored events. Report initialization separately. No deletion of unobserved hours from model-state evolution or model water accounting.",
+  "operations": "Directed observed-volume ledger separates lake,36inch main, Resort fish-farm, separate Caviar fish-farm, creek and whole network. Total weir includes generators and cone; use total OR all constituents. Spill and each fish-farm return enter creek separately. Resort supply branches off36inch main, so upstream total-main withdrawal and downstream net irrigation delivery are separate parent/child edges; never add total main plus its Resort branch as separate lake losses. Caviar supply uses a separate lake outlet. Require meter scope before assigning main records. Downstream irrigation withdrawal, return, channel exchange/storage, lake evaporation/seepage and imports remain explicit. No historical monthly means, future storage snapshots or residual-fitted fluxes replace missing event boundaries; S014122 overlaps water-right claims and is not an independent event loss.",
+  "operations_application_gate": "Do not subtract a basin-area fraction of total runoff and add observed releases unless independently matched upstream-basin inflow/runoff and full period operation records are available. If unavailable, publish partial observational constraints and unchanged natural-hydrology structural cases; do not claim reservoir correction or closed observed watershed budget.",
+  "decision": "Conservation and state-continuity corrections have value independently of score improvement. No new coefficients, source blends, groundwater-return fractions or operations corrections chosen after scores. Regulated-outlet residuals cannot identify soil drainage or reservoir releases.",
+  "sources": [
+    "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/baseflow/linear-reservoir-model",
+    "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/baseflow/recession-model",
+    "https://files.ceqanet.lci.ca.gov/321933-1/attachment/E9SmZDWNDkTbXVEHLMYB38zwLgCQxoxA2mRmXqfqatDKkEH_WK8WOQHkySlwuaa975Ds7MttNk1HZorR0"
+  ]
+}

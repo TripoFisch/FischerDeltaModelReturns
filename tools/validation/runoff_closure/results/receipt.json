@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "completed_research_experiment_no_production_change",
+  "source_commit_before_work": "d29a2c5",
+  "compute_host": "bay-model / CT100",
+  "compute_directory": "/srv/fdmr-compute/research/runoff-closure-20261204",
+  "unit": "fdmr-runoff-closure-20261204",
+  "runtime": {
+    "SubState": "exited",
+    "ActiveState": "active",
+    "CPUQuotaPerSecUSec": "1s",
+    "InvocationID": "03a0392e908540d1bd45c7ff2d67debf",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "MemoryMax": "8589934592",
+    "ExecMainStartTimestamp": "Fri 2026-12-04 19:04:35 UTC",
+    "MemoryPeak": "27852800",
+    "CPUUsageNSec": "1352369000",
+    "ExecMainExitTimestamp": "Fri 2026-12-04 19:04:37 UTC"
+  },
+  "capacity": "One research slot,CPUQuota100%,MemoryMax8GiB; weather untouched; standardfdmr-compute@1 restored active after completion.",
+  "wall_time_limit_caveat": "RuntimeMaxSec600 was requested but systemd reported it ignored forType=oneshot. Actual run finished in2seconds. Future oneshot jobs requireTimeoutStartSec.",
+  "input_archive_sha256": "7ec78daa6ef40c2ac3b77ad9075c5d615ab947f00db5e01c8fb18ced9c6b22bf",
+  "input_archive_remote": "/srv/fdmr-compute/research/runoff-closure-20261204/input.tar.gz",
+  "retained_trajectories": {
+    "sha256": "d4d3559b7f315fec373c4817702d7918d8ec6f0dbe7993aa5eed6868fc5dbd29",
+    "compute_path": "/srv/fdmr-compute/research/runoff-closure-20261204/result/trajectories.npz",
+    "local_path": "outputs/runoff-closure-trajectories.npz"
+  },
+  "previous_trajectories_sha256": "f9174810a8ebca4bf42cada45bfd8c9ee486a8e181345fdc10ef04dea853e9ac",
+  "frozen_plan_sha256": "4fe02ecf39d9cc20cff5266abcec28a135045bc1f9c8f2dccceffb6ad465c5a9",
+  "original_baseline_arrays_identical": 36,
+  "independently_recomputed_metric_values": 508,
+  "tests": "30 combined runoff-closure/drainage/storage tests pass;11 newclosure tests. RuffE9/F pass.",
+  "artifacts": {
+    "analysis.json": "e4141bd8e8247c1838cf5114678fc71b70bb3cb5528fcec0bcc67f0dd9694000",
+    "input-manifest.json": "a9098741bd4c9812c448f2f541a59bb3ae573d9db5cfbea03a90e6c743c9fd69",
+    "operations.json": "f1ac2a87b5f1e82e49b5a9fa8735320fd2a913ebf0c3252d1f0bdeb3369a7fae",
+    "plan-frozen.json": "5b079c6232d1ab4969dc3ac384e2a5a514d63cfa599ffb71779c4b8535fcc586",
+    "primary.json": "0233991da570238f9d2c968c9c2af204c299fa5ba003887a77a26faaf7e8d7f1",
+    "topology-audit.json": "06359d182d2cbdcf485916ca09a10e63365bb19f393d11d2acd6f8db9ca20faa",
+    "independent-review.json": "1fa325f2c72831e375f19973b158be972083c0a4e3cca11b398f82a9a560494d"
+  },
+  "executed_code_note": "input-manifest.json identifies exact executed code and data. analyze.py and documentation were added after scoring for interpretation; no parameters or predictions altered.",
+  "postrun_topology_completion": {
+    "path": "topology-audit.json",
+    "sha256": "06359d182d2cbdcf485916ca09a10e63365bb19f393d11d2acd6f8db9ca20faa",
+    "executed_original_ledger_preserved_in_input_archive": true,
+    "all18_observed_budgets_still_unresolved": true
+  },
+  "scientific_figure": {
+    "path": "../continuous-storage.png",
+    "sha256": "23beb2784cbf6a28afe708bfeb7f971a15a24928ddf8918b44d2ccd1f6388d5d",
+    "source": "../plot.py",
+    "source_sha256": "1eade8e7aa510f94a27dbcefd27acca40bdbeaf5a9657c631c8a96e2a24e9055"
+  }
+}

@@ -1,5 +1,11 @@
 # Dry Creek's gauge also sees reservoir operations
 
+**Meter-scope correction:** the [follow-up source audit](closure_sources/README.md)
+distinguishes the total 36-inch main from net irrigation deliveries: the Resort
+fish farm branches from that main and returns water to the creek. The original
+scale results below remain unchanged, but their frozen meter-description
+metadata must not be used as a complete operational ledger.
+
 The soil/drainage experiment is not an isolated test of an unregulated basin.
 The [district's operating report](https://ceqanet.lci.ca.gov/2025081052)
 documents Lake Amador storage, Pardee imports, irrigation exports and releases
@@ -18,7 +24,9 @@ million m³. Search caches returned older dates, so the dated raw HTML and
 retrieval receipt are retained. December's state cannot initialize November.
 
 The weir already measures generator and cone-valve releases. Downstream creek
-flow adds spillway and fish-farm returns; the irrigation main is an export.
+flow adds spillway and fish-farm returns; net irrigation deliveries are exports.
+An upstream total-main reading can also include the returning Resort fish-farm
+branch, so its meter scope must be known before subtracting it as an export.
 Adding the generator/valve records to an available weir reading would count
 the same water twice. Some historical meters begin only in 2015 or 2017.
 

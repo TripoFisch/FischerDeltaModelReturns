@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "reviewer": "independent river_transit agent",
+  "source_results_sha256": "0233991da570238f9d2c968c9c2af204c299fa5ba003887a77a26faaf7e8d7f1",
+  "reviewed_executed_code": {
+    "tools/validation/runoff_closure/ledger.py": "d51f561a77e2e8f5ee9816c5e4f6d59724e19921f158a307b087557454907bea",
+    "tools/validation/runoff_closure/run.py": "5fefac5689265a71c6493b9a8852c635cf7d5917812107884b1bae06707d3ac8"
+  },
+  "metric_values_independently_recomputed": 324,
+  "maximum_absolute_metric_discrepancy": 7.450580596923828e-09,
+  "checks": [
+    "Hourly shared masks and strictly complete24-hour daily masks reproduced",
+    "Coupled soil/groundwater/routing budgets recomputed",
+    "Continuous state across months and explicit unknown-area sink verified",
+    "Upstream total-main versus net-delivery scopes prevent branch double counting"
+  ],
+  "result": "pass; no scientific blocker",
+  "later_topology_addendum": "After the original replay, root requested four additional explicit unknown-capable boundary terms. These do not alter any trajectories or known volumes; separately documented in topology-audit.json and covered by additional focused tests."
+}
