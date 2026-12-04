@@ -17,24 +17,44 @@ SSH. Nothing mounts or shares the live observation SQLite database. This is
 separate from the existing public what-if queue: that queue's local locks,
 live inputs and publisher are not a distributed execution interface.
 
-## Proxmox VM and storage
+## Proxmox container and storage
 
-For the proposed A9 Mega with 128 **GB** RAM, start with one Debian 13 VM:
+On the shared A9 Mega with 128 **GB** RAM, use an unprivileged Debian 13 LXC
+system container dedicated to Bay–Delta compute. The Bay model receives the
+following initial limits; the remaining host resources serve other workloads:
 
 | Resource | Initial allocation |
 |---|---|
-| CPU | 12–16 vCPUs, CPU type `host`; no CPU pinning initially |
-| RAM | 64–96 GB fixed guest memory; leave host memory for Proxmox and storage caches |
-| System disk | A modest VM system disk on the 2 TB SSD; leave room for builds and updates |
-| Compute data | A separate local data disk backed by the 4 TB SSD, mounted at `/srv/fdmr-compute` |
+| CPU | `cores: 8`, `cpulimit: 8`; up to 8 logical CPUs and 8 CPUs of aggregate time, with no manual pinning initially |
+| RAM | `memory: 32768` (32 GiB ceiling); leave host, cache and other-guest budgets intact |
+| Swap | `swap: 2048` (2 GiB container allowance); worker services retain a zero-swap limit |
+| System disk | 200 GiB container root disk on the 2 TB boot SSD |
+| Compute data | Initially a 2 TiB Proxmox-managed volume on the 4 TB data SSD, mounted at `/srv/fdmr-compute` |
 | Network | Wired LAN and a stable address/DNS name reachable from the existing runner |
 | GPU | No passthrough required for the initial CPU workloads |
 
-Choose the RAM allocation before benchmarking. More worker slots need both
-CPU and memory headroom; 32 hardware threads do not imply 32 equally fast
-independent solver runs. Start with two single-CPU worker slots, then measure
-four and eight using the same frozen inputs. A larger single job can use a
-separately configured slot after its memory and scaling have been measured.
+Container CPU and memory settings are limits, not dedicated physical cores
+or reserved RAM. The container shares the host kernel and CPU; there is no
+VM CPU-type setting such as `host`. Keep `unprivileged: 1` and enable
+`features: nesting=1` for the systemd service isolation used below. Nesting
+exposes additional host procfs/sysfs information to the container, so retain
+the normal Proxmox AppArmor/seccomp policy. See the
+[container configuration options](https://github.com/proxmox/pve-docs/blob/master/generated/pct.conf.5-opts.adoc)
+and [container resource controls](https://github.com/proxmox/pve-docs/blob/master/pct.adoc).
+
+A Debian 13 VM remains an alternative if stronger kernel isolation is
+required or the host cannot support the worker's namespace/cgroup controls.
+For that alternative, start with 8 vCPUs using CPU type `host` and 32 GiB
+fixed guest memory, then follow the same worker and storage checks below.
+
+Start with two worker slots, each capped at one CPU and 8 GiB. More slots
+need measured CPU and memory headroom within the Bay model's allocation.
+Four slots at their 8 GiB ceilings would exhaust the 32 GiB container before
+its other processes have memory, so four slots are not a safe default.
+Benchmark one and two slots first. A larger single job or higher concurrency
+needs an explicit slot budget and measurements using the same frozen inputs.
+Do not automatically expand the container's CPU, RAM or swap limits: any
+increase requires agreement on the shared host's resource budget.
 Identical bundles deduplicate within one queue. For repeated benchmark runs,
 use a separate temporary queue for each repetition, record its runtime, and
 run one manual worker per queue. The normal service instances all share
@@ -45,21 +65,45 @@ GEEKOM lists the Mega's memory as onboard LPDDR5x and qualifies SSDs up to
 published per-slot capacities.
 [GEEKOM hardware specifications](https://help.geekompc.com/hc/en-us/articles/18180136790031-GEEKOM-A9-Mega-AI-Mini-PC-Specifications-and-Comparison)
 
-Keep large input bundles and working files on the compute disk. Copy accepted
-results and irreplaceable source archives to the existing backup system
-before pruning scratch data. The 2 TB and 4 TB drives are not redundant
-copies of each other merely because they occupy the same host.
+Provision the data SSD through Proxmox storage before installing the queue.
+Use a managed Linux volume for the container mount, with an explicit backup
+policy: `backup=1` includes it in container backups; `backup=0` requires a
+separate archive/restore process. For large reproducible scratch jobs,
+`backup=0` is reasonable only after accepted results, input bundles and
+irreplaceable source archives have a verified backup elsewhere. A host bind
+mount's contents are not included by `vzdump`. See
+[Proxmox mount points and backups](https://github.com/proxmox/pve-docs/blob/master/pct.adoc#mount-points).
+
+Keep large inputs and working files on this volume. Do not format or reuse
+an existing data disk until its contents and erase authorization have been
+checked. The 2 TB and 4 TB drives do not provide redundant copies merely
+because they occupy the same host.
 
 ## Install the compute environment
 
-These commands are for a new VM. They install the compute environment only;
-do not run the main runner's schedule or web installation scripts here.
+These commands run **inside the compute container**, not on the Proxmox
+host. They install the compute environment only; do not run the main
+runner's schedule or web installation scripts here.
 
-As **root**:
+As **root**, verify the data mount before creating or receiving any jobs:
+
+```sh
+findmnt --mountpoint /srv/fdmr-compute --output TARGET,SOURCE,FSTYPE,OPTIONS
+df -h /srv/fdmr-compute
+```
+
+Require the expected separate Linux data volume, writable and with the
+planned capacity. A directory on the 200 GiB root disk is not sufficient.
+Confirm the backing volume and backup flag against `pct config CTID` on the
+Proxmox host; `CTID` is the local container ID. If the mount is missing, stop
+here and repair it. `RequiresMountsFor=` in the service resolves mount
+dependencies but does not prove that the intended data volume was attached.
+
+Then install packages and create the service account:
 
 ```sh
 apt-get update
-apt-get install -y python3 python3-venv python3-dev build-essential pkg-config curl git openssh-server
+apt-get install -y python3 python3-venv python3-dev build-essential pkg-config curl git openssh-server util-linux iproute2
 adduser --disabled-password --gecos "" fdmr
 install -d -o fdmr -g fdmr -m 0750 /srv/fdmr-compute /srv/fdmr-compute/runtime-data
 ```
@@ -102,20 +146,25 @@ insufficient.
 
 ## Connect the existing runner
 
-Use an SSH key belonging to the existing runner's `fdmr` account and install
-only its public key into the compute VM's `fdmr` account. Give the connection
-a local SSH alias such as `bay-compute`:
+Proxmox host SSH is an administration connection for storage and container
+configuration. Job submission instead connects from the existing runner's
+`fdmr` account directly to the compute container's `fdmr` account. Host root
+SSH working does not establish this path.
+
+Use a key belonging to the existing runner's `fdmr` account and install only
+its public key into the compute container's `fdmr` account. Configure the
+alias in the existing runner's `/home/fdmr/.ssh/config`:
 
 ```sshconfig
 Host bay-compute
-    HostName COMPUTE_VM_ADDRESS
+    HostName COMPUTE_CONTAINER_ADDRESS
     User fdmr
     IdentityFile ~/.ssh/id_ed25519_compute
     IdentitiesOnly yes
 ```
 
-Verify the host key on the first interactive connection, then check the
-noninteractive path:
+Verify the container's host key on the first interactive connection, then
+check the noninteractive path **as `fdmr` on the existing runner**:
 
 ```sh
 ssh -o BatchMode=yes bay-compute /home/fdmr/venv/bin/python --version
@@ -127,20 +176,68 @@ write access to the existing runner's live publication or observation store.
 
 ## Start worker slots
 
-After the runtime and a packaged replay have passed the commissioning checks
-below, install the service template as **root** on the compute VM:
+Install the service template as **root inside the compute container**:
 
 ```sh
 install -m 0644 /home/fdmr/fdmr/runner/compute/fdmr-compute@.service /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now fdmr-compute@1.service fdmr-compute@2.service
+systemd-analyze verify /etc/systemd/system/fdmr-compute@.service
 ```
 
 Each instance runs one continuous queue worker. Its child processes share a
-one-CPU quota and an 8 GB memory ceiling, and numerical libraries are limited
-to one thread. The service has no external network and can write only to
-the compute queue and its private temporary directory. Input preparation,
-SSH transfer and result collection run outside that restricted service.
+one-CPU quota and an 8 GiB memory ceiling, and numerical libraries are limited
+to one thread. The service requests a private network namespace and allows
+writes to the compute queue and its private temporary directory. Input
+preparation, SSH transfer and collection run outside that restricted service.
+
+Queue one frozen commissioning case using the commands below, then start
+one slot without enabling it at boot:
+
+```sh
+systemctl start fdmr-compute@1.service
+systemctl status fdmr-compute@1.service
+journalctl -u fdmr-compute@1.service -n 100 --no-pager
+```
+
+On LXC, a unit parsing successfully or a manual Python job completing does
+not establish that service isolation works. Inspect the running slot as
+container root:
+
+```sh
+worker_pid=$(systemctl show fdmr-compute@1.service -p MainPID --value)
+test "$worker_pid" -gt 1 || exit 1
+readlink /proc/1/ns/mnt /proc/"$worker_pid"/ns/mnt
+readlink /proc/1/ns/net /proc/"$worker_pid"/ns/net
+nsenter -t "$worker_pid" -m -- findmnt -T /home/fdmr/fdmr -o TARGET,OPTIONS
+nsenter -t "$worker_pid" -m -- findmnt -T /srv/fdmr-compute -o TARGET,OPTIONS
+nsenter -t "$worker_pid" -n -- ip -brief link
+worker_cgroup=$(systemctl show fdmr-compute@1.service -p ControlGroup --value)
+test -n "$worker_cgroup" || exit 1
+cat "/sys/fs/cgroup$worker_cgroup/cpu.max"
+cat "/sys/fs/cgroup$worker_cgroup/memory.high"
+cat "/sys/fs/cgroup$worker_cgroup/memory.max"
+cat "/sys/fs/cgroup$worker_cgroup/memory.swap.max"
+cat "/sys/fs/cgroup$worker_cgroup/pids.max"
+```
+
+Require separate mount and network namespaces from container PID 1, a
+read-only checkout, a writable queue, and only loopback in the worker's
+network namespace. The cgroup values must enforce one CPU of quota per
+period, 7 GiB memory high, 8 GiB memory maximum, zero swap and 128 tasks.
+The container's parent limits still apply to all slots together. Check
+journals for namespace/permission failures and confirm the queued case
+finishes under this actual unit. Keep the unprivileged container and unit
+protections; fix the host/container configuration or use the VM alternative
+if they cannot operate. Do not remove isolation just to make a job start.
+See systemd 257's [execution isolation](https://www.freedesktop.org/software/systemd/man/257/systemd.exec.html)
+and [resource controls](https://www.freedesktop.org/software/systemd/man/257/systemd.resource-control.html).
+
+After these checks, the first-case scientific comparison and the
+interruption/retry check below pass, enable the initial two slots:
+
+```sh
+systemctl enable --now fdmr-compute@1.service fdmr-compute@2.service
+```
 
 The worker polls every five seconds when idle. Its job deadline defaults to
 one hour and bounds each computation; stopping the service also stops its
@@ -155,8 +252,9 @@ journalctl -u fdmr-compute@1.service -n 100 --no-pager
 systemctl stop fdmr-compute@1.service fdmr-compute@2.service
 ```
 
-To increase concurrency, enable additional numbered instances after checking
-aggregate memory, CPU, disk activity and sustained temperature. To update the
+To increase concurrency, agree its resource budget and check aggregate
+memory, CPU, disk activity and sustained temperature before enabling more
+numbered instances. Keep the container within its agreed limits. To update the
 environment, drain or stop all slots, install the reviewed revision and its
 matching binding, run commissioning again, then restart the slots. Existing
 bundles tied to a different code identity must not silently run on the new
@@ -181,15 +279,8 @@ README; `BUNDLE` and `RESULTS` are new paths in scratch/output storage.
 
 Use the returned job ID for later commands. Preparing a bundle snapshots
 the scientific inputs; the worker never reads the original live database.
-Before enabling the services, execute the queued commissioning case on the
-compute VM as **fdmr**:
-
-```sh
-/home/fdmr/venv/bin/python -m fdmr_runner.compute work /srv/fdmr-compute --once
-```
-
 After investigating a failed or interrupted attempt, explicitly queue its
-next attempt on the compute VM with:
+next attempt on the compute container with:
 
 ```sh
 /home/fdmr/venv/bin/python -m fdmr_runner.compute retry /srv/fdmr-compute JOB_ID
@@ -204,7 +295,9 @@ before any deliberate operator cleanup.
 
 ## Commissioning and promotion
 
-1. Verify native import, source identity and the expected runtime versions.
+1. Verify the data volume, backup policy, native import, source identity and
+   expected runtime versions. Verify the actual service's namespace and
+   cgroup behavior, not only the unit syntax or a manual process.
 2. Run one frozen river case on the existing runner and the worker. Compare
    predicted time arrays, numerical scores, input hashes and output coverage;
    relocation-only path fields may differ. Record any numerical tolerance
@@ -212,9 +305,10 @@ before any deliberate operator cleanup.
 3. Stop a worker during a scratch test and verify interrupted status,
    retained logs, exclusive ownership and an explicit retry. An unfinished
    upload or failed job must not become a successful result.
-4. Measure one, two, four and eight concurrent jobs. Record elapsed time,
-   peak memory, total jobs per hour and thermal behavior. Select concurrency
-   from those results, not from the processor's advertised thread count.
+4. Measure one and two concurrent jobs. Record elapsed time, peak memory,
+   total jobs per hour and thermal behavior. Test higher concurrency only
+   with an agreed resource budget that leaves room for container overhead;
+   host capacity alone does not authorize a larger Bay model allocation.
 5. Collect and independently review the first remote results. Keep live
    forecast publishing on the existing runner throughout this rollout.
 
