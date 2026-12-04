@@ -19,7 +19,7 @@ On tripofisch.com it is called **Sturgeon**. It will live at [tripofisch.com/stu
 | Bay below Chipps Island | NOAA's Bay current forecast, fetched as data; our own tracking on top. The Delta hands off to the Bay at Chipps Island, with Martinez as the fallback if Phase 0 rules Chipps out. Past the Bay, NOAA's West Coast forecast carries the water on to the shelf break (#113) |
 | Release times | Now, any time in the forecast, or any time in the last 14 days |
 | Data and compute | Fetch public data freely; all modelling and display on our hardware |
-| Server | The `webserver` Proxmox host only (Intel Core Ultra 9 185H, 62 GB, 8 TB NVMe), and no other machine, ever. Every other machine runs Electric Eel and is never touched by this app. The model runner is its own capped container on that host, separate from the web edge |
+| Server | Live publishing stays in the capped model-runner container on `webserver`, separate from the web edge. The owner-authorized Bay compute container on the new shared Proxmox host runs isolated research and weather collection within its 8 logical CPU / 32 GiB allocation; see [compute operations](../runner/compute/README.md). Other workloads and the web edge are outside its scope |
 | Movie length | 14 days back and 14 days forward. The colour fades as certainty fades into the forecast |
 | Engine and regions | One engine for any geography: a shared math library, and model kinds picked reach by reach in each region's package. Launch ships one region; a second, the Rhine-Meuse delta, runs live with six river reaches and its tidal branches on our own solver (#23, #152); the Mississippi, the Thames, the Nile and others are later candidates |
 | Display | Moving particles show the water's direction and speed everywhere, always; particles carrying a pollutant take its colour |
@@ -1070,7 +1070,7 @@ The river model has three sets of parameters, each calibrated from a different k
 
 ### 9.3 Deployment
 
-- **One machine only.** Everything this app runs on the server side runs on the `webserver` host. No other machine is used, for anything, ever: they run Electric Eel.
+- **Authorized compute offload (December 2026).** Live cycles and publication remain on `webserver`. A separately capped Bay model container on the owner's new shared Proxmox host runs frozen-input research jobs and weather collection. This supersedes the original one-machine restriction for that container only. The deployed research queue uses authenticated SSH submission and verified artifacts; it does not make successful research jobs live forecasts. See [compute operations](../runner/compute/README.md) and [weather collection](../runner/compute/GEFS.md). Nightly published Bay tracer output remains an outstanding #109 acceptance item.
 - **Sharing the host with Electric Eel.** The same host runs Electric Eel's containers and the shared web edge, so this app always gives way:
   - the model runner has a fixed cap on cores and memory;
   - it runs at lower CPU and disk priority than every Electric Eel container;

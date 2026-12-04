@@ -1,0 +1,1091 @@
+{
+  "schema": 1,
+  "classification": "Prespecified structural diagnosis after the existing two rain-ablation outcomes; not independent forecast validation",
+  "data_sha256": "0af768c1b58cf619376877ece490cc9aa8e515c3c05b2ae505dbdf7351d613fd",
+  "plan_sha256": "4f67ef642a88982b4e8c674d6807414715dab323803f359216e458b45822ebe8",
+  "code_sha256": {
+    "run.py": "066ad9c19d505191b67b3b2d701cdede2122e52938b563607d8b46141f9002a1",
+    "production_runoff.py": "ee162f0d49d951035610c8c1adad28aecc09eda44d3bef9c7122b8459a6f7d71"
+  },
+  "catchment": {
+    "area_km2": 842.9,
+    "cn": {
+      "dry": 59.2,
+      "average": 77.0,
+      "wet": 89.3
+    },
+    "lag_h": 7.9,
+    "outlet_comid": 3953331,
+    "flow_length_km": 86.4,
+    "slope_pct": 16.3
+  },
+  "retention_mm": 75.87012987012986,
+  "initial_abstraction_mm": 15.174025974025973,
+  "gauge_nonempty_qualifiers_excluded": {},
+  "gauge_native_points_per_hour": 4,
+  "nwm_source_vintage": "latest-value store, overwritten revisions; fetched_at is last refresh, not first availability",
+  "windows": {
+    "nov18": {
+      "start": 1795003200,
+      "end": 1795435200,
+      "pre_origin_baseline_m3s": 0.0,
+      "pre_origin_supported_hours": 24,
+      "cohorts": {
+        "cn_and_simple": {
+          "matched_hours": 73,
+          "total_hours": 120,
+          "matched_hour_starts": [
+            1795003200,
+            1795024800,
+            1795053600,
+            1795183200,
+            1795186800,
+            1795190400,
+            1795194000,
+            1795197600,
+            1795201200,
+            1795204800,
+            1795208400,
+            1795212000,
+            1795215600,
+            1795219200,
+            1795222800,
+            1795226400,
+            1795230000,
+            1795233600,
+            1795237200,
+            1795240800,
+            1795244400,
+            1795248000,
+            1795251600,
+            1795255200,
+            1795258800,
+            1795262400,
+            1795266000,
+            1795269600,
+            1795273200,
+            1795276800,
+            1795280400,
+            1795284000,
+            1795287600,
+            1795291200,
+            1795294800,
+            1795298400,
+            1795302000,
+            1795305600,
+            1795309200,
+            1795312800,
+            1795316400,
+            1795320000,
+            1795323600,
+            1795327200,
+            1795330800,
+            1795334400,
+            1795338000,
+            1795341600,
+            1795345200,
+            1795348800,
+            1795352400,
+            1795356000,
+            1795359600,
+            1795363200,
+            1795366800,
+            1795370400,
+            1795374000,
+            1795377600,
+            1795381200,
+            1795384800,
+            1795388400,
+            1795392000,
+            1795395600,
+            1795399200,
+            1795402800,
+            1795406400,
+            1795410000,
+            1795413600,
+            1795417200,
+            1795420800,
+            1795424400,
+            1795428000,
+            1795431600
+          ],
+          "observed_covered_total_volume_m3": 371563.4669154509,
+          "observed_covered_storm_excess_volume_m3": 371563.4669154509,
+          "observed_covered_peak_m3s": 2.888318352384,
+          "observed_timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "models": {
+            "stage_iv": {
+              "rmse_m3s": 62.63495935394585,
+              "mae_m3s": 44.033841134429586,
+              "bias_m3s": 43.372504173215276,
+              "covered_total_volume_m3": 11769857.563636426,
+              "covered_storm_excess_volume_m3": 11769857.563636426,
+              "covered_peak_m3s": 112.05723849889928,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "mrms_daily": {
+              "rmse_m3s": 63.67817584671382,
+              "mae_m3s": 45.96726181175475,
+              "bias_m3s": 45.798420527436306,
+              "covered_total_volume_m3": 12407388.381525712,
+              "covered_storm_excess_volume_m3": 12407388.381525712,
+              "covered_peak_m3s": 123.36810197032122,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "mrms_hourly": {
+              "rmse_m3s": 68.15154857560542,
+              "mae_m3s": 34.91484359044385,
+              "bias_m3s": 33.46280950644673,
+              "covered_total_volume_m3": 9165589.805209652,
+              "covered_storm_excess_volume_m3": 9165589.805209652,
+              "covered_peak_m3s": 193.5733672571154,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "mrms_hourly_daily_partition": {
+              "rmse_m3s": 68.28852784774377,
+              "mae_m3s": 36.80273901183111,
+              "bias_m3s": 35.85362242113165,
+              "covered_total_volume_m3": 9793895.439188847,
+              "covered_storm_excess_volume_m3": 9793895.439188847,
+              "covered_peak_m3s": 193.5733672571154,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "persistence": {
+              "rmse_m3s": 1.583295247367996,
+              "mae_m3s": 1.413864029358641,
+              "bias_m3s": -1.413864029358641,
+              "covered_total_volume_m3": 0.0,
+              "covered_storm_excess_volume_m3": 0,
+              "covered_peak_m3s": 0.0,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            }
+          }
+        },
+        "nwm_raw_matched": {
+          "matched_hours": 0,
+          "total_hours": 120,
+          "status": "no_common_support",
+          "models": {}
+        },
+        "nwm_storm_matched": {
+          "matched_hours": 0,
+          "total_hours": 120,
+          "status": "no_common_support",
+          "models": {}
+        }
+      },
+      "water_accounting": {
+        "stage_iv": {
+          "rain_mm_evaluation": 66.19999813587879,
+          "rain_mm_with_spinup": 118.03207232588375,
+          "generated_runoff_mm_with_spinup": 39.47601738072049,
+          "retained_or_abstracted_mm_with_spinup": 78.55605494516325,
+          "generated_volume_m3_with_spinup": 33274335.050209302,
+          "full_outlet_volume_m3": 33274335.0502093,
+          "outlet_volume_before_evaluation_m3": 2240001.3835956794,
+          "outlet_volume_in_evaluation_m3": 31034333.666613623,
+          "remaining_outlet_tail_volume_m3": 0.0,
+          "event_count": 3,
+          "events": [
+            {
+              "first_wet_hour": 120,
+              "last_wet_hour": 143,
+              "rain_mm": 25.975470966663014,
+              "runoff_mm": 1.346130079137219,
+              "wet_hours": 24,
+              "retained_or_abstracted_mm": 24.629340887525796
+            },
+            {
+              "first_wet_hour": 168,
+              "last_wet_hour": 311,
+              "rain_mm": 91.30377119209199,
+              "runoff_mm": 38.129887301583274,
+              "wet_hours": 144,
+              "retained_or_abstracted_mm": 53.17388389050871
+            },
+            {
+              "first_wet_hour": 336,
+              "last_wet_hour": 359,
+              "rain_mm": 0.7528301671287921,
+              "runoff_mm": 0.0,
+              "wet_hours": 24,
+              "retained_or_abstracted_mm": 0.7528301671287921
+            }
+          ]
+        },
+        "mrms_daily": {
+          "rain_mm_evaluation": 70.05319741990495,
+          "rain_mm_with_spinup": 121.88527160990989,
+          "generated_runoff_mm_with_spinup": 42.968221727676344,
+          "retained_or_abstracted_mm_with_spinup": 78.91704988223356,
+          "generated_volume_m3_with_spinup": 36217914.09425839,
+          "full_outlet_volume_m3": 36217914.09425839,
+          "outlet_volume_before_evaluation_m3": 2240001.3835956794,
+          "outlet_volume_in_evaluation_m3": 33712041.76805925,
+          "remaining_outlet_tail_volume_m3": 265870.9426034539,
+          "event_count": 2,
+          "events": [
+            {
+              "first_wet_hour": 120,
+              "last_wet_hour": 143,
+              "rain_mm": 25.975470966663014,
+              "runoff_mm": 1.346130079137219,
+              "wet_hours": 24,
+              "retained_or_abstracted_mm": 24.629340887525796
+            },
+            {
+              "first_wet_hour": 168,
+              "last_wet_hour": 359,
+              "rain_mm": 95.909800643247,
+              "runoff_mm": 41.622091648539126,
+              "wet_hours": 192,
+              "retained_or_abstracted_mm": 54.28770899470787
+            }
+          ]
+        },
+        "mrms_hourly": {
+          "rain_mm_evaluation": 70.05319741990495,
+          "rain_mm_with_spinup": 121.88527160990989,
+          "generated_runoff_mm_with_spinup": 42.18490674823298,
+          "retained_or_abstracted_mm_with_spinup": 79.70036486167692,
+          "generated_volume_m3_with_spinup": 35557657.89808558,
+          "full_outlet_volume_m3": 35557657.89808558,
+          "outlet_volume_before_evaluation_m3": 2240001.3835956794,
+          "outlet_volume_in_evaluation_m3": 33317656.5144899,
+          "remaining_outlet_tail_volume_m3": 0.0,
+          "event_count": 3,
+          "events": [
+            {
+              "first_wet_hour": 120,
+              "last_wet_hour": 143,
+              "rain_mm": 25.975470966663014,
+              "runoff_mm": 1.346130079137219,
+              "wet_hours": 24,
+              "retained_or_abstracted_mm": 24.629340887525796
+            },
+            {
+              "first_wet_hour": 168,
+              "last_wet_hour": 295,
+              "rain_mm": 94.88417842558111,
+              "runoff_mm": 40.838776669095765,
+              "wet_hours": 120,
+              "retained_or_abstracted_mm": 54.04540175648535
+            },
+            {
+              "first_wet_hour": 333,
+              "last_wet_hour": 347,
+              "rain_mm": 1.0256222176658027,
+              "runoff_mm": 0.0,
+              "wet_hours": 12,
+              "retained_or_abstracted_mm": 1.0256222176658027
+            }
+          ]
+        },
+        "mrms_hourly_daily_partition": {
+          "rain_mm_evaluation": 70.05319741990495,
+          "rain_mm_with_spinup": 121.88527160990989,
+          "generated_runoff_mm_with_spinup": 42.96822172767628,
+          "retained_or_abstracted_mm_with_spinup": 78.91704988223361,
+          "generated_volume_m3_with_spinup": 36217914.09425833,
+          "full_outlet_volume_m3": 36217914.09425834,
+          "outlet_volume_before_evaluation_m3": 2240001.3835956794,
+          "outlet_volume_in_evaluation_m3": 33945962.1484691,
+          "remaining_outlet_tail_volume_m3": 31950.5621935583,
+          "event_count": 2,
+          "events": [
+            {
+              "first_wet_hour": 120,
+              "last_wet_hour": 143,
+              "rain_mm": 25.975470966663014,
+              "runoff_mm": 1.346130079137219,
+              "wet_hours": 24,
+              "retained_or_abstracted_mm": 24.629340887525796
+            },
+            {
+              "first_wet_hour": 168,
+              "last_wet_hour": 347,
+              "rain_mm": 95.90980064324691,
+              "runoff_mm": 41.62209164853906,
+              "wet_hours": 132,
+              "retained_or_abstracted_mm": 54.28770899470785
+            }
+          ]
+        }
+      }
+    },
+    "nov29": {
+      "start": 1795953600,
+      "end": 1796299200,
+      "pre_origin_baseline_m3s": 0.01819357393536,
+      "pre_origin_supported_hours": 24,
+      "cohorts": {
+        "cn_and_simple": {
+          "matched_hours": 96,
+          "total_hours": 96,
+          "matched_hour_starts": [
+            1795953600,
+            1795957200,
+            1795960800,
+            1795964400,
+            1795968000,
+            1795971600,
+            1795975200,
+            1795978800,
+            1795982400,
+            1795986000,
+            1795989600,
+            1795993200,
+            1795996800,
+            1796000400,
+            1796004000,
+            1796007600,
+            1796011200,
+            1796014800,
+            1796018400,
+            1796022000,
+            1796025600,
+            1796029200,
+            1796032800,
+            1796036400,
+            1796040000,
+            1796043600,
+            1796047200,
+            1796050800,
+            1796054400,
+            1796058000,
+            1796061600,
+            1796065200,
+            1796068800,
+            1796072400,
+            1796076000,
+            1796079600,
+            1796083200,
+            1796086800,
+            1796090400,
+            1796094000,
+            1796097600,
+            1796101200,
+            1796104800,
+            1796108400,
+            1796112000,
+            1796115600,
+            1796119200,
+            1796122800,
+            1796126400,
+            1796130000,
+            1796133600,
+            1796137200,
+            1796140800,
+            1796144400,
+            1796148000,
+            1796151600,
+            1796155200,
+            1796158800,
+            1796162400,
+            1796166000,
+            1796169600,
+            1796173200,
+            1796176800,
+            1796180400,
+            1796184000,
+            1796187600,
+            1796191200,
+            1796194800,
+            1796198400,
+            1796202000,
+            1796205600,
+            1796209200,
+            1796212800,
+            1796216400,
+            1796220000,
+            1796223600,
+            1796227200,
+            1796230800,
+            1796234400,
+            1796238000,
+            1796241600,
+            1796245200,
+            1796248800,
+            1796252400,
+            1796256000,
+            1796259600,
+            1796263200,
+            1796266800,
+            1796270400,
+            1796274000,
+            1796277600,
+            1796281200,
+            1796284800,
+            1796288400,
+            1796292000,
+            1796295600
+          ],
+          "observed_covered_total_volume_m3": 25353.148793988097,
+          "observed_covered_storm_excess_volume_m3": 19511.185124132353,
+          "observed_covered_peak_m3s": 0.22766744659968002,
+          "observed_timing": {
+            "status": "edge_peak",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "models": {
+            "stage_iv": {
+              "rmse_m3s": 3.085030469074208,
+              "mae_m3s": 1.8138285660000344,
+              "bias_m3s": 1.7832510592856539,
+              "covered_total_volume_m3": 641644.7148831101,
+              "covered_storm_excess_volume_m3": 635357.0157310497,
+              "covered_peak_m3s": 7.665986136840184,
+              "timing": {
+                "status": "identified",
+                "peak_hour": 74,
+                "half_recession_hour": 82
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "mrms_daily": {
+              "rmse_m3s": 3.268475356177689,
+              "mae_m3s": 2.168742907425313,
+              "bias_m3s": 2.1471411079888596,
+              "covered_total_volume_m3": 767405.1157149379,
+              "covered_storm_excess_volume_m3": 761117.4165628775,
+              "covered_peak_m3s": 7.520152179051626,
+              "timing": {
+                "status": "identified",
+                "peak_hour": 73,
+                "half_recession_hour": 82
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "mrms_hourly": {
+              "rmse_m3s": 4.585597260952111,
+              "mae_m3s": 2.2283238923531283,
+              "bias_m3s": 2.1471411079888276,
+              "covered_total_volume_m3": 767405.1157149269,
+              "covered_storm_excess_volume_m3": 761117.4165628664,
+              "covered_peak_m3s": 14.146240035335799,
+              "timing": {
+                "status": "identified",
+                "peak_hour": 62,
+                "half_recession_hour": 69
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "mrms_hourly_daily_partition": {
+              "rmse_m3s": 4.585597260952111,
+              "mae_m3s": 2.2283238923531283,
+              "bias_m3s": 2.1471411079888276,
+              "covered_total_volume_m3": 767405.1157149269,
+              "covered_storm_excess_volume_m3": 761117.4165628664,
+              "covered_peak_m3s": 14.146240035335799,
+              "timing": {
+                "status": "identified",
+                "peak_hour": 62,
+                "half_recession_hour": 69
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "persistence": {
+              "rmse_m3s": 0.09578803278118121,
+              "mae_m3s": 0.05774571934704,
+              "bias_m3s": -0.05516623160280001,
+              "covered_total_volume_m3": 6287.699152060415,
+              "covered_storm_excess_volume_m3": 0,
+              "covered_peak_m3s": 0.01819357393536,
+              "timing": {
+                "status": "flat_or_tied_peak",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            }
+          }
+        },
+        "nwm_raw_matched": {
+          "matched_hours": 96,
+          "total_hours": 96,
+          "matched_hour_starts": [
+            1795953600,
+            1795957200,
+            1795960800,
+            1795964400,
+            1795968000,
+            1795971600,
+            1795975200,
+            1795978800,
+            1795982400,
+            1795986000,
+            1795989600,
+            1795993200,
+            1795996800,
+            1796000400,
+            1796004000,
+            1796007600,
+            1796011200,
+            1796014800,
+            1796018400,
+            1796022000,
+            1796025600,
+            1796029200,
+            1796032800,
+            1796036400,
+            1796040000,
+            1796043600,
+            1796047200,
+            1796050800,
+            1796054400,
+            1796058000,
+            1796061600,
+            1796065200,
+            1796068800,
+            1796072400,
+            1796076000,
+            1796079600,
+            1796083200,
+            1796086800,
+            1796090400,
+            1796094000,
+            1796097600,
+            1796101200,
+            1796104800,
+            1796108400,
+            1796112000,
+            1796115600,
+            1796119200,
+            1796122800,
+            1796126400,
+            1796130000,
+            1796133600,
+            1796137200,
+            1796140800,
+            1796144400,
+            1796148000,
+            1796151600,
+            1796155200,
+            1796158800,
+            1796162400,
+            1796166000,
+            1796169600,
+            1796173200,
+            1796176800,
+            1796180400,
+            1796184000,
+            1796187600,
+            1796191200,
+            1796194800,
+            1796198400,
+            1796202000,
+            1796205600,
+            1796209200,
+            1796212800,
+            1796216400,
+            1796220000,
+            1796223600,
+            1796227200,
+            1796230800,
+            1796234400,
+            1796238000,
+            1796241600,
+            1796245200,
+            1796248800,
+            1796252400,
+            1796256000,
+            1796259600,
+            1796263200,
+            1796266800,
+            1796270400,
+            1796274000,
+            1796277600,
+            1796281200,
+            1796284800,
+            1796288400,
+            1796292000,
+            1796295600
+          ],
+          "observed_covered_total_volume_m3": 25353.148793988097,
+          "observed_covered_storm_excess_volume_m3": 19511.185124132353,
+          "observed_covered_peak_m3s": 0.22766744659968002,
+          "observed_timing": {
+            "status": "edge_peak",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "models": {
+            "stage_iv": {
+              "rmse_m3s": 3.085030469074208,
+              "mae_m3s": 1.8138285660000344,
+              "bias_m3s": 1.7832510592856539,
+              "covered_total_volume_m3": 641644.7148831101,
+              "covered_storm_excess_volume_m3": 635357.0157310497,
+              "covered_peak_m3s": 7.665986136840184,
+              "timing": {
+                "status": "identified",
+                "peak_hour": 74,
+                "half_recession_hour": 82
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "mrms_daily": {
+              "rmse_m3s": 3.268475356177689,
+              "mae_m3s": 2.168742907425313,
+              "bias_m3s": 2.1471411079888596,
+              "covered_total_volume_m3": 767405.1157149379,
+              "covered_storm_excess_volume_m3": 761117.4165628775,
+              "covered_peak_m3s": 7.520152179051626,
+              "timing": {
+                "status": "identified",
+                "peak_hour": 73,
+                "half_recession_hour": 82
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "mrms_hourly": {
+              "rmse_m3s": 4.585597260952111,
+              "mae_m3s": 2.2283238923531283,
+              "bias_m3s": 2.1471411079888276,
+              "covered_total_volume_m3": 767405.1157149269,
+              "covered_storm_excess_volume_m3": 761117.4165628664,
+              "covered_peak_m3s": 14.146240035335799,
+              "timing": {
+                "status": "identified",
+                "peak_hour": 62,
+                "half_recession_hour": 69
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "mrms_hourly_daily_partition": {
+              "rmse_m3s": 4.585597260952111,
+              "mae_m3s": 2.2283238923531283,
+              "bias_m3s": 2.1471411079888276,
+              "covered_total_volume_m3": 767405.1157149269,
+              "covered_storm_excess_volume_m3": 761117.4165628664,
+              "covered_peak_m3s": 14.146240035335799,
+              "timing": {
+                "status": "identified",
+                "peak_hour": 62,
+                "half_recession_hour": 69
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "persistence": {
+              "rmse_m3s": 0.09578803278118121,
+              "mae_m3s": 0.05774571934704,
+              "bias_m3s": -0.05516623160280001,
+              "covered_total_volume_m3": 6287.699152060415,
+              "covered_storm_excess_volume_m3": 0,
+              "covered_peak_m3s": 0.01819357393536,
+              "timing": {
+                "status": "flat_or_tied_peak",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "nwm_raw": {
+              "rmse_m3s": 0.43367838500829076,
+              "mae_m3s": 0.4255918728885304,
+              "bias_m3s": 0.4255918728885304,
+              "covered_total_volume_m3": 172437.7000642642,
+              "covered_storm_excess_volume_m3": 166150.0009122038,
+              "covered_peak_m3s": 0.5099864136031319,
+              "timing": {
+                "status": "flat_or_tied_peak",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            }
+          }
+        },
+        "nwm_storm_matched": {
+          "matched_hours": 61,
+          "total_hours": 96,
+          "matched_hour_starts": [
+            1796079600,
+            1796083200,
+            1796086800,
+            1796090400,
+            1796094000,
+            1796097600,
+            1796101200,
+            1796104800,
+            1796108400,
+            1796112000,
+            1796115600,
+            1796119200,
+            1796122800,
+            1796126400,
+            1796130000,
+            1796133600,
+            1796137200,
+            1796140800,
+            1796144400,
+            1796148000,
+            1796151600,
+            1796155200,
+            1796158800,
+            1796162400,
+            1796166000,
+            1796169600,
+            1796173200,
+            1796176800,
+            1796180400,
+            1796184000,
+            1796187600,
+            1796191200,
+            1796194800,
+            1796198400,
+            1796202000,
+            1796205600,
+            1796209200,
+            1796212800,
+            1796216400,
+            1796220000,
+            1796223600,
+            1796227200,
+            1796230800,
+            1796234400,
+            1796238000,
+            1796241600,
+            1796245200,
+            1796248800,
+            1796252400,
+            1796256000,
+            1796259600,
+            1796263200,
+            1796266800,
+            1796270400,
+            1796274000,
+            1796277600,
+            1796281200,
+            1796284800,
+            1796288400,
+            1796292000,
+            1796295600
+          ],
+          "observed_covered_total_volume_m3": 21031.884736662527,
+          "observed_covered_storm_excess_volume_m3": 17086.27196622643,
+          "observed_covered_peak_m3s": 0.22766744659968002,
+          "observed_timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "models": {
+            "stage_iv": {
+              "rmse_m3s": 3.870122294986362,
+              "mae_m3s": 2.841767329047922,
+              "bias_m3s": 2.815603525532508,
+              "covered_total_volume_m3": 639338.4189436013,
+              "covered_storm_excess_volume_m3": 635343.1101073963,
+              "covered_peak_m3s": 7.665986136840184,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "mrms_daily": {
+              "rmse_m3s": 4.094158961762275,
+              "mae_m3s": 3.3269222597653156,
+              "bias_m3s": 3.3011855012765277,
+              "covered_total_volume_m3": 745972.220816988,
+              "covered_storm_excess_volume_m3": 741976.911980783,
+              "covered_peak_m3s": 7.520152179051626,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "mrms_hourly": {
+              "rmse_m3s": 5.751505804180966,
+              "mae_m3s": 3.4566911292782474,
+              "bias_m3s": 3.336564252380173,
+              "covered_total_volume_m3": 753741.3945593485,
+              "covered_storm_excess_volume_m3": 749746.0857231433,
+              "covered_peak_m3s": 14.146240035335799,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "mrms_hourly_daily_partition": {
+              "rmse_m3s": 5.751505804180966,
+              "mae_m3s": 3.4566911292782474,
+              "bias_m3s": 3.336564252380173,
+              "covered_total_volume_m3": 753741.3945593485,
+              "covered_storm_excess_volume_m3": 749746.0857231433,
+              "covered_peak_m3s": 14.146240035335799,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "persistence": {
+              "rmse_m3s": 0.11857058976232941,
+              "mae_m3s": 0.07803264131145443,
+              "bias_m3s": -0.07758003597658229,
+              "covered_total_volume_m3": 3995.3088362050553,
+              "covered_storm_excess_volume_m3": 0,
+              "covered_peak_m3s": 0.01819357393536,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "nwm_raw": {
+              "rmse_m3s": 0.4098511681525765,
+              "mae_m3s": 0.3991212975041518,
+              "bias_m3s": 0.3991212975041518,
+              "covered_total_volume_m3": 108678.92166857426,
+              "covered_storm_excess_volume_m3": 104683.61283236921,
+              "covered_peak_m3s": 0.5000755064939121,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            },
+            "nwm_storm": {
+              "rmse_m3s": 0.11857058976232938,
+              "mae_m3s": 0.0780326413114544,
+              "bias_m3s": -0.07758003597658227,
+              "covered_total_volume_m3": 3995.3088362050626,
+              "covered_storm_excess_volume_m3": 6.857014955841123e-12,
+              "covered_peak_m3s": 0.01819357393536003,
+              "timing": {
+                "status": "gapped_window",
+                "peak_hour": null,
+                "half_recession_hour": null
+              },
+              "peak_error_hours": null,
+              "half_recession_error_hours": null
+            }
+          }
+        }
+      },
+      "water_accounting": {
+        "stage_iv": {
+          "rain_mm_evaluation": 23.12264102561364,
+          "rain_mm_with_spinup": 54.24905555498838,
+          "generated_runoff_mm_with_spinup": 3.290585951997885,
+          "retained_or_abstracted_mm_with_spinup": 50.9584696029905,
+          "generated_volume_m3_with_spinup": 2773634.898939017,
+          "full_outlet_volume_m3": 2773634.898939017,
+          "outlet_volume_before_evaluation_m3": 2138277.8832079675,
+          "outlet_volume_in_evaluation_m3": 635357.0157310497,
+          "remaining_outlet_tail_volume_m3": 0.0,
+          "event_count": 3,
+          "events": [
+            {
+              "first_wet_hour": 0,
+              "last_wet_hour": 47,
+              "rain_mm": 30.373584362245943,
+              "runoff_mm": 2.536810871049908,
+              "wet_hours": 48,
+              "retained_or_abstracted_mm": 27.836773491196034
+            },
+            {
+              "first_wet_hour": 72,
+              "last_wet_hour": 95,
+              "rain_mm": 0.7528301671287921,
+              "runoff_mm": 0.0,
+              "wet_hours": 24,
+              "retained_or_abstracted_mm": 0.7528301671287921
+            },
+            {
+              "first_wet_hour": 240,
+              "last_wet_hour": 311,
+              "rain_mm": 23.122641025613603,
+              "runoff_mm": 0.7537750809479768,
+              "wet_hours": 72,
+              "retained_or_abstracted_mm": 22.368865944665625
+            }
+          ]
+        },
+        "mrms_daily": {
+          "rain_mm_evaluation": 23.914822872770298,
+          "rain_mm_with_spinup": 55.04123740214504,
+          "generated_runoff_mm_with_spinup": 3.4397856207982502,
+          "retained_or_abstracted_mm_with_spinup": 51.601451781346796,
+          "generated_volume_m3_with_spinup": 2899395.299770845,
+          "full_outlet_volume_m3": 2899395.299770845,
+          "outlet_volume_before_evaluation_m3": 2138277.8832079675,
+          "outlet_volume_in_evaluation_m3": 761117.4165628775,
+          "remaining_outlet_tail_volume_m3": 0.0,
+          "event_count": 3,
+          "events": [
+            {
+              "first_wet_hour": 0,
+              "last_wet_hour": 47,
+              "rain_mm": 30.373584362245943,
+              "runoff_mm": 2.536810871049908,
+              "wet_hours": 48,
+              "retained_or_abstracted_mm": 27.836773491196034
+            },
+            {
+              "first_wet_hour": 72,
+              "last_wet_hour": 95,
+              "rain_mm": 0.7528301671287921,
+              "runoff_mm": 0.0,
+              "wet_hours": 24,
+              "retained_or_abstracted_mm": 0.7528301671287921
+            },
+            {
+              "first_wet_hour": 240,
+              "last_wet_hour": 311,
+              "rain_mm": 23.914822872770362,
+              "runoff_mm": 0.902974749748342,
+              "wet_hours": 72,
+              "retained_or_abstracted_mm": 23.01184812302202
+            }
+          ]
+        },
+        "mrms_hourly": {
+          "rain_mm_evaluation": 23.914822872770294,
+          "rain_mm_with_spinup": 55.04123740214504,
+          "generated_runoff_mm_with_spinup": 3.4397856207982374,
+          "retained_or_abstracted_mm_with_spinup": 51.6014517813468,
+          "generated_volume_m3_with_spinup": 2899395.2997708344,
+          "full_outlet_volume_m3": 2899395.2997708344,
+          "outlet_volume_before_evaluation_m3": 2138277.8832079675,
+          "outlet_volume_in_evaluation_m3": 761117.4165628664,
+          "remaining_outlet_tail_volume_m3": 0.0,
+          "event_count": 3,
+          "events": [
+            {
+              "first_wet_hour": 0,
+              "last_wet_hour": 47,
+              "rain_mm": 30.373584362245943,
+              "runoff_mm": 2.536810871049908,
+              "wet_hours": 48,
+              "retained_or_abstracted_mm": 27.836773491196034
+            },
+            {
+              "first_wet_hour": 72,
+              "last_wet_hour": 95,
+              "rain_mm": 0.7528301671287921,
+              "runoff_mm": 0.0,
+              "wet_hours": 24,
+              "retained_or_abstracted_mm": 0.7528301671287921
+            },
+            {
+              "first_wet_hour": 243,
+              "last_wet_hour": 297,
+              "rain_mm": 23.914822872770294,
+              "runoff_mm": 0.9029747497483289,
+              "wet_hours": 45,
+              "retained_or_abstracted_mm": 23.011848123021966
+            }
+          ]
+        },
+        "mrms_hourly_daily_partition": {
+          "rain_mm_evaluation": 23.914822872770294,
+          "rain_mm_with_spinup": 55.04123740214504,
+          "generated_runoff_mm_with_spinup": 3.4397856207982374,
+          "retained_or_abstracted_mm_with_spinup": 51.6014517813468,
+          "generated_volume_m3_with_spinup": 2899395.2997708344,
+          "full_outlet_volume_m3": 2899395.2997708344,
+          "outlet_volume_before_evaluation_m3": 2138277.8832079675,
+          "outlet_volume_in_evaluation_m3": 761117.4165628664,
+          "remaining_outlet_tail_volume_m3": 0.0,
+          "event_count": 3,
+          "events": [
+            {
+              "first_wet_hour": 0,
+              "last_wet_hour": 47,
+              "rain_mm": 30.373584362245943,
+              "runoff_mm": 2.536810871049908,
+              "wet_hours": 48,
+              "retained_or_abstracted_mm": 27.836773491196034
+            },
+            {
+              "first_wet_hour": 72,
+              "last_wet_hour": 95,
+              "rain_mm": 0.7528301671287921,
+              "runoff_mm": 0.0,
+              "wet_hours": 24,
+              "retained_or_abstracted_mm": 0.7528301671287921
+            },
+            {
+              "first_wet_hour": 243,
+              "last_wet_hour": 297,
+              "rain_mm": 23.914822872770294,
+              "runoff_mm": 0.9029747497483289,
+              "wet_hours": 45,
+              "retained_or_abstracted_mm": 23.011848123021966
+            }
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Known future observed rain and revised flow; not issued forecast skill.",
+    "No parameter fitted; event-partition case is a causal code diagnostic, not proposed production physics.",
+    "CN estimates direct storm runoff; fixed measured base is added for total-discharge comparison.",
+    "NWM is an operational analysis and may incorporate measurements; full independence is not established.",
+    "Covered-only volume and maximum cannot establish a whole event budget or peak when gauge hours are missing."
+  ]
+}

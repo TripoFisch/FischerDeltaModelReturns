@@ -1,0 +1,24 @@
+[Unit]
+Description=FDMR verified compact GEFS transfer from compute
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=fdmr
+Group=fdmr
+EnvironmentFile=/etc/fdmr-gefs.conf
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/home/fdmr/gefs-code/runner/compute/gefs-sync.sh
+TimeoutStartSec=150
+KillMode=control-group
+CPUQuota=50%
+MemoryMax=256M
+TasksMax=32
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/srv/fdmr-data/store/gefs

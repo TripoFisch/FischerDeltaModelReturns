@@ -1,0 +1,29 @@
+# Reserve compute slot 2 for this collector; keep only research worker @1 enabled.
+[Unit]
+Description=FDMR complete GEFS weather ensemble collection
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor=/srv/fdmr-compute
+
+[Service]
+Type=oneshot
+User=fdmr
+Group=fdmr
+EnvironmentFile=/etc/fdmr-gefs.conf
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/home/fdmr/gefs-code/runner/compute/gefs-collect.sh
+TimeoutStartSec=1800
+KillMode=control-group
+CPUQuota=100%
+MemoryHigh=1500M
+MemoryMax=2G
+MemorySwapMax=0
+TasksMax=64
+Nice=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/srv/fdmr-compute/gefs

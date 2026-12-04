@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "original_results_sha256": "5565958c94ab4e2ac231b6581c3c5f1ba13646ed7abd172247507061dc28c547",
+  "original_trajectories_sha256": "99f86e515483c43cc82b84f222f7838d82422b54638b3cb42423e09bf62ceeae",
+  "originals_modified": false,
+  "independent_quarter_hour_aggregation_matches": true,
+  "first_week_full_and_missing_tail_flows_pointwise_equal": true,
+  "recomputed_flow_cases": [
+    {
+      "window": "full14day",
+      "case": "gefs_14day",
+      "matched_hours": 285,
+      "rmse_m3s": 16.918439236742167,
+      "mae_m3s": 11.102275165131404,
+      "bias_m3s": 10.835204117977188,
+      "covered_total_volume_m3": 11575066.43596216,
+      "empirical_ensemble_crps": 2.5934602434041687,
+      "raw_central80_interval_coverage": 0.7087719298245614,
+      "raw_central80_interval_mean_width": 27.190921105785876
+    },
+    {
+      "window": "full14day",
+      "case": "gefs_7day_then_missing_zero",
+      "matched_hours": 285,
+      "rmse_m3s": 6.509900223810252,
+      "mae_m3s": 2.641727913520668,
+      "bias_m3s": 2.304746775370292,
+      "covered_total_volume_m3": 2822817.202447484,
+      "empirical_ensemble_crps": 1.3979728101643099,
+      "raw_central80_interval_coverage": 0.21754385964912282,
+      "raw_central80_interval_mean_width": 5.687025968946006
+    },
+    {
+      "window": "full14day",
+      "case": "observed_rain_oracle",
+      "matched_hours": 285,
+      "rmse_m3s": 31.879813543954313,
+      "mae_m3s": 12.226955535606487,
+      "bias_m3s": 11.891063786763274,
+      "covered_total_volume_m3": 12658378.456136683,
+      "empirical_ensemble_crps": 12.226955535606487,
+      "raw_central80_interval_coverage": 0.0,
+      "raw_central80_interval_mean_width": 0.0
+    },
+    {
+      "window": "full14day",
+      "case": "preorigin_flow_persistence",
+      "matched_hours": 285,
+      "rmse_m3s": 0.8177368093981069,
+      "mae_m3s": 0.44653704767793856,
+      "bias_m3s": -0.44653704767793856,
+      "covered_total_volume_m3": 0.0,
+      "empirical_ensemble_crps": 0.44653704767793856,
+      "raw_central80_interval_coverage": 0.10877192982456141,
+      "raw_central80_interval_mean_width": 0.0
+    },
+    {
+      "window": "week2",
+      "case": "gefs_14day",
+      "matched_hours": 164,
+      "rmse_m3s": 20.58605905765113,
+      "mae_m3s": 14.786149508023222,
+      "bias_m3s": 14.74090115875742,
+      "covered_total_volume_m3": 8753764.15935782,
+      "empirical_ensemble_crps": 2.1611513194093526,
+      "raw_central80_interval_coverage": 0.8536585365853658,
+      "raw_central80_interval_mean_width": 37.36960713357847
+    },
+    {
+      "window": "week2",
+      "case": "gefs_7day_then_missing_zero",
+      "matched_hours": 164,
+      "rmse_m3s": 0.11743987448138138,
+      "mae_m3s": 0.08336922321188017,
+      "bias_m3s": -0.08336922321188017,
+      "covered_total_volume_m3": 1514.925843143518,
+      "empirical_ensemble_crps": 0.0836274262791098,
+      "raw_central80_interval_coverage": 0.0,
+      "raw_central80_interval_mean_width": 3.326772869701808e-05
+    },
+    {
+      "window": "week2",
+      "case": "observed_rain_oracle",
+      "matched_hours": 164,
+      "rmse_m3s": 0.12693402304973744,
+      "mae_m3s": 0.0884988387511751,
+      "bias_m3s": -0.07940550297759294,
+      "covered_total_volume_m3": 3855.106269466687,
+      "empirical_ensemble_crps": 0.0884988387511751,
+      "raw_central80_interval_coverage": 0.0,
+      "raw_central80_interval_mean_width": 0.0
+    },
+    {
+      "window": "week2",
+      "case": "preorigin_flow_persistence",
+      "matched_hours": 164,
+      "rmse_m3s": 0.12388944605184277,
+      "mae_m3s": 0.08593515451801756,
+      "bias_m3s": -0.08593515451801756,
+      "covered_total_volume_m3": 0.0,
+      "empirical_ensemble_crps": 0.08593515451801756,
+      "raw_central80_interval_coverage": 0.0,
+      "raw_central80_interval_mean_width": 0.0
+    }
+  ],
+  "recomputed_rain_total_cases": [
+    {
+      "site": "catchment:dry-creek-mokelumne",
+      "window": "full14day",
+      "case": "gefs_14day",
+      "ensemble_mean_mm": 102.95268817204303
+    },
+    {
+      "site": "catchment:dry-creek-mokelumne",
+      "window": "full14day",
+      "case": "gefs_7day_then_missing_zero",
+      "ensemble_mean_mm": 54.10548387096775
+    },
+    {
+      "site": "catchment:dry-creek-mokelumne",
+      "window": "week2",
+      "case": "gefs_14day",
+      "ensemble_mean_mm": 48.84720430107529
+    },
+    {
+      "site": "catchment:dry-creek-mokelumne",
+      "window": "week2",
+      "case": "gefs_7day_then_missing_zero",
+      "ensemble_mean_mm": 0.0
+    },
+    {
+      "site": "catchment:calaveras-stockton",
+      "window": "full14day",
+      "case": "gefs_14day",
+      "ensemble_mean_mm": 75.92784946236559
+    },
+    {
+      "site": "catchment:calaveras-stockton",
+      "window": "full14day",
+      "case": "gefs_7day_then_missing_zero",
+      "ensemble_mean_mm": 43.30032258064515
+    },
+    {
+      "site": "catchment:calaveras-stockton",
+      "window": "week2",
+      "case": "gefs_14day",
+      "ensemble_mean_mm": 32.627526881720435
+    },
+    {
+      "site": "catchment:calaveras-stockton",
+      "window": "week2",
+      "case": "gefs_7day_then_missing_zero",
+      "ensemble_mean_mm": 0.0
+    },
+    {
+      "site": "catchment:laguna-creek",
+      "window": "full14day",
+      "case": "gefs_14day",
+      "ensemble_mean_mm": 102.95268817204303
+    },
+    {
+      "site": "catchment:laguna-creek",
+      "window": "full14day",
+      "case": "gefs_7day_then_missing_zero",
+      "ensemble_mean_mm": 54.10548387096775
+    },
+    {
+      "site": "catchment:laguna-creek",
+      "window": "week2",
+      "case": "gefs_14day",
+      "ensemble_mean_mm": 48.84720430107529
+    },
+    {
+      "site": "catchment:laguna-creek",
+      "window": "week2",
+      "case": "gefs_7day_then_missing_zero",
+      "ensemble_mean_mm": 0.0
+    },
+    {
+      "site": "catchment:badger-creek",
+      "window": "full14day",
+      "case": "gefs_14day",
+      "ensemble_mean_mm": 97.2941935483871
+    },
+    {
+      "site": "catchment:badger-creek",
+      "window": "full14day",
+      "case": "gefs_7day_then_missing_zero",
+      "ensemble_mean_mm": 53.606989247311816
+    },
+    {
+      "site": "catchment:badger-creek",
+      "window": "week2",
+      "case": "gefs_14day",
+      "ensemble_mean_mm": 43.687204301075276
+    },
+    {
+      "site": "catchment:badger-creek",
+      "window": "week2",
+      "case": "gefs_7day_then_missing_zero",
+      "ensemble_mean_mm": 0.0
+    },
+    {
+      "site": "catchment:dry-creek-putah",
+      "window": "full14day",
+      "case": "gefs_14day",
+      "ensemble_mean_mm": 124.42516129032258
+    },
+    {
+      "site": "catchment:dry-creek-putah",
+      "window": "full14day",
+      "case": "gefs_7day_then_missing_zero",
+      "ensemble_mean_mm": 69.42870967741935
+    },
+    {
+      "site": "catchment:dry-creek-putah",
+      "window": "week2",
+      "case": "gefs_14day",
+      "ensemble_mean_mm": 54.99645161290323
+    },
+    {
+      "site": "catchment:dry-creek-putah",
+      "window": "week2",
+      "case": "gefs_7day_then_missing_zero",
+      "ensemble_mean_mm": 0.0
+    }
+  ],
+  "initialization_caveat": {
+    "classification": "Retrospective common initialization, not causally available as issued",
+    "cross_origin_daily_product_end": 1794916800,
+    "forecast_origin": 1794902400,
+    "daily_dry_creek_total_mm": 11.390565783741337,
+    "assigned_to_20_preorigin_hours_mm": 9.492138153117782,
+    "explanation": "The day ending Nov17 12Z is uniformly allocated across the Nov17 08Z origin. Its 11.391mm daily total was not complete at origin; this is more than a download-timestamp limitation. Both weather cases have the same retrospective state, so their paired forcing comparison remains interpretable, but it is not an operationally causal state initialization."
+  },
+  "interpretation": [
+    "No metric mismatch found: all eight flow case/window combinations and twenty rainfall total comparisons reproduce.",
+    "Added week-two GEFS weather worsens this fixed CN runoff forecast; this is one reconstructed origin and does not show zero future rain is a generally good forecast.",
+    "Observed-rain oracle strongly overpredicts full-window flow, corroborating runoff physics/response weakness in addition to weather error.",
+    "GEFS improves full-window Dry Creek total rain error and total-depth CRPS versus missing tail while worsening native-daily rain scores and flow. Total-rain improvement alone does not establish useful hydrograph prediction.",
+    "Week-two raw80 interval coverage reaches85.4percent with37.37m3/s mean width while observed peak is0.375m3/s; coverage alone is not calibration or useful forecast sharpness.",
+    "Both flow windows have gaps; covered volume is not full event volume and peak/recession timing remain censored."
+  ]
+}

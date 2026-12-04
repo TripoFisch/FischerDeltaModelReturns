@@ -79,9 +79,11 @@ catchment window.
 The runoff fallback numerically uses zero for absent rain and reports missing
 hours in the publication assumptions. An absent forecast is not evidence of
 dry weather. The latest audited publication is already marked degraded.
-The weather adapter retains retrieval/write time, not a trustworthy original
-meteorological issue time; these current-store counts do not reconstruct what
-was available at each historical forecast origin.
+The weather adapter retains the NWS grid's `properties.updateTime` in the
+value qualifier, as well as the store's retrieval/write time. That grid update
+is not a native NWP model initialization time, and the current store does not
+preserve all superseded forecasts. These current-store counts therefore do
+not reconstruct what was available at each historical forecast origin.
 
 NWS documents its grid forecast as seven days. A longer weather ensemble is
 therefore needed. NOAA GEFS provides 31 members through sixteen days, but

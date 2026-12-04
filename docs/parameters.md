@@ -1692,16 +1692,17 @@ Every number the model is set with: in each region's settings and among the mode
 
 | Where | Setting | Value | Note and source |
 | --- | --- | --- | --- |
-| [22](../regions/sf-bay-delta/virtual_gauges.toml#L22) | `gauge[1]`<br>`outlet.comid` | `3953331` | Dry Creek at the gauge near Galt (USGS 11329500, 839 km2; NLDI files the gauge on a 16 km2 side flowline beside it) |
-| [24](../regions/sf-bay-delta/virtual_gauges.toml#L24) | `gauge[1]`<br>`join_km` | `57.5` | where NHDPlus joins it to the Mokelumne, near Thornton (tools/validation/storm_inflow) |
-| [31](../regions/sf-bay-delta/virtual_gauges.toml#L31) | `gauge[2]`<br>`outlet.comid` | `24703576` | NHDPlus V2 ([nhdplus](references.md#nhdplus)), unnamed there; it leaves the Calaveras's own channel by a side path, so only its own land counts |
-| [33](../regions/sf-bay-delta/virtual_gauges.toml#L33) | `gauge[2]`<br>`join_km` | `59.9` | where its flowline meets the Calaveras's main stem (NHDPlus V2, [nhdplus](references.md#nhdplus); tools/validation/storm_inflow) |
-| [39](../regions/sf-bay-delta/virtual_gauges.toml#L39) | `gauge[3]`<br>`outlet.comid` | `3952113` | NHDPlus V2 ([nhdplus](references.md#nhdplus)): Laguna Creek and the land beside it, 397 km2 divergence-routed |
-| [41](../regions/sf-bay-delta/virtual_gauges.toml#L41) | `gauge[3]`<br>`join_km` | `49.45` | where its flowline meets the Cosumnes's main stem, 9.9 km below McConnell (NHDPlus V2) |
-| [47](../regions/sf-bay-delta/virtual_gauges.toml#L47) | `gauge[4]`<br>`outlet.comid` | `3951897` | NHDPlus V2 ([nhdplus](references.md#nhdplus)): Badger Creek, 100 km2 |
-| [49](../regions/sf-bay-delta/virtual_gauges.toml#L49) | `gauge[4]`<br>`join_km` | `44.03` | where it meets the Cosumnes, 4.5 km below McConnell (NHDPlus V2) |
-| [55](../regions/sf-bay-delta/virtual_gauges.toml#L55) | `gauge[5]`<br>`outlet.comid` | `15036559` | NHDPlus V2 ([nhdplus](references.md#nhdplus)): Dry Creek near Winters, 133 km2 |
-| [57](../regions/sf-bay-delta/virtual_gauges.toml#L57) | `gauge[5]`<br>`join_km` | `3.79` | where it meets Putah Creek, below the Putah Diversion Dam (NHDPlus V2) |
+| [23](../regions/sf-bay-delta/virtual_gauges.toml#L23) | `weather_ensemble`<br>`max_issue_age_hours` | `48` | a 384-hour issue must still cover the whole 336-hour outlook |
+| [28](../regions/sf-bay-delta/virtual_gauges.toml#L28) | `gauge[1]`<br>`outlet.comid` | `3953331` | Dry Creek at the gauge near Galt (USGS 11329500, 839 km2; NLDI files the gauge on a 16 km2 side flowline beside it) |
+| [30](../regions/sf-bay-delta/virtual_gauges.toml#L30) | `gauge[1]`<br>`join_km` | `57.5` | where NHDPlus joins it to the Mokelumne, near Thornton (tools/validation/storm_inflow) |
+| [37](../regions/sf-bay-delta/virtual_gauges.toml#L37) | `gauge[2]`<br>`outlet.comid` | `24703576` | NHDPlus V2 ([nhdplus](references.md#nhdplus)), unnamed there; it leaves the Calaveras's own channel by a side path, so only its own land counts |
+| [39](../regions/sf-bay-delta/virtual_gauges.toml#L39) | `gauge[2]`<br>`join_km` | `59.9` | where its flowline meets the Calaveras's main stem (NHDPlus V2, [nhdplus](references.md#nhdplus); tools/validation/storm_inflow) |
+| [45](../regions/sf-bay-delta/virtual_gauges.toml#L45) | `gauge[3]`<br>`outlet.comid` | `3952113` | NHDPlus V2 ([nhdplus](references.md#nhdplus)): Laguna Creek and the land beside it, 397 km2 divergence-routed |
+| [47](../regions/sf-bay-delta/virtual_gauges.toml#L47) | `gauge[3]`<br>`join_km` | `49.45` | where its flowline meets the Cosumnes's main stem, 9.9 km below McConnell (NHDPlus V2) |
+| [53](../regions/sf-bay-delta/virtual_gauges.toml#L53) | `gauge[4]`<br>`outlet.comid` | `3951897` | NHDPlus V2 ([nhdplus](references.md#nhdplus)): Badger Creek, 100 km2 |
+| [55](../regions/sf-bay-delta/virtual_gauges.toml#L55) | `gauge[4]`<br>`join_km` | `44.03` | where it meets the Cosumnes, 4.5 km below McConnell (NHDPlus V2) |
+| [61](../regions/sf-bay-delta/virtual_gauges.toml#L61) | `gauge[5]`<br>`outlet.comid` | `15036559` | NHDPlus V2 ([nhdplus](references.md#nhdplus)): Dry Creek near Winters, 133 km2 |
+| [63](../regions/sf-bay-delta/virtual_gauges.toml#L63) | `gauge[5]`<br>`join_km` | `3.79` | where it meets Putah Creek, below the Putah Diversion Dam (NHDPlus V2) |
 
 ### whatif_menu.toml
 
@@ -1822,6 +1823,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/flood_build.py:49](../python/fdmr_runner/flood_build.py#L49) | `BAND_M` | `0.5` | m: each cell's ground is rounded up to this, so a cell is drawn only when its whole band is below the water (FDMR's choice) |
 | [python/fdmr_runner/flood_build.py:50](../python/fdmr_runner/flood_build.py#L50) | `CELL_DEG` | `1 / 3600` | degrees of latitude per 3DEP cell fetched, one arc-second (about 31 m), the 3DEP layer nationally seamless at that size |
 | [python/fdmr_runner/flood_build.py:51](../python/fdmr_runner/flood_build.py#L51) | `COARSEN` | `6` | fetched cells per side of a cell drawn (about 185 m), its ground their mean: small enough to keep in the repository (FDMR's choice) |
+| [python/fdmr_runner/gefs_weather.py:23](../python/fdmr_runner/gefs_weather.py#L23) | `MAX_TRANSFER_BYTES` | `16 * 1024 * 1024` |  |
 | [python/fdmr_runner/geometry.py:37](../python/fdmr_runner/geometry.py#L37) | `MAX_SNAP_M` | `300` | a station placed by its coordinates must lie this close to the river |
 | [python/fdmr_runner/geometry.py:43](../python/fdmr_runner/geometry.py#L43) | `TRACE_KM` | `1500` | Building a reach's centreline from the national hydrography (NLDI), once, when a region is set up (FDMR's choices, generous: a trace past the river's end is cut where the reach ends). how far downstream a reach's line is traced, km |
 | [python/fdmr_runner/geometry.py:44](../python/fdmr_runner/geometry.py#L44) | `JOIN_TRACE_KM` | `400` | how far downstream a tributary is traced to find where it joins, km |
@@ -1886,6 +1888,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/publish.py:52](../python/fdmr_runner/publish.py#L52) | `STALE_REACH_S` | `13 * 3600` | a linked reach (the Delta, the Bay) older than this, two missed 6-hourly runs, is reported (FDMR's choice) |
 | [python/fdmr_runner/publish.py:53](../python/fdmr_runner/publish.py#L53) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/publish.py:66](../python/fdmr_runner/publish.py#L66) | `DRAWN_TO_WITHIN_M` | `1000.0` | a reach's `drawn_to` point must lie this close to its line (FDMR's choice: a node of another model's grid beside the river) |
+| [python/fdmr_runner/rain_ensemble.py:17](../python/fdmr_runner/rain_ensemble.py#L17) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/rain_ensemble.py:18](../python/fdmr_runner/rain_ensemble.py#L18) | `OUTLOOK_HOURS` | `14 * 24` |  |
 | [python/fdmr_runner/reach_slope.py:26](../python/fdmr_runner/reach_slope.py#L26) | `SNAP_EVERY_M` | `1500.0` | a point every 1.5 km along a named-flowline reach: NHDPlus flowlines are a few km long |
 | [python/fdmr_runner/releases.py:36](../python/fdmr_runner/releases.py#L36) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/releases.py:39](../python/fdmr_runner/releases.py#L39) | `REPORT_AGE_DAYS` | `4` | the flood-control report and the release, daily, still used this old: a long weekend (FDMR's choice) |
@@ -1909,10 +1913,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/soil.py:56](../python/fdmr_runner/soil.py#L56) | `SAMPLE_SIZE` | `(0.10, 0.08)` | degrees of longitude, latitude: about 8.8 by 8.9 km, 19,000 acres (OpenET allows 50,000 a query) |
 | [python/fdmr_runner/solver_publish.py:18](../python/fdmr_runner/solver_publish.py#L18) | `STEP` | `900` |  |
 | [python/fdmr_runner/trial.py:38](../python/fdmr_runner/trial.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/virtual.py:55](../python/fdmr_runner/virtual.py#L55) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/virtual.py:56](../python/fdmr_runner/virtual.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/virtual.py:58](../python/fdmr_runner/virtual.py#L58) | `RADIUS_M` | `1500.0` | a catchment's grid cells: those within this of one of its 2 km sample points |
-| [python/fdmr_runner/virtual.py:60](../python/fdmr_runner/virtual.py#L60) | `NWM_BASE_H` | `72` | the National Water Model's storm part: above its least of these hours before (FDMR's rule, the held-out test's base of three days) |
+| [python/fdmr_runner/virtual.py:60](../python/fdmr_runner/virtual.py#L60) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/virtual.py:61](../python/fdmr_runner/virtual.py#L61) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/virtual.py:63](../python/fdmr_runner/virtual.py#L63) | `RADIUS_M` | `1500.0` | a catchment's grid cells: those within this of one of its 2 km sample points |
+| [python/fdmr_runner/virtual.py:65](../python/fdmr_runner/virtual.py#L65) | `NWM_BASE_H` | `72` | the National Water Model's storm part: above its least of these hours before (FDMR's rule, the held-out test's base of three days) |
 | [python/fdmr_runner/water_audit.py:53](../python/fdmr_runner/water_audit.py#L53) | `SAMPLES` | `60` | points inside each area: its coverage to within a few per cent |
 | [python/fdmr_runner/water_audit.py:54](../python/fdmr_runner/water_audit.py#L54) | `MIN_HALF_WIDTH_M` | `30.0` | a channel or river with no published width counts as 60 m wide |
 | [python/fdmr_runner/water_audit.py:55](../python/fdmr_runner/water_audit.py#L55) | `LINE_SLACK_M` | `30.0` | mapped banks and modelled lines differ by about this much |
@@ -2047,6 +2051,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/ecostress.py:55](../python/fdmr_adapters/ecostress.py#L55) | `PER_RUN` | `12` | new tiles downloaded per fetch at most, newest first, so a backlog never holds up a cycle |
 | [python/fdmr_adapters/ecostress.py:56](../python/fdmr_adapters/ecostress.py#L56) | `KELVIN` | `273.15` |  |
 | [python/fdmr_adapters/ecostress.py:111](../python/fdmr_adapters/ecostress.py#L111) | `RETRY_WAITS_S` | `(5, 20)` | waits before each retry of a download the server failed |
+| [python/fdmr_adapters/gefs.py:42](../python/fdmr_adapters/gefs.py#L42) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_adapters/gefs.py:45](../python/fdmr_adapters/gefs.py#L45) | `SCHEMA` | `1` |  |
+| [python/fdmr_adapters/gefs.py:46](../python/fdmr_adapters/gefs.py#L46) | `MAX_MESSAGE_BYTES` | `2_000_000` |  |
+| [python/fdmr_adapters/gefs.py:47](../python/fdmr_adapters/gefs.py#L47) | `MAX_INDEX_BYTES` | `256_000` |  |
 | [python/fdmr_adapters/geojson.py:14](../python/fdmr_adapters/geojson.py#L14) | `TIMEOUT_S` | `180` | a whole state's centrelines can be tens of megabytes |
 | [python/fdmr_adapters/hfradar.py:60](../python/fdmr_adapters/hfradar.py#L60) | `RECHECK_HOURS` | `6` | the latest hours are asked for again: late radar data fill them in |
 | [python/fdmr_adapters/http.py:33](../python/fdmr_adapters/http.py#L33) | `RETRIED` | `(429, 500, 502, 503, 504)` | answers worth asking again |
