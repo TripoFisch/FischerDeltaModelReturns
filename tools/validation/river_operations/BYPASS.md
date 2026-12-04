@@ -1,8 +1,8 @@
 # Sacramento bypass and operations budget
 
-Measured Colusa/Yolo boundary terms explain **17.2% of the November upper-reach
-mean deficit**, but leave most unresolved and worsen the April pulse on matched
-coverage. This is progress in accounting, not an improvement in forecast skill
+Adding measured Colusa/Yolo boundary terms reduces the **absolute November
+upper-reach mean residual by 17.2%**, but leaves most unresolved and worsens the
+April pulse on matched coverage. This is progress in accounting, not an improvement in forecast skill
 or a new routing calibration. The [declaration](bypass_plan.json) was frozen before
 the new bypass flow downloads. It preserves the already examined April pulse
 and storm and adds November 17–December 1 as a separate calendar-window check.

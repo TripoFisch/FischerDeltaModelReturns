@@ -82,8 +82,8 @@ deficit, not a measured storage change or forecast error.
 | April later storm | 123/144 | −59.65 | −56.12 | −20.29 |
 | November transfer | 303/336 | −94.37 | −78.16 | +2.72 |
 
-The November terms account for 17.2% of the mean upstream deficit on this
-support, leaving a large unresolved balance. The pulse balance worsens. Its
+The added boundaries reduce the absolute November upstream mean residual by
+17.2% on this support, leaving a large unresolved balance. The pulse balance worsens. Its
 186-hour original residual must not be compared with the earlier 217-hour
 result of −8.53 m³/s: newly required sources change the coverage and even its
 sign. Every before/after comparison here uses the same intervals. Verona's
@@ -98,11 +98,13 @@ a major Sacramento Weir gate opening in the April period, but does not supply
 a continuous leakage/flow boundary or cover the entire later November window.
 
 The CDEC clock is checked against the same Wilkins gauge: PST year-round
-alignment fits both windows best; April also has a reported source/rating-
-vintage offset. Clock alignment does not erase that measurement uncertainty.
-No modern channel/storage geometry was substituted. Earlier travel-time
-results still rely on 1987–98 section assumptions and must distinguish wave
-speed from material travel.
+alignment fits both windows best. April shows an unresolved 179 cfs difference
+between records, consistent with a rating/source-vintage difference but not
+a provider-confirmed rating revision. Clock alignment does not erase that
+measurement uncertainty. No modern channel/storage geometry was substituted.
+Earlier travel-time tests use the 1987–98 Gridley sections as a lower-Feather
+upstream proxy, pre-April mainstem measurements and November line geography.
+They must distinguish wave speed from material travel.
 
 Retain the observed signed boundaries and missing-data rules even where the
 residual worsens. Next, constrain Colusa Drain storage and lateral exchange,
