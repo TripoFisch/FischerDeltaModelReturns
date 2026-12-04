@@ -1,0 +1,49 @@
+{
+  "april": {
+    "0": {
+      "pairs": 2111,
+      "mean_absolute_difference_cfs": 179.04168640454762,
+      "share_within1percent": 0.0,
+      "mean_cdec_minus_usgs_cfs": -179.04168640454762,
+      "residual_standard_deviation_cfs": 22.579973473912982
+    },
+    "-3600": {
+      "pairs": 2115,
+      "mean_absolute_difference_cfs": 179.74137115839244,
+      "share_within1percent": 0.12482269503546099,
+      "mean_cdec_minus_usgs_cfs": -174.0486997635934,
+      "residual_standard_deviation_cfs": 78.64428694741771
+    },
+    "3600": {
+      "pairs": 2107,
+      "mean_absolute_difference_cfs": 184.33222591362127,
+      "share_within1percent": 0.11105837683910774,
+      "mean_cdec_minus_usgs_cfs": -184.32558139534885,
+      "residual_standard_deviation_cfs": 79.63788671277801
+    }
+  },
+  "november": {
+    "0": {
+      "pairs": 1537,
+      "mean_absolute_difference_cfs": 4.293428757319475,
+      "share_within1percent": 0.9993493819128172,
+      "mean_cdec_minus_usgs_cfs": 0.009759271307745905,
+      "residual_standard_deviation_cfs": 9.241741943570437
+    },
+    "-3600": {
+      "pairs": 1533,
+      "mean_absolute_difference_cfs": 36.11415525114154,
+      "share_within1percent": 0.9021526418786693,
+      "mean_cdec_minus_usgs_cfs": -0.6268754076973231,
+      "residual_standard_deviation_cfs": 59.860026839817465
+    },
+    "3600": {
+      "pairs": 1533,
+      "mean_absolute_difference_cfs": 35.97129810828442,
+      "share_within1percent": 0.9015003261578604,
+      "mean_cdec_minus_usgs_cfs": 0.6601435094585809,
+      "residual_standard_deviation_cfs": 60.03426905013371
+    }
+  },
+  "interpretation": "Offsets are timestamp sensitivity diagnostics only. Applied clock remains CDEC PST yearround (UTC+8). April CDEC versus frozen USGS has a systematic rating/source-vintage offset; no baseline corrected or source replaced."
+}

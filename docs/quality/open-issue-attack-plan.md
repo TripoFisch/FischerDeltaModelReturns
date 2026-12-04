@@ -17,6 +17,14 @@ Freeport attribution and full-mass tracer diagnostics. The actual coastal
 radar comparison has recovered. These results narrow the work below; they do
 not close the 14-day skill, historical spill replay or regional transport gates.
 
+The subsequent [soil, operations and transport round](physical-storage-and-transport.md)
+retains conservative drainage and constituent-conversion components, audits
+the regulated Dry Creek catchment, and measures signed Sacramento bypass
+terms. Its gains and transfer failures are reported together. Verified
+conservation, units and state repairs can be retained without an immediate
+aggregate score gain; uncertain regional pathways and coefficients still need
+independent constraints before production promotion.
+
 The limiting factor is now demonstrable skill, not access to more compute or
 more switches. The sequence is:
 

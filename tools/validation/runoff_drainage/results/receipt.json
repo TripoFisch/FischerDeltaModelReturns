@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "scope": "Research kernel and diagnostic only; no production code, package, weather or live parameter changes",
+  "plan_sha256": "89f7dde1a910fee04c57257d6aec0a3cb4e112824a88a9935206a30ee7918c4a",
+  "prepared_data_sha256": "f370b8506b329a5b2f40e62654f431eca57c35922d2b1050b954200117a53e9d",
+  "compressed_inputs_sha256": "b5980939fd9168c88aa5191ebbfd599445ce93354300202f432e51fa54746b4c",
+  "result_sha256": "9180e84f160ff52f7f9f22998e58c06398766c1f64bc7044169d2c2349bf2c95",
+  "trajectories_sha256": "f9174810a8ebca4bf42cada45bfd8c9ee486a8e181345fdc10ef04dea853e9ac",
+  "code_and_data_bundle": {
+    "archive_sha256": "06eb0c7f47babc2afb9b437f61535970f6f2819dfd7a9e1da896a36c66c52c1c",
+    "files": {
+      "python/fdmr_plugins/__init__.py": "41e4d401806f0325bca8a79f3e8a0d066da9ba5c98972050b9467ea630787721",
+      "python/fdmr_plugins/river_routing/__init__.py": "d352022ff55d9c8827d54b2468324f386a07ad1d28e40bf35a69371934382f26",
+      "python/fdmr_plugins/river_routing/runoff.py": "ee162f0d49d951035610c8c1adad28aecc09eda44d3bef9c7122b8459a6f7d71",
+      "tools/validation/storm_runoff/run.py": "066ad9c19d505191b67b3b2d701cdede2122e52938b563607d8b46141f9002a1",
+      "tools/validation/runoff_storage/run.py": "2ef8495113e752eef616483dcc0de8798869b717b9da8eb2c75179ccb68adc2b",
+      "tools/validation/runoff_storage/model.py": "98b76a9e0dca56efa989ad3958e2c3592aafc791fc3ea94361a70171ce603078",
+      "tools/validation/runoff_drainage/run.py": "b3463c209a8071a48dab7ee526df39711fffe358fcf3864d5f9d6b00f4d66985",
+      "tools/validation/runoff_drainage/model.py": "9ee29d23dc2dd8f53b69da53d05ee047097d6b49ed2c1a992e0aa74a47c2121e",
+      "tools/validation/runoff_drainage/plan.json": "89f7dde1a910fee04c57257d6aec0a3cb4e112824a88a9935206a30ee7918c4a",
+      "tools/validation/runoff_drainage/prepare.py": "718e83e20d9fde87ed7d1ea4f3b902d474f38413e62404d3f492b1a38b9db479",
+      "data.json": "f370b8506b329a5b2f40e62654f431eca57c35922d2b1050b954200117a53e9d"
+    }
+  },
+  "compute": {
+    "host": "bay-model CT100",
+    "directory": "/srv/fdmr-compute/research/runoff-drainage-20261204",
+    "unit": "fdmr-runoff-drainage-20261204",
+    "runtime": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Fri 2026-12-04 18:20:02 UTC",
+      "ExecMainExitTimestamp": "Fri 2026-12-04 18:20:03 UTC",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "30683136",
+      "CPUUsageNSec": "1172077000",
+      "CPUQuotaPerSecUSec": "1s",
+      "MemoryMax": "8589934592",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "1cf97c2940d44b5d9dfffa9340506935"
+    },
+    "standard_worker1_restored": true,
+    "weather_capacity_untouched": true,
+    "native_or_environment_changes": false
+  },
+  "checks": {
+    "new_tests": 11,
+    "combined_with_frozen_storage_tests": 19,
+    "independently_recomputed_metric_values": 1644,
+    "previous_arrays_exact": 25,
+    "independent_ODE_cases": 100,
+    "maximum_ODE_numerical_difference_mm": 2.588356551314064e-08,
+    "second_independent_metric_values": 1644
+  },
+  "incorporation": {
+    "research_kernel": "retain as verified approximation",
+    "production": "do not promote unvalidated recharge/connectivity assumptions"
+  },
+  "artifacts": {
+    "primary.json": "Original compute result bytes",
+    "inputs.json.gz": "Exact prepared input bytes in deterministic gzip",
+    "analysis.json": "Independent cohort/metric recomputation and prior-array parity",
+    "independent-ode-review.json": "Separate numerical ODE verification",
+    "trajectories.npz": "Retained compute/result and local outputs; omitted from Git",
+    "independent-score-review.json": "Separate analytical equation and metric review",
+    "coverage-audit-correction.json": "Corrected no-horizon area count; original compute audit metadata remains in primary.json and inputs.json.gz"
+  },
+  "post_run_metadata_correction": "coverage-audit-correction.json"
+}

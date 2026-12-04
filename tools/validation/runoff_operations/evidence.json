@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "gauge": "USGS-11329500",
+  "gauge_catchment_km2": 842.9,
+  "dam_catchment_sqmi": 58.4,
+  "capacity_acre_ft": 22000,
+  "historical_period": "2001-01 through 2024-12; not 2026 observations",
+  "historical_storage_acre_ft_by_month": [
+    16841,
+    18343,
+    19628,
+    20274,
+    19923,
+    18838,
+    17131,
+    15047,
+    13054,
+    12106,
+    12072,
+    14662
+  ],
+  "historical_release_acre_ft_by_month": [
+    4681,
+    4237,
+    6059,
+    3041,
+    669,
+    702,
+    746,
+    730,
+    635,
+    342,
+    81,
+    636
+  ],
+  "dated_storage": {
+    "date": "2026-12-01",
+    "acre_ft": 13200,
+    "available_snapshot": "2026-12-04",
+    "may_initialize_november_replay": false,
+    "lake_elevation_ft": 441.5,
+    "reported_season_precipitation_in": 5.31
+  },
+  "source_pdf": {
+    "url": "https://files.ceqanet.lci.ca.gov/321933-1/attachment/E9SmZDWNDkTbXVEHLMYB38zwLgCQxoxA2mRmXqfqatDKkEH_WK8WOQHkySlwuaa975Ds7MttNk1HZorR0",
+    "sha256": "541fcca50b1efa89aadd5098ded403fc442772ace638a264cac462ec55d9f05a",
+    "bytes": 16730377,
+    "fetched_at": 1796408027,
+    "title": "JVID August2025 Draft IS/MND, hydrology appendix May19 2025",
+    "verified_pdf_pages": {
+      "capacity_and_outlets": 12,
+      "operating_seasons": 15,
+      "data_period_and_input_records": 99,
+      "meter_overlap_and_missing_history": 102,
+      "dam_catchment_area": 112,
+      "historical_monthly_storage": 113,
+      "historical_monthly_creek_flow": 114,
+      "older_area_discrepancy": 119
+    }
+  },
+  "source_html": {
+    "url": "https://www.jvid.org/water-supply-update",
+    "fetched_at": 1796407997,
+    "sha256": "eb0715ad7f7bbbc974bcf0ba61f7c7368ad6a70f531d88619e97ef063b01d880",
+    "bytes": 92893
+  },
+  "area_selection": "Use hydrology Table1 StreamStats dam basin58.4mi2; appendix narrative56mi2 and subarea sum58.43mi2 are not silently treated as exact identical footprints.",
+  "meter_accounting": {
+    "creek_below_dam": "weir + spillway + fish-farm returns",
+    "weir_includes": [
+      "generators1-4",
+      "cone_valve"
+    ],
+    "weir_fallback_when_complete": "sum(generators1-4) + cone_valve",
+    "excluded_from_creek": "36inch irrigation main does not reenter creek; count as reservoir export",
+    "missing_data": "weir begins2015, fish-farm meters2017; missing is not zero; upstream reservoir inflow in report is estimated, not directly gauged"
+  },
+  "event_boundary_status": "No2026 release/import/diversion time series retrieved; public Jan/Feb2026 meeting pages link agendas only. Do not infer event operations from these averages or storage point.",
+  "source_bundle": {
+    "compute_path": "/srv/fdmr-compute/research/dry-creek-operations-source-20261204.tar.gz",
+    "sha256": "8ef3bb34d9ac2f5517666709b0b49cc453ee097bdec02ccee430ca97b665b9b4"
+  },
+  "historical_monthly_values_status": "Historical-condition modeled/reconstructed monthly means (PDF page102), including substitutions for missing records; not complete measured totals or 2026 event boundaries",
+  "downstream_gauge_budget": "Add creek irrigation withdrawals/returns and channel exchange/storage; report pages15/99 document direct creek deliveries as well as the 36inch irrigation main"
+}

@@ -25,7 +25,7 @@ Then, as needed:
 - [The block contract](docs/contract.md) (draft): what crosses between the model's blocks, depth included, and how it is extended; its registry of quantities is `contract/quantities.toml`.
 - [Run times](docs/run-times.md): what each part costs on the model runner.
 - [Quality improvement results](docs/quality/quality-program.md): repaired rainfall and Bay currents, the matched forecast contest, river spill passage, and measured ensemble, initialization and radar experiments. Fourteen days of displayed output is not evidence of fourteen-day forecast skill.
-- [Current quality experiments](docs/quality/quality-followup-20261204.md): frozen forecast competitors, soil-storage runoff, Freeport budgets, complete tracer curves and the cause of the Port Chicago salinity regression.
+- [Current quality experiments](docs/quality/physical-storage-and-transport.md): continuous soil drainage, the regulated Dry Creek catchment, Sacramento bypass accounting and conservative salinity transport; measured gains and transfer failures are reported together.
 - Designs not yet built: [the two-layer salt-wedge block](docs/design/salt-wedge.md) for the Nieuwe Waterweg, then Carquinez and Suisun (#179).
 - [History](docs/history.md): the build plan of 24 November 2026, and notes on how each piece was built.
 - Release notes: [1.0](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v1.0.0) and the draft for [1.1](docs/release-1.1.md).

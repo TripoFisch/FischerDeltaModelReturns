@@ -1,0 +1,608 @@
+{
+  "schema": 1,
+  "declaration": {
+    "declared_before_outcomes_utc": "2026-12-04T18:22:22.227701+00:00",
+    "files_sha256": {
+      "tools/validation/assimilation/transport_followup.py": "3ed4196c2d285c1cb4698321cc70a899ea13f8190e3fc20b4b6236e7c1d3c64e",
+      "tools/validation/assimilation/transport_followup_plan.json": "0d7b16cdc00ab24158f3059ce54c7b21c032d0c816b5c5f4128ac4c6b6cedd42",
+      "python/tests/test_transport_followup.py": "7497c2e14a7321a7b1b45b7305d3529332cd406243cf1b378b6602e254339e99",
+      "tools/validation/assimilation/storm_diagnosis.py": "c39c2629e140f8b84de2d2daad8d196a96cb142bf07946064c8fcdb55466bbe6",
+      "tools/validation/assimilation/forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a",
+      "python/fdmr_plugins/transport/__init__.py": "e903d34dfddf4d8927c26a9c136903e4f97e4e056a9b302a41be409384586438",
+      "python/fdmr_py/fdmr_py.abi3.so": "dbe71c56a9cd2c1e6e3ef23aa22bc17c1e9c3c35967582cb53c08d1d7f71323b"
+    },
+    "plan": {
+      "schema": 1,
+      "question": "Does conserving electrical conductance instead of a physically motivated conservative conductance proxy materially distort the storm's salinity transport and initialization response?",
+      "classification": "Fixed transport-only attribution prompted by previously scored storm errors and published mixing physics. Not an as-issued forecast or an independent calibration of chemistry, dispersion, boundaries, geometry or vertical mixing.",
+      "reference": "Hutton and Roy 2023, A Note on Conservative Mixing: Implications for Selecting Salinity-Transport Model Constituents in the San Francisco Estuary, doi:10.15447/sfews.2023v21iss2art3, https://escholarship.org/content/qt2q52q4d5/qt2q52q4d5.pdf",
+      "source_run": "20261202T0023Z",
+      "conversion": {
+        "quantity": "limiting equivalent conductance proxy kappa, uS/cm; not kilograms of salt or true ionic composition",
+        "published_relation": "For e >= 250 uS/cm, kappa=75636*sum(L[i]*(e/52300)^(i/2), i=0..5), Eq.7",
+        "coefficients": [
+          0.0003,
+          -0.0062,
+          0.7237,
+          0.3935,
+          -0.1851,
+          0.0738
+        ],
+        "ec_seawater_uScm": 52300.0,
+        "kappa_seawater_uScm": 75636.0,
+        "low_ec_extension": "The published rounded equation gives kappa(250)=261.4468629272319 while the paper separately assumes kappa=e below250. Declare a continuous monotone quadratic bridge kappa=e+gap*(e/250)^2 below250, gap=kappa_published(250)-250. This preserves kappa/e ->1 at dilution. It is a numerical extension, not a fitted or published chemical law. Report its maximum difference from the paper's dilute approximation.",
+        "inverse": "Numerically invert exactly the same monotone relation; do not use the separately fitted inverse Eq.8. Require roundtrip EC error <=1e-6 uS/cm.",
+        "domain": "Finite specific conductance at25C, 0<=e<=52300; kappa0..75636. Reject and retain any failure; no silent clipping, salinity extrapolation, or filling missing concentration. Boundaries and every inflow/drain series are converted individually before load aggregation.",
+        "uncertainty": "The relation is empirical and was derived from regional ion chemistry; seasonal and source-composition errors remain. Paper reports roughly90% of conductivity-based kappa estimates within5% of ionic estimates. This proxy does not establish actual dissolved-salt mass conservation. Published dispersion was calibrated to EC, which may compensate for nonconservative mixing. No dispersion change here."
+      },
+      "events": [
+        {
+          "name": "storm_nov17",
+          "origin": "2026-11-17T08:00:00Z",
+          "end": "2026-12-01T08:00:00Z",
+          "role": "previously scored failure; diagnosis"
+        },
+        {
+          "name": "oct03",
+          "origin": "2026-10-03T08:00:00Z",
+          "end": "2026-10-17T08:00:00Z",
+          "role": "previously scored transfer comparison"
+        },
+        {
+          "name": "nov02",
+          "origin": "2026-11-02T08:00:00Z",
+          "end": "2026-11-16T08:00:00Z",
+          "role": "previously scored transfer comparison"
+        },
+        {
+          "name": "reserved_oct18",
+          "origin": "2026-10-18T08:00:00Z",
+          "end": "2026-11-01T08:00:00Z",
+          "role": "not scored in the recent phases; legacy data overlap prevents claiming absolute independence; no retuning after this window"
+        }
+      ],
+      "warmup": "Seven days of identical own water and legacy EC transport produce the free and original once-analyzed origin states. Convert each full origin state, including channel cells, junction observation state, pools and ground, to kappa. Water is untouched. This isolates post-origin transport; it is not a full consistently initialized kappa forecast and cannot alone justify production promotion.",
+      "branches": [
+        "ec_free",
+        "ec_once",
+        "kappa_free",
+        "kappa_once"
+      ],
+      "analysis": "Original25h log-excess-EC analysis, base100, length10km, error_ratio0.25, maxfactor3, min_share0.5. No change in gain, sign, footprint, held stations, origin or clipping. Original pre-origin given gauges only; no later assimilation. Convert the same resulting EC state, rather than fitting in kappa space.",
+      "held_out": [
+        "Old R at Bacon Island",
+        "Middle R at Middle River",
+        "San Joaquin R at Prisoners Point",
+        "Sacramento R at Port Chicago",
+        "Sacramento R at Collinsville",
+        "Sacramento R at Emmaton",
+        "San Joaquin R at Antioch",
+        "San Joaquin R at Jersey Point"
+      ],
+      "verification": "Keep measured EC unchanged. Convert predicted point concentration back to EC using the same inverse; compare all four branches on identical finite masks. Report matched station-day absolute/relative MAE, quarter-hour MAE/RMSE/bias, all station and lead outcomes and coverage. Original standard branches must reproduce prior quarter-hour arrays exactly for the three reused windows. Origin cell/pool/node roundtrip must meet1e-6; nonlinear spatial observation interpolation remains part of constituent representation and is explicitly disclosed.",
+      "conservation": "Independently sum cell/pool/ground inventories and integrate all prescribed and tidal inflows and actual numerical node/pool outgoing concentrations at every substep using the existing variance diagnostic hook. Never derive the independent ledger from Transport.mass/inn/out. Check against engine counters afterwards. Integrate water volumes and net external/boundary flows separately. Also tally the transformed alternate quantity: EC-volume in kappa branches and kappa-volume in EC branches need not conserve. Report that residual separately, not as a numerical mass error.",
+      "physical_gate": "Finite-domain conversion; roundtrip <=1e-6 uS/cm; exact original branch parity; independent carried-quantity budget residual/throughput <=1e-6; no mutated water or origin snapshot. Report failures and stop candidate interpretation. After the first three windows pass physical gates, run the same fixed Oct18 transport experiment regardless of whether scores improve; no parameter selection from these outcomes.",
+      "physical_vs_skill": "A correct conservative mixing representation can be useful despite mixed forecast scores. Retain the research opt-in primitive if numerical and chemical scope is defensible, but do not promote it automatically. A forecast claim needs full consistent warmup/assimilation, chemistry-sensitive checks, independent events, and geometry/vertical/boundary uncertainty assessment. No arbitrary increment decay or deletion of harmful components.",
+      "forcing": "Known archived mixed measured, estimated and reference flows/EC, old geometry and frozen gauges; not purely observed boundaries, forecast-weather sensitivity, or as-issued forecasting. Ground wetness is reported; dry ground cannot validate flood salt exchange.",
+      "resources": {
+        "research_cpu_percent": 100,
+        "research_memory_gib": 8,
+        "parallel_research_jobs": 1,
+        "priority": "soil/drainage first, weather slot untouched"
+      },
+      "production": "No native packages, live assimilation, production forcing, branch, commit or deployment changes by this experiment. Root handles publication."
+    }
+  },
+  "declaration_sha256": "e9faebcaeaebbd0849fde6a456295a16c91d34f9e880a1c09716f1a606d7e43f",
+  "plan_sha256": "0d7b16cdc00ab24158f3059ce54c7b21c032d0c816b5c5f4128ac4c6b6cedd42",
+  "results_sha256": "aa9d7ff7d46b9f2111708308c48e9abcdee2a3142b226710e07339c0f9191336",
+  "figure_sha256": "1a9babb662928cafca9856c5131e18e7819be960f9b1ee0098ff7d5c06fd32f0",
+  "summarizer_sha256": "f92eac3e79a56aef1e250cdb35166c75498533a2af202cb276b4c27f0a95478d",
+  "executed_core_sha256": "3ed4196c2d285c1cb4698321cc70a899ea13f8190e3fc20b4b6236e7c1d3c64e",
+  "executed_coordinator": {
+    "published_path": "tools/validation/assimilation/transport_followup_suite.executed.txt",
+    "sha256": "9282e77c35751e8b4a5d61fe9d387349a57accd7ff5835369d173e265326e15e",
+    "execution_filename": "transport_followup_suite.py"
+  },
+  "lint_clean_coordinator": {
+    "published_path": "tools/validation/assimilation/transport_followup_suite.py",
+    "sha256": "ff3c35d4a9f78679113edbb7a4efe64482e7c412930833b8929da7480d36b309",
+    "difference": "Import ordering and equivalent datetime.UTC alias only; not executed for original measurements."
+  },
+  "native_test": {
+    "path": "python/tests/test_transport_followup.py",
+    "sha256": "7497c2e14a7321a7b1b45b7305d3529332cd406243cf1b378b6602e254339e99",
+    "output": "....                                                                     [100%]\n4 passed in 0.71s\n",
+    "launch": {
+      "launched_utc": "2026-12-04T18:22:22.227942+00:00",
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "-m",
+        "pytest",
+        "/home/fdmr/experiments/salinity-kappa-20261204/code/python/tests/test_transport_followup.py",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "properties": {
+        "User": "fdmr",
+        "Group": "fdmr",
+        "CPUQuota": "100%",
+        "MemoryHigh": "7G",
+        "MemoryMax": "8G",
+        "MemorySwapMax": "0",
+        "TasksMax": "128",
+        "Nice": "15",
+        "RuntimeMaxSec": "120",
+        "NoNewPrivileges": "yes",
+        "PrivateTmp": "yes",
+        "PrivateNetwork": "yes",
+        "ProtectSystem": "strict",
+        "ProtectHome": "read-only",
+        "ReadWritePaths": "/srv/fdmr-compute/salinity/kappa-20261204",
+        "StandardOutput": "append:/srv/fdmr-compute/salinity/kappa-20261204/tests.log",
+        "StandardError": "append:/srv/fdmr-compute/salinity/kappa-20261204/tests.log",
+        "CPUAccounting": "yes",
+        "MemoryAccounting": "yes",
+        "RemainAfterExit": "yes"
+      },
+      "environment": {
+        "PYTHONPATH": "/home/fdmr/experiments/salinity-kappa-20261204/code/python",
+        "FDMR_ROOT": "/home/fdmr/experiments/salinity-kappa-20261204/code",
+        "FDMR_DATA": "/srv/fdmr-compute/runtime-data",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUNBUFFERED": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "files_sha256": {
+        "tools/validation/assimilation/transport_followup.py": "3ed4196c2d285c1cb4698321cc70a899ea13f8190e3fc20b4b6236e7c1d3c64e",
+        "tools/validation/assimilation/transport_followup_plan.json": "0d7b16cdc00ab24158f3059ce54c7b21c032d0c816b5c5f4128ac4c6b6cedd42",
+        "python/tests/test_transport_followup.py": "7497c2e14a7321a7b1b45b7305d3529332cd406243cf1b378b6602e254339e99",
+        "tools/validation/assimilation/storm_diagnosis.py": "c39c2629e140f8b84de2d2daad8d196a96cb142bf07946064c8fcdb55466bbe6",
+        "tools/validation/assimilation/forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a",
+        "python/fdmr_plugins/transport/__init__.py": "e903d34dfddf4d8927c26a9c136903e4f97e4e056a9b302a41be409384586438",
+        "python/fdmr_py/fdmr_py.abi3.so": "dbe71c56a9cd2c1e6e3ef23aa22bc17c1e9c3c35967582cb53c08d1d7f71323b"
+      }
+    }
+  },
+  "launch": {
+    "launched_utc": "2026-12-04T18:23:31.661879+00:00",
+    "command": [
+      "/home/fdmr/venv/bin/python",
+      "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup_suite.py",
+      "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup_plan.json",
+      "/srv/fdmr-compute/salinity/frozen-20261204",
+      "/srv/fdmr-compute/salinity/diagnosis-20261204",
+      "/srv/fdmr-compute/salinity/kappa-20261204"
+    ],
+    "properties": {
+      "User": "fdmr",
+      "Group": "fdmr",
+      "CPUQuota": "100%",
+      "MemoryHigh": "7G",
+      "MemoryMax": "8G",
+      "MemorySwapMax": "0",
+      "TasksMax": "128",
+      "Nice": "15",
+      "RuntimeMaxSec": "2400",
+      "NoNewPrivileges": "yes",
+      "PrivateTmp": "yes",
+      "PrivateNetwork": "yes",
+      "ProtectSystem": "strict",
+      "ProtectHome": "read-only",
+      "ReadWritePaths": "/srv/fdmr-compute/salinity/kappa-20261204",
+      "StandardOutput": "append:/srv/fdmr-compute/salinity/kappa-20261204/run.log",
+      "StandardError": "append:/srv/fdmr-compute/salinity/kappa-20261204/run.log",
+      "CPUAccounting": "yes",
+      "MemoryAccounting": "yes",
+      "RemainAfterExit": "yes"
+    },
+    "environment": {
+      "PYTHONPATH": "/home/fdmr/experiments/salinity-kappa-20261204/code/python",
+      "FDMR_ROOT": "/home/fdmr/experiments/salinity-kappa-20261204/code",
+      "FDMR_DATA": "/srv/fdmr-compute/runtime-data",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUNBUFFERED": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "suite_sha256": "9282e77c35751e8b4a5d61fe9d387349a57accd7ff5835369d173e265326e15e",
+    "declaration_sha256": "e9faebcaeaebbd0849fde6a456295a16c91d34f9e880a1c09716f1a606d7e43f"
+  },
+  "runtime": {
+    "fdmr-salinity-kappa-tests": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Fri 2026-12-04 18:22:22 UTC",
+      "ExecMainExitTimestamp": "Fri 2026-12-04 18:22:23 UTC",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "50098176",
+      "CPUUsageNSec": "828862000",
+      "CPUQuotaPerSecUSec": "1s",
+      "MemoryHigh": "7516192768",
+      "MemoryMax": "8589934592",
+      "MemorySwapMax": "0",
+      "TasksMax": "128",
+      "Nice": "15",
+      "PrivateNetwork": "yes",
+      "ProtectHome": "read-only",
+      "ProtectSystem": "strict",
+      "NoNewPrivileges": "yes",
+      "ActiveState": "active",
+      "SubState": "exited"
+    },
+    "fdmr-salinity-kappa-suite": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Fri 2026-12-04 18:23:31 UTC",
+      "ExecMainExitTimestamp": "Fri 2026-12-04 18:37:00 UTC",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "1200795648",
+      "CPUUsageNSec": "808147836000",
+      "CPUQuotaPerSecUSec": "1s",
+      "MemoryHigh": "7516192768",
+      "MemoryMax": "8589934592",
+      "MemorySwapMax": "0",
+      "TasksMax": "128",
+      "Nice": "15",
+      "PrivateNetwork": "yes",
+      "ProtectHome": "read-only",
+      "ProtectSystem": "strict",
+      "NoNewPrivileges": "yes",
+      "ActiveState": "active",
+      "SubState": "exited"
+    },
+    "verified_utc": "2026-12-04T18:37:16.523391+00:00"
+  },
+  "suite": {
+    "started_utc": "2026-12-04T18:23:31.708233+00:00",
+    "frozen_sha256": {
+      "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup_plan.json": "0d7b16cdc00ab24158f3059ce54c7b21c032d0c816b5c5f4128ac4c6b6cedd42",
+      "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup.py": "3ed4196c2d285c1cb4698321cc70a899ea13f8190e3fc20b4b6236e7c1d3c64e",
+      "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup_suite.py": "9282e77c35751e8b4a5d61fe9d387349a57accd7ff5835369d173e265326e15e"
+    },
+    "events": [
+      {
+        "name": "storm_nov17",
+        "started_utc": "2026-12-04T18:23:31.708316+00:00",
+        "finished_utc": "2026-12-04T18:26:19.023573+00:00",
+        "command": [
+          "/home/fdmr/venv/bin/python",
+          "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup.py",
+          "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup_plan.json",
+          "storm_nov17",
+          "/srv/fdmr-compute/salinity/frozen-20261204",
+          "/srv/fdmr-compute/salinity/kappa-20261204/storm_nov17.json",
+          "--reference",
+          "/srv/fdmr-compute/salinity/diagnosis-20261204/storm_nov17.json"
+        ],
+        "returncode": 0,
+        "result_sha256": "b02878f0d873deb592f2b16134fce508348289f1786552325729fa18d21d5f1c",
+        "physical_gate": {
+          "prior_ec_pointwise_parity": true,
+          "ec_free_roundtrip": true,
+          "ec_free_budget": true,
+          "ec_once_roundtrip": true,
+          "ec_once_budget": true,
+          "kappa_free_roundtrip": true,
+          "kappa_free_budget": true,
+          "kappa_once_roundtrip": true,
+          "kappa_once_budget": true
+        }
+      },
+      {
+        "name": "oct03",
+        "started_utc": "2026-12-04T18:26:19.029420+00:00",
+        "finished_utc": "2026-12-04T18:28:38.623462+00:00",
+        "command": [
+          "/home/fdmr/venv/bin/python",
+          "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup.py",
+          "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup_plan.json",
+          "oct03",
+          "/srv/fdmr-compute/salinity/frozen-20261204",
+          "/srv/fdmr-compute/salinity/kappa-20261204/oct03.json",
+          "--reference",
+          "/srv/fdmr-compute/salinity/diagnosis-20261204/oct03.json"
+        ],
+        "returncode": 0,
+        "result_sha256": "cc689935c1c96833a031652ca0dbf55939739160713fa196fdfaac5a4622a327",
+        "physical_gate": {
+          "prior_ec_pointwise_parity": true,
+          "ec_free_roundtrip": true,
+          "ec_free_budget": true,
+          "ec_once_roundtrip": true,
+          "ec_once_budget": true,
+          "kappa_free_roundtrip": true,
+          "kappa_free_budget": true,
+          "kappa_once_roundtrip": true,
+          "kappa_once_budget": true
+        }
+      },
+      {
+        "name": "nov02",
+        "started_utc": "2026-12-04T18:28:38.628514+00:00",
+        "finished_utc": "2026-12-04T18:32:25.342374+00:00",
+        "command": [
+          "/home/fdmr/venv/bin/python",
+          "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup.py",
+          "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup_plan.json",
+          "nov02",
+          "/srv/fdmr-compute/salinity/frozen-20261204",
+          "/srv/fdmr-compute/salinity/kappa-20261204/nov02.json",
+          "--reference",
+          "/srv/fdmr-compute/salinity/diagnosis-20261204/nov02.json"
+        ],
+        "returncode": 0,
+        "result_sha256": "ce9c7e974d2bc3e778ed3b10047a73465182c79311f62697cb00f944721a3823",
+        "physical_gate": {
+          "prior_ec_pointwise_parity": true,
+          "ec_free_roundtrip": true,
+          "ec_free_budget": true,
+          "ec_once_roundtrip": true,
+          "ec_once_budget": true,
+          "kappa_free_roundtrip": true,
+          "kappa_free_budget": true,
+          "kappa_once_roundtrip": true,
+          "kappa_once_budget": true
+        }
+      },
+      {
+        "name": "reserved_oct18",
+        "started_utc": "2026-12-04T18:32:25.348769+00:00",
+        "finished_utc": "2026-12-04T18:37:00.039757+00:00",
+        "command": [
+          "/home/fdmr/venv/bin/python",
+          "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup.py",
+          "/home/fdmr/experiments/salinity-kappa-20261204/code/tools/validation/assimilation/transport_followup_plan.json",
+          "reserved_oct18",
+          "/srv/fdmr-compute/salinity/frozen-20261204",
+          "/srv/fdmr-compute/salinity/kappa-20261204/reserved_oct18.json"
+        ],
+        "returncode": 0,
+        "result_sha256": "dcff397e9f4c46fe6fab272061fa3bc54efeed0111bcc8a0a46153861b62d4d1",
+        "physical_gate": {
+          "prior_ec_pointwise_parity": true,
+          "ec_free_roundtrip": true,
+          "ec_free_budget": true,
+          "ec_once_roundtrip": true,
+          "ec_once_budget": true,
+          "kappa_free_roundtrip": true,
+          "kappa_free_budget": true,
+          "kappa_once_roundtrip": true,
+          "kappa_once_budget": true
+        }
+      }
+    ]
+  },
+  "source_materialization": {
+    "schema": 1,
+    "package_manifest_sha256": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+    "run": "/srv/fdmr-compute/salinity/frozen-20261204/run",
+    "qual_semantic_equality": true,
+    "hydraulic_changes": "Only hydro/input/oprule_time_series FILE references were relocated",
+    "files": {
+      "dss/09e12867219e3706-gatefile.dss": {
+        "sha256": "09e12867219e3706349120a8de6897cc412abe1b35d77097d7aa39ea3bb16c78",
+        "bytes": 107008
+      },
+      "dss/4a907ed6a522ddaf-dicufile_ece.dss": {
+        "sha256": "4a907ed6a522ddaf896aa8dc45ace4b0de79bc2092c8e90549d6843591e7e150",
+        "bytes": 638464
+      },
+      "dss/7662dd185b4a5932-dicufile.dss": {
+        "sha256": "7662dd185b4a5932005c788184c979f6cd6736920fe073ef89c3b1b29427d327",
+        "bytes": 1899008
+      },
+      "dss/8680c5c03d741b61-eventsinput.dss": {
+        "sha256": "8680c5c03d741b6144dd792c31c23942f5f0e76467ccedadc97e3c498f7b1a2d",
+        "bytes": 209408
+      },
+      "dss/99e30a4135c6a6f4-smcdfileec.dss": {
+        "sha256": "99e30a4135c6a6f4b2526caaa21e5a3fac5c96d5eceaf4369651e130256ff3d4",
+        "bytes": 189440
+      },
+      "dss/b1adbe1bc1387ecc-potwsinput.dss": {
+        "sha256": "b1adbe1bc1387eccb38b6e2d64100c0c4ae7692e99defe3875539b28b3fa72f8",
+        "bytes": 41472
+      },
+      "dss/c541dd767529cdeb-bndryinput.dss": {
+        "sha256": "c541dd767529cdeb83c187afe0a603044fcb5ebd917c8686d3f33fb397058dc1",
+        "bytes": 931840
+      },
+      "gauges.sqlite": {
+        "sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e",
+        "bytes": 10907648
+      },
+      "region/banks.toml": {
+        "sha256": "bcc8c951c207332cb0f2eb08b26e81c0c6b06fc6d6d3b619da1a7fd91b5fd2c4",
+        "bytes": 3218
+      },
+      "region/bay.toml": {
+        "sha256": "4745986c0c669b1555070b8b4290552456033b4e03ddff7640a01a62fd3c4e64",
+        "bytes": 23393
+      },
+      "region/blooms.toml": {
+        "sha256": "d281ccf8780a0570bdfd87a5d7070e3223f958ff570b44b7bf464826b56a596e",
+        "bytes": 3188
+      },
+      "region/canals.toml": {
+        "sha256": "5228070a41abcd2756c15b24ddabd4f11f4329a786a0addbd6eabf8cdee07e02",
+        "bytes": 6843
+      },
+      "region/charts.toml": {
+        "sha256": "876851ab678a017e390aed4f2a8f1ad8a40bb5d57d696e0de248da5e1e23cbc3",
+        "bytes": 4386
+      },
+      "region/coast.toml": {
+        "sha256": "1a5c9866858bac88c2e6811e83d02b2fb0b9b814cad1c63d7a1089b66c8413c9",
+        "bytes": 11543
+      },
+      "region/dsm2.toml": {
+        "sha256": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+        "bytes": 41135
+      },
+      "region/emulator.toml": {
+        "sha256": "8ff6f7b41ee14b29bc11146db38af0037c255556a11c81afe69eeae7d2181bdd",
+        "bytes": 4689
+      },
+      "region/exchange.toml": {
+        "sha256": "314c201ea96bc820814544a6dac32d0afd3a8ee24c000f1eb2c9d2d0a9eaee83",
+        "bytes": 4640
+      },
+      "region/experiments.toml": {
+        "sha256": "927d8299da50f0490a398ad22138f95bb132b80570dd3fee31bfb90c9b74bbfa",
+        "bytes": 22846
+      },
+      "region/experiments_history.toml": {
+        "sha256": "656413564a3df0f23c47495daf555c436a7ee9f7cc5cdda56f09215d83898f1b",
+        "bytes": 26733
+      },
+      "region/fishing.toml": {
+        "sha256": "6741b98b649d522c856abfea2db31851490b50fde01d2e1214ddf09087b25fde",
+        "bytes": 15481
+      },
+      "region/flood_stages.toml": {
+        "sha256": "30618d711d88de898e2839f3af13ff5cf58c00dca0898e80edd3562be84343fc",
+        "bytes": 49672
+      },
+      "region/ground/mccormack_williamson.json": {
+        "sha256": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+        "bytes": 88795
+      },
+      "region/ground/new_hope.json": {
+        "sha256": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+        "bytes": 170895
+      },
+      "region/ground/north_of_mokelumne.json": {
+        "sha256": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+        "bytes": 166118
+      },
+      "region/ground/west_of_snodgrass.json": {
+        "sha256": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be",
+        "bytes": 165040
+      },
+      "region/ground.toml": {
+        "sha256": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+        "bytes": 9174
+      },
+      "region/hindcasts.toml": {
+        "sha256": "fa374416ac63fb36309dcc8883f731d3a9136b30c274fd367422ddf783ca1e65",
+        "bytes": 5893
+      },
+      "region/islands.toml": {
+        "sha256": "7f31133a9a22f9a97e1fcd271a9d2e50516197cf67219218288da8475b9c55a1",
+        "bytes": 12483
+      },
+      "region/land.toml": {
+        "sha256": "01bb1a13872b815810ba0cc5532b3cf6513bc20730485595c402cec238152c6e",
+        "bytes": 6462
+      },
+      "region/marsh.toml": {
+        "sha256": "d7a357e41529e5a8a177dad1dbc4d0bd1d3c26d0087ff2d84895a2afb47a9171",
+        "bytes": 3719
+      },
+      "region/network_timescales.toml": {
+        "sha256": "1bae3294c9e773d61e60520436aa6e02113c138ce09fcc086db4c69fdc1865d0",
+        "bytes": 1541
+      },
+      "region/offshore_sources.toml": {
+        "sha256": "f9dfa11f6bbe0bba63cd6b44e578c5451766888a7d8516f947604f9eb0e0cec6",
+        "bytes": 6079
+      },
+      "region/overlays.toml": {
+        "sha256": "1071a8e57688c45fcf11182600654492d4258b0b9213cf152afba7051c4efa36",
+        "bytes": 25699
+      },
+      "region/places.toml": {
+        "sha256": "c3d08273e009f2a5a14d8b80cccc2b52275ae29785b46900265fa8bf45d44b10",
+        "bytes": 4547
+      },
+      "region/region.toml": {
+        "sha256": "5262f8158969174fc443f1ec2b682041175525ac3e1125dc57b2c09bbd028773",
+        "bytes": 40871
+      },
+      "region/river_breaches.toml": {
+        "sha256": "c41a07d3369f8997143e6f286355eda7674c868b2e70271d1de4798c8208c737",
+        "bytes": 3679
+      },
+      "region/river_channels/cosumnes.json": {
+        "sha256": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+        "bytes": 36251
+      },
+      "region/river_channels.toml": {
+        "sha256": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+        "bytes": 3315
+      },
+      "region/seabed.toml": {
+        "sha256": "a58dab902a388eae28502b0b3b02be2eadd0e299cf9c0cb6971d75af12ef2d26",
+        "bytes": 7188
+      },
+      "region/spills.toml": {
+        "sha256": "5d8bd877c0fbe3a2a59c56b5c4d1d722ba4b12cfd391fefeee19e8d43088162b",
+        "bytes": 3537
+      },
+      "region/tidal_pools.toml": {
+        "sha256": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+        "bytes": 4556
+      },
+      "region/vegetation.toml": {
+        "sha256": "90a2cdb5bfb04f143a1885c74b2aa2906ded273e9771d2b010e619adcd72372d",
+        "bytes": 1490
+      },
+      "region/virtual_gauges.toml": {
+        "sha256": "afb08243e4262690ea75817f734373519ccd8b2d80c5dc2cebac0b202b23c228",
+        "bytes": 3057
+      },
+      "region/whatif_menu.toml": {
+        "sha256": "75396769c9980a3c9eb7d1518e7e28e03566b36aaaab7b2035d74ec85dc78bcd",
+        "bytes": 2667
+      },
+      "run/config.inp": {
+        "sha256": "372d8421d52ecb1f48f823c69c311ab1154c2a360be452b84c1930e0f9e226d4",
+        "bytes": 47
+      },
+      "run/output/hist_fc_mss.h5": {
+        "sha256": "52bcd690f6da336b8dd16200f39612389a8e9441e6dcfd333dea387e080d8214",
+        "bytes": 1485889524
+      },
+      "run/qual_ec.inp": {
+        "sha256": "0a2c9e1084f02bab2a7bc16afc5dbd5a523cfe4db1d9a900a0373d30ba5eb507",
+        "bytes": 72732
+      },
+      "runtime/dsstool": {
+        "sha256": "6df4567ead8d812f71f969ea356429247aa09facfae65d8b17261bc2bae785f5",
+        "bytes": 162
+      },
+      "runtime/dsstool.bin": {
+        "sha256": "51aaeec615ec333e73e6753acfc2c9f624b706ad35a008347acbd931c466f9f5",
+        "bytes": 1015144
+      },
+      "runtime/lib/libimf.so": {
+        "sha256": "a036d58f72daea8f07c6c5374a15bc98580d7c3bc9b269994507cbf9822a2dd7",
+        "bytes": 4374368
+      },
+      "runtime/lib/libintlc.so.5": {
+        "sha256": "360a6e7ae16339de3c7f2ab28f2f891aea3f13ceb950ef2ac7d59ecb53b11e3e",
+        "bytes": 502184
+      },
+      "runtime/notices/credist.txt": {
+        "sha256": "291c153e692fd8744ed9d4d9dea92ba2184c9db15c37884c127c74f5ec445273",
+        "bytes": 23935
+      },
+      "runtime/notices/license.htm": {
+        "sha256": "a11f6454628d4b5f454a9b84021c2edeea47a54bd29dd26f4d186cc7506ba454",
+        "bytes": 106769
+      }
+    }
+  },
+  "source_materialization_sha256": "8984f98b26ec424b139b47cc23db3db5671a54d2d238b6a55eb5cb676a98a7dd",
+  "baseline_exact_values_compared": 346752,
+  "baseline_count_rule": "3 previously scored events x2 original branches x1344 quarter-hour records x43 stations; every value exactly equal to original references. Reserved Oct18 has no previous forecast-origin reference.",
+  "maximum_origin_ec_roundtrip_error_uScm": 1.8662831280380487e-09,
+  "maximum_independent_carried_inventory_residual_over_throughput": 1.7062826034790115e-09,
+  "resource_handoff": "Research suite exited0 at18:37:00UTC; slot1 handed to river_transit for its separately bounded bypass ledger. Weather slot2 untouched. No further salinity jobs queued.",
+  "production": "No native package, production assimilation, weather forcing or live constituent changes."
+}

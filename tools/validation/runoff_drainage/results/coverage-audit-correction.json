@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "classification": "Post-run descriptive metadata correction; no input profile, forecast, cohort, score or water ledger changes",
+  "applies_to_result_sha256": "9180e84f160ff52f7f9f22998e58c06398766c1f64bc7044169d2c2349bf2c95",
+  "applies_to_prepared_data_sha256": "f370b8506b329a5b2f40e62654f431eca57c35922d2b1050b954200117a53e9d",
+  "field": "coverage_audit.unsupported_area_without_horizon_rows_fraction",
+  "original_value": 0.16361904761904747,
+  "correct_value": 0.16433333333333333,
+  "reason": "SSURGO component names repeat inside mapunits. Count missing horizon ownership by unique cokey and official component weights, not by (mapunit,name).",
+  "source_files": [
+    "ssurgo/components.json",
+    "ssurgo/horizons.json",
+    "ssurgo/summary.json"
+  ],
+  "raw_source_archive": "/srv/fdmr-compute/research/runoff-storage-20261204/source.tar.gz",
+  "prepare_after_correction_sha256": "018908f64a3e4286d67e2ba3e03ef191e43f4da9f9ae345dd2152813ae1a993d",
+  "original_results_and_inputs_preserved": true
+}

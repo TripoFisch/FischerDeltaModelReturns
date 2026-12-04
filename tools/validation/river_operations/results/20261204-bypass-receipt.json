@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "classification": "Public source bytes and completed research accounting, not forecast skill",
+  "compute_directory": "/srv/fdmr-compute/research/sacramento-bypass-20261204",
+  "base_commit": "9c73179",
+  "result_original_sha256": "fa6a20c32ce833958fd8025c3f487e7b93b2884fed35f19ceb8ded4061b0f1c8",
+  "result_published_sha256": "fa6a20c32ce833958fd8025c3f487e7b93b2884fed35f19ceb8ded4061b0f1c8",
+  "plan_sha256": "368cbfe8b1b432d9a8ae350f9d4febe2b1865dba58ebd9ce4eed4d618c21d4fb",
+  "observations_archive_sha256": "91df0aad39cdc009854e5d4f1229ace63003f4b7bd08ee72e3dca60499c6cd5f",
+  "research_overlay_sha256": "42b961817f3d9c8ee328dc94ee5941f8547e767d50923770cbeb7be331e46cd8",
+  "base_archive_sha256": "c54ab35fac95b3eeb44aad95bdac7e3d94fab0b3b4ca5d0730351f664352bfa1",
+  "resources": {
+    "cpu_quota_percent": 100,
+    "memory_limit_gib": 8,
+    "runtime_limit_s": 120,
+    "observed_cpu_seconds": 1.276,
+    "observed_elapsed_seconds": 1.293,
+    "observed_peak_display": "77.1M",
+    "exit_code": 0
+  },
+  "post_run_services": {
+    "fdmr-compute@1": "active",
+    "fdmr-gefs-collect.timer": "active"
+  },
+  "time_clock_receipt": "20261204-bypass-clock.json",
+  "metadata_receipt": "20261204-bypass-metadata.json",
+  "publication": "JSON newline normalization only; raw source JSON remains byte-for-byte in compressed archive. Numerical values unchanged.",
+  "frozen_source_files": {
+    "tools/validation/river_operations/bypass.py": "4f8566f5a42cb348f6b5e139a0ebb82be2c5bb9ad2f168096a27626b5f700297",
+    "tools/validation/river_operations/bypass_fetch.py": "e9f1254e7be64aa8abfcbd872600809288b610ec670e1973dde6aa8f285ea244",
+    "tools/validation/river_operations/bypass_plan.json": "368cbfe8b1b432d9a8ae350f9d4febe2b1865dba58ebd9ce4eed4d618c21d4fb",
+    "python/tests/test_river_bypass.py": "9e0330043c4a45be0eba5a6ef9722f11469de5bf4ec9ba8f3dff5256e1d2f207"
+  }
+}
