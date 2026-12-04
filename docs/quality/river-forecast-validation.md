@@ -1,5 +1,11 @@
 # River operations, salinity initialization and forecast coverage
 
+**Follow-up:** [covered water budgets, tributary timing and three independent
+salinity windows](river-budget-and-salinity-events.md) extend these checks on
+the new compute server. The April follow-up uses stricter missing-data support;
+its paired case scores must be compared within that experiment, not subtracted
+from this earlier table.
+
 The December 3, 2026 checks show useful gains in river timing and salinity
 initialization. They also identify why a complete, calibrated fourteen-day
 forecast is still out of reach. These are three different experiments:

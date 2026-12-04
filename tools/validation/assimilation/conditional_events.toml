@@ -1,0 +1,39 @@
+schema = 1
+experiment = "own-water conditional initialization across non-overlapping 2026 windows"
+registered_before_new_scores = true
+source_run = "20261202T0023Z"
+hydraulics = "own"
+warmup_days = 7
+elapsed_forecast_hours = 336
+classification = "Observed future boundary forcing; not as-issued forecast skill"
+geometry_policy = "Current frozen region geometry, explicitly post-event"
+observation_policy = "Frozen latest revisions; historical receipt and revision histories unavailable"
+selection = "Three calendar-separated windows with retained hydraulic and aggregate gauge coverage; retain every failed or poorly covered station"
+
+[analysis]
+mode = "once"
+length_m = 10000.0
+error_ratio = 0.25
+window_h = 25.0
+space = "log"
+base = 100.0
+held_out = [
+  "Old R at Bacon Island", "Middle R at Middle River", "San Joaquin R at Prisoners Point",
+  "Sacramento R at Port Chicago", "Sacramento R at Collinsville", "Sacramento R at Emmaton",
+  "San Joaquin R at Antioch", "San Joaquin R at Jersey Point",
+]
+
+[[events]]
+name = "september"
+origin = "2026-09-03T08:00:00Z"
+end = "2026-09-17T08:00:00Z"
+
+[[events]]
+name = "october"
+origin = "2026-10-03T08:00:00Z"
+end = "2026-10-17T08:00:00Z"
+
+[[events]]
+name = "november"
+origin = "2026-11-02T08:00:00Z"
+end = "2026-11-16T08:00:00Z"

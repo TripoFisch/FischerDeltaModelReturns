@@ -5,11 +5,18 @@ existing runner continues to fetch observations, run live cycles and publish
 the website. A completed research job returns files and provenance for
 review; it does not replace the live forecast or enable assimilation.
 
-The first job kind, `river-operations`, replays the fixed April 2026
+The job kind `river-operations` replays the fixed April 2026
 Keswick-to-Delta diagnostic. It is an offline operations hindcast using
 measured future releases and tributaries, not an as-issued forecast or a
 general arbitrary-event runner. Its inputs and limitations are described in
 [the experiment README](../../tools/validation/river_operations/README.md).
+
+`river-budget` adds simultaneous covered-volume accounting and prespecified
+tributary travel-time sensitivities on the same event. `river-budget-components`
+adds the explicitly exploratory Feather/Bear-only and American-only diagnosis.
+Both require a frozen transit plan and its hash-verified historical geometry
+evidence. See [methods and results](../../tools/validation/river_budget/README.md)
+and the [combined quality report](../../docs/quality/river-budget-and-salinity-events.md).
 
 The queue belongs to the compute machine's local filesystem. The existing
 runner submits bundles, reads status and collects results over authenticated
@@ -138,11 +145,13 @@ reviewed source and verifying its results.
 
 No HYDRO/QUAL build, Node, viewer build or GPU runtime is required for the
 initial river diagnostic. The Python native binding is still required by
-the diagnostic's current imports. `river-operations` is the only supported
-job kind in this increment. Own-solver salinity replay needs a separate
-portability increment for transitive DSM2/DSS and HDF5 operating-rule paths,
-as well as `dsstool`; copying a run directory containing absolute paths is
-insufficient.
+the diagnostic's current imports. The three river kinds above are the queue's
+allowlisted workloads. Own-solver salinity replays use a separately frozen
+[portable package](../../tools/validation/assimilation/README.md#portable-conditional-event-replays)
+and capped research processes; they are not an additional queue job kind.
+The packager captures transitive DSM2/DSS and HDF5 operating-rule inputs and
+the private `dsstool` runtime. Copying a run directory containing absolute paths
+is insufficient. Neither workflow reads the live runner store during execution.
 
 ## Connect the existing runner
 
@@ -285,6 +294,21 @@ next attempt on the compute container with:
 ```sh
 /home/fdmr/venv/bin/python -m fdmr_runner.compute retry /srv/fdmr-compute JOB_ID
 ```
+
+For the covered-budget comparison, first prepare a new frozen dataset using
+`tools/validation/river_budget/prepare_data.py --help`; the original April
+snapshot remains unchanged. Then replace the preparation command with:
+
+```sh
+/home/fdmr/venv/bin/python -m fdmr_runner.compute prepare river-budget BUNDLE.tar.gz \
+  --region FROZEN_REGION --data PREPARED_EVENT_DATA \
+  --transit-plan tools/validation/river_budget/transit_plan.toml
+```
+
+Use `river-budget-components` with the same inputs for the post-primary
+component diagnosis. Submission, status and collection are identical. A
+successful job means complete outputs and matching comparison cohorts; it
+does not mean an improvement. Keep all cases, including the Freeport regressions.
 
 Keep the bundle and its source/code provenance with the collected results.
 Review scientific output separately from job completion: a successful

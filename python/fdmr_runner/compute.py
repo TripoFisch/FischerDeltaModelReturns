@@ -545,6 +545,7 @@ def main(argv=None):
         p.add_argument("--" + name, type=Path, required=name == "region")
     p.add_argument("--element-m", type=float, default=1000)
     p.add_argument("--solver-days", type=float, default=21)
+    p.add_argument("--transit-plan", type=Path)
     p.add_argument("--timeout-s", type=int, default=3600)
     for name in ("receive", "record-runtime", "work", "status", "retry", "export"):
         p = sub.add_parser(name)
@@ -566,7 +567,7 @@ def main(argv=None):
     if a == "prepare":
         value = prepare(args.kind, args.bundle, region=args.region, data=args.data, run=args.run,
                         observations=args.observations, element_m=args.element_m, solver_days=args.solver_days,
-                        timeout_s=args.timeout_s)
+                        transit_plan=args.transit_plan, timeout_s=args.timeout_s)
     elif a == "record-runtime":
         value = record_runtime(args.queue)
     elif a == "receive":
