@@ -1763,6 +1763,15 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/coast.py:65](../python/fdmr_runner/coast.py#L65) | `ROMS_EPOCH` | `1_451_606_400` | 2016-01-01T00:00Z: WCOFS's ocean_time is "seconds since 2016-01-01 00:00:00" (its files, read 29 Nov 2026) |
 | [python/fdmr_runner/coast.py:67](../python/fdmr_runner/coast.py#L67) | `ARCHIVE_AFTER_DAYS` | `25` | older than this, an output time is asked of NCEI's archive (CO-OPS keeps about 30 days, #105) |
 | [python/fdmr_runner/coast.py:68](../python/fdmr_runner/coast.py#L68) | `ANOMALY_H` | `72` | hours before the forecast's end over which the extension's non-tidal offset is taken (as the bay's) |
+| [python/fdmr_runner/compute.py:31](../python/fdmr_runner/compute.py#L31) | `MAX_BYTES` | `16 * 1024**3` |  |
+| [python/fdmr_runner/compute.py:32](../python/fdmr_runner/compute.py#L32) | `MAX_FILES` | `50_000` |  |
+| [python/fdmr_runner/compute.py:33](../python/fdmr_runner/compute.py#L33) | `MANIFEST_BYTES` | `4 * 1024**2` |  |
+| [python/fdmr_runner/compute.py:34](../python/fdmr_runner/compute.py#L34) | `CHUNK` | `1024**2` |  |
+| [python/fdmr_runner/compute_jobs.py:26](../python/fdmr_runner/compute_jobs.py#L26) | `ORIGIN` | `1775631600` |  |
+| [python/fdmr_runner/compute_jobs.py:27](../python/fdmr_runner/compute_jobs.py#L27) | `GEOMETRY_CUTOFF` | `1775026800` |  |
+| [python/fdmr_runner/compute_remote.py:24](../python/fdmr_runner/compute_remote.py#L24) | `TRANSFER_TIMEOUT_S` | `3600` |  |
+| [python/fdmr_runner/compute_remote.py:25](../python/fdmr_runner/compute_remote.py#L25) | `STATUS_TIMEOUT_S` | `60` |  |
+| [python/fdmr_runner/compute_remote.py:26](../python/fdmr_runner/compute_remote.py#L26) | `MAX_REPLY_BYTES` | `64 * 1024` |  |
 | [python/fdmr_runner/contest.py:25](../python/fdmr_runner/contest.py#L25) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/contest.py:27](../python/fdmr_runner/contest.py#L27) | `TIDE_DAYS` | `30` |  |
 | [python/fdmr_runner/delta.py:54](../python/fdmr_runner/delta.py#L54) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
