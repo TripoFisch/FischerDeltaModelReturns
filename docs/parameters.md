@@ -2031,7 +2031,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/cmems.py:31](../python/fdmr_adapters/cmems.py#L31) | `TIMEOUT_S` | `900` | one toolbox call at most this long (FDMR's choice: a week of hourly 3D fields on a small box takes a few minutes) |
 | [python/fdmr_adapters/cmr.py:23](../python/fdmr_adapters/cmr.py#L23) | `PAGE_SIZE` | `500` | granules an answer holds (CMR allows up to 2,000) |
 | [python/fdmr_adapters/cmr.py:24](../python/fdmr_adapters/cmr.py#L24) | `MAX_PAGES` | `100` | a search running past this many pages stops with an error rather than running on (FDMR's choice) |
-| [python/fdmr_adapters/cnrfc_hefs.py:28](../python/fdmr_adapters/cnrfc_hefs.py#L28) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_adapters/cnrfc_hefs.py:36](../python/fdmr_adapters/cnrfc_hefs.py#L36) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_adapters/cwms.py:30](../python/fdmr_adapters/cwms.py#L30) | `PAGE` | `5000` | readings a page (FDMR's choice: a month of hourly values in one reply) |
 | [python/fdmr_adapters/ecostress.py:52](../python/fdmr_adapters/ecostress.py#L52) | `MIN_LAND_PIXELS` | `100` | about half a square kilometre of clear land |
 | [python/fdmr_adapters/ecostress.py:54](../python/fdmr_adapters/ecostress.py#L54) | `CLOUD_BUFFER` | `5` | pixels (350 m) kept clear of any flagged cloud |

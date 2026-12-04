@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 
 from fdmr_plugins.dsm2 import qual_driver
-from fdmr_plugins.transport import Network, Transport
+from fdmr_plugins.transport import Basin, Network, Transport, Water
 from fdmr_plugins.transport import assimilate as oi
 from fdmr_plugins.transport.state import State
 from fdmr_runner import assimilation
@@ -146,6 +146,27 @@ def test_a_run_carried_on_from_a_snapshot_is_the_run_itself():
     rec2, out2, tr2, check = qual_driver.run(water, src, g, 432, 864, sts, 100.0, every=3, start=snaps[432])
     assert np.allclose(out2[-1], out[-1]) and np.allclose(tr2.c, tr.c)
     assert abs(check["unaccounted"]) < 1e-6 * check["mass_end"]
+
+
+def test_snapshot_keeps_flooded_water_and_salt_when_the_original_advances():
+    net = Network(2, [0], [1], [100.], [0.], basins=[Basin(1, [], [], [0], [1])])
+    tr = Transport(net, np.array([100.]), conc=10., basin_volume=[np.array([10.])])
+    tr.cb[0][:] = 1.
+    saved = oi.snapshot(tr)
+    mass = saved.mass()
+    water = Water(10., np.array([90.]), np.array([[0., 1.]]),
+                  basin_volume=[np.array([20.])], basin_flow=[np.array([1.])])
+    tr.step(water)
+    assert saved.mass() == mass
+    np.testing.assert_array_equal(saved.vb[0], [10.])
+    np.testing.assert_array_equal(saved.cb[0], [1.])
+    # Continue the saved branch and recover the uninterrupted basin and channel state.
+    saved.step(water)
+    np.testing.assert_allclose(saved.cb[0], tr.cb[0])
+    np.testing.assert_allclose(saved.c, tr.c)
+    saved.cb[0][0] = 99.
+    saved.vb[0][0] = 99.
+    assert tr.cb[0][0] != 99. and tr.vb[0][0] != 99.
 
 
 def test_a_forecast_started_from_the_gauges_is_nearer_the_truth_at_a_gauge_held_out():

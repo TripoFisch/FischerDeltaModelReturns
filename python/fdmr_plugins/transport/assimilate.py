@@ -201,6 +201,8 @@ def snapshot(tr: Transport) -> Transport:
     out = copy.copy(tr)
     for name in ("v", "c", "vp", "cp", "cn", "mix_scheme", "mix_dispersion", "mix_junction"):
         setattr(out, name, getattr(tr, name).copy())
+    for name in ("vb", "cb"):
+        setattr(out, name, [values.copy() for values in getattr(tr, name)])
     return out
 
 

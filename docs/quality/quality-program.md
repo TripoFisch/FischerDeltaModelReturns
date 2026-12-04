@@ -5,6 +5,10 @@ defects, makes fair comparisons repeatable and tests proposed improvements
 against actual archived inputs and observations. It does **not** establish
 general fourteen-day forecast skill.
 
+The follow-up [river operations and own-solver validation](river-forecast-validation.md)
+tests the April release event and repeats the November initialization experiment
+on our expanded hydraulics. It also makes incomplete ensemble support explicit.
+
 | Workstream | Implemented and tested | Decision |
 |---|---|---|
 | Rain and gauges | Missing-value screening, exact-date repair, configured measured-gauge fetching, forecast and initialization coverage | Adopt the repairs |
@@ -55,8 +59,11 @@ coupled river/weather ensemble. [Archive replay and scores](../../tools/validati
 withheld stations improved in daily-mean MAE over a 332-hour archived forecast.
 Mean relative error improved 49–62% in the first two days, declining to 4.5%
 in the final partial day14. Port Chicago did not improve. The analysis was
-conditional on DSM2 forecast hydraulics; the expanded own-solver grid still
-needs its own paired test. [Initialization experiment](../../tools/validation/assimilation/README.md).
+conditional on DSM2 forecast hydraulics. The subsequent paired test on our
+expanded hydraulics improved seven of eight held-out station MAEs, with
+56.8% relative-error reduction on day1 and 4.4% on the final 20-hour bin.
+Both real floodplain blocks stayed dry; active flooding and independent origins
+remain untested. [Initialization experiment](../../tools/validation/assimilation/README.md).
 
 **Radar and satellites.** Two wet-period tests used 216 archived MRMS hours.
 Hourly radar raised runoff RMSE in both periods (63.15→67.26 and 3.08→4.59
@@ -77,8 +84,9 @@ was enabled. [Measured ablations and source assessment](rain-input-ablation.md).
 3. Obtain a defensible joint identity for meteorological and river members and
    complete lower-river boundary support through day14. Arbitrarily pairing
    historical HEFS trace years with weather member numbers is not coherence.
-4. Repeat initialization on the expanded own-solver grid and multiple archived
-   forecast origins, with input latency and withheld stations enforced.
+4. Extend the completed own-solver initialization test to multiple archived
+   forecast origins and active floodplain exchange, with input latency and
+   withheld stations enforced.
 5. Promote radar, soil, snow, inundation or thermal inputs only after matched
    ablations show material gains in the affected physical process.
 

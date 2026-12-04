@@ -42,7 +42,91 @@ forecast inherits the original reforecast's missing weather archives and
 other forcing assumptions. Keep production assimilation disabled pending
 multiple forecast events, independent stations, and an own-solver comparison.
 
-## Earlier known-flow diagnostic
+## Expanded own-water forecast, 3 December 2026
+
+The same November 19 origin now also runs on our operated Saint-Venant solver:
+484 nodes, 553 channels, ten tidal pools (including McCormack-Williamson),
+the 49 km carried Cosumnes, and 3,099 flooded-ground cells. The solver starts
+November 12 at 08:00 UTC, 172 hours before the forecast origin. EC warms on
+HYDRO only before this window, then transfers conservatively to the expanded
+grid. Both forecast branches use exactly the same own water, forcing and saved
+free state. Only the initialized branch receives the one analysis at the origin.
+
+`forecast_origin.py REGION RUN STORE OUTPUT --hydraulics own --solver-days 21`
+uses the same preparation, expansion, operating rules and transport as the
+production shadow. The default remains the DSM2-water experiment. Supply an
+immutable scratch observation store; the script opens it read-only, without a
+long transaction or migrations. Production `[assimilation] use` remains false.
+
+The result is `own-forecast-origin-results.json`; the eight-station summary is
+`own-forecast-origin-stations.csv`. There are 34 usable analysis gauges out of
+35, eight withheld stations, and 111 station-day bins. The actual forecast is
+**332 hours**; the final bin has **20 hours**. Each daily and station aggregate
+explicitly records its partial bins.
+
+| Withheld station | Free daily-mean MAE, µS/cm | Initialized MAE, µS/cm |
+|---|---:|---:|
+| Old River at Bacon Island | 172.0 | 47.4 |
+| Middle River at Middle River | 114.1 | 44.6 |
+| San Joaquin at Prisoners Point | 75.6 | 36.0 |
+| Sacramento at Port Chicago | 1594.5 | 1601.1 |
+| Sacramento at Collinsville | 1191.6 | 1146.0 |
+| Sacramento at Emmaton | 497.0 | 425.5 |
+| San Joaquin at Antioch | 1036.7 | 911.6 |
+| San Joaquin at Jersey Point | 300.0 | 225.2 |
+
+The held-out mean relative error improves by 56.8% on day 1, 61.4% on day 2,
+47.3% on day 7, and 4.4% in the partial final bin. Seven of eight stations
+improve over all available daily means. Port Chicago is slightly worse, and
+only two stations improve in the final bin. These are paired initialization
+gains on one event, not evidence that later boundary errors have been solved.
+
+The analysis removes 3.4306 × 10¹¹ **µS/cm·m³** of the transported EC-volume
+proxy. The existing fields named `salt_added` and `assimilated` measure this
+concentration-volume quantity; they are **not kilograms of physical salt**.
+Each JSON budget records `quantity`, `units` (`uS/cm*m3`) and its exact begin/end
+times and records. Boundary fluxes cover `(begin,end]`. The free budget begins
+at the solver restart; the initialized budget begins at the later saved branch.
+Throughput normalization uses `abs(in) + abs(out)` and is null when that sum is
+zero. The reviewed artifact's metadata refresh preserves the executed
+`code_sha256` separately from `metadata_refresh.formatter_sha256`; no forecast
+was rerun or numerical result changed by that annotation.
+After subtracting that increment, the analysis branch's budget residual is
+2.39 × 10⁻⁸ of its maximum starting/ending proxy inventory. The free run's
+absolute normalized residual is 1.15 × 10⁻⁷. The transfer residual is
+0.00098 µS/cm·m³ against an initial inventory of 8.6307 × 10¹² µS/cm·m³.
+
+Both flooded-ground blocks stayed dry throughout this event (their complete
+water-volume hashes match zero arrays); the tidal pools were included. Active
+flooded-bank exchange and independent basin restarts are covered by regression
+tests, not validated by this dry-ground event. Direct optimal interpolation
+updates channels, junction concentrations and well-mixed pools; flooded cells
+receive changes through later physical exchange.
+
+Snapshots now independently copy each basin's water and EC. Before the fix,
+advancing the free branch could replace the saved branch's basin state.
+Regression tests cover that failure, identical complete final states with no
+analysis observations, future-observation invariance, withheld verification
+invariance, increment accounting, partial-day reporting, and unchanged default
+shadow/publication behavior.
+
+The result includes hashes of effective inputs, observations, saved states,
+own-water fields, code, native solver, geometry and archived run files. All
+100 quarter-hour samples before analysis agree exactly between branches.
+A second replay of this same origin reproduces both prediction hashes,
+effective inputs, own-water hashes, budgets, analysis logs and scored rows
+exactly; it is a reproducibility check, not another independent event.
+Pre-origin observations remain latest revisions, and the supplied archive's
+weather and other forcing gaps remain. Other available November 30 study
+folders lack an exact independent forecast-issue manifest; the oracle variants
+are not independent forecast origins. Multiple verified origins and an active
+floodplain event remain prerequisites for promotion.
+
+## Earlier known-flow diagnostic (2 December; historical)
+
+The following methods and results preserve the December 2 diagnostic. Its
+publication gate and status statements describe that date. Own-water salinity
+publication and the December 3 archived-origin evidence above supersede them.
 
 Does a forecast on our own transport block do better when it starts from the gauges' salinity than from the model's own state? This check answers that on the Delta's network. It runs on a finished live run, against gauges the analysis never saw.
 
@@ -105,7 +189,7 @@ Please drop `skill_192.json` and `skill_192.log` into the notes folder. The log 
 
 `use` stays false unless the held-out gauges' mean relative error is clearly lower than the free run's at lead days 0 to 2, by 10% or more, in one way, and no worse than 2% at any later lead day. It must also hold on the known-flows forecasts alone. Even then, switching it on needs our block to publish the Delta's salinity, the `ours` version's, in place of QUAL's on our flows (#214).
 
-## Results
+## Results from 2 December (historical)
 
 Run 20261202T0023Z, with measured inputs to 2 Dec 2026 00:23 UTC. There were 30 forecasts of 14 days, every 3 days from 3 Sep to 29 Nov 2026, each made in five ways. The whole check took 3,500 s on the runner: the free run took 189 s and each way 11 to 12 minutes. The summaries are in `results.json`, the check's output without each forecast's innovations.
 
@@ -117,9 +201,13 @@ Run 20261202T0023Z, with measured inputs to 2 Dec 2026 00:23 UTC. There were 30 
 - **Lead days 0 to 2.** In every way, the held-out gauges' mean relative error falls by 31% to 59%. The rule asks for 10%.
 - **Later lead days.** By day 13 the error is still 20% to 31% lower. The rule asks for no worse than 2%.
 - **Known flows alone.** The same holds on known flows, at days 0 to 2 and later.
-- **Why `use` stays false.** Under the rule's second half, it needs our block to publish the Delta's salinity first, as #214. Nothing publishes our block's salinity yet, so switching it on would change nothing live.
+- **Why `use` stayed false on December 2.** At that time our block did not yet publish the Delta's salinity, the publication prerequisite tracked in #214.
 
-So the default is unchanged. #214 is now unblocked.
+That historical diagnostic left the default unchanged and supported proceeding
+with #214's publication work. Own-water salinity is now published. Assimilation
+still stays off because current evidence has only one verified forecast origin,
+slightly worse Port Chicago errors, dry floodplains, and missing forecast forcing;
+the historical publication prerequisite is no longer the current reason.
 
 ### Held-out gauges, all five ways
 

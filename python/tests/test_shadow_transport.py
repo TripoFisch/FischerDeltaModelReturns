@@ -106,6 +106,11 @@ def test_solver_samples_at_window_start_and_carries_load_from_the_river_head(tmp
                      tidal_network.BlockWater.empty(4, 1, 1)]
     args = tidefile, 1, net, run, np.empty((3, 0)), points, [], None, None
     kwargs = {"rivers": [{"reach": "creek", "node": 1}]}
+    prepared = shadow_transport.prepare(*args, **kwargs)
+    initial_mass = prepared.initial.mass()
+    assert prepared.water.records == 4
+    assert initial_mass == pytest.approx(prepared.checks["transfer"]["mass_start"])
+    assert prepared.stations[0][0] == "MOUTH"
     result = shadow_transport.solve(*args, **kwargs)
     # An off-quarter warm restart is retained. Publication takes exact UTC quarters.
     np.testing.assert_equal(result.times, [300, 900])
@@ -121,6 +126,8 @@ def test_solver_samples_at_window_start_and_carries_load_from_the_river_head(tmp
     assert result.channel_ec[-1, 1] > 9
     assert result.checks["solver"]["in"] == pytest.approx(300 * (18 + 27 + 36))
     assert abs(result.checks["solver"]["unaccounted"]) < 1e-6
+    assert prepared.initial.mass() == initial_mass
+    np.testing.assert_allclose(prepared.initial.cb[0], [0.])
     run.qext_names = ["another inflow"]
     with pytest.raises(ValueError, match="order"):
         shadow_transport.solve(*args, **kwargs)

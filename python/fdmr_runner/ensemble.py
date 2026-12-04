@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import math
+import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 import numpy as np
-
 from fdmr_store import Value
 
 from . import ledger
@@ -150,11 +150,187 @@ def weather_manifest(members: tuple[int, ...], weather: dict) -> dict:
         if links:
             raise ValueError("deterministic weather cannot carry a member mapping")
         return {**weather, "meaning": "all river members share one documented weather condition"}
-    if mode != "joint" or not weather.get("linkage_reference"):
+    if (mode != "joint" or not weather.get("linkage_reference")
+            or weather.get("linkage_method") not in {"provider_member_mapping", "shared_meteorological_forcing"}
+            or not re.fullmatch(r"[0-9a-f]{64}", weather.get("linkage_sha256", ""))):
         raise ValueError("joint river and weather members require documented provider linkage")
-    if set(links) != set(members) or len(set(links.values())) != len(members) or not all(links.values()):
+    if not isinstance(links, Mapping):
+        raise TypeError("joint weather member mapping must be an object")
+    canonical = {}
+    weather_ids = set()
+    for key, value in links.items():
+        if not (type(key) is int or isinstance(key, str) and re.fullmatch(r"0|-?[1-9][0-9]*", key)):
+            raise ValueError("river member IDs must be integers or canonical decimal strings")
+        key = str(key)
+        if key in canonical:
+            raise ValueError("duplicate river member IDs after JSON key normalization")
+        if not (type(value) is int or isinstance(value, str) and value and value == value.strip()):
+            raise ValueError("weather member IDs must be integers or nonempty strings")
+        if str(value) in weather_ids:
+            raise ValueError("weather member IDs must be distinct, including numeric/string aliases")
+        canonical[key] = value
+        weather_ids.add(str(value))
+    if set(canonical) != {str(member) for member in members}:
         raise ValueError("joint weather linkage must identify exactly one distinct weather member per river member")
-    return {**weather, "meaning": "explicit weather member linkage supplied with provenance"}
+    return {**weather, "member_links": canonical, "meaning": "explicit weather member linkage supplied with provenance"}
+
+
+def _support(series: Series, start: int, end: int) -> dict:
+    required = range(start, end + 1, HOUR)
+    missing = [t for t in required if t not in series.values]
+    incomplete = [t for t in required if t in series.values and not _complete(series.values[t], series.members)]
+    first = min(missing + incomplete, default=None)
+    return {
+        "issue": series.issue, "available_at": series.available_at,
+        "native_start": min(series.values, default=None), "native_end": max(series.values, default=None),
+        "required_start": start, "required_end": end, "expected_rows": len(required),
+        "complete_rows": len(required) - len(missing) - len(incomplete),
+        "missing_rows": len(missing), "incomplete_member_rows": len(incomplete), "first_missing": first,
+        "contiguous_end": end if first is None else first - HOUR if first > start else None,
+        "complete": first is None,
+    }
+
+
+def _observation_match(times: np.ndarray, target: int, available_at: int) -> tuple[int | None, str | None]:
+    """Select the nearest reading first; an already-known nearest reading is ineligible."""
+    i = ledger._nearest(times, target)
+    if i is None:
+        return None, "missing_observation"
+    if times[i] <= available_at:
+        return i, "observation_at_or_before_availability"
+    return i, None
+
+
+def _outcome_support(series: Series, observations: Sequence[Value], available_at: int, end: int) -> dict:
+    issue = series.issue
+    times = np.array(sorted(v.t for v in observations
+                            if v.t <= end and v.value is not None and math.isfinite(v.value)),
+                     dtype=np.int64)
+    expected = list(range(issue + HOUR, end + 1, HOUR))
+    eligible = [t for t in expected if t > available_at]
+    matches = {t: _observation_match(times, t, available_at) for t in eligible}
+    observed = {t for t, (_, reason) in matches.items() if reason is None}
+    forecast = {t for t in expected if _complete(series.values.get(t, ()), series.members)}
+    matched = sorted(observed & forecast)
+    matched_set = set(matched)
+    day14 = [t for t in expected if issue + 13 * DAY < t <= issue + 14 * DAY]
+    return {"series_available_at": series.available_at, "availability_cutoff": available_at,
+            "expected_pairs": len(expected), "eligible_pairs": len(eligible), "pairs": len(matched),
+            "observed_targets": len(observed),
+            "missing_targets": [t for t in expected if t not in matched_set],
+            "ineligible_targets": [t for t in expected if t <= available_at],
+            "missing_observation_targets": [t for t, (_, reason) in matches.items() if reason == "missing_observation"],
+            "ineligible_observation_targets": [t for t, (_, reason) in matches.items()
+                                               if reason == "observation_at_or_before_availability"],
+            "missing_forecast_targets": [t for t in expected if t not in forecast],
+            "day14_expected": len(day14), "day14_pairs": sum(t in matched_set for t in day14),
+            "day14_eligible": sum(t > available_at for t in day14),
+            "day14_observed_targets": sum(t in observed for t in day14),
+            "complete": bool(expected) and len(matched) == len(expected),
+            "prospective_complete": bool(eligible) and len(matched) == len(eligible),
+            "observation_match_seconds": ledger.MATCH_S}
+
+
+def forecast_readiness(native: Mapping[str, Series], routed: Mapping[str, Series],
+                       observations: Mapping[str, Sequence[Value]], *, weather: dict | None = None,
+                       weather_forcing: Mapping[str, Series] | None = None,
+                       operations: Mapping[str, Series | None] | None = None,
+                       horizon_hours: int = 336) -> dict:
+    """Audit declared forcing and output support, separately from outcome coverage.
+
+    Callers must include every required operation and meteorological input;
+    an unavailable operation is represented by None. This checks coverage and
+    documented member linkage, not physical adequacy or calibrated skill.
+    Weather arrays use the river IDs only after the documented mapping.
+    """
+    if not isinstance(horizon_hours, int) or horizon_hours <= 0:
+        raise ValueError("forecast horizon must be a positive integer number of hours")
+    if native.keys() & routed.keys():
+        raise ValueError("native and routed forecast names overlap; use explicit scenario prefixes")
+    weather_forcing = weather_forcing or {}
+    operations = operations or {}
+    inputs = [*native.values(), *routed.values(), *weather_forcing.values(),
+              *(s for s in operations.values() if s is not None)]
+    issue, members = _common(inputs)
+    available_at = max(s.available_at for s in inputs)
+    end = issue + horizon_hours * HOUR
+    elapsed_end = available_at + horizon_hours * HOUR
+    # Support the final interpolation bracket when receipt is between source hours.
+    elapsed_grid_end = issue + ((elapsed_end - issue + HOUR - 1) // HOUR) * HOUR
+    reasons = []
+
+    def incomplete(code, name=None, detail=None):
+        reasons.append({"code": code, **({"input": name} if name is not None else {}),
+                        **({"detail": detail} if detail is not None else {})})
+
+    def coverage(collection, code, start):
+        result = {name: _support(s, start, end) for name, s in collection.items()}
+        if not result:
+            incomplete(code + "_missing")
+        for name, support in result.items():
+            if not support["complete"]:
+                incomplete(code + "_incomplete", name)
+        return result
+
+    if len(members) < 2:
+        incomplete("insufficient_ensemble_members", detail="At least two members are required; this does not establish calibration.")
+    native_support = coverage(native, "native_forcing", issue)
+    routed_support = coverage(routed, "routed_forecast", issue + HOUR)
+    weather_support = coverage(weather_forcing, "weather_forcing", issue)
+    operation_support = coverage({k: s for k, s in operations.items() if s is not None}, "operation_forcing", issue)
+    for name, series in operations.items():
+        if series is None:
+            operation_support[name] = {"complete": False, "status": "missing"}
+            incomplete("operation_forcing_missing", name)
+    weather_info = None
+    if weather is None:
+        incomplete("weather_linkage_unverified", detail="No meteorological member provenance supplied")
+    else:
+        try:
+            weather_info = weather_manifest(members, weather)
+        except (TypeError, ValueError) as exc:
+            incomplete("weather_linkage_unverified", detail=str(exc))
+        else:
+            if weather_info["mode"] != "joint":
+                incomplete("weather_not_joint")
+    nominal_reasons = list(reasons)
+    if available_at >= end:
+        nominal_reasons.append({"code": "available_after_horizon"})
+    elapsed_support = {}
+    for name, collection, start in (
+        ("native_forcing", native, issue), ("routed_forecast", routed, issue + HOUR),
+        ("weather_forcing", weather_forcing, issue),
+        ("operations", {k: s for k, s in operations.items() if s is not None}, issue),
+    ):
+        elapsed_support[name] = {key: _support(s, start, elapsed_grid_end) for key, s in collection.items()}
+        for key, support in elapsed_support[name].items():
+            if not support["complete"]:
+                incomplete(f"elapsed_{name}_incomplete", key)
+    forecasts = dict(native) | dict(routed)
+    outcomes = {name: _outcome_support(forecasts[name], observations.get(name, ()), available_at, end)
+                for name in sorted(forecasts)}
+    return {
+        "format": "fdmr-ensemble-readiness", "version": [2, 0],
+        "scope": "support of declared inputs and linkage; not physical validation or calibrated forecast skill",
+        "status": "incomplete" if reasons else "ready", "joint_forecast_ready": not reasons,
+        "nominal_forecast_ready": not nominal_reasons, "elapsed_forecast_ready": not reasons,
+        "forecast_readiness_basis": "requested duration after latest declared input availability",
+        "issue": issue, "available_at": available_at,
+        "requested_horizon_hours": horizon_hours, "nominal_requested_end": end,
+        "elapsed_requested_end": elapsed_end, "elapsed_required_grid_end": elapsed_grid_end,
+        "nominal_window_remaining_hours": (end - available_at) / HOUR, "members": members,
+        "member_count": len(members),
+        "native_forcing": native_support, "routed_forecast": routed_support,
+        "weather": weather_info, "weather_forcing": weather_support, "operations": operation_support,
+        "reasons": reasons, "nominal_reasons": nominal_reasons, "elapsed_support": elapsed_support,
+        "outcomes": outcomes, "outcome_availability_basis": "latest declared input availability",
+        "native_outcomes": {name: _outcome_support(s, observations.get(name, ()), s.available_at, end)
+                            for name, s in native.items()},
+        "verification_basis": "all nominal hourly targets; ineligible targets do not reduce the denominator",
+        "verification_ready": bool(outcomes) and all(o["complete"] for o in outcomes.values()),
+        "verification_reasons": [{"code": "outcomes_incomplete", "input": name}
+                                 for name, support in outcomes.items() if not support["complete"]],
+    }
 
 
 def scores(member_values: Sequence[float], observed: float, thresholds: Sequence[float]) -> dict:
@@ -224,12 +400,9 @@ def matched_scores(forecasts: Mapping[str, Series], observations: Iterable[Value
         if t <= available_at:
             excluded["target_at_or_before_availability"] += 1
             continue
-        i = ledger._nearest(mt, t)
-        if i is None:
-            excluded["missing_observation"] += 1
-            continue
-        if mt[i] <= available_at:
-            excluded["observation_at_or_before_availability"] += 1
+        i, exclusion = _observation_match(mt, t, available_at)
+        if exclusion is not None:
+            excluded[exclusion] += 1
             continue
         if not all(t in s.values for s in series):
             excluded["missing_forecast"] += 1

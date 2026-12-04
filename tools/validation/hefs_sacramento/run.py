@@ -14,9 +14,8 @@ from contextlib import closing
 from dataclasses import asdict
 from pathlib import Path
 
-import numpy as np
 import fdmr_py
-
+import numpy as np
 from fdmr_adapters import cnrfc, cnrfc_hefs
 from fdmr_adapters.units import iso_utc
 from fdmr_plugins.river_routing import centreline, fields, model
@@ -114,7 +113,8 @@ def _inputs(db: sqlite3.Connection, region, gauges, chainage, origin: int, end: 
 
 
 def _write_trajectories(path: Path, members, scenarios):
-    data = {"member_years": members}
+    data = {"member_ids": members, "member_identity_kind": "source-column-position",
+            "member_identity_version": [2, 0]}
     for mode, series in scenarios.items():
         for point, rows in series.items():
             times = sorted(rows.values)
@@ -166,6 +166,23 @@ def main(argv: list[str] | None = None) -> int:
     print(f"routing {len(members)} members through {len(common) - 1} nominal hours", flush=True)
     free = ensemble.route_river(length, inputs, probes, end)
     anchored = ensemble.route_river(length, inputs, probes, end, anchored=True)
+    weather = ensemble.weather_manifest(members, {"mode": "deterministic", "reference": "Shared condition. "
+                                                  "The river discharge equations do not use atmospheric forcing."})
+    routed = {f"{mode}:{site}": series for mode, scenario in (("free", free), ("anchored", anchored))
+              for site, series in scenario.items()}
+    outcome_inputs = observations | {f"{mode}:{site}": values for mode in ("free", "anchored")
+                                    for site, values in observations.items()}
+    readiness = ensemble.forecast_readiness(raw, routed, outcome_inputs, weather=weather,
+                                           operations={"keswick_release": None, "american_release": None})
+    readiness["member_identity"] = {g: a.forecast.member_identity for g, a in archives.items()}
+    readiness["code_sha256"] = _hash(Path(ensemble.__file__))
+    readiness["member_identity_code_sha256"] = _hash(Path(cnrfc_hefs.__file__))
+    readiness["availability_basis"] = args.availability
+    readiness["operation_assumptions"] = {
+        "keswick_release": "The replay holds the latest pre-origin observation; no 336-hour operation forcing supplied.",
+        "american_release": "No 336-hour regulated Folsom/Nimbus outflow supplied; Folsom inflow is not a substitute.",
+    }
+    readiness["routing_interpretation"] = "Downstream-conditioned reconstruction; not an independent causal forecast."
     sites = {}
     for site, values in raw.items():
         sites[site] = {
@@ -178,13 +195,12 @@ def main(argv: list[str] | None = None) -> int:
     locations = {g: str(a.directory.resolve()) for g, a in archives.items()}
     (args.output / "selected-archives.json").write_text(json.dumps(locations, indent=2), encoding="utf-8")
     result = {
-        "format": "fdmr-sacramento-hefs-experiment", "version": [1, 0],
+        "format": "fdmr-sacramento-hefs-experiment", "version": [2, 0],
         "issue": origin, "verification_end": end, "availability_basis": args.availability,
-        "weather": ensemble.weather_manifest(members, {"mode": "deterministic", "reference": "Shared condition. "
-                                                       "The river discharge equations do not use atmospheric forcing."}),
+        "weather": weather, "readiness": readiness,
         "archives": {
             g: asdict(a.receipt) | {"targets": len(a.forecast.targets), "native_end": a.forecast.targets[-1],
-                                   "point_ids": list(a.forecast.flows)}
+                                   "point_ids": list(a.forecast.flows), "member_identity": a.forecast.member_identity}
             for g, a in archives.items()
         },
         "routing": {
@@ -208,6 +224,7 @@ def main(argv: list[str] | None = None) -> int:
         "seconds": round(time.monotonic() - begin, 2), "sites": sites,
     }
     (args.output / "scores.json").write_text(json.dumps(result, allow_nan=False, separators=(",", ":")), encoding="utf-8")
+    (args.output / "readiness.json").write_text(json.dumps(readiness, allow_nan=False, indent=2), encoding="utf-8")
     print(f"wrote {args.output / 'scores.json'}", flush=True)
     return 0
 
