@@ -258,11 +258,14 @@ the README and execution receipt give the exact roles and constraints.
 
 ## Exact source of the three missing coastal seam edges
 
-The tracer's carried velocity also needs its own validation: Bay uses a
+The dissolved-dye carrier also needs its own validation: Bay uses a
 depth-mean current and coast uses the configured upper-100-m average (the
 full depth on shallower shelf water). The primary radar score uses a 2-m
 surface view, a different vertical observation operator. Its small improvement
 does not validate the depth-averaged tracer carrier or this offshore plume.
+At the sampled 55–80 m-deep join, both carriers are full-depth means, so the
+upper-100-m convention does not itself explain the measured jump there.
+Floating and sinking substances can use other vertical views.
 
 A read-only rebuild on the frozen WCOFS grid and published Bay geometry reproduces the gap. All 65 required Bay-to-coast edges survive Delaunay insertion, overlap screening and wet/short screening. The last screening leaves 2,241 triangles. `fdmr_plugins.roms.mesh.build` then applies `largest_piece` at line 161: it drops two disconnected triangles, removing exactly Bay edges [3705,7776], [7457,7463] and [7457,7776]. Final output has 2,239 triangles, 1,213 nodes and only 62 shared join edges. The following node remap silently removes the absent join nodes/edges rather than rejecting the incomplete seam.
 
