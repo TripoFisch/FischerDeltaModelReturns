@@ -1,0 +1,11 @@
+{
+  "declared_utc": "2026-12-05T08:01:54Z",
+  "declared_before_outcomes": true,
+  "authority": "Coordinator acceptance decision after initial E3 development feasibility, before temporal-resolution outcomes",
+  "cohort": "24 fresh cases: four fixed sites, phase0, pure advection, seed2027, control/E3, internal integration60/30/15s. Gate observation cadence remains300s in every case.",
+  "primary_numerical_screen": "For each declared supported occupancy/ever-exit/ever-return fraction, mean absolute30s-minus15s difference over all common hourly rows must be≤0.005 AND≤mean absolute60s-minus30s difference+1/4096.",
+  "fraction_metrics": ["current_outside_gate", "coast_current", "delta_current", "san_pablo_current", "san_pablo_ever", "suisun_carquinez_current", "suisun_carquinez_ever", "ever_exited", "ever_returned"],
+  "diagnostics": "Report maximum hourly differences,72h/168h/tail values, and first detected exit/return timing separately. Gross crossing and transfer counts are diagnostics, not normalized unique-particle fractions. Full mass and no-loss gates remain mandatory.",
+  "rationale": "Maximum hourly change alone is brittle for a point-release arrival shifted by a numerical timestep; it is retained visibly but not selected as the acceptance statistic. Fixed thresholds are engineering temporal-resolution criteria, not observation-calibrated accuracy.",
+  "observation_screen": "Reuse E1 screen on actual-mesh primary surface2m operator: no aggregate vectorRMSE increase in B4/B5; no>5%regional increase where24hours/24pairs support passes. All dates are exposed and labels are not fresh holdouts."
+}

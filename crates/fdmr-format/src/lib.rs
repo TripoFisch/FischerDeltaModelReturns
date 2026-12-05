@@ -1,5 +1,5 @@
 //! Reader and writer for field files (`.fdf`) in the published flow-field
-//! format, version 1. The format is described in `docs/format.md`.
+//! format, versions 1 and 2. The format is described in `docs/format.md`.
 //!
 //! A field file holds one reach for one day: a header, a descriptor per field,
 //! then each field as `steps x layers x elements` values, element index fastest.
@@ -8,8 +8,14 @@ use std::fmt;
 use std::io::{self, Read, Write};
 
 pub const MAGIC: &[u8; 4] = b"FDF1";
-pub const VERSION_MAJOR: u16 = 1;
+pub const VERSION_MAJOR: u16 = 2;
 pub const VERSION_MINOR: u16 = 0;
+pub const TRANSPORT_FIELDS: [&str; 4] = [
+    "transport_psi_hi",
+    "transport_psi_lo",
+    "transport_bubble_hi",
+    "transport_bubble_lo",
+];
 
 /// Quantised value that means "no value".
 pub const MISSING_I16: i16 = i16::MIN;
@@ -64,7 +70,7 @@ impl fmt::Display for FormatError {
             Self::NotAFieldFile => write!(f, "not a field file (bad magic)"),
             Self::UnsupportedVersion { major, minor } => write!(
                 f,
-                "field file version {major}.{minor} is not supported; this reader knows version {VERSION_MAJOR}"
+                "field file version {major}.{minor} is not supported; this reader knows versions 1 through {VERSION_MAJOR}"
             ),
             Self::Invalid(s) => write!(f, "invalid field file: {s}"),
         }
@@ -80,6 +86,9 @@ impl From<io::Error> for FormatError {
 }
 
 impl FieldFile {
+    fn has_transport(&self) -> bool {
+        self.fields.iter().any(|f| f.name.starts_with("transport_"))
+    }
     /// Number of values each field must hold.
     #[must_use]
     pub fn values_per_field(&self) -> usize {
@@ -126,6 +135,43 @@ impl FieldFile {
                 )));
             }
         }
+        if self.has_transport() {
+            if self.dims != 2
+                || self.layers != 1
+                || self.steps == 0
+                || self.step_s == 0
+                || self.fields.iter().any(|f| {
+                    f.name.starts_with("transport_") && !TRANSPORT_FIELDS.contains(&f.name.as_str())
+                })
+            {
+                return Err(FormatError::Invalid(
+                    "unknown or misaligned required transport representation".into(),
+                ));
+            }
+            for name in TRANSPORT_FIELDS {
+                let matches: Vec<_> = self.fields.iter().filter(|f| f.name == name).collect();
+                if matches.len() != 1
+                    || matches[0].unit != "m3/s"
+                    || matches[0].encoding != Encoding::F32
+                    || matches[0].values.iter().any(|v| !v.is_finite())
+                {
+                    return Err(FormatError::Invalid(
+                        "transport requires one complete finite F32 m3/s quartet".into(),
+                    ));
+                }
+            }
+            for (name, unit) in [("u", "m/s"), ("v", "m/s"), ("level", "m")] {
+                let matches: Vec<_> = self.fields.iter().filter(|f| f.name == name).collect();
+                if matches.len() != 1
+                    || matches[0].unit != unit
+                    || matches[0].values.iter().any(|v| !v.is_finite())
+                {
+                    return Err(FormatError::Invalid(
+                        "transport requires complete finite carrier fields in SI units".into(),
+                    ));
+                }
+            }
+        }
         Ok(())
     }
 
@@ -136,7 +182,14 @@ impl FieldFile {
     pub fn write_to<W: Write>(&self, w: &mut W) -> Result<(), FormatError> {
         self.check()?;
         w.write_all(MAGIC)?;
-        w.write_all(&VERSION_MAJOR.to_le_bytes())?;
+        // Preserve every legacy byte. A required transport correction changes
+        // the meaning of u/v, so old readers must refuse it rather than ignore it.
+        let major = if self.has_transport() {
+            VERSION_MAJOR
+        } else {
+            1
+        };
+        w.write_all(&major.to_le_bytes())?;
         w.write_all(&VERSION_MINOR.to_le_bytes())?;
         write_str(w, &self.reach)?;
         w.write_all(&[self.dims])?;
@@ -180,7 +233,7 @@ impl FieldFile {
     /// Read a file.
     ///
     /// # Errors
-    /// If the bytes are not a version 1 field file, or on an i/o error.
+    /// If the bytes are not a supported field file, or on an i/o error.
     pub fn read_from<R: Read>(r: &mut R) -> Result<Self, FormatError> {
         let mut magic = [0u8; 4];
         r.read_exact(&mut magic)?;
@@ -189,7 +242,7 @@ impl FieldFile {
         }
         let major = read_u16(r)?;
         let minor = read_u16(r)?;
-        if major != VERSION_MAJOR {
+        if !(1..=VERSION_MAJOR).contains(&major) {
             return Err(FormatError::UnsupportedVersion { major, minor });
         }
         let reach = read_str(r)?;
@@ -254,6 +307,12 @@ impl FieldFile {
             fields,
         };
         file.check()?;
+        if (major == 2) != file.has_transport() {
+            return Err(FormatError::Invalid(
+                "required transport fields must use major version 2, and version 2 must carry them"
+                    .into(),
+            ));
+        }
         Ok(file)
     }
 }
@@ -394,11 +453,63 @@ mod tests {
     fn unknown_major_version_is_refused() {
         let mut buf = Vec::new();
         sample(Encoding::F32).write_to(&mut buf).unwrap();
-        buf[4..6].copy_from_slice(&2u16.to_le_bytes());
+        buf[4..6].copy_from_slice(&3u16.to_le_bytes());
         match FieldFile::read_from(&mut buf.as_slice()) {
-            Err(FormatError::UnsupportedVersion { major: 2, .. }) => {}
+            Err(FormatError::UnsupportedVersion { major: 3, .. }) => {}
             other => panic!("expected a version error, got {other:?}"),
         }
+    }
+
+    #[test]
+    fn legacy_header_stays_v1_and_cannot_claim_required_transport() {
+        let mut buf = Vec::new();
+        sample(Encoding::F32).write_to(&mut buf).unwrap();
+        assert_eq!(&buf[..8], b"FDF1\x01\x00\x00\x00");
+        buf[4..6].copy_from_slice(&2u16.to_le_bytes());
+        assert!(matches!(
+            FieldFile::read_from(&mut buf.as_slice()),
+            Err(FormatError::Invalid(_))
+        ));
+    }
+
+    #[test]
+    fn required_transport_is_versioned_complete_and_uniquely_named() {
+        let field = |name: &str, unit: &str| Field {
+            name: name.into(),
+            unit: unit.into(),
+            encoding: Encoding::F32,
+            values: vec![0.0; 6],
+        };
+        let mut f = FieldFile {
+            reach: "coast".into(),
+            dims: 2,
+            elements: 3,
+            layers: 1,
+            steps: 2,
+            t0: 0,
+            step_s: 3600,
+            fields: vec![field("u", "m/s"), field("v", "m/s"), field("level", "m")],
+        };
+        f.fields
+            .extend(TRANSPORT_FIELDS.iter().map(|name| field(name, "m3/s")));
+        let mut buf = Vec::new();
+        f.write_to(&mut buf).unwrap();
+        assert_eq!(&buf[..8], b"FDF1\x02\x00\x00\x00");
+        assert_eq!(FieldFile::read_from(&mut buf.as_slice()).unwrap(), f);
+        buf[4..6].copy_from_slice(&1u16.to_le_bytes());
+        assert!(matches!(
+            FieldFile::read_from(&mut buf.as_slice()),
+            Err(FormatError::Invalid(_))
+        ));
+        let mut duplicate = f.clone();
+        duplicate.fields.push(f.fields[3].clone());
+        assert!(duplicate.write_to(&mut Vec::new()).is_err());
+        let mut incomplete = f.clone();
+        incomplete.fields.pop();
+        assert!(incomplete.write_to(&mut Vec::new()).is_err());
+        let mut quantized = f;
+        quantized.fields[3].encoding = Encoding::QuantisedI16;
+        assert!(quantized.write_to(&mut Vec::new()).is_err());
     }
 
     #[test]

@@ -1,0 +1,14 @@
+{
+  "id": "coastal-flux-e3-full-cohort",
+  "status": "frozen-before-full-cohort-outcomes",
+  "parent_plan_sha256": "c3fa93d4753a12c5b5ac8603023126c9bf43d17cc6ebca13dd46942d616930f8",
+  "selection": "Every one of337 frozen hourly knots and each .25,.5,.75 fraction of all336 consecutive intervals, including failed points. No outcome-based exclusion.",
+  "context": "The four-hour development probe was already examined. This whole-cohort extension changes no E3 physics, coefficients, reference depths, thresholds or source inputs. All source dates were exposed in E1; no independent forecast validation claim.",
+  "producer": "Solve337endpoint streamfunctions and336midpoints with the identical fixed linear operator. Store psi and bubble at each hour, lastbubble0. Emit decoded-hi/lo audit alongside float64.",
+  "temporal_operator": "Both F32 field endpoints widen to float64 before interpolation, as native. Quadratic streamfunction interpolation uses left interval bubble. No unsupported extrapolation.",
+  "acceptance": "Every parent-plan flux/speed/interior-gradient/tangential-jump gate at every knot and quarter fraction, before and after actual hi/lo coefficient decoding. Failed rows are retained; any failure blocks native candidate eligibility.",
+  "absolute_continuity": "Report dH/dt+div(Hu) separately. At interval interiors use the exact prescribed linear level slope; at knots use the right interval, except the final knot uses the left interval. E3 adds zero divergence and does not repair the baseline residual. The capped upper-water carrier is not the full-depth offshore WCOFS volume.",
+  "artifacts": {"coefficients.npz": "t int64[337], psi float64[337,node], bubble float64[337,node]; no velocity reprojection", "results.json": "all1345 declared point rows including failures and all-gates eligibility", "declaration.json": "plans, exact source/input/published-geometry hashes and operator amendments"},
+  "resources": {"cpu": 1, "memory_GiB": 2, "timeout_s": 300},
+  "deployment": false
+}

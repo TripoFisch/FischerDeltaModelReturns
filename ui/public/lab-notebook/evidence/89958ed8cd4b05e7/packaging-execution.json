@@ -1,0 +1,38 @@
+{
+  "mode": "rejected_diagnostic",
+  "promotion_forbidden": true,
+  "stages": [
+    {
+      "stage": "package",
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-public-i1-source/package_public.py",
+        "--root",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i",
+        "--radar",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i3-radar-scores",
+        "--out",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-public-i1-evidence"
+      ],
+      "exit_code": 0,
+      "wall_s": 50.578658455997356,
+      "cpu_s": 50.511642,
+      "log_sha256": "698b7b9428526d9a5beeac656eda8048391441d3fabbd444caa28280f7717e69"
+    },
+    {
+      "stage": "public_reproduction",
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-public-i1-source/reproduce_public.py",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-public-i1-evidence",
+        "--work",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-public-i1-reproduction"
+      ],
+      "exit_code": 0,
+      "wall_s": 10.180250730001717,
+      "cpu_s": 10.154097999999998,
+      "log_sha256": "caf26362c3a27e6de8a531dd8fe8f818cf2520596dc1250a099e466af210e201"
+    }
+  ],
+  "success": true
+}

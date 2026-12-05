@@ -1,0 +1,9 @@
+{
+  "declared_utc": "2026-12-05T07:59:03Z",
+  "status": "Declared before full E3 radar or dye outcomes; after initial four-hour physical feasibility became available",
+  "physical_observation_location": "Retain original radar physical xy reconstructed from frozen unrounded-series triangle/weights. Recompute containing triangles and barycentric weights on actual serialized geometry for ALL model branches. Do not shift observation points to retain old weights.",
+  "support": "Retain the old observation/time cohort wherever contained in actual serialized mesh. Report every lost cell/pair and wet-depth adjustment; candidate invalidity fails rather than removing data. Reconstruct old operator first and retain before/after control changes.",
+  "serialization": "Use rebuilt binding to write corrected FDFmajor2 with four complete F32 transport fields, causing old readers to reject it. Original uncorrected FDF bytes remain unchanged.",
+  "native_probe": "All2243 triangle centroids and own three vertices at hours0,0.25,0.5,0.75,72,72.25,72.5,72.75,168,168.25,168.5,168.75,335,335.25,335.5,335.75,336. Mean/surface/bed; exact F32 unchanged views supplied separately. Maximum absolute u/v/H oracle discrepancy≤1e−9.",
+  "reason": "The mathematical audit, source forcing, actual particle carrier and observation operator must use identical serialized geometry and F64 temporal interpolation. Old-geometry numerical score parity cannot justify moving an observation."
+}

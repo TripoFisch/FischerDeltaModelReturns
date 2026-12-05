@@ -1,0 +1,21 @@
+{
+  "command": [
+    "systemd-run",
+    "--unit=fdmr-coastal-e4-probe-i1",
+    "--property=Type=oneshot",
+    "--property=RemainAfterExit=yes",
+    "--property=Slice=fdmr-research-hour.slice",
+    "--property=CPUQuota=100%",
+    "--property=MemoryMax=2G",
+    "--property=MemorySwapMax=0",
+    "--property=TimeoutStartSec=300",
+    "--property=EnvironmentFile=/etc/fdmr-research.env",
+    "--property=WorkingDirectory=/srv/fdmr-compute/research/coastal-conservation-20261204i/e4-probe-i1/source",
+    "/home/fdmr/venv/bin/python",
+    "-m",
+    "tools.validation.coastal_flux_e4.probe",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/e4-probe-i1/results"
+  ],
+  "archive_sha256": "b7d1167d67db3179154d7e4393b445293f0da2b2b47467e5b444681d6ba73e00"
+}

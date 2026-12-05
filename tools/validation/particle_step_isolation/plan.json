@@ -1,0 +1,16 @@
+{
+  "id": "particle-step-isolation-20261205",
+  "declared_utc": "2026-12-05T08:27:47Z",
+  "status": "frozen-before-isolation-outcomes",
+  "question": "How much of the prior coupled timestep sensitivity persists when internal integration changes but Region exchange remains300 seconds?",
+  "known_context": "The prior24 coupled60/30/15-second cases failed some fraction screens in both control and rejected E3. Richmond's trajectory separates before its first handoff. These outcomes motivated this diagnostic; no independent holdout is claimed.",
+  "new_cases": {"sites": ["chipps", "richmond_deep"], "branch": "control", "internal_MAX_DT_s": [30,15], "Region_exchange_s": 300, "phase_h": 0, "seed": 2027, "parcels": 4096, "duration_h": 336, "count": 4},
+  "fixed": "Exact existing control specifications/geometry/fields, storage=true, network_dispersion=0, mesh_diffusivity=0, node_diffusivity=false, original300-second fate observation cadence and hourly saved rows. No candidate-current or production change.",
+  "intervention": "In isolated copies of native-i6 source, change only crates/fdmr-compute/src/lib.rs MAX_DT from60 to30 or15. The driver has no integration_step_s override, so Region keeps its300-second exchange loop. All other source bytes must match.",
+  "reuse": "Original full-run control60/300 for both sites; existing coupled60/60,30/30,15/15 controls. Verify specification equality after removing only integration_step_s, exact binary provenance and complete336-hour support.",
+  "comparisons": ["Internal60/30/15 at fixed exchange300.", "Exchange300 versus60/30/15 at the same effective internal step.", "All nine prior fraction curves, first hourly exits/returns, handed mass and Bay x quantiles; retain all directions of change."],
+  "gates": "Every case must retain all336 hourly rows, exact release/support and mass/handoff closure. Retain the prior0.5-percentage-point time-mean screen descriptively; this experiment does not select a production timestep or make an accuracy claim.",
+  "stochastic_limit": "Zero spatial diffusivity is not a fully deterministic model: network routing, pool exits and enabled mesh storage can still draw random values. Same seed is not pathwise coupling across different step sizes. Distribution and timing changes cannot automatically be called integration truncation error.",
+  "compute": {"maximum_concurrent_cases": 2, "aggregate_CPU": 2, "aggregate_memory_GiB": 6, "swap_GiB": 0, "timeout_s": 600, "cargo_jobs": 1, "compile_sequential": true},
+  "stopping": "Exactly four new cases. No further time steps, sites, source corrections or parameter changes without separate review. Preserve failed builds/runs and all negative evidence."
+}

@@ -1,0 +1,107 @@
+{
+  "source_archive_sha256": "1c6c1728b6534289ad336956621005c6c6d1b518b47365fa192b34bb5a07c777",
+  "mode": "rejected_diagnostic",
+  "promotion_forbidden": true,
+  "native_candidate_eligible": false,
+  "stages": [
+    {
+      "stage": "convergence_runs",
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-source/tools/validation/coastal_flux_e3_eval/run_replays.py",
+        "--specs",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-convergence-specs",
+        "--out",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-convergence-runs",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "wall_s": 257.27741582799354,
+      "cpu_s": 1178.993924,
+      "log_sha256": "a7a6d7c9c70d85f611c7367915f6b743e550d1e9fc13bd9d709aed309eb58a54",
+      "memory_peak_bytes": 577884160
+    },
+    {
+      "stage": "convergence_scores",
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-source/tools/validation/coastal_flux_e3_eval/score_convergence.py",
+        "--specs",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-convergence-specs",
+        "--runs",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-convergence-runs",
+        "--out",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-convergence-scores"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.3659231830097269,
+      "cpu_s": 0.33783299999992766,
+      "log_sha256": "348662dc4960228baf5e22350972091cc3ed703b44c6430135a774d8774fe1cf",
+      "memory_peak_bytes": 577884160
+    },
+    {
+      "stage": "paired_runs",
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-source/tools/validation/coastal_flux_e3_eval/run_replays.py",
+        "--specs",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-specs",
+        "--out",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-runs",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "wall_s": 556.330122927,
+      "cpu_s": 3260.5857879999994,
+      "log_sha256": "20b176f005824a6860e8e8e3987d8c12f2026fd01e6ee4a47894d8d7d3660379",
+      "memory_peak_bytes": 612999168
+    },
+    {
+      "stage": "paired_scores",
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-source/tools/validation/coastal_flux_e3_eval/score_replays.py",
+        "--specs",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-specs",
+        "--runs",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-runs",
+        "--old-controls",
+        "/srv/fdmr-compute/research/coastal-currents-20261204h/results/reused-controls-h3",
+        "--out",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-dye-scores"
+      ],
+      "exit_code": 0,
+      "wall_s": 1.9168827870016685,
+      "cpu_s": 1.8703470000005762,
+      "log_sha256": "70d2b605f01ecb32aa6a723622944ad52d323b43ed29e0a7c750dcdfd3b9acc5",
+      "memory_peak_bytes": 612999168
+    },
+    {
+      "stage": "radar_scores",
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-source/tools/validation/coastal_flux_e3_eval/score_radar.py",
+        "--fields",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-fields",
+        "--series",
+        "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/series.npz",
+        "--prior-pairs",
+        "/srv/fdmr-compute/research/coastal-currents-20261204h/results/radar-h2/coast-pairs.npz",
+        "--comparison-plan",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-source/tools/validation/coastal_currents/plan.json",
+        "--native-receipt",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-native-probe/receipt.json",
+        "--out",
+        "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-radar-scores"
+      ],
+      "exit_code": 0,
+      "wall_s": 42.210145097007626,
+      "cpu_s": 42.16518800000039,
+      "log_sha256": "e682d39fb562ca4b5cd0b04a795a31e59b1f347b9c697c4aaff97974ac7ed528",
+      "memory_peak_bytes": 1674027008
+    }
+  ],
+  "success": true
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "completed": true,
+  "passed": true,
+  "scope": "All1345 times, both coefficient precision modes; independent flux, absolute-continuity and engineering-gate checks. No new candidate, observation score or production action.",
+  "created_utc": "2026-12-05T08:07:39.982038+00:00",
+  "points": 1345,
+  "precision_panels": 2690,
+  "scalar_comparisons": 48421,
+  "maximum_absolute_scalar_difference": 2.561137080192566e-09,
+  "failures": [],
+  "gate_disagreements": [],
+  "candidate_eligible": false,
+  "maximum_independently_computed_residuals": {
+    "cell": 1.4551915228366852e-11,
+    "join": 8.003553375601768e-11,
+    "shore": 9.094947017729282e-13,
+    "internal": 1.8189894035458565e-11,
+    "global": 4.18367562815547e-11,
+    "stationarity_absolute": 1.3642420526593924e-11,
+    "stationarity_relative": 1.725983993511826e-16
+  },
+  "absolute_tolerance": 1e-06,
+  "relative_tolerance": 1e-11,
+  "source_hashes": {
+    "README.md": "7d02b853fc48e3f8a87cb39591b0b0366274e7c45b34dff2cbcf2c0e8cd66c8c",
+    "full_audit.py": "117b7e2935dd0fde03c1f1321d84d340c2d49c8ce3d7bc1d86bf7d4c5a47ec00",
+    "full_plan.json": "3ea7ebd2c115f60a3e2ed456559aeb9b791f62577f86107713e6350900af74f4",
+    "method.py": "9fff935bb8aef32c0fc95b2f6cb54a54c1100a0ce9dd39ee9711196bc13b47a8",
+    "plan.json": "c3fa93d4753a12c5b5ac8603023126c9bf43d17cc6ebca13dd46942d616930f8",
+    "probe.py": "68c4c1f8c7b87029b1ddb612c3867db0722712791933c6ab1f34ba4997d486fa",
+    "test_full_audit.py": "d5bf629d20c8fd7eaa1aaa4b9bbb081164470f54868ea54c1f445ed58235f44e",
+    "test_method.py": "f3cff5418dcca6ced1623e72eab95ce15652bedfd2ba0380679d4af07c612329"
+  },
+  "input_hashes": {
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/series.npz": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/branches/control/geometry/coast.json": "9a63412a938b98d2af39d0c123d761717e29942084f7961b39c97d3dd769a89d",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/branches/control/geometry/bay.json": "d1f129edcc89156c97da6b7adb027f7f223af2f7abd03277205867b693da294b",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/full-i1-results/coefficients.npz": "c0478c438aa48b4fb3ccc330c2c25a3069221731810d8bd6897bf17b9485f141",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/full-i1-results/results.json": "cc1ffc65e9184142ad94b83a4e6cb111261804bbd1519df7d0b6688ffc39fa02",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/full-i1-results/declaration.json": "5d9a9bce61fb63fac32f1f5572ba6867180d3dd2ed90976fe2d331d8ac8394c6"
+  },
+  "audit_source_sha256": "963d9b3eeff767a56968516ff6542cb6dc09715ca959875cf5dea0dd8fd72589",
+  "elapsed_s": 7.773478343005991,
+  "peak_rss_KiB": 347248,
+  "limitations": [
+    "Stationarity is a separate diagnostic; no outcome-derived acceptance threshold.",
+    "Native FDF byte decoding/point sampler parity belongs to the separate native audit.",
+    "This preserves baseline continuity errors and does not establish forecast skill."
+  ]
+}

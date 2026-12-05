@@ -306,6 +306,43 @@ A 2D reach is a triangular mesh, such as the Bay's (from NOAA's forecast, coarse
 
 Each day's `<day>.fdf` has one element per node, `u` and `v` (m/s, depth-averaged, east and north) and `level` (m), all linear within each triangle. A mesh's geometry may also carry `mouth` (issue #114): its `name` and `inside`, a string of one character per triangle, `1` for the triangles on the estuary's side of a line across the mouth (the region's `exchange.toml` [mouth]), `0` for the rest; a reader counts what is in the water inside and what has come in. And `shores` (issue #114): `edges`, land edges as node pairs, and `types`, each one's bank type (an id of `substances/banks.toml`), from the region's shoreline classes (NOAA's ESI, `banks.toml` [esi]); a floating parcel meeting one strands with its substance's share for that type. Land edges not listed are untyped: nothing strands there. And `storage` (issue #134): tidal marsh and flats beside the mesh that its triangles leave out, each unit `name` (its OpenStreetMap area and number), `node` (its mouth: the mesh node it fills and drains through), `reach_m` (the mesh's water about the mouth it draws from), `area_km2`, `prism_m3` (between mean lower low and mean higher high water) and its table, `levels` (m, on the mesh's own datum at its mouth) and `volumes` (m³ held at each). A reader holds a unit's water at the mesh's level at its mouth; a parcel within `reach_m` of it goes in at the rate the water does over a rising tide and comes back out at the mouth as it falls (`fdmr_math::tidal_storage`). The `mouth` may also carry `bays` (issue #197): `names`, the estuary's bays (exchange.toml [[bays]]), and `of`, one character per triangle, the number of its bay (`1` for the first) or `0` for none; a reader keeps the time each release spends in each (the residence and exposure times of `exchange.json`'s `timescales`). `<day>.quality.fdf` holds `temperature` (degC) and `salinity` (psu), depth-averaged, and `depth` (m): the water's depth, `depth_m` plus `level` (FVCOM's total depth; none below 0), listed in `bed_fields` as the Delta's is. `<day>.layers.fdf` (version 1.2, where the entry has `layered`) holds temperature and salinity in layers. The Bay's layers are the top, middle and bottom thirds of the depth, from NOAA's 20 even sigma layers; why that scheme is in `regions/sf-bay-delta/bay.toml` [layers], and how it compares with USGS's cruise profiles in `tools/validation/bay_layers`. A 2D reach's steps may differ from the other reaches' (the Bay's are hourly, as NOAA publishes them), and it may end sooner: its entry in `index.json` carries its own `time`.
 
+#### Compatible transport correction (experimental, field-file major 2)
+
+A corrected mesh day may additionally carry `transport_psi_hi`,
+`transport_psi_lo`, `transport_bubble_hi` and `transport_bubble_lo`, each a
+node-aligned, finite, unquantized F32 field in `m3/s`. All four are required on
+every day of that reach. Each hi/lo pair decodes as `float64(hi)+float64(lo)`.
+For fraction `a` of the interval beginning at a knot, the streamfunction is
+`psi=(1-a)*psi_left+a*psi_right+4*a*(1-a)*bubble_left`. The bubble belongs to
+the left knot, including intervals across adjacent day files. Missing
+intervals, overlapping knots and changing timestep lengths are refused.
+
+The actual particle velocity is the barycentric base `u,v` plus
+`(dpsi/dy,-dpsi/dx)/H`, where `H` is the same barycentric depth used by the
+particle engine. The rotated gradient is constant in each triangle and has
+continuous normal transport across internal edges. It must not be projected
+back to nodal velocities. The same correction applies to each current view;
+backward tracking reverses it with the base velocity. The Godin net-flow
+display filters base velocity, depth and transport coefficients separately;
+it is not the exact temporal mean of the full ratio `delta_q/H`. Physical dye
+parcels always use the instantaneous corrected field.
+
+This prototype requires fully wet finite carrier fields (`H >= 0.1 m` at
+every node); it does not define wetting/drying of the correction. A publisher
+must compute it from the exact serialized geometry and carrier values, audit
+cell, shoreline and interface fluxes, and keep an unchanged control. Zero
+added divergence preserves existing continuity residuals; it does not repair
+the source model's complete water budget. Edge-integrated matching also does
+not imply matching the full spatial normal-flow trace.
+
+These fields change the meaning of the carrier, so their file header **must
+use major version 2**. Older readers reject it instead of silently ignoring
+the correction. New readers accept legacy major 1 and corrected major 2,
+reject incomplete or duplicate required fields, and reject transport fields
+disguised as major 1. Files without the correction retain their original
+major-1 bytes. This representation is experimental; its availability in the
+reader is not a declaration that a coastal correction is promoted.
+
 ### Handoffs between reaches (version 1.1)
 
 `index.json` may list where parcels leaving one reach enter the next:
@@ -525,7 +562,7 @@ Little-endian throughout. A file holds one reach for one day.
 | Bytes | Type | Content |
 | --- | --- | --- |
 | 4 | bytes | magic `FDF1` |
-| 2 | u16 | major version (1) |
+| 2 | u16 | major version: 1 for legacy fields; 2 for the required compatible transport correction |
 | 2 | u16 | minor version (0) |
 | 2 | u16 | length of the reach id, then that many bytes of UTF-8 |
 | 1 | u8 | dimensions: 1, 2 or 3 |
@@ -575,4 +612,4 @@ The fields follow in descriptor order. Each field is `steps x layers x elements`
 | `net_velocity` | m/s | Velocity averaged over the tides, for the net-flow display |
 | `flow_up`, `flow_down` | m3/s | Flow at an element's upstream and downstream ends, positive downstream (1D networks, where flow changes along a channel with the tide) |
 
-A reader ignores fields it does not know, so new fields do not need a new major version. Anything that changes how existing bytes are read needs a new major version.
+A reader may ignore an unknown supplementary field. A field required to interpret the physical carrier cannot be treated as supplementary: the compatible transport correction uses binary major version 2 so older readers refuse it. Other changes to the meaning of existing bytes likewise require a new major version. This binary version is separate from the JSON publication index's version above.
