@@ -3,7 +3,7 @@
 // finds the land lower than the water beside a stretch over flood stage
 // (flood.json); the compute engine says which category each stretch is in,
 // and which land cells are lower than the water, at the moment shown. This
-// draws the shore of each stretch in its category's colour, the gauges, and
+// draws each mapped channel centre in its category's colour, the gauges, and
 // that land, labelled as what it is: land lower than the water, not a flood
 // forecast.
 
@@ -13,16 +13,16 @@ import { FLOOD_SHORE } from "./layers";
 import { restyling, whenLoaded } from "./map";
 import { paletteColour } from "./palette";
 
-/** A stretch element's bank on one side (-1 left, 1 right), as (lon, lat) points; null where it is not drawn. */
-export type BankLine = (element: number, side: -1 | 1) => [number, number][] | null;
+/** A mapped channel's flood-status guide, not a surveyed bank or flood edge. */
+export type ChannelLine = (element: number) => [number, number][] | null;
 
 const UNKNOWN = "#8a96a6";
 export const LAND = "#3d8fd1";
 const LAYERS = ["flood-land", "flood-banks", "flood-gauges"];
 const empty: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
-/** The shore's colour expression from each feature's category (its feature state). */
-const shoreColour = ["match", ["coalesce", ["feature-state", "c"], 0], -1, UNKNOWN, ...FLOOD_SHORE.flatMap((c, k) => [k, c]), UNKNOWN] as unknown as string;
+/** The channel guide's colour from each feature's category (its feature state). */
+const shoreColour = ["match", ["coalesce", ["feature-state", "c"], -1], -1, UNKNOWN, ...FLOOD_SHORE.flatMap((c, k) => [k, c]), UNKNOWN] as unknown as string;
 
 export class FloodLayer {
   private banks: GeoJSON.Feature[] = [];
@@ -51,7 +51,7 @@ export class FloodLayer {
       map.addSource("flood-banks", { type: "geojson", data: empty });
       map.addLayer({
         id: "flood-banks", type: "line", source: "flood-banks", layout: { visibility: "none", "line-cap": "round" },
-        paint: { "line-color": shoreColour, "line-width": ["interpolate", ["linear"], ["zoom"], 7, 1.5, 12, 4] },
+        paint: { "line-color": shoreColour, "line-width": ["interpolate", ["linear"], ["zoom"], 7, 1, 12, 1.75] },
       });
       map.addSource("flood-gauges", {
         type: "geojson",
@@ -83,16 +83,14 @@ export class FloodLayer {
     return this.file.gauges[i].measured?.category ?? -1;
   }
 
-  /** Add the banks of a reach's stretches, once its geometry is known. */
-  addReach(reach: string, bank: BankLine): void {
+  /** Add mapped channel guides once the geometry is known. */
+  addReach(reach: string, bank: ChannelLine): void {
     if (this.reaches.has(reach)) return;
     this.reaches.add(reach);
     this.file.stretches.forEach((s, i) => {
       if (s.reach !== reach) return;
-      for (const side of [-1, 1] as const) {
-        const line = bank(s.element, side);
-        if (line && line.length > 1) this.banks.push({ type: "Feature", id: i * 2 + (side > 0 ? 1 : 0), properties: {}, geometry: { type: "LineString", coordinates: line } });
-      }
+      const line = bank(s.element);
+      if (line && line.length > 1) this.banks.push({ type: "Feature", id: i, properties: {}, geometry: { type: "LineString", coordinates: line } });
     });
     this.flush();
   }
@@ -128,7 +126,7 @@ export class FloodLayer {
     const was = this.drawn;
     this.file.stretches.forEach((_, i) => {
       if (was && was[i] === cats[i]) return;
-      for (const id of [i * 2, i * 2 + 1]) this.map.setFeatureState({ source: "flood-banks", id }, { c: cats[i] });
+      this.map.setFeatureState({ source: "flood-banks", id: i }, { c: cats[i] });
     });
     this.file.gauges.forEach((_, i) => this.map.setFeatureState({ source: "flood-gauges", id: i }, { c: this.gaugeCategory(i, cats) }));
     this.drawn = Int8Array.from(cats);

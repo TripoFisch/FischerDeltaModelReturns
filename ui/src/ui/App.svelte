@@ -8,7 +8,7 @@
   import { BACK_SOURCE, BACK_WATER, isBoundary, junctionName, showBacktrace } from "./backtrace";
   import text from "../../../text/en.json";
   import type { Catchment, TimeScaleMaps, FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater, WhatIfAbout } from "../compute-interface/format";
-  import { Reach } from "./reach";
+  import { Reach, linePart } from "./reach";
   import { addMesh, addPoolWater, addUnmodelledWater, showCatchment, showTimeScales, type TimeScaleField, BASE, createMap, drawFrame, keepPopupsClear, setFlavor, widenView, type Flavor } from "./map";
   import { addSeabed, depthAt, MODEL_BED_COLOUR, restyleSeabed, seabedLegend, showSeabed, type DepthHere, type SeabedInfo, type SeabedPart } from "./seabed";
   import { addCharts, chartParts, restyleCharts, showCharts, type ChartCell, type ChartPart, type Charts } from "./charts";
@@ -16,7 +16,7 @@
   import { FLOOD_SHORE, legend } from "./layers";
   import { regionWord } from "./regionText";
   import { NetworkPlace, ownPart } from "./network";
-  import { FloodLayer, LAND as FLOOD_LAND, type BankLine } from "./flood";
+  import { FloodLayer, LAND as FLOOD_LAND, type ChannelLine } from "./flood";
   import { addOverlays, drawIsohaline, isohalineAt, showOverlay, STRUCTURE_COLOUR, type Overlays, type Station, type Structure } from "./overlays";
   import Version from "./Version.svelte";
   import WhatIfMenu from "./WhatIfMenu.svelte";
@@ -329,31 +329,24 @@
     const model = s.model_reach ? (key(`model_${s.model_reach}`) !== `model_${s.model_reach}` ? key(`model_${s.model_reach}`) : text.model_river) : text.station_no_model;
     return `<div class="station"><b>${esc(s.name)}</b> <span class="site">${esc(s.site)}</span><table>${rows.join("") || `<tr><td>${text.station_no_readings}</td></tr>`}</table><p>${text.station_measured}: ${esc(src)}. ${text.station_modelled}: ${esc(model)}.</p></div>`;
   }
-  // Flood stages (flood.json, #48): the shore by category, the gauges, the land lower than the water.
+  // Flood stages (flood.json, #48): channel guides by category, gauges and land lower than water.
   let floodFile = $state<FloodFile | null>(null);
   let floodLayer: FloodLayer | null = null;
   let showFlood = $state(true);
   let landNow = $state(0);
-  const banks = new globalThis.Map<string, BankLine>();
-  /** A reach's banks, for its stretches' shore colours: drawing only. */
-  function addBanks(id: string, bank: BankLine) {
+  const banks = new globalThis.Map<string, ChannelLine>();
+  /** A reach's mapped channel guides: drawing only, not surveyed banks. */
+  function addBanks(id: string, bank: ChannelLine) {
     banks.set(id, bank);
     floodLayer?.addReach(id, bank);
   }
-  const BANK_POINTS = 6;
-  const riverBank = (r: Reach): BankLine => (k, side) => {
-    const e = r.geometry.elements[k];
-    if (!e) return null;
-    const len = e.end_m - e.start_m;
-    return Array.from({ length: BANK_POINTS + 1 }, (_, j) => {
-      const x = e.start_m + len * Math.min(j / BANK_POINTS, 0.999);
-      return r.place(x, side, r.halfWidth(x));
-    });
-  };
-  const networkBank = (n: NetworkPlace): BankLine => (k, side) => {
+  // Keep every mapped bend. Offset samples of nominal channel width made
+  // invented banks that cut across land, crossed one another and missed bends.
+  const riverBank = (r: Reach): ChannelLine => (k) => linePart(r.geometry.lines[k] ?? []);
+  const networkBank = (n: NetworkPlace): ChannelLine => (k) => {
     if (n.hidden.has(k) || k >= n.channels) return null;
     const [a, b] = ownPart(n.cut.get(k));
-    return Array.from({ length: BANK_POINTS + 1 }, (_, j) => n.place(k, a + ((b - a) * j) / BANK_POINTS, side, n.halfWidth(k)));
+    return linePart(n.geometry.lines[k], a, b);
   };
   function loadLand() {
     const f = floodFile;

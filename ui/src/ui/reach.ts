@@ -7,10 +7,12 @@ import type { LineGeometry } from "../compute-interface/format";
 const M_PER_DEG_LAT = 111_195;
 
 export class Reach {
+  readonly geometry: LineGeometry;
   private starts: Float64Array;
   private cum: Float64Array[]; // cumulative length along each element's line, 0..1
 
-  constructor(readonly geometry: LineGeometry) {
+  constructor(geometry: LineGeometry) {
+    this.geometry = geometry;
     this.starts = Float64Array.from(geometry.elements.map((e) => e.start_m));
     this.cum = geometry.lines.map(cumulative);
   }
@@ -82,6 +84,17 @@ export function cumulative(line: [number, number][]): Float64Array {
   for (let i = 1; i < line.length; i++) c[i] = c[i - 1] + metres(line[i - 1], line[i]);
   const total = c[c.length - 1] || 1;
   return c.map((v) => v / total);
+}
+
+/** Clip a mapped centreline without discarding bends. A model's nominal width
+ * is not a surveyed bank: flood-status guides use this line without offsets. */
+export function linePart(line: [number, number][], from = 0, to = 1): [number, number][] | null {
+  if (line.length < 2 || line.some((p) => !p.every(Number.isFinite))) return null;
+  const a = Math.max(0, from), b = Math.min(1, to);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || a >= b) return null;
+  const c = cumulative(line);
+  if (c[c.length - 1] === 0) return null;
+  return [pointOnLine(line, c, a), ...line.filter((_, i) => c[i] > a && c[i] < b), pointOnLine(line, c, b)];
 }
 
 /** The point a fraction f along a line (with its cumulative lengths), nudged
