@@ -264,7 +264,7 @@
     },
     {
       "id": "20261204-river-measurement-audit",
-      "record_sha256": "a71bb23bd595d5533dae94805c457b4e2da5cb9f3b7543efb57ff68f4cf3b4af",
+      "record_sha256": "578be63e9bb98e48170ee50561bbcc884137b9472b867edd806195548d9e4a23",
       "evidence": [
         {
           "source": "tools/validation/river_measurement_audit/plan.json",
@@ -272,14 +272,39 @@
           "sha256": "fa788686582a8f77df7661141a0b5defe9db769d87eb5dae6f4e65b10ad61142"
         },
         {
-          "source": "tools/validation/river_measurement_audit/fetch.py",
-          "url": "evidence/7a96247c619f2165/fetch.py.txt",
-          "sha256": "7a96247c619f21654414121885b5e696b09bd410061b992f5b53c1cd30e3cdf0"
+          "source": "tools/validation/river_measurement_audit/RESULTS.md",
+          "url": "evidence/5eb7f48628c96b5b/RESULTS.md.txt",
+          "sha256": "5eb7f48628c96b5ba174d72e98dd2231211e4cc21edb0e56fdc44df7ae00d9de"
         },
         {
-          "source": "tools/validation/river_budget_attribution/README.md",
-          "url": "evidence/41db2b01d5ebb6f2/README.md.txt",
-          "sha256": "41db2b01d5ebb6f280544ee027f85b0b1da3cddec57edae3417be2abbcef7a9b"
+          "source": "tools/validation/river_measurement_audit/results_summary.json",
+          "url": "evidence/5e25aa46fa7ce6a1/results_summary.json",
+          "sha256": "5e25aa46fa7ce6a16f5a3323c8df5e0da75172f9d65b663b26a78181eeb806d7"
+        },
+        {
+          "source": "tools/validation/river_measurement_audit/source-audit.json",
+          "url": "evidence/a5f8598dd09f7c51/source-audit.json",
+          "sha256": "a5f8598dd09f7c51e80345348412129e7edfd61f072af4540ca360f7b2f15d88"
+        },
+        {
+          "source": "tools/validation/river_measurement_audit/source-evidence.tar.gz",
+          "url": "evidence/180df8133c3303fa/source-evidence.tar.gz",
+          "sha256": "180df8133c3303faa1f064114a89efcbc62394bfad51d067ea0fbec2ec21bd9d"
+        },
+        {
+          "source": "tools/validation/river_measurement_audit/README.md",
+          "url": "evidence/80a854ad57b21263/README.md.txt",
+          "sha256": "80a854ad57b21263fa1ad519e36f5a6dccc7f8dab7067153e56992cf2a7e8d9d"
+        },
+        {
+          "source": "tools/validation/river_measurement_audit/model.py",
+          "url": "evidence/c9dbea0ada85e9be/model.py.txt",
+          "sha256": "c9dbea0ada85e9beb842daf7c9be3fc7e6f93657d5a65b0fc0c99bf35c0283b3"
+        },
+        {
+          "source": "python/tests/test_river_measurement_audit.py",
+          "url": "evidence/a09ed7815ae1b88d/test_river_measurement_audit.py.txt",
+          "sha256": "a09ed7815ae1b88d37599803b8cf3650c2a05e352aad10be5e809c899b53925f"
         }
       ]
     },
@@ -558,22 +583,52 @@
     },
     {
       "id": "sacramento-storage-operations-followup-20261204",
-      "record_sha256": "9ae79851e6565e7c66830e8ee136be81d04a8e931df09fbd6792524800632b2c",
+      "record_sha256": "89e1e5f524faaa19fb7231eb93140712261d1c267f73deb91aabeae2e836bfeb",
       "evidence": [
         {
-          "source": "tools/validation/river_budget_attribution/README.md",
-          "url": "evidence/41db2b01d5ebb6f2/README.md.txt",
-          "sha256": "41db2b01d5ebb6f280544ee027f85b0b1da3cddec57edae3417be2abbcef7a9b"
+          "source": "tools/validation/sacramento_storage_operations/README.md",
+          "url": "evidence/7d11078a6b4e048a/README.md.txt",
+          "sha256": "7d11078a6b4e048a4772c976aecd9b8411c3ecaaf312640128402aef8ea1983e"
         },
         {
-          "source": "tools/validation/lateral_runoff/README.md",
-          "url": "evidence/81e144297f6ca6e2/README.md.txt",
-          "sha256": "81e144297f6ca6e2f5d5b1d483e6b3d02628fd8fa4a4b8e660081704ede50e99"
+          "source": "tools/validation/sacramento_storage_operations/plan.json",
+          "url": "evidence/13530f2335e4fb7a/plan.json",
+          "sha256": "13530f2335e4fb7aa1d4a64b187c9f11c5f5dd374396aae61cb21ba4f6bf2367"
         },
         {
-          "source": "tools/validation/river_storage/README.md",
-          "url": "evidence/784afcc61b3e82bb/README.md.txt",
-          "sha256": "784afcc61b3e82bbff34479de613618d244c75688fa0d646d27b247589b87ae2"
+          "source": "tools/validation/sacramento_storage_operations/freeze.json",
+          "url": "evidence/589b5b8b45b17721/freeze.json",
+          "sha256": "589b5b8b45b17721090d3c0d6cdc2be4aed94ce8ad1a8ed59d28f253bd05e9a3"
+        },
+        {
+          "source": "tools/validation/sacramento_storage_operations/results/20261204-summary.json",
+          "url": "evidence/2586dbda7d163962/20261204-summary.json",
+          "sha256": "2586dbda7d163962ae82a67b617e508e0d0a867bd1cb2e4269ab30ac1f9778d9"
+        },
+        {
+          "source": "tools/validation/sacramento_storage_operations/results/20261204-full-results.json.gz",
+          "url": "evidence/71866c050176c1aa/20261204-full-results.json.gz",
+          "sha256": "71866c050176c1aa53bd69be33c42159d4cfa83fa14ea2c1e3c88888c0b07e2c"
+        },
+        {
+          "source": "tools/validation/sacramento_storage_operations/results/receipt.json",
+          "url": "evidence/4d7768ffee797fec/receipt.json",
+          "sha256": "4d7768ffee797fecc78a8368ca7d301ddad34dd8005802bb0888593d3d374b05"
+        },
+        {
+          "source": "tools/validation/sacramento_storage_operations/source-audit.json",
+          "url": "evidence/60b7b74e8532940f/source-audit.json",
+          "sha256": "60b7b74e8532940f48d3035d19b10fc282c5bec792ef0f74742acb1e52684d26"
+        },
+        {
+          "source": "tools/validation/sacramento_storage_operations/source-evidence.tar.gz",
+          "url": "evidence/a60e74ac8d00085f/source-evidence.tar.gz",
+          "sha256": "a60e74ac8d00085f55d161fdfa45007f3b55a9807925a281c4bf5dc7a3fedafb"
+        },
+        {
+          "source": "tools/validation/river_measurement_audit/source-audit.json",
+          "url": "evidence/a5f8598dd09f7c51/source-audit.json",
+          "sha256": "a5f8598dd09f7c51e80345348412129e7edfd61f072af4540ca360f7b2f15d88"
         }
       ]
     },
@@ -724,17 +779,72 @@
     },
     {
       "id": "salinity-matched-reference",
-      "record_sha256": "dd8e39fff6b0b778ed37b77d8c9c6f02b94c725650e04038b68330d320794443",
+      "record_sha256": "beb6f428c884c318a810b9c78741f906045f94d504095b0d16dfc46b1ad79bb8",
       "evidence": [
+        {
+          "source": "tools/validation/salinity_matched_reference/RESULTS.md",
+          "url": "evidence/b81455eab4b96a1a/RESULTS.md.txt",
+          "sha256": "b81455eab4b96a1acc74b34ef1fedb3f327dbd83978e7fe68afbf3f222912044"
+        },
         {
           "source": "tools/validation/salinity_matched_reference/plan.json",
           "url": "evidence/f8431e201de7e400/plan.json",
           "sha256": "f8431e201de7e400577217f0ef404fa6fefd10d16d12967dd669db34e12ada86"
+        },
+        {
+          "source": "tools/validation/salinity_matched_reference/results.json",
+          "url": "evidence/94db35c2c066adc2/results.json",
+          "sha256": "94db35c2c066adc2e7ba082235c1f66be5b47b103da502ae350eee72101f57b2"
+        },
+        {
+          "source": "tools/validation/salinity_matched_reference/compatibility.json",
+          "url": "evidence/7b1280c7194f96a6/compatibility.json",
+          "sha256": "7b1280c7194f96a60f9767c0a83092013f5d7d6d109f7e33d1b9c3a81113ddf5"
+        },
+        {
+          "source": "tools/validation/salinity_matched_reference/primary-results.json",
+          "url": "evidence/5df977c6c30ff637/primary-results.json",
+          "sha256": "5df977c6c30ff63781a61b4b0d2cbb297f29fcdc6d3667458c00875c711c4a57"
+        },
+        {
+          "source": "tools/validation/salinity_matched_reference/processing-audit.json",
+          "url": "evidence/b71dab87b2ef27f6/processing-audit.json",
+          "sha256": "b71dab87b2ef27f62dc9fa79375c8f92e02808b742f3774bac6099b477f38dec"
+        },
+        {
+          "source": "tools/validation/salinity_matched_reference/geometry-audit.json",
+          "url": "evidence/be1d9f837fef8b09/geometry-audit.json",
+          "sha256": "be1d9f837fef8b09294fa26566e92b34091636432b13ae2158041915a294d652"
+        },
+        {
+          "source": "tools/validation/salinity_matched_reference/independent-audit.json",
+          "url": "evidence/faca9445f748653d/independent-audit.json",
+          "sha256": "faca9445f748653d7f2f6ece3ff22b36d86a0d87d4550c8cf0f9cede09d2f77c"
+        },
+        {
+          "source": "tools/validation/salinity_matched_reference/receipt.json",
+          "url": "evidence/5223611d778bed6b/receipt.json",
+          "sha256": "5223611d778bed6b8f15779db663b4f9c3efd2d5c0ecf7debd4857f1321a2ba1"
+        },
+        {
+          "source": "tools/validation/salinity_matched_reference/matched-evidence.tar.gz",
+          "url": "evidence/b8af170a35687149/matched-evidence.tar.gz",
+          "sha256": "b8af170a356871491c1a32869fed6d70240c8eabc2262ed41785266198a8253c"
+        },
+        {
+          "source": "tools/validation/salinity_matched_reference/evidence-manifest.json",
+          "url": "evidence/ca2e06f1ebdfcd9a/evidence-manifest.json",
+          "sha256": "ca2e06f1ebdfcd9a5bb3b80f5deedfe52684233a71a93113fe271cf397481061"
+        },
+        {
+          "source": "tools/validation/salinity_matched_reference/README.md",
+          "url": "evidence/a90142181084f2f9/README.md.txt",
+          "sha256": "a90142181084f2f9e4f700c9d1352b5ab07fc77288263148374bda7dc9abe33c"
         }
       ]
     }
   ],
-  "coverage_sha256": "3a39dbff82a634f25677fe40b6e4dbafb522c03782955c9f3dc57af855cd62b4",
+  "coverage_sha256": "61418246acd47ec2be782ad3f4263b8317c191b68f01f47006a6fa4e48c8e3ca",
   "files": {
     "2026-12-03-bay-current-repair.html": "e35f46a7b78cc0409ac39402c0dc3e9eec4a91ece0b7e572d7407886ba9f1d4f",
     "2026-12-03-hefs-river-ensemble.html": "e0f6468f3b60813856ab86c67ed15481bc5f9f6d516d668742294e442b71044b",
@@ -747,11 +857,11 @@
     "20261204-land-state-restart.html": "6b664b8733a65332968eed9b25b60656cfeb69e0a59b006bbd10470e2bd274da",
     "20261204-material-phase-joins.html": "22fd5cd96b498a15a116c15992e3515eff1b70cd63b6330ff00f85495abeb9fe",
     "20261204-river-gap-state-uncertainty.html": "a3de564a5bb64a785bafaac04b1b8782f3f394c29d57343e8d924548b79b13f0",
-    "20261204-river-measurement-audit.html": "6afef66c1b4b90fe8f389aa3837e6b91b6f5828445c5aad9ccaa0367d74d78c4",
+    "20261204-river-measurement-audit.html": "58fd0ceeeac0c769b63730886f6ee1dd15340461230241c70440d1976ee949e7",
     "20261204-river-source-gap-audit.html": "22651c7058caddec690b97ca8db942e3b048e94ed1879812f0b4d1ee9178d7aa",
     "20261204-upper-support-screen.html": "e3c46db69d2207763681214a8b8d54669749711988e7018a41bb6633b57388cf",
-    "coverage.html": "f6854b2b1803553a99a7bacfcdf7d38a75bb4c8b5551777ab1e3534c3b0cd695",
-    "coverage.json": "3a39dbff82a634f25677fe40b6e4dbafb522c03782955c9f3dc57af855cd62b4",
+    "coverage.html": "dd4f88ca658748bce50f55f1338ddbc4f90a8c66b9c73b208d4c98e0f548562f",
+    "coverage.json": "61418246acd47ec2be782ad3f4263b8317c191b68f01f47006a6fa4e48c8e3ca",
     "evidence/0233991da570238f/primary.json": "0233991da570238f9d2c968c9c2af204c299fa5ba003887a77a26faaf7e8d7f1",
     "evidence/06359d182d2cbdcf/topology-audit.json": "06359d182d2cbdcf485916ca09a10e63365bb19f393d11d2acd6f8db9ca20faa",
     "evidence/097a6a720c560c44/README.md.txt": "097a6a720c560c445b5787351e42225c6aac2cd642f3e642a5f74b4403ceb8cc",
@@ -761,13 +871,16 @@
     "evidence/10123f0e6e233cb4/README.md.txt": "10123f0e6e233cb45a2b1c8f5d4bae7492e3a9a40d8923819a948311c4c893d9",
     "evidence/10542c01405cc75a/README.md.txt": "10542c01405cc75af4a05ecdeac47fe47658690773bd6a8280344a20339fa8cc",
     "evidence/1207d2b376655ce2/RESULTS.md.txt": "1207d2b376655ce2a99f2ce5e1267d78aba0bd95ade45c7c28a036a9945e4c79",
+    "evidence/13530f2335e4fb7a/plan.json": "13530f2335e4fb7aa1d4a64b187c9f11c5f5dd374396aae61cb21ba4f6bf2367",
     "evidence/14be8cd059797494/README.md.txt": "14be8cd059797494a6d50b408b73799b2cd696b3dec1e1af501526355f95a08d",
     "evidence/15b309a53ad529e0/README.md.txt": "15b309a53ad529e04d302c44305da6f415ba2320e0480b913e796af3c0f173e9",
     "evidence/167c98855edf1323/README.md.txt": "167c98855edf1323e4bb36dcb41fdb36df12fbdff2273f242601e35820b12046",
+    "evidence/180df8133c3303fa/source-evidence.tar.gz": "180df8133c3303faa1f064114a89efcbc62394bfad51d067ea0fbec2ec21bd9d",
     "evidence/1915cd709dd0dc1e/consistent_independent_review.json": "1915cd709dd0dc1e0ce60f2ef0cb35a35f8d577e07d141aaa902fd5061485a5d",
     "evidence/1bc07f2fccce588b/persistent_robustness_plan.json": "1bc07f2fccce588bc71aa38423b943da726d3692ab408147c7e77b2407cdf107",
     "evidence/1c0d8a9362ba4389/consistent_initialization.md.txt": "1c0d8a9362ba4389d1a018dee42b6c2e2bc406fddf1c7589006fe1b67601ae4a",
     "evidence/1fa37dcb774c8849/persistent_plan.json": "1fa37dcb774c884931571d0252869cef8c51598538bf7102c54424f19eaa81bb",
+    "evidence/2586dbda7d163962/20261204-summary.json": "2586dbda7d163962ae82a67b617e508e0d0a867bd1cb2e4269ab30ac1f9778d9",
     "evidence/2945d3acfd29a346/storm-followup-results.json": "2945d3acfd29a346f9fe2a254eac1db2ea167eacdca2d8da711ce4dbc8b4d31b",
     "evidence/2a61aa37ad8e1414/plan.json": "2a61aa37ad8e141407feb50e88a1621b8431719f44b10cc47b93bb2a3a01c09d",
     "evidence/2cb04f43ca30af51/20261204-results.json": "2cb04f43ca30af513b3fbc60cf0e986c758463909c532179c480306931ce3257",
@@ -783,27 +896,36 @@
     "evidence/4be23cedc3ffd9ef/transport_followup_receipt.json": "4be23cedc3ffd9eff24c3aa9278723969967d9ecead61bb60d2b0050e14d61c8",
     "evidence/4c25e0d1fb2207ab/results_summary.json": "4c25e0d1fb2207abe4e73930914e82799ba0be09713b5ebb7e4df4c6bce90e47",
     "evidence/4cf9815995c8e172/coverage-audit-correction.json": "4cf9815995c8e172650087ac05554ab21119af91b61ff6b066b1c7e422cfecd9",
+    "evidence/4d7768ffee797fec/receipt.json": "4d7768ffee797fecc78a8368ca7d301ddad34dd8005802bb0888593d3d374b05",
     "evidence/4f67ef642a88982b/plan.toml.txt": "4f67ef642a88982b4e8c674d6807414715dab323803f359216e458b45822ebe8",
     "evidence/4f8566f5a42cb348/bypass.py.txt": "4f8566f5a42cb348f6b5e139a0ebb82be2c5bb9ad2f168096a27626b5f700297",
     "evidence/4f8ed1e7a9dcaeb1/upper_selection_summary.json": "4f8ed1e7a9dcaeb1432c84acd8d91b031df3036e9d83c0c0433f842b4d6ca82f",
+    "evidence/5223611d778bed6b/receipt.json": "5223611d778bed6b8f15779db663b4f9c3efd2d5c0ecf7debd4857f1321a2ba1",
     "evidence/530cbeec82b071f8/README.md.txt": "530cbeec82b071f8c478c2be2ebd6229c67e2e2df2543997af815cf56a8fe2f9",
     "evidence/54515c600d585dfb/sources.tar.gz": "54515c600d585dfb4693b54da406463838709f1633df47629cdf80d3e1525320",
     "evidence/5565958c94ab4e2a/retrospective-results.json": "5565958c94ab4e2ac231b6581c3c5f1ba13646ed7abd172247507061dc28c547",
+    "evidence/589b5b8b45b17721/freeze.json": "589b5b8b45b17721090d3c0d6cdc2be4aed94ce8ad1a8ed59d28f253bd05e9a3",
     "evidence/5983053da49962dd/input-manifest.json": "5983053da49962dd2525742783f30505a637974f41bcaacb1ccfd8f9f55919c8",
     "evidence/5a52a7d3453e980d/20261204-storage.json": "5a52a7d3453e980d9b20633b38b9fc2edac95312b1f2f2286c2410e84e9bff05",
     "evidence/5c7485dcb39ea263/independent-ode-review.json": "5c7485dcb39ea26312eba7c4fd18cd0d8858391318d52b5ac0831c4b67de393f",
+    "evidence/5df977c6c30ff637/primary-results.json": "5df977c6c30ff63781a61b4b0d2cbb297f29fcdc6d3667458c00875c711c4a57",
+    "evidence/5e25aa46fa7ce6a1/results_summary.json": "5e25aa46fa7ce6a16f5a3323c8df5e0da75172f9d65b663b26a78181eeb806d7",
+    "evidence/5eb7f48628c96b5b/RESULTS.md.txt": "5eb7f48628c96b5ba174d72e98dd2231211e4cc21edb0e56fdc44df7ae00d9de",
     "evidence/5f3bbabbc7f641c3/plan.json": "5f3bbabbc7f641c313835957a57d5e79b0bb79cae27aea3a53fe5fe44ea5bdc1",
     "evidence/5fa70ab2f7339f61/RESULTS.md.txt": "5fa70ab2f7339f61cb91188f9cb823a08421361e35fc293a6300addaebcb13ff",
+    "evidence/60b7b74e8532940f/source-audit.json": "60b7b74e8532940f48d3035d19b10fc282c5bec792ef0f74742acb1e52684d26",
     "evidence/6214478eaf63e324/20261204-diagnostics.json": "6214478eaf63e324075d104ef057c321d7cea307d5ddf18a6fb7b5a0c60adf9d",
     "evidence/67e90699cde3d269/analysis.json": "67e90699cde3d2699b99bf71d8baaf0abb3ea98b7354d43d25cc66308d35232f",
     "evidence/6957b8c776001204/receipt.json": "6957b8c77600120488ccfda72b908fe03d405161a1b9a369606bf68a1e992913",
+    "evidence/71866c050176c1aa/20261204-full-results.json.gz": "71866c050176c1aa53bd69be33c42159d4cfa83fa14ea2c1e3c88888c0b07e2c",
     "evidence/719675147d88733f/PERSISTENT_CURVES.md.txt": "719675147d88733fcaa163a92fefb41bfd76192a06e84e11aa1014b5843e86c6",
     "evidence/77fc62a7b1e3e702/upper_plan.json": "77fc62a7b1e3e7020037956d112dd0fb636918af4dafe6b6a0b75661a6372596",
-    "evidence/784afcc61b3e82bb/README.md.txt": "784afcc61b3e82bbff34479de613618d244c75688fa0d646d27b247589b87ae2",
-    "evidence/7a96247c619f2165/fetch.py.txt": "7a96247c619f21654414121885b5e696b09bd410061b992f5b53c1cd30e3cdf0",
+    "evidence/7b1280c7194f96a6/compatibility.json": "7b1280c7194f96a60f9767c0a83092013f5d7d6d109f7e33d1b9c3a81113ddf5",
     "evidence/7c495016ae91a8f1/antecedent-results.json": "7c495016ae91a8f19434724e13d9086005fad045c4932a3234c46c92f28e03b1",
+    "evidence/7d11078a6b4e048a/README.md.txt": "7d11078a6b4e048a4772c976aecd9b8411c3ecaaf312640128402aef8ea1983e",
     "evidence/7fb73688f6adc8a8/plan.json": "7fb73688f6adc8a8f035839db588e966065ddf7ae93db2c4774a009de27b9c62",
     "evidence/808e76ad6ef3d2f8/plan.json": "808e76ad6ef3d2f8ba40bec05683bc4d7fa1b165277a092e852c9ef658ecd0de",
+    "evidence/80a854ad57b21263/README.md.txt": "80a854ad57b21263fa1ad519e36f5a6dccc7f8dab7067153e56992cf2a7e8d9d",
     "evidence/811dde6479dc6cd0/mrms.py.txt": "811dde6479dc6cd078bb27a649e76486d09e63bc9ef2bd63b898f876f80c8124",
     "evidence/81c269f0e2e7b0e0/nws_precip.py.txt": "81c269f0e2e7b0e0e5d9dbb79a181809bb9cf87003450e3749ea78b084dce2be",
     "evidence/81e144297f6ca6e2/README.md.txt": "81e144297f6ca6e2f5d5b1d483e6b3d02628fd8fa4a4b8e660081704ede50e99",
@@ -821,20 +943,31 @@
     "evidence/90d4d0d61edaa9c2/receipt.json": "90d4d0d61edaa9c242a4e454cbda7a449772f770db880a5d19e1ab5fd6dbe899",
     "evidence/9180e84f160ff52f/primary.json": "9180e84f160ff52f7f9f22998e58c06398766c1f64bc7044169d2c2349bf2c95",
     "evidence/92d660074b72befe/consistent_receipt.json": "92d660074b72befe87e74bc4bd9c72fbfaba5cf0d30989e4e9b7b9ac66314086",
+    "evidence/94db35c2c066adc2/results.json": "94db35c2c066adc2e7ba082235c1f66be5b47b103da502ae350eee72101f57b2",
+    "evidence/a09ed7815ae1b88d/test_river_measurement_audit.py.txt": "a09ed7815ae1b88d37599803b8cf3650c2a05e352aad10be5e809c899b53925f",
     "evidence/a0a1ce108070c2a2/land-restart.md.txt": "a0a1ce108070c2a240a5ce8fc4c46fcf6afe6e2316cbe3d186f161cefc92a7ab",
     "evidence/a5d784f44803e04a/independent-review.json": "a5d784f44803e04a3e07ef58e829c7ad9461bdd5e52c162851ed11bb2646c56a",
+    "evidence/a5f8598dd09f7c51/source-audit.json": "a5f8598dd09f7c51e80345348412129e7edfd61f072af4540ca360f7b2f15d88",
+    "evidence/a60e74ac8d00085f/source-evidence.tar.gz": "a60e74ac8d00085f55d161fdfa45007f3b55a9807925a281c4bf5dc7a3fedafb",
+    "evidence/a90142181084f2f9/README.md.txt": "a90142181084f2f9e4f700c9d1352b5ab07fc77288263148374bda7dc9abe33c",
     "evidence/aa9d7ff7d46b9f21/transport_followup_results.json": "aa9d7ff7d46b9f2111708308c48e9abcdee2a3142b226710e07339c0f9191336",
     "evidence/aacd1c225c445f14/consistent_plan.json": "aacd1c225c445f14365bd5b08445e05bfc7d50b521d7bc1b85c85dc8207db028",
     "evidence/b02609eba0f58766/antecedent-plan.json": "b02609eba0f58766f3640e65e4b651434776036f0b2684215d57c85cb26ebd05",
     "evidence/b3b9f2a184814398/README.md.txt": "b3b9f2a1848143985312abca701b4ed5b71caafe6a0bc6b0f56fa4ef101b5edf",
     "evidence/b6c5090437cf85a2/freeze.json": "b6c5090437cf85a27bc41364682da747c8a0b2fff60cdb2ff0f3bb3ec5464758",
+    "evidence/b71dab87b2ef27f6/processing-audit.json": "b71dab87b2ef27f62dc9fa79375c8f92e02808b742f3774bac6099b477f38dec",
+    "evidence/b81455eab4b96a1a/RESULTS.md.txt": "b81455eab4b96a1acc74b34ef1fedb3f327dbd83978e7fe68afbf3f222912044",
     "evidence/b82f3c6eaf484cb2/results.json": "b82f3c6eaf484cb2f6574e41e50783e395bfe01c58b9343b7845ef0001d22b46",
+    "evidence/b8af170a35687149/matched-evidence.tar.gz": "b8af170a356871491c1a32869fed6d70240c8eabc2262ed41785266198a8253c",
     "evidence/bc09757823260011/README.md.txt": "bc097578232600112e227f70012ca6cef6130fbb36c7096e92d46e2a78462e84",
     "evidence/bc5d2ac989aea4b0/rain-input-ablation.md.txt": "bc5d2ac989aea4b074caabe41966388359b4611a7b47e60fe1603a76db5c4fbb",
     "evidence/bdcb6e0c9248dbbe/receipt.json": "bdcb6e0c9248dbbe5b91745c36c0942acc53e53274b11ef70533760f4c0a5eb8",
+    "evidence/be1d9f837fef8b09/geometry-audit.json": "be1d9f837fef8b09294fa26566e92b34091636432b13ae2158041915a294d652",
     "evidence/c1f16411e83c55e7/clock-correction.json": "c1f16411e83c55e7bc936eb8f44df26738596d4c9d9502da8a24c5f4034d3b19",
     "evidence/c9c90b400139c3fe/plan.json": "c9c90b400139c3fef9cab253aade3866119f9c481984195f38d46ecad3968180",
+    "evidence/c9dbea0ada85e9be/model.py.txt": "c9dbea0ada85e9beb842daf7c9be3fc7e6f93657d5a65b0fc0c99bf35c0283b3",
     "evidence/c9eba8fcf019ebc2/interval_state.py.txt": "c9eba8fcf019ebc2dc6a42a09270f588315bbe97fe039a7f4108b0cceb53f360",
+    "evidence/ca2e06f1ebdfcd9a/evidence-manifest.json": "ca2e06f1ebdfcd9a5bb3b80f5deedfe52684233a71a93113fe271cf397481061",
     "evidence/cced7e7d58bf4ee3/receipt.json": "cced7e7d58bf4ee316dc474afed4a79deb834ab10844f33783fd784aa2c6ec05",
     "evidence/cd5771aa66b76153/conditional-event-results.json": "cd5771aa66b7615346debbfe4ccfe6aabddf280dc412bb05653bd2268b9fed3c",
     "evidence/cd73648a522202d7/receipt.json": "cd73648a522202d71e903b544b95cc2c1a9f52e496061f905b78775a02e3e0c5",
@@ -856,9 +989,10 @@
     "evidence/f8431e201de7e400/plan.json": "f8431e201de7e400577217f0ef404fa6fefd10d16d12967dd669db34e12ada86",
     "evidence/f84d7c90debb807d/interface-restart-river-results.md.txt": "f84d7c90debb807d8f2a092d2ce94dd1aaacf89e5d9cf6164e25450a416eef26",
     "evidence/fa788686582a8f77/plan.json": "fa788686582a8f77df7661141a0b5defe9db769d87eb5dae6f4e65b10ad61142",
+    "evidence/faca9445f748653d/independent-audit.json": "faca9445f748653d7f2f6ece3ff22b36d86a0d87d4550c8cf0f9cede09d2f77c",
     "evidence/fdbec612b140a0f9/20261204-summary.json": "fdbec612b140a0f9e994f03e15220f28351acae0a3536379cd14f4e182410b49",
     "evidence/fed01bd23263b385/test_river_attribution_diagnostics.py.txt": "fed01bd23263b385c2d2748d5767716a68bc0b6682eacb0933b08d11363fd7f9",
-    "index.html": "a677762f74bc824c636d4db9a507205b2b510a6c821059f9a844c90133f903dd",
+    "index.html": "9a9be16f59c74b0ec2d0fca9b665c90a37271a7bec75d02a6aafef1b174f5f17",
     "notebook.css": "f75bebb7408675ed780f16181888f4bf07c35889bb09c062b164270e180e2ae2",
     "palette.css": "030d352429cfc7d527c9bc07d591d7b5a10cccd3d2bba669bbc92b8301b1c334",
     "records/2026-12-03-bay-current-repair.json": "16ee7cb37650587df4b8cdbd136a86170b03f188cc722691ca8ea573d1073e6b",
@@ -872,7 +1006,7 @@
     "records/20261204-land-state-restart.json": "ea5f3701aed6c792995af68bca532e667581456d1f5166c82ba189ecea101460",
     "records/20261204-material-phase-joins.json": "416c70bdbf5e35b032267861cddad779a30e24859e4314df2356c1ac34152c2f",
     "records/20261204-river-gap-state-uncertainty.json": "a17c5a35605c1292b5ab260b484d8eb61e2d31223b4ec1410818402fc01fff2e",
-    "records/20261204-river-measurement-audit.json": "a71bb23bd595d5533dae94805c457b4e2da5cb9f3b7543efb57ff68f4cf3b4af",
+    "records/20261204-river-measurement-audit.json": "578be63e9bb98e48170ee50561bbcc884137b9472b867edd806195548d9e4a23",
     "records/20261204-river-source-gap-audit.json": "6cb4f4f2a58c670d91e473d7a99e8fcbe72fbfa73937ffb5c9ff352ea6bce62c",
     "records/20261204-upper-support-screen.json": "954cc487bc551e63b030e573652b2e4b87956379cfa6ddf8d74d10231514fe44",
     "records/runoff-continuous-operations-20261204.json": "34fb4c577eeab449d011293cb62a599ba9562f3c49d1a43bdea71525ee776b22",
@@ -881,25 +1015,25 @@
     "records/sacramento-boundary-attribution-20261204.json": "fbeb5897c57e95ea96295e3e582c4fc39f823b676dda899dc3c09cd7e3d0636e",
     "records/sacramento-lateral-rainfall-20261204.json": "6794839124c087a89e109cc255551a42e0da231ba4bda247419435e8ebc4a8df",
     "records/sacramento-storage-combination-20261204.json": "8e9c88c9e8b9d11bfe868cb7d058a7843d6ae61b28e4c4d0a75eeb8bac5f87f5",
-    "records/sacramento-storage-operations-followup-20261204.json": "9ae79851e6565e7c66830e8ee136be81d04a8e931df09fbd6792524800632b2c",
+    "records/sacramento-storage-operations-followup-20261204.json": "89e1e5f524faaa19fb7231eb93140712261d1c267f73deb91aabeae2e836bfeb",
     "records/salinity-boundary-state-attribution.json": "4949b5cb2001559e41b3743986303981d2e1dc17bd401db7ee6071416f1fdede",
     "records/salinity-conductance-mixing.json": "c67858f7e1f94d23aa8d75db01e0fa2bae455f908c27b8b5df163d58d5d9d64d",
     "records/salinity-consistent-warmup.json": "90da1d5e017970490faae3b4a389e1a5cbfefa5679dbb76b9e18640659d882a3",
     "records/salinity-exact-land-exchange.json": "878a029bf77ef40ebe7ca9e70ea8b8b378b07cb296b72cba466c13aa95908f2e",
     "records/salinity-gauge-initialization.json": "717bef769a0bc3421f118e6f0ee30b4e88c0962e0a52cef32c07c11e93679b6f",
-    "records/salinity-matched-reference.json": "dd8e39fff6b0b778ed37b77d8c9c6f02b94c725650e04038b68330d320794443",
+    "records/salinity-matched-reference.json": "beb6f428c884c318a810b9c78741f906045f94d504095b0d16dfc46b1ad79bb8",
     "runoff-continuous-operations-20261204.html": "0885aaaa47e71038d82c94b4d112be78841fddae35263189a44120c4077b1059",
     "runoff-soil-drainage-20261204.html": "06be7ede71fc2b8c32f79ace793801dfe6337690d975f3a5fddf1530c506c707",
     "runoff-soil-storage-20261204.html": "a278d0b8238383f585195dca286bf36ccb2ece908dbe9cc0158f139205db02ff",
     "sacramento-boundary-attribution-20261204.html": "a4f3f4992411e3e1296d4de2ea45af4d3e4be81805e82427f04f18275060530b",
     "sacramento-lateral-rainfall-20261204.html": "7e22179c2051ceb3e4f2a42981ac1c57bc141438a521d7274d2945f07a95dbdc",
     "sacramento-storage-combination-20261204.html": "81487efaa747fdd160d308453eeedab0728b1efc50d5367a76bb2c4e2ccd68eb",
-    "sacramento-storage-operations-followup-20261204.html": "dd15a4d60b8d8811eee97c9f6da5870ffc0dcc8f19eb1de3b621d5016f17026a",
+    "sacramento-storage-operations-followup-20261204.html": "fbc712735679b96d27113a6826265845da4fcefe01345d097121b3d86a49ac6f",
     "salinity-boundary-state-attribution.html": "59a54c5b893c480a4361fdf4434248ba714ddc2c4bd4f11393b776bc1756a0b5",
     "salinity-conductance-mixing.html": "0590e1c6c78d4270126cc894b2a0cf85c894edbaf0207f712dfd3bdba9dae75d",
     "salinity-consistent-warmup.html": "8b0fbf7d7d7c6398ace37c8f354d1a7859bc12f4e6bbcb51bf97696ece7dff67",
     "salinity-exact-land-exchange.html": "7d983cd8ebd987a96d2e7b26f813b8dddc56fb8438e83b79931f1c62a53e143a",
     "salinity-gauge-initialization.html": "3a5915ca4682b84d35b3ce65bb35c8357a02678fde3d23310c4b134e2f596753",
-    "salinity-matched-reference.html": "e68985cdfdd908a169992d6da27ba212939c6bf21d3c027d17ff249278856559"
+    "salinity-matched-reference.html": "94bcac557e2458b1d80b17bb2247345e76c933082dd2b8ae701dd9ace67dadea"
   }
 }

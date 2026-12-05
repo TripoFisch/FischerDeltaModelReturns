@@ -47,12 +47,21 @@ does not claim every historical run has already been migrated.
 
 The notebook is static HTML. Its own pages and evidence require no model runner
 or database query. The Sturgeon landing page links to /sturgeon/lab-notebook/;
-viewer builds also include /sturgeon/bay-delta/lab-notebook/. Deploy only the
-reviewed notebook and navigation addition when model changes on the research
-branch are not ready for production. Verify the public route, several experiment
-pages and evidence hashes after publishing. Preserve existing map controls.
+viewer builds also include /sturgeon/bay-delta/lab-notebook/.
 
-The separate notebook deployment uses runner/web/deploy_notebook.py: its app
+**Release policy from 2026-12-04:** publish through the official website release
+workflow. The website agent owns rollout while that workflow is being repaired.
+Push reviewed source and generated pages for inclusion in that release; do not
+run a separate direct deployment or edit live symlinks/Caddy as an alternative.
+The last direct notebook release was commit `90b67c0`, with 27 records. Later
+navigation and research changes require the official release path.
+
+Verify the public route, experiment pages and evidence hashes after the official
+release. Preserve existing map controls. Research outcomes being committed does
+not authorize promoting their candidate model settings.
+
+The retained helper runner/web/deploy_notebook.py records the earlier mechanism
+and can be integrated into the official workflow: its app
 step clones the currently live viewer assets, adds the reviewed notebook archive,
 verifies record/evidence hashes and swaps the app symlink atomically. Its edge
 step verifies and copies the same manifest to a separately retained static release
@@ -60,15 +69,15 @@ on the web edge, installs /sturgeon/lab-notebook/ and a landing-page link, valid
 Caddy and verifies responses, with backups and rollback on error.
 It does not install Python/Rust model code or restart model cycles. Later ordinary
 viewer builds can include a notebook mirror; the canonical web notebook remains
-available independently of model/viewer updates. Each new notebook publication
-must run both steps with its reviewed artifact and manifest hashes.
+available independently of model/viewer updates. The official workflow must
+publish the reviewed artifact consistently to the canonical route and any mirror
+it maintains, using the recorded artifact and manifest hashes.
 
-For later content updates, use the edge step's `--content-only` option: it checks
+The helper's edge step has a `--content-only` option: it checks
 the existing route, swaps only the notebook release and verifies its manifest,
-without editing the website landing page or Caddy configuration. Use this while
-another website editor is active. The initial edge setup remains available for
-explicit route/navigation installation.
+without editing the website landing page or Caddy configuration. This capability
+does not authorize invoking the helper outside the official release workflow.
 
-Future full TripoFisch website deployments must retain the landing-page link (the edge step
-is idempotent); its current canonical website source was not present in this
-workspace. The notebook route and independent release do not depend on that link.
+Full TripoFisch website releases must retain the notebook route and landing-page
+link. The website agent is synchronizing the live website into its own repository;
+coordinate through the reviewed source handoff rather than replacing its layout.

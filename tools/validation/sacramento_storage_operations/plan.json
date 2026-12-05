@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "classification": "Previously examined event accounting and managed-source capacity screen, not forecast validation or fitted lateral inflow",
+  "prior_attribution_sha256": "1e9c66a1adfd2a7d6f8c22e9d27eb3c5f34a847be23dc24d90a2f3c1f1ac8855",
+  "prior_storage_sha256": "5a52a7d3453e980d9b20633b38b9fc2edac95312b1f2f2286c2410e84e9bff05",
+  "windows": ["pre_origin_72h", "release_pulse", "later_storm", "november_full", "november_transfer"],
+  "storage_cases": ["zero_storage", "width_p10", "width_median", "width_p90"],
+  "storage_method": "Reuse exact prior measured widths, reach lengths, source series IDs and tangent formula. Integrate stage increments on the exact original BSL-expanded covered masks. All masks must remain fully stage-supported; otherwise leave that calculation gated, not a smaller-support improvement. Reproduce the four previous same-mask storage results before interpreting the new November-transfer result.",
+  "canals": ["SBC", "RCO"],
+  "canal_sensor": 41,
+  "canal_duration": "D",
+  "fetch_periods_cdec_pst": {"april": ["2026-03-01", "2026-05-01"], "november": ["2026-10-01", "2026-12-04"]},
+  "source_day_shift_cases": [-1, 0, 1],
+  "source_clock": "Require midnight daily labels, sensor41 mean daily CFS and fixed PST. Exact daily accumulation labeling is not independently established: retain all three fixed hypotheses in which the reported date marks the represented day's start minus1, plus0 or plus1 day. This is metadata sensitivity, not fitted travel delay. No intra-day hydrograph is inferred.",
+  "antecedent_days": [7, 30],
+  "allocation": "Nonnegative daily source volume is qmean*86400. For each exact covered mask, a completely covered source day contributes its entire volume; a partially covered day contributes [0, full daily volume]. Report uniform allocation separately. Missing, negative, flagged or conflicting values make full totals unknown; never zero-fill them. Antecedent windows end at the nominal event start and do not overlap the event.",
+  "topology": "Thermalito canals are separate from river releases already measured at FSB. However some irrigated land drains to Butte Creek upstream of BSL, and canals may have other destinations, losses and storage. Neither SBC nor RCO is an observed below-BSL return. Retain zero as the lower bound on unknown new delivery; even100percent of intake is only a generous capacity ceiling for this two-canal subset, not a bound on all managed transfers or on release of older stored water. Do not add canals, upstream reservoir releases or pump capacity to the existing flux ledger.",
+  "sutter_storage_gate": "SB1/SB2/SB3 station metadata does not establish an absolute datum tie. Historical CVHS storage polygons can represent leveed polders and are not verified connected wet area; current stage-area curves and operational gates are unavailable. No inferred bypass volume or fitted area is permitted. Within-station temporal changes alone cannot resolve this gate.",
+  "decision": "Publish gains and harms from unchanged mainstem cases, source volumes with complete-support gates and all clock cases, and unresolved storage/operation terms. No parameter selected from target residual, no predictive skill claim, no production change.",
+  "resources": {"cpu": 1, "memory_gib": 8, "time_limit_minutes": 10}
+}
